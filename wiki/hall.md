@@ -14,7 +14,7 @@ Only actions labelled **Knock** advance the bells. After each knock the Underwif
 | Second | Best bedroom | Polly |
 | Third | Family chapel | Crook |
 
-After Crook the cycle starts again. Ring for service at the high table to pass one turn. You can spend one salt on the rook to block the next touch, or offer your hand to take 6 damage in place of the next victim. Take your hand off the hook before the knock if you change your mind.
+After Crook the cycle starts again. Ring for service at the high table to pass one turn. You can spend one salt on the rook to block the next touch, or offer your hand to take 6 damage before Guard in place of the next victim. Take your hand off the hook before the knock if you change your mind.
 
 ## Inside the wall
 
@@ -32,6 +32,8 @@ If all three captives escape, ask about dreaming houses at the [Sleepers’ Exch
 
 ### Six knocks, three rescues
 
+Skills can shorten the rescue to a single knock per person. Inspect the dogs with Craft 3, Might 2 or Craft 2 and an equipped belt knife. Read the hair book and ask about the rook with Heart 3 or Sight 2. Read the chapel glass and press Crook about his reasons with Lore 3 or Spirit 2. Restoring Tam’s childhood also works for Crook.
+
 In the kitchen feel for the maker’s mark and open the pie. In the bedroom open the book and use the pump bar. In the chapel read the glass and follow the pointing finger. Then take these six knocks in order.
 
 1. In the kitchen turn the long lever.
@@ -47,10 +49,14 @@ You can instead give a still-captive Crook to the house. He lives in the wall, J
 
 ### The whole dance
 
+Pull the pin at the smithy. With Craft 2, Lore 3 or Focus 2 you can turn the house halfway round once without spending a step. Skip that manoeuvre if following the route below.
+
 Blink. Thaw the lamb, price a dance and see what the smith gets. Jill carried the lime, the parson closed the wall, Crook fetched him. Stand up. Before the first roll you can let everyone go and leave Jill in the wall.
 
 To free Jill as well, start at Hill and go **north, east** for Polly, **west, west** for Kit, **east, south** to return to Hill. Then go **east, north, west, south, south** for Crook and **north, north** to Sea gate. Take the house to sea for the latch. If you leave early, anyone still inside drowns.
 
 ### Afterward
+
+If you took the house to sea, visit Jill at Shingle Bay with cloth for **Jill’s red mittens**. They give Warmth 2, Guard 1 and Haul 1. Take wood to help her with the chandler’s step.
 
 Speak to Kit and Polly to stand for them in the bakery yard if both lived. If only one did, help the survivor. With Polly and Crook alive you can pursue an inquest or keep quiet and help them write down the history of the houses.

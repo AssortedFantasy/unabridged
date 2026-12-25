@@ -109,6 +109,15 @@ export function actions(c,add) {
       c.log('On the wet silver you can see what each mouth is saying under the napkins. One of the marks seems to have been made with a snout.')
     })
   }
+  if(!a.voice&&(c.rank('heart')>=3||c.trait('speech')>=2||c.wears('dmTongue')||c.done('grief:wake')))pick('voice','Ask what they would like for their birthdays','Hear Bram’s childhood voice. Reveal his seat and the remaining statements.',()=>{
+    a.voice=true;a.hear=a.clues.length
+    a.clues.push([-1,a.order.indexOf(3),3,true])
+    c.log('Three people tell you what they want to have. One, speaking into the stiff linen, tells you who he wants to come. “Not for long. Just till I can remember what her voice sounded like.”')
+  })
+  if(!a.guess&&c.rank('lore')>=3&&a.hear>=a.clues.length)pick('margins','Read the annotations on the portrait','Identify the liar from an old census of the dead.',()=>{
+    a.clues.push([-1,a.order.indexOf(0),0,true]);a.hear=a.clues.length;a.guess=true
+    c.log('The date of death is a century off. Somebody was lying even on the day the painter came. You can see where her initials have been sewn and unpicked in that one napkin.')
+  })
   if(!a.notes)pick('notes','Keep a tally of possible seatings','A help with deduction. If the count reaches zero, take the last plate back.',()=>{
     a.notes=true;c.log('The cook will keep track on her fingers. She has a great many of them, specially for this purpose.')
   })

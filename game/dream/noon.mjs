@@ -103,9 +103,9 @@ export function actions(c,add) {
     use('leave','Put the '+name+' back','Return it to its room.',()=>{delete n.hand;c.log('You open your fingers. The room that owns it draws it back on a very long hair.')})
   }
   for(const [id,[name]] of Object.entries(rooms)) if(id!==r) {
-    const wing=n.hand&&has(f,'G')&&has(f,'D')
-    walk('to'+id,name,n.hand?(wing?'Walk on air with a door at both ends. Keep what you carry.':'What you carry will return to its room.'):'Walk there.',()=>{
-      c.log(n.hand?(wing?'You go over the top of the door with your arms full.':'The old house takes back what is hers. You find yourself empty-handed.'):'A whole flight of stairs unrolls from under your foot.')
+    const wing=n.hand&&(has(f,'G')&&has(f,'D')||c.trait('haul')>=2||c.rank('craft')>=4)
+    walk('to'+id,name,n.hand?(wing?'Carry the object safely through.':'What you carry will return to its room.'):'Walk there.',()=>{
+      c.log(n.hand?(wing?'You settle your burden. The door comes up under your arms like the hoop on a basket.':'The old house takes back what is hers. You find yourself empty-handed.'):'A whole flight of stairs unrolls from under your foot.')
       if(!wing)delete n.hand
       n.room=id
     })

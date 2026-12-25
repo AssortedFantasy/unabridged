@@ -2,7 +2,7 @@
 // No state changes or jumps. Symbols in capitals are beats, @ is travel.
 import {top} from './thread.mjs'
 const steps=(...chunks)=>chunks.flat(Infinity).flatMap(row=>typeof row==='function'?row:row.split(/\s+/).filter(Boolean).flatMap(x=>
-  x.startsWith('@')?'go:'+x.slice(1):x==='rest'?'rest':/^[RGDT]+$/.test(x)?[...x].map(k=>'dream:beat'+k):'dream:'+x))
+  x.startsWith('@')?'go:'+x.slice(1):x==='rest'||x.includes(':')?x:/^[RGDT]+$/.test(x)?[...x].map(k=>'dream:beat'+k):'dream:'+x))
 const road='@green @woods @fell @sky @clock @veil @dmHouse'
 const rack='visitR route touch TTT peel GGG move2a RRR move5a GGG move1a RRR move3a dispatch carmine infant bundle'
 const kite='visitG launch hold skim rise hold DDD kerchief plunge hold plunge'
@@ -26,6 +26,7 @@ const meet='RGTD fifth invite giveR giveT giveD giveG propose'
 const all=[road,rack,'send GTD keepR wake',kite,'touch RTD keepG wake',dinner,'books RGD keepT wake',house,'lease RGT keepD wake']
 const town='map readPlan penR plot0 plot1 plot2 penD plot6 plot7 plot8 penT plot4 penG plot3 plot5 charter epilogue close'
 export default [
+  {name:'Mrs Batt’s glass',steps:steps(road,'visitT GTD keepR wake visitD RGT keepD wake bench sewdmLoop wear:dmLoop visitR route tow tow tow dispatch wake'),check:c=>c.f.posted&&c.wears('dmLoop')},
   {name:'Morning',steps:steps(all,'visitR RTR underT RGR underG RDR underD',meet,'hand DDD break step GGG break step TTT break step RRR break step',town),check:c=>c.has('dmStamp')&&c.done('dream:town')&&c.done('dream:child')},
   {name:'Town beyond sleep',seed:127,steps:steps(all,'visitT',meet,'found wake',town,'brass rest @veil metlease mettouch @clock @sky @fell @woods @green @market metbooks chair @green @inn stamp'),check:c=>c.at==='dmHouse'&&c.done('dream:owner')&&c.done('dream:charter')},
   {name:'Published',steps:steps(road,'school mrs brass bench makedmIvory',rack,'seal wake rest rest @veil @ink metseal portrait'),check:c=>c.f.portrait&&c.done('dream:tidy')},

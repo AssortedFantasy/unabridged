@@ -24,6 +24,15 @@ const materials=[
   ['dmIvory','Grind night ink','ink','Grind it as fine as you please, you will still find at least one word in it that you never intended to write.'],
   ['dmHinge','Recover the pin','iron','Against the anvil the pin gives a long sweet twang and comes straight as a needle.']
 ]
+const tools=[
+  ['dmKite','Make a kite cloak','dmWing','dmDrop','back',{rain:2,sail:1,speed:1},'cloth garment waterproof','Take the low gate with a crosswind. Useful on Sash’s course.'],
+  ['dmApron','Stitch a carter’s apron','dmIvory','dmHinge','body',{haul:2,craft:1},'cloth garment tool','Two deep pockets. Carry the possessions of Chance House through ordinary doors.'],
+  ['dmLoop','Make a glass for reading dreams','dmHinge','dmDrop','offhand',{sight:1,focus:2},'glass tool','A lens made of water. Read the tide at Lin’s rack.'],
+  ['dmTongue','Pin a feather under the tongue','dmWing','dmIvory','charm',{speech:1,heart:1},'feather bone','Reminds you of a question you meant to ask. Hear the voice of a child at Bram’s table.']
+]
+const crafted=Object.fromEntries(tools.map(([id,,a,b,slot,traits,tags,desc],i)=>[id,{
+  name:['Kite cloak','Carter’s apron','Glass for reading dreams','Feather tongue'][i],slot,traits,tags,desc
+}]))
 function bench(c,add) {
   const f=c.f
   if(!materials.some(([k])=>c.has(k)))return
@@ -31,6 +40,11 @@ function bench(c,add) {
     f.work=!f.work;c.log(f.work?'You put down a little strip of leather and tip the contents of your pockets out onto it.':'You shake the filings into a tin box with the name of a much older workshop on it.')
   })
   if(f.work)for(const [key,label,item,text] of materials)if(c.has(key))add('make'+key,label,{group:'The missing things',cost:{[key]:1},hint:'Give up this dream object for 2 '+c.item(item).name.toLowerCase()+'.'},()=>{c.give(item,2);c.log(text)})
+  if(f.work)for(const [key,label,a,b,slot,traits,tags,desc] of tools)if(!c.has(key))
+    add('sew'+key,label,{group:'Mrs Batt’s patterns',cost:{[a]:1,[b]:1},hours:c.rank('craft')>=2?1:3,hint:desc+' '+Object.entries(traits).map(([k,v])=>'+'+v+' '+k).join(' · ')},()=>{
+      c.give(key);c.xp('craft',2)
+      c.log('When Mrs Batt was a girl she was taught to do this with her eyes closed. She keeps her hand over yours until you can feel the point where the two nights run together. The last knot you do on your own. You can wear the '+c.item(key).name.toLowerCase()+' now.')
+    })
 }
 
 export default {
@@ -45,11 +59,12 @@ export default {
     dmTown:{name:'Book of possible lives',desc:'From here the streets are as small and clear as the lines on a palm. From inside them, as wide as the rivers of the plain.'}
   },
   items:{
+    ...crafted,
     dmDrop:{name:'Missing raindrop',desc:'Work into salt at the exchange. Keep one for the fifth bed.'},
     dmWing:{name:'Gull feather of sleep',desc:'Use on Sash’s routes or work into cloth. Keep one for the fifth bed.'},
     dmIvory:{name:'Night tooth',desc:'Use at Bram’s free clinic or grind into ink. Keep one for the fifth bed.'},
     dmHinge:{name:'Pin of an absent door',desc:'Use on Noon’s train or work into iron. Keep one for the fifth bed.'},
-    dmBook:{name:'Book of possible lives',desc:'Put a town together on paper at the Sleepers’ Exchange.'},
+    dmBook:{name:'Book of possible lives',slot:'offhand',traits:{lore:1,heart:1},desc:'Put a town together on paper at the Sleepers’ Exchange.'},
     dmStamp:{name:'Pillow stamp',desc:'Use at the Fox and Firkin for a short way back to the Sleepers’ Exchange.'}
   },
   init:()=>({nights:[],promises:{},days:{},visits:{},learned:{},post:{},gifts:{},shared:{}}),

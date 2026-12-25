@@ -102,6 +102,12 @@ export function actions(c,add) {
   if(has(f,'G'))maneuvers.push(['lift','Ride the gull',1,1])
   if(has(f,'g'))maneuvers.push(['lead','Drop like lead',-3,1])
   if(has(f,'R'))maneuvers.push(['spray','Skate on the rain',0,1])
+  if(c.trait('sail')||c.rank('wild')>=3) {
+    const desired=Math.max(l,Math.min(h,a.z))
+    if(!a.bank)choose('bank','Bank into the crosswind at '+desired,'One beat. Once per race, cancel wind and fly into the opening.',()=>{
+      a.bank=true;go(desired,1)
+    })
+  }
   for(const [id,label,d,t] of maneuvers) {
     const z=a.z+w+d,off=z<l||z>h
     const help='Move '+shown(d)+' and wind '+shown(w)+'. '+t+(t===1?' beat.':' beats.')

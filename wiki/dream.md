@@ -28,6 +28,15 @@ Check the night ledger at the exchange. After an outcome, expect mail **12 hours
 
 Mrs Batt’s workbench turns a missing raindrop into two salt, a gull feather into two cloth, a night tooth into two ink or a door pin into two iron. It’s worth keeping one of each. Try the hedge knight’s brass key in the salt. If everyone escaped [Hare’s End](hall.md), ask Mrs Batt about a house that dreams.
 
+You can sew two missing things into equipment at the same bench. Craft 2 shortens the work from three hours to one. Equip the result in Character.
+
+| Equipment | Materials | Advantage |
+|---|---|---|
+| Glass for reading dreams | Pin, drop | Tow a boat directly to its mark. Focus 2, Sail 2 or Lore 3 also works. |
+| Kite cloak | Feather, drop | Bank through a gate once per race in one beat. Also available with Sail 1 or Wild 3. |
+| Feather tongue | Feather, tooth | Hear Bram’s voice and all the evidence. Heart 3 or Speech 2 also works. |
+| Carter’s apron | Tooth, pin | Keep hold of things through ordinary doors. Haul 2 or Craft 4 also works. |
+
 ## Spoilers
 
 ### Lin’s post

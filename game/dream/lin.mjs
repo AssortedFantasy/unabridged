@@ -45,6 +45,16 @@ export function actions(c,add) {
     ask('route','Read the cap','“Every boat left in this post office has a letter or a hole in it,” Lin says. “Shift a whole column down on the rain and the bottom boat comes out at the top. Get a gull to tow a row to the right and it comes round at the left. Three of an image will do it. Keep shifting till you’ve got all three letters at their stops at once.”')
     if(!f.route)return
     ask('manifest','Read the waybills',port.join('\n\n'))
+    if(!completed(s)&&(c.trait('focus')>=2||c.rank('lore')>=3||c.trait('sail')>=2)) {
+      const goal='A...B...C'
+      const target=[0,4,8].find(j=>goal[j]!==s[j])
+      const src=s.indexOf(goal[target])
+      doIt('tow','Tow boat '+s[src]+' across the shallows','Swap it with the boat on its mark in one stroke. Requires a steady eye or knowledge of the tide.',()=>{
+        const out=[...s];out[src]=s[target];out[target]=s[src]
+        n.rack=out.join('');n.strokes=(n.strokes||0)+1
+        c.log('In the thin line between two incoming waves you see a little strip of sand. Lin throws you a loop and together you haul the two boats across.')
+      })
+    }
     ask('learntWake','Study yesterday’s wake','The four brightest lines through the weed give you Lin’s route. Bottom row right. Right column down. Middle row right. Left column down. Always working from the opening rack. A gull and rain in different layers would let you do it without stopping for breath.')
     if(completed(s))doIt('dispatch','Send out all three letters','See who comes to the last door.',()=>{
       f.posted=true

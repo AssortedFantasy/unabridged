@@ -7,6 +7,7 @@ const wedding = ['Kit','Polly','Crook']
 const wings = ['haBake','haBed','haKirk']
 const waiting = (f,i) => !f['free'+i] && !f['dead'+i]
 const toll = f => (f.knocks||0)%3
+const hookLoss=c=>6-Math.min(5,Math.max(0,Math.floor(c.trait('guard'))))
 const news = f => wedding.map((name,i)=>name+' '+(i===2&&f.deed?'in the wall':f['free'+i]?'out':f['dead'+i]?'dead':f['chalk'+i]?'marked':'clear')).join(' · ')
 const colours = ['green','blue','red']
 const face = {C:'chapel',X:'well',P:'porch',O:'oven',B:'bed',S:'stair'}
@@ -66,7 +67,7 @@ function ring(c) {
     delete f.hook
     if (!waiting(f,i)) c.log('The hook goes slack. There is nobody at the other end.')
     else {
-      c.log('You feel what it is like to be a floor with heavy people walking on you. The hook comes out of your palm. You lose 6 health. '+wedding[i]+' is spared.')
+      c.log('You feel what it is like to be a floor with heavy people walking on you. The hook comes out of your palm. You lose '+hookLoss(c)+' health. '+wedding[i]+' is spared.')
       c.hurt(6)
     }
   } else if(!waiting(f,i)) c.log('The bell for '+wedding[i]+' rings into an empty room.')
@@ -92,6 +93,7 @@ const walk = steps('NEWWESENWSSNN')
 export default story('hall','The Underwife of Hare’s End',String.raw`
 +hallLatch|Latch of Hare’s End|A turned brass hare with the end of somebody’s braid caught in the spring. Try it at the wedding gate to open a road to Stillwater.
 +hallFeather|Noll’s visiting card|One of his breast feathers. He will find you on Houndfell.
++hallMitts|Jill’s red mittens|A double palm for taking the weight of the world.
 >haGate fell|The wedding gate|Two stone hares sit up beside the track, white in front where the sheep have rubbed. Far up on the moor a pair of ruts lead away into nothing.
 @haGate|Hare’s End
 : !end|A square black house shows a candle in every window. It’s the only thing on Houndfell that holds still. The baked meats are just coming out. You can smell the rosemary. The men carrying the trays up the drive have sunk into the peat to the tops of their hats.
@@ -198,6 +200,11 @@ latch* end &+hallLatch >still|Try the latch between the hares|A door opens on th
 @fell|Noll
 rook &+hallFeather +gem|Give Noll his feather back|He comes down on your shoulder, puts the feather firmly back in your collar and coughs up a little red stone. “For the happy couple,” he says, and for a moment you feel the hairs on your cheek stand on end.
 call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “On yer feet,” he says kindly. He waits for you to get up before he goes.
+@coast|Jill Crook
+: sea !coat|Someone has come in with the tide, carrying a little procession of crabs between her toes. A very old woman with two boots tied together over one shoulder.
+coat sea 0h|Sit with Jill on the shingle|“I thought I would have got my strength back by now.” She opens and shuts the fingers of her left hand. “All that time I was up and down the stairs in two shakes. They’ve built a step up there in the front of the chandler’s that ought to shame a mason. I had to buy my lamp oil off a boy.”
+glove coat -cloth +hallMitts ~craft:2|Stuff the toes of her boots|She rests an arm on your shoulder while you wind the cloth round her feet. There is plenty left over. She uses it to line a pair of old red mittens for you and puts them on your hands. “You take care. These things have to last you and most people only get one pair.”||The weight of a pair of hands
+seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has you sit and get up again and sit and get up again till you’ve got the height just right. At last she sits on the thing herself. “That’s the one,” she says. “Will you take this? I like going in there so much I’ve bought rather a lot of it.”
 ? end !count|Count heads at the wedding gate on Houndfell.
 ? !end back !wake|Find the three parts of Jill’s wedding in her memories in the wall at Hare’s End.
 ? !end back|Roll the house off Houndfell. The piper at the fair knows the steps.
@@ -211,8 +218,14 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
 %sea ${other} ${memory} ${truth} field learn ${walk} sea count talkDad talkPol talkKit reckoning yard latch|The whole dance|#hall:sea #hall:wedding @still yard reckoning
 %short ${other} ${memory} ${truth} field rollN rollE rollW sea count talkPol record|Leave after three steps|dead0 dead2 free1 record
 %reset ${other} ${memory} ${truth} field ${steps('NSNSNSNSNSNSN')} reset rollN rollW rollE sea count talkKit trade|The mill only|free0 dead1 dead2 trade
+%seat @green @market buy:wood buy:cloth @green @woods @fell @haGate back ${memory} ${truth} field ${walk} sea @fell @woods @green @market @quay @coast coat glove wear:hallMitts seat|On the shingle|+hallMitts seat
 `,{
   guide:{at:'fell',text:'At the wedding gate, go in to save the bride and her family or find a way into the walls.'},
+  enrich:{
+    hallMitts:{slot:'hand',tags:'cloth garment wool red',traits:{warmth:2,guard:1,haul:1}},
+    hallLatch:{slot:'offhand',tags:'brass metal tool',traits:{spirit:1,focus:1}},
+    hallFeather:{slot:'charm',tags:'feather black',traits:{sight:1}}
+  },
   scene(c) {
     const {at,f}=c
     if(at==='haRoll') return mapText(f)
@@ -222,7 +235,7 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f)
     const text=[news(f)]
-    if (wedding.some((_,j)=>waiting(f,j))) text.push('Only actions marked “Knock” move her. After each she touches one in order — Kit, Polly, Crook, repeat. Second touch kills. Next — '+wedding[i]+(!waiting(f,i)?' (empty)':f.hook?' (you take 6 damage)':f.ward?' (protected)':f['chalk'+i]?' (fatal unless freed or protected)':' (first touch)')+'.')
+    if (wedding.some((_,j)=>waiting(f,j))) text.push('Only actions marked “Knock” move her. After each she touches one in order — Kit, Polly, Crook, repeat. Second touch kills. Next — '+wedding[i]+(!waiting(f,i)?' (empty)':f.hook?' (you take '+hookLoss(c)+' damage)':f.ward?' (protected)':f['chalk'+i]?' (fatal unless freed or protected)':' (first touch)')+'.')
     if(at==='haBake'&&waiting(f,0)) text.push('Dogs from left to right — '+[4,2,1].map(bit=>((f.dogs??5)&bit)?'teeth out':'asleep').join(', ')+'. Each lever reverses two dogs.')
     if(at==='haBed'&&waiting(f,1)&&f.show) text.push(mirrors(f))
     if(at==='haKirk'&&waiting(f,2)&&f.named) text.push('The trumpet is hungry. '+(f.pie?'You feel the weight of the purse in your pocket.':'A trail of crumbs leads to the kitchen.'))
@@ -230,7 +243,7 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
   },
   journal(c) {
     const f=c.f
-    if(f.end && f.count) return news(f)+'. '+(f.deed?'Crook is married to the house.':f.sea?'Jill is at sea.':f.drift?'Jill walks the hills.':f.sleep?'Jill still holds up Hare’s End.':'Hare’s End is burnt.')
+    if(f.end && f.count) return news(f)+'. '+(f.deed?'Crook is married to the house.':f.sea?'Look for Jill at Shingle Bay.':f.drift?'Jill walks the hills.':f.sleep?'Jill still holds up Hare’s End.':'Hare’s End is burnt.')
     if(f.front&&!f.end) return news(f)+'. '+(wedding.some((_,i)=>waiting(f,i))?'Next bell after a knock — '+wedding[toll(f)]+'. ':'')+'Settle the wedding at the high table in Hare’s End on Houndfell.'
   },
   actions(c,add) {
@@ -240,11 +253,11 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f), group='The bells'
     const knock=(id,label,hint,act)=>{
-      const warning = !waiting(f,i)?'Empty room.':f.hook?'You take 6 damage unless you free '+wedding[i]+'.':f.ward?'Noll protects the next victim.':f['chalk'+i]?wedding[i]+' dies unless freed this turn!':wedding[i]+' will be marked unless freed.'
+      const warning = !waiting(f,i)?'Empty room.':f.hook?'You take '+hookLoss(c)+' damage unless you free '+wedding[i]+'.':f.ward?'Noll protects the next victim.':f['chalk'+i]?wedding[i]+' dies unless freed this turn!':wedding[i]+' will be marked unless freed.'
       add(id,label+' · Knock',{group:'Break the spell',hint:hint+' '+warning},()=>{act();ring(c)})
     }
     if(waiting(f,i)&&!f.ward&&!f.hook){
-      add('hook','Take the next touch yourself',{group,hours:0,hint:'Protect '+wedding[i]+'. Lose 6 health on the next knock unless they escape.'},()=>{
+      add('hook','Take the next touch yourself',{group,hours:0,hint:'Protect '+wedding[i]+'. Lose '+hookLoss(c)+' health on the next knock unless they escape.'},()=>{
         f.hook=1;c.log('You slip a hand through the nearest bell pull. The nice soft velvet gives way beneath your fingers and you find the hook.')
       })
       add('ward','Salt the rook’s tongue',{group,hours:0,cost:{salt:1},hint:'Prevent the next touch. Lasts until needed.'},()=>{
@@ -263,6 +276,11 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
       })
     }
     if(at==='haBake'&&waiting(f,0)) {
+      if(f.pet&&(c.rank('craft')>=3||c.trait('might')>=2||c.wears('knife')&&c.rank('craft')>=2))
+        knock('ratchet','Lift the pawl off the chain','Release all three dogs at once.',()=>{
+          c.log('You let the pump do most of the work. The pawl lifts. Six iron eyes look your way at once.')
+          safe(c,0)
+        })
       for(const [key,name,bits] of [['fork','long',6],['bar','short',3]]) if(f[key])
         knock('turn'+key,'Turn the '+name+' lever',bits===6?'Reverse left and middle.':'Reverse middle and right.',()=>{
           f.dogs=(f.dogs??5)^bits
@@ -271,6 +289,11 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
         })
     }
     if(at==='haBed'&&waiting(f,1)&&f.book) {
+      if(f.birds&&(c.rank('heart')>=3||c.trait('sight')>=2||c.done('grief:wake')))
+        knock('jam','Answer the jam-paper call','Find Polly by the sound only Noll knows.',()=>{
+          c.log('You get it on the third try. Suddenly there is a hand fluttering between your two cupped hands, and then a face.')
+          safe(c,1)
+        })
       if(!f.show) knock('brush','Brush the glass with the feather','Let Noll pass.',()=>{
         f.show=1; f.trueGirl=c.rand(3)
         c.log('Noll slips in sideways. On the other side an appalling commotion breaks out. When the skirts settle he has become three birds. '+mirrors(f))
@@ -286,6 +309,11 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
       })
     }
     if(at==='haKirk'&&waiting(f,2)&&f.boots) {
+      if(f.more&&(c.rank('lore')>=3||c.trait('spirit')>=2||c.done('dream:child')))
+        knock('appeal','Offer the boy’s testimony','Invoke the living witness rule to free Crook.',()=>{
+          c.log('“A witness must be of sound body and able to point a finger.” The slab shudders. You have the words right. Now he has to come out to name the man who laid it.')
+          safe(c,2)
+        })
       if(!f.named) {
         for(const [j,who] of ['Crook','the parson','Jill'].entries()) if(!f['innocent'+j])
           knock('blame'+j,'Name '+who,'Who shut the wall?',()=>{
@@ -345,6 +373,12 @@ function memories(c,add) {
 
 function dance(c,add) {
   const {f}=c, b=f.board||start, group='Roll Hare’s End'
+  if(b.path.length<13&&!f.swivel&&f.pin&&(c.rank('craft')>=2||c.rank('lore')>=3||c.trait('focus')>=2))
+    add('hinge','Swing the house on the bent pin',{group,hint:'Once per dance. Turn a half circle without using a step. Top and bottom stay put.'},()=>{
+      f.swivel=true
+      f.board={...b,cube:[0,1,5,4,3,2].map(i=>b.cube[i]).join('')}
+      c.log('The grass goes flat in a wide arc. The road is behind you now. In the fields nearby, hats and haystacks hang a moment longer in the air.')
+    })
   if(b.path.length<13) for(const way of ways){
     const dest=roll(b,way)
     if(dest.x<0||dest.x>2||dest.y<0||dest.y>2) continue
@@ -366,7 +400,8 @@ function dance(c,add) {
       if(dest.path.length===13&&tile(dest)!==1) c.log('Your feet set hard. You’ll have to go back to the start of the dance.')
     })
   }
-  if(b.path.length) add('reset','Begin the dance again',{group,hours:0,hint:'Return to Hill. Put everyone back inside for another try.'},()=>{
+  if(b.path.length||f.swivel) add('reset','Begin the dance again',{group,hours:0,hint:'Return to Hill. Put everyone back inside for another try.'},()=>{
+    delete f.swivel
     delete f.board
     for(let i=0;i<3;i++){
       if(f['free'+i]) f['practised'+i]=1
