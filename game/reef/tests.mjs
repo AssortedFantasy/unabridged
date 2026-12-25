@@ -1,0 +1,29 @@
+const path=(...a)=>a.map(x=>x.startsWith('@')?'go:'+x.slice(1):'reef:'+x)
+const start=path('@green','@market','@quay','@coast','@rim','@jade','@reef','lee')
+const tides=path('bell','bell','bell','bell')
+const reign=[tides,path('@reefMask','heir0','crown','@reef')]
+const work=(i,kind)=>path('row'+Math.floor(i/4),'plot'+i,'make'+kind)
+const trip=(j,end='visit')=>path('sail'+j,'lane1','shade','lane1','escort','lane1','strip','lane1','flag','lane1','ancestor',end)
+const pact=(j,key)=>[trip(j),path('@reefMoot','sit'+j,key,'leave','@reefJetty')]
+const war=[start.slice(0,-1),'reef:deep',tides,path('@reefMask','heir0','crown','@reef','bell','bell','bell','@reefJetty'),
+  pact(0,'fund'),pact(1,'abolish'),pact(2,'air'),path('@reefMoot','truce','@reefJetty')]
+const dew=n=>Array(n).fill('reef:mist')
+const force=path('force','force')
+const sow=(i,k)=>[path('bed'+i,'replace','plant'+k),force]
+const hybrid=(a,b)=>[dew(4),sow(0,a),'reef:wheel',sow(1,b),path('wheel','bed0','graft1','wheel')]
+const harvest=k=>[dew(2),sow(0,k),'reef:pluck']
+const orchard=[start,path('@reefWheel','botany','bed1','plant11','wheel'),
+  hybrid('00','11'),hybrid('00','22'),hybrid('11','00'),hybrid('11','22'),hybrid('22','00'),hybrid('22','11'),
+  path('nursery','louse'),['00','01','02','10','11','12','20','21','22'].map(harvest),path('@reef','@jade','lab')]
+export default [
+  {name:'restore the wild grove',steps:[orchard,'reef:wild'],check:c=>c.has('reefLeaf')&&c.has('reefLamp')&&c.done('reef:wild')},
+  {name:'a fen gardener',steps:[path('@green','@woods','@fen','@fenLock','@fenRafts'),'fen:cut','fen:boat',path('@fenLock','@fen','@woods','@green'),start.slice(1),path('@reefJetty','rig2'),trip(0,'raid'),Array(5).fill('reef:slip')],check:c=>c.done('reef:privateer')&&c.f.chart===2},
+  {name:'a fourth trade',steps:[orchard,path('tame','@reef','@reefWalk'),work(3,'college'),path('@reef','@reefJetty'),trip(1),trip(1),trip(1),path('@reef'),reign,path('@reefMask','heir0','teachpilot','kin','@reef'),reign,path('@reefMask','heir0','teachgunner','kin','@reef'),reign],check:c=>c.done('reef:memory')},
+  {name:'the marching wall',steps:[war,trip(3,'teeth'),path('guard','slip','slip','slip','slip','guard','slip','slip','slip','slip','@reef','@jade','seal','arch')],check:c=>c.at==='fenRafts'&&c.done('reef:seal')},
+  {name:'second city',steps:[start,path('@reefMask','hear','answer0','@reef'),reign,path('@reefMask','hear','answer1','@reef','below','hide')],check:c=>c.f.songs===3&&c.done('reef:below')},
+  {name:'long household',steps:[start,reign,reign,reign],check:c=>c.done('reef:dynasty')},
+  {name:'all three houses',steps:[start,path('@reefMask','lawcrews','heir1','canvass','canvass','kin','@reef'),tides,path('@reefMask','heir1','crown','heir0','peace','kin','@reef','@reefJetty'),trip(2),trip(2),path('@reef'),tides,path('@reefMask','heir2','crown')],check:c=>c.done('reef:circuit')},
+  {name:'shore engineering',steps:[start,path('@reefWalk'),work(3,'yard'),work(6,'hut'),path('row1','plot6','haul','row1','plot7','@reef','bell','bell','bell','@reefBridge','boil','boil','boil','log','log','log','canal','breakwater')],check:c=>c.f.canal&&c.f.breakwater},
+  {name:'privateer',steps:[start,path('@reefJetty'),trip(1,'raid'),Array(5).fill('reef:slip'),path('@reefMoot','sit1','trophy')],check:c=>c.done('reef:privateer')&&c.f.sunken[1]},
+  {name:'full hold',steps:[start,path('@reefJetty','sail0','lane1','shade','lane1','loadcloves','lane1','loadsail','lane1','fight','slip','slip','slip','lane1','ancestor','sell','issue')],check:c=>c.f.wood===11&&c.has('coin',26)}
+]
