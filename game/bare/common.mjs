@@ -22,7 +22,7 @@ export const hard=c=>c.job==='ward'||c.job==='edge'||c.job==='wolf'||c.past==='s
 export const weapon=c=>['hand','offhand'].some(k=>c.items[c.state.gear[k]]?.tags.some(t=>['knife','blade','weapon'].includes(t)))
 export const rich=c=>c.count('coin')>=50||Object.values(c.state.gear).some(k=>c.items[k].tags.some(t=>['gem','jewel','luxury','gold'].includes(t)))
 export const visible=c=>c.fame>=16||rich(c)
-export const costOf=(c,n)=>n-Math.min(5,Math.max(0,Math.floor(c.trait('guard'))))
+export const costOf=(c,n)=>Math.max(0,n-Math.min(5,Math.max(0,Math.floor(c.trait('guard')))))
 export const risk=(c,n)=>'Lose '+costOf(c,n)+' health at current Guard.'+(costOf(c,n)>=c.hp?' This can send you back to the inn.':'')
 export function write(c,text){c.f.speech=text;c.log(text)}
 export function done(c,text,result=true){

@@ -20,6 +20,12 @@ export const rivals={
     intro:'She tests the weight of your sword with the toe of her boot. “I’d offer you the left hand,” she says, “but I need it to pull a pension.”',
   },
 }
+export function stakes(c,d){
+  if(!rivals[d.id]||!d.them) return ''
+  const guard=Math.max(0,Math.min(5,Math.floor(c.trait('guard'))))
+  const harm=Math.max(0,2*d.them-guard)
+  return ' '+harm+' harm '+(d.result?'on leaving.':'owed so far.')+(harm>=c.hp?' Fatal at current health.':'')
+}
 export function finish(c,d){
   const a=c.f.ferry
   c.move('listsLanding')
@@ -28,10 +34,10 @@ export function finish(c,d){
     a.beaten.push(d.id)
     if(d.id==='hal'||d.id==='pyke') {
       resolveWatch(c,d.id,d.disarmed?'disarm':'force')
-      return
+    } else {
+      a.clear=true
+      c.log(d.id==='rook'?'Tess spits river water into the mud. “Make your crossing, then. If anybody asks I’ll tell them how much trouble you were.”':'The deputy goes down hard. A steward runs out with a handkerchief while you turn the capstan. The chain disappears slowly into the water.')
     }
-    a.clear=true
-    c.log(d.id==='rook'?'Tess spits river water into the mud. “Make your crossing, then. If anybody asks I’ll tell them how much trouble you were.”':'The deputy goes down hard. A steward runs out with a handkerchief while you turn the capstan. The chain disappears slowly into the water.')
   } else {
     if(d.round>=3&&d.result!=='concede') c.xp('blade')
     c.log('You step back, your arms numb from the impacts. The crowd makes room. You can try again or settle matters another way.')

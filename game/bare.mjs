@@ -64,7 +64,7 @@ function page(c,add){
   show('off','Stop looking after work','Hide all these scenes. Resume at High Drovers’ Road.',()=>silent(c))
 }
 export default {
-  id:'bare',title,needs:['path'],tests,
+  id:'bare',title,needs:['path','lists'],tests,
   guide:{at:'pass',text:'At the hiring wall you can take half a place beside Mave. Optional scenes of violence, hunger and death follow ordinary day work.'},
   init:()=>({pay:0,worked:{},saw:{}}),
   scene(c){

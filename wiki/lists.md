@@ -48,7 +48,9 @@ These moves each work **once per bout**. The Three-knot sash and the Sword of th
 
 Take the road from the fencing yard or Orr Ferry. You get four crossings to carry a displaced settlement and its goods. You can leave and come back. Only casting off uses a crossing. Get the weight within capacity and the balance within tolerance. Loading on the left raises balance. The current changes each trip. A light boat can shift its stone ballast.
 
-Haul increases capacity. Sail widens tolerance. Tess and her mate add two capacity on later trips. A second barrier goes down before the third trip. There are ways through both without combat. On the river and in the night watch, every touch you concede costs two health at the end of the bout, even when you concede or win. Guard reduces the hit.
+Haul increases capacity. Sail widens tolerance. Tess and her mate add two capacity on later trips. A second barrier goes down before the third trip. There are ways through both without combat.
+
+On the river and in the night watch, every touch you concede costs two health at the end of the bout, even when you concede or win. Guard reduces the total once. Check the hint on a move for the harm you’ll owe after the exchange at your current Guard.
 
 ## Connections
 

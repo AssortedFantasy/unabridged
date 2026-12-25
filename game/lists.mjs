@@ -251,14 +251,14 @@ function roundActions(c,add,d){
     const blocked=cost>d.air
     add(key,name+' ('+delta(-cost)+')',{group:specials.includes(key)?'Blade · once each per bout':'Exchange',hours:r.result?1:0,
       disabled:blocked?'Need '+cost+' breath.':undefined,
-      hint:hint+(blocked?'':' '+status(r)+(r.result?' · '+r.result:''))},()=>{
+      hint:hint+(blocked?'':' '+status(r)+(r.result?' · '+r.result:'')+ferry.stakes(c,r))},()=>{
         f.duel=r
         if(r.disarmed) c.log('You carry the steel out of their hand. For a beat you are holding both swords.')
         c.log(moves[key][0]+' against '+moves[foe][0]+'. '+status(r)+'.'+(Math.abs(r.ground)>=4?' Someone goes over the rail!':''))
         if(r.result) finish(c,r)
     })
   }
-  add('salute','Concede the bout',{hours:0,group:'Seconds'},()=>{
+  add('salute','Concede the bout',{hours:0,group:'Seconds',hint:ferry.stakes(c,{...d,result:'concede'}).trim()},()=>{
     f.duel=null
     if(ferry.rivals[d.id]) {ferry.finish(c,{...d,result:'concede'});return}
     c.move('listsYard')
@@ -334,6 +334,7 @@ export default {
     {name:'blade school at the barrier',steps:[cup,'wear:listsSword','go:listsLanding',play('ferry challengerook seize short cross cut')],check:c=>c.f.ferry.beaten.includes('rook')},
     {name:'river lease',steps:crossing,check:c=>c.done('lists:boats')&&c.done('lists:midwife')&&c.done('lists:deeds')&&c.f.ferry.run===3},
     {name:'night watch',steps:[crossing,'wear:listsWrit','go:listsYard',play('bea turn cut'),'go:listsLanding',play('watch investigate settle settle')],check:c=>c.done('lists:restraint')&&c.has('listsWatch')},
+    {name:'a bruising watch victory',steps:[crossing,'go:listsYard',play('bea turn cut'),'go:listsLanding',play('watch challengehal butt heave heave dart butt rest turn')],check:c=>c.f.ferry.record[0]==='force'&&c.hp===16},
     {name:'seven schools',steps:[start,play('vale cut dart butt heave kel cut cut dart rest dart dart butt rest heave heave rest rest nettle butt rest heave heave heave fia turn turn back back turn cut equipbea')],check:c=>c.done('lists:master')&&c.f.school==='bea'},
     {name:'the free school',steps:[cup,play('commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run shade turn turn turn')],check:c=>c.has('listsSword')&&c.has('listsSash')&&c.done('lists:teacher')&&c.done('lists:truce')},
     {name:'a private bridge',steps:[cup,play('warden shade heave cut heave')],check:c=>c.done('lists:warden')&&c.done('lists:alone')},

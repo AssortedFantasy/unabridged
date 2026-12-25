@@ -46,9 +46,9 @@ The beam and the middle pan can’t be stopped. Look in on the room above the pr
 
 ### The ferry
 
-Nobody gets all three people out. Equip a rope before stepping forward. Haul 2 or experience as a guide also lets you use a carried rope. Launching the Pikes’ boat, piloting a ship or Sail 2 counts as experience. Look for an equipped knife or blade if you’re going for Sis.
+Nobody gets all three people out. Equip a rope before stepping forward. Haul 2 or experience as a guide also lets you use a carried rope. Launching the Pikes’ boat, piloting a ship or Sail 2 counts as experience. To cut Sis free, have a knife, sword, axe or other blade in hand. The prompt before you commit tells you whether you have a cutting edge or a lever.
 
-- Start with Bo. With a line, throw it to Sis. With Might 2, military experience or a fighting calling, you can force the lip up for Lotta at a cost of 6 health before Guard.
+- Start with Bo. With a line, throw it to Sis. A spear, wooden staff or pole such as [Tess’s ferrypole](lists.md) can lever the boat off Lotta for 2 health before Guard. With Might 2, military experience or a fighting calling, you can force the lip up without a lever for 6 health before Guard.
 - Start with Sis. With an edge or a cutpurse’s hands, you can get her out for 3 health before Guard. With a line you can go on to Lotta. You must survive the first move to make the second.
 - Start with Lotta. A guide or a recognised person can get help with the bar for Bo. A guide or someone with an edge can also point the helpers towards Sis. Keepers of open doors, witnesses and friends of the Pikes who’ve had supper are recognised.
 

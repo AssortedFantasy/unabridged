@@ -1,4 +1,4 @@
-import {options,weapon,visible,rich,risk,hard,turn,done} from './common.mjs'
+import {options,visible,risk,hard,turn,done} from './common.mjs'
 
 // No staging a rescue by taking three days to buy supplies in the middle.
 // Freeze the crew's recognition and the line they can *see* when you step
@@ -8,6 +8,13 @@ export function pier(c) {
 }
 const trained=c=>c.job==='ford'||c.done('grief:launch')||c.done('sail:pilot')||c.trait('sail')>=2
 const held=c=>c.has('rope')&&(c.wears('rope')||trained(c)||c.trait('haul')>=2)
+function kit(c){
+  const tools=['hand','offhand'].map(k=>c.items[c.state.gear[k]]?.tags||[])
+  return {
+    edge:c.job==='palm'||tools.some(tags=>tags.some(t=>['knife','blade','sword','axe'].includes(t))),
+    lever:tools.some(tags=>tags.includes('pole')||tags.includes('spear')||tags.includes('staff')&&tags.includes('wood'))
+  }
+}
 const list={b:'Bo',s:'Sis',f:'the ferrywoman'}
 const names=s=>[...s].map(k=>list[k]).join(' and ')
 const all='bsf'
@@ -37,7 +44,7 @@ function grip(c) {
   f.river={
     guide:trained(c),line:held(c),hard:hard(c)||c.trait('might')>=2,
     recognised:c.job==='house'||c.job==='oath'||visible(c)||c.done('grief:supper'),
-    edge:weapon(c)||c.job==='palm'
+    ...kit(c)
   }
   const a=f.river
   const start=a.guide?'He sees a pilot coming and hands over the bar. You feel straight away that it has about ten times the weight on it it ought to have.':
@@ -50,15 +57,16 @@ function grip(c) {
 export function river(c,add) {
   const f=c.f,pick=options(add,'At the draw ferry')
   if(f.part==='step'){
-    pick('in','Get past him','Commit now with the kit you have. '+wait+' Even if you can get two out somebody will die.'+(c.has('rope')&&!held(c)?' To throw a rope, wear it first.':''),()=>grip(c))
+    const tools=kit(c)
+    pick('in','Get past him','Commit now with the kit you have. '+wait+' Even if you can get two out somebody will die.'+(c.has('rope')&&!held(c)?' To throw a rope, wear it first.':'')+(tools.edge?' You can cut cloth.':' No cutting edge ready.')+(tools.lever?' You have a lever.':''),()=>grip(c))
     pick('high','Keep back on the high step','No chance to help. Watch until the boat turns.',()=>take(c,'','There are several of you there by the time they get a purchase on the side. One man finds it necessary to count out loud every time he comes to the top of a breath.'))
     return
   }
   const a=f.river
   if(f.part==='bar'){
-    pick('bo','Put the bar under Bo','Get him clear.'+(a.hard||a.line?' A chance at one more.':' The women will drown.'),()=>{
+    pick('bo','Put the bar under Bo','Get him clear.'+(a.lever?' Use the shaft to lift the boat off Lotta.':a.hard||a.line?' A chance at one more.':' The women will drown.'),()=>{
       const s='He’s got his chin over on the dry part of the boards. You catch a piece of him between the bar and the quay, a roll of soft flesh under the arm, and for the first time you hear his voice. It is girlishly high.'
-      if(!(a.hard||a.line))return take(c,'b',s)
+      if(!(a.hard||a.line||a.lever))return take(c,'b',s)
       f.out='b';turn(c,'second',s+'\n\nHe wants to go back in. It takes every bit of your spare strength keeping his head down on the stones.')
     })
     pick('sis','Reach for the girl',a.edge?'You can cut her free. '+risk(c,3)+(a.line?' You can try for Lotta.':' The others will drown.'):'You have no bare edge to cut the hem. Her weight will pull you clear of Bo. '+risk(c,5),()=>{
@@ -75,7 +83,10 @@ export function river(c,add) {
     })
     return
   }
-  if(f.out==='b'&&a.hard)pick('press','Force the copper lip up','Lotta can get her head free. Sis will drown. '+risk(c,6),()=>{
+  if(f.out==='b'&&a.lever)pick('lever','Wedge the shaft under the lip','Lift the ferry off Lotta. Sis will drown. '+risk(c,2),()=>{
+    c.hurt(2);take(c,'bf','You drive the shaft in beside her ear. The man takes your end from you. “Further down,” she says, quite distinctly. He moves one hand the width of a thumb. Another inch and she can get her chin over the step.')
+  })
+  else if(f.out==='b'&&a.hard)pick('press','Force the copper lip up','Lotta can get her head free. Sis will drown. '+risk(c,6),()=>{
     c.hurt(6);take(c,'bf','The men are looking at your hands, waiting for the skin to split further up the arm. You get somebody’s shoulder under there. Then Lotta just steps out.')
   })
   if(a.line&&f.out!=='f')pick('loop',f.out==='b'?'Throw the loop over Sis':'Get the loop to Lotta',f.out==='b'?'Lotta will drown. Spend the rope.':'Bo will drown. Spend the rope.',()=>{

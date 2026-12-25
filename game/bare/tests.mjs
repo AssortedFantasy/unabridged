@@ -9,6 +9,7 @@ const mine=start+' @mine +ore edge ore watch'
 const past=(p,k,j)=>'path:past path:past'+p+' path:train'+k+' path:take'+j
 const hired=p=>p+' '+start+' +oil edge split @market @green +spin edge split @market @quay @free edge curtain six'
 const play='@quay @market @green @inn edge someone'
+const pole='@green @listsYard @listsLanding lists:ferry lists:promise lists:loadscull lists:side lists:loadmid lists:cross lists:loadfamily lists:side lists:loadren lists:loadcutters lists:cross lists:law lists:loadgrain lists:loaddeeds lists:side lists:loadpress lists:cross wear:listsPole @quay @market @pass notice hire @market @quay +fish edge fish in'
 export default [
  {name:'The word for the road',steps:[...route(start,'+oil edge split'),{id:'bare:palm',answer:'Occur'},...route('+oil edge split palm edge oil +oil edge split palm +oil edge split palm +oil edge split +oil')],check:c=>c.f.walkWord==='Occur'&&c.f.claps===4&&!c.f.handHere&&!c.f.slip},
  {name:'The other side',steps:route(past('mill','craft','join'),start,'+oil edge oil edge shape'),check:c=>c.f.beam==='handle'&&c.f.saw.shape==='watched'},
@@ -21,6 +22,8 @@ export default [
  {name:'A fight',steps:route(start,'@market @green +bake edge bake bread takeBlow'),check:c=>c.f.saw.bake==='blood'},
  {name:'A guide',steps:route(past('field','wild','ford'),quay,'ferry outward @market @green @inn edge meeting'),check:c=>c.f.saw.fish==='sf'&&c.f.saw.meeting==='inside'},
  {name:'At the steps',steps:route('path:past path:pastsiege wear:rope',quay,'bo loop'),check:c=>c.f.saw.fish==='bs'&&!c.has('rope')},
+ {name:'Tess’s pole can lift a ferry',steps:route(pole,'bo lever'),check:c=>c.f.saw.fish==='bf'&&c.hp===18&&c.wears('listsPole')},
+ {name:'Tess’s pole cannot cut a hem',steps:route(pole,'sis'),check:c=>c.f.saw.fish==='none'&&c.hp===15},
  {name:'Kept his sister',steps:route(start,'@market buy:rope wear:rope wear:knife @quay +fish edge fish in sis loop'),check:c=>c.f.saw.fish==='sf'&&c.hp===17},
  {name:'An hour',steps:route('path:past path:pastsiege',quay,'bo wait @market @green @inn edge meeting'),check:c=>c.f.saw.fish==='b'&&c.f.missed},
  {name:'No reply',steps:route(mine,'@pass rest @mine goDown'),check:c=>c.f.saw.ore==='late'},
