@@ -1,0 +1,20 @@
+# Unabridged
+
+A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By breakfast his belongings have walked away. The brass key is yours.
+
+**Play** by opening [Unabridged.html](Unabridged.html) in a modern browser. To rebuild, run `node build.mjs`. Or run `node server.mjs` and visit [the local game](http://127.0.0.1:8080). Development needs Node 24 and no packages. Progress saves in this browser. Export from **Saves** before moving the file or changing browsers.
+
+## Where to start
+
+| Task | First stop |
+| --- | --- |
+| Understand the project | [Creative and engineering values](AGENTS.md) |
+| Find a location, item, deed or related system | [Search guide](INDEX.md) · `node find.mjs place:fen`, `node find.mjs deep` |
+| Write a branching adventure | [Short form](STORY.md) and [the opening mystery](game/key.mjs) |
+| Design a new system | [Author contract and starting map](AUTHOR.md), [far roads](game/atlas.mjs) |
+| Run one adventure | `node check.mjs key --only` · [replays, debugging and coverage](TESTS.md) |
+| Change shared rules or saves | [Engine](engine.mjs) · [compatibility tests](tests/replay.test.mjs) |
+| Change the reading interface | [Browser app](app.mjs), [layout](index.html), [styles](style.css) |
+| Change packaging | [Module discovery](world.mjs), [local server](server.mjs), [offline build](build.mjs) |
+
+Each top-level `game/*.mjs` is an adventure. Its private helpers live one level deeper. The browser and test runner use the same actions. Run `node check.mjs` before shipping the whole world. Successful runs are silent.

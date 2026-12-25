@@ -3,7 +3,7 @@ Single file game/yourid.mjs. A line per choice. Use straight JS per AUTHOR.md fo
 
 ```js
 import {story} from '../story.mjs'
-export default story('rain','The Fool of Rain',`
+export default story('rain','The Fool of Rain',String.raw`
 +rnHat|Rain hat|Still wet.
 >rnMill woods|Rain Mill|The sails go round only when you blink.
 @rnMill|The miller

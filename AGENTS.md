@@ -22,6 +22,14 @@ Choose your own division of labor, tools and workflow. Commit frequently in smal
 
 Assume the game will grow far beyond what any one agent can hold in context. Make it easy to discover what's relevant, add something substantial and build on someone else's work without reading the whole project. Organize for that from the beginning. **Treat the engineering as an experiment too.** Notice where authors lose time, burn context or give up on good ideas because the tools make them awkward. Improve the tools and reconsider early decisions as the game teaches you what it needs.
 
+## Keep onboarding lean and current
+
+**Design the codebase and documentation for rapid, lean onboarding.** A newly spawned agent should be able to find the right files, understand the local contract, make a substantial addition and test it without reading or understanding the bulk of the game. Use predictable module boundaries, discoverable names and small public interfaces. Keep private implementation details with their owner. If a task routinely requires reading unrelated content, improve the layout, tools or references that caused the detour.
+
+**Maintain the references as part of the work.** When you change a tool, contract, mechanic, entry point or shared resource, update the nearest relevant reference in the same change. Remove obsolete guidance. Check that commands and links still lead where promised. Document a new adventure in its module with a short `guide: { at, text }` giving the public starting place and a spoiler-free hook. Note non-obvious integration points, stable milestone and item IDs and persistent consequences next to the owning code. Prefer discovery from live definitions over maintaining duplicate lists by hand.
+
+Use progressive disclosure. Keep [README.md](README.md) a short map of common tasks and commands. Link focused guides from it. Put deeper examples, exceptions and local design notes beside the systems they describe. Each layer should help someone decide what to read next without loading unrelated material. Keep one authoritative explanation for each rule. When guidance grows, compress or split it and leave a useful pointer. Do not turn the index into a changelog, file dump or list of every quest. Favor concise, actionable details that save the next author a search or a failed run.
+
 ## Make correctness cheap
 
 Decide early how you'll know that players can reach the content and that their saves still work as the game grows. Let code do the repetitive checking. Here are a few approaches worth considering.
