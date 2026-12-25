@@ -70,6 +70,9 @@ export function barScene(c){
 export function barActions(c,add){
   const f=c.f,s=f.shift
   if(!s){
+    if(c.done('village:housebeer')&&f.villageDay!==c.day)move(add,'account','Collect Ada’s small beer','Two bottles on the Malt End account, once a day.',()=>{
+      f.villageDay=c.day;c.give('villageMalt',2);c.log('Nettle makes two little marks in the third column and slips you a bottle for each pocket.')
+    })
     move(add,'start',f.feast?'Serve the feast':'Take a shift',f.feast?'Six guests in eighteen beats.':'Four guests in thirteen beats.',()=>fill(c),{hours:3})
     if(!f.feast)move(add,'spread','Lay on a feast','Serve six. The loaves and a full room await you until your next shift.',()=>{
       f.feast=true;c.log('You split the fish open and tuck a fillet into each loaf. The smell brings the cat down from the rafters.')
@@ -115,6 +118,10 @@ export function barActions(c,add){
 }
 
 const news=[
+  ['village:ada','Ada Soot','Nettle takes down an old wooden drawer she keeps above the door. She has lined it with a bit of flannel. The younger people ask what it’s for. The older people tell them.','net','bread'],
+  ['village:union','The shirt makers','For a few minutes there’s a great deal of talk about who earns what. By the end of the evening the potboy has asked for a rise and got it.','lin','cloth'],
+  ['village:married','The new household','Someone teaches you the proper way to twist an apple stalk to see how many years you’ll be happy. You keep a thumb on the place where it might break.','oat','herb'],
+  ['village:all','The rescue boats','The boatman gives a quite dramatic account of how he held up the roof for two hours with one hand while you rowed. You keep your peace. He buys the table a round.','war','fish'],
   ['core:window','Kit’s saucepan','You balance an iron pan on your head. Beck tells you just where to cut the eye holes. The first time Kit wore it she went straight into the side of his oven.','oat','bread'],
   ['core:home','Rue’s first night back','Kit has made a list of questions in charcoal up both arms. Her mother starts at the left thumb. “Yes, I had a pony. No, she didn’t like me. No, I don’t think she had any brothers.” Late at night you see them at the elbow.','lin','wood'],
   ['core:post','The woodcutters’ mail','There’s been a letter from the grandmother of the woman who launders the sheets. It says a boy called Hubert will ask her to run away with him and she’s to do as she likes. A small boy rises, very pale, at the foot of the table.','net','ink'],

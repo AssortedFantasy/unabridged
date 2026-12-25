@@ -1,0 +1,54 @@
+# The families of Malt End
+
+From **Brackenford Green**, go to **Malt End** behind the bakehouse. You can look around and leave without taking the rate book. Once you take it, the six yards keep time while you travel. You can follow the neighbours through work, courtship, parenthood and old age, make a home of your own, or try to get a motion through the ratepayers’ meeting.
+
+## Play
+
+### Time and the book
+
+Your first day with the book is local day 1. Every world midnight advances the lane one day. A year lasts 56 days. **Spend time here** shows approaching births, banns and last illnesses. A season or a year takes two selections to confirm. **These skips pass time in every adventure.** You can return to the lane by the same road at any point.
+
+**Read the family book** for recent changes. It keeps 40 family events, 25 everyday entries and 24 graves. Visit the stones to claim a legacy or arrange a funeral. Near the end of a life, relief at home buys a little more time. Death is permanent. If you want to hear Ada Soot’s story in person, open **the clerk’s box** early.
+
+### The neighbours
+
+Use **Find a neighbour** for a list by yard. The hours on a person’s page give a sample day, with their current whereabouts above it. Night workers sleep late. Illness and mourning can keep people home. If someone is asleep, come back when they’re up. **Call on a house** also lets you repair a damaged roof.
+
+Talk once a day, bring a favourite gift for 3 trust or help at home. Heart plus speech 5 doubles trust from conversation. A trusted worker of rank 2 or more can teach you a skill and supply a sample of the trade.
+
+Arrange visits to change ties between two neighbours. A shared task gives 2 points, or 3 for a shared temperament or location or heart plus speech 4. Insults lower a tie by 3. Guile plus stealth 4 conceals your part. People also make friends and enemies on their own.
+
+Unattached adults outside the same family and within eighteen years of each other can start courting at a tie of 5. Earn trust 1 with either person to offer an introduction. They marry after four days unless something intervenes. Below 2 they may call it off. At −4 even a marriage can end. Free beds, savings, policy and the ages of children affect the next generation.
+
+Start lessons from age 10 with trust 1. Four lessons change an adult’s trade. Two in the same trade before age 18 guide a child’s choice. Starting over loses previous lessons. A mentor in the trade at trust 2, a natural aptitude or the relevant skill and trait at 4 doubles a lesson. Most people retire at 70.
+
+### Keeping house
+
+Visit **Long Cottage** to lease it for 8 coin or do the repairs with two wood and a cloth. Two beds are available for family. Build a loft for two more. A meal takes a main ingredient and optional seasoning. A seasoned meal leaves dinners you can pack for the road.
+
+Court an adult neighbour at trust 3. Take three different outings on separate days and reach trust 6 to propose. Bring a loaf and a cloth and leave room for any dependent children. You can also invite an established partner from another adventure. You can welcome a child from the parish on your own. With a partner you can plan for a baby in 21 days.
+
+Visit your children at ages 0, 3, 6, 10, 14 and 18 to start a new chapter each time. Earlier choices shape temperament. Missed chapters stay in the past. A grown child can work, move away and start a household. Use **Visit** on the child’s page for ordinary house calls, lessons and gifts.
+
+### The common purse
+
+Every seventh day workers contribute shifts equal to their rank, up to 20 in stock per trade. The **cooperative** exchanges two shifts for one delivery. Hire a new worker for 5 common coin and a spare bed. A shared tools workshop opens joint orders, including the Carrier’s shoes for speed and hauling.
+
+Weekly pay covers rates and living expenses. Every fourteen days workers pay rent. Winter raises costs. Check the accounts, give food or money, change the rate or invest in repairs. Storm damage encourages illness. The lane can recover without you.
+
+Every adult votes at the **ratepayers’ table**. Positive scores are yes votes. A strict majority carries. Appoint a trusted sponsor to influence friends and enemies. Address whole yards, feed the poorer voters, show your figures or bluff. Check the live tally after each speech. Failed motions can be tried again. A successful public works vote lasts until you’re ready to supply both materials and pay from the common purse.
+
+## Connections
+
+A partner or housemate at [the Firkin](inn.md) can share Long Cottage. Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
+
+## Spoilers
+
+### The clerk’s box
+
+- **What the brewer owes** — Ada normally dies on day 13. Call on her with a herb and a loaf to extend her life once. Hear her story and Em’s before settling. Cost the roof to open a repair option. Paying half the beer bill allows you to collect two bottles daily behind the Firkin bar. Return to the papers before Ada dies for one last visit.
+- **A place at the table** — Jo Trott and Harry Hurd start at tie 5. Talk to Jo, arrange a visit with Harry, introduce them and host the wedding with two bread. Give Bird cloth before opening the letters. Let her choose a letter and serve supper for the fifth chair. Once Bird turns eighteen the story survives only in drawings.
+- **Latch by latch** — Talk to Rill for the hook or walk the round between 21h and 5h. Settling the barley war lets you answer Tom’s roll. A memorial garden or watch rota is also possible.
+- **A hundred shirts** — The first cut starts the clock. Use remnants for free cloth. Check the seams before delivery unless you negotiated a sample fitting. A late or rejected order can sell locally. A strike needs food and support from another trade. Winning adds one shift per worker each week.
+- **A good character** — Examine the snuff box and hear Clem at trust 2 before closing the investigation. Call the weights man and Clem can become a locksmith.
+- **The day the Cut rose** — Lash on an outrigger with wood. For a full rescue with three spaces, take the hens, then the midwife, and return to the bakehouse. Fetch the old boatman, then the Pike chest, and return. Take the tools home on the last two strokes. Lift each load aboard before leaving its pier. The boatman gives you a tarred coracle and the tools secure storm drains. Only landed loads count.

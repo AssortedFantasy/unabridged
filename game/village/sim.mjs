@@ -149,12 +149,13 @@ function economy(c,at){
     tax+=charge;p.money+=wage-charge;worked++
     if(p.trade==='malt'||p.trade==='mud'||p.trade==='hawk')total+=2
     if(!f.jobs[p.trade])f.jobs[p.trade]=0
-    f.jobs[p.trade]=clamp(f.jobs[p.trade]+p.rank,0,20)
+    const extra=Number(c.done('village:union'))+Number(p.trade==='malt'&&c.done('village:cooper'))+Number(p.trade==='watch'&&!!f.flags.company)
+    f.jobs[p.trade]=clamp(f.jobs[p.trade]+p.rank+extra,0,20)
     if(p.rank<4&&roll(f,12)===0)p.rank++
     if(demand.length&&p.rank===1&&f.day-(p.hired||0)>21&&roll(f,15)===0)work(f,p,demand.shift())
   }
   f.fund=clamp(f.fund+tax,0,500)
-  total+=(kitchen?3:0)+(f.made.field?5:0)+(f.rule==='bread'?3:0)+(c.done('feast:haven')?2:0)
+  total+=(kitchen?3:0)+(f.made.field?5:0)+(f.rule==='bread'?3:0)+(c.done('feast:haven')?2:0)+(c.done('village:barrels')?2:0)
   f.food=clamp(f.food+total,0,80)
   for(const p of everyone){
     const expense=adult(f,p)?1+Number(pressure):0
@@ -216,4 +217,5 @@ export function tick(c,from,to){
   for(let d=Math.floor(from/24)+1;d<=Math.floor(to/24);d++)day(c,d*24)
   if(c.at==='villageEnd'&&(n!==c.f.lost||b!==c.f.born||w!==c.f.weds))c.log('New entries in the family book. '+c.f.book.slice(0,2).join(' '))
 }
+
 

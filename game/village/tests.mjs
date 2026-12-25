@@ -18,3 +18,13 @@ tests.push(
   {name:'A youth leaves the parish list',steps:[start,local('home rent care foster16 family17 parent0 rooms lane time'),skip,skip,local('lane home family17 parent1')],check:c=>c.done('village:grown')&&c.f.people[17].raised},
   {name:'A dinner on the road',steps:['go:green','go:market','buy:salt','go:green','go:villageEnd',local('start home rent kitchen putbread finishPotsalt wrap')],check:c=>c.has('villageLunch',2)}
 )
+tests.push(
+  {name:'Ada’s last afternoon',steps:[start,local('stories readmalt paper ada em offer sharebeer last')],check:c=>c.has('villageMalt',2)&&c.done('village:housebeer')},
+  {name:'Fifth chair',steps:['go:green','bake','spin','go:villageEnd',local('start register see8 talk pair tie10 match bells lane register see11 gift offercloth lane stories readbirds peg carter letter pack daughter table')],check:c=>c.done('village:five')},
+  {name:'A door in the night',steps:[start,local('register see16 talk lane stories readnight round hook names'), 'go:green','go:market','buy:oil','go:green','go:villageEnd','village:nightly'],check:c=>c.has('villageBell')},
+  {name:'Strike kitchen',steps:[start,local('stories readshirts order union feed others won')],check:c=>c.done('village:union')},
+  {name:'A better lock',steps:[start,local('register see9 talk lane stories readclem charge snuff'), 'go:green','go:market','buy:salt','go:green','go:villageEnd',local('lane register see9 gift offersalt lane stories clem hear expose')],check:c=>c.f.people[9].trade==='smith'&&c.has('villageLatch')},
+  {name:'All five in eight strokes',steps:['go:green','go:woods','wood','go:green','go:villageEnd',local('start stories readwater rise float launch pier2 aboard pier0 aboard land pier4 aboard pier1 aboard land pier3 aboard land')],check:c=>c.done('village:all')&&c.has('villageBoat')&&c.f.made.drain}
+)
+
+

@@ -39,7 +39,7 @@ Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordin
 
 Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. A perfect round can yield a **House cordial** for 5 health after you train the house vine. The **Fox Cup** gives luck and speech when carried offhand.
 
-A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends.
+A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends. A house account arranged with Ada and Em in Malt End provides two bottles of small beer a day behind the bar.
 
 ## Spoilers
 
@@ -65,3 +65,4 @@ To widen your choices, get a manifest at the office, use a key or Long Petal in 
 Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. Check the journal for supplies. Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court.
 
 After six deliveries the **Little blue flag** opens sailing between Orr Ferry, Lorn, Stillwater, Shingle Bay and the Lantern Sea. Hear the girl, find her brother at the thirteenth knight and return. Settle the pair in the snug for a charm, give them the boat for a pilot’s coat and free passage, or use the stolen mould for clay gloves.
+

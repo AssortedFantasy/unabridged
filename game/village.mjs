@@ -1,12 +1,16 @@
 // Brackenford Green → villageEnd. No simulation until village:book.
 // village:birth, :wedding, :hurd, :loss, :ada, :burial, :career. Day one
 // is the day a player opts in, then each world midnight advances the book.
+// :cottage :married :parent :grown :widowed cover the player’s family.
+// :speaker = two motions. Projects and stories use local result names
+// in office / stories. :housebeer and :cooper supply the Firkin.
 import {lane,life,alive,menu,act,open,weatherNow,person,age} from './village/common.mjs'
 import {tick} from './village/sim.mjs'
 import {street,houseCalls,register,doorstep,doorActions} from './village/calls.mjs'
 import {account,pages,calendar,timeActions} from './village/book.mjs'
 import {officeScene,office,coopScene,cooperative,workItems,offices} from './village/office.mjs'
 import {homeScene,homeActions,familyItems,domestic} from './village/home.mjs'
+import {storyScene,storyActions,storyItems} from './village/stories.mjs'
 import {tests} from './village/tests.mjs'
 const choose=act('Malt End')
 const views={
@@ -15,6 +19,7 @@ const views={
   office:['Sit with the ratepayers','Make policy, fund repairs and build public works.',officeScene,office],
   coop:['Visit the cooperative','Recruit workers, order goods or make equipment.',coopScene,cooperative],
   home:['Visit Long Cottage','Keep a home, court a neighbour and raise children.',homeScene,homeActions],
+  stories:['Open the clerk’s box','Ada’s last request, a strike, a flood and other family affairs.',storyScene,storyActions],
   book:['Read the family book','See births, weddings and deaths, keep a wake or claim a bequest.',account,pages],
   time:['Spend time here','Check what’s coming and let days or years pass everywhere.',calendar,timeActions],
   door:[null,'',doorstep,doorActions]
@@ -28,6 +33,9 @@ function scene(c){
   return 'Day '+f.day+' · '+w.season+' · '+w.kind+' · '+alive(f).length+' neighbours · '+f.fund+' coin and '+f.food+' food in common.\n\n'+f.news.slice(0,3).join('\n')
 }
 function actions(c,add){
+  if(c.hp<c.maxHp&&c.has('villageMalt'))choose(add,'malt','Drink Ada’s small beer (+4 health)','',()=>{
+    c.heal(4);c.log('The first mouthful is sour as a crab apple. The rest goes down very well.')
+  },{cost:{villageMalt:1},group:'Essentials'})
   if(c.hp<c.maxHp&&c.has('villageLunch'))choose(add,'eat','Eat a packed dinner (+7 health)','',()=>{
     c.heal(7);c.log('The cloth comes away from the crust. Something about the smell makes you want to go home.')
   },{cost:{villageLunch:1},group:'Essentials'})
@@ -50,7 +58,17 @@ export default {
   id:'village',title:'The families of Malt End',
   guide:{at:'green',text:'Take the rate book at Malt End and live among the families behind Brackenford Green.'},
   places:{[lane]:{name:'Malt End',links:['green'],desc:'Behind the bakehouse six yards open onto a narrow lane. A long cart passes close enough to the wall to scrape the whitewash off it.'}},
-  items:{...workItems,...familyItems},
-  init:()=>({...life(),...offices(),...domestic(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0}),
+  items:{...workItems,...familyItems,...storyItems},
+  init:()=>({...life(),...offices(),...domestic(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0,arc:''}),
+  journal(c){
+    const f=c.f
+    if(!f.day)return
+    const reminders=[]
+    if(f.bairn)reminders.push('Long Cottage expects a child on day '+f.bairn+'.')
+    if(f.stories.water?.run)reminders.push('A boat waits at the Cut in the clerk’s box.')
+    if(f.stories.shirts?.step===2&&f.stories.shirts.until)reminders.push('Shirt contract by day '+f.stories.shirts.until+'.')
+    if(f.stories.malt?.ada&&!f.stories.malt?.farewell&&person(f,1))reminders.push('Ada has about '+(f.people[1].end-f.day)+' days left.')
+    if(reminders.length)return 'Malt End day '+f.day+'. '+reminders.join(' ')
+  },
   tick,actions,scene,tests
 }
