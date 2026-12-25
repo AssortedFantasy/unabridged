@@ -64,7 +64,7 @@ function yard(c) {
       (f.buildings.includes(i)?' · '+w.work+' built':'')+'\n'+w.history),
     archive(f),
   ].filter(Boolean).join('\n\n')
-  if (f.menu==='choose') return [overview,'Walk a twelve-street ring. Neighbours are always connected. Side pipes offer shortcuts. Check the dial for grates, errands, caches, stories and guards. A flood costs the haul and 3 health.'].join('\n\n')
+  if (f.menu==='choose') return [overview,'Walk a twelve-street ring. Neighbours are always connected. Side pipes offer shortcuts. Check the dial for grates, errands, caches, stories and guards. A flood costs the haul and deals 3 damage before guard.'].join('\n\n')
   if (f.menu==='kits') return overview+'\n'+kits[f.kit][1]+'\nYour choice stays until you change it. Each run also takes one packed supply. Excess gear drops at Twelve. Craft 4 gives a pin. Heart 4 adds one wax. Haul 2 adds one pocket. Lore 2 lets you mix known pairs in your pocket.'
   if (f.menu==='works') return [overview,'Every seal fits a different workshop. Send four chips and a little material down the pipe. Improvements stay on all rounds.',...f.buildings.map(i=>wards[i].work+' · '+works[i][0])].join('\n')
   if (f.menu==='stairs') return [

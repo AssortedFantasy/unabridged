@@ -25,7 +25,7 @@ export const citizens = [
     question:'Pill holds out a hand. There are seven rings on the little finger. “Those were good years, and I won’t say another word against them. But I want what Sofia wanted. A rat of our own on the city stair. Somebody to collect our letters in person.” The postmaster will have him back on condition he gives up his rings.',
     deals:[
       ['Pay for a city post','Put Pill back on the stairs. His messengers give one free leap each round.','You stand him in the morning queue. A man comes in with a great petition, sees Pill, goes home and comes back with a smaller one. The rings are melted down for stamps.'],
-      ['Keep the wedding rings','Pill will carry a bottle from the end of each round into the next.','He threads the rings onto a chain, runs it across the stream and hangs a little basket from it. You stay to try out the new service. Along with the receipt comes a photograph of a smiling woman in a high hat.'],
+      ['Keep the wedding rings','Pill will carry the first item left in your pocket to the next round, unless you use a cold shelf.','He threads the rings onto a chain, runs it across the stream and hangs a little basket from it. You stay to try out the new service. Along with the receipt comes a photograph of a smiling woman in a high hat.'],
     ],
   },
   {
@@ -59,7 +59,7 @@ export function instructions(r) {
     'Have water at '+dial(j.home)+' and one linked street on a wash beat (before the pools move).',
   ][j.id] : ''
   const next=[3,6,9][r.train.length]
-  return [job, r.city && (next ? 'City train · Couple the carriage at '+next+'. Finish at Twelve. The cat can be bound or driven off.' :
+  return [job, r.city && (r.brake ? 'Brake set. Surface through a grate or on suds to bring the train home.' : next ? 'City train · Couple the carriage at '+next+'. Finish at Twelve. The cat can be bound or driven off.' :
     'Three carriages coupled. Return to Twelve and pull the city brake before climbing out.')].filter(Boolean).join('\n')
 }
 function note(c,r,p,free) {

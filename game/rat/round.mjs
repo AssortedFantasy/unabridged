@@ -64,8 +64,9 @@ export function descend(c,index,city = false) {
     r.gentle=true
   }
   if (f.lost?.ward === index) {
-    r.rooms[f.lost.at].bag = true
-    r.rooms[f.lost.at].goods.push(...f.lost.goods)
+    // A wreck stays where the string broke. A locked nut on the same
+    // street still has its own cargo, and loose goods still wash past.
+    r.rooms[f.lost.at].wreck = f.lost
     f.lost = null
   }
   if (f.spare) { tuck(r,f.spare); f.spare='' }
@@ -93,10 +94,10 @@ export function descend(c,index,city = false) {
 export function abandon(c,cause) {
   const f = c.f, r = f.run
   if (!r) return
-  f.lost = {ward:r.ward,at:r.at,goods:r.hand.slice(0,2)}
+  f.lost = r.hand.length||r.haul.length ? {ward:r.ward,at:r.at,goods:r.hand.slice(0,2),cargo:r.haul[0]||''} : null
   f.run = null
   f.menu = ''
-  c.log(cause+' The washerwoman reels in a limp rag and two glass eyes. A cache remains at '+dial(r.at)+' in '+wards[r.ward].name+'.')
+  c.log(cause+' The washerwoman reels in a limp rag and two glass eyes.'+(f.lost?' A cache remains at '+dial(r.at)+' in '+wards[r.ward].name+'.':' Nothing in the pockets to salvage.'))
 }
 function leave(c,washed = false) {
   const f = c.f, r = f.run, ward = wards[r.ward]
@@ -138,7 +139,7 @@ function leave(c,washed = false) {
   c.log([
     'Back in your own skin. The tailor measures you twice, just in case.',
     r.seal && (first?'The '+ward.seal+' drops into its bed in the great brass plate. A building can go up in the Yard.':'Another cast of the '+ward.seal+' goes to the city museum.'),
-    r.gentle && r.seal && 'A friendly face waits for you now on the tenants’ stairs.',
+    r.gentle && r.seal && 'The keeper will leave Six open for you on future visits.',
     r.coins+' chips for the Yard, '+cash+' coin for you.'+(r.haul.length?' Cargo: '+r.haul.map(k=>c.item(k).name).join(', ')+'.':''),
     r.saved && word(r.saved)+' put by for your next expedition.',
   ].filter(Boolean).join(' '))
@@ -177,7 +178,7 @@ export function streetScene(c) {
     w.danger, 'Wash in '+beats(r)+' · '+(r.dir===1?'clockwise':'backwards')+'.',
   ].join('\n')
   if (r.view==='rules') return [
-    'You are a clockwork rat. Twelve streets form a ring. Walk, crawl through pipes, or throw straight along either. At zero wax or beats the puppet sinks. Lose this haul and 3 real health. Grates or suds bring you up with everything, even without a seal.',
+    'You are a clockwork rat. Twelve streets form a ring. Walk, crawl through pipes, or throw straight along either. At zero wax or beats the puppet sinks. Lose this haul and take 3 damage before guard. Grates or suds bring you up with everything, even without a seal.',
     'Walking, fighting and working each take one beat. Every fourth beat costs an hour and washes loose chips, gear and pools one street along. Look at the dial to see where. Menu actions, taking and dropping gear cost nothing. Surface rest and food can’t mend wax.',
     'Your move first. Bite and fire burn the street next. Then the guards act. The first beat in a street winds up a guard. A ready guard strikes every other beat. Dodge to spend its strike. You can always walk away. Pursuers can follow into empty streets.',
     'Ink or soap lets you work under a guard. Silk binds for the throwing beat and two more. Clear the keeper entirely to take a seal. Bubbles and trapdoors carry your whole haul. A nut holds glass, chips and a parcel of trade goods.',
@@ -274,6 +275,16 @@ export function streetActions(c,add) {
       c.log('You tuck away '+taken.map(word).join(', ')+'.')
     },'Finds')
   }
+  if (p.wreck) {
+    const {goods,cargo}=p.wreck
+    const contents=[...goods.map(word),...(cargo?[c.item(cargo).name]:[])].join(', ')
+    free('recover','Recover your lost cache',contents+'. Excess gear drops here. Surface to keep cargo.',()=>{
+      for(const item of goods)tuck(r,item)
+      if(cargo)r.haul.push(cargo)
+      p.wreck=null
+      c.log('You find the knot you tied with your old hands. Inside the lining of the coat you find '+contents+'.')
+    },'Finds')
+  }
   if (p.coins || p.bag) free('loot','Collect '+p.coins+' chips'+(p.bag?' and cargo':''),'Spend chips in the Yard. Every three brought home pay a coin too.',()=>{
     r.coins+=p.coins
     p.coins=0
@@ -302,12 +313,12 @@ export function streetActions(c,add) {
     if (p.task) fixture(c,r,act,screen)
     errands(c,r,act,free,tuck)
   }
-  if (c.has('ratKey') && p.task!=='bell') act('key','Turn the hairpin key','Reverse the wash from any street.',m=>{
+  if (c.has('ratKey') && (p.task!=='bell'||!quiet(r,at))) act('key','Turn the hairpin key','Reverse the wash from any street.',m=>{
     r.dir*=-1
     m.push('The Company hears the little click and reverses the drum.')
   },'Clockwork')
   act('pace','Let a beat pass','Stand still. Guards act and the wash advances.',m=>m.push('Tick.'),'Clockwork')
-  free('bail','Cut the string and flee','Lose the haul and 3 real health. Leave a cache for next time.',()=>{
+  free('bail','Cut the string and flee','Lose the haul and take 3 damage before guard. Up to two pocket items and one trade good stay here until your next visit.',()=>{
     abandon(c,'You let go.')
     c.move('ratYard')
     c.hurt(3)

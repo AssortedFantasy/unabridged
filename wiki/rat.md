@@ -8,7 +8,7 @@ You enter at **Twelve**. Walk in either direction around the dial or take the si
 
 A new rat has 10 wax and usually 24 beats. Moving, fighting and working each cost a beat. Every fourth beat costs an hour and washes loose chips, gear and pools one street in the direction shown. Your rat stays put. Picking things up, opening menus and reading the dial are free. Rest restores your own health but cannot mend your puppet.
 
-Climb out through any grate, including Twelve, or escape on suds. You keep your haul even if you leave without the seal. At zero beats or wax, or if you cut the string, you lose the haul and **3 real health**. This can knock you out. Look for a cache on the same street next time you visit that district. Another loss replaces the cache.
+Climb out through any grate, including Twelve, or escape on suds. You keep your haul even if you leave without the seal. At zero beats or wax, or if you cut the string, you lose the haul and take **3 damage before guard**. This can knock you out. Up to two pocket items and the first piece of trade cargo stay tied to the street where you sank. **Recover your lost cache** on your next trip to that district. The wash won’t move it. Another loss replaces it.
 
 ### Guards and gear
 

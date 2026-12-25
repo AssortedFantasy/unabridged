@@ -45,9 +45,9 @@ export function streets(r, n, details = false) {
   const p = r.rooms[n], foe = p.foe
   return [
     dial(n) + (details ? ' '+p.name : ''), p.grate && 'grate', p.guild !== null && ['kitchen','post','works'][p.guild],
-    p.task && fixtures[p.task][0], n === 6 && !r.seal && 'seal',
+    p.task && fixtures[p.task][0], n === 6 && !r.seal && !r.city && 'seal',
     p.pool && word(p.pool), foe && foes[foe.key][0] + (foe.snare ? ' bound' : foe.ready ? '!' : ''),
-    p.coins && p.coins + '¢', p.goods.map(word).join(', '), p.bag && 'cache', p.note && 'story', p.job && 'errand',
+    p.coins && p.coins + '¢', p.goods.map(word).join(', '), p.bag && 'cargo', p.wreck && 'lost cache', p.note && 'story', p.job && 'errand',
   ].filter(Boolean).join(' · ')
 }
 
