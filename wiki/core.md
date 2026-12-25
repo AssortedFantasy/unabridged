@@ -132,6 +132,12 @@ Both endings take three hours and let you harvest the trees again.
 
 The two cuts in the opening sequence give you enough ink for the first two mail runs.
 
+### Knights by post
+
+After the first delivery, help Kit answer Lio’s challenge on the green. Cross out one to three of the seven shields. The player who crosses out the last one loses the well. Each move goes with your next collection, and Lio’s answer arrives when you deliver to Beck. You can leave the game aside and still earn the usual pay.
+
+Cross out two, then two again to make Kit the winner. Her crew adds one rope to every young-bark harvest. To give Lio the well, cross out one, then three, then the last one. His plans add one ink to each gall harvest. The winner keeps the well.
+
 ### A permanent fishing run
 
 If you turn the trout upriver in [The drowned railway](deep.md), the good catch at Orr Ferry lasts all day. **Fish off the steps** now yields 3 fish, or 4 at Wild 4. The separate **Net the new tributary** action yields 2 fish in the same time.

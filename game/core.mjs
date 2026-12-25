@@ -7,6 +7,7 @@ import {places as workshops,goods as products,initWork,workScene,workChoices,wor
 import {replays} from './core/replay.mjs'
 import {boar,rewards,initSupper,innScene,innActions,innJournal,recognition,room,contactHint} from './core/boar.mjs'
 import {title as workplace} from './core/goods.mjs'
+import {postScene,postNote,moves,collect,openLetter} from './core/letters.mjs'
 const places = {
   inn: {
     name: 'The Fox and Firkin', links: ['green'],
@@ -183,7 +184,7 @@ function scene(c) {
   const f = c.f
   if (c.at === 'green') {
     if (f.end === 'home') return 'A woman in a green apron is helping the little knight nail a visor onto her saucepan. They squint the same way.'
-    if (f.end === 'post') return 'Every child on the green has a letter from the past tucked into a stocking. Beck has three.'
+    if (f.end === 'post') return postScene(c)
     if (f.window) return 'The little knight waits on the well curb, her saucepan in her lap.'
   }
   if (c.at !== 'woods' || !f.roots.length) return
@@ -199,6 +200,7 @@ function scene(c) {
 function coppice(c,add) {
   const f = c.f
   if (c.at === 'green') {
+    if (f.end === 'post') moves(c,add)
     if (!f.roots.length) add('helm','Challenge the saucepan knight',{group:'On the green',hint:'Ask about the oaks in Hartwood.'},()=>{
       f.roots = [8,12,16].map(age=>c.hour+2-age)
       c.xp('blade')
@@ -256,15 +258,12 @@ function coppice(c,add) {
   if (f.end === 'post' && !f.mail && f.last !== c.day) add('collect','Collect letters from Rue',{group:grove,cost:{ink:1},hint:'Deliver to Beck on the green for 8 coin.'},()=>{
     f.mail = true
     f.last = c.day
-    c.log(c.pick([
-      '“We found the river. It’s very little here. I can span it with a hand.”',
-      '“Ask the red-haired woman at the mill if her name is still Agnes. If so, her uncle’s well and expects to be married.”',
-      '“Tell Kit the boy can walk again. He says he’ll fight her for the well.”',
-    ]))
+    collect(c)
   })
   ages(c).forEach((age,i)=>{
     const kind = crop(age)
-    const amount = (kind === 'wood' ? 4 : 1) + Number(f.end === 'home')
+    const extra=f.letters?.winner==='kit'&&kind==='rope'||f.letters?.winner==='lio'&&kind==='ink'
+    const amount = (kind === 'wood' ? 4 : 1) + Number(f.end === 'home'||extra)
     add('cut:'+i,'Cut '+oaks[i],{
       group:grove, disabled:age < 4 ? 'Needs '+(4-age)+' more rings' : '',
       hint:age < 4 ? 'New shoot.' : 'Take '+amount+' '+kind+'. Both neighbours gain four extra rings.',
@@ -281,8 +280,12 @@ function coppice(c,add) {
 
 const meet = ['go:green','helm','go:woods']
 const find = [meet,'cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
+const mailRun=['collect','go:green','deliver']
+const match=[find,'go:green','go:market','buy:iron','go:green','go:woods','post',mailRun]
+const nextBag=['rest','rest','rest','go:woods','cut:0',mailRun]
 function groveJournal(c) {
     if (c.f.mail) return 'Carry the letters from the old wood to Beck on the green.'
+    if (c.f.end==='post') return postNote(c)
     if (c.f.end || !c.f.roots.length) return
     if (c.f.window) return c.f.told ? 'Return to Hartwood with rope to rescue Rue or iron to keep the post open.' : 'Tell Kit on Brackenford Green where you found her mother.'
     return 'In Hartwood, grow the three oaks to open a door. '+door+'.'
@@ -290,7 +293,7 @@ function groveJournal(c) {
 export default {
   id:'core', title:'Brackenford', places:{...places,...workshops,[room]:boar}, items:{...items,...products,...rewards},
   guide:{at:'green',text:'Work a shift, learn a trade, or ask the saucepan knight about three oaks in Hartwood.'},
-  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0,supper:initSupper(),...initWork()}),
+  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0,letters:null,supper:initSupper(),...initWork()}),
   scene:c=>[workScene(c)||scene(c),innScene(c)].filter(Boolean).join('\n'),
   journal:c=>[groveJournal(c),workJournal(c),innJournal(c)].filter(Boolean).join(' '),
   bonuses:bonus,after(c,a) {shift(c,a);recognition(c,a)},tick:panTick,
@@ -323,6 +326,7 @@ export default {
       c.give('coin',8)
       c.xp('heart',2)
       c.log('Beck tucks the letters inside his shirt for the walk home. You earn 8 coin from the parish box.')
+      openLetter(c)
     })
   },
   tests: [
@@ -339,7 +343,11 @@ export default {
     {name:'Young bark makes rope',steps:[meet,'cut:0'],check:c=>c.has('rope')},
     {name:'Rescue Rue and harvest with the crew',steps:[find,'go:green','go:market','buy:rope','go:green','go:woods','home','cut:0'],
       check:c=>c.done('core:home') && c.has('ink',4)},
-    {name:'Keep the post running',steps:[find,'go:green','go:market','buy:iron','go:green','go:woods','post','collect','go:green','deliver'],
+    {name:'Keep the post running',steps:match,
       check:c=>c.done('core:post') && c.has('coin',14) && !c.f.mail},
+    {name:'Two deputies in different years',steps:[match,'shield:2',nextBag,'shield:2',nextBag,'go:woods','cut:0'],
+      check:c=>c.done('core:kit')&&!c.done('core:lio')&&c.has('rope',2)},
+    {name:'A step at the well',steps:[match,'shield:1',nextBag,'shield:3',nextBag,'shield:1',nextBag,'go:woods','cut:1'],
+      check:c=>c.done('core:lio')&&!c.done('core:kit')&&c.has('ink',3)},
   ],
 }
