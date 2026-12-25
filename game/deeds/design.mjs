@@ -1,6 +1,6 @@
 import {adj,arr,sites,current,rooms,cell,label,active,count,fittings,vacant,residents,staffed,
   tile,title,tags,hasAny,nav,link,pages,free,clamp,owned,mark} from './base.mjs'
-import {service as near,landing,clearLines} from './routes.mjs'
+import {service as near,landing,clearLines,reachable} from './routes.mjs'
 
 export const supplies={
   frame:['Wood or bamboo','wood timber hardwood softwood bamboo',2],
@@ -26,13 +26,6 @@ const filter=(c,group)=>Object.keys(c.state.bag).filter(k=>validItem(c,k)&&hasAn
 const roomName=(h,i)=>tile(i)+' · '+(h.plan[i].nickname?h.plan[i].nickname+' · ':'')+label(h.plan[i])
 const publicFront=i=>i>=6
 const sky=i=>i<=2 || i%3!==1
-function accessible(h,removed) {
-  const seen=new Set([7]),todo=[7]
-  for(const i of todo) for(const n of adj(i)) if(n!==removed&&h.plan[n]&&!seen.has(n)) {
-    seen.add(n);todo.push(n)
-  }
-  return h.plan.every((r,k)=>!r||k===removed||seen.has(k))
-}
 const corner=(c,r)=>fittings(c,r,'art luxury tapestry flower plant ceramic glass')
 export function comfort(c,h,i) {
   const r=h.plan[i]
@@ -219,7 +212,7 @@ export function plan(c,add) {
     if(r.kind==='bed' && active(r)) link(c,add,'offer','Offer this room','applicants','Meet prospective tenants.','Residents')
     link(c,add,'alter','Replace this room','purpose','Existing walls are lost when you build. Furniture comes back to you.','Construction')
     if(i!==7) add('knock','Take down the walls',{hours:4,group:'Construction',hint:'Leaves an empty plot. Recovers furniture only.',
-      disabled:accessible(h,i)?'':'Would cut off another room'},()=>{
+      disabled:reachable(h,i)?'':'Would cut off another room'},()=>{
       reclaim(c,r); clearLines(h,i); h.plan[i]=null; nav(f,'layout'); c.log('For a little while the sky hangs in a room in which it was never welcome.')
     })
   }

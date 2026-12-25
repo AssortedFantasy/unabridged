@@ -1,5 +1,5 @@
 import {inner,step,door,here,teeth,wild,alive,residents,noise,say,label,seq} from './site.mjs'
-import {markHurt,injured,hit} from './hunt.mjs'
+import {markHurt,injured,hit,breach} from './hunt.mjs'
 
 // Short-lived flames still leave hot smoke. A shut, unsealed door holds most
 // smoke, a wet rag holds all of it. An open window gives it a way out.
@@ -33,7 +33,7 @@ export function weatherStep(g) {
       const downwind=g.wind>=3 && draft(g,j,i)
       smoke=Math.max(smoke,s.smoke-(e.hp?2:downwind?0:1))
       if(s.fire>=2 && (!e.hp||s.fire>=3) && (downwind||s.fire>=3||g.turn%4===0)) {
-        if(e.hp) e.hp--
+        if(e.hp) breach(g,e,1)
         else ignitions.push(i)
       }
     }

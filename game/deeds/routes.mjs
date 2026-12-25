@@ -10,7 +10,7 @@ const blueprints={
   panel:['padded partition',{cloth:1,wood:1},
     'Block noise and heat across a shared wall. A substantial door holds back smoke and beasts, but needs opening.'],
   arch:['covered gallery',{wood:2,rope:1},
-    'Connect distant rooms. Share light, heat, noise and access as though they adjoined. The gallery is open.'],
+    'Connect distant rooms. Share services, heat, noise and access as though they adjoined. The gallery is open.'],
   conduit:['service pipe',{iron:1},
     'Carry water, goods and heat but no footsteps. No new passage. Connects a workshop to a shop, a kitchen to a bed or a cistern to a bath.'],
   landing:['outside landing',{wood:1,rope:1},
@@ -29,6 +29,17 @@ export function service(h,i,kind) {
 }
 export const landing=(h,i)=>connections(h).some(v=>v.a===i&&v.type==='landing')
 export const protectedSide=(h,i)=>connections(h).some(v=>v.a===i&&v.type==='shutter')
+export function reachable(h,removed,deletedLine) {
+  const seen=new Set([7]),todo=[7]
+  for(const i of todo) {
+    const linked=connections(h).filter(v=>v!==deletedLine&&v.type==='arch'&&(v.a===i||v.b===i))
+    const access=adj(i).concat(linked.map(v=>v.a===i?v.b:v.a))
+    for(const n of access) if(n!==removed&&h.plan[n]&&!seen.has(n)) {
+      seen.add(n);todo.push(n)
+    }
+  }
+  return h.plan.every((r,k)=>!r||k===removed||seen.has(k))
+}
 export function clearLines(h,i) {
   h.lines=connections(h).filter(v=>v.a!==i&&v.b!==i)
 }
@@ -60,12 +71,13 @@ export function routes(c,add) {
     return
   }
   const j=f.other,line=linked(h,i,j)
+  const isolated=line?.type==='arch'&&!reachable(h,-1,line)?'The only way into a room. Build another route first.':''
   if(line?.type==='landing'&&!line.refuge) add('refuge','Agree on a meeting place',{group:'Escape route',hint:'Neighbours will hold a refuge on the '+endpoint(j)+' side in a siege. Replaces any earlier arrangement.'},()=>{
     for(const r of h.lines) r.refuge=false
     line.refuge=true
     c.log('You walk them round and point out the place twice. They make you say the directions back to them.')
   })
-  if(line) add('undo','Remove the '+blueprints[line.type][0],{group:'Alterations',hint:'No materials recovered. Restore the original arrangement.',hours:2},()=>{
+  if(line) add('undo','Remove the '+blueprints[line.type][0],{group:'Alterations',disabled:isolated,hint:'No materials recovered. Restore the original arrangement.',hours:2},()=>{
     h.lines.splice(h.lines.indexOf(line),1)
     c.log('The work leaves a mark where the plaster has dried round it.');nav(f,'routes')
   })
@@ -75,7 +87,7 @@ export function routes(c,add) {
     const badSide=type==='shutter'&&!(j===9&&i<3||j===10&&i%3===2||j===11&&i>=6||j===12&&i%3===0)
     const stop=badSide?'Choose an outside wall touching that room':
       h.miss>=2||h.landlord?.arrears>=6?'Settle the charge first':''
-    add(type,'Fit '+name,{group:'Alterations',cost,hours:Math.max(2,6-c.rank('craft')),hint:hint+(line?' Replaces existing work.':''),disabled:stop},()=>{
+    add(type,'Fit '+name,{group:'Alterations',cost,hours:Math.max(2,6-c.rank('craft')),hint:hint+(line?' Replaces existing work.':''),disabled:isolated||stop},()=>{
       if(line) h.lines.splice(h.lines.indexOf(line),1)
       h.lines??=[]
       const v={type,a:i,b:j}

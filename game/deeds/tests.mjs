@@ -9,6 +9,10 @@ const nine=[
   ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
 ]
 export const tests=[
+  {name:'Keep an isolated room on an overhead gallery',steps:[begin,run('rent out go:market buy:rope go:green yard salvage rescuewood rescuewood back layout tile3 routes connect7 arch home layout tile4 knock back layout tile3 routes connect7')],
+    check:c=>!c.f.houses.green.plan[4]&&c.f.houses.green.lines[0].type==='arch'},
+  {name:'Carry heat past a padded wall',steps:[begin,run('rent out go:market buy:iron go:green yard salvage rescuewood rescuecloth back layout tile4 routes connect3 panel connect7 conduit')],
+    check:c=>c.f.houses.green.lines.length===2},
   {name:'Deposit before purchase',steps:run('go:green office bank put5 back view bank draw5 back cash'),check:c=>c.f.reserve===0&&c.has('coin',2)},
   {name:'Spare bedroom',steps:[begin,run('cash stay sleep0 out')],check:c=>c.at==='green'&&c.trait('vigor')===4&&c.done('deeds:home')},
   {name:'A tenant buys the ground',steps:[begin,run('rent'),owner,owner,owner,

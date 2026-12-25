@@ -1,0 +1,56 @@
+# Under the Door
+
+In a [house you manage](deeds.md), choose **Check the marks on the sill**. Even a head lease or stewardship qualifies. The preview is safe. You can leave, prepare or choose another address.
+
+**One attack per save.** Beginning puts the house, the adults in it and your character at risk. A dead tenant or worker is gone for good. A bad wound can leave permanent penalties. Rooms can burn through. You cannot undo the attack by returning to the yard.
+
+## Before you begin
+
+Your strength starts at half your current health, rounded up, between 5 and 20 before experience bonuses. Get well and equip what you intend to use. The attack takes a snapshot of your skills and traits. Carry loose supplies separately. A worn rope won’t appear in the trip line options unless you take it off.
+
+Check your household. Only paid workers attend. Wounded tenants start weaker. A tenant who distrusts you may bolt at the first shout. Tea, working leases and comfortable rooms can make the difference. If you live alone, a neighbour reaches the hall before the pack arrives.
+
+Openings, outside paths, the pack and the nearest shelter vary. You can change the odds in advance.
+
+- On the house plan, open a room and choose **Alter doors, services and exits**. Build an outside landing with wood and rope. Agree on a meeting place there to fix the side where shelter will be waiting.
+- A padded partition starts shut and sealed. Iron shutters add six strength to an opening if there is one on that side. A gallery gives the pack the same shortcut it gives you.
+- Connect water to a distant room with a service pipe. A kitchen has a hot poker. A bedroom supplies cloth. A workshop provides scrap. A schoolroom or kitchen can sound a metal alarm.
+- A rug softens footsteps. Curtains give cover. Glass and crockery make a noise. Stock meals, medicines, workshop goods and repair credits in the estate.
+
+## Reading the house
+
+There’s no real-time clock. Each decision takes **six seconds**. Reading, turning pages and choosing a target are free. You act, then people move, the pack acts and the air changes. A prediction can change if somebody moves, makes a noise or shuts a door.
+
+B3 is the hall. N, E, S and W are outside. The plan marks you with an asterisk, other people with a plus and audible beasts with an exclamation mark. A quiet space can still be occupied. Check the broken path around the outside before committing to a way out.
+
+**Wait, Rest and other outside actions that spend time abandon the defence.** Anyone left inside has to face the remaining attack alone. To get out deliberately, go to the marked exit and use the action to reach shelter. A beast ready to bite will block the gate unless you can hide or stagger it. People with you who can walk will follow you through. Carry anyone who can’t.
+
+## Keeping people alive
+
+**Give orders or help** reaches the whole household. A shout draws attention. Tell one person quietly in the same room. Runners can take two steps. Joiners mend damaged barriers while holding. Nurses treat people in their room. A porter can bring a fallen neighbour along. A caller reaching safety cuts a minute off the wait.
+
+People making for shelter can open ordinary doors. A brace traps them on either side. Use **Doors and windows** and choose the opening to remove it. You can also reach through an open gap with rope. When someone falls, reach them before the countdown expires. A dressing, an estate remedy or two breath for pressure will get them up. Carrying pauses the countdown.
+
+A loud alarm brings help sooner. Stand your ground to guard others and recover breath. It absorbs up to two points from the first blow. A beast in reach can bite as you leave. Guard, hide or push it through an opening before you move.
+
+**Open your pack** to choose an effect, then a specific ingredient. You spend that item. **Search this space** uses loose objects and leaves installed furnishings intact. Fire can drive the pack off a route but spreads smoke. Stop the cracks with cloth or let air in through an outside opening. You can carry water to another room.
+
+## Connections
+
+- Experience with [hunting](hunt.md) can identify threats earlier. A [fencing champion](lists.md) hits harder. Winning the service lift run in [Twelve Towers](mask.md) lets you carry someone without losing breath.
+- Working as a [smith](fire.md) gives you one free hinge repair. A [mountaineer](crag.md) can reach through a gap without a rope. A [theatre company](stage.md) gives you a voice that seems to come from another room.
+- Your neighbours and local road improvements affect how quickly help arrives. [Weather](weather.md) affects smoke, fire and visibility of the wind. Check the plan.
+
+## Spoilers
+
+### What’s outside
+
+Gaunts follow loud noises. Rams knock three strength off an opening and pause. Slinks travel two spaces but avoid light. Finders smell blood on hidden people. Coalbacks leave embers under a roof and can cross flames unharmed. A dam can call another gaunt after the first bite.
+
+For a short evacuation, put a landing off a bedroom and agree on a refuge. A rope line comes with it. Get people moving, follow them through and check the gate. If there is cover there, Hold still can hide you long enough to get out. A quiet exit gives no protection to rooms left behind.
+
+### Afterward
+
+At zero strength the defence continues without you. Smoke or a leg injury costs one wild and one speed. A burn costs one craft and one focus. A hand injury costs one blade and one craft. Wounds also cost ordinary health. Your character survives.
+
+A room burnt through closes at strength one. Repair it to reopen, then rebuild to replace the damaged walls. A surviving tenant badly hurt can miss wages. A death ends the tenancy or job and can close off unfinished business. At the same house, **Look under the door** records who got out.

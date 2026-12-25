@@ -32,6 +32,18 @@ Each room holds two furnishings. Take equipment off first. Recover furniture by 
 - Keep noisy workshops and stables away. In a busy street the front row also gets noise. A rug, curtain or tapestry can stop it.
 - Make space for a parlour before you let a third room. Hire a housekeeper if you can cover wages.
 
+**Alter doors, services and exits** on a built square to name the room and connect it to another room or the outside. You can change a connection later, but the materials are spent.
+
+| Alteration | Practical use |
+|---|---|
+| Padded partition | Keep out a noisy neighbour. Also blocks heat and shared services. |
+| Covered gallery | Join two rooms that don’t touch. They share heat, noise and services. You can now take out an intervening room if everyone can still reach the entrance. |
+| Service pipe | Bring water or heat across the plan, or supply a shop from a distant workshop. No passage for people. |
+| Outside landing | Bring light to a bedroom or street trade to a shop or stable on any square. Choose a side and agree on a meeting place. |
+| Iron shutters | Protect a perimeter room from weather. Choose a wall that touches the outside. |
+
+Replacement walls retain the alterations. Demolishing a room removes its connections. The last route into an occupied or empty room must stay in place.
+
 **Spend the night** requires an empty bedroom. Prepare for travel using a room in the house. The benefit lasts 24 hours plus six per point of comfort in your best spare bedroom. A workshop improves craft and blade, a stable improves speed, wild and carrying capacity, and a schoolroom helps with lore and focus. A new routine replaces the last one.
 
 ## Rent day
@@ -64,6 +76,8 @@ You can pay for a move by agreement. To seek possession, serve notice after the 
 ## Connections
 
 [Textiles](cloth.md) supply bedding and soundproofing. Installed pieces keep their labels when recovered. [Weather](weather.md) in the property’s own district affects wear. The glass level and Elector’s seal from [Twelve Towers](mask.md) help with building strength and purchase prices respectively. A local property baron pays less at Hens’ Stair. Admission at [the Last Court](bar.md) helps with appeals and the clerk’s vote.
+
+**Check the marks on the sill** previews [Under the Door](siege.md), a single optional attack on the property. Your floor plan, alterations, stores, staff and tenants all take part. The preview is safe. Choosing to begin risks permanent losses.
 
 ## Spoilers
 

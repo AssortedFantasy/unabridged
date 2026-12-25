@@ -3,6 +3,8 @@ import {inner,here,either,step,door,teeth,alive,residents,noise,label,name,zero,
 import {aim} from './hunt.mjs'
 import {selected,burden} from './turn.mjs'
 import {sites} from '../deeds/base.mjs'
+import {connections,description} from '../deeds/routes.mjs'
+import {draft} from './air.mjs'
 
 export function warning(c) {
   const h=building(c)
@@ -14,7 +16,9 @@ export function warning(c) {
     'If your strength reaches zero you carry a permanent penalty to two skills or traits. Your character survives.\n\n'+
     'Every move takes six seconds inside the house. No real timer. The pack hunts by sound. Move people out or hold until help arrives. Wait, Rest and other outside actions that cost time abandon everyone inside.\n\n'+
     'Preparation: '+c.hp+' health. The house, paid staff, household goodwill and equipped traits count as they stand when you begin. Bring wood, cord, food, cloth and remedies. '+
-    (trade.length?trade.join(' '):'')
+    (trade.length?trade.join(' '):'')+
+    '\n'+(connections(h).length?'Alterations: '+connections(h).map(v=>description(v)+(v.refuge?' (refuge)':'')).join(' · '):
+      'You can arrange a refuge beforehand. On the room plan, fit an outside landing and agree on a meeting place.')
 }
 function sign(g,i) {
   const m=g.map[i]
@@ -88,7 +92,10 @@ function detail(g,m) {
   if(v==='tools') return resources(m)+'\nUse loose objects without losing installed furnishings.'
   if(v==='push') return 'Choose the beast and the open route to push it down.'
   if(v==='signal') return (g.alarm?'The alarm has gone.':'One call for help. A kitchen, schoolroom, metal fitting or travelling bell makes it carry.')+' Loud sounds draw the pack.'
-  return plan(g)+'\n'+people(g)+'\n'+tracks(g,false)+'\n'+resources(m)
+  const downwind=g.past.includes('pilot') && g.wind>=3 &&
+    step(g,g.at).some(i=>inner(i)&&g.map[i].fire&&draft(g,i,g.at)&&!door(g,i,g.at).hp)
+  return plan(g)+'\n'+people(g)+'\n'+tracks(g,false)+'\n'+resources(m)+
+    (downwind?'\nPilot’s warning: you’re downwind of open flame.':'')
 }
 export function read(c) {
   const g=c.f.game
