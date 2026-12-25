@@ -14,6 +14,8 @@ Take the surveyor’s stool for the story or go straight to any district. Design
 | Long Stair | Tow between equal levels. Pass one measure from high to low, fill C or drain A. Deliver up at C 3 and down at A 0. Hide a boat in the side berth at B at the marked level. In double berths the last in leaves first. Undo moves before the last delivery, or recall a convoy to start over. |
 | Ox Junction | Select either endpoint to lay a line. Lifting it refunds the bonds. Each train follows a fastest path. The top train reserves all its track intervals first, then the next train books around it. A single line blocks both directions. Double track eliminates waits. Priority, departure and the physical route can all change the result. |
 
+At the terraces each hamlet pays for its first ripe harvest. Repeating that crop still feeds the town and gives samples. To earn silver there again, harvest a different crop or leave the plot fallow for a full year. A failed planting or a change of climate alone leaves demand unchanged. Fallow land passes all its water downstream.
+
 The assembly takes three orders together. Each delegate with a positive margin votes in favour. The chair votes twice. Four ayes suffice. Preview alternatives before passing anything. Talk to delegates about which works earn trust. Heart 3 or speech 2 lets you pledge support to one delegate after hearing them.
 
 ## Connections

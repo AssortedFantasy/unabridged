@@ -19,7 +19,7 @@ const climate=[
  ['Melt year',[18,13,8],'On the terraces at the height of the cheek the children have taken to swimming in the streets.']
 ]
 const home=[0,1,2,3,4,5]
-export const fieldInit=()=>({year:0,bank:0,west:[9,5,2],cuts:[0,0],pumps:false,crop:[...home],plot:-1,cycles:0})
+export const fieldInit=()=>({year:0,bank:0,west:[9,5,2],cuts:[0,0],pumps:false,crop:[...home],lastSale:[],plot:-1,cycles:0})
 const cuts=x=>x===0?'straight':x>0?x+' west':-x+' east'
 const fields=f=>climate[f.year][1].map((v,i)=>v+(i-1)*f.bank+(f.pumps?2:0))
 export function runoff(f){
@@ -45,25 +45,28 @@ export function runoff(f){
   const ripe=f.crop.map((k,j)=>k!==7&&cropsOK[j]==='···')
   const fen=marsh.every(n=>n>=1&&n<=7)
   const count=ripe.filter(Boolean).length
-  const profit=f.crop.reduce((n,k,j)=>n+(ripe[j]?crops[k][4]:0),0)
-  return {supply,water,marsh,cropsOK,ripe,fen,count,profit}
+  // Each hamlet buys a fresh rotation. A failed crop cannot refresh
+  // demand. Repeat crops still feed the town and supply field samples.
+  const pay=f.crop.map((k,j)=>f.lastSale[j]===k?0:crops[k][4])
+  const profit=pay.reduce((n,v,j)=>n+(ripe[j]?v:0),0)
+  return {supply,water,marsh,cropsOK,ripe,fen,count,profit,pay}
 }
 const fit=([,v,t,s])=>s===99?'Passes all water.':'Needs '+v.join('/')+' to '+v.map(x=>x+s).join('/')+'. Takes '+t+'.'
-const line=(f,r,j)=>hamlets[j]+' · '+crops[f.crop[j]][0]+' '+r.water[j].join('/')+' '+(r.ripe[j]?'ripe':r.cropsOK[j])
+const line=(f,r,j)=>hamlets[j]+' · '+crops[f.crop[j]][0]+' '+r.water[j].join('/')+' '+(f.crop[j]===7?'resting':r.ripe[j]?r.pay[j]?'ripe':'ripe · store full':r.cropsOK[j])
 const verdict=r=>r.count+'/6 plots · '+r.profit+' silver · Marsh '+r.marsh.join('/')+(r.fen?' clear':' needs 1–7')
 export function fieldScene(c){
   const f=c.f,r=runoff(f),j=f.plot
   if(j>=0)return line(f,r,j)+'. The old crop is '+crops[home[j]][0]+'. A trial variety must still grow in all three seasons. Diversions apply even to a lost crop.'
   return climate[f.year][0]+'. Thaw / rain / heat supply '+r.supply.join('/')+'. Send west '+f.west.join('/')+' at most and the rest east. Bank '+f.bank+' from thaw to heat. Lift '+(f.pumps?'on':'off')+'.\n\n'+
    [0,2,4].map((j,i)=>line(f,r,j)+'  |  '+line(f,r,j+1)+(i<2?'  →  '+cuts(f.cuts[i]):'')).join('\n')+
-   '\n\n'+verdict(r)+'. Read down each bank. − too dry, + too wet. Try to ripen all six old crops and keep the marsh alive.'
+   '\n\n'+verdict(r)+'. Read down each bank. − too dry, + too wet. '+(f.cycles?'A full store only gives samples. Harvest a different crop or leave the plot fallow for a year to sell there again.':'Try to ripen all six old crops and keep the marsh alive.')
 }
 export function fieldActions(c,add){
   const f=c.f,r=runoff(f),j=f.plot
   if(j>=0){
     crops.forEach((crop,k)=>{
       const alt=runoff({...f,crop:f.crop.map((v,i)=>i===j?k:v)})
-      add('plant'+k,crop[0]+(home[j]===k?' · old crop':'')+' · '+crop[4]+' silver',{group:hamlets[j],hours:0,hint:fit(crop)+' '+verdict(alt)},()=>{
+      add('plant'+k,crop[0]+(home[j]===k?' · old crop':'')+' · '+(k===7?'rest the plot':alt.pay[j]?alt.pay[j]+' silver':'store full'),{group:hamlets[j],hours:0,hint:fit(crop)+' '+verdict(alt)},()=>{
         f.crop[j]=k;f.plot=-1;c.log('You mark '+crop[0]+' on the allotment board. '+crop[6])
       })
     })
@@ -75,8 +78,9 @@ export function fieldActions(c,add){
       Object.assign(f,changes);c.log('The water on the model settles. '+verdict(next)+'.')
     })
   }
-  add('crop','Take the fields through a year',{hours:5-works(c,'garden'),group:'Dew terraces',hint:'In quick soil a year takes five hours, less with a market garden. Receive silver and a sample from each different ripe crop.'},()=>{
+  add('crop','Take the fields through a year',{hours:5-works(c,'garden'),group:'Dew terraces',hint:r.profit+' silver and one sample of each ripe variety. Each hamlet buys a different crop next year or rests a year fallow.'},()=>{
     f.cycles++
+    f.crop.forEach((k,i)=>{if(k===7||r.ripe[i])f.lastSale[i]=k})
     if(r.profit)c.give('coin',r.profit)
     const won=[...new Set(f.crop.filter((_,i)=>r.ripe[i]))]
     for(const k of won)c.give(crops[k][5])

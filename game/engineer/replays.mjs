@@ -27,6 +27,8 @@ const rails=route.map((r,i)=>{
   return play(s+' run pageoffice')
 })
 export default [
+ {name:'Full stores still feed the towns',steps:[start,play('@oxFens '+season+' crop crop')],check:c=>c.count('coin')===24&&c.count('cloth')===3&&c.f.food},
+ {name:'Rotate Quill and rest a field at Mutton',steps:[start,play('@oxFens '+season+' plot0 plant1 plot1 plant7 crop plot0 plant0 plot1 plant1 crop')],check:c=>c.count('coin')===28&&c.f.lastSale[0]===0&&c.f.lastSale[1]===1},
  {name:'Keep Long Petal at the rolling shop',steps:['key:up','key:hush','wear:knSteel','key:down',start,play('@oxRift '+milk+' '+dye+' @oxYard quarry')],check:c=>c.f.quarry&&c.wears('knSteel')&&!c.has('iron')},
  {name:'Four economical roads and heavy trains',steps:[start,span,play('wear:oxRule')],check:c=>c.f.bridges.every(n=>n===2)&&c.done('engineer:economy')&&c.trait('focus')>=1},
  {name:'Steam trials and hot wax',steps:[start,play('@oxMill '+ram+' '+elevator+' '+heel+' drive3 delay1 delay1 delay1 fork1 delay3 fork3 spin drives drive4 delay2 delay2 delay3 fork3 spin drives @oxYard @oxRift '+milk+' @oxYard @oxCouncil read0 clause1 read1 clause1 read2 clause1 seal '+relief+' bodies truth walk')],check:c=>c.has('oxSpoke')&&c.done('engineer:drive')&&c.done('engineer:walk')},
