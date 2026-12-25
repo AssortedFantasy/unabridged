@@ -220,6 +220,7 @@ const current=f=>cases[f.current]
 const closed=f=>f.files.filter(x=>x.result).length
 const wins=f=>f.files.filter(x=>x.result==='law'||x.result==='win').length
 const votes=h=>h.points.filter(p=>p>=4).length
+const examined=h=>h.broken.length+h.conceded.length===3
 const rolls=f=>f.files.filter(x=>x.result==='law').length
 const group='Counsel’s table'
 const hall='barHall'
@@ -396,8 +397,8 @@ function hear(c,add){
   if(count===3&&h.broken.length>=2)add('publish','Move for a binding ruling',{group,hint:a.law+'. '+a.rule+' '+a.aftermath},()=>end(c,'law'))
   if(count>=2)add('narrow','Seek a personal acquittal',{group,hint:'No precedent. '+(h.free?'No fee.':'12 coin.')},()=>end(c,'win'))
   else add('submit','Submit to conviction',{group,hint:'Insufficient votes. You may appeal later.'},()=>end(c,'loss'))
-  add('deal','Accept the crown’s terms',{group,hint:a.bargain+' Final. No appeal.'},()=>end(c,'bargain'))
-  if(!h.sand&&count<2)add('mistrial','Move for a fresh panel',{group,hours:12,cost:{ink:1},hint:'Reset the hearing. Secrets disclosed remain public.'},()=>{
+  add('deal','Accept the crown’s terms',{group,hint:a.bargain+(h.free?' No fee.':' 4 coin.')+' Final. No appeal.'},()=>end(c,'bargain'))
+  if((!h.sand||examined(h))&&count<2)add('mistrial','Move for a fresh panel',{group,hours:12,cost:{ink:1},hint:'Reset the hearing. Keep your evidence. Secrets disclosed remain public.'},()=>{
     f.hearing=null
     c.log('You find an ancestral judge who remembers being related to the witness. Back to the start.')
   })
@@ -494,7 +495,7 @@ export default {
     return [...parts,'Contradictions '+h.broken.length+'. Each matched exhibit gives 2 to its judge and 1 to the next, cycling back to Eel.',
       ...a.lines.map((l,i)=>(i+1)+'. '+bench[i]+' · '+(h.broken.includes(i)?'Contradicted':h.conceded.includes(i)?'Conceded':l.claim+(h.pressed.includes(i)?' '+l.press:''))),
       r.exposed?'Client confidence disclosed.':r.clues.includes(2)?(sealed(c)?'Private exhibit sealed for this hearing.':'Private exhibit unused. Presenting it will disclose a confidence.'):'',
-      !h.sand?'Time is up. Choose a disposition.':''].filter(Boolean).join('\n')
+      !h.sand?'Time is up. Choose a disposition.':examined(h)?'All three claims are closed. You can still cite any applicable precedent.':''].filter(Boolean).join('\n')
   },
   actions(c,add){ 
     wages(c,add)
@@ -552,7 +553,7 @@ export default {
   journal(c){
     if(c.f.current<0&&civilLead(c))return civilLead(c)
     const f=c.f
-    if(!f.joined||f.charter)return
+    if(!f.joined||f.charter&&f.current<0)return
     if(f.current<0)return 'Three Kings at the Last Court · '+closed(f)+'/8 decided. '+rolls(f)+' binding rulings.'
     const missing=current(f).finds.filter((_,k)=>!file(f).clues.includes(k)).map(x=>lead(c,x))
     return journalCase(c)+' '+(f.hearing?'Hearing in progress. ':'')+'Return to the Three Kings at the Last Court. '+missing.join('. ')
@@ -565,6 +566,9 @@ export default {
     {name:'eat what you earn',steps:[route,cases.map((_,i)=>play('case'+i+' send2 free waive line0 show2 deal')),play('circuit poor')],check:c=>c.f.charter==='circuit'&&c.has('bread',4)},
     {name:'the confidential practice',steps:[route,cases.map((_,i)=>play('case'+i+' deal')),play('private teach')],check:c=>c.has('ink')&&c.f.charter==='private'},
     {name:'a costly appeal',steps:[route,play('case0 paid waive line1 concede submit'),hearing(0),'bar:narrow'],check:c=>c.done('bar:won0')&&!rolls(c.f)},
+    {name:'No claims left to question with three turns to spare',steps:[route.slice(0,2),'buy:ink',route.slice(2),
+      play('case0 send2 free waive line2 show2 line0 concede line1 concede mistrial')],
+      check:c=>!c.f.hearing&&c.f.current===0&&file(c.f).exposed&&file(c.f).clues.includes(2)&&!c.has('ink')},
     {name:'walk to the charter',steps:[route,'bar:case0','go:court','bar:find1','go:barHall',play('send0 free object0 line0 press line0 show1 line1 show0 narrow')],check:c=>c.done('bar:won0')&&!c.f.files[0].exposed},
     {name:'an eyewitness from the Left Glove',steps:[
       'go:green','go:market','go:heistDen',

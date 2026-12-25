@@ -24,7 +24,7 @@ Eel reads the law, Spoon examines physical facts and Kit considers motives. Each
 
 Two votes secure a personal acquittal worth 12 coin. All three votes and two contradictions also allow a binding ruling worth 5 coin. Read the reported decisions to see where to enforce a ruling once every 24 hours and which future cases it affects.
 
-Settlement pays 4 coin on a paid brief and is final. Convictions can be appealed from the docket. Out of turns with fewer than two votes, you can spend ink to request a new panel instead.
+Settlement pays 4 coin on a paid brief and is final. Convictions can be appealed from the docket. If you still lack two votes when all three claims close or your turns run out, spend one ink and 12 hours to request a new panel instead. You keep your evidence. Any secrets already disclosed stay public.
 
 ### Professional moves
 
