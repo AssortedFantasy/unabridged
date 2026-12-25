@@ -286,6 +286,18 @@ const success = (g,i)=>g.scores[i]>=g.targets[i]
 const wins = g=>indices.filter(i=>success(g,i))
 const low = g=>indices.reduce((a,b)=>g.scores[a]-g.targets[a]<=g.scores[b]-g.targets[b]?a:b)
 const stamp = g=>g.site===g.play.source || ['deed','report'].includes(g.play.source)
+// Each town keeps a prompt book for its last success with each story.
+// Memoirs share a script even if the inscription changes. For minutes the
+// omitted exchange can shift later scenes. Store only scene and cue numbers.
+const bill = (site,p)=>site+':'+p.source+(p.source==='report'?p.district:'')
+const sceneKey = (p,i)=>String(i+Number(p.source==='report'&&i>=p.omit))+p.cuts[i]
+function remembered(f,site,p){
+  const last=f.books?.[bill(site,p)]
+  if(!last)return []
+  return p.cuts.flatMap((_,i)=>last[i][0]===sceneKey(p,i)?last[i].slice(1):['',''])
+}
+const voice = tones=>[...tones].map(k=>mood[k]).join(' over ')
+const scoreLine = notes=>notes.map(n=>n?[...n].map(k=>sign[k]).join(''):'–').join(' ')
 const leading = f=>actors[f.actor]
 const list = c=>Object.entries(c.state.marks).filter(([k])=>!k.startsWith('stage:')).reverse()
 const group = 'The Borrowed Ladder'
@@ -303,7 +315,8 @@ function open(c) {
     site:c.at,play,actor:f.actor,beat:0,used:false,armed:false,
     breath:3+(f.rehearsed?2:0)+(f.ruling===2?2:0)+(c.rank('heart')>=4?1:0)+Math.min(2,projection(c)),
     scores:indices.map(i=>(f.ruling===0?1:0)+(f.invite===i?2:0)),
-    wants:h.wants.map(row=>row.split('').map(Number)), targets:[...h.need], log:[]
+    wants:h.wants.map(row=>row.split('').map(Number)), targets:[...h.need], log:[],
+    known:remembered(f,c.at,play)
   }
   // Only one seat goes off book. All six requests are visible up front.
   const i=c.rand(3), j=c.rand(6)
@@ -317,7 +330,8 @@ function open(c) {
   f.menu=''
   c.log(title(play)+' with '+leading(f).name+' at '+h.spot.toLowerCase()+'. '+script(play).curtain+
     (play.deed?'\n\n“'+play.deed.title+'.” Day '+(1+Math.floor(play.deed.hour/24))+'. The mason has put in every letter.':'')+
-    '\n\nA party of '+h.crowd[i].toLowerCase()+' have arrived in a curious mood. Watch them on line '+(j+1)+'.')
+    '\n\nA party of '+h.crowd[i].toLowerCase()+' have arrived in a curious mood. Watch them on line '+(j+1)+'.'+
+    (g.known.some(Boolean)?'\n\n'+(f.sold?.[bill(g.site,play)]?'The agent’s daughter has brought her own stool. She knows both parts.':'Half the front row have brought copies.')+' Repeat a familiar delivery to let them carry the line. You recover a breath but earn only 1 base favour on a match.':''))
 }
 
 function review(c,g) {
@@ -326,6 +340,10 @@ function review(c,g) {
   const gate=([0,2,6,10][n]+(memoir&&n>=2?2:0))*(f.ruling===1?2:1)
   f.live=null
   f.last={...g,gate}
+  if(n>=2){
+    f.books??={}
+    f.books[bill(g.site,g.play)]=indices.map(i=>[sceneKey(g.play,i),...g.log.slice(2*i,2*i+2).map(l=>l.tones.join(''))])
+  }
   f.runs++
   c.give('coin',gate)
   c.xp(n>1?'heart':'guile',n||1)
@@ -360,7 +378,7 @@ function review(c,g) {
   }
   if(n>=2 && !f.residents[g.site] && stamp(g)) {
     f.offer=g.site
-    c.log('Enough people want to learn the parts to keep a company here. At the stage door you can ask them to campaign for a change, or take a payment for the rights.')
+    c.log(f.sold?.[bill(g.site,g.play)]?'The agent’s daughter comes round to the stage door. “They’ve asked me to get a company together. Would you help?”': 'Enough people want to learn the parts to keep a company here. At the stage door you can ask them to campaign for a change, or take a payment for the rights.')
   }
   if(g.play.source==='trial' && n>=2 && f.ruling===null) {
     const [key,name,story,benefit]=endings[g.play.cuts[2]]
@@ -375,17 +393,18 @@ function review(c,g) {
 function plan(g,tones) {
   const note=lines(g.play)[g.beat].note
   const natural=tones.length===1 && tones[0]===note
-  const spend=natural||g.prompt==='pass'?0:tones.length
+  const familiar=g.known?.[g.beat]===tones.join('')
+  const spend=familiar?-1:natural||g.prompt==='pass'?0:tones.length
   const hits=g.armed?[...tones,0]:tones
   const gain=indices.map(i=>hits.includes(g.wants[i][g.beat])
-    ? 2+Number(natural)+Number(g.actor===i && g.beat%2===1)+Number(g.prompt==='carry'):0)
+    ? (familiar?1:2+Number(natural))+Number(g.actor===i && g.beat%2===1)+Number(g.prompt==='carry'):0)
   return {spend,gain,note}
 }
 function perform(c,tones) {
   const g=c.f.live,{gain,spend,note}=plan(g,tones),h=houses[g.site]
   const i=g.beat, partner=actors[g.actor].name
   const gesture=c.pick(gestures[tones[0]])
-  const direction=i%2?partner+' takes your cue. '+gesture:gesture
+  const direction=spend<0?'The audience starts half a beat early. You let them finish and take a breath.':i%2?partner+' takes your cue. '+gesture:gesture
   const hit=indices.filter(k=>gain[k])
   let text=direction+(tones.length>1?' Underneath it the '+mood[tones[1]]+' comes through.':'')+
     '\n\n'+lines(g.play)[i].text+'\n\n'
@@ -407,7 +426,7 @@ function stageActions(c,add) {
   if(g.site===c.at) {
     for(const tones of [[0],[1],[2],[0,1],[1,2],[2,0]]) {
       const {gain,spend}=plan(g,tones)
-      const hint=(spend?spend+' breath. ':g.prompt==='pass'?'Free. ':'As written. ')+indices.map(i=>seats[i]+' +'+gain[i]).join(' · ')
+      const hint=(spend<0?'Audience joins in. +1 breath. ':spend?spend+' breath. ':g.prompt==='pass'?'Free. ':'As written. ')+indices.map(i=>seats[i]+' +'+gain[i]).join(' · ')
       add('play'+tones.join(''),(g.beat%2?'Cue ':'Play ')+tones.map(i=>mood[i]).join(' over '),
         {group:act,hint,hours:0,disabled:spend>g.breath?'Short of breath':''},()=>perform(c,tones))
     }
@@ -511,8 +530,9 @@ function backstage(c,add) {
     indices.forEach(k=>{
       const {notes,parts}=couplet(d,i,k)
       const verdict=d.source==='trial'&&i===2?' '+endings[k][1]+'. '+endings[k][3]:''
+      const old=venue&&remembered(f,c.at,{...d,cuts:[...d.cuts,k]}).slice(-2)
       add('cut'+k,parts[0]+' ('+notes.map(n=>sign[n]).join(' ')+')',{group:edit,hours:i===2?1:0,
-        hint:'“'+parts[1]+'” / “'+parts[2]+'”'+verdict},()=>{
+        hint:'“'+parts[1]+'” / “'+parts[2]+'”'+verdict+(old?.some(Boolean)?' They remember '+scoreLine(old)+' here.':'')},()=>{
         d.cuts.push(k)
         if(i===2) {
           book(c,d)
@@ -612,6 +632,9 @@ function backstage(c,add) {
   }
 }
 
+function usual(h){
+  return h.spot+'. Usual tastes by line (one letter will change). W wit, G grief, F fire.\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' · '+[...h.wants[i]].map(n=>sign[+n]).join(' ')+' · need '+h.need[i]).join('\n')
+}
 function companyScene(c) {
   const f=c.f,h=houses[c.at],g=f.live
   if(g) {
@@ -619,20 +642,25 @@ function companyScene(c) {
     const cue=lines(g.play)[g.beat]
     return title(g.play)+' · '+(g.beat+1)+'/6 · '+(g.beat%2?actors[g.actor].name:'You')+' · '+g.breath+' breath'+(g.armed?' · wit added':'')+
       '\n\n'+cue.text+' ('+mood[cue.note]+')\n\nScript · '+lines(g.play).slice(g.beat).map(l=>sign[l.note]).join(' ')+'\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]+(success(g,i)?' ✓':'')+' · '+g.wants[i].slice(g.beat).map(k=>sign[k]).join(' ')).join('\n')+
-      '\n\nEach row wants the leftmost letter next. W wit, G grief, F fire. Match for 2 favour, 3 as written. '+actors[g.actor].name+' adds 1 on a matching reply in the '+seats[g.actor].toLowerCase()+'. Win two rows.'
+      (g.known?.[g.beat]?'\nThey remember '+voice(g.known[g.beat])+'. Repeat it for 1 base favour per match and recover a breath.':'')+
+      '\n\nEach row wants the leftmost letter next. W wit, G grief, F fire. Fresh matches give 2 favour, 3 as written. '+actors[g.actor].name+' adds 1 on a matching reply in the '+seats[g.actor].toLowerCase()+'. Win two rows.'
   }
   if(f.offer) return c.at===f.offer?'The cast are waiting on your decision. A resident company will supply '+c.item(houses[f.offer].goods).name.toLowerCase()+' and passage every three days.':undefined
   if(f.menu==='deeds'&&!list(c).length) return 'You have no recorded deeds yet. Earn a milestone outside the company to write your first memoir.'
   if(f.menu==='cut') {
     const p=f.draft
-    return read(p)+'\n\nChoose scene '+(p.cuts.length+1)+' of 3. W wit, G grief, F fire. Your partner speaks second.'
+    return read(p)+'\n\nChoose scene '+(p.cuts.length+1)+' of 3. Your partner speaks second.\n'+(h?usual(h):'W wit, G grief, F fire.')
   }
-  if(f.menu==='desk') return [
-    (f.play?title(f.play)+' · '+lines(f.play).map(l=>sign[l.note]).join(' '):'Nothing on the bill')+' · with '+leading(f).name+(f.rehearsed?' · rehearsed':'')+(f.invite===null?'':' · friends in the '+seats[f.invite].toLowerCase()),
-    h?h.spot+'. Usual tastes by line (one letter will change). W wit, G grief, F fire.\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' · '+[...h.wants[i]].map(n=>sign[+n]).join(' ')+' · need '+h.need[i]).join('\n'):'Book a performance at the inn, Lorn, the Red Cantons, Copper Delve, the Last Court or Stillwater.',
-    h&&!f.sources[c.at]?'Listen here to learn the local play.':'',
-    h&&f.residents[c.at]?'Next dividend in '+Math.max(0,f.residents[c.at].due-c.hour)+' hours.':''
-  ].filter(Boolean).join('\n\n')
+  if(f.menu==='desk') {
+    const known=h&&f.play?remembered(f,c.at,f.play):[]
+    return [
+      (f.play?title(f.play)+' · '+lines(f.play).map(l=>sign[l.note]).join(' '):'Nothing on the bill')+' · with '+leading(f).name+(f.rehearsed?' · rehearsed':'')+(f.invite===null?'':' · friends in the '+seats[f.invite].toLowerCase()),
+      h?usual(h):'Book a performance at the inn, Lorn, the Red Cantons, Copper Delve, the Last Court or Stillwater.',
+      known.some(Boolean)?'Remembered deliveries · '+scoreLine(known)+'. Repeat one for +1 breath and only 1 base favour per match. Change the delivery or rewrite a scene for full favour.':'',
+      h&&!f.sources[c.at]?'Listen here to learn the local play.':'',
+      h&&f.residents[c.at]?'Next dividend in '+Math.max(0,f.residents[c.at].due-c.hour)+' hours.':''
+    ].filter(Boolean).join('\n\n')
+  }
   if(f.residents[c.at]) return h.after
 }
 
@@ -640,6 +668,10 @@ function companyScene(c) {
 // Zero-breath deliveries first, so a search usually stops very early.
 function nextCue(c) {
   const g=c.f.live, notes=lines(g.play).map(l=>l.note)
+  const choices=notes.map((n,j)=>{
+    const cue=j===g.beat?g:{...g,beat:j,armed:false,prompt:''}
+    return [...new Set([String(n),'0','1','2','01','12','20'])].map(tone=>({tone,...plan(cue,[...tone].map(Number))}))
+  })
   let best=-1, choice
   function search(j,left,scores,first) {
     if(best===3) return
@@ -648,18 +680,17 @@ function nextCue(c) {
       if(n>best){best=n;choice=first}
       return
     }
-    for(const tone of [String(notes[j]),'0','1','2','01','12','20']) {
-      const spend=tone===String(notes[j])?0:tone.length
+    for(const {tone,spend,gain} of choices[j]) {
       if(spend>left) continue
-      const delta=indices.map(i=>tone.includes(g.wants[i][j])||(!g.wants[i][j]&&g.armed&&j===g.beat)
-        ?2+Number(!spend)+Number(g.actor===i&&j%2):0)
-      search(j+1,left-spend,scores.map((x,i)=>x+delta[i]),first||tone)
+      search(j+1,left-spend,scores.map((x,i)=>x+gain[i]),first||tone)
     }
   }
   search(g.beat,g.breath,g.scores,'')
   return 'stage:play'+choice
 }
 const premiere = (i,trick=false)=>[S('invite'+i,'practice','open'),trick?S('trick'):[],Array(6).fill(nextCue)]
+const straight=S('play0','play0','play0','play2','play0','play1')
+const revival=[start,compose('free',0,0,0),S('open'),straight,S('rights','desk','open')]
 const travel = k=>S('resident','share','road','ride'+k,'listen')
 const hearing = [
   start,compose('free',0,0,0),S('shelf','save2'),premiere(2),
@@ -700,8 +731,15 @@ export default {
         c.mark(k,'The Borrowed Ladder at '+c.place(k).name)
         c.log(h.change+(register(f).length===3?'\n\nThe magistrate calls for a public hearing! Write The Licence to Smoke and put it on in Lorn.':''))
       })
-      add('rights','Sell the local rights',{hours:0,hint:'Take 8 coin instead. You can try for a resident company again.'},()=>{
+      const key=bill(k,f.last.play)
+      if(f.sold?.[key])add('defer','Leave the company for another night',{hours:0,hint:'The rights here are already sold. Another local success will renew the invitation.'},()=>{
         f.offer=null
+        c.log('She folds up her stool. “Next time, then.”')
+      })
+      else add('rights','Sell the local rights',{hours:0,hint:'8 coin once per story in this town. A later show can still found a company.'},()=>{
+        f.offer=null
+        f.sold??={}
+        f.sold[key]=true
         c.give('coin',8)
         c.log('An agent in a very good coat gives you eight coin for the right to cast his daughter in both parts.')
       })
@@ -735,6 +773,10 @@ export default {
     ].filter(Boolean).join(' ')
   },
   tests:[
+    {name:'Everyone knows the words',steps:[revival,straight],
+      check:c=>c.f.runs===2&&c.f.last.breath===9&&c.f.last.gate<=2&&!c.f.offer},
+    {name:'The agent’s daughter',steps:[revival,S('play0','play01','play01','play2','play0','play12','defer','desk'),compose('free',1,0,0),S('open')],
+      check:c=>c.f.last.gate>=6&&c.f.last.breath===0&&c.f.live.known.join('/')==='//01/2/0/12'},
     ...endings.map(([key,name],i)=>({name,steps:[hearing,compose('trial',0,1,i),premiere(1,true),S('desk','shelf','review','load2')],
       check:c=>c.done('stage:'+key)&&c.has('stageMask')&&c.f.play.source==='free'&&c.f.friends[0]})),
     {name:'An edition on the road',steps:[

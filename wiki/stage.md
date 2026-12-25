@@ -13,6 +13,9 @@ The pit, boxes and gods are separate audiences. Read their rows and the script f
 | As written | 0 | 3 |
 | Change the mood | 1 | 2 |
 | Combine two moods | 2 | 2 |
+| Repeat a remembered delivery | Recover 1 | 1 |
+
+Each house remembers how you last won two or more rows with that story. The desk shows those deliveries. A dash means a new scene. Repeat a remembered delivery and the audience takes the line for you, even if it combined two moods. Try letting them sing out a line on a row you’ve already won, then spend the breath where you still need it. Rewrite a scene to give both lines a fresh start. All memoirs share a script, and each district’s minutes count as a separate story.
 
 You start with 3 breath. Rehearsing adds 2 for one show, Heart rank 4 adds 1. Plant friends for 2 starting favour in one row. A local play or memoir earns 1 in every row. Your partner adds 1 on a matching reply in their favourite row.
 
@@ -47,7 +50,7 @@ Win your partner’s row in the right town to unlock a once-per-show trick.
 | Hip | Boxes at Stillwater | Restore 3 breath |
 | Sedge | Gods at the Last Court | Add 4 favour to the row furthest below target |
 
-Win two rows with the local play or a memoir and support the local cause. Selling the rights pays 8 coin and lets you try again. Residents add 1 starting favour to your partner’s row. Collect a ticket and goods immediately and every three days thereafter. Missed deliveries do not accumulate.
+Win two rows with the local play, a memoir or a transcript and support the local cause. Selling the rights pays 8 coin once per story in each town. A later success still lets you found the company. Residents add 1 starting favour to your partner’s row. Collect a ticket and goods immediately and every three days thereafter. Missed deliveries do not accumulate.
 
 | Stage | Goods |
 | --- | --- |
