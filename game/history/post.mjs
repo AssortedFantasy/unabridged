@@ -38,9 +38,9 @@ export function post(c,q,a) {
   if(!f.sent) {
     if(q===0&&n<4) {
       const i=f.cargo
-      if(i===2&&has(c,'hsCollar'))a('escort','Let the dogs lead the sleepers','Escorted through the park. The carriage passes without taking up berths.',()=>{
+      if(i===2&&(has(c,'hsCollar')||has(c,'trTicket')))a('escort','Escort the sleepers through the park','The carriage passes without taking up berths.',()=>{
         f.guard=true;f.post[2]=3;f.cargo=f.post.indexOf(-1)
-        c.log('The first sleeper stirs when you hold the strip of linen to her nose. A grey dog with three white feet is waiting for her on the far side of the gate.')
+        c.log(has(c,'hsCollar')?'The first sleeper stirs when you hold the strip of linen to her nose. A grey dog with three white feet is waiting for her on the far side of the gate.':'The guard is willing to take your double ticket as evidence of passage. “Always up and down the line, those two. Never see them together.”')
       },0,'Route the arrival')
       for(let k=0;k<4;k++) {
         const need=loads[i][2][k]

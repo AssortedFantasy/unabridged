@@ -107,7 +107,7 @@ function tools(c,a,s,g) {
     },quick?1:2,stage)
   }
   if(!two) {
-    const material=c.tagged(soil[3]).find(k=>!finds[k]&&!wearing(c,k)&&c.item(k).value<=4)
+    const material=c.tagged(soil[3]).find(k=>!finds[k]&&!wearing(c,k)&&!c.item(k).slot&&c.item(k).value<=4)
     const support=material||soil[4]
     a('block','Lift the deposit in one block','Keep the full record using '+c.item(support).name.toLowerCase()+'.',()=>{
       c.log('Tan’s method. A tight jacket round the edges, a line underneath the base. When it comes up the whole field is suddenly small enough to fit on your lap.')

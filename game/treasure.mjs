@@ -1,9 +1,9 @@
 // Cloth Market → trHouse. Cache items trA0a through trH7d (treasure/catalogue.mjs).
 // Milestones treasure:first, :gift, :open, :links, :network, :house, :endow,
 // :nine, :bench, :all. File letters A–H have :fileA, :suitA and :fullA, etc.
-import { items,cases,local,chains,offended,progress,countRead,discovered } from './treasure/catalogue.mjs'
+import { items,cases,local,chains,progress,discovered } from './treasure/catalogue.mjs'
 import { home,floor,market,office,cells,shortLead } from './treasure/common.mjs'
-import { active,fieldScene,fieldActions } from './treasure/field.mjs'
+import { fieldScene,fieldActions } from './treasure/field.mjs'
 import { missions,mission,prizes } from './treasure/suits.mjs'
 import { floorScene,floorActions } from './treasure/floor.mjs'
 import { tourScene,tourActions,boon } from './treasure/visitors.mjs'

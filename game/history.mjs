@@ -27,6 +27,18 @@ const data={
   hsMinute:['The lost minute','A city packed into the space between two strokes of a clock. You can step into the town at the Meridian.']
 }
 const items=Object.fromEntries(Object.entries(data).map(([k,[name,desc]])=>[k,{name,desc}]))
+for(const [key,tags,slot,traits] of [
+  ['hsBook','book paper art','tool',{lore:2,focus:2}],
+  ['hsShard','clay ceramic royal','charm',{guard:1,speech:1}],
+  ['hsClay','clay royal','charm',{heart:1,spirit:1}],
+  ['hsCaptain','tin metal toy','charm',{guile:1,luck:2}],
+  ['hsCollar','cloth linen dog','charm',{heart:1,wild:1,speech:2}],
+  ['hsFlute','instrument reed','offhand',{spirit:2,heart:1}],
+  ['hsStone','stone rock','tool',{wild:2,sight:1}],
+  ['hsTrowel','tool steel metal','hand',{dig:4,craft:1}],
+  ['hsMap','paper map','tool',{speed:2,focus:1}],
+  ['hsMinute','relic','charm',{speed:2,luck:2,spirit:2}]
+])Object.assign(items[key],{tags,slot,traits})
 const places={[cut]:surface,[town]:place}, locations={}
 for(const [d,l] of layers.entries()) for(const [q,[name,desc]] of l.rooms.entries()) {
   const k=room(d,q)

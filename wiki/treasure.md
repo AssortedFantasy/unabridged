@@ -1,0 +1,65 @@
+# House of Small Things
+
+From **Cloth Market**, enter the **House of Small Things** and take Inga’s field book. The first cache is outside in the market. There are two sites at each of the ten original landmarks and the 22 places on the [King’s Survey map](atlas.md). Each contains four different objects. You can make a living finding and selling them, wear the old equipment, follow the stories or bring a collection home to the museum.
+
+## Finding a cache
+
+Look for **Check for old caches**. Walk the boundaries to find unreported sites. Heart or speech 2, wild 3 or sight 2 cuts the search from four hours to one. Opening a cache reveals another lead on its trail and the second local site.
+
+In the case room, open any of eight files to follow it. Choose a lead and use the gazetteer if you want its exact location. Lore 3, sight 3 or the surveyor’s chain gives this information immediately. Three correct attributions in a file open a hearing. Finish all eight attributions and settle the case to claim a final account and 25 coin.
+
+Stabilise the deposit and record its context. Lore 2, dig 2 or **Twenty Windows** reveals the right techniques. Lifting the whole block uses a material instead. Rushing or making mistakes leaves mixed evidence. You can always recover the objects and reconstruct the record later. Craft 5 or focus 4 catches mistakes in time.
+
+Read the question and the four descriptions, then cite an object. Try again if necessary. Heart and up to two points of speech totalling four let you take a family witness’s answer.
+
+## Custody and appraisal
+
+- After attribution, copy the records for the owners or pay a copyist. A keeper’s agreement covers all four originals. Heart 3 or equipped Family gear speeds this up.
+- Removing an original first creates a claim across that trail. It blocks other agreements, hearings, exhibits of the disputed piece and visits from those owners. Replace the object, pay compensation or work off the debt at the site. Selling or consuming the object leaves the claim in place.
+- Giving back an authorised original is permanent. **Facsimiles** can still be made at the site after attribution and conservation. They work for museum connections even when the originals have been lost.
+- Harl’s saleroom values correct records and pays extra for a different subject each day. For proof of origin, bring a second object of the same material, use lore 4, enlist a keeper or hire a specialist. A sold object costs its sale price plus two to reclaim.
+
+## The nine galleries
+
+| West | Centre | East |
+|---|---|---|
+| A Well | B Atrium | C Balcony |
+| D Mill | E Rotunda | F Garden |
+| G Gate | H Arcade | I Wharf |
+
+Staff can reach every room. Visitors start at **G** and move between adjacent rooms through open doors. They have three steps, with no repeats. A bench restores two steps. Heart 3 allows one tea break for two more. Bridges let you cross shut doors or skip one room in a straight line.
+
+Each room holds two objects, three with a high cabinet. **Originals and other belongings leave your pack** until recalled. Displaying equipment takes it off. Keep important tools with you. Each room has one fitting. Rebuilding takes new materials unless you have craft 5 or a pocket masonry colony.
+
+To earn a delegation’s favour, meet all three conditions.
+
+1. Show a genuine original from its file or both requested subjects.
+2. Make a link. Match material or subject across different sources in the same room or consecutive stops. A comparison desk lets two pieces from the same cache count.
+3. Reach eight interest. Each original find gives two, copies and guest objects one. Add one for a preferred subject, one for the right file, and two per link up to three links per stop. Answering a question adds two. Heart 4 lets you answer again in each occupied room. Lore 3 unlocks a teaching stop.
+
+The case room’s **cross-references** give clues for 21 special pairings. Display them together or on consecutive stops. Three such discoveries and three satisfied delegations let you endow the public collection. Choose one appointment at the entrance to carry a delegation’s benefits into other adventures.
+
+## Connections
+
+The [Cutting](history.md) lends field methods, a black trowel and a collar the deer hounds know. Your own discoveries can speed up its trenches, and an evening train ticket can change the dispatch puzzle. Many objects also count as ordinary materials. Check the name before spending one on craft work elsewhere.
+
+## Spoilers
+
+### First exhibition
+
+At Cloth Market lift a contact print, then screen the deposit. Cite the false pound. Obtain permission and take the baker’s cap. Place the cap and an ordinary loaf of bread in the Gate. Invite Milt and the flour porters, talk to them and close the tour. The cap is an original from their file. The loaf supplies a second source for Food.
+
+### Hearing routes
+
+After three attributions, open a hearing and follow the journal. Return to that file in the case room when the witnesses are ready. These settlements are permanent.
+
+| File | Fieldwork | Outcome |
+|---|---|---|
+| The thin loaves | Recreate the weigh-in on Brackenford Green | Public bake gives two daily loaves. Prosecution needs the ferry warrant and gives 18 coin and one daily loaf. |
+| Thirteen pay packets | Repair the Copper Delve pump, then find Mouse in Lorn | A sealed deposition keeps him anonymous. Either way you get the ventilation bird. |
+| A mile of country | Measure the old bank at Stillwater | Link two excavated places with a free two-way crossing. Change it in the file. |
+| The red winter | Collect dust in Kettle Country, compare on the Windward Steps | Wren’s clean veil |
+| A man in every wall | Listen in Twelve Towers, open the door in the Ninth Borough | Either settlement earns a masonry colony. The payroll also pays 12 coin. |
+| The Widow ran aground | Lure the reef with ore at Shingle Bay | Walking reef mount. Feed it ore on the beach for salt and a chance of a gem. |
+| The evening train | Read the letter at the Yearwood school | Return to the House from Brackenford Green, the Red Cantons, the Yearwood or Hartwood. |
+| Just one deer | Count in Candle Fen, lead the dogs away in Houndfell | Count the herd or conceal it with the coat evidence from Kettle Country. Either way a white hind joins you. |

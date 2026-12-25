@@ -54,17 +54,12 @@ export const cleared=(f,k)=>!!sheet(f,k)?.read
 export const discovered=(f,k)=>!!sheet(f,k)?.open
 export const progress=(f,t)=>stories[t].list.filter(s=>cleared(f,s.id)).length
 export const known=(f,k)=>!!(f.files[k]||!cases[k].n||discovered(f,k[0]+(cases[k].n-1))||f.tips.includes(k))
-export const pinned=(f,k)=>!!(f.map.includes(k)||f.found[k])
 export const location=(c,k)=>c.place(cases[k].at).name
 export const records=f=>Object.keys(f.files).filter(k=>discovered(f,k))
-export const title=f=>f.lead&&f.lead.length===2?cases[f.lead].name:''
 export const next=(f,t)=>stories[t].list.find(s=>!discovered(f,s.id))?.id
 export const countRead=f=>Object.values(f.files).filter(x=>x.read).length
-export const exposure=(f,k)=>sheet(f,k)?.hurt||0
 export const offended=(f,t)=>stories[t].list.filter(s=>sheet(f,s.id)?.debt?.length)
-export const right=(f,id)=>!!sheet(f,finds[id].site)?.rights
 export const stolen=(f,id)=>!!sheet(f,finds[id].site)?.debt?.includes(id)
-export const rec=f=>Object.values(f.files).filter(s=>s.rights).length
 export const possession=(c,id)=>c.has(id)||c.f.rooms.some(r=>r.objects.some(o=>o.id===id&&!o.copy))
 export const stateOf=(c,id)=>{
   const f=c.f,s=f.files[finds[id].site]

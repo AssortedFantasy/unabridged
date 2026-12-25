@@ -19,6 +19,8 @@ The first foundation you save on each side rises automatically. In the Unbuilt T
 
 The [King’s Survey](atlas.md) chain can guide a line through the salt. The [hedge knight’s](key.md) bell can call a child. A lens or scale from the [Pear Sea](sail.md) can help at the infirmary or the lake.
 
+Dig 2 or the pocket masonry colony removes the bracing delay. After your first [museum excavation](treasure.md), heart or lore 3 lets you borrow a third trench survey when you already have two and the next trench is level. The passenger ticket from the museum can escort the sleepers through the park without taking berths.
+
 Record all twenty sections to finish **Twenty Windows**. Take it and one ink to the Lettered Coast to print it for 20 coin. Make street impressions of five different eras to earn a **Vertical map**, a free way back from the five households’ destinations.
 
 ## Spoilers

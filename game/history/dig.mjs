@@ -83,8 +83,9 @@ export function dig(c,add) {
     const neighbours=[(q+3)%4,(q+1)%4]
     const shored=f.shore&bit(q)
     const risk=!shored&&neighbours.some(i=>f.depth[i]<h)
-    const extra=risk?3:0
-    const hint=(risk?'Brace by hand (+3h), shore permanently or deepen adjacent trenches first. ':'')+
+    const support=c.trait('dig')>=2||c.state.bag.trQueen
+    const extra=risk&&!support?3:0
+    const hint=(extra?'Brace by hand (+3h), shore permanently or deepen adjacent trenches first. ':'')+
       (quick?'Collect '+c.item(soilGoods[h]).name.toLowerCase()+'. Record later.':'Record the evidence.')+(h<d?' Clears an earlier layer.':'')
     act('dig'+q,(quick?'Spade ':'Brush ')+bank+' · '+layers[h].soil,hint,()=>{
       f.depth[q]++
@@ -93,10 +94,18 @@ export function dig(c,add) {
         c.log('At the lip of the cut Tan stacks a bag of '+layers[h].soil.toLowerCase()+'. You take your pick of the salvage.')
       } else record(c,h,q)
     },extra+(quick||c.rank('lore')>=4?1:2),'Excavation')
-    if(risk)act('shore'+q,'Shore '+bank,'Ignore the depth of both neighbours for the rest of the dig.',()=>{
+    if(extra)act('shore'+q,'Shore '+bank,'Ignore the depth of both neighbours for the rest of the dig.',()=>{
       f.shore|=bit(q); c.xp('craft')
       c.log('You tap the uprights home. A little shower of white dust and the walls are steady.')
     },1,'Timbering','',{wood:1})
+  }
+  if(!solved&&count(f.samples[d])===2&&c.done('treasure:first')&&(c.rank('lore')>=3||c.rank('heart')>=3)){
+    const q=banks.findIndex((_,i)=>!held(f,d,i)&&f.depth[i]===d)
+    if(q!==-1)act('share','Ask the museum for a section','The House of Small Things has notes for '+banks[q]+'. Survey and record the third trench at once.',()=>{
+      f.depth[q]++
+      c.log(c.rank('heart')>=3?'Three visitors volunteer. The oldest has trouble with her knees and sits up on the lip to shout directions. She knows the hillside down to the last stone.':'The case books cover most of this ground. You find a sketch on the back of an old price ticket. The trench follows the exact line of a crease.')
+      record(c,d,q)
+    },0,'Excavation')
   }
   if(!solved&&count(f.samples[d])>=3) {
     for(let i=0;i<l.choices.length;i++)if(!f.order.includes(String(i))) {
