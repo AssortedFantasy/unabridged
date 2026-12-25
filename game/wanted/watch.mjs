@@ -1,6 +1,5 @@
-import {ally,grudge} from '../heist/ledger.mjs'
-import {wards,ward,beat,here,hub,risk,seen,sneak,heart,trail,posted,weight,weatherAt,score,reward,
-  nick,place,issue,offer,hiding,study,work,foot,price,selected} from './law.mjs'
+import {ally} from '../heist/ledger.mjs'
+import {wards,ward,beat,here,hub,risk,seen,sneak,heart,trail,posted,weight,weatherAt,score,reward,nick,place,issue,offer,hiding,work,foot,selected} from './law.mjs'
 
 // One forecast function for travel hints and customs. It consumes nothing.
 // Forecasts use the final duration available when the hint is drawn. Special
@@ -91,7 +90,7 @@ export function cross(c,k){
   }
 }
 export const checkScene=c=>{
-  const f=c.f,i=here(c),w=wards[i],x=selected(c.f),b=beat(i,f.now)
+  const f=c.f,i=here(c),w=wards[i],x=selected(c),b=beat(i,f.now)
   return w.watch+' works '+b.map(k=>place(c,k)).join(' and ')+'. Change in '+(4-f.now%4)+'h. Heat drops every eight active hours. A tie goes to the watch.\n\nPatrol +2, court seat +1, passenger in hiding +3. The watch adds heat, pursuit, posted bounties and parcel bulk. Cover starts at 5. Guile, stealth and speed add up to 4. Night, fog, storms, friends and refuges help. Travel hints forecast the check. Passes are spent only on checks.\n\n'+
     'Pursuit '+f.pursuit+'/3 · '+f.cover+' passes · disguise '+Math.max(0,f.shade-f.now)+'h'+(x?' · selected writ for '+x.title:'')
 }

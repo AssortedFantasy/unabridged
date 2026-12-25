@@ -1,6 +1,5 @@
 import {ally,grudge} from '../heist/ledger.mjs'
-import {wards,here,hub,ward,place,weight,cargo,hiding,local,heart,seen,work,study,foot,risk,influence,
-  price,award,pager,tab,open,offer,value,issue,weatherAt,note,beat,reward} from './law.mjs'
+import {wards,here,hub,ward,place,weight,cargo,hiding,local,heart,seen,work,study,foot,risk,influence,price,award,pager,tab,open,offer,value,issue,note,beat} from './law.mjs'
 
 // Goods stay out of the general inventory only between explicit packing and
 // delivery, seizure or unpacking. No global item or arbitrary gear can be lost.
@@ -18,20 +17,19 @@ function accepts(c,k,i){
   return k!=='coin'&&item?.value&&!item.slot&&!c.wears(k)&&!item.tags.some(t=>['proof','title','pass','badge','key','currency'].includes(t))&&
     item.tags.some(t=>demandSets[i].includes(t))
 }
-const demandDay=(f,i)=>((Math.floor(f.now/24)+i)%3===1)
+const demandDay=(f,i,now=f.now)=>((Math.floor(now/24)+i)%3===1)
 const weightOf=(c,k)=>c.item(k).tags.some(t=>['metal','wood','ore','fuel','cloth'].includes(t))?2:1
 const parcelName=(c,x)=>c.item(x.item).name+' → '+wards[x.dest].name
-const route=(f,i)=>f.delivered.filter(k=>k===i).length
-const rate=(c,l)=>{
+const rate=(c,l,now=c.f.now)=>{
   const f=c.f
-  return l.estimate+Number(demandDay(f,l.dest))*3+(l.rush>=f.now?2:0)+
+  return l.estimate+Number(demandDay(f,l.dest,now))*3+(l.rush>=now?2:0)+
     (ally(c,3)?2:grudge(c,3)?-1:0)+Number(f.trust[l.dest]>=3)+Number(seen(c,'exWagon')&&c.wears('exWagon'))*2
 }
 function plan(c,k,i){
   return {item:k,origin:here(c),dest:i,bulk:weightOf(c,k),lined:false,rush:c.f.now+13,estimate:value(c,k)+2+Number(i===5||i===3)}
 }
 const send=(c,l,remote=false)=>{
-  const f=c.f,i=l.dest,n=rate(c,l)-(remote?2:0)
+  const f=c.f,i=l.dest,n=remote?l.pay:rate(c,l)
   f.earned+=n;c.give('coin',n);f.delivered.push(i)
   if(f.delivered.length>60){
     // Older routes persist in the trade register even if their receipts go.
@@ -150,7 +148,7 @@ function houses(c,add){
     if(!house.desk){
       act('rider','Swear in a carrier','Send sealed parcels to another refuge. Free with allied dockers or a passenger you protected.',()=>{
         house.desk=true;c.xp('heart');c.log('She reads the terms aloud to her son, who will be doing most of the running. He adds a clause about shoes.')
-      },{cost:f.hosted.length||ally(c,0)?{}:{coin:4}})
+      },{cost:f.hosted.length||f.partners[i]?.mode==='club'||ally(c,0)?{}:{coin:4}})
     }
     if(f.loads.length){
       const l=f.loads[0],to=direct(f,l.dest)
@@ -159,8 +157,8 @@ function houses(c,add){
       },{hours:0,disabled:house.cache.length>=4?'Four parcels already here':''})
       if(to&&house.desk){
         const h=foot(c)>=2?4:6,hot=f.heat[l.dest]>=5||beat(l.dest,f.now+h).includes(to)&&!l.lined
-        act('send','Dispatch '+parcelName(c,l),hot?'Road watched. It will be seized. Line the parcel or wait.':'Seal the sale for arrival in '+h+'h. No local heat. Two coin to the rider.',()=>{
-          f.loads.shift();f.remote.push({...l,when:f.now+h,hot,originDesk:k})
+        act('send','Dispatch '+parcelName(c,l),hot?'Road watched. It will be seized. Line the parcel or wait.':'Seal the sale for '+(rate(c,l,f.now+h)-2)+' coin in '+h+'h after the rider’s fee. No local heat.',()=>{
+          f.loads.shift();f.remote.push({...l,when:f.now+h,hot,originDesk:k,pay:rate(c,l,f.now+h)-2})
           c.log('You turn away as the rider lifts the parcel. Until the knot is tied she can call it your goods.')
         },{disabled:f.remote.some(p=>ward(p.originDesk)===i)?'Rider on the road':'',hours:0})
       }
@@ -189,7 +187,7 @@ export function arrive(c){
   if(!f.remote.length)return
   for(const l of f.remote.filter(p=>p.when<=f.now)){
     if(l.hot){
-      if(f.impound.length>=6)f.impound.shift()
+      if(f.impound.length>=6)note(c,'The warehouse auctions the oldest seizure, '+c.item(f.impound.shift().item).name+'.')
       f.impound.push({...l,court:l.dest})
       note(c,'Customs took '+c.item(l.item).name+' at '+place(c,wards[l.dest].seat)+'. Your rider got away.')
     }else send(c,l,true)

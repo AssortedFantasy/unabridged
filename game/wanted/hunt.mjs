@@ -1,7 +1,6 @@
-import {ally,grudge} from '../heist/ledger.mjs'
+import {ally} from '../heist/ledger.mjs'
 import {people} from './posters.mjs'
-import {wards,hub,here,ward,place,hiding,offer,tab,open,award,heart,sneak,work,fight,foot,study,trail,
-  seen,influence,risk,issue,weatherAt,posted} from './law.mjs'
+import {wards,hub,here,ward,place,hiding,offer,open,award,heart,sneak,work,fight,foot,study,trail,seen,influence,risk,issue} from './law.mjs'
 
 // Anyone may follow the circuit and wait at a stop. Perception saves travel,
 // a separate investigation opens a bloodless arrest or a third-party hearing.
@@ -78,7 +77,7 @@ function scramble(c,add,p){
   if(!t.cast)act('lasso','Throw a loop','Close two, once per chase. Uses no move.',()=>{
     t.cast=true;t.gap-=2;c.log('A throw to the far side of a turning wheel. The spoke snags it on the way round.')
     if(t.gap<=0)hold(c,'bound')
-  },{cost:{rope:1},hours:0})
+  },{cost:seen(c,'wantedCord')?{wantedCord:1}:{rope:1},hours:0})
   act('break','Let them run on','The trail continues at the next stop.',()=>lose(c),{hours:0})
 }
 export function lose(c){
@@ -185,7 +184,7 @@ export function hunt(c,add){
   if(r.pos===hub(c)){
     act('run','Give chase','Four moves to catch up. No time passes during the chase.',()=>{
       t.seen=true
-      f.chase={gap:8+Number(j>=2)-Number(t.evidence)-Number(foot(c)>0),road:(j+f.now)%4,last:-1,left:4}
+      f.chase={gap:8+Number(j>=2)-Number(!!t.evidence)-Number(foot(c)>0),road:(j+f.now)%4,last:-1,left:4}
       c.log(p.chase)
     },{hours:0})
     if(t.evidence||heart(c)>=4){

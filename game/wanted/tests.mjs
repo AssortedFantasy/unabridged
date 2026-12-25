@@ -1,0 +1,26 @@
+const route='go:green go:market go:wantedRoom wanted:sign'.split(' ')
+const moves=s=>s.trim().split(/\s+/).map(k=>k.startsWith('@')?'go:'+k.slice(1):k.startsWith('!')?k.slice(1):'wanted:'+k)
+const test=(name,s,check)=>({name,steps:[route,moves(s)],check})
+const payroll='@market !buy:wood !buy:oil viewhome viewstreet brigade viewcrew runbox bench @quay viewhome viewcrew grease @free viewhome viewcrew ticket @court viewhome viewcrew unlock'
+const chase='viewhunt hunt0 @market viewhome viewhunt waitfor run pace0 pace1 pace2 pace3 handcuff'
+const first='hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell'.split(' ').map(k=>'heist:'+k)
+export default [
+  test('dispatch','@market !buy:salt !buy:cloth viewhome viewhouses lease rider @quay @free viewhome viewhouses lease @quay @market viewhome viewtrade pack1 wrapsalt viewtrade line viewhome viewhouses send !rest',c=>c.done('wanted:runner')&&!c.f.remote.length),
+  test('evidence','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor promise @market viewhome viewhunt truth',c=>c.f.outcomes[0]==='trial'),
+  test('rackets','viewstreet threat @market @quay @free viewhome viewstreet threat @court viewhome viewstreet threat',c=>c.done('wanted:outlaw')&&c.done('wanted:fire')),
+  {name:'old files',steps:['go:green','go:market','go:heistDen',first,'go:market','go:wantedRoom','wanted:sign'],check:c=>c.f.cases.some(x=>x.source==='heist:sold0')},
+  test('sealed letter','@market @quay @free @spire @spyWash !spy:bell @spire !spy:copy0',c=>c.f.cases[0]?.ward===5),
+  test('trial','viewstreet dip viewhome viewcases writ1 inspect question brief plead',c=>c.done('wanted:acquitted')),
+  test('sentence','viewstreet dip @market @quay @free @court @gaolSteps !gaol:surrender !gaol:piece !gaol:piece !gaol:release',c=>c.has('gaolPay')&&!c.f.cases.length),
+  test('payroll',payroll+' share',c=>c.done('wanted:steward')),
+  test('purchase',payroll+' take',c=>c.done('wanted:owner')),
+  test('refuge','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor protect @vine viewhome viewhouses lease viewhome viewhunt settle',c=>c.f.outcomes[0]==='shelter'),
+  test('duty',chase+' viewhome viewbadge detail script track',c=>c.f.patrol?.hand),
+  test('impound','viewtrade pack3 wrapbread wrapbread @market @quay @coast',c=>c.f.impound.length===1),
+  test('frozen','viewstreet dip viewhome pause !rest sign',c=>c.f.now===1&&c.f.cases.length===1),
+  test('cache','viewhouses lease rider @market @quay @free viewhome viewhouses lease @quay @market !buy:ink viewhome viewtrade pack5 wrapink viewhome viewhouses cache pickup0',c=>c.f.loads.length===1),
+  test('tools','@market !buy:wood !buy:cloth viewhome viewstreet viewtools makewantedBoot !wear:wantedBoot',c=>c.trait('speed')>=2),
+  test('deputy','viewhunt hunt0 @market viewhome viewhunt waitfor run pace0 pace1 pace2 pace3 handcuff',c=>c.done('wanted:deputy')),
+  test('fine','viewstreet dip viewhome viewcases writ1 pay',c=>!c.f.cases.length),
+  test('freight','viewtrade pack3 wrapbread viewhome viewcover fee fee @market @quay @coast @sun @high viewhome viewtrade hand0',c=>c.done('wanted:runner'))
+]

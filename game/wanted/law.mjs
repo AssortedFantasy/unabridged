@@ -2,7 +2,7 @@
 // Private properties are outside the searches. Returning to a different hub
 // always counts as an arrival, even by extraordinary means.
 import {weather} from '../weather/climate.mjs'
-import {ally,grudge} from '../heist/ledger.mjs'
+import {ally} from '../heist/ledger.mjs'
 export const wards=[
  {name:'Orr hundred',seat:'market',posts:['market','quay','green','inn','woods','fen'],colour:'a white stave',
   witness:'Joss Linn',occupation:'ferry clerk',wants:'fish',watch:'Reeve Moat',
@@ -93,16 +93,14 @@ export const known=(x,i,t)=>chargeTime(x,i)<=t
 export const posted=(f,i,now=f.now)=>f.cases.filter(x=>known(x,i,now)&&x.hold<=now)
 export const price=x=>x.severity*4+2*x.strikes
 export const reward=(f,i,now=f.now)=>posted(f,i,now).reduce((s,x)=>s+price(x),0)
-export const sworn=i=>['short measure','concealing duty','breaking recognisance','obstructing a constable','private seizure','harbouring a fugitive'][i]
 export const value=(c,k)=>Math.min(24,Math.max(1,Math.floor(c.item(k).value||3)))
-export const badges=c=>Number(seen(c,'spyBlue'))+Number(c.done('host:bloodless'))+Number(c.done('bar:law5'))
 export function initial(){
   return {
     active:false,page:'',index:0,now:0,anchor:'market',started:false,history:{},next:0,cases:[],selected:0,closed:0,
-    heat:wards.map(()=>0),trust:wards.map(()=>0),tips:wards.map(()=>0),filed:[],stays:[],cover:0,shade:0,pursuit:0,
-    houses:{},loads:[],impound:[],delivered:[],earned:0,record:0,orders:{},conceal:0,serial:0,fees:0,
-    hunt:-1,outcomes:{},traces:{},escort:null,agents:[],badges:0,harbour:0,hosted:[],casesWon:0,
-    gang:[],job:null,scores:{},partners:{},ring:0,ends:{},tags:{},favour:0,book:[],crewPay:0,lanes:[],remote:[],drop:[],notices:[]
+    heat:wards.map(()=>0),trust:wards.map(()=>0),cover:0,shade:0,pursuit:0,
+    houses:{},loads:[],impound:[],delivered:[],earned:0,record:0,
+    hunt:-1,outcomes:{},traces:{},escort:null,badges:0,hosted:[],casesWon:0,
+    gang:[],job:null,scores:{},partners:{},ends:{},tags:{},remote:[],notices:[]
   }
 }
 export function note(c,line){
@@ -149,6 +147,7 @@ export function issue(c,i,title,severity=1,site=hub(c),source='',person='',testi
   return x
 }
 export function ingest(c){
+  for(const x of [...c.f.cases])if(x.source.startsWith('gaol:')&&!applies(c,x.source))close(c,x,'The prison withdraws its complaint.')
   for(const [k,i,title,n,site,person,text] of oldCases(c)){
     c.f.history[k]=true
     issue(c,i,title,n,site,k,person,text)
@@ -171,9 +170,7 @@ export function external(c,a,prev){
       const served=get(f,prev.flags.gaol?.writ)
       if(served&&prev.flags.gaol?.writ)close(c,served,'The receipt is as good as payment in full.')
     }
-    if(k.startsWith('gaol:')){
-      for(const x of [...f.cases])if(x.source.startsWith('gaol:')&&!applies(c,x.source))close(c,x,'The prison withdraws its complaint.')
-    }
+
     if(/^spy:copy\d+$/.test(k)&&ward(prev.at)>=0){
       const r=ward(prev.at)
       if(!c.done('spy:law'+prev.flags.spy?.board?.[Number(k.slice(8))]?.owner))issue(c,r,'Copying a sealed dispatch',1,prev.at)
@@ -183,4 +180,3 @@ export function external(c,a,prev){
     }
   }
 }
-

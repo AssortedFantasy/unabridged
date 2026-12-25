@@ -1,6 +1,5 @@
-import {ally,grudge} from '../heist/ledger.mjs'
-import {wards,here,hub,risk,influence,seen,sneak,heart,trail,study,work,foot,price,selected,known,
-  pager,tab,close,offer,open,place,chargeTime,home,award,sponsor} from './law.mjs'
+import {ally} from '../heist/ledger.mjs'
+import {wards,here,hub,influence,seen,heart,trail,study,work,price,selected,pager,tab,close,offer,open,place,home,award,sponsor} from './law.mjs'
 const hints={
   'heist:sold0':['Two ostlers have seen a horse move at a man’s pace. Neither has seen the coat or heard the voice of the seller.','Pike says he has money for a doctor now. He must insist that the record say you took it, even if you aren’t to be held for it.'],
   'heist:sold1':['One of the new pennies has gone to another sitting. There are two faces underneath the top one.','She has no intention of appearing in court. Her signature floats a little way over the page.'],

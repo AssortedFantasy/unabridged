@@ -140,7 +140,7 @@ export function paths(c,add){
   }
   if(here==='Gate'){
     const stamp=has(c,'heistPardon')||c.has('gaolSeal')
-    const pen=crew(f,'M')||c.has('gaolGap')||c.wears('gaolFile')
+    const pen=crew(f,'M')||c.has('gaolGap')
     run('paper','Walk out on forged papers',stamp?'The King’s own thumb. The dog on the stamp sniffs the one on the gate and the two seem to know each other.':'The beadle reads every word with his finger. Back at the top a second time he stops to worry a full stop. Then he sets his hand to the bottom.',{
       need:stamp?{}:pen?{blank:n}:{pass:n},disabled:!day(c)?'Office open 06–17':'',
       hint:stamp?'Royal seal covers everyone':'One pass per person, or blanks with Mab in your crew. Day only.'
@@ -199,5 +199,6 @@ export function plans(c){
     'Houndfell. Up the flue or hook the hatch at wire school. A hook and line on the pastures at night, or a sail by day for the Blue Stair. Rig the return chain in the balance house if you fancy your chances against a king.'
   ].join('\n\n')
 }
+
 
 
