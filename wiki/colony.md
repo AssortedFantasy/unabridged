@@ -10,14 +10,14 @@ Dill, Parcel and Eight start on dew, leaf and grit. March twice to get the first
 
 ### Scent programs
 
-Under **Lay scent trails**, select a column. Each free worker reads up to five rules from the top and executes the first match. Put an unconditional rule last. The shortcuts for gathering a single good replace the whole list. Molting preserves it.
+Under **Lay scent trails**, select a column. Each free worker reads up to five rules from the top and executes the first match. **Add a rule at the top** to try a condition before the starting Always rule. Anything below Always is blocked. The shortcuts for gathering a single good replace the whole list. Molting preserves it.
 
 - Workers act in roll order. Later ones see earlier deliveries, guard orders and changes to the red flag immediately. The flag stays as you left it.
 - Gathering normally uses one watch out and one home. Returning and resting workers skip their programs. Glass wings allow same-watch delivery except in rain, at a cost of one carrying space.
 - Production happens at home in one watch. A matching recipe with missing ingredients wastes that watch. Use **Can garden** or **Can distil** to avoid this.
 - Guard only counts on the raid watch. Prepend a guard rule to a home worker to cover a shortfall before other tasks. The coin gate adds two standing defence. A lost raid takes up to three raw goods and one worker rests for a watch.
 
-Under **Open the freight office**, each contract forecasts exactly four watches with your current programs. Change the programs or the starting position until the contract is available. The contract runs those watches itself. A request to add goods measures the net change after all spending and raids.
+Use **Read the next four watches** in the scent trails or freight office to see which rules will run, who will be home to defend the city and what will remain in stores. Change the programs or the starting position until the contract is available. The contract runs those watches itself. A request to add goods measures the net change after all spending and raids.
 
 ### The human memory
 
@@ -87,4 +87,6 @@ From the cut face or linen quarter enter the warm forest. Spring on the first in
 Ask the buck why he stands still. Rig a bridle for a ride to the Red Cantons, or wind the cellars and teach his shadow to walk for a spring you can visit once per watch. This choice is permanent.
 
 After choosing Ivet’s future, cross the eyelid. Hold out a hand, call through the water and break a crumb. Send a letter from the tear to open a post at Mallow End. After your first harvest, trade one Gourd honey there for a gem and two Ink.
+
+If Ivet returned home, visit the baker on the throne after the sisters meet. Six caps make a full-sized loaf. The oven cools in four colony watches.
 

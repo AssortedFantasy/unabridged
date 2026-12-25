@@ -1,6 +1,6 @@
 import {goods,stores,buy,need,collect,has,gene,worker,loci,space,attacker,beastName,traitCount,missing} from './common.mjs'
 import {bonus} from './aperture.mjs'
-import {trip,waiting,senses} from './senses.mjs'
+import {trip,waiting,senses,baker} from './senses.mjs'
 
 // Rules are first-match, top to bottom. Workers run in roll order.
 // Within one watch the stores, semaphore and defence register are live.
@@ -31,7 +31,8 @@ const can=(f,k,t)=>!missing(f,bill(k,t)).length
 const strength=f=>f.patrol+Number(!!f.buildings.wall)*2+Number(!!f.treaty)+Number(!!f.dog)+3*bonus(f,'resin')
 const danger=f=>[3,4,5,6][['mason','loom','spear','dusk'].indexOf(attacker(f))]||0
 const describe=([k,j])=>cond[k][0]+' → '+jobs[j]
-const ruleList=w=>w.rules.map((r,i)=>(i+1)+'. '+describe(r)).join('\n')
+const ruleList=w=>w.rules.map((r,i)=>(i+1)+'. '+describe(r)+(w.rules.slice(0,i).some(([k])=>k==='any')?' · blocked by Always':'')).join('\n')
+export const hatchTime=c=>c.job==='clock'||c.f.brood.left===1?'1 watch':c.f.brood.left+' watches'
 const strain=w=>w.genes.map(gene).join(' + ')||'Smooth back'
 const hint=w=>w.rest?'Resting one watch':w.load?'Returning with '+w.load.n+' '+w.load.k:strain(w)
 function takeHome(f,w,t) {
@@ -135,6 +136,17 @@ const marchScene=f=>{
   (a?beastName[a]+' in '+(4-f.clock%4)+' watches · '+strength(f)+' standing guard against '+danger(f)+' · defeat costs up to three raw stores and one worker rests.':'Quiet gates. All four trails are safe.')+
   '\n\nOn the trails · '+f.resources.map((n,i)=>n+' '+goods[i]).join(', ')
 }
+export function project(c,n){
+  const draft=structuredClone(c.f)
+  for(let i=0;i<n;i++)pulse(draft,c)
+  return draft
+}
+export function preview(c,add,draft){
+  add('forecast4','Read the next four watches',{group:'Four-watch runs',hours:0,hint:'See the orders that will run and the stores left after the raid. No time passes.'},()=>{
+    const end=draft??project(c,4)
+    c.log(end.record.slice().reverse().join('\n\n')+'\n\nForecast stores · '+stores(end))
+  })
+}
 export function march(c,add) {
   const f=c.f
   if(f.fameScent)add('flag',(f.flag?'Lower':'Raise')+' the flag in your own name',{group:'Bell',hours:0},()=>{
@@ -149,8 +161,10 @@ export function march(c,add) {
     recordWatch(c)
   })
   add('forecast','Look at the next watch',{group:'Bell',hours:0},()=>{
-    c.log('The next beat is already in the ground.\n\n'+pulse(JSON.parse(JSON.stringify(f)),c))
+    const end=project(c,1)
+    c.log(end.record[0]+'\n\nForecast stores · '+stores(end))
   })
+  if(f.menu==='orders')preview(c,add)
 }
 export function recordWatch(c){
   const f=c.f
@@ -166,6 +180,7 @@ export function open(c,add){
   const f=c.f
   const sections={...pages}
   if(f.queenChoice==='swarm'){delete sections.nursery;sections.queen='Inspect the casing'}
+  if(baker(f))sections.queen='Visit the baker'
   for(const [page,label] of Object.entries(sections))add(page,label,{group:'Sixpence',hours:0,hint:{
     orders:'Inspect and program each column. The first three gather dew, leaf and grit.',
     nursery:'Hatch a fourth column or change a caste. Visits to the acre yield new patterns.',
@@ -179,7 +194,7 @@ export function open(c,add){
       works:'Dill draws the city in condensation on the roof. Your thumbprint would flatten all of it.',
       record:'The pages are beating wings. You can still hear the last few orders.',
       contracts:'They deliver the post on a single hair wound round a spool.',
-      queen:f.queenChoice==='swarm'?'The hole has been scraped quite clean.':'The smell that tells you to let her live is very strong up close. Every foot in the room is moving.'
+      queen:f.queenChoice==='swarm'?'The hole has been scraped quite clean.':baker(f)?'He still gets up in the dark to start the ovens. The nurses have had to move the throne.':'The smell that tells you to let her live is very strong up close. Every foot in the room is moving.'
     }[page])
   })
 }
@@ -191,8 +206,8 @@ export function labScene(c){
   if(f.menu==='orders')return 'First match runs. A trip uses two actions including return. The red flag persists between watches. Guard orders count only on the raid watch.\n\n'+marchScene(f)
   if(f.menu==='record')return f.record.join('\n\n')||'No watches yet. Ring the bell to send the columns out.'
   if(f.menu==='brood')return 'Pattern for '+namesFor(f,f.kid)+' · '+(f.crib.map(gene).join(' + ')||'no traits')+'. Choose up to '+traitCount(f)+'.'
-  if(f.menu==='nursery')return f.brood?'In the nursery · '+namesFor(f,f.brood.i)+' in '+f.brood.left+' watches.':'Molting preserves a column’s rules. New columns start on silk. A double comb permits two traits.'
-  return [marchScene(f),senses(c),f.queenChoice==='swarm'?'Two actions per worker. Castes fixed.':'',f.brood?namesFor(f,f.brood.i)+' molts in '+(c.job==='clock'?1:f.brood.left)+' watches.':''].filter(Boolean).join('\n\n')
+  if(f.menu==='nursery')return f.brood?'In the nursery · '+namesFor(f,f.brood.i)+' in '+hatchTime(c)+'.':'Molting preserves a column’s rules. New columns start on silk. A double comb permits two traits.'
+  return [marchScene(f),senses(c),f.queenChoice==='swarm'?'Two actions per worker. Castes fixed.':'',f.brood?namesFor(f,f.brood.i)+' molts in '+hatchTime(c)+'.':''].filter(Boolean).join('\n\n')
 }
 const namesFor=(f,i)=>f.workers[i]?.name||worker(i,'silk').name
 const builds=[
@@ -212,7 +227,10 @@ export function lab(c,add){
   if(f.menu==='column'){
     turn('all','All columns','orders','The order of work is the order of the roll.')
     w.rules.forEach((r,i)=>turn('line'+i,(i+1)+'. '+describe(r),'edit','A dot of oil marks this line.',{},()=>f.row=i))
-    if(w.rules.length<5)turn('more','Append a rule','test','Choose when this scent should be followed.',{},()=>f.row=w.rules.length)
+    if(w.rules.length<5){
+      if(w.rules.length)turn('first','Add a rule at the top','test','Choose a higher priority scent.',{hint:'Check this before all existing rules.'},()=>f.row=-1)
+      turn('more','Append a rule','test','Choose when this scent should be followed.',{hint:w.rules.some(([k])=>k==='any')?'An earlier Always will block this rule until you move it up.':''},()=>f.row=w.rules.length)
+    }
     if(f.slot>0)turn('early','Move column up the roll','orders','The clerks move a peg one place towards the gate.',{},()=>{
       f.workers.splice(f.slot,1); f.workers.splice(f.slot-1,0,w)
       if(f.brood){
@@ -234,7 +252,8 @@ export function lab(c,add){
   }
   if(f.menu==='job'){
     for(const [k,label] of Object.entries(jobs))turn('do'+k,label,'column','You set the scent. '+describe([f.when,k])+'.',{group:goods.includes(k)?'Work':'Signals and defence'},()=>{
-      w.rules[f.row]=[f.when,k]
+      if(f.row===-1)w.rules.unshift([f.when,k])
+      else w.rules[f.row]=[f.when,k]
       c.mark('code','Wrote a rule in the scent language')
     })
   }

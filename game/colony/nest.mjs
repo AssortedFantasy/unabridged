@@ -1,9 +1,9 @@
 // freight office contracts inspect a single four-watch period. The initial
 // position can be prepared at will. Each is an executable programming goal.
 import {need,collect,buy,unlock} from './common.mjs'
-import {pulse,recordWatch} from './trails.mjs'
+import {pulse,recordWatch,project,preview} from './trails.mjs'
 import {fieldTrade,outfit} from './aperture.mjs'
-import {aftermath,signature} from './senses.mjs'
+import {aftermath,signature,baker} from './senses.mjs'
 const commissions=[
   ['Build the dry road','Bring back at least 6 grit in four watches.',{grit:6},{wood:4,rope:1},
     'The road opens with a race between two old men on sledges. A week later the winner is still trying to stop.'],
@@ -16,16 +16,16 @@ const commissions=[
   ['A moving day','Make 8 loaded returns, keep the raiders out and finish with the red flag down.',{trips:8,safe:1,quiet:1},{gem:3},
     'One by one, the little houses go trundling by. There are hoots from every window. You have moved a whole town.']
 ]
-function audit(c,f,i){
-  const draft=JSON.parse(JSON.stringify(f))
-  for(let n=0;n<4;n++)pulse(draft,c)
+function audit(f,i,draft){
   const values={safe:Number(draft.alarm===f.alarm),flag:Number(draft.flag),quiet:Number(!draft.flag),trips:draft.miles-f.miles}
   return Object.entries(commissions[i][2]).map(([k,v])=>[k,values[k]??(draft.bin[k]-f.bin[k]),v])
 }
 function freight(c,add){
   const f=c.f, group='Four-watch runs'
+  const draft=project(c,4)
+  preview(c,add,draft)
   for(const [i,[name,goal,,reward,msg]] of commissions.entries())if(!f.jobs.includes(i)){
-    const score=audit(c,f,i)
+    const score=audit(f,i,draft)
     add('job'+i,name,{group,hours:4,hint:goal+' Earn '+Object.entries(reward).map(([k,n])=>n+' '+c.item(k).name).join(', ')+'.',
       disabled:need(score.some(([,n,t])=>n<t),'Forecast · '+score.map(([k,n,t])=>k+' '+n+'/'+t).join(', '))},()=>{
       for(let n=0;n<4;n++)pulse(f,c)
@@ -46,6 +46,17 @@ function freight(c,add){
 function sovereign(c,add){
   const f=c.f, group='On the throne'
   if(aftermath(c,add))return
+  if(baker(f)){
+    const left=(f.ovenDue??0)-f.clock
+    buy(c,add)('bake','Help the baker raise a loaf',{cap:6},{group,hours:2,hint:'One full-sized loaf of bread. The oven needs four watches to cool.',disabled:need(left>0,'The oven needs '+left+' more '+(left===1?'watch.':'watches.'))},()=>{
+      c.give('bread')
+      f.ovenDue=f.clock+4
+      c.log(f.baked?'The baker makes the long slash in the top. It takes three teams of carters to get him back to the start.':
+        'He presses a wooden stamp into the dough. Two little birds. “They get the heels,” he says. “Always did.”\n\nAt the mouth of the oven a column is waiting with a stretcher. By the time you get the loaf to the gate both ends are gone.')
+      f.baked=true
+    })
+    return
+  }
   if(!f.origin)add('shoe','Ask for the other shoe',{group},()=>{
     f.origin=true
     c.log('“You found a shoe?” The queen turns up one of her feet, then the next, then the next. Only one of them has a shoe. “Oh. I was expecting another four.”\n\nShe gives you the small remaining boot. On the sole is the name Ivet, written in a child’s hand. “Go to the mint under the town,” she says. “Find out what I used to buy.”')

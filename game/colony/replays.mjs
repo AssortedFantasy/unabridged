@@ -10,6 +10,8 @@ const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right
 const feather=['go:green','flora:look','flora:groups','flora:groupanimal','flora:pickFeather',start.slice(1)]
 const resin=['go:green','go:woods','flora:look','flora:pickPitch','go:green',start.slice(1)]
 export default [
+  {name:'Read the whole roll',steps:[start,p('orders col0 first ifclear dosignal all forecast4 run4')],check:c=>c.f.clock===4&&c.f.flag&&c.f.workers[0].rules[1][1]==='dew'&&c.state.log.some(x=>x.text.startsWith(c.f.record.slice().reverse().join('\n\n')+'\n\nForecast stores'))},
+  {name:'Bread from the new throne',steps:[mint,p('thread works cookcap cookcap back queen bake back run4 works cookcap cookcap cookcap back queen bake')],check:c=>c.f.ovenDue===8&&c.has('bread',2)},
   {name:'The last spring',steps:[mint.slice(0,8),p('restore ladder queen swarm shed back run1')],check:c=>c.has('colonySkin')&&c.done('colony:swarm')&&c.f.miles===3},
   {name:'Winter detail',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,p('orders col0 line0 rewrite ifany dopatrol back run4')],check:c=>c.f.wins===1},
   {name:'Borrowed time',steps:['path:past','path:pastmill','path:traincraft','path:takeclock',start,p('nursery kid3 seal run1')],check:c=>c.f.workers.length===4},

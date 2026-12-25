@@ -4,13 +4,13 @@
 // castes in exchange for double shifts. colonySkin is the discarded casing.
 // Program semantics in colony/trails. The public directory is in common.
 import {locations,start,small,stores,buy,need,blossom} from './colony/common.mjs'
-import {open,lab,labScene,march} from './colony/trails.mjs'
+import {open,lab,labScene,march,hatchTime} from './colony/trails.mjs'
 import {encounters,challengeScene} from './colony/foes.mjs'
 import {giants,giantScene} from './colony/giants.mjs'
 import {acre,acreScene} from './colony/acre.mjs'
 import {office,trade} from './colony/nest.mjs'
 import tests from './colony/replays.mjs'
-import {approach,underfoot,ground} from './colony/senses.mjs'
+import {approach,underfoot,ground,baker} from './colony/senses.mjs'
 
 function roads(c,add){
   const f=c.f, group='Travel'
@@ -69,7 +69,7 @@ export default {
     const f=c.f
     if(!f.visited||f.gifted||f.queenChoice==='swarm')return
     if(!small.includes(c.at)&&!f.brood)return
-    return 'Sixpence in the Yearwood · '+(f.brood?'Hatching in '+f.brood.left+' watches. ':'')+
+    return 'Sixpence in the Yearwood · '+(f.brood?'Hatching in '+hatchTime(c)+'. ':'')+
       (f.queenChoice?'Cross the buck’s eyelid in the warm forest.':f.memory?'Bring the date to the queen.':f.minted?'Print the date under the city.':
         f.origin?'Collect impressions of the mint mark · '+f.stamp.length+'/4. Ask the queen for leads.':'Ring the bell to run the trails. Only marching and freight advance the colony.')
   },
@@ -97,7 +97,7 @@ export default {
         add('trade','Bring in goods or make armour',{hours:0,group:'Sixpence'},()=>{f.menu='trade';c.log('A long line of carriers waits at the aperture.')})
       }else{
         add('back','Return to the coin gate',{group:'Sixpence',hours:0},()=>{
-          f.menu='home';c.log('In the hollow overhead you can hear the tapping of the queen’s one shoe.')
+          f.menu='home';c.log(f.queenChoice==='swarm'?'In the hollow overhead the wind lifts one loose flap of skin.':baker(f)?'The smell of the ovens follows you all the way to the gate.':'In the hollow overhead you can hear the tapping of the queen’s one shoe.')
         })
         if(f.menu==='trade')trade(c,add)
         else {lab(c,add);office(c,add)}

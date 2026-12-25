@@ -27,10 +27,11 @@ export function approach(c){
 export function underfoot(c){
   return translation[c.past]?.[1]||'Your eye goes down to the shoe. For one instant you see the work of the awl, the little ridge of leather, the split in a grain of dust. Then the weight of your foot goes into the shoe and the sky closes over your head.'
 }
+export const baker=f=>f.parcels.length===3&&f.queenChoice==='home'
 export function ground(c){
   const f=c.f
   if(f.queenChoice==='swarm')return 'A strip of dried skin hangs in the hole at the centre of the coin. The city has carried off every particle of the rest. Inside you a small part of it is moving towards the light.'
-  if(f.parcels.length===3&&f.queenChoice==='home')return 'The baker sits with his hands in his lap. Five or six pale workers climb up his sleeve and go in at the elbow. His face is smooth and blank.'
+  if(baker(f))return 'The baker sits with his hands in his lap. Five or six pale workers climb up his sleeve and go in at the elbow. His face is smooth and blank.'
   if(f.menu==='nursery'||f.menu==='brood')return 'The warm side of each egg goes down. The workers turn them one after another in the dark. A black eye rolls right round a trembling yellow world.'
   if(f.menu==='column'||f.menu==='orders')return 'A set of feelers sweeps your chin, softly and very fast. The line is carrying the smell of the next bend back towards you.'
   if(f.alarm&&f.workers.some(w=>w.rest))return 'The ones with legs left are dragging the rest of the column away from the entrance. A straight line of wet grit leads to a heap just outside the roof.'

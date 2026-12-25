@@ -102,7 +102,7 @@ const rung=[
 ]
 function deep(c,add){
   const f=c.f, group='The root clock'
-  add('ladder','Climb to Sixpence',{group:'Travel'},()=>{c.move('colonyNest');f.menu='home';c.log('The queen has hung a ladder down through the hole in her chair.')})
+  add('ladder','Climb to Sixpence',{group:'Travel'},()=>{c.move('colonyNest');f.menu='home';c.log('The ladder still hangs down through the hole in the chair.')})
   if(!f.bells){
     for(const jump of [2,3,5])if(f.last!==jump){
       const next=((f.next+jump*(f.reverse?-1:1)+17)%17)
