@@ -28,7 +28,7 @@ Visit the **Common room** between 06:00 and 22:00. Schedules change at 10:00, 14
 
 ## Connections
 
-Graduate to earn the **Virgan lapel pin**. At Orr Ferry, a five-hour shift pays 5 coin for Gaolbreaking or 4 for either other subject. Each job requires a pass in its subject in any term.
+Graduate to earn the **Virgan lapel pin**. At Orr Ferry, a five-hour shift pays 5 coin for Gaolbreaking or 4 for either other subject. Each job requires a pass in its subject at college or a working qualification from Pear Court.
 
 Reach ten readers to earn the **Iron alphabet**. At Cloth Market, turn one ink into 8 coin in three hours. Win on all three roofs for the **roof captain’s bell**, worth 4 coin in daily team dues at school.
 
@@ -55,6 +55,8 @@ Weather matters at the start of a call. Wear protection against rain and frost o
 Rent is two coin, plus one per worker and any college remittance. Fees before bonuses are 2, 6 or 8. The printing bench and tenant union each add two coin on successful jobs. On unresolved calls the union waives rent and reimburses wages instead of paying a fee. Check **File the account** for the net result before you commit.
 
 Give a pupil two references from distinct cases, then see them in **Pupils and appointments**. Extra time together can raise trust to 3. Check the register before ending the class.
+
+Missed a trade at college? An appointed pupil with trust 3 and skill 4 can examine you. Use Release for Gaolbreaking, Kitchen for Ransom Cookery or Witness for Professional Mourning. Send that pupil to work the trade, then sit their practical as your next task. It uses your demonstration for that trade. Meet the private request before filing to qualify for work. Your old marks stand.
 
 ## Spoilers
 

@@ -69,6 +69,8 @@ export const deskYear=[twoHands,
   sc('yardenroll staff0 career0 register staff1 career1 office')
 ]
 tests.push(
+  {name:'Pell signs the teacher’s practical',steps:[deskYear,service(0,'yardjob00 sitnight yardjob11 yardjob12 yardjob02'),'go:free','go:quay','school:jobgaol'],check:c=>c.done('school:nightpass')&&c.f.grades.gaol===0&&c.f.qualified.includes('gaol')},
+  {name:'Pell declines to sign',steps:[deskYear,service(0,'yardjob00 sitnight yardjob11 yardjob02')],check:c=>!c.done('school:nightpass')&&!c.f.qualified.includes('gaol')&&c.f.yard.book.at(-1).grade===1},
   {name:'the unsigned wages sheet',steps:[twoHands,sc('yardrooms build2 fit office yardjobs filework0 signon0 beginwork teach0 cancelwork')],check:c=>c.f.yard.balance===1&&!c.f.yard.book.length&&!c.f.yard.lesson&&!c.f.yard.people[0].worked.length},
   {name:'the union pays for a failed call',steps:[twoHands,sc('yardrooms build2 fit office'),service(0,'yardjob11')],check:c=>c.f.yard.balance===2&&!c.f.yard.book[0].grade&&c.f.yard.book[0].workers.join()==='1'},
   {name:'an idle witness',steps:[twoHands,service(0,'yardjob11'),deskYear.slice(1),sc('years later receipt')],check:c=>c.f.redress.worker===1&&c.f.redress.id===0&&c.f.redress.grade===0},

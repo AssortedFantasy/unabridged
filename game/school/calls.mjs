@@ -1,4 +1,5 @@
 import {names,lives,skills,trades,roll,qualified,earn,wages,weatherAt,exposure,yardMenu,material} from './night.mjs'
+import {subjects} from './common.mjs'
 
 // Every contract is also a lesson. Each apprentice can take a turn in each
 // trade. A teacher can correct a demonstration without taking over the job.
@@ -36,6 +37,17 @@ const diff=(g,b)=>required(b,true).map((n,i)=>Math.max(0,n-g.net[i]))
 const lead=c=>c.f.yard.lesson
 const faculty=['Malva','Odo','Kit']
 const affinity=['gaol','soup','wake']
+// The college keeps its marks. An appointed pupil can instead sign a
+// working qualification for the one trade their teacher never passed.
+const examiner=(f,i,k)=>{
+  const p=f.yard.people[i]
+  return !f.qualified.includes(affinity[k])&&p.job&&p.trust>=3&&p.skill[k]>=4
+}
+const lessons=[
+  '“Who gets the key?” You name the porter. Your examiner closes your hand over the teeth. “Now try getting out again, with him off sick.” You ask for a second key to be left with the household.',
+  'You stir the pot and call out the number of portions. Your examiner puts down a little bowl. “And the person who did the stirring?” You count again.',
+  'You have left a space beside the witness’s name. Your examiner runs a finger down it. “Is that for what they said or what you understood?” You rule the space into two columns.'
+]
 const core=['sight','focus','speech']
 const grade=(c,k)=>Math.floor((c.rank(skills[k])+c.trait(core[k]))/3)
 const former=(f,k)=>f.bond[[2,3,0][k]]>=3
@@ -53,7 +65,7 @@ function bill(y,b,g){
   return {grade,delta,text:'Fee '+fee+' − rent '+rent+' − wages '+wages+(subsidy(y)?' − college 2':'')+' = '+delta+' school coin.'}
 }
 function close(c,b,g) {
-  const y=c.f.yard,{grade:n,delta,text}=bill(y,b,g),done=n>0,full=n===2
+  const f=c.f,y=f.yard,{grade:n,delta,text}=bill(y,b,g),done=n>0,full=n===2
   const fresh=!y.book.some(r=>r.id===g.id)
   y.balance+=delta
   c.log([b.lost,b.basic,b.saved][n])
@@ -72,6 +84,15 @@ function close(c,b,g) {
   // The receipt follows the people who did the work, even if an idle
   // classmate later receives an appointment.
   y.book.push({id:g.id,grade:n,team:g.team.slice(),workers:g.team.filter(i=>g.talent[i]!==undefined)})
+  if(g.exam){
+    const {i,k}=g.exam
+    if(full){
+      f.qualified.push(affinity[k])
+      c.mark('nightpass','Qualified in '+subjects[affinity[k]]+' under '+names[i])
+      c.xp(skills[k])
+      c.log(names[i]+' draws a careful line through the word “pupil” on the form. Underneath, in the same small hand, “examiner”. You can take '+subjects[affinity[k]]+' work at Orr Ferry.')
+    }else c.log(names[i]+' puts the pen away. “They asked us for something else as well.” You can try for the qualification on another call.')
+  }
   y.lesson=null;y.planned=-1;yardMenu(y)
   c.log(text+' Cash '+y.balance+'.'+(y.balance<0?' Clear the arrears before another call. Take paid shifts at the desk.':''))
   if(full&&fresh)c.mark('voice'+g.id,'Honoured '+b.person+'’s private request')
@@ -82,7 +103,7 @@ function worth(c,p,k,b){
   return p.skill[k]+1+Number(k===1&&y.room.includes(1))+Number(y.mentor===[2,3,0][k]&&former(f,k))+Number(g.coach===k)+Number(g.coach===k&&g.id===5&&c.done('bar:silk'))
 }
 function work(c,g,amount,k,hours) {
-  g.net[k]+=amount;g.time-=hours;g.coach=-1
+  g.net[k]+=amount;g.time-=hours;g.coach=-1;g.offer=null
   if(g.time===0)c.log('The doors are closing. There is time to file the account.')
 }
 const teamLabel=g=>g.team.map(i=>names[i]).join(' and ')
@@ -97,7 +118,9 @@ export function callsScene(c){
     return 'Staff two people at most. They earn one coin each. Room rent is two. '+(subsidy(y)?'College share two. ':'')+(y.charter==='tenants'?'Union fees 8 or 10. On failure the union waives rent and covers wages.':'Base fees 2, 6 or 8 depending on the result.')+'\n\nLorn • '+w.kind+', '+w.temp+' °C. '+maxHours(c,w)+' case hours.'+(exposure(c,w)?' Lost time in bad weather. Wear rain or warmth gear or improve the rooms.':'')+'\n\nCases may be repeated for other pupils. Only new cases build public trust.'
   }
   const b=calls[y.planned]
-  return b.starter+'\n'+b.wish+'\n\nMinimum • '+need(b.need)+'\nWith the request • '+need(required(b,true))+'\n\nChoose one or two people. '+y.work.map(i=>names[i]).join(', ')+'. Each worker may try each trade once.'
+    const missed=affinity.findIndex(k=>!f.qualified.includes(k))
+    return b.starter+'\n'+b.wish+'\n\nMinimum • '+need(b.need)+'\nWith the request • '+need(required(b,true))+'\n\nChoose one or two people. '+(y.work.map(i=>names[i]).join(', ')||'No one selected')+'. Each worker may try each trade once.'+
+      (missed<0?'':'\n\nYou can still qualify in '+subjects[affinity[missed]]+'. Let an appointed pupil with trust 3 and '+trades[missed]+' 4 work that trade before you demonstrate it. Take their practical immediately, then meet the private request.')
 }
 export function cases(c,add) {
   const f=c.f,y=f.yard,g=y.lesson
@@ -113,7 +136,8 @@ export function cases(c,add) {
     }
     roll(y).forEach(i=>{
       const p=y.people[i],on=y.work.includes(i)
-      add('signon'+i,(on?'Release ':'Send ')+names[i],{group:'Team',hours:0,hint:'Release / Kitchen / Witness '+p.skill.join('/')+(p.worked.includes(y.planned)?' • already served this case.':''),disabled:!on&&y.work.length===2?'Only two people.':''},()=>{
+      const licence=affinity.find((_,k)=>examiner(f,i,k))
+      add('signon'+i,(on?'Release ':'Send ')+names[i],{group:'Team',hours:0,hint:'Release / Kitchen / Witness '+p.skill.join('/')+(licence?' • can examine you in '+subjects[licence]+'.':'')+(p.worked.includes(y.planned)?' • already served this case.':''),disabled:!on&&y.work.length===2?'Only two people.':''},()=>{
         if(on)y.work=y.work.filter(j=>j!==i)
         else y.work.push(i)
         c.log(names[i]+(on?' stays in the office.':' puts on a coat.'))
@@ -134,12 +158,21 @@ export function cases(c,add) {
         const key='job'+i+k
         if(g.used.includes(key))return
         const amount=worth(c,p,k,b)
-        add('yard'+key,names[i]+' • '+t+' +'+amount,{hours:1,group:'On the job',hint:(g.talent[i]===undefined&&!p.worked.includes(g.id)?'Their reference will be in '+t+'. ':'')+'One case hour.'},()=>{
+        const offer=examiner(f,i,k)&&!g.shown.includes(k)&&g.time>=2
+        add('yard'+key,names[i]+' • '+t+' +'+amount,{hours:1,group:'On the job',hint:(g.talent[i]===undefined&&!p.worked.includes(g.id)?'Their reference will be in '+t+'. ':'')+'One case hour.'+(offer?' Follow with a practical to qualify in '+subjects[affinity[k]]+'.':'')},()=>{
           g.used.push(key);g.talent[i]??=k;work(c,g,amount,k,1)
           c.log(names[i]+' • '+b.lines[k])
+          if(offer)g.offer={i,k}
         })
       })
     })
+    if(g.offer){
+      const {i,k}=g.offer
+      add('sitnight','Sit '+subjects[affinity[k]]+' under '+names[i],{hours:1,group:'A working practical',hint:'Use your demonstration for +2 '+trades[k]+'. Meet the private request to qualify. Taking another task first closes this opening.'},()=>{
+        g.shown.push(k);work(c,g,2,k,1);g.exam={i,k}
+        c.log(lessons[k]+' '+names[i]+' will sign if you can meet the private request.')
+      })
+    }
     trades.forEach((t,k)=>{
       if(g.shown.includes(k))return
       const n=1+Number(f.qualified.includes(affinity[k]))+Math.min(3,grade(c,k))+Number(y.people.some(p=>p.job&&p.trust>=3&&p.skill[k]>=4))
@@ -162,6 +195,6 @@ export function cases(c,add) {
     })
     return
   }
-  add('endwork','File the account',{group:'Close the case',hours:0,hint:(enough(g,b,true)?'All requests met.':enough(g,b,false)?'Basic job done. Leaves the private request unmet.':'Unresolved.')+' '+bill(y,b,g).text},()=>close(c,b,g))
+  add('endwork','File the account',{group:'Close the case',hours:0,hint:(enough(g,b,true)?'All requests met.':enough(g,b,false)?'Basic job done. Leaves the private request unmet.':'Unresolved.')+' '+bill(y,b,g).text+(g.exam?(enough(g,b,true)?' Earn the qualification.':' No qualification yet.'):'')},()=>close(c,b,g))
 }
 
