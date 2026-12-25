@@ -1,0 +1,44 @@
+# Play Unabridged in a terminal
+
+Run from the project directory with Node 24. No installation or server is needed.
+
+```sh
+node play.mjs
+node play.mjs go:green
+node play.mjs actions
+node play.mjs help
+```
+
+Each invocation resumes the **main** slot. For an independent playtest, use a fresh name and repeat `--slot NAME` on every invocation. Alternatively, keep one session open with `node play.mjs --slot mira --repl`. At its prompt type only the arguments, such as `look`, `1` or `quit`.
+
+## Taking a turn
+
+Use a displayed number or action ID. Numbers refer to the current position and stay consistent across searches and pages. The header shows the slot and turn number. Add `--turn 7` to reject a command if the position has moved past turn 7.
+
+```sh
+node play.mjs --slot mira
+node play.mjs --slot mira "profile:name=Mira Bell"
+node play.mjs --slot mira go:green go:market buy:wood
+node play.mjs --slot mira actions sell
+```
+
+Arguments run left to right. Prefer IDs in batches because each move changes the available numbers. Append `=answer` for text input, quoting the whole argument if it contains spaces. Prefix a choice with `do` if its ID is also a command. Costs and hours appear in brackets. A cross marks an unavailable choice and explains why.
+
+Batches print events and changes along the way and choices at the end. A blocked step stops the batch and saves the completed prefix. The one-shot command exits with code 1. Read the final options before resuming. Use `--full` for intermediate scene descriptions or `--brief` to omit hints.
+
+## Looking things up
+
+| Command | Shows |
+|---|---|
+| `look`, `scene`, `actions rope` | Current situation, just the prose, or a search through all available and unavailable choices |
+| `status`, `character` | Time, weather, health, coin, skills, profile and active bonuses |
+| `training`, `identity`, `gear` | Choose a past or profession, write notes, equip items or save outfits |
+| `pack`, `journal`, `deeds`, `log` | Possessions, leads, milestones or recent narrative |
+| `map`, `map market`, `walk market` | Public roads, route details or travel one step at a time |
+| `guide railway`, `wiki Start`, `wiki Travel` | Discover adventures or read the same player articles as in the browser |
+
+Use `--page 2` or `--limit 8` on lists. Searches ignore case. Use `wiki` with an article ID to read it. Solutions stay folded unless you add `--spoilers`. A blind playtester can stay entirely within the scene and character commands.
+
+## Saves
+
+The CLI autosaves in `.unabridged/`, separately from browser saves. `slots` lists names. `save before` copies the current position to a new slot while you continue in the same one. `load before` restores it into the active slot. `undo` or `undo 3` rewinds individual actions, including steps in a batch, up to 40. A load can also be undone. Use `--replace` only to overwrite an existing checkpoint.
