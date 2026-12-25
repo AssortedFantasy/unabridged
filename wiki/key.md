@@ -6,7 +6,7 @@ At **The Fox and Firkin**, examine the brass key, ask the innkeeper about Sir Pi
 
 The knight's belongings can make the first few days easier. The boots shorten the trip home, and the cloak can heal you. Both work around the [ten old landmarks](Travel.md). You'll find each under its own name in **Pack** once you've caught it.
 
-To avoid injury, keep a loaf of bread handy and take the time to investigate the cloak. If you'd like to save a few hours, [spin flax on the green](core.md) for cloth or buy cloth at Cloth Market. You don't need to spend any coin to finish this adventure.
+To avoid injury, keep a loaf of bread handy and take the time to investigate the cloak. If you'd like to save a few hours, [spin flax on the green](core.md) for cloth or buy cloth at Cloth Market. You don't need to spend any coin to finish this adventure. If you follow the sword first, look for a bee in the barley. The brass key can get you through safely.
 
 ## Getting back out
 
@@ -32,7 +32,9 @@ All six options take one hour each except sitting with the sleepers. The footpri
 
 ### The crossing and the bell
 
-To reach the hours tent, spend one hour on any of these routes.
+For an instant crossing, **Fit the key to the eye of the arrow**. Follow the bee’s account backwards. Press the long thin wound, the boot prints and the spray of barley. A wrong turn starts the pattern over. Success gives 2 Lore XP and the story of Pim’s last march.
+
+The other routes to the hours tent take one hour each.
 
 | Choice | Requirement or cost | Gain |
 | --- | --- | --- |
