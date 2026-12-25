@@ -32,7 +32,7 @@ The tongue is a good starting point for the gut, lung and White Stair. Up the st
 
 ### Work inside Ard
 
-- At the Red Hunt, check which bands the next blow hits. Your movement comes first. Call to gain trust, then close in to free the creature. Striking to kill works too. Raise casts in the White Nursery for two white sap each. The last one raised follows you.
+- At the Red Hunt, check which bands the next blow hits. Your movement comes first. Call to gain trust, then close in to free the creature. Some bindings also have a brief opening for a rescue without trust. Striking to kill works too. Mirror scales can kill by reflecting a blow. Rest ends the hunt, so begin well rested. Raise casts in the White Nursery for two white sap each. The last one raised follows you.
 - At the First Stomach, load a barge and survive five reaches. Every three weight makes the obstacles harder. Food shortfalls cost two hull per meal. The preview includes that cost. Bread adds three meals and silk repairs four hull. Buildings you rescue help on later runs.
 - In the Pot District, add up to four flavors. Heat turns sweetness into salt. Match both numbers before serving.
 - At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower, sight 4 or focus 4 lets you miss by one.
@@ -53,6 +53,10 @@ At Rusk’s workbench, choose the exact material for each design. Craft 2 opens 
 At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new body at ordinary jobs. Pressure pearls from [The drowned railway](deep.md) open a shortcut at Pearl Beach. A freed choir can answer you in the chapel. Listen to the bottles there for a message to the Eastern Register in [The ninth bowl](after.md).
 
 ## Spoilers
+
+### Quick rescues
+
+Brace twice against the Reed Widow, then ease out the hook during Sigh. Against Her Majesty’s Hand, move far on Wag a finger and to the middle on Beckon. Show your palm after the current carries you close. For Old Number bring ink. Brace twice and move close on Roll call, then sign the register.
 
 ### Service and flight
 

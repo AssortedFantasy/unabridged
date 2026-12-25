@@ -28,11 +28,26 @@ const pos=['close','middle','far']
 const names=xs=>xs.map(i=>beasts[i][8]).join(', ')||'none'
 const foe=f=>beasts[f.hunt.id]
 const move=f=>{const choices=foe(f)[6];return choices[f.hunt.turn%choices.length]}
+// These three bindings can be removed without a song. Tell the player what
+// opening to work toward before they start spending focus or taking blows.
+const openings={
+  0:['Watch the hook. At middle range on Sigh, two focus lets you lift it with the butt of a spear.',
+    'Sigh',1,2,'Ease the hook out backwards',
+    'The shaft shakes so hard you feel it in your molars. Then the barb clears. A rider takes the spear back, very gently, by the point.'],
+  2:['The red tape has a counterfoil. Bring ink right up to him when he calls “Sign here”.',
+    'Sign here',0,0,'Sign for the last traveller',
+    'In the little space left on the roll you write your own name. He looks behind you, out over the road. You turn the page for him. It is blank.',{ink:1}],
+  5:['She is giving you directions. Move far when she wags a finger, then move to the middle when she beckons. The current will carry you into her palm.',
+    'Read a palm',0,0,'Show her where your ring used to be',
+    'First the little finger, then the thumb. You let the knuckles open one at a time. She copies you. The ring slips off and lands with a sound like a gate falling flat.']
+}
 export function huntText(c) {
   const f=c.f,h=f.hunt
   if(h?.active && h.at===c.at) {
     const b=foe(f),[name,n,bands,pull]=move(f)
-    return b[0]+' · '+h.hp+' vigor · '+h.trust+'/'+b[4]+' trust · '+pos[h.range]+' · '+h.focus+' focus. '+b[2]+'\n\nNext · '+name+' hits '+(bands?[...bands].map(k=>pos[Number(k)]).join(' / ')+' for '+(n+Number(fever(f))*2):'no one')+(pull?'. Then drift one step '+(pull>0?'out': 'in'):'')+'. Win by reducing vigor to zero, or reach full trust and free the creature up close.'
+    return b[0]+' · '+h.hp+' vigor · '+h.trust+'/'+b[4]+' trust · '+pos[h.range]+' · '+h.focus+' focus. '+b[2]+'\n\nNext · '+name+' hits '+(bands?[...bands].map(k=>pos[Number(k)]).join(' / ')+' for '+(n+Number(fever(f))*2):'no one')+(pull?'. Then drift one step '+(pull>0?'out': 'in'):'')+'. Win by reducing vigor to zero, or reach full trust and free the creature up close.'+
+      (has(f,'mirror')?' Mirror scales return 2 on an unblocked hit and can kill.':'')+
+      (openings[h.id]?'\n\n'+openings[h.id][0]:'')
   }
   if(c.at==='mrScar') return 'Captain Bairn guards the wound. “Kill if you like. But look under the collar first.”\n\n'+beasts.map((b,i)=>b[0]+' · '+(f.results[i]||c.place(b[7]).name)).join(' / ')
   if(c.at==='mrNursery') return 'Growing · '+names(f.brood)+' · Adult stock · '+names(f.stock)+'. Three different adults restore the nursery. Resolve hunts to collect casts. A friend gives twice the sap of a carcass.'
@@ -59,6 +74,14 @@ function fight(c,add) {
   const f=c.f,h=f.hunt,b=foe(f),s=stats(f)
   const [name,n,bands,pull]=move(f)
   const act=menu(c,add,b[0])
+  const opening=openings[h.id]
+  if(opening&&name===opening[1]){
+    const [,,band,focus,label,line,cost]=opening
+    act('release',label,'Free the creature before it moves. No trust required.',()=>{
+      c.log(line)
+      end(c,true)
+    },{cost,disabled:h.id===5&&h.invited!==h.turn?'Follow both gestures first.':h.range!==band?'Start this beat at '+pos[band]+' range.':h.focus<focus?'Need '+focus+' focus.':''})
+  }
   function respond(block=0) {
     if(h.hp<=0) return end(c,false)
     const strike=bands.includes(String(h.range)), dmg=strike?Math.max(0,n+2*Number(fever(f))-block):0
@@ -103,6 +126,14 @@ function fight(c,add) {
       h.range=j
       if(jump) h.focus--
       c.log('You change ground while the creature draws breath.')
+      if(h.id===5&&name==='Wag a finger'&&j===2){
+        h.waved=h.turn
+        c.log('From here you can see all five fingers. The first one crooks. A little closer, now.')
+      }
+      if(h.id===5&&name==='Beckon'&&j===1&&h.waved===h.turn-1){
+        h.invited=h.turn+1
+        c.log('The other fingers open. In the cup of the hand a little white track leads to the ring.')
+      }
       respond(s.spring)
     })
   }

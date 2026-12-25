@@ -74,8 +74,17 @@ export default {
     }
     body(c,add)
   },
+  modify(c) {
+    if(c.f.hunt?.active)return a=>{
+      if(a.id==='rest')a.hint+=' Withdraw from the hunt. The creature recovers.'
+    }
+  },
   after(c,a,prev) {
     const f=c.f
+    if(a.id==='rest'&&f.hunt?.active){
+      f.hunt.active=false
+      c.log('Someone has drawn a blanket over you. Long since, the hoof marks have filled up with blood. You will have to pick up the trail again.')
+    }
     if(c.at!==prev.at) {
       if(f.fitting) f.fitting=false
       if(Object.hasOwn(places,prev.at)) clear(f)

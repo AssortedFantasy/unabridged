@@ -82,10 +82,9 @@ export function warm(c,n=1) {
 }
 export function shock(c,n) {
   const harm=Math.max(0,n-Math.floor(stats(c.f).armor/2))
-  if(harm) {
-    c.log('You take '+harm+' damage.')
-    c.hurt(harm)
-  } else c.log('Your hide turns the blow.')
+  const before=c.hp
+  if(harm)c.hurt(harm)
+  c.log(before>c.hp?'You take '+(before-c.hp)+' damage.':'Your hide turns the blow.')
 }
 export function menu(c,add,group) {
   return (id,label,hint,act,opts={})=>add(id,label,{group,hint,...opts},act)
