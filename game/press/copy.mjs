@@ -8,6 +8,20 @@ export const wards=[
   ['The Tail',1,'A straggling arm of dry land below the wall where most of the old names are buried. The bell ringers here can swing a vote from one end to the other.']
 ]
 
+// Straight reports leave the party balance alone. Replies come from readers
+// who have reason to keep that particular cutting.
+export const letters={
+  votes:'A woman has sent us the soles of both her boots on the backs of two bills. “I was upstairs having a baby that day. Kindly send me word which way I went.”',
+  flood:'The highest knot has been taken down. The family who sent it came together to explain. They had measured from the floor of the room. It was only when they went back for the stove that they saw the boards had floated up.',
+  loan:'A reader in Lorn encloses the particulars of a sale and asks us to find the other buyer of her kitchen. She would like to know which days she can use it.',
+  march:'Someone in the back row at the reading room has been tapping out the step on the floor. Sixteen beats, a pause, sixteen beats. A fitter gets up and tells him exactly which tooth has gone.',
+  captain:'The barber writes to say that on the morning in question the Captain kept his beard. “I washed him and sat with him through two changes of the watch. It says shave in my book because there is no charge laid down for sitting.”',
+  fleet:'“I am the carpenter who hung those doors. I have the keys to nine of them. Please do not give my address to any more people until I have heard from you.”',
+  rights:'The schoolmistress sends a sheet of little palms in blue ink. The names underneath are in the hands of the mothers. “I’d like to put this somewhere it won’t get lost again.”',
+  road:'Three readers dispute the name we gave the road. The oldest has drawn in a little turning, two trees and a trough for horses. You hold the scrap up to the light. In the fork of one tree he has put a swing.',
+  type:'An envelope full of cuttings from this paper comes back to the office. In the fold of each is a penny. “My husband took a copy home every week for eleven years. How much of it am I to have back?”'
+}
+
 // Two rival leaders per file. Each needs a specific piece of evidence to stand.
 // The file itself can also be published straight with any three points of evidence.
 export const files={

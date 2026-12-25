@@ -18,7 +18,7 @@ Each of nine files has four possible exhibits. Read the notebook to review origi
 4. Pick a delivery route and print run. A dispatch from another adventure brings 3 extra coin and another delivery. Read the proof to see the finished paper.
 5. Printing closes that file permanently, even if you retract the issue. Replies take four hours after printing. You can travel, work on other leads or rest in the meantime. Back issues keep the original copy and any legal supplement.
 
-Each exhibit is worth one proof. Naming a confidential source makes their testimony worth two. If you do, pay for protection **before printing** or the source will suffer and trust will fall by one. Restitution costs 8 coin and recovers the lost trust. Three exhibits with the name withheld give full proof without risking anyone.
+Each exhibit is worth one proof. Naming a confidential source makes their testimony worth two. Lifting that exhibit removes permission to print the name. If you do name someone, pay for protection **before printing** or the source will suffer and trust will fall by one. Restitution costs 8 coin and recovers the lost trust. Three exhibits with the name withheld give full proof without risking anyone.
 
 An incomplete case draws an injunction. You can still collect missing exhibits and append them at the counter. Each adds one proof. File the supplement to get a finding. Alternatively retract for a loss of one trust and no political shift, or pay 8 coin and lose two trust to keep a single step of political movement without a finding. A straight report that stands gains two trust. Partisan reports gain one. Trust ranges from zero to six and adds directly to sales. Small ads always earn 5 coin.
 
@@ -33,7 +33,7 @@ Five wards send one representative each. A ward at zero or above favours Captain
 | Run | Effect |
 | --- | --- |
 | Local | Each ward reached moves one step towards your chosen party. Straight reports leave the seats alone. |
-| Knock on every door | Pay 2 coin to move the selected hawkers’ ward two steps if upheld. |
+| Knock on every door | Pay 2 coin to move the hawkers’ ward two steps for an upheld partisan headline. An upheld straight report earns three trust instead of two. If you don’t select hawkers, they knock in the story’s home ward. |
 | Special edition | Use one ink and one cloth to reach all five wards and earn 4 extra coin. |
 
 The story’s home ward always gets the paper. A hawker and a dispatch can each add a ward. Overlapping routes count once. Knocking on doors works even in the story’s own ward.

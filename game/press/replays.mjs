@@ -27,6 +27,12 @@ const complete=[government,room,p('askcellar askpartner'),into,p('askname'),rout
   report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
   'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
 export const tests=[
+  {name:'Door knocks default to the home ward',steps:[pair,front('votes'),p('head-1 safecopy runhand'),awaitPost],
+    check:c=>c.f.seats[0]===-1&&c.f.seats[1]===-2},
+  {name:'Win readers without swinging a vote',steps:[pair,front('votes'),p('safecopy runhand'),awaitPost],
+    check:c=>c.f.seats[0]===1&&c.f.trust===5},
+  {name:'A lifted name stays out of the supplement',steps:[pair,front('votes'),p('usesole usebath mask usebath'),awaitPost,p('latebath latetally defend')],
+    check:c=>c.f.issues[0].mask&&c.f.burn.length===0&&c.done('press:votes')},
   {name:'Print both sides on the last day',steps:[begin,launch,take('jack'),p('targetjack past0 warback targetrise startwar real buyrun real real real free'),take('lash'),p('inscribe lastrivals')],check:c=>c.has('pressVisor')},
   {name:'Dirty empire',steps:[allPapers,p('lastempire last deskwar'),into,p('asktally'),'go:ink',p('askbath'),room,
     p('compose filevotes head-1 safecopy runextra print'),'rest'],
