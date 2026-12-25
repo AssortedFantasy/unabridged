@@ -1,0 +1,24 @@
+const m=(...s)=>s.map(k=>'messenger:'+k)
+const start=m('start')
+const arrival=(n,steps=1)=>[m('bags','bag'+n),Array(steps).fill('messenger:wait'),'messenger:take']
+const first=[start,arrival(1),'messenger:reply0',arrival(2,2),'go:green','go:market','go:quay',m('book','meetgilly','act1')]
+export const tests=[
+  {name:'The key and the locked house',steps:first,check:c=>c.done('messenger:friendgilly')&&c.has('msgSeat',2)&&!!c.f.chats.red},
+  {name:'A prepaid loaf travels in both directions',steps:[start,m('supplies','seller0','lot0','rush'),arrival(2,2)],
+    check:c=>c.has('bread',4)&&c.f.collected===1},
+  {name:'Household changes return address',steps:[start,m('supplies','seller0','lot0','buy'),'go:green',m('book','bags','routing','set','all','bags','bag2','wait','wait','take')],
+    check:c=>c.has('bread',4)&&c.f.home==='green'},
+  {name:'A family picture',steps:[first,m('book','bags','routing','set','all','bags','bag3','wait','take','reply0'),arrival(4,2),'go:coast',
+    m('book','meetred','act0'),'go:quay','rest',m('book'),arrival(5,0),m('reply0'),arrival(6,2),'go:market',m('book','meetsing','act0'),
+    'wear:msgSash',m('book','bags','routing','set','book','names','namesing','again'),arrival(7,2)],check:c=>c.done('messenger:friendsing')&&c.wears('msgSash')&&c.trait('mail')>=2&&c.has('msgSheet',4)},
+  {name:'A runner at the green',steps:[start,m('jobs','take0','jobs'),'go:green',m('book','deliver1','incident','help0')],check:c=>c.f.delivered===1&&c.f.helped===1},
+  {name:'Report and relief on the inn road',steps:['go:green','spin','bake','go:woods','wood','go:green','go:market','buy:oil','buy:rope','buy:salt','buy:salt','go:green','go:inn',start,
+    m('post','shift','book','news','district0','sourcegreen','report'),arrival(2,2),m('aid'),arrival(3,2)],check:c=>c.f.help.green&&c.f.wires.green>c.hour&&c.has('msgWaybill')},
+  {name:'Clogs, waxed canvas and a weatherproof bag',steps:['go:green','spin','spin','spin','spin','spin','go:woods','wood','go:green','go:market','buy:oil','buy:salt','buy:rope','go:green','go:inn',start,
+    m('bench','make1','work','bench','make2','work','bench','make5','work','work','bench','change','make9','work'),'wear:msgCoat',
+    m('bench','make10','work'),'wear:msgSoles',m('book','jobs','take0','bind')],
+    check:c=>c.trait('rain')>=2&&c.trait('speed')>=2&&c.f.jobs[0].cover},
+  {name:'Kit’s little horse',steps:[start,'go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:market','buy:rope','go:green','go:woods','home',
+    'go:green','go:inn','rest',m('book'),arrival(2,0),m('reply1'),arrival(3,2),'go:green','go:woods',m('book','meetkit','act0')],
+    check:c=>c.done('messenger:friendkit')&&c.has('msgSeat',2)}
+]
