@@ -15,7 +15,7 @@ export const needToWait=(c,q)=>Math.max(0,q.due-c.hour)
 const waiting=(c,q)=>needToWait(c,q)?'Return in '+needToWait(c,q)+' h.':'Follow-up ready.'
 const capacity=(c,i)=> {
   const h=c.f.houses[i]
-  return 3+Number(h.trust>=3)+Number(c.rank('heart')>=4)+Number(h.station)-Number(weather(c.f,i)>=3)+h.active.extra+2*Number(c.f.manual==='hands')
+  return 3+Number(h.trust>=3)+Number(c.rank('heart')>=4)+Number(h.station)-Number(weather(c.f,i)>=3)+h.active.extra+2*Number(c.f.manual==='hands')+Number(Boolean(c.f.outreach[4]))+Number(c.trait('focus')>=2)
 }
 export const movesLeft=(c,i)=>Math.max(0,capacity(c,i)-c.f.houses[i].active.moves)
 const pending=(c,i)=>{
@@ -71,6 +71,13 @@ function listen(c,add,i,h,p,q) {
     c.log(p.account)
   })
   if (!q.found) {
+    if (!q.read.length&&(c.wears('kinFrame')||c.wears('coreLens')||c.rank('lore')>=5)) add('frame','Read both seams together',{
+      group:'Signs',hint:'Identify season and carrier in one hour. Requires the frame, a water reader or Lore 5.'},()=>{
+      q.pool=[indexOf(p)]
+      const text='All four marks line up under the same reading. '+diagnosis(indexOf(p))+'.'
+      q.read.push({label:'Paired reading',text})
+      c.log(text)
+    })
     for (const r of readings(q)) add('test'+r.j,r.label,{group:'Signs',hint:'Divides the remaining possibilities into '+r.groups+' groups.'},()=>{
       observe(c,q,p,r)
     })
@@ -172,7 +179,7 @@ function report(c,i,h,p,q,record) {
   h.active=null
   c.xp(quiet?'heart':'lore',2)
   grant(f,identified?4:quiet?(f.petitions[4]===0?2:1):2)
-  f.study+=(identified?1:quiet?0:2)+q.plan
+  f.study+=(identified?1:quiet?0:2+Number(Boolean(f.outreach[3])))+q.plan
   goodwill(h,quiet?2:1)
   ease(f,i,2-q.plan)
   c.give('coin',identified?7:4)
@@ -205,7 +212,7 @@ function follow(c,add,i,h,p,q) {
   else {
     const group='Review and close the case'
     add('private','Leave the account with the family',{group,hint:'4 coin, '+(c.f.petitions[4]===0?'2 funds':'1 fund')+', 2 trust. No shared notes.'},()=>report(c,i,h,p,q,'private'))
-    add('sketch','File an unnamed pattern',{group,hint:'4 coin, 2 fund, 1 trust and 2 study leaves.'},()=>report(c,i,h,p,q,'sketch'))
+    add('sketch','File an unnamed pattern',{group,hint:'4 coin, 2 funds, 1 trust and '+(c.f.outreach[3]?3:2)+' study leaves.'},()=>report(c,i,h,p,q,'sketch'))
     if (p.privacy==='open') add('named','Co-sign public testimony',{group,hint:'7 coin, 4 fund, 1 trust and 1 study leaf. Names remain visible in the register.'},()=>report(c,i,h,p,q,'named'))
   }
 }
@@ -246,6 +253,11 @@ export function houseActions(c,add,i) {
     c.log(home.way+' You finish the shift with '+home.gift+' in your bag and a better understanding of the neighbourhood.')
   })
   if (h.trust<6 || f.drift[i]) {
+    if (c.has('coreHare')) add('hare','Give a hare loaf to the callers',{group,cost:{coreHare:1},hint:'Gain 2 trust and clear 2 drift.'},()=>{
+      goodwill(h,2)
+      ease(f,i,2)
+      c.log('The crust is passed one way around the room and the soft part the other. The two long ears go to the people who have come farthest.')
+    })
     const feast=Boolean(c.state.bag.feastLunch)
     add('meal','Share '+(feast?'an apron lunch':'bread'),{group,cost:feast?{feastLunch:1}:{bread:1},
       hint:feast?'Gain 3 trust and relieve 2 drift.':'Gain 1 trust and relieve 1 drift.'},()=>{

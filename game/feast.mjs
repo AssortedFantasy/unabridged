@@ -4,8 +4,12 @@
 // feastLunch (portable healing), feastStar. Accepts plot and pack produce and core staples.
 // Marks feast:first, feast:host, feast:book, feast:blind, feast:door,
 // feast:bridge OR feast:haven, feast:crown.
+// feastHall takes five work crews (four core:work… and kin:rounds).
+// All five unlock feast:crew and the wearable feastCup.
+import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,taste} from './feast/workers.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
+  [hatch]:hall,
   [desk]:{name:'The White Apron',links:['vine',stove],
     desc:'Six low tables, six white cloths. A grapevine has worked its way in through the beams. Small scissors hang by every bunch.'},
   [stove]:{name:'The Long Kitchen',links:[cellar],
@@ -18,6 +22,7 @@ const places={
 // Digits always in the order sweet / sharp / deep. Price means the
 // ingredient is obtainable directly at the kitchen hatch.
 const food={
+  ...localFood,
   bread:['Rye bread','101',2],
   fish:['River fish','003',3],
   oil:['Oil','002',3],
@@ -42,10 +47,13 @@ const food={
   packMeat:['Cached meat','104'], packBiltong:['Smoked venison','014'],
 }
 const items={
-  feastLunch:{name:'Apron lunch',desc:'A hot meal in a little hay chest. Eat anywhere for 8 health without spending an hour.'},
-  feastStar:{name:'Eight-pointed trivet',desc:'The White Apron has a place among the great kitchens. The trivet bears the signatures of eight regulars.'},
+  feastLunch:{name:'Apron lunch',tags:'food ration',value:7,desc:'A hot meal in a little hay chest. Eat anywhere for 8 health without spending an hour.'},
+  feastStar:{name:'Eight-pointed trivet',tags:'tool metal silver',slot:'tool',traits:{heart:1,craft:1,fire:2},value:35,desc:'The White Apron has a place among the great kitchens. The trivet bears the signatures of eight regulars.'},
+  feastCup:{name:'Five-handed cup',tags:'metal charm',slot:'charm',traits:{heart:2,speech:1,warmth:1},value:24,desc:'The work crews at the White Apron passed this cup until the handle fitted every hand.'},
 }
-for (const [id,[name,,,desc]] of Object.entries(food)) if (desc) items[id]={name,desc}
+const tags={feastFig:'fruit',feastGrape:'fruit',feastCurd:'cheese',feastCap:'fungus',feastRose:'berry fruit',feastSnow:'flower',
+  feastDate:'fruit',feastPear:'fruit',feastMussel:'shell fish',feastOnion:'vegetable',feastJam:'fruit ration',feastBrine:'fungus',feastSour:'spice'}
+for (const [id,[name,,price,desc]] of Object.entries(food)) if (desc) items[id]={name,desc,tags:'food '+tags[id],value:price||4}
 const label=k=>food[k][0]
 const list=ids=>ids.map(label).join(' + ')
 const tastes=['sweet','sharp','deep']
@@ -65,6 +73,7 @@ const methods={
 // satisfied by completely different ingredients or an improvised third.
 const fig='feastFig', grape='feastGrape', curd='feastCurd', cap='feastCap'
 const recipes={
+  ...localRecipes,
   slippers:['Vintner’s slippers','fire',['bread',curd],'Two long crusts full of molten cheese. A young couple eat one each on the morning of their first vintage.'],
   float:['Drowned orchard','ice',[fig,grape],'A fig turning very slowly in a glass of green juice. The last mouthful is a small mouthful of summer.'],
   bishop:['Bishop in the bath','pot',['fish','herb'],'Mint leaves stick to the fish’s brow in a severe green mitre.'],
@@ -202,7 +211,7 @@ function serve(c,p) {
 function lodging(c,add) {
   const f=c.f, group='Rooms'
   if (f.linger>=0) {
-    const i=f.linger,g=guests[i],pay=f.calls[i]>=2?10:5
+    const i=f.linger,g=guests[i],pay=(f.calls[i]>=2?10:5)+3*Number(freeBed(f)<f.sheeted)
     add('bed','Lodge '+g[0],{group,hours:0,hint:'12 hours · '+pay+' coin. Bring 1 '+g[3]+' before checkout for a tip and supplies.'},()=>{
       const j=freeBed(f)
       f.beds[j]={i,until:c.hour+12,extra:false,pay}
@@ -308,6 +317,7 @@ function kitchen(c,add) {
   }
   const group='Counter'
   if (p) {
+    taste(c,add,p)
     if (f.guest>=0) add('serve','Serve '+guestName(f.guest),{group,
       hint:judge(f,p).gap<=1?'Earn renown. A perfect match advances their story.':'No renown. You can invite this guest back.'},()=>serve(c,p))
     add('pack','Pack a road lunch',{group,hours:0,hint:'Convert the dish to portable food. Heals 8 anywhere.'},()=>{
@@ -340,7 +350,7 @@ function kitchen(c,add) {
     if (parts.length<(f.oven?3:2)) for (const [k,[name,v,price]] of Object.entries(food)) {
       // Optional imports are only exposed if actually present in the pack.
       if (!c.state.bag[k]) continue
-      const bin=price?'Pantry':k.startsWith('feast')?'Field and cellar':'Guest produce'
+      const bin=price?'Pantry':k.startsWith('core')?(['coreBream','coreCure','coreEel','corePerch','coreFlake'].includes(k)?'From the shore':'From the bakehouse'):k.startsWith('feast')?'Field and cellar':'Guest produce'
       add('add'+k,'Add '+name.toLowerCase()+' ×1',{hours:0,group:price&&k.startsWith('feast')?'Canton produce':bin,
         cost:{[k]:1},hint:profile([...v])+' · '+c.count(k)+' held'},()=>{
         parts.push(k)
@@ -387,15 +397,15 @@ function crocks(c,add) {
   const f=c.f,group='Stone crocks'
   if (f.jars.length<2) for (const [id,out,hours] of ferments) {
     add('start'+id,'Make '+label(out).toLowerCase(),{group,hours:0,cost:{[id]:1},
-      hint:hours+' hours to mature. Double yield for the first 6 hours, then one portion indefinitely.'},()=>{
+      hint:hours+' hours to mature. Double yield for the first '+(f.seals?24:6)+' hours, then one portion indefinitely.'},()=>{
       f.jars.push({id,due:c.hour+hours})
       c.log('You set the '+label(id).toLowerCase()+' under a heavy white stone and scratch the hour on the lid.')
     })
   }
   f.jars.forEach(({id,due},i)=>{
-    const [,out,,line]=ferments.find(r=>r[0]===id),age=c.hour-due,yielded=age<6?2:1
+    const [,out,,line]=ferments.find(r=>r[0]===id),age=c.hour-due,window=f.seals?24:6,yielded=age<window?2:1
     add('jar'+i,'Lift crock '+(i+1)+' · '+label(out),{group,hours:0,
-      disabled:age<0?'Ready in '+(-age)+' hours.':'',hint:age<0?'Still working.':yielded===2?'2 portions for '+(6-age)+' more hours.':'1 concentrated portion.'},()=>{
+      disabled:age<0?'Ready in '+(-age)+' hours.':'',hint:age<0?'Still working.':yielded===2?'2 portions for '+(window-age)+' more hours.':'1 concentrated portion.'},()=>{
       f.jars.splice(i,1)
       c.give(out,yielded)
       c.xp('craft')
@@ -454,6 +464,10 @@ function mystery(c,add) {
   if (f.plate) add('match','Set '+f.plate.name+' under the cask',{group,
     hint:'A mismatch leaves your dish intact. Only the original pair and method will do.'},()=>{
     const p=f.plate
+    if (p.dressed) {
+      c.log('The last adjustment has changed the taste. Bring an unaltered plate for the comparison.')
+      return
+    }
     if (a.key!==p.key) {
       const common=p.input.filter((v,j)=>p.input.indexOf(v)===j && d.input.includes(v)).length
       c.log('The reflection does not match. Correct ingredients · '+common+' of 2. '+(p.method===d.method?'The tool marks agree.':'The cooking method differs.')+' You keep the dish.')
@@ -549,6 +563,7 @@ function farRoom(c,add) {
 }
 
 function scene(c) {
+  if (c.at===hatch) return hallScene(c)
   const f=c.f
   if (![desk,stove,cellar,other].includes(c.at)) return
   if (!f.open) return 'Wick is selling the White Apron. Speak to her in the front room.'
@@ -560,6 +575,7 @@ function scene(c) {
     ready,
   ].filter(Boolean).join('\n')
   if (c.at===stove) return [
+    crewOrder(f),
     request(f),ready,
     f.linger>=0?guestName(f.linger)+' is waiting at the front desk.':'',
     f.parts.length?list(f.parts)+' · '+profile(raw(f.parts)):!f.plate?'Combine two ingredients'+(f.oven?' or three':'')+'. Preview the finished tastes before you cook.':'',
@@ -595,6 +611,7 @@ function actions(c,add) {
   })
   if (c.at===desk) return reception(c,add)
   if (!f.open) return
+  if (c.at===hatch) return hallActions(c,add)
   if (c.at===stove) return kitchen(c,add)
   if (c.at===cellar) {
     mystery(c,add)
@@ -612,6 +629,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
+  groups:[0,0,0,0,0],party:-1,banquets:0,fed:0,sheeted:0,seals:false,
   open:false,guest:-1,linger:-1,calls:guests.map(()=>0),beds:[null],renown:0,meals:0,stays:0,
   laundry:false,oven:false,press:false,shop:false,parts:[],known:[],plate:null,rack:null,
   jars:[],solved:0,case:null,spoken:false,table:[],end:'',lastDay:0,
@@ -630,6 +648,9 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  {name:'A long shift and a hot meal',steps:['go:green','go:coreOven','oven:startbread','oven:shape0',Array(4).fill('oven:lip'),'oven:out',
+    'go:green','go:vine',up,'feast:sign','go:feastHall','feast:crew0',up,k,cook('fire','coreHare',curd),up,'go:feastHall','feast:feedswap'],
+    check:c=>c.f.groups[0]===1&&c.has('coreSteel')&&c.has('coreNail',2)},
   {name:'A circuit of all six gathering grounds',steps:[first,up,'feast:goodbye','feast:pressboard','go:vine','go:green','go:woods','go:fell','feast:findfeastRose',
     'go:sky','go:high','feast:findfeastSnow','go:sun','feast:findfeastDate','go:clock','feast:findfeastOnion',
     'go:sky','go:fell','go:woods','go:fen','go:under','feast:findfeastMussel','go:still','feast:findfeastPear',
@@ -656,4 +677,4 @@ const tests=[
     'feast:seat0',k,cook('fire','bread',curd),'feast:serve',up,'feast:oven',k,down,'feast:start'+cap,'feast:start'+fig,'rest','feast:jar1','rest','feast:jar0',
     k,cook('smoke','fish','feastBrine',curd),'feast:pack'],check:c=>c.has('feastJam',2)&&c.has('feastBrine')&&c.has('feastLunch')&&c.f.known.includes('captain')},
 ]
-export default {id:'feast',title:'The White Apron',places,items,init,scene,actions,journal,tick,tests}
+export default {id:'feast',title:'The White Apron',guide:{at:'vine',text:'Buy the White Apron for a penny, serve the valley and taste three lost meals.'},places,items,init,scene,actions,journal,tick,tests}

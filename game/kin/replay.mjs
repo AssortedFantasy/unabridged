@@ -34,6 +34,10 @@ const send=c=>{
 }
 const calm=['kin:aid',send,send,send,'kin:ring']
 export const tests=[
+  {name:'A fine sheet from Brackenford to Monday',steps:['go:green','spin','spin','go:coreLoft','loom:warpcloth','loom:choose0','loom:throw',
+    Array(3).fill(['loom:tip','loom:throw']),'go:green','go:vine','go:orchard','go:kinPost','kin:bag','go:kinStores',
+    'kin:readbag2','kin:lash1','go:kinPost',house(2),'kin:handover'],
+    check:c=>c.f.outreach[2]==='shared'&&c.f.houses[2].trust===2&&c.has('coreSheet')},
   {name:'All five books and the supper',steps:[start,all,trace,'kin:manualhands',hall,
     'kin:vote1',calm,'kin:vote1',calm,'kin:vote1',calm,'kin:vote0',calm,'kin:vote0',home,door,visit(5,1),'kin:return',
     hall,'kin:sit','kin:clause0','kin:clause1','kin:clause2','kin:vote',home,'kin:gather','kin:green','kin:supper'],

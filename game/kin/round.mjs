@@ -10,7 +10,7 @@ const next=i=>(i+1)%5
 const back=i=>(i+4)%5
 const local=(f,i)=>f.houses[i]
 const trained=f=>district.filter(i=>local(f,i).taught).length
-const span=f=>2+Number(trained(f)>=3)+Number(f.manual==='roads')
+const span=f=>2+Number(trained(f)>=3)+Number(f.manual==='roads')+Number(f.picnic)
 const number=f=>f.turn%4
 const season=f=>seasons[number(f)]
 const weather=[
@@ -158,12 +158,14 @@ const results=[
 ]
 function advance(c) {
   const f=c.f,r=forecast(f),s=number(f)
-  const pay=(r.clear?3:1)+Number(rule(f,2,0))+Number(f.pact==='grant')
+  const pay=(r.clear?3:1)+Number(rule(f,2,0))+Number(f.pact==='grant')+Number(Boolean(r.clear&&f.outreach[1]))
   grant(f,pay)
   f.streak=r.clear?Math.min(4,1+f.streak):0
   f.clear+=Number(r.clear)
   f.drift=r.result
+  if (r.clear&&f.outreach[0]) ease(f,1,1)
   f.turn++
+  f.picnic=false
   f.relief=false
   f.team=[]
   f.focus=(f.focus+1+c.rand(4))%5
@@ -197,9 +199,10 @@ export function civicActions(c,add) {
       c.log((assigned?'You lift a boot from the map at ':'You put a small carved boot at ')+place(i)+'.')
     })
   }
-  if (!f.relief) add('aid',supports[number(f)][0],{group,disabled:f.fund<2?'Need 2 funds.':'',
-    hint:'Spend 2 funds for 1 protection wherever the season hits this turn.'},()=>{
-    f.fund-=2
+  const price=f.outreach[2]?1:2
+  if (!f.relief) add('aid',supports[number(f)][0],{group,disabled:f.fund<price?'Need '+price+' in practice funds.':'',
+    hint:'Spend '+price+' from the practice for 1 protection wherever the season hits this turn.'},()=>{
+    f.fund-=price
     f.relief=true
     c.log(supports[number(f)][1])
   })
