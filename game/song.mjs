@@ -141,7 +141,12 @@ const reply=c=>{
   return 'song:jab'+(m.hand.includes(i)?i:m.hand[0])
 }
 const fight=[S('flyte','look'),reply,reply,c=>c.f.match.looks?'song:look':reply(c),c=>c.f.match.hand.length===2?reply(c):'wait',reply]
+const soldName=[start,S('denounce'),cross,S('crew2','launch2','crew3','launch3','return0'),publish(3,3,2,0)]
 const tests=[
+  {name:'The hearths turn away',steps:soldName,
+    check:c=>c.f.beliefs[0][3][0]===0&&c.f.beliefs[0][3][2]===3},
+  {name:'A place by the fire',steps:[soldName,'rest',go('songFloat','songLamp'),S('pay'),go('songFloat',entry),
+    S('inquest','refund','post','recite','perform')],check:c=>c.done('song:refund')&&c.f.beliefs[0][3][0]===3},
   {name:'Six lines and a letter',steps:[start,take(0,1,2,3),go('songFloat'),publish(0,0,1,1),
     S('post','recite','send','send2','runner0','send','send2','runner1','end','leave'),'rest'],
     check:c=>c.done('song:mouth')&&c.done('song:coast')&&c.has('songConch')&&!c.f.rumours.length},

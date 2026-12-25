@@ -142,8 +142,8 @@ function work(c,p,add) {
 
 function office(c,p,add) {
   const f=c.f
-  if(law(f,p,3)===0&&!f.inquest&&!f.sold[p]){
-    add('denounce','Name a missing wife to the office',{group:court,hint:'Seven coin. In four hours the clerks will tell two circles in the next port that the wives ran away.'},()=>{
+  if(f.boats[p].status<2&&law(f,p,3)===0&&!f.inquest&&!f.sold[p]){
+    add('denounce','Name a missing wife to the office',{group:court,hint:'Seven coin. In four hours two circles in '+towns[(p+1)%4]+' will call the wives cowards. The hearths here will ignore your performances until you buy the names back after the inquest.'},()=>{
       const q=(p+1)%4
       f.sold[p]=true
       c.give('coin',7)
@@ -167,10 +167,10 @@ function office(c,p,add) {
   }
   if(f.inquest&&p===0&&!f.refund&&f.sold.some(Boolean)){
     const n=f.sold.filter(Boolean).length
-    add('refund','Buy the names back',{group:court,cost:{coin:n*7},hint:'Pay the families what the office gave you.'},()=>{
+    add('refund','Buy the names back',{group:court,cost:{coin:n*7},hint:'Pay the families what the office gave you. The hearths will listen again at '+towns.filter((_,i)=>f.sold[i]).join(', ')+'.'},()=>{
       f.refund=true
       c.mark('refund','Bought the missing names back')
-      c.log('Three quick cuts with a little knife, one cut the long way round. A name comes away on the surface of the page. The family will use the little slip to start the cooking fire.')
+      c.log('Three quick cuts with a little knife, one cut the long way round. A name comes away on the surface of the page. The family will use the little slip to start the cooking fire. “Come and sit by it,” says the woman with the knife. “I never heard how that one ended.”')
     })
   }
 }
@@ -220,7 +220,7 @@ function meeting(c,add){
     add('fifth','Ask the children about their brother',{group:well,hint:'Make all three beasts real at once in different ports. The old family will hear the call.',
       disabled:need.length?'Missing · '+need.map(v=>shortName(0,v)).join(', '):''},()=>{
       f.son=true
-      c.log('“Come here,” the children call. “We’ve seen your eel and your little turtle and your monster with ten arms.”\n\nBy the time the fifth child comes into the room you’re quite prepared to recognise him. Very thin through the ribs. Two pale gaps in the face like the holes in a loaf of good bread. Two little hands held up over his head.\n\n“Tell them I have to hold the sky up just a little longer.”')
+      c.log('“Come here,” the children call. “We’ve seen your eel and your little turtle and your monster with ten arms.”\n\nBy the time the fifth child comes into the room you’re quite prepared to recognise him. Very thin through the ribs. '+(c.done('song:eyes')?'He blinks at the four of them in turn, trying out his new eyes.':'Two pale gaps in the face like the holes in a loaf of good bread.')+' Two little hands held up over his head.\n\n“Tell them I have to hold the sky up just a little longer.”')
     })
   } else if(!c.done('song:family')){
     add('family','Put the sky down for a moment',{group:well,disabled:!c.done('song:eyes')?'Give the boy eyes at mark 1.':clear(f)<4?'Forty people will have to take the weight.':'',hours:3,

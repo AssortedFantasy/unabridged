@@ -78,6 +78,8 @@ Attend the bucket council for the thirteenth telling, **Forty hosts**. Talk to e
 
 Changing to a safe belief and demanding freedom also works. With two crews free, open Talar’s account at White Steps. Bring the snail, befriend Little Copper or free Peg’s crew. The inquest cancels all desertion warrants and gives you a printer’s block. All four free crews give a cup for full healing and direct passage to the well.
 
+Where the wives are called cowards, the office pays 7 coin for a name before the local crew arrives. Four hours later two circles in the next port will call them cowards too. The hearths where you sold a name refuse to change their votes at your performances. Send a runner or a print instead. After the inquest, **Buy the names back** at White Steps for the full amount to regain a hearing.
+
 You can also **Arrange shelter** at the receiving port after the bucket council. Secure a household, a mooring gang and an officer. Training, equipment, friends and deeds can win the signatures. Otherwise stand watch for two hours, pay 6 coin and post a gem. All three signatures protect a future arrival or free a detained crew, whatever the local vote. Signatures persist when you leave.
 
 ### The well

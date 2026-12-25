@@ -49,6 +49,9 @@ const text = d=>[
 const renown = (c,p)=>c.done('song:duel'+p)||c.done('stage:house')||c.done('song:crown')
 const old = (f,p,d)=>f.beliefs[p][d.k]
 const foreign = (f,p,d)=>ports.some((_,q)=>q!==p && law(f,q,d.k)===d.v)
+// Families recognise the speaker, not a poem in other hands. Runners,
+// the block and the shell can still carry a story across this refusal.
+const shunned=(f,p)=>f.sold[p]&&!f.refund
 function accent(c,i){
   if(i===0)return c.rank('heart')>=4||trained(c,1)
   if(i===1)return projection(c)>=2||trained(c,0)
@@ -60,17 +63,18 @@ function audience(c,p,d) {
   return table.map((v,i)=>{
     const want=2+Number(table.every(n=>n===v))+Number(f.black[p]===i)
     const gift=(i===d.to||i===d.extra?2:0)+(d.image===style(p,i)?2:0)+strength+Number(accent(c,i))
-    return {i,want,gift,convert:gift>=want,old:v}
+    const closed=i===0&&shunned(f,p)
+    return {i,want,gift,convert:!closed&&gift>=want,old:v,closed}
   })
 }
 function forecast(c,p,d) {
   const a=audience(c,p,d)
   const n=a.filter(b=>b.old===d.v||b.convert).length
-  return a.map(b=>circles[b.i]+' '+(b.old===d.v?'agrees':(b.convert?'yes ':'no ')+b.gift+'/'+b.want)).join(', ')+'. '+(n>1?'The story holds.':'No majority for this version.')
+  return a.map(b=>circles[b.i]+' '+(b.old===d.v?'agrees':b.closed?'refuse to listen':(b.convert?'yes ':'no ')+b.gift+'/'+b.want)).join(', ')+'. '+(n>1?'The story holds.':'No majority for this version.')
 }
 export function report(c,p) {
   const f=c.f
-  if(f.page==='post') return description(f,p)+'\n\n'+help
+  if(f.page==='post') return description(f,p)+'\n\n'+help+(shunned(f,p)?' The hearths here know you sold a name. They’ll listen to a runner. Buy the names back at White Steps after the inquest to be heard again.':'')
   if(f.page==='hear') return 'Each keeper knows one telling of each story. Other versions survive at the other posts. A crossing mouth to mouth is more reliable than a chart.'
   if(f.page==='read') return questions.map((q,k)=>q+' '+f.known[k].map(v=>words(k,v).name).join(', ')).join('\n')
   if(f.page==='claims') return description(f,p)+'\n\n'+circles.map((name,i)=>name+' · '+f.beliefs[p].map((row,k)=>shortName(k,row[i])).join(' / ')).join('\n')
@@ -105,7 +109,7 @@ function performance(c,p,d) {
     c.mark('mouth','Turned a room with six lines')
   }
   c.log((n?a.filter(b=>b.convert&&b.old!==d.v).map(b=>'From '+seats[p][b.i]+' a voice takes up the words.').join(' '):own===3?'Even the potboy mouths the words along with you.':'People go on with the work they were doing when you came in.')+
-    (hostile.length?' A flat palm from '+seats[p][hostile[0].i]+'. Enough.':'')+(n?' You take '+pay+' coin.':''))
+    (hostile[0]?.closed?' At the hearths they pass a slip of paper round. You know whose name is on it.':hostile.length?' A flat palm from '+seats[p][hostile[0].i]+'. Enough.':'')+(n?' You take '+pay+' coin.':''))
   if(d.k===3&&d.v===3&&law(f,p,3)===3) c.mark('hosts','Taught the hearths to look for the living')
   f.page='ready'
 }
