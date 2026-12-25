@@ -11,6 +11,10 @@ const final=[four,guests(6),on('clear layinn laygreen layfen laymarket'),guests(
 const begin=on('out warrant begin')
 export default [
  {name:'sightseeing',steps:[meet,loop,on('ride')],check:c=>c.f.scent.length===5&&c.done('hound:knot')},
+ {name:'Reversing a paid circuit cannot refill the gates',steps:[four,guests(6),on('ride board reverse ride')],
+   check:c=>c.count('gem')===1&&c.count('fish')===2&&c.count('coin')===17},
+ {name:'The fair restocks at midnight',steps:[four,guests(6),on('ride board reverse ride board ride')],
+   check:c=>c.count('gem')===2&&c.count('fish')===4&&c.count('coin')===26},
  {name:'shortcut',steps:[meet,on('layinn laygreen laywoods anchor out shortwoods board line cut0 out')],check:c=>c.at==='woods'&&c.has('rope')},
  {name:'A shortcut works both ways on one rope',steps:[meet,on('out'),'go:green','go:market','buy:rope','go:green','go:inn',
    on('board layinn laygreen laywoods anchor out shortwoods board clear laywoods flip laygreen layinn')],

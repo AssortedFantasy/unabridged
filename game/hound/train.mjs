@@ -37,7 +37,7 @@ function map(c,add,p){
       const pair=ends(roads[key])
       const r=pair[0]!==p.seq.at(-1)&&pair[1]===p.seq.at(-1)
       const label=roadName(c,key)
-      add('lay'+key,label,{group,hours:0,hint:glyph(r?[...pair].reverse():pair)+(p.seq.length?(fit(key)?' · joins':' · gap'):'')+(known(c,key)?' · witness':'')},()=>{
+      add('lay'+key,label,{group,hours:0,hint:glyph(r?[...pair].reverse():pair)+(p.seq.length?(fit(key)?' · joins':' · gap'):'')+(known(c,key)?' · witness':'')+(f.paid[key]===c.day?' · paid today':'')},()=>{
         f.road.push({k:key,r})
         f.page=0
         c.log('Sail unrolls '+label+' in the grass. '+(p.seq.length&&fit(key)?'The ends pull together.':'Two little lamps come on.'))
@@ -78,10 +78,12 @@ function journey(c,add,p){
   const last=f.road.at(-1).k
   const gaps=Math.max(0,countKnot(f,p))
   const ink=f.end==='child'?0:Math.max(0,gaps-(c.rank('lore')>=4?1:0))
-  const witnesses=f.road.filter(t=>known(c,t.k))
+  const witnesses=new Set(f.road.filter(t=>known(c,t.k)).map(t=>t.k))
+  const earnings=dividends(c,p,witnesses)
   const hours=Math.max(1,1+gaps*2+f.road.length-p.light-(c.rank('heart')>=4?1:0)-Math.floor(c.trait('speed')/2))
   const group='Walk the route'
-  const hint='Finish at '+roadName(c,last)+'. '+witnesses.length+' witnesses. '+(p.closed?'Closed roads gather tolls.':'Match first and last lamps for a toll.')+' Visitors remain aboard.'
+  const pay=earnings.summary?'Collect '+earnings.summary+'.':p.closed?'No tolls left today.':'Match first and last lamps for a toll.'
+  const hint='Finish at '+roadName(c,last)+'. '+witnesses.size+' witnesses. '+pay+' Each stop pays once a day. Visitors remain aboard.'
   add('ride','Travel to '+roadName(c,last),{group,hint,cost:ink?{ink}:{},hours},()=>{
     const seen=[]
     for(const {k} of f.road){
@@ -94,13 +96,13 @@ function journey(c,add,p){
         f.visited.push(k);seen.push(row[3]||'The people here remember you.');c.xp('heart',2)
       }
     }
-    if(p.closed)c.give('coin',p.light+witnesses.length+1)
     if(!p.joints.includes(false)&&p.light>=2)c.mark('knot','A continuous road')
-    dividends(c,p)
+    earnings.collect()
     f.home=last;f.trips++
     if(f.scent.length>=12)c.mark('twelve','A country by its smells')
     if(f.scent.length===Object.keys(roads).length)c.mark('every','All the roads of the Orr')
-    c.log(seen.join('\n\n')||(p.closed?'The pennies ring in your pocket before the tollgate comes into sight.':'On the far side of a little stile you find your return ticket. It is in your own handwriting.'))
+    if(earnings.summary)seen.push('Sail brings you the gatekeeper’s bag. '+earnings.summary+'.')
+    c.log(seen.join('\n\n')||(p.closed?'The gatekeeper shows you today’s notch in the tally stick. Sail knows the way through.':'On the far side of a little stile you find your return ticket. It is in your own handwriting.'))
     c.move(last)
   })
   if(p.light>=2&&!p.joints.includes(false)&&last!==f.home&&f.lines.length<4){

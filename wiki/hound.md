@@ -7,7 +7,8 @@ Visit five places or record a deed, then wake the hound under the settle at the 
 Choose a passenger first. Each wants a different pattern of lamps. Lay up to five roads from places you know. Earlier deeds can also introduce you to a road through a local witness. A road can only appear once in a route.
 
 - Each piece has two lamps. A matching pair where two roads meet is a **join**. Otherwise you have a **gap**. The carriage automatically turns each new piece to join when possible. You can flip the most recent piece yourself.
-- A route is **closed** when its very first and very last lamps match, even if there are gaps inside. Closed routes pay one coin plus one per join and one per witness.
+- A route is **closed** when its very first and very last lamps match, even if there are gaps inside. The first stop pays one coin, each stop that joins the previous one pays one, and each witness adds one.
+- Each stop pays out once per day. Closed routes collect from every stop. On open routes, only stops supplying a passenger benefit such as fish or oil count as paid. Reuse paid roads as links or look for fresh stops to earn more. The travel hint shows the total at departure. At midnight all stops restock. Healing still works on a paid road.
 - Carrying a satisfied passenger takes one hour without paying to travel. Each can go back into the world or stay on the road. Read the two permanent benefits before choosing.
 - Travel collects memories at every stop on the route. It leaves you physically at the final stop. Pay one ink per gap. Lore 4 excuses the first ink. Heart 4 and Speed make the journey faster.
 - Three or more roads without gaps let you tie a private shortcut from your boarding place to the last stop for a rope. Use the crossing instantly in either direction. Untie it in the carriage to get the rope back. You can keep four.

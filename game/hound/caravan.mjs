@@ -12,7 +12,7 @@ const families=[
  ['The eel-wife','Put rain between two different green roads.','The fishwives used to warn their children about a woman who lived in the river with lampreys for fingers. They didn’t usually mention she was the best seamstress in the county.',p=>/2.*0.*2/.test(p.seq.join('')) && p.seq.filter(n=>n===2).length>=2,
  'There is an eel standing up in the river. You take its cold hand, all five of its cold little hands. The tips of the old woman’s fingers put their noses out of the water and draw their first breaths.',
  'You turn the lining of the river inside out for her. Underneath, where all the running stitches show, it is very quiet. You thread her needle and leave her to her work.',
- 'The lining of the Orr','Forage fish on rainy journeys.','Gain cloth for every closed loop.'],
+ 'The lining of the Orr','Forage fish at fresh rain stops.','Gain cloth on closed loops with fresh stops.'],
  ['A battalion of one','Four or more roads. Ember at both ends, with a break in the line.','“Every time I disobeyed an order they put a copy of me on a charge. Sir, the cells are full of my insubordinate selves.” He produces an enormous roll call. Every name has been crossed out but the last.',p=>p.seq.length>=8&&p.seq[0]===1&&p.seq.at(-1)===1&&p.joints.includes(false),
  'The copies file past in silence, right up to the very last one. He winks. Now they all burst into song, and the birds get up from seventeen fields at once.',
  'You give him a whole street in the old garrison town. He puts a different coat on every day and walks down it returning salutes. On Sundays he commands the band.',
@@ -20,15 +20,15 @@ const families=[
  ['The midwife’s lantern','Touch every sign in one journey.','A little round glow under a horn shade. At its centre, a figure carrying a dark gold pair of scissors. All the bells in the valley went off the night she disappeared.',p=>new Set(p.seq).size===5,
  'She cuts a way out of the lantern with the scissors. When the great cut sides fall apart, a hundred newborn voices fill the white morning with a healthy sound of outrage.',
  'She widens the beam. In every house a little mother flame grows long enough to light a candle. They will find her now when they need her. Everyone can see the way.',
- 'The long scissors','Carry warm light. A journey heals 5.','Gain oil on journeys through ember.'],
+ 'The long scissors','Carry warm light. A journey heals 5.','Gain oil at fresh ember stops.'],
  ['The frost fair','Four joined roads in a row with snow somewhere along them.','Along the frozen river stand booths for lace, dentistry, sugared nuts, fortune telling, indoor sports, and, written in very small letters, another chance. There are people still waiting in this last queue.',p=>p.joints.some((_,i)=>p.joints.slice(i,i+3).filter(Boolean).length===3&&p.seq.slice(i*2,i*2+8).includes(3)),
  'The ice cracks beneath the booths and they all come gliding down the river. The last queue is a long time coming, as each person steps out of it to find the person they were meant to meet.',
  'You take the river to the fair instead. The young man in the last booth puts up a notice. “Now serving both banks.” The queue parts, and on the far side of it a child throws a snowball.',
- 'After the thaw','The fair pays for snow roads.','Turn a single road to snow.'],
+ 'After the thaw','The fair pays for fresh snow roads.','Turn a single road to snow.'],
  ['The buried ringers','A bell at each end, a circuit of five roads, no broken joins.','When the new roads surfaced they came up under the foundations of a church. The tower sank by its own height. The ringers have been trying to ring their way out. Can you hear the sixth bell? That’s me.',p=>p.seq.length>=10&&p.seq[0]===4&&p.seq.at(-1)===4&&!p.joints.includes(false),
  'Out of the earth rise the hands of a hundred men and women, pulling on their ropes. The tower comes up like a turnip. On top of it, in the spring sunshine, the little brass cock flaps its wings once, twice, and flies away.',
  'You hang the bell ropes from the foundations of the sky and set the church in the place of its own reflection. You have to dive to get married there. The ringers lend out weights.',
- 'The sixth bell','Gain a gem on a perfect circuit.','Sail can sleep at both ends of a road.']
+ 'The sixth bell','Gain a gem on a perfect circuit with a fresh stop.','Sail can sleep at both ends of a road. Heal fully on each journey.']
 ]
 export const passengers=families
 export const name=(c,index)=>c.place(c.f.roads[index].k).name
@@ -71,13 +71,32 @@ export function caravan(c,add,p){
     })
   })
 }
-export function dividends(c,p){
-  const b=c.f.people
-  if(b[2]===1&&p.seq.includes(0)) c.give('fish',2)
-  if(b[2]===2&&p.closed)c.give('cloth')
-  if(b[4]===1)c.heal(5)
-  if(b[4]===2&&p.seq.includes(1))c.give('oil')
-  if(b[5]===1&&p.seq.includes(3))c.give('coin',4)
-  if(b[6]===1&&p.closed&&!p.joints.includes(false))c.give('gem')
-  if(b[6]===2)c.heal(c.maxHp)
+// A gate that has paid today stays empty even if its lamps change.
+// Preview and settlement share the same departure-time account.
+export function dividends(c,p,witnesses){
+  const f=c.f,b=f.people,stops=[],goods={}
+  let coin=0,fair=false
+  f.road.forEach(({k},i)=>{
+    if(f.paid[k]===c.day)return
+    const lamps=p.seq.slice(2*i,2*i+2)
+    let pays=p.closed
+    if(p.closed){
+      coin+=Number(!i||p.joints[i-1])+Number(witnesses.has(k))
+      if(b[2]===2)goods.cloth=1
+      if(b[6]===1&&!p.joints.includes(false))goods.gem=1
+    }
+    if(b[2]===1&&lamps.includes(0)){goods.fish=2;pays=true}
+    if(b[4]===2&&lamps.includes(1)){goods.oil=1;pays=true}
+    if(b[5]===1&&lamps.includes(3)){fair=true;pays=true}
+    if(pays)stops.push(k)
+  })
+  if(fair)coin+=4
+  if(coin)goods.coin=coin
+  const summary=Object.entries(goods).map(([k,n])=>n+' '+c.item(k).name).join(', ')
+  return {summary,collect(){
+    for(const k of stops)f.paid[k]=c.day
+    for(const [k,n] of Object.entries(goods))c.give(k,n)
+    if(b[4]===1)c.heal(5)
+    if(b[6]===2)c.heal(c.maxHp)
+  }}
 }

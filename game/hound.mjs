@@ -58,7 +58,7 @@ export default {
   houndHeart:{name:'The road in winter',desc:'A long black cloak. The hem is always half a mile behind you.',slot:'back',traits:{warmth:4,speed:4,vigor:6,wild:1},tags:'cloth cloak wool'},
   houndFruit:{name:'Pike apple',desc:'Pale yellow with a dark red core.',tags:'food fruit seed',value:3}
  },
- init:()=>({name:'',boarded:0,home:'inn',tab:'road',road:[],scent:[],trips:0,visited:[],lines:[],page:0,people:{},guest:null,offer:null,ice:null,asked:0,war:0,start:0,battle:false,orders:[],rescue:{},harm:0,talk:0,end:'',pick:0,payday:0,collected:0}),
+ init:()=>({name:'',boarded:0,home:'inn',tab:'road',road:[],scent:[],trips:0,visited:[],lines:[],page:0,people:{},guest:null,offer:null,ice:null,asked:0,war:0,start:0,battle:false,orders:[],rescue:{},harm:0,talk:0,end:'',pick:0,payday:0,collected:0,paid:{}}),
  scene(c){if(c.at==='houndCoach')return draw(c)},
  actions(c,add){if(c.at==='houndCoach')train(c,add);else camp(c,add)},
  tick:march,
