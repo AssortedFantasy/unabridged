@@ -12,6 +12,18 @@ export default story('atlas','The King’s Survey',`
 >sky high fell|The Blue Stair|A ladder of nesting swifts hangs from the lip of the moon. Directly overhead a pair of hauliers carry a piano across it, arguing in quite ordinary voices.
 >still court under|Stillwater|Here, on the west bank, all the mourners wear green and carry fruit. Over on the east bank you can see their dead borrowing bowls from one another.
 >clock sky sun|The Meridian|A day’s light all at once, from dawn to dusk along the platform. The guards have tied their watches in handkerchiefs. Time comes and goes on the rails here.
+>rim coast|Rimhaven|The land ends here in a low shelf covered in oyster shells. An entire fleet has hauled itself up out of the water to spend the winter on wheels.
+>jade rim sun|The Jade Estuary|A hundred little streams weave in and out of the mangroves. The old sea wall runs like a red thread through the canopy. You can hear the saluting guns of a homecoming.
+>steppe sun vine|The Sorrel Sea|Grass right up to the horizon. A long procession of riders comes into view, each carrying a single piece of a house. The young man with the chimney has a stork nesting in his hat.
+>frost high|The Pale Reach|A chain of frozen waterfalls ticks in the weak sunlight. On the horizon a tower swings a beam of warm light across the ice. Where it passes, green things rise and open their mouths.
+>red fell frost|Kettle Country|Steam rising from the bracken. The ground has a soft crust with fire underneath. The village smiths hammer out candles of hot iron which give enough light to walk by.
+>glass ruin red|The Glass Marches|The fields are full of reflections of a great forest. A line of barefoot children is picking its way across the sky between the roots. They look down and dare you to follow.
+>spire free|Twelve Towers|In the upper town, all the windows open into the same square mile of air. Below, the streets are tight with porters hauling water up in baskets lined with beeswax.
+>ink spire still|The Lettered Coast|A fine grey sand that remembers footsteps. At low water the names of the first sailors can still be read on the underside of the pier.
+>bone under jade|The Rib Roads|Beyond the mangroves, a succession of white arches sinking into the earth. Old hunters boil the dust here for soup. A cook picks a tooth the size of a lemon out of your bowl.
+>orchard vine glass|The Yearwood|The trees hold their seasons separately. You pass between a blackthorn in flower and an oak letting go of its last leaf. Under the oak a young buck has fallen asleep in mid-stride.
+>veil clock ink|The Velvet Border|A curtain runs down the middle of the street. At intervals someone draws it back, asks you to describe the room you slept in as a child and lets you pass.
+>brass clock spire|The Ninth Borough|All that remains of the mountains here is a black grit that gets in your teeth. The foundries have moved underground. Their office workers still come up at noon to eat in the sun.
 +atPass|Surveyor’s chain|Measure a road and you can walk its length again in a step. Use at any survey station.
 @quay
 sign 0h|Take the surveyor’s oath|“And if the map and the country differ?” asks the clerk. “I will correct the map.” He tears a strip of blue paper in half, gives you one piece and eats the other.|Mark any six survey stations for a travel shortcut.
@@ -20,6 +32,7 @@ sign 0h|Take the surveyor’s oath|“And if the map and the country differ?” 
 finish sites:6 +atPass +coin:15 ~lore:4|Turn in the survey|The clerk lays the links of your chain on one another. “A mile out there, barely a hair in here. Mind you don’t get your finger caught.”||Six stations for the Survey
 %finish @green @market @quay sign @free mapfree @vine mapvine @free @court mapcourt @still mapstill @under mapunder @mine @pass @high maphigh @sky mapsky @fell mapfell @sky @clock mapclock @sun mapsun @coast @quay finish @free leapvine|First chain|+atPass @vine sites:10
 `,{
+  guide:{at:'quay',text:'Survey the far roads for a chain that folds miles into a single step.'},
   actions(c,add) {
     const sites=['free','vine','high','sun','fell','under','court','sky','still','clock']
     const f=c.f

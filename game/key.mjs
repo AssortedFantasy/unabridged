@@ -68,6 +68,7 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
 %wake turn ask @green prints bait @woods red sit @green home up hush inside duck share roll wake
 %ride @green prints dance @market buy:cloth buy:rope @green @woods red trade home up pin inside bridge share roll ride forage
 `,{
+ guide:{at:'inn',text:'Find Sir Pim’s wayward possessions and learn what became of the hedge knight.'},
  actions(c,add){
    if(!['inn','green','woods','market','quay','coast','fen','pass','mine','ruin'].includes(c.at))return
    if(c.f.boots&&c.at!=='inn') add('home','Walk home in the boots',{group:'Travel',hint:'Return to the Fox and Firkin.'},()=>{
