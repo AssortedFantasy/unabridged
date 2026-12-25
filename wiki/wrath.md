@@ -15,6 +15,8 @@ Hear the Hammer at Copper Delve, Salt at Shingle Bay and Breath at the Blue Stai
 - In the throat, call your other lives. Each answers one word and demands another. Match the current word to keep the round true. Pick from the ends to save strain. The third response can echo its first word and reverse the rest. Drawing on the city clears strain once.
 - On Doru’s face, run to the part you wish to strike. You can change targets freely before any attack. Iron hits hard but needs fury. Salt sweeps on to the next part. Breath restores fury quickly. The matching stroke stops a counterattack. Use the preview to see the damage before Guard. If you lose the city’s footing, you can climb again. Defeat sends you to the inn.
 
+When Amar loses strength, **Hold the stair with Amar** costs two fury and stops any counterattack. You give up a blow to restore three city strength, plus one apiece for the bell and flag in your bag. You can do this once per climb.
+
 **Permanent consequences** are possible at the crown. The last fire is optional. Read the full warning before confirming it. You can destroy Doru completely while keeping Amar alive.
 
 ## Connections
@@ -37,6 +39,6 @@ With Ossa and no past chosen when you first saw the candle, call Keeper, Winter 
 
 ### The last fire
 
-Confirming **ASH** destroys Amar and everyone in it permanently. You lose future rescues, unfinished side battles and living reunions. You keep trophies already earned. You gain two Might and lose one effective Heart everywhere, subject to the usual skill limits. Doru loses four strength from every part and cannot break your footing. You still have to kill him.
+Confirming **ASH** destroys Amar and everyone in it permanently. You lose future rescues, unfinished side battles and living reunions. You keep trophies already earned. You gain two Might and lose one effective Heart everywhere, subject to the usual skill limits. Doru loses four strength from every part and cannot break your footing. If you burn the city mid-climb, broken parts stay broken, spent strokes stay spent and his heart has at least one beat left. You still have to kill him.
 
 Breaking his heart gives you the choice of a sun at your back, a mace or river shoes. All three kill him forever. Go back to the city afterward. Look through the fires at the inn, mine, coast and Blue Stair to complete the return. If you burned Amar, the people you first saved at sea still shape what you remember at those fires.

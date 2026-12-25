@@ -7,9 +7,14 @@ const hand=steps('towrCourt','drawsled',...'swing pin swing run1 swing duck run1
 const rain=steps('towrFall','pan',...[...'10301212132'].map(k=>'tilt'+k),'pour','back')
 const mouth=steps('towrCry','sing',...'door moon bee wolf sea red'.split(' ').map(k=>'note'+k),'host','back')
 const crown=steps('towrCrown','climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','blowsalt','killmace')
-const burn=[steps('towrCrown','kindle'),{id:'wrath:ash',answer:'ASH'}]
+const lastFire=['wrath:kindle',{id:'wrath:ash',answer:'ASH'}]
+const burn=['wrath:towrCrown',lastFire]
 const ashes=[city,rain,mouth,burn,steps('climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','killflood','dawnash','out')]
 export const tests=[
+  {name:'Ash cannot rebuild a broken god',steps:[city,hand,rain,mouth,crown.slice(0,-2),lastFire],
+    check:c=>c.f.ash&&c.f.war.open&&c.f.war.turn===7&&c.f.war.hp.join()==='0,0,0,1'&&c.f.war.city===0},
+  {name:'Set the stair back under the city',steps:[city,hand,rain,mouth,steps('towrCrown','climb','blowbreath','blowbreath','kindle','never','blowrally')],
+    check:c=>!c.f.ash&&c.f.war.city===9&&c.f.war.power===4&&c.f.war.used.includes('rally')&&c.f.war.hp[0]===2},
   {name:'five rescues and a cracked hull',steps:[gate,travel.slice(0,-1),steps('shipwake','swear','towrBlast'),travel],check:c=>c.has('wrFoam')&&c.count('wrBell')===1&&c.count('wrFlag')===1&&c.f.rescued.length===5},
   {name:'the anvil cannot restore a burned crown',steps:[city,hand,mouth,burn,steps('climb','blowiron','aim2','blowbreath','blowbreath')],check:c=>c.f.war.hp[1]===8&&c.f.war.hp[2]===5},
   {name:'king in the pit',steps:[ashes,'wrath:ashes'],check:c=>c.done('wrath:dead')&&c.has('wrShard')&&c.f.ash},

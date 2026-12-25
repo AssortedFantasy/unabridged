@@ -57,7 +57,12 @@ function answer(c,s){
   const health=Math.max(0,harm-Number(t===1||t===5)*Math.min(3,Math.floor(c.trait('fire'))))
   const city=f.ash?0:loss
   const raw=skip||[health?'−'+health+' health':'',city?'−'+city+' city':'',drain?'−'+drain+' fury':''].filter(Boolean).join(', ')
-  return {key,title,line,health,city,drain,skip,text:title+' · '+raw+(skip?'':' · answer with '+key.toUpperCase()+'.')}
+  const empty=f.ash&&({
+    1:'The gold comes down in sheets. In it the windows of Amar burn a second time, all of them empty.',
+    5:'The tongues of fire go looking for the white stairs. There is only my shadow, spread on the side of the pit.',
+    6:'His fist comes down where the little girl stood. The ash rises as high as his shoulder.'
+  })[t]
+  return {key,title,line:empty||line,health,city,drain,skip,text:title+' · '+raw+(skip?'':' · answer with '+key.toUpperCase()+'.')}
 }
 function profile(c,s) {
   return s.hp.map((n,i)=>i===3&&!s.open?'':parts[i]+' '+(n||'broken')+(s.to===i?' (here)':'')).filter(Boolean).join(' · ')+'\nFury '+s.power+'/'+rage(c)+(c.f.ash?' · nothing below': ' · Amar '+s.city+'/'+full(c.f))+(s.echo?' · next '+s.echo+' attacks doubled':'')+(s.frozen?' · still '+s.frozen:'')
@@ -147,7 +152,20 @@ function play(c,s,id,line,p,once) {
   if(once)s.used.push(id)
 }
 
-const warning='All Amar will burn to nothing. Every person in this city dies, including Red Tam’s family and all companions you raised. No more city visits with the living, no more rescues, no remaining side battles or gifts. Permanent −1 Heart, +2 Might everywhere. Cannot be undone. Doru loses four strength on every part. His attacks can no longer break your footing. He still has to die by your hand.'
+const warning='All Amar will burn to nothing. Every person in this city dies, including Red Tam’s family and all companions you raised. No more city visits with the living, no more rescues, no remaining side battles or gifts. Permanent −1 Heart, +2 Might everywhere. Cannot be undone. Doru loses four strength on every part. Broken plates stay broken. His heart keeps at least one beat. His attacks can no longer break your footing. He still has to die by your hand.'
+// The fire can be lit in the middle of an ascent. Keep the blow sequence,
+// spent strokes and existing wounds, including a heart already laid bare.
+function burn(f){
+  const s=f.war
+  const limits=s?.limits??armor(f)
+  f.ash=true
+  if(!s)return
+  s.city=0
+  s.limits=limits.map(n=>n-4)
+  s.hp=s.hp.map((n,i)=>Math.max(i===3?1:0,n-4))
+  s.to=pickTarget(s.hp,s.to)
+  s.open=s.to===3
+}
 function fire(c,add) {
   const f=c.f,group='The last fire'
   if(f.ash||f.end||f.finish)return
@@ -167,7 +185,7 @@ function fire(c,add) {
       c.log('My mouth stays open. No word comes out to do the work. The city lives.')
       return
     }
-    f.ash=true;f.war=null
+    burn(f)
     c.mark('ash','Burned Amar and every living soul in it')
     c.log('I give the word.\n\nEvery mouth in Amar opens. I see the white of every eye. I see the man with the ham lift it above his head as the water comes in. I see Tam run up the stair against the weight of the women coming down it. My girl has dropped her hammer to use both hands upon the pan. I hear in the pan the sound of my first name.\n\nAND I AM THE FIRE.\n\nI eat them to the last one. I eat the noise of the pan. I take my heel from the back of the world. There is no more weight on it. There is not a soul in all Amar. The huge man falls toward me through the light, his fingers reaching everywhere for a thing to hold. I have unmade the ground of my enemy.\n\nI rise out of the pit with two more Might, one less Heart. Forever.')
   })
@@ -220,6 +238,13 @@ export function fight(c,add) {
   if(f.fist)attack('hook','Hang him on his own nerve',{parry:'*',hits:[[t,5]],power:2},'I pull on the nerve that runs all the way to his hand. The wreckage below rises on the other end and swings like a wrecking ball into his jaw.',true)
   if(f.rain)attack('wash','Give him all the rivers',{freeze:2,hits:[[t,3]],mend:2},'Up from below, Hunt! Cup! Grief! Let the cold blue water break his will to stand!',true)
   if(kept(f,'M'))attack('pin','Miri’s pin',{freeze:1,hits:[[t,4]],power:1},'Miri runs up the edge of my arm and drives her spike through the pupil of the night.',true)
+  if(!f.ash&&s.city<full(f)){
+    const bell=c.has('wrBell'),flag=c.has('wrFlag')
+    attack('rally','Hold the stair with Amar',{parry:'*',mend:3+Number(bell)+Number(flag),power:-2},
+      'I turn my back on him. “I need you up here,” I call.'+(bell?' I strike the bell with my elbow.':'')+
+      (flag?' I drop the long end of the flag. Tam winds it round his waist.':'')+
+      ' The first person up is a woman with a hod of wet mortar. The second has a trowel. A whole street of them, coming up to meet me.',true)
+  }
   add('retreat','Abandon the climb',{group,hours:0,hint:'Reset the climb. Keep earlier victories. Choose another ally or calling at the foot.'},()=>{
     f.war=null
     c.log('I wrap my legs around a lock of his hair and let myself down laughing. He has had a look at me. He knows who it is coming up after him.')
