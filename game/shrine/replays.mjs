@@ -23,7 +23,9 @@ const apostate=sh('@shKiln','joincoal','@shNave','@glass','@ruin','@pass','@mark
 export const tests=[
   {name:'lector and reed',steps:[start,ear,sh('.wear:shReed','pray','rules','invest')],check:c=>c.rank('lore')===c.baseRank('lore')+2&&c.trait('focus')===1},
   {name:'buy with Dowry',steps:[start,sh('@shScale','joincoin','pray','discount','@shNave','@glass','@ruin','@pass','@market','.buy:iron')],check:c=>c.count('coin')===7&&c.f.sale===3&&c.f.accounts.coin.dev===4},
-  {name:'reclaim a sale',steps:[start,sh('@shKiln','joincoal','pray','sparks','@shNave','@glass','@ruin','@pass','@market','.sell:bread')],check:c=>c.has('bread',2)&&c.f.sparks===2&&c.f.accounts.coal.dev===1},
+  {name:'reclaim a sale',steps:[start,sh('@shKiln','joincoal','pray','sparks','@shNave','@glass','@ruin','@pass','@market','.sell:bread','.sell:bread','.sell:bread')],check:c=>c.has('bread',2)&&c.count('coin')===15&&!c.f.sparks&&c.f.accounts.coal.dev===0},
+  {name:'a spark saves the wood but the ore still counts',steps:[sh('@green','@woods','.wood'),start,sh('@shKiln','joincoal','pray','sparks','@shNave','@glass','@ruin','@pass','@mine','.ore','.smelt')],check:c=>c.has('wood')&&c.has('iron')&&c.f.sparks===2&&c.f.accounts.coal.dev===1},
+  {name:'putting the bell away is not an injury',steps:[start,ox,sh('.wear:shBell','.rest','pray','guard','.remove:shBell')],check:c=>c.hp===20&&c.f.guard===10&&c.f.accounts.ox.dev===10},
   {name:'orthodox after schism',steps:[start,apostate,sh('pray','ban','.sell:gem','.buy:wood','.buy:wood','pray','rules','instant')],check:c=>c.f.accounts.coal.fault===0&&c.has('iron',2)},
   {name:'peahen',steps:[start,night],check:c=>c.has('shLens')&&c.done('shrine:moor')},
   {name:'all broods',steps:[start,wing],check:c=>c.has('shKnot')},

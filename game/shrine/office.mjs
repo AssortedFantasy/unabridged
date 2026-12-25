@@ -62,7 +62,7 @@ function miracle(c,add,k) {
       c.log('A barefoot courier arrives with the '+s+'. “Tell them on the far side the latch is off,” she says, and vaults the nearest wall.')
     })
   } else if(k==='coal') {
-    if(!f.sparks)ask('sparks','Bank three sparks',3,{hint:'Return one common material (bread through iron) per outside posted cost, in stock order. Lasts three eligible purchases or uses.'},()=>{
+    if(!f.sparks)ask('sparks','Bank three sparks',3,{hint:'Return one common material (bread through iron) per outside posted cost, in stock order. Only materials still spent earn devotion. Lasts three eligible purchases or uses.'},()=>{
       f.sparks=3
       c.log('The Aunt takes a pinch of fire from her grate and stitches it into your cuff.')
     })

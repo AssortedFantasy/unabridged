@@ -17,7 +17,11 @@ Actions belonging to the Division are exempt from the ordinary rules. Travel bet
 | Nimm, the Tenant | Earn experience in three different leading skills | Repeat a skill before finishing the verse | Arrange a tutor or recall a skill |
 | Dowry | Finish poorer in coin | Gain at least 4 coin net | Cheaper purchases or a loan that pays you back double |
 
-Ula ignores Rest and Wait. Nimm counts the skill with the biggest gain, using sheet order to settle ties. Old Carry’s brace restores health after injury and cannot save a fatal turn. Dowry’s loan pays out at the third dawn, and its dividend is exempt.
+Ula ignores Rest and Wait. Nimm counts the skill with the biggest gain, using sheet order to settle ties. Dowry’s loan pays out at the third dawn, and its dividend is exempt.
+
+Banking three sparks returns one common material on each of your next three eligible costs. The action hint shows which one. If a spark returns your only wood, that wood earns no devotion. If you pay two wood and get one back, you earn one devotion.
+
+Old Carry’s brace restores health after injury and cannot save a fatal turn. Removing gear that lowers your maximum health neither earns devotion nor spends your brace.
 
 Each temple accepts one offering a day for 2 devotion. Finishing a mystery raises that god’s limit from 12 to 16. At three heresies the dissenters reward forbidden acts instead, replacing your prayers with their own. Atone anywhere for four hours or 2 devotion. Dissent leaves you free to keep working on the mysteries.
 

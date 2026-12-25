@@ -7,7 +7,7 @@ import {join,enlist,dismissal} from './office.mjs'
 const chapters={
   night:['Start a timed turn from 19 to 04 (+1)','start a timed turn from 10 to 14 (exclude Wait and Rest from both)'],
   wing:['Three ordinary roads outside the last five prints (+2) without a repeat','step straight back to the preceding footprint on an ordinary road'],
-  coal:['Pay a noncoin cost with no coin (+1 per kind to 3)','pay a coin cost'],
+  coal:['Pay materials without coin (+1 per kind spent after sparks, up to 3)','pay a coin cost'],
   ox:['Lose health (+1 per point to 3)','rest at full health'],
   ear:['Earn XP in a new leading skill (+1, +3 on the third, then reset)','repeat a leading skill in an incomplete verse'],
   coin:['Lose coin net (+1 per two rounded up to 3)','earn 4 or more net coin'],

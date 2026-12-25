@@ -30,7 +30,7 @@ export const gods = {
   coal: {
     name:'Aunt of Sparks', site:'shKiln', part:'teeth', skill:'craft', offering:'ore',
     sect:'The Jaw Guild', sign:'a red palm with seven fingers',
-    vow:'Pay materials in a posted cost outside the shrine (+1 per kind, up to 3). Paying coin in that same cost or any other incurs heresy instead.',
+    vow:'Pay materials in a posted cost outside the shrine (+1 per kind spent after sparks, up to 3). Paying coin in that same cost or any other incurs heresy instead.',
     gift:'Fire raw goods into wares anywhere or bank sparks to reclaim the next common materials spent.',
     hymn:'Little bricks of hungry bone / hold the fire we fed you.',
     myth:'There were thirty-one teeth in the mouth of the City Boy. His aunt took them home in the hem of her skirt. Her hands were busy, for she was carrying the murderer too, a little creature that lived under her thumbnail. It had caused him to die by telling him he would.\n\nShe set the teeth out like camp stools round her fire. When they were hot she bit the nail off at the quick, and pressed the thing against them. The aunt and the teeth are one god now. We cremated our dead for centuries before it occurred to someone to ask about the murderer.',
@@ -42,7 +42,7 @@ export const gods = {
     name:'Old Carry', site:'shYoke', part:'back', skill:'blade', offering:'wood',
     sect:'The Step Brothers', sign:'a white ox kneeling on the moon',
     late:true,
-    vow:'Lose health in an outside action (+1 per point up to 3) or shoulder weight here. Rest at full health and incur heresy.',
+    vow:'Lose health in an outside action (+1 per point up to 3) or shoulder weight here. Lowering your health limit does not count. Rest at full health and incur heresy.',
     gift:'Bind wounds instantly, brace for danger or bear a neighbour’s pain.',
     hymn:'Four men took the bier / four hundred took the pall / the thing under them / took them all.',
     myth:'He was called the City Boy because a city, by long habit and a series of very small encroachments, had been built on his back. He had been forbidden to roll over in sleep. At his death there arose a question of property. The people at the edges, who had the longest drop, advocated caution. At the spine they had already begun to dig.\n\nAn ox came up quite privately and took the weight while they were voting. Most people up there still think they live upon a boy.',
@@ -118,6 +118,10 @@ export function bless(c,n,k=c.f.order) {
 }
 export const barred = (f,n) => page(f).dev<n ? 'Need '+n+' devotion' : ''
 export const supplies = ['bread','fish','herb','wood','ore','salt','rope','cloth','oil','ink','iron']
+// Use the same refund for preview, judgment and settlement. A returned
+// single item cannot purchase its own replacement spark.
+const recovered = (f,a) => f.sparks ? supplies.find(k=>a.cost[k]>0) : undefined
+const lostHealth = (c,prev) => Math.max(0,Math.min(prev.hp,c.maxHp)-c.hp)
 export const road = a => a.id.startsWith('go:')
 const skilled = (c,prev) => {
   let hi=0, best=''
@@ -136,6 +140,7 @@ function weigh(c,a,prev) {
   const xp=prev && (love==='ear'||fear==='ear') ? skilled(c,prev) : ''
   const to=road(a) ? a.id.slice(3) : ''
   const prints=f.prints, seen=prints.includes(to)
+  const back=recovered(f,a)
   const demerit={
     night: a.hours && !['rest','wait'].includes(a.id) && hour>=10 && hour<=14,
     wing: to && to===prints.at(-2),
@@ -147,12 +152,12 @@ function weigh(c,a,prev) {
   const merit={
     night: a.hours && !['rest','wait'].includes(a.id) && (hour>=19 || hour<=4) ? 1 : 0,
     wing: to && !seen && f.steps===2 ? 2 : 0,
-    coal: a.cost.coin>0 ? 0 : Math.min(3,Object.values(a.cost).filter(Boolean).length),
-    ox: prev ? Math.max(0,Math.min(3,prev.hp-c.hp)) : 0,
+    coal: a.cost.coin>0 ? 0 : Math.min(3,Object.keys(a.cost).filter(k=>a.cost[k]>Number(k===back)).length),
+    ox: prev ? Math.min(3,lostHealth(c,prev)) : 0,
     ear: xp && !f.verse.includes(xp) ? f.verse.length===2 ? 3 : 1 : 0,
     coin: delta<0 ? Math.min(3,Math.ceil(-delta/2)) : 0,
   }[love]
-  return {score:demerit ? -1 : merit,xp,to,seen}
+  return {score:demerit ? -1 : merit,xp,to,seen,back}
 }
 const rebate = a => a.id.startsWith('buy:') && a.cost.coin>=2
 export function modify(c) {
@@ -171,7 +176,8 @@ export function modify(c) {
       notes.push('Dowry −1 coin')
     }
     if(f.warn) {
-      const {score}=weigh(c,a,null)
+      const {score,back}=weigh(c,a,null)
+      if(back)notes.push('Spark returns 1 '+c.item(back).name)
       if(score<0)notes.push(off ? 'Dissent +1' : 'Heresy +1')
       else if(score>0)notes.push(off ? 'Silent' : 'Devotion +'+score)
     }
@@ -204,7 +210,7 @@ export function after(c,a,prev) {
   const f=c.f
   if(!f.order || a.id.startsWith('shrine:'))return
   const applies = k => chapter(f)===k || chapter(f,'fear')===k
-  const {score,xp,to,seen}=weigh(c,a,prev)
+  const {score,xp,to,seen,back}=weigh(c,a,prev)
   if(to && applies('wing')) {
     f.steps=seen ? 0 : (f.steps+1)%3
     f.prints=[...f.prints,to].slice(-5)
@@ -221,18 +227,15 @@ export function after(c,a,prev) {
   judged(c,score)
   if(to && f.wind)f.wind--
   if(f.sale && a.id.startsWith('buy:'))f.sale--
-  if(f.guard && c.hp>0 && c.hp<prev.hp) {
-    const n=Math.min(f.guard,prev.hp-c.hp)
+  if(f.guard && c.hp>0 && lostHealth(c,prev)) {
+    const n=Math.min(f.guard,lostHealth(c,prev))
     c.heal(n); f.guard-=n
     c.log('Old Carry takes '+n+' of the hurt. '+f.guard+' left in the brace.')
   }
-  if(f.sparks) {
-    const k=supplies.find(k=>a.cost[k]>0)
-    if(k) {
-      f.sparks--
-      c.give(k)
-      c.log('A spark falls through your sleeve. You find one '+k+' in the lining.')
-    }
+  if(back) {
+    f.sparks--
+    c.give(back)
+    c.log('A spark falls through your sleeve. You find one '+back+' in the lining.')
   }
   if(f.tutor && c.state.xp[f.tutor]>prev.xp[f.tutor]) {
     c.xp(f.tutor,3)
