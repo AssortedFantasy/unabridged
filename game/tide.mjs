@@ -3,7 +3,9 @@ import {place,walk,start,t,slip,fleet,fleetInit,ready,repair,pay,cheer,wanted,se
 import fight from './tide/fight.mjs'
 import company from './tide/company.mjs'
 import ports from './tide/ports.mjs'
-const campaigns=[fight,company,ports]
+import loft from './tide/loft.mjs'
+import ashore from './tide/ashore.mjs'
+const campaigns=[fight,company,ports,loft,ashore]
 const places={
   tideSlip:place('The greasy slip','The fleet is out of the sea on wheels. Even the boats too small to rate a name have a wheel at each end. On a ramp made slippery with tallow a long black sloop quivers at the end of a fraying rope. Somebody has chalked CAPTAIN WANTED on the sole of the rudder.','rim'),
   tideDeck:place('Little Knife • Quarterdeck','A lean ship, nearly all sail. From her stern Rimhaven is a pile of white chips. The sea ahead is blue except for one straight line of red water stretching from the east to the west. Birds crossing the line hang motionless for a moment.'),
