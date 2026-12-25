@@ -248,7 +248,15 @@ function paint(){
   const utility=el('div','utilities')
   if(here.length>13)utility.append(button('Find a choice  /',actionSearch))
   if(again&&here.length>13)utility.append(button('Again · '+again.label,()=>take(again),'repeat'))
-  if(travel.length)utility.append(button('Travel ↓',()=>$('roads').scrollIntoView({block:'center'}),'mobileLink'))
+  const shortcuts=$('shortcuts')
+  shortcuts.replaceChildren()
+  if(travel.length)shortcuts.append(button('Travel',()=>$('roads').scrollIntoView({block:'start'})))
+  for(const tab of ['Journal','Pack','Map','Log']){
+    shortcuts.append(button(tab,()=>{
+      panel=tab;filter='';showPanel()
+      $('tabs').scrollIntoView({block:'start'})
+    }))
+  }
   choices.append(utility,line,searchResults,body)
   $('choices').className=here.length>13?'busy':''
   showPanel()
@@ -349,6 +357,7 @@ function showPanel() {
     b.setAttribute('aria-pressed',panel===name)
     return b
   }))
+  $('tabs').append(button('↑ Choices',()=>$('choices').scrollIntoView({block:'start'}),'mobileLink'))
   const p=$('panel'),s=state
   p.replaceChildren()
   if(panel==='Journal'){

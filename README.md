@@ -6,6 +6,10 @@ A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By bre
 
 **Play in a terminal** with `node play.mjs`. See the [CLI guide](CLI.md) for short commands, saved games and batches. Terminal saves live in `.unabridged/`, separate from browser progress.
 
+**Play on your phone** over trusted home Wi-Fi. Build once with `node build.mjs`, then run `node lan.mjs your-hostname.local 8787` on the PC, substituting its local hostname or private IPv4 address. Open the printed HTTP URL on your phone. Keep the PC awake. Press Ctrl+C in the serving terminal to stop. Rebuild and restart to pick up changes.
+
+The LAN server shares only the built game, without a password. The phone saves in its own browser. Stick to one URL because the hostname and numeric address have separate saves. Use **Saves → Export game** and **Import game** to move progress.
+
 ## Where to start
 
 | Task | First stop |
