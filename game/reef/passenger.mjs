@@ -25,14 +25,19 @@ export function passenger(c,add) {
     return
   }
   const p=t.rider
-  if(!p)return
+  if(!p||t.battle)return
+  function disembark(){
+    if(p.kind==='kin')t.crew-=2
+    t.rider=null
+    t.cap++
+  }
   if(p.kind==='night') {
     if(t.event==='patrol'&&!p.stopped){
       const act=panel(add,'Night freight')
       act('forfeit','Offer the payroll to the patrol','Pass the toll. Keep six coins. The dredgers lose their pay.',()=>{
         c.give('coin',6)
         c.log('The watch officer tests a coin from the top and one from the bottom. He unties a short string of six and throws it aboard. Neither side takes a receipt.')
-        t.rider=null;t.cap++
+        disembark()
         t.step++;t.event=''
       })
       if(c.job==='salt'||c.job==='palm'||c.trait('stealth')>=3)act('soft','Ride the blind side','Bypass the toll with the money intact. Lose one wind.',()=>{
@@ -42,7 +47,7 @@ export function passenger(c,add) {
     }
     if(t.step===5&&!t.battle) {
       panel(add,'Night freight')('fleetpay','Split the payroll among the crews','Ten coins and three renown. The pay cannot go back.',()=>{
-        t.cap++;t.rider=null
+        disembark()
         f.honor+=3;c.give('coin',10)
         c.mark('payroll','Split the dredgers’ pay among the pirates')
         c.log('The first row takes an equal share. The second takes half as much. The men in the last row go away with a promise. You keep ten coins and the best of their good opinion.')
@@ -57,14 +62,14 @@ export function passenger(c,add) {
         if(!same)favor(f,t.target,1)
         c.mark('ransom','Traded a household surety for silver')
         c.log((same?'The family hand over a shallow dish of silver. You can see one woman’s wedding band in the bottom. They ask for the dish back.':'The buyers ask how often the pilot sleeps and whether the north channel can be taken through the fog. No one asks a name.')+' A place falls empty in the boat.')
-        t.rider=null;t.cap++
+        disembark()
       })
     panel(add,'Family passage')('plant','Leave an observer ashore','Put a guide in the fleet. All later voyages to this harbour get two extra wind.',()=>{
       if(!f.informants)f.informants=[]
       f.informants[t.target]=true
       // Keep the sparse lookup JSON round-trip stable.
       f.informants=Array.from({length:3},(_,i)=>!!f.informants[i])
-      t.rider=null;t.cap++
+      disembark()
       c.log('You give '+p.name+' the name of a lodging house. Leave a rag in the right-hand window for the high passage and the left for the shallow one. The daily rate is three meals. Two if the window stays shut.')
     })
   }

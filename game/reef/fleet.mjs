@@ -51,20 +51,17 @@ const load=f=>f.hold.map(k=>goods[k][0]).join(', ')||'empty'
 const ship=t=>t.name+' · hull '+t.hull+'/'+t.max+' · wind '+t.wind+' · shot '+t.arms+' · hold '+t.cargo.length+'/'+t.cap
 const short=t=>t.cargo.length===t.cap?'Hold full. Clear a space first.':''
 const wind=(t,n)=>t.wind<n?'Need '+n+' wind.':''
-const advance=t=>{t.step++;t.event=''}
+// An older save may have paid off the patrol after starting a fight.
+// Don't advance twice from that bend when the battle ends.
+const advance=t=>{if(t.event)t.step++;t.event=''}
 const heading=(t,i)=>Math.abs(t.lane-i)
-const deck=()=>['green','wreck','reef','patrol','trader','fog','spring','tomb','net']
+const channel=['green','trader','wreck','patrol','tomb']
 function begin(c,target) {
   const f=c.f
-  const course=Array.from({length:5},(_,leg)=>{
-    const pool=deck()
-    const row=Array.from({length:3},()=>pool.splice(c.rand(pool.length),1)[0])
-    if(leg===0) row[1]='green'
-    if(leg===1) row[1]='trader'
-    if(leg===2) row[1]='wreck'
-    if(leg===3) row[1]='patrol'
-    if(leg===4) row[1]='tomb'
-    return row
+  const course=channel.map(middle=>{
+    const pool=Object.keys(hex).filter(k=>k!==middle)
+    const draw=()=>pool.splice(c.rand(pool.length),1)[0]
+    return [draw(),middle,draw()]
   })
   f.rice-=2
   f.trip={...vessel(c),target,lane:1,step:0,event:'',cargo:[],course,crew:f.crew,
@@ -141,13 +138,14 @@ function victory(c) {
 function fight(c,add) {
   const f=c.f,t=f.trip,b=t.battle,move=turn(t)
   const go=panel(add,'Engagement')
+  const shot=move==='brace'&&!b.astern?0:t.arms+b.edge
   const play=(id,label,hint,qty,disabled='')=>go(id,label,hint,()=>{
     let hurt=0,story=''
     const dodged=id==='slip',defended=id==='guard'
     const flank=id==='board'&&b.close
     if(id==='shoot') {
-      hurt=move==='brace'?0:t.arms+b.edge
-      story=hurt?'The recoil knocks the cooking pot off its hook.':'The stone glances out to sea.'
+      hurt=shot
+      story=!hurt?'The stone glances out to sea.':move==='brace'?'The shields are still facing the bow. Your shot takes the rudder clean off.':'The recoil knocks the cooking pot off its hook.'
       b.edge=0
     }
     if(id==='aim') {
@@ -158,14 +156,17 @@ function fight(c,add) {
       story='You run wet mats up the stays. The crew lie flat on their backs.'
     }
     if(dodged) {
-      t.wind-=qty;hurt=1
-      story='You slip under the enemy stern, raking the steering bench with gravel.'
+      t.wind-=qty;hurt=b.astern?0:1
+      story=b.astern?'You keep station in the wash, under the sweep of their guns.':'You slip under the enemy stern, raking the steering bench with gravel.'
     }
     if(id==='board') {
       b.close=true
       if(flank)hurt=Math.min(5,1+t.crew+Number(c.rank('blade')>=3))
       story=flank?'Bare feet slap down on the enemy deck. The hard part is staying upright.':'Your hook catches under the rail. One long pull and the ships lie cheek to cheek.'
     }
+    // Only flagships have a protected steering bench. Once the crew ducks,
+    // staying in their wake evades attacks but cannot keep dealing damage.
+    b.astern=dodged&&b.boss
     b.hp-=hurt
     let harm=0
     if(!dodged&&!defended&&b.hp>0) {
@@ -182,11 +183,11 @@ function fight(c,add) {
     if(b.hp<=0)victory(c)
     else if(harm)hit(c,harm)
   },disabled)
-  play('shoot','Fire the chaser','Hit for '+(move==='brace'?0:t.arms+b.edge)+'. Uses any aim bonus.',0)
+  play('shoot','Fire the chaser','Hit for '+shot+(b.astern?' past shields':'')+'. Uses any aim bonus.',0)
   play('aim','Take aim','Bank +2 for your next shot.',0)
   play('guard','Raise wet mats','Block all harm. Gain one wind if fired on.',0)
   const price=t.kind===2?0:1
-  play('slip','Rake and slip past','Deal one and evade. Costs '+price+' wind.',price,wind(t,price))
+  play('slip',b.astern?'Stay in their wake':'Rake and slip past',(b.astern?'Evade without damage.':'Deal one and evade.'+(b.boss?' Get behind their shields.':''))+' Costs '+price+' wind.',price,wind(t,price))
   play('board',b.close?'Storm the rail':'Grapple the ships',b.close?'Hit for '+Math.min(5,1+t.crew+Number(c.rank('blade')>=3))+' through shields.':'Close for boarding.',0)
 }
 function landfall(c,add) {
@@ -284,7 +285,8 @@ export function seaScene(f) {
   const lines=[ship(t)+'. Cargo — '+(t.cargo.map(k=>goods[k][0]).join(', ')||'empty')+'.']
   if(t.battle) {
     const b=t.battle
-    lines.push('Enemy hull '+b.hp+' · '+(b.close?'close':'distant')+' · aim +'+b.edge+'. Their move — '+enemyText[turn(t)]+' You act first.')
+    lines.push('Enemy hull '+b.hp+' · '+(b.close?'close':'distant')+' · aim +'+b.edge+'. Their move — '+(b.astern&&turn(t)==='brace'?'Shields up. You can shoot past them.':enemyText[turn(t)])+' You act first.')
+    if(b.astern)lines.push('Astern. Fire through shields, or stay here to evade without hitting. Any other manoeuvre lets you rake again.')
   } else if(t.event)lines.push(hex[t.event].join(' · '))
   else if(t.step===5) lines.push(['White cloth hangs from every yard in the Mourning Roads.','Three shots sound from a fort in the stump of a mangrove.','The harbour gates lead straight down into a well.','The wall rolls over. Someone has painted eyes on the underside.'][t.target])
   else {
@@ -314,7 +316,7 @@ function sail(c,add) {
     t.cargo.pop();t.wind++
     c.log('Relieved of the weight, the bow sits higher in the water.')
   })
-  act('abort','Abandon the voyage','Return to harbour. Lose all cargo.',()=>home(c,'You leave the cargo on a sandbank and come home light.'))
+  act('abort','Abandon the voyage','Return to harbour. Lose all cargo.'+(t.rider?.kind==='kin'?' Lose your guide and one regard with the '+clans[t.rider.house]+'.':t.rider?' Lose the payroll.':''),()=>home(c,'You leave the cargo on a sandbank and come home light.'))
 }
 function unload(c,add) {
   const f=c.f,act=panel(add,'Cargo')

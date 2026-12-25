@@ -28,7 +28,9 @@ Select a ripe basket for its **roots**, then take pollen from a ripe neighbour f
 
 ## The fleets
 
-A voyage costs two harbour rice. Steer through five bends. Crossing a lane costs one wind. Every turn in combat shows the enemy’s next move. You act first. Wet mats block an attack and gain wind against fire. Grapple once, then board through shields. Raking deals one while evading, free on a flying proa.
+A voyage costs two harbour rice. Steer through five bends. The channel stays familiar. The two outside lanes offer different encounters on each bend. Crossing a lane costs one wind.
+
+Every turn in combat shows the enemy’s next move. You act first. Wet mats block an attack and gain wind against fire. Grapple once, then board through shields. Raking deals one while evading, free on a flying proa. Against a flagship or the wall, a rake puts you astern. You can fire past shields from there, even with a shot you aimed earlier. Staying in the wake dodges attacks but deals no more damage until you change tactics.
 
 Abandoning a voyage or sinking loses its cargo. Return to the Nutmeg Jetty to try again. After a successful return, unload before setting sail. Sell goods for coins or issue them to the harbour.
 
@@ -79,6 +81,6 @@ Find the **Bridge Roll** between the Survey Walk and House of Masks. List stilt 
 
 At four grievances a family refuses, taking away crew and strengthening attackers. Compensate them with food or use your crew to replace them at a loss of clan regard. Under crews law the extra votes can change the heir. Buy a candidate’s first levy before succession for two more hands. A win pays five coins plus twice the clan’s bridge votes. Losing creates a rival despite any pledge.
 
-A pressed family can provide a guide at the jetty. The household returns to free tenure, the sailor takes one hold space, shows the next bends and adds two crew at sea. At landfall sell the guide, demand a ransom from their family or leave an observer to add two wind on later trips to that harbour. Taking them home clears grievances and improves regard.
+A pressed family can provide a guide at the jetty. The household returns to free tenure. The sailor takes one hold space, shows the next bends and adds two crew while aboard. At landfall sell the guide, demand a ransom from their family or leave an observer to add two wind on later trips to that harbour. Taking them home clears grievances and improves regard. Sinking or abandoning the voyage with the guide aboard loses one regard with their clan.
 
-Boat folk, smugglers, privateers and those who sold Low Street can take night freight. With the payroll aboard friendly colours no longer work at the patrol. Hand it over for six coins, evade or fight through and keep it until port. Splitting it with the crews trades some of the money for renown.
+Boat folk, smugglers, privateers and those who sold Low Street can take night freight. With the payroll aboard friendly colours no longer work at the patrol. Hand it over for six coins, evade or fight through and keep it until port. Once battle starts you must defeat the patrol or abandon the voyage. Splitting the pay with the crews at landfall trades some of the money for renown.
