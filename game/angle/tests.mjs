@@ -1,7 +1,13 @@
 const chair=['go:green','go:market','go:quay','go:angChair','angle:begin']
 const play=s=>s.split(' ').map(k=>k.includes(':')||k==='spin'||k==='rest'||k==='wait'?k:'angle:'+k)
 const ring=play('pagecast hookcork wind true down')
+const soup=[chair.slice(0,2),'buy:herb',chair.slice(2),play('pagecast hooktie draw true wind')]
 export default [
+  {name:'Smoked fish on the road',steps:[chair.slice(0,2),'buy:wood','buy:salt',chair.slice(2),
+    play('pagecast hookcork wind true ice pageboard pickcork cooksmoke back pagecast pagestyle setford pagecast hooktie cut go:quay kipper')],
+    check:c=>c.hp===c.maxHp&&c.has('angBone')&&!c.has('angKipper')},
+  ...[true,false].map(direct=>({name:'Ferry soup from the '+(direct?'net':'creel'),steps:[soup,direct?[]:play('ice pageboard picktie'),'angle:cooksoup'],
+    check:c=>c.f.soup===1&&c.f.book.tie.n===1&&c.f.empty.tie>c.hour&&!c.has('angWholetie')&&!c.has('fish')&&!c.has('herb')&&c.has('bread',4)&&c.count('coin')===18})),
   {name:'On the closing bell',steps:[chair,play('pageleague race rest'),Array(7).fill('wait'),play('pagecast hookcork true draw free')],check:c=>c.hour===c.f.match.end&&c.f.match.scores.cork===c.f.book.cork.len},
   {name:'One cast too late',steps:[chair,play('pageleague race rest rest pagecast hookcork true draw free')],check:c=>c.f.book.cork.n===1&&!c.f.match.scores.cork},
   {name:'Run forecast after the lift closes',steps:[chair,play('go:angWheel pagefolk lift back pageread track')],check:c=>c.state.log.at(-1).text.includes('Chair held')},

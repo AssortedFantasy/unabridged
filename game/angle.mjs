@@ -10,7 +10,7 @@ import {standing,league,ledger,visitors,record,meat,result} from './angle/league
 import {seat,debtScene,peopleRemember,elsewhere} from './angle/old.mjs'
 import tests from './angle/tests.mjs'
 import {names,hooks,people,detail} from './angle/people.mjs'
-import {board,offer,stockItems,sky} from './angle/creel.mjs'
+import {board,offer,stockItems,sky,soup,soupOrder} from './angle/creel.mjs'
 const items={
   ...stockItems,
   angCompass:{name:'Warden’s compass',desc:'A brass wind rose with nine petals. Use the survey boat along the Orr.'},
@@ -106,12 +106,13 @@ function reading(c,add){
 }
 function net(c,add,b){
   const x=fish[b.id]
-  add('ice','Pack whole in ice',{hours:0,hint:'A named fish for sale, filleting and crafts. Spooks the shoal.'+result(c,b,false)},()=>record(c,x,b,true,0,true))
+  soup(c,add,x,()=>record(c,x,b,'soup'),result(c,b,false))
+  add('ice','Pack whole in ice',{hours:0,hint:'A named fish for sale, filleting and crafts. Spooks the shoal.'+result(c,b,false)},()=>record(c,x,b,'ice'))
   for(const [id,label,dir] of [['free','Let it swim',0],['up','Ring it · upstream',-1],['down','Ring it · downstream',1],['keep','Dress for '+meat(b)+' fish',0]]){
     if(dir&& (b.i+dir<0||b.i+dir>8))continue
     const keep=id==='keep'
     const hint=(dir?'Track in river book. One ring per species. Travels to '+where(b.i+dir)+' in 3h.':keep?'Spook this species for '+(c.f.beds[b.i]?3:9)+'h.':'First release pays two coin.')+result(c,b,!keep)
-    add(id,label,{hours:0,hint},()=>{record(c,x,b,keep,dir)})
+    add(id,label,{hours:0,hint},()=>{record(c,x,b,id,dir)})
   }
 }
 function scene(c){
@@ -132,10 +133,13 @@ function scene(c){
     board:'Choose “Pack whole in ice” in the net. Buyers pay for distance from home. Sold at '+Object.keys(f.houses).length+'/9 ports. Brush shelters let you collect fry.',
     cut:f.tab==='cut'&&fish[f.cutting]?offer(c,fish[f.cutting]):''
   }
-  return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],standing(c)].filter(Boolean).join('\n\n')
+  return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],['cast','board','cut'].includes(f.tab)&&soupOrder(c),standing(c)].filter(Boolean).join('\n\n')
 }
 function actions(c,add){
   const f=c.f,i=bank(c),b=f.battle
+  if(c.hp<c.maxHp&&c.has('angKipper'))add('kipper','Eat cold kippers (+6 health)',{hours:0,group:'Essentials',cost:{angKipper:1},hint:'Serve with bread at a gutting board for 12 health and chum instead.'},()=>{
+    c.heal(6);c.log('You split the fish along the seam and lift the two sides off the bone in one piece.')
+  })
   if(c.at==='coast'&&c.has('angMoon'))add('moon','Follow the white star',{hours:0,hint:'Jump to the Orr at Sea.'},()=>{c.move('angTongue');c.log('When you look up from the star there’s salt water on both sides of you.')})
   if(i<0)return elsewhere(c,add)
   if(!f.begun){

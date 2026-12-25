@@ -40,7 +40,11 @@ A ribbon opens the champion rematch in its season. Four regular ribbons give Mot
 
 ### Whole catches
 
-Choose **Pack whole in ice** to carry a named fish. The gutting board on any bank buys whole catches, paying more far from the fish’s native waters. Serve soup once a day for an extra four coins and two loaves. Sell whole at all nine reaches for a Net maker’s apron.
+Choose **Pack whole in ice** to carry a named fish. The gutting board on any bank buys whole catches, paying more far from the fish’s native waters. Sell whole at all nine reaches for a Net maker’s apron.
+
+**Ferry soup** pays the whole price plus four coins and two loaves. Check the order under **Fish this bank** or at the gutting board. It depends on the bank and changes at midnight. Bring one herb and a fish from the requested lane. Cook it directly from the net or from ice, once daily across the river. Cooking counts as keeping the fish.
+
+Smoke a whole fish with wood and salt to make kippers. Eat them cold anywhere for 6 health instantly, or serve them with bread at the gutting board for 12 health and a 12% size bonus on the next cast within 12 hours.
 
 Fillet for bones and fish. Species sized at least 50 cm on the cast list also yield leather, as do smaller fish with Blade 5. Two leathers and an oil make waders that eliminate the health cost of wading. Two bones make a bodkin. Equip it for Focus 2 and an extra correction. Reduce oily fish for oil and isinglass or cure migrants and four-star or better catches for roe.
 

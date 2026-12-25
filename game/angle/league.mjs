@@ -146,8 +146,8 @@ function entry(f,x){
   const r=f.book[x.id]
   return x.name+' · '+(r?r.n+' landed, best '+r.len+' cm at '+where(r.i)+'. '+x.text:'No record.')
 }
-export function record(c,x,b,keep,dir,intact=false){
-  const f=c.f, k=x.id,old=f.book[k]
+export function record(c,x,b,choice,dir=0){
+  const f=c.f, k=x.id,old=f.book[k],keep=['keep','ice','soup'].includes(choice)
   f.book[k]={n:(old?.n||0)+1,len:Math.max(old?.len||0,b.len),i:!old||old.len<b.len?b.i:old.i}
   const n=Object.keys(f.book).length
   c.xp('wild',old?1:2)
@@ -165,7 +165,8 @@ export function record(c,x,b,keep,dir,intact=false){
   if(dir)f.tags[k]={i:b.i,at:c.hour,dir,len:b.len}
   if(keep){
     f.empty[k]=c.hour+(f.beds[b.i]?3:9)
-    if(intact){c.give(whole(x));c.log('The whole catch goes into the ice drawer. Use the gutting board at any reach. The shoal scatters.')}
+    if(choice==='soup')c.log('The whole catch goes straight into the pot. The shoal scatters.')
+    else if(choice==='ice'){c.give(whole(x));c.log('The whole catch goes into the ice drawer. Use the gutting board at any reach. The shoal scatters.')}
     else {c.give('fish',meat(b));c.log('You pack '+meat(b)+' fish for the road. The shoal scatters.')}
   }else{
     f.freed[k]=(f.freed[k]||0)+1

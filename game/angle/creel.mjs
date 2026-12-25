@@ -1,6 +1,6 @@
 // Whole catch travels in the shared inventory. The ID follows the river
 // book's species key. Counts, rather than catch lengths, govern filleting.
-import {bank,fish,where,runs} from './river.mjs'
+import {bank,fish,lane,runs} from './river.mjs'
 import {weather} from '../weather/climate.mjs'
 
 export const whole=x=>'angWhole'+x.id
@@ -13,7 +13,7 @@ const goods=Object.fromEntries(Object.values(fish).map(x=>[whole(x),{
 }]))
 export const stockItems={
   ...goods,
-  angKipper:{name:'A brace of kippers',tags:'food meat fish salt ration smoked',value:5,desc:'Split open, salted, smoked on sticks of green wood.'},
+  angKipper:{name:'A brace of kippers',tags:'food meat fish salt ration smoked',value:5,desc:'Eat cold for 6 health anywhere. With bread at the gutting board, heal 12 and chum the next cast.'},
   angBladder:{name:'Isinglass',tags:'glue resin extract material',value:4,desc:'Thin cloudy leaves made by simmering swim bladders. Takes the haze out of beer.'},
   angSkin:{name:'Brushed fish leather',tags:'leather hide waterproof material',value:5,desc:'Without the scales the rows of little pockets catch the light like damask.'},
   angRoe:{name:'Potted roe',tags:'food egg fish luxury bait',value:7,desc:'Waxed jar filled to the lip with pink grains.'},
@@ -41,6 +41,27 @@ function craft(c,add){
 function price(c,x){
   const i=bank(c)
   return goods[whole(x)].value+Math.floor(Math.abs(x.i-i)/2)+Number(c.rank('guile')>=4)+Number(c.trait('speech')>=3)
+}
+const order=c=>(c.day+bank(c))%3
+export function soupOrder(c){
+  if(c.f.soup===c.day)return 'Ferry crew fed today.'
+  return 'Ferry soup · '+lane[order(c)]+' fish and 1 herb. Whole sale price plus 4 coin and 2 bread.'+
+    (c.time===23?' The order changes at midnight.':'')
+}
+// Soup can go straight from the net to the pot. A boarded fish was
+// recorded at landing already. Only charge the whole item on that path.
+export function soup(c,add,x,land,points=''){
+  const f=c.f,pricePaid=price(c,x)+4
+  const disabled=f.soup===c.day?'Served today':x.swim!==order(c)?'Today’s order needs a fish from the '+lane[order(c)]:''
+  if(land&&disabled)return
+  add('cooksoup','Make soup for the ferry',{hours:1,group:land?'Orr':'On the board',
+    cost:land?{herb:1}:{[whole(x)]:1,herb:1},disabled,
+    hint:pricePaid+' coin and 2 bread.'+(land?' Cooks this catch and spooks the shoal.':'')+points},()=>{
+    if(land)land()
+    else f.tab='board'
+    f.soup=c.day;c.give('coin',pricePaid);c.give('bread',2);c.xp('heart')
+    c.log('A thick smell of onions. The workers put down their poles and gather round you. You take home '+pricePaid+' coin and two loaves.')
+  })
 }
 const list=c=>Object.values(fish).filter(x=>c.has(whole(x)))
 export function offer(c,x){
@@ -71,7 +92,6 @@ export function board(c,add){
       for(const [k,n] of Object.entries(payout))c.give(k,n)
       c.log(text);c.xp(skill)
       f.tab='board'
-      if(id==='soup')f.soup=c.day
       if(id==='sell'){
         f.houses[i]=true
         if(Object.keys(f.houses).length===9&&c.mark('hawker','Sold a whole fish at every port')){
@@ -86,6 +106,5 @@ export function board(c,add){
   use('glue','Reduce the bladder',{}, {angBladder:1,...(oil(x)?{oil:1}:{})},'lore','Steam makes the little stove shake. When it stops you peel the pale film off the inside of the pot.')
   if(runs.includes(x.id)||x.diff>=4)use('roe','Pack roe',{salt:1},{angRoe:1,fish:1},'craft','You salt the eggs down with the flat of your hand, until you can see the little moons through the glass.')
   if(x.id==='needleback'||x.id==='tusk')use('point','Shape an eye in the spine',{}, {angNeedle:1,angBone:1},'craft','The enamel just behind the head is just the thickness of a finger nail.')
-  const want=[0,1,2][(c.day+i)%3]
-  use('soup','Make soup for the ferry',{herb:1},{coin:pay+4,bread:2},'heart','A thick smell of onions. The workers put down their poles and gather round you. One of them says they could smell it from the other bank.',f.soup===c.day?'Served today':x.swim!==want?'Today’s order needs a fish from the '+['reed edge','seam','bed'][want]:'')
+  soup(c,add,x)
 }
