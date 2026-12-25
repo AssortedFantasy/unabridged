@@ -1,0 +1,21 @@
+const p=str=>str.trim().split(/\s+/).map(k=>k.startsWith('@')?'go:colony'+k.slice(1):k.includes(':')?k:'colony:'+k)
+const start=['go:green','go:vine','go:orchard','colony:small']
+const prepare=p('trade crumb crumb back works cookcap back')
+const red=p('@Grit @Hall envoy word3 word2 sign word1 word0 sign word2 word3 word1 sign word0 word3 word2 word1 sign')
+const clock=p('deepdoor strike5 strike3 strike5 strike3 strike5 reverse strike2 proof')
+const climb=p('@Leaf @Hide spring huddle huddle huddle huddle spring rain hoof hoof hoof heart heart rain heart')
+const races=p('@Silk @Pond cup0 sail10 sail21 sail21 sail10 sail21 cup1 sail30 sail20 sail21 sail10 sail20 sail21')
+const milk=p('@Dew flock milk1 moveflock milk0 moveflock milk2 blend2')
+const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right hear hear mercy thread'),red,clock,p('restore ladder queen home back'),climb,p('ask dream tear reachhand reachsound reachbread post')]
+export default [
+  {name:'A farmhouse delivery',steps:['go:green','go:woods','go:plotYard','plot:claim','plot:bed0','plot:sow000','rest','plot:bed0','plot:cut','go:woods','go:green',start.slice(1),p('trade sendplotHoney sendplotReed back nursery kid3 geneiron seal run4')],check:c=>c.f.bin.dew>=8&&c.f.workers[3].genes.includes('iron')},
+  {name:'Night hospital',steps:[start,p('trade crumb crumb back orders col0 autocap col0 defend col1 autocap col1 defend back contracts job1')],check:c=>c.has('herb',5)&&c.f.wins===1},
+  {name:'Long Rain',steps:[start,races,p('cup2 sail21 sail30 sail20 sail31 sail20 sail10 sail21 sail30')],check:c=>c.done('colony:sail')},
+  {name:'Union',steps:[start,red,clock],check:c=>c.f.treaty&&c.f.bells},
+  {name:'Up the buck',steps:[start,climb,p('ask')],check:c=>c.done('colony:listen')&&c.f.promise},
+  {name:'Two cups',steps:[start,races],check:c=>c.f.cups===2},
+  {name:'Wings and flags',steps:[start,prepare,p('nursery kid3 genewing seal run4 orders col1 line0 rewrite ifany dosignal all col2 line0 rewrite ifbell doleaf all run1')],check:c=>c.f.flag&&c.f.workers.length===4&&c.f.workers[2].load?.k==='leaf'},
+  {name:'Blind mason',steps:[start,prepare,p('@Grit facemason right hear hear mercy thread below')],check:c=>c.f.beasts.mason==='friend'&&c.at==='colonyDeep'},
+  {name:'Crown',steps:[start,prepare,red,p('facecrown brace jaw brace jaw jaw brace jaw')],check:c=>c.done('colony:sting')},
+  {name:'A penny loaf',steps:mint,check:c=>c.done('colony:sisters')&&c.done('colony:shade')&&c.has('colonyHalf')&&c.f.gifted},
+]

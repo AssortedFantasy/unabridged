@@ -108,6 +108,7 @@ function fight(c,add){
     add(id,label,{group,hint,disabled},()=>{
       let guard=0
       const message=fn(n=>guard=n)
+      h.braced=id==='brace'
       if(h.acid){h.hp--; h.acid--}
       c.log(message)
       if(h.hp<=0)return settle(c,h.id,'dead')
@@ -140,7 +141,7 @@ function fight(c,add){
   act('jaw','Cut with the mandibles','Three damage within one space. Spend one breath.',need(!near(h),'Get within one.')||need(!h.air,'Catch your breath.'),()=>{
     h.hp-=3; h.air--; return 'You feel the sharp give of a seam.'
   })
-  act('brace','Catch the blow','Block four, recover two breath. Counter for two if struck within one space.',null,set=>{
+  act('brace','Catch the blow','Block four, recover two breath. Counter for two if struck within one space.',need(h.braced,'Reset your stance with another move.'),set=>{
     set(4);h.air=Math.min(4,h.air+2)
     const counter=hit.includes(h.x)&&near(h)
     if(counter)h.hp-=2
