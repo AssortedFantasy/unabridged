@@ -5,6 +5,8 @@ const dice=[tap,'inn:bones']
 const start=i=>[dice,'inn:game'+i,'inn:bet1']
 const draft=c=>'inn:die'+c.f.game.pool[0]
 export const tests=[
+  {name:'The crooked bell breaks a tie',seed:9,steps:[start(1),'inn:die1','inn:put0','inn:die5','inn:put1','inn:die5','inn:put2'],check:c=>c.f.wins[1]===1&&c.f.net===1&&c.count('coin')===13},
+  {name:'Rehearse the opening and put the die back',seed:9,steps:[dice,'inn:game1','inn:bet0','inn:die1','inn:return','inn:die1','inn:put0'],check:c=>c.f.game.other.join()==='0,6,5'&&c.f.game.pool.length===3&&c.f.net===0},
   {name:'Towers through a long absence',steps:[start(1),draft,'inn:put0','inn:back','go:inn','rest',tap,'inn:bones',draft,'inn:put1',draft,'inn:put2'],check:c=>!c.f.game&&c.f.net===c.count('coin')-12},
   {name:'Apple or bust',steps:[start(0),c=>'inn:pick'+c.f.game.pool[0],c=>c.f.game?'inn:bank':'inn:back'],check:c=>!c.f.game&&c.f.net===-1},
   {name:'Toll on both sides',steps:[start(3),'inn:split0','inn:split0'],check:c=>!c.f.game&&c.count('coin')===12+c.f.net},

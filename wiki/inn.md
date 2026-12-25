@@ -37,7 +37,7 @@ Joiners can fit a third mug, winter sleepers can chill without a stone, rag pick
 Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordinary wins return double your stake, ties return it and a forfeit loses it.
 
 - **The Vicar’s Orchard** gives three dice per pick. Choose a face you haven’t kept yet. Stop ahead or risk filling five baskets ahead for triple.
-- **Belfries** uses a shared draft. You take one die, your opponent takes two, you take two and they get the last. High wins except at the crooked tower. Win more towers than your opponent.
+- **Belfries** uses a shared draft. You take one die, your opponent takes two, you take two and they get the last. High wins except at the crooked tower. Win more towers than your opponent. If you each win the same number, the crooked tower settles the match. A tie there leaves it drawn. In practice, take a die to preview the reply to each opening move. You can put it back for free.
 - **Redcap** lasts up to three bouts. Each opponent has a different gesture for truth and lies, and one ambiguous gesture. Play to learn them. Guile 3 reveals readable tells. You can reverse the comparison once per match.
 - **Two Toll Roads** charges the stake twice. Split three dice, see the barriers, then split another two. Each road that meets its target pays twice its own stake.
 - **Two true tongues** asks which answer fits exactly two statements. Count out loud for help at the price of any profit.

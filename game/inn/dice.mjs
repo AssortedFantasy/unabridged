@@ -11,7 +11,7 @@ const remove=(xs,x)=>xs.splice(xs.indexOf(x),1)
 const games=['The Vicar’s Orchard','Belfries','Redcap','Two Toll Roads']
 const rules=[
   'Beat the vicar’s harvest in five picks or fewer. Pick one of three dice each time. A repeat ends your run at zero. Stop ahead for double your stake or fill all five baskets ahead for triple. Ties return the stake.',
-  'Draft six dice between you. You open. Your rival takes two, you take two, they take the last. Put each die into a separate belfry. Highest wins each tower except the crooked one where lowest wins. More towers takes double, equal towers split. You can see their first two placements.',
+  'Draft six dice between you. You open. Your rival takes two, you take two, they take the last. Highest wins each tower except the crooked one where lowest wins. More towers takes double. If level, the crooked tower decides it. Equal dice there leave the match drawn. Practise to preview the reply to your opening.',
   'Three bouts. Each of you rolls under a cup. Your rival claims high (4–6) or low (1–3), sometimes falsely. Fight for higher die, turn the cloth for lower once per match, or call a lie. Equal dice score neither. More points takes double, ties split.',
   'Two wagers in one. Divide three dice between two roads. Each die adds its face to that road. The first throw is yours to divide, then the house builds a barricade on each road and you get two more dice to divide. Equal or beat a barricade to recover twice that road’s stake. Each road costs the listed stake.'
 ]
@@ -43,7 +43,7 @@ function board(g){
   const title=games[g.i]+' against '+names[g.foe]+(g.cup?' · Fox Cup':'')+' · '+(g.stake?g.stake*(g.i===3?2:1)+' coin down':'practice')
   return title+'\n\n'+[
     ()=>`Vicar ${g.goal} · You ${sum(g.kept)} (${show(g.kept)}) · Next pick ${show(g.pool)}`,
-    ()=>g.towers.map((x,k)=>`${k===g.low?'Crooked ↓':'Tower '+(k+1)+' ↑'}  You ${x||'—'} / ${names[g.foe]} ${g.other[k]||'—'}`).join('\n')+'\nDice left  '+show(g.pool),
+    ()=>g.towers.map((x,k)=>`Tower ${k+1}${k===g.low?' · crooked ↓':' ↑'}  You ${x||'—'} / ${names[g.foe]} ${g.other[k]||'—'}`).join('\n')+'\nDice left  '+show(g.pool),
     ()=>`Bout ${g.round}/3 · You ${g.a} / ${names[g.foe]} ${g.b}\nYour die is ${g.you}. ${names[g.foe]} ${habits[g.foe][g.tell]} and calls “${g.claim}.”`,
     ()=>`North ${g.north} / ${g.first?'7–11':g.n} · South ${g.south} / ${g.first?'7–11':g.s}\n${g.first?'First throw':'Last throw'}  ${show(g.pool)}`
   ][g.i]()+'\n\n'+rules[g.i]
@@ -120,18 +120,28 @@ function draft(g){
   g.other[k]=x;remove(g.pool,x)
   return x+' in tower '+(k+1)
 }
+function placement(g,k){
+  let hint=k===g.low?'Lower wins. Breaks a tied match.':'Higher wins.'
+  if(!g.stake&&g.pool.length===6){
+    const trial=structuredClone(g)
+    trial.towers[k]=g.hand;remove(trial.pool,g.hand)
+    hint+=' '+names[g.foe]+' will put '+draft(trial)+' and '+draft(trial)+'.'
+  }
+  return hint
+}
 function towers(c,add,g){
   if(!g.hand)for(const x of faces(g.pool))play(add,'die'+x,'Take the '+x,'Choose a tower next.',()=>{g.hand=x;c.log('The '+x+' sits in your hand.')})
   else{
     play(add,'return','Put back the '+g.hand,'',()=>{g.hand=0;c.log('You change your mind.')})
     g.towers.forEach((x,k)=>{
-      if(!x)play(add,'put'+k,'Set '+g.hand+' in tower '+(k+1),k===g.low?'Lower wins.':'Higher wins.',()=>{
+      if(!x)play(add,'put'+k,'Set '+g.hand+' in tower '+(k+1),placement(g,k),()=>{
         g.towers[k]=g.hand;remove(g.pool,g.hand);g.hand=0
         if(g.pool.length===5)c.log(names[g.foe]+' puts '+draft(g)+' and '+draft(g)+'.')
         else if(g.pool.length===1){
           draft(g)
-          const diff=sum(g.towers.map((v,m)=>Math.sign(strength(g,m,v)-strength(g,m,g.other[m]))))
-          finish(c,Math.sign(diff),'The bells go mad. Your '+show(g.towers)+' against '+show(g.other)+', low in tower '+(g.low+1)+'.')
+          const scores=g.towers.map((v,m)=>Math.sign(strength(g,m,v)-strength(g,m,g.other[m])))
+          const diff=sum(scores),result=Math.sign(diff)||scores[g.low]
+          finish(c,result,'The bells go mad. Your '+show(g.towers)+' against '+show(g.other)+', low in tower '+(g.low+1)+'.'+(!diff&&result?' Level on towers. The crooked bell breaks the tie.':''))
         }else c.log('One more tower to fill.')
       })
     })
