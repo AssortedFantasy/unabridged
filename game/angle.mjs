@@ -1,0 +1,177 @@
+// angChair connects to quay. The fishery is self-contained from angEye
+// to angTongue. External hooks: angle:ring (survey boat), :champion,
+// :folio (all 58), :alive (released all), :mill, :post, :source, :sail.
+// Read-only rewards angCompass, angBell, angBook, angScale and angMoon.
+// Private catch journal f.book[species]={n,len,i}; ids in angle/river.mjs.
+import {bank,bait,fish,where,lane,water,report,route,local,places,needs,feeding,nextFeed,migration} from './angle/river.mjs'
+import {known,stock,tackle,method,fight,fightScene,start,target} from './angle/tackle.mjs'
+import {standing,league,ledger,visitors,record,meat,result} from './angle/league.mjs'
+
+import tests from './angle/tests.mjs'
+const items={
+  angCompass:{name:'Warden’s compass',desc:'A brass wind rose with nine petals. Use the survey boat along the Orr.'},
+  angBell:{name:'Penny’s ice bell',desc:'Proof of four ribbons on the Orr. The big fish hear this too. Free chum at any bank.'},
+  angBook:{name:'Fishes of the Western Water',desc:'Fifty-eight plates and a portrait. Read extracts at any bank of the Orr.'},
+  angScale:{name:'Mirror scale',desc:'For a river full of living fish. Doubles as any bait on the Orr.'},
+  angMoon:{name:'White star of the Tongue',desc:'A tiny fixed point from the inside of a sail. At the coast it will guide you back to deep water.'}
+}
+function init(){
+  return {tab:'',begun:false,rod:'hazel',line:'twine',reel:'finger',fly:'w',cast:'shore',lane:0,
+    made:['hazel','twine','finger','w'],rigs:[null,null],book:{},tags:{},empty:{},freed:{},beds:{},
+    battle:null,match:null,ribbons:[],gold:[],scent:0,broth:0,lift:0,gate:'',post:0}
+}
+function stockStatus(c,x,i,tag){
+  const f=c.f,h=c.hour,a=water(c,i,h)
+  if(!tag&&f.empty[x.id]>h)return 'Spooked for '+(f.empty[x.id]-h)+'h'
+  if(f.cast==='ford'&&c.hp<=2)return 'Heal or leave the water'
+  if(f.cast==='ford'&&a.fast&&!f.stakes)return 'Need safety cable or leave the water'
+  if(f.cast==='kite'&&!a.wind)return 'No wind. Change technique'
+  if(tag||feeding(c,x,i))return ''
+  if(f.cast==='mirror'&&['day','night'].includes(x.when))return ''
+  if(f.cast==='tunnel'&&['ice','hay','cider','hoar','thaw'].includes(x.when))return ''
+  const n=nextFeed(c,x,i)
+  return n>0?'Wait '+n+'h for '+needs[x.when]:'Needs '+needs[x.when]
+}
+function found(c,x,tag=false){
+  const f=c.f,i=bank(c),match=x.food.includes(f.fly)||f.cast==='bait'||c.has('angScale')
+  const fly=match?f.fly:[...x.food].find(id=>known(f,id))
+  const why=stockStatus(c,x,i,tag)
+  return {x,tag,fly,why:why||(!fly?'Make '+[...x.food].map(k=>bait[k]).join(' or '):'')}
+}
+function menu(c,add,id,name,hint,group='Orr'){
+  add('page'+id,name,{hours:0,hint,group},()=>{c.f.tab=id;c.log(name+'. '+hint)})
+}
+function fishing(c,add){
+  const f=c.f,i=bank(c),seen=local(c).map(x=>found(c,x))
+  const tagged=visitors(c).map(k=>found(c,fish[k],true))
+  for(const {x,tag,fly,why} of [...tagged,...seen]){
+    const food=[...x.food].map(k=>bait[k]).join(' or ')
+    const hint=(tag?'Follow ring. ':'')+lane[x.swim]+' · '+food+' · '+needs[x.when]+'. '+(why?'':matchName(f,x,fly))+(f.book[x.id]?' Best '+f.book[x.id].len+' cm.':'')
+    const label=(tag?'Ring · ':'')+x.name+' · '+x.sz+' cm '+'★'.repeat(x.diff)
+    add((tag?'ring':'hook')+x.id,label,{hours:1,disabled:why,group:tag?'Ring fish':'Cast for a fish',cost:f.cast==='bait'?{oil:1}:{},hint},()=>{
+      f.fly=fly
+      if(f.cast!=='kite')f.lane=x.swim
+      if(f.cast==='ford')c.hurt(2)
+      start(c,x,tag)
+    })
+  }
+  menu(c,add,'fly','Tie on a bait','Make permanent lures or choose one for this cast.')
+  menu(c,add,'style','Change technique','Wade, fly a kite, fish the reflection or walk a decoy.')
+  menu(c,add,'read','Read this water','Forecast, runs and local secrets.')
+  if(f.scent<=c.hour||f.scentAt!==i)add('baitup',c.has('angBell')?'Ring the ice bell':'Throw crumbs',{hours:0,cost:c.has('angBell')?{}:{bread:1},hint:'+12% size for one cast here within 6h.'},()=>{
+    f.scent=c.hour+6;f.scentAt=i
+    c.log('A number of the smaller fish make off in haste.')
+  })
+}
+function matchName(f,x,k){
+  return (k===f.fly?'Cast with ':'Switch to ')+bait[k]+(f.cast==='ford'?' (2 health)':'')+'.'
+}
+function reading(c,add){
+  const f=c.f,i=bank(c),m=migration(c)
+  add('weather','Read the weather poles',{hours:0,hint:'Wind arrives one hour later per bank. Flood water follows at three hours per bank.'},()=>{
+    c.log([0,1,2,3,4,5,6,9,12,18,24].map(n=>'+'+n+'h · '+report(c,i,c.hour+n)).join('\n'))
+  })
+  add('track','Find the run',{hours:0,hint:fish[m.id].name+' · '+where(m.i)},()=>{
+    c.log('The run turns around on the fourth day. The mill holds the upstream shoals at the Chair until the race opens.\n\n'+Array.from({length:9},(_,j)=>{
+      const h=j?Math.floor(c.hour/8)*8+j*8:c.hour
+      const a=migration(c,h)
+      return '+'+(h-c.hour)+'h · '+fish[a.id].name+' · '+where(a.i)+(a.blocked?' held':a.up?' ↑':' ↓')
+    }).join('\n'))
+  })
+  add('map','Read the banks east to west',{hours:0,hint:'Entrances, workshops and old stories.'},()=>{
+    c.log(route.map((id,j)=>places[id].name+' ('+where(j)+')'+(i===j?' · here':'')+'. '+[
+      'Windward Steps. Water clocks and an ice screw.',
+      'The stranded flock.',
+      'High Drovers’ Road. The bride missing on the loop.',
+      'The millers need a way past the wheel.',
+      'Orr Ferry. Penny’s regattas and the letter office.',
+      'Hartwood. Orchard rafts.',
+      'Candle Fen. The black channel.',
+      'Shingle Bay. The last post and moon ink.',
+      'A sail full of stars.'
+    ][j]).join('\n\n'))
+  })
+  for(const x of local(c)){
+    const n=nextFeed(c,x)
+    add('guide'+x.id,x.name,{group:'Feeding times',hours:0,hint:needs[x.when]+' · '+(n===0?'Feeding now':n<0?'Ask the river folk':'in '+n+'h')},()=>{
+      const secrets={first:'Set the clocks at the source.',bloom:'Plant an orchard raft or bring the lost woodcutters home.',branch:'Restore the lost tributary below the Delve or prime the siphon here.',royal:'Build a fish stair or work the lift.',return:'Sort two loads of mail at the Chair.',ink:'Make moon ink at the Nine Mouths and come back after dark.'}
+      c.log(x.name+' prefers '+bait[x.food[0]]+' at the '+lane[x.swim]+'. '+(secrets[x.when]||'Watch for '+needs[x.when]+'.')+' '+(f.book[x.id]?x.text:'A blank space waits in your river book.'))
+    })
+    if(n>1&&n<=48)add('camp'+x.id,'Camp for '+x.name,{hours:n,group:'Wait for a rise',hint:'Pass '+n+'h for '+needs[x.when]+'.'},()=>c.log('You sleep in snatches and watch the water turn.'))
+  }
+}
+function net(c,add,b){
+  const x=fish[b.id]
+  for(const [id,label,dir] of [['free','Let it swim',0],['up','Ring it · upstream',-1],['down','Ring it · downstream',1],['keep','Dress for '+meat(b)+' fish',0]]){
+    if(dir&& (b.i+dir<0||b.i+dir>8))continue
+    const keep=id==='keep'
+    const hint=(dir?'Track in river book. One ring per species. Travels to '+where(b.i+dir)+' in 3h.':keep?'Spook this species for '+(c.f.beds[b.i]?3:9)+'h.':'First release pays two coin.')+result(c,b,!keep)
+    add(id,label,{hours:0,hint},()=>{record(c,x,b,keep,dir)})
+  }
+}
+function scene(c){
+  const i=bank(c)
+  if(i<0)return
+  const f=c.f,b=f.battle
+  if(!f.begun)return 'An old angler named Ebi waves you over. He’s carrying a chair on his back.'
+  if(b)return target(f,b)?fish[b.id].name+' · '+b.len+' cm · '+b.step+' beats. Measure before leaving or passing time.':fightScene(f)
+  const details={
+    '':'The Orr, east to west · '+route.map((id,j)=>j===i?'['+where(j)+']':where(j)).join(' — '),
+    cast:'Pick a fish to set the depth and cast. If needed you’ll switch to a suitable lure you own. First bait listed gives +5% size. Stars show difficulty. '+places[c.at].water,
+    read:'The Orr runs west. Seasons last six days each. Half-light favours big fish, as does rain.',
+    box:'Rods set the number of corrections. Tension normally runs from 1 to 6.',
+    style:'Your choice lasts until changed.',
+    league:'One match at a time, any bank. Report here to close it, even after time runs out.',
+    ledger:Object.keys(f.book).length+'/'+Object.keys(fish).length+' drawn. '+Object.keys(f.freed).length+' species released.'
+  }
+  return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],standing(c)].filter(Boolean).join('\n\n')
+}
+function actions(c,add){
+  const f=c.f,i=bank(c),b=f.battle
+  if(c.at==='coast'&&c.has('angMoon'))add('moon','Follow the white star',{hours:0,hint:'Jump to the Orr at Sea.'},()=>{c.move('angTongue');c.log('When you look up from the star there’s salt water on both sides of you.')})
+  if(i<0)return
+  if(!f.begun){
+    add('begin','Borrow Ebi’s switch',{hours:0,hint:'Fish all nine reaches. Free tackle and a book of patterns.'},()=>{
+      f.begun=true
+      c.log('“Got a table?” he asks. You haven’t. Ebi unfolds the back of the chair and a table comes out. On it he puts a hazel switch, some line, a leather worm and a thick book of patterns.\n\n“Start with one star. Keep the line tight without breaking it. Watch the strain each pull will give you. Centre’s best. When it gets away from you, use a correction. Then you bring it back here and I’ll see how long it is.”')
+    })
+    return
+  }
+  if(b)return target(f,b)?net(c,add,b):fight(c,add)
+  if(!f.tab){
+    menu(c,add,'cast','Fish this bank','Choose a target. A red worm will work almost anywhere.')
+    menu(c,add,'box','Tackle box','Build rods, lines, lures and reels. Save outfits.')
+    menu(c,add,'read','River chart','Forecast, local species and run times.')
+    menu(c,add,'ledger','River book · '+Object.keys(f.book).length+'/'+Object.keys(fish).length,'Read records and track tagged fish.')
+    menu(c,add,'league',f.match?'Match stewards':'Seasonal regatta',standing(c)||'Fish for a ribbon anywhere. Free entry.')
+    if(f.longRing||c.state.bag.fenBoat)menu(c,add,'boat','Pole along the Orr','Take the survey boat or folding coracle.')
+  }else{
+    if(f.tab==='cast')fishing(c,add)
+    if(f.tab==='read')reading(c,add)
+    if(f.tab==='league')league(c,add)
+    if(f.tab==='ledger')ledger(c,add)
+    if(f.tab==='style')method(c,add)
+    if(f.tab==='boat')route.forEach((k,j)=>{
+      if(i!==j)add('row'+j,places[k].name,{hours:1,group:j>i?'Downstream':'Upstream'},()=>{c.move(k);c.log('You carry all the little bends in your wrist now.')})
+    })
+    tackle(c,add)
+    add('back','Back to the bank',{hours:0,group:'Orr'},()=>{f.tab='';c.log('You find a comfortable stone.')})
+  }
+}
+export default {
+  id:'angle',title:'Nine Reaches of the Orr',items,places,init,scene,actions,tests,
+  guide:{at:'quay',text:'Take the steps to Penny’s Chair. Build a rod, follow the salmon home or fish the whole Orr for four ribbons.'},
+  after(c,a,old){
+    const f=c.f
+    if(!f.begun)return
+    if(c.at!==old.at)f.tab=''
+    if(f.battle&&(c.at!==old.at||old.flags.angle.battle&&a.hours)){
+      f.battle=null;c.log('The fish slides free and vanishes in a flash of white.')
+    }
+  },
+  journal(c){
+    const f=c.f
+    if(f.begun)return standing(c)||'Orr Ferry → Penny’s Chair. '+Object.keys(f.book).length+'/58 species, '+f.ribbons.length+'/4 ribbons.'
+  }
+}
+
