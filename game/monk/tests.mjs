@@ -38,3 +38,10 @@ export const school=['go:mkYard','go:mkFerry',
   m('pupil0 crew1 pupil1 crew0 pupil2 crew2 answer tide pupil0 assign0 pupil1 assign1 pupil2 assign1 tide'),
   m('pupil0 care1 roll pupil1 care0 roll pupil2 care1 pass schoolpay'),'go:mkYard','go:mkHall']
 tests.push({name:'the other oar',steps:[door,arts(2),school],check:c=>c.has('mkBoat')&&c.has('mkBook')&&c.f.scholar===2})
+export const bedside=m('vow wearopen texts wearguest fifth knock hear0 hear1 hear2 put0 put1 put2 put1 liftbed bast word verse ask post draw post')
+tests.push(
+  {name:'a hundred years of water',steps:[relics,bedside,m('novice post leftward word verse rightward ask post leftward post bed up honey'),
+    'go:red','go:glass','monk:free2','go:red','go:frost','monk:free1','go:high','go:pass','go:market','go:quay','monk:free0','go:market','go:green','go:inn',m('free3 supper'),'go:green',m('plant room')],check:c=>c.done('monk:room')&&c.at==='mkHall'},
+  {name:'let the cord go',steps:[relics,ladder,bedside,m('loose walk')],check:c=>c.done('monk:walk')&&c.f.vow==='none'&&c.at==='red'},
+  {name:'sight of a stranger',steps:[all,'monk:see','go:red','go:fell','go:woods','monk:touch','go:fen','monk:feet','monk:touch','go:woods','go:green','go:inn','monk:touch'],check:c=>c.f.texts.includes('salt')}
+)
