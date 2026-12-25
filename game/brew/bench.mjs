@@ -98,7 +98,7 @@ function choose(c,add){
     },()=>{
       if(test){
         f.known[id]=true;c.give('brewDross',2);c.xp('lore')
-        c.log(name+' · '+what(c,id)+'. You turn the spoon upside down. Two dry grey peas of spent earth. '+signNotes[signsOf[id][1]])
+        c.log(name+' · '+what(c,id)+'. You turn the spoon upside down. Two dry grey peas of spent earth. '+signNotes[assay(c,id)[1]])
       }else{
         f.plan=newPlan([...p.ids,id]);f.page=0
         c.log(name+' · '+what(c,id)+'. '+(p.ids.length?'Set the two vessels on the hearth.':'Into the open cup. The long neck is for marrow.'))

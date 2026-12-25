@@ -5,6 +5,9 @@ export const start=[home,b('lesson','mud','air'),'go:brewStill']
 export const mate=(a,d,...mods)=>b('pick'+a,'pick'+d,...mods,'fire')
 export const pair=(a,d,...mods)=>mate(draws[a],draws.find(k=>signsOf[k][1]===d),...mods)
 export const tests=[
+  {name:'Test a hare loaf and brew with the second',steps:['go:green','go:coreOven','oven:startbread','oven:shape0',Array(4).fill('oven:lip'),'oven:out',
+    'go:green','go:inn',home,b('lesson'),'go:brewStill',b('test','shelf','testcoreHare','clear','pickcoreHare','shelf','pickbread','fire')],
+    check:c=>c.f.known.coreHare&&!c.has('coreHare')&&c.has('brewClover',2)&&c.count('brewDross')===5},
   {name:'first marriage',steps:[start,pair(0,0),pair(0,1),b('case','drinkbrewClover','purge0','shut')],check:c=>c.has('brewRoot')&&c.done('brew:boil')&&!c.f.heart.some(Boolean)},
   {name:'a rainy day',steps:[start,pair(3,5),b('case','usebrewRain','shut')],check:c=>c.at==='brewHouse'},
   {name:'two wings',steps:[start,pair(3,4),pair(3,2),b('case','drinkbrewLeague','drinkbrewAlbatross','shut'),'go:brewHouse','go:fen'],check:c=>c.done('brew:lynx')&&c.has('brewOil',2)&&c.has('fish',4)&&c.f.heart[0].n===4},
