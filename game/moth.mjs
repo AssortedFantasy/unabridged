@@ -6,7 +6,7 @@ import {size,party,option,addPet,bedroom,profile,fatigue} from './moth/life.mjs'
 import {cart,cartScene,street,dispatchLead,modify,after} from './moth/work.mjs'
 import {rooms,patentScene,patent} from './moth/patent.mjs'
 import {enrich,cloth,sewing,sewingScene,bonuses} from './moth/travel.mjs'
-import {wildScene,field} from './moth/wild.mjs'
+import {wildScene,field,rounds} from './moth/wild.mjs'
 import {quilt,quiltScene} from './moth/quilt.mjs'
 import {league,leagueScene} from './moth/league.mjs'
 import {tests} from './moth/routes.mjs'
@@ -70,6 +70,7 @@ function actions(c,add) {
     nav('portraits','Read the field book','portraits')
     nav('cart','Inspect the day cart','cart',null,'Put your team to work in the waking world.')
     nav('sewing','Take a companion or sew gear','sewing',()=>{f.pattern=''},'Carry an awake runner for bonuses on the roads.')
+    rounds(c,add)
     add('brush','Brush out the bedding',{hours:2,group:'Housework',hint:'Collect two pillow dust.'},()=>{
       c.give('mothDust',2);c.xp('craft');c.log('The trick is to stop just as the shadows of the sleepers begin to show through the sheets.')
     })

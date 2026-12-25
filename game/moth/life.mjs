@@ -18,7 +18,7 @@ export const program=['Vitality','Power','Speed']
 const thresholds=[2,5,9,14,20]
 export function learn(c,p,n) {
   p.growth+=n
-  if(p.growth>=thresholds[p.rank]){
+  while(p.growth>=thresholds[p.rank]){
     p.rank++
     c.log(p.name+' grows into rank '+p.rank+'. '+(p.rank===5?'An old hand now.':'') )
   }

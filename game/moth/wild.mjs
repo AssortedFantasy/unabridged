@@ -71,6 +71,34 @@ function scramble(c,kind) {
   return {kind,bits:diff,left:perfect+2,limit:perfect+2,tip:false}
 }
 export function keepers(f,i=f.door) {return (f.posts[i]||[]).map(n=>pet(f,n))}
+// Older saves shared a due hour across the preserve. Honour that first
+// delivery, then keep each resident's shift even when a neighbour moves.
+function delivery(c,d,ps=keepers(c.f,d.i)){
+  const f=c.f,i=d.i,bonus=f.imprints.includes(i)
+  const shifts=ps.map(p=>{
+    const due=p.delivery??f.havens[i].due
+    const days=Math.max(0,1+Math.floor((c.hour-due)/24))
+    return {p,due,days:Math.min(3,days),next:due+days*24}
+  })
+  const amount=shifts.reduce((n,s)=>n+s.days,0)*(bonus&&i===2?2:1)
+  const salt=bonus&&i===1,silk=bonus&&i===5
+  const goods=amount+' '+c.item(d.crop).name+(salt?' and salt':silk?' and lunar silk':'')
+  return {shifts,amount,goods,collect(){
+    c.give(d.crop,amount)
+    if(salt)c.give('salt')
+    if(silk)c.give('mothSilk')
+    for(const {p,days,next} of shifts)if(days){
+      p.delivery=next
+      learn(c,p,days+(bonus&&i===0?2:0))
+    }
+    c.log(d.name+' sends '+goods+'. '+shifts.filter(s=>s.days).map(s=>s.p.name+' worked '+s.days+(s.days===1?' day.':' days.')).join(' '))
+  }}
+}
+export function rounds(c,add){
+  const ready=doors.filter(d=>c.f.posts[d.i]?.length).map(d=>delivery(c,d)).filter(b=>b.amount)
+  if(ready.length)add('rounds','Collect all preserve deliveries',{group:'Housework',hours:ready.length,
+    hint:ready.map(b=>b.goods).join(', ')+'. One hour per preserve.'},()=>ready.forEach(b=>b.collect()))
+}
 export function openDoor(c,i){
   const f=c.f
   return size(f)>=doors[i].need||f.finished.includes(i)||i===2&&c.done('hunt:cradle')||i===4&&c.done('atlas:finish')
@@ -90,8 +118,8 @@ export function wildScene(c) {
   const ps=keepers(f),site=f.havens[d.i]
   if(f.page==='post')return 'Lend up to two familiars here. They leave the team until recalled. Keep at least one at home. Local heart — '+d.heart+'. Work needs a '+frames[d.frame]+'.'
   return (f.finished.includes(d.i)?d.ending:d.story)+'\n\n'+(site?
-    'Residents — '+(ps.map(tag).join(', ')||'none')+'. '+(ps.length?'Next delivery in '+Math.max(0,site.due-c.hour)+'h. ':'')+
-    (site.helped?'Returning a native needs two residents, including one '+d.heart+' heart.':'Work needs a '+frames[d.frame]+'.'):
+    'Residents — '+(delivery(c,d,ps).shifts.map(({p,due,days})=>tag(p)+' ('+(days?days+'d ready':'in '+(due-c.hour)+'h')+')').join(', ')||'none')+'. '+
+    (f.finished.includes(d.i)?'':site.helped?'Returning a native needs two residents, including one '+d.heart+' heart.':'Work needs a '+frames[d.frame]+'.'):
     'Start a preserve here. Lend residents to help the sleeper and earn supplies each day.')
 }
 export function field(c,add){
@@ -156,7 +184,7 @@ function preserve(c,add,d,nav){
         p.away=d.name;f.posts[i].push(p.id)
         f.team=f.team.filter(id=>id!==p.id)
         if(!f.team.length)f.team.push(studs(f)[0].id)
-        if(ps.length===0)site.due=c.hour+24
+        p.delivery=c.hour+24
         f.eye=f.team[0];show(f,'haven')
         c.log(p.name+' tests the spring of the boards and the view from the roof. The roof wins.')
       })
@@ -173,21 +201,19 @@ function preserve(c,add,d,nav){
     const bonus=f.imprints.includes(i)
     if(bonus)add('tracks','Review the waking tracks',{hours:0,hint:imprints[i][2]},()=>c.log(imprints[i][1]))
     if(ps.length<2)nav('post','Lend a familiar','post')
-    for(const p of ps)add('recall'+p.id,'Recall '+p.name,{hours:0,group:'Residents'},()=>{
-      f.posts[i]=f.posts[i].filter(id=>id!==p.id);p.away=''
-      c.log('A scratch at the door. '+p.name+' comes home smelling of faraway places.')
-    })
-    if(ps.length)add('basket','Collect '+c.item(d.crop).name,{hours:1,disabled:c.hour<site.due?'Due in '+(site.due-c.hour)+'h':'',
-      hint:ps.length+' per day, up to three days. Residents gain growth.'},()=>{
-      const days=Math.min(3,1+Math.floor((c.hour-site.due)/24))
-      site.due=c.hour+24
-      const amount=days*ps.length*(bonus&&i===2?2:1)
-      c.give(d.crop,amount)
-      if(bonus&&i===1)c.give('salt')
-      if(bonus&&i===5)c.give('mothSilk')
-      ps.forEach(p=>learn(c,p,days+(bonus&&i===0?2:0)))
-      c.log('In the bottom of the basket you find a note, a muddy print and '+amount+' '+c.item(d.crop).name+'.')
-    })
+    for(const p of ps){
+      const own=delivery(c,d,[p])
+      add('recall'+p.id,'Recall '+p.name,{hours:0,group:'Residents',hint:own.amount?'Brings home '+own.goods+'.':'Partial days are lost.'},()=>{
+        if(own.amount)own.collect()
+        f.posts[i]=f.posts[i].filter(id=>id!==p.id);p.away='';delete p.delivery
+        c.log('A scratch at the door. '+p.name+' comes home smelling of faraway places.')
+      })
+    }
+    if(ps.length){
+      const basket=delivery(c,d,ps),due=Math.min(...basket.shifts.map(s=>s.due))
+      add('basket','Collect '+c.item(d.crop).name,{hours:1,disabled:basket.amount?'':'Due in '+(due-c.hour)+'h',
+        hint:(basket.amount?basket.goods+'. ':'')+'Up to three full days per resident. Workers gain growth.'},basket.collect)
+    }
     if(!site.helped)add('help',d.work,{hours:3,disabled:ready?'':'Lend a '+frames[d.frame],hint:'Help the sleeper. Open the return of the lost native.'},()=>{
       site.helped=true;ps.forEach(p=>learn(c,p,2));c.xp('heart',2);c.give('mothSilk')
       c.log(d.act+' A little length of lunar silk catches on the thread.')

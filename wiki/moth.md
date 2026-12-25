@@ -48,7 +48,9 @@ The table lists all 36 species. Read along a row for a family of one frame or do
 
 ## Preserves
 
-Open a preserve inside a curtain for one dust. Lend up to two residents, keeping one familiar at home. Each resident gives an extra bell touch and earns growth on collection. Collect a delivery after 24 hours, up to three days at once. Recall residents freely.
+Open a preserve inside a curtain for one dust. Lend up to two residents, keeping one familiar at home. Each resident gives an extra bell touch. After every 24 hours on the job they earn a delivery and one growth, up to three full days per collection. Each keeps their own hours.
+
+Pick up goods at a preserve or **Collect all preserve deliveries** at Mo’s for one hour per ready preserve. Collection keeps partial days. Recall is free and brings home completed deliveries, but ends the current shift.
 
 Help the sleeper with the right frame, then open a corridor with two residents, at least one with the local heart. The helper can be recalled between these steps.
 

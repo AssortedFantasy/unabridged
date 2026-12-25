@@ -11,6 +11,7 @@ const catchOne=(id)=>[at('find'+id),Array(6).fill(c=>{
 })]
 const pair=[start,at('doors','door0'),catchOne(6),
   at('house','loft','pet1','train','picnic','house','loft','pet2','train','picnic','house','quilt','first1','mate2','lay')]
+const sun=[start,at('doors','door0'),catchOne(18),catchOne(24),at('haven','build','post','lend2')]
 export const tests=[
   {name:'A copied daze cannot suppress two consecutive answers',steps:[
     go,at('welcome9','doors','door0'),[6,12,18,24].map(catchOne),
@@ -25,9 +26,15 @@ export const tests=[
     check:c=>c.wears('mothHarness')&&c.trait('sight')===2&&c.trait('rain')===2},
   {name:'A native in the quilt',steps:[pair,at('memorys1','sit','hatch')],
     check:c=>c.f.pets[3].kind===0&&c.f.pets[3].lesson==='s1'&&c.has('mothSilk')&&c.done('moth:hatch')},
-  {name:'Planted curtains',steps:[start,at('doors','door0'),catchOne(18),catchOne(24),
-    at('haven','build','post','lend2','post','lend3','help','restore'),'rest','rest','rest',at('basket','recall2','recall3')],
+  {name:'Planted curtains',steps:[sun,at('post','lend3','help','restore'),'rest','rest','rest',at('basket','recall2','recall3')],
     check:c=>c.f.finished.includes(0)&&c.has('bread',4)&&!c.f.pets[2].away},
+  {name:'A late arrival cannot claim the first three days',steps:[sun,Array(9).fill('rest'),at('post','lend3','basket')],
+    check:c=>c.count('bread')===5&&c.f.pets[2].growth===3&&!c.f.pets[3].growth},
+  {name:'Collections keep part days and recall brings home the last basket',steps:[sun,'rest','rest',at('post','lend3'),'rest',at('house','rounds'),'rest','rest',
+    at('doors','door0','haven','recall3')],
+    check:c=>c.count('bread')===4&&c.f.pets[2].growth===1&&c.f.pets[3].growth===1&&!c.f.pets[3].away},
+  {name:'Two preserves in one round',steps:[sun,at('backdoor','doors','door1','haven','build','post','lend1','house'),Array(4).fill('rest'),at('rounds')],
+    check:c=>c.count('bread')===3&&c.count('fish')===1&&c.f.pets[2].growth===1&&c.f.pets[1].growth===1},
   {name:'A paid move in a saucer',steps:[start,at('league','division0','billbeak','fight','plays1','playf0','playf0','playf0')],
     check:c=>c.f.won.beak&&c.done('moth:ring')},
   {name:'Patent, transplant and signatures',steps:[start,'go:mothWard',
