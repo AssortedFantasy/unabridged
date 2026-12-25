@@ -2,7 +2,8 @@
 // local districts, elective politics and routes, never an oath or a clock.
 // Public marks pilgrim:hearth, steps, flour, coal, ridge, salt (+all) count
 // even solitary and unobservant journeys. Prefix with with or living for
-// companion arrivals or at least two researched stops. pilgrim:answered,
+// companion arrivals or at least two researched stops. A living mark
+// grants standing in that itinerary's ward (board.mjs). pilgrim:answered,
 // bed, rope, deathbed, parliament, guardian/lodgers/rotate are permanent.
 // Effects of a currently enacted law belong in f.enacted, not c.done.
 // Shared equipment, trade goods and their uses are in pilgrim/economy.
@@ -85,7 +86,7 @@ function actions(c,add) {
   }
 }
 export default {
-  id:'pilgrim',title:'The Forty-four Steps',items,places:rooms,needs:['shrine'],
+  id:'pilgrim',title:'The Forty-four Steps',items,places:rooms,needs:['shrine','path'],
   guide:{at:'pass',text:'Sleep at a roadside hospice, walk the routes of the poor and see whose beliefs take hold at the toll bars.'},
   init,scene,journal,actions,tests,
   after(c,a,prev){

@@ -25,6 +25,8 @@ Read a bag in the Walkers’ porch and set off alone or with a companion. Travel
 
 Each itinerary names a ward. Finish with two customary rites to protect it and reduce fear by one, or two practical stops to feed it and reduce want by one. You can do both. Each service applies only if the ward still needs it this term. A completely silent walk still earns the road’s gift and practice.
 
+Research two stops on one walk to put the findings on that ward’s rolls. Use evidence from other adventures or compare old accounts with Lore 5 or Focus 3. This counts as a local civic deed for pledges and representation, and prevents the ward’s recurring local shock. You can combine research with either kind of relief.
+
 The usual cost is one strain per stop. Warmth 2, Rain 2, Wild 3 and Haul 2 counter frost, rain or snow, heat and steep ground respectively. Use the road book to stay under six strain. Four hours on your mat removes it all. A ration removes three and restores one trust. Ordinary Rest only restores health.
 
 Completed roads open ways of life in the road book. Choose one for its traits and practice. Every four qualifying actions outside this adventure earn one use, with space for two. Changing practice discards stored work. You can reconsider your convictions separately in the Long ward.

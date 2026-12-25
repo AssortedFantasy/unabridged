@@ -1,4 +1,4 @@
-import {parties,faces,places,name,compact,current,clamp,members,law,support,rollText,districts} from './board.mjs'
+import {parties,faces,places,name,compact,current,clamp,members,law,support,rollText,standing} from './board.mjs'
 import {docket,needed,voteStatus} from './debate.mjs'
 
 const rites=[
@@ -62,7 +62,7 @@ function publicWorks(c,add) {
 function promise(c,add) {
   const f=c.f,d=current(c),j=d.chair
   const easy=d.fed&&d.peace || d.worker===j || c.rank('heart')+Math.min(2,c.trait('speech'))>=5
-  const argument=c.rank('lore')>=4||c.done(districts[c.at][6])
+  const argument=c.rank('lore')>=4||standing(c,c.at)
   for(const i of [0,1]){
     const [,label,hint]=docket(f).bills[i]
     const have=needed(f)

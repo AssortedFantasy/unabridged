@@ -1,3 +1,4 @@
+import {paths} from './stations.mjs'
 // The Road Meeting has eight delegates, one per district. Twelve rented
 // hearths elect each. Others can live, worship and work here without a vote.
 // Keep state under f.towns. Never write another adventure's decisions.
@@ -56,9 +57,13 @@ export function compact(f,k) {
   const d=f.towns[k]
   return name(k)+' · '+parties[d.chair]+' · want '+d.want+' · fear '+d.fear+(d.kitchen?' · oven':'')+(d.watch?' · patrol':'')+(d.school?' · school':'')+(d.voice>=0?' · pledged':'')
 }
+// Two researched stops on one walk put that road's findings on the roll.
+// A school, an outside deed and a finding in the same ward count only once.
+const records=Object.fromEntries(Object.entries(paths).map(([k,p])=>[p.ward,'pilgrim:living'+k]))
+export const standing=(c,k)=>c.done(districts[k][6])||!!records[k]&&c.done(records[k])
 export function witnesses(c) {
   const f=c.f
-  return places.filter(k=>f.towns[k].school||c.done(districts[k][6])).length
+  return places.filter(k=>f.towns[k].school||standing(c,k)).length
 }
 export const over=f=>f.bills.length
 export const law=(f,key)=>f.enacted.includes(key)
@@ -69,8 +74,8 @@ export function solidarity(c,k) {
 // playing other modules advances this clock. Use a simultaneous snapshot
 // of the outgoing chairs for all missionary pressure.
 export function forecast(c,k) {
-  const f=c.f,d=f.towns[k],[,edges,,, ,risk,deed]=districts[k],seat=d.chair
-  const protectedHere=c.done(deed)
+  const f=c.f,d=f.towns[k],[,edges,,, ,risk]=districts[k],seat=d.chair
+  const protectedHere=standing(c,k)
   const strained=d.want>=3||d.fear>=3
   const lawWatch=law(f,'warrant')
   let want=d.want, fear=d.fear
@@ -141,5 +146,5 @@ export function nextTerm(c) {
 export function rollText(c,k) {
   const f=c.f,d=f.towns[k],n=forecast(c,k)
   const seats=members(f).map(i=>parties[i]+' '+d.roll[i]).join(' · ')
-  return compact(f,k)+'. '+seats+'.\n\n'+districts[k][7]+' '+d.report+'\n\n'+(d.fed?'Fed. ':'')+(d.peace?'Protected. ':'')+(d.worker>=0?parties[d.worker]+' campaigning. ':'')+'If the term closed now · '+n.want+' want, '+n.fear+' fear, '+parties[n.chair]+' take the seat. '+(n.swing?parties[n.winner]+' gain up to '+n.swing+' hearths.':'No swing.')+(c.done(districts[k][6])?' Your earlier work prevents the local shock.':'')
+  return compact(f,k)+'. '+seats+'.\n\n'+districts[k][7]+' '+d.report+'\n\n'+(d.fed?'Fed. ':'')+(d.peace?'Protected. ':'')+(d.worker>=0?parties[d.worker]+' campaigning. ':'')+'If the term closed now · '+n.want+' want, '+n.fear+' fear, '+parties[n.chair]+' take the seat. '+(n.swing?parties[n.winner]+' gain up to '+n.swing+' hearths.':'No swing.')+(standing(c,k)?' Your earlier work prevents the local shock.':'')
 }

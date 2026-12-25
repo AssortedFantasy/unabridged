@@ -4,6 +4,13 @@
 export const paths={
   hearth:{
     ward:'pass',
+    archive:[
+      'Under the rent of the ditch you find a charge for turning the sleepers in the night. The woman over the fire has been doing the job for nothing.',
+      'A girl’s name occurs twice on the same page, once for the cost of raising her and once as the baker who supplied the bread. There is a wage outstanding.',
+      'The first traveller left his chair to anyone who needed it. The kitchen copy has an extra word before anyone. Male. The ink is still brown.',
+      'You unpick the binding of the inn book. Inside the spine is a list of the servants who paid for the shelter. At eleven she paid the first penny.'
+    ],
+    finding:'The kitchen girls arrive with a little red book. From now on a woman who gives a winter to the fires can claim a bed for a winter. On the first page a very old woman has drawn a pot with two handles.',
     wait:'Ada arrives at the back of a file of schoolchildren, carrying the smallest and holding the tallest by the hand. She sits down to eat. You have time to learn all their names.',
     silent:'A boy takes the cold pot from you. He gives you a receipt. On the back, in a different hand, someone has written down exactly how to lay a fire.',
     alone:'The pot goes cold on the last doorstep. You put a hand in to be sure. The oldest woman in the house asks if you know a cook in need of a bed. You take down the address.',
@@ -36,6 +43,13 @@ export const paths={
   },
   steps:{
     ward:'court',
+    archive:[
+      'The mason was paid to cut forty-five names. The last is on the underside of the dish, visible from the road if you lie flat on your back.',
+      'On the gate copy she is a spectator. On the bread list the gaoler drew a prisoner’s ration for her until the following spring.',
+      'The yard bought the lime by the pound and sold the empty tubs to the watch. A thumbprint in the books has set hard and white.',
+      'The watchman was on duty at both banks that morning. You lay the two signatures beside one another. He tells you his brother was left-handed.'
+    ],
+    finding:'A woman in the gallery gets to her feet and gives the clerk a bill for forty-five journeys home. He lays his ruler down and draws another line across the bottom of the roll.',
     wait:'You set both plates down on the right of the road. Iven comes out of the ditch on that side. “I heard your spoon,” he says.',
     silent:'At the last check the clerk points to an empty square. You cross it through. He lays down his pen. “I’ve had to put a number there every night for nineteen years.”',
     intro:'At the end of the wool riots the Kneelers escorted forty-four prisoners from the pass to Lorn. Their officer swore that no one would be lost on the road. A pilgrim counts the steps between the places where he stopped to check.',
@@ -67,6 +81,13 @@ export const paths={
   },
   flour:{
     ward:'green',
+    archive:[
+      'Someone outlined the assize loaf inside the front cover every Easter. Nested one inside the next, the loaves make a fine picture of a tunnelling animal.',
+      'Two names against each turn of the stone. One was paid in meal, the other in a place to sleep. At the foot of the page are the heights of the children.',
+      'On paper every grain left the barn. On the back of the receipt the carter drew his route. He went round the barn and came in at the other end.',
+      'You lay the mill plan across a map of the new holdings. The old race runs down the middle of a road still maintained at public expense.'
+    ],
+    finding:'The bailiff has come to impound a mill. The tenants show him a public road in a shocking state of repair. He sends two men for shovels. By supper the water is running.',
     wait:'In the dark a woman sits down beside you. She eats with her fingers. It takes you a while to realize that this is Mara, who always wears gloves.',
     silent:'The sack is as heavy as when you set out. Halfway through emptying it you have to stop and change arms. A white ring spreads out on the water.',
     intro:'The old mill of the Threshers was torn down by the lord of the western hundred to preserve his right to grind. Once a year people carry a bag of flour backward through the length of the watercourse and empty it out over the ground.',
@@ -98,6 +119,13 @@ export const paths={
   },
   coal:{
     ward:'mine',
+    archive:[
+      'In the old wage book a widow has drawn a wick in the margin for every day the lamp burned. You count two more than the clerk allowed.',
+      'On the second chart each drowned shaft has moved a little to the left. Under the paper a child’s pinholes still follow the first line.',
+      'The woman has kept every list of rooms in order of warmth. A little cross beside a name means that somebody came round the next day to be sure.',
+      'The jetty was raised a foot in the year of the flood. You count the holes where they put it back. There is room for another row of names.'
+    ],
+    finding:'The first family to claim the extra lamp money takes it in coal. On the boat home a little girl rattles a lump against the side. All the way down the water people strike the rail in answer.',
     wait:'Ebb comes up with both hands full. You hold his plate for him. Each time he bends to eat the flames lean towards one another.',
     silent:'Someone has to go out in the little boat and bring the lamps back. The rower asks you to hold the stern. “No need to tell me which is which,” she says.',
     intro:'In the black-water settlements people keep five lamps for the dead. The first four are carried by the living. The fifth they let go with the body. If the fifth should be the last to go out the settlement is obliged to take in a stranger.',
@@ -129,6 +157,13 @@ export const paths={
   },
   ridge:{
     ward:'steppe',
+    archive:[
+      'The two tariffs disagree about who pays to bury a stranger. An older hand has written in the margin that the difference comes out of the toll.',
+      'On the missing list she drew a fleet coat in the winter she died. On the stores page she returned it in spring, neatly mended.',
+      'You find an earlier survey. The miners claimed the heat of the graveyard once before. They gave it up in exchange for the use of the huts.',
+      'A second litter went out after the dog last winter. It came home with a small boy and a blanket. Only the blanket appears in the list of recoveries.'
+    ],
+    finding:'The riders leave with a bundle of labels sewn onto one long thread. At each camp someone cuts off a name. A child carries the bare thread home between her teeth.',
     wait:'Tor has had time to mend the split in his coat. He eats fast and puts the other half of his ration in the pocket he has just sewn up.',
     silent:'For a long while after you leave the last hut you can hear the noise the wind makes in the nail holes. You catch yourself whistling it on the way down.',
     intro:'The pass once closed for five months of the year. The poor were laid in snow until someone could carry them home. The winter walkers still go up after the thaw to look for people who have been missed.',
@@ -160,6 +195,13 @@ export const paths={
   },
   salt:{
     ward:'quay',
+    archive:[
+      'The coroner copied the sailing list into his register. The cook had signed on twice, once for the passage out and once for the passage back.',
+      'The same chest has been sold here in each of the last six years. A woman pays the buyer to bring it back unopened.',
+      'There are two holes in the old pay sheet at his name. You slip it over the brass pegs at the third door. The column marked deceased now reads at sea.',
+      'The bell was sold to pay the oarsmen. The names of the men who rowed that year are all on the list of the drowned.'
+    ],
+    finding:'The wives have a new receipt printed. It leaves a space after the sum for the day the man came back. You can fold it over on that line to pay for the homeward journey.',
     wait:'A woman walks up the beach, stopping every few yards to shake out her shoes. Tiss sits down opposite you. She makes you promise to keep the sand out of the food.',
     silent:'You hand back the roll still tied in its green ribbon. The woman at the desk examines the knot. “Good,” she says. “Keep them guessing another year.”',
     intro:'The Salt Wives took the names of the drowned round the coast on foot. A court order made a wife liable to return the wages of a missing man on his reappearance. Every few years someone comes back and finds a different household at his door.',

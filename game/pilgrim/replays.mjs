@@ -20,6 +20,11 @@ const convert=[
   steps('@pgHouse','@pass','doorhome','doorvoices','serve4','companion')
 ]
 export const tests=[
+  {name:'clockmaker proves the kitchen girls’ claim',steps:[
+    'path:past','path:pastmill','path:traincraft','path:takeclock',enter,begin('hearth',true),
+    steps('stop','keepstudy','@market','stop','keepstudy','@green'),halt,steps('@inn'),short,
+    steps('@green','@market','@pass','doorhome','doorpledge','agree0')],
+    check:c=>c.done('pilgrim:livinghearth')&&c.rank('lore')<4&&c.f.towns.pass.voice===0&&c.f.walks.hearth.includes(3)&&!c.f.towns.pass.fed},
   {name:'raise a generation of the fifth party',steps:[convert,steps('@market','.sell:gem','.buy:rope','@green','.helm','@woods','.cut:2','.cut:1','.wait','.wait','.wait','.window','@green','.tell','@woods','.home','@green','@vine','@orchard','@glass','speak','patient')],check:c=>c.f.visitor===4&&c.done('pilgrim:friend4')},
   {name:'the chair changes hands',steps:[enter,steps('@pass','@market','@quay','doorhome','relief','companion','doorvoices','serve3')],check:c=>c.f.visitor===1&&c.f.towns.quay.chair===3&&c.maxHp===20},
   {name:'the houses get their stipend',steps:[enter,steps('@pass','@market','@quay','doorhome','relief','companion','@market','@pass','@pgHouse'),table,term],check:c=>c.f.enacted.includes('endow')&&c.f.visitor===1&&c.trait('spirit')===1},

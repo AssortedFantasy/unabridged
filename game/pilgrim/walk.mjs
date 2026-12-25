@@ -79,7 +79,7 @@ const point=(f)=>paths[f.route.k].places[f.route.i]
 const canMeet=r=>r.startedWith&&!r.friend&&!r.metAgain
 function relief(p,answers=[]){
   const count=i=>Math.min(2,answers.filter(a=>a===i).length)
-  return 'At journey’s end · '+name(p.ward)+' · rites protect ('+count(0)+'/2), practical stops feed ('+count(1)+'/2).'
+  return 'At journey’s end · '+name(p.ward)+' · rites protect ('+count(0)+'/2), practical stops feed ('+count(1)+'/2), research establishes local standing ('+count(2)+'/2).'
 }
 function effort(c) {
   const w=weather(c)
@@ -177,14 +177,14 @@ function arrive(c,r) {
   const witness=r.answers.filter(n=>n===2).length
   const count=r.answers.filter(n=>n===0).length
   const practical=r.answers.filter(n=>n===1).length
-  const reading=r.answers.every(n=>n===3)?2:count>=2?0:1
+  const reading=r.answers.every(n=>n===3)?2:witness>=2?3:count>=2?0:1
   if(!f.walks[k]) {
     c.mark(k,'Walked '+roadNames[k])
     c.give(p.gift)
     c.log('The old walkers leave you '+c.item(p.gift).name+'. '+p.boon+' Practice as a '+practice[k][0]+' through the road book.')
   }
   f.walks[k]=[...new Set([...(f.walks[k]||[]),reading])]
-  c.log(reading===2?p.silent:!r.friend&&reading===0&&p.alone?p.alone:p.finish[reading])
+  c.log(reading===3?p.finding:reading===2?p.silent:!r.friend&&reading===0&&p.alone?p.alone:p.finish[reading])
   const d=f.towns[p.ward]
   if(count>=2&&!d.peace){
     d.peace=true;d.fear=clamp(d.fear-1)
@@ -202,7 +202,9 @@ function arrive(c,r) {
     }
   }
   if(witness>=2) {
-    c.mark('living'+k,'Found living witnesses on '+roadNames[k]);c.give('pgTaper',3)
+    if(c.mark('living'+k,'Found living witnesses on '+roadNames[k]))
+      c.log('The findings enter the rolls at '+name(p.ward)+'. You have permanent standing there for pledges and the lodgers’ case.')
+    c.give('pgTaper',3)
     c.log('A return party is already setting out to check the old accounts against what you saw. They give you three lights for the road.')
   }
   if(Object.keys(f.walks).length===6)c.mark('all','Walked the six roads of the poor')
@@ -246,5 +248,5 @@ export function station(c,add) {
   option('hand',right,2,Math.max(1,n-Number(c.rank('craft')>=3)),1,'Take practical action. Craft 3 reduces strain above one.',rtext)
   option('fast','Pass in silence',0,0,3,'Record only the name.','You scratch the name of the place in the margin of your little book. Behind you someone has begun a long account in a carrying voice.',-1)
   if(marks.split(' ').some(k=>c.done(k)))option('proof',testimony,1,0,2,'Use your own experience. Gain trust and a lesson in Lore.',ttext,1)
-  if(c.rank('lore')>=5||c.trait('focus')>=3)option('study','Compare the two oldest accounts',3,0,2,'Lore 5 or Focus 3. Gain trust and a lesson in Lore.','You read the two readings side by side. The oldest surviving text has been patched on the back with the sale bill for a little house. In the space between two lots somebody has made a drawing of the place. '+(r.i%2?rtext:ltext),1)
+  if(c.rank('lore')>=5||c.trait('focus')>=3)option('study','Compare the two oldest accounts',3,0,2,'Lore 5 or Focus 3. Gain trust and a lesson in Lore.',paths[r.k].archive[r.i],1)
 }
