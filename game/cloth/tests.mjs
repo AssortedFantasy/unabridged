@@ -3,6 +3,7 @@ const yard=a('@green','@market','buy:salt','@clothYard')
 const length=[yard,a('help','@clothPens','shear','@clothWool','raw','scourwool','away','yarn','spinwool','drawWarp','spinwool','drawFill','@clothLoom','warp','warpclothWoolWarp','weft','weftclothWoolFill')]
 const wool=[length,'cloth:weave']
 const quick=['go:green','spin',...a('@market','@clothYard','@clothCut','unroll','opencloth')]
+const paired=[quick,a('@clothYard','@market','buy:cloth','@clothYard','@clothCut','unroll','opencloth','groupcoat','cutCoat','contrast','pair1')]
 const sew=(g,k,...opts)=>a('group'+g,'cut'+k,'lay',...opts,'sew')
 const purple=[wool,a('@clothVat','cupboard','getred','getblue','rinse','paint','inkred','paint','inkblue','mode','patternstripe','fix','dip','@clothCut')]
 const again=[a('@clothYard','@clothLoom','weave','@clothYard','@clothCut')]
@@ -21,6 +22,9 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'a greatcoat from two small squares',steps:[paired,a('divide','sew','wear:clothCoat')],check:c=>c.f.rolls.every(r=>r.grid.split('.').length===2)&&c.f.labels.clothCoat[0].panels.length===4&&c.trait('warmth')>=3},
+ {name:'undo chalk on two rolls',steps:[paired,a('pin0','switch','pin0','unpin','divide','cancel')],check:c=>c.f.rolls.every(r=>r.grid==='.'.repeat(16))&&c.f.rolls.length===2&&!c.f.cut},
+ {name:'contrast lining from another length',steps:[purple,sew('body','Tunic'),a('@clothYard','@market','buy:cloth','@clothYard','@clothCut','unroll','opencloth','grouphead','cutCap','pin0','contrast','pair1','lay','sew','repeatCap','sew')],check:c=>c.f.labels.clothCap.length===2&&c.f.labels.clothCap.every(x=>x.weft==='wool'&&x.motif==='pieced'&&x.panels.join('/')==='2/1')},
  {name:'two chalk plans on one square',steps:[quick,a('@clothYard','@market','buy:oil','buy:oil','@clothYard','@clothCut'),sew('head','Cap','fit','fitclose','edge','edgewax'),a('repeatCap','sew')],check:c=>c.count('clothCap')===2&&c.f.labels.clothCap.every(x=>x.fit==='close'&&x.edge==='wax')&&!c.has('oil')&&c.f.rolls[0].grid.split('.').length===5},
  {name:'move a curtain directly and follow a guest request',steps:[flat,a('site0','shift7','site1','shift7','guest','tenant1','site1','lift','tenant1','housekeep')],check:c=>c.f.tenants.includes(1)&&c.f.labels.clothCurtain[0].number===1&&c.f.aim===-1},
  {name:'Lis sees her own seam',steps:[['path:past','path:pastcell'],stairs,'cloth:rate',send,'cloth:false',a('@clothCut','@clothYard','@market','fair','sellCap')],check:c=>c.f.shop.barred.includes('market')&&c.done('cloth:cutter')},

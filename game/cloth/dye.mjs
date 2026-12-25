@@ -118,7 +118,7 @@ function dip(c,add) {
     },'',1,study(c)>=5?{}:{[aid]:1})
   }
   if(r) {
-    const out=result(f,r)
+    const out=result(f,r),pinned=f.cut&&(f.cut.serial===r.serial||f.cut.alt===r.serial)
     const good=f.baths>0
     apply('dip','Dye roll '+r.serial,good?preview(out)+'. Replaces any previous print.':'Charge the bath first.',()=>{
       Object.assign(r,out)
@@ -129,15 +129,15 @@ function dip(c,add) {
       if(!f.baths)f.hue=''
       c.xp('craft',2)
       c.log(motifs[f.mode][1]+' As the cloth dries on the tenter the edges pull straight again. '+preview(out)+'.')
-    },!good?'Charge the bath first.':f.cut&&f.cut.serial===r.serial?'Finish the current cut or unpin it first.':f.mode!=='solid'&&out.stripe===out.ground?'The colours would be identical.':'',2,f.mode==='wave'?{clothSize:1}:{})
+    },!good?'Charge the bath first.':pinned?'Finish the current cut or unpin it first.':f.mode!=='solid'&&out.stripe===out.ground?'The colours would be identical.':'',2,f.mode==='wave'?{clothSize:1}:{})
     if(r.ground!=='natural'||r.motif!=='solid')apply('strip','Strip and sun bleach','Reset colour and fixing. Keep the weave.',()=>{
       Object.assign(r,{ground:'natural',stripe:'natural',motif:'solid',fast:false})
       c.log('Bucket after bucket runs out through the grass. By the time you turn the cloth it has lightened almost to its old shade.')
-    },f.cut?.serial===r.serial?'Unpin before bleaching.':'',4)
+    },pinned?'Unpin before bleaching.':'',4)
     if(!r.grain)apply('size','Dress the cloth with starch','Stabilise crosswise cuts. Prevent the grade loss for turning pieces.',()=>{
       r.grain=true
       c.log('The last pass of the brush goes along the grain. You roll the length round a smooth stick and leave it to set.')
-    },f.cut?.serial===r.serial?'Unpin before sizing.':'',1,{clothSize:1})
+    },pinned?'Unpin before sizing.':'',1,{clothSize:1})
   }
 }
 export function dyeScene(c) {

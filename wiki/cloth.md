@@ -25,7 +25,11 @@ Working skill is Craft plus half focus rounded down. Study is Lore plus half sig
 
 At the Bluehouse, buy dyestuff or grind flowers, bark, pigment and dye plants. Charge the kettle for two dips. Add a second colour to mix a fresh bath. Blue plus red gives purple, blue plus yellow gives green and red plus yellow gives rust. A full dip colours the ground. A stamp or tied pattern leaves contrast. Wave resist uses starch. A fixing bath uses salt or tannin unless your study is five. It improves one length. Strip and bleach to start again.
 
-Plain market cloth gives a **4 × 4** square. Full bolts, felt and woven lengths give **6 × 6**. All panels for one article must fit the same roll. The cutter searches for a layout, or you can pin the upper left corner of each piece yourself. A failed search spends nothing. Turn a piece across the grain if necessary. It costs one grade unless the length is starched or felt. Lift the whole pattern to switch rolls or return to the dyehouse. The unused area remains available after sewing. Cut scraps into bundles for batting or pockets.
+Plain market cloth gives a **4 × 4** square. Full bolts, felt and woven lengths give **6 × 6**. The cutter searches for a layout, or you can pin the upper left corner of each piece yourself. A failed search spends nothing. Turn a piece across the grain if necessary. It costs one grade unless the length is starched or felt. Lift the whole pattern to release the cloth for dyeing. The unused area remains available after sewing. Cut scraps into bundles for batting or pockets.
+
+**Piecing** lets you use two rolls, even for a drover’s greatcoat cut from two market squares. Open both, choose the pattern, then **Add another length** and **Lay across both lengths**. Or pin the first panel and switch lengths by hand. The first panel sets the warp, weave and ground and must meet any furnishing fibre requirement. The second roll supplies the weft bonus and contrast colour. Use the lower weaving quality. Both lengths need fixed dye for the grade bonus.
+
+**Repeat work** in the Cutting Room. Mark another of your last cut in one action or choose from twelve distinct cuts. The cutter tries to slide the original chalk diagram into the space remaining, then searches for another layout. Check fabric, grade, fit and edges before sewing. You pay for trim on each copy.
 
 | Grade | What the worn piece gains |
 |---|---|
@@ -43,8 +47,6 @@ Take one order at the Sisters’ Fitting Room. Travel to the named customer with
 After your first cut, visit a cloth counter in one of 23 markets. Inspect local preferences in the Packet Room. The offer depends on cut, material, colour, pattern, grade, season, weather and personal standing. A repeat of the same cut at the same counter brings half price for 36 hours.
 
 Sell work with two local points to gain acquaintance. Wear two tailored articles to model one at the counter, or just one at acquaintance three. A combined grade, local and social score of six launches a fashion there and in two connected towns. The premium lasts at least two days. Study extends it. The counter accepts a new showing after 24 hours.
-
-**Repeat work** in the Cutting Room. Mark another of your last cut in one action or choose from twelve distinct cuts. The cutter tries to slide the original chalk diagram into the space remaining, then searches for another layout. Check fabric, grade, fit and edges before sewing. You pay for trim on each copy.
 
 ## The Show Flat
 

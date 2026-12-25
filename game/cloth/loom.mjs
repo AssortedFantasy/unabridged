@@ -13,7 +13,7 @@ export function setup() {
   return {
     loom:'',draft:'plain',lifts:[85,170,85,170],order:'1234',tie:0,warp:'',weft:'',
     spoolPage:0,storePage:0,draftBook:[],rolls:[],roll:-1,next:0,rollMenu:'',
-    lengths:0,woven:[]
+    lengths:0,woven:[],contrastPage:0
   }
 }
 function longest(bits) {

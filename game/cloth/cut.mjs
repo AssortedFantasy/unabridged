@@ -1,4 +1,4 @@
-import {book,groups,edges,word,extra,describe,brief,row,hand,own} from './book.mjs'
+import {book,groups,edges,word,extra,describe,brief,row,hand,own,picks,pager} from './book.mjs'
 import {current,details,free,rolls,takeRoll} from './loom.mjs'
 import {subcontract} from './stairs.mjs'
 
@@ -36,13 +36,12 @@ function put(r,s,p,char) {
   return grid.join('')
 }
 function preview(r,stack) {
-  return stack.reduce((s,p,i)=>put(r,s,p,String(i+1)),r.grid)
+  return stack.reduce((s,p,i)=>p.serial!=null&&p.serial!==r.serial?s:put(r,s,p,String(i+1)),r.grid)
 }
 // Search only when the player actually asks the cutter to place the chalk.
 // Prefer grain, fewer rotated pieces, then the upper-left corner. A failed
 // search never consumes a square. The work is capped even on torn remnants.
-function lay(r,cut) {
-  const needed=book[cut.k].cuts.slice(cut.stack.length)
+function lay(r,cut,needed=book[cut.k].cuts.slice(cut.stack.length)) {
   let remaining=2800
   const seen=new Set()
   function solve(grid,depth,budget) {
@@ -62,6 +61,7 @@ function lay(r,cut) {
     return null
   }
   const start=preview(r,cut.stack)
+  if(free({grid:start})<area(needed))return null
   for(let i=0;i<=needed.length;i++) {
     remaining=2800
     const out=solve(start,0,i)
@@ -73,6 +73,63 @@ function diagram(r,s) {
   return s.match(new RegExp('.{1,'+r.width+'}','g')).map((line,i)=>(i+1)+' '+line.replaceAll('.','·')).join(' / ')
 }
 const currentCut=f=>f.rolls.find(r=>r.serial===f.cut?.serial)
+const otherCut=f=>f.rolls.find(r=>r.serial===f.cut?.alt)
+const hasContrast=x=>x.alt!=null&&x.stack.some(p=>p.serial===x.alt)
+// A maximum of six panels. Each bit sends one panel to the second length.
+// Keep the opening panel on the face cloth. Reuse the same grain-aware
+// packing search on each side, preserving any hand-set chalk.
+function split(x,face,back) {
+  const todo=book[x.k].cuts.slice(x.stack.length)
+  let best=null,turned=Infinity
+  for(let mask=hasContrast(x)?0:1;mask<2**todo.length;mask++) {
+    if(!x.stack.length&&(mask&1))continue
+    const onBack=(_,i)=>mask&(1<<i)
+    const a=todo.filter((p,i)=>!onBack(p,i)),b=todo.filter(onBack)
+    if(area(a)>free(face)||area(b)>free(back))continue
+    const left=lay(face,x,a)
+    if(!left)continue
+    const right=lay(back,x,b)
+    if(!right)continue
+    const n=[...left,...right].filter(p=>p.turn).length
+    if(n>=turned)continue
+    turned=n
+    best=todo.map((p,i)=>onBack(p,i)?{...right.shift(),serial:back.serial}:{...left.shift(),serial:face.serial})
+    if(!turned)break
+  }
+  return best
+}
+function contrast(c,add,x,face,back) {
+  const f=c.f,act=row(add,'Second length')
+  if(x.step==='contrast') {
+    act('noother','Keep the current layout','Close the rack.',()=>{
+      x.step='';c.log('You leave both selvedges as they are.')
+    },'',0)
+    const page=picks(f.rolls.filter(r=>r!==face),f.contrastPage)
+    for(const r of page.entries)act('pair'+r.serial,'Pair with roll '+r.serial,details(r)+'. Use its weft and ground for contrast.',()=>{
+      for(const panel of x.stack)panel.serial??=face.serial
+      x.alt=r.serial;x.other=!!x.stack.length;x.places=0;x.turn=false;x.step=''
+      c.log('The first panel has to come from roll '+face.serial+'. Pin the rest on either length or ask the cutter to divide them. She will work to the weaker of the two cloths.')
+    },'',0)
+    pager(c,act,'contrastPage',page)
+    return
+  }
+  if(f.rolls.length<2||book[x.k].cuts.length===1||x.stack.length===book[x.k].cuts.length)return
+  if(!hasContrast(x))act('contrast',back?'Change the second length':'Add another length','Use scraps, mix fibres or make two-tone clothing. The first panel sets the warp and any required fibre.',()=>{
+    x.step='contrast';f.contrastPage=0
+    c.log('The cutter points to a council mantle with one white shoulder. “She had a very short piece of silk. I said give me a night to think about it. Now they all want one.”')
+  },'',0)
+  if(!back)return
+  act('divide','Lay across both lengths','Keep every pin in place. Fit the remaining panels using both rolls.',()=>{
+    const out=split(x,face,back)
+    if(!out){c.log('The cutter cannot fit these panels. Try another length or unpin an earlier piece. Both cloths remain intact.');return}
+    x.stack.push(...out);x.turn=false;x.places=0
+    c.log('You check the panels against one another. '+out.map(p=>'Roll '+p.serial+' '+at(p.i,p.serial===face.serial?face.width:back.width)+' '+slots(p.w,p.h)).join(' · ')+'.')
+  },'',0)
+  if(x.stack.length)act('switch','Mark on roll '+(x.other?face.serial:back.serial),'Leave earlier marks intact.',()=>{
+    x.other=!x.other;x.places=0;x.turn=false
+    c.log('You pull the other length in front of you.')
+  },'',0)
+}
 function wrongRoll(r,k) {
   if(!r)return 'Open a length first.'
   const n=area(book[k].cuts)
@@ -83,23 +140,36 @@ function wrongRoll(r,k) {
 }
 // Reuse the chalk, never the old grade or finishes on the source roll. Try
 // translating the whole old diagram before searching for room piece by piece.
-function translate(r,recipe) {
-  if(!recipe.pins||recipe.pins.length!==book[recipe.k].cuts.length)return null
-  const left=Math.min(...recipe.pins.map(p=>p.x)),top=Math.min(...recipe.pins.map(p=>p.y))
+function translate(r,pins) {
+  if(!pins?.length)return null
+  const left=Math.min(...pins.map(p=>p.x)),top=Math.min(...pins.map(p=>p.y))
   for(let i=0;i<r.grid.length;i++) {
     const stack=[]
     let grid=r.grid
-    for(const pin of recipe.pins) {
+    for(const pin of pins) {
       const x=i%r.width+pin.x-left,y=Math.floor(i/r.width)+pin.y-top
       if(x+pin.w>r.width||y+pin.h>r.height)break
-      const p={w:pin.w,h:pin.h,i:r.width*y+x,turn:pin.turn}
+      const p={w:pin.w,h:pin.h,i:r.width*y+x,turn:pin.turn,serial:r.serial}
       if(!fit(r,grid,p.w,p.h,p.i))break
       stack.push(p)
       grid=put(r,grid,p,'#')
     }
-    if(stack.length===recipe.pins.length)return stack
+    if(stack.length===pins.length)return stack
   }
   return null
+}
+function paper(face,back,rec) {
+  if(rec.pins?.length!==book[rec.k].cuts.length)return null
+  if(!rec.contrast)return translate(face,rec.pins)
+  if(!back)return null
+  const a=translate(face,rec.pins.filter(p=>!p.other)),b=translate(back,rec.pins.filter(p=>p.other))
+  if(a&&b)return rec.pins.map(p=>p.other?b.shift():a.shift())
+  return null
+}
+function roomForFirst(f,r,k) {
+  const p=book[k]
+  return r&&f.rolls.length>1&&p.cuts.length>1&&(!special[k]||[r.warp,r.weft].includes(special[k]))&&
+    (options(r,r.grid,p.cuts[0],false).length||options(r,r.grid,p.cuts[0],true).length)
 }
 function copyCut(c,add,r) {
   const f=c.f
@@ -120,13 +190,21 @@ function copyCut(c,add,r) {
     c.log('The old measurements and trim notes are still here. The current fabric determines colour and grade.')
   },'',0)
   for(const rec of (f.repeats?old.slice((f.repeats-1)*6,f.repeats*6):old.slice(0,1))) {
-    act('repeat'+rec.k,'Mark another '+book[rec.k].name.toLowerCase(),rec.fit+' fit · '+edges[rec.edge][0]+'. Reuse the layout or refit to this length. Review before sewing.',()=>{
+    const pair=roomForFirst(f,r,rec.k)
+    const back=rec.contrast&&pair&&f.rolls.find(t=>t.serial===rec.contrast&&t!==r)
+    act('repeat'+rec.k,'Mark another '+book[rec.k].name.toLowerCase(),rec.fit+' fit · '+edges[rec.edge][0]+'. Refit to this length'+(back?' and roll '+back.serial:'')+'. Review before sewing.',()=>{
       const x={k:rec.k,serial:r.serial,stack:[],turn:false,fit:rec.fit,edge:rec.edge,step:'',places:0}
-      const same=translate(r,rec),stack=same||lay(r,x)
+      const same=paper(r,back,rec),stack=same||(back&&split(x,r,back))||lay(r,x)
+      if(!stack&&pair){
+        f.cut=x;f.repeats=0;x.step='contrast';f.contrastPage=0
+        c.log('You copy the fit and edge notes. The paper will need another length.')
+        return
+      }
       if(!stack) {c.log('The cutter cannot fit the old paper to this piece. Try another length or place the panels by hand. Nothing has been cut.');return}
+      if(back&&stack.some(p=>p.serial===back.serial))x.alt=back.serial
       x.stack=stack;f.cut=x;f.repeats=0
       c.log((same?'The original chalk plan fits.':'The cutter has rearranged the pieces to suit the new cloth.')+' Check the grade and cost before putting the shears in.')
-    },wrongRoll(r,rec.k),0)
+    },pair?'':wrongRoll(r,rec.k),0)
   }
   return !!f.repeats
 }
@@ -140,22 +218,23 @@ function openCategory(c,add,r) {
   }
   const choose=row(add,groups[f.group])
   for(const [k,p] of Object.entries(book))if(p.group===f.group) {
+    const canPair=roomForFirst(f,r,k)
     const reason=wrongRoll(r,k)
-    choose('cut'+k,p.name,list(p.cuts)+' · '+p.style+(p.slot?' · '+describe(p.traits):' · furnishing'),()=>{
+    choose('cut'+k,p.name,list(p.cuts)+' · '+p.style+(p.slot?' · '+describe(p.traits):' · furnishing')+(canPair&&reason?' · add a second length':''),()=>{
       f.cut={k,serial:r.serial,stack:[],turn:false,fit:'easy',edge:'plain',step:'',places:0}
       f.group=''
       c.log('The '+p.name.toLowerCase()+' requires '+list(p.cuts)+'. Lay chalk by hand or ask the cutter to fit the pieces. You can change every choice before the final cut.')
-    },reason,0)
+    },canPair?'':reason,0)
   }
   choose('patterns','Browse another category','Keep the active cloth.',()=>{f.group='';c.log('You hang the patterns back on their nails.')},'',0)
 }
 function marking(c,add,x,r) {
   const act=row(add,'Layout'),p=book[x.k],index=x.stack.length,part=p.cuts[index]
   if(part) {
-    act('lay','Lay the remaining pieces','Search for a fit, preferring the lengthwise grain.',()=>{
+    act('lay',x.alt?'Lay the rest on roll '+r.serial:'Lay the remaining pieces','Search for a fit, preferring the lengthwise grain.',()=>{
       const out=lay(r,x)
       if(out) {
-        x.stack.push(...out)
+        x.stack.push(...out.map(p=>({...p,serial:r.serial})))
         x.step='';x.turn=false;x.places=0
         c.log('Chalk marks — '+out.map(({i,w,h})=>at(i,r.width)+' '+slots(w,h)).join(', ')+'. Check the cut before putting the shears in.')
       } else c.log('The cutter cannot find room. Try placing the first piece by hand, undo an earlier mark or take another length. No squares were cut.')
@@ -167,7 +246,7 @@ function marking(c,add,x,r) {
     },'',0)
     const page=Math.min(x.places,Math.max(0,Math.ceil(spots.length/6)-1)),putAt=row(add,'Mark piece '+(index+1))
     for(const spot of spots.slice(6*page,6*page+6))putAt('pin'+spot.i,'Pin at '+at(spot.i,r.width),slots(spot.w,spot.h)+' · upper left corner.',()=>{
-      x.stack.push(spot);x.turn=false;x.places=0
+      x.stack.push({...spot,serial:r.serial});x.turn=false;x.places=0
       c.log('You run a blade of chalk round the edge of piece '+(index+1)+'.')
     },'',0)
     if(spots.length>6)putAt('morepins','Next positions','Cycle through '+spots.length+' possibilities.',()=>{
@@ -177,29 +256,49 @@ function marking(c,add,x,r) {
   }
   if(index)act('unpin','Unpin the last piece','Move it to another part of the length.',()=>{
     x.stack.pop();x.turn=false;x.places=0
+    if(!x.stack.length)x.other=false
     c.log('You rub out a line with your thumb.')
   },'',0)
 }
+function crossGrain(x,face,back) {
+  return x.stack.some(p=>{
+    const r=back&&p.serial===back.serial?back:face
+    return p.turn&&r.weave!=='felt'&&!r.grain
+  })
+}
 function quality(c,r,x) {
-  let score=1+Number(c.f.tradeEnd==='drawer')+r.quality+Number(r.fast)+Number(hand(c)>=4)+Number(c.f.shop?.trained!=null)
-  if(x.stack.some(p=>p.turn)&&r.weave!=='felt'&&!r.grain)score--
+  const other=hasContrast(x)?otherCut(c.f):r
+  let score=1+Number(c.f.tradeEnd==='drawer')+Math.min(r.quality,other.quality)+Number(r.fast&&other.fast)+Number(hand(c)>=4)+Number(c.f.shop?.trained!=null)
+  if(crossGrain(x,r,other))score--
   return Math.min(4,Math.max(1,score))
 }
 function makeRecord(c,r,x) {
   const {warp,weft,weave,ground,stripe,motif,fast,serial}=r
-  return {k:x.k,number:c.f.number+1,hand:true,warp,weft,weave,ground,stripe,motif,fast,
+  const record={k:x.k,number:c.f.number+1,hand:true,warp,weft,weave,ground,stripe,motif,fast,
     edge:x.edge,fit:x.fit,grade:quality(c,r,x),origin:serial,grain:!x.stack.some(p=>p.turn)}
+  if(hasContrast(x)) {
+    const back=otherCut(c.f)
+    Object.assign(record,{weft:back.weft,fast:r.fast&&back.fast,stripe:back.ground,motif:'pieced',contrast:back.serial,
+      panels:x.stack.map(p=>p.serial)})
+  }
+  return record
 }
 function finish(c,x,r,send=false) {
   const f=c.f,p=book[x.k],record=makeRecord(c,r,x)
   if(f.housing==='guild')c.give('clothTape')
   f.number++
   if(f.shop)f.shop.trained=null
-  r.grid=preview(r,x.stack).replace(/[0-9]/g,'#')
-  if(!free(r))takeRoll(f,r)
+  const rolls=hasContrast(x)?[r,otherCut(f)]:[r]
+  for(const roll of rolls) {
+    roll.grid=preview(roll,x.stack).replace(/[0-9]/g,'#')
+    if(!free(roll))takeRoll(f,roll)
+  }
   const previous=f.recipes.findIndex(n=>n.k===x.k)
   if(previous>=0)f.recipes.splice(previous,1)
-  const pins=x.stack.map(({w,h,i,turn})=>({w,h,turn,x:i%r.width,y:Math.floor(i/r.width)}))
+  const pins=x.stack.map(({w,h,i,turn,serial})=>{
+    const other=!!rolls[1]&&serial===rolls[1].serial,width=other?rolls[1].width:r.width
+    return {w,h,turn,other,x:i%width,y:Math.floor(i/width)}
+  })
   f.recipes.unshift({...record,pins})
   if(f.recipes.length>12)f.recipes.pop()
   if(send) {
@@ -216,7 +315,7 @@ function finish(c,x,r,send=false) {
   f.cut=null;f.group='';f.rollMenu=''
   c.xp('craft',2)
   c.log('The first cut is the longest. You work the curves in short bites, close the last seam and press it open under a hot iron. '+brief(record)+'. '+
-    (free(r)?free(r)+' squares remain on roll '+r.serial+'.':'You have used the entire length.')+
+    rolls.map(t=>free(t)?free(t)+' squares remain on roll '+t.serial+'.':'You have used all of roll '+t.serial+'.').join(' ')+
     (p.slot?' Equip in Character. The newest of the same cut is worn first.':' Hang it in the show flat or take it on the road.'))
 }
 function join(c,add,x,r) {
@@ -267,14 +366,19 @@ export function cut(c,add) {
     c.log('You brush out the chalk. The cloth is untouched.')
   },'',0)
   if(!r)return
-  if(!x.step)marking(c,add,x,r)
+  const back=otherCut(f)
+  if(!x.step)marking(c,add,x,x.other&&back?back:r)
+  if(!x.step||x.step==='contrast')contrast(c,add,x,r,back)
   if(x.stack.length===book[x.k].cuts.length)join(c,add,x,r)
 }
 export function cutScene(c) {
   if(c.at!=='clothCut')return
   const f=c.f,x=f.cut,r=x?currentCut(f):current(f)
   if(!r)return 'Open cloth from your pack or weave your own length. Market cloth measures 4 × 4. Bolts and handwoven rolls measure 6 × 6.'
-  const grid=x?preview(r,x.stack):r.grid
-  return details(r)+'. '+f.rolls.length+' rolls on the rack.\n\nColumns '+names.slice(0,r.width)+' · rows from top · # already cut.\n\n'+diagram(r,grid)+
-    (x?'\n\n'+book[x.k].name+' · '+x.stack.length+'/'+book[x.k].cuts.length+' marked · '+x.fit+' · '+edges[x.edge][0]+'. '+(x.stack.some(p=>p.turn)&&!r.grain&&r.weave!=='felt'?'Cross grain costs one grade.':''):'')
+  const back=x&&otherCut(f)
+  const stage=t=>details(t)+'.\n'+diagram(t,x?preview(t,x.stack):t.grid)
+  const overview=back?stage(r)+'\n'+stage(back)+'\nMarking roll '+(x.other?back.serial:r.serial)+'.':stage(r)
+  return f.rolls.length+' rolls on the rack. Columns from A · rows from top · # already cut.\n\n'+overview+
+    (x?'\n\n'+book[x.k].name+' · '+x.stack.length+'/'+book[x.k].cuts.length+' marked · '+x.fit+' · '+edges[x.edge][0]+'. '+(crossGrain(x,r,back)?'Cross grain costs one grade.':'')+
+      (hasContrast(x)?' Pieced · '+r.warp+'/'+back.weft+' · '+r.ground+'/'+back.ground+'.':''):'')
 }
