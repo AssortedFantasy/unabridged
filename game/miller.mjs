@@ -4,6 +4,7 @@
 // Public items millerFrame (body), millerProof, millerPlug, millerpin,
 // millerwire, millercord, millerpane. Deeds :mill :join :waste :clock,
 // :fit :body :alphabet :complete :seven :fine :apart :partners :limbs.
+// :together means Mott shared the ferry trial and needs no reconciliation.
 import {eligible,places,role,titles,jobs} from './miller/notes.mjs'
 import {items,record,bonuses,allStudies,wiring,wiringText,stockRoom,stockText,body,bodyText,pose,profile} from './miller/rig.mjs'
 import {offer,proof,proofText,todo,taskHint} from './miller/proof.mjs'

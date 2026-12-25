@@ -55,7 +55,7 @@ const orders={
     'A box of steel fingers is waiting on the cutler’s stall. Mott has cancelled three orders for these already. He wants a working model at half scale. The living hand must stay out of it.',
     'You watch your master fit two of the steel fingers over the knuckles of his motionless hand. He makes them lift the cloth off the others. “The trouble,” he says, “is I don’t feel the cloth. I feel the shoulder.”'],
   load:['quay','Feel the parting rope','12',6,[5,15,10,15,5,0],
-    'You need a clean return through the straps at two different weights. The pilot lends you the ferry rope under load. Mott says he can distinguish an inch of stretch with his shoulder. He wants you to blindfold him.',
+    'The pilot lends you the ferry rope under load. Mott says he can distinguish an inch of stretch with his shoulder. He wants you to blindfold him. You could slip a false reading into the trial or let him work the other end of the rope.',
     'He calls it twice. The third time you slacken the line and tell him you’ve done nothing. He takes the cloth off his eyes. “You keep wanting to find out whether I’m grateful enough to lie to you.” He packs up his tools and goes.'],
   answer:['inn','The last pin','12',6,[3,15,12,15,3,0],
     'He has sent you his own set of movements. “I am going to do it as slowly as I want. Only let me feel the pin through the jaws before I turn it. I can get the rest right.”',
@@ -88,6 +88,12 @@ const orders={
     'There is a point in the turn of a clock wheel at which nothing is holding the load. Try to stand there. Work with the two smallest movements your body allows you. You have six beats.',
     'You let the whole weight of your body go into the instant of release. There is a brief breathless rest. When your foot touches the platform the guard is in the middle of saying the word he started yesterday.'],
 }
+// In the paired ferry proof Mott moves first on every stroke. The player
+// sees the new starting position before choosing their own lever.
+const calls=[1,8,2,4,1,8,2,4]
+const paired=['quay','Two ends of a rope','12',8,[4,6,1,0,11,9,14,0],
+  'Mott takes the far end. He will reverse grip, sight, reach, heel, twice round in that order. He moves first each time. You have one pull to finish each position. “Call out if you feel it slip. I’ll do the same.”',
+  'You feel a judder in the rope. “Stop,” you say, and from the far end of the boat you hear your own voice coming back. Only it’s his.\n\nYou take the thing apart on the deck. A hair drawn under the wheel. Both of you felt it. On the walk home he keeps trying to thread it through the eye of a needle. “That’s how little we can afford to miss,” he says. “Come by the inn. One more job.”']
 // Trials with tighter constraints can have a longer queue than the common stock.
 
 export const arcs={mill:['old','iron','load','answer'],join:['tenon','press','cradle'],waste:['brasspin','oldship','heap'],clock:['slot','race','pendulum']}
@@ -101,7 +107,7 @@ export const todo=(c,k)=>{
     if(!f.terms)return 'Meet Mott at the Fox and Firkin.'
     if(id==='answer'&&!f.returned)return 'Find Mott at the Fox and Firkin and give him a reason to continue.'
   }
-  return orders[id][1]+' in '+placeLabel(c,id)+'.'
+  return job(c,id)[1]+' in '+placeLabel(c,id)+'.'
 }
 const available=(c,id)=>{
   const k=clan(id),f=c.f
@@ -116,11 +122,12 @@ function redraft(c){
     'The final edge of the tracing meets the first exactly. You have a portable working copy of the movement.']
 }
 const pop=n=>[1,2,4,8].filter(k=>k&n).length
-const job=(c,id)=>orders[id]||redraft(c)
+const job=(c,id)=>id==='load'&&c.f.paired?paired:orders[id]||redraft(c)
 const allowed=o=>o[2].split('').map(k=>controls[Number(k)]).join(', ')
 const label=(c,id)=>job(c,id)[1]
 const client=(c,id)=>Object.values(c.f.studies).some(xs=>xs.includes(c.at))&&id==='copy'+c.at
-export const taskHint=(c,id)=>{const o=job(c,id);return o[3]+' pulls · '+allowed(o)+' only. '+seq(o[4])+'.'}
+const partner=o=>o===paired?' Mott reverses grip, sight, reach, heel before your pulls, twice in order.':''
+export const taskHint=(c,id)=>{const o=job(c,id);return o[3]+' pulls · '+allowed(o)+' only. '+seq(o[4])+'.'+partner(o)}
 export function offer(c,add){
   const f=c.f
   for(const id of Object.keys(orders).concat('copy'+c.at)){
@@ -135,6 +142,10 @@ function certify(c,id,t){
   const f=c.f,o=job(c,id),k=clan(id)
   f.proved.push(id);f.lastRoutes=f.routes.slice();f.page='local';f.problem='';f.test=null
   const copy=!orders[id]
+  if(o===paired){
+    f.returned='together'
+    c.mark('together','Felt the same fault at opposite ends of the ferry')
+  }
   const pay=copy?3:k==='mill'?(f.terms==='piece'?8:3):k?10:7
   c.give('coin',pay);c.xp('craft',copy?1:2)
   c.log(o[6]+'\n\n'+pay+' coin. '+t.path.length+' pulls. '+profile(f.routes)+'.')
@@ -148,18 +159,23 @@ function certify(c,id,t){
     c.mark(k,({mill:'The last pin',join:'Struck the cradle from the dry side',waste:'Took a machine apart seven times',clock:'Stood between two teeth'})[k])
     c.give('coin',12)
     if(k==='mill')c.give('millerPlug')
-    c.log(({mill:'Mott leaves you the first stop he made with the device. The two of you still have a price to agree.',join:'Your joint now braces a proof for free once per run.',waste:'You can make a bypass from bare ends without spending a scrap.',clock:'Your practice drum now finds an extra beat on every run.'})[k]+' Twelve coin on completion.')
+    c.log(({mill:'Mott leaves you the first stop he made with the device. It will switch any fitted socket on your body independently. The two of you still have a price to agree.',join:'Your joint now braces a proof for free once per run.',waste:'You can make a bypass from bare ends without spending a scrap.',clock:'Your practice drum now finds an extra beat on every run.'})[k]+' Twelve coin on completion.')
   }else if(k)c.log(todo(c,k))
 }
 export function proofText(c){
   const f=c.f,id=f.problem,o=job(c,id),t=f.test
-  return o[1]+' · '+allowed(o)+' only.\n'+(t?'Now '+pose(t.pose)+' · '+t.left+' pulls left. Next: '+seq(o[4].slice(t.step))+'\n':o[3]+' pulls from neutral. '+seq(o[4])+'\n')+profile(f.routes)+'\n'+(t?'Each lever reverses its effects. Other poses are allowed between targets.':'Change the wiring for this job. Think about what must change between one position and the next.')
+  const advice=o===paired?(t?'Mott has reversed '+pose(calls[t.step])+'. Finish this position in one pull.':partner(o).trim()):t?'Each lever reverses its effects. Other poses are allowed between targets.':'Change the wiring for this job. Think about what must change between one position and the next.'
+  return o[1]+' · '+allowed(o)+' only.\n'+(t?'Now '+pose(t.pose)+' · '+t.left+' pulls left. Next: '+seq(o[4].slice(t.step))+'\n':o[3]+' pulls from neutral. '+seq(o[4])+'\n')+profile(f.routes)+'\n'+advice
 }
 export function proof(c,add){
   const f=c.f,t=f.test,id=f.problem,o=job(c,id),group='Proof'
   if(!t){
-    add('begin','Test the mechanism',{group,hint:'The routing locks during the test. Start over freely. A failed run costs only time.'},()=>{
-      f.test={left:o[3],step:0,path:[],pose:0,hold:0,help:false}
+    if(id==='load')add('partner',f.paired?'Go back to the blind test':'Give Mott the other end',{group,hours:0,hint:f.paired?'Test him with a false reading.':'Share the strain honestly. Eight paired strokes. Mott moves before each of yours.'},()=>{
+      f.paired=!f.paired
+      c.log(job(c,id)[5])
+    })
+    add('begin',id==='load'?(f.paired?'Work the rope together':'Slip in a false reading'):'Test the mechanism',{group,hint:'The routing locks during the test. Start over freely. A failed run costs only time.'},()=>{
+      f.test={left:o[3],step:0,path:[],pose:o===paired?calls[0]:0,hold:0,help:false}
       c.log(o[5]+' First target: '+pose(o[4][0])+'.')
     })
     add('changes','Change the wiring',{group,hours:0},()=>{f.page='rig';f.index=-1;c.log(taskHint(c,id))})
@@ -171,9 +187,15 @@ export function proof(c,add){
     const success=to===o[4][t.step]
     if(success)t.step++
     if(t.step===o[4].length)return certify(c,id,t)
-    if(t.left<o[4].length-t.step){
+    if(o===paired&&!success){
+      f.test=null
+      c.log('“Hold it.” Mott lowers the rope into the water. On stroke '+(t.step+1)+' the pair of you reached '+pose(to)+' instead of '+pose(o[4][t.step])+'. After his '+pose(calls[t.step])+' you needed to reverse '+pose((o[4][t.step-1]||0)^calls[t.step]^o[4][t.step])+'.')
+    }else if(t.left<o[4].length-t.step){
       f.test=null
       c.log('You stop before the last pull. There aren’t enough strokes left. You reached '+t.step+' of '+o[4].length+' positions. To get from '+pose(to)+' to '+pose(o[4][t.step])+' change '+pose(to^o[4][t.step])+'.')
+    }else if(o===paired){
+      t.pose^=calls[t.step]
+      c.log('On the mark. Mott reverses '+pose(calls[t.step])+'. From '+pose(t.pose)+' reach '+pose(o[4][t.step])+'.')
     }else c.log((success?'On the mark. ':'Between marks. ')+pose(to)+'. Next: '+pose(o[4][t.step])+'.')
   }
   for(const i of o[2].split('')){
@@ -189,7 +211,7 @@ export function proof(c,add){
         t.help=true;pull('waste',t.pose^(1<<n))
       })
     }
-    if(c.job==='clock'&&(f.reserve||signed(f,'pendulum')))add('delay','Suspend the governor',{group,hours:0,hint:'Take one extra stroke. Once per proof.'},()=>{
+    if(o!==paired&&c.job==='clock'&&(f.reserve||signed(f,'pendulum')))add('delay','Suspend the governor',{group,hours:0,hint:'Take one extra stroke. Once per proof.'},()=>{
       if(!signed(f,'pendulum'))f.reserve--
       t.help=true;t.left++;c.log('You catch a beat between two knocks. One more pull.')
     })

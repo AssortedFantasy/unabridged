@@ -27,7 +27,7 @@ export const stock=k=>'miller'+k
 export const items=Object.fromEntries(Object.entries(parts).map(([k,[name,desc,tags]])=>[stock(k),{name,desc,tags,value:2}]))
 Object.assign(items,{
   millerFrame:{name:'The second skeleton',desc:'Strap it on over your clothes. Active arms and senses follow the pose set at a mechanic’s bench. Needs the mill past or a craft calling.',slot:'body',tags:'frame machine'},
-  millerPlug:{name:'Mott’s stop',desc:'A hard white stop cut by the old man’s own hand. Fits the last socket of a working frame.',tags:'keepsake'},
+  millerPlug:{name:'Mott’s stop',desc:'A hard white stop cut by the old man’s own hand. Select a fitted socket under Body to switch it alone, whatever the routing.',tags:'keepsake'},
   millerProof:{name:'Reversing drum',desc:'A slotted cylinder carrying the four movements of an articulated body. Improves the live pose limit.',tags:'machine'},
 })
 export function record(c,s,which) {
@@ -81,7 +81,7 @@ export function stockRoom(c,add) {
     if(!valid.length)add('plain','Cut an opposing bevel',{group:'Joiner',cost:{wood:1},hint:'Add a cut opposite the first in stock, or start at 1.'},()=>{
       f.edges.push(f.edges.length?7-f.edges[0]:1);c.log('You run the plane the length of the jig. Cuts in stock: '+f.edges.join(', ')+'.')
     })
-    for(const a of valid)add('scarf'+a,'Join '+a+' to '+(7-a),{group:'Joiner',hint:'Lock two opposed bevels. First pair allows four outputs per lever. Each pair gives a removable stop.'},()=>{
+    for(const a of valid)add('scarf'+a,'Join '+a+' to '+(7-a),{group:'Joiner',hint:'Lock two opposed bevels. First pair counts as might 2 for lever capacity. Each pair gives a removable stop.'},()=>{
       for(const x of [a,7-a])f.edges.splice(f.edges.indexOf(x),1)
       f.laminated=true;f.stops++;c.give('wood');c.xp('craft')
       c.log('You bring two slopes into contact. Each sliding face has to climb the other before either piece can move. The seam vanishes. One spare stop for a proof.')
@@ -199,6 +199,14 @@ export function body(c,add){
     f.socket=i;c.log('You open the '+j+' housing.')
   })
   const i=f.socket
+  if(i>=0&&f.attach[i]>=0&&c.has('millerPlug')){
+    const to=f.live^(1<<i)
+    add('stop','Mott’s stop · '+(f.live&(1<<i)?'release ':'engage ')+joints[i],{group:joints[i],hours:0,
+      hint:'Switch only this socket. Keep the wiring. Result · '+pose(to)+'.',disabled:pop(to)>power(c)?'Over capacity. Release another effect.':''},()=>{
+      f.live=to
+      c.log('You press the stop into the socket and lean on it until you feel the little give under your thumb. '+pose(to)+'.')
+    })
+  }
   if(i>=0)for(const [n,[name,mat,traits,story]] of fittings[joints[i]].entries()){
     if(f.attach[i]===n)continue
     const owned=f.spares.includes(i+'-'+n)

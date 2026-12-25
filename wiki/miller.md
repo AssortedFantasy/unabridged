@@ -56,10 +56,13 @@ Take back pay for more coin per job, or a share of his tools for two of every fi
 |---|---|---|---|---|
 |Inn|Shoulder, grip + reach|Knee, reach||ABAB|
 |Cloth Market|Fingers are unavailable. Shoulder, grip|Knee, reach + sight|Jaw, heel + sight|ABACABAC|
-|Orr Ferry|Shoulder, grip + heel|Knee, reach + sight||ABAABA|
+|Orr Ferry, blind test|Shoulder, grip + heel|Knee, reach + sight||ABAABA|
+|Orr Ferry, two ends|Shoulder, grip + heel|Knee, reach + sight||ABAABBAB|
 |Back at the inn|Shoulder, grip + reach|Knee, heel + sight||ABAABA|
 
-After the ferry, tell Mott the truth or show him a working frame with an effect engaged. After the last pin, going into business together pays five coin per exact trace. Leaving gives you a reversing drum if you lack one.
+At the ferry the blind test slips in a false reading. Back at the inn tell Mott the truth or show him a working frame with an effect engaged. Alternatively, **Give Mott the other end**. He reverses grip, sight, reach and heel in order, twice through. You see his change before each of your pulls. Finish together to go straight to the last pin at the inn.
+
+After the last pin, fit **Mott’s stop** by selecting any occupied socket under Body. You can switch that effect alone without rewiring, even with a loose lever. The frame’s limit still applies. Going into business together pays five coin per exact trace. Leaving gives you a reversing drum if you lack one.
 
 ### Calling routes
 
