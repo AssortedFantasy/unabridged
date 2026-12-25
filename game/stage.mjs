@@ -607,6 +607,7 @@ const hearing = [
 
 export default {
   id:'stage',title:group,
+  guide:{at:'free',text:'Found a touring company, adapt your deeds for the stage and win over six different houses.'},
   items:{
     stageTicket:{name:'Wagon ticket',desc:'One ride to any stage. Book at the company desk.'},
     stageMask:{name:'Speaking likeness',desc:'Repeats the last scene of the hearing in Lorn in your voice. The lips are warm.'},
