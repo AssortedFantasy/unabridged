@@ -159,12 +159,6 @@ function home(c,bail) {
         c.mark('chart','Mapped both sides of up')
         c.log('They put your chart in the schoolhouse on a spindle. Geography lessons now conclude with a brisk spin. You get sixteen coin and a plummet that can find either down.')
       }
-      if (f.goal==='race') {
-        if (c.hour+1-f.start<=24) {
-          f.paid.push('race'); c.give('coin',30); c.mark('race','Won the red stocking')
-          c.log('A great cheer! You break the worsted thread with the egg clock still running. The stocking contains thirty coin and a little note from the previous champion. “It comes out of the wash that colour.”')
-        } else c.log('The last grain of sand fell '+(c.hour+1-f.start-24)+'h ago. Vel’s neighbours have been keeping your soup hot.')
-      }
     }
     if (f.letter && !f.kin) {
       f.kin=true; c.mark('kin','Two pairs of boots')
@@ -176,10 +170,20 @@ function home(c,bail) {
   f.food=4; f.iron=4
   if (f.paid.includes(f.goal)) f.goal=''
 }
-function arrive(c,i,down,route) {
+// Judge the actual finish time after the last pitch, including slow climbing
+// and any changes to travel time from the rest of the world.
+function finish(c,a,previous) {
+  const f=c.f
+  if (c.at!=='cragHut' || f.goal!=='race' || !a.id.startsWith('crag:down') || !previous.flags.crag.top) return
+  const over=c.hour-f.start-24
+  if (over>0) return c.log('The last grain of sand fell '+over+'h ago. Vel’s neighbours have been keeping your soup hot.')
+  f.paid.push('race'); f.goal=''; c.give('coin',30); c.mark('race','Won the red stocking')
+  c.log('A great cheer! You break the worsted thread with the egg clock still running. The stocking contains thirty coin and a little note from the previous champion. “It comes out of the wash that colour.”')
+}
+function arrive(c,i,down,route,when=c.hour) {
   const f=c.f
   if (down) f.path.pop()
-  else f.path.push({route,when:c.hour})
+  else f.path.push({route,when})
   f.style='free'
   if (level(c)===0) return home(c,false)
   c.move('crag'+level(c))
@@ -212,10 +216,24 @@ function climbs(c,add) {
     const dir=down?'down':'up'
     const group=(down?'Descend to ':'Climb to ')+stops[down?i:i+1][0]
     const line=f.lines[i]
-    if (line) add(dir+'rope','Follow fixed rope · '+pitches[i][line-1][0],{group,hint:'Safe passage. No stamina cost.'},()=>{
-      c.log('Hand over hand. The little loops of rope come up wet, then dry, then wet again.')
-      arrive(c,i,down,line-1)
-    })
+    if (line) {
+      add(dir+'rope','Follow fixed rope · '+pitches[i][line-1][0],{group,hint:'Safe passage. No stamina cost.'},()=>{
+        c.log('Hand over hand. The little loops of rope come up wet, then dry, then wet again.')
+        arrive(c,i,down,line-1)
+      })
+      const step=down?-1:1
+      let end=h
+      while(f.lines[down?end-1:end]) end+=step
+      const hours=Math.abs(end-h)
+      if(hours>1) add(dir+'through','Follow the ropes to '+stops[end][0],{group:'Fixed ropes',hours,
+        hint:'Pass '+(hours-1)+' intermediate '+(hours===2?'ledge':'ledges')+' without stopping. One hour per pitch, no stamina cost.'},()=>{
+        c.log('You count the knots as they run through your fist. '+hours+' pitches to '+stops[end][0]+'.')
+        for(let n=0;n<hours;n++) {
+          const j=i+n*step
+          arrive(c,j,down,f.lines[j]-1,c.hour+n)
+        }
+      })
+    }
     const {style}=f, slow=style==='slow', haul=style==='haul', fix=style==='piton'
     const w=weather(c,Number(slow))
     pitches[i].forEach(([name,t,g,d,prose],j)=>{
@@ -473,7 +491,7 @@ const tour=[opening,run('leadpip stancepiton up1 map stancepiton up0 map leadvel
 export default {
   id:'crag',title:'Mount Tod',
   guide:{at:'high',text:'At Broom Hut, choose two rope partners. Climb eight pitches and find your own way down.'},
-  places,
+  places,after:finish,
   items:{
     cragLace:{name:'Tod braid',tags:'rope charm',slot:'charm',traits:{warmth:2},desc:'The laces of a returning party. +1 on ice at Mount Tod.'},
     cragPlumb:{name:'Double plummet',tags:'tool survey',slot:'tool',traits:{focus:2,sight:1},desc:'It points in two directions at once. +1 on the last two pitches of Mount Tod.'},
@@ -522,6 +540,8 @@ export default {
     }
   },
   tests:[
+    {name:'Red stocking on the last grain',steps:[tour,run('jobrace out upthrough'),'rest','crag:downthrough'],check:c=>c.hour-c.f.start===24&&c.done('crag:race')&&c.at==='cragHut'&&c.state.marks['crag:race'].hour===c.hour},
+    {name:'Slow last pitch misses by an hour',steps:[tour,run('jobrace out upthrough'),fixed.slice(1),'rest',run('stanceslow down0')],check:c=>c.hour-c.f.start===25&&!c.done('crag:race')&&c.at==='cragHut'&&c.f.goal==='race'},
     {name:'Meet Eda and share the source',steps:[tour,run('hirevel hiresef jobrace out uprope uprope sample uprope uprope uprope nest uprope spawn uprope uprope boots gate linen'),fixed,'go:high','go:pass','go:market','go:quay','crag:fish','go:market','crag:sell'],check:c=>c.f.end==='gate'&&c.done('crag:kin')&&c.done('crag:race')&&c.has('cloth',3)&&c.has('fish',2)},
     {name:'Return the patrol tags and drain the well',steps:[tour,run('jobrescue out uprope plate uprope uprope uprope uprope uprope uprope plate uprope spring'),fixed],check:c=>c.has('cragBook')&&c.done('crag:spring')},
     {name:'The village looms',steps:[tour,run('out'),Array(8).fill('crag:uprope'),run('well linen kite')],check:c=>c.done('crag:well')&&c.has('cloth',3)&&!c.f.active},
