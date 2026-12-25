@@ -124,7 +124,10 @@ export function contests(c,add){
         f.play.mark=18+Math.min(6,f.races)+Number(f.at===1)*2
         c.log('The post riders have hung their coats on the turning stakes. A small boy holds the end of a very long red thread between his teeth.')
       }
-      if(k==='sun')c.log('Three dozen riders fill a strip of ground between two door frames. An old man tosses up the ball, yellow as a second sun.')
+      if(k==='sun'){
+        f.play.mark=[12,18,21,23][Math.min(f.suns,3)]
+        c.log(f.suns?'There are children playing you on the field. One has tied two white rags to her mare’s ears. Every time she makes a turn another rider is waiting for her. The old man waves you on. They have moved the door back to '+f.play.mark+' lengths.':'Three dozen riders fill a strip of ground between two door frames. An old man tosses up the ball, yellow as a second sun.')
+      }
       if(k==='hunt')c.log('Out of the grass ahead a rack of antlers rises like two hands outspread. The stag is looking away.')
       if(k==='roundup')c.log('You and the others fan out across the plain. A young mare breaks out, trying for the creek. You have three chances to turn her in.')
     })
@@ -144,7 +147,10 @@ function finish(c,success,text){
       f.sport.push(k); c.xp(k==='hunt'?'blade':k==='sun'?'guile':'wild',2)
       if(k==='race'||k==='sun'){ c.give('coin',7); text+=' Seven coins in the purse.' }
       if(k==='race')f.races++
-      if(k==='sun')f.suns++
+      if(k==='sun'&&++f.suns===4){
+        c.mark('longsun','Carried the sun through the long gate')
+        c.log('The child on the mare with the white ears hands you a little bronze sun from the bridle. There is a new rule. When your household plays, the children will walk the mares loose for you.')
+      }
       if(k==='roundup'){
         const id=++f.serial
         const wild=newHorse(id,given[(id-1)%given.length],traits.map((_,i)=>1+c.rand(3)+Number(i===f.at%3)),c.rand(6),'Born at '+name(f.at)+'. Still jumps at the rustle of a coat.',true)
@@ -152,7 +158,10 @@ function finish(c,success,text){
       }
     }
     if(k==='race')c.mark('race','Broke the mark at the Six Posts')
-    if(k==='sun')c.mark('sun','Carried the sun across the line')
+    if(k==='sun'){
+      c.mark('sun','Carried the sun across the line')
+      if(f.suns>=4)for(const mare of f.string)mare.spook=0
+    }
   }
   f.play=null; f.page='games'; c.log(text)
 }
@@ -178,16 +187,20 @@ function edge(f,i){
   const p=f.play,h=mount(f)
   const open=(p.rival+1)%3
   if(p.k==='roundup'){
-    return [stat(h,1)+2,stat(h,0)+2,h.trust+Number(law(f,2))][i]+(p.rival===i?2:0)
+    return [stat(h,1)+2,stat(h,0)+2,h.trust][i]+Number(law(f,2))+(p.rival===i?2:0)
   }
   const ride=[stat(h,1),stat(h,0),h.trust][i]
-  return Math.max(-2,ride+(p.rival===i?-5:open===i?1:0)-1)
+  const cover=p.cover===i?4:0
+  return Math.max(-2,ride+(p.rival===i?-5:open===i?1:0)-1-cover+(p.returnTo===i?2:0))
 }
 export function playing(c){
   const f=c.f,p=f.play
   const lead=mount(f).label+' · '+p.wind+' wind. '
   if(p.k==='race')return lead+'Post '+(p.step+1)+'/6, '+courseNames[p.step]+' ('+traits[layout[p.step]]+'). '+p.score+'/'+p.mark+' points. '+p.heat+' heat subtracts from the next effort. A break adds 2 heat, any other play cools by 1.'
-  if(p.k==='sun')return lead+'Play '+(p.step+1)+'/5 · '+p.score+'/12 lengths. '+tells[p.rival]+' Each line uses a different trait. Call a pass to shift the defence.'
+  if(p.k==='sun')return lead+'Play '+(p.step+1)+'/5 · '+p.score+'/'+p.mark+' lengths. '+tells[p.rival]+
+    (p.cover!=null?' A second rider tracks your last line ('+sides[p.cover]+', −4).':f.suns?' Repeat a line and a second rider will block you.':'')+
+    (p.returnTo!=null?' Return pass on the '+sides[p.returnTo]+' line (+2).':'')+
+    (f.suns>=4?' A win settles all your mares.':'')
   if(p.k==='roundup')return lead+'Turn '+(p.step+1)+'/3 · '+p.score+'/2 gates won. '+['She swerves toward you.','She stretches out along the creek.','She calls for her dam.'][p.rival]+' Match 6 to win a gate.'
   return lead+'Stag '+p.dist+' lengths away. Wind '+windWords[p.sign]+'. Alarm '+p.alert+'/5 · focus '+p.focus+'/4. '+(aim(c)>=0?'Clean shot.':'Need '+(-aim(c))+' more aim.')+' Mark him from 2 lengths or less.'
 }
@@ -208,12 +221,15 @@ function ball(c,add){
   for(let i=0;i<3;i++){
     const n=edge(f,i)
     add('line'+i,'Take the '+sides[i]+' line · '+signed(n),{hours:0,disabled:p.wind<1?'Need 1 wind':'',hint:'1 wind. Test '+['turn','pace','trust'][i]+'. Gain lengths toward the door.'},()=>{
-      p.wind--; p.score=Math.max(0,p.score+n); p.step++; p.rival=(p.rival+1+c.rand(2))%3
+      p.wind--; p.score=Math.max(0,p.score+n); p.step++; p.rival=f.suns?c.rand(3):(p.rival+1+c.rand(2))%3
+      if(f.suns)p.cover=i
+      p.returnTo=null
       c.log(n>0?['You lift the ball and come inside the defender’s knee.','You tuck the ball in close and call on your mare.','You drop flat on her neck and let her pick the gap.'][i]:'Your wrist rings like a bell. Somebody has hit you very hard with the flat of a hand.')
-      if(p.score>=12||p.step===5)finish(c,p.score>=12,p.score>=12?'The door is wide open. You put the sun through and the men and women on the far side roll you off your horse into a bed of hands.':'The old man sounds a little pipe. You have to prise your fingers off the ball.')
+      if(p.score>=p.mark||p.step===5||!p.wind)finish(c,p.score>=p.mark,p.score>=p.mark?'The door is wide open. You put the sun through and the men and women on the far side roll you off your horse into a bed of hands.':!p.wind?'The mare stops for breath. The other side walks the ball away.':'The old man sounds a little pipe. You have to prise your fingers off the ball.')
     })
   }
-  if(p.wind>=3)add('pass','Call for a pass',{hours:0,hint:'Spend 3 wind to move the defence one line. Keep this play.'},()=>{
+  if(p.wind>=4)add('pass','Call for a pass',{hours:0,hint:'3 wind. Keep this play. Draw the defence away and gain 2 extra lengths on the '+sides[p.rival]+' line. Leave wind to ride.'},()=>{
+    p.returnTo=p.rival;p.cover=null
     p.wind-=3;p.rival=(p.rival+1)%3; c.log('The ball goes away high over the field and comes back close under your arm. The defence has moved.')
   })
 }

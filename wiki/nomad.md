@@ -27,7 +27,7 @@ You can carry four riding mares. A foal can take the place of any mare retiring 
 Each discipline takes three lessons. Walk loose when nerves reach four. Sharing bread settles nerves and builds trust. Practice costs only ordinary time.
 
 - **Six Posts** rewards pace on straights, turn at corners and lung uphill. Repeated breaks build heat. Save wind for the last straight.
-- **Sun game** needs 12 lengths in five plays. Compare the three lines each turn. A pass shifts the defence without using a play.
+- **Sun game** starts at 12 lengths in five plays. Each winning crossing moves the next goal back to 18, 21 and finally 23 lengths. Returning champions lose four lengths for repeating a line. A pass costs three wind, clears that penalty and opens the defended line for two extra lengths. It keeps your play. Save one wind per remaining ride.
 - **Stag hunt** ends at five alarm. Get close, steady your bow and wait for favourable wind. From two lengths you can mark the stag instead of shooting.
 - **Roundup** needs two successful turns out of three. A score of six wins a turn. Shift the line to change the filly's response.
 
@@ -48,6 +48,8 @@ Serve all three outside buyers to decide who sets future terms. Signing with the
 Choices and first meetings build three traditions. Adopt one in the family song once you have three memories for it. One slot opens per life. The long table brings two hay per crossing. The high saddle saves an hour on rides and adds two wind. The listening place improves pasture recovery and helps call wild fillies.
 
 Win all four trials on the same mare for the Harness of four trials. Do the roundup last since the new filly takes the lead. Ride four successive generations of one line to earn the Mare tally. The family story ends after sixteen crossings with a Felt epic. You can continue riding and striking camp.
+
+Win the sun game in four different crossings to reach the long gate. From that victory onward, winning a sun game settles the nerves of every riding mare in camp.
 
 ### The hosts
 

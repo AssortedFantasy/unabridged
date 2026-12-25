@@ -2,7 +2,7 @@ import {outside,text} from './nomad/market.mjs'
 // Off steppe. nomadLife contains the four lives and an open-ended pastoral game.
 // All time inside the cinder is local. Changing pasture never advances the saga.
 // Stable hooks nomad:saga, stud, herd, race, sun, four, dead, seam, garden,
-// pots, loop, kites, peace, three, school, plain and life1..3. Other modules
+// pots, loop, kites, peace, three, school, plain, longsun and life1..3. Other modules
 // can read marks without loading this one. Horse strings never enter the bag.
 import {home,join,stocks,title,tabs,common} from './nomad/camp.mjs'
 import {land,name,forecast,ride,herd,herdText,market,map} from './nomad/land.mjs'
@@ -65,7 +65,7 @@ function family(choice){
 const trained=steps('string walk walk walk train0 train0 train0 train1 walk train1 train1 train2 walk train2 train2 back')
 const race=steps('games enter0 pace1 pace1 pace1 pace1 pace1 pace2')
 export default {
-  id:'nomad',title:'The House in the Grass',
+  id:'nomad',title:'The House in the Grass',needs:['path'],
   guide:{at:'steppe',text:'Carry a cinder through four generations of riders, train a line of mares and follow the herds across a shifting river.'},
   places:{
     [home]:{name:'The wandering house',links:[],desc:c=>join([title(c.f),name(c.f.at)])}
@@ -99,6 +99,13 @@ export default {
     {name:'stud',steps:[start,...Array(3).fill(steps('string walk sire1 back cross answer1'))],check:c=>c.has('nomadStud')},
     {name:'Pip foals on retirement',steps:[start,...Array(3).fill(steps('string walk sire1 back cross answer1')),steps('string lead2 sire0 back cross answer1 out carry heir0')],check:c=>c.f.retired[0]==='Pip'&&c.f.string.length===4&&mount(c.f).story.includes('out of Pip')&&c.f.string.some(h=>h.label==='Acorn')},
     {name:'four prizes',steps:[start,trained,race,'nomad:enter1',Array(3).fill(c=>'nomad:line'+((c.f.play.rival+1)%3)),steps('enter2 run creep tag enter3 gate0 gate0 gate0')],check:c=>c.has('nomadSun')},
+    {name:'an outrider at the long gate',steps:[['path:past','path:pastsiege','path:trainblade','path:takewolf'],start,trained,
+      steps('games enter1 line2 line1 line0 back cross answer2 games enter1 line1 line0 line1 pass line0'),
+      steps('back cross answer2 games enter1 line0 line1 line2 line0 line1 back cross answer2 games enter1 line1 pass line0 line1 line0 line2')],
+      check:c=>c.done('nomad:longsun')&&c.f.suns===4&&!c.f.play},
+    {name:'a second rider marks Pip',steps:[start,trained,
+      steps('games enter1 line2 line1 line0 back cross answer2 games enter1 line0 line0 line0 line0 line0')],
+      check:c=>c.f.suns===1&&!c.f.play&&!c.f.sport.includes('sun')},
     {name:'under',steps:[start,steps('ride to6 path trace mark2 mark1 mark0 back ride to12 path star0 star2 stitch2 back ride to6')],check:c=>c.done('nomad:seam')&&c.f.at===6},
     {name:'pot road',steps:[start,steps('ride to4 people tea0 take0 back ride to5 ride to6 ride to10 people leave back ride to9 ride to5 ride to4 people report pact0')],check:c=>c.done('nomad:pots')},
     {name:'pasture',steps:[start,steps('herd seed well cut back path meet1 back cross answer1 out carry')],check:c=>c.f.turn===1&&c.f.wells.includes(5)}
