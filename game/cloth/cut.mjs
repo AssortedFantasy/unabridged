@@ -1,5 +1,6 @@
 import {book,groups,edges,word,extra,describe,brief,row,hand,own} from './book.mjs'
 import {current,details,free,rolls,takeRoll} from './loom.mjs'
+import {subcontract} from './stairs.mjs'
 
 const fits={
   easy:'Generous seams. Fits almost anyone.',
@@ -126,7 +127,7 @@ function marking(c,add,x,r) {
   },'',0)
 }
 function quality(c,r,x) {
-  let score=1+Number(c.f.tradeEnd==='drawer')+r.quality+Number(r.fast)+Number(hand(c)>=4)
+  let score=1+Number(c.f.tradeEnd==='drawer')+r.quality+Number(r.fast)+Number(hand(c)>=4)+Number(c.f.shop?.trained!=null)
   if(x.stack.some(p=>p.turn)&&r.weave!=='felt'&&!r.grain)score--
   return Math.min(4,Math.max(1,score))
 }
@@ -135,13 +136,19 @@ function makeRecord(c,r,x) {
   return {k:x.k,number:c.f.number+1,hand:true,warp,weft,weave,ground,stripe,motif,fast,
     edge:x.edge,fit:x.fit,grade:quality(c,r,x),origin:serial,grain:!x.stack.some(p=>p.turn)}
 }
-function finish(c,x,r) {
+function finish(c,x,r,send=false) {
   const f=c.f,p=book[x.k],record=makeRecord(c,r,x)
   if(f.housing==='guild')c.give('clothTape')
   f.number++
-  own(c,record)
+  if(f.shop)f.shop.trained=null
   r.grid=preview(r,x.stack).replace(/[0-9]/g,'#')
   if(!free(r))takeRoll(f,r)
+  if(send) {
+    f.cut=null;f.group='';f.rollMenu=''
+    return record
+  }
+  if(f.shop)record.mark=f.shop.mark
+  own(c,record)
   if(!f.sewn.includes(x.k))f.sewn.push(x.k)
   if(!f.collections.includes(p.style))f.collections.push(p.style)
   if(f.collections.length===7)c.mark('cuts','Cut all seven regional styles')
@@ -189,6 +196,7 @@ function join(c,add,x,r) {
   const confirm=makeRecord(c,r,x)
   const wear=p.slot?describe(extra(confirm)):''
   act('sew','Cut and sew '+p.name.toLowerCase(),'Grade '+q+'. '+(wear?'Additional benefits — '+wear+'. ':'')+'Use '+area(p.cuts)+' squares.',()=>finish(c,x,r),'',Math.max(1,Math.ceil(area(p.cuts)/9)-Number(c.wears('clothShears'))-Number(!!f.cushion)),cost)
+  subcontract(c,add,x,q,cost,()=>finish(c,x,r,true))
 }
 export function cut(c,add) {
   if(c.at!=='clothCut')return

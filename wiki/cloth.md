@@ -67,3 +67,11 @@ After three customer fittings, hear the sisters’ accounts. Printing consenting
 Make a bed curtain, table linen, runner and sheet in undyed linen. Add a wool floor rug, blanket and two story hangings. Keep the table covered and the floor clear of heavy rugs for the painter. Leave the windows bare. For the baker use one bed curtain at a window, the heavy rug on the floor and no table covering.
 
 Put the table linen back. Leave one curtained window and the rug. Put the blanket on the bed, one story hanging at the divider and the second on the street wall. This suits Ado, Nell and the two families. Lift the divider for the seamers. After all six stays choose between a sewing-room lease, which yields tape on every future piece, and lodging income of three coins a day, collected up to four days at once.
+
+### The White Stairs
+
+Enter through the Cutting Room or Sisters’ Fitting Room. Your first appearance sets the terms under which you trade. A factor, a wearer of the Factor’s suit or Counting key, a mill owner or someone carrying at least 50 coins can corner the route after one delivery instead of three. A mill hand gets faster turnarounds. A former clerk can borrow twelve without a surcharge and change makers’ marks without ink.
+
+Sign a name and lay out an ordinary cut. Below the sewing controls, choose a household to make it up. Cloth and trim are committed at dispatch. Collect the finished piece on the White Stairs after the stated hours. A specialist adds one grade. Short rates remove one grade and accumulate three coins of unpaid wages. At six a household refuses further work. Settle the debt or charge for damaged cloth. Charging damages loses contacts in the household’s home markets.
+
+You can replace another maker’s mark for six extra coins on sale. The counter warns you when a relative will recognise the work and close the market to you. Owning the route removes these restrictions. Stopping the carts instead shuts out other hands, blocks your own sales at Lorn, lets you collect dues and strengthens the mill strike. These choices exclude one another.

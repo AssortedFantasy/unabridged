@@ -1,4 +1,5 @@
 import {weather,season} from '../weather/climate.mjs'
+import {quoted,sold} from './stairs.mjs'
 import {book,row,id,wardrobe,worn,picks,pager,taste,study,brief,consume} from './book.mjs'
 
 // Neighbours refer to other selling places, not travel connections. A fashion
@@ -68,7 +69,7 @@ function quote(c,r) {
   const price=book[r.k].price
   const pay=Math.floor(price*(0.48+0.09*r.grade+0.09*reasons.length))
   const bonus=Number(taste(c)>=4)+Number(taste(c)>=8)+Number(welcome(c.f,c.at))
-  const value=Math.max(1,Math.floor((pay+bonus)*(repeat(c,r)?0.5:1)))
+  const value=Math.max(1,Math.floor((pay+bonus)*(repeat(c,r)?0.5:1))+quoted(c,r).plus)
   return {value,reasons}
 }
 function network(c,t) {
@@ -105,14 +106,15 @@ function sales(c,add) {
   if(!p.entries.length)sale('none','No goods left','Cut more goods at the yard.',()=>{},'Nothing to sell.')
   for(const r of p.entries) {
     const {value,reasons}=quote(c,r)
-    sale('sell'+r.k,book[r.k].name+' · '+value+' coins',brief(r)+'. '+(reasons.join(', ')||'No local premium')+(repeat(c,r)?'. Repeat price for '+repeat(c,r)+'h.':''),()=>{
+    sale('sell'+r.k,book[r.k].name+' · '+value+' coins',brief(r)+'. '+(reasons.join(', ')||'No local premium')+(repeat(c,r)?'. Repeat price for '+repeat(c,r)+'h.':'')+' '+quoted(c,r).warning,()=>{
       consume(c,r)
       f.sales++;f.sold[c.at+r.k]=c.hour
       c.give('coin',value)
       c.xp('guile')
       if(r.hand&&reasons.length>=2)network(c,c.at)
+      sold(c,r)
       c.log(towns[c.at][0]+' checks the seams on the inside first. '+value+' coins for the '+book[r.k].name.toLowerCase()+'. The same cut will bring half price here for 36 hours.')
-    },c.wears(id(r.k))?'Remove this piece before selling it.':'')
+    },c.wears(id(r.k))?'Remove this piece before selling it.':quoted(c,r).stop)
   }
   pager(c,sale,'stockPage',p)
 }

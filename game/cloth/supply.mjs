@@ -27,13 +27,31 @@ function pens(c,add) {
   act('shear','Take a turn on the board',good?'Two greasy fleeces.':'One greasy fleece. Craft and focus 4 or equipped long shears double the yield.',()=>{
     c.give('clothFleece',good?2:1)
     c.xp('wild');c.xp('craft')
+    if(!f.clip) {
+      if(c.past==='field'||c.job==='field') {
+        f.clip++
+        c.give('clothHair')
+        c.log('You know the rule on gleanings. After the owner leaves, what sticks to the hedge belongs to the hand who can reach it. There’s a winter’s worth of goat down in the top of this hedge. Madra comes out to help you reach it with the hook.')
+        return
+      }
+      if(c.done('silk:wire')||c.done('silk:purge')||c.done('cloth:dock')) {
+        f.clip++;f.trouble=true
+        c.log('The news came over the hill in the cook cart. You find out what they know when the woman beside you says, very clearly, “Don’t put your name to anything.” They pay for the work. They mistrust your word. The grazing bond doubles unless Ruth speaks up for you.')
+        return
+      }
+      if(c.past==='mill'||c.job==='waste') {
+        f.clip++;c.give('clothWadding',2)
+        c.log('The short bits along the edge are going straight into the ash tub. You spread them on a clean board and show the picker how to card a filling out of them. She lets you keep the first two batts if you promise not to tell Madra.')
+        return
+      }
+    }
     c.log(['You roll the ewe back into a sitting position. The piece under the belly comes away first. The whole animal feels lighter when she gets up.','Madra holds her hand over the fold in the skin while you work the blades round the shoulder. Next time you remember to do it yourself.','Your lower back aches by the end. You notice Madra straightens up every time she hands a fleece over the rail.'][Math.min(2,f.clip++)])
   },'',good?2:3)
   if(!f.flock.length) {
-    if(f.clip)act('rent','Share Madra’s grazing',(c.done('cloth:ruth')?'No fee. ':'Four coins to join. ')+'Manage three flocks and their grazing rights.',()=>{
+    if(f.clip)act('rent','Share Madra’s grazing',(c.done('cloth:ruth')?'No fee. ':f.trouble?'Eight coins after the warning. ':'Four coins to join. ')+'Manage three flocks and their grazing rights.',()=>{
       f.flock=[0,1,2].map(()=>({due:0,ground:-1}))
       c.log('The flocks belong to three different households. The common belongs to all three. “Never mind the map,” Madra says. “The map belongs to the man who wants to sell it.”')
-    },'',1,c.done('cloth:ruth')?{}:{coin:4})
+    },'',1,c.done('cloth:ruth')?{}:{coin:f.trouble?8:4})
     return
   }
   if(f.herd<0) {

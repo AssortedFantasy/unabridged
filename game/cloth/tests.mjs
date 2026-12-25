@@ -10,6 +10,8 @@ const lots=[yard,a('@clothWool','shop','buyLinen','buyLinen','buyLinen','buyLine
   ...Array(2).fill(a('spinlinen','drawWarp','spinlinen','drawFill')),a('@clothLoom','warp','warpclothLinenWarp','weft','weftclothLinenFill','weave','@clothYard','@clothCut')]
 const flat=[lots,sew('bed','Curtain'),again,sew('room','Cloth'),again,sew('room','Rush'),again,sew('bed','Sheet'),a('@clothYard','@clothFlat','site0','placeCurtain','site4','placeRush','site6','placeCloth')]
 const noCut=a('@clothYard','@market')
+const stairs=[quick,'go:clothStairs',{id:'cloth:sign',answer:'Eight needles'}]
+const send=[a('@clothCut','grouphead','cutCap','lay','hand0','@clothStairs'),'rest','cloth:collect0']
 const tenant=n=>a('guest','tenant'+n,'housekeep')
 const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothYard','@clothPens','shear','shear','@clothWool','away','raw','scourwool','scourwool','away','yarn'),
   ...Array(2).fill(a('spinwool','drawWarp','spinwool','drawFill')),
@@ -19,6 +21,9 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'Lis sees her own seam',steps:[['path:past','path:pastcell'],stairs,'cloth:rate',send,'cloth:false',a('@clothCut','@clothYard','@market','fair','sellCap')],check:c=>c.f.shop.barred.includes('market')&&c.done('cloth:cutter')},
+ {name:'a closed ring',steps:[['path:past','path:pastfield'],stairs,'cloth:picket',send,'cloth:skim'],check:c=>c.done('cloth:picket')&&c.f.labels.clothCap[0].mark==='Lis'},
+ {name:'the buyer takes the key',steps:[['path:past','path:pastcell','path:trainguile','path:takebarter'],stairs,'cloth:rate',send,'cloth:corner'],check:c=>c.done('cloth:corner')},
  {name:'a home for six households',steps:guests,check:c=>c.done('cloth:home')&&c.done('cloth:guild')},
  {name:'a builder at the Lashings',steps:[wool,a('@clothYard','@clothCut'),sew('back','Cape'),a('@clothTailor','client2','@clothYard','@market','@green','@woods','@fen','@fenLock','@fenRafts','measure','adjust2','deliver','fen:tow0')],check:c=>c.done('fen:afloat')&&!c.has('fenBoat')},
  {name:'rewash a shoot',steps:[a('@green','@woods','@fen','@fenLock','@fenRafts','fen:bank','@fenLock','@fen','@woods','@green','@market','@clothYard','@clothWool','raw','dressfenTow')],check:c=>c.has('clothNettle',2)},

@@ -12,6 +12,7 @@ import {cutScene,cut} from './cloth/cut.mjs'
 import {flatInit,flatScene,flat} from './cloth/flat.mjs'
 import {tailorInit,tailorScene,tailor,details} from './cloth/tailor.mjs'
 import {marketInit,localScene,catwalkScene,fairExit,markets,routes} from './cloth/market.mjs'
+import {pitScene,stairs} from './cloth/stairs.mjs'
 import tests from './cloth/tests.mjs'
 
 // Keep the label with the exact installed copy even in a room with two
@@ -43,9 +44,10 @@ function household(f,action,old) {
 }
 
 export default {
-  id:'cloth',needs:['fen'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
+  id:'cloth',needs:['fen','path'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
   items,
   places:{
+    clothStairs:{name:'The White Stairs',links:['clothTailor','clothCut'],desc:'One stair goes up the outside of the building. A second descends inside. Everyone here has to pass the woman at the foot of the second stair.'},
     clothYard:{name:'Draper’s Yard',links:['market'],desc:'Two long sheds shut out the noise of the market. Everything in the yard has a price, including the contents of the basket under the cutting table.'},
     clothPens:{name:'Pell’s Shearing Board',links:['clothYard','fell'],desc:'The road climbs to a fold on the lower fell. A pile of folded hurdles reaches to the roof. The boards have been scrubbed clean for shearing.'},
     clothWool:{name:'The Wool Room',links:['clothYard','clothPens'],desc:'An open leat runs past the scouring pans and out to the retting pond. Light falls all along the row of wheels from windows set high in the north wall.'},
@@ -65,11 +67,11 @@ export default {
         c.log('“Quick job? Spin flax on Brackenford Green or buy cloth in the market. Open it in my cutting room. A smock, a bag or a hood should fit.”\n\n“For a full length, shear a fleece and scour it in the Wool Room. Spin once each for warp and weft. Take both to the weaving shed. Weave for the cutting room, dye it in the Bluehouse and mark it in chalk before you cut. Everything keeps until you get back.”')
       },'',0)
     }
-    supplies(c,add);loom(c,add);dye(c,add);cut(c,add);flat(c,add);tailor(c,add);markets(c,add);routes(c,add)
+    supplies(c,add);loom(c,add);dye(c,add);cut(c,add);flat(c,add);tailor(c,add);markets(c,add);routes(c,add);stairs(c,add)
   },
   scene(c) {
     if(c.at==='clothYard')return 'Open market cloth at the Cutting Room for a quick start. For a full length, start at Pell’s Shearing Board. '+c.f.rolls.length+' lengths on the rack.'
-    return [supplyScene(c),loomScene(c),dyeScene(c),cutScene(c),flatScene(c),tailorScene(c),catwalkScene(c),localScene(c)].filter(Boolean).join('\n\n')||undefined
+    return [supplyScene(c),loomScene(c),dyeScene(c),cutScene(c),flatScene(c),tailorScene(c),catwalkScene(c),localScene(c),pitScene(c)].filter(Boolean).join('\n\n')||undefined
   },
   journal(c) {
     const f=c.f

@@ -160,7 +160,7 @@ export const classes=['work','plain','formal','coast','hill','travel','feast']
 export const base=(k)=>({k,ground:'natural',stripe:'natural',warp:'linen',weft:'linen',weave:'plain',motif:'solid',edge:'plain',fit:'easy',grade:1,number:0,hand:false})
 export const row=(add,group)=>(key,label,hint,cb,disabled='',hours=1,cost={})=>add(key,label,{group,hint,disabled,hours,cost},cb)
 export function brief(r) {
-  return (r.hand?'#'+r.number+' ':'')+book[r.k].name+' · '+r.ground+(r.stripe!=='natural'&&r.stripe!==r.ground?'/'+r.stripe:'')+' '+r.motif+' · '+r.warp+(r.weft!==r.warp?'/'+r.weft:'')+' '+r.weave+' · '+r.fit+' · '+edges[r.edge][0]+' · grade '+r.grade
+  return (r.hand?'#'+r.number+' ':'')+book[r.k].name+' · '+r.ground+(r.stripe!=='natural'&&r.stripe!==r.ground?'/'+r.stripe:'')+' '+r.motif+' · '+r.warp+(r.weft!==r.warp?'/'+r.weft:'')+' '+r.weave+' · '+r.fit+' · '+edges[r.edge][0]+' · grade '+r.grade+(r.mark?' · '+r.mark:'')
 }
 export const fitting={easy:{},close:{speed:1},loose:{haul:1},stage:{speech:1},lined:{warmth:1}}
 export const matBonus={wool:{warmth:1},linen:{},silk:{speech:1},cotton:{vigor:1},hemp:{haul:1},nettle:{stealth:1},hair:{warmth:1}}

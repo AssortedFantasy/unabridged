@@ -1,4 +1,5 @@
 import {book,row,brief,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display} from './book.mjs'
+import {customFee,paidOrder} from './stairs.mjs'
 
 // Measurements track ease at the shoulder, side and hem. Each pinning
 // operation changes two edges. There is always an exact fit in three pins
@@ -67,7 +68,8 @@ function sign(c,i) {
 function deliver(c) {
   const f=c.f,j=f.job,[t,name,k,style,target,ask,text,reward]=jobs[j]
   const r=wardrobe(c).find(x=>x.k===k)
-  const pay=book[k].price+6+(f.tradeEnd==='names'?4:0)+2*r.grade+Number(r.fast)*2+Number(taste(c)>=5)*2
+  const pay=book[k].price+6+(f.tradeEnd==='names'?4:0)+2*r.grade+Number(r.fast)*2+Number(taste(c)>=5)*2-customFee(c)
+  paidOrder(c)
   consume(c,r)
   f.made.push(j)
   f.friends[t]=Math.min(6,(f.friends[t]||0)+2)
