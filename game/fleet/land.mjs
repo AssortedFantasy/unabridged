@@ -164,7 +164,7 @@ export const ground=(c,v,a,b,h)=>{
  const bad=rough.has(b)&&!m.river&&paving===0&&v.type!==1
  const signal=works(c,'signal',b)||rated(v,'signal')||worker.id===5
  const wait=Number(!!w.storm&&!shed)+Number(w.fog&&!signal)+Number(!!ice)+Number(mud)
- const toll=road?.tariff==='high'&&!signal
+ const toll=road?.tariff==='high'&&!signal&&!(m.river&&f.locks)
  const fast=Number(tow)+Number(worker.id===2&&m.river)+Number(paving>=2||worker.level>=3)+rated(v,'pace')+Number(runner)
  const hours=Math.max(1,m.pace+Number(bad)-fast)+wait+Number(toll)
  const wear=1+Number(bad||w.storm&&paving===0)

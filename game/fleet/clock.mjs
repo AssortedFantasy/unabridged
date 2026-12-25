@@ -48,6 +48,7 @@ export const soon=f=>Math.min(...busy(f).map(v=>v.due))
 export function stop(v,reason){
  v.active=false;v.left=0;v.due=0;v.note=reason
 }
+const yardPlatform=(f,at)=>(f.yards[at]?.platform||0)>=2
 const crewBonus=(f,v)=>Number(driver(f,v).level>=2)
 const repairPrice=(c,v)=>Math.max(1,model(v).repair-Number(driver(c.f,v).id===4)-worksAt(c,'forge',v.at))
 export const condition=(c,v,l)=>Math.min(model(v).life,l.path.length-1+1)
@@ -56,7 +57,7 @@ const customerCount=(c,l,v,h)=>{
  const f=c.f,at=l.from,w=f.yards[at],a=stationBonus(c,at)
  const seed=(Math.floor(h/6)+at.length+c.state.seed+v.id)%5
  const used=w?.last===Math.floor(h/6)?w.traffic:0
- return Math.max(0,2+seed+(w?.rank||0)+a+crewBonus(f,v)-used)
+ return Math.max(0,2+Number(f.bells&&w?.rank>0)+seed+(w?.rank||0)+a+crewBonus(f,v)-used)
 }
 export const insCost=(kind,base)=>kind==='none'?0:kind==='club'?Math.max(1,Math.ceil(base/14)):Math.max(2,Math.ceil(base/7))
 const failed=error=>({error})
@@ -126,7 +127,7 @@ export function estimate(c,v,l,h){
      }
    }
  }else text='Empty vehicle'
- const staff=fee(c,v)+Number(b.raise)+Number(b.tired>=4)
+ const staff=Math.max(1,fee(c,v)-Number(yardPlatform(f,v.at)))+Number(b.raise)+Number(b.tired>=4)
  const premium=l.mode==='revenue'||!base?0:insCost(v.cover,base)
  const guard=l.secure?2:0
  const total=staff+premium+guard+repair+cost
@@ -184,7 +185,7 @@ function incident(c,v,h){
  const at=v.at
  if(t.bad||!t.units)return
  if(l.mode==='revenue'){
-    const stop=Math.max(1,10+f.heat*2+(d.kind==='clear'?5:0)-rated(v,'hidden')*4-Number(r.id===6)*5-Number(f.coverup)*3-Number(t.order.secure)*5)
+    const stop=Math.max(1,10+f.heat*2+(d.kind==='clear'?5:0)-rated(v,'hidden')*4-Number(r.id===6)*5-Number(f.coverup)*3-Number(f.signal)*3-Number(t.order.secure)*5)
     if(roll(c,v,3)>=stop)return
     t.bad=true;t.units=0;t.fee=0
     f.heat=Math.min(10,f.heat+3)
@@ -195,7 +196,7 @@ function incident(c,v,h){
  }
  const breakable=(l.mode==='own'||l.mode==='job')&&delicate(c,l.item)
  const weatherLoss=breakable&&(d.wet&&d.exposed||d.hot&&!rated(v,'winter')&&!worksAt(c,'shelter',at))
- const chance=d.risk+Number(r.tired>=4)*6+Number(weatherLoss)*15-Number(l.secure)*30-Number(f.convoy)*4
+ const chance=d.risk+Number(r.tired>=4)*6+Number(weatherLoss)*15-Number(l.secure)*30-Number(f.convoy)*4-Number(f.outman)*2
  if(roll(c,v)>=chance)return
  t.bad=true
  const count=l.mode==='post'?0:Math.max(1,Math.floor(t.units/4))
@@ -216,7 +217,7 @@ function toll(c,v,a,b,h){
  r.runs++
  if(r.tariff==='free'||r.day===Math.floor(h/24))return
  r.day=Math.floor(h/24)
- const take=(r.tariff==='high'?4:2)+Number(r.grade>1)
+ const take=(r.tariff==='high'?4:2)+Number(r.grade>1)-Number(f.outman)
  r.income+=take;f.tolls+=take
  wallet(f,take)
  if(r.tariff==='high')f.revolt++
@@ -284,7 +285,7 @@ function unload(c,v,h){
  v.times++
  f.lastNet=income-t.paid
  r.trips++
- r.tired=Math.min(5,r.tired+1)
+ r.tired=r.raise?0:Math.min(5,r.tired+1)
  if(r.trips%5===0&&r.level<3){
    r.level++
    log(f,v,h,'Driver promoted to grade '+r.level)
