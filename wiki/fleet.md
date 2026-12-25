@@ -39,6 +39,8 @@ To wait for freight, save the incoming line first. On the outgoing draft open **
 
 For **Express bags**, set up mail or common freight legs matching every pair of successive stops before accepting. The deadline starts on acceptance. One eligible bag travels per departure. At each interchange it can change vehicle, including from boat to coach. Late delivery earns a quarter of the fee.
 
+Missed a connection? Once a vehicle has completed the first leg, a registered [mainland post](messenger.md) carrier can **carry one leg per express bag**. Visit the carrier office where the bag is waiting. Sign it out at the main desk and hand it in at the next named carrier office by any route. This uses one hand post space and keeps the original deadline. You can put it back on the same rack if you change your mind. The company collects the fee at the final stop. You still need two different vehicles for credit for a vehicle connection.
+
 Every completed post leg opens a one-way **Passenger connection**. Travel by light relay for a Coach chit, a Road voucher or four personal coin. Collect a chit for every third ordinary mailbag delivered. [The mainland post](messenger.md) and [Post of the Banks](letter.md) can improve the mail fee and express deadlines.
 
 ## The cost of a bad road

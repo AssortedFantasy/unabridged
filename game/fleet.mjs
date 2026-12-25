@@ -5,7 +5,8 @@
 // shed stock from c.state.flags.fleet?.yards?.[place]?.stock?.[item].
 // Only exchange/local's explicit order interface may move wholesale stock.
 import {boardText,boardActions} from './fleet/connections.mjs'
-import {sorting,expressActions,expressScene,countOpen} from './fleet/sorting.mjs'
+import {sorting,expressActions,expressScene,countOpen,expressNote} from './fleet/sorting.mjs'
+import {footPost} from './fleet/hand.mjs'
 import {office,stops,centre,weatherText,vehicle,warehouse,total,name,date} from './fleet/land.mjs'
 import {account} from './fleet/bills.mjs'
 import {clients} from './fleet/bills.mjs'
@@ -110,6 +111,7 @@ export default {
    if(f.page==='home')return [
      total(f)?'Completed '+total(f)+' legs. '+f.units+' units carried. '+f.riders+' passengers.':'First run · Vehicles → Red Jenny → Add a stop → Cloth Market. Save the post leg and add a return. No need to buy goods.',
      busy(f).length?busy(f).map(v=>vehicleLine(c,v)).join('\n'):'All vehicles stopped. The business will only spend on work you authorise.',
+     expressNote(c),
      f.logs.slice(0,3).join('\n'),
      f.under.bond?.loss?'An outside claim awaits your decision.':'',
      f.revolt>=8?'The road committee asks you to hear a deputation.':''
@@ -128,6 +130,7 @@ export default {
    else if(views[f.page])views[f.page][0](c,add)
    else if(routes.includes(f.page))lineActions(c,add)
    else if(f.page!=='log')yardActions(c,add)
+   if(f.page==='home'||f.page==='sort')footPost(c,add)
    const group='Carrier’s office'
    if(f.page!=='home')menu(c,add,'home','Main desk','home','Return to the local office. Discard any unsaved draft.',group,()=>{f.draft=null;f.assign=false})
    if(f.page!=='log'&&f.logs.length)menu(c,add,'log','Read the dispatch book','log','Last 25 entries.',group)
@@ -140,6 +143,7 @@ export default {
    if(!f.started)return
    return [
      busy(f).length?busy(f).length+' lines active, next movement '+date(due(c))+'.':'',
+     expressNote(c),
      f.under.bond?.loss?'Decide an insurance claim.':'',
      f.story.stage>0&&f.story.stage<6?mission(c):!total(f)?'Authorise a first run at any carrier office.':''
    ].filter(Boolean).join(' ')||undefined

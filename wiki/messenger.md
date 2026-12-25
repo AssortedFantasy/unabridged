@@ -46,6 +46,8 @@ You start with two spaces. Add haul, mail and one more at Wild 4. Speed adds up 
 
 Waxed canvas protects or repairs any bag instantly. You can also bind it with cloth, or twine at Craft 3. Binding takes an hour until Craft 5. Stop for roadside incidents if you can spare the time. Deliver three sound bags on time for a warrant. If a bag is tying up space, hand it to a substitute without pay.
 
+Registration also lets you cover a missing leg on a [Common Carrier express](fleet.md). A signed-out express takes one of these spaces. Pick it up and hand it in at carrier offices. It keeps its own deadline and pays the company.
+
 ## Road reports and relief
 
 Use **Exchange road reports** to send news from here to another public stop. One sheaf of bank paper covers it. Lore + reading 5 or printing an issue at [the Little Gull](press.md) waives the cost. When the bulletin lands, roads **into that stop** get one-hour service and its mail-order shop takes a coin off prices. This lasts 24 hours, 36 at Lore + reading 4 or 48 with a forecaster's tablet equipped or the weather network established.

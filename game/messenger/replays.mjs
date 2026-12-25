@@ -1,4 +1,7 @@
+import {sparePlaces} from './bags.mjs'
 const m=(...s)=>s.map(k=>'messenger:'+k)
+const carrier=s=>s.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'fleet:'+k)
+const boat=[m('start'),carrier('@green @market @quay desk fleet car0 dest area2 tofree save home express bag0 accept home fleet car0 send1 untilNext untilNext exit @free desk liftBag0')]
 const start=m('start')
 const sixStops=['go:green','spin','go:market','buy:oil','go:green','go:vine','go:free','go:spire','go:ink','letter:lease','letter:out',
   'go:still','letter:post','go:ink','go:spire','go:free','go:quay','letter:post','go:market','go:green','letter:post',
@@ -8,6 +11,16 @@ const arrival=(n,steps=1)=>[m('bags','bag'+n),Array(steps).fill('messenger:wait'
 const first=[start,arrival(1),'messenger:reply0',arrival(2,2),'go:green','go:market','go:quay',m('book','meetgilly','act1')]
 const window=['go:green','go:market','buy:rope','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
 export const tests=[
+  {name:'No second copy on the next coach',steps:[boat,'fleet:exit',m('book','jobs','take2'),carrier('desk fleet car0 dest tocourt save send1 untilNext exit @court desk dropBag0')],
+    check:c=>{
+      const f=c.state.flags.fleet
+      return f.cash===33&&f.express[0].paid===18&&f.express[0].walked&&sparePlaces(c)===1&&c.done('fleet:foot')&&!c.done('fleet:connection')
+    }},
+  {name:'Restore a through bag to the rack',steps:[boat,carrier('restoreBag0 fleet car0 dest tocourt save send1 dayRun')],
+    check:c=>!c.done('fleet:foot')&&c.state.flags.fleet.express[0].paid===18&&sparePlaces(c)===2},
+  {name:'Walk the middle leg of the nameless issue',steps:[start,
+    carrier('@green @market @quay desk accounts bank10 home fleet car0 dest area2 toink save send1 dayRun dest tospire save dest tofree save dest area0 toquay save home express bag3 accept home fleet car0 send1 untilNext untilNext exit @free @spire desk liftBag3 fleet car0 send1 untilNext untilNext exit @free desk dropBag3 fleet car0 send1 dayRun')],
+    check:c=>c.done('fleet:foot')&&c.state.flags.fleet.express[3].paid===31&&c.state.flags.fleet.express[3].stage===3},
   {name:'Palm writes when the fifth island counter opens',steps:[start,sixStops],
     check:c=>c.done('messenger:six')&&c.f.chats.palm?.stage==='incoming'},
   {name:'Register with six relays already open',steps:[sixStops,'go:green','go:inn',start],

@@ -58,6 +58,10 @@ const exposed=(c,b,w)=>{
 }
 const capacity=c=>2+Math.max(0,c.trait('haul')+c.trait('mail'))+Number(c.rank('wild')>=4)
 const load=f=>f.jobs.reduce((n,b)=>n+jobs[b.kind][3],0)
+// A signed-for carrier express uses the same space as a hand letter. Its
+// destination, deadline and payment stay on the carrier's original docket.
+const express=c=>Number(!!c.state.flags.fleet?.express.some(b=>b.hand))
+export const sparePlaces=c=>capacity(c)-load(c.state.flags.messenger)-express(c)
 export const arrived=c=>c.f.jobs.filter(b=>b.to===c.at)
 const pay=(c,b)=>b.coins+Number(!b.hurt)*3+Number(c.hour<=b.due)*4
 const kit=(c,b)=>b.hurt?'Damaged':b.cover?'Wrapped':shield(c,b)?'Protected':'Exposed'
@@ -145,7 +149,7 @@ export function carry(c,prev) {
 
 export function bagScene(c) {
   const f=c.f
-  if(f.page==='jobs')return load(f)+'/'+capacity(c)+' places. A full bag still lets you finish a round. Carry jobs in person by any means. Each pays a base fee, 4 more for arriving on time, 3 for good condition. Speed adds up to two hours of grace. Damage is checked on arrival at a public stop.\n\n'+
+  if(f.page==='jobs')return (load(f)+express(c))+'/'+capacity(c)+' places. '+(express(c)?'One place for the carrier’s express. Hand it in at the next named carrier office. ':'')+'A full bag still lets you finish a round. Carry jobs in person by any means. Each pays a base fee, 4 more for arriving on time, 3 for good condition. Speed adds up to two hours of grace. Damage is checked on arrival at a public stop.\n\n'+
     f.jobs.map(b=>place(c,b)+' · '+kit(c,b)+' · '+onDay(b.due)).join('\n')
   if(f.page==='incident')return scenes[f.incident]?.slice(0,2).join('\n\n')
   if(f.page==='hand') {
@@ -195,7 +199,7 @@ export function hands(c,add,show) {
     offers(c).forEach((b,i)=>{
       const [name,,,size,type]=jobs[b.kind],locked=f.taken[b.key]
       if(locked)return
-      add('take'+i,place(c,b),{group:'New bags',hours:0,disabled:load(f)+size>capacity(c)?'Need '+size+' free places':'',
+      add('take'+i,place(c,b),{group:'New bags',hours:0,disabled:size>sparePlaces(c)?'Need '+size+' free places':'',
         hint:size+' spaces · up to '+(b.coins+7)+' coin · by '+onDay(b.due)+'. '+rules[type][0]+(b.path.length>1?' Route · '+itinerary(c,b.path):'')},()=>{
         if(f.jobDay!==c.day){f.jobDay=c.day;f.taken={}}
         f.taken[b.key]=true

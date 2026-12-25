@@ -53,7 +53,7 @@ export const specials=[
 export const sorting=()=>specials.map(()=>({stage:0,deadline:0,vehicle:-1,paid:0,done:false,late:false,via:[],attempt:0}))
 export const awaiting=(c,l)=>{
   if(!['common','post'].includes(l.mode))return -1
-  return c.f.express.findIndex((x,i)=>x.deadline&&!x.done&&x.vehicle<0&&specials[i].path[x.stage]===l.from&&specials[i].path[x.stage+1]===l.to)
+  return c.f.express.findIndex((x,i)=>x.deadline&&!x.done&&!x.hand&&x.vehicle<0&&specials[i].path[x.stage]===l.from&&specials[i].path[x.stage+1]===l.to)
 }
 export function boardSack(c,v,l){
  const i=awaiting(c,l)
@@ -65,7 +65,10 @@ export function boardSack(c,v,l){
 }
 export function landSack(c,v,h){
  if(v.load.special===undefined)return 0
- const f=c.f,i=v.load.special,s=specials[i],x=f.express[i]
+ return handover(c,v.load.special,h)
+}
+export function handover(c,i,h){
+ const f=c.f,s=specials[i],x=f.express[i]
  x.vehicle=-1
  x.stage++
  if(x.stage===s.path.length-1){
@@ -80,15 +83,21 @@ export function landSack(c,v,h){
     }
     return x.paid
  }
- if(f.notices)c.log(s.label+' is waiting at '+centre(c,v.at)+' for the connection to '+centre(c,s.path[x.stage+1])+'.')
+ if(f.notices)c.log(s.label+' is waiting at '+centre(c,s.path[x.stage])+' for the connection to '+centre(c,s.path[x.stage+1])+'.')
  return 0
 }
 export const countOpen=f=>f.express.filter(b=>b.deadline&&!b.done).length
 const progress=(c,i)=>{
  const x=c.f.express[i],s=specials[i]
- return x.done?(x.late?'late':'delivered')+' · '+x.paid+' coin':
-   x.deadline?(x.vehicle>=0?'Aboard '+name(c.f.fleet[x.vehicle]):centre(c,s.path[x.stage])+' → '+centre(c,s.path[x.stage+1]))+' by '+date(x.deadline):
-   s.time+'h · '+s.fee+' coin'
+ return x.done?(x.returned?'returned to guard':x.late?'late':'delivered')+' · '+x.paid+' coin':
+   x.deadline?(x.hand?'Carry to the office at '+centre(c,s.path[x.stage+1]):x.vehicle>=0?'Aboard '+name(c.f.fleet[x.vehicle]):centre(c,s.path[x.stage])+' → '+centre(c,s.path[x.stage+1]))+' by '+date(x.deadline)+(x.deadline<c.hour?' · '+(c.hour-x.deadline)+'h late':''):
+   allowance(c,s)+'h · '+s.fee+' coin'
+}
+const allowance=(c,s)=>s.time+Number(c.done('letter:gold')||c.done('messenger:twenty'))*3+Number(c.job==='clock')*2
+export function expressNote(c){
+ const pending=c.f.express.flatMap((x,i)=>x.deadline&&!x.done?[i]:[])
+ const [i]=pending.sort((a,b)=>Number(!!c.f.express[b].hand)-Number(!!c.f.express[a].hand)||c.f.express[a].deadline-c.f.express[b].deadline)
+ return i===undefined?'':specials[i].label+' · '+progress(c,i)+'.'
 }
 const slot=(c,i)=>specials[i].path.map(k=>centre(c,k)).join(' → ')
 export function expressScene(c){
@@ -98,7 +107,7 @@ export function expressScene(c){
        ...f.express.flatMap((x,j)=>x.deadline&&!x.done?[specials[j].label+' · '+progress(c,j)]:[])].join('\n')
  }
  const x=f.express[i],s=specials[i]
- return [s.label+' · '+progress(c,i),slot(c,i),s.request,x.done?(x.late?s.late:s.early):
+ return [s.label+' · '+progress(c,i),slot(c,i),s.request,x.done?(x.returned?'The guard took responsibility for the rest of this journey.':x.late?s.late:s.early):
    'Deliver on time for full pay, one quarter when late. Each intermediate stop must unload. A route that only passes through is not a connection.',
    'Line coverage · '+s.path.slice(1).map((k,j)=>{
      const plans=f.fleet.filter(v=>v.line.some(l=>l.from===s.path[j]&&l.to===k&&['common','post'].includes(l.mode)))
@@ -113,12 +122,11 @@ export function expressActions(c,add){
  }
  const i=f.special,x=f.express[i],s=specials[i],group='Sorting table'
  if(!x.deadline&&!x.done)add('accept','Accept the bag',{hours:0,group,hint:'Start the clock. Drivers take the first eligible bag automatically.'},()=>{
-   const extra=Number(c.done('letter:gold')||c.done('messenger:twenty'))*3+Number(c.job==='clock')*2
-   x.deadline=c.hour+s.time+extra
+   x.deadline=c.hour+allowance(c,s)
    c.log('The lead seal goes on at '+date(c.hour)+'. Due '+date(x.deadline)+'.')
  })
  if(x.deadline&&!x.done&&x.vehicle<0)add('abandon','Return the bag to the postal guard',{hours:1,group,hint:'Give up payment. This dispatch is closed. +2 opposition.'},()=>{
-   x.done=true;x.late=true;f.revolt+=2
+   x.done=true;x.late=true;x.returned=true;x.hand=false;f.revolt+=2
    c.log('The guard puts the bag in his own pack. He crosses out the old time but leaves the date intact.')
  })
  menu(c,add,'express','Other express bags','express')
