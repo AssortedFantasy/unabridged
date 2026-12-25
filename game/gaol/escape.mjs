@@ -18,7 +18,9 @@ function price(c,k){
   const f=c.f
   if(k==='Cell'||k==='Yard'||secret.includes(k))return 0
   const guard=shift(c)===k&&!count(f,'coat')&&c.trait('stealth')<2?1:0
-  if(bypass(c,k))return guard
+  // The footholds come up underneath the shed. You never pass the night
+  // porter, but can still climb out in full view of the washing patrol.
+  if(bypass(c,k)||at(c)==='Flue'&&k==='Wash')return guard
   if(day(c))return guard+Number(k==='Gate'||k==='Book')*Number(!count(f,'coat'))
   return guard+(['Mess','Wash'].includes(k)?1:2)
 }
@@ -30,7 +32,7 @@ export function situation(c){
   if(here==='Shelf')return 'The wind is '+wind(c)+'. Climbing or high for a sail (06–17). Low or falling for the ropes (18–05).'
   if(here==='Loft')return 'Four chains disappear into a haze of heat. The fifth, the return chain, hangs down into a well. The bell ropes come up over the parapet.'
   if(here==='Belly')return 'The names on the lead figures are those of your neighbours. On every coin in every pocket the same man’s head. On every figure a different face.'
-  if(here==='Flue')return 'One ladder to the roof. A slick banister down to the cistern. Across the hole you can see a line of square nails like footholds. On the last of them a scrap of calico.'
+  if(here==='Flue')return 'One ladder to the roof. A slick banister down to the cistern. '+(f.open.nails?'The nails run up to the paving stone in the bleaching shed. '+(shift(c)==='Wash'?'A pair of hobnailed boots goes by overhead.':'The slab is quiet.'):'Across the hole you can see a line of square nails like footholds. On the last of them a scrap of calico.')
   return (day(c)?'Day shift.':'Night · side doors watched.')+' Patrol at '+rooms[shift(c)][0]+' until '+(Math.floor(c.time/3)+1)*3+'.'+(watch(c)&&!bypass(c,here)?' You can always slip back to the yard.':'')
 }
 export function ways(c,add){
@@ -88,7 +90,7 @@ function room(c,add){
       f.open.drain=true;c.log('Eight years of mutton fat, then cold clean air with a touch of copper in it.')
     })
   }
-  if(here==='Flue'&&!f.open.nails)act('nails','Drive the square nails home',{need:{wire:1},hint:'A short cut into the bleaching shed'},()=>{
+  if(here==='Flue'&&!f.open.nails)act('nails','Drive the square nails home',{need:{wire:1},hint:'Bypass the night door into the bleaching shed. The patrol can still see you.'},()=>{
     f.open.nails=true;c.log('A toe on each head and your nose in the monkey’s grip of a clothes peg. From here you can lift a paving stone in the shed.')
   })
   if(here==='Loft'){

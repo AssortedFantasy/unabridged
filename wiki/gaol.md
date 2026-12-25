@@ -47,6 +47,8 @@ Meet survivors at Broken Cups. Supply cloth for anyone still wanted or clear the
 
 ### Ways out
 
+Trace the draught behind the beds with a lamp, Tern’s friendship or Wild plus Sight 3. The flue connects the gallery, cistern and balance house. Drive the nails home with one wire to reach the bleaching shed under the floor. You skip the night door but the patrol can still see you. Check for boots overhead, then come back the same way for a weighing.
+
 | Departure | Method |
 | --- | --- |
 | Dog gate | One pass each from 06 to 17. Mab in the crew makes blanks sufficient. A Seal of remission or Visitor’s seal covers everyone. |

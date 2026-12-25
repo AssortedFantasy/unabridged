@@ -7,6 +7,7 @@ const loft=head+' toWash swipe inside shop makeline close toMill swipe toYard sw
 const door=loft+' dial pull0 pull0 pull0 pull2 turn'
 const tank='convict '+hide+' toYard swipe toMill swipe toYard toMess swipe inside import spoon inside shop makelamp makehook close drain toTank pipe'
 export default [
+  trial('Over the heads of the night porters','convict toYard meetT swipe helpT joinT toMill swipe toYard toCell flue toFlue nails toWash sink toFlue toCell !rest !wait !wait !wait toFlue toWash cart',c=>c.at==='free'&&c.f.out.T==='cart'&&c.f.open.nails&&c.f.pledge.T==='secret'),
   trial('valise','spy inside corrupt silver close toYard swipe toWash swipe inside parcelwork exportgaolCane close out !wear:gaolCane',c=>c.trait('haul')>=2),
   trial('paid','convict piece piece piece release',c=>c.done('gaol:served')),
   trial('visitation',head+' out swear lawdoors',c=>c.f.law.doors),
