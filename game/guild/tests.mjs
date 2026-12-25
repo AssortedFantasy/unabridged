@@ -47,6 +47,8 @@ const reconstruction=[
   g('account petition buildroad'),
 ]
 export const tests=[
+  {name:'Peony keeps the next crew in step',steps:[callout,'go:market','go:guildHouse',g('aid callfen answer neighbours invitegreen next next next')],
+    check:c=>c.f.calls.green.helped==='fen'&&c.f.watch.neighbour==='green'&&c.f.watch.warm},
   {name:'The winter fleet and all thirteen district crews',steps:reconstruction,
     check:c=>c.done('guild:circle')&&c.has('guildColours')&&c.f.calls.rim.safe===4},
   {name:'A joiner lifts the stand',steps:['go:green',Array(13).fill('spin'),'go:market','go:guildHouse',g('sign aid callgreen answer next'),'go:market','go:green',g('wire special')],

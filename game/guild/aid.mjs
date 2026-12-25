@@ -11,6 +11,7 @@ import {
 import {careText,aftercare,local,partners,networkText,citation} from './rebuild.mjs'
 import {personal} from './lives.mjs'
 import {intervention} from './intervention.mjs'
+import {neighbours} from './neighbours.mjs'
 
 const names=s=>s.map((n,i)=>stations[i]+' '+n).join(' · ')
 
@@ -41,7 +42,8 @@ function brief(c){
   const f=c.f,p=places[f.file],r=plan(c,f.file,f.draft),unready=cross(c,r)
   return p.name+' at '+showPlace(c,r.at)+'. '+p.news+'\n\n'+
     'Base work per group — '+names(p.work)+'. First three groups need 2 extra in their respective post. '+p.danger+' −2 '+stations[p.jam]+' on watches 2 and 4 unless shored. '+liveNames(c,r.at)+'\n\n'+
-    (unready.length?'Unavailable — '+list(unready)+'. Revise your crew.':powerLine(c,r))+'\nWeather in 4h — '+describeWeather(c,r,0)+'.\n\n'+danger
+    (unready.length?'Unavailable — '+list(unready)+'. Revise your crew.':powerLine(c,r))+'\nWeather in 4h — '+describeWeather(c,r,0)+'.\n\n'+
+    p.names.map((name,i)=>name+' · '+(i===3?'injured, first in line':'+2 '+stations[i])).join('\n')+'\n'+danger
 }
 export function watchText(c){
   const f=c.f,r=f.watch
@@ -188,6 +190,7 @@ function onCall(c,add){
   if(!r)return
   if(f.band)add('returnWatch','Back to the watch',{hours:0,group:'Relief orders'},()=>{f.band=''})
   if(f.band==='crew')return assign(c,add,r)
+  if(f.band==='neighbours')return neighbours(c,add,r,true)
   if(f.band==='post')return dispatch(c,add,r)
   if(f.band==='onsite'&&r.at===c.at)return field(c,add,r)
   if(f.band==='logs'){
@@ -199,6 +202,7 @@ function onCall(c,add){
   sub(c,add,'post','Send supplies','Use prepared parcels from your inventory.')
   if(c.at===r.at)sub(c,add,'onsite','Field work','Contribute in person using skills and equipment.')
   sub(c,add,'logs','Reports and forecast','Predict the outcome of current orders.')
+  neighbours(c,add,r,false)
   intervention(c,add,r)
   add('next','Wait until watch '+(r.turn+1),{group:'Relief orders',hours:r.next-c.hour,hint:'All ordinary actions advance the clock too.'},()=>{
     c.log('A smudge of grey on the horizon. The runners are coming in.')

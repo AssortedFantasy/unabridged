@@ -32,7 +32,7 @@ Guardians show their next move. Match it to cut force by 4. Feint builds an open
 
 ### Mutual aid
 
-Pick a call and **Forecast all remaining watches** before you commit. Calls stay open. Once you answer, time passes everywhere. Six watches last four hours each. **A second injury kills permanently.** The last group starts injured and gets priority. If you need to change orders on the road, read the relief dispatches.
+Pick a call and **Forecast all remaining watches** before you commit. The forecast names the groups at risk on each watch. Calls stay open. Once you answer, time passes everywhere. Six watches last four hours each. **A second injury kills permanently.** The last group starts injured and gets priority. If you need to change orders on the road, read the relief dispatches.
 
 | After watch | Who suffers an injury |
 | --- | --- |
@@ -47,6 +47,8 @@ Pack before you answer. Lanterns, slings and field kitchens add 6 work at their 
 Every district has a special rescue you can use once. Check **Local help** in the dispatches. A local ally or related keepsake lets you organise it remotely. Otherwise go in person with rank 5 in the district’s skill. At the Last Court, for example, you can order a pause that prevents all injuries at the next deadline.
 
 Collect pay in **House reports and service awards**. After 24 hours, fund reconstruction at the guild or visit the site and save 5 coin. Stranded people can be brought home on site. Read a member’s letter in their **Service book**. Six credits qualify them for a post. On the road, ask them for an escort to gain their post’s bonuses.
+
+Each district has a potential volunteer among the people in danger. Check the report after the watch. Saving that group or bringing them home later unlocks **Ask former patients for help** on future calls. Invite one group per call, once in their lives. Their skills vary. Peony the piper can keep a tired crew in step for a whole rescue. The three barge women can get everyone waiting at Carry through the cordon at once.
 
 ## Connections
 

@@ -155,9 +155,11 @@ function conclude(c,r,dry=false){
 export function forecast(c,source){
   const r=structuredClone(source),lines=[]
   while(active(r).length&&r.turn<6){
+    const before=r.cases.map(p=>p.place===4?2:p.hit)
     conclude(c,r,true)
     const {summary}=outcome(r)
-    lines.push('Watch '+r.turn+' · '+r.weather.at(-1)+' · '+summary+'.')
+    const danger=r.cases.filter(p=>p.place===4?before[p.id]!==2:p.hit&&!before[p.id])
+    lines.push('Watch '+r.turn+' · '+r.weather.at(-1)+' · '+summary+'.'+danger.map(p=>' '+label(r,p)+(p.place===4?' lost.':' injured.')).join(''))
   }
   return lines.join('\n')+'\n\n'+r.cases.map(p=>describe(r,p)).join('\n')
 }

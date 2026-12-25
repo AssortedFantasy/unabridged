@@ -9,6 +9,7 @@ import {stations} from './kit.mjs'
 import {units} from './stores.mjs'
 import {branches,houses,roads,echoes} from './watch.mjs'
 import {personal} from './lives.mjs'
+import {offer} from './neighbours.mjs'
 
 const awards={
   wild:['Lost paths','guildLamp','Finder’s storm lamp','offhand',{sight:3,wild:1,rain:2},['angle:folio','nomad:race','pack:kin','hunt:first'],
@@ -33,11 +34,17 @@ function honours(c){
     return k+' · '+(c.done('guild:award'+k)?'awarded':contribution(c,k)+' visits'+(credit?' · known for '+c.state.marks[credit].title:''))
   }).join('\n')
 }
+function roll(c){
+  const reports=Object.values(c.f.calls)
+  const total=key=>reports.reduce((n,r)=>n+r[key],0)
+  const later=reports.reduce((n,r)=>n+(r.reunited?r.left:0),0)
+  return total('safe')+' groups safe on the day, '+later+' brought home later, '+(total('left')-later)+' still stranded, '+total('lost')+' lost.'
+}
 export function networkText(c){
   if(c.f.page==='citation')return 'For a citation, work in person with that skill at three different calls. A related deed elsewhere counts for two calls. Skills used on the ground are recorded when a watch ends.\n\n'+honours(c)
   return 'District relief · '+branches(c).length+'/'+ids.length+' rebuilt. '+houses(c).length+' hostels, '+roads(c).length+' travelling crews.\n'+
     stations.map((s,i)=>s+' +'+echoes(c,i)).join(' · ')+'. Each travelling crew adds one work at its post every watch (limit two per post). Hostels have daily provisions.\n\n'+
-    (Object.keys(c.f.calls).length?'Choose a report for pay, correspondence and construction. The work can be funded from here or organised on site.':'Answer a call, then come back here for the report.')
+    (Object.keys(c.f.calls).length?roll(c)+' Choose a report for pay, volunteers and construction.':'Answer a call, then come back here for the report.')
 }
 export function citation(c,add){
   link(c,add,'network','District reports','network')
@@ -64,7 +71,7 @@ export function partners(c,add){
 export function careText(c,at){
   const a=c.f.calls[at],p=places[at]
   return a.account+'\n'+(a.reunited?'All the stranded people have since come home. ':'')+(a.remembered?'The names were read out on site. ':'')+
-    'Service · '+list(a.crew)+'.\n\n'+(a.scheme?p[a.scheme==='road'?'away':'home']:a.due>c.hour?'Return in '+(a.due-c.hour)+'h for a rebuilding petition.':p.next)
+    'Service · '+list(a.crew)+'.\n'+offer(a)+'\n\n'+(a.scheme?p[a.scheme==='road'?'away':'home']:a.due>c.hour?'Return in '+(a.due-c.hour)+'h for a rebuilding petition.':p.next)
 }
 function resolve(c,a,scheme){
   const p=places[a.at]
@@ -79,7 +86,8 @@ function resolve(c,a,scheme){
   }
   if(branches(c).length===ids.length){
     c.mark('circle','Found a place for every district in the relief league')
-    c.log('They come in walking boots and velvet slippers and barn coats and naval uniform. It takes till midnight for every name to be read. It takes the rest of the night to hear which of them folks used to be called at home. When you open the shutters every house on the green has a table set outside and people waiting to take your place.')
+    const lost=Object.values(c.f.calls).flatMap(r=>r.last.map(i=>places[r.at].names[i]))
+    c.log('They come in walking boots and velvet slippers and barn coats and naval uniform. It takes till midnight for every name to be read. '+(lost.length?'At the first name nobody answers to, '+lost[0]+', Avice shuts the book. For a moment you think she’s finished. Then she goes back to the beginning and reads the whole thing at half the speed.':'It takes the rest of the night to hear which of them folks used to be called at home.')+'\n\n'+roll(c))
     c.give('gem',5)
   }
 }
