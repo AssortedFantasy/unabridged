@@ -5,6 +5,7 @@
 // IDs bake/spin/wood/herb/fish/salt/oil/ore. core:priority, core:routes.
 import {places as workshops,goods as products,initWork,workScene,workChoices,workJournal,bonus,shift,panTick} from './core/work.mjs'
 import {replays} from './core/replay.mjs'
+import {boar,rewards,initSupper,innScene,innActions,innJournal,recognition,room} from './core/boar.mjs'
 const places = {
   inn: {
     name: 'The Fox and Firkin', links: ['green'],
@@ -286,12 +287,12 @@ function groveJournal(c) {
     return 'In Hartwood, grow the three oaks to open a door. '+door+'.'
 }
 export default {
-  id:'core', title:'Brackenford', places:{...places,...workshops}, items:{...items,...products},
+  id:'core', title:'Brackenford', places:{...places,...workshops,[room]:boar}, items:{...items,...products,...rewards},
   guide:{at:'green',text:'Work a shift, learn a trade, or ask the saucepan knight about three oaks in Hartwood.'},
-  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0,...initWork()}),
-  scene:c=>workScene(c)||scene(c),
-  journal:c=>[groveJournal(c),workJournal(c)].filter(Boolean).join(' '),
-  bonuses:bonus,after:shift,tick:panTick,
+  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0,supper:initSupper(),...initWork()}),
+  scene:c=>[workScene(c)||scene(c),innScene(c)].filter(Boolean).join('\n'),
+  journal:c=>[groveJournal(c),workJournal(c),innJournal(c)].filter(Boolean).join(' '),
+  bonuses:bonus,after(c,a) {shift(c,a);recognition(c,a)},tick:panTick,
   actions(c, add) {
     if (c.hp < c.maxHp && c.has('bread')) add('eat:bread', 'Eat bread (+4 health)', {
       group:'Essentials', hours:0, cost:{bread:1},
@@ -308,6 +309,7 @@ export default {
     if (c.at === 'market') trade(c, add)
     work(c, add)
     workChoices(c,add)
+    innActions(c,add)
     coppice(c, add)
     if (c.at === 'green' && c.f.mail) add('deliver','Deliver the letters to Beck',{group:'On the green'},()=>{
       c.f.mail = false

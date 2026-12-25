@@ -14,7 +14,17 @@ const steelyard=i=>c=>{
   const d=n-3*Math.round(n/3)
   return d?'mill:w'+i+(d+1):'wait'
 }
+const seat=k=>['go:coreBoar',{id:'boar:name',answer:'Old Seven'},'boar:seat'+k]
+const tax=['boar:show','boar:duty']
+const witness=['boar:ask','boar:labour']
 export const replays=[
+  {name:'Outeat the other army',steps:[seat('mouth'),'boar:match',...[0,3,8,9,13].map(n=>'boar:eat'+n),'go:inn',green,'bake'],
+    check:c=>c.done('core:mouth')&&c.has('coreHare')&&c.f.supper.alias==='Old Seven'},
+  {name:'An agreed divorce and an invitation',steps:[seat('kiss'),'boar:meet','go:inn',green,witness,market,witness,green,'go:inn','go:coreBoar',
+    'boar:toast','boar:stage','boar:dance1','boar:stay'],
+    check:c=>c.done('core:kiss')&&c.f.supper.date==='Dar'&&c.has('coreGarter')},
+  {name:'One main and three taps',steps:[seat('tun'),'boar:start','go:inn',green,tax,market,tax,quay,tax,market,green,'go:inn','go:coreBoar','boar:cash'],
+    check:c=>c.done('core:tun')&&c.done('core:square')&&c.has('coreKey')},
   {name:'Beck’s night shift and a consignment to the kitchens',steps:[oven,sign,green,'bake',market,'go:coreYard',
     'yard:cart','cart:loadcoreHare','cart:loadcoreHare','cart:dispatch','cart:go2','cart:wait','cart:bill','yard:call','yard:leave'],
     check:c=>!c.f.calling&&c.f.bookings[2]===1&&c.has('bread',4)&&c.f.piece.bake.shifts===1},
