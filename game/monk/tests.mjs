@@ -32,3 +32,9 @@ tests.push(
 
 
 
+export const school=['go:mkYard','go:mkFerry',
+  m('bridge pupil0 admit0 pupil1 admit1 pupil2 admit2 pupil0 assign1 pupil1 assign0 pupil2 assign2 tide'),
+  m('pupil0 crew1 pupil1 crew0 answer pupil0 crew1 pupil2 crew2 answer pupil1 crew0 pupil2 crew2 answer tide'),
+  m('pupil0 crew1 pupil1 crew0 pupil2 crew2 answer tide pupil0 assign0 pupil1 assign1 pupil2 assign1 tide'),
+  m('pupil0 care1 roll pupil1 care0 roll pupil2 care1 pass schoolpay'),'go:mkYard','go:mkHall']
+tests.push({name:'the other oar',steps:[door,arts(2),school],check:c=>c.has('mkBoat')&&c.has('mkBook')&&c.f.scholar===2})
