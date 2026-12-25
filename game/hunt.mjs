@@ -169,11 +169,7 @@ function house(c,add) {
   if(f.page==='book')for(const [id,[name,text]]of Object.entries(lessons))add('read'+id,name,{hours:0},()=>c.log(text))
   if(f.page!=='home')open('home','Back to Ulla','home')
 }
-const tests=[
-  {name:'The first iron point',steps:['go:green','go:market','go:pass','go:huntLodge','hunt:board','hunt:rangeFold','hunt:writsow','hunt:start',
-    ...[0,1].map(i=>c=>'hunt:trail'+c.f.h.order[i]),'hunt:blind','hunt:open1','hunt:strike0','hunt:strike0','hunt:butcher'],
-    check:c=>c.has('huntHorn',3)&&c.done('hunt:first')}
-]
+import {tests} from './hunt/routes.mjs'
 export default {
   id:'hunt',title:'The Long Kennel',places,items:stockItems,
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
@@ -194,3 +190,4 @@ export default {
   },
   tests
 }
+

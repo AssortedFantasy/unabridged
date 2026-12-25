@@ -1,0 +1,35 @@
+import {beasts,countries} from './beasts.mjs'
+
+const toLodge=['go:green','go:market','go:pass','go:huntLodge']
+const tracks=[0,1].map(i=>c=>'hunt:trail'+c.f.h.order[i])
+const fromHouse=['hunt:board','hunt:rangeFold']
+const track=id=>['hunt:writ'+id,'hunt:start',tracks]
+const sow=[track('sow'),'hunt:blind','hunt:open1','hunt:strike0','hunt:strike0','hunt:butcher']
+const walk=(...actions)=>actions.map(id=>'hunt:'+id)
+function dodge(c) {
+  const h=c.f.h,b=beasts[h.id],m=b.moves[h.beat%b.moves.length]
+  const safe=[0,1,2].filter(i=>!m.zones.includes(i)&&!(b.trait==='choir'&&i===1))
+  const next=safe.sort((a,b)=>Math.abs(a-h.pos)-Math.abs(b-h.pos))[0]
+  if(h.snare||next===undefined||next===h.pos||(Math.abs(next-h.pos)===2&&h.wind<(b.home==='Fold'?3:2)))return 'hunt:block'
+  return 'hunt:move'+next
+}
+function release(id) {
+  const b=beasts[id]
+  const pos=[0,1,2].find(i=>!b.moves[0].zones.includes(i))
+  const beats=3+Math.floor(b.slot/2)+Number(id==='ringmaster')*3
+  return [track(id),'hunt:open'+pos,Array(beats).fill(dodge),'hunt:cradle','hunt:free']
+}
+export const circuit=Object.values(countries).flatMap(({id,pack},i)=>[
+  i?'hunt:board':[],'hunt:range'+id,pack.map(k=>['rest',release(k)])])
+export const tests=[
+  {name:'The first iron point',steps:[toLodge,fromHouse,sow],
+    check:c=>c.has('huntHorn',3)&&c.done('hunt:first')&&c.f.stocks.sow===1},
+  {name:'Quiet hands in every range',steps:[toLodge,'hunt:board',circuit],
+    check:c=>c.has('huntMilk',30)&&Object.keys(c.f.records).length===30&&c.f.season===10&&c.done('hunt:crownLoft')},
+  {name:'A rest loses the hunt',steps:[toLodge,fromHouse,track('pin'),'hunt:open0','rest'],
+    check:c=>!c.f.h&&c.at==='huntLodge'&&!c.done('hunt:first')},
+  {name:'Break, render, equip',steps:[toLodge,fromHouse,track('sow'),walk('open1','aim0','strike0','aim1','block','strike0','strike0','block','strike0','render','home','arms','forgesaw','wearhide')],
+    check:c=>c.has('oil',3)&&c.f.weapon==='saw'&&c.f.coat==='hide'},
+]
+
+

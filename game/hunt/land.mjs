@@ -20,7 +20,7 @@ export function forecast(f,land) {
   return pack.map((id,i)=>{
     const foods=diets[i].map(j=>count(f,pack[j]))
     const enemies=pack.filter((k,j)=>diets[j].includes(i))
-    const high=enemies.some(k=>count(f,k)>=3), quiet=enemies.every(k=>count(f,k)<2)
+    const high=enemies.some(k=>count(f,k)>=3), quiet=enemies.length>0&&enemies.every(k=>count(f,k)<2)
     let shift=Number(foods.some(n=>n>=3)||quiet)-Number(high||foods.every(n=>n<=1))
     if(!count(f,id))shift=0
     if(f.rangers?.[land]===id)shift=Math.sign(2-count(f,id))
@@ -99,4 +99,5 @@ export function settlement(c,add,done) {
     }
   }
 }
+
 

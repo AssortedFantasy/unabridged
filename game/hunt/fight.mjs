@@ -1,5 +1,5 @@
 import {beasts,countries} from './beasts.mjs'
-import {arms,coats,packs,ranges,describe,rank} from './arms.mjs'
+import {arms,packs,ranges,describe,rank} from './arms.mjs'
 
 // Modifiers are displayed in the same preview used by the resolver. A round is
 // player footwork → stroke → beast's answer → ongoing effects → capture window.
@@ -81,7 +81,7 @@ export function fightScene(c) {
   const parts=b.anatomy.map(({name},i)=>name+' '+(h.parts[i]||'broken')).join(', ')
   return `${b.name} · ${h.hp}/${h.max} life · ${parts}. ${traits[b.trait]}\n\n`+
     (m.quiet?'':m.text+' ')+line(h,m)+' Next in rotation — '+line(h,threat(h,1))+
-    `\n\nYou are ${ranges[h.pos]}, aiming at the ${target(h)}. Breath ${h.wind}/${maxWind(f)}. ${left(h)} beats before escape.`+
+    `\n\nYou are ${ranges[h.pos]}, aiming at the ${target(h)}. Breath ${h.wind}/${maxWind(f)}. Beat ${h.beat+1}, ${left(h)} left. ${countries[b.home].hazard}`+
     (active.length?' Active — '+active.join(', ')+'.':'')+
     `\n\nCapture · ${h.reads}/${h.need} readings. `+(able(h)?'Ready.':'Dodge or fully block unbroken attacks. '+
     (h.known.length<2?'Still need '+[0,1].filter(i=>!h.known.includes(i)).map(i=>target(h,i)).join(' and ')+'.':'Both parts read.'))+
@@ -186,7 +186,7 @@ function answer(c,hit) {
       let effect=''
       if(m.status&&f.coat!=='wax'){
         if(m.status==='sap')wind(f,-3)
-        else h[m.status]=['burn','bleed'].includes(m.status)?2:1
+        else h[m.status]=(['burn','bleed'].includes(m.status)?2:1)+Number(b.home==='Root')
         effect=' You '+wounds[m.status]+'.'
       }
       if(!h.locked)h.pos=step(h,m.push==='+'?1:m.push==='-'?-1:0)
@@ -208,6 +208,9 @@ function answer(c,hit) {
   }
   if(!c.hp||h.hp<=0)return
   if(t==='spool'&&h.parts[1]&&!h.locked)h.pos=0
+  if(b.home==='Lime'&&!h.wind){c.hurt(2);c.log('Salt stings your throat. You lose 2 health.')}
+  if(b.home==='Scree'&&h.beat%3===2&&!h.locked){h.pos=step(h,1);c.log('An updraft lifts you off your feet.')}
+  if(b.home==='Loft'&&h.beat%4===3&&!h.locked){h.pos=1;c.log('You duck under a beam and find yourself back at reach.')}
   if((t==='weaver'&&h.pos===h.prev)||(t==='storm'&&h.pos===2)){
     const n=t==='weaver'?4:2
     c.hurt(n);c.log('The air crackles. You lose '+n+' health.')
@@ -225,7 +228,7 @@ function answer(c,hit) {
 
 
 export function fight(c,add,finish,flee) {
-  const f=c.f,h=f.h,b=beasts[h.id],m=threat(h)
+  const f=c.f,h=f.h,b=beasts[h.id]
   function option(id,label,group,hint,disabled,fn,cost={}) {
     add(id,label,{group,hint,disabled,hours:0,cost},fn)
   }
@@ -258,8 +261,9 @@ export function fight(c,add,finish,flee) {
       a.disabled,round(()=>strike(c,a),a))
   }
   const guard=6+Number(c.rank('blade')>=3)+Number(f.meal==='broth')
-  option('block','Hold guard','Footwork','Block '+guard+' here. Recover 2 breath.','',round(()=>{
-    h.shield=guard;wind(f,2);c.log('You take the weight on your back foot.')
+  const recover=b.home==='Reed'&&!h.pos?0:2
+  option('block','Hold guard','Footwork','Block '+guard+' here. Recover '+recover+' breath.','',round(()=>{
+    h.shield=guard;wind(f,recover);c.log('You take the weight on your back foot.')
   }))
   for(const pos of [0,1,2])if(pos!==h.pos) {
     const roll=Math.abs(pos-h.pos)>1
