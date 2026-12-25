@@ -62,7 +62,7 @@ The flags show allowed heights after applying your move and the wind. Starting a
 
 Give the girl the finish for a route from the Blue Stair to the exchange that costs a gull feather per trip. Land together to teach flying at the Velvet Border.
 
-The open race changes each day. Set down and try again to race your fastest flight gate by gate. Touch the post to claim four coin for a tie and one more per beat ahead, up to eight coin. You can retry before collecting. Only the first purse of the day pays. The old route keeps its own best time and pays no purse.
+The open race changes each day. **Race again from the roof** lets you retry the same course against your fastest flight, gate by gate. Touch the post to claim four coin for a tie and one more per beat ahead, up to eight coin. You can retry before collecting. Each day’s course pays once. If you rest mid-flight, you can still claim yesterday’s purse before starting today’s race. The old route keeps its own best time and pays no purse.
 
 ### Bram’s dinner
 

@@ -38,6 +38,9 @@ function run(c,custom) {
 const data=(a,i)=>a.custom?a.track[i]:gates[i].slice(1,4)
 // Old saves may have a flight in progress without splits. Finish it as usual.
 const best=(f,a)=>a.custom?f.openCourse?.day===a.day&&f.openCourse?.best:f.oldBest
+// A night may span days. Each purse belongs to the course that was flown,
+// even if the player rests between gates or before touching the post.
+const raceDay=(c,a)=>a.day??c.f.openCourse?.day??c.day
 const course=a=>gates.slice(a.i).map(([name],j)=>{
   const [w,l,h]=data(a,a.i+j)
   return name+' '+l+'–'+h+' (wind '+shown(w)+')'
@@ -46,9 +49,10 @@ export function scene(c) {
   const f=c.f,a=top(f).kite
   if(!a) return outcome(f,'G')?'Two bits of red wool lie side by side on the tiles. The flags are being reset for the open race.':'The blue flags above the course show the opening at each gate. Before you push off, check the course with Sash.'
   const ghost=best(f,a)
-  if(a.i===7)return 'Finish · '+a.t+' beats. The other kite needs '+a.par+'.'+(ghost?' Your best here is '+ghost[6]+'.':'')+(a.t>a.par?' Too late. Try again.':!a.custom&&outcome(f,'G')?' Practice flight complete.':' You can call the result.')
+  const date=a.custom?'Open race · Day '+raceDay(c,a)+(f.lastRace===raceDay(c,a)?' · Purse collected.':' · Purse unclaimed.')+'\n':''
+  if(a.i===7)return date+'Finish · '+a.t+' beats. The other kite needs '+a.par+'.'+(ghost?' Your best here is '+ghost[6]+'.':'')+(a.t>a.par?' Too late. Try again.':!a.custom&&outcome(f,'G')?' Practice flight complete.':' You can call the result.')
   const split=ghost?' Your best flight reached the next gate in '+ghost[a.i]+' beats.':''
-  return 'Gate '+(a.i+1)+'/7 · Height '+a.z+' · '+a.t+' beats · Rival finishes in '+a.par+'.'+split+'\n'+course(a)+'\nAdd wind and your move to your height. Fit the opening, including either end. Fewer beats wins. A tie counts. All flight actions show the landing height.'
+  return date+'Gate '+(a.i+1)+'/7 · Height '+a.z+' · '+a.t+' beats · Rival finishes in '+a.par+'.'+split+'\n'+course(a)+'\nAdd wind and your move to your height. Fit the opening, including either end. Fewer beats wins. A tie counts. All flight actions show the landing height.'
 }
 export function actions(c,add) {
   const f=c.f,n=top(f),a=n.kite
@@ -67,14 +71,16 @@ export function actions(c,add) {
   choose('land','Set down on the roof',a.i<7?'Abandon this flight.':a.t<=a.par&&(a.custom||!outcome(f,'G'))?'Leave without calling the result.':'Return to the start.',()=>{
     delete n.kite;c.log('You pull the red cord. The city rolls underneath you like cloth on a bolt until the infirmary is in the right place.')
   })
+  if(a.i&&(!a.custom||raceDay(c,a)===c.day))choose('retry','Race again from the roof','Discard this attempt and start at height 3. Keep your best splits.',()=>run(c,a.custom))
   if(a.i===7) {
     if(a.t>a.par) return
     if(a.custom) {
-      choose('purse','Touch the post',f.lastRace===c.day?'Record your margin. Today’s purse is gone.':'Collect '+(4+Math.min(4,a.par-a.t))+' coin. One purse per day. You can retry before collecting.',()=>{
+      const day=raceDay(c,a)
+      choose('purse','Touch the post',f.lastRace===day?'Record your margin. This course’s purse is gone.':'Collect '+(4+Math.min(4,a.par-a.t))+' coin for day '+day+'. One purse per course.',()=>{
         const by=a.par-a.t
         let text='Sash puts your time up in grease on the slates.'
-        if(f.lastRace!==c.day){
-          f.lastRace=c.day
+        if(f.lastRace!==day){
+          f.lastRace=day
           c.give('coin',4+Math.min(4,by))
           text+=' In your sleeping hand you find '+(4+Math.min(4,by))+' winding pennies.'
         }

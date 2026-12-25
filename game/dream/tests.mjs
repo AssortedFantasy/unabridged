@@ -37,6 +37,10 @@ export default [
     return !offered&&!top(c.f).borrowed
   }},
   {name:'Race your shadow',steps:steps(road,kite,'touch open hold steep skim rise hold plunge hold purse open hold steep skim rise hold plunge skim purse'),check:c=>c.f.oldBest[6]===12&&c.f.openCourse.best[6]===13&&c.f.record===1&&c.count('coin')===16},
+  {name:'Yesterday’s flags cannot pay twice',steps:steps(road,kite,'touch open hold steep skim rise hold plunge hold purse open hold retry hold steep skim rise hold plunge skim rest rest rest purse open'),
+    check:c=>c.f.lastRace===1&&c.count('coin')===16&&c.f.openCourse.day===2&&top(c.f).kite.i===0},
+  {name:'Yesterday’s unpaid purse survives a rest',steps:steps(road,kite,'touch open hold steep skim rise hold plunge skim rest rest rest purse open'),
+    check:c=>c.f.lastRace===1&&c.count('coin')===17&&c.f.openCourse.day===2},
   {name:'The old vice',steps:steps('path:past path:pastmill',road,'visitT lend granny smile wake echo returnDay'),check:c=>c.f.gifts.T&&c.f.returned&&c.has('dmIvory')},
   {name:'The atlas',steps:steps('path:past path:pastchart',road,'visitG lend wake echo keepDay visitT RDR underD breakIn chalk towash draw tohall getwax jump'),check:c=>top(c.f).room==='wash'&&top(c.f).hand==='wax'},
   {name:'Mrs Batt’s glass',steps:steps(road,'visitT GTD keepR wake visitD RGT keepD wake bench sewdmLoop wear:dmLoop visitR route tow tow tow dispatch wake'),check:c=>c.f.posted&&c.wears('dmLoop')},
