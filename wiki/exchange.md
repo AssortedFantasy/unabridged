@@ -76,6 +76,7 @@ An incident at either end of a road costs six hours. Six units of traffic add an
 - [The Five Mouths](road.md) trades through Windward. The common carriers can move goods between your wagon and bag.
 - [The Tower of Babel](tower.md) trades through Ibis Gate. Open Gate workshops to bring in materials and send goods out at harvest.
 - [The House in the Grass](nomad.md) lets you take supplies through the cinder. Markets outside the story set the terms for livestock contracts.
+- [No Extension](ruinous.md) lets you pledge a workplace for credit on the private floor. Shifts stop immediately. If you buy a replacement in that yard, the pledged workplace goes to auction on release. Check the auction figure before replacing it.
 - Actions as far apart as bringing a fish market back afloat, opening the post to the old wood and restoring the Pale Reach's bees affect daily supply. Check the district report for named changes and quantities.
 
 ## Spoilers

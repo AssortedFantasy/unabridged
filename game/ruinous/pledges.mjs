@@ -1,9 +1,10 @@
 // Escrow only. An explicit pledge removes exactly the named asset. This is
 // the only place the floor takes player property from other adventures.
 // Never assume an earlier campaign is started. Crossovers may be declined.
-import {yard,ports,portName,short,prices,stake,join,free,collateral,num,say} from './model.mjs'
+import {yard,ports,portName,short,prices,stake,recovery,join,free,collateral,num,say} from './model.mjs'
 import {transfer} from '../exchange/local.mjs'
 import {all} from '../exchange/goods.mjs'
+import {costOf} from '../exchange/works.mjs'
 
 const lot=(kind,label,value,details={})=>({kind,label,value,...details})
 export const ledgers=['Company','Stores','Caravan','Household','Babel']
@@ -12,8 +13,12 @@ function offers(c,which){
   const rows=[]
   if(which===0){
     for(const p of ports)for(const work of x.towns[p].works){
-      const value=14+prices[work.k]+work.level*12+(work.master?9:0)+(c.past==='mill'?12:0)
-      rows.push(lot('work',portName(p)+' · '+short(work.k)+' works',value,{p,k:work.k}))
+      // A millwright's reputation improves credit, not the price at auction.
+      // Buying a duplicate while the deed is pledged must cost more than the sale.
+      const base=14+prices[work.k],extra=work.level*12+(work.master?9:0)
+      const value=base+extra+(c.past==='mill'?12:0)
+      const sale=Math.min(base,Math.floor(costOf(p,work.k)*0.8))+extra
+      rows.push(lot('work',portName(p)+' · '+short(work.k)+' works',value,{p,k:work.k,sale}))
     }
     for(const [i,m] of x.merchants.entries())if(m.share)rows.push(lot('share',['Pell boats','Pit train','Blue bales'][i]+' quarter share',24+i*6,{i}))
   }
@@ -95,13 +100,14 @@ export function restore(c,a){
     case 'herd': state.nomad[a.k]+=a.n;break
     case 'city': state.tower[a.k]+=a.n;break
   }
-  if(replaced)c.f.cash+=a.value
-  say(c,replaced?'No place to return '+a.label+'. Auction value credited '+a.value+'.':'Released · '+a.label+'.')
+  if(replaced)c.f.cash+=recovery(a)
+  say(c,replaced?'No place to return '+a.label+'. Auction value credited '+recovery(a)+'.':'Released · '+a.label+'.')
 }
+const figures=a=>a.value+' cover'+(a.value!==recovery(a)?' · '+recovery(a)+' at auction':'')
 export function pledgeText(c){
   const f=c.f,list=offers(c,f.category)
   return 'Custody '+num(stake(f))+' · '+f.liens.length+'/12 lots. Sold in this order to cover deficits.\n'+
-    (f.liens.map((a,i)=>(i+1)+'. '+a.label+' · '+a.value).join('\n')||'Nothing held.')+
+    (f.liens.map((a,i)=>(i+1)+'. '+a.label+' · '+figures(a)).join('\n')||'Nothing held.')+
     '\n\n'+ledgers[f.category]+' · '+list.length+' available. '+[
       'Shifts and dividends cease at once. Returned works are closed. If you already bought a replacement, the lender pays the auction figure instead.',
       'Withdraw up to twelve units from one private bay. These are unavailable for freight or production until released.',
@@ -116,7 +122,7 @@ export function pledge(c,add){
     f.category=i;f.slice=0;c.log('I turn to the '+label.toLowerCase()+' register.')
   })})
   for(const [i,a] of rows.slice(start,start+6).entries()){
-    add('pledge'+i,'Pledge '+a.label+' · '+a.value,{group:'Transfer to lender',hours:0,disabled:f.liens.length>=12?'Vault full':'',hint:'Removes this asset now. On default it can be sold permanently.'},()=>{
+    add('pledge'+i,'Pledge '+a.label+' · '+figures(a),{group:'Transfer to lender',hours:0,disabled:f.liens.length>=12?'Vault full':'',hint:'Removes this asset now. On default it can be sold permanently.'},()=>{
       lodge(c,a);f.slice=0
     })
   }

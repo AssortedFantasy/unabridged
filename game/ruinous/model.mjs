@@ -113,6 +113,8 @@ export function means(c){
   return {name,tier,real,works,voice,line,max,fee,rate:rate-Number(c.past==='court')+Math.min(f.failures,6)}
 }
 export const stake=f=>f.liens.reduce((n,v)=>n+v.value,0)
+// Earlier loans promised the full custody value on sale. Honour those slips.
+export const recovery=lot=>lot.sale??lot.value
 export const scandal=f=>f.dirt.reduce((n,v)=>n+v.charge,0)
 export const shares=f=>f.trusts.reduce((n,v)=>n+Math.floor(v.price*v.stock*0.5),0)
 export const exposure=f=>f.lines.reduce((n,v)=>n+Math.abs(v.owned)*v.mark,0)
@@ -130,12 +132,12 @@ export const outstanding=f=>f.options.reduce((n,w)=>n+(w.n<0?-w.n*intrinsic(w,f.
 export const maintenance=f=>Math.ceil(exposure(f)*0.6/f.ratio)+writer(f)
 export const need=f=>Math.ceil(exposure(f)/f.ratio)+writer(f)
 // Cover excludes expected gains, doubtful IOUs and uncalled fraud proceeds.
-// Margin lenders credit 50% of shares, 100% of pledged liquidation value
+// Margin lenders credit 50% of shares, 100% of pledged cover
 // and the unsecured portion of a signed loan until its exact expiry.
 export const collateral=f=>f.cash+stake(f)+shares(f)-outstanding(f)
 export const free=f=>collateral(f)-need(f)
 export const drawable=f=>Math.max(0,Math.min(f.cash,free(f),f.cash-f.note-need(f)))
-export const paperValue=f=>f.cash+stake(f)+f.trusts.reduce((n,v)=>n+v.stock*v.price,0)+f.options.reduce((n,w)=>n+w.n*intrinsic(w,f.lines[w.i]),0)-f.note-f.arrears
+export const paperValue=f=>f.cash+f.liens.reduce((n,v)=>n+recovery(v),0)+f.trusts.reduce((n,v)=>n+v.stock*v.price,0)+f.options.reduce((n,w)=>n+w.n*intrinsic(w,f.lines[w.i]),0)-f.note-f.arrears
 export const active=f=>!!(f.note||f.liens.length||f.options.length||f.dirt.length||f.bids.length||f.debts.length||f.lines.some(v=>v.owned||v.stack||v.borrow||v.watch)||f.trusts.some(t=>t.stock))
 export function balance(c){
   const f=c.f

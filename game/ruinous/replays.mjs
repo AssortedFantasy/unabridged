@@ -9,7 +9,9 @@ const money=n=>[exchange,'exchange:accounts',Array(n).fill('exchange:porter'),'e
 const order=(key,value)=>({id:'ruinous:'+key,answer:String(value)})
 const danger=r('board ticker0 rumour ghost bell')
 const wipe=(route,n)=>[route,signed,'ruinous:pledge',n?'ruinous:ledger'+n:[],r('pledge0 main'),danger]
-const plant=[exchange,'exchange:accounts','exchange:porter','exchange:home','exchange:browse','exchange:list0','exchange:inspectexWheat','exchange:found','exchange:home']
+const buyLease=['exchange:browse','exchange:list0','exchange:inspectexWheat','exchange:found','exchange:home']
+const plant=[exchange,'exchange:accounts','exchange:porter','exchange:home',buyLease]
+const millwright=['path:past','path:pastmill',exchange,'exchange:accounts',Array(6).fill('exchange:porter'),'exchange:home',buyLease,signed,r('pledge pledge0')]
 const bay=[exchange,'exchange:browse','exchange:list0','exchange:inspectbread','exchange:store','exchange:home']
 const road=['go:green','go:market','go:pass','go:roadFold','road:buy0','go:pass','go:market','exchange:enter']
 const pasture=['go:green','go:vine','go:steppe','nomad:carry','nomad:out','exchange:enter']
@@ -35,6 +37,9 @@ export const tests=[
   {name:'herd seizure',steps:wipe(pasture,3),check:c=>c.f.lost===1&&!c.state.flags.nomad.oxen},
   {name:'grain seizure',steps:wipe(city,4),check:c=>c.f.lost===1&&!c.state.flags.tower.brick},
   {name:'workplace release',steps:[plant,signed,r('pledge pledge0 release main account closebook')],check:c=>c.state.flags.exchange.towns.market.works[0].mode==='closed'&&!c.f.on},
+  {name:'millwright credit exceeds auction bid',steps:millwright,check:c=>c.f.liens[0].value===28&&c.f.liens[0].sale===11},
+  {name:'buying a duplicate lease cannot cash out reputation',steps:[millwright,'ruinous:leave',buyLease,r('door pledge release main account closebook')],check:c=>c.count('coin')===19&&c.state.flags.exchange.towns.market.works.length===1},
+  {name:'winter sleeper has a fifth bell before first interest',steps:[chosen('field','wild','bear'),enter,r('cash loan bell bell bell bell')],check:c=>!c.f.interest&&c.f.coupon===1&&c.f.term===5},
   {name:'debtor foreclosure',seed:2,steps:[mill,'ruinous:mill'],check:c=>c.f.taken===1&&c.state.flags.exchange.towns.free.works.length===1},
   {name:'senior charges',steps:[mill,'ruinous:selltitle'],check:c=>c.f.taken===1&&!c.f.debts.length},
   {name:'failed title',seed:3,steps:mill,check:c=>c.f.debts[0].fled},

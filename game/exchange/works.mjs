@@ -21,7 +21,7 @@ export function site(p,k){
   return mills[k]
 }
 export const premium=k=>['exWagon','exClock','exTackle','exCoat','exPick'].includes(k)
-const costOf=(p,k)=>regions[p].raw[k]?10+prices[k]*2:Math.min(65,14+prices[k]*2+(regions[p].shops.includes(k)?0:5))
+export const costOf=(p,k)=>regions[p].raw[k]?10+prices[k]*2:Math.min(65,14+prices[k]*2+(regions[p].shops.includes(k)?0:5))
 function wage(f,k){
   return 2+Number(premium(k))+(f.charter==='mutual'?1:0)
 }

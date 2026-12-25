@@ -1,4 +1,4 @@
-import {buyout,hour,inputs,num,valueInput,company,draw,choose,record,say,join,sign,free,cap,stake,need,maintenance,means,exposure,collateral,drawable,shares,active,balance,paperValue,identity,origin,collar,contracts,short,portName,ports,prices,intrinsic,groups,yard} from './model.mjs'
+import {buyout,hour,inputs,num,valueInput,company,draw,choose,record,say,join,sign,free,cap,stake,recovery,need,maintenance,means,exposure,collateral,drawable,shares,active,balance,paperValue,identity,origin,collar,contracts,short,portName,ports,prices,intrinsic,groups,yard} from './model.mjs'
 import {restore} from './pledges.mjs'
 
 export function terms(c){
@@ -71,8 +71,8 @@ export function cash(c,add){
   if(!f.note){
     button(add,'loan','Borrow on a demand note',t.limit,answer=>{
       const n=valueInput(answer,t.limit);if(!n)return invalid()
-      f.note=n; f.cash+=n; f.rate=t.rate;f.term=t.term;f.coupon=4;f.renewed=false
-      say(c,'Advance '+num(n)+'. I take '+num(payment(f))+' every four bells. I collect the principal in '+t.term+'.')
+      f.note=n; f.cash+=n; f.rate=t.rate;f.term=t.term;f.coupon=c.job==='bear'?5:4;f.renewed=false
+      say(c,'Advance '+num(n)+'. I take '+num(payment(f))+' in '+f.coupon+' bells and every four thereafter. I collect the principal in '+t.term+'.')
     },{group:'Credit',hint:'Liable in full. Proceeds count as margin but cannot be withdrawn. Using the whole advance leaves nothing for interest.'})
   }else{
     if(f.cash>0)button(add,'pay','Reduce the note',Math.min(f.cash,f.note),answer=>{
@@ -149,7 +149,7 @@ export function hammer(c,reason){
   const sold=[]
   while(f.liens.length&&f.cash<0){
     const x=f.liens.shift()
-    f.cash+=x.value; sold.push(x.label); f.lost++
+    f.cash+=recovery(x); sold.push(x.label+' for '+recovery(x)); f.lost++
   }
   for(const x of f.liens.splice(0))restore(c,x)
   let pocket=0

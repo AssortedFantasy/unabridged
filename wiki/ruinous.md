@@ -45,14 +45,16 @@ At 4× margin, 100 in contracts needs 25 in cover to open. The ongoing requireme
 
 - Cover includes cash, the custody value of your pledges and half the quoted value of shares. Subtract the current liability on written warrants.
 - Opening margin is the total face of futures divided by your selected multiple. Maintenance uses 60% of that futures requirement. Both also require 26% of the strike value of all written warrants.
-- A demand note puts borrowed cash on the floor. It cannot be withdrawn as cash. Interest comes out every four bells, rounded up. Principal comes due in full at term, after any interest that bell. Renew once for four bells at a cost of one fifth of the outstanding principal, rounded up.
+- A demand note puts borrowed cash on the floor. It cannot be withdrawn as cash. Interest comes out every four bells, rounded up. A Winter sleeper gets one extra bell before the first payment and before maturity. Principal comes due in full at term, after any interest that bell. Renew once for four bells at a cost of one fifth of the outstanding principal, rounded up.
 - A shortfall at maturity or negative cash without margined positions can force sale regardless of your standing. A client of Names or Families standing normally gets one bell to answer a maintenance call. The house checks standing at the time of the call.
 
 **Close all derivatives now** cancels resting orders, closes futures at two coins per unit and settles warrants early. It can itself cause a forced sale. It leaves physical inventory, debts, shares, loans and fraud exposure open unless the house has to liquidate.
 
 ### Property in custody
 
-Your property leaves your use on the day of the pledge. Move the first lot to the end of the queue to change what goes first. Release everything once the loan, derivatives, false claims, pending tenders and short stock obligations are clear. Replaced businesses and loads that no longer fit pay out their stated custody value instead.
+Your property leaves your use on the day of the pledge. Move the first lot to the end of the queue to change what goes first. Release everything once the loan, derivatives, false claims, pending tenders and short stock obligations are clear. Replaced businesses and loads that no longer fit pay out their auction value instead.
+
+Check the two figures before pledging a workplace. **Cover** helps you borrow and open contracts. **Auction value** is what the house pays on sale, even if you bought another workplace of the same kind while the first was in custody. A millwright’s extra credit increases cover alone.
 
 | Source | Eligible collateral |
 | --- | --- |
