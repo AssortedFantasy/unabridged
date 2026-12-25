@@ -14,6 +14,7 @@ const orders=[
   ['sprint','Run','Two steps home. Spend one coal.'],
   ['wait','Hunker down','Stay here. Protect your launch from one hit.'],
   ['land','Go ashore','Stay here and recover people or records.'],
+  ['haul','Take survivors aboard','Stay here and transfer every shore party from the wreckage.'],
   ['flag','Show the flag','Ask the batteries for a pause. Needs 2 clear calls in all.'],
   ['shoot','Fire back','Silence one battery. The watch inside are conscripts.']
 ]
@@ -25,6 +26,11 @@ const name=x=>x===0?'Home':places[x]
 const desc=a=>a.map(name).join(' and ')||'all quiet'
 const afloat=b=>!b.lost&&b.pos>0
 const safe=m=>m.boats.filter(b=>b.pos===0&&!b.lost)
+// Parties stay with their boat, including after a wreck. They never
+// reappear at their original landing when a launch goes down elsewhere.
+const embarked=(m,pos)=>m.boats.some(b=>b.party?.includes(pos))
+const wrecks=(m,pos)=>m.boats.filter(b=>b.lost&&b.pos===pos&&b.party?.length)
+const aboard=b=>b.party?.length?' · aboard: '+b.party.map(name).join(', '):''
 function setup(c){
   const f=c.f, navy=Knife(c)
   const rig=f.boiler?1:0, spirit=earned(c,'heart','speech')
@@ -36,12 +42,16 @@ function setup(c){
 }
 function chart(c){
   const m=issue(c.f)
-  const lines=m.boats.map((b,i)=>(i===m.selected?'• ':'')+crew(i)+' · '+(b.lost?'Knocked out':!b.pos?'Home':name(b.pos)+' ('+b.pos+') · Hull '+b.hp+' · Coal '+b.fuel+' · '+code(b.order)))
+  const lines=m.boats.map((b,i)=>(i===m.selected?'• ':'')+crew(i)+' · '+(b.lost?'Wreck at '+name(b.pos)+(b.party?.length?' · '+b.party.map(name).join(', ')+(m.done?' left behind':' awaiting pickup'):''):!b.pos?'Home'+aboard(b):name(b.pos)+' ('+b.pos+') · Hull '+b.hp+' · Coal '+b.fuel+' · '+code(b.order)+aboard(b)))
   const report=m.done?'Exercise finished. '+safe(m).length+' launches made it.':'Bell '+(m.turn+1)+'/12 · fire now at '+desc(event(m))+' · next at '+desc(event(m,1))+'.'
   return report+'\n'+lines.join('\n')+'\nFlags '+m.flag+'/2 · batteries quiet '+m.silenced+'/2 · recovered '+(m.rescues.map(name).join(', ')||'nothing yet')+'.\n\nRow towards 0. Only two launches per space except Home. Rescue at Infirmary 5, Barracks 4 and School 2. Sheltering blocks one hit. At the breakwater you’re safe.'
 }
 function intended(b){return Math.max(0,b.pos-(b.order==='row'?1:b.order==='sprint'?2:0))}
 function legal(m){
+  for(const id of ['land','haul']){
+    const spots=m.boats.filter(b=>afloat(b)&&b.order===id).map(b=>b.pos)
+    if(spots.length!==new Set(spots).size)return 'Two boats ordered to collect the same party. Change one order.'
+  }
   const dest=m.boats.filter(afloat).map(intended)
   return dest.every(x=>x>0&&x===dest[0])&&dest.length===3?'Three boats would crowd the '+name(dest[0]):''
 }
@@ -53,7 +63,14 @@ function simulate(c){
     if(b.order==='sprint')b.fuel--
     b.pos=intended(b)
     if(!b.pos)text.push(crew(i)+' reach the breakwater.')
-    if(b.order==='land'&&!m.rescues.includes(b.pos)){
+    if(b.order==='haul'){
+      for(const down of wrecks(m,b.pos)){
+        text.push(crew(i)+' take the '+down.party.map(name).join(' and ')+' party off the upturned hull at '+name(b.pos)+'. The last one down casts off the painter.')
+        ;(b.party??=[]).push(...down.party)
+        down.party=[]
+      }
+    }
+    if(b.order==='land'&&!embarked(m,b.pos)){
       m.rescues.push(b.pos);(b.party??=[]).push(b.pos)
       text.push({
         5:'They lash the beds together to bring the ward down. The last man to come out is wearing his dressing gown and a pair of field glasses.',
@@ -74,7 +91,10 @@ function simulate(c){
   }
   for(const [i,b] of m.boats.entries())if(afloat(b)){
     if(event(m).includes(b.pos)&&b.order!=='wait'&&m.screen!==i){
-      if(--b.hp<=0){b.lost=true;text.push(crew(i)+' vanish in the spray.')}
+      if(--b.hp<=0){
+        b.lost=true
+        text.push(crew(i)+' vanish in the spray.'+(b.party?.length?' Hands on the overturned hull at '+name(b.pos)+' ('+b.pos+'). Bring another launch there and take the survivors aboard.':''))
+      }
       else text.push(crew(i)+' take a hit.')
     }
     b.order='row'
@@ -84,7 +104,7 @@ function simulate(c){
   if(!m.boats.some(afloat)||m.turn>=12)m.done=true
   m.rescues=m.boats.filter(b=>!b.lost&&(!m.done||b.pos===0)).flatMap(b=>b.party||[])
   if(!afloat(m.boats[m.selected]))m.selected=Math.max(0,m.boats.findIndex(afloat))
-  const result=text.join(' ')||'Three small chalk marks on an oilskin. No casualties.'
+  const result=text.join(' ')||'The chalk leaves a faint wake on the oilskin. No casualties.'
   c.log(result);m.summary.push(result)
 }
 function commit(c){
@@ -124,7 +144,7 @@ function exercise(c,add){
       if(['join','waste','clock'].includes(c.job))special('Strip a boat for parts','Gain 2 coal and 1 hull on the selected boat.',()=>{
         b.fuel+=2;b.hp++;c.log('There’s an old hopper under the oilskin. You run your finger over the mended sides. They will take another row of nails.')
       })
-      if([2,4,5].includes(b.pos)&&!m.rescues.includes(b.pos)&&['house','field','barter','bear','oath'].includes(c.job))special('Arrange a shore party','Recover people at the selected landing without spending a bell. The boat must survive.',()=>{
+      if([2,4,5].includes(b.pos)&&!embarked(m,b.pos)&&['house','field','barter','bear','oath'].includes(c.job))special('Arrange a shore party','Recover people at the selected landing without spending a bell. The boat must survive.',()=>{
         m.rescues.push(b.pos);(b.party??=[]).push(b.pos);b.order='row'
         c.log('You give the boatmen a list of the people who will meet them at the landing. The list of people who have promised to carry the beds fills two more pages.')
       })
@@ -133,7 +153,8 @@ function exercise(c,add){
       m.selected=i;c.log(crew(i)+' · '+name(y.pos)+'.')
     },{group:'Launches'})
     for(const [id,label,hint] of orders){
-      const disabled={sprint:b.fuel?'':'No coal',land:![2,4,5].includes(b.pos)||m.rescues.includes(b.pos)?'Need an unvisited landing':'',flag:m.silenced===2?'Guns silent':b.pos!==3?'Signal from Arsenal 3':'',shoot:m.silenced===2?'Guns silent':'',row:'',wait:''}[id]
+      if(id==='haul'&&!wrecks(m,b.pos).length)continue
+      const disabled={sprint:b.fuel?'':'No coal',land:![2,4,5].includes(b.pos)||embarked(m,b.pos)?'Need an unvisited landing':'',flag:m.silenced===2?'Guns silent':b.pos!==3?'Signal from Arsenal 3':'',shoot:m.silenced===2?'Guns silent':'',row:'',wait:''}[id]
       opt(c,add,id,label,()=>{
         b.order=id;c.log(crew(m.selected)+' · '+label+'. '+hint)
       },{hint,disabled,group:crew(m.selected)})
@@ -228,6 +249,7 @@ export default {
     })
   },
   tests:[
+    {name:'The infirmary on an overturned hull',steps:[oar,o('pick1 land pick2 orbit:wait execute orbit:wait pick1 sprint execute land pick2 sprint execute land pick0 sprint execute execute haul execute execute execute execute commit proof0 proof1 proof2 publish')],check:c=>c.f.evacuated===2&&c.f.treaty==='print'&&c.f.brought.length===3&&!c.done('orbit:mercy')},
     {name:'an optician at war',steps:[o('path:past path:pastchart path:trainlore path:takeglass'),oar,o('call execute execute execute execute execute execute commit accord')],check:c=>c.f.evacuated===3&&c.done('orbit:escort')},
     {name:'the wounded come home',steps:[oar,full,o('proof0 proof1 proof2 publish out out go:market go:pass go:mine ward2 reunion')],check:c=>c.done('orbit:mercy')&&c.f.treaty==='print'},
     {name:'white shirts',steps:[oar,full,o('accord wear:orbitCoat beyond out')],check:c=>c.done('orbit:escort')&&c.trait('guard')>=2},

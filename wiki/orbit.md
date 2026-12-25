@@ -35,6 +35,8 @@ Unlock the convoy to Oar by **any one** of three routes. Settle two household di
 
 At Oar, rehearse on the oilskin for free. Write orders for each launch, then advance one bell. All boats move before the guns fire. Orders reset to Row every bell. Each launch needs a clear path to 0. Collect shore parties by landing and bring their boat safely home. Your [calling](path.md) gives a special intervention once per exercise. You can restart or put the exercise aside. **Sending the real launches makes the result final.**
 
+If a launch sinks, its passengers cling to the wreck. Check the oilskin for their position. Bring another boat to that space and spend a bell on **Take survivors aboard**. The guns still fire. You can save the passengers and their evidence even if you lose the boat.
+
 After agreeing terms, go beyond the batteries and sign the deep watch. Home time and outer years are separate. Each first crossing to a new sun advances Bem’s age. Repeated crossings between lit stations take one home hour without advancing her clock. Each watch takes four hours at home and six outer years. You can stand several watches together until the next visit at the Forge. A letter gets an answer after six outer years, even if it’s from the archive.
 
 ## Spoilers
