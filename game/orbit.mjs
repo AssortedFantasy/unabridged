@@ -3,7 +3,8 @@
 import {accounts,siteNames} from './orbit/common.mjs'
 import neighbours from './orbit/neighbours.mjs'
 import fever from './orbit/fever.mjs'
-const campaigns=[neighbours,fever]
+import exchange from './orbit/exchange.mjs'
+const campaigns=[neighbours,fever,exchange]
 const places={},items={}
 for(const p of campaigns){Object.assign(places,p.places);Object.assign(items,p.items)}
 export default {
