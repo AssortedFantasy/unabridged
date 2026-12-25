@@ -132,7 +132,7 @@ export function hammer(c,reason){
   const proceeds=shares(f)
   f.cash+=proceeds
   for(const v of f.trusts){
-    v.stock=0; v.control=false; v.tender=null
+    v.stock=0; v.control=false; v.tender=null; v.policy='dividend'
   }
   let extra=0
   for(const v of f.lines){

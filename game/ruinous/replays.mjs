@@ -48,6 +48,7 @@ export const tests=[
   {name:'separate inspections',steps:[chosen('court','heart','house'),enter,r('cash loan')],check:c=>c.f.rate===11},
   {name:'term roll',steps:[chosen('mill','craft','clock'),enter,r('cash loan roll')],check:c=>c.f.term===12&&c.f.cash===34},
   {name:'hostile seizure',steps:[money(118),r('table trust0 buy51 control strip raid bell bell bell')],check:c=>c.done('ruinous:strip')&&c.state.flags.exchange.towns.vine.works.length===1&&!c.f.trusts[0].stock},
+  {name:'no sale at the old price after gutting the treasury',steps:[money(118),r('table trust0 buy51 control raid scrap backtrust sell51')],check:c=>c.f.cash<484&&c.f.trusts[0].price===1&&!c.f.trusts[0].stock},
   {name:'cash backed option',steps:[enter,r('board ticker0 warrants buyput bell bell bell bell')],check:c=>c.f.turn===4&&!c.f.options.length},
   {name:'short closed early',steps:[money(5),r('board ticker0 warrants writecall exercise0')],check:c=>c.f.cash<32&&!c.f.options.length},
   {name:'new conditional',steps:[money(4),r('board ticker0 bids'),order('conditionSd',41),'ruinous:bell'],check:c=>c.f.lines[0].owned===-1},

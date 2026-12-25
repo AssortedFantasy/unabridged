@@ -19,6 +19,16 @@ const inside=[
 ]
 const stakes=t=>100-t.stock-t.insider
 const owner=c=>c.job==='house'?46:51
+const asset=t=>cap(Math.floor((t.cash-t.debt)/55)+(t.units?3:7)+Math.trunc(t.last/12),1,160)
+// The registrar reports a removal of assets immediately. Neither the market
+// nor a named bidder will buy the old plant back after it has been stripped.
+const revised=(t,changes)=>Math.min(t.price,asset({...t,...changes}))
+function reprice(c,t){
+  const before=t.price
+  t.price=revised(t)
+  if(t.tender)t.tender.price=Math.min(t.tender.price,Math.max(1,Math.floor(t.price*0.65)))
+  if(t.price<before)say(c,'The broker rules through the old quotation. '+before+' → '+t.price+' coin per share.'+(t.tender?' The rival now offers '+t.tender.price+'.':''))
+}
 export function grantSite(c,p,k){
   const x=yard(c),a=x.towns[p].works
   const old=a.find(w=>w.k===k)
@@ -150,22 +160,25 @@ export function directors(c,add){
   const group='Extraction'
   if(t.cash>0){
     const q=t.cash
-    add('raid','Special dividend · '+num(q),{hours:0,group,hint:'Take the entire treasury for yourself. The firm assumes 30 more debt. Rivals can bid at the next bell.'},()=>{
+    add('raid','Special dividend · '+num(q),{hours:0,group,hint:'Take the entire treasury for yourself. Add 30 debt. Shares reprice immediately to '+revised(t,{cash:0,debt:t.debt+30})+'. Rivals can bid at the next bell.'},()=>{
       f.cash+=q;t.income+=q;t.cash=0;t.debt+=30;t.raids++;t.rights=f.turn
+      reprice(c,t)
       say(c,'“I’ve taken my fee. The company will have to make other arrangements on pay day.” '+num(q)+' in cash.')
     })
   }
   if(!t.units){
     const right=yard(c).towns[g.p].works.some(w=>w.k===g.k)
-    add('strip','Transfer the plant',{group,hours:0,hint:'Move the '+short(g.k)+' operation to your Exchange holdings. Add 120 company debt. Halve its base earnings.',disabled:right?'You already have the operation':''},()=>{
+    add('strip','Transfer the plant',{group,hours:0,hint:'Move the '+short(g.k)+' operation to your Exchange holdings. Add 120 company debt. Halve its base earnings. Shares reprice immediately to '+revised(t,{units:1,debt:t.debt+120})+'.',disabled:right?'You already have the operation':''},()=>{
       if(!grantSite(c,g.p,g.k)){c.log('The registrar finds a prior claim.');return}
       t.units=1;t.debt+=120
+      reprice(c,t)
       c.mark('strip','Moved the assets out from under a quoted concern')
       say(c,'The yard goes into your own name. Its obligations remain on the old paper. You can run it at '+portName(g.p)+'.')
     })
     const scrap=c.job==='waste'?180:120
-    add('scrap','Sell the machinery · '+scrap,{hours:0,group,hint:'Take cash instead of the plant. Halve base earnings and add 90 debt.'},()=>{
+    add('scrap','Sell the machinery · '+scrap,{hours:0,group,hint:'Take cash instead of the plant. Halve base earnings and add 90 debt. Shares reprice immediately to '+revised(t,{units:1,debt:t.debt+90})+'.'},()=>{
       f.cash+=scrap;t.income+=scrap;t.debt+=90;t.units=1
+      reprice(c,t)
       say(c,'The men who take it down are the men who put it up. They finish in half the time and charge the whole rate.')
     })
   }
@@ -221,8 +234,7 @@ export function earnings(c){
         if(n)record(f,g.nick+' · fee '+n+'.')
       }
     }
-    const asset=cap(Math.floor((t.cash-t.debt)/55)+(t.units?3:7)+Math.trunc(t.last/12),1,160)
-    t.price=cap(Math.round((t.price+asset)/2)+draw(f,3)-1,1,160)
+    t.price=cap(Math.round((t.price+asset(t))/2)+draw(f,3)-1,1,160)
     if(t.stock>0&&!t.tender&&t.rights<=f.turn&&draw(f,100)<Math.min(55,3+3*t.raids+(t.control?6:0))){
       t.tender={price:Math.max(1,Math.floor(t.price*0.65)),until:f.turn+2,fee:threshold(t)}
       say(c,'Hostile bid on '+g.nick+'. Two bells to answer. “I’ve already got the signatures. I came to put a price on your time.”')

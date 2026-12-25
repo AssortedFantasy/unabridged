@@ -97,4 +97,6 @@ There is one inspection roll per bell across **all** live frauds. Discovery call
 
 With a controlling stake you can transfer an intact plant to your Exchange company. It starts closed. The quoted firm keeps the liabilities. A Keeper of open doors needs only 46 votes. A Rag picker gets more by selling the machinery outright. Taking the entire treasury can provoke a counterbid.
 
+Check the new share price shown before you take the plant, sell its machinery or empty the treasury. Buyers cut their bids immediately, including rivals who have already bid for your block. The lower quote also reduces your cover. Keeping a profitable firm intact can be worth more than stripping it.
+
 In distressed paper, lore 5 or the clerk’s past reveals senior charges before purchase. Otherwise pay for a search. An Optician sees the next lots, a Surgeon’s mate sees flight risk and a Witness can demand payment without the clerk’s fee. If a seized title carries a workshop, take it in the named yard or auction it. Holding it for rent leaves time for the debtor to run.
