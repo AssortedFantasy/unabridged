@@ -62,7 +62,7 @@ export function league(c,add){
   if(!r){
     for(const hard of [false,true]){
       if(hard&&!f.ribbons.includes(s))continue
-      const goal=Math.ceil(targets[s]*(hard?1.45:1))
+      const goal=hard?[186,9,112,12][s]:targets[s]
       add(hard?'expert':'race',(hard?'Challenge the champion':'Enter '+title),{hours:0,hint:'Beat '+goal+' in 16 hours. '+rules},()=>{
         f.match={s,hard,goal,scores:{},end:c.hour+16}
         c.log(intro+'\n\n'+rules+' Beat '+who+'’s '+goal+' to win. Return to the stewards on any bank for results.')

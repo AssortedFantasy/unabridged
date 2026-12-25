@@ -1,0 +1,62 @@
+# Nine Reaches of the Orr
+
+From **Orr Ferry**, take the steps to **Penny’s Chair** and borrow Ebi’s switch for free. You can fish for 58 species, win four regattas, rebuild the mill race and go after five legendary rods. Ebi also meets you if you come in from another bank.
+
+## Play
+
+**Fish this bank** lists the local fish, their feeding times and their size before bonuses. Start with the one-star Cork perch. A cast takes an hour. Once hooked, the entire fight takes place in that instant. **Travel or another timed action lets the fish go**, even in the net. Shake it off to quit. You keep your tackle either way.
+
+Bring vigour and distance to zero together within 20 beats. Read the previews. They include the fish’s move and warn of a lost catch.
+
+- A short pull takes in line. Wind hard against a leap, lift a sulking fish, steer low through a snag and pay out against teeth.
+- Tension must stay between 1 and your line’s limit. The centre drains extra vigour. A correction centres the line and gains two paces. Save one for a bolt.
+- A lively fish at your feet can kick back out. Once tired, it turns towards you every beat. Short pulls work well then. Never let it run past 15 paces.
+- Each species’ first live release earns two coins. Dressing gives one to five fish but scatters that species for nine hours. A brush shelter cuts that to three and adds 3% length locally.
+
+### Bait and weather
+
+The **Tackle box** makes reusable gear. A loaf makes dough, cloth makes a dry fly and ore makes a spoon. Casting uses your fitted bait if possible, otherwise the first suitable lure you own. The first listed food adds 5% of base length. Rain or half-light adds 4%. Crumbs attract bigger fish for one cast within six hours.
+
+**Change technique** under fishing. Wade to start two paces closer at the cost of two health. A safety cable lets you wade in fast water. A kite works in wind and can be cut loose for a free rescue. Silver a bowl to attract night fish by day. Carve a decoy to bypass bait requirements for one oil per cast. An ice screw at the Eye reaches seasonal residents year round.
+
+Use the **River chart** to see the next rise or camp for it. Weather travels west one bank an hour. Flood water takes three hours per bank. A fast seam adds to the force of runs. Tide matters from Candlemakers’ Cut out to sea.
+
+### Rings and regattas
+
+Ring a fish instead of simply releasing it. Track it in the **River book**. Each species can carry one ring. Fish move one bank every three hours, bouncing back at the ends. Recapture works even out of season. Catch one at least four banks from its release to earn a Warden’s compass for one-hour boat trips anywhere on the river.
+
+Each season lasts six days. A migrating shoal travels one bank every eight hours, reverses on day four and may stack up at the mill. Track it on the chart. Enter a match at any bank. Beat the final score within 16 hours, then declare at any bank. You can declare early or collect a ribbon later. Camping to change seasons advances time throughout the world.
+
+| Season | Run | Win by scoring over | Scoring |
+|---|---|---|---|
+| Thaw | Pilgrim salmon | 128 | Sum your three longest different species in cm |
+| Hay | Pear shad | 6 | One per distinct bank and one per distinct feeding lane |
+| Cider | Long needle | 90 | Best three distinct species, each scoring 50 minus length in cm |
+| Hoar | Coal smelt | 8 | Release different species for their stars, doubled for ring returns |
+
+A ribbon opens the champion rematch in its season. Four regular ribbons give Mother of Rivers, which draws fish closer as you pay out, and Penny’s ice bell for free chumming.
+
+## Connections
+
+The folding coracle from [Candle Fen](fen.md) gives immediate survey boat access. Restoring the lost tributary [under the Delve](deep.md) brings the Drowned vicar to both the Cut and the mill. [Rue’s woodcutters](core.md) can bring Scrumpers to the Chair and Willows or help with the bottom post. Opening the glass loach run in the mountains lets you fish for them at the Chair and the Fold throughout the year.
+
+## Spoilers
+
+### Rods, races and rarities
+
+- **Hanging Pastures** — Send Pip and Young Rose, return Pip, send Commander and Old Rose, return Young Rose, send the two fastest together. Take the Shepherd’s crook. Milk here daily for bigger catches.
+- **Handshake Bend** — Anchor three times, drift, scull and row three times to take both passengers home. Last Fare absorbs two points of a hard pull. Retrieve the bridal necklace from the Black Widow in half-light.
+- **Fluke Mill** — Grind 2, 0, 2, 1, 1, 1 sacks, storing nothing each hour. Change gates freely afterwards. The steps and full race let salmon through. The pond gives gentle water and daily bread. Working the lift opens a closed mill temporarily. Land a Crown salmon and return to the millers.
+- **Needle’s Eye** — Float the bell and meet it at the Orr at Sea within 24 hours. The signal waits out any spare time. With The Missing Minute in hand, catch a First round back at the Eye and ring for home time.
+- **Drowned Willows** — Give Pau wood and an herb to grow Scrumpers. Catch one and graft Willow fibre from a ripe crop. Ship apples down to the Cut and collect payment there after three hours.
+- **Candlemakers’ Cut** — Fill the tall pipe, pour into the short, empty the short, pour across again, refill the tall and top off the short. Fish for the Drowned vicar with a shadow or lamp leech.
+
+### Elm and the tenth mouth
+
+At Penny’s Chair send the first two letters to the Mill and Fold. Catch a Letter Eater on dough at the Nine Mouths. Read its letter with Ebi, then take cloth to the Mouths to knit a cap. Make moon ink there with ink and oil or sing with the Drowned vicar first.
+
+Fish at the Orr at Sea between 21 and 04 with a shadow (ink and salt) or diving bell (iron and ore). After landing the Mourning sail, shape Black Glass under **The missing star**. Turn north once, east once and south twice. The white star opens an instant crossing from Shingle Bay to the Tongue. Return to Ebi for the new postal round.
+
+### Collecting
+
+Twelve species earn the Shell phone reel. All 58, including the four runs, earn a printed book and five gems. Release every species for the Mirror scale, which stands in for any bait. Ringing counts as release.

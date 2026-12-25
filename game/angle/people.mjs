@@ -1,5 +1,5 @@
 import {award,known} from './tackle.mjs'
-import {bank,open,water,restored,route,where,fish} from './river.mjs'
+import {bank,open,restored,where} from './river.mjs'
 
 export const names=['The abandoned watch','Cross the wet ladder','Missing on the loop','Fish and flour','The bottom post','Floating orchards','The black channel','Pole number ten','The missing star']
 export const hooks=[
@@ -127,7 +127,7 @@ function wheel(c,add){
   const f=c.f,b=f.wheel
   if(!f.gate&&!b)add('wheel','Take the mill keys',{hours:0,hint:'In six hours mill 7 sacks and get 6 shoals up. Permanent rights to the gates.'},()=>{
     f.wheel={n:0,pool:0,meal:0,run:0}
-    c.log('Dot and Eda are supposed to have been sworn enemies since the day they married the same man. It’s a surprise to find them together in the mill house in their stocking feet, doing the books.\n\n“He’s gone for good this time. I can pay the men on seven sacks,” says Dot. Eda needs six shoals above the wheel to keep her fishing rights. “And then we’ll have the law on our side and we can run the mill how we like.”\n\nEach hour adds water. Choose the wheel speed. Store up to two extra heads or spill up to two to let fish through. A spill of three or more washes them all down.”')
+    c.log('Dot and Eda are supposed to have been sworn enemies since the day they married the same man. It’s a surprise to find them together in the mill house in their stocking feet, doing the books.\n\n“He’s gone for good this time. I can pay the men on seven sacks,” says Dot. Eda needs six shoals above the wheel to keep her fishing rights. “And then we’ll have the law on our side and we can run the mill how we like.”\n\nEach hour adds water. Choose the wheel speed. Store up to two extra heads or spill up to two to let fish through. A spill of three or more washes them all down.')
   })
   if(b){
     const head=flow[b.n]+b.pool

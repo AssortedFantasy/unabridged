@@ -1,4 +1,4 @@
-import {bank,bait,fish,lane,water,report,route,where} from './river.mjs'
+import {bank,bait,fish,lane,water} from './river.mjs'
 
 // All patterns are reusable, including the worm (a strip of dyed hide).
 export const rods={
@@ -39,7 +39,6 @@ export function stock(c){
   const f=c.f
   return [rods[f.rod][0],lines[f.line][0],reels[f.reel][0],bait[f.fly]].join(' · ')
 }
-export const equip=(c,k)=>{const f=c.f;return {rod:rods[f.rod][k],line:lines[f.line][k],reel:reels[f.reel][k]}}
 export const known=(f,id)=>f.made.includes(id)
 export function award(c,id,text){
   if(known(c.f,id))return
@@ -113,11 +112,11 @@ export function start(c,x,tag=false){
   const length=tag?Math.min(Math.ceil(1.8*x.sz),f.tags[x.id].len+Math.ceil((c.hour-f.tags[x.id].at)/12)):Math.max(1,Math.round(n*x.sz/100))
   const fast=a.fast&&f.lane===1
   const max=limits(f)
-  const b=f.battle={id:x.id,i,len:length,tag,from:c.hour,beat:c.rand(x.moves.length),step:0,
+  const b=f.battle={id:x.id,i,len:length,tag,beat:c.rand(x.moves.length),step:0,
     range:2+x.diff+f.lane+(f.line==='braid'?1:f.line==='silk'?-1:0)-(f.cast==='ford'?2:0),
     vim:x.diff*2+Number(length>x.sz)+Number(f.cast==='kite')-Number(c.rank('wild')>=5),
     max,t:Math.ceil(max/2),charges:rods[f.rod][3]+Number(f.cast==='mirror')+Number(c.rank('craft')>=6),
-    drag:f.reel==='drag',fast,repeat:f.rod==='minute',cut:f.cast==='kite',old:f.rod,rig:f.fly,method:f.cast}
+    drag:f.reel==='drag',fast,repeat:f.rod==='minute',cut:f.cast==='kite'}
   if(f.cast==='kite')b.len+=Math.ceil(x.sz*.1)
   if(f.broth>c.hour)f.broth=0
   if(f.scentAt===i&&f.scent>c.hour)f.scent=0
