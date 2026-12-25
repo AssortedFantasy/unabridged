@@ -1,7 +1,10 @@
 // Moth House off veil. Goods mothDust, mothSilk, mothHour.
-// Deeds moth:friend, bell, hatch, line, twelve, album, parks, ring, weave, master, crowns.
+// Deeds moth:friend, bell, hatch, line, twelve, album, parks, ring, weave, master, crowns,
+// room, round, statute, charter/guild/strike, partition. Pattern Rooms at mothWard.
 import {species,hearts,frames,blushes} from './moth/book.mjs'
 import {size,party,option,addPet,bedroom,profile,fatigue} from './moth/life.mjs'
+import {cart,cartScene,street,dispatchLead,modify,after} from './moth/work.mjs'
+import {rooms,patentScene,patent} from './moth/patent.mjs'
 import {wildScene,field} from './moth/wild.mjs'
 import {quilt,quiltScene} from './moth/quilt.mjs'
 import {league,leagueScene} from './moth/league.mjs'
@@ -17,6 +20,8 @@ const routes=[
   [['loft','care','train','lessons'],profile,bedroom],
   [['quilt','partner','pair'],quiltScene,quilt],
   [['league','fixtures','rules','bill','bout'],leagueScene,league],
+  [['cart','guest'],cartScene,cart],
+  [['office'],c=>'Return to the Pattern Rooms to '+(c.f.challenge?'settle the case.':'try the hearing again.'),()=>{}],
 ]
 const route=f=>routes.find(([pages])=>pages.includes(f.page))
 function team(c) {
@@ -26,7 +31,7 @@ function team(c) {
     (f.egg?' Egg '+(f.egg.due<=c.hour?'ready.':'in '+(f.egg.due-c.hour)+'h.'):'')
 }
 function scene(c){
-  if(c.at!=='mothHouse')return
+  if(c.at!=='mothHouse')return patentScene(c)
   const f=c.f
   if(!f.serial)return '“There are things you dream of holding,” says Mo, “and then you wake up and there they are.” Three pairs of eyes watch you from a basket of washing. Choose your first familiar. You can find the others in the wild.'
   const view=route(f)
@@ -37,7 +42,8 @@ function scene(c){
 }
 function actions(c,add) {
   const f=c.f
-  if(c.at!=='mothHouse')return
+  if(c.at==='mothWard'){patent(c,add);return}
+  if(c.at!=='mothHouse'){street(c,add);return}
   const nav=(...args)=>option(c,add,...args)
   if(!f.serial){
     for(const [id,blush,line]of [
@@ -60,6 +66,7 @@ function actions(c,add) {
     nav('quilt',f.egg?'Inspect the egg':'Visit the hatching quilt','quilt')
     nav('league','Enter the bedside league','league')
     nav('portraits','Read the field book','portraits')
+    nav('cart','Inspect the day cart','cart',null,'Put your team to work in the waking world.')
     add('brush','Brush out the bedding',{hours:2,group:'Housework',hint:'Collect two pillow dust.'},()=>{
       c.give('mothDust',2);c.xp('craft');c.log('The trick is to stop just as the shadows of the sleepers begin to show through the sheets.')
     })
@@ -79,15 +86,25 @@ function actions(c,add) {
 }
 export default {
   id:'moth',title:'Moth House',guide:{at:'veil',text:'Adopt a dream familiar, train a relay team and raise new species under Mo’s quilt.'},
-  places:{mothHouse:{name:'Moth House',links:['veil'],desc:'A lodging house with six enormous beds and several hundred very small ones. Along the walls a pulse of colour travels through shut curtains.'}},
+  places:{...rooms,mothHouse:{name:'Moth House',links:['veil'],desc:'A lodging house with six enormous beds and several hundred very small ones. Along the walls a pulse of colour travels through shut curtains.'}},
   items,init:()=>({
     serial:0,pets:{},team:[],album:{},eye:0,other:0,leaf:0,filter:-1,page:'house',door:0,glimpse:null,
-    havens:{},posts:{},finished:[],egg:null,hatches:0,locks:[],ring:null,won:{},fixture:'',division:0
+    havens:{},posts:{},finished:[],egg:null,hatches:0,locks:[],ring:null,won:{},fixture:'',division:0,
+    work:false,visits:{},labours:0,guest:'',signed:false,lab:'desk',model:0,patient:'',cases:{},challenge:false,statute:'',rescued:[]
   }),
-  scene,actions,
+  scene,actions,modify,
+  after(c,a,old){
+    if(c.at==='mothWard'&&old.at!=='mothWard'){
+      const f=c.f
+      f.lab=f.page==='office'&&f.signed&&!f.statute?'office':'desk'
+      if(f.page==='office')f.page='house'
+    }
+    after(c,a)
+  },
   journal(c){
     const f=c.f
     if(f.egg)return 'Moth House at the Velvet Border. Egg '+(c.hour>=f.egg.due?'ready on the quilt.':'ready in '+(f.egg.due-c.hour)+'h.')
     if(f.ring)return 'A league fixture is waiting at Moth House. Return to play or concede.'
+    if(f.work&&!f.guest)return dispatchLead(f)
   },tests
 }

@@ -19,6 +19,15 @@ export const tests=[
     check:c=>c.f.finished.includes(0)&&c.has('bread',4)&&!c.f.pets[2].away},
   {name:'A paid move in a saucer',steps:[start,at('league','division0','billbeak','fight','plays1','playf0','playf0','playf0')],
     check:c=>c.f.won.beak&&c.done('moth:ring')},
+  {name:'Patent, transplant and signatures',steps:[start,'go:mothWard',
+    at('kit','models','stamp1','graft','base1','art3','cases','caselunch','print','casekey','print','casescar','print','desk',
+      'office','statutecharter','copies','adoptlunch','adoptkey','adoptscar')],
+    check:c=>c.f.pets[1].lesson==='a3'&&!c.f.pets[1].stamped&&c.done('moth:partition')&&c.done('moth:charter')},
+  {name:'The travelling room',steps:[start,at('cart','duty'),'go:veil','moth:shift','go:ink','rest','moth:shift',
+    'go:spire','go:free','go:quay','rest','moth:shift','go:market','go:green','go:inn','rest','moth:shift',
+    'go:green','go:woods','rest','wood','go:green','go:market','go:pass','go:high','go:sky','go:clock','go:veil',
+    'go:mothHouse',at('guest','guestinn')],
+    check:c=>c.done('moth:room')&&c.f.labours===5&&c.has('mothHour')},
 ]
 
 
