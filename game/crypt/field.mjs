@@ -161,6 +161,10 @@ export function kits(c,add) {
 }
 export function workcamp(c,add,field) {
   const n=here(c),f=c.f,g=section(add,'Refuge')
+  function markRefuge(){
+    put(f.camped,n)
+    if(f.camped.length>=5)c.mark('rest','Kept five houses in the Long Funeral')
+  }
   if(camp(f,n)) {
     g('sleep','Sleep behind a closed door','Restore health, clear Dread, refresh bandages and keep at least 12 lamp turns.',()=>{
       extinguish(c)
@@ -171,15 +175,14 @@ export function workcamp(c,add,field) {
       c.log('There is enough for everyone. A little circle on the floor where the pot stood is warm through the night.')
     },{cost:{fish:1}})
     if(!f.camped.includes(n))g('name','Mark a refuge','Record this room for returning to the sky.',()=>{
-      put(f.camped,n)
+      markRefuge()
       c.log('I write a name on the warm inside of the door.')
     })
   } else g('cot','Build a permanent refuge','Stops all terrain damage in this room. Sleep here for light and quiet.',()=>{
     fort(f,n).cot=true
-    put(f.camped,n)
+    markRefuge()
     c.log('I dry the floor, close the cracks and make a low door that I can bar from inside.')
     c.xp('craft',3)
-    if(f.camped.length>=5)c.mark('rest','Kept five houses in the Long Funeral')
   },{hours:3,cost:{ctBlock:2,wood:1,cloth:1}})
   if(!f.forts[n]?.filter)g('filter','Fit a charcoal screen','Filter fumes for you and for caravans.',()=>{
     fort(f,n).filter=true

@@ -10,6 +10,8 @@ At Saint Orra’s Keep take **1A1 · Orra’s Postern**. The other entrance is *
 
 The first number is depth, the letter is the column from west to east, and the last number is the row from north to south. A room directly below 1A1 is 2A1. **Survey and pin a route** works even for rooms you haven’t seen. It suggests your next step and recalculates when you dig. Choose safer routes to give present hazards more weight. The recommendation cannot predict what a breach will release.
 
+For a complete survey, **Pin next unsearched room** weighs the distance, digging and your current safety preference. Search the room you’re standing in first. In a refuge, **Mark a refuge** records it for the five-house deed. Building your own marks it automatically.
+
 | Depth | Age | Places to start |
 | --- | --- | --- |
 | 1 | Siege Lines | Cookhouse 1B1, Blue Ropes 1A2, hospital 1B3 |

@@ -156,12 +156,13 @@ export function stops(f,a,b,dest,x,kind) {
 }
 // A shared weighted search for a source, a footpath or the fewest works to
 // unblock a convoy. Importantly, the returned road is advice, never a jump.
+// A predicate lets the survey stop at the least costly unsearched room.
 export function plan(a,b,score) {
   const q=[a],distance={[a]:0},prev={}
   while(q.length) {
     q.sort((u,v)=>distance[v]-distance[u])
     const n=q.pop()
-    if(n===b) {
+    if(typeof b==='function'?b(n):n===b) {
       const route=[n]
       for(let i=n;i!==a;)route.unshift(i=prev[i])
       return route

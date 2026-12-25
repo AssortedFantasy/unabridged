@@ -57,7 +57,7 @@ function actions(c,add) {
   if(f.panel) {
     add('back','Back to the room',{group:'Expedition',hours:0},()=>page(c))
     switch(f.panel) {
-      case 'map': case 'row': case 'column': return mapActions(c,add)
+      case 'map': case 'row': case 'column': return mapActions(c,add,field)
       case 'wall':case 'works':case 'sources':return works(c,add,field)
       case 'camp':return workcamp(c,add,field)
       case 'pack':case 'cache':return kits(c,add)

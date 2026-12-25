@@ -25,7 +25,34 @@ const duel=c=>{
   if(e.air<2)return 'crypt:brace'
   return 'crypt:rend'
 }
+// Walk the rows end to end, alternating north/south each age. No battles.
+// Take what can be lifted on the way, use the five public refuges, then
+// survey the last room and ride all the way back up the chain.
+const survey=[onRoad,r(`
+  look camp name sleep back go1 look go1 look grave go1 dig dig go1 look tools makectGuard back !wear:ctGuard go2
+  look go3 dig dig go3 look go3 dig dig go3 look go3 dig go3 look go2
+  look grave go1 look go1 dig dig go1 look go1 dig go1 look go2 dig dig go2
+  look grave go3 dig dig go3 look take rest go3 look go3 look take latch go5 dig dig go5
+  look latch go1 look go1 look go1 dig dig go1 look rest go0
+  look take go3 dig dig go3 look go3 look rest go3 dig dig go3 look grave take go0
+  look camp name sleep back go1 look go1 look go1 dig go1 look go0
+  look go3 dig dig go3 look go3 look go3 look go5
+  look take rest go1 look go1 look go1 dig dig rest go1 look go2 dig dig go2
+  look rest go3 dig dig go3 look go3 dig go3 look take rest go3 look grave go2 dig dig go2
+  look take !wear:ctJacket go1 dig go1 look chalk rest go1 dig dig go1 look moth go1 dig dig go1 look !wear:ctFly fragment rest go2 dig go2
+  look go3 look rest go3 dig dig go3 look take go3 look latch camp name sleep back go5 dig dig dig go5
+  look take latch go1 look go1 dig dig go1 look go1 look go0
+  look go3 dig dig go3 look take go3 look go3 look go0
+  look take go1 dig dig go1 look camp name sleep back go1 look go1 dig dig go1 look go0 dig dig go0
+  look grave go3 dig dig go3 look go3 look go3 look take go5 dig dig dig go5
+  look weight camp name sleep back go1 look take go1 dig dig go1 look grave hear go1 look go2 dig dig go2
+  look hear go3 dig dig go3 look go3 dig dig go3 look go3 look go2 dig dig go2
+  look go1 dig dig go1 look go1 dig dig go1 look go1 dig dig go1 look hear go2
+  look rest go3 look name proof0 proof1 proof2 go3 dig dig go3 look map nearest go3 look latch lift12 rope
+`)]
 export const tests=[
+  {name:'A surveyor at every hearth',steps:survey,check:c=>c.at==='ruin'&&c.f.target===76&&c.f.losses===0&&
+    c.done('crypt:account')&&c.done('crypt:every')&&c.done('crypt:rest')&&c.done('crypt:trove')&&c.f.claim.length===3},
   {name:'stand on the plain',steps:[r('@green'),Array(9).fill('bake'),r('@inn'),ship,r('rest !wear:knife last'),Array(60).fill(duel),
     r('stone rest rest !wear:ctLaw go3 relics dawn back go1 doormarket through through')],
     check:c=>c.f.kills.includes(79)&&c.f.awake.includes('Law')&&c.f.cut==='market'&&c.at==='crypt5D4'&&c.f.visits===2},
