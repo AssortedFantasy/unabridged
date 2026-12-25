@@ -72,3 +72,5 @@ Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) an
 - **A hundred shirts** — The first cut starts the clock. Use remnants for free cloth. Check the seams before delivery unless you negotiated a sample fitting. A late or rejected order can sell locally. A strike needs food and support from another trade. Winning adds one shift per worker each week.
 - **A good character** — Examine the snuff box and hear Clem at trust 2 before closing the investigation. Call the weights man and Clem can become a locksmith.
 - **The day the Cut rose** — Lash on an outrigger with wood. For a full rescue with three spaces, take the hens, then the midwife, and return to the bakehouse. Fetch the old boatman, then the Pike chest, and return. Take the tools home on the last two strokes. Lift each load aboard before leaving its pier. The boatman gives you a tarred coracle and the tools secure storm drains. Only landed loads count.
+
+If [Joa](pair.md) has learned to swim and is travelling with you, send them for the boatman before his deadline. He reaches the bank without taking a space or costing you a stroke.

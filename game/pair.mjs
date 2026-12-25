@@ -269,15 +269,26 @@ function court(c,add) {
     })
     const cottage=c.state.flags.village?.other
     add('part','Say goodbye to '+n+' for good',{group,hint:'Permanently end the partnership and travel alone.'+
+      (f.backup?' Leave the emergency parcel with '+n+'.':'')+
       (cottage===n||cottage==='your companion'?' '+n+' returns the Long Cottage key. Your children and any expected birth stay with you.':'')},()=>{
       delete f.away
+      f.backup=false
       f.split=1
       c.log(({S:'She says it’s been a pleasure working with you and then kicks the door hard enough to put a hole in it. “Sorry. I wanted to say something a bit better than that.”',M:'“I’ve made you sandwiches for the journey,” says Moth. “It’s the last batch you’ll get from me.” He’s put the crusts in too.',J:'Joa walks you to the road in silence. At the very last moment they give you a long, hard hug and turn back up the hill, taking the steps two at a time.'})[k])
     })
   }
   if(!f.away)return
+  if(f.backup&&!c.has('coin'))add('parcel','Open the emergency parcel',{group,hours:0,hint:'Take the six coin you put by together. Once only.'},()=>{
+    f.backup=false;c.give('coin',6)
+    c.log('The paper has worn through on one side. You tease six silver pennies out of the seam of the bag. “You see?” says '+n+'. “We were rich all along.”')
+  })
+  if(f.lesson&&['quay','coast'].includes(c.at))add('swim','Give Joa a swimming lesson',{group,hours:3,hint:'Practise Wild. A turn at Joa’s work lengthens the time between breaks.'},()=>{
+    f.lesson=false;f.care=(f.care||0)+1;f.unpaid=false;f.jobs=0;c.xp('wild',3)
+    c.mark('swim','Taught Joa to swim')
+    c.log('“In the event of my death,” says Joa. “Oh, be quiet,” you say.\n\nFor the best part of an hour you’re holding a wet coat and watching them take one step out, one step back. Then, so quietly you nearly miss it, “Now.” You take your hand away.\n\nThey swim past you on the way in. They come back out to fetch you.')
+  })
   privateTime(c,add)
-  if(working(c,add)&&f.lastJob!==c.day)add('help',p.talent,{group,cost:p.cost,hint:p.benefit+' Once a day.'},()=>{
+  if(working(c,add)&&f.lastJob!==c.day)add('help',p.talent,{group,cost:p.cost,hint:p.benefit+(f.splitIncome?' Shared takings add 1 '+c.item(p.give).name+'.':'')+' Once a day.'},()=>{
     c.give(p.give,(k==='J'?5:2)+(f.splitIncome?1:0))
     c.xp(p.xp,2)
     if(k==='M')c.heal(5)
@@ -341,6 +352,8 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %solo @green @vine @pairHall door work jo swear @pairKitchen mo honey fat @pairLoft se snip petal @pairHall ready boat kissJ cook @pairLoft trunk past tour @pairKitchen garden kissM wall @pairHall hintJ plan seatS seatM seatF seatJ seatP serve sale solo|Unattached|#pair:solo !duet
 %meddle ${first} ${date} meddle ${inn} players @pairKitchen moth @pairHall @vine stop @green stop @woods stop ${week} talk keep @green @vine @pairHall home|The second chair|#pair:home #pair:duet #pair:moth
 %friend ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend|The frog|#pair:friend
+%reserve ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop buy:gem buy:gem ${week} talk change buy:ore parcel|Last six pennies|+coin:6 !backup
+%lessons path:past path:pastfield path:trainwild path:takeford ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop ${week} talk change|A private instructor|#pair:swim !lesson
 `,{
   enrich:{pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}}},
   guide:{at:'vine',text:'Set a table for six at the Hall of the Two Wives. A family feud and several private invitations await.'},
@@ -361,6 +374,8 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
     const n=people[f.partner]
     if(!f.away)return n+' is waiting in the Hall of the Two Wives.'
     const us=(f.friend?'Travelling with your friend ':'Travelling with ')+n+'. '
+    if(f.lesson)return us+'Practise swimming with Joa at Orr Ferry or Shingle Bay.'
+    if(f.backup&&!c.has('coin'))return us+'You have six coin in the emergency parcel.'
     if(f.unpaid)return us+'Help with the work before asking for more.'
     if(f.future)return us+(f.home?'You keep house together.':'You live on the road.')
     if(f.visits.length<3)return us+'Explore together in three places outside the hall ('+f.visits.length+'/3).'

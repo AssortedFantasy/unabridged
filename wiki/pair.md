@@ -49,4 +49,8 @@ Sharing labour matters too. Every daily favour and every corresponding lead comp
 
 Use the exploration action together in three different places outside the hall and its rooms. Each gives 4 health. After at least 48 hours together, talk through a disagreement. After 168 hours from choosing your companion, go back to the hall to decide between keeping house and travelling for life. Both choices allow further travel.
 
-Once you’ve chosen a future, you can invite your companion to share Long Cottage in [Malt End](village.md). Asking them to stay at the hall is temporary. They keep their key and you can pick them up there again. Saying goodbye for good ends the partnership permanently and returns the cottage key. Children and expected births stay in your family book.
+Some disagreements follow your earnings. If you set aside an emergency parcel together, open it when you have no coin and your companion is travelling with you. It holds six coin and can only be opened once. An agreement to split takings adds one unit to the daily favour.
+
+River guides and sailors who’ve surveyed the seven landings of [the Pear Sea](sail.md) may hear about Joa’s fear of water. Hire an instructor from Joa’s own savings or give a lesson yourself at Orr Ferry or Shingle Bay. Teaching also counts as sharing the work. Once Joa can swim, bring them along to the flood at [Malt End](village.md).
+
+Once you’ve chosen a future, you can invite your companion to share Long Cottage in [Malt End](village.md). Asking them to stay at the hall is temporary. They keep their key and you can pick them up there again. Saying goodbye for good ends the partnership permanently and returns the cottage key. Children and expected births stay in your family book with the original co-parent’s name.

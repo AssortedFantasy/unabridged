@@ -72,6 +72,13 @@ export function river(c,add,r){
     else{r.place=i;c.log(cargo[i-1][1])}
     if(r.beat>=r.end||r.saved.length===5)finish(c,r)
   }
+  if(c.done('pair:swim')&&c.state.flags.pair?.away==='J'&&due(r,4)){
+    boat(add,'joa','Send Joa for the boatman','Joa can reach him from the bank. Land him without using a stroke or a space.',()=>{
+      r.saved.push(4)
+      c.log('Joa pulls off their boots and wades in. At the last few yards their feet leave the ground. A moment later there’s a furious argument at the window over the proper value of a boat with one sound plank. It lasts the whole way back. On the bank the two of them shake hands on the price of the oars.')
+      if(r.saved.length===5)finish(c,r)
+    })
+  }
   if(r.place){
     const i=r.place-1
     if(due(r,i)){

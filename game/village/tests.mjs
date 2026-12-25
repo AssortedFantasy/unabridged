@@ -42,6 +42,10 @@ const joa=['go:green','go:vine','go:pairHall','pair:door','pair:work','pair:jo',
   'pair:serve','pair:sale','pair:walk','pair:friend','go:vine','pair:stop','go:green','pair:stop','go:market',
   'pair:stop',Array(22).fill('rest'),'pair:talk','pair:keep','go:green','go:vine','go:pairHall','pair:road','pair:stay']
 tests.push(
+  {name:'The boatman meets his match',steps:['path:past','path:pastfield','path:trainwild','path:takeford',joa.slice(0,joa.indexOf('pair:keep')+1),
+    'go:quay','pair:swim','go:market','go:green','go:villageEnd',
+    local('start stories readwater rise launch pier0 aboard land pier2 aboard pier3 aboard land joa pier1 aboard land')],
+    check:c=>c.done('pair:swim')&&c.done('village:all')&&c.has('villageBoat')&&c.f.stories.water.beat===7},
   {name:'Joa returns a cottage key but the midwife still calls',steps:[joa,'go:vine','go:green','spin','go:market','buy:herb','go:green','go:villageEnd',
     local('start home rent invite care expect'),'go:green','go:vine','go:pairHall','pair:part',
     'go:vine','go:green','go:villageEnd',local('rooms lane time pass14 pass14 pass7 lane home love')],

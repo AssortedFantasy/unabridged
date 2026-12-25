@@ -172,7 +172,7 @@ export function quarrel(c,p){
    return name+opening+'“I do have to know what I have the right to ask.”'
  }
  if(f.interest==='water'){
-   f.custom=['Practise together every morning','Buy the lessons out of the lining','You begin in water up to the ankles. It’s six mornings before they’ll take their socks off. The first time they go right out of sight they come up spitting and calling you every name under the sun.','The woman takes the money and asks you to go well out of sight. From the other side of the hedge you hear them laughing. You discover a quite unanticipated capacity for jealousy.']
+   f.custom=['Offer to teach Joa yourself','Buy the lessons out of the lining','“Do you promise to let go when I ask you to? Even if I ask very quietly?” You agree to try it together at Orr Ferry or Shingle Bay.','The woman takes the money and asks you to go well out of sight. From the other side of the hedge you hear them laughing. You discover a quite unanticipated capacity for jealousy.']
    return name+opening
  }
  const line=({work:n+' takes out a folded bit of paper. “I began to write down every time I did something for you without a thank you. At the end I was writing them down even if you said it.”',profit:'“You’re up '+power+' pennies since we started. What am I up?”',loss:'“I used to think you could afford to be careless. We’ve lost '+(-power)+' pennies since that night.”',heard:'“I told you the worst thing first because I thought if you knew you might still choose me. I’m tired of trying to work out whether that was wise.”'})[f.termsOfFight]
@@ -182,17 +182,22 @@ export function reconcile(c,p,id){
  const f=c.f,k=f.partner
  let line=f.custom?f.custom[id==='keep'?2:3]:p[id==='keep'?'yes':'no']
  const changed=f.termsOfFight
- if(changed==='profit'&&id==='keep'){
+ if(f.interest==='water'){
+    if(id==='keep')f.lesson=true
+    else{
+      c.mark('swim','Saw Joa learn to swim')
+      line+=' Joa swims the last length alone. “Go on,” they tell the woman, “have another penny. I didn’t think you could do it.”'
+    }
+ }else if(changed==='profit'&&id==='keep'){
     f.splitIncome=true
     line+='\n\nYou put down a line of coins. “Can’t you even get them to lie straight?” There’s a little riot of fingers and a decision to split the next few days’ takings. You’ll have more to sell when both of you work.'
  }else if(changed==='loss'&&id==='change'){
     f.backup=true
-    line+='\n\nAt the end of the conversation a little parcel is put aside. The last time either of you finds yourself completely broke you’ll have the price of a night in the inn.'
+    line+='\n\nAt the end of the conversation a little parcel is put aside. If you run out of money on the road together you can open it for six pennies.'
  }else if(changed==='heard'){
     f.spoken=1
     line+='\n\n“Just one thing,” you say, before the moment gets away from you again. “Tell me when I get it wrong the first time. I don’t want to wait for it to be the twentieth.”'
- }else if(f.interest==='water'&&id==='keep')f.swim=true
- else if(k==='S'&&f.interest==='money'&&id==='change'){
+ }else if(k==='S'&&f.interest==='money'&&id==='change'){
    line+='\n\nShe strikes your name off the bill. “Put it where I can see it afterwards. On a postcard, for instance. From right outside the door.”'
  }
  c.log(line)
@@ -247,7 +252,6 @@ export function labourDone(c){
 }
 export function endnote(c){
  const f=c.f,k=f.partner
- if(f.backup&&c.count('coin')===0){f.backup=false;c.give('coin',6);c.log('At the very bottom of the bag you find the parcel you put away when things were bad. Six silver pennies.')}
  if(f.unpaid)return c.log('There’s a small matter neither of you mentioned in making all those plans. The work is still sitting there, in a bloody great heap on the floor between you.')
  if(f.friend)return c.log(({S:'She has a way of looking down her nose at a person who asks why you never married. You’ve got so you’ll go miles out of your way to have somebody ask the question.',M:'You play a game on wet days of who can go the longest without getting up to put the kettle on. He always wins. You always get the bigger cup.',J:'They leave you a key with a little loop of waxed twine instead of a fob. Your first key to anywhere that you were given by somebody who was still alive.'})[k])
  if(f.private==='done')c.log('“'+names(c,f)+'.” A little pressure from a hand low down in the middle of your back. You’re suddenly back at '+c.place(f.visits[0]).name+', absurdly excited by the thought of another night with the same person.')
