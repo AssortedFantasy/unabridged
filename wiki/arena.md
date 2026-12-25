@@ -62,7 +62,32 @@ Enter one cup at a time, even during a league season. In a tied knockout, take t
 
 Under **Rival stands**, arrange a friendly with any club. Rivalry rises by 1 per meeting, another 1 for a margin of two points or less and another 1 if your side fouls. At 3, challenge for a Rival end scarf. Visit the club’s home region after a meeting to befriend the crowd and remove ordinary away pressure. A scarf game still adds 5% pressure.
 
+## Training ground and tours
+
+The **Training ground** develops outdoor grades independently of regular squad training. Each two-hour circuit gives six reps to meet both targets. Alternate turf, rail and bench for an extra point in each exercise’s strongest gain. Repeating the same exercise loses two. Walking the rail restores breath. The displayed costs account for current [weather](weather.md) and clothing. Heart 2 or speech lets you request a spotter once. Use one active form outside matches by choosing **Carry a form**. It adds speed, might, focus or vigor until you change or release it.
+
+Choose **Tour office → Open the travelling fixtures** and travel to a ground in the directory. The local weather, your outfit and your deputy affect these games. The regular league and cups keep their usual rules. Your [character](path.md) can wear kit made at the training ground. For example, cloth and iron make Two-piece spikes. Craft 2 and 5 each save a club mark.
+
+The player, or the first starter under a coach, uses all four outdoor grades. Each caps at four, including up to two from equipment and other bonuses.
+
+| Grade | Outside source | Use on tour |
+| --- | --- | --- |
+| Stride | Speed | Better runs. At 2 reach farther and carry three posts. |
+| Grip | Might | Stronger checks and fewer wrap fouls. |
+| Aim | Focus | Better long shots. At 2 set your feet for a shot. |
+| Lungs | Two vigor per grade | More starting breath and better half-time recovery. |
+
+At the gate, choose a policy and tactics. Family day builds support. Paid gates earn coin. Junior places give the hosts two points, take ties to penalties and earn two drills and six extra supporters. Distribute an edition of [Nine Crossings](cards.md) at a nearby circle for programme sales. The Travelling Teapot and the Travelling End both play on the Sorrel Sea.
+
+To open a school, win on the road, reach 20 supporters at that ground and meet its challenge. You can spread these over multiple games. Bring cloth for a banner. Five different away victories earn a Stamped season ticket.
+
+In **Sign rival athletes**, recruit one permanent transfer per rival between seasons and cups. Win their scarf, open a school or both befriend their stand and beat them. A named apprentice takes their old slot. **Invite guests** brings in people met elsewhere. Guests can play as usual or serve as a deputy on tour. Keep a deputy off both the starting four and the bench.
+
 ## Spoilers
+
+### Guest staff
+
+Bring Rue home in Hartwood to recruit her against sleet and hail. Beat Ada at [Nine Crossings](cards.md) for an extra read or Hester in the Widow’s Draft for better penalties. Win the [Six Boards Cup](lists.md) to hire Bea for stronger checks. Reunite Zet with her bride on the [horse roads](road.md) to start road matches rested.
 
 ### Signings and cup prizes
 

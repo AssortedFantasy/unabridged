@@ -35,6 +35,19 @@ In **Drafts and tournaments**, play a friendly to practise any of ten laws. Cont
 
 In the Widow’s Draft you and Hester alternate picks from three packets of eight. She will play the cards you pass her. You pick first from each packet. Win the contest to keep up to three missing prints from your twelve, highest card numbers first.
 
+## Publish your own cards
+
+Choose **Use the small press** at the Thimble. This reveals open tables in twelve regions. You can hide those invitations at the press. Your open deck follows your usual playing twelve until you edit it. Original cards stay in open play. Your album count, field portraits, draft and tournaments still use the original set.
+
+1. **Design a passenger**. Choose a suit, portrait and material. Borrow one boarding effect and one Wake from cards you own. Either can be blank. The preview subtracts the costs from 6 power. If power goes below zero, drop an effect or add a condition. A condition limits only the copied boarding effect. The portrait, stock effect and Wake still work.
+2. **Engrave**. Rag costs two proofs, reduced by one each for craft 3 and focus 2. Other surfaces consume a material too. For example, use a Nail maker with Toll Pike and Grey Guest. Put it on a waiting ferry with the Guest condition for a one-power discount. On a loss the Wake sends it to the next ferry as a silent 5.
+3. **Edit open deck**. Pick a seat, add your print, then file an edition. The sample preserves all twelve names. The first lot is free. Make more under **Print runs** for three proofs per two lots or supply stock and ink. Cloth and paper yield more than wood. Craft 4 and prior publishing experience also help.
+4. **Visit a circle**. Start at the Back Kitchen in the Fox and Firkin. Deliver a lot and the players will use that list against you until you replace it. Give away teaching sets to reach more readers, sell cheap or sell signed sets for higher royalties. Restocking takes 6, 12 or 24 hours respectively. Collect outstanding payments locally or by post at the press.
+
+Check **Circles and royalties** for addresses, suit preferences and receipts. Give a demonstration even before supplying a deck. A win, an adopted edition and 20 readers together earn patronage and a Readers’ clip with +2 focus. Clubs reward their preferred suit, designs suited to the [weather](weather.md) and events in the district. A friendly [Chimneyball](arena.md) stand helps publicise the cards. In return, local readers can finance a match programme.
+
+**Choose a table advantage** before travelling. Craft or focus can start you with brass. Lore or spirit can seed your archive with the first card on your list. The advantage checks your gear at the deal. Changing clothes mid-game leaves the current match alone.
+
 ## Spoilers
 
 ### Ada’s lesson

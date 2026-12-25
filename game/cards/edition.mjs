@@ -5,8 +5,7 @@ import {link,back} from './album.mjs'
 const set=()=>({suit:'M',face:'smith',front:'M3',back:'G1',stock:'plain',condition:'free'})
 export const studio=()=>({
   pattern:set(),index:0,chosen:0,open:[],editions:[],volumes:[],pressMode:false,
-  groups:{},catalogue:[],folio:0,trade:'plain',fans:0,promo:0,delivery:'',profit:0,
-  news:[],fieldPage:0,demoWins:0,filings:0
+  groups:{},folio:0,trade:'plain',fans:0,profit:0,demoWins:0
 })
 export const active=f=>f.open.length?f.open:f.deck
 export const sample=f=>stampId(f.pattern,1+f.editions.length)

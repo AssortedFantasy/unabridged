@@ -36,7 +36,7 @@ const terms={
   family:['Family day','Three more supporters. No extra money.'],
   ticket:['Paid gate','Two extra coin. Lose one supporter from the gain.'],
   press:['Programme sale','Local ferry readers pay for a chant and distribute your team sheets. Extra coin per ten readers, up to four.'],
-  school:['Junior places','Give the host a two-point start. Gain six extra supporters and two drills.']
+  school:['Junior places','Give the host a two-point start. Ties go to penalties. Gain six extra supporters and two drills.']
 }
 const plans={
   plain:['Box','Normal reach and accuracy.'],
@@ -90,7 +90,7 @@ export function fitRoad(c,g){
   if(x.breath===6)x.breath=x.max
   const shield=c.trait('rain')>0&&g.sky==='rain'||c.trait('warmth')>0&&g.sky==='hail'||c.trait('sight')>1&&g.sky==='dust'
   if(shield||c.trait('fire')>0&&g.sky==='sun')x.protected=true
-  if(deal==='school')g.score[1]=2
+  if(deal==='school'){g.score[1]=2;g.playoff=true}
   if(deal==='press')g.surge[0]++
   if(id==='ada'||scout>=5)g.read++
   if(spirit>=5)g.surge[0]++

@@ -20,7 +20,7 @@ export const plates={
   press:['Gull reporter','Look to the last stop. Gain 2 if you won it.',p=>{if(p.b.results.at(-1)?.winner===p.side)p.gain(2)},'press:issue','Publish the Little Gull.']
 }
 // A condition buys a discount. It only governs the boarding cut, never the
-// portrait or Wake. Hooks execute with a fresh snapshot after the portrait.
+// portrait or Wake. Conditions use the pre-portrait boarding snapshot.
 export const vows={
   free:['Open','Always boards.',0,()=>true],
   rain:['Wet','Board only in rain or snow.',3,p=>p.b.press?.wet],

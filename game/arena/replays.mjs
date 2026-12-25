@@ -47,3 +47,11 @@ tests.push(
     cards('circle supply bundle0 free leave'),act('standtea admit dealpress away manage delegate')],
     check:c=>c.f.last.road.deal==='press'&&c.f.last.road.readers>0&&c.f.crowdTotal>0}
 )
+
+tests.push({
+  name:'twelve qualifying circuits',seed:5,steps:[go,act('captain gym'),
+    ['dash rope dash breathe dash wrestle','rope pans rope breathe pans rope','pans breathe pans breathe pans mile','mile rope mile breathe mile pace']
+      .map((drill,i)=>Array(3).fill(['arena:gym'+i,drill.split(' ').map(k=>'arena:rep'+k)])),
+    act('forms form3'),'wear:arenaBelt'],
+  check:c=>c.done('arena:allround')&&c.trait('vigor')>=10
+})

@@ -3,11 +3,11 @@ import {page,pages,link,back} from './club.mjs'
 export const academy=()=>({
   fit:[0,0,0,0],form:-1,course:null,crafting:'',firstMat:'',stage:0,trained:0,
   transfers:{},coach:'',deputy:'',roadside:false,stands:{},aboard:'',itinerary:'',
-  crowdTotal:0,routeWins:0,gateChoice:'family',groundPlan:'plain',schools:0,contracts:[],sponsors:0
+  crowdTotal:0,routeWins:0,gateChoice:'family',groundPlan:'plain',schools:0
 })
 export const disciplines=['Stride','Grip','Aim','Lungs']
 const bonuses=['speed','might','focus','vigor']
-const stance=['Reaches farther. Run three posts at rank 2.','Checks hit harder. Master the wrap at rank 2.','More accurate long shots. Set your feet for a shot at rank 2.','Higher breath cap. Better half-time recovery.']
+const stance=['Reach farther and run three posts at rank 2.','Checks hit harder. Wraps foul less often.','More accurate long shots. Set your feet for a shot at rank 2.','Higher breath cap. Better half-time recovery.']
 const lines=[
   'The first post is smooth from hundreds of hands. The last one is still rough. The starters have been betting on who’ll wear it down first.',
   'A ball soaked in the wash trough weighs as much as a baby. The kit woman has brought a real baby along for comparison.',
