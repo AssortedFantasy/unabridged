@@ -94,9 +94,10 @@ const facts=c=>{
     const raw=p.reduce((n,row)=>n+row[3][i],0)
     const qualification=Number(!!f.degrees[k])
     const help=(f.promises[k]?2:0)+Number(external)
-    const evidence=(f.verdicts.survey==='tenant'&&i===0||f.verdicts.survey==='parish'&&i===2)?1:0
-    const agree=raw+qualification+help+evidence
-    return {agree,k,raw,qualification,external,help,evidence}
+    const evidence=Number(f.verdicts.survey==='tenant'&&k==='survey'||f.verdicts.survey==='parish'&&k==='ward')
+    const boat=Number(k==='ward'&&['ward','both'].includes(f.verdicts.tide)||k==='tide'&&['mills','both'].includes(f.verdicts.tide))
+    const agree=raw+qualification+help+evidence+boat
+    return {agree,k,raw,qualification,external,help,evidence,boat}
   })
   return {money,people,votes:people.filter(q=>q.agree>=2).length}
 }
@@ -115,7 +116,7 @@ export function councilView(c){
   if(!ready(c))return 'The court will only publish the western return on the authority of two disciplines.'
   const {money,people,votes}=facts(c)
   const roster=people.map(v=>names(v.k)+' '+sign(v.agree)+(v.agree>=2?' for':' against')+
-    ' · terms '+sign(v.raw)+(v.qualification?' · licence +1':'')+(v.external?' · prior service +1':'')+(v.evidence?' · survey +1':'')+(f.promises[v.k]?' · undertaking +2':''))
+    ' · terms '+sign(v.raw)+(v.qualification?' · licence +1':'')+(v.external?' · prior service +1':'')+(v.evidence?' · survey +1':'')+(v.boat?' · boat receipt +1':'')+(f.promises[v.k]?' · undertaking +2':''))
   const page=f.clause
   if(page!=null){
     const [name,list]=terms[page]

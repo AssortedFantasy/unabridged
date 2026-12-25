@@ -70,7 +70,7 @@ Land measure with the sidereal tables gives **Axial distance**. You can check de
 - **Land measure**. Enclose the well by going east, north, west, south. Use four rods on every leg to recognise the tenant, or three on east and west to recognise the parish. The finding affects a later vote.
 - **Diplomatic**. Cite the seal book against A and the mill accounts against C.
 - **Household physic**. Warm Ferrymen, Carters, Limeburners, then any household.
-- **Hydraulics**. Split the head equally seven times.
+- **Hydraulics**. Deliver at least three measures to one landing by the end of watch two. The ward boat earns Maret’s support and the mill boat earns Cam’s, each worth one point in the Commission. To send both, split the head, flush both races, split, hold the gates shut, then split on each of the last three watches.
 - **The mineral art**. Charge the fire once, draw off slag twice, work the bar twice and hold it at red.
 - **The sidereal tables**. Move the western arm forward twice, the eastern arm forward three times and the lunar rim forward once.
 

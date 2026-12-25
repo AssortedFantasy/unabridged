@@ -6,7 +6,7 @@ const campus=s('go:ruin go:court go:stHall')
 const land=s('opensurvey sit east north west south attest back')
 const law=s('openlaw sit cite0 deed2 cite2 attest back')
 const ward=s('openward sit heat2 heat1 heat0 heat2 attest back')
-const water=s('opentide sit both both both both both both both attest back')
+const water=s('opentide sit both fast both save both both both attest back')
 const iron=s('openassay sit fire slag slag hammer hammer temper attest back')
 const stars=s('openstar sit westUp westUp eastUp eastUp eastUp moonUp attest back')
 const field=[join,s('notesurvey go:pass go:high book notesurvey go:sky book notestar go:clock book notestar go:brass book noteassay go:spire go:free book notelaw go:quay book notetide go:market book notelaw go:green book noteward go:inn book noteward go:green go:woods wood go:fen book notetide go:under go:mine book noteassay go:pass'),campus]
@@ -23,6 +23,9 @@ export default [
   {name:'A permanent stay',steps:[field,law,s('go:court book practice fieldlaw go:ruin go:pass go:high go:sky go:clock loop:pass loop:board loop:send loop:walko loop:writ')],check:c=>c.state.flags.loop.s.sent&&c.state.flags.loop.s.wet},
   {name:'A die from the college',steps:[field,iron,gear,s('logic:rigjig logic:back logic:trymint logic:edit logic:top logic:testfit logic:dofit logic:close logic:run')],check:c=>c.state.flags.logic.wins.mint?.rig==='jig'},
   {name:'Fence and freeholders',steps:[survey,s('opensurvey sit rod3 east rod4 north rod3 west rod4 south attest')],check:c=>c.f.verdicts.survey==='parish'&&c.has('stStaff')&&c.trait('sight')>=2},
+  {name:'Recover the missed sailing',steps:[field,s('opentide sit both both undo fast both save both both both attest')],check:c=>c.f.verdicts.tide==='both'},
+  {name:'Maret carries the cash vote',steps:[field,law,s('opentide sit house both both both both both both attest go:stRoll article1 clause0 article2 clause0 vote')],check:c=>c.f.verdicts.tide==='ward'&&c.f.charter[2]==='coin'},
+  {name:'Cam carries the sealed copies',steps:[field,law,s('opentide sit mill both house both both both both attest go:stRoll article0 clause1 article1 clause0 vote')],check:c=>c.f.verdicts.tide==='mills'&&c.f.charter[0]==='kin'},
   {name:'The six chairs',steps:[licences,s('openlaw minor back go:stRoll vote')],check:c=>c.done('study:college')&&c.has('stRegister')&&c.f.minor==='law'},
   {name:'The carrier of the copies',steps:[licences,s('go:stRoll vote go:stHall go:court go:free book copylaw go:quay book copytide go:free go:spire go:brass book copyassay go:clock book copystar go:sun go:steppe book copysurvey go:vine go:orchard book copyward allowance')],check:c=>c.done('study:circulation')&&c.hp===c.maxHp},
   {name:'All six methods',steps:[licences,s('openstar major back openassay minor back go:stForge shapes formglass mould assume gift')],check:c=>c.trait('fire')>=5&&c.done('study:changed')},

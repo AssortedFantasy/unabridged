@@ -124,27 +124,41 @@ const outlets=[
   ['house','Feed the ward',2,0],['mill','Feed the mills',0,2],['both','Split the head',1,1],
   ['fast','Flush both races',2,2],['save','Hold the gates shut',0,0]
 ]
+// The first dispatch determines whose night receipts can be proved at the
+// Commission. Slates already in progress without a dispatch keep the old brief.
+const dispatch=(house,mill)=>house>=3?mill>=3?'both':'ward':mill>=3?'mills':'missed'
+const receipts={
+  pending:'Before the night boats leave at the end of watch 2, get at least 3 to the ward or 3 to the mills. Each boat that can leave gives its witness a stronger case at the Commission.',
+  missed:'Both boats ran aground. Undo a watch and get 3 measures to at least one landing by watch 2.',
+  ward:'Only the ward boat got away. Maret’s receipt shows how many sheets went to the laundry. The number is odd.',
+  mills:'Only the mill boat got away. Cam finds the weight of the missing sacks entered as passengers.',
+  both:'Both boats got away. Cam lays the list of passengers over Maret’s laundry bill. At every name a little hole in the paper lets through the number of a bed.',
+  head:'You have proved that both users could have had water. The receipts for loss of grinding time are still legible. Cam turns the stack over and weighs it in his palm.'
+}
 const tide={
-  initial:()=>({pool:5,house:0,mill:0,turns:[]}),
+  initial:()=>({pool:5,house:0,mill:0,turns:[],dispatch:'pending'}),
   description:t=>[
     'Start with 5 measures. Let out water FIRST, then the river adds the printed inflow. Keep the pond between 1 and 6 after each inflow. Supply at least 7 to the ward and 6 to the mills over seven watches.',
+    t.turns.length<7&&receipts[t.dispatch],
     'Pond '+t.pool+'   Ward '+t.house+'/7   Mills '+t.mill+'/6',
     rain.map((v,i)=>(t.turns.length===i?'Next · ':'')+'Watch '+(i+1)+' · +'+v+(t.turns[i]?' · '+t.turns[i]:'')).join('\n'),
-    t.pool>6?'The head wall is lost. Rewind.':t.pool===0?'The upper reach is dry. Rewind.':''
+    t.pool>6?'The head wall is lost. Rewind.':t.pool===0?'The upper reach is dry. Rewind.':
+    t.turns.length===7&&(t.house<7||t.mill<6)?'Short delivery. Undo a watch to adjust the allocation.':''
   ],
   choices(t,put){
-    if(t.turns.length>=7||!t.pool||t.pool>6)return
+    if(t.turns.length>=7||!t.pool||t.pool>6||t.dispatch==='missed')return
     const flow=rain[t.turns.length]
     for(const [id,label,h,m] of outlets){
       const result=t.pool+flow-h-m
       put(id,label,'Send '+h+' to ward, '+m+' to mills. End with '+result+' in the pond.',()=>{
         t.house+=h;t.mill+=m;t.pool=result;t.turns.push(label)
+        if(t.dispatch&&t.turns.length===2)t.dispatch=dispatch(t.house,t.mill)
         return 'The marker settles at '+result+'.'
       },h+m>t.pool?'Insufficient head before the inflow.':'')
     }
   },
-  verdict:t=>t.turns.length===7&&t.pool>=1&&t.pool<=6&&t.house>=7&&t.mill>=6?['head','File the water account','You have proved that both users could have had water. The receipts for loss of grinding time are still legible. Cam turns the stack over and weighs it in his palm.']:null,
-  hint:'In a dry watch you can use the last water only if the river replenishes it. Try splitting evenly throughout.'
+  verdict:t=>t.turns.length===7&&t.pool>=1&&t.pool<=6&&t.house>=7&&t.mill>=6?[t.dispatch||'head','File the water account',receipts[t.dispatch||'head']]:null,
+  hint:'Split the first watch, then flush both races with the four measures left. Keep the gates shut during the dry watch.'
 }
 
 const assayMoves=[
