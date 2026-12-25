@@ -54,7 +54,7 @@ Check **Who has been asking for me?** after a memory comes back. Ten people have
 
 ### The last night
 
-Helping Luc give up the gold buys 20 hours. Lending strength gives 15, leaving him alone with the glass 11. Sharing supper adds four hours. Begin the watch only when ready. Start a rescue before the deadline. Expiry or agreeing to let him die is permanent.
+Helping Luc give up the gold buys 20 hours. Lending strength gives 15, leaving him alone with the glass 11. Sharing supper adds four hours. Begin the watch only when ready. Start a rescue before the deadline. The eight hours lost to [defeat](Rules.md) count too. Expiry or agreeing to let him die is permanent.
 
 A mate can take out the thread. A keeper can bar the door. A witness can speak the names with the copied release. A singer can give the blessing wearing the Witness ring or at Heart 4. Anyone with at least 6 health can give strength. Alternatively wrap Luc for the journey and take him to Shingle Bay. Put off from the beach with 3 coin, a favour, a keeper’s help or sailing experience.
 

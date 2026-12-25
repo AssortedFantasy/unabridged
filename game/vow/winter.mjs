@@ -9,6 +9,7 @@ const rancour=f=>f.published&&f.published!=='told'&&!f.peace
 const jealous=f=>f.spoke==='yes'&&!f.published
 export function sign(c){
   const f=c.f
+  if(f.chapter==='watch'&&c.hour>=f.until)return 'The watch has ended. I am waiting for word of Luc.'
   if(f.chapter==='watch')return 'The watch has '+(f.until-c.hour)+'h left. '+(f.station?'Get to Shingle Bay by the ferry and launch before the hour is up.':'Stay with Luc at the Fox or get him ready for the journey.')
   if(f.chapter==='sea')return 'We owe each other one last conversation at Shingle Bay.'
   if(f.chapter==='grave')return 'I must go to Stillwater to hear what is left of him.'
@@ -59,7 +60,7 @@ export function watch(c,add) {
     })
     return
   }
-  if(f.chapter!=='watch')return
+  if(f.chapter!=='watch'||c.hour>=f.until)return
   if(c.at==='inn') {
     if(!f.station) add('journey','Wrap him for the passage',{group:room,hours:1,hint:'Then walk to Shingle Bay via the Green, Cloth Market and Orr Ferry. Launch there. Watch the remaining hours.'},()=>{
       f.station=true

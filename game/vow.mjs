@@ -42,7 +42,7 @@ const highlight=c=>{
       if(p==='ruin'&&!f.banns)return 'The book of first marriages'
       if(p==='free'&&f.banns)return 'The first wife'
       return null
-    case 'watch':return 'The last night · '+(f.until-c.hour)+' hours'
+    case 'watch':return c.hour>=f.until?'The end of the watch':'The last night · '+(f.until-c.hour)+' hours'
     case 'grave':return p==='still'?'The landing used by the dead':null
     case 'sea':return p==='coast'?'A conversation on the shingle':null
     case 'after':return ['go','widow'].includes(f.outcome)?'An hour with '+name(f):null
@@ -245,6 +245,9 @@ const tests=[
     check:c=>c.f.saved==='sea'&&c.f.until===c.hour+4&&!c.f.dead},
   {name:'The watch waits for the mate',steps:[employed('hand'),begin(1),V('want2'),dregs,'rest',V('watch'),'path:trainlore','path:takefolio','rest','rest','rest',take('hand'),V('open','cut')],
     check:c=>c.f.saved==='cut'&&c.done('vow:alive')},
+  {name:'Eight hours lost on the last night',steps:[past,go('green','market','pass','mine'),'deep:descend',Array(11).fill(['deep:down','deep:up']),'deep:out',
+    go('pass','market','green','inn'),begin(2),V('want2'),go('green','market'),V('open','glass'),go('green','inn'),V('open','attend','self','watch'),
+    'wait','wait','wait','key:up','key:pin'],check:c=>c.at==='inn'&&c.hour>c.f.until&&c.done('vow:grave')&&!c.f.saved},
   {name:'A loaf on the road',steps:[past,begin(1),V('want2'),'wear:vowBand','go:green','rest'],check:c=>c.has('bread',3)&&c.f.last===c.day},
   {name:'The dry cow returns',steps:[past,'go:green',V('open','scene','see0'),'go:woods','rest',V('open','othergreen','replygreen1'),'go:green','bake'],
     check:c=>c.f.leaf&&c.has('vowLatch')},
@@ -252,7 +255,12 @@ const tests=[
 ]
 export default {
   id:'vow',title:'The Black Bedroom',guide:{at:'inn',text:'A wedding singer, surgeon’s mate, keeper of open doors or witness can follow a private history of love and illness.'},
-  needs:['path'],items,init,scene,journal,actions:options,bonuses:helped,tests,
+  needs:['path','deep','key'],items,init,scene,journal,actions:options,bonuses:helped,tests,
+  // Defeat advances another eight hours after ordinary action reactions.
+  // On resuming a calling, after() restores the paused time before expiry.
+  tick(c){
+    if(c.f.chapter==='watch'&&c.f.left==null&&accepted(c))expiry(c)
+  },
   after(c,a,prev){
     if(!accepted(c)){
       if(!c.f.started)return
