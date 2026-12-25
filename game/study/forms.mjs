@@ -39,7 +39,7 @@ export const forms={
   meridian:{
     pair:['survey','star'],name:'Axial distance',stats:{sight:4,speed:3,lore:1,guard:-1},
     change:'The ground unrolls like a ribbon in the back of the head. Behind your eyelids you see the places where its creases meet.',
-    act:'Fold a long road',effect:'Choose a public destination you have visited. Make one crossing in no time.',public:true,
+    act:'Fold a long road',effect:'Choose a public destination you have visited. Make one crossing in no time before this form ends.',public:true,
     perform(c){c.f.page='destination';return 'A distant strip of ground has come level with your eyes. Choose the place to step down.'}
   },
   pardon:{
@@ -128,7 +128,9 @@ const matrix=f=>Object.entries(forms).filter(([id,h])=>h.pair.every(k=>f.degrees
 export const shapeName=f=>forms[f.shape.id].name
 export function shapesView(c){
   const f=c.f
-  if(f.page==='destination')return 'Choose a known public destination. Leave this screen to abandon the crossing.'
+  if(f.page==='destination')return f.shape?.id==='meridian'?
+    'Choose a known public destination within '+(f.shape.until-c.hour)+'h. Going back keeps your crossing.':
+    'The road has unfolded. Assume Axial distance again to make a crossing.'
   if(f.page==='shape'){
     const h=forms[f.shapeStudy]
     return [h.name+' · '+h.pair.map(title).join(' and '),attrs(h.stats),h.change,h.act+' · '+h.effect,
@@ -145,9 +147,10 @@ export function shapeActions(c,add){
   const f=c.f
   const show=menu(add,'Forms')
   if(f.page==='destination'){
+    if(f.shape?.id!=='meridian')return
     const options=publicSites.filter(at=>c.at!==at&&c.state.seen[at])
     options.forEach((dest,i)=>show('distance'+dest,'Step to '+c.place(dest).name,'One crossing.',()=>{
-      f.page='';c.move(dest);c.log('You take a single step across the fold.')
+      f.shape.spent=true;f.page='';c.move(dest);c.log('You take a single step across the fold.')
     },'','Distances '+(1+Math.floor(i/6))))
     return
   }
@@ -175,7 +178,9 @@ export function shapeActions(c,add){
     const h=forms[f.shape.id]
     if(!f.shape.spent)add('gift',h.act,{group:'Present form',hours:0,cost:h.cost||{},hint:h.effect,
       disabled:h.public&&!publicSites.includes(c.at)?'Return to a public waypoint first.':h.blocked?.(c)||''},()=>{
-      f.shape.spent=true;c.log(h.perform(c))
+      // Looking at the available destinations does not use a crossing.
+      if(f.shape.id!=='meridian')f.shape.spent=true
+      c.log(h.perform(c))
     })
     show('undoShape','Return to your own body','Ends the change now. No reagent refund.',()=>{
       f.shape=null;c.log('Your own outline takes a moment to return.')
@@ -192,6 +197,7 @@ export function living(c,from,to){
   if(f.shape.id==='mercy'&&c.hp>0)c.heal(2*(Math.min(f.shape.until,to)-from))
   if(f.shape.until<=to){
     c.log('The term of '+shapeName(f)+' expires. You return to your own body.')
+    if(f.page==='destination')f.page='forms'
     f.shape=null
   }
 }

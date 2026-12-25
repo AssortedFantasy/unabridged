@@ -199,7 +199,8 @@ export function respond(c,a,previous){
   const due=f.glyphs.filter(g=>working(c,g)&&previous.gear[c.item(g.item).slot]===g.item&&
     (g.term==='amber'?g.reserve>0:g.next<=c.hour)&&events[g.event][2](c,a,previous))
   for(const g of due){
-    const list=effects(g).filter(k=>k!=='recover'||c.hp<c.maxHp)
+    // A Keeper of the night ward may already have extended a gift past dawn.
+    const list=effects(g).filter(k=>k==='recover'?c.hp<c.maxHp:(f.grace[k]||0)<c.hour+6)
     if(!list.length)continue
     if(g.term==='amber')g.reserve--
     else{

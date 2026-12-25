@@ -46,13 +46,15 @@ Equip any item in Character. Visit the Engraversâ€™ Court or equip an engraverâ€
 
 You have one pattern slot plus another at every even learned Lore rank. One pattern covers all copies of an item. Remove or suspend it to stop future responses. Outstanding obligations and temporary gifts run to term. Removing a pattern permanently loses its reserves. It leaves the item intact.
 
-After three responses, a mineral licence or Craft 5 lets you add a **second gift** for one charter silver and one amber. Both answer the same event for one price. Sidereal graduates can refill a setting once a day from 18:00. Comfort only works on a surviving wearer and skips a full health bar.
+After three responses, a mineral licence or Craft 5 lets you add a **second gift** for one charter silver and one amber. Both answer the same event for one price. Sidereal graduates can refill a setting once a day from 18:00. Comfort skips a full health bar. A timed gift skips a response if it already has six hours or more left. You only pay if at least one gift answers.
 
 ### Transformations
 
 Every pair of licences unlocks a form. Make a permanent mould once with charter silver, then pay one reagent from each discipline per change. Each form lasts 12 hours, or 18 with an active sidereal chair. It has its own traits and one special action per change. You can return to your body early. You lose any extra maximum health when it ends.
 
 For a permanent refuge try land measure with household physic. Pair land measure with hydraulics to mark the ends of a towpath over two changes. The mineral art with the sidereal tables lets you refill all amber settings at once.
+
+Land measure with the sidereal tables gives **Axial distance**. You can check destinations and back out freely. Take the crossing before the form expires. Household physic with the sidereal tables gives **Keeper of the night ward**, which extends active inscription gifts to at least 18 hours.
 
 ## Connections
 

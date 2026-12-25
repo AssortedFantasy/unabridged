@@ -12,7 +12,8 @@ const stars=s('openstar sit westUp westUp eastUp eastUp eastUp moonUp attest bac
 const field=[join,s('notesurvey go:pass go:high book notesurvey go:sky book notestar go:clock book notestar go:brass book noteassay go:spire go:free book notelaw go:quay book notetide go:market book notelaw go:green book noteward go:inn book noteward go:green go:woods wood go:fen book notetide go:under go:mine book noteassay go:pass'),campus]
 const licences=[field,land,law,ward,water,iron,stars]
 const four=[field,land,law,ward,water]
-const distant=[field,land,stars,s('go:stForge shapes formmeridian mould assume go:stHall go:court book shapes gift distanceinn')]
+const crossing=[field,land,stars,s('go:stForge shapes formmeridian mould assume go:stHall go:court book shapes gift')]
+const distant=[crossing,s('distanceinn')]
 const set=s('go:stForge wear:knife seals cut gearknife bindsurvey grantspeed chooseroad choosestock chooseamber engrave')
 
 const gear=s('go:court go:free go:spire go:brass go:lgYard logic:join logic:trycradle logic:edit logic:top logic:testgive logic:dogive logic:close logic:run logic:leave logic:gear')
@@ -28,6 +29,9 @@ export default [
   {name:'Personal inscription',steps:[survey,land,set,s('go:stHall go:court go:stHall go:stForge seals inspect0 refill remove:knife')],check:c=>c.f.glyphs[0].used===3&&c.f.glyphs[0].reserve===3&&!c.trait('speed')&&c.count('stClay')===8},
   {name:'A debt survives removal',steps:[survey,land,s('go:stForge wear:key seals cut gearkey bindsurvey grantsight chooseroad choosegrace choosesilence engrave go:stHall remove:key')],check:c=>c.trait('speech')===1&&c.trait('heart')===1&&!c.wears('key')},
   {name:'Cross the fold',steps:distant,check:c=>c.at==='inn'&&c.f.shape.spent},
+  {name:'Look before stepping across',steps:[crossing,s('back shapes gift distanceinn')],check:c=>c.at==='inn'&&c.f.shape.spent},
+  {name:'The fold closes at expiry',steps:[crossing,'rest','rest'],check:c=>!c.f.shape&&c.f.page==='forms'},
+  {name:'A long vigil survives another road',steps:[field,land,ward,stars,s('go:stForge wear:knife seals cut gearknife bindsurvey grantspeed chooseroad choosegrace chooseamber engrave go:stHall go:stForge shapes formvigil mould assume gift go:stHall')],check:c=>c.f.grace.grace===c.hour+17&&c.f.glyphs[0].used===2},
   {name:'A body ends',steps:[distant,'rest','rest'],check:c=>!c.f.shape&&!c.trait('speed')},
   {name:'A warrant on the smith',steps:[field,iron,s('warrants ticketassayore go:court go:ruin go:pass go:mine ore smelt')],check:c=>!c.f.ticket&&c.has('iron')&&c.count('ore')===2},
   {name:'Return to the parish',steps:[four,s('go:stForge shapes formhouse mould assume go:stHall go:court book shapes gift refuge')],check:c=>c.at==='court'&&c.f.refuge==='court'&&c.hp===c.maxHp},
