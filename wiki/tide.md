@@ -25,6 +25,14 @@ The enemy announces an order. You act first. The enemy checks the **new** range.
 
 To board, get alongside with strength at least equal to enemy hands plus one per three remaining hull, rounded up. Spirit is your base strength. Piers, the whaler, boarding insurance and Blade rank 3 all help. A wreck loses most of its value. Taking a prize intact lets you enrol it, sell it or parole its crew for a favour.
 
+### The sea chandler
+
+From the fleet yard, visit the chandler to put wood into fenders, textiles into sails, oil into smoke floats or herbs into sick berths. Craft 4 doubles the output. So do hardwood, canvas, resin and honey for their respective jobs. Use stores without spending a battle order. A fender stops 4 damage, a sail grants two helm shifts, smoke spoils an enemy order, and a berth restores 2 spirit.
+
+**Set the weather watch** to use the weather at Rimhaven when each fight begins. Wind, Sail and Wild grant up to four free range changes. Fog can hide your first approach. Storms block the first enemy manoeuvre. Wet weather starts your guns reloading unless you have Rain 2. Make and equip storm palms from cloth to help. Stand down the watch at the chandler to return to ordinary battles.
+
+With Heart plus Speech 4, promise a ship’s hands safe passage to remove two opponents. Lore plus Focus 5 lets you skip an enemy signal and see ahead. A [March](void.md) hour pearl rewinds hostile orders up to three rounds without undoing damage.
+
 ### Articles
 
 Three votes pass a law. Your first mate backs you. The deck backs you at spirit 5 or higher, Petty once the crew have had four marks in shares. The wounded fund gives one mark in three to the crew, rounded up, and repairs 3 hull per division. Equal shares give them half, rounded up, and restore 2 spirit. Captain’s privilege gives them a single mark and costs 1 spirit.
@@ -39,9 +47,17 @@ At pursuit 4 or higher a Crown squadron can sail for a port you hold. The chartr
 
 ## Connections
 
+After a victory, open the **sailors’ claims** at Rimhaven or the Cloth Market. Look for the records at a fleet harbour, below deck in the mess and at Orr Ferry. A soldier and a disgraced clerk recognise different people on Merri’s payroll. Other ways to help depend on your [past and calling](path.md), equipment, supplies and the weather.
+
+Saving the fourteenth opens [The Inshore Stars](orbit.md) at Orr Ferry. Your escorts add fuel to the rescue launches at Oar and cut commercial transit times. The sailors’ society helps house the newcomers. The ledger can expose who profited from the war.
+
 In [the Pear Sea](sail.md), a full survey or a smoked lens pays for the chart table. A whale scale discounts copper sheathing. Mastering the Navel starts ship fights at closer range. A silver whistle can help the families under the fifty roofs at Scald.
 
 ## Spoilers
+
+### Resolve the claims
+
+Reinstate two claimants and resolve the third to form a society. Take its daily sick berth and 2 spirit at Orr Ferry. Paying someone 3 marks closes their case without reinstatement. Alternatively sue after resolving all three cases. This pays 18 marks and gives the audit ledger but voids your commission and raises pursuit by 3.
 
 ### Two ways to start
 

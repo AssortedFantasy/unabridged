@@ -18,12 +18,16 @@ export default {
   guide:{at:'quay',text:'After meeting the ocean of Lilt, finding the dark nursery or saving the lost day, look under the ferry for the first arrivals from March.'},
   init:()=>Object.assign({},...campaigns.map(p=>p.init?.())),
   bonuses(c){
+    if(!c.f.lo&&!(c.f.fare>=0))return
     const b=lo.bonuses(c)
     for(const [k,n] of Object.entries(fever.bonuses(c)||{}))b[k]=(b[k]||0)+n
     return b
   },
-  actions(c,add){for(const p of campaigns)p.actions(c,add)},
-  scene(c){return campaigns.map(p=>p.scene?.(c)).filter(Boolean).join('\n\n')},
+  actions(c,add){
+    if(!c.f.landed&&c.at!=='quay'&&c.at!=='orbitBarge')return
+    for(const p of campaigns)p.actions(c,add)
+  },
+  scene(c){if(c.f.landed)return campaigns.map(p=>p.scene?.(c)).filter(Boolean).join('\n\n')},
   journal(c){
     const f=c.f
     if(!f.landed)return

@@ -215,6 +215,9 @@ export default {
   actions(c,add){
     const f=c.f
     if(c.at==='orbitLo')beach(c,add)
+    if(c.at==='orbitLo'&&f.wrackDeal==='route')add('saltRoad','Follow the salt to Orr Ferry',{hours:1},()=>{
+      c.move('orbitBarge');c.log('The taste of salt turns to river water. Before you open your eyes you hear the creaking of the ferry. Someone has put your hand on the rope.')
+    })
     if(c.at==='orbitSurvey')survey(c,add)
     if(c.at==='orbitPlan')plan(c,add)
     if(!f.lo)return

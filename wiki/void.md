@@ -12,6 +12,14 @@ Sun jars refill in any orbit. Sunlight works fastest near Cinder. One lamp oil g
 
 To leave an island, return to the landing place and board. **Ring for home** gets you straight back to the Blue Stair for free. The cottage waits at the Arch.
 
+## The loft and the kitchen wind
+
+After talking to Tot, climb the ladder above her range. Turn ore or metal into a star ratchet, cloth or fibre into a cook’s hood, glass or crystal into a clear horizon, and oil, resin or wax into a home wick. Craft shortens each job. Equip tools from Character.
+
+Take a wind from the vane. Its strength depends on the current wind on the Blue Stair and your Sail gear. Stronger winds replace weaker ones. A powered transfer spends the whole wind, reducing course correction by one jar per knot and dividing normal flight time by one plus half the knots. Return to the loft to recharge.
+
+Read the missing person notice and take a home wick aboard the cottage. The turnspit passes at intervals. Lore, Sight and a full [Pear Sea](sail.md) survey widen the signal window. Wait for a close pass, light the wick and bring the news back to Tot.
+
 ## Fieldwork
 
 | World | What to try |
@@ -22,6 +30,10 @@ To leave an island, return to the landing place and board. **Ring for home** get
 | Loom | Pause the race to change shifts. While running it advances even if you leave. It stops at unison or when someone passes 24 winters. Rewind to retry. |
 
 ## Connections
+
+Fire 2 protects against the bright sea. Craft 3 makes gathering glass faster and Dig speeds brushing. Wild 3 gives an extra sap at the start of a drive on Quince. Spirit 2 gives an extra hide. Heart plus Speech 3 or a completed [signal recall](tide.md) lets you borrow the sea’s eyes on Lilt.
+
+After making contact or finding the nursery, **look under the ferry at Orr Ferry** to begin [The Inshore Stars](orbit.md). People you helped and decisions on every world affect the colony and the prices you get for cargo.
 
 Pressure glass, walking seeds and hour pearls are also reagents at [Blue Pottle](brew.md). Save a piece of pressure glass for Lilt if you want every option. A seven-leaf sole from Dob takes you from Hartwood straight to the Blue Stair. An ear of Lilt lets you hear the river at Orr Ferry.
 
@@ -36,6 +48,8 @@ Fit the **−192h** orbit. You need two recipe clues to descend on Black and two
 Clear the kiln and date the town **Shell, Reed, Tin**, oldest first. Go below and ask what went wrong for the clue. For Senn’s school brush twice in each of the three trenches, cooling as needed, then finish the kiln. This preserves six finds from all three cultures. The school lets you borrow a fork at the dig which reveals the next instruction on Black. Get pressure glass separately from the bright sea. Alternatively auction the eggs for 22 coins or seal the oven for two iron and three glass.
 
 ### Lilt
+
+After hearing the diver, inspect the suit using Lore 3, Sight 2 or the memory of becoming the sea (**ur va el** in court). Take the bell to the Cloth Market for the auctioneer. This can help a sailor get a hearing at Rimhaven and the crews at Oar signal a truce.
 
 Call the sea with **sh va io**, then ask it to shelter Pip with **im sh am**. Enter the hearing and hear the diver for the clue. To ask Pip privately, use **im va io**. The following calls at court are final.
 
