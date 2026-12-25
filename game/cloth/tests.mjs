@@ -10,7 +10,18 @@ const lots=[yard,a('@clothWool','shop','buyLinen','buyLinen','buyLinen','buyLine
   ...Array(2).fill(a('spinlinen','drawWarp','spinlinen','drawFill')),a('@clothLoom','warp','warpclothLinenWarp','weft','weftclothLinenFill','weave','@clothYard','@clothCut')]
 const flat=[lots,sew('bed','Curtain'),again,sew('room','Cloth'),again,sew('room','Rush'),again,sew('bed','Sheet'),a('@clothYard','@clothFlat','site0','placeCurtain','site4','placeRush','site6','placeCloth')]
 const noCut=a('@clothYard','@market')
+const tenant=n=>a('guest','tenant'+n,'housekeep')
+const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothYard','@clothPens','shear','shear','@clothWool','away','raw','scourwool','scourwool','away','yarn'),
+  ...Array(2).fill(a('spinwool','drawWarp','spinwool','drawFill')),
+  a('@clothLoom','warp','warpclothWoolWarp','weft','weftclothWoolFill','weave','@clothYard','@clothCut'),
+  sew('room','Kilim'),again,sew('bed','Blanket'),again,sew('room','Panel'),again,sew('room','Panel'),
+  a('@clothYard','@clothFlat','site4','placeKilim','site6','lift'),tenant(0),
+  a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
+  a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'a home for six households',steps:guests,check:c=>c.done('cloth:home')&&c.done('cloth:guild')},
+ {name:'a builder at the Lashings',steps:[wool,a('@clothYard','@clothCut'),sew('back','Cape'),a('@clothTailor','client2','@clothYard','@market','@green','@woods','@fen','@fenLock','@fenRafts','measure','adjust2','deliver','fen:tow0')],check:c=>c.done('fen:afloat')&&!c.has('fenBoat')},
+ {name:'rewash a shoot',steps:[a('@green','@woods','@fen','@fenLock','@fenRafts','fen:bank','@fenLock','@fen','@woods','@green','@market','@clothYard','@clothWool','raw','dressfenTow')],check:c=>c.has('clothNettle',2)},
  {name:'commission and gift',steps:[wool,'go:clothYard','go:clothCut',sew('body','Tunic'),a('@clothTailor','client0','@clothYard','@market','@quay','measure','adjust0','adjust2','deliver','packet')],check:c=>c.has('clothMeasure')&&c.done('cloth:ferry')&&c.at==='free'},
  {name:'house fashions',steps:[purple,sew('head','Cap'),sew('feet','Mitts'),a('wear:clothCap','wear:clothMitts'),noCut,a('fair','atshow','showCap','remove:clothMitts','atsell','sellMitts')],check:c=>c.f.current.vine.style==='work'&&c.f.sales===1&&!c.f.labels.clothMitts},
  {name:'test the window light',steps:[flat,a('site0','lift','guest','tenant1','housekeep','site0','placeCurtain')],check:c=>c.f.tenants.includes(1)&&c.has('ink',2)&&c.has('cloth',2)},

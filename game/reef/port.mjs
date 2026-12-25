@@ -234,7 +234,7 @@ export function settlement(c,add) {
       },!possible?'The supporting site is missing or idle.':needs(f,cost),4)
     }
     const depot=panel(add,'Landing stores')
-    for(const [id,price,goods] of [['wood',2,{wood:4}],['fish',1,{rice:3}],['bread',1,{rice:2}],['oil',1,{pitch:2}]]) {
+    for(const [id,price,goods] of [['wood',2,{wood:4}],['fish',1,{rice:3}],['bread',1,{rice:c.done('cloth:ban')?4:2}],['oil',1,{pitch:2}]]) {
       if(c.has(id,price))depot('give'+id,'Land '+c.item(id).name.toLowerCase(),'Add '+stock(goods)+'.',()=>{
         gift(f,goods)
         c.log('The purser scratches a line across the head of a nail. Your landing takes '+stock(goods)+'.')

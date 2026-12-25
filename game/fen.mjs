@@ -59,6 +59,7 @@ function run(c,id,a,b) {
       if(++f.stage===5) {
         f.stage=0
         f.runs++
+        if(f.watch)f.spare=true
         if(f.score) f.score.ran=true
         f.shells=Math.min(f.shells+1,3)
         c.xp('wild',3)
@@ -75,7 +76,10 @@ function run(c,id,a,b) {
     log.push('A row of candles goes out. The root beds in Wick need depth 2–3 and at most one salt.')
   }
   if(!safe(f)) {
-    if(f.lines) {
+    if(f.spare&&f.lines) {
+      f.spare=false
+      log.push('A second rope whips across from the washing stage. The crew saves the mooring, though the strain still spoils a charter stroke.')
+    } else if(f.lines) {
       f.lines--
       log.push('At '+names[f.town]+', a mooring parts. '+(f.lines?'One rope still holds.':'The families have taken shelter on the banks. Mend the lines at the rafts.'))
     }
@@ -96,8 +100,70 @@ function valid(f) {
   if(f.stage) return 'Finish the migration first.'
   if(s.base!==signature(f)) return 'Restore the starting water, salt included.'
 }
+// The washing stage supplies dressed reed for other textile trades.
+// A permanent night watch (fen:watch) intercepts one broken line per run.
+function washing(c,add) {
+  const f=c.f
+  if(c.at==='fenRafts') {
+    if(!f.wash) {
+      add('bank','Help the flood laundresses',{group:'The washing stage',hours:2,hint:'Meet Enid on the floating drying ground.'},()=>{
+        f.wash=true
+        c.give('fenTow',2)
+        c.xp('heart')
+        c.log('Enid pulls a length of wet twill across a pole. Three thin brown lines cross the face of the cloth. “That’s three houses since the trees went under. Not ours. Our customers.” The last of the drying platforms broke up this morning. She offers you two bundles of reed tow to help her get a new stage moored.')
+      })
+      return
+    }
+    if(!f.stageBuilt) {
+      const alt=c.tagged('cord').find(k=>!c.item(k).slot)
+      const cost=c.rank('craft')+c.trait('focus')>=4?{wood:1}:c.has('fenTow',2)?{wood:1,fenTow:2}:{wood:1,[alt||'rope']:1}
+      add('stage','Anchor the drying stage',{group:'The washing stage',hours:2,cost,hint:'Craft and focus 4 save a rope or cord.'},()=>{
+        f.stageBuilt=true
+        c.xp('craft',2)
+        c.log('The first stakes lean over under the weight of the washing. You cut a second set at an angle. When the tide tugs at the stage the two sets bite into one another. Enid hangs the heavy things first.')
+      })
+      return
+    }
+    if(!f.cover) {
+      const choices=[...new Set([...c.tagged('curtain'),...c.tagged('canvas'),...c.tagged('waterproof')])].filter(k=>!c.item(k).slot)
+      const cover=(k,shortcut)=>add('cover'+k,'Rig a roof of '+c.item(k).name.toLowerCase(),{group:'The washing stage',hours:2,cost:{[k]:1,...(shortcut?{}:{oil:1})},hint:'Provide cover for the night crew. A curtain or canvas saves the oil.'},()=>{
+        f.cover=true
+        c.xp('craft')
+        c.log('Rain hisses on the roof. At the far end of the stage two women are sharing a dinner out of a blue pot. The boatmen want someone on watch here at night to look after their moorings. Enid will do it if the families agree to pay a second crew.')
+      })
+      cover('cloth',false)
+      for(const k of choices.filter(k=>k!=='cloth').slice(0,4))cover(k,true)
+    } else if(!f.watch) {
+      const close=c.done('cloth:ibb')||c.done('silk:free')||c.rank('heart')+c.trait('speech')>=5
+      add('watch','Settle the night wages',{group:'The washing stage',cost:close?{}:{coin:5},hours:2,hint:'Heart and speech 5, Ibb’s fitting or a free ninth ward covers the five-coin bond.'},()=>{
+        f.watch=true;f.spare=true
+        c.mark('watch','Kept a night crew on the drying stage')
+        c.xp('heart',3)
+        c.log('Hobb reads out the pay scale twice. One copy goes to the crew and another under the lid of the blue pot. The night crew can save one parting line. Each completed eel run brings new rope. If the charter is sealed they make extra tow instead.')
+      })
+    }
+    const safeWork=c.trait('rain')>=2||f.cover
+    add('comb','Strip the long reeds',{group:'The washing stage',hours:safeWork?1:3,hint:'Two reed tow. Rain protection 2 or a roof saves two hours.'},()=>{
+      c.give('fenTow',2);c.xp('wild')
+      c.log('You split the foot of the stem and pull the outer skin down in long white strips. The water stings every little cut on your hands.')
+    })
+    if(c.has('fenTow',2))add('line','Lay up a reed rope',{group:'The washing stage',hours:2,cost:{fenTow:2}},()=>{
+      c.give('rope');c.xp('craft')
+      c.log('Enid walks backwards down the stage with the ends of the fibres tucked into her belt. The twist runs after her.')
+    })
+  }
+  if(c.at==='fenMouth'&&f.wash&&!f.book) {
+    add('marks','Identify the three flood lines',{group:'The washing stage',hint:'Compare stains with Netty’s tide marks. Lore and sight 4 save two hours.',hours:c.rank('lore')+c.trait('sight')>=4?1:3},()=>{
+      f.book=true
+      c.give('fenGauge')
+      c.xp('lore',2)
+      c.log('The smallest stain is the oldest. Netty takes you along the bank to the stump where the first customer used to live. The wood still bears the mark of a hinge. She gives you the short plumb line she uses for finding old doorsteps.')
+    })
+  }
+}
 export default {
   id:'fen', title:'The Parliament of Wicks',
+  guide:{at:'fen',text:'Pump fresh and salt water through a floating parliament and guide the moon eels home.'},
   places:{
     fenLock:{name:'The Seven Handles',links:['fen'],desc:'Seven ash handles stick out of the pump house like the legs of a widow spider. Beyond the windows, embankments divide the fen into three great pans. A hoop of carved bone hangs above the levers.'},
     fenRafts:{name:'The Lashings',links:['fenLock'],desc:c=>c.f.lines?
@@ -114,9 +180,11 @@ export default {
     fenBelow:{name:'Kitchen of the Bell',links:[],desc:'Every stair in the belfry winds down to a stove. A great copper bell hangs mouth up over the flame. Someone has cut finger holes in the wall, from the inside.'}
   },
   items:{
-    fenWax:{name:'Candle rush wax',desc:'A cake of green wax. Floats alight. Useful at the Lashings and in the belfry at Well.'},
-    fenBoat:{name:'Folding coracle',desc:'A boat no bigger folded than a fat book. The name on the prow is Elsewhere. Use at Orr Ferry or to move the Lashings.'},
-    fenPearl:{name:'Talking pearl',desc:'The nursery of a moon eel. In a warm hand it begins to tell you a story about the sea. Valuable at the Lashings and in the belfry.'}
+    fenWax:{name:'Candle rush wax',tags:'wax reed plant waterproof',value:4,desc:'A cake of green wax. Floats alight. Useful at the Lashings and in the belfry at Well.'},
+    fenBoat:{name:'Folding coracle',tags:'boat vessel reed',value:11,slot:'mount',traits:{sail:2,haul:1},desc:'A boat no bigger folded than a fat book. The name on the prow is Elsewhere. Use at Orr Ferry or to move the Lashings.'},
+    fenPearl:{name:'Talking pearl',tags:'pearl jewel shell',slot:'charm',traits:{spirit:1,speech:1},value:8,desc:'The nursery of a moon eel. In a warm hand it begins to tell you a story about the sea. Valuable at the Lashings and in the belfry.'},
+    fenGauge:{name:'Netty’s plumb line',tags:'tool lead cord marine',slot:'tool',traits:{sight:2,sail:1},value:6,desc:'A weighted string, knotted every hand. Sensitive enough to find a sill in the mud.'},
+    fenTow:{name:'Reed tow',tags:'fiber reed plant nettle',value:2,desc:'Split and scraped for twisting into line. Handles like nettle on a spindle.'}
   },
   init:()=>({
     depth:[2,2,2],brine:[0,0,1],bottom:false,lines:2,crop:2,town:1,
@@ -142,6 +210,7 @@ export default {
   },
   actions(c,add) {
     const f=c.f
+    washing(c,add)
     if(c.at==='fenLock' && !f.tribute) {
       add('lesson','Read the lock keeper’s slate',{hours:0,group:'Pump house'},()=>{
         f.visited=true
@@ -201,7 +270,7 @@ export default {
         c.give('fenBoat');c.xp('craft',2)
         c.log('Aunt Ibb shows you the trick of the corners. “Fold the same piece of skin enough times and it forgets what shape the cow was.” She names the boat Elsewhere.')
       })
-      if(c.has('fenBoat') && !f.tribute) for(const i of ferry(f)) {
+      if((c.has('fenBoat')||c.done('cloth:ibb')) && !f.tribute) for(const i of ferry(f)) {
         add('tow'+i,'Tow the town to '+names[i],{hours:3,hint:'The candle beds stay in Wick. Rafts only care about depth.',
           disabled:f.score?'Discard the strip before moving.':f.lines!==2?'Mend both lines.':!safe(f)||f.depth[i]<2||f.depth[i]>3?'Both ends need depth 2–3.':undefined},()=>{
           f.town=i; c.xp('wild',2);c.mark('afloat','Moved a whole town by coracle')
@@ -219,6 +288,7 @@ export default {
       })
       if(f.stock) add('share','Collect charter stores',{hint:'Stores hold four days of your share.'},()=>{
         const n=f.stock
+        if(f.watch)c.give('fenTow',n)
         if(f.tribute==='voices') c.give('fenPearl',n)
         else { c.give('fenWax',2*n); c.give('fish',n) }
         f.stock=0
@@ -312,6 +382,7 @@ export default {
       ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')
   },
   tests:[
+    {name:'the laundresses',steps:['go:green','spin','go:market','buy:oil','go:green','go:woods','wood','go:fen','go:fenLock','go:fenRafts',play('bank','stage','comb','line','covercloth','watch'),'go:fenLock','fen:out','go:fenMouth','fen:marks','wear:fenGauge'],check:c=>c.done('fen:watch')&&c.f.lines===2&&!c.f.spare&&c.trait('sight')===2},
     {name:'a fare on the Orr',steps:[start,cycle,'go:fenMouth',play('net','open'),'go:fenLock','go:fenRafts',play('sell','cut','boat','cut'),'go:fenLock','go:fen','go:woods','go:green','go:market','go:quay','fen:ferry','fen:lamp'],check:c=>c.at==='coast'&&c.has('coin',23)&&!c.has('fenWax')},
     {name:'torn charter',steps:['go:green','go:market','buy:rope','go:green','go:woods','go:fen','go:fenLock','go:fenRafts','fen:hobb','go:fenLock',play('strip','out','tear','in'),'go:fenRafts','fen:splice','go:fenLock',dry,'go:fenWell',play('down','cook','stock')],check:c=>c.has('salt')&&c.f.lines===2&&!c.f.score},
     {name:'an elected strip',steps:[start,'fen:lesson','go:fenRafts','fen:hobb','go:fenLock','fen:strip',cycle,'fen:voices','rest','rest','rest','go:fenRafts','fen:share'],check:c=>c.done('fen:compact')&&c.has('fenPearl')&&c.f.stock===0},

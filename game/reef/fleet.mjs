@@ -37,11 +37,12 @@ const upgrades=[
   ['sail','Carry a storm jib',{wood:2,pitch:2},'Two extra wind at launch.']
 ]
 const prizes=['a blue funeral ribbon','a wheel of green iron','a pair of glass ears']
-function vessel(f,kind=f.chart) {
+function vessel(c) {
+  const f=c.f,kind=f.chart
   const [name]=rigs[kind]
   const hull=[3,6,4][kind]+(f.arm.includes('plate')?2:0)+Number(totem(2,f))
-  const wind=[4,2,6][kind]+(f.arm.includes('sail')?2:0)+Number(has(f,'pilot'))
-  const cap=[2,4,3][kind]+Number(!!f.slip)+Number(f.arm.includes('locker'))
+  const wind=[4,2,6][kind]+(f.arm.includes('sail')?2:0)+Number(has(f,'pilot'))+Math.min(3,c.trait('sail'))+Number(!!f.loft)
+  const cap=[2,4,3][kind]+Number(!!f.slip)+Number(f.arm.includes('locker'))+Number(c.trait('haul')>=3)
   const arms=1+Number(f.arm.includes('dart'))+Number(has(f,'gunner'))
   return {kind,name,hull,max:hull,wind,cap,arms}
 }
@@ -65,8 +66,8 @@ function begin(c,target) {
     return row
   })
   f.rice-=2
-  f.trip={...vessel(f),target,lane:1,step:0,event:'',cargo:[],course,crew:f.crew,
-    map:f.quests[2]==='map'||active(f,'college')||c.done('fen:afloat'),deckhand:false,spent:false,battle:null}
+  f.trip={...vessel(c),target,lane:1,step:0,event:'',cargo:[],course,crew:f.crew,
+    map:f.quests[2]==='map'||active(f,'college')||c.done('fen:afloat')||c.rank('lore')+c.trait('sight')>=6,deckhand:false,spent:false,battle:null}
   c.move('reefSea')
   c.log('The pilot pulls up the line. The lead has a fragrant smear of nutmeg on its base. In five bends you will be at '+['the Mourning Roads','the Stump Fort','the upside-down harbour','the white boundary'][target]+'.')
 }
@@ -256,7 +257,7 @@ function encounter(c,add) {
       option('drift','Sound with the keel','Lose one hull.','The wood groans. Something groans back.',()=>hit(c,1));return
     case 'patrol':
       act('fight','Stand and fight','Three enemy hull. Victory costs one regard locally.',()=>engage(c,false))
-      if(i===3||f.rep[i]>=2||c.rank('guile')>=3||has(f,'tongue'))option('flag','Run up friendly colours','Pass without payment.','The watch officer returns the salute backwards. You have passed on the wrong side of the flag.')
+      if(i===3||f.rep[i]>=2||c.rank('guile')>=3||has(f,'tongue')||c.rank('heart')+c.trait('speech')>=5)option('flag','Run up friendly colours','Pass without payment.','The watch officer returns the salute backwards. You have passed on the wrong side of the flag.')
       if(c.has('reefLamp'))option('dark','Go by night with a lantern fruit','Use the fruit to slip through.','The light floats away with the tide. The galley follows.',()=>{},'',{reefLamp:1})
       option('pay','Pay the pilot','Pass without a fight.','Three coins in a soft hand. A baton comes down and the sweeps rise.',()=>{},'',{coin:3})
       option('run','Force the boom','Spend three wind.','The boom passes between the hulls like a needle.',()=>t.wind-=3,wind(t,3));return
@@ -331,8 +332,8 @@ function unload(c,add) {
     c.log('Two small boys roll the first cask aside and sit on it.')
   },'',0)
 }
-export function fleetScene(f) {
-  const v=vessel(f)
+export function fleetScene(c) {
+  const f=c.f,v=vessel(c)
   return bar(f)+'. '+politics(f)+'.\n\n'+ship({...v,cargo:[]})+'. '+(active(f,'college')?'Chart school charts three bends ahead.':'')+
     (f.hold.length?'\n\nWaiting to unload — '+load(f)+'.':'')+(f.trip?'\n\nYour crew are holding station at bend '+Math.min(5,f.trip.step+1)+'.':'')
 }
@@ -345,6 +346,17 @@ export function fleet(c,add) {
     return
   }
   unload(c,add)
+  if(!f.loft) {
+    const cloth=c.tagged('canvas').find(k=>!c.item(k).slot)
+    const rig=panel(add,'Sail loft')
+    const work=c.rank('craft')+c.trait('focus')>=5||c.done('cloth:weaver')
+    const cost=cloth?{[cloth]:1}:work?{cloth:2}:{cloth:3,rope:1}
+    rig('loft','Recut the working sails','All launches gain one wind. Canvas replaces plain cloth. Craft and focus 5 or the five weaves save a rope and cloth.',()=>{
+      f.loft=true;c.give('reefStrap')
+      c.xp('craft',2)
+      c.log('The sailmaker lays a line along the floor and gives it a little slack in the middle. “When the yard bends the belly takes up.” She shows you how to push a needle through six layers with a sailmaker’s palm. Keep the palm. Every ship you launch gains one wind.')
+    },'',3,cost)
+  }
   for(const [i,name] of [...clans,'The white boundary'].entries()) {
     if(i===3&&(!f.truce||f.leviathan))continue
     launch('sail'+i,'Sail for '+name,'Two rice. Five bends, then choose peace or battle. Cargo at risk.',()=>begin(c,i),f.hold.length?'Unload first.':needs(f,{rice:2}))

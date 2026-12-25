@@ -19,6 +19,8 @@ The belt visits up to eight machines from left to right, once per pass. Each mac
 
 Heat starts at zero each shift and carries between passes. Place a flue **before** the next machine would exceed six. Seal the jacket to raise the limit to eight. A shift producing any bolt, flag, card or lace pays two coins. Choose more passes to fill orders faster. Three passes require a delegate.
 
+Reset the governor for one extra degree after two shifts, or earlier with enough skill. Craft and focus totalling five save the iron. Lore and sight totalling four speed the work. After a settlement, hire Rill at the Buttonhole and bring a punched card for his lesson. His notched gauge grants two focus and one sight when equipped.
+
 ### Organising
 
 - **Io** wants a pay floor. Bring two bolts or testify about waiting wages after two shifts. Io’s reels produce an extra yarn.
@@ -32,6 +34,8 @@ Each personal clause costs three pressure. The elected board costs four more and
 ## Connections
 
 [Candle Fen](fen.md) wax can seal the jacket or help Tull. Sign out a **Wind flag** for instant passage between Lorn, Orr Ferry, Shingle Bay and the Oyster Steps. **Surgeon’s lace** heals twelve instantly. A mill settlement and an elected board both help at [the Royal Steps](reef.md).
+
+At the Counting House, turn pairs of spare yarn or blue into **Tram silk** or **Blue organzine**. These are weft and warp for [the Draper’s Yard](cloth.md). Bring outside silk fibre back to fill the bins. Deliver Dene’s fitting order for two bolts towards Saint’s sheets. A settled register of makers or six households received at the Show Flat brings the outworkers to your picket for two meals and two pressure.
 
 ## Spoilers
 

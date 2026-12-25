@@ -44,6 +44,10 @@ When the mask falls vacant, call the next ruler and crown them. The lawful choic
 
 A [Candle Fen](fen.md) coracle unlocks the proa without a yard. Rush wax gives the garden a steady dew supply and a completed charter unlocks automatic watering. [The Ninth Daughter](silk.md) supplies storm-deflecting wind flags. Its elected board helps abolish inherited sentences.
 
+Sail bonuses give up to three extra wind at launch. Haul three adds one hold space. Lore and sight totalling six reveal three bends ahead. Heart and speech totalling five let you pass the toll under friendly colours.
+
+Recut the working sails at the jetty with canvas or three plain cloth and rope. Craft and focus totalling five or mastery of all five cloth structures reduces the plain-cloth cost to two cloth alone. The sails add one wind permanently and the **Sailmaker’s palm** adds another when worn. Harvest boat cotton for lint to take to [the Draper’s Yard](cloth.md). Completing Ban’s apron order doubles the rice from bread shipments.
+
 ## Spoilers
 
 ### Three captains

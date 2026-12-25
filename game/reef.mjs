@@ -77,10 +77,12 @@ export default {
     reefUnder:{name:'The Lower City',links:[],desc:'Your feet press a ceiling of rippled sand. Beyond it another house, another table, another model stair. The little face on its last step has your eyes.'}
   },
   items:{
-    reefLamp:{name:'Widow’s lantern',desc:'A red reed fruit with light trapped in the skin. Useful to the Salt Widows and against patrols.'},
-    reefLeaf:{name:'Compass leaf',desc:'Keeps a course in singing fog. Worth five coins at the Hall of Shells in Jade.'},
-    reefScion:{name:'Green scion',desc:'A soft strip of bark with a pulse. Take to the old grove at Jade.'},
-    reefTooth:{name:'Sea wall tooth',desc:'Salty metal, an arm long. Take it back to the red wall at Jade.'}
+    reefLamp:{name:'Widow’s lantern',tags:'fruit reed light red dye',slot:'offhand',traits:{sight:2},value:7,desc:'A red reed fruit with light trapped in the skin. Useful to the Salt Widows and against patrols.'},
+    reefLeaf:{name:'Compass leaf',tags:'leaf compass marine',slot:'tool',traits:{sight:1,sail:1},value:5,desc:'Keeps a course in singing fog. Worth five coins at the Hall of Shells in Jade.'},
+    reefScion:{name:'Green scion',tags:'scion living',desc:'A soft strip of bark with a pulse. Take to the old grove at Jade.'},
+    reefTooth:{name:'Sea wall tooth',tags:'relic bronze',desc:'Salty metal, an arm long. Take it back to the red wall at Jade.'},
+    reefCotton:{name:'Boat cotton lint',tags:'cotton fiber plant',value:4,desc:'Long pale lint from a pond root with gold flowers. Ready to be carded.'},
+    reefStrap:{name:'Sailmaker’s palm',tags:'tool leather',slot:'hand',traits:{focus:1,sail:1,haul:1},value:8,desc:'A leather strap backed by a dimpled metal disc. Drives a heavy needle without splitting the thumb.'}
   },
   init:blank,
   scene(c) {
@@ -94,7 +96,7 @@ export default {
       case 'reefBridge':return bar(f)+'.'
       case 'reefMask':return kinScene(f)
       case 'reefWheel':return wheelScene(f)
-      case 'reefJetty':return fleetScene(f)
+      case 'reefJetty':return fleetScene(c)
       case 'reefSea':return seaScene(f)
       case 'reefMoot':return councilScene(f)
     }

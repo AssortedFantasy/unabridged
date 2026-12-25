@@ -16,6 +16,8 @@ const orchard=[start,path('@reefWheel','botany','bed1','plant11','wheel'),
   hybrid('00','11'),hybrid('00','22'),hybrid('11','00'),hybrid('11','22'),hybrid('22','00'),hybrid('22','11'),
   path('nursery','louse'),['00','01','02','10','11','12','20','21','22'].map(harvest),path('@reef','@jade','lab')]
 export default [
+  {name:'sail loft outfitting',steps:[path('@green'),'spin','spin','spin','go:market','buy:rope',path('@quay','@coast','@rim','@jade','@reef','deep','@reefJetty','loft'),'wear:reefStrap','reef:sail0'],
+    check:c=>c.f.trip.wind===6&&c.trait('sail')===1},
   {name:'restore the wild grove',steps:[orchard,'reef:wild'],check:c=>c.has('reefLeaf')&&c.has('reefLamp')&&c.done('reef:wild')},
   {name:'a fen gardener',steps:[path('@green','@woods','@fen','@fenLock','@fenRafts'),'fen:cut','fen:boat',path('@fenLock','@fen','@woods','@green'),start.slice(1),path('@reefJetty','rig2'),trip(0,'raid'),Array(5).fill('reef:slip')],check:c=>c.done('reef:privateer')&&c.f.chart===2},
   {name:'a fourth trade',steps:[orchard,path('tame','@reef','@reefWalk'),work(3,'college'),path('@reef','@reefJetty'),trip(1),trip(1),trip(1),path('@reef'),reign,path('@reefMask','heir0','teachpilot','kin','@reef'),reign,path('@reefMask','heir0','teachgunner','kin','@reef'),reign],check:c=>c.done('reef:memory')},
@@ -27,3 +29,4 @@ export default [
   {name:'privateer',steps:[start,path('@reefJetty'),trip(1,'raid'),Array(5).fill('reef:slip'),path('@reefMoot','sit1','trophy')],check:c=>c.done('reef:privateer')&&c.f.sunken[1]},
   {name:'full hold',steps:[start,path('@reefJetty','sail0','lane1','shade','lane1','loadcloves','lane1','loadsail','lane1','fight','slip','slip','slip','lane1','ancestor','sell','issue')],check:c=>c.f.wood===11&&c.has('coin',26)}
 ]
+

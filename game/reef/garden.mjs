@@ -3,7 +3,7 @@ import {panel,phase,has,pay,needs} from './common.mjs'
 // of the mother and the last digit of the pollen parent.
 const plants={
   '00':['Pond rice','Three rice for the landing.'],
-  '01':['Boat cotton','A length of cloth and one wood.'],
+  '01':['Boat cotton','A length of cloth, lint and one wood.'],
   '02':['Compass grass','A leaf that keeps a course. Take to the cutters or sell in Jade.'],
   '10':['Knuckle yam','Two rice. Its sap restores six health.'],
   '11':['Reed honey','Make two dew for forced growth.'],
@@ -27,7 +27,7 @@ function effect(c,id) {
   const f=c.f
   switch(id) {
     case '00':f.rice+=3;break
-    case '01':c.give('cloth');f.wood++;break
+    case '01':c.give('cloth');c.give('reefCotton');f.wood++;break
     case '02':c.give('reefLeaf');break
     case '10':f.rice+=2;c.heal(6);break
     case '11':f.dew=(f.dew||0)+2;break

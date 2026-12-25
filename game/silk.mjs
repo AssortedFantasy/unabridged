@@ -37,7 +37,7 @@ const spend=(bins,cost)=>{ for(const k in cost) bins[k]-=cost[k] }
 const active=(f,i)=>f.lead===i || (f.end && f.deal[3])
 const coalition=f=>f.signed.filter(Boolean).length
 const wage=f=>f.end && f.deal[0]?5:2
-const heatLimit=f=>f.jacket?8:6
+const heatLimit=f=>(f.jacket?8:6)+Number(!!f.valve)
 function recipe(f,key) {
   const [name,input,base,t]=stations[key]
   const output={...base}
@@ -531,8 +531,65 @@ const initial=()=>({
   signed:[false,false,false],deal:[false,false,false,false],
   power:0,used:[],round:0,strike:false,end:'',case:'',bench:[]
 })
+// A second supplier route. The mill can issue silk yarn directly to outside
+// weavers, take their raw fibre or turn a tailor's order into a bargaining chip.
+function outside(c,add) {
+  const f=c.f
+  if(c.at==='silkFloor'&&!f.edit&&!f.strike&&!f.valve) {
+    const ready=c.rank('craft')+c.trait('focus')>=5
+    const help=c.rank('lore')+c.trait('sight')>=4||c.done('cloth:design')
+    if(ready||help||f.shifts>=2)add('valve','Reset the boiler governor',{group:'Shaft',hours:help?1:3,cost:ready?{}:{iron:1},hint:'Permanently add one degree of safe heat. Craft and focus 5 save one iron. Lore and sight 4 or a hand-set draft save time.'},()=>{
+      f.valve=true
+      c.xp('craft',2)
+      c.log('You put the lever over by hand while Tull reads the scale. The old stop on the drain valve had worn a flat on the shaft. A new seat lets the water run all the way out. The safe limit rises to '+heatLimit(f)+'.')
+    })
+  }
+  if(c.at==='silkOffice') {
+    if(c.done('cloth:dene')&&!f.dene&&!f.infirmary)add('dene','Present Dene’s linen order',{group:'Warehouse',hint:'Count two of the four bolts needed for Saint’s sheets.'},()=>{
+      f.dene=true;f.bins.bolt+=2
+      c.log('The stamp on the back of the bill is a heel print in blue ink. Dene has paid for two bolts from the ward chest.')
+    })
+    if(f.bins.yarn>=2)add('skeins','Reel off a pair of tram skeins',{group:'Warehouse',hint:'Take two yarn out of the bins for hand weaving.'},()=>{
+      f.bins.yarn-=2;c.give('silkTram',2)
+      c.log('You wind the soft silk on a frame the length of your forearm. The two hanks take up less space than a handkerchief.')
+    })
+    if(f.bins.blue>=2)add('organzine','Twist two blue into organzine',{group:'Warehouse',hint:'Turn two blue into two strong silk warps.'},()=>{
+      f.bins.blue-=2;c.give('silkOrganzine',2)
+      c.log('The indigo rubs off on the heel of your hand as you lay the ends together. Hard twisting gives the warp enough strength to stand the pull of the frame.')
+    })
+    const fibre=c.tagged('fiber').find(k=>c.item(k).tags.includes('silk')&&!c.item(k).slot)
+    if(fibre&&!f.strike)add('deliver','Supply silk to the reelers',{group:'Warehouse',cost:{[fibre]:1},hint:'Add six yarn and two husks to the bins.'},()=>{
+      f.bins.yarn+=6;f.bins.husk+=2
+      c.log('Io weighs the bags before and after she empties them. Six yarn and two husks go down under your name.')
+    })
+  }
+  if(c.at!=='silkHall')return
+  if(f.strike&&!f.used.includes('tailors')&&(c.done('cloth:names')||c.done('cloth:drawer')||c.done('cloth:home')))add('tailors','Bring the outworkers to the hall',{group:'Picket round',hint:'Once per strike. Two pressure and two meals. No picket round passes.'},()=>{
+    f.used.push('tailors')
+    f.food=Math.min(f.food+2,12)
+    f.power+=2
+    c.log('The first woman to arrive is carrying a chair. The rest have brought a pot, enough spoons for the whole line and the address of every house still taking work from the factor. Pressure rises by two.')
+  })
+  if(f.end&&!f.apprentice) {
+    add('prentice','Take on a paid learner',{group:'After the vote',hours:2,cost:c.done('silk:board')?{}:{coin:4},hint:'An elected board pays the four-coin entry fee. Open the workroom for a new hand.'},()=>{
+      f.apprentice=true
+      c.log('Io brings a lad named Rill. “He’s my cousin’s eldest. He can run a loom but he has trouble telling one blue from another. Don’t put him where that matters.” Rill has been carrying all his possessions in a folded newspaper since Tuesday.')
+    })
+  } else if(f.apprentice&&!f.lesson) {
+    const skilled=c.rank('heart')+c.trait('speech')>=4
+    add('lesson','Give Rill charge of the bins',{group:'After the vote',hours:skilled?2:5,hint:'Make a raised key for the labels. Heart and speech 4 speed the lesson.',disabled:f.bins.card<1?'Bring a punched card from the mill.':''},()=>{
+      f.bins.card--;f.lesson=true
+      c.xp('heart',3)
+      c.give('silkRule')
+      c.mark('lesson','Taught Rill to read the bins by touch')
+      c.log('One hole for a cold blue. Two holes for a warm one. Rill takes the third sample apart with a needle and shows you the yellow woven into the edge. Neither of you had seen it. He gives you the first notched gauge he made. You agree on a wage above the gate rate.')
+    })
+  }
+}
 export default {
   id:'silk',title:'The Ninth Daughter',
+  guide:{at:'free',text:'Arrange a silk line, organise the three trades and look into a disputed roll of voters.'},
+  needs:['fen'],
   places:{
     silkGate:{name:'Ninth Daughter Mill',links:['free'],desc:'A narrow canal enters the mill on the third storey and comes out hot enough to boil an egg. Eight stone girls hold up the pediment. A place has been left for another.'},
     silkFloor:{name:'The Common Shaft',links:['silkGate'],desc:'A single belt, black and polished as a gentleman’s boot, runs the length of the floor. The reelers keep a box of dead moths for the city museum.'},
@@ -541,9 +598,12 @@ export default {
     silkLoft:{name:'The Card Loft',links:['silkFloor'],desc:'Cards hang in pleated lengths from a hundred hooks. Hold one to the window and the eight daughters on the pediment vanish. A ninth stands where there was only light.'}
   },
   items:{
-    silkFlag:{name:'Wind flag',desc:'Stores one short gust. Sail instantly between Lorn, Shingle Bay, Orr Ferry and the Oyster Steps.'},
-    silkLace:{name:'Surgeon’s lace',desc:'Draws a wound together. Heals 12 health without taking time.'},
-    silkDeed:{name:'Ninth ward deed',desc:'A court order, very slightly chewed. Hobb at the Lashings will want to see this.'}
+    silkFlag:{name:'Wind flag',tags:'flag silk textile marine',value:7,slot:'offhand',traits:{sail:2,speed:1},desc:'Stores one short gust. Sail instantly between Lorn, Shingle Bay, Orr Ferry and the Oyster Steps.'},
+    silkLace:{name:'Surgeon’s lace',tags:'lace silk textile medicine',value:9,desc:'Draws a wound together. Heals 12 health without taking time.'},
+    silkDeed:{name:'Ninth ward deed',tags:'paper deed document',desc:'A court order, very slightly chewed. Hobb at the Lashings will want to see this.'},
+    silkRule:{name:'Rill’s notched gauge',tags:'tool wood',slot:'tool',traits:{focus:2,sight:1},value:9,desc:'Three raised notches. The first stands for cold blue.'},
+    silkTram:{name:'Tram silk',tags:'yarn thread silk weft',value:4,desc:'Soft, lightly twisted weft silk from the Ninth Daughter.'},
+    silkOrganzine:{name:'Blue organzine',tags:'yarn thread silk warp blue',value:5,desc:'Hard-twisted warp silk from the mill’s indigo vats.'}
   },
   init:initial,
   scene(c) {
@@ -559,6 +619,7 @@ export default {
   },
   actions(c,add) {
     const f=c.f
+    outside(c,add)
     if(c.at==='silkGate'&&f.infirmary&&c.hp<c.maxHp) add('bed','Rest in the infirmary',{hours:2,hint:'Restore all health.'},()=>{
       c.heal(c.maxHp)
       c.log('A sister walks down the row tipping a spoonful of warm milk into every open mouth. You sleep through the whistle.')
@@ -590,6 +651,9 @@ function tests(){
   const all=[floor,a('book','run2','plan','sky','fitF','done','run1','plan','deck','done','run2'),to('Hall'),a('io','tull','nera')]
   const brief=[floor,a('run1','plan','sky','done','run2','plan','deck','done','run2','@silkLoft','read')]
   return [
+    {name:'Rill and the payroll',
+      steps:[all,a('feedbread','call','counter0','counter1','counter2'),to('Office'),'silk:accept',to('Floor'),'silk:run3','silk:run1',to('Hall'),a('prentice','lesson'),'wear:silkRule',to('Floor'),'silk:valve',to('Office'),'silk:skeins'],
+      check:c=>c.done('silk:lesson')&&c.has('silkTram',2)&&c.f.valve},
     {name:'three unions and the board',
       steps:[all,a('feedbread','feedbread','demand3','call','counter0','counter1','counter2','march'),to('Office'),a('coffer','accept'),to('Hall'),'silk:minutes',to('Floor'),'silk:run1'],
       check:c=>c.done('silk:board')&&c.f.bins.card===2&&c.f.end==='accept'},

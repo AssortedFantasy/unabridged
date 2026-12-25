@@ -17,7 +17,11 @@ At the Lashings, cut two rows for one **Candle rush wax**. Fold a cake into a **
 
 ## Connections
 
-Ferry a passenger from Orr Ferry to Shingle Bay with the coracle. Use wax to recover flotsam on the coast. Sell a **Talking pearl** at the Lashings for eight coins or keep it for [The Ninth Daughter](silk.md). Wax helps with the mill’s heat and [the gardens of Jade](reef.md).
+At the Lashings, help Enid on the washing stage. She supplies **Reed tow** for the moorings or for [the Wool Room](cloth.md), where it spins like nettle. One wood and two tow build the stage. Craft and focus totalling four save the tow. Rain protection two or a roof makes stripping reeds faster. Use oil and cloth for the roof or bring a curtain or canvas.
+
+Settle wages to save one strained line, recharged by a completed eel run. The saved line still counts as unsafe for a charter. After sealing, each day of charter stores includes extra reed tow. Ask Netty about the laundry stains for a plumb line to equip at sea.
+
+Equip the **Folding coracle** for sailing and hauling, or simply carry it to ferry passengers from Orr Ferry to Shingle Bay. Fitting Ibb’s cape at the [Draper’s Yard](cloth.md) lets you tow without one. Use wax to recover flotsam on the coast. Equip a **Talking pearl** for speech and spirit, sell it at the Lashings for eight coins or keep it for [The Ninth Daughter](silk.md). Wax helps with the mill’s heat and [the gardens of Jade](reef.md).
 
 ## Spoilers
 
