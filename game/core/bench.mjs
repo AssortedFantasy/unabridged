@@ -34,9 +34,22 @@ export function begin(c,id,value,line) {
 }
 // Optional materials are explicit choices. Never spend a piece of worn
 // equipment in place of a basic supply. Keep the basic choice even if absent.
-export function feeds(c,baseId,tags,limit=3,omit=[]) {
+export function feeds(c,add,baseId,tags,limit=3,omit=[]) {
   const ids=[...new Set(tags.flatMap(t=>c.tagged(t)))]
-  return [baseId,...ids.filter(k=>k!==baseId&&!omit.includes(k)&&!c.wears(k)&&!c.item(k).slot).sort().slice(0,limit)]
+  const pinned=baseId==='ore'?['ore','iron']:[baseId]
+  const loose=ids.filter(k=>!pinned.includes(k)&&!omit.includes(k)&&!c.wears(k)&&!c.item(k).slot).sort()
+  const pages=Math.max(1,Math.ceil(loose.length/limit))
+  const page=(c.f.supplyPages[baseId]||0)%pages
+  const slice=n=>loose.slice(n*limit,(n+1)*limit)
+  if (pages>1) {
+    const next=(page+1)%pages
+    const names=slice(next).map(k=>c.item(k).name).join(', ')
+    add('job:next'+baseId,'Other materials · '+(page+1)+'/'+pages,{group:'Materials',hours:0,hint:'Next · '+names},()=>{
+      c.f.supplyPages[baseId]=next
+      c.log('You unpack the next bundle. '+names+'.')
+    })
+  }
+  return [...pinned,...slice(page)]
 }
 export function cancel(c,add,id,label='Set this work aside',hint='Lose the raw materials. No penalty to your standing.') {
   add('job:discard',label,{group:'Workshop',hours:0,hint},()=>{

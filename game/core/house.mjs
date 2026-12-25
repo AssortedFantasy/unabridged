@@ -50,7 +50,7 @@ export function ovenScene(c) {
 export function ovenActions(c,add) {
   const q=active(c,'bake'),group='Back oven'
   if (!q) {
-    for (const k of feeds(c,'bread',['grain','flour'],3,['coreRusk','coreHare','coreMalt','coreCake'])) {
+    for (const k of feeds(c,add,'bread',['grain','flour'],3,['coreRusk','coreHare','coreMalt','coreCake'])) {
       add('oven:start'+k,'Prepare '+c.item(k).name.toLowerCase(),{group,cost:{[k]:1},hint:'Mix with the miller’s allowance of rye. Choose your bake next.'},()=>{
         begin(c,'bake',{heat:oven(c),crumb:0,crust:0,aim:-1,turns:0,rich:false,stoked:false},
           'You soak the grain, work in the allowance of rye and turn the whole mass over on the bench. In the next room Beck is trying to remember a name from an old order.')
@@ -63,7 +63,7 @@ export function ovenActions(c,add) {
       q.aim=n
       c.log(r[4])
     })
-    const extra=feeds(c,'coreHoney',['honey','sugar','fruit','berry'],2)
+    const extra=q.rich?[]:feeds(c,add,'coreHoney',['honey','sugar','fruit','berry'],2)
     if (!q.rich) for (const k of extra) if (c.has(k)) add('oven:fruit'+k,'Fold in '+c.item(k).name.toLowerCase(),{group,hours:0,cost:{[k]:1},hint:'One extra serving on a good bake.'},()=>{
       q.rich=true
       c.log('A little sweetness stays in the creases of your hand. It is a good smell to take home.')
@@ -144,7 +144,7 @@ function woven(c,q,repeat=false) {
 export function loomActions(c,add) {
   const q=active(c,'spin'),group='Hand loom'
   if (!q) {
-    for (const k of feeds(c,'cloth',['fiber','thread','yarn'],4,['coreTow','coreNet'])) {
+    for (const k of feeds(c,add,'cloth',['fiber','thread','yarn'],4,['coreTow','coreNet'])) {
       add('loom:warp'+k,'Warp with '+c.item(k).name.toLowerCase(),{group,cost:{[k]:2},
         hint:'Start linen, canvas or a net. Cross the treadles to form each row.'},()=>{
         begin(c,'spin',{style:-1,shed:5,moves:0,row:0,from:k},

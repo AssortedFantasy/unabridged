@@ -5,7 +5,8 @@
 // IDs bake/spin/wood/herb/fish/salt/oil/ore. core:priority, core:routes.
 import {places as workshops,goods as products,initWork,workScene,workChoices,workJournal,bonus,shift,panTick} from './core/work.mjs'
 import {replays} from './core/replay.mjs'
-import {boar,rewards,initSupper,innScene,innActions,innJournal,recognition,room} from './core/boar.mjs'
+import {boar,rewards,initSupper,innScene,innActions,innJournal,recognition,room,contactHint} from './core/boar.mjs'
+import {title as workplace} from './core/goods.mjs'
 const places = {
   inn: {
     name: 'The Fox and Firkin', links: ['green'],
@@ -85,7 +86,7 @@ function trade(c, add) {
     if (!price) continue
     const raw = price <= 3
     add('buy:' + id, 'Buy ' + name.toLowerCase(), {
-      group: raw ? 'Buy supplies' : 'Buy wares', cost: {coin:price}, hours:0,
+      group: raw ? 'Buy supplies' : 'Buy wares', cost: {coin:price}, hours:0,hint:contactHint(c,'buy:'+id).trim(),
     }, () => {
       c.give(id)
       c.log(`Nan hands over the ${name.toLowerCase()} and scratches a line in her book.`)
@@ -133,7 +134,7 @@ const jobs = {
 function work(c, add) {
   for (const [id,label,skill,yielded,line] of jobs[c.at] || []) {
     const pay = Object.entries(yielded).map(([k,v])=>v+' '+k).join(', ')
-    add(id,label,{group:'Day work',hint:'Earn '+pay+'.',hours:2},()=>{
+    add(id,label,{group:'Day work',hint:'Earn '+pay+'. Work for yourself at '+workplace(id)+'.'+contactHint(c,id),hours:2},()=>{
       for (const [k,v] of Object.entries(yielded)) c.give(k,v)
       c.xp(skill,2)
       c.log(line+' You take home '+pay+'.')
@@ -143,19 +144,19 @@ function work(c, add) {
     const run = c.time >= 5 && c.time < 9 || c.time >= 17 && c.time < 21 || c.done('deep:river')
     const catchSize = (run ? 3 : 1) + (c.rank('wild') >= 4 ? 1 : 0)
     add('fish','Fish off the steps',{group:'Day work',hours:2,
-      hint:`${catchSize} fish. Best from 5–9 and 17–21. An extra fish at Wild 4.`},()=>{
+      hint:`${catchSize} fish. Best from 5–9 and 17–21. An extra fish at Wild 4. Take a skiff at the Lower Stairs.`+contactHint(c,'fish')},()=>{
       c.give('fish',catchSize)
       c.xp('wild',2)
       c.log(`You land ${catchSize} fish. `+(run ? 'The whole shoal turns at once, like a coin tossed in the air.' : 'You have time to unpick three knots in the borrowed line.'))
     })
   }
   if (c.at === 'mine') {
-    if (c.has('ore')) add('smelt','Smelt a bar of iron',{group:'Day work',hours:2,cost:{wood:1,ore:1}},()=>{
+    if (c.has('ore')) add('smelt','Smelt a bar of iron',{group:'Day work',hours:2,cost:{wood:1,ore:1},hint:contactHint(c,'smelt').trim()},()=>{
       c.give('iron')
       c.xp('craft',2)
       c.log('Under a crust of black slag lies a spongy mass of iron. You hammer it down into a single bar.')
     })
-    if (c.has('iron')) add('forge','Forge two small knives',{group:'Day work',hours:2,cost:{iron:1,wood:1}},()=>{
+    if (c.has('iron')) add('forge','Forge two small knives',{group:'Day work',hours:2,cost:{iron:1,wood:1},hint:contactHint(c,'forge').trim()},()=>{
       c.give('knife',2)
       c.xp('craft',2)
       c.log('A sheep horn from the midden supplies both handles. You test the knives on a lock of your hair.')
@@ -294,6 +295,12 @@ export default {
   journal:c=>[groveJournal(c),workJournal(c),innJournal(c)].filter(Boolean).join(' '),
   bonuses:bonus,after(c,a) {shift(c,a);recognition(c,a)},tick:panTick,
   actions(c, add) {
+    if (c.hp<c.maxHp&&c.has('coreRusk')) add('eat:rusk','Eat a ship’s biscuit (+5 health)',{
+      group:'Essentials',hours:0,cost:{coreRusk:1},
+    },()=>{
+      c.heal(5)
+      c.log('You have to crack it on something hard. The crumbs are the best part.')
+    })
     if (c.hp < c.maxHp && c.has('bread')) add('eat:bread', 'Eat bread (+4 health)', {
       group:'Essentials', hours:0, cost:{bread:1},
     }, () => {

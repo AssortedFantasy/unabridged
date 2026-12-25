@@ -123,6 +123,11 @@ const contacts={
   house:['bake','coreHare','At the sight of you Beck sets a second place at the table. “I expect somebody or other will have followed you home.”'],
   oath:['buy:ink','coreWax','Nan breaks a little seal with her nail. “Now you’ve seen me give you a full horn. Remember it when somebody asks.”'],
 }
+export function contactHint(c,id) {
+  const r=contacts[c.job],f=c.f.supper
+  const extra=r&&r[0]===id&&!f.jobs.includes(c.job)?' A contact offers '+c.item(r[1]).name+' once.':''
+  return extra+(c.past&&!f.oven&&id==='bake'?' Someone at the oven will recognise you.':'')
+}
 export function recognition(c,a) {
   const f=c.f.supper,p=pastLife[c.past]
   if (p&&a.id==='bake'&&!f.oven) {

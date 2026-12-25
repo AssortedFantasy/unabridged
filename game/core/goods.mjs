@@ -3,7 +3,7 @@
 function product(name,value,tags,desc) { return {name,value,tags,desc} }
 function gear(name,value,tags,slot,traits,desc) { return {...product(name,value,tags,desc),slot,traits} }
 export const goods={
-  coreRusk:product('Ship’s biscuit',5,'food ration grain bread','Baked hard for travelling. Eat when wounded or cook at the White Apron.'),
+  coreRusk:product('Ship’s biscuit',5,'food ration grain bread','Baked hard for travelling. Eat for 5 health when wounded or cook at the White Apron.'),
   coreHare:product('Hare loaf',8,'food grain bread luxury','A generous rye loaf with two long ears. A favourite at the Yearwood surgery.'),
   coreMalt:product('Roasted malt',4,'food grain spice','Dark, almost black at the ends. Steep it in the kitchen of the White Apron.'),
   coreHoney:product('Heather comb',5,'food honey sugar wax','Small dark cells still crowded with the fragrance of the pass.'),

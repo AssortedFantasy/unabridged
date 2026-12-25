@@ -19,6 +19,8 @@ Add up the differences from the order, ignoring the signs. A perfect match pays 
 
 Only perfect matches advance a guest's stories. Two make them a regular. **Ask for a favourite dish** in the kitchen for an exact recipe, or invent your own equivalent. Guests wait indefinitely. Before cooking you can take ingredients back. Afterwards you can pack the dish as a lunch that restores eight health anywhere without spending an hour.
 
+Once you know a favourite you can **Set out** the ingredients together on an empty board. The price includes anything you need from the hatch. You still choose the cooking method. A personal order depends on whom the guest recognises when you invite them. Nessa remembers all six [pasts](path.md). Changing equipment or jobs after taking an order won't change it.
+
 At two renown, build a smoke cupboard for 14 coin and one wood to smoke food and use three ingredients. A marble press costs 18 coin and lets you press food and keep a spare plate on the rack.
 
 ## Lodging and supplies
@@ -36,6 +38,14 @@ Fine bedsheets here add three coin per stay, one room at a time. Two letter wax 
 Read Wick’s shopping list in the kitchen for ingredient pairs. Opening the inn lets you gather produce at Houndfell, the Windward Steps, Ibis Gate, Stillwater, the Lantern Sea and the Meridian. Try eggs and vine milk from [Mallow End](plot.md), or game and rose hips from [Houndfell](pack.md). An apron lunch earns extra trust when shared on rounds in [The Travelling Surgery](kin.md).
 
 ## Spoilers
+
+### Your name at the Red Boar
+
+Winning a seat under [the Fox and Firkin](core.md) changes service here.
+
+* The Great Mouth can use three ingredients without the smoke cupboard and earns six extra coin for a perfect three-part dinner.
+* The Keeper of the Tap can broach a bottle of brown ale for four extra coin on each of four suppers. Stew ale with bread to make Porkless knuckle instead.
+* In Tessa and Dar’s divorce, putting the bed on stage lets you hire the band for 15 coin. The next three guests pay double and leave without lodging. Letting Dar rent the bed opens short bookings. A booking uses two hours and leaves a room to clean unless you have the twins.
 
 ### The three nines
 

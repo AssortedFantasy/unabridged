@@ -159,7 +159,9 @@ const fitting=(f,i)=>f.calls[i]===0 ? 'first visit' : f.calls[i]===1 ? 'second v
 function request(f) {
   if (f.guest<0) return ''
   const i=f.guest
-  return guestName(i)+', '+guests[i][2]+' · '+fitting(f,i)+'. Wants '+profile(order(f,i).v)+'.'
+  const want=order(f,i)
+  const note=(f.named||f.known.includes(want.key))?' '+want.name+' · '+methods[want.method][0]+' · '+list(want.input)+'.':''
+  return guestName(i)+', '+guests[i][2]+' · '+fitting(f,i)+'. Wants '+profile(want.v)+'.'+note
 }
 function judge(f,p) {
   const target=order(f,f.guest).v
@@ -276,6 +278,7 @@ function reception(c,add) {
     const r=expectation(c,i)
     add('seat'+i,'Invite '+g[0]+' · '+g[2],{group:'Dinner guests',hours:0,hint:fitting(f,i)+' · '+profile(r?recipe(r[0]).v:order(f,i).v)+(r?' · personal order':'')},()=>{
       f.guest=i
+      f.named=false
       f.big=c.done('core:mouth')
       f.special=r?.slice()||null
       if (r) c.log(r[2])
@@ -313,6 +316,29 @@ function tick(c,from,to) {
   })
 }
 
+// Only the ordered, revealed favourite has a fast path. Reserve anything
+// already in the basket and show the full cash shortfall before buying.
+// All guest recipes use goods sold at the hatch.
+function mise(c,add) {
+  const f=c.f
+  if (f.guest<0||f.parts.length) return
+  const want=order(f,f.guest)
+  if (!f.named&&!f.known.includes(want.key)) return
+  const cost={},short=[]
+  for (const k of want.input) {
+    if (c.has(k,(cost[k]||0)+1)) cost[k]=(cost[k]||0)+1
+    else {
+      if (!food[k][2]) return
+      cost.coin=(cost.coin||0)+food[k][2]
+      short.push(k)
+    }
+  }
+  add('prepare','Set out '+want.name,{group:'Counter',hours:0,cost,
+    hint:(short.length?'Buy '+list(short)+' at the hatch. ':'Use ingredients on hand. ')+methods[want.method][0]+' to finish.'},()=>{
+    f.parts=want.input.slice()
+    c.log('You lay the ingredients in a row. '+list(want.input)+'. '+methods[want.method][0]+' to finish, or try a different preparation.')
+  })
+}
 function kitchen(c,add) {
   const f=c.f,p=f.plate
   if (f.shop) {
@@ -342,6 +368,7 @@ function kitchen(c,add) {
     })
   } else {
     const parts=f.parts
+    mise(c,add)
     if (parts.length>=2) {
       for (const [m,[verb]] of Object.entries(methods)) {
         if ((m==='smoke'&&!f.oven)||(m==='press'&&!f.press)) continue
@@ -383,6 +410,7 @@ function kitchen(c,add) {
     })
     if (f.guest>=0) add('ask','Ask for a favourite dish',{group,hours:0,hint:'Reveals one exact recipe for this order.'},()=>{
       const want=order(f,f.guest)
+      f.named=true
       c.log('“'+want.name+'. '+methods[want.method][0]+' these together. '+list(want.input)+'. Of course, I’ll eat anything with the same balance.”')
     })
   }
@@ -645,7 +673,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
-  special:null,big:false,cups:0,band:0,
+  special:null,named:false,big:false,cups:0,band:0,
   groups:[0,0,0,0,0],party:-1,banquets:0,fed:0,sheeted:0,seals:false,
   open:false,guest:-1,linger:-1,calls:guests.map(()=>0),beds:[null],renown:0,meals:0,stays:0,
   laundry:false,oven:false,press:false,shop:false,parts:[],known:[],plate:null,rack:null,
@@ -665,6 +693,11 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  {name:'A personal order at an empty hatch',steps:['path:past','path:pastcell',start,'feast:seat0',k,'feast:ask','feast:prepare',
+    'feast:undo','feast:undo','feast:prepare','feast:cookfoam','feast:serve'],check:c=>c.has('coreWax')&&c.f.calls[0]===1&&c.count('coin')===24},
+  {name:'Fruit at the bottom of a full pack',steps:[start,'go:vine','go:green','go:market','go:pass','go:high','go:sun',
+    'feast:findfeastDate','go:high','go:pass','go:market','go:green','go:coreOven','oven:startbread','job:nextcoreHoney','oven:fruitfeastGrape',
+    'oven:shape0',Array(4).fill('oven:lip'),'oven:out'],check:c=>c.has('coreHare',3)&&c.count('feastGrape')===1},
   {name:'The innkeeper reserves a room for a waiting guest',steps:[
     'go:coreBoar','boar:name','boar:seatkiss','boar:meet','go:inn','go:green','boar:ask','boar:labour','go:market',
     'boar:ask','boar:labour','go:green','go:inn','go:coreBoar','boar:toast','boar:rooms','go:inn',

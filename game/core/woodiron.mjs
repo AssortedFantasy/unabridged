@@ -46,7 +46,7 @@ export function pitActions(c,add) {
   const q=active(c,'wood'),group='Saw bed'
   if (!q) {
     add('pit:free','Take the next fallen bole',{group,hours:3,hint:'Work the estate’s share off first, then cut the rest for yourself.'},()=>setLog(c,null))
-    for (const k of feeds(c,'wood',['timber','hardwood','softwood'],3,['coreBoard','coreCrook','corePeg'])) {
+    for (const k of feeds(c,add,'wood',['timber','hardwood','softwood'],3,['coreBoard','coreCrook','corePeg'])) {
       add('pit:start'+k,'Bring in '+c.item(k).name.toLowerCase(),{group,cost:{[k]:2},hint:'Hardwood guarantees a bend suitable for a boat frame.'},()=>setLog(c,k))
     }
     return
@@ -130,7 +130,7 @@ function billet(c,k) {
 export function forgeActions(c,add) {
   const q=active(c,'ore'),group='Edge house'
   if (!q) {
-    for (const k of feeds(c,'ore',['metal'],4,['coreNail','coreSteel','coreHead'])) {
+    for (const k of feeds(c,add,'ore',['metal'],4,['coreNail','coreSteel','coreHead'])) {
       const ore=k==='ore'
       add('edge:start'+k,'Heat '+c.item(k).name.toLowerCase(),{group,cost:ore?{ore:2}:{[k]:1},
         hint:ore?'A rough billet, unevenly divided.':'Four equal divisions. An extra bundle of nails on a first quality job.'},()=>billet(c,k))

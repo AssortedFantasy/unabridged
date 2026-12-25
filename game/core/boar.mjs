@@ -2,7 +2,7 @@
 // It never overrides Character training or the Piece Yard declaration.
 // Export core:mouth / core:kiss / core:tun when the seat is won.
 // Read f.supper.bed ('stage' or 'rooms') for Tessa's and Dar's follow-ups.
-import {room,pastLife,appearance,clubNames,welcome,nickname,streetScene,contactsAt,recognition} from './street.mjs'
+import {room,pastLife,appearance,clubNames,welcome,nickname,streetScene,contactsAt,recognition,contactHint} from './street.mjs'
 import {table,eating} from './contest.mjs'
 import {ceremony,ceremonyScene,witnessScene,streetParty} from './divorce.mjs'
 import {pipeScene,pipeJournal,runningScene,taproom,outside} from './taps.mjs'
@@ -46,6 +46,11 @@ function cover(c,id) {
 }
 function open(c,add) {
   const f=c.f.supper,group='The host’s book'
+  add('boar:scout','Watch all three tables',{group,hours:0,hint:'See what each contest involves and where winning pays off before you commit.'},()=>{
+    const seat=Object.keys(roles).filter(id=>cover(c,id)).map(id=>clubNames[id])
+    c.log('At the head of the long board Sib is dismantling a goose with her bare hands. You can play the whole match here. Win to wear her belt and cook enormous meals at the White Apron.\n\nTessa and Dar want a divorce. Take their paper to two witnesses in town. The split decides whether you can hire a band or take short room bookings in the Red Cantons. You can keep it strictly business.\n\nCroft’s cask is piped to five pumps. Beat the Crown by selling beer from three. Win the right to run it again, and serve her beer to your guests.\n\n'+
+      (seat.length?'On the strength of your looks and reputation you can sit straight down at '+seat.join(', ')+'.':'Nobody knows you yet. You can work the door for a seat or help Beck at the oven with a past chosen in Character.'))
+  })
   if (!f.alias) add('boar:name','Put your name on the slate',{group,hours:0,
     hint:'Choose a name to use at supper. Your ordinary name stays the same.',
     input:{label:'What should they call you here?',limit:36,initial:c.name}},answer=>{
@@ -84,7 +89,7 @@ export function innActions(c,add) {
   }
   if (!f.seat) open(c,add)
   else roles[f.seat][4](c,add,win)
-  if (c.has('coreBrown')&&c.hp<c.maxHp&&!f.night) add('boar:drinkbrown','Order a plate with your ale',{group:'Taproom',cost:{coreBrown:1},hint:'A meal and a bottle for 10 health.'},()=>{
+  if (c.has('coreBrown')&&c.hp<c.maxHp&&(!f.night||f.night==='friends')) add('boar:drinkbrown','Order a plate with your ale',{group:'Taproom',cost:{coreBrown:1},hint:'A meal and a bottle for 10 health.'},()=>{
     c.heal(10)
     c.log('Pork, apples, a dab of mustard that hurts all the way up behind your eyes. You finish the bottle and begin to feel equal to the world again.')
   })
@@ -95,4 +100,4 @@ export function innActions(c,add) {
     c.log('One swift movement from the girl at the tap, a row of cups full to the brim, a crash of approval. Two bottles for the road.')
   })
 }
-export {recognition,room}
+export {recognition,room,contactHint}

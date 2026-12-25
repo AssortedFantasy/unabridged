@@ -2,6 +2,12 @@
 
 Walk from **The Fox and Firkin** to **Brackenford Green**. Beck pays in coin and bread, the weavers will teach you to spin, and a knight in a saucepan knows something about three strange oaks in Hartwood. You can earn your way back from empty pockets here.
 
+## The Red Boar
+
+Go downstairs from the Fox and Firkin. **Watch all three tables** costs no time. Put an eating name on the slate if you like. It only changes what people call you locally. Taking a seat is permanent and rules out the other two, even before you win. You can still work every trade and change your [Character calling](path.md).
+
+Your past, visible gear and reputation can get you a seat without working the door. If you chose a past, try one shift at Beck's oven and follow up with the person who recognises you. Each calling can also bring a one-time gift on a particular job or purchase. Watch for the extra offer in the action hint.
+
 ## Day work
 
 Each shift below takes two hours, needs no tools or supplies and gives 2 XP in the listed skill. You can work at night. Use [Map](Travel.md) to find the workplace by name.
@@ -37,6 +43,8 @@ An agreement and **one first quality batch or three ordinary batches** qualify y
 | Edge House | Blade | Dig | Each blow transfers one measure across a seam. End weights can be reversed. Reheat at the common fire or use fuel to keep a first quality finish. |
 
 Buy each workshop's tool for 12 coin or bring the listed components. **Equip it** from Character. Gear that protects from rain, frost or fire can improve the same work. Local buyers pay at the gate, even before you make an agreement.
+
+Workshop supplies can come from other adventures. Use **Other materials** to turn through a full pack. The basic input stays visible on every page. A ship’s biscuit restores 5 health without taking an hour.
 
 ## The Piece Yard
 
@@ -91,6 +99,14 @@ Each tree gains a ring per hour, even while you're away. A cut takes one hour. T
 If you just need rope, walk straight from the challenge to Hartwood and cut Bell immediately. For the puzzle, try to get all three trees into the requested stages **at the same time**. Items in your Pack don't count. **Ask Kit for a hint** is instant.
 
 ## Spoilers
+
+### One seat for life
+
+Every win comes with ten coin, Croft’s brown ale, equipment and an extra share on the first of two matching day jobs each day. Your seat changes the business you can do at [The White Apron](feast.md).
+
+* **Great Mouth.** Take the pork, sour cherries, yellow cream, pickled eggs and ham in that order. Sib always takes the best remaining plate she can stomach. Fat followed by acid lowers fullness. Salt after sweet is worth three extra cheers. You can lose and try again. Rematches change the order. The belt gives Vigor and Might. Your daily share comes with baking or fishing.
+* **Master of Kisses.** Recover two of the three wedding marks at the green, market and ferry. Work for them if you cannot pay. Bluffing gets around town even if it succeeds. All three marks pay twelve extra coin. Return to propose a toast and decide the fate of the bed. Flirting is optional. Dancing with both people keeps the relationship friendly. Your divorce ribbon improves Heart and Speech. Your daily share comes with spinning or picking mint.
+* **Keeper of the Tap.** Take the pump key, visit three different outlets and return. Draw at the green, then the market, then the ferry. Paying every duty on that route takes twelve pints before any surcharge for fame. Arguing over the tariff saves beer at the cost of time and coin. Pump more in the cellar if you run short. The key improves Guile and Luck. Your daily share comes with pressing oil or raking salt.
 
 ### Opening the oak door
 

@@ -9,7 +9,7 @@ import {yardScene,yardActions} from './yard.mjs'
 
 export {goods,places,shift,bonus,panTick}
 export const initWork=()=>({
-  piece:shopInit(),calling:'',drafts:[false,false,false],shallows:[0,0,0,0,0],riverNet:null,
+  piece:shopInit(),supplyPages:{},calling:'',drafts:[false,false,false],shallows:[0,0,0,0,0],riverNet:null,
   freight:[],out:null,panel:'',truck:false,hood:false,partner:false,receipts:0,profit:0,bookings:[0,0,0,0,0,0],
 })
 const shops={

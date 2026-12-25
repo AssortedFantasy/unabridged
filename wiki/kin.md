@@ -14,6 +14,8 @@ Every case has a season and something carrying it. Spring multiplies things, sum
 
 Arrange the ribbon to match the requested order. Each turn previews the result. Ask for a second pair of hands for an extra move and a new way to turn the tiles. **Trace a short route** gives the next move for free. You can undo moves within a sitting or take two hours for another sitting without losing the pattern.
 
+When a family recognises your [past or calling](path.md), you can place one tile directly, once per case. This pins your progress and clears the undo history. A well-known visitor can sometimes earn three extra funds by signing a public account with the patient.
+
 Fasten the year when the tiles match. Return at least eight hours after starting that action. The follow-up closes the case and opens the next call. Choose who keeps the account.
 
 | Account | Coin | Practice funds | Trust | Study leaves |
@@ -57,3 +59,11 @@ After Mere's follow-up, four turns and a completed call at every household, conv
 * A fixed surgery gives eight funds immediately. A walking surgery opens a free two-way door to Brackenford Green.
 
 Complete all fifteen household calls and ratify the charter, then hold the travelling supper at the surgery. The Board of places brings you back from major interchanges and restores all health. Four consecutive calm turns earn a separate Wheel of visits for instant travel between households.
+
+### Saturday Twice
+
+After Mere’s follow-up, before passing a charter, follow the clerk under the Round House table. **Give the hours to Saturday** permanently replaces the charter and formal supper. You keep all consultations, equipment and ordinary public rounds.
+
+Spend five borrowed hours to start, then gain four with each turn of the seasonal bell. Each of the five invitations requires a completed call at that house. Your [Red Boar seat](core.md), past and calling can lower the price. You can leave for more hours mid-visit. Each outing clears three drift and adds one trust at its house. If a follow-up is pending there, it becomes ready immediately.
+
+Keep all five invitations and turn the street upside down. You earn the Board of places by this route too, plus three coin per point of noise. Afterwards, spend four more borrowed hours whenever you want a meal and two bottles of brown ale.

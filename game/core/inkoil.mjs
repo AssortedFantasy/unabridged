@@ -52,7 +52,7 @@ export function shedScene(c) {
 export function shedActions(c,add) {
   const q=active(c,'herb'),group='Floating cut'
   if (!q) {
-    for (const k of feeds(c,'herb',['dye','pigment','flower','berry'],3,['coreDye'])) add('rush:start'+k,'Mark a trail with '+c.item(k).name.toLowerCase(),{
+    for (const k of feeds(c,add,'herb',['dye','pigment','flower','berry'],3,['coreDye'])) add('rush:start'+k,'Mark a trail with '+c.item(k).name.toLowerCase(),{
       group,cost:{[k]:1},hint:'Plan a route through nine islands. Lore 4 or a water reader gives a fifth cut when dry or wearing rain gear.'},()=>trail(c,k))
     if (c.has('corePaper')) add('rush:print','Print a river chart',{group,cost:{corePaper:1,coreWax:1,coreDye:1},
       hint:'A chart shows next hour’s fishing. Two copies with Lore 4.'},()=>{
@@ -140,7 +140,7 @@ export function millActions(c,add) {
   const q=active(c,'oil'),group='The press'
   if (!q) {
     add('mill:rent','Take a share for 3 coin',{group,cost:{coin:3},hint:'Borrow seed and press alongside a carrier.'},()=>press(c,false))
-    for (const k of feeds(c,'coreSeed',['seed','nut'],2)) if (c.has(k)) {
+    for (const k of feeds(c,add,'coreSeed',['seed','nut'],2)) if (c.has(k)) {
       add('mill:start'+k,'Bring '+c.item(k).name.toLowerCase(),{group,cost:{[k]:1},hint:'An extra measure for contributing the seed.'},()=>press(c,true))
     }
     add('mill:glean','Sweep the granary floor',{group,hours:2,hint:'Keep two sacks of press seed.'},()=>{

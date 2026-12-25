@@ -84,7 +84,7 @@ export function riverActions(c,add) {
   if (!q) {
     netActions(c,add)
     add('river:out','Take the ferry skiff',{group,hours:0,hint:'Three casts. Wild 3 or two shifts fishing add another. Storms shorten the trip without rain gear.'},()=>launch(c,false))
-    for (const k of feeds(c,'coreCake',['bait','insect'],2)) if (c.has(k)) {
+    for (const k of feeds(c,add,'coreCake',['bait','insect'],2)) if (c.has(k)) {
       add('river:bait'+k,'Take '+c.item(k).name.toLowerCase()+' for bait',{group,cost:{[k]:1},hours:0,hint:'One extra cast this trip.'},()=>launch(c,true))
     }
     return
@@ -158,7 +158,7 @@ export function panActions(c,add) {
       begin(c,'salt',{level:0,cover:false,skim:false,glass:tide(c.hour)==='high',dilute:0,cloth:false},
         'At first there is nothing to see. Then a little lip of water comes over the low end of the pan and moves steadily up the stone.')
     })
-    for (const k of feeds(c,'fish',['fish'],2,['coreCure'])) if (c.has(k)) {
+    for (const k of feeds(c,add,'fish',['fish'],2,['coreCure'])) if (c.has(k)) {
       add('pan:pack'+k,'Pack '+c.item(k).name.toLowerCase(),{group,cost:{[k]:1,salt:1},
         hint:'One barrel herring. Two from a bream or with Salt maker declared.'},()=>{
         const n=k==='coreBream'||c.f.calling==='salt'?2:1
