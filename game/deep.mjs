@@ -74,7 +74,7 @@ function fill(c) {
     const bank=i%3, depth=Math.floor(i/3)
     const kind=bank===1 ? Math.min(3,Math.floor(depth/2)) : Math.min(5,c.rand(3)+Math.floor(depth*.7))
     const enemy=bank===1 || i===6 || i===14 ? -1 : c.rand(Math.min(6,depth+2))
-    return { kind, gas:bank!==1 && (i===5 || c.rand(3)===0), pearl:false,
+    return { kind, gas:bank!==1 && (i===5 || c.rand(3)===0), pearl:0,
       left:bank===1 ? 1 : 2+c.rand(2), enemy, hp:enemy<0 ? 0 : beasts[enemy][1],
       beat:0, stash:{}, drained:false }
   })
@@ -102,8 +102,9 @@ function pack(c,item,n=1) {
   if(fit) f.bag[item]=(f.bag[item]||0)+fit
   if(n>fit) {
     r.stash[item]=(r.stash[item]||0)+n-fit
-    c.log('No room. '+(n-fit)+' × '+c.item(item).name+' stay cached at '+pos(f.at)+'.')
+    c.log('No room. Cached at '+pos(f.at)+' · '+(n-fit)+' × '+c.item(item).name+'.')
   }
+  return fit
 }
 function extract(c) {
   const f=c.f
@@ -125,15 +126,15 @@ function intentNext(f) {
 }
 function fell(c,r=room(c.f)) {
   r.hp=0
-  r.pearl=true
+  r.pearl=Number(r.pearl)+1 // Older saves use a boolean for a single loose pearl.
   c.log('A pressure pearl rattles loose from the ear of the '+beasts[r.enemy][0]+'.')
   c.xp('blade',2)
 }
 function dig(c) {
   const r=room(c.f), [,item,,n,line]=seam[r.kind]
   r.left--
-  pack(c,item,n)
-  c.log(line+' Packed '+n+' × '+c.item(item).name+'.')
+  const fit=pack(c,item,n)
+  c.log(line+(fit?' Packed '+fit+' × '+c.item(item).name+'.':''))
   c.xp('craft')
 }
 // Resolve exactly one local beat after the player's effect. Movement resolves at the origin.
@@ -179,7 +180,7 @@ function flood(c) {
     const r=f.rooms[i]
     if(r.gas) {
       r.gas=false
-      r.pearl=true
+      r.pearl=Number(r.pearl)+1
       c.log(pos(i)+' — Firedamp condenses into a pressure pearl.')
     }
     if(r.hp) {
@@ -243,7 +244,7 @@ function conflict(c,add) {
   const f=c.f,r=room(f)
   const [name,,,food]=beasts[r.enemy]
   const attack=intent(f), group='Face the '+name
-  const hit=(attack ? 3+Math.floor((c.rank('blade')+c.trait('might'))/3) : 1)+Number(f.friend>=0)
+  const hit=(attack ? Math.max(1,3+Math.floor((c.rank('blade')+c.trait('might'))/3)) : 1)+Number(f.friend>=0)
   add('strike','Cut for '+hit,{group,hint:'If it lives, it acts. Shells blunt your blade. Adds 1 strain.'},()=>{
     r.hp-=hit
     c.log('You cut low, where the body joins its shadow.')
@@ -291,10 +292,12 @@ function trained(c,add) {
   const f=c.f,i=f.friend,r=room(f)
   if(i<0 || !f.petUses)return
   const [label,hint]=petMoves[i]
-  const nearest=f.rooms.map((v,j)=>j).filter(j=>count(f.rooms[j].stash)).sort((a,b)=>Math.abs(a-f.at)-Math.abs(b-f.at))[0]
+  const distance=j=>Math.abs(j%3-f.at%3)+Math.abs(Math.floor(j/3)-Math.floor(f.at/3))
+  const nearest=i===0?f.rooms.flatMap((v,j)=>count(v.stash)?[j]:[]).sort((a,b)=>distance(a)-distance(b))[0]:undefined
   const available=[nearest!==undefined && count(f.bag)<capacity(c),f.strain>0,true,r.left>0,r.hp>0,r.gas][i]
   if(!available)return
-  add('guard',label,{group:'Pit guard · '+beasts[i][0],hint:hint+' No beat. Uses left '+f.petUses+'.',hours:0},()=>{
+  const target=i===0?' '+pos(nearest)+' · '+c.item(Object.keys(f.rooms[nearest].stash)[0]).name+'.':''
+  add('guard',label,{group:'Pit guard · '+beasts[i][0],hint:hint+target+' No beat. Uses left '+f.petUses+'.',hours:0},()=>{
     f.petUses--
     if(i===0) {
       const stash=f.rooms[nearest].stash,k=Object.keys(stash)[0]
@@ -410,7 +413,7 @@ function people(c,add) {
 function status(f,i) {
   const r=f.rooms[i]
   return [r.hp && beasts[r.enemy][0],r.left && seam[r.kind][0]+' × '+r.left,
-    wet(f,i) && 'wet',r.gas && 'firedamp',r.pearl && 'pearl',count(r.stash) && 'cache'].filter(Boolean).join(', ')
+    wet(f,i) && 'wet',r.gas && 'firedamp',r.pearl && (r.pearl>1?r.pearl+' pearls':'pearl'),count(r.stash) && 'cache'].filter(Boolean).join(', ')
 }
 function station(f) {
   if(f.at===6) return f.wife==='single' ? 'The guest beds are made.' : f.wife ? 'Take your family share at 3E.' : '“These bones make divorce impossible,” says Aunt Tarn. “Salt does run in water, though.” Flood 3W to dissolve the marriages.'
@@ -498,9 +501,9 @@ export default {
     })
     people(c,add)
     const work='Work the seam'
-    if(r.pearl) add('collect','Gather pressure pearl',{group:work},()=>{
-      pack(c,'deepPearl')
-      r.pearl=false
+    if(r.pearl) add('collect',r.pearl>1?'Gather '+r.pearl+' pressure pearls':'Gather pressure pearl',{group:work},()=>{
+      pack(c,'deepPearl',Number(r.pearl))
+      r.pearl=0
       c.log('It hurts your ears to touch it.')
       beat(c)
     })
@@ -553,6 +556,8 @@ export default {
   },
   tests:[
     ...shiftTests,
+    {name:'A flooded beast leaves a second pearl',steps:[enter,east,'deep:flush',down,'deep:east','deep:strike','deep:collect','deep:out'],check:c=>c.count('deepPearl')===2},
+    {name:'Find the nearest cache by rail',steps:[enter,'deep:west','deep:tame',Array(3).fill('deep:dig'),'deep:scrape','deep:east','deep:east','deep:scrape','deep:west',down,'deep:scrape','deep:out','deep:descend',down,'deep:west','deep:guard'],check:c=>c.f.bag.deepChalk===1&&c.f.rooms[2].stash.deepGlass===1},
     {name:'full survey',steps:[enter,Array.from({length:7},(_,n)=>[n?['rest','deep:descend']:[],Array(n).fill(down),'deep:west','deep:east','deep:east','deep:out'])],check:c=>c.done('deep:atlas')},
     {name:'duel by the kilns',steps:[enter,'deep:east','deep:strike','deep:parry',...Array(5).fill(c=>room(c.f).hp?'deep:strike':'wait'),'deep:collect','deep:out'],check:c=>c.has('deepPearl')},
     {name:'straight to the Orr',steps:[enter,pipe,'deep:flush','deep:river','deep:out','go:pass','go:market','go:quay','deep:net'],check:c=>c.done('deep:river') && c.has('fish',2)},

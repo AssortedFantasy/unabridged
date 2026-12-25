@@ -20,11 +20,11 @@ Read the next move. Even leaving on foot gives the beast a turn.
 - Feed the indicated item to recruit a guard. It adds one attack and protection across trips. Switch between recruited species at the mine. Previously befriended species no longer need bait.
 - Igniting firedamp kills a beast, ruins the vein and adds 6 strain. Defeated beasts leave pressure pearls. Collect before leaving.
 
-Each guard can perform a special trick once a trip, twice with heart plus wild 6. A dog fetches cached goods, a crab clears strain, an eel fuels the lamp, a bull mines, sextons scare off beasts and a louse turns gas into a pearl. Tricks appear when useful and take no beat.
+Each guard can perform a special trick once a trip, twice with heart plus wild 6. A dog fetches the first stack from the cache nearest by railway moves. Check the hint for the station and item. A crab clears strain, an eel fuels the lamp, a bull mines, sextons scare off beasts and a louse turns gas into a pearl. Tricks appear when useful and take no beat.
 
 ### Water and equipment
 
-Each central valve steers the next drop. East from E wraps to W and west from W wraps to E. The projected flood shows the whole path. You can release the cistern anywhere. Recharge at 1C or fit a pressure tap. Lore plus focus 6 lets you turn valves from the side galleries. Each flood replaces the wet path, hits beasts for 4 and condenses gas into pearls. Water takes one point off enemy attacks.
+Each central valve steers the next drop. East from E wraps to W and west from W wraps to E. The projected flood shows the whole path. You can release the cistern anywhere. Recharge at 1C or fit a pressure tap. Lore plus focus 6 lets you turn valves from the side galleries. Each flood replaces the wet path, hits beasts for 4 and condenses gas into pearls. Defeat a beast in a flooded gas pocket to gather both pearls in one beat. Water takes one point off enemy attacks.
 
 Spend a pressure pearl at Nell’s workshop for a 22-beat lamp. Rope and cloth double the hod. Two iron buy a scale coat. A glass nautilus and pearl make a reusable winding horn that drives beasts off for 5 strain.
 
@@ -57,6 +57,6 @@ Set every central valve straight while descending. Flood 7C and visit the trout.
 
 ### Rescue and inquiry
 
-Bring three screw props or three nerve silk from [Ard](marrow.md). Ride to 2C, 4C and 6C. Clear each fall, then signal the chair. Strength combines might, dig and craft. You get one appeal per person using heart and speech. Flooding the right station lets you float the obstruction.
+Bring three screw props or three nerve silk from [Ard](marrow.md). Ride to 2C, 4C and 6C. Clear each fall, then signal the chair. Strength combines might, dig and craft. If an injury makes you too weak to dig, levering a rail still clears one obstruction point for two strain. You get one appeal per person using heart and speech. Flooding the right station lets you float the obstruction.
 
 Afterward meet the families at the Fox and Firkin. Gather two pieces of evidence for the inquiry. Look at 3E, 5C or 7W, read the paybook with lore plus focus 4 or take a sworn account at the mine after helping all three families. A certified record from [Aul](after.md) suffices by itself. The meeting grants two more strain tolerance and nine coin. The pay order grants 22 coin and a daily pension. Walk with Ena at the inn afterward.

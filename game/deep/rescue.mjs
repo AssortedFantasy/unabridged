@@ -138,7 +138,8 @@ export function debris(c,add,beat) {
     c.log(line+(f.barriers[i]?' Obstruction '+f.barriers[i]+'.':' Clear. Send for the chair.'))
     beat(c,noise)
   }
-  work('pry','Break rock by hand · '+strength,'One strain. Dig, might and craft add up.',()=>clear(strength,'With each stroke you can hear the block knock against the wall.',1))
+  if(strength>0) work('pry','Break rock by hand · '+strength,'One strain. Dig, might and craft add up.',()=>clear(strength,'With each stroke you can hear the block knock against the wall.',1))
+  else work('pry','Lever a loose rail · 1','Two strain. Use your weight when you lack the strength to dig.',()=>clear(1,'You sit on the end of the rail. A tooth of rock comes loose with a crack.',2))
   work('jack','Take the weight on a screw prop','Clear the fall in one beat.',()=>clear(6,'A few inches is enough. Push a board in. Let the prop down gently.'),{cost:{deepProp:1}})
   if(f.wet.includes(f.at)) work('float','Float the block on floodwater','Clear four. The cistern must be running through here.',()=>clear(4,'The block moves as soon as it becomes somebody else’s problem.'))
   if(!f.spoken.includes(i)) {
