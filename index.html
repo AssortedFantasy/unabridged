@@ -11,16 +11,19 @@
   <header>
     <div class="bar">
       <div class="wordmark">
-        <svg viewBox="0 0 32 32" width="30" height="30" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 4q7-1 13 4 5-5 13-4v21q-7-1-13 3-5-4-13-3zM16 8v20M7 10l5 1m-5 4 5 1m-5 4 5 1m8-10 5-1m-5 6 5-1m-5 6 5-1"/></svg>
+        <svg viewBox="0 0 62 48" width="50" height="40" fill="currentColor" aria-hidden="true">
+          <path d="M1 44Q18 35 32 22C23 25 12 21 7 26Q10 18 23 17l13-1-14-2Q30 8 41 9L37 6Q47 6 61 1L52 18 51 12 48 21Q45 27 38 30L41 22 34 31 26 34 28 30 19 35Q10 39 3 47ZM12 35Q29 29 54 6Q25 26 12 35Z" fill-rule="evenodd"/>
+          <path d="M16 43q16-6 34-1l10-1-7 3-20-1-17 2z"/>
+        </svg>
         Unabridged
       </div>
-      <nav><button id="guide">Guide</button><button id="undo" disabled>Undo</button><button id="saves">Saves</button><button id="help">Help</button></nav>
+      <nav><button id="guide">Guide</button><button id="undo" disabled>Undo</button><button id="saves">Saves</button><button id="help">Help</button><button id="type" aria-label="Reading settings" title="Reading settings">Aa</button></nav>
     </div>
   </header>
-  <section id="status" aria-label="Character and time"></section>
   <div id="error" role="alert"></div>
   <main>
     <article>
+      <div id="when"></div>
       <div id="scene" aria-live="polite" aria-atomic="true">
         <p>Opening the book…</p>
         <noscript>Enable JavaScript to play.</noscript>
@@ -28,6 +31,7 @@
       <div id="choices"></div>
     </article>
     <aside>
+      <section id="status" aria-label="Your character"></section>
       <section id="roads"></section>
       <nav id="tabs" aria-label="Field book"></nav>
       <section id="panel"></section>

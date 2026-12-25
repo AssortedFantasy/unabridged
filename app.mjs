@@ -3,9 +3,12 @@ import modules from './world.mjs'
 import { catalog } from './catalog.mjs'
 import { hasPage, wiki } from './reader.mjs'
 import { weather } from './game/weather/climate.mjs'
+import { trades as callings, past as origins } from './game/path/trades.mjs'
 
 const game=createGame(modules)
 const adventures=catalog(game)
+const owner=Object.fromEntries(modules.flatMap(m=>Object.keys(m.places||{}).map(k=>[k,m.id])))
+const leads=Object.fromEntries(adventures.map(a=>[a.id,a]))
 const $ = id=>document.getElementById(id)
 function el(tag,cls,...children) {
   const n=document.createElement(tag)
@@ -30,6 +33,7 @@ const fresh=()=>game.fresh(crypto.getRandomValues(new Uint32Array(1))[0])
 const prefix='unabridged.v1.'
 const trail=[]
 let state, current, panel='Journal', filter='', blocked=false, persistent=true
+let pinned, lastHere='',actionSearch
 function read(key) {
   try {return localStorage.getItem(prefix+key)}
   catch { persistent=false; return null }
@@ -60,7 +64,9 @@ function choice(a) {
   b.dataset.id=a.id
   b.disabled=!!a.disabled
   const cost=Object.entries(a.cost).filter(([,n])=>n).map(([k,n])=>n+' '+item(k).toLowerCase()).join(', ')
-  b.append(el('span','label',a.label,el('span','time',a.hours?a.hours+'h':'')))
+  const label=el('span','label',el('span','verb',a.label))
+  if(a.hours)label.append(el('span','time',a.hours+'h'))
+  b.append(label)
   if(a.hint)b.append(sub(a.hint))
   if(cost)b.append(el('small','cost',cost))
   if(a.disabled)b.append(el('small','reason',String(a.disabled)))
@@ -92,6 +98,10 @@ function ask(a,submit,cancel){
 }
 function take(a,path,answer){
   try {
+    const focus=document.activeElement?.dataset?.id
+    const keyPress=focus&&document.activeElement.matches(':focus-visible')
+    const oldTop=focus?document.activeElement.getBoundingClientRect().top:0
+    const before=state.at
     let next=state
     if(path){
       for(const at of path) {
@@ -100,7 +110,7 @@ function take(a,path,answer){
       }
     } else next=game.act(state,a.id,answer)
     const start=next.log.findIndex(l=>l.turn>state.turns)
-    next.last={start:start<0?next.log.length:start,delta:changes(state,next)}
+    next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id}
     if(a?.id.includes(':')) {
       const module=a.id.split(':')[0]
       next.recent=[module,...(state.recent||[]).filter(x=>x!==module)].slice(0,16)
@@ -111,7 +121,13 @@ function take(a,path,answer){
     state=next; current=view
     store()
     paint()
-    window.scrollTo(0,0)
+    const again=focus&&before===state.at&&[...document.querySelectorAll('main button[data-id]')].find(b=>b.dataset.id===focus&&!b.disabled&&b.getClientRects().length)
+    if(again&&window.scrollY>60&&state.log.slice(state.last.start).join('').length<300){
+      const entered=$('scene').querySelector('.event')
+      const top=entered?window.scrollY+entered.getBoundingClientRect().top-16:Infinity
+      window.scrollTo(0,Math.min(top,window.scrollY+again.getBoundingClientRect().top-oldTop))
+    }else window.scrollTo(0,0)
+    if(keyPress&&again)again.focus({preventScroll:true})
   }catch(e){$('error').textContent='Could not complete “'+(a?.label||'Travel')+'”. '+e.message}
 }
 function paint(){
@@ -121,17 +137,25 @@ function paint(){
   const w=weather(game.context(s,'core'))
   const sky=el('span','sky',cap(w.season)+' · '+cap(w.kind)+' '+w.temp+'°')
   sky.title=w.region+' · wind '+w.direction+' '+w.wind+'/5'
+  $('when').replaceChildren(el('span','date',date(s.hour)),sky)
+  const job=s.flags.path?.job,origin=s.flags.path?.past
+  const who=button(s.identity?.name||'Character',()=>character(!origin&&!job?'Training':'Equipment'),'charButton')
+  const hint=job?callings[job]?.name:origin?origins[origin]?.[0]:'Choose a past'
+  who.append(el('span','who',hint))
   $('status').replaceChildren(
-    el('b','date',date(s.hour)),sky,
-    button(s.identity?.name||'Character',()=>character(!s.flags.path?.past&&!s.flags.path?.job?'Training':'Equipment'),'charButton'),
-    el('span',s.hp<=6?'low':'','Health ',el('b','',s.hp+' / '+s.maxHp)),
-    el('span','','Coin ',el('b','',s.bag.coin||0)),
-    sub(blocked?'Autosave paused':persistent?'Autosaved':'Export to save'))
+    who,el('div','vitals',el('span',s.hp<=6?'low':'','Health ',el('b','',s.hp+' / '+s.maxHp)),
+    el('span','','Coin ',el('b','',s.bag.coin||0))))
+  $('saves').title=blocked?'Autosave paused':persistent?'Autosaved in this browser':'Export to save'
   const scene=$('scene')
-  scene.replaceChildren(el('h1','',current.name),el('p','place',current.desc))
+  scene.replaceChildren(el('h1','',current.name))
   const last=s.log.slice(s.last?.start??Math.max(0,s.log.length-1))
+  const description=el('p','place',current.desc)
+  const long=last.reduce((n,l)=>n+l.text.length,0)>700||current.scene.join('').length>850
+  if(long&&s.seen[s.at])scene.append(el('details','recall',el('summary','','Look around'),description))
+  else scene.append(description)
   if(last.length||s.last?.delta){
     const event=el('div','event',...last.map(l=>para(l.text)))
+    if(s.turns===0)event.classList.add('opening')
     if(s.last?.delta)event.append(el('p','change',s.last.delta))
     scene.append(event)
   }
@@ -139,11 +163,126 @@ function paint(){
   const groups=Map.groupBy(current.actions,a=>a.group)
   const roads=$('roads'), choices=$('choices')
   roads.replaceChildren(); choices.replaceChildren()
-  const make=(name,actions,grid=true)=>el('section','',heading(name),el('div',grid && actions.length>1?'options grid':'options',...actions.map(choice)))
-  if(groups.has('Travel'))roads.append(make('Travel',groups.get('Travel'),false))
-  for(const [name,actions] of groups) if(!['Travel','Essentials','Equipment','Training','Identity','Loadouts'].includes(name)) choices.append(make(name,actions))
-  if(groups.has('Essentials')) choices.append(make('Essentials',groups.get('Essentials')))
+  const make=(name,actions)=>el('section','',...(name?[heading(name)]:[]),el('div','options',...actions.map(choice)))
+  const travel=groups.get('Travel')||[]
+  if(travel.length){
+    const travelHeading=heading('Travel')
+    travelHeading.append(button('Map',()=>{panel='Map';filter='';showPanel();$('panel').querySelector('input')?.focus()},'toMap'))
+    const way=(a)=>{
+      const b=choice(a)
+      const dest=a.id.startsWith('go:')?a.id.slice(3):null
+      if(dest&&owner[dest]!==owner[s.at]&&owner[dest]!=='core'&&owner[dest]!=='atlas')
+        b.title=leads[owner[dest]]?.hook||leads[owner[dest]]?.title||''
+      return b
+    }
+    const first=travel.length>7?5:travel.length
+    roads.append(travelHeading,...travel.slice(0,first).map(way))
+    if(first<travel.length){
+      const more=el('details','ways',el('summary','','All destinations ('+travel.length+')'),...travel.slice(first).map(way))
+      if(lastHere===s.at&&expandedWays)more.open=true
+      else expandedWays=false
+      more.ontoggle=()=>{if(more.isConnected)expandedWays=more.open}
+      roads.append(more)
+    }
+  }
+  if(lastHere!==s.at){pinned=null;lastHere=s.at}
+  const hidden=['Equipment','Training','Identity','Loadouts']
+  const here=current.actions.filter(a=>!hidden.includes(a.group))
+  const sections=[...groups].filter(([k])=>!['Travel','Essentials',...hidden].includes(k))
+  const body=el('div'),searchResults=el('div'),line=row()
+  compose(sections,body,s)
+  const basics=groups.get('Essentials')||[]
+  const rest=basics.filter(a=>a.id==='rest'||a.id==='wait')
+  const other=basics.filter(a=>!rest.includes(a))
+  if(other.length)body.append(make('',other))
+  const common=el('div','common')
+  for(const a of rest){
+    const b=choice(a);b.title=a.hint
+    common.append(b)
+  }
+  if(travel.length)common.append(button('Travel',()=>$('roads').scrollIntoView({block:'center'}),'mobileLink'))
+  body.append(common)
+  const field=el('input')
+  field.type='search';field.placeholder='Find a choice or destination'
+  field.setAttribute('aria-label','Find a choice or destination')
+  const update=()=>{
+    const q=field.value.trim().toLowerCase()
+    const words=q.split(/\s+/)
+    const found=q?here.filter(a=>{
+      const text=[a.label,a.group,a.hint,...Object.keys(a.cost).map(item)].join(' ').toLowerCase()
+      return words.every(w=>text.includes(w))
+    }):[]
+    body.hidden=!!q
+    searchResults.replaceChildren()
+    if(q)searchResults.append(found.length?make('Matches · '+found.length,found):para('No matching choices here.'))
+  }
+  field.oninput=update
+  field.onkeydown=e=>{
+    if(e.key==='Escape'){field.value='';update();field.blur();line.hidden=true}
+    if(e.key==='Enter'){
+      const ready=searchResults.querySelectorAll('button:enabled')
+      if(ready.length===1)ready[0].click()
+      else if(ready.length)ready[0].focus()
+    }
+  }
+  line.append(field,button('Close',()=>{field.value='';update();line.hidden=true}))
+  line.hidden=true
+  line.className='choiceSearch'
+  const again=here.find(a=>a.id===s.last?.action&&!a.input&&!a.disabled&&!['Travel','Essentials'].includes(a.group))
+  actionSearch=()=>{line.hidden=false;field.focus();field.select()}
+  const utility=el('div','utilities')
+  if(here.length>13)utility.append(button('Find a choice  /',actionSearch))
+  if(again&&here.length>13)utility.append(button('Again · '+again.label,()=>take(again),'repeat'))
+  if(travel.length)utility.append(button('Travel ↓',()=>$('roads').scrollIntoView({block:'center'}),'mobileLink'))
+  choices.append(utility,line,searchResults,body)
+  $('choices').className=here.length>13?'busy':''
   showPanel()
+}
+let expandedWays=false
+function compose(sections,body,s){
+  if(!sections.length)return
+  const provider=owner[s.at]
+  const moduleOf=a=>a.id.includes(':')?a.id.split(':')[0]:'core'
+  const related=a=>moduleOf(a)===provider
+  const local=sections.some(([,as])=>as.some(related))
+  const key=s.at==='inn'&&!s.flags.key?.sword
+  const count=sections.reduce((n,[,a])=>n+a.length,0)
+  const dense=count>9
+  const weight=([name,as])=>{
+    if(name===pinned)return 100
+    if(key&&as.some(a=>moduleOf(a)==='key'))return 95
+    if(as.some(related)&&provider!=='core'&&provider!=='atlas')return 85
+    if(as.some(a=>a.id===s.last?.action))return 80
+    if(as.some(a=>moduleOf(a)===s.recent?.[0]))return 75
+    if(as.some(related))return 70
+    return as.some(a=>!a.disabled)?20:10
+  }
+  sections.sort((a,b)=>weight(b)-weight(a))
+  const root=el('div','primary'),minor=el('div','secondary')
+  let shown=0
+  for(const [name,as] of sections){
+    const w=weight([name,as])
+    const primary=!shown || w>=75 || (!key&&(!local||w>=70)&&shown<5)
+    const fold=dense&&!primary&&as.length>1
+    const showLabel=sections.length>1&&as.length>1&&(!key||!primary)
+    const head=fold?el('summary','',name+' ('+as.length+')'):heading(name)
+    const part=el(fold?'details':'section','choicePart')
+    if(showLabel||fold)part.append(head)
+    if(dense&&sections.length>1&&as.length>1){
+      const fix=button(name===pinned?'Unpin':'Pin first',()=>{
+        pinned=pinned===name?null:name;paint();$('choices').scrollIntoView({block:'start'})
+      },'pin')
+      if(fold)part.append(fix)
+      else if(showLabel)head.append(fix)
+    }
+    const options=el('div','options')
+    for(const a of as)options.append(choice(a))
+    part.append(options)
+    if(primary){root.append(part);shown+=as.length}
+    else minor.append(part)
+  }
+  body.append(root)
+  if(minor.childNodes.length)body.append(minor)
 }
 function showPanel() {
   $('tabs').replaceChildren(...['Journal','Pack','Map','Log'].map(name=>{
@@ -170,6 +309,15 @@ function showPanel() {
       return row(cap(k)+' '+r,sub(r===10?'Max':s.xp[k]+'/'+((r+1)**2)))
     }))))
     const bag=section('Inventory')
+    if(Object.keys(s.bag).length>8){
+      const search=el('input');search.type='search';search.placeholder='Find item or material'
+      search.setAttribute('aria-label',search.placeholder)
+      search.oninput=()=>{
+        const q=search.value.trim().toLowerCase()
+        for(const d of bag.querySelectorAll('details'))d.hidden=!d.textContent.toLowerCase().includes(q)
+      }
+      bag.append(search)
+    }
     for(const [k,n] of Object.entries(s.bag).sort(([x],[y])=>item(x).localeCompare(item(y)))) {
       const i=game.items[k]
       const d=el('details','',el('summary','',item(k)+' × '+n+(c.wears(k)?' · worn':'')),para(i?.desc||''))
@@ -367,18 +515,36 @@ function saves(){
     section('Start again',button('New game',()=>swap(fresh()))))
   if(blocked)$('content').prepend(button('Download original autosave',()=>download(read('auto'))))
 }
+function applyType(){
+  const root=document.documentElement
+  for(const name of ['white','dark'])root.classList.toggle(name,read('theme')===name)
+  root.classList.toggle('sans',read('font')==='sans')
+  root.style.fontSize=(Number(read('size'))||16)+'px'
+}
+function reading(){
+  function settings(name,key,initial,opts){
+    const choose=el('nav')
+    for(const [value,label] of opts){
+      const b=button(label,()=>{write(key,value);applyType();reading()})
+      b.setAttribute('aria-pressed',(read(key)||initial)===String(value)); choose.append(b)
+    }
+    return section(name,choose)
+  }
+  dialog('Reading',settings('Page','theme','ivory',[['ivory','Ivory'],['white','White'],['dark','Night']]),
+    settings('Text','font','serif',[['serif','Serif'],['sans','Sans serif']]),
+    settings('Size','size','16',[[14,'Small'],[16,'Standard'],[18,'Large'],[20,'Larger']]),
+    el('p','sample',current.desc))
+}
+$('type').onclick=reading
 $('help').onclick=()=>{
-  const theme=button('Switch reading theme',()=>{
-    const dark=document.documentElement.classList.toggle('dark')
-    write('theme',dark?'dark':'light')
-  })
   dialog('How to play',
     section('Choose a lead',para('Follow the sword upstairs, step outside to find work, or leave town. You can pursue several stories at once. Look in Journal for leads, Pack for skills and item details, Map for roads and Log for recent events.')),
     section('Your character',para('Open Character to choose your past and train in a calling. Identity lets you set your name and keep notes. Your learned rank unlocks abilities. Equip items to improve ranks and protect yourself. Spending your last copy of an equipped item takes it off.')),
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),
-    row(button('Player wiki',()=>wiki(dialog,'',()=>$('help').onclick())),theme))
+    section('Finding choices',para('Press / to search local actions and travel. Press Enter to take the only available match. In a busy place you can pin an activity to the top until you leave. Search Pack by material, or Guide for a route to an adventure.')),
+    row(button('Player wiki',()=>wiki(dialog,'',()=>$('help').onclick())),button('Reading settings',reading)))
 }
 $('saves').onclick=saves
 $('close').onclick=()=>$('dialog').close()
@@ -386,5 +552,10 @@ $('undo').onclick=()=>{
   if(!trail.length)return
   state=game.load(trail.pop()); current=game.view(state); store(); paint(); window.scrollTo(0,0)
 }
-document.documentElement.classList.toggle('dark',read('theme')==='dark')
+applyType()
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!$('dialog').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea')){
+    e.preventDefault();actionSearch()
+  }
+})
 state=restore();current=game.view(state);store();paint()

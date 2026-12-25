@@ -14,6 +14,8 @@ Be just as adventurous about the kinds of stories you tell, the choices players 
 
 A working engine with a sample village is the starting gun. Keep expanding, and keep revisiting what you've built. As the game gets richer, earlier material should get richer too.
 
+**Audit while making the game.** Look at your work as a player. Find a concrete weakness you might have missed while writing it and act on it. For example, try an unexpected strategy with someone else's tools, follow a consequence past its apparent ending or ask whether a choice changes anything worth caring about. Strip away the unusual nouns and see whether two stories still feel different. A count of items, tests or branches cannot answer that. Prefer making play better to writing a report.
+
 ## Working at scale
 
 **Delegate aggressively.** Pursue many independent ideas in parallel. Favor GPT-6.3 Astra (`gpt-6.3-astra`) for creative work because we want a wide range of ideas and fewer agents converging on the same familiar patterns. Cheaper models can be useful for work where variety matters less. Give collaborators enough context to connect their work and enough freedom to take it somewhere unexpected.
