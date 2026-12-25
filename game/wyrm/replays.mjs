@@ -11,6 +11,8 @@ const fight=w('attack airrush airrush airbreathe aircover airdive airhook aircov
 export const tests=[
   {name:'Through the shell',steps:[start,w('choose02 wake enter choose12 choose22 wake')],check:c=>c.f.stage===3&&c.f.breath===2&&c.at==='frost'},
   {name:'Families',steps:[line,w('star heir0')],check:c=>c.f.generation===2&&c.f.age===1&&c.done('wyrm:line')},
+  {name:'An heir meets a stranger through the old house',steps:[line,w('star heir0 year star meetmask dance beat1 beat5 beat3 beat3 egglung home year year star heir0 year star')],
+    check:c=>c.f.generation===3&&c.f.parent.startsWith('Reed Glass of Winter ')&&c.f.parent!=='Reed Glass of Winter '+c.f.kin.mask},
   {name:'The ghost road',steps:[vault,w('home wake maud pass pass')],check:c=>c.at==='frost'&&c.done('wyrm:path')&&c.f.delivered&&c.done('wyrm:accord')},
   {name:'Three fires',steps:[hatch,w('low visit0 threaten tax2 watch higher visit1 threaten tax2 watch higher visit2 threaten tax2 watch higher home year')],check:c=>c.done('wyrm:squeeze')},
   {name:'A treaty cannot refill the winter store',steps:[hatch,w('low visit0 raid throne kneel witness')],check:c=>c.f.villages[0].year===c.f.year&&c.f.villages[0].status==='friend'},

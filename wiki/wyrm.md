@@ -86,6 +86,8 @@ The following are **final heights**, with wind already included.
 
 As an Ancient you can spend a Pearl of succession at the Pale Reach to choose new traits while keeping your family and age. Passing the dream to a child instead ends the current reign. You start as a yearling with that child’s traits, keeping the hoard, carvings, friends and laws. Your old partner, children’s gifts and settlement income no longer belong to this reign.
 
+An heir’s parent greets them at the coils. A house that has joined your family introduces an unrelated visitor from beyond the ice. Visitors fly the dance upside down. Subtract each final height in the table from four. For example, the Many-Faced now want 1, 2, 3, 2.
+
 ### Behind the bone door
 
 Pay two of each treasure or ally with all five houses. Then choose one route.
