@@ -44,7 +44,9 @@ You can repeat a secured approach for its greater feat **until you defeat the so
 
 After two liberations you can plan the assault. Prepare before crossing. **There is one attempt.** Losing all host, suffering defeat at the Black Sun, abandoning the assault or letting every kingdom burn ends the campaign in permanent defeat. The champions with you die and Avarra is destroyed. Your character survives. Other adventures remain available.
 
-Choose the order in which kingdoms are threatened. Normal deadlines begin at rounds 10, 14, 18 and 22 before bonuses. Ascendant Varkesh attacks harder and shortens the deadlines. Only main blows advance the clock. Killing Varkesh on a deadline saves that kingdom. Already lost kingdoms stay lost.
+Choose the order in which kingdoms are threatened. Normal deadlines begin at rounds 10, 14, 18 and 22 before bonuses. Ascendant Varkesh adds 2 force per sector throughout the final assault and shortens the deadlines. You can prepare for that challenge and still fight the outer sovereigns at normal strength. Only main blows advance the clock. Killing Varkesh on a deadline saves that kingdom. Already lost kingdoms stay lost.
+
+Against the Kings in Chains, every broken shackle restores 4 host, even if a war cry, a supply or an act of glory breaks it.
 
 Varkesh’s Shield of skulls binds your most used blow in the outer kingdoms. Break it to recover the move. His crown keeps him alive. Destroy it before delivering the killing blow.
 

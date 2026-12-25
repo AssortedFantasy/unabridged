@@ -4,7 +4,7 @@
 import {domains,names,foes,option,tab,whole,kept,living,title,band,crown,rise,chosen,join} from './common.mjs'
 import {champions,epithet,loadout,full} from './muster.mjs'
 import {trades} from './glory.mjs'
-import {begin,omen} from './battle.mjs'
+import {begin,invoke,omen} from './battle.mjs'
 import {claimed} from './realms.mjs'
 
 const death={
@@ -163,14 +163,7 @@ export function lastChoice(c,add){
   }else if(f.panel==='honour'){
     for(const [id,act,group] of [['legacy',tales[c.past]||tales.other,'Your past'],['calling',trades[c.job],'Your calling']]){
       if(!act)continue
-      option(add,id,act[0],act[1]+' Uses the only act of glory.',()=>{
-      f.glory=true;act[3](f,w,c);f.panel='battle';c.log(act[2])
-      f.host=Math.min(full(c),f.host)
-      w.guard=Math.min(40,w.guard)
-      if(w.id==='king'&&w.hp[0]&&!w.hp[1])w.hp[1]=1
-      if(!w.hp[w.aim])w.aim=w.hp.indexOf(Math.max(...w.hp))
-      respond(c,false,!w.hp.some(Boolean))
-      },group)
+      option(add,id,act[0],act[1]+' Uses the only act of glory.',()=>invoke(c,act,respond),group)
     }
     if(c.fame>=15)option(add,'renown','Call the banners of your victories','One act of glory. Gain 1 thunderbolt per 10 deeds (up to 5), and restore 12 host.',()=>{
       const n=Math.min(5,Math.floor(c.fame/10))

@@ -5,7 +5,8 @@ const sea=[winter,'wear:heroFang',h('map tosea advance epin board smash epin epi
 const realms=[sea,'wear:heroAnchor',h('map tospire flank dive wing egg bound dive dive claw challenge cries cryVala supply burnhorn hitnova'),
   'wear:heroStar',h('map tothorn advance chargeAdara chargeRann chargeIram chargeVala challenge aim3 cries cryVala supply burnhorn hitnova supply burnbolt'),
   'wear:heroOak',h('weapons armstaff trophy trophy trophy trophy council siege hard confirm vow')]
-const king=[realms,h('cries cryVala supply burnhorn hitnova supply burnbolt hitvolley hitvolley hitvolley hitshield hitvolley')]
+const chains=[realms,h('cries cryVala supply burnhorn hitnova supply burnbolt hitvolley hitvolley hitvolley hitshield')]
+const king=[chains,h('hitvolley')]
 export const tests=[
   {name:'Banner and weapon of the iron host',steps:[start,h('banner'),{id:'hero:paint',answer:'The Iron Host'},h('council weapons armmaul'),{id:'hero:name',answer:'Red Wrath'},h('council captains leadAdara leadAdara council stores empty packlife packhorn council map tosea home')],
     check:c=>c.f.band==='The Iron Host'&&c.f.armName==='Red Wrath'&&c.f.party[0]==='Rann'},
@@ -15,6 +16,12 @@ export const tests=[
     check:c=>c.at==='heroRise'&&!c.f.area},
   {name:'Defeat of the early assault',steps:[sea,h('siege hard confirm vow hitstrike hitstrike hitstrike')],
     check:c=>c.done('hero:eclipse')&&c.f.dead.length===4&&c.f.burned.length===4&&c.has('heroAsh')},
+  {name:'Planning an ascendant siege leaves the prince and his guard intact',steps:[sea,h('siege hard council map tothorn advance chargeAdara chargeRann chargeIram chargeVala challenge hitstrike')],
+    check:c=>c.f.hard&&c.f.war.guard===4&&c.state.log.some(l=>l.text.includes('The prince rides past'))},
+  {name:'A harvest of four shackles restores sixteen host before reinforcements',steps:[chains,'path:past','path:pastfield',h('honour legacy')],
+    check:c=>c.f.war.id==='king'&&c.f.host===50},
+  {name:'A veteran holds the line at full fire',steps:[chains,'path:past','path:pastsiege',h('honour legacy')],
+    check:c=>c.f.war.fire===9&&c.f.war.guard===35},
   {name:'The tyrant has learned the hero’s favourite blow',steps:king,
     check:c=>c.f.war.id==='king'&&c.f.war.banned==='nova'&&c.f.war.hp[3]>0},
   {name:'The optician shatters the ward',steps:[king,'path:past','path:pastchart','path:trainlore','path:takeglass',h('honour calling')],

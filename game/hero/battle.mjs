@@ -18,14 +18,16 @@ export function begin(c,id,boost={}){
   f.war={id,hp,turn:0,guard:firstGuard(c)+(boost.guard||0),fire:Math.min(9,fire(c)+(boost.fire||0)),aim:strongest(hp),
     last:'',where:-1,cry:false,stock:false,sub:'',skill:false,banned,formation:chosen(c,'aerial')}
   f.panel='battle'
-  c.log(d.entry)
+  c.log(id==='thorn'&&f.great.includes(id)
+    ?'The prince rides past you with the rope still round his wrists. “There!” He points with both hands. The headsman has turned the sluice beneath the scaffold. All the blood of the earlier killings flows back through the stone. Ten thousand helms turn towards you.'
+    :d.entry)
   if(banned)c.log('“I have seen you fight, '+title(c)+'. Look on the faces of the fallen.” Every skull on the tyrant’s shield speaks the name of your deadliest art. '+moves[banned][0]+' is bound until you break the shield.')
 }
 function incoming(c,w,hp=w.hp){
   const d=foes[w.id]
   return hp.map((v,i)=>{
     if(!v)return 0
-    let n=d.force+Number((w.turn+i)%2===0)+Number(c.f.hard)*2
+    let n=d.force+Number((w.turn+i)%2===0)+Number(c.f.assault&&c.f.hard)*2
     if(w.id==='gate'&&i===1&&w.turn%2)n+=5
     if(w.id==='wyrm')n+=2*broken(hp)
     if(w.id==='king'&&i===2&&w.turn%2)n*=2
@@ -73,8 +75,8 @@ const all=(o,n)=>o.hp.forEach((_,i)=>hit(o,i,n))
 function shieldKing(w,o){
   if(w.id==='king'&&o.hp[0]&&!o.hp[1])o.hp[1]=1
 }
-function finish(c,o){
-  if(c.f.war.id==='legion')o.host+=4*(broken(o.hp)-broken(c.f.war.hp))
+function finish(c,o,before=broken(c.f.war.hp)){
+  if(c.f.war.id==='legion')o.host+=4*(broken(o.hp)-before)
   o.host=Math.max(0,Math.min(full(c),o.host));o.guard=Math.min(40,Math.max(0,o.guard));o.fire=Math.min(9,Math.max(0,o.fire))
   return o
 }
@@ -163,6 +165,16 @@ function apply(c,o,key,line,respond){
   w.aim=target(w.hp,w.aim)
   c.log(line+(fell.length?' Broken — '+fell.join(', ')+'.':'')+'\n'+preview(o)+'.')
   respond(c,Boolean(key),!sum(w.hp))
+}
+// A legend may change more than combat values (stores, cries or deadlines).
+// Resolve the resulting position just like a free cry, including broken chains.
+export function invoke(c,act,respond){
+  const f=c.f,w=f.war,before=broken(w.hp)
+  f.glory=true;f.panel='battle'
+  act[3](f,w,c)
+  const o=outcome(c)
+  shieldKing(w,o)
+  apply(c,finish(c,o,before),'',act[2],respond)
 }
 function freeMoves(c,add,respond){
   const f=c.f,w=f.war
