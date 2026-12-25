@@ -301,6 +301,7 @@ const longHalf=[start,plant(0,'000'),plant(1,'111'),plant(2,'222'),mature,
 
 export default {
   id:'plot', title:'Mallow End',
+  guide:{at:'woods',text:'Take the free tenancy at Mallow End to breed gourds and hens and help Maud find the missing half of her house.'},
   places:{
     plotYard:{name:'Mallow End',links:['woods','plotKitchen'],
       desc:c=>'A thatched croft at the edge of Hartwood. Along the garden path, wooden labels give the ancestry of every weed. '+(c.f.called?'A great striped shell rises beyond the pear tree.':'The west wall is missing. Half a blue plate stands on half a dresser.')},

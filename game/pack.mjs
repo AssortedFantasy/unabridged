@@ -535,6 +535,8 @@ const great=[start,fish,ram,path('hills hill0 trailhare pad pad bite home hills 
 
 export default {
   id:'pack',title:'Under the ribs',
+  needs:['plot'],
+  guide:{at:'fell',text:'Crawl through the wall to hunt on six moving hills, live with a wolf pack and raise an heir.'},
   places:{
     packDen:{name:'The rib den',links:[],desc:'Six great arches of bone come up out of the turf. Between them the wolves have strung their winter clothes on a line. Small shoes hang in pairs by the laces.'},
     packRun:{name:'The moving hills',links:[],desc:c=>lands[c.f.i][1]},
