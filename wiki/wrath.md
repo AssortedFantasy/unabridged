@@ -1,0 +1,42 @@
+# Every Fire Is Amar
+
+At the Velvet Border, **Look straight through a candle**. You can reach the border through the Meridian beyond the Blue Stair, or by way of the Lettered Coast. Give the people in the flame a battle cry. They will call it back to you.
+
+Hear the Hammer at Copper Delve, Salt at Shingle Bay and Breath at the Blue Stair. Each can also be called from the Velvet Border if you already have the experience named in its hint. When you have all three, return to the candle. You can step out again at any point. Unfinished fights wait, and after your first successful crossing you can return directly to Amar.
+
+## Battle
+
+**The burning sea** moves the ship sideways before you steer. Port, Wake and Starboard run from left to right. You can see the next crest and the one after. Salt leaps straight to the second, using only its drift. Holding before the wind recovers lift. Hammer breaks obstacles and Breath stops the wind and the blast. Check the landing and hull damage before you commit. A wreck restarts the crossing with everyone you raised already safe.
+
+**Amar** has three ways to strike the king. Complete two to reach him. All three weaken his armor. Go back to sea for swimmers you missed before going for the kill.
+
+- Under the Bronze Hand, run between neighboring roofs and cut through the fingers. Every finger strikes a different pattern. Watch the preview for safe ground, grip and health costs. Breaking the attacking finger cancels the blow. At zero grip you start the assault over.
+- In the rain, roll three rivers across the king’s pan. An exit works once, in the direction marked. Remember you can tilt toward an edge even when a river already sits on it. Undo up to twenty actions or start over. The finger hook lets you anchor one river.
+- In the throat, call your other lives. Each answers one word and demands another. Match the current word to keep the round true. Pick from the ends to save strain. The third response can echo its first word and reverse the rest. Drawing on the city clears strain once.
+- On Doru’s face, run to the part you wish to strike. You can change targets freely before any attack. Iron hits hard but needs fury. Salt sweeps on to the next part. Breath restores fury quickly. The matching stroke stops a counterattack. Use the preview to see the damage before Guard. If you lose the city’s footing, you can climb again. Defeat sends you to the inn.
+
+**Permanent consequences** are possible at the crown. The last fire is optional. Read the full warning before confirming it. You can destroy Doru completely while keeping Amar alive.
+
+## Connections
+
+Your [past and calling](path.md) matter separately. Your past when you first look through the candle shapes what you see, the order of the voices and a great stroke. Your calling when you climb the king gives another stroke. A maker of small hours can hold the king still and double the next attack. A keeper of open doors can shelter the city. Retreat and climb again to bring a different calling.
+
+Earlier adventures can open shortcuts and call allies. For example, [the drowned choir](deep.md) can supply the Hammer, [the Salt Wives](pilgrim.md) the Salt and [the Kite’s broods](shrine.md) the Breath. On the last climb you can bring a single host drawn from past deeds. Try the [Hundredweight](gaol.md), [Hartwood’s neighbors](pack.md) or [the House of Weight](monk.md).
+
+## Spoilers
+
+### Crossings and wounds
+
+To raise all five prizes without a scratch, use Salt, Starboard, Port, Hold, Hammer, Salt, Starboard, Hold, Starboard, Port. The bell and flag can be equipped. Miri pins one finger, Zet removes a stone from the pan and Ossa stops the echo.
+
+With Miri, try the paving maul. Split the roof, pin the Pointer, split again, run to Wedding and split. Sink below the slates. Run to Cradle, then Kiln, split there, then run back to Cradle. Some hits can land. Start in good health.
+
+From a fresh pan, tilt east, north, west, north, east, south, east, south, east, west, south. All three rivers escape. Turn the pan over. Turning it after two leaves the third trapped.
+
+With Ossa and no past chosen when you first saw the candle, call Keeper, Winter Daughter, Hundred Children, He that Stayed, She that Sailed, Good Thief. Taking your lives into you doubles your first hit on each part. Letting them loose gives Amar two more strength and opens another reunion if it survives.
+
+### The last fire
+
+Confirming **ASH** destroys Amar and everyone in it permanently. You lose future rescues, unfinished side battles and living reunions. You keep trophies already earned. You gain two Might and lose one effective Heart everywhere, subject to the usual skill limits. Doru loses four strength from every part and cannot break your footing. You still have to kill him.
+
+Breaking his heart gives you the choice of a sun at your back, a mace or river shoes. All three kill him forever. Go back to the city afterward. Look through the fires at the inn, mine, coast and Blue Stair to complete the return.

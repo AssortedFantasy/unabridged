@@ -109,7 +109,7 @@ export function border(c,add) {
     if(!f.ash)add('return','Return to Amar in daylight',{group},()=>{
       c.move('wrCity');c.log('I have as much trouble folding myself through the little door as I ever did. On the other side the sky is sky all the way up.')
     })
-    else add('ash','Pass into the absence of Amar',{group},()=>{
+    else add('ashes','Pass into the absence of Amar',{group},()=>{
       c.move('wrCity');c.log('A clear space in the shape of a city. My foot goes down in the middle of it. My other foot comes after.')
     })
   } else add('enter',f.gate?'Return through the wound':'Go into the fire',{group,hint:f.gate?'Resume at Amar.':'Ride the front of a burning wind. Turn back here from any battlefield.'},()=>{
