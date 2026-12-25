@@ -42,3 +42,9 @@ for(const i of [0,1,2,3]){
   })
 }
 tests.push({name:'outrun Odo',steps:[door,sc('enter0 common see3 vow hall'),easy(0),advance],check:c=>c.f.bond[3]===2})
+const wins=['roll3 roll5 roll7','roll3 roll5 roll6','roll3 roll5 roll6 roll7']
+tests.push(
+  {name:'captain of the ridgepole',steps:[door,sc('enter0 clubs bowls roll3 roll5 roll6 hall'),...[0,1,2].map(i=>[sc('clubs bowls '+wins[i]+' hall'),easy(i),advance]),sc('collect')],check:c=>c.f.lostBowls===1&&c.has('scBell')&&c.done('school:captain')},
+  {name:'The Gimlet survives censorship',steps:[door,sc('enter0 clubs press set2 publish hall'),easy(0),advance,sc('clubs press set1 publish hall'),easy(1),advance,sc('clubs press set1 set2 publish hall'),'go:vine','go:green','go:market','buy:ink','school:bills'],check:c=>c.has('scType')&&c.f.leads.includes('letter')&&c.f.press[1].includes('Suppressed')},
+  {name:'perfect prank and potato duty',steps:[door,sc('enter0 clubs prank target2 shift rig0 hall'),easy(0),advance,sc('sleep clubs prank target2 rig0 hall')],check:c=>c.f.bond[2]===-1&&c.f.demerits===1&&c.f.extra===-2&&c.f.leads.includes('potato')}
+)

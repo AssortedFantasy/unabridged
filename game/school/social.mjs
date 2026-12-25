@@ -19,7 +19,7 @@ const schedules=[
 ]
 const times=['6–10','10–14','14–18','18–22']
 const shift=c=>Math.floor((c.time-6)/4)
-const where=(c,i)=>schedules[i][shift(c)]||'Asleep'
+export const where=(c,i)=>schedules[i][shift(c)]||'Asleep'
 const standing=n=>n<0?'at odds':n===0?'acquaintance':n<3?'friendly':n<5?'friend':'confidant'
 const notes=[
   ['Kit Sloe, professional chief mourner','Kit has made off with a small funeral biscuit. She eats very slowly, reading all the names in the icing as she goes.',
@@ -208,4 +208,5 @@ export function settle(c){
   }
   if(f.partner>=0&&f.bond[f.partner]<=0){c.log('Your old study chair has been taken.');f.partner=-1}
 }
+
 

@@ -7,10 +7,11 @@ import {tests} from './school/tests.mjs'
 import {soup} from './school/soup.mjs'
 import {wake} from './school/wake.mjs'
 import {socialDefaults,friendItems,socialScene,social,away,settle,errands} from './school/social.mjs'
+import {clubDefaults,clubScene,clubs,bowls} from './school/clubs.mjs'
 const papers={gaol,soup,wake}
-const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room'}
+const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room',clubs:'Clubs and pranks'}
 function init() {
-  return {...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
+  return {...clubDefaults(),...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
     bonus:[0,0,0,0],bond:[0,0,0,0],leads:[],cups:0}
 }
 const front='St Virga’s College for the Less Esteemed Trades occupies a convent, a stable and six feet of the neighbouring canton. Over the gate a saint in travelling clothes has slipped one wrist out of her chains.'
@@ -22,7 +23,7 @@ function advance(c) {
   const f=c.f,won=pupils.every((_,i)=>score(f)>=rankOf(f,i))
   for(const [k,n] of Object.entries(f.grades))if(n&&!f.qualified.includes(k))f.qualified.push(k)
   f.history.push(terms[f.term]+' • '+sheet(f)+' • '+score(f)+' points'+(won?' • Thimble':''))
-  settle(c)
+  settle(c);f.decoy=false;f.cut=[]
   if(won){f.cups++;c.give('scCup');c.xp('heart',2)}
   c.log((won?'You drink to your health out of a silver thimble. It takes several refills.':'The winner lets you hold the thimble at arm’s length and look at the world upside down in it.')+'\n\n'+[
     '', 'The last wasp dies in the marmalade. Ice forms on the insides of the windows. At night you hear the bargemen on the Orr splitting their boats up for fuel.',
@@ -42,8 +43,10 @@ function status(f) {
 }
 export default {
   id:'school',title:'St Virga’s College',init,tests,
-  places:{scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?subjects[c.f.game.kind]:rooms[c.f.room]+' • '+c.f.house+' stair'}},
+  places:{scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?(subjects[c.f.game.kind]||'Tower bowls'):(rooms[c.f.room]||'After hours')+' • '+c.f.house+' stair'}},
   items:{...friendItems,
+    scType:{name:'Iron alphabet',desc:'A case of type from The Gimlet. Print handbills at Cloth Market.'},
+    scBell:{name:'The roof captain’s bell',desc:'Awarded for three victories at tower bowls. Once a day, call the Red Cantons team to the college for a collection.'},
     scCup:{name:'Silver thimble',desc:'A very small loving cup. The underside is engraved with the names of every winner in a script as delicate as flea tracks.'},
     scPin:{name:'Virgan lapel pin',desc:'Two silver cuffs on a chain. Wear it at the Orr Ferry for work in any trade you passed.'}
   },
@@ -51,8 +54,10 @@ export default {
     const f=c.f
     if(c.at!=='scHall')return
     if(!f.term)return offer
+    if(f.game?.kind==='bowls')return bowls.scene(f,f.game)
     if(f.game)return papers[f.game.kind].scene(f,f.game)
     if(f.room==='common')return socialScene(c)
+    const club=clubScene(c);if(club)return club
     const text={
       hall:'A cord runs from the kitchen bell through every room in the building. Beneath it are little framed photographs of people expelled for touching it.',
       class:sheet(f)+'\n\nEach practical takes two hours to start. Keep your best mark in each trade. A single star is a pass. Three earn a prize.',
@@ -63,6 +68,12 @@ export default {
   actions(c,add) {
     const f=c.f
     away(c,add)
+    if(c.at==='market'&&c.has('scType'))add('bills','Print a run of handbills',{cost:{ink:1},hours:3,group:'The Gimlet',hint:'Sell them for 8 coin.'},()=>{
+      c.give('coin',8);c.log('Nobody is quite sure what the meeting is about. Everyone would like a copy.')
+    })
+    if(c.at==='scHall'&&!f.game&&c.has('scBell')&&f.collection!==c.day)add('collect','Ring the roof bell',{hours:2,hint:'Receive 4 coin in team dues.'},()=>{
+      f.collection=c.day;c.give('coin',4);c.log('The coins arrive in four little rolls down the roof.')
+    })
     if(c.at==='quay'&&c.has('scPin')) {
       for(const [k,label,pay,line] of [
         ['gaol','Smuggle a debtor aboard',5,'The spare anchor sneezes just once on the crossing.'],
@@ -79,6 +90,11 @@ export default {
       return
     }
     if(f.game) {
+      if(f.game.kind==='bowls'){
+        bowls.actions(c,add,f.game)
+        add('concede','Concede the match',{hours:0},()=>{f.game=null;c.log('You collect the bowls out of the drainpipe.')})
+        return
+      }
       papers[f.game.kind].actions(c,add,f.game)
       add('quit','Abandon this paper',{hours:0,group:'Examiner',hint:'Keep any previous result.'},()=>{f.game=null;c.log('You lay your pencil across the top of the book. No one asks you why.')})
       return
@@ -91,12 +107,14 @@ export default {
         c.heal(c.maxHp);c.log(c.pick(['You wake clutching a boot. This happens to everyone at least once.','Someone on the other stair is piping the sun up, very badly.','Pigeons snooze on the windowsill, their toes tucked up in the soft warm part of the neck.']))
       })
     }
+    clubs(c,add)
     if(f.room==='common')social(c,add)
     if(f.room==='class')for(const [k,p] of Object.entries(papers))add(k,subjects[k]+' • '+staff[k],{hours:2,hint:p.notes,group:'Practicals'},()=>{f.game=p.start(c)})
     if(f.room==='board'&&enrolled(f))add('end',f.term===3?'Graduate':'Finish term '+f.term,{disabled:passes(f)<2?'Pass any two trades.':'',hours:8,hint:'Close the papers and award the thimble. Your friends go up with you.'},()=>advance(c))
   },
   journal(c){const f=c.f;if(f.term&&(enrolled(f)||errands(f).length))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',...errands(f)].filter(Boolean).join(' ')}
 }
+
 
 
 
