@@ -6,7 +6,7 @@
 // feast:bridge OR feast:haven, feast:crown.
 // feastHall takes five work crews (four core:work… and kin:rounds).
 // All five unlock feast:crew and the wearable feastCup.
-import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,taste} from './feast/workers.mjs'
+import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,crewFit,taste} from './feast/workers.mjs'
 import {arrival,expectation,payStory,richService,titleScene} from './feast/reputation.mjs'
 import {available,invite,offer,missing,recipient,gift,pack} from './feast/parcels.mjs'
 import {flavour,basket} from './feast/basket.mjs'
@@ -179,10 +179,12 @@ function judge(f,p,parcel=false) {
   const note=gap===0?'Perfect':gap===1?'Close':gap===2?'Fair':'Wide of the mark'
   return {gap,pay,note}
 }
-function score(f,p) {
-  if (f.guest<0) return ''
+function score(c,p) {
+  const f=c.f
+  const crew=f.party<0?'':crewFit(c,p)?' · Crew order fits':' · Misses crew order'
+  if (f.guest<0) return crew
   const r=judge(f,p)
-  return ' · '+r.note+' ('+r.pay+' coin)'+(f.parcel&&!missing(f,p)?' · Parcel fits ('+judge(f,p,true).pay+' coin)':'')
+  return ' · '+r.note+' ('+r.pay+' coin)'+(f.parcel&&!missing(f,p)?' · Parcel fits ('+judge(f,p,true).pay+' coin)':'')+crew
 }
 function serve(c,p,parcel=false) {
   const f=c.f,i=f.guest,g=guests[i],result=judge(f,p,parcel),n=f.calls[i]
@@ -375,7 +377,7 @@ function kitchen(c,add) {
   }
   const group='Counter'
   if (p) {
-    taste(c,add,p)
+    taste(c,add,p,score)
     if (f.parcel) add('parcel','Pack for '+recipient(f),{group,disabled:missing(f,p),
       hint:judge(f,p,true).pay+' coin and '+c.item(gift(f)).name.toLowerCase()+'. Replaces dinner. No lodging. News next visit.'},()=>serve(c,p,true))
     if (f.guest>=0) add('serve','Serve '+guestName(f.guest),{group,
@@ -392,7 +394,7 @@ function kitchen(c,add) {
       for (const [m,[verb]] of Object.entries(methods)) {
         if ((m==='smoke'&&!f.oven)||(m==='press'&&!f.press)) continue
         const d=dish(parts,m,c)
-        add('cook'+m,verb+(d.key?' · '+d.name:''),{group:'Finish the dish',hint:profile(d.v)+score(f,d)},()=>{
+        add('cook'+m,verb+(d.key?' · '+d.name:''),{group:'Finish the dish',hint:profile(d.v)+score(c,d)},()=>{
           f.parts=[]
           f.plate=d
           c.xp('craft')
@@ -647,7 +649,7 @@ function scene(c) {
   const f=c.f
   if (![desk,stove,cellar,other].includes(c.at)) return
   if (!f.open) return 'Wick is selling the White Apron. Speak to her in the front room.'
-  const ready=f.plate?'Ready · '+f.plate.name+' · '+profile(f.plate.v)+score(f,f.plate):''
+  const ready=f.plate?'Ready · '+f.plate.name+' · '+profile(f.plate.v)+score(c,f.plate):''
   if (c.at===desk) return [
     titleScene(c),
     f.renown+' renown · '+f.meals+' meals · '+regulars(f)+'/8 regulars · '+f.stays+' stays.',

@@ -72,6 +72,7 @@ export function hallScene(c) {
     p?p.name+' · '+(t.ok(c,p)?'Fits the order.':'Doesn’t suit. Keep it or pack a lunch in the kitchen.'):'Bring a finished plate from the Long Kitchen.'].join('\n')
 }
 export const crewOrder=f=>parcels[f.party]?.ask
+export const crewFit=(c,p)=>parcels[c.f.party]?.ok(c,p)
 export function hallActions(c,add) {
   const f=c.f,p=f.plate,t=parcels[f.party]
   const group='Work suppers'
@@ -124,21 +125,26 @@ export function hallActions(c,add) {
 }
 
 // One intervention per plate. A lost menu needs an unaltered reconstruction.
-export function taste(c,add,p) {
+export function taste(c,add,p,preview) {
   if (p.dressed) return
   const heart=c.rank('heart')>=3||c.wears('corePeel')
   const lore=c.rank('lore')>=3||c.trait('focus')>=2
   const spices=['coreHoney','feastSour','coreFlake']
+  const hint=(i,by)=>{
+    const v=p.v.slice()
+    v[i]+=by
+    return 'Once per dish'+(c.f.case?'. The cellar expects unaltered meals.':'')+preview(c,{...p,v})
+  }
   for (let i=0;i<3;i++) {
     const k=spices[i],name=['sweet','sharp','deep'][i]
     if (heart||c.has(k)) add('finish'+i,'Add 1 '+name,{group:'Finish at the table',cost:heart?{}:{[k]:1},hours:0,
-      hint:'Once per dish. The cellar expects unaltered meals.'},()=>{
+      hint:hint(i,1)},()=>{
       p.dressed=true
       p.v[i]++
       c.log('A little touch of '+c.item(k).name.toLowerCase()+'. Everybody at the counter leans forward to taste.')
     })
     if (lore&&p.v[i]) add('ease'+i,'Remove 1 '+name,{group:'Finish at the table',hours:0,
-      hint:'Once per dish. The cellar expects unaltered meals.'},()=>{
+      hint:hint(i,-1)},()=>{
       p.dressed=true
       p.v[i]--
       c.log('You skim off the last spoonful before the flavours settle together. The balance shifts.')

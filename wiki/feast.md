@@ -19,7 +19,7 @@ Add up the differences from the order, ignoring the signs. A perfect match pays 
 
 Only perfect matches advance a guest's stories. Two make them a regular. **Ask for a favourite dish** in the kitchen for an exact recipe, or invent your own equivalent. Guests wait indefinitely. Before cooking you can take ingredients back. Afterwards you can pack the dish as a lunch that restores eight health anywhere without spending an hour.
 
-Once you put one ingredient down, check the hints on the others. Each shows how close you can get to the dinner order with the methods you know. **From your travels** puts the closest matches first. The forecast leaves room for a final adjustment.
+Once you put one ingredient down, check the hints on the others. Each shows how close you can get to the dinner order with the methods you know. **From your travels** puts the closest matches first. Cooking methods and final adjustments preview the dinner pay and whether the dish fits a parcel or a crew order.
 
 Once you know a favourite you can **Set out** the ingredients together on an empty board. The price includes anything you need from the hatch. You still choose the cooking method. A personal order depends on whom the guest recognises when you invite them. Nessa remembers all six [pasts](path.md). Changing equipment or jobs after taking an order won't change it.
 
