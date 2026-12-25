@@ -67,15 +67,29 @@ function quote(f,k){
 }
 function charge(f,k){
   const row=f.ledger[k]
-  const marked=row?.some((i,j)=>cases[k].turns[j][2][i][3]===1)
+  // A private settlement has no transcript. Its surcharge still applies.
+  const marked=row?.some((i,j)=>cases[k].turns[j][2][i][3]===1)??false
   return 1+Number(f.results[k]===2)+Number(f.exposed[k]&&!f.fixed[k])+Number(f.debts[k]?.state==='broken')+
     Number(f.trust[k]<0)+Number(marked&&f.results[k]===1)
 }
+// Earlier private files could save an invalid balance as null.
+const minutes=f=>Number.isFinite(f.minutes)?f.minutes:0
+const missed=(f,k)=>k===0&&f.shiftLog&&!f.shiftLog.includes(8)
+const needsMary=(f,k)=>missed(f,k)&&!f.relief[0]
+function testimony(f,k){
+  const q=file[k]
+  const lines=[q.name+' · '+q.account[f.results[k]],quote(f,k)]
+  if(k===0&&f.shiftLog)lines.push(missed(f,k)?
+    f.relief[0]?'“I have the names now. We sat on the steps and wrote them down together.”':'“You had the slip that day. When the coat went under I was still waiting on the bank.”':
+    'Mary sets a pencil and a halfpenny on the table. “What they found in the lining. It cost you a crossing to bring me those. You have my thanks for it.”')
+  return lines.filter(Boolean).join('\n\n')
+}
+const costOf=(c,k)=>Math.max(0,charge(c.f,k)+2-support(c,k))
 function support(c,k){
   const f=c.f
   return Number(f.claims[k]!==null)+Number(f.debts[k]?.state==='kept')+Number(f.visit[k])+Number(f.proofs[k])+
     Number(f.trust[k]>=2)+Number(f.fixed[k]||f.relief[k])+Number(k===0&&f.finding==='partners')+
-    Number(c.done('stage:report'+k))
+    Number(c.done('stage:report'+k))+Number(k===0&&!!f.shiftLog?.includes(8))
 }
 function atCourt(c){return c.at==='speechInquiry'}
 const next=f=>f.examination.filter(r=>r===null)
@@ -107,7 +121,6 @@ function judgment(c){
   c.xp('lore',3)
   if(kind==='barred'){
     f.trades=false
-    f.relief.fill(false)
   }
   if(kind==='visitor')c.give('speechPin')
   if(kind==='delegate')c.give('speechDocket')
@@ -116,17 +129,26 @@ function judgment(c){
     c.give('speechBrief')
   }
   c.log(outcomes[kind].join('\n\n'))
+  if(kind==='barred')readmit(c)
+}
+function readmit(c){
+  const f=c.f
+  if(f.restored||!f.relief.every(Boolean))return
+  f.restored=true
+  c.log('A note in the hand of the clerk. “At the request of four households the order of removal has been struck from the book.” You may use committee rates again.')
+  c.mark('back','Earned readmission to the day committee')
 }
 function reply(c,k,a) {
   const f=c.f,q=file[k]
   f.examination[k]=a
+  f.minutes=minutes(f)
   if(a==='prove') {
-    f.minutes-=Math.max(0,charge(f,k)+2-support(c,k))
-    c.log(q.proof)
+    f.minutes-=costOf(c,k)
+    c.log(missed(f,k)?'You lay the list from the memorial steps beside the manifest. A space next to Harrow’s name records the tide at which the coat went under. Mary asks the clerk to leave that space in the copy.':q.proof)
   }
   if(a==='admit'){
     f.minutes++
-    c.log('You · '+q.own+'\n\nThe chair records a personal undertaking to make good. The next witness can come in a little early. One extra minute.')
+    c.log('You · '+q.own+'\n\n'+(f.relief[k]?'The chair reads out the receipt for the help already given.':'The chair records a personal undertaking to make good.')+' The next witness can come in a little early. One extra minute.')
   }
   if(a==='pass'){
     f.minutes+=2
@@ -142,8 +164,8 @@ export function examScene(c) {
   if(f.verdict)return outcomes[f.verdict][0]+'. '+(f.restored?'Your name has been put back on the roll.':outcomes[f.verdict][2])
   if(!f.heard)return 'A public account of the valley meetings. You will have '+(3+Number(legal(c))+Number(c.rank('lore')>=4)+Number(c.trait('focus')>=2))+' minutes for exhibits. Legal experience or a bound account book, Lore 4 and Focus 2 each give another minute.'
   const k=f.query
-  return (k<0?'Four files · '+next(f).length+' unanswered':file[k].name+' · '+file[k].account[f.results[k]]+'\n\n'+quote(f,k))+
-    '\n\n'+f.minutes+' minutes · '+paid(f)+' admissions · '+betrayed(f)+' shifted burdens · '+broken(f)+' broken promises · '+identified(f)+' exposed without help.'
+  return (k<0?'Four files · '+next(f).length+' unanswered':testimony(f,k))+
+    '\n\n'+minutes(f)+' minutes · '+paid(f)+' admissions · '+betrayed(f)+' shifted burdens · '+broken(f)+' broken promises · '+identified(f)+' exposed without help.'
 }
 export function examine(c,add){
   const f=c.f
@@ -166,17 +188,17 @@ export function examine(c,add){
   if(k<0){
     file.forEach((q,i)=>{
       if(f.examination[i]!==null)return
-      add('file'+i,q.headline,{group:bench,hours:0,hint:result(i,f.results[i])+'. Proof costs '+Math.max(0,charge(f,i)+2-support(c,i))+' minutes.'},()=>{
+      add('file'+i,q.headline,{group:bench,hours:0,hint:result(i,f.results[i])+'. '+(needsMary(f,i)?'Mary needs a memorial at the ferry before you can offer proof.':'Proof costs '+costOf(c,i)+' minutes.')},()=>{
         f.query=i
-        c.log(q.name+' · '+q.account[f.results[i]]+'\n\n'+quote(f,i))
+        c.log(testimony(f,i))
       })
     })
     return
   }
-  const cost=Math.max(0,charge(f,k)+2-support(c,k)),q=file[k]
+  const cost=costOf(c,k),q=file[k]
   add('prove','Put the evidence in',{group:bench,hours:0,hint:cost+' minutes. Local visits, sources, first-hand work, kept promises, standing and restitution can reduce the cost.',
-    disabled:cost>f.minutes?'Not enough time. Hear another file or visit the district.':''},()=>reply(c,k,'prove'))
-  add('admit','Accept responsibility',{group:bench,hours:0,hint:q.own+' Promise personal restitution. Gain one minute.'},()=>reply(c,k,'admit'))
+    disabled:needsMary(f,k)?'The search party never crossed. Make restitution at the ferry speaking room with wood and rope.':cost>minutes(f)?'Not enough time. Hear another file or visit the district.':''},()=>reply(c,k,'prove'))
+  add('admit','Accept responsibility',{group:bench,hours:0,hint:q.own+(f.relief[k]?' Restitution already made.':' Promise personal restitution.')+' Gain one minute.'},()=>reply(c,k,'admit'))
   add('pass','Shift the burden',{group:bench,hours:0,hint:q.blame+' Sever relations here. Gain two minutes. Shifting twice costs your place.'},()=>reply(c,k,'pass'))
   add('close','Set this file aside',{group:bench,hours:0,hint:'Come back to this question later.'},()=>{
     f.query=-1
@@ -196,11 +218,7 @@ export function makeGood(c,add,k){
     c.xp('heart',2)
     standing(c,seats.map(i=>i===k?1:0))
     c.log(file[k].remedy)
-    if(f.verdict==='barred'&&f.relief.every(Boolean)){
-      f.restored=true
-      c.log('A note in the hand of the clerk. “At the request of four households the order of removal has been struck from the book.” You may use committee rates again.')
-      c.mark('back','Earned readmission to the day committee')
-    }
+    if(f.verdict==='barred')readmit(c)
   })
 }
 export function fileName(i){return file[i].name}

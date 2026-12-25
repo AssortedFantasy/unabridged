@@ -49,7 +49,9 @@ One way to win with the original boat is to carry the mother first, then the job
 
 After the election, take the papers to the Office of Public Accounts off the Last Court. Even if you stopped the election, the inquiry goes ahead. Visiting a district, gathering proof, keeping promises, restoring a witness’s livelihood, first-hand knowledge, public minutes and strong standing can save hearing time. You can set a file aside and come back.
 
-Each admission adds a minute but creates a personal obligation. Each shifted burden adds two minutes but costs a delegation. Your replies are permanent. Finish promises before seeking judgment.
+If you ran the relief boat, Mary remembers the fifth tide. Sending the search party saves a minute on her file. If the party never crossed, bring wood and rope to the ferry speaking room for a memorial before offering proof. You can still admit responsibility or blame someone else without the memorial.
+
+Each private settlement adds a minute to the cost of proof. Each admission adds a minute to your balance but creates a personal obligation. Each shifted burden adds two minutes but costs a delegation. Your replies are permanent. Finish promises before seeking judgment. Restitution made before judgment counts towards readmission too.
 
 - Shifting twice or accumulating three faults between broken promises, abandoned witnesses and a lost slip removes you from the roll. Make restitution in all four districts to restore access to rates.
 - A single shifted burden, a broken promise or an abandoned witness can put you on the factors’ payroll. You receive the Factor’s papers and 18 coin.

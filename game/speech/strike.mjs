@@ -47,7 +47,7 @@ const limit=s=>s.boat+(s.over?1:0)
 const dues=s=>s.loaded.reduce((n,i)=>n+queue[i][3],0)
 const expectation=(f,s)=>s.people>=4&&s.good>=5&&s.sent>=6?'partners':s.people<=1||s.good<=0?'lockout':'paid'
 const outcomes={
-  partners:['Elected crews run the slip','For three mornings Rook sends the same letter asking for terms. On the fourth he comes down himself, in a pair of borrowed rubber boots. Marn brings him a chair from the office. “You can be here when we count,” she says.','Hands +2. Entering a union hall helps at the inquest.'],
+  partners:['Elected crews run the slip','For three mornings Rook sends the same letter asking for terms. On the fourth he comes down himself, in a pair of borrowed rubber boots. Marn brings him a chair from the office. “You can be here when we count,” she says.','Hands +2. The elected crews save you a minute at the inquest.'],
   paid:['A wage for the relief shift','A paper circulates. Each hand will be paid for six hours the night boat never ran. The gang is to vacate the office by noon and put the lessee’s property back in the proper drawers.','Bench +2. Receive 8 coin for the six tides.'],
   lockout:['Locked off the ferry','A line of white staves all the way down the slip. The new men wait uncomfortably on the other side of it. A few have pulled their caps down almost to the chin. One calls out to Marn as they take her up the hill. “I’ve got my boy to think of.”','Hands −2. A finding against you at the inquest.']
 }
@@ -120,7 +120,7 @@ export function shift(c,add){
     if(!waiting(s,i))return
     const on=s.loaded.includes(i)
     add('board'+i,(on?'Put ashore · ':'')+q[4]+' · '+q[2]+' places, '+q[3]+' fare',{group:freight,hours:0,
-      hint:'Last tide '+q[1]+'. '+q[5]+' '+([3,7].includes(i)?'Helping the passengers means keeping this boatload here.':'Missing the deadline costs public support.')+(i===0?' The child will die if left behind.':''),
+      hint:'Last tide '+q[1]+'. '+q[5]+' '+([3,7].includes(i)?'Helping the passengers means keeping this boatload here.':'Missing the deadline costs public support.')+(i===0?' The child will die if left behind.':i===8?' Mary will testify about this crossing at the inquest.':''),
       disabled:!on&&size(s)+q[2]>limit(s)?'Not enough places.':''},()=>{
       if(on)s.loaded.splice(s.loaded.indexOf(i),1)
       else s.loaded.push(i)

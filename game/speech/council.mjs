@@ -230,16 +230,16 @@ export function debate(c,add){
 export const claimLines=[
   ['I spent a turn setting up the slip. They had the line out while it was still dark.','I’ve worked for a piece rate. A loose belt can cost you your dinner.','I know what it costs to work in water. A pair of good boots every season, for a start.'],
   ['I was on the oven. We set extra dough out every day. It went before the bread we sold.','I’ve handed down a plate to somebody who hadn’t eaten that day. We didn’t have to know what he believed.','I held a hand while they took a bandage off. There’s no such thing as a stranger after that.'],
-  ['I’ve taken a letter over that road on foot. Try it once with a child.','I’ve stood up in a room and asked people to believe somebody they’d never met. You have to get the little things right.','I can tell you exactly where that line runs. It crosses a house twice.'],
-  ['I paid for the paper we’re using. I can show you the bill.','I’ve had to persuade a clerk to enter something against the interest of his employer. He asked me to stay till he got home.','I’ve seen what a correction costs in a printed paper. It’s less than a lie costs the people who read it.']
+  ['I’ve taken a letter over that road on foot. Try it once with a child.','I’ve stood up in a room and asked people to believe somebody they’d never met. You have to get the little things right.','I can tell you exactly where that line runs. It crosses a house twice.','I wrote out the fire notice in both languages. One lot knew they could take a bucket. The others thought they had to wait for the watch.'],
+  ['I paid for the paper we’re using. I can show you the bill.','I’ve had to persuade a clerk to enter something against the interest of his employer. He asked me to stay till he got home.','I’ve seen what a correction costs in a printed paper. It’s less than a lie costs the people who read it.','Holt made me put a date on every slip in my book. You can see down to the day when the money ran out.']
 ]
 export function experience(c,a) {
   const f=c.f,id=a.id
   const jobs=[
     [['speech:rig'],['spin','silk:run1','silk:run3','ore','oil'],['fish','salt']],
     [['bake'],['silk:soup','speech:mealRun','stage:resident'],['kin:aid','speech:dress']],
-    [['deliver','speech:sign'],['stage:open','song:perform'],['atlas:finish','atlas:mapvine']],
-    [['buy:ink','speech:audit'],['heist:trial','bar:join'],['press:defend','press:job','stage:print']]
+    [['deliver'],['stage:open','song:perform'],['atlas:finish','atlas:mapvine'],['speech:sign']],
+    [['buy:ink'],['heist:trial','bar:join'],['press:defend','press:job','stage:print'],['speech:audit']]
   ]
   for(const i of seats) if(f.claims[i]===null){
     const j=jobs[i].findIndex(ids=>ids.includes(id))

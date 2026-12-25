@@ -44,7 +44,7 @@ function notes(c){
   const f=c.f
   return seats.map(i=>cases[i].title+' · '+(f.results[i]===null?'pending':result(i,f.results[i]))+
     (f.exposed[i]&&!f.fixed[i]?' · a source needs help':'')+
-    (f.called?' · '+fileName(i)+' '+(f.relief[i]?'received help':'awaiting restitution'):'')).join('\n')+
+    (f.called?' · '+fileName(i)+' '+(f.relief[i]?'received help':f.verdict==='barred'||f.examination[i]==='admit'?'awaiting restitution':f.examination[i]==='pass'&&f.verdict?'will not meet you':'has a file at the hearing'):'')).join('\n')+
     '\n\nStanding · '+(detail(f.trust)||'even')+'. '+(f.mode===-1?'Ordinary voice.':modes[f.mode]+' voice.')+
     '\n\n'+terms(c)
 }
@@ -143,22 +143,36 @@ const full=S('listen','proof','floor','cover','say0','say1','say2','say3','cite'
 const remaining=[G('quay','market','pass','ruin','speechAlms'),S('mealRun'),full,
   G('ruin','pass','market','green','vine','speechGate'),S('sign'),full,
   G('vine','free','speechChamber'),S('audit','plank0','plank1'),full]
-const cheap=[entry,S('privateSettle'),G('quay','market','pass','ruin','speechAlms'),S('privateSettle'),
+const toCourt=[G('quay','market','pass','ruin','speechAlms'),S('privateSettle'),
   G('ruin','pass','market','green','vine','speechGate'),S('privateSettle'),G('vine','free','speechChamber'),S('privateSettle'),G('free','court','speechInquiry'),S('hear')]
+const cheap=[entry,S('privateSettle'),toCourt]
+const crossing=party=>[entry,S('privateSettle','strike','board0','cross','board2','cross','board4','cross','board5','board6','cross',party,'cross','board10','cross')]
 const tests=[
   {name:'A delegate with the book',steps:[G('green'),'spin','go:market','buy:fish',G('quay','speechRoom'),S('join','rig','dress'),full,
     remaining,G('free','court','speechInquiry'),S('hear','file0','prove','file1','prove','file2','prove','file3','prove','judgment')],
     check:c=>c.done('speech:delegate')&&c.has('speechDocket')},
   {name:'The private rooms',steps:[cheap,S('file0','pass','file1','pass','file2','admit','file3','admit','judgment')],
     check:c=>c.done('speech:barred')&&!c.f.trades},
+  {name:'Private settlements still cost hearing time',steps:[cheap,S('file1','admit','file2','admit','file0','prove')],
+    check:c=>c.f.minutes===0},
+  {name:'Four receipts survive removal from the roll',steps:[cheap,S('file0','pass','file1','pass','file2','admit','file3','admit'),
+    G('court','free','quay','market'),'buy:cloth','buy:cloth','buy:bread','buy:wood','buy:rope',
+    G('pass','ruin','speechAlms'),S('relief'),G('ruin','pass','market','quay','speechRoom'),S('relief'),
+    G('quay','market','green','vine','speechGate'),S('relief'),G('vine','free','speechChamber'),S('relief'),
+    G('free','court','speechInquiry'),S('judgment','kit','terms')],
+    check:c=>c.done('speech:barred')&&c.done('speech:back')&&c.f.trades},
   {name:'A meal promised',steps:[entry,S('floor','promise1','adjourn'),G('quay'),'fish',G('market','pass','ruin','speechAlms'),S('mealRun')],
     check:c=>c.f.debts[1].state==='kept'&&c.has('speechToken')},
   {name:'A rate by choice',steps:[entry,S('privateSettle','kit','terms','back'),'go:quay','fish'],
     check:c=>c.count('coin')===22&&c.f.trades},
   {name:'On the record',steps:[entry,S('proof','floor','name','promise0','adjourn','source'),Array(7).fill('rest')],
     check:c=>c.f.fixed[0]&&c.f.debts[0].state==='broken'},
-  {name:'Run the relief boat',steps:[entry,S('privateSettle','strike','board0','cross','board2','cross','board4','cross','board5','board6','cross','board8','cross','board10','cross')],
-    check:c=>c.done('speech:partners')},
+  {name:'Run the relief boat',steps:[crossing('board8'),toCourt,S('file0','prove')],
+    check:c=>c.done('speech:partners')&&c.f.minutes===0},
+  {name:'A memorial after the tide took the coat',steps:[crossing('board9'),toCourt,S('file0'),
+    G('court','free','quay','market'),'buy:wood','buy:rope',G('quay','speechRoom'),S('relief'),
+    G('quay','free','court','speechInquiry'),S('prove')],
+    check:c=>c.f.minutes===1&&c.f.relief[0]&&!c.f.shiftLog.includes(8)},
   {name:'Speak through tin',steps:[G('green','market'),'buy:iron','buy:wood',G('quay','speechRoom'),
     S('join','coach','learn0','answer0','learn0','answer1','use0','back','kit','makespeechTube'),'wear:speechTube'],
     check:c=>c.trait('voice')>=4&&c.f.lessons[0]===2},
