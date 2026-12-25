@@ -1,6 +1,7 @@
 // One household at a time. Intimacy is elective. Friendship shares all
 // the outings, the house project and the mechanical rewards.
 import {list,names,trust,knows,holds} from './common.mjs'
+import {far} from './ache.mjs'
 const dates={
   lin:{
     pair:'bell',plan:'Take the new bell out for a trial',ask:'“Come up to the old keep with me. I want to try her in a place with a bit of air round it. Bring a rag, would you? Or some way of getting above the wall.”',
@@ -128,10 +129,12 @@ export function outside(c,add){
 export const houseScene=c=>dates[c.f.vow].room+'\n\nYou share the room with '+names[c.f.vow]+'. Work together once a day or leave a letter under the pillow.'
 export function houseActions(c,add){
   const f=c.f,d=dates[f.vow]
-  act(add,'domestic',d.work,Object.entries(d.pays).map(([k,v])=>v+' '+k).join(', ')+'.',()=>{
+  const shared=f.accused===f.vow?f.practice:''
+  act(add,'domestic',d.work,Object.entries(d.pays).map(([k,v])=>v+' '+k).join(', ')+(shared==='near'?' and 3 extra coin':'')+'.',()=>{
     f.job=c.day;for(const [k,v] of Object.entries(d.pays))c.give(k,v);c.xp(d.skill,2)
+    if(shared==='near')c.give('coin',3)
     c.log('By the time you finish you have heard precisely what the neighbours think of the king, of each other and of the noise that comes from your room.')
-  },{hours:2,cost:d.cost,disabled:f.job===c.day?'Done today':''})
+  },{hours:shared==='far'?4:2,cost:d.cost,disabled:far(c)&&f.accused===f.vow?'Away for '+(f.returning-c.hour)+' hours':f.job===c.day?'Done today':''})
   if(!f.letter)act(add,'letter','Write a letter before leaving','A reply will be waiting in a day.',()=>{
     f.letter=c.hour+24;c.log('The pillow gives a little sigh under your hand. A corner of the paper peeps out like a white ear.')
   })

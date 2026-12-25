@@ -4,6 +4,12 @@ At the starting inn, go down to **Firkin Taproom**. Work behind the bar, court a
 
 ## Play
 
+### A name on the chair
+
+Choose a [past and calling](path.md) before entering, or come back after training. At the door, answer the person who remembers you. You can give the room a different name, admit the connection privately or say they have the wrong person. The name on an old letter stays put even after you change the chalk. Check the journal for the meeting place and return for mail.
+
+The house will feed you once with an empty purse. Leave ten pennies on the slate to make future feasts free. With ten deeds, sign the little book to earn 2 coin per further deed.
+
 ### The long bench
 
 Nettle, Oates, Linnet and Jaw keep their places. The other four visitors come in overlapping pairs for two days out of every four. Check **Meet the regulars** for dates. Choose an absent guest’s calling card to bring them back for 48 hours at the cost of a penny.
@@ -24,6 +30,8 @@ A shift costs three hours. Serve four guests in 13 beats, or lay on a feast with
 
 At 6 a drink boils away. Emptying a mug is free. Fit a cellar stone with two salt and one ore to chill a drink by two beats twice a shift. Each guest pays a penny. Perfect service earns two loaves and another 3 coin, or 8 at a feast.
 
+Joiners can fit a third mug, winter sleepers can chill without a stone, rag pickers can strain dregs for bread and makers of small hours can wind a drink to the age someone wants. Keepers of open doors get three extra beats.
+
 ### Dice and rumours
 
 Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordinary wins return double your stake, ties return it and a forfeit loses it.
@@ -35,6 +43,8 @@ Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordin
 - **Two true tongues** asks which answer fits exactly two statements. Count out loud for help at the price of any profit.
 - **Round the houses** changes a word in a ring of four. On reverse puzzles, start with the last person and undo each move. A correct answer earns 2 coin.
 
+Readers of bones can see the next orchard throw and gleaners can replace a throw with the lowest unused face. An optician can read a hidden die once at Redcap. A factor can insure stakes of 3 or more for a penny.
+
 ## Connections
 
 Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. A perfect round can yield a **House cordial** for 5 health after you train the house vine. The **Fox Cup** gives luck and speech when carried offhand.
@@ -42,6 +52,12 @@ Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to
 A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends. A house account arranged with Ada and Em in Malt End provides two bottles of small beer a day behind the bar.
 
 ## Spoilers
+
+### The past comes back
+
+Acknowledging someone in public gives 2 trust with a connected regular. A private word gives 1. Denial teaches that regular’s tells and slows the reply. You can correct it later. At the second meeting, practising any calling tied to the skill of your past opens a third solution. If you denied the meeting, first look for what they held back. Check your chair in 12, 24 or 36 hours for the reply.
+
+After helping the old acquaintance, **Stay after closing** with a sweetheart or housemate. Listening through the night opens a chance to hear their story. They’ll go away for a while. You can shorten the wait with a note. A shared record adds 3 coin to domestic work. Separate seasons double its hours and give a parcel after a new deed.
 
 ### The regulars
 
@@ -61,6 +77,8 @@ Linnet’s outing starts at Saint Orra’s Keep and continues at Orr Ferry. Reed
 Win both rumour games or reconcile Warril and Petrich. Knock on the little door. Scout Orr Ferry and Lorn for the shortest safe run. Board, move from Landing straight to Cold hold, take the jars and return to Landing. Disembark. The chain locker holds a cub that can hunt in Hartwood after you show it to Oates.
 
 To widen your choices, get a manifest at the office, use a key or Long Petal in the strongroom for the charter, or take the mould in the kiln. The guard only catches you if you end a move together. Hiding is safe. At alarm 3 or when stranded out of moves, retry with preparations intact. **Leaving with the jars ends raiding.**
+
+Shield-bearers can change the watch. A cutpurse can lift the passing guard’s key. Copyists can reproduce the charter from the manifest and smugglers can lose all alarm with the jars aboard. River guides avoid distance tax on deliveries.
 
 Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. Check the journal for supplies. Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court.
 

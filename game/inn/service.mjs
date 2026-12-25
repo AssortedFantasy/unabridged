@@ -1,6 +1,6 @@
 // Ferments advance only on shift moves. Both cups age together. Malt and
 // apple can age at different rates, so their shared timing matters.
-import {here,bond,names,list,holds,knows} from './common.mjs'
+import {ids,away,here,bond,names,list,holds,knows} from './common.mjs'
 const move=list('Behind the bar')
 const drinks=[
   ['fresh milk','milk',0,'cool and white'],
@@ -26,18 +26,19 @@ const serve={
 }
 function fill(c){
   const f=c.f,people=here(c),big=!!f.feast
+  if(big&&people.length<6)people.push(ids.find(id=>!people.includes(id)&&!away(c,id)))
   const orders=[]
-  while(orders.length<(big?6:4)){
+  while(people.length&&orders.length<(big?6:4)){
     const id=people.splice(c.rand(people.length),1)[0]
     orders.push({id,want:c.rand(2)?typical[id]:c.rand(drinks.length),served:false})
   }
-  f.shift={orders,cups:[null,null],left:big?18:13,score:0,big,ice:f.fridge?2:0}
+  f.shift={orders,cups:[null,null],left:(big?18:13)+(c.job==='house'?3:0),score:0,big,ice:(f.fridge?2:0)+(c.job==='bear'?2:0)}
   f.feast=false
   c.log('Nettle tips you a wink. “Give it two beats to heat, two more to thicken. The fifth is still good. Six and it’s yours to clean out.” You pull the little double stove towards you.')
 }
 const index=cup=>drinks.findIndex(([,base,age])=>base===cup.base&&Math.floor(cup.age/2)*2===age)
 const label=cup=>cup?drinks[index(cup)][0]+' ('+cup.age+')':'empty'
-const mug=i=>i?'Pewter':'Horn'
+const mug=i=>['Horn','Pewter','Wood'][i]
 function tally(c){
   const f=c.f,s=f.shift
   const bonus=s.score===s.orders.length
@@ -63,9 +64,9 @@ function tick(c,text){
 }
 export function barScene(c){
   const f=c.f,s=f.shift
-  if(!s)return 'Two mugs on a double stove. Each pour, delivery or stir takes one beat. Both mugs heat each beat, including the pour itself. Serve in any order. A guest’s first good drink each day earns trust. Tips pay 1 coin a head, plus 3 for a full round or 8 for a full feast.\n\nPerfect rounds · '+f.rounds+(f.fridge?' · The cold stone is in.':'')
+  if(!s)return 'Two mugs on a double stove. Each pour, delivery or stir takes one beat. Both mugs heat each beat, including the pour itself. Serve in any order. A guest’s first good drink each day earns trust. Tips pay 1 coin a head, plus 3 for a full round or 8 for a full feast.\n\nPerfect rounds · '+f.rounds+(f.fridge?' · The cold stone is in.':'')+({house:' · Three extra beats for a keeper of open doors.',bear:' · Two free chills for a winter sleeper.',join:' · Fit an extra mug on your shift.',waste:' · Save the dregs from a thick drink.',clock:' · Wind the stove once for a perfect drink.'}[c.job]||'')
   return s.orders.filter(o=>!o.served).map(({id,want})=>names[id]+' · '+drinks[want][0]+' ('+drinks[want][1]+' '+drinks[want][2]+'–'+(drinks[want][2]+1)+')').join('\n')+
-    '\n\n'+s.cups.map((cup,i)=>mug(i)+' · '+label(cup)).join('    ')+'\n'+s.left+' beats left. Both mugs heat on every beat. At 6 the drink boils away. Pouring gives age 1. Serve in any order.'
+    '\n\n'+s.cups.map((cup,i)=>mug(i)+' · '+label(cup)).join('    ')+'\n'+s.left+' beats left. All mugs heat on every beat. At 6 the drink boils away. Pouring gives age 1. Serve in any order.'
 }
 export function barActions(c,add){
   const f=c.f,s=f.shift
@@ -76,7 +77,7 @@ export function barActions(c,add){
     move(add,'start',f.feast?'Serve the feast':'Take a shift',f.feast?'Six guests in eighteen beats.':'Four guests in thirteen beats.',()=>fill(c),{hours:3})
     if(!f.feast)move(add,'spread','Lay on a feast','Serve six. The loaves and a full room await you until your next shift.',()=>{
       f.feast=true;c.log('You split the fish open and tuck a fillet into each loaf. The smell brings the cat down from the rafters.')
-    },{cost:{fish:1,bread:2}})
+    },{cost:f.paid?{}:{fish:1,bread:2}})
     if(!f.fridge)move(add,'cold','Fit a cellar stone','Chill drinks twice per shift without spending a beat.',()=>{
       f.fridge=true;c.xp('craft',2);c.log('Under a layer of salt, even a small stone remembers the cold of the sea floor.')
     },{cost:{salt:2,ore:1}})
@@ -103,6 +104,17 @@ export function barActions(c,add){
     })
   })
   const i=s.cups.indexOf(null)
+  if(c.job==='clock'&&!s.wound&&s.cups.some(Boolean))move(add,'wind','Wind the stove clock','Once per shift. Age one drink to match a waiting order at no cost.',()=>{
+    const cup=s.cups.find(Boolean),o=s.orders.find(o=>!o.served&&drinks[o.want][1]===cup.base)
+    if(!o){c.log('Nobody is waiting for the first mug. You leave the dial where it is.');return}
+    s.wound=true;cup.age=drinks[o.want][2];c.log('A little extra time between two ticks. '+label(cup)+'.')
+  },{group:'Tools of the trade'})
+  if(c.job==='join'&&!s.lined)move(add,'line','Fit a third wooden cup','One more mug for this shift. All will heat together.',()=>{
+    s.cups.push(null);s.lined=true;c.log('A shaving from the stove bracket is all it takes to hold an extra wooden cup.')
+  },{group:'Tools of the trade'})
+  if(c.job==='waste'&&!s.saved&&s.cups.some(x=>x?.age>=4))move(add,'strain','Strain the dregs','Save two loaves’ worth of grain from a thick pot once per shift.',()=>{
+    s.cups[s.cups.findIndex(x=>x?.age>=4)]=null;s.saved=true;c.give('bread',2);c.log('The last of the malt is at the bottom of the sieve under the stove. You send it off to the oven with the potboy.')
+  },{group:'Tools of the trade'})
   if(i>=0)for(const base of ['milk','apple','malt'])move(add,'pour'+base,'Pour '+base,mug(i)+' · '+drinks.filter(d=>d[1]===base).map(d=>d[0]).join(' → '),()=>{
     s.cups[i]={base,age:0};tick(c,'A twist of the tap. The '+base+' begins to heat.')
   })
@@ -161,5 +173,7 @@ export function toasts(c,add){
     f.charity=c.day;c.give('bread',2);c.log('The cup comes back smelling of garlic. One man has put a very small turnip in it. Beck sends you two hare loaves.')
   },{cost:{coin:1},group:'House customs'})
 }
+
+
 
 

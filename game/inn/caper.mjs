@@ -105,6 +105,18 @@ function aboard(c,add,r){
   if(r.slow)job(add,'slow','Call the singers','Add 4 moves. The guard stays put.',()=>{
     r.slow=false;r.left+=4;c.log('An unearthly chorus rises from below the gunwale. Four more moves.')
   })
+  if(c.job==='palm'&&!r.key&&r.at===next(r))job(add,'lift','Lift the guard’s key','The guard passes your hiding place. A safe move and the master key.',()=>{
+    r.key=true;r.turn+=1;step(c,'You slip the key off his belt as he passes, leaving the cord tied just as it was. The guard goes on one more stop.')
+  })
+  if(c.job==='ward'&&!r.shield)job(add,'shield','Relieve the guard','One change of watch. Guard skips three stops and alarm falls by one. No move spent.',()=>{
+    r.shield=true;r.turn+=3;r.heat=Math.max(0,r.heat-1);c.log('You take his place with the familiar little rattle of buckles on the rail. He gratefully cuts across the deck.')
+  })
+  if(c.job==='folio'&&r.manifest&&!r.charter&&r.at===2)job(add,'facsimile','Copy the charter on the flyleaf','Obtain the charter without visiting the strongroom. One move.',()=>{
+    r.charter=true;step(c,'The impression on the paper is almost perfect. You draw in the top of the crown yourself.')
+  },{cost:{ink:1}})
+  if(c.job==='salt'&&!r.false)job(add,'canvas','Open a false bottom','Once per raid. Put the jars under canvas and lose all alarm. No move spent.',()=>{
+    r.false=true;r.heat=0;c.log('You know which nail to pull. A scratch of canvas on wood and the deck looks empty again.')
+  },{disabled:r.jars?'':'Take the jars first'})
   job(add,'hide','Let the guard pass','A move in hiding. Safe from the guard.',()=>{
     r.turn++;r.left--;c.log('A pair of hobnailed boots comes into view between the boards and disappears.')
     if(!r.left){if(r.at===0)leave(c);else{f.raid=null;c.log('You miss the tide and swim back empty-handed. You can try again.')}}
@@ -158,7 +170,7 @@ function board(c,add){
   })
 }
 function tax(c,i){
-  return c.f.plan==='papers'||i<2||c.trait('sail')>=2?0:1
+  return c.f.plan==='papers'||c.job==='ford'||i<2||c.trait('sail')>=2?0:1
 }
 function deliver(c,help){
   const f=c.f,[,,,story,,,line,closing]=patron(c)

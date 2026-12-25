@@ -66,7 +66,7 @@ function open(c,i,stake,foe,match=false) {
 }
 function finish(c,result,line,triple=false){
   const f=c.f,g=f.game
-  const prize=g.stake*(g.i===3?2:1)*(result+1+Number(triple))
+  const prize=g.stake*(g.i===3?2:1)*(result+1+Number(triple))+(g.insured&&result<0?g.insured:0)
   if(prize){c.give('coin',prize);f.net+=prize}
   c.log(line+' '+(result===1?'You win.':result===0?'A draw.':'You lose.')+(g.stake?' You collect '+prize+' coin.':''))
   if(!f.played.includes(g.foe)){
@@ -88,11 +88,19 @@ function finish(c,result,line,triple=false){
 }
 function orchard(c,add,g){
   const points=sum(g.kept)
+  if(c.job==='field'&&!g.glean&&g.kept.length)play(add,'glean','Glean one apple','Once per game. Pick the lowest unused face outside the throw and lose the old throw.',()=>{
+    const x=[1,2,3,4,5,6].find(x=>!g.kept.includes(x));g.glean=true;g.pool=[x]
+    c.log('You kick the leaves aside. A small sound apple worth '+x+'.')
+  })
+  if(c.job==='oracle'&&!g.read)play(add,'foretell','Read the next throw','See the next three dice before choosing. The throw will stand.',()=>{
+    g.read=true;g.oracle=dice(c,3);c.log('A tremor in the hollow bone of the little finger. The next three will be '+show(g.oracle)+'.')
+  })
+  if(g.oracle)play(add,'lookahead','Recall the next throw','Coming up · '+show(g.oracle)+'.',()=>c.log('You can still feel the shape of that throw.'))
   if(g.kept.length) play(add,'bank','Stop at '+points,points<g.goal?'Concede.':points===g.goal?'Draw.':'Take the win.',()=>finish(c,Math.sign(points-g.goal),'You close the basket.'))
   for (const x of faces(g.pool)) if(!g.kept.includes(x))play(add,'pick'+x,'Keep the '+x,'Harvest '+(points+x)+'.',()=>{
     g.kept.push(x); const score=sum(g.kept)
     if(g.kept.length===5)return finish(c,Math.sign(score-g.goal),'Five full baskets, '+score+' against '+g.goal+'.',score>g.goal)
-    g.pool=dice(c,3)
+    g.pool=g.oracle||dice(c,3);delete g.oracle
     if(g.pool.every(y=>g.kept.includes(y)))return finish(c,-1,'The throw comes up '+show(g.pool)+'. Every apple wormy.')
     c.log('The '+x+' goes in. You shake the tree again.')
   })
@@ -132,6 +140,9 @@ function towers(c,add,g){
 function redcap(c,add,g){
   const f=c.f,seen=f.tells[g.foe]||[]
   const tip=seen[g.tell] || (g.tell!==2&&c.rank('guile')>=3?(g.lie?'lie':'truth'):'')
+  if(c.job==='glass'&&!g.glass)play(add,'lens','Look into your drinking glass','Read a die by reflection once. No point spent.',()=>{
+    g.glass=true;c.log('In the curved edge of the water the underside of the cup is quite clear. '+g.them+' pips.')
+  })
   for(const [k,label,hint] of [['fight','Fight','Higher die wins.'],['turn','Turn the cloth','Lower die wins. Once per match.'],['lie','Call a lie',g.tell===2?'An unreadable gesture.':tip?'This gesture gives away the '+tip+'.':'You’ll learn this tell.']]){
     if(k==='turn'&&g.turned)continue
     play(add,k,label,hint,()=>{
@@ -164,6 +175,9 @@ function toll(c,add,g){
 export function boneActions(c,add){
   const f=c.f,g=f.game
   if(g){
+    if(c.job==='barter'&&g.stake>=3&&!g.insured)play(add,'hedge','Insure the stake','If you lose, recover half the stake rounded up. Costs one penny.',()=>{
+      g.insured=Math.ceil(g.stake*(g.i===3?2:1)/2);f.net--;c.log('A little side contract on the back of the chalkboard. '+g.insured+' coin back on a loss.')
+    },{group:'Stakes',cost:{coin:1}})
     ;[orchard,towers,redcap,toll][g.i](c,add,g)
     play(add,'fold','Forfeit the game','Lose the stake and any cup round.',()=>finish(c,-1,'You push the cup away.'),{group:'Stakes'})
     return

@@ -1,6 +1,6 @@
 // The four travellers turn up in overlapping pairs. Guests sit for two days
 // out of four. A paid invitation works immediately for a full 48 hours.
-import {here,ids,guests,names,list,bond,trust,knows,tap} from './common.mjs'
+import {here,ids,guests,names,list,bond,trust,knows,tap,away} from './common.mjs'
 import {courtship,beloved} from './love.mjs'
 const people={
   net:['Nettle Vale, keeper','A stout little woman with a fortnight’s accounts on her apron in blue chalk. She can add a column by touch.','salt',
@@ -107,9 +107,10 @@ export function benchActions(c,add){
   const [title,,gift,line,secret,detail]=people[id]
   talk(add,'rise','See the whole bench','Invite others or arrange a private supper.',()=>{f.friend='';c.log('You edge along the seat.')})
   if(!here(c).includes(id)){
+    if(away(c,id))return
     talk(add,'invite','Send a runner','Bring '+names[id]+' back for two days.',()=>{
       f.invite[id]=c.hour+49;c.log('The runner comes back with '+names[id]+' close behind.')
-    },{cost:{coin:1},hours:1})
+    },{cost:c.job==='wolf'?{}:{coin:1},hours:c.job==='wolf'?0:1})
     return
   }
   if(!f.met.includes(id))talk(add,'hello','Ask about their trade',title,()=>{
@@ -127,7 +128,7 @@ export function benchActions(c,add){
 export function visit(c,a){
   const f=c.f
   if(!f.guestBook||a.id!=='rest'||c.at===tap||c.at==='inn'||f.visited===c.day)return
-  const available=ids.filter(id=>trust(c,id)>=2)
+  const available=ids.filter(id=>trust(c,id)>=2&&!away(c,id))
   if(!available.length)return
   const guest=available[f.visits%available.length]
   const [,,,,,,gift,lines]=people[guest]

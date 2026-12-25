@@ -1,4 +1,5 @@
 const tap='go:innTap'
+const role=(past,skill,job)=>['path:past','path:past'+past,'path:train'+skill,'path:take'+job]
 const dice=[tap,'inn:bones']
 const start=i=>[dice,'inn:game'+i,'inn:bet1']
 const draft=c=>'inn:die'+c.f.game.pool[0]
@@ -36,3 +37,10 @@ tests.push({
     'inn:brother',walk('inn green market pass ruin'),'inn:look',walk('pass market green inn innTap'),'inn:safe'
   ],check:c=>c.done('inn:cover')&&c.has('innSmall')&&c.trait('sail')===1
 })
+tests.push(
+  {name:'A stranger’s coat',steps:[role('cell','guile','salt'),tap,'inn:old',{id:'inn:denypast',answer:'East'},'go:inn','go:green','go:market',acts('again corner'),{id:'inn:send',answer:'I could hear your heart.'},'inn:profession','go:green','go:inn',tap,'inn:own',Array(5).fill('rest'),acts('unseal shutter')],check:c=>c.f.word==='quiet'&&c.f.publicName==='East'&&c.has('innPacket')&&c.done('inn:returncell')},
+  {name:'The south tower',steps:[role('siege','blade','ward'),tap,acts('old openpast'),'go:inn','go:green',acts('again settle0'),'go:inn',tap,'rest','rest',acts('unseal refuse')],check:c=>c.f.trust.oat===2&&c.done('inn:spare')},
+  {name:'A third cup',steps:[role('mill','craft','join'),tap,acts('shift start line pourapple pourmilk pourmalt')],check:c=>c.f.shift.cups[2].age===1},
+  {name:'Reading bones',steps:[role('chart','lore','oracle'),start(0),'inn:foretell',c=>'inn:pick'+c.f.game.pool[0]],check:c=>!c.f.game||c.f.game.read}
+)
+tests.push({name:'Two lives at one table',steps:[role('siege','blade','edge'),tests.find(t=>t.name==='A wedding and a letter').steps,acts('back old quietpast'),'go:inn','go:green',acts('again profession'),'go:inn',tap,acts('back heart notice listen confide room'),Array(6).fill('rest'),acts('welcome near remember')],check:c=>c.f.practice==='near'&&c.done('inn:lifenear')&&c.f.accused==='lin'})
