@@ -20,7 +20,7 @@ const title=r=>r?.house?names[r.house]:'Bare ditch'
 const height=(f,i)=>f.land[i].z
 function accepted(f,i) {
   const id=f.land[i].flag
-  return !id||id===you||['friend','union'].includes(mode(f,id))||f.waterRights.includes(id)
+  return !id||id===you||['friend','union'].includes(mode(f,id))||mode(f,id)!=='war'&&f.waterRights.includes(id)
 }
 export const showCut=(f,i)=>{
   const r=f.cuts[i]
@@ -112,14 +112,14 @@ export function water(c,add) {
       v.draw=!v.draw;c.log(v.draw?'The first drops fall from the hewn lip. The full draw begins next roll.':'A wedge of wool in the takeoff. The water finds its old way down.')
     })
   if(r?.out>=0) {
-    add('shutter',r.shut?'Lift the gate':'Hold water here',{group:'Sluices',hours:0,hint:r.shut?'Allow flow again.':'No discharge until you reopen.'},()=>{
+    add('shutter',r.shut?'Lift the gate':'Hold water here',{group:'Sluices',hours:0,disabled:blocked,hint:r.shut?'Allow flow again.':'No discharge until you reopen.'},()=>{
       r.shut=!r.shut;c.log('The bar turns in its brass bearings.')
     })
-    add('fillin','Fill in the outlet',{group:'Sluices',hours:1,hint:'Erase this connection. Waterworks and stored water remain.'},()=>{
+    add('fillin','Fill in the outlet',{group:'Sluices',hours:1,disabled:blocked,hint:'Erase this connection. Waterworks and stored water remain.'},()=>{
       r.out=-1;r.shut=false;c.log('The old channel will show pale through the grass for a good many years.')
     })
     if(r.house==='lock')for(const rate of [1,2,4,8])if(rate!==r.rate)
-      add('rate'+rate,'Discharge up to '+rate,{hours:0,group:'Lock'},()=>{
+      add('rate'+rate,'Discharge up to '+rate,{hours:0,group:'Lock',disabled:blocked},()=>{
         r.rate=rate;c.log('The chain goes over the pin at the '+rate+' mark.')
       })
   }

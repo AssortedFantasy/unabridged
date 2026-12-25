@@ -40,7 +40,7 @@ The eight-roll lake cycle is visible in Survey. Land below the water level flood
 
 All water moves one cut before local uses and overflow. Bare ground holds two. A closed gate stops discharge. A lock stores eight and releases at a chosen rate. Fit a mill, fields, cistern or trench at the destination. The Flow register controls owned gates at a distance.
 
-Any overflow floods an acre for the roll. Four excess measures can breach a wall, collapse mine galleries and cost you foreign trust. A battle sluice stores six for a single release. Buy a water right before running open channels into neutral territory. A war revokes the licence.
+Any overflow floods an acre for the roll. Four excess measures can breach a wall, collapse mine galleries and cost you foreign trust. A battle sluice stores six for a single release. Buy a water right before running open channels into neutral territory. War revokes the licence immediately, even if you make peace before the next roll. Gates stay in their last position until you regain access. You can still cut the supply upstream on your land.
 
 ### Border politics
 

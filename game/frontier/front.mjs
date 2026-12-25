@@ -42,7 +42,7 @@ export function plan(c) {
   for(const id of sides) {
     const q=f.courts[id],cap=capital(f,id)
     if(q.faith<=-5&&q.terms==='peace') {
-      q.terms='war'
+      declare(c,id)
       c.log(house(f,id)+' return the little wooden bridge carried by your envoy. It is broken across the middle. War.')
     }
     q.plan=null
@@ -75,6 +75,10 @@ export function declare(c,id) {
     record(f,'A broken pledge to '+house(f,id)+'.')
   }
   q.terms='war';q.faith=Math.min(-3,q.faith)
+  if(f.waterRights.includes(id)){
+    f.waterRights=f.waterRights.filter(k=>k!==id)
+    c.log(house(f,id)+' tear up your water licence. Until you regain access, their gates stay as you left them.')
+  }
 }
 export function cease(f,id) {
   const q=f.courts[id]

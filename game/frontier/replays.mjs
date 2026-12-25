@@ -10,6 +10,7 @@ const union=[
   f('train letters letters field diplomacy meet3 gift sponsor treat league diplomacy meet4 gift sponsor listen listen treat league field assembly finishconcord')
 ]
 export const tests=[
+  {name:'War voids a water licence even before muster',steps:[red,f('ground stake field goB5 works water licence flowA5 field diplomacy meet4 war truce field works water licence shutter')],check:c=>c.f.turn===0&&c.f.waterRights.length===1&&c.f.cuts[c.f.i].shut&&c.f.bag.silver===0},
   {name:'Four seals',steps:union,check:c=>c.has('frontSeal')&&c.done('frontier:concord')},
   {name:'The winter ember',steps:[steppe,f('ground stake evidencefire field works roadI4 field goI4 ground settle evidencefire field works roadI3 field goI3 ground settle evidencefire field assembly claims inquest1 enactwarm')],check:c=>c.f.acts.warm&&c.f.testimony.fire.length===3},
   {name:'Fire and ice',steps:[frost,f('ground stake field goF1 ground evidenceice field goG1 ground evidenceice field assembly claims inquest2 enactquiet')],check:c=>c.f.acts.quiet&&c.f.land[c.f.home].banks},
