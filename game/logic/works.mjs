@@ -17,7 +17,7 @@ export const cards={
     won:'All four come back clean. At the red end a girl turns a shirt inside out and hangs it up again. She has been learning to read the names on the labels.'
   },
   mint:{
-    name:'Tin whistles',line:'SHP.QLD',queue:'rrr',limit:51,goal:3,wear:2,recipe:{r:'HPQL'},
+    name:'Tin whistles',line:'SHP.QLD',queue:'rrr',limit:52,goal:3,wear:2,recipe:{r:'HPQL'},
     task:'Make three whistles. Heat, press, quench, lathe in order. Each tool jams after every second use. Ring on a jam to free it. Iron cools after four beats without pressing.',
     tip:'Add “can fit → Fit” and “tool jammed here → Ring” above carrying. Fix jams on the return journey or on the next approach.',
     story:'Tay strikes the three blanks on the table. Three different notes. “If the finished ones all sound the same I’ll eat this cap.”',
@@ -47,16 +47,16 @@ export const cards={
     won:'A long pale animal in a glass cylinder takes the air as Wool comes back from the far bank. Tay calls it Cousin.'
   },
   choir:{
-    name:'Both banks at once',line:'SB.G.BD',goal:2,limit:36,queue:'ww',starts:[1,6],twin:true,duration:4,
-    task:'Deliver two. Only ringing both bells together opens the shutter for four beats. A starts at 1. B can wait on 6. Bodies can share a stop.',
+    name:'Both banks at once',line:'SB.G.BD',goal:2,limit:36,queue:'ww',starts:[1,6],twin:true,duration:9,
+    task:'Deliver two. Only ringing both bells together opens the shutter for nine beats. A starts at 1. B can wait on 6. Bodies can share a stop.',
     tip:'The spare body can use A’s own strip. Put “call here → Ring” first, then “second body → Wait”. Both must be able to ring when the gate closes.',
     story:'This valve was designed by two brothers who so distrusted each other they refused to live on the same side of the water.',
     won:'The last bobbin goes over just as the second bell falls silent. The two bodies stay there a beat, face to face, looking for another question.'
   },
   bridge:{
     name:'A change of trains',line:'S.BGHPD',goal:2,limit:38,queue:'wr',recipe:{w:'HP',r:'HP'},wear:1,
-    task:'Send two wheels through a one-way shutter. Tools jam after each operation. The shutter stays open for eight beats. Leap from 5 to 3 on the way back before it closes, or hurry.',
-    duration:8,
+    task:'Send two wheels through a one-way shutter. Tools jam after each operation. The shutter stays open for twelve beats. Leap from 5 to 3 on the way back before it closes, or keep the crossings short.',
+    duration:12,
     tip:'First piece reaches 3 on beat 3. Ring there on 4, then move. Give on 11 and hurry back. Clear jams on the second delivery.',
     story:'The train companies are haggling over a mile of track. Each has agreed to maintain the half nearest its own bank, including the two feet where the halves almost meet.',
     won:'Tay takes the wheel in both hands and stares across the gap for a while. “They could have put a pair of shut doors there and I would still have got to you.”'
@@ -119,8 +119,8 @@ export const services={
     job:'mail',mark:'forget',title:'Taught a letter carrier how to forget'
   },
   rescue:{
-    name:'Under the stairs',line:'S.BGB.D',goal:2,queue:'rw',limit:37,starts:[1,5],twin:true,duration:4,
-    task:'Two rescue baskets across the shutter. Bells 3 and 5 together buy four beats. The tunnel vents on stop 2 in both directions every beat. No burns.',
+    name:'Under the stairs',line:'S.BGB.D',goal:2,queue:'rw',limit:37,starts:[1,5],twin:true,duration:9,
+    task:'Two rescue baskets across the shutter. Bells 3 and 5 together buy nine beats. The tunnel vents on stop 2 in both directions every beat. No burns.',
     vents:(t,x)=>x===2,
     tip:'A can leap from 1 to 3 and back. Start from Both banks at once, then add leap rules by exact stop and load.',
     story:'A small band of holdouts from the last rent strike live under the floor. They are not on the roll of tenants. By the landlord’s arithmetic this means there is nobody to bring out.',
@@ -139,7 +139,7 @@ export const orders={
     desc:'Soft wood opened up, stamped, soaked and turned into a strip. Needed to seat a mind in a new body.'},
  rope:{name:'Fireproof cable',recipe:'CLP',result:'rope',fee:{cloth:1,salt:1},rate:2,wage:0,need:3,
     desc:'Clean the fibres before twisting the cable. The company wants a full cartload.'},
- glass:{name:'Violet lenses',recipe:'LH PQ'.replace(' ',''),result:'gem',fee:{iron:1,oil:1},rate:1,wage:0,need:3,
+ glass:{name:'Violet lenses',recipe:'LHPQ',result:'gem',fee:{iron:1,oil:1},rate:1,wage:0,need:3,
     desc:'A jeweller asks for three lenses before the last light. Glass goes from lathe to heat, then press and bath.'},
  heart:{name:'Split escapements',recipe:'CHPQL',result:'lgHeart',fee:{iron:1,wood:1},rate:1,wage:2,need:4,
     desc:'Five operations and four pieces in one shift. Two bodies can share the line. A split escapement lets a runner decline its next order.'}
