@@ -1,16 +1,27 @@
 // A swarm is both player and labour force. Each five-hour brood yields
 // three adult companies plus diet bonuses. Pupae mature on the road.
-import {action,cash,changed,diet,moment,towns,travel,price,bounded} from './body.mjs'
+import {action,cash,diet,moment,towns,travel,price,route,hint} from './body.mjs'
 import {grade,hand,tact} from '../brew/matter.mjs'
 import {has} from './vat.mjs'
 const names=['Crown','Hand','Nose','Gullet']
 const roles=[
   'Each pair adds one Heart and Speech. With three, some wear human expressions for you. The first daily payment of at least 4 coin draws back half its value up to 8.',
   'Each adds Might and one Blade per pair. Three or more add one Guard and bring home an extra bar when smelting.',
-  'Each adds Sight and Stealth. Two or more learn to rob passing carts for provisions on road crossings.',
+  'Each adds Sight and Stealth. Two or more rob a cart on every third new public road. Each road counts once a day, in either direction.',
   'Each adds one hour of stamina between losses. A pair can grow a new company while you sleep.'
 ]
 const total=b=>b.parts.reduce((a,x)=>a+x,0)
+// A small swarm can cross roads in no time. The cart on a road is the
+// same one in both directions until dawn. Keep partial progress overnight.
+const cart=(b,from,to,day)=>{
+  if(!route.includes(from)||!route.includes(to))return
+  const road=[from,to].sort().join(':')
+  if(b.cartDay===day&&b.roads.includes(road))return
+  return road
+}
+const cargo=to=>({
+  woods:'wood',fen:'herb',mine:'ore',coast:'salt',pass:'oil',market:'cloth',still:'ink'
+})[to]||'fish'
 const arrangement=b=>names.map((k,i)=>k+' '+b.parts[i]).join(' · ')
 const dietTags='meat herb food fish animal grain sugar honey poison bait insect fungus leather root fruit'
 function clutch(c,id){
@@ -60,10 +71,16 @@ export default {
     return {heart:-2+Math.floor(h/2),speech:Math.floor(h/2),might:x,blade:Math.floor(x/2),guard:Number(x>=3),sight:s,stealth:s,guile:s>=3?2:s>=1?1:0,haul:g-2,craft:x>=2?1:-1}
   },
   view(c,b){
-    return total(b)+'/12 companies · '+arrangement(b)+'. '+b.age+'/'+(5+b.parts[3])+' work hours before a loss. Lose one more for taking damage. Larger groups go first. At four companies or fewer, linked roads take one hour less.\n\nHatch first into '+names[b.favour]+'. '+(b.brood?b.brood.n+' young due in '+(b.brood.due-c.hour)+'h. ':'Feed the colony to start a brood. ')+(b.work?'Two companies working in '+c.place(b.work.at).name+(b.work.due<=c.hour?' · ready.':' · '+(b.work.due-c.hour)+'h left.'):'Find jobs in towns.')
+    return total(b)+'/12 companies · '+arrangement(b)+'. '+b.age+'/'+(5+b.parts[3])+' work hours before a loss. Lose one more for taking damage. Larger groups go first. At four companies or fewer, linked roads take one hour less.'+(b.parts[2]>=2?' Cart tracks '+b.track+'/3. Each public road counts once per day.':'')+'\n\nHatch first into '+names[b.favour]+'. '+(b.brood?b.brood.n+' young due in '+(b.brood.due-c.hour)+'h. ':'Feed the colony to start a brood. ')+(b.work?'Two companies working in '+c.place(b.work.at).name+(b.work.due<=c.hour?' · ready.':' · '+(b.work.due-c.hour)+'h left.'):'Find jobs in towns.')
   },
   change(c,b){
-    if(total(b)<=4)return a=>{if(travel(a))price(a,'Through cracks',-1)}
+    const small=total(b)<=4,nose=b.parts[2]
+    if(small||nose>=2)return a=>{
+      if(!travel(a))return
+      if(small)price(a,'Through cracks',-1)
+      const to=a.id.slice(3)
+      if(nose>=2&&cart(b,c.at,to,c.day))hint(a,b.track===2?'Cart · bread, '+c.item(cargo(to)).name+' and '+(nose-1)+' coin':'Cart tracks '+(b.track+1)+'/3')
+    }
   },
   tick(c,b,from,to){
     if(b.brood&&b.brood.due<=to){
@@ -74,7 +91,7 @@ export default {
     if(b.work&&from<b.work.due&&b.work.due<=to)c.log('A single beetle walks the length of your tongue and comes to rest under the top lip. The job is done. Collect your workers from '+c.place(b.work.at).name+'.')
   },
   after(c,b,a,p){
-    const [h,x,s,g]=b.parts
+    const [h,x,,g]=b.parts
     if(a.id==='rest'){
       if(g>=2&&addYoung(b,1))c.log('Enough food in the gullet for a new company. You take in the shape of the room through its eyes.')
       b.age=0
@@ -83,9 +100,16 @@ export default {
       b.paid=c.day;c.log('The face comes together handsomely at the right instant. Your change · '+cash(c,{coin:Math.min(8,Math.floor(a.cost.coin/2))})+'.')
     }
     if(x>=3&&a.id==='smelt'){c.give('iron');c.log('Your hands divide and work both ends of the mould. An extra iron bar.')}
-    if(s>=2&&travel(a)&&++b.track>=3){
-      b.track=0
-      c.log('You draw back a little breath through the nose. Bags, boxes and one very surprised horse. The foragers bring '+cash(c,{bread:1,fish:1,coin:s-1})+'.')
+    if(travel(a)&&p.flags.form.body.parts[2]>=2){
+      const day=1+Math.floor(p.hour/24),road=cart(b,p.at,c.at,day)
+      if(road){
+        if(b.cartDay!==day){b.cartDay=day;b.roads=[]}
+        b.roads.push(road)
+        if(++b.track===3){
+          b.track=0
+          c.log('You draw back a little breath through the nose. Bags, boxes and one very surprised horse. The foragers bring '+cash(c,{bread:1,[cargo(c.at)]:1,coin:p.flags.form.body.parts[2]-1})+'.')
+        }
+      }
     }
     if(action(a))b.age+=a.hours
     const cost=Math.floor(b.age/(5+g))+Number(c.hp<p.hp&&a.hours>=0&&!a.id.startsWith('wear:')&&!a.id.startsWith('remove:'))

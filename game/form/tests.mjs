@@ -48,6 +48,9 @@ const drink=Array(4).fill('form:gather')
 tests.push(
   {name:'one shade',steps:[born(0),fen,harvest('herb'),'go:woods',harvest('wood'),'go:green',harvest('bread')],check:c=>c.done('form:pollen')},
   {name:'four small tasks',steps:[born(1),green,job(0),job(1),job(2),job(3)],check:c=>c.done('form:society')},
+  {name:'One cart on the inn road',steps:[born(1),green,act('send0','source3','place1','source3','place1'),Array(5).fill('bake'),
+    Array(6).fill(['go:inn','go:green']),'go:market','go:quay','go:coast'],
+    check:c=>c.count('fish')===1&&c.count('salt')===1&&c.f.body.track===0&&c.f.body.roads.length===4},
   {name:'the four droughts',steps:[born(3),fen,act('up','up','up','flyN'),drink,'form:rain',drink,act('down','flyE'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain'],check:c=>c.done('form:drought')},
   {name:'day face',steps:[born(1),act('lay','eatbread'),'wear:formVeil','rest','rest',c=>{if(c.trait('sight'))throw Error('Body remained active');return 'remove:formVeil'}],check:c=>c.f.body.brood.due>c.hour&&c.trait('sight')===2}
 )
