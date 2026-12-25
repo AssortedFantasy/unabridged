@@ -192,7 +192,7 @@ export function result(c,b,k){
       c.give(e.reward)
       favour(c,e.clan,-2)
       if(surrendered||e.clan) {f.honour--;f.infamy+=2}
-      c.log('It is the last blow. You take '+prize+' and '+money+' coins. The sound of the stroke goes with you a long way.')
+      c.log('It is the last blow. You take '+prize+' and '+money+' coin'+(money===1?'':'s')+'. The sound of the stroke goes with you a long way.')
     }
     stamp(c,b,k)
   }

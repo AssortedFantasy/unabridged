@@ -144,6 +144,8 @@ export default {
   },
   after(c,a){
     if(c.at===fieldId&&a.id==='rest') field.abandon(c)
+    // The engine debits the purse before calling defeat. Record the loss now.
+    if(c.at===fieldId&&c.hp<=0&&c.f.bout) c.f.bout.lost=Math.min(3,c.count('coin'))
     if(c.f.screen&&c.at!==c.f.where) screen(c,'')
   },
   defeat:field.fell,

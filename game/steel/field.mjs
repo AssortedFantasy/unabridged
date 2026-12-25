@@ -98,7 +98,7 @@ export function fell(c,at){
   if(!b||at!=='steelField') return
   f.dead++
   const repeat=b.id==='revenant'
-  f.grave={at:b.at,coins:Math.min(3,c.count('coin'))+(repeat?f.grave?.coins||0:0),
+  f.grave={at:b.at,coins:(b.lost||0)+(repeat?f.grave?.coins||0:0),
     school:b.used||b.startKind,failures:repeat?(f.grave?.failures||0)+1:0}
   if(f.oath&&b.max>=18){f.oath='';f.honour-=2;f.infamy++}
   f.bout=null

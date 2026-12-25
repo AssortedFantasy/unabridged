@@ -26,11 +26,11 @@ Driving a foe against the boundary deals three extra harm. Cover on the ground w
 
 On the Windward Steps, the Deer of the first snow casts **Hoarfrost** at the space you stand on. Move before it lands to avoid the damage and pin. The ice stays behind.
 
-Your own health is real. If you fall, look for a debtor in your colours where you died. The double resists the school you used. Break its face or fight with a different weapon. A second death at its hands makes it stronger. A death somewhere else moves the grave.
+Your own health is real. If you fall, look for a debtor in your colours where you died. The double holds the coins you lost and resists the school you used. Break its face or fight with a different weapon. A second death at its hands makes it stronger and adds your new loss to the grave. Falling in a different road fight replaces the grave and its contents.
 
 ## Mastery
 
-The school that did the most **direct weapon damage**, including counters and collisions, gets the victory. A finishing weapon swap alone earns nothing. After five credits, fight an enemy type you haven’t beaten with that school or one with at least 18 starting life to earn more credits. A familiar easy foe can still count for a field feat.
+The school that did the most **direct weapon damage**, including counters and collisions, gets the victory. A finishing weapon swap alone earns nothing. Calling moves, spells and supplies don’t count as weapon blows. After five credits, fight an enemy type you haven’t beaten with that school or one with at least 18 starting life to earn more credits. A familiar easy foe can still count for a field feat.
 
 Mastery increases at 1, 3, 5, 8 and 12 credits. At ranks two and three you learn techniques from your chosen branch. Switch branches freely between fights. Credits wait until you meet the proof requirements. One victory can unlock several ranks at once. Each school you master awards a Keeper’s braid.
 

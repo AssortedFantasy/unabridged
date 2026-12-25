@@ -233,7 +233,7 @@ function applyAttack(b,p,m,a,mode){
   }
   b.main=n
 }
-function enemyTurn(b,p,m,a,key,origin){
+function enemyTurn(b,p,m,a,key,origin,mode){
   b.wind=clamp(b.wind-a.cost+(a.recover||0)+1)
   const block=thwarted(b,a)
   b.countered=false
@@ -249,7 +249,7 @@ function enemyTurn(b,p,m,a,key,origin){
   const pre=distance(b)
   if(go) move(b,p,'them',-dir(b)*go,false,false,a.air)
   const d=distance(b)
-  const brace=(m.brace||0)+(at(p,'spear',0)?m.brace?3:5:0)
+  const brace=(m.brace||0)+(mode==='weapon'&&at(p,'spear',0)?m.brace?3:5:0)
   if(brace&&go>0&&pre>d&&d<=2){
     const n=brace+Math.floor(p.hard/2)
     hurt(b,n)
@@ -319,7 +319,7 @@ function finish(b,p){
   b.spark=clamp(b.spark+Number(at(p,'staff',1)),p.soul)
   age(b.self)
   age(b.foe)
-  if(b.hp*2<=b.max&&!b.fury){
+  if(b.hp&&b.nerve&&b.hp*2<=b.max&&!b.fury){
     b.fury=b.mod==='savage'?3:1
     log(b,'The enemy fights harder now.')
   }
@@ -383,8 +383,10 @@ export function resolve(src,p,key,m,mode){
   applyAttack(b,p,m,a,mode)
   const dragged=m.pull&&Math.abs(src.them-b.them)>=2
   if(m.back) move(b,p,'you',-dir(b)*m.back)
-  if(!b.hp||b.nerve<=0) log(b,b.hp?'The enemy gives ground and yields.':'The enemy goes down.')
-  else enemyTurn(b,p,m,a,key,old)
+  if(!b.hp||b.nerve<=0){
+    if(b.hp) log(b,'The enemy gives ground and yields.')
+    else if(!at(p,'hand',1)) log(b,'The enemy goes down.')
+  }else enemyTurn(b,p,m,a,key,old,mode)
   if(b.boss&&!b.risen&&b.hp>0&&b.nerve>0&&b.hp*2<=b.max){
     const [name,effect,act]=phases[b.id]
     b.risen=true
@@ -399,8 +401,8 @@ export function resolve(src,p,key,m,mode){
   b.lastSpell=b.lastMagic?key:''
   b.repeat=key===src.last
   b.last=key
-  if(mode==='weapon'||b.intercept){
-    const credit=(mode==='weapon'?b.main+b.retort+b.crash:0)+b.intercept
+  if(mode==='weapon'){
+    const credit=b.main+b.retort+b.crash+b.intercept
     if(credit>0){
       b.scores[p.k]=(b.scores[p.k]||0)+credit
       const feat={
