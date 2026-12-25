@@ -9,7 +9,7 @@ import {race,raceMenu,raceScene,standings,jobs} from './wheel/race.mjs'
 import {standard,terrain} from './wheel/drive.mjs'
 import {cups,courses,drivers} from './wheel/courses.mjs'
 import {design,shed,tent,tentScene} from './wheel/dock.mjs'
-import {road,startRoad,camp,campScene,mile,mileScene} from './wheel/road.mjs'
+import {road,startRoad,camp,campScene,mile,mileScene,household} from './wheel/road.mjs'
 import {tests} from './wheel/tests.mjs'
 
 const basic='punt dart lug lugger fan tent ash basket spur drum pump foot'.split(' ')
@@ -88,7 +88,7 @@ export default {
     build:standard(),crew:[],owned:basic.slice(),plans:{},boat:0,shop:'',menu:'',tent:'',
     race:null,meet:null,trip:null,finishes:0,starts:0,records:{},seasons:0,wins:0,won:[],back:[],trials:[],cups:[],
     turns:crews(),spoken:[],vets:[],maker:'',stamps:{red:0,mill:0,blue:0},favours:0,crossings:0,golds:0,
-    method:'plain',sentDay:{},dispatch:null
+    method:'plain',sentDay:{},dispatch:null,reunited:false,door:'',supperDay:0
   }),
   scene(c){
     const f=c.f
@@ -112,6 +112,7 @@ export default {
       case 'wheelCamp':return camp(c,add)
       case 'wheelMile':return mile(c,add)
     }
+    if(c.at==='high'||c.at==='jade')household(c,add)
     if(c.has('wheelPass')&&c.at!=='rim'&&road.some(k=>k.to===c.at))
       add('mail','Post ship to Rimhaven',{hours:2},()=>{
         c.move('wheelYard')
@@ -129,6 +130,8 @@ export default {
   journal(c){
     const f=c.f
     const hints=[]
+    if(c.done('wheel:house')&&!f.door)hints.push('Visit the Pins for supper at the Windward Steps.')
+    if(f.door==='asked')hints.push('On the rally, load the Pins’ door at the Jade Estuary and hang it at the Windward Steps. Looking glass changes where it opens.')
     if(f.meet)hints.push(cups[f.meet.id].name+' · '+standings(f,f.meet.table)+'.')
     if(f.trials.length&&f.trials.length<6)hints.push('Driving trials '+f.trials.length+'/6.')
     if(f.maker)hints.push(drivers[f.maker].yard+' stamps '+f.stamps[f.maker]+'. '+jobs[f.maker].label)

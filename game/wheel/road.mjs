@@ -45,7 +45,7 @@ export const road=[
     route('Crawl through the old harbour','y2=6 p1+5',10,0,'The old harbour mouth shuts on the stern of the last ship. Your ears pop.'),
     route('Circle the white bay','t4=0 d3=0',22,1,'A broken hoop rolls out ahead of you, all the way to the finish.'))
 ]
-const burden=r=>Number(!!r.box)+Number(!!r.family&&!r.twin)
+const burden=r=>Number(!!r.box)+Number(!!r.family&&!r.twin||!!r.frame)
 const coach=(f)=>apply(stats(f.build,f.crew,f.vets,burden(f.trip)),f.trip.style)
 const now=f=>road[f.trip.i]
 const path=f=>now(f).routes[f.trip.way]
@@ -61,16 +61,43 @@ export function startRoad(c){
   f.trip.s=ship(coach(f))
   if(c.done('sail:aidroad')){f.trip.water++;f.trip.spares++}
   if(f.vets.includes('ma')&&f.crew.includes('ma'))f.trip.spares++
+  if(f.door==='shop')f.trip.spares++
   f.menu=''
   c.move('wheelCamp')
-  c.log('You have five waters and two spares. Each of twelve crossings has two sectors. Match the lengths in the road book. Carry speed, damage, spring and heat across the whole continent. Finish level or ahead to win.')
+  c.log('Water '+f.trip.water+', spares '+f.trip.spares+'. Each of twelve crossings has two sectors. Match the lengths in the road book. Carry speed, damage, spring and heat across the whole continent. Finish level or ahead to win.')
+}
+// wheel:house records the move even on older saves. Only a witnessed
+// reunion stops the two Pins from wanting another ride through the mirror.
+export function household(c,add){
+  const f=c.f
+  if(!c.done('wheel:house'))return
+  if(c.at==='high'&&f.supperDay!==c.day){
+    add('supper','Have supper with the Pins',{hours:3,hint:'Once a day. Recover all health.'+(!f.door?' Mrs Pin needs a favor at the Jade Estuary.':'')},()=>{
+      f.supperDay=c.day
+      c.heal(c.maxHp)
+      c.log((f.reunited?'Pin is growing out his beard again. It comes in white on one side.':'The boy gets to sit at the head of the table tonight. His grandfather must finish his greens.')+' Mrs Pin finds your chair by the mark your buckle left in it.')
+      if(!f.door){
+        f.door='asked'
+        c.log('“The door of the old house washed up at the Jade Estuary. We marked his height on it every birthday. Two sets of marks, one going up and one coming down.” Take it aboard at the Estuary on your next rally and bring it to the Windward Steps.')
+      }
+    })
+  }
+  if(f.door==='hung'&&['high','jade'].includes(c.at)){
+    const dest=c.at==='high'?'jade':'high'
+    add('threshold','Through the Pins’ door to '+c.place(dest).name,{hours:1,hint:'The two houses share a front step. Return through the same door.'},()=>{
+      c.move(dest)
+      c.log(dest==='jade'?'Under your boots the doormat moves with the tide.':'The wind slams the door hard enough to knock a little salt out of the wood.')
+    })
+  }
 }
 export function campScene(c){
   const f=c.f,r=f.trip
-  let text=now(f).name+' · crossing '+(r.i+1)+'/12. '+now(f).desc
+  const settled=r.i===1&&c.done('wheel:house')
+  let text=now(f).name+' · crossing '+(r.i+1)+'/12. '+(settled?'At the Pins’ old landing the tide goes up and down a flight of stairs. The top step has a bell on it for the post.':now(f).desc)
   text+='\n\nLead '+sign(r.lead)+' · water '+r.water+'/6 · spares '+r.spares+' · stage wins '+r.stars
   if(r.box)text+=' · '+r.box
   if(r.family)text+=' · family aboard'
+  if(r.frame)text+=' · '+(r.frame==='silver'?'silvered door':'old door')
   return text+'.\n'+state(r.s,coach(f))+' · '+parts.shoes[f.build.shoes][0]+'.'
 }
 function local(c,add){
@@ -95,14 +122,19 @@ function local(c,add){
     })
   }
   if(i===1){
-    act('kin','Take the household aboard','Carry the family to the Windward Steps. Lose 1 speed. They bring 2 water.',()=>{
+    const again=c.done('wheel:house')
+    if(f.door==='asked')act('frame','Load the Pins’ old door','Lose 1 top speed. Bring it to the Windward Steps. Look for the mirror in the Glass Marches.',()=>{
+      r.frame='wood'
+      c.log('You find the door by its number, a brass seven. Two rows of pencil marks meet a little above the latch. You lash it down with the knocker facing up.')
+    })
+    if(!f.reunited)act('kin',again?'Take the Pins home from a visit':'Take the household aboard','Carry the family to the Windward Steps. Lose 1 speed. They bring 2 water.',()=>{
       r.family=true
       r.water=Math.min(6,r.water+2)
-      c.log('They turn out to be three. A grandfather called Pin, a woman who introduces herself as Mrs Pin and a boy who has never had to say his own name before. The house went out to sea in the high water last night.')
+      c.log(again?'The old man and the boy have come down to look for the old house. Mrs Pin asks quietly if you could go by way of the Yearwood this time.':'They turn out to be three. A grandfather called Pin, a woman who introduces herself as Mrs Pin and a boy who has never had to say his own name before. The house went out to sea in the high water last night.')
     })
-    act('send','Pay for a roof in town','Gain two spares in thanks.',()=>{
+    act('send',again?'Buy pins from the landing keeper':'Pay for a roof in town','Gain two spares.',()=>{
       r.spares+=2
-      c.log('Pin takes his drawers down from the roof. One is full of wheel pins, two of which he insists you take for the road.')
+      c.log(again?'The keeper takes two pins out of the top drawer of an old chest stranded on the roof.':'Pin takes his drawers down from the roof. One is full of wheel pins, two of which he insists you take for the road.')
     },{coin:3})
   }
   if(i===2){
@@ -143,7 +175,7 @@ function local(c,add){
     })
   }
   if(i===5){
-    act('fruit','Pick a whole winter','Bank a full spring and clear heat. Frozen fruit costs one water to keep.',()=>{
+    act('fruit','Pick a whole winter','Bank a full spring and clear heat. Costs '+(r.water?'one water.':'one length with the tank empty.'),()=>{
       if(r.water)r.water--
       else r.lead--
       r.s.spring=coach(f).capacity
@@ -156,6 +188,11 @@ function local(c,add){
     })
   }
   if(i===6){
+    if(r.frame)act('silver','Face the door with looking glass','Lose 3 lengths. Hang it at the Windward Steps to open a permanent passage to the Jade Estuary.',()=>{
+      r.frame='silver'
+      r.lead-=3
+      c.log('You wait until the reflection of a doorway comes level with the boat. One stroke of the latch catches it. There is a draught of warm salt air across the deck.')
+    })
     if(r.mirror)act('join','Put the mirror up on deck','Keep the family together. Gain 6 lengths and remove the speed penalty.',()=>{
       r.twin=true
       r.lead+=6
@@ -192,12 +229,24 @@ function local(c,add){
     })
   }
   if(i===9){
-    if(r.family)act('home','Leave the family at the steps','Make a home in the sky. No more passenger penalty.',()=>{
+    if(r.frame)act('hang','Hang the door at the Pins’ house',r.frame==='silver'?'Open a permanent passage between here and the Jade Estuary.':'Gain 8 lengths and a permanent extra spare at the start of each rally instead of a passage.',()=>{
+      const glass=r.frame==='silver'
+      f.door=glass?'hung':'shop'
+      r.frame=''
+      c.mark(glass?'threshold':'joinery',glass?'Joined two front steps':'Opened the Pins’ wheel shop')
+      if(glass)c.log('Mrs Pin turns the handle. On the far side, waist deep in the tide, a man is reaching up to ring the bell. “Telegram,” he says. You can walk through in either direction now.')
+      else{
+        r.lead+=8
+        c.log('The door swings open on a wheel shop. Pin has measured every gauge of axle on the jamb beside the old pencil marks. Your wheels are waiting, already turning.')
+      }
+    })
+    if(r.family)act('home','Leave the family at the steps','Make a home in the sky. Visit the Pins at the Windward Steps after the rally.',()=>{
       r.family=false
       r.home=true
-      c.mark('house','Brought a household across the continent')
+      if(r.twin)f.reunited=true
+      const moved=c.mark('house','Brought a household across the continent')
       c.give('gem',r.twin?2:1)
-      c.log(r.twin?'A man of about thirty-five steps out of the mirror. “My name is Pin.” They set up a new house facing the wind. For the rest of your life you will have a place at that table.':'The boy and the old man stand on different steps, both daring the other to go first. Mrs Pin goes on alone and the two race after her.')
+      c.log(r.twin?'A man of about thirty-five steps out of the mirror. “My name is Pin.” '+(moved?'They set up a new house facing the wind.':'He has to ask his way to his own front door.')+' For the rest of your life you will have a place at that table.':'The boy and the old man stand on different steps, both daring the other to go first. Mrs Pin goes on alone and the two race after her.')
     })
     act('duel','Accept a cup from the Linnet','Share weather news. Start the next run with full speed and no spring.',()=>{
       r.s.v=coach(f).limit

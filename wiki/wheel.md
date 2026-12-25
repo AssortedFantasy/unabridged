@@ -94,6 +94,10 @@ Pike’s bribe adds five lengths per cup race. Settle the debt at two coin per f
 
 To reunite the household, take the family aboard at the Jade Estuary. Let the boy look under the tree in the Yearwood. Put the mirror on deck in the Glass Marches, then leave the family on the Windward Steps.
 
+Once the Pins move in, visit the Windward Steps outside the rally. Supper there restores all health once a day. If you missed the mirror, you can take the family on another run until they reunite.
+
+After supper, carry the old door from the Jade Estuary in a later rally. It costs one top speed and takes the family’s place. At the Glass Marches, spend three lengths to silver it if you want a permanent one-hour passage between the Steps and the Estuary. Otherwise a plain door earns eight lengths and an extra spare on all future starts. Hang it at the Steps to make the choice permanent, even if you retire from the race.
+
 The lens breaks in a breakdown. Deliver it at the Pale Reach for 18 coin. The letters survive a crash and pay 12 at the Lettered Coast. Flying the black flag in the Cantons makes the final mail stop harder. You can pay the toll there or post the letters, but you can’t do both.
 
 ### West Cutting

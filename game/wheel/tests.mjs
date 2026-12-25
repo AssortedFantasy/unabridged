@@ -17,7 +17,7 @@ const practiceCork=['wheel:pickcork',turn('10504')]
 const noWreck=['wheel:pickcork',turn('35044')]
 // Read the current preview like a driver. Prefer distance, avoid wrecking the cargo.
 const drive=c=>{
-  const f=c.f,r=f.trip,t=stats(f.build,f.crew,f.vets,Number(!!r.box)+Number(!!r.family&&!r.twin))
+  const f=c.f,r=f.trip,t=stats(f.build,f.crew,f.vets,Number(!!r.box)+Number(!!r.family&&!r.twin||!!r.frame))
   const b=situation(r.s,t,road[r.i].routes[r.way].road[r.sector])
   const score=k=>{const s=resolve(b,k);return s.gain+s.wood*0.85-s.heat/3+s.spring/5}
   return 'wheel:'+choices(b).sort((a,d)=>score(d)-score(a))[0]
@@ -26,6 +26,8 @@ const trek=(notes,route)=>road.map((_,i)=>[notes[i]?play(notes[i]):[],'wheel:way
 const family=['letters','kin','bird','boy','roof','age','join','wick','snow','home','paint','deliver']
 const glass=['cargo','send','dig','warn','bluff','fruit','break','tools','beam','duel','','fine']
 const begin=[practice,play('menuroad begin')]
+const supper=[begin,trek(family,'100001001000'),play('menupost posthigh supper mail menuroad begin')]
+const door=silver=>[supper,trek(['','frame','','','','',silver?'silver':''],'100001001000').slice(0,9),play('hang retire')]
 export const tests=[
   ...winterTests,
   {name:'a home wheel',steps:[practice,reed],check:c=>c.done('wheel:reed')},
@@ -39,6 +41,8 @@ export const tests=[
   {name:'stock',steps:[yard,play('menutrial stock'),turn('1154040')],check:c=>c.done('wheel:common')},
   {name:'fit and restore',steps:[yard,play('@Shed opensave saveA name2 open openrig setfan open openshoes setspur open opentool setfoot open opentrim trimbow open opensave loadA')],check:c=>c.f.build.trim==='level'&&c.f.build.rig==='lugger'&&c.f.boat===2},
   {name:'mirror family',steps:[begin,trek(family,'100001001000'),play('menupost postfrost mail')],check:c=>c.has('wheelPass')&&c.done('wheel:gold')&&c.done('wheel:house')&&c.done('wheel:post')},
+  {name:'one door, two landings',steps:[door(true),play('menupost posthigh threshold threshold')],check:c=>c.at==='high'&&c.done('wheel:threshold')&&c.f.reunited},
+  {name:'joinery survives retirement',steps:[door(false),play('menuroad begin')],check:c=>c.f.trip.spares===3&&c.done('wheel:joinery')},
   {name:'tower cargo',steps:[begin,trek(glass,'000000010000')],check:c=>c.done('wheel:lamp')},
   {name:'pit crew',steps:[begin,play('leave swap roadbasket way1 press press water cool retire')],check:c=>c.at==='wheelYard'&&!c.f.trip},
   {name:'horn',steps:['go:green','go:woods','go:fen','go:under','go:belowSlip',
