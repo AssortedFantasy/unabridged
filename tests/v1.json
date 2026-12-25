@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "seed": 0,
+  "rng": 1831565813,
+  "at": "market",
+  "hour": 11,
+  "hp": 20,
+  "maxHp": 20,
+  "bag": {
+    "coin": 8,
+    "bread": 2,
+    "knife": 1,
+    "key": 1,
+    "wood": 1
+  },
+  "xp": {
+    "blade": 0,
+    "lore": 0,
+    "craft": 0,
+    "guile": 4,
+    "wild": 0,
+    "heart": 0
+  },
+  "flags": {
+    "core": {},
+    "old": {
+      "due": 13,
+      "spin": 26
+    }
+  },
+  "marks": {
+    "old:spin": {
+      "title": "Made a bet",
+      "hour": 10
+    }
+  },
+  "seen": {
+    "inn": 1,
+    "green": 1,
+    "market": 1
+  },
+  "log": [
+    {
+      "hour": 8,
+      "text": "The hedge knight died in the night. By breakfast both boots had walked off, the cloak had slipped under the door and the sword was halfway up the stairs.\n\nThe only thing willing to be inherited was a little brass key. It sits in your palm, warm as a bird."
+    },
+    {
+      "hour": 10,
+      "text": "Nan hands over the wood and scratches a line in her book."
+    },
+    {
+      "hour": 10,
+      "text": "Guile reached rank 2."
+    },
+    {
+      "hour": 10,
+      "text": "The wheel is turning."
+    }
+  ],
+  "turns": 4
+}
