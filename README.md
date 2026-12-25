@@ -2,7 +2,9 @@
 
 A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By breakfast his belongings have walked away. The brass key is yours.
 
-**[Download Unabridged.html](https://github.com/AssortedFantasy/unabridged/releases/latest/download/Unabridged.html)** and open it in a modern browser. The game and [player wiki](WIKI.md) work offline.
+**[Play in your browser](https://assortedfantasy.github.io/unabridged/)** · [Download for offline play](https://github.com/AssortedFantasy/unabridged/releases/latest/download/Unabridged.html) · [Player wiki](WIKI.md)
+
+To play offline, open the downloaded `Unabridged.html` in a modern browser. It includes the wiki.
 
 Progress saves in your browser. Use **Saves → Export game** before moving the file, updating the game or switching browsers. Choose **Import game** to pick up where you left off.
 
