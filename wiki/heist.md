@@ -4,7 +4,7 @@ Visit **The Left Glove** in Cloth Market. At a stall under a wedding dress, thre
 
 ## Plan a job
 
-Study the patrol to fix its starting position. Delay entry to rotate the circuit. Without a study, the starting position is random. The front entrance is free. Rig the roof line once with a rope to unlock the east entrance and exit in every house.
+Study the patrol to fix its starting position and spot a local opportunity. Delay entry to rotate the circuit. Each house remembers the beat you chose even if you switch plans. Without a study, the starting position is random. The front entrance is free. Rig the roof line once with a rope to unlock the east entrance and exit in every house.
 
 Each house has a loop. From the front, the west room holds evidence and a noisy service release. The east room holds valuables and the means to silence the prize ward. Both lead to the vault door. You can return for anything left behind.
 
@@ -47,6 +47,13 @@ Duplicate wage pages and red lodging tickets help in the wages office and on wit
 Strike M. Pigeon, E. Swan and the night superintendent respectively. Each releases enough money to pay every other claimant in that shift. Stop all three false claims and pay six genuine workers in full to win their confidence at the final meeting. Keeping the book preserves evidence. Dividing the chest credits 30 coin to the wage claim. Selling the book and splitting the chest with Renn are permanent decisions.
 
 ### Locks and wards
+
+The houses have their own tricks. A little time with the patrol map can be worth more than a second trip.
+
+- In the King’s Livery, feed the mare. In the tack room, put evidence or valuables under her saddle. She carries one load straight out, safe even if you get caught. You still need goods in your sack for the clean exit bonus.
+- At the House of Sittings, leave the lens live. When the watchman is coming to the Camera, take his picture. You hide for the beat, silence the ward permanently and gain two bluffs for that visit.
+- At the Press, bag Tomorrow’s warrant, then print the watchman’s name in it. He stays in the office for four beats. Leave immediately for the open vault. The warrant goes back on the desk and can be recovered later.
+- At the Last Appeal you can swear to the seven in the bell pit. They open the vault and silence the ward for that attempt. If you leave with the breath, you can never sell it to the crown.
 
 The three dials start at zero and wrap after 2. Each turn advances a pair. These sequences open the locks. You can hide between turns.
 

@@ -95,13 +95,13 @@ const jobs = [
 ]
 const links = [[1,2],[0,3],[0,3],[1,2,4],[3]]
 const dials = ['Sun','Moon','Star']
-const score = () => ({prize:false, proof:false, loot:false, ward:false, settled:'', plan:false})
+const score = () => ({prize:false, proof:false, loot:false, ward:false, settled:'', plan:false, start:0})
 const selected = f => jobs[f.job]
 const record = f => f.jobs[f.job]
 const knows = (f,i) => f.jobs[i].settled==='free'
 
 const nextBeat = f => (f.run.beat+1)%selected(f).route.length
-const coming = f => f.run.lure ?? selected(f).route[nextBeat(f)]
+const coming = f => f.run.printed>0?1:f.run.lure ?? selected(f).route[nextBeat(f)]
 const mass = (f,k) => k==='prize'?selected(f).bulk:k==='loot'?2:1
 const load = f => f.run.bag.reduce((n,k)=>n+mass(f,k),0)
 const capacity = f => 4+(f.run?.haul||0)+(f.partner===0?3:0)+(knows(f,0)?2:0)
@@ -114,10 +114,34 @@ const clear = f => f.run.wheels.every((v,i)=>v===selected(f).code[i])
 const menu = 'The receivers'
 const scheme = 'Plan the robbery'
 
+function briefing(f){
+  const s=record(f),j=selected(f)
+  if(s.settled==='sold')return j.prize+' sold. '+crew[f.job].name+' has left the guild.'
+  if(s.settled==='free')return crew[f.job].perk
+  if(s.settled)return {
+    crown:'The crown holds the breath. The seven are still at the bells.',
+    mercy:'The seven have chosen their own time.',
+    rebate:'The judge calls out the hours now.'
+  }[s.settled]
+  if(s.swore)return 'You swore to keep the breath from the crown.'
+  if(s.prize)return 'The receiver has the sack. The claim is yours to settle.'
+  if(s.ward)return j.prize+' is still inside. The ward is silent.'
+  return j.brief
+}
+function opening(f){
+  const s=record(f)
+  if(!s.plan)return ''
+  if(f.job===0&&(!s.proof||!s.loot)&&(s.ward||!s.prize))return 'The mare knows the way out. She can carry a load under her saddle if you feed her.'
+  if(f.job===1&&!s.ward&&!s.prize)return 'The shutter works from below. Lure a patrol into the Camera while the lens is live.'
+  if(f.job===2&&!s.proof)return 'There’s room on the warrant for one more name. Try it in the editor’s office.'
+  if(f.job===3&&!s.prize)return 'The bellfounders can hear you through the crack in the bell pit.'
+  return ''
+}
+
 function enter(c,room) {
   const f=c.f, j=selected(f)
   f.run={
-    room, beat:record(f).plan?f.start:c.rand(j.route.length),
+    room, beat:record(f).plan?record(f).start||0:c.rand(j.route.length),
     bag:[], haul:canCarry(c)+2*Number(ally(c,0)), trick:false, alarm:alarm(c), initial:alarm(c), cover:Number(ally(c,1))+Number(fingers(c)>=4)+(f.partner===1?2:0)+Number(knows(f,1)),
     calls:Number(influence(c)>=5||hasItem(c,"stageMask"))+(f.partner===2?2:0)+Number(knows(f,2)), hidden:false,
     lure:null, open:false, wheels:[0,0,0]
@@ -152,6 +176,7 @@ function leave(c,caught=false) {
   }
   for(const k of r.bag) {
     s[k]=true
+    if(k==='prize'&&r.swore)s.swore=true
     if(k==='loot') {
       c.give('coin',price(c,j.value))
       c.log('The receiver pays '+price(c,j.value)+' coin for the '+j.loot.toLowerCase()+'.')
@@ -161,9 +186,45 @@ function leave(c,caught=false) {
   }
 }
 
+// Each house has a different way to bend its rules. Only goods actually
+// carried out by the mare survive an arrest. The oath attaches to a prize
+// brought home, never to an abandoned attempt.
+function insideHelp(c,step){
+  const f=c.f,r=f.run,s=record(f),j=selected(f)
+  if(f.job===0&&r.room===2&&s.ward&&!r.saddle){
+    for(const k of r.bag.filter(k=>k!=='prize')){
+      step('saddle'+k,'Hide the '+j[k].toLowerCase()+' under the saddle','The mare carries it out now, even if you’re caught. One load per visit. No clean exit bonus on this alone.',()=>{
+        r.bag.splice(r.bag.indexOf(k),1);r.saddle=true;s[k]=true
+        c.log('At the sound of the feed bucket the mare takes herself out at a decorous trot. The receiver has sent two boys to hold the gate open for her.')
+        if(k==='loot'){const n=price(c,j.value);c.give('coin',n);c.log('The boys bring back '+n+' coin in a nosebag.')}
+        else c.log(j.clue)
+      })
+    }
+  }
+  if(f.job===1&&r.room===2&&!s.ward&&!s.prize&&!r.bag.includes('prize')){
+    step('plate','Put the watchman in the picture','Let the patrol walk into the live lens. Hide for the beat, silence the ward permanently and gain two bluffs this visit.',()=>{
+      s.ward=true;r.hidden=true;r.cover+=2
+      c.log('You open the shutter from below. A man in a peaked cap jumps out of his skin. When he tries to report the break-in, it is his own face they have on the plate.')
+    },{disabled:coming(f)===2?'':'The patrol must be coming to the Camera. Hide to wait or mimic footsteps here.'})
+  }
+  if(f.job===2&&r.room===1&&!r.sent&&r.bag.includes('proof')){
+    step('print','Set the watchman’s name in the warrant','Return the evidence to the office. The next four patrol beats end here. The vault opens for a prisoner. Once per visit.',()=>{
+      r.bag.splice(r.bag.indexOf('proof'),1);r.printed=4;r.sent=true;r.open=true;r.lure=null
+      c.log('“Take him downstairs and put him in the barrel.” It is wonderful how little a man will do to interfere with his own arrest when he has seen it in print. Get out of the office now.')
+    },{hours:0,disabled:r.lure!==null?'Wait for the diversion to end.':''})
+  }
+  if(f.job===3&&r.room===2&&!s.prize&&!r.open&&!r.swore){
+    step('oath','Swear the breath will never go to the crown','The seven open the vault and silence the ward this visit. Bringing the breath out binds you permanently. You give up the 36 coin sale.',()=>{
+      r.swore=true;r.open=true
+      c.log('You say it seven times with your mouth to the crack in the bell. On the eighth you hear them say it back. The weight comes off the catch one finger at a time.')
+    })
+  }
+}
+
 function inside(c,add) {
   const f=c.f,r=f.run,j=selected(f),s=record(f),p=r.room
   const step = (id,label,hint,act,options={}) => add(id,label,{group:'On the job',hint,...options},act)
+  insideHelp(c,step)
   for(const i of links[p]) {
     if(i===4&&!r.open) continue
     step('to'+i,'Cross to '+j.rooms[i],coming(f)===i?'In the patrol’s path.':'Clear next beat.',()=>{
@@ -186,7 +247,7 @@ function inside(c,add) {
     c.log('A knife through the strap. You let the watch follow the sack downhill.')
     leave(c)
   },{hours:0})
-  if(r.calls&&r.lure===null) {
+  if(r.calls&&r.lure===null&&!r.printed) {
     for(let i=0;i<4;i++) if(i!==coming(f)) add('call'+i,'Mimic steps in '+j.rooms[i],{
       group:'False footsteps · '+r.calls+' left',hours:0,hint:'Divert the patrol for the next beat only.'
     },()=>{
@@ -221,7 +282,7 @@ function inside(c,add) {
     r.alarm+=2
     c.log('The latch jumps. Two small bells start to ring.')
   })
-  if(p===2&&!s.ward&&!s.prize&&!r.bag.includes('prize')) step('ward',j.ward,'Permanently silence the +3 alarm on the main prize.',()=>{
+  if(p===2&&!s.ward&&!r.swore&&!s.prize&&!r.bag.includes('prize')) step('ward',j.ward,'Permanently silence the +3 alarm on the main prize.',()=>{
     s.ward=true
     c.log(j.wardText)
     c.xp('craft')
@@ -246,7 +307,7 @@ function inside(c,add) {
   }
   const k=({1:'proof',2:'loot',4:'prize'})[p]
   if(k&&!s[k]&&!r.bag.includes(k)) {
-    const noisy=k==='prize'&&!s.ward
+    const noisy=k==='prize'&&!s.ward&&!r.swore
     step('take','Bag '+j[k]+' · '+mass(f,k)+' bulk',noisy?'+3 alarm. Disable in '+j.rooms[2]+'.':k==='loot'?'Worth '+price(c,j.value)+' coin.':k==='proof'?'Evidence for the inquiry.':'The ward is silent.',()=>{
       r.bag.push(k)
       if(noisy)r.alarm+=3
@@ -289,7 +350,7 @@ export default {
     }}
   },
   items:{...gear,heistPardon:{slot:'tool',traits:{speech:1},tags:'badge',value:20,name:'Seal of remission',desc:'The king’s rubber thumb. Use at the Left Glove to clear watch heat.'}},
-  init:()=>({circle:circle(),yard:yardInit(),job:0,jobs:jobs.map(score),partner:-1,start:0,heat:0,rope:false,run:null,asked:false,trial:false,active:false}),
+  init:()=>({circle:circle(),yard:yardInit(),job:0,jobs:jobs.map(score),partner:-1,heat:0,rope:false,run:null,asked:false,trial:false,active:false}),
   defeat(c){c.f.run=null},
   tick(c,from,to){
     const f=c.f,r=f.run
@@ -307,6 +368,7 @@ export default {
         }
       }
       r.beat=nextBeat(f)
+      if(r.printed)r.printed--
       r.lure=null
       r.hidden=false
       if(r.alarm>=6){leave(c,true);return}
@@ -322,19 +384,20 @@ export default {
         'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. Finish there and add 2. At 6 lose the sack, 3 health and up to 3 coin. Bluffs left '+r.cover+'.'+(c.state.flags.wanted?.active?' Leave above '+(r.initial??f.heat)+' alarm and face a writ.':''),
         'Sack '+load(f)+'/'+capacity(f)+' · '+(r.bag.map(k=>j[k]).join(', ')||'Empty')+'. Exit via '+j.rooms[0]+(f.rope?' or '+j.rooms[2]:'')+'.',
         r.open?'Vault open.':p===3?'Sun, Moon, Star read '+r.wheels.join(' ')+'. Match '+j.code.join(' ')+' to open.':'Vault shut. Service release in '+j.rooms[1]+'.',
-        !s.prize&&!r.bag.includes('prize')?(s.ward?'Ward silent.':'Ward on '+j.prize+' (+3). Silence in '+j.rooms[2]+'.'):'',
-        s.plan?'Patrol circuit from current beat · '+j.route.map((_,i)=>j.rooms[j.route[(r.beat+i)%j.route.length]]).join(' → ')+'.':''
+        r.swore?'Seven witnesses to your oath. Bring the breath out and the crown can never buy it.':!s.prize&&!r.bag.includes('prize')?(s.ward?'Ward silent.':'Ward on '+j.prize+' (+3). Silence in '+j.rooms[2]+'.'):'',
+        r.printed?'Patrol held in the office for '+r.printed+' more beats.':s.plan?'Patrol circuit from current beat · '+j.route.map((_,i)=>j.rooms[j.route[(r.beat+i)%j.route.length]]).join(' → ')+'.':''
       ].filter(Boolean).join('\n')
     }
     if(c.at==='heistDen'){
       const needed=['prize','proof','loot'].filter(k=>!s[k]).map(k=>j[k]+' ('+mass(f,k)+')')
       return [
-        j.name+'. '+j.brief,
+        j.name+'. '+briefing(f),
         'Inside by bulk · '+(needed.join(', ')||'House empty')+'. '+(s.prize&&!s.settled?'In hand · '+j.prize+'.':''),
         'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+(capacity(f)+canCarry(c)+2*Number(ally(c,0)))+'. Starting alarm '+alarm(c)+'/6. A sighting costs 2. A live ward costs 3. Oil clears 2.',
         'Guile + stealth 4 gives an extra bluff. Heart + speech 5 gives a diversion. Dressmaker’s wax silences the west release. Gear for hauling is counted on entry.',
         'Evidence '+evidence(f)+'/4. '+(!unlocked(f)?'Settle all three claims to learn where the judge keeps the last breath.':''),
-        s.plan?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[(f.start+i)%j.route.length]]).join(' → ')+'.':''
+        s.plan&&!done(f)?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[((s.start||0)+i)%j.route.length]]).join(' → ')+'.':'',
+        opening(f)
       ].filter(Boolean).join('\n')
     }
   },
@@ -352,8 +415,8 @@ export default {
       if(n===i||n===3&&!unlocked(f))return
       const state=f.jobs[n]
       add('job'+n,'Plan · '+job.name,{group:'Houses',hours:0,hint:state.settled?'Claim settled. '+(state.proof?'Evidence safe.':'Evidence inside.'):state.prize?'Settle the claim.':job.prize},()=>{
-        f.job=n; f.start=0
-        c.log(job.brief)
+        f.job=n
+        c.log(briefing(f))
       })
     })
     if(!done(f)){
@@ -362,7 +425,7 @@ export default {
         c.log('You spend three hours selling onions by the gate. The last onion has a tidy little map scratched on its skin.')
       })
       else add('beat','Delay entry one beat',{group:scheme,hint:'Rotate the patrol circuit.'},()=>{
-        f.start=(f.start+1)%j.route.length
+        s.start=((s.start||0)+1)%j.route.length
         c.log('The watch changes posts.')
       })
       const begin=(p)=>{f.active=true;enter(c,p)}
@@ -428,7 +491,7 @@ export default {
         c.give('gem',2)
         c.log('The two survivors have sent you the eyes out of the judge’s statue.')
       })
-      add('crown','Sell the breath to the crown',{group:menu,hint:'36 coin. The seven stay at the bells.'},()=>{
+      add('crown','Sell the breath to the crown',{group:menu,hint:'36 coin. The seven stay at the bells.',disabled:end.swore?'You gave the seven your word.':''},()=>{
         finish('crown','Sold seven deaths to the crown','The prince wears the breath around his neck to turn aside the first seven mortal blows. There are soon eight men in the pit, the youngest a boy who made a poor job of a buckle.')
         c.give('coin',j.price)
       })
@@ -450,6 +513,10 @@ export default {
     return 'Left Glove, Cloth Market · '+(end.prize&&!end.settled&&!f.asked?'Ask the bellfounders at Orr Ferry. ':end.settled?'':unlocked(f)?'Settle the last breath. ':f.jobs.filter(s=>s.settled).length+'/3 claims settled. ')+(f.trial?'Inquiry won.':evidence(f)+'/4 exhibits. Three force an inquiry.')
   },
   tests:[
+    {name:'The mare gets away',steps:[start,moves('case enter to2 ward take saddleloot to0 to1 wire'),'rest'],check:c=>c.at==='heistDen'&&c.f.jobs[0].loot&&c.f.reports===1&&c.count('coin')===17},
+    {name:'Picture of a burglar',steps:[start,moves('job1 case beat beat job0 case beat job1 enter to2 plate to3 turn0 turn1 to4 take to3 to2 to0 out')],check:c=>c.done('heist:quiet')&&c.f.jobs[1].prize&&c.f.jobs[1].ward},
+    {name:'Arrest the guard',steps:[start,moves('job2 case enter to1 take print to3 to4 take to3 to2 to0 out')],check:c=>!c.f.jobs[2].proof&&c.f.jobs[2].prize},
+    {name:'A word through the crack',steps:[three.slice(0,-1),moves('case roof oath to3 to4 take to3 to2 out'),reset,paper,moves('trial rebate')],check:c=>c.f.jobs[3].swore&&c.done('heist:rebate')},
     {name:'the red column',steps:[pay,moves('book dividend memorial')],check:c=>c.done('heist:trusted')&&c.has('heistPage',5)&&c.f.yard.trust===9},
     {name:'two corners of a bargain',steps:[pay,moves('sellBook cut memorial')],check:c=>grudge(c,0)&&c.done('heist:cut')},
     {name:'work clothes',steps:[callRis,'go:heistDen','go:market','buy:cloth','buy:cloth','sell:bread','go:heistDen','go:heistRow','heist:fit','wear:heistApron','go:heistDen','go:market','go:green','bake'],check:c=>c.wears('heistApron')&&c.f.circle.paidDay===c.day},
