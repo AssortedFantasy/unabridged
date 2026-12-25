@@ -1,7 +1,7 @@
 // House calls, neighbourhood decisions and personal advancement. All pair
 // effects use the same undirected graph that chance meetings build up.
 import {houses,places,age,alive,adults,person,residents,name,edge,kin,closeness,join,traits,bond,clamp,act,menu,oneOf,can,known,note,record,whereabouts,timeline,description,jobName,trades,jobs,founders,weatherNow} from './common.mjs'
-import {vacancy,ready,compatible,engage,apart,wedding,work} from './sim.mjs'
+import {vacancy,bedsFor,dependants,ready,compatible,engage,apart,wedding,work} from './sim.mjs'
 import {recognition,tutors} from './identity.mjs'
 import {rememberDate} from './diary.mjs'
 const call=act('House calls')
@@ -35,7 +35,10 @@ export function street(c){
   const f=c.f
   if(f.yard<0)return houses.slice(0,f.made.cottage?7:6).map((x,h)=>x+' · '+(residents(f,h).map(p=>p.name).join(', ')||'vacant')).join('\n')
   const h=f.yard
-  return houses[h]+' · '+places[h]+'\n\n'+residents(f,h).map(p=>p.name+' · '+whereabouts(c,p)).join('\n')+'\nEmpty beds '+Math.max(0,vacancy(f,h))+' · Roof damage '+f.damage[h]+'/4.'
+  const due=residents(f,h).filter(p=>p.due).map(p=>p.due)
+  if(h===6&&f.bairn)due.push(f.bairn)
+  return houses[h]+' · '+places[h]+'\n\n'+residents(f,h).map(p=>p.name+' · '+whereabouts(c,p)).join('\n')+
+    due.map(day=>'\nBed reserved for day '+day+'.').join('')+'\nFree beds '+vacancy(f,h)+' · Roof damage '+f.damage[h]+'/4.'
 }
 export function houseCalls(c,add){
   const f=c.f
@@ -172,11 +175,9 @@ function teaching(c,add,p){
   })
 }
 function moving(c,add,p){
-  const f=c.f
+  const f=c.f,children=dependants(f,p),needed=bedsFor(p)+children.length
   for(let h=0;h<6;h++)if(h!==p.h){
-    const children=alive(f).filter(q=>q.h===p.h&&age(f,q)<18&&q.parents.includes(p.id)&&!q.parents.some(k=>k!==p.id&&person(f,k)?.h===p.h))
-    const needed=1+children.length
-    neighbours(add,'move'+h,houses[h],'Move '+p.name+(children.length?' with '+children.length+' children':'')+'. '+vacancy(f,h)+' beds free.',()=>{
+    neighbours(add,'move'+h,houses[h],'Move '+p.name+(children.length?' with '+children.length+' children':'')+(p.due?' and reserve a bed for the baby':'')+'. '+vacancy(f,h)+' beds free.',()=>{
       p.h=h;for(const baby of children)baby.h=h
       f.yard=h;f.detail=''
       note(c,p.name+' has moved to '+houses[h]+'. It takes three trips with the handcart and one last trip for the cat.',true)

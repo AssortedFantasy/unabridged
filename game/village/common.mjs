@@ -130,6 +130,9 @@ export function kin(f,a,b){
   if(a.id===b.id)return true
   const family=p=>{
     const keys=new Set([p.id,...p.parents,...(p.line||[])])
+    // Earlier books listed stepchildren in the household without the
+    // player's parent id. Keep their sibling ties when they come of age.
+    if(f.family.includes(p.id))keys.add(0)
     for(const k of p.parents)for(const j of f.people[k]?.parents||[])keys.add(j)
     return [...keys]
   }

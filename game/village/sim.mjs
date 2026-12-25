@@ -6,7 +6,12 @@ import {bornAtHome} from './home.mjs'
 import {farewell} from './intimate.mjs'
 import {open,age,alive,adults,person,closeness,join,edge,kin,houses,trades,traits,jobs,jobName,make,record,pick,roll,name,clamp,days,residents} from './common.mjs'
 export const room=(f,h)=>h===6?(f.made.cottage?2+(f.made.loft?2:0):0):4+(f.made.homes?1:0)
-export const vacancy=(f,h)=>room(f,h)-residents(f,h).length
+// A booked cradle travels with the expectant parent. Cottage births
+// have their own date, independent of the lane's autonomous matches.
+export const bedsFor=p=>p.due?2:1
+export const vacancy=(f,h)=>Math.max(0,room(f,h)-residents(f,h).reduce((n,p)=>n+bedsFor(p),0)-Number(h===6&&!!f.bairn))
+export const dependants=(f,p)=>residents(f,p.h).filter(q=>age(f,q)<18&&q.parents.includes(p.id)&&
+  !q.parents.some(k=>k!==p.id&&person(f,k)?.h===p.h))
 const maxPop=f=>f.made.homes?27:23
 const adult=(f,p)=>age(f,p)>=18
 export const ready=(f,p)=>adult(f,p)&&!p.illness&&!p.grief&&!p.mate&&!p.suit&&!(p.stop>f.day)&&!p.ward&&!p.spouse&&!p.walking
@@ -25,8 +30,8 @@ export function wedding(c,a,b){
   const f=c.f
   a.suit=b.suit=0;a.mate=b.id;b.mate=a.id
   if(a.h!==b.h){
-    if(vacancy(f,a.h)>0&&!residents(f,b.h).some(x=>!adult(f,x)&&x.parents.includes(b.id)))b.h=a.h
-    else if(vacancy(f,b.h)>0&&!residents(f,a.h).some(x=>!adult(f,x)&&x.parents.includes(a.id)))a.h=b.h
+    if(vacancy(f,a.h)>=bedsFor(b)&&!residents(f,b.h).some(x=>!adult(f,x)&&x.parents.includes(b.id)))b.h=a.h
+    else if(vacancy(f,b.h)>=bedsFor(a)&&!residents(f,a.h).some(x=>!adult(f,x)&&x.parents.includes(a.id)))a.h=b.h
   }
   f.weds++;join(f,a.id,b.id,2);a.wed=b.wed=f.day
   c.mark('wedding','Heard the bells for a wedding in Malt End')

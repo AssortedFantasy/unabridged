@@ -28,7 +28,7 @@ Talk once a day, bring a favourite gift for 3 trust or help at home. Heart plus 
 
 Arrange visits to change ties between two neighbours. A shared task gives 2 points, or 3 for a shared temperament or location or heart plus speech 4. Insults lower a tie by 3. Guile plus stealth 4 conceals your part. People also make friends and enemies on their own.
 
-Unattached adults outside the same family and within eighteen years of each other can start courting at a tie of 5. Earn trust 1 with either person to offer an introduction. They marry after four days unless something intervenes. Below 2 they may call it off. At −4 even a marriage can end. Free beds, savings, policy and the ages of children affect the next generation.
+Unattached adults outside the same family and within eighteen years of each other can start courting at a tie of 5. Earn trust 1 with either person to offer an introduction. They marry after four days unless something intervenes. Below 2 they may call it off. At −4 even a marriage can end. Free beds, savings, policy and the ages of children affect the next generation. An expected child reserves a bed immediately. That reservation moves with the expectant parent. Call on the house to see which beds are spoken for.
 
 Start lessons from age 10 with trust 1. Four lessons change an adult’s trade. Two in the same trade before age 18 guide a child’s choice. Starting over loses previous lessons. A mentor in the trade at trust 2, a natural aptitude or the relevant skill and trait at 4 doubles a lesson. Most people retire at 70.
 
@@ -38,7 +38,7 @@ Each [calling](path.md) has a trade you can teach by demonstration for two lesso
 
 Visit **Long Cottage** to lease it for 8 coin or do the repairs with two wood and a cloth. Two beds are available for family. Build a loft for two more. A meal takes a main ingredient and optional seasoning. A seasoned meal leaves dinners you can pack for the road.
 
-Court an adult neighbour at trust 3. Take three different outings on separate days and reach trust 6 to propose. Bring a loaf and a cloth and leave room for any dependent children. You can also invite an established partner from another adventure. You can welcome a child from the parish on your own. With a partner you can plan for a baby in 21 days.
+Court an adult neighbour at trust 3. Take three different outings on separate days and reach trust 6 to propose. Bring a loaf and a cloth and leave room for any dependent children. Children who move in with your spouse join your family for life. You can also invite an established partner from another adventure. You can welcome a child from the parish on your own. With a partner you can plan for a baby in 21 days.
 
 Visit your children at ages 0, 3, 6, 10, 14 and 18 to start a new chapter each time. Earlier choices shape temperament. Missed chapters stay in the past. A grown child can work, move away and start a household. Use **Visit** on the child’s page for ordinary house calls, lessons and gifts.
 

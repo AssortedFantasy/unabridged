@@ -1,7 +1,7 @@
 // The cottage remains useful to single parents, widows and established
 // partners from the Firkin and Pair. Children share the village clock.
 import {houses,age,alive,adults,person,closeness,join,traits,bond,clamp,act,menu,oneOf,can,note,record,jobName,trades,jobs,make,name,whereabouts} from './common.mjs'
-import {vacancy,ready} from './sim.mjs'
+import {vacancy,bedsFor,dependants,ready} from './sim.mjs'
 import {phase} from './diary.mjs'
 import {privateScene,privacy,childWords} from './intimate.mjs'
 const home=act('Long Cottage')
@@ -92,11 +92,16 @@ function dates(c,add){
   for(const [i,[kind,title,line,skill]] of courting.entries())if(!f.dates.includes(i))date(add,'outing'+i,title,kind===p.nature?'A favourite. +2 trust.':'+1 trust.',()=>{
     f.dates.push(i);f.courted=f.day;bond(p,kind===p.nature?2:1);c.xp(skill,2);c.log(line)
   },{hours:3,disabled:f.courted===f.day?'Another day':''})
-  const kids=alive(f).filter(q=>q.parents.includes(p.id)&&q.h===p.h&&age(f,q)<18&&!q.parents.some(k=>k!==p.id&&person(f,k)?.h===p.h))
-  const busy=vacancy(f,6)-(f.bairn?1:0)<kids.length+1
+  const kids=dependants(f,p)
+  const busy=vacancy(f,6)<kids.length+bedsFor(p)
   if(f.dates.length>=3)date(add,'marry','Ask '+p.name+' to marry you','Move in together'+(kids.length?' with '+kids.length+' dependent children':'')+'. Exclusive while married.',()=>{
     f.spouse=p.id;p.spouse=true;f.vows++;f.weds++;f.walking=0;p.walking=false;p.h=6
-    for(const q of kids){q.h=6;q.ward=true;f.family.push(q.id)}
+    for(const q of kids){
+      q.h=6;q.ward=true
+      if(!f.family.includes(q.id))f.family.push(q.id)
+      if(!q.parents.includes(0))q.parents.push(0)
+    }
+    if(kids.length)c.mark('parent','Welcomed a child at Long Cottage')
     f.homeView='';c.mark('married','Married in the lane');c.give('villageRing')
     note(c,p.name+' stands beside you with a little nosegay of bog mint. You both take a bite out of the same loaf and turn the key together. The crowd has left you a path to the door exactly wide enough for two people holding hands.',true)
   },{cost:{bread:1,cloth:1},hours:4,disabled:p.trust<6?'Needs trust 6':busy?'Make room in the cottage first':c.done('inn:wedding')?'Already married at the Firkin':''})
@@ -123,7 +128,7 @@ export function bornAtHome(c){
 }
 function foster(c,add){
   const f=c.f
-  const free=vacancy(f,6)-Number(!!f.bairn)
+  const free=vacancy(f,6)
   const full=free<=0?'Make room first':alive(f).length>=30?'The lane is full':''
   if((f.spouse||housemate(c))&&!f.bairn)home(add,'expect','Plan for a baby','The midwife expects a new arrival in 21 days. Reserve a bed.',()=>{
     f.bairn=f.day+21;f.second=f.spouse
@@ -155,10 +160,15 @@ function child(c,add,p){
     p.played=f.day;bond(p,2);if(p.study)p.lessons=clamp(p.lessons+1,0,8)
     c.log(y<4?'A prolonged game involving the corner of a blanket and the spectacular reappearance of your face.':y<10?'You plot the course of a floating stick from the ditch at the bottom of the lane to the mouth of the Orr. It gets stuck under a hen.':'You go through the old rate book together looking for the year a whole year’s wages disappeared under the heading “Necessary repairs”.')
   },{hours:3,cost:{bread:1},disabled:p.played===f.day?'Already spent time today':''})
-  if(y>=18&&p.h===6)for(let h=0;h<6;h++)if(vacancy(f,h)>0)parent(add,'launch'+h,'Help move to '+houses[h],'An independent room and three coin to get started. Keep visiting.',()=>{
-    p.h=h;p.money+=3;bond(p)
-    note(c,p.name+' has a key of their own at '+houses[h]+'. For the first three weeks the fire is laid on both hearths by someone with the same early habit.',true)
-  },{hours:2,cost:{coin:3},group:'Leaving home'})
+  if(y>=18&&p.h===6){
+    const children=dependants(f,p)
+    for(let h=0;h<6;h++)if(vacancy(f,h)>=bedsFor(p)+children.length)parent(add,'launch'+h,'Help move to '+houses[h],
+      'An independent room and three coin to get started.'+(children.length?' Dependent children come too.':'')+(p.due?' Reserve a bed for the baby.':''),()=>{
+      p.h=h;p.money+=3;bond(p)
+      for(const q of children)q.h=h
+      note(c,p.name+' has a key of their own at '+houses[h]+'. For the first three weeks the fire is laid on both hearths by someone with the same early habit.',true)
+    },{hours:2,cost:{coin:3},group:'Leaving home'})
+  }
   if(y>=18&&trades[p.trade]&&p.trust>=5&&p.helped!==f.day)parent(add,'errand','Ask for help with errands','One delivery from their trade and a day’s pay.',()=>{
     p.helped=f.day;const id=trades[p.trade][5];c.give(id);c.give('coin',2)
     c.log('A knock and the familiar lift of the latch. “I got you the '+id+'. And there was change.”')
