@@ -134,6 +134,7 @@ export function weave(c,add) {
     n.trace=''
   })
   sing('learn','Practise','Read the rules and use a learned law in one breath.',()=>{f.page=true;c.log('One rule for each finger. On the thumb, a knot to remember by.')})
+  if(f.hand)return
   const id=mirror(t)
   if(id&&guest(f).includes(id)) dive('under'+id,'Sleep inside '+names[id]+'’s night','Carry the laws above into '+title[id]+'.',()=>begin(c,id))
   if(unique(t)===4&&count(f)>=2&&!f.nights.some(m=>m.id==='X'))dive('fifth','Take the fifth bed','Step out of the four nights.',()=>begin(c,'X'))

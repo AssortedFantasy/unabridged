@@ -1,0 +1,37 @@
+// Use the evidence spoken at dinner to find a compatible seating.
+// No state changes or jumps. Symbols in capitals are beats, @ is travel.
+import {top} from './thread.mjs'
+const steps=(...chunks)=>chunks.flat(Infinity).flatMap(row=>typeof row==='function'?row:row.split(/\s+/).filter(Boolean).flatMap(x=>
+  x.startsWith('@')?'go:'+x.slice(1):x==='rest'?'rest':/^[RGDT]+$/.test(x)?[...x].map(k=>'dream:beat'+k):'dream:'+x))
+const road='@green @woods @fell @sky @clock @veil @dmHouse'
+const rack='visitR route touch TTT peel GGG move2a RRR move5a GGG move1a RRR move3a dispatch carmine infant bundle'
+const kite='visitG launch hold skim rise hold DDD kerchief plunge hold plunge'
+const seat=c=>{
+  const a=top(c.f).table
+  const options=[0,1,2,3]
+  for(const x of options)for(const y of options)for(const z of options)for(const t of options) {
+    const p=[x,y,z,t]
+    if(new Set(p).size!==4)continue
+    if(a.clues.slice(0,a.hear).every(([who,where,role,yes])=>who<0?p[where]===role:((p[where]===role)!==(p[who]===0))===yes))return 'dream:seat'+p.indexOf(a.served.length)
+  }
+  throw Error('No compatible seating')
+}
+const dinner=['visitT granny TTT break smile TTT dine notes RRR steam',seat,seat,seat,seat,'check belly shut']
+const house=[
+  'visitR DDD RDR underD plan chalk towash draw tohall getwax jump RRR break putwax',
+  'tocot getmug jump RRR putmug toyard draw towash getkey jump putkey DDD break still',
+  'tocot draw toyard getcoal jump putcoal tooffice draw tocot getchild jump putchild tohall eviction'
+]
+const meet='RGTD fifth invite giveR giveT giveD giveG propose'
+const all=[road,rack,'send GTD keepR wake',kite,'touch RTD keepG wake',dinner,'books RGD keepT wake',house,'lease RGT keepD wake']
+const town='map readPlan penR plot0 plot1 plot2 penD plot6 plot7 plot8 penT plot4 penG plot3 plot5 charter epilogue close'
+export default [
+  {name:'Morning',steps:steps(all,'visitR RTR underT RGR underG RDR underD',meet,'hand DDD break step GGG break step TTT break step RRR break step',town),check:c=>c.has('dmStamp')&&c.done('dream:town')&&c.done('dream:child')},
+  {name:'Town beyond sleep',seed:127,steps:steps(all,'visitT',meet,'found wake',town,'brass rest @veil metlease mettouch @clock @sky @fell @woods @green @market metbooks chair @green @inn stamp'),check:c=>c.at==='dmHouse'&&c.done('dream:owner')&&c.done('dream:charter')},
+  {name:'Published',steps:steps(road,'school mrs brass bench makedmIvory',rack,'seal wake rest rest @veil @ink metseal portrait'),check:c=>c.f.portrait&&c.done('dream:tidy')},
+  {name:'The old lines',steps:steps(road,kite,'pass RTD keepG wake rest rest @veil @clock @sky metpass highline'),check:c=>c.at==='dmHouse'&&c.f.metpass},
+  {name:'Judgement',seed:53,steps:steps(road,dinner,'witness wake rest rest @veil @ink @still @court metwitness sentence'),check:c=>c.f.sentence},
+  {name:'A new home',steps:steps(road,house,'rail RGT keepD up wake rest rest @veil @ink @spire metrail tram'),check:c=>c.f.metrail&&c.at==='dmHouse'},
+  {name:'The botanist',steps:steps(road,rack,'send wake rest rest @veil @ink metsend plates'),check:c=>c.f.plates},
+  {name:'A learned law',steps:steps(road,'visitT GGG RGR underG learn threeG launch land up wake'),check:c=>c.f.learned.G&&!c.f.nights.length}
+]

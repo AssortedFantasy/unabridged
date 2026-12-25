@@ -1,0 +1,89 @@
+# The Fifth Bed
+
+Follow Houndfell up the Blue Stair to the Meridian, cross the Velvet Border and enter the **Sleepers’ Exchange**. Four people who grew up together have left the doors of their dreams open. You can visit any of them first. Help one through a night and see what they do differently in the morning.
+
+## Shaping a dream
+
+Each image you choose adds a beat. Only the last few beats matter. Making patterns takes no time. **Practise** opens the rules and lets you repeat any law you’ve learned in one action.
+
+| Beat | Sleeper | Three alike | Break the law |
+|---|---|---|---|
+| Rain | Lin | Water rises | Dry land |
+| Gull | Sash | Nothing weighs | Heavy as lead |
+| Tooth | Bram | Everything is food | Whole again |
+| Door | Noon | Edges meet | A perfect wall |
+
+- **Three alike** set a law in your current layer. It stays until you break it, set another or leave that layer. Breaking a law gives its opposite and clears the beats.
+- **Matching ends around a different middle** open the middle sleeper’s dream. Rain, gull, rain lets you sleep inside Sash’s night. Choose the new action before playing another beat.
+- **Three different beats** let you keep the missing fourth image for morning. Choose Keep. You can bring one thing out per night, even if you visit all four sleepers.
+- **Four different beats** open the fifth bed once you’ve changed two sleepers’ lives and woken up.
+
+All the laws above you still work, even opposites. If you want two powers at once, make the first in someone else’s dream, sleep inside the dream you want and make the second there. You can’t nest the same sleeper twice.
+
+**Wake one layer** returns to the previous sleeper, with their law and pattern intact. **Wake at the exchange** leaves all layers, takes seven hours and heals 10. Ordinary rest passes time inside a dream. Discoveries, completed tasks and promises stay with you. Unfinished races, place settings, boat positions and chalk doors reset when you leave their layer. You can revisit completed dreams for missed discoveries.
+
+## Connections
+
+Check the night ledger at the exchange. After an outcome, expect mail **12 hours after waking**. The journal names the meeting place. Visit even if you were elsewhere when the post arrived.
+
+Mrs Batt’s workbench turns a missing raindrop into two salt, a gull feather into two cloth, a night tooth into two ink or a door pin into two iron. It’s worth keeping one of each. Try the hedge knight’s brass key in the salt. If everyone escaped [Hare’s End](hall.md), ask Mrs Batt about a house that dreams.
+
+## Spoilers
+
+### Lin’s post
+
+Read Lin’s cap. The three boats need to lie on the diagonal from top left to bottom right in the order A, B, C. Currents wrap around. From the starting position, use the following four strokes.
+
+1. Gull law, bottom row right.
+2. Rain law, right column down.
+3. Gull law, middle row right.
+4. Rain law, left column down.
+
+Dispatch the post and follow the letter to the hatbox. Going inside tells Sal the truth. Sending the box away publishes the correspondence. Both lead to the Lettered Coast. Bring two coins for the publication.
+
+For Tam’s buttercup, feel along the whale and eat the nail with the tooth law.
+
+### Sash’s race
+
+The flags show allowed heights after applying your move and the wind. Starting at 3, **hold, skim, climb one, hold, plunge, hold, plunge** gets you home in 12 beats against 14. For Tam’s letter, stop just after the fourth gate, the blue lantern. Make a door law or break a gull law and catch the handkerchief. Pattern changes cost no race time.
+
+Give the girl the finish for a route from the Blue Stair to the exchange that costs a gull feather per trip. Land together to teach flying at the Velvet Border. Return to race new courses for one purse per day.
+
+### Bram’s dinner
+
+Bite the dish open with three teeth. Make rain and read the steam for all remaining statements. Seats change between visits. Aunt Butter alone lies. Suppose she sits at a particular seat, reverse every statement from that seat and take the others literally. If any two roles need the same seat, try a different Aunt Butter.
+
+Serve Aunt Butter the penny pie, the surgeon the tongue, the pig the milk and Bram the empty plate, in that order. Keep a tally and take back your last plate if the count falls to zero. A wrong check clears the plates without moving the guests.
+
+Give the bill to the dog to open a free clinic at the Cloth Market where night teeth pay for treatment. Preserve it for a hearing at the Last Court instead. For Tam’s name, examine grandmother’s teeth, make a tooth law and break it.
+
+### Noon’s inventory
+
+Start in another dream. Make a door law, play rain, door, rain and enter Noon’s night. That outer door will keep working. Pick up the chalk in the passage. Mark each destination, walk to the object, take it and use the chalk door. An ordinary walk returns the object to its room unless both gull and door laws hold.
+
+1. Mark the washhouse. Bring the wax house from the passage. Make rain and break it for dry land. Press the wax into the ash.
+2. Keep the mark. Bring the nursery mug and restore rain for suds.
+3. Mark the yard. Bring the soap key from the washhouse and open the coal hole. For Tam’s room, make and break a door law here. With the outer door still active you can open the floor.
+4. Mark the nursery. Bring the last coal from the yard and draw the child.
+5. Mark the rent office. Bring the paper lodger from the nursery and register her.
+
+Return to the passage. Extending the lease keeps the house at the Velvet Border. Giving up the site sends Noon to Twelve Towers, where a door pin pays your passage back to the exchange.
+
+### Tam Pepper
+
+Share the four childhood memories in the fifth bed and wake all four sleepers to new lives. Tam offers two permanent possibilities.
+
+- For a town on the other side of sleep, collect one missing thing of each kind across several mornings. Return to her with all four and set the boundaries.
+- To walk her into daylight, begin with Lin. Use rain, tooth, rain to enter Bram, then rain, gull, rain for Sash and rain, door, rain for Noon. Play all four different beats and take the fifth bed. Take her hand. As you climb, make and break three doors for Noon, three gulls for Sash, three teeth for Bram and three rains for Lin. Take a step after each break. Waking normally cancels the attempt safely.
+
+### Book of possible lives
+
+Either outcome opens Tam’s book at the exchange. Choose an ink and apply it to as many squares as you like. All edits are free. To claim the charter, fill in these rows.
+
+| West | Centre | East |
+|---|---|---|
+| Baths | Baths | Baths |
+| Roost | Kitchen | Roost |
+| Court | Court | Court |
+
+The Pillow stamp lets you return from the Fox and Firkin. You can still redraw the town, open each kind of street, hold a four-bridge river fair or gather the guild in a city with six markets.
