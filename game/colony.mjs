@@ -1,6 +1,7 @@
 // Sixpence off orchard. Crossovers via plot:first, colony:mint, :sisters,
 // :city / :home (Ivet), :step / :shade (buck), :flight / :sting (wasp),
-// :freight, :clear, :herd, :sail. Colony changes are local to the acre.
+// :freight, :clear, :herd, :sail. :swarm rules out :sisters and further
+// castes in exchange for double shifts. colonySkin is the discarded casing.
 // Program semantics in colony/trails. The public directory is in common.
 import {locations,start,small,stores,buy,need,blossom} from './colony/common.mjs'
 import {open,lab,labScene,march} from './colony/trails.mjs'
@@ -9,6 +10,7 @@ import {giants,giantScene} from './colony/giants.mjs'
 import {acre,acreScene} from './colony/acre.mjs'
 import {office,trade} from './colony/nest.mjs'
 import tests from './colony/replays.mjs'
+import {approach,underfoot,ground} from './colony/senses.mjs'
 
 function roads(c,add){
   const f=c.f, group='Travel'
@@ -16,7 +18,11 @@ function roads(c,add){
     add('small',f.visited?'Return to Sixpence':'Try on the tiny shoe',{group:'The lost shoe',hint:'Shrink to the size of an ant. Return through the coin whenever you wish.'},()=>{
       if(!f.visited){
         c.mark('small','Went through a hole in sixpence')
-        c.log('The shoe ought to fit a doll. Then it ought to fit a small child. Then you are standing in it, wondering what happened to the other one.\n\nAn ant with a leather dispatch case is waiting by your toe. “Her majesty sends her apologies. She forgets about feet. We have plenty of vacancies if you’re looking for work.”\n\nThe coin in the grass is a great round roof now. Your guide leads you down into the city beneath it.')
+        c.log(underfoot(c)+'\n\nTurn left. Turn left. Turn left.\n\nYou have been obeying the smell of a line in the soil. Each ant you meet runs her mouth against yours and adds something. Turn left. The last turn takes you under the coin.')
+        if(c.done('flora:nectar')){
+          c.f.bin.dew+=6
+          c.log('There is already a trace of the honey grounds on your skin. Before you reach the first chamber they have taken six measures of it.')
+        }
       }else c.log('The grass grows tall around you. On the other side of a pebble the traffic begins.')
       f.visited=true; f.menu='home';c.move('colonyNest')
     })
@@ -36,10 +42,11 @@ function roads(c,add){
 }
 
 export default {
-  id:'colony',title:'Sixpence',needs:['plot'],
+  id:'colony',title:'Sixpence',needs:['plot','path'],
   guide:{at:'orchard',text:'Step into the little shoe to run an ant city, race across a hoofprint and speak to the sleeping buck.'},
-  places:locations,
+  places:{...locations,colonyNest:{...locations.colonyNest,desc:ground}},
   items:{
+    colonySkin:{name:'Empty queen',tags:'armor shell insect',slot:'body',traits:{guard:3,haul:3,spirit:2},value:32,desc:'Translucent between the plates. Much of the weight lies behind the hips.'},
     colonySting:{name:'Sun tax needle',tags:'tool gold',slot:'tool',traits:{craft:2,focus:2},value:22,desc:'A gold point for the finest work. Turn grit into a gem at the mint.'},
     colonyCrook:{name:'Rosewood crook',tags:'tool wood',slot:'hand',traits:{wild:1,heart:2},value:14,desc:'Sign of the dairy. Dew columns haul one more drop.'},
     colonyDrop:{name:'Bottled rose dew',tags:'medicine flower extract',value:6,desc:'Drink anywhere for 12 health.'},
@@ -52,15 +59,15 @@ export default {
   init:()=>({...start(),grip:5}),
   scene(c){
     const f=c.f
-    if(c.at==='orchard'&&!f.visited)return 'A little left shoe by a silver coin. An ant keeps polishing it with a rag.'
+    if(c.at==='orchard'&&!f.visited)return approach(c)
     if(!small.includes(c.at))return
-    const note=challengeScene(f)||acreScene(c)||giantScene(c)||(c.at==='colonyNest'?labScene(f):'')
+    const note=challengeScene(f)||acreScene(c)||giantScene(c)||(c.at==='colonyNest'?labScene(c):'')
     const crew=f.plan&&f.plan.label+' · '+f.plan.left+' watches · '+f.plan.desc
     return [stores(f),crew,note].filter(Boolean).join('\n\n')
   },
   journal(c){
     const f=c.f
-    if(!f.visited||f.gifted)return
+    if(!f.visited||f.gifted||f.queenChoice==='swarm')return
     if(!small.includes(c.at)&&!f.brood)return
     return 'Sixpence in the Yearwood · '+(f.brood?'Hatching in '+f.brood.left+' watches. ':'')+
       (f.queenChoice?'Cross the buck’s eyelid in the warm forest.':f.memory?'Bring the date to the queen.':f.minted?'Print the date under the city.':

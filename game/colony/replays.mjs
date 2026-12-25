@@ -10,6 +10,9 @@ const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right
 const feather=['go:green','flora:look','flora:groups','flora:groupanimal','flora:pickFeather',start.slice(1)]
 const resin=['go:green','go:woods','flora:look','flora:pickPitch','go:green',start.slice(1)]
 export default [
+  {name:'The last spring',steps:[mint.slice(0,8),p('restore ladder queen swarm shed back run1')],check:c=>c.has('colonySkin')&&c.done('colony:swarm')&&c.f.miles===3},
+  {name:'Winter detail',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,p('orders col0 line0 rewrite ifany dopatrol back run4')],check:c=>c.f.wins===1},
+  {name:'Borrowed time',steps:['path:past','path:pastmill','path:traincraft','path:takeclock',start,p('nursery kid3 seal run1')],check:c=>c.f.workers.length===4},
   {name:'Glider relay',steps:[feather,red,p('thread works buildwall back trade outfit planfeather contracts job4')],check:c=>c.f.miles>=8&&!c.f.plan&&c.has('gem',3)},
   {name:'Keep the gate',steps:[resin,p('trade outfit planresin orders col0 autogrit col1 autogrit back contracts job0')],check:c=>c.f.wins===1&&c.f.alarm===0},
   {name:'Flag line',steps:[resin,p('trade outfit planresin orders col1 line0 rewrite ifany dosignal all col2 autosilk back contracts job2')],check:c=>c.f.flag&&c.has('ink',2)},

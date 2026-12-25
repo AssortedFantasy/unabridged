@@ -19,6 +19,14 @@ Under **Lay scent trails**, select a column. Each free worker reads up to five r
 
 Under **Open the freight office**, each contract forecasts exactly four watches with your current programs. Change the programs or the starting position until the contract is available. The contract runs those watches itself. A request to add goods measures the net change after all spending and raids.
 
+### The human memory
+
+Your [past and calling](path.md) affect the same scent orders. A siege veteran’s first guard adds two shields. A millwright gets one extra unit from the first successful recipe after a guard order. An explorer earns a grit for landing two different kinds of cargo in a watch. A character who lost the harvest brings in dew with leaf whenever dew falls below four.
+
+With the red flag up, waiting workers in a wedding singer’s colony add two defence each. The disgraced clerk can hide the stores from a raid with that flag. After eight recorded deeds, put your name on the cloth at the aperture to raise or lower the flag directly before a march.
+
+Check Sixpence for your trade’s current effect before taking a contract. A joiner pays one less leaf per batch, a river guide returns every load immediately in rain, and a maker of small hours hatches a cocoon in one watch. The forecast includes your calling.
+
 ### Work crews
 
 Choose **Bring in goods or make armour**, then **Organise a work crew**. Commit one full-sized material for the next four watches, including freight contracts. The crew’s strength is fixed when you issue the order. Replacing the crew ends the previous order.
@@ -68,7 +76,9 @@ The red ants accept these rulings in order.
 - Smoke, thyme, pear
 - Ash, thyme, smoke, pear
 
-Ask the engraver how to mint a year and print the date. Take it to the queen and decide permanently whether Ivet stays or returns to the bakery. The colony continues either way.
+Ask the engraver how to mint a year and print the date. Take it to the queen. Keeping Ivet gives an extra pearl at dusk. Returning her to the bakery gives an extra cap per worker batch. Either choice permits the meeting in the tear.
+
+**Feeding Ivet to the workers is irreversible.** The colony runs two passes through the roll per watch, but you can never hatch or molt a column again. Prepare your workers first. You can take the discarded shell as armour. The sisters’ meeting and the post at Mallow End become impossible.
 
 ### The sleeping buck
 
@@ -77,3 +87,4 @@ From the cut face or linen quarter enter the warm forest. Spring on the first in
 Ask the buck why he stands still. Rig a bridle for a ride to the Red Cantons, or wind the cellars and teach his shadow to walk for a spring you can visit once per watch. This choice is permanent.
 
 After choosing Ivet’s future, cross the eyelid. Hold out a hand, call through the water and break a crumb. Send a letter from the tear to open a post at Mallow End. After your first harvest, trade one Gourd honey there for a gem and two Ink.
+

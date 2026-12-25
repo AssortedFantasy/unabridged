@@ -155,6 +155,13 @@ const parade=[
 function eye(c,add){
   const f=c.f, group='The island in the tear'
   add('lash','Walk down the lash',{group:'Travel'},()=>{c.move('colonyEar'); c.log('Your hands dry on the warm skin of the ear.')})
+  if(f.queenChoice==='swarm'){
+    if(!f.watched)add('last','Watch the girl go by',{group,hours:0},()=>{
+      f.watched=true
+      c.log('She bends, takes the coin and goes on down the lane. It is late now. She never looks up at the house. There is nothing in the world to tell her there should have been two of them.')
+    })
+    return
+  }
   if(!f.queenChoice){
     add('read','Read the inverted figures',{group,hours:0},()=>{
       c.log('You can make out two girls, a baker, a loaf split down the middle. The date stamped on the coin overhead is the key. Find its fragments and take them to the engraver under the city. The queen must choose a future before you can reach into it.')
@@ -185,6 +192,7 @@ export function giantScene(c){
   if(c.at==='colonyHide'&&!f.ear)return 'Climb '+f.ridge+'/9 · grip '+f.grip+'/5 · anchor '+(f.pin||0)+' · '+beat[f.wind]+' now.\n\nInbreath +1, tick bite costs one grip, still air, shiver −3, outbreath −1. Rest or anchor to ignore a beat.'
   if(c.at==='colonyEar'&&f.echoes.length<3)return dream[f.echoes.length][0]+'\n\nYour reply · '+(f.notes.join(' → ')||'silence')
   if(c.at==='colonyDeep'&&!f.bells)return 'Cellar '+f.next+' · target '+bells[f.notesDone.length]+' · '+(f.reverse?'down':'up')+' · '+(4-f.lift.length)+' jumps left. The dial wraps between 16 and 0.'
+  if(c.at==='colonyEye'&&f.queenChoice==='swarm')return 'A girl walks upside down on the water. A loaf in a cloth bag. An empty house.'
   if(c.at==='colonyEye'&&f.queenChoice&&parade[f.parcels.length])return parade[f.parcels.length][0]
 }
 export const giants=(c,add)=>({colonyEar:ear,colonyHide:climb,colonyDeep:deep,colonyEye:eye})[c.at]?.(c,add)

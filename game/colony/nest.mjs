@@ -3,6 +3,7 @@
 import {need,collect,buy,unlock} from './common.mjs'
 import {pulse,recordWatch} from './trails.mjs'
 import {fieldTrade,outfit} from './aperture.mjs'
+import {aftermath,signature} from './senses.mjs'
 const commissions=[
   ['Build the dry road','Bring back at least 6 grit in four watches.',{grit:6},{wood:4,rope:1},
     'The road opens with a race between two old men on sledges. A week later the winner is still trying to stop.'],
@@ -15,19 +16,19 @@ const commissions=[
   ['A moving day','Make 8 loaded returns, keep the raiders out and finish with the red flag down.',{trips:8,safe:1,quiet:1},{gem:3},
     'One by one, the little houses go trundling by. There are hoots from every window. You have moved a whole town.']
 ]
-function audit(f,i){
+function audit(c,f,i){
   const draft=JSON.parse(JSON.stringify(f))
-  for(let n=0;n<4;n++)pulse(draft)
+  for(let n=0;n<4;n++)pulse(draft,c)
   const values={safe:Number(draft.alarm===f.alarm),flag:Number(draft.flag),quiet:Number(!draft.flag),trips:draft.miles-f.miles}
   return Object.entries(commissions[i][2]).map(([k,v])=>[k,values[k]??(draft.bin[k]-f.bin[k]),v])
 }
 function freight(c,add){
   const f=c.f, group='Four-watch runs'
   for(const [i,[name,goal,,reward,msg]] of commissions.entries())if(!f.jobs.includes(i)){
-    const score=audit(f,i)
+    const score=audit(c,f,i)
     add('job'+i,name,{group,hours:4,hint:goal+' Earn '+Object.entries(reward).map(([k,n])=>n+' '+c.item(k).name).join(', ')+'.',
       disabled:need(score.some(([,n,t])=>n<t),'Forecast · '+score.map(([k,n,t])=>k+' '+n+'/'+t).join(', '))},()=>{
-      for(let n=0;n<4;n++)pulse(f)
+      for(let n=0;n<4;n++)pulse(f,c)
       recordWatch(c)
       f.jobs.push(i)
       for(const [k,n] of Object.entries(reward))c.give(k,n)
@@ -44,6 +45,7 @@ function freight(c,add){
 }
 function sovereign(c,add){
   const f=c.f, group='On the throne'
+  if(aftermath(c,add))return
   if(!f.origin)add('shoe','Ask for the other shoe',{group},()=>{
     f.origin=true
     c.log('“You found a shoe?” The queen turns up one of her feet, then the next, then the next. Only one of them has a shoe. “Oh. I was expecting another four.”\n\nShe gives you the small remaining boot. On the sole is the name Ivet, written in a child’s hand. “Go to the mint under the town,” she says. “Find out what I used to buy.”')
@@ -57,7 +59,7 @@ function sovereign(c,add){
   if(f.memory&&!f.queenChoice)for(const [k,label,msg] of [
     ['city','Keep the crown in Sixpence','“My sister knows the way here now. I would quite like her to see the nursery.” The queen puts a twig through a fold in her dress to hold her train up. “It is a frightful mess.”'],
     ['home','Arrange a return to the bakery','“It has been years since I made anything with my own hands.” The queen measures her wrist against the hole in the coin. It fits through very easily. “Of course it will be smaller on the other side.”']
-  ])add(k,label,{group,hint:'Permanent. Finish Ivet’s story in a tear on the buck’s eyelid. The colony keeps working.'},()=>{
+  ])add(k,label,{group,hint:'Permanent. Finish Ivet’s story in a tear on the buck’s eyelid. '+(k==='city'?'One extra pearl each dusk.':'Worker gardens make an extra cap per batch.')},()=>{
     f.queenChoice=k; c.mark(k,k==='city'?'Asked Ivet Lark to stay':'Found a road home for the queen')
     c.log('“Oh, I know who I was.” She looks up at the roof of her country. “I was going for a loaf. It was a new coin, still warm from the mint. There was a hole and a voice coming out of the hole. I put my eye to it.”\n\n'+msg)
   })
@@ -75,6 +77,7 @@ export function office(c,add){
 export function trade(c,add){
   const f=c.f, pay=buy(c,add), group='The aperture'
   fieldTrade(c,add)
+  signature(c,add)
   if(c.has('bread'))add('crumb','Feed the city a crumb',{group,cost:{bread:1},hint:'Four leaf and two dew.'},()=>{
     collect(f,{leaf:4,dew:2});c.log('The crust falls slowly enough for two generations of weevils to watch it come down.')
   })
