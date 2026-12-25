@@ -10,6 +10,8 @@ const keeper=[kitchen,w('pagehearth'),stoke,stoke,stoke,w('pageice loadgrub load
 const station=[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')]
 const tagged=[dock,w('pantry pageice loadgrub loadblocks toYard bone rope leave')]
 export const tests=[
+  {name:'Sunday finds food on a full sledge',steps:[dock,w('pantry pageice loadgrub loadgrub loadblocks loadblocks loadblocks toYard dogs bone bone kennel toCamp stoke pageice toYard fetch')],check:c=>c.f.bag.grub===5&&!c.f.stashes.winterYard.grub},
+  {name:'The last heat goes over the ice',steps:[dock,w('pantry ovenoff pageice pack12 inviterem toYard'),'wait'],check:c=>c.f.watch===1&&c.f.crew.oss.still&&c.f.mate==='rem'},
   {name:'Open the new station',steps:station,check:c=>c.done('winter:station')&&c.done('winter:family')&&c.has('winterSeal')&&c.f.shadowOnly},
   {name:'A living keeper can speak for herself',steps:[station,w('back hear votechart hear voteno hear voteask hear votetree hear votebaby')],check:c=>c.f.theftChoice==='ask'&&c.f.caseChoice==='tree'&&c.f.nameChoice==='baby'},
   {name:'Bring Leven home after the shadows meet',steps:[station,w('back pageice pack6 toYard toGulf landing rope pagetable land')],check:c=>c.done('winter:ashore')&&!c.f.shadowOnly},

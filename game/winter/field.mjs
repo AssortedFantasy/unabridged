@@ -1,4 +1,4 @@
-import {keys,ready,name,hands,friend,hired,trust,weather,fronts,load,cap,watchText,addHeat,settled} from './base.mjs'
+import {keys,ready,name,hands,friend,hired,trust,weather,fronts,load,cap,watchText,addHeat,settled,awayBill} from './base.mjs'
 
 const sites={
   Camp:['The Oatcake','What was the best cabin lies on its side. Everything small and precious has rolled into the deep end. A length of stovepipe comes out of the captain’s window.'],
@@ -42,11 +42,12 @@ export const fieldText=c=>{
   if(c.at==='winterCamp')return [
     'Draw '+f.packing+' heat on departure. '+(f.escort?name(f.escort)+' will come.':'Travelling alone.')+' Warmth 2 saves one per crossing.'+(f.dogs?'':' Take food for the dogs.'),
     'Packed '+load(f)+'/6 · '+(loadText(f.bag)||'empty')+' · capacity on ice '+capacity(f,f.escort)+'.',
+    awayBill(f,true),
     cacheText(c),
     f.tuned.length<3?'Sight from the summit above the Garden and at open water beyond the Yard.':'',
   ].filter(Boolean).join('\n')
   const cache=f.stashes[c.at]
-  return watchText(f)+'\nSledge '+load(f)+'/'+size(f)+' · '+(loadText(f.bag)||'empty')+' · '+f.warmth+'/'+MAX+' warmth'+(f.mate?' · '+name(f.mate):'')+(f.dogs?' · six dogs':'')+(cache&&total(cache)?'\nOn the ice: '+loadText(cache):'')+'\nAt camp: '+f.heat+' heat, '+f.blocks+' blocks, '+f.grub+' food.'+(f.line&&c.at==='winterGulf'?'\n'+lineText(f.line):'')
+  return watchText(f)+'\nSledge '+load(f)+'/'+size(f)+' · '+(loadText(f.bag)||'empty')+' · '+f.warmth+'/'+MAX+' warmth'+(f.mate?' · '+name(f.mate):'')+(f.dogs?' · six dogs':'')+(cache&&total(cache)?'\nOn the ice: '+loadText(cache):'')+'\nAt camp: '+f.heat+' heat, '+f.blocks+' blocks, '+f.grub+' food.'+(settled(f)?'':'\n'+awayBill(f,false))+(f.line&&c.at==='winterGulf'?'\n'+lineText(f.line):'')
 }
 const here=c=>c.at.slice(6)
 export function unload(c,panic=false) {
@@ -159,10 +160,15 @@ function yard(c,add) {
       f.cross=true;c.log('You sink one end into a great canine tooth. The other goes round a horn of rock which is much the same size and colour.')
     })
   }
-  if(f.dogs&&!f.copper)add('kennel','Let Sunday lead',{hint:'Look for the old kennel.'},()=>{
+  if(f.dogs&&!f.copper)add('kennel','Let Sunday lead',{hint:'Look for the old kennel. Any stores that won’t fit stay tagged here.'},()=>{
     f.copper=true
     c.log('Three times round the yard and straight down a hole. There is a brass wheel in here, a little frozen rug with LEVEN on it, and food enough to last one dog a year. The wheel will drive the horizon glass at camp.')
-    fill(f,'grub',5)
+    const left=5-fill(f,'grub',5)
+    if(left){
+      const cache=f.stashes[c.at]??={}
+      cache.grub=(cache.grub||0)+left
+      c.log('You tag '+left+' spare servings and leave them under the brass wheel’s old cover.')
+    }
   })
 }
 function garden(c,add) {

@@ -15,6 +15,8 @@ At each watch change the crew work, the camp pays heat against the weather, and 
 
 ### Sledge travel
 
+Check **If still away at the next change** before setting off. This forecast subtracts the heat you plan to draw and takes your companion off duty. They still eat. On the ice the same forecast updates as each watch passes. Returning before the change puts the crew and your unloaded stores back to work.
+
 On the Sledge party screen, choose how much heat to draw when leaving. You can pack six supplies at camp, up to three of any kind. Extra capacity from runners, dogs and a companion is for finds on the ice. Pack a block for four extra warmth and food for the dogs. Companions leave their jobs while away. Bell adds three warmth, Noll guides through winds, Rem sees through clouds and Oss saves materials. Warmth gear of at least two or the sealskin coat helps every crossing. Mark both ends of a route to cut the cost.
 
 The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. If stranded, follow the rescue line from anywhere. Your load stays where you left it. Find tagged stores in your journal or on the Sledge party screen. If a mixed cache won’t fit, choose which goods to recover first. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
@@ -31,11 +33,11 @@ Coal, copper and steel from [the Stone Register](stone.md) supply the stove and 
 
 ### Bring everyone through
 
-One reliable start is the horizon glass, both starting loaves donated, a snow wall and a tide trap. With the original duty roster left in place at camp, you can wait out the night. Avoid even voluntary amber sleep for the farthing sun, worth two extra warmth on every trip.
+One reliable start is the horizon glass, both starting loaves donated, a snow wall and a tide trap. With the original duty roster left in place at camp, you can wait out the night. For the farthing sun, reach dawn before sailing and avoid even voluntary amber sleep. It adds two warmth on every trip.
 
 For early sailing, complete all three lifeboat jobs, scout the Gulf at flood or with Noll, or restore the lamp. Gain two signatures by talking privately to awake hands. After dawn you can call the ferry without repairs. Either way, wake all four. A permanent station is also possible after dawn with the lamp, two aligned stars and three signatures. Both forms of relief end food and heat bills.
 
-Find the sounding book on Split Tooth before the chart hearing, or amend the record later. Hear Noll’s confidence for another peaceful solution. Bring two food to the Yard to recruit the dogs, then let Sunday lead for tracking gear. At the Gulf, catch the whale line and try **Haul hard, Take a turn, Pay out, Brace, Brace, Haul hard, Pay out, Take a turn**. Return to the Garden for black bees. Plant a Garden cutting in the forest for another way to read the dial.
+Find the sounding book on Split Tooth before the chart hearing, or amend the record later. Hear Noll’s confidence for another peaceful solution. Bring two food to the Yard to recruit the dogs, then let Sunday lead for tracking gear and five servings. Any that won't fit stay tagged at the Yard. At the Gulf, catch the whale line and try **Haul hard, Take a turn, Pay out, Brace, Brace, Haul hard, Pay out, Take a turn**. Return to the Garden for black bees. Plant a Garden cutting in the forest for another way to read the dial.
 
 ### The other fires
 

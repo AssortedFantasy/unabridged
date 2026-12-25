@@ -148,6 +148,30 @@ export function tally(f) {
   return result
 }
 export const mouths=f=>f.watch%2?awake(f).length+1:0
+// Use the same bill for planning a sledge trip and for the actual change
+// of watch. In particular, a hand out on the ice is still fed but cannot
+// fish, chop or stoke the fire.
+function bill(f){
+  const t=tally(f)
+  const grub=f.grub+t.fish-mouths(f)
+  let blocks=f.blocks+t.cut, heat=Math.min(cap(f),f.heat+t.lamp)-cold(f)
+  const gain=cooks(f),target=goal(f)
+  let used=0
+  while(target&&heat<target&&blocks>0){heat+=gain;blocks--;used++}
+  const soot=f.soot+(f.flue==='tight'?used:0)
+  const cough=used&&f.flue==='tight'&&soot>=3
+  if(cough)heat-=3
+  const shortage=heat<0||grub<0
+  const sleeper=shortage&&(f.order.find(k=>ready(f,k)&&f.mate!==k)||f.mate)
+  return {t,grub,blocks,heat,soot,cough,shortage,sleeper}
+}
+export function awayBill(f,depart){
+  if(settled(f)||depart&&f.heat<f.packing)return ''
+  const plan=depart?{...f,mate:f.escort,heat:f.heat-f.packing}:f
+  const {grub,blocks,heat,cough,shortage,sleeper}=bill(plan)
+  return 'If still away at the next change · '+Math.max(0,Math.min(cap(f),heat))+' heat, '+blocks+' blocks, '+Math.max(0,grub)+' food.'+
+    (cough?' The pipe blows.':'')+(shortage?' '+(heat<0?'No heat.':'Short rations.')+' '+(sleeper?name(sleeper)+' will fall into amber sleep.':'You risk 3 health.'):'')
+}
 export function budget(f) {
   const t=tally(f)
   return 'Heat '+f.heat+'/'+cap(f)+' · '+f.blocks+' blocks · '+f.grub+' food · '+f.scrap+' scrap · '+f.canvas+' sailcloth\n'+(settled(f)?
@@ -159,39 +183,25 @@ export function watch(c) {
   if(settled(f)) {
     addHeat(f,f.station?3:1)
   } else {
-    const t=tally(f)
-    const gain=cooks(f)
+    const {t,grub,blocks,heat,soot,cough,shortage,sleeper}=bill(f)
     f.ribs=t.ribs
-    fuel(f,t.cut); meals(f,t.fish); addHeat(f,t.lamp)
-    const eat=mouths(f)
-    const hungry=eat>f.grub
-    f.grub=Math.max(0,f.grub-eat)
+    f.blocks=blocks;f.grub=Math.max(0,grub);f.soot=soot
     for(const k of t.sleep) f.crew[k].tired=0
     for(const k of t.work) f.crew[k].tired++
-    let loss=cold(f)
-    let used=0
-    let heat=f.heat-loss
-    if(goal(f)) while(heat<goal(f)&&f.blocks>0){
-      heat+=gain; f.blocks--;used++
-    }
-    if(used&&f.flue==='tight'){
-      f.soot+=used
-      if(f.soot>=3) {
-        f.soot=0;f.flue='normal';heat-=3
-        notice(c,'The stovepipe blows off with a soft cough. Three heat lost, damper reset. Everything tastes of soot.')
-      }
+    if(cough){
+      f.soot=0;f.flue='normal'
+      notice(c,'The stovepipe blows off with a soft cough. Three heat lost, damper reset. Everything tastes of soot.')
     }
     f.heat=Math.max(0,Math.min(cap(f),heat))
-    if(heat<0||hungry) {
-      const k=f.order.find(k=>ready(f,k)&&f.mate!==k)||f.mate
+    if(shortage) {
       const why=heat<0?'The stove goes out.':'There is too little to go round.'
-      if(k) frost(c,k,why)
+      if(sleeper) frost(c,sleeper,why)
       else {
         c.log(why+' Alone at the hearth, you wake with a start and beat a little life into your feet. Lose 3 health.')
         c.hurt(3)
       }
     }
-    if(f.oven==='high'&&f.heat>=10&&f.quilt&&t.sleep.length&&!hungry) {
+    if(f.oven==='high'&&f.heat>=10&&f.quilt&&t.sleep.length&&grub>=0) {
       const grumpy=t.sleep.find(k=>f.crew[k].trust===-2)
       if(grumpy){trust(f,grumpy);c.log(name(grumpy)+' pulls back the curtain on the bunk. “I might be good for a shift.”')}
     }
