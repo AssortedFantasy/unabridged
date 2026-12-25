@@ -13,7 +13,7 @@ Brush at least three trenches on the same layer. Read the observations in the fi
 - Dating opens both the living layer and the next page. You can go deeper immediately. Older foundations can solve problems in younger cities.
 - **Up to the Cutting** leaves a living layer with your progress intact. Walking, resting and leaving the dig advance ordinary time. None of the five crises deteriorate while you’re away.
 
-The first foundation you save on each side rises automatically. In the Unbuilt Town, visit a street to switch which era supplies its public services. Once a household moves in, it stays even if you change the buildings. The town charter needs four occupied streets drawn from at least three eras, all six services and three households.
+The first foundation you save on each side rises automatically. In the Unbuilt Town, check a street’s hint in the square to see alternative buildings and their services. Visit that street to switch which era supplies its public services. Once a household moves in, it stays even if you change the buildings. The town charter needs four occupied streets drawn from at least three eras, all six services and three households.
 
 ## Connections
 
@@ -44,6 +44,8 @@ Record all twenty sections to finish **Twenty Windows**. Take it and one ink to 
 **Dogs of Gann.** Gather six scents across the four districts. Use milk, fur, fennel for the households. Use blood, smoke, fennel for the wounded. Use fur, fish, fennel for the dogs. Present each pass at the north gate. Watch Hare in the west to arrange a separate peace by hound or forgery. A signed river treaty gives the households a shortcut. Leading the herd through the gorge gives the wounded one too.
 
 **Both banks of the sky.** SU is fishing, EI fire and YO the right to call back the lost. Speak at the stone pool for Stone or the reed tower for Reed. Record all four sections or make a flute at the reed pool to speak there for both. Share YO to add a fifth building to the town. Speak all three at the reed pool to save every foundation immediately. Seal the permanent terms at the stone tower.
+
+Exclusive rights can supply extra services in town. Meet the interpreters at the stone tower, even after sealing. Invite them to choose names and trace those names on the Low Harbour steps in the city in a pot. Each right held by one bank alone adds a service to that bank’s buildings from **Both banks of the sky**. SU adds food, EI heat and YO roads. Stone supplies the Lamp school and Interpreter’s stair. Reed supplies the Wind orchard and Rain fishery. For example, giving Stone the fishing makes the Interpreter’s stair a source of food as well as roads and beds.
 
 **The way to summer.** With all four records, meet the midwife in the west, answer the heartbeat and lead north. Shoe the foot with your knife, lead south to the gorge, then east to the sea. Catch the calf. Teaching it the song gives the households a road to Brackenford Green. Letting it roam gives them one to Ibis Gate.
 

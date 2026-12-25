@@ -23,6 +23,13 @@ export function waterScene(c,q) {
 
 export function water(c,q,a) {
   const f=c.f,v=f.flow
+  if(q===0&&f.name&&!f.paint)a('paint','Trace the twins’ names on the harbour steps','Carry exclusive treaty rights into the Unbuilt Town. Stone buildings stand north and west, Reed east and south.',()=>{
+    f.paint=true
+    c.log('Water is painted on the step below Sky. The letters are the height of a child. Farther up, Sky is below Water. Up and up the steps they go, changing places every summer, the letters getting smaller and neater until they are very old indeed.')
+    const terms=f.phrase.flatMap((owner,i)=>owner===2?[]:[['Stone','Reed'][owner]+' brings '+['food','heat','roads'][i]])
+    c.log(terms.length?'Under the last two names you find the treaty, copied into the harbour dues. In the Unbuilt Town each bank owes the same services wherever you raise one of its buildings. '+terms.join('. ')+'.':'Under the last two names you find the treaty, copied into the harbour dues. Beside each right, a pair of thumbprints in the same small space. No bank owes a service on its own.')
+    c.xp('lore',2)
+  },1,'The river twins')
   if(!f.tide){
     function send(id,k,n,desc) {
       a(id,'Send '+n+' to '+short[k],desc,()=>{

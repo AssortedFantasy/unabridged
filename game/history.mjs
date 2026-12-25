@@ -3,6 +3,8 @@
 // treaty, both, calf, five, report, charter, guests, map, last.
 // Civic exports: hsBook, hsClay/hsShard, hsCaptain, hsCollar, hsFlute,
 // hsStone, hsTrowel, hsStamp, hsMap, hsMinute.
+// The interpreters’ names travel from sky to water. Tracing them sets
+// f.paint, so the bank recorded in f.phrase supplies that right in town.
 import { layers, room, title, banks, bit, cut, town } from './history/layers.mjs'
 import { dig, digScene, surface, external } from './history/dig.mjs'
 import { post, postScene } from './history/post.mjs'
@@ -100,11 +102,13 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.hired)return
-    if(f.last)return f.letter?undefined:'At the Meridian, check for mail from Tan’s hand.'
+    const twins=f.name&&!f.paint?'Trace the interpreters’ names on the Low Harbour steps in the city in a pot.':''
+    if(f.last)return [!f.letter?'At the Meridian, check for mail from Tan’s hand.':'',twins].filter(Boolean).join(' ')
     const waiting=layers.filter((_,i)=>i<f.open&&!(f.finished&bit(i))).map(l=>l.name)
     const text=['The Cutting at the Meridian · '+f.open+'/5 layers dated.']
     if(f.open<5)text.push('Record three sections of '+layers[f.open].soil.toLowerCase()+' and interpret them.')
     if(waiting.length)text.push('Living layers still in crisis · '+waiting.join(', ')+'.')
+    if(twins)text.push(twins)
     if(f.works.some(Boolean)&&!f.charter)text.push('On the stair raise four streets, attract three households and sign a town charter.')
     if(f.finished===31)text.push(!f.report?'Give Tan the account of the Reversal.':f.settled!==31?'Bring all five households to the unbuilt town.':f.charter?'Open the last parcel in the square.':'')
     return text.join(' ')

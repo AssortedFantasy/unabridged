@@ -19,9 +19,17 @@ const district=[
   ['Against the south wall an orchard of pale little blades is beginning to flower.','Clouds of flies hang like silver fog above the sleeping platforms.','Through the arch you can see the afternoon of a different day.','Four crib-sized hollows in the grass. A human child could sail a boat in one.']
 ]
 const text=s=>[...s].map(k=>names[k]).join(' + ')
-const goods=(d,q)=>d<0?'':serves[d][q]
+function goods(f,d,q){
+  if(d<0)return ''
+  let services=serves[d][q]
+  if(d===3&&f.paint){
+    const bank=q===0||q===3?0:1
+    for(const [i,right] of f.phrase.entries())if(right===bank&&!services.includes('FHR'[i]))services+='FHR'[i]
+  }
+  return services
+}
 const root=(d,q)=>d<0?'bare ground':layers[d].works[q]
-const describe=(d,q)=>root(d,q)+(d<0?'':' · '+text(goods(d,q)))
+const describe=(f,d,q)=>root(d,q)+(d<0?'':' · '+text(goods(f,d,q)))
 const people=[
   {
     name:'The night porters', pair:'RV', job:'Run a sorting round', to:'quay', give:'coin',n:5,
@@ -50,7 +58,7 @@ const people=[
     work:'The children empty their pockets of leaves and choose a few sweet ones for you.'
   }
 ]
-const publicGoods=f=>f.roots.map((d,q)=>goods(d,q)+(f.annex&&f.annex[1]===q?goods(...f.annex):''))
+const publicGoods=f=>f.roots.map((d,q)=>goods(f,d,q)+(f.annex&&f.annex[1]===q?goods(f,...f.annex):''))
 const missing=f=>keys.filter(k=>!publicGoods(f).join('').includes(k))
 const settled=(f,i)=>!!(f.settled&bit(i))
 const active=f=>people.filter((_,i)=>settled(f,i)).length
@@ -72,8 +80,8 @@ export const place={
 
 export function townScene(c) {
   const f=c.f
-  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(d,q))
-  if(f.annex)lines.push('Shared · '+banks[f.annex[1]]+' · '+describe(...f.annex))
+  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(f,d,q))
+  if(f.annex)lines.push('Shared · '+banks[f.annex[1]]+' · '+describe(f,...f.annex))
   if(f.street>=0){
     const q=f.street,d=f.roots[q]
     lines.push(banks[q]+' · '+(d<0?'The wind comes straight up through the floor.':district[d][q]))
@@ -159,13 +167,13 @@ export function townActions(c,a) {
   },0,'Travel')
   if(q>=0) {
     for(let d=0;d<5;d++)if(built(f,d,q)&&f.roots[q]!==d){
-      a('raise'+d,'Raise '+root(d,q),text(goods(d,q))+'. Replaces the main building.',()=>{
+      a('raise'+d,'Raise '+root(d,q),text(goods(f,d,q))+'. Replaces the main building.',()=>{
         f.path=[]
         if(f.annex&&f.annex[1]===q&&f.annex[0]===d)f.annex=[f.roots[q],q]
         f.roots[q]=d
         c.log(district[d][q])
       },1,'Foundations')
-      if(openAnnex(f)&&!(f.annex&&f.annex[1]===q&&f.annex[0]===d))a('annex'+d,'Share '+root(d,q),text(goods(d,q))+'. Moves the shared building here.',()=>{
+      if(openAnnex(f)&&!(f.annex&&f.annex[1]===q&&f.annex[0]===d))a('annex'+d,'Share '+root(d,q),text(goods(f,d,q))+'. Moves the shared building here.',()=>{
         f.path=[]
         f.annex=[d,q];c.log('The landings rise by half a step. There is a new front door between floors. '+district[d][q])
       },1,'Shared rights')
@@ -197,7 +205,7 @@ export function townActions(c,a) {
     },1,'Family roads')
     return
   }
-  for(let i=0;i<4;i++)a('street'+i,'Visit '+banks[i]+' Street','Choose among '+layers.filter((_,d)=>built(f,d,i)).length+' surviving foundations.',()=>{
+  for(let i=0;i<4;i++)a('street'+i,'Visit '+banks[i]+' Street',layers.flatMap((_,d)=>built(f,d,i)&&f.roots[i]!==d?[describe(f,d,i)]:[]).join('. ')||'No other foundations here yet.',()=>{
     f.street=i;c.log(banks[i]+' Street. '+(f.roots[i]<0?'Unbuilt.':district[f.roots[i]][i]))
   },0,'Streets')
   for(let i=0;i<5;i++)if(f.finished&bit(i)&&!settled(f,i)){

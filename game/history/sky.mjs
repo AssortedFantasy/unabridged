@@ -36,6 +36,10 @@ export function skyScene(c,q) {
 
 export function sky(c,q,a) {
   const f=c.f
+  if(q===3&&!f.twin)a('siblings','Meet the two interpreters','Why do they speak with the same voice?',()=>{
+    f.twin=true
+    c.log('There are little cuts in the back of the girl’s robe where the boy is still sewn to her. “At home,” she says, “I go first through the door. We live on the other bank in summer and then he goes first.”\n\nThe two nations have been meeting by night for at least as long as it takes to raise a pair of children.'+(f.signed?' Today the children signed for both of them.':' They are meeting for the first time today in the sight of the law.'))
+  })
   if(q<3&&!(f.lesson&bit(learned[q])))a('learn'+q,gifts[q][0],'Learn a word from the '+tags[q]+'.',()=>{
     c.log(gifts[q][1]);f.lesson|=bit(learned[q]);c.xp('lore')
   })
@@ -52,11 +56,7 @@ export function sky(c,q,a) {
         },0,'Treaty')
     }
     if(q===3) {
-      if(!f.twin)a('siblings','Meet the two interpreters','Why do they speak with the same voice?',()=>{
-        f.twin=true
-        c.log('There are little cuts in the back of the girl’s robe where the boy is still sewn to her. “At home,” she says, “I go first through the door. We live on the other bank in summer and then he goes first.”\n\nThe two nations have been meeting by night for at least as long as it takes to raise a pair of children. They are meeting for the first time today in the sight of the law.')
-      })
-      a('seal','Set the three clauses in stone','Rights become permanent. A shared road lets you place a fifth foundation in town.',()=>{
+      a('seal','Set the three clauses in stone','Permanent. Shared rights preserve foundations. A shared road allows a fifth building. Exclusive fishing, fire and return rights can supply food, heat and roads to that bank’s buildings. Ask the interpreters.',()=>{
         f.signed=true
         c.log('You call each of the three words down the stair. By the time it reaches the last step each has taken on a life of its own.\n\n'+lines.map((row,i)=>row[f.phrase[i]]).join('\n\n'))
         legacy(c,3,3)
@@ -69,7 +69,7 @@ export function sky(c,q,a) {
       },1,'Treaty',f.phrase.includes(-1)?'Assign all three rights':!agreement(f)?'One nation has no rights':'')
     }
   } else {
-    if(q===3&&f.twin&&!f.name)a('names','Invite the interpreters to choose a name','A private amendment to a public treaty.',()=>{
+    if(q===3&&f.twin&&!f.name)a('names','Invite the interpreters to choose a name','Trace their marks at the Low Harbour to bring exclusive rights into town.',()=>{
       f.name=true;c.xp('heart',2)
       c.log('“Our mother named us both River. It’s quite awkward in a crowd.” One of them says the word for water, the other the word for sky. They turn to look at each other. You will see them again on the steps of the city in the pot, hundreds of years from now, when someone paints their names on a stair.')
       c.give('ink')

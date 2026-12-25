@@ -12,6 +12,12 @@ const city=h('report town street2 raise2 rubbing square invite0 invite1 invite2 
 
 export const tests=[
   {
+    name:'A charter fed by the Stone fishery',
+    steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],
+      h('say0 walk1 say1 say2 walk3 seal siblings names out page1 enter paint out town street3 raise3 square invite0 invite1 invite2 charter')],
+    check:c=>c.f.paint&&c.f.charter&&c.f.roots.join('')==='0103'
+  },
+  {
     name:'Sixth layer',
     steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],treaty,dates[4],herd,city,
       h('street0 rubbing raise1 rubbing raise3 rubbing raise4 rubbing raise0 square locals trail path2 path1 path0 baths petition pipework trip3 fold'), 'go:clock',h('post minute')],
