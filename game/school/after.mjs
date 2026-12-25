@@ -2,6 +2,7 @@
 // old roads. Age belongs to the school’s story, never to unrelated timers.
 import {lives,names,qualified,roll,material,earn,weatherAt} from './night.mjs'
 import {weather} from '../weather/climate.mjs'
+import {unpaid,bondHeld} from './receipt.mjs'
 
 export const oldItems={
   scNotch:{name:'A notch in the harbour roll',desc:'Pell will take you with the working crew from Rimhaven to Orr Ferry or back.',slot:'charm',traits:{sail:2,luck:1}},
@@ -213,10 +214,10 @@ export function studentsAway(c,add){
       y.late={id:i,elder,called:false,time:limit(c,i),facts:[]}
       c.log(elder?files[i].later[p.future.decision]:request(y,i))
     })
-    if(arrived(y,i)&&c.has('scLatch')&&y.day!==c.day)add('lodge','Stay in the night room',{group:'Pear Court',hours:6,hint:'Once daily across the network. Recover full health and one bread.'},()=>{
+    if(arrived(y,i)&&(c.has('scLatch')||c.state.bag.mkLetter)&&y.day!==c.day)add('lodge','Stay in the night room',{group:'Pear Court',hours:c.state.bag.mkLetter?3:6,hint:'Once daily across the network. Recover full health and one bread. Porter letters halve the time.'},()=>{
       y.day=c.day;c.heal(c.maxHp);c.give('bread');c.log('The cot is made up with a folded sheet between mattress and wall to hide the gap. An old friend has left a piece of bread under a plate.')
     })
-    if(arrived(y,i)&&p.call!==c.day&&i!==0){
+    if(arrived(y,i)&&p.call!==c.day&&i!==0&&!unpaid(c.f,i)){
       const [label,skill,goods,amount]=[
         [],['Work at Fara’s stove','heart','bread',3],['Take a copy for Dove','lore','ink',2],['Share a shift on the lift','craft','iron',2],['Gather the school’s pears','wild','herb',3]
       ][i]
@@ -227,7 +228,7 @@ export function studentsAway(c,add){
       })
     }
   }
-  if(c.has('scNotch')&&['rim','quay'].includes(c.at)){
+  if(c.has('scNotch')&&['rim','quay'].includes(c.at)&&!unpaid(c.f,0)){
     const k=c.at==='rim'?'quay':'rim'
     add('oyster','Sail with Pell to '+c.place(k).name,{hours:1,group:'Pear Court'},()=>{
       c.move(k);c.log('It is a working trip. By landfall there is a fine white line across each finger from pulling on wet rope.')
@@ -324,10 +325,10 @@ function ongoing(c,add){
   if(y.vote.includes(0))add('nightroom','Sleep in the public room',{hours:6,hint:'Rest fully and pack two meals. Uses this day’s support.',group:'New lease'},()=>{
     y.day=c.day;c.heal(c.maxHp);c.give('bread',2);c.log('One night between clean sheets. In the morning the smell of frying onions brings you all the way downstairs.')
   })
-  if(y.vote.includes(1))add('lecturer','Give a visiting lesson',{hours:3,hint:'Earn six coin and 2 Lore experience. Uses this day’s support.',group:'New lease'},()=>{
+  if(y.vote.includes(1))add('lecturer','Give a visiting lesson',{hours:3,disabled:bondHeld(c.f)?'Release the pension bond.':'',hint:'Earn six coin and 2 Lore experience. Uses this day’s support.',group:'New lease'},()=>{
     y.day=c.day;c.give('coin',6);c.xp('lore',2);c.log('Someone in the back has a question you cannot answer. You promise to be back next week.')
   })
-  if(y.vote.includes(2))add('pension','Collect a half pension',{hours:0,hint:'Four coin for old service. Uses this day’s support.',group:'New lease'},()=>{
+  if(y.vote.includes(2))add('pension','Collect a half pension',{hours:0,disabled:bondHeld(c.f)?'Release the pension bond.':'',hint:'Four coin for old service. Uses this day’s support.',group:'New lease'},()=>{
     y.day=c.day;c.give('coin',4);c.log('The coins are warm from the pay clerk’s hand. The envelope is the kind you used to buy out of your own wages.')
   })
 }

@@ -64,6 +64,14 @@ Meet at least two former pupils at the later addresses above. Get two pieces of 
 
 Choose a director and policy at Pear Court. At year 27, visit two of the old hands again and settle the final lease. You can reserve **all three services** before signing. Repair desks to raise funds. Trade public trust for district contributions. Former classmates with friendship 2 or more can help. The signed lease determines which support you can claim each day.
 
+### The first receipt
+
+After the time jump, check under the rent book. The family behind the weakest original case writes to you. Repeating a case cannot erase their first experience. Even a perfect result leaves the question of who can see the record.
+
+Visit the address in the journal. Your [past and trade](path.md) change the welcome and what you can secure before the messenger leaves. For example, a former clerk recognises the office stamp but may have to sign an admission. A millwright knows how to get inside the house. A joiner can build a divided drawer. Three rest houses on [the long bench](monk.md) give you another safe place for the file.
+
+Take private testimony, establish independent proof and arrange divided custody to protect both parties. A full public record costs the family its privacy. Giving it back takes a pupil off the paid rota until you work a new shift together. If you put your part in writing, you can also pledge nine coin against your teaching pay and pension.
+
 ### Full marks
 
 In Gaolbreaking, walk unless a move specifies a swing or a draught. Repeating your position means hide there.

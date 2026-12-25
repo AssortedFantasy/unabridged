@@ -84,3 +84,13 @@ const otherThree=[license,sc('leaseshares'),'go:free','go:court',sc('visit2 enli
   sc('yardjobs filework5 signon3 signon4 beginwork yardjob30 yardjob41 teach2 endwork'),
   sc('yardenroll staff2 career1 register staff3 career1 register staff4 career0 office years later')]
 tests.push({name:'an appointment upriver',steps:[otherThree,'go:free','go:spire','go:ink',sc('return2 decide0 local2'),'go:spire','go:brass',sc('return3 decide1 local3'),'go:spire','go:free','go:vine','go:orchard',sc('return4 decide1 local4'),'go:vine','go:free','go:scYard',sc('director3 plan2')],check:c=>c.has('scCase')&&c.has('scWeb')&&c.has('scStrip')&&c.f.yard.age===2})
+const fileAppeal=[deskYear,sc('years later receipt'),'go:free','go:quay','go:market','school:knock']
+const backToCourt=['school:sendback','go:quay','go:free','go:scYard']
+const background=(id,skill,trade)=>['path:past','path:past'+id,'path:train'+skill,'path:take'+trade]
+tests.push(
+  {name:'the clerk is kept outside',steps:[background('cell','guile','salt'),fileAppeal],check:c=>c.f.redress.proof&&!c.f.redress.private},
+  {name:'the joiner lifts the handle',steps:[background('mill','craft','join'),fileAppeal],check:c=>c.f.redress.private&&!c.f.redress.proof},
+  {name:'the apprentice keeps the hours',steps:[background('mill','craft','join'),fileAppeal,sc('redressproof redresscraft'),backToCourt,sc('splitfile reply')],check:c=>c.has('scCopy')&&c.done('school:filedivide')},
+  {name:'a clerk stakes the pension',steps:[background('cell','guile','salt'),fileAppeal,{id:'school:redressadmit',answer:'I kept the wrong copy.'},backToCourt,sc('stand reply settle')],check:c=>c.has('scToken')&&!c.f.redress.promised&&c.f.redress.record==='I kept the wrong copy.'},
+  {name:'a second reference',steps:[fileAppeal,backToCourt,sc('returnpaper reply standin')],check:c=>c.f.redress.restored}
+)

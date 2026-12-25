@@ -12,11 +12,12 @@ import {tests} from './school/tests.mjs'
 import {nightPlaces,nightDefaults,nightItems} from './school/night.mjs'
 import {yardScene,yardActions,yardNote} from './school/yard.mjs'
 import {oldItems} from './school/after.mjs'
+import {receiptDefaults,receiptItems,receipt,receiptScene,receiptNote} from './school/receipt.mjs'
 
 const papers={gaol,soup,wake}
 const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room',clubs:'Clubs and pranks',bell:'The kitchen bell'}
 function init() {
-  return {...nightDefaults(),...bellDefaults(),...clubDefaults(),...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
+  return {...receiptDefaults(),...nightDefaults(),...bellDefaults(),...clubDefaults(),...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
     bonus:[0,0,0,0],bond:[0,0,0,0],leads:[],cups:0}
 }
 const front='St Virga’s College for the Less Esteemed Trades occupies a convent, a stable and six feet of the neighbouring canton. Over the gate a saint in travelling clothes has slipped one wrist out of her chains.'
@@ -48,9 +49,10 @@ function status(f) {
   return enrolled(f)?'Term '+f.term+' • '+terms[f.term]+' • '+passes(f)+'/2 passes'+(passes(f)>=2?' • Finish term at the honours board.':' • Sit any two practicals to advance.'):'Old Virgan • '+f.cups+' thimbles.'
 }
 export default {
-  id:'school',title:'St Virga’s College',init,tests,
+  id:'school',title:'St Virga’s College',init,tests,needs:['path'],
+  guide:{at:'vine',text:'Board at a school for disreputable trades, follow your classmates onto the old roads and teach a night class in Lorn.'},
   places:{...nightPlaces,scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?(subjects[c.f.game.kind]||'Tower bowls'):(rooms[c.f.room]||'After hours')+' • '+c.f.house+' stair'}},
-  items:{...oldItems,...nightItems,...bellItems,...friendItems,
+  items:{...receiptItems,...oldItems,...nightItems,...bellItems,...friendItems,
     scType:{name:'Iron alphabet',desc:'A case of type from The Gimlet. Print handbills at Cloth Market.',slot:'tool',traits:{lore:1,focus:1},tags:'metal tool'},
     scBell:{name:'The roof captain’s bell',desc:'Awarded for three victories at tower bowls. Once a day, call the Red Cantons team to the college for a collection.',slot:'offhand',traits:{luck:1,speech:2},tags:'brass'},
     scCup:{name:'Silver thimble',desc:'A very small loving cup. The underside is engraved with the names of every winner in a script as delicate as flea tracks.',slot:'tool',traits:{craft:1},tags:'silver luxury',value:11},
@@ -58,7 +60,7 @@ export default {
   },
   scene(c) {
     const f=c.f
-    if(c.at!=='scHall')return yardScene(c)
+    if(c.at!=='scHall')return [receiptScene(c),yardScene(c)].filter(Boolean).join('\n\n')||undefined
     if(!f.term)return offer
     if(f.game?.kind==='bowls')return bowls.scene(f,f.game)
     if(f.game)return papers[f.game.kind].scene(f,f.game)
@@ -74,7 +76,7 @@ export default {
   actions(c,add) {
     const f=c.f
     away(c,add);court(c,add)
-    yardActions(c,add)
+    yardActions(c,add);receipt(c,add)
     if(c.at==='market'&&c.has('scType'))add('bills','Print a run of handbills',{cost:{ink:1},hours:3,group:'The Gimlet',hint:'Sell them for 8 coin.'},()=>{
       c.give('coin',8);c.log('Nobody is quite sure what the meeting is about. Everyone would like a copy.')
     })
@@ -119,5 +121,5 @@ export default {
     if(f.room==='class')for(const [k,p] of Object.entries(papers))add(k,subjects[k]+' • '+staff[k],{hours:2,hint:p.notes,group:'Practicals'},()=>{f.game=p.start(c)})
     if(f.room==='board'&&enrolled(f))add('end',f.term===3?'Graduate':'Finish term '+f.term,{disabled:passes(f)<2?'Pass any two trades.':'',hours:8,hint:'Close the papers, clubs and pranks for this term. Your friends go up with you.'},()=>advance(c))
   },
-  journal(c){const f=c.f;if(f.term&&(enrolled(f)||bellNote(f)||errands(f).length||yardNote(f)))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',bellNote(f),...errands(f),yardNote(f)].filter(Boolean).join(' ')}
+  journal(c){const f=c.f;if(f.term&&(enrolled(f)||bellNote(f)||errands(f).length||yardNote(f)||receiptNote(c)))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',bellNote(f),...errands(f),yardNote(f),receiptNote(c)].filter(Boolean).join(' ')}
 }
