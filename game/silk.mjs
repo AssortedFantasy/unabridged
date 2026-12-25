@@ -2,7 +2,7 @@
 // (change the wind), silkLace (emergency dressing), silkDeed (court award).
 // Milestones silk:union, silk:strike, silk:treaty, silk:board, silk:buyout,
 // silk:brief, silk:paid, silk:free, silk:blank, silk:master. See tests for paths.
-import {assess,passage,privateList,track,due,firstStrike,unionHold,envelope} from './silk/black.mjs'
+import {assess,passage,privateList,track,due,firstStrike,unionHold,envelope,insider,gateBlock} from './silk/black.mjs'
 const stations={
   R:['Reel',{}, {yarn:3,husk:1},1],
   D:['Double',{yarn:2},{beam:1},0],
@@ -345,6 +345,15 @@ function picket(c,add) {
     advance(c,pts,story)
   })
   round('march','Walk the line',2,'The boots make a good sound on the paving stones. After a while a pair of dancing clogs strikes up a counterpoint.')
+  if(move===3&&f.black?.end==='cover'&&!f.used.includes('writ')){
+    add('writ','Send the bailiff to the old warehouse',{group:'Picket round',hours:3,hint:'Divert the levy. No meals spent. Gain two pressure. Once per stoppage.'},()=>{
+      f.used.push('writ')
+      f.round++
+      f.power+=2
+      c.xp('guile',2)
+      c.log(insider(f.black,0)+' meets the bailiff at the corner. By the time anyone thinks to fetch a boat, every last mouth has been fed. Pressure now '+f.power+'. Meals left '+f.food+'.')
+    })
+  }
   round('parade','March under a woven flag',4,'The flag takes the wind with it. All down the river the grain barges swing at anchor, pointing upstream.',!f.bins.flag?'Need a flag in stock.':'',()=>f.bins.flag--)
   if(f.regatta && !f.used.includes('boats')) round('boats','Blockade the loading steps',5,'The widows tie their boats gunwale to gunwale across the loading steps and spend the afternoon discussing the merits of marriage.','',()=>f.used.push('boats'))
   if(f.gazette && f.bins.card) round('print','Print the accounts on a card',4,'Nera runs off a thousand copies in raised type. Now everyone knows why the pension box rattles when shaken.','',()=>f.bins.card--)
@@ -386,6 +395,7 @@ function bargain(c,add) {
 // adventure. Once recorded, testimony survives the departure of a witness.
 const facts=['copy','theft','profit']
 const witnesses={
+  ear:['Venn’s paid ear',[1,2],'“Here’s what I got for each name off the roll. Now look at what he got.” Both columns start with the same name. At the foot of one is the price of a pair of shoes. At the foot of the other is a house.'],
   io:['Io',[1],'“I stood at the gate to count them in. Nine mourners. I sewed nine pockets shut at the families’ request. Tell me where the dead kept their voting pennies.”'],
   tull:['Tull',[0,2],'Tull sets down eight squares of silk. Each in turn says “Aye” as the hot iron crosses it. The ninth says, in an altogether different voice, “Post one penny to the account of Mr Venn.”'],
   nera:['Nera',[0,1],'Nera fastens her mother’s old cuff to the reader. The loom has been taking an impression of every hand on the breast beam. “She signed her name once, to collect a week’s pay. There are eight copies of it in the poll.”'],
@@ -400,11 +410,11 @@ function trial(c,add) {
   if(!f.brief || f.case) return
   const available=[
     ...delegates.map((d,i)=>f.signed[i]&&d.toLowerCase()),
-    f.porter&&'porter', f.hobb&&'hobb', c.done('fen:choir')&&'cook', c.has('fenPearl')&&'pearl'
+    f.porter&&'porter', f.hobb&&'hobb', c.done('fen:choir')&&'cook', c.has('fenPearl')&&'pearl', f.black?.end==='cover'&&'ear'
   ].filter(Boolean)
   for(const who of available) if(!f.bench.includes(who)) {
     const [name,proof,text]=witnesses[who]
-    add('seat'+who,'Call '+name,{group:'Two witness seats',disabled:f.bench.length===2?'Clear the seats to change witnesses.':'',hint:'Proves '+proof.map(i=>facts[i]).join(' and ')+'.'},()=>{
+    add('seat'+who,'Call '+(who==='ear'?insider(f.black,0)+', ':'')+name,{group:'Two witness seats',disabled:f.bench.length===2?'Clear the seats to change witnesses.':'',hint:'Proves '+proof.map(i=>facts[i]).join(' and ')+'.'},()=>{
       f.bench.push(who)
       c.log(text+' The clerk reads back the record. '+testimony(f)+'.')
     })
@@ -667,7 +677,11 @@ function tests(){
   const night=[gate,'go:silkStair',{id:'silk:tally',answer:'Laurel'},a('@silkGate','@silkFloor','run2','plan','sky','done','run1','run1','plan','deck','done','run1','run1','@silkGate','@silkStair')]
   const identify=names=>names.map(i=>a('person'+i,'trace','closefile'))
   const known=j=>c=>'silk:person'+c.f.black.people.findIndex((x,i)=>x.proof&&c.f.black.secret[i]===j)
+  const cover=[night,identify([0,1,2]),'silk:cover']
   return [
+    {name:'dismissed captain cannot hand over the gate',steps:[night,a('person0','lever','wire','person1','wire')],check:c=>c.f.black.people[0].dismissed&&!c.f.black.people[0].lever&&!!gateBlock(c.f.black)},
+    {name:'back stair kitchen with an empty pot',steps:[cover,to('Hall'),a('rent','nera','call','counter0','march','soup','counter2','writ'),to('Office'),'silk:accept'],check:c=>c.done('silk:cover')&&c.done('silk:treaty')&&!c.f.food&&c.f.power===9},
+    {name:'the informer takes the stand',steps:[cover,to('Floor'),a('run1','@silkLoft','read','@silkFloor'),to('Hall'),a('evidence','@silkGate','@free','@court','seatear','seatnera','judgment')],check:c=>c.done('silk:free')&&!c.f.porter&&!c.f.black.saved},
     {name:'millwright first envelope',steps:['path:past','path:pastmill',floor,'silk:run1','silk:run3'],check:c=>c.f.cardKind==='trade'&&c.f.bins.yarn===3},
     {name:'field first envelope',steps:['path:past','path:pastfield',floor,'silk:run1','silk:run1'],check:c=>c.count('bread')>=4&&c.count('coin')===15&&c.f.advance===1},
     {name:'gate uniform',steps:['path:past','path:pastsiege',floor,'silk:run1','wear:silkBelt','silk:run1'],check:c=>c.count('coin')===17},

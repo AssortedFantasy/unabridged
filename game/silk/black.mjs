@@ -2,6 +2,8 @@
 // optional. The three functions are drawn ONCE, on taking the tally. Index by
 // person throughout, never by a player-entered name. Explicit agency only.
 // silk:boss and silk:closed establish permanent control of access to work.
+// silk:cover keeps all three people in work. The informer's name is fixed
+// by the same original payroll used for the levy and the ninth ward suit.
 // silk:wire = sold a name, silk:print = struck first against the informer,
 // silk:burnt = exposed as an agent, silk:agent = collecting a rent on shifts.
 const names=['Din','Trude','Cal']
@@ -110,6 +112,12 @@ function lens(c) {
   return c.rank('lore')+c.trait('sight')>=6?1:2
 }
 const ear=b=>b.people[b.secret.indexOf(0)]
+export const insider=(b,role)=>names[b.secret.indexOf(role)]
+export function gateBlock(b){
+  const captain=b.people[b.secret.indexOf(1)]
+  if(captain.dismissed)return 'The strike captain has been dismissed. Nobody can hand over the gate.'
+  return !captain.lever||!ear(b).dismissed?'Get the captain on your line and remove the paid ear.':''
+}
 const risk=b=>b.smoke>=6
 function alarm(c) {
   const b=c.f.black
@@ -136,6 +144,7 @@ export function passage(c) {
   if(!b)return 'On the landing a girl listens with her ear against a pipe. “Hire sheet comes down here. Other one goes up.” She calls the second sheet the list of people they can afford to lose.'
   if(b.end) {
     if(b.end==='burnt')return 'Last week’s rain has carried part of your name down the wall in a black streak. The gate captain can still read it.'
+    if(b.end==='cover')return 'Three cups and a letter addressed to an empty house. '+insider(b,0)+' knows how the votes were paid for.'+(!f.end?' At the Buttonhole the three can divert one court levy per strike.':'')
     return b.sign+' holds the '+(b.end==='boss'?'mill option':'hiring ticket')+'. Rent — '+b.tax+'. Receipts waiting '+b.saved+'. Walkouts '+b.debt+'/5. '+(b.debt===5?'No further receipts until you break the refusal.':'')
   }
   return 'Payable to '+b.sign+'. '+assess(c)+'\n\n'+report(b)+'\n\n'+(b.desk<0?
@@ -144,7 +153,7 @@ export function passage(c) {
 }
 export function track(c,p) {
   const f=c.f,b=f.black
-  if(!b||b.end==='burnt')return
+  if(!b||b.end==='burnt'||b.end==='cover')return
   const work=[p.made.yarn,p.made.blue,p.made.card]
   if(b.end) {
     if(b.debt>=5||b.tax==='none')return
@@ -181,6 +190,7 @@ const trust=(c)=>c.rank('guile')+c.trait('stealth')>=5||c.job==='barter'||c.job=
 function dismiss(c,i,privateSale) {
   const f=c.f,b=f.black,x=b.people[i],role=b.secret[i]
   x.dismissed=x.proof=true
+  x.lever=false
   b.desk=-1
   const fee=privateSale?6:role===1?18:role===2?10:2
   c.give('coin',fee)
@@ -242,7 +252,7 @@ function take(c,end) {
 }
 function owners(c,add) {
   const b=c.f.black
-  if(b.end==='burnt')return
+  if(b.end==='burnt'||b.end==='cover')return
   for(const [id,label,hint] of [['none','Suspend deductions','No revenue.'],['share','Take the ordinary fee','One per active trade. Ease walkouts by one per productive shift until a refusal.'],['full','Take the full rent','Three per active trade. Each productive shift adds a walkout. Five force a refusal.']])if(b.tax!==id)add('rate'+id,label,{group:'Rent',hint,hours:0},()=>{
     b.tax=id
     c.log(id==='full'?'One man tears his pay docket across and mends it again with a pin. He wants his children to know what the work was worth before you came.':'The cashier writes the new amount on the board. Nobody bothers to turn around.')
@@ -290,5 +300,12 @@ export function privateList(c,add) {
     b.smoke=Math.max(0,b.smoke-2);c.log('A small round cake waits on the stair. The girl has not been out for an hour.')
   })
   add('boss','Buy the mill option',{group:'Who takes the rent',cost:{coin:c.job==='barter'?6:12},hint:'Permanent. Set the rent on each working trade. You can still organise a strike.',disabled:b.favor<5||!line(b)?'Need five trust and at least one dismissal.':''},()=>take(c,'boss'))
-  add('closed','Take the hiring gate',{group:'Who takes the rent',hint:'Permanent. Charge the hands for access to work.',disabled:!b.people[b.secret.indexOf(1)].lever||!ear(b).dismissed?'Get the captain on your line and remove the paid ear.':''},()=>take(c,'closed'))
+  add('closed','Take the hiring gate',{group:'Who takes the rent',hint:'Permanent. Charge the hands for access to work.',disabled:gateBlock(b)},()=>take(c,'closed'))
+  if(!line(b))add('cover','Show the three hands one another’s files',{group:'Who takes the rent',hours:2,
+    hint:'Keep all three employed. End the private payroll and give up both rents. Gain a court witness and help with the kitchen levy.',
+    disabled:!b.people.every(x=>x.proof)?'Identify all three roles on the pay sheets.':b.people.some(x=>x.lever)?'Give up your cuts of their pay first.':''},()=>{
+    b.end='cover'
+    c.mark('cover','Turned the second list against Venn')
+    c.log('“I know,” says '+insider(b,1)+', without opening the file. “Who do you think got us the room to meet in?”\n\n'+insider(b,2)+' lays out the keys to every empty house in the parish. '+insider(b,0)+' can get an address onto a writ before the ink is dry. By the time the three of them have finished their tea, the soup kitchen occupies a large and airy warehouse that fell into the river in June.')
+  })
 }
