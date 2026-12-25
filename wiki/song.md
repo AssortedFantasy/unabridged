@@ -11,7 +11,7 @@ Make a poem by taking an old telling, putting a new image before it and addressi
 - A circle gives 2 points for its favourite image and 2 for addressing it. Try addressing one circle and choosing the image of another.
 - Everyone gives 1 each if the image fits the old lines, another port believes them or you’re famous here.
 - You need 2 points per circle. Unanimity raises that to 3. Losing a flyting adds 1 in one circle until you win a rematch.
-- Check the forecast on the last lines before you commit. Performances pay for changing minds. You can store three finished poems.
+- Check the forecast on the last lines before you commit. Each circle pays once per version at that port. A repeat can change the water even if the cup comes back empty. You can store three finished poems.
 
 Training adds 1 to the indicated circle’s vote. Heart 4 or fluent Porch helps the hearths. Voice 2 or fluent Yard helps the pullers. Lore 5 or fluent Minutes helps the blue sashes. Learn those languages in [the Day Committee](speech.md). Equip the Thousand-mouth shell, Silver tongue, hollow feather and other portable trophies in Character.
 
@@ -39,6 +39,8 @@ Take Toll’s boat from any post. On the six-mark ring, one step past 5 is 0. Ea
 | Wives | If any port believes in the forty lights, start with one extra paddle |
 
 A paddle moves one mark either way. You can always sail back safely and refill the jars. Join the shore gangs to make use of local beliefs on land.
+
+Toll records the last beast and tide you used on a jar stroke, plus the last tooth you actually used. At any post, bring out a matching poem and ask her to vouch for it. This spends that subject’s example for +1 in every circle. Take another trip to renew the evidence.
 
 ## Connections
 

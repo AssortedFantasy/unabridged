@@ -49,7 +49,7 @@ Object.assign(items.songPin,{tags:'iron metal'})
 const init=()=>({
   safety:[0,0,0,0],
   joined:false,seen:[],page:'',beliefs:ports.map((_,p)=>traditionsAt(p)),known:[[],[],[],[]],wonders:[],
-  rumours:[],poems:[null,null,null],recitals:0,secret:Array(5).fill(false),friends:Array(5).fill(false),
+  rumours:[],poems:[null,null,null],recitals:0,paid:{},example:[null,null,null],secret:Array(5).fill(false),friends:Array(5).fill(false),
   exposed:Array(5).fill(false),black:Array(4).fill(null),sold:Array(4).fill(false),
   boats:ports.map(()=>({status:0,talk:false})),sail:null,match:null
 })
@@ -142,7 +142,13 @@ const reply=c=>{
 }
 const fight=[S('flyte','look'),reply,reply,c=>c.f.match.looks?'song:look':reply(c),c=>c.f.match.hand.length===2?reply(c):'wait',reply]
 const soldName=[start,S('denounce'),cross,S('crew2','launch2','crew3','launch3','return0'),publish(3,3,2,0)]
+const turncoat=[start,take(0),go('songFloat'),S('post','hear','hear0','end','create','tale0','verse0','image1','to1','cabinet','save0',
+  'again','tale0','verse1','image2','to0','cabinet','save1')]
 const tests=[
+  {name:'The same two stories for the same two benches',steps:[turncoat,...[0,1,0,1].map(i=>S('cabinet','get'+i,'perform'))],
+    check:c=>c.f.recitals===4&&c.count('coin')===18&&c.state.xp.guile===2&&c.f.beliefs[1][0][0]===1},
+  {name:'The jar convinces the last holdout',steps:[turncoat,S('end','leave','sea','jar2','port','post','recite','witness')],
+    check:c=>c.f.beliefs[1][0].every(v=>v===1)&&c.f.example[0]===null&&c.f.example[1]===2},
   {name:'The hearths turn away',steps:soldName,
     check:c=>c.f.beliefs[0][3][0]===0&&c.f.beliefs[0][3][2]===3},
   {name:'A place by the fire',steps:[soldName,'rest',go('songFloat','songLamp'),S('pay'),go('songFloat',entry),

@@ -51,6 +51,16 @@ function reach(c,p,mode) {
     s.pos=mode?a.target:a.to
     if(mode&&a.t===2) s.paddle++
     s.wake.push([p,mode])
+    // A stroke is evidence for the beast and tide in the jar as filled.
+    // The tooth counts only if the player actually used the extra effect.
+    const learned=[]
+    for(let k=0;k<(mode?3:2);k++){
+      const v=s.jars[p][k]
+      if(v===null||c.f.example[k]===v)continue
+      c.f.example[k]=v
+      learned.push(shortName(k,v))
+    }
+    if(learned.length)c.log('Toll cuts the stroke into the handle of the oar. At a telling post she can vouch for '+learned.join(' and ')+'. Keep one example per subject.')
     c.log('Out of the jar from '+towns[p]+', '+shortName(0,s.jars[p][0]).toLowerCase()+' and '+shortName(1,s.jars[p][1]).toLowerCase()+'. '+(mode?[
       'A little splinter catches the tide. You come up short.',
       'The teeth meet. You go skimming on the surface one extra reach.',

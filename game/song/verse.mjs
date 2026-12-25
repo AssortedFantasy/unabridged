@@ -57,9 +57,9 @@ function accent(c,i){
   if(i===1)return projection(c)>=2||trained(c,0)
   return c.rank('lore')>=5||trained(c,3)
 }
-function audience(c,p,d) {
+function audience(c,p,d,witness=false) {
   const f=c.f,table=old(f,p,d)
-  const strength=Number(d.image===words(d.k,d.v).sign)+Number(foreign(f,p,d))+Number(renown(c,p))
+  const strength=Number(d.image===words(d.k,d.v).sign)+Number(foreign(f,p,d))+Number(renown(c,p))+Number(witness)
   return table.map((v,i)=>{
     const want=2+Number(table.every(n=>n===v))+Number(f.black[p]===i)
     const gift=(i===d.to||i===d.extra?2:0)+(d.image===style(p,i)?2:0)+strength+Number(accent(c,i))
@@ -67,10 +67,17 @@ function audience(c,p,d) {
     return {i,want,gift,convert:!closed&&gift>=want,old:v,closed}
   })
 }
-function forecast(c,p,d) {
-  const a=audience(c,p,d)
+// Each circle subscribes once to each version. A reversal still changes
+// the sea even if everyone there has already paid to hear it.
+function subscriptions(c,p,d,a){
+  const key=[p,d.k,d.v].join(':')
+  const fresh=a.filter(b=>b.old!==d.v&&b.convert&&!c.f.paid[key]?.includes(b.i)).map(b=>b.i)
+  return {key,fresh,pay:fresh.length?1+fresh.length+Number(c.rank('heart')>=5):0}
+}
+function forecast(c,p,d,witness=false) {
+  const a=audience(c,p,d,witness)
   const n=a.filter(b=>b.old===d.v||b.convert).length
-  return a.map(b=>circles[b.i]+' '+(b.old===d.v?'agrees':b.closed?'refuse to listen':(b.convert?'yes ':'no ')+b.gift+'/'+b.want)).join(', ')+'. '+(n>1?'The story holds.':'No majority for this version.')
+  return a.map(b=>circles[b.i]+' '+(b.old===d.v?'agrees':b.closed?'refuse to listen':(b.convert?'yes ':'no ')+b.gift+'/'+b.want)).join(', ')+'. '+(n>1?'The story holds.':'No majority for this version.')+' '+subscriptions(c,p,d,a).pay+' coin.'
 }
 export function report(c,p) {
   const f=c.f
@@ -94,22 +101,28 @@ export function report(c,p) {
 const listen = (c,p,k)=>{
   learn(c,k,tellingAt(p,k))
 }
-function performance(c,p,d) {
+function performance(c,p,d,witness=false) {
   const f=c.f
-  const a=audience(c,p,d)
+  const a=audience(c,p,d,witness)
+  const {key,fresh,pay}=subscriptions(c,p,d,a)
+  if(witness){
+    f.example[d.k]=null
+    c.log('Toll lays her oar across the table. “I can show you the very stroke.” Her thumb travels the length of the notch. A man at the back puts down his cup and tries it with his own hands.')
+  }
   c.log(text(d))
   const n=writeBelief(c,p,d.k,d.v,a.filter(b=>b.convert).map(b=>b.i))
   const own=a.filter(b=>b.old===d.v).length
   const hostile=a.filter(b=>b.old!==d.v&&!b.convert)
-  const pay=n?1+n+(c.rank('heart')>=5?1:0):0
   f.recitals++
-  if(n){
+  if(pay){
+    f.paid[key]??=[]
+    f.paid[key].push(...fresh)
     c.give('coin',pay)
     c.xp('guile')
     c.mark('mouth','Turned a room with six lines')
   }
   c.log((n?a.filter(b=>b.convert&&b.old!==d.v).map(b=>'From '+seats[p][b.i]+' a voice takes up the words.').join(' '):own===3?'Even the potboy mouths the words along with you.':'People go on with the work they were doing when you came in.')+
-    (hostile[0]?.closed?' At the hearths they pass a slip of paper round. You know whose name is on it.':hostile.length?' A flat palm from '+seats[p][hostile[0].i]+'. Enough.':'')+(n?' You take '+pay+' coin.':''))
+    (hostile[0]?.closed?' At the hearths they pass a slip of paper round. You know whose name is on it.':hostile.length?' A flat palm from '+seats[p][hostile[0].i]+'. Enough.':'')+(pay?' You take '+pay+' coin.':n?' They remember paying for this version once already. The cup comes back empty.':''))
   if(d.k===3&&d.v===3&&law(f,p,3)===3) c.mark('hosts','Taught the hearths to look for the living')
   f.page='ready'
 }
@@ -189,6 +202,7 @@ export function tell(c,add,p,go) {
   const d=f.poem
   if(page==='ready'){
     add('perform','Speak at '+towns[p],{group:desk,hint:forecast(c,p,d)},()=>performance(c,p,d))
+    if(f.example[d.k]===d.v)add('witness','Ask Toll to vouch for the crossing',{group:desk,hint:'Spend the notch on her oar for +1 in each circle. '+forecast(c,p,d,true)},()=>performance(c,p,d,true))
     pageTo('send','Spread the lines by hand','spread','Choose a destination and a circle. You can bypass a hostile vote.')
     pageTo('again','Begin a different poem','subjects','Replace the poem in your hand.')
     pageTo('cabinet','Keep or recall a poem','cabinet','Three places for your best work.')
