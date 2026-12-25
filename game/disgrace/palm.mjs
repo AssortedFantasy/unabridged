@@ -1,0 +1,140 @@
+import {folk,ids,owner,taste,rank,eye,hand,award,prop,id,steal,act,menu,loose,clerk,trophies,score,page,job,alias} from './common.mjs'
+
+// A mark's pockets form a deque. There is always a thin way through, but the
+// player may want the money, the middle prize AND the metal at the far end.
+// Looking is free. Leave a game in progress and it stays with that person.
+const trinkets={
+  money:['coin purse',2,{coin:4}],
+  pin:['pin',1,{iron:1}],
+  knife:['penknife',3,{knife:1}],
+  paper:['folded note',1,{ink:1}],
+  sweet:['sugared stone',2,{salt:2}],
+  jewel:['loose stone',4,{gem:1}],
+  prize:['prize',1,{}]
+}
+const step=(c,v)=>{
+  const a=['money','pin','knife','paper','sweet','jewel']
+  const start=ids.indexOf(c.at)%6
+  const stack=Array.from({length:4},(_,j)=>a[(start+j*5)%6])
+  stack.splice(v?3:2,0,'prize')
+  return {stack,grip:0,flash:0,lift:0,coins:0,touch:0}
+}
+const limit=(c)=>4+Math.min(3,Math.floor(hand(c)/3))+Number(eye(c)>=3)+Number(!!c.f.angle[c.at])-Number(rank(c.at)===3)
+const key=(c,p,k)=>k==='prize'?prop(c.at):trinkets[k][0]
+const strain=(p,k)=>Math.max(0,trinkets[k][1]-(p.flash?2:0))
+export function palms(c){
+  const p=c.f.palm[c.at]
+  if(c.f.page!=='hand'||!p)return
+  return 'Palm '+p.grip+'/'+limit(c)+' · '+p.lift+' lifts. The ends are exposed. You can fill your hand to the limit. Beyond it the mark feels you.\n\n'+
+    p.stack.map(k=>key(c,p,k)+' ('+strain(p,k)+')').join(' — ')+'\n\nWhen the middle prize is gone you may still clean out the rest. Earlier lifts are safe. Brush past to shuffle once.'
+}
+function take(c,p,which){
+  const f=c.f,k=p.stack[which],n=strain(p,k)
+  if(p.grip+n>limit(c)){
+    f.shame++;c.log('The eye comes level with yours, quite bright, and the hand closes on yours in a parody of pleasure at your acquaintance. You get out of it with a skinned knuckle. Earlier lifts are safe.')
+    c.hurt(2);p.grip=0;p.flash=0;p.touch=1
+    return
+  }
+  p.stack.splice(which,1)
+  p.grip+=n;p.lift++;p.flash=0
+  if(k==='prize'){
+    c.log('Oldest of all the pleasures. The weight vanishes from one side of the world and appears on the other. The face stays exactly the same.')
+    steal(c)
+  }else{
+    const loot=trinkets[k][2]
+    for(const [x,q] of Object.entries(loot))c.give(x,q)
+    c.log('One more movement like the movement of a gill. '+Object.entries(loot).map(([x,q])=>q+' '+c.item(x).name).join(', ')+'.')
+  }
+  if(!p.stack.length){
+    f.clean=(f.clean||0)+1
+    if(f.clean>=2)award(c,'velvet','Cleaned two pockets to the bottom','disVelvet')
+    c.log('You have to give the lining a little pat. Nothing left in there but air.')
+    page(f,'here')
+  }
+}
+function lift(c,add){
+  const f=c.f,p=f.palm[c.at],actn=act(c,add,'In the sleeve')
+  if(!p?.stack.length)return
+  for(const [i,label] of [[0,'Left'],[p.stack.length-1,'Right']]){
+    if(i===0&&label==='Right')continue
+    const k=p.stack[i],n=strain(p,k),risk=p.grip+n>limit(c)
+    actn('lift'+label,label+' · '+key(c,p,k),risk?'Caught. Lose up to 2 health. Reset grip.':'+'+n+' palm. Keep it.',()=>take(c,p,i),{hours:0,disabled:risk&&c.hp<=2?'Recover first or empty your hand':''})
+  }
+  if(p.grip)actn('loose','Slip everything up your sleeve','Reset grip. Your earlier lifts are already yours.',()=>{
+    p.grip=0;c.log('You show both hands to a suspicious bystander. She gives you an embarrassed smile and looks the other way.')
+  },{hours:c.f.angle[c.at]?1:2})
+  if(!p.flash)actn('flash','Flash a coin across their eyes','Reduce the next lift by two.',()=>{
+    p.flash=1;c.log('Up it goes. The iris of the human eye is a beautiful thing with a little light behind it.')
+  },{hours:0,cost:{coin:1}})
+  if(!p.touch&&p.stack.length>2)actn('brush','Brush past on the left','Slide the first two items together to the back.',()=>{
+    p.stack.push(...p.stack.splice(0,2));p.touch=1;c.log('An exchange of smiles. You have turned the pocket inside the coat.')
+  },{hours:0})
+}
+const truth=(x,y)=>taste(x)===taste(y)?'the same vice':taste(x)==='spite'?'an old enemy':taste(y)==='vanity'?'a very public affair':'an embarrassing association'
+const offerPrice=(x,y)=>4+rank(x)+rank(y)+(taste(x)===taste(y)?5:0)
+export function fenceScene(c){
+  if(c.f.page!=='plant')return
+  return 'Put a stolen thing into somebody else’s pocket. Name the person you planted it on to the old owner for coin. See the new owner again to hear what happened. Matching vices are especially profitable. Equipped trophies stay with you.'
+}
+function plant(c,add){
+  const f=c.f,actn=act(c,add,'A useful association'),k=c.at
+  const keys=trophies(c).filter(x=>x!==k)
+  const pages=Math.ceil(keys.length/6),num=(f.side||0)%Math.max(1,pages)
+  for(const x of keys.slice(num*6,num*6+6)){
+    const value=offerPrice(x,k)
+    actn('plant'+x,'Plant '+prop(x),'Spend it. Collect '+value+' coin later from '+owner(x)+' at '+c.place(x).name+'. '+truth(x,k)+'.',()=>{
+      f.swaps.push({from:x,to:k,value,done:false})
+      c.log('There is a click, scarcely audible, as two lives that ought never to have touched one another meet in the bottom of a pocket.')
+      if(!f.taken[k])steal(c,k,'palm')
+      c.xp('guile',2);page(f,'here')
+    },{cost:{[id(x)]:1}})
+  }
+  if(pages>1)actn('plantPage','Other trophies · '+(num+1)+'/'+pages,'',()=>{
+    f.side=(num+1)%pages;c.log('You go through the other pockets.')
+  },{hours:0})
+}
+export function exchanges(c,add){
+  const f=c.f,k=c.at,role=job(c)
+  if(f.page==='hand')return lift(c,add)
+  if(f.page==='plant')return plant(c,add)
+  if(f.page!=='here')return
+  const p=f.palm[k],action=act(c,add,'A cutpurse’s eye')
+  if(role==='palm'&&(p?p.stack.length:!f.taken[k])){
+    action('inspect','Test the lining of the pocket','Take a look at five things. Lift anything you like from either end.',()=>{
+      f.palm[k]??=step(c,rank(c.at)===3);page(f,'hand')
+      c.log('You lay a finger gently on the seam. The weight down one side is different to the weight down the other.')
+    },{hours:0})
+  }
+  if(role==='palm'&&f.training.palm&&!f.taken[k]){
+    action('flick','Use the crowd to lift the prize','Use one opening from Work a crowd. No time. Lose the loose change.',()=>{
+      f.training.palm--;delete f.palm[k];steal(c)
+      c.log('You both turn your heads to look at a noise. There is no noise.')
+    },{hours:0})
+  }
+  if((role==='palm'||clerk(c))&&trophies(c).some(x=>x!==k))menu(c,add,'plant','Plant a stolen article','Swap a trophy for the prize here. Earn more on returning to the original owner.','The exchange')
+  const x=f.swaps.find(y=>y.from===k&&!y.done)
+  if(x){
+    action('report','Denounce '+owner(x.to),'Collect '+x.value+' coin for the information. Both parties will remember.',()=>{
+      x.done=true;c.give('coin',x.value)
+      c.log('You say the name once and then again, very slowly, to let the full outrage get in. '+owner(k)+' repeats it in a voice quite new to you. “That one?”')
+      if(f.swaps.filter(s=>s.done).length>=3)award(c,'plant','Turned three strangers against one another','disTeeth')
+    })
+  }
+  const y=f.swaps.find(z=>z.to===k&&z.done&&!z.heard)
+  if(y){
+    action('uproar','See what your lie has done','A new quarrel. A fresh opportunity.',()=>{
+      y.heard=true;f.angle[k]=true;f.shame++
+      const a=owner(y.from),b=owner(y.to)
+      c.log([
+        a+' is going to marry '+b+'. There is no other way they can see to live it down. You have seldom wanted a front seat at a ceremony so badly.',
+        a+' has offered a bag of gold for the left ear of '+b+'. '+b+' has started bidding on the right.',
+        'From the evidence of one small object '+a+' has contrived to establish that '+b+' is the abandoned child of a duke. The entire family has gone into hiding.',
+        b+' has published a list of every piece of clothing ever worn by '+a+', with a separate paragraph under each explaining why it didn’t suit.'
+      ][(ids.indexOf(y.from)+ids.indexOf(y.to))%4])
+      c.give('disLouse')
+    },{hours:0})
+  }
+}
+// Eyewitness statements are optional leads, not a demand to go back.
+export const gossip=(f,c)=>f.swaps.filter(x=>!x.done).slice(0,2).map(x=>'Collect from '+owner(x.from)+' at '+c.place(x.from).name+'.').join(' ')
+
