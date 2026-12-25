@@ -1,6 +1,6 @@
 // The ten posts move with the world seed. A solved post keeps its practical
 // use even when the political boundary runs over it.
-import { ix,code,name,sides,world,wet,spend,tab,list,record,move,balance,speed,clip,plus,give } from './basin.mjs'
+import { ix,code,name,sides,world,wet,spend,tab,list,record,move,balance,speed,plus,give } from './basin.mjs'
 
 export const wonders={
   bells:['The fishermen’s bells','A row of five brass skulls like the backs of human teeth. Each clapper shares a wire with its immediate neighbours. The mouths of all five are turned to the water.'],
@@ -58,7 +58,7 @@ export function legend(f) {
     case 'port':detail='The short ticket has the outline of a loading stage on it. The other carries an almost illegible number in a dark oval.';break
     case 'skin':detail='A line runs from '+names[a.start]+' to '+names[(a.start+2)%5]+', passing over the next limb each time. Only three stitches are missing. Sewn · '+a.thread+'/3.';break
     case 'boat':detail=shape(f)+'. Transfer the three stones to the right. Move only a top stone (last in its list) onto a larger stone or an empty cradle.';break
-    case 'oven':detail='Red draft '+a.heat+'/6 · damper '+a.valve+'. A working fire needs exactly five draft and a closed damper. Opening adds two. Closing costs one.';break
+    case 'oven':detail='Red draft '+a.heat+'/8 · damper '+a.valve+' · bellows '+(a.bellows?'open':'closed')+'. Leave both closed at exactly five. Opening the damper adds three. Opening the bellows doubles the current draft. Each closure loses one.';break
     case 'noon':detail='The shadow of a mason points '+['east','west','up'][a.shadow]+'. On the floor the mason has drawn the sign for the '+['morning','evening','high sun'][a.shadow]+'. Be here at the hour indicated or make a light that deceives the masonry.';break
   }
   return title+'. '+text+'\n\n'+detail
@@ -166,13 +166,24 @@ function hole(c,add) {
         })
       add('reset','Reset the roller',{hours:0,group:'Counterweights'},()=>{a.cargo=[[3,2,1],[],[]];c.log('Three stones settle on the left.')})
       break
-    case 'oven':
-      add('valve',a.valve==='closed'?'Open damper (+2)':'Close damper (−1)',{hours:0,group:'Hearth'},()=>{
-        a.heat=clip(a.heat+(a.valve==='closed'?2:-1),0,6);a.valve=a.valve==='closed'?'open':'closed'
-        if(a.heat===5&&a.valve==='closed')finish(c,k,'The light falls away from the stones, leaving them perfectly ordinary. Each brick is stamped with the print of a thumb.')
-        else c.log('Draft '+a.heat+'. The back of the oven ticks.')
+    case 'oven': {
+      const damper=a.valve==='open'
+      for(const [id,label,opened,next] of [['valve','damper',damper,a.heat+3],['bellows','bellows',a.bellows,a.heat*2]]){
+        const n=opened?a.heat-1:next
+        add(id,(opened?'Close ':'Open ')+label+' · draft '+n,{hours:0,group:'Hearth',
+          disabled:n>8?'Over eight would split the wall.':!opened&&!n?'Light the fire with the damper first.':''},()=>{
+          a.heat=n
+          if(id==='valve')a.valve=damper?'closed':'open'
+          else a.bellows=!opened
+          if(n===5&&a.valve==='closed'&&!a.bellows)finish(c,k,'The light falls away from the stones, leaving them perfectly ordinary. Each brick is stamped with the print of a thumb.')
+          else c.log('Draft '+n+'. The back of the oven ticks.')
+        })
+      }
+      if(a.heat)add('rake','Rake the hearth cold',{hours:0,group:'Hearth',hint:'Close both vents and start at zero.'},()=>{
+        a.heat=0;a.valve='closed';a.bellows=false;c.log('A ribbon of blue ash curls off the teeth of the rake.')
       })
       break
+    }
     case 'noon': {
       const hour=[6,18,12][a.shadow]
       add('stand','Stand in the third shadow',{hours:(hour-c.time+24)%24,group:'Tower',hint:'Remain until '+hour+':00.'},()=>{

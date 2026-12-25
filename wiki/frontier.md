@@ -26,11 +26,15 @@ The road runs from your seat through free, friendly, associated or home ground. 
 
 Each settlement feeds one grain per two families, rounded up, plus one per three garrison companies. Local granaries feed their own people first. Connected holdings share surplus above a reserve of two. Starvation costs trust and can displace families or thin the garrison. A settlement at zero trust can break away between sieges. Issue grain or call a parish meeting to recover. If you lose your last holding you can start again for free on common ground.
 
+Use **Stores → Check the granaries** before calling the roll. The forecast applies next roll’s water level and canal flow in the current weather. Trade, troop movement, changes of hands and workers coming or going can still change the result. Inspect a threatened acre to see its roads. Reconnect it or visit and issue three grain before the roll.
+
 ### People and possessions
 
 Open **Households → Invite a settler** on land you hold. Three locals are available at once. A recorded deed in another adventure brings a letter of introduction from that part of the world. Guests cost a silver every fourth roll. Match the guest to a workplace for two rolls, then grant permanent tenure in their entry. A Song room retrains guests. A Charter house has six beds. Recall workers who flee when a town falls.
 
 **Stores** lets you give up one named item for local supplies, lend it to a settlement or make equipment for your pack. A loan produces a benefit every roll you hold the acre. Visit the same place to reclaim it, paying five silver if the flag changed. Worn equipment stays off the list.
+
+Press two salt into a brick to take it out of the Basin. Requisition the brick for salt to recover those two measures.
 
 ### Waterworks
 
@@ -87,6 +91,8 @@ On a fresh map try E1 → D2 → C3 → B4 → A5, subject to local claims and h
 
 ### Black posts
 
-Date a ruin for clues. Spend a clue in Inspect acre to locate a post. Solve the bells by pulling the first and third wires. The pelt follows the displayed order cyclically. Lift the boat weights left to right, left to middle, right to middle, left to right, middle to left, middle to right, left to right. Five complete damper cycles light the oven. It controls the whole lake.
+Date a ruin for clues. Spend a clue in Inspect acre to locate a post. Solve the bells by pulling the first and third wires. The pelt follows the displayed order cyclically. Lift the boat weights left to right, left to middle, right to middle, left to right, middle to left, middle to right, left to right.
+
+At the oven, open and close the damper for two draft, the bellows for three, then the damper for five. You can now adjust the level of the whole lake. Raking the hearth cold resets an unfinished attempt.
 
 After hearing six witnesses, visit E5 and inspect the acre. Choose a higher lake, restored international trust or the Walking spring. Take the spring to Shingle Bay to heal and catch fish daily. Find all ten accounts for the Mere spur. Walk all sixty-one acres for the walking sheets.

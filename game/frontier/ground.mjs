@@ -64,7 +64,7 @@ function farm(c,i) {
   }
   return gain
 }
-export function economy(c) {
+export function economy(c,ledger) {
   const f=c.f,connected=net(f),notes=[],totals={},starved=[],isolated=[],needs=[]
   for(const [i,h] of f.land.entries())if(h.flag===you) {
     const connectedNow=i in connected&&!h.siege
@@ -94,10 +94,12 @@ export function economy(c) {
   }
   give(f,totals)
   for(const [h,i,route,eat] of needs) {
+    const before=h.stock
     if(h.stock<eat&&route) {
       const d=Math.min(eat-h.stock,f.bag.grain)
       h.stock+=d;f.bag.grain-=d
     }
+    if(ledger)ledger.push({i,route,eat,local:before,draw:h.stock-before,short:Math.max(0,eat-h.stock)})
     if(h.stock<eat) {
       starved.push(code(i));loyal(h,-2)
       if(f.regimes?.[4].supplied&&h.pop>1)loyal(h,1)

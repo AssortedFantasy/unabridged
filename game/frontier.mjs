@@ -54,6 +54,29 @@ function roll(c) {
   f.news=news;f.page='field'
   c.log('Roll '+f.turn+' · '+news.join(' '))
 }
+// Use the same gate, flood and ration rules as a roll. Hold the population
+// and armies in place. This projection must never draw the campaign dice.
+function granaries(c){
+  const f=structuredClone(c.f),rows=[]
+  f.turn++
+  const forecast={f,state:c.state,hour:c.hour,item:c.item,items:c.items,mark:()=>false}
+  flood(forecast)
+  if(f.boons.boat)plus(f.bag,'grain',3)
+  gifts(forecast)
+  economy(forecast,rows)
+  rows.sort((a,b)=>b.short-a.short||a.route-b.route||b.draw-a.draw)
+  return {rows,remaining:f.bag.grain}
+}
+function rationBook(c,add){
+  const f=c.f,{rows,remaining}=granaries(c)
+  tab(add,f,'train','Back to stores · '+remaining+' grain left after rations')
+  for(const {i,route,eat,local,draw,short} of rows){
+    const outlook=short?'short '+short:!route?'cut off':draw?'needs '+draw+' from train':'fed locally'
+    add('check'+code(i),name(f,i)+' · '+outlook,{hours:0,group:short?'Hunger risk':'Granaries',
+      hint:'Local '+local+' for '+eat+' due. '+(route?'Road open.':'No supply road.')+' Inspect the acre.'},
+    ()=>{f.page='register';f.view=i;f.row=Number(code(i)[1])})
+  }
+}
 const guides=[
   ['First holding','Inspect acre to settle free land and gather once per roll. Your first claim comes with a Moot barn and two companies on the wall. Walk into the next plot to settle there. Three holdings and five households let you found a nation in Council.'],
   ['Orders','Orders pay for major works, diplomacy and assaults. Movement uses ordinary hours. Call the roll advances the lake, armies, wages and food. Orders reset to five, plus bonuses from population, messengers and your constitution. Nothing in the basin advances when you leave.'],
@@ -162,6 +185,7 @@ function overview(c) {
     case 'war':body=battleText(c)+'\n\n'+stats;break
     case 'army':body='Travelling · '+(list(f.arm)||'no troops')+'. Due '+Math.ceil(troops(f.arm)/3)+' silver each roll. Lost '+f.dead+' companies. '+f.held+' sieges held, '+f.falls+' lost. '+f.taken+' victories in the field.\n\n'+stats;break
     case 'guest':case 'letters':case 'people':body=roster(c);break
+    case 'rations':body='Roll '+(f.turn+1)+' forecast · '+f.bag.grain+' train grain now. Includes next water level and canal flow at today’s weather. Assumes no change in troops, workers, trade or borders. Inspect an acre for the road post. Bring rations in person to cut-off families.';break
     case 'pieces':case 'train':case 'craft':case 'import':body=chestText(c);break
     case 'help':body=guides[f.view].join(' · ');break
     default:body=mapText(f)
@@ -217,6 +241,7 @@ function act(c,add) {
   if(p==='sites')tab(add,f,'works','Back to works')
   if(['people','letters','guest'].includes(p))settle(c,add)
   if(['train','craft','pieces','import'].includes(p))train(c,add)
+  if(p==='rations')rationBook(c,add)
   if(['survey','strip','register','ages','archive','bulletin'].includes(p))survey(c,add)
   if(p==='war')siege(c,add)
   if(p==='army')drill(c,add)

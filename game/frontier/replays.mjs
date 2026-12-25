@@ -2,6 +2,20 @@ const f=text=>text.split(' ').map(x=>'frontier:'+x)
 const frost=['go:green','go:market','go:pass','go:high','go:frost','frontier:enter']
 const steppe=['go:green','go:vine','go:steppe','frontier:enter']
 const red=['go:green','go:woods','go:fell','go:red','frontier:enter']
+const fire=f('valve valve bellows bellows valve valve')
+const isolated=[steppe,f('ground stake field goI4 ground settle welcome welcome field roll roll roll train rations checkI4 field')]
+// Walk the nine rows alternately east and west. Carry the seal out of G7,
+// set down the last two accounts on the south bank and go home through E5.
+const acreRows=[
+  'F1 G1 H1 I1','I2 H2 G2 F2 E2 D2','C3 D3 E3 F3 G3 H3 I3','I4 H4 G4 F4 E4 D4 C4 B4',
+  'A5 B5 C5 D5 E5 F5 G5 H5 I5','H6 G6 F6 E6 D6 C6 B6 A6','A7 B7 C7 D7 E7 F7 G7',
+  'F8 E8 D8 C8 B8 A8','A9 B9 C9 D9 E9','E8 E7 E6 E5'
+]
+const atPost={I2:fire,F3:f('needle1 needle2 needle3'),F4:f('longway'),C4:f('pull0 pull2'),
+  H5:f('lift02 lift01 lift21 lift02 lift10 lift12 lift02'),E7:f('water water water wedge draw'),
+  F7:f('stand'),G7:f('carry'),C9:f('writ'),D9:f('layer0 layer1 layer2 draw')}
+const survey=acreRows.map((row,j)=>['rest',row.split(' ').map(tile=>['frontier:go'+tile,
+  j===9?[]:tile==='F8'?f('ground free field'):atPost[tile]?[f('ground post'),atPost[tile],f('field')]:[]])])
 const canal=[frost,f('ground stake field works water flowD2 source field goD2 works water flowC3 field goC3 works water flowB4 field goB4 works water flowA5 field roll roll roll roll')]
 const union=[
   'path:past','path:pastcourt','wear:pathRing','go:green','go:market','buy:salt','buy:salt','buy:wood','go:green','go:vine','go:steppe','frontier:enter',
@@ -23,10 +37,14 @@ export const tests=[
   {name:'Stop the flying column',steps:[steppe,f('ground stake field diplomacy meet2 tactics divert field roll')],check:c=>!c.f.land.some(h=>h.spent)},
   {name:'Foreign customer',steps:[steppe,f('ground stake field diplomacy meet3 gift tactics subscribe field roll')],check:c=>c.f.regimes[3].supplied&&c.f.bag.ore>=2},
   {name:'Powder',steps:[red,f('ground stake field train bringshot stockknife train buytools field army raisebows raisebows raisebows field goB5 war invest mantlet battery roll war mantlet battery honour')],check:c=>c.done('frontier:breach')},
-  {name:'Offshore',seed:11,steps:[red,f('goA6 goA7 goA8 goA9 goB9 ground post stand field goC9 goD9 ground post'),Array(10).fill('frontier:valve')],check:c=>c.done('frontier:noon')&&c.done('frontier:oven')},
+  {name:'Ten witnesses and the walking sheets',steps:[frost,survey,f('ground carrymere')],check:c=>c.has('frontCup')&&c.has('frontAtlas')&&c.has('frontSpur')&&c.f.solved.length===10},
+  {name:'A brick unpacks to its original salt',steps:[steppe,f('train craft exportfrontBrick train bringsalt stockfrontBrick')],check:c=>c.f.bag.salt===2&&!c.has('frontBrick')&&!c.state.xp.craft},
+  {name:'A disconnected settlement goes hungry beside a full train',steps:[isolated,f('roll')],check:c=>c.f.view===c.f.i&&c.f.land[c.f.i].pop===2&&c.f.bag.grain>=3&&c.f.refugees===1},
+  {name:'Feed the isolated acre before the roll',steps:[isolated,f('ground ration roll')],check:c=>c.f.view===c.f.i&&c.f.land[c.f.i].pop===3&&!c.f.refugees},
+  {name:'Offshore',seed:11,steps:[red,f('goA6 goA7 goA8 goA9 goB9 ground post stand field goC9 goD9 ground post'),fire],check:c=>c.done('frontier:noon')&&c.done('frontier:oven')},
   {name:'The warning',steps:[red,f('goB4 goC4 ground post pull0 pull2')],check:c=>c.done('frontier:bells')&&c.f.land.filter(h=>h.wonder).every(h=>h.known)},
   {name:'Deep water grain',steps:[steppe,f('goH5 ground post lift02 lift01 lift21 lift02 lift10 lift12 lift02 field roll')],check:c=>c.done('frontier:boat')},
-  {name:'The little sun',steps:[steppe,f('goI4 goI3 goI2 ground post'),Array(10).fill('frontier:valve'),'frontier:sun2'],check:c=>c.done('frontier:oven')&&c.f.sluice===1},
+  {name:'The little sun',steps:[steppe,f('goI4 goI3 goI2 ground post valve bellows rake'),fire,'frontier:sun2'],check:c=>c.done('frontier:oven')&&c.f.sluice===1},
   {name:'Manoeuvres',steps:[red,f('ground stake field goB5 war invest battery roll war retreat')],check:c=>c.f.land[c.f.i].scar>=2&&!c.f.land[c.f.i].siege},
   {name:'First roll',steps:[frost,f('ground stake gather field people letters invitelocal field roll out'),'rest','frontier:enter'],
     check:c=>c.f.turn===1&&c.f.people[0].age===1&&c.done('frontier:camp')},

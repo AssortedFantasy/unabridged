@@ -31,6 +31,8 @@ const incoming=(c,k)=>{
   const matches=new Set(salvage[k][0].split(' ').flatMap(t=>c.tagged(t)))
   return [...matches].filter(id=>!c.wears(id)&&!['coin','key'].includes(id))
 }
+// A square salt brick unpacks to exactly the two measures used to press it.
+const salvageYield=(c,id,k)=>id==='frontBrick'&&k==='salt'?2:salvage[k][1]+Number(c.item(id).value>=10)
 const exportPlans=[
   ['frontBrick',{salt:2},'Press square salt'],['frontGlass',{salt:3,ore:1},'Grind red water goggles'],
   ['frontFloat',{cane:4,salt:1},'Sew a sedge jacket'],['frontAxe',{ore:3,cane:1},'Forge a digging axe'],
@@ -87,7 +89,7 @@ export function train(c,add) {
     const show=f.page==='pieces'
     const options=show?Object.keys(c.state.bag).filter(id=>!['coin','key'].includes(id)&&!c.wears(id)):incoming(c,f.goods)
     for(const id of options.slice(f.skip,f.skip+6)) {
-      const item=c.item(id),gain=show?exhibit(c,id):{[f.goods]:salvage[f.goods][1]+Number(item.value>=10)}
+      const item=c.item(id),gain=show?exhibit(c,id):{[f.goods]:salvageYield(c,id,f.goods)}
       add('stock'+id,item.name+' · '+list(gain),{group:show?'Display':'Spend',hours:show?1:0,cost:show?{}:{[id]:1},hint:show?"Held in the collection until reclaimed.":""},()=>{
         if(show){c.take(id);h.display=id;record(f,'Deposited '+item.name+' at '+h.name+'.',f.i);f.page='train';c.log('A strip of bright cloth is laid under it. The first visitor asks if it is really yours.')}
         else {give(f,gain);c.log('You hand over the '+item.name+'. Received '+list(gain)+'.')}
@@ -101,7 +103,7 @@ export function train(c,add) {
   if(f.page==='craft') {
     for(const [id,bill,label] of exportPlans)spend(c,add,'export'+id,label,'Field shop',bill,c.item(id).desc,()=>{
       c.give(id);c.log('You wrap the '+c.item(id).name+' in a corner of your coat.')
-      if(id.startsWith('front'))c.xp('craft')
+      if(id.startsWith('front')&&id!=='frontBrick')c.xp('craft')
     })
     tab(add,f,'train','Back to stores');return
   }
@@ -119,6 +121,7 @@ export function train(c,add) {
   spend(c,add,'buytools','Buy local tools','Field shop',{silver:2},'Two cane and two lime.',()=>{give(f,{cane:2,lime:2});c.log('A mason directs you to the end of the cart line.')})
   spend(c,add,'letters','Hire a speaker','Field shop',{silver:2},'Two voice.',()=>{give(f,{voice:2});c.log('A fair copy and a public reading.')})
   tab(add,f,'craft','Export to your pack','Tools, salt, food, iron and coin.','Field shop')
+  if(f.home>=0)tab(add,f,'rations','Check the granaries','Estimate local harvests, road supply and hunger on the next roll.','Field shop')
   if(h.display&&c.items[h.display]) {
     const bill=h.flag===you?{}:{silver:5}
     spend(c,add,'recall','Reclaim '+c.item(h.display).name,'Collection',bill,'Recover the deposited item.',()=>{
