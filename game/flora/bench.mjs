@@ -144,7 +144,7 @@ export function bench(c,add){
 export function broodScene(c,s,w){
   if(!s.brood)return 'Choose one stock per holding. The keeper supplies a box and brood against a sample or a fee. Stock works every six hours while you travel.'
   const b=s.brood
-  return insects[b.type][0]+' · '+b.stock+'/6 · '+apiary(c.at,s,w).note+(b.type==='bee'?' '+(b.route?hiveCrops[b.route][0]:'Mixed forage')+'.':'')
+  return insects[b.type][0]+' · '+b.stock+'/6 · '+apiary(c.at,s,w,c.hour).note+(b.type==='bee'?' '+(b.route?hiveCrops[b.route][0]:'Mixed forage')+'.':'')
 }
 export function apiaries(c,add,s,w){
   const f=c.f,b=s.brood,group='The keeper'
@@ -183,7 +183,7 @@ export function apiaries(c,add,s,w){
   if(b.type==='bee')for(const [k,[label,,hint]] of Object.entries(hiveCrops)){
     if(k===b.route)continue
     add('run'+k,label,{group:'Move the hives',hint:'Take '+hint+'. Changes the honey. Resets the box.',
-      disabled:why(!forage(c.at,s,w,k),'Need a mature or in-season source here.')},()=>{
+      disabled:why(!forage(c.at,s,w,k,c.hour),'Need a mature stand or a recovered wild source in season.')},()=>{
       b.stock=0;b.route=k;save(c,s)
       c.log('At first light the bees start work on the new line. Their first journey draws a thin dark thread across the sky.')
     })

@@ -59,17 +59,23 @@ export const seasonal=(k,d,w)=>k==='orchard'||d.months.includes(w.season)
 export const rooted=(site,p)=>p.grown>=p.wait
 // Named runs need a living source at each six-hour collection. Stock
 // collected before harvest or winter keeps its character in the box.
-export const forage=(k,s,w,group)=>land[k].all.some(id=>records[id].group===group&&seasonal(k,records[id],w))||
-  s.plots.some(p=>p.group===group&&rooted(s,p)&&niche(records[p.id],s).good)
-function pollination(k,s,w){
-  const sources=land[k].all.filter(id=>['blooms','hedge','field'].includes(records[id].group)&&seasonal(k,records[id],w))
-  return Math.min(3,sources.length)+s.plots.filter(p=>rooted(s,p)&&niche(records[p.id],s).good).length+Number(!!s.work.hedge)
+const standing=(s,p)=>rooted(s,p)&&niche(records[p.id],s).good
+const wildSource=(k,s,w,id,hour)=>s.bank[records[id].group]>0&&(s.ready[id]||0)<=hour&&seasonal(k,records[id],w)
+export const forage=(k,s,w,group,hour=s.stamp*6)=>land[k].all.some(id=>records[id].group===group&&wildSource(k,s,w,id,hour))||
+  s.plots.some(p=>p.group===group&&standing(s,p))
+function pollination(k,s,w,hour){
+  // A tree run can live on honeydew alone, even when the last flower
+  // has gone. A cut wild patch recovers on its own collection clock.
+  const groups=['blooms','hedge','field']
+  if(s.brood.route==='woody')groups.push('woody')
+  const sources=land[k].all.filter(id=>groups.includes(records[id].group)&&wildSource(k,s,w,id,hour))
+  return Math.min(3,sources.length)+s.plots.filter(p=>standing(s,p)).length+Number(!!s.work.hedge)
 }
-function trees(s){return s.cover>=2||s.plots.some(p=>rooted(s,p)&&['woody','hedge'].includes(records[p.id].group))}
+function trees(s){return s.cover>=2||s.plots.some(p=>standing(s,p)&&['woody','hedge'].includes(records[p.id].group))}
 function mulberry(s){
-  return s.plots.some(p=>rooted(s,p)&&byTag(records[p.id],'leaf')||p.id==='Mulberry'&&rooted(s,p))
+  return s.plots.some(p=>standing(s,p)&&(byTag(records[p.id],'leaf')||p.id==='Mulberry'))
 }
-export function apiary(k,s,w){
+export function apiary(k,s,w,hour=s.stamp*6){
   const b=s.brood
   if(!b)return
   if(b.stock>=6)return {n:0,note:'Full. Collect the brood’s work.'}
@@ -77,9 +83,9 @@ export function apiary(k,s,w){
   if(b.type==='worm')return mulberry(s)||land[k].all.includes('Mulberry')?
     {n:1,note:'Leaves ready.'}:{n:0,note:'Tend a leafy plant to maturity or find wild mulberry.'}
   if(b.type==='lac')return trees(s)?{n:1,note:'Sap rising.'}:{n:0,note:'Needs two shade levels or a mature tree.'}
-  if(b.type==='bee'&&b.route&&!forage(k,s,w,b.route))return {n:0,note:'Run paused. Wait for a source in season, mature a matching stand or switch to mixed forage.'}
+  if(b.type==='bee'&&b.route&&!forage(k,s,w,b.route,hour))return {n:0,note:'Run paused. Let a patch recover, mature a matching stand or switch to mixed forage.'}
   if((w.storm||w.frost)&&!s.work.roof)return {n:0,note:'Storm or frost. Fit a covered stand.'}
-  const n=pollination(k,s,w)
+  const n=pollination(k,s,w,hour)
   return {n:n>=3?2:n?1:0,note:n?'Forage '+n+'.':'No forage. Plant a stand or lay a hedge.'}
 }
 function beat(k,s,w){
@@ -120,9 +126,9 @@ export function read(c,k=c.at,t=c.hour){
   if(!prev)return fresh(k,t)
   const s={...prev,ready:{...prev.ready},bank:{...prev.bank},plots:prev.plots.map(p=>({...p})),work:{...prev.work},brood:prev.brood?{...prev.brood}:null}
   const target=Math.floor(t/6)
-  // A named run can be dormant for three seasons. Keep a full year of
-  // flowering windows beyond the usual allowance for growth and weather.
-  const limit=s.brood?.route&&s.brood.stock<6?96+4*14*4:96
+  // Even mixed forage can be dormant for three seasons. Keep a full year
+  // of flowering windows beyond the allowance for growth and weather.
+  const limit=s.brood&&s.brood.stock<6?96+4*14*4:96
   if(target-s.stamp>limit)s.stamp=target-limit
   while(s.stamp<target){
     s.stamp++

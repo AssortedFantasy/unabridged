@@ -4,6 +4,7 @@ const green=p('go:green look')
 const fen=p('go:woods go:fen look')
 const bench=p('go:green look case wool go:woods look case sleepers go:fen look case sill go:woods go:green go:market go:quay look case key go:market look case')
 const list=answer=>({id:'flora:write',answer})
+const steam=['go:green','spin','spin','go:market','buy:rope',p('go:green go:woods go:fell go:red look works roof home stock rearbee')]
 const lastFlower=[green,p('pickClover go:market look stands plant plantClover rest rest rest rest rest rest home stock rearbee runblooms home stands uproot uproot0 home stock rest rest rest rest rest rest')]
 export default [
   {name:'Free up the willow',steps:[green,p('groups groupwoody pickWillow home tags'),list('fiber -herb -bark -grain, willow'),'flora:pickFlax'],
@@ -28,6 +29,11 @@ export default [
   {name:'Clipping and carrying',steps:[green,p('go:market buy:wood go:green look groups modesweep home pickFlax bag useFlax makefloraBag wear:floraBag go:woods look pickOak')],check:c=>c.trait('haul')>=2&&c.f.sites.green.soil===4},
   {name:'Carried plants',steps:[green,p('pickFlax go:woods look works thin home stands plant plantFlax rest rest rest reap0')],check:c=>c.done('flora:move')&&c.has('floraFlax',2)},
   {name:'First honey',steps:[green,p('stock rearbee runblooms rest rest lift')],check:c=>c.has('floraRoseHoney')},
+  {name:'Honeydew before the first flower',steps:[steam,p('runwoody rest rest rest lift')],check:c=>c.has('floraForestHoney')},
+  {name:'A cut pine pauses the tree run',steps:[steam,p('runwoody home pickPine stock rest')],
+    check:c=>read(c).brood.stock===0&&read(c,c.at,c.hour+12).brood.stock===2},
+  {name:'Autumn honey keeps through the second summer',steps:steam,
+    check:c=>read(c,c.at,36*24).brood.stock===6&&read(c,c.at,83*24).brood.stock===6},
   {name:'Last clover at Cloth Market',steps:lastFlower,check:c=>read(c).brood.stock===0},
   {name:'Move back to mixed forage',steps:[lastFlower,p('mixed rest rest rest rest rest rest lift')],
     check:c=>c.has('floraHoney')&&!c.has('floraRoseHoney')&&c.f.sites.market.brood.type==='bee'},
