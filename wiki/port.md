@@ -41,7 +41,11 @@ Repeat a noun for an Osi plural. Mard adds **-in**. Osi puts the verb before its
 
 The Lesser Swan sails from the Long Quay and Dar Light at 06, 14 and 22. Anyone waiting to resettle must have a reservation **before** you choose your own passage. A travelling companion alone doesn’t count as resettled.
 
-Each voyage takes five watches. Keep water at five or less. Excess water costs sound timber. Losing the hull costs cargo, but your passengers survive. Manning the pumps is a reliable start. Sound the lane to go faster, or risk a little timber to carry extra sail. Bread feeds a watch and tide bread feeds two. Take freight before the first watch. Three lots add one incoming water each watch. Delivery later than 38 hours reduces payment by four per lot.
+Each voyage takes five watches. Keep water at five or less. Excess water costs sound timber. Losing the hull costs cargo, but your passengers survive. Manning the pumps is a reliable start. Sound the lane to go faster, or risk a little timber to carry extra sail. Bread feeds a watch and tide bread feeds two.
+
+Take freight before the first watch. Three lots add one water each watch, included in the incoming water shown. Arriving more than 38 hours after sailing reduces payment by four coin per lot. The last watch counts.
+
+For a faster run, **Promise the freight to the post cart** after loading. This replaces the deadline for the whole hold. Make land in 19 hours or less for four extra coin per lot. Miss the cart and lose four per lot. Even the time spent stopping for the skiff counts. Extra sail takes just three hours, but check the bilge before risking it again.
 
 After three intact crossings you can use the master’s ticket to cross alone, without cargo or passenger events. Return to the original shore from Dar Light. If short of money, sign on as crew.
 

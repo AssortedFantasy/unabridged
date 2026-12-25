@@ -9,7 +9,7 @@ import {cast,crowd,local,portrait,tracker,talk,directory,onsite,spot} from './po
 import {checkLives,occupation} from './port/lives.mjs'
 import {languageScene,school,interpreter,press} from './port/letters.mjs'
 import {items,market,merchant,shift,rooms,roomText,cook,fits,dye,bathScene,furnished} from './port/living.mjs'
-import {berths,berthScene,sail,seaText} from './port/passage.mjs'
+import {berths,berthScene,sail,seaText,finish} from './port/passage.mjs'
 import {field,beds,dawn,rows} from './port/sluices.mjs'
 import {chamber,civicTick,laws,elections,tally,pollText,registerScene} from './port/court.mjs'
 import {rites,observance,visit,cliff,reunion} from './port/faith.mjs'
@@ -161,7 +161,9 @@ function journal(c){
   if(f.bill)a.push('Division in '+(f.bill.due-c.hour)+'h. '+tally(c).split('.')[0]+'.')
   if(f.rent>c.hour&&!f.deed)a.push('Eight Doors · lease '+(f.rent-c.hour)+'h.')
   if(f.vow)a.push('Promise at '+(f.vow==='bowl'?'the Mothers’ House':'Saint Even’s')+(f.bless>c.hour?' · '+(f.bless-c.hour)+'h.':' needs renewal.'))
-  if(f.ready.length)a.push('Book passage with '+f.ready.map(k=>cast[k].name).join(', ')+'.')
+  const waiting=f.ready.filter(k=>!f.reserved.includes(k)&&!f.sailing?.friends.includes(k))
+  if(waiting.length)a.push('Book passage with '+waiting.map(k=>cast[k].name).join(', ')+'.')
+  if(f.reserved.length)a.push('Reserved · '+f.reserved.map(k=>cast[k].name).join(', ')+'. Choose your own passage.')
   if(f.button&&!f.sewn){
     a.push(!f.sleeve?'Find Ia Len, usually at the works by day.':!f.list?'Check the list on the Writing Steps.':!f.found?'Take ship to Dar Light. Visit the Courtyard of Palms.':!f.promise||!f.aunt?'Speak to Nia and Ren on the western shore.':!f.destination?'Offer a home to Nia in Dar or ask Ia about returning.':f.moves.nia||f.moves.ia?'Place the chairs in the new home at the Eight Doors or Mothers’ House.':'Take the Len family across the Strait.')
   }
@@ -204,6 +206,7 @@ export default {
   },
   after(c,a,old){
     const f=c.f
+    if(c.at==='portSwan'&&f.sailing?.leg===5)finish(c)
     if(c.at===old.at)return
     if(f.panelAt&&f.panelAt!==c.at){close(f);f.lookup=null}
     if(!f.been&&Object.hasOwn(places,c.at)){

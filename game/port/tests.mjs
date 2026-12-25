@@ -1,6 +1,8 @@
 const p=s=>s.split(' ').map(a=>a.startsWith('@')?'go:port'+a.slice(1):a.includes(':')||a==='rest'||a==='wait'?a:'port:'+a)
 const city=p('go:green go:market go:quay go:coast @Gate')
 const crossing=p('passage hand bail bail bail bail bail')
+const linen=[city,p('passage hand freightlinen')]
+const fast=p('trim trim trim sound sound')
 const returnEast=p('@Cliff @Light')
 const migrant=[city,p('button @Market @Works sleeve @Market @Stairs list @Market @Gate'),crossing,p('@Jetty @Palm palm @Hearth wait wait child @Palm ren')]
 const elder=[migrant,'go:portHearth',returnEast,crossing,p('@Bank @Kitchen')]
@@ -15,6 +17,11 @@ const strike=[city,p('@Bank @Kitchen @Mill split')]
 const labour=[city,p('shift @Bank @Kitchen shift @Lane shift @House living rent back')]
 const shared=[city,p('shift @Market goods buyoil buycloth @Stairs @Press @Chapel prayers light port:wait office port:wait office back @Kitchen @Bank @Gate'),crossing,p('@Cliff @Hearth prayers vigil port:wait office port:wait office back')]
 export const tests=[
+  {name:'last watch on time',steps:[linen,'rest',Array(5).fill('port:bail')],check:c=>c.at==='portLight'&&c.count('coin')===26},
+  {name:'last watch late',steps:[linen,'rest','wait',Array(5).fill('port:bail')],check:c=>c.at==='portLight'&&c.count('coin')===22},
+  {name:'catch the cart',steps:[linen,'port:cart',fast],check:c=>c.done('port:postcart')&&c.count('coin')===30},
+  {name:'miss the cart',steps:[linen,'port:cart','wait',fast],check:c=>!c.done('port:postcart')&&c.count('coin')===22},
+  {name:'lost the linen',steps:[city,p('passage rest rest rest hand freightlinen cart'),Array(5).fill('port:trim')],check:c=>c.at==='portLight'&&!c.f.clean&&!c.done('port:postcart')&&c.count('coin')===13},
   {name:'the common table',steps:[shared,p('@Cliff grave @Hearth prayers roots back guest @Cliff @Light passage bookmis hand bail bail bail bail bail @Market goods buyfish buysalt @Lane @Kitchen cook brothfish @Chapel both')],check:c=>c.done('port:common')&&c.f.moves.mis},
   {name:'packet',steps:[city,p('passage hand freightlinen bail bail boat cast bail bail @Jetty goods buyportFruit @Light'),crossing],check:c=>c.done('port:west')&&c.has('portCompass')&&c.f.clean===2},
   {name:'old letters',steps:[city,p('@Bank @Stairs'),lessons('osi'),lessons('mar'),p('@Bank @Gate hearings case00 case11 case20 case30 case41 case50')],check:c=>c.done('port:tongues')&&c.has('portLexicon')&&c.f.readings===6},

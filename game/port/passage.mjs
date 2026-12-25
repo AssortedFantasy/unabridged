@@ -96,16 +96,25 @@ const weatherAt=c=>{
 }
 const danger=c=>{
   const w=weatherAt(c),r=c.f.sailing
-  return Math.max(1,[1,2,2,3,1][r.leg]+(w.storm?2:w.wet||w.wind>=4?1:0)-Number(r.deck))
+  return Math.max(1,[1,2,2,3,1][r.leg]+(w.storm?2:w.wet||w.wind>=4?1:0)-Number(r.deck))+Number(r.hold.length>=3)
 }
 const watchCost=c=>c.f.sailing.id==='hand'?6:5
+const allowance=r=>r.cart?19:38
+function cargoClock(c,r){
+  if(!r.hold.length)return ''
+  const h=r.launch+allowance(r)-c.hour
+  const left=h+'h left'+(r.cart?', +4 per lot if caught':'')
+  return ' '+(r.cart?'Post cart':'Freight')+' · '+(h<0?'late, −4 coin per lot':left)+'.'
+}
 export function seaText(c){
   const r=c.f.sailing,w=weatherAt(c)
   return routeNames[r.leg]+' · watch '+(r.leg+1)+'/5. '+passages[r.leg][r.variant[r.leg]]+
-    '\n\n'+w.kind+' · '+w.direction+' wind '+w.wind+' · incoming water '+danger(c)+'. Hull '+r.timber+' · bilge '+r.wet+'/5 · rations '+r.food+' · cargo '+r.hold.length+'/'+r.space+'. Shipmates '+(namesOf(r.friends)||'none')+'.'
+    '\n\n'+w.kind+' · '+w.direction+' wind '+w.wind+' · incoming water '+danger(c)+'. Hull '+r.timber+' · bilge '+r.wet+'/5 · rations '+r.food+' · cargo '+r.hold.length+'/'+r.space+'.'+cargoClock(c,r)+' Shipmates '+(namesOf(r.friends)||'none')+'.'
 }
-function finish(c){
+// Called after the clock advances, including the fifth watch and any modifiers.
+export function finish(c){
   const f=c.f,r=f.sailing
+  const late=c.hour-r.launch>allowance(r)
   c.move('port'+r.to)
   f.visits++
   for(const k of r.friends){
@@ -131,9 +140,16 @@ function finish(c){
       nel:'The first person to help with the bag is one of the men from the hospital. He tells Nel where the old slip used to be.'
     }[k]||'A name is called on the steps and a hand goes up. '+cast[k].name+' is home.')
   }
+  if(r.hold.length&&r.cart){
+    if(late)c.log('Two wheel ruts shine in the mud. The carter has gone on with the mail. Your freight goes into storage at four coin a lot.')
+    else{
+      c.mark('postcart','Caught the Strait post cart')
+      c.log('The carter has one foot on the step. He holds it there until the last case is aboard. Four extra coin a lot for the fast passage.')
+    }
+  }else if(r.hold.length&&late)c.log('Over thirty-eight hours out. The warehouse deducts four coin a lot.')
   for(const key of r.hold){
     const [, , ,gross,line]=manifests[key]
-    const left=gross-(c.hour-r.launch>38?4:0)+Number(f.permit)-Number(f.laws.open)*2
+    const left=gross+(late?-4:r.cart?4:0)+Number(f.permit)-Number(f.laws.open)*2
     money(c,left,line)
   }
   if(r.id==='hand')money(c,6,'Your wages are counted out by the stone.')
@@ -179,7 +195,6 @@ function advance(c,mode){
     incoming-=4
     r.trust++
   }
-  if(r.hold.length>=3)incoming++
   r.wet=Math.max(0,r.wet+incoming)
   if(r.wet>5){
     r.timber-=r.wet-5
@@ -193,7 +208,7 @@ function advance(c,mode){
     r.hold=[]
     c.log('Everything on the foredeck, including your cargo, goes in the sea. The hands put a spare sail against the hole and lash a door over it. Your people are safe.')
   }else c.log('Bilge '+r.wet+'/5. Sound timber '+r.timber+'.')
-  if(++r.leg===5)finish(c)
+  r.leg++
 }
 export function sail(c,add){
   const r=c.f.sailing,d=watchCost(c)
@@ -213,9 +228,14 @@ export function sail(c,add){
   }
   if(!r.leg){
     for(const [k,[name,from,buy,pay]]of Object.entries(manifests))if(from!==r.to)
-      add('freight'+k,'Take '+name,{cost:{coin:buy},hours:0,group:'Purser',hint:'Pays '+(pay+Number(c.f.permit)-2*Number(c.f.laws.open))+' coin intact. After 38 hours lose 4 coin. Three lots add one water each watch.',disabled:r.hold.length>=r.space?'Full':undefined},()=>{
+      add('freight'+k,'Take '+name,{cost:{coin:buy},hours:0,group:'Purser',hint:'Base pay '+(pay+Number(c.f.permit)-2*Number(c.f.laws.open))+' coin intact. '+(r.cart?'Catch the cart for 4 extra or lose 4.':'After 38 hours lose 4 coin.')+' Three lots add one water each watch.',disabled:r.hold.length>=r.space?'Full':undefined},()=>{
         r.hold.push(k)
         c.log('The weight is shifted until both rails lie level. The mate takes your mark on the manifest.')
+      })
+    if(r.hold.length&&!r.cart&&c.hour-r.launch<=4)
+      add('cart','Promise the freight to the post cart',{group:'Purser',hours:0,hint:'Replace the 38h deadline for every lot. Arrive within 19h of sailing for 4 extra coin per lot. Miss it and lose 4 per lot. Extra sail takes just 3h per watch.'},()=>{
+        r.cart=true
+        c.log('The signalman hangs a red coat from the yard. At the next headland another red coat goes up. Somewhere across the Strait a boy goes to fetch the horses.')
       })
   }
   if(!r.stopped&&r.leg===2)add('boat','Go down to the upturned skiff',{group:'In the water',hours:4,hint:'Stop for survivors. Give up 1 timber and risk late delivery.'},()=>{
