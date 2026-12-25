@@ -42,6 +42,7 @@ export function award(c,k,title,item){
 export function steal(c,k=c.at,as=job(c)){
   const f=c.f
   if(f.taken[k])return
+  if(f.page!=='hand')delete f.palm[k]
   f.taken[k]=as;c.give(id(k));c.xp('guile',rank(k)>1?2:1)
   c.log('You have the '+prop(k).toLowerCase()+'. '+folk[k][4])
   if(stolen(f)===1)award(c,'first','Made a start on a bad reputation')
@@ -52,9 +53,9 @@ export function steal(c,k=c.at,as=job(c)){
 }
 export function init(){
   return {page:'',side:0,taken:{},started:false,heard:false,first:'',alias:'',firm:'',angle:{},used:{},training:{},
-    disgrace:'',pledge:0,post:[],reply:[],supper:{},sold:[],swaps:[],palm:{},shame:0,company:[],prospect:0,paid:0,
-    broke:[],diverted:[],cargo:[],chits:[],profit:0,plots:[],memo:[],secrets:[],born:[],reign:[],cards:[],
-    course:0,clatter:0,table:[],presents:[],favours:[],lifted:[],wagers:[],invited:[],rivals:{},loot:0}
+    disgrace:'',post:[],swaps:[],palm:{},shame:0,
+    broke:[],diverted:[],cargo:[],chits:[],profit:0,secrets:[],
+    course:0,clatter:0,table:[],favours:[],loot:0}
 }
 const wearable={
  inn:['feet',{speed:1,luck:1}],green:['charm',{luck:2}],market:['offhand',{stealth:1,guile:1}],

@@ -1,0 +1,20 @@
+const start=['path:past','path:pastcell']
+const steps=s=>s.trim().split(/\s+/).map(k=>k[0]==='!'?k.slice(1):k[0]==='@'?'go:'+k.slice(1):k==='h'?'disgrace:openhere':'disgrace:'+k)
+const test=(name,job,s,check)=>({name,steps:[start,job?['path:trainguile','path:take'+job]:[],steps(s)],check})
+export default [
+ test('Whipping post','','h meet pastchurch miracle @green h old @market !buy:cloth h prop @quay @free h join callmarket speech insult insult marry',c=>c.has('disGold')),
+ test('wedding bells','','h meet pastwidow scribe @green h old @market @quay h rose promise @free h join spoon spoon spoon drop',c=>c.done('disgrace:drop')&&c.f.loot===27),
+ test('bridegroom','','h meet pastwidow scribe @green h old @market @quay @free h join ruin speech insult take',c=>c.has('disWheel')),
+ test('floor','','h meet pasthorse @green h old @market @quay @free h join spoon spoon spoon fail',c=>c.done('disgrace:fail')),
+ test('pocket','palm','h inspect liftLeft liftRight liftRight loose liftLeft liftLeft @green h inspect liftLeft liftRight loose liftLeft liftRight loose liftLeft',c=>c.has('disVelvet')),
+ test('collapse','barter','h openstock pitchvanity !rest !rest !rest openhere distress',c=>!c.f.issue&&c.f.used.ruininn),
+ test('clerk at the oven','','@green !bake h trick',c=>c.has('ink',3)),
+ test('factor at the oven','barter','@green !bake h trick',c=>c.f.training.barter===2),
+ test('smuggler at the oven','salt','h openzoo hatchschool @green !bake h trick',c=>c.f.cargo[0].size===3),
+ test('cutpurse at the oven','palm','@green !bake h trick flick',c=>c.has('disXgreen')),
+ {name:'two invented names',steps:[start,...steps('!path:trainguile !path:takebarter h'),{id:'disgrace:alias',answer:'Mister'},'disgrace:openstock',{id:'disgrace:name',answer:'Prince and Co'}],check:c=>c.f.firm==='Prince and Co'&&c.f.alias==='Mister'},
+ test('stranger','','!wear:pathCoat h meet pastwidow scribe @green h old @market @quay @free h join ruin speech insult double',c=>c.done('disgrace:double')),
+ test('crowd','palm','!path:use h flick @green h openplant plantinn @inn h report',c=>c.has('disXgreen')&&c.f.swaps[0].done),
+ test('animals','salt','!path:use h openzoo hatchschool @green h openzoo looseschool @inn @green h vermin',c=>c.has('disXgreen')&&c.f.used['ridgreen']),
+ test('enterprise','barter','h openstock pitchvanity @green h study openstock float @market h study openstock float unload',c=>c.done('disgrace:house'))
+]

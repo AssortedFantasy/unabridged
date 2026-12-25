@@ -1,4 +1,4 @@
-import {ids,owner,taste,rank,eye,hand,award,prop,id,steal,act,menu,loose,clerk,trophies,score,page,job,alias,family,tongue,pen,target,desires} from './common.mjs'
+import {owner,taste,rank,award,steal,act,menu,page,job,family,tongue,pen,target} from './common.mjs'
 
 // The prospectus is a game of exits. A correct pitch buys another sale.
 // A wrong pitch, running out of time or selling too much breaks the bubble.
@@ -123,4 +123,3 @@ export function aftermath(c,add){
     c.log('“Diversify,” you say. To put it more plainly you advise them to subscribe twice, under different names.')
   })
 }
-

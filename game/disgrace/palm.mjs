@@ -1,4 +1,4 @@
-import {folk,ids,owner,taste,rank,eye,hand,award,prop,id,steal,act,menu,loose,clerk,trophies,score,page,job,alias} from './common.mjs'
+import {ids,owner,taste,rank,eye,hand,award,prop,id,steal,act,menu,loose,clerk,trophies,page,job} from './common.mjs'
 
 // A mark's pockets form a deque. There is always a thin way through, but the
 // player may want the money, the middle prize AND the metal at the far end.
@@ -85,7 +85,7 @@ function plant(c,add){
     actn('plant'+x,'Plant '+prop(x),'Spend it. Collect '+value+' coin later from '+owner(x)+' at '+c.place(x).name+'. '+truth(x,k)+'.',()=>{
       f.swaps.push({from:x,to:k,value,done:false})
       c.log('There is a click, scarcely audible, as two lives that ought never to have touched one another meet in the bottom of a pocket.')
-      if(!f.taken[k])steal(c,k,'palm')
+      if(!f.taken[k])steal(c,k,'palm');delete f.palm[k]
       c.xp('guile',2);page(f,'here')
     },{cost:{[id(x)]:1}})
   }
@@ -137,4 +137,3 @@ export function exchanges(c,add){
 }
 // Eyewitness statements are optional leads, not a demand to go back.
 export const gossip=(f,c)=>f.swaps.filter(x=>!x.done).slice(0,2).map(x=>'Collect from '+owner(x.from)+' at '+c.place(x.from).name+'.').join(' ')
-

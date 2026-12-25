@@ -1,4 +1,4 @@
-import {folk,owner,taste,rank,hand,alias,clerk,job,award,steal,act,menu,page,target,prop,tongue,score,seen} from './common.mjs'
+import {folk,owner,taste,rank,hand,clerk,job,award,steal,act,score} from './common.mjs'
 
 // Different people see different opportunities in the very same action.
 // Only an opening and a line of prose until the player takes advantage.
