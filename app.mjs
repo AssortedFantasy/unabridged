@@ -1,6 +1,6 @@
 import { createGame } from './engine.mjs'
 import modules from './world.mjs'
-import { catalog, characterPanel as inCharacter, roads as publicRoads } from './catalog.mjs'
+import { catalog, characterPanel as inCharacter, roads as publicRoads, remember, roadList } from './catalog.mjs'
 import { hasPage, wiki } from './reader.mjs'
 import { weather } from './game/weather/climate.mjs'
 import { trades as callings, past as origins } from './game/path/trades.mjs'
@@ -34,6 +34,7 @@ const prefix='unabridged.v1.'
 const trail=[]
 let state, current, panel='Journal', filter='', blocked=false, persistent=true
 let pinned, lastHere='',actionSearch
+let samePage=false
 function read(key) {
   try {return localStorage.getItem(prefix+key)}
   catch { persistent=false; return null }
@@ -119,13 +120,11 @@ function take(a,path,answer,quantity=1){
     } else next=game.act(state,a.id,answer)
     const start=next.log.findIndex(l=>l.turn>state.turns)
     next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id,count:next.turns-state.turns}
-    if(a?.id.includes(':')) {
-      const module=a.id.split(':')[0]
-      next.recent=[module,...(state.recent||[]).filter(x=>x!==module)].slice(0,16)
-    }
+    remember(state,next,a)
     const view=game.view(next)
     trail.push(game.save(state))
     if(trail.length>40)trail.shift()
+    samePage=next.at===before&&current.desc===view.desc
     state=next; current=view
     store()
     paint()
@@ -161,7 +160,7 @@ function paint(){
     .filter((l,i,ls)=>batch?ls.findIndex(x=>x.text===l.text)===i:!i||l.text!==ls[i-1].text)
   const description=el('p','place',current.desc)
   const long=last.reduce((n,l)=>n+l.text.length,0)>700||current.scene.join('').length>850
-  if(long&&s.seen[s.at])scene.append(el('details','recall',el('summary','','Look around'),description))
+  if(long||samePage&&(last.length||current.scene.length))scene.append(el('details','recall',el('summary','','Look around'),description))
   else scene.append(description)
   if(last.length||s.last?.delta){
     const event=el('div','event',...last.map(l=>para(l.text)))
@@ -292,6 +291,7 @@ function compose(sections,body,s){
   if(!sections.length)return
   const provider=owner[s.at]
   const moduleOf=a=>a.id.includes(':')?a.id.split(':')[0]:'core'
+  const active=s.last?.action?.split(':')[0]
   const related=a=>moduleOf(a)===provider
   const local=sections.some(([,as])=>as.some(related))
   const shop=s.at==='market'?current.actions.filter(a=>/^(buy|sell):/.test(a.id)):[]
@@ -301,21 +301,21 @@ function compose(sections,body,s){
   const dense=count>9
   const weight=([name,as])=>{
     if(name===pinned)return 100
-    if(key&&as.some(a=>moduleOf(a)==='key'))return 95
+    if(as.some(a=>a.id===s.last?.action))return 96
+    if(as.some(a=>moduleOf(a)===active)&&active!=='core')return 95
+    if(key&&as.some(a=>moduleOf(a)==='key'))return 90
     if(as.some(related)&&provider!=='core'&&provider!=='atlas')return 85
-    if(as.some(a=>a.id===s.last?.action))return 80
-    if(as.some(a=>moduleOf(a)===s.recent?.[0]))return 75
     if(as.some(related))return 70
     return as.some(a=>!a.disabled)?20:10
   }
   sections.sort((a,b)=>weight(b)-weight(a))
   const root=el('div','primary'),minor=el('div','secondary')
-  const engaged=sections.some(([,as])=>as.some(a=>moduleOf(a)===s.recent?.[0]&&moduleOf(a)!=='core'&&moduleOf(a)!=='go'))
+  const engaged=active!=='core'&&sections.some(([,as])=>as.some(a=>moduleOf(a)===active))
   let shown=0
   if(shop.length&&!engaged&&!pinned){root.append(trading(shop,s));shown=shop.length}
   for(const [name,as] of sections){
     const w=weight([name,as])
-    const primary=!shown || w>=75 || (!key&&(!local||w>=70)&&shown<5)
+    const primary=!shown || w>=90 || (w>=85&&shown<10) || (!key&&(!local||w>=70)&&shown<5)
     const fold=dense&&!primary&&as.length>1
     const showLabel=sections.length>1&&as.length>1&&(!key||!primary)
     const head=fold?el('summary','',name+' ('+as.length+')'):heading(name)
@@ -377,8 +377,8 @@ function showPanel() {
   } else if(panel==='Pack'){
     const c=game.context(s,'core')
     p.append(section('Skills',el('div','stats',...game.skills.map(k=>{
-      const r=c.rank(k)
-      return row(cap(k)+' '+r,sub(r===10?'Max':s.xp[k]+'/'+((r+1)**2)))
+      const r=c.baseRank(k),bonus=c.rank(k)-r
+      return row(cap(k)+' '+r+(bonus?' + '+bonus:''),sub(r===10?'Max':s.xp[k]+'/'+((r+1)**2)))
     }))))
     const bag=section('Inventory')
     if(Object.keys(s.bag).length>8){
@@ -413,19 +413,19 @@ function travel(path){
   })
 }
 function renderMap(p) {
-  const routes=paths()
+  const routes=roadList(game,state)
   const search=el('input'), list=el('div')
   search.type='search'; search.placeholder='Find a place'; search.value=filter
   search.setAttribute('aria-label',search.placeholder)
   function draw(){
     list.replaceChildren()
-    for(const [k,path] of routes){
+    for(const [k,path,recent] of routes){
       const name=game.places[k].name
       if(filter&&!name.toLowerCase().includes(filter.toLowerCase()))continue
       const line=row(name,sub(path.length?path.length+'h':'Here'))
       if(!path.length)list.append(line)
       else {
-        const d=el('details','',el('summary','',name+' · '+path.length+'h'),para(path.map(id=>game.places[id].name).join(' → ')))
+        const d=el('details','',el('summary','',name+' · '+path.length+'h'+(recent?' · recent':'')),para(path.map(id=>game.places[id].name).join(' → ')))
         d.append(travel(path))
         list.append(d)
       }
@@ -452,7 +452,7 @@ function guide(){
     list.replaceChildren()
     const words=search.value.trim().toLowerCase().split(/\s+/)
     for(const a of entries) {
-      const haystack=[a.title,a.hook,a.name,a.id].join(' ').toLowerCase()
+      const haystack=[a.title,a.hook,...a.entries.map(k=>game.places[k].name),a.id].join(' ').toLowerCase()
       if(!words.every(w=>haystack.includes(w)))continue
       const lead=section(a.title)
       if(a.hook)lead.append(para(a.hook))
@@ -545,7 +545,7 @@ function character(tab='Equipment'){
 }
 function swap(s){
   if(!confirm('Replace current progress? Save a copy first if you want to keep it.'))return
-  blocked=false; trail.length=0; state=s; filter=''; panel='Journal'
+  blocked=false; trail.length=0; state=s; filter=''; panel='Journal';samePage=false
   current=game.view(state); store(); paint(); $('dialog').close(); window.scrollTo(0,0)
 }
 function download(raw){
@@ -618,7 +618,7 @@ $('saves').onclick=saves
 $('close').onclick=()=>$('dialog').close()
 $('undo').onclick=()=>{
   if(!trail.length)return
-  state=game.load(trail.pop()); current=game.view(state); store(); paint(); window.scrollTo(0,0)
+  state=game.load(trail.pop()); current=game.view(state);samePage=false; store(); paint(); window.scrollTo(0,0)
 }
 applyType()
 document.addEventListener('keydown',e=>{

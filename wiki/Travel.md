@@ -4,6 +4,8 @@ To reach a named place, open **Map**, type part of its name in **Find a place**,
 
 ## Finding the right road
 
+The Map puts up to five recent destinations first. A stop counts when you do something there. Walking across a dozen towns won't push your workshop off the list.
+
 | What you know | Where to look |
 | --- | --- |
 | The next town | **Travel** lists adjacent roads and some special ways out. Ordinary roads run both ways. |

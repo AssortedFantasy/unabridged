@@ -17,6 +17,25 @@ export function roads(game,s) {
   return paths
 }
 
+// Remember places where the player actually did something. Travelling
+// through a dozen road segments should not displace an old destination.
+export function remember(before,after,action) {
+  if(!action||action.group==='Travel'||characterPanel(action))return
+  const old=Array.isArray(before.stops)?before.stops:[]
+  after.stops=[before.at,...old.filter(k=>k!==before.at)].slice(0,16)
+  const id=action.id.split(':')[0]
+  if(action.id.includes(':')){
+    const recent=Array.isArray(before.recent)?before.recent:[]
+    after.recent=[id,...recent.filter(k=>k!==id)].slice(0,16)
+  }
+}
+
+export function roadList(game,s){
+  const paths=roads(game,s)
+  const stops=(Array.isArray(s.stops)?s.stops:[]).filter(k=>paths.has(k)&&k!==s.at).slice(0,5)
+  return [...new Set([s.at,...stops,...paths.keys()])].map(id=>[id,paths.get(id),stops.includes(id)])
+}
+
 // Existing adventures predate guide metadata. New ones can declare guide in place.
 const hooks = {
   after: 'Cross the river to dispute an inheritance among the dead.',

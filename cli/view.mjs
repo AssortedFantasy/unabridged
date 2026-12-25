@@ -1,7 +1,7 @@
 // Output uses the same public views and panels as the browser. Only inventory
 // in hand, displayed costs and explicitly offered actions supply item names.
 import { weather } from '../game/weather/climate.mjs'
-import { catalog, characterPanel as panel, roads } from '../catalog.mjs'
+import { catalog, characterPanel as panel, roads, roadList } from '../catalog.mjs'
 import { articles } from '../wiki.mjs'
 
 export { panel, roads }
@@ -158,8 +158,8 @@ export function display(game,slot,view,cmd,opt,q='') {
     case 'deeds':return page(Object.values(s.marks).reverse().filter(m=>match(m.title,q)),opt,m=>stamp(m.hour)+' '+m.title)
     case 'log':return page([...s.log].reverse().filter(e=>match(e.text,q)),opt,e=>stamp(e.hour)+' '+e.text,7)
     case 'map':{
-      const routes=[...roads(game,s)].filter(([id])=>match(id+' '+game.places[id].name,q))
-      return page(routes,opt,([id,path])=>id+' · '+game.places[id].name+' · '+(path.length?path.length+'h':'here')+
+      const routes=roadList(game,s).filter(([id])=>match(id+' '+game.places[id].name,q))
+      return page(routes,opt,([id,path,recent])=>id+' · '+game.places[id].name+' · '+(path.length?path.length+'h':'here')+(recent?' · recent':'')+
         (q&&path.length>1?' via '+path.slice(0,-1).map(k=>game.places[k].name).join(' → '):''),15)
     }
     case 'guide':return guide(game,s,opt,q)

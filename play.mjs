@@ -2,6 +2,7 @@
 import {parseArgs} from 'node:util'
 import {createInterface} from 'node:readline'
 import {createGame} from './engine.mjs'
+import {remember} from './catalog.mjs'
 import {openSlot,slotName,slots} from './cli/storage.mjs'
 import {character,changes,display,format,header,numbered,options,panel,recent,roads} from './cli/view.mjs'
 
@@ -76,10 +77,7 @@ function act(game,before,action,answer) {
     const next=game.act(before,action.id,answer)
     const start=next.log.findIndex(l=>l.turn>before.turns)
     next.last={start:start<0?next.log.length:start,delta:changes(game,before,next),action:action.id}
-    if(action.id.includes(':')) {
-      const id=action.id.split(':')[0]
-      next.recent=[id,...(before.recent||[]).filter(x=>x!==id)].slice(0,16)
-    }
+    remember(before,next,action)
     return {next,view:game.view(next)}
   } catch {
     throw Error('The game could not complete '+action.id+'. That step was not saved.')
