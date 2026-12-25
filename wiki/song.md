@@ -13,6 +13,8 @@ Make a poem by taking an old telling, putting a new image before it and addressi
 - You need 2 points per circle. Unanimity raises that to 3. Losing a flyting adds 1 in one circle until you win a rematch.
 - Check the forecast on the last lines before you commit. Performances pay for changing minds. You can store three finished poems.
 
+Training adds 1 to the indicated circle’s vote. Heart 4 or fluent Porch helps the hearths. Voice 2 or fluent Yard helps the pullers. Lore 5 or fluent Minutes helps the blue sashes. Learn those languages in [the Day Committee](speech.md). Equip the Thousand-mouth shell, Silver tongue, hollow feather and other portable trophies in Character.
+
 To bypass a vote, send the lines by hand. A runner costs 2 coin or a blue iron pin and changes one circle in four hours. A printer’s block and ink reach two. You can send to your own port. Beliefs stay changed until someone changes them again.
 
 ## Flyting
@@ -22,6 +24,8 @@ Each poet uses bowl, oar, scar and egg once apiece. **Bowl beats oar, oar beats 
 The first and third exchanges show two possible attacks. The other one comes next. Watch the lips to see which comes first. Guile 3 gives a second look. You can leave the ring without penalty. Winning makes you famous at the local post.
 
 Ask around before a bout to learn a scandal. Exposing a rival on the last exchange gives 4 cheers and doubles the first prize, but you must repair the harm before they’ll help you.
+
+Guile 4, fluent Crossing or returning [Kett’s voice](heist.md) lets you bring the last insult forward and see it on exchange two or three. With Voice, fluent Yard or a full house in Lorn’s theatre circuit, you can call for one extra cheer after two exchanges.
 
 ## Sailing
 
@@ -73,6 +77,8 @@ Attend the bucket council for the thirteenth telling, **Forty hosts**. Talk to e
 | Lights | Claimed by the shrine. Present the cold lamp |
 
 Changing to a safe belief and demanding freedom also works. With two crews free, open Talar’s account at White Steps. Bring the snail, befriend Little Copper or free Peg’s crew. The inquest cancels all desertion warrants and gives you a printer’s block. All four free crews give a cup for full healing and direct passage to the well.
+
+You can also **Arrange shelter** at the receiving port after the bucket council. Secure a household, a mooring gang and an officer. Training, equipment, friends and deeds can win the signatures. Otherwise stand watch for two hours, pay 6 coin and post a gem. All three signatures protect a future arrival or free a detained crew, whatever the local vote. Signatures persist when you leave.
 
 ### The well
 

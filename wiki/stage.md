@@ -16,11 +16,22 @@ The pit, boxes and gods are separate audiences. Read their rows and the script f
 
 You start with 3 breath. Rehearsing adds 2 for one show, Heart rank 4 adds 1. Plant friends for 2 starting favour in one row. A local play or memoir earns 1 in every row. Your partner adds 1 on a matching reply in their favourite row.
 
+Voice adds up to 2 more breath. Equip a First edition or Speaking likeness, or train at [the Day Committee](speech.md). Once per show, you can use one of these interventions in addition to your partner’s trick.
+
+| Intervention | Requirement | Effect |
+| --- | --- | --- |
+| Wait for silence | Heart 3, fluent Porch or return Kett’s voice | +1 to each match on this line |
+| Pass the line down | Guile 3, fluent Crossing or the masked mile | Free delivery on this line |
+| Go back to the source | Lore 4, fluent Minutes or a school diploma | Everyone wants the written mood now |
+| Call out the lost line | Voice or fluent Yard | After a complete miss, gain 2 everywhere |
+
 Win two rows to earn 6 coin after wages. All three earn 10 and a **Wagon ticket** for any stage. A successful memoir earns 2 extra and a **First edition**. You can sign and sell copies for 6 coin, alternating towns, or use ink to print one for 10 coin and a ticket a day later.
 
 Keep up to three scripts under **Manage repertory**. Reading a stored play replaces the working copy and clears rehearsal. If you leave mid-show you can return to finish or cancel anywhere. Cancelling keeps the script and loses the gate.
 
 ## Connections
+
+After settling a debate at [the Day Committee](speech.md) by vote, choose its minutes at the writing table. Omit one exchange, then choose the delivery for the remaining three. You play the questioners and your partner speaks your actual replies. A transcript counts as local everywhere, but each row needs 1 more favour. Win two rows to get the first edition and reduce the cost of proof in that district’s public examination.
 
 The [Orr Ferry survey](atlas.md) covers several venues. The [theft of faces](heist.md) and Kit’s family in [Brackenford](core.md) can give your memoir special lines. A standing ovation helps you persuade audiences in [the Pith Sea](song.md).
 
