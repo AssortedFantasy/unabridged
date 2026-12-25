@@ -20,6 +20,8 @@ If a button lists a cost of 4 ore and says **Need 1 Ore**, you already have thre
 | Cook fish | 1 hour | Spend 1 fish to heal 6 |
 | Rest | 8 hours | Heal to full |
 
+With the [Winter sleeper calling](path.md), rest takes six hours at learned Wild 6 and four at Wild 9. If you’ve turned on [survival](march.md), cold or hunger can still cost health during those hours. Check the warning before sleeping outdoors.
+
 Food choices appear when you're injured and carrying the food. Healing stops at your maximum, so eating at 19/20 still uses a whole loaf. You can find [food and work](core.md) even with empty pockets. One of [Sir Pim's belongings](key.md) also helps with wounds.
 
 At zero health you lose up to 3 coin, return to the Fox and Firkin, and spend an extra eight hours recovering. Your health is set to 10 before those hours pass. A particular expedition may have its own consequences for falling. The clock keeps running, and the action that brought you down still happened. Check the **Log** for what changed.

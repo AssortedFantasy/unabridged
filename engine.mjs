@@ -164,6 +164,7 @@ export function createGame(modules) {
         if (!action.disabled && missing.length) action.disabled='Need '+missing.join(', ')
         out.push(action)
         callbacks?.set(id,effect)
+        return action
       }
     }
     const core = context(s,'core'), add = bind(byId.core,core)
@@ -186,11 +187,11 @@ export function createGame(modules) {
           core.log((on?'You put away ':'You equip ')+i.name+'.')
         })
     }
-    add('rest','Rest',{hours:8,group:'Essentials',hint:'Recover all health.'},()=>{
+    const rest=add('rest','Rest',{hours:8,group:'Essentials',hint:'Recover all health.'},()=>{
       core.heal(s.maxHp)
-      core.log('Eight hours pass. You wake with your strength restored.')
+      core.log('You rest for '+rest.hours+(rest.hours===1?' hour':' hours')+' and wake with your strength restored.')
     })
-    add('wait','Wait',{group:'Essentials'},()=>core.log('An hour passes.'))
+    const wait=add('wait','Wait',{group:'Essentials'},()=>core.log(wait.hours===1?'An hour passes.':wait.hours+' hours pass.'))
     return out
   }
   function tick(s,hours) {

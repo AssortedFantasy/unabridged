@@ -2,12 +2,27 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import core from '../game/core.mjs'
+import path from '../game/path.mjs'
 import { createGame } from '../engine.mjs'
 import { replay, coverage } from '../check.mjs'
 
 // v1.json was saved with core and an earlier "old" module, seed 0,
 // go:green go:market buy:wood old:wheel. The wager has two hours to run.
 const v1 = readFileSync(new URL('v1.json', import.meta.url), 'utf8')
+test('Winter sleeper sees the same duration in the menu, clock and log', () => {
+  const game = createGame([core, path])
+  let s = game.fresh()
+  for (const id of ['path:past','path:pastfield','path:trainwild','path:takebear','go:green','go:woods'])
+    s = game.act(s,id)
+  for (const [rank,hours] of [[3,8],[6,6],[9,4]]) {
+    while (game.context(s,'path').baseRank('wild') < rank) s = game.act(s,'wood')
+    const start = s.hour
+    assert.equal(game.actions(s).find(a=>a.id==='rest').hours, hours)
+    s = game.act(s,'rest')
+    assert.equal(s.hour-start,hours)
+    assert.ok(s.log.some(l=>l.turn===s.turns && l.text.includes(hours+' hours')))
+  }
+})
 const wheel = {
   id: 'old', title: 'Wheel',
   init: () => ({ due: null, spin: null, results: [] }),
