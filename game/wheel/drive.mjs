@@ -164,9 +164,9 @@ export function brief(b){
   return 'Pull '+b.t.sail[b.wind]+(b.drag<0?' + descent '+(-b.drag):' − drag '+b.drag)+
     (b.threshold<99?' · safe to '+b.threshold:' · open road')+' · cool '+b.cooling
 }
-export function controls(add,b,run,extra=()=>'' ){
+export function controls(add,b,run,extra=()=>'',adjust=s=>s){
   for(const m of choices(b)){
-    const s=resolve(b,m)
+    const s=adjust(resolve(b,m))
     add(m,moves[m],{group:'Helm',hint:report(s)+extra(s)},()=>run(m,s))
   }
 }

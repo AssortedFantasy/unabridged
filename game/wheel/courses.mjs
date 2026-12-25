@@ -50,6 +50,17 @@ export const courses={
     'The railway mail goes through three tunnels to reach the coast. You are to go over the top and beat the whistle to the harbour.',
     'Your lamp skates on the salt.|The whistle comes once from the left.|A flash of fire in a cutting.|You sail straight over the signal box.|The road sounds hollow.|A queue of handcarts breaks ranks.|A green light comes bobbing down the wharf.',58)
 }
+// Most landmarks can be met from either direction. Keep starts, finishes
+// and descriptions of climbing or descending tied to the actual sector.
+courses.cork.back={0:'The boy with the knife cuts the cord that holds you.',4:'The starters have climbed the rail to see who makes it home.'}
+courses.dune.back={0:'The crowd parts at a blast of the horn.',2:'Down the amber stripe on the back of the second dune.',5:'The smallest dune gets to the flag a wheel ahead of you.'}
+courses.jetty.back={0:'The lamp crew whistles you off from the end of the pier.',1:'A sharp drop by the net loft.'}
+courses.axle.back={0:'A lane through two ranks of china opens at the bell.'}
+courses.pans.back={0:'The old wheel marks run straight under you.',6:'The last thin crust snaps shut over the ruts.'}
+courses.fire.back={0:'Iron tongs strike a copper pot and the fleet pulls out.',2:'A line of runners comes tumbling down beside you.',6:'The dinners are gone. The potato in the axle is ready.'}
+courses.ice.back={0:'The starters sound the ice with two long spears.'}
+courses.fair.back={0:'At the sixth bell the stallholders throw back their awnings.'}
+courses.mirror.back={0:'The ring of onlookers breaks open at the flag.',1:'The first mile runs through a patch of blue sky.',5:'Down the heel of a hill covered in very real heather.'}
 export const cups={
   reed:{name:'The Reed Plate',tracks:['cork','dune','jetty'],field:['red','fen'],prize:16,part:'spring',gift:'Bowed spokes'},
   kiln:{name:'The Founders’ Chain',tracks:['axle','pans','fire'],field:['red','mill','fen'],prize:24,part:'hose',gift:'White hose'},

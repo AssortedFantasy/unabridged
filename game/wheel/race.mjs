@@ -13,8 +13,16 @@ export const standings=(f,obj)=>sort(f,obj).map(k=>pilot(f,k)+' '+obj[k]).join('
 const reversed=legs=>[...legs].reverse().map(x=>x.replace(/[+-]/,v=>v==='-'?'+':'-'))
 const seat=(c,track)=>track==='mule'?stats(standard()):outfit(c,track==='irons'?2:0)
 const row=(f,r)=>Object.fromEntries(Object.entries(r.bodies).map(([k,b])=>[k,b.x]))
-const split=r=>Object.values(r.bodies).filter(b=>b!==r.bodies.you)
+// A personal best runs on the other side of the rail. Keep its old splits
+// fixed, but let the live driver catch its wake or fly a kite out in front.
+const shadow=r=>r.i?r.target[r.i-1]:0
+const split=r=>r.target?[{x:shadow(r)}]:Object.values(r.bodies).filter(b=>b!==r.bodies.you)
 const plan=r=>situation(r.bodies.you,r.t,r.legs[r.i],split(r))
+const margin=n=>n===0?'level with shadow':Math.abs(n)+(n>0?' ahead of shadow':' behind shadow')
+function plate(s){
+  const loss=Math.min(2,s.gain)
+  return {...s,gain:s.gain-loss,x:s.x-loss,loss}
+}
 
 export function line(c,key,mode,roster=[]){
   const f=c.f,course=courses[key],t=seat(c,key)
@@ -24,6 +32,7 @@ export function line(c,key,mode,roster=[]){
   if(mode==='echo')r.target=f.records[key].ghost
   c.move('wheelLine')
   c.log(course.desc)
+  if(mode==='echo')c.log('A second pair of ruts opens up in the ground. The dust comes back at you. Even your shadow leaves a wake.')
   if(roster.length){
     const d=drivers[c.pick(roster)]
     c.log(d.boat+' pulls alongside. '+d.name+' of '+d.yard+' leans across. '+d.voice)
@@ -190,9 +199,11 @@ export function raceScene(c){
   const f=c.f,r=f.race,course=courses[r.key],i=r.i
   const next=r.legs[i+1]
   let score=standings(f,row(f,r))
-  if(r.target)score+=' · shadow next '+r.target[i]
+  if(r.target)score+=' · '+margin(r.bodies.you.x-shadow(r))+' · shadow next '+r.target[i]+' ('+moves[f.records[r.key].calls[i]]+')'
   if(r.mode==='trial')score+=' · target '+course.goal+(r.key==='rings'?' · orders '+r.calls.map(m=>moves[m]).join(', '):'')
-  return [course.name+' '+(i+1)+'/'+r.legs.length+'. '+course.landmarks[i],
+  const back=r.mode==='back'
+  const landmark=back?course.back?.[i]??course.landmarks.at(-1-i):course.landmarks[i]
+  return [course.name+(back?' in reverse':'')+' '+(i+1)+'/'+r.legs.length+'. '+landmark,
     terrain(r.legs[i])+' · '+brief(plan(r))+(next?'. Next '+terrain(next)+'.':' · Finish.'),
     state(r.bodies.you,r.t)+'\n'+score+(r.mode==='trial'?'\n'+course.desc:'')].join('\n\n')
 }
@@ -204,12 +215,9 @@ export function race(c,add){
     const next={you:result}
     for(const k of Object.keys(r.bodies)) if(k!=='you') next[k]=rival(r,k)
     if(r.camera){
-      const lost=Math.min(2,next.you.gain)
-      next.you.x-=lost
-      next.you.gain-=lost
       r.camera=false
       r.proof=true
-      c.log('You lose up to two lengths leaning out to take the plate.')
+      c.log('You lose '+result.loss+' lengths leaning out to take the plate.')
     }
     r.bodies=next
     r.spite=''
@@ -222,7 +230,7 @@ export function race(c,add){
     }else c.log(moves[m]+'. '+report(result)+'.')
     if(rowBefore!==front)c.log(pilot(f,front)+' takes the lead.')
     if(++r.i===r.legs.length)final(c)
-  })
+  },s=>r.camera?' · plate cost included':r.target?' · '+margin(s.x-r.target[r.i]):'',r.camera?plate:undefined)
   if(['cup','pick','back'].includes(r.mode)&&!r.feint){
     for(const [k,other] of Object.entries(r.bodies)){
       if(k==='you'||Math.abs(other.x-b.x)>3||!r.i)continue

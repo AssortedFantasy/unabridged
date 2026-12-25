@@ -20,7 +20,9 @@ Each order drives one sector. Its hint shows your result, including the exit spe
 
 Heat above six after cooling burns one timber per excess point, then drops to four. Fast or downhill crossings on rough ground also damage timber. A breakdown scores nothing that sector and leaves five timber, no speed and no spring. You can carry on. To abandon a race, signal retirement, then confirm. This forfeits an active cup if you’re racing in it.
 
-In ordinary heats, reverse races and championships, show a wheel once to force a rival within three lengths to brake. It costs one timber. After a heat you can chase your own best run. Win the track to race it backwards.
+In ordinary heats, reverse races and championships, show a wheel once to force a rival within three lengths to brake. It costs one timber. Win the track to race it backwards. Descents become climbs on the way back.
+
+After a heat you can chase your best run. Look for your shadow’s next order and compare the predicted gap for each choice. The shadow follows your old distances exactly. Draft behind it or get in front and fly a towing kite.
 
 ### Drawing Shed
 
