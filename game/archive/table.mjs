@@ -29,7 +29,14 @@ const refusal={
 }
 // A reader who trusted us yesterday can still see today's paper. Once
 // we have made the copy, honour its privacy terms at the doorstep.
-const excluded=(c,k)=>c.done(refusal[k][0])&&!c.f.deposit[k]
+// A public question can be sold once. After that everyone at the table
+// knows the collector. A previous reader may introduce one person on the
+// strength of the very book they returned. The promise covers that copy.
+const protectedBy=(f,k)=>f.deposit[k]||f.vouched[k]
+const excluded=(c,k)=>(c.done(refusal[k][0])||c.f.expelled.length>0)&&!protectedBy(c.f,k)
+const objection=(c,k)=>c.done(refusal[k][0])?refusal[k][1]:
+  '“They sang it at the races. Right down to the way the question was put.” On the back of the chair a little slip names the last person who sat here and talked to you. '+guestHead(c.f.expelled.at(-1))+'.'
+const introductions=(f,k)=>keys.filter(id=>f.visits[id]?.home&&index(k,f.visits[id].book)>=0&&!Object.values(f.vouched).includes(id))
 const harm=(c,k)=>c.done(refusal[k][0])||c.done('press:venom')||c.done('archive:blood')
 const delay=(f,k)=>f.visits[k].due
 const ready=(c,k)=>c.hour>=delay(c.f,k)
@@ -72,7 +79,8 @@ export function roomScene(c){
     return (invite.length?'Hear someone out, then read a book together. You can bring the last volume you opened in the stacks or either bookmark. Private copies take cloth. Reading here costs nothing.':'The salt is being brushed out of the joints in the table for the next visitors.')+
       ' '+Object.keys(f.visits).length+' readings. News in Hartwood, the Little Gull, the railway, the surgery and the debtors’ prison brings other guests.'
   }
-  if(excluded(c,k))return guestHead(k)+' · '+home(c,k)+'\n\n'+refusal[k][1]+'\n\n'+(f.heard.includes(k)?'They want a deposit before you go any further with the reading.':'No private conversation without a deposit. You can still take the first public question to a dealer.')
+  if(excluded(c,k))return guestHead(k)+' · '+home(c,k)+'\n\n'+objection(c,k)+'\n\nPay a refundable deposit or ask a past reader with a suitable book for an introduction.'
+  if(f.vouched[k])return guestHead(k)+' · '+home(c,k)+'\n\n'+guestHead(f.vouched[k])+' has offered their copy of “'+titles[f.visits[f.vouched[k]].book][1]+'”. The introduction covers only that book.'
   const g=guests[k]
   return guestHead(k)+' · '+home(c,k)+'\n\n'+g[3]+'\n\n'+(f.heard.includes(k)?'Try “'+wanted(f,k)+'” in the subject index.':privateAsk(c,k)?'You can speak privately now without losing time.':'A private talk takes two hours. Heart plus speech 4 or a certificate in '+speech[g[2]].name+' saves the time.')+
     ' Brought · '+(carry(f).map(id=>titles[id][1]+' ('+titles[id][3]+')').join(', ')||'no books')+'.'
@@ -83,8 +91,8 @@ export function tableActions(c,add){
   if(!k){
     for(const id of keys)if(offered(c,id))act(add,'meet'+id,'Sit with '+guestHead(id),()=>{
       f.guest=id
-      c.log(guests[id][3]+(excluded(c,id)?'\n\n'+refusal[id][1]:''))
-    },home(c,id),guests[id][7]?'News of the valley':'New readers')
+      c.log(guests[id][3]+(excluded(c,id)?'\n\n'+objection(c,id):''))
+    },home(c,id)+(excluded(c,id)?' · needs surety'+(introductions(f,id).length?' or an introduction':''):''),guests[id][7]?'News of the valley':'New readers')
     for(const id of Object.keys(f.visits).filter(k=>stop(f,k)))act(add,'home'+id,guestHead(id),()=>{
       c.log(choice(f,id)[1]+'\n\n'+choice(f,id)[2])
     },titles[f.visits[id].book][1],guests[id][7]?'Later visits':'Returned copies')
@@ -95,25 +103,39 @@ export function tableActions(c,add){
     c.log('You tuck a chair under the table. The place is free for the next person.')
   },'Keep your notes and meet another reader.')
   if(excluded(c,k)){
+    for(const id of introductions(f,k)){
+      const book=f.visits[id].book
+      add('refer'+id,'Ask '+guestHead(id)+' for an introduction',{hours:1,hint:'Read “'+titles[book][1]+'” together or copy it privately. No deposit. Each reader can introduce one person.'},()=>{
+        f.vouched[k]=id
+        if(!f.heard.includes(k))f.heard.push(k)
+        c.log('A book comes sliding along the table. A thumb holds it shut. “I know what came of it last time. I can speak for this much.” The thumb lifts.\n\n'+guests[k][4])
+      })
+    }
     const amount=c.job==='oath'||c.done('archive:listeners')?3:9
     add('bond','Lodge a surety for silence',{cost:{coin:amount},hint:'Recover your deposit at the home visit. Reduced for sworn witnesses or experienced listeners.'},()=>{
       f.deposit[k]=amount
       c.log('A clean rectangle of leather lies between you on the table. You put the money down and take the opposite seat. Nobody offers you a hand.')
     })
   }
-  if(harm(c,k)&&!f.deposit[k]){
-    add('betrayguest','Sell the visitor’s story',{hint:'Take '+(c.done('press:baron')?30:18)+' coin. Permanently lose this visitor and any chance of a reading. You can still visit other readers.'},()=>{
-      const price=c.done('press:baron')?30:18
+  const heard=f.heard.includes(k)
+  if(harm(c,k)&&!f.deposit[k]&&!Object.hasOwn(f.vouched,k)&&(heard||!f.expelled.length)){
+    const price=heard?(c.done('press:baron')?30:18):4
+    add('betrayguest',heard?'Sell the visitor’s story':'Sell the opening question',{hint:'Take '+price+' coin. Lose this reader forever. The whole table will demand surety. No more buyers for public questions.'},()=>{
       f.expelled.push(k)
       f.guest=''
       c.give('coin',price)
       c.xp('guile',2)
       c.mark('dealer','Sold a reader’s confidence')
-      c.log('“'+guestHead(k)+'”\n\nThe agent at the back turns the sheet over. He has a man waiting to put the words in the mouth of a comic singer at the races. He keeps a big book of things said by people who thought they were going to be heard in silence. His list of requests for the evening is up to five pages.\n\nYou collect '+price+' coin. The visitor will never come back.')
+      c.log('“'+guestHead(k)+'”\n\n'+(heard?'The agent opens his book at a clean page and waits. You have to tell him the last part twice.':'The agent lifts the page to see if there is anything underneath. “That’s all? I can pay for one of those.”')+' A comic singer at the races will try it out tonight.\n\nYou collect '+price+' coin. The visitor will never come back. The others want surety for your silence.')
     })
   }
   if(excluded(c,k))return
-  const heard=f.heard.includes(k)
+  const via=f.vouched[k]
+  if(via)act(add,'decline','Return the borrowed copy',()=>{
+    // The book can go to someone else. The conversation stays confidential.
+    f.vouched[k]=null
+    c.log('You give the book back. The introduction is still good for another reader. You need surety to continue here.')
+  },'Withdraw the introduction before committing to a reading. The conversation stays private.')
   add('private',heard?'Recall the conversation':'Listen in private',{hours:heard||privateAsk(c,k)?0:2},()=>{
     if(!heard){
       f.heard.push(k)
@@ -124,7 +146,7 @@ export function tableActions(c,add){
   if(!heard)return
   // No need to change rooms and browse ten titles again to fetch a book
   // already read. Keep both bookmarks intact. Show only one per approach.
-  for(const tag of actsOf(k)){
+  if(!via)for(const tag of actsOf(k)){
     if(carry(f).some(id=>titles[id][3]===tag))continue
     const id=f.read.findLast(id=>titles[id][3]===tag)
     if(!id)continue
@@ -133,7 +155,7 @@ export function tableActions(c,add){
       c.log(titles[id][1]+'\n\n'+titles[id][4])
     },'Last read under '+tag+'. Keeps your bookmarks.','Volumes you know')
   }
-  for(const id of carry(f)){
+  for(const id of via?[f.visits[via].book]:carry(f)){
     const [,title,,,text]=titles[id]
     if(index(k,id)<0){
       act(add,'try'+id,'Try “'+title+'”',()=>{
@@ -159,12 +181,12 @@ export function fieldActions(c,add){
     const hurt=excluded(c,k),publicName=hurt&&!f.visits[k].solo
     const hint=titles[f.visits[k].book][1]+'. '+(sheltered?'':'An extra hour in bad weather without rain protection. ')+(fluent(c,k)?'You speak the local language. ':'')
     if(publicName)add('clerk'+k,'Send a clerk to strike the name of '+guestHead(k),{group,hours,hint:hint+'The clerk gets your gift. You can still finish the visit.'},()=>{
-      c.log(refusal[k][1]+'\n\nYou send a message to the lending desk. A clerk comes back with the slip torn in two. They let you in.')
+      c.log(objection(c,k)+'\n\nYou send a message to the lending desk. A clerk comes back with the slip torn in two. They let you in.')
       finish(c,k,true)
     })
     add('visit'+k,(publicName?'Strike the name yourself and visit ':'Call on ')+guestHead(k),{group,hours:hours+(publicName?3:0),
       hint:hint+(publicName?'They’ve heard what you did. Spend three extra hours clearing the lending record to keep your gift.':hurt?'Your private copy kept their name off the record.':'')},()=>{
-      if(hurt)c.log(refusal[k][1]+'\n\n'+(publicName?'Three hours with the district ledger. You find the name under a different spelling and cut it out. You leave a small square of paper on the step. After a while the door opens.':'“Did you give them my name?” You hold up the wrapper, as plain as the day you folded it. They turn it over twice before they ask you in.'))
+      if(hurt)c.log(objection(c,k)+'\n\n'+(publicName?'Three hours with the district ledger. You find the name under a different spelling and cut it out. You leave a small square of paper on the step. After a while the door opens.':'“Did you give them my name?” You hold up the wrapper, as plain as the day you folded it. They turn it over twice before they ask you in.'))
       finish(c,k)
     })
   }
@@ -180,7 +202,7 @@ export function post(c,to){
 }
 export function guestsNote(c){
   const f=c.f,news=[]
-  if(f.guest)news.push(guestHead(f.guest)+' · '+(excluded(c,f.guest)?'deposit required at the long table':wanted(f,f.guest))+'.')
+  if(f.guest)news.push(guestHead(f.guest)+' · '+(excluded(c,f.guest)?'deposit or introduction at the long table':f.vouched[f.guest]?'read the borrowed copy at the long table':wanted(f,f.guest))+'.')
   for(const k of appointments(c))news.push(guestHead(k)+' · '+home(c,k)+(ready(c,k)?' now.':' in '+(delay(f,k)-c.hour)+'h.')+(excluded(c,k)&&!f.visits[k].solo?' They want their name off the lending sheet.':''))
   return news.join(' ')
 }

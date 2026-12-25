@@ -28,7 +28,16 @@ const firstLie=[route('green market quay free spire ink pressRoom'),
 const confidence=[route('green'),'spin',route('market quay free spire ink pressRoom'),'press:start',
   route('ink still libHall arStacks'),p('themeNotice openprint'),table,p('meetreporter private')]
 const slander=[route('arStacks libHall still ink pressRoom'),['war','mast','targetjack','startwar','lie'].map(k=>'press:'+k)]
+const sellNames=[cellar,p('enter boxlash blackfly pin blackgone pin runlash'),street,p('betray'),route('ink still libHall arStacks arTable')]
+const loan=[foyer,p('shelfletters opencloth'),table,p('meetsister private givecloth'),desk,'rest','rest',
+  route('libHall still court free quay'),p('visitsister'),route('free court still libHall arStacks'),sellNames]
 export const tests=[
+  {name:'One public question',steps:[foyer,sellNames,p('meetfather betrayguest meetsister bond private')],
+    check:c=>c.f.expelled.length===1&&c.f.deposit.sister===9&&c.count('coin')===31},
+  {name:'An introduction travels with the same book',steps:[loan,p('meetfather betrayguest meetboy refersister decline refersister givecloth')],
+    check:c=>c.f.vouched.boy==='sister'&&!c.f.deposit.boy&&c.f.visits.boy.book===c.f.visits.sister.book},
+  {name:'A confidence already heard',steps:[foyer,sellNames,p('meetfather private betrayguest')],
+    check:c=>c.f.expelled.includes('father')&&c.count('coin')===54},
   {name:'Yesterday’s confidence',steps:[confidence,slander,route('ink still libHall arStacks arTable'),p('bond giveprint')],
     check:c=>c.f.deposit.reporter===9&&c.f.visits.reporter.book==='print'},
   {name:'The clerk’s share',steps:[confidence,p('giveprint'),slander,'rest','go:ink',p('clerkreporter')],

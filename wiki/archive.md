@@ -20,7 +20,11 @@ You can fetch a previously read book straight from the table. The latest one und
 
 Neither visit expires. Start other readings or leave the library while you wait. The journal keeps track of places and times. Speaking the reader’s language saves an hour at home. Rain protection saves another in bad weather. Return to the table to reread the notes from past visits.
 
-Readers may remember a [private library deal](library.md), the sale of a banned writer’s address or an attack in [the newspaper](press.md). Someone directly affected may refuse to speak privately without a deposit of 9 coin, or 3 for sworn witnesses and experienced listeners. You get it back on your visit. Selling a visitor’s story instead pays immediately and closes that relationship permanently.
+Readers may remember a [private library deal](library.md), the sale of a banned writer’s address or an attack in [the newspaper](press.md). Someone directly affected may refuse to speak privately without a deposit of 9 coin, or 3 for sworn witnesses and experienced listeners. You get it back on your visit.
+
+If someone you’ve visited at home read a book the next reader would like, ask for an introduction instead. It takes an hour and replaces the deposit. You must use the returned book. You can give it back before the reading to free up that introduction. Each reader can introduce one other person.
+
+Selling a visitor’s words loses that reader permanently and makes everyone else demand surety. A collector will buy just one public question for 4 coin. A private conversation earns 18 coin, or 30 for a press baron. You can’t sell anything entrusted to you under a deposit or an introduction.
 
 Readers can change their minds after you’ve spoken. If you hurt them before the reading, they’ll ask for the deposit when you return. If the book is already out, a private copy protects their name. For a public reading, spend three extra hours at the visit removing their name from the lending sheet or let a clerk take your gift for doing it. Either choice counts towards the bell.
 
