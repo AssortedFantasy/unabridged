@@ -31,6 +31,10 @@ function base(c,add){
       return
     }
     walk(c,add,'embark','Put to sea','tideDeck','The wheels fall away. The mast draws a long arc against the hills.',1,ready(f))
+    if(c.state.bag.orbitPass)add('yan','Present Yan’s letter',{cost:{orbitPass:1},hint:'Gain a favour for the Admiralty ports.'},()=>{
+      f.favors.push('Yan')
+      c.log('Three captains take their hats off. A fourth steps forward with a hand on his heart. “She always said she’d get word through.”')
+    })
     if(f.hull<maxHull(f)){
       add('caulk','Caulk the hull in dry dock',{hours:6,hint:'Full repair. Work for the yard instead of paying.'},()=>{
         repair(f,99);c.log('You spend the morning on your back with a heavy mallet, driving old rope into the cracks. The yard children draw chalk faces on your boots.')
