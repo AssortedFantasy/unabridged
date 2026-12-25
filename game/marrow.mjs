@@ -13,18 +13,14 @@ import {gut,gutText,startGut} from './marrow/gut.mjs'
 import {air,airText,startAir} from './marrow/air.mjs'
 import {head,headText,startHead} from './marrow/head.mjs'
 import {heart,heartText,startHeart} from './marrow/heart.mjs'
+import {benchInit} from './marrow/kit.mjs'
+import {supplies,goods,fieldwork,bonuses,newWorks} from './marrow/work.mjs'
 import {tests} from './marrow/tests.mjs'
 
 const init=()=>({
-  ...startBody(),...startTenants(),...startHunt(),...startGut(),...startAir(),...startHead(),...startHeart(),stops:[]
+  ...benchInit(),...newWorks(),...startBody(),...startTenants(),...startHunt(),...startGut(),...startAir(),...startHead(),...startHeart(),stops:[]
 })
-const items={
-  mrSilk:{name:'Nerve silk',desc:'Spin in Threadneedle. Carries you between linked ports. Patches a barge or pulls you close on a hunt.'},
-  mrSap:{name:'White sap',desc:'Feed a cast in Ard’s White Nursery. Helps recover images in the Court of Light.'},
-  mrLens:{name:'Ib’s eyepiece',desc:'Stop the flow after a single drop at the House of Pulse.'},
-  mrTag:{name:'Brass name tag',desc:'Home, in the lettering of an old inn. Bring to the Two Thrones after the audience.'},
-  mrHome:{name:'The long leash',desc:'One end is tied to a little door. The other end is wound round your wrist.'}
-}
+const items=goods
 function clear(f) {
   f.panel=false;f.slot=-1
   if(f.hunt) f.hunt.active=false
@@ -34,7 +30,7 @@ function clear(f) {
 }
 const focused=f=>unsafe(f) || f.inside>=0
 export default {
-  id:'marrow',title:'Inside Ard',places,items,init,tests,needs:['after','deep'],
+  id:'marrow',title:'Inside Ard',places,items,init,tests,bonuses,needs:['after','deep'],
   guide:{at:'bone', text:'Enter a rib at Stitcher’s Landing. Grow a body that can carry you through the cities of a living god.'},
   scene(c) {
     const f=c.f
@@ -51,6 +47,7 @@ export default {
         c.move('mrTable')
       })
       outside(c,add)
+      fieldwork(c,add)
       if(c.at==='afterGate') head(c,add)
       if(c.at==='woods' || c.at==='still') heart(c,add)
       return
@@ -64,6 +61,7 @@ export default {
     if(!f.panel) {
       roads(c,add)
       lodgings(c,add)
+      supplies(c,add)
       hunt(c,add)
       gut(c,add)
       air(c,add)

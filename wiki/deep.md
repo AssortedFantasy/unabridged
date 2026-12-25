@@ -28,6 +28,14 @@ Spend a pressure pearl at Nell’s workshop for a 22-beat lamp. Rope and cloth d
 
 After surveying seven stations, winding to the next seam replaces veins, beasts and plumbing. **Retrieve any caches first.** Survey progress, cage stops and settlement choices survive.
 
+### Pit work and the night shift
+
+**Salvage** takes one beat and no strain. Every station has one sample per seam. The west column has shed hide and the east has threaded spar. The center alternates blue scale and tailor’s chalk, starting with scale. Dig 2 or lore 4 doubles samples.
+
+After one trip, open Nell’s tool room at Copper Delve. Each pattern takes fixed supplies and one material you choose. Craft 2 unlocks a second material for a custom finish. The finish applies to every equipped copy of that design. Try a dead-blow hammer with a blue scale and wood. Haul adds up to 12 extra spaces to your hod. A blue safety lamp adds five beats per fresh wick. The lamp, sight 3 or wild 5 shows the next two beast moves.
+
+**Answer two bells from below** starts a rescue on the next descent. Buy or gather wood and sort ore to make screw props first. The clock runs only on railway beats, starting with at least 15. Making four or more strain at once costs a second beat. Time away and extraction leave it alone. If it runs out the reserve crew brings the rest out badly hurt. You can still help them.
+
 ## Connections
 
 Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md).
@@ -43,3 +51,10 @@ Alternatively pay six coin at 5E for stops on all central landings. Renew the ma
 ### Old Mouth
 
 Set every central valve straight while descending. Flood 7C and visit the trout. Turning it upriver opens fishing at Orr Ferry. The mill pays 24 coin and opens one-ore smelting at Copper Delve. This decision is permanent. Map every station for another 30 coin.
+
+
+### Rescue and inquiry
+
+Bring three screw props or three nerve silk from [Ard](marrow.md). Ride to 2C, 4C and 6C. Clear each fall, then signal the chair. Strength combines might, dig and craft. You get one appeal per person using heart and speech. Flooding the right station lets you float the obstruction.
+
+Afterward meet the families at the Fox and Firkin. Gather two pieces of evidence for the inquiry. Look at 3E, 5C or 7W, read the paybook with lore plus focus 4 or take a sworn account at the mine after helping all three families. A certified record from [Aul](after.md) suffices by itself. The meeting grants two more strain tolerance and nine coin. The pay order grants 22 coin and a daily pension. Walk with Ena at the inn afterward.

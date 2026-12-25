@@ -38,6 +38,14 @@ The tongue is a good starting point for the gut, lung and White Stair. Up the st
 - At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower or sight 4 lets you miss by one.
 - At the palace, earn one pass on each side, then solve Equal measure. Transfers stop when a cup empties or fills. Undo is free. Ib’s eyepiece or the nursery’s Ring allows single drops.
 
+### Outside work and fittings
+
+At the Rib Roads or Stitcher’s Landing, switch on **Keep adaptations outside Ard**. Your parts now contribute the traits shown in Change shape alongside worn equipment. They apply everywhere until you put them to sleep or restore a wholly human body. A second heart adds eight maximum health. Stone mitts improve digging. Threaded legs help with craft and carrying. A veil and still organ improve stealth.
+
+Active parts can help ordinary fishing, mining, woodcutting, salt collection and herb gathering. Look for a shift in fog, rain, high wind, frost or darkness. Wear the orchard hare for courier work. Those shifts share a daily limit.
+
+At Rusk’s workbench, choose the exact material for each design. Craft 2 opens custom finishes for extra traits. Gather lung fleece at Sneeze Meadow, glass tusks and shell catches at Pearl Beach, nettle cane at Nine Chimneys and silk at Threadneedle. White sap comes from hunts, cooking and successful barge trips.
+
 ## Connections
 
 At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new body at ordinary jobs. Pressure pearls from [The drowned railway](deep.md) open a shortcut at Pearl Beach. A freed choir can answer you in the chapel. Listen to the bottles there for a message to the Eastern Register in [The ninth bowl](after.md).

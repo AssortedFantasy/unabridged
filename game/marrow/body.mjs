@@ -1,3 +1,5 @@
+import {inborn,active} from './work.mjs'
+import {showStats} from './kit.mjs'
 import {organs,grafts,qualities,stats,bulk,cap,has,list,menu,warm,unsafe} from './common.mjs'
 
 export const startBody=()=>({
@@ -20,7 +22,7 @@ const hints=[
 ]
 export function bodyText(f) {
   if(!f.panel) return ''
-  let line=summary(f)
+  let line=summary(f)+(bulk(f.parts)?'\n'+(f.abroad?'Active traits':'Available at the Rib Roads')+' · '+showStats(active(f)):'')
   if(f.slot===-1) return line+'\n\nOne part per region. Pair certain parts for extra ratings. Regrow any known shape for free, one hour at a time. For extra capacity, fit out a barge, win pilot wings, settle the palace or plant the nursery.'
   if(f.slot===5) return line+'\n\n'+f.imprints.map((p,i)=>(i+1)+' · '+(p?partNames(p):'blank')).join('\n')
   const missing=Object.entries(grafts).filter(([k,p])=>p[0]===f.slot && !f.known.includes(k))
@@ -75,7 +77,7 @@ export function body(c,add) {
     if(part[0]!==i || f.parts[i]===id) continue
     const next=[...f.parts];next[i]=id
     const label=part[1]+' · '+part[2]+' bulk'
-    shape('grow'+id,label,rating(part)+'. '+part[5],()=>grow(c,next,part[6]),{
+    shape('grow'+id,label,rating(part)+'. '+part[5]+' Awakened · '+showStats(inborn[id]),()=>grow(c,next,part[6]),{
       disabled:bulk(next)>cap(f)?'Need '+(bulk(next)-cap(f))+' more capacity':''
     })
   }
@@ -84,7 +86,7 @@ export function outside(c,add) {
   const f=c.f
   if(!bulk(f.parts)) return
   const use=menu(c,add,'Borrowed body')
-  if(c.at==='bone' || c.at==='mrRib') use('abroad',f.abroad?'Put the outside body to sleep':'Keep adaptations outside Ard','Extra harvests on basic work and new actions at the mine, quay, green, woods and inn. Toggle here.',()=>{
+  if(c.at==='bone' || c.at==='mrRib') use('abroad',f.abroad?'Put the outside body to sleep':'Keep adaptations outside Ard','World traits · '+showStats(active(f))+'. Also extra harvests and work. Toggle here. Changing shape updates these traits.',()=>{
     f.abroad=!f.abroad
     c.log(f.abroad?'You bind your shadow to the new shape. You can put it to sleep at the Rib Roads or the stitcher’s.':'What the god lent you will sleep while you are out in the world.')
   },{hours:0})
@@ -125,4 +127,3 @@ export function harvest(c,a) {
     c.log('Your '+grafts[part[0]][1].toLowerCase()+' bring in an extra '+c.item(part[1]).name.toLowerCase()+'.')
   }
 }
-

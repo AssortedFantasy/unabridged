@@ -4,6 +4,10 @@
 // Indices run W/C/E across, then down. The pipe rotates one bank at each floor.
 // Only pit actions consume wick. The system sleeps when the winding drum stops.
 
+import {stores,newRail,collect,rescueBeat,incident,lead,startShift,dogsAndTools,debris,family} from './deep/rescue.mjs'
+import {tailoring} from './marrow/kit.mjs'
+import {shiftTests} from './deep/tests.mjs'
+
 const chambers = [
   ['Dog Shelf', 'The first miners kennelled their hounds here. Little worn steps lead to a window over a three-day fall.'],
   ['Foreman’s Hat', 'A felt hat large enough to sleep in caps the master cistern. A diagram stitched into its brim shows three pipes going down together in a braid.'],
@@ -47,16 +51,16 @@ const beasts = [
   ['widow’s louse', 11, [0,4,-8,0], 'deepShell','A flat white parasite detaches itself from the roof. You can still see the shape of the mountain in its belly.']
 ]
 const start = () => ({
-  rooms:[], valves:[], wet:[], bag:{}, lamp:0, strain:0, at:1,
+  ...newRail(),rooms:[], valves:[], wet:[], bag:{}, lamp:0, strain:0, at:1,
   friend:-1, anchors:[], kit:{}, wife:'', choir:'', end:'', tours:0, seen:[],
   pump:true, cycle:0, chart:false, recruits:[]
 })
 const room = f => f.rooms[f.at]
 const count = bag => Object.values(bag).reduce((a,b)=>a+b,0)
 const cargo = (c,bag) => Object.entries(bag).map(([key,n])=>n+' × '+c.item(key).name).join(', ') || 'empty'
-const capacity = f => f.kit.hod ? 14 : 7
-const maxLight = f => f.kit.lens ? 22 : 13
-const calm = f => f.choir==='free' ? 11 : 8
+const capacity = c => (c.f.kit.hod ? 14 : 7)+Math.max(0,Math.min(12,c.trait('haul')))
+const maxLight = c => (c.f.kit.lens ? 22 : 13)+5*Number(c.wears('deepLamp'))
+const calm = f => (f.choir==='free'?11:8)+2*Number(f.court==='accord')
 const wet = (f,i) => f.wet.includes(i)
 const turns = ['straight','east','west']
 function course(f) {
@@ -94,7 +98,7 @@ function arrive(c,i) {
   if(room(f).hp) c.log(beasts[room(f).enemy][4])
 }
 function pack(c,item,n=1) {
-  const f=c.f, r=room(f), fit=Math.min(n,capacity(f)-count(f.bag))
+  const f=c.f, r=room(f), fit=Math.max(0,Math.min(n,capacity(c)-count(f.bag)))
   if(fit) f.bag[item]=(f.bag[item]||0)+fit
   if(n>fit) {
     r.stash[item]=(r.stash[item]||0)+n-fit
@@ -115,6 +119,10 @@ function intent(f) {
   const moves=beasts[r.enemy][2]
   return moves[r.beat % moves.length]
 }
+function intentNext(f) {
+  const r=room(f), moves=beasts[r.enemy][2], a=moves[(r.beat+1)%moves.length]
+  return a<0?'charge '+(-a):a?'bite '+a:'shell'
+}
 function fell(c,r=room(c.f)) {
   r.hp=0
   r.pearl=true
@@ -131,6 +139,7 @@ function dig(c) {
 // Resolve exactly one local beat after the player's effect. Movement resolves at the origin.
 function beat(c,noise=0,guard=0,target=null) {
   const f=c.f, r=room(f), attack=intent(f)
+  rescueBeat(c,noise)
   let hurt=f.lamp ? 0 : 2
   f.lamp=Math.max(0,f.lamp-1)
   if(!f.lamp) c.log(hurt ? 'The dark bites for 2.' : 'Your wick goes out. Further work costs 2 health per beat.')
@@ -151,12 +160,13 @@ function beat(c,noise=0,guard=0,target=null) {
       r.stash[lost]=(r.stash[lost]||0)+f.bag[lost]
       delete f.bag[lost]
     }
-    c.log('Rockburst! You take 4 damage.'+(lost ? ' Your '+c.item(lost).name+' lies under a slab here.' : ''))
+    c.log('Rockburst! A four-point blow before protection.'+(lost ? ' Your '+c.item(lost).name+' lies under a slab here.' : ''))
   }
   if(hurt) {
-    const fatal=hurt>=c.hp
+    const before=c.hp
     c.hurt(hurt)
-    if(fatal) return
+    if(c.trait('guard')) c.log('After protection you lose '+(before-c.hp)+' health.')
+    if(!c.hp) return
   }
   if(target!==null) arrive(c,target)
 }
@@ -193,8 +203,9 @@ function surface(c,add) {
   function lower(i) {
     if(!f.rooms.length) fill(c)
 
-    f.lamp=maxLight(f)
+    f.lamp=maxLight(c)
     f.strain=0
+    startShift(c)
     f.tours++
     c.move('deepPit')
     c.log('Nell pulls the release with her teeth. “One wick per shift. Ring to come up, even in a fight. Lose your footing and you’ll have to go back for your stuff.”')
@@ -227,7 +238,7 @@ function conflict(c,add) {
   const f=c.f,r=room(f)
   const [name,,,food]=beasts[r.enemy]
   const attack=intent(f), group='Face the '+name
-  const hit=(attack ? 3+Math.floor(c.rank('blade')/3) : 1)+Number(f.friend>=0)
+  const hit=(attack ? 3+Math.floor((c.rank('blade')+c.trait('might'))/3) : 1)+Number(f.friend>=0)
   add('strike','Cut for '+hit,{group,hint:'If it lives, it acts. Shells blunt your blade. Adds 1 strain.'},()=>{
     r.hp-=hit
     c.log('You cut low, where the body joins its shadow.')
@@ -305,8 +316,8 @@ function people(c,add) {
       c.xp('craft',2)
     },{salt:2})
   }
-  if(i===6 && f.wife==='single' && f.lamp<maxLight(f)-1) add('refuge','Sleep at the House of Wives',{hours:4,hint:'Refill lamp and health, clear strain.'},()=>{
-    f.lamp=maxLight(f)
+  if(i===6 && f.wife==='single' && f.lamp<maxLight(c)-1) add('refuge','Sleep at the House of Wives',{hours:4,hint:'Refill lamp and health, clear strain.'},()=>{
+    f.lamp=maxLight(c)
     f.strain=0
     c.heal(c.maxHp)
     c.mark('refuge','Slept in the new guest rooms at Tern')
@@ -378,20 +389,18 @@ export default {
     const i=c.f.at
     return pos(i)+' · '+chambers[i][0]+' — '+description(c.f)
   }}},
-  items:{
-    deepPearl:{name:'Pressure pearl',desc:'Firedamp condensed by water. Nell at Copper Delve buys these or sets them in lamps.'},
-    deepHorn:{name:'Winding horn',desc:'Drive off a railway beast at the risk of a rockburst.'},
-    deepShell:{name:'Glass nautilus',desc:'A fossil still occupied by the sea. Useful for horns, taps and taming lice.'}
-  },
+  items:stores, bonuses:tailoring,
+  guide:{at:'mine',text:'Ride a cage under Copper Delve to work the drowned railway and answer a call from the night shift.'},
   init:start,
   scene(c) {
     const f=c.f
-    if(c.at!=='deepPit') return
+    if(c.at!=='deepPit') return c.at==='mine'?incident(c):undefined
     const r=room(f), a=intent(f)
     const lines=[
-      station(f),
-      'Lamp '+f.lamp+' beats · Strain '+f.strain+'/'+calm(f)+' · Load '+count(f.bag)+'/'+capacity(f)+' — '+cargo(c,f.bag)+(f.friend<0?'':' · Guard: '+beasts[f.friend][0]),
+      incident(c),station(f),
+      'Lamp '+f.lamp+' beats · Strain '+f.strain+'/'+calm(f)+' · Load '+count(f.bag)+'/'+capacity(c)+' — '+cargo(c,f.bag)+(f.friend<0?'':' · Guard: '+beasts[f.friend][0]),
       status(f,f.at) || 'Worked out.',
+      r.hp && (c.wears('deepLamp') || c.trait('sight')>=3 || c.rank('wild')>=5) && 'Following move · '+(intentNext(f)),
       r.hp && 'Health '+r.hp+'. Next: '+(a<0?'charge '+(-a):a?'bite '+a:'shell, no attack')+'. Even leaving on foot gives it a turn.',
       count(r.stash) && 'Cached here: '+cargo(c,r.stash),
       'Next flood '+(f.pump?'':'(refill at 1C) ')+course(f).map(pos).join(' → ')+(f.at%3===1 && f.at<19?' · Valve: '+turns[f.valves[Math.floor(f.at/3)]]+'.':'')
@@ -403,17 +412,21 @@ export default {
     const f=c.f
     if(c.at==='mine') {
       surface(c,add)
+      dogsAndTools(c,add)
       if(f.end==='mill') add('smelt','Roll ore into iron',{cost:{ore:1}},()=>{
         c.give('iron')
         c.log('The water hammer beats a year of winter out of the metal.')
       })
     }
+    if(c.at==='mine' || c.at==='inn') family(c,add)
     if(c.at==='quay' && f.end==='river') add('net','Net the new tributary',{hours:2},()=>{
       c.give('fish',2)
       c.log('Two ghostly fish and a leaf from a tree that no one has ever seen.')
     })
     if(c.at!=='deepPit') return
     const i=f.at,r=room(f)
+    debris(c,add,beat)
+    collect(c,add,beat,pack)
     if(r.hp) conflict(c,add)
     const group='Railway'
     for(const [key,j] of [['down',i+3],['up',i-3],['west',i-1],['east',i+1]]) {
@@ -441,7 +454,7 @@ export default {
       c.log('It hurts your ears to touch it.')
       beat(c)
     })
-    if(count(r.stash) && count(f.bag)<capacity(f)) add('recover','Recover cached goods',{group:work},()=>{
+    if(count(r.stash) && count(f.bag)<capacity(c)) add('recover','Recover cached goods',{group:work},()=>{
       const old=r.stash
       r.stash={}
       for(const [id,n] of Object.entries(old)) pack(c,id,n)
@@ -467,8 +480,8 @@ export default {
       c.log('A small tick, a hollow thump. The weight settles.')
       beat(c)
     })
-    if(f.lamp<maxLight(f)) add('refill','Replace the wick',{group:work,cost:{oil:1},hint:'Full light. No beat.'},()=>{
-      f.lamp=maxLight(f)
+    if(f.lamp<maxLight(c)) add('refill','Replace the wick',{group:work,cost:{oil:1},hint:'Full light. No beat.'},()=>{
+      f.lamp=maxLight(c)
       c.log('The greenish flame straightens up.')
     })
     plumbing(c,add)
@@ -485,10 +498,11 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.tours) return
-    return 'Seam '+f.cycle+' · '+f.seen.length+'/21 surveyed. '+(!f.wife?'Wedding bones at 3W. ':'')+(!f.choir?'Captive choir at 5E. ':'')+(f.end==='river'?'Fish the new channel at Orr Ferry.':f.end==='mill'?'Smelt ore at Copper Delve.':'Use the central valves to flood 7C. East from E wraps to W.')+
+    return (lead(f)?lead(f)+' ':'')+'Seam '+f.cycle+' · '+f.seen.length+'/21 surveyed. '+(!f.wife?'Wedding bones at 3W. ':'')+(!f.choir?'Captive choir at 5E. ':'')+(f.end==='river'?'Fish the new channel at Orr Ferry.':f.end==='mill'?'Smelt ore at Copper Delve.':'Use the central valves to flood 7C. East from E wraps to W.')+
       (f.rooms.some(r=>count(r.stash))?' Caches: '+f.rooms.flatMap((r,i)=>count(r.stash)?[pos(i)]:[]).join(', '):'')
   },
   tests:[
+    ...shiftTests,
     {name:'full survey',steps:[enter,Array.from({length:7},(_,n)=>[n?['rest','deep:descend']:[],Array(n).fill(down),'deep:west','deep:east','deep:east','deep:out'])],check:c=>c.done('deep:atlas')},
     {name:'duel by the kilns',steps:[enter,'deep:east','deep:strike','deep:parry',...Array(5).fill(c=>room(c.f).hp?'deep:strike':'wait'),'deep:collect','deep:out'],check:c=>c.has('deepPearl')},
     {name:'straight to the Orr',steps:[enter,pipe,'deep:flush','deep:river','deep:out','go:pass','go:market','go:quay','deep:net'],check:c=>c.done('deep:river') && c.has('fish',2)},
