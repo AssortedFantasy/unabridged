@@ -1,4 +1,4 @@
-import {people,names,at,count,give,friend,within,loyal,offer,members,proof,places} from './rules.mjs'
+import {people,names,at,friend,within,loyal,offer,proof,places} from './rules.mjs'
 
 // Friends never cease to be friends on release. A pledge is their inside
 // project, distinct from their open warrant, rescue and later employment.
@@ -167,7 +167,7 @@ export function amnesty(c,add){
 }
 const future={
   T:['quay','pilot','Tern has set up a school on an old barge with a hole below the waterline. Pilotage after dinner, swimming before.',
-    'Take on the old press boats','On the last night of the fair she comes back upriver with six of them. The groomsmen are grandfathers now. Some of them are very good at making a uniform last.','gaolOar'],
+    'Take on the old press boats','On the last night of the fair she comes back upriver with six of them. Two of the grooms are fathers now. Some of them are very good at making a uniform last.','gaolOar'],
   B:['mine','engineer','Bennet is building an overshot wheel to draw air down the old gallery. The children have discovered that you can feed it dead leaves at the top and stand below in an instant autumn.',
     'Wind the wheel for the first time','The leather hose fills out like a man taking a deep breath. Two hundred feet below your boots an unlit candle gutters and goes out. Bennet opens both hands.','gaolBrake'],
   S:['still','godmother','The sister keeps a little house where anyone can take a child to be known. Keeps a poker behind the stove for anyone wanting the addresses.',
@@ -194,3 +194,4 @@ export function futures(c,add){
     }
   }
 }
+

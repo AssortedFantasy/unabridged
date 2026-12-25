@@ -1,0 +1,30 @@
+const go='go:green go:market go:quay go:free go:court go:gaolSteps'.split(' ')
+const g=s=>s.trim().split(/\s+/).map(k=>k[0]==='@'?'go:'+k.slice(1):k[0]==='!'?k.slice(1):'gaol:'+k)
+const trial=(name,s,check)=>({name,steps:[go,g(s)],check})
+const hide='inside corrupt silver silver silver hide close'
+const head='spy toYard square work '+hide
+const loft=head+' toWash swipe inside shop makeline close toMill swipe toYard swipe inside shop makehook close toMill hatch toLoft chain toBelly lead'
+const door=loft+' dial pull0 pull0 pull0 pull2 turn'
+const tank='convict '+hide+' toYard swipe toMill swipe toYard toMess swipe inside import spoon inside shop makelamp makehook close drain toTank pipe'
+export default [
+  trial('paid','convict piece piece piece release',c=>c.done('gaol:served')),
+  trial('visitation',head+' out swear lawdoors',c=>c.f.law.doors),
+  trial('charter',loft+' inside market club borrow expose close out swear lawcount lawdoors lawpay raid',c=>c.has('gaolSeal')&&c.at==='gaolGate'),
+  trial('factor','spy '+hide+' toYard toBook swipe toYard toMess swipe inside market parcel close toYard swipe toMill swipe toYard !rest inside market parcel close out @gaolHouse cash',c=>c.has('gaolEye')&&c.has('coin',14)),
+  trial('suspicion','convict toWash swipe swipe swipe',c=>c.at==='gaolCell'&&c.f.heat===1),
+  trial('night watch','convict piece piece toWash work work toCell !rest release',c=>c.done('gaol:served')),
+  trial('notary','spy '+hide+' toYard toMill meetM toBook swipe toMill helpM toBook deed out argueM @gaolHouse homeM @gaolSteps @court @free nextM',c=>c.has('gaolGap')),
+  trial('caught','convict toWash !rest',c=>c.at==='gaolCell'&&c.f.cash===1),
+  trial('descent',door+' marshal door '+hide+' dial zero cool pull0 pull1 pull1 land road1 lure road0 road2 road1 road2 road0',c=>c.has('gaolLink')&&c.f.out.M),
+  trial('little people',loft+' dial pull0 pull0 pull0 pull0 cool wake close out @gaolHouse !rest hearing years @gaolSteps spy',c=>c.done('gaol:farm')&&c.f.safe>c.hour),
+  trial('pipe',tank+' empty ride mine viamine return out',c=>c.done('gaol:waymine')),
+  trial('spillway',tank+' fill inside shop makefloat close ride dive',c=>c.done('gaol:waydive')),
+  trial('washing','convict toYard meetT swipe helpT joinT toWash sink '+hide+' cart @court @gaolSteps @gaolHouse',c=>c.done('gaol:rescue')&&c.f.out.T),
+  trial('heather','convict '+hide+' toYard toMill swipe toYard swipe toWash swipe inside shop makehook makehook makeline close toMill hatch toLoft toShelf rope',c=>c.at==='fell'),
+  trial('sky','spy '+hide+' toYard toMill swipe toYard swipe toWash swipe inside shop makehook makekite close toMill hatch toYard !rest !rest toMill toLoft toShelf kite',c=>c.at==='sky'),
+  trial('guard','spy toMess meetB toYard toMill swipe toYard toMess helpB joinB '+hide+' toCell toWash swipe inside desk makecoat close toYard toGate army',c=>c.at==='court'&&c.f.out.B),
+  trial('pass','spy '+hide+' toYard toBook swipe toYard toMess swipe inside import brass inside desk makeblank makepass close toYard !rest !rest toGate paper',c=>c.done('gaol:waypaper')),
+  trial('ward','convict '+hide+' toYard toBook meetS toSick swipe toYard toWash swipe toYard toBook helpS joinS toYard toMess swipe inside desk makedrug makedrug close toSick death',c=>c.at==='still'&&c.f.out.S)
+]
+
+

@@ -47,7 +47,7 @@ export const day=c=>c.time>=6&&c.time<18
 export const until=(c,h)=>(h+23-c.time)%24+1
 export const next=c=>Math.min(until(c,6),until(c,18))
 export const shield=c=>c.hour<c.f.safe
-export const cut=c=>c.f.law.food?1:0
+
 export const eyes=(n)=>n+' eye'+(n===1?'':'s')
 export const money=(f,n)=>f.cash<n?'Need '+eyes(n-f.cash)+' more':''
 export const second=c=>c.f.bellFree||c.f.law.count
@@ -81,16 +81,17 @@ export function catchUp(c){
 }
 export function initial(){
   return {mode:'',menu:'',cash:0,term:0,goods:{},bond:{T:0,B:0,S:0,M:0},crew:[],out:{},claims:{},pledge:{},after:{},
-    stock:{},stack:[],debt:0,due:0,heat:0,safe:0,cover:0,open:{},proofs:[],law:{},seen:{},route:{},friends:{},events:{},camp:[],bridge:0,gang:[],pins:[],dials:[0,0,0]}
+    stock:{},water:2,valve:0,friction:0,debt:0,due:0,heat:0,safe:0,cover:0,open:{},proofs:[],law:{},seen:{},route:{},friends:{},events:{},camp:[],bridge:0,dials:[0,0,0]}
 }
 // Keep clocks idle in the wider world. Trade credit never compounds.
 export function tick(c,from,to){
   const f=c.f
+  if(f.valve)f.water=Math.min(4,Math.max(0,f.water+f.valve*(to-from)))
   if(f.due&&from<f.due&&to>=f.due){
     f.debt+=2
     if(inside(c.at)) c.log('Two eyes for standing over. The club freezes your credit until you settle.')
   }
-  if(!inside(c.at)||!f.mode)return
+  if(!inside(c.at)||!f.mode||f.wave)return
   if(f.heat>=danger(c))return catchUp(c)
   if(second(c))return
   const first=from+((5-from%12+12)%12)+1
@@ -109,9 +110,10 @@ export function start(c,mode,to='Cell'){
   const f=c.f
   f.mode=mode;f.started=true
   f.heat=0;f.safe=0;f.cover=0;f.crew=[]
+  if(f.judgment==='farm')f.safe=c.hour+6
   f.term=mode==='bond'?12:0
   move(c,to)
-  if(!f.intro&&mode!=='raid'){
+  if(!f.intro&&mode!=='raid'&&!f.bellFree){
     f.intro=true;f.cash+=3
     c.log('“You’ll want to eat on Sundays.” A small woman with a cork foot tips three little rings of bone into your hand. “Eyes. No strings. I’m Tern.”')
     c.log('“Roll at six and eighteen, here or in the yard. When they’re watching you too hard do a shift. In a pinch tell Voss you’re ill. He’ll let you out on bond. Then come back and get me.”')
@@ -121,14 +123,14 @@ export const exits={
   bond:['Steps','Recognisance'],release:['Steps','Receipt in full'],recall:['Steps','The King’s visitor'],back:['Steps','Home by the bridge'],
   cart:['free','Clean linen'],rope:['fell','The long abseil'],kite:['sky','Wings over the wall'],dive:['under','Below the falls'],
   mine:['mine','Into the copper'],paper:['Steps','A fine hand'],death:['still','Among the dead'],turn:['House','The light side'],
-  army:['court','Marching order'],flood:['gaolHouse','The broken chain'],snow:['gaolHouse','The last weighing']
+  army:['court','Marching order'],snow:['gaolHouse','The last weighing']
 }
 export function exit(c,id,text){
   const f=c.f,[to,title]=exits[id]
   c.log(text)
   const legal=['bond','release','recall','back','snow'].includes(id)
   if(!legal){
-    if(f.mode!=='raid'){f.hot=true;c.mark('escape','Escaped the Hundredweight')}
+    if(f.mode!=='raid'&&!f.bellFree){f.hot=true;c.mark('escape','Escaped the Hundredweight')}
     c.mark('way'+id,title)
     f.route[id]=true
   }else if(id==='release'){f.hot=false;c.mark('served','Worked off a debt to the King')}
@@ -155,3 +157,5 @@ export function offer(c,add,group){
 export function panel(c,add,key,label,group='Under the table',hint=''){
   add(key,label,{hours:0,group,hint},()=>{c.f.menu=key;c.log(label+'.')})
 }
+
+

@@ -1,4 +1,4 @@
-import {raw,count,give,goods,list,spend,eyes,offer,panel,day,at,proof,friend,within,quiet,move,cut,next} from './rules.mjs'
+import {raw,count,give,goods,list,eyes,offer,panel,day,at,proof,friend} from './rules.mjs'
 
 // Materials, earnings and speculation form a closed economy until a player
 // secures a fence. No shared inventory is ever confiscated on entry.
@@ -53,7 +53,7 @@ export function duty(c,add){
       hint:[(2+extra)+' '+goods[item],eyes(pay),'−1 notice',f.term?'−2 service':''].filter(Boolean).join(', ')},()=>{
       service(c,2);c.xp(skill);give(f,item,2+extra);f.cash+=pay
       c.log(log)
-      if(f.work===2&&!f.law.pay)proof(c,'the second wage book')
+      if(!f.law.pay)proof(c,'the second wage book')
       if(f.work>=6&&!f.events.late){
         f.events.late=true
         c.log('The night foreman offers you a place on the late gang. You can work any hour now. Mind the weighing.')
@@ -65,7 +65,7 @@ export function duty(c,add){
   }
   if(here==='Cell'){
     act('piece','Do piece work in bed',{hours:4,hint:eyes(f.law.pay?4:2)+' · −1 notice · −4 service'},()=>{
-      service(c,4);f.cash+=f.law.pay?4:2;c.log('Turn a stocking heel, hem a cap. The four dark hours before the wind gets up belong to you.')
+      service(c,4);if(f.work>=6)f.events.late=true;f.cash+=f.law.pay?4:2;c.log('Turn a stocking heel, hem a cap. The four dark hours before the wind gets up belong to you.')
     })
     if(f.work>=4&&!f.events.late)act('late','Cover a father’s shift',{hours:2,hint:'Late work and 2 service'},()=>{
       service(c,2);f.events.late=true;c.log('He goes as far as the dog gate and holds up a taper. Way below, the answer. You’re on the all-hours list.')
@@ -85,7 +85,7 @@ function shelf(f,k,day){
 }
 const goodsName=k=>goods[k][0].toUpperCase()+goods[k].slice(1)
 const deal=(c,k,n)=>{c.f.stock[k]={day:c.day,n:shelf(c.f,k,c.day).stock+n}}
-// Wholesale orders are fixed until the next dawn. A parcel needs different
+// Wholesale orders are fixed until midnight. A parcel needs different
 // materials on different days, yielding better margins than retail trade.
 function order(day){
   const k=day%raw.length
@@ -229,5 +229,6 @@ export function fence(c,add){
     c.give(item);c.log('She grinds off the little mark of the hound.')
   })
 }
+
 
 

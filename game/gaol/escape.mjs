@@ -1,4 +1,4 @@
-import {at,alert,offer,move,day,next,count,give,friend,within,exits,exit,rooms,proof,quiet,shield,second,people} from './rules.mjs'
+import {at,offer,move,day,next,count,give,friend,exits,exit,rooms,proof,quiet,shield,second} from './rules.mjs'
 // The clock never advances on a corridor crossing. Notice is billed at
 // departure. With a key you can run the entire service circuit in one bell.
 const lines={
@@ -23,7 +23,7 @@ function price(c,k){
   return guard+(['Mess','Wash'].includes(k)?1:2)
 }
 export const wind=c=>['low','climbing','high','falling'][Math.floor(c.time/6)]
-const direct=(c,k)=>at(c)===k
+
 export function situation(c){
   const f=c.f,here=at(c)
   if(here==='Tank')return 'Water '+f.water+'/4. '+(f.valve===0?'Both valves shut.':f.valve>0?'Filling 1 per hour.':'Draining 1 per hour.')+' At zero you can walk to the copper adit. At four the black pipe leads out to the Lantern Sea.'+(f.open.pipe?' A wide gap gleams in the teeth.':' The iron teeth are shut.')
@@ -173,7 +173,7 @@ export function paths(c,add){
       need:air?{}:{float:n},disabled:f.water!==4?'Fill the cistern to 4':'',
       hint:'One bladder each at level 4. Tern in the crew, a pilot’s oar or a spare breath covers all.'
     })
-    run('mine','Walk the dry pipe','A low pad of voices all around. At the first crack the sound divides into a hundred conversations, a man singing, the knock of a pick. A whole world going about its business.',{
+    run('mine','Walk the dry pipe','A low hum of voices all around. At the first crack the sound divides into a hundred conversations, a man singing, the knock of a pick. A whole world going about its business.',{
       disabled:f.water?'Drain the cistern to 0':count(f,'lamp')||c.rank('wild')>=2||c.has('gaolBrake')?'':'Carry a lamp, bring a wheel brake or reach Wild 2',
       hint:'Dry pipe. A lamp, Wild 2 or a wheel brake guides the whole crew.'
     })
@@ -199,3 +199,4 @@ export function plans(c){
     'Houndfell. Up the flue or hook the hatch at wire school. A hook and line on the pastures at night, or a sail by day for the Blue Stair. Rig the return chain in the balance house if you fancy your chances against a king.'
   ].join('\n\n')
 }
+
