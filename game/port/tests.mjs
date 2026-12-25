@@ -17,6 +17,11 @@ const strike=[city,p('@Bank @Kitchen @Mill split')]
 const labour=[city,p('shift @Bank @Kitchen shift @Lane shift @House living rent back')]
 const shared=[city,p('shift @Market goods buyoil buycloth @Stairs @Press @Chapel prayers light port:wait office port:wait office back @Kitchen @Bank @Gate'),crossing,p('@Cliff @Hearth prayers vigil port:wait office port:wait office back')]
 export const tests=[
+  {name:'The salt grader brings Benna home',steps:[city,crossing,p('@Cliff alias @Banker rest shift match @Palm @Hearth homeboy @Cliff @Light passage bookben hand bail bail bail bail bail @Court @Hill horse')],
+    check:c=>c.done('port:son')&&c.f.duplicate&&c.f.moves.ben&&c.count('coin')===25},
+  {name:'The Salt Exchange notice and the captain’s paid return',steps:[p('go:green go:market buy:ink go:quay go:coast @Gate'),crossing,
+    p('@Cliff @Banker notice @Cliff alias @Banker match @Palm twonames'),Array(33).fill('rest'),p('@Jetty @Light set passage bookset hand bail bail bail bail bail')],
+    check:c=>c.done('port:horses')&&c.f.moves.set&&!c.f.moves.ben&&c.has('portGlass')&&!c.f.letters.includes('set')},
   {name:'last watch on time',steps:[linen,'rest',Array(5).fill('port:bail')],check:c=>c.at==='portLight'&&c.count('coin')===26},
   {name:'last watch late',steps:[linen,'rest','wait',Array(5).fill('port:bail')],check:c=>c.at==='portLight'&&c.count('coin')===22},
   {name:'catch the cart',steps:[linen,'port:cart',fast],check:c=>c.done('port:postcart')&&c.count('coin')===30},

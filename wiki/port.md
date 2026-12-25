@@ -53,6 +53,8 @@ After three intact crossings you can use the master’s ticket to cross alone, w
 
 From Dar Light go up Forty Stairs and through the Mothers’ House to the White Quarter. Work the sluices for free. The three strips share a head tank. Each dawn checks crops **before** rain or evaporation, including while you are overseas. Cut after three dawns. Mature plants wait for you.
 
+The other route from Forty Stairs passes through the Salt Exchange. Grade salt samples there during the day or read the death notice under the scales.
+
 | Crop | Water at dawn | Maximum salt |
 |---|---:|---:|
 | Red vetch | 2–3 | 2 |
@@ -99,6 +101,13 @@ An individual claim keeps work going and secures Sen a fare. Calling the spinner
 Find any two of Nia’s manifest entry, the rope workers’ bond, Benna’s deserter record and the Tor family’s plans. Open the inquiry at the Court. Obtain the second list at the Far Berths if you haven’t already found a copy. Compare the records at the Song House.
 
 Printing all names releases debts and gives you the import seal, but exposes people in hiding. To print only the sums, understand both tongues or open the inshore ward. That preserves the addresses and funds passage for Ray and Missa. Either outcome opens a supper at the Eight Doors. Bring house supper and choose a name for the square.
+
+### Benna Clay
+
+Find Benna in Tarsa. Look at his ticket and check the deserter list in the Salt Exchange. Access costs five coin. Grade samples there the same day to see the book for free. Military experience or an official connection can also get you in. The journal follows Benna until you settle the question.
+
+- Correct the stamp and book Benna east from Dar Light. Visit his father on Narrow Hill for a second copy of the landing list.
+- Spend ink on a private letter to his father. Benna stays in Tarsa. After eleven days the reply lets you invite Set Burn at Dar Light and book him east for free. If he already has a ticket or has settled in Weighwater, the letter improves your friendship instead.
 
 ### The Tor family
 

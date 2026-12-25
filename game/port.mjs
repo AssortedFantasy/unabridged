@@ -1,6 +1,6 @@
 // Port of Weighwater. Enter portGate from coast or rim. Public hooks
 // port:west, citizen, speaker, charter, union, weir/salt, chairs, square,
-// tongues, crossing, ward. The ward and dock laws affect all local households.
+// tongues, crossing, ward, son/horses. The ward and dock laws affect all local households.
 // For a public place or a person see port/town.mjs and port/faces.mjs.
 // Families who move change their schedules. No action outside the region
 // is required. The court and the farm run on absolute time even when away.
@@ -164,6 +164,13 @@ function journal(c){
   const waiting=f.ready.filter(k=>!f.reserved.includes(k)&&!f.sailing?.friends.includes(k))
   if(waiting.length)a.push('Book passage with '+waiting.map(k=>cast[k].name).join(', ')+'.')
   if(f.reserved.length)a.push('Reserved · '+f.reserved.map(k=>cast[k].name).join(', ')+'. Choose your own passage.')
+  if((f.notice||f.alias)&&!f.aliasEnd){
+    if(f.alias&&!f.matched)a.push('Check Benna’s ticket at the Salt Exchange above Forty Stairs.')
+    else a.push('Find Benna Clay · '+(f.company==='ben'?'travelling with you.':site(spot(f,'ben',c.hour))+'.'))
+  }
+  if(f.moves.ben&&!f.explain)a.push('Meet Benna at his father’s door on Narrow Hill.')
+  if(f.reply)a.push('A reply from Lord Clay is due in '+(f.reply-c.hour)+'h.')
+  else if(f.letters.includes('set')&&!f.ready.includes('set'))a.push('Invite Set Burn at Dar Light. Lord Clay paid the passage.')
   if(f.button&&!f.sewn){
     a.push(!f.sleeve?'Find Ia Len, usually at the works by day.':!f.list?'Check the list on the Writing Steps.':!f.found?'Take ship to Dar Light. Visit the Courtyard of Palms.':!f.promise||!f.aunt?'Speak to Nia and Ren on the western shore.':!f.destination?'Offer a home to Nia in Dar or ask Ia about returning.':f.moves.nia||f.moves.ia?'Place the chairs in the new home at the Eight Doors or Mothers’ House.':'Take the Len family across the Strait.')
   }
@@ -199,8 +206,11 @@ export default {
     if(f.reply&&f.reply<=to){
       f.reply=0
       bond(f,'lorn',2)
-      f.letters.push('set')
-      c.log('A letter from Benna with a little picture of a wooden horse. “My father will pay for the next year.” Tucked inside is a paid passage for Set Burn, the captain who brought the good news.')
+      c.mark('horses','Brought Lord Clay a letter from the dead')
+      const paid=f.landed.includes('set')||f.letters.includes('set')
+      if(!paid)f.letters.push('set')
+      else bond(f,'set',2)
+      c.log('A letter from Benna with a little picture of a wooden horse. “My father will pay for the next year.” '+(paid?'Set Burn has already settled his fare. The captain sends his thanks.':'Tucked inside is a paid passage for the captain who brought the good news. Invite Set Burn at Dar Light.'))
     }
     if(f.farm&&Math.floor(from/24)!==Math.floor(to/24))dawn(c,from,to)
   },

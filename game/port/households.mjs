@@ -1,5 +1,5 @@
-import {here,friend,bond,move,social,work,stable,understands,west,addOnce,food} from './town.mjs'
-import {onsite,cast,settleHere,companion} from './faces.mjs'
+import {here,friend,bond,move,social,work,stable,understands,west,addOnce,food,site} from './town.mjs'
+import {onsite,cast,settleHere,companion,spot} from './faces.mjs'
 import {book} from './passage.mjs'
 
 // Six independent families intersect the dock register. Their actual arrival,
@@ -143,29 +143,37 @@ export function households(c,add){
   family(c,add)
   tor(c,add)
   const f=c.f,k=here(c),act=task(add,'A different shore')
+  if(k==='Banker'&&!f.alias&&!f.notice)act('notice','Read the death notice under the scales','A dead man is still drawing pay. Find him on the western shore.',()=>{
+    f.notice=true
+    c.log('Between the scales and the wall a strip of paper has turned pink with salt. Benna Clay, dead of fever. The same name is on the wage sheet for this week. A woman with a sack over her head points you to '+site(spot(f,'ben',c.hour))+'.')
+  },{hours:0})
   if(onsite(c,'ben')&&!f.alias&&!f.moves.ben){
     act('alias','Check the name on Benna’s ticket','Compare a traveller and a death notice.',()=>{
       f.alias=true
       bond(f,'ben',2)
       c.log('There is a cut in the corner of his passage token where the clerk has punched out a death. Somebody of his name is buried in the sand beyond the steps. The post has stopped coming. Benna would like to set matters right without being obliged to stand at the foot of a judge’s chair.')
+      c.log('“Ask at the Salt Exchange above Forty Stairs. They keep a book of deserters under the samples.”')
       if(c.past==='siege'){
         f.dogtag=true
         c.log('You have seen the cut before. A military discharge, one punch for a deserter, two for a man dead in service. The second mark is a pit of rust. Benna’s double walked away.')
       }
     })
   }
-  if(f.alias&&k==='Banker'&&!f.matched)
-    act('match','Pay to see the list of deserters','Establish whether the name belongs to a living man.',()=>{
+  if(f.alias&&k==='Banker'&&!f.matched){
+    const staff=f.shifts.Banker===c.day,free=staff||f.dogtag||official(c)
+    act('match','Check the list of deserters',free?'Your credentials give you access.':'Five coin, or grade salt here and check the book the same day.',()=>{
       f.matched=true
+      if(staff)c.log('You put the tray of samples back on its shelf. They have used a page from the day book to line the drawer.')
       c.log('The name belongs to a man who has been working at the steelyard under his own father’s name. A little pencilled line joins the two. “Of course we know. We adjust the pay to take account of it.”')
-    },{cost:f.dogtag||official(c)?{}:{coin:5}})
+    },{cost:free?{}:{coin:5}})
+  }
   if(f.matched&&onsite(c,'ben')&&!f.aliasEnd){
     act('homeboy','Get the wrong stamp struck off','Benna will go home. The second man needs another name.',()=>{
       f.aliasEnd='east'
       book(f,'ben')
       c.log('The clerk agrees to scratch out one little mark with the point of a bodkin. That night Benna sits on the step with his legs shaking. Every time he moves the coins in his pocket rattle.')
     })
-    act('twonames','Send a private letter to Lord Clay','Benna stays in Tarsa, legally dead. Preserve the second man’s livelihood.',()=>{
+    act('twonames','Send a private letter to Lord Clay','Benna stays in Tarsa, legally dead. '+(f.publication==='public'?'Both names have already been printed.':'Leave the second man on the payroll.'),()=>{
       f.aliasEnd='west'
       c.give('portGlass')
       move(f,'hand',2)
@@ -202,7 +210,7 @@ export function households(c,add){
     c.give('portCompass')
     c.log('The boy is working on a seat three inches high when you come in. The seat, he says, is for putting under the man who sits on the floor to caulk the seam.')
   },{cost:{iron:1}})
-  if(k==='Light'&&friend(f,'set')>=3&&!inQueue(f,'set'))act('set','Take Set Burn back to Weighwater','The grain captain wants a last walk on the Orr.',()=>{
+  if(k==='Light'&&(friend(f,'set')>=3||f.letters.includes('set'))&&!inQueue(f,'set'))act('set','Take Set Burn back to Weighwater','The grain captain wants a last walk on the Orr.',()=>{
     book(f,'set')
     c.log('“I shall go as a passenger.” He takes you out on the mole to look at the boat. He knows every one of its faults, having been responsible for at least half of them.')
   })
