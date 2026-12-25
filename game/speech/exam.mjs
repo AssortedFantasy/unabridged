@@ -58,6 +58,13 @@ const file=[
 const bench='Public examination'
 const repair='Restitution'
 const concl='Findings of the court'
+const benefits=['the ferry agreement on day wages','the parish food agreement','the travellers’ market discounts','both instructions from Lorn']
+const service=[
+  ['Walk the bank with Mary','Mary carries a paper bag of little brass hooks. She makes you stop at every stair and scratch an arrow into the stone to show the way to the lower boat. At the last stair she takes your hand to steady it.'],
+  ['Take Ane’s turn at the hatch','You slide the bowls through the hatch. After the first hour you stop trying to see who takes them. By the end of the evening you can tell by the sound which ones will come back for seconds.'],
+  ['Escort Cor’s boy past the watch','On the first circuit of the yard he holds your hand. On the second he goes ahead with his tools. At dusk the watch insist on taking a description of the fellow hanging about. The boy dictates yours.'],
+  ['Tend the fire for Nel','“You’ll have to listen for the slow one.” The last coach is very late. In the small hours you hear it come down the hill, one light tap among the heavier ones. The woman who usually keeps the fire comes off it in her best coat.']
+]
 function quote(f,k){
   const row=f.ledger[k]
   if(!row?.length)return ''
@@ -106,7 +113,7 @@ function classify(f){
 }
 const outcomes={
   barred:['Removed from the roll','The order says you may still speak for yourself. All the other names have been cut from your warrant. Nobody so much as moves when the clerk asks if anybody wishes to object.\n\nThat night Marn comes to the room and takes away the chair you used to sit in. In the morning you see she’s put it outside under the eaves. There’s a woman sitting on it with a letter in her hand. She asks if you know how to read.',
-    'Lose committee discounts and wages. A year of service is commuted to four local acts of restitution. Finish them to return.'],
+    'Lose committee discounts and wages. Four local acts of restitution restore access, except to agreements from delegations you blamed.'],
   factor:['Retained by the factors','In the passage a man you never saw before says he’s been following your career for some time. “We can put you where you’d have the benefit of your abilities,” he says. You find yourself looking past him at the open door. None of the people you came with are left in the room.',
     'Take a factor’s papers and 18 coin. The delegations you blamed will have no further dealings with you.'],
   visitor:['Visitor to the four districts','Four times the judge makes you give the hours at which a person may call on you without an appointment. “You see,” she says, “it’s very well to accept responsibility. I want them to know where to take it.”',
@@ -153,7 +160,7 @@ function reply(c,k,a) {
   if(a==='pass'){
     f.minutes+=2
     standing(c,seats.map(i=>i===k?-6:0))
-    c.log('You · '+q.blame+'\n\nThe attendant turns the person you named round to face the public seats. Two more minutes left for you. The '+names[k].toLowerCase()+' delegation walks out.')
+    c.log('You · '+q.blame+'\n\nThe attendant turns the person you named round to face the public seats. Two more minutes left for you. The '+names[k].toLowerCase()+' delegation walks out. They strike your name from '+benefits[k]+'.')
   }
   f.query=-1
 }
@@ -198,8 +205,8 @@ export function examine(c,add){
   const cost=costOf(c,k),q=file[k]
   add('prove','Put the evidence in',{group:bench,hours:0,hint:cost+' minutes. Local visits, sources, first-hand work, kept promises, standing and restitution can reduce the cost.',
     disabled:needsMary(f,k)?'The search party never crossed. Make restitution at the ferry speaking room with wood and rope.':cost>minutes(f)?'Not enough time. Hear another file or visit the district.':''},()=>reply(c,k,'prove'))
-  add('admit','Accept responsibility',{group:bench,hours:0,hint:q.own+(f.relief[k]?' Restitution already made.':' Promise personal restitution.')+' Gain one minute.'},()=>reply(c,k,'admit'))
-  add('pass','Shift the burden',{group:bench,hours:0,hint:q.blame+' Sever relations here. Gain two minutes. Shifting twice costs your place.'},()=>reply(c,k,'pass'))
+  add('admit','Accept responsibility',{group:bench,hours:0,hint:q.own+(f.relief[k]?' Restitution already made.':' Suspend your access to '+benefits[k]+' until restitution.')+' Gain one minute.'},()=>reply(c,k,'admit'))
+  add('pass','Shift the burden',{group:bench,hours:0,hint:q.blame+' Lose your access to '+benefits[k]+' permanently. Gain two minutes. Shifting twice costs your place.'},()=>reply(c,k,'pass'))
   add('close','Set this file aside',{group:bench,hours:0,hint:'Come back to this question later.'},()=>{
     f.query=-1
     c.log('You ask the attendant to keep a finger in the book.')
@@ -213,12 +220,16 @@ export function makeGood(c,add,k){
     standing(c,seats.map(i=>i===k?1:0))
     c.log(cases[k].amends)
   })
-  if(f.called&&!f.relief[k]&&(!f.verdict||f.verdict==='barred'||f.examination[k]!=='pass'))add('relief','Make restitution · '+file[k].name,{cost:file[k].cost,hours:3,group:repair,hint:file[k].remedy},()=>{
+  if(!f.called||f.relief[k]||(f.verdict&&f.verdict!=='barred'&&f.examination[k]==='pass'))return
+  const settle=line=>{
     f.relief[k]=true
     c.xp('heart',2)
     standing(c,seats.map(i=>i===k?1:0))
-    c.log(file[k].remedy)
+    c.log(line+(f.examination[k]==='admit'?' Your name goes back on the local list.':''))
     if(f.verdict==='barred')readmit(c)
-  })
+  }
+  add('relief','Make restitution · '+file[k].name,{cost:file[k].cost,hours:3,group:repair,hint:file[k].remedy},()=>settle(file[k].remedy))
+  if(f.examination[k]==='admit')add('serve',service[k][0],{hours:8,group:repair,
+    hint:'Work off your undertaking in person. Counts as restitution without supplies.'},()=>settle(service[k][1]))
 }
 export function fileName(i){return file[i].name}

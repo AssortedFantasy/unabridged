@@ -185,8 +185,18 @@ export function coach(c,add){
 // Work agreements are voluntary. Nothing here changes a job's hours or
 // removes access to paid work. The campaign can change what a day earns.
 const jobs=['fish','ore','forge','smelt','spin','bake','salt','oil','wood','herb','wash']
+// Agreements remain law. A delegation can refuse to include its advocate
+// on its own list without cancelling anyone else's agreement.
+function rates(f){
+  const open=i=>f.examination[i]!=='pass'&&(f.examination[i]!=='admit'||f.relief[i])
+  return {results:f.results.map((v,i)=>open(i)?v:null),charter:open(3)?f.charter:null}
+}
 export function terms(c){
-  const f=c.f,out=[]
+  const f=rates(c.f),out=[]
+  c.f.examination.forEach((answer,i)=>{
+    if(answer==='pass')out.push(names[i]+' have struck you off their list.')
+    if(answer==='admit'&&!c.f.relief[i])out.push(names[i]+' rates suspended until restitution.')
+  })
   if(f.results[0]===0)out.push('Day work pays 2 extra coin.')
   if(f.results[0]===1)out.push('Day work pays 1 extra coin, and 2 more for baking or spinning.')
   if(f.results[0]===2)out.push('Day work at Orr Ferry pays 2 extra coin.')
@@ -198,11 +208,11 @@ export function terms(c){
   if(f.charter?.includes(1))out.push('Buy oil for 1 less.')
   if(f.charter?.includes(2))out.push('Delivery and shore work pay 2 coin extra.')
   if(f.charter?.includes(3))out.push('A 2 coin commission with every signed edition sold or paid flyting won.')
-  return (f.trades?'Using the list. ':'Private terms. ')+(out.length?out.join(' '):'No agreements yet.')
+  return (c.f.trades?'Using the list. ':'Private terms. ')+(out.length?out.join(' '):'No agreements yet.')
 }
 export function rate(c) {
-  const f=c.f
-  if(!f.trades)return
+  if(!c.f.trades)return
+  const f=rates(c.f)
   return a=>{
     let cut=0
     if(f.results[1]===0&&['buy:bread','buy:fish','buy:herb'].includes(a.id)) cut=1
@@ -230,13 +240,13 @@ function wages(f,id){
   return n
 }
 export function paid(c,a,old){
-  const f=c.f
-  if(!f.trades)return
+  if(!c.f.trades)return
+  const f=rates(c.f)
   let n=wages(f,a.id)
   if(f.charter?.includes(3)&&(a.id==='stage:sell'||(a.id.startsWith('song:jab')||a.id==='song:spite')&&(old.bag.coin||0)<c.count('coin')))n+=2
   if(n)c.give('coin',n)
   const food=a.id==='bake'&&f.results[1]===1
-  if(f.verdict==='delegate'&&jobs.includes(a.id)&&++f.workdays%4===0){
+  if(c.f.verdict==='delegate'&&jobs.includes(a.id)&&++c.f.workdays%4===0){
     c.give('speechToken')
     c.log('For your fourth day on the list, a meal token from the committee.')
   }

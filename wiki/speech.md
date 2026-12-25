@@ -51,7 +51,9 @@ After the election, take the papers to the Office of Public Accounts off the Las
 
 If you ran the relief boat, Mary remembers the fifth tide. Sending the search party saves a minute on her file. If the party never crossed, bring wood and rope to the ferry speaking room for a memorial before offering proof. You can still admit responsibility or blame someone else without the memorial.
 
-Each private settlement adds a minute to the cost of proof. Each admission adds a minute to your balance but creates a personal obligation. Each shifted burden adds two minutes but costs a delegation. Your replies are permanent. Finish promises before seeking judgment. Restitution made before judgment counts towards readmission too.
+Each private settlement adds a minute to the cost of proof. Admitting responsibility gives you a minute and suspends your personal rates in that district until restitution. Bring the requested supplies or work eight unpaid hours with the petitioner at the local meeting room.
+
+Shifting the burden buys two minutes. That delegation cuts you off permanently, even after readmission. The Hands control day wages, the Parish food prices and baking tokens, the Travellers market discounts on materials, and the Bench both instructions from Lorn. Your replies are permanent. Finish promises before seeking judgment. Restitution made before judgment counts towards readmission too.
 
 - Shifting twice or accumulating three faults between broken promises, abandoned witnesses and a lost slip removes you from the roll. Make restitution in all four districts to restore access to rates.
 - A single shifted burden, a broken promise or an abandoned witness can put you on the factors’ payroll. You receive the Factor’s papers and 18 coin.

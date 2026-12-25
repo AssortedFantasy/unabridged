@@ -66,7 +66,7 @@ function local(c,add,k){
     add('rig','Rig the slip before the bell',{group:'The early shift',hours:2,hint:'Take an early turn for 3 coin. First-hand knowledge for the hands.'},()=>{
       c.give('coin',3)
       c.xp('craft',2)
-      c.log('The fairlead has to be freed with a hammer. Ten minutes before the bell the first cart is already on the boat. Marn gives you three pennies out of her own pocket.')
+      c.log('The fairlead has to be freed with a hammer. Ten minutes before the bell the first cart is already on the boat. '+(f.examination[0]==='pass'?'The boy at the winch gives you three pennies. Marn has her back to you.':'Marn gives you three pennies out of her own pocket.'))
     })
     if(f.claims[1]===null)add('dress','Help change Cott’s dressing',{group:'The early shift',cost:{cloth:1},hint:'First-hand knowledge for the parish.'},()=>{
       c.xp('heart')
@@ -84,7 +84,7 @@ function local(c,add,k){
   })
   if(k===3)add('audit','File your accounts with Holt',{group:'Clerk’s counter',hours:1,hint:'First-hand knowledge for the bench. Keep a promise to open your books.'},()=>{
     c.xp('lore')
-    c.log('“You have the total right,” Holt says. “I’d like the date, though, if you think you can find me that.” You turn the little heap of slips over twice before you see it.')
+    c.log(f.examination[3]==='pass'?'Holt returns the papers through a slot in the wall. In red pencil under your name he has put the date of the hearing.':'“You have the total right,” Holt says. “I’d like the date, though, if you think you can find me that.” You turn the little heap of slips over twice before you see it.')
   })
   makeGood(c,add,k)
 }
@@ -165,6 +165,10 @@ const tests=[
     check:c=>c.f.debts[1].state==='kept'&&c.has('speechToken')},
   {name:'A rate by choice',steps:[entry,S('privateSettle','kit','terms','back'),'go:quay','fish'],
     check:c=>c.count('coin')===22&&c.f.trades},
+  {name:'Marn crosses out one name',steps:[cheap,S('file0','pass','file1','admit','file2','admit','file3','admit','judgment','kit','terms'),
+    G('court','free','quay'),'fish'],check:c=>c.f.trades&&c.done('speech:factor')&&c.count('coin')===44},
+  {name:'The unpaid turn',steps:[cheap,S('file0','admit','kit','terms'),G('court','free','quay'),'fish','go:speechRoom',
+    S('serve'),'go:quay','fish'],check:c=>c.f.relief[0]&&c.count('coin')===28},
   {name:'On the record',steps:[entry,S('proof','floor','name','promise0','adjourn','source'),Array(7).fill('rest')],
     check:c=>c.f.fixed[0]&&c.f.debts[0].state==='broken'},
   {name:'Run the relief boat',steps:[crossing('board8'),toCourt,S('file0','prove')],
