@@ -121,7 +121,7 @@ export const agents=[
  },{
   name:'Ibis',title:'The modeller',side:0,gift:'ink',skill:'Decoys distract two hunters at once.',
   intro:'“Stand still.” Ibis takes a pair of little callipers to your nose. “We can shave a bit off. At this scale nobody will notice.” There is a cavity in the breast of her model where a pea might go.',
-  signal:'A smear of white slip with an oily thumbprint in it.',trade:'Clay',kind:'high',
+  signal:'A smear of white slip with an oily thumbprint in it.',trade:'Clay',kind:'low',
   plea:'“I’ve had a commission to make a model of the slums. With the people inside. We’re to find the cheapest line through for the new railway.”',
   soft:'You hold a candle to the tiny windows. Through each you can see someone going about their work. Ibis puts a little station in the square and turns the line north into the king’s rose garden.',
   hard:'You find a way through for the track. There is nobody home in any of the houses at noon. The demolitions start at twelve fifteen.',
@@ -139,7 +139,7 @@ export const agents=[
  },{
   name:'Foxglove',title:'The bird doctor',side:2,gift:'oil',skill:'Brings a prisoner home even under one extra patrol.',
   intro:'Foxglove cleans the little joints under a bird’s wing with the point of a quill. “I sometimes wonder if they think they’re real. Then I feel one of them try to get away. That generally settles it.”',
-  signal:'An iron feather rubbed with almond oil.',trade:'Feather',kind:'low',
+  signal:'An iron feather rubbed with almond oil.',trade:'Feather',kind:'high',
   plea:'“An old sparrow came in with a whole trial in its belly. There is a man in prison who wasn’t in the room that night. You can have the other names if you’ll let me get him out.”',
   soft:'The court listens to a chair being pulled up to an empty table. The accused has been in the cells for twenty years. They play the sound three times before they let him go.',
   hard:'You put a drop of oil on the stiff little tongue. A list of visitors to a private house. Money changes hands before the bird is cold.',

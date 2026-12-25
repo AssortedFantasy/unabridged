@@ -77,7 +77,7 @@ export function identity(c,add){
    return
  }
  faces.forEach((a,n)=>{
-   if(n!==i)add('wear'+n,'Wear '+a.name+' · '+f.doubt[n]+'/5',{group:title,hint:a.job+'. '+a.skill},()=>{
+   if(n!==i&&n!==f.lost)add('wear'+n,'Wear '+a.name+' · '+f.doubt[n]+'/5',{group:title,hint:a.job+'. '+a.skill},()=>{
      f.face=n
      c.log(a.old)
    })
@@ -275,7 +275,7 @@ export function reception(c,add){
    })
  }
  if(boxes(f)){
-   const cost=pension(f)
+   const cost=c.has("spyBlue")?0:pension(f)
    add('run','Collect all '+boxes(f)+' files',{group,hours:3,cost:cost?{coin:cost}:{},hint:'A runner visits every dead drop.'},()=>{
      f.board.forEach((_,n)=>deliver(f,n))
      c.log('The runner hangs six pairs of stockings over a pipe in the drying room. Letters rustle as the feet come off.')
