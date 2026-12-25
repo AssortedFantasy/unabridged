@@ -3,6 +3,9 @@
 // Deeds kite:round, kite:privateer, kite:pirate, kite:trial, kite:fire,
 // kite:found, kite:mint, kite:break, kite:lease, kite:pay.
 // Bearings run like the hours on a clock viewed from above. Ring 0 is outside.
+// Optional open-air flight and rescue. Deeds kite:anchor, kite:loft,
+// kite:trialLoft / kite:freeLoft. Reward kiteHarness.
+import {adjust,sideNote,unhook,pilotScene,skyControls,openDock,loft,loftScene} from './kite/outer.mjs'
 const rings=['Rim','Belt','Eye']
 const dial=n=>((n%12)+11)%12+1
 const address=(r,n)=>rings[r]+' '+dial(n)
@@ -60,6 +63,7 @@ function course(f,h,turn,steps=1,dr=0){
 }
 function drop(c,reason) {
   const f=c.f
+  unhook(c)
   f.duel=null; f.parcel=''; f.race=null; f.rider=false
   c.move('kitePier')
   c.log(reason+' The sky pulls away in layers, like old wallpaper. A net gathers you up. Three hours’ worth of other people’s laundry comes down on your head. You lose 4 health and any freight.')
@@ -74,6 +78,7 @@ function snare(c,enemy,h,attack=false){
 function fly(c,change,why){
   const f=c.f,h=c.hour+1
   Object.assign(f,change)
+  if(f.laying&&f.left<0)unhook(c)
   f.piloted=c.hour
   c.log(why+' '+where(f)+'.')
   if(f.z<=0||f.hp<=0) return drop(c,'The wing folds.')
@@ -101,12 +106,15 @@ const lines=[
 function cockpit(c,add){
   const f=c.f,h=c.hour
   const steer=(id,name,d,why,group='Flight',opts={})=>{
-    add(id,name,{group,hint:preview(f,h,d),...opts},()=>{
-      fly(c,d,typeof why==='function'?why():why)
+    const plan=adjust(c,id,d)
+    const label=f.openAir&&d.z!==plan.z?name.split(' · ')[0]+' · '+signed(plan.z-f.z):name
+    add(id,label,{group,hint:preview(f,h,plan)+sideNote(f,plan),...opts},()=>{
+      fly(c,plan,typeof why==='function'?why():why)
     })
   }
   const port=haven(f.r,f.n)
   if(port)add('land','Land at '+ports[port][2],{group:'Flight',hours:0},()=>{
+    unhook(c);f.rime=0
     c.move(port)
     c.log('You roll out the whole tail. A boy on a unicycle catches the last loop in his teeth.')
     if(!f.visits.includes(port)){
@@ -159,7 +167,11 @@ function cockpit(c,add){
   if(f.parcel)add('dump','Cut freight loose',{hours:0,group:'Rigging',hint:'Abandon this delivery.'},()=>{
     f.parcel=''; c.log('The line snaps back hard enough to raise a welt. The little freight parachute opens far below.')
   })
-  if(f.hp<fabric(f))steer('mend','Stitch wing · −1 height',{hp:f.hp+1,z:f.z-1},'You sew till the whistling stops.','Rigging',{cost:{cloth:1}})
+  if(f.hp<fabric(f)){
+    const quick=c.rank('craft')>=3||c.trait('focus')>=2
+    steer('mend',quick?'Patch two panels in place':'Stitch wing · −1 height',{hp:Math.min(fabric(f),f.hp+(quick?2:1)),z:f.z-(quick?0:1)},'You sew till the whistling stops.','Rigging',{cost:{cloth:1}})
+  }
+  skyControls(c,add,steer)
   if(f.r===1&&h>=f.clear)for(const [enemy,n,z] of [['Pie',dial(h),5],['Crown',dial(-h),9]]){
     if(n!==f.n||Math.abs(z-f.z)>2)continue
     add('hook'+enemy,'Hook the '+(enemy==='Pie'?'Magpie':'Crown packet'),{hours:0,group:'Privateering',hint:'Grapple at range 2. Attacking the Crown makes you wanted.'},()=>{
@@ -168,8 +180,8 @@ function cockpit(c,add){
       snare(c,enemy,h,true)
     })
   }
-  if(f.search&&!f.found)search(c,add)
-  if(f.apron&&!f.rescued&&!f.rider&&f.r===1&&f.n===2){
+  if(f.search&&!f.found&&!f.laying)search(c,add)
+  if(f.apron&&!f.rescued&&!f.rider&&!f.laying&&f.r===1&&f.n===2){
     add('catch','Scoop up the cradle',{group:'Rescue',hint:'Approach at 4–6 height. Spend 2 height and carry the passenger to the Apron.',disabled:f.z<4||f.z>6?'Match the cradle’s height.':f.parcel?'Free the freight sling.':''},()=>{
       f.rider=true
       fly(c,{z:f.z-2},'Your sling fits the cradle like a glove. A bald head rises indignantly above the pillow. “Young person!”')
@@ -210,7 +222,7 @@ function fight(c,add){
     })
   }
   if(d.range===0){
-    const odds=Math.min(10,4+c.rank('blade')+Number(f.rig==='horn')+(d.tension===3?4:0))
+    const odds=Math.min(10,4+c.rank('blade')+Number(f.rig==='horn')+(d.tension===3?4:0)+(f.settled==='free'?2:0))
     const loot=(trick)=>{
       disengage(f,c.hour); c.xp(trick?'guile':'blade',2)
       if(!trick&&c.rand(10)>=odds){
@@ -394,14 +406,16 @@ function mint(c,add){
 }
 function dock(c,add){
   const f=c.f,at=c.at,[r,n]=ports[at]
+  openDock(c,add)
   for(const low of [false,true]){
     const z=low?6:Math.min(maxZ(f),10+(f.cradle?2:0)+(f.verdict==='break'?2:0))
     add(low?'low':'launch','Launch at height '+z,{group:'Kite',hours:0,hint:'Wind toward '+dial(n+flow(z,c.hour))+'. Fresh fabric.'},()=>{
-      Object.assign(f,{r,n,z,hp:fabric(f),last:0,duel:null})
+      Object.assign(f,{r,n,z,hp:fabric(f),last:0,duel:null,rime:0})
       c.move('kiteAir')
       c.log('You take a running jump. The saddle comes up hard. '+where(f)+'.')
     })
   }
+  if(f.laying)return
   if(at==='kitePier'){
     if(!f.search)add('search','Borrow the hat man’s sinker',{group:'Pier',hours:0},()=>{
       f.search=true
@@ -451,6 +465,7 @@ function dock(c,add){
 }
 function scene(c){
   const f=c.f,air=c.at==='kiteAir',at=c.at
+  if(at==='kiteLoft')return loftScene(c)
   if(!air&&!ports[at]&&at!=='kiteMint')return
   const bits=[]
   if(air){
@@ -472,6 +487,7 @@ function scene(c){
   }
   if(f.rider)bits.push('A sleeping passenger for the Apron.')
   if(f.parcel)bits.push(freight(f)+' Bonus expires after hour '+(f.sent+4)+'.')
+  if(f.openAir)bits.push(pilotScene(c))
   if(f.race)bits.push('Round · '+(c.hour-f.race.start)+'/16 h. Next · '+ports[Object.keys(ports)[f.race.i%5]][2]+'.')
   if(f.chart)bits.push(charts,lesson)
   return bits.join('\n\n')
@@ -485,16 +501,18 @@ export default {
   places:{
     ...Object.fromEntries(Object.entries(ports).map(([id,[,,name,desc]])=>[id,{name,desc,links:[]} ])),
     kiteAir:{name:'The Wheel of Air',desc:'You ride astride a wooden spar. The whole country turns about a white column of rising cloud.'},
+    kiteLoft:{name:'Loft Seven',desc:'A flying sail loft stripped down to the frame. There is a hole between every other floorboard. A row of heavy sewing machines hangs from the rafters by their belts.'},
     kiteMint:{name:'The Royal Mint in Exile',desc:'A very deep glass bottle with a little air at the top. The only way to tell which way is down is to drop something.'}
   },
   items:{
-    kiteBone:{name:'Hornet wing',desc:'A spar of hollow bone. Rig for racing at Six Pier.'},
-    kiteGlass:{name:'Lightning root',desc:'Crack in flight for up to six height. Strike the storm above height 6 or visit Blush.'},
-    kitePenny:{name:'Heavy penny',desc:'A piece of somebody else’s weight. Worth four coin at a kite dock.'},
-    kiteSeal:{name:'Linn’s little sail',desc:'A red silk napkin and a twist of wire. A seat at the Stolen Supper.'},
-    kiteBell:{name:'Penny bell',desc:'Calls up a thermal in low flight, even in clear air.'}
+    kiteBone:{name:'Hornet wing',desc:'A spar of hollow bone. Rig for racing at Six Pier.',tags:'bone wing sail',slot:'back',traits:{sail:2,speed:1},value:9},
+    kiteGlass:{name:'Lightning root',desc:'Crack in flight for up to six height. Strike the storm above height 6 or visit Blush.',tags:'glass storm lightning',value:7},
+    kitePenny:{name:'Heavy penny',desc:'A piece of somebody else’s weight. Worth four coin at a kite dock.',value:4,tags:'metal currency silver'},
+    kiteSeal:{name:'Linn’s little sail',desc:'A red silk napkin and a twist of wire. A seat at the Stolen Supper.',slot:'charm',traits:{sail:1,guile:1},tags:'cloth silk sail',value:12},
+    kiteBell:{name:'Penny bell',desc:'Calls up a thermal in low flight, even in clear air.',slot:'offhand',traits:{spirit:2},tags:'bell metal instrument',value:30},
+    kiteHarness:{name:'Loft harness',desc:'Two loops at each shoulder and a brass cleat at the waist.',slot:'body',traits:{haul:2,sail:2,rain:1},tags:'leather rope waterproof',value:24}
   },
-  init:()=>({rig:'linen',last:0,visits:['kitePier'],hp:4,z:0,r:0,n:6,piloted:-1,clear:0,friend:false,raids:0,captures:0,miss:0,heat:0,gloss:0,pan:[9,3,0]}),
+  init:()=>({rig:'linen',last:0,visits:['kitePier'],hp:4,z:0,r:0,n:6,piloted:-1,clear:0,friend:false,raids:0,captures:0,miss:0,heat:0,gloss:0,pan:[9,3,0],rime:0,loads:0,folk:0,taut:2}),
   scene,
   actions(c,add){
     const f=c.f,at=c.at
@@ -505,7 +523,9 @@ export default {
       }else c.log('The man with the glue is up on the rail looking for something.')
       c.move('kitePier')
     })
+    if(at==='kiteLoft')loft(c,add)
     if(at==='kitePier')add('stairs','Climb to the Blue Stair',{group:'Travel'},()=>{
+      unhook(c)
       f.race=null;c.move('sky');c.log('One step at a time. You have to think about it for a while.')
     })
     if(ports[at])dock(c,add)
@@ -533,6 +553,7 @@ export default {
   },
   defeat(c){
     const f=c.f
+    unhook(c)
     f.race=null;f.duel=null;f.rider=false;f.parcel=''
   },
   tests
@@ -558,4 +579,9 @@ tests.push(
 tests.push(
   {name:'Shear turn',steps:[start,K('low cw1 shear stoop land play')],check:c=>c.at==='kiteApron'&&c.f.z===2},
   {name:'Stork',steps:[start,K('chart stork low cw1 drift')],check:c=>c.f.n===8&&c.f.z===11&&!c.f.chart}
+)
+const broken=[start,K('thread open reelOut low cw1 cw1 cw1 cw1 circle in tie')]
+tests.push(
+  {name:'Payroll',steps:[broken,K('wind0 both wind0 both wind0 both liftBack testify'),'wear:kiteHarness'],check:c=>c.wears('kiteHarness')&&c.done('kite:trialLoft')&&c.f.folk===3},
+  {name:'Supper loft',steps:[broken,K('people people people liftBack hideout')],check:c=>c.f.friend&&c.done('kite:freeLoft')&&c.f.folk===0}
 )

@@ -24,11 +24,27 @@ On the Belt, match a ship’s position within two height to hook it. The Magpie 
 
 Close to gap zero with tension between 1 and 5. Watch the enemy’s next move. Hauling also closes the gap and raises tension. Guard against thrown knives. At tension 3 you gain 40 percentage points on the jump. Or pay the other crew 3 coin for a sure prize. Cutting loose costs 1 fabric.
 
+### Open sky
+
+At any dock you can unclip the school apron and expose the wing to the actual [weather](weather.md) on the Blue Stair. Clip it back in at a dock for the ordinary Wheel currents. Above the local wind report you’ll still see the usual hazards. Flight hints include the extra effects.
+
+- An eastbound wind of force 3 or more saves one height clockwise and costs one against it. West reverses this. Wild and sail totalling 3 cancel the penalty. At 6 they also protect fast moves against gale damage.
+- Rain costs one height on moving turns unless you have rain protection. Snow builds ice. At three ice you lose one height on each move. Circle or burn a Lightning root to clear it. Warmth 2 prevents ice. Sewing a lining at Six Pier protects against both rain and ice.
+- Lore and sight totalling 3 show three hours ahead. In fog, guile and stealth totalling 2 let you avoid patrols. Craft 3 or focus 2 lets you patch two panels without losing height.
+
+Read the note in a sleeve at Six Pier to start a rescue. Take the traveller before launching. Every station and bank uses one length of line. A crash, another landing or exceeding the reel means starting the crossing again.
+
 ## Connections
 
 Winning the postman’s round or buying the Hornet at the pier gives a Hornet wing. In [the dragon valley](wyrm.md), the wing or the racing title unlocks a gust in aerial combat. Sell Heavy pennies at any dock for 4 coin apiece or use them at Supper.
 
 ## Spoilers
+
+### The broken loft
+
+From Rim 6 glide clockwise four times. Circle on Rim 10 until you have height to spare, then bank to Belt 10. Land on the broken loft at height 4 or higher. Set the capstan so that tension, load and current air drag add up to 4–6. A splice helps if you want to detour. Focus or craft 3 allows instant adjustments.
+
+Saving all three loads of property lets you testify even without heart or speech 3 or Hett’s help. Testimony clears your Crown bounty. Setting up at Supper instead makes the Magpie friendly and adds 20 percentage points to boarding. Both give the Loft harness. Bringing down all three groups protects your wing against gale tears regardless of property saved.
 
 ### The postman’s round
 
