@@ -6,7 +6,8 @@ import ports from './tide/ports.mjs'
 import loft from './tide/loft.mjs'
 import ashore from './tide/ashore.mjs'
 import yesterday from './tide/yesterday.mjs'
-const campaigns=[fight,company,ports,loft,ashore,yesterday]
+import muster from './tide/muster.mjs'
+const campaigns=[fight,company,ports,loft,ashore,yesterday,muster]
 const places={
   tideSlip:place('The greasy slip','The fleet is out of the sea on wheels. Even the boats too small to rate a name have a wheel at each end. On a ramp made slippery with tallow a long black sloop quivers at the end of a fraying rope. Somebody has chalked CAPTAIN WANTED on the sole of the rudder.','rim'),
   tideDeck:place('Little Knife • Quarterdeck','A lean ship, nearly all sail. From her stern Rimhaven is a pile of white chips. The sea ahead is blue except for one straight line of red water stretching from the east to the west. Birds crossing the line hang motionless for a moment.'),
@@ -69,6 +70,13 @@ export default {
     return lines.filter(Boolean).join('\n\n')
   },
   actions(c,add){
+    if(c.f.retired&&['jade','rim'].includes(c.at)&&c.f.lastPacket!==c.day){
+      const dest=c.at==='jade'?'rim':'jade'
+      add('packet','Take the mail to '+c.place(dest).name,{hint:'Earn 4 coins once a day.'},()=>{
+        c.f.lastPacket=c.day;c.give('coin',4);c.move(dest)
+        c.log('The packet goes over with a cargo of declarations of love. The purser signs the bill of lading with a sigh.')
+      })
+    }
     if(!c.at.startsWith('tide'))return
     base(c,add)
     for(const p of campaigns)p.actions?.(c,add)
@@ -76,7 +84,8 @@ export default {
   journal(c){
     const f=c.f
     if(!f.signed)return
-    return 'Rimhaven · The greasy slip. '+fleet(f)+' '+seaWarning(f)
+    const lead=f.clear?'Wind the admiral’s watch to visit the fifteenth.':f.seenRoll||f.postWon||f.gov.some(Boolean)||f.spy.some(s=>s.read)?'Look for the fourteenth of May from the quarterdeck. Cities rescued '+f.cities.filter(Boolean).length+'/3.':'Board the Green Ribbon, take a port or copy a muster at a signal loft.'
+    return 'Rimhaven · The greasy slip. '+fleet(f)+' '+seaWarning(f)+' '+lead
   },
   tests:[
     {name:'bag of letters',steps:[start,t('cruise dispatch chain in in board commission back dock caulk meal draw invest')],check:c=>c.f.line[0]==='fox'&&c.f.papers===1},
