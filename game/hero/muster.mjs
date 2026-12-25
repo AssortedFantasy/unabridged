@@ -1,6 +1,6 @@
 // The host is chosen at the Rise. Heroic skills stay live in the field.
 // Champions, foreign contingents and supplies are fixed at departure.
-import {domains,names,armaments,weaponName,armPower,kept,mastery,spec,trait,deed,has,chosen,renown,troop,join,sum,tab,option,title,band,lanes} from './common.mjs'
+import {armaments,weaponName,mastery,spec,trait,deed,chosen,renown,troop,sum,option} from './common.mjs'
 
 export const origins={
   siege:['On a winter field you once heard the other army’s drums through a wall. They are here again, rolling out of the heavens. The guard recognises how you stand to meet them. Every sword rises in salute.','Veteran of the winter war','Shield the opening rank. Start every battle with 5 guard.'],
@@ -121,7 +121,7 @@ const allies={
   shadow:['Broken chains','The strongest enemy loses 6 at the opening of every battle.','cell',['palm','salt','barter'],['heist:returned0','gaol:rescue','silk:union','spy:people'],'A thousand voices rise from the black defiles. The freed march in the very irons of their captivity, beaten into swords.'],
   riders:['Thunder riders','Take 8 extra host. Start with one extra thunderbolt.','field',['wolf','ford','field','bear'],['nomad:stud','wyrm:accord','wheel:gold','hunt:cradle'],'Great horns echo through the pass. The mountain rolls beneath your feet as wild horses come thundering out of the wind.'],
   choir:['Choir of the undying','Gain 5 host at the end of each victorious battle. +6 to every draught.','court',['hand','house','oath'],['song:crown','kin:families','shrine:saint','marrow:whole'],'A slow chord gathers in the heart of the mountain. Out of the thunder come voices singing of the first sunrise.'],
-  aerial:['Fleets of the sky','Fly to a secret landing anywhere. Volley hits every sector.','',['wolf'],['kite:round','sail:accord','tide:admiral','void:moor'],'Black shapes come hurtling over the peaks. The great sails turn into the wind and the fleets of heaven dip their colours to you.'],
+  aerial:['Fleets of the sky','Fly to a secret landing anywhere. First volley hits all sectors. Use Shield wall or Rally to reform.','',['wolf'],['kite:round','sail:accord','tide:admiral','void:moor'],'Black shapes come hurtling over the peaks. The great sails turn into the wind and the fleets of heaven dip their colours to you.'],
   guild:['The red company','One extra war horn and draught per expedition.','',['bear'],['guild:league','guild:chair2','guild:family'],'From the lowest valley rise the war flags of the Adventurers’ Guild. Hundreds of the living and those saved from death stand ready at your word.'],
 }
 export const allyName=k=>allies[k][0]

@@ -83,6 +83,12 @@ export const foes={
     intent:'Each head still alive gains 2 force per fallen head. A single wide blow can end them together.',
     victory:'For an instant the entire citadel is alight. Two severed necks pour a cataract of gold down the night. The dragon throws its broken wings wide, convulses and falls away into eternity. You turn to the throne.',
   },
+  legion:{
+    name:'The Kings in Chains',parts:['Shackle of fire','Shackle of bone','Shackle of glass','Shackle of blood','Shackle of iron'],hp:[18,18,18,18,18],force:4,
+    entry:'Between you and the tyrant stand the kings of a thousand conquered worlds. The chains on their necks run to a single gauntlet on his fist. You see their eyes pleading as they raise their swords against you. Break the shackles. Set the dead loose on their master.',
+    intent:'Every broken shackle turns another legion against the Black Sun. Gain 4 host per shattered sector.',
+    victory:'The last shackle explodes. The host of the dead turns as one. Varkesh tears the dark sky open above him to escape them. You leap into the rift at his heels.',
+  },
   king:{
     name:'Varkesh the Sun Eater',parts:['Crown of slaves','Varkesh','Sword of ruin','Shield of skulls'],hp:[26,55,22,22],force:5,
     entry:'At the summit of the world stands a man in black armour. His helm is open. He wants you to know his face.\n\n“I have killed a thousand kings,” says Varkesh. “Every one of them begged at the end. I made their children kneel and watch. Now four nations will see you die.”\n\nHe raises his sword. A disk of black flame opens across the sky.',

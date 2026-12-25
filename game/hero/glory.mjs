@@ -1,0 +1,43 @@
+// One heroic act per final expedition. Changing a calling cannot restore
+// it. The ordinary act of glory from your past is always an alternative.
+const hit=(w,i,n)=>{w.hp[i]=Math.max(0,w.hp[i]-n)}
+const worst=w=>w.hp.indexOf(Math.max(...w.hp))
+const restock=(f,k,n)=>{f.stock[k]+=n}
+export const trades={
+  ward:['Bear the sky upon your shield','Gain 40 guard and a sky shield.',
+    'You raise your shield. A burning vault settles on your shoulders. Every soul beneath its arch passes through the fire unscathed.',(f,w)=>{w.guard+=40;restock(f,'ward',1)}],
+  wolf:['Ride through the enemy host','Deal 15 to the strongest foe. Recover all champion cries, except the extra vanguard cry.',
+    'You stand in the stirrups and turn your lion on the wind. The startled foe breaks ranks before you. The scattered champions wheel in your wake.',(f,w)=>{hit(w,worst(w),15);f.used=[];w.cry=false}],
+  edge:['Demand single combat','Cut 32 from your target at a cost of up to 8 host. Leaves at least 1.',
+    'You hurl your gauntlet across the broken field. The enemy champion rides out to meet you. The charge takes him clear of the saddle. His head flies higher still.',(f,w)=>{hit(w,w.aim,32);f.host=Math.max(1,f.host-8)}],
+  folio:['Write the name of the tyrant in fire','Reduce every sector to at most 14 strength.',
+    'From the highest tower you unroll the black scroll of the damned. Your hand alone can form the runes that bind the name of a god. Each burning stroke calls down a lance of judgement.',(f,w)=>{w.hp=w.hp.map(n=>Math.min(n,14))}],
+  oracle:['Cast the bones of the first king','Delay destruction by 2 rounds and fill your fire.',
+    'They hang in the air, bright against the stars. The king who was buried at the beginning of the world steps from his tomb and commands the sun to stand still.',(f,w)=>{f.grace+=2;w.fire=9}],
+  glass:['Turn the Black Sun on itself','Shatter the shield of Varkesh if present. Else deal 18 to the strongest foe. Gain 15 guard.',
+    'You hold the great lens steady. A thread of black flame pierces the armour of the sky, then opens to a torrent. The enemy burns in the heart of his own star.',(f,w)=>{if(w.id==='king'&&w.hp[3])w.hp[3]=0;else hit(w,worst(w),18);w.guard+=15}],
+  waste:['Raise an army from broken steel','Recover a shield and a thunderbolt per fallen sector here, at least one of each.',
+    'You plunge your hands into the wreckage. A thousand fragments lift from the dust to your call. Shields are made whole. The broken blades take fire.',(f,w)=>{const n=Math.max(1,w.hp.filter(x=>!x).length);restock(f,'bolt',n);restock(f,'ward',n)}],
+  join:['Build a bridge into the breach','Break the weakest living sector and take 10 guard.',
+    'A road of interlocking shields shoots out over the abyss. The whole host pours across it in a single charge, through the torn banners of the foe.',(f,w)=>{w.hp[w.hp.indexOf(Math.min(...w.hp.filter(Boolean)))]=0;w.guard+=10}],
+  clock:['Seize the hour before dawn','Delay destruction by 5 rounds.',
+    'Your fingers find the hidden wheel. In the silence of its last revolution you hear the beating of every heart that waits for the dawn. You turn it back.',f=>{f.grace+=5}],
+  palm:['Tear the jewels from the tyrant’s crown','Destroy the crown of Varkesh if intact. Otherwise steal half the strongest foe’s strength as guard.',
+    'You pass under the guard of the enemy unseen. Light spills between your fingers. A cry of rage tears the air as the power of the stolen jewels flows into you.',(f,w)=>{if(w.id==='king'&&w.hp[0])w.hp[0]=0;else{const i=worst(w),n=Math.ceil(w.hp[i]/2);hit(w,i,n);w.guard+=n}}],
+  barter:['Call in a king’s ransom','Gain 2 thunderbolts, 2 sky shields and a draught.',
+    'You break the seal of the great treasure train. The arms of seven kingdoms pass along the line. Let the richest man on the field be the warrior at its head.',f=>{restock(f,'bolt',2);restock(f,'ward',2);restock(f,'life',1)}],
+  salt:['Run the blockade','Renew supply use this round. Gain 4 thunderbolts.',
+    'Under a torn black flag you lead the fire ships straight through the line. At the last moment your own colours break from every mast.',(f,w)=>{w.stock=false;restock(f,'bolt',4)}],
+  field:['Gather the last fire','Gain 2 war horns and burn all sectors for 6.',
+    'Kneeling in the dust, you take the last embers into your bare hands. You rise in a pillar of fire. Where it touches the ground an ocean of golden grain springs into flame.',(f,w)=>{restock(f,'horn',2);w.hp=w.hp.map(x=>Math.max(0,x-6))}],
+  bear:['Wake the winter host','Restore 25 host and 25 guard.',
+    'The mountain opens. Kings of winter rise in a storm of snow, bearing the axes with which they clove the first road through the ice.',(f,w)=>{f.host+=25;w.guard+=25}],
+  ford:['Find the river of souls','Deal 10 to all sectors. Gain 5 host per sector destroyed by this act.',
+    'You see the current running through the sky. You turn the lion upstream, leading the spirits of Avarra back to the fight. A river of light bursts upon the enemy.',(f,w)=>{for(const [i,n] of w.hp.entries())if(n){hit(w,i,10);if(!w.hp[i]&&!(w.id==='king'&&i===1&&w.hp[0]))f.host+=5}}],
+  hand:['Hold back death','Restore 40 host and gain two draughts.',
+    'Kneeling amid a rain of blades you press the wound shut. The soldier opens her eyes. Beside you, in an unbroken line across the battlefield, the dying draw breath and rise.',f=>{f.host+=40;restock(f,'life',2)}],
+  house:['Open the gates of the world','Restore 15 host and renew all champion cries, including the extra vanguard cry.',
+    'Every door that ever stood open to a stranger opens now on the height of the Black Sun. A host beyond all counting answers your cry.',(f,w)=>{f.host+=15;f.recalled=false;f.used=[];w.cry=false}],
+  oath:['Pronounce the name of the condemned','Set your target to 1 strength. Fill your fire.',
+    'For every life he took you speak one word of judgement. For every kingdom he consumed, a sentence of death. The words themselves take the form of swords.',(f,w)=>{w.hp[w.aim]=1;w.fire=9}],
+}

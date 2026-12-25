@@ -1,0 +1,30 @@
+const h=s=>s.split(' ').map(k=>'hero:'+k)
+const start=['go:green','go:market','go:pass','go:high','go:heroRise',h('oath')]
+const winter=[start,h('pacts pactaerial council map towinter advance dart hunters challenge cries cryVala supply burnbolt hitstrike cries cryAdara hitshield')]
+const sea=[winter,'wear:heroFang',h('map tosea advance epin board smash epin epin board smash wpin release challenge cries cryVala supply burnbolt hitnova')]
+const realms=[sea,'wear:heroAnchor',h('map tospire flank dive wing egg bound dive dive claw challenge cries cryVala supply burnhorn hitnova'),
+  'wear:heroStar',h('map tothorn advance chargeAdara chargeRann chargeIram chargeVala challenge aim3 cries cryVala supply burnhorn hitnova supply burnbolt'),
+  'wear:heroOak',h('weapons armstaff trophy trophy trophy trophy council siege hard confirm vow')]
+const king=[realms,h('cries cryVala supply burnhorn hitnova supply burnbolt hitvolley hitvolley hitvolley hitshield hitvolley')]
+export const tests=[
+  {name:'Banner and weapon of the iron host',steps:[start,h('banner'),{id:'hero:paint',answer:'The Iron Host'},h('council weapons armmaul'),{id:'hero:name',answer:'Red Wrath'},h('council captains leadAdara leadAdara council stores empty packlife packhorn council map tosea home')],
+    check:c=>c.f.band==='The Iron Host'&&c.f.armName==='Red Wrath'&&c.f.party[0]==='Rann'},
+  {name:'Siege veteran at the threshold',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,h('pacts pactwall council map towinter storm challenge')],
+    check:c=>c.f.war.guard>=11&&c.count('coin')===12},
+  {name:'A map and a free approach',steps:['path:past','path:pastchart','path:trainlore','path:takeglass',start,h('map tospire flank dive wing egg home')],
+    check:c=>c.at==='heroRise'&&!c.f.area},
+  {name:'Defeat of the early assault',steps:[sea,h('siege hard confirm vow hitstrike hitstrike hitstrike')],
+    check:c=>c.done('hero:eclipse')&&c.f.dead.length===4&&c.f.burned.length===4&&c.has('heroAsh')},
+  {name:'The tyrant has learned the hero’s favourite blow',steps:king,
+    check:c=>c.f.war.id==='king'&&c.f.war.banned==='nova'&&c.f.war.hp[3]>0},
+  {name:'The optician shatters the ward',steps:[king,'path:past','path:pastchart','path:trainlore','path:takeglass',h('honour calling')],
+    check:c=>c.f.glory&&!c.f.war.hp[3]&&c.f.round===6},
+  {name:'The millwright buys five rounds instead',steps:[king,'path:past','path:pastmill','path:traincraft','path:takeclock',h('honour calling')],
+    check:c=>c.f.glory&&c.f.war.hp[3]>0&&c.f.grace===5},
+  {name:'Ascendant Varkesh and the last possible killing blow',steps:[king,h('aim3 cries cryAdara supply burnward hitvolley supply burnbolt hitshield supply burnbolt hitnova')],
+    check:c=>c.done('hero:legend')&&c.done('hero:dawn')&&c.f.great.length===4&&c.has('heroDiadem')&&c.f.round===9},
+  {name:'One blow too late for Dyrra',steps:[king,h('aim3 cries cryAdara supply burnward hitvolley supply burnbolt hitshield supply burnbolt hitshield hitnova')],
+    check:c=>c.done('hero:slayer')&&c.done('hero:lostwinter')&&!c.done('hero:dawn')&&c.has('heroAsh')&&!c.has('heroDiadem')},
+  {name:'The last vows',steps:[sea,h('siege confirm vow altar giveVala abandon flee')],
+    check:c=>c.done('hero:fallenVala')&&c.f.grace===4&&c.f.dead.length===4&&c.f.end==='eclipse'},
+]

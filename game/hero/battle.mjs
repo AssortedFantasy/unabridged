@@ -14,10 +14,12 @@ export function begin(c,id,boost={}){
   const f=c.f,d=foes[id],hp=[...d.hp]
   if(chosen(c,'shadow'))hp[strongest(hp)]-=6
   if(boost.cut)hp[strongest(hp)]=Math.max(1,hp[strongest(hp)]-boost.cut)
+  const banned=id==='king'?signature(c):''
   f.war={id,hp,turn:0,guard:firstGuard(c)+(boost.guard||0),fire:Math.min(9,fire(c)+(boost.fire||0)),aim:strongest(hp),
-    last:'',where:-1,cry:false,stock:false,sub:'',skill:false}
+    last:'',where:-1,cry:false,stock:false,sub:'',skill:false,banned,formation:chosen(c,'aerial')}
   f.panel='battle'
   c.log(d.entry)
+  if(banned)c.log('“I have seen you fight, '+title(c)+'. Look on the faces of the fallen.” Every skull on the tyrant’s shield speaks the name of your deadliest art. '+moves[banned][0]+' is bound until you break the shield.')
 }
 function incoming(c,w,hp=w.hp){
   const d=foes[w.id]
@@ -36,7 +38,9 @@ export function combatText(c){
   let prompt='Force in brackets. Clear all sectors. Free supply and war cry between blows.'
   if(w.sub==='cries')prompt='Once per champion per expedition. '+(f.used.length?'Spent — '+join(f.used)+'.':'All ready.')
   if(w.sub==='supply')prompt=inventory(c)+'.'
-  return d.name+' · round '+(w.turn+1)+'. '+d.intent+'\n'+foesAt+'\n\n'+
+  const ward=w.banned&&w.hp[3]?' The shield binds '+moves[w.banned][0]+'.':''
+  const fleet=chosen(c,'aerial')?(w.formation?' Sky fleet ready.':' Shield wall or Rally reforms the fleet.'):''
+  return d.name+' · round '+(w.turn+1)+'. '+d.intent+ward+fleet+'\n'+foesAt+'\n\n'+
     title(c)+' · '+weaponName(c)+' +'+armPower(c)+' · target '+d.parts[w.aim]+'.\nHost '+f.host+'/'+full(c)+' · guard '+w.guard+' · fire '+w.fire+'/9. '+prompt
 }
 const moves={
@@ -48,6 +52,8 @@ const moves={
   nova:['Nova','Consume all fronts in starfire. Spend 5 fire.',5],
   cleave:['Godsplitter','A single devastating blow. Spend 4 fire.',4],
 }
+const signature=c=>Object.keys(c.f.repertoire).sort((a,b)=>c.f.repertoire[b]-c.f.repertoire[a])[0]||''
+export const omen=c=>signature(c)?'The shield of Varkesh will bind '+moves[signature(c)][0]+', your most used blow in the outer kingdoms. Shatter the shield to use it again.':''
 const cuts={
   strike:'You drive into the heart of the enemy. Behind you, a thousand beating wings.',
   volley:'At your word the spears go up like a sunrise over a forest of iron.',
@@ -68,6 +74,7 @@ function shieldKing(w,o){
   if(w.id==='king'&&o.hp[0]&&!o.hp[1])o.hp[1]=1
 }
 function finish(c,o){
+  if(c.f.war.id==='legion')o.host+=4*(broken(o.hp)-broken(c.f.war.hp))
   o.host=Math.max(0,Math.min(full(c),o.host));o.guard=Math.min(40,Math.max(0,o.guard));o.fire=Math.min(9,Math.max(0,o.fire))
   return o
 }
@@ -80,7 +87,7 @@ function attack(c,key){
   if(key==='volley'){
     const n=6+Math.floor(x/2)+Math.floor(mastery(c,'wild')/3)+Number(troop(c,'Vala'))*2
     const ids=living(w.hp),at=ids.indexOf(aim)
-    if(chosen(c,'aerial'))all(o,n)
+    if(w.formation)all(o,n)
     else for(const i of new Set([aim,ids[(at+1)%ids.length],arm(c,'bow')?ids[(at+ids.length-1)%ids.length]:aim]))hit(o,i,n)
   }
   if(key==='shield'){
@@ -145,6 +152,9 @@ const preview=o=>'Enemy '+tally(o.hp)+' · host '+o.host+' · guard '+o.guard+' 
 function apply(c,o,key,line,respond){
   const f=c.f,w=f.war
   if(key){
+    if(!f.assault)f.repertoire[key]=(f.repertoire[key]||0)+1
+    if(key==='volley')w.formation=false
+    if(chosen(c,'aerial')&&(key==='shield'||key==='rally'))w.formation=true
     w.turn++;w.last=key;w.where=w.aim;w.cry=false;w.stock=false
   }
   w.hp=o.hp;w.fire=o.fire;w.guard=o.guard;f.host=o.host;w.sub=''
@@ -185,7 +195,9 @@ export function duel(c,add,respond,warn){
     const o=attack(c,k)
     const end=!sum(o.hp)&&w.id==='king'&&o.host>0
     const danger=f.assault&&o.host<=0?' TOTAL DEFEAT.':!end?risk:''
-    option(add,'hit'+k,name,hint+' '+preview(o)+danger,()=>apply(c,o,k,cuts[k],respond),'Round '+(w.turn+1),{hours:1,disabled:cost>w.fire?'Need '+cost+' fire':''})
+    const blocked=k===w.banned&&w.hp[3]
+    const info=k==='volley'&&w.formation?'The fleet hits every sector. Shield wall or Rally reforms it.':hint
+    option(add,'hit'+k,name,info+' '+preview(o)+danger,()=>apply(c,o,k,cuts[k],respond),'Round '+(w.turn+1),{hours:1,disabled:blocked?'Break the Shield of skulls':cost>w.fire?'Need '+cost+' fire':''})
   }
   option(add,'cries','Champion’s war cry','Free. One per champion, one between blows.',()=>{w.sub='cries'},'Commands',{disabled:w.cry?'Used this round':''})
   option(add,'supply','Spend supplies',inventory(c)+'. One between blows.',()=>{w.sub='supply'},'Commands',{disabled:w.stock?'Used this round':''})
