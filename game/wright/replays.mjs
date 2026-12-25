@@ -22,7 +22,21 @@ const extended=[
   '@mine @pass @market @green @wrBench sweep sweep sweep sweep @green .spin .spin @vine @orchard open patterns plan7',press,'part4 finish dresslap fit build',again(8,0),
   '@vine @free @spire @brass open patterns plan0',press,'part0 finish dressquiet fit part4 forms cycle formrunner fit part5 formstrut fit build',again(9,1)
 ]
+const ivaTwin=[
+  start,several(3,'sweep'),'board build @green open requests client0 deliver .rest reply0 traceOld',
+  'part0 finish dressoil fit part1 finish dressoil fit part4 forms cycle formfan finish dressoil fit build requests client0 pair'
+]
+const vennTwin=[
+  start,several(4,'sweep'),'@green .spin .spin .bake @market buy:iron buy:ore @green @wrBench @wrWheel',
+  'patterns plan1 build requests client2 deliver .rest reply0 traceOld',
+  'part0 forms formrail fit part1 forms formcrank supply stockwood fit part4 forms cycle cycle formpen supply stockcloth fit',
+  'part5 forms formpad supply stockcloth fit build requests client2 chalk pair'
+]
 export default [
+ {name:'Maker’s inscription',steps:[play(start,'board'),{id:'wright:rename',answer:'Het goes up'},play('build @green open requests client0 deliver')],check:c=>c.f.done.saw.original.inscription==='Het goes up'},
+ {name:'A second drive in the rain',steps:play(ivaTwin),check:c=>c.f.workmates.green&&c.f.done.saw.original.parts[4].form==='winch'&&c.done('wright:pairsaw')},
+ {name:'An off-beat warning',steps:play(vennTwin),check:c=>c.f.workmates.wrWheel&&c.f.done.mill.fault.phase===1&&c.done('wright:pairmill')},
+
   {name:'Ten families, the accident and a new lease',steps:play(load,clientRuns,trial,extended),check:c=>c.has('wrBook')&&c.has('wrHand')&&c.done('wright:testify')&&c.done('wright:lease')},
   {name:'An interchangeable frame',steps:play(start,'board parts cut0 board folio record4 board plate prove board build rack strip parts bin copy0p0 build gear mount straptool wear:wrBlock'),check:c=>c.wears('wrBlock')&&c.trait('focus')>=1&&c.trait('craft')>=1&&!c.has('wood')},
   {name:'Coaches and accelerated shifts',steps:play(start,several(4,'sweep'),'board build install anchor site charter help @green @woods open patterns plan0 build install anchor .wood .wood desk patterns plan3 build install anchor @green open patterns plan3 build install anchor lines coachwoods'),check:c=>c.at==='woods'&&c.f.yards.woods.length===2&&c.f.shift},

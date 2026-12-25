@@ -11,7 +11,7 @@ import {gearItems,gearInit,gearPages,gearScene,gearActions,gearTraits} from './w
 import {orderInit,requestPages,orderScene,orderActions,pinned,clients,served,heard} from './wright/orders.mjs'
 import {millInit,millScene,millActions} from './wright/mill.mjs'
 import {prove,title,details,badge} from './wright/model.mjs'
-import {basket,supplies,numbers,fitted,blanks} from './wright/stock.mjs'
+import {basket,numbers,fitted} from './wright/stock.mjs'
 import {weather} from './weather/climate.mjs'
 import tests from './wright/replays.mjs'
 
@@ -30,6 +30,7 @@ const items={
   wrLens:{name:'Witness lens',desc:'Four marks for four different proofs. One glass to read them by.',tags:'tool glass',slot:'offhand',traits:{sight:2,lore:1},value:22},
   wrBook:{name:'Book of ten hands',desc:'An account of ten little improvements and the places they led to.',tags:'paper book',slot:'offhand',traits:{heart:2,craft:1},value:32},
   wrHand:{name:'Treadle daisy',desc:'A boy marked where to set his foot. Wear the carving close to your own hand.',tags:'wood',slot:'charm',traits:{guard:1,craft:1,focus:2},value:20},
+  wrLatch:{name:'Three-house catch',desc:'Turn a hand here, close a case there. Three favours bound in one metal trick.',tags:'tool metal',slot:'hand',traits:{focus:3,craft:1},value:24},
   wrChain:{name:'Chain of eight trades',desc:'Worked a different way at every join. More supple than it looks.',tags:'tool metal',slot:'back',traits:{haul:3,might:2},value:26},
   wrCoupon:{name:'Sawyer’s chit',desc:'Present at the Open Bench for a tray of stock.',tags:'paper',value:5}
 }
@@ -104,10 +105,10 @@ export default {
     const section=panel(f)
     if(section){
       const txt=section[1](c)
-      return txt+(f.pin>=0&&['board','plate','cut','finish','supply'].includes(f.page)?pinned(f,['cut','finish','supply'].includes(f.page)?{...f.rig,parts:f.rig.parts.map((p,i)=>i===f.part&&f.pick?f.pick:p)}:f.rig):'')
+      return txt+(f.pin>=0&&['board','plate','cut','finish','supply'].includes(f.page)?pinned(c,['cut','finish','supply'].includes(f.page)?{...f.rig,parts:f.rig.parts.map((p,i)=>i===f.part&&f.pick?f.pick:p)}:f.rig):'')
     }
     if(f.page==='field')return title(active(f))+' · '+details(prove(active(f)))
-    const r=active(f),job=clients.find(j=>j.at===c.at&&!f.replies[j.id])
+    const r=active(f),job=clients.find(j=>j.at===c.at&&!f.done[j.id]?.pair)
     return 'On paper: '+title(f.rig)+'. In hand: '+(r?title(r)+' · '+badge(prove(r)):'none')+'. '+(job?'Order book here: '+job.name+'. ':'')+(!f.built?'Try Assemble on the drawing board. The first drawing matches Iva’s letter.':'')
   },
   actions(c,add){
@@ -143,7 +144,7 @@ export default {
     const f=c.f
     if(!f.joined)return
     const waiting=clients.filter(j=>f.done[j.id]&&!f.replies[j.id]&&c.hour>=f.done[j.id].due)
-    return served(f)+' fittings, '+heard(f)+' settled.'+(waiting.length?' Call again at '+waiting.map(j=>c.place(j.at).name).join(', ')+'.':'')+(f.pin>=0?' Pinned: '+clients[f.pin].name+'.':'')+(!f.lastVisit&&served(f)>=2?' Visit the tail wheel behind the bench on Brackenford Green.':'')
+    return served(f)+' fittings, '+heard(f)+' settled, '+Object.keys(f.workmates).length+' paired.'+(waiting.length?' Call again at '+waiting.map(j=>c.place(j.at).name).join(', ')+'.':'')+(f.pin>=0?' Pinned: '+clients[f.pin].name+'.':'')+(!f.lastVisit&&served(f)>=2?' Visit the tail wheel behind the bench on Brackenford Green.':'')
   },
   tests
 }

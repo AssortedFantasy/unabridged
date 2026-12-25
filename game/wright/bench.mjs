@@ -258,7 +258,10 @@ export function benchActions(c,add){
     commit(c,next);c.log('You shift the pin by one hole.')
   })
   if(f.undo)button('undo','Swap with previous sketch','Keeps both drawings until the next edit.',()=>{commit(c,f.undo);c.log('You turn the page over.')})
-  button('rename','Change mark to '+names[(r.name+1)%names.length],'Cycle the carved maker’s marks.',()=>{r.name=(r.name+1)%names.length;c.log('A new mark on the corner of the drawing.')})
+  button('rename','Name this invention','Finish with an empty line to use the stock name. Existing machines keep their names.',name=>{
+    commit(c,{...r,inscription:name||''})
+    c.log('The plate now reads '+title(f.rig)+'.')
+  },'Drawing board',{input:{label:'Inscription',initial:r.inscription||names[r.name],limit:32}})
   go('parts','Parts and costs','Cut a single part or open the box.','','Drawings')
   go('patterns','Pattern book','Ten working examples.','','Drawings')
   go('folio','My six pages','Copy, replace or recall your own designs.','','Drawings')

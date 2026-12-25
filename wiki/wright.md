@@ -6,7 +6,7 @@ From Brackenford Green enter **The Open Bench** and take a joint in the bench. S
 
 Start on the drawing board. **Assemble** makes everything at once, using matching cut parts first. The new machine is in hand on the travelling rack. You can carry four. The first drawing matches Iva’s letter on the green.
 
-Drawing is free. Open any position, choose a form, try different materials, sizes and dressings, then **Fit sketch to plan**. The plate updates while you work. Frame, driver and working end are compulsory. Two stages and a fitting are optional. Swap with the previous sketch to undo an edit. Six private pages hold copies for later.
+Drawing is free. Open any position, choose a form, try different materials, sizes and dressings, then **Fit sketch to plan**. The plate updates while you work. Frame, driver and working end are compulsory. Two stages and a fitting are optional. Swap with the previous sketch to undo an edit. Name your invention before assembly to keep the inscription on your machine. Six private pages hold copies for later.
 
 - **Parts and costs** lets you cut a particular piece ahead of time. The box holds paid pieces. Copying one into the plan leaves it in the box until assembly.
 - **Travelling rack** lets you copy a machine or take it apart. Taking it apart saves all the pieces. Strip a piece to recover its base material, losing the dressing.
@@ -78,6 +78,16 @@ Use the standard stroke. Keep other pieces as drawn. On return, the follow-up ch
 | Ro, Ninth Borough | Wharf tackle with a lagged frame, wooden rocker, walking shoe and extension strut |
 
 For the four witness trials, try Stamper for the barrel, Storm cistern for rain, Winnower for the wren and Reed pen for foil. Passing all four earns the Witness lens. Settle all ten requests for the Book of ten hands. Work every kind of installation for the Chain of eight trades.
+
+### Second shafts
+
+After answering a family’s follow-up, reopen their letter. They now need a second mechanism working in time with the first. The old frame’s grain, end size and site set the delay. The delivered machine and the weather at its due hour decide whether the weak point is weather resistance, noise, weight, accuracy or pull. An older save without the original drawing can survey a matching sketch at the family’s door.
+
+Pin and trace the first machine. Change the working end to one they want and address the weak point. Each beat counts travel either way. Try different transmission ratios at the family, then use Find best alignment to match the timing. The sum of all eight errors must be at most 1, or 2 with focus 3 or the clock trade. A relevant profession eases the requested property by 2. If the timing and end match but the property still fails, modify the mounting on site.
+
+For example, a plain wooden Wharf tackle on the green will often let water in. Trace it, switch the winch to a fanning screen and oil the frame, driver and screen. A noisy Reed organ in Venn’s mill can drive a second shaft with twin rails, a wooden hand crank, a wooden star escapement, a cloth copying point and a cloth felt collar. Set the delay to 1.
+
+Each pairing pays 18 coin and adds one stored turn per productive shift to every installation there. Three pairings earn the Three-house catch.
 
 ### The mill
 

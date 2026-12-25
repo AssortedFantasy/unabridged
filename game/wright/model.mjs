@@ -80,7 +80,7 @@ export const forms={...beds,...drives,...links,...heads,...fittings}
 export const formName=p=>forms[p.form][0]
 export const titlePart=p=>p?formName(p)+' · '+p.mat.name+(p.size===1?'':' '+sizes[p.size])+(p.finish==='plain'?'':' / '+finishes[p.finish][0]):'Open'
 export const names=['Meadow','Elder','Five Pence','Whippet','Mooncalf','Briar','Fetch','Auburn','Runaway','Red Letter','Corncrake','Evening','Broom','Ladybird','Kite','Glory','Garter','Trout','Iris','Smoke']
-export const title=rig=>names[rig.name]+' · '+formName(rig.parts[4])
+export const title=rig=>(rig.inscription||names[rig.name])+' · '+formName(rig.parts[4])
 const sum=a=>a.reduce((x,y)=>x+y,0)
 const mean=a=>Math.floor(sum(a)/a.length)
 const half=x=>Math.floor(x/2)

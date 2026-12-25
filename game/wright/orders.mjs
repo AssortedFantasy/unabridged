@@ -1,6 +1,7 @@
 // Clients name motions rather than recipes. Every approved invention
 // stays with the family. The named later scenes alter the hearing, kit,
 // supply routes and each other's lives without a global expiry timer.
+import {report,pairText,pairActions} from './pair.mjs'
 import {open,active,pages,turns} from './bench.mjs'
 import {prove,title,metrics,forms} from './model.mjs'
 import {works} from './local.mjs'
@@ -97,7 +98,7 @@ export const clients=[
   ]}
 ]
 export const requestPages=['requests','client']
-export const orderInit=()=>({client:0,pin:-1,done:{},replies:{},terms:{},letters:[]})
+export const orderInit=()=>({client:0,pin:-1,done:{},replies:{},terms:{},workmates:{}})
 export const served=f=>Object.keys(f.done).length
 export const heard=f=>Object.keys(f.replies).length
 const label=j=>j.name.split(' · ')[0]
@@ -112,12 +113,14 @@ export function fit(j,m){
   const end=m&&j.heads.includes(m.head)
   return {works:end&&lines.every(l=>l.good),text:choices+(m?end?' ✓':' ×':'')+'. '+lines.map(l=>l.desc).join(' · ')}
 }
-export function pinned(f,rig){
+export function pinned(c,rig){
+  const f=c.f
   if(f.pin<0)return ''
   const j=clients[f.pin]
+  if(f.replies[j.id])return '\n\n'+label(j)+' · '+pairText(c,j,rig,true)
   return '\n\n'+label(j)+' · '+fit(j,prove(rig)).text
 }
-const status=(c,j)=>c.f.replies[j.id]?'settled':c.f.done[j.id]?c.hour>=c.f.done[j.id].due?'visit again':'return in '+(c.f.done[j.id].due-c.hour)+'h':'open'
+const status=(c,j)=>c.f.done[j.id]?.pair?'paired':c.f.replies[j.id]?'second order':c.f.done[j.id]?c.hour>=c.f.done[j.id].due?'visit again':'return in '+(c.f.done[j.id].due-c.hour)+'h':'open'
 function revisit(c,j){
   const f=c.f,k=j.id,m=f.done[k],license=f.replies.saw===1||c.done('fleet:district')
   const requirements={
@@ -140,8 +143,8 @@ const bonuses={
 }
 export function orderScene(c){
   const f=c.f,j=clients[f.client],r=active(f)
-  if(f.page==='requests')return 'Anyone can write to this bench. No deadlines. A family keeps the machine. Make a second visit after they have lived with it for a while. '+served(f)+' fitted, '+heard(f)+' settled.'
-  if(f.replies[j.id])return j.name+' · '+j.choices[f.replies[j.id]-1][2]
+  if(f.page==='requests')return 'Anyone can write to this bench. No deadlines. A family keeps the machine. Make a second visit after they have lived with it for a while. '+served(f)+' fitted, '+heard(f)+' settled, '+Object.keys(f.workmates).length+' paired.'
+  if(f.replies[j.id])return j.name+' · '+j.choices[f.replies[j.id]-1][2]+'\n\n'+pairText(c,j,r)
   if(f.done[j.id])return j.name+' · '+status(c,j)+'. '+(status(c,j)==='visit again'?j.later:'Give the family time. Come back to '+c.place(j.at).name+'.')
   return j.name+' · '+c.place(j.at).name+' · '+j.pay+' coin\n\n'+j.letter+'\n\n'+(r?title(r)+' · ':'Wanted: ')+fit(j,r&&prove(r)).text
 }
@@ -151,7 +154,7 @@ export function orderActions(c,add){
     const view=pages(clients.map((v,i)=>i).sort((a,b)=>Number(clients[b].at===c.at)-Number(clients[a].at===c.at)),f,5)
     for(const i of view.list){
       const job=clients[i]
-      a('client'+i,job.name+' · '+status(c,job),c.place(job.at).name+' · '+fit(job).text,()=>{
+      a('client'+i,job.name+' · '+status(c,job),c.place(job.at).name+' · '+(f.done[job.id]?.original&&f.replies[job.id]?pairText(c,job,null,true):fit(job).text),()=>{
         f.client=i;open(c,'client','A sheet of paper folded in four. '+job.name+'.')
       })
     }
@@ -160,7 +163,7 @@ export function orderActions(c,add){
   }
   a('requests','Back to all letters','',()=>open(c,'requests','You put the letter back.'))
   const k=j.id,away=c.at!==j.at?'Visit '+c.place(j.at).name+'.':''
-  if(f.replies[k])return
+  if(f.replies[k])return pairActions(c,add,j,away,fit(j,prove(f.rig)).works)
   if(f.done[k]){
     if(c.hour<f.done[k].due)return
     const needs=revisit(c,j)
@@ -189,6 +192,7 @@ export function orderActions(c,add){
   a('deliver','Hand over the machine','Permanent. They pay '+j.pay+' coin. Return after '+j.wait+'h for news.',()=>{
     f.pack.shift()
     f.done[k]={due:c.hour+2+j.wait,heavy:prove(r).mass>=12,rig:title(r)}
+    report(c,j,r)
     if(f.pin===f.client)f.pin=-1
     c.give('coin',j.pay);c.xp('heart',2);c.mark(k,'Built for '+label(j))
     c.log(j.visit)

@@ -24,7 +24,7 @@ const shiftRate=(c,y,at,hour)=>{
     pulse:sky.fog||hour%24<4?4:1
   }[y.drive]
   if(!n)return 0
-  return Math.max(0,n+Number(y.grade===3)-Number(sky.storm&&y.skin<5))
+  return Math.max(0,n+Number(hour>=c.f.workmates?.[at])+Number(y.grade===3)-Number(sky.storm&&y.skin<5))
 }
 export function energy(c,y,at=c.at){
   const shifts=Math.floor((c.hour-y.hour)/4)
