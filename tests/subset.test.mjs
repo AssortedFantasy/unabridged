@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { loadSubset } from '../check.mjs'
+import core from '../game/core.mjs'
 
 test('subset loads only requested modules, built-ins and transitive requirements once', async () => {
   const needs = { shore: ['mill', 'core'], mill: ['farm'], farm: ['mill'] }
@@ -18,6 +19,17 @@ test('reject invalid module paths and dependency declarations', async () => {
   await assert.rejects(loadSubset(['../world'], id => ({ id })), /Invalid module ID/)
   await assert.rejects(loadSubset([], id => ({ id, needs: 'wrong' })), /needs must be an array/)
   await assert.rejects(loadSubset([], () => ({ id: 'wrong' })), /Expected module core/)
+})
+
+test('a seeded walk can begin after a route that includes typed answers', () => {
+  const index=core.tests.findIndex(t=>t.steps.flat(Infinity).some(step=>step?.answer!==undefined))
+  assert.notEqual(index,-1)
+  // Pick the cycle in which this route forks at the end.
+  const seed=index+((4-index%4)%4)*core.tests.length
+  const output=execFileSync(process.execPath,[
+    'fuzz.mjs','core','--only','--runs','1','--steps','1','--seed',String(seed),'--trace',
+  ],{cwd:new URL('../',import.meta.url),encoding:'utf8'})
+  assert.equal(Number(output.match(/Exploring after (\d+) steps/)?.[1]),core.tests[index].steps.flat(Infinity).length)
 })
 
 test('brief reports only selected tests, timing counts dependencies in the loaded world', async () => {

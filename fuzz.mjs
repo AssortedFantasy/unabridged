@@ -30,6 +30,7 @@ function random(seed, id) {
   }
 }
 
+const stepId = step => typeof step === 'string' ? step : step?.id
 function campaign(game, mod) {
   const tests = (mod.tests ?? []).map(t => ({ ...t, steps: t.steps.flat(Infinity) }))
   const owns = mod.id === 'core'
@@ -37,7 +38,8 @@ function campaign(game, mod) {
     : id => id.startsWith(mod.id + ':')
   const frequency = new Map()
   for (const test of tests) for (const step of test.steps) {
-    if (typeof step === 'string') frequency.set(step, (frequency.get(step) ?? 0) + 1)
+    const id=stepId(step)
+    if (id) frequency.set(id, (frequency.get(id) ?? 0) + 1)
   }
   return { tests, owns, frequency, id: mod.id, places: Object.keys(mod.places ?? {}) }
 }
@@ -131,7 +133,7 @@ function walk(game, target, seed, options, stats) {
   const test = target.tests[seed % n]
   const mode = (seed % n + Math.floor(seed / n)) % 4
   const steps = test?.steps ?? []
-  const first = Math.max(0, steps.findIndex(id => typeof id === 'string' && target.owns(id)))
+  const first = Math.max(0, steps.findIndex(step => stepId(step) && target.owns(stepId(step))))
   const fork = mode === 0 ? steps.length : first + Math.floor(rng() * (steps.length - first + 1))
   const gameSeed = mode === 0 && test ? test.seed ?? 42 : Math.floor(rng() * 2 ** 32)
   const policy = { rng, hits: new Map(), hazards: new Set(), reckless: mode >= 2, bases: new Set(target.places) }
@@ -147,11 +149,11 @@ function walk(game, target, seed, options, stats) {
       if (!a.disabled) stats.enabled.add(a.id)
     }
   }
-  function play(a, last = false) {
+  function play(a, last = false, answer) {
     step++
     action = a.id
     const prev = state
-    state = game.act(state, action)
+    state = game.act(state, action, answer)
     const extra = state.hour - prev.hour - a.hours
     if (state.turns !== prev.turns + 1 || (extra !== 0 && extra !== 8)) throw Error('Unexpected turn or clock change')
     if (state.hp <= 0 || state.hp > state.maxHp) throw Error('Invalid health')
@@ -171,10 +173,11 @@ function walk(game, target, seed, options, stats) {
     observe(true)
     for (const entry of steps.slice(0, fork)) {
       action = 'resolve step'
-      const id = typeof entry === 'function' ? entry(game.context(structuredClone(state), target.id)) : entry
+      const resolved = typeof entry === 'function' ? entry(game.context(structuredClone(state), target.id)) : entry
+      const id = stepId(resolved)
       const next = available.find(a => a.id === id)
       if (!next) break
-      play(next)
+      play(next, false, resolved?.answer)
     }
     trace('  Exploring after', step, 'steps')
     for (let i = 0; i < options.steps; i++) {
