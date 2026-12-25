@@ -65,7 +65,7 @@ function base(c,add){
   if(c.at==='tideCruise')walk(c,add,'back','Return to the quarterdeck','tideDeck','You drop back out of the lane.')
 }
 export default {
-  id:'tide',title:'The Knife Tide',places,items,
+  id:'tide',title:'The Knife Tide',places,items,needs:['path'],
   enrich:{
     tideWatch:{tags:'brass metal tool',slot:'charm',traits:{speed:2,focus:2,lore:1}},
     tideBook:{tags:'paper book',slot:'offhand',traits:{lore:1,sail:2}},

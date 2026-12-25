@@ -69,6 +69,10 @@ function hearing(c,add){
         f.activeCase=j
         if(!f.claim[j])f.claim[j]=1
         c.log(letter+'\n\n'+question)
+        if(!j&&c.past==='cell')c.log('On the schedule of widows you find an impatient little downward stroke where the clerk has run out of room to write the word UNPAID. You know how that was done. Once it was your job to get the month’s figures onto a single sheet. Merri has recognised you. “I knew you’d have been there.”')
+        if(!j&&c.past==='siege')c.log('On the schedule of widows, the name of the fellow who relieved you at first light. An excellent sentry. Slept with his hands in his pockets to stop them closing up with the cold. “I know him,” you say, much too loudly. Merri turns round.')
+        if(j===1&&c.past==='field')c.log('Before you can stop yourself you turn both bowls upside down to see what the kitchen paid for them. There was a period in your life when it was a matter of professional interest whether a bowl cost more than its contents.')
+        if(j===2&&c.past==='mill')c.log('For a bad moment you can see exactly where the boss would have put this boy at the mill. A place behind the saw where the last boy lost two fingers.')
       })
     })
     if(f.claim.every(x=>x>=2)&&!f.ruling){
@@ -92,6 +96,27 @@ function hearing(c,add){
   const resolved=f.claim[i]>=2
   market(c,add,'file','Close this file',()=>{f.activeCase=-1;c.log('The clerk steadies the pile.')})
   if(resolved)return
+  if(!i&&c.past==='cell'){
+    add('admit','Admit your part in the list',{hint:'Reinstate Merri. The audit brings 2 pursuit. By testifying, obtain the other two records.'},()=>{
+      c.log('The clerk shakes his head at you very slightly. You keep talking until he puts down his pen. “All right,” he says. “You can stop now.” His voice has gone small and high. “I’ll get the books.”')
+      wanted(f,2);f.proofs=[0,1,2];decision(c,i,false)
+    })
+    add('bribe','Buy back the original sheet',{hint:'Spend 2 marks. Get Merri her wages without exposing the other cases.',disabled:f.chest<2?'Need 2 marks':''},()=>{
+      pay(f,-2);c.log('The man comes to the door with it pressed inside a copy of the shipping forecast. He wants to know if the old gang will be at the wake on Friday. For the first time in years it occurs to you that you could go.');decision(c,i,false)
+    })
+  }
+  if(!i&&c.past==='siege')add('sentry','Ask the old sentry to appear',{hours:4,hint:'Reinstate Merri. Earn a favour from the veterans.'},()=>{
+    c.log('He arrives still in uniform. “I don’t mind being dead,” he says. “I do mind being down as having married this young lady. I have a wife in the west, and she has a brother.”')
+    f.favors.push('Sentry');decision(c,i,false)
+  })
+  if(i===1&&(c.past==='field'||c.job==='house'))add('ration','Make the kitchen answer for the missing boys',{hint:'Reinstate the brothers. Recover two loaves.'},()=>{
+    c.log('How many bowls? How much grain? How many cooks on the books? How many left hands in the daily wages? By the fifth question the orphan master has pushed back his chair.')
+    c.give('bread',2);decision(c,i,false)
+  })
+  if(i===2&&(c.past==='mill'||c.job==='join'))add('indenture','Register an apprenticeship',{hint:'Carry Blade as a shipwright and reinstate him. Complete your copper refit for free.'},()=>{
+    c.log('You turn your back on the inspector. “How many nails in a ship?” The boy studies the ceiling, trying to work out what a reasonable answer might be. “One more than you’ve got?” He’ll do.')
+    if(!f.copper){f.copper=true;f.hull+=5}decision(c,i,false)
+  })
   if(f.proofs.includes(i))add('reinstate','Present the missing record',{hint:'Win reinstatement for '+cases[i].name+'.'},()=>{
     c.log(cases[i].file);decision(c,i,false)
   })
@@ -129,6 +154,7 @@ export default {
     else visit(c,add)
   },
   tests:[
+    ...['cell','siege'].map((p,i)=>({name:'a witness from the '+p,steps:[t('path:past path:past'+p),start,t('cruise slaver gun load gun rescue back dock go:rim claims case0 '+(i?'sentry':'admit'))],check:c=>c.f.claim[0]===2&&(i?c.f.favors.length===1:c.f.proofs.length===3)})),
     {name:'a second door',steps:[start,t('cruise slaver gun load gun rescue back dock go:rim claims leaveClaims go:tideSlip embark mess shoebook up map port0 paybook chart deck dock go:rim go:coast go:quay sawbook go:market claims case0 reinstate case1 reinstate case2 reinstate collective leaveClaims wear:tideSeal go:quay dividend')],check:c=>c.f.stores.bag===1&&c.done('tide:society')},
     {name:'damages and costs',steps:[start,t('cruise dispatch chain in in board auction back dock go:rim claims case0 cash case1 cash case2 cash suit')],check:c=>c.has('tideAudit')}
   ]
