@@ -30,7 +30,7 @@ function manual(c){
 const text={local:summary,rig:wiringText,body:bodyText,stock:stockText,proof:proofText,manual}
 function change(c,k){
   const f=c.f
-  f.page=k;f.index=-1;f.socket=-1
+  f.page=k;f.index=-1;f.socket=-1;f.blank=''
   c.log(text[k](c))
 }
 function local(c,add){
@@ -53,7 +53,7 @@ function local(c,add){
   })
 }
 function shut(f){
-  f.open=false;f.index=-1;f.socket=-1;f.test=null;f.problem='';f.page='local'
+  f.open=false;f.index=-1;f.socket=-1;f.test=null;f.problem='';f.page='local';f.blank=''
 }
 export default {
   id:'miller',title:'The Second Skeleton',items,needs:['path'],

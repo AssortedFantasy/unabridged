@@ -32,7 +32,9 @@ Only one technique per proof. To score an exact trace, use none and hit every po
 
 ### A body of your own
 
-After two different proofs, bring one wood and one iron to **Body**. Name the frame, make fittings for its sockets, equip **The second skeleton** under Equipment, then pull the controls to engage the desired combination. Empty sockets have no effect. One fitting per socket, with free swapping once made. You can cut or buy extra parts in Small stock.
+After two different proofs, bring one wood and one iron to **Body**. Name the frame, make fittings for its sockets, equip **The second skeleton** under Equipment, then pull the controls to engage the desired combination. Empty sockets have no effect. One fitting per socket, with free swapping once made.
+
+In **Small stock**, choose which material to cut into two parts, or pay three coins for a pair. For example, use wood for pivot stock to save your iron for the frame. [Reed tow](fen.md) works for flat braid.
 
 The working pose persists as you travel. Two effects can stay on initially. A reversing drum allows a third. Pass seven proofs or teach the frame your gait for a fourth. Gear benefits require the millwright past or a current Craft calling. Changing careers preserves your work.
 

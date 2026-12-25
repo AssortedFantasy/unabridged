@@ -67,13 +67,32 @@ export function record(c,s,which) {
     c.log('You arrange the fifteen observed movements around a cylinder with an empty place for rest. It will drive one more output under load.')
   }
 }
-const byTag=(c,tags)=>tags.flatMap(t=>c.tagged(t)).find(k=>!c.item(k).slot&&k!=='key'&&!k.startsWith('miller'))
+const materials={pin:['steel','metal','bone','wood'],wire:['wire','bronze','iron','metal'],cord:['rope','fiber','cloth'],pane:['glass','crystal','gem']}
+const supplies=(c,k)=>Object.keys(c.state.bag).filter(id=>{
+  const i=c.item(id)
+  return !i.slot&&id!=='key'&&!id.startsWith('miller')&&materials[k].some(t=>i.tags.includes(t))
+})
+function cut(c,k){
+  c.f.blank=''
+  c.give(stock(k),2);c.log('You gauge two pieces against one another. When you hold them up you can see no daylight between them.')
+}
 export function stockRoom(c,add) {
   const f=c.f,group='Small stock'
-  for(const [k,tags] of Object.entries({pin:['steel','metal','bone','wood'],wire:['wire','bronze','iron','metal'],cord:['rope','fiber','cloth'],pane:['glass','crystal','gem']})){
-    const id=byTag(c,tags)
-    add('file'+k,'Prepare '+parts[k][0].toLowerCase(),{group,cost:id?{[id]:1}:{coin:3},hint:id?'Cut two from '+c.item(id).name+'.':'Buy two ready cut.'},()=>{
-      c.give(stock(k),2);c.log('You gauge two pieces against one another. When you hold them up you can see no daylight between them.')
+  const k=f.blank
+  if(k){
+    const ids=supplies(c,k),page=f.lot*6,name=parts[k][0].toLowerCase()
+    add('shelves','Back to small stock',{group,hours:0},()=>{f.blank=''})
+    add('buy'+k,'Buy two · '+name,{group,cost:{coin:3}},()=>cut(c,k))
+    for(const id of ids.slice(page,page+6))add('cut'+id,'Use '+c.item(id).name,{group,cost:{[id]:1},hint:'Cut two · '+name+'.'},()=>cut(c,k))
+    if(page)add('prev','Previous materials',{group,hours:0},()=>{f.lot--})
+    if(page+6<ids.length)add('next','More materials',{group,hours:0},()=>{f.lot++})
+    return
+  }
+  for(const k of Object.keys(materials)){
+    const craft=supplies(c,k).length>0
+    add('file'+k,'Prepare '+parts[k][0].toLowerCase(),{group,cost:craft?{}:{coin:3},hours:craft?0:1,hint:craft?'Choose a material or buy two for 3 coin.':'Buy two ready cut.'},()=>{
+      if(!craft)return cut(c,k)
+      f.blank=k;f.lot=0
     })
   }
   if(c.job==='join'){

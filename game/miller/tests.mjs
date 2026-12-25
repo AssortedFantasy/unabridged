@@ -16,6 +16,8 @@ const master=[ferry,prove('load',{1:5,2:10},'121121'),m('@market @green @inn ope
 const walk=[home,m('@market open studymill @quay open studymill @coast open studymill @quay @market @green @woods open studymill @fen open studymill @under open studymill @still open studymill @under @mine open studymill @pass open studymill @ruin open studymill @court @free open studymill @vine @green @woods @fell open studymill @woods @green @vine @steppe open studymill')]
 const outsider=['path:past','path:pastfield',m('@green @market'),'buy:wood',m('@pass @mine'),'ore','smelt',use('waste')]
 export const tests=[
+  {name:'Cut wooden pivots and buy wire to keep the iron',steps:[mill,m('open pagestock filepin cutwood filewire buywire')],
+    check:c=>c.has('iron')&&!c.has('wood')&&c.has('millerpin',2)&&c.has('millerwire',2)&&c.count('coin')===9},
   {name:'All fifteen movements',steps:[walk,m('pagebody socket1 mount0 socket2 mount0 socket3 mount0 live1 live2')],check:c=>c.done('miller:alphabet')&&c.f.live===7&&c.trait('haul')>=4},
   {name:'The same mine as a rag picker',steps:[outsider,m('open studywaste')],check:c=>c.past!=='mill'&&c.f.studies.waste.includes('mine')&&c.has('millerwire',2)},
   {name:'The same mine as an apprentice',steps:[mill,m('@green @market @pass @mine open studymill')],check:c=>c.f.studies.mill.includes('mine')&&c.count('millerwire')===1&&c.f.tuition===1},
