@@ -33,6 +33,8 @@ Three full, timely deliveries to one buyer unlock permanent terms. Choose an ext
 
 **Departure board** projects up to three legs per vehicle. Arrivals unload before departures at the same hour. Vehicles with lower numbers load first. A timetable can specify a minimum layover and a regular departure slot. A route through a place without a scheduled stop never unloads there.
 
+For a **warehouse relay**, send private goods to a freight shed and collect them on a different vehicle. Inspect the goods under **Withdraw goods** to see which vehicle brought them in. Drivers load goods from other vehicles first. Taking a load into your Pack or an exchange store ends the connection.
+
 To wait for freight, save the incoming line first. On the outgoing draft open **Set timetable** and choose **Hold for** the incoming vehicle. It must already be on the way to this stop when the outgoing crew tries to load. The option won't wait for a vehicle still at its starting gate. Under **Driver, fittings and insurance** you can give an order a second loading attempt six hours later or send it on empty.
 
 For **Express bags**, set up mail or common freight legs matching every pair of successive stops before accepting. The deadline starts on acceptance. One eligible bag travels per departure. At each interchange it can change vehicle, including from boat to coach. Late delivery earns a quarter of the fee.
@@ -60,6 +62,6 @@ An inquiry needs three points. Each willing witness counts once. A public petiti
 
 ### Permanent decisions
 
-Spirits raise heat by one on delivery or three on seizure. Other commercial services cool it. At eight heat new spirit runs stop. After three successes choose between buying the private list and closing the distillery line for a parish payment. The private list and the clerk’s unlisted seats each cut seizure risk by three points, down to a minimum of one percent.
+Spirits raise heat by one on delivery or three on seizure. A legal trip with freight, passengers or mail cools it by one. Running empty after a failed pickup leaves heat unchanged. At eight heat new spirit runs stop. After three successes choose between buying the private list and closing the distillery line for a parish payment. The private list and the clerk’s unlisted seats each cut seizure risk by three points, down to a minimum of one percent.
 
 Meet two Road committee ambitions and reduce opposition below eight to incorporate. Workers’ shares end fatigue for a coin per paying leg. A royal charter adds three coin on occupied post legs and bans spirits. Selling the roadside leases brings 90 coin and ends toll income. The improved surfaces remain.

@@ -25,16 +25,28 @@ export function wallet(f,n,v=null){
  if(n>=0){f.earned+=n;if(v)v.earned+=n}
  else {f.spent-=n;if(v)v.spent-=n}
 }
-export function addStore(c,at,k,n,inbound=false){
+// Track the last vehicle on each lot. A return in the same cart is not
+// a relay. Older saves recorded only totals, so their stock is unmarked.
+export function addStore(c,at,k,n,vehicle=null){
  const f=c.f,y=f.yards[at]??=warehouse(0)
- if(inbound&&n>0)consign(y.received,k,n)
+ if(typeof y.received[k]==='number')delete y.received[k]
+ if(vehicle!==null&&n>0)consign(y.received[k]??={},vehicle,n)
  if(n<0&&y.received[k]){
-   const len=Math.min(y.received[k],-n)
-   consign(y.received,k,-len)
-   if(inbound){
-     f.relays+=len
-     if(c.mark('relay','Completed a warehouse relay'))c.log('A driver finds the mark of your last driver still on the wrapping. Two vehicles, one through consignment.')
+   const lots=y.received[k]
+   let left=-n
+   // Load transfers first, then the collecting vehicle's own goods.
+   const sources=Object.keys(lots).map(Number).sort((a,b)=>Number(a===vehicle)-Number(b===vehicle))
+   for(const id of sources){
+     const len=Math.min(lots[id],left)
+     consign(lots,id,-len)
+     if(vehicle!==null&&vehicle!==id){
+       f.relays+=len
+       if(c.mark('relay','Completed a warehouse relay'))c.log('A driver finds the mark of '+name(f.fleet[id])+' still on the wrapping. '+name(f.fleet[vehicle])+' takes the next leg.')
+     }
+     left-=len
+     if(!left)break
    }
+   if(!Object.keys(lots).length)delete y.received[k]
  }
  consign(y.stock,k,n)
 }
@@ -175,7 +187,7 @@ function load(c,v,h){
     return flag(f,v,h,q.error)
  }
  if(q.n&&(l.mode==='own'||l.mode==='job')){
-   if(l.buy==='local')addStore(c,l.from,l.item,-q.n,true)
+   if(l.buy==='local')addStore(c,l.from,l.item,-q.n,v.id)
    else{
      const x=transfer(c.state,l.from,l.item,q.n,l.buy)
      if(x.error)return flag(f,v,h,x.error)
@@ -284,7 +296,7 @@ function unload(c,v,h){
      if(f.aid>=20)c.mark('aid','Delivered twenty units of parish relief')
    }
    if(yard){
-     addStore(c,l.to,l.item,n,true)
+     addStore(c,l.to,l.item,n,v.id)
      text='Landed '+n+' '+c.item(l.item).name+(l.sell==='local'?'':' · held at depot')
    }
  }else if(l.mode==='own')income=0
@@ -295,13 +307,17 @@ function unload(c,v,h){
     if(t.mail&&f.mail%3===0)f.chits++
     if(f.scholarship&&n)f.friends++
  }
- if(l.mode==='common')f.units+=n
+ if(l.mode==='common'){
+   f.units+=n
+   if(n<t.was)text=n+' of '+t.was+' bulk delivered'
+ }
+ if(l.mode==='revenue'&&!n)text='Consignment seized'
  if(l.mode==='revenue'&&n){
    f.sly++
    f.heat=Math.min(10,f.heat+1)
    c.mark('contraband','Landed a consignment below the excise line')
  }
- if(l.mode!=='revenue'&&f.heat>0&&l.mode!=='empty')f.heat--
+ if(l.mode!=='revenue'&&f.heat>0&&(t.was||t.mail||t.special!==undefined))f.heat--
  income+=landSack(c,v,h)
  if(f.charter==='common'&&income>0){income--;f.wages++}
  const indemnity=payClaim(c,v,h)

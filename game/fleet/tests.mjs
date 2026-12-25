@@ -18,6 +18,10 @@ const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun ho
 const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
 const transfer=[start,lowBudget,bill,postStop,newCar(1,0).slice(1),p('dest togreen modeown goods qty2 back guard save home fleet car0 dest tomarket modeown goods qty2 back guard save send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')]
 export const tests=[
+ {name:'Red Jenny cannot relay to herself',steps:[start,lowBudget,bill,p('fleet car0 dest tomarket modeown goods qty2 back guard save homeward modeown goods qty2 back guard save send2 dayRun')],
+   check:c=>!c.done('fleet:relay')&&!c.f.relays&&c.f.yards.quay.stock.bread===2&&c.f.yards.quay.received.bread[0]===2},
+ {name:'A missing backload does not cool excise',steps:[start,lowBudget,p('fleet car0 care setskip line dest tomarket moderevenue guard save homeward modeown save send2 dayRun')],
+   check:c=>c.f.fleet[0].times===2&&c.f.heat===c.f.sly+3*c.f.seizures},
  {name:'repay the insurer for recovered cargo',steps:[rich,p('home accounts draw10 home exit @market'),Array(6).fill('buy:bread'),p('desk stores stock goodbread in8 home accounts wage wage home fleet car0 care insfull line edit1 modeown times freq24 back save send16'),idleDays(9),p('home excise recover')],check:c=>c.done('fleet:salvage')&&c.f.lastLoss.closed&&c.f.lastLoss.indemnity>0&&c.f.yards.quay.stock.bread+c.f.fleet[0].claims===9},
  {name:'hold for a named feeder',steps:[transfer.slice(0,-2),'fleet:meet0',transfer.at(-1)],check:c=>c.done('fleet:relay')&&c.f.yards.green.stock.bread===2},
  {name:'the factor sends the bread back',steps:[p('path:past path:pastcell path:trainguile path:takebarter'),rich,p('home accounts draw25 home exit @market'),Array(10).fill('buy:bread'),p('@quay desk stores stock goodbread in12 home fleet car0 reset dest tomarket modejob guard save homeward save send6'),idleDays(3),p('home clients contract0 termexchange home fleet car0 edit1 modeown goods qty2 back guard save send2 dayRun')],check:c=>c.f.backhauls===1&&c.f.yards.quay.stock.bread===2},

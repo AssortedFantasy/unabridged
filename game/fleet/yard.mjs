@@ -261,7 +261,8 @@ export function yardScene(c){
      return [cap(c,k,x),'Floors '+x.rank+'/3 · Platform '+x.platform+'/2 · General waybills '+(x.waybills||0)+'. Inbound loads can exceed capacity. Deposits cannot.',
      f.page==='transfer'?'Counts show exchange / carrier. Private stores only.':f.page==='take'?'Choose an item to collect.':f.page==='stock'?'Choose a trade article from your own bag.':''].filter(Boolean).join('\n')
    case 'lot':return [c.item(f.article).name+' · '+bulk(c,f.article)+' bulk each. You carry '+c.count(f.article)+'.',
-      cap(c,k,x),f.storePage==='transfer'?'Private exchange stock '+(c.state.flags.exchange?.towns?.[k]?.bin?.[f.article]||0)+'.':''].join('\n')
+      cap(c,k,x),...Object.entries(x.received[f.article]||{}).map(([id,n])=>n+' arrived on '+name(f.fleet[id])+'. Load on another vehicle for a relay.'),
+      f.storePage==='transfer'?'Private exchange stock '+(c.state.flags.exchange?.towns?.[k]?.bin?.[f.article]||0)+'.':''].filter(Boolean).join('\n')
    case 'all':return Object.entries(f.yards).map(([k,y])=>cap(c,k,y)).join('\n')
    case 'roads':return ['These concessions apply to company traffic on an existing link. No charge for travelling on foot. A local road installation can substitute for grading.',...edges(c).map(n=>edgeName(c,n))].join('\n')
    case 'gate':return edgeName(c,f.end)+' · Works grade '+Math.max(worksAt(c,'road',k),worksAt(c,'road',f.end))+'. Toll returns arrive with the first company crossing each day.'
