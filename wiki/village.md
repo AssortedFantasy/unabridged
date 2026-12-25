@@ -10,7 +10,9 @@ Your first day with the book is local day 1. Every world midnight advances the l
 
 Pick **Next known event** to stop on the morning of a date already in the book. Mark one neighbour’s page when visiting to include their birthdays. Partners and children are followed automatically. If the dates differ, you can also skip straight to your next family date or a child’s next chapter. Longer waits show which chapters are about to close. A new illness, match or pregnancy can arise in the meantime.
 
-Ask for letters under **Spend time here** to put the next family date in your journal. After three days away you can send a postcard to the marked person, your spouse or a child, in that order. A copyist, outrider, keeper of open doors or friend of the woodland post can send it without ink. An absence of four weeks without a letter can cost a loved one trust.
+Ask for letters under **Spend time here** to put the next family date in your journal. Every three days away you can send a postcard. **Address it to … instead** cycles through the marked person, your spouse and your children without moving your bookmark. A copyist, outrider, keeper of open doors or friend of the woodland post can send it without ink.
+
+After four weeks away, a spouse who never heard from you can lose trust, even if you wrote to someone else. Read your last card together at home. On a child’s page, ask what became of the card to add a memory to the album and gain one trust or a lesson towards a trade they’re studying.
 
 **Read the family book** for recent changes. It keeps 40 family events, 25 everyday entries and 24 graves. Visit the stones to claim a legacy or arrange a funeral. Near the end of a life, relief at home buys a little more time. Death is permanent. If you want to hear Ada Soot’s story in person, open **the clerk’s box** early.
 
@@ -56,7 +58,7 @@ Every adult votes at the **ratepayers’ table**. Positive scores are yes votes.
 
 ## Connections
 
-A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead.
+A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead. The co-parent you planned with stays on the child’s entry in **Find a neighbour**, even if someone else has moved in by the birth.
 
 Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
 

@@ -110,10 +110,13 @@ function dates(c,add){
     c.log('You walk home by separate roads. There is a painful moment where the roads come together again at the well. Then one of you smiles.')
   })
 }
-export function addChild(c,p,story){
+export function addChild(c,p,story,coParent=c.f.spouse,other=housemate(c)){
   const f=c.f
   f.family.push(p.id);p.h=6;p.ward=true;p.trust=Math.max(2,p.trust);p.memories=[]
-  if(f.spouse&&!p.parents.includes(f.spouse))p.parents.push(f.spouse)
+  if(coParent&&!p.parents.includes(coParent))p.parents.push(coParent)
+  // People from outside the lane have names but no local resident ID.
+  // The entry belongs to the child even after a cottage key is returned.
+  if(other)p.otherParent=other
   if(!p.parents.includes(0))p.parents.push(0)
   f.homeView='';c.mark('parent','Welcomed a child at Long Cottage')
   note(c,story+' '+p.name+' has a bed at Long Cottage.',true)
@@ -121,9 +124,10 @@ export function addChild(c,p,story){
 export function bornAtHome(c){
   const f=c.f
   if(!f.bairn||f.day<f.bairn)return
-  const p=make(f,6,0,{parents:f.second?[0,f.second]:[0]})
+  const p=make(f,6,0,{parents:[0]})
   f.born++;f.bairn=0
-  addChild(c,p,'A new cry in the house. For three minutes nobody thinks to do anything but stare.')
+  addChild(c,p,'A new cry in the house. For three minutes nobody thinks to do anything but stare.',f.second,f.expectedWith||'')
+  f.second=0;f.expectedWith=''
   c.mark('birth','Entered a birth in the book at Malt End')
 }
 function foster(c,add){
@@ -131,7 +135,7 @@ function foster(c,add){
   const free=vacancy(f,6)
   const full=free<=0?'Make room first':alive(f).length>=30?'The lane is full':''
   if((f.spouse||housemate(c))&&!f.bairn)home(add,'expect','Plan for a baby','The midwife expects a new arrival in 21 days. Reserve a bed.',()=>{
-    f.bairn=f.day+21;f.second=f.spouse
+    f.bairn=f.day+21;f.second=f.spouse;f.expectedWith=housemate(c)||''
     note(c,'The spare room is to be whitewashed. You go to bed that night with a long list of names, and wake up to find they have all been crossed out but one.',true)
   },{cost:{cloth:1,herb:1},hours:2,disabled:full})
   for(const [years,title,story] of [[1,'Take in the foundling','The nurse gives you the little brown hat that came in the basket. There’s a pair of initials inside in three different hands.'],[7,'Offer a home to a schoolchild','The child comes down the stairs in a pair of polished shoes much too big. “I know how to wash up and put out fires. I expect you want to know what happened to my last house.”'],[16,'Give the older youth a place','“I’ve got two years on the parish list. Everyone always takes the little ones.” The young person looking you over has already worked out where to keep a bicycle.']]){

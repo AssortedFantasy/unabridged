@@ -119,7 +119,9 @@ function meeting(c,add,p,r){
       r.step=2;r.ask=issue(c,f,r,p);c.log(r.ask)
     })
     if(r.wrote)quiet(add,'showLetter','Read the letter together','Recover 2 trust. Put off making a new promise.',()=>{
-      r.ask=issue(c,f,r,p);bond(p,2);close(c,p,r,r.ask+'\n\n'+line)
+      r.ask=r.card||'Your letter.';bond(p,2)
+      if(r.card)c.log(r.card)
+      close(c,p,r,issue(c,f,r,p)+'\n\n'+line)
     },{hours:1})
     return
   }
@@ -181,6 +183,22 @@ export function farewell(f,p){
 }
 export function childWords(c,add,p){
   const f=c.f,y=age(f,p)
+  if(p.card&&p.readCard!==p.posted){
+    const lesson=y<18&&p.study&&p.lessons<8
+    page(add,'readCard','Find out what became of your postcard','Read your last card with '+p.name+'. '+(lesson?'One extra '+jobName(p.study)+' lesson.':'Gain 1 trust.'),()=>{
+      p.readCard=p.posted
+      if(lesson)p.lessons++
+      else bond(p)
+      const reply=y<4?'You know the card by the little row of teeth marks. They match the ones in the edge of the kitchen table.':
+        y<10?'The back is covered in drawings of things you might have seen. You make a little dot by every one you did see. There are two dots by the dragon.':
+        lesson?'They’ve copied your account into a '+jobName(p.study)+'’s daybook. The next page is an estimate for the same journey, with a place for you to sign.':
+        y<18?'“It came at breakfast. I put it by my plate. When they asked what you’d said I told them it was private.”':
+        '“Do you remember writing this? I used to read it whenever I thought you were never coming home. I should have something like it for you.”'
+      const text=p.card+'\n\n'+reply
+      f.keeps.unshift('Day '+f.day+' · '+p.name+' at '+y+'. '+text);f.keeps=f.keeps.slice(0,18)
+      c.log(text)
+    },{hours:1})
+  }
   if(y<3&&!p.named)page(add,'nameChild','Give a household name','Write a name used all over the lane. The old birth entry stays in the book.',line=>{
     if(!line||line===p.name){c.log('You look into the small solemn face and decide the first name fits after all.');return}
     if(alive(f).some(q=>q.name===line)){c.log('Somebody in the lane already answers to that. You put the pen down to think of another.');return}

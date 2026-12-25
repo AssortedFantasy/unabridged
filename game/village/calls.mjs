@@ -74,7 +74,9 @@ function repair(c,add,h){
 function family(f,p){
   const children=Object.values(f.people).filter(q=>q.parents.includes(p.id))
   const close=alive(f).filter(q=>q!==p&&Math.abs(closeness(f,p.id,q.id))>=2).sort((a,b)=>closeness(f,p.id,b.id)-closeness(f,p.id,a.id))
-  return [p.parents.length?'Parents · '+p.parents.map(k=>name(f,k)).join(', '):'',children.length?'Children · '+children.map(q=>q.name).join(', '):'',
+  const parents=p.parents.map(k=>name(f,k))
+  if(p.otherParent)parents.push(p.otherParent)
+  return [parents.length?'Parents · '+parents.join(', '):'',children.length?'Children · '+children.map(q=>q.name).join(', '):'',
     p.guardian?'Guardian · '+name(f,p.guardian):'',close.length?'Ties · '+close.slice(0,6).map(q=>q.name+' '+closeness(f,p.id,q.id)).join(', '):''].filter(Boolean).join('\n')
 }
 export function doorstep(c){

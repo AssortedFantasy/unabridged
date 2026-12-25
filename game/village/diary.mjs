@@ -110,20 +110,28 @@ function archive(f,text){
 export function letterRoad(c,add){
   const f=c.f
   if(!f.alert||c.at===lane||!f.roadDay||f.day-f.roadDay<3||f.day-f.lastSent<3)return
-  const p=person(f,f.bookmark)||person(f,f.spouse)||f.family.map(id=>person(f,id)).find(Boolean)
-  if(!p)return
+  const recipients=[...new Set([f.bookmark,f.spouse,...f.family])].map(id=>person(f,id)).filter(Boolean)
+  if(!recipients.length)return
+  const index=Math.max(0,recipients.findIndex(p=>p.id===f.address))
+  const p=recipients[index],next=recipients[(index+1)%recipients.length]
   const free=c.done('core:post')||['folio','wolf','house'].includes(c.job)
-  write(add,'postcard','Write home to '+p.name,'Send a little of '+c.place(c.at).name+'. Earn trust. Once every three days away.',line=>{
+  if(next!==p)write(add,'address','Address it to '+next.name+' instead',
+    'Cycle through '+recipients.map(q=>q.name).join(', ')+'. Keep your calendar bookmark.',()=>{
+      f.address=next.id
+      c.log('You turn the card over to write the address. '+next.name+', '+c.place(lane).name+'.')
+    })
+  write(add,'postcard','Write home to '+p.name,'Send a little of '+c.place(c.at).name+'. Earn trust. One card every three days away.'+
+    (f.spouse&&p.id!==f.spouse?' Only a letter to '+name(f,f.spouse)+' counts towards your homecoming.':''),line=>{
     const letter='“'+(line||'I thought of you here.')+'” · '+bookName(c)+', '+c.place(c.at).name+'.'
-    f.lastSent=f.day;bond(p);p.posted=f.day
-    archive(f,letter);c.log(letter+' A carter promises to see it delivered. It will go in the household book.')
+    f.lastSent=f.day;bond(p);p.posted=f.day;p.card=letter
+    archive(f,'To '+p.name+' · '+letter);c.log(letter+' A carter promises to see it delivered to '+p.name+'. It will go in the household book.')
   },{hours:1,cost:free?{}:{ink:1},input:{label:'Postcard',initial:'I would have liked you to see this.',limit:120}})
 }
 export function travel(c,a,prev){
   const f=c.f
   if(!f.day||prev.at===c.at)return
   if(prev.at===lane){
-    f.roadDay=f.day;f.departed=c.fame
+    f.roadDay=f.day;f.departed=c.fame;f.address=0
     if(f.knot)f.dueHome=f.day+f.knot
     for(const p of alive(f))if(watched(f,p))p.was=age(f,p)
   }
@@ -141,7 +149,7 @@ export function travel(c,a,prev){
           c.fame>f.departed?p.name+' has heard three different versions of your travels. There is a fourth place on the page for the one you’ll tell.':
           'You knock before opening your own door. Inside, '+p.name+' is laughing at something somebody said while you were still out in the lane.'
         archive(f,text);c.log(text)
-        if(p.spouse){f.homecoming={days:n,wrote:!!sent,deeds:c.fame-f.departed,id:p.id,day:f.day}}
+        if(p.spouse){f.homecoming={days:n,wrote:!!sent,card:sent?p.card||'':'',deeds:c.fame-f.departed,id:p.id,day:f.day}}
         if(!sent&&n>=28)bond(p,-1)
       }
     }
