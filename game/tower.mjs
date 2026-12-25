@@ -484,6 +484,8 @@ const founding=[
 ]
 export default {
   id:'tower',title:'The Tower of Babel',
+  needs:['road'],
+  guide:{at:'sun',text:'Dig channels in the desert, settle a city and build a tower high enough to dine with the gods.'},
   places:{
     [city]:{name:'The Well of Doors',links:[],desc:c=>c.f.end==='river'?'A fishing line hangs from the window of the school. The children have learned to read the lake by the colour of the nets.':'At the bottom of the well a door swings open once in a while to let the water out. The people who work it are too far down to see.'},
     [roof]:{name:'The Tower of Babel',links:[],desc:c=>c.f.end==='river'?'The parapet of the drowned tower makes an excellent quay.':c.f.height?stages[c.f.height-1][3]+'. The stair up the outside curls like a shaving of apple peel.':'A square of beaten earth and a very long thread.'},

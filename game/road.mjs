@@ -263,6 +263,7 @@ const coalition=[start,'road:buy1','road:spring','road:work','road:work','road:w
 const dive=[...take('dive','swim1','breath','swim3','bit')]
 export default {
   id:'road', title:'The Five Mouths',
+  guide:{at:'pass',text:'Lead a freight train out of Penny Fold, dive into a drowned racecourse and settle the succession of the horse kingdoms.'},
   places:{
     ...Object.fromEntries(Object.entries(towns).map(([id,[name,desc]])=>[id,{name,desc,links:id===fold?['pass']:[]}])),
     roadBreak:{name:'The broken column',desc:c=>perils[c.f.block.k][1],links:[]},
