@@ -1,4 +1,4 @@
-import {span,plan,dispatchNote,trials,bills,forecast,mapNote,ports} from './lines.mjs'
+import {span,plan,dispatchNote,trials,bills,forecast,mapNote,ports,lanes,spaces,trouble,journey} from './lines.mjs'
 import {deliverSecret} from './box.mjs'
 import {answer} from './tides.mjs'
 import {addPair,award,list} from './pairs.mjs'
@@ -52,7 +52,7 @@ export function arrive(c) {
   if(f.home[3]&&c.at==='letterHall')c.heal(4)
   if(f.home[4])c.give('cloth')
   f.run++
-  f.due=0;f.flight=[];f.first='';f.hold=[];f.priority=[];f.sheet=0
+  f.due=0;f.flight=[];f.first='';f.hold=[];f.priority=[];f.sheet=0;f.bill=''
 }
 const head=(f)=>'Tide '+(f.run+1)+' · '+forecast(f)+' · next '+forecast({...f,run:f.run+1})+' · '+f.cash+' stamps · '+f.crew.length+'/'+f.runners+' runners posted.'
 const summary=(f,t)=>t.filter(b=>b.trip).length+'/'+t.length+' can go · '+income(t)+' stamps'+(f.trial<0?'':trialOK(t)?' · Commission ready (+8)':' · Commission misses')+'.'
@@ -79,8 +79,15 @@ export function sortScene(f) {
     return head(f)+'\n\n'+mapNote+'\n\nRunners · '+staffed+'. Bypassed · '+stopped+'.\n'+summary(f,t)+'\n'+t.filter(b=>b.kind!=='job').slice(0,8).map(dispatchNote).join('\n')
   }
   if(f.page==='bill') {
-    const b=bills({...f,hold:[]}).find(b=>b.key===f.bill),x=plan(f).find(b=>b.key===f.bill)
-    return b.title+' · '+ports[b.a]+' → '+ports[b.b]+' · '+b.w+' space'+(b.w>1?'s':'')+'\n\n'+(b.text||'')+'\n'+(x?dispatchNote(x):'Held until next tide.')+(b.kind==='job'?'\nOn time pays '+b.pay+' stamps. Late pays one. Undelivered town mail goes by another office.':'')
+    const b=bills({...f,hold:[]}).find(b=>b.key===f.bill),t=plan(f),x=t.find(b=>b.key===f.bill)
+    const w=spaces(f,b),notes=trouble(f,t,f.bill)
+    return [
+      b.title+' · '+w+' space'+(w>1?'s':''),
+      b.text,
+      x?journey(x):ports[b.a]+' → '+ports[b.b]+' · held until next tide.',
+      notes.length?'On the quickest road before loading\n'+notes.map(n=>n.text).join('\n'):'',
+      b.kind==='job'?'On time pays '+b.pay+' stamps. Late pays one. Undelivered town mail goes by another office.':''
+    ].filter(Boolean).join('\n\n')
   }
   if(f.page==='charter')return 'Commissions pay 8 stamps and 5 coin each. All the bags must go on the same tide, arriving within their printed limits. You may try as often as you like. Use the tray to put a difficult bag first.\n\n'+(f.trial>=0?trials[f.trial][0]+' · '+trials[f.trial][1]+'\n\n'+plan(f).filter(b=>b.kind==='test').map(dispatchNote).join('\n'):'Select a job to try it on your roads.')
   if(f.page==='primer')return [
@@ -92,28 +99,52 @@ export function sortScene(f) {
   ].join('\n\n')
 }
 
+function preview(f,t,key) {
+  const next=plan({...f,first:key,hold:f.hold.filter(k=>k!==key)})
+  const first=next[0]
+  if(!first.trip)return 'Still blocked even with the roads clear of other bags.'
+  const lost=[],late=[]
+  for(const b of t){
+    if(!b.trip)continue
+    const x=next.find(p=>p.key===b.key)
+    if(!x.trip)lost.push(b.title)
+    else if(b.max&&b.trip.time<=b.max&&x.trip.time>b.max)late.push(b.title)
+  }
+  return [first.trip.time+' bells. '+summary(f,next),lost.length?'Newly blocked · '+lost.join(', '):'',late.length?'Newly late · '+late.join(', '):''].filter(Boolean).join(' ')
+}
+
 export function sortControls(c,add,show) {
   const f=c.f
+  if(f.page==='lane'&&f.bill){
+    const b=bills({...f,hold:[]}).find(b=>b.key===f.bill)
+    if(b)add('review','Recheck '+b.title,{group:'Dispatch',hours:0},()=>show('bill','Orla tries the new route.'))
+  }
   if(f.page==='charter') {
     trials.forEach(([title,,loads],i)=>{
       if(f.passed.includes(i))return
       const on=f.trial===i
       add('trial'+i,(on?'Suspend ':'Try ')+title,{group:'Commissions',hours:0,hint:loads.map(([a,b,w,d])=>ports[a]+'–'+ports[b]+(w===2?' ×2':'')+' in '+d).join(', ')},()=>{
-        f.trial=on?-1:i; f.first=''; f.sheet=0
+        f.trial=on?-1:i; f.first=''; f.sheet=0;f.bill=''
         c.log(on?'The clerk takes the weights off the tray.':'You set aside the space. Only one commission at a time.')
       })
     })
     return
   }
   if(f.page==='bill') {
-    const b=bills({...f,hold:[]}).find(b=>b.key===f.bill)
-    add('first','Put first on this tide',{hours:0,group:'Order'},()=>{
+    const b=bills({...f,hold:[]}).find(b=>b.key===f.bill),t=plan(f)
+    add('first','Put first on this tide',{hours:0,group:'Order',hint:preview(f,t,b.key)},()=>{
       f.first=b.key
       f.hold=f.hold.filter(x=>x!==b.key)
       if(f.bags.includes(b))f.priority=[b.key,...f.priority.filter(k=>k!==b.key)]
       f.sheet=0
       show('sort','A red wafer goes on the flap. First over the water.')
     })
+    for(const lane of new Set(trouble(f,t,b.key).map(n=>n.lane))){
+      add('inspect'+lane,'Inspect '+lanes[lane],{hours:0,group:'Roads and runners'},()=>{
+        f.lane=lane
+        show('lane','The runner lays a finger on the road in question.')
+      })
+    }
     if(b.kind!=='test') {
       const held=f.hold.includes(b.key)
       add('hold',held?'Release this bag':'Hold for one tide',{group:'Order',hours:0},()=>{

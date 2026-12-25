@@ -126,18 +126,45 @@ export function bills(f) {
   return queue.filter(b=>!f.hold.includes(b.key))
 }
 
+export const spaces=(f,b)=>f.shift==='table'&&b.kind==='trade'?1:b.w
 export function plan(f) {
   const edges=lines.map((_,i)=>f.grade[i]&&!f.ban.includes(i)?road(f,i):null)
   return bills(f).map(b=>{
-    const w=f.shift==='table'&&b.kind==='trade'?1:b.w
+    const w=spaces(f,b)
     const trip=route(edges,b.a,b.b,w)
     const pay=trip?(b.kind==='job'?trip.time<=b.max?b.pay:1:b.kind==='test'?0:f.shift==='copy'?4:2):0
     return {...b,w,trip,pay}
   })
 }
+
+// Inspect one route against the loads which have already claimed its links.
+// A zero-weight probe uses the same ties and weather as a real dispatch.
+export function trouble(f,t,key) {
+  const index=t.findIndex(b=>b.key===key),b=t[index]
+  if(!b||b.trip&&(!b.max||b.trip.time<=b.max))return []
+  const built=lines.map((_,i)=>f.grade[i]?road(f,i):null)
+  const path=(route(built.map((e,i)=>f.ban.includes(i)?null:e),b.a,b.b,0)||
+    route(built,b.a,b.b,0)).path
+  const notes=[]
+  for(let j=1;j<path.length;j++){
+    const a=path[j-1],z=path[j]
+    const i=lines.findIndex(([p,q])=>p===a&&q===z||p===z&&q===a)
+    const {cap,dt,bad}=built[i]
+    const used=t.slice(0,index).filter(x=>x.trip?.path.some((p,k,r)=>p===a&&r[k-1]===z||p===z&&r[k-1]===a))
+    const left=cap-used.reduce((n,x)=>n+x.w,0)
+    const why=f.ban.includes(i)?'bypassed':left<b.w?
+      left+' free, need '+b.w+(used.length?' · carrying '+used.map(x=>'“'+x.title+'”').join(', '):''):
+      b.trip&&dt>1?dt+' bells'+(bad?' including weather':''):''
+    if(why)notes.push({lane:Math.floor(i/4),text:span(i)+' · '+why})
+  }
+  return notes
+}
 export function dispatchNote(x) {
-  return x.title+' · '+(x.w>1?'×2 · ':'')+(x.trip?x.trip.path.map(k=>ports[k]).join(' → ')+' · '+x.trip.time:
-    ports[x.a]+' → '+ports[x.b]+' · blocked')+(x.max?'/'+x.max:'')+(x.pay?' · +'+x.pay+' stamps':'')
+  return x.title+' · '+(x.w>1?'×2 · ':'')+journey(x)
+}
+export function journey(x) {
+  return (x.trip?x.trip.path.map(k=>ports[k]).join(' → ')+' · '+x.trip.time+(x.max?'/'+x.max:'')+' bells':
+    ports[x.a]+' → '+ports[x.b]+' · blocked'+(x.max?' · due in '+x.max+' bells':''))+(x.pay?' · +'+x.pay+' stamps':'')
 }
 
 export function controls(c,add,show) {

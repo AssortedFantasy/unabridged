@@ -33,6 +33,8 @@ The tray finds the fastest available path for each bag in order. A bag marked ×
 - **Island commissions** come next. Every listed load must arrive on time on the same tide. Failure leaves the commission open for another try. You can change commissions without penalty.
 - **Town mail** goes last unless you put a bag first. On-time pieces pay the listed stamps, late ones pay one each and blocked pieces leave by another office.
 
+Inspect a blocked or late bag in **Sorting tray**. The clerk checks the quickest road before loading, lists scarce spaces and names any bags already using them. **Put first on this tide** previews which other bags would be blocked or late. Use **Inspect** to reach the affected road, change a runner or reopen a bypass, then **Recheck** the bag before dispatching.
+
 In **Roads and runners**, post a runner to make a link take one bell and add a space. Reassignment is free. **Bypass** removes a road from the plan until you reopen it. If you've tangled the routes, recall all runners and reopen all roads from the district list.
 
 | Permanent work | Stamps | Effect |

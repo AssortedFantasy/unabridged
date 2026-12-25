@@ -13,6 +13,11 @@ const mainland=verb=>['go:still',verb,'go:ink','go:spire',verb,'go:free','go:qua
   m('cart','enter','counter')]
 const build=Array.from({length:24},(_,i)=>[m('roads','lane'+Math.floor(i/4)),Array(i>=20?5:i>=12?4:3).fill(m('counter','pen','roads','lane'+Math.floor(i/4))),Array(i>=12?3:2).fill('letter:build'+i)])
 export const tests=[
+  {name:'Clear both bottlenecks without displacing Sal',steps:[open,m('tide'),write(0,1),
+    m('sort','billp1','inspect0','crew0','review','inspect0','crew1','review','sort','sail','wait')],
+    check:c=>c.f.answers[0][0]===1&&c.f.answers[0][1]===1&&c.f.run===1},
+  {name:'Find a bypass on the way to school',steps:[open,m('roads','lane1','ban5','charter','trial0','sort','billt1','inspect1','ban5','review','sort','sail','wait')],
+    check:c=>c.f.passed.includes(0)},
   {name:'The overnight post',steps:['go:green',Array(18).fill('bake'),'go:market','buy:rope','go:green','go:inn',open,m('school','shiftpace','desk','tide'),write(0,2),send],
     check:c=>c.f.shift==='pace'&&c.f.training.includes('pace')&&c.f.answers[0][2]===2},
   {name:'Glass stays put while the post travels',steps:[open,m('tide'),write(0,1),m('sort','billp1','first','sail','out'),'rest','letter:enter'],
