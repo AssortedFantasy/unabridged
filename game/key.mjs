@@ -1,7 +1,7 @@
 // The hedge knight. key:house / key:wake / key:ride. knStep, knFold, knSteel, knBell.
 import {story} from '../story.mjs'
 export default story('key','The brass key',String.raw`
->knLoft|The room under the eaves|A slope of white plaster. A ewer, a sprig of dried rosemary and a little square bed. Under the sheet the shape of a man is quite unmistakable.
+>knLoft|The room under the eaves|A slope of white plaster. A ewer, a sprig of dried rosemary and a little square bed.
 >knMarch|The Hundred Acre War|The barley stands at shoulder height. Amid a great many flags the battle goes on, so slowly that a bee has made a home in the eye of a passing arrow.
 >knTent|The hours tent|Men in the moss-green and the red of the two armies sit on the floor sharing a pipe. There are thirteen cuts in the tent wall and a different summer shows through each.
 +knStep|Seven-league boots|They know their way home. Go back to the inn from any of the ten old landmarks in one hour.
@@ -9,16 +9,21 @@ export default story('key','The brass key',String.raw`
 +knSteel|Long Petal|A blade so thin that you can read through it.
 +knBell|Supper bell|The people who fought in the barley will answer if you ring.
 @inn
-turn 0h|Examine the brass key|The teeth spell out a word in the old way. HOME. The shaft has three little hollows in it, a pair of boot prints, a spray of barley and a long thin wound.\n\nYou hear steel on wood upstairs. The door to the knight’s room has begun to splinter.
+turn !sword 0h|Examine the brass key|The teeth spell out a word in the old way. HOME. The shaft has three little hollows in it, a pair of boot prints, a spray of barley and a long thin wound.\n\nYou hear steel on wood upstairs. The door to the knight’s room has begun to splinter.
+readkey sword !turn 0h|Read the teeth of the key|HOME. A pair of boot prints, a spray of barley and a long thin wound. You run the blade of Long Petal along the wound. A perfect fit.
 ask 0h|Ask the innkeeper about the knight|“I knew him as Sir Pim. Paid seven years in advance for the room. Always took his meals upstairs. Sometimes I had to bring him as many as forty suppers.”\n\nShe holds out a greasy book. Under yesterday’s date, in many different hands, someone has been practising a signature.
 up* !sword >knLoft 0h|Follow the sword upstairs|It is taking the stairs in little bounds, like a salmon working its way upstream. You get there just as it hurls itself point first at the lock. The door flies open.
 room* sword >knLoft 0h|Visit the knight’s room|The key turns over in your pocket.
 @knLoft
-: !sword|The sword is trying to cut the bulge under the blanket out of the bed.
+: !sword|Under the sheet the shape of a man is quite unmistakable. The sword is trying to cut him out of the bed.
+: wake|The bed has been stripped. Somebody has come up from the kitchen and made a broom of the barley left behind.
+: house|A mouse has pulled the last of the straw into the hollow in the mattress. On the sill stands a single, exquisitely small stone boot.
+: ride|You sit on the empty bed. A voice in your chest says “Dusty up here.” Five hundred people sneeze.
+letter ended 0h|Lift the sprig of rosemary|A note folded into a tent. A single hand has written the same two words five hundred times. The first line wavers. By the last the writing is bold enough for a proclamation.\n\nYours, Pim.
 pin !sword =sword +knSteel ~blade:2 +hurt:2|Pin the sword with your boot|A sharp kiss on your ankle and you have it. You slash the sheet. Hundreds of little men in green and red tumble out of the shape of the knight. They flee into a crack in the floor.|Lose 2 health.
 hush !sword =sword +knSteel ~heart:2|Sing a lullaby to the sword|You remember a verse about beating a sword into a ploughshare. It falls asleep, still quivering. Under the sheet about five hundred men no longer than your thumb give a tremendous cheer.
 : sword !inside|Some tiny soldiers have stayed behind. They lift a floorboard and motion for you to follow.
-talk sword 0h|Hear the two small captains|“Pim,” they say together. Each points at the other. They roll up their sleeves to show you the knight’s arms tattooed on their arms.\n\n“A whole war hid inside him when the roads came back. Now we have to find somewhere else to go.”|Learn what became of Sir Pim.
+talk sword !ended !parley 0h|Hear the two small captains|“Pim,” they say together. Each points at the other. They roll up their sleeves to show you the knight’s arms tattooed on their arms.\n\n“A whole war hid inside him when the roads came back. Now we have to find somewhere else to go.”|Learn what became of Sir Pim.
 inside* sword !ended >knMarch|Slip through the floor|The grain of the wood parts like stalks of corn. Somewhere high up a door shuts with a noise like the end of days.
 down* >inn 0h|Go downstairs|The fire smells of apples.
 @green
@@ -40,9 +45,14 @@ trail* >knLoft 0h|Climb back up the straw|The roof of the world is surprisingly 
 @knTent
 out* >knMarch 0h|Leave the tent|A bee bears down on the battle like a small yellow sun.
 terms 0h|Ask what the war was for|An old archer laughs and takes you out behind the tent. She points to a little heap of cannonballs. “The last two abbots of St Orra’s each wanted to be remembered as the man who rid the country of those. Here we are.”\n\nA cannonball hatches as you watch. Something with six small legs sprints away.
-share -bread +knBell =bell ~heart:2|Divide a loaf among the soldiers|The grain in a single slice is enough for a standing army. The archer takes the bell off the cook’s belt and gives it to you. “Ring when it’s time to go.”
+share !bell -bread +knBell =bell ~heart:2|Divide a loaf among the soldiers|The grain in a single slice is enough for a standing army. The archer takes the bell off the cook’s belt and gives it to you. “Ring when it’s time to go.”
 story terms !bell 0h =bell +knBell ~lore|Tell them about the Reversal|You draw the roads in the dirt in the order they came back. The men are quiet for a long while. A cook unbuckles his bell. “Could you show us?” 
-: bell|The captains have a plan. Find the boots on Brackenford Green and the cloak in Hartwood, then bring both to the tent. Or seek the thirteenth stone knight at Saint Orra’s Keep.
+: bell !ready !boots !cloak|The captains need the boots from Brackenford Green and the cloak from Hartwood.
+: bell !ready boots !cloak|The boots are pacing the length of the tent. The captains still need the cloak from Hartwood.
+: bell !ready !boots cloak|The captains spread the cloak. “Now if we could only persuade the boots to come in from Brackenford Green.”
+: bell !ready boots cloak|The captains put one boot at each end of the field and show you how to tuck the hem of the cloak under the horizon.
+: bell !ready|“Or try the thirteenth stone knight at Saint Orra’s Keep,” says the cook. “I hear he’s a hand short.”
+: ready|The captains perch on the rolled cloth. In the quiet you can hear the cook fixing the clapper in the bell. “Where shall we go, Sir Pim?”
 roll bell &+knFold &+knStep =ready ~craft:3|Roll the field up in the cloak|With each turn of the cloth another furlong gives up its battle. At last you can hold the war in one hand. The boots paw the ground. The armies have elected you Sir Pim for the day.
 @ruin
 saint bell !ended 0h|Look into the stone knight’s hand|In the stone palm, a little stone farm. Behind the farm, two hundred and forty empty cottages. Under the cottages, the clean imprint of a key. The thirteenth knight lets a stone tear fall.
@@ -60,12 +70,15 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
 ? wake|The old company cooks at the Fox and Firkin. Bring fish to help.
 ? ride|Your scouts will forage at the ten old landmarks.
 ? ready|Choose a home for the armies at the hours tent or Saint Orra’s Keep.
+? bell boots cloak|Roll up the field in the hours tent or visit Saint Orra’s Keep with the bell.
+? bell boots|Find a cloak in Hartwood and return to the hours tent, or visit Saint Orra’s Keep with the bell.
+? bell cloak|Find boots on the green and return to the hours tent, or visit Saint Orra’s Keep with the bell.
 ? bell|Find boots on the green and a cloak in Hartwood. Bring them to the hours tent, or visit Saint Orra’s Keep with the bell.
 ? parley|Talk to the soldiers in the hours tent. Bring bread or ask about the war.
 ? sword|Go under the floorboards upstairs at the inn. Rope or a cloak from Hartwood will help.
 ? !sword|The knight’s sword went upstairs at the Fox and Firkin. His boots went out to the green.
 %house up pin talk inside rush terms story out trail down @green @market @pass @ruin saint house mice
-%wake turn ask @green prints bait @woods red sit @green home up hush inside duck share roll wake
+%wake turn ask @green prints bait @woods red sit @green home up hush inside duck share roll wake room letter down|Forty suppers and a signature|wake letter @inn
 %ride @green prints dance @market buy:cloth buy:rope @green @woods red trade home up pin inside bridge share roll ride forage
 `,{
  guide:{at:'inn',text:'Find Sir Pim’s wayward possessions and learn what became of the hedge knight.'},

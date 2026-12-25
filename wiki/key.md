@@ -56,6 +56,8 @@ Each ending closes the way through the floor. You keep the gear you've collected
 
 ### A first-day route without injuries or purchases
 
+After any ending, visit the room upstairs again and look under the rosemary. What you find in the room depends on where you sent the soldiers.
+
 1. Walk to the green, inspect the footprints and lay crumbs.
 2. Walk to Hartwood, trace the thread and sit with the sleepers. Walk home in the boots.
 3. Follow the sword, sing to it, slip through the floor and wear both armies' colours.

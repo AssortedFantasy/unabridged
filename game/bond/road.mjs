@@ -111,7 +111,7 @@ export function actions(c,add){
   else{
     if(!local(c).length)return
     const first=local(c)[0]
-    add('meet',!f.roster[first]?'Meet '+cast[first].name+(local(c).length>1?' and others':''):'Travelling companions',{hours:0,hint:'Find someone to travel and work with you. One lead companion at a time.'},()=>{
+    add('meet',!f.roster[first]?'Talk to '+cast[first].name+(local(c).length>1?' and others':'')+' about travelling together':'Travelling companions',{hours:0,hint:'Choose whom to invite. You can take one lead companion at a time.'},()=>{
       f.page='meet'
       c.log('There’s room for one person to take the lead on the road. Those who’ve travelled with you before can meet you at the inn, at the main towns and along the high road.')
     })
