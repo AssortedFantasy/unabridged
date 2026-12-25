@@ -16,7 +16,7 @@ Follow the wind to glide one station without sinking. Against it you lose 2 heig
 
 Wind reverses at noon, midnight and when you cross between height 6 and 7. Launch at 6 or high to choose your starting direction. A thermal gives 5 height from 07:00 through 17:59 and 3 otherwise. Circling stays in place, drifting spends 2 of that lift to travel one station, and climbing through shear can take you the other way. Above 6 you can dive three stations downwind. The Stork climbs well but reverses poorly. The Hornet is faster on runs and tougher in a fight.
 
-The storm crosses the Belt and Eye. Check next hour’s position. Entering it above 6 costs 2 health and 1 fabric but gives a Lightning root. Break one in flight to gain up to 6 height. Waiting in the air costs 2 height per hour. At zero height or fabric, or if you bail, the nets return you to Six Pier for 4 health and any cargo. Climb back to the Blue Stair from there.
+The storm crosses the Belt and Eye. Check next hour’s position. Each hour you finish in it above 6 costs 2 health and 1 fabric but gives a Lightning root. Break one in flight to gain up to 6 height. Waiting in the air costs 2 height per hour. Lightning and patrols still reach you after each hour’s descent. At zero height or fabric, or if you bail, the nets return you to Six Pier for 4 health and any cargo. Climb back to the Blue Stair from there.
 
 ### Boarding
 
@@ -65,5 +65,5 @@ Take a prize from either ship to earn a chair at Supper. The cook can solve your
 Wake Aunt Mott. Tip Houses twice and People once. You get four Heavy pennies and can leave via the pulley and come back. Spending the reserve ends visits to the mint permanently.
 
 - Buy the farm for a payout of 48 coin.
-- Distribute the dies for 2 extra launch height up to your ceiling and a Penny bell that lifts you 4 at height 5 or below.
+- Distribute the dies for 2 extra height on high launches up to your ceiling and a Penny bell that lifts you 4 at height 5 or below. The flying nursery at the Apron also adds 2 on high launches. Low launches stay at 6 to preserve your choice of wind.
 - With Linn’s friendship, lease the mint. The Magpie stops attacking and you can collect two Heavy pennies at Supper every 24 hours.

@@ -53,7 +53,12 @@ const owesLine=f=>!f.friend&&f.raids<f.repairAt
 const burden=f=>Number(!!f.parcel&&!f.fast)
 const warmed=h=>h%24>=7&&h%24<18
 const updraft=(f,h)=>(warmed(h)?5:3)+(f.rig==='reed'?2:0)+(storm(f.r,f.n,h+1)?3:0)-burden(f)
-const hazards=(f,h)=>[hit(f,h)?'Lightning −1 fabric, −2 health':'',target(f,h)?'Grapple · '+target(f,h):''].filter(Boolean).join('. ')
+function hazards(f,h){
+  if(f.z<=0||f.hp<=0)return 'Fall to the nets. Lose 4 health and freight.'
+  const pie=target(f,h)
+  if(hit(f,h)&&f.hp===1)return 'Lightning tears the last panel. Fall to the nets. Lose 6 health and freight.'
+  return [hit(f,h)?'Lightning −1 fabric, −2 health':'',pie?'Grapple · '+(pie==='Pie'?'Magpie':pie):''].filter(Boolean).join('. ')
+}
 const report=(f,h)=>{
   const w=flow(f.z,h)
   return 'Wind to '+dial(f.n+w)+' ('+(w>0?'clockwise':'counterclockwise')+'). Reverses in '+(12-h%12)+' h or on crossing height 6½. Storm at '+front(h)+' → '+front(h+1)+' above 6.\n\nBelt traffic now → next hour · Magpie '+dial(h)+' → '+dial(h+1)+' at 5. Crown '+dial(-h)+' → '+dial(-h-1)+' at 9. Within 2 height they can grapple.'
@@ -85,6 +90,12 @@ function fly(c,change,why){
   if(f.laying&&f.left<0)unhook(c)
   f.piloted=c.hour
   c.log(why+' '+where(f)+'.')
+  exposure(c,h)
+}
+// The Belt keeps moving while a pilot waits, even over several hours.
+// A piloted move checks these hazards once, before the engine advances time.
+function exposure(c,h){
+  const f=c.f
   if(f.z<=0||f.hp<=0) return drop(c,'The wing folds.')
   if(hit(f,h)){
     f.hp--
@@ -93,11 +104,11 @@ function fly(c,change,why){
     c.log('Your hair stretches straight up and a hole opens in the sky. A twisting glass root falls into your lap. Lightning costs 1 fabric and 2 health.')
     if(!f.hp)return drop(c,'Fire runs the length of the spar.')
   }
-  if(!f.duel&&target(f,h))snare(c,target(f,h),h)
+  if(c.hp&&!f.duel&&target(f,h))snare(c,target(f,h),h)
 }
 function preview(f,h,delta){
   const next={...f,...delta}
-  return label(next.r,next.n)+' · height '+next.z+'. '+(next.z<=0?'Fall to the nets.':hazards(next,h+1))
+  return label(next.r,next.n)+' · height '+next.z+'. '+hazards(next,h+1)
 }
 const lines=[
   'You skim over a fog bank. The long ears of a hare poke out, each the length of a roof beam.',
@@ -221,11 +232,13 @@ function fight(c,add){
   })
   for(const [id,a] of Object.entries(ropes)){
     const p=exchange(f,id),snap=p.tension>5,slip=p.tension<1
-    add(id,a[0],{group:'Boarding',hint:'Tension '+p.tension+' · gap '+p.range+' · height '+p.z+' · fabric '+p.hp+'. '+(snap?'Snap! Lose 2 fabric.':slip?'Lose contact.':hazards({...f,...p,clear:c.hour+2},c.hour+1))},()=>{
+    const hp=p.hp-(snap?2:0)
+    const risk=hazards({...f,...p,hp,clear:c.hour+2},c.hour+1)
+    add(id,a[0],{group:'Boarding',hint:'Tension '+p.tension+' · gap '+p.range+' · height '+p.z+' · fabric '+Math.max(0,hp)+'. '+(snap?'Snap! Two panels torn. ':slip?'Lose contact. ':'')+risk},()=>{
       const why=a[4]+(p.hp<f.hp?' A thrown knife takes a bite out of the sail.':'')
       if(snap||slip)disengage(f,c.hour)
       else Object.assign(d,{idx:p.idx,tension:p.tension,range:p.range})
-      fly(c,{z:p.z,hp:p.hp-(snap?2:0)},why+(snap?' The line tears through two panels!':slip?' The hook slips free.':''))
+      fly(c,{z:p.z,hp},why+(snap?' The line tears through two panels!':slip?' The hook slips free.':''))
     })
   }
   if(d.range===0){
@@ -318,7 +331,7 @@ function apron(c,add){
     c.give('coin',6); c.mark('found','Brought the missing understudy home')
     c.log('Six pennies and a front seat. The old man tucks his beard down his trousers. He plays Mott at seven, then at seventy, feeding penny after heavy penny into a scale. “Her left hand carried ten,” he whispers as you help him up off his knees. “Her right carried '+(10-f.depth)+'. The difference is how high she hung her money.”')
   })
-  if(f.rescued&&!f.cradle)add('benefit','Endow a flying nursery',{group:'The Cradle Players',cost:{coin:6},hint:'Raise every launch by 2 height.'},()=>{
+  if(f.rescued&&!f.cradle)add('benefit','Endow a flying nursery',{group:'The Cradle Players',cost:{coin:6},hint:'Raise high launches by 2 up to your ceiling. Low launches stay at 6.'},()=>{
     f.cradle=true
     c.log('The babies of the Apron are all past sixty. Each has spent a lifetime on the stage and earned the right to be carried. They rig a cradle spring to your saddle. “Kick off just here.”')
   })
@@ -410,7 +423,7 @@ function mint(c,add){
   }else if(!f.verdict){
     for(const [id,label,hint,title,text] of [
       ['pay','Buy a farm below','Collect 48 coin. Close the mint.','Bought Aunt Mott a farm','Mott strikes a bar of ordinary silver into small change. Her nephew puts a down payment on a farm. It has a very hard earthen floor. The two of them spend the first week dropping things on it for the sound. Your share comes to forty-eight pennies.'],
-      ['break','Distribute the dies','Free lift below height 6. Launches gain 2 height.','Gave the cloud towns their own weight','You drop the dies in a barrel of freezing cloud. All across the sky, the snow carries the pattern of the penny. The towns can print as much lift as they please. A bell will call a little to you when you’re low. Aunt Mott sleeps through the celebrations.'],
+      ['break','Distribute the dies','Free lift below height 6. High launches gain 2 up to your ceiling.','Gave the cloud towns their own weight','You drop the dies in a barrel of freezing cloud. All across the sky, the snow carries the pattern of the penny. The towns can print as much lift as they please. A bell will call a little to you when you’re low. Aunt Mott sleeps through the celebrations.'],
       ['lease','Lease the mint to Linn','Require a seat at Supper. Stop Magpie attacks and collect royalties.','Made the pirates Masters of the Mint','Linn pays the old woman an annuity in warm soup, changes the name of the Magpie to Royal Magpie, and sets about taxing the rain. A sample invoice blows past your ear. There’s a place for your signature underneath hers.']
     ])add(id,label,{group:'The reserve',hint,disabled:id==='lease'&&!f.friend?'Earn a chair at Supper.':''},()=>{
       f.verdict=id;c.mark(id,title);c.log(text)
@@ -492,6 +505,8 @@ function scene(c){
       bits.push((d.enemy==='Pie'?'Magpie':'Collector')+' · gap '+d.range+' · tension '+d.tension+'/5. Next move · '+beats[d.idx]+', then '+beats[(d.idx+1)%6]+'. Hauling closes the gap and tightens the rope. Guard against knives. Get to gap 0 with tension 1–5 and board. At tension 3 the line makes a perfect bridge.')
     }
     bits.push(report(f,c.hour))
+    const waitRisk=hazards({...f,z:f.z-2,clear:f.duel?c.hour+2:f.clear},c.hour+1)
+    if(waitRisk)bits.push('Wait one hour · '+waitRisk)
     if(complete(f)&&!f.found&&chimney(f.r,f.n))bits.push(clues(f))
   }else if(at==='kiteMint'){
     bits.push(f.opened?'The stack is supporting the room. Once you take it, this place will fall.':f.met?'Balance all three pans at 4. '+scales.map((name,i)=>name+' '+f.pan[i]).join(' · ')+'.':'A thin old woman with a nightcap pulled over her eyes lies in one pan of a brass scale. Her nephew is removing the crumbs from her blanket one by one with tweezers.')
@@ -567,10 +582,13 @@ export default {
   tick(c,from,to){
     const f=c.f
     if(c.at!=='kiteAir'||f.piloted===from)return
-    f.z-=2*(to-from)
-    if(f.z<=0)return drop(c,'An untended kite noses down.')
+    for(let h=from+1;h<=to;h++){
+      f.z-=2
+      if(f.z<=0)return drop(c,'An untended kite noses down.')
+      exposure(c,h)
+      if(c.at!=='kiteAir'||!c.hp)return
+    }
     c.log('The unattended kite slips to height '+f.z+'.')
-    if(!f.duel&&target(f,to))snare(c,target(f,to),to)
   },
   defeat(c){
     const f=c.f
@@ -604,6 +622,7 @@ tests.push(
 )
 
 tests.push(
+  {name:'Waiting under the same thunderhead',steps:[start,K('launch cw2 cw1 cw1 circle in'),'wait'],check:c=>c.hp===16&&c.f.hp===2&&c.f.z===8&&c.count('kiteGlass')===2},
   {name:'Shear turn',steps:[start,K('low cw1 shear stoop land play')],check:c=>c.at==='kiteApron'&&c.f.z===2},
   {name:'Stork',steps:[start,K('chart stork low cw1 drift')],check:c=>c.f.n===8&&c.f.z===11&&!c.f.chart}
 )
