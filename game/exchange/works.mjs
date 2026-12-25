@@ -70,7 +70,7 @@ export function operate(c,h){
   // carry a loss-making feeder leg to support downstream manufacturing.
   for(const job of f.trains){
     if(!job.on)continue
-    const r=rail(f,job)
+    const r=rail(f,job,h)
     if(r.issue){job.last=r.issue;continue}
     const {from,to,k,n,policy}=job
     if(policy==='buy')put(f,from,k,-n)
@@ -81,14 +81,16 @@ export function operate(c,h){
     if(job.days>=5)c.mark('line','Kept a regular freight service')
   }
 }
-export function rail(f,j){
+export function rail(f,j,departure){
   const {from,to,k,n,policy}=j, t=f.towns[from],path=paths(f,from)[to]
   const buy=policy==='buy',carriage=Math.max(1,Math.ceil(freight(path,n)/(j.cart?3:2)))
   const cost=carriage+(buy?quote(f,from,k,n,true):0)
-  const base=(f.towns[to].stock[k]||0)+atSea(f,to,k)
-  const offer=quote(f,to,k,Math.min(n,Math.max(0,space(f,to,k)-atSea(f,to,k))),false,base)
+  const ahead=atSea(f,to,k,departure+path.hours)
+  const base=(f.towns[to].stock[k]||0)+ahead
+  const offer=quote(f,to,k,Math.min(n,Math.max(0,space(f,to,k)-ahead)),false,base)
+  const stored=(f.towns[to].bin[k]||0)+f.loads.reduce((s,l)=>s+(l.to===to&&l.key===k&&l.action==='store'?l.n:0),0)
   const issue=buy&&(t.stock[k]||0)<n?'Not enough for sale':!buy&&(t.bin[k]||0)<n?'Private stock low':
-    cost>f.balance?'Needs '+cost+' working capital':policy==='feed'&&(f.towns[to].bin[k]||0)>=16?'Destination has 16 in store':
+    cost>f.balance?'Needs '+cost+' working capital':policy==='feed'&&stored+n>16?'Only '+Math.max(0,16-stored)+' spaces left of 16, counting transfers on the way':
       policy!=='feed'&&offer-cost<j.min?'Margin below '+j.min:''
   return {cost,offer,carriage,path,issue}
 }
@@ -190,7 +192,7 @@ export function dispatch(c,add){
   }))
 }
 export function trainText(c){
-  const f=c.f,j=f.trains[f.selected],r=rail(f,j)
+  const f=c.f,j=f.trains[f.selected],r=rail(f,j,24*(f.day+1))
   return formatRoute(j)+' · '+(j.on?'running':'paused')+' · '+j.days+' consignments\n'+
     r.path.hours+'h by road · '+r.carriage+' freight · '+r.cost+' total cost'+
     (j.policy==='feed'?' · store up to 16':' · predicted bid '+r.offer+' · minimum margin '+j.min)+

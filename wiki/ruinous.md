@@ -20,7 +20,7 @@ Cash and leverage accepts deposits, withdrawals and loan payments. Enter a whole
 
 Pick a line on the fixing board. One contract gains or loses one coin for every point of movement. A long position gains on rises. A short gains on falls. With three shorts, a fall from 42 to 35 pays 21 at the next bell. A rise to 49 costs 21. Open futures have no expiry. Once paid, a move is already in your cash balance.
 
-The physical reference follows actual wholesale stocks, bids, incoming freight and local demand. Deliveries due at a bell arrive before the fixing. At midnight the yards also finish their daily trading before the bell. A long wait settles each bell in order.
+The physical reference follows actual wholesale stocks, bids, inbound goods for sale and local demand. Transfers to a private warehouse stay off the board. Deliveries due at a bell arrive before the fixing. At midnight the yards also finish their daily trading before the bell. A long wait settles each bell in order.
 
 Roughly a third of the gap to the reference closes each fixing. The last move, a common shock, local surprises, bad paper and hostile dealers can send a line the other way.
 

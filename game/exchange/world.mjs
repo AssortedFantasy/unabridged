@@ -166,9 +166,16 @@ export function paths(f,origin){
 export const due=h=>'day '+(Math.floor(h/24)+1)+', '+String(h%24).padStart(2,'0')+'h'
 export const routeName=path=>path.route.map(i=>roads[i].label).join(' / ')
 export const freight=(path,n)=>Math.max(1,Math.ceil(path.hours*n/16))
-export const atSea=(f,p,k)=>f.loads.reduce((n,l)=>n+(l.to===p&&l.key===k?l.n:0),0)
+// Only arrival sales compete for public bids. A transfer between private
+// warehouses never changes the quoted supply, even on the private floor.
+export const atSea=(f,p,k,until=Infinity)=>f.loads.reduce((n,l)=>n+(l.to===p&&l.key===k&&l.action!=='store'&&l.eta<=until?l.n:0),0)
 export function ship(f,from,to,key,n,path,hour,who,action='sell',outlay=0){
-  f.loads.push({from,to,key,n,eta:hour+path.hours,who,action,outlay})
+  const load={from,to,key,n,eta:hour+path.hours,who,action,outlay}
+  // Faster carts overtake slower ones even when a single rest skips both
+  // arrivals. Equal arrivals retain their dispatch order.
+  const next=f.loads.findIndex(l=>l.eta>load.eta)
+  if(next<0)f.loads.push(load)
+  else f.loads.splice(next,0,load)
   for(const i of path.route){
     f.lanes[i]=(f.lanes[i]||0)+n
     if(f.links[i]&&who>=0)f.links[i].traffic+=n

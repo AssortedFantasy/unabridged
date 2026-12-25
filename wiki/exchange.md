@@ -63,9 +63,11 @@ Try a wheat lease and a bakehouse in Brackenford. Set the lease to Workshop. Sto
 
 ### Freight and contracts
 
-Choose a good, **Compare prices and send freight**, then a destination. The net figure subtracts ordinary carriage from today's bid. It doesn't subtract what you paid for the goods. Lore, haul and the carrier charter can reduce the personal rate. Arrival sales get the actual future bid. Any excess remains in private storage at the destination.
+Choose a good, **Compare prices and send freight**, then a destination. The net figure subtracts ordinary carriage from today's bid. It doesn't subtract what you paid for the goods. Lore, haul and the carrier charter can reduce the personal rate.
 
-A regular line costs 18 coins and starts paused. Choose a size, a loading rule and a margin before starting it. Buy and resell runs from public yard to public yard. Sell from store moves your output to another market. Transfer stock connects two private warehouses, stopping when the receiving store already holds 16 of that item. A line normally pays half freight, rounded up. Fit a Freight cart for the one-third rate. The minimum charge is one coin.
+Open a destination to see your own freight charge and the estimated sale after earlier arrivals. A faster cart can overtake a slower one. Ties go to the load sent first. The actual bid can change before arrival. Excess goods remain in private storage. Shipments going straight into storage don't compete for public bids.
+
+A regular line costs 18 coins and starts paused. Choose a size, a loading rule and a margin before starting it. Buy and resell runs from public yard to public yard. Sell from store moves your output to another market. Transfer stock connects two private warehouses. A load must fit within 16 of that item at the destination, including transfers already on the way. Reduce the load size to fill the last few spaces. A line normally pays half freight, rounded up. Fit a Freight cart for the one-third rate. The minimum charge is one coin.
 
 An incident at either end of a road costs six hours. Six units of traffic add another three until midnight. Under **Road concessions**, lease a link to cut two hours and collect one coin per three units of public cargo. Paving doubles that toll, cuts two more hours and protects the road from incident delays.
 

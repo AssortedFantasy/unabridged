@@ -77,7 +77,7 @@ export function detailText(c){
   const works=all.filter(key=>mills[key]?.inputs[k])
   return c.item(k).name+' · '+rates(f,p,k)+' · buy room '+space(f,p,k)+
     '\nYour bag '+held(c,k)+(c.wears(k)?' plus 1 worn':'')+' · stored '+(t.bin[k]||0)+' · order size '+f.n+
-    '\nNormal stock target '+target(f,p,k)+' · on the way '+atSea(f,p,k)+' · change since clearing '+sign(t.flow[k]||0)+
+    '\nNormal stock target '+target(f,p,k)+' · coming for sale '+atSea(f,p,k)+' · change since clearing '+sign(t.flow[k]||0)+
     '\n\nSources · '+origins(k).map(portName).join(', ')+
     (bill(k)?'\n'+bill(k):'')+(works.length?'\nFeeds · '+works.map(short).join(', '):'')+
     (useOf[k]?'\nHousehold use · '+useOf[k]:'')+(t.orders[k]?' · outside orders '+t.orders[k]:'')
@@ -184,7 +184,7 @@ export function compare(c,add){
   entries.sort((a,b)=>(b.net??-999)-(a.net??-999))
   entries.forEach(({p,path,q,count,net},i)=>{
     add('dest'+p,portName(p)+' · '+(net===null?'full':'net '+net),{group:i<6?'Best destinations':'Other destinations',hours:0,
-      hint:rates(f,p,k)+' · '+atSea(f,p,k)+' inbound · '+path.hours+'h · room '+q},()=>{
+      hint:rates(f,p,k)+' · '+atSea(f,p,k,c.hour+path.hours)+' ahead for sale · '+path.hours+'h · room '+q},()=>{
       f.dest=p;f.page='ship'; c.log('A finger runs along the map from '+nameOf(c)+' to '+portName(p)+'.')
     })
   })
@@ -199,8 +199,12 @@ function shipping(c){
 }
 export function shipText(c){
   const f=c.f,{k,n,p,q,path,amount}=shipping(c)
+  const ahead=atSea(f,q,k,c.hour+path.hours)
+  const take=Math.min(n,Math.max(0,space(f,q,k)-ahead))
+  const net=quote(f,q,k,take,false,onHand(f,q,k)+ahead)-amount
   return n+' '+short(k)+' to '+portName(q)+' · '+amount+' coin freight · arrive '+due(c.hour+path.hours)+
-    '\n'+routeName(path)+'\nDestination · '+rates(f,q,k)+' · '+atSea(f,q,k)+' inbound · '+(f.towns[q].bin[k]||0)+' stored there.'+
+    '\n'+routeName(path)+'\nDestination · '+rates(f,q,k)+' · '+(f.towns[q].bin[k]||0)+' stored there.'+
+    '\nWith '+ahead+' units ahead for sale at today’s prices, sell '+take+' of '+n+' · '+sign(net)+' coin after freight, before purchase costs.'+
     '\n\nAn arrival sale takes the bid then. Payment goes to company funds. Anything unsold stays in the destination warehouse.'
 }
 export function order(c,add){
@@ -244,7 +248,7 @@ export function districtText(c){
   return status(f,p)+'\nShortfalls over the last '+t.short+' clearings. Under 2 health, extraction slows and industry runs on alternate days. After two bad days local families gather emergency supplies.'+
     '\n\nSeason and orders · '+(Object.entries(f.effects[p]||{}).filter(([,n])=>n).map(([k,n])=>sign(n)+' '+short(k)).join(', ')||'no adjustments at last clearing')+
     (p===d[0]?'\n'+d[2]:'')+effect.map(([,,delta,text])=>'\n'+text+' '+Object.entries(delta).map(([k,n])=>sign(n)+' '+short(k)).join(', ')).join('')+
-    '\n\nInbound · '+(pending.map(l=>l.n+' '+short(l.key)+' from '+portName(l.from)+' ('+(l.eta-c.hour)+'h)').join(', ')||'none')
+    '\n\nInbound · '+(pending.map(l=>l.n+' '+short(l.key)+' from '+portName(l.from)+' ('+(l.eta-c.hour)+'h'+(l.action==='store'?', private store':'')+')').join(', ')||'none')
 }
 export function district(c,add){
   const f=c.f,travel=paths(f,f.port)

@@ -1,7 +1,7 @@
 import {extra,fish,stalk,counter,strikeBack,watch} from './depth.mjs'
 import {buyout,contracts,seat,book,markName,join,balance,means,free,collateral,num,inputs,valueInput,record,say,
   next,sign,cap,exposure,maintenance,need,intrinsic,series,reference,draw,sample,portName,short,company,yard} from './model.mjs'
-import {disturbance} from '../exchange/world.mjs'
+import {disturbance,atSea} from '../exchange/world.mjs'
 
 const moves=[
   ['The buyer at the trough leaves his cane across three empty chairs.','First bids are up before he takes his gloves off.'],
@@ -48,7 +48,7 @@ export function board(c,add){
 }
 export function tickerText(c){
   const f=c.f,v=seat(c),{i,p,k,title}=book(c),ref=reference(c,i)
-  const now=yard(c).loads.filter(l=>l.to===p&&l.key===k&&l.eta<=f.next).reduce((n,q)=>n+q.n,0)
+  const now=atSea(yard(c),p,k,f.next)
   const sensitivity=v.owned?' · a 5 point rise '+sign(5*v.owned):''
   return title+' · '+short(k)+' at '+portName(p)+' · '+fixing(v)+'\n'+series(v)+'\n'+
     'Wholesale stock '+ref.on+' / target '+ref.goal+' · inbound '+ref.inbound+(c.job==='wolf'?' ('+now+' by next bell)':'')+
