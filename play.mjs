@@ -4,7 +4,7 @@ import {createInterface} from 'node:readline'
 import {createGame} from './engine.mjs'
 import {remember} from './catalog.mjs'
 import {openSlot,slotName,slots} from './cli/storage.mjs'
-import {character,changes,display,format,header,numbered,offRoadHint,options,panel,recent,roads} from './cli/view.mjs'
+import {character,changes,display,format,header,menuChanges,numbered,offRoadHint,options,panel,recent,roads} from './cli/view.mjs'
 
 const help=`node play.mjs [--slot NAME] [command or action IDs]
   (no arguments) / look          Read the scene and local options
@@ -24,7 +24,8 @@ const help=`node play.mjs [--slot NAME] [command or action IDs]
                                  next page of a list, or quit to exit.
 
 Default slot: main. A missing --slot starts fresh. Autosaved in .unabridged/.
-Filters ignore case. Use --page N, --limit N, --brief (omit hints), --full
+Filters ignore case. Use --changes (only changed choices after moves, use IDs),
+--page N, --limit N, --brief (omit hints), --full
 (show intermediate scenes in a batch), --spoilers
 (open wiki solutions), --replace (overwrite checkpoint), --turn N (stale guard).
 Use do ID to play a verb that is also a command. See CLI.md for examples.`
@@ -33,7 +34,7 @@ function parse(args, interactive=false) {
   let result
   try {
     result=parseArgs({args,allowPositionals:true,options:{
-      slot:{type:'string'},turn:{type:'string'},brief:{type:'boolean',short:'b'},full:{type:'boolean'},
+      slot:{type:'string'},turn:{type:'string'},brief:{type:'boolean',short:'b'},full:{type:'boolean'},changes:{type:'boolean'},
       help:{type:'boolean',short:'h'},page:{type:'string',short:'p'},limit:{type:'string'},
       spoilers:{type:'boolean'},replace:{type:'boolean'},repl:{type:'boolean',short:'i'}
     }})
@@ -87,6 +88,7 @@ function act(game,before,action,answer) {
 }
 function perform(game,slot,view,opt,moves,walking) {
   const steps=[],output=[],slotStart=slot.state.turns
+  const startingView=view,startAt=slot.state.at
   let s=slot.state,last,stop='',showDescription=false,group,previous=[]
   for(let i=0;i<moves.length;i++) {
     try {
@@ -120,12 +122,17 @@ function perform(game,slot,view,opt,moves,walking) {
   }
   slot.commit(s,steps)
   if(stop)output.push(stop+'\n'+(s.turns-slotStart)+' completed. Resume here or undo.')
+  const prior=opt.changes&&!group&&!stop&&!opt.full&&
+    (opt.menus.get(s.at)??(startAt===s.at?startingView:null))
   output.push(header(game,s,slot))
-  if(showDescription||!last)output.push(view.desc)
-  output.push(...view.scene)
+  if((showDescription||!last)&&view.desc!==prior?.desc)output.push(view.desc)
+  if(!prior||view.scene.join('\n')!==prior.scene.join('\n'))output.push(...view.scene)
   const localOpt={...opt,page:1}
   if(group&&!stop)output.push(character(game,s,view,group,localOpt),'look · local choices')
-  else output.push(options(game,view,localOpt))
+  else {
+    output.push(prior?menuChanges(game,prior,view,localOpt):options(game,view,localOpt))
+    if(opt.changes)opt.menus.set(s.at,view)
+  }
   return {text:output.filter(Boolean).join('\n'),failed:!!stop,listing:[group&&!stop?group:'look']}
 }
 function run(game,slot,words,opt) {
@@ -143,10 +150,12 @@ function run(game,slot,words,opt) {
       }
       slot.load(name)
     }else slot.undo(args.length?Number(q):1)
+    opt.menus.clear()
     const view=game.view(slot.state)
     return {text:display(game,slot,view,'look',opt)}
   }
   const view=game.view(slot.state)
+  if(cmd==='look'&&opt.changes)opt.menus.set(slot.state.at,view)
   if(dataCommands.includes(cmd)) return {text:display(game,slot,view,cmd,opt,q)}
   if(cmd==='note') {
     const notes=slot.state.identity?.note
@@ -199,6 +208,7 @@ async function main() {
     game=createGame(modules)
   } catch {throw Error('The world could not be loaded. Check the game installation. Your saves have not changed.')}
   const slot=openSlot(game,name)
+  const menus=new Map()
   let listing=['look'],filters={}
   function command(words,options) {
     // A bare page flag follows the displayed list. Never replay a walk,
@@ -207,7 +217,7 @@ async function main() {
       words=listing
       options={...filters,...options}
     }
-    options={page:1,brief:opt.brief,limit:opt.limit,full:opt.full,...options}
+    options={page:1,brief:opt.brief,limit:opt.limit,full:opt.full,changes:opt.changes,...options,menus}
     const result=run(game,slot,words,options)
     listing=result.listing??(dataCommands.includes(words[0])?words:['look'])
     const {brief,limit,spoilers}=options

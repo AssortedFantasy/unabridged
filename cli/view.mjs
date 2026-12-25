@@ -24,8 +24,28 @@ export function format(game,a,brief=false) {
   const input=a.input?' =text ('+(a.input.label||'input')+', max '+a.input.limit+
     (a.id==='profile:note'?' · replaces notes, use note to append':
       a.input.initial?' · default '+JSON.stringify(a.input.initial):'')+')':''
-  return a.n+' '+a.id+' '+a.label+(terms.length?' ['+terms.join(', ')+']':'')+
+  return (a.n?a.n+' ':'')+a.id+' '+a.label+(terms.length?' ['+terms.join(', ')+']':'')+
     input+(!brief&&a.hint?' — '+a.hint:'')+(a.disabled?' × '+a.disabled:'')
+}
+// Remember only menus the player has seen. Action numbers can shift when a
+// single option disappears, so a partial menu uses stable IDs exclusively.
+export function menuChanges(game,before,view,opt) {
+  const local=v=>v.actions.filter(a=>!panel(a))
+  const prior=new Map(local(before).map(a=>[a.id,a]))
+  const rows=[]
+  for(const a of local(view)){
+    const old=prior.get(a.id)
+    prior.delete(a.id)
+    const line=format(game,a,opt.brief)
+    if(!old||old.group!==a.group||line!==format(game,old,opt.brief))
+      rows.push((old?'~ ':'+ ')+line)
+  }
+  // An activity switch can replace a whole screen. Give a normal, pageable
+  // menu when that is shorter or when changes wouldn't fit on one page.
+  if(rows.length>(opt.limit||20)||rows.length+prior.size>local(view).length)
+    return options(game,view,opt)
+  if(prior.size)rows.push('Gone · '+[...prior.keys()].join(' '))
+  return rows.length?rows.join('\n'):'Choices unchanged.'
 }
 export function page(list,opt,draw=x=>x,limit=16) {
   if(!list.length) return 'No matches.'

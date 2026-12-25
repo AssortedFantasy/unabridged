@@ -18,8 +18,23 @@ function terminal(t){
   }
   const run=(...args)=>launch(['--brief',...args],undefined,args.includes('missing:action')?1:0)
   const repl=(...lines)=>launch(['--repl','status'],[...lines,'quit',''].join('\n'))
-  return {slot,branch,run,repl}
+  return {slot,branch,run,repl,launch}
 }
+
+test('changed menus preserve discoveries, hidden costs, return visits and a full view on demand',t=>{
+  const {launch}=terminal(t)
+  const route=['helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell',
+    'go:market','buy:iron','missing:action','look','quit',''].join('\n')
+  const text=launch(['--changes','--repl','go:green'],route)
+  assert.match(text,/Gone · helm/)
+  assert.match(text,/^~ cut:2 .*Needs 3 more rings/m)
+  assert.match(text,/^\+ window Open the oak door/m)
+  assert.match(text,/^\+ tell Tell Kit about Rue/m)
+  assert.equal(text.match(/Work the bread oven/g)?.length,1)
+  assert.match(text,/^~ buy:gem .*Need 6 Coin/m)
+  assert.equal(text.match(/^\d+ go:quay /gm)?.length,3)
+  assert.match(text,/Stopped at 1\/1/)
+})
 
 test('terminal numbers, text input, interrupted batches and checkpoints survive restart',t=>{
   const {slot,branch,run,repl}=terminal(t)

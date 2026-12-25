@@ -26,6 +26,12 @@ Arguments run left to right. Prefer IDs in batches because each move changes the
 
 Batches print events, new rooms and changes along the way and choices at the end. A blocked step stops the batch and saves the completed prefix. The one-shot command exits with code 1. Read the final options before resuming. Use `--full` for complete intermediate scenes or `--brief` to omit hints and intermediate descriptions.
 
+## Shorter turns
+
+Use `node play.mjs --slot mira --repl --changes` to explore one choice at a time. After a move you'll see the story, your current position and what's changed since you last saw the local menu. **+** marks a new choice, **~** a changed one. **Gone** lists IDs that disappeared. Use IDs because the numbers may have shifted. Type `look` to get the full, numbered view again, or `actions rope` to check one subject.
+
+The prompt remembers each place for this session. A separate invocation with `--changes` compares the start and end of the command when you stay in one place. First visits, interrupted commands, major menu changes and `--full` still show regular choices. Add `--brief` to omit hints. Use a batch when you already know several moves.
+
 ## Looking things up
 
 | Command | Shows |
