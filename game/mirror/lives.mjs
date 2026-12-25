@@ -1,4 +1,4 @@
-import {places,inside,actor,other,atHouse,people,houses,description,keys,initial,like,gain,clue,count,labels,talk} from './shared.mjs'
+import {places,inside,actor,other,atHouse,people,houses,description,keys,gain,count,labels,talk} from './shared.mjs'
 
 // Time while you hold the reins is time for Tuesday to act on their own.
 // One private errand per posting. No forced travel, consumption or deadline.

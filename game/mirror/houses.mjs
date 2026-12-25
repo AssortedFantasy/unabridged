@@ -112,7 +112,7 @@ function veil(c,add){
   if(!f.sale&&!f.tue)talk(c,add,'sale','Read the entries held up to the lamp','“Reed,” you read aloud. “One gold crown, paid at once. Also two florins in recognition of a special service.”\n\n“Keep your voice down. There’s a man in that cupboard who can’t go home until he’s got something on me.”',{group,hours:0})
   if(!f.till&&f.tue)talk(c,add,'till','Listen to the sound of the coins','All coins remember dropping into a box. I ask the littlest one to tell me what she saw on the way in. The hem of a black gown. Bare feet. A ferry ticket. She saw the river, too, black as a line of ink.',{group,hours:0})
   if(!f.blame){
-    for(const k of ['Fig','Pike','Reed'])add('blame'+k,'Name '+k+' as buyer of the man',{group,hours:0,hint:'A false accusation costs 1 standing.'},()=>{
+    for(const k of ['Fig','Pike','Reed'])if(!f['wrong'+k])add('blame'+k,'Name '+k+' as buyer of the man',{group,hours:0,hint:'A false accusation costs 1 standing.'},()=>{
       if(k==='Pike'){
         f.blame=k
         c.log('“There.” He draws a very long breath down through his teeth. “Linn bought Friday. Lady Lace bought his dog. Mother Otter bought his injury.” He counts out two cigarettes and pushes one across to you. “Whatever that means.”')
@@ -229,7 +229,7 @@ export function houseScene(c){
   const f=c.f,k=atHouse(c.at)
   if(!k||!f.bond||f.ball||f.crowned)return
   const lines=[]
-  if(f.fence&&k==='Pike')lines.push('You '+f.fence.you+' · Linn '+f.fence.her+'. '+dispatch[(f.fence.play+2)%3][3]+(actor(f)!==f.fence.who?' A change of hands will catch her off guard.':''))
+  if(f.fence&&k==='Pike')lines.push('You '+f.fence.you+' · Linn '+f.fence.her+'. '+dispatch[[2,1,0][f.fence.play]][3]+(actor(f)!==f.fence.who?' A change of hands will catch her off guard.':''))
   if(k==='Pike'&&f.letters.Pike&&!f.proof.shaft)lines.push('Tuesday knows the way into Rian’s room. Or keep his doctor busy with the other ring at Veil House.')
   if(k==='Veil'&&f.numbers&&!f.blame)lines.push('Hound twice injury, man two. One, two and four crowns. Pike didn’t buy the hound. '+(f.sale||f.till?'Reed paid one.':'Look at the deeds through both sets of eyes.'))
   if(k==='Fig'&&f.policy&&!f.lifted)lines.push(f.strike?'Join the march at the Lodge of Pike.':'Take your fleet to the Reeds. One of you might like to stay here with the baskets.')

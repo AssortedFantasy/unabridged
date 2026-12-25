@@ -1,0 +1,28 @@
+const test=(name,path,check)=>({name,steps:path.trim().split(/\s+/).map(x=>x.startsWith('@')?'go:'+x.slice(1):
+ x.includes(':')||['rest','wait'].includes(x)?x:'mirror:'+x),check})
+const start='@green @market @pass @ruin @glass @miStair look'
+const man=start+' cover oath honest'
+const vote='@miStair invite danceVeil wearSun danceFig dancePike wearHare danceReed draw'
+const four=man+' @miBank bank numbers sale blamePike burn walkVeilhand kissVeil @miLodge salute call sal switch cut switch thrust switch ghost @miBar otter string open shoes @miFruit lace strike @miStair @miLodge drill @miStair @miFruit vote peaceFig switch @miBar switch @miBank peaceReed switch @miStair'
+const duo=man+' @miFruit lace tithe vote @miBar otter string sink @miStair'
+const river='down below rowbird rowalone rowdog rowbird rowbell rowalone rowbird friday cry turn returned up call'
+export const tests=[
+ test('Abolition and four seals',four+' call explain forgive papers '+vote.slice(9)+' @miBank trystVeil @miStair law01 law11 law21 forcePike forceReed giveFig audit pass @miBank loveVeil vowVeil @miLodge savePike @miBar riskReed @miFruit saveFig @miStair '+river+' movecitizen switch abolish @miBar ring ring @miStair @miBank visit',
+   c=>c.done('mirror:free')&&c.done('mirror:union')&&c.done('mirror:winter')&&c.hp===20&&c.has('miBell')),
+ test('The arrow and the passage',duo+' invite wearHound dancePike danceReed danceFig danceVeil cross hands @miLodge riskPike @miBank riskVeil @miFruit riskFig @miStair down below tame rowdog rowalone rowbell rowalone rowbird friday call switch returned up call movecitizen switch judge',
+   c=>c.done('mirror:citizen')&&c.has('miDart')&&c.done('mirror:prince')),
+ test('A perfect measure',duo+' invite danceFig wearHound danceVeil wearSun dancePike wearHare danceReed vanish law22 switch hands',
+   c=>c.done('mirror:parliament')&&c.f.heat===0),
+ test('Veil’s copy',start+' duck oath enemy switch @miBank bank numbers till blameReed blameFig bribe steal walkVeiltue kissVeil @miFruit lace float call @miBar chain @miFruit vote @miStair invite danceVeil wearSun danceReed dancePike danceFig loose @miBank trystVeil @miStair law21 swords @miBank loveVeil vowVeil @miStair @miBar riskReed @miFruit saveFig @miStair switch '+river+' movecitizen switch judge',
+   c=>c.done('mirror:citizen')&&c.f.vows.tue==='Veil'),
+ test('Cavalry and coffins',start+' point oath staff @miFruit lace float @miBar fake otter string sink @miFruit vote @miStair invite wearHound danceReed wearSun danceFig dancePike danceVeil loose law01 law11 swords @miLodge savePike @miBank saveVeil @miFruit saveFig @miStair '+river+' movewhole switch judge',
+   c=>c.done('mirror:whole')),
+ test('The voyage',start+' duck oath enemy @miFruit lace strike @miStair @miLodge rush @miBar otter string open @miFruit vote @miStair invite danceReed danceFig dancePike danceVeil loose swords @miLodge savePike @miBank saveVeil @miFruit saveFig @miStair '+river+' moveroad switch judge',
+   c=>c.done('mirror:road')),
+ test('Sworn to Linn',man+' @miLodge salute call sal switch parry switch thrust walkPikehand kissPike @miBar otter string sink @miStair invite dancePike veil danceFig danceVeil danceReed loose @miLodge trystPike @miStair swords @miLodge lovePike vowPike jobPike @miBank riskVeil jobVeil @miFruit saveFig jobFig @miBar riskReed jobReed @miStair '+river+' movecitizen switch judge @miLodge visit',
+   c=>c.done('mirror:vowPike')&&c.has('iron')),
+ test('An orchard',duo.replace('vote @miBar','vote walkFighand kissFig @miBar')+' invite danceFig wearHound dancePike wearSun danceVeil danceReed draw @miFruit trystFig @miStair hands @miFruit loveFig vowFig',
+   c=>c.done('mirror:vowFig')&&c.f.witness),
+ test('Separate errands',man+' switch @miBank switch @miFruit lace tithe vote switch @miStair @glass',
+   c=>!c.f.tue&&c.f.solo.miBank===2&&c.at==='glass')
+]
