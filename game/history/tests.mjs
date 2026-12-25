@@ -1,0 +1,26 @@
+const h=s=>s.trim().split(/\s+/).map(k=>'history:'+k)
+const travel='go:green go:market go:pass go:high go:sky go:clock go:hsCut history:hire'.split(' ')
+const section=h('dig0 dig1 dig2 dig3')
+const dates=['put3 put1 put0 put2','put2 put0','put1 put3','put0 put1 put3','put3 put0 put2 put1']
+  .map((s,d)=>[d?h('page'+d):[],section,h(s+' enter')])
+const trains=h('route3 route0 route1 route2 send walk3 boy out')
+const sluices=h('walk2 east west walk1 ot pipe chute walk3 race walk0 break boats out')
+const dogs=h('scent0 walk1 rules scent3 walk2 scent1 scent2 walk3 scent4 scent5 mask walk0 rub0 rub2 rub3 sniff rub1 rub4 rub3 sniff rub2 rub5 rub3 sniff walk3 hound out')
+const treaty=h('learn0 walk1 learn1 walk2 learn2 say0 say1 say2 walk3 siblings seal names out')
+const herd=h('walk3 meet beat lead0 prep0 lead2 lead1 deliver home walk3 skin out')
+const city=h('report town street2 raise2 rubbing square invite0 invite1 invite2 invite3 invite4 charter last')
+
+export const tests=[
+  {
+    name:'Sixth layer',
+    steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],treaty,dates[4],herd,city,
+      h('street0 rubbing raise1 rubbing raise3 rubbing raise4 rubbing square locals trip3 fold'), 'go:clock',h('post minute')],
+    check:c=>c.has('hsMap')&&c.has('hsMinute')&&c.has('hsStamp')&&c.f.boy&&c.done('history:last')&&c.at==='hsTown'
+  },
+  {
+    name:'Recover disturbed deposits and keep the Queen soft',
+    steps:[travel,h('tool dig0 dig1 dig2 dig3 sieve0 sieve1 sieve2 put1 put3 put2 put0 put3 put1 put0 put2 page1 tool'),
+      section,h('put2 put0 enter break walk2 east west walk1 chute chute walk3 bypass walk0 break walk1 law')],
+    check:c=>c.has('hsClay')&&c.f.firstLaw&&c.f.drowned>0
+  },
+]
