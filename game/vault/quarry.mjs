@@ -12,7 +12,7 @@ export function collapse(c,i) {
   records(f,text)
   return text
 }
-export function weather(c) {
+export function weather(c,siphon) {
   const f=c.f, rooms=f.rooms, out=[], high=tide(f)
   if(high)out.push('High water. A line of oily froth goes up the guide ropes.')
   // First gravity, then sideways overflow. Retaining lips keep a wheel running.
@@ -40,6 +40,7 @@ export function weather(c) {
   rooms[gate].wet=0
   const drowned=[]
   for(const [i,r] of rooms.entries()) if(intact(r)) {
+    if(siphon&&r.wet>=3)r.wet--
     if(r.wet>=3&&r.site)drowned.push(pos(i))
     if(!span(f,i))r.strain=0
     else if(++r.strain>=2)out.push(collapse(c,i))
@@ -107,6 +108,9 @@ export function survey(c,add,inspect,orders) {
   }
   if(f.page==='fit') {
     if(i in d&&i!==gate) {
+      if(r.site==='motor'&&f.bags&&!r.hook)add('bag','Attach a lift bag',{group:'Fittings',hint:'Permanent drive without water.'},()=>{
+        f.bags--;r.hook=true;c.log('The wheel begins turning the moment you let go of the rope.')
+      })
       if(!r.rails)buy(c,add,'rail','Lay cart rails','Fittings',{iron:1},'Carries power from wheels and halves haul cost.',()=>{
         r.rails=true;c.log('The little brass shaft spins easily in its cradle beneath the track.')
       })
@@ -175,7 +179,7 @@ export function survey(c,add,inspect,orders) {
           orders(c,add,i)
           add('strip','Strip '+plans[r.site][0],{group:'Room',hint:'Returns one of each building material. Keeps fittings and piles. Releases workers.'},()=>{
             for(const k of Object.keys(plans[r.site][1]))plus(f.stock,k)
-            for(const p of f.people)if(p.job===i)p.job='free'
+            for(const p of f.people){if(p.job===i)p.job='free';if(p.bed===i)p.bed=-1}
             r.site='';r.order='';r.off=false;c.log('The carpenter pulls out the last nail with his teeth. A bare chamber again.')
           })
         }

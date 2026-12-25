@@ -28,9 +28,9 @@ function form(f,i,k,dist,on,p) {
   const cheap=(k)=>on.has(i)||f.tech.lathe?{}:{[k]:1}
   const recipe=(bill,goods,why='')=>({bill,goods,skill,why})
   switch(k) {
-    case 'caps':return recipe({}, {caps:3+extra+Number(damp)+Number(side.some(n=>n.site==='garden'))+Number(f.tech.mulch)})
-    case 'wood':return recipe({}, {wood:2+extra+Number(damp)})
-    case 'pitch':return recipe({}, {pitch:1+extra+Number(damp)})
+    case 'caps':return recipe({}, {caps:3+extra+Number(!!damp)+Number(side.some(n=>n.site==='garden'))+Number(!!f.tech.mulch)})
+    case 'wood':return recipe({}, {wood:2+extra+Number(!!damp)})
+    case 'pitch':return recipe({}, {pitch:1+extra+Number(!!damp)})
     case 'blocks':return recipe({}, {blocks:3+extra+Number(row(i)>=5)})
     case 'seam': {
       const goods={...rock[r.type][1]}
@@ -128,7 +128,7 @@ const priorities={
 }
 const score=(f,k)=>{const n=priorities[f.focusJob].indexOf(k);return n<0?9:n}
 export function loads(f,d) {
-  return 6+active(f,'store',d).length*4+(f.tech.axle?6:0)+workers(f).filter(p=>p.job==='carter'&&!p.hurt).length*9
+  return 10+active(f,'store',d).length*4+(f.tech.axle?6:0)+workers(f).filter(p=>p.job==='carter'&&!p.hurt).length*9
 }
 function haul(f,d,on) {
   const waiting=[]

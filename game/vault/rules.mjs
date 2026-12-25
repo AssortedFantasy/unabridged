@@ -73,7 +73,7 @@ export function mountain(c) {
 }
 // name, build cost, description. Shop orders in work.mjs.
 export const plans = {
-  hall:['Common table',{},'A water chute protects the gate. Six haul loads and two beds.'],
+  hall:['Common table',{},'A water chute protects the gate. Ten haul loads and two beds.'],
   beds:['Family rooms',{blocks:2,wood:2},'Four beds. Twice the comfort of sleeping at the table. Keep away from noise.'],
   kitchen:['Pastry bench',{blocks:2,wood:1},'Cook caps into meals or brew ale. More trays by a hot throat or forge.'],
   garden:['Parasol beds',{blocks:2},'Grow edible mushrooms. Damp rooms, springs and neighbours with gardens help.'],
