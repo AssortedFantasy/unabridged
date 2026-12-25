@@ -12,10 +12,13 @@ const date='hoop dance supperNote sunday'
 const book='boots pay hands'
 const last='balance family'
 const makePath='stock planpath mark6 mark2 mark5 mark3 mark4 mark4 cut'
+const neighbour=[start,paid,boat,'sell',paid,home,'ownRoom pageshift actpot pagecompany guest']
 const whole=[start,'pagepay storefoodbread storefoodbread pagetable',paid,'@grSteps lodge @grTable',boat,'sell',paid,
  home,'homeWork @grYard',makePath,'wear:grRule @grTable',paid,
  school,'river',paid,both,'names',paid,year,'riverDay',paid,date,'space',paid,book,'cuts',paid,last,'old',paid]
 export default [
+ {name:'Pass the bowl',steps:plan(neighbour,'twoPots pagetable turn'),check:c=>c.f.exchange==='pot'&&c.f.week.food===1},
+ {name:'Letters under the fence',steps:plan(neighbour,'twoBooks pageshift actboy @grLoft firstBook'),check:c=>c.f.exchange==='letters'&&c.done('grief:reader')},
  {name:'The boy’s version',steps:plan('path:past path:pastfield path:trainwild path:takefield',start,'story pageshift otherWork pagetable turn',boat,'sell turn',home,'ownRoom turn',school,'city turn',both,'names turn garble printIt @grLoft firstBook'),check:c=>c.done('grief:picture')&&c.done('grief:reader')},
  {name:'The kitchen',steps:plan(whole,'loaf supper @grLoft snooze @grTable mealgrRoll rest rest rest mealgrRoll doorKey annual otherBoy @grSteps @quay watchman meetAgain @grSteps @grTable allow light'),check:c=>c.done('grief:even')&&c.done('grief:family')&&c.done('grief:morning')&&c.f.table==='kitchen'},
  {name:'The next person',steps:plan(hard,boat,'retain turn',home,'ownRoom turn',school,'city turn',both,'margin turn',year,'breakDay turn',date,'free turn',book,'toy turn',last,'new turn supper bedroom'),check:c=>c.f.shorts>2&&c.f.table==='bed'&&c.has('grCoat')&&c.done('grief:home')},

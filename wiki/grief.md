@@ -50,6 +50,8 @@ After the wake you can take the room under the eaves for four pennies added to t
 
 A private wake needs three meals and brings four pennies from sorting Arn’s things. An open one needs five meals, but the boat hands cover two in each of the next two weeks. Visit the neighbours with a bowl once each week. Heart 2 gets you a second meal, Lore 2 adds a fire. Pair that with the pot, driftwood and mending. A loaf from your own pack covers two meals. In a pinch take a sewing bundle upstairs. Cover every week to earn a separate milestone.
 
+After three visits to May, give her two meals from the cupboard to get one automatically each later week instead of calling in person. Or set May and Tod a letter each. It counts as two reading afternoons and you can keep visiting with the bowl.
+
 Sell the boat share for 12, or 14 with Speech. Keeping it costs two per week until launch. Ask Bess at Orr Ferry for stock and mark the lengths **7 + 1, 5 + 3, 5 + 2 + 1**. Return to Bess with the work done. A launched boat brings three at the start of each later week. Both paths open a paid errand at Copper Delve.
 
 Visit the old racing club at Brackenford Green to get the path built. Moving the table to the window adds two to net earnings. A private room for Mara makes the mending afternoon free.

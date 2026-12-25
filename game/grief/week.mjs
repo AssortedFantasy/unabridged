@@ -55,6 +55,10 @@ function end(c,hours) {
   if(f.teacher&&f.school==='town'&&f.ch===4)f.bank+=3
   if(f.ch===4&&f.school==='town'&&!f.kit)c.log('Nell writes to say she has pawned her good boots. There was time enough to get the glass cut that morning but there was no money for the journey across town.')
   if(f.lodging==='room')f.week.food++
+  if(f.exchange==='pot'){
+    f.week.food++
+    c.log('May’s bowl is on the sill. One meal already in.')
+  }
   c.log('Penny Stairs · '+titles[f.ch]+'. '+[
     '',
     f.message==='now'?'Mick was gone before dawn. From the impression in a towel it seems that he spent part of the night with his head against the door.':'Mick writes back. Just two words. “I know.”',

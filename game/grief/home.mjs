@@ -14,16 +14,41 @@ export const neighbours=[
   [['sail:aidsea','sail:inquest','road:canal'],'Find a berth on a good ship','Out of a wide acquaintance with people who get wet for a living you find a woman who wants a suit of oilskins patched before the next tide. By the time she comes back for them the first wave of the ebb is going off the end of the steps.','Six pennies for the house and a length of cloth.',(c,w)=>{c.f.bank+=6;c.give('cloth')}]
 ]
 export const known=c=>neighbours.filter(([ids])=>ids.some(k=>c.done(k))&&!c.f['guest'+ids[0]])
-export function company(c,add) {
-  const f=c.f,w=f.week,ask=option(c,add,'At the back door')
-  for(const [ids,label,text,hint,act] of known(c))ask('guest'+ids[0],label,text,{hint,hours:2},()=>act(c,w))
-  if(!w.asked)ask('guest','Go round the other houses with a bowl','You had not realised how much of a job it would be to knock until you were standing on the step with the bowl in your hand. “Ah well,” says the first woman, “bring it in.” You go no further than her house. She has you look at a letter and you tell her what you think it means, and when you go she has made something for you to take.',{repeat:true,hours:2,hint:'One meal each week, or two with Heart 2, plus one fire with Lore 2.'},()=>{
+// Count actual visits, independent of which weeks a player spends elsewhere.
+// Older households with a bowl have already knocked once.
+function nextDoor(c,ask) {
+  const f=c.f,w=f.week,visits=f.visitsMay??(f.bowl?1:0)
+  if(f.exchange==='pot')return
+  if(!w.asked)ask('guest',visits?'Take the bowl back to May':'Go round the other houses with a bowl',[
+    'You had not realised how much of a job it would be to knock until you were standing on the step with the bowl in your hand. “Ah well,” says the first woman, “bring it in.” You go no further than her house. She has you look at a letter and you tell her what you think it means, and when you go she has made something for you to take.',
+    '“May,” says the woman. “My name. For next time.” A fresh letter in the same hand has come from her son at sea. He can write the names of every headland on the coast and he still has to draw her a little picture of a kiss.',
+    'There’s a note in the bottom of the bowl. “Dear May I am very well.” Tod has been sending her letters under the fence. “Haven’t the heart to tell him,” she says. “I can get as far as Dear.”',
+    'A bit of string between the two windows has a loop at each end. You send the bowl out empty. Halfway back it takes a little plunge and loses a potato. There is quite an argument over which house will get to keep it.',
+    'On May’s shelf are two rows of folded paper. A little black ship on the front of one set. On the other a wobbly bird. She takes down a letter from each and asks you to do the voices.',
+    'May has made a mark in the glaze with a diamond off a broken earring. “That’s as far up as I fill it when I’m cross with you.” You tip the bowl sideways. The mark is on the bottom.',
+    'You catch May taking in a bowl from the house on the far side. She catches you looking. “Where did you think I was growing all these beans?”',
+    'A long walk round by the river with May and a small piece of chalk. The little ships her son has sailed on are drawn to scale all the way down the wall. You scrub out a yard of one to fit the new one in.',
+    'The bowl has gone home with somebody else. You both sit down on the step with spoons and eat straight out of the pot.'
+  ][Math.min(visits,8)],{repeat:true,hours:2,hint:'One meal each week, or two with Heart 2, plus one fire with Lore 2.'},()=>{
+    f.visitsMay=visits+1
     w.asked=true;w.food+=c.rank('heart')>=2?2:1
     if(c.rank('lore')>=2)w.fire++
     if(!f.bowl){f.bowl=true;c.xp('heart',2)}
   })
-  if(f.word&&!w.fix)ask('mattress','Mend the neighbour’s bed','A leg has gone under the bed. It is difficult to see what’s happened until you get the whole thing up on the box and find that someone has been shaving it evening after evening with a little knife. The patient efforts of a child to have a place where none of the people under it could get in.',{repeat:true,hours:2,hint:'Pay from the yard errand. Three for the purse, five with Craft 2.'},()=>{
-    w.fix=true;f.bank+=c.rank('craft')>=2?5:3
+  if(visits<3||f.exchange)return
+  if(f.ch<8)ask('twoPots','Send the bowl back full','You carry the pot over with an old shirt wrapped round the handles. In a week the shirt comes back with the cuffs turned. After that things go one way or the other over the fence without anybody keeping track.',{hours:1,disabled:w.food<2?'Put two meals in the cupboard first.':'',hint:'Give two meals now. From next week a meal arrives automatically instead of a visit. No reading lessons with May.'},()=>{
+    f.exchange='pot';w.food-=2;remember(c,'The shirt we used to carry two houses’ dinners.')
+  })
+  ask('twoBooks','Set May and Tod a letter each','He starts with the correspondence under the fence. She starts with the word for the narrowest part of a river. Each is under the impression the other needs a little help.',{hours:3,hint:'Two reading afternoons for Tod. You can still call for food. Give up the shared pot.'},()=>{
+    f.exchange='letters';f.training+=2;remember(c,'Two pupils, each teaching the other.')
+  })
+}
+export function company(c,add) {
+  const f=c.f,w=f.week,ask=option(c,add,'At the back door')
+  for(const [ids,label,text,hint,act] of known(c))ask('guest'+ids[0],label,text,{hint,hours:2},()=>act(c,w))
+  nextDoor(c,ask)
+  if(f.word&&!w.fix)ask('mattress',f.lowBed?'Fit low beds for the neighbours':'Mend the neighbour’s bed',f.lowBed?'Word has got round the back lanes. The children show you how far up the legs to saw. You take care to knock on the top of each offcut and wait for an answer before you put it in your bag.':'A leg has gone under the bed. It is difficult to see what’s happened until you get the whole thing up on the box and find that someone has been shaving it evening after evening with a little knife. The patient efforts of a child to have a place where none of the people under it could get in.',{repeat:true,hours:2,hint:'Pay from the yard errand. Three for the purse, five with Craft 2.'},()=>{
+    w.fix=true;f.lowBed=true;f.bank+=c.rank('craft')>=2?5:3
   })
 }
 export function loftScene(c){
