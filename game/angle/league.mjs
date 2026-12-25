@@ -38,14 +38,16 @@ export function live(c){
   return c.f.match&&c.f.match.end>c.hour
 }
 export function result(c,b,release){
-  if(!live(c))return ''
+  // A cast costs an hour. The fight and the decision in the net are
+  // instantaneous, so a fish landed on the closing bell still counts.
+  if(!c.f.match||c.hour>c.f.match.end)return ''
   const r=c.f.match
   const delta=points({...r,scores:mention(r,fish[b.id],b,release)})-points(r)
   return delta?' · +'+delta+' points':''
 }
 export function enter(c,x,b,released){
   const r=c.f.match
-  if(!live(c))return
+  if(!r||c.hour>r.end)return
   r.scores=mention(r,x,b,released)
   c.log('A small boy comes tearing off down the towpath. '+standing(c))
 }

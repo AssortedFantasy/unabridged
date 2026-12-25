@@ -2,6 +2,9 @@ const chair=['go:green','go:market','go:quay','go:angChair','angle:begin']
 const play=s=>s.split(' ').map(k=>k.includes(':')||k==='spin'||k==='rest'||k==='wait'?k:'angle:'+k)
 const ring=play('pagecast hookcork wind true down')
 export default [
+  {name:'On the closing bell',steps:[chair,play('pageleague race rest'),Array(7).fill('wait'),play('pagecast hookcork true draw free')],check:c=>c.hour===c.f.match.end&&c.f.match.scores.cork===c.f.book.cork.len},
+  {name:'One cast too late',steps:[chair,play('pageleague race rest rest pagecast hookcork true draw free')],check:c=>c.f.book.cork.n===1&&!c.f.match.scores.cork},
+  {name:'Run forecast after the lift closes',steps:[chair,play('go:angWheel pagefolk lift back pageread track')],check:c=>c.state.log.at(-1).text.includes('Chair held')},
   {name:'Bone, blade and fly',steps:[chair,play('pagecast hookcork wind true ice pageboard pickcork cookfillet')],check:c=>c.has('fish')&&c.has('angBone')&&!c.has('angWholecork')},
   {name:'Joint title and the wedding boats',steps:[chair,play('go:angWheel pagefolk wheel grind20 grind00 grind20 grind10 grind10 grind10 pond bread race go:angHands pagefolk loop stroke0 stroke0 stroke0 stroke1 stroke2 stroke3 stroke3 stroke3')],check:c=>c.f.gate==='race'&&c.f.bride&&c.f.rod==='ferry'},
   {name:'Lantern crossing and a bell at sea',steps:[chair,play('go:angWheel go:angHands go:angFold pagefolk light hoof01 hoof00 hoof23 hoof11 hoof01 go:angEye pagefolk startclock go:angFold go:angHands go:angWheel go:angChair go:angWillow go:angCup go:angSalt go:angTongue pagefolk chime')],check:c=>c.done('angle:flock')&&c.done('angle:source')&&c.f.rod==='minute'},

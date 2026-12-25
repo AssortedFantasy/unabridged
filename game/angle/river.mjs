@@ -154,25 +154,25 @@ coal 48 3 1 bf hoar xdsr|Coal smelt|It’s the very last of a long file of littl
 export const runs=['pilgrim','pear','needleback','coal']
 export const arrives=c=>c.done('crag:gate')||c.done('crag:spring')
 export const restored=c=>c.done('deep:river')||c.f.siphon
-export const open=c=>c.f.gate==='stair'||c.f.lift>c.hour||c.f.gate==='race'
+export const open=(c,h=c.hour)=>c.f.gate==='stair'||c.f.lift>h||c.f.gate==='race'
 export function migration(c,h=c.hour){
   const s=turn(h),hour=h%144,up=hour<72,spot=Math.floor((up?hour:143-hour)/8)
   const i=s===2?spot:8-spot
-  const blocked=s!==2&&!open(c)&&i<4
+  const blocked=s!==2&&!open(c,h)&&i<4
   return {id:runs[s],i:blocked?4:i,up:s===2?!up:up,blocked}
 }
 export function local(c,i=bank(c),h=c.hour){
   const run=migration(c,h)
   return Object.values(fish).filter(x=>runs.includes(x.id)?x.id===run.id&&run.i===i:x.i===i||
     x.id==='glass'&&i===4&&arrives(c)||x.id==='vicar'&&i===3&&c.done('deep:river')||
-    x.id==='apple'&&i===4&&c.done('core:home')||x.id==='queen'&&i===2&&open(c))
+    x.id==='apple'&&i===4&&c.done('core:home')||x.id==='queen'&&i===2&&open(c,h))
 }
 export function feeding(c,x,i=bank(c),h=c.hour){
   const a=water(c,i,h), f=c.f, k=x.when
   if(k==='always'||k==='thaw'&&x.id==='glass'&&arrives(c))return true
   if(k in a)return !!a[k]
   return k===season[a.s].toLowerCase()||k===a.sky||({
-    slow:!a.fast,ebb:!a.flood,branch:restored(c),royal:open(c),bloom:f.orchard||c.done('core:home'),first:f.clock,
+    slow:!a.fast,ebb:!a.flood,branch:restored(c),royal:open(c,h),bloom:f.orchard||c.done('core:home'),first:f.clock,
     return:f.post>=2,ink:a.night&&f.ink
   })[k]||false
 }

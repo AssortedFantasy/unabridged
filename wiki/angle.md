@@ -25,7 +25,9 @@ Use the **River chart** to see the next rise or camp for it. Weather travels wes
 
 Ring a fish instead of simply releasing it. Track it in the **River book**. Each species can carry one ring. Fish move one bank every three hours, bouncing back at the ends. Recapture works even out of season. Catch one at least four banks from its release to earn a Warden’s compass for one-hour boat trips anywhere on the river.
 
-Each season lasts six days. A migrating shoal travels one bank every eight hours, reverses on day four and may stack up at the mill. Track it on the chart. Enter a match at any bank. Beat the final score within 16 hours, then declare at any bank. You can declare early or collect a ribbon later. Camping to change seasons advances time throughout the world.
+Each season lasts six days. A migrating shoal travels one bank every eight hours, reverses on day four and may stack up at the mill. Track it on the chart. The forecast allows for the fish lift closing after 12 hours.
+
+Enter a match at any bank. Beat the final score within 16 hours, then declare at any bank. With one hour left you can still make a scoring cast. You can declare early or collect a ribbon later. Camping to change seasons advances time throughout the world.
 
 | Season | Run | Win by scoring over | Scoring |
 |---|---|---|---|
