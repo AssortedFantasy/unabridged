@@ -17,12 +17,14 @@ Read the next move. Even leaving on foot gives the beast a turn.
 - Brace against bites to block 4 and lower strain by one.
 - Sidestep a charge to block it and slam the beast into the vein for 3 damage, a free layer and 2 strain.
 - Shell turns are safe but blunt attacks. Use them for work or escape.
-- Feed the indicated item to recruit a guard. It adds one attack and protection across trips until replaced.
+- Feed the indicated item to recruit a guard. It adds one attack and protection across trips. Switch between recruited species at the mine. Previously befriended species no longer need bait.
 - Igniting firedamp kills a beast, ruins the vein and adds 6 strain. Defeated beasts leave pressure pearls. Collect before leaving.
+
+Each guard can perform a special trick once a trip, twice with heart plus wild 6. A dog fetches cached goods, a crab clears strain, an eel fuels the lamp, a bull mines, sextons scare off beasts and a louse turns gas into a pearl. Tricks appear when useful and take no beat.
 
 ### Water and equipment
 
-Each central valve steers the next drop. East from E wraps to W and west from W wraps to E. The projected flood shows the whole path. You can release the cistern anywhere. Recharge at 1C or fit a pressure tap. Each flood replaces the wet path, hits beasts for 4 and condenses gas into pearls. Water takes one point off enemy attacks.
+Each central valve steers the next drop. East from E wraps to W and west from W wraps to E. The projected flood shows the whole path. You can release the cistern anywhere. Recharge at 1C or fit a pressure tap. Lore plus focus 6 lets you turn valves from the side galleries. Each flood replaces the wet path, hits beasts for 4 and condenses gas into pearls. Water takes one point off enemy attacks.
 
 Spend a pressure pearl at Nell’s workshop for a 22-beat lamp. Rope and cloth double the hod. Two iron buy a scale coat. A glass nautilus and pearl make a reusable winding horn that drives beasts off for 5 strain.
 
@@ -38,7 +40,7 @@ After one trip, open Nell’s tool room at Copper Delve. Each pattern takes fixe
 
 ## Connections
 
-Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md).
+Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A tallow hand from Aul adds 12 lamp beats and clears strain when light falls below ten. A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md).
 
 ## Spoilers
 

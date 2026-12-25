@@ -3,7 +3,13 @@
 // afterSeed, afterMinute, afterLung survive customs. The household clock advances
 // only on marked shifts. Travel, reading, and crossing banks leave it alone.
 
+import {stockroom,contraband,year,workshop,block,blockActions,rowText,finalOrder} from './after/row.mjs'
+import {tailoring} from './marrow/kit.mjs'
+import {openCase,sol,solLead,solText} from './after/sol.mjs'
+import {moreTests} from './after/tests.mjs'
+
 const places = {
+  afterRow:{name:'Tarry Row',links:['afterHouse','afterHall'],desc:'The street rises so steeply that the woman in the top house looks down the chimney of the bottom house to see if her sister is up yet. Against the candle shop wall two people are sheltering from the rain under an open ledger.'},
   afterGate:{name:'Eastern Register',links:[],desc:'A staircase leads up out of the river. Dry things are handed to you as you climb it. A towel, a biscuit, the news that you are dead. Above the landing stretches a red brick city called Aul.'},
   afterHall:{name:'Office of Small Mercies',links:['afterGate'],desc:'The queue coils around a model of the world on a scale of an inch to the inch. The section in this building is a model of the queue. A clerk beckons from inside it.'},
   afterHouse:{name:'Eight Ladles Lane',links:['afterGate','afterHall'],desc:'A house of green brick in the lee of the old walls. Even the smallest bedsit has a pear tree and a cupboard full of bowls. The landlord, a terrier, has fallen asleep on the rent book.'},
@@ -13,15 +19,10 @@ const places = {
   afterReed:{name:'The Raft Republic',links:['afterCourt','afterClay'],desc:'The capital of Usk afloat on bundles of sedge. Every morning by popular vote the city turns another degree. The citizens sleep with a waterproof map under each pillow.'},
   afterBridge:{name:'The Bridge of Kitchens',links:['afterCourt','afterReed'],desc:'The stone piers of Brackenford’s first bridge crowd the dark. Dangling under each arch, a kitchen. Anyone crossing in the rain can stop for soup by opening a trapdoor.'}
 }
-const locals = {
-  afterSeed:{name:'Pip of the dead',desc:'Plant in Hartwood for a tree that remembers its future.'},
-  afterMinute:{name:'Minute in a bottle',desc:'Unstopper at the Cloth Market to earn a whole shift’s wages in an instant.'},
-  afterLung:{name:'Spare breath',desc:'A frog-sized pair of bellows. Keep one for your next defeat or use it to return Malt.'}
-}
 const goods=[
   ['afterSeed',2,1,'An extinct fruit. Grow it in Hartwood.'],
   ['afterMinute',3,2,'Recover eight coin at Cloth Market.'],
-  ['afterLung',5,3,'Revive after a defeat at full health, or help Malt breathe.']
+  ['afterLung',5,3,'Revive after a defeat at full health, or help Malt breathe.'],...contraband
 ]
 const quarter=['Sowing','Swelling','Gathering','Scalding']
 const shifts=f=>quarter[f.turn%4]+' · Year '+(1+Math.floor(f.turn/4))
@@ -42,7 +43,7 @@ const crops=[
   ['Glass pears',5,2,'fruit','The fruit is so clear you can already see the little trees inside. Each pear can hide goods at customs.']
 ]
 const init=()=>({
-  trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
+  ...block(),...openCase(),trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
   family:[],friends:[],meals:0,deed:false,loft:false,hearth:false,
   petition:null,right:0,errors:0,public:0,rule:'',bribes:0,
   cargo:[],heat:0,cover:0,runs:0,
@@ -56,6 +57,7 @@ function shift(c) {
   const f=c.f
   f.turn++
   if(f.turn%4===0) {
+    year(c)
     const due=f.deed?0:1
     const cost=Math.min(f.bowls,due)
     f.bowls-=cost
@@ -262,16 +264,17 @@ function house(c,add) {
   garden(c,add,'bed','ripe','Back garden')
   if(f.loft) garden(c,add,'second','secondRipe','Roof garden')
 }
+const limit=c=>6+Math.min(4,c.trait('haul'))
 const bulk=f=>f.cargo.reduce((n,i)=>n+goods[i][2],0)
-const hide=f=>f.cover+Number(helper(f,0))+Number(!!f.gift)+(f.rule==='custom'?2:0)
-const risk=f=>f.cargo.length?Math.max(0,Math.min(6,bulk(f)+f.heat-hide(f))):0
+const hide=c=>c.f.cover+Number(helper(c.f,0))+Number(!!c.f.gift)+(c.f.rule==='custom'?2:0)+Math.min(4,c.trait('stealth')+Math.floor(c.rank('guile')/4))
+const risk=c=>c.f.cargo.length?Math.max(0,Math.min(6,bulk(c.f)+c.f.heat-hide(c))):0
 const load=(c,f)=>f.cargo.map(i=>c.item(goods[i][0]).name).join(', ') || 'empty'
 function market(c,add) {
   const f=c.f
   const buy=desk(c,add,'Under the counter')
-  goods.forEach(([item,price,size,hint],i)=>buy('buy'+i,'Pack '+c.item(item).name,{price,hint:'Bulk '+size+'. '+hint,disabled:bulk(f)+size>6?'Satchel holds six bulk':''},()=>{
+  goods.forEach(([item,price,size,hint],i)=>buy('buy'+i,'Pack '+c.item(item).name,{price,hint:'Bulk '+size+'. '+hint,disabled:bulk(f)+size>limit(c)?'Satchel holds '+limit(c)+' bulk':''},()=>{
     f.cargo.push(i)
-    c.log(['A little black seed slides up the palm of your hand.','Sixty tiny clicks. They start up again every time you look away.','The bellows sleep with their handles tucked under them.'][i])
+    c.log(['A little black seed slides up the palm of your hand.','Sixty tiny clicks. They start up again every time you look away.','The bellows sleep with their handles tucked under them.','The candle is still warm.','The gold comes wrapped in the page of a cheap prayer book.','A length of lace as soft as the hem of an old shirt.'][i])
   }))
   if(f.cargo.length) buy('refund','Unpack the last item',{hint:'Full refund.'},()=>{
     f.bowls+=goods[f.cargo.pop()][1]
@@ -281,7 +284,7 @@ function market(c,add) {
     f.heat=Math.max(0,f.heat-3)
     c.log('You hand out lozenges until closing time. The constable has stopped asking where you live.')
   })
-  if(c.has('deepShell')) buy('diver','Sell a fossil to a sea ghost',{cost:{deepShell:1},hint:'Earn 8 bowls.'},()=>{
+  if(c.state.bag.deepShell) buy('diver','Sell a fossil to a sea ghost',{cost:{deepShell:1},hint:'Earn 8 bowls.'},()=>{
     f.bowls+=8
     c.log('The ghost sits down on the cobbles and puts the shell to her ear. “I can hear my house.”')
   })
@@ -307,9 +310,9 @@ function customs(c,add) {
       c.log('The wax takes the shape of a sleeping lion. You are instructed not to wake it.')
     })
   }
-  go('leave','Walk back into life',{hours:1,hint:f.cargo.length?'Confiscation chance '+risk(f)+'/6. Only the satchel is at risk.':'Free passage.'},()=>{
+  go('leave','Walk back into life',{hours:1,hint:f.cargo.length?'Confiscation chance '+risk(c)+'/6. Only the satchel is at risk.':'Free passage.'},()=>{
     if(f.cargo.length) {
-      if(c.rand(6)<risk(f)) {
+      if(c.rand(6)<risk(c)) {
         c.log('The inspector unscrews an eye, rolls it down your sleeve and gives a low whistle. Confiscated: '+load(c,f)+'. Suspicion falls to zero.')
         f.heat=0
       } else {
@@ -576,11 +579,11 @@ function inside(c) {
   const job=c.at==='afterHall'?law(f)+'\n\n'+f.right+' sound rulings, '+f.errors+' overturned. '+(f.rule?'Your ordinance is in force.':'Six votes and three sound rulings to win office.'):''
   const family=c.at==='afterHouse'?'Beds '+f.family.length+'/'+seats(f)+' · '+(names(f.family)||'no guests')+'\n\nGarden · '+bedText(f,'bed','ripe')+(f.loft?' / Roof · '+bedText(f,'second','secondRipe'):'')+
     f.family.map(i=>'\n\n'+hires[i][0]+' · '+(helper(f,i)?hires[i][5]:hires[i][2])).join(''):''
-  const trade=['afterGate','afterMarket'].includes(c.at)?'Satchel '+bulk(f)+'/6 · '+load(c,f)+' · Suspicion '+f.heat+' · Concealment '+hide(f)+' · Confiscation '+risk(f)+'/6.':''
+  const trade=['afterGate','afterMarket'].includes(c.at)?'Satchel '+bulk(f)+'/'+limit(c)+' · '+load(c,f)+' · Suspicion '+f.heat+' · Concealment '+hide(c)+' · Confiscation '+risk(c)+'/6.':''
   const i=['afterClay','afterReed','afterBridge'].indexOf(c.at)
   const court=c.at==='afterCourt'?lawsuit(f):i<0?'':riddle(f,i)
   const orientation=c.at==='afterGate'?'Earn bowls at Small Mercies or at home. Reach the Court of Open Wills through the office or market.':''
-  return [top,job,family,trade,court,orientation].filter(Boolean).join('\n\n')
+  return [top,solText(c),job,family,trade,court,c.at==='afterRow'?rowText(c):'',orientation].filter(Boolean).join('\n\n')
 }
 
 const start=['go:green','go:market']
@@ -597,6 +600,7 @@ const rule=c=>{
 }
 const election=['after:deal',Array(6).fill(rule)]
 const tests=[
+  ...moreTests,
   {name:'amended succession',steps:[seat,casework.slice(0,-1),'after:name0','after:prove','after:name1','after:prove'],check:c=>c.f.puts===1 && c.done('after:line')},
   {name:'one more breath below the railway',steps:[start,'buy:cloth','buy:cloth',river,'go:afterMarket','after:buy2','go:afterGate','after:wrap','after:wrap','after:leave','go:under','go:mine','deep:descend',Array.from({length:11},()=>['deep:down','deep:up']),'deep:down'],check:c=>c.at==='inn' && c.hp===c.maxHp && !c.has('afterLung') && c.done('after:runner')},
   {name:'the city kitchen',steps:[seat,election,'after:pass','go:afterHouse','after:hearth','after:invite2','after:feast','after:bed1','after:bedwater','after:bedpick'],check:c=>c.f.rule==='pass' && c.f.meals===1 && c.f.bed===-1},
@@ -610,12 +614,17 @@ const tests=[
   {name:'the laundress',steps:[start,'buy:cloth',river,'go:afterHouse','after:invite0','after:friend0','go:afterMarket','after:buy0','go:afterGate','after:leave','go:under','go:fen','go:woods','after:grow'],check:c=>c.has('wood',5) && c.done('after:runner')}
 ]
 export default {
-  id:'after',title:'The ninth bowl',places,items:locals,init,tests,
+  id:'after',title:'The ninth bowl',places,items:stockroom,init,tests,bonuses:tailoring,needs:['deep'],
+  guide:{at:'still',text:'Cross to Aul to work the register of the dead, keep a household and contest a disputed will.'},
   scene(c) {
     if(Object.hasOwn(places,c.at)) return inside(c)
     if(c.at==='still' && c.f.verdict==='return' && !c.f.raised) return 'On the mud by the crossing, a shadow lying on its back. Malt still needs '+(['body','voice','lung'].filter(k=>!c.f[k]).join(', ')||'a call from the shore')+'.'
   },
   actions(c,add) {
+    sol(c,add,desk)
+    if(Object.hasOwn(places,c.at)) workshop(c,add,desk)
+    if(c.at==='afterRow') return blockActions(c,add,desk)
+    if(c.at==='afterHall') finalOrder(c,add)
     const i=['afterClay','afterReed','afterBridge'].indexOf(c.at)
     if(i>=0) district(c,add,i)
     else if(c.at==='afterGate') customs(c,add)
@@ -638,6 +647,6 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.trips) return
-    return 'Aul, east of Stillwater · '+shifts(f)+'. '+(!f.case?'Ask about Malt at the Court of Open Wills.':!f.seal?'Prove Malt’s family line. Records '+f.sites.length+'/3.':!f.verdict?'Claim judgment at the Court of Open Wills.':f.verdict==='commons'?'Meet day visitors at Stillwater.':!f.raised?'Restore Malt at Stillwater with wood, cloth, bread and a smuggled breath.':!f.purse?'Find Malt at Orr Ferry.':f.purse===1?'Malt cooks at Orr Ferry.':'Malt writes at Saint Orra’s Keep.')+(f.days?' Visiting passes '+f.days+'.':'')
+    return (solLead(c)?solLead(c)+' ':'')+'Aul, east of Stillwater · '+shifts(f)+'. '+(!f.case?'Ask about Malt at the Court of Open Wills.':!f.seal?'Prove Malt’s family line. Records '+f.sites.length+'/3.':!f.verdict?'Claim judgment at the Court of Open Wills.':f.verdict==='commons'?'Meet day visitors at Stillwater.':!f.raised?'Restore Malt at Stillwater with wood, cloth, bread and a smuggled breath.':!f.purse?'Find Malt at Orr Ferry.':f.purse===1?'Malt cooks at Orr Ferry.':'Malt writes at Saint Orra’s Keep.')+(f.days?' Visiting passes '+f.days+'.':'')
   }
 }

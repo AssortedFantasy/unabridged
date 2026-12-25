@@ -35,9 +35,9 @@ const plans=[
   ['deepSquare',{deepGlass:1,deepChalk:1},['metal','steel','bronze'],'You cut a true right angle by scribing a circle on the table. The new mark goes right across the names of the last shift.',2]
 ]
 export const newRail=()=>({
-  ...benchInit(), samples:{}, bell:'',barriers:[3,4,5],dug:[],rescued:[],late:[],time:0,
-  spoken:[],shored:[],taught:0,proof:[],book:false,court:'',offer:0,claims:[],compDay:0,
-  hound:false,search:false,academy:0,repair:0,skills:[],tribute:false,stone:false,code:''
+  ...benchInit(), samples:{}, bell:'',barriers:[3,4,5],petUses:0,rescued:[],late:[],time:0,
+  spoken:[],proof:[],court:'',claims:[],compDay:0,
+  hound:false,tribute:false,stone:false
 })
 const crew=[
   ['Ena Vell',4,'2C','You see the lamp first. A woman, knees drawn up to her chest, is turning the knob of the broken lamp with her good hand.','She asks for the time three times on the way up. The third time you tell her it’s getting on for supper and you’re buying.'],
@@ -157,7 +157,7 @@ export function debris(c,add,beat) {
 }
 const evidence=[
   [8,'black ticket','Recover the pay ticket','A rejected husband sits with his paper folded to the share prices. On the back is an impression of last Friday’s pay ticket. The last line has been pasted over.'],
-  [13,'false bell','Measure the wire','You measure from the bell to the junction. It was cut twenty inches short. The night shift could ring all it wanted. Nobody could hear.'],
+  [13,'false bell','Measure the wire','You measure from the bell to the junction. It was cut twenty inches short. Before the emergency cable went in, the night shift could ring all it wanted. Nobody could hear.'],
   [18,'lead penny','Weigh the pensions','Every third penny in the pit fund is lead washed with silver. You rub a stain on the cuff of your shirt.']
 ]
 export function collect(c,add,beat,pack) {
@@ -183,6 +183,10 @@ export function collect(c,add,beat,pack) {
     f.strain=0
     c.log('A lump of rock the size of your boot lands where your head just was.')
     beat(c,0,20)
+  })
+  if(c.state.bag.afterCandle && f.lamp<10) add('candle','Light the five wicks',{group:'Work the seam',cost:{afterCandle:1},hint:'Add 12 lamp beats and calm the surrounding rock.'},()=>{
+    f.lamp+=12;f.strain=0
+    c.log('Five flames lift in the shape of a hand. All around you the little cracking sounds cease.')
   })
   if(c.has('deepPitch') && f.lamp<9) add('burn','Feed pitch to the lamp',{group:'Work the seam',cost:{deepPitch:1},hint:'Add eight beats. No time on the rescue clock.'},()=>{
     f.lamp+=8

@@ -20,9 +20,23 @@ Eight bowls buy the house and a second bed. Seven more buy an attic with a third
 
 ### Customs
 
-Cough Market changes two coin into three bowls. Pack up to six bulk. At departure your chance of losing the whole satchel is **bulk plus suspicion minus concealment**, out of six. At zero risk you always pass. Failure clears suspicion. Success adds one. Working for the constable clears three.
+Cough Market changes two coin into three bowls. Start with six bulk. Haul can add four more. At departure your chance of losing the whole satchel is **bulk plus suspicion minus concealment**, out of six. At zero risk you always pass. Failure clears suspicion. Success adds one. Working for the constable clears three.
 
-One cloth hides two bulk. A glass pear hides three. Merel can hide one. Inspect the total at the Register before leaving. You can return unneeded items for a full refund at the market.
+One cloth hides two bulk. A glass pear hides three. Merel can hide one. Stealth plus one per four ranks of guile can hide up to four more. Inspect the total at the Register before leaving. You can return unneeded items for a full refund at the market.
+
+### Tarry Row
+
+Walk from Small Mercies or Eight Ladles Lane. Two bowls put you in charge of a refuge. The two beds and starter supplies are enough to house a small household right away. Choose a project, then select the actual item to donate. Equipment stays out of the supplies.
+
+When the year turns, occupied rooms use one meal per two beds in use, rounded up. They also burn one fuel, plus one each for frost and wet weather at Stillwater. Check the street before advancing your last season. Weather can change while you work.
+
+A meal from home supplies two meals here. Buy three fuel for two bowls, or bring wood. A public pot saves a meal each year and two roof patches save one fuel. A household leaves after two bad years in a row. For one bowl you can bring them back. Each good year earns votes and qualifies lodgers for placement.
+
+### Merel’s table
+
+Invite Merel to live with you or buy the house. Her patterns accept particular materials by type. Choose an unequipped piece, then make the item. At craft 2, add a separate finish to grant extra traits whenever you equip that design. A new finish replaces the previous one.
+
+Fire tiles in Ul to get tooth powder for a mask. Press paper on the rafts and buy tea at the Bridge of Kitchens. Carry burial leaf, widow’s lace or a tallow hand through customs for specialist work across the river.
 
 ## Connections
 
@@ -49,3 +63,11 @@ Choose each heir on its own page. A rejected filing opens at the broken link. Am
 Reclaim the life for Malt or let her keep the visiting fund. The fund grants two bowls and one visitor pass each New Year. Meet visitors at Stillwater. A warden with 18 bowls can finance both outcomes. The judgment is final.
 
 To bring Malt back, buy a spare breath for five bowls and smuggle it through customs. With no suspicion, two cloth suffice. On the west bank you also need bread and a scaffold of one wood and one cloth. The great divorce at Tern supplies an alternative frame. Call Malt across, then find her at Orr Ferry. Fish opens her kitchen there. Ink brings her to Saint Orra’s Keep as a historian instead.
+
+### The refuge and the paybook
+
+Nim and Hob benefit from a quiet room. Gerda needs two roof repairs or lore 3. The rafters need reed paper or sail 2. The twins need three votes or the sanctuary at Nine Chimneys. Find all five households a home, then choose in Small Mercies between public baths and leasing the house to the workers.
+
+Bring Sol’s book from the [night shift](deep.md) to the Court of Open Wills. Speak with witnesses at Small Mercies, Cough Market, the Bridge of Kitchens or Tarry Row. Two accounts suffice. A good rescue or lore plus focus 4 can replace the interviews.
+
+Answer timekeeper, third floor, and only that two tins came down. See Sol at Tarry Row. Pay for his bed, use local support or let him lose the room. You can help him move back later. The certified roll is sufficient evidence for the mine. Bring the letter to Dene at the inn, then return to Sol with her reply.

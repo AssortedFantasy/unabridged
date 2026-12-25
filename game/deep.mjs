@@ -205,6 +205,7 @@ function surface(c,add) {
 
     f.lamp=maxLight(c)
     f.strain=0
+    f.petUses=1+Number(c.rank('heart')+c.rank('wild')>=6)
     startShift(c)
     f.tours++
     c.move('deepPit')
@@ -213,6 +214,10 @@ function surface(c,add) {
   }
   add('descend','Ride Nell’s cage below the mine',{hint:'Explore 21 stations. Call the cage back anywhere to bank your finds.'},()=>lower(1))
   if(!f.tours) return
+  for(const i of f.recruits) if(f.friend!==i) add('kennel'+i,'Take the '+beasts[i][0],{group:'Pit guards',hint:petMoves[i][1]},()=>{
+    f.friend=i
+    c.log('It hears your step and comes to the little gate before you get there.')
+  })
   for(const i of f.anchors) add('skip'+i,'Lower to '+pos(i)+' · '+chambers[i][0],{group:'Cage stops'},()=>lower(i))
   for(const [key,label,cost,hint] of upgrades) if(!f.kit[key]) {
     add(key,label,{group:'Nell’s workshop',cost,hint},()=>{
@@ -258,12 +263,13 @@ function conflict(c,add) {
       beat(c,0,4)
     }
   })
-  add('tame','Take it on as a pit guard',{group,cost:{[food]:1},hint:'Replaces your guard. +1 attack and protection on all trips.'},()=>{
+  const familiar=f.recruits.includes(r.enemy) || c.rank('heart')+c.rank('wild')>=6+r.enemy || c.done('marrow:fullmoon')
+  add('tame','Take it on as a pit guard',{group,cost:familiar?{}:{[food]:1},hint:'Replaces your guard. +1 attack and protection. '+petMoves[r.enemy][1]+(familiar?' No bait needed.':'')},()=>{
     f.friend=r.enemy
     if(!f.recruits.includes(r.enemy)) f.recruits.push(r.enemy)
     if(f.recruits.length>=4) c.mark('herdsman','Befriended four species below the Delve')
     r.hp=0
-    c.log('It sniffs your offering. A cautious mouth closes around your wrist, then lets go. Now it won’t leave your side.')
+    c.log((familiar?'It comes to you without bait.':'It sniffs your offering.')+' A cautious mouth closes around your wrist, then lets go. Now it won’t leave your side.')
     c.xp('wild',2)
     beat(c)
   })
@@ -271,6 +277,44 @@ function conflict(c,add) {
     r.hp=0
     c.log('It runs ahead of the sound until the two are indistinguishable.')
     beat(c,5)
+  })
+}
+const petMoves=[
+  ['Find buried goods','Fetch the first stack in the nearest cache.'],
+  ['Lock claws around a prop','Bring strain down to zero without losing light.'],
+  ['Burn the lamp clean','Recover six beats of light.'],
+  ['Charge the wall','Dig a layer for no strain.'],
+  ['March on a beast','Drive the local beast away.'],
+  ['Scrape a pearl','Extract a pearl from local gas without fire.']
+]
+function trained(c,add) {
+  const f=c.f,i=f.friend,r=room(f)
+  if(i<0 || !f.petUses)return
+  const [label,hint]=petMoves[i]
+  const nearest=f.rooms.map((v,j)=>j).filter(j=>count(f.rooms[j].stash)).sort((a,b)=>Math.abs(a-f.at)-Math.abs(b-f.at))[0]
+  const available=[nearest!==undefined && count(f.bag)<capacity(c),f.strain>0,true,r.left>0,r.hp>0,r.gas][i]
+  if(!available)return
+  add('guard',label,{group:'Pit guard · '+beasts[i][0],hint:hint+' No beat. Uses left '+f.petUses+'.',hours:0},()=>{
+    f.petUses--
+    if(i===0) {
+      const stash=f.rooms[nearest].stash,k=Object.keys(stash)[0]
+      const n=Math.min(stash[k],capacity(c)-count(f.bag))
+      stash[k]-=n
+      if(!stash[k]) delete stash[k]
+      pack(c,k,n)
+      c.log('The dog comes back covered in wet clay. In his jaws '+c.item(k).name+' × '+n+' from '+pos(nearest)+'.')
+    } else if(i===1) {
+      f.strain=0;c.log('The crab locks into place. One by one its little legs stop vibrating.')
+    } else if(i===2) {
+      f.lamp+=6;c.log('The eel glows at the edges. A little tongue of light runs up the lamp wick.')
+    } else if(i===3) {
+      c.log('You set a finger on the spot. The bull shuts its eyes and goes to work.');dig(c)
+    } else if(i===4) {
+      r.hp=0;c.log('At the sight of an open grave and six earnest little faces the beast makes up its mind to leave.')
+    } else {
+      r.gas=false;pack(c,'deepPearl')
+      c.log('A long slow breath in. A softer breath out. The louse places a pearl in your palm.')
+    }
   })
 }
 function plumbing(c,add) {
@@ -286,6 +330,11 @@ function plumbing(c,add) {
       })
     }
   }
+  if(c.rank('lore')+c.trait('focus')>=6 && layer<6 && f.at%3!==1) add('remote','Read the side valve',{group,hint:'Turn this level’s pipes once east without returning to the center. Lore and focus 6.'},()=>{
+    f.valves[layer]=(f.valves[layer]+1)%3
+    c.log('You trace the old chalk marks to the stopcock under the bench. Next flood · '+course(f).map(pos).join(' → ')+'.')
+    beat(c)
+  })
   if(f.pump) add('flush','Open the cistern',{group,hint:'Replace the wet path. Hit beasts for 4. Turn gas into pearls. Refill at 1C.'},()=>{
     flood(c)
     beat(c)
@@ -425,6 +474,7 @@ export default {
     })
     if(c.at!=='deepPit') return
     const i=f.at,r=room(f)
+    trained(c,add)
     debris(c,add,beat)
     collect(c,add,beat,pack)
     if(r.hp) conflict(c,add)
