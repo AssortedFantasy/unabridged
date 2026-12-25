@@ -56,3 +56,12 @@ Everything except id, title, actions optional. Prefix item/place IDs yourself, u
 Context getters: `c.at` current place id, `c.hour` absolute, `c.day` 1-based, `c.time` 0..23, `c.hp`, `c.maxHp`, `c.f` module state, `c.state` whole save (prefer helpers). Read-only queries: `c.count(id)`, `c.has(id, n=1)`, `c.rank(skill)`, `c.done('example:opened')` global milestone, `c.item(id).name`, `c.place(id).name`. Mutators for effects and ticks: `c.log(text)`, `c.give(id,n=1)`, `c.take(id,n=1)` throws if insufficient, `c.heal(n)`, `c.hurt(n)`, `c.xp(skill,n=1)`, `c.move(placeId)` instant, `c.rand(n)` uniform integer 0..n-1, `c.pick(array)`, `c.mark('localid','Title of memorable deed')` once, auto-prefix. All time via hours. Crossovers encouraged via inventory, skills, shared landmarks and c.done. Record exports in a comment atop your file. Avoid modifying other modules' state. New place IDs one word, no special chars.
 
 Tests use full action ids, start fresh at inn (default seed 42, set seed if needed), check gets your context. A step can also be a function `c=> fullActionId` or a nested array of steps. No cheats. Run `node check.mjs yourid` to isolate, `node check.mjs yourid --trace` for verbose. Write tests even if runner still coming. Have fun!
+
+## Runtime (UI and tooling only)
+
+Import `{createGame}` from `./engine.mjs`, default import modules (array) from `./world.mjs` (Node dynamic discovery, browser served by server). `const game = createGame(modules)`. game has properties modules (array), places/items (objects keyed by id; place.links are normalized bidirectional arrays), skills (string array). game methods:
+
+- fresh(seed=42) -> state. State shape {version:1, seed, rng, at, hour, hp, maxHp, bag:{id:count}, xp:{skill:points}, flags:{moduleId:object}, marks:{fullId:{title,hour}}, seen:{placeId:visitCount}, log:[{hour,text}], turns}. log limited to 80 entries.
+- save(state) -> JSON string. load(string) -> state, validates, fills new module defaults. context(state,moduleId) -> c.
+- actions(state) -> array {id,label,hint,group,hours,cost,disabled} (disabled empty string when available, otherwise reason; group default module title, 'Travel' for go:xxx, 'Essentials' for rest/wait). act(state,fullActionId) -> NEW state or throws on error. 
+- view(state) -> {name,desc,scene:string[],journal:[{id,title,text}],actions} (name/desc are current place, journal id is module id). Order actions as given within group. core adventure id is core, actions without prefix. 
