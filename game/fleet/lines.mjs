@@ -1,3 +1,4 @@
+import {connections,bound,runInfo} from './connections.mjs'
 import {groups,ports,all} from '../exchange/goods.mjs'
 import {inspect} from '../exchange/local.mjs'
 import {zone,centre,name,date,seats,maxLoad,model,capacity,bulk,hasTag,driver,value,modes,pickUp,dropOff,leg,pathTo,
@@ -11,7 +12,7 @@ const frequency=['next','6','12','24']
 const waits=[1,2,3,4,6,8,12,24]
 const routePrefs={short:'Fewest links',fast:'Fast roads',safe:'Avoid rough ground'}
 const card=(c,l)=>centre(c,l.from)+' → '+centre(c,l.to)+' · '+cargoName(c,l)
-const origin=l=>l.mode==='job'?'Freight store':pickUp[l.buy]
+const origin=l=>pickUp[l.buy]
 const sink=l=>l.mode==='job'?clients[l.tender]?.buyer||'No buyer':dropOff[l.sell]
 const fallback='On refusal the goods stay at the destination freight shed.'
 const movable=(c,v)=>v.line.length<6&&!v.active
@@ -38,8 +39,8 @@ function valid(c,v,l){
  if(['job','own'].includes(l.mode)){
     if(!c.items[l.item])return 'Choose an article.'
     if(l.qty>capacity(c,v,l.item))return 'Reduce the quantity.'
+    if(l.buy!=='local'&&!listed(c,l.from,l.item))return 'Check pickup yard.'
     if(l.mode==='own'){
-      if(l.buy!=='local'&&!listed(c,l.from,l.item))return 'Check pickup yard.'
       if(['store','sell'].includes(l.sell)&&!listed(c,l.to,l.item))return 'Check delivery yard.'
       if(l.sell==='give'&&!hasTag(c,l.item,'grain','food','medicine','herb','cloth','wool','wood','oil','fuel'))return 'Choose food, medicine, cloth or fuel.'
     }
@@ -51,7 +52,7 @@ function summary(c,v,l){
  const problem=valid(c,v,l)
  if(problem)return problem
  const q=estimate(c,v,l,h)
- if(q.error&&!q.hours)return 'Loading would stop · '+q.error+'.'
+ if(q.error&&!q.hours)return 'Due '+date(h)+'. If still unresolved at loading · '+q.error+'.'
  return 'If sent now · leaves '+date(h)+', estimated '+date(h+q.hours)+' · '+q.text+'.\n'+
    'Outlay '+q.total+' (crew '+q.staff+', cover '+q.premium+', escort '+q.guard+', upkeep '+q.repair+', stock '+q.buy+'). Receipt about '+q.income+' before losses.'+
    (q.error?' '+q.error+'.':'')
@@ -67,7 +68,7 @@ function legText(c){
    l.mode==='job'&&b?b.buyer+' wants '+b.n+' units · '+b.tags.join(', ')+' · '+b.hours+'h from loading. '+(preferred(c,l.tender)?'Preferred rates.':''):'',
    l.buy==='buy'?'Wholesale ceiling '+(l.limit||'none')+' coin per unit on average.':'',
    l.sell==='sell'?'Wholesale floor '+(l.floor||'none')+' coin per unit on average. '+fallback:'',
-   summary(c,v,l)
+   bound(c,l),summary(c,v,l)
  ].filter(Boolean).join('\n\n')
 }
 function addOrder(c,to){
@@ -122,6 +123,7 @@ function line(c,add){
     })
     add('waitCar','Wait for '+name(v)+'’s next event',{group,hours:v.due-c.hour,hint:'Other work continues.'},()=>c.log('You stay by the board.'))
  }else{
+    add('rename','Paint a new vehicle name',{hours:0,group,input:{label:'Vehicle name',initial:name(v),limit:26}},answer=>{v.nick=answer||'';c.log(name(v)+' · the paint is still wet.')})
     const l=currentLeg(v),remaining=v.line.length-v.index,loop=closed(v)
     if(l){
        const error=valid(c,v,l), issue=estimate(c,v,l,runAt(c.hour,l)).error
@@ -184,8 +186,10 @@ function order(c,add){
  if(l.mode==='own'||l.mode==='job'){
    menu(c,add,'goods','Select goods and quantity','goods','Pick a warehouse or wholesale article.','Manifest',()=>{f.category=-1})
    if(l.mode==='own')menu(c,add,'rules','Pickup and delivery rules','rules','Buy, sell, move goods or donate at arrival.','Manifest')
+   else menu(c,add,'rules','Contract pickup','rules','Choose shed, exchange store or wholesale purchase.','Manifest')
    if(l.mode==='job')menu(c,add,'bill','Read the terms','client','Review the buyer’s letter.','Manifest',()=>{f.client=dest;f.returnTo='order'})
  }
+ add('guide','Survey each link',{hours:0,group,hint:'Read weather, wear and road risks along the draft.'},()=>c.log(runInfo(c,v,l,runAt(c.hour,l))))
  menu(c,add,'times','Set timetable','times','Set the layover and departure clock.',group)
  menu(c,add,'via','Route through another place','via','Specify an intermediate link without unloading.',group,()=>{f.area=zone.findIndex(z=>z.ids.includes(l.from))})
  add('prefer','Route search · '+routePrefs[l.fav],{group,hours:0,hint:'Cycle fewest links, fast roads, avoid rough ground.'},()=>{
@@ -246,7 +250,7 @@ function rules(c,add){
  for(const [i,val] of Object.entries(pickUp))if(l.buy!==i)add('from'+i,'Collect · '+val,{group:'Load at '+centre(c,l.from),hours:0,disabled:i!=='local'&&!listed(c,l.from,l.item)?'Open the exchange at a wholesale yard. Only listed goods.':undefined},()=>{
    l.buy=i;c.log('Source · '+val+'.')
  })
- for(const [i,val] of Object.entries(dropOff))if(l.sell!==i)add('into'+i,'Deliver · '+val,{group:'Land at '+centre(c,l.to),hours:0,disabled:['sell','store'].includes(i)&&!listed(c,l.to,l.item)?'Open the exchange at a wholesale yard. Only listed goods.':undefined},()=>{
+ if(l.mode==='own')for(const [i,val] of Object.entries(dropOff))if(l.sell!==i)add('into'+i,'Deliver · '+val,{group:'Land at '+centre(c,l.to),hours:0,disabled:['sell','store'].includes(i)&&!listed(c,l.to,l.item)?'Open the exchange at a wholesale yard. Only listed goods.':undefined},()=>{
    l.sell=i;c.log('Destination · '+val+'. '+fallback)
  })
  function money(key,label){
@@ -259,6 +263,7 @@ function rules(c,add){
  if(l.sell==='sell')money('floor','Sell floor')
 }
 function times(c,add){
+ connections(c,add)
  const l=c.f.draft
  for(const h of waits)if(l.delay!==h)add('lay'+h,h+'h layover',{hours:0,group:'Minimum wait at this stop'},()=>{
    l.delay=h;c.log('Earliest departure from now · '+date(runAt(c.hour,l))+'.')
@@ -279,7 +284,7 @@ export function lineScene(c){
    case 'fleet':return f.fleet.map(x=>vehicleLine(c,x)).join('\n')
    case 'line':return lineNote(c,v)
    case 'manifest':return v.line.map((l,i)=>[
-      (i+1)+'. '+trail(c,l),cargoName(c,l)+' · '+clockText(l)+(l.secure?' · guarded':''),
+      (i+1)+'. '+trail(c,l),cargoName(c,l)+' · '+clockText(l)+(l.secure?' · guarded':''),bound(c,l),
       ['job','own'].includes(l.mode)?origin(l)+' → '+sink(l)+(l.partial?' · partial OK':' · full only')+(l.buy==='buy'?' · ceiling '+(l.limit||'none'):'')+(l.sell==='sell'?' · floor '+(l.floor||'none'):''):''
    ].filter(Boolean).join('\n')).join('\n\n')
    case 'dest':case 'via':return name(v)+' · '+(model(v).river?'Inland waterways only. ':'Public roads. ')+(f.page==='dest'?'Leave from '+centre(c,tail(v))+'. Add up to six legs.':'Choose a waypoint. Goods stay on board.')

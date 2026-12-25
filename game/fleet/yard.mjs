@@ -4,7 +4,7 @@ import {centre,date,model,models,driver,seats,vehicle,warehouse,sellable,tags,ha
   maxLoad,rated,worksAt,weatherText,stationBonus,rough,listed,priceAt,regions,hub,name} from './land.mjs'
 import {wallet,addStore,post} from './clock.mjs'
 import {selected,carText,pager,change,menu,vacant} from './ui.mjs'
-import {clients,preferred,show} from './bills.mjs'
+import {clients,preferred,show,offer} from './bills.mjs'
 import {crew} from './staff.mjs'
 import {transfer} from '../exchange/local.mjs'
 
@@ -227,7 +227,8 @@ function trade(c,add){
  if(x.full>=3&&!x.terms)for(const [id,title,hint] of [
     ['quality','Certified grade','Add 1 coin per unit.'],
     ['patient','Later collections','Allow 8 additional hours.'],
-    ['retail','Retail concession','Add 4 coin per full load.']
+    ['retail','Retail concession','Add 4 coin per full load.'],
+    ...(preferred(c,a)||c.job==='barter'?[['exchange','Supply a return load',offer(c,a).label]]:[])
  ])add('term'+id,title,{group:'Choose permanent terms',hint},()=>{
    x.terms=id
    c.log('The buyer sends back a signed copy. '+hint)

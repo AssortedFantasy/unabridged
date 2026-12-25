@@ -75,12 +75,33 @@ export const account=()=>({full:0,short:0,units:0,income:0,terms:'',day:-1})
 export const at=k=>clients.findIndex(b=>b.to===k)
 export const allowed=(c,b,k)=>hasTag(c,k,...b.tags)
 export const preferred=(c,n)=>c.done(clients[n].deed)
+// These are goods made by the consignee or taken by them in payment.
+// Never touch the public exchange until a carrier actually offers them there.
+const backhaul={
+ market:'bread',green:'exWax',quay:'exCure',pass:'exMilk',mine:'exCoal',free:'exFelt',
+ court:'exSeal',vine:'exWine',ink:'exPaper',spire:'exJar',brass:'exNail',fen:'exBlue',
+ woods:'exOak',steppe:'exHide',frost:'exWool',high:'exTin',still:'exCheese',jade:'exVelvet',
+ orchard:'exWax',coast:'exPlank',sun:'exFlax'
+}
+export function offer(c,i){
+ const k=backhaul[clients[i].to],price=value(c,k)
+ const n=price<5?2:1
+ const cost=Math.max(1,n*price-2)
+ return {k,n,cost,label:n+' '+c.item(k).name+' in place of '+cost+' coin on every full, timely delivery. Collect in the buyer’s town or schedule another pickup there.'}
+}
 export const itemsFor=(c,v,n,loc)=>Object.keys(c.f.yards[loc]?.stock||{}).filter(k=>allowed(c,clients[n],k)&&capacity(c,v,k)>0)
 export function clientPrice(c,n,k,q){
  const f=c.f,x=f.accounts[n],b=clients[n]
  const preferredRate=preferred(c,n)?2:0
  const base=Math.max(1,Math.min(22,value(c,k)))+1+preferredRate+Number(x.terms==='quality')
- return base*q+(q>=b.n?b.extra+Number(x.terms==='retail')*4:0)
+ const gross=base*q+(q>=b.n?b.extra+Number(x.terms==='retail')*4:0)
+ return gross
+}
+export function contractQuote(c,i,k,q){
+ const amount=clientPrice(c,i,k,q)
+ const lot=c.f.accounts[i].terms==='exchange'&&q>=clients[i].n?offer(c,i):null
+ if(!lot||lot.cost>amount)return {amount,lot:null}
+ return {amount:amount-lot.cost,lot}
 }
 export const show=(c,i)=>{
  const f=c.f,b=clients[i],x=f.accounts[i]
@@ -88,14 +109,15 @@ export const show=(c,i)=>{
  return [b.buyer+' at '+centre(c,b.to)+' · '+b.n+' units · '+b.hours+'h · '+b.tags.join(', ')+'.',
     b.letter,
     'Dispatch from a different freight shed. The clock starts on departure. Base appraisal capped at 22 + 1 per unit, then '+b.extra+' coin for a full load. Half pay for late work. '+good+'.',
+    !x.terms||x.terms==='exchange'?(x.terms?'Standing exchange. ':c.job==='barter'?'“No empty wagons,” says the buyer, recognising a fellow factor. “We can arrange that.” ':preferred(c,i)?'Partners can arrange an exchange. ':'Factors and preferred suppliers may sign for a return load. ')+offer(c,i).label:'',
     x.full+' full on time, '+x.short+' short or late · '+x.income+' coin earned. '+(x.terms?'Renewed · '+x.terms+'.':x.full>=3?'Choose standing terms.':'Three full on time unlock standing terms.')].join('\n\n')
 }
 export function collectBill(c,v,l,q,h){
  const x=c.f.accounts[l.tender],b=clients[l.tender]
  const late=h-v.load.sent>b.hours+(x.terms==='patient'?8:0)
  const full=!late&&q>=b.n
- let pay=q?clientPrice(c,l.tender,l.item,q):0
- if(late)pay=Math.floor(pay/2)
+ const exchange=contractQuote(c,l.tender,l.item,q)
+ const pay=late?Math.floor(clientPrice(c,l.tender,l.item,q)/2):exchange.amount
  if(full){
    x.full++
    if(x.full===3){
@@ -106,5 +128,5 @@ export function collectBill(c,v,l,q,h){
    if(c.f.accounts.filter(a=>a.full).length>=6)c.mark('six','Kept six houses supplied by road and river')
  }else x.short++
  x.units+=q;x.income+=pay
- return {amount:pay,text:b.buyer+(late?' · late':full?' · accepted':' · short')}
+ return {amount:pay,lot:full?exchange.lot:null,text:b.buyer+(late?' · late':full?' · accepted':' · short')}
 }

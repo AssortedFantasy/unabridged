@@ -86,7 +86,7 @@ export function priceAt(c,at,k,n,mode){
  return inspect(c.state,at,k,n,mode)
 }
 export const status=(f,v)=>v.active?(v.load?'en route':'queued'):v.note||'idle'
-export const name=v=>names[v.id]
+export const name=v=>v.nick||names[v.id]
 export const model=v=>models[v.type]
 export const driver=(f,v)=>f.staff[v.driver]
 export const vehicle=(i,type,at,worker)=>({

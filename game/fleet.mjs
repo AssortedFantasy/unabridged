@@ -4,6 +4,7 @@
 // common / crown / house. fleetPass is an actual coach chit. Read freight
 // shed stock from c.state.flags.fleet?.yards?.[place]?.stock?.[item].
 // Only exchange/local's explicit order interface may move wholesale stock.
+import {boardText,boardActions} from './fleet/connections.mjs'
 import {sorting,expressActions,expressScene,countOpen} from './fleet/sorting.mjs'
 import {office,stops,centre,weatherText,vehicle,warehouse,total,name,date} from './fleet/land.mjs'
 import {account} from './fleet/bills.mjs'
@@ -20,7 +21,7 @@ import {fleetItems} from './fleet/land.mjs'
 import {tests} from './fleet/tests.mjs'
 
 const views={
-  express:[expressActions,expressScene],sort:[expressActions,expressScene],
+  board:[boardActions,boardText],express:[expressActions,expressScene],sort:[expressActions,expressScene],
   accounts:[accounts,accountText],staff:[staff,staffScene],person:[staff,staffScene],
   committee:[hall,hallText],excise:[risk,riskText],underwrite:[suretyActions,suretyScene],
   claim:[trial,trialText],ride:[ride,routeText]
@@ -57,6 +58,7 @@ function top(c,add){
    ['underwrite','Write insurance'+(f.under.bond?.loss?' · Claim due':''),'Back other carriers with your own company funds.'],
    ['excise','Excise and losses','Risk, investigations, indemnity and the unlicensed trade.'],
    ['claim','A short hundred',mission(c)],
+   ['board','Departure board','Check incoming and outgoing connections for the next three legs.'],
    ['express','Express bags · '+countOpen(f)+' in progress','Time a relay across several services.'],
    ['committee','Road committee','Incorporation, working equipment and complaints.']
  ].entries())menu(c,add,k,label,k,hint,i<4?'Operations':i<8?'Routes and staff':'Appointments',()=>{f.assign=false})

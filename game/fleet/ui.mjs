@@ -22,7 +22,7 @@ export function pager(c,add,list,each,group='More',size=7){
    c.log('You turn the page.')
  })
 }
-export const flag=(c,v)=>v.active?(v.load?'Out · '+(v.load.delayServed?'delayed':'next stop'):'Loading')+' '+date(v.due)+' · '+v.left+' legs left':(v.note||'Idle')
+export const flag=(c,v)=>v.active?(v.load?'Out · '+(v.load.delayServed?'delayed':'next stop'):v.holding?'Holding':'Loading')+' '+date(v.due)+' · '+v.left+' legs left':(v.note||'Idle')
 export function vehicleLine(c,v){
  return name(v)+' · '+model(v).name+' at '+centre(c,v.at)+' · '+flag(c,v)
 }

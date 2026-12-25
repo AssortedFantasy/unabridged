@@ -17,6 +17,8 @@ const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun ho
 const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
 const transfer=[start,lowBudget,bill,postStop,newCar(1,0).slice(1),p('dest togreen modeown goods qty2 back guard save home fleet car0 dest tomarket modeown goods qty2 back guard save send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')]
 export const tests=[
+ {name:'hold for a named feeder',steps:[transfer.slice(0,-2),'fleet:meet0',transfer.at(-1)],check:c=>c.done('fleet:relay')&&c.f.yards.green.stock.bread===2},
+ {name:'the factor sends the bread back',steps:[p('path:past path:pastcell path:trainguile path:takebarter'),rich,p('home accounts draw25 home exit @market'),Array(10).fill('buy:bread'),p('@quay desk stores stock goodbread in12 home fleet car0 reset dest tomarket modejob guard save homeward save send6'),idleDays(3),p('home clients contract0 termexchange home fleet car0 edit1 modeown goods qty2 back guard save send2 dayRun')],check:c=>c.f.backhauls===1&&c.f.yards.quay.stock.bread===2},
  {name:'Orr post',steps:[start,first,p('send2 dayRun')],check:c=>c.done('fleet:post')&&c.f.fleet[0].at==='quay'&&c.f.fleet[0].times===2},
  {name:'return tickets',steps:[charter,p('ride chits ridemarket')],check:c=>c.at==='market'&&c.has('fleetCap')&&c.f.scholarship},
  {name:'the bag reaches the other counter',steps:[firstDay,postStop,p('stores take goodbread out2')],check:c=>c.has('bread',2)&&!c.f.yards.market.stock.bread},

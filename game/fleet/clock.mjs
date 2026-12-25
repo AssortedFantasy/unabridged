@@ -1,3 +1,4 @@
+import {inboundTime} from './connections.mjs'
 import {boardSack,landSack,awaiting} from './sorting.mjs'
 import {witnessOn,witnessOff} from './claim.mjs'
 // Time moves only through the engine. Resolve equal-time arrivals before
@@ -6,7 +7,7 @@ import {witnessOn,witnessOff} from './claim.mjs'
 import {transfer} from '../exchange/local.mjs'
 import {date,link,name,model,driver,ground,stationBonus,warehouse,runAt,capacity,maxLoad,seats,bulk,delicate,fee,rated,
         currentLeg,closed,tripLength,priceAt,value,total,centre,consign,limit,weight,worksAt} from './land.mjs'
-import {clients,allowed,collectBill,clientPrice} from './bills.mjs'
+import {clients,allowed,collectBill,contractQuote} from './bills.mjs'
 
 export const post=(f,text,h)=>{
  f.logs.unshift(date(h)+' · '+text)
@@ -125,7 +126,11 @@ export function estimate(c,v,l,h){
      units=x.n;cost=x.cost
      text=units+' '+c.item(l.item).name
      base=units*Math.min(35,value(c,l.item))
-     if(l.mode==='job')income=clientPrice(c,l.tender,l.item,units)
+     if(l.mode==='job'){
+       const deal=contractQuote(c,l.tender,l.item,units)
+       income=deal.amount
+       if(deal.lot)text+=' · return '+deal.lot.n+' '+c.item(deal.lot.k).name
+     }
      if(l.mode==='own'&&l.sell==='sell'){
        const q=priceAt(c,l.to,l.item,units,'sell')
        if(!q.error&&-q.cost>=l.floor*units){income=-q.cost;market=true}
@@ -157,6 +162,9 @@ function setEdge(c,v,h){
 function load(c,v,h){
  const f=c.f,l=currentLeg(v)
  if(v.at!==l.from)return flag(f,v,h,'Wrong terminal')
+ const meet=inboundTime(c,l,h)
+ if(meet>h){v.due=meet;v.holding=true;return}
+ v.holding=false
  const q=estimate(c,v,l,h)
  if(q.error){
     if(v.wait&&!v.delayed&&q.error!=='Service due'){
@@ -251,6 +259,12 @@ function unload(c,v,h){
  if(l.mode==='job'&&t.was){
    const q=collectBill(c,v,l,n,h)
    income=q.amount;text=q.text
+   if(q.lot){
+     addStore(c,l.to,q.lot.k,q.lot.n)
+     text+=' · left '+q.lot.n+' '+c.item(q.lot.k).name+' in the freight shed'
+     f.backhauls=(f.backhauls||0)+1
+     if(f.backhauls===5)c.mark('factor','Settled five orders in goods and coin')
+   }
    f.units+=n
  }else if(l.mode==='own'&&n){
    f.units+=n
