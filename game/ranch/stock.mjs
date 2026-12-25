@@ -26,7 +26,7 @@ export function adopt(c,key,first=false){
   const f=c.f,a=stock(f,key)
   if(!f.lines.includes(key))f.lines.push(key)
   f.pick=a.id
-  go(c,'animal',(first?'“You have your own mark now,” says Marn. “Remember the first name in your book. When things go wrong you can always work back from there.”\n\n':'')+a.name+' comes to you with a note of her feeding habits. '+breeds[key].text)
+  go(c,'animal',(first?welcome(c,a)+'\n\n':'')+a.name+' comes to you with a note of her feeding habits. '+breeds[key].text)
 }
 export function own(c,add,start=false){
   const f=c.f
@@ -164,6 +164,7 @@ export function animal(c,add){
     })
   }else{
     collect(c,add,a,b)
+    friend(c,add,a)
     if(a.ail){
       const remedy={thirst:'Carry two buckets up the bank','sore foot':'Wash and pack the hoof',fright:'Sit out the weather together'}[a.ail]
       const herb=c.has('ranchMedicine')?'ranchMedicine':tagged(c,'medicine herb','herb')
@@ -187,3 +188,4 @@ export function animal(c,add){
   if(f.tab!=='animal')page(c,add,'animal','Return to '+a.name,'','Records')
   page(c,add,'herd','All stock','','Records')
 }
+import {first as welcome,friend} from './person.mjs'

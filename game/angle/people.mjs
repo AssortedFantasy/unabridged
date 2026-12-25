@@ -217,7 +217,7 @@ function willow(c,add){
     ]){
       if(id==='gift'&&known(f,'root')||id==='ship'&&f.raft)continue
       add(id,label,{hint,disabled:wait>0?'Apples in '+wait+'h':id==='gift'&&!f.book.apple?'First fish up a Scrumper':''},()=>{
-        f.apples=c.hour+13
+        f.apples=c.hour+(f.saved?7:13)
         if(id==='ship'){
           f.raft=c.hour+3;c.log('The first cargo for Candlemakers’ Cut. Pau knots the wet sleeves into a sail. “Take them to my sister. First big teeth marks you see in them, that’s her.”')
         }else if(id==='cider'){
@@ -320,3 +320,4 @@ export function detail(c){
   if(i===8&&f.hat&&known(f,'dark')&&!f.star)return 'Star glasses, clockwise from north · '+(f.stars||[0,0,0,0]).join(' ')+'. Each cycles 0→1→2→0. Match Elm’s card · 1 2 0 2.'
   return hooks[i]
 }
+

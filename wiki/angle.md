@@ -52,6 +52,10 @@ The folding coracle from [Candle Fen](fen.md) gives immediate survey boat access
 
 ## Spoilers
 
+### What the river remembers
+
+The wedding singer can call the bride aboard at Handshake Bend. Anchor to meet the groom and witness his refusal. A former clerk, smuggler or cutpurse can inspect the seals on Ebi’s unsorted mail and trace the missing money to Lorn. A millwright or joiner can free trapped water during the mill trial. A soldier or shield-bearer can call the submerged file to a halt at the Cut. If you lost the harvest, look for sunken fruit under the orchard raft. Explorers and clock makers can sight along the bell route for a shortcut to sea.
+
 ### Rods, races and rarities
 
 - **Hanging Pastures** — Send Pip and Young Rose, return Pip, send Commander and Old Rose, return Young Rose, send the two fastest together. Take the Shepherd’s crook. Milk here daily for bigger catches.

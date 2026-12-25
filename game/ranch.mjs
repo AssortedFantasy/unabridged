@@ -11,6 +11,7 @@ import {works,shopScene,workshop} from './ranch/works.mjs'
 import {agents,tradeScene,waybill} from './ranch/roads.mjs'
 import {signs,signsScene} from './ranch/wild.mjs'
 import {ring,ringScene,letters} from './ranch/ring.mjs'
+import {keeper} from './ranch/person.mjs'
 
 function init(){
   return {started:false,tab:'',serial:0,use:0,pick:0,herd:[],lines:[],fields:makeFields(),land:0,homes:0,
@@ -49,9 +50,10 @@ function actions(c,add){
     page(c,add,'signs','Book of tracks','Wildlife around fifteen settlements. Look under Stock agents away from home.')
     if(f.round||chosen(f))page(c,add,'ring',f.round?'Return to judging':'Stock shows','Enter the selected animal in one of four trials.')
     letters(c,add)
+    keeper(c,add)
     agents(c,add)
-    add('work','Work the feed mill',{hours:rank(c,'craft','might')>=5?1:3,hint:'Earn four coin, one press cake and '+(2+f.homes)+' oats.'},()=>{
-      c.give('coin',4);c.give('ranchCake');c.give('ranchOats',2+f.homes);c.xp('craft')
+    add('work','Work the feed mill',{hours:f.clutch||rank(c,'craft','might')>=5?1:3,hint:'Earn four coin, '+(f.clutch?'two press cakes':'one press cake')+' and '+(2+f.homes)+' oats.'},()=>{
+      c.give('coin',4);c.give('ranchCake',f.clutch?2:1);c.give('ranchOats',2+f.homes);c.xp('craft')
       c.log('The miller cups a little of the crushed seed in his palm. “Warmer than your hand,” he says. “That’s when you want to let the boards up.” He weighs you out a ration to take away.')
     })
     return

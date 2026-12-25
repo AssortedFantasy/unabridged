@@ -55,6 +55,10 @@ Enter one show per animal per day. Classes are open year round and pay double in
 
 ## Spoilers
 
+### Old trades
+
+Millwrights, joiners and clock makers can find a fault in the feed mill and double its press cake. A survivor of the lost harvest can bury oats for the first short night. Explorers can drain two pastures at once. An empty weapon hand, waterproof boots or a suitable trade opens a first meeting with each animal. After copying the old account, former clerks, witnesses and factors can steam apart the spine before calling the roll. This opens a third permanent settlement with four sponsored homes and eight cream.
+
 ### Breeding and tracking
 
 Buy the Grey donkey from Stock agents on the High Drovers’ Road. Pair that line with a horse to raise a mule. Mules can haul but cannot breed. Sponsor three trusting animals for three families to receive the Double herding pipe and extra oats on every feed mill shift.

@@ -74,6 +74,10 @@ function midnight(c,h){
       const graze=Math.min(qty,Math.max(0,p.grass-(f.reserve?2:0)))
       if(graze)grazed=true
       p.grass-=graze;qty-=graze
+      if(qty>f.manger&&f.silo===1){
+        f.silo=2;f.manger+=12
+        c.log('The first empty trough. Before anyone can come for you, you’ve gone up the hedge with a fork. The old bone turns up under a foot of green grass. Twelve feeds unlocked from the hidden store.')
+      }
       const ration=Math.min(qty,f.manger)
       f.manger-=ration;qty-=ration;used+=ration
       if(qty)failed++;else manure++

@@ -7,6 +7,7 @@ import {bank,bait,fish,where,lane,water,report,route,local,places,needs,feeding,
 import {known,stock,tackle,method,fight,fightScene,start,target} from './angle/tackle.mjs'
 import {standing,league,ledger,visitors,record,meat,result} from './angle/league.mjs'
 
+import {seat,debtScene,peopleRemember,elsewhere} from './angle/old.mjs'
 import tests from './angle/tests.mjs'
 import {names,hooks,people,detail} from './angle/people.mjs'
 import {board,offer,stockItems,sky} from './angle/creel.mjs'
@@ -127,7 +128,7 @@ function scene(c){
     style:'Your choice lasts until changed.',
     league:'One match at a time, any bank. Report here to close it, even after time runs out.',
     ledger:Object.keys(f.book).length+'/'+Object.keys(fish).length+' drawn. '+Object.keys(f.freed).length+' species released.',
-    folk:f.tab==='folk'?detail(c):'',
+    folk:f.tab==='folk'?[detail(c),debtScene(c)].filter(Boolean).join(' '):'',
     board:'Choose “Pack whole in ice” in the net. Buyers pay for distance from home. Sold at '+Object.keys(f.houses).length+'/9 ports. Brush shelters let you collect fry.',
     cut:f.tab==='cut'&&fish[f.cutting]?offer(c,fish[f.cutting]):''
   }
@@ -136,11 +137,11 @@ function scene(c){
 function actions(c,add){
   const f=c.f,i=bank(c),b=f.battle
   if(c.at==='coast'&&c.has('angMoon'))add('moon','Follow the white star',{hours:0,hint:'Jump to the Orr at Sea.'},()=>{c.move('angTongue');c.log('When you look up from the star there’s salt water on both sides of you.')})
-  if(i<0)return
+  if(i<0)return elsewhere(c,add)
   if(!f.begun){
     add('begin','Borrow Ebi’s switch',{hours:0,hint:'Fish all nine reaches. Free tackle and a book of patterns.'},()=>{
       f.begun=true
-      c.log('“Got a table?” he asks. You haven’t. Ebi unfolds the back of the chair and a table comes out. On it he puts a hazel switch, some line, a leather worm and a thick book of patterns.\n\n“Start with one star. Keep the line tight without breaking it. Watch the strain each pull will give you. Centre’s best. When it gets away from you, use a correction. Then you bring it back here and I’ll see how long it is.”')
+      c.log(seat(c)+' Ebi unfolds the back of the chair and a table comes out. On it he puts a hazel switch, some line, a leather worm and a thick book of patterns.\n\n“Start with one star. Keep the line tight without breaking it. Watch the strain each pull will give you. Centre’s best. When it gets away from you, use a correction. Then you bring it back here and I’ll see how long it is.”')
     })
     return
   }
@@ -161,7 +162,7 @@ function actions(c,add){
     if(f.tab==='ledger')ledger(c,add)
     if(f.tab==='style')method(c,add)
     if(['board','cut'].includes(f.tab))board(c,add)
-    if(f.tab==='folk')people(c,add)
+    if(f.tab==='folk'){people(c,add);peopleRemember(c,add)}
     if(f.tab==='boat')route.forEach((k,j)=>{
       if(i!==j)add('row'+j,places[k].name,{hours:1,group:j>i?'Downstream':'Upstream'},()=>{c.move(k);c.log('You carry all the little bends in your wrist now.')})
     })
@@ -196,4 +197,5 @@ export default {
     ].filter(Boolean).join(' ')||'Orr Ferry → Penny’s Chair. '+Object.keys(f.book).length+'/58 species, '+f.ribbons.length+'/4 ribbons.'
   }
 }
+
 
