@@ -4,12 +4,12 @@ import {weather} from '../weather/climate.mjs'
 export const noun=id=>items[id].name
 export const list=ids=>ids.map(noun).join(', ')
 export const catalog=Object.keys(ground).filter(at=>!ground[at].region)
-export const science=c=>c.rank('lore')+Math.floor(c.trait('sight')/2)+Number(c.done('stone:map'))
+export const science=c=>c.rank('lore')+Math.floor(c.trait('sight')/2)+2*Number(c.done('stone:map'))
 export const human=c=>c.rank('heart')+c.trait('speech')
 export const digit=(c)=>c.trait('dig')+Math.floor(c.trait('might')/2)
 export const letters=['A','B','C','D']
 export const freshPit=()=>({
-  d:0,x:0,tenure:'',dues:0,water:0,roof:0,damage:0,timber:0,drain:0,work:0,cut:[],cores:[],done:false,
+  d:0,x:0,tenure:'',dues:0,water:0,roof:0,damage:0,timber:0,drain:0,work:0,cut:{},cores:[],done:false,
   picked:{},last:0,dispute:0,posted:false,inspected:false,
 })
 const claims={free:'perpetual deed',rent:'lease',shares:'cooperative',open:'charter',seized:'disputed claim'}
@@ -203,7 +203,7 @@ const stack=(arr,id,n)=>{if(n)arr[id]=(arr[id]||0)+n}
 function rate(c,b,s){
   const k=layer(s,b),rich=(s.cut[loc(s)]||0)<2
   const share=Number(s.tenure==='shares')
-  const n=1+Number(rich)+Number(c.trait('haul')>=2)+Number(s.d>0)-share
+  const n=1+Number(rich)+Number(c.trait('haul')>=2)+Number(s.d>0)+Number(s.tenure==='open'&&c.f.verdict==='district')-share
   const small=1+Number(s.d===2)+Number(science(c)>=4&&s.cores.includes(loc(s)))
   return {k,rich,n:Math.max(1,n),small}
 }
@@ -217,7 +217,7 @@ function dig(c,add,b,s){
   const cost=Math.max(1,Math.min(5,1+Math.floor(hard/3)+s.d-Math.floor(digit(c)/2)))
   const note=w.kind+' · water +'+wet+' · strain +'+pressure+' · '+(rich?'fresh':'worked')+'.'
   function incur(extra,dust){
-    s.work++;if(s.dues)s.dues--
+    s.work++;f.worked++;if(s.dues)s.dues--
     s.cut[loc(s)]=(s.cut[loc(s)]||0)+1
     s.damage=Math.min(6,s.damage+dust)
     s.water=Math.min(5,s.water+wet)
@@ -273,6 +273,7 @@ export const opening=(c,add)=>{
     add('visit','Survey '+b.name,{group:'Stone Register',hours:0,hint:b.desc},()=>{
       f.here=c.at;f.gpage='inspect'
       f.plots[c.at]??=freshPit()
+      if(c.at==='quay'&&f.quayRight)f.plots[c.at].tenure='open'
       c.log('You put the surveyor’s line across the outcrop. Surface samples are free. Log each of the four faces to earn a survey fee.')
     })
     return

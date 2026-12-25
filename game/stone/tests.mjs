@@ -1,0 +1,18 @@
+const s=words=>words.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'stone:'+k)
+const pass=s('@green @market @pass')
+const mine=[pass,s('@mine join')]
+const survey=s('visit book section evidence')
+const nett=['go:green','go:market','buy:ink',s('@pass @mine join @stoneHall file @mine'),survey,s('@pass @ruin'),survey,s('@court'),survey,s('@free'),survey,s('@quay'),survey,s('@market @pass @mine @stoneHall evidencemine evidenceruin evidencecourt evidencequay cast ledger writ @stoneShop roomkiln planPipe make @stoneHall @mine @pass @ruin @court findbook canal hear')]
+const hammer=['go:green','go:market','buy:wood','buy:iron',s('@pass @mine @stoneHall @stoneShop roomkit planHammer trial adjustpush adjustease adjustcool adjustpush'),'wear:stoneHammer']
+export const tests=[
+  {name:'A district pension',steps:[nett,s('fund @ruin @pass @mine @stoneHall memorial')],check:c=>c.done('stone:district')&&c.has('stoneRule')},
+  {name:'Return to the lower ground',steps:[nett,s('share @ruin @pass @mine visit rights rent inspect d1 core quarry @stoneHall pension')],check:c=>c.done('stone:pension')&&c.f.pension===1},
+  {name:'A claim for the school',steps:['go:green','go:market','buy:wood',s('@pass @mine join @pass @ruin visit xD core @pass @mine @stoneHall @stoneShop roomkiln planBrick make @stoneHall @mine visit rights works inspect quarry')],check:c=>c.f.works.includes('mine')&&c.f.plots.mine.tenure==='open'},
+  {name:'Melt a steel bar',steps:[mine,s('@pass @market @green @woods visit core @green @market'),'buy:iron',s('@pass @mine @stoneHall @stoneShop roomalloy planSteel make')],check:c=>c.has('stoneSteel')},
+  {name:'A cabinet of ore',steps:[mine,s('visit book section @stoneHall @stoneArchive listmuseum mountstoneMalachite listdrawers articlestoneMalachite')],check:c=>c.f.mounted.includes('stoneMalachite')&&!c.has('stoneMalachite')},
+  {name:'Work to the marks',steps:hammer,check:c=>c.f.expert.includes('stoneHammer')&&c.trait('dig')===3},
+  {name:'Separate a concentrate',steps:[mine,s('visit core rights rent inspect break wash splitwash4 liftstonePyrite bale')],check:c=>!c.f.lots.length&&c.has('stoneQuartz')&&c.has('stonePyrite')&&c.f.batches===1},
+  {name:'Private settlement',steps:[mine,s('@stoneHall file @mine'),survey,s('@pass @ruin'),survey,s('@pass @mine @stoneHall evidencemine evidenceruin settle')],check:c=>c.done('stone:settle')},
+  {name:'Relief for the widows',steps:[mine,s('visit book section @pass visit core @mine @stoneHall @stoneStudio briefs briefnett artrelief subjectwork partstoneSlate cutflat partstoneHematite cutflat partstoneMalachite cutflat partstoneShale cutflat presentnett')],check:c=>c.f.clients.includes('nett')},
+  {name:'The metal house',steps:['go:green','go:market','buy:wood',s('@pass @mine join visit xB core @stoneHall @stoneShop roomsmelt planCopper make')],check:c=>c.has('stoneCopper')},
+]

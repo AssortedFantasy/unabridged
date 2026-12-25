@@ -104,7 +104,7 @@ Celestine|Blue spar|34|crystal blue|Heavy pale crystals traded by the barrel to 
 Purple|Caput violet|32|earth paint purple|A brownish violet from the darkest seams. Good in wine shadows.
 Travertine|Cellar travertine|32|rock limestone lime yellow|Wavy bands around flat empty spaces. Polish brings up a soft gold.
 @free|Low Arcade|Four families of cellarers|-|3|Every new cellar here joins an older one. The rock below the paving holds the moulds of doors, shutters and one barmaid’s shoe.
-Mortar|Old lime rubble|31|gravel mortar lime white|Soft rubble ready to grade for fill. Many lumps have a thumbprint.
+MortarBed|Old lime rubble|31|gravel mortar lime white|Soft rubble ready to grade for fill. Many lumps have a thumbprint.
 Cob|Cellar clay|11|clay brown|Fine clay from the drowned footings. A wet clod smells of old beer.
 Culm|Cellar coal|21|coal fuel black|Loose black grains fallen through a dozen generations of coal holes.
 Porphyry|Imperial porphyry|62|rock purple|Big pale crystals in a dense purple ground. Old paving fit to reset.
@@ -153,7 +153,7 @@ Snowglass|Snowflake glass|52|glass obsidian white|White rosettes have grown in t
 @frost|Tidewater Shelf|The keepers’ cousins|+|2|A dark stripe in the blue ice is full of stones from a coast you cannot see. Each bears one flat face where it lay under a moving mountain.
 Till|Blue till|42|gravel stone gray|A grab of everything on the old road north. Most of the corners have been rubbed off.
 Horn|Hornblende gabbro|63|rock black|Blunt black prisms and white spots. A heavy stone with a good polish.
-Green|Green slate|42|rock slate split green|A thin even green tile that throws off frost.
+GreenBed|Green slate|42|rock slate split green|A thin even green tile that throws off frost.
 Siltstone|Seal siltstone|42|rock gray|The fine bedding parts ease work with a broad chisel.
 Iceland|Double spar|32|crystal calcite white|Look at a line through the block and a second line appears beside it.
 Labradorite|Northern lights|62|gem feldspar blue|From the right direction a broad blue and green flame crosses the stone.
@@ -232,7 +232,7 @@ Rosequartz|Orchard rose|72|gem quartz pink|Quiet cloudy pink. Best seen against 
 Ametrine|Dusk quartz|72|gem quartz purple|A yellow end and a purple end, with a clean line between.
 Moss|Moss agate|72|gem quartz green|Tiny green branches in a clear pool. None were ever alive.
 @orchard|The Buried Spring|The younger grafts|-|3|A row of trees has sunk into the soft earth. Their roots turn round something hard, a line of buried pots leading out of the orchard.
-Pipe|Pipe clay|11|clay white|A smooth white body for tiny moulded figures and long water pipes.
+PipeBed|Pipe clay|11|clay white|A smooth white body for tiny moulded figures and long water pipes.
 Drip|Dripstone|32|rock limestone lime white|Very thin nested cones in a thick cylinder.
 Root|Root casts|32|fossil stone brown|A whole branching system replaced by a fine limestone paste.
 Alluvium|Orchard gravel|52|gravel stone brown|Flat stones about the size of a pear pip. Easy to rake.
@@ -241,7 +241,7 @@ Banded|Chestnut onyx|42|gem calcite brown|Honey and cream bands in a soft stone.
 Chrysocolla|Peacock green|32|ore cu blue paint|A turquoise crust, fine and even where it has replaced a root.
 Brookite|Chestnut blades|54|crystal brown|Slender dark blades open to little orange windows in sunlight.
 @sky|The Hanging Quarry|Swift catchers of the Stair|+|1|Everything that comes out of the hole has to be carried up a ladder. Between climbs the labourers put little stones on the rungs to reserve their places.
-Blue|Blue marble|32|rock marble blue|A field of white marble with little patches of evening blue.
+BlueBed|Blue marble|32|rock marble blue|A field of white marble with little patches of evening blue.
 Lazuli|Lapis stone|52|gem paint blue|A deep plain of blue with a few gold spots of pyrite.
 Whitegranite|Cloud granite|62|rock granite white|Light in colour and heavy on the back. A good stair stone.
 Chlorite|Bird schist|32|rock split green|Leaves of dark soft green. The swifts find shelter between the layers.
@@ -306,4 +306,5 @@ function duplicate(id,at,name,desc,landlord){
 duplicate('crag3','high','The Schoolroom wall','A chalk diagram on the wall shows three kinds of joint. The fourth has split the diagram in two.','The guides’ class')
 duplicate('winterSill','frost','Under the stumps','The trunks have held stones in their roots all the way from the edge of the other sky.','The people below the ice')
 for(const s of Object.values(ground))if(s.ids.length!==8)throw Error('Bad stone bed '+s.id)
+
 

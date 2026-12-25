@@ -25,7 +25,7 @@ Build the horizon glass, or bring it aboard. Take a bearing for each star from b
 
 ## Connections
 
-Coal, copper and steel supply the stove and workshop. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
+Coal, copper and steel from [the Stone Register](stone.md) supply the stove and workshop. Its field book opens surveys under the stumps in the Still Forest, on polar time. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
 
 ## Spoilers
 

@@ -22,7 +22,7 @@ Abandon the expedition by kite from any ledge, even during a fall. You keep disc
 
 ## Connections
 
-A full round trip earns the Tod braid. The survey pays sixteen coin and a double plummet, the patrol twelve coin and Week’s field book. These improve ice, upper and lower pitches respectively while carried, with extra benefits when worn. The braid and plummet also help on [the Oatcake](winter.md).
+A full round trip earns the Tod braid. The survey pays sixteen coin and a double plummet, the patrol twelve coin and Week’s field book. These improve ice, upper and lower pitches respectively while carried, with extra benefits when worn. The braid and plummet also help on [the Oatcake](winter.md). With a field book from [the Stone Register](stone.md), you can survey the Schoolroom wall and use steel from the alloy bench for pitons.
 
 ## Spoilers
 
