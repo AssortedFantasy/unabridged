@@ -23,7 +23,7 @@ Dig the willow bank and sweep the high reeds for two of each local reagent. Cons
 
 Use **Show other materials** to experiment with the wider world’s timber, plants, stone, metals and textiles. Equipment you’re wearing stays off the bench. Substance sets the skin, while colour and processing can change the marrow. Check the hint for any extra salt. To read untested marrow, combine Lore, Sight and Assay for 4, 6 or 8 according to grade. Craft + Focus + Assay 8 makes an extra dose on matching castoffs from two different ingredients. You can wear loose glass fittings as equipment.
 
-Try a hare loaf from [Beck’s Back Oven](core.md). Open the testing spoon and choose **Show other materials** to identify one. Clear the bench, choose a second hare loaf and switch back to the usual reagents for rye bread. Fire for two doses of Red clover.
+Try a hare loaf from [Beck’s Back Oven](core.md). Open the testing spoon and choose **Show other materials** to identify one. Clear the bench, choose a second hare loaf and switch back to the usual reagents for bread. Fire for two doses of Red clover.
 
 With Lore + Sight + Assay 5 you can forecast all eight beats at the Pelican at once. Craft + Focus + Assay 7 shortens each flywheel interval from eight hours to five. Inside Palla, Heart + Speech 3 lets you call your animal by name once per dive to block that much harm and recover tired signs.
 

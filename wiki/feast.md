@@ -23,6 +23,19 @@ Once you know a favourite you can **Set out** the ingredients together on an emp
 
 At two renown, build a smoke cupboard for 14 coin and one wood to smoke food and use three ingredients. A marble press costs 18 coin and lets you press food and keep a spare plate on the rack.
 
+## Seasonal parcels
+
+Each regular can take one parcel per season for someone on their route. Invite them and look below the usual order. Meet both the recipient’s request and the season’s rule. You can ignore the ordinary dinner tastes. **Parcel fits** appears beside cooking methods that work. A final adjustment can also get you there.
+
+| Season when invited | Parcel rule |
+|---|---|
+| Spring | At least 3 sharp |
+| Summer | Chill or whisk, at most 2 deep |
+| Autumn | Stew, roast or smoke, at least 3 sweet |
+| Winter | Stew, roast or smoke, at least 4 deep |
+
+Choose **Pack for** the recipient instead of serving dinner. You earn perfect dinner pay, two renown and a special ingredient. The regular leaves without lodging and brings news next visit. Their usual dinner is still available then. You can fill every request with two ingredients from the hatch.
+
 ## Lodging and supplies
 
 After a good meal, go back to the front desk to offer a bed or see the guest off. A stay lasts 12 hours and pays five coin, ten for a regular. Supply a requested item before checkout for seven extra coin and two provisions. A clean room is needed for the next guest. The washer twins cost 22 coin to hire after your first stay and keep one coin per checkout.

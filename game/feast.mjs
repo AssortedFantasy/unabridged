@@ -8,6 +8,7 @@
 // All five unlock feast:crew and the wearable feastCup.
 import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,taste} from './feast/workers.mjs'
 import {arrival,expectation,payStory,richService,titleScene} from './feast/reputation.mjs'
+import {available,invite,offer,missing,recipient,gift,pack} from './feast/parcels.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
   [hatch]:hall,
@@ -161,11 +162,11 @@ function request(f) {
   const i=f.guest
   const want=order(f,i)
   const note=(f.named||f.known.includes(want.key))?' '+want.name+' · '+methods[want.method][0]+' · '+list(want.input)+'.':''
-  return guestName(i)+', '+guests[i][2]+' · '+fitting(f,i)+'. Wants '+profile(want.v)+'.'+note
+  return guestName(i)+', '+guests[i][2]+' · '+fitting(f,i)+'. Wants '+profile(want.v)+'.'+note+(f.parcel?'\n'+offer(f):'')
 }
-function judge(f,p) {
+function judge(f,p,parcel=false) {
   const target=order(f,f.guest).v
-  const gap=distance(p.v,target)
+  const gap=parcel?0:distance(p.v,target)
   const bonus=(p.key?3:0)+(p.input.length===3?3:0)+(p.input.some(id=>!food[id][2])?4:0)
   const big=f.big&&gap===0&&p.input.length===3?6:0
   const pay=((gap===0?14:gap===1?10:gap===2?7:3)+bonus+big)*(f.band?2:1)+(f.cups?4:0)
@@ -175,13 +176,15 @@ function judge(f,p) {
 function score(f,p) {
   if (f.guest<0) return ''
   const r=judge(f,p)
-  return ' · '+r.note+' ('+r.pay+' coin)'
+  return ' · '+r.note+' ('+r.pay+' coin)'+(f.parcel&&!missing(f,p)?' · Parcel fits ('+judge(f,p,true).pay+' coin)':'')
 }
-function serve(c,p) {
-  const f=c.f,i=f.guest,g=guests[i],result=judge(f,p),n=f.calls[i]
+function serve(c,p,parcel=false) {
+  const f=c.f,i=f.guest,g=guests[i],result=judge(f,p,parcel),n=f.calls[i]
   const wanted=order(f,i),r=f.special,show=f.band>0
   if (f.band) f.band--
   if (f.cups) f.cups--
+  if (parcel) pack(c)
+  f.parcel=null
   f.special=null
   f.guest=-1
   f.plate=null
@@ -189,6 +192,10 @@ function serve(c,p) {
   c.give('coin',result.pay)
   c.xp(result.gap?'craft':'heart',result.gap?1:3)
   c.log(g[0]+' pays '+result.pay+' coin for '+p.name+'. '+result.note+'.')
+  if (parcel) {
+    f.renown+=2
+    return
+  }
   if (result.gap>1) {
     const delta=wanted.v.map((x,j)=>x-p.v[j])
     c.log('“Next time, try it with '+delta.map((d,j)=>d?(d>0?'more ':'less ')+['sugar','acid','depth'][j]:'').filter(Boolean).join(' and ')+'. I’ll come again.”')
@@ -210,7 +217,7 @@ function serve(c,p) {
       c.give('coin',80)
       c.log('Eight people sit down at six tables. They have brought you a silver trivet and the entire contents of a very large hat. The children outside are drawing stars on the shutters.')
     }
-  } else c.log('One point off. A perfect meal will earn another story.')
+  } else c.log(n<2?'One point off. A perfect meal will earn another story.':'One point off. “Have you changed the recipe?”')
   if (freeBed(f)>=0&&!show) {
     f.linger=i
     c.log(g[0]+' would like to stay the night. Offer a bed at the front desk or send them on their way.')
@@ -276,8 +283,11 @@ function reception(c,add) {
   if (f.guest<0 && f.linger<0) guests.forEach((g,i)=>{
     if (f.beds.some(b=>b?.i===i)) return
     const r=expectation(c,i)
-    add('seat'+i,'Invite '+g[0]+' · '+g[2],{group:'Dinner guests',hours:0,hint:fitting(f,i)+' · '+profile(r?recipe(r[0]).v:order(f,i).v)+(r?' · personal order':'')},()=>{
+    const note=[fitting(f,i),profile(r?recipe(r[0]).v:order(f,i).v),r&&'personal order',
+      available(c,i)&&'seasonal parcel',f.replies[i]&&'news from the road'].filter(Boolean).join(' · ')
+    add('seat'+i,'Invite '+g[0]+' · '+g[2],{group:'Dinner guests',hours:0,hint:note},()=>{
       f.guest=i
+      invite(c,i)
       f.named=false
       f.big=c.done('core:mouth')
       f.special=r?.slice()||null
@@ -288,6 +298,7 @@ function reception(c,add) {
   if (f.guest>=0) add('leave','Cancel the order',{group:'Dining room',hours:0,hint:'Keep any prepared food.'},()=>{
     f.guest=-1
     f.special=null
+    f.parcel=null
     c.log('You send the traveller to the neighbouring inn with your apologies.')
   })
   lodging(c,add)
@@ -359,8 +370,10 @@ function kitchen(c,add) {
   const group='Counter'
   if (p) {
     taste(c,add,p)
+    if (f.parcel) add('parcel','Pack for '+recipient(f),{group,disabled:missing(f,p),
+      hint:judge(f,p,true).pay+' coin and '+c.item(gift(f)).name.toLowerCase()+'. Replaces dinner. No lodging. News next visit.'},()=>serve(c,p,true))
     if (f.guest>=0) add('serve','Serve '+guestName(f.guest),{group,
-      hint:judge(f,p).gap<=1?'Earn renown. A perfect match advances their story.':'No renown. You can invite this guest back.'},()=>serve(c,p))
+      hint:judge(f,p).gap<=1?'Earn renown.'+(f.calls[f.guest]<2?' A perfect match advances their story.':''):'No renown. You can invite this guest back.'},()=>serve(c,p))
     add('pack','Pack a road lunch',{group,hours:0,hint:'Convert the dish to portable food. Heals 8 anywhere.'},()=>{
       f.plate=null
       c.give('feastLunch')
@@ -673,6 +686,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
+  parcel:null,sent:guests.map(()=>-1),replies:guests.map(()=>false),
   special:null,named:false,big:false,cups:0,band:0,
   groups:[0,0,0,0,0],party:-1,banquets:0,fed:0,sheeted:0,seals:false,
   open:false,guest:-1,linger:-1,calls:guests.map(()=>0),beds:[null],renown:0,meals:0,stays:0,
@@ -693,6 +707,12 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  {name:'A parcel instead of a third supper',steps:[first,up,'feast:goodbye','feast:seat0',k,cook('ice',fig,grape),
+    'feast:serve',up,'feast:goodbye','feast:seat0',k,cook('ice','herb','herb'),'feast:parcel',up,'feast:seat0'],
+    check:c=>c.f.meals===3&&c.f.renown===6&&c.f.calls[0]===2&&c.f.sent[0]===0&&c.has('feastBrine')&&!c.f.parcel&&!c.f.replies[0]},
+  {name:'Spring orders keep until summer',steps:[first,up,'feast:goodbye','feast:seat0',k,cook('ice',fig,grape),
+    'feast:serve',up,'feast:goodbye','feast:seat0',k,Array(40).fill('rest'),cook('pot','herb','herb'),'feast:parcel',up,'feast:seat0'],
+    check:c=>c.f.sent[0]===0&&c.f.parcel?.season==='summer'&&c.f.parcel.period===1},
   {name:'A personal order at an empty hatch',steps:['path:past','path:pastcell',start,'feast:seat0',k,'feast:ask','feast:prepare',
     'feast:undo','feast:undo','feast:prepare','feast:cookfoam','feast:serve'],check:c=>c.has('coreWax')&&c.f.calls[0]===1&&c.count('coin')===24},
   {name:'Fruit at the bottom of a full pack',steps:[start,'go:vine','go:green','go:market','go:pass','go:high','go:sun',
