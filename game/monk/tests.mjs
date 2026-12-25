@@ -45,3 +45,9 @@ tests.push(
   {name:'let the cord go',steps:[relics,ladder,bedside,m('loose walk')],check:c=>c.done('monk:walk')&&c.f.vow==='none'&&c.at==='red'},
   {name:'sight of a stranger',steps:[all,'monk:see','go:red','go:fell','go:woods','monk:touch','go:fen','monk:feet','monk:touch','go:woods','go:green','go:inn','monk:touch'],check:c=>c.f.texts.includes('salt')}
 )
+tests.push(
+  {name:'the staff and the verge',steps:[door,'go:mkSteps',study[0][0],'go:mkHall','go:mkYard',m('twig strike rightward strike')],check:c=>c.f.won.twig==='body'},
+  {name:'stone beats paper at the model',steps:[door,'go:mkBath',study[1],m('tell1'),'go:mkHall','go:mkWheel',study[2][0],'go:mkHall',m('vow wearopen texts wearguest'),'go:red','go:frost','go:mkHorn',m('thaw send0 send2 send1 bypass0 send0 bypass2 snow ask verse post ask summit broth')],check:c=>c.f.won.sluice==='mind'&&c.f.roads[1]==='summit'},
+  {name:'a witness at Stillwater',steps:[door,'go:mkWheel',study[2],m('tell2'),'go:mkHall','go:red','go:glass','go:ruin','go:court','go:still','monk:dead','go:court','go:ruin','go:glass','go:mkStand',testimony,m('affidavit name')],check:c=>c.f.won.judge==='law'&&c.f.roads[2]==='named'}
+)
+

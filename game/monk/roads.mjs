@@ -1,4 +1,4 @@
-import {begin,learn,awake} from './common.mjs'
+import {begin,awake} from './common.mjs'
 import {openFight} from './exchange.mjs'
 
 export const roadPlaces={
@@ -7,7 +7,7 @@ export const roadPlaces={
   mkStand:{name:'The witness trees',links:['glass'],desc:'Halfway up the first glass oak is a platform with one leg much shorter than the others. One good gust of wind could tip a man out of that seat into the sky.'}
 }
 export const roadDefaults=()=>({
-  told:[false,false,false],roads:['','',''],dig:[],heat:0,valves:[],seenGlass:[],caseLine:[],staying:'',heir:'',fountain:0,dead:false,bed:0
+  told:[false,false,false],roads:['','',''],dig:[],heat:0,valves:[],seenGlass:[],caseLine:[],staying:'',fountain:0,dead:false,bed:0
 })
 export const roadItems={
   mkCoal:{name:'Coal with a pulse',desc:'It beats once for every living thing under the hill. Take it back to the sitting hall.'},

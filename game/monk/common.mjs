@@ -1,6 +1,5 @@
 // The fork in the road is permanent. A vow is deliberately renewable, so a
 // student can make, test, break and re-interpret a promise on a single save.
-export const atHome=k=>k.startsWith('mk')
 export const styles=['Root','Rain','Hollow']
 export const names=['Abbot Mallow','Hett of the Nine Pools','Sister Flint']
 export const titles=['The stair','The baths','The circle']

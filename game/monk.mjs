@@ -1,6 +1,7 @@
 // Red • The House of Weight. Milestones monk:foot, school, dark, vowed,
-// mirror. Three tools mkPole / mkBasin / mkCircle, novice belt mkCord.
-import {atHome,arts,skillItems,styles,vows,verses,awake,tier,names,learn} from './monk/common.mjs'
+// mirror, founded, oarship, fifth, room. mkPole / mkBasin / mkCircle are
+// the teachers’ gifts. mkBook and mkBoat are the ferry’s credentials.
+import {arts,skillItems,vows,verses,tier,names,learn} from './monk/common.mjs'
 import {training,lessonScene,chooseLesson,grounds} from './monk/training.mjs'
 import {yard,challenges,battleScene,battle} from './monk/exchange.mjs'
 import {tests} from './monk/tests.mjs'
@@ -86,13 +87,14 @@ export default {
       if(g.kind==='lesson')return lessonScene(g)
       if(g.kind==='fight')return battleScene(f,fighters[g.key],g)
     }
-    if(!atHome(c.at))return sightScene(c)
+    if(!Object.hasOwn(places,c.at))return sightScene(c)
     if(!f.novice)return c.at==='mkHall'?intro:'Ask for a novice’s cord at the House of Weight.'
     if(g)return 'A lesson is waiting at '+c.place(g.at).name+'.'
     if(c.at==='mkHeart')return heartScene(f)
     if(c.at==='mkFerry')return ferryScene(f)
-    if(roadScene(c))return roadScene(c)
-    if(c.at==='mkHall')return practice(f)+'\n\nTry a lesson at each of the stair, pools and wheel. A single lesson opens the wrestling floor.'
+    const field=roadScene(c)
+    if(field)return field
+    if(c.at==='mkHall')return practice(f)+'\n\n'+(tier(f)===3?'The ferry house is beyond the wrestling floor. Finish all three lessons with a teacher to hear about the accident.':'Try a lesson at each of the stair, pools and wheel. A single lesson opens the wrestling floor.')
     if(c.at==='mkYard')return practice(f)
     const i=grounds.indexOf(c.at)
     if(i!==-1)return names[i]+' • '+f.depth[i]+'/3 lessons.'

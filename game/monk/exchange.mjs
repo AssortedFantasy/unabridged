@@ -153,7 +153,7 @@ export function battle(c,add,b,g,win){
   }
   const echo=passage(f,b,g)
   if(echo)add('verse','Recite your verse',{group:'Without spending a turn',hours:0,hint:verses[f.text][0]+'. '+preview(echo)},()=>{
-    c.log('“'+verses[f.text][0]+'. ” You hear your own words come back to you.');resolve(c,b,echo,win)
+    c.log('“'+verses[f.text][0]+'.” You hear your own words come back to you.');resolve(c,b,echo,win)
   })
 }
 export const yard={

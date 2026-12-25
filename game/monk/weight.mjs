@@ -4,7 +4,7 @@ import {openFight} from './exchange.mjs'
 // A sight is a local observation, not a permanent global scene. Seeing the
 // hidden weight is optional and can be switched off from any public place.
 export const weightDefaults=()=>({
-  seeing:false,traces:[],tattoo:'',listen:[],part:0,load:[],host:-1,asked:[],answer:'',burden:0,usedBed:0,freed:[],rain:0
+  seeing:false,traces:[],listen:[],part:0,load:[],answer:'',burden:0,usedBed:0,freed:[],rain:0
 })
 export const weightItems={
   mkShell:{name:'Shell of the empty hill',desc:'Turns warm near a threshold. From the Glass Marches or the Pale Reach, step back to the House of Weight.'},
@@ -81,7 +81,7 @@ function sightings(c,add){
 }
 const claims=[
   ['Mallow','“My brother died in that coffin. There’s a part of me that likes the idea. I can be the man who would have taken his place.” He presses the heels of his hands into his eyes. “Tell me about the cloak.”',
-    'You tell him about the voice in the pocket. He takes the yoke and puts it across both your shoulders. The weight is very small. “Becky,” he says. “Nobody in the world but him ever called her that.”',
+    'You tell him about the voice in the pocket. He takes the yoke and puts it across both your shoulders. The weight is very small. “Becky,” he says. “Nobody in the world but my brother ever called Beck that.”',
     'You tell him you could not reach the furnace. For a long time he looks into your empty hands. “Better to be told the exact size of what you do not know.”'],
   ['Hett','“My sister made the first wheel for the baths. Turned it with the sole of one foot, same as me. Between the two of us we could have kept any flood out. We had been in a quarrel for seven years.”',
     'Hett empties the bowl into the nearest pool. One of the white shadows on the bottom rises up and for a little while the sisters are facing each other.',
@@ -227,7 +227,7 @@ function release(c,add){
 }
 export function heartNote(f){
   if(f.part===5&&f.freed.length===4)return f.eyes.includes('planted')?'':'Plant the seed on Brackenford Green.'
-  if(f.part===5)return f.freed.length<4?'Take the burdens to '+errands(f).join(', ')+'.':'Take the four burdens out into the country.'
+  if(f.part===5)return 'Take the burdens to '+errands(f).join(', ')+'.'
   return f.eyes.includes('fifth')?'Enter the fifth chamber from the House of Weight.':''
 }
 export function weight(c,add){

@@ -13,7 +13,7 @@ export const schoolItems={
 const empty=()=>({skill:[0,0,0],tired:0,choice:'',called:false})
 export const schoolDefaults=()=>({
   rule:'',boat:[empty(),empty(),empty(),empty(),empty()],focus:-1,classwork:{},tides:0,rice:3,
-  roof:1,task:0,stories:[],strays:0,design:'',scholar:-1,returns:0,notice:'',classText:''
+  roof:1,task:0,stories:[],scholar:-1,returns:0
 })
 const folk=[
   {
