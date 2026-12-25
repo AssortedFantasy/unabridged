@@ -49,7 +49,7 @@ Dissolving an ingredient spends it immediately. The material picker shows its gr
 
 Try [a field basket](flora.md), [mineral samples](stone.md) and [cloth](cloth.md) in either laboratory. Palla’s glasses can be worn for skills, Sight and Assay. The [weather](weather.md) affects the orchard’s growth, cloud crossings and furnace heat. Body challenges leave lying blood. You can also make it yourself.
 
-After signing, draw the curtain in the long ward. Ordinary day work, fired batches and errands in the old towns can change the standing of the people you meet there.
+After signing, draw the curtain in the long ward. Give Det a sound from home. The past you remember when you answer sets your trail. A calling gives another way into that memory. A shared work shift makes the animal less frightened.
 
 ## Spoilers
 
@@ -67,12 +67,16 @@ Dissolve a bog mint herb for three pure Root grains. Alternatively dissolve two 
 
 For **lying blood and Lucent sweat** together, install a wood stirrer. Start empty. Add one fever knot and one ant glass. Turn three Fang grains forward to Flame. Bind lying blood from Root, Flame and Eye. Keep vapours and heat through Flame. Draw the remaining three Flame grains.
 
-### Two seats
 
-After changing, meet Det in the long ward and answer the question. Choose one ruling at the Last Court. No ruling takes your key, your possessions or your new body.
+### Under the smell
 
-- For **one household**, get receipts at the inn with bread, the market with cloth or the ferry with rope. Take two receipts, or one with Heart + Speech 5. The Second entry charm improves Heart and Speech.
-- For **a partnership**, do two different jobs from the shift board. One suffices at Craft + Focus + Assay 5. The Work book improves Craft, Focus and Haul.
-- For **an order against all sales**, trace the seal and make a rubbing or call the witness. Lore, practical skills and trust can save supplies and fares. The order improves Lore, Guile and Speech.
+Follow the lead in your journal. Without a past, start beneath the bench at the inn. A soldier goes to the High Drovers’ Road, a clerk to the Green, a cartographer to Twelve Towers, a millwright to Orr Ferry, a gleaner with the lost harvest to Hartwood, a wedding singer to the inn. You can substitute a skill from your current calling. Keep any gift you find.
 
-Return to the ward to decide where Det lives. On the road you get extra produce on the first listed shift each day. At the inn Det shares food, cloth and money. At the ward Det shares alchemical supplies and adds lying blood at trust 4. If you need trust for the road, share a memory.
+In the burrow, Det repeats your previous move. Add the two changes to distance and alarm. Flatten lowers alarm 3, step closes 1 and adds 1, run closes 3 and adds 3, call closes 1 and lowers alarm 1. Det copies your call for free. At alarm 8 the frightened animal may cost you four health. You have seven beats. You can surface, or retry if it gets away.
+
+- **Carry** the animal when you reach it at alarm 3 or less. Det joins the first regular shift of each day for two additional goods and two coin.
+- **Let it bite** at higher alarm to take it to the long ward. Det gives supplies there daily and adds lying blood at trust 4.
+- **Take it inside** if you never ran, kept a discarded skin or work as a surgeon’s mate. Det shares food, cloth and coins daily at the inn.
+- **Let it escape** with Det through the hedge when very near or on a failed run. Meet again in Hartwood for milk, teeth and lying blood.
+
+With no past, give Det your sound and lie under the bench. Flatten, call, run, flatten to reach it quietly. Flatten, run, run for a louder approach.

@@ -24,12 +24,17 @@ export const tests=[
 ]
 
 const det=[born(0),'go:formWard',act('wake','saykin'),'go:formBath',green]
-const fromCourt=['go:ruin','go:pass','go:market','go:green','go:woods','go:fen','go:brewHouse','go:formBath','go:formWard']
-const court=['go:market','go:pass','go:ruin','go:court','form:hearing']
+const breath=moves=>Array.from(moves,k=>'form:beat'+({F:'flat',C:'call',S:'step',R:'rush'})[k])
+const approach=[det,'go:inn',act('kneel','inside','trail')]
 tests.push(
-  {name:'two signatures',steps:[det,'go:inn','form:receipt0','go:green','spin','go:market','form:receipt2',court.slice(1),'form:verdicttwin',fromCourt,'form:liveroad','go:formBath',green,'bake'],check:c=>c.done('form:twin')&&c.done('form:road')&&c.f.det.paid===c.day},
-  {name:'two wages',steps:[det,'bake','spin',court,'form:verdicttrade',fromCourt,'form:liveclinic','form:callDet'],check:c=>c.done('form:trade')&&c.done('form:clinic')&&c.has('brewOil')},
-  {name:'the bill of sale',steps:[det,'spin','bake','go:market','buy:ink',court.slice(1),act('contract','box','verdictwrit'),fromCourt,'form:livehouse'],check:c=>c.has('formOrder')&&c.done('form:house')})
+  {name:'the nape',steps:[approach,breath('FCRF'),'form:nape','go:green','bake'],check:c=>c.done('form:fawn')&&c.has('formFright')&&c.f.det.paid===c.day},
+  {name:'a finger',steps:[approach,breath('FRR'),'form:nurse'],check:c=>c.done('form:fed')&&c.done('form:clinic')&&c.has('formTooth')},
+  {name:'a very old fear',steps:[approach,breath('CCSSF'),'form:skin','form:callDet'],check:c=>c.done('form:skin')&&c.done('form:house')},
+  {name:'wild through the hedge',steps:[approach,breath('RR'),'form:feral','go:green','go:woods','form:callDet'],check:c=>c.done('form:feral')&&c.has('formLife')},
+  {name:'in the old coat',steps:[born(1),'path:past','path:pastcell','path:trainguile','path:takesalt','go:formWard','form:wake',{id:'form:saykin',answer:'cinnamon'},'go:formBath',green,act('coat','steal','inside','trail'),breath('FRR'),'form:nurse'],check:c=>c.f.scent.word==='cinnamon'&&c.f.scent.clue==='stolen'},
+  {name:'a little sleep',steps:[born(1),'path:past','path:pastfield','path:trainwild','path:takebear','go:formWard',act('wake','sayapart'),'go:formBath',fen,'go:woods',act('callwork','inside','trail','beatstep','quiet')],check:c=>c.f.scent.chase.still},
+  {name:'for the widow',steps:[born(0),'path:past','path:pastcourt','go:formWard',act('wake','saykin'),'go:formBath',green,'go:inn',{id:'form:widow',answer:'Morrow never came'},act('inside','trail'),breath('FCRF'),'form:nape'],check:c=>c.f.scent.verse==='Morrow never came'&&c.done('form:road')}
+)
 const blood=[born(0),'go:formVat',act('empty','part3','fitwood','add','show0','feedbrewKnot','add','show4','feedbrewLens','turn','push1','push1','push1','back','combine','boil2','bottle')]
 const returnFromMarket=['go:green','go:woods','go:fen','go:brewHouse','go:formBath','go:formVat']
 tests.push(
@@ -46,3 +51,4 @@ tests.push(
   {name:'the four droughts',steps:[born(3),fen,act('up','up','up','flyN'),drink,'form:rain',drink,act('down','flyE'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain'],check:c=>c.done('form:drought')},
   {name:'day face',steps:[born(1),act('lay','eatbread'),'wear:formVeil','rest','rest',c=>{if(c.trait('sight'))throw Error('Body remained active');return 'remove:formVeil'}],check:c=>c.f.body.brood.due>c.hour&&c.trait('sight')===2}
 )
+

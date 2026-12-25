@@ -13,7 +13,7 @@ import flame from './form/flame.mjs'
 import wing from './form/wing.mjs'
 import eye from './form/eye.mjs'
 import shell from './form/shell.mjs'
-import {ward,wardScene,wardState,papers,shift,lead} from './form/ward.mjs'
+import {ward,wardScene,wardState,scentState,scentScene,burrow,papers,shift,lead} from './form/ward.mjs'
 import {tests} from './form/tests.mjs'
 
 const vatChoice=f=>['part0','part1','part2','part3','add','forge','turn'].includes(f.where)
@@ -122,17 +122,19 @@ function summary(c){
   return s.title+' · '+tone(altered(c))+'.'+(grafted(f)?' '+organs[f.organ][0]+(f.organ===3?' · '+(3-shots(c))+' crossings left':'')+'.':'')+'\n\n'+s.view(c,f.body)
 }
 export default {
-  id:'form',title:'The Second Bath',needs:['brew'],
+  id:'form',title:'The Second Bath',needs:['brew','path'],
   guide:{at:'fen',text:'Through Blue Pottle, find the wash house. Distil strange materials and decide if you want to spend the rest of your life in another body.'},
   items:{...chemicals,...papers},
   places:{
     formBath:{name:'The wash house',links:['brewHouse'],desc:'A woman in a short dress is on her knees sponging out a bath. A little red stain keeps coming back at the plug. In a chair with its back to the wall sits a man in an empty suit of clothes.'},
+    formBurrow:{name:'Under the smell',links:[],desc:burrow},
     formWard:{name:'The long ward',links:['formBath'],desc:'White bed frames along two walls. A row of photographs showing the bowls of small children, the spoon marks still visible inside the wood. The boiler next door kicks twice and starts again.'},
     formVat:{name:'Steam vault',links:['formBath'],desc:'The last fitter left his traces here. A heel mark in a slab of lead, a piece of dry sponge, a careful list of every screw in the place and where it came from.'}
   },
-  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,det:wardState(),vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
+  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,det:wardState(),scent:scentState(),vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
   scene(c){
     const f=c.f,parts=[]
+    const smell=scentScene(c);if(smell)parts.push(smell)
     if(c.at==='formBath')parts.push(face(c))
     if(c.at==='formWard')parts.push(wardScene(c))
     if(c.at==='formVat')parts.push(vesselScene(c))
@@ -185,3 +187,4 @@ export default {
   },
   tests
 }
+
