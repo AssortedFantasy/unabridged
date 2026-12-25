@@ -7,7 +7,8 @@ import loft from './tide/loft.mjs'
 import ashore from './tide/ashore.mjs'
 import yesterday from './tide/yesterday.mjs'
 import muster from './tide/muster.mjs'
-const campaigns=[fight,company,ports,loft,ashore,yesterday,muster]
+import gauge from './tide/gauge.mjs'
+const campaigns=[fight,company,ports,loft,ashore,yesterday,muster,gauge]
 const places={
   tideSlip:place('The greasy slip','The fleet is out of the sea on wheels. Even the boats too small to rate a name have a wheel at each end. On a ramp made slippery with tallow a long black sloop quivers at the end of a fraying rope. Somebody has chalked CAPTAIN WANTED on the sole of the rudder.','rim'),
   tideDeck:place('Little Knife • Quarterdeck','A lean ship, nearly all sail. From her stern Rimhaven is a pile of white chips. The sea ahead is blue except for one straight line of red water stretching from the east to the west. Birds crossing the line hang motionless for a moment.'),
@@ -60,6 +61,12 @@ function base(c,add){
 }
 export default {
   id:'tide',title:'The Knife Tide',places,items,
+  enrich:{
+    tideWatch:{tags:'brass metal tool',slot:'charm',traits:{speed:2,focus:2,lore:1}},
+    tideBook:{tags:'paper book',slot:'offhand',traits:{lore:1,sail:2}},
+    tideHorn:{tags:'shell',slot:'tool',traits:{speech:1,spirit:2}},
+    tideRing:{tags:'gold precious jewel',slot:'charm',traits:{heart:1}}
+  },
   guide:{at:'rim',text:'At the greasy slip take command of a pirate fleet, court the Crown or overthrow it, and find the cities on the far side of yesterday.'},
   init:()=>Object.assign(fleetInit(),{papers:0,freed:0,services:0,rescued:0,gates:[false,false,false,false]},...campaigns.map(p=>p.init?.())),
   scene(c){

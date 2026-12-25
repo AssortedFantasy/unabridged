@@ -1,5 +1,7 @@
 import {afloat,cheer,collect,dayAtSea,divides,escortName,fleet,grantPort,has,market,pay,place,ready,repair,ship,vessels,wanted} from './sea.mjs'
 
+import {windStart} from './gauge.mjs'
+
 // Combat lives entirely in a sortie. The enemy announces a manoeuvre, the
 // player moves and fires first, the enemy checks the NEW range. A fight
 // consumes one sea turn when it ends, irrespective of the number of rounds.
@@ -28,7 +30,7 @@ const signals={gun:'gun',chain:'raise',in:'in',out:'out',brace:'raise',load:'rea
 const echo=(f)=>f.echo?.length?f.echo.map(id=>signals[id]||'gun'):['in','gun','raise','reach']
 const target=s=>s.name||targets[s.key][0]
 const move=s=>s.moves[s.round%s.moves.length]
-const knows=c=>c.f.scout||c.f.captain==='glass'||has(c,'sailLens')||c.done('sail:charted')
+const knows=c=>c.f.sortie?.listen||c.f.scout||c.f.captain==='glass'||has(c,'sailLens')||c.done('sail:charted')
 const command=c=>c.f.spirit+(afloat(c.f,'whip')?2:0)+(c.f.captain==='gull'?2:0)+(c.rank('blade')>=3?1:0)+(c.f.boardLaw?1:0)
 const need=s=>s.hands+Math.ceil(s.hp/3)
 const prize=f=>f.sortie
@@ -47,6 +49,7 @@ export function engage(c,key,opts={}){
     moves,round:0,cool:0,loaded:afloat(f,'glass'),orders:[],frozen:0,fort,...opts}
   f.sortie=s
   if((f.scout || c.done('sail:pilot'))&&!fort)s.r=1
+  windStart(c,s)
   c.move('tideFight')
   c.log('“Clear for action.” The surgeon folds a chart and puts it under a short table leg.\n\n'+(s.opening||opening))
 }
@@ -104,7 +107,8 @@ function enemy(c,act){
   const f=c.f,s=prize(f),m=move(s)
   let hit=0,news=''
   const brace=act==='brace'
-  if(s.frozen&&['in','out','hook'].includes(m))news='The fallen rigging catches under her bow. She can’t manoeuvre.'
+  if(s.blind)news='An order goes up in the smoke. Nobody answers it.'
+  else if(s.frozen&&['in','out','hook'].includes(m))news='The fallen rigging catches under her bow. She can’t manoeuvre.'
   else if(m==='out'){
     if(s.r===3)return fail(c,'Her topsails sink below the horizon.')
     s.r++;news='She wears away.'
@@ -124,10 +128,11 @@ function enemy(c,act){
   else news='Her order misses its moment.'
   if(s.frozen)s.frozen--
   if(hit){
-    hit=Math.max(0,hit-(brace?4:0)-(afloat(f,'wall')?1:0))
+    hit=Math.max(0,hit-(brace?4:0)-(s.pad?4:0)-(afloat(f,'wall')?1:0))
     f.hull=Math.max(0,f.hull-hit)
     news=hit?'The impact lifts you off your feet. Lost '+hit+' hull.':'The shot lodges in the extra timbers.'
   }
+  s.pad=false;s.blind=false
   c.log(news)
   s.round++
   if(f.hull<=0)return fail(c,'Water over the pumps. You strike the colours.')
@@ -165,7 +170,7 @@ function play(c,id) {
     return secure(c,false)
   }
   if(damage){
-    damage=Math.max(0,damage-(move(s)==='raise'?3:0))
+    damage=Math.max(0,damage-(!s.blind&&move(s)==='raise'?3:0))
     s.hp-=damage
     news+=' '+damage+' enemy hull lost.'
   }
@@ -180,7 +185,7 @@ function fighting(c,add){
   if(s.r>1&&afloat(f,'fox'))order('press','Close two ranges','The brig tows the line.')
   if(s.r<3)order('out',afloat(f,'fox')?'Open two ranges':'Open one range','Dodge close guns or break contact.')
   const needs=s.cool?'Reloads after another order':''
-  order('gun','Fire broadside · '+Math.max(0,shot(f,s)-(move(s)==='raise'?3:0)),'At zero hull the prize is wrecked. Guns need one order to reload.',needs)
+  order('gun','Fire broadside · '+Math.max(0,shot(f,s)-(!s.blind&&move(s)==='raise'?3:0)),'At zero hull the prize is wrecked. Guns need one order to reload.',needs)
   order('chain','Cut their rigging','Subtract 3 hands. Stop movement for two orders, including this one.',needs)
   if(!s.loaded)order('load','Double charge','Next broadside gains 2 damage. Also reloads.')
   order('brace','Brace for impact','Prevent 4 hull damage, spirit loss and grappling this round.')
