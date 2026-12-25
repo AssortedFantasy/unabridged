@@ -232,3 +232,78 @@ export function fieldBench(c,add){
   })
   if(f.portable)bench(c,add)
 }
+
+// Beak's autonomous experiments consume the entire posted budget up front.
+// Nothing touches the travelling pack while unattended. Each diagonal uses
+// every kitchen supply twice because marrow in the garden is a permutation.
+export const studyState=()=>({seal:'',queue:null,done:[],claim:'',intro:false})
+export function notes(c){
+  const a=c.f.beak,t=a.queue
+  return (a.seal?'Beak wears a '+(a.seal==='self'?'red':'black')+' thread around the barrel. ':'A pen in an inkpot is warming its feet. ')+
+    (t?families[t.tab]+' series · '+t.ready.length+' ready to collect · '+t.list.length+' left to fire.'+(t.list.length?' Next in '+(t.due-c.hour)+'h.':''):
+      'Beak can conduct six experiments on his own once you have six entries in the index. Start each series with at least one discovery in that family.')+
+    '\n\n'+Object.keys(c.f.book).length+'/36 pairs · '+a.done.length+'/6 reports published · '+Object.keys(c.f.known).length+' ingredients identified.'
+}
+export function research(c,from,to){
+  const a=c.f.beak,t=a.queue
+  if(!t)return
+  while(t.list.length&&t.due<=to){
+    t.ready.push(t.list.shift());t.due+=a.claim==='faculty'?2:4
+    if(!t.list.length)c.log('A small folded paper finds your hand. “All six trials complete. Please take the dishes away. B.” Collect in the Writing Room at Blue Pottle.')
+  }
+}
+const papers=[
+  ['On Garden Walls','If a wall holds up a garden, is it in the garden? After eight years of calculation the author dug up the bottom brick. On it was a pale and vigorous crop of grass.','The salt house began as a fruit wall with a hot flue inside. The first fire was set by a thief who had lived under it for six winters. When they pulled down the wall they found a ladder of teeth, with which he had been climbing up to eat the peaches. This was the first recorded action of Fang on Root.'],
+  ['Of Little Feet','White sand, taken out of the pin cushion of a seamstress. The last drops of High Summer. At noon, a tiny army of feet, each following its own crooked path back to a beach.','The author has determined that the blessings called travelling cordials are returning home, through the body, one drop at a time. Have you ever had an urge to visit a place of no importance to you? Think back to your last illness. Who sat with you? What did they bring?'],
+  ['Life in Transit','Under a lens the interior of a drop of mercury is seen to contain small conveyances. Through their windows the careful observer may see the legs of the postmen who deliver effects.','The postmen live less than a second, but as they spend the first half of their life asleep and the second waiting for a gate to open, the penalty is slight. The experiment was discontinued when a rare spirit of rain was found to contain a wedding party from the author’s home town.'],
+  ['Whence Our Windows','I desire first to correct a mistake, namely that glass lies in the material between the two sides. If this were true a man with a hammer could break a window.','I saw a little girl look through a piece of glass. Her mother took it away and locked it in a box. The girl remained at the spot, looking. I do not think it right that her evidence was excluded by reason of age.'],
+  ['The Reach of Sulphur','The writer of a book can never reach out and pull your hair. A writer on ground can do this easily. Set a letter on a mountain, and put a great wind behind the letter.','In the old salt country each road is marked with a row of little sulphurous crosses. People think they are graves. In dry weather you can walk between them without harm. If you must go through after rain, for heaven’s sake take off your hat at the end of every line.'],
+  ['A Personal Account','I took the vice of the scribe voluntarily. I do not deny the pleasure I had from it. A bitter yellow touch behind the eyes and the whole world as legible as the cover of a book.','The remedy left a small sum of money in my pocket, an income in ink, and this permanent and unreasonable affection for a particular hand. I have been described as a pen. That is only my current employment.']
+]
+export function study(c,add){
+  const f=c.f,a=f.beak,t=a.queue
+  if(!a.seal)for(const [id,label,hint]of [
+    ['self','Sign Beak’s letter of independence','He owns his work. He can publish reports without buying ink.'],
+    ['joint','Ask him to become your partner','Shared earnings. Receive six coin with each report. Costs ink.']
+  ])add('seal'+id,label,{group:'The clerk',hint:'Permanent. '+hint},()=>{
+    a.seal=id;f.started=true
+    c.log('“There are six pieces of work I want to finish,” the pen writes on the table. “My previous employer took the credit for the first seven. I am proposing a somewhat different arrangement.”\n\n'+(id==='self'?'You put a red thread round him, the badge of a freeman. For a second he starts to write something on your hand. Then he bows and goes back to the inkpot.':'He draws a little line in the middle of the table. “Anything you put on this side of it I can use, yes? Just the whole line? I’ve got something I’d like to do with that beetle.”')+' '+hint)
+  })
+  if(!t&&a.seal)for(let i=0;i<6;i++){
+    const rows=signs.map((_,j)=>[j,next(j,i)])
+    const settled=a.done.includes(i),n=rows.filter(pair=>f.book[code(pair)]).length
+    const cost=Object.fromEntries(draws.map(k=>[k,2]))
+    if(a.seal==='joint')cost.ink=1
+    add('series'+i,'Commission '+families[i]+' · '+n+'/6 known',{group:'Automatic trials',cost,hours:1,
+      hint:'One batch every '+(a.claim==='faculty'?2:4)+' hours. Includes new pairs. '+(settled?'Reprint.':'Finish to publish.'),
+      disabled:Object.keys(f.book).length<6?'Discover any six pairs first.':!n?'Make a '+families[i].toLowerCase()+' at the still first.':''
+    },()=>{
+      a.queue={tab:i,list:rows,ready:[],due:c.hour+(a.claim==='faculty'?2:4)}
+      c.log('Beak pins six slips to the clothes line and climbs down into the apparatus. He’ll fire one batch at a time without taking anything else from you. You can collect as you go.')
+    })
+  }
+  if(t?.ready.length)add('read','Collect '+t.ready.length+' trials',{group:'Automatic trials',hours:0,hint:'Add discoveries to the index and take the products.'},()=>{
+    for(const [i,j]of t.ready){
+      const p=newPlan([draws[i],draws.find(k=>signsOf[k][1]===j)])
+      record(c,p,result(c,p),true)
+    }
+    t.ready=[]
+    if(!t.list.length){
+      if(!a.done.includes(t.tab)){a.done.push(t.tab);c.xp('lore',2)}
+      a.queue=null
+      if(a.seal==='joint')c.give('coin',6)
+      c.log('The printer sends up a sheet still wet from the press. “'+papers[t.tab][0]+'”, by '+(a.seal==='joint'?'the partners of Blue Pottle. Your share is six coins.':'Beak of Candle Fen.'))
+      if(a.done.length===6)c.mark('papers','Published the six essays of Beak')
+    }
+  })
+  for(const i of a.done)add('paper'+i,papers[i][0],{group:'Offprints',hours:0},()=>c.log(papers[i].slice(1).join('\n\n')))
+  if(a.done.length>=3&&!a.claim)for(const [k,label,hint]of [
+    ['faculty','Bring him pupils','Double speed for future series.'],
+    ['pension','Give him a proper pension','Collect a moth, ink and coin daily.']
+  ])add(k,label,{group:'A living for Beak',hint:'Permanent. '+hint},()=>{
+    a.claim=k;c.log('A man has been round from the university. He says they will take Beak on the ordinary terms for a man with three books out. Beak wants to know if he can keep his own name. “Of course, perfectly all right,” says the visitor. “We had a Professor Small Brown Fish once.”\n\n'+(k==='faculty'?'The first class arrive before supper, carrying bundles of fresh garden samples.':'Beak takes the stipend of a visiting fellow. He likes to come back from each visit with his pockets stuffed with little presents.'))
+  })
+  if(a.claim==='pension'&&a.paid!==c.day)add('stipend','Collect Beak’s gifts',{hours:0,hint:'One muslin moth, two ink and three coin. Once daily.'},()=>{
+    a.paid=c.day;c.give('brewMoth');c.give('ink',2);c.give('coin',3);c.log('A little package tied up in faded scholarly ribbon. There is a hole in it. You catch the moth before it can get too far.')
+  })
+}

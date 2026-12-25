@@ -13,3 +13,16 @@ export const tests=[
   {name:'work by the hearth',steps:[start,pair(2,3),pair(2,1),b('case','drinkbrewSummer','drinkbrewSmith'),'go:brewHouse','go:fen','herb'],check:c=>c.has('brewOil')&&c.has('iron')&&c.has('herb',3)},
   {name:'a travelling furnace',steps:[start,pair(3,0),'go:brewHouse','brew:fitbrewSwift','go:fen','herb',b('case','field','test','testherb','clear','index','solve00','fire','shut')],check:c=>c.f.fitted.brewSwift&&c.f.known.herb&&c.has('brewRoot',2)}
 ]
+const raised=(...is)=>b('reset',...is.map(k=>'fin'+k),'run')
+const born=[start,pair(4,4),pair(1,2),'go:brewHouse','go:brewBird',b('fin2','fin4','run'),'go:brewHouse','go:brewNest',b('talk','body4','mind01','hatch0')]
+const sing=(i,n)=>b('dive'+i,...Array(n).fill('will4'),'kin')
+const hunt=(i,n)=>b('dive'+i,...Array(n).fill('will1'),'meat')
+const live=[born,sing(0,2),sing(1,2),sing(2,2),sing(3,3),sing(4,2),sing(5,3),'brew:endtown','brew:walk']
+tests.push(
+  {name:'woman in a stone',steps:[start,pair(0,0),pair(1,1),pair(2,2),'go:brewHouse','go:brewBird',b('run','fin0','fin1','run'),raised(0,1,3),raised(0,1,2,4,5),raised(2,4),b('pupil')],check:c=>c.done('brew:pulse')&&c.done('brew:dam')&&c.done('brew:pupil')},
+  {name:'bird on a spring',steps:[start,pair(1,1),pair(2,2),'go:brewHouse','go:brewBird',b('sky1','filter','run','wind'),Array(5).fill('rest'),'brew:trays'],check:c=>c.has('brewMoth',24)&&!c.f.bird.reel},
+  {name:'the first series',steps:[start,pair(0,0),pair(1,1),pair(2,2),pair(3,3),pair(4,4),pair(5,5),'go:brewHouse',b('mud','air'),'go:brewStudy',b('sealself','series0'),'rest','brew:read','rest','rest',b('read','paper0')],check:c=>c.has('brewEye',2)&&c.f.beak.done.length===1&&!c.f.beak.queue},
+  {name:'the six colonies',steps:[live,'go:brewHouse','brew:stock','go:fen','go:under','go:still',b('sister','plant','litter')],check:c=>c.done('brew:born')&&c.done('brew:kin')&&c.done('brew:town')&&c.done('brew:sister')&&c.done('brew:farhouse')},
+  {name:'hunter of six houses',steps:[born,hunt(0,2),hunt(1,2),hunt(2,2),hunt(3,3),hunt(4,2),hunt(5,3),b('endflood','walk'),'go:brewHouse','brew:stock'],check:c=>c.done('brew:hunter')&&c.done('brew:flood')},
+  {name:'tracing the lineage',steps:[live,'go:brewHouse','go:fen','go:woods','brew:trail0','go:green','go:market','go:quay','brew:trail5','go:coast','brew:trail1','go:quay','go:market','go:pass','brew:trail3','go:ruin','brew:trail4','go:pass','go:mine','brew:trail2','go:under','go:fen','go:brewHouse','go:brewNest','brew:trait2'],check:c=>c.done('brew:species')&&c.f.child.trait===2}
+)
