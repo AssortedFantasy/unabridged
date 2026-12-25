@@ -32,6 +32,7 @@ export function person(id,name,stats,trait){
   athletes[id]={id,name,base:stats.split('').map(Number),trait}
 }
 person('me','You','4433','eager')
+person('echo','Echo','3333','twin')
 person('kit','Kit Lark','3543','relay')
 person('oak','Oak Tallow','2346','rooted')
 person('evi','Evening','4353','high')
@@ -175,8 +176,8 @@ export const targets={games:3,stops:3,passes:6,goals:4,boards:3,catches:5,assist
 export const locals=['kit','oak','evi','gull','nan','flue']
 export function build(f,id){
   const x=athletes[id],bonus=f.work[id]||[0,0,0,0]
-  const base=id==='me'?f.profile:x.base
-  return {id,stats:base.map((v,i)=>Math.min(6,v+bonus[i])),trait:f.traits[id]||x.trait}
+  const base=id==='me'?f.profile:id==='echo'?f.mirror.stats:x.base
+  return {id,stats:base.map((v,i)=>Math.min(6,v+bonus[i])),trait:f.traits[id]||(id==='echo'?f.mirror.trait:x.trait)}
 }
 export const grades=x=>x.stats.join('/')
 export const describe=x=>grades(x)+' · '+traits[x.trait].join(' · ')

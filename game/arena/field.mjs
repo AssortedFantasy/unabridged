@@ -264,7 +264,7 @@ export function resolve(c,g,m,d){
     setFormation(g,1-g.first)
     text.push('Half-time. Both sides recover 3 breath and change the opening throw.')
   }else if(reset&&g.n<total(g))setFormation(g,1-s)
-  g.screen=0;g.support=false;g.focus=false;g.selected=-1;g.menu='';g.plan=null
+  g.screen=0;g.support=false;g.focus=false;g.sung=false;g.selected=-1;g.menu='';g.plan=null
   const report=text.join(' ')
   g.log.push(report)
   return report
