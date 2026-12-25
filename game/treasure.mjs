@@ -1,0 +1,60 @@
+// Cloth Market → trHouse. Cache items trA0a through trH7d (treasure/catalogue.mjs).
+// Milestones treasure:first, :gift, :open, :links, :network, :house, :endow,
+// :nine, :bench, :all. File letters A–H have :fileA, :suitA and :fullA, etc.
+import { items,cases,local,chains,offended,progress,countRead,discovered } from './treasure/catalogue.mjs'
+import { home,floor,market,office,cells,shortLead } from './treasure/common.mjs'
+import { active,fieldScene,fieldActions } from './treasure/field.mjs'
+import { missions,mission,prizes } from './treasure/suits.mjs'
+import { floorScene,floorActions } from './treasure/floor.mjs'
+import { tourScene,tourActions,boon } from './treasure/visitors.mjs'
+import { positions,foyerActions,foyerScene,caseActions,caseScene,saleActions,saleScene } from './treasure/house.mjs'
+import { tests } from './treasure/tests.mjs'
+
+const inside={
+  [home]:[foyerActions,foyerScene],[floor]:[floorActions,floorScene],[office]:[caseActions,caseScene],
+  [market]:[saleActions,saleScene],trVisit:[tourActions,tourScene]
+}
+function actions(c,add){
+  if(inside[c.at])return inside[c.at][0](c,add)
+  if(!c.f.joined)return
+  fieldActions(c,add)
+  missions(c,add)
+}
+function scene(c){
+  if(inside[c.at])return inside[c.at][1](c)
+  if(c.f.joined&&local[c.at])return fieldScene(c)
+}
+function journal(c) {
+  const f=c.f
+  if(!f.joined)return
+  const lead=f.lead&&!discovered(f,f.lead)?shortLead(c,f.lead):''
+  const text=[]
+  if(f.active&&!f.work[f.active]?.end)text.push(mission(c,f.active))
+  if(lead)text.push(lead)
+  if(!text.length){
+    const ready=chains.find(t=>!f.work[t.id]&&progress(f,t.id)>=3)
+    if(ready)text.push('Open a hearing for '+ready.name+'.')
+    else if(!f.first)text.push('Check the old caches at Cloth Market.')
+    else if(!f.welcome.length)text.push('Bring finds to the Gate and invite a delegation.')
+  }
+  const debts=Object.keys(f.files).filter(k=>f.files[k].debt.length)
+  if(debts.length)text.push('Claims · '+debts.map(k=>cases[k].name).join(', ')+'.')
+  if(text.length)return 'House of Small Things at Cloth Market. '+text.join(' ')
+}
+export default {
+  id:'treasure',title:'House of Small Things',guide:{at:'market',text:'Go treasure hunting, handle disputed discoveries and build a museum in the old customs hall.'},
+  places:positions,items:{...items,...prizes,trRegister:{name:'Register of the House',desc:'A teaching collection. Wear to carry the knowledge of eight households.',slot:'tool',traits:{lore:2,heart:2,speech:1},tags:'treasure paper book'}},
+  init:()=>({files:{},tips:[],map:[],links:[],closed:[],work:{},welcome:[],sold:{},best:0}),
+  actions(c,add){
+    if(c.at===home&&!c.f.joined) {
+      foyerActions(c,(id,label,options,run)=>add(id,label,options,()=>{c.f.rooms=cells();run()}))
+    }else actions(c,add)
+  },
+  bonuses(c){if(c.f.badge)return boon[c.f.badge][1]},
+  after(c,a,old) {
+    if(!c.f.joined||c.at===old.at)return
+    if(c.f.on){c.f.site='';c.f.inspect='';c.f.on=''}
+    if(c.at===home){c.f.menu='';c.f.pick=''}
+  },
+  scene,journal,tests
+}
