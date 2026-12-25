@@ -9,6 +9,7 @@ const shift=[start,finance(7),e('accounts in20 home'),wheat,e('found modestore c
 const road=[start,e('browse list0 inspectbread store home warehouse privatebread take compare destfree')]
 // The player's jar reaches Hartwood at h35, four hours before the Pit train's.
 const jars=[start,finance(3),e('clear browse list3 inspectexJar buy compare destwoods bagsell')]
+const supply=[start,finance(15),e('accounts in20 in20 home'),wheat,e('found modestore home'),wheat,e('lot3 compare destmine regular policyfeed toggle'),Array(8).fill('exchange:clear')]
 const order=[start,e('orders post0 home district visitfree home orders')]
 const long=Array(6).fill('exchange:clear')
 const buyRoof=[start,finance(12),e('exit'),'buy:wood','buy:wood',e('enter browse list4 inspectexPlank')]
@@ -21,6 +22,7 @@ export const tests=[
   {name:'overtake before clearing',steps:[jars,'exchange:clear'],check:c=>c.f.balance===8},
   {name:'overtake hour by hour',steps:[jars,Array(23).fill('wait')],check:c=>c.f.balance===8},
   {name:'a private transfer does not take a public bid',steps:[road,'exchange:bagstore'],check:c=>!atSea(c.f,'free','bread')&&c.f.loads.some(l=>l.action==='store')},
+  {name:'fit the last sack on a feeder line',steps:[supply,e('size size clear clear')],check:c=>c.f.towns.mine.bin.exWheat===16&&c.f.trains[0].days===6},
   {name:'feed a second shift',steps:doubleShift,check:c=>c.f.towns.market.bin.bread===4&&c.f.towns.market.works.length===2},
   {name:'charter',steps:[doubleShift,e('home'),finance(6),e('relief choosefreehold')],check:c=>c.done('exchange:charter')},
   {name:'hammer yard',steps:[buyRoof,e('make home exit'),'buy:iron','buy:iron','buy:wood',e('enter browse list5 inspectexPick make'),'wear:exPick'],check:c=>c.trait('dig')>=2},

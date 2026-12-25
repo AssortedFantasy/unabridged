@@ -90,7 +90,7 @@ export function rail(f,j,departure){
   const offer=quote(f,to,k,Math.min(n,Math.max(0,space(f,to,k)-ahead)),false,base)
   const stored=(f.towns[to].bin[k]||0)+f.loads.reduce((s,l)=>s+(l.to===to&&l.key===k&&l.action==='store'?l.n:0),0)
   const issue=buy&&(t.stock[k]||0)<n?'Not enough for sale':!buy&&(t.bin[k]||0)<n?'Private stock low':
-    cost>f.balance?'Needs '+cost+' working capital':policy==='feed'&&stored+n>16?'Only '+Math.max(0,16-stored)+' spaces left of 16, counting transfers on the way':
+    cost>f.balance?'Needs '+cost+' working capital':policy==='feed'&&stored+n>16?'Destination at '+stored+'/16 including transfers. '+(stored>=16?'Use or withdraw stock there first.':'Reduce the load to '+(16-stored)+' or less.'):
       policy!=='feed'&&offer-cost<j.min?'Margin below '+j.min:''
   return {cost,offer,carriage,path,issue}
 }
