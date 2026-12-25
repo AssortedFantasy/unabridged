@@ -16,6 +16,7 @@ export default [
   test('evidence','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor promise @market viewhome viewhunt truth',c=>c.f.outcomes[0]==='trial'),
   test('rackets','viewstreet threat @market @quay @free viewhome viewstreet threat @court viewhome viewstreet threat',c=>c.done('wanted:outlaw')&&c.done('wanted:fire')),
   {name:'old files',steps:['go:green','go:market','go:heistDen',first,'go:market','go:wantedRoom','wanted:sign'],check:c=>c.f.cases.some(x=>x.source==='heist:sold0')},
+  test('caught sleeping at maximum heat','@market @heistDen !heist:case'+' !heist:enter !heist:to1 !heist:wire !rest'.repeat(3),c=>c.f.cases.length===1&&c.f.cases[0].severity===3),
   test('sealed letter','@market @quay @free @spire @spyWash !spy:bell @spire !spy:copy0',c=>c.f.cases[0]?.ward===5),
   test('trial','viewstreet dip viewhome viewcases writ1 inspect question brief plead',c=>c.done('wanted:acquitted')),
   test('sentence','viewstreet dip @market @quay @free @court @gaolSteps !gaol:surrender !gaol:piece !gaol:piece !gaol:release',c=>c.has('gaolPay')&&!c.f.cases.length),

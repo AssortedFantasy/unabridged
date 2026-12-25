@@ -36,7 +36,7 @@ Complete any errand to take a shift in the Tally Office. Hear the four claims in
 
 ## Connections
 
-The Left Glove can supply a witness for [The little door](bar.md). A silent robbery also helps investigate a leak in [A Common Air](spy.md).
+The Left Glove can supply a witness for [The little door](bar.md). A silent robbery also helps investigate a leak in [A Common Air](spy.md). With [the common roll](wanted.md) active, getting caught or leaving above your starting alarm opens a writ even if your starting alarm is already at its limit.
 
 Duplicate wage pages and red lodging tickets help in the wages office and on witness journeys. Ris’s apron gives one daily share when you bake, spin, gather timber, rake salt, work the linseed press or sort ore.
 
@@ -57,7 +57,7 @@ The three dials start at zero and wrap after 2. Each turn advances a pair. These
 | The Nine O’Clock Press | Twice each of Sun + Moon and Moon + Star | Salt |
 | The Last Appeal | Sun + Moon twice, Moon + Star once | Cloth |
 
-Guile rank 5 also lets you slip the hinge pins.
+The first time you solve each lock by turning the dials earns Craft experience. Guile rank 5 also lets you slip the hinge pins.
 
 ### Claims and the last breath
 

@@ -6,6 +6,8 @@ import {tieScene,tieLead,ties,share} from './heist/bench.mjs'
  * Milestones heist:returned0/1/2 or heist:sold0/1/2 (stride, face, voice),
  * heist:quiet (clean robbery), heist:trial (public inquiry), heist:mercy,
  * heist:crown or heist:rebate (the disposition of the last breath).
+ * reports counts noisy exits, including arrests during another module's turn.
+ * The active common roll reads this counter rather than the capped local heat.
  */
 const crew = [
   {
@@ -126,6 +128,8 @@ function enter(c,room) {
 
 function leave(c,caught=false) {
   const f=c.f,r=f.run,s=record(f),j=selected(f)
+  const reported=caught||r.alarm>(r.initial??f.heat)
+  if(reported)f.reports=(f.reports||0)+1
   f.run=null
   c.move('heistDen')
   if(caught) {
@@ -136,7 +140,7 @@ function leave(c,caught=false) {
     c.hurt(3)
     return
   }
-  if(r.alarm>(r.initial??f.heat)) f.heat=Math.min(3,f.heat+1)
+  if(reported) f.heat=Math.min(3,f.heat+1)
   c.log('Back at the stall, three expectant hands pull at the cords. '+(r.bag.length?r.bag.map(k=>j[k]).join(', ')+'.':'Empty. Someone puts the kettle on.'))
   if(r.bag.length) {
     c.xp('guile',2)
@@ -208,6 +212,7 @@ function inside(c,add) {
     if(study(c)>=3&&!r.open)work('copy','Quote a delivery order','Lore + focus 3. Open the vault from anywhere. +1 alarm.',()=>{
       r.open=true;r.alarm++
       c.log('You shout today’s docket number along the brass pipe. Someone at the far end gives the release a pull.')
+      if(r.alarm>=6)leave(c,true)
     })
     if((fingers(c)>=5||c.done('spy:phantom'))&&r.bag.length)work('stairs','Take the servants’ stairs','Guile + stealth 5 or six patrols misled. Leave now with all your goods.',()=>leave(c))
   }
@@ -229,7 +234,7 @@ function inside(c,add) {
         c.log('The paired wheels come to rest at '+r.wheels.join(' ')+'.')
         if(clear(f)){
           r.open=true
-          c.xp('craft',2)
+          if(!s.solved){s.solved=true;c.xp('craft',2)}
           c.log('All three teeth mesh. A breath of stale air escapes.')
         }
       })
@@ -314,7 +319,7 @@ export default {
     if(c.at==='heistHouse'){
       const p=r.room
       return [
-        'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. Finish there and add 2. At 6 lose the sack, 3 health and up to 3 coin. Bluffs left '+r.cover+'.',
+        'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. Finish there and add 2. At 6 lose the sack, 3 health and up to 3 coin. Bluffs left '+r.cover+'.'+(c.state.flags.wanted?.active?' Leave above '+(r.initial??f.heat)+' alarm and face a writ.':''),
         'Sack '+load(f)+'/'+capacity(f)+' · '+(r.bag.map(k=>j[k]).join(', ')||'Empty')+'. Exit via '+j.rooms[0]+(f.rope?' or '+j.rooms[2]:'')+'.',
         r.open?'Vault open.':p===3?'Sun, Moon, Star read '+r.wheels.join(' ')+'. Match '+j.code.join(' ')+' to open.':'Vault shut. Service release in '+j.rooms[1]+'.',
         !s.prize&&!r.bag.includes('prize')?(s.ward?'Ward silent.':'Ward on '+j.prize+' (+3). Silence in '+j.rooms[2]+'.'):'',
@@ -380,7 +385,11 @@ export default {
       if(f.jobs[n].settled==='sold')return
       add('hire'+n,(f.partner===n?'Stand down ':'Recruit ')+person.name+' · '+person.trade,{group:'One partner',hours:0,hint:person.gift},()=>{
         f.partner=f.partner===n?-1:n
-        c.log(person.talk)
+        c.log(knows(f,n)?(f.partner===n?[
+          'Pike walks to the door and back while you tell him the plan. He walks it again just for the pleasure of it.',
+          'Liska tries on the sergeant’s expression in the back of a spoon. “I know this one. Third villain in The Maid of Orr.”',
+          '“Which voice?” asks Kett. You are still getting used to hearing him speak for himself.'
+        ][n]:person.name+' stays to help the receiver.') : person.talk)
       })
     })
     if(i!==3&&s.prize&&!s.settled){
@@ -445,6 +454,7 @@ export default {
     {name:'two corners of a bargain',steps:[pay,moves('sellBook cut memorial')],check:c=>grudge(c,0)&&c.done('heist:cut')},
     {name:'work clothes',steps:[callRis,'go:heistDen','go:market','buy:cloth','buy:cloth','sell:bread','go:heistDen','go:heistRow','heist:fit','wear:heistApron','go:heistDen','go:market','go:green','bake'],check:c=>c.wears('heistApron')&&c.f.circle.paidDay===c.day},
     {name:'understudy and paired lock',steps:[start,first,'heist:free'],check:c=>knows(c.f,0)&&c.f.jobs[0].proof},
+    {name:'same lock twice',steps:[start,moves('hire1 case enter to1 to3 turn0 flee enter to1 to3 turn0 flee')],check:c=>c.state.xp.craft===2},
     {name:'theft and betrayal',steps:[start,first,'heist:sell'],check:c=>c.done('heist:sold0')},
     {name:'seized',steps:[start,moves('case enter to1 wire'),'rest'],check:c=>c.at==='heistDen'&&!c.f.run&&c.f.heat===2},
     {name:'a royal buyer',steps:[three,'heist:crown'],check:c=>c.done('heist:crown')},

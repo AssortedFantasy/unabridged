@@ -163,6 +163,9 @@ export function close(c,x,desc){
 }
 export function external(c,a,prev){
   const f=c.f,k=a.id
+  if((c.state.flags.heist?.reports||0)>(prev.flags.heist?.reports||0)){
+    issue(c,0,'Breaking and entering',1,'market')
+  }
   if(k.startsWith('gaol:')||k.startsWith('spy:')||k.startsWith('heist:')){
     if(k.startsWith('gaol:')&&c.state.flags.gaol?.hot&&!prev.flags.gaol?.hot)delete f.history['gaol:escape']
     ingest(c)
@@ -174,9 +177,6 @@ export function external(c,a,prev){
     if(/^spy:copy\d+$/.test(k)&&ward(prev.at)>=0){
       const r=ward(prev.at)
       if(!c.done('spy:law'+prev.flags.spy?.board?.[Number(k.slice(8))]?.owner))issue(c,r,'Copying a sealed dispatch',1,prev.at)
-    }
-    if(prev.at==='heistHouse'&&c.at==='heistDen'&&c.state.flags.heist?.heat>prev.flags.heist?.heat){
-      issue(c,0,'Breaking and entering',1,'market')
     }
   }
 }
