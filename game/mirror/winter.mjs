@@ -1,3 +1,4 @@
+import {privateDebt,later} from './intimate.mjs'
 import {keys,houses,actor,people,atHouse,sum,like,gain,talk,count} from './shared.mjs'
 
 // Opposition is constitutive. Even a unanimous ministry has to live with the law it made.
@@ -26,7 +27,7 @@ const seasons={
  },
  Veil:{
   title:'Interest on the unborn',
-  law:f=>f.draft[2]===2?'In the first test of its powers the assembly passes a motion abolishing the month in which interest is due. The bank answers by calling in the three weeks before it.':
+  law:f=>f.draft[2]===2?'Every woman who’s living under the old palace roof has stopped paying rent. The bank is taking it out of the men who come to see them at night and the door has got very quiet.':
     'A small fortune has been made on the expectation that the head of state will have a child. Speculators in younger siblings are to be seen lurking round the doors of the palace with embroidered bonnets in their fists.',
   remedy:'Buy the outstanding paper at par',
   service:'The crowd carries the last speculator shoulder high down to the river and shows him how deep it is with a plumb line and a little lead duck. There’s a marked improvement in the rates by the time he gets back.',
@@ -49,18 +50,18 @@ const seasons={
 }
 const notices={
  grant:'A red demand for the price of your concession is pinned to the door.',
- force:'There is a long thin knife waiting for you in a convenient crack. Your secret isn’t worth much on this side of the vote.'
+ force:'There is a long thin knife waiting for you in a convenient crack. Your secret isn’t worth much since the affair of the bed.'
 }
-export const number=f=>Math.min(4,2+Number(f.crowned!=='vote')+Number(Object.keys(f.debts).length>1))
+
 const complete=f=>Object.keys(f.wins).length
 export function winterScene(c){
   const f=c.f,k=atHouse(c.at)
   if(!f.crowned)return
-  if(c.at==='miStair'&&!f.end)return 'Return to the stair with '+number(f)+' house settlements to pass a final judgment. '+complete(f)+' settled. One of you may descend to Friday while the other stays above.'
+  if(c.at==='miStair'&&!f.end)return f.returned?'Bring both lives here. As Tuesday choose what to take from the body. As yourself finish the separation.':'Go under the stair for Friday. There’s a winter’s worth of trouble up here if you can bear to stick around.'
   if(k&&!f.wins[k]){
     const a=seasons[k]
-    return a.title+'. '+a.law(f)+'\n\n'+(notices[f.debts[k]]|| (f.cabinet.includes(k)?'Your allies are watching to see what you’ll do.':'The opposition have been busy.'))+
-      (f.end?'':' Settle this house before passing judgment to strengthen the new order.')
+    return a.title+'. '+a.law(f)+'\n\n'+(notices[f.debts[k]]|| (f.cabinet.includes(k)?'They helped you steal a bed. They expect something back.':'The people you left behind saw as much as the ones who came.'))+
+      (f.end?'':' You needn’t stay unless there’s somebody here you’d miss.')
   }
 }
 function remedy(c,add,k){
@@ -76,22 +77,24 @@ function remedy(c,add,k){
     })
     return
   }
-  const debt=f.debts[k],price=(f.cabinet.includes(k)?1:3)+(debt?2:0)
+  const debt=f.debts[k],jobs={Pike:['ward','edge','wolf'],Fig:['house','field','hand'],Veil:['barter','oath','palm'],Reed:['ford','salt','join']}
+  const trade=!f.tue&&jobs[k].includes(c.job)
+  const price=trade?0:(f.cabinet.includes(k)?1:3)+(debt?2:0)+(c.count('coin')>=60?6:0)
   function settle(id,text,n){
     f.wins[k]=id
-    f.mercy=(f.mercy||0)+n
+    if(id==='save'&&trade)c.log(({Pike:'“God alive. What are we paying them for when we can send you down there?” They make it clear all further outlay will be deducted from your imaginary salary.',Fig:'The first thing they want from you is half an hour to watch the children while the mothers get the men out of the door. By the time you’ve got them down for a nap the people you came to pay have gone home.',Veil:'A book of accurate addresses can be worth a great deal more than a coin. You find three in the space usually used to record expenses. Viol won’t be sending you a bill.',Reed:'Every back in the yard has an old injury. Yours is the only one they can be reasonably certain won’t give way. You spend a long day with a collar round your shoulders and the weight of a funeral on your back.'})[k])
     gain(c,k,n)
     c.log(text)
-    if(debt)c.log(debt==='grant'?'That’s the end of your bargain. One more name ruled through on the clerk’s little slate.':'The knife has been very carefully worked out of the crack and the hole stopped up with bread.')
+    if(debt)c.log(debt==='grant'?'They let you have the gloves with which the bed was moved. You’re square.':'The knife has been very carefully worked out of the crack and the hole stopped up with bread.')
     if(f.kept[k]&&f.kept[k]===actor(f))c.log(({Pike:'Linn takes your hand in full view of her troops. You see her daring them to smile.',Fig:'She comes down from the tree with her hair unbound. “Lunch in the little house,” she whispers. “In about two minutes’ time.”',Veil:'“Can you spare another three or four years?” Viol asks. “I think we were just getting somewhere.”'})[k])
     if(complete(f)===4)c.mark('winter','Saw the wood through its first winter')
     c.xp(n>0?'heart':'guile',2)
   }
-  add('save'+k,d.remedy,{group,hint:'Gain goodwill. The cost includes any political debts.',cost:{coin:price},hours:2},()=>settle('save',d.service,1))
-  add('risk'+k,d.bluff,{group,hint:'Free. Lose 1 standing and some public trust.',hours:2},()=>settle('risk',d.blow,-1))
+  add('save'+k,d.remedy,{group,hint:trade?'They’ll take a shift of your labour.':'Pay extra for debts or a rich reputation.',cost:price?{coin:price}:{},hours:trade?5:2},()=>settle('save',d.service,1))
+  add('risk'+k,d.bluff,{group,hint:'Free. You’ll hear about it on the way out.',hours:2},()=>settle('risk',d.blow,-1))
   if(!f.end&&f.kept[k]===actor(f))add('love'+k,'Ask '+houses[k].name+' to intervene',{group,hint:'Call on your lover. Gain extra goodwill.'},()=>settle('love',d.love,2))
-  if(!f.end&&f.other===c.at&&sum(f,k)>=4)add('common'+k,'Take a joint deputation',{group,hint:'Two rings with 4 joint standing. Gain goodwill.'},()=>settle('together',
-    'Two people with identical faces stand up in the meeting and argue two sides of a question so hotly, for so long, that the house puts the money up itself.\n\n'+d.service,1))
+  if(!f.end&&f.other===c.at&&sum(f,k)>=4)add('common'+k,'Make them pay twice for the same service',{group,hint:'Two rings with 4 joint standing. Gain goodwill.'},()=>settle('together',
+    'One job. One face. Two pay packets. You collect yours directly after Tuesday’s finished fishing the last coin out of the box.\n\n'+d.service,1))
 }
 const affairs={
  Pike:['Ask for a commission for life','A little badge of silver wire, depicting a horse in the act of throwing off a soldier. “Yours for so long as you honourably discharge the duties of looking after me when I’m old,” says Linn. “I’m quite an age already. You may start with a little brandy.”'],
@@ -103,8 +106,9 @@ export function winter(c,add){
   if(!f.crowned||!k)return
   remedy(c,add,k)
   if(f.end||!f.wins[k]||f.kept[k]!==actor(f))return
+  privateDebt(c,add,k)
   const [ask,line]=affairs[k]
-  talk(c,add,'vow'+k,ask,line,{group:'Private life',hint:'Keep this relationship after the judgment.'},()=>{
+  talk(c,add,'vow'+k,ask,line+later(c,k),{group:'Private life',hint:'Keep this relationship when you let the other ring go.'},()=>{
     c.mark('vow'+k,'Made a home with '+houses[k].name+' for '+people[actor(f)])
     f.vows??={}
     f.vows[actor(f)]=k
@@ -193,7 +197,7 @@ export function underneath(c,add){
 function sovereign(f){
   return f.draft[2]===0?'On the first day of each month Rian sits an hour on the bottom stair with a very tame blackbird. When he gets up there is always a little blood on the stone.':
     f.draft[2]===1?'The twin thrones creak in the changing weather. Every year at the hunt two people go into the wood in splendid coats and come out in one another’s clothes.':
-    'The members of the glass assembly distribute themselves round the wood during storms so that in the event of hail there will always be somebody left to form a government.'
+    'They eat every horse in the stable, beginning with the one the king rode in on. After that they go down to the wood in little groups with the spears he kept for the hunt.'
 }
 function wish(f){
   if(f.vows?.tue||f.will>=1)return 'citizen'
@@ -206,7 +210,7 @@ const speech={
  whole:'“I’m missing an awful lot of myself,” says Tuesday. “I know there’s some things I shall miss about having you in here too. But I should like to find out where I was the night we fell in love.”'
 }
 const finals={
- citizen:['Grant Friday and Tuesday separate lives','The clerk makes two little marks with her pen. Two shadows stretch from the same pair of feet. For a while they walk about that way, bumping gently into one another, before Tuesday gets the idea of trying a step to the left. They part with a sound like the tearing of good bread.\n\nYou pass the little doctor from time to time on the road to the river with a black bag in his hand. On cold nights, if you look in the mirror, you can see Tuesday standing in front of the fire warming the backs of their legs.','Two citizens out of one'],
+ citizen:['Grant Friday and Tuesday separate lives','Tuesday puts two feet down in the muck. Two shadows stretch from the same pair of feet. For a while they walk about that way, bumping gently into one another, before Tuesday gets the idea of trying a step to the left. They part with a sound like the tearing of good bread.\n\nYou pass the little doctor from time to time on the road to the river with a black bag in his hand. On cold nights, if you look in the mirror, you can see Tuesday standing in front of the fire warming the backs of their legs.','Two citizens out of one'],
  road:['Open the road for the brothers','The ship is called the Early Mistake. Friday gets on via the gangplank with the doctor’s bag under one arm. Tuesday dives in from the bank with the bell in their teeth. You watch a silver head bobbing about on the water, catching up.\n\nMost of the letters come to you in a language you can no longer read. You find that if you fold one into a boat and float it in a basin it will make straight for the side of the world where your friends are.','A berth on the Early Mistake'],
  whole:['Help Friday take himself back','You unpin the silver rings from one another. Noiselessly, as the scene coming up behind you in a looking glass, there’s a young man in the room. A scrap of peach down on his upper lip and two short lines between the eyebrows from years of looking into a difficult case. “Hullo,” he says, in a voice like the middle note of a chord.\n\nHe’s on his way downstairs before the little bell he left in your hand starts to ring.','A week complete'],
  free:['Cut the bond between the prince and the forest','You read the record of Friday’s sale from the first line to the signatures. You show them the two names on the arrow. You ask a very simple question. Who here has ever been paid?\n\nThe whole forest moves sideways a foot, as if it wanted to step out of an awkward conversation. One by one the great windows come down. In each a man or a woman or a great sweating horse gets to its feet and comes out into the world. No one ever died for a prince here again.','Brought down the windows of the hunt']
@@ -219,37 +223,40 @@ function conclude(c,id){
   c.mark(id,finals[id][2])
   c.log(finals[id][1])
   if(id==='free')c.log(finals[w][1])
-  if(f.mercy<0)c.log('There are crossed pikes on the doors in the spring. Your cabinet lasts a year and a day before they send you a very small purse of gold and ask you to try somewhere else. Some of your laws, to everyone’s surprise, remain in force.')
-  else c.log(sovereign(f)+'\n\n'+(f.cabinet.length===4?'There’s a new name on the treaties that go out from the capital. The Commonwealth of Four Enemies.':'The clerk is given a little house at the foot of the stair. It takes her a year to get the names down of all the people who say they were here.'))
+  c.log(sovereign(f))
+  const bills={Pike:'The old knights get to work on the least profitable road into town, because there they are sure to meet the people who can least afford to hit back.',Fig:'The first new shrine of Fig opens in a man’s left coat pocket. He is selling exemptions from hunger to people who can still afford to pay.',Veil:'You learn the taste of beer that costs three hours at the back of a plough. The man beside you has just spent a month buying everyone a round.',Reed:'There’s a perfectly respectable business in turning people away from the free boat and selling them tickets to go round the long way.'}
+  for(const k of keys)if(f.wins[k]==='risk')c.log(bills[k])
+  if(f.indexOnly)c.log('A woman in a very clean dress asks where the list said she could find her father. You only got out the index. It’s perfectly clear to her from your face that you don’t have the rest.')
   if(f.vows?.hand)c.log('You have your own key to a door in the house of '+houses[f.vows.hand].name+'. It gets a good deal of use.')
   if(f.vows?.tue)c.log('Tuesday’s letter to '+houses[f.vows.tue].name+' comes by hand, with the author in attendance.')
   c.give('miBell')
   c.log('The little silver bell answers to water. Try it at Orr Ferry or the Reeds to cross the distance between them.')
 }
 export function judgment(c,add){
-  const f=c.f,group='Judgment'
-  if(!f.returned||f.end||c.at!=='miStair'||complete(f)<number(f))return
+  const f=c.f,group='One body too many'
+  if(!f.returned||f.end||c.at!=='miStair')return
   if(f.other!==c.at){
-    add('collect','Bring both lives to judgment',{group},()=>{f.other=c.at;c.log('Both silver rings come together under the eyes of the houses.')})
+    add('collect','Come together at the foot of the stair',{group},()=>{f.other=c.at;c.log('Both silver rings come together under the eaves.')})
     return
   }
   if(!f.motion){
-    if(!f.tue)talk(c,add,'ask','Ask Tuesday what they want',()=>speech[wish(f)]+'\n\nThe clerk leaves a blank page open. Wednesday, Thursday, Friday. All the other days of the week written at the top. To put a motion you have to borrow Tuesday’s hand.',{group,hours:0})
+    if(!f.tue)talk(c,add,'ask','Ask Tuesday what they want',()=>speech[wish(f)]+'\n\n“If I take his hand, you have to let go at the right time. We’ll have one try at this.” Let Tuesday reach first.',{group,hours:0})
     else{
       const w=wish(f)
+      if(!f.dispute&&!f.word&&count(f)<3&&!f.vows?.tue)talk(c,add,'dispute','Ask the traveller to stop touching me','“Take your hand off. It’s been there since we met. I can feel every time you use that finger to scratch your arse. I’ve been using your bad knee in preference to my own good one. Take it off for a moment and let me feel how I should have been by myself.”\\n\\nThey do. It’s like falling from a great height.'.replaceAll('\\n','\n'),{group,hint:'Consider a different future.'})
       for(const id of ['citizen','road','whole']){
         if(id!==w&&f.vows?.tue)continue
-        add('move'+id,finals[id][0],{group,hint:id===w?'Tuesday’s own wish.':'Override Tuesday’s wish. Requires public trust or evidence.',disabled:id!==w&&count(f)<3&&f.mercy<1?'Need 3 exhibits or positive public trust.':''},()=>{
+        add('move'+id,finals[id][0],{group,hint:id===w?'Tuesday’s own wish.':'Make a different choice. A private vow takes precedence.',disabled:id!==w&&count(f)<3&&!f.word&&!f.dispute?'Talk about Tuesday’s first lie, confront them here or find three exhibits.':''},()=>{
           f.motion=id
-          c.log(speech[w]+'\n\n'+(w===id?'I put down in my own hand exactly what I want. For once.':'And yet when I get to the table I find myself writing something quite different. Your influence, no doubt.')+'\n\nYou’ll have to countersign, my dear.')
+          c.log(speech[w]+'\n\n'+(w===id?'I take my brother’s hand. It’s the size of a paw. I take hold of yours.':'I tell my brother what I’ve decided. He leans over to have a look at you. “Oh. In that case I can quite see why.”')+'\n\nYou’ll have to let go, my dear.')
         })
       }
     }
     return
   }
-  if(f.tue) add('alter','Withdraw the motion',{group,hours:0},()=>{delete f.motion;c.log('I lick my thumb and rub it out while it’s still wet.')})
+  if(f.tue) add('alter','Pull my hand back',{group,hours:0},()=>{delete f.motion;c.log('The doctor goes on waiting for me, rocking a little on his heels.')})
   else{
-    add('judge','Confirm · '+finals[f.motion][0],{group,hint:'End your shared life. Complete any private vows first.'},()=>conclude(c,f.motion))
+    add('judge','Let go · '+finals[f.motion][0],{group,hint:'End your shared life. Complete any private vows first.'},()=>conclude(c,f.motion))
     add('abolish',finals.free[0],{group,hint:'End all service in the windows. Tuesday chooses their fate.',disabled:!f.proof.money||!f.proof.shaft||count(f)<4?'Need the pay list, the half arrow and two more exhibits.':''},()=>conclude(c,'free'))
   }
 }

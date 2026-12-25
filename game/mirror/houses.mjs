@@ -1,3 +1,4 @@
+import {tryst} from './intimate.mjs'
 import {atHouse,keys,actor,other,people,houses,like,gain,sum,clue,count,talk,feud} from './shared.mjs'
 
 function letter(c,k,n=2){
@@ -59,7 +60,7 @@ function pike(c,add){
 function fig(c,add){
   const f=c.f,group='The empty baskets'
   if(!f.lace){
-    talk(c,add,'lace','Stand for election','“Speak up,” says the beautiful woman with a finger up to the second knuckle in a fig. “These are my people and I have promised them you’ll say something.”\n\nWhat about?\n\n“The blockade, of course. I have five hundred baskets of green fruit. Marshal Linn has planted one soldier on the road for every ripe fig in my orchard. The first load to leave will be taxed at a penny a pound, payable in fresh blood. Let’s hear your policy.”',{group})
+    talk(c,add,'lace','Share Lace’s fruit','“Speak up,” says the beautiful woman with a finger up to the second knuckle in a fig. “If you know a way out of here for my fruit, tell me before I eat much more of it. I’ve shat on the way to the closet twice.”\n\nWhat about?\n\n“The blockade, of course. I have five hundred baskets of green fruit. Marshal Linn has planted one soldier on the road for every ripe fig in my orchard. The first load to leave will be taxed at a penny a pound, payable in fresh blood. How do I get the bastards out of my way?”',{group})
     return
   }
   if(!f.policy){
@@ -73,7 +74,7 @@ function fig(c,add){
     })
     return
   }
-  if(f.lifted&&!f.letters.Fig)talk(c,add,'vote','Stand for the count','The voters put stones into the green bowl for you and the blue for the opposition. A small boy goes round the back tipping the blue ones in the millstream. You win by a respectable margin.\n\n“Member for Foreign Parts.” Lace brushes a smear of jam off the corner of your mouth. “I was beginning to think you might actually be good for something.”',{group},()=>{
+  if(f.lifted&&!f.letters.Fig)talk(c,add,'vote','Collect from Lace',()=>f.tithe?'“With your own blood?” Lace takes your arm in her hands. “Oh, my love, I can’t ever tell anybody what you paid. The bastards will put up the price.” She pulls the knot tight on the bandage with her teeth.':f.tue?'“My little Tuesday.” She puts one finger into each dimple. “When I was nursing the twins I’d express a bit more and send it down for you boys. You were well grown by then, but the pickets were beginning to take your rations.” She’s sorry now she’s said it. I’ve had her hand off my face as if it were a wasp.':'Lace wipes the inside of the fruit cart with her apron, climbs up and stands on one wheel and lets fly an immense sticky missile in the direction of the barracks. The Pikes come out at speed. It was a wasps’ nest. She kisses her two youngest grandchildren in turn. “What a very good idea. Did you think of it all by yourselves?”',{group},()=>{
     letter(c,'Fig',f.tithe?1:3)
     c.give('bread',2)
     clue(c,'petition','A petition signed by all the tenants asks for Friday’s release. It is dated a week BEFORE the hunt.')
@@ -179,8 +180,8 @@ function flirt(c,add,k){
   const group='A private arrangement'
   if(f.kiss[k]){
     if(a!==f.kiss[k])return
-    if(!f.kept[k]&&f.dances.some(x=>x.k===k&&x.face===a))talk(c,add,'tryst'+k,'Keep your appointment with '+n,p.affair,{group,hint:'After your dance. Gain 2 standing and a private vote.'},()=>{f.kept[k]=a;gain(c,k,2);c.xp('heart',2)})
-    add('part'+k,'End it with '+n,{group,hint:'Lose the private vote and 2 standing. Permanent.'},()=>{
+    if(!f.kept[k]&&f.dances.some(x=>x.k===k&&x.face===a))talk(c,add,'tryst'+k,'Keep your appointment with '+n,()=>tryst(c,k,p.affair),{group,hint:'After your dance. Gain 2 standing and a personal accomplice.'},()=>{f.kept[k]=a;gain(c,k,2);c.xp('heart',2)})
+    add('part'+k,'End it with '+n,{group,hint:'Lose your accomplice and 2 standing. Permanent.'},()=>{
       f['part'+k]=1
       delete f.kiss[k]
       delete f.kept[k]
@@ -205,12 +206,12 @@ function feuds(c,add,k){
   if(f.crowned||!feud(f,k)||!f.letters[k]||!f.letters[houses[k].rival])return
   if(k==='Fig'||k==='Pike'){
     if(f.other===houses[k].seat)return
-    if(f.other===houses[houses[k].rival].seat)talk(c,add,'peaceFig','Put Lace through to Linn','One ring goes on a lady’s finger. One on the hand of a soldier. They go on talking for so long that in the end you leave them to it.\n\n“We served together,” says Lace when you get back. “I had the impression she had been paid for the thing they did to my son. She had the same impression of me.”\n\nThe next day every post on the orchard road is painted green. To get by you must recite the name of a boy who died frightened at the head of a troop of horse, trying to remember his orders.',{group,hint:'Reconcile Pike and Fig. They can vote together. Both sides gain 1 standing.'},()=>{
+    if(f.other===houses[houses[k].rival].seat)talk(c,add,'peaceFig','Put Lace through to Linn','One ring goes on a lady’s finger. One on the hand of a soldier. They go on talking for so long that in the end you leave them to it.\n\n“We served together,” says Lace when you get back. “I had the impression she had been paid for the thing they did to my son. She had the same impression of me.”\n\nThe next day every post on the orchard road is painted green. To get by you must recite the name of a boy who died frightened at the head of a troop of horse, trying to remember his orders.',{group,hint:'Reconcile Pike and Fig. They can work the same job. Both sides gain 1 standing.'},()=>{
       for(const n of ['Pike','Fig'])gain(c,n,1)
       c.mark('peaceFig','Drew the pickets in from the orchards')
     })
   }else{
-    if(f.other===houses[houses[k].rival].seat)talk(c,add,'peaceReed','Give the two rings as surety','Mother Otter draws a wet ring round a name on the pay list. “Your mother,” she says. “He charged her for passage to the other side. I had already carried her for nothing.”\n\nViol opens the cash box. A long line of very old people come in out of the night, each with a grievance in the form of a tiny silver coin. By morning they are all smiling. The rings come back together, threaded on a fishing line.',{group,hint:'Reconcile Reed and Veil. They can vote together. Costs some credit with Viol.'},()=>{
+    if(f.other===houses[houses[k].rival].seat)talk(c,add,'peaceReed','Give the two rings as surety','Mother Otter draws a wet ring round a name on the pay list. “Your mother,” she says. “He charged her for passage to the other side. I had already carried her for nothing.”\n\nViol opens the cash box. A long line of very old people come in out of the night, each with a grievance in the form of a tiny silver coin. By morning they are all smiling. The rings come back together, threaded on a fishing line.',{group,hint:'Reconcile Reed and Veil. They can work the same job. Costs some credit with Viol.'},()=>{
       gain(c,'Veil',-1)
       gain(c,'Reed',2)
       c.mark('peaceReed','Made peace between the ferries and the bank')

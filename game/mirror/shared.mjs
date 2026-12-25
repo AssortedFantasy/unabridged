@@ -1,9 +1,9 @@
 // Common court vocabulary. All reputation and romantic history belongs to a face, not the purse.
 export const houses = {
-  Pike:{seat:'miLodge',name:'Marshal Linn',house:'Pike',rival:'Fig',law:[0,0,0],want:'tolls, sealed rolls, Rian',power:'soldiers'},
-  Fig:{seat:'miFruit',name:'Lady Lace',house:'Fig',rival:'Pike',law:[1,1,1],want:'free roads, public rolls, two stewards',power:'bread'},
-  Veil:{seat:'miBank',name:'Viol',house:'Veil',rival:'Reed',law:[0,1,2],want:'tolls, public rolls, assembly',power:'credit'},
-  Reed:{seat:'miBar',name:'Mother Otter',house:'Reed',rival:'Veil',law:[1,0,0],want:'free roads, sealed rolls, Rian',power:'ferries'}
+  Pike:{seat:'miLodge',name:'Marshal Linn',house:'Pike',rival:'Fig',law:[0,0,0],want:'Can get you past the guard',power:'soldiers'},
+  Fig:{seat:'miFruit',name:'Lady Lace',house:'Fig',rival:'Pike',law:[1,1,1],want:'Has the only fresh horses',power:'bread'},
+  Veil:{seat:'miBank',name:'Viol',house:'Veil',rival:'Reed',law:[0,1,2],want:'Has the keys to the strongroom',power:'credit'},
+  Reed:{seat:'miBar',name:'Mother Otter',house:'Reed',rival:'Veil',law:[1,0,0],want:'Knows how to shift a load by water',power:'ferries'}
 }
 export const keys=Object.keys(houses)
 export const people={hand:'you',tue:'Tuesday'}

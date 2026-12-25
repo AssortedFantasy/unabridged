@@ -16,7 +16,7 @@ const dances={
   },
   Fig:{
     Hare:'You turn under her arm. Your feet find the exact minute pace of her feet without being asked. “How clever of you,” she says, and the next time you come round she presses the hot inside of the mask against your cheek.',
-    Hound:'“How much do you pay the little boy to fix the elections?” She gives you a very level look. “For the late Mr Lace it took a whole gingerbread house.” She shows you the bill. One house a day for most of a summer.',
+    Hound:'“How much do you pay the little boy to drop a basket on the man checking the weights?” She gives you a very level look. “For the late Mr Lace it took a whole gingerbread house.” She shows you the bill. One house a day for most of a summer.',
     Sun:'Lace lent the gold for the ritual arrow. You can see the little rectangular gap at the back of her mask, the exact size and shape of a very small coffin. “Yes,” she says. “For the ferryman. With a head that heavy it couldn’t have carried far.”',
     hand:'“How do you do it?” she asks. “How do you get up in the morning, get dressed, go through the whole day right up to this and never once think of dying in somebody else’s place?”',
     tue:'I tell her I’m perfectly well aware of what this is all in aid of. She says, “I used to do that. It saves asking so many questions.”'
@@ -45,7 +45,7 @@ function finish(c,result,txt){
   f.result=result
   f.ball=false
   f.session=1
-  c.log(txt+'\n\nSeven minutes pass before anybody takes the trouble to stop the music. When you can hear again Mother Otter is calling the houses by their old, familiar names, like a mother putting children to bed. It’s time to decide who gets to rule this wood.')
+  c.log(txt+'\n\nSeven minutes pass before anybody takes the trouble to stop the music. When you can hear again Mother Otter is calling the houses by their old, familiar names, like a mother putting children to bed. “The old king’s on his way to put his son down. It’s the one night of the year he can get in. Through the bed. It was made up for him forty years ago and as long as it stands where he left it he’s got the right of entry.”\n\nRian looks at you. “I’d take it as a very great kindness,” he says, “if you could see your way clear to stealing the bed.”')
   c.mark('dance','Survived the Prince’s last dance')
   c.xp('guile',2)
 }
@@ -65,7 +65,7 @@ export function masque(c,add){
   }
   const a=actor(f),b=other(f),mask=f.masks[a],i=f.dances.length
   if(i<4){
-    for(const m of ['Hare','Hound','Sun'])if(m!==mask)add('wear'+m,'Wear the '+m,{group:'At the mirror',hours:0,hint:(m===f.masks[b]?'Trade with '+people[b]+'. ':'')+({Hare:'Personal standing +2.',Hound:'Take a secret for the council. Personal standing −1.',Sun:'Gain a new sight of the hunt. Other dancer gains 1 standing.'})[m]},()=>{
+    for(const m of ['Hare','Hound','Sun'])if(m!==mask)add('wear'+m,'Wear the '+m,{group:'At the mirror',hours:0,hint:(m===f.masks[b]?'Trade with '+people[b]+'. ':'')+({Hare:'Personal standing +2.',Hound:'Take a secret for a little blackmail. Personal standing −1.',Sun:'Gain a new sight of the hunt. Other dancer gains 1 standing.'})[m]},()=>{
       if(f.masks[b]===m)f.masks[b]=mask
       f.masks[a]=m
       c.log(({Hare:'Two long ears, warm to the touch. Every word of a conversation on the far side of the room.',Hound:'You run your tongue along the inside of the muzzle. Those are real teeth.',Sun:'A disc of yellow silk with a hole in the middle. Through it you can see the light inside people.'})[m])
