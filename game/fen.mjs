@@ -1,6 +1,7 @@
 // Exports fenWax, fenPearl, fenBoat. Roads via fenLock, fenRafts, fenWell,
 // fenMouth. Milestones fen:run, fen:tower, fen:afloat, fen:compact, fen:choir.
 // Downstream listeners can also check fen:lamps or fen:voices for the tithe.
+import {banks,notice,dryScene,dividend,settleWater} from './fen/streets.mjs'
 const names = ['Well','Wick','Mouth']
 const strokes = [
   ['spring','Admit the spring',-1,0],
@@ -84,6 +85,7 @@ function run(c,id,a,b) {
       log.push('At '+names[f.town]+', a mooring parts. '+(f.lines?'One rope still holds.':'The families have taken shelter on the banks. Mend the lines at the rafts.'))
     }
   }
+  settleWater(c,log)
   c.xp('craft')
   c.log(log.join(' '))
 }
@@ -163,8 +165,10 @@ function washing(c,add) {
 }
 export default {
   id:'fen', title:'The Parliament of Wicks',
+  needs:['path'],
   guide:{at:'fen',text:'Pump fresh and salt water through a floating parliament and guide the moon eels home.'},
   places:{
+    fenLane:{name:'Low Street',links:['fenLock','fenRafts'],desc:'There were four houses on this bank. The marks where the fourth was dragged down to the water are deep enough to catch the heel of your boot.'},
     fenLock:{name:'The Seven Handles',links:['fen'],desc:'Seven ash handles stick out of the pump house like the legs of a widow spider. Beyond the windows, embankments divide the fen into three great pans. A hoop of carved bone hangs above the levers.'},
     fenRafts:{name:'The Lashings',links:['fenLock'],desc:c=>c.f.lines?
       'A flotilla of kitchens, courts, hen houses and small disagreeable gardens rides the water at '+names[c.f.town]+'. Each house has its own little mast. In a good wind the town can tack.' :
@@ -180,6 +184,8 @@ export default {
     fenBelow:{name:'Kitchen of the Bell',links:[],desc:'Every stair in the belfry winds down to a stove. A great copper bell hangs mouth up over the flame. Someone has cut finger holes in the wall, from the inside.'}
   },
   items:{
+    fenRent:{name:'Notched rent strip',tags:'reed debt',value:3,desc:'A transferable charge against one of the houses in Low Street.'},
+    fenLatch:{name:'Bronze latch',tags:'relic bronze key',slot:'charm',value:5,traits:{guile:1},desc:'A sign of possession. You only need to take the door off the hinges once.'},
     fenWax:{name:'Candle rush wax',tags:'wax reed plant waterproof',value:4,desc:'A cake of green wax. Floats alight. Useful at the Lashings and in the belfry at Well.'},
     fenBoat:{name:'Folding coracle',tags:'boat vessel reed',value:11,slot:'mount',traits:{sail:2,haul:1},desc:'A boat no bigger folded than a fat book. The name on the prow is Elsewhere. Use at Orr Ferry or to move the Lashings.'},
     fenPearl:{name:'Talking pearl',tags:'pearl jewel shell',slot:'charm',traits:{spirit:1,speech:1},value:8,desc:'The nursery of a moon eel. In a warm hand it begins to tell you a story about the sea. Valuable at the Lashings and in the belfry.'},
@@ -193,6 +199,7 @@ export default {
   }),
   scene(c) {
     const f=c.f
+    if(c.at==='fenLane')return dryScene(c)
     if(c.at==='fen') return f.tribute?
       'From under the banks comes the measured clack of the water charter. The Lashings ride at '+names[f.town]+'.':
       'A string of lit candles comes drifting through the reeds. Each is folded about a scrap of paper. “Wanted. One pair of hands at the Seven Handles. Either sex. Any species. Must come together.”'
@@ -201,7 +208,7 @@ export default {
       const s=f.score
       return water(f)+'. Capacity 4 each. Drawing from the '+(f.bottom?'bottom, salt first.':'surface, fresh first.')+
         '\n\nRafts at '+names[f.town]+' · '+f.lines+'/2 lines · Wick crop '+f.crop+'/6. Keep rafts and crop at depth 2–3, Wick at ≤1 salt. Only strokes change the water.'+
-        '\n\nMoon eels '+f.stage+'/5. '+guide[f.stage]+(f.stage?' Use consecutive strokes.':'')+
+        '\n\nMoon eels '+f.stage+'/5. '+guide[f.stage]+(f.stage?' Use consecutive strokes.':'')+notice(f)+
         (s?'\n\nStrip '+s.notes.length+'/12 · '+(s.notes.join(' ')||'blank')+' (* salt). Restore '+s.legend+'. '+(valid(f)||'Ready for Parliament.'):'')
     }
     if(c.at==='fenRafts') return 'Speaker Hobb wears a skirt of keys to houses carried off by storms. “We elect a speaker every time a child is born. I have high hopes of my niece.”\n\nMoorings '+f.lines+'/2 at '+names[f.town]+'. Wick has '+f.crop+'/6 rows of wax. '+(f.tribute?'Charter stores '+f.stock+'/4.':water(f)+'.')
@@ -210,6 +217,7 @@ export default {
   },
   actions(c,add) {
     const f=c.f
+    banks(c,add)
     washing(c,add)
     if(c.at==='fenLock' && !f.tribute) {
       add('lesson','Read the lock keeper’s slate',{hours:0,group:'Pump house'},()=>{
@@ -289,6 +297,7 @@ export default {
       if(f.stock) add('share','Collect charter stores',{hint:'Stores hold four days of your share.'},()=>{
         const n=f.stock
         if(f.watch)c.give('fenTow',n)
+        dividend(c,n)
         if(f.tribute==='voices') c.give('fenPearl',n)
         else { c.give('fenWax',2*n); c.give('fish',n) }
         f.stock=0
@@ -382,6 +391,9 @@ export default {
       ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')
   },
   tests:[
+    {name:'one stroke three doors',steps:['path:past','path:pastsiege',start,'go:fenLane','fen:rates','go:fenLock','fen:spring','fen:out','go:fenLane',play('door0','claim','door1','claim','door2','claim'),'go:fenRafts','fen:demand'],check:c=>c.done('fen:rack')&&c.has('fenLatch',3)},
+    {name:'harvest mark',steps:['path:past','path:pastfield',start,'go:fenLane',play('rates','door1','shield','street'),'go:fenLock','fen:out'],check:c=>c.f.banks.lots[1].bad===0&&c.f.banks.lots[2].bad===1},
+    {name:'move the entry',steps:['path:past','path:pastcell',start,'go:fenLane','fen:rates','go:fenLock','fen:out','go:fenLane',play('door1','carry2','street','door2','cutters')],check:c=>c.f.banks.lots[2].owner==='sale'},
     {name:'the laundresses',steps:['go:green','spin','go:market','buy:oil','go:green','go:woods','wood','go:fen','go:fenLock','go:fenRafts',play('bank','stage','comb','line','covercloth','watch'),'go:fenLock','fen:out','go:fenMouth','fen:marks','wear:fenGauge'],check:c=>c.done('fen:watch')&&c.f.lines===2&&!c.f.spare&&c.trait('sight')===2},
     {name:'a fare on the Orr',steps:[start,cycle,'go:fenMouth',play('net','open'),'go:fenLock','go:fenRafts',play('sell','cut','boat','cut'),'go:fenLock','go:fen','go:woods','go:green','go:market','go:quay','fen:ferry','fen:lamp'],check:c=>c.at==='coast'&&c.has('coin',23)&&!c.has('fenWax')},
     {name:'torn charter',steps:['go:green','go:market','buy:rope','go:green','go:woods','go:fen','go:fenLock','go:fenRafts','fen:hobb','go:fenLock',play('strip','out','tear','in'),'go:fenRafts','fen:splice','go:fenLock',dry,'go:fenWell',play('down','cook','stock')],check:c=>c.has('salt')&&c.f.lines===2&&!c.f.score},

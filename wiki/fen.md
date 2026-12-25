@@ -41,3 +41,11 @@ The strip must fit twelve strokes, carry a complete run, admit spring water and 
 From the restored levels, collect a pearl at the Oyster Steps and make a coracle. Send Well → Wick → Mouth → sea twice, using the surface intake. Walk down into the exposed market and visit the cook.
 
 Switch to salt first. Admit sea water, send Mouth → Wick → Well, and repeat that three-stroke sequence four times in total. Lower the pearl at Well. The cook can now testify at the Last Court.
+
+### Buying Low Street
+
+Before sealing the charter, visit **Low Street** beside the Seven Handles and sign the bank book to opt in. Every pump stroke checks all three gardens. Well and Mouth need depth one or two. Wick needs two or three. Two salt harms any plot. Each bad stroke adds a charge. Nothing is seized automatically.
+
+A field background can shield a garden once. A former clerk can transfer one charge and a veteran can seize on the first charge. A millwright or explorer can challenge one mark. Other careers and dealings at Lorn change who recognises you.
+
+At two charges take over the address for continuing receipts or sell to the stake cutters for seventeen coins. From one charge you can pay three coins to exempt the family and take a transferable claim on a neighbour. The choice for each door is permanent. After sealing, existing charges stand and collecting charter stores replaces good strokes for rent. Hold every door to sell all future rents at the Lashings.
