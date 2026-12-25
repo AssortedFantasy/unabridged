@@ -2,7 +2,7 @@
 // All effects, including terrain and enemy action selection, are previewable.
 import {schools} from './arms.mjs'
 import {wield,crown,feature,proficiency} from './schools.mjs'
-import {armour,beasts,lifeless,big,remains,flies} from './beasts.mjs'
+import {armour,beasts,lifeless,big,remains,flies,speaking} from './beasts.mjs'
 import {arts,thwarted,steps,raw,dir,distance,clamp,plan} from './mind.mjs'
 
 export function fighter(c){
@@ -32,6 +32,7 @@ function age(bucket){
 }
 function log(b,text){b.notes.push(text)}
 const held=b=>b.target>=0&&b.parts[b.target].hp>0
+const injured=b=>held(b)&&b.parts[b.target].hp<b.parts[b.target].max
 function wound(b,n,extra=0){
   if(!held(b)||n<=0) return
   const part=b.parts[b.target]
@@ -109,7 +110,7 @@ const magicTypes=['water','storm','ice','fire','spirit']
 function damage(b,p,m,a,mode){
   const spell=mode==='spell',weapon=mode==='weapon'
   const magic=spell||magicTypes.includes(m.type)
-  const enemy=beasts[b.id],t=b.target,injured=t>=0&&b.parts[t].hp<Math.ceil(enemy.hp/3)
+  const enemy=beasts[b.id]
   const aimed=b.aim,ambush=b.ambush,wet=b.foe.wet||b.ground[b.them]==='pool'||b.weather.wet
   let n=m.power,pen=m.pierce||0
   const k=p.k,airborne=flies(b)
@@ -162,7 +163,7 @@ function damage(b,p,m,a,mode){
   if(held(b)) n-=Math.max(0,2-p.focus-Number(aimed))
   if(!m.bypass&&!at(p,'chain',1)&&!ambush&&!thwarted(b,a)) n-=a.block||0
   n-=Math.max(0,armour(b)-pen)
-  if(weapon&&m.gouge&&injured) n++
+  if(weapon&&m.gouge&&injured(b)) n++
   return Math.max(0,n)
 }
 function applyAttack(b,p,m,a,mode){
@@ -181,7 +182,7 @@ function applyAttack(b,p,m,a,mode){
     hurt(b,n)
     if(m.shred||at(p,'axe',1)) b.shred+= (m.shred||0)+(at(p,'axe',1)?2:0)
     if(n){
-      wound(b,n*(m.part||1),m.gouge||0)
+      wound(b,n*(m.part||1),m.gouge&&injured(b)?m.gouge:0)
       b.nerve=Math.max(0,b.nerve-(m.fear||0)-Number(at(p,'hand',1))*3-Math.floor(n/4)-Math.min(2,p.inner))
       if(m.bleed&&living) status(b.foe,'bleed',m.bleed+Number(at(p,'knife',0)))
       if(at(p,'chain',1)&&d>1&&living) status(b.foe,'bleed',2)
@@ -196,6 +197,7 @@ function applyAttack(b,p,m,a,mode){
       if(m.daze) status(b.foe,'daze',m.daze)
       if(m.mute) status(b.foe,'mute',m.mute)
       if(m.shock&&oldArmor||m.trip&&a.move||m.follow&&b.countered||m.lock&&oldPin) status(b.foe,'stun',1)
+      if(m.lock&&oldPin) delete b.foe.pin
       if(m.fall) b.grounded=true
       if(m.oil) status(b.foe,'oil',5)
       if(m.type==='ice'&&wet) status(b.foe,'stun',1)
@@ -221,7 +223,7 @@ function applyAttack(b,p,m,a,mode){
         if(at(p,'knife',1)) b.energy+=2
       }
       if(m.flip) exchangePlaces(b,p,true)
-      if(m.push||m.pull) move(b,p,'them',dir(b)*((m.push||0)-(m.pull||0)+(at(p,'chain',0)?m.push?1:-1:0)),true,!!m.ram)
+      if((m.push||m.pull)&&!(m.follow&&b.countered)) move(b,p,'them',dir(b)*((m.push||0)-(m.pull||0)+(at(p,'chain',0)?m.push?1:-1:0)),true,!!m.ram)
       if(m.returning&&b.broke) b.energy+=m.returning
     }
     if(a.parry&&d<=2&&!m.bypass&&!oldSide&&!thwarted(b,a)&&!oldAim&&!at(p,'chain',1)){
@@ -250,7 +252,7 @@ function enemyTurn(b,p,m,a,key,origin,mode){
   if(go) move(b,p,'them',-dir(b)*go,false,false,a.air)
   const d=distance(b)
   const brace=(m.brace||0)+(mode==='weapon'&&at(p,'spear',0)?m.brace?3:5:0)
-  if(brace&&go>0&&pre>d&&d<=2){
+  if(brace&&!b.feint&&go>0&&pre>d&&d<=2){
     const n=brace+Math.floor(p.hard/2)
     hurt(b,n)
     b.intercept=n
@@ -262,7 +264,7 @@ function enemyTurn(b,p,m,a,key,origin,mode){
     log(b,a.reach?'You are out of reach.':'The enemy takes a moment.')
     return
   }
-  let def=(m.block||0)+Number(p.shield&&(key==='cover'||!!m.counter))*3+Number(at(p,'staff',1))*2
+  let def=(b.feint?0:m.block||0)+Number(p.shield&&(key==='cover'||!!m.counter))*3+Number(at(p,'staff',1))*2
   if(b.ground[b.you]==='wall'&&a.ranged) def+=4
   if(a.fire) def+=p.trait('fire')
   if(a.storm) def+=Math.floor(p.trait('rain')/2)
@@ -276,7 +278,7 @@ function enemyTurn(b,p,m,a,key,origin,mode){
     if(a.drainMana) b.spark=clamp(b.spark-a.drainMana,p.soul)
   }
   if(a.push||a.pull) move(b,p,'you',dir(b)*((a.pull||0)-(a.push||0)),true)
-  if(m.counter&&d<=2&&!a.spell&&!a.ranged){
+  if(m.counter&&!b.feint&&d<=2&&!a.spell&&!a.ranged){
     const counter=m.counter+Math.floor(p.hard/2)
     hurt(b,counter)
     b.nerve=Math.max(0,b.nerve-(m.fear||0))
@@ -368,6 +370,11 @@ export function resolve(src,p,key,m,mode){
     scores:{...src.scores},feats:{...src.feats},intercept:0,retort:0,crash:0,
     tab:'',main:0,harm:0,heal:m.heal||0,broke:false,notes:[],round:src.round+1}
   const a=arts[b.intent],old=b.you
+  // A successful trap gives away its timing. A different technique (or
+  // even a beat spent breathing) is enough to sell the next counter.
+  const read=!!src.watched&&src.last===key
+  b.feint=read&&!a.spell&&!a.ranged&&!!(a.reach||a.move>0)&&!thwarted(b,a)
+  if(b.feint) log(b,'They feint past '+src.watched+'. Its guard and counter fail.')
   b.energy+=-m.cost+(m.regen||0)
   b.spark+=-cost(p,m,mode)+(m.spark||0)
   b.arrows=clamp(b.arrows-(m.arrows||0)+(m.salvage||0),p.arrows)
@@ -397,6 +404,8 @@ export function resolve(src,p,key,m,mode){
   }
   if(old!==b.you&&at(p,'bow',1)) b.aim=true
   b.lastHit=!!m.power
+  const wary=b.max>=18||speaking.includes(beasts[b.id].form)
+  b.watched=wary&&mode==='weapon'&&remains(b,'eye')&&(b.retort||b.intercept||read)?m.name:''
   b.lastMagic=mode==='spell'
   b.lastSpell=b.lastMagic?key:''
   b.repeat=key===src.last

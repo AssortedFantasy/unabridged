@@ -66,6 +66,7 @@ export function scene(c){
     (b.aim?' · aimed':'')+(b.ambush?' · behind':'')+(b.riposte?' · counter ready':'')+(b.venom?' · coated '+b.venom:'')+(effects(b.self)?' · '+effects(b.self):'')
   line+='\n\n'+map(b)+'\nRange '+distance(b)+' · '+b.weather.kind+(b.night?' at night':'')+' · beat '+(b.round+1)+'/28. '+tell(b)+'.'
   if(phase(b)) line+='\n'+phase(b)
+  if(b.watched) line+='\nThey know your '+b.watched+' timing. Change moves for one beat or their next close attack will bypass it.'
   if(b.echo) line+='\nYour double knows '+schools[b.echo].name+'. It absorbs five from that school until you break its face.'
   if(b.tab==='anatomy') line+='\n\nCalled shots lose 2 force, reduced by focus and aim. A disabled part changes the fight immediately. Shattering it costs three nerve.'
   else if(b.tab==='help') line+='\n\nYou act first. Hints show the projected result. Foil a blow by leaving its reach or breaking the right part. Every beat restores one breath. Reducing nerve to zero takes a prisoner.\n\nCover weakens shots. Water conducts lightning. Mud slows movement. Briars cut, runes feed spark. Driving a foe against a boundary deals three extra harm. Resting leaves the fight.'
@@ -141,7 +142,9 @@ function option(c,add,b,p,key,m,mode,group,fee={}){
   const ability=m.cost?' −'+m.cost:''
   const need=cost(p,m,mode)
   const outcome=r?' Enemy '+r.hp+' life, '+r.nerve+' nerve. You '+r.left+' HP, range '+distance(r)+'.'+(r.result==='down'?' Fatal.':r.result==='win'?' Victory.':r.result==='draw'?' Draw.':''):''
-  const reach=m.power?' Range '+m.min+(m.min===m.max?'':'–'+m.max)+'.'+(r?.notes[0]?.startsWith('They read')?' Repeated blow. Half base force.':''):''
+  const reach=(m.power?' Range '+m.min+(m.min===m.max?'':'–'+m.max)+'.':'')+
+    (r?.notes.some(n=>n.startsWith('They read'))?' Repeated blow. Half base force.':'')+
+    (r?.feint?' Read by foe. No guard or counter from this move.':'')
   add('act'+key,m.name+ability+(need?' · '+need+' spark':''),{hours:0,group,hint:m.text+reach+outcome,cost:fee,disabled},()=>play(c,b,r,mode,m,key))
 }
 function bag(c,add,b,p){
@@ -166,7 +169,7 @@ export function actions(c,add){
     add('back','Back to the fight',{group:'Choices',hours:0},()=>tab(b,c,''))
     if(b.tab==='anatomy') for(const i of [-1,0,1,2]){
       const part=b.parts[i]
-      add('target'+(i+1),part?part.name+' · '+part.hp:'Body',{group:'Target',hours:0,
+      add('target'+(i+1),part?part.name+' · '+part.hp+'/'+part.max:'Body',{group:'Target',hours:0,
         hint:part?wounds[part.type]+' Armour '+armour({...b,target:i})+'.':'No accuracy penalty.',disabled:i===b.target?'Current target.':part&&!part.hp?'Already disabled.':''},()=>{
         b.target=i;b.tab=''
         c.log('You watch the '+(part?part.name.toLowerCase():'body')+'.')

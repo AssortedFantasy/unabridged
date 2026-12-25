@@ -81,7 +81,10 @@ export const lifeless=['engine','shade']
 export const speaking=['man','bow','mage','rider']
 export const flying=['bird','drake','hive']
 export function anatomy(enemy){
-  return forms[enemy.form].map(([name,type,hp,armour])=>({name,type,hp:hp+Math.max(0,Math.floor((enemy.hp-16)/8)),armour}))
+  return forms[enemy.form].map(([name,type,hp,armour])=>{
+    const max=hp+Math.max(0,Math.floor((enemy.hp-16)/8))
+    return {name,type,hp:max,max,armour}
+  })
 }
 export function remains(b,part){return !b.parts.some(p=>p.type===part&&p.hp<=0)}
 export function flies(b){return flying.includes(beasts[b.id].form)&&remains(b,'wing')&&!b.grounded}

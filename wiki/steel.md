@@ -21,6 +21,9 @@ The fight runs along seven spaces. You act first. The foe then tries the announc
 - **Fall back** to leave a blow out of range. Get to the side of a bowman so they can't loose at you. A knife can carry you right past a foe. The next attack from behind gains force and ignores a raised guard.
 - **Target a part** to cripple a foe. You still damage the body. The penalty is two force, reduced by focus and aim. A broken limb can stop a charge before it lands. Broken wings ground flyers. Destroying a spell organ stops sorcery and healing.
 - **Don't repeat a damaging attack** against an enemy with 18 or more starting life. They halve the base force of the second blow unless you aim, get behind them or break their sight. Watch for ripostes against close attacks.
+- **Vary a successful counter or intercept.** People and foes with at least 18 starting life learn that stance. If you see the timing warning, repeating it lets them feint past the move’s guard and counter on a close attack. Switch moves for one beat or break their sight.
+
+At close range, follow a successful Counterguard with Bind and turn to stun without pushing the foe away. With Open hand, Low tackle holds through your next move. Spend the pin on Wrist lock to interrupt a dangerous attack. With a knife, nick a part first, then use Thumb in the wound while its current integrity is below its maximum.
 
 Driving a foe against the boundary deals three extra harm. Cover on the ground weakens shots. Mud slows movement. Briars cut, ice dazes a body thrown across it and a rune gives spark or hurts an enemy. A soaking conducts lightning and enables freezing. Rain weakens fire, wind and fog hinder archery. Old enemies vary by region, day, weather, night, your deeds and the factions chasing you.
 
