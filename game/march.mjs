@@ -3,8 +3,8 @@
 // Exports march:len, garden/cart, ferry/lease, tools, names/lines, cattle/common,
 // book, posts, three, help, host/crew. Materials and wearable gear in stores.
 import {ground,local,site,atGate,inside,town,sheets,aid,clamp} from './march/fields.mjs'
-import {freshBody,stateLine,equipped,forecast,sustain,modify,bonuses,variety,troubled} from './march/life.mjs'
-import {button,nav,drinkButton,kitchen} from './march/kit.mjs'
+import {freshBody,stateLine,equipped,forecast,sustain,modify,bonuses,variety,troubled,restWarning} from './march/life.mjs'
+import {button,nav,drinkButton,kitchen,wrap} from './march/kit.mjs'
 import {items,rations,food} from './march/stores.mjs'
 import {outside,campText,huntText,fieldText} from './march/camp.mjs'
 import {path,exits,chart,description,returnFrom,roadRisk,onTravel,status,chanceName,chanceText,respond} from './march/track.mjs'
@@ -39,6 +39,11 @@ const first='The road wardens have piled the unclaimed packs on a bench. One has
 const warning='Optional survival applies across the game. Every passing hour uses food, water and energy. Open country brings weather, road strain and illness. Neglect can cost health and cause defeat. Automatic supplies use only dedicated trail rations and flask water. Pause anytime in Road pack. Resume here with the same needs.'
 
 function scene(c) {
+  const line=panelText(c)
+  if (!c.f.active) return line
+  return [line,restWarning(c)].filter(Boolean).join('\n')
+}
+function panelText(c) {
   const f=c.f,p=f.panel
   if (!f.active) {
     if (c.at==='green'&&p==='ask') return (f.started?stateLine(c):first)+'\n\n'+warning
@@ -119,6 +124,7 @@ function actions(c,add) {
   if (p!=='main') nav(c,add,'main','Road pack','Water, food, shelter and survival settings.')
   if (p==='main') {
     drinkButton(c,add)
+    wrap(c,add)
     nav(c,add,'water','Water and flasks','Refill, boil, filter and drink.')
     nav(c,add,'eat','Eat provisions','Choose any edible supplies in your bag.')
     nav(c,add,'cook','Cook and preserve','Hot meals and portable rations.')

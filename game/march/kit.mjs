@@ -187,10 +187,20 @@ function care(c,add) {
   if (b.wet||b.chill) button(add,'dry','Dry out','At a hearth or in direct sun. Lose 60 wet and 45 chill.',()=>{
     b.wet=clamp(b.wet-60);b.chill=clamp(b.chill-45)
     c.log('You get your shirt back over your head just as someone comes round the corner.')
-  },{hours:1,disabled:!heat(c)&&local(c).kind!=='clear'?'Wait for sun or find heat.':''})
+  },{hours:1,disabled:!heat(c)&&(local(c).kind!=='clear'||c.time<6||c.time>=19)?'Wait for sun or find heat.':''})
   button(add,'nap','Catch your breath','Regain 16 energy in two hours. Food and water still matter.',()=>{
     c.log('You set your stick down and let the world pass you by.')
   },{hours:2})
+}
+export function wrap(c,add) {
+  const b=c.f.body
+  if (b.chill<50 && b.wet<60) return
+  const price=supplies(c,['cloth|wool|fur'])
+  button(add,'wrap','Tear up a dry wrap','Use it now before the next tick of the clock. −50 chill, −60 wet.',()=>{
+    b.chill=clamp(b.chill-50)
+    b.wet=clamp(b.wet-60)
+    c.log('You tear a strip long enough to go down inside your shirt and across your back. Your fingers have started to hurt again.')
+  },{...price,group:'Outdoors'})
 }
 // Rank thresholds can be met by equipped tools, apprenticeship or material
 // shortcuts. Basic equipment never requires a skill gate.

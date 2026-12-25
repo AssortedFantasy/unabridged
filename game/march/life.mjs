@@ -165,15 +165,49 @@ export function sustain(c,a,prev) {
   if (was.fever<40&&b.fever>=40) out.push('Fever. Sleep warm with food and water, or brew tea.')
   if (out.length) c.log(out.join(' '))
 }
+
+// A cold eight hours can undo the whole core heal. Reuse the actual hourly
+// model, including fire expiry, weather fronts and the order of automatic
+// meals, against only the mutable pieces it needs. Do not touch the save,
+// roll dice or award the three-day mark when the player opens a menu.
+function night(c,nominal) {
+  // Training adjusts the core action later in module order.
+  const wild=c.baseRank('wild')
+  const hours=c.job==='bear'&&wild>=6 ? (wild>=9?4:6) : nominal
+  const old=c.f.body,b={...old,meals:old.meals.slice()}
+  const held=Object.fromEntries(rations.map(id=>[id,c.count(id)]))
+  const trial={
+    ...c,f:{...c.f,body:b},mark:()=>false,
+    has:id=>Object.hasOwn(held,id)?held[id]>0:c.has(id),
+    take:id=>{held[id]--},
+  }
+  const report={cups:0,ate:[],harm:0,news:[]}
+  for (let i=0;i<hours;i++) advance(trial,c.hour+i,report,false,true,false)
+  const damage=Math.max(0,report.harm-clamp(c.trait('guard'),5))
+  const danger=damage>=c.maxHp?'Likely defeat. ':''
+  const effect=damage?danger+'Survival may cost '+damage+' health after healing.':'Recover health.'
+  const why=[
+    (b.chill>=90||b.fever>=90)&&'Get warm first.',
+    (!b.food||!b.water)&&'Check rations and water.',
+  ].filter(Boolean).join(' ')
+  const hint=[effect,why,'Estimate after '+hours+'h · energy '+b.energy+', chill '+b.chill+'.',
+    report.cups+report.ate.length?'Auto · '+report.cups+' drinks, '+report.ate.length+' rations.':'',
+  ].filter(Boolean).join(' ')
+  return {hint,damage,hours,why}
+}
+// The compact Rest button only exposes hints on hover. Put potential health
+// loss in the scene too, including on a touch screen or inside a sub-menu.
+export function restWarning(c) {
+  const {damage,hours,why}=night(c,8)
+  if (!damage) return ''
+  return 'Rest ('+hours+'h) · '+(damage>=c.maxHp?'likely defeat':'up to '+damage+' health lost after healing')+'. '+why
+}
 export function modify(c) {
   if (!c.f.active) return
   const b=c.f.body
   return a=>{
     if (!a.hours) return
-    if (a.id==='rest') {
-      const p=exposure(c)
-      a.hint+=' Up to '+Math.min(100,8*p.rest)+' energy. '+(p.feel<5?'Cold here. Build shelter or a fire.':'Needs continue while you sleep.')
-    }
+    if (a.id==='rest') a.hint=night(c,a.hours).hint
     if (a.hours>=6 && a.id!=='rest') a.hint+=(a.hint?' ':'')+'Road needs continue for '+Math.min(a.hours,72)+'h.'
     if ((a.id.startsWith('go:')||a.hours>=2)&&a.id!=='rest'&&
         (b.water<=6*a.hours&&!b.cups||b.food<=4*a.hours&&!rations.some(k=>c.has(k))||b.energy<=4*a.hours)) {

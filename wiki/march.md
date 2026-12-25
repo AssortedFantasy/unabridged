@@ -16,7 +16,7 @@ Food, water and energy start at 100. Wet, chill, strain and fever are better low
 | Chill | Wind and wet clothes make it feel colder. Below 5° you start cooling. Build a fire, dry out, eat hot food or get indoors. |
 | Illness | Cold and wet together raise fever. Bad gut costs extra water. Walking a rough road can cause strain. Check **Rest and tend injuries** for treatment. |
 
-Empty food, water or energy, or chill or fever at 90, costs health every hour and can cause defeat. Rest still heals you but the eight hours can hurt. Read the hint before sleeping in the open. If you fall, the inn puts you back on your feet. Survival stays on.
+Empty food, water or energy, or chill or fever at 90, costs health every hour and can cause defeat. **Check for a Rest warning beside your needs before sleeping outside.** It estimates the survival damage after healing, including a fire going out, changing weather and automatic supplies. Other adventures can still affect the outcome. At 50 chill or 60 wet you can tear up cloth, wool or fur in the road pack for a dry wrap without spending time. If you fall, the inn puts you back on your feet. Survival stays on.
 
 **Automatic supplies** trigger at 38. The pack drinks only clean water and eats only watch bread, trail cakes, dry strips, fruit leather and herb parcels. Turn either off in **Survival settings**. Ordinary food in your bag stays yours to spend. Eating the usual bread or fish also feeds you. Cook raw food at a fire to avoid a bad gut.
 
