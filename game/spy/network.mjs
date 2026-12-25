@@ -1,3 +1,4 @@
+import {tools,fingers,study,influence} from '../heist/ledger.mjs'
 // A single watch is an explicit commitment. Six elapsed hours resolve it,
 // wherever the player spends them. No silent consecutive watches while away.
 // Forecast and resolution share the patrol model. A concealed double is the
@@ -34,8 +35,10 @@ export function deliver(f,n){
 function cover(f,i,real=false){
  const x=f.board[i], team=where(f,i)
  const patrol=f.rivals.flatMap((r,k)=>r.to===i&&!r.benched?[k]:[])
- let protection=Number(f.sides[2].rank&&x.owner===2)
- let lures=0
+ let protection=Number(f.sides[2].rank&&x.owner===2)+Number(f.route.after==='open'&&team.length>0)
+ const support=f.support?.district===i?f.support.mode:''
+ if(support==='escort')protection++
+ let lures=Number(support==='stage')
  for(const k of team){
    const a=f.people[k]
    if(a.order.type==='guard')protection+=2+Number(perk(f,0))
@@ -43,13 +46,13 @@ function cover(f,i,real=false){
  }
  const live=[],fooled=[]
  for(const k of patrol){
-   if(lures&&(perk(f,3)||!f.sides[k].fooled)){
+   if(lures&&(perk(f,3)||support==='stage'||!f.sides[k].fooled)){
      fooled.push(k);lures--
    }else live.push(k)
  }
  const base=Number(x.noise>=3)+Number(f.alert===9)
- const informers=team.filter(k=>f.people[k].owed>=0&&(real||f.people[k].exposed))
- return {live,fooled,team,protection,base,informers}
+ const informers=support==='screen'?[]:team.filter(k=>f.people[k].owed>=0&&(real||f.people[k].exposed))
+ return {live,fooled,team,protection,base,informers,support}
 }
 // A second order of the same kind against the same hunter is anticipated.
 function evaluate(f,k,g){
@@ -156,7 +159,7 @@ function resolve(c,i,g,lock){
    if(canvass(t)){
      const b=side(t)
      if(!perk(f,2))noise++
-     transfer(c,i,b,k===2?2:1)
+     transfer(c,i,b,(k===2?2:1)+Number(g.support==='union'))
      if(b===s.side)a.trust=Math.min(3,a.trust+1)
      if(holder===s.side&&b!==s.side){
        a.trust=Math.max(0,a.trust-1)
@@ -219,6 +222,7 @@ export function tick(c,from,to){
  })
  for(const a of f.people)if(ok(a)&&!a.order)a.stress=Math.max(0,a.stress-(perk(f,4)?2:1))
  views.forEach((g,i)=>resolve(c,i,g,lock))
+ f.support=null
  f.round++
  f.due=0
  const used=[]
@@ -257,6 +261,7 @@ export function deskScene(c){
    if(f.sender>=0)show.push(agents[f.sender].name+' · '+stats(f,f.sender)+'. '+agents[f.sender].skill)
  }else show.push(list.join('\n'))
  show.push(routes.join('\n'))
+ if(f.support)show.push('Prepared · '+f.support.title+' at '+posts[f.support.district].name+'.')
  if(sending(f))show.push(plan(f).join('\n'))
  if(held(f).length)show.push(held(f).join(' · '))
  return show.join('\n\n')
@@ -293,6 +298,16 @@ export function board(c,add){
    c.log('You spread the wet chart across the table.')
  })
  if(k<0){
+   if(!f.support){
+      const prepare=(mode,title,hint,cost={})=>add('prep'+mode,title,{group:'One preparation per watch',hours:1,hint,cost},()=>{
+         f.support={district:i,mode,title}
+         c.log(title+' at '+posts[i].name+'. '+hint)
+      })
+      if(tools(c)>=3||c.done('wanted:guild')||c.has('wood'))prepare('escort','Fit a shelter behind the box','One extra protection here. Craft + focus 3 or a distribution guild saves the timber.',tools(c)>=3||c.done('wanted:guild')?{}:{wood:1})
+      if(fingers(c)>=4||c.done('stage:house'))prepare('stage','Stage a public quarrel','Guile + stealth 4 or a theatre. One extra decoy. Hunters forget their last deception.')
+      if(study(c)>=4||c.done('bar:law7'))prepare('screen','Screen the courier list','Lore + focus 4 or a court of review. Deprive doubles of their second address for one watch.')
+      if(influence(c)>=4||c.done('silk:union'))prepare('union','Call a public meeting','Heart + speech 4 or the mill union. All canvass orders here gain one more point of control.')
+   }
    f.people.forEach((a,m)=>{
      if(!a.in||a.home)return
      const hint=stats(f,m)+'. '+agents[m].skill

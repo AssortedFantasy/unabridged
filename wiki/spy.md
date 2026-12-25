@@ -6,7 +6,7 @@ Travel from the Free City of Lorn to Twelve Towers, enter **The Window Baths** a
 
 Choose an unpatrolled district and send Gannet to steal there. She can copy two files. Return to the whole map and start the watch. Wait for the runners or spend the six hours elsewhere. **Nothing starts the next watch except your order.**
 
-Collect the files in person or call a runner at the baths. Sell a foreign file to another service for 6 coin and 2 standing. Its original owner loses 1 standing and tension rises by 1. Returning a file to its owner instead gains 1 standing and lowers tension by 3.
+Collect the files in person or call a runner at the baths. Sell a foreign file to another service for a base 6 coin and 2 standing. Its original owner loses 1 standing and tension rises by 1. Returning a file to its owner instead gains 1 standing and lowers tension by 3.
 
 | Drop | Location | Local source |
 |---|---|---|
@@ -30,17 +30,37 @@ Check the forecast after assigning everyone. Danger comes from patrols, repeatin
 
 At 4 standing accept rank from a service. At 6 standing and three districts secure its permanent charter. You can serve all three powers. If shut out, get a visitor’s ticket or wear the matching identity.
 
+You may prepare one district per watch before choosing a source. Timber buys extra protection unless craft plus focus 3 or a distribution guild saves the wood. At 4, guile plus stealth enables a quarrel that distracts a hunter, lore plus focus screens out doubles, and heart plus speech makes every canvasser stronger. Guile plus stealth 5 also reduces suspicion from personal copies.
+
 ## Borrowed lives
 
 Read the former tenant’s letters before going out among friends. Recognition opens a daily allowance and helps during Dory’s case. Suspicion caps at 5. Rinse the life to clear it, losing recognition and your fitted memory.
 
 Use **Locate dead drops** at the counter to suspend or resume spy actions in public places. No faction advances while you are away unless a watch is already underway.
 
+## Travellers’ Kitchen
+
+Ring the bell at the Window Baths, then visit the Travellers’ Kitchen to escort people fleeing the Rook Row recovery office. Take one guest at a time. Travel normally to Lorn or the Lettered Coast. Follow the journal through a second checkpoint and a final crossing. Only an escort choice can lose a passenger. You can safely leave to gather supplies.
+
+At 6 pursuit the recovery men take your guest. The displayed costs include local conditions, a matching cover, patrols and any repeated tactic. Three approaches get cheaper at skill totals of 3 and 6.
+
+- Talk using heart plus speech.
+- Join a shift using guile plus stealth.
+- Present work orders using the higher of craft and lore, plus focus.
+
+Eat before the last crossing to avoid fatigue. A red lodging ticket, a safe haven, the tenants’ lease or an equipped medical bag helps you find shelter. A travel warrant or stage ticket clears one checkpoint without pursuit. Once per trip you can spend an intelligence file to cut pursuit by 2. Return to the kitchen to change the travelling name for another reduction of 2.
+
 ## Connections
 
 The inquiry in [The court of small forfeits](heist.md) or Counsel’s black silk from [The little door](bar.md) can free captives. A quiet robbery, admission to the bar and several later decisions open alternate routes in Dory’s case.
 
 ## Spoilers
+
+### The recovery office
+
+The Wages Office can make travel safer by sealing the register or arresting Cress. Publishing the register or selling Cress the book makes it more dangerous. Orde’s grudge adds pursuit at the last crossing. Renn’s grudge adds starting pursuit. A friendly Ris gets your first crossing by cart for free.
+
+Leaving Oll’s list with the parish makes evidence available even if he is taken afterwards. Getting him safely to the green gives a second court statement. Selling a guest’s room number pays 15 coin, loses them permanently and upsets Ris and Orde. After four journeys, two safe arrivals let you keep the kitchen open for extra protection at every staffed drop. Closing pays 4 coin per survivor and gives a porter’s coat.
 
 ### From the wet envelope to the wires
 

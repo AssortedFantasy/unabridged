@@ -1,3 +1,4 @@
+import {influence,study,fingers,ally,grudge,price} from '../heist/ledger.mjs'
 // The dry side of the baths. Deals, source relationships, counteroffers,
 // fieldwork at real locations, and the three borrowed public lives.
 import {powers,posts,agents,faces,postAt,ok,perk,raise,strain,fits,cool,flare,tension,boardLine,clout,room,wash} from './world.mjs'
@@ -45,7 +46,7 @@ export function offices(c){
    }
    if(f.page==='office'&&f.selected>=0){
      const a=powers[f.selected]
-     x.push(a.portrait+' '+a.tactic,a.cause+' '+a.office)
+     x.push(a.portrait+' '+a.tactic,a.cause+' '+a.office.replace('6 coin',price(c,6)+' coin'))
    }
    if(f.page==='files')x.push(posts.map((p,i)=>boardLine(f,i)+' · '+c.place(p.place).name).join('\n'))
    return x.join('\n\n')
@@ -118,16 +119,16 @@ function person(c,add,i){
    return
  }
  if(!a.in){
-   add('letter','Write to '+s.name,{group,hours:6,hint:'Recruit by post. Starts with only one trust. Visit '+c.place(posts[i].place).name+' to meet in person.'},()=>{
-     a.in=true;a.trust=1
+   add('letter','Write to '+s.name,{group,hours:6,hint:'Recruit by post. Starts with one trust, or two with heart + speech 4. Visit '+c.place(posts[i].place).name+' to meet in person.'},()=>{
+     a.in=true;a.trust=influence(c)>=4?2:1
      c.log(s.intro+' In the lower margin a note in another hand reads, “Can you vouch for this person?”')
    })
    return
  }
  if(a.order||f.due)return
  if(a.held!==-1){
-   add('bail','Post surety for '+s.name,{group,cost:{coin:4}},()=>free(c,i))
-   if(a.held===0&&f.sides[0].rank||c.done('bar:silk')||c.done('heist:trial'))add('writ','Serve a writ of release',{group,hint:'Use your influence with the court.'},()=>free(c,i))
+   add('bail','Post surety for '+s.name,{group,cost:{coin:ally(c,1)?1:influence(c)>=4?2:4}},()=>free(c,i))
+   if(c.done('wanted:deputy')||a.held===0&&f.sides[0].rank||c.done('bar:silk')||c.done('heist:trial'))add('writ','Serve a writ of release',{group,hint:'Use your influence with the court.'},()=>free(c,i))
    add('exchange','Substitute a false prisoner',{group,hours:8,hint:'Release the prisoner. Leave your cover at maximum suspicion.'},()=>{
      strain(c,5)
      free(c,i)
@@ -135,7 +136,7 @@ function person(c,add,i){
    return
  }
  if(a.owed>=0){
-   if(!a.exposed)add('audit','Open the pay packet',{group,hours:3},()=>{
+   if(!a.exposed)add('audit','Open the pay packet',{group,hours:study(c)>=3?0:3},()=>{
      a.exposed=true
      c.log('Two sets of books. One is in '+powers[a.owed].rival+'’s own hand. On the date of your first meeting there is a little star.')
    })
@@ -192,9 +193,9 @@ function sponsor(c,add,i){
  if(!fileOK)return
  f.sides.forEach((other,k)=>{
    if(i===k||!other.files)return
-   add('sell'+k,'Trade a '+powers[k].short+' file',{group,hint:'6 coin. +2 standing here, −1 with the victim. +1 tension.'},()=>{
+   add('sell'+k,'Trade a '+powers[k].short+' file',{group,hint:price(c,6)+' coin. +2 standing here, −1 with the victim. +1 tension.'},()=>{
       other.files--
-      c.give('coin',6)
+      c.give('coin',price(c,6))
       raise(c,i,2);raise(c,k,-1);flare(f)
       c.log(p.rival+' reads to the bottom of the page, then again from the bottom up. “Is this the only copy?”')
    })
@@ -256,7 +257,7 @@ export function reception(c,add){
  if(f.page==='office'||f.page==='steer'){
    if(f.selected!==-1)sponsor(c,add,f.selected)
    powers.forEach((a,i)=>{
-     if(i!==f.selected)add('office'+i,'Visit '+a.rival,{group:'Visitors',hours:0,hint:a.office},()=>{
+     if(i!==f.selected)add('office'+i,'Visit '+a.rival,{group:'Visitors',hours:0,hint:a.office.replace('6 coin',price(c,6)+' coin')},()=>{
        f.page='office';f.selected=i
        c.log(a.hello)
      })
@@ -309,7 +310,7 @@ export function field(c,add){
    x.noise=0
    c.log('You spot a man carrying a package addressed to the house behind him. You help him find it.')
  })
- const extra=fits(f,x.owner)||f.graft===i?0:1
+ const extra=(fits(f,x.owner)||f.graft===i?0:1)+Number(grudge(c,2))-Number(fingers(c)>=5)
  if(f.doubt[f.face]<5&&x.noise<4)add('copy'+i,'Make a private copy',{group,hours:2,hint:'Take one '+powers[x.owner].short+' file in hand. +'+(1+extra)+' suspicion, +2 noise.'},()=>{
    f.sides[x.owner].files++
    x.noise=Math.min(4,x.noise+2)

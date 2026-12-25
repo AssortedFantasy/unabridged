@@ -34,7 +34,7 @@ After the opening you can seal a private exhibit for the hearing. Use dressmaker
 
 ## Wages Office
 
-A separate civil petition is open from the Court of Three Kings as soon as you swear in. Gather statements at Orr Ferry, Lorn, Stillwater and the Lettered Coast. You can use red tickets and duplicate pages from [Rook Row](heist.md) or decisions from other adventures instead.
+A separate civil petition is open from the Court of Three Kings as soon as you swear in. Gather statements at Orr Ferry, Lorn, Stillwater and the Lettered Coast. You can use red tickets and duplicate pages from [Rook Row](heist.md) or decisions from other adventures instead. At the Travellers’ Kitchen, Oll’s parish list and safe arrival each give a separate submission.
 
 Open talks with 2 standing and 2 fraud. Terms cost bargaining power. Accepting concessions with a negative cost frees power for stronger demands. Watch the fund as well as the cost. Each share is 10 coin. Hold off on signing while you still need evidence, especially if you want a criminal referral. Terms are final when signed.
 

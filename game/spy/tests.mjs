@@ -6,7 +6,14 @@ const wire=turn('launch lane1 lane0 lane1 lane0 lane1')
 const accord=turn('pay0 pay1 pay2')
 const round=turn('map commit wait')
 const duty=[start,turn('@spyDesk post4 pick1 dotake'),round,turn('post1 pick1 dotake'),round,turn('@spyWash run office office0 sell1 sell1 sell1 rank')]
+const oll=[start,turn('@spyKitchen stove guest0 travel stew @spyWash @spire @free talk @quay papers promise @market @green talk')]
+const back=turn('@free @spire @spyWash @spyKitchen')
+const shop=turn('@green @market')
 export const tests=[
+ {name:'Oll gets a pair of shoes',steps:oll,check:c=>c.done('spy:arrived0')&&c.done('spy:list')},
+ {name:'a kitchen with a future',steps:[oll,turn('@market @quay'),back,turn('guest1 travel stew @spyWash @spire @ink quiet @still quiet refuse @court @free @quay @coast papers @quay'),back,turn('guest2 sellGuest guest3 sellGuest welcome'),'wear:spyStove'],check:c=>c.done('spy:welcome')&&c.done('spy:reward')&&c.wears('spyStove')},
+ {name:'preparing the map',steps:[shop,'buy:wood',turn('@quay @free @spire @spyWash bell @spyDesk post0 prepescort pick1 dotail'),round],check:c=>c.done('spy:tail')&&c.f.people[1].stress===1&&c.f.support===null},
+ {name:'the names travel first',steps:[oll,turn('@market @quay @free @court @barHall'),'bar:join','go:barPay','bar:petition','bar:rule2','bar:rule3'],check:c=>c.state.flags.bar.civil.claim[2]===2},
  {name:'the child and the crossing',steps:[start,leak,dance,wire,accord,'spy:share'],check:c=>c.done('spy:choir')&&c.has('spyBlue')},
  {name:'pay and promotion',steps:duty,check:c=>c.done('spy:rank0')},
  {name:'all three lives',steps:[start,turn('@spyRoom pass reply1 wear1 pass reply2 wear2 pass reply0 salary')],check:c=>c.done('spy:many')&&c.has('iron',2)},

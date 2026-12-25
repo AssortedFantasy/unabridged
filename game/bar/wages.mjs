@@ -1,3 +1,4 @@
+// A passenger can leave a list before reaching safety.
 // Civil file and criminal referral are independent of the eight crown cases.
 // The other adventures supply evidence without being required to open a claim.
 import {ally,grudge,influence,study,tools,fingers,hasItem,company} from '../heist/ledger.mjs'
@@ -51,6 +52,7 @@ const records=[
 const law=[
   ['bar:law6','Cite the right to down tools',[2,0,0],'Lady Flint’s own order bears the line that matters. The debt stops running at the gate.'],
   ['heist:record','Call for the original book',[0,2,1],'Selve holds the open pages up to the light. The shadow of the clerk’s writing has run through to the next shift.'],
+  ['spy:list','Submit Oll’s list',[2,1,0],'The parish messenger ties each name to a claim for unpaid wages.'],
   ['spy:arrived0','Hear a gate witness in safety',[1,0,2],'A statement arrives in a women’s hand sewn to the inside of a petticoat. Each stitch is sealed at both ends.'],
   ['press:rent','Apply the parliamentary rent order',[1,2,0],'The clerk reads the schedule twice. On the second reading a man leaves by the side door.'],
   ['silk:union','Take the collective petition',[2,0,0],'The mill sends its night committee under the eyes of a party of armed constables. Every member signs.'],
