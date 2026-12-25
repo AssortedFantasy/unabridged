@@ -25,7 +25,7 @@ function summary(s) {
   return `${s.at} h${s.hour} hp${s.hp} ${bag}`
 }
 
-function same(a, b, label) {
+export function same(a, b, label) {
   if (isDeepStrictEqual(a, b)) return
   let path = label
   while (a && b && typeof a === 'object' && typeof b === 'object') {
@@ -36,7 +36,7 @@ function same(a, b, label) {
     a = a[k]
     b = b[k]
   }
-  const show = value => String(JSON.stringify(value)).slice(0, 120)
+  const show = value => Object.is(value,-0)?'-0':typeof value==='number'?String(value):String(JSON.stringify(value)).slice(0, 120)
   throw Error(`${path} differs (${show(a)} vs ${show(b)})`)
 }
 

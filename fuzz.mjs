@@ -1,6 +1,6 @@
 // node fuzz.mjs --help
-import { isDeepStrictEqual, parseArgs } from 'node:util'
-import { checkText, loadSubset } from './check.mjs'
+import { parseArgs } from 'node:util'
+import { checkText, loadSubset, same } from './check.mjs'
 import { createGame } from './engine.mjs'
 
 const help = `node fuzz.mjs [module ...] [--only] [--runs 6] [--steps 32] [--seed 0]
@@ -107,11 +107,8 @@ function inspect(game, state, checkpoint) {
   if (game.save(state) !== saved) throw Error('View mutated state')
   if (checkpoint) {
     const copy = game.load(saved)
-    if (!isDeepStrictEqual(state, copy)) {
-      const key = Object.keys(state.flags).find(k => !isDeepStrictEqual(state.flags[k], copy.flags[k]))
-      throw Error('Reload changed ' + (key ? 'flags.' + key : 'state'))
-    }
-    if (!isDeepStrictEqual(view, game.view(copy))) throw Error('Reload changed view')
+    same(state,copy,'After reload')
+    same(view,game.view(copy),'Reloaded view')
   }
   for (const a of view.actions) {
     if (typeof a.id !== 'string' || !a.id.trim() || !a.label.trim()) throw Error('Invalid action ' + a.id)

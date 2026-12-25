@@ -7,7 +7,7 @@ Use `node check.mjs sail` to replay against the shared world. During concurrent 
 Run `node --test --test-reporter=dot` for compatibility, subset loading and a terminal playthrough across process restarts. The terminal test uses unique disposable slots.
 
 - Add `--test "name" --trace` to inspect one route or `--purity` to detect view mutations and inconsistent output.
-- Replay and exploratory checks flag visible `NaN`, `undefined` and `[object Object]` in choices, scenes, journal entries and new log lines. Inspect the named text for a missing value.
+- Replay and exploratory checks flag visible `NaN`, `undefined` and `[object Object]` in choices, scenes, journal entries and new log lines. Save mismatches give the first differing field and both values. A missing entry that reloads as `null` can indicate a sparse array.
 - Use `node fuzz.mjs sail --only --runs 5 --steps 40` to branch off scripted routes and try less common choices. Prefixes replay authored text answers. Exploratory actions accept input defaults. Failures include a seed and a command to reproduce the walk.
 - Add `--coverage` to list visited places and observed action IDs. Unverified content may still be reachable.
 - Add `--timing` to separate module loading and game setup from replay time. Timings exclude Node startup.
