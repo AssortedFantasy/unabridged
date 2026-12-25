@@ -80,12 +80,72 @@ export function townScene(c) {
     lines.push('Choose another foundation here. Public services change. Settled families keep their homes.'+(openAnnex(f)?' The treaty lets you keep a second building on one street.':''))
   } else if(f.locals) {
     lines.push(...people.map((p,i)=>settled(f,i)?p.scene:'').filter(Boolean))
+    if(f.trail)lines.push('Route of the returning calf · '+(f.path.map(i=>banks[i]).join(' → ')||'No streets marked yet')+'. Trace three different streets, from food to water to a road. No crossing the square. Rebuild streets if needed.')
+    if(f.waterway)lines.push('All morning animals have been coming out of the spring. The children have gone down with paper and pencil to count the ones with wings.')
   } else {
     lines.push(...visitors(f))
     if(!f.charter)lines.push('Town charter · four streets, three layers, all six services and three households. '+(charter(f)||'Ready to sign')+'.')
     if(active(f)<5)lines.push('Finish the crises below to invite more households.')
   }
   return lines.join('\n')
+}
+
+function civic(c,a) {
+  const f=c.f
+  if(settled(f,1)) {
+    if(!f.baths)a('baths','Open a free bathhouse','Give up a piece of the Queen. A place to heal the sick and hear petitions.',()=>{
+      f.baths=true
+      if(c.has('hsClay')) {
+        c.take('hsClay')
+        c.log('Under Ot’s hands the piece of her daughter becomes a fountain with a thousand mouths. Each drinks from the next. “See how she gets round everything,” says Ot, with evident satisfaction.')
+      } else {
+        c.take('hsShard')
+        c.log('Mortared in above the door of the bathhouse, the eyelash keeps the water at precisely the temperature of a warm hand. Ot comes to sit under it in the evenings.')
+      }
+      c.heal(c.maxHp)
+    },2,'The Queen’s gift',c.has('hsClay')||c.has('hsShard')?'':'Bring royal clay or potsherd')
+    else {
+      if(c.hp<c.maxHp)a('soak','Soak in the Queen’s bath','Restore all health.',()=>{
+        c.heal(c.maxHp); c.log('In the water the weight of your own body comes back to you slowly, one finger at a time.')
+      },1,'The Queen’s gift')
+      if(!f.petition)a('petition','Hear the bathers’ petition','About the water supply on the far side of the Reversal.',()=>{
+        f.petition=true
+        c.log('A delegation of small people the exact colour of the bath tiles would like to know why the water is running out of their world into yours. They came along the pipe to ask. Your world has, they admit, the better soap.')
+      },0,'The Queen’s gift')
+      else if(!f.pipes)a('pipework','Run a pipe back to the other side','Return their share of the water. Permanent supply of local salt.',()=>{
+        f.pipes=true;c.give('salt',5)
+        c.log('As the water pours through you see little gardens leaping into life through the windows between the tiles. There is a little window in the gardeners’ wall through which you can see yourself looking in.')
+        c.mark('spring','Gave the bathwater a way home')
+      },2,'The Queen’s gift','',f.waterway?{}:{iron:1})
+      else a('scrape','Collect salt from the pipes','Take two measures of salt.',()=>{
+        c.give('salt',2);c.log('The minute gardeners are upstream today. In the water trails of clean white salt follow their boats.')
+      },1,'The Queen’s gift')
+    }
+  }
+  if(!settled(f,4)||f.waterway||!c.has('hsStone'))return
+  if(!f.trail)a('trail','Sound the birth stone','Open a way through town for the long migration. Trace a route of three streets.',()=>{
+    f.trail=true;f.path=[]
+    c.log('One knock on the stone brings a knock in reply. Each of the three notches on it has filled with a different substance. A little loose grain, a drop of water and a line of dust from a road.')
+  },0,'Migration')
+  else {
+    const k='FWR'[f.path.length]
+    for(let i=0;i<4;i++)if(!f.path.includes(i)) {
+      const blocked=f.path.length>0&&Math.abs(f.path.at(-1)-i)===2
+      a('path'+i,'Mark '+banks[i]+' Street','Follow '+names[k]+'. '+text(publicGoods(f)[i]),()=>{
+        f.path.push(i)
+        c.log(['The grain blows out of the stone straight into the open mouths of the children.','The water runs out in a long thin line, uphill. It pools at the foot of a door leading into the rock.','You rub the road dust into the seam of the door. It swings back to reveal a procession of tall black animals crossing the plain. Each of them is carrying something on its head. A lamp, a boat, a tower. Entire cities, on their way to summer.'][f.path.length-1])
+        if(f.path.length===3) {
+          f.trail=false;f.waterway=true
+          c.mark('summer','Let the cities go to summer')
+          c.give('gem',2)
+          c.log('As they pass, a few bright stones fall at your feet. The door closes on an empty plain. When you turn, the light falling across the town comes from quite a different sun.')
+        }
+      },0,'Migration',blocked?'Cannot cross the square':!publicGoods(f)[i].includes(k)?'Need '+names[k]+' here':'')
+    }
+    if(f.path.length)a('restart','Clear the trail','Try a different starting point.',()=>{
+      f.path=[]; c.log('A shower of rain washes the dust away.')
+    },0,'Migration')
+  }
 }
 
 export function townActions(c,a) {
@@ -100,11 +160,13 @@ export function townActions(c,a) {
   if(q>=0) {
     for(let d=0;d<5;d++)if(built(f,d,q)&&f.roots[q]!==d){
       a('raise'+d,'Raise '+root(d,q),text(goods(d,q))+'. Replaces the main building.',()=>{
+        f.path=[]
         if(f.annex&&f.annex[1]===q&&f.annex[0]===d)f.annex=[f.roots[q],q]
         f.roots[q]=d
         c.log(district[d][q])
       },1,'Foundations')
       if(openAnnex(f)&&!(f.annex&&f.annex[1]===q&&f.annex[0]===d))a('annex'+d,'Share '+root(d,q),text(goods(d,q))+'. Moves the shared building here.',()=>{
+        f.path=[]
         f.annex=[d,q];c.log('The landings rise by half a step. There is a new front door between floors. '+district[d][q])
       },1,'Shared rights')
     }
@@ -120,6 +182,7 @@ export function townActions(c,a) {
     return
   }
   if(f.locals){
+    civic(c,a)
     for(let i=0;i<5;i++)if(settled(f,i)){
       const p=people[i]
       a('work'+i,p.job,p.name+' · earn '+p.n+' '+c.item(p.give).name.toLowerCase()+'.',()=>{

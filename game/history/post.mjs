@@ -15,7 +15,7 @@ const moves=['into the sorting cubbies','through the surgery door','straight int
 const first=[2,2,2,1]
 function spaces(f,q) {
   let n=first[q]+(f.extra&bit(q)?1:0)
-  for(let i=0;i<f.post.length;i++) if(f.post[i]===q)n-=loads[i][2][q]
+  for(let i=0;i<f.post.length;i++) if(f.post[i]===q)n-=i===2&&q===3&&f.guard?0:loads[i][2][q]
   return n
 }
 const total=f=>f.post.filter(n=>n>=0).length
@@ -38,6 +38,10 @@ export function post(c,q,a) {
   if(!f.sent) {
     if(q===0&&n<4) {
       const i=f.cargo
+      if(i===2&&has(c,'hsCollar'))a('escort','Let the dogs lead the sleepers','Escorted through the park. The carriage passes without taking up berths.',()=>{
+        f.guard=true;f.post[2]=3;f.cargo=f.post.indexOf(-1)
+        c.log('The first sleeper stirs when you hold the strip of linen to her nose. A grey dog with three white feet is waiting for her on the far side of the gate.')
+      },0,'Route the arrival')
       for(let k=0;k<4;k++) {
         const need=loads[i][2][k]
         if(!need)continue
@@ -54,6 +58,7 @@ export function post(c,q,a) {
     if(q===0) {
       for(let j=0;j<4;j++)if(f.post[j]>=0)a('recall'+j,'Recall '+loads[j][0].toLowerCase(),'From '+names[f.post[j]]+'.',()=>{
         f.post[j]=-1;f.cargo=j
+        if(j===2)f.guard=false
         c.log('The line fades. Your ears pop as a whole carriage reverses out of the minute.')
       },0,'Change the order')
       if(n===4)a('send','Release the four trains','Make the assignments permanent. Where you send the letters decides the fate of the old warrants.',()=>{

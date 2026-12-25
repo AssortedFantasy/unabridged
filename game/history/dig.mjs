@@ -1,4 +1,4 @@
-import { banks, compass, layers, cut, town, bit, complete, room } from './layers.mjs'
+import { banks, layers, cut, town, bit, complete, room } from './layers.mjs'
 
 const soilGoods=['iron','salt','ore','ink','gem']
 const count=n=>n.toString(2).split('1').length-1

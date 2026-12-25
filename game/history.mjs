@@ -15,12 +15,12 @@ import { tests } from './history/tests.mjs'
 
 const data={
   hsBook:['Twenty Windows','The complete section drawings of the Cutting. Take ink to the Lettered Coast to print them.'],
-  hsShard:['Royal potsherd','An eyelash of the hard Queen. Her consent to reopen the salt baths, impressed in clay.'],
+  hsShard:['Royal potsherd','An eyelash of the hard Queen. Her consent to reopen the salt baths, impressed in clay. Bring it to Ot in the Unbuilt Town.'],
   hsClay:['Soft royal clay','Part of a smile. Use as a mouthpiece for the two-voiced flute in the reed pool.'],
   hsCaptain:['Tin negotiator','The officer wears a fur mask and carries the smell of the lost treaty. Show at the sniffing gate.'],
-  hsCollar:['Collar of rank','A strip of linen painted with three marks of office. Gann’s dogs know what they did.'],
+  hsCollar:['Collar of rank','A strip of linen painted with three marks of office. Conveys free passage through the winter park for a carriage of sleepers.'],
   hsFlute:['Flute of the river','It plays the song of the lost. Sound in the earliest grass to move the herd.'],
-  hsStone:['Birth stone','Warm as a calf. Its three notches are the first written directions home.'],
+  hsStone:['Birth stone','Warm as a calf. Its three notches are the first written directions home. Bring to the households in the Unbuilt Town.'],
   hsTrowel:['Black trowel','This trowel has dug through the bottom of the world. Opens a direct stair between the town and any living layer.'],
   hsMap:['Vertical map','Five streets on one folded sheet. Return to the Cutting from Orr Ferry, the Lantern Sea, Saint Orra’s Keep, the Lettered Coast or the Sorrel Sea.'],
   hsStamp:['Little bone stamp','Send yourself to the Cutting from any of the ten survey stations, as often as you like.'],
@@ -74,7 +74,7 @@ export default {
   places,items,actions,tests,
   init:()=>({
     index:0,depth:[0,0,0,0],samples:[0,0,0,0,0],open:0,order:'',tool:'trowel',
-    roots:[-1,-1,-1,-1],works:[0,0,0,0,0],street:-1,rubbing:[],
+    roots:[-1,-1,-1,-1],works:[0,0,0,0,0],street:-1,rubbing:[],path:[],
     post:[-1,-1,-1,-1],cargo:0,flow:[0,0,12,0],pass:'',gann:0,phrase:[-1,-1,-1],
   }),
   scene(c) {

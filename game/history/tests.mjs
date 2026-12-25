@@ -14,8 +14,8 @@ export const tests=[
   {
     name:'Sixth layer',
     steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],treaty,dates[4],herd,city,
-      h('street0 rubbing raise1 rubbing raise3 rubbing raise4 rubbing square locals trip3 fold'), 'go:clock',h('post minute')],
-    check:c=>c.has('hsMap')&&c.has('hsMinute')&&c.has('hsStamp')&&c.f.boy&&c.done('history:last')&&c.at==='hsTown'
+      h('street0 rubbing raise1 rubbing raise3 rubbing raise4 rubbing raise0 square locals trail path2 path1 path0 baths petition pipework trip3 fold'), 'go:clock',h('post minute')],
+    check:c=>c.has('hsMap')&&c.has('hsMinute')&&c.has('hsStamp')&&c.f.boy&&c.done('history:last')&&c.f.pipes&&c.at==='hsTown'
   },
   {
     name:'Recover disturbed deposits and keep the Queen soft',
@@ -23,4 +23,11 @@ export const tests=[
       section,h('put2 put0 enter break walk2 east west walk1 chute chute walk3 bypass walk0 break walk1 law')],
     check:c=>c.has('hsClay')&&c.f.firstLaw&&c.f.drowned>0
   },
+  {
+    name:'Older roads through later walls',
+    steps:[travel,dates[0],h('out'),dates[1],h('out'),dates[2],h('out'),dates[3],
+      h('say1 walk1 say0 say2 walk3 seal out'),dates[4],
+      h('walk3 meet prep3 lead0 prep0 beat lead2 lead1 deliver roam out page2 enter translate carry walk2 scent2 walk3 scent5 walk1 scent3 walk0 rub2 rub5 rub3 sniff out page0 enter next2 escort route3 route0 route2 send')],
+    check:c=>c.f.guard&&c.f.gann===7&&c.f.first==='roam'&&c.f.sent
+  }
 ]
