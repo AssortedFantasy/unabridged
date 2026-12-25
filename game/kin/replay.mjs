@@ -1,0 +1,50 @@
+import {homes} from './people.mjs'
+import {readings,route} from './signs.mjs'
+import {patient,count,movesLeft} from './care.mjs'
+import {forecast} from './round.mjs'
+
+const start=['go:green','go:vine','go:orchard','go:kinPost','kin:bag']
+const house=i=>'go:'+homes[i].id,home='go:kinPost',hall='go:kinRound'
+const test=i=>c=>{
+  const q=c.f.houses[i].active
+  const r=readings(q).sort((a,b)=>b.groups-a.groups)[0]
+  return 'kin:test'+r.j
+}
+function visit(i,path=0,record='sketch') {
+  const close=c=>{
+    const q=c.f.houses[i].active
+    if (!q) return 'wait'
+    if (q.due) return q.due<=c.hour?'kin:'+record:'kin:stay'
+    const moves=route(q,patient(c.f,i))
+    if (!moves.length) return 'kin:tie'
+    return 'kin:'+(movesLeft(c,i)?moves[0]:'pause')
+  }
+  return ['kin:call','kin:listen',test(i),test(i),c=>'kin:say'+c.f.houses[i].active.pool[0],
+    'kin:plan'+path,'kin:hands',Array(9).fill(close)]
+}
+const trace=['kin:find','go:orchard','kin:trace4','go:vine','kin:trace3','go:green','kin:trace0',
+  'go:market','kin:trace1','go:green','go:vine','go:orchard',home,house(3),'kin:trace2',home]
+const door=['kin:drawer','kin:stop0','kin:stop1','kin:stop2','kin:stop3','kin:stop4','kin:walk']
+const three=[0,1,2].map(i=>[house(i),visit(i,i%2),home])
+const all=[0,1,2,3,4].map(i=>[house(i),visit(i,1), 'kin:teach',visit(i,0,'private'),visit(i,1),home])
+const send=c=>{
+  const {result}=forecast(c.f)
+  const target=result.map((v,i)=>({i,v})).filter(t=>!c.f.team.includes(t.i)).sort((a,b)=>b.v-a.v)[0]
+  return 'kin:route'+target.i
+}
+const calm=['kin:aid',send,send,send,'kin:ring']
+export const tests=[
+  {name:'All five books and the supper',steps:[start,all,trace,'kin:manualhands',hall,
+    'kin:vote1',calm,'kin:vote1',calm,'kin:vote1',calm,'kin:vote0',calm,'kin:vote0',home,door,visit(5,1),'kin:return',
+    hall,'kin:sit','kin:clause0','kin:clause1','kin:clause2','kin:vote',home,'kin:gather','kin:green','kin:supper'],
+    check:c=>count(c.f)===15&&c.has('kinTable')&&c.has('kinWheel')&&c.done('kin:accord')&&c.f.pact==='circle'&&c.at==='kinPost'},
+  {name:'The doctor retires in private',seed:13,steps:[start,three,trace,hall,'kin:ring','kin:ring',home,
+    door,visit(5,0,'private'),'kin:return',house(0),'kin:fold'],
+    check:c=>c.f.retired&&c.has('kinClasp')&&!c.done('kin:year')&&c.at==='kinPost'},
+  {name:'A wrong proposal and a second opinion',steps:[start,house(0),'kin:call','kin:test0','kin:say1','kin:listen',
+    'kin:test1','kin:say0','kin:plan1','kin:hands','kin:guide','kin:round','kin:undo','kin:change','kin:plan0'],
+    check:c=>c.f.houses[0].active.errors===1&&c.f.houses[0].active.plan===0},
+  {name:'Suspend a ribbon to teach a new visitor',steps:[start,house(0),visit(0).slice(0,-1),
+    house(1),visit(1,1,'named'),'kin:teach','kin:shelter',house(0)],
+    check:c=>c.f.houses[0].active.found&&c.f.houses[1].station&&c.f.houses[1].files[0].record==='named'},
+]
