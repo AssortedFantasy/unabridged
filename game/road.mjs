@@ -53,6 +53,9 @@ const crossing=(c,base,bags)=>Math.max(2,base+(bags>0||c.f.court==='arrears'?0:4
 function estimate(c,to,due){
   if(!towns[c.at])return ''
   if(c.at===to)return 'At destination.'
+  // Each crossing takes at least two ordinary hours. Maker of small hours
+  // spends one charge per leg. Do not wind it again in a route forecast.
+  const watch=c.job==='clock'?c.state.flags.path.charge:0
   let best=Infinity,via=[]
   function visit(t,path,hours){
     if(hours>=best)return
@@ -61,12 +64,12 @@ function estimate(c,to,due){
       if(t!==a&&t!==b)continue
       const next=t===a?b:a
       if(next===c.at||path.includes(next))continue
-      visit(next,[...path,next],hours+crossing(c,base,c.f.feed-path.length))
+      visit(next,[...path,next],hours+crossing(c,base,c.f.feed-path.length)-Number(path.length<watch))
     }
   }
   visit(c.at,[],0)
   const margin=due-c.hour-best
-  return best+'h '+(via.length>1?'via '+via.slice(0,-1).map(name).join(', '):'direct')+' with current oats, before delays'+(due==null?'.':margin<0?' · '+(-margin)+'h late.':margin===0?' · no time to spare.':' · '+margin+'h spare.')
+  return best+'h '+(via.length>1?'via '+via.slice(0,-1).map(name).join(', '):'direct')+' with current oats'+(watch?' and '+Math.min(watch,via.length)+'h from the watch':'')+', before delays'+(due==null?'.':margin<0?' · '+(-margin)+'h late.':margin===0?' · no time to spare.':' · '+margin+'h spare.')
 }
 function message(c){
   const m=c.f.mail
@@ -134,15 +137,14 @@ function market(c,add){
   })
 }
 function travel(c,add){
-  const {f,at:t,hour:h}=c
+  const {f,at:t}=c
   for(const [a,b,base,k] of roads){
     if(a!==t&&b!==t)continue
     const dest=t===a?b:a
     const hours=crossing(c,base,f.feed)
     const danger=risk(c,k)
-    const forecast=goods.map(i=>names[i]+' '+quote(f,dest,i,h+hours).sell).join(', ')
     add('ride'+dest,'To '+name(dest),{group:'Horse roads',hours,
-      hint:(danger?perils[k][0]+' ('+danger+'/6 chance of delay, bypass with '+c.item(perils[k][5]).name+'). ':'Clear. ')+(f.court==='arrears'?'Free oats. ':f.feed?'Uses 1 feed. ':'Includes 4h grazing. ')+'Bids on schedule · '+forecast},()=>{
+      hint:(danger?perils[k][0]+' ('+danger+'/6 chance of delay, bypass with '+c.item(perils[k][5]).name+'). ':'Clear. ')+(f.court==='arrears'?'Free oats.':f.feed?'Uses 1 feed.':'Includes 4h grazing.')},()=>{
       f.arrived=f.cargo.slice()
       if(f.feed&&f.court!=='arrears') f.feed--
       c.log(c.pick(['Roadside shrines go by, each with its tuft of black tail hair tied in a different knot.','The cart tracks here are so deep the grass tickles your ankles from the box.','Grass gives way to knapped stone and back to grass. You pass a lark singing at eye level.']))
@@ -292,7 +294,7 @@ function journal(c){
   ].filter(Boolean).join('\n')
 }
 export default {
-  id:'road', title:'The Five Mouths',
+  id:'road', title:'The Five Mouths',needs:['path'],
   guide:{at:'pass',text:'Lead a freight train out of Penny Fold, dive into a drowned racecourse and settle the succession of the horse kingdoms.'},
   places:{
     ...Object.fromEntries(Object.entries(towns).map(([id,[name,desc]])=>[id,{name,desc,links:id===fold?['pass']:[]}])),
@@ -310,6 +312,16 @@ export default {
     balance:Object.fromEntries(Object.keys(towns).map(t=>[t,[0,0,0,0]])),
     stamp:Object.fromEntries(Object.keys(towns).map(t=>[t,[0,0,0,0]]))
   }),
+  // Brew, form and path adjust trip duration before this hook. Quote at
+  // the adjusted arrival hour so a saved hour can catch a closing fair.
+  modify(c){
+    if(!towns[c.at])return
+    return a=>{
+      if(!a.id.startsWith('road:ride'))return
+      const dest=a.id.slice('road:ride'.length)
+      a.hint+=' Bids on schedule · '+goods.map(i=>names[i]+' '+quote(c.f,dest,i,c.hour+a.hours).sell).join(', ')
+    }
+  },
   actions(c,add){
     if(c.at==='roadBreak')return obstacle(c,add)
     if(c.at==='roadDive')return diving(c,add)
@@ -335,6 +347,10 @@ export default {
   },
   journal,
   tests:[
+    {name:'clockmaker lands the dispatch on the last stroke',seed:9,steps:[
+      'path:past','path:pastmill','path:traincraft','path:takeclock','path:use',start,'road:mail',
+      c=>message(c).includes('21h via The Red Kilns')&&message(c).includes('no time to spare')?'road:rideroadKilns':'wrong estimate',
+      'road:rideroadCup','road:deliver'],check:c=>c.done('road:courier')&&c.hour===33&&c.state.flags.path.charge===1},
     {name:'ford fan',steps:[start,'road:work',Array.from({length:3},()=>[
       'rest',take('buy0','buy0'),trip(kilns),take('sell0','sell0','buy1','buy1'),
       'rest',trip(fold),take('sell1','sell1')
