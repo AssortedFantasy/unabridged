@@ -1,0 +1,74 @@
+# The Crown on Wheels
+
+From Shingle Bay go to Rimhaven, then the **Wheel Yard**. Borrow a landship and try a single heat at the Corks. You can race immediately. For a better start, visit the Crockery Tent and take two crew for free. There are no entry fees.
+
+## Play
+
+Each order drives one sector. Its hint shows your result, including the exit speed carried into the next sector. Choose by **lengths gained**, then check your speed against the next turn. Most lengths at the finish wins. Ties go to your ship.
+
+**Let her run** adds sail pull to speed and subtracts drag. Uphill, heavier ships lose more speed. Downhill they gain more. A turn’s safe speed includes your grip. Skids cost timber and distance. Look for a preview without a skid, even if it means slowing one sector early.
+
+| Order | Use |
+|---|---|
+| Haul hard | Add 3 pull for 4 heat |
+| Cross the wind | Make progress in a headwind |
+| Wind the spring | Give up 2 pull to bank 2 spring |
+| Release spring | Spend all spring for that much pull plus 1 |
+| Take the corner | Halve pull, brake and bank spring |
+| Ride the wake | Gain pull and cooling within four lengths behind a rival |
+| Running repair | Cool off and recover four timber at walking pace |
+
+Heat above six after cooling burns one timber per excess point, then drops to four. Fast or downhill crossings on rough ground also damage timber. A breakdown scores nothing that sector and leaves five timber, no speed and no spring. You can carry on. To abandon a race, signal retirement, then confirm. This forfeits an active cup if you’re racing in it.
+
+In ordinary heats, reverse races and championships, show a wheel once to force a rival within three lengths to brake. It costs one timber. After a heat you can chase your own best run. Win the track to race it backwards.
+
+### Drawing Shed
+
+Swap parts freely. Your two saved plans include hull, sail, wheels, fitting and trim. They leave crew and name alone. Sail ratings always read calm, headwind, beam wind, tailwind, gale. Baskets handle loose sand, snow and mud. Take ice spurs onto glass, ice and wet planks. Shift ballast forward for grip or aft for speed.
+
+### Championships and trials
+
+Win the Reed Plate to unlock the Founders’ Chain, then win that for the Crown. Each title takes three races. Points run 9, 6, 4, 2, 1. At the board you can inspect the next course, leave to change rig and crew, then resume. The table waits for you.
+
+Trials set a distance target and sometimes a special condition. A high score alone won’t pass the Bread Run if you hit the kitchen too fast. In the Common Race everyone drives the same stock ship without crew.
+
+### The twelve roads
+
+Start a continental rally at the race board. Each of twelve crossings offers two routes. Over two sectors match the Linnet’s distance or better. Each length over or under adjusts your running lead. Start four ahead and finish level or better to win.
+
+Speed, timber, spring and heat carry across the continent. Check the next road before deciding how hard to drive. Each missing water costs four lengths. Filling the entire tank costs five. One water clears heat. A spare repairs six timber. Changing wheels costs two lengths.
+
+Choose at most one local errand per camp. Service is separate. Each passenger household or cargo costs one top speed. Withdrawing ends the crossing, but gifts and completed deliveries stand. Finish even behind the Linnet to earn passage on post ships between the yard and the stops.
+
+## Connections
+
+In the Drawing Shed, build the School horn from a pilot’s bell from [Thimble Drydock](below.md). The horn extends drafting to eight lengths and banks spring. Survey all seven ports in [the Pear Sea](sail.md) to build the Uphill schooner using rope and cloth. It gains two lengths on mud, wet planks and wet turf.
+
+## Spoilers
+
+### The crew and the shops
+
+Finish a race with each crew member aboard, share supper in the tent, then bring them their trial results. A trial already passed counts.
+
+| Crew | Trial | Veteran advantage |
+|---|---|---|
+| Aunt Hester | The Ten Ton Bet | Three extra timber on repairs |
+| Finn | Hundredth Mile | Two bonus lengths on clean braked turns |
+| Velvet | Window of the Storm | Two extra pull crossing the wind |
+| Little Jud | Box the Compass | Two bonus lengths on clean turns |
+
+Finn and Jud stack. On the Corks with the starting ship and those two, haul hard, release spring, let her run, let her run again and take the corner.
+
+Sign with one factory at a time. Passing a test in a heat or cup pays four coin. Two stamps per shop unlock a part. Redjaw wants 30 lengths without breaking down. Cold Iron wants both winding and releasing in the same race. Morrow wants a finish at speed ten or above. Collect all three pairs of stamps for the towing kite.
+
+### The yellow flag
+
+After two race starts that counted at the board, read the shared invoice at the manufacturers’ table. Record the judge’s flag on a turn in the Chain or Crown and finish that race. Alternatively, hear Jud’s story or expose the drowning list at Shingle Bay, then ask the marshals to testify.
+
+Pike’s bribe adds five lengths per cup race. Settle the debt at two coin per favoured finish before challenging him. Removing him ends both the bribe and the flag penalty. Descend beneath the chair and turn **street once, pond once, laundry twice** to call one tailwind for the whole field in future heats, championships or reverse races.
+
+### The long post
+
+To reunite the household, take the family aboard at the Jade Estuary. Let the boy look under the tree in the Yearwood. Put the mirror on deck in the Glass Marches, then leave the family on the Windward Steps.
+
+The lens breaks in a breakdown. Deliver it at the Pale Reach for 18 coin. The letters survive a crash and pay 12 at the Lettered Coast. Flying the black flag in the Cantons makes the final mail stop harder. You can pay the toll there or post the letters, but you can’t do both.

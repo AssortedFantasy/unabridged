@@ -1,4 +1,4 @@
-import {standard,stats,ship,choices,resolve,situation,controls,brief,terrain,state,moves,parts} from './drive.mjs'
+import {standard,stats,ship,choices,resolve,situation,controls,brief,terrain,state,moves,parts,report} from './drive.mjs'
 import {drivers,courses,cups,trials,ships} from './courses.mjs'
 
 const points=[9,6,4,2,1]
@@ -7,7 +7,7 @@ const rivalBuild=k=>{
   return {hull,rig,shoes,tool,trim}
 }
 const pilot=(f,k)=>k==='you'?ships[f.boat]:drivers[k].name
-const sort=(f,obj)=>Object.keys(obj).sort((a,b)=>obj[b]-obj[a]||((a==='you')?-1:(b==='you')?1:0))
+const sort=(f,obj)=>Object.keys(obj).sort((a,b)=>obj[b]-obj[a]||Number(b==='you')-Number(a==='you'))
 export const standings=(f,obj)=>sort(f,obj).map(k=>pilot(f,k)+' '+obj[k]).join(' · ')
 const reversed=legs=>[...legs].reverse().map(x=>x.replace(/[+-]/,v=>v==='-'?'+':'-'))
 const seat=(f,track)=>track==='mule'?stats(standard()):stats(f.build,f.crew,f.vets,track==='irons'?2:0)
@@ -17,7 +17,7 @@ const plan=r=>situation(r.bodies.you,r.t,r.legs[r.i],split(r))
 
 export function line(c,key,mode,roster=[]){
   const f=c.f,course=courses[key],t=seat(f,key)
-  const legs=mode==='back'?reversed(course.legs):course.legs
+  const legs=mode==='back'?reversed(course.legs):[...course.legs]
   const r=f.race={key,mode,legs,i:0,t,bodies:{you:ship(t)},calls:[],wrecks:0,ghost:[],spite:'',proof:false}
   for(const k of roster) r.bodies[k]=ship(stats(key==='mule'?standard():rivalBuild(k)))
   if(mode==='echo')r.target=f.records[key].ghost
@@ -110,7 +110,7 @@ function final(c){
   }
   if(mode==='echo'){
     const delta=you.x-r.target.at(-1)
-    c.log(delta>0?'You cross '+delta+' lengths clear of your old shadow.':'Your shadow reaches the line '+(-delta)+' lengths ahead.')
+    c.log(delta>0?'You cross '+delta+' lengths clear of your old shadow.':delta===0?'For one instant you and your shadow are one.':'Your shadow reaches the line '+(-delta)+' lengths ahead.')
     if(delta>0&&c.mark('echo','Outran a past self on wheels')){
       c.give('coin',6)
       c.xp('lore',2)
@@ -202,7 +202,9 @@ export function race(c,add){
     const next={you:result}
     for(const k of Object.keys(r.bodies)) if(k!=='you') next[k]=rival(r,k)
     if(r.camera){
-      next.you.x-=Math.min(2,next.you.gain)
+      const lost=Math.min(2,next.you.gain)
+      next.you.x-=lost
+      next.you.gain-=lost
       r.camera=false
       r.proof=true
       c.log('You lose up to two lengths leaning out to take the plate.')
@@ -234,6 +236,13 @@ export function race(c,add){
     add('plate','Record the judge’s flag',{hours:0,hint:'Costs up to two lengths on this turn.'},()=>{
       r.camera=true
       c.log('A light-sensitive strip goes over the bow. Watch Pike’s hands.')
+    })
+  if(f.weather&&!r.gust&&['cup','pick','back'].includes(r.mode)&&b.wind!==3)
+    add('gust','Call a tailwind',{hours:0,hint:'Once this race. The whole field gets a tailwind for the current sector.'},()=>{
+      r.gust=true
+      const old=r.legs[r.i]
+      r.legs[r.i]=old[0]+'3'+old.slice(2)
+      c.log('You signal with your shirt. The weather works answer with a steady wind behind the whole fleet.')
     })
   if(!r.quit)add('quit','Signal retirement',{hours:0,hint:'A second signal will end this run. In a cup, forfeit the whole meeting.'},()=>{
     r.quit=true
