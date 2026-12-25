@@ -73,7 +73,8 @@ export const lives={
   }
 }
 export const jobs=['almoner','teacher','peacemaker']
-const known=(c,proof)=>proof[3].some(k=>c.done(k))
+const roadWitness={green:'flour',pass:'hearth',under:'coal',coast:'salt',fell:'ridge',court:'steps'}
+const known=(c,proof)=>proof[3].some(k=>c.done(k)) || (roadWitness[proof[0]] && c.done('pilgrim:'+roadWitness[proof[0]]))
 export function canonScene(c) {
   const f=c.f,v=lives[f.bio]
   if(v)return v.life+'\n\n'+v.proofs.map(([at],i)=>jobs[i]+' · '+c.place(at).name+' '+(f.sources.includes(i)?'✓':known(c,v.proofs[i])?'(you can testify here)':'')).join(' · ')+'. The first two testimonies determine which offices this saint may hold in your church.'

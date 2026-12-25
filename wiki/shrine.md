@@ -21,6 +21,8 @@ Ula ignores Rest and Wait. Nimm counts the skill with the biggest gain, using sh
 
 Each temple accepts one offering a day for 2 devotion. Finishing a mystery raises that god’s limit from 12 to 16. At three heresies the dissenters reward forbidden acts instead, replacing your prayers with their own. Atone anywhere for four hours or 2 devotion. Dissent leaves you free to keep working on the mysteries.
 
+Equip a temple relic for its ordinary uses. Its prayer benefit works from your bag. After completing a mystery or adopting a constitution, look under **Review rule, atone or leave** for an office. The office grants a skill and a trait at 4 or more devotion outside dissent. Changing patrons ends the appointment.
+
 ## Saints and churches
 
 In the Hall of Faces, choose a life. Visit two witnesses in person or use deeds you already accomplished as evidence. The first two witnesses determine which offices that saint can hold. Bring 3 devotion back to the hall. You can ask your saints for favors while serving any faith, even in dissent.

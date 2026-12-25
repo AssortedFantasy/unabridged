@@ -4,7 +4,7 @@
 // marks live at their finish() calls. shBook, shTract and the six relics
 // identify leaders, published dissenters and initiates. No passive membership.
 // A character may switch accounts at any time without losing their stories.
-import {gods,ids,bySite,items,account,modify,after,tick,status,page} from './shrine/vows.mjs'
+import {gods,ids,bySite,items,account,modify,after,tick,status,page,bonuses} from './shrine/vows.mjs'
 import {liturgy,prayers} from './shrine/office.mjs'
 import {night,wing,nightScene,wingScene,migrate,lineActions,seaGifts} from './shrine/waters.mjs'
 import {coal,ox,coalScene,oxScene,stamps,urban} from './shrine/weight.mjs'
@@ -33,9 +33,9 @@ const allItems={
   shCork:item('Melt’s ring','A little cork gasket. Doubles the product of the three trading dies.'),
   shDeposition:item('Complete deposition','The snail’s copy of the hearing. Recognized as a work of scholarship in the Chapter House.'),
   shWhistle:item('The Boy’s whistle','A bird of clay. The founding congregation can settle a dispute over language with this.'),
-  shBlanket:item('Quilt of the intended','When you rest at the Fox and Firkin while serving a faith, a square comes loose. Gain one cloth.'),
+  shBlanket:{...item('Quilt of the intended','When you rest at the Fox and Firkin while serving a faith, a square comes loose. Gain one cloth.'),slot:'back',traits:{warmth:3},tags:'relic sacred'},
   shTract:item('In defense of heresy','A warrant to write your own rule at the Chapter House of the Division.'),
-  shBook:item('The founding hand','Your own religion, in Maya’s handwriting. Establish houses at the Green, Orr Ferry, High Drovers’ Road, Stillwater, Lorn or the Lantern Sea while leading it.'),
+  shBook:{...item('The founding hand','Your own religion, in Maya’s handwriting. Establish houses at the Green, Orr Ferry, High Drovers’ Road, Stillwater, Lorn or the Lantern Sea while leading it.'),slot:'offhand',traits:{speech:2,spirit:1},tags:'book sacred'},
   shShoe:item('The Boy’s first shoe','The size of a barn. While vowed, visit the Glass Marches to receive gifts from his travels.')
 }
 const count=f=>ids.filter(k=>f.accounts[k].end).length
@@ -74,7 +74,7 @@ function init() {
     steps:0,prints:[],verse:[],song:[],tithe:0,
     boat:null,rescued:[],line:null,flocks:[],forge:null,dies:[],city:null,casebook:null,auction:null,
     saints:{},bio:'',sources:[],rule:null,draft:null,seats:{},meeting:'',houses:[],round:0,goods:[4,4,4],tally:[0,0,0],policy:'',
-    body:'',answer:false
+    body:'',answer:false,invested:false
   }
 }
 function scene(c) {
@@ -132,5 +132,5 @@ function react(c,a,prev) {
 }
 export default {
   id:'shrine',title:'The Division',guide:{at:'glass',text:'Take a vow to one of six little gods, defend a heresy, make saints or found a faith.'},
-  items:allItems,places,init,scene,journal,actions,modify,after:react,tick,tests
+  items:allItems,places,init,scene,journal,actions,modify,after:react,tick,bonuses,tests
 }

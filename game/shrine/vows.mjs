@@ -78,7 +78,34 @@ export const gods = {
 
 export const ids = Object.keys(gods)
 export const bySite = Object.fromEntries(ids.map(k=>[gods[k].site,k]))
-export const items = Object.fromEntries(Object.values(gods).map(g=>[g.relic,{name:g.relicName,desc:g.desc}]))
+// Votive objects are unique keepsakes. Their prayer uses still work in the
+// bag, their ordinary uses (magnifier, ligature, lamp...) need a free slot.
+const objects={
+  night:['tool',{sight:2,sail:1}],
+  wing:['feet',{speed:1,haul:1}],
+  coal:['offhand',{fire:2,focus:1}],
+  ox:['charm',{might:1,vigor:3}],
+  ear:['tool',{lore:1,sight:1}],
+  coin:['charm',{guile:1,speech:1}]
+}
+export const items = Object.fromEntries(ids.map(k=>{
+  const g=gods[k],[slot,traits]=objects[k]
+  return [g.relic,{name:g.relicName,desc:g.desc,slot,traits,tags:'relic sacred'}]
+}))
+export const dignities={
+  night:['Watcher','wild','sight'],
+  wing:['Courier','guile','speed'],
+  coal:['Charcoal porter','craft','fire'],
+  ox:['Squire','blade','might'],
+  ear:['Lector','lore','focus'],
+  coin:['Matchmaker','heart','speech']
+}
+export function bonuses(c) {
+  const f=c.f
+  if(!f.order || !f.invested || !orthodox(f) || page(f).dev<4)return
+  const [,skill,trait]=dignities[chapter(f,'gift')]
+  return {[skill]:1,[trait]:1}
+}
 export const account = () => ({dev:3, fault:0, works:0, falls:0, zeal:0, end:'', gloss:false, offered:0})
 export const page = f => f.accounts[f.order]
 export const orthodox = f => page(f).fault < 3

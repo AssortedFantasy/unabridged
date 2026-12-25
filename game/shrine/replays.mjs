@@ -21,6 +21,7 @@ const kitchen=sh('@shNave','@glass','@orchard','@vine','@green','.bake','charter
 const saint=sh('@shFaces','lifepot','@shNave','@glass','@orchard','@vine','@green','witness0','@inn','witness1','@green','@vine','@orchard','@glass','@shNave','@shFaces','saint','pray','invocations','invokepot','@shNave')
 const apostate=sh('@shKiln','joincoal','@shNave','@glass','@ruin','@pass','@market','.buy:wood','.buy:wood','.buy:wood','.buy:wood','.buy:wood','.buy:wood','pray','anathema')
 export const tests=[
+  {name:'lector and reed',steps:[start,ear,sh('.wear:shReed','pray','rules','invest')],check:c=>c.rank('lore')===c.baseRank('lore')+2&&c.trait('focus')===1},
   {name:'buy with Dowry',steps:[start,sh('@shScale','joincoin','pray','discount','@shNave','@glass','@ruin','@pass','@market','.buy:iron')],check:c=>c.count('coin')===7&&c.f.sale===3&&c.f.accounts.coin.dev===4},
   {name:'reclaim a sale',steps:[start,sh('@shKiln','joincoal','pray','sparks','@shNave','@glass','@ruin','@pass','@market','.sell:bread')],check:c=>c.has('bread',2)&&c.f.sparks===2&&c.f.accounts.coal.dev===1},
   {name:'orthodox after schism',steps:[start,apostate,sh('pray','ban','.sell:gem','.buy:wood','.buy:wood','pray','rules','instant')],check:c=>c.f.accounts.coal.fault===0&&c.has('iron',2)},

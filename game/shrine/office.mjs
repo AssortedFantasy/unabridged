@@ -1,10 +1,11 @@
-import {gods,page,title,chapter,orthodox,barred,bless,status,reset} from './vows.mjs'
+import {gods,page,title,chapter,orthodox,barred,bless,status,reset,dignities} from './vows.mjs'
 
 export function leave(c) {
   const f=c.f
   reset(f)
   if(f.loan)c.give('coin',6)
   f.lamp=f.loan=0
+  f.invested=false
   f.order=''
 }
 export function enlist(c,k) {
@@ -156,6 +157,11 @@ export function prayers(c,add) {
     f.open=''; c.log('The little book closes round your thumb.')
   })
   if(f.open==='rule') {
+    const [post,skill,trait]=dignities[chapter(f,'gift')]
+    if(p.end)add('invest',f.invested?'Lay down the office of '+post:'Accept the office of '+post,{group:'Faith',hours:0,hint:'+1 '+skill+' and +1 '+trait+' at 4 or more devotion outside dissent. Changing patrons ends the appointment.'},()=>{
+      f.invested=!f.invested
+      c.log(f.invested?'The appointment is made by a show of hands. Your first duty is a visit to the house of the person who has just retired. On the table you find a list of all the things that need doing, and under the list, a round of cheese.':'Your successor takes the weight of the little chain in both hands. You tell them where to find the list.')
+    })
     if(p.fault)add('atone','Wash out all heresy',{group:'Faith',hours:4,hint:'Keep your devotion. Return to the ordinary rule.'},()=>{
       p.fault=0; f.open=''
       c.log('You wash the floor of a room about the size of a book. When the water runs clear you put the benches back.')
