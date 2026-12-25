@@ -31,10 +31,10 @@ function pens(c,add) {
     c.log(['You roll the ewe back into a sitting position. The piece under the belly comes away first. The whole animal feels lighter when she gets up.','Madra holds her hand over the fold in the skin while you work the blades round the shoulder. Next time you remember to do it yourself.','Your lower back aches by the end. You notice Madra straightens up every time she hands a fleece over the rail.'][Math.min(2,f.clip++)])
   },'',good?2:3)
   if(!f.flock.length) {
-    if(f.clip)act('rent','Share Madra’s grazing','Four coins to join. Manage three flocks and their grazing rights.',()=>{
+    if(f.clip)act('rent','Share Madra’s grazing',(c.done('cloth:ruth')?'No fee. ':'Four coins to join. ')+'Manage three flocks and their grazing rights.',()=>{
       f.flock=[0,1,2].map(()=>({due:0,ground:-1}))
       c.log('The flocks belong to three different households. The common belongs to all three. “Never mind the map,” Madra says. “The map belongs to the man who wants to sell it.”')
-    },'',1,{coin:4})
+    },'',1,c.done('cloth:ruth')?{}:{coin:4})
     return
   }
   if(f.herd<0) {
@@ -218,7 +218,7 @@ export function supplies(c,add) {
           const key='cloth'+k,it=c.item(key)
           row(add,i<7?'Fibre':'Notions')('buy'+k,'Buy '+it.name.toLowerCase(),it.desc,()=>{
             c.give(key);c.log('The factor puts the '+it.name.toLowerCase()+' in your hands and records the price on the slate.')
-          },'',0,{coin:it.value})
+          },'',0,{coin:Math.max(1,it.value-Number(c.done('cloth:lale')))})
         }
       }
     }

@@ -6,10 +6,13 @@ import {initial,supplyScene,supplies} from './cloth/supply.mjs'
 import {setup,loomScene,loom} from './cloth/loom.mjs'
 import {dyeInit,dyeScene,dye} from './cloth/dye.mjs'
 import {cutScene,cut} from './cloth/cut.mjs'
+import {flatInit,flatScene,flat} from './cloth/flat.mjs'
+import {tailorInit,tailorScene,tailor} from './cloth/tailor.mjs'
+import {marketInit,localScene,catwalkScene,fairExit,markets,routes} from './cloth/market.mjs'
 import tests from './cloth/tests.mjs'
 
 export default {
-  id:'cloth',title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
+  id:'cloth',needs:['fen'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
   items,
   places:{
     clothYard:{name:'Draper’s Yard',links:['market'],desc:'Two long sheds shut out the noise of the market. Everything in the yard has a price, including the contents of the basket under the cutting table.'},
@@ -18,9 +21,11 @@ export default {
     clothLoom:{name:'Four-Bar Weaving Shed',links:['clothWool','clothYard'],desc:'A stout oak loom, sunk at the foot for the treadles. For a penny the boy next door will sit behind it all day and pick up fallen spools.'},
     clothVat:{name:'The Bluehouse',links:['clothLoom','clothYard'],desc:'A woollen cord hangs from the lowest rafter, dark at one end and pale at the other. Each new dyer takes a cutting and tries to match the blue.'},
     clothCut:{name:'The Cutting Room',links:['clothVat','clothYard'],desc:'Two heavy shears on a long board. The cutter has sewn a sheath for a piece of chalk into the sleeve of her gown.'},
-    clothFlat:{name:'The Show Flat',links:['clothYard'],desc:'One bed, a bare floor, a small table, a pair of high windows. The lease includes the room behind, where the sewing women drink tea and do the accounts.'}
+    clothFlat:{name:'The Show Flat',links:['clothYard'],desc:'One bed, a bare floor, a small table, a pair of high windows. The lease includes the room behind, where the sewing women drink tea and do the accounts.'},
+    clothTailor:{name:'Sisters’ Fitting Room',links:['clothYard','clothCut'],desc:'The mirror came from a house clearance. An old man’s name and the sum of his debts are written in pencil on the back.'},
+    clothRoad:{name:'The Packet Room',links:['clothYard'],desc:'Letters from the factors are sorted by road and threaded on strings. A cart stands in the alley with its wheels off for repair.'}
   },
-  init:()=>({...structuredClone(initial),...setup(),...dyeInit(),group:'',cut:null,number:0,labels:{},sewn:[],collections:[],recipes:[]}),
+  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},sewn:[],collections:[],recipes:[]}),
   actions(c,add) {
     if(c.at==='clothYard') {
       const act=row(add,'Draper’s Yard')
@@ -29,13 +34,21 @@ export default {
         c.log('“Quick job? Spin flax on Brackenford Green or buy cloth in the market. Open it in my cutting room. A shirt, a bag or a hood should fit.”\n\n“For a full length, shear a fleece and scour it in the Wool Room. Spin once each for warp and weft. Take both to the weaving shed. Weave for the cutting room, dye it in the Bluehouse and mark it in chalk before you cut. Everything keeps until you get back.”')
       },'',0)
     }
-    supplies(c,add);loom(c,add);dye(c,add);cut(c,add)
+    supplies(c,add);loom(c,add);dye(c,add);cut(c,add);flat(c,add);tailor(c,add);markets(c,add);routes(c,add)
   },
   scene(c) {
     if(c.at==='clothYard')return 'Open market cloth at the Cutting Room for a quick start. For a full length, start at Pell’s Shearing Board. '+c.f.rolls.length+' lengths on the rack.'
-    return supplyScene(c)||loomScene(c)||dyeScene(c)||cutScene(c)
+    return [supplyScene(c),loomScene(c),dyeScene(c),cutScene(c),flatScene(c),tailorScene(c),catwalkScene(c),localScene(c)].filter(Boolean).join('\n\n')||undefined
+  },
+  journal(c) {
+    const f=c.f
+    if(f.job>=0)return tailorScene({...c,at:'clothTailor',f:{...f,alter:''}})
+    if(f.cut)return 'Finish marking the '+book[f.cut.k].name.toLowerCase()+' at the Cutting Room in Draper’s Yard.'
+    if(f.ledger&&!f.shepherd)return f.witness?'Settle Madra’s claim at Pell’s Shearing Board.':'Find the road crew at Houndfell for Madra.'
+    if(f.first&&!f.number)return 'Weave or open a length at the yard and cut a piece. Ask at the Fitting Room for orders.'
   },
   after(c,a,prev) {
+    fairExit(c,prev)
     for(const [k,list] of Object.entries(c.f.labels)) {
       const n=c.state.bag[k]||0
       if(!n)delete c.f.labels[k]
@@ -45,6 +58,8 @@ export default {
   bonuses(c) {
     const t={}
     for(const k of Object.values(c.state.gear||{}))if(c.state.bag[k]&&c.f.labels[k]?.length)addTraits(t,extra(c.f.labels[k][0]))
+    if(c.wears('clothSling')&&c.f.made.includes(4))addTraits(t,{haul:1})
+    if(c.wears('clothRobe')&&c.f.made.includes(5))addTraits(t,{speech:1})
     return t
   },
   tests
