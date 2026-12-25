@@ -26,7 +26,9 @@ const duel=c=>{
   return 'crypt:rend'
 }
 export const tests=[
-  {name:'stand on the plain',steps:[r('@green'),Array(9).fill('bake'),r('@inn'),ship,r('rest !wear:knife last'),Array(60).fill(duel),r('stone')],check:c=>c.f.kills.includes(79)&&c.has('ctLaw')},
+  {name:'stand on the plain',steps:[r('@green'),Array(9).fill('bake'),r('@inn'),ship,r('rest !wear:knife last'),Array(60).fill(duel),
+    r('stone rest rest !wear:ctLaw go3 relics dawn back go1 doormarket through through')],
+    check:c=>c.f.kills.includes(79)&&c.f.awake.includes('Law')&&c.f.cut==='market'&&c.at==='crypt5D4'&&c.f.visits===2},
   {name:'the faces in the wood',steps:[onRoad,r('go2 go5'),leg(1,21),leg(2,25),r('graft rope @pass @market @green @vine @orchard twig @vine @green @market @pass @ruin @crypt1A1 go2 go5 go1 go2 older link25')],check:c=>c.done('crypt:age')&&c.at==='orchard'},
   {name:'new road home',steps:[onRoad,r('map safe zone0 row0 pin3 works side5 dig sides side1 dam dam back go1 cook go1'),leg(1,3),r('chime unbolt go3 go3 boots rope @pass @market @quay boat @market @pass @ruin @crypt1A1 go1 truth link1')],check:c=>c.at==='quay' && c.done('crypt:boots') && c.f.target===3},
   {name:'deserter passes',steps:[entry,r('go2 join go5 join freight send1 !wear:ctMask go2 go0')],check:c=>c.f.given.includes(1)&&c.f.rep[1]===4},

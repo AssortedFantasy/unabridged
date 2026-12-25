@@ -108,6 +108,6 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.visits)return
-    return join([f.seen.length+'/80 rooms, '+f.found.length+' relics ('+f.awake.length+' awake).',f.target>=0&&'Pin '+title(f.target)+'.',lateLead(f),storyLead(f),news(f)])
+    return join([f.seen.length+'/80 rooms, '+f.found.length+' relics ('+f.awake.length+' awake).',f.target>=0&&'Pin '+title(f.target)+'.',lateLead(c),storyLead(f),news(f)])
   }
 }

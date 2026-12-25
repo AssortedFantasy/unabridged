@@ -79,4 +79,4 @@ At 5C4 recover Iven’s name. Listen at 5C1, 5D2 and 5D3, settle the Only Witnes
 
 Burial under stone creates shelter. Choosing the air lights the Lower Sky. To choose the garden and open a path to Brackenford Green, win the ring at 5B4, equip it and greet the dawn through the relic book at 5C4.
 
-Return for three optional winters of escalating difficulty. Blood wins Death’s first law. Mercy wins the head of the sun. Wake the sword to cut a permanent two-way door to the keep, Cloth Market or Stillwater.
+Return for three optional winters of escalating difficulty. Blood wins Death’s first law. Mercy wins the head of the sun. To wake the sword without fighting again, equip it and greet the first sunrise in the Book of relics at 5C4. At 5D4 after burial, cut a permanent two-way door to the keep, Cloth Market or Stillwater. Choose carefully. Only one door can be cut.

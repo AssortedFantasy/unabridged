@@ -1,7 +1,7 @@
 // The name at the bottom. There are three independent proofs of the right
 // to the grave. Work, testimony and force can be mixed. The three winters
 // are voluntary rematches, independent of the original verdict.
-import {here,title,code} from './atlas.mjs'
+import {here,id} from './atlas.mjs'
 import {on,wake,grant,token} from './goods.mjs'
 import {occupied,begin} from './war.mjs'
 import {join,section,put,mood,pressure,hit} from './base.mjs'
@@ -24,8 +24,9 @@ export function fallText(c) {
     return f.choice?'Above the plain the last light of day has lingered long enough for me to see him reach the other side. Winter victories · '+f.ordeal+'/3.':'He has come as far as anyone can come alone. What is left is to bury her.'
   }
 }
-export function lateLead(f) {
-  if(f.choice)return f.cut?'A cut door at '+f.cut+'.':'The old country is open for the three winters.'
+export function lateLead(c) {
+  const f=c.f
+  if(f.choice)return f.cut?'A two-way door connects '+c.place(f.cut).name+' with 5D4.':'The old country is open for the three winters.'
   if(f.wins[79])return 'Finish the burial at 5D4.'
   if(f.seen.some(n=>n>=64))return 'Name the first dead at 5C4. The mourner waits at 5D4.'
   return 'Follow the Cut Stair or make a way down. The first grave is at 5C4.'
