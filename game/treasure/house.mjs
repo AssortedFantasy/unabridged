@@ -15,7 +15,7 @@ const textBoon=t=>Object.entries(boon[t][1]).map(([k,n])=>'+'+n+' '+k).join(' ·
 export function foyerScene(c){
   const f=c.f
   if(!f.joined)return 'The tenant is a woman named Inga Weir. She has cut the ends off the fingers of her good gloves. “I can find you employment. The countryside is lousy with old boxes. What I need is somebody willing to listen to the people who put them there.”'
-  if(f.menu==='guests')return 'Visitors enter at G with three steps. Display two objects from different sources with a shared material or subject to make a link. You can walk the party through open doors. Closing a tour takes one hour.'
+  if(f.menu==='guests')return 'Visitors enter at G with '+(c.has('trChair')?'four':'three')+' steps. Display two objects from different sources with a shared material or subject to make a link. You can walk the party through open doors. Closing a tour takes one hour.'
   if(f.menu==='boon')return 'One appointment at a time. These benefits travel with you. Current · '+(f.badge?boon[f.badge][0]+' · '+textBoon(f.badge):'none')+'.'
   return 'Field book · '+records(f).length+'/64 sites opened, '+countRead(f)+' attributed. '+f.welcome.length+'/8 delegations. '+f.links.length+'/21 hidden connections.'+
     (f.best?'\nBest visit · '+f.best+' interest on '+f.route+'.':'')+
@@ -55,6 +55,9 @@ export function foyerActions(c,add) {
   })
   a('visits','Invite a delegation','Guide a party through your exhibits.',()=>{
     menu(f,'guests');c.log('Inga opens the visitor book.')
+  })
+  if(f.welcome.length)a('crowd','Hold an open day','Watch independent groups move through the building at once. The first opening needs four rooms with objects.',()=>{
+    move(c,'trCrowd','Inga finds you the key to the iron stair. “Let’s see what the rooms themselves can do.”')
   })
   a('sale','Visit Harl’s saleroom','Appraise, compare, sell and recover originals.',()=>move(c,market,'“If anyone asks,” says Harl, “we keep the big money at the bank.”'))
   if(f.welcome.length)a('badges','Choose an appointment','Activate a delegation’s benefits in the wider world.',()=>{

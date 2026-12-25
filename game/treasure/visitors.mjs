@@ -145,7 +145,7 @@ export function invite(c,a,t){
   const f=c.f,g=guests[t]
   const debt=offended(f,t)
   a('invite'+t,(f.welcome.includes(t)?'✓ ':'')+g.name,goal(g),()=>{
-    f.tour={id:t,route:[],left:3,score:0,links:0,seen:[],questions:0}
+    f.tour={id:t,route:[],left:c.has('trChair')?4:3,score:0,links:0,seen:[],questions:0}
     move(c,'trVisit',g.entry)
     enter(c,6)
   },0,'Visitors',debt.length?'Resolve claims at '+debt[0].name:'')

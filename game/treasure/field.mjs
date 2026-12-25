@@ -232,6 +232,9 @@ export function fieldActions(c,add){
     f.on='';f.site='';f.inspect='';c.log('You tuck the pencil back into its loop.')
   })
   if(!s) {
+    if(c.has('trHouseKey')&&local[c.at].some(p=>discovered(f,p.id)))a('key','Unlock the back door','Return to the House of Small Things through an opened cache.',()=>{
+      c.move('trHouse');c.log('The keyhole was on the underside of the lid all along. At the back of the box an astonished mouse is hurrying out of the gallery.')
+    },0,'Field book')
     for(const site of local[c.at])if(known(f,site.id))a('visit'+site.id,site.name,stories[site.t].name+' · '+site.lead,()=>{
       f.site=site.id
       f.files[site.id]??=blank()

@@ -22,7 +22,7 @@ export const displayName=(c,o)=>(o.copy?'Copy · ':'')+c.item(o.id).name
 export function subject(c,id) {
   if(finds[id])return finds[id].theme
   const tags=c.item(id).tags
-  const sets={food:'food fish bread tea honey grain fruit',kin:'kin gift',work:'tool ore material',art:'luxury art dye jewel gem',war:'weapon blade armor sword',wild:'animal herb plant feather',route:'map mount sail',body:'clothing cloth medicine',faith:'holy relic',play:'toy game'}
+  const sets={food:'food fish bread tea honey grain fruit',kin:'kin gift',art:'luxury art dye jewel gem',war:'weapon blade armor sword',wild:'animal herb plant feather',route:'map mount sail',body:'clothing cloth medicine',faith:'holy relic',play:'toy game',work:'tool ore material'}
   return Object.keys(sets).find(k=>sets[k].split(' ').some(v=>tags.includes(v)))||'work'
 }
 export function label(c,o) {

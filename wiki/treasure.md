@@ -39,6 +39,14 @@ To earn a delegation’s favour, meet all three conditions.
 
 The case room’s **cross-references** give clues for 21 special pairings. Display them together or on consecutive stops. Three such discoveries and three satisfied delegations let you endow the public collection. Choose one appointment at the entrance to carry a delegation’s benefits into other adventures.
 
+## Open days
+
+After one successful guided visit, **Hold an open day** at the entrance. Now several parties walk independently. Each opening has a time limit, a target number of different rooms and a minimum number for each party. Only rooms with objects count, including the starting rooms. A party needs at least one favourite subject or find from its own file. Copies count.
+
+Read the forecast before ringing the bell. Parties prefer a favourite next door, then a room with objects. A reading light, listening hood, handling table, children’s corner or comparison desk breaks ties, then the earliest room letter wins. A party won’t revisit a room. Anyone staying put keeps their space. The remaining places go to parties in list order. Only the Rotunda and rooms with benches hold two groups at once.
+
+Direct a party to another available room or ask them to stay. A direction costs one call when the bell rings, even if the party gets blocked. You start with two calls, plus one for heart 4 and one for carrying the shouting cone. You can withdraw and rearrange before the first bell. Missing a target costs time, never the exhibits.
+
 ## Connections
 
 The [Cutting](history.md) lends field methods, a black trowel and a collar the deer hounds know. Your own discoveries can speed up its trenches, and an evening train ticket can change the dispatch puzzle. Many objects also count as ordinary materials. Check the name before spending one on craft work elsewhere.
@@ -48,6 +56,13 @@ The [Cutting](history.md) lends field methods, a black trowel and a collar the d
 ### First exhibition
 
 At Cloth Market lift a contact print, then screen the deposit. Cite the false pound. Obtain permission and take the baker’s cap. Place the cap and an ordinary loaf of bread in the Gate. Invite Milt and the flour porters, talk to them and close the tour. The cap is an original from their file. The loaf supplies a second source for Food.
+
+### Four openings
+
+1. **The Sunday rain.** Milt enters G and Dore enters C. Give each a favourite at the door and a different occupied room nearby. The folding seat adds one step to future guided visits.
+2. **Long time parted.** Sal starts at A, the Sunday club at I and the porters at C. Bring Sal and the club into E together, or put a bench at another meeting point. The reward is the shouting cone.
+3. **The whole house lit.** Four parties enter at the corners. Put favourite exhibits at the doors. Send each party clockwise to a different middle room on the outer ring, then one into E while the others turn the corners.
+4. **When there is nobody left.** No calls. Close GH, DE, EF and BC. Avoid bridges. The only paths left are GDABE and CFIHE. Put something in every room, with three files represented on each path. Give D a Red Winter piece, F another from that file, E a masons’ piece and put baking exhibits along both routes. Inga’s little key opens a free way back to the House from the field book at any opened site.
 
 ### Hearing routes
 

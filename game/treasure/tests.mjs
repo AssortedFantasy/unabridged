@@ -2,6 +2,19 @@ const h=s=>s.split(' ').map(k=>k.includes(':')?k:'treasure:'+k)
 const first=h('go:green go:market go:trHouse join go:market look visitA0 fix sieve citec agree')
 export const tests=[
   {
+    name:'The whole house lit',
+    steps:[first,h('castAll pack close buy:herb buy:wood buy:cloth go:trHouse floor addoriginal place-trA0b addloan place-bread foyer visits inviteA talk end floor'),
+      h('change roomA addoriginal place-trA0c addoriginal place-trA0d change roomB addcopy place-trA0d'),
+      h('change roomC addoriginal place-trA0a addloan place-herb change roomD addcopy place-trA0c change roomE addcopy place-trA0b'),
+      h('change roomF addcopy place-trA0a change roomH addloan place-wood change roomI addloan place-knife addloan place-cloth foyer'),
+      h('crowd opening0 ring finish crowd opening1 ring usherG orderE usherD orderE ring finish'),
+      h('crowd opening2 usherA orderH ring usherA orderI ring finish'),
+      h('go:market look visitE3 fix cast citeb agree objecta take go:green go:inn look visitD0 fix sieve cited agree pack go:green go:market go:trHouse floor'),
+      h('doors doorH cancel change roomD addoriginal place-trD0a doors doorE cancel change roomE addoriginal place-trE3a doors doorF cancel'),
+      h('change roomF addoriginal place-trD0b change roomC doors doorB cancel foyer crowd opening3 ring ring ring ring finish go:market look key')],
+    check:c=>c.has('trChair')&&c.has('trCone')&&c.has('trLight')&&c.done('treasure:openDay3')&&c.at==='trHouse'
+  },
+  {
     name:'Refresh the baker’s name',
     steps:[first,h('close go:green look visitA1 brace sieve citea close go:woods look visitA2 bath sieve cited close go:green go:market go:trHouse office fileA hearA foyer go:market go:green weigh go:market go:trHouse office fileA oven foyer go:market go:green collect')],
     check:c=>c.has('trBowl')&&c.done('treasure:suitA')&&c.count('bread')>=3
