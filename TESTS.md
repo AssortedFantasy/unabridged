@@ -10,3 +10,4 @@ Use `node check.mjs sail` to replay against the shared world. During concurrent 
 - The entire suite uses up to eight workers. Set `--jobs 1` for serial integration. Focused runs stay serial by default. Each worker runs real full replays including save comparisons.
 - Use `node check.mjs --explore --only --needs sail go:green go:market go:quay` to inspect state and action IDs after a route.
 - Run `node --test` for engine, save compatibility and tooling regressions.
+- `node compare.mjs --summary` compares first visits by 18 trained characters using real travel and gear. `--gaps` lists unchanged public stops. This is a sample of the opening, not evidence of depth or balanced difficulty.

@@ -58,7 +58,7 @@ Goods and experience in these trades bring work crews to [The White Apron](feast
 
 ## Nan Crow’s prices
 
-From the green, walk to **Cloth Market**. Nan trades at any hour. Each purchase or sale is instant and covers one unit. Look for **Buy supplies** for prices up to 3 coin and **Buy wares** for the rest. Sell choices appear when you have the goods.
+From the green, walk to **Cloth Market**. Nan trades at any hour. Select a price under **Buy** or **Sell** at Nan's stall. Choose **5** or **10** to repeat a trade up to that many times. Each is instant. Quantities adjust to your purse or stock and trading stops if the price changes. At the command line, search **actions buy** or **actions sell** and repeat the ID for each unit.
 
 | Goods | Buy | Sell |
 | --- | --- | --- |

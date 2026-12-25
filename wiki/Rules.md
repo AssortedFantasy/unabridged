@@ -1,6 +1,6 @@
 # Time, health, skills and saves
 
-If you're hurt and in a hurry, scroll to **Essentials**. Bread restores 4 health instantly. If you have eight hours to spare, **Rest** restores all your health for free.
+If you're hurt and in a hurry, choose **Eat bread**. Bread restores 4 health instantly. If you have eight hours to spare, **Rest** restores all your health for free.
 
 ## Hours and turns
 
@@ -39,7 +39,7 @@ At zero health you lose up to 3 coin, return to the Fox and Firkin, and spend an
 | What you need | What to use |
 | --- | --- |
 | Reverse a slip | **Undo** keeps up to 40 choices in this session. One Map walk counts as one choice here. |
-| Resume after closing the game | Look for **Autosaved** in the status line. Open the same game in the same browser profile. |
+| Resume after closing the game | Your browser saves after each choice. Open the same game in the same browser profile. |
 | Explore two outcomes | **Saves → Saved copies → Save** in an empty slot. There are five. Use **Load** to return to the fork. |
 | Move to another browser or computer | **Saves → Export game** downloads the current game as a JSON file. Open the game at the destination and choose **Import game**. |
 

@@ -17,7 +17,7 @@ function generate(pages) {
   const order=Object.keys(pages).filter(k=>!shared.includes(k)).sort((a,b)=>title(pages[a]).localeCompare(title(pages[b]),'en'))
   return ['# Unabridged player wiki','',
     'Open **Guide** in the game to look up a place and walk there. The in-game wiki lets you search these articles offline and keeps solutions folded until you open them. In these files, stop at **Spoilers** to discover the rest for yourself.','',
-    ...shared.filter(k=>pages[k]).map(line),'','## Adventures','',...order.map(line),'',
+    ...shared.filter(k=>pages[k]).map(line),'- [Playing by command line](CLI.md)','','## Adventures','',...order.map(line),'',
     '[Writing and updating articles](wiki/WRITING.md) · [Project guide](README.md)',''].join('\n')
 }
 if(import.meta.main){
