@@ -1,0 +1,25 @@
+const plan=(...parts)=>parts.flat(Infinity).flatMap(s=>s.split(/\s+/).filter(Boolean).map(k=>k[0]==='@'?'go:'+k.slice(1):k.includes(':')||k==='rest'?k:'grief:'+k))
+const start='@green @market @quay @grSteps knock carry sit small plain mick send crowd'
+const week='pageshift actmend actpot actget pagecompany guest pagetable'
+const paid=week+' turn'
+const hard='@green @market @quay @grSteps knock cash sit small chair mick slow private turn'
+const boat='owner sound'
+const home='wheel tour'
+const school='letter teen'
+const both='sum answer wife'
+const year='morning low'
+const date='hoop dance supperNote sunday'
+const book='boots pay hands'
+const last='balance family'
+const makePath='stock planpath mark6 mark2 mark5 mark3 mark4 mark4 cut'
+const whole=[start,'pagepay storefoodbread storefoodbread pagetable',paid,'@grSteps lodge @grTable',boat,'sell',paid,
+ home,'homeWork @grYard',makePath,'wear:grRule @grTable',paid,
+ school,'river',paid,both,'names',paid,year,'riverDay',paid,date,'space',paid,book,'cuts',paid,last,'old',paid]
+export default [
+ {name:'The kitchen',steps:plan(whole,'loaf supper @grLoft snooze @grTable mealgrRoll rest rest rest mealgrRoll doorKey annual'),check:c=>c.done('grief:even')&&c.done('grief:family')&&c.f.table==='kitchen'},
+ {name:'The next person',steps:plan(hard,boat,'retain turn',home,'ownRoom turn',school,'city turn',both,'margin turn',year,'breakDay turn',date,'free turn',book,'toy turn',last,'new turn supper bedroom'),check:c=>c.f.shorts>2&&c.f.table==='bed'&&c.has('grCoat')&&c.done('grief:home')},
+ {name:'The other houses',steps:plan(start,'turn @grSteps near @quay @coast speak brother mickFriend @quay @grSteps @grTable',boat,'sell turn',home,'ownRoom turn',school,'city turn',both,'names turn',year,'riverDay turn hoop dance @grSteps @quay @free shopgirl credit glass mum why combine wear:grBrooch @court @still trip see seeds @court @ruin church @pass @market @green race short @grLoft homeward @grTable @grSteps @quay @market @green @inn music'),check:c=>c.f.music&&c.f.homeward&&c.done('grief:light')&&c.done('grief:two')},
+ {name:'The working boat',steps:plan(hard,boat,'retain @grSteps @quay lesson @grSteps @grTable @grYard planstrake mark7 mark1 mark5 mark3 mark5 mark2 mark1 cut @grTable @grSteps @quay launch @market @pass @mine bell'),check:c=>c.done('grief:launch')&&c.f.bell},
+ {name:'Stools',steps:plan(start,'@grYard porter tally stock plangrStool mark3 rub mark5 mark3 mark5 mark3 mark4 mark4 cut @grTable @grSteps @quay @market delivergrStool delivergrStool'),check:c=>c.f.delivered&&!c.has('grStool')},
+ {name:'The book',steps:plan(whole,'@grSteps @quay @market @green primer @market @quay @grSteps @grTable @grLoft firstBook wear:grRead inventory'),check:c=>c.done('grief:reader')&&c.wears('grRead')},
+]
