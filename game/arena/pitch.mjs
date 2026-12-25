@@ -4,7 +4,7 @@ import {
   goalValue,runners,carrier,own,guards,attacks,odds,guardMove,heatAfter,swap,
   resolve,label,shotChance,worth,endPos,dist
 } from './field.mjs'
-import {bestAttack,bestGuard,sees,refresh,prepare,simBeat,startShots,autoShots,shots,keeper,readPattern} from './tactics.mjs'
+import {bestAttack,bestGuard,sees,refresh,prepare,simBeat,startShots,autoShots,shots,keeper,taker,readPattern} from './tactics.mjs'
 import {pitActions,pressure,startNoise,chant,turnNoise} from './pit.mjs'
 
 const progress=g=>Math.min(remaining(g),left(g))
@@ -32,7 +32,11 @@ function field(g){
 export function pitchScene(c){
   const f=c.f,g=f.match
   const title=boardTitle(g,f)
-  if(g.pens)return title+'\n\nPenalty pairs '+g.pens.n+' · '+g.pens.score.join('–')+'. Shoot against '+full(keeper(g.teams[1]).id)+'. '+tutorial.at(-1)
+  if(g.pens){
+    const other=taker(g,1),goal=keeper(g.teams[0])
+    return title+'\n\n'+(g.pens.n>=3?'Sudden death':'Penalty pair '+(g.pens.n+1)+'/3')+' · '+g.pens.score.join('–')+
+      '\nShoot against '+full(keeper(g.teams[1]).id)+'. '+full(other.id)+' shoots against '+full(goal.id)+' at '+shotChance(other,goal)+'%.\n\n'+tutorial.at(-1)
+  }
   const panel=g.menu
   if(panel==='pit')return startNoise(c,g)
   if(panel==='rules')return tutorial.join('\n\n')
@@ -96,7 +100,7 @@ function penalties(c,add,g,done){
       if(p.over)done(c)
     })
   }
-  add('delegate','Let the assistant finish',{hours:0},()=>handOver(c,done))
+  add('delegate','Let the assistant finish',{hours:0,hint:'Send the best available shooter each time, starting with '+full(taker(g,0).id)+'.'},()=>handOver(c,done))
 }
 const screenValue=x=>(has(x,'ox')?17:10)+(x.staff==='orris'?6:0)
 function support(c,g,i,op){

@@ -118,12 +118,13 @@ export function fixture(c,f,ids,options={}){
 export function keeper(team){
   return runners(team).sort((a,b)=>skill(b,3)-skill(a,3))[0]
 }
-export function taker(team,used=[]){
-  return runners(team).filter(x=>!used.includes(x.id)).sort((a,b)=>shotChance(b,a)-shotChance(a,b))[0]
+export function taker(g,side){
+  const goal=keeper(g.teams[1-side]),used=g.pens.used[side]
+  return runners(g.teams[side]).filter(x=>!used.includes(x.id)).sort((a,b)=>shotChance(b,goal)-shotChance(a,goal))[0]
 }
 export function shots(c,g,us){
   const p=g.pens
-  const other=taker(g.teams[1],p.used[1])
+  const other=taker(g,1)
   const results=[]
   for(const [s,x] of [us,other].entries()){
     const chance=shotChance(x,keeper(g.teams[1-s]))
@@ -151,5 +152,5 @@ export function winner(g){
 }
 export function autoShots(c,g){
   if(!g.pens)startShots(g)
-  while(!g.pens.over)shots(c,g,taker(g.teams[0],g.pens.used[0]))
+  while(!g.pens.over)shots(c,g,taker(g,0))
 }

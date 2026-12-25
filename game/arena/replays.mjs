@@ -9,13 +9,16 @@ const home=act('coach')
 const week=act('playleague manage delegate league')
 const rounds=Array(7).fill(week)
 const short=act('scrub manage delegate home')
+const shootout=[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal')]
 tests.push(
   {name:'player cuts',steps:[go,act('runner scrub sing pass2 cut offnext trust cut offnext trust goal mark2 pass2 cut offnext trust cut offnext trust')],
     check:c=>c.f.lines.me.games===1&&c.f.lines.me.passes>0},
   {name:'coach cuts and substitutes',steps:[go,home,act('scrub direct choose2 offnext manage sub choose3 on0 pass2 run1 run1 goal mark2 pass2 run1 goal')],
     check:c=>c.f.wins===1&&c.f.lines.nan.games===1&&c.f.last.subs[0]===2},
-  {name:'cup shootout',seed:29,steps:[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal pen0 pen1 pen2')],
+  {name:'cup shootout',seed:29,steps:[shootout,act('pen0 pen1 pen2')],
     check:c=>c.f.last.pens.over&&c.f.last.pens.n===3},
+  {name:'assistant picks Evening over a stronger guard',seed:29,steps:[shootout,act('delegate')],
+    check:c=>c.f.last.pens.used[0][0]==='evi'&&c.f.last.pens.used[1][0]==='post2'},
   {name:'league and frying pan',seed:2,steps:[go,home,act('league season'),rounds,
     act('schedule league results show0 league leaders league home cups enterfry playcup manage delegate cups playcup manage delegate cups oldcup')],
     check:c=>c.f.season.place===1&&c.f.games===9&&c.f.cups.fry&&Object.values(c.f.season.clubs).every(x=>x.w+x.d+x.l===7)},
