@@ -56,7 +56,7 @@ function restore() {
   return fresh()
 }
 function choice(a) {
-  const b=button('',()=>take(a),'action')
+  const b=button('',()=>a.input?ask(a,value=>take(a,null,value)):take(a),'action')
   b.dataset.id=a.id
   b.disabled=!!a.disabled
   const cost=Object.entries(a.cost).filter(([,n])=>n).map(([k,n])=>n+' '+item(k).toLowerCase()).join(', ')
@@ -78,7 +78,19 @@ function changes(a,b) {
   for(const [k,m] of Object.entries(b.marks))if(!a.marks[k])out.push(m.title)
   return out.join(' · ')
 }
-function take(a,path){
+function ask(a,submit,cancel){
+  const form=el('form'), field=el(a.input.limit>120?'textarea':'input')
+  const label=el('label','',a.input.label||a.label,field)
+  field.value=a.input.initial;field.maxLength=a.input.limit
+  const ok=el('button','','Confirm'), back=button('Cancel',()=>{
+    if(cancel)cancel()
+    else $('dialog').close()
+  })
+  back.type='button'
+  form.onsubmit=e=>{e.preventDefault();$('dialog').close();submit(field.value)}
+  form.append(label,row(ok,back));dialog(a.label,form);field.focus();field.select()
+}
+function take(a,path,answer){
   try {
     let next=state
     if(path){
@@ -86,7 +98,7 @@ function take(a,path){
         next=game.act(next,'go:'+at)
         if(next.at!==at || next.hp<state.hp)break
       }
-    } else next=game.act(state,a.id)
+    } else next=game.act(state,a.id,answer)
     const start=next.log.findIndex(l=>l.turn>state.turns)
     next.last={start:start<0?next.log.length:start,delta:changes(state,next)}
     if(a?.id.includes(':')) {
@@ -111,7 +123,7 @@ function paint(){
   sky.title=w.region+' · wind '+w.direction+' '+w.wind+'/5'
   $('status').replaceChildren(
     el('b','date',date(s.hour)),sky,
-    button('Character',()=>character(!s.flags.path?.past&&!s.flags.path?.job?'Training':'Equipment')),
+    button(s.identity?.name||'Character',()=>character(!s.flags.path?.past&&!s.flags.path?.job?'Training':'Equipment'),'charButton'),
     el('span',s.hp<=6?'low':'','Health ',el('b','',s.hp+' / '+s.maxHp)),
     el('span','','Coin ',el('b','',s.bag.coin||0)),
     sub(blocked?'Autosave paused':persistent?'Autosaved':'Export to save'))
@@ -129,7 +141,7 @@ function paint(){
   roads.replaceChildren(); choices.replaceChildren()
   const make=(name,actions,grid=true)=>el('section','',heading(name),el('div',grid && actions.length>1?'options grid':'options',...actions.map(choice)))
   if(groups.has('Travel'))roads.append(make('Travel',groups.get('Travel'),false))
-  for(const [name,actions] of groups) if(!['Travel','Essentials','Equipment','Training'].includes(name)) choices.append(make(name,actions))
+  for(const [name,actions] of groups) if(!['Travel','Essentials','Equipment','Training','Identity','Loadouts'].includes(name)) choices.append(make(name,actions))
   if(groups.has('Essentials')) choices.append(make('Essentials',groups.get('Essentials')))
   showPanel()
 }
@@ -144,6 +156,7 @@ function showPanel() {
   if(panel==='Journal'){
     const rank=id=>s.recent?.includes(id)?s.recent.indexOf(id):100
     const notes=[...current.journal].sort((a,b)=>rank(a.id)-rank(b.id))
+    if(s.identity?.note)p.append(section('Personal notes',para(s.identity.note)))
     const extra=el('details','',el('summary','','Other leads · '+(notes.length-4)))
     notes.forEach((j,i)=>(i<4?p:extra).append(section(j.title,para(j.text))))
     if(notes.length>4)p.append(extra)
@@ -251,14 +264,14 @@ const statsText=obj=>Object.entries(obj||{}).filter(([,n])=>n).map(([k,n])=>(n>0
 function character(tab='Equipment'){
   const s=state,c=game.context(s,'core')
   const nav=el('nav'),body=el('div','character')
-  for(const k of ['Equipment','Training']) {
+  for(const k of ['Equipment','Training','Identity']) {
     const b=button(k,()=>character(k));b.setAttribute('aria-pressed',k===tab);nav.append(b)
   }
   function act(a){
     const b=choice(a)
-    b.onclick=()=>{
+    const execute=answer=>{
       const y=$('dialog').scrollTop
-      take(a)
+      take(a,null,answer)
       character(tab)
       const notices=state.log.slice(state.last?.start??state.log.length)
       if(notices.length||state.last?.delta){
@@ -268,6 +281,7 @@ function character(tab='Equipment'){
       }
       $('dialog').scrollTop=y
     }
+    b.onclick=()=>a.input?ask(a,execute,()=>character(tab)):execute()
     return b
   }
   const skills=el('div','stats')
@@ -280,6 +294,8 @@ function character(tab='Equipment'){
   const effects=statsText(game.bonuses(s))
   if(effects)stats.append(para(effects))
   if(tab==='Equipment'){
+    const presets=current.actions.filter(a=>a.group==='Loadouts')
+    if(presets.length)body.append(el('details','',el('summary','','Outfits'),el('div','options',...presets.map(act))))
     for(const slot of game.slots){
       const group=section(cap(slot)), options=el('div','options')
       const available=Object.keys(s.bag).filter(k=>game.items[k]?.slot===slot)
@@ -297,6 +313,9 @@ function character(tab='Equipment'){
       }
       body.append(group)
     }
+  }else if(tab==='Identity'){
+    body.append(para(game.modules.find(m=>m.id==='profile')?.profile(cFor({id:'profile'}))||''))
+    body.append(el('div','options',...current.actions.filter(a=>a.group==='Identity').map(act)))
   }else{
     const actions=current.actions.filter(a=>a.group==='Training')
     for(const m of game.modules)if(m.training){
@@ -305,7 +324,7 @@ function character(tab='Equipment'){
     }
     if(actions.length)body.append(el('div','options',...actions.map(act)))
   }
-  dialog('Character',stats,nav,body)
+  dialog(state.identity?.name||'Character',stats,nav,body)
   function cFor(m){return game.context(s,m.id)}
 }
 function swap(s){
@@ -355,7 +374,7 @@ $('help').onclick=()=>{
   })
   dialog('How to play',
     section('Choose a lead',para('Follow the sword upstairs, step outside to find work, or leave town. You can pursue several stories at once. Look in Journal for leads, Pack for skills and item details, Map for roads and Log for recent events.')),
-    section('Your character',para('Open Character to choose your past and train in a calling. Your learned rank unlocks abilities. Equipment can improve ranks and protect you in danger. You can spend equipped items, which removes them.')),
+    section('Your character',para('Open Character to choose your past and train in a calling. Identity lets you set your name and keep notes. Your learned rank unlocks abilities. Equip items to improve ranks and protect yourself. Spending your last copy of an equipped item takes it off.')),
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),

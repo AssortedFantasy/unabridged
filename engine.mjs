@@ -98,6 +98,10 @@ export function createGame(modules) {
     function rank(skill){return Math.max(0,Math.min(10,baseRank(skill)+trait(skill)))}
     return {
       state:s, f, place, item, items, log, rand, rank, baseRank, trait, count,
+      get name(){return s.identity?.name || 'Wayfarer'},
+      get past(){return s.flags.path?.past || ''},
+      get job(){return s.flags.path?.job || ''},
+      get fame(){return Object.keys(s.marks).length},
       tagged:tag=>Object.keys(s.bag).filter(k=>items[k]?.tags.includes(tag)),
       wears:k=>!!s.bag[k] && Object.values(s.gear).includes(k),
       get at(){return s.at}, get hour(){return s.hour}, get day(){return 1+Math.floor(s.hour/24)},
@@ -150,6 +154,7 @@ export function createGame(modules) {
         assert(typeof label==='string' && label && typeof effect==='function', 'Invalid action ' + id)
         const {hint='',group=m.title,hours=1,cost={}}=options
         const action={id,label,hint,group,hours,cost:{...cost},disabled:options.disabled||''}
+        if(options.input)action.input={limit:64,initial:'',...options.input}
         for(const modify of modifiers) modify(action)
         amount(action.hours)
         const missing=[]
@@ -194,7 +199,7 @@ export function createGame(modules) {
     s.hour=amount(s.hour+hours)
     for (const m of modules) if (m.tick) m.tick(context(s,m.id),from,s.hour)
   }
-  function act(state,id) {
+  function act(state,id,answer) {
     // All-or-nothing even if a module throws. Closures bind to the working copy.
     const s = structuredClone(state), callbacks = new Map()
     const a = actions(s,callbacks).find(x=>x.id===id)
@@ -203,7 +208,11 @@ export function createGame(modules) {
     const c = context(s,'core')
     for (const [k,n] of Object.entries(a.cost)) c.take(k,n)
     s.turns++
-    callbacks.get(id)()
+    if(a.input){
+      const value=answer??a.input.initial
+      assert(typeof value==='string'&&value.length<=a.input.limit,'Invalid input for '+id)
+      callbacks.get(id)(value.trim())
+    }else callbacks.get(id)()
     refresh(s)
     tick(s,a.hours)
     for (const m of reactions) m.after(context(s,m.id),a,state)

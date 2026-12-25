@@ -1,0 +1,22 @@
+# Name and reputation
+
+Open **Character → Identity** to give your character a name. After you do, that name replaces the Character button. Your personal notes appear above your leads in the journal. You can revise or clear both at any time.
+
+Your past and [calling](path.md) can change the way a situation plays out. Your public reputation comes from the actual deeds recorded in the journal. Many of those deeds also unlock titles. Choose one under Identity to include it in introductions.
+
+## Outfits
+
+In **Equipment**, open **Outfits**. You can save four named sets of gear and change the whole set at once. This remembers the arrangement. The items remain in the ordinary inventory and can still be spent or sold. Missing pieces leave empty slots.
+
+## Word of mouth
+
+People talk fastest at the inn and on the green. Rumours take several days to travel as far as the Meridian or the Velvet Border. Each place takes an interest in different achievements. A fighter can attract a challenge where an explorer might be offered a guide. A healer who is also a thief can meet suspicion first. After answering one invitation, check for others.
+
+Travel incognito to conceal your reputation on these roads. Friends who know you personally, other factions and the law can still recognize you. Putting your hood back restores introductions.
+
+## Spoilers
+
+- A reputation for making things can get workshops established in your name. Teach instead of taking a fee to collect timber each day.
+- If a household opens its home to you, you can recover all health there in one hour. Extortion can close that door for good.
+- An echo from the unquiet dead can turn a mortal wound into a narrow escape. You can collect several in different places.
+- Try pairing [the royal survey](atlas.md) with [the retreat](hound.md) and [a mountain ascent](crag.md) to be called Waykeeper. Diplomats can earn The red judge by winning admission to [the bar](bar.md), ending [the siege](host.md) and facing [the Left Glove trial](heist.md).

@@ -80,12 +80,14 @@ export function replay(game, moduleId, test, options = {}, stats = coverage()) {
       step++
       action = 'resolve step'
       action = typeof entry === 'function' ? evaluate(entry) : entry
+      const answer=action?.answer
+      if(typeof action==='object'&&action!==null)action=action.id
       if (typeof action !== 'string') throw Error('Expected action ID')
       const found = view.actions.find(a => a.id === action)
       if (!found) throw Error(`Missing action ${action} at ${state.at}`)
       if (found.disabled) throw Error(`${action} disabled: ${found.disabled}`)
-      state = game.act(state, action)
-      saved = game.act(saved, action)
+      state = game.act(state, action, answer)
+      saved = game.act(saved, action, answer)
       stats.used.add(action)
       observe()
     }

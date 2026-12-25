@@ -1,0 +1,137 @@
+// Word travels along the river faster than on land. The world learns
+// single deeds, not the complete contents of the player's journal.
+const distance={inn:0,green:0,market:1,quay:2,woods:4,fen:12,coast:5,ruin:11,pass:6,mine:9,free:4,
+ vine:7,court:12,high:18,sky:64,still:22,fell:18,under:30,sun:37,clock:100,rim:12,jade:29,
+ steppe:26,frost:72,red:28,glass:16,spire:9,ink:17,bone:52,orchard:14,veil:96,brass:22}
+const factions={
+ warrior:['lists:champion','host:victory','monk:fifth','lists:warden','fire:master','hunt:crownFold','arena:champion'],
+ rogue:['heist:sold0','heist:sold1','heist:sold2','heist:crown','gaol:escape','tide:admiral','kite:pirate','bar:won6'],
+ dead:['after:raised','after:warden','marrow:whole','dream:owner','hall:ash','key:ride','loop:mercy'],
+ maker:['plot:book','tower:city','logic:designer','core:home','silk:master','vault:hearth','engineer:act','school:graduate'],
+ loved:['heist:mercy','lists:commons','core:home','crag:home','guild:family','key:wake','grief:morning','fen:afloat','deep:choir'],
+ traveller:['atlas:finish','sail:pilot','road:merchant','crag:gate','sail:charted','kite:round','void:flight','hound:twelve','wheel:locate']
+}
+const culture={
+ inn:['dead','loved','rogue'],green:['loved','warrior','maker'],quay:['traveller','dead','rogue'],free:['maker','rogue','warrior'],market:['rogue','maker','traveller'],woods:['warrior','loved','dead'],
+ court:['rogue','warrior','loved'],still:['dead','loved'],mine:['maker','dead'],coast:['traveller','rogue'],ruin:['dead','warrior'],sky:['traveller','dead'],brass:['maker','rogue'],pass:['warrior','traveller']
+}
+const areas={
+ warrior:['pass','green','court','ruin','fell','red','steppe','mine','market','free'],
+ rogue:['market','court','quay','inn','coast','free','rim','brass','spire','jade'],
+ dead:['still','under','clock','woods','ruin','inn','glass','bone','veil'],
+ maker:['vine','mine','market','free','green','brass','sun','spire','orchard','red','fen'],
+ loved:['green','inn','market','vine','woods','quay','still','fen','high','orchard'],
+ traveller:['quay','pass','coast','sky','sun','rim','jade','ink','high','frost','steppe','brass']
+}
+function recognitions(c){
+  if(c.state.identity?.anon||distance[c.at]===undefined)return []
+  const now=c.hour-distance[c.at],marks=c.state.marks,options=[]
+  const seen=new Set()
+  for(const key of [...(culture[c.at]||[]),...Object.keys(factions)]){
+    if(seen.has(key)||!areas[key].includes(c.at))continue
+    seen.add(key)
+    const mark=factions[key].find(m=>marks[m]?.hour<=now)
+    if(mark)options.push({key,mark,title:marks[mark].title})
+  }
+  return options
+}
+const other={
+ warrior:['A heavy-set man lifts his chin. The talk at his shoulder stops at once.','Someone wants the bragging rights. He pushes his way out and throws down his belt.'],
+ rogue:['The nearest purse has just disappeared inside a coat.','The one person who has kept her money where you can see it meets your gaze.'],
+ dead:['Somebody whispers your name backwards to keep you away.','You catch sight of a spade dug into the ground, handle down.'],
+ maker:['There’s a queue for you. Everyone in it has brought something broken.','Two boys follow you at a distance. Their hands repeat every movement of yours.'],
+ loved:['A seat comes free without a word. Someone takes your things.','You hear the rumour of your own death being indignantly denied.'],
+ traveller:['You’re being asked for a word in a language none of them can speak.','A traveller takes off her hat and there is the road itself in the set of her shoulders.']
+}
+const keyOf=(c,k)=>k+'-'+c.at
+const memory=(c,k)=>c.f.responses[keyOf(c,k)]
+function notoriety(c){
+  return recognitions(c).find(({key})=>!memory(c,key))
+}
+export function scene(c){
+  const r=notoriety(c)
+  if(!r)return
+  const person=[c.name,c.state.identity?.title].filter(Boolean).join(', ')
+  return other[r.key][(distance[c.at]+c.day)%2]+' They’ve heard of '+person+'. “'+r.title+'.”'
+}
+function react(c,k,story){
+  c.f.responses[keyOf(c,k)]=c.hour+1
+  c.log(story)
+}
+export function actions(c,add){
+  const r=notoriety(c)
+  if(!r)return
+  const group='Your reputation'
+  const cost=(cost,hint)=>({group,cost,hint})
+  const k=r.key
+  if(k==='warrior'){
+    const risk=Math.max(1,12-c.rank('blade')-c.trait('might'))
+    add('meet','Accept a challenge to first blood',{group,hint:'The challenger pays '+(risk<6?'20':'9')+' coin. Risk '+risk+' damage.'},()=>{
+      c.hurt(risk); c.give('coin',risk<6?20:9); c.xp('blade',3)
+      react(c,k,risk<6?'It takes him two whole breaths to notice the blood under his arm. You make him sit down before he falls.':'His point goes in at the joint of your shoulder. He’d thought you were invincible. He pays you what he has by way of apology.')
+      if(c.hp>0&&Object.keys(c.f.responses).filter(x=>x.startsWith('warrior-')).length>=4)c.mark('ring','The fighter to beat')
+    })
+    add('turn','Have them carry your baggage',{group,hours:0,hint:'Save time on your next two ordinary roads.'},()=>{
+      c.f.porters=2;react(c,k,'Every man who wanted to try his strength gets to try it. You walk out of town without a single thing in your hands.')
+    })
+  }
+  if(k==='rogue'){
+    add('take','Sell protection',{group,hint:'Take 35 coin. Lose household hospitality here for good.'},()=>{
+      c.give('coin',35); c.f.closed[c.at]=1
+      react(c,k,'They are clever enough to understand what it would cost not to pay. They hand it over without counting it. Three doors are shut in your face on the way out.')
+      c.mark('money','Protection money')
+    })
+    add('settle','Pay for the losses yourself',cost({coin:18},'Make amends. A local safe house will open.'),()=>{
+      c.f.shelter[c.at]=true
+      react(c,k,'The woman finishes adding up the loss and slides your coins off the counter into her apron. “Back entrance,” she says. “If they come for you.”')
+    })
+  }
+  if(k==='dead'){
+    add('hear','Speak for the unquiet dead',{group,hint:'An hour lost and a voice gained. Carry an echo for the next time you fall.'},()=>{
+      c.f.echo++
+      react(c,k,'You breathe into the earth. It answers in an accent no one has heard here for five hundred years. Tongue numb, you chew a clove to get the feeling back.')
+    })
+    if(c.job==='oracle'||c.rank('lore')>=5)add('dissect','Name the man in the grave',{group,hours:3,hint:'Cut the connection. Gain a relic.'},()=>{
+      c.give('prBone');react(c,k,'You strip away dates and battle honours until you have a kitchen name. He leaves you one of his knucklebones to pay for the work.')
+    })
+  }
+  if(k==='maker'){
+    const pay=3+c.rank('craft')*2+c.trait('focus')
+    add('fix','Mend whatever they bring',cost({wood:1},'Earn '+pay+' coin and hear a local trade secret.'),()=>{
+      c.give('coin',pay);c.xp('craft',3);c.give('prPattern')
+      react(c,k,'A splitting wedge, a carved nutcracker, a running wheel for a dormouse, the false jaw of a mean old gelding. You remember the shape of the joint on the last one.')
+    })
+    add('teach','Teach them to do it themselves',{group,hours:4,hint:'They will keep a stock of timber here for you.'},()=>{
+      c.f.yards[c.at]=c.day-1
+      react(c,k,'By the end of the day you have hardly touched a tool. The queue has become a workshop. They offer you first cut of their timber.')
+    })
+  }
+  if(k==='loved'&&!c.f.closed[c.at]){
+    add('stay','Stay with old friends',{group,hours:3,hint:'Full health and food for the road. Leave a door open to you.'},()=>{
+      c.heal(c.maxHp);c.give('bread',3);c.f.shelter[c.at]=true
+      react(c,k,'Somebody got the story wrong. By the time you’ve straightened it out the sun has moved the width of a door across the yard.')
+    })
+    add('ask','Call in the debt',{group,hours:0,hint:'A gift worth '+(10+3*c.rank('heart'))+' coin. You can never visit this household again.'},()=>{
+      c.give('coin',10+3*c.rank('heart'));c.f.closed[c.at]=1
+      react(c,k,'Your host goes out, comes back with a bag tied at the neck with string and watches while you count out the money. The food’s gone cold.')
+    })
+  }
+  if(k==='traveller'){
+    add('teachway','Draw the coast from memory',cost({ink:1},'Sell the map. Its value grows with the places you have visited.'),()=>{
+      const n=Object.keys(c.state.seen).length
+      c.give('coin',Math.min(80,Math.floor(n/2)+4));c.xp('lore',2)
+      react(c,k,'You find yourself drawing in the bad parts first. Where the ship went down. Where you ran. The rest is filling in the distances between them.')
+    })
+    add('swap','Trade news of the roads',{group,hours:0,hint:'A guide for the next four public roads.'},()=>{
+      c.f.porters=4;react(c,k,'In exchange for telling the true depth of the fords you get an introduction to a company of runners.')
+    })
+  }
+}
+export function services(c,add){
+  if(c.f.shelter[c.at]&&!c.f.closed[c.at]&&c.hp<c.maxHp)add('house','Slip into a friendly house',{group:'Essentials',hint:'Full recovery.'},()=>{
+    c.heal(c.maxHp);c.log('Your friends keep watch while you sleep.')
+  })
+  if(c.f.yards[c.at]!=null&&c.f.yards[c.at]<c.day)add('timber','Collect the first cut',{group:'Essentials',hint:'Three wood from your pupils.'},()=>{
+    c.f.yards[c.at]=c.day;c.give('wood',3);c.log('Good straight grain from the very heart of the tree.')
+  })
+}
