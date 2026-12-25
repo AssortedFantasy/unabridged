@@ -2,6 +2,8 @@
 // partners from the Firkin and Pair. Children share the village clock.
 import {houses,age,alive,adults,person,closeness,join,traits,bond,clamp,act,menu,oneOf,can,note,record,jobName,trades,jobs,make,name,whereabouts} from './common.mjs'
 import {vacancy,ready} from './sim.mjs'
+import {phase} from './diary.mjs'
+import {privateScene,privacy,childWords} from './intimate.mjs'
 const home=act('Long Cottage')
 const parent=act('Around the table')
 const date=act('Walking out')
@@ -35,13 +37,13 @@ const lesson=[
   [['Arrange a place on a cart','The carrier has the good sense to pay a proper wage. The first letter you get has a picture of a waterfall on the back.','guile','proud'],['Ask to be shown the road','It takes you an hour to get your breath back at the top of the pass. From here the whole of Malt End would fit in a pocket.','heart','merry']],
   [['Hand over a set of tools','The little brass hasp on the chest snaps shut as well as it ever did. You have no idea what to do with the space under the stairs.','craft','shy'],['Offer a key to the cottage','You leave the key on the table, beside a stack of clean clothes. It’s gone in the morning. At midnight the familiar scrape of it in the lock.','heart','steady']]
 ]
-const phase=(f,p)=>stages.findLastIndex(([n])=>age(f,p)>=n)
 function household(f,p){
   const n=phase(f,p)
   return p.name+' · '+age(f,p)+' · '+stages[n][1]+' · '+jobName(p.trade)+' · Trust '+p.trust+' · '+(p.memories||[]).length+' shared memories.\n\n'+(!p.memories?.includes(n)?stages[n][2]:'You have a piece of this time in the book. '+(n<5?'The next chapter starts at '+stages[n+1][0]+'.':'A grown child can take up work, marry and have a family in the lane.'))
 }
 export function homeScene(c){
   const f=c.f
+  if(f.homeView==='private')return privateScene(c)
   if(!f.made.cottage)return 'The last house stands empty. A cat goes in and out by the hole where the lock should be. Put up the rent or do the repairs to make a home. You can share it with a partner or raise a family on your own.'
   if(f.homeView==='family'&&person(f,f.pupil))return household(f,f.people[f.pupil])
   if(f.homeView==='love'){
@@ -124,6 +126,7 @@ function foster(c,add){
 }
 function child(c,add,p){
   const f=c.f,n=phase(f,p),y=age(f,p)
+  childWords(c,add,p)
   if(!p.memories?.includes(n))lesson[n].forEach(([title,line,skill,kind],i)=>{
     parent(add,'parent'+i,title,'Remember this together. Shape temperament · '+kind+'.',()=>{
       ;(p.memories??=[]).push(n);p.nature=kind;bond(p,2);c.xp(skill,2)
@@ -184,6 +187,7 @@ export function homeActions(c,add){
     return
   }
   if(f.homeView){
+    if(f.homeView==='private')privacy(c,add)
     if(f.homeView==='family'&&person(f,f.pupil))child(c,add,f.people[f.pupil])
     if(f.homeView==='care')foster(c,add)
     if(f.homeView==='kitchen')kitchen(c,add)
@@ -194,6 +198,7 @@ export function homeActions(c,add){
   }
   const other=elsewhere(c),p=person(f,f.spouse)
   const view=(id,title,hint)=>home(add,id,title,hint,()=>{f.homeView=id;c.log(title+'.')})
+  if(p||f.widow)view('private',p?f.homecoming?'Talk about the journey':'Time alone with '+p.name:'Stand by the old coat','Promises, old loves and the time you spend away.')
   if(!p&&!f.other){
     if(other&&!f.walking)home(add,'invite','Invite '+other+' to keep house','Keep your other home. Share the cottage and plan for children.',()=>{
       f.other=other;note(c,'You leave a second key under a stone. At dusk two pairs of shoes stand side by side under the settle.',true)

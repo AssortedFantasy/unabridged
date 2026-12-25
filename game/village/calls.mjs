@@ -2,6 +2,8 @@
 // effects use the same undirected graph that chance meetings build up.
 import {houses,places,age,alive,adults,person,residents,name,edge,kin,closeness,join,traits,bond,clamp,act,menu,oneOf,can,known,note,record,whereabouts,timeline,description,jobName,trades,jobs,founders,weatherNow} from './common.mjs'
 import {vacancy,ready,compatible,engage,apart,wedding,work} from './sim.mjs'
+import {recognition,tutors} from './identity.mjs'
+import {rememberDate} from './diary.mjs'
 const call=act('House calls')
 const neighbours=act('Neighbours')
 const labour=act('Lessons and work')
@@ -155,17 +157,18 @@ function teaching(c,add,p){
     const [title,,, ,skill,,material,tag]=trades[k]
     const tool=oneOf(c,material,tag)[0]||material
     const mentor=alive(f).find(q=>q!==p&&(q.trade===k||q.last===k&&q.trade==='elder')&&q.trust>=2)
-    const amount=can(c,skill,skill==='craft'?'focus':skill==='lore'?'sight':skill==='heart'?'speech':'might')>=4||mentor||traits[p.nature][2]===k?2:1
+    const trade=tutors[c.job],show=trade?.[0]===k
+    const amount=show||can(c,skill,skill==='craft'?'focus':skill==='lore'?'sight':skill==='heart'?'speech':'might')>=4||mentor||traits[p.nature][2]===k?2:1
     const studied=p.study===k?p.lessons:0
     if(k===p.trade)return
-    labour(add,'teach'+k,title+' · '+(p.study===k?studied+'/4':'start'),'+'+amount+' lesson'+(amount===2?'s':'')+(mentor?' with '+mentor.name:'')+'. '+trades[k][9],()=>{
+    labour(add,'teach'+k,title+' · '+(p.study===k?studied+'/4':'start'),'+'+amount+' lesson'+(amount===2?'s':'')+(show?' by demonstration':mentor?' with '+mentor.name:'')+'. '+trades[k][9],()=>{
       p.study=k;p.lessons=clamp(studied+amount,0,8);p.studied=f.day;c.xp(skill)
-      c.log(p.name+' learns to work as a '+title+'. '+trades[k][9])
+      c.log(p.name+' learns to work as a '+title+'. '+(show?trade[1]:trades[k][9]))
       if(y>=18&&p.lessons>=4){
         work(f,p,k,2);c.mark('career','Helped a neighbour start a new trade')
         c.log('You hear the thump of a sign going up over the door. '+p.name+' has changed trades.')
       }
-    },{hours:2,cost:{[tool]:1},group:i<5?'Apprenticeships':'Other trades',disabled:p.studied===f.day?'One lesson a day':''})
+    },{hours:2,cost:show?{}:{[tool]:1},group:i<5?'Apprenticeships':'Other trades',disabled:p.studied===f.day?'One lesson a day':''})
   })
 }
 function moving(c,add,p){
@@ -188,10 +191,11 @@ export function doorActions(c,add){
     chatter(add,'cancel','Back to '+p.name,'',()=>{f.detail='';c.log('You come back to the door.')})
     return ({gift:gifts,pair:friends,visit:pair,trade:teaching,move:moving})[f.detail](c,add,p)
   }
+  rememberDate(c,add,p)
   addTalk(c,add,p,()=>{
     const y=age(f,p),bonus=can(c,'heart','speech')>=5
     chatter(add,'talk',y<4?'Sit by the cradle':'Talk to '+p.name,'Earn '+(bonus?2:1)+' trust. Once per day.',()=>{
-      c.log(first(f,p));p.spoken=f.day;bond(p,bonus?2:1);c.xp('heart')
+      c.log(!p.spoken&&recognition(c,p)||first(f,p));p.spoken=f.day;bond(p,bonus?2:1);c.xp('heart')
     },{disabled:p.spoken===f.day?'Already talked today':'',hours:1})
     const detail=(key,label,hint,disabled='')=>chatter(add,key,label,hint,()=>{f.detail=key;f.filter=0;c.log(label+'.')},{disabled})
     detail('gift','Offer a gift','Favourite · '+traits[p.nature][3]+'.')

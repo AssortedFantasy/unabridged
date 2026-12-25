@@ -3,6 +3,7 @@
 // reserve, then neighbours can change jobs. Fates have no shared RNG cost.
 import {season,weather} from '../weather/climate.mjs'
 import {bornAtHome} from './home.mjs'
+import {farewell} from './intimate.mjs'
 import {open,age,alive,adults,person,closeness,join,edge,kin,houses,trades,traits,jobs,jobName,make,record,pick,roll,name,clamp,days,residents} from './common.mjs'
 export const room=(f,h)=>h===6?(f.made.cottage?2+(f.made.loft?2:0):0):4+(f.made.homes?1:0)
 export const vacancy=(f,h)=>room(f,h)-residents(f,h).length
@@ -78,6 +79,7 @@ function loss(c,p){
   else f.fund+=p.money-share
   f.lost++;p.dead=f.day;p.lastAge=age(f,p)
   if(f.spouse===p.id){
+    farewell(f,p)
     f.spouse=0;f.widow=p.name
     c.mark('widowed','Kept the house after a spouse died')
     record(f,'The hook by your door still holds '+p.name+'’s coat.',true)
@@ -146,7 +148,7 @@ function economy(c,at){
     if(!t||p.illness||p.grief>=5)continue
     const wage=t[8]+Math.floor(p.rank/2)+(f.rule==='work'?1:0)+(f.made.shop?1:0)
     const charge=Math.min(wage,f.rate)
-    tax+=charge;p.money+=wage-charge;worked++
+    tax+=charge;p.money+=wage-(f.cover?0:charge);worked++
     if(p.trade==='malt'||p.trade==='mud'||p.trade==='hawk')total+=2
     if(!f.jobs[p.trade])f.jobs[p.trade]=0
     const extra=Number(c.done('village:union'))+Number(p.trade==='malt'&&c.done('village:cooper'))+Number(p.trade==='watch'&&!!f.flags.company)
@@ -172,7 +174,8 @@ function economy(c,at){
   const empty=adultsHere.filter(p=>p.trade==='none'&&f.day-(p.hired||0)>=14)
   if(empty.length)work(f,empty[0],demand[0]||traits[empty[0].nature][2])
   if(f.rule==='work'&&f.fund>0)f.fund=Math.max(0,f.fund-worked)
-  f.receipts.unshift('Day '+f.day+' · '+worked+' worked. Rates +'+tax+', rents +'+paid+', food +'+total+' / −'+need+'.')
+  f.receipts.unshift('Day '+f.day+' · '+worked+' worked. Rates +'+tax+(f.cover?' (guaranteed)':'')+', rents +'+paid+', food +'+total+' / −'+need+'.')
+  if(f.cover)f.cover--
   if(f.receipts.length>5)f.receipts.pop()
   if(f.day%14===0){
     const h=f.damage.indexOf(Math.max(...f.damage))

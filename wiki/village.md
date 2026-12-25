@@ -8,7 +8,17 @@ From **Brackenford Green**, go to **Malt End** behind the bakehouse. You can loo
 
 Your first day with the book is local day 1. Every world midnight advances the lane one day. A year lasts 56 days. **Spend time here** shows approaching births, banns and last illnesses. A season or a year takes two selections to confirm. **These skips pass time in every adventure.** You can return to the lane by the same road at any point.
 
+Pick **Next known event** to stop on the morning of a date already in the book. Mark one neighbour’s page when visiting to include their birthdays. Partners and children are followed automatically. If the dates differ, you can also skip straight to your next family date or a child’s next chapter. Longer waits show which chapters are about to close. A new illness, match or pregnancy can arise in the meantime.
+
+Ask for letters under **Spend time here** to put the next family date in your journal. After three days away you can send a postcard to the marked person, your spouse or a child, in that order. A copyist, outrider, keeper of open doors or friend of the woodland post can send it without ink. An absence of four weeks without a letter can cost a loved one trust.
+
 **Read the family book** for recent changes. It keeps 40 family events, 25 everyday entries and 24 graves. Visit the stones to claim a legacy or arrange a funeral. Near the end of a life, relief at home buys a little more time. Death is permanent. If you want to hear Ada Soot’s story in person, open **the clerk’s box** early.
+
+### Your own entry
+
+You can work here without making a public entry. **Make your own entry** lets you stand under your name, seal the page or use a different history. An open record can bring both allies and objections. A different history can clash with a public story at the Firkin or attract questions after five further deeds. Return to the entry to explain yourself. Sealing keeps your reputation out of votes.
+
+When down to 2 coin or less, you can request a 6 coin advance if the funds are there. With at least 25 coin you can spend 16 to guarantee four settlements. Workers keep their rates and the common purse still receives them.
 
 ### The neighbours
 
@@ -22,6 +32,8 @@ Unattached adults outside the same family and within eighteen years of each othe
 
 Start lessons from age 10 with trust 1. Four lessons change an adult’s trade. Two in the same trade before age 18 guide a child’s choice. Starting over loses previous lessons. A mentor in the trade at trust 2, a natural aptitude or the relevant skill and trait at 4 doubles a lesson. Most people retire at 70.
 
+Each [calling](path.md) has a trade you can teach by demonstration for two lessons without supplies. Check your entry for the trade and a chance to give a public demonstration once per calling.
+
 ### Keeping house
 
 Visit **Long Cottage** to lease it for 8 coin or do the repairs with two wood and a cloth. Two beds are available for family. Build a loft for two more. A meal takes a main ingredient and optional seasoning. A seasoned meal leaves dinners you can pack for the road.
@@ -29,6 +41,10 @@ Visit **Long Cottage** to lease it for 8 coin or do the repairs with two wood an
 Court an adult neighbour at trust 3. Take three different outings on separate days and reach trust 6 to propose. Bring a loaf and a cloth and leave room for any dependent children. You can also invite an established partner from another adventure. You can welcome a child from the parish on your own. With a partner you can plan for a baby in 21 days.
 
 Visit your children at ages 0, 3, 6, 10, 14 and 18 to start a new chapter each time. Earlier choices shape temperament. Missed chapters stay in the past. A grown child can work, move away and start a household. Use **Visit** on the child’s page for ordinary house calls, lessons and gifts.
+
+You can name a child before age 3. Tell them your own story between 6 and 18 and ask what they remember after they come of age. They may want a different trade.
+
+With a spouse from the lane, spend time alone in the cottage to agree on an optional return date of 7, 14 or 28 days. Leaving and coming back the same day doesn’t count. Keep a date for 1 trust or miss it for a loss of 2. Three kept dates earn the **Needle of the little clock**. After a week away, talk about your journey at the cottage.
 
 ### The common purse
 

@@ -28,3 +28,15 @@ tests.push(
 )
 
 
+const labourer=['path:past','path:pastmill','path:traincraft','path:takejoin']
+const voyage=['go:green','rest','rest','rest','go:villageEnd']
+tests.push(
+  {name:'A different name at the Firkin',steps:[labourer,'go:innTap','inn:old',{id:'inn:denypast',answer:'Giles'},'go:inn',start,local('entry sign show'),{id:'village:correct',answer:'Give both names if anybody asks.'}],check:c=>c.f.reform&&c.f.jobs.smith===1&&c.f.sign===c.name},
+  {name:'Learning by demonstration',steps:[labourer,start,local('register see9 talk trade teachsmith lane time pass1 lane register see9 trade teachsmith')],check:c=>c.f.people[9].trade==='smith'&&c.has('iron')},
+  {name:'The first due date',steps:[start,local('time firstDate firstDate')],check:c=>c.f.day===10&&c.done('village:birth')},
+  {name:'Kept dates',steps:[beginHouse,outing,local('private agree7'),voyage,voyage,voyage],check:c=>c.f.kept===3&&c.has('villageNeedle')},
+  {name:'A letter from the road',steps:[beginHouse,outing,local('lane time notify lane home'),'go:green','go:market','buy:ink',Array(21).fill('rest'),{id:'village:postcard',answer:'I think of you at the market.'},'go:green','go:villageEnd',local('private waitUp showLetter')],check:c=>c.f.box.length===1&&c.f.lastSent>0},
+  {name:'Household name and first chapter',steps:[start,local('home rent care foster1 family17'),{id:'village:nameChild',answer:'Evergreen'},local('parent0 rooms lane time homeDate homeDate lane home family17 parent1')],check:c=>c.f.people[17].name==='Evergreen'&&c.f.people[17].memories.join()==='0,1'},
+  {name:'A child tells it differently',steps:[start,local('home rent care foster16 family17 fable rooms lane time chapterDate chapterDate lane home family17 askChild leaveIt')],check:c=>c.f.people[17].choice==='self'}
+)
+

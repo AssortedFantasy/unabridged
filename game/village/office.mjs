@@ -2,6 +2,7 @@
 // No pledge counts after that voter dies. Week-end production lives in sim.
 import {houses,age,alive,adults,name,traits,person,closeness,join,bond,clamp,act,menu,oneOf,can,note,record,jobName,trades,jobs} from './common.mjs'
 import {vacancy,incoming} from './sim.mjs'
+import {standing} from './identity.mjs'
 const desk=act('Ratepayers')
 const floor=act('On the floor')
 const yard=act('Common works')
@@ -52,7 +53,7 @@ const issue=(f,k)=>projects[k]?.[0]||rules[k]?.[0]||(k==='up'?'Raise the rate':'
 function score(c,p){
   const f=c.f,k=f.ballot,project=projects[k]
   const rule=rules[k]
-  let mood=-1+Math.floor(p.trust/2)+(f.pitch[p.id]||0)
+  let mood=-1+Math.floor(p.trust/2)+(f.pitch[p.id]||0)+standing(c,p)
   if(project){
     if(project[2]===p.trade)mood+=3
     if(project[7]==='roof'&&f.damage[p.h])mood+=2

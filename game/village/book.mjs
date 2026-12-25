@@ -1,4 +1,5 @@
 import {age,alive,adults,person,bond,act,menu,name,known,jobName,can,note} from './common.mjs'
+import {planner,planScene,timely} from './diary.mjs'
 const book=act('Family book')
 export function account(c){
   const f=c.f,n=f.bookView==='news'?f.news:f.book
@@ -48,14 +49,16 @@ export function calendar(c){
     ...(p.due?[p.name+' · expects a child on day '+p.due]:[]),
     ...(p.suit&&p.id<p.suit?[p.name+' and '+name(f,p.suit)+' · banns day '+p.date]:[])
   ])
-  return 'Local day '+f.day+' · Year '+(1+Math.floor((f.day-1)/56))+'. One year is 56 days. This passes real time everywhere, including journeys, debts and any deadlines. People will age and die. The book keeps 40 family events and 24 graves.\n\n'+(next.join('\n')||'The next fortnight looks quiet.')
+  return 'Local day '+f.day+' · Year '+(1+Math.floor((f.day-1)/56))+'. One year is 56 days. This passes real time everywhere, including journeys, debts and any deadlines. People will age and die. The book keeps 40 family events and 24 graves.\n\n'+(planScene(c)||next.join('\n')||'The next fortnight looks quiet.')
 }
 export function timeActions(c,add){
   const f=c.f
+  planner(c,add)
   for(const [label,n] of [['A day',1],['A week',7],['A season',14],['A year',56]]){
     const long=n>=14
-    book(add,'pass'+n,label+' in the lane','Advance '+n+' days everywhere. '+(long?'Confirm first.':'Until day '+(f.day+n)+'.'),()=>{
-      if(long&&f.skip!==n){f.skip=n;c.log('Spending '+n+' days here takes you to village day '+(f.day+n)+'. Choose the same length again to commit. Other adventures will see this time pass too.');return}
+    book(add,'pass'+n,(f.skip===n?'Confirm · ':'')+label+' in the lane','Advance '+n+' days everywhere. '+(long?'Review dates first.':'Until day '+(f.day+n)+'.'),()=>{
+      f.waitDay=0;f.watchFor=''
+      if(long&&f.skip!==n){f.skip=n;c.log('Spending '+n+' days here takes you to village day '+(f.day+n)+'. Choose the same length again to commit. Other adventures will see this time pass too. '+timely(c,n));return}
       f.skip=0;c.log(n===1?'You spend a day doing the work that never makes the book.':n===7?'A week of fires to be laid and accounts to be kept.':n===14?'The face at the window that greets you every morning is becoming familiar.':'Four times the light changes in the lane. You see a child you used to carry running errands all alone.')
     },{hours:long&&f.skip!==n?0:24*n,group:'Spend time'})
   }
