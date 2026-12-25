@@ -59,7 +59,7 @@ export function worker(i,dest,genes=[]){
 export const start=()=>({
   bin:{dew:3,leaf:3,grit:2,silk:1,cap:0,pearl:0},
   workers:[worker(0,'dew'),worker(1,'leaf'),worker(2,'grit')],strains:['sack','wing','iron'],brood:null,
-  resources:[6,6,6,6],clock:0,alarm:0,flag:false,patrol:0,marks:[],menu:'home',slot:0,row:0,crib:[],
+  resources:[6,6,6,6],clock:0,alarm:0,plunder:0,flag:false,patrol:0,marks:[],menu:'home',slot:0,row:0,crib:[],
   buildings:{},jobs:[],record:[],field:{},beasts:{},herd:[],deals:[],stamp:[],miles:0,parcels:[],
   hunt:null,race:null,echoes:[],ridge:0,wind:0,notes:[],notesDone:[],lift:[],next:0
 })

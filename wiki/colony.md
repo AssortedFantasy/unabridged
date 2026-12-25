@@ -12,6 +12,8 @@ Dill, Parcel and Eight start on dew, leaf and grit. March twice to get the first
 
 Under **Lay scent trails**, select a column. Each free worker reads up to five rules from the top and executes the first match. **Add a rule at the top** to try a condition before the starting Always rule. Anything below Always is blocked. The shortcuts for gathering a single good replace the whole list. Molting preserves it.
 
+**Copy another column’s rules** gives the selected worker an independent copy. Check the source program before replacing the old one. Loads, injuries, traits and the place in the roll stay with each worker.
+
 - Workers act in roll order. Later ones see earlier deliveries, guard orders and changes to the red flag immediately. The flag stays as you left it.
 - Gathering normally uses one watch out and one home. Returning and resting workers skip their programs. Glass wings allow same-watch delivery except in rain, at a cost of one carrying space.
 - Production happens at home in one watch. A matching recipe with missing ingredients wastes that watch. Use **Can garden** or **Can distil** to avoid this.
@@ -24,6 +26,8 @@ Use **Read the next four watches** in the scent trails or freight office to see 
 Your [past and calling](path.md) affect the same scent orders. A siege veteran’s first guard adds two shields. A millwright gets one extra unit from the first successful recipe after a guard order. An explorer earns a grit for landing two different kinds of cargo in a watch. A character who lost the harvest brings in dew with leaf whenever dew falls below four.
 
 With the red flag up, waiting workers in a wedding singer’s colony add two defence each. The disgraced clerk can hide the stores from a raid with that flag. After eight recorded deeds, put your name on the cloth at the aperture to raise or lower the flag directly before a march.
+
+The hospital contract checks for stolen goods. A breach can still injure a worker when the supplies are safe. Moving day requires keeping raiders outside altogether.
 
 Check Sixpence for your trade’s current effect before taking a contract. A joiner pays one less leaf per batch, a river guide returns every load immediately in rain, and a maker of small hours hatches a cocoon in one watch. The forecast includes your calling.
 

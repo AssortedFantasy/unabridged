@@ -7,7 +7,7 @@ import {aftermath,signature,baker} from './senses.mjs'
 const commissions=[
   ['Build the dry road','Bring back at least 6 grit in four watches.',{grit:6},{wood:4,rope:1},
     'The road opens with a race between two old men on sledges. A week later the winner is still trying to stop.'],
-  ['A hospital in the rain','Add at least 4 caps without losing stores to raiders.',{cap:4,safe:1},{herb:5,cloth:3},
+  ['A hospital in the rain','Add at least 4 caps without losing stores to raiders.',{cap:4,intact:1},{herb:5,cloth:3},
     'They hang the caps on their stalks from a beam over each bed. Even in a downpour the patients are dry.'],
   ['The widow’s dowry','Finish with the red flag raised. Add 3 silk and 2 dew.',{flag:1,silk:3,dew:2},{coin:12,ink:2},
     'The silk comes down in long bolts, each one of them marked with a little red flag. The widow will go into business for herself.'],
@@ -17,7 +17,7 @@ const commissions=[
     'One by one, the little houses go trundling by. There are hoots from every window. You have moved a whole town.']
 ]
 function audit(f,i,draft){
-  const values={safe:Number(draft.alarm===f.alarm),flag:Number(draft.flag),quiet:Number(!draft.flag),trips:draft.miles-f.miles}
+  const values={safe:Number(draft.alarm===f.alarm),intact:Number(draft.plunder===f.plunder),flag:Number(draft.flag),quiet:Number(!draft.flag),trips:draft.miles-f.miles}
   return Object.entries(commissions[i][2]).map(([k,v])=>[k,values[k]??(draft.bin[k]-f.bin[k]),v])
 }
 function freight(c,add){

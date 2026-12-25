@@ -10,6 +10,8 @@ const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right
 const feather=['go:green','flora:look','flora:groups','flora:groupanimal','flora:pickFeather',start.slice(1)]
 const resin=['go:green','go:woods','flora:look','flora:pickPitch','go:green',start.slice(1)]
 export default [
+  {name:'The clerk hides hospital stores but cannot prevent the injury',steps:['path:past','path:pastcell',start,p('trade crumb crumb back orders col0 autocap col1 line0 rewrite ifany dosignal back contracts job1')],check:c=>c.f.alarm===1&&!c.f.plunder&&c.f.workers[0].rest===1&&c.has('herb',5)},
+  {name:'A copied trail survives editing the original',steps:[start,p('orders col0 defend col1 copy from0 all col0 autogrit run1')],check:c=>c.f.workers[0].load.k==='grit'&&c.f.workers[1].load.k==='dew'&&c.f.workers[1].rules[0][0]==='weak'},
   {name:'Read the whole roll',steps:[start,p('orders col0 first ifclear dosignal all forecast4 run4')],check:c=>c.f.clock===4&&c.f.flag&&c.f.workers[0].rules[1][1]==='dew'&&c.state.log.some(x=>x.text.startsWith(c.f.record.slice().reverse().join('\n\n')+'\n\nForecast stores'))},
   {name:'Bread from the new throne',steps:[mint,p('thread works cookcap cookcap back queen bake back run4 works cookcap cookcap cookcap back queen bake')],check:c=>c.f.ovenDue===8&&c.has('bread',2)},
   {name:'The last spring',steps:[mint.slice(0,8),p('restore ladder queen swarm shed back run1')],check:c=>c.has('colonySkin')&&c.done('colony:swarm')&&c.f.miles===3},

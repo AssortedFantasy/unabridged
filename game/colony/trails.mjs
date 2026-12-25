@@ -106,6 +106,7 @@ export function pulse(f,c) {
       const key=goods.slice(0,4).sort((a,b)=>f.bin[b]-f.bin[a])[0]
       const n=t.past==='cell'&&f.flag?0:Math.min(3,f.bin[key])
       f.bin[key]-=n
+      f.plunder+=n
       const w=f.workers[f.alarm%f.workers.length]
       if(t.job!=='hand')w.rest=1
       f.alarm++
@@ -201,7 +202,7 @@ export function open(c,add){
 export function labScene(c){
   const f=c.f
   const w=f.workers[f.slot]
-  if(['column','edit','test','job'].includes(f.menu))return w.name+' · '+hint(w)+'\n\n'+ruleList(w)+
+  if(['column','edit','test','job','copy'].includes(f.menu))return w.name+' · '+hint(w)+'\n\n'+ruleList(w)+
     (f.menu==='job'?'\n\nIf '+cond[f.when][0].toLowerCase()+'…':'')
   if(f.menu==='orders')return 'First match runs. A trip uses two actions including return. The red flag persists between watches. Guard orders count only on the raid watch.\n\n'+marchScene(f)
   if(f.menu==='record')return f.record.join('\n\n')||'No watches yet. Ring the bell to send the columns out.'
@@ -226,6 +227,7 @@ export function lab(c,add){
   }
   if(f.menu==='column'){
     turn('all','All columns','orders','The order of work is the order of the roll.')
+    turn('copy','Copy another column’s rules','copy','Whose trail should '+w.name+' follow?',{hint:'Review a whole program before replacing this one. Loads and traits stay with each worker.'})
     w.rules.forEach((r,i)=>turn('line'+i,(i+1)+'. '+describe(r),'edit','A dot of oil marks this line.',{},()=>f.row=i))
     if(w.rules.length<5){
       if(w.rules.length)turn('first','Add a rule at the top','test','Choose a higher priority scent.',{hint:'Check this before all existing rules.'},()=>f.row=-1)
@@ -240,6 +242,12 @@ export function lab(c,add){
     })
     for(const k of goods)turn('auto'+k,'Always gather '+k,'orders','One straight trail. '+jobs[k]+'.',{group:'Replace all rules',hint:jobs[k]},()=>w.rules=[['any',k]])
     if(w.rules.length<5)turn('defend','Prepend a guard rule','orders','Whenever the gates are short, '+w.name+' will stand guard if at home.',{group:'Shortcuts',hint:'First priority when a raid is due and defence is short.'},()=>w.rules.unshift(['weak','patrol']))
+  }
+  if(f.menu==='copy'){
+    turn('keep','Keep current rules','column','The trail stays as it is.')
+    f.workers.forEach((v,i)=>{
+      if(i!==f.slot)turn('from'+i,'Replace with '+v.name+'’s rules','column',w.name+' follows a separate copy of '+v.name+'’s trail.',{hint:ruleList(v)||'No rules. This column will wait.'},()=>{w.rules=structuredClone(v.rules)})
+    })
   }
   if(f.menu==='edit'){
     turn('rewrite','Change condition and order','test','You clear a space to write.')
