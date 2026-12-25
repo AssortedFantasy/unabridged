@@ -36,6 +36,14 @@ Each season lasts six days. A migrating shoal travels one bank every eight hours
 
 A ribbon opens the champion rematch in its season. Four regular ribbons give Mother of Rivers, which draws fish closer as you pay out, and Penny’s ice bell for free chumming.
 
+### Whole catches
+
+Choose **Pack whole in ice** to carry a named fish. The gutting board on any bank buys whole catches, paying more far from the fish’s native waters. Serve soup once a day for an extra four coins and two loaves. Sell whole at all nine reaches for a Net maker’s apron.
+
+Fillet for bones and fish. Species sized at least 50 cm on the cast list also yield leather, as do smaller fish with Blade 5. Two leathers and an oil make waders that eliminate the health cost of wading. Two bones make a bodkin. Equip it for Focus 2 and an extra correction. Reduce oily fish for oil and isinglass or cure migrants and four-star or better catches for roe.
+
+Spare materials such as a feather, silk or a piece of hardwood can replace a tackle recipe. The weather ashore also affects fishing. Wind of at least 3 aloft lifts a kite even when the river is still. In fog ashore, Lore and Sight totalling 4 start you two paces closer.
+
 ## Connections
 
 The folding coracle from [Candle Fen](fen.md) gives immediate survey boat access. Restoring the lost tributary [under the Delve](deep.md) brings the Drowned vicar to both the Cut and the mill. [Rue’s woodcutters](core.md) can bring Scrumpers to the Chair and Willows or help with the bottom post. Opening the glass loach run in the mountains lets you fish for them at the Chair and the Fold throughout the year.

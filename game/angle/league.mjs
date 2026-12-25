@@ -1,5 +1,6 @@
 import {bank,event,turn,season,where,route,fish,runs,migration} from './river.mjs'
 import {award,known} from './tackle.mjs'
+import {whole} from './creel.mjs'
 
 // Catch measurements in cm count whether released, tagged or kept.
 // Runs last 16 hours from the starting gun, even if the season changes.
@@ -143,7 +144,7 @@ function entry(f,x){
   const r=f.book[x.id]
   return x.name+' · '+(r?r.n+' landed, best '+r.len+' cm at '+where(r.i)+'. '+x.text:'No record.')
 }
-export function record(c,x,b,keep,dir){
+export function record(c,x,b,keep,dir,intact=false){
   const f=c.f, k=x.id,old=f.book[k]
   f.book[k]={n:(old?.n||0)+1,len:Math.max(old?.len||0,b.len),i:!old||old.len<b.len?b.i:old.i}
   const n=Object.keys(f.book).length
@@ -162,7 +163,8 @@ export function record(c,x,b,keep,dir){
   if(dir)f.tags[k]={i:b.i,at:c.hour,dir,len:b.len}
   if(keep){
     f.empty[k]=c.hour+(f.beds[b.i]?3:9)
-    c.give('fish',meat(b));c.log('You pack '+meat(b)+' fish for the road. The shoal scatters.')
+    if(intact){c.give(whole(x));c.log('The whole catch goes into the ice drawer. Use the gutting board at any reach. The shoal scatters.')}
+    else {c.give('fish',meat(b));c.log('You pack '+meat(b)+' fish for the road. The shoal scatters.')}
   }else{
     f.freed[k]=(f.freed[k]||0)+1
     c.log(dir?'The notch in the ring points '+(dir===1?'downriver.':'upstream.'):'You support it in the current until it takes its own weight.')

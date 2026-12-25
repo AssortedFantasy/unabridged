@@ -1,4 +1,5 @@
 import {bank,bait,fish,lane,water} from './river.mjs'
+import {sky} from './creel.mjs'
 
 // All patterns are reusable, including the worm (a strip of dyed hide).
 export const rods={
@@ -77,6 +78,16 @@ export function tackle(c,add){
   }
   if(!Object.hasOwn(parts,f.tab))return
   const k=f.tab
+  const swaps={fly:{p:'metal',f:'feather',d:'grain',l:'bait',s:'dye',b:'brass'},line:{silk:'silk',braid:'fiber'},rod:{yew:'hardwood',cane:'reed'}}
+  for(const [id,tag] of Object.entries(swaps[k]||{})){
+    if(known(f,id))continue
+    const item=c.tagged(tag).find(t=>!c.wears(t)&&!['fish','bread','iron','ore'].includes(t))
+    if(!item)continue
+    add('adopt'+id,'Adapt '+c.item(item).name+' to '+parts[k][id][0],{group:'Field materials',cost:{[item]:1},hint:parts[k][id][1]},()=>{
+      award(c,id,'The maker’s stamp is different but the set is just the same.')
+      f.tab=k==='fly'?'':'box'
+    })
+  }
   for(const [id,[name,hint,cost]] of Object.entries(parts[k])){
     const own=known(f,id)
     if(!own&&!cost)continue
@@ -115,9 +126,10 @@ export function start(c,x,tag=false){
   const b=f.battle={id:x.id,i,len:length,tag,beat:c.rand(x.moves.length),step:0,
     range:2+x.diff+f.lane+(f.line==='braid'?1:f.line==='silk'?-1:0)-(f.cast==='ford'?2:0),
     vim:x.diff*2+Number(length>x.sz)+Number(f.cast==='kite')-Number(c.rank('wild')>=5),
-    max,t:Math.ceil(max/2),charges:rods[f.rod][3]+Number(f.cast==='mirror')+Number(c.rank('craft')>=6),
+    max,t:Math.ceil(max/2),charges:rods[f.rod][3]+Number(f.cast==='mirror')+Number(c.rank('craft')>=6)+Number(c.trait('focus')>=2),
     drag:f.reel==='drag',fast,repeat:f.rod==='minute',cut:f.cast==='kite'}
   if(f.cast==='kite')b.len+=Math.ceil(x.sz*.1)
+  if(sky(c).fog&&c.trait('sight')+c.rank('lore')>=4)b.range=Math.max(0,b.range-2)
   if(f.broth>c.hour)f.broth=0
   if(f.scentAt===i&&f.scent>c.hour)f.scent=0
   f.tab=''
@@ -198,8 +210,8 @@ export function method(c,add){
   const f=c.f,a=water(c)
   for(const [k,label,hint,need] of [
     ['shore','From the bank','Cast with the local conditions.',''],
-    ['ford','Wade upstream','Start two paces closer. Costs 2 health each cast.',a.fast&&!f.stakes?'Lay a safety cable for fast water':''],
-    ['kite','Fly a kite','Ignore lane in wind. +10% length, one life-saving cut. Fish starts stronger.',!f.kite?'Build a fishing kite':!a.wind?'Wait for wind':''],
+    ['ford','Wade upstream','Start two paces closer. Costs 2 health unless wearing oilskin waders.',a.fast&&!f.stakes?'Lay a safety cable for fast water':''],
+    ['kite','Fly a kite','Ignore lane in wind. +10% length, one life-saving cut. Fish starts stronger.',!f.kite?'Build a fishing kite':!a.wind&&sky(c).wind<3?'Wait for wind':''],
     ['mirror','Fish the reflection','Fish by night as if by day or by day as if by night. Extra correction.',!f.mirror?'Silver a bowl':''],
     ['bait','Walk a decoy','Use any fly. The decoy drinks one oil a cast.',!f.decoy?'Carve a swimming decoy':''],
     ['tunnel','Fish under the ice','Draw fish from other times of year through the cold.',!f.borer?'Buy an ice screw at the Eye':'']

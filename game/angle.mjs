@@ -9,7 +9,9 @@ import {standing,league,ledger,visitors,record,meat,result} from './angle/league
 
 import tests from './angle/tests.mjs'
 import {names,hooks,people,detail} from './angle/people.mjs'
+import {board,offer,stockItems,sky} from './angle/creel.mjs'
 const items={
+  ...stockItems,
   angCompass:{name:'Warden’s compass',desc:'A brass wind rose with nine petals. Use the survey boat along the Orr.'},
   angBell:{name:'Penny’s ice bell',desc:'Proof of four ribbons on the Orr. The big fish hear this too. Free chum at any bank.'},
   angBook:{name:'Fishes of the Western Water',desc:'Fifty-eight plates and a portrait. Read extracts at any bank of the Orr.'},
@@ -19,14 +21,14 @@ const items={
 function init(){
   return {tab:'',begun:false,rod:'hazel',line:'twine',reel:'finger',fly:'w',cast:'shore',lane:0,
     made:['hazel','twine','finger','w'],rigs:[null,null],book:{},tags:{},empty:{},freed:{},beds:{},
-    battle:null,match:null,ribbons:[],gold:[],scent:0,broth:0,lift:0,gate:'',post:0}
+    battle:null,match:null,ribbons:[],gold:[],scent:0,broth:0,lift:0,gate:'',post:0,cutPage:0,houses:{}}
 }
 function stockStatus(c,x,i,tag){
   const f=c.f,h=c.hour,a=water(c,i,h)
   if(!tag&&f.empty[x.id]>h)return 'Spooked for '+(f.empty[x.id]-h)+'h'
-  if(f.cast==='ford'&&c.hp<=2)return 'Heal or leave the water'
+  if(f.cast==='ford'&&c.hp<=2&&!c.wears('angWader'))return 'Heal or leave the water'
   if(f.cast==='ford'&&a.fast&&!f.stakes)return 'Need safety cable or leave the water'
-  if(f.cast==='kite'&&!a.wind)return 'No wind. Change technique'
+  if(f.cast==='kite'&&!a.wind&&sky(c).wind<3)return 'No wind. Change technique'
   if(tag||feeding(c,x,i))return ''
   if(f.cast==='mirror'&&['day','night'].includes(x.when))return ''
   if(f.cast==='tunnel'&&['ice','hay','cider','hoar','thaw'].includes(x.when))return ''
@@ -47,12 +49,12 @@ function fishing(c,add){
   const tagged=visitors(c).map(k=>found(c,fish[k],true))
   for(const {x,tag,fly,why} of [...tagged,...seen]){
     const food=[...x.food].map(k=>bait[k]).join(' or ')
-    const hint=(tag?'Follow ring. ':'')+lane[x.swim]+' · '+food+' · '+needs[x.when]+'. '+(why?'':matchName(f,x,fly))+(f.book[x.id]?' Best '+f.book[x.id].len+' cm.':'')
+    const hint=(tag?'Follow ring. ':'')+lane[x.swim]+' · '+food+' · '+needs[x.when]+'. '+(why?'':matchName(c,x,fly))+(f.book[x.id]?' Best '+f.book[x.id].len+' cm.':'')
     const label=(tag?'Ring · ':'')+x.name+' · '+x.sz+' cm '+'★'.repeat(x.diff)
     add((tag?'ring':'hook')+x.id,label,{hours:1,disabled:why,group:tag?'Ring fish':'Cast for a fish',cost:f.cast==='bait'?{oil:1}:{},hint},()=>{
       f.fly=fly
       if(f.cast!=='kite')f.lane=x.swim
-      if(f.cast==='ford')c.hurt(2)
+      if(f.cast==='ford'&&!c.wears('angWader'))c.hurt(2)
       start(c,x,tag)
     })
   }
@@ -64,8 +66,8 @@ function fishing(c,add){
     c.log('A number of the smaller fish make off in haste.')
   })
 }
-function matchName(f,x,k){
-  return (k===f.fly?'Cast with ':'Switch to ')+bait[k]+(f.cast==='ford'?' (2 health)':'')+'.'
+function matchName(c,x,k){
+  return (k===c.f.fly?'Cast with ':'Switch to ')+bait[k]+(c.f.cast==='ford'&&!c.wears('angWader')?' (2 health)':'')+'.'
 }
 function reading(c,add){
   const f=c.f,i=bank(c),m=migration(c)
@@ -103,6 +105,7 @@ function reading(c,add){
 }
 function net(c,add,b){
   const x=fish[b.id]
+  add('ice','Pack whole in ice',{hours:0,hint:'A named fish for sale, filleting and crafts. Spooks the shoal.'+result(c,b,false)},()=>record(c,x,b,true,0,true))
   for(const [id,label,dir] of [['free','Let it swim',0],['up','Ring it · upstream',-1],['down','Ring it · downstream',1],['keep','Dress for '+meat(b)+' fish',0]]){
     if(dir&& (b.i+dir<0||b.i+dir>8))continue
     const keep=id==='keep'
@@ -118,13 +121,15 @@ function scene(c){
   if(b)return target(f,b)?fish[b.id].name+' · '+b.len+' cm · '+b.step+' beats. Measure before leaving or passing time.':fightScene(f)
   const details={
     '':'The Orr, east to west · '+route.map((id,j)=>j===i?'['+where(j)+']':where(j)).join(' — '),
-    cast:'Pick a fish to set the depth and cast. If needed you’ll switch to a suitable lure you own. First bait listed gives +5% size. Stars show difficulty. '+places[c.at].water,
+    cast:'Pick a fish to set the depth and cast. If needed you’ll switch to a suitable lure you own. First bait listed gives +5% size. Stars show difficulty. '+places[c.at].water+(f.tab==='cast'&&sky(c).fog?' Fog ashore. Lore + sight 4 starts two paces closer.':'')+(f.tab==='cast'&&sky(c).wind>=3?' Wind aloft can lift a kite.':''),
     read:'The Orr runs west. Seasons last six days each. Half-light favours big fish, as does rain.',
     box:'Rods set the number of corrections. Tension normally runs from 1 to 6.',
     style:'Your choice lasts until changed.',
     league:'One match at a time, any bank. Report here to close it, even after time runs out.',
     ledger:Object.keys(f.book).length+'/'+Object.keys(fish).length+' drawn. '+Object.keys(f.freed).length+' species released.',
-    folk:f.tab==='folk'?detail(c):''
+    folk:f.tab==='folk'?detail(c):'',
+    board:'Choose “Pack whole in ice” in the net. Buyers pay for distance from home. Sold at '+Object.keys(f.houses).length+'/9 ports. Brush shelters let you collect fry.',
+    cut:f.tab==='cut'&&fish[f.cutting]?offer(c,fish[f.cutting]):''
   }
   return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],standing(c)].filter(Boolean).join('\n\n')
 }
@@ -143,6 +148,7 @@ function actions(c,add){
   if(!f.tab){
     menu(c,add,'cast','Fish this bank','Choose a target. A red worm will work almost anywhere.')
     menu(c,add,'box','Tackle box','Build rods, lines, lures and reels. Save outfits.')
+    menu(c,add,'board','Gutting board','Whole catch, fish crafts and fry.')
     menu(c,add,'read','River chart','Forecast, local species and run times.')
     menu(c,add,'ledger','River book · '+Object.keys(f.book).length+'/'+Object.keys(fish).length,'Read records and track tagged fish.')
     menu(c,add,'league',f.match?'Match stewards':'Seasonal regatta',standing(c)||'Fish for a ribbon anywhere. Free entry.')
@@ -154,6 +160,7 @@ function actions(c,add){
     if(f.tab==='league')league(c,add)
     if(f.tab==='ledger')ledger(c,add)
     if(f.tab==='style')method(c,add)
+    if(['board','cut'].includes(f.tab))board(c,add)
     if(f.tab==='folk')people(c,add)
     if(f.tab==='boat')route.forEach((k,j)=>{
       if(i!==j)add('row'+j,places[k].name,{hours:1,group:j>i?'Downstream':'Upstream'},()=>{c.move(k);c.log('You carry all the little bends in your wrist now.')})
@@ -163,6 +170,13 @@ function actions(c,add){
   }
 }
 export default {
+  enrich:{
+    angBook:{slot:'offhand',tags:'book art',traits:{lore:2,sight:1}},
+    angScale:{slot:'charm',tags:'scale mirror',traits:{luck:2,sight:2}},
+    angCompass:{slot:'tool',tags:'brass tool',traits:{sail:2,sight:1}},
+    angMoon:{slot:'charm',tags:'star',traits:{spirit:2,focus:1}},
+    angBell:{slot:'offhand',tags:'bell',traits:{heart:1,sail:2}}
+  },
   id:'angle',title:'Nine Reaches of the Orr',items,places,init,scene,actions,tests,
   guide:{at:'quay',text:'Take the steps to Penny’s Chair. Build a rod, follow the salmon home or fish the whole Orr for four ribbons.'},
   after(c,a,old){
