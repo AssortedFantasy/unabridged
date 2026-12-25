@@ -1,0 +1,84 @@
+# The Long Kennel
+
+From Brackenford Green take the Cloth Market road to the High Drovers’ Road, then enter **The Long Kennel**. Ulla lends you a spear and pays for beasts dead or alive. Read the writs and choose Harebell Common. The plough sow is a good first contract. You can start without buying anything.
+
+## Taking a writ
+
+Rest at the lodge first. Pick **one pack and one meal** when you choose a quarry. Ulla charges you on departure. Field dressings and cold lunch are free. Dressings give two instant heals of 5 that clear wounds. A straw double costs a cloth and reads both body parts for a capture. Flash bulbs cost one oil from the pass and can cancel two dangerous beats.
+
+Follow the footprints, then identify the feeding sign. The report describes both. Consult the hound to label the choices. A mistake costs 2 health. Each right answer buys an extra combat beat, and two let you prepare a free blind to stun the beast for the first beat.
+
+The trail expires ten hours after setting out. Rest loses it. Once engaged, **any action that advances the clock loses the beast**, including cooking fish. Bread is quick enough. Withdraw to the lodge if necessary. Spent provisions stay spent. Once the quarry goes down you can take your time with the settlement.
+
+## Reading an attack
+
+Each beat you act first. The beast then attacks the listed distances, in order from **close** through **reach** to **far**. Read the preview again after moving. A broken part or a stun leaves a gap in the rotation. Neither stops the rotation.
+
+- A step usually restores breath. Rolling between the extremes costs 2 breath, or 3 on the common. Holding guard restores 2 and blocks 6 damage, 7 at Blade 3. Bone broth adds another point.
+- Aim for free. Body hits deal full damage. Part hits deal half to life, rounded up, plus the listed part damage. You can break the attacking part on the very beat it would strike.
+- For a live capture, make attacks miss or block all damage. Each success earns a reading. You need the displayed total **and** a reading from each part. Body attacks count towards the total. Stunned beats give nothing. Mimic a broken part if you missed it. Throw the cradle net once ready.
+- Watch the remaining beats. Normally you have 12 plus good tracks, 2 more at Wild 4 and 3 more with onion soup. A net ready on the final beat still works.
+
+## What to bring home
+
+Tag and release gives one forge share and cradle milk. Use milk to reintroduce absent animals or to clear wounds and heal 8 during a fight. Breeding gives two milk and adds a stock. Walking a beast to the border removes a stock and gives two blacklick and 3 coin. Each blacklick adds two readings in a fight.
+
+A kill removes one stock. Take the forge share for one material **plus one per intact part**, or render for oil, salt and one material per broken part. You can also bait some of the animal’s former prey back to the range.
+
+| Writ | Material | Weapon | Coat |
+| --- | --- | --- | --- |
+| Grazer | Ridge horn | Butcher’s wheel doubles part damage with its first stroke | Ploughman’s jack adds 2 breath |
+| Digger | Furnace scale | Kneeling bell plants a fracture for +5 next hit | Scaled greatcoat reduces damage by 2 but steps cost breath |
+| Hunter | Singing gut | Rafter bow grows stronger with distance | Fox slippers allow a free move before acting |
+| Thief | Thief’s gall | Adder pipe stacks venom each beat | Green smock prevents wound effects |
+| Crown | Crown marrow | Red gauntlets reward consecutive hooks | Ewe queen’s train needs milk too, heals on full blocks and saves one reading |
+
+Go back to Ulla for weapons and coats. The first improvement adds a technique and costs a share plus ore. Mastery requires iron, marrow and another share. Ulla sells both metals together for 9 coin. The starting spear is worth keeping. At reach it hits for 7, learns to block while striking and eventually counters a full block for 4 damage.
+
+## Ranges
+
+Record distinct species to open ranges. Two species in a range uncover its crown. The six ranges contain five species each.
+
+| Range | Records | Advice |
+| --- | ---: | --- |
+| Harebell Common | 0 | Stay at reach against the needle fox’s loop. Watch your breath before rolling. |
+| The Drowned Fair | 2 | Guarding close gives no breath. The merry-go-round extends attacks into reach until a part breaks. |
+| The White Quarry | 4 | The wind pushes out every third beat. Step before striking the thunder kid to bypass its armour. |
+| The Salt Orchard | 7 | Keep one breath in reserve or thirst costs 2 health. Against the two suns, target the striking head or the body. |
+| The Underwood | 10 | Wounds last an extra beat. The spare hand regrows broken parts after three beats. |
+| The Great Rafters | 13 | Every fourth beat returns you to reach. Read the last dragon early, before its attacks cover all distances. |
+
+Stocks of 3 or 4 raise difficulty and pay. After every third writ the census updates. Check **Manage stocks** for each species’ food and forecast. A keeper pushes one stock in the range towards 2 at each census, even from zero. Switch keepers carefully. If there’s nothing left to hunt, assign a keeper, complete writs elsewhere or spend milk at the nursery.
+
+## Connections
+
+[Brackenford](core.md) supplies bread and cloth on the green, oil on the pass and metal at Copper Delve. After your first settlement ask Ulla about the sixth share. The claims take you along [the King’s Survey](atlas.md). Recording **any one species** from a range lets you hear its claimant once you sign the book.
+
+## Spoilers
+
+### First kill or first release
+
+Follow the uneven cleft prints and the turned apple root. For a kill, cut a lane through the gorse, engage at reach and thrust twice at the body. Take three horns. For a capture, skip the blind, engage at reach and hold guard three times. Throw the cradle net.
+
+### The sixth share
+
+Resolve each claim on the road. Every return takes 4 starting life off Old Six. Every exhibit gives one opening reading. **Three of each** leaves all five outcomes available before the fight.
+
+| Range | Claimant | Where |
+| --- | --- | --- |
+| Harebell Common | Wil | High Drovers’ Road |
+| Drowned Fair | Widow Moor | Candle Fen |
+| White Quarry | Nora | Windward Steps |
+| Salt Orchard | Uncle Moon | Ibis Gate |
+| Underwood | Salt wives | Lantern Sea |
+| Great Rafters | Pell | Blue Stair |
+
+Return to the claims book. Follow the silver shoe, peg hole and dog print, then the yellow smear. Old Six grows stronger when it misses. With three exhibits and an ordinary writ, engage far, hold guard through the first stroke and roll close for the second. You have both readings and can throw the net.
+
+The judgement is permanent. All outcomes pay two crown marrow and 15 coin, or 45 at the mint.
+
+- **Kill and stand watch** for +1 weapon power.
+- **Kill and sell the warrant** for 4 extra coin a writ. The mint takes a stock from the last range hunted every third writ.
+- **Capture and retire the founders** to save one reading on future captures.
+- **Capture and try them** with at least three exhibits. Assigning a keeper immediately reintroduces absent stock.
+- **Capture and return the lodge** with at least two exhibits and two returns. Keepers and meals become free.

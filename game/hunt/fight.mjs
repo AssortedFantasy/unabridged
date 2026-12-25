@@ -76,6 +76,8 @@ const line=(h,m)=>m.quiet?(m.broken?'Broken '+m.part+' rests.':'Stunned.'):`${m.
 export function fightScene(c) {
   const f=c.f,h=f.h,b=beasts[h.id],m=threat(h)
   const active=['snare','burn','bleed','blind','venom','blood','stun'].filter(k=>h[k]).map(k=>k+' '+h[k])
+  if(h.chain)active.push('chain '+h.chain)
+  if(b.trait==='molt')h.regen.forEach((n,i)=>{if(n)active.push(target(h,i)+' regrows in '+n)})
   if(h.fracture)active.push('fracture')
   if(h.locked)active.push('anchored')
   const parts=b.anatomy.map(({name},i)=>name+' '+(h.parts[i]||'broken')).join(', ')

@@ -94,8 +94,11 @@ function done(c,key) {
   c.log('Ulla pays you '+pay+' coin. “Write the last part down while it still hurts.”')
   if(f.wins%3===0){
     if(f.pact==='mint'){
-      const prey=c.pick(field(h).pack.filter(id=>count(f,id)>0).concat(b.id))
-      change(f,prey,-1);c.log('The mint collects its share from '+beasts[prey].name+'.')
+      const stock=field(h).pack.filter(id=>count(f,id)>0)
+      if(stock.length){
+        const prey=c.pick(stock)
+        change(f,prey,-1);c.log('The mint collects its share from '+beasts[prey].name+'.')
+      }
     }
     season(c)
   }
@@ -196,7 +199,7 @@ export default {
     const h=c.f.h
     if(!h)return
     if(c.at!==field(h).place){c.f.h=null;return}
-    if(h.phase==='fight'||(h.phase==='trail'&&to>=h.until))flee(c,'Time closes the track.')
+    if(h.phase==='fight'||(h.phase==='trail'&&(to>=h.until||to-from>=8)))flee(c,'Time closes the track.')
   },
   defeat(c){c.f.h=null},
   journal(c){
