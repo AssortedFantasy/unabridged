@@ -17,7 +17,7 @@ Survey a district to build there. A good start is groves on N and W, a kiln on S
 | Caravanserai | 4 | Salt pans, nearby kilns and a Ford fan earn extra coins. |
 | Reed marsh | 2 | Wet marsh gives grain and a tablet, and clears salt beside it. |
 
-One family works each productive district in order of construction. To move a workplace to the front, survey it and choose **Staff this site first**. Each family eats one grain per harvest. Leave four grain after feeding everyone and keep a bed free to grow. A shortage costs one family down to a minimum of two. Under Supplies and caravans you can always gather grain and press brick by hand.
+One family works each productive district in order of construction. To move a workplace to the front, survey it and choose **Staff this site first**. Each family eats one grain per harvest. Leave four grain after feeding everyone and keep a bed free to grow. A shortage costs one family down to a minimum of two. Under Supplies and caravans you can always gather grain and press brick by hand. One bread supplies three grain. Mill six grain to take two bread back on the road.
 
 ### Water
 
@@ -41,7 +41,7 @@ Choose one export line. Have enough supplies before calling harvest and staff th
 
 ### Translating the guilds
 
-After the third storey, the foreman's tongue rotates each harvest. Groves and marshes speak Rush, kilns Hammer, schools and caravanserais Curtain. A mismatch halves each yield, rounded down. Compile dictionaries at the tower, agree terms with the corresponding god, or decree a common language at a cost of up to one new tablet each harvest. You can repeal the decree.
+After the third storey, the foreman's tongue rotates each harvest. Groves and marshes speak Rush, kilns Hammer, schools and caravanserais Curtain. A mismatch halves each yield, rounded down. Compile dictionaries at the tower, agree terms with the corresponding god, or decree a common language at a cost of up to one new tablet each harvest. You can repeal the decree at the tower. It ends automatically as soon as all three guilds have interpreters, whether by dictionary or bargain.
 
 ### The table
 

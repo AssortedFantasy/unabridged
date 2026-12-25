@@ -49,6 +49,15 @@ function water(f){
   return wet
 }
 const tongue=f=>f.pulse%3
+// An edict becomes redundant the moment the last guild has a translator.
+// Old cities with all three dictionaries cease paying at their next harvest.
+function finishEdict(c){
+  const f=c.f
+  if(f.pact&&f.lex.every(Boolean)){
+    f.pact=''
+    c.log('The last interpreter signs on. The clerk turns the edict over and gives the children the blank side. No more tablets go to enforcement.')
+  }
+}
 const known=(f,g)=>g===-1||f.height<3||g===tongue(f)||f.lex[g]||f.pact==='edict'||f.end==='fourth'
 function ledger(c){
   const f=c.f,wet=water(f)
@@ -88,7 +97,7 @@ function ledger(c){
   if(f.alphabet)totals.tablets++
   if(f.end==='stars')totals.brick+=6
   if(f.end==='diaspora')totals.coin+=count(f,'court')*3
-  if(f.pact==='edict')totals.tablets=Math.max(0,totals.tablets-1)
+  if(f.pact==='edict'&&!f.lex.every(Boolean))totals.tablets=Math.max(0,totals.tablets-1)
   const eat=f.pop+(f.pump?1:0)+(f.accord[1]===0?2:0)
   const run=plan(c,workers)
   const spare=f.grain+totals.grain-eat-(run?.open?run.price.grain||0:0)
@@ -108,6 +117,7 @@ const seasons=[
   'They load the night carts at dusk. Each donkey has a little moon drawn on its crupper to keep the next donkey from stumbling.'
 ]
 function harvest(c,x){
+  finishEdict(c)
   settle(c,x.run)
   const f=c.f
   for(const k of types){
@@ -224,8 +234,8 @@ function commerce(c,add){
   if(f.brick<10)add('import','Import 5 brick',{group,cost:{coin:4}},()=>{
     f.brick+=5; c.log('The wagoner points out five thumbprints in the clay. Her children.')
   })
-  add('ration','Empty a bread basket',{group,cost:{bread:1},hint:'Add 4 grain to city stores.'},()=>{
-    f.grain+=4; c.log('Ada breaks the loaf into broth.')
+  add('ration','Empty a bread basket',{group,cost:{bread:1},hint:'Add 3 grain to city stores.'},()=>{
+    f.grain+=3; c.log('Ada breaks the loaf into broth.')
   })
   if(f.grain>=6)add('mill','Mill 6 grain for the road',{group,hours:2,hint:'Bake 2 bread.'},()=>{
     f.grain-=6; c.give('bread',2); c.log('Two hot flat loaves, one for either hand.')
@@ -271,7 +281,7 @@ function council(c,add){
   })
   if(f.host&&f.boat&&f.alphabet&&!f.secret)add('joint','Seat a fourth delegate',{group,hours:0},()=>{
     f.secret=true
-    c.log('Ada’s mother, Tum’s husband and Ket’s class have something in common. None of them ever learned to read. They send a girl called Let who can tell the whole story of the tower in her hands. Her last gesture turns both hands palm outwards. “Nobody owns the roof.” A fourth future opens at the top of the tower.')
+    c.log('Ada’s mother, Tum’s husband and Ket’s class have something in common. None of them ever learned to read. They send a girl called Let who can tell the whole story of the tower in her hands. Her last gesture turns both hands palm outwards. “Nobody owns the roof.” '+(f.end?'The roof has been promised away. Let keeps her seat.':'A fourth future opens at the top of the tower.'))
   })
   if(c.done('road:wild')&&!f.pony)add('pony','Welcome the yellow stallion',{group,hours:0},()=>{
     f.pony=true; f.brick+=6; f.grain+=8
@@ -362,7 +372,7 @@ function speak(c,add){
     const [,,price,title,hint,text]=demands[g][1+f.offer]
     add('seal',title,{group,disabled:need(f,price),hint},()=>{
       levy(f,price); f.accord[g]=f.offer; f.offer=-1; f.lex[g]=true; c.xp('lore',2)
-      c.log(text+' You can now translate '+dialects[g]+'.'); c.mark('accord'+g,title)
+      c.log(text+' You can now translate '+dialects[g]+'.'); c.mark('accord'+g,title); finishEdict(c)
     })
     add('no','Refuse the terms',{group,hours:0},()=>{
       f.offer=-1; c.log('Your host pours the wine back into the jug.')
@@ -433,7 +443,7 @@ function tower(c,add){
   for(const g of [0,1,2])if(!f.lex[g]){
     const price={tablets:c.rank('lore')>=3?1:2}
     add('lex'+g,'Compile a '+dialects[g]+' dictionary',{group,disabled:need(f,price),hours:3,hint:print(price)+'. Restore full output and reveal word meanings at dinner.'},()=>{
-      levy(f,price); f.lex[g]=true; c.xp('lore',2); c.log(sentences[g][1])
+      levy(f,price); f.lex[g]=true; c.xp('lore',2); c.log(sentences[g][1]); finishEdict(c)
     })
   }
   if(!f.pact&&!f.lex.every(Boolean))add('edict','Decree a common language',{group,hours:1,hint:'All guilds work at full output. Enforcement consumes up to 1 new tablet per harvest.'},()=>{
@@ -558,6 +568,9 @@ function replays(){
   const mortal=[tower,t('truss truss down harvest harvest harvest harvest climb raise raise')]
   const delta=[lot(0,'cut'),lot(4,'cut'),lot(5,'cut'),lot(6,'cut'),lot(7,'cut')]
   return [
+    {name:'A loaf cannot feed itself',steps:[start,t('found2 trade mill ration ration')],check:c=>c.f.grain===12&&c.count('bread')===2},
+    {name:'The decree outlives no interpreter',steps:gods,check:c=>!c.f.pact&&c.f.lex.every(Boolean)},
+    {name:'Dictionaries replace the edict',steps:[tower,t('lex0 lex1 lex2')],check:c=>!c.f.pact&&c.f.lex.every(Boolean)},
     {name:'sky tenants',steps:[gods,t('down harvest harvest harvest harvest climb raise raise stars sky return')],check:c=>c.at===city&&c.has('towerCrown')&&c.f.accord.every(i=>i===0)},
     {name:'signs',steps:[mortal,t('down council boat alphabet joint back climb fourth')],check:c=>c.has('towerBook')},
     {name:'new sea',steps:[mortal,t('down'),delta,t('harvest harvest harvest harvest harvest climb river')],check:c=>c.f.end==='river'&&c.f.green},
