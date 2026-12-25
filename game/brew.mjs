@@ -27,9 +27,6 @@ export default {
     brewStudy:{name:'The Writing Room',links:['brewHouse'],desc:'Sheets of paper weighted at the corners with old teeth. Under the table, a second still small enough to fit in an ordinary writing case.'}
   },
   items:catalogue,
-
-
-
   init:()=>({
     started:false,lesson:false,case:false,portable:false,known:{},plan:null,last:null,assay:false,index:null,page:0,allow:false,
     shelf:false,fitted:{},book:{},heart:[null,null],shrines:{},bird:pelicanState(),child:nurseryState(),beak:studyState()

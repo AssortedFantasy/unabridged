@@ -13,6 +13,7 @@ import flame from './form/flame.mjs'
 import wing from './form/wing.mjs'
 import eye from './form/eye.mjs'
 import shell from './form/shell.mjs'
+import {ward,wardScene,wardState,papers,shift,lead} from './form/ward.mjs'
 import {tests} from './form/tests.mjs'
 
 const vatChoice=f=>['part0','part1','part2','part3','add','forge','turn'].includes(f.where)
@@ -103,6 +104,9 @@ function treatment(c,add){
       }else add('grafts','Consider an extra organ',{group:'Ward',hours:0},()=>{f.grafts=true;c.log('She unties the ribbon round the drawings. “Some people find this helpful. For the drawbacks.”')})
     }
   }
+  if(c.has('formCharge')||c.has('formScale'))add('mourn','Paint a mourner’s face',{group:'Ward',cost:{formCharge:1,formScale:1},hint:'A headpiece with Heart, Speech and Stealth. Leaves the Changed body active.'},()=>{
+    c.give('formMourner');c.xp('craft',2);c.log('You wet a sliver of cold glass with the varnish and look into it. A person you could almost name looks back. Marta puts a loop of string at each temple.')
+  })
   if(c.hp<c.maxHp&&c.has('formMilk'))add('milk','Drink walking milk',{group:'Ward',cost:{formMilk:1},hours:0,hint:'Restore all health.'},()=>{c.heal(c.maxHp);c.log('You are very thirsty when you are done, but the pain has gone.')})
 }
 function face(c){
@@ -120,15 +124,17 @@ function summary(c){
 export default {
   id:'form',title:'The Second Bath',needs:['brew'],
   guide:{at:'fen',text:'Through Blue Pottle, find the wash house. Distil strange materials and decide if you want to spend the rest of your life in another body.'},
-  items:chemicals,
+  items:{...chemicals,...papers},
   places:{
     formBath:{name:'The wash house',links:['brewHouse'],desc:'A woman in a short dress is on her knees sponging out a bath. A little red stain keeps coming back at the plug. In a chair with its back to the wall sits a man in an empty suit of clothes.'},
+    formWard:{name:'The long ward',links:['formBath'],desc:'White bed frames along two walls. A row of photographs showing the bowls of small children, the spoon marks still visible inside the wood. The boiler next door kicks twice and starts again.'},
     formVat:{name:'Steam vault',links:['formBath'],desc:'The last fitter left his traces here. A heel mark in a slab of lead, a piece of dry sponge, a careful list of every screw in the place and where it came from.'}
   },
-  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
+  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,det:wardState(),vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
   scene(c){
     const f=c.f,parts=[]
     if(c.at==='formBath')parts.push(face(c))
+    if(c.at==='formWard')parts.push(wardScene(c))
     if(c.at==='formVat')parts.push(vesselScene(c))
     if(f.open&&hasBody(f)&&!vatChoice(f))parts.push(summary(c))
     return parts.join('\n\n')||undefined
@@ -136,6 +142,7 @@ export default {
   actions(c,add){
     const f=c.f
     if(c.at==='formBath')treatment(c,add)
+    if(c.at==='formWard'||f.det.talk)ward(c,add)
     if(c.at==='formVat'&&(!f.where||vatChoice(f)))lab(c,add)
     if(!hasBody(f))return
     const s=bodies[f.kind]
@@ -158,10 +165,14 @@ export default {
   },
   tick(c,from,to){
     if(awake(c))bodies[c.f.kind].tick?.(c,c.f.body,from,to)
+    else if(c.f.kind===1){
+      for(const job of [c.f.body.brood,c.f.body.work])if(job&&job.due>from)job.due+=to-from
+    }
   },
   after(c,a,p){
     const f=c.f
     if(f.where&&(c.at!==p.at||a.id==='wear:formVeil'))close(f)
+    if(f.det.talk)shift(c,a,p)
     if(!awake(c)||p.flags.form.kind<0||p.gear.head==='formVeil'||a.id.startsWith('wear:')||a.id.startsWith('remove:'))return
     bodies[f.kind].after?.(c,f.body,a,p)
     if(grafted(f))trigger(c,a,p)
@@ -169,10 +180,8 @@ export default {
   defeat(c){if(c.f.where)close(c.f)},
   journal(c){
     const f=c.f
-    if(hasBody(f))return (awake(c)?bodies[f.kind].title:'Wearing the day face')+'. '+(grafted(f)?organs[f.organ][0]+'.':'Grow another organ in the wash house with lying blood and a second essence.')
+    if(hasBody(f))return (awake(c)?bodies[f.kind].title:'Wearing the day face')+'. '+(grafted(f)?organs[f.organ][0]+'.':'Grow another organ in the wash house with lying blood and a second essence.')+' '+lead(c)
     if(f.started)return 'The Second Bath, through Blue Pottle. Fit a firebox and gauze in the steam vault. Dissolve one pure salt and draw a bodily essence.'
   },
   tests
 }
-
-

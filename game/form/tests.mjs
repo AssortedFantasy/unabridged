@@ -23,5 +23,26 @@ export const tests=[
   {name:'the ringing road',steps:[end(5),mine,'ore',act('stone','eatore','stone','eatore','wall')],check:c=>c.done('form:shell')&&c.trait('guard')===2}
 ]
 
-
-
+const det=[born(0),'go:formWard',act('wake','saykin'),'go:formBath',green]
+const fromCourt=['go:ruin','go:pass','go:market','go:green','go:woods','go:fen','go:brewHouse','go:formBath','go:formWard']
+const court=['go:market','go:pass','go:ruin','go:court','form:hearing']
+tests.push(
+  {name:'two signatures',steps:[det,'go:inn','form:receipt0','go:green','spin','go:market','form:receipt2',court.slice(1),'form:verdicttwin',fromCourt,'form:liveroad','go:formBath',green,'bake'],check:c=>c.done('form:twin')&&c.done('form:road')&&c.f.det.paid===c.day},
+  {name:'two wages',steps:[det,'bake','spin',court,'form:verdicttrade',fromCourt,'form:liveclinic','form:callDet'],check:c=>c.done('form:trade')&&c.done('form:clinic')&&c.has('brewOil')},
+  {name:'the bill of sale',steps:[det,'spin','bake','go:market','buy:ink',court.slice(1),act('contract','box','verdictwrit'),fromCourt,'form:livehouse'],check:c=>c.has('formOrder')&&c.done('form:house')})
+const blood=[born(0),'go:formVat',act('empty','part3','fitwood','add','show0','feedbrewKnot','add','show4','feedbrewLens','turn','push1','push1','push1','back','combine','boil2','bottle')]
+const returnFromMarket=['go:green','go:woods','go:fen','go:brewHouse','go:formBath','go:formVat']
+tests.push(
+  {name:'the pupil of fire',steps:[blood,'go:formBath',green,'go:market','buy:iron',returnFromMarket,act('forge','bind','back'),'go:formBath',act('grafts','organ2','graft'),green,'go:market','buy:ink'],check:c=>c.done('form:graft')&&c.has('formCoal')&&c.trait('warmth')>=1},
+  {name:'the fitter',steps:[blood,'go:formBath',green,'go:market','buy:iron',returnFromMarket,act('forge','bind','tool2'),'wear:formKitFlame'],check:c=>c.trait('fire')===3&&c.has('formLife')}
+)
+// Follow the second careers through their world milestones.
+const harvest=id=>act('plant','eat'+id,'water','fruit')
+const job=i=>[act('send'+i),'rest','rest','form:pay']
+const drink=Array(4).fill('form:gather')
+tests.push(
+  {name:'one shade',steps:[born(0),fen,harvest('herb'),'go:woods',harvest('wood'),'go:green',harvest('bread')],check:c=>c.done('form:pollen')},
+  {name:'four small tasks',steps:[born(1),green,job(0),job(1),job(2),job(3)],check:c=>c.done('form:society')},
+  {name:'the four droughts',steps:[born(3),fen,act('up','up','up','flyN'),drink,'form:rain',drink,act('down','flyE'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain',drink,act('up','flyS'),drink,'form:rain'],check:c=>c.done('form:drought')},
+  {name:'day face',steps:[born(1),act('lay','eatbread'),'wear:formVeil','rest','rest',c=>{if(c.trait('sight'))throw Error('Body remained active');return 'remove:formVeil'}],check:c=>c.f.body.brood.due>c.hour&&c.trait('sight')===2}
+)

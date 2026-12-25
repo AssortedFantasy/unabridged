@@ -1,6 +1,6 @@
 // Air roads all terminate at public interchanges. Keep a row of exactly
 // four possible bearings per coast, independent of chapter-specific gates.
-import {waters,route,towns,dry,outdoor,outsideWeather,travel,price,bounded,action,cash,diet,moment,hint} from './body.mjs'
+import {waters,route,dry,outdoor,outsideWeather,travel,price,bounded,action,cash,diet,moment,hint} from './body.mjs'
 import {grade,tact} from '../brew/matter.mjs'
 const bearings=['N','E','S','W']
 const rows=[
@@ -8,7 +8,7 @@ const rows=[
   ['vine','court','sun','coast'],['fell','steppe','jade','rim'],
   ['woods','ruin','ink','quay'],['green','market','fen','free']
 ]
-const windplaces=rows.flat()
+
 const opposite=k=>bearings[(bearings.indexOf(k)+2)%4]
 function points(c,b){
   const w=outsideWeather(c)
@@ -25,7 +25,7 @@ function metal(c){
 function flies(b){return b.spread&&b.rain>0}
 const misty=(c,k=c.at,h=c.hour)=>{const w=outsideWeather(c,k,h);return w.wet||w.fog||waters.includes(k)}
 const drains=(c,b,w)=>1+Number(w.heat||dry.includes(c.at))+Math.min(2,metal(c))
-const ration='fish fruit berry food extract honey milk tea water salt seaweed'
+const ration='fish fruit berry food extract honey milk tea water salt seaweed cloud'
 const drops=[
   ['vine','Grapes turned to raisins on the vine, the soil so powdery that each puff steals the colour from the bunches.','A great white sheet is passed along the wall by the hands of dozens of people. The water is so hard to come by now that they won’t let a drop of you reach the ground.','brewRoot'],
   ['steppe','Footprints in an empty pond. The hoofprints go in, the boot prints walk back out.','Someone begins to crow like a cock. Then another. Your rain is so localised the riders can take their boots off on the dry side, walk into it and come out the other side with clean feet.','brewWing'],

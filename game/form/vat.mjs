@@ -17,11 +17,12 @@ const tools=[
 export const chemicals={
   formLife:{name:'Lying blood',tags:'magic extract reagent',value:18,desc:'Pulses even after the body around it is gone. In the wash house it supports a second organ.'},
   formCharge:{name:'Varnish of absence',tags:'resin oil magic',value:7,desc:'A dry surface that can be persuaded to take the shape of a face. Use in the wash house or feed it to a reflection.'},
+  formMourner:{name:'Mourner’s face',slot:'head',traits:{heart:1,stealth:1,speech:2},tags:'glass magic silk',desc:'The face of someone the dead once met in passing. A fine conversational piece. Does not pause the Changed body.'},
   formWire:{name:'Heel wire',tags:'metal alloy wire silver',value:8,desc:'A wire with opposable ends. Bind new organs or make equipment in the steam vault.'},
   formCoal:{name:'Sun coal',tags:'coal fuel black magic',value:5,desc:'Smoulders through the rain. The Changed usurp the work of fire with this.'},
   formMilk:{name:'Walking milk',tags:'medicine food magic',value:6,desc:'The clear sap of a tree on the move. Swallow in the wash house to recover fully.'},
-  formScale:{name:'Cloud isinglass',tags:'glass shell crystal blue',value:6,desc:'Break a pane to get a mouthful of cold water. The steam vault makes a good condenser out of it.'},
-  formVeil:{name:'The day face',tags:'silk cloth magic',slot:'head',traits:{speech:1,guile:1},desc:'A familiar human face. Wear to suspend your new body’s gifts and burdens. Removes neither your identity nor your progress.'}
+  formScale:{name:'Cloud isinglass',tags:'glass shell crystal blue cloud',value:6,desc:'Break a pane to get a mouthful of cold water. The steam vault makes a good condenser out of it.'},
+  formVeil:{name:'The day face',tags:'quest',slot:'head',traits:{speech:1,guile:1},desc:'A familiar human face. Wear to suspend your new body’s gifts and burdens. Removes neither your identity nor your progress.'}
 }
 for(let i=0;i<6;i++){
   chemicals[ess(i)]={name:elixirs[i],tags:'magic extract reagent '+['sap wood','poison red','oil fuel','feather blue','crystal silver','rock ceramic'][i],value:10,desc:'Condensed '+signs[i]+'. A whole new body in the wash house, or a material for an instrument.'}
@@ -243,4 +244,3 @@ export function lab(c,add){
   add('forge','Work an instrument',{group:'Fittings',hours:0},()=>{begin(f,'forge');c.log('Six iron moulds hang beside the lathe.')})
   slice(c,add,v);take(c,add,v)
 }
-

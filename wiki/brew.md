@@ -37,6 +37,8 @@ At **the Pelican**, the sun goes forward and the moon goes back. Each light move
 
 ## Connections
 
+Take pure salts to [the wash house](form.md) through Blue Pottle for permanent body changes or wearable instruments. A pure salt gives four grains in the steam vault. Drawing an essence costs three.
+
 - Try bog mint and bread for Red clover. It heals five after each of five wounds. Pair it with Leech vice to earn coin from injuries.
 - [Candle Fen](fen.md) wax sheds a Flame salt and talking pearls shed Shell salt. Many ingredients from [the kitchen](feast.md), [Mallow End](plot.md), [the hunt](hunt.md) and [Houndfell](pack.md) also yield extra salt. Check the ingredient hint before spending it.
 - The Pelican turns spent earth into provisions, metal, gems and other supplies. Bind any pure salt except Root to unlock salt production. Bind all five to unlock fine work.
