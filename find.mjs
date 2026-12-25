@@ -1,8 +1,10 @@
 import { parseArgs } from 'node:util'
 import { readFileSync, readdirSync } from 'node:fs'
+import { catalog } from './catalog.mjs'
 
 const help = `node find.mjs [query] [--in MODULE] [--all]
-  (no query)          List adventure IDs, titles and outside locations
+  (no query)          Browse a few adventures and their likely starting places
+  --guide [keyword]   Filter adventures by ID, title, entry place or hook
   deep                Show a module's places, items, connections and marks
   deepHorn            Find an item or place and its likely uses
   place:fen           Specify a place when a module shares its name
@@ -13,14 +15,17 @@ const help = `node find.mjs [query] [--in MODULE] [--all]
   --in deep           Search one adventure
   --all               Show every matching line and lift result limits
 Runtime definitions plus source hints. Computed IDs may be missed. Tests and
-comments may match. Locations after @ are external references, not proven routes.`
+comments may match. Locations after @ suggest where to start.`
 
 const {values, positionals} = parseArgs({allowPositionals:true, options:{
-  help:{type:'boolean',short:'h'}, all:{type:'boolean',short:'a'}, in:{type:'string'}
+  help:{type:'boolean',short:'h'}, all:{type:'boolean',short:'a'}, in:{type:'string'},
+  guide:{type:'boolean',short:'g'}
 }})
 if (values.help) { console.log(help); process.exit(0) }
 
 const base = new URL('./game/',import.meta.url)
+const query = positionals.join(' ').trim()
+const browsing = values.guide || (!query && !values.in)
 const modules = [], skipped=[]
 const places = new Map(), items = new Map()
 for (const file of readdirSync(base).filter(k=>/^[\w-]+\.mjs$/.test(k)).sort()) {
@@ -28,7 +33,7 @@ for (const file of readdirSync(base).filter(k=>/^[\w-]+\.mjs$/.test(k)).sort()) 
     const url = new URL(file,base)
     const m = (await import(url)).default
     if (!m?.id || !m.title || typeof m.actions !== 'function') throw Error('incomplete export')
-    const lines = readFileSync(url,'utf8').split(/\r?\n/)
+    const lines = browsing ? [] : readFileSync(url,'utf8').split(/\r?\n/)
     const entry = {m,file,lines,refs:new Set(),marks:new Set(),uses:new Set(),calls:[]}
     modules.push(entry)
     for (const key of Object.keys(m.places || {})) places.set(key,entry)
@@ -39,6 +44,23 @@ for (const file of readdirSync(base).filter(k=>/^[\w-]+\.mjs$/.test(k)).sort()) 
   }
 }
 if (skipped.length) console.error('Skipped',skipped.join(' '))
+
+if (browsing) {
+  const world = {modules:modules.map(e=>e.m),places:Object.assign({},...modules.map(e=>e.m.places))}
+  const nearby = ['inn','green','market','woods','quay','pass','fen','mine','coast','ruin']
+  const rank = row => nearby.includes(row.entries[0]) ? nearby.indexOf(row.entries[0]) : nearby.length
+  const rows = catalog(world).filter(({id,title,entries,hook}) =>
+    (!values.in || id===values.in) &&
+    [id,title,hook,...entries,...entries.map(k=>world.places[k]?.name)].join(' ').toLowerCase().includes(query.toLowerCase()))
+    .sort((a,b)=>rank(a)-rank(b))
+  const limit = values.all ? Infinity : 7
+  for (const row of rows.slice(0,limit)) {
+    console.log(row.id,row.title,'@',row.entries.join(',') || '?',row.hook)
+  }
+  if (!rows.length) console.log('No guide matches for',query)
+  if (rows.length>limit) console.log('+'+(rows.length-limit),'more. Use --all or --guide KEYWORD.')
+  process.exit(0)
+}
 
 const engine = {m:{id:'core'},file:'../engine.mjs',lines:readFileSync(new URL('engine.mjs',import.meta.url),'utf8').split(/\r?\n/),
   refs:new Set(),marks:new Set(),uses:new Set(),calls:[]}
@@ -76,7 +98,6 @@ for (const entry of [...modules,engine]) {
   for (const call of calls) if (call.kind==='mark') marks.add(m.id+':'+call.key+(call.dynamic?'*':''))
 }
 
-const query = positionals.join(' ').trim()
 const [,kind='',term] = query.match(/^(?:(place|item|action|mark|text):)?(.*)$/s)
 const pool = modules.filter(({m})=>!values.in || m.id===values.in)
 const selected = pool.find(({m})=>m.id===term && !kind)
@@ -98,10 +119,7 @@ if (!pool.length) {
   console.error('No adventures found',values.in || '')
   process.exitCode=1
 } else if (selected || !query && values.in) describe(selected || pool[0])
-else if (!query) {
-  for (const e of pool.slice(0,limit)) console.log(e.m.id,e.m.title,'@',external(e,places).join(' ') || '—')
-  if (pool.length>limit) console.log('+'+(pool.length-limit),'more (--all)')
-} else {
+else {
   const owner = kind==='place'?places.get(term):kind==='item'?items.get(term):
     kind ? undefined : places.get(term) || items.get(term)
   if (owner) {
