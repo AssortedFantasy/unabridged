@@ -18,7 +18,7 @@ export const gaol={
   start(c) {
     const b=floors[year(c.f)-1]
     c.log('Mr Five holds up the four fingers of his left hand. “One of us got out.” He hauls down a lever. The floor of the classroom opens.\n\n'+b.intro)
-    return {kind:'gaol',pos:b.start,time:0,clock:0,rope:true,drug:true,stamp:false,freed:false}
+    return {kind:'gaol',pos:b.start,time:0,clock:0,rope:true,drug:c.has("scShoes")?2:1,stamp:false,freed:false}
   },
   scene(f,g) {
     const b=floors[year(f)-1], target=g.stamp?'gate '+b.goal:'stamp '+b.purse+' then gate '+b.goal
@@ -26,7 +26,7 @@ export const gaol={
       const s=square(x,y)
       return s+(s===g.pos?'◆':b.walls.includes(s)?'■':s===b.goal?'⚑':s===b.friend&&!g.freed?'♡':s===b.purse&&!g.stamp?'★':b.guards.some(p=>at(p,g.clock)===s)?'×':'·')
     }).join('    ')).join('\n')
-    return b.name+' • Move '+(g.time+1)+' of '+b.limit+' • Par '+b.par+'\n'+rows+'\n\n◆ You at '+g.pos+'. Need '+target+'. '+(g.freed?'Cellmate free.':'Bonus rescue at '+b.friend+'.')+' ■ walls.\nPatrols '+arrows(b,g)+'. Avoid both ends. A swing clears one square, even a wall. A draught lets you move anywhere in one normal step, unseen, and freezes the patrols for that move.'
+    return b.name+' • Move '+(g.time+1)+' of '+b.limit+' • Par '+b.par+'\n'+rows+'\n\n◆ You at '+g.pos+'. Need '+target+'. '+(g.freed?'Cellmate free.':'Bonus rescue at '+b.friend+'.')+' ■ walls.\nPatrols '+arrows(b,g)+'. Avoid both ends. A swing clears one square, even a wall. Draughts left '+g.drug+'. Each lets you step unseen and freezes patrols for that move.'
   },
   actions(c,add,g) {
     const f=c.f,b=floors[year(f)-1],x='ABCDE'.indexOf(g.pos[0]),y=Number(g.pos[1])
@@ -41,7 +41,7 @@ export const gaol={
       add(mode+dest,action+dest,{hours:0,hint,group:{walk:'Floor',dose:'Draught',swing:'Rope'}[mode],disabled:risky&&mode!=='dose'?'Guard in reach':''},()=>{
         g.pos=dest; g.time++
         if(mode==='swing')g.rope=false
-        if(mode==='dose')g.drug=false
+        if(mode==='dose')g.drug--
         else g.clock++
         c.log(action+dest+'. '+(mode==='dose'?'A small snore.':mode==='swing'?'The tiles are hollow up here.':'The gaolers turn.'))
         if(!g.stamp&&dest===b.purse){g.stamp=true;c.log('You press the brass stamp to your forehead. CLEARED.') }
@@ -58,4 +58,5 @@ export const gaol={
     }
   }
 }
+
 

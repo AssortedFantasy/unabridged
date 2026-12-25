@@ -25,3 +25,20 @@ tests.push(
   {name:'keep a mark after failure',steps:[door,sc('enter0 class soup potapple undo '+recipes[0]+' soup potbone serve wake cryR7 cryW5 cryR2 cryW1')],check:c=>c.f.grades.soup===3&&!c.f.game},
   {name:'term with a subject missing',steps:[door,sc('enter0'),easy(0),advance],check:c=>c.f.term===2&&!c.f.cups}
 )
+const trips=[
+  ['go:vine','go:green','go:market','school:trip00','go:green','go:vine','go:scHall'],
+  ['go:vine','go:free','school:trip11','go:vine','go:scHall'],
+  ['go:vine','go:green','go:market','go:pass','go:mine','school:trip20','go:pass','go:market','go:green','go:vine','go:scHall'],
+  ['go:vine','go:green','go:market','go:quay','go:free','go:court','go:still','school:trip31','go:court','go:free','go:vine','go:scHall']
+]
+for(const i of [0,1,2,3]){
+  const see='common see'+i+' ',talk=see+'story'+i
+  tests.push({
+    name:['Kit’s two shoes','Pigeon train','Malva’s wall','Words for Odo'][i],
+    steps:[door,sc('enter'+(i<2?0:2)+' '+talk+(i%2)+' visit partner study hall'),easy(0),advance,
+      sc('sleep '+talk+(1-i%2)+' hall'),trips[i],easy(1),advance,sc('sleep '+talk+(i%2)+' hall'),
+      [[],['school:post','school:post'],['go:vine','go:green','go:market','go:pass','go:mine','school:party'],['school:lunch']][i]],
+    check:c=>c.done('school:friend'+i)&&c.f.bond[i]===6&&c.f.extra===0
+  })
+}
+tests.push({name:'outrun Odo',steps:[door,sc('enter0 common see3 vow hall'),easy(0),advance],check:c=>c.f.bond[3]===2})
