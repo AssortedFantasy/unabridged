@@ -1,5 +1,5 @@
 import {finish} from './office.mjs'
-import {barred,bless,page} from './vows.mjs'
+import {bless} from './vows.mjs'
 
 // Private geography in Ula's hanging sea. Shore letters A-E, depth 1-5.
 // The tide changes on each move of the beam. Reading, resting and travel are safe.
@@ -102,7 +102,7 @@ const nests={
 const loops=[
   [['orchard','vine','green','market','pass','ruin'],7,'First brood','Bring the six farm nests home to Glass. Either way round works.'],
   [['ruin','court','free','vine','orchard'],6,'Late brood','Circle the cities as well. Five nests, six roads.'],
-  [['orchard','vine','green','market','pass','ruin','court','free'],10,'All together','Return with every nest on one thermal. A repeated junction is allowed.']
+  [['orchard','vine','green','market','pass','ruin','court','free'],11,'All together','Return with every nest on one thermal. Repeated junctions are allowed.']
 ]
 const flight=f=>f.order==='wing'&&f.line
 export function migrate(c,a,prev) {

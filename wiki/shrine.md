@@ -1,0 +1,57 @@
+# The Division
+
+From Saint Orra’s Keep, follow the road to the Glass Marches and enter the Division. A priest is serving soup on the tiles above a sleeping boy. Six gods live in the surrounding temples. You can read their histories for free, serve one at a time, make saints, or write a religion of your own.
+
+## Vows
+
+Visit the god’s temple and choose **Serve**. You start with 3 devotion there. **Pray** anywhere to see your rule, spend devotion or leave. Switching and leaving end active blessings, refund loan principal and clear verses and footprints. Each temple keeps your quest progress, devotion and heresy. You can put a mystery aside and return later.
+
+Actions belonging to the Division are exempt from the ordinary rules. Travel between rooms still counts. Predictable effects appear in action hints. Changes to coin, health or experience are judged at the end of the turn and can include events elsewhere. Turn hints off under **Review rule, atone or leave**.
+
+| Patron | Earn devotion | Heresy | Prayers |
+| --- | --- | --- | --- |
+| Ula Underwater | Start timed work or travel between 19 and 04 | Start between 10 and 14 | Fish immediately or tend a lamp until 05 |
+| The Kite in the Door | Take three ordinary roads outside your last five footprints without repeating | Step immediately back along your last road | Free travel or a runner with supplies |
+| Aunt of Sparks | Pay materials without coin | Pay a listed coin cost | Fire goods or recover materials |
+| Old Carry | Lose health or shoulder pain in prayer | Rest at full health | Heal or brace against future injuries |
+| Nimm, the Tenant | Earn experience in three different leading skills | Repeat a skill before finishing the verse | Arrange a tutor or recall a skill |
+| Dowry | Finish poorer in coin | Gain at least 4 coin net | Cheaper purchases or a loan that pays you back double |
+
+Ula ignores Rest and Wait. Nimm counts the skill with the biggest gain, using sheet order to settle ties. Old Carry’s brace restores health after injury and cannot save a fatal turn. Dowry’s loan pays out at the third dawn, and its dividend is exempt.
+
+Each temple accepts one offering a day for 2 devotion. Finishing a mystery raises that god’s limit from 12 to 16. At three heresies the dissenters reward forbidden acts instead, replacing your prayers with their own. Atone anywhere for four hours or 2 devotion. Dissent leaves you free to keep working on the mysteries.
+
+## Saints and churches
+
+In the Hall of Faces, choose a life. Visit two witnesses in person or use deeds you already accomplished as evidence. The first two witnesses determine which offices that saint can hold. Bring 3 devotion back to the hall. You can ask your saints for favors while serving any faith, even in dissent.
+
+One saint, a completed mystery or a written defense of heresy qualifies you to found a religion in the Chapter House. Pick an observance, taboo and set of miracles independently. If an action would both earn devotion and break the rule, the taboo wins. Sign an amendment for one ink whenever you want to change the rule.
+
+**Parish map and gifts** lets you donate goods or spend eight hours visiting the sick for two of each share. Every council consumes the shares shown, then collects income. Appoint saints to improve it. Establish houses in person as leader. Each adds two of one resource and consumes one of the next after each judgment. You can never owe shares. After six judgments you can adopt a constitution and replay the cases for teaching. Nothing runs down between judgments.
+
+## Connections
+
+- [Candle rush wax](fen.md) or a [glass nautilus](deep.md) gives Ula’s captain 22 light instead of 16.
+- [Long Petal](key.md), the [Sword of the Six Boards](lists.md) or Craft 4 grants an extra stroke at the grate. A Three-knot sash, the championship or Blade 4 reduces the pain of lowering floors.
+- A pardon, the inquiry at the [Court of Small Forfeits](heist.md) or Guile 4 gives two extra bidding beans.
+- Earlier deeds count as testimony. For example, [life on Houndfell](pack.md) can supply witnesses for Rill. Returning to the Hall of Faces shows which stories you can tell.
+- While vowed, some outcomes offer a local gift. Temple gifts and hospitality at a parish share a limit of one per day.
+
+## Spoilers
+
+### Six mysteries
+
+- **Ula’s Quay** — Turn the current for free until it points the way you intend to move. From C5 go north twice, west twice, east four times, west twice and south twice. On the second voyage go north four, east two, west two, south four. Mooring the ship gives a conch that presses a fish into three oil at the water. Cutting the nerve brings a fish and a random gift from the second tide.
+- **Mews of the Kite** — Fly all together. Start at the Glass Marches and walk through the Yearwood, Red Cantons, Green, Cloth Market, High Drovers’ Road, Keep, Last Court, Lorn, Red Cantons and Yearwood, then back to Glass. Return to the Mews. The rookery gives rope and cloth at Glass. Midwives give heart and coin there and can help at the last council.
+- **The Aunt’s Grate** — For the gag, stoke, blow and stamp twice. For the call box, stoke, blow, stoke, stamp twice, stoke twice and stamp. For the cage, stoke, stamp, stoke, blow, stamp, stoke and stamp twice. Marriage doubles trade output. Dividing the word lets you use wood in place of ore.
+- **Steps of Old Carry** — Brace the Lip. Lower Crown, Well, Crown, Lip, Well. This costs at most 10 health and qualifies for the stairs, giving access to both rent and healing at the Keep.
+- **The Tenant’s Ear** — Hear all nine fragments before finishing the hearing. The creature under the nail intended the petition for the Boy’s mother. Nimm’s young guest repeated it. The builders pay five ink if blamed. An open verdict enables lessons at the Lettered Coast. Letting the Boy listen gives his whistle.
+- **Dowry’s Wedding Hall** — Pass twice, bid six on Name, pass, bid six on Road, pass. Freedom gives a gem and qualifies your church for community of goods. Bed and Sleep instead give a quilt that yields cloth at the inn. Garden and Sunday unlock fruit in the Yearwood. You may exchange one promise before settling.
+
+### The long way home
+
+To establish a religion through dissent, serve the Aunt and buy six timber at Cloth Market. The first three purchases bring heresy, the next three earn devotion among the dissenters. Read the expulsion backwards in Prayer. Take your tract to the Chapter House.
+
+A constitution is permanent. Free houses require three parishes. Theology needs three scholarly decisions or the complete deposition. Refuge needs three fellowship decisions or all offices filled. Community of goods needs three charitable decisions or Dowry’s freedom.
+
+Complete all six mysteries and bring the relics to the crack in the Division while vowed. Giving the Boy the six dreams raises every devotion limit by two. Keeping him company lets you wash out one heresy per rest at the inn. Showing him how to get up requires a church constitution and adds a new source of gifts at Glass.

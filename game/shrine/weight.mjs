@@ -10,7 +10,7 @@ const wares={
 }
 const dies=[
   ['CW','Gag','A clasp inside a length of wire. “First the mouth,” says Melt, the guild master. “For the word that kills.”',4,'iron'],
-  ['BWC','Call box','“A bell to call us if the mouth gets loose. It lives under the nail of the Aunt’s right hand. The right hand is the one without a thumb.”',7,'ink'],
+  ['BWC','Call box','“A bell to call us if the mouth gets loose. It lives under the nail of the Aunt’s right hand. The right hand is the one without a thumb.”',8,'ink'],
   ['WBCW','Wedding cage','“And a cage to carry the hand to her bridegroom.” Melt holds up his hands. He is wearing a ring of cork. There is a small deep hole in it.',9,'rope'],
 ]
 const sample=c=>!!(c.state.bag.knSteel || c.state.bag.listsSword || c.rank('craft')>=4)

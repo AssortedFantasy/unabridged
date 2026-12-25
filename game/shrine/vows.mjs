@@ -254,4 +254,3 @@ export function status(c) {
   if(f.loan)bits.push('silver due in '+(f.loan-c.hour)+'h')
   return bits.join(' · ')
 }
-

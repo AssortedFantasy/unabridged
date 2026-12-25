@@ -1,4 +1,4 @@
-import {gods,ids,page,title,chapter,orthodox,barred,bless,status,reset} from './vows.mjs'
+import {gods,page,title,chapter,orthodox,barred,bless,status,reset} from './vows.mjs'
 
 export function leave(c) {
   const f=c.f

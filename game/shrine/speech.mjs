@@ -1,5 +1,5 @@
 import {finish} from './office.mjs'
-import {bless} from './vows.mjs'
+
 
 // Nimm. The coroner's cylinder records three different distances from the
 // skin, and at three speeds. Unused witnesses still have things to say at
@@ -32,7 +32,7 @@ export function earScene(c) {
   const s=c.f.casebook
   if(!s)return 'On the floor of the chamber a snail is dragging itself round a spiral groove. Each time its tongue passes over a mark in the shell a dead person begins to speak. The coroner, deaf in both ears, is waiting with her pen.'
   if(s.right===3)return 'The coroner holds the nib above a clean sheet of paper. Below the desk, somebody is filling a sack with stones. That is what they do here when they bury a thing the living would like to go on hearing.'
-  return 'Cylinder · '+voices[s.voice]+' · heard '+speeds.filter((_,i)=>s.heard.includes(s.voice*3+i)).join(', ')+'. '+s.heard.length+'/9 fragments.\n\n'+answers[s.right][0]+' '+(s.clue?answers[s.right][3]:'Listen through the spiral or give your answer.')
+  return 'Cylinder · '+voices[s.voice]+' · heard '+speeds.filter((_,i)=>s.heard.includes(s.voice*3+i)).join(', ')+'. '+s.heard.length+'/9 fragments.\n\n'+answers[s.right][0]+' '+(s.clue?answers[s.right][3]:'Listen through the spiral or give your answer. Finish all nine fragments before the last answer to keep a copy.')
 }
 export function ear(c,add) {
   const f=c.f,s=f.casebook,group='The inquest'
@@ -106,11 +106,11 @@ const lots=[
 const combinations=[
   [0,5,'Keep his nights','Each spouse visits once in a dream. Get a blanket that produces cloth whenever you rest at the inn while vowed.'],
   [1,3,'Keep his Sundays','One day in seven belongs to him. Grow fruit in his garden at the Yearwood.'],
-  [2,4,'Send him away by name','Give him back his name and the right to leave. His mules carry a gem to your church.']
+  [2,4,'Send him away by name','Give him back his name and the right to leave. Receive a gem and a precedent for community of goods.']
 ]
 const owns=(s,i)=>s.won[i]===3
 function prices(s){
-  return lots[s.round][2].map((n,i)=>Math.min(s.bank[i],Math.max(0,n+s.raise[i])))
+  return lots[s.round][2].map((n,i)=>Math.min(6,s.bank[i],Math.max(0,n+s.raise[i])))
 }
 function high(s) {return Math.max(...prices(s))}
 const market=c=>c.done('heist:trial')||c.state.bag.heistPardon||c.rank('guile')>=4
