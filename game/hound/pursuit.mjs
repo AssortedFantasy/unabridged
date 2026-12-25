@@ -26,24 +26,24 @@ const fronts=[
 function active(f){return f.war && !f.battle && !f.end}
 function safe(f){return Object.keys(f.rescue).length-f.harm}
 const spent=f=>Object.values(f.rescue).filter(x=>x==='crossing').length
-function risk(f){return 6-safe(f)}
 const tips='Every four hours the column takes a new position. You can work ahead. Failed rescues can be mended after the march.'
 function plan(c){
   const f=c.f
-  const line=(k,i)=>c.place(k).name+' · '+(f.rescue[i]?f.rescue[i]==='crossing'?'held by travellers':'safe':(i+1)*4-(c.hour-f.start)+'h')
+  const line=(k,i)=>c.place(k).name+' · '+(f.rescue[i]==='late'?'wounded':f.rescue[i]==='crossing'?'held by travellers':f.rescue[i]?'safe':(i+1)*4-(c.hour-f.start)+'h')
   return fronts.map(([k],i)=>line(k,i)).join('\n')
 }
 export function report(c){
   const f=c.f
   if(!f.war)return helped(f)>=3?'Speak to the deputy at the Fox and Firkin when ready. The warrant starts a 24-hour retreat.':''
+  if(active(f))return 'The last retreat. '+safe(f)+'/6 clear, '+f.harm+' late. Volunteers left: '+f.orders.length+'.\n'+plan(c)
+  const wounded=f.harm?'\nCarry the wounded home from '+fronts.filter((_,i)=>f.rescue[i]==='late').map(([k])=>c.place(k).name).join(', ')+'.':''
   if(f.end)return {
-    river:'A public road. Touch the waystones for a free crossing.',
+    river:'A public road. Walk to the Fox for free from any stop with a witness.',
     child:'A child inherits the way. She waits for you at the Fox.',
     trees:'The regiments have planted a wood in the Yearwood.',
     king:'A quiet road. Draw a pension at the Fox each week.'
-  }[f.end]
-  if(active(f))return 'The last retreat. '+safe(f)+'/6 clear, '+f.harm+' late.\n'+plan(c)
-  return 'The army has arrived. Settle the account at the Fox. '+risk(f)+' wounds remain.'
+  }[f.end]+wounded
+  return 'The army has arrived. Settle the account at the Fox.'+wounded
 }
 export function march(c,from,to){
   const f=c.f
@@ -85,7 +85,7 @@ export function pursuit(c,add){
     })
     return
   }
-  if(!f.war||f.end)return
+  if(!f.war)return
   if(active(f)){
     const i=fronts.findIndex(([k])=>c.at===k)
     if(i===-1||f.rescue[i])return
@@ -106,9 +106,20 @@ export function pursuit(c,add){
   const i=fronts.findIndex(([k])=>c.at===k)
   if(i!==-1&&f.rescue[i]==='late')add('mend'+i,'Carry the wounded home',{group,hours:6,hint:'Spend six hours on foot or two with a good mount.' ,...c.state.gear.mount?{hours:2}:{}},()=>{
     f.rescue[i]='mended';f.harm--;c.xp('heart',2)
-    c.log('You ask after a missing soldier and are shown to a kitchen. A young man with both hands bandaged is trying to smoke a cigarette. He laughs when you say you’ve come to carry him.')
+    c.log([
+      'A woman has put her best tablecloth under him to keep the soil out of the wound. At the last turn in the path you look back. She is still at the gate in her bathrobe.',
+      'While you lower him past the guns he whistles the signal for a ceasefire. A long way upriver, another battery answers.',
+      'You pole the last barge across. Its passenger insists on getting out a penny for the fare. His fingers won’t close. You hold his hand around it all the way over.',
+      'The kennelman has sent out three dogs to keep her warm. They take turns riding on her chest until you get her down to the green.',
+      'The boy asks who carried his drum away. You take him up the road to find it. The man in the next bed at the Fox has been keeping it for him.',
+      'You sling the lamp through the crook of your elbow to leave both hands free. Along the valley the farmhouse lights go out one by one behind you.'
+    ][i])
+    if(!f.harm){
+      c.mark('stretcher','Brought the last of the wounded home')
+      c.log('At the Fox the deputy takes down the list from the door. Sail waits until she has folded it away before he gets up.')
+    }
   })
-  if(c.at!=='inn')return
+  if(f.end||c.at!=='inn')return
   if(!f.talk)add('talk','Find the deputy’s father',{group,hours:0},()=>{
     f.talk=1
     c.log('He is sitting on the bottom step of the stairs. Sail is trying to make himself small enough to fit in his lap.\n\n“I started with thirty-five men in a cart behind me,” he says. “Every time the dog stopped they took another of the boys out. You can’t expect him to do that again.”\n\nThe deputy’s hand has come to rest on the back of his neck. Neither of them seems entirely aware of it.')
@@ -128,7 +139,7 @@ export function pursuit(c,add){
     'She will teach you to cross without ink. Requires all wounded safely home.',f.harm?'Still missing: '+fronts.filter((_,i)=>f.rescue[i]==='late').map(([k])=>c.place(k).name).join(', '):'')
   ending('river','Declare the road common land','Wherever they please',
     'The road forks. One branch leads to the kitchen door of every house you have ever passed without knocking. There are a great many of them.\n\nThe first travellers come from over the sea, a woman and her little boy with a bag of laundry between them. None of you dare speak until they are by.',
-    'Open journeys to every stop with a witness. Requires 6 scents and 3 people settled on the road.',f.scent.length<6||Object.values(f.people).filter(n=>n===2).length<3?'Need six scents and three road settlements.':'')
+    'Walk instantly to the Fox from any stop with a witness. Requires 6 scents and 3 people settled on the road.',f.scent.length<6||Object.values(f.people).filter(n=>n===2).length<3?'Need six scents and three road settlements.':'')
   ending('trees','Give the regiments the Yearwood','An acre apiece',
     'They set their pikes point down and wait. It takes a long time for a tree to put down roots. Fortunately in the Yearwood you can just walk a little way to your left.\n\nAt dusk seven hundred men come back to the camp, arms full of apples, with a dog asleep in the empty cart.',
     'Harvest at the Yearwood and carry seven roads. Requires all seven parties settled.',helped(f)<7?'Find all the passengers.':'')

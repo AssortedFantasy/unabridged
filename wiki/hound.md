@@ -8,7 +8,7 @@ Choose a passenger first. Each wants a different pattern of lamps. Lay up to fiv
 
 - Each piece has two lamps. A matching pair where two roads meet is a **join**. Otherwise you have a **gap**. The carriage automatically turns each new piece to join when possible. You can flip the most recent piece yourself.
 - A route is **closed** when its very first and very last lamps match, even if there are gaps inside. Closed routes pay one coin plus one per join and one per witness.
-- You can carry a satisfied passenger instantly, without paying to travel. Each can go back into the world or stay on the road. Read the two permanent benefits before choosing.
+- Carrying a satisfied passenger takes one hour without paying to travel. Each can go back into the world or stay on the road. Read the two permanent benefits before choosing.
 - Travel collects memories at every stop on the route. It leaves you physically at the final stop. Pay one ink per gap. Lore 4 excuses the first ink. Heart 4 and Speed make the journey faster.
 - Three or more roads without gaps let you tie a private shortcut from your boarding place to the last stop for a rope. Use the crossing instantly in either direction. Untie it in the carriage to get the rope back. You can keep four.
 
@@ -29,4 +29,6 @@ Visit the inn, green, Hartwood, Candle Fen and Cloth Market. These five pieces a
 
 The deputy comes to the inn after three parties settle. Accepting the warrant starts a 24-hour clock. Clear the Red Cantons, Last Court, Orr Ferry, Hartwood, High Drovers’ Road and Saint Orra’s Keep. Their deadlines come at four-hour intervals in that order. Work ahead when convenient. Friends, supplies, rank 4 in the right skill or a willingness to take a wound all help.
 
-Each party returned to ordinary life can save one missed crossing. A missed position can still be visited later to carry the wounded home, faster on a mount. Speak to the deputy’s father at the inn. Accept a pension at once, save everyone for free ink crossings, collect six scents and settle three parties on the road for common passage, or settle all seven for the Yearwood and a seven-road carriage.
+Each party returned to ordinary life before the retreat can save one missed crossing. After the march the journal lists the places where the wounded are waiting. Carry them home in six hours on foot or two on a mount. You can still do this after settling the warrant.
+
+Speak to the deputy’s father at the inn. Accept a pension at once, save everyone for free ink crossings, collect six scents and settle three parties on the road for common passage, or settle all seven for the Yearwood and a seven-road carriage. Common passage takes you instantly to the Fox from any stop with a witness.

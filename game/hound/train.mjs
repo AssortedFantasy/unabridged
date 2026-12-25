@@ -1,6 +1,13 @@
 import {roads,ends,known,pattern,symbol} from './roads.mjs'
 import {passengers,helped,caravan,dividends} from './caravan.mjs'
 export const roadName=(c,k)=>c.place(k).name
+// Old saves can contain the same rope tied in both directions. Show one
+// crossing but keep both knots in the carriage so each rope can be recovered.
+export function shortcuts(f,at){
+  const targets=new Set()
+  for(const {a,b} of f.lines)if(a===at||b===at)targets.add(a===at?b:a)
+  return targets
+}
 const glyph=pair=>pair.map(symbol).join(' → ')
 const countKnot=(f,p)=>p.joints.length-p.light - (f.people[1]===2?1:0)
 function pieces(f){
@@ -96,8 +103,9 @@ function journey(c,add,p){
     c.log(seen.join('\n\n')||(p.closed?'The pennies ring in your pocket before the tollgate comes into sight.':'On the far side of a little stile you find your return ticket. It is in your own handwriting.'))
     c.move(last)
   })
-  if(p.light>=2&&!p.joints.includes(false)&&!f.lines.some(l=>l.a===f.home&&l.b===last)&&last!==f.home&&f.lines.length<4){
-    add('anchor','Fix a private shortcut',{group,hours:2,hint:'From '+roadName(c,f.home)+' to '+roadName(c,last)+'. Keep up to four two-way crossings.',cost:{rope:1}},()=>{
+  if(p.light>=2&&!p.joints.includes(false)&&last!==f.home&&f.lines.length<4){
+    add('anchor','Fix a private shortcut',{group,hours:2,hint:'From '+roadName(c,f.home)+' to '+roadName(c,last)+'. Keep up to four two-way crossings.',cost:{rope:1},
+      disabled:shortcuts(f,f.home).has(last)?'These stops already share a shortcut.':''},()=>{
       f.lines.push({a:f.home,b:last})
       c.log('You tie the ends together with a reef knot. Now you can use the road even when the dog is sleeping.')
     })

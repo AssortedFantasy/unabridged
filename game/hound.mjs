@@ -1,6 +1,6 @@
 // The black hound at the inn offers a map-making campaign. Earlier deeds
 // change route availability, tolls, rescue options and the people on the road.
-import {draw,train} from './hound/train.mjs'
+import {draw,train,shortcuts} from './hound/train.mjs'
 import {roads,known} from './hound/roads.mjs'
 import {helped,passengers} from './hound/caravan.mjs'
 import {report,pursuit,march} from './hound/pursuit.mjs'
@@ -18,8 +18,7 @@ function camp(c,add){
     return
   }
   if(!roads[c.at])return
-  for(const {a,b} of f.lines)if(a===c.at||b===c.at){
-    const k=a===c.at?b:a
+  for(const k of shortcuts(f,c.at)){
     add('short'+k,'Shortcut to '+c.place(k).name,{group:'Travel',hours:0},()=>{
       c.move(k);c.log('You step through a knot in the grass. A little rope burn on your thumb is all you have to show for the distance.')
     })
