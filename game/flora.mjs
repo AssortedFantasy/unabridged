@@ -4,6 +4,7 @@
 // Permanent agreements flora:common or flora:carriers. See also :drain,
 // :move, :strip, :nectar, :glass, :homestead, :twelve, :shelf, :flora.
 // Fields are local investments outside the public movement graph.
+import {sense} from './flora/gaze.mjs'
 import {weather} from './weather/climate.mjs'
 import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase} from './flora/book.mjs'
 import {read,summarize,mode,gather,plotScene,stands,works,ground} from './flora/land.mjs'
@@ -26,7 +27,7 @@ function overview(c,s,w){
   const here=z.title+' · '+w.season+' · '+w.kind+' · '+ground(c.at,s)+' · '+summarize(s)
   if(p==='soil')return here+'\n\nLocal ground · '+z.soil+'. Loam favours crops, peat favours fungi, chalk favours flowers and grit favours herbs. A native soil match adds one unit at the harvest of each managed stand.'
   if(p==='case')return caseScene(c)
-  if(p==='home')return here+'\n\n'+z.note+' '+panels[f.mode]+'. '+z.all.length+' local materials. Search out of season for smaller lots.'
+  if(p==='home')return here+'\n\n'+sense(c,z,s)+' '+panels[f.mode]+'. '+z.all.length+' local materials. Search out of season for smaller lots.'
   if(p==='groups'||p==='list')return here+'\n\n'+panels[f.mode]+'. Groups share reserves. Recovery at 00, 06, 12 and 18. A loaded cart lowers fertility and heavy woodcutting admits sun.'
   if(p==='book')return 'Recorded '+count+'/'+taxa.length+' kinds · '+f.studied+' examined in place. The society sends a hand lens for 24 studies.'
   if(p==='tags'||p==='results')return 'Material guide · '+(p==='results'?f.tag+' · '+indexed[f.tag].length+' records. Select a local find to gather it.':'Choose a use to see sources across the country.')
@@ -104,7 +105,7 @@ function reference(c,add,s,w){
   }
 }
 export default {
-  id:'flora',title:'Field margins',
+  id:'flora',title:'Field margins',needs:['path'],
   guide:{at:'green',text:'Work the commons for flax and herbs, carry a field book across the country and improve the land wherever you settle.'},
   items:{...materials,...finished},
   init:()=>({panel:null,offset:0,mode:'hand',sites:{},runs:[],book:{},studied:0,dose:null}),
@@ -127,7 +128,7 @@ export default {
     if(!land[c.at])return
     const f=c.f,go=turn(c,add)
     if(!f.panel){
-      go('look','Work the land','home',land[c.at].note,{hint:land[c.at].title+' · gather, tend, find materials or use your basket.'})
+      go('look','Work the land','home',sense(c,land[c.at],c.f.sites[c.at]||land[c.at]),{hint:land[c.at].title+' · gather, tend, find materials or use your basket.'})
       return
     }
     if(f.panel!=='home')go('home','Back to the margin','home','You step back to the edge of the ground.')

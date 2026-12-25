@@ -18,6 +18,28 @@ Each group shares reserves. Recovery is checked every six hours. Soil normally r
 
 Wild and Lore save time outside the season. Craft or Might helps with timber and sap. Dig helps with roots, Sight with fungi, Stealth with animal goods and Haul with cart loads.
 
+## Your fieldcraft
+
+Your [past and calling](path.md) change what counts as good ground.
+
+| Past | Advantage |
+| --- | --- |
+| Winter under arms | The first cart load at each margin unearths two iron. |
+| Map in a book | Study a find to locate a shelter here. Future cuts of this find at this site ignore weather stress and the storm delay. |
+| Disgraced clerk | First delivery from each site earns four coin by day, nine from 18 to 06. |
+| Wedding singer | Hand gathering flowers gives pollen. At a honey or mason bee box it adds two stock instead. |
+| Millwright | Take wood or sap to put the feeder ditch into service for free. |
+| Lost harvest | Hand gathering crops, fibres, fruit and nuts takes no reserves. Individual finds still need time to return. |
+
+- Shield-bearers leave one interval of heavy cutting damage. Outriders save an hour carting on sunny or open ground. Swords for hire get three more animal goods per load.
+- Copyists study instantly. Readers of bones get Ink for animal studies. Opticians take an extra mushroom or moss sample.
+- Rag pickers restore one soil per cart load. Joiners gain a timber or bark sample when reserves are at least four. Makers of small hours shave one hour off work over two.
+- Cutpurses gain an extra hand sample at the Green, Cloth Market, Orr Ferry, the palace boundary and the waste lots. Smugglers take two extra units by cart on damp or flooded ground. Factors can sell property at the hearing.
+- Gleaners leave reserves untouched for hand harvests of food. Winter sleepers get two extra fruits or nuts by hand. River guides save an hour on damp or flooded ground. Gathering always takes at least one hour.
+- Surgeon’s mates take two more of anything medicinal. Witnesses gain Heart for studies. Both witnesses and keepers of open doors bring an extra voice to the hearing.
+
+At eight deeds, use **Manage water and shade** on any worked margin to settle its rights. A lease permanently ends hand picking there. In return cart loads gain four units and three coin and save one hour. Refuse to get a hedge instead. Studies and planted stands work either way.
+
 ## Establishing a holding
 
 Use **Plant and tend** with a crop, herb, flower, tree or fruit sample. The nursery trades it for planting stock. You can move plants between regions. Most margins have three stands.
@@ -58,3 +80,13 @@ Ask about the parish road at the Green. Help Ellen and take the names. Visit the
 - To bind the carriers, survey a culvert in Hartwood. Craft 3 or Dig 2 saves the shoring material. The ruling cuts the soil cost of cart loads by one.
 
 The verdict is permanent. Mend the crutch on the High Drovers’ Road. Return the wages for a payment of 12 coin or put them towards shelter in Hartwood and on the pass. Visit Ellen again for the Parish tally.
+
+### Other ways through the hearing
+
+A wedding singer earns two voices at tea and a survivor of the lost harvest earns one and three bread. A map reader can go straight from tea to the hearing. The millwright, river guide and cutpurse can slip the spindle at the ferry for four fish and a quick measurement.
+
+Two endings close the pass story and forfeit the tally. Disgraced clerks, smugglers and factors can sell the cottages for 32 coin. This installs a private cart road in Candle Fen. Veterans, swords for hire and anyone who emptied Houndfell can breach the road. A driver dies. The fen drains by two steps and loses cart access forever. You take twelve wood and four iron.
+
+### A changed landscape
+
+Emptying [Houndfell](pack.md) costs a vote. Wool disappears from the high common and ravens multiply. In the Yearwood, [Sixpence](colony.md) under the swarm reduces animal harvests to one unit before calling and lease bonuses. Reuniting the sisters gives two more fruits and nuts per cut instead. Root [Saturday](plot.md) for four extra bait worms in Maud’s margin.

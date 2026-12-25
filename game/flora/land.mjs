@@ -1,5 +1,6 @@
 // All time passes in ordinary game hours. A site catches up lazily when
 // inspected. Six-hour beats avoid per-site ticking and preserve sleep/reload.
+import {missing,count,effort,costOf,annotate,imprint,lease} from './gaze.mjs'
 import {weather} from '../weather/climate.mjs'
 import {land,records,family,clip,living,byTag,ids,pages,turn,why,materials} from './book.mjs'
 export const moisture=['dry','drained','fresh','damp','flooded']
@@ -109,11 +110,11 @@ function beat(k,s,w){
 function nicheBonus(s,g){
   return s.plots.some(p=>rooted(s,p)&&p.group===g&&niche(records[p.id],s).good)
 }
-export function read(c,k=c.at){
+export function read(c,k=c.at,t=c.hour){
   const prev=c.f.sites[k]
-  if(!prev)return fresh(k,c.hour)
+  if(!prev)return fresh(k,t)
   const s={...prev,ready:{...prev.ready},bank:{...prev.bank},plots:prev.plots.map(p=>({...p})),work:{...prev.work},brood:prev.brood?{...prev.brood}:null}
-  const target=Math.floor(c.hour/6)
+  const target=Math.floor(t/6)
   // Work saturates within 32 beats. Preserve the last weather sequence for
   // sites where the only possible foraging window is narrow.
   if(target-s.stamp>96)s.stamp=target-96
@@ -147,7 +148,7 @@ export function mode(c,add){
     })
   }
 }
-export function assess(c,s,d,w){
+export function assess(c,s,d,w,t=c.hour){
   const f=c.f,k=c.at,g=d.group,amount=s.bank[g],lens=niche(d,s),season=seasonal(k,d,w)
   const study=f.mode==='study',cut=f.mode==='sweep',skill=c.rank('wild'),lore=c.rank('lore'),craft=c.rank('craft')
   const trained=skill>=3||lore>=4||c.trait('sight')>=2
@@ -155,9 +156,10 @@ export function assess(c,s,d,w){
     g==='animal'?c.trait('stealth')>=2||skill>=4:
     g==='shade'?c.trait('sight')>=2||lore>=3:
     byTag(d,'root')?c.trait('dig')>0:skill>=5
-  const fair=!stressed(s,g,w)||s.work.roof
+  const refuge=s.refuges?.[d.id]
+  const fair=refuge||!stressed(s,g,w)||s.work.roof
   const sheltered=!!s.work.glass
-  const cost=cut?Math.min(amount,4):1
+  const cost=costOf(c,d,cut)
   let n=1
   if(season&&amount>=3&&s.soil>=3)n++
   if(!!tool&&amount>=4)n++
@@ -168,13 +170,15 @@ export function assess(c,s,d,w){
   if(!season&&!sheltered)n=clip(n-1,1,cut?5:2)
   if(!cut&&f.parish?.verdict==='common'&&s.soil>=6)n++
   if(!lens.good||!fair||s.soil<2)n=Math.max(1,Math.floor(n/2))
-  let hours=1+Number(!season&&!sheltered)*(trained?1:3)+Number(cut)+Number(w.storm&&!c.trait('rain')&&!s.work.roof)
+  n=count(c,s,d,cut,n,amount)
+  let hours=1+Number(!season&&!sheltered)*(trained?1:3)+Number(cut)+Number(!refuge&&w.storm&&!c.trait('rain')&&!s.work.roof)
   if(g==='woody'&&!tool)hours++
-  if(study)hours=lore>=3?0:1
-  const wait=(s.ready[d.id]||0)-c.hour
-  const reason=study?why(f.book[d.id]?.study,'Already studied.'):why(wait>0,'Returns in '+wait+'h.')||
+  hours=effort(c,s,d,cut,hours)
+  if(study)hours=lore>=3||c.job==='folio'?0:1
+  const wait=(s.ready[d.id]||0)-t
+  const reason=missing(c,d)||(study?why(f.book[d.id]?.study,'Already studied.'):why(cut&&s.broken,'No cart road since the breach.')||why(!cut&&s.warrant,'Carts only. Change method or study.')||why(wait>0,'Returns in '+wait+'h.')||
     why(!amount,'Let this group recover. Check at the next six-hour boundary.')||
-    why(cut&&(amount<4||s.soil<3||s.damage),'Need four reserves, three soil and no recent heavy cutting.')
+    why(cut&&(amount<4||s.soil<3||s.damage),'Need four reserves, three soil and no recent heavy cutting.'))
   return {n,cost,hours,reason,cut,study,season,lens,amount,fair}
 }
 export function note(c,id,studied=false,n=0){
@@ -192,13 +196,15 @@ export function note(c,id,studied=false,n=0){
     c.log('A parcel left in your care. Inside, a linen thread and a small brass lens. One of the readers has been counting your field notes.')
   }
 }
-export function gather(c,add,s,w,d,group='Gather'){
+export function gather(c,add,s,w,d,group='Gather',extra=''){
   const f=c.f,id=d.id,g=d.group
   const {n,cost,hours,reason,cut,study,season,lens,amount,fair}=assess(c,s,d,w)
   const info=study?d.note:[d.tags.join(' '),(season?'in season':'out of season'),(!lens.good?'poor site':''),fair?'':'weather stress',amount+' reserves'].filter(Boolean).join(' · ')
-  add('pick'+id,(study?'Study ':cut?'Load ':'Gather ')+d.name+(study?'':' ×'+n),{group,hours,hint:info,disabled:reason},()=>{
+  add('pick'+id,(study?'Study ':cut?'Load ':'Gather ')+d.name+(study?'':' ×'+n),{group,hours,hint:[info,annotate(c,s,d,cut,study),extra].filter(Boolean).join(' · '),disabled:reason},()=>{
     note(c,id,study,study?0:n)
     if(study){
+      imprint(c,s,d,cut,true)
+      if(c.past==='chart')save(c,s)
       c.xp('lore',2)
       c.log(d.name+'. '+d.note+' '+(d.months.length===4?'Found year round.':'Best in '+d.months.join(' and ')+'.')+' You press a careful record, leaving the patch intact.')
       return
@@ -210,6 +216,7 @@ export function gather(c,add,s,w,d,group='Gather'){
       s.soil=Math.max(0,s.soil-(s.work.compost?1:2)+Number(c.f.parish?.verdict==='carriers')); s.damage=2
       if(g==='woody')s.cover=Math.max(0,s.cover-1)
     }
+    imprint(c,s,d,cut,false)
     save(c,s)
     c.xp(g==='animal'?'guile':'wild',1)
     c.log(d.name+' ×'+n+'. '+d.note+(!season?' It took some looking to find a late lot.':'')+
@@ -308,6 +315,7 @@ export function works(c,add,s){
     turn(c,add)('works','Back to earthworks','works','You knock the dirt from your boots.')
     return
   }
+  lease(c,add,s,save)
   turn(c,add)('soil','Choose a soil dressing','soil','You fold back a square of turf and pinch some of the earth between finger and thumb.',{group,hint:'Bring organic matter, clay, chalk or grit. Match transplanted stock to its native soil for an extra unit.'})
   for(const [id,key,d,text] of [
     ['drain','water',-1,'Open a drain'],['bank','water',1,'Raise a bank'],['thin','cover',-1,'Admit more sun'],['screen','cover',1,'Plant a screen']
@@ -321,7 +329,7 @@ export function works(c,add,s){
     })
   }
   for(const [id,label,cost,hint,msg] of improvements){
-    if(s.work[id])continue
+    if(s.work[id]||id==='road'&&s.broken)continue
     const rank=c.rank('craft'),price={...cost}
     if(rank>=4&&price.wood>1)price.wood--
     if(rank>=6&&price.iron)delete price.iron
