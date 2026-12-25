@@ -1,0 +1,17 @@
+# The Long Freeze
+
+Choose **One winter under arms** in [Character → Training](path.md), then look at the man by the window in the Fox and Firkin. Your old officer is alive. You can let him walk out of your life. If you go after him, check the journal to find out where he is now. He changes location every five hours. There is no deadline.
+
+## Blade work
+
+These opportunities come from your current calling. You don't have to be a former soldier. At each location you may take just one of the jobs. Your eighth success in the same calling earns equipment.
+
+- **Shield-bearers** stand watch. Guard 2 halves the time. Each watch buys one intervention when a blow would otherwise kill you.
+- **Outriders** learn a way back to the location just explored. Double back from the next suitable stop free of charge. The trail expires when you move on.
+- **Swords for hire** raise their fee with every job, until they've earned eight raises. Allow for injuries. A company advance from Training can swallow part of your pay.
+
+## Spoilers
+
+Kest goes from the green to the market, Orr Ferry, Lorn, the Last Court, the keep, the pass and the market, then starts again. After watching him for three hours you know about his right leg. This opens two very different endings for Shield-bearers and Outriders. Talking to him can lead to recruiting for him instead.
+
+In the yard, strike opposite his guard. Pressure weakens your strikes and makes his counterattacks stronger. A feint clears it and sets him up for a low attack, especially effective if you watched him earlier. After four exchanges he hits harder. Swords for hire can sacrifice a belt knife for a nearly certain kill. If you fall here he escapes forever, and the damage to your hand costs two Might. You can flee until the last exchange.
