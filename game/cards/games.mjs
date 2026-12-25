@@ -2,14 +2,17 @@ import {bench,home,table,invite,dig} from './people.mjs'
 import {get,initial,showAlbum,albumActions,collection,link} from './album.mjs'
 import {tableActions,tableScene,launch} from './match.mjs'
 import {contests,contestScene,settle} from './tour.mjs'
+import {editionActions,editionScene,studio} from './edition.mjs'
+import {localDoor,room,clubScene,clubActions} from './circles.mjs'
 
-export const init=()=>({...initial(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
+export const init=()=>({...initial(),...studio(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
 export function scene(c){
   const f=c.f
   if(c.at===table&&f.game)return tableScene(c)
+  if(c.at===room)return clubScene(c)
   if(c.at!==home)return
   if(!f.joined)return 'A printer named Ada Felt is looking for players. Every face on her cards belonged to someone on the same missing ferry.'
-  return showAlbum(c)||contestScene(c)||collection(f)+'\n\nPlayed '+f.games+' · won '+f.victories+'. Take one ferry each bell by boarding the stronger crew. Oak sails first, then Ash, then Elm. Later crossings are worth more.'
+  return editionScene(c)||clubScene(c)||showAlbum(c)||contestScene(c)||collection(f)+'\n\nPlayed '+f.games+' · won '+f.victories+'. Take one ferry each bell by boarding the stronger crew. Oak sails first, then Ash, then Elm. Later crossings are worth more.'
 }
 export function actions(c,add){
   const f=c.f
@@ -22,8 +25,9 @@ export function actions(c,add){
     if(c.at===home||c.at===f.game.origin)add('resume','Resume Nine Crossings',{hours:0},()=>{f.game.origin=c.at;c.move(table);c.log('Your place was kept.')})
     return
   }
+  if(c.at===room){clubActions(c,add,launch);return}
   if(c.at!==home){
-    if(f.joined){invite(c,add,id=>launch(c,id));dig(c,add,get)}
+    if(f.joined){invite(c,add,id=>launch(c,id));dig(c,add,get);localDoor(c,add)}
     return
   }
   if(!f.joined){
@@ -33,7 +37,10 @@ export function actions(c,add){
     })
     return
   }
-  if(albumActions(c,add)||contests(c,add))return
+  if(editionActions(c,add)||clubActions(c,add,launch)||albumActions(c,add)||contests(c,add))return
+  link(c,add,'studio','Use the small press','Design and distribute cards. Enables open tables at twelve locations on first use.','studio',()=>{
+    if(!f.introduced){f.introduced=true;f.pressMode=true}
+  },'Collection')
   for(const id of ['lesson','house']){
     const r=bench[id]
     add(id,'Play '+r.title,{hint:r.offer,group:'Nine Crossings'},()=>launch(c,id))

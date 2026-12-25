@@ -8,10 +8,13 @@ export default {
   guide:{at:'green',text:'Collect a free deck at the Silver Thimble. Seat the strongest crews on three ferries, then look for the passengers who modelled for the cards.'},
   places:{
     cardsParlour:{name:'The Silver Thimble',links:['green'],desc:'A card parlour above a bootmaker’s. Three model ferries on green felt.'},
+    cardsRoom:{name:'Open table',links:[],desc:'A local circle of ferry players. The club learns the last deck you distributed here.'},
     cardsTable:{name:'Nine Crossings',links:[],desc:'Your side is listed first.'}
   },
   items:{
     cardsBook:{name:'Ferry card album',desc:'Back at the Silver Thimble, off Brackenford Green, Ada keeps the printing blocks.'},
+    cardsClip:{name:'Readers’ clip',slot:'tool',traits:{focus:2},value:7,tags:'brass metal tool',desc:'A thumb rest for cutting the smallest detail into a printing block.'},
+    cardsApron:{name:'Twelve-circle apron',slot:'body',traits:{craft:2,heart:1,speech:2},value:30,tags:'cloth garment',desc:'A pocket for each club, and a thirteenth just for you.'},
     cardsToken:{name:'White ferry token',desc:'A royal passage, punched once. Issued to the living and collected from the dead.'}
   },
   actions,scene,journal,init,tests

@@ -1,5 +1,6 @@
 import {board,copy,sail,start,shuffle,boats,crew,cur,desc,face,lanes,modes,name,prize,showMove,tag,toll,totals,compare} from './battle.mjs'
 import {choose} from './pilot.mjs'
+import {initializeTable,reception} from './circles.mjs'
 import {bench,list,table} from './people.mjs'
 import {get} from './album.mjs'
 
@@ -24,6 +25,7 @@ export function launch(c,id,custom){
   const f=c.f,r=custom||bench[id],lesson=id==='lesson'
   const decks=[r.ours||f.deck,Array.isArray(r.deck)?r.deck:list(r.deck)]
   const b=start(c,lesson?decks:decks.map(d=>shuffle(c,d)),r.mode,r.first??1)
+  if(r.press)initializeTable(b,r.press,decks[0])
   const g=f.game={b,id,title:r.title,level:r.level,origin:c.at,info:'',i:null,last:null,custom:!!custom}
   c.move(table)
   c.log(r.greet+(b.first?'\n\n'+computer(g):' You board first.'))
@@ -50,7 +52,7 @@ function data(g){
     'Prize '+prize(b)+' · '+b.route.slice(b.t).map(l=>boats[l]).join(' → ')+(b.mode==='home'?'':'\n'+modes[b.mode].join(' · '))+'\n\n'+
     showBoard(b)+'\n\n'+
     'Rival holds '+join(b.hand[1].map(face))+(b.draw[0].length?'\nNext draws · '+b.draw.map(d=>face(d[0])).join(' / '):'')+'\n\n'+
-    selected+(b.first?'Rival has boarded. Your play closes the bell.':'You lead. Rival will answer.')
+    (b.press?b.press.info+'\n':'')+selected+(b.first?'Rival has boarded. Your play closes the bell.':'You lead. Rival will answer.')
 }
 export function tableScene(c){
   const g=c.f.game
@@ -83,6 +85,7 @@ function finish(c,end,quit=false){
     if(win){f.victories++;c.xp('guile',2)}
     else c.xp('heart')
   }
+  if(g.id==='show'){reception(c,g,win,draw,quit);return}
   if(g.custom){end(c,g,win,draw,quit);return}
   if(win){
     if(!f.won[g.id]){

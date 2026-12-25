@@ -1,7 +1,7 @@
 // Open hands. The top draw is public. Search never goes beyond that draw.
 // Higher levels evaluate every reply. A player going second also leads next
 // bell, so plan the pair as one turn, keeping a beam of promising positions.
-import {cards} from './stock.mjs'
+import {card} from './stock.mjs'
 import {copy,board,sail,moves,totals,compare,lanes,clamp} from './battle.mjs'
 
 function evaluate(b,s){
@@ -24,7 +24,7 @@ function evaluate(b,s){
   function resources(side){
     let power=0
     for(const id of b.hand[side]){
-      const x=cards[id]
+      const x=card(id)
       power+=Math.min(7,x.p+(x.wake?1:0)+(x.p<=2?2:0))
     }
     return .21*Math.min(b.brass[side],(9-b.t)*2)+power*.052

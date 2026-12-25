@@ -5,7 +5,8 @@
   Grow the catalogue with register() in stock.mjs. Hooks receive a fresh
   perspective on the current board, so chained effects see earlier changes.
 */
-import {cards, suits} from './stock.mjs'
+import {card, suits} from './stock.mjs'
+import {skillPlay} from './stamps.mjs'
 
 export const boats=['Oak','Ash','Elm']
 export const modes={
@@ -20,10 +21,10 @@ export const modes={
   rain:['The flood','The route changes each circuit. A ferry can sail twice in succession.'],
   guild:['Union rules','Each extra suit on your ferry adds 2 power.'],
 }
-export const name=id=>cards[id].name
-export const suit=id=>cards[id].suit
-export const face=id=>name(id)+' '+cards[id].p
-export const desc=id=>suits[suit(id)]+' · '+cards[id].text
+export const name=id=>card(id).name
+export const suit=id=>card(id).suit
+export const face=id=>name(id)+' '+card(id).p
+export const desc=id=>suits[suit(id)]+' · '+card(id).text
 export const clamp=p=>Math.max(0,Math.min(30,p))
 export const crew=(b,lane,side)=>b.units.filter(x=>(lane==null||x.lane===lane)&&(side==null||x.side===side))
 export const lanes=[0,1,2]
@@ -55,15 +56,15 @@ export function start(c,decks,mode='home',first=1){
     units:[],score:[0,0],pot:0,archive:[[],[]],wins:[0,0],played:[[],[]],results:[]}
 }
 export function copy(b){
-  return {...b,route:b.route.slice(),hand:b.hand.map(h=>h.slice()),draw:b.draw.map(h=>h.slice()),brass:b.brass.slice(),
+  return {...b,uses:b.uses?.slice(),route:b.route.slice(),hand:b.hand.map(h=>h.slice()),draw:b.draw.map(h=>h.slice()),brass:b.brass.slice(),
     units:b.units.map(x=>({...x})),score:b.score.slice(),archive:b.archive.map(a=>a.slice()),
     wins:b.wins.slice(),played:b.played.map(p=>p.slice()),results:b.results.slice()}
 }
-function born(id,side,lane,p=cards[id].p,mute=false){
+function born(id,side,lane,p=card(id).p,mute=false){
   return {id,lane,side,p:clamp(p),rate:0,ward:false,mute}
 }
 function cast(b,u,when,won=0,depth=0,id=u.id){
-  const effect=cards[id][when]
+  const effect=card(id)[when]
   if(!effect||u.mute||depth>2)return
   const side=u.side, foe=1-side, lane=u.lane, now=cur(b), next=soon(b), later=soon(b,2)
   const group=(s,l)=>crew(b,l,s).filter(x=>x!==u)
@@ -105,10 +106,11 @@ function cast(b,u,when,won=0,depth=0,id=u.id){
 }
 export function board(b,side,{i,lane,pay}){
   const [id]=b.hand[side].splice(i,1)
-  const u=born(id,side,lane,cards[id].p+(pay?2:0))
+  const u=born(id,side,lane,card(id).p+(pay?2:0))
   if(pay)b.brass[side]-=toll(b)
   b.units.push(u)
   b.played[side].push(id)
+  skillPlay(b,side,u)
   cast(b,u,'play')
   return u
 }

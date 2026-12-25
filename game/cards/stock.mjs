@@ -2,7 +2,9 @@
 // 17–18 portraits, 19–20 excavations, 21 illuminated masterwork.
 // Names and ids are save data. Do not renumber old cards.
 export const suits={M:'Marsh',I:'Iron',O:'Oar',G:'Ghost',C:'Coin',Q:'Quill'}
+import {imprint,printed} from './stamps.mjs'
 export const cards={}
+export const card=id=>printed(id)?imprint(id,cards):cards[id]
 function register(s){
   let i=0
   return (name,p,text,play,wake)=>{
@@ -13,7 +15,7 @@ function register(s){
 const count=(xs,s)=>xs.filter(x=>x.id[0]===s).length
 const variety=xs=>new Set(xs.map(x=>x.id[0])).size
 const hidden=x=>x&&x.mute
-const original=x=>cards[x.id].p
+const original=x=>card(x.id).p
 const m=register('M')
 m('Rushlight',3,'Grows 2 each bell.',({drift})=>drift(2))
 m('Pond Witch',4,'Ward this. +2 if waiting.',({u,ward,lane,now,gain})=>{ward(u);if(lane!==now)gain(2)})
@@ -214,6 +216,6 @@ q('Sky Writer',1,'Cash all other allied rates everywhere for 3 power per point, 
 })
 q('Copper Plate',2,'Repeat boarding of your strongest other ally anywhere as this card unless silent.',({strong,friends,echo})=>echo(strong(friends)))
 q('Obituary',1,'Repeat Wake of last rival archive now as a victory. +2 if absent.',({theirs,echo,gain})=>{
-  const id=theirs.at(-1);if(cards[id]?.wake)echo(id,'wake',1);else gain(2)
+  const id=theirs.at(-1);if(card(id)?.wake)echo(id,'wake',1);else gain(2)
 })
 q('River Bible',0,'Repeat boarding of the last three in your archive, oldest first.',({ours,echo})=>ours.slice(-3).forEach(id=>echo(id)))
