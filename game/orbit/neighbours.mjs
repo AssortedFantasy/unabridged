@@ -110,7 +110,7 @@ function street(c,add){
       c.log('A little ball of air turns and turns inside the glass. You can almost tell which of the little clouds is going to be a continent.')
     })
   }
-  if(f.story[i]<3)add('call'+i,'Call on '+villages[i][3],{},()=>{
+  if(f.story[i]<3&&!(i===2&&f.ran))add('call'+i,'Call on '+villages[i][3],{},()=>{
     c.log([
       ['The entire room is full of people. They have come to be present at a birth. A bead of water at the end of a twig is swelling, very slowly, into the shape of a little round head.','VEN. We have called her after your village. We hope that is acceptable.\n\nTRANSLATOR. Brackenford has a difficult time learning to wave. For the first three days the family are continually straightening up the chairs.','The day that Brackenford first gets as far as the other bank and back again, the ferry crew stand in a line and lift their caps.'],
       ['There are no sheep in the orchard. “They’ve gone home for a funeral,” Grit tells you. “You didn’t think we let a whole world go into the ground on its own?”','A postcard arrives from a blue road under a red sky. On the front, PRINTED AT THE FOOT OF THE MOUNTAIN. On the back a set of unmistakable hoofprints.','On a low branch among the fruit you find the first shoe. There are thirty-nine more over the course of the summer. Grit wears them on Sundays so as not to spoil the shine.'],
