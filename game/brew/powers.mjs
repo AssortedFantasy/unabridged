@@ -8,7 +8,10 @@ const work=a=>a.hours>0&&!road(a)&&!['wait','rest'].includes(a.id)
 const injured=(c,a,p)=>c.hp<p.hp
 const trained=(c,a,p)=>Object.keys(p.xp).filter(k=>c.state.xp[k]>p.xp[k])
 const spent=a=>(a.cost.coin||0)>0
-const offered=a=>Object.keys(a.cost).some(k=>k!=='coin'&&a.cost[k]>0)
+// The White Apron takes ingredients out of the bag while they are on
+// the board. They remain refundable until the cook finishes the plate.
+const offered=a=>a.id.startsWith('feast:cook')||
+  a.id!=='feast:prepare'&&!a.id.startsWith('feast:add')&&Object.keys(a.cost).some(k=>k!=='coin'&&a.cost[k]>0)
 function heal(c,n){const was=c.hp;c.heal(n);return (c.hp-was)+' health.'}
 function bleed(c,n) {const loss=Math.min(Math.max(c.hp-1,0),n);const hp=c.hp;c.hurt(loss);return (hp-c.hp)+' health lost.'}
 function pay(c,id,n=1){c.give(id,n);return n+' '+c.item(id).name.toLowerCase()+'.'}

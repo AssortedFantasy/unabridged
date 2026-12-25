@@ -5,6 +5,10 @@ export const start=[home,b('lesson','mud','air'),'go:brewStill']
 export const mate=(a,d,...mods)=>b('pick'+a,'pick'+d,...mods,'fire')
 export const pair=(a,d,...mods)=>mate(draws[a],draws.find(k=>signsOf[k][1]===d),...mods)
 export const tests=[
+  {name:'The whites of the apron',steps:[start,pair(1,2),pair(0,5),'go:brewHouse','go:fen','go:woods','go:green','go:vine',
+    'go:feastHouse','feast:sign','feast:seat0','go:feastHearth',b('case','drinkbrewWolf','drinkbrewBramble','shut'),
+    Array(4).fill(['feast:addbread','feast:undo']),'feast:ask','feast:prepare','feast:cookfire'],
+    check:c=>c.f.heart.every(d=>d.n===3)&&c.count('coin')===14&&c.count('herb')===4&&c.hp===17},
   {name:'Test a hare loaf and brew with the second',steps:['go:green','go:coreOven','oven:startbread','oven:shape0',Array(4).fill('oven:lip'),'oven:out',
     'go:green','go:inn',home,b('lesson'),'go:brewStill',b('test','shelf','testcoreHare','clear','pickcoreHare','shelf','pickbread','fire')],
     check:c=>c.f.known.coreHare&&!c.has('coreHare')&&c.has('brewClover',2)&&c.count('brewDross')===5},

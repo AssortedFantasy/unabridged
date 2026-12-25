@@ -31,6 +31,8 @@ With Lore + Sight + Assay 5 you can forecast all eight beats at the Pelican at o
 
 Carry any number of bottles. One cordial and one vice can circulate at a time. Each dose lasts for a fixed number of triggers, even on other adventures. You can purge either early for free. Check action hints when travelling or working on a timed puzzle. Vices settle first and can take you down to one health.
 
+At [the White Apron](feast.md), Livery of wolves and Bramble vice trigger once when you cook a plate. Moving ingredients to and from the board costs no doses.
+
 ### Writing Room and Pelican
 
 Beak can conduct a six-batch series while you travel. Make six distinct pairs yourself and discover at least one pair in the family you want. Each series takes two of each garden ingredient. Collect partial results or return after 24 hours.
