@@ -12,7 +12,9 @@ These opportunities come from your current calling. You don't have to be a forme
 
 ## Spoilers
 
-Kest goes from the green to the market, Orr Ferry, Lorn, the Last Court, the keep, the pass and the market, then starts again. After watching him for three hours you know about his right leg. This opens two very different endings for Shield-bearers and Outriders. Talking to him can lead to recruiting for him instead.
+Kest goes from the green to the market, Orr Ferry, Lorn, the Last Court, the keep, the pass and the market, then starts again. You can still let him walk away when you find him, even after fleeing a duel. After watching him for three hours you know about his right leg. This opens two very different endings for Shield-bearers and Outriders. Talking to him can lead to recruiting for him instead.
+
+If you enlist, Kest pays 18 coin per district. Meet your first recruit, Tarn, at Orr Ferry **before signing a fourth man**. Time alone will never sail the boat. Return 18 coin to release Tarn and keep recruiting, or surrender the lanyard to free the entire roll and quit for good. Find Tarn back where you took him for a watch against a fatal blow. If the boat sails with him aboard, he gets six from each subsequent fee and you get twelve.
 
 In the yard, strike opposite his guard. Pressure weakens your strikes and makes his counterattacks stronger. A feint clears it and sets him up for a low attack, especially effective if you watched him earlier. After four exchanges he hits harder. Swords for hire can sacrifice a belt knife for a nearly certain kill. If you fall here he escapes forever, and the damage to your hand costs two Might.
 

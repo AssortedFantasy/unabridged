@@ -51,6 +51,10 @@ function winter(c,add){
    return
  }
  if(c.at!==where(c,f))return
+ add('enough','Let Kest walk away',{group,hours:0,hint:'End the pursuit for good.'},()=>{
+   f.end='gone';c.mark('gone','Saw a man leave')
+   c.log(f.beat!=null?'You find yourself looking for a wall and a gate. You turn around. All the way back you are opening and closing your hand.':'He stops to empty a stone out of his shoe. When he starts off again you stay where you are.')
+ })
  if(!f.speak)add('speak','Ask him how he sleeps',{group,hours:0},()=>{
    f.speak=1
    c.log('“On my right. My hip goes if I sleep on the other side.”\n\nHe means it. He doesn’t know you. Then you tell him when it was, and he tries to put his hand on your arm.\n\n“Christ. We were magnificent.”')
@@ -112,8 +116,43 @@ function duel(c,add){
    c.move(f.stuck);f.stuck='';f.start=c.hour;c.log('You have grit up one side of your face. You are alive. He goes to ground on the green.')
  })
 }
+// The boat sails on the fourth enlistment, never on the world clock.
+// Leaving the company at the quay ends recruiting without reopening the duel.
+function company(c,add){
+ const f=c.f,group='The Long Freeze'
+ if(f.end!=='company')return
+ const n=f.draft.length, pending=n>0&&!f.passenger
+ if(pending&&c.at==='quay'){
+   if(!f.tarn)add('tarn','Meet your first recruit under the gangplank',{group,hours:0},()=>{
+     f.tarn=true
+     c.log('The man you took at '+c.place(f.draft[0]).name+' is on his knees beside a pile of boots. Tarn Balve. By the time you remember his name he’s got the two of yours off.\n\n“Never fitted soldiers before,” he says. “Forty-eight pairs. Half of them with bunions. See what you can do about getting me off this boat, will you? They won’t argue with that cord.”\n\nOn the bench beside him is the paper you signed. It hasn’t gone aboard yet. The quartermaster will take your fee back for one name. For the whole sheet he wants your warrant.')
+   })
+   else{
+     add('fee','Buy Tarn out',{group,cost:{coin:18},hint:'Return one fee. Tarn goes home. You keep the warrant and can still recruit.'},()=>{
+       f.passenger='free';c.mark('free','Bought Tarn Balve out of the company')
+       c.log('He counts the money before handing it over. “You got all that for just me?” The quartermaster bites the last penny. Tarn walks off the quay in his socks. Look for him at '+c.place(f.draft[0]).name+'.')
+     })
+     add('paper','Trade the lanyard for the whole roll',{group,cost:{mudCord:1},hint:'Free all '+n+' and quit for good. Keep the money. No more recruits.'},()=>{
+       f.end='quit';f.passenger='free';c.mark('roll','Broke the company’s muster')
+       c.log('The quartermaster slips the cord over his own head and has you tie the knot for him. You take the list down the line. '+(n===1?'One man to find.':n+' men to find. The last one refuses to believe you until you rip his name off the sheet.')+'\n\nTarn takes the bootmaker’s last with him. You will find him again at '+c.place(f.draft[0]).name+'.')
+     })
+   }
+ }
+ if(sites[c.at]&&!f.draft.includes(c.at)){
+   const share=f.passenger==='sailed',price=share?12:18
+   add('draft','Take a man for the major',{group,hours:3,hint:'Get '+price+' coin. Each district can be pressed once.'+(n===3&&pending?' The boat will sail with Tarn on board. Future fees fall to 12.':share?' Six go to Tarn.':'')},()=>{
+     f.draft.push(c.at);c.give('coin',price)
+     if(!n)c.log('You buy him two rounds, and then you put the coin in his hand. It’s only when he sees the men behind him that he realizes what he’s taken.\n\nTarn Balve will be fitting boots at Orr Ferry until you sign a fourth man. He wants a word.')
+     else if(n===3&&pending){
+       f.passenger='sailed';c.mark('boat','Sent the first four downriver')
+       c.log('The boat goes down on the evening tide. On the next pay chit there are two names. Tarn gets six pennies out of every fee for fitting the boots. He’s written you a receipt on the back of a pattern for a left sole.')
+     }else c.log(share?'You measure his feet for Tarn. He tells you his own father used to do that with a bit of string.':'You get his boots, his name and most of his teeth. He’ll be on the road before dawn.')
+   })
+ }
+}
 function scene(c){
  const f=c.f
+ if(f.end==='company'&&f.draft.length&&!f.passenger&&c.at==='quay')return 'Tarn Balve is fitting boots under the gangplank. The boat sails with four recruits. '+f.draft.length+' names on the roll.'
  if(c.at==='mudYard')return 'Kest has '+f.blood+' health. Guard '+f.stance+'. Pressure '+f.pressure+'. '+(f.beat>3?'He is fighting to kill.':'After four exchanges he will strike harder.')+' If you spend time, he escapes and you must track him down again.'
  if(f.hunt&&!f.end&&!f.stuck&&where(c,f)===c.at)return 'Major Kest is here. He is due to leave in '+hour(c,f)+'h.'
  if(c.past==='siege'&&c.at==='inn'&&!f.saw)return 'The man drinking at the window was supposed to have died at Asch.'
@@ -125,9 +164,10 @@ function actions(c,add){
  if(f.turn&&f.turn!==c.at&&sites[c.at])add('return','Double back to '+c.place(f.turn).name,{hours:0,group:'Travel'},()=>{
    c.move(f.turn);f.turn='';c.log('You put a spur to the horse. The way back is still open.')
  })
- if(f.end==='company'&&sites[c.at]&&!f.draft.includes(c.at))add('draft','Take a man for the major',{group:'The Long Freeze',hours:3,hint:'Get 18 coin for a recruit. Each district can be pressed once.'},()=>{
-   f.draft.push(c.at);c.give('coin',18)
-   c.log(f.draft.length===1?'You buy him two rounds, and then you put the coin in his hand. It’s only when he sees the men behind him that he realizes what he’s taken.':'You get his boots, his name and most of his teeth. He’ll be on the road before dawn.')
+ company(c,add)
+ if(f.passenger==='free'&&!f.shoes&&c.at===f.draft[0])add('shoes','Let Tarn mend your boots',{group:'The Long Freeze',hours:2,hint:'Earn one intervention against a fatal blow.'},()=>{
+   f.shoes=true;f.guard++
+   c.log('“Try the other one.” You have been standing on one leg in his doorway for the better part of an hour. He taps a tack in with the handle of a kitchen knife. “I’d have gone if they’d asked me.”\n\nA man waiting his turn has heard the whole story. He’ll stand a watch for you.')
  })
 }
 const start=['path:past','path:pastsiege','path:trainblade','path:takeedge','mud:face','mud:winter','mud:hunt','go:green']
@@ -157,12 +197,17 @@ export default {
  defeat(c,at){if(at==='mudYard'){c.f.end='wound';c.f.stuck='';c.log('You remember him probing between your tendons with the point. You never see him again. Your left hand will never close properly.')}} ,
  journal(c){
    const f=c.f
-   if(f.end==='company')return 'Kest pays for recruits, one per district.'
+   if(f.passenger==='free'&&!f.shoes)return 'Tarn is back at '+c.place(f.draft[0]).name+'. Take him your boots.'
+   if(f.end==='company')return f.draft.length&&!f.passenger?'Meet Tarn at Orr Ferry before signing a fourth recruit. '+f.draft.length+'/4 on the roll.':'Kest pays '+(f.passenger==='sailed'?12:18)+' coin for recruits, one per district.'
    if(f.end||!f.saw)return
    if(f.hunt)return f.stuck?'Two men in a yard.':'Major Kest is at '+person(c,f)+' for '+hour(c,f)+'h. He walks the green, market, ferry, Lorn, court, keep, pass and market, then repeats.'
    return 'Decide what to do about Kest at the Fox or on the green.'
  },
  tests:[
+   {name:'The boots left on the quay',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','mud:draft','go:quay','mud:tarn','wear:mudCord','mud:paper','go:market','go:green','mud:shoes'],check:c=>c.f.end==='quit'&&!c.has('mudCord')&&c.f.guard===1&&c.f.draft.length===2},
+   {name:'A single name',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','go:quay','mud:tarn','mud:fee','mud:draft'],check:c=>c.f.passenger==='free'&&c.f.end==='company'&&c.f.draft.length===2},
+   {name:'The fourth name',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','mud:draft','go:quay','mud:draft','mud:tarn','go:coast','mud:draft','go:quay','go:market','go:green','go:inn','mud:draft'],check:c=>c.done('mud:boat')&&c.count('coin')===96},
+   {name:'A change of heart',steps:[start,'mud:cut','mud:flee','mud:enough'],check:c=>c.done('mud:gone')&&!c.f.stuck},
    {name:'No sleeping through a duel',steps:[start,'mud:cut','mud:low','rest'],check:c=>c.at==='green'&&!c.f.stuck&&!c.f.end&&where(c,c.f)==='market'},
    {name:'Track him down after losing the yard',steps:[start,'mud:cut','mud:high','rest','go:market','mud:cut'],check:c=>c.at==='mudYard'&&c.f.blood===12&&c.f.beat===0&&c.f.stuck==='market'},
    {name:'revenge',steps:[start,'mud:cut','mud:throw','mud:low'],check:c=>c.f.end==='dead'&&c.has('mudBelt')&&!c.has('knife')},
