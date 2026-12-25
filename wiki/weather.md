@@ -51,7 +51,9 @@ Open your case in the field or choose a linked destination on the chart. A pot a
 
 ### Hett’s washhouse
 
-Each order has a deadline, soil, strength and moisture. Return it clean and dry. Late orders pay half. Soap removes 3 soil, or 4 at craft 2. A paddle removes 6 at the cost of one strength. Replace ruined cloth or hand back the load to retry. Wring out water by hand or build a drying rack for two wood between orders.
+Each order has a deadline, soil, strength and moisture. Return it clean and dry. Late orders pay half the base rate. Soap removes 3 soil, or 4 at craft 2. A paddle removes 6 at the cost of one strength. Replace ruined cloth or hand back the load to retry. Wring out water by hand or build a drying rack for two wood between orders. **Soap and wring the whole load** takes the usual number of hours in one turn.
+
+Watch for an optional finish worth 5 extra coin on time. You can meet it outdoors, then finish the job by hand. For example, leave the barber’s sheets out until the rain or snow removes the last soil. **Tend the wash** can skip ahead to the next useful change or stop before damage. Check the journal for progress when away from the yard, even without a field watch.
 
 On the outdoor line, rain removes 2 soil per hour and snow 1, but both add 3 water. Fog adds 1 water. Dry air removes 1 water plus 1 in wind of force 2 or higher and 1 above 18°. Lash the wash against gales and shade it against scorching heat. Loads stay safe in the basket. Rack and line work continues while you're away until the job is clean and dry, ruined or left for 48 hours.
 
@@ -74,3 +76,5 @@ With bellows, three posts and five distinct observations, take the keys to the j
 ### Hett’s register
 
 Return the second order to get the Collier’s mitts. Finish all five for a Register coat, local trust in the Orr valley and Hett’s help. For the last delicate coat, use soap and hand wringing, or keep it on the line in gentle rain and dry it indoors.
+
+After registration the orders rotate among poll curtains, signal flags and a piano cover. For the extra pay, hang the curtains in fog for an hour, lash the flags through one hour of storm or blizzard, or dry the clean cover outdoors in wind of force 2 or more. Pots opened in the Orr valley count.

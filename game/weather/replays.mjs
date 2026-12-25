@@ -29,3 +29,11 @@ tests.push(
 )
 const wash=n=>w(['accept',...Array(n).fill('soap'),...Array(Math.ceil(3*n/2)).fill('wring'),'finish'].join(' '))
 tests.push({name:'Register',steps:[start,'go:weatherWash',wash(2),wash(3),wash(2),wash(3),wash(2),'wear:weatherShirt'],check:c=>c.wears('weatherShirt')&&c.done('weather:hett')})
+const regular=[start,'go:weatherWash',Array(5).fill(w('accept byhand finish'))]
+tests.push(
+  {name:'Rain finishes the rinse',steps:[w('@green @weatherYard @weatherWash accept line attend basket byhand finish')],check:c=>c.hour===19&&c.count('coin')===22&&!c.f.signed},
+  {name:'A forgotten rack',steps:[start,w('@green @market'),'buy:wood','buy:wood',w('@green @weatherYard @weatherWash rack accept inside'),Array(6).fill('rest')],check:c=>c.f.load.site==='basket'&&c.f.load.soil===4},
+  {name:'Fold the ballot curtains in bottled fog',steps:[regular,w('@weatherYard @green @market'),'buy:salt','buy:salt','buy:herb','buy:wood',
+    w('@green @weatherYard @weatherLab buy stillrain stillfog @weatherYard @green watch jars pourfog @weatherYard @weatherWash accept line hour basket byhand finish')],
+    check:c=>c.f.index===6&&c.has('weatherShirt')&&c.state.log.at(-1).text.includes('Five extra coins')}
+)

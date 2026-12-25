@@ -18,8 +18,33 @@ const orders=[
     'A porter takes the canvas by the wire loops and makes a narrow roll. You ask what happened to the person inside. He smiles cautiously. “I’ve got a bit of a cough left.”'],
   ['The register coat',8,2,22,18,
     'Hett brings it out wrapped in damp paper. A long white robe, lined with the names of the children who were born in Thread Row. She puts your hand over a little open space. “Something was written there. I’d be glad to see it again.”',
-    'You lift the lining to the daylight. There it is in the very pale ink that the poor could only afford by the line. Henrietta, daughter of Moss, born in a storm. Hett copies it onto a square of sugar paper. The next day she goes down to the hall and registers to vote.']
+    'You lift the lining to the daylight. There it is in the very pale ink that the poor could only afford by the line. Henrietta, daughter of Moss, born in a storm. Hett copies it onto a square of sugar paper. The next day she goes down to the hall and registers to vote.'],
+  ['The poll curtains',6,3,16,9,
+    'Hett unrolls a bolt of grey flannel. The voter stands behind it to put a pebble in a jar. Half the parish has been wiping its hands on the hem. “Fog raises the nap,” she says. “Otherwise you can see which way the hand goes.”',
+    'The clerk hangs the curtains. Hett tries every booth in turn. She stands in the last one for a very long time.'],
+  ['Signal flags',8,3,18,11,
+    'A salt line runs diagonally across the flags. The coast crews want to know whether the new seams will hold in a blow. The pilot has left you a paper of pins, point down in a potato.',
+    'Captain Lale sends the flags up one after another. The message takes half an hour to fly. Hett reads it to you. “Send back the potato.”'],
+  ['The piano cover',10,2,20,12,
+    'The black cover is the exact shape of the piano. The hauliers have to get both up the Stair, so Des has asked you to try it as a sail while it dries.',
+    'The swifts get the piano airborne. The cover fills like a cheek. Far up the Stair you can hear the pedals clacking.']
 ]
+// First five are personal visits. After registration the yard takes regular
+// contracts. Existing saves without a ticket keep the order already in hand.
+const ticket=f=>f.load?f.load.ticket??f.index%5:f.index<5?f.index:5+(f.index-5)%3
+const finishes=[
+  'Wash away the last soil on the line in rain or snow.',
+  'Dry the last water on the line in wind of force 2 or more.',
+  'Let snow settle on the linen on the line.',
+  'Dry the last water on the line in heat of 30° or more. Shade protects the canvas.',
+  '',
+  'Leave the curtains in fog for one hour on the line.',
+  'Leave the flags lashed to the line for an hour in a storm or blizzard.',
+  'Dry the last water on the line in wind of force 2 or more.'
+]
+const premium=(id,a)=>!finishes[id]?'':a?.extra?'Special finish earned. Return on time for 5 extra coin.':'For 5 extra coin on time · '+finishes[id]
+const ready=a=>!a.water&&!a.soil
+const earnings=(c,a,o)=>c.hour<=a.due?o[4]+(a.extra?5:0):Math.floor(o[4]/2)
 const air={
   clear:'a good drying day',cloud:'a dull sky',fog:'a wet fog',rain:'a rinsing rain',storm:'a tearing gale',snow:'a whitening snow',blizzard:'a white gale',heat:'a baking sun'
 }
@@ -29,6 +54,7 @@ function step(load,w){
     return
   }
   if(load.site==='basket')return
+  const wet=load.water>0,dirty=load.soil>0
   if(w.wet||w.fog){
     load.water=Math.min(12,load.water+(w.fog?1:3))
     if(w.wet)load.soil=Math.max(0,load.soil-(w.rain?2:1))
@@ -37,31 +63,61 @@ function step(load,w){
     load.water=Math.max(0,load.water-1-Number(w.wind>=2)-Number(w.temp>18))
     if(w.heat&&load.water===0&&!load.shade)load.life--
   }
+  const dried=wet&&!load.water&&!load.soil
+  if(load.life&&[
+    dirty&&!load.soil&&w.wet,dried&&w.wind>=2,w.snow,dried&&w.heat,false,
+    w.fog,w.storm&&load.tie,dried&&w.wind>=2
+  ][load.ticket])load.extra=true
 }
 const status=a=>'Soil '+a.soil+' · water '+a.water+' · strength '+a.life+'/'+a.max+'.'
+const wringRate=c=>2+Math.min(3,c.trait('might')+Number(c.wears('weatherMitt')))
+// Forecast the next useful stopping point through the same hour-by-hour
+// rules as unattended laundry. Stop before damage or a missed deadline.
+function lookout(c,site){
+  const a=c.f.load,trial={...a,site,ticket:ticket(c.f)}
+  const takeIn=(a.site===site&&a.takeIn)||c.hour+48
+  const end=Math.min(c.hour+24,takeIn,a.due>c.hour?a.due:Infinity)
+  for(let h=c.hour;h<end;h++){
+    step(trial,weather(c,'green',h))
+    if(trial.life<a.life)return {hours:h-c.hour,description:'Damage starts at '+day(h)+'.'}
+    const result=ready(trial)?'Ready':trial.extra&&!a.extra?'Special finish':a.soil&&!trial.soil?'Clean':a.water&&!trial.water?'Dry':''
+    if(result)return {hours:h+1-c.hour,description:result+' by '+day(h+1)+'. '+status(trial)}
+  }
+  return {hours:0,description:'By '+day(end)+' · '+status(trial)}
+}
+export function washNote(c){
+  const a=c.f.load
+  if(!a)return ''
+  const o=orders[ticket(c.f)]
+  const state=!a.life?'Torn. Replace cloth.':ready(a)?'Ready for '+earnings(c,a,o)+' coin.':a.site+' · '+status(a)
+  return 'Hett’s washhouse · '+o[0]+' · '+state+' Due '+day(a.due)+'.'
+}
 export function tickLoad(c,from,to){
   const a=c.f.load
   if(!a||a.site==='basket'||a.life===0)return
   // A completed job goes in the basket automatically. A long absence gets
   // the first two days of washing and then Hett saves what is left.
-  for(let h=from;h<Math.min(to,from+48);h++){
+  a.takeIn??=from+48
+  a.ticket??=ticket(c.f)
+  for(let h=from;h<to;h++){
     step(a,weather(c,'green',h))
-    if(!a.life||!a.water&&!a.soil||h===from+47){a.site='basket';break}
+    if(!a.life||ready(a)||h+1>=a.takeIn){a.site='basket';break}
   }
 }
 export function washScene(c){
-  const f=c.f,a=f.load,o=orders[f.index%orders.length]
-  if(!a)return o[0]+' · '+o[1]+' soil, '+o[2]+' strength. '+o[3]+' hours for full pay of '+o[4]+' coin. Late jobs pay half. Ruined fabric can be replaced.'
+  const f=c.f,a=f.load,id=ticket(f),o=orders[id]
+  if(!a)return o[0]+' · '+o[1]+' soil, '+o[2]+' strength. '+o[3]+' hours for full pay of '+o[4]+' coin. Late jobs pay half. Ruined fabric can be replaced. '+premium(id)
   const next={...a},w=weather(c,'green')
   step(next,w)
-  return o[0]+' · '+a.site+'. Due '+day(a.due)+'. '+status(a)+'\n\nNext hour · '+air[w.kind]+'. '+status(next)+' Rain cleans but soaks. Gales tear unless tied. Heat scorches dry fabric unless shaded. The rack dries by one each hour. Clean, dry goods come inside automatically.'
+  if(!a.life||ready(a))return washNote(c)
+  return o[0]+' · '+a.site+'. Due '+day(a.due)+'. '+status(a)+' '+(c.hour<a.due?premium(id,a):'Late jobs pay half.')+'\n\nNext hour · '+air[w.kind]+'. '+status(next)+' Rain cleans but soaks. Gales tear unless tied. Heat scorches dry fabric unless shaded. The rack dries by one each hour. Clean, dry goods come inside automatically.'
 }
 export function wash(c,add){
-  const f=c.f,a=f.load,o=orders[f.index%orders.length]
+  const f=c.f,a=f.load,id=ticket(f),o=orders[id]
   const act=(id,label,hint,cb,opts={})=>add(id,label,{hint,group:'Washhouse',...opts},cb)
   if(!a){
     act('accept','Take in '+o[0].toLowerCase(),'Begin the deadline now.',()=>{
-      f.load={soil:o[1],water:0,life:o[2],max:o[2],due:c.hour+o[3],site:'basket'}
+      f.load={ticket:id,soil:o[1],water:0,life:o[2],max:o[2],due:c.hour+o[3],site:'basket'}
       c.log(o[5])
     },{hours:0})
     if(!f.rack)act('rack','Build a drying rack','Indoor drying at one per hour in any weather.',()=>{
@@ -71,10 +127,10 @@ export function wash(c,add){
   }
   if(a.life>0){
     if(!a.soil&&!a.water){
-      act('finish','Return the wash','Collect '+(c.hour<=a.due?o[4]:Math.floor(o[4]/2))+' coin.',()=>{
+      act('finish','Return the wash','Collect '+earnings(c,a,o)+' coin.',()=>{
         const on=c.hour<=a.due
-        c.give('coin',on?o[4]:Math.floor(o[4]/2));c.xp('craft',2)
-        c.log(o[6]+(on?'':' Late delivery. Half pay.'))
+        c.give('coin',earnings(c,a,o));c.xp('craft',2)
+        c.log(o[6]+(!on?' Late delivery. Half pay.':a.extra?' Five extra coins for the finish.':''))
         f.index++;f.load=null
         if(f.index===2)c.give('weatherMitt')
         if(f.index===5){
@@ -87,11 +143,11 @@ export function wash(c,add){
     if(a.site!=='basket')act('basket','Bring it inside','Stop exposure. Work on the fabric by hand.',()=>{
       a.site='basket';c.log('You shoulder the weight of water. The basket creaks.')
     },{hours:0})
-    if(a.site!=='line')act('line','Hang it in the yard','Expose the load to each passing hour of weather.',()=>{
-      a.site='line';c.log('The line bows down into the street.')
+    if(a.site!=='line')act('line','Hang it in the yard',lookout(c,'line').description,()=>{
+      a.site='line';a.takeIn=c.hour+48;c.log('The line bows down into the street.')
     },{hours:0})
     if(a.site!=='rack'&&f.rack)act('inside','Use the rack','Dry indoors at one per hour.',()=>{
-      a.site='rack';c.log('You hang the long ends through the banisters.')
+      a.site='rack';a.takeIn=c.hour+48;c.log('You hang the long ends through the banisters.')
     },{hours:0})
     if(a.site==='line'&&!a.tie)act('tie','Lash the sheets','Prevent gale damage.',()=>{
       a.tie=true;c.log('Hett shows you how to tie the knot that leaves no mark.')
@@ -112,12 +168,24 @@ export function wash(c,add){
         })
       }
       if(a.water){
-        const n=2+Math.min(3,c.trait('might')+(c.wears('weatherMitt')?1:0))
+        const n=wringRate(c)
         act('wring','Wring by hand','Remove '+n+' water.',()=>{
           a.water=Math.max(0,a.water-n);c.log('First a brown stream, then a spotted line of drops.')
         })
       }
-    }else act('hour','Stay by the wash','Pass one hour in these conditions.',()=>c.log('A blackbird whistles on the wall.'))
+      const soap=Math.ceil(a.soil/(3+Number(c.rank('craft')>=2)))
+      const hours=soap+Math.ceil(Math.min(12,a.water+3*soap)/wringRate(c))
+      if(hours>1)act('byhand',soap?'Soap and wring the whole load':'Wring until dry','Finish by '+day(c.hour+hours)+'. '+(c.hour+hours>a.due?'Late delivery.':'Time passes everywhere.'),()=>{
+        a.soil=0;a.water=0
+        c.log('You work from one end of the basket to the other. The last twist makes a small wet noise. Hett tries a corner against her cheek.')
+      },{hours})
+    }else{
+      const {hours,description}=lookout(c,a.site)
+      act('hour','Stay by the wash',description,()=>c.log('A blackbird whistles on the wall.'))
+      if(hours>1)act('attend','Tend the wash for '+hours+' hours',description+' Time passes everywhere.',()=>{
+        c.log('The light moves from one side of the basket to the other.')
+      },{hours})
+    }
   }else act('replace','Replace torn cloth','Restore strength. Keep working.',()=>{
     a.life=a.max;c.log('The patch is a shade brighter than the fabric around it. Hett looks the other way.')
   },{cost:{cloth:1}})

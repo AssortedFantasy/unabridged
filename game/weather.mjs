@@ -7,7 +7,7 @@
 import {weather,zones} from './weather/climate.mjs'
 import {districts,nextEvent,note,localBrief,warn,protect,settle,day} from './weather/crises.mjs'
 import {jars,instrument,release,verify,progress,laboratory,steer,changes} from './weather/still.mjs'
-import {wash,washScene,tickLoad} from './weather/wash.mjs'
+import {wash,washScene,washNote,tickLoad} from './weather/wash.mjs'
 import {tests} from './weather/replays.mjs'
 const items={
   weatherNeedle:['Pressure needle','Linked to three stations. Read changes in the air over a battlefield or a flight.','tool',{sight:2,focus:1},'metal glass instrument',18],
@@ -135,8 +135,10 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(!f.signed||f.quiet)return
-    return note(c,nextEvent(c))+(f.pay?' '+f.pay+' coin at the yard.':'')+(f.load?' Wash due '+day(f.load.due)+'.':'')
+    if(f.quiet)return
+    return [f.signed?note(c,nextEvent(c)):'',f.pay?f.pay+' coin at the yard.':'',
+      f.promise?'Glassworks expects '+f.promise.kind+' at '+zones[f.promise.z][1]+' on '+day(f.promise.hour)+'.':'',
+      washNote(c)].filter(Boolean).join('\n')||undefined
   },
   actions(c,add){
     const f=c.f,z=sites[c.at]
