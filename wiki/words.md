@@ -6,6 +6,8 @@ Take the High Drovers’ Road from Cloth Market to Saint Orra’s Keep. Walk und
 
 **Compose a spell** lets you choose a root, a source, a recipient and an ending. Ash moves heat, Dun moves weight and I moves voice. The numbers always read **heat / weight / voice**. Each runs from 0 to 6. Read the ending’s preview before casting. Changing or striking out a draft is free.
 
+**Repeat** recites your last spell in one action at its normal time cost. It appears only when both objects are in reach and the spell still works. Check the new preview, especially before an exchange. Examination spells are separate.
+
 The quill, snow, bell and stove are available at school and at the ten field stations. At each field station you also have a local object. Its numbers persist when you leave. If an object fills up, you can often exchange the whole quantity with a less crowded one. At school, pull the bell rope for free voice and feed the stove wood for heat.
 
 | Ending | Effect |
@@ -57,6 +59,13 @@ Students have extra ways to repair the signal and clear the siding at [Little Su
 - Empty the bell of voice and get its weight down to 3 or less. Help Lark tune it for En.
 - Give the stove at least 3 weight and help Mole press the wings. On the High Drovers’ Road give the kite 0 weight and at least 2 voice. Test the wings for La. From then on, spend one quill heat to fly between the road, Keep and bay.
 - Read Sallow’s notebooks after attending the council in the snow or reaching Lore 3. This teaches Ek.
+
+### Mole’s letter
+
+After testing the wings, fly to Shingle Bay. How you deliver the letter permanently changes the way you fly.
+
+- Give the conch at least 5 voice and read the letter aloud. This spends 5 voice. With no heat left in the quill, flights can use 1 quill voice instead.
+- Empty the conch of weight and voice, then give it at least 3 heat. Spend 3 heat to deliver the sealed letter. Flights out of Shingle Bay no longer need any charge.
 
 ### Stint
 

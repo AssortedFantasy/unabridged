@@ -1,5 +1,6 @@
 // Exports wdSchool (off ruin), wdFlake, wdExam, wdQuill.
 // Marks words:student, words:graduate, words:disperse, words:freehold, words:flight.
+// words:letter resolves Mole’s errand. f.letter changes his flights permanently.
 // A spell is [quality index, donor, recipient], followed by an inflection.
 // Numbers belong to the named objects, even when the speaker goes elsewhere.
 const qualities = ['heat', 'weight', 'voice']
@@ -59,15 +60,19 @@ function freshPaper(f){
   f.draft=null
 }
 const balanced = f => paper.every(id=>f.sheet[id].every(q=>q===2))
+const canName = (c,p) => p.slice(1).every(id=>subjects(c).includes(id))
+const canWrite = c => school(c)||onPaper(c)||remote(c)||pinned(c)
+const current = c => c.f.draft?.at===c.at&&canWrite(c)&&canName(c,c.f.draft.parts)?c.f.draft:null
 function write(c,add){
-  const f=c.f, exam=onPaper(c), grid=board(c), d=f.draft
+  const f=c.f, exam=onPaper(c), grid=board(c), d=current(c)
   const menu=(id,label,hint,run)=>add(id,label,{hours:0,group:'Spelling',hint},run)
-  if(!d || d.at!==c.at||d.parts.slice(1).some(id=>!subjects(c).includes(id))){
+  if(!d){
     if(exam && (balanced(f)||f.moves>=grades[f.grade].limit)) return
     menu('start','Compose a spell',register(c),()=>{
       f.draft={at:c.at,parts:[]}
       c.log('Name a quality first. '+register(c))
     })
+    if(!exam&&f.last&&canName(c,f.last.p)) endings(c,add,f.last.p,f.last.v)
     return
   }
   menu('cancel','Strike out the line','Leave all quantities unchanged.',()=>{ f.draft=null; c.log('You eat the scrap. It tastes of cloves.') })
@@ -81,38 +86,48 @@ function write(c,add){
     for(const id of subjects(c)) if(a!==id) menu('noun'+id,(a?'To ':'From ')+name[id]+' · '+grid[id][i]+' '+qualities[i],line(id,grid[id]),()=>{
       p.push(id); c.log(phrase(p)+(a?'. Give it an ending.':' … to what?'))
     })
-  } else {
-    const spell=(v,label,hint)=>{
-      const preview=delta(i,grid[a],grid[b],v)
-      const fail=!preview ? 'No change, or a number would fall outside 0–6.' :
-        v==='echo' && f.echo ? 'Finish or silence the current echo first.' : ''
-      add(v,label,{group:'Endings',hint:hint+(preview?' → '+line(a,preview[0])+' · '+line(b,preview[1]):''),disabled:fail},()=>{
-        const result=enact(grid,p,v)
-        f.draft=null
-        c.log(phrase(p)+' — '+label+'. '+result+'.')
-        if(exam){ f.moves++; return }
-        if(!f.used[v]){ f.used[v]=true; c.xp('lore') }
-        if(v==='echo'){
-          f.echo={p,next:c.hour+3,left:3}
-          c.log('Three aftersounds, two hours apart. They stop early if a word runs dry or overflows.')
-        }
-        if(!f.whisper && grid.snow[2]>=3){
-          f.whisper=true
-          c.log('In the schoolyard snow, several hundred small throats clear themselves. “If it’s rent you want, bring a smaller purse.”')
-        }
-      })
-    }
-    spell('one','Et · move one','Transfer one '+qualities[i]+'.')
-    spell('pour','Um · pour','Move as much as fits.')
-    spell('trade','Or · exchange','Swap the two quantities, even uphill.')
-    if(f.half) spell('half','Is · halve','Send half the source, rounded down.')
-    if(f.turn) spell('turn','Ek · twist','Change one '+qualities[i]+' into one '+qualities[(i+1)%3]+'.')
-    if(f.choir) spell('choir','La · chorus','Move one of each quality together.')
-
-    if(f.lark&&!exam) spell('echo','En · echo','Move one now and try again three times, every two hours.')
-    if(!exam&&f.turn&&(c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
-      spell('unwind','Ur · reverse the twist','Change one '+qualities[i]+' into one '+qualities[(i+2)%3]+'.')
+  } else endings(c,add,p)
+}
+// Re-read both nouns and the caster's qualifications on each recitation.
+// Only the words are remembered. An echo, a field job or a change of gear
+// may have altered the result since this line was written.
+function endings(c,add,p,repeat=''){
+  const f=c.f, exam=onPaper(c), grid=board(c), [i,a,b]=p
+  const spell=(v,label,hint)=>{
+    if(repeat&&v!==repeat)return
+    const preview=delta(i,grid[a],grid[b],v)
+    const fail=!preview ? 'No change, or a number would fall outside 0–6.' :
+      v==='echo' && f.echo ? 'Finish or silence the current echo first.' : ''
+    if(repeat&&fail)return
+    add(repeat?'repeat':v,repeat?'Repeat '+phrase(p)+' · '+label:label,{
+      group:repeat?'Spelling':'Endings',hint:hint+(preview?' → '+line(a,preview[0])+' · '+line(b,preview[1]):''),disabled:fail
+    },()=>{
+      const result=enact(grid,p,v)
+      f.draft=null
+      c.log(phrase(p)+' — '+label+'. '+result+'.')
+      if(exam){ f.moves++; return }
+      f.last={p,v}
+      if(!f.used[v]){ f.used[v]=true; c.xp('lore') }
+      if(v==='echo'){
+        f.echo={p,next:c.hour+3,left:3}
+        c.log('Three aftersounds, two hours apart. They stop early if a word runs dry or overflows.')
+      }
+      if(!f.whisper && grid.snow[2]>=3){
+        f.whisper=true
+        c.log('In the schoolyard snow, several hundred small throats clear themselves. “If it’s rent you want, bring a smaller purse.”')
+      }
+    })
   }
+  spell('one','Et · move one','Transfer one '+qualities[i]+'.')
+  spell('pour','Um · pour','Move as much as fits.')
+  spell('trade','Or · exchange','Swap the two quantities, even uphill.')
+  if(f.half) spell('half','Is · halve','Send half the source, rounded down.')
+  if(f.turn) spell('turn','Ek · twist','Change one '+qualities[i]+' into one '+qualities[(i+1)%3]+'.')
+  if(f.choir) spell('choir','La · chorus','Move one of each quality together.')
+
+  if(f.lark&&!exam) spell('echo','En · echo','Move one now and try again three times, every two hours.')
+  if(!exam&&f.turn&&(c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
+    spell('unwind','Ur · reverse the twist','Change one '+qualities[i]+' into one '+qualities[(i+2)%3]+'.')
 }
 const field = {
   // threshold, charge to spend, reward, copy, work hours
@@ -172,11 +187,27 @@ function outdoors(c,add){
   }
   if(id==='pass' && f.mole===1) add('launch','Test Mole’s lifting body',{group:'Applied magic',disabled:row[1]!==0||row[2]<2?'The kite needs 0 weight and 2 or more voice to hear steering orders.':''},()=>{
     f.mole=2; f.choir=true; c.xp('craft',3)
-    c.log('Halfway up, Mole loses his nerve. You bawl “DOWN.” The kite can hear you better than he can. After landing, he shows you the ending La. Every strand takes an equal share of the strain. One heat, one weight, one voice.')
+    c.log('Halfway up, Mole loses his nerve. You bawl “DOWN.” The kite can hear you better than he can. After landing, he shows you the ending La. Every strand takes an equal share of the strain. One heat, one weight, one voice.\n\nHe feels for the envelope inside his shirt. “They’ll be taking on water at Shingle Bay. Will you come with me?”')
   })
   if(f.mole===2 && ['pass','ruin','coast'].includes(id)){
-    for(const dest of ['pass','ruin','coast']) if(dest!==id) add('sail'+dest,'Fly with Mole to '+c.place(dest).name,{group:'Kite',disabled:f.bank.quill[0]<1?'Store heat in your quill for lift.':'',hint:'Uses 1 quill heat.'},()=>{
-      f.bank.quill[0]--; c.move(dest); c.log('The ground drops out. You see all the little roads and the places where people have made their own.')
+    if(id==='coast'&&!f.letter){
+      add('hail','Read Mole’s letter through the conch',{group:'Kite',disabled:row[2]<5?'Give the conch at least 5 voice.':'',
+        hint:'Spend 5 voice. The entire anchorage will hear. Learn to launch on a shout when the quill runs cold.'},()=>{
+        row[2]-=5;f.letter='hail';c.mark('letter','Read Mole’s letter to the fleet')
+        c.log('“Father, I have grown too big for the bed you made me.” Mole goes redder at each word. “Please do not bring a saw. You can have the bed. I can sleep at the school.”\n\nA man in a blue shirt cups his hands. “There’s room for two if we take the end off.” The shout lifts you clear off the beach. For the rest of the night men in little boats carry messages between the ships and the shore.')
+      })
+      add('post','Fly the sealed letter out to the ship',{group:'Kite',disabled:row[1]||row[2]||row[0]<3?'Give the conch 0 weight, 0 voice and at least 3 heat.':'',
+        hint:'Spend 3 heat. Only his father will read it. Learn the free updraft out of Shingle Bay.'},()=>{
+        row[0]-=3;f.letter='post';c.mark('letter','Flew a sealed letter to Mole’s father')
+        c.log('Warm air leaks through the spiral. You tie the shell to a spar and watch it climb. It comes home with a few curls of wood inside and a pencilled line along the seam. Mole reads it with his fingers.\n\nOn the way back he shows you the line. It is a chart of the standing wave of air above the cliff. “He used to take me up here to dry my hair.”')
+      })
+    }
+    const q=f.bank.quill, free=id==='coast'&&f.letter==='post', shout=!q[0]&&f.letter==='hail'
+    for(const dest of ['pass','ruin','coast']) if(dest!==id) add('sail'+dest,'Fly with Mole to '+c.place(dest).name,{group:'Kite',
+      disabled:free||q[0]||shout&&q[2]?'':shout?'Store heat or voice in your quill.':'Store heat in your quill for lift.',
+      hint:free?'Ride the updraft for free.':shout?'Uses 1 quill voice.':'Uses 1 quill heat.'},()=>{
+      if(!free)q[shout?2:0]--
+      c.move(dest); c.log('The ground drops out. You see all the little roads and the places where people have made their own.')
     })
   }
 }
@@ -291,9 +322,13 @@ const wd=id=>'words:'+id
 const cast=(i,a,b,v='pour')=>['start','root'+i,'noun'+a,'noun'+b,v].map(wd)
 const start=['go:green','go:market','go:pass','go:ruin','go:wdSchool',wd('enter')]
 const council=[start,cast(2,'bell','snow'),wd('listen'),wd('council'),wd('out')]
-const fly=[council,cast(1,'bell','stove'),wd('mole'),wd('lark'),'go:ruin','go:pass',
-  cast(1,'pass','quill'),cast(2,'quill','pass','one'),wd('launch'),wd('sailruin'),'go:wdSchool']
+const wings=[council,cast(1,'bell','stove'),wd('mole'),wd('lark'),'go:ruin','go:pass',
+  cast(1,'pass','quill'),cast(2,'quill','pass','one'),wd('launch')]
+const fly=[wings,wd('sailruin'),'go:wdSchool']
 const tests=[
+  {name:'A private reply',steps:[wings,wd('sailcoast'),cast(1,'coast','quill'),cast(2,'coast','quill'),cast(0,'stove','coast'),wd('post'),wd('sailpass')],check:c=>c.done('words:letter')&&c.at==='pass'&&!c.f.bank.quill[0]&&c.f.bank.coast[0]===3},
+  {name:'A shout without heat',steps:[wings,wd('sailcoast'),cast(2,'snow','coast'),wd('hail'),cast(2,'stove','quill'),wd('sailruin')],check:c=>c.done('words:letter')&&c.at==='ruin'&&c.f.bank.quill[2]===1},
+  {name:'Recite a working line until the bell goes quiet',steps:[start,cast(2,'bell','snow','one'),wd('repeat'),wd('repeat'),wd('listen')],check:c=>c.f.bank.snow[2]===3&&c.f.bank.bell[2]===0},
   {name:'All ten field stations',steps:[start,wd('ring'),
     'go:ruin',cast(2,'bell','ruin'),wd('workruin'),'go:wdSchool',wd('ring'),'go:ruin',
     'go:pass',cast(0,'stove','pass'),wd('workpass'),
@@ -340,14 +375,14 @@ export default {
   scene(c){
     const f=c.f
     if(!f.student) return
-    const d=f.draft
+    const d=current(c)
     const details=[]
     if(onPaper(c)){
       const g=grades[f.grade]
       details.push('Paper '+(f.grade+1)+' · '+f.moves+' of '+g.limit+' spells used. '+(balanced(f)?'All three balanced.':g.tip))
     }
-    if(school(c)||onPaper(c)||d?.at===c.at) details.push(register(c))
-    if(d?.at===c.at) details.push((phrase(d.parts)||'Choose a root')+' …')
+    if(school(c)||onPaper(c)||d) details.push(register(c))
+    if(d) details.push((phrase(d.parts)||'Choose a root')+' …')
     if(details.length) return details.join('\n\n')
   },
   actions(c,add){
@@ -356,9 +391,9 @@ export default {
     if(f.echo) add('stop','Silence the echo',{group:'Spelling',hours:0,hint:phrase(f.echo.p)+' · '+f.echo.left+' remaining.'},()=>{
       f.echo=null; c.log('You press your tongue to the nib. Silence.')
     })
-    if(!school(c)&&!onPaper(c)&&!remote(c)&&!pinned(c)) return
+    if(!canWrite(c)) return
     write(c,add)
-    if(f.draft?.at===c.at) return
+    if(current(c)) return
     quill(c,add)
     if(c.at==='wdSchool') lessons(c,add)
     else if(c.at==='wdFlake') village(c,add)
@@ -379,6 +414,7 @@ export default {
     if(!f.student) return
     const notes=[titles[f.end]|| (f.vote?'Stint awaits your vote in the schoolyard snow. Lodgings secured '+f.hosts.length+'/3.':'Give the school snow at least 3 voice and step inside. Try I from bell to snow, Um.')]
     if(f.mole===1) notes.push('Mole needs a weightless kite with at least 2 voice on the High Drovers’ Road.')
+    if(f.mole===2&&!f.letter) notes.push('Help Mole deliver his letter at Shingle Bay.')
     if(f.echo) notes.push('Echo · '+phrase(f.echo.p)+' · '+f.echo.left+' left, next in '+(f.echo.next-c.hour)+'h.')
     return notes.join(' ')
   }
