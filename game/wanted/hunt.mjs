@@ -23,6 +23,31 @@ const gains=[
  [0,1,2,1],
  [0,1,0,2]
 ]
+const signals=[
+  'The school porter holds up an empty bread basket. The runner slows, reaching for his tally.',
+  'The rope sellers pull a length of tarred hemp taut between two stalls. Anne goes under it without losing her hat. You have the width of the lane on her.',
+  'The sweepers call out the number on the warrant. Sire turns to tell them they have the wrong form.',
+  'At the first bleat Jem stops and counts the kids. While she counts them again you move in.',
+  'Nobody says a word. A sheet of blue paper goes into the shop window, wet side out.',
+  'One of your men swears he saw the whole thing. Gus has to stay and hear what it was.'
+]
+// The fourth starting road cannot always be closed even by four perfect moves.
+// Forecast from the same terrain and skills used during the chase.
+function strides(c){
+  const skills=edges.map(fn=>Number(fn(c)))
+  return gains.map(row=>row.map((n,i)=>n?n+skills[i]:0))
+}
+const turn=(t,i)=>(t.road+1+i+t.left)%4
+function reach(table,t){
+  if(!t.left)return 0
+  return Math.max(...table[t.road].map((n,i)=>(i===t.last?0:n)+reach(table,{left:t.left-1,last:i,road:turn(t,i)})))
+}
+function chances(c,t){
+  const best=reach(strides(c),t)
+  if(t.gap<=best)return ''
+  if(!t.cast&&t.gap<=best+2&&(seen(c,'rope')||seen(c,'wantedCord')))return 'You’ll need the loop at this pace.'
+  return 'Out of reach on foot with this gear. Try a rope, a witness or lookouts at the next stop.'
+}
 const state=(f,j=f.hunt)=>f.traces[j]||{}
 const road=(f,j=f.hunt)=>{
   const p=people[j],t=state(f,j),h=f.now+(t.hurry||0),slot=Math.floor(h/p.speed)%p.path.length
@@ -53,7 +78,7 @@ export function huntScene(c){
   if(j<0)return 'One live pursuit at a time. The fugitives follow circuits even when you’re away. Get a description, visit a witness or run them down yourself. Sworn prisoners travel openly. Hidden travellers risk capture on the second failed check.'
   if(e)return lead(c)+'. '+(e.mode==='hide'?'Seen '+e.seen+'/2. A refuge at the destination is enough to settle.':e.mode==='caught'?'Bail or call in a favour.':'The Last Court also accepts delivery.')+'\n\n'+p.reason+
     (state(f).evidence?'\n\n'+p.clue+' Present the evidence for a conditional discharge.':'\n\nInvestigate at '+place(c,p.site)+' before handing anyone over.')
-  if(t)return p.name+' · distance '+t.gap+' · '+t.left+' moves left · last move '+(moves[t.last]||'none')+'. Next '+stations[t.road]+'. A repeated move earns nothing. Close to zero.\n\n'+p.chase
+  if(t)return p.name+' · distance '+t.gap+' · '+t.left+' moves left · last move '+(moves[t.last]||'none')+'. Next '+stations[t.road]+'. A repeated move earns nothing. Close to zero. '+chances(c,t)+'\n\n'+p.chase
   return report(c,j)+(road(f).pos===hub(c)?'\n\n'+p.face:'')
 }
 function hold(c,mode){
@@ -63,10 +88,11 @@ function hold(c,mode){
 }
 function scramble(c,add,p){
   const f=c.f,t=f.chase,act=offer(c,add,'Pursuit')
+  const table=strides(c)
   for(const [i,m] of moves.entries()){
-    const extra=Number(edges[i](c)&&gains[t.road][i]>0)
-    const gain=i===t.last?0:gains[t.road][i]+extra
-    const next=(t.road+1+i+t.left)%4
+    const gain=i===t.last?0:table[t.road][i]
+    const extra=gain>gains[t.road][i]
+    const next=turn(t,i)
     act('pace'+i,m,'Close '+gain+' · next '+stations[next]+(extra?' · skill in use':''),()=>{
       t.gap-=gain;t.road=next;t.left--;t.last=i
       c.log(gain?['The laces go slack round your ankles. You run on the balls of your feet.','You take a quick word for the occasion and call it out. A lane opens up.','You put your hand on the corner and turn your whole weight against the stone.','You come to a dead stop with your back against a door. The hunter’s oldest trick.'][i]:'A moment lost. You nearly have to start again.')
@@ -182,9 +208,13 @@ export function hunt(c,add){
   if(f.escort)return prisoner(c,add,p)
   const r=road(f),t=state(f)
   if(r.pos===hub(c)){
-    act('run','Give chase','Four moves to catch up. No time passes during the chase.',()=>{
+    const ready=t.signal===f.now&&t.post===hub(c)
+    const gap=8+Number(j>=2)-Number(!!t.evidence)-Number(foot(c)>0)-(ready?2:0)
+    const chase={gap,road:(j+f.now)%4,last:-1,left:4}
+    act('run','Give chase','Distance '+gap+(ready?' with lookouts':'')+'. Four moves, no time passes. '+chances(c,chase),()=>{
       t.seen=true
-      f.chase={gap:8+Number(j>=2)-Number(!!t.evidence)-Number(foot(c)>0),road:(j+f.now)%4,last:-1,left:4}
+      f.chase=chase
+      delete t.signal;delete t.post
       c.log(p.chase)
     },{hours:0})
     if(t.evidence||heart(c)>=4){
@@ -195,12 +225,19 @@ export function hunt(c,add){
   if(!informed(c,j))act('find','Ask around for a description','Get live locations. Wild + sight 3 or a deputy’s star also works.',()=>{
     t.seen=true;c.log(p.face+' You will know that face next time.')
   },{cost:{bread:1}})
-  const offset=p.path.findIndex(k=>k===hub(c))
-  if(offset>=0&&r.pos!==hub(c)){
-    const hours=(offset*p.speed-(f.now+(t.hurry||0))%(p.speed*p.path.length)+p.speed*p.path.length)%(p.speed*p.path.length)
+  if(p.path.includes(hub(c))&&r.pos!==hub(c)){
+    const cycle=p.speed*p.path.length,elapsed=(f.now+(t.hurry||0))%cycle
+    const hours=Math.min(...p.path.map((k,i)=>k===hub(c)?(i*p.speed-elapsed+cycle)%cycle:Infinity))
     act('waitfor','Wait here in ambush','On this circuit. When the next trip reaches you, give chase.',()=>{
       t.seen=true;c.log('You find a door with a covered entry and a good view of the road. There is a hollow in the stone from somebody else’s boots.')
     },{hours})
+    if(hours>=2){
+      const local=hiding(f,hub(c))||f.trust[here(c)]>=3||friends[j](c)
+      act('lookouts','Post lookouts and wait','Give chase immediately on the signal to start two closer. A refuge, trust 3 or a friendly witness covers the fee.',()=>{
+        t.seen=true;t.signal=f.now+hours;t.post=hub(c)
+        c.log(signals[j]+' Give chase now to start two closer.')
+      },{hours,cost:local?{}:{coin:2}})
+    }
   }
   act('shelve','Take another notice','Keep every lead. Your quarry keeps moving.',()=>{
     f.hunt=-1;c.log('The nail is buried in paper. You borrow a pin to put the notice back.')
