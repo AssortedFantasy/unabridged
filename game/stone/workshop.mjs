@@ -141,7 +141,7 @@ export const requirement=r=>r.qty+' '+r.any.map(g=>g.join(' + ').replace(/^=/,''
 const sourceIndex={}
 for(const [id,i] of Object.entries(items)){
   for(const [key,r] of Object.entries(recipes)){
-    if(r.inputs.some(x=>fits(id,i.tags.split(' '),x)))(sourceIndex[id]??=[]).push(key)
+    if(id!==key&&r.inputs.some(x=>fits(id,i.tags.split(' '),x)))(sourceIndex[id]??=[]).push(key)
   }
 }
 export const applications=id=>sourceIndex[id]||[]
@@ -154,36 +154,53 @@ export function pages(c,add,list,show,amount=7){
     })
   }
 }
-function candidates(c,r) {
-  return Object.keys(c.state.bag).filter(k=>!c.item(k).slot&&fits(k,c.item(k).tags,r))
+function candidates(c,r,output) {
+  return Object.keys(c.state.bag).filter(k=>k!==output&&!c.item(k).slot&&fits(k,c.item(k).tags,r))
     .sort((a,b)=>(c.item(a).value||3)-(c.item(b).value||3))
 }
 function bill(c,r,manual=false){
-  const cost={},lines=[],missing=[],f=c.f
-  for(const [i,input] of r.inputs.entries()){
-    const options=candidates(c,input)
-    const lock=manual?f.picks[i]:''
-    const id=options.includes(lock)?lock:options.find(k=>c.count(k)>=(cost[k]||0)+input.qty)
+  const cost={},missing=[]
+  const lines=r.inputs.map((input,i)=>{
+    const options=candidates(c,input,r.key),pick=manual&&c.f.picks[i]
+    return {input,options,choices:options.includes(pick)?[pick]:options}
+  })
+  // A red clay can also be the only available pigment. Back up before
+  // declaring a design impossible. There are at most three ingredients.
+  function fill(i){
+    if(i===lines.length)return true
+    const line=lines[i],n=line.input.qty
+    for(const id of line.choices)if(c.count(id)>=(cost[id]||0)+n){
+      line.id=id
+      cost[id]=(cost[id]||0)+n
+      if(fill(i+1))return true
+      if(!(cost[id]-=n))delete cost[id]
+    }
+    return false
+  }
+  if(!fill(0))for(const line of lines){
+    const {input,choices}=line
+    const id=line.id=choices.find(k=>c.count(k)>=(cost[k]||0)+input.qty)
     if(!id)missing.push(requirement(input))
     else cost[id]=(cost[id]||0)+input.qty
-    lines.push({id,input,options})
   }
   return {cost,lines,missing}
 }
+// Wire and plate may be reshaped into one another, never multiplied.
+const reclaimed=(r,cost)=>r.id==='Wirecoil'&&cost.stonePlate||r.id==='Plate'&&cost.stoneWirecoil
 const missingText=missing=>missing.length?'Need '+missing.join(', '):''
 const names=c=>id=>c.item(id).name
-function source(c,input){
+function source(c,input,output){
   const matches=Object.keys(raw).filter(id=>fits(id,c.item(id).tags,input))
-  const made=Object.keys(recipes).filter(id=>fits(id,c.item(id).tags,input))
+  const made=Object.keys(recipes).filter(id=>id!==output&&fits(id,c.item(id).tags,input))
   const here=matches.slice(0,3).map(id=>c.item(id).name+' ('+c.place(raw[id].site).name+')')
   const shops=made.slice(0,3).map(id=>c.item(id).name+' ('+rooms[recipes[id].room]+')')
   return requirement(input)+' — '+([...here,...shops].join(', ')||'try the Cloth Market or a craft guild')
 }
 function preview(c,r) {
-  const f=c.f,{lines}=bill(c,r,true)
+  const f=c.f,{lines,cost}=bill(c,r,true)
   return c.item(r.key).name+' · '+rooms[r.room]+' · difficulty '+r.diff+' · value '+items[r.key].value+'\n'+c.item(r.key).desc+
     '\nMaterials: '+lines.map(({id,input})=>id?input.qty+' '+c.item(id).name:'need '+requirement(input)).join(', ')+
-    (f.pick<0?'\nA careful piece is certain. By hand, match three targets in order to earn an extra piece or improve equipped gear.':'\nChoose '+requirement(lines[f.pick].input)+'.')
+    (f.pick>=0?'\nChoose '+requirement(lines[f.pick].input)+'.':reclaimed(r,cost)?'\nReshape finished wire or plate piece for piece. Choose other stock to attempt the master’s marks.':'\nMatch three marks for an extra piece or better equipment. The shop keeps a jig for the last materials you mastered on this design.')
 }
 export const wornBonuses=c=>{
   if(!c.f.expert.length)return
@@ -199,6 +216,7 @@ function process(c,r,excellent) {
   const f=c.f,first=!f.made.includes(r.key)
   let n=1
   if(excellent){
+    if(f.fire?.stock)f.jigs[r.key]=f.fire.stock
     if(equipment[r.id]&&!f.expert.includes(r.key)){
       f.expert.push(r.key);c.log('Your maker’s mark is accepted. All your '+items[r.key].name+' pieces gain 1 '+equipment[r.id][2]+' when worn.')
     }else n++
@@ -262,15 +280,18 @@ export function shop(c,add) {
     const disabled=missingText(missing),hours=duration(c,r)
     add('make','Make one '+items[r.key].name,{group:'Bench',hours,cost,disabled,hint:'Use the listed materials for a guaranteed result.'},()=>process(c,r,false))
     const steps=Math.max(4,7-Math.floor(r.diff/2)+Math.floor((c.rank('craft')+c.trait('focus'))/3))
-    add('trial','Work to the master’s marks',{group:'Bench',hours:hours+1,cost,disabled,
+    const stock=lines.map(l=>l.id).join('/'),rework=reclaimed(r,cost)
+    if(!disabled&&!rework&&f.jigs[r.key]===stock)add('jig','Make two with the saved jig',{group:'Bench',hours:hours+1,cost,
+      hint:'Repeat the master’s marks on the same stock in one operation.'},()=>process(c,r,true))
+    add('trial','Work to the master’s marks',{group:'Bench',hours:hours+1,cost,disabled:disabled||(rework?'Use fresh metal for a double yield.':''),
       hint:'Match '+r.shape.join(' → ')+' in '+steps+' moves. '+(equipment[r.id]&&!f.expert.includes(r.key)?'Gain +1 '+equipment[r.id][2]+' while equipped.':'Make two for one.')},()=>{
-      f.fire={id:r.key,targets:r.shape,left:steps,hit:0,level:0}
+      f.fire={id:r.key,targets:r.shape,left:steps,hit:0,level:0,stock}
       c.log(benchText(c))
     })
     for(const [i,l] of lines.entries())if(l.options.length>1)add('pick'+i,'Choose '+requirement(l.input),{group:'Substitute',hours:0},()=>{
       f.pick=i;f.p=0;c.log('You lay the alternatives out side by side. Equipment stays on its hook.')
     })
-    add('where','Locate materials',{group:'Bench',hours:0},()=>c.log(r.inputs.map(input=>source(c,input)).join('\n\n')))
+    add('where','Locate materials',{group:'Bench',hours:0},()=>c.log(r.inputs.map(input=>source(c,input,r.key)).join('\n\n')))
     add('back','Choose another design',{group:'Bench',hours:0},()=>{f.recipe='';f.p=0;c.log(rooms[r.room]+'.')})
     return
   }

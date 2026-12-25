@@ -46,9 +46,11 @@ Ask for a sample by post from any district with a complete survey. Match the req
 
 ### Make something
 
-At Nine Shops Yard pick a design or browse **Ready to make**. Locate materials to see sample sources. Check which actual items the bench selected before paying. You can substitute matching materials, including goods from other trades. Equipment stays out of the recipes.
+At Nine Shops Yard pick a design or browse **Ready to make**. Locate materials to see sample sources. The bench reserves stock that can serve two purposes when a design needs both. Check the selection before paying. You can substitute matching materials, including goods from other trades. Equipment and copies of the finished piece stay out of its recipe.
 
 Ordinary work always succeeds. Working to the master’s marks costs an extra hour. Reach the three readings in order using +3, +1, −2 and −4. Each reading carries over. Success doubles your output or permanently improves that design of equipment while worn. Running out of moves still produces one ordinary piece. Craft and focus buy more moves.
+
+Once you hit all three marks, **Make two with the saved jig** repeats the job in one action for the same time and materials. Each design remembers the last stock you mastered. Change materials to set a new jig by hand. You can reshape drawn wire into planished plate or vice versa, always one for one.
 
 In the Composing Frame, read a patron’s brief or start your own work. Choose the form, subject, bed, figure, distance and border. Lift pieces or clear the frame for full refunds until you sign. A commission, sale, portable piece or gallery hanging finalises the work. Portable versions keep only the form.
 

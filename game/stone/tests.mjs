@@ -1,3 +1,4 @@
+import {shop} from './workshop.mjs'
 const s=words=>words.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'stone:'+k)
 const pass=s('@green @market @pass')
 const mine=[pass,s('@mine join')]
@@ -5,7 +6,16 @@ const survey=s('visit book section evidence')
 const nett=['go:green','go:market','buy:ink',s('@pass @mine join @stoneHall file @mine'),survey,s('@pass @ruin'),survey,s('@court'),survey,s('@free'),survey,s('@quay'),survey,s('@market @pass @mine @stoneHall evidencemine evidenceruin evidencecourt evidencequay cast ledger writ @stoneShop roomkiln planPipe make @stoneHall @mine @pass @ruin @court findbook canal hear')]
 const hammer=['go:green','go:market','buy:wood','buy:iron',s('@pass @mine @stoneHall @stoneShop roomkit planHammer trial adjustpush adjustease adjustcool adjustpush'),'wear:stoneHammer']
 const beam=[mine,s('visit book section inspect glean @stoneHall @stoneWash beam socket0 seatstoneQuartz socket1 seatstonePyrite socket2 seatstoneHematite shift0out benchjobs case4 publish carrybeam'),'wear:stoneBeam']
+const wire=['go:green','go:market','buy:iron','buy:iron',s('@pass @mine @stoneHall @stoneShop roommetal planWirecoil trial adjustpush adjustease adjustease adjustcold jig')]
+const offered=(c,k)=>{
+  let can=false
+  shop(c,(id,_,opts)=>{if(id===k)can=!opts.disabled})
+  return can
+}
 export const tests=[
+  {name:'Set the jig twice, then run out of metal',steps:wire,check:c=>c.count('stoneWirecoil')===4&&!offered(c,'make')&&!offered(c,'trial')&&!offered(c,'jig')},
+  {name:'Reshape a coil without doubling it',steps:[wire,s('back planPlate make')],check:c=>c.count('stoneWirecoil')===3&&c.has('stonePlate')&&offered(c,'make')&&!offered(c,'trial')},
+  {name:'Save the red earth for the slip',steps:['go:green','go:market','buy:wood',s('@pass @mine join @pass @market @green @vine visit xC core @free visit xB core @quay @market @pass @mine @stoneHall @stoneShop roomkiln planTile make')],check:c=>c.has('stoneTile')&&!c.has('stoneCob')&&!c.has('stoneTerra')},
   {name:'A working beam at its home outcrop',steps:[beam,s('@stoneHall @mine')],check:c=>c.f.jobs.includes(4)&&c.trait('might')>=1&&c.trait('dig')>=1},
   {name:'Assay a parcel from afar',steps:[beam,s('benchplaces postmine askstonePyrite socket2 seatstoneMalachite socket0 seatstoneHematite shift0in post unmake')],check:c=>c.count('stonePyrite')===2&&c.has('stoneQuartz')&&!c.trait('might')},
   {name:'A district pension',steps:[nett,s('fund @ruin @pass @mine @stoneHall memorial')],check:c=>c.done('stone:district')&&c.has('stoneRule')},

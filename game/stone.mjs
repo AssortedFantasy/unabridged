@@ -41,7 +41,7 @@ export default {
     beam:['','',''],levers:[1,1],chair:0,bmode:'',jobs:[],test:-1,ask:'',posted:{},received:[],orderAt:'',
     office:false,ever:false,here:'',gpage:'',plots:{},finds:[],sections:[],works:[],notes:[],trusts:[],repairs:0,batches:0,lots:[],pan:0,
     worked:0,match:false,foundBook:false,pension:0,evidence:[],file:false,verdict:'',recorded:false,writ:false,lead:false,
-    room:'',recipe:'',pick:-1,picks:{},fire:null,made:[],expert:[],proven:[],p:0,
+    room:'',recipe:'',pick:-1,picks:{},fire:null,jigs:{},made:[],expert:[],proven:[],p:0,
     mounted:[],sales:{},index:'atlas',district:'',article:'',ap:0,
     gallery:[],clients:[],patron:'',art:null,wall:-1,briefs:false,part:'',daily:{},
   }),
