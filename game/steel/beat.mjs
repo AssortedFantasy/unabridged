@@ -326,7 +326,11 @@ function finish(b,p){
   if(!b.left) b.result='down'
   else if(!b.hp||b.nerve<=0){
     b.result='win'
-    if(!b.hp&&at(p,'hand',1)) b.nerve=0
+    if(!b.hp&&at(p,'hand',1)){
+      b.hp=1
+      b.nerve=0
+      log(b,'You catch the last blow short. Your opponent yields.')
+    }
   } else if(b.round>=28) b.result='draw'
   else b.intent=plan(b)
 }

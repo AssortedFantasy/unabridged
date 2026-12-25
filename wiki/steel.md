@@ -30,7 +30,9 @@ Your own health is real. If you fall, look for a debtor in your colours where yo
 
 ## Mastery
 
-The school that did the most **direct weapon damage**, including counters and collisions, earns a credit on victory. A finishing weapon swap alone earns nothing. Mastery increases at 1, 3, 5, 8 and 12 credits. At ranks two and three you learn techniques from your chosen branch. Switch branches freely between fights.
+The school that did the most **direct weapon damage**, including counters and collisions, gets the victory. A finishing weapon swap alone earns nothing. After five credits, fight an enemy type you haven’t beaten with that school or one with at least 18 starting life to earn more credits. A familiar easy foe can still count for a field feat.
+
+Mastery increases at 1, 3, 5, 8 and 12 credits. At ranks two and three you learn techniques from your chosen branch. Switch branches freely between fights. Credits wait until you meet the proof requirements. One victory can unlock several ranks at once. Each school you master awards a Keeper’s braid.
 
 | Rank | Additional proof |
 | --- | --- |
@@ -60,7 +62,7 @@ Try **Open the well** then **Bright nail** for doubled lightning, or **Pale fett
 
 ## Honour and enemies
 
-Depleting either life or nerve wins. If the opponent yields with life left, mercy lets you take the spoil. Finishing a surrender costs honour. Prisoners pay coin and bring honour. At blade 4 or might 2 you can bind one without a rope.
+Depleting either life or nerve wins. If the opponent yields with life left, mercy lets you take the spoil. The **No grave** capstone in Open hand turns even a knockout into a surrender. Finishing a surrender costs honour. Prisoners pay coin and bring honour. At blade 4 or might 2 you can bind one without a rope.
 
 - Swear one vow at the Ward. It applies to the next fight with **18 or more starting life**. Keeping it earns eight coins and two honour. Breaking it costs two honour and adds one infamy. Repeated easy victories give no further honour for mercy.
 - Sparing faction members earns standing. Killing one angers their faction and pleases its rival. Blue Gate opposes the Salt brotherhood. The Cinder riders oppose the Last Lamp.

@@ -93,9 +93,14 @@ export function techniques(f,k){
   return [0,1,...(p>1?[path?4:2]:[]),...(p>2?[path?5:3]:[]),...(p>4?[path?2:4]:[]),...(p>5?[path?3:5]:[])]
 }
 export const crown=(f,k)=>proficiency(f,k)>=4?f.path[k]||0:-1
+// A familiar easy target can still supply a new field feat after training.
+export function earnsCredit(f,k,b){
+  return (f.practised[k]||0)<5||b.max>=18||!f.proofs[k]?.kinds.includes(b.id)
+}
 export function record(c,k,b=null){
   const f=c.f,stage=proficiency(f,k)
   if(!k){c.log('No weapon found its mark. A weapon hit or counter earns school credit.');return}
+  const credit=!b||earnsCredit(f,k,b)
   if(b){
     const q=f.proofs[k]??={kinds:[],fierce:false,great:false,feat:false}
     if(!q.kinds.includes(b.id)) q.kinds.push(b.id)
@@ -106,14 +111,18 @@ export function record(c,k,b=null){
       c.log('Field proof for '+schools[k].name+'. '+feats[k])
     }
   }
-  f.practised[k]=Math.min(12,(f.practised[k]||0)+1)
-  if(proficiency(f,k)>stage){
-    const rank=stage+1,s=schools[k]
-    c.log(s.name+' · mastery '+rank+'. '+(stage<4&&rank>=4?'You earn the '+s.crowns[f.path[k]||0][0]+' capstone.':'New technique. Check your school at the post or between road fights.'))
-    if(rank===6){
-      c.mark(k,'Mastered the '+s.name.toLowerCase()+' school')
-      c.give('steelBraid')
-    }
+  if(credit) f.practised[k]=Math.min(12,(f.practised[k]||0)+1)
+  else if(f.practised[k]<12) c.log('No more '+schools[k].name+' credit here. Try unfamiliar prey or a foe with at least 18 life.')
+  // One proof may unlock several banked ranks. Recover missing braids from
+  // older saves on the next victory in that school, once per milestone.
+  const rank=proficiency(f,k),s=schools[k]
+  if(rank>stage){
+    const cap=stage<4&&rank>=4?'You earn the '+s.crowns[f.path[k]||0][0]+' capstone. ':''
+    c.log(s.name+' · mastery '+rank+'. '+cap+'Check your techniques at the post or between road fights.')
+  }
+  if(rank===6&&c.mark(k,'Mastered the '+s.name.toLowerCase()+' school')){
+    c.give('steelBraid')
+    c.log('The keeper knots a strand of the rank cord around your wrist.')
   }
   if(kinds.every(id=>proficiency(f,id)===6)&&c.mark('nine','Carried the nine weapons to mastery')){
     c.give('steelMaster')
@@ -127,7 +136,7 @@ export function schoolScene(c){
   if(!s) return 'In hand · '+detail(wield(c))+'\n\nEach first victory with a school opens a branch. Choose either line here between fights. At mastery 4 you earn its capstone. Mastery 5 and 6 open the other line’s techniques too.\n\n'+kinds.map(k=>schools[k].name+' '+proficiency(f,k)).join(' · ')
   const h=schools[s],p=proficiency(f,s),path=f.path[s]||0
   return h.name+' · mastery '+p+'/6 · '+(f.practised[s]||0)+' credits. '+h.desc+' Uses '+h.stat+'.\n\n'+h.crowns.map(([name,text],i)=>(path===i?'Active · ':'')+name+' · '+h.moves[2+i*2].name+' → '+h.moves[3+i*2].name+'. At mastery 4 · '+text).join('\n')+
-  '\n\nTechniques · '+techniques(f,s).map(i=>h.moves[i].name).join(', ')+'. Mastery rises at 1, 3, 5, 8 and 12 credits. Drill the first three at the post. Rank 4 needs two enemy types, 5 adds the feat and veteran proof, 6 adds apex.\n'+goals(f,s)
+  '\n\nTechniques · '+techniques(f,s).map(i=>h.moves[i].name).join(', ')+'. Mastery rises at 1, 3, 5, 8 and 12 credits. Drill the first three at the post. After five, seek new prey or foes with 18+ life. Rank 4 needs two enemy types, 5 adds the feat and veteran proof, 6 adds apex.\n'+goals(f,s)
 }
 export function choose(c,add,combat=false){
   const f=c.f,b=f.bout

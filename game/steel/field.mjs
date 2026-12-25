@@ -1,4 +1,4 @@
-import {wield,detail,choose,techniques,feature} from './schools.mjs'
+import {wield,detail,choose,techniques,feature,earnsCredit} from './schools.mjs'
 import {schools,common,spells,supplies} from './arms.mjs'
 import {beasts,anatomy,armour,wounds,speaking} from './beasts.mjs'
 import {terrain,night,weatherAt} from './roads.mjs'
@@ -34,7 +34,9 @@ export function make(c,o){
 }
 export function inspection(c,o){
   const b=make(c,o),e=beasts[b.id],h=memory(c.f,b)
-  return e.name+' · '+b.hp+' life, armour '+armour(b)+', force '+e.force+'. Spoil · '+c.item(e.reward).name+'.\n'+e.text+'\n\n'+map(b)+'\nOpening intent · '+tell(b)+'.\n'+detail(wield(c))+'. '+(h?h.extra:'Defeat costs coins and creates a chance to avenge yourself. Withdraw at any time.')+(c.f.aid?' '+support[c.f.aid]:'')
+  const k=b.startKind
+  const lesson=c.f.practised[k]<12&&!earnsCredit(c.f,k,b)?' No more '+schools[k].name+' credit for this foe. Try new prey or 18+ life.':''
+  return e.name+' · '+b.hp+' life, armour '+armour(b)+', force '+e.force+'. Spoil · '+c.item(e.reward).name+'.\n'+e.text+'\n\n'+map(b)+'\nOpening intent · '+tell(b)+'.\n'+detail(wield(c))+'. '+(h?h.extra:'Defeat costs coins and creates a chance to avenge yourself. Withdraw at any time.')+lesson+(c.f.aid?' '+support[c.f.aid]:'')
 }
 export function enter(c,o,ambush=false){
   const f=c.f,b=make(c,o)
