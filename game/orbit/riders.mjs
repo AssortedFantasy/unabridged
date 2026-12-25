@@ -41,9 +41,10 @@ function ride(c,style){
     c.log('A shudder rolls down the great body. The fish turns over and drops you and your baggage in the shallows. The women pull you out and march you back along the beach.')
     c.move('orbitWrack');f.ride=null
   }else if(r.trip===coast.length){
-    f.broughtAcross=r.taken;f.ride=null;f.litter=true;c.move('orbitWrack');c.xp('wild',3)
-    c.log('Just before daybreak the fish stops. The rider at the front of the line opens her mouth and puts out a sound that travels through the salt. All across the mother ground the grey fins turn yellow.\n\nBetween the feet of the woman behind you a very small fish lies on its side trying to hold its fin straight.')
-    if(r.taken.includes(2))c.log('The little boy picks it up with both hands. The woman tells him it’s his sister.')
+    const first=!f.litter
+    f.broughtAcross=[...(f.broughtAcross||[]),...r.taken];f.ride=null;f.litter=true;c.move('orbitWrack');c.xp('wild',first?3:1)
+    c.log(first?'Just before daybreak the fish stops. The rider at the front of the line opens her mouth and puts out a sound that travels through the salt. All across the mother ground the grey fins turn yellow.\n\nBetween the feet of the woman behind you a very small fish lies on its side trying to hold its fin straight.':'This time you know where to look. People are standing on each other’s shoulders to be seen above the fins. A few yards from shore your passengers start to wave back.')
+    if(r.taken.includes(2))c.log(first?'The little boy picks it up with both hands. The woman tells him it’s his sister.':f.wrackDeal==='host'?'The little boy has made a paper hat for his sister. Annie tries it on. A fin goes right through the crown. “Good,” he says, “that’ll keep it on.”':'A pale fin turns at the sound of the little boy’s voice. He puts his fingers under it and walks slowly up the beach, hand in hand with his sister.')
     if(r.taken.includes(1)){c.give('orbitLine');c.log('The women entrust you with a little of the history. One of the knots is a map of your own village.')}
     if(r.taken.includes(0)){c.give('orbitShawl');c.log('The midwife leaves her thick leather shawl on your shoulders. “You’ll be needing that when you cross the sand at Lo.”')}
     if(r.taken.length===3)c.mark('family','Carried a whole history across the salt of Wrack')
@@ -53,6 +54,7 @@ function crossing(c,add){
   const f=c.f,r=f.ride
   if(!r.trip){
     for(const [i,[name,n,hint]] of cargo.entries()){
+      if(f.broughtAcross?.includes(i))continue
       const on=r.taken.includes(i)
       opt(c,add,'load'+i,(on?'Set down ':'Take ')+name+' · '+n,()=>{
         if(on){r.weight-=n;r.taken=r.taken.filter(j=>j!==i)}
@@ -73,13 +75,14 @@ function crossing(c,add){
 }
 function plain(c,add){
   const f=c.f
-  if(!f.litter){
-    opt(c,add,'mount','Catch a salt fish',()=>{
+  if(!f.litter||f.broughtAcross.length<3){
+    const waiting=cargo.filter((_,i)=>!f.broughtAcross?.includes(i)).map(([name])=>name).join(' and ')
+    opt(c,add,'mount',f.ride?.trip?'Resume the crossing':f.litter?'Go back for '+waiting:'Catch a salt fish',()=>{
       if(!f.ride)saddle(c)
       c.move('orbitRide')
-      c.log('“Put your kneecap into the notch. No, the other one. Now you can’t fall off until she decides you’re going to.”\n\nYou don’t see the face of the woman giving the instructions until the fish turns a little and the great grey fin speaks again.')
-    },{hint:'Ferry at least one passenger or the history all the way across.'})
-    return
+      c.log(f.ride.trip?'You take up the reins again. The marks in the salt are still sharp.':f.litter?'A long way off, a head comes up at the sound of the saddle buckles. Behind you someone has already started to sing the names again.':'“Put your kneecap into the notch. No, the other one. Now you can’t fall off until she decides you’re going to.”\n\nYou don’t see the face of the woman giving the instructions until the fish turns a little and the great grey fin speaks again.')
+    },{hint:f.litter?'Ferry those still waiting. Each makes the journey once.':'Take the whole family in one crossing for a deed, or come back for anyone left behind.'})
+    if(!f.litter)return
   }
   if(!f.wrackDeal){
     add('host','Invite the sister to ride',{hint:'Take a fish off the salt. Gain a travelling companion and passage to Lo.'},()=>{
@@ -110,6 +113,7 @@ export default {
     if(c.at==='orbitRide')crossing(c,add)
   },
   tests:[
+    {name:'Come back for the brother',steps:[stars,o('sun1 mount load1 ride ride salt salt ride salt host mount load0 load2 ride out sun0 sun1 mount skim salt ride ride ride shadowWalk')],check:c=>c.f.broughtAcross.length===3&&!c.done('orbit:family')&&c.f.boyWalk&&c.count('orbitShawl')===1&&c.count('orbitLine')===1},
     {name:'the oldest knot',steps:[stars,fish],check:c=>c.done('orbit:family')&&c.has('orbitFin')},
     {name:'travelling light',steps:[stars,o('sun1 mount load1 skim skim skim mount load1 ride ride salt salt ride salt escortFish')],check:c=>c.f.wrackDeal==='route'}
   ]

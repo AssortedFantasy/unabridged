@@ -61,7 +61,7 @@ Publish three exhibits to expose the paymaster, recruit the battery crews if fla
 
 ### Wrack and the Forge
 
-On Wrack, to carry everyone with the standard saddle, drop two sacks, take all three passengers, then **ride, skim, scatter salt, ride, ride, ride**. If your limit is above 10 this also works. Invite the fish to ride for a mount or learn a direct passage from Lo back to the relief barge.
+On Wrack, to carry everyone with the standard saddle, drop two sacks, take all three passengers, then **ride, skim, scatter salt, ride, ride, ride**. If your limit is above 10 this also works. You can come back for anyone left behind, even after making your bargain. Only a single crossing with all three earns the family deed. Invite the fish to ride for a mount or learn a direct passage from Lo back to the relief barge.
 
 To meet Bem at sixteen, bring an hour pearl from Loom or the Cloth Market. Catch the school boat from Oar before you spend any outer years. You can go home for the pearl while the boat waits. See her again after a watch.
 
