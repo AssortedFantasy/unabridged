@@ -1,0 +1,17 @@
+const on=str=>str.split(' ').map(k=>'hound:'+k)
+const meet=['go:green','go:woods','go:fen','go:woods','go:green','go:market','buy:rope','go:green','go:inn',on('wake board')]
+const loop=on('laygreen laywoods layfen laymarket layinn')
+const guests=(n,side=1)=>on('folk guest'+n+' carry settle'+side)
+const three=[meet,on('layinn laygreen'),guests(0),on('clear'),loop,guests(1),on('clear laywoods laygreen'),guests(2)]
+const four=[three,on('clear'),loop,guests(4),guests(5)]
+const final=[four,guests(6),on('clear layinn laygreen layfen laymarket'),guests(3)]
+const begin=on('out warrant begin')
+export default [
+ {name:'sightseeing',steps:[meet,loop,on('ride')],check:c=>c.f.scent.length===5&&c.done('hound:knot')},
+ {name:'shortcut',steps:[meet,on('layinn laygreen laywoods anchor out shortwoods board line cut0 out')],check:c=>c.at==='woods'&&c.has('rope')},
+ {name:'the fair',steps:[four],check:c=>c.has('houndToken',5)},
+ {name:'apples',steps:[final,begin,'rest','rest','rest',on('talk trees'),'go:green','go:vine','go:orchard','hound:fruit'],check:c=>c.has('houndFruit',8)&&c.f.end==='trees'},
+ {name:'rescue',steps:[three,begin,'go:green','go:vine','hound:force0','go:free','go:court','hound:force1','go:free','go:quay','hound:force2','rest','rest','go:market','go:green','go:inn',on('talk child')],check:c=>c.has('houndHeart')&&c.f.harm===0},
+ {name:'leave the regiments',steps:[three,begin,'rest','rest','rest',on('talk king pension')],check:c=>c.done('hound:king')&&c.has('coin',45)}
+]
+
