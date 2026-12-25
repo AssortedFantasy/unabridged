@@ -55,7 +55,7 @@ function scene(c) {
     '. The lift looks only on the way up. '+(f.fare?'Gilt passes: '+f.fare+'.':'')
   if(f.menu==='work') return ledger+'\nA paid job uses one shift. Three matching signs earn a confidence about a tenant. Learn another trade at a higher address.\n'+
     'Best post run '+f.records[0]+' · recent clients dressed '+f.records[1]+' · policies without a claim '+f.records[2]+' · falls covered '+f.rescued
-  if(!f.washed) return ledger+'\nA woman in wooden shoes shows you the pole rack. “We spend their money. They spend our time. You can have either window.”'
+  if(!f.washed) return ledger+'\n'+(f.shift===4?'The poles are all chained to the rack. Close the rent book for a fresh quarter.':'A woman in wooden shoes shows you the pole rack. “We spend their money. They spend our time. You can have either window.”')
   return ledger+'\nNeighbours: '+tenants(f,d).map(i=>badge(f,i)).join(' · ')+
     '\n'+outlook(f)[0]+' — '+outlook(f)[1]+' '+(f.shift===4?'Close the rent book to move the households and open the next quarter.':'Four paid shifts to a rent night. Time away costs nothing.')+
     (f.peak<5?'\nNext address: '+districts[f.peak+1]+' at '+gates[f.peak+1]+' standing.':'')
@@ -84,8 +84,8 @@ function lift(c,add) {
 }
 function front(c,add) {
   const f=c.f,d=floor(c)
-  if(!f.washed) {work(c,add);return}
   if(f.shift===4) add('settle','Close the rent book',{group:'Rent night',hours:4,hint:'Collect rents, settle claims, move households and start a new quarter.'},()=>settle(c))
+  if(!f.washed) {work(c,add);return}
   show(f,add,'work','Find paid work','work','Wash windows or learn the guild trades.')
   show(f,add,'lift','Call the lift','lift','See how your standing is calculated and travel to another street.')
   show(f,add,'book','Read the rent book','book','Find people, check their fortunes and see who might move.')
@@ -129,7 +129,7 @@ function journal(c) {
   const f=c.f
   if(!f.joined) return
   return 'Twelve Towers · '+f.cash+' faces · standing '+worth(f)+' · '+friends(f)+' signatures. '+
-    (!f.washed?'Wash your first four panes.':f.shift===4?'Close the rent book to start another quarter.':
+    (f.shift===4?'Close the rent book to start another quarter.':!f.washed?'Wash your first four panes.':
     !f.reign?'Use the lift to reach the council at 99 standing. The Exchange opens on floor 2.':
     !c.done('mask:hours')?'The keeper of the clocks waits beyond the council.':'Every clock has had its turn.')
 }

@@ -30,7 +30,7 @@ function invoice(c) {
   }
   if(match===4) {
     c.mark('perfect','Read a fortune in four panes')
-    if(!c.has('maskSoap')) c.give('maskSoap')
+    c.give('maskSoap')
     c.log('Four alike. The shop steward slips you a cake of black soap.')
   }
   f.washed++
@@ -188,11 +188,12 @@ function insure(c,add) {
       else j.list.push(i)
     })
   }
-  const fees=sum(j.list.map(i=>premium(f,i)))
+  // A premium changes the forecast. Price every policy before debiting anyone.
+  const offers=j.list.map(i=>[i,premium(f,i)])
+  const fees=sum(offers.map(([,p])=>p))
   add('bind','Sign for '+fees+'f in premiums',{group:'Policies',disabled:j.list.length?'':'Choose a household',
     hint:'Premiums come out of pockets now. Claims settle on rent night.'},()=>{
-    for(const i of j.list) {
-      const p=premium(f,i)
+    for(const [i,p] of offers) {
       f.cover[i]={floor:home(f,i),benefit:p*3}
       f.pockets[i]-=p
     }

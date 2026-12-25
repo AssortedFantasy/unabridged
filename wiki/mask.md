@@ -6,9 +6,9 @@ From Orr Ferry travel to the Free City of Lorn, then Twelve Towers. Take the was
 
 Wash one pane in each row, starting at the top of the diagram. Move at most one column per row. Look for a route through matching signs before you start. Lamp oil prints the previous sign onto the middle pane once per job. Craft 4 or graduation from [the School of Cases](words.md) lets you do this without oil.
 
-You earn four **faces**, the local currency. Three matching signs earn a tip of up to three faces, four earn up to six. The tip comes out of the customer’s purse. Both results earn trust and a confidence. Five shifts of washing raise base pay to six. Four alike can also earn black soap for washing a gem out of ore at the Well.
+You earn four **faces**, the local currency. Three matching signs earn a tip of up to three faces, four earn up to six. The tip comes out of the customer’s purse. Both results earn trust and a confidence. Five shifts of washing raise base pay to six. Each set of four alike earns a cake of black soap for washing a gem out of ore at the Well.
 
-Four paid shifts make a quarter. Abandoning one counts. Close the rent book to settle accounts and move the households. You can finish other business first. Take the basket down from any menu to pause the adventure, even during a shift. Nothing here expires while you’re away.
+Four shifts make a quarter. Abandoning one counts. Close the rent book to settle accounts and move the households, even if you walked off all four jobs. You can finish other business first. Take the basket down from any menu to pause the adventure, even during a shift. Nothing here expires while you’re away.
 
 ## Riding the lift
 
@@ -29,7 +29,7 @@ Standing only matters on the way up. A gilt pass covers a single otherwise unaff
 
 - **Bell post.** Pick up parcels and ride the service lift within nine beats. A ride costs the difference in floors, plus one if carrying three parcels. Delivery is automatic. Set a parcel down at your current floor if it would cost an extra beat. A rope buys three more beats. Deliver five in a shift for the trumpet hook.
 - **Tailoring.** Choose three pieces whose numbers add up to the order for wealth, discretion and noise. Every piece adds four points in total. One seam can be unpicked. Earn up to fourteen faces. Dress three different clients in your last six exact fits to borrow their addresses with the coat of samples.
-- **Surety.** Collect premiums now. Each insured household that drops a floor at settlement receives triple its premium from you. The premium itself makes the household poorer. The forecast also omits loans, rent income, transfers and later dealings. Unpaid claims turn into bank debt. Half of future receipts, rounded up, goes to repayment.
+- **Surety.** Collect premiums now. Each insured household that drops a floor at settlement receives triple its premium from you. You lock in all the displayed rates together. The premiums themselves make the households poorer. The forecast also omits loans, rent income, transfers and later dealings. Unpaid claims turn into bank debt. Half of future receipts, rounded up, goes to repayment.
 - **House calls.** Read the rent book to find someone. Hear their problem, then question a witness or spend a confidence. You need two trust to settle it. A household signs your sleeve at three trust and withdraws the signature below three. A meal, provisions or a demand for cash uses your one personal transaction with that household this quarter.
 - **Suppers.** Seat six in a ring. A desired neighbour adds two trust, a feud costs two and a gap of at least three floors adds one. Preview the results before you serve. A net gain of seven earns a gilt pass.
 
