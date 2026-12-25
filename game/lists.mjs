@@ -2,6 +2,9 @@
 // Deeds lists:champion, lists:commons (free school), lists:warden (hereditary office),
 // lists:truce (a free shadow), lists:master (all seven lessons).
 // One exchange is a pure operation so the very same rules can run forecasts and bouts.
+// listsLanding off quay or yard. lists:boats saves everyone, lists:deeds wins
+// recognition of the river settlement. lists:guard certifies the night watch.
+import * as ferry from './lists/ferry.mjs'
 const moves = {
   cut:   ['Cut',2,0,1,2,1,0,'Blade at 1–2.'],
   dart:  ['Lunge',1,-1,1,1,1,0,'Close one. Blade at 1.'],
@@ -18,9 +21,25 @@ const moves = {
   toll:  ['Take toll',0,0,0,2,0,0,'Turn a blade for two paces and two breath.'],
   thorn: ['Briar gate',1,0,0,2,0,0,'Cancel a push or blunt hit and score one touch.'],
   mill:  ['Mill wheel',2,0,0,1,1,1,'Blade at 0–1. Push one.'],
+  stop:  ['Stop thrust',1,1,2,2,1,1,'Blade 2. Open one. Blade at 2. Push one.'],
+  seize: ['Arm lock',1,-1,0,0,1,1,'Blade 3 or might 2. Close one. Blunt at 0. Push one and take two breath.'],
+  cross: ['Cross guard',2,0,0,2,0,0,'Blade 4 or focus 2. Turn a blade for two touches.'],
+  short: ['Half sword',1,-1,0,1,1,0,'Blade 5 or a worn blade. Close one. Blade at 0–1 slips past a riposte.'],
+  bind:  ['Disarm',3,0,0,2,0,0,'Blade 6. With positive ground, turn a blade and win outright.'],
+  spring:['Pass behind',2,-2,0,0,1,3,'Blade 8. Close two. Blunt at 0. Push three.'],
+  finish:['Master cut',2,0,0,2,3,0,'Blade 10. Blade at any distance for three touches.'],
 }
 const basic = Object.keys(moves).slice(0,7)
-const blades = ['cut','dart','arch','mill']
+const blades = ['cut','dart','arch','mill','short','stop','finish']
+const turns = ['turn','toll','cross','bind']
+const specials=['stop','seize','cross','short','bind','spring','finish']
+function techniques(c,d){
+  const rank=c.rank('blade')
+  return specials.filter((k,i)=>!d.used?.includes(k)&&(
+    rank>=[2,3,4,5,6,8,10][i]||k==='seize'&&c.trait('might')>=2||
+    k==='cross'&&c.trait('focus')>=2||k==='short'&&c.tagged('blade').some(id=>c.wears(id))
+  )&&(k!=='bind'||d.ground>0))
+}
 const limit = (v,max=5,min=0)=>Math.min(max,Math.max(v,min))
 const delta = n => n>0 ? '+'+n : String(n)
 const wins = f=>Object.keys(f.won).length
@@ -92,6 +111,7 @@ const circuit = {
     intro:'Your shadow is crouched under the planks, fitting its spine to a bowed beam. It shows you the back of its sword hand. In this place the old salute means “Let us leave together.” Match its move three times running to answer, or fight it for the right to walk alone.',
     end:'You walk home with no shadow. The dogs in the yard won’t look at you. Under the bridge something with your face is settling down for a very long watch.',
   },
+  ...ferry.rivals,
 }
 const regular = Object.keys(circuit).filter(k=>circuit[k].move)
 const next = d=>{
@@ -108,13 +128,13 @@ const next = d=>{
 function hit(key,enemy,range) {
   const [,,,near,far,points,push]=moves[key]
   if(range<near || range>far) return {points:0,push:0,steal:0,counter:false}
-  if(blades.includes(key) && ['turn','toll'].includes(enemy))
-    return {points:enemy==='turn'?-1:0,push:enemy==='turn'?0:-2,steal:0,counter:true}
-  if(['butt','staff','heave','coil','slip'].includes(key)) {
+  if(blades.includes(key) && key!=='short' && turns.includes(enemy))
+    return {points:enemy==='toll'?0:enemy==='cross'?-2:-1,push:enemy==='toll'?-2:0,steal:0,counter:true}
+  if(['butt','staff','heave','coil','slip','seize','spring'].includes(key)) {
     if(enemy==='thorn') return {points:-1,push:0,steal:0,counter:true}
-    if(enemy==='slip' && ['butt','staff'].includes(key)) return {points:0,push:0,steal:0,counter:false}
+    if(enemy==='slip' && ['butt','staff','seize','spring'].includes(key)) return {points:0,push:0,steal:0,counter:false}
   }
-  return {points,push,steal:Number(key==='coil'),counter:false}
+  return {points,push,steal:key==='seize'?2:Number(key==='coil'),counter:false}
 }
 
 function exchange(d,choice){
@@ -131,13 +151,16 @@ function exchange(d,choice){
     air:breath(choice,d.air,a,b),wind:breath(foe,d.wind,b,a),
     echoes:d.id==='shade' && choice===foe ? d.echoes+1 : 0,
     pommels:d.pommels+Number(choice==='butt' && a.points>0),
-    parries:d.parries+Number(choice==='turn' && b.counter),
-    steel:d.steel || blades.includes(choice) || choice==='turn',
+    parries:d.parries+Number(['turn','cross'].includes(choice) && b.counter),
+    steel:d.steel || blades.includes(choice) || ['turn','cross','bind'].includes(choice),
   }
+  if(specials.includes(choice)) r.used=[...(d.used||[]),choice]
+  if(choice==='bind'&&d.ground>0&&b.counter) r.disarmed=true
   if((a.push && choice!=='back') || (b.push && foe!=='back')) r.range=2
   const goal=circuit[d.id].goal
   // The rail takes precedence over touches. A double finish goes to better footing.
   if(r.echoes===3) r.result='truce'
+  else if(r.disarmed) r.result='win'
   else if(Math.abs(r.ground)>=4) r.result=r.ground>0?'win':'loss'
   else if(Math.max(r.you,r.them)>=goal || r.round===12){
     const margin=r.you-r.them || r.ground
@@ -162,6 +185,7 @@ function enter(c,id,queue=[],air=5,relay=false){
 function finish(c,d){
   const f=c.f, o=circuit[d.id]
   f.duel=null
+  if(ferry.rivals[d.id]){ferry.finish(c,d);return}
   c.move('listsYard')
   if(d.result==='truce'){
     f.shadow='free'
@@ -221,20 +245,22 @@ function finish(c,d){
 
 function roundActions(c,add,d){
   const f=c.f, foe=next(d)
-  for(const key of [...basic,...(f.school?[circuit[f.school].move]:[])]){
+  for(const key of [...basic,...(f.school?[circuit[f.school].move]:[]),...techniques(c,d)]){
     const [name,cost,,,,,,hint]=moves[key]
     const r=exchange(d,key)
     const blocked=cost>d.air
-    add(key,name+' ('+delta(-cost)+')',{group:'Exchange',hours:r.result?1:0,
+    add(key,name+' ('+delta(-cost)+')',{group:specials.includes(key)?'Blade · once each per bout':'Exchange',hours:r.result?1:0,
       disabled:blocked?'Need '+cost+' breath.':undefined,
       hint:hint+(blocked?'':' '+status(r)+(r.result?' · '+r.result:''))},()=>{
         f.duel=r
+        if(r.disarmed) c.log('You carry the steel out of their hand. For a beat you are holding both swords.')
         c.log(moves[key][0]+' against '+moves[foe][0]+'. '+status(r)+'.'+(Math.abs(r.ground)>=4?' Someone goes over the rail!':''))
         if(r.result) finish(c,r)
     })
   }
   add('salute','Concede the bout',{hours:0,group:'Seconds'},()=>{
     f.duel=null
+    if(ferry.rivals[d.id]) {ferry.finish(c,{...d,result:'concede'});return}
     c.move('listsYard')
     c.log('The marshal returns your salute. The chalk is washed away.')
   })
@@ -300,29 +326,38 @@ const yard=['go:green','go:listsYard']
 const play=line=>line.split(' ').map(k=>'lists:'+k)
 const start=[yard,play('bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt')]
 const cup=[start,play('cup cut cut cut rest heave butt cut back butt dart back dart dart')]
+const crossing=['go:green','go:listsYard','go:listsLanding',play('ferry promise loadscull side loadmid cross loadfamily side loadren loadcutters cross law loadgrain loaddeeds side loadpress cross judgedeeds')]
 
 export default {
   tests:[
+    {name:'lever the sword away',steps:[cup,'wear:listsSword','wear:listsSash',play('kit heave rest turn heave rest bind')],check:c=>c.f.won.kit===2},
+    {name:'blade school at the barrier',steps:[cup,'wear:listsSword','go:listsLanding',play('ferry challengerook seize short cross cut')],check:c=>c.f.ferry.beaten.includes('rook')},
+    {name:'river lease',steps:crossing,check:c=>c.done('lists:boats')&&c.done('lists:midwife')&&c.done('lists:deeds')&&c.f.ferry.run===3},
+    {name:'night watch',steps:[crossing,'wear:listsWrit','go:listsYard',play('bea turn cut'),'go:listsLanding',play('watch investigate settle settle')],check:c=>c.done('lists:restraint')&&c.has('listsWatch')},
     {name:'seven schools',steps:[start,play('vale cut dart butt heave kel cut cut dart rest dart dart butt rest heave heave rest rest nettle butt rest heave heave heave fia turn turn back back turn cut equipbea')],check:c=>c.done('lists:master')&&c.f.school==='bea'},
     {name:'the free school',steps:[cup,play('commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run shade turn turn turn')],check:c=>c.has('listsSword')&&c.has('listsSash')&&c.done('lists:teacher')&&c.done('lists:truce')},
     {name:'a private bridge',steps:[cup,play('warden shade heave cut heave')],check:c=>c.done('lists:warden')&&c.done('lists:alone')},
     {name:'loss and concession',steps:[yard,play('bea rest rest rest bea salute')],check:c=>!c.f.duel&&c.at==='listsYard'&&!wins(c.f)},
   ],
   id:'lists',title:'The Six Boards Cup',
+  guide:{at:'green',text:'Fight for a place in the Cup at the fencing yard or take four boatloads past the toll at Orchard Steps.'},
   places:{
+    listsLanding:{name:'Orchard Steps',links:['listsYard','quay'],desc:'A private landing below the public ferry. At the top of the bank a line of apple trees stands waist deep in stinging nettles.'},
     listsYard:{name:'The fencing yard',links:['green'],desc:'A narrow plank bridge joins two banks of nettles. The river changed course long ago. White chalk on the ends of the blunted weapons, white chalk on the coats of the defeated.'},
     listsRing:{name:'The six boards',links:[],desc:'The marshal claps two shoes together.'}
   },
   items:{
-    listsSash:{name:'Three-knot sash',desc:'A red strip of flour sack. A knot for each of your first three rivals.'},
-    listsSword:{name:'Sword of the Six Boards',desc:'A little cleft in the steel makes it ring in the presence of a sworn enemy.'},
+    ...ferry.items,
+    listsSash:{name:'Three-knot sash',tags:'cloth award',value:8,slot:'charm',traits:{blade:1,speed:1},desc:'A red strip of flour sack. A knot for each of your first three rivals.'},
+    listsSword:{name:'Sword of the Six Boards',tags:'weapon blade sword metal',slot:'hand',value:36,traits:{blade:2,focus:2,might:1},desc:'A little cleft in the steel makes it ring in the presence of a sworn enemy.'},
   },
-  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[]}),
+  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[],ferry:ferry.fresh()}),
   scene(c){
     const f=c.f,d=f.duel
+    if(c.at==='listsLanding') return ferry.scene(c)
     if(c.at==='listsRing' && d){
       const o=circuit[d.id]
-      const goal=o.lesson && !f.learned.includes(d.id)?' Lesson · '+o.lesson+' Pommel hits '+d.pommels+', ripostes '+d.parries+(d.steel?', steel used.':'.'):''
+      const goal=ferry.rivals[d.id]?' Take 2 harm per touch conceded on leaving, even on a win.':o.lesson && !f.learned.includes(d.id)?' Lesson · '+o.lesson+' Pommel hits '+d.pommels+', ripostes '+d.parries+(d.steel?', steel used.':'.'):''
       return (d.relay?'Cup · ':'')+o.name+' · exchange '+(d.round+1)+'/12. First to '+o.goal+' touches or four paces of ground. Rail beats score. Ties go to better ground.\n\n'+status(d)+' (you first). Both move before blows land. Distance runs from 0 to 2. Pushes reset it to 2. Breath caps at 5.\n\nComing · '+describe(next(d))+goal+(d.id==='shade'?' Matched '+d.echoes+'/3.':'')
     }
     if(c.at==='listsYard'){
@@ -337,6 +372,7 @@ export default {
     }
   },
   actions(c,add){
+    if(c.at==='listsLanding') return ferry.actions(c,add,enter)
     if(!['listsYard','listsRing'].includes(c.at)) return
     const f=c.f
     if(c.at==='listsRing'){
@@ -368,6 +404,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.duel) return 'Facing '+circuit[f.duel.id].name+' on the six boards.'
+    if(ferry.note(f.ferry)) return ferry.note(f.ferry)
     if(f.champion) return 'Six Boards champion. '+(!f.office?'Decide who keeps the bridge.':!f.shadow?'Something moves under the bridge.':f.shadow==='free'?'Your shadow travels freely.':'Your shadow bears the bridge.')
     if(wins(f)) return 'Six Boards · '+wins(f)+' rivals defeated. '+(wins(f)>=3?'Enter the Cup off the green.':'Beat three to enter the Cup.')
   },

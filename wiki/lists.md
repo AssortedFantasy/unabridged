@@ -30,6 +30,26 @@ Win **and** meet the indicated condition in one bout. You can earn a lesson on a
 
 For a first lesson, try Riposte against Bea's opening Cut, then Cut as she rests. Pushing someone over the rail also counts for lessons that don't specify how you win.
 
+## Blade techniques
+
+These moves each work **once per bout**. The Three-knot sash and the Sword of the Six Boards add blade when equipped.
+
+| Blade rank | Technique | Use |
+| --- | --- | --- |
+| 2 | Stop thrust | Open the range and hit at 2 |
+| 3 or might 2 | Arm lock | Close, strike at 0 and steal breath |
+| 4 or focus 2 | Cross guard | Turn a blade for two touches |
+| 5 or a worn blade | Half sword | Close and pierce a riposte at 0 or 1 |
+| 6 | Disarm | With positive ground, turn a blade for an instant win |
+| 8 | Pass behind | Close two and drive three paces |
+| 10 | Master cut | Three touches anywhere, vulnerable to a riposte |
+
+## Orchard Steps
+
+Take the road from the fencing yard or Orr Ferry. You get four crossings to carry a displaced settlement and its goods. You can leave and come back. Only casting off uses a crossing. Get the weight within capacity and the balance within tolerance. Loading on the left raises balance. The current changes each trip. A light boat can shift its stone ballast.
+
+Haul increases capacity. Sail widens tolerance. Tess and her mate add two capacity on later trips. A second barrier goes down before the third trip. There are ways through both without combat. On the river and in the night watch, every touch you concede costs two health at the end of the bout, even when you concede or win. Guard reduces the hit.
+
 ## Connections
 
 A sabre equipped on Nail Row in [Stoke](fire.md) earns extra coin and blade practice for completing bouts. A pupil who completes the whole circuit unlocks the Six Boards company in [the war of the unpaid dead](host.md).
@@ -45,3 +65,9 @@ One working set of drills is Cut alone for Bea and Amos, Lunge alone for Kit, Dr
 ### Under the boards
 
 Your shadow repeats your previous move, starting with Riposte. Answer with Riposte three times in a row to walk away together and receive a gem. Winning by ordinary rules leaves the shadow behind forever and earns two iron. Drive, Cut, Drive can do it.
+
+### Save the riverside
+
+Promise Tess a place. Load Tess and her mate left, Anet right. On trip two load the Berrys left, Renn and the cutters right. Renn can read the exemption. Load oats and the chest left, the press right. All three facts for the hearing are now available.
+
+Prove the case or buy the lease for joint ownership. The cash settlement gives up the land. Wear the lease to settle the hayrick dispute. The pension case can use the result of [the war of the unpaid dead](host.md). Disarming an opponent on the watch can save property that a normal victory would forfeit.
