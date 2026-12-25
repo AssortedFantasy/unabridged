@@ -50,7 +50,7 @@ export function openLetter(c){
   const p=c.f.letters
   if(!p){
     c.f.letters={left:7,sent:0,winner:'',news:0}
-    return c.log('The boy’s name is Lio. He challenges Kit to a siege by post. Seven shields between them. '+rules+'\n\n“He thinks I can’t write.” Kit borrows a burnt stick from the bakehouse. “What shall we send him?”')
+    return c.log('The boy’s name is Lio. He challenges Kit to a siege by post.\n\n“He thinks I can’t write.” Kit borrows a burnt stick from the bakehouse. “What shall we send him?”')
   }
   if(!p.sent)return
   p.left-=p.sent

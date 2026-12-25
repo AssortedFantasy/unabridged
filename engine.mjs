@@ -153,7 +153,7 @@ export function createGame(modules) {
         ids.add(id)
         assert(typeof label==='string' && label && typeof effect==='function', 'Invalid action ' + id)
         const {hint='',group=m.title,hours=1,cost={}}=options
-        const action={id,label,hint,group,hours,cost:{...cost},disabled:options.disabled||''}
+        const action={id,module:m.id,label,hint,group,hours,cost:{...cost},disabled:options.disabled||''}
         if(options.input)action.input={limit:64,initial:'',...options.input}
         for(const modify of modifiers) modify(action)
         amount(action.hours)

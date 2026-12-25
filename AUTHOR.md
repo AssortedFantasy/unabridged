@@ -65,7 +65,7 @@ Import `{createGame}` from `./engine.mjs`, default import modules (array) from `
 
 - fresh(seed=42) -> state. State shape {version:1, seed, rng, at, hour, hp, maxHp, bag:{id:count}, xp:{skill:points}, flags:{moduleId:object}, marks:{fullId:{title,hour}}, seen:{placeId:visitCount}, log:[{hour,text}], turns}. log limited to 80 entries.
 - save(state) -> JSON string. load(string) -> state, validates, fills new module defaults. context(state,moduleId) -> c.
-- actions(state) -> array {id,label,hint,group,hours,cost,disabled} (disabled empty string when available, otherwise reason; group default module title, 'Travel' for go:xxx, 'Essentials' for rest/wait). act(state,fullActionId) -> NEW state or throws on error. 
+- actions(state) -> array {id,module,label,hint,group,hours,cost,disabled}. Use action.module for the owning adventure. Core actions such as cut:1 can contain colons too. Disabled is empty when available and otherwise gives a reason. Group defaults to the module title, with Travel for go:xxx and Essentials for rest/wait. act(state,fullActionId) returns a new state or throws on error.
 - view(state) -> {name,desc,scene:string[],journal:[{id,title,text}],actions} (name/desc are current place, journal id is module id). Order actions as given within group. core adventure id is core, actions without prefix. 
 
 ## Optional integration points
@@ -78,3 +78,4 @@ Import `{createGame}` from `./engine.mjs`, default import modules (array) from `
 - `needs:['otherid']` for test dependencies. Reads of other flags must tolerate absence in focused tests. Prefer `c.done` and shared items. Check an external item's existence before calling count/has if its module is optional.
 - `defeat(c, placeId)` occurs at inn before the 8h recovery. `after(c, action, previousState)` follows every choice, including zero-time actions, after ticks, before defeat. previousState is read-only. Limit reactions to relevant actions. No arbitrary travel interruption. Respect choice and time.
 - `modify(c)` pure, called on each actions query. Only if player explicitly opted in, return a function `a=>{...}` mutating the displayed action's hours, cost or hint before payment. Never change IDs, override disabled, give negative costs or disrupt puzzles. Keep effects explained. Most modules do not need this.
+- `add(...)` returns the adjusted action. For arrival effects that depend on elapsed time, capture it and read `action.hours` inside the effect. A trained character or a draught can change the advertised duration.

@@ -23,8 +23,8 @@ export function remember(before,after,action) {
   if(!action||action.group==='Travel'||characterPanel(action))return
   const old=Array.isArray(before.stops)?before.stops:[]
   after.stops=[before.at,...old.filter(k=>k!==before.at)].slice(0,16)
-  const id=action.id.split(':')[0]
-  if(action.id.includes(':')){
+  const id=action.module
+  if(id&&action.group!=='Essentials'&&!/^(buy|sell):/.test(action.id)){
     const recent=Array.isArray(before.recent)?before.recent:[]
     after.recent=[id,...recent.filter(k=>k!==id)].slice(0,16)
   }

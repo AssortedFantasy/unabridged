@@ -119,7 +119,8 @@ function take(a,path,answer,quantity=1){
       }
     } else next=game.act(state,a.id,answer)
     const start=next.log.findIndex(l=>l.turn>state.turns)
-    next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id,count:next.turns-state.turns}
+    next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id,count:next.turns-state.turns,
+      module:a?.module,group:before===next.at?a?.group:undefined}
     remember(state,next,a)
     const view=game.view(next)
     trail.push(game.save(state))
@@ -298,8 +299,8 @@ function trading(as,s){
 function compose(sections,body,s){
   if(!sections.length)return
   const provider=owner[s.at]
-  const moduleOf=a=>a.id.includes(':')?a.id.split(':')[0]:'core'
-  const active=s.last?.action?.split(':')[0]
+  const moduleOf=a=>a.module
+  const active=s.last?.module
   const related=a=>moduleOf(a)===provider
   const local=sections.some(([,as])=>as.some(related))
   const shop=s.at==='market'?current.actions.filter(a=>/^(buy|sell):/.test(a.id)):[]
@@ -309,6 +310,7 @@ function compose(sections,body,s){
   const dense=count>9
   const weight=([name,as])=>{
     if(name===pinned)return 100
+    if(name===s.last?.group&&as.some(a=>a.module===active))return 97
     if(as.some(a=>a.id===s.last?.action))return 96
     if(as.some(a=>moduleOf(a)===active)&&active!=='core')return 95
     if(key&&as.some(a=>moduleOf(a)==='key'))return 90

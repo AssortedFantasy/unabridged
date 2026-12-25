@@ -265,7 +265,7 @@ function coppice(c,add) {
     const extra=f.letters?.winner==='kit'&&kind==='rope'||f.letters?.winner==='lio'&&kind==='ink'
     const amount = (kind === 'wood' ? 4 : 1) + Number(f.end === 'home'||extra)
     add('cut:'+i,'Cut '+oaks[i],{
-      group:grove, disabled:age < 4 ? 'Needs '+(4-age)+' more rings' : '',
+      group:grove, disabled:age < 4 ? 'Needs '+(4-age)+' more ring'+(age===3?'':'s') : '',
       hint:age < 4 ? 'New shoot.' : 'Take '+amount+' '+kind+'. Both neighbours gain four extra rings.',
     },()=>{
       f.roots = f.roots.map((h,j)=>i === j ? c.hour : h-4)
@@ -321,7 +321,7 @@ export default {
     workChoices(c,add)
     innActions(c,add)
     coppice(c, add)
-    if (c.at === 'green' && c.f.mail) add('deliver','Deliver the letters to Beck',{group:'On the green'},()=>{
+    if (c.at === 'green' && c.f.mail) add('deliver','Deliver the letters to Beck',{group:'Knights by post'},()=>{
       c.f.mail = false
       c.give('coin',8)
       c.xp('heart',2)

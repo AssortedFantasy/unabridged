@@ -5,6 +5,20 @@ import core from '../game/core.mjs'
 import path from '../game/path.mjs'
 import { createGame } from '../engine.mjs'
 import { replay, coverage } from '../check.mjs'
+import { remember } from '../catalog.mjs'
+
+test('the journal tracks the actual adventure across unprefixed and colon-bearing choices',()=>{
+  const game=createGame([core])
+  let s=game.fresh()
+  s.recent=['key']
+  for(const id of ['go:green','helm','go:woods','cut:2','wait']){
+    const action=game.actions(s).find(a=>a.id===id)
+    const next=game.act(s,id)
+    remember(s,next,action)
+    assert.deepEqual(next.recent,id==='go:green'?['key']:['core','key'])
+    s=next
+  }
+})
 
 // v1.json was saved with core and an earlier "old" module, seed 0,
 // go:green go:market buy:wood old:wheel. The wager has two hours to run.
