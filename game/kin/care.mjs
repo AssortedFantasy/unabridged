@@ -1,12 +1,12 @@
 import {people,homes} from './people.mjs'
-import {diagnosis,indexOf,readings,openCase,observe,hand,turns,ribbon,shift,goal,route,layOut,toolsFor,seasons} from './signs.mjs'
+import {diagnosis,indexOf,readings,openCase,observe,hand,turns,ribbon,shift,goal,route,layOut,toolsFor} from './signs.mjs'
 
 export const place=i=>i===5?'Mere’s door':homes[i].short
 export const count=f=>f.houses.slice(0,5).reduce((n,h)=>n+h.files.length,0)
 export const aided=f=>f.houses.slice(0,5).filter(h=>h.files.length).length
 export const friends=f=>f.houses.slice(0,5).filter(h=>h.trust>=3).length
 export const patient=(f,i)=>people[i][f.houses[i].files.length]
-export const newHome=()=>({files:[],active:null,trust:0,taught:false,relief:0,station:false})
+export const newHome=()=>({files:[],active:null,trust:0,taught:false,station:false})
 export const weather=(f,i)=>i===5?Math.min(4,Math.floor(f.drift.reduce((a,b)=>a+b,0)/5)):f.drift[i]
 export const grant=(f,n)=>{ f.fund+=n }
 export const goodwill=(h,n)=>{ h.trust=Math.max(0,Math.min(6,h.trust+n)) }

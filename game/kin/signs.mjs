@@ -25,7 +25,7 @@ const parity=x=>(x^(x>>1)^(x>>2)^(x>>3))&1
 const cast=(masks,n)=>2*parity(n&masks[0])+parity(n&masks[1])
 const all=Array.from({length:16},(_,i)=>i)
 export const indexOf=p=>4*Number(p.code[0])+Number(p.code[1])
-export const diagnosis=n=>seasons[n>>2]+' in a '+carriers[n%4]
+export const diagnosis=n=>seasons[n>>2]+(n%4===1?' in an ':' in a ')+carriers[n%4]
 const filter=(q,r)=>q.pool.filter(n=>cast(r.mask,n)===r.out)
 export function readings(q) {
   return q.tools.map(j=>{

@@ -1,0 +1,52 @@
+# The White Apron
+
+Take the road from Brackenford Green to the Red Cantons. At the White Apron, pay Wick one coin for the inn and a basket of provisions. You can cook for eight travellers, let rooms, collect recipes and find out why three casks in the cellar have the same number.
+
+## Dinner service
+
+Invite one guest at the front desk, then enter the Long Kitchen. Match **sweet, sharp and deep** in that order. Add two ingredients. The counter adds their tastes together and previews the result of each cooking method. No taste can drop below zero.
+
+| Method | Sweet | Sharp | Deep |
+|---|---|---|---|
+| Stew | −1 | 0 | +1 |
+| Roast | +1 | −1 | +2 |
+| Chill | 0 | +1 | 0 |
+| Whisk | +2 | +1 | −1 |
+| Smoke | 0 | −2 | +3 |
+| Press | −2 | +2 | +1 |
+
+Add up the differences from the order, ignoring the signs. A perfect match pays 14 coin and two renown. One point off pays 10 coin and one renown. Either can earn a booking. Two points off pays seven coin, anything wider pays three. A named dish adds three, a third ingredient adds three and any ingredient you can't buy at the hatch adds four. These bonuses can stack.
+
+Only perfect matches advance a guest's stories. Two make them a regular. **Ask for a favourite dish** in the kitchen for an exact recipe, or invent your own equivalent. Guests wait indefinitely. Before cooking you can take ingredients back. Afterwards you can pack the dish as a lunch that restores eight health anywhere without spending an hour.
+
+At two renown, build a smoke cupboard for 14 coin and one wood to smoke food and use three ingredients. A marble press costs 18 coin and lets you press food and keep a spare plate on the rack.
+
+## Lodging and supplies
+
+After a good meal, go back to the front desk to offer a bed or see the guest off. A stay lasts 12 hours and pays five coin, ten for a regular. Supply a requested item before checkout for seven extra coin and two provisions. A clean room is needed for the next guest. The washer twins cost 22 coin to hire after your first stay and keep one coin per checkout.
+
+Buy ingredients at the kitchen hatch. In the Counting Cellar, put black figs, chestnut caps or green grapes under stones. They mature after 6, 12 or 18 hours respectively. Lift a crock in the first six hours after maturity for two portions. Later it still yields one.
+
+## Connections
+
+Read Wick’s shopping list in the kitchen for ingredient pairs. Opening the inn lets you gather produce at Houndfell, the Windward Steps, Ibis Gate, Stillwater, the Lantern Sea and the Meridian. Try eggs and vine milk from [Mallow End](plot.md), or game and rose hips from [Houndfell](pack.md). An apron lunch earns extra trust when shared on rounds in [The Travelling Surgery](kin.md).
+
+## Spoilers
+
+### The three nines
+
+Serve any traveller to start. Taste a cask's drops, inspect the tool marks and compare the first ingredient and finished tastes with previews upstairs. Each original recipe uses just two ingredients available at the hatch. The exact pair and method matter. A wrong plate stays in your hands and the comparison tells you what matched.
+
+The meals vary between games. Sifting reveals the second ingredient, costing only the eight-coin blind bonus. Each reconstruction earns 12 coin either way.
+
+### The far dining room
+
+After the third reconstruction, go through the wall and ask the keeper her name. Serve three dishes with a different leading taste each time. Every pair must share exactly one ingredient, using three ingredients in total. A working menu follows.
+
+1. Roast rye bread and soft curd.
+2. Whisk soft curd and green grape.
+3. Chill green grape and rye bread.
+
+You can clear an incomplete menu and take the dishes as lunches. The final choice is permanent. Span the road to collect 12 coin and two pears each day, or lift the paving stones for full healing and three lunches daily. Return to the far dining room to claim them.
+
+Ten distinct named recipes earn 30 coin from the printers. Make all eight guests regulars for the Eight-pointed trivet and 80 coin.

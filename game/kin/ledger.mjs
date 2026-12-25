@@ -2,7 +2,7 @@
 // The five dispatches describe one journey. Any three open the archive,
 // later witnesses can still be sought until the route is walked.
 import {homes,people} from './people.mjs'
-import {aided,caseActions,count,houseScene,grant,ease,goodwill,place} from './care.mjs'
+import {aided,caseActions,count,houseScene,grant,goodwill,place} from './care.mjs'
 import {district} from './round.mjs'
 
 export const office='kinPost',council='kinRound',archive='kinDoor'
@@ -36,8 +36,6 @@ export const evidence=[
   },
 ]
 const order=[0,1,2,3,4]
-const named=f=>f.houses.flatMap(h=>h.files).filter(t=>t.record==='named').length
-const privateCount=f=>f.houses.flatMap(h=>h.files).filter(t=>t.record==='private').length
 const book=f=>f.dispatches.map(i=>evidence[i].noun+' · '+evidence[i].clue).join('\n')
 const goalText=f=>[
   f.dispatches.length<3?'Find '+(3-f.dispatches.length)+' more accounts of Mere’s last round.':'',
