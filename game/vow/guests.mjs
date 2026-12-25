@@ -23,8 +23,18 @@ export function callers(c){
   if(!due.length)return ''
   return due.map(([,[at,title]])=>title+' · '+c.place(at).name).join('\n')
 }
+function passage(c){
+  const f=c.f
+  if(f.boat)return
+  f.boat=true
+  if(f.chapter==='watch'){
+    f.until+=6
+    c.log('They would hold the boat for us. Six hours I had not dared to count on, and no fare to find.')
+  }
+}
 function events(c,add,id){
   const f=c.f,hand=c.job==='hand',host=c.job==='house',witness=c.job==='oath'
+  const fare=!f.boat&&!f.saved&&!f.dead?' Free passage and six extra hours for Luc’s fever watch.':''
   const meet=(title,story,choices)=>{
     if(f.caller!==id){
       add('other'+id,title,{group:news,hours:0,hint:'Someone from '+c.place(id).name+'. Hear them out before deciding.'},()=>{
@@ -67,9 +77,9 @@ function events(c,add,id){
   if(id==='quay')meet(returns[id][1],
     'The woman from the ferry had come down to the sea to engage a boat. She had a little brown strip of wood in her hand. My name clean through it in half a dozen places. “I’ve given them the money to take one person out round the point. I am going to die on the way and I need somebody to put me in.”\n\nOn the beach there were children racing the last of the foam. I could have done with less of their voices.',
     [
-      ['Sit with her on the sand','Let the tide turn before she makes up her mind. Her fare can take Luc out.',()=>{
-        f.boat=true
+      ['Sit with her on the sand','Let the tide turn before she makes up her mind.'+fare,()=>{
         c.log('She spoke for a long while of a canary purchased for a boy who had pined away and died before it could be delivered. Then of a pewter jug. Then of the way the lower lip drops at death. The tide turned under us. Suddenly she got up and began to knock the sand off the backs of her legs. “I’ll go home,” she said. “Take somebody who wants to live.”')
+        passage(c)
       },{hours:hand?1:3}],
       ['Go round the point with her','She gets her voyage. Receive her own ring.',()=>{
         c.give('vowBird')
@@ -103,9 +113,9 @@ function events(c,add,id){
   if(id==='coast')meet(returns[id][1],
     'The lady from the shore was putting a stone larger than my two fists into the pocket of a dress. This time the dress was on a chair in the ferry yard. A young man stood beside it with his cap hanging by the button from his finger.\n\n“He can’t believe it,” she said. “I want to show him how little it would take.”',
     [
-      ['Put it in my own pocket','Take the weight off her. Lose up to 3 health. Hear from her when next on a boat.',()=>{
+      ['Put it in my own pocket','Take the weight off her. Lose 3 health. Meet her again at Shingle Bay.'+fare,()=>{
         c.hurt(3)
-        f.boat=true
+        passage(c)
         c.log('The thing pulled the seam of my coat quite straight. I walked with it as far as the step where the bank goes down sharply and back again. The young man had had enough at the first turning. He stepped in front of me and held out both hands. He would row me anywhere if I would let it go.')
       },{disabled:c.hp<=3?'I must be stronger.':''}],
       ['Ask him to carry it home','The two of them will remember your part in the quarrel. Gain a seal.',()=>{

@@ -48,7 +48,7 @@ Ask at Saint Orra’s Keep about the first marriage. Visit Evelin in Lorn. Get h
 Check **Who has been asking for me?** after a memory comes back. Ten people have second stories in another place. Their requests can affect the main account.
 
 - A woman from the inn turns up at market. The bride on the Green goes into Hartwood. Either can give you an address for a woman who wants to get away.
-- The old woman from Orr Ferry goes to Shingle Bay. The woman on the shore comes up to the ferry. Helping either can secure a free launch and six more hours for Luc.
+- The old woman from Orr Ferry goes to Shingle Bay. The woman on the shore comes up to the ferry. Helping either can secure a free launch and six more hours for Luc, even during the watch. The two favours don’t stack.
 - The man from Hartwood comes to the Green. The woman in the arcade goes out to the vines. They know about discretion and making peace.
 - Follow the mourning clothes from market to the keep, or the grape presser to Lorn, to find Evelin. The girl from the mine goes to the pass. A woman from Stillwater visits the Last Court and can offer one more hour with the dead.
 

@@ -241,6 +241,8 @@ const tests=[
   {name:'Eternal appointment',steps:[past,begin(2),V('want1','letter','send'),'rest',lodging,V('yes'),go('green','market'),V('open','glass'),go('green','inn'),V('open','attend','self','watch'),'rest','rest',go('green','market','quay','free','court','still'),V('open','boat','endfaithful','reunion')],check:c=>c.done('vow:grave')&&c.done('vow:faithful')},
   {name:'A borrowed key',steps:[employed('house'),V('open','scene','see2'),go('green'),'bake',go('market'),V('open','otherinn','replyinn0')],check:c=>c.f.sanctuary&&c.has('vowLatch')},
   {name:'The true price of a boat',steps:[past,go('green','market','quay'),V('open','scene','see0'),go('coast'),'rest',V('open','otherquay','replyquay0')],check:c=>c.f.boat&&c.has('vowLace')},
+  {name:'A last tide',steps:[past,go('green','market','quay'),V('open','scene','see0'),go('coast'),'rest',go('quay','market','green','inn'),begin(2),V('want2'),dregs,V('watch','journey'),shore,'rest','wait','wait','wait','wait',V('open','otherquay','replyquay0','launch')],
+    check:c=>c.f.saved==='sea'&&c.f.until===c.hour+4&&!c.f.dead},
   {name:'The watch waits for the mate',steps:[employed('hand'),begin(1),V('want2'),dregs,'rest',V('watch'),'path:trainlore','path:takefolio','rest','rest','rest',take('hand'),V('open','cut')],
     check:c=>c.f.saved==='cut'&&c.done('vow:alive')},
   {name:'A loaf on the road',steps:[past,begin(1),V('want2'),'wear:vowBand','go:green','rest'],check:c=>c.has('bread',3)&&c.f.last===c.day},
