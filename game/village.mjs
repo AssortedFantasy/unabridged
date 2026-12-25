@@ -9,7 +9,7 @@ import {tick} from './village/sim.mjs'
 import {street,houseCalls,register,doorstep,doorActions} from './village/calls.mjs'
 import {account,pages,calendar,timeActions} from './village/book.mjs'
 import {officeScene,office,coopScene,cooperative,workItems,offices} from './village/office.mjs'
-import {homeScene,homeActions,familyItems,domestic} from './village/home.mjs'
+import {homeScene,homeActions,familyItems,domestic,returnedKey} from './village/home.mjs'
 import {storyScene,storyActions,storyItems} from './village/stories.mjs'
 import {bio,entryScene,entryActions,entrance} from './village/identity.mjs'
 import {planning,dueSoon,travel,letterRoad} from './village/diary.mjs'
@@ -59,12 +59,15 @@ function actions(c,add){
   choose(add,'lane','Back to Malt End','',()=>menu(c,'','You go out by the side door.'),{group:'Malt End'})
 }
 export default {
-  id:'village',title:'The families of Malt End',needs:['inn'],
+  id:'village',title:'The families of Malt End',needs:['inn','pair'],
   guide:{at:'green',text:'Take the rate book at Malt End and live among the families behind Brackenford Green.'},
   places:{[lane]:{name:'Malt End',links:['green'],desc:'Behind the bakehouse six yards open onto a narrow lane. A long cart passes close enough to the wall to scrape the whitewash off it.'}},
   items:{...workItems,...familyItems,...storyItems,...smallThings},
   init:()=>({...life(),...offices(),...domestic(),...bio(),...planning(),...intimate(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0,arc:''}),
-  after:travel,
+  after(c,a,prev){
+    if(c.f.other)returnedKey(c)
+    travel(c,a,prev)
+  },
   journal(c){
     const f=c.f
     if(!f.day)return

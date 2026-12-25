@@ -56,7 +56,9 @@ Every adult votes at the **ratepayers’ table**. Positive scores are yes votes.
 
 ## Connections
 
-A partner or housemate at [the Firkin](inn.md) can share Long Cottage. Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
+A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead.
+
+Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
 
 ## Spoilers
 

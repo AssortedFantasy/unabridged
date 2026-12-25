@@ -14,10 +14,24 @@ export const familyItems={
   villageLunch:{name:'Dinner tied in a cloth',desc:'The second helping. Eat for 7 health on the road.',tags:'food',value:4},
   villageMap:{name:'School map of Brackenford',desc:'Drawn from the height of a child. All the gaps in the hedges are marked.',slot:'offhand',tags:'paper art',traits:{speed:1,sight:2},value:9}
 }
+// The deed records a promise, even if the two have since parted. A
+// temporary stay back at the hall (no pair.away) keeps the key.
+const atHall=c=>({S:'Sella',M:'Moth',J:'Joa'})[c.state.flags.pair?.partner]
+const sharesKey=c=>c.f.other&&(c.f.other===atHall(c)||c.f.other==='your companion')
+const housemate=c=>sharesKey(c)?c.state.flags.pair?.split?'':atHall(c)||c.f.other:c.f.other
+export function returnedKey(c){
+  const f=c.f
+  if(!c.state.flags.pair?.split||!sharesKey(c))return
+  const who=atHall(c)||f.other
+  f.other=''
+  note(c,who+' gives back the key to Long Cottage. There’s a loop of string through it now, long enough to wear round your neck.'+
+    (f.bairn?' The midwife still has the date down in her book.':f.family.length?' You put it aside for the children.':''),true)
+}
 function elsewhere(c){
-  if(c.done('inn:wedding'))return ({lin:'Linnet',reed:'Reed',war:'Warril'})[c.state.flags.inn?.vow]||'your spouse at the Firkin'
-  if(c.done('pair:home')||c.done('pair:road'))return c.done('pair:sella')?'Sella':c.done('pair:moth')?'Moth':c.done('pair:joa')?'Joa':'your companion'
-  if(c.done('inn:flat'))return 'your housemate at the Firkin'
+  const inn=({lin:'Linnet',reed:'Reed',war:'Warril'})[c.state.flags.inn?.vow]
+  if(c.done('inn:wedding'))return inn||'your spouse at the Firkin'
+  if(!c.state.flags.pair?.split&&(c.done('pair:home')||c.done('pair:road')))return atHall(c)||'your companion'
+  if(c.done('inn:flat'))return inn||'your housemate at the Firkin'
   return ''
 }
 const nursery=f=>f.family.map(k=>person(f,k)).filter(Boolean)
@@ -53,8 +67,8 @@ export function homeScene(c){
   }
   if(f.homeView==='care')return 'Each new arrival needs a bed. Take a child in from the parish, offer a place to an orphan in the lane, or plan a baby with a partner. All are entered in your family book and continue to grow while you travel.'
   if(f.homeView==='kitchen')return 'A good meal takes something filling and something to season it. Use two things from your pack. Stock · '+(f.nest?c.item(f.nest).name:'pot empty')+'. Leftovers · '+f.pantry+' portions.'
-  const p=person(f,f.spouse)
-  return 'Long Cottage · '+vacancy(f,6)+' free beds. '+(p?'Married to '+p.name+'.':f.other?'You keep house with '+f.other+'.':f.widow?'The hook by the door still holds '+f.widow+'’s coat.':'An empty chair at the table.')+'\n\n'+(nursery(f).map(q=>q.name+' · '+age(f,q)+' · '+stages[phase(f,q)][1]).join('\n')||'A row of old pencil marks gives the height of people who grew up in this house.')+(f.bairn?'\nA birth expected on day '+f.bairn+'.':'')
+  const p=person(f,f.spouse),other=housemate(c)
+  return 'Long Cottage · '+vacancy(f,6)+' free beds. '+(p?'Married to '+p.name+'.':other?'You keep house with '+other+'.':f.widow?'The hook by the door still holds '+f.widow+'’s coat.':'An empty chair at the table.')+'\n\n'+(nursery(f).map(q=>q.name+' · '+age(f,q)+' · '+stages[phase(f,q)][1]).join('\n')||'A row of old pencil marks gives the height of people who grew up in this house.')+(f.bairn?'\nA birth expected on day '+f.bairn+'.':'')
 }
 const courting=[
   ['merry','Dance on the green','The first time round you hit the same patch of loose gravel in the same way. The second time each of you has made a private plan to save the other. The result is a long sit in the grass.','heart'],
@@ -111,7 +125,7 @@ function foster(c,add){
   const f=c.f
   const free=vacancy(f,6)-Number(!!f.bairn)
   const full=free<=0?'Make room first':alive(f).length>=30?'The lane is full':''
-  if((f.spouse||f.other)&&!f.bairn)home(add,'expect','Plan for a baby','The midwife expects a new arrival in 21 days. Reserve a bed.',()=>{
+  if((f.spouse||housemate(c))&&!f.bairn)home(add,'expect','Plan for a baby','The midwife expects a new arrival in 21 days. Reserve a bed.',()=>{
     f.bairn=f.day+21;f.second=f.spouse
     note(c,'The spare room is to be whitewashed. You go to bed that night with a long list of names, and wake up to find they have all been crossed out but one.',true)
   },{cost:{cloth:1,herb:1},hours:2,disabled:full})
@@ -199,7 +213,7 @@ export function homeActions(c,add){
   const other=elsewhere(c),p=person(f,f.spouse)
   const view=(id,title,hint)=>home(add,id,title,hint,()=>{f.homeView=id;c.log(title+'.')})
   if(p||f.widow)view('private',p?f.homecoming?'Talk about the journey':'Time alone with '+p.name:'Stand by the old coat','Promises, old loves and the time you spend away.')
-  if(!p&&!f.other){
+  if(!p&&!housemate(c)){
     if(other&&!f.walking)home(add,'invite','Invite '+other+' to keep house','Keep your other home. Share the cottage and plan for children.',()=>{
       f.other=other;note(c,'You leave a second key under a stone. At dusk two pairs of shoes stand side by side under the settle.',true)
     })

@@ -49,4 +49,4 @@ Sharing labour matters too. Every daily favour and every corresponding lead comp
 
 Use the exploration action together in three different places outside the hall and its rooms. Each gives 4 health. After at least 48 hours together, talk through a disagreement. After 168 hours from choosing your companion, go back to the hall to decide between keeping house and travelling for life. Both choices allow further travel.
 
-Ask your companion to stay in the hall for a temporary separation. Pick them up there again. Saying goodbye for good ends the partnership permanently.
+Once you’ve chosen a future, you can invite your companion to share Long Cottage in [Malt End](village.md). Asking them to stay at the hall is temporary. They keep their key and you can pick them up there again. Saying goodbye for good ends the partnership permanently and returns the cottage key. Children and expected births stay in your family book.

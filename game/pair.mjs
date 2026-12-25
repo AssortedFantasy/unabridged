@@ -267,7 +267,9 @@ function court(c,add) {
       delete f.away
       c.log(n+' waves you off from the steps. Come back here when you want company.')
     })
-    add('part','Say goodbye to '+n+' for good',{group,hint:'Permanently end the partnership and travel alone.'},()=>{
+    const cottage=c.state.flags.village?.other
+    add('part','Say goodbye to '+n+' for good',{group,hint:'Permanently end the partnership and travel alone.'+
+      (cottage===n||cottage==='your companion'?' '+n+' returns the Long Cottage key. Your children and any expected birth stay with you.':'')},()=>{
       delete f.away
       f.split=1
       c.log(({S:'She says it’s been a pleasure working with you and then kicks the door hard enough to put a hole in it. “Sorry. I wanted to say something a bit better than that.”',M:'“I’ve made you sandwiches for the journey,” says Moth. “It’s the last batch you’ll get from me.” He’s put the crusts in too.',J:'Joa walks you to the road in silence. At the very last moment they give you a long, hard hug and turn back up the hill, taking the steps two at a time.'})[k])

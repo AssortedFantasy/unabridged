@@ -30,7 +30,16 @@ tests.push(
 
 const labourer=['path:past','path:pastmill','path:traincraft','path:takejoin']
 const voyage=['go:green','rest','rest','rest','go:villageEnd']
+const joa=['go:green','go:vine','go:pairHall','pair:door','pair:work','pair:jo','pair:sober',
+  'go:pairKitchen','pair:mo','pair:stand','pair:fat','go:pairLoft','pair:se','pair:act','pair:petal',
+  'go:pairHall','pair:ready','pair:plan','pair:seatF','pair:seatM','pair:seatP','pair:seatJ','pair:seatS',
+  'pair:serve','pair:sale','pair:walk','pair:friend','go:vine','pair:stop','go:green','pair:stop','go:market',
+  'pair:stop',Array(22).fill('rest'),'pair:talk','pair:keep','go:green','go:vine','go:pairHall','pair:road','pair:stay']
 tests.push(
+  {name:'Joa returns a cottage key but the midwife still calls',steps:[joa,'go:vine','go:green','spin','go:market','buy:herb','go:green','go:villageEnd',
+    local('start home rent invite care expect'),'go:green','go:vine','go:pairHall','pair:part',
+    'go:vine','go:green','go:villageEnd',local('rooms lane time pass14 pass14 pass7 lane home love')],
+    check:c=>!c.f.other&&c.f.family.length===1&&c.done('village:parent')&&c.f.book.some(x=>x.includes('Joa gives back the key'))},
   {name:'A different name at the Firkin',steps:[labourer,'go:innTap','inn:old',{id:'inn:denypast',answer:'Giles'},'go:inn',start,local('entry sign show'),{id:'village:correct',answer:'Give both names if anybody asks.'}],check:c=>c.f.reform&&c.f.jobs.smith===1&&c.f.sign===c.name},
   {name:'Learning by demonstration',steps:[labourer,start,local('register see9 talk trade teachsmith lane time pass1 lane register see9 trade teachsmith')],check:c=>c.f.people[9].trade==='smith'&&c.has('iron')},
   {name:'The first due date',steps:[start,local('time firstDate firstDate')],check:c=>c.f.day===10&&c.done('village:birth')},
