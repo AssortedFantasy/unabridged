@@ -1,4 +1,4 @@
-import {clamp,ground,inside,town,local,site,camp,daylight,housed,aid} from './fields.mjs'
+import {clamp,ground,local,camp,daylight,housed} from './fields.mjs'
 import {rations,food} from './stores.mjs'
 
 export const freshBody=()=>({
@@ -30,7 +30,6 @@ export function bonuses(c) {
     focus:(well&&diet>=2?1:0)-(b.water<20?2:0),
     might:(well&&diet>=3?1:0)-(b.food<20?2:0),
     wild:well&&diet>=4?1:0,
-    stamina:well?1:0,
     blade:b.energy<20||b.chill>=70?-1:0,
     craft:b.chill>=70||b.fever>=50?-1:0,
     speed:b.injury>=30||b.energy<25?-2:0,
