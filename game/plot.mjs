@@ -81,7 +81,7 @@ function learn(c,s) {
   }
 }
 
-function harvest(c,b,i,batch=false){
+function harvest(c,b,i,batch=false,cutAt=c.hour){
   const f=c.f
   for(const [k,n] of yieldOf(b.s,b.fed))c.give(k,n)
   if(!batch)c.log(['The buttons come off under a thumb like coins from a purse.','You crack the melon on a board and bale it out with a teacup.','You blow out the curled tip. A jay in Hartwood swears at you.'][b.s[2]]+' You put by '+produce(c,b.s,b.fed)+'.')
@@ -93,11 +93,11 @@ function harvest(c,b,i,batch=false){
   if(c.past==='cell'&&!f.grown.includes(b.s)){
     c.give(filling[b.s[0]]); c.log('You sign for one less '+c.item(filling[b.s[0]]).name+' than you took. A trick best played once per variety.')
   }
-  preCut(c,b,i,learn)
+  preCut(c,b,i,learn,cutAt)
   if(!f.grown.includes(b.s)) f.grown.push(b.s)
   f.beds[i]=null; f.focus=null
   if(b.ratoon){
-    f.beds[i]={s:b.s,at:c.hour+Math.ceil(time(f,b.s)/(c.rank('craft')>=3?2:1))}
+    f.beds[i]={s:b.s,sown:cutAt,at:cutAt+Math.ceil(time(f,b.s)/(c.rank('craft')>=3?2:1))}
     c.log('A living bud under the cut. The second crop of '+strain(b.s)+' is already on its way.')
   }
   c.xp('wild',1)
@@ -115,7 +115,7 @@ function round(c,add){
     hint:names+'. Save crosses, grow the parents again. Keep a donor out of the round at its bed.'},()=>{
     const before=[...filling,...casing].map(k=>[k,c.count(k)])
     const parents=seed.map(i=>f.beds[i].s)
-    for(const i of ripe)harvest(c,f.beds[i],i,true)
+    for(const [j,i] of ripe.entries())harvest(c,f.beds[i],i,true,c.hour+j)
     for(const [j,i] of seed.entries()){
       const s=parents[j],sown=c.hour+ripe.length+j
       f.beds[i]={s,sown,at:sown+time(f,s)}
@@ -129,7 +129,7 @@ function garden(c,add) {
   const f=c.f, names=beds(f), i=f.focus, b=f.beds[i]
   if(i===null) {
     f.beds.forEach((v,j)=>{
-      const state = !v?'Sow':ready(c,v)?'Ripe':(v.at-c.hour)+'h'
+      const state = !v?'Sow':ready(c,v)?'Ripe':ripens(c,v)+'h'
       add('bed'+j,state+' · '+names[j]+(v?.hold?' · held':''),{group:'Beds', hours:0,
         hint:v ? produce(c,v.s,v.fed)+(v.seed?' · carries '+strain(v.seed):'') : 'Choose from the seed book.'},()=>{
         f.focus=j; f.page=0; f.handwork=false; f.index=null
@@ -205,7 +205,11 @@ function garden(c,add) {
     b.at-=4; b.fed=true
     c.log('The vine roots into the mulch with a dozen small, distinct sighs.')
   })
-  add('cut','Harvest '+alias(f,b.s),{group,disabled:!ready(c,b)?'Ripe in '+(b.at-c.hour)+'h.':undefined,
+  const wait=ripens(c,b)
+  if(wait)add('waitCrop','Tend until ripe',{group,hours:wait,hint:'Time passes everywhere. Leave the crop standing.'},()=>{
+    c.log('You work down the row, pinching off the blind tips. The stem at '+bedName[i]+' gives a little at last.')
+  })
+  add('cut','Harvest '+alias(f,b.s),{group,disabled:wait?'Ripe in '+wait+'h.':undefined,
     hint:produce(c,b.s,b.fed)+(b.seed?' · save '+strain(b.seed):' · unpollinated')+' '+(firstCut[c.past]||'')},()=>{
     harvest(c,b,i)
   })
@@ -270,6 +274,8 @@ function flock(c,add) {
   }
   add('leavehen','Close the run',{group,hours:0},()=>{f.hen=null; c.log('The latch needs a half twist to outwit Pip.')})
   const grain=ingredient(c,'grain')
+  if(h.diet&&h.eggs<2)add('waitEgg','Wait for the '+breeds[h.diet][0]+' egg',{group,hours:h.at-c.hour,
+    hint:'Time passes everywhere. Leave the egg in the nest.'},()=>c.log('You wait outside the run until the first proud shout of the new laying.'))
   if(grain&&!h.ration&&h.eggs<2)add('grain','Scatter '+c.item(grain).name,{group:'Feed bin',cost:{[grain]:1},
     hint:'Bring the next egg forward by four hours without changing breed. Gain litter. Heart 3 brings it forward eight hours.'},()=>{
     h.at=Math.max(c.hour+1,h.at-(c.rank('heart')>=3?8:4));h.ration=true;f.litter++
@@ -303,23 +309,40 @@ function flock(c,add) {
     c.log('She leaves on the handlebars of a barrow, very upright, watching for the river.')
   })
 }
+// At most eight eggs can be laid between player actions. The garden
+// forecast and actual scratches use the same ordered events, even if
+// two hens lay in the same hour or a shoot takes root mid-round.
+function laying(f,to){
+  const events=[]
+  f.hens.forEach((v,i)=>{
+    if(!v)return
+    for(let n=v.eggs,at=v.at;n<2&&at<=to;n++,at+=breeds[v.kind][1])events.push({v,i,at})
+  })
+  return events.sort((a,b)=>a.at-b.at)
+}
+function scratch(b,at){
+  if(b&&(!b.sown||b.sown<=at)&&b.at>at)b.at--
+}
+function ripens(c,b){
+  if(ready(c,b))return 0
+  const plant={...b}
+  for(const {v,at} of laying(c.f,b.at))if(v.kind==='coal')scratch(plant,at)
+  return plant.at-c.hour
+}
 function poultryTick(c,from,to) {
   const f=c.f
   if(!f.claim) return
-  f.hens.forEach((v,i)=>{
-    if(!v) return
-    while(v.eggs<2 && v.at<=to) {
-      v.eggs++; v.ration=false
-      if(v.diet) {v.mark=v.diet; v.diet=null}
-      if(v.kind==='coal') {
-        for(const b of f.beds) if(b && (!b.sown||b.sown<=v.at) && b.at>v.at) b.at--
-      } else if(v.kind==='silk') c.give('cloth')
-      else if(v.kind==='spoon') c.give('herb')
-      else if(v.kind==='star') {c.give('coin');c.give('salt')}
-      if(c.at==='plotKitchen' && v.kind!=='buff') c.log(henName(v,i)+' lays. '+breeds[v.kind][2])
-      v.at+=breeds[v.kind][1]
-    }
-  })
+  for(const {v,i,at} of laying(f,to)){
+    v.eggs++; v.ration=false
+    if(v.diet) {v.mark=v.diet; v.diet=null}
+    if(v.kind==='coal') {
+      for(const b of f.beds)scratch(b,at)
+    } else if(v.kind==='silk') c.give('cloth')
+    else if(v.kind==='spoon') c.give('herb')
+    else if(v.kind==='star') {c.give('coin');c.give('salt')}
+    if(c.at==='plotKitchen' && v.kind!=='buff') c.log(henName(v,i)+' lays. '+breeds[v.kind][2])
+    v.at+=breeds[v.kind][1]
+  }
 }
 
 const recipes = [
@@ -335,6 +358,27 @@ const builds=[
   ['wall','Glaze the south wall',{plotGlass:3,wood:2},'Future crops ripen 3h sooner.','There are bubbles in every pane. Through each you can see a different little sun.'],
   ['more','Terrace the bank',{rope:1,wood:2,plotReed:1},'Two more beds.','Two more steps down the bank. You find a dozen left shoes laid end to end beneath the turf.']
 ]
+// Only hearth recipes accept other farms' produce. Eggs for brooding
+// and fruit for the fair still have to come from Mallow End.
+const substitutes={
+  plotEgg:['ranchEgg'],plotMilk:['ranchMilk'],
+  plotHoney:['floraHoney','floraCloverHoney','floraRoseHoney','floraFruitHoney','floraForestHoney']
+}
+function pantry(c,recipe){
+  const cost={...recipe}
+  for(const [key,n] of Object.entries(recipe)){
+    let short=n-c.count(key)
+    if(short<=0)continue
+    for(const k of substitutes[key]||[]){
+      const used=Math.min(short,c.count(k))
+      if(!used)continue
+      cost[k]=used;cost[key]-=used;short-=used
+      if(!cost[key])delete cost[key]
+      if(!short)break
+    }
+  }
+  return cost
+}
 function kitchen(c,add) {
   const f=c.f
   flock(c,add)
@@ -344,7 +388,7 @@ function kitchen(c,add) {
     c.give('plotBrush');c.xp('craft')
     c.log('The long barbs spread inside the split reed. You trim them until only one can reach beyond its tip.')
   })
-  for(const [id,label,cost,out,msg] of recipes) add(id,label,{group:'Hearth',cost,
+  for(const [id,label,cost,out,msg] of recipes) add(id,label,{group:'Hearth',cost:pantry(c,cost),
     hint:Object.entries(out).map(([k,n])=>n+' '+c.item(k).name+' · '+c.item(k).desc).join(' ')},()=>{
     for(const [k,n] of Object.entries(out)) c.give(k,n)
     c.log(msg); c.xp('craft',1)
@@ -470,7 +514,7 @@ export default {
     if((c.at==='plotKitchen'||c.at==='plotYard')&&!f.claim) return 'Maud Buck is looking for a tenant. She asks only that you keep an ear open for her boy.'
     if(c.at==='plotYard') {
       const b=f.beds[f.focus]
-      return (b?strain(b.s)+' · '+(ready(c,b)?'ripe':(b.at-c.hour)+'h to ripen')+(b.seed?' · seed set for '+strain(b.seed):'. Cross two ripe vines to save a new line.')+'\n\n':'')+
+      return (b?strain(b.s)+' · '+(ready(c,b)?'ripe':ripens(c,b)+'h to ripen')+(b.seed?' · seed set for '+strain(b.seed):'. Cross two ripe vines to save a new line.')+'\n\n':'')+
         f.book.length+'/48 seed lines · '+f.grown.length+' harvested varieties · '+f.litter+' litter. Seeds last forever. Ripe gourds keep on the vine.'
     }
     if(c.at==='plotKitchen'){
@@ -507,6 +551,20 @@ export default {
     })
   },
   tests:[
+    {name:'A measure each of rose and gourd honey',steps:['go:green','go:market','buy:herb','go:green','flora:look','flora:stock',
+      'flora:rearbee','flora:runblooms','rest','rest','flora:lift','go:woods','go:plotYard','plot:claim',plant(0,'111'),plant(1,'000'),
+      'plot:bed0','plot:waitCrop','plot:cut','plot:bed1','plot:cut','go:plotKitchen','plot:cordial'],
+      check:c=>c.has('plotCordial')&&!c.has('plotHoney')&&!c.has('floraRoseHoney')},
+    {name:'The Coal hen brings in the melon early',steps:[start,plant(0,'111'),'plot:bed0','plot:waitCrop','plot:cut','go:plotKitchen',
+      'plot:gather','plot:hen0','plot:dietcoal','plot:waitEgg','plot:brood','go:plotYard',plant(0,'111'),'plot:bed0','plot:waitCrop'],
+      check:c=>c.f.hens[1].eggs===1&&c.f.beds[0].at===c.hour},
+    {name:'An egg from each farm',steps:['go:green','go:market','go:pass','go:ranchYard','ranch:buyred','ranch:back','ranch:pagestock','ranch:buysnow',
+      'ranch:back','ranch:pagefields','ranch:watch1','ranch:sleep','ranch:back','ranch:pageherd','ranch:gatherall','go:pass','go:market',start,
+      plant(0,'111'),'go:plotKitchen','rest','plot:gather','go:plotYard','plot:bed0','plot:waitCrop','plot:cut','go:plotKitchen','plot:pie'],
+      check:c=>c.count('plotPie')===2&&!c.has('plotEgg')&&!c.has('ranchEgg')&&c.count('ranchMilk')===1},
+    {name:'The third cut starts two hours into the round',steps:['go:green','go:woods','flora:look','flora:pickPitch','go:plotYard','plot:claim',
+      plant(0,'111'),plant(1,'111'),plant(2,'111'),'plot:bed2','plot:hand','plot:seal','plot:finish','plot:back',mature,'plot:round'],
+      check:c=>c.f.beds[2].at===c.hour+11&&c.f.beds[2].sown===c.hour-3},
     {name:'Keep the donor through two harvests',steps:[start,plant(0,'000'),plant(1,'111'),plant(2,'222'),mature,
       'plot:bed0','plot:cross1x1','plot:back','plot:bed1','plot:hold','plot:back','plot:round',mature,'plot:round'],
       check:c=>c.f.book.includes('011')&&c.f.beds[0].s==='000'&&c.f.beds[1].hold&&c.f.beds[1].at<c.hour&&

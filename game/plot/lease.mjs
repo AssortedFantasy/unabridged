@@ -40,11 +40,11 @@ export const firstCut={
   cell:'Hide every new filling from the assessor. One extra on first harvest.',
   chart:'Read the next shape on each new parent from the scar.'
 }
-export function preCut(c,b,i,learn){
+export function preCut(c,b,i,learn,cutAt){
   const f=c.f,newLine=!f.grown.includes(b.s)
   if(c.past==='mill'){
     let n=0
-    for(const [j,v] of f.beds.entries())if(j!==i&&v&&v.at>c.hour){v.at-=3;n++}
+    for(const [j,v] of f.beds.entries())if(j!==i&&v&&v.at>cutAt){v.at=Math.max(cutAt,v.at-3);n++}
     if(n)c.log('Three hard blows to the iron. Water climbs into '+n+' other bed'+(n===1?'':'s')+'. Three hours gained.')
   }
   if(c.past==='siege'&&c.hp<c.maxHp){

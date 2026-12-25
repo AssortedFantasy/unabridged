@@ -12,7 +12,7 @@ A variety’s name tells you its filling, shell and shape. Honey, pepper, milk a
 | Melon | 14 | 3 | 1 |
 | Trumpet | 10 | 1 | 2 |
 
-Feed a hen for litter. Digging it in takes four hours off a crop and adds one filling, even on a ripe vine. If you run out, a forkful of muck or rotted dressing from [Cross Sticks](ranch.md) works too. Glazing the wall saves three hours on future crops. Terrace the bank to add two beds.
+Feed a hen for litter. Digging it in takes four hours off a crop and adds one filling, even on a ripe vine. If you run out, a forkful of muck or rotted dressing from [Cross Sticks](ranch.md) works too. Glazing the wall saves three hours on future crops. Terrace the bank to add two beds. Choose **Tend until ripe** at a bed to wait for that crop, including help from Coal hens. The crop stays on the vine. Time passes everywhere.
 
 With two or more ripe beds, **Harvest and replant** gathers the crop and sows the same parent varieties again. A round saves crosses to the seed book and keeps sealed side shoots. Allow an hour for each cut and another for each sowing. To leave a donor standing, select its bed and **Keep out of the harvest round**. It stays put until you pick it or remove the hold.
 
@@ -41,7 +41,7 @@ Gleaners recover litter from unfed crops, opticians split off an extra sheet of 
 
 ## The henhouse
 
-Nests stop at two eggs. Choose a hen with room, feed her and wait for her next egg. Select her again and set the marked egg. **Gather only unmarked eggs** keeps future chicks in the nest while you cook. **Gather all the eggs** removes the markings. A brood takes 12 hours. The loft doubles the household limit from two hens to four.
+Nests stop at two eggs. Choose a hen with room, feed her and wait for the marked egg on her page. Set it or leave it in the nest. **Gather only unmarked eggs** keeps future chicks in the nest while you cook. **Gather all the eggs** removes the markings. A brood takes 12 hours. The loft doubles the household limit from two hens to four.
 
 Scatter grain to bring the next egg forward four hours, or eight at Heart 3. It gives litter without changing the breed.
 
@@ -55,7 +55,9 @@ Scatter grain to bring the next egg forward four hours, or eight at Heart 3. It 
 
 ## Connections
 
-Raised pies heal 10 and Honey cordial fully heals without using an hour. The wolves of [Houndfell](pack.md) take pies and eggs. After your first harvest you can trade Fell hide for two eggs in the yard. [Sixpence](colony.md) accepts eggs, honey, glass and reed after the same harvest.
+Raised pies heal 10 and Honey cordial fully heals without using an hour. Hearth recipes use your own produce first. If you’re short, the kitchen uses brown eggs or milk from [Cross Sticks](ranch.md) and honey from [field margins](flora.md), including named honeys. Check the cost before cooking. A pie batch can use one egg from each farm.
+
+The wolves of [Houndfell](pack.md) take pies and eggs. After your first harvest you can trade Fell hide for two eggs in the yard. [Sixpence](colony.md) accepts eggs, honey, glass and reed after the same harvest.
 
 ## Spoilers
 
