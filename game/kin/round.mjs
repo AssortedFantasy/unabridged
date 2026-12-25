@@ -111,8 +111,18 @@ function storm(f) {
   if (s===3) v[back(back(a))]=1
   return v
 }
+// Each household needs someone to come to the door every third bell.
+// A trained visitor can look in next door. A season-wide measure cannot.
+function neighbours(f,i) {
+  if (!local(f,i).taught) return []
+  const help=[next(i)]
+  if (i===2&&rule(f,1,1)) help.push(back(i))
+  if (f.pact==='circle') help.push(back(i))
+  return help
+}
 export function forecast(f) {
   const gust=storm(f),shield=district.map(()=>0),spill=district.map(()=>0)
+  const seen=new Set(f.team)
   if (local(f,f.focus).station) shield[f.focus]++
   if (number(f)===0&&rule(f,0,1)) shield[f.focus]++
   if (number(f)===2&&rule(f,2,1)) shield[f.focus]++
@@ -120,22 +130,22 @@ export function forecast(f) {
   if (f.relief) for (const i of district) if (gust[i]) shield[i]++
   for (const i of f.team) {
     shield[i]+=2
-    if (local(f,i).taught) {
-      shield[next(i)]++
-      if (i===2&&rule(f,1,1)) shield[back(i)]++
-    }
+    for (const j of neighbours(f,i)) { shield[j]++; seen.add(j) }
   }
   for (const i of district) {
     if (f.drift[i]>=3 && !f.team.includes(i) && f.manual!=='shelter') spill[next(i)]++
-    if (f.pact==='circle' && local(f,i).taught && f.team.includes(i)) shield[back(i)]++
   }
-  const result=district.map(i=>Math.min(4,Math.max(0,f.drift[i]+gust[i]+spill[i]-shield[i])))
-  return {gust,shield,spill,result,clear:result.every(n=>n<=2)}
+  const missed=district.map(i=>seen.has(i)?0:Math.min(3,(local(f,i).missed||0)+1))
+  const result=district.map(i=>Math.min(4,Math.max(0,f.drift[i]+gust[i]+spill[i]+Number(missed[i]===3)-shield[i])))
+  const clear=result.every(n=>n<=2)
+  if (clear&&f.outreach[0]&&result[1]) { shield[1]++; result[1]-- }
+  return {gust,shield,spill,missed,result,clear}
 }
 const signed=n=>n>0?'+'+n:String(n)
 const description=(f,r)=>district.map(i=>{
   const n=r.gust[i]+r.spill[i]
-  return place(i)+' '+f.drift[i]+' '+signed(n)+' −'+r.shield[i]+' → '+r.result[i]+(f.team.includes(i)?' · sent':'')
+  const visit=f.team.includes(i)?'sent':!r.missed[i]?'neighbour':r.missed[i]===3?'overdue':r.missed[i]===2?'due next turn':''
+  return place(i)+' '+f.drift[i]+' '+signed(n)+(r.missed[i]===3?' +1':'')+' −'+r.shield[i]+' → '+r.result[i]+(visit?' · '+visit:'')
 }).join('\n')
 
 export function roundScene(c) {
@@ -145,7 +155,7 @@ export function roundScene(c) {
   const j=f.petitions.length,p=j<=f.turn&&petitions[j]
   return [
     season(f)+' · '+name+' over '+place(f.focus)+'. '+f.team.length+'/'+span(f)+' visits planned · '+f.fund+' funds · '+f.streak+'/4 calm turns.',
-    'Drift now + arrivals − care → forecast. Keep all five at 2 or below.',
+    'Drift now + arrivals − care → forecast. Keep all five at 2 or below. A third turn without a visitor adds 1 drift each turn until someone calls.',
     description(f,r),
     p?p.ask:'',
   ].filter(Boolean).join('\n\n')
@@ -163,7 +173,7 @@ function advance(c) {
   f.streak=r.clear?Math.min(4,1+f.streak):0
   f.clear+=Number(r.clear)
   f.drift=r.result
-  if (r.clear&&f.outreach[0]) ease(f,1,1)
+  for (const i of district) local(f,i).missed=r.missed[i]
   f.turn++
   if (f.saturday.taken) f.saturday.balance+=4
   f.picnic=false
@@ -190,11 +200,11 @@ export function civicActions(c,add) {
   if (!count(f)) return
   const r=forecast(f),group='Plan the round'
   for (const i of district) {
-    const assigned=f.team.includes(i),extra=local(f,i).taught
-    const support=[extra?place(next(i)):'',extra&&(f.pact==='circle'||(i===2&&rule(f,1,1)))?place(back(i)):''].filter(Boolean)
+    const assigned=f.team.includes(i),coverage=neighbours(f,i)
+    const support=[...new Set(coverage)].map(j=>coverage.filter(k=>k===j).length+' at '+place(j))
     add('route'+i,(assigned?'Recall from ':'Send to ')+place(i),{group,hours:0,
       disabled:!assigned&&f.team.length>=span(f)?'Recall a visitor to free a slot.':'',
-      hint:'Prevent 2 drift here'+(support.length?' and 1 at '+support.join(' and '):'')+'. Stops drift spilling from this house.'},()=>{
+      hint:'Prevent 2 drift here'+(support.length?' and '+support.join(' and '):'')+'. Stops drift spilling from this house.'},()=>{
       if (assigned) f.team.splice(f.team.indexOf(i),1)
       else f.team.push(i)
       c.log((assigned?'You lift a boot from the map at ':'You put a small carved boot at ')+place(i)+'.')
@@ -209,7 +219,7 @@ export function civicActions(c,add) {
   })
   add('ring','Turn the season',{group:'At the bell',hours:4,hint:r.clear?'Calm forecast. 3 coin and at least 3 practice funds.':'High drift. Breaks the calm streak and makes ribbons harder locally.'},()=>advance(c))
   add('rules','Read the route board',{group:'At the bell',hours:0},()=>{
-    c.log(weather[number(f)][1]+'\n\nVisits prevent 2 drift, even clearing old drift. Train a household visitor and their call helps the next house down the list too. Wagons lead back to School. At three trained visitors you can send a third.\n\nA place already at 3 or 4 spills one drift into the next unless you send someone there. Fit a shelter to protect the centre of the storm. If the forecast looks grim, leave to make house calls and return. Only the bell turns the season.')
+    c.log(weather[number(f)][1]+'\n\nVisits prevent 2 drift, even clearing old drift. Train a household visitor and their call helps the next house down the list too. Wagons lead back to School. At three trained visitors you can send a third.\n\nA house missed for three turns gains 1 drift each turn until visited. A trained neighbour counts. You can also make a follow-up, work or share food in person. Only the bell turns the season.\n\nA place already at 3 or 4 spills one drift into the next unless you send someone there. Fit a shelter to protect the centre of the storm.')
   })
   petition(c,add)
 }
@@ -225,6 +235,7 @@ export function officeActions(c,add) {
   if (f.study>=3||f.manual) {
     for (const [id,title,hint] of manuals) if (f.manual!==id) {
       add('manual'+id,'Adopt “'+title+'”',{group:'Practice handbook',hours:1,
+        disabled:f.manual==='roads'&&f.team.length>=span(f)?'Recall a visitor at the Round House before giving up the extra slot.':'',
         hint:hint+(f.manual?' Replaces the active handbook.':' Spend 3 study leaves once, then change freely.')},()=>{
         if (!f.manual) f.study-=3
         f.manual=id

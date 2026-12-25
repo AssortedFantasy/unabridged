@@ -33,11 +33,20 @@ const send=c=>{
   return 'kin:route'+target.i
 }
 const calm=['kin:aid',send,send,send,'kin:ring']
+const schoolRound=[start,house(0),visit(0),home,hall]
+const focusOnly=['kin:aid',c=>'kin:route'+c.f.focus,'kin:ring']
+const shareRound=(a,b)=>['kin:aid','kin:route'+a,'kin:route'+b,'kin:ring']
 // Host three travellers before opening the surgery. The two practice
 // actions must be usable on the same return visit.
 const stay=(n,a,b,method)=>['feast:seat'+n,'go:feastHearth','feast:add'+a,'feast:add'+b,
   'feast:cook'+method,'feast:serve','go:feastHouse',...(n?[]:['feast:expand']),'feast:bed']
 export const tests=[
+  {name:'Following only the storm leaves the wagons waiting',steps:[schoolRound,Array(4).fill(focusOnly)],
+    check:c=>c.f.clear===3&&!c.f.streak&&c.f.houses[4].missed===3&&c.f.drift[4]===3},
+  {name:'Taking turns at the five doors',steps:[schoolRound,shareRound(0,1),shareRound(2,3),shareRound(4,0),shareRound(1,2)],
+    check:c=>c.f.clear===4&&c.has('kinWheel')&&c.f.houses[3].missed===2},
+  {name:'Call in person before the next bell',steps:[schoolRound,focusOnly,focusOnly,focusOnly,home,house(4),'kin:meal'],
+    check:c=>!c.f.houses[4].missed&&c.f.drift[4]===1},
   {name:'Beds and a round list at the same desk',steps:['go:green','go:market','buy:wood','buy:wood',
     'go:green','go:vine','go:feastHouse','feast:sign',stay(0,'bread','feastCurd','fire'),'feast:favor0',
     stay(1,'fish','herb','pot'),'rest','rest','feast:turn0','feast:turn1','feast:laundry',

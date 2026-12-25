@@ -2,7 +2,7 @@
 // who work the river. A loaded pannier only advances when delivered by hand.
 import {weather} from '../weather/climate.mjs'
 import {homes} from './people.mjs'
-import {count,ease,goodwill,grant,place} from './care.mjs'
+import {count,attend,goodwill,grant,place} from './care.mjs'
 
 export const stores='kinStores'
 export const depot={name:'The Second Bag',links:['kinPost'],
@@ -132,7 +132,7 @@ export function drop(c,add,i) {
     f.outreach[i]=b.j?'shared':'owned'
     goodwill(f.houses[i],b.j?2:1)
     grant(f,b.j?1:3)
-    ease(f,i,2)
+    attend(f,i,2)
     f.load=null
     c.xp('heart',2)
     c.log((b.j?r.shared:r.owned)+'\n\n'+r.outcome+' '+effects[i])

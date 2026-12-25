@@ -2,7 +2,7 @@
 // four hours nobody owns at the end of each public season. There is no
 // passive timer. Spend the hours ONLY on Saturday or bank them for later.
 import {homes} from './people.mjs'
-import {place,ease,goodwill,grant} from './care.mjs'
+import {place,ease,attend,goodwill,grant} from './care.mjs'
 import {nickname} from '../core/street.mjs'
 
 export const extra='kinSaturday'
@@ -79,7 +79,7 @@ function settle(c,i,line,goods,noise=1) {
   t.noise+=noise
   t.room=''
   t.visits.push(i)
-  ease(f,i,3)
+  attend(f,i,3)
   goodwill(f.houses[i],1)
   // A visitor due for a follow-up can be found here without counting
   // those stolen hours in the living world.

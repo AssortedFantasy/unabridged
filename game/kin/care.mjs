@@ -7,11 +7,16 @@ export const count=f=>f.houses.slice(0,5).reduce((n,h)=>n+h.files.length,0)
 export const aided=f=>f.houses.slice(0,5).filter(h=>h.files.length).length
 export const friends=f=>f.houses.slice(0,5).filter(h=>h.trust>=3).length
 export const patient=(f,i)=>people[i][f.houses[i].files.length]
-export const newHome=()=>({files:[],active:null,trust:0,taught:false,station:false})
+export const newHome=()=>({files:[],active:null,trust:0,taught:false,station:false,missed:0})
 export const weather=(f,i)=>i===5?Math.min(4,Math.floor(f.drift.reduce((a,b)=>a+b,0)/5)):f.drift[i]
 export const grant=(f,n)=>{ f.fund+=n }
 export const goodwill=(h,n)=>{ h.trust=Math.max(0,Math.min(6,h.trust+n)) }
 export const ease=(f,i,n)=>{if (i<5) f.drift[i]=Math.max(0,f.drift[i]-n)}
+// Personal care resets the wait for a visitor. General relief only eases drift.
+export function attend(f,i,n){
+  f.houses[i].missed=0
+  ease(f,i,n)
+}
 export const needToWait=(c,q)=>Math.max(0,q.due-c.hour)
 const waiting=(c,q)=>needToWait(c,q)?'Return in '+needToWait(c,q)+' h.':'Follow-up ready.'
 const capacity=(c,i)=> {
@@ -184,7 +189,7 @@ function report(c,i,h,p,q,record) {
   grant(f,identified?(q.donor?7:4):quiet?(f.petitions[4]===0?2:1):2)
   f.study+=(identified?1:quiet?0:2+Number(Boolean(f.outreach[3])))+q.plan
   goodwill(h,quiet?2:1)
-  ease(f,i,2-q.plan)
+  attend(f,i,2-q.plan)
   c.give('coin',identified?7:4)
   c.log(p.options[q.plan][2]+'\n\n'+(identified?'With permission, you sign a joint account of the case. The canton sends a clerk to take a copy.':quiet?'You give the only written account to '+p.name+'. The household will decide who opens it.':'You leave names and addresses out. On a clean page you draw the disconnected piece of year and the way home.')+' You receive '+(identified?7:4)+' coin.')
   if (i===5) {
@@ -250,7 +255,7 @@ export function houseActions(c,add,i) {
   if (h.files.length && (h.trust<6||f.drift[i])) add('work',home.trade,{group,hours:3,
     hint:'Gain 1 '+home.gift+', 1 trust and relieve 1 drift.'},()=>{
     goodwill(h,1)
-    ease(f,i,1)
+    attend(f,i,1)
     c.give(home.gift)
     c.xp('craft')
     c.log(home.way+' You finish the shift with '+home.gift+' in your bag and a better understanding of the neighbourhood.')
@@ -258,14 +263,14 @@ export function houseActions(c,add,i) {
   if (h.trust<6 || f.drift[i]) {
     if (c.has('coreHare')) add('hare','Give a hare loaf to the callers',{group,cost:{coreHare:1},hint:'Gain 2 trust and clear 2 drift.'},()=>{
       goodwill(h,2)
-      ease(f,i,2)
+        attend(f,i,2)
       c.log('The crust is passed one way around the room and the soft part the other. The two long ears go to the people who have come farthest.')
     })
     const feast=Boolean(c.state.bag.feastLunch)
     add('meal','Share '+(feast?'an apron lunch':'bread'),{group,cost:feast?{feastLunch:1}:{bread:1},
       hint:feast?'Gain 3 trust and relieve 2 drift.':'Gain 1 trust and relieve 1 drift.'},()=>{
       goodwill(h,feast?3:1)
-      ease(f,i,feast?2:1)
+      attend(f,i,feast?2:1)
       c.log(feast?'There is a little card in the hay chest from the White Apron. Somebody has drawn a picture of a table with places for everybody.':'The loaf goes round the table. Someone has brought the good knife out for you, the one with a little river in the blade.')
     })
   }

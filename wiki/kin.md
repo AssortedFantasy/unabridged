@@ -30,7 +30,11 @@ Three leaves buy use of the handbook stand at the surgery. You can change books 
 
 Only the bell advances the public season. The forecast includes your planned visits. Aim for **2 drift or less in every neighbourhood** when you ring. Calm turns pay three coin and at least three practice funds. A rough turn breaks the calm streak but still earns funds.
 
-Each visit clears two drift. An unvisited house already at 3 or 4 passes one drift to the next house, and difficult conditions cost a ribbon move. The list wraps from Wagons to School. At a house with one finished call and three trust, train a visitor to help the next house as well. Train three for another visit slot. Fit a shelter for three funds to make local ribbons easier and blunt the season when it hits there hardest.
+Each visit clears two drift. Rotate visitors among the five doors. On the third turn without a visitor a house gains one extra drift, and again each turn until someone calls. **Due next turn** gives one turn’s warning. A seasonal measure alone won’t break the run. You can visit in person by finishing a follow-up, sharing food, working, delivering the second bag or keeping a Saturday invitation.
+
+At a house with one finished call and three trust, train a visitor to help the next house as well. That counts as a visit for the wait and clears one drift next door. The list wraps from Wagons to School. Train three for another slot. If you’re using the extra slot from Walking in Company, recall a visitor before changing books.
+
+A house already at 3 or 4 passes one drift to the next unless you send a visitor there directly or use A Roof Over Time. High drift costs a ribbon move. Fit a shelter for three funds to make local ribbons easier and blunt the season when it hits there hardest.
 
 Leave the hall to work at a house or share bread if the forecast looks bad. Your plans stay in place. Petitions can change the forecast too. Read the terms before you vote.
 
