@@ -40,13 +40,13 @@ Plain market cloth gives a **4 × 4** square. Full bolts, felt and woven lengths
 | 3 | Weft bonus. Wool and goat hair give warmth, hemp haul, nettle stealth, silk speech and cotton vigor. Linen is neutral |
 | 4 | One extra focus |
 
-Start at one, add weaving quality, one for fast dye and one for working skill four. Grade caps at four. Apply any cross-grain penalty before the cap. Inspect labels at the Sisters’ Fitting Room to see extra traits, change which copy is worn or remake seams with waxed thread. The front copy is also the one offered for sale or fitting. The Show Flat and [player housing](deeds.md) keep labels with installed pieces.
+Start at one, add weaving quality, one for fast dye and one for working skill four. Grade caps at four. Apply any cross-grain penalty before the cap. Inspect labels at the Sisters’ Fitting Room to see extra traits, change which copy is worn or remake seams with waxed thread. A new copy leaves the one you’re wearing in place. Counters and customers take the first unworn copy. Check the number on the label before handing it over. The Show Flat and [player housing](deeds.md) keep labels with installed pieces.
 
 ## Customers and markets
 
 Take one order at the Sisters’ Fitting Room. Travel to the named customer with the requested hand-cut piece in your pack. Pin the seams until reach, ease and length all match. Ask where the cloth pulls for a direct hint. Reset the pins freely or return the order to the book. Only delivery consumes the piece.
 
-After your first cut, visit a cloth counter in one of 23 markets. Inspect local preferences in the Packet Room. The offer depends on cut, material, colour, pattern, grade, season, weather and personal standing. A repeat of the same cut at the same counter brings half price for 36 hours.
+After your first cut, visit a cloth counter in one of 23 markets. In the **Packet Room**, compare a piece for the three best current offers. Open a road to compare every counter there. The figures include loan payments, blocked counters and repeat discounts. Offers can change on the way as the weather, local fashion or your standing changes. A repeat of the same cut at the same counter brings half price for 36 hours.
 
 Sell work with two local points to gain acquaintance. Wear two tailored articles to model one at the counter, or just one at acquaintance three. A combined grade, local and social score of six launches a fashion there and in two connected towns. The premium lasts at least two days. Study extends it. The counter accepts a new showing after 24 hours.
 
@@ -81,5 +81,7 @@ Put the table linen back. Leave one curtained window and the rug. Put the blanke
 Enter through the Cutting Room or Sisters’ Fitting Room. Your first appearance sets the terms under which you trade. A factor, a wearer of the Factor’s suit or Counting key, a mill owner or someone carrying at least 50 coins can corner the route after one delivery instead of three. A mill hand gets faster turnarounds. A former clerk can borrow twelve without a surcharge and change makers’ marks without ink.
 
 Sign a name and lay out an ordinary cut. Below the sewing controls, choose a household to make it up. Cloth and trim are committed at dispatch. Collect the finished piece on the White Stairs after the stated hours. A specialist adds one grade. Short rates remove one grade and accumulate three coins of unpaid wages. At six a household refuses further work. Settle the debt or charge for damaged cloth. Charging damages loses contacts in the household’s home markets.
+
+An advance pays twelve coins now. Repay eighteen, or twelve on the clerk’s terms. Each sale of hand work or customer fitting sends up to two coins to the lender. A one-coin sale can go entirely towards the debt.
 
 You can replace another maker’s mark for six extra coins on sale. The counter warns you when a relative will recognise the work and close the market to you. Owning the route removes these restrictions. Stopping the carts instead shuts out other hands, blocks your own sales at Lorn, lets you collect dues and strengthens the mill strike. These choices exclude one another.

@@ -116,20 +116,19 @@ function claim(c,add,b) {
   act('false','Replace the mark on '+shortName(r),'Sell as your own for +6. Relatives in the home market can recognise work. A complaint closes that counter to hand work.',()=>mark(c,b,r),'',1,seal?{}:{ink:1})
 }
 const homes=[['market','vine','quay'],['free','spire','court'],['fell','fenRafts','jade']]
-export function quoted(c,r) {
-  const b=c.f.shop,t=c.at
-  if(!b||!r.hand)return {plus:0,warning:'',stop:''}
-  const loan=b.loan?2:0
+export function quoted(c,r,t=c.at) {
+  const b=c.f.shop
+  if(!b||!r.hand)return {plus:0,warning:'',stop:'',loan:0}
   const bad=r.forged&&homes[r.maker]?.includes(t)&&!proprietor(b)
-  return {plus:(r.forged?6:0)+Number(!!r.piecework&&proprietor(b))*3-loan,
+  return {plus:(r.forged?6:0)+Number(!!r.piecework&&proprietor(b))*3,loan:customFee(c),
     stop:b.barred.includes(t)?'The outworkers have this counter closed to you.':'',
-    warning:(bad?'A relative will recognise this. You keep the money but lose the counter. ':'')+(loan?'Two coins against your debt.':'')}
+    warning:bad?'A relative will recognise this. You keep the money but lose the counter.':''}
 }
-export function sold(c,r) {
+export function sold(c,r,withheld) {
   const b=c.f.shop
   if(!b||!r.hand)return
   b.sold++
-  if(b.loan)b.loan=Math.max(0,b.loan-2)
+  if(b.loan)b.loan-=withheld
   if(!r.forged||!homes[r.maker]?.includes(c.at)||proprietor(b))return
   b.barred.push(c.at)
   c.f.friends[c.at]=0
@@ -137,11 +136,11 @@ export function sold(c,r) {
 }
 export function customFee(c) {
   const b=c.f.shop
-  return b?.loan?2:0
+  return Math.min(2,b?.loan||0)
 }
 export function paidOrder(c) {
   const b=c.f.shop
-  if(b?.loan)b.loan-=2
+  if(b?.loan)b.loan-=customFee(c)
 }
 function trouble(c,add,b) {
   const i=b.focus,act=row(add,'Pay book · '+titles[i]),owed=b.arrears[i]
@@ -180,7 +179,7 @@ function terms(c,add,b) {
   const bookact=row(add,'Capital')
   if(!b.borrowed) {
     const cheap=b.stand==='credit'
-    bookact('advance','Borrow on your mark','Receive 12 coins. Two withheld on each sale or fitting until '+(cheap?12:18)+' repaid.',()=>{
+    bookact('advance','Borrow on your mark','Receive 12 coins. Up to two withheld on each sale or fitting until '+(cheap?12:18)+' repaid.',()=>{
       b.borrowed=true;b.loan=cheap?12:18
       c.give('coin',12)
       c.log('The widow reaches into a cloth pocket tied round her waist. “I can lend you the price of what I’m wearing.” '+(cheap?'You turn the line over and fill in the capital twice. She signs the wrong one. No interest.':'She lends it at half as much again.'))

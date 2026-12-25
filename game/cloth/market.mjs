@@ -1,6 +1,6 @@
 import {weather,season} from '../weather/climate.mjs'
 import {quoted,sold} from './stairs.mjs'
-import {book,row,id,wardrobe,worn,picks,pager,taste,study,brief,consume} from './book.mjs'
+import {book,row,id,wardrobe,worn,picks,pager,taste,study,brief,consume,spare} from './book.mjs'
 
 // Neighbours refer to other selling places, not travel connections. A fashion
 // travels with the packet boat or drove herd of that market, never by radius.
@@ -40,7 +40,7 @@ const company=(f,t)=>f.friends[t]||0
 const welcome=(f,t)=>company(f,t)>=3
 const matching=(r,t)=>r.ground===t||r.stripe===t
 const belongs=(r,k)=>r.warp===k||r.weft===k
-const repeat=(c,r)=>Math.max(0,36-(c.hour-(c.f.sold[c.at+r.k]??-100)))
+const repeat=(c,r,t=c.at)=>Math.max(0,36-(c.hour-(c.f.sold[t+r.k]??-100)))
 const weatherproof=(r)=>r.edge==='wax'||['Cape','Cap','Gaiters'].includes(r.k)
 export function marketInit(){
   return {fair:'',fairAt:'',shelfPage:0,stockPage:0,friends:{},sold:{},current:{},introduced:[],sales:0,fairday:{},route:[],sample:'',licence:false}
@@ -64,13 +64,15 @@ function points(c,r,t=c.at) {
   if(t==='fenRafts'&&r.edge==='welt'||t==='free'&&r.fast||t==='veil'&&r.fit==='lined')plus.push('finish')
   return plus
 }
-function quote(c,r) {
-  const reasons=points(c,r)
+function quote(c,r,t=c.at) {
+  const reasons=points(c,r,t)
   const price=book[r.k].price
   const pay=Math.floor(price*(0.48+0.09*r.grade+0.09*reasons.length))
-  const bonus=Number(taste(c)>=4)+Number(taste(c)>=8)+Number(welcome(c.f,c.at))
-  const value=Math.max(1,Math.floor((pay+bonus)*(repeat(c,r)?0.5:1))+quoted(c,r).plus)
-  return {value,reasons}
+  const bonus=Number(taste(c)>=4)+Number(taste(c)>=8)+Number(welcome(c.f,t))
+  const terms=quoted(c,r,t)
+  const gross=Math.max(1,Math.floor((pay+bonus)*(repeat(c,r,t)?0.5:1))+terms.plus)
+  const withheld=Math.min(gross,terms.loan)
+  return {value:gross-withheld,reasons,withheld,...terms}
 }
 function network(c,t) {
   const f=c.f,friend=company(f,t)
@@ -102,19 +104,20 @@ export function localScene(c) {
 }
 function sales(c,add) {
   const f=c.f,sale=row(add,'Sell one finished piece')
-  const p=picks(wardrobe(c),f.stockPage)
+  const p=picks(wardrobe(c,true),f.stockPage)
   if(!p.entries.length)sale('none','No goods left','Cut more goods at the yard.',()=>{},'Nothing to sell.')
   for(const r of p.entries) {
-    const {value,reasons}=quote(c,r)
-    sale('sell'+r.k,book[r.k].name+' · '+value+' coins',brief(r)+'. '+(reasons.join(', ')||'No local premium')+(repeat(c,r)?'. Repeat price for '+repeat(c,r)+'h.':'')+' '+quoted(c,r).warning,()=>{
+    const {value,reasons,withheld,warning,stop}=quote(c,r)
+    const debt=withheld?' '+withheld+' coin against your debt.':''
+    sale('sell'+r.k,book[r.k].name+' · '+value+' coin'+(withheld?' + '+withheld+' to lender':''),brief(r)+'. '+(reasons.join(', ')||'No local premium')+(repeat(c,r)?'. Repeat price for '+repeat(c,r)+'h.':'')+' '+warning+debt,()=>{
       consume(c,r)
       f.sales++;f.sold[c.at+r.k]=c.hour
-      c.give('coin',value)
+      if(value)c.give('coin',value)
       c.xp('guile')
       if(r.hand&&reasons.length>=2)network(c,c.at)
-      sold(c,r)
-      c.log(towns[c.at][0]+' checks the seams on the inside first. '+value+' coins for the '+book[r.k].name.toLowerCase()+'. The same cut will bring half price here for 36 hours.')
-    },c.wears(id(r.k))?'Remove this piece before selling it.':quoted(c,r).stop)
+      sold(c,r,withheld)
+      c.log(towns[c.at][0]+' checks the seams on the inside first. '+value+' coin to you for the '+book[r.k].name.toLowerCase()+'.'+debt+' The same cut will bring half price here for 36 hours.')
+    },c.wears(id(r.k))&&!spare(c,id(r.k))?'Remove this piece before selling it.':stop)
   }
   pager(c,sale,'stockPage',p)
 }
@@ -153,11 +156,27 @@ export function markets(c,add) {
 export function fairExit(c,prev) {
   if(c.at!==prev.at)c.f.fairAt=c.f.fair=''
 }
+// Use the same labelled copy and deductions as the destination counter.
+// Distant quotes are snapshots. Neither a price nor a garment is reserved.
+function comparison(c,r){
+  const f=c.f
+  const rows=(f.route.length?f.route:Object.keys(towns)).map(t=>({t,...quote(c,r,t)}))
+  rows.sort((a,b)=>Number(!!a.stop)-Number(!!b.stop)||b.value-a.value||b.reasons.length-a.reasons.length)
+  const list=rows.slice(0,f.route.length||3).map(({t,value,withheld,stop,reasons,warning})=>{
+    const wait=repeat(c,r,t)
+    return c.place(t).name+' · '+(stop?'counter closed':value+' coin'+(withheld?' + '+withheld+' to lender':'')+(wait?' · half price '+wait+'h':'')+
+      ' · '+(reasons.join(', ')||'no premium')+(warning?' · '+warning:''))
+  })
+  return brief(r)+(c.wears(id(r.k))&&!spare(c,id(r.k))?' · wearing':'')+'\n'+
+    (f.route.length?'On this road':'Best current offers')+' · prices can change during travel.\n'+list.join('\n')
+}
 export function catwalkScene(c) {
   if(c.at!=='clothRoad')return
   const f=c.f
   const current=Object.entries(f.current).filter(([,r])=>r.until>c.hour)
+  const r=wardrobe(c,true).find(r=>r.k===f.swatch)
   return f.sales+' sales · '+f.introduced.length+' fashions launched · '+Object.values(f.friends).filter(n=>n>=3).length+' regular houses.'+
+    (r?'\n\n'+comparison(c,r):'')+
     (current.length?'\n\nIn fashion — '+current.map(([k,r])=>c.place(k).name+' ('+r.hue+' '+r.motif+', '+r.style+')').join(' · ')+'.':'')+
     (f.sample?'\n\n'+c.place(f.sample).name+' · '+towns[f.sample].slice(1,5).join(' · ')+'. '+towns[f.sample][6]:'')
 }
@@ -181,4 +200,11 @@ export function routes(c,add) {
         f.route=keys.split(' ');c.log('The price guide has a set of little coloured tabs sewn into its spine.')
       },'',0)
   }
+  const swatches=picks(wardrobe(c,true),f.shelfPage)
+  const compare=row(add,'Compare prices')
+  for(const r of swatches.entries)compare('swatch'+r.k,(f.swatch===r.k?'Put away ':'Compare ')+book[r.k].name.toLowerCase(),brief(r),()=>{
+    f.swatch=f.swatch===r.k?'':r.k
+    c.log(f.swatch?'The clerk reads you the latest bids. Open a road for all its counters.':'You close the sample book.')
+  },'',0)
+  pager(c,compare,'shelfPage',swatches)
 }

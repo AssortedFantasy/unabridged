@@ -175,21 +175,31 @@ export function extra(r) {
   return t
 }
 export const isFinished=k=>k.startsWith('cloth')&&Object.hasOwn(book,k.slice(5))
-export function wardrobe(c) {
-  return Object.keys(c.state.bag).filter(isFinished).map(k=>c.f.labels[k]?.[0]||base(k.slice(5)))
+// Equipment stays on the first label. A counter or customer takes the
+// first loose copy, with a fallback for the disabled single-copy offer.
+export const spare=(c,k)=>c.wears(k)&&c.count(k)>1
+export function wardrobe(c,loose=false) {
+  return Object.keys(c.state.bag).filter(isFinished).map(k=>c.f.labels[k]?.[loose&&spare(c,k)?1:0]||base(k.slice(5)))
 }
 export function display(c,r) {
   return brief(r)+(c.wears(id(r.k))?' · wearing':'')
 }
+export function fileLabel(c,r) {
+  const key=id(r.k)
+  const rack=c.f.labels[key]??=[]
+  if(c.wears(key)&&!rack.length)rack.push(base(r.k))
+  rack.splice(c.wears(key)?1:0,0,r)
+}
 export function own(c,r) {
   const key=id(r.k)
   c.give(key)
-  ;(c.f.labels[key]??=[]).unshift(r)
+  fileLabel(c,r)
 }
 export function consume(c,r) {
   const key=id(r.k)
   c.take(key)
-  if(c.f.labels[key]?.length)c.f.labels[key].shift()
+  const rack=c.f.labels[key],index=rack?.indexOf(r)
+  if(index>=0)rack.splice(index,1)
 }
 export function worn(c) {
   return wardrobe(c).filter(r=>c.wears(id(r.k)))

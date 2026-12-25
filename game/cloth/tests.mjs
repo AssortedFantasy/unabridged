@@ -22,6 +22,8 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'Compare a spare cap and take the better offer',steps:[quick,a('@clothYard','@market','buy:oil','@clothYard','@clothCut'),sew('head','Cap','edge','edgewax'),a('wear:clothCap','repeatCap','edge','edgeplain','sew','@clothYard','@clothRoad','swatchCap','indexmarkets','indexquay','@clothYard','@market','@quay','fair','sellCap')],check:c=>c.f.friends.quay===1&&c.f.sales===1&&c.wears('clothCap')&&c.f.labels.clothCap[0].number===1&&c.trait('rain')>=2},
+ {name:'A one-coin repeat pays down one coin',steps:[quick,sew('head','Cap'),a('repeatCap','sew','@clothStairs','sign','advance','@clothCut','@clothYard','@market','fair','sellCap','sellCap')],check:c=>c.f.shop.loan===15&&!c.has('clothCap')},
  {name:'a greatcoat from two small squares',steps:[paired,a('divide','sew','wear:clothCoat')],check:c=>c.f.rolls.every(r=>r.grid.split('.').length===2)&&c.f.labels.clothCoat[0].panels.length===4&&c.trait('warmth')>=3},
  {name:'undo chalk on two rolls',steps:[paired,a('pin0','switch','pin0','unpin','divide','cancel')],check:c=>c.f.rolls.every(r=>r.grid==='.'.repeat(16))&&c.f.rolls.length===2&&!c.f.cut},
  {name:'contrast lining from another length',steps:[purple,sew('body','Tunic'),a('@clothYard','@market','buy:cloth','@clothYard','@clothCut','unroll','opencloth','grouphead','cutCap','pin0','contrast','pair1','lay','sew','repeatCap','sew')],check:c=>c.f.labels.clothCap.length===2&&c.f.labels.clothCap.every(x=>x.weft==='wool'&&x.motif==='pieced'&&x.panels.join('/')==='2/1')},

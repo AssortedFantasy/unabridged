@@ -1,4 +1,4 @@
-import {book,row,brief,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display} from './book.mjs'
+import {book,row,brief,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display,spare} from './book.mjs'
 import {customFee,paidOrder} from './stairs.mjs'
 
 // Measurements track ease at the shoulder, side and hem. Each pinning
@@ -67,7 +67,7 @@ function sign(c,i) {
 }
 function deliver(c) {
   const f=c.f,j=f.job,[t,name,k,style,target,ask,text,reward]=jobs[j]
-  const r=wardrobe(c).find(x=>x.k===k)
+  const r=wardrobe(c,true).find(x=>x.k===k)
   const pay=book[k].price+6+(f.tradeEnd==='names'?4:0)+2*r.grade+Number(r.fast)*2+Number(taste(c)>=5)*2-customFee(c)
   paidOrder(c)
   consume(c,r)
@@ -100,8 +100,8 @@ export function tailorScene(c) {
 }
 function customers(c,add) {
   const f=c.f,j=f.job,[t,name,k,style,want,ask]=jobs[j]
-  const r=wardrobe(c).find(x=>x.k===k)
-  const gap=!r?'Cut a '+book[k].name.toLowerCase()+' in the yard.':!r.hand?'Needs a hand-cut piece.':c.wears(id(k))?'Take off the piece before delivering.':''
+  const r=wardrobe(c,true).find(x=>x.k===k)
+  const gap=!r?'Cut a '+book[k].name.toLowerCase()+' in the yard.':!r.hand?'Needs a hand-cut piece.':c.wears(id(k))&&!spare(c,id(k))?'Take off the piece before delivering.':''
   const act=row(add,'Fitting for '+name)
   if(!f.seat) {
     act('measure','Begin the fitting',r?brief(r):ask,()=>{
@@ -111,7 +111,7 @@ function customers(c,add) {
     return
   }
   const dims=dimsNow(f)
-  if(same(dims,want))act('deliver','Hand over the '+book[k].name.toLowerCase(),'Complete the order. Receive the fee and introduction.',()=>deliver(c),gap)
+  if(same(dims,want))act('deliver','Hand over the '+book[k].name.toLowerCase(),(r?brief(r)+'. ':'')+'Receive the fee and introduction.',()=>deliver(c),gap)
   else {
     pins.forEach(([label,change],i)=>act('adjust'+i,label,numbers(change)+'. Result — '+numbers(sum(dims,change))+'.',()=>{
       f.pins.push(i)

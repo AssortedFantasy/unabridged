@@ -4,7 +4,7 @@
 // cloth:ibb, dene, ban unlock local favours in Fen, Silk and Reef.
 // cloth:names/drawer and home bring sewing hands out at the Lorn strike.
 // cloth:design and weaver lower material or time costs in industrial work.
-import {items,book,row,addTraits,extra,isFinished} from './cloth/book.mjs'
+import {items,book,row,addTraits,extra,isFinished,fileLabel} from './cloth/book.mjs'
 import {initial,supplyScene,supplies} from './cloth/supply.mjs'
 import {setup,loomScene,loom} from './cloth/loom.mjs'
 import {dyeInit,dyeScene,dye} from './cloth/dye.mjs'
@@ -18,7 +18,8 @@ import tests from './cloth/tests.mjs'
 // Keep the label with the exact installed copy even in a room with two
 // identical article IDs. Deeds already moves the physical item. Never edit
 // the house, since deeds owns it. Sale and rebuilding both return contents.
-function household(f,action,old) {
+function household(c,action,old) {
+  const f=c.f
   if(!old||!action.startsWith('deeds:'))return
   const {at,room}=old,plan=old.houses[at]?.plan
   if(!plan)return
@@ -35,7 +36,7 @@ function household(f,action,old) {
     const rack=f.storage[slot(i)]
     if(!rack)return
     const pieces=one<0?rack:rack.splice(one,1)
-    for(const piece of pieces)if(piece)(f.labels['cloth'+piece.k]??=[]).unshift(piece)
+    for(const piece of pieces)if(piece)fileLabel(c,piece)
     if(one<0||!rack.length)delete f.storage[slot(i)]
   }
   if(action==='deeds:take0'||action==='deeds:take1')retrieve(room,Number(action.at(-1)))
@@ -82,7 +83,7 @@ export default {
   },
   after(c,a,prev) {
     fairExit(c,prev)
-    household(c.f,a.id,prev.flags.deeds)
+    household(c,a.id,prev.flags.deeds)
     for(const [k,list] of Object.entries(c.f.labels)) {
       const n=c.state.bag[k]||0
       if(!n)delete c.f.labels[k]
