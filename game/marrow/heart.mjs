@@ -9,7 +9,7 @@ const targets=[[4,4,0],[2,5,1],[5,1,2]]
 const switches=[
   ['Equal measure','The two thrones draw breath together.','Reach the audience chamber.'],
   ['Long summer','A day’s worth of warm wind fills the lung.','Open the downstream ferries and lung passage at any pulse.'],
-  ['Long winter','Tiny green snowflakes drift through the orchard.','Stop patrols in fever. Interrupt with Ib’s eyepiece or Ring from the nursery.']
+  ['Long winter','Tiny green snowflakes drift through the orchard.','Stop patrols in fever. Interrupt with Ib’s eyepiece, Ring, equipped jointed hand or craft plus focus 8.']
 ]
 const tally=f=>pipes.map((x,i)=>x+' '+f.water[i]+'/'+sizes[i]).join(' · ')
 const equal=(x,y)=>x.every((v,i)=>v===y[i])
@@ -32,7 +32,7 @@ export function heartText(c) {
 function pump(c,add) {
   const f=c.f
   const lever=menu(c,add,'The model heart')
-  const spare=f.pet===5 || c.has('mrLens')
+  const spare=f.pet===5 || c.has('mrLens') || c.wears('mrJoint') || c.rank('craft')+c.trait('focus')>=8
   for(let i=0;i<3;i++) for(let j=0;j<3;j++) {
     if(i===j) continue
     const left=Math.min(f.water[i],sizes[j]-f.water[j])

@@ -35,14 +35,16 @@ The tongue is a good starting point for the gut, lung and White Stair. Up the st
 - At the Red Hunt, check which bands the next blow hits. Your movement comes first. Call to gain trust, then close in to free the creature. Striking to kill works too. Raise casts in the White Nursery for two white sap each. The last one raised follows you.
 - At the First Stomach, load a barge and survive five reaches. Every three weight makes the obstacles harder. Food shortfalls cost two hull per meal. The preview includes that cost. Bread adds three meals and silk repairs four hull. Buildings you rescue help on later runs.
 - In the Pot District, add up to four flavors. Heat turns sweetness into salt. Match both numbers before serving.
-- At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower or sight 4 lets you miss by one.
-- At the palace, earn one pass on each side, then solve Equal measure. Transfers stop when a cup empties or fills. Undo is free. Ib’s eyepiece or the nursery’s Ring allows single drops.
+- At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower, sight 4 or focus 4 lets you miss by one.
+- At the palace, earn one pass on each side, then solve Equal measure. Transfers stop when a cup empties or fills. Undo is free. For single drops bring Ib’s eyepiece or the nursery’s Ring, equip a jointed hand or reach craft plus focus 8.
 
 ### Outside work and fittings
 
 At the Rib Roads or Stitcher’s Landing, switch on **Keep adaptations outside Ard**. Your parts now contribute the traits shown in Change shape alongside worn equipment. They apply everywhere until you put them to sleep or restore a wholly human body. A second heart adds eight maximum health. Stone mitts improve digging. Threaded legs help with craft and carrying. A veil and still organ improve stealth.
 
 Active parts can help ordinary fishing, mining, woodcutting, salt collection and herb gathering. Look for a shift in fog, rain, high wind, frost or darkness. Wear the orchard hare for courier work. Those shifts share a daily limit.
+
+Equipment matters inside too. Haul improves barge capacity, craft reinforces the hull and sail adds lift on flights. Heart and speech speed up a peaceful hunt.
 
 At Rusk’s workbench, choose the exact material for each design. Craft 2 opens custom finishes for extra traits. Gather lung fleece at Sneeze Meadow, glass tusks and shell catches at Pearl Beach, nettle cane at Nine Chimneys and silk at Threadneedle. White sap comes from hunts, cooking and successful barge trips.
 
@@ -75,3 +77,11 @@ The girl can speak on Filling or Rising. The elder can speak on Strike. Both can
 In the Night Orchard take the copper wedge, whistle and portrait from the three dreams. Carry the portrait into the tree, the wedge into the boarding house and the whistle to the shore. The restored memories also get you past the palace guards.
 
 Visit the Quiet Room for the tag. Take it to the Two Thrones after the audience. The door can open permanently onto Hartwood or Stillwater. Both choices let you return.
+
+### Ena’s tools
+
+After the [pit inquiry](deep.md), walk with Ena at the inn. Talk to Rusk, then meet her there for a free fitting or supply wood and cloth at home.
+
+Try a long hook with the wrist loop at Brackenford Green, a leveling cup with the shoulder sling at Orr Ferry and screw fingers with the wrist loop at Copper Delve. Pack one wood and one ore for the new handles, or bring a jointed hand. Shared work also completes any trial.
+
+Over drinks at the inn, support a two-person rule at the mine, offer to refit the ferry kitchen or let Ena decide. Meet her on the job to receive the counting cord or dinner tin and unlock a daily shift.

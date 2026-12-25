@@ -34,7 +34,13 @@ const calm=Array.from({length:10},()=>c=>{
   return h.range===1?'marrow:snare':'marrow:step1'
 })
 const hunter=form('slot0 growvelvet back slot2 growreed back slot3 growantlers back slot4 growdrum')
+const makeRoute=s=>s.split(' ').map(x=>x.startsWith('@')?'go:'+x.slice(1):x.startsWith('!')?x.slice(1):x.includes(':')?x:'marrow:'+x)
+const rescue=makeRoute('@green @woods !wood @green @market @pass @mine !ore !ore deep:descend deep:out deep:props deep:props deep:bell deep:descend deep:down deep:jack deep:lift deep:down deep:down deep:jack deep:lift deep:down deep:down deep:jack deep:lift deep:out @pass @market @green @inn deep:kin @green @market @pass @mine deep:deposition deep:descend deep:down deep:down deep:down deep:down deep:record deep:out deep:accord @pass @market @green @inn deep:ena @green @market @pass @mine @under @bone @mrRib rusk visit')
 export const tests=[
+  {name:'a hook and a latch',steps:[rescue,makeRoute('@bone @under @mine fitting end2 brace2 try @pass @market @quay fitting end1 brace1 try @market @green fitting end0 try @inn crew @green @market @pass @mine first')],check:c=>c.done('marrow:rota') && c.has('mrKnot') && c.f.caseHistory.every(x=>x==='fit')},
+  {name:'share the work',steps:[rescue,makeRoute('@bone @under @mine fitting partner @pass @market @quay fitting partner @market @green fitting partner @inn change @green @market @quay first daywork')],check:c=>c.done('marrow:kitchen') && c.has('mrTin')},
+  {name:'world traits',steps:[entry,form('slot0 growbark back slot1 growfists back slot4 growdrum'),q('abroad @bone @under @mine'),makeRoute('deep:descend deep:scrape deep:out')],check:c=>c.trait('might')===3 && c.trait('guard')===1 && c.has('deepRind',2) && c.rank('heart')>=1},
+  {name:'quilted boots',steps:[makeRoute('@green @market buy:cloth buy:cloth buy:wood @pass @mine !ore !smelt'),makeRoute('@under @bone @mrRib @mrTongue swallow @mrPot'),cook('01'),cook('0013'),makeRoute('thread bench cutmrBoot materialcloth finishcloth wear:mrBoot')],check:c=>c.trait('vigor')===2 && c.trait('speed')===2},
   {name:'first prayer',steps:[entry,q('@mrTongue'),form('slot0 growbark back slot1 growhooks back slot2 growreed'),
     q('rent0 @mrWhite climb @mrDream @mrEyes @mrCataract share thread @mrTongue swallow @mrSea learn'),
     form('slot0 growvelvet back slot1 growfins back slot3 growantlers'),

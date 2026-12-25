@@ -19,8 +19,8 @@ function predict(c,adjust) {
   const speed=Math.max(-2,Math.min(2,r.speed+wind+adjust))
   const altitude=r.altitude+speed+lift
   const near=Math.abs(altitude-gate)
-  const miss=near>(s.sight>=4 || has(f,'rose')?1:0)
-  return {speed,altitude,miss,near,price:Math.abs(adjust)===2 && s.spring<4?2:0}
+  const miss=near>(s.sight>=4 || has(f,'rose') || c.trait('focus')>=4?1:0)
+  return {speed,altitude,miss,near,price:Math.abs(adjust)===2 && s.spring<4 && c.trait('speed')<4?2:0}
 }
 export function airText(c) {
   const f=c.f,r=f.flying
@@ -28,7 +28,7 @@ export function airText(c) {
     const [title,route]=courses[r.course]
     return title+' · Height '+r.altitude+'/6 · Vertical speed '+direction(r.speed)+' · Stays '+r.stays+' · Lift '+r.air+' · Hoops '+r.hits+'/'+route.length+
       '\n\n'+route.slice(r.step,r.step+3).map(([w,l,g],j)=>(j?'Then':'Now')+' · Wind '+direction(w)+', thermal '+direction(l)+', target '+g).join('\n')+
-      '\n\nWind and steering change your speed (±2 max). Move by speed plus thermal. Miss a hoop and spend a stay. Leave the 0–6 band and crash. Sight 4 or a weather flower gives one height of leeway.'
+      '\n\nWind and steering change your speed (±2 max). Move by speed plus thermal. Miss a hoop and spend a stay. Leave the 0–6 band and crash. Sight 4, focus 4 or a weather flower gives one height of leeway.'
   }
   if(c.at==='mrKite') return 'Rig a kite to reach the Tall Nest. The crew sell you nothing you don’t need. They expect the air to pay you back.'
   if(c.at==='mrNest') return f.rescue?'The new arrivals have chalked a hopscotch court on a sleeping wing.':'The old bird, Ida, knows the names of every schoolchild who ever looked up and saw her coming.'
@@ -106,8 +106,8 @@ export function air(c,add) {
   if(c.at==='mrKite') {
     const choose=menu(c,add,'Kite post')
     for(const [i,[name,,line]] of courses.entries()) if(i===0 || f.reds.includes(i-1)) {
-      const stays=1+Number(f.pet===1)+Number(s.armor>=3)
-      const lift=4+Number(f.pet===3)+Number(has(f,'bladder'))
+      const stays=1+Number(f.pet===1)+Number(s.armor>=3)+Number(c.wears('mrCeil') || c.rank('craft')>=5)
+      const lift=4+Number(f.pet===3)+Number(has(f,'bladder'))+Math.min(3,Math.floor(c.trait('sail')/2))
       choose('post'+i,name,line+' '+stays+' spare stays, '+lift+' lift. Crash costs up to 5 health.',()=>{
         f.flying={course:i,stays,air:lift,step:0,altitude:3,speed:0,hits:0}
         c.log('A man trades places with you on a sloping plank. He steps back. You step forward.')

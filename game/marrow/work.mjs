@@ -55,7 +55,7 @@ const patterns=[
   ['mrJoint',{mrClasp:1,mrTusk:1},['brass','iron','steel'],'The fingers close in sequence. Without bending you can pick a plum up off the floor.',2],
   ['mrLitter',{mrCane:1,mrClasp:1},['cloth','bedding','wool'],'You and Rusk carry a young apprentice round the block to see what hurts.',1]
 ]
-export const newWorks=()=>({mare:0,rideDay:0,castDay:0,mail:0,wardStep:0,wardFit:'',wardTest:[],wardVisit:0})
+export const newWorks=()=>({mare:0,rideDay:0,wardStep:0})
 export function supplies(c,add) {
   const f=c.f
   const gather=menu(c,add,'Rusk’s suppliers')

@@ -21,7 +21,7 @@ const river=[
   [['steam',3],['reef',3],'The heels of the river kick up long white spurs of foam.']
 ]
 const cargo=f=>f.load.reduce((n,i)=>n+buildings[i][1],0)
-const carries=f=>5+Number(has(f,'bladder'))+Number(f.pet===0)+Number(has(f,'fists'))
+const carries=c=>5+Number(has(c.f,'bladder'))+Number(c.f.pet===0)+Number(has(c.f,'fists'))+Math.min(3,Math.floor(c.trait('haul')/2))
 const safe=(f,i)=>f.landed.includes(i)
 const manifest=f=>list(f.load.map(i=>buildings[i][0]))
 const reach=(r,n=0)=>river[r.map[r.step+n]]
@@ -31,10 +31,10 @@ function toll(c,side) {
   const [kind,size]=reach(r)[side]
   const talent={
     reef:s.armor+Number(has(f,'hooks')),
-    gull:s.song+10*Number(safe(f,4)),
-    mill:s.fang,
-    steam:s.spring+3*Number(has(f,'fins')),
-    eddy:s.sight
+    gull:s.song+Math.floor(c.trait('speech')/2)+10*Number(safe(f,4)),
+    mill:s.fang+Math.floor(c.trait('might')/2),
+    steam:s.spring+Math.floor(c.trait('fire')/2)+3*Number(has(f,'fins')),
+    eddy:s.sight+Math.floor(c.trait('sail')/2)
   }[kind]
   const hit=Math.max(0,size+Math.floor(cargo(f)/3)-talent)
   const meals=kind==='eddy'?2:1
@@ -45,7 +45,7 @@ export function gutText(c) {
   const f=c.f,r=f.run
   if(c.at==='mrStove') {
     if(r?.active) return 'Reach '+(r.step+1)+'/5 · Hull '+r.hp+'/'+r.max+' · Food '+r.food+' · '+manifest(f)+'\n'+reach(r)[2]+(safe(f,1) && r.step<4?' Next · '+reach(r,1)[2]:'')+'\n\nStarvation costs 2 hull per missing meal, included in estimates. Armor beats reefs, song scares gulls, fang cuts mills, spring clears steam and sight finds eddies.'
-    return 'Nine Chimneys slides a little nearer the grinding teeth every year. Pilot Seth is trying to move the village to the other bank. “Load a house or two and take the downstream current. It goes all the way round if you keep left at the liver.”'+(f.hull?'\n\nRelocated '+f.landed.length+'/6 · Manifest '+manifest(f)+' · Weight '+cargo(f)+'/'+carries(f)+'.':'')
+    return 'Nine Chimneys slides a little nearer the grinding teeth every year. Pilot Seth is trying to move the village to the other bank. “Load a house or two and take the downstream current. It goes all the way round if you keep left at the liver.”'+(f.hull?'\n\nRelocated '+f.landed.length+'/6 · Manifest '+manifest(f)+' · Weight '+cargo(f)+'/'+carries(c)+'.':'')
   }
   if(c.at==='mrTable') return (f.landed.length?'On the safe bank · '+list(f.landed.map(i=>buildings[i][0]))+'.':'The people of the village have taken to sleeping in their boots.')+(f.landed.length===6 && !f.rule?' The charter is dry enough to read.':'')
   if(c.at==='mrPot') return stewText(f)
@@ -169,13 +169,13 @@ export function gut(c,add) {
         if(packed) f.load=f.load.filter(x=>x!==i)
         else f.load.push(i)
         c.log(packed?'The lines go slack.':text)
-      },{disabled:!packed && n+cargo(f)>carries(f)?'Over capacity':'',hours:0})
+      },{disabled:!packed && n+cargo(f)>carries(c)?'Over capacity':'',hours:0})
     }
-    const max=startHull(f),food=6+2*Number(safe(f,0))+Number(has(f,'kiln'))
+    const max=startHull(f)+Math.floor(c.rank('craft')/3),food=6+2*Number(safe(f,0))+Number(has(f,'kiln'))+2*Number(c.wears('mrTin'))
     a('launch','Run five reaches',max+' hull, '+food+' food. Lose 4 health or less if wrecked. Empty runs earn 3 coin.',()=>{
       f.run={active:true,step:0,max,hp:max,food,map:Array.from({length:5},()=>c.rand(river.length))}
       c.log('They knock away the props and the island falls into the river.')
-    },{disabled:cargo(f)>carries(f)?'Unload a building first':''})
+    },{disabled:cargo(f)>carries(c)?'Unload a building first':''})
   }
   if(c.at==='mrTable' && f.landed.length===6) {
     const a=menu(c,add,'The charter')

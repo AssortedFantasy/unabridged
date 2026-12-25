@@ -15,12 +15,13 @@ import {head,headText,startHead} from './marrow/head.mjs'
 import {heart,heartText,startHeart} from './marrow/heart.mjs'
 import {benchInit} from './marrow/kit.mjs'
 import {supplies,goods,fieldwork,bonuses,newWorks} from './marrow/work.mjs'
+import {rehab,rehabLead,rehabText,limbInit,handTools} from './marrow/ena.mjs'
 import {tests} from './marrow/tests.mjs'
 
 const init=()=>({
-  ...benchInit(),...newWorks(),...startBody(),...startTenants(),...startHunt(),...startGut(),...startAir(),...startHead(),...startHeart(),stops:[]
+  ...limbInit(),...benchInit(),...newWorks(),...startBody(),...startTenants(),...startHunt(),...startGut(),...startAir(),...startHead(),...startHeart(),stops:[]
 })
-const items=goods
+const items={...goods,...handTools}
 function clear(f) {
   f.panel=false;f.slot=-1
   if(f.hunt) f.hunt.active=false
@@ -34,9 +35,9 @@ export default {
   guide:{at:'bone', text:'Enter a rib at Stitcher’s Landing. Grow a body that can carry you through the cities of a living god.'},
   scene(c) {
     const f=c.f
-    if(!Object.hasOwn(places,c.at)) return
+    if(!Object.hasOwn(places,c.at)) return rehabText(c)
     if(f.panel) return bodyText(f)
-    return [roadText(c),huntText(c),gutText(c),airText(c),headText(c),heartText(c),tenantsText(c)].filter(Boolean).join('\n\n')
+    return [roadText(c),huntText(c),gutText(c),airText(c),headText(c),heartText(c),tenantsText(c),rehabText(c)].filter(Boolean).join('\n\n')
   },
   actions(c,add) {
     const f=c.f
@@ -48,6 +49,7 @@ export default {
       })
       outside(c,add)
       fieldwork(c,add)
+      rehab(c,add)
       if(c.at==='afterGate') head(c,add)
       if(c.at==='woods' || c.at==='still') heart(c,add)
       return
@@ -62,6 +64,7 @@ export default {
       roads(c,add)
       lodgings(c,add)
       supplies(c,add)
+      rehab(c,add)
       hunt(c,add)
       gut(c,add)
       air(c,add)
@@ -74,6 +77,7 @@ export default {
   after(c,a,prev) {
     const f=c.f
     if(c.at!==prev.at) {
+      if(f.fitting) f.fitting=false
       if(Object.hasOwn(places,prev.at)) clear(f)
       if(!Object.hasOwn(places,prev.at) && Object.hasOwn(places,c.at)) {
         if(!f.visits) c.log('“You are inside Ard,” says the man on the porch. “Mind how you go. He feels everything.” He ties a red thread around your thumb to lead you home.')
@@ -89,6 +93,7 @@ export default {
     const f=c.f
     if(!f.visits) return
     const notes=[f.known.length+'/30 shapes · '+Object.keys(f.results).length+'/6 hunts · '+f.landed.length+'/6 houses.']
+    if(rehabLead(f)) notes.push(rehabLead(f))
     if(tenancy(c)) notes.push(tenancy(c))
     if(!f.concord) notes.push('For an audience, collect both palace passes and balance the model heart.')
     if(!f.portrait) notes.push('Restore the three memories in the Night Orchard and visit the Quiet Room.')

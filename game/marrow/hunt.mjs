@@ -84,8 +84,8 @@ function fight(c,add) {
     warm(c)
     respond()
   })
-  const calm=1+Math.floor((s.song+s.sight)/3)+Number(h.range===1)+Number(f.pet===2)
-  act('charm','Call softly · +'+calm+' trust','Gain focus. A strong song or sharp sight carries better.',()=>{
+  const calm=1+Math.floor((s.song+s.sight)/3)+Number(h.range===1)+Number(f.pet===2)+Math.floor((c.rank('heart')+c.trait('speech'))/5)
+  act('charm','Call softly · +'+calm+' trust','Gain focus. Song, sight, heart and speech all help.',()=>{
     h.trust=Math.min(b[4],h.trust+calm)
     h.focus=Math.min(4,h.focus+1)
     c.log('You call it by the name its mother must have used.')
@@ -160,4 +160,3 @@ export function hunt(c,add) {
     })
   }
 }
-
