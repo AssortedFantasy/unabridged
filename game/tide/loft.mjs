@@ -96,12 +96,15 @@ function loft(c,add){
   if(c.at==='tideLoft')work(c,add)
 }
 export const recruit=t('loft ring pass1 pass5 pass0 act0 pass1 act1 pass1 act2 pass1 act3 window note loft pass5 act5 window accept')
+const squadron=[start,t('map port0'),recruit,t('chart port1'),recruit,t('chart office0 soldiers soldiers officeOut deck cruise merchant chain in in chain board auction merchant chain in in chain board auction back map')]
 export default {
   places:{tideLoft:place('The post and signal loft','The pigeon loft is a hollow tower. You can look straight across the open well to the opposite room. The inspector wears shoes that squeak in different keys.')},
   init:()=>({local:['','','',''],raid:null}),
   scene(c){if(c.at==='tideLoft')return visible(c.f)},
   actions:loft,
   tests:[
+    {name:'the soft harbour',steps:[squadron,t('patrol patrol')],check:c=>c.f.gov[0]?.garrison===2&&!c.f.gov[1]},
+    {name:'the last relief boat',steps:[squadron,t('relief0 relief0')],check:c=>!c.f.gov[0].garrison&&c.f.gov[1].garrison===1&&c.f.threat==null&&c.f.heat===1},
     {name:'repel the Crown',steps:[start,t('map port0'),recruit,t('chart deck cruise merchant chain in in chain board auction merchant chain in in chain board auction back map defend in gun load gun load gun salvage')],check:c=>c.f.threat==null&&c.f.gov[0]&&c.f.heat===1},
     {name:'one town without a shot',steps:[start,t('map port0'),recruit],check:c=>c.f.spy[0].ally&&c.f.gov[0]},
     {name:'the other way round',steps:[start,t('cruise dispatch chain in in board parole back map port3 loft pass5 ring pass5 pass5 act3 window note ballot')],check:c=>c.f.gov[3]&&!c.f.papers},

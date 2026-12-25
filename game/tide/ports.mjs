@@ -1,5 +1,5 @@
 import {attack} from './fight.mjs'
-import {afloat,cheer,dayAtSea,escortName,fleet,grantPort,market,pay,place,ports,portName,ready,repair,seaWarning,start,t,territory,walk,wanted} from './sea.mjs'
+import {afloat,cheer,dayAtSea,defence as def,escortName,fleet,grantPort,market,pay,place,ports,portName,ready,repair,seaWarning,start,t,territory,walk,wanted} from './sea.mjs'
 const offices={
   hall:['Meeting hall',4,'Recover 1 mood every second sea turn.'],
   quay:['Free quay',3,'An extra mark of revenue each sea turn.'],
@@ -10,7 +10,6 @@ const tariffs={
   levy:['Levy a tenth','Earn 4 marks but lose 1 mood per sea turn. At zero mood you lose the port and its treasury.'],
   feast:['Public kitchens','No base revenue. Gain 1 mood each turn, up to 5.']
 }
-const def=g=>g.garrison+(g.mood>=4?1:0)+(g.works==='wall'?2:0)
 const city=f=>f.gov[f.port]
 function status(g){
   return (g.kind==='occupied'?'Military':g.kind==='elected'?'Elected':'Chartered')+' · Mood '+g.mood+'/5 · Treasury '+g.bank+'/18 · Defence '+def(g)+'/3 · '+tariffs[g.rule][0]+(g.works?' · '+offices[g.works][0]:'')+'.'
@@ -38,6 +37,15 @@ function chart(c,add){
     },{group:'Dispatches',hint:status(f.gov[i])})
   }
   if(f.threat!=null) {
+    const target=f.gov[f.threat]
+    if(target.garrison<3)for(const [i,g] of f.gov.entries())if(i!==f.threat&&g?.garrison){
+      add('relief'+i,'Send a company from '+portName(i)+' to '+portName(f.threat),{group:'Defence',hours:4,hint:'One sea turn. Before mood changes, defence at '+portName(i)+' falls to '+(def(g)-1)+' and '+portName(f.threat)+' rises to '+(def(target)+1)+'.'},()=>{
+        g.garrison--
+        target.garrison++
+        c.log('At '+portName(i)+' the last man off the quay has to run. The women in the stern sheets pull him aboard by the straps of his pack.')
+        dayAtSea(c)
+      })
+    }
     attack(c,add,'defend','Intercept the Crown at '+portName(f.threat),'reply',{soft:f.gov[f.threat]?def(f.gov[f.threat]):0},'A victory lets you keep the port. Retreat forces immediate resolution.','','Defence')
     add('withdraw','Call off the Crown attack',{group:'Defence',hint:'Trade a paroled captain’s favour. Reduce pursuit by 2.',disabled:!f.favors.length?'Release a captured ship first':''},()=>{
       f.favors.pop(); f.threat=null;wanted(f,-2)
@@ -75,7 +83,7 @@ function govern(c,add){
     g.rule=id
     c.log({open:'They hang the old brass balance above the gate. The first trader through it is a very small boy selling handfuls of tar.',levy:'For a long time a crowd watches the tax man set out his spoons. Nobody offers to help.',feast:'When the lid comes off the first pot an old fellow on the quay lifts his cap. The children at the front can barely hold their bowls still.'}[id])
   },{group,hint})
-  if(g.garrison<3)add('soldiers','Hire a defence company',{group,hint:'Spend 2 marks for 1 permanent defence.',disabled:f.chest<2?'Need 2 marks':''},()=>{
+  if(g.garrison<3)add('soldiers','Hire a defence company',{group,hint:'Spend 2 marks for 1 defence. Holding off the Crown without your fleet costs one company if present.',disabled:f.chest<2?'Need 2 marks':''},()=>{
     pay(f,-2);g.garrison++
     c.log('A platoon of dockhands marches across the square, each man in step with the fellow immediately behind him.')
   })
@@ -136,7 +144,7 @@ export default {
   },
   scene(c){
     const f=c.f
-    if(c.at==='tideMap')return fleet(f)+' Sea turn '+f.watch+'. '+seaWarning(f)+'\n\n'+board(f)+'\n\nEach patrol or concluded battle advances one sea turn. Ports collect dues and test mood. At pursuit 4 the Crown can send a squadron. Defence 3 holds unaided.'
+    if(c.at==='tideMap')return fleet(f)+' Sea turn '+f.watch+'. '+seaWarning(f)+'\n\n'+board(f)+'\n\nPatrols, relief companies and concluded battles advance sea turns. At pursuit 4 the Crown targets your weakest port, then the richest in a tie. Defence 3 holds unaided.'
     if(c.at==='tideHarbour')return (city(f)?status(city(f)):'Crown port. '+fleet(f))+' Favours '+f.favors.length+' · Bounties '+f.services+'.'
     if(c.at==='tideHouse'&&city(f))return status(city(f))+' Chest '+f.chest+' marks. Defence 3 repels a squadron. Mood 4+ gives 1 defence. Riots at mood 0 cost the port.'
   },

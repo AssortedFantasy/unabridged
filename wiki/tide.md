@@ -41,9 +41,11 @@ Three votes pass a law. Your first mate backs you. The deck backs you at spirit 
 
 Sail under truce from the chartroom. To take a port, win a siege, earn a charter, restore exiles with two favours under the asylum law, gain a local ally and win a vote, or steal a gate pass from the signal loft. The inspector moves **after** each gallery action. Avoid his next position. The bell draws him to where you stand on your next action. Complete the local street story for an extra cover point. Leaving drops your bird and working copy but retains completed work.
 
-Only patrols, concluded battles and the successful signal recall advance a **sea turn**. Visits, repairs and time away are safe. Patrols pay one mark and repair one hull. In the chartroom each governor can send you their treasury. It holds 18 marks. Free trade earns 2 per turn. Levies earn 4 but lose one mood. Kitchens raise mood by one. At zero mood the port revolts and takes the treasury.
+Patrols, relief companies, concluded battles and the successful signal recall advance a **sea turn**. Visits, repairs and time away are safe. Patrols pay one mark and repair one hull. In the chartroom each governor can send you their treasury. It holds 18 marks. Free trade earns 2 per turn. Levies earn 4 but lose one mood. Kitchens raise mood by one. At zero mood the port revolts and takes the treasury.
 
-At pursuit 4 or higher a Crown squadron can sail for a port you hold. The chartroom gives two turns to respond. Intercept it, spend a favour to misdirect it or reach defence 3 to hold unaided. Count one per defence company, two for a fortress and one for mood 4 or 5. Lying low reduces pursuit but leaves an active squadron in play.
+At pursuit 4 or higher a Crown squadron heads for your least defended port. Ties go to the larger treasury, then the first port on the chart. Once announced, the target stays fixed. You have two sea turns to intercept, spend a favour to misdirect it or reach defence 3 to hold unaided. Lying low reduces pursuit but leaves an active squadron in play.
+
+Count one per defence company, two for a fortress and one for mood 4 or 5. In the chartroom you can send a company from another harbour before the attack. Each transfer costs a sea turn and leaves the donor weaker. A port that holds unaided loses one company if it has any.
 
 ## Connections
 

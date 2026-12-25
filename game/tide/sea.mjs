@@ -59,6 +59,17 @@ export function grantPort(c,i,kind){
   c.log('The old signal book goes over the side. The first new order at '+portName(i)+' is to open the gates. The fleet can govern from the chartroom or call in personally.')
 }
 export function territory(f){return f.gov.filter(Boolean).length}
+export const defence=g=>g.garrison+(g.mood>=4?1:0)+(g.works==='wall'?2:0)
+// The squadron commits to its course when sighted. Later transfers can
+// save that harbour, but leave the donor exposed on the next sortie.
+function vulnerable(f){
+  let target
+  for(const [i,g] of f.gov.entries())if(g){
+    const old=f.gov[target]
+    if(!old||defence(g)<defence(old)||defence(g)===defence(old)&&g.bank>old.bank)target=i
+  }
+  return target
+}
 export function dayAtSea(c){
   const f=c.f;f.watch++
   for(const [i,g] of f.gov.entries())if(g){
@@ -75,14 +86,15 @@ export function dayAtSea(c){
   }
   if(f.threat!=null&&!f.gov[f.threat])f.threat=null
   if(f.threat==null && f.heat>=4 && territory(f)){
-    f.threat=f.gov.findIndex(Boolean)
+    f.threat=vulnerable(f)
     f.due=f.watch+2
     c.log('An express boat brings news of a Crown squadron bound for '+portName(f.threat)+'. Respond from the chartroom within two sea turns.')
   } else if(f.threat!=null&&f.watch>=f.due){
     const i=f.threat,g=f.gov[i]
     if(g) {
-      if(g.garrison+(g.works==='wall'?2:0)+(g.mood>=4?1:0)>=3){
-        g.garrison=Math.max(0,g.garrison-1); c.log('Red sails retire from '+portName(i)+'. Your garrison held.')
+      if(defence(g)>=3){
+        c.log('Red sails retire from '+portName(i)+'. Your garrison held.'+(g.garrison?' One company has to disband.':''))
+        g.garrison=Math.max(0,g.garrison-1)
       }else {
         f.gov[i]=null;c.log('The levies at '+portName(i)+' could not hold the roadstead. The Crown has taken the port.')
       }
