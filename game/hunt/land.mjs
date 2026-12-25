@@ -40,7 +40,8 @@ export function tend(c,add,land) {
       change(f,id,-1);c.give('huntSalt');c.xp('wild');c.log('The smoky torches follow the herd to the border. You scoop up the salt left gleaming in their tracks.')
     })
     if(f.rangers[land]!==id)add('watch'+id,'Watch '+name,{group:'Assign one keeper',hours:1,
-      cost:{coin:2},hint:hint+' Replace assignment. Draw this stock towards 2 at each census.'},()=>{
+      cost:f.pact==='common'?{}:{coin:2},hint:hint+' Replace assignment. Draw this stock towards 2 at each census.'},()=>{
+      if(f.pact==='court'&&!n)change(f,id,1)
       f.rangers[land]=id;c.log('The keeper winds a watch of quite astonishing size. “Bottle feeds. Every two hours.”')
     })
   }

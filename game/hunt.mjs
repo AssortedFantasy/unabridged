@@ -1,9 +1,12 @@
 // Exports huntLodge off pass. huntHorn, huntShell, huntSinew, huntGall, huntGold,
-// huntSalt and huntMilk. Milestones hunt:first, hunt:cradle, hunt:crown<country>.
+// huntSalt and huntMilk. Milestones hunt:first, hunt:cradle, hunt:crown<country>,
+// hunt:share and one of hunt:wall/mint/nursery/court/common.
 import {beasts,countries} from './hunt/beasts.mjs'
 import {arms,coats,packs,stock,stockItems,armory,ranges,rank} from './hunt/arms.mjs'
 import {count,seen,census,danger,change,season,settlement,density,roles,tend} from './hunt/land.mjs'
 import {traits,begin,fightScene,fight} from './hunt/fight.mjs'
+import {lead,hearing,office,roadside,claimant,weaken,verdict,returned} from './hunt/ule.mjs'
+import {tests} from './hunt/routes.mjs'
 
 const lodge='huntLodge'
 const places={
@@ -28,17 +31,18 @@ function camp(c) {
 }
 function charge(f) {
   const cost={...packs[f.pack][1]}
-  for(const [k,n] of Object.entries(meals[f.meal][1]))cost[k]=(cost[k]||0)+n
+  if(f.pact!=='common')for(const [k,n] of Object.entries(meals[f.meal][1]))cost[k]=(cost[k]||0)+n
   return cost
 }
 function page(c) {
   const f=c.f,b=beasts[f.writ],land=countries[f.land]
   switch(f.page){
+    case 'claims':return hearing(c)
     case 'ranges': return 'Ulla has coloured the ranges by the number of coffins needed in a hard year. Start on the common. Two local species bring out the crown.'
     case 'list': return land.desc+' '+land.hazard+' '+census(f,land.id)+'.'
     case 'census': return census(f,land.id)+'. Stocks run from 0 to 4. Scarce food or abundant predators reduce a stock. Abundant food or scarce predators help it grow. Absent stocks need reintroduction.'+
       (f.rangers[land.id]?' Your keeper watches '+beasts[f.rangers[land.id]].name+'.':'')
-    case 'prep': return b.name+' · '+(b.hp+danger(f,b.id)*3)+' life. '+b.report+' '+traits[b.trait]+'\n\n'+
+    case 'prep': return b.name+' · '+(b.hp+danger(f,b.id)*3-(b.id==='founder'?4*returned(f):0))+' life. '+b.report+' '+traits[b.trait]+'\n\n'+
       land.hazard+' '+packs[f.pack][2]+' '+meals[f.meal][2]+' Provisions spent on departure.'
     case 'arms':return arms[f.weapon].moves.slice(0,rank(f)).map(([name,zones,,, ,note])=>name+' ('+[...zones].map(i=>ranges[i]).join(', ')+'). '+note).join(' ')+
       (rank(f)===3?' '+arms[f.weapon].master:'')+' '+coats[f.coat][2]+
@@ -50,7 +54,7 @@ function page(c) {
 function scene(c) {
   const f=c.f,h=f.h
   if(c.at===lodge)return camp(c)+'\n\n'+page(c)
-  if(!h||c.at!==field(h).place)return
+  if(!h||c.at!==field(h).place)return claimant(c)
   if(h.phase==='fight')return fightScene(c)
   const b=beasts[h.id]
   if(h.phase==='take')return b.name+' · '+(h.live?'asleep':'dead')+'. '+b.anatomy.map((p,i)=>p.name+(h.parts[i]?' intact':' broken')).join(', ')+'.'
@@ -71,13 +75,13 @@ function start(c) {
 function finish(c,live) {
   const f=c.f,h=f.h
   h.phase='take';h.live=live
-  if(!live)change(f,h.id,-1)
+  if(!live&&h.id!=='founder')change(f,h.id,-1)
   c.xp(live?'heart':'blade',3)
   c.log(live?'You throw the weighted net on the intake of a breath. It settles like a blanket. The heartbeat under your palm slows.':
     'A last breath blows the dust out of the grass. The dogs gather round you without a sound.')
 }
 function done(c,key) {
-  const f=c.f,h=f.h,b=beasts[h.id],first=!f.records[b.id],pay=4+b.slot+h.danger*2+(first?3:0)
+  const f=c.f,h=f.h,b=beasts[h.id],first=!f.records[b.id],pay=4+b.slot+h.danger*2+(first?3:0)+(f.pact==='mint'?4:0)
   const record=f.records[b.id]??={dead:0,live:0,free:0,best:99}
   record[h.live?'live':'dead']++
   if(key==='free')record.free++
@@ -88,7 +92,14 @@ function done(c,key) {
   if(b.slot===4)c.mark('crown'+b.home,'Answered the writ for '+b.name)
   c.move(lodge); f.h=null; f.page='list'; f.pack='kit'; f.meal='cold'
   c.log('Ulla pays you '+pay+' coin. “Write the last part down while it still hurts.”')
-  if(f.wins%3===0)season(c)
+  if(f.wins%3===0){
+    if(f.pact==='mint'){
+      const prey=c.pick(field(h).pack.filter(id=>count(f,id)>0).concat(b.id))
+      change(f,prey,-1);c.log('The mint collects its share from '+beasts[prey].name+'.')
+    }
+    season(c)
+  }
+  if(first&&f.wins===1)c.log('Ulla opens the old claims book. Ask her about the sixth share.')
 }
 function stalk(c,add) {
   const f=c.f,h=f.h,land=field(h),b=beasts[h.id]
@@ -96,7 +107,7 @@ function stalk(c,add) {
     const j=h.stage
     for(let i=0;i<3;i++){
       const off=(i+3-h.order[j])%3
-      const other=beasts[land.pack[(b.slot+off*(j+1))%5]]
+      const other=off?beasts[land.pack[(b.slot+off*(j+1))%5]]:b
       add('trail'+i,other.signs[j],{group:'Read the ground',hint:h.marked||c.rank('wild')>=6?other.name:''},()=>{
         h.stage++;h.marked=false
         if(!off){h.clues++; c.xp('wild'); c.log('A little farther on you find another just like it. You are gaining.')}
@@ -111,14 +122,18 @@ function stalk(c,add) {
       h.hide=true;c.log('You settle into cover and let the little birds get used to you.')
     })
     for(const [i,r] of ranges.entries())add('open'+i,'Engage · '+r,{hours:0,group:'Approach',hint:'Waiting or resting during a fight loses the beast.'},()=>{
-      h.pos=i;begin(c,h)
+      h.pos=i;begin(c,h);weaken(f,h)
     })
   }
 }
 function out(c,add) {
   const h=c.f.h
   if(!h||field(h).place!==c.at)return
-  if(h.phase==='take'){settlement(c,add,done);return}
+  if(h.phase==='take'){
+    if(h.id==='founder')verdict(c,add)
+    else settlement(c,add,done)
+    return
+  }
   if(h.phase==='trail')stalk(c,add)
   else fight(c,add,finish,flee)
   add('flee','Withdraw to the lodge',{group:'Retreat',hours:1,hint:'Forfeit provisions and pay.'},()=>flee(c,'You give the long whistle.'))
@@ -160,22 +175,23 @@ function house(c,add) {
   if(f.page==='census'){tend(c,add,f.land);open('back','Back to writs','list')}
   if(f.page==='prep'){
     add('start','Leave on the hunt',{cost:charge(f),hours:1,hint:'Provisions apply to one hunt. Return here to change them after a retreat.'},()=>start(c))
-    open('back','Change quarry','list')
+    open('back','Change quarry',f.writ==='founder'?'claims':'list')
     for(const [kind,table,group] of [['pack',packs,'Pack'],['meal',meals,'Kitchen']])
       for(const [id,[name,cost,hint]]of Object.entries(table))if(id!==f[kind])
-        open(kind+id,name+(Object.keys(cost).length?' · '+Object.keys(cost).join(', '):' · free'),'prep',()=>{f[kind]=id},hint,'',group)
+        open(kind+id,name+(Object.keys(cost).length&&!(kind==='meal'&&f.pact==='common')?' · '+Object.keys(cost).join(', '):' · free'),'prep',()=>{f[kind]=id},hint,'',group)
   }
   if(f.page==='arms')armory(c,add)
   if(f.page==='book')for(const [id,[name,text]]of Object.entries(lessons))add('read'+id,name,{hours:0},()=>c.log(text))
+  office(c,add,open)
   if(f.page!=='home')open('home','Back to Ulla','home')
 }
-import {tests} from './hunt/routes.mjs'
 export default {
-  id:'hunt',title:'The Long Kennel',places,items:stockItems,
+  id:'hunt',title:'The Long Kennel',needs:['atlas'],places,items:stockItems,
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
-    records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false}),
+    records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false,
+    end:'',joined:false,dossier:{},met:[]}),
   scene,
-  actions(c,add){if(c.at===lodge)house(c,add);else if(c.f.h)out(c,add)},
+  actions(c,add){if(c.at===lodge)house(c,add);else if(c.f.h)out(c,add);else roadside(c,add)},
   tick(c,from,to){
     const h=c.f.h
     if(!h)return
@@ -186,7 +202,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.h)return beasts[f.h.id].name+' · '+({trail:'Follow tracks and feeding signs.',fight:'Read both parts for capture, or strike to kill.',take:'Choose the guild share.'})[f.h.phase]
-    if(f.wins)return 'Long Kennel off the High Drovers’ Road. '+seen(f)+' species recorded.'
+    if(f.wins)return lead(c)
   },
   tests
 }

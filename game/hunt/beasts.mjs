@@ -320,3 +320,19 @@ beast('roof','The last dragon',45,'veil','9 wing|9 jaw',
   'b1=12|It bites at a scrap of cloud.',
   'a2-11snare|The long wing reaches over the edge.')
 
+
+// One historical animal. Lives on the common but has no census entry or repeat writ.
+current=countries.Fold
+beast('founder','Old Six',48,'old','9 warrant|9 bell',
+  'Ulla’s father walked with a wooden leg, her mother on a silver shoe. Their hound was terribly fond of a fried egg, sunny side up. They still travel together.',
+  'Silver shoe, peg hole and a dog print','A yellow smear on a cracked iron pan',
+  'The dog comes first, clean and eager, the size of a house. The people grow out of its shoulders like a solemn pair of wings. One wears a bell round her neck. One holds out a warrant bearing your name.',
+  'On the table you set three suppers.',
+  'a01=7blind|The father unrolls your writ of execution.',
+  'b12=7sap|The mother gives the bell a quarter turn.',
+  'x02=6|The dog snaps at two flies at once.',
+  'b1+9snare|The bell drops straight as a plumb line.',
+  'a02-8bleed|The warrant splits in two.')
+current.pack.pop()
+beasts.founder.slot=4
+

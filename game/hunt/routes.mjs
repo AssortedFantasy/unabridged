@@ -21,15 +21,28 @@ function release(id) {
 }
 export const circuit=Object.values(countries).flatMap(({id,pack},i)=>[
   i?'hunt:board':[],'hunt:range'+id,pack.map(k=>['rest',release(k)])])
+const inquiry=[
+  walk('home','case','join'),'go:pass',walk('meetFold','giftFold'),
+  'go:mine','go:under',walk('meetRoot','proofRoot'),'go:fen',walk('meetReed','giftReed'),
+  'go:under','go:mine','go:pass','go:high',walk('meetScree','proofScree'),
+  'go:sun',walk('meetLime','giftLime'),'go:high','go:sky',walk('meetLoft','proofLoft'),
+  'go:high','go:pass','go:huntLodge','rest',walk('founder','start'),tracks,walk('open2'),Array(5).fill(dodge),walk('cradle','endcommon')
+]
 export const tests=[
   {name:'The first iron point',steps:[toLodge,fromHouse,sow],
     check:c=>c.has('huntHorn',3)&&c.done('hunt:first')&&c.f.stocks.sow===1},
-  {name:'Quiet hands in every range',steps:[toLodge,'hunt:board',circuit],
-    check:c=>c.has('huntMilk',30)&&Object.keys(c.f.records).length===30&&c.f.season===10&&c.done('hunt:crownLoft')},
+  {name:'Quiet hands in every range',steps:[toLodge,'hunt:board',circuit,inquiry],
+    check:c=>c.has('huntMilk',30)&&Object.keys(c.f.records).length===30&&c.f.season===10&&c.done('hunt:crownLoft')&&c.done('hunt:common')},
+  {name:'Through the nursery and back',steps:[toLodge,fromHouse,sow,sow,walk('census','watchsow','back'),release('ale'),walk('census','raisesow')],
+    check:c=>c.f.stocks.sow===2&&c.done('hunt:cradle')},
+  {name:'The decoy saves a beat',steps:['go:green','spin','go:market','go:pass','go:huntLodge',fromHouse,
+    walk('writale','packdecoy','start'),tracks,walk('open2','use','block','move1','cradle','breed')],
+    check:c=>c.has('huntMilk',2)&&c.f.stocks.ale===3},
   {name:'A rest loses the hunt',steps:[toLodge,fromHouse,track('pin'),'hunt:open0','rest'],
     check:c=>!c.f.h&&c.at==='huntLodge'&&!c.done('hunt:first')},
   {name:'Break, render, equip',steps:[toLodge,fromHouse,track('sow'),walk('open1','aim0','strike0','aim1','block','strike0','strike0','block','strike0','render','home','arms','forgesaw','wearhide')],
     check:c=>c.has('oil',3)&&c.f.weapon==='saw'&&c.f.coat==='hide'},
 ]
+
 
 
