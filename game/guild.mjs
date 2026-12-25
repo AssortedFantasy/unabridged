@@ -4,6 +4,8 @@
 // choices in guild/countries.mjs. guildTea heals 5. Travellers in f.walk.
 // Public deeds and kit open patterns (house), hires (company), local trust
 // (countries) and shortcuts (expedition). No dependencies on other modules.
+// Timed relief calls use public places in guild/calls.mjs. Cross-game
+// marks and awards documented in guild/rebuild.mjs. Kit: guild/kit.mjs.
 import {hall,field,gear,named,link,list,sites,rooms} from './guild/common.mjs'
 import {sign,dossier,roadHint,hiring,roll,camp,modify,after as partner} from './guild/company.mjs'
 import {plans,plan,equipment,chairs,council,home,laws} from './guild/house.mjs'
@@ -12,6 +14,11 @@ import {boardLine,board,ordersText,orders,write,tick,tracking} from './guild/off
 import {maps,mapText,reachText,expedition,defeat} from './guild/expedition.mjs'
 import {tests} from './guild/tests.mjs'
 import {kitItems,rack,teach,lessonText} from './guild/kit.mjs'
+import {aidPages,aidText,notice,watchText,away,office} from './guild/aid.mjs'
+import {pass} from './guild/watch.mjs'
+import {bonuses,duty,career,reply,recordText,voices} from './guild/lives.mjs'
+import {parcelItems} from './guild/stores.mjs'
+import {medals} from './guild/rebuild.mjs'
 
 function init(){
   return {
@@ -19,14 +26,16 @@ function init(){
     people:{},walk:[],pairs:[],aid:'',chat:false,shifts:0,manuals:{},
     rank:0,law:'none',wins:0,picks:[],jobs:[],archive:[],dice:{},country:{},visit:{},letters:[],keys:[],
     run:null,ruins:[],end:'',truce:[],
+    careers:{},leave:{},partner:'',watch:null,draft:[],calls:{},wire:false,band:'',file:'',branch:'',
   }
 }
 function scene(c){
   if(c.at===field)return reachText(c)
-  if(c.at!==hall)return
+  if(c.at!==hall)return c.f.wire&&c.f.watch?watchText(c):undefined
   const f=c.f
   if(!f.joined)return 'Avice, the housekeeper, is going through the contents of a red book. “Needed. One honest adventurer. Duties include letters, wages, expeditions and the choice of a new roof. No subscription.”'
-  const line=boardLine(c)
+  if(aidPages.includes(f.page))return aidText(c)
+  const line=[boardLine(c),notice(c)].filter(Boolean).join('\n')
   switch(f.page){
     case 'main':return chairs[f.rank]+' · '+named(c).length+' members · '+f.wins+' successes · '+f.ruins.length+' witnesses.\n'+(line||'The hall is quiet.')+'\n\n'+
       (!f.wins?'Start with Bell Meadow on the contract board. Muster all three, Noll in front. You can take other work or rest while they’re away.':f.letters.some(k=>!f.country[k])?'There’s a letter for you on the board.':
@@ -36,6 +45,8 @@ function scene(c){
     case 'orders':case 'terms':return ordersText(c)
     case 'letter':return lands[f.land].letter
     case 'member':return dossier(c,f.focus)
+    case 'career':return recordText(c)
+    case 'reply':return voices[f.focus][f.careers[f.focus].letter.name?1:0]
     case 'roll':return 'Train, outfit or take a member with you. Complete jobs, rest together on the road or share a drink to build trust. At 2 they’ll ask a favour.'
     case 'hire':return 'A handpainted sign outside lists the going rate. Two coin on signing. A share of every prize, taken out before your own.'
     case 'kit':return 'Peg rail — '+list(f.rail.map(k=>gear[k][0]))+'. One piece per member. Return kit to the rail to share it.'
@@ -57,6 +68,7 @@ function main(c,add){
     ['reports','Red book','Read reports, reinforce parties or wait for word.'],
     ['roll','Company roll','Train, issue gear, recruit or travel together.'],
     ['maps','Map room','Lead expeditions into the old ruins.'],
+    ['aid','Mutual aid','Answer timed calls for help. Organise crews or go in person.'],
     ['home','Kitchen and beds','Rest, serve supper, treat injuries and use the common rooms.',1],
     ['kit','Equipment bench','Make gear and copy relics.',1],
     ['plan','Floor plan','Build and rearrange rooms.',1],
@@ -70,7 +82,7 @@ function actions(c,add){
   })
   if(c.at===field)return expedition(c,add)
   if(f.joined){
-    offices(c,add);camp(c,add)
+    offices(c,add);camp(c,add);duty(c,add);away(c,add)
     if(f.jobs.length||c.at===hall&&f.page==='reports')tracking(c,add)
   }
   if(c.at!==hall)return
@@ -85,21 +97,25 @@ function actions(c,add){
     f.picks=[];c.log('The muster breaks up for dinner.')
   })
   if(f.page==='letter')return decide(c,add,f.land)
-  const pages={board,orders,terms:write,home,roll,member:roll,hire:hiring,council,kit:equipment,rack,teach,plan,site:plan,maps}
+  if(aidPages.includes(f.page))return office(c,add)
+  const pages={board,orders,terms:write,home,roll,member:roll,career,reply,hire:hiring,council,kit:equipment,rack,teach,plan,site:plan,maps}
   pages[f.page]?.(c,add)
 }
 export default {
-  id:'guild',title:'Brackenford Adventurers’ Guild',init,scene,actions,tick,modify,defeat,tests,
+  id:'guild',title:'Brackenford Adventurers’ Guild',init,scene,actions,modify,defeat,tests,bonuses,
+  tick(c,from,to){tick(c,from,to);if(c.f.watch)pass(c,from,to)},
   guide:{at:'market',text:'Take charge of the Adventurers’ Guild, rebuild an old brewery and send parties after the people who lived there.'},
   places:{
     guildHouse:{name:'Adventurers’ Guild',links:['market'],desc:'An old brewery behind the cloth stalls. The walls smell sweet. A pair of boots on every stair, some with feet still in them. The kitchen door is badly charred.'},
     guildReach:{name:'Beyond the kitchen door',links:[],desc:'A length of red string runs back to the hall.'},
   },
-  items:{...kitItems,guildTea:{name:'Guild field medicine',desc:'A brown bottle with instructions in six languages. Drink anywhere to recover 5 health.',tags:'medicine tea',value:3}},
+  items:{...kitItems,...parcelItems,...medals,
+    guildColours:{name:'Colours of the rescue fleet',desc:'Heavy with the rain of many countries. Nobody will let it touch the ground.',tags:'relief standard relic',value:60,slot:'back',traits:{rain:3,sail:3,heart:2,haul:2}},
+    guildTea:{name:'Guild field medicine',desc:'A brown bottle with instructions in six languages. Drink anywhere to recover 5 health.',tags:'medicine tea',value:3}},
   journal(c){
     const f=c.f
     if(!f.joined)return
-    return [boardLine(c),...f.walk.map(k=>k+' · '+roadHint(c,k)),f.letters.some(k=>!f.country[k])?'Answer a letter on the guild board.':
+    return [notice(c),boardLine(c),...f.walk.map(k=>k+' · '+roadHint(c,k)),f.letters.some(k=>!f.country[k])?'Answer a letter on the guild board.':
       !f.wins?'Run a first contract from the Adventurers’ Guild behind the Cloth Market.':!f.end?'The old house — '+f.ruins.length+' of five witnesses. Resolve a country’s second job, then lead an expedition from the map room.':''].filter(Boolean).join('\n')||undefined
   },
   after(c,a,prev){

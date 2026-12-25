@@ -5,6 +5,7 @@ import {lands,sequel,nameOf,opened,disputed} from './countries.mjs'
 import {laws} from './house.mjs'
 import {weather} from '../weather/climate.mjs'
 import {kitTraits} from './kit.mjs'
+import {veteran} from './lives.mjs'
 const terms={
   careful:['Survey','The client pays 4 coin less. Lower all targets by 2. Each leg takes 2h longer.',-2,-4,2],
   plain:['Deliver','Pass any two tests for full pay.',0,0,0],
@@ -150,6 +151,7 @@ export function tick(c,from,to){
 }
 function settle(c,j){
   const f=c.f,l=lands[j.id],q=sequel(c,j.id),won=j.result==='Success'
+  veteran(c,j)
   let final=''
   if(won){
     f.wins++

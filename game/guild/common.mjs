@@ -56,6 +56,8 @@ export const named=c=>Object.keys(c.f.people)
 export const busy=(c,id)=>c.f.jobs.find(j=>j.ids.includes(id))
 export const status=(c,id)=>{
   const f=c.f, h=f.people[id], j=busy(c,id)
+  if(f.watch?.crew.includes(id))return 'on relief duty'
+  if(f.leave[id]>c.hour)return 'on leave for '+(f.leave[id]-c.hour)+'h'
   if(j)return j.result?'awaiting debrief':'on assignment'
   if(f.run?.ids.includes(id))return 'in the ruins'
   if(h.until>c.hour)return 'hurt for '+(h.until-c.hour)+'h'

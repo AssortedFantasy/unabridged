@@ -3,6 +3,7 @@
 // Mark guild:friend<Name> on either ending. f.people[Name].end is 1 or 2.
 import {famous,has,study,bond,known,ready,status,named,gear,traits,squad,skills,near,built,link,list} from './common.mjs'
 import {lessonText} from './kit.mjs'
+import {personal} from './lives.mjs'
 
 const faces={
   Noll:{
@@ -160,6 +161,7 @@ export function roll(c,add){
   }
   const k=f.focus,p=f.people[k],h=faces[k]
   link(c,add,'roll','Company roll','roll')
+  link(c,add,'career','Service book','career',personal(c,k))
   if(f.walk.includes(k)){if(!f.chat)dismiss(c,add,k)}
   else add('bring','Take '+k+' with you',{hours:0,disabled:status(c,k)|| (f.walk.length>=2?'Two already walking with you':''),hint:'Company on every road. Ask for help or send home at any time.'},()=>{
     f.walk.push(k);c.log(k+' takes down a coat and matches your step.')
@@ -199,6 +201,7 @@ function dismiss(c,add,k){
   add('home'+k,'Send '+k+' home',{group:'Travelling companions',hours:0,hint:'Returns to Brackenford immediately.'},()=>{
     c.f.walk=c.f.walk.filter(id=>id!==k)
     if(c.f.aid===k)c.f.aid=''
+    if(c.f.partner===k)c.f.partner=''
     c.log(k+' takes the next wagon back to the guild.')
   })
 }

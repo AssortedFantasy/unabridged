@@ -15,7 +15,7 @@ function exit(c,injury=0){
   const f=c.f,r=f.run
   if(injury){
     for(const id of r.ids)bedrest(c,id,injury)
-    f.walk=[];f.aid=''
+    f.walk=[];f.aid='';f.partner=''
   }
   f.run=null
   if(c.at===field){

@@ -24,7 +24,22 @@ const locks={
   old:'door0 door2 door3',
 }
 const below=(id,ending='remember')=>g('enter'+id+' trap '+locks[id]+' actorNoll move3 '+(id==='bell'||id==='mill'?'':'actorMoss move3 ')+ending)
+const callout=[
+  'go:green','go:market','buy:oil','buy:rope','buy:wood','go:guildHouse',
+  g('sign aid stores packlamp materialoil stores packlines materialrope stores packtimber materialwood stores packfood materialbread'),
+  g('aid callgreen predict answer post usetimber uselamp uselines usefood returnWatch'),
+  'go:market','go:green',g('wire onsite worktrack worksling workrefuge'),'rest','rest',
+]
 export const tests=[
+  {name:'Relief, letters and an escort on the road',steps:[callout,
+    'go:market','go:guildHouse',g('account followMoss letter partners appoint0 back bring camp partnerMoss')],
+    check:c=>c.done('guild:safegreen')&&c.done('guild:handsgreen')&&c.trait('sight')>=2&&c.f.pairs.length===1},
+  {name:'Rebuild the Green on site',steps:[callout,'go:market','buy:wood','go:guildHouse',g('account petition stores packtimber materialwood'),
+    'go:market','go:green',g('branch buildroad cache')],
+    check:c=>c.done('guild:roadgreen')&&c.has('guildSling')},
+  {name:'An understaffed watch and a public vigil',steps:[start,g('aid callgreen fresh crewNoll answer logs predict'),'rest','rest','rest',
+    g('account followNoll letter leave'),'go:market','go:green',g('branch remembered')],
+    check:c=>c.f.calls.green.remembered&&c.f.careers.Noll.losses>0&&c.f.leave.Noll>c.hour},
   {name:'A manual written in borrowed kit',steps:['go:green','go:market','buy:ink','buy:wood','go:guildHouse',
     g('sign kit makepike rack drawpike'),'wear:guildPike',g('kit roll meetMoss teach noterear kit rack pegpike kit roll meetMoss wearpike')],
     check:c=>!c.has('guildPike')&&!c.wears('guildPike')&&c.f.manuals.Moss.index===0&&c.f.people.Moss.kit==='pike'},

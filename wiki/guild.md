@@ -1,6 +1,6 @@
 # Brackenford Adventurers’ Guild
 
-Go from the Cloth Market to the Adventurers’ Guild and sign for the red book. Avice gives you the old brewery, three adventurers and a stack of bills. You can send parties out while you travel, take companions along yourself or lead expeditions into the ruins. No dues or deadlines.
+Go from the Cloth Market to the Adventurers’ Guild and sign for the red book. Avice gives you the old brewery, three adventurers and a stack of bills. You can dispatch parties, take companions along yourself, lead expeditions into the ruins or organise emergency relief. Only answering a relief call starts a rescue deadline.
 
 ## Play
 
@@ -30,9 +30,27 @@ After answering a letter, win the follow-up job and open the **Map room**. Trave
 
 Guardians show their next move. Match it to cut force by 4. Feint builds an opening for a bigger strike or song. Brace stores guard to absorb damage. Switch leaders freely to avoid the 2-point penalty for acting twice in succession. The forecast shows the result after each move. Rally for free healing and guard. Win by breaking strength or filling accord.
 
+### Mutual aid
+
+Pick a call and **Forecast all remaining watches** before you commit. Calls stay open. Once you answer, time passes everywhere. Six watches last four hours each. **A second injury kills permanently.** The last group starts injured and gets priority. If you need to change orders on the road, read the relief dispatches.
+
+| After watch | Who suffers an injury |
+| --- | --- |
+| 2 | Anyone still missing |
+| 4 | Anyone still missing or awaiting Carry |
+| 6 | Anyone outside shelter |
+
+Work runs backwards from Shelter to Carry to Search. A group advances at most one post per automatic watch. Up to 4 unused points per post carry over. Switch posts after two consecutive watches to avoid fatigue. Campfire pairs and trusted members work faster. The local danger subtracts 2 from one post on watches 2 and 4.
+
+Pack before you answer. Lanterns, slings and field kitchens add 6 work at their respective posts immediately. Shoring frames prevent the local penalty, flysheets protect the crew for two watches and litter kits treat everyone found. You can also travel to the public landmark and choose **Field work**. Each technique works once per call. If you need more hands, the Mule court and Warden rank each raise the limit by one.
+
+Collect pay in **House reports and service awards**. After 24 hours, fund reconstruction at the guild or visit the site and save 5 coin. Stranded people can be brought home on site. Read a member’s letter in their **Service book**. Six credits qualify them for a post. On the road, ask them for an escort to gain their post’s bonuses.
+
 ## Connections
 
 The [Six Boards Cup](lists.md), [Mount Tod](crag.md) and [West Bank Library](library.md) can bring specialists to your door early. Bring trophies such as the champion’s sword, [Sir Pim’s cloak](key.md) or a [stage mask](stage.md) to the equipment bench for free gear. You keep the originals. The [surveyor’s chain](atlas.md) lets you bypass locks.
+
+Check the [weather](weather.md) at the destination. Local allies work every watch. For example, organised workers from the [silk mill](silk.md) help carry people through fire, and the [winter station](winter.md) offers shelter on the ice. Service awards recognise on-site work with the same skill at three calls. A related deed elsewhere can count for two.
 
 ## Spoilers
 
@@ -45,3 +63,5 @@ Three witnesses open the Original Brewery. The last door has three permanent out
 - **Leave the door off its hinges** for a daily relief round in the map room that pays three field doses and two loaves.
 - **Divide the wood among the offices** to cancel branch fees and collect two extra coin per visit.
 - **Make a table with all six leaves** after bringing back all five witnesses to reunite the family and give future parties +1 in every field. If two witnesses are still missing, you can withdraw and return later.
+
+Reconstruction is permanent. A hostel grants daily local provisions and healing. A travelling crew provides a daily parcel there and +1 work at its post on every future call, up to +2 per post. Rebuild six districts to answer the call at Rimhaven. Completing its project grants the Colours of the rescue fleet.
