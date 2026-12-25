@@ -116,7 +116,7 @@ export function flight(c,add) {
   if (a!=='Arch') add('lift','Ring for home',{group:'Small Mercy',hint:'Free tow to the Blue Stair. Your cottage will wait at the Arch.'},()=>lift(c))
   const room=cap(f)-f.fuel
   if (room) {
-    const hours=Math.ceil(room*radius(a)**2/(f.sail?6:2))
+    const hours=c.has('voidStar')?1:Math.ceil(room*radius(a)**2/(f.sail?6:2))
     add('fill','Fill '+room+' jars in sunlight',{group:'Small Mercy',hours,hint:'Faster near the sun.'},()=>{
       f.fuel=cap(f); c.log('You turn the jars twice to stop them browning on one side.')
     })
