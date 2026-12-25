@@ -2,7 +2,7 @@
 // and the strip kept by an independent apprentice all use frozen copies.
 // Editing a practice strip can never silently change someone's working day.
 import {rail,railStep,railView,series,fixtures} from './rail.mjs'
-import {factory,orders,services,railPass,cards} from './works.mjs'
+import {factory,orders,services,railPass,cards,fitRail} from './works.mjs'
 import {ladder} from './ring.mjs'
 import {names,lessonSummary} from './editor.mjs'
 export const papers={
@@ -82,7 +82,7 @@ export function tick(c,from,to){
   }
   for(const [id,post] of Object.entries(f.posts)){
     if(post.failed||post.due>to) continue
-    const p={...services[id],...trials[id]},s=rail(p)
+    const p=fitRail({...services[id],...trials[id]},post.rig),s=rail(p)
     while(!s.finished)railStep(s,p,post.code)
     if(!railPass(s,p)){
       post.failed=true
@@ -225,10 +225,11 @@ export function deploy(c,add){
   const post=f.posts[id]
   if(!f.wins[id]||post&&!post.failed) return
   const [place,who]=papers[id]
-  add('post',(post?'Refit a runner for ':'Place a runner with ')+who,{group:'Neighbourhood',cost:post?{}:{lgDial:1},hours:1,
+  const letter=f.rig==='guild'&&c.state.bag.stSheet
+  add('post',(post?'Refit a runner for ':'Place a runner with ')+who,{group:'Neighbourhood',cost:post?{}:letter?{stSheet:1}:{lgDial:1},hours:1,
     disabled:post&&!f.repaired[id]?'Pass the new timetable first.':'',
     hint:'Uses the last passing strips for this job. Earn a parcel each day at '+c.place(place).name+'. Local schedules can differ from rehearsal.'},()=>{
-    f.posts[id]={code:f.wins[id].strips.map(s=>s.slice()),earned:0,due:c.hour+24}
+    f.posts[id]={code:f.wins[id].strips.map(s=>s.slice()),rig:f.wins[id].rig||'',earned:0,due:c.hour+24}
     c.log('There is a little hook on the wall at '+c.place(place).name+' with your name on it. Call back after a day.')
   })
 }

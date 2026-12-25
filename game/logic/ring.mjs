@@ -73,6 +73,7 @@ export function fight(s,p,strips){
   const lead=s.bots.map((m,i)=>row(m,orders[i]))
   const notes=['',''],move=[0,0],push=[0,0], hurt=[0,0], hook=[false,false]
   const actual=s.bots.map((m,i)=>wind(m,orders[i])?orders[i].op:'spent')
+  if(p.rig==='quick'&&a.cd===2)a.cd=1
   for(const [i,op] of actual.entries()){
     const j=1-i
     if(op in stride) move[i]=stride[op]*(i?-1:1)

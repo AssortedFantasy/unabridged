@@ -43,7 +43,12 @@ export function railSense(s,p,b){
 function operate(s,p,b,d,signal){
   const x=b.x,k=cell(p,x), c=b.cargo, seen=railSense(s,p,b)
   const fail=why=>{ b.error=true; s.miss++; return why }
+  if(p.rig==='hand'&&b.cargo&&seen.stop){
+    wind(b,{op:'wait'})
+    return 'stop cord held'
+  }
   if(!wind(b,d)) return fail('spring spent')
+  if(p.rig==='quick'&&b.cd===2)b.cd=1
   if(d.op in stride){
     const dest=x+stride[d.op]
     if(block(s,p,dest)) return fail('blocked')
@@ -116,7 +121,9 @@ export function railStep(s,p,strips){
     if(b.cargo?.ttl&&!--b.cargo.ttl){
       result+=' · cooled, discarded'; s.loss++; b.cargo=null; b.error=true
     }
-    if(vents(s,p,b.x)){
+    if(vents(s,p,b.x)&&p.rig==='shield'&&!b.wet){
+      b.wet=true;result+=' · casing spent'
+    }else if(vents(s,p,b.x)){
       result+=' · steam burn'; s.scald++; b.error=true
       if(b.cargo){s.loss++;b.cargo=null}
     }

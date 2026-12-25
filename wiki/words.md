@@ -20,6 +20,14 @@ The quill, snow, bell and stove are available at school and at the ten field sta
 
 En continues while you travel, even if the source or recipient is a field object. It stops on an impossible transfer. Only one echo runs at a time. Silence it early from Spelling.
 
+### Wearing the quill
+
+The lead-shod quill fits the tool slot. It grants 1 focus. Every three stored heat, weight or voice also grant 1 fire, guard or speech respectively. At zero weight it grants 1 speed.
+
+At Lore 4 or with a [Western College](study.md) survey licence, take an impression at a field station. This spends one impression clay if available, otherwise ink. While you wear the quill, that landmark joins the list of nouns anywhere. Cast on it from a distance and return to do the work. Wiping or replacing the impression leaves any existing echo running.
+
+Temper scale, blue marl and sandal pounce refill the worn quill’s heat, weight and voice respectively. After learning Ek, a sidereal licence or Lore 5 with at least 1 spirit also permits Ur outside the examination. It changes one quality into the preceding one in the cycle.
+
 ## Field stations
 
 Each task spends some of the local charge. A weightless maypole or truck gains weight instead. You can return and work again.

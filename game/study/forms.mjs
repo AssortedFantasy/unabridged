@@ -30,7 +30,7 @@ export const forms={
     },public:true,blocked:c=>c.f.tow?.length===1&&c.f.tow[0]===c.at?'Choose a different end.':''
   },
   basalt:{
-    pair:['survey','assay'],name:'Basalt body',stats:{dig:5,might:4,guard:3,swim:-1,stealth:-3},
+    pair:['survey','assay'],name:'Basalt body',stats:{dig:5,might:4,guard:3,sail:-1,stealth:-3},
     change:'For a time, faults in the bedrock show up as pale cracks under the nail. There is a sound of broken gravel when you try to speak.',
     act:'Open a pocket of hard stone',effect:'At a working quarry or mountain obtain 4 ore, one iron and one gem.',
     perform(c){c.give('ore',4);c.give('iron');c.give('gem');return 'You get a hand round a broken seam. Some of the smaller stones keep the print of your fingers.'},

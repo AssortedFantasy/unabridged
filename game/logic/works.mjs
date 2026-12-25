@@ -144,14 +144,48 @@ export const orders={
  heart:{name:'Split escapements',recipe:'CHPQL',result:'lgHeart',fee:{iron:1,wood:1},rate:1,wage:2,need:4,
     desc:'Five operations and four pieces in one shift. Two bodies can share the line. A split escapement lets a runner decline its next order.'}
 }
+// Permanent purchases, one fitting at a time. Copy the chosen fitting
+// alongside a posted program so later changes to the test body cannot
+// strand a service runner. The hand reader always remains available.
+export const fittings={
+  jig:['Self-cleaning die','In cards and orders a machine jams every fifth use instead of its usual cycle. Hot pieces keep for six beats.','assay','stScale',c=>c.rank('craft')>=4,'Craft 4'],
+  quick:['Short-return spring','Leap or punch again after one other beat. Both bodies on rails. In the ring, only your own fighter.','star','stSoot',c=>c.rank('lore')>=4&&c.trait('focus')>=1,'Lore 4 and focus 1'],
+  shield:['Spray casing','Shield each rail body against one steam vent per run. Cross without a burn or cargo loss.','tide','stMud',c=>c.trait('rain')>=2,'Rain 2'],
+  hand:['Stop cord','A raised hand interrupts a runner with cargo. It waits one beat in place of its programmed command.','ward','stLinen',c=>c.rank('heart')>=4,'Heart 4'],
+  link:['Signal relay','Each bell opening lasts three additional beats on shutter lines.','survey','stClay',c=>c.rank('wild')>=4&&c.trait('sight')>=1,'Wild 4 and sight 1'],
+  guild:['Guild mark','Accept a signed promise of a pocket dial instead of paying one at a client’s door. Use one paper of safe conduct per placement.','law','stPounce',c=>c.rank('guile')>=4,'Guile 4']
+}
+export function fitRail(plan,rig){
+  if(!rig)return plan
+  const p={...plan,rig}
+  if(rig==='link'&&p.line.includes('G'))p.duration=(p.duration||3)+3
+  if(rig==='jig'&&p.wear){p.wear=5;p.hot=6}
+  return p
+}
+export function gearMenu(c,add,show){
+  const f=c.f
+  for(const [id,[name,hint,k,mat,ok,need]] of Object.entries(fittings)){
+    if(f.rig===id)continue
+    if(f.fittings[id])show('rig'+id,'Fit '+name,hint,()=>{f.rig=id;c.log(hint)},'','Fittings')
+    else{
+      const easy=c.done('study:'+k)||ok(c)
+      const cost=easy?{}:c.state.bag[mat]?{[mat]:1}:null
+      add('rig'+id,'Make '+name,{group:'Fittings',hours:1,cost:cost||{},hint:hint+' Keep the fitting for reuse.',
+        disabled:cost?'':need+', the corresponding college licence or its field reagent.'},()=>{
+        f.fittings[id]=true;f.rig=id;c.log('Tay makes two shallow cuts for the clamp. '+hint)
+      })
+    }
+  }
+  if(f.rig)show('unfit','Remove the fitting','Keep it in the shed.',()=>{f.rig='';c.log('The brass pin goes back on its hook.')})
+}
 export function factory(f,id){
   const o=orders[id]
   const line='S'+f.tools+'D'
-  return {
+  return fitRail({
     name:o.name,line,limit:60,queue:'rrrr',goal:4,wear:2,recipe:{r:o.recipe},
     starts:f.pair?[1,1]:[1],task:'Quota '+o.need+' of 4 · '+[...o.recipe].join(' → ')+'. Every second use jams a tool. Ring to clear it. Press hot iron within four beats. A and B can pass each other. A takes first.',
     tip:'Put jam and fit rules before walking. Tools work on either trip. Rearrange heads on the floor, or program a return pass. Jams belong to the line, not the individual body.',
     story:o.desc
-  }
+  },f.rig)
 }
 export const railPass=(s,p)=>s.give>=(p.goal||0)&&(!p.pass||p.pass(s))

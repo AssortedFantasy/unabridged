@@ -49,6 +49,17 @@ At the end of a run, you can teach Wool from A’s examples, including mistakes.
 
 A student at [the School of Cases](words.md) can lend Wool a voice. Evidence from [Little Sunday](loop.md) lets you request the payroll annex at the Meridian. Both have local alternatives in the House of Shares.
 
+### Reusable fittings
+
+After the first card, **Fit the runner** at Tay’s shed. A fitting can be made with the listed field skill, a corresponding [Western College](study.md) licence or one of that discipline’s reagents. Choose one at a time. Paid shifts and installed runners retain their own copies.
+
+- The self-cleaning die delays jams until the fifth operation and keeps work hot for six beats.
+- The short-return spring needs only one other beat to rewind. It also works on your own fighter.
+- The spray casing absorbs one steam burn per rail body per run.
+- The stop cord forces a loaded runner to wait when a hand goes up.
+- A signal relay extends shutter openings by three beats.
+- A guild mark lets you spend a paper of safe conduct in place of a pocket dial when assigning a runner.
+
 ## Spoilers
 
 ### First strips

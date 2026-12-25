@@ -5,7 +5,7 @@
 // Paid lines and posts advance away from home in logic/story.mjs. Cleared
 // services can install a permanent runner at inn, green, market, mine, clock.
 // Optional encounters at wdSchool and clock use words:student, loop:witness.
-import {cards,services,orders,factory,railPass} from './logic/works.mjs'
+import {cards,services,orders,factory,railPass,fittings,fitRail,gearMenu} from './logic/works.mjs'
 import {rail,railStep,railView,peek,series} from './logic/rail.mjs'
 import {rivals,ladder,boutRules,bout,senses,fight,boutView} from './logic/ring.mjs'
 import {broken,begin,editor,editScene,names,lessonSummary,teach,recordStrip,manual} from './logic/editor.mjs'
@@ -21,15 +21,15 @@ const places={
   lgRing:{name:'The Boot Ring',links:['lgYard'],desc:'A low platform chalked off into nine squares. Under the middle one a brass cup catches the blood and oil and lost teeth of a century of municipal sport.'}
 }
 const items={
-  lgHeart:{name:'Split escapement',desc:'A second pawl allows a body to refuse an order. Fit one at the House of Shares.'},
-  lgDial:{name:'Pocket dial',desc:'Install a service runner on Eight Doors Lane. Made on the Short Line.'},
-  lgReed:{name:'Blank reed',desc:'A sliver of steamed pear wood. The House of Shares uses them when seating independent runners.'}
+  lgHeart:{name:'Split escapement',tags:'metal brass tool',value:18,slot:'charm',traits:{spirit:2,focus:1},desc:'A second pawl allows a body to refuse an order. Fit one at the House of Shares.'},
+  lgDial:{name:'Pocket dial',tags:'metal glass tool',value:9,slot:'tool',traits:{focus:1,craft:1},desc:'Install a service runner on Eight Doors Lane. Made on the Short Line.'},
+  lgReed:{name:'Blank reed',tags:'wood material',value:4,desc:'A sliver of steamed pear wood. The House of Shares uses them when seating independent runners.'}
 }
 const tables={bench:cards,street:services,ring:rivals,factory:orders}
 const area={bench:'lgYard',street:'lgLane',factory:'lgLine',ring:'lgRing'}
 const atDesk=c=>c.f.site&&area[c.f.site]===c.at
 const ring=f=>f.site==='ring'
-const plan=f=>f.site==='factory'?factory(f,f.id):f.site==='street'?service(f,f.id):tables[f.site][f.id]
+const plan=f=>f.site==='factory'?factory(f,f.id):f.site==='ring'?{...rivals[f.id],rig:f.rig}:fitRail(f.site==='street'?service(f,f.id):cards[f.id],f.rig)
 const start=(f,p)=>ring(f)?bout(p):rail(p)
 const passed=(f,s,p)=>ring(f)?s.verdict===1:f.site==='factory'?s.give>=orders[f.id].need:railPass(s,p)
 const title=f=>plan(f).name
@@ -51,7 +51,7 @@ function award(c,p,s){
     f.apprentice={name:p.name,strip:s.strips[0].slice()}
     c.log('Wool has done it without borrowing your strip. The House of Shares can seat a pupil in a body with this pattern.')
   }
-  f.wins[id]={strips:s.strips.map(code=>code.slice()),best:Math.min(old?.best??Infinity,s.t-1)}
+  f.wins[id]={strips:s.strips.map(code=>code.slice()),best:Math.min(old?.best??Infinity,s.t-1),rig:f.rig||''}
   if(f.posts[id]?.failed) f.repaired[id]=true
   if(old){
     c.log((p.again||'The last passing strips are in the job book.')+' Best time · '+f.wins[id].best+' beats.')
@@ -97,7 +97,7 @@ function runView(f){
   const strips=s.strips||script(f,p)
   const coding=(s.pupil?'A · Wool’s own strip':'A · '+names[f.a])+(crew?'   B · '+names[f.b]:'')
   return [
-    p.name+' · '+lead,setting,
+    p.name+' · '+lead,setting,f.rig&&fittings[f.rig][0]+' · '+fittings[f.rig][1],
     q?boutView(s,p):railView(s,p),
     coding+'\n'+listing(strips[0]),
     s.trace.slice(-3).join('\n')
@@ -105,6 +105,7 @@ function runView(f){
 }
 function subView(f){
   switch(f.panel){
+    case 'gear':return 'One fitting at a time. '+(f.rig?'Active · '+fittings[f.rig][0]+' · '+fittings[f.rig][1]:'No active fitting.')+' Paid shifts and installed runners keep the fitting used when set up.'
     case 'tools':return 'Stops 2 to 6 · '+series(f.tools)+'\nThe hopper and dock stay fixed at 1 and 7.'
     case 'receipt':return orders[f.invoice.id].name+' · '+f.invoice.n+' delivered\n'+f.invoice.trace.join('\n')
     case 'learner':return lessonSummary(f)
@@ -173,7 +174,7 @@ export default {
   id:'logic',title:'The Short Line',guide:{at:'brass',text:'Descend to Tay’s Wheel Shed to teach an automaton, lay out a factory or challenge the mechanical boxers.'},
   places,items,tests,tick,
   init:()=>({racks:[broken.slice(),...names.slice(1).map(()=>[])],a:0,b:0,panel:'',site:'',editor:null,s:null,tools:'HPQLC',
-    filled:{},wins:{},talked:{},scouted:{},posts:{},repaired:{},memory:{},sources:{},learned:[]}),
+    filled:{},wins:{},talked:{},scouted:{},posts:{},repaired:{},memory:{},sources:{},learned:[],fittings:{},rig:''}),
   after(c,action,previous){
     if(c.at===previous.at||!Object.hasOwn(places,previous.at))return
     const f=c.f
@@ -212,11 +213,15 @@ export default {
     if(f.panel){
       show('back','Back','Return to work.',()=>{f.panel='';c.log('You close the book.')})
       if(f.panel==='tools')crane(f,c,show)
+      if(f.panel==='gear')gearMenu(c,add,show)
       return
     }
     if(atDesk(c))return desk(c,add,show)
     if(at==='lgYard'){
       choose(c,'bench',show)
+      if(f.wins.cradle)show('gear','Fit the runner','Apply field skills, college licences or reagents to a reusable fitting.',()=>{
+        f.panel='gear';c.log('Tay lays the clamps out in a line along the bench.')
+      })
       if(f.wins.cradle&&!f.story) show('why','Ask Tay where Wool came from','',()=>{
         f.story=true
         c.log('“My father, Dorr. They paid extra when he could do a job in fewer moves. One day they sat him down at the press, laid a soft piece of wood across his knees and took a copy. Mum bought a stove with the money. I put my name on the receipt. I was very proud of being able to write it.”\n\nShe fetches a box of old reeds. “I’ve found seventeen of him so far. The House of Shares is supposed to keep a count.”')

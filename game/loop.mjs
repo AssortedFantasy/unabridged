@@ -85,7 +85,19 @@ const canSee=(s,k,p)=>alive(s,k)&&loc(s,k)===p
 
 // All costs belong to the actor, except station machinery and knowledge.
 // The incoming traveler always acts first. Older reels then run in order.
-function options(f,a){
+// Expertise is checked at the time of recording. Playback inherits just
+// that action's training, never ownership of a present-day inventory item.
+function training(c){
+  const list=[]
+  if(c.done('study:survey')||c.rank('wild')>=4&&c.trait('sight')>=2)list.push('route')
+  if(c.done('study:law')||c.rank('guile')>=4&&c.trait('speech')>=2)list.push('law')
+  if(c.done('study:tide')||c.trait('sail')>=3)list.push('pipe')
+  if(c.done('study:ward')||c.rank('heart')>=4&&c.trait('warmth')>=1)list.push('ward')
+  if(c.done('study:assay')||c.rank('craft')>=4&&c.trait('might')>=2)list.push('smith')
+  if(c.done('study:star')||c.rank('lore')>=5&&c.trait('focus')>=2)list.push('hour')
+  return list
+}
+function options(f,a,trained=[]){
   const out=[], {s,knows:w}=f, {pos:p,bag}=a, {t}=s
   const now=(k)=>canSee(s,k,p)
   const add=(id,label,hint,run,why='',group='Intervene')=>out.push({id,label,hint,run,why,group})
@@ -106,6 +118,28 @@ function options(f,a){
     p:'A pair of swallows chases a crumb along the platform.',o:'The clock over the hatch ticks every other second.',h:'A copper tooth comes round again. Somebody has painted a smile on it.',y:'The ballast cracks and shifts under your feet.',m:'The trout look hopefully up the pipes.',b:'A scrap of news comes down the wire. Rain in the old capital.',r:'Below you, a lady turns a page. She has remarkably neat hair.'
   })[p],'','Station')
   if(s.lost) return [{id:'stay',label:'Wait in the shelter',hint:'See the day out.',group:'Station',run:()=>'Someone is counting the survivors again.'}]
+  if(trained.includes('route')&&['y','r'].includes(p)){
+    const dest=p==='y'?'r':'y'
+    add('walk'+dest,'Cross the truss to '+room(dest),'Read the survey marks. One beat on the service truss.',()=>{
+      a.pos=dest;return 'Old iron stairs lead down behind the semaphore. You reach '+room(dest)+' before the next change of shift.'
+    },'','Station')
+  }
+  if(trained.includes('law')&&p==='o'&&!s.fire&&!s.roll) add('writ','Obtain a certified stay','Copy the roll and prevent the fire in one beat. Venn remains free.',()=>{
+    s.roll=true;s.wet=true
+    return know('oil','You apply the court seal across the drawer. Venn puts the bottle of red oil back under his coat and insists on witnessing the copy.')
+  },'','Professional practice')
+  if(trained.includes('pipe')&&p==='b'&&!s.closed&&t<=10) add('stopcock','Reverse the drain from the signal box','Shut the intake remotely. By 08 this also saves the siding.',()=>{
+    s.closed=true;return know('water','The speaking tube carries a deep knock like a door going shut. Across the yard the waste wheel stops.')
+  },'','Professional practice')
+  if(trained.includes('ward')&&p==='p'&&t<=13&&!s.fetch&&!s.sent) add('runner','Put Fig on the relief list','Assign a reserved place with Ro on the platform.',()=>{
+    s.fetch=true;return know('gust','The relief list is the only list from which management cannot take names for the roof. Ro folds it and puts it in the breast of her dress.')
+  },'','Professional practice')
+  if(trained.includes('smith')&&p==='h'&&t<16&&!s.ready) add('caliper','Fit an extension to the brake','Prime the brake. A single pull now suffices at 16.',()=>{
+    s.lever=true;s.ready=true;return know('brake','You measure a spare axle and seat its tapered end in the yoke. Twice the arm, half the pull. There is barely room in the shed for the other end.')
+  },'','Professional practice')
+  if(trained.includes('hour')&&['m','r'].includes(p)&&t===10) add('timed','Set a timed service bell','Wind the local bell to ring by itself on beat 11. You still need a second bell.',()=>{
+    s.timer=p;return know('bell','You set the striker a little early to allow for the length of the wire.')
+  },'','Professional practice')
   for(const [id,label] of Object.entries(tools)){
     if(s.items[id]===p) add('take'+id,'Take the '+label,({line:'Secure the well or the roof.',fuse:'Repair the signal after sabotage.',die:'Authorize an evacuation or send a certified errand.'})[id],()=>{
       bag.push(id); s.items[id]=''; return 'The '+label+' goes into your coat.'
@@ -139,7 +173,7 @@ function options(f,a){
     if(!s.sent&&!s.fetch&&t<=13) talk('K','send','Give Fig a sealed telegram','Keep Fig in the box. At 16 the child can hold a working signal.',()=>{
       s.sent=true
       return know('flag','Fig runs off, counting the short and long strokes of the white train’s call on the buttons of a sleeve.')
-    },no('die'))
+    },f.pass?'':no('die'))
   }
   if(now('R')){
     q('R',t>=11?'edie':'ferries',t>=11?'“Did a stint in the field hospital. The little girl with the broken leg used to drink from the spout of the pot. We called her Teacup. Saw her go by in the lift just this morning.”':'“When there’s a fire we go out by the luggage road. I know the way. The guard ties the gates at two.”')
@@ -148,7 +182,7 @@ function options(f,a){
     },!w.gust?'Find out what Fig plans to do.':'')
     if(p==='p'&&!s.evac&&t<14) talk('R','evac','Lead the passengers out','Ro can clear the hall before the trains meet. Neither train has a crew.',()=>{
       s.evac=true; return 'Ro hands out buns. The last bun is for a man who wanted to go back for his dog. It turns out the dog was first in line.'
-    },!w.run&&!bag.includes('die')?'See the danger for yourself first or bring the seal.':'')
+    },!w.run&&!bag.includes('die')&&!f.pass?'See the danger for yourself first or bring the seal.':'')
   }
   if(now('P')){
     if(s.caught) q('P','fire','Pearl empties the inspector’s pockets. Red lamp oil. A little pair of fuse pullers. A square key for the points.')
@@ -283,7 +317,7 @@ function events(c){
       else news(s.helper?'From the safety of the brake house Ivo watches the sluice paddle fall.':s.closed?'In the dry well Ivo catches a trout and puts it in a jar for his son.':'The line snaps tight. Ivo climbs out of the well and lies still for a long time.')
       break
     case 11:
-      s.lift=s.chimer===11&&s.chimem===11
+      s.lift=(s.chimer===11||s.timer==='r')&&(s.chimem===11||s.timer==='m')
       news(s.lift?'A glass lift pushed up on a pillar of steam. There is a girl inside in a hospital gown. Get her out on the platform by 15.':'The practice whistle rises. In the space between the trains a little glass box slides by, occupied by a single girl.',s.lift?'edie':'bell')
       break
     case 12:
@@ -303,7 +337,7 @@ function events(c){
       }else news('The rails start to sing. Next beat, stop at least one train.','run')
       break
     case 16:{
-      const hands=s.hand+(s.helper?1:0)
+      const hands=s.hand+(s.helper?1:0)+(s.lever?1:0)
       s.red=s.ready&&hands>=2?'held':s.divert?s.flood?'wreck':'pit':'through'
       s.white=s.flag||((s.sent||s.beam)&&s.lamp)?'held':'through'
       s.crash=s.white==='through'&&s.red==='through'
@@ -322,15 +356,16 @@ function events(c){
 }
 function beat(c,id){
   const f=c.f, s=f.s, a=f.live
-  const choice=options(f,a).find(x=>x.id===id)
-  f.log.push({id,p:a.pos,label:choice.label})
+  const kit=training(c)
+  const choice=options(f,a,kit).find(x=>x.id===id)
+  f.log.push({id,p:a.pos,label:choice.label,...(kit.length?{kit}:{})})
   const before=Object.keys(f.knows).length
   c.log(local(s.t)+' · '+choice.run())
   const lines=[]
   for(const ghost of f.replay){
     const m=plan(f,ghost)
     if(!m) continue
-    const alt=options(f,ghost).find(x=>x.id===m.id)
+    const alt=options(f,ghost,m.kit).find(x=>x.id===m.id)
     const prefix=holder(ghost)+' · '+room(ghost.pos)+' · '+m.label
     if(!alt||alt.why||ghost.pos!==m.p&&!m.id.startsWith('walk')){
       lines.push(prefix+' — missed. '+(ghost.pos!==m.p?'Expected at '+room(m.p)+'.':alt?.why||'Conditions have changed.'))
@@ -425,7 +460,7 @@ function status(f){
     ['Fig',s.aliveK?s.sent?'on signal':s.fetch?'safe':'on duty':'lost'],
     ['Venn',s.caught?'detained':s.ally?'allied':s.delay>s.t?'paged':'on duty'],
     ['pit',s.flood?'wet':'dry'],['points',s.divert?'divert':'straight'],['lamp',s.lamp?'lit':'out'],
-    ['brake',s.ready?'primed':'unset']
+    ['brake',s.lever?'extended':s.ready?'primed':'unset']
   ]
   return [
     'Day '+f.day+' · '+local(s.t)+' · '+room(p)+(schedule[s.t]?' · '+schedule[s.t]:''),
@@ -460,7 +495,7 @@ function controls(c,add){
     return
   }
   if(s.t<18){
-    for(const m of options(f,f.live)) add(m.id,m.label,{hours:0,group:m.group,hint:m.hint,disabled:m.why},()=>beat(c,m.id))
+    for(const m of options(f,f.live,training(c))) add(m.id,m.label,{hours:0,group:m.group,hint:m.hint,disabled:m.why},()=>beat(c,m.id))
     menu('skip','Wait until '+local(s.t<11?11:s.t<16?16:18),()=>{
       const stop=s.t<11?11:s.t<16?16:18
       while(s.t<stop) beat(c,'stay')
@@ -515,10 +550,11 @@ const roof=loop('walky helper walkp walkr flags strike walkp rescue walko walkh 
 const together=[route,accounts,'loop:keep',well,'loop:keep',roof,loop('keep walkb skip skip stay return')]
 export default {
   id:'loop',title:'The last day of Little Sunday',
+  guide:{at:'clock',text:'Board the last train to Little Sunday and work beside your earlier selves to avert a collision.'},
   places:{lpStation:{name:'Little Sunday',links:[],desc:'Only station actions move the local clock. Each takes one beat. Stop either train at 16:00 or get the passengers out. A recording can repeat your work tomorrow morning.'}},
   items:{
-    lpPunch:{name:'Little Sunday ticket punch',desc:'Step between the Meridian and Saint Orra’s Keep.'},
-    lpHours:{name:'Vial of levy hours',desc:'A whole winter of other people’s time. Spend at the Meridian.'}
+    lpPunch:{name:'Little Sunday ticket punch',slot:'tool',tags:'metal tool brass',traits:{speed:1,focus:1},value:15,desc:'Step between the Meridian and Saint Orra’s Keep.'},
+    lpHours:{name:'Vial of levy hours',slot:'charm',tags:'glass charm',traits:{spirit:2},value:21,desc:'A whole winter of other people’s time. Spend at the Meridian.'}
   },
   init:()=>({day:0,knows:{},tapes:[],misses:0}),
   scene(c){
@@ -534,7 +570,12 @@ export default {
   actions(c,add){
     const f=c.f
     if(f.end){onward(c,add);return}
-    if(c.at==='clock') add('board',f.day?'Return to Little Sunday':'Board the last train to Little Sunday',{hint:'Live a station’s last day. You can pause or restart at any time.',hours:f.day?0:1},()=>resume(c))
+    if(c.at==='clock'){
+      if(!f.pass&&c.state.bag.stSheet) add('pass','Register a permanent traffic order',{cost:{stSheet:1},hint:'Replaces the seal for evacuations and Fig’s telegrams in all future attempts.'},()=>{
+        f.pass=true;c.log('They nail your letter under the station clock. A narrow service order, good on the day specified. The date never changes.')
+      })
+      add('board',f.day?'Return to Little Sunday':'Board the last train to Little Sunday',{hint:'Live a station’s last day. You can pause or restart at any time.',hours:f.day?0:1},()=>resume(c))
+    }
     if(c.at==='lpStation') controls(c,add)
   },
   journal(c){

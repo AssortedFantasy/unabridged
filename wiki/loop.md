@@ -33,6 +33,19 @@ Keep up to four recordings. Review them any time. At 06:00 you can mute, restore
 
 A student of [the School of Cases](words.md) can lift water out of the pit and light a stripped lamp. Graduates supply both pulls on a primed brake. Evidence from the station can open a payroll annex for [Tay’s wheel shed](logic.md).
 
+### Professional practice
+
+Each [Western College](study.md) licence opens a technique. You can also qualify with the listed skills and traits. A recording remembers its training on each beat. Bring a paper of safe conduct to the Meridian to register a permanent traffic order. You can then evacuate or send Fig to the box without the seal.
+
+| Licence | Alternative | Action |
+| --- | --- | --- |
+| Land measure | Wild 4 and sight 2 | Cross directly between Points and the roof. |
+| Diplomatic | Guile 4 and speech 2 | In Accounts, copy the roll and prevent the fire together. |
+| Hydraulics | Sail 3 | Shut the intake from the signal box by 10:00. |
+| Household physic | Heart 4 and warmth 1 | Put Fig on the relief list at the platform by 13:00. |
+| The mineral art | Craft 4 and might 2 | Fit an extension before 16:00 to prime the brake and operate it with one pull. |
+| The sidereal tables | Lore 5 and focus 2 | At 10:00 set a bell to ring at 11:00. The timer can hold one location. |
+
 ## Spoilers
 
 ### A way out on your own

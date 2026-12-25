@@ -25,7 +25,8 @@ const hall = ['wdSchool','wdFlake']
 const school = c => hall.includes(c.at)
 const onPaper = c => c.at==='wdExam'
 const remote = c => Object.hasOwn(first,c.at)
-const subjects = c => onPaper(c) ? paper : ['quill','snow','bell','stove', ...remote(c)?[c.at]:[]]
+const pinned = c => c.f.pin && c.wears('wdQuill')
+const subjects = c => onPaper(c) ? paper : ['quill','snow','bell','stove', ...remote(c)?[c.at]:[], ...pinned(c)&&c.f.pin!==c.at?[c.f.pin]:[]]
 const board = c => onPaper(c) ? c.f.sheet : c.f.bank
 const line = (id,row) => name[id]+' '+row.join('/')
 const register = c => 'Heat / weight / voice (0–6) · '+subjects(c).map(id=>line(id,board(c)[id])).join(' · ')
@@ -38,9 +39,10 @@ const delta = (i,a,b,v) => {
     case 'half': n=Math.floor(a[i]/2); break
     case 'trade': n=a[i]-b[i]; break
     case 'turn': x[i]--; y[j]++; break
+    case 'unwind': x[i]--; y[(i+2)%3]++; break
     case 'choir': for(let k=0;k<3;k++){ x[k]--; y[k]++ } break
   }
-  if(v!=='turn' && v!=='choir'){ x[i]-=n; y[i]+=n }
+  if(!['turn','choir','unwind'].includes(v)){ x[i]-=n; y[i]+=n }
   if(!n || [...x,...y].some(q=>q<0||q>6)) return null
   return [x,y]
 }
@@ -60,7 +62,7 @@ const balanced = f => paper.every(id=>f.sheet[id].every(q=>q===2))
 function write(c,add){
   const f=c.f, exam=onPaper(c), grid=board(c), d=f.draft
   const menu=(id,label,hint,run)=>add(id,label,{hours:0,group:'Spelling',hint},run)
-  if(!d || d.at!==c.at){
+  if(!d || d.at!==c.at||d.parts.slice(1).some(id=>!subjects(c).includes(id))){
     if(exam && (balanced(f)||f.moves>=grades[f.grade].limit)) return
     menu('start','Compose a spell',register(c),()=>{
       f.draft={at:c.at,parts:[]}
@@ -108,6 +110,8 @@ function write(c,add){
     if(f.choir) spell('choir','La · chorus','Move one of each quality together.')
 
     if(f.lark&&!exam) spell('echo','En · echo','Move one now and try again three times, every two hours.')
+    if(!exam&&f.turn&&(c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
+      spell('unwind','Ur · reverse the twist','Change one '+qualities[i]+' into one '+qualities[(i+2)%3]+'.')
   }
 }
 const field = {
@@ -124,6 +128,28 @@ const field = {
   ruin:[2,4,3,{ink:2},'Question the flag about the siege','It recites the names of the deserters. Families, pets, ranks. When it finishes, the list bleeds through the cloth into your pots.',2]
 }
 const hosts = {inn:'the inn beds',market:'the cloth hall',quay:'the ferry sheds'}
+// The lead shoe is a wearable reservoir. Pinning changes what may be named,
+// never a transfer already cast. A field object remains at its real address.
+function quill(c,add){
+  const f=c.f,q=f.bank.quill, group='Lead shoe'
+  if(onPaper(c)||!c.wears('wdQuill'))return
+  if(remote(c)&&c.at!==f.pin&&(c.done('study:survey')||c.rank('lore')>=4)){
+    const clay=!!c.state.bag.stClay
+    add('pin','Take an impression of the '+name[c.at],{group,cost:clay?{stClay:1}:{ink:1},
+      hint:'Name this object from anywhere while you wear the quill. Replaces the previous impression.'},()=>{
+      f.pin=c.at;f.draft=null
+      c.log('You press the shoe against the '+name[c.at]+'. A second set of figures appears under the first. The pressure comes through from as far away as you care to walk.')
+    })
+  }
+  if(f.pin)add('release','Wipe the impression of the '+name[f.pin],{group,hours:0,hint:'Restores the ordinary list of local nouns. Existing echoes continue.'},()=>{
+    f.pin='';f.draft=null;c.log('The second figures rub away, leaving a faint grey dust.')
+  })
+  const powders=['stScale','stMud','stPounce']
+  for(const [i,k] of powders.entries())if(c.state.bag[k]&&q[i]<6)
+    add('charge'+i,'Prime the quill with '+c.item(k).name.toLowerCase(),{group,cost:{[k]:1},hint:'Refill '+qualities[i]+' to 6.'},()=>{
+      q[i]=6;c.log('The lead absorbs the last grains. '+line('quill',q)+'.')
+    })
+}
 function outdoors(c,add){
   const f=c.f, id=c.at, row=f.bank[id]
   const [i,need,spend,reward,label,story,hours]=field[id]
@@ -297,12 +323,18 @@ const tests=[
 ]
 export default {
   id:'words',title:'The School of Cases',
+  guide:{at:'ruin',text:'Take the empty stool at the School of Cases to move heat, weight and voice between things.'},
   places:{
     wdSchool:{name:'The School of Cases',links:['ruin'],desc:'Under the broken keep wall, a class of two. A boy makes paper wings. A girl with a tuning fork watches the teacher doze. In the schoolyard a patch of snow keeps its shape in all weathers.'},
     wdFlake:{name:'Stint, on the Wrong Side of Winter',links:[],desc:c=>aftermath[c.f.end]||'A plough stands up on its end. Along the share, in the crooked script of a child with a great deal of time, someone has cut the names of all the days of the week.'},
     wdExam:{name:'The Oral Examination',links:[],desc:'A hen, an egg, a fox. Give each 2 heat, 2 weight and 2 voice. The models reset between papers. Leaving forfeits the current paper only.'}
   },
-  items:{wdQuill:{name:'Lead-shod quill',desc:'Stores heat, weight and voice. Compose spells at the school or on the main roads of Brackenford.'}},
+  items:{wdQuill:{name:'Lead-shod quill',slot:'tool',tags:'metal lead ink tool',traits:{focus:1},value:16,desc:'Wear for 1 fire, guard or speech per 3 heat, weight or voice stored. Zero weight gives 1 speed. At Lore 4 or with a survey licence, take a field impression.'}},
+  bonuses(c){
+    if(!c.f.student||!c.wears('wdQuill'))return
+    const [h,w,v]=c.f.bank.quill
+    return {fire:Math.floor(h/3),guard:Math.floor(w/3),speech:Math.floor(v/3),speed:Number(!w)}
+  },
   init:()=>({student:false,bank:Object.fromEntries(Object.entries(first).map(([id,row])=>[id,[...row]])),used:{},hosts:[],grade:0,draft:null,echo:null}),
   tests,
   scene(c){
@@ -324,13 +356,14 @@ export default {
     if(f.echo) add('stop','Silence the echo',{group:'Spelling',hours:0,hint:phrase(f.echo.p)+' · '+f.echo.left+' remaining.'},()=>{
       f.echo=null; c.log('You press your tongue to the nib. Silence.')
     })
-    if(!school(c)&&!onPaper(c)&&!remote(c)) return
+    if(!school(c)&&!onPaper(c)&&!remote(c)&&!pinned(c)) return
     write(c,add)
     if(f.draft?.at===c.at) return
+    quill(c,add)
     if(c.at==='wdSchool') lessons(c,add)
     else if(c.at==='wdFlake') village(c,add)
     else if(onPaper(c)) examination(c,add)
-    else outdoors(c,add)
+    else if(remote(c))outdoors(c,add)
   },
   tick(c,from,to){
     const f=c.f

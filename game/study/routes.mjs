@@ -14,7 +14,13 @@ const licences=[field,land,law,ward,water,iron,stars]
 const four=[field,land,law,ward,water]
 const distant=[field,land,stars,s('go:stForge shapes formmeridian mould assume go:stHall go:court book shapes gift distanceinn')]
 const set=s('go:stForge wear:knife seals cut gearknife bindsurvey grantspeed chooseroad choosestock chooseamber engrave')
+
+const gear=s('go:court go:free go:spire go:brass go:lgYard logic:join logic:trycradle logic:edit logic:top logic:testgive logic:dogive logic:close logic:run logic:leave logic:gear')
 export default [
+  {name:'Take the flag along',steps:[survey,land,s('go:court go:ruin go:wdSchool words:enter wear:wdQuill go:ruin words:pin go:court words:start words:root2 words:nounbell words:nounruin words:pour')],check:c=>c.state.flags.words.bank.ruin[2]===3&&c.trait('focus')===1},
+  {name:'Calipers on a paper strip',steps:[field,iron,s('go:court go:ruin go:pass go:high go:sky go:clock loop:board loop:walky loop:walkh loop:caliper loop:skip loop:skip loop:pull loop:stay loop:accept')],check:c=>c.done('loop:tomorrow')&&c.state.flags.loop.s.red==='held'},
+  {name:'A permanent stay',steps:[field,law,s('go:court book practice fieldlaw go:ruin go:pass go:high go:sky go:clock loop:pass loop:board loop:send loop:walko loop:writ')],check:c=>c.state.flags.loop.s.sent&&c.state.flags.loop.s.wet},
+  {name:'A die from the college',steps:[field,iron,gear,s('logic:rigjig logic:back logic:trymint logic:edit logic:top logic:testfit logic:dofit logic:close logic:run')],check:c=>c.state.flags.logic.wins.mint?.rig==='jig'},
   {name:'Fence and freeholders',steps:[survey,s('opensurvey sit rod3 east rod4 north rod3 west rod4 south attest')],check:c=>c.f.verdicts.survey==='parish'&&c.has('stStaff')&&c.trait('sight')>=2},
   {name:'The six chairs',steps:[licences,s('openlaw minor back go:stRoll vote')],check:c=>c.done('study:college')&&c.has('stRegister')&&c.f.minor==='law'},
   {name:'The carrier of the copies',steps:[licences,s('go:stRoll vote go:stHall go:court go:free book copylaw go:quay book copytide go:free go:spire go:brass book copyassay go:clock book copystar go:sun go:steppe book copysurvey go:vine go:orchard book copyward allowance')],check:c=>c.done('study:circulation')&&c.hp===c.maxHp},
