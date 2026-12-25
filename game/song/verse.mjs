@@ -1,4 +1,5 @@
 import {ports,towns,small,circles,questions,lore,seats,style,law,shortName,signs,closures,openers,description,tellingAt} from './tales.mjs'
+import {projection,trained} from '../speech/voice.mjs'
 
 const post='The telling post'
 const desk='Make a poem'
@@ -48,12 +49,17 @@ const text = d=>[
 const renown = (c,p)=>c.done('song:duel'+p)||c.done('stage:house')||c.done('song:crown')
 const old = (f,p,d)=>f.beliefs[p][d.k]
 const foreign = (f,p,d)=>ports.some((_,q)=>q!==p && law(f,q,d.k)===d.v)
+function accent(c,i){
+  if(i===0)return c.rank('heart')>=4||trained(c,1)
+  if(i===1)return projection(c)>=2||trained(c,0)
+  return c.rank('lore')>=5||trained(c,3)
+}
 function audience(c,p,d) {
   const f=c.f,table=old(f,p,d)
   const strength=Number(d.image===words(d.k,d.v).sign)+Number(foreign(f,p,d))+Number(renown(c,p))
   return table.map((v,i)=>{
     const want=2+Number(table.every(n=>n===v))+Number(f.black[p]===i)
-    const gift=(i===d.to||i===d.extra?2:0)+(d.image===style(p,i)?2:0)+strength
+    const gift=(i===d.to||i===d.extra?2:0)+(d.image===style(p,i)?2:0)+strength+Number(accent(c,i))
     return {i,want,gift,convert:gift>=want,old:v}
   })
 }
@@ -74,7 +80,10 @@ export function report(c,p) {
     const d=f.draft,t=words(d.k,d.v)
     return (d.image===undefined?'':openers[d.image][1]+'\n\n')+t.verse+'\n\n'+ring(f,p)+' Address and image each give 2. Everyone gets 1 each for using the old image ('+signs[t.sign]+'), fame here ('+(renown(c,p)?'yes':'no')+') and support abroad ('+(foreign(f,p,d)?'yes':'no')+').'
   }
-  if(f.page==='ready') return text(f.poem)+'\n\n'+forecast(c,p,f.poem)
+  if(f.page==='ready'){
+    const lifted=circles.filter((_,i)=>accent(c,i))
+    return text(f.poem)+'\n\n'+forecast(c,p,f.poem)+(lifted.length?' Training +1 · '+lifted.join(', ')+'.':'')
+  }
   if(f.page==='spread'||f.page==='send') return title(f.poem)+'\n\nA runner will carry the original pair of lines to one circle after four hours. A stolen printer’s block can reach two. No vote, no second telling. The words take root.'
   if(f.page==='cabinet') return 'Pin a poem to a comb tooth. A boy will repeat it until you need it.'
 }

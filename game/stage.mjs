@@ -3,6 +3,9 @@
 // Marks stage:company, stage:house, stage:memoir, stage:press, stage:friend0/1/2,
 // stage:<place id> (resident company), stage:commons, stage:patent or stage:wick.
 // Any milestone outside stage can be adapted. Only its title and date go into the script.
+// stage:report0..3 (a public performance of actual committee minutes).
+import {cases} from './speech/rooms.mjs'
+import {projection,trained} from './speech/voice.mjs'
 
 const mood = ['wit','grief','fire']
 const sign = ['W','G','F']
@@ -224,7 +227,16 @@ const responses = [
   ['Three hard knocks on the rail.','A shout goes up. “Go on!”','A woman takes out one hatpin and holds it like a dagger.']
 ]
 const split = str=>({notes:[+str[0],+str[1]], parts:str.slice(3).split('|')})
-const script = p=>folios[p.source]
+function reportBook(p) {
+  const q=cases[p.district],scenes=q.turns.flatMap(([who,question,answers],i)=>{
+    if(i===p.omit)return []
+    const pair='|'+question.replace(/^“|”$/g,'')+'|'+answers[p.answers[i]][2]
+    return [['02 Play the absurdity'+pair,'11 Let them hear the cost'+pair,'20 Force an admission'+pair]]
+  })
+  return {name:'As entered · '+q.title,roles:['Question','Your words'],scenes,
+    curtain:'A desk and a tin jug. The actors put on their coats in view of the audience. The clerk rises to read the minutes. '+q.open}
+}
+const script = p=>p.source==='report'?reportBook(p):folios[p.source]
 const title = p=>script(p).name+(p.deed?' — '+p.deed.title:'')
 // A few deeds supply eyewitness accounts. Other milestones use the
 // inscription and the stock lines, so new adventures work out of the box.
@@ -263,14 +275,17 @@ function couplet(p,i,k) {
 const passage = (p,i)=>couplet(p,i,p.cuts[i])
 const lines = p=>p.cuts.flatMap((_,i)=>{
   const {notes,parts}=passage(p,i)
-  return notes.map((note,k)=>({note, text:script(p).roles[k]+' — “'+parts[k+1]+'”'}))
+  return notes.map((note,k)=>{
+    const who=p.source==='report'&&!k?cases[p.district].turns[i+Number(i>=p.omit)][0]:script(p).roles[k]
+    return {note,text:who+' — “'+parts[k+1]+'”'}
+  })
 })
 const read = p=>[title(p),script(p).curtain,...lines(p).map(l=>l.text)].join('\n\n')
 const register = f=>Object.keys(f.residents)
 const success = (g,i)=>g.scores[i]>=g.targets[i]
 const wins = g=>indices.filter(i=>success(g,i))
 const low = g=>indices.reduce((a,b)=>g.scores[a]-g.targets[a]<=g.scores[b]-g.targets[b]?a:b)
-const stamp = g=>g.site===g.play.source || g.play.source==='deed'
+const stamp = g=>g.site===g.play.source || ['deed','report'].includes(g.play.source)
 const leading = f=>actors[f.actor]
 const list = c=>Object.entries(c.state.marks).filter(([k])=>!k.startsWith('stage:')).reverse()
 const group = 'The Borrowed Ladder'
@@ -286,7 +301,7 @@ function open(c) {
   const f=c.f, h=houses[c.at], play=f.play
   const g=f.live={
     site:c.at,play,actor:f.actor,beat:0,used:false,armed:false,
-    breath:3+(f.rehearsed?2:0)+(f.ruling===2?2:0)+(c.rank('heart')>=4?1:0),
+    breath:3+(f.rehearsed?2:0)+(f.ruling===2?2:0)+(c.rank('heart')>=4?1:0)+Math.min(2,projection(c)),
     scores:indices.map(i=>(f.ruling===0?1:0)+(f.invite===i?2:0)),
     wants:h.wants.map(row=>row.split('').map(Number)), targets:[...h.need], log:[]
   }
@@ -295,6 +310,7 @@ function open(c) {
   g.wants[i][j]=(g.wants[i][j]+1+c.rand(2))%3
   if(stamp(g)) g.scores=g.scores.map(n=>n+1)
   if(play.source==='trial') g.targets=g.targets.map(n=>n+2)
+  if(play.source==='report')g.targets=g.targets.map(n=>n+1)
   if(f.residents[c.at]) g.scores[g.actor]++
   f.invite=null
   f.rehearsed=false
@@ -329,6 +345,14 @@ function review(c,g) {
     c.mark('memoir','Played opposite your own monument')
     c.log('A bookseller offers you the first copy, still damp in the folds. Sell it to a different audience or put it in a cheaper edition.')
   }
+  if(n>=2&&g.play.source==='report'){
+    const k=g.play.district
+    c.mark('report','Brought the district minutes to the public stage')
+    if(c.mark('report'+k,'Read the public record of '+cases[k].title)){
+      c.log('Halfway down the aisle a man is still on his feet. “You left out the bit with '+cases[k].turns[g.play.omit][0]+'. I was there.” The clerk takes his name while the rest make room for him to sit down. You have a second record for the public examination.')
+      c.give('stageBook')
+    }
+  }
   if(success(g,g.actor) && ['inn','still','court'][g.actor]===g.site && !f.friends[g.actor]){
     f.friends[g.actor]=true
     c.mark('friend'+g.actor,'Earned '+partner.name+'’s trust')
@@ -351,10 +375,10 @@ function review(c,g) {
 function plan(g,tones) {
   const note=lines(g.play)[g.beat].note
   const natural=tones.length===1 && tones[0]===note
-  const spend=natural?0:tones.length
+  const spend=natural||g.prompt==='pass'?0:tones.length
   const hits=g.armed?[...tones,0]:tones
   const gain=indices.map(i=>hits.includes(g.wants[i][g.beat])
-    ? 2+Number(natural)+Number(g.actor===i && g.beat%2===1):0)
+    ? 2+Number(natural)+Number(g.actor===i && g.beat%2===1)+Number(g.prompt==='carry'):0)
   return {spend,gain,note}
 }
 function perform(c,tones) {
@@ -372,6 +396,7 @@ function perform(c,tones) {
   g.scores=g.scores.map((v,k)=>v+gain[k])
   g.breath-=spend
   g.armed=false
+  g.prompt=''
   g.beat++
   c.log(text)
   if(g.beat===6) review(c,g)
@@ -382,11 +407,34 @@ function stageActions(c,add) {
   if(g.site===c.at) {
     for(const tones of [[0],[1],[2],[0,1],[1,2],[2,0]]) {
       const {gain,spend}=plan(g,tones)
-      const hint=(spend?spend+' breath. ':'As written. ')+indices.map(i=>seats[i]+' +'+gain[i]).join(' · ')
+      const hint=(spend?spend+' breath. ':g.prompt==='pass'?'Free. ':'As written. ')+indices.map(i=>seats[i]+' +'+gain[i]).join(' · ')
       add('play'+tones.join(''),(g.beat%2?'Cue ':'Play ')+tones.map(i=>mood[i]).join(' over '),
         {group:act,hint,hours:0,disabled:spend>g.breath?'Short of breath':''},()=>perform(c,tones))
     }
     const actor=actors[g.actor]
+    if(!g.lesson){
+      const direct=(id,label,hint,fn)=>add(id,label,{group:'Working the house',hours:0,hint:hint+' One intervention per show.'},()=>{
+        g.lesson=true
+        fn()
+      })
+      if(c.rank('heart')>=3||trained(c,1)||c.done('heist:returned2')) direct('quiet','Wait for silence','Add 1 to every match on this line.',()=>{
+        g.prompt='carry'
+        c.log('A baby cries in the pit. You take a seat on the edge of the boards and wait. Nobody has the heart to tell the mother to go outside. When the baby has finished, you have them.')
+      })
+      if(c.rank('guile')>=3||trained(c,2)||c.done('mask:mile')) direct('pass','Pass the line down','Deliver the next line in any style for no breath.',()=>{
+        g.prompt='pass'
+        c.log('You let one of the apprentices in the front row catch you moving your lips. He fills in the missing words with considerable satisfaction.')
+      })
+      if(c.rank('lore')>=4||trained(c,3)||c.done('school:graduate')) direct('prompt','Go back to the source','All three banks now want this line as written.',()=>{
+        const l=lines(g.play)[g.beat]
+        for(const row of g.wants)row[g.beat]=l.note
+        c.log('You tell them what was happening to the person who first said these words. Somebody repeats the last bit for the people in the passage. They want to hear the line again in the original voice.')
+      })
+      if(g.beat&&!g.log.at(-1).gain.some(Boolean)&&(projection(c)||trained(c,0)))direct('throw','Call out the lost line','Reclaim a complete miss. Add 2 to every bank.',()=>{
+        g.scores=g.scores.map(n=>n+2)
+        c.log('This time the far wall throws it back. Two heads turn in the passage. You have their attention again.')
+      })
+    }
     if(!g.used&&f.friends[g.actor]) add('trick',actor.cue,{group:act,hours:0,hint:actor.reward},()=>{
       g.used=true
       if(!g.actor) g.armed=true
@@ -425,11 +473,26 @@ function backstage(c,add) {
       c.log(folios[k].curtain)
     },c.place(k).name+'. '+folios[k].curtain,'',edit)
     page('memoir','Adapt one of your deeds','deeds','Choose a deed from your journal. A true story counts as local anywhere.',edit)
+    c.state.flags.speech?.ledger?.forEach((record,district)=>{
+      if(record?.length===4)option('minutes'+district,cases[district].title,()=>{
+        f.draft={source:'report',district,answers:[...record],cuts:[],omit:0}
+        f.menu='minutes'
+        c.log('Three exchanges will fit on the bill. Choose the one to leave out. You play the questioners. Your partner will speak the very words you used at the meeting.')
+      },'Stage your own answers. Every bank needs one more favour. A successful show helps at the inquiry.','','Minutes of the day committee')
+    })
     if(register(f).length>=3&&f.ruling===null) option('trial',folios.trial.name,()=>{
       f.draft={source:'trial',cuts:[]}
       f.menu='cut'
       c.log('A writ from the tobacconist. The model city claims the rights to every paid performance in Lorn. Three resident companies have applied for a hearing by play. The magistrate will accept a verdict from two banks on the seventh stair. Your last scene will become law.')
     },'Challenge the model’s monopoly in Lorn. The last scene decides the new law.','','Public hearing')
+    return
+  }
+  if(f.menu==='minutes'){
+    cases[f.draft.district].turns.forEach(([who,q],i)=>option('omit'+i,'Omit '+(i+1)+' · '+who,()=>{
+      f.draft.omit=i
+      f.menu='cut'
+      c.log(script(f.draft).curtain)
+    },q,'',edit))
     return
   }
   if(f.menu==='deeds') {
@@ -609,9 +672,9 @@ export default {
   id:'stage',title:group,
   guide:{at:'free',text:'Found a touring company, adapt your deeds for the stage and win over six different houses.'},
   items:{
-    stageTicket:{name:'Wagon ticket',desc:'One ride to any stage. Book at the company desk.'},
-    stageMask:{name:'Speaking likeness',desc:'Repeats the last scene of the hearing in Lorn in your voice. The lips are warm.'},
-    stageBook:{name:'First edition',desc:'Your exploits in six lines. Sell a signed copy or print a cheap edition at a touring stage.'}
+    stageTicket:{name:'Wagon ticket',tags:'paper',desc:'One ride to any stage. Book at the company desk.'},
+    stageMask:{name:'Speaking likeness',slot:'head',tags:'art voice',traits:{speech:1,voice:2},desc:'Repeats the last scene of the hearing in Lorn in your voice. The lips are warm.'},
+    stageBook:{name:'First edition',slot:'tool',tags:'paper art',traits:{lore:1,voice:1},value:6,desc:'Your exploits in six lines. Sell a signed copy or print a cheap edition at a touring stage.'}
   },
   init:()=>({sources:{},residents:{},friends:[false,false,false],runs:0,menu:'',shelf:[null,null,null],actor:0,ruling:null,invite:null}),
   scene:companyScene,

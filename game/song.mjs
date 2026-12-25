@@ -8,7 +8,8 @@ import {ports,towns,views,traditionsAt,portIntro,atPort,description} from './son
 import {tell,report,gossip} from './song/verse.mjs'
 import {face,faces,flyte,duelTown} from './song/contest.mjs'
 import {bight,seaScene,sailing} from './song/ring.mjs'
-import {arrive,ashore,landScene,housing} from './song/shore.mjs'
+import {arrive,ashore,landScene,housing,shelter} from './song/shore.mjs'
+import {pledgeScene} from './song/guarantee.mjs'
 const shore = 'songCleft'
 const entry = 'songSteps'
 const title = 'The Forty Wives'
@@ -30,7 +31,23 @@ const stock = {
   songSky:['Fold of sky','Two small loops take the weight of the world. Fly from a Pith post to the Blue Stair.']
 }
 const items=Object.fromEntries(Object.entries(stock).map(([k,[name,desc]])=>[k,{name,desc}]))
+const tools={
+  songComb:['tool','bone art',{heart:1,focus:1}],
+  songConch:['offhand','shell voice',{voice:2}],
+  songBlock:['tool','wood tool',{craft:1}],
+  songRope:['back','fiber tool',{haul:2,sail:1}],
+  songTongue:['charm','metal precious voice',{speech:2,guile:1}],
+  songGaze:['charm','art',{sight:2}],
+  songQuill:['tool','feather tool',{lore:1,focus:1}],
+  songLight:['offhand','tool',{sight:1,spirit:1}],
+  songCup:['offhand','ceramic art',{heart:1,speech:1}],
+  songSky:['back','cloth',{rain:2,speed:1}]
+}
+for(const [id,[slot,tags,traits]] of Object.entries(tools))Object.assign(items[id],{slot,tags,traits})
+Object.assign(items.songPearl,{tags:'shell jewel luxury',value:4})
+Object.assign(items.songPin,{tags:'iron metal'})
 const init=()=>({
+  safety:[0,0,0,0],
   joined:false,seen:[],page:'',beliefs:ports.map((_,p)=>traditionsAt(p)),known:[[],[],[],[]],wonders:[],
   rumours:[],poems:[null,null,null],recitals:0,secret:Array(5).fill(false),friends:Array(5).fill(false),
   exposed:Array(5).fill(false),black:Array(4).fill(null),sold:Array(4).fill(false),
@@ -64,6 +81,7 @@ function action(c,add) {
   const go=(page,msg)=>{f.page=page;c.log(msg)}
   if(p>=0&&f.page) {
     if(f.page==='work') return ashore(c,add,p)
+    if(f.page==='bond') return shelter(c,add,p)
     return tell(c,add,p,go)
   }
   if(p>=0) {
@@ -74,6 +92,7 @@ function action(c,add) {
     })
   }
   ashore(c,add,p)
+  if(p>=0)shelter(c,add,p)
   flyte(c,add)
   sailing(c,add,p)
 }
@@ -82,9 +101,9 @@ function scene(c) {
   if(!f.joined) return
   if(f.match) return face(c)
   if(c.at==='songBight') return seaScene(c)
-  if(p>=0&&f.page) return f.page==='work'?description(f,p):report(c,p)
+  if(p>=0&&f.page) return f.page==='work'?description(f,p):f.page==='bond'?pledgeScene(c,p):report(c,p)
   if(p<0&&c.at!==shore)return
-  return landScene(c,p)
+  return [landScene(c,p),p>=0&&pledgeScene(c,p)].filter(Boolean).join('\n')||undefined
 }
 function journal(c){
   const f=c.f

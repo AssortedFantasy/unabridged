@@ -3,6 +3,8 @@
 // rumours do not put somebody in prison a second time.
 import {towns,ports,law,shortName} from './tales.mjs'
 import {learn,writeBelief,knows} from './verse.mjs'
+import {pledge} from './guarantee.mjs'
+export function shelter(c,add,p){return pledge(c,add,p,letGo)}
 const beach='songCleft'
 const crews=[
   {
@@ -40,6 +42,7 @@ const well='Water under water'
 const returns='On the inner beach'
 const clear = f=>f.boats.filter(b=>b.status===4).length
 const verdict = (f,p)=>{
+  if(f.safety[p]===3)return 4
   const v=law(f,p,3)
   if(v===0&&!f.inquest) return 2
   if(v===2) return 3
@@ -50,6 +53,7 @@ const forecast = (f,p)=>shortName(3,law(f,p,3))+' · '+statuses[verdict(f,p)]+'.
 function letGo(c,p) {
   const f=c.f
   f.boats[p].status=4
+  if(f.page==='bond'&&c.at===ports[p])f.page=''
   c.mark('home'+p,crews[p].ship+' came home')
   c.log(crews[p].free)
   c.xp('heart',2)

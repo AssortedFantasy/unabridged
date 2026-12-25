@@ -94,7 +94,8 @@ const school=[
 ]
 const lesson='Learn to speak'
 const outfit='Speaker’s kit'
-const use=(c,tag,fallback)=>c.tagged(tag).find(k=>k!==fallback&&!c.items[k].slot)||fallback
+const use=(c,tag,fallback)=>c.tagged(tag).find(k=>k!==fallback&&!c.items[k].slot&&
+  (c.items[k].value||Infinity)<=6&&!c.items[k].tags.includes('art'))||fallback
 const options=[
   ['speechTube',[['metal','iron'],['wood','wood']],3,'Marn shows you how to bend the lip back against the wood so you can press hard and keep speaking. You go to work between trains of carts. The first person to hear you is on the other side of the river.'],
   ['speechCoat',[['cloth','cloth'],['cloth','cloth']],2,'The last seam runs down the centre of the back. When you lift your arms it lies flat. An old woman at the door remarks that at least you won’t have to stand up in court with your shirt sticking out.'],
@@ -105,7 +106,7 @@ export function stock(c,add){
   for(const [item,list,cut,line] of options) {
     const cost={}
     for(const [tag,k] of list) {
-      const chosen=c.has(k)?k:use(c,tag,k)
+      const chosen=c.has(k,(cost[k]||0)+1)?k:use(c,tag,k)
       cost[chosen]=(cost[chosen]||0)+1
     }
     const able=c.rank('craft')>=cut

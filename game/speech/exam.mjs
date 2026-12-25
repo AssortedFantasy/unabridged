@@ -74,7 +74,8 @@ function charge(f,k){
 function support(c,k){
   const f=c.f
   return Number(f.claims[k]!==null)+Number(f.debts[k]?.state==='kept')+Number(f.visit[k])+Number(f.proofs[k])+
-    Number(f.trust[k]>=2)+Number(f.fixed[k]||f.relief[k])+Number(k===0&&f.finding==='partners')
+    Number(f.trust[k]>=2)+Number(f.fixed[k]||f.relief[k])+Number(k===0&&f.finding==='partners')+
+    Number(c.done('stage:report'+k))
 }
 function atCourt(c){return c.at==='speechInquiry'}
 const next=f=>f.examination.filter(r=>r===null)

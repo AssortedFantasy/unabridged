@@ -115,7 +115,6 @@ function agree(c,k,i){
   c.mark(resultKey[k][i],choice)
   c.xp(i===2?'guile':'heart',i===2?1:3)
   if(i!==2){
-    f.trades=true
     c.give('speechToken')
   }
   if(k===0){
@@ -132,7 +131,7 @@ function agree(c,k,i){
     f.called=true
   }
   standing(c,impact[k][i])
-  c.log(choice+'\n\n'+words+'\n\n'+detail(impact[k][i])+'. '+(i===2?'':'Committee rates are on. Pause them at the workshop.'))
+  c.log(choice+'\n\n'+words+'\n\n'+detail(impact[k][i])+'. '+(f.trades?'Committee rates are on. Pause them at the workshop.':'Activate committee rates at the workshop.'))
   if(k===3){
     for(const p of f.charter||[]) c.log(planks[p][2])
     c.log('The boy who came to put out the lamps has something else for you. A folded blue sheet, served by hand, requiring you to give an account of your actions. The hearing is at the Last Court. Four people you know very well have been summoned too.')
@@ -218,7 +217,7 @@ export function debate(c,add){
         c.log('You ask to have the implied charge struck out. “I will answer what was asked.”')
       })
     } else {
-      for(let i=0;i<2;i++) add('resolve'+i,cases[k].motions[i][0],{group:deal,hours:1,hint:logMotion(c,k,i)+' Permanent. '+detail(impact[k][i])+'. Activate committee rates.',
+      for(let i=0;i<2;i++) add('resolve'+i,cases[k].motions[i][0],{group:deal,hours:1,hint:logMotion(c,k,i)+' Permanent. '+detail(impact[k][i])+'. Rates available through the workshop.',
         disabled:enough(d,i)?'':'Win three including '+requireNames(k,i)+'.'},()=>agree(c,k,i))
     }
     intervention(c,add)

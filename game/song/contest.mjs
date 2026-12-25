@@ -1,6 +1,7 @@
 // One encounter per port, plus the woman on the far side. Each stanza
 // corresponds to a sign. The reply is chosen before the insult is finished.
 import {circles,signs,towns} from './tales.mjs'
+import {trained,projection} from '../speech/voice.mjs'
 const rivals = [
   {
     name:'Juice', rank:'the cook of the muster house', goal:8, ban:0,
@@ -206,6 +207,20 @@ export function flyte(c,add) {
   if(m) {
     if(p===m.p) {
       const opts=faces(m)
+      if(!m.returned&&m.hand.length<4&&m.hand.length>1&&(trained(c,2)||c.rank('guile')>=4||c.done('heist:returned2'))){
+        add('turn','Cut in with a question',{group:'Right of reply',hours:0,hint:'Move the last planned insult up to the present and reveal it. Once in each contest.'},()=>{
+          const j=cardNo(m)
+          m.cards.splice(j,0,m.cards.pop())
+          m.returned=true
+          m.read=true
+          c.log('“Is this going anywhere? Give us the end of it so we can find our way home.” '+r.name+' narrows both eyes. You have to ask a second time. The crowd helps.')
+        })
+      }
+      if(!m.encore&&cardNo(m)>1&&(projection(c)>0||trained(c,0)||c.done('stage:house')))add('echo','Give the back row a turn',{group:'Right of reply',hours:0,hint:'The crowd supplies an extra cheer. Once each contest.'},()=>{
+        m.pts++
+        m.encore=true
+        c.log('“Give the people in the back a chance.” You put the flat of your hand to your ear. A good honest roar from the last row. One cheer.')
+      })
       m.hand.forEach(i=>add('jab'+i,'Answer with the '+signs[i],{group,hours:0,
         hint:opts.map(k=>'Against '+signs[k]+' +'+score(i,k)).join(', ')+'. “'+r.retorts[i]+'”'},()=>play(c,m,i)))
       if(opts.length>1) add('look','Watch the lips',{group,hours:0,hint:'Find the next sign before committing to an answer.',disabled:m.looks?'':'Out of looks.'},()=>{
