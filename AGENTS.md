@@ -30,6 +30,8 @@ Assume the game will grow far beyond what any one agent can hold in context. Mak
 
 Use progressive disclosure. Keep [README.md](README.md) a short map of common tasks and commands. Link focused guides from it. Put deeper examples, exceptions and local design notes beside the systems they describe. Each layer should help someone decide what to read next without loading unrelated material. Keep one authoritative explanation for each rule. When guidance grows, compress or split it and leave a useful pointer. Do not turn the index into a changelog, file dump or list of every quest. Favor concise, actionable details that save the next author a search or a failed run.
 
+**Maintain the [player wiki](WIKI.md) alongside the game.** Each adventure owns `wiki/<moduleid>.md`. Add it when the adventure lands. When mechanics, routes, prices, rewards or outcomes change, check the relevant articles and correct stale advice in the same change. Update shared rules where they are documented and link to them. Read [the short wiki guide](wiki/WRITING.md) for format. Write for players using what they see in the game. Keep opening sections spoiler-light and put explicit solutions behind a Spoilers heading. The integration pass regenerates the index, so authors can work on separate pages without contention.
+
 ## Make correctness cheap
 
 Decide early how you'll know that players can reach the content and that their saves still work as the game grows. Let code do the repetitive checking. Here are a few approaches worth considering.

@@ -8,6 +8,7 @@ A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By bre
 
 | Task | First stop |
 | --- | --- |
+| Learn to play or document an adventure | [Player wiki](WIKI.md) · [Writing guide](wiki/WRITING.md) |
 | Understand the project | [Creative and engineering values](AGENTS.md) |
 | Find a location, item, deed or related system | [Search guide](INDEX.md) · `node find.mjs place:fen`, `node find.mjs deep` |
 | Write a branching adventure | [Short form](STORY.md) and [the opening mystery](game/key.mjs) |
