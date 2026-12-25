@@ -56,7 +56,7 @@ Only the current watch grants a benefit. Switch in port.
 
 ### The drowning list
 
-Dive at A5. Keep air equal to your depth for the ascent. On the second deck breathe under the cup, descend again, cut the pay chest free with your knife and surface. A failed ascent costs 4 health and the haul. Sell the list to the navy at A5 for 24 coin or post it at E3 for the whistle and Fenn’s services.
+Dive at A5. Keep air equal to your depth for the ascent. On the second deck breathe under the cup, descend again, cut the pay chest free with your knife and surface. Without a knife, freeing the chest takes two extra air. A failed ascent costs 4 health and the haul. You can try again. Each find, including the hinges and emerald, can only be brought up once. Sell the list to the navy at A5 for 24 coin or post it at E3 for the whistle and Fenn’s services.
 
 ### The hanging stair and the whale
 
@@ -82,7 +82,7 @@ Each rescue saves eight. One workable order is to start at the drydock.
 2. At the Wheel Yard complete the hospital cart dispatch.
 3. At E3 buy two biscuit tins. Go west, north and west to C2. Use a block and fresh hands, then tow east to Down. Check the course preview before every crossing.
 
-At the deadline, each unresolved group saves two, plus three for supplies, one for a completed witness story and one for the travelling crew posted there. The inquiry continues even after losses.
+Reach the landing by the deadline. The final leg counts, including the extra hour under tow even on the hanging stair. At the deadline, each unresolved group saves two, plus three for supplies, one for a completed witness story and one for the travelling crew posted there. The inquiry continues even after losses.
 
 ### Settlement
 

@@ -42,7 +42,7 @@ export function deliver(c){
   const a=calls[k],id=a.id
   if(bound[id]&&bound[id]!==f.p)return
   f.towline=null
-  if(id==='lifeboat'&&!active(c)){
+  if(id==='lifeboat'&&(!active(c)||c.hour>f.winter.deadline)){
     c.log('The signal comes too late. The empty boat knocks gently on the stone steps.')
     return
   }

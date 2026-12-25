@@ -27,13 +27,13 @@ export const towns={
     gear:'Assign the travelling crew here for an extra yard on each hard pull.'
   },
   lake:{
-    label:'Thimble Drydock',leader:'Mallow',job:'pump house',station:'Iron Gallery',evidence:'below:sluice',relief:'below:stretcher',
+    label:'Thimble Drydock',leader:'Tansel',job:'pump house',station:'Iron Gallery',evidence:'below:sluice',relief:'below:stretcher',
     clue:'At the Loom, clear the silt door and land the watchman’s slate.',
     order:'Open the air station beneath the Water Stair. Take the gallery watch out in the bell train and surface.',
-    filed:'The slate carries a drawing of the timbering behind the Water Stair. Where a door should be, a neat black smudge of finger marks. Mallow runs her thumb over it and looks at her thumb.',
+    filed:'The slate carries a drawing of the timbering behind the Water Stair. Where a door should be, a neat black smudge of finger marks. Tansel runs her thumb over it and looks at her thumb.',
     done:'Down the steps of the dock, eight lengths of wet blanket, eight people carried shoulder high out into the light.',
     loss:'The men in the gallery had written the hours on a board with a bit of chalk. There was an hour left to write.',
-    face:'Mallow is sewing a new heel into a boot. “I was on relief. That means you do the job when the other fellow can’t. You never see the other fellow and you know more about him than his wife.”',
+    face:'Tansel is sewing a new heel into a boot. “I was on relief. That means you do the job when the other fellow can’t. You never see the other fellow and you know more about him than his wife.”',
     history:'“The sole wears on the outside if a man is limping. I mended that pair three times. When they came back the last time the patch was clean as a whistle. Same fellow on the wage bill, mind.”',
     gear:'Assign the travelling crew here to brace the gallery and help shift loads in the caissons.'
   },
@@ -65,7 +65,7 @@ function open(c){
   c.give('sailTin',2)
   c.give('sailPatch')
   c.log('Seven winters ago, the night the roads came back, a lift carrying twenty-four rail hands vanished under the bay. This morning a second shift sent a washing basket up the old pipe. In it a note on a torn rent bill. WE HAVE FOUND THE FIRST LOT. DO NOT SEND DOWN THE COMPANY MEN.')
-  c.log('Fenn the diver, Hester from the wheel yard and Mallow from the mail boats have put up three desks. You can work in any order. No clock runs until you agree to lift the gates. Take two tins and a pitch parcel.')
+  c.log('Fenn the diver, Hester from the wheel yard and Mallow’s sister Tansel from the mail boats have put up three desks. You can work in any order. No clock runs until you agree to lift the gates. Take two tins and a pitch parcel.')
 }
 function finish(c){
   const w=c.f.winter
@@ -221,7 +221,7 @@ function tribunal(c,k,act){
     const offer={
       sea:['Endow the lifeboat shed','A storm lookout cuts squall damage by one.','The boat has no name. On the boards inside the rail are the twenty-four names of the first shift. There is still room, if anyone wants it, for the names of the second.'],
       road:['Build the drivers’ hostel','One spare and one water at the start of every rally.','The first lodger is the old woman from the Linnet. By morning she has darned every hole in the curtains and lost more than her wages at cards.'],
-      lake:['Pay for a receiver bell','First hull failure on a dive leaves you with one integrity instead.','A second bell hangs below the first. You could get a whole grown family into it. Mallow shuts the door on herself and waits half an hour by the clock before she calls it fit for use.']
+      lake:['Pay for a receiver bell','First hull failure on a dive leaves you with one integrity instead.','A second bell hangs below the first. You could get a whole grown family into it. Tansel shuts the door on herself and waits half an hour by the clock before she calls it fit for use.']
     }[k]
     act('build',offer[0],{hours:4,hint:offer[1],disabled:w.fund<12?'Needs 12 coin in the settlement box.':undefined},()=>{
       w.fund-=12

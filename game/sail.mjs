@@ -76,7 +76,6 @@ function arrive(c,p) {
   f.pattern=''
   if (ports[p]) {
     f.water=water(f)
-    deliver(c)
     c.log('You tie up at '+site(p)+'. The water jars go ashore and come back full.')
     if(!f.visits.includes(p)){
       f.visits.push(p)
@@ -96,7 +95,8 @@ function navigate(c,add){
     const leg=course(c,i)
     if(!leg) continue
     const {p,h,hit,danger,lit}=leg
-    const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':''
+    const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':
+      f.towline==='C2'&&c.hour+h>f.winter.deadline?' Arrive after the pier floods.':''
     add(headings[i][0],headings[i]+' to '+p+' · '+site(p),{group:'Set course',hours:h,
       hint:'Arrive at '+tide(c.hour+h)+' tide. '+(lit?'Use the shore lamps. ':'')+(hit?danger+' (−'+hit+' hull).':'Clear passage.')+warning,
       disabled:f.water?undefined:'Out of water. Distil a jar on deck.'},()=>{
@@ -230,12 +230,17 @@ function wreck(c,add){
         if(item==='box'){
           f.box=true
           c.log('Inside the pay chest a false bottom hides the drowning list. Every member of the crew signed for a berth knowing the ship would be scuttled. The names are all in the same hand.')
-        } else c.give(item)
+        } else {
+          if(item==='iron')f.hinges=true
+          if(item==='gem')f.emerald=true
+          c.give(item)
+        }
       }
     }
     f.bag=[]
   }
-  const dive=(id,label,cost,fn)=>add(id,label+' (−'+cost+' air)',{group:'The wreck',hours:0,disabled:f.air<cost?'Too little air':undefined},()=>{
+  const dive=(id,label,cost,fn)=>add(id,label+' (−'+cost+' air)',{group:'The wreck',hours:0,disabled:f.air<cost?'Too little air':undefined,
+    hint:id==='deep'?'Leave '+(f.depth+1)+' air for the ascent.':(id==='box'&&!c.has('knife')?'A knife saves two air. ':'')+(f.air-cost<f.depth?'Too little air to surface with the haul.':'Enough air to surface.')},()=>{
     f.air-=cost
     fn()
     if(!f.air) surface()
@@ -243,9 +248,9 @@ function wreck(c,add){
   add('up','Surface',{group:'The wreck',hours:0,hint:f.air>=f.depth?'Carry everything up.':'Lose the haul and take 4 damage.'},surface)
   if(f.depth<3) dive('deep','Descend one deck',1,()=>{
     f.depth++
-    c.log(f.depth===2?'The gun deck. An upturned cup as wide as a cartwheel holds a dwindling bubble.':'The counting room. A pay chest lies in a tangle of old net.')
+    c.log(f.depth===2?'The gun deck. An upturned cup as wide as a cartwheel holds a dwindling bubble.':f.box?'The counting room. The net you cut hangs loose against the wall.':'The counting room. A pay chest lies in a tangle of old net.')
   })
-  if(f.depth===1&&!f.bag.includes('iron')) dive('iron','Pry loose two hinges',1,()=>{
+  if(f.depth===1&&!f.hinges&&!f.bag.includes('iron')) dive('iron','Pry loose two hinges',1,()=>{
     f.bag.push('iron','iron')
     c.log('One breaks loose with a shriek, the second with only a little squeal.')
   })
@@ -258,7 +263,7 @@ function wreck(c,add){
     f.bag.push('box')
     c.log('You slip the sling about your neck. The light above is no bigger than a penny.')
   })
-  if(f.depth===3&&!f.bag.includes('gem')) dive('glass','Pick out an emerald',3,()=>{
+  if(f.depth===3&&!f.emerald&&!f.bag.includes('gem')) dive('glass','Pick out an emerald',3,()=>{
     f.bag.push('gem')
     c.log('The purser wore it in his good ear.')
   })
@@ -300,12 +305,13 @@ function island(c,add){
     })
   }
   if(p==='A5'){
-    act('dive','Dive through the inn floor',{hint:'Five air, +2 with Fenn, +1 at low tide. Each deck costs one air to ascend.'},()=>{
+    const remaining=[!f.hinges&&'iron hinges',!f.box&&'pay chest',!f.emerald&&'emerald'].filter(Boolean)
+    if(remaining.length)act('dive','Dive through the inn floor',{hint:'Five air, +2 with Fenn, +1 at low tide. Each deck costs one air to ascend. Still below · '+remaining.join(', ')+'.'},()=>{
       f.air=5+(f.mate==='diver'?2:0)+(tide(c.hour)==='low'?1:0)
       f.depth=1
       f.bubble=false
       f.bag=[]
-      c.log('Down through the trap. Your line snags briefly on the hinges of the wine locker.')
+      c.log(f.hinges?'Down through the trap. The wine locker has lost its door.':'Down through the trap. Your line snags briefly on the hinges of the wine locker.')
     })
     if(!f.crew.includes('diver')) act('fenn','Equip Fenn for the voyage',{cost:{iron:2},hint:crew.diver[1]},()=>{
       c.log('Fenn straps the iron to her heels. “Can’t seem to sink any more. Must be the beer.”')
@@ -338,7 +344,7 @@ function island(c,add){
         c.log('Three sour notes. The stair kicks your hand away.')
       } else c.log('The sound hangs in the air. '+f.pattern)
     })
-    else for(const key of names) if(f.visits.includes(key)) add('pull'+key,'Draw near '+site(key),{group:'Hanging stair',hint:'One way to a surveyed landing.'},()=>{
+    else for(const key of names) if(f.visits.includes(key)) add('pull'+key,'Draw near '+site(key),{group:'Hanging stair',hint:'One way to a surveyed landing.'+(f.towline?' The tow adds one hour.':''),hours:f.towline?2:1},()=>{
       c.log('The island skims across its own reflection.')
       arrive(c,key)
     })
@@ -412,7 +418,7 @@ export default {
     if(c.at!=='sailDeck') return
     const f=c.f
     if(f.line)return lineText(c)
-    if(f.air) return 'Bag holds '+(f.bag.join(', ')||'nothing')+'.'
+    if(f.air) return 'Bag holds '+(f.bag.map(k=>k==='box'?'pay chest':c.item(k).name.toLowerCase()).join(', ')||'nothing')+'.'
     return (f.towline?lineText(c)+'\n':'')+f.p+' · Hull '+f.hull+'/'+capacity(f)+' · Water '+f.water+'/'+water(f)+' · Hold '+f.hold.length+'/'+(f.rack?5:3)+(f.mate?' · '+crew[f.mate][0]:'')+(f.brace?' · storm watch':'')+(f.reach?' · short reach':'')+
       '\n\nWind toward '+headings[wind(c.hour)].toLowerCase()+' · '+tide(c.hour)+' tide. Both turn in '+(3-c.hour%3)+'h. One water per leg, refill at any port.'+
       '\n\nWest to east, rows from north. '+names.slice().sort().map(p=>p+' '+site(p)).join(' · ')+' · C3 The Navel.'
@@ -435,7 +441,16 @@ export default {
     navigate(c,add)
     freight(c,add)
   },
-  after(c){settle(c)},
+  after(c){
+    const f=c.f
+    // A rescue counts on arrival, after the full crossing and before the flood.
+    if(c.at==='sailDeck'&&f.towline&&ports[f.p])deliver(c)
+    settle(c)
+    if(f.winter.stage===3&&(f.line?.from==='C2'||f.towline==='C2')){
+      f.line=f.towline=null
+      c.log('The flood takes the pier. The empty line comes back over the wheel.')
+    }
+  },
   tick(c,from,to){
     if(Math.floor(from/24)!==Math.floor(to/24)) c.f.fished=[]
   },
@@ -469,7 +484,8 @@ export default {
       run('load W W S W S S sellD2 yard load E E N N E E sellA5 land')
     ],check:c=>c.done('sail:circuit')&&c.done('sail:charted')&&c.at==='coast'},
     {name:'loss at sea',steps:[board,crossing,run('E E S flotilla load N N N')],check:c=>c.at==='coast'&&!c.f.hold.length&&c.hp===15},
-    {name:'diving bells',steps:[board,run('S S W W W W dive iron up fenn dive deep air deep glass up')],check:c=>c.has('gem')&&c.f.mate==='diver'},
+    {name:'diving bells',steps:[board,run('S S W W W W dive iron up fenn dive deep air deep glass up')],check:c=>c.has('gem')&&c.f.mate==='diver'&&c.f.hinges&&c.f.emerald},
+    {name:'retrieve a dropped stone',steps:[board,run('S S W W W W dive deep deep glass'),c=>c.f.air?'sail:up':'wait',run('dive deep air deep glass up')],check:c=>c.hp===16&&c.has('gem')&&c.f.emerald},
     {name:'lost salvage',steps:[board,run('S S W W W W dive deep deep glass'),c=>c.f.air?'sail:up':'wait'],check:c=>c.hp===16&&!c.has('gem')},
     {name:'express',steps:[board,run('load load load W N N W W sellE3')],check:c=>c.count('coin')===27},
     {name:'brood',steps:[board,run('W N egg E S S S hatch')],check:c=>c.f.mate==='gull'},

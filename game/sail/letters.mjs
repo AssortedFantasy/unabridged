@@ -15,7 +15,7 @@ const families=[
     work:'She was engaged at nineteen. You sit for the better part of the afternoon to hear the story of the engagement, and a very good story it is.'},
   {from:'lake',to:'still',title:'A book for the tallymen',who:'The brothers Pullet',
     tags:['paper','pigment','ink','dye'],stock:'ink',skill:'lore',bonus:'sailFlare',
-    take:'The ports have three different ways of spelling the same name. Mallow has pricked through the pages with a sharp pin where two entries agree. She will not close a case for the sake of a letter.',
+    take:'The ports have three different ways of spelling the same name. Tansel has pricked through the pages with a sharp pin where two entries agree. She will not close a case for the sake of a letter.',
     give:'The brothers write the three names out on separate scraps of paper. There are two distinct men. One of them is fairly well and would like his pension back.',
     work:'The village index is a nest of paper twists. You begin at the tail end of the name, where the spellings agree.'},
   {from:'lake',to:'mine',title:'The survivor’s lamp',who:'Old Well',
