@@ -4,7 +4,7 @@
 // The little moons each run on a separate clock. Only turning one ages its reef.
 // below:sluice and below:stretcher advance the Short Rope inquiry. below:isla
 // and below:engine are permanent support for landship dispatches.
-import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges} from './below/iron.mjs'
+import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges,landTrain,trainHint} from './below/iron.mjs'
 const yards='belowSlip'
 const hulls={
   cup:['The Teacup',10,4,2,'Blue porcelain. You sit cross-legged, painted dragons swimming up your shins.'],
@@ -254,7 +254,7 @@ function helm(c,add){
         }
       })
   }
-  add('home','Surface with the catch',{group:'Helm',hours:back,disabled:back>f.air?'Too little air. Look for a vent or drop the keel.':undefined},()=>{
+  add('home','Surface with the catch',{group:'Helm',hours:back,hint:trainHint(c,back),disabled:back>f.air?'Too little air. Look for a vent or drop the keel.':undefined},()=>{
     f.air-=back
     land(c)
   })
@@ -661,6 +661,7 @@ export default {
     reef(c,add)
   },
   tick:elapsed,
+  after:landTrain,
   defeat(c,at){
     if(!all.some(k=>place(k)===at))return
     const f=c.f

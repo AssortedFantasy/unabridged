@@ -99,17 +99,38 @@ function accessible(c,k){
   if(k==='Cloud')return c.done('below:beds')||c.done('wheel:locate')
   return k==='Chime'
 }
+// The bell train arrives after the ascent. Other adventures can shorten
+// or lengthen this action, so settle on the actual clock before sail:after.
+export function landTrain(c){
+  if(!c.f.returningTrain)return
+  delete c.f.returningTrain
+  if(!active(c)||c.hour>district(c).deadline){
+    c.log('The flood overtakes the line. You land a train of empty bells, each half full of water.')
+    return
+  }
+  const d=doors.Dam
+  if(!c.mark(d.id,'Recovered '+d.loot+' from '+d.title))return
+  c.log(d.back)
+  c.xp('heart',3)
+  c.give('belowSeal')
+}
+export function trainHint(c,back){
+  if(!c.f.payload.includes('Dam'))return ''
+  if(!active(c))return 'The flood has already reached the bell train.'
+  const left=district(c).deadline-c.hour
+  return 'Bell train · '+left+'h to land.'+(back>left?' A normal ascent will arrive too late.':'')
+}
 export function opened(c){
   const f=c.f
   for(const k of f.payload||[]){
     const d=doors[k]
-    if(k==='Dam'&&!active(c)){
-      c.log('You land a train of empty bells, each half full of water.')
+    if(k==='Dam'){
+      f.returningTrain=true
       continue
     }
     if(!c.mark(d.id,'Recovered '+d.loot+' from '+d.title))continue
     c.log(d.back)
-    c.xp(k==='Dam'?'heart':'craft',3)
+    c.xp('craft',3)
     if(k==='Loom')c.give('belowChalk')
     if(k==='Chime')c.give('belowPay')
     if(k==='Cloud'){
@@ -117,7 +138,6 @@ export function opened(c){
       c.give('belowApron')
       c.log('The engine’s counterweight holds open a passage from the Loom to the Undersky. The road teams can now use the old flywheel on the cutting.')
     }
-    if(k==='Dam')c.give('belowSeal')
   }
   if(f.job==='study'&&f.roll.length){
     c.give('ink',Math.ceil(f.roll.length/2))

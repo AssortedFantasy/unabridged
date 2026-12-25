@@ -91,4 +91,4 @@ Clearing the dormitory or recovering the tally office papers opens the down engi
 
 For the winter search, assign the travelling crew to the lake or first tow the empty lighter to unlock the steam feed. At the Loom, dock at the silt door. Admit two on the left, borrow steam on the right and drain one. Open the first seal. Borrow steam, pass one right and drain one. Open, take the slate and surface.
 
-After raising the gates, reach the Water Stair and dock at Iron Gallery. Admit two, borrow steam and drain one. Open the seal. Pass one right and open again. Take the bell train and surface. Leave enough time for the [other two rescues](sail.md).
+After raising the gates, reach the Water Stair and dock at Iron Gallery. Admit two, borrow steam and drain one. Open the seal. Pass one right and open again. Take the bell train and surface. **Finish the ascent by the deadline** or the flood takes the train. From here allow two hours, one with a cork rocket. Leave enough time for the [other two rescues](sail.md).
