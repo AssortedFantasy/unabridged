@@ -148,14 +148,20 @@ const techniques=[
   ['ledger','Trace the households','lore'],
   ['refuge','Find beds for strangers','heart'],
 ]
+const professions={
+  track:['wolf','oracle','ford'],listen:['palm','salt','oath'],
+  rear:['ward','edge','bear'],sling:['join','clock','waste'],
+  ledger:['folio','glass','barter'],refuge:['hand','house','field'],
+}
 function field(c,add,r){
   const site=places[r.at],group='Personal contribution'
   function mark(skill){
     r.visited=true;r.field.push(skill)
   }
   for(const [id,label,key] of techniques){
-    const m=manuals[id],n=grade(c,m),value=2+n.tier+Number(n.points>=8)+Number(n.points>=14)
-    add('work'+id,label,{group,hours:2,hint:'+'+value+' '+stations[m.station]+'. '+key+' and '+m.uses.join(', ')+'. Once per technique.',
+    const trade=professions[id].includes(c.job)
+    const m=manuals[id],n=grade(c,m),value=2+n.tier+Number(n.points>=8)+Number(n.points>=14)+(trade?2:0)
+    add('work'+id,label,{group,hours:trade?1:2,hint:'+'+value+' '+stations[m.station]+'. '+key+' and '+m.uses.join(', ')+'. Once per technique.'+(trade?' Your calling adds 2 work and saves 1h.':''),
       disabled:r.field.includes(key)?'Already done':''},()=>{
       mark(key);c.xp(key,2);effort(c,m.station,value,m.line)
     })

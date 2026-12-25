@@ -50,6 +50,8 @@ Collect pay in **House reports and service awards**. After 24 hours, fund recons
 
 ## Connections
 
+Your [past](path.md) can give one of the three founders enough trust to ask a favour as soon as you join. Each calling improves one field technique by 2 work and saves an hour. With 20 deeds, the council sends a set of court seals when you sign. At 30, every applicant except Lark will join without further proof.
+
 The [Six Boards Cup](lists.md), [Mount Tod](crag.md) and [West Bank Library](library.md) can bring specialists to your door early. Bring trophies such as the champion’s sword, [Sir Pim’s cloak](key.md) or a [stage mask](stage.md) to the equipment bench for free gear. You keep the originals. The [surveyor’s chain](atlas.md) lets you bypass locks.
 
 Check the [weather](weather.md) at the destination. Local allies work every watch. For example, organised workers from the [silk mill](silk.md) help carry people through fire, and the [winter station](winter.md) offers shelter on the ice. Service awards recognise on-site work with the same skill at three calls. A related deed elsewhere can count for two.

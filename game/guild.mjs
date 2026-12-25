@@ -7,7 +7,7 @@
 // Timed relief calls use public places in guild/calls.mjs. Cross-game
 // marks and awards documented in guild/rebuild.mjs. Kit: guild/kit.mjs.
 import {hall,field,gear,named,link,list,sites,rooms} from './guild/common.mjs'
-import {sign,dossier,roadHint,hiring,roll,camp,modify,after as partner} from './guild/company.mjs'
+import {sign,doorstep,dossier,roadHint,hiring,roll,camp,modify,after as partner} from './guild/company.mjs'
 import {plans,plan,equipment,chairs,council,home,laws} from './guild/house.mjs'
 import {lands,offices,decide} from './guild/countries.mjs'
 import {boardLine,board,ordersText,orders,write,tick,tracking} from './guild/office.mjs'
@@ -33,7 +33,7 @@ function scene(c){
   if(c.at===field)return reachText(c)
   if(c.at!==hall)return c.f.wire&&c.f.watch?watchText(c):undefined
   const f=c.f
-  if(!f.joined)return 'Avice, the housekeeper, is going through the contents of a red book. “Needed. One honest adventurer. Duties include letters, wages, expeditions and the choice of a new roof. No subscription.”'
+  if(!f.joined)return [doorstep(c),'Avice, the housekeeper, is going through the contents of a red book. “Needed. One honest adventurer. Duties include letters, wages, expeditions and the choice of a new roof. No subscription.”'].filter(Boolean).join('\n\n')
   if(aidPages.includes(f.page))return aidText(c)
   const line=[boardLine(c),notice(c)].filter(Boolean).join('\n')
   switch(f.page){

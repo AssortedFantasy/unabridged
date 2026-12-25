@@ -114,14 +114,37 @@ function recruit(c,k){
   f.people[k]={v:[...h.v],bond:0,until:0,kit:'',jobs:0,lead:0,errand:false,end:0}
   c.log(h.intro+'\n\n'+k+' hangs a cup over the stove.')
 }
+const former={
+  field:['Moss','Moss recognises the telltale black stains on your old coat. “Had that rain three counties over. We lived on what we caught. I’ll show you.”'],
+  mill:['Ione','Ione knew the old millwright. “Always showed us the vice the young one made. So you’re the young one.”'],
+  chart:['Ione','Ione unfolds the sheet of the atlas that made you leave home. There’s a hand-drawn network of drains running out from the little comma. “I’ve a few additions.”'],
+  court:['Noll','“You sang at that wedding. My niece was there.” Noll sings the first few lines quite tunefully, holding his place in the song on the fingers of his hand.'],
+  siege:['Noll','Noll heard the same drums you did, on the far side of the wall. You lift your cups to the ones who had no spring.'],
+  cell:['Moss','“I saw what they did to you. Tried to get through to you but when I got there someone had done it already.” Moss takes the chair beside yours.'],
+}
+export function doorstep(c){
+  const k=former[c.past]?.[0]
+  if(c.fame>=20)return 'Avice sends a runner to clear the stair. “'+c.name+' needs to get through.” Someone higher up starts telling the story of '+Object.values(c.state.marks).at(-1).title+'.'
+  if(k)return k+' catches your eye. There’s something familiar about that face.'
+  return ''
+}
 export function sign(c){
   c.f.joined=true
   for(const k of ids.slice(0,3))recruit(c,k)
+  if(former[c.past]){
+    const [k,line]=former[c.past]
+    bond(c,k,2);c.log(line+' '+k+' will already trust you with a private errand.')
+  }
+  if(c.fame>=20){
+    c.f.rail.push('seal')
+    c.log('The council has sent over a full set of court seals, addressed to '+c.name+' personally. They’re on the peg rail.')
+  }
   c.mark('signed','Took the red book at the Adventurers’ Guild')
   c.log('“You’ve a hand fit to write a letter home,” says Avice. “That’ll serve.” She passes you the red book, the key to the old brewery and a stack of bills. Three cups already hung. Plenty of room for yours.\n\nTry the contract board. Pick a captain and up to two others. The parish pays expenses on your first run. For company on the road instead, choose a name on the roll.')
 }
 function recruitRule(c,id){
   const f=c.f
+  if(c.fame>=30&&id!=='Lark')return ''
   switch(id){
     case 'Rueben':return c.rank('heart')>=2||f.wins||famous(c,'stage:company','bar:admitted')?'':'One success or Heart 2'
     case 'Quince':return c.rank('wild')>=2||f.wins>=2||c.done('hunt:first')?'':'Two successes or Wild 2'
