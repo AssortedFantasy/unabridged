@@ -47,19 +47,19 @@ const zeros = n=>seq(n,()=>0)
 export const init = ()=>({
   joined:false, menu:'', focus:0, shift:0, season:0, sky:0, peak:0, cash:0, debt:0, spends:[],
   pockets:citizens.map(x=>x[2]), order:seq(12,i=>i), trust:zeros(12), paths:zeros(12), asked:zeros(12),
-  tips:zeros(12), cases:zeros(12), proof:zeros(12), dirty:zeros(12),
+  tips:zeros(12), cases:zeros(12), proof:zeros(12),
   deeds:seq(6,()=>-1), mode:zeros(6), improvements:zeros(6), list:0, paid:0, auction:null,
   cover:seq(12,()=>null), rescued:0, loans:zeros(12), places:zeros(6), accounts:[],
-  permits:zeros(3), mastery:zeros(3), records:zeros(3), wins:0, faces:0,
-  job:null, soap:0, washed:0, route:0, styles:[], press:0, saloon:null, secrets:0,
-  laws:zeros(6), motion:-1, proxies:zeros(12), ballot:0, charter:false, reign:0,
+  permits:zeros(3), mastery:zeros(3), records:zeros(3), wins:0,
+  job:null, washed:0, styles:[], press:0, saloon:null,
+  laws:zeros(6), motion:-1, proxies:zeros(12), ballot:0, reign:0,
   vault:null, ending:'', round:0, invited:[], fare:0, rifts:zeros(3)
 })
 export const sum = list=>list.reduce((a,b)=>a+b,0)
 export const friends = f=>f.trust.filter(x=>x>=3).length
 export const owned = f=>f.deeds.filter(x=>x===12).length
 export const worth = f=>f.cash + 4*friends(f) + 8*sum(f.permits) + 6*owned(f) + sum(f.spends)
-export const price = (f,d)=>f.laws[0]?Math.min(3,rent[d]):Math.max(0,rent[d]+f.mode[d]+f.improvements[d])
+export const price = (f,d)=>f.places[d]?0:f.laws[0]?Math.min(3,rent[d]):Math.max(0,rent[d]+f.mode[d]+f.improvements[d])
 export const standing = f=>gates.filter(x=>x<=worth(f)).length-1
 export const badge = (f,i)=>names[i]+' ('+f.pockets[i]+'f, '+f.trust[i]+' trust)'
 export const open = (f,menu,focus=0)=>{f.menu=menu; f.focus=focus}
@@ -119,6 +119,11 @@ export function settle(c) {
   const f=c.f, before=f.order.slice(), report=[]
   let yieldDue=0, claims=0, collected=0, delinquent=0
   const transfer=zeros(12)
+  if(f.laws[5]) for(let k=0;k<2;k++) {
+    const amount=Math.min(4,f.pockets[before[10+k]])
+    f.pockets[before[10+k]]-=amount
+    f.pockets[before[k]]+=amount
+  }
   for(const i of before) {
     const d=home(f,i), demand=price(f,d)
     const funds=Math.max(0,f.pockets[i]+wages(f,i,d))
@@ -157,6 +162,7 @@ export function settle(c) {
     }
   }
   if (yieldDue+collected) income(c,yieldDue+collected)
+  if(f.laws[3]) claims=Math.ceil(claims/2)
   if (claims) charge(f,claims)
   if (yieldDue) { report.push('rent +'+yieldDue); f.paid+=yieldDue }
   if (delinquent) report.push(delinquent+' empty purses')
