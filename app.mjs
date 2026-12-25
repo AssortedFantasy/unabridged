@@ -1,6 +1,7 @@
 import { createGame } from './engine.mjs'
 import modules from './world.mjs'
 import { catalog } from './catalog.mjs'
+import { hasPage, wiki } from './reader.mjs'
 
 const game=createGame(modules)
 const adventures=catalog(game)
@@ -194,9 +195,11 @@ function renderMap(p) {
   p.append(section(Object.keys(state.seen).length+' places visited',para('Public roads from here. Other routes open through local choices.')),search,list)
   draw()
 }
-$('guide').onclick=()=>{
+let guideQuery=''
+function guide(){
   const routes=paths(), list=el('div'), search=el('input')
   search.type='search'; search.placeholder='Search adventures and places'
+  search.value=guideQuery
   search.setAttribute('aria-label',search.placeholder)
   const entries=adventures.map(a=>{
     const distance=k=>routes.get(k)?.length??Infinity
@@ -204,6 +207,7 @@ $('guide').onclick=()=>{
     return {...a,at,path:routes.get(at),steps:distance(at),name:game.places[at]?.name||''}
   }).sort((x,y)=>x.steps-y.steps||x.title.localeCompare(y.title))
   function draw(){
+    guideQuery=search.value
     list.replaceChildren()
     const words=search.value.trim().toLowerCase().split(/\s+/)
     for(const a of entries) {
@@ -213,15 +217,18 @@ $('guide').onclick=()=>{
       if(a.hook)lead.append(para(a.hook))
       if(a.path?.length)lead.append(travel(a.path))
       else if(a.name)lead.append(sub(a.path?'Here · '+a.name:'Start at '+a.name+' · no direct road from here'))
+      if(hasPage(a.id))lead.append(button('Read wiki',()=>wiki(dialog,a.id,guide),'read'))
       list.append(lead)
     }
     if(!list.childNodes.length)list.append(para('No matching adventures.'))
   }
   search.oninput=draw
-  dialog('Adventure guide',search,list)
+  dialog('Adventure guide',row(search,button('Player wiki',()=>wiki(dialog,'',guide))),list)
   draw()
   search.focus()
+  $('dialog').scrollTop=0
 }
+$('guide').onclick=()=>{guideQuery=''; guide()}
 function dialog(title,...body){
   $('dialog-title').textContent=title
   $('content').replaceChildren(...body)
@@ -277,7 +284,7 @@ $('help').onclick=()=>{
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),
-    theme)
+    row(button('Player wiki',()=>wiki(dialog,'',()=>$('help').onclick())),theme))
 }
 $('saves').onclick=saves
 $('close').onclick=()=>$('dialog').close()

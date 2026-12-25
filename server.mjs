@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
+import { articles } from './wiki.mjs'
 
 const root = realpathSync(import.meta.dirname) + sep
 function localPath(name) {
@@ -19,6 +20,7 @@ function browserWorld() {
 
 export function source(name) {
   if (name === 'world.mjs') return browserWorld()
+  if (name === 'articles.mjs') return 'export default '+JSON.stringify(articles())
   if (name !== 'index.html' && name !== 'style.css' && !name.endsWith('.mjs')) throw Error(name)
   return readFileSync(localPath(name), 'utf8')
 }

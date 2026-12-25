@@ -111,4 +111,16 @@ dialog::backdrop {background:#13201d66}
   #tabs {justify-content:space-between; gap:0}
 }
 @media(max-width:350px) {.bar {flex-wrap:wrap; gap:2px}}
+#content .row input[type=search] {width:12rem; flex:1; margin:0}
+#content>.row:first-child, #content>nav {margin-bottom:14px}
+#content .index button, #content .article button,#content .read {background:transparent; border:none; padding:0; font:inherit; text-decoration:underline; text-underline-offset:3px; white-space:normal}
+#content .index button {display:block; width:100%; text-align:left; padding:7px 0; border-bottom:1px solid var(--line); text-decoration:none}
+#content .index button:hover {background:var(--wash)}
+#content .article h3, #content .article h4 {margin:18px 0 6px}
+#content .article li {margin-bottom:5px}
+#content .article ul,#content .article ol {padding-left:20px; margin:.7em 0}
+#content .article details {margin-top:16px; border-top:1px solid var(--line); padding-top:12px}
+#content .article table {font-size:.86rem; border-collapse:collapse; margin:10px 0; width:100%}
+#content .article th,#content .article td {padding:5px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+#dialog:has(.article,.index) {width:min(95%,730px)}
 
