@@ -20,9 +20,14 @@ test('reject invalid module paths and dependency declarations', async () => {
   await assert.rejects(loadSubset([], () => ({ id: 'wrong' })), /Expected module core/)
 })
 
-test('brief reports only selected tests, timing counts dependencies in the loaded world', () => {
+test('brief reports only selected tests, timing counts dependencies in the loaded world', async () => {
+  const modules=await loadSubset(['core','lists','sail'])
+  const expected=modules.find(m=>m.id==='core').tests.length
   const output = execFileSync(process.execPath, [
     'check.mjs', 'core', '--only', '--needs', 'lists,sail', '--brief', '--timing',
   ], { cwd: new URL('../', import.meta.url), encoding: 'utf8' })
-  assert.match(output.trim(), /^Subset: (\d+)\/\1 passed, \d+ steps\. 4 modules, \d+ ms setup, \d+ ms play\.$/)
+  const match=/^Subset: (\d+)\/\1 passed, \d+ steps\. (\d+) modules, \d+ ms setup, \d+ ms play\.$/.exec(output.trim())
+  assert.ok(match,output)
+  assert.equal(Number(match[1]),expected)
+  assert.equal(Number(match[2]),modules.length)
 })
