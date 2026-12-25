@@ -1,6 +1,6 @@
 // Off sky via kitePier. Items kiteGlass (storm battery), kiteSeal (privateer),
 // kiteBone (racing wing), kitePenny (old mint money), kiteBell (free lift).
-// Deeds kite:round, kite:privateer, kite:pirate, kite:trial, kite:fire,
+// Deeds kite:round, kite:privateer, kite:pirate, kite:chair, kite:trial, kite:fire,
 // kite:found, kite:mint, kite:break, kite:lease, kite:pay.
 // Bearings run like the hours on a clock viewed from above. Ring 0 is outside.
 // Optional open-air flight and rescue. Deeds kite:anchor, kite:loft,
@@ -46,6 +46,10 @@ const signed=n=>n>0?'+'+n:n
 const where=f=>label(f.r,f.n)+' · height '+f.z+'/'+maxZ(f)+' · fabric '+f.hp+'/'+fabric(f)
 const freight=f=>f.parcel?'Carrying '+mail[f.parcel][0]+' to '+ports[mail[f.parcel][1]][2]+'. '+(f.fast?'':'Heavy. Extra sink on runs and turns between rings.'):''
 const fabric=f=>f.rig==='horn'?6:4
+// Favour can be lost. A seat and its little sail are awarded only once.
+// Existing players may have received the sail before the deed was recorded.
+const seated=c=>c.done('kite:chair')||c.has('kiteSeal')
+const owesLine=f=>!f.friend&&f.raids<f.repairAt
 const burden=f=>Number(!!f.parcel&&!f.fast)
 const warmed=h=>h%24>=7&&h%24<18
 const updraft=(f,h)=>(warmed(h)?5:3)+(f.rig==='reed'?2:0)+(storm(f.r,f.n,h+1)?3:0)-burden(f)
@@ -174,9 +178,12 @@ function cockpit(c,add){
   skyControls(c,add,steer)
   if(f.r===1&&h>=f.clear)for(const [enemy,n,z] of [['Pie',dial(h),5],['Crown',dial(-h),9]]){
     if(n!==f.n||Math.abs(z-f.z)>2)continue
-    add('hook'+enemy,'Hook the '+(enemy==='Pie'?'Magpie':'Crown packet'),{hours:0,group:'Privateering',hint:'Grapple at range 2. Attacking the Crown makes you wanted.'},()=>{
+    add('hook'+enemy,'Hook the '+(enemy==='Pie'?'Magpie':'Crown packet'),{hours:0,group:'Privateering',hint:'Grapple at range '+(enemy==='Crown'&&f.indemnity?1:2)+'. '+(enemy==='Crown'?'Attacking the Crown makes you wanted.':f.friend?'Break with Linn. Bring rope to Supper or take a new Crown prize to make peace.':'Close the gap to take a prize.')},()=>{
       if(enemy==='Crown')f.wanted=true
-      else f.friend=false
+      else if(f.friend){
+        f.repairAt=f.raids+1;f.friend=false
+        c.log('Linn cuts off the end of the tablecloth where your plate used to go. “A new line or a new story about the Collector. Come back when you’ve got one.”')
+      }
       snare(c,enemy,h,true)
     })
   }
@@ -244,7 +251,7 @@ function fight(c,add){
     add('board','Jump aboard · '+odds*10+'%',{hours:0,group:'Prize',hint:'At tension 3 gain 40%. Failure costs 3 health and 1 fabric.'},()=>loot(false))
     add('bribe','Buy off the crew',{hours:0,cost:{coin:3},group:'Prize',hint:'Take the prize without a fight.'},()=>loot(true))
   }
-  if(pie&&f.friend===false&&f.raids&&!d.attack)add('pass','Show the Collector’s stud',{group:'Prize',hours:0,disabled:c.has('gem')?'':'Carry a gem.'},()=>{
+  if(pie&&f.friend===false&&f.raids&&!d.attack)add('pass','Show the Collector’s stud',{group:'Prize',hours:0,disabled:owesLine(f)?'Linn wants a fresh Crown prize or rope at Supper.':c.has('gem')?'':'Carry a gem.'},()=>{
     f.friend=true;disengage(f,c.hour)
     c.log('“Is he still wearing those ridiculous spades?” Linn raises two fingers in salute.')
   })
@@ -318,9 +325,19 @@ function apron(c,add){
 }
 function supper(c,add){
   const f=c.f
-  if(!f.friend)add('join','Ask Linn for a chair',{group:'Table manners',disabled:f.captures||f.raids?'':'Take a prize from either ship on the Belt.'},()=>{
-    f.friend=true;c.give('kiteSeal')
-    c.log('“Most people just bow when we come by. You have the makings of a dreadful nuisance.” Linn hands you a little red sail. The Magpie will leave you alone while you’re in favour.')
+  const already=seated(c),repair=owesLine(f)
+  if(!f.friend||!already)add('join',repair?'Replace Linn’s cut line':already?'Make peace with Linn':'Ask Linn for a chair',{
+    group:'Table manners',cost:repair?{rope:1}:{},
+    disabled:f.friend||f.captures||f.raids||repair?'':'Take a prize from either ship on the Belt.',
+    hint:repair?'Bring one rope or take a fresh Crown prize and return for free.':'The Magpie leaves friends alone.'},()=>{
+    f.friend=true
+    if(repair)c.log('Linn lashes the missing corner of the tablecloth back on with your rope. The knot makes a lump under your plate. You eat round it.')
+    else if(already)c.log('“Tell it again,” says Linn. “The bit with the spades.” Somebody shifts up on the bench.')
+    if(!already){
+      c.give('kiteSeal')
+      c.log('“Most people just bow when we come by. You have the makings of a dreadful nuisance.” Linn hands you a little red sail. The Magpie will leave you alone while you’re in favour.')
+    }
+    c.mark('chair','Earned a seat at the Stolen Supper')
   })
   if(f.friend&&!f.decoded)add('reckon','Consult the cook’s reckoner',{group:'Table manners',hint:'Decipher any clues in your possession, including future ones.'},()=>{
     f.decoded=true;c.xp('guile',2)
@@ -486,7 +503,11 @@ function scene(c){
     if(at==='kiteSupper')bits.push('Magpie · '+(f.friend||f.verdict==='lease'?'friendly':'hostile')+'. Crown · '+(f.wanted?'after you':'neutral')+'. Catch either ship by matching position on the Belt within two height. A hostile ship hooks you on arrival.')
   }
   if(f.rider)bits.push('A sleeping passenger for the Apron.')
-  if(f.parcel)bits.push(freight(f)+' Bonus expires after hour '+(f.sent+4)+'.')
+  if(f.parcel){
+    const left=f.sent+4-c.hour
+    bits.push(freight(f)+' '+(left<0?'Late · 5 coin.':left?'9 coin for delivery within '+left+' h.':'Deliver now for 9 coin.'))
+  }
+  if(owesLine(f))bits.push('Linn wants a rope at Supper or a fresh prize from the Crown packet.')
   if(f.openAir)bits.push(pilotScene(c))
   if(f.race)bits.push('Round · '+(c.hour-f.race.start)+'/16 h. Next · '+ports[Object.keys(ports)[f.race.i%5]][2]+'.')
   if(f.chart)bits.push(charts,lesson)
@@ -519,7 +540,7 @@ export default {
     if(at==='sky')add('pier','Walk down to Six o’Clock Pier',{hint:'Ride a kite between cloud towns. No fare.'},()=>{
       if(!f.spoke){
         f.band=c.rand(3); f.spoke=1+f.band+3*c.rand(4);f.depth=3+c.rand(4);f.chart=true
-        c.log('A man in a leather apron takes a linen sheet off a line and shows you how to wear it. “Launch high. Follow the numbers. Try Sayfair on the Belt at nine.”')
+        c.log('A man in a leather apron takes a linen sheet off a line and shows you how to wear it. “Launch at '+(flow(6,c.hour+1)===1?'six':'ten')+' to go clockwise now. Follow the numbers. Try Sayfair on the Belt at nine.”')
       }else c.log('The man with the glue is up on the rail looking for something.')
       c.move('kitePier')
     })
@@ -571,8 +592,14 @@ tests.push(
   {name:'Express',steps:[start,K('load low cw1 cw1 cw1 in land deliver case swear0 swear2 swear1 quiet')],check:c=>c.f.fast&&c.f.miss===2&&c.count('coin')===17}
 )
 
+const prize=[start,Array(4).fill('wait'),K('low in cross brace board')]
+const insult=[prize,K('cc1 circle cc1 land join'),Array(4).fill('wait'),K('low hookPie cut land')]
 tests.push(
-  {name:'Tin tray',steps:[start,Array(4).fill('wait'),K('low in cross brace board')],check:c=>c.done('kite:privateer')&&c.has('rope')},
+  {name:'Tin tray',steps:prize,check:c=>c.done('kite:privateer')&&c.has('rope')},
+  {name:'Linn wants a new line, not a second chair',steps:[insult,K('join')],
+    check:c=>c.done('kite:chair')&&c.f.friend&&c.count('kiteSeal')===1&&!c.has('rope')},
+  {name:'A new Crown prize buys peace',steps:[insult,Array(4).fill('wait'),K('launch hookCrown reel reel bribe land join')],
+    check:c=>c.f.friend&&c.f.wanted&&c.count('kiteSeal')===1&&c.has('rope')},
   {name:'Storm harvest',steps:[start,K('launch cw2 in circle cw1 burn land')],check:c=>c.hp===18&&c.f.z===12&&c.at==='kiteSay'}
 )
 

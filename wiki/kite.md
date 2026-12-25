@@ -24,6 +24,8 @@ On the Belt, match a ship’s position within two height to hook it. The Magpie 
 
 Close to gap zero with tension between 1 and 5. Watch the enemy’s next move. Hauling also closes the gap and raises tension. Guard against thrown knives. At tension 3 you gain 40 percentage points on the jump. Or pay the other crew 3 coin for a sure prize. Cutting loose costs 1 fabric.
 
+Take a prize from either ship or befriend Linn another way, then ask for a chair at the Stolen Supper. Linn gives you her little sail once. If you hook the Magpie while in favour, even cutting loose won’t undo the insult. Replace the line with a rope at Supper or take a fresh Crown prize before asking for peace.
+
 ### Open sky
 
 At any dock you can unclip the school apron and expose the wing to the actual [weather](weather.md) on the Blue Stair. Clip it back in at a dock for the ordinary Wheel currents. Above the local wind report you’ll still see the usual hazards. Flight hints include the extra effects.
