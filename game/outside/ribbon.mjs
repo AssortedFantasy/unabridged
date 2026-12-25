@@ -4,6 +4,7 @@
 // alphabet only. No source evaluation or expansion of unbounded repetitions.
 import {mod,fill,N,read,view,turn,cross,signs,centre,bits,chart,compass,fragment,join,scribe,etch,anchors,ids,
   pressure,can,opened,tier,zoneMarks,signHere,faces,sealed,allDepth,saveRim,rollBack,enter,range,prior} from './base.mjs'
+import {advance,tideView,tides,proximity,hear,resonances} from './drift.mjs'
 export const seams=[
   {where:'otVane',pair:['tooth','pair'],key:'12021'},
   {where:'otBody',pair:['knee','hiss'],key:'20202'},
@@ -25,7 +26,7 @@ export const gates={
     c.job==='glass'&&c.trait('sight')>=2&&c.tagged('glass').length>=2,
   sky:c=>c.done('void:contact')||c.done('void:roads')||c.done('void:free')||
     c.done('words:flight')&&c.wears('wdQuill'),
-  under:c=>c.done('after:raised')||c.done('deep:choir')||c.done('study:citizen')||
+  under:c=>c.done('after:raised')||c.done('deep:choir')||c.done('after:crew')||
     c.done('logic:citizen')&&c.wears('lgHeart')||c.trait('dig')>=3&&c.trait('sail')>=3&&c.time===0,
   clock:c=>c.done('loop:returned')&&c.done('loop:reunion')||c.done('study:changed')&&c.done('words:graduate')||
     c.wears('lpPunch')&&c.wears('stLens')&&c.time%6===0,
@@ -109,7 +110,7 @@ function parse(c,text){
   let raw=''
   for(const ch of text){
     const alt=Object.keys(symbols).find(k=>symbols[k]===ch)
-    raw+=alt||ch
+    raw+=ch==='‹'?'<':ch==='›'?'>':alt||ch
   }
   let n=0
   function group(depth){
@@ -152,7 +153,7 @@ export function enact(f,ch){
 function perform(c,seq){
   const f=c.f
   saveRim(f)
-  for(const ch of seq)enact(f,ch)
+  for(const ch of seq){enact(f,ch);advance(f)}
   const name=seq.length>22?foldText(seq.slice(0,10))+'…'+seq.length:foldText(seq)
   etch(c,name+'　'+compass(f)+'　'+fragment(f,5))
 }
@@ -204,13 +205,18 @@ export function rimView(c){
   const tiny=ids.filter(k=>isCode(f,anchors[k].code))
   const details=signHere(c)
   const shade=sealed(f)
+  if(f.face==='tide')return tideView(c)
   if(f.face==='full')return join(['⊞　'+compass(f),chart(f.axis,f.p),zoneMarks(f),...lumen(f)])
-  if(f.face==='ledger')return join([compass(f),...known.map(k=>centre(anchors[k].code)+'　'+anchors[k].sign+' '+(tier(f,k)?'◆'.repeat(tier(f,k)):'◇')+'　'+frond(k,tier(f,k))),...f.traces])
+  if(f.face==='ledger'){
+    const scars=Object.entries(f.knots).map(([k,p])=>faces[k]+'　│ '+bits(p,4).map(n=>'●▲■'[n]).join('')+(f.audio?' · '+p:''))
+    return join([compass(f),...known.map(k=>centre(anchors[k].code)+'　'+anchors[k].sign+' '+(tier(f,k)?'◆'.repeat(tier(f,k)):'◇')+(tier(f,k)?'　'+frond(k,tier(f,k)):'')),scars.join('\n'),...f.traces])
+  }
   const sites=ids.filter(k=>!tier(f,k)&&(!f.entered||can(c,'hiss')||k==='tooth'||k==='pair'||f.boards[k]||shade>=1))
-  const leaks=seams.filter(s=>seeDeep(c,s)&&isCode(f,s.key)).map(s=>faces[s.where])
+  const leaks=seams.filter(s=>seeDeep(c,s)&&isCode(f,s.key)||f.knots[s.where]===f.p).map(s=>faces[s.where])
+  for(const k of ['otBelow','otSpace','otNadir'])if(f.knots[k]===f.p)leaks.push(faces[k])
   return join([
     compass(f)+'　'+(f.mouths[f.back]===f.p?'│':''),
-    fragment(f,can(c,'hiss')?17:9),
+    fragment(f,can(c,'hiss')?17:9),proximity(f),
     sites.map(k=>centre(anchors[k].code)+'　'+anchors[k].sign).join('　·　'),
     [...tiny.map(k=>anchors[k].sign),...leaks].map(x=>'↓ '+x).join('   '),
     details,shade?zoneMarks(f):'',
@@ -226,8 +232,9 @@ export function rimActions(c,add,descend){
   const f=c.f
   const put=scribe(add,'◁　▷')
   if(f.face){
-    put('close','×　'+(f.face==='full'?'⊞':'∷'),()=>{f.face='';c.log(fragment(f))})
+    put('close','×　'+(f.face==='full'?'⊞':f.face==='tide'?'⋈':'∷'),()=>{f.face='';c.log(fragment(f))})
     if(f.face==='full'){register(c,add);routeOptions(c,add)}
+    if(f.face==='tide')tides(c,add)
     return
   }
   for(const [id,k] of [['prev','<'],['turn','+'],['next','>'],['down','-']]){
@@ -242,14 +249,16 @@ export function rimActions(c,add,descend){
     const a=anchors[k]
     deep('into'+k,'↓　'+a.sign,()=>descend(k),centre(a.code))
   }
-  for(const s of seams)if(isCode(f,s.key)&&seeDeep(c,s)){
+  for(const s of seams)if((isCode(f,s.key)&&seeDeep(c,s)||f.knots[s.where]===f.p)){
     deep('into'+s.where,'↓　'+faces[s.where],()=>descend(s.where),centre(s.key))
   }
-  if(isCode(f,joinCode)&&Object.keys(f.vaults).length)deep('under','↓　⊗',()=>descend('otBelow'))
-  if(isCode(f,wideCode)&&f.vaults.otBelow)deep('arc','↓　≀',()=>descend('otSpace'))
-  if(isCode(f,underCode)&&f.hand<0&&f.vaults.otSpace)deep('null','↓　·',()=>descend('otNadir'))
+  if(isCode(f,joinCode)&&Object.keys(f.vaults).length||f.knots.otBelow===f.p||resonances(f)===3)deep('under','↓　⊗',()=>descend('otBelow'))
+  if(isCode(f,wideCode)&&f.vaults.otBelow||f.knots.otSpace===f.p)deep('arc','↓　≀',()=>descend('otSpace'))
+  if(isCode(f,underCode)&&f.hand<0&&f.vaults.otSpace||f.knots.otNadir===f.p)deep('null','↓　·',()=>descend('otNadir'))
   if(can(c,'cut')||sealed(f)>=2)step('full','⊞　9 × 9',()=>{f.face='full';c.log('⊞')})
   if(f.traces.length>1)step('ledger','∷　…',()=>{f.face='ledger';c.log('∷')})
+  if(f.school||sealed(f)||signHere(c))scribe(add,'⋈')('drift','⋈　…',()=>{f.face='tide';c.log('⋈')})
+  hear(c,add)
   if(sealed(f)||f.undo.length>=4||pressure(c,'tooth'))routeOptions(c,add)
   else if(f.undo.length)step('reverse','⟲　1',()=>{rollBack(f);etch(c,'⟲　'+fragment(f,5))})
 }

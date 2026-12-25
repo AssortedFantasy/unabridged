@@ -90,7 +90,7 @@ export function pocket(c,add){
       })
     }
   }
-  pad('reset','⟲　'+(s.grade+1),()=>{
+  pad('reset','⟲　'+sig+'　'+(s.grade+1),()=>{
     f.boards[k]=m.create(s.grade)
     c.log('⟲ '+sig+' '+(s.grade+1))
   })

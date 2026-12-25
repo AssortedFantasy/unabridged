@@ -3,7 +3,7 @@
 // no article is consumed or silently equipped.
 import {range,mod,same,signs,glyph,bright,join,slide,pressure,prior,fill,frame,bits,sums} from './base.mjs'
 export const combine=s=>s.a.map((v,i)=>mod(v+s.b[i]))
-const tones=['10101','0010110','000111201']
+export const tones=['10101','0010110','000111201']
 function wave(s,which=0,strong=1){
   const n=s.a.length
   const av=slide(s.a,1),bv=slide(s.b,-1)
@@ -50,7 +50,7 @@ export const hiss={
 
 // A cut supports cyclic shifts, not individual changes. An active column
 // moves the next row with it below the first skin. All twists are reversible.
-const seams=['110112202','0222101201011210','0012121201102220020121110']
+export const seams=['110112202','0222101201011210','0012121201102220020121110']
 function rotate(s,kind,i,dir,quiet=false){
   const n=s.n
   const ix=(a,b)=>kind==='row'?a*n+b:b*n+a
@@ -120,8 +120,8 @@ export const substance=(c,id)=>{
     return mod(overlap+(id==='key'&&i===1?2:0)+(i===0?Number(!!item.slot):0)+(i===2?term:0))
   })
 }
-const food=['101','0210','21210']
-const mirror=['012','2210','20012']
+export const food=['101','0210','21210']
+export const mirror=['012','2210','20012']
 function digest(s,a){
   const n=s.row.length, at=mod(s.p,n)
   const v=s.row.slice()

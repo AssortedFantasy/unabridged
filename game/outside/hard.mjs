@@ -16,7 +16,7 @@ function strike(s,d=1){
     s.h=-s.h
   }
 }
-const needles=['11121','0020220','020012210']
+export const needles=['11121','0020220','020012210']
 export const tooth={
   create:grade=>({grade,row:fill(5+2*grade),at:0,h:1}),
   view(s,c){
@@ -47,7 +47,7 @@ function needleHeat(s){
   return s.row.map((v,i)=>['●','·','∶'][mod(Number(needles[s.grade][i])-v)]).join(' ')
 }
 
-const needles2=[
+export const needles2=[
   {n:5,a:[0,4],b:[4,4],phase:0,walls:[[2,2]],aim:[[1,1],[3,1]]},
   {n:5,a:[0,2],b:[4,2],phase:0,walls:[[1,1],[1,3],[3,3]],aim:[[3,2],[1,0]]},
   {n:7,a:[1,5],b:[5,1],phase:1,walls:[[0,0],[2,1],[1,3],[4,3],[2,4],[5,4],[6,6]],aim:[[5,3],[2,3]]}
@@ -110,7 +110,7 @@ export const pair={
 const names=['','◯','△','□']
 const direction=x=>(x<0?'−':'+')+names[Math.abs(x)]
 const joint=s=>signs(s.r)+'   '+direction(s.fwd)+' ∶ '+direction(s.up)
-const goals=[
+export const goals=[
   [[[2,1,0],2,3]],
   [[[0,0,2],-3,1], [[2,0,0],-1,2]],
   [[[0,1,0],-3,1], [[2,1,0],2,1], [[1,2,0],2,-3]]

@@ -103,12 +103,14 @@ export function signHere(c){
 // Ring moves have separate history from each pocket. Restoring a piece of
 // geometry never restores a prize or invalidates a discovery.
 export function saveRim(f){
-  f.undo.push([f.p,f.hand,f.axis.join('')])
+  f.undo.push([f.p,f.hand,f.axis.join(''),f.school?copy(f.school):null,f.hidden||0])
   if(f.undo.length>36)f.undo.shift()
 }
 export function rollBack(f){
-  const [x,h,raw]=f.undo.pop()
+  const [x,h,raw,school,hidden]=f.undo.pop()
   f.p=x;f.hand=h;f.axis=Array.from(raw,Number)
+  if(school)f.school=school
+  f.hidden=hidden||0
 }
 export function keep(s){
   const history=s.past||[]
