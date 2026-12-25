@@ -10,7 +10,7 @@ const chapters={
   coal:['Pay materials without coin (+1 per kind spent after sparks, up to 3)','pay a coin cost'],
   ox:['Lose health (+1 per point to 3)','rest at full health'],
   ear:['Earn XP in a new leading skill (+1, +3 on the third, then reset)','repeat a leading skill in an incomplete verse'],
-  coin:['Lose coin net (+1 per two rounded up to 3)','earn 4 or more net coin'],
+  coin:['Lose coin net (+1 per two rounded up to 3, except purchases at resale price)','earn 4 or more net coin'],
 }
 const nouns=['Watch','Flight','Hearth','Company','Choir','Family']
 const epithets=['the Drowned Star','the Missing Mile','the Last Match','the Fallen Roof','the Inner Room','the Long Penny']

@@ -103,7 +103,7 @@ function miracle(c,add,k) {
       })
     }
   } else {
-    if(!f.sale)ask('discount','Bring Dowry shopping',2,{hint:'The next four standard purchases at Cloth Market cost a penny less each.'},()=>{
+    if(!f.sale)ask('discount','Bring Dowry shopping',2,{hint:'The next four standard purchases at Cloth Market cost a penny less each. Purchases at resale price earn no devotion.'},()=>{
       f.sale=4
       c.log('Dowry tries the fruit with a thumb. His other nine hundred and ninety-nine hands begin to bargain.')
     })
@@ -125,11 +125,11 @@ const forbidden={
 function rebel(c,add) {
   const f=c.f, p=page(f), k=chapter(f,'fear')
   const [label,item,line]=forbidden[k]
-  say(c,add,'ban',label,2,{hint:'Receive 2 '+item+' and a lesson in '+gods[k].skill+'. Remain a dissenter.'},()=>{
+  say(c,add,'ban',label,2,{hours:3,hint:'Receive 2 '+item+' and a lesson in '+gods[k].skill+'. Remain a dissenter.'},()=>{
     c.give(item,2); c.xp(gods[k].skill,2)
     c.log(line+' You get two '+item+'.')
   })
-  say(c,add,'anathema','Read the expulsion backwards',4,{hint:'Three more transgressions since the last reading required. Receive a gem, learn guile and write a tract to found a new church.',disabled:p.zeal<3?'Need 3 acts of dissent ('+p.zeal+')':''},()=>{
+  say(c,add,'anathema','Read the expulsion backwards',4,{hours:4,hint:'Three more transgressions since the last reading required. Receive a gem, learn guile and write a tract to found a new church.',disabled:p.zeal<3?'Need 3 acts of dissent ('+p.zeal+')':''},()=>{
     p.zeal-=3
     c.give('gem'); c.give('shTract'); c.xp('guile',2)
     c.mark('heretic','Wrote in defense of heresy')

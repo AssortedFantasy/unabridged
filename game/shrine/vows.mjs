@@ -66,7 +66,7 @@ export const gods = {
     name:'Dowry', site:'shScale', part:'blood', skill:'heart', offering:'cloth',
     sect:'The Poor Relations', sign:'a man in a coat of wet pennies',
     late:true,
-    vow:'Finish an outside turn with less coin (+1 per two lost, rounded up, limit 3). Gain 4 or more net coin in one turn and incur heresy.',
+    vow:'Finish an outside turn with less coin (+1 per two lost, rounded up, limit 3). A market purchase at resale price earns nothing. Gain 4 or more net coin in one turn and incur heresy.',
     gift:'Bargain at Cloth Market or put silver out to work until the third sunrise.',
     hymn:'The pennies went round in a bucket / each got back the one from her eye.',
     myth:'On the day of the funeral, everyone who had ever meant to marry the Boy turned up with a wagon. The wagons stretched from the river to the roots of the moon. To each of the intended a priest gave one red drop from a basin. Every drop grew up into the very same mild and rather absent man. On market days he goes through all the stalls picking up fruit and putting it down again, seeing out of a thousand eyes.\n\nHis wives and husbands are paid by the city to call him home one by one before dusk. He never knows which way to turn.',
@@ -133,6 +133,7 @@ const skilled = (c,prev) => {
 }
 // Own houses can pair the virtue of one chapter with the taboo of another.
 // Marks of movement and of study are shared memories, updated only once.
+const evenTrade=(c,a)=>a.id.startsWith('buy:')&&a.cost.coin<=Math.floor(c.item(a.id.slice(4)).value/2)
 function weigh(c,a,prev) {
   const f=c.f, love=chapter(f), fear=chapter(f,'fear')
   const hour=prev ? prev.hour%24 : c.time
@@ -155,7 +156,7 @@ function weigh(c,a,prev) {
     coal: a.cost.coin>0 ? 0 : Math.min(3,Object.keys(a.cost).filter(k=>a.cost[k]>Number(k===back)).length),
     ox: prev ? Math.min(3,lostHealth(c,prev)) : 0,
     ear: xp && !f.verse.includes(xp) ? f.verse.length===2 ? 3 : 1 : 0,
-    coin: delta<0 ? Math.min(3,Math.ceil(-delta/2)) : 0,
+    coin: delta<0&&!evenTrade(c,a) ? Math.min(3,Math.ceil(-delta/2)) : 0,
   }[love]
   return {score:demerit ? -1 : merit,xp,to,seen,back}
 }
@@ -177,6 +178,7 @@ export function modify(c) {
     }
     if(f.warn) {
       const {score,back}=weigh(c,a,null)
+      if(chapter(f)==='coin'&&evenTrade(c,a))notes.push('Resale price · no devotion')
       if(back)notes.push('Spark returns 1 '+c.item(back).name)
       if(score<0)notes.push(off ? 'Dissent +1' : 'Heresy +1')
       else if(score>0)notes.push(off ? 'Silent' : 'Devotion +'+score)
