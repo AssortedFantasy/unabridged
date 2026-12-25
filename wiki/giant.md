@@ -4,7 +4,7 @@ Walk from **Shingle Bay** to **Black Shale**. Stand still for a minute. If you w
 
 ## Play
 
-The first boat takes ten days, a replacement seven. Sail six days to the northern spring and allow four days for the return. **Time passes everywhere**, including on contracts and farm watches. You can pass a season on the slip or work through a full 56-day year. A year restores the hull and lost fittings and adds four days of stores.
+The first boat takes ten days, a replacement seven. Sail six days to the northern spring and allow four days for the return. **Time passes everywhere**, including on contracts and farm watches. You can pass a season on the slip or work through a full 56-day year. A year restores the hull and fittings lost across all your wrecks and adds four days of stores. Check which three are aboard before launching.
 
 You can sail a bare boat. Fittings use materials you have or take extra time to salvage. You have room for three. Take the oblique glass to read the line, cross belt to spare your hands or reserve keg for a long search. Removing a fitting leaves it safe ashore.
 
@@ -47,4 +47,11 @@ Match brick dust to liver, green silk to silver and tar to light. If movement is
 
 You have eight swings to secure two breast ropes and the stem. Read the order displayed. Add the swing to your pin number, then apply the oar. Wrap around after 7. Plan several swings ahead. A full drive costs hull. The crooked iron lets you reach across a single gap once. Leave a spare hull point or at least five health for the last heave.
 
-After a catch, walk to the tail and take the ear stone before you leave. It gives 12 Vigor, 4 Sight, 3 Spirit and 2 Wild as a charm. Leaving the sill is permanent. There is no second fish.
+You can still let go for the week after securing the leader. Once your arm is inside the plates, either of two choices ends the hunt for good.
+
+- **Throw your whole weight down** to kill the fish. Walk to the tail and take the ear stone before you leave. It gives 12 Vigor, 4 Sight, 3 Spirit and 2 Wild as a charm. Leaving the sill is permanent.
+- **Turn the iron back through the hole** to let it live. You spend four days sailing home and get no ear stone. You can follow its pulse from four shores.
+
+### Listening from land
+
+After release, the fish keeps the same weekly stride. The journal shows where you can hear it now. Visit **Black Shale** for 1 Focus, **the Jade Estuary** for 1 Wild, **the Lettered Coast** for 1 Sight and **the Pale Reach** for 1 Spirit. Each bonus is permanent. If you arrive too early, you can wait until its next pass. Check how much time you'll spend before committing.

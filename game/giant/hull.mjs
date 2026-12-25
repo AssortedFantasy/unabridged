@@ -66,7 +66,7 @@ export function shop(c,add){
 }
 export function yardScene(c){
   const f=c.f,kit=f.fit.map(k=>rigs[k][0]).join(', ')
-  return [field(c),f.ready?'Fittings · '+(kit||'bare boat')+' · '+(12+f.prep+8*Number(known(c,'water')))+' days on station.':'',f.tab==='shop'?'Missing materials can be salvaged with time. Three fittings at once. Removing one keeps it on the beach. All fittings aboard go down in a wreck.':''].filter(Boolean).join('\n\n')
+  return [field(c),f.ready&&!f.end?'Fittings · '+(kit||'bare boat')+' · '+(12+f.prep+8*Number(known(c,'water')))+' days on station.':'',f.tab==='shop'?'Missing materials can be salvaged with time. Three fittings at once. Removing one keeps it on the beach. All fittings aboard go down in a wreck.':''].filter(Boolean).join('\n\n')
 }
 export const resources=c=>{
   const b=c.f.boat
@@ -89,7 +89,10 @@ export function loss(c,why,damage=0){
 export function wreck(c,thirst=false){
   const f=c.f,b=f.boat
   if(!b)return
-  f.ready=false;f.wrecks++;f.lostKit=[...b.fit]
+  // Rebuilding a bare hull (or losing it too) does not erase the patterns
+  // owed from previous wrecks. Restore the most recent rig first.
+  f.ready=false;f.wrecks++;f.lostKit=[...new Set([...b.fit,...(f.lostKit||[])])]
+  if(f.fight||f.landing){f.cut++;f.clefts=Math.min(3,f.clefts+1)}
   f.made=f.made.filter(k=>!b.fit.includes(k));f.fit=[];f.prep=0
   f.boat=null;f.fight=null;f.take=null;f.landing=null;f.tab=''
   c.move(home)

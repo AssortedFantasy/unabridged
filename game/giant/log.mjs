@@ -58,7 +58,8 @@ export function span(hours){
 }
 export function field(c){
   const f=c.f
-  return f.start?'Since the first mark · '+span(c.hour-f.start)+' · '+f.trips+' crossings · '+f.drops+' drops · '+f.takes+' takes · '+f.sets+' hooks set · '+f.wrecks+' boats lost.':''
+  const closest=f.closest===99?'':f.closest===0?' · reached the leader':' · closest '+f.closest+' lengths'
+  return f.start?'Since the first mark · '+span((f.end||c.hour)-f.start)+' · '+f.trips+' crossings · '+f.drops+' drops · '+f.takes+' takes · '+f.sets+' hooks set'+closest+' · '+f.wrecks+' boats lost.':''
 }
 export function rank(c,k,t){
   return c.baseRank(k)+Math.min(3,Math.max(0,c.trait(t)))
@@ -79,12 +80,49 @@ export const shellScene=c=>{
 }
 export function sight(c){
   const f=c.f
+  if(f.released)return 'A crooked piece of iron hangs in the door of the shed. At high tide the little stones at the foot of the slip begin to move.'
   if(f.end)return 'The knife marks in the door stop halfway across a plank. The last one is darker than the others. Salt has come out of the wood in the shape of your hand.'
   if(f.sets>=4)return 'A little ridge has grown across your palm. Close your hand and a tunnel just the diameter of the line remains in it.'
   if(f.wrecks)return 'There is a frame on the shingle, a line of pale ribs and little black gaps where the pegs have been pulled. You think you recognise it. You go closer and know the marks of your own saw.'
   if(f.glimpses)return 'The piece of water you can see from here has been the wrong size ever since you came home.'
   if(f.drops>3)return 'The hair along your right arm has been worn off up to the elbow. That’s the arm that rests on the rail.'
   return 'At the back of a little hook of black shale is an old hauling slip. Two stumps of hard wood, a slope worn smooth between them. Beyond the glassy little breakers the water is already deep.'
+}
+
+// Each shore hears a quadrant of the old rim. The animal follows exactly
+// the same stride as it did on the boat. Never reset the clock on release.
+const shores={
+  giantShale:['Put your hand on the left stump','focus','For half an hour your arm goes numb. Then, distinctly, the little double tap of a take. A moth walks up the smooth wood between your fingers. You hold perfectly still.'],
+  jade:['Stand under the flood gates','wild','All along the estuary the mud turns over. Through your toes you feel a movement like a long shiver going up the back of the country. The little crabs come out of their holes to eat.'],
+  ink:['Read the sand under the pier','sight','A long furrow opens in the wet sand. For a minute it has the shape of a backbone with all the fine bones in place. A boy running to fetch his sister puts a heel through the end of the tail.'],
+  frost:['Listen through the frozen falls','spirit','The first great stroke travels up through the glass and comes out into the air. A second. Then, much too close on it, a third. You climb up to the tower to hear it again. The echo comes from a white place in the ice the exact shape of an ear.']
+}
+const shoreAt=(c,h)=>Object.keys(shores)[Math.floor(haunt(c,h)/2)]
+export function sounds(c){
+  const f=c.f
+  if(!f.released||f.heard.length===4)return
+  return 'Follow the pulse. Now at '+c.place(shoreAt(c,c.hour)).name+'. Unheard · '+Object.keys(shores).filter(k=>!f.heard.includes(k)).map(k=>c.place(k).name).join(', ')+'.'
+}
+export function echoes(c,add){
+  const f=c.f,k=c.at
+  if(!Object.hasOwn(shores,k)||f.heard.includes(k))return
+  const [action,trait,line]=shores[k]
+  let h=c.hour
+  while(shoreAt(c,h)!==k)h=(week(h)+1)*168
+  if(h>c.hour){
+    add('listen','Wait on the bank for the deep pulse',{hours:h-c.hour,hint:'Pass '+span(h-c.hour)+' everywhere. Then '+action.toLowerCase()+' for +1 '+trait+'.'},()=>{
+      c.log('You find a place out of the wind and arrange a small pile of pebbles, one for each day.')
+    })
+    return
+  }
+  add('echo',action,{hours:1,hint:'Recognise the stroke of the fish. Permanent +1 '+trait+'.'},()=>{
+    f.heard.push(k)
+    c.log(line)
+    if(f.heard.length===4)c.mark('echoes','Heard the great fish from all four shores')
+  })
+}
+export function bonuses(c){
+  if(c.f.released)return Object.fromEntries(c.f.heard.map(k=>[shores[k][1],1]))
 }
 export function first(c){
   const act=({

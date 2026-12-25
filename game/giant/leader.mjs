@@ -59,10 +59,10 @@ function blow(c,r,n,reach){
 function hand(c,add,r){
   const b=c.f.boat
   if(r.stage==='0'){
-    add('bar','Bear down on the rod',{hours:0,hint:'Use the last of the timber. One hull.'},()=>{
+    add('bar','Bear down on the rod',{hours:0,hint:'Use the last of the timber. One hull.'+(b.hull===1?' This will wreck the boat.':'')},()=>{
       b.hull--;r.stage='1';c.log('Little white splinters start up in a line along the curve of the wood. You feel the fish pulling against you for the entire length of its body. You open your mouth to get some air in. A long fine sound comes out.')
     })
-    add('lash','Stand in the loop and heave',{hours:0,hint:'Carry the load in your own weight. Costs 4 health.'},()=>{
+    add('lash','Stand in the loop and heave',{hours:0,hint:'Carry the load in your own weight. Costs 4 health before Guard.'+(c.hp<=Math.max(0,4-Math.floor(c.trait('guard')))?' This will cost you the boat.':'')},()=>{
       c.hurt(4);r.stage='1';c.log('A purple colour comes out over the left foot. You shift the weight a little on to the other and the bones move in it. You get an inch. Another. And all this time the eye on your side of the fish is open.')
     })
   }
@@ -70,16 +70,26 @@ function hand(c,add,r){
     r.stage='2'
     c.log('Heat. Your own hand in a dark place, the length of the arm away. The skin on the outer side of the wrist touches something like wet eyelashes, a whole field of them contracting on your pulse.\n\nThrough the other opening you take hold of your thumb. After a long time you can let go of the end with that hand.')
   })
-  if(r.stage==='2')add('high','Throw your whole weight down',{hours:0,hint:'Drive the head over the sill.'},()=>{
+  if(r.stage==='2')add('high','Throw your whole weight down',{hours:0,hint:'Drive the head over the sill. Kill the fish and end the hunt.'},()=>{
     const f=c.f
     f.end=c.hour;f.landing=null;f.boat=null;f.tab='';c.move('giantStone')
     setLog(c,'On the sill.')
     c.xp('wild',3);c.mark('one','Took the one fish beyond the hollow latitude')
     c.log('You pull.\n\nIt comes the width of a hand up on the rock and the whole weight of the sea comes off behind it. There is a thick noise as if the roof of a house had settled in snow. The boat goes on, lifted for a moment clear of the water by the rope, and breaks through a little blind wave into the pool on the other side.\n\nIn the pool you get your feet under you. Both hands on the bare rock. The end of the rope goes by and you take it again without having to think. Again. Again. And when at last you have your cheek against the jaw you go on turning your wrists inward in little short strokes.\n\nThe tail, still in deep water, has made a whiteness the size of a town. It beats once more. You feel it come the entire way up the backbone. About halfway along the cheek the last little movement dies.\n\nThe line is loose in your hands.')
   })
+  if(r.stage==='2')add('free','Turn the iron back through the hole',{hours:96,hint:'Release the fish alive. End the hunt for good, with no ear stone. Four days home.'+(b.water<c.hour+96?' Run dry on the way. Risk 8 health.':'')},()=>{
+    const f=c.f
+    f.end=c.hour;f.landing=null;f.boat=null;f.released=true;f.heard=[];f.returned++
+    c.move(home)
+    if(b.water<c.hour+96)c.hurt(8)
+    c.mark('free','Took the iron out of the great fish')
+    setLog(c,'Let it swim.')
+    c.log('The hole is just the size of your thumb. The barb comes through backwards without catching. '+(f.cut?'You feel along the other ridges for the iron you have left there over the years. The skin has grown unbroken over it.':'You put the hook away in a fold of your shirt.')+'\n\nYou lift the turns off the pins. For a long time the fish leans its head against the boat. You have time to get the sweep out and ship it again. When it moves away the boat falls towards it and the gunwale goes under.\n\nOn the fourth morning you come home. A line of wet stones runs up the beach, one after the other tipping back and forth on their long edges. You know what makes them do that.')
+  })
 }
 export function beach(c,add){
   const r=c.f.landing,b=c.f.boat
+  add('cut','Let go of the end',{hours:0,hint:'Lose the fish for this week. Keep the boat. It will fight deeper next time.'},()=>loss(c,'The end of the leader rushes through both hands. Each little twist where it has been round a pin burns a separate line through the surface of the skin.'))
   if(r.stage!=='rope'){hand(c,add,r);return}
   const j=target(r)
   for(let n=-2;n<=2;n++){
@@ -88,7 +98,6 @@ export function beach(c,add){
     add('sweep'+(n+2),(n===0?'Let it swing':(use?'Drive ':'Feather ')+label(n))+' → '+i,{hours:1,hint:pin[i]+'. '+(i===j?'Secure pin '+j+'. ':i===4?'Wire across the stern. Lose 3 health. ':'')+(use?'Costs one hull.':''),disabled:use&&b.hull<2?'Last plank.':''},()=>blow(c,r,n,false))
   }
   if(r.reach&&distance(circle(r.angle+r.rolls[r.step]),j)<=1)add('reach','Bring it across on the gaff',{hours:1,hint:'Secure pin '+j+' this swing. One use.'},()=>{c.log('You take the wire on the crooked iron and bend it round.');blow(c,r,0,true)})
-  add('cut','Let go of the end',{hours:0,hint:'Lose the fish. Keep the boat.'},()=>loss(c,'The end of the leader rushes through both hands. Each little twist where it has been round a pin burns a separate line through the surface of the skin.'))
 }
 export function stoneScene(c){
   const f=c.f

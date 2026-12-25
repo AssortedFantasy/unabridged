@@ -1,7 +1,8 @@
 // One lifelong fish. Public entrance giantShale from coast. The boat
 // and warp are private to this voyage. :hook, :layer, :eye, :touch,
-// :one and optional giantEar survive the return. No second individual.
-import {initial,home,sea,field,span,shellScene,sight,anniversary,jump} from './giant/log.mjs'
+// :one and optional giantEar survive the return. :free instead leaves
+// the same fish in the water and opens the shore observations in log.mjs.
+import {initial,home,sea,field,span,shellScene,sight,anniversary,jump,echoes,sounds,bonuses} from './giant/log.mjs'
 import {loss,wreck,shore,shop,yardScene} from './giant/hull.mjs'
 import {surface,survey,drop,diary,take,takeScene} from './giant/sound.mjs'
 import {lineScene,play} from './giant/fight.mjs'
@@ -10,6 +11,7 @@ import tests from './giant/tests.mjs'
 
 function actions(c,add){
   const f=c.f
+  if(f.released)echoes(c,add)
   if(c.at==='giantStone')return stone(c,add)
   if(c.at!==sea&&c.at!==home)return
   if(c.at===sea){
@@ -60,7 +62,7 @@ function after(c,a,old){
   }
 }
 export default {
-  id:'giant',title:'The Long End',tests,init:initial,actions,scene,after,
+  id:'giant',title:'The Long End',tests,init:initial,actions,scene,after,bonuses,
   guide:{at:'coast',text:'Go down to the Black Shale alone. Stand still a minute and look well beyond the birds.'},
   places:{
     giantShale:{name:'Black Shale',links:['coast'],desc:sight},
@@ -70,6 +72,7 @@ export default {
   items:{giantEar:{name:'Ear stone of the great fish',desc:'The stone that carried an ocean in balance. Held under your ear it hums against the roots of your teeth.',tags:'bone stone jewel relic',slot:'charm',traits:{vigor:12,spirit:3,sight:4,wild:2},value:180}},
   journal(c){
     const f=c.f
+    if(f.released)return sounds(c)
     if(!f.start||f.end)return
     if(f.boat)return 'The Hollow Latitude · '+span(f.boat.water-c.hour)+' water. '+(f.fight||f.take||f.landing?'Stay with the line.':'Allow four days for the crossing home.')
     if(c.at===home||c.at==='coast')return 'One fish beyond Black Shale. '+field(c)
