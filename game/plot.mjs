@@ -81,17 +81,62 @@ function learn(c,s) {
   }
 }
 
+function harvest(c,b,i,batch=false){
+  const f=c.f
+  for(const [k,n] of yieldOf(b.s,b.fed))c.give(k,n)
+  if(!batch)c.log(['The buttons come off under a thumb like coins from a purse.','You crack the melon on a board and bale it out with a teacup.','You blow out the curled tip. A jay in Hartwood swears at you.'][b.s[2]]+' You put by '+produce(c,b.s,b.fed)+'.')
+  if(b.seed) learn(c,b.seed)
+  if(b.s==='012' && !f.horn) {
+    f.horn=true
+    c.log('You save the biggest horn whole. Somewhere beyond the west wall a spoon falls on a plate.')
+  }
+  if(c.past==='cell'&&!f.grown.includes(b.s)){
+    c.give(filling[b.s[0]]); c.log('You sign for one less '+c.item(filling[b.s[0]]).name+' than you took. A trick best played once per variety.')
+  }
+  preCut(c,b,i,learn)
+  if(!f.grown.includes(b.s)) f.grown.push(b.s)
+  f.beds[i]=null; f.focus=null
+  if(b.ratoon){
+    f.beds[i]={s:b.s,at:c.hour+Math.ceil(time(f,b.s)/(c.rank('craft')>=3?2:1))}
+    c.log('A living bud under the cut. The second crop of '+strain(b.s)+' is already on its way.')
+  }
+  c.xp('wild',1)
+  c.mark('first','Brought in a harvest at Mallow End')
+}
+
+// Pick the row as it stands now. A millwright's pump or an egg laid
+// during the work can ripen a later bed without silently harvesting it.
+function round(c,add){
+  const f=c.f,ripe=f.beds.flatMap((b,i)=>ready(c,b)&&!b.hold?[i]:[])
+  if(ripe.length<2)return
+  const names=ripe.map(i=>bedName[i]).join(', ')
+  const seed=ripe.filter(i=>!f.beds[i].ratoon)
+  add('round','Harvest and replant '+ripe.length+' beds',{group:'Beds',hours:ripe.length+seed.length,
+    hint:names+'. Save crosses, grow the parents again. Keep a donor out of the round at its bed.'},()=>{
+    const before=[...filling,...casing].map(k=>[k,c.count(k)])
+    const parents=seed.map(i=>f.beds[i].s)
+    for(const i of ripe)harvest(c,f.beds[i],i,true)
+    for(const [j,i] of seed.entries()){
+      const s=parents[j],sown=c.hour+ripe.length+j
+      f.beds[i]={s,sown,at:sown+time(f,s)}
+    }
+    const basket=before.filter(([k,n])=>c.count(k)>n).map(([k,n])=>(c.count(k)-n)+' '+c.item(k).name)
+    c.log('Maud walks behind you turning each label over as the bed goes back into use. '+names+'. You put by '+basket.join(', ')+'.')
+  })
+}
+
 function garden(c,add) {
   const f=c.f, names=beds(f), i=f.focus, b=f.beds[i]
   if(i===null) {
     f.beds.forEach((v,j)=>{
       const state = !v?'Sow':ready(c,v)?'Ripe':(v.at-c.hour)+'h'
-      add('bed'+j,state+' · '+names[j],{group:'Beds', hours:0,
+      add('bed'+j,state+' · '+names[j]+(v?.hold?' · held':''),{group:'Beds', hours:0,
         hint:v ? produce(c,v.s,v.fed)+(v.seed?' · carries '+strain(v.seed):'') : 'Choose from the seed book.'},()=>{
         f.focus=j; f.page=0; f.handwork=false; f.index=null
         c.log('You kneel at the '+bedName[j]+' bed. '+(!v?'Fine brown tilth, still warm.':v.seed?'The flower wears a twist of yarn to name its father.':'Under the leaves, a smell of '+flesh[v.s[0]]+'.'))
       })
     })
+    round(c,add)
     return
   }
   const group=bedName[i]+' bed'
@@ -148,32 +193,21 @@ function garden(c,add) {
   add('hand','Tend by hand',{group,hours:0,hint:'Use pollen to carry just one trait from another ripe vine. Use leaf mulch or seal a shoot with resin.'},()=>{
     f.handwork=true;c.log('Maud unfolds a length of clean linen on the path. “It’s the separate veins you want. Just inside the lip.”')
   })
-  if(!b.fed) add('feed','Dig in poultry litter',{group,disabled:!f.litter?'Feed a hen in the kitchen.':undefined,
+  if(b.hold||f.beds.filter(Boolean).length>1)add('hold',b.hold?'Include in the harvest round':'Keep out of the harvest round',{group,hours:0,
+    hint:'Protect a pollen donor when replanting several ripe beds. You can still pick it by hand.'},()=>{
+    b.hold=!b.hold
+    c.log(b.hold?'You tie a strip of red rag round the stake. Leave this one standing.':'You untie the rag and put it back in your pocket.')
+  })
+  const manure=!f.litter&&ingredient(c,'fertilizer')
+  if(!b.fed) add('feed',manure?'Dig in '+c.item(manure).name:'Dig in poultry litter',{group,cost:manure?{[manure]:1}:{},disabled:!manure&&!f.litter?'Feed a hen in the kitchen or bring muck from Cross Sticks.':undefined,
     hint:'Four hours earlier and one extra measure of filling, even on a ripe vine.'},()=>{
-    f.litter--; b.at-=4; b.fed=true
+    if(!manure)f.litter--
+    b.at-=4; b.fed=true
     c.log('The vine roots into the mulch with a dozen small, distinct sighs.')
   })
   add('cut','Harvest '+alias(f,b.s),{group,disabled:!ready(c,b)?'Ripe in '+(b.at-c.hour)+'h.':undefined,
     hint:produce(c,b.s,b.fed)+(b.seed?' · save '+strain(b.seed):' · unpollinated')+' '+(firstCut[c.past]||'')},()=>{
-    for(const [k,n] of yieldOf(b.s,b.fed)) c.give(k,n)
-    c.log(['The buttons come off under a thumb like coins from a purse.','You crack the melon on a board and bale it out with a teacup.','You blow out the curled tip. A jay in Hartwood swears at you.'][b.s[2]]+' You put by '+produce(c,b.s,b.fed)+'.')
-    if(b.seed) learn(c,b.seed)
-    if(b.s==='012' && !f.horn) {
-      f.horn=true
-      c.log('You save the biggest horn whole. Somewhere beyond the west wall a spoon falls on a plate.')
-    }
-    if(c.past==='cell'&&!f.grown.includes(b.s)){
-      c.give(filling[b.s[0]]); c.log('You sign for one less '+c.item(filling[b.s[0]]).name+' than you took. A trick best played once per variety.')
-    }
-    preCut(c,b,i,learn)
-    if(!f.grown.includes(b.s)) f.grown.push(b.s)
-    f.beds[i]=null; f.focus=null
-    if(b.ratoon){
-      f.beds[i]={s:b.s,at:c.hour+Math.ceil(time(f,b.s)/(c.rank('craft')>=3?2:1))}
-      c.log('A living bud under the cut. The second crop of '+strain(b.s)+' is already on its way.')
-    }
-    c.xp('wild',1)
-    c.mark('first','Brought in a harvest at Mallow End')
+    harvest(c,b,i)
   })
   if(b.seed) return
   f.beds.forEach((v,j)=>{
@@ -212,21 +246,26 @@ function flock(c,add) {
   if(i===null) {
     f.hens.forEach((v,j)=>{
       if(!v) return
-      add('hen'+j,henName(v,j)+' · '+v.eggs+'/2 eggs',{group,hours:0,
+      add('hen'+j,henName(v,j)+' · '+v.eggs+'/2 eggs'+(v.mark?' · '+breeds[v.mark][0]+' to set':''),{group,hours:0,
         hint:breeds[v.kind][2]+(v.eggs<2?' Next in '+(v.at-c.hour)+'h.':' Nest full.')},()=>{
         f.hen=j
         c.log(henName(v,j)+' sits on your boot. '+breeds[v.kind][2])
       })
     })
-    if(f.hens.some(v=>v?.eggs)) add('gather','Gather all the eggs',{group,hint:'Marked eggs lose their colours in the basket.'},()=>{
-      let n=0
-      for(const v of f.hens) if(v) {
+    const total=f.hens.reduce((n,v)=>n+(v?.eggs||0),0)
+    const marked=f.hens.filter(v=>v?.mark).length
+    function gather(keep){
+      for(const v of f.hens)if(v){
         if(v.eggs===2) v.at=c.hour+breeds[v.kind][1]
-        n+=v.eggs; v.eggs=0; v.mark=null
+        v.eggs=keep&&v.mark?1:0
+        if(!keep)v.mark=null
       }
+      const n=total-(keep?marked:0)
       c.give('plotEgg',n)
-      c.log('You count '+n+' warm eggs into the straw. The hens count too.')
-    })
+      c.log('You count '+n+' warm egg'+(n===1?'':'s')+' into the straw. '+(keep?'The coloured shells stay warm under the hens.':'The hens count too.'))
+    }
+    if(marked&&total>marked)add('unmarked','Gather only unmarked eggs · '+(total-marked),{group,hint:'Leave the marked eggs to hatch later.'},()=>gather(true))
+    if(total)add('gather','Gather all the eggs',{group,hint:total+' eggs. Marked eggs lose their colours in the basket.'},()=>gather(false))
     return
   }
   add('leavehen','Close the run',{group,hours:0},()=>{f.hen=null; c.log('The latch needs a half twist to outwit Pip.')})
@@ -273,7 +312,7 @@ function poultryTick(c,from,to) {
       v.eggs++; v.ration=false
       if(v.diet) {v.mark=v.diet; v.diet=null}
       if(v.kind==='coal') {
-        for(const b of f.beds) if(b && b.at>v.at) b.at--
+        for(const b of f.beds) if(b && (!b.sown||b.sown<=v.at) && b.at>v.at) b.at--
       } else if(v.kind==='silk') c.give('cloth')
       else if(v.kind==='spoon') c.give('herb')
       else if(v.kind==='star') {c.give('coin');c.give('salt')}
@@ -403,7 +442,7 @@ const longHalf=[start,plant(0,'000'),plant(1,'111'),plant(2,'222'),mature,
 
 export default {
   id:'plot', title:'Mallow End',
-  needs:['flora','path'],
+  needs:['flora','path','ranch'],
   guide:{at:'woods',text:'Take the free tenancy at Mallow End to breed gourds and hens and help Maud find the missing half of her house.'},
   places:{
     plotYard:{name:'Mallow End',links:['woods','plotKitchen'],
@@ -468,6 +507,16 @@ export default {
     })
   },
   tests:[
+    {name:'Keep the donor through two harvests',steps:[start,plant(0,'000'),plant(1,'111'),plant(2,'222'),mature,
+      'plot:bed0','plot:cross1x1','plot:back','plot:bed1','plot:hold','plot:back','plot:round',mature,'plot:round'],
+      check:c=>c.f.book.includes('011')&&c.f.beds[0].s==='000'&&c.f.beds[1].hold&&c.f.beds[1].at<c.hour&&
+        !c.has('plotPepper')&&c.count('plotHoney')===2&&c.count('oil')===4&&c.f.grown.length===2},
+    {name:'A cart from Cross Sticks',steps:['go:green','go:market','go:pass','go:ranchYard','ranch:buyred','ranch:back',
+      'ranch:pagefields','ranch:watch1','ranch:sleep','ranch:muck','go:pass','go:market',start,plant(0,'000'),
+      'plot:bed0','plot:feed','plot:cut'],check:c=>c.count('plotHoney')===2&&!c.has('ranchDung')&&c.f.litter===0},
+    {name:'Leave the marked egg warm',steps:[start,plant(0,'000'),'rest','plot:bed0','plot:cut','go:plotKitchen',
+      'plot:hen0','plot:dietsilk','rest','plot:leavehen','plot:unmarked','plot:hen0','plot:brood'],
+      check:c=>c.f.hens[1].kind==='silk'&&c.count('plotEgg')===1},
     {name:'The other note',steps:['path:past','path:pastcourt',start,plant(0,'000'),plant(1,'111'),mature,'plot:bed0','plot:cross1x1','plot:cut'],
       check:c=>c.f.book.includes('100')&&c.f.book.includes('011')&&c.has('floraPollen')},
     {name:'Volunteer roots',steps:['path:past','path:pastfield',start,plant(0,'000'),'rest','plot:bed0','plot:cut','plot:bed1','plot:lift','plot:bed1','plot:cut'],

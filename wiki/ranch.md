@@ -60,6 +60,7 @@ Enter one show per animal per day. Classes are open year round and pay double in
 - The Mare tally from [The House in the Grass](nomad.md) opens horse and donkey sire lines. The fourth mare waives stud fees. Winning all four riding trials protects freight in foul weather.
 - Trade on [the Five Mouths](road.md) for extra cargo capacity. A live capture at [the Long Kennel](hunt.md) takes one pace off wildlife trails and cuts local breed prices.
 - A goose feather makes a dry fly at the Orr. Bone, leather, wool, eggs, food and other stock products travel in your ordinary pack.
+- Carry muck or rotted dressing to [Mallow End](plot.md) to feed the gourd beds when poultry litter runs out.
 
 ## Spoilers
 
