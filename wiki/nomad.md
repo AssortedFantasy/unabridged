@@ -20,7 +20,9 @@ Mowing converts two standing grass into three hay. Dig winter roots for two hay 
 
 ### Riding mares
 
-Your saddle string is separate from livestock. Ride a mare for four crossings before retirement. Pair her with a stud for one milk at trust 2 or better. The foal takes the lead at the next crossing, inheriting traits from both parents and one lesson in her dam's best trained discipline. You can carry four riding mares. If you lose the last, the keeper lends you another.
+Your saddle string is separate from livestock. Mares retire after four crossings, even when another mare leads. Pair your lead mare with a stud for one milk at trust 2 or better. The foal takes the lead at the next crossing, inheriting traits from both parents and one lesson in her dam's best trained discipline.
+
+You can carry four riding mares. A foal can take the place of any mare retiring at that crossing, including her dam. If the string is still full, a new mare retires the last one early. Check the name before pairing or entering the roundup. Saddle a favorite first to bring her to the front. The family song remembers recent retirees and their prizes. If you lose the last mare, the keeper lends you another.
 
 Each discipline takes three lessons. Walk loose when nerves reach four. Sharing bread settles nerves and builds trust. Practice costs only ordinary time.
 

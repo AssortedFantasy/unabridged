@@ -17,15 +17,25 @@ export const first=()=>newHorse(0,'Pip',[2,2,2],0,'A bit of a mare with two whit
 export const mount=f=>f.string[0]
 const stat=(h,i)=>h.base[i]+h.lessons[i]
 const wind=f=>5+stat(mount(f),2)+Number(law(f,1))*2+Number(!!f.flags.bow)
-function addHorse(f,h){
-  if(f.string.length>=4)f.string.pop()
+function retire(c,h,early=false){
+  c.f.retired.push(h.label+(h.wins.length?' ('+h.wins.join(', ')+')':''))
+  c.log(early?'Four saddle pegs, five bridles. '+h.label+' goes to the retired herd. The keeper hangs her bridle on a nail by the door.':'The bit hangs too low in '+h.label+'’s mouth these days. She goes out to the retired herd, following the sheep at her own speed.')
+}
+function addHorse(c,h){
+  const f=c.f
+  if(f.string.length>=4)retire(c,f.string.pop(),true)
   f.string.unshift(h)
 }
+const room=(f,foal)=>f.string.length>=4&&(!foal||f.string.every(h=>h.age<3))?' This will retire '+f.string.at(-1).label+' early.':''
 export function changeHorses(c){
   const f=c.f
   for(const h of f.string){ h.age++; h.spook=0 }
+  // A retiring mare can still foal. Free her peg before making room.
+  const dam=mount(f)
+  for(const h of f.string)if(h.age>=4)retire(c,h)
+  f.string=f.string.filter(h=>h.age<4)
   if(f.sire>=0){
-    const dam=mount(f),[father,,stats]=fathers[f.sire]
+    const [father,,stats]=fathers[f.sire]
     const base=dam.base.map((n,i)=>Math.min(4,Math.max(1,(c.rand(2)?n:stats[i])+(c.rand(4)===0?1:0))))
     const id=++f.serial
     const foal=newHorse(id,given[(id-1)%given.length],base,c.rand(6),'By '+father+' out of '+dam.label+'. '+(dam.wins.length?'The old prizes hang above her stall.':'A white streak runs along the lash line.'))
@@ -34,20 +44,15 @@ export function changeHorses(c){
     if(dam.lessons[best])foal.lessons[best]=1
     f.sire=-1
     c.log('When next you see the two together '+foal.label+' is almost as tall as '+dam.label+'. She has learned to steal your hat. She takes the lead rein now.')
-    addHorse(f,foal)
+    addHorse(c,foal)
     if(foal.line>=4&&!f.flags.line){
       f.flags.line=true; c.mark('stud','Rode the fourth mare of a line'); c.give('nomadStud')
       c.log('Four whorls cut into the end of a stick. The grooms will take your word on a horse anywhere on the steppe.')
     }
   }
-  for(const h of f.string.filter(h=>h.age>=4)){
-    f.retired.push(h.label+(h.wins.length?' ('+h.wins.join(', ')+')':''))
-    c.log('The bit hangs too low in '+h.label+'’s mouth these days. She goes out to the retired herd, following the sheep at her own speed.')
-  }
-  f.string=f.string.filter(h=>h.age<4)
   if(!f.string.length){
     const id=++f.serial
-    addHorse(f,newHorse(id,given[(id-1)%given.length],[2,1,2],id%6,'A loan from the retired herd keeper. She leads on the left foot.'))
+    addHorse(c,newHorse(id,given[(id-1)%given.length],[2,1,2],id%6,'A loan from the retired herd keeper. She leads on the left foot.'))
     c.log('The retired herd keeper sends you '+mount(f).label+', saddled and ready.')
   }
 }
@@ -57,7 +62,7 @@ function record(h){
 export function horseText(f){
   const h=mount(f)
   return record(h)+'\n\n'+(f.sire>=0?'Expect a foal by '+fathers[f.sire][0]+'. Lead mare fixed until the next crossing. ':'')+
-    'Each trait takes 3 lessons. At 4 nerves you must walk before training. Foals inherit one lesson in the strongest discipline. A new mare replaces the last of four on the string.'+
+    'Each trait takes 3 lessons. At 4 nerves you must walk before training. Foals inherit one lesson in the strongest discipline. A new mare takes a vacant peg or retires the last of four on the string.'+
     (h.wins.length?'\nPrizes · '+h.wins.join(', '):'')
 }
 export function horses(c,add){
@@ -93,7 +98,7 @@ export function horses(c,add){
     }))
     if(h.trust>=2)fathers.forEach(([sire,desc,stats,text],i)=>{
       if(i===3&&!c.done('road:bride')&&!f.flags.wild)return
-      add('sire'+i,'Pair with '+sire,{group:'Stud book',hours:2,disabled:f.milk<1?'Bring 1 milk':'',hint:'1 milk for '+desc+'. Pace, turn, lung · '+stats.join(', ')+'. Foal leads next crossing.'},()=>{
+      add('sire'+i,'Pair with '+sire,{group:'Stud book',hours:2,disabled:f.milk<1?'Bring 1 milk':'',hint:'1 milk for '+desc+'. Pace, turn, lung · '+stats.join(', ')+'. Foal leads next crossing.'+room(f,true)},()=>{
         f.sire=i; f.milk--; c.log(text)
       })
     })
@@ -112,7 +117,7 @@ export const gameText=(f,c)=>record(mount(f))+'\n\n'+(wind(f)+Math.min(2,c.trait
 export function contests(c,add){
   const f=c.f,h=mount(f)
   games.forEach((k,i)=>{
-    add('enter'+i,labels[i],{group:'The riding ground',hint:hints[i],disabled:!h.trust?'Walk the mare first':k==='roundup'&&f.sire>=0?'Expecting a foal':k==='roundup'&&f.sport.includes(k)?'Filly already caught':''},()=>{
+    add('enter'+i,labels[i],{group:'The riding ground',hint:hints[i]+(k==='roundup'?room(f,false):''),disabled:!h.trust?'Walk the mare first':k==='roundup'&&f.sire>=0?'Expecting a foal':k==='roundup'&&f.sport.includes(k)?'Filly already caught':''},()=>{
       f.page='play'
       f.play={k,step:0,wind:wind(f)+Math.min(2,c.trait('speed')),score:0,rival:c.rand(3),heat:0,dist:9,sign:c.rand(3),goals:0,focus:0,alert:0}
       if(k==='race'){
@@ -143,7 +148,7 @@ function finish(c,success,text){
       if(k==='roundup'){
         const id=++f.serial
         const wild=newHorse(id,given[(id-1)%given.length],traits.map((_,i)=>1+c.rand(3)+Number(i===f.at%3)),c.rand(6),'Born at '+name(f.at)+'. Still jumps at the rustle of a coat.',true)
-        addHorse(f,wild); text+=' The children name her '+wild.label+'. Walk her before riding.'
+        addHorse(c,wild); text+=' The children name her '+wild.label+'. Walk her before riding.'
       }
     }
     if(k==='race')c.mark('race','Broke the mark at the Six Posts')

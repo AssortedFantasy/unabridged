@@ -97,6 +97,7 @@ export default {
     {name:'long table',steps:[family((i,f)=>i===4&&f.milk<2||i===11&&f.hay<2||i===14&&f.felt<2?1:0)],check:c=>c.f.flags.doors},
     {name:'saddle',steps:[family(()=>1)],check:c=>c.f.flags.forward},
     {name:'stud',steps:[start,...Array(3).fill(steps('string walk sire1 back cross answer1'))],check:c=>c.has('nomadStud')},
+    {name:'Pip foals on retirement',steps:[start,...Array(3).fill(steps('string walk sire1 back cross answer1')),steps('string lead2 sire0 back cross answer1 out carry heir0')],check:c=>c.f.retired[0]==='Pip'&&c.f.string.length===4&&mount(c.f).story.includes('out of Pip')&&c.f.string.some(h=>h.label==='Acorn')},
     {name:'four prizes',steps:[start,trained,race,'nomad:enter1',Array(3).fill(c=>'nomad:line'+((c.f.play.rival+1)%3)),steps('enter2 run creep tag enter3 gate0 gate0 gate0')],check:c=>c.has('nomadSun')},
     {name:'under',steps:[start,steps('ride to6 path trace mark2 mark1 mark0 back ride to12 path star0 star2 stitch2 back ride to6')],check:c=>c.done('nomad:seam')&&c.f.at===6},
     {name:'pot road',steps:[start,steps('ride to4 people tea0 take0 back ride to5 ride to6 ride to10 people leave back ride to9 ride to5 ride to4 people report pact0')],check:c=>c.done('nomad:pots')},
