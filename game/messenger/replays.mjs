@@ -2,7 +2,22 @@ const m=(...s)=>s.map(k=>'messenger:'+k)
 const start=m('start')
 const arrival=(n,steps=1)=>[m('bags','bag'+n),Array(steps).fill('messenger:wait'),'messenger:take']
 const first=[start,arrival(1),'messenger:reply0',arrival(2,2),'go:green','go:market','go:quay',m('book','meetgilly','act1')]
+const window=['go:green','go:market','buy:rope','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
 export const tests=[
+  // Both advances must produce the same leg dates. A wire arriving at 14
+  // shouldn't shorten an order that left Cloth Market earlier that day.
+  ...[['rest'],Array(8).fill('wait')].map((advance,i)=>({
+    name:'Relay opens behind a rider · '+(i?'hourly':'overnight'),
+    steps:[start,m('news','district0','sourcequay','report'),'go:green',m('book','supplies','seller2','lot1','buy'),advance],
+    check:c=>c.f.mail.find(b=>b.n===3)?.start===16&&c.f.wires.quay===38
+  })),
+  {name:'A correction overtaken by events',steps:[start,window,m('book','news','register','comparewoods','public'),'home','rest','rest'],
+    check:c=>!c.f.copies.woods&&c.f.mail.some(b=>b.kind==='receipt'&&b.goods.msgWafer===1)},
+  {name:'Only the current edition can be signed',steps:[start,m('news','district0','sourcewoods','report'),arrival(2,2),window,
+    m('book','news','district0','sourcewoods','clip','compare'),'home', {id:'messenger:private',answer:'The night watch may come in.'},'rest','rest'],
+    check:c=>c.f.clippings.woods.edition===0&&c.f.copies.woods.edition===2&&c.f.copies.woods.note==='The night watch may come in.'},
+  {name:'Witness the correction by return post',steps:[start,window,'home','go:green','go:inn',m('book','news','register','comparewoods','wire','report'),arrival(3,2),m('compare','public'),'rest','rest'],
+    check:c=>c.f.copies.woods.mode==='public'&&c.done('messenger:return')},
   {name:'The key and the locked house',steps:first,check:c=>c.done('messenger:friendgilly')&&c.has('msgSeat',2)&&!!c.f.chats.red},
   {name:'A prepaid loaf travels in both directions',steps:[start,m('supplies','seller0','lot0','rush'),arrival(2,2)],
     check:c=>c.has('bread',4)&&c.f.collected===1},

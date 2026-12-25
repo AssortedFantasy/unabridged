@@ -54,6 +54,18 @@ The answer carries local news, weather and a call for supplies. The deadline run
 
 For permanent service choose **Local work and relays** at a stop. Hire a stable or fit a change rail. Heart + speech 5 cuts the hire fee from 7 coin to 3. Craft 4 lets you build for one wood and one bag twine. [Post of the Banks](letter.md) counters already count as relays.
 
+## Correcting an old notice
+
+Your Journal may know something a distant office hasn't heard. Open **Exchange road reports → Check old instructions** after changing a service, helping a family or settling a dispute. The return book compares the issuing town's dated notice with the copy another town is acting on.
+
+1. Choose a discrepancy. Read the instructions the receiving office still uses and the new wording. You need proof from the **issuing** town.
+2. Visit that town, or request a report from it and collect the returned bulletin. A new edition lets you request another report even while the old one would normally be in force. A copyist, professional witness or holder of the ruling on notice can certify from the Journal.
+3. Send one signed correction. You may add a line of your own to the permanent record. Keep the bag number to collect the receipt.
+
+**Public display** uses one sheaf of bank paper and brings 5 coin and 3 paper. The receiving stop gets one-hour arrivals. **Under seal** uses a wafer and brings two road vouchers and a carriage warrant. Mail orders from the issuing stop get a 1 coin rebate. Lore + reading 4 waives paper. Heart + speech 4 waives the wafer. A newer filing replaces the benefits of the previous one on that route.
+
+A notice can change while the runner is on the road. The clerk checks it again **at delivery**. If another decision overtook your correction, you'll get stationery back and can send the latest version. Old clippings keep their original wording and the dates on relief appeals still apply. After filing, return to the book to see what happened to the person waiting at the other end.
+
 ## The writing bench
 
 Copy the day book under **Local work and relays** to earn 2 coin, two Lore XP and paper. At Lore 3 you also get a sealing wafer. Listen at the window to gain two Heart XP and 3 health. Use **Writing bench** to make materials or switch to field gear. Patterns show what else in your Pack can substitute for the standard ingredients.
@@ -89,3 +101,12 @@ Accept the key and go to Orr Ferry once you've received Gilly's answer. You can 
 | Five hand deliveries or six relays | Yarrow or Palm |
 
 Other letters arrive after work with schools, mills, weather crews, the courts and the press. Reaching twelve standing exchanges earns the same brass badge as twelve prompt, undamaged hand deliveries or twenty relays. Wear it for a free express signal, guard and speed.
+
+### Notices worth checking twice
+
+- [Hartwood](core.md) can report that Rue has been found before you decide whether she comes home. Tell Cloth Market after the decision if you want to file only once.
+- [The old post at the pier](letter.md) opens, then changes its instructions when the final island year closes. Shingle Bay keeps a copy.
+- A [mill strike in Lorn](silk.md) affects shift notices in Candle Fen. A settlement changes the terms again.
+- If you [call the wild horses](road.md), the royal dispatch service closes. The Sorrel Sea needs to know before sending new riders out with their bonds. Personal mail still gets through.
+
+The brass badge also comes with the fifth successful correction to a different receiving office.

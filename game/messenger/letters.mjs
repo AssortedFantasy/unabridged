@@ -6,6 +6,22 @@ import {send,depart,summary,give,title,onDay} from './roads.mjs'
 const register=[...neighbours,...distant]
 export const byId=Object.fromEntries(register.map(p=>[p.id,p]))
 const goodsHere=(c,goods)=>Object.fromEntries(Object.entries(goods).filter(([k])=>k in c.items))
+// Preserve the letter that actually went into the bag. A change after posting
+// is a new fact on the current desk, never a rewrite of the old sheet.
+function enclosure(c,p) {
+  if(p.id==='red')return c.f.chats.gilly?.met===1
+    ? 'He brought your key. I put it in the back of the new door, to see how it would feel to come in that way.'
+    : 'He brought your invitation all folded up and I put my name on the outside. You have it in writing now.'
+  if(p.id==='sing')return c.f.chats.red?.met===1
+    ? 'Yes, that was my kitchen table you saw them measuring out for a post counter.'
+    : 'I heard the hammer every time it came down. I heard what they said about the stone at the window too.'
+  if(p.id==='edie'&&c.done('loop:witness'))return 'The people at the inquiry have been very particular about the names. Don’t put my hospital name on the outside.'
+  if(p.id==='pim'&&c.past==='siege')return 'As between old hands you will understand the position. The men are beginning to count the number of days since they slept anywhere else.'
+  if(p.id==='yarrow'&&c.job==='oath')return 'A witness, even to the existence of the dog, would be an enormous comfort.'
+  if(p.id==='cook'&&c.done('feast:host'))return 'I have heard from the White Apron that you’re a good person to ask about old soldiers who wake in the night.'
+  return ''
+}
+const dated=(c,key,h)=>(c.state.marks[key]?.hour??Infinity)<=h
 // Only new deeds provoke a scan after registration. Local times on letters
 // refer to receipt at a post stop; reading them is a separate player choice.
 export function invitations(c) {
@@ -15,7 +31,7 @@ export function invitations(c) {
   let incoming=[]
   for(const p of register){
     if(f.chats[p.id]||!c.done(p.when))continue
-    f.chats[p.id]={stage:'incoming',ask:0,last:0}
+    f.chats[p.id]={stage:'incoming',ask:0,last:0,extra:enclosure(c,p)}
     send(c,{kind:'letter',id:p.id,name:p.who+' · '+p.subject},p.at,f.home)
     incoming.push(p.who)
   }
@@ -40,9 +56,12 @@ export function answerBack(c,b,h) {
     b.goods=goodsHere(c,p.choices[ch.answer].goods)
     b.name='Re. '+p.subject
     ch.stage='coming'
+    if(p.id==='ot'&&dated(c,'road:wild',h))ch.revised='No horses for the King since the day they opened up the grass. Our office here is a shepherd’s hut again. Enclose a little from the old store while we’ve still a roof to put it under.'
+    if(p.id==='silk'&&dated(c,'silk:strike',h)&&!dated(c,'silk:treaty',h)&&!dated(c,'silk:buyout',h))ch.revised='Nothing comes off the shaft today. I have your answer and the women have taken the time on the line to put a parcel together for you out of what we had in the house.'
   } else {
     b.name='From '+p.who
     b.text=p.notes[(ch.ask-1)%p.notes.length]
+    if(p.id==='ot'&&dated(c,'road:wild',h))b.text=ch.ask%2?'A whole spring gone into the heads of grass this year. Nobody cutting them for dispatch.':'The foals come right up to the old post house. We have left a hole through the fence for them.'
     b.goods=goodsHere(c,p.goods)
   }
   depart(c,b,b.dst,b.returnTo,h,b.swift)
@@ -80,9 +99,10 @@ export function letterScene(c) {
   const p=byId[f.pen],ch=f.chats[p.id]
   if(f.page==='visit')return p.visit.title+'\n\n'+p.visit.text
   const reply=p.choices[ch.answer]
-  return p.who+' · '+title(c,p.at)+' · '+p.subject+'\n\n'+p.text+
-    (reply?'\n\nYou wrote · '+reply.label+'.':'')+
-    (ch.arrival?'\n\nReceived '+ch.arrival+'\n\n'+reply.text:'')+
+  const now=p.id==='ot'&&c.done('road:wild')?'The royal service has closed. The shepherds still take private letters at the old address.\n\n':''
+  return now+p.who+' · '+title(c,p.at)+' · '+p.subject+'\n\n'+p.text+(ch.extra?'\n\n'+ch.extra:'')+
+    (reply?'\n\nYou wrote · '+(ch.replyLabel||reply.label)+'.':'')+
+    (ch.arrival?'\n\nReceived '+ch.arrival+'\n\n'+(ch.revised||reply.text):'')+
     (ch.met!==undefined?'\n\n'+p.visit.title+' · '+p.visit.choices[ch.met].text:'')+
     '\n\n'+status(c,p,ch)+'.'
 }
@@ -132,8 +152,10 @@ export function letters(c,add,show) {
   } else if(ch.stage==='open') {
     p.choices.forEach((a,i)=>{
       const opts=choice(c,a)
-      add('reply'+i,a.label,{...opts,group:'Choose one reply',hours:1,hint:opts.hint+' Return to '+title(c,f.home)+'.'},()=>{
+      const label=p.id==='ot'&&i===1&&c.done('road:wild')?'Ask for news of the old riders':a.label
+      add('reply'+i,label,{...opts,group:'Choose one reply',hours:1,hint:opts.hint+' Return to '+title(c,f.home)+'.'},()=>{
         ch.answer=i
+        ch.replyLabel=label
         ch.stage='going'
         c.xp(a.skill,2)
         send(c,{kind:'reply',id:p.id,name:'Reply to '+p.who,returnTo:f.home},c.at,p.at,fast(c))

@@ -46,7 +46,7 @@ const offer=(c,i,j)=>{
   const [at,seller,lots]=sheets[i], [name,base,goods]=lots[j]
   const stock=c.state.flags.exchange?.towns?.[at]?.stock
   const plenty=stock&&Object.keys(goods).every(k=>stock[k]>=10)
-  const rebate=Number(plenty||false)+Number(c.f.wires[at]>c.hour)+Number(c.rank('guile')>=5)
+  const rebate=Number(plenty||false)+Number(c.f.wires[at]>c.hour)+Number(c.rank('guile')>=5)+Number(c.f.copies[at]?.mode==='private')
   const charge=voice(c)>=4||relay(c,at)||c.done('letter:gold')?0:1
   return {at,seller,name,goods,price:Math.max(2,base+charge-rebate),base,rebate,charge}
 }

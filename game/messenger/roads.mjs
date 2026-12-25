@@ -2,6 +2,7 @@
 // doorway can never become a road or an address merely by receiving mail.
 import {weather} from '../weather/climate.mjs'
 import {stops} from '../letter/counters.mjs'
+import {gazette} from './editions.mjs'
 export const districts=[
   ['Brackenford',['inn','green','market','woods','fen','quay','coast','pass']],
   ['High country',['mine','ruin','high','fell','red','frost','sky','glass']],
@@ -29,7 +30,7 @@ export function walks(c,k) {
 // A dispatch book records a definite road at booking. Weather and relays are
 // checked afresh when the carrier starts each leg. A settled leg always runs.
 export function cost(c,id,h,swift) {
-  if(swift||relay(c,id)||c.f.wires[id]>h)return 1
+  if(swift||relay(c,id)||c.f.wires[id]>h||Object.entries(c.f.copies).some(([k,v])=>gazette[k].to===id&&v.mode==='public'&&v.time<=h))return 1
   const w=weather(c,id,h)
   return w.storm?4:w.wet||w.fog||w.heat?3:2
 }
@@ -91,7 +92,7 @@ export function reroute(c,b,to,swift=false) {
   b.dst=to
   b.swift=swift
 }
-export const canCall=b=>!['reply','order','report','again'].includes(b.kind)
+export const canCall=b=>!['reply','order','report','again','erratum'].includes(b.kind)
 export const ready=(c,b)=>canCall(b)&&!b.due&&b.at===c.at
 export const atHome=c=>c.f.mail.filter(b=>ready(c,b))
 export const bagTitle=(c,b)=>b.name+' · '+title(c,b.dst)
@@ -106,12 +107,23 @@ export function eta(c,b) {
 // simulated for idle offices. One outbound leg can turn round only once.
 export function moveMail(c,back) {
   let returned=0
-  for(const b of c.f.mail) {
-    while(b.due&&b.due<=c.hour) {
-      const h=b.due
+  // Process bags in actual arrival order, including long rests. A dispatch
+  // received at noon must not pay for another runner's relay at dawn.
+  const queue=c.f.mail.filter(b=>b.due&&b.due<=c.hour)
+  while(queue.length) {
+    let h=Infinity
+    for(const b of queue)h=Math.min(h,b.due)
+    const arriving=[]
+    for(let i=queue.length-1;i>=0;i--)if(queue[i].due===h)arriving.unshift(...queue.splice(i,1))
+    for(const b of arriving) {
       b.at=b.way.shift()
-      next(c,b,h)
-      if(!b.due&& !canCall(b))back(c,b,h)
+      if(!b.way.length&&!canCall(b))back(c,b,h)
+      else if(!b.way.length)next(c,b,h)
+      else b.due=-1
+    }
+    for(const b of arriving) {
+      if(b.due<0)next(c,b,h)
+      if(b.due&&b.due<=c.hour)queue.push(b)
       if(!b.due&&canCall(b))returned++
     }
   }

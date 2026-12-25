@@ -3,6 +3,8 @@
 // six/twenty (relays), maker, relief, all, circle, dozen, friend<contact id>.
 // c.state.flags.messenger?.relays array, wires[stop] expiry hour, help[stop]
 // relief record. Read only from elsewhere. See bench.mjs for shared gear.
+// messenger:return, errata (five notices). Editions ordered in editions.mjs,
+// copies[source] = {edition,mode,time,signature,note,prior} on delivery.
 // Register new contacts in contacts.mjs/far.mjs. No time work until opted in.
 import {title,onRoad,moveMail,atHome} from './messenger/roads.mjs'
 import {bench,benchScene,stock,allRelays} from './messenger/bench.mjs'
@@ -10,6 +12,7 @@ import {invitations,answerBack,letters,letterScene,calls} from './messenger/lett
 import {carry,hands,bagScene,arrived} from './messenger/bags.mjs'
 import {report,news,newsScene} from './messenger/wire.mjs'
 import {purchased,shop,tradeScene} from './messenger/trade.mjs'
+import {receipt,copies,copyScene} from './messenger/returns.mjs'
 import {windows,windowScene} from './messenger/window.mjs'
 import {tests} from './messenger/replays.mjs'
 
@@ -17,11 +20,12 @@ const init=()=>({
   live:false,page:'',home:'inn',seen:-1,number:0,mail:[],relays:[],sheet:0,pick:0,collected:0,
   chats:{},pen:'',invites:false,letterPage:0,
   help:{},published:{},wires:{},clippings:{},region:0,source:'',
-  category:0,recipe:0,patterns:{},mat:0,seller:0,lot:0,
+  category:0,recipe:0,patterns:{},mat:0,seller:0,lot:0,copies:{},caseId:'',leaf:0,
   jobs:[],serial:0,piece:0,incident:-1,nextScene:0,steps:0,helped:0,served:{},delivered:0,perfect:0,jobDay:0,taken:{}
 })
 function turn(c,b,h) {
   if(b.kind==='report')report(c,b,h)
+  else if(b.kind==='erratum')receipt(c,b,h)
   else if(b.kind==='order')purchased(c,b,h)
   else answerBack(c,b,h)
 }
@@ -41,7 +45,7 @@ function scene(c){
     'Mail orders · Pay when you place your order. The runner must first reach the supplier, then bring the goods to your return address. Get a page of bank paper by copying books under Local work. Use it to send road reports.',
     'Hand deliveries · Carry other people’s things. Damage or a missed deadline costs a tip. The post is still worth delivering. Every third prompt, sound bag earns a warrant. Keep one eye on your clock if you stop to help anyone.'
   ].join('\n\n')
-  return windowScene(c)||bagScene(c)||letterScene(c)||tradeScene(c)||newsScene(c)||benchScene(c)
+  return windowScene(c)||bagScene(c)||letterScene(c)||tradeScene(c)||newsScene(c)||benchScene(c)||copyScene(c)
 }
 
 function actions(c,add) {
@@ -80,6 +84,7 @@ function actions(c,add) {
   hands(c,add,show)
   shop(c,add,show)
   news(c,add,show)
+  copies(c,add,show)
   bench(c,add,show)
   add('close','Close the post book',{hours:0,group:'Mainland post'},()=>show('','The clerk lifts the counter for the next customer.'))
 }
