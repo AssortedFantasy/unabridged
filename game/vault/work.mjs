@@ -16,6 +16,12 @@ const names={
   runner:'Road captain',free:'Relief',guard:'Guard',carter:'Carter',idle:'Leave',scout:'Scout'
 }
 export const assignment=(f,p)=>names[p.job]||pos(p.job)+' '+plans[f.rooms[p.job].site][0]
+// A captain can stand down in Dispatches until the next horn. Check
+// for an actual team so an orphaned assignment cannot trap an old save.
+export function roadDuty(f,p) {
+  const b=p.job==='runner'&&f.line?.convoys.find(q=>q.hand===p.id)
+  return b?'Convoy № '+b.serial+(b.appointed===f.watch?' · stand down in Dispatches':' · away until return or abandonment'):''
+}
 const practiced=(p,k)=>{if(level(p,k)<4)plus(p.skills,k)}
 const title = (r,k)=>k==='seam'?rock[r.type][0]:k
 function form(c,i,k,dist,on,p) {
@@ -90,7 +96,7 @@ export function orders(c,add,i) {
   })
   if(p)add('release','Release '+p.name+' to relief',{group:'Production',hours:0},()=>{p.job='free';c.log('The job is open to anyone again.')})
   for(const q of workers(f)) if(p!==q)add('hire'+q.id,'Assign '+q.name+' · '+fields[skill]+' '+level(q,skill),
-    {hours:0,group:'Appoint',hint:'From '+assignment(f,q)+'. '+result(form(c,i,order(r),dist,on,q))+(q.hurt?' after recovery.':'.')},()=>{
+    {hours:0,group:'Appoint',disabled:roadDuty(f,q),hint:'From '+assignment(f,q)+'. '+result(form(c,i,order(r),dist,on,q))+(q.hurt?' after recovery.':'.')},()=>{
       appoint(f,q,i);r.off=false
       c.log(q.name+' hangs up a jacket by the door of '+pos(i)+'.')
     })

@@ -30,7 +30,9 @@ You start with ten cart loads. Each item costs one load plus one per four steps 
 
 ### People
 
-Reserve quiet berths, give friends adjacent work and keep noisy workshops away from beds. A grove, Echo gallery or carved swallows buffer nearby noise. Public suppers improve ties. Unhappy neighbours can fight. Give leave or share ale to recover spirits. Hear a striker’s grievance to bring them home, then reassign them from leave.
+Reserve quiet berths, give friends adjacent work and keep noisy workshops away from beds. A grove, Echo gallery or carved swallows buffer nearby noise. If a bedroom is cut off, its residents take spare beds after the other reservations are honoured. Sleeping standing up normally costs two spirits.
+
+Public suppers improve ties. Unhappy neighbours can fight. Give leave or share ale to recover spirits. Hear a striker’s grievance to bring them home, then reassign them from leave.
 
 A dwarf who ends a watch with at least seven spirits after five watches can conceive a masterpiece. The choice to carry or exhibit each piece is permanent. Gallery benefits require an accessible Echo gallery. Recruiting both extra households and helping all eight makers is a long-term goal in its own right.
 
@@ -87,7 +89,9 @@ Sign in person. A local compact needs trust, earned by successful crossings and 
 
 Sell a standard part at the **Local exchange**, then buy the local material and study the trade. Town demand and seasonal premiums increase prices. Selling the same part repeatedly depresses its price until the next watch. Bring a district order for extra trust. Workwear made from a local design fetches its best price there.
 
-Dispatch wagons remotely. **Dispatches** lets you assign captains, pack spares and rescue stalled teams. Captains still need food at home. Rate of travel and hazard depend on weather, season, convoy policy, captain and road works. If a convoy sticks, spend stock, deliver a spare or give up some proceeds. Open a Goods yard for an extra slot.
+Dispatch wagons remotely. **Dispatches** lets you assign captains, pack spares and rescue stalled teams. Stand down a new captain there before the next watch to put them back on relief. Once the horn sounds, you can only reassign a serving captain when the convoy returns or you abandon the shipment. Captains still need food at home.
+
+Rate of travel and hazard depend on weather, season, convoy policy, captain and road works. If a convoy sticks, spend stock, deliver a spare or give up some proceeds. Open a Goods yard for an extra slot.
 
 ### Administration
 
@@ -103,6 +107,8 @@ Carried masterpieces work in several places. The Spore pannier grows a loaf in H
 ## Spoilers
 
 ### The assembly
+
+Cutting the winter crypt in the Pale Reach gives two extra beds at C1. A chartered company gains another bed at the gate for each road with a passing loop. These beds are assigned automatically.
 
 Three offices unlock the assembly. League requires three voting offices. Compacts vote, company offices vote at five trust and picketed offices cannot vote. An empire needs two Crown grants. A chartered company needs two company branches. Your constitution is permanent. Standing laws can change each assessment.
 

@@ -1,7 +1,7 @@
 import { lineGuard } from './politics.mjs'
 import { bonus,skill } from './plant.mjs'
 import { gate,around,active,route,pos,row,intact,workers,hurt,mood,list,buy,plus,addAll,records,height,spend,need } from './rules.mjs'
-import { level } from './work.mjs'
+import { level,roadDuty } from './work.mjs'
 import { display } from './kin.mjs'
 
 // The Tow put an iron chain across the Lantern Sea. Their cutters enter on
@@ -134,7 +134,7 @@ export function army(c,add) {
     if(f.stand!==-1)add('roam','Follow the enemy',{group:'Defence',hours:0,hint:'Guard every room.'},()=>{f.stand=-1;c.log('Boots slap on stone. The patrol is out again.')})
   }
   for(const p of workers(f))if(!p.hurt)add('muster'+p.id,(armed(p)?'Stand down ':'Muster ')+p.name,
-    {hours:0,group:'Watch bill',hint:'Guard '+level(p,'blade')+'. '+(armed(p)?'Return to relief.':'Leave current job.')},()=>{
+    {hours:0,group:'Watch bill',disabled:roadDuty(f,p),hint:'Guard '+level(p,'blade')+'. '+(armed(p)?'Return to relief.':'Leave current job.')},()=>{
       p.job=armed(p)?'free':'guard';c.log(p.name+' takes a place on the '+(armed(p)?'wall.':'relief list.'))
     })
   if(!b&&!f.truce) {

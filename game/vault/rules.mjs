@@ -118,7 +118,15 @@ export function powered(f) {
 }
 export const active = (f,kind,dist=route(f.rooms)) => Object.keys(dist).map(Number).filter(i=>f.rooms[i].site===kind)
 export const workers = f=>f.people.filter(p=>!p.away)
-export const beds = (f,dist) => 2+(f.line?.stations.some(r=>r.case==='crypt')?2:0)+(f.line?.rule==='company'?f.line.stations.filter(r=>r.road>=2).length:0)+active(f,'beds',dist).length*4+active(f,'keep',dist).length*2
+// The desk, new households and actual sleepers all count the same berths.
+export function berths(f,dist) {
+  const stations=f.line?.stations||[]
+  const atGate=2+(stations.some(r=>r.case==='crypt')?2:0)+
+    (f.line?.rule==='company'?stations.filter(r=>r.road>=2).length:0)
+  return [...active(f,'beds',dist).flatMap(i=>[i,i,i,i]),
+    ...active(f,'keep',dist).flatMap(i=>[i,i]),...Array(atGate).fill(gate)]
+}
+export const beds = (f,dist) => berths(f,dist).length
 export const mood = (p,n)=>p.morale=Math.max(0,Math.min(10,p.morale+n))
 export const hurt = (p,n=2)=>{p.hurt=Math.min(6,p.hurt+n);mood(p,-2)}
 export const tide = f=>(f.watch+1)%6===0

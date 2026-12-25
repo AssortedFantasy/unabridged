@@ -1,5 +1,5 @@
-import { active,around,route,workers,pos,beds,mood,plus,hurt,buy,records } from './rules.mjs'
-import { fields,skills,assignment,appoint,level } from './work.mjs'
+import { active,around,route,workers,pos,beds,berths,mood,plus,hurt,buy,records } from './rules.mjs'
+import { fields,skills,assignment,appoint,level,roadDuty } from './work.mjs'
 
 // Each pair shares a household. One remembered object survives a walkout.
 // A maker can give their piece to the traveller or keep it in the gallery.
@@ -80,7 +80,7 @@ export function relations(f) {
 }
 export function restKin(c) {
   const f=c.f, d=route(f.rooms),all=workers(f),notes=[]
-  let couches=[...active(f,'beds',d).flatMap(i=>[i,i,i,i]),...active(f,'keep',d).flatMap(i=>[i,i]),2,2]
+  const couches=berths(f,d)
   const table=active(f,'pub',d).length,ward=active(f,'hospice',d)
   const feast=f.feast
   let medicine=ward.length*2
@@ -93,7 +93,7 @@ export function restKin(c) {
   if(ale)f.stock.ale--
   const hungry=[]
   // Let the worse-off households take seats first. A named berth is honoured.
-  for(const p of [...all].sort((a,b)=>Number(b.bed>=0)-Number(a.bed>=0)||a.morale-b.morale)) {
+  for(const p of [...all].sort((a,b)=>Number(couches.includes(b.bed))-Number(couches.includes(a.bed))||a.morale-b.morale)) {
     p.age++
     const q=sibling(f,p)
     const bed=couches.splice(Math.max(0,couches.indexOf(p.bed)),1)[0]
@@ -187,7 +187,7 @@ export function households(c,add) {
     return
   }
   for(const [job,[name,hint]] of Object.entries(jobOptions))if(p.job!==job)
-    add('job'+job,name,{group:'Assignment',hours:0,hint},()=>{
+    add('job'+job,name,{group:'Assignment',hours:0,hint,disabled:roadDuty(f,p)},()=>{
       appoint(f,p,job);c.log(p.name+' takes the new badge of office. '+name+'.')
     })
   if(p.hurt)buy(c,add,'bandage','Dress the wounds','Household',{salve:1},'Return to work immediately.',()=>{

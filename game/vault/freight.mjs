@@ -119,9 +119,16 @@ export function fleet(c,add) {
     add('spare'+part,'Carry '+c.item('vault'+part).name,{group:'Fittings',cost:{['vault'+part]:1},hint:'+2 protection, up to four.',hours:0},()=>{
       b.kit=Math.min(4,b.kit+2);c.log('A spare tucked into the space above the axle.')
     })
-  if(!leader(f,b))for(const p of workers(f))if(!p.hurt&&p.job!=='runner')
+  const captain=leader(f,b)
+  if(captain&&b.appointed===f.watch)
+    add('standdown','Stand down '+captain.name,{group:'Convoy captain',hours:0,hint:'Return to relief before the horn. The convoy loses this captain’s protection.'},()=>{
+      captain.job='free';b.hand=-1
+      c.log(captain.name+' hands back the post bag and joins the relief list.')
+    })
+  if(!captain)for(const p of workers(f))if(!p.hurt&&p.job!=='runner')
     add('captain'+p.id,'Appoint '+p.name,{group:'Convoy captain',hours:0,hint:'Leaves current job until return. Reduces risk by '+(1+Math.floor(level(p,p.best)/2))+'.'},()=>{
-      for(const old of L.convoys)if(old.hand===p.id)old.hand=-1;b.hand=p.id;p.job='runner';c.log(p.name+' asks for the post bag. There may be time to write on the way out.')
+      for(const old of L.convoys)if(old.hand===p.id)old.hand=-1
+      b.hand=p.id;b.appointed=f.watch;p.job='runner';c.log(p.name+' asks for the post bag. There may be time to write on the way out.')
     })
   add('recallcart','Abandon this shipment',{group:'Dispatch',hours:1,hint:'Release the slot. Risk injury to the captain. No refund.'},()=>{
     drop(f,b,false);account(L,'Abandoned · '+label(b));c.log('The men walk home in pairs for warmth.')

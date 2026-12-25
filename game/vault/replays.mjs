@@ -9,6 +9,10 @@ const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPi
 // Supplies top out at five stages even before any equipment.
 const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
 export const tests=[
+  {name:'The winter crypt beds really sleep the fourth household',steps:[start,
+    v('signline linebank draw10 linemap'),track(1,2),
+    v('linebank draw10 linemap station4 depart guide guide guide guide petition compact linecase casecrypt homeward kin kin4 kin6 watch')],
+    check:c=>c.f.people.length===8&&c.f.people.every(p=>!p.thought.includes('standing up'))},
   {name:'The grant road',steps:[start,v('signline linebank draw10 linemap'),track(1,2),
     v('linebank draw10 linemap'),track(4,4),v('linebank draw10 linemap'),track(7,5),
     v('homeward line linebank draw10 linemap'),track(2,3),v('linemap'),track(3,3),
@@ -18,6 +22,8 @@ export const tests=[
     check:c=>c.f.line.stations[1].trained&&c.f.line.stations[1].case==='harness'},
   {name:'Road freight',steps:[investors,v('linedispatch drivecautious sendstaple captain1 homeward watch watch watch watch')],
     check:c=>c.f.line.stations[1].trips===1&&c.has('vaultYoke')&&c.f.people[1].job==='free'},
+  {name:'Change captains before the horn',steps:[investors,v('linedispatch drivecautious sendstaple captain1 standdown captain2 homeward war muster1 watch')],
+    check:c=>c.f.people[1].job==='guard'&&c.f.people[2].job==='runner'&&c.f.line.convoys[0].hand===2},
   {name:'Duty and gear',steps:[up,'buy:ore','buy:wood','go:pass','go:mine',
     v('enter catalog group0 planPin makeore catalog group3 planJack makewood'),'wear:vaultJack',
     v('desk duty chiefcraft desk map level1 roomA1 dig watch')],check:c=>c.trait('dig')>=2&&c.f.stock.blocks>=11},
