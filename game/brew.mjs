@@ -14,7 +14,7 @@ export default {
   id:'brew',title:'Blue Pottle',
   guide:{at:'fen',text:'Study the six signs of matter at Blue Pottle. Marry skin and marrow to brew cordials, grow glass and coax a new animal out of the still.'},
   places:{
-    brewHouse:{name:'Blue Pottle',links:['fen'],desc:'A bottle kiln, blue as a jay’s wing. Its enormous belly holds a kitchen, a little patch of green water and enough garden to keep a household in greens. A woman with a smear of gold across her forehead is cleaning a pan with a handful of grass.'},
+    brewHouse:{name:'Blue Pottle',links:['fen'],desc:c=>'A bottle kiln, blue as a jay’s wing. Its enormous belly holds a kitchen, a little patch of green water and enough garden to keep a household in greens. '+(c.f.child.end?'A boy in an apron is sweeping the hearth.':'A woman with a smear of gold across her forehead is cleaning a pan with a handful of grass.')},
     brewStill:{name:'The Marriage Still',links:['brewHouse'],desc:'Copper beaten to the thickness of a poppy petal. Two vessels, one open to the air and one with a long slender neck, stand on a bed of white sand.'},
     brewBird:{name:'The Pelican',links:['brewHouse'],desc:'A brass bird in a well of stairs. Two lights go sliding round its belly. At each of the six fins a little chute empties into a separate bone dish.'},
     brewNest:{name:'The Nursery',links:['brewHouse'],desc:'A shelf lined with moss. Three small holes in the ceiling let in the air, the light and the sound of people talking in the kitchen.'},
@@ -30,7 +30,8 @@ export default {
   }),
   scene(c){
     const f=c.f
-    if(c.at==='brewStill'||f.case&&f.portable)return benchScene(c)
+    if(c.at==='brewStill')return benchScene(c)
+    if(f.case&&f.portable){const local=({brewBird:chamber,brewNest:room,brewStudy:notes})[c.at];return (local?local(c)+'\n\n':'')+benchScene(c)}
     if(c.at==='brewBird')return chamber(c)
     if(c.at==='brewNest')return room(c)
     if(c.at==='brewStudy')return notes(c)

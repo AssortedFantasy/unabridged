@@ -1,7 +1,7 @@
 // A recipe is the final ordered pair, independent of apparatus and materials.
 // An experiment stores only its plan. Recheck the bag at firing time so
 // incidental travel, a defeated player or a gift cannot spend a stale quote.
-import {draws,names,signs,wheel,label,next,inBag,signsOf,saltId,families,glass,blanks,signNotes} from './signs.mjs'
+import {draws,names,signs,wheel,label,next,inBag,signsOf,families,glass,blanks,signNotes} from './signs.mjs'
 import {powers,quick,fixed} from './powers.mjs'
 export const rows=[blanks.slice(0,6),powers[0],quick,blanks.slice(6),fixed,powers[1]]
 export const products=Object.fromEntries(rows.flat().map(({id,name,desc})=>[id,{name,desc}]))
@@ -205,11 +205,11 @@ export function kitchen(c,add){
     f.started=true
     c.log(text+' Two each of '+which.map(i=>names[i]).join(', ')+'.')
   })
-  if(!f.started||!f.lesson)add('lesson','Ask Palla for a lesson',{group:'Kitchen',hours:0,hint:'Begin with six local reagents and a packet of spent earth.'},()=>{
+  if(!f.lesson)add('lesson',f.child.end?'Take Palla’s first lesson':'Ask Palla for a lesson',{group:'Kitchen',hours:0,hint:'Begin with six local reagents and a packet of spent earth.'},()=>{
     f.lesson=f.started=true
     for(const [i,id]of draws.entries()){c.give(id);f.known[id]=true}
     c.give('brewDross',2)
-    c.log('Palla turns the cup of your hand over and draws a black line down the back. “Skin is what the world sees. Marrow is what it can make of you. In a marriage, the first thing gives its skin and the second its marrow. What falls away is spent earth. A little will pay for a turn of the wheel.”\n\n“Try fever knot with the drowned tooth for Root and Root. Or knot with ant glass. Root and Fang. Red clover, for hurts. Beak has all six written down now. You can ask him for combinations at the still.”')
+    c.log((f.child.end?'You turn to the first page of her notebook. ':'')+'Palla turns the cup of your hand over and draws a black line down the back. “Skin is what the world sees. Marrow is what it can make of you. In a marriage, the first thing gives its skin and the second its marrow. What falls away is spent earth. A little will pay for a turn of the wheel.”\n\n“Try fever knot with the drowned tooth for Root and Root. Or knot with ant glass. Root and Fang. Red clover, for hurts. Beak has all six written down now. You can ask him for combinations at the still.”')
   })
   for(const [name,id,desc] of glass){
     if(!f.fitted[id]&&c.has(id))add('fit'+id,'Fit '+name+' glass',{group:'Glassware',cost:{[id]:1},hint:desc},()=>{

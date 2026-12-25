@@ -294,4 +294,3 @@ export function outside(c,add){
     c.log('Someone has been giving them presents. They have formed an opinion of what presents are, and solemnly give you a handful of the things they love the most.')
   })
 }
-

@@ -62,7 +62,7 @@ function output(r){
 const goods=(c,out)=>Object.entries(out).map(([k,n])=>n+' '+c.item(k).name).join(', ')||'nothing'
 const sinks=[
   'Catch on wool for common goods. Raise no fins and you can watch four exchanges. The light jumps through itself and condenses in hard clear stones.',
-  'Catch in water for pure salts of each meeting sign. Exchanges attract muslin moths. Bind two salts and the bird will let you try this.',
+  'Catch in water for pure salts of each meeting sign. Exchanges attract muslin moths. Bind one new bearing and the bird will let you try this.',
   'Catch on a mirror for the fine work. Root gives lynx oil. Fang and Shell give five spent earth each. Flame gives salt of absence. Wing gives eight coin. Eye gives a gem. An exchange calls a muslin moth.'
 ]
 const orders=[
@@ -163,7 +163,7 @@ export function pelican(c,add){
     })
   }
   if(n===1&&!r.skies.slice(1).some((_,i)=>c.has(saltId(i+1))))add('bearings','Examine the bearings',{group:'Bearings',hours:0,hint:'Bind pure salts to unlock starting positions and catch filters.'},()=>{
-    c.log('Five round mouths, one plugged with seed green salt. Bring any pure salt other than Root from the Marriage Still. A second bearing lets you catch pure salts on the fly.')
+    c.log('Six round mouths, one plugged with seed green salt. Bring any pure salt other than Root from the Marriage Still. A second bearing lets you catch pure salts on the fly.')
   })
   if(!o&&!r.mother){
     add('pupil','Offer Ermine a chair in the nursery',{group:'A bird in spectacles',hint:'She lends the egg an extra instinct. Permanent.'},()=>{

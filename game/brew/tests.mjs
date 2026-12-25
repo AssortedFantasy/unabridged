@@ -26,3 +26,8 @@ tests.push(
   {name:'hunter of six houses',steps:[born,hunt(0,2),hunt(1,2),hunt(2,2),hunt(3,3),hunt(4,2),hunt(5,3),b('endflood','walk'),'go:brewHouse','brew:stock'],check:c=>c.done('brew:hunter')&&c.done('brew:flood')},
   {name:'tracing the lineage',steps:[live,'go:brewHouse','go:fen','go:woods','brew:trail0','go:green','go:market','go:quay','brew:trail5','go:coast','brew:trail1','go:quay','go:market','go:pass','brew:trail3','go:ruin','brew:trail4','go:pass','go:mine','brew:trail2','go:under','go:fen','go:brewHouse','go:brewNest','brew:trait2'],check:c=>c.done('brew:species')&&c.f.child.trait===2}
 )
+const series=i=>['go:brewHouse',b('mud','air'),'go:brewStudy',...(i?[]:b('sealself')),b('series'+i),'rest','rest','rest','brew:read']
+tests.push({name:'the woman pouring',steps:[
+  home,b('lesson','mud','air','mud','mud'),'go:brewStill',...Array.from({length:6},(_,i)=>pair(0,i)),
+  ...Array.from({length:6},(_,i)=>series(i)),b('pension','stipend')
+],check:c=>c.done('brew:square')&&c.has('brewFolio')&&c.done('brew:papers')&&c.f.beak.claim==='pension'})
