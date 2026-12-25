@@ -1,0 +1,51 @@
+// Physical stock is in the common inventory. A label in f.labels records
+// the construction of each hand-cut piece. The front label is the one worn.
+// Labels are trimmed after outside sales. A bare item keeps its base traits.
+import {items,book,id,row,addTraits,extra,brief} from './cloth/book.mjs'
+import {initial,supplyScene,supplies} from './cloth/supply.mjs'
+import {setup,loomScene,loom} from './cloth/loom.mjs'
+import {dyeInit,dyeScene,dye} from './cloth/dye.mjs'
+import {cutScene,cut} from './cloth/cut.mjs'
+import tests from './cloth/tests.mjs'
+
+export default {
+  id:'cloth',title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
+  items,
+  places:{
+    clothYard:{name:'Draper’s Yard',links:['market'],desc:'Two long sheds shut out the noise of the market. Everything in the yard has a price, including the contents of the basket under the cutting table.'},
+    clothPens:{name:'Pell’s Shearing Board',links:['clothYard','fell'],desc:'The road climbs to a fold on the lower fell. A pile of folded hurdles reaches to the roof. The boards have been scrubbed clean for shearing.'},
+    clothWool:{name:'The Wool Room',links:['clothYard','clothPens'],desc:'An open leat runs past the scouring pans and out to the retting pond. Light falls all along the row of wheels from windows set high in the north wall.'},
+    clothLoom:{name:'Four-Bar Weaving Shed',links:['clothWool','clothYard'],desc:'A stout oak loom, sunk at the foot for the treadles. For a penny the boy next door will sit behind it all day and pick up fallen spools.'},
+    clothVat:{name:'The Bluehouse',links:['clothLoom','clothYard'],desc:'A woollen cord hangs from the lowest rafter, dark at one end and pale at the other. Each new dyer takes a cutting and tries to match the blue.'},
+    clothCut:{name:'The Cutting Room',links:['clothVat','clothYard'],desc:'Two heavy shears on a long board. The cutter has sewn a sheath for a piece of chalk into the sleeve of her gown.'},
+    clothFlat:{name:'The Show Flat',links:['clothYard'],desc:'One bed, a bare floor, a small table, a pair of high windows. The lease includes the room behind, where the sewing women drink tea and do the accounts.'}
+  },
+  init:()=>({...structuredClone(initial),...setup(),...dyeInit(),group:'',cut:null,number:0,labels:{},sewn:[],collections:[],recipes:[]}),
+  actions(c,add) {
+    if(c.at==='clothYard') {
+      const act=row(add,'Draper’s Yard')
+      act('help','Ask the cutter where to start','Learn how to make or buy cloth.',()=>{
+        c.f.first=true
+        c.log('“Quick job? Spin flax on Brackenford Green or buy cloth in the market. Open it in my cutting room. A shirt, a bag or a hood should fit.”\n\n“For a full length, shear a fleece and scour it in the Wool Room. Spin once each for warp and weft. Take both to the weaving shed. Weave for the cutting room, dye it in the Bluehouse and mark it in chalk before you cut. Everything keeps until you get back.”')
+      },'',0)
+    }
+    supplies(c,add);loom(c,add);dye(c,add);cut(c,add)
+  },
+  scene(c) {
+    if(c.at==='clothYard')return 'Open market cloth at the Cutting Room for a quick start. For a full length, start at Pell’s Shearing Board. '+c.f.rolls.length+' lengths on the rack.'
+    return supplyScene(c)||loomScene(c)||dyeScene(c)||cutScene(c)
+  },
+  after(c,a,prev) {
+    for(const [k,list] of Object.entries(c.f.labels)) {
+      const n=c.state.bag[k]||0
+      if(!n)delete c.f.labels[k]
+      else if(list.length>n)list.length=n
+    }
+  },
+  bonuses(c) {
+    const t={}
+    for(const k of Object.values(c.state.gear||{}))if(c.state.bag[k]&&c.f.labels[k]?.length)addTraits(t,extra(c.f.labels[k][0]))
+    return t
+  },
+  tests
+}
