@@ -115,6 +115,27 @@ function anger(f,i,n) {
   }
   return ''
 }
+// A guide is attached to the numbered household, even if it moves to a new plot.
+// Sale, desertion, a paid ransom or service ashore ends its obligation to the press.
+export function guideOutcome(c,p,kind,where) {
+  const f=c.f,i=f.map.findIndex(x=>x.family?.n===p.n)
+  if(i<0)return
+  const x=roll(f,i)
+  x.guide={kind,where}
+  const n={sold:4,missing:3,ransom:2}[kind]
+  if(n){
+    const message=anger(f,i,n)
+    c.log(x.name+' take the fleet nail out of their door. No second surety. '+n+' grievances.'+(message?' '+message:''))
+  }
+}
+function pressBlock(f,x){
+  if(f.passenger?.n===x.n||f.trip?.rider?.n===x.n)return 'Your guide is already aboard.'
+  if(!x.guide)return ''
+  const {kind,where}=x.guide
+  if(kind==='sold')return 'Sold to the '+clans[where]+'. Bring cloves to their harbour to redeem the guide.'
+  if(kind==='watch')return 'On watch with the '+clans[where]+'.'
+  return {ransom:'This family already paid the ransom.',missing:'Their guide never came back.',home:'Returned under safe conduct.'}[kind]
+}
 export function levyTick(c,hunger) {
   const f=c.f,log=[]
   if(!f.banners)return ''
@@ -176,7 +197,7 @@ export function bannerScene(c) {
   const totals=clanNames.map((k,i)=>k+' '+weight(f,i)).join(' · ')
   const show=plots(f).map(n=>{
     const h=roll(f,n)
-    return plot(n)+(h?' — '+h.name+' · '+clanNames[h.house]+' · '+(h.refuse?'refusing':h.rate)+' · grievance '+h.grief+'/4'+(kin(f,n)?' · neighbours':''):' — unlisted')+(!active(f,n)?' · idle':'')
+    return plot(n)+(h?' — '+h.name+' · '+clanNames[h.house]+' · '+(h.refuse?'refusing':h.rate)+' · grievance '+h.grief+'/4'+(kin(f,n)?' · neighbours':''):' — unlisted')+(!active(f,n)?' · idle':'')+(h&&pressBlock(f,h)?' '+pressBlock(f,h):'')
   })
   return 'Extra succession votes — '+totals+'. '+f.rice+' rice · '+f.wood+' wood · '+f.honor+' renown. '+b.exiles+' houses expelled.\n\n'+show.join('\n\n')+
     (x?'\n\n'+rows[x.kind][2]+' '+(kin(f,i)?'Their trade is next door. +1 vote or an extra tax coin.':'They want to live beside a '+rows[x.kind][1]+'.'):'')
@@ -210,7 +231,7 @@ function schedule(c,add,b,i) {
         tax:'You watch until they produce a coin. It comes out of a little drawstring purse with two hooks to keep it closed. A second purse hangs empty on the same string.',
         press:'There are five adults at the table. One starts taking his shoes off and another starts putting them on. They knew before you did.'
       }[id])
-    })
+    },id==='press'?pressBlock(f,x):'')
   for(let n=0;n<3;n++)if(n!==x.house) {
     const easy=f.origin==='agent'||c.job==='oath'||c.job==='house'
     act('flag'+n,'Declare for the '+clans[n],(easy?'No cost.':'Spend one renown.')+' Add one grievance. Changes votes immediately under crews law.',()=>{

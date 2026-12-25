@@ -4,6 +4,8 @@ const tides=path('bell','bell','bell','bell')
 const reign=[tides,path('@reefMask','heir0','crown','@reef')]
 const work=(i,kind)=>path('row'+Math.floor(i/4),'plot'+i,'make'+kind)
 const trip=(j,end='visit')=>path('sail'+j,'lane1','shade','lane1','escort','lane1','strip','lane1','flag','lane1','ancestor',end)
+const guide=[start,path('@reefWalk','@reefLedger','count','visit1','rentpress','@reefMask','@reef','@reefJetty','send1')]
+const sold=[guide,trip(0,'ransom'),'reef:visit']
 const payroll=[['path:past','path:pastcell','path:trainguile','path:takesalt'],start,path('@reefJetty','night','sail0','lane1','shade','lane1','escort','lane1','strip','lane1')]
 const pact=(j,key)=>[trip(j),path('@reefMoot','sit'+j,key,'leave','@reefJetty')]
 const war=[start.slice(0,-1),'reef:deep',tides,path('@reefMask','heir0','crown','@reef','bell','bell','bell','@reefJetty'),
@@ -36,6 +38,9 @@ export default [
   {name:'all three houses',steps:[start,path('@reefMask','lawcrews','heir1','canvass','canvass','kin','@reef'),tides,path('@reefMask','heir1','crown','heir0','peace','kin','@reef','@reefJetty'),trip(2),trip(2),path('@reef'),tides,path('@reefMask','heir2','crown')],check:c=>c.done('reef:circuit')},
   {name:'shore engineering',steps:[start,path('@reefWalk'),work(3,'yard'),work(6,'hut'),path('row1','plot6','haul','row1','plot7','@reef','bell','bell','bell','@reefBridge','boil','boil','boil','log','log','log','canal','breakwater')],check:c=>c.f.canal&&c.f.breakwater},
   {name:'privateer',steps:[start,path('@reefJetty'),trip(1,'raid'),path('slip','guard','aim','slip','shoot','@reefMoot','sit1','trophy')],check:c=>c.done('reef:privateer')&&c.f.sunken[1]},
-  {name:'full hold',steps:[start,path('@reefJetty','sail0','lane1','shade','lane1','loadcloves','lane1','loadsail','lane1','fight','slip','slip','slip','lane1','ancestor','sell','issue')],check:c=>c.f.wood===11&&c.has('coin',26)}
+  {name:'full hold',steps:[start,path('@reefJetty','sail0','lane1','shade','lane1','loadcloves','lane1','loadsail','lane1','fight','slip','slip','slip','lane1','ancestor','sell','issue')],check:c=>c.f.wood===11&&c.has('coin',26)},
+  {name:'A guide sold abroad closes the bridge',steps:sold,check:c=>c.f.map[1].family.refuse&&c.f.map[1].family.guide.where===0&&c.f.rep[1]===-2},
+  {name:'One cargo for the safe conduct home',steps:[sold,trip(0,'free0').map(k=>k==='reef:escort'?'reef:loadcloves':k),'reef:visit'],
+    check:c=>c.done('reef:redemption')&&!c.f.map[1].family.refuse&&c.f.map[1].family.guide.kind==='home'&&!c.f.hold.length}
 ]
 

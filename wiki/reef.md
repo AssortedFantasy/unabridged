@@ -81,6 +81,10 @@ Find the **Bridge Roll** between the Survey Walk and House of Masks. List stilt 
 
 At four grievances a family refuses, taking away crew and strengthening attackers. Compensate them with food or use your crew to replace them at a loss of clan regard. Under crews law the extra votes can change the heir. Buy a candidate’s first levy before succession for two more hands. A win pays five coins plus twice the clan’s bridge votes. Losing creates a rival despite any pledge.
 
-A pressed family can provide a guide at the jetty. The household returns to free tenure. The sailor takes one hold space, shows the next bends and adds two crew while aboard. At landfall sell the guide, demand a ransom from their family or leave an observer to add two wind on later trips to that harbour. Taking them home clears grievances and improves regard. Sinking or abandoning the voyage with the guide aboard loses one regard with their clan.
+A pressed family can provide a guide at the jetty. The household returns to free tenure. The sailor takes one hold space, shows the next bends and adds two crew while aboard. Taking them home clears grievances and improves regard. The family can then provide another guide. Every other outcome ends this household’s service to the press.
+
+- Leave an observer ashore to add two wind on all later trips to that harbour. One observer per harbour.
+- Demand a ransom from their own clan for 14 coin. This adds two grievances and costs one regard. Losing the guide at sea adds three grievances and costs one regard.
+- Sell the guide to a different clan for ten coin. Four grievances close the family’s bridge. To bring the sailor back, take cloves to the buyers’ harbour and exchange them for safe conduct at landfall. This clears grievances, ends refusal and restores one regard. Look up the buyers in the Bridge Roll.
 
 Boat folk, smugglers, privateers and those who sold Low Street can take night freight. With the payroll aboard friendly colours no longer work at the patrol. Hand it over for six coins, evade or fight through and keep it until port. Once battle starts you must defeat the patrol or abandon the voyage. Splitting the pay with the crews at landfall trades some of the money for renown.
