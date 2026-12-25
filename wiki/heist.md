@@ -15,11 +15,36 @@ Each house has a loop. From the front, the west room holds evidence and a noisy 
 
 Take one partner. Pike adds 3 bulk and can lift a vault door. Liska talks you through two sightings. Kett redirects two patrol beats. Using a diversion costs no time. The regular circuit resumes after the diverted beat.
 
+## Tradecraft
+
+Wear hauling gear before entering to increase capacity. Guile plus stealth 4 grants an extra bluff. Heart plus speech 5 or a speaking likeness gives an extra diversion. A cake of dressmaker’s wax from Rook Row silences the service release.
+
+Choose one special move per entry if you qualify. Heart plus speech 3 argues away 2 alarm. Lore plus focus 3 opens the vault remotely for 1 alarm. Craft plus focus 4 opens it silently at the door. Guile plus stealth 5 or six misdirected spy patrols lets you leave with the sack from anywhere.
+
+## Rook Row
+
+From the Left Glove, visit the long bench in **Rook Row**. Take an errand, follow the journal and return to the same person. Their introductions are optional. Sign one to turn on its benefits and grudges across the three adventures. At 2 standing you have an ally. Below zero you have an enemy. Suspend a signature to switch both effects off. A meeting can restore standing to 2 once per contact.
+
+| Contact | As an ally | With a grudge |
+|---|---|---|
+| Ris | More carrying capacity and a share of day wages in her apron | Less support in wage talks |
+| Orde | Extra bluff and help with bail | Higher opening alarm and pressure on prisoners |
+| Selve | Protect a client’s confidence | Shorter paid hearings and riskier personal intelligence jobs |
+| Renn | Better prices for valuables and intelligence | Worse prices and a leak to recovery men |
+
+Complete any errand to take a shift in the Tally Office. Hear the four claims in any order. Check a claim and defer it while looking at the others. Strike the false claim first to free money in the drawer. Use the surplus for full wages or make up a shortfall yourself. High scrutiny loses the duplicate page, even if you paid everyone correctly. You can go out and return to the same window.
+
 ## Connections
 
 The Left Glove can supply a witness for [The little door](bar.md). A silent robbery also helps investigate a leak in [A Common Air](spy.md).
 
+Duplicate wage pages and red lodging tickets help in the wages office and on witness journeys. Ris’s apron gives one daily share when you bake, spin, gather timber, rake salt, work the linseed press or sort ore.
+
 ## Spoilers
+
+### At the window
+
+Strike M. Pigeon, E. Swan and the night superintendent respectively. Each releases enough money to pay every other claimant in that shift. Stop all three false claims and pay six genuine workers in full to win their confidence at the final meeting. Keeping the book preserves evidence. Dividing the chest credits 30 coin to the wage claim. Selling the book and splitting the chest with Renn are permanent decisions.
 
 ### Locks and wards
 

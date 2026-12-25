@@ -1,3 +1,6 @@
+import {yard,yardInit,yardScene,payroll} from './heist/yard.mjs'
+import {gear,row,circle,ally,grudge,tools,fingers,study,influence,canCarry,price,hasItem} from './heist/ledger.mjs'
+import {tieScene,tieLead,ties,share} from './heist/bench.mjs'
 /*
  * Exports heistDen (off market), heistHouse (gated), heistPardon (court seal).
  * Milestones heist:returned0/1/2 or heist:sold0/1/2 (stride, face, voice),
@@ -99,7 +102,8 @@ const nextBeat = f => (f.run.beat+1)%selected(f).route.length
 const coming = f => f.run.lure ?? selected(f).route[nextBeat(f)]
 const mass = (f,k) => k==='prize'?selected(f).bulk:k==='loot'?2:1
 const load = f => f.run.bag.reduce((n,k)=>n+mass(f,k),0)
-const capacity = f => 4+(f.partner===0?3:0)+(knows(f,0)?2:0)
+const capacity = f => 4+(f.run?.haul||0)+(f.partner===0?3:0)+(knows(f,0)?2:0)
+const alarm=c=>Math.min(4,c.f.heat+Number(grudge(c,1)))
 const goods = (f,k) => selected(f)[k]
 const evidence = f => f.jobs.filter(s=>s.proof).length
 const unlocked = f => f.jobs.slice(0,3).every(s=>s.settled)
@@ -112,8 +116,8 @@ function enter(c,room) {
   const f=c.f, j=selected(f)
   f.run={
     room, beat:record(f).plan?f.start:c.rand(j.route.length),
-    bag:[], alarm:f.heat, cover:(f.partner===1?2:0)+Number(knows(f,1)),
-    calls:(f.partner===2?2:0)+Number(knows(f,2)), hidden:false,
+    bag:[], haul:canCarry(c)+2*Number(ally(c,0)), trick:false, alarm:alarm(c), initial:alarm(c), cover:Number(ally(c,1))+Number(fingers(c)>=4)+(f.partner===1?2:0)+Number(knows(f,1)),
+    calls:Number(influence(c)>=5||hasItem(c,"stageMask"))+(f.partner===2?2:0)+Number(knows(f,2)), hidden:false,
     lure:null, open:false, wheels:[0,0,0]
   }
   c.move('heistHouse')
@@ -132,7 +136,7 @@ function leave(c,caught=false) {
     c.hurt(3)
     return
   }
-  if(r.alarm>f.heat) f.heat=Math.min(3,f.heat+1)
+  if(r.alarm>(r.initial??f.heat)) f.heat=Math.min(3,f.heat+1)
   c.log('Back at the stall, three expectant hands pull at the cords. '+(r.bag.length?r.bag.map(k=>j[k]).join(', ')+'.':'Empty. Someone puts the kettle on.'))
   if(r.bag.length) {
     c.xp('guile',2)
@@ -145,8 +149,8 @@ function leave(c,caught=false) {
   for(const k of r.bag) {
     s[k]=true
     if(k==='loot') {
-      c.give('coin',j.value)
-      c.log('The receiver pays '+j.value+' coin for the '+j.loot.toLowerCase()+'.')
+      c.give('coin',price(c,j.value))
+      c.log('The receiver pays '+price(c,j.value)+' coin for the '+j.loot.toLowerCase()+'.')
     }
     if(k==='proof') c.log(j.clue)
     if(k==='prize'&&f.job===3) c.log('A note inside the patch reads, “To whoever finds this. Ask us first.” Seven thumbprints. The bellfounders lodge at the Orr Ferry.')
@@ -187,6 +191,26 @@ function inside(c,add) {
       c.log('A little stumble, then the quick patter of a guilty run. The patrol turns.')
     })
   }
+  if(p===1&&!r.open&&c.has('heistWax'))step('hush','Plug the bells with wax','Use one wax to pull the service release silently.',()=>{
+    r.open=true
+    c.log('The hammers come down and stay there. It takes a deal of patience to keep your hands still.')
+  },{cost:{heistWax:1}})
+  if(!r.trick){
+    const work=(id,name,hint,cb)=>step(id,name,hint+' One special move per entry.',()=>{r.trick=true;cb()},{group:'Tradecraft',hours:0})
+    if(influence(c)>=3&&r.alarm>0)work('talk','Argue with the sergeant','Heart + speech 3 clears 2 alarm.',()=>{
+      r.alarm=Math.max(0,r.alarm-2)
+      c.log('You ask to see a superior officer. The sound of the hunt breaks off halfway up the stairs.')
+    })
+    if(p===3&&!r.open&&tools(c)>=4)work('wedge','Unseat the ratchet','Craft + focus 4. Open the lock without spending a beat.',()=>{
+      r.open=true
+      c.log('You feel for the notch where the metal rolled under the original punch. A little pressure and the whole assembly drops straight down.')
+    })
+    if(study(c)>=3&&!r.open)work('copy','Quote a delivery order','Lore + focus 3. Open the vault from anywhere. +1 alarm.',()=>{
+      r.open=true;r.alarm++
+      c.log('You shout today’s docket number along the brass pipe. Someone at the far end gives the release a pull.')
+    })
+    if((fingers(c)>=5||c.done('spy:phantom'))&&r.bag.length)work('stairs','Take the servants’ stairs','Guile + stealth 5 or six patrols misled. Leave now with all your goods.',()=>leave(c))
+  }
   if(p===1&&!r.open) step('wire','Pull the service release','Open the vault remotely. +2 alarm.',()=>{
     r.open=true
     r.alarm+=2
@@ -218,7 +242,7 @@ function inside(c,add) {
   const k=({1:'proof',2:'loot',4:'prize'})[p]
   if(k&&!s[k]&&!r.bag.includes(k)) {
     const noisy=k==='prize'&&!s.ward
-    step('take','Bag '+j[k]+' · '+mass(f,k)+' bulk',noisy?'+3 alarm. Disable in '+j.rooms[2]+'.':k==='loot'?'Worth '+j.value+' coin.':k==='proof'?'Evidence for the inquiry.':'The ward is silent.',()=>{
+    step('take','Bag '+j[k]+' · '+mass(f,k)+' bulk',noisy?'+3 alarm. Disable in '+j.rooms[2]+'.':k==='loot'?'Worth '+price(c,j.value)+' coin.':k==='proof'?'Evidence for the inquiry.':'The ward is silent.',()=>{
       r.bag.push(k)
       if(noisy)r.alarm+=3
       c.log(k==='loot'?j.extra:k==='proof'?j.clue:'It’s warm through the sacking.'+(noisy?' Somewhere a bell starts up.':''))
@@ -243,17 +267,24 @@ const three = [
   'heist:free','heist:job2',haul,reset,paper,reset,'heist:free','heist:job3',haul
 ]
 
+const callRis=['go:green','go:market','buy:rope','go:heistDen','go:heistRow',moves('bench0 sign hear'),'go:heistDen','go:market','go:quay','heist:fast0','go:market','go:heistDen','go:heistRow','heist:stand']
+const counter=(fake,other)=>moves('shift claim'+fake+' read strike '+other.map(n=>'claim'+n+' payout').join(' ')+' close')
+const pay=[callRis,'go:heistYard',counter(1,[0,2,3]),counter(3,[0,1,2]),counter(0,[1,2,3])]
 export default {
   id:'heist', title:'The court of small forfeits',
+  guide:{at:'market',text:'Meet three thieves at the Left Glove and plan a robbery, or find out who owns the wages in Rook Row.'},
+  after:share,
   places:{
+    heistYard:{name:'The Tally Office',links:[row],desc:'A window the width of two hands. White for money paid, red for lodging, black for money carried forward. The red bottle is almost empty.'},
+    heistRow:{name:'Rook Row',links:['heistDen'],desc:'A dozen lodgings off the rag market. Most of the ground floor has been knocked through to make one bar. A copper on the counter buys the use of a chair until the next change of shift.'},
     heistDen:{name:'The Left Glove',links:['market'],desc:'At the back of a secondhand clothes stall, a guild of thieves meets under a wedding dress. “The court takes a piece of a body in lieu of a fine,” says the receiver. “We take it back. Whose it is after that, well.”'},
     heistHouse:{name:'Inside the cordon',links:[],desc:c=>{
       const f=c.f,j=selected(f),p=f.run.room
       return j.name+' · '+j.rooms[p]+'. '+j.notes[p]
     }}
   },
-  items:{heistPardon:{name:'Seal of remission',desc:'The king’s rubber thumb. Use at the Left Glove to clear watch heat.'}},
-  init:()=>({job:0,jobs:jobs.map(score),partner:-1,start:0,heat:0,rope:false,run:null,asked:false,trial:false,active:false}),
+  items:{...gear,heistPardon:{slot:'tool',traits:{speech:1},tags:'badge',value:20,name:'Seal of remission',desc:'The king’s rubber thumb. Use at the Left Glove to clear watch heat.'}},
+  init:()=>({circle:circle(),yard:yardInit(),job:0,jobs:jobs.map(score),partner:-1,start:0,heat:0,rope:false,run:null,asked:false,trial:false,active:false}),
   defeat(c){c.f.run=null},
   tick(c,from,to){
     const f=c.f,r=f.run
@@ -277,6 +308,8 @@ export default {
     }
   },
   scene(c){
+    if(c.at===yard)return yardScene(c)
+    if(c.at===row)return tieScene(c)
     const f=c.f,r=f.run,j=selected(f),s=record(f)
     if(c.at==='heistHouse'){
       const p=r.room
@@ -293,13 +326,16 @@ export default {
       return [
         j.name+'. '+j.brief,
         'Inside by bulk · '+(needed.join(', ')||'House empty')+'. '+(s.prize&&!s.settled?'In hand · '+j.prize+'.':''),
-        'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+capacity(f)+'. Starting alarm '+f.heat+'/6. A sighting costs 2. A live ward costs 3. Oil clears 2.',
+        'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+(capacity(f)+canCarry(c)+2*Number(ally(c,0)))+'. Starting alarm '+alarm(c)+'/6. A sighting costs 2. A live ward costs 3. Oil clears 2.',
+        'Guile + stealth 4 gives an extra bluff. Heart + speech 5 gives a diversion. Dressmaker’s wax silences the west release. Gear for hauling is counted on entry.',
         'Evidence '+evidence(f)+'/4. '+(!unlocked(f)?'Settle all three claims to learn where the judge keeps the last breath.':''),
         s.plan?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[(f.start+i)%j.route.length]]).join(' → ')+'.':''
       ].filter(Boolean).join('\n')
     }
   },
   actions(c,add){
+    if(c.at===yard)return payroll(c,add)
+    ties(c,add)
     const f=c.f,j=selected(f),s=record(f),i=f.job,end=f.jobs[3]
     if(c.at==='heistHouse')return inside(c,add)
     if(c.at==='quay'&&end.prize&&!end.settled&&!f.asked)add('ask','Ask the seven bellfounders',{},()=>{
@@ -397,12 +433,17 @@ export default {
   },
   journal(c){
     const f=c.f
+    if(tieLead(c))return 'Rook Row via the Left Glove · '+tieLead(c)
+    if(!f.yard.duty&&f.circle.ties.some(t=>t.stage===3))return 'The Tally Office in Rook Row · '+f.yard.shift+'/3 shifts. Find out who gets the red money.'
     if(!f.active)return
     const end=f.jobs[3]
     if(end.settled&&f.trial)return
     return 'Left Glove, Cloth Market · '+(end.prize&&!end.settled&&!f.asked?'Ask the bellfounders at Orr Ferry. ':end.settled?'':unlocked(f)?'Settle the last breath. ':f.jobs.filter(s=>s.settled).length+'/3 claims settled. ')+(f.trial?'Inquiry won.':evidence(f)+'/4 exhibits. Three force an inquiry.')
   },
   tests:[
+    {name:'the red column',steps:[pay,moves('book dividend memorial')],check:c=>c.done('heist:trusted')&&c.has('heistPage',5)&&c.f.yard.trust===9},
+    {name:'two corners of a bargain',steps:[pay,moves('sellBook cut memorial')],check:c=>grudge(c,0)&&c.done('heist:cut')},
+    {name:'work clothes',steps:[callRis,'go:heistDen','go:market','buy:cloth','buy:cloth','sell:bread','go:heistDen','go:heistRow','heist:fit','wear:heistApron','go:heistDen','go:market','go:green','bake'],check:c=>c.wears('heistApron')&&c.f.circle.paidDay===c.day},
     {name:'understudy and paired lock',steps:[start,first,'heist:free'],check:c=>knows(c.f,0)&&c.f.jobs[0].proof},
     {name:'theft and betrayal',steps:[start,first,'heist:sell'],check:c=>c.done('heist:sold0')},
     {name:'seized',steps:[start,moves('case enter to1 wire'),'rest'],check:c=>c.at==='heistDen'&&!c.f.run&&c.f.heat===2},
