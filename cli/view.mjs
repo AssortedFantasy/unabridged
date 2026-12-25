@@ -106,6 +106,7 @@ function pack(game,s,opt,q) {
 
 // Only traverse ordinary two-way public links. The guide can also name a
 // gated starting point, but walking never synthesizes an entrance to it.
+export const offRoadHint='Off the public roads. Use look or actions to find a local way out.'
 function guide(game,s,opt,q) {
   const paths=roads(game,s)
   const distance=k=>paths.get(k)?.length??Infinity
@@ -115,7 +116,7 @@ function guide(game,s,opt,q) {
     const route=at===s.at?'here':paths.has(at)?'walk '+at+' · '+distance(at)+'h':'no public road'
     return {text:a.id+' · '+a.title+(name?' @ '+name+' ('+route+')':'')+' — '+a.hook,d:distance(at),title:a.title}
   }).filter(r=>match(r.text,q)).sort((a,b)=>a.d-b.d||a.title.localeCompare(b.title,'en'))
-  return page(rows,opt,r=>r.text,10)
+  return join([!paths.has('inn')&&offRoadHint,page(rows,opt,r=>r.text,10)])
 }
 let pages
 function wiki(q,opt) {
@@ -158,9 +159,10 @@ export function display(game,slot,view,cmd,opt,q='') {
     case 'deeds':return page(Object.values(s.marks).reverse().filter(m=>match(m.title,q)),opt,m=>stamp(m.hour)+' '+m.title)
     case 'log':return page([...s.log].reverse().filter(e=>match(e.text,q)),opt,e=>stamp(e.hour)+' '+e.text,7)
     case 'map':{
-      const routes=roadList(game,s).filter(([id])=>match(id+' '+game.places[id].name,q))
-      return page(routes,opt,([id,path,recent])=>id+' · '+game.places[id].name+' · '+(path.length?path.length+'h':'here')+(recent?' · recent':'')+
-        (q&&path.length>1?' via '+path.slice(0,-1).map(k=>game.places[k].name).join(' → '):''),15)
+      const all=roadList(game,s)
+      const routes=all.filter(([id])=>match(id+' '+game.places[id].name,q))
+      return join([!all.some(([id])=>id==='inn')&&offRoadHint,page(routes,opt,([id,path,recent])=>id+' · '+game.places[id].name+' · '+(path.length?path.length+'h':'here')+(recent?' · recent':'')+
+        (q&&path.length>1?' via '+path.slice(0,-1).map(k=>game.places[k].name).join(' → '):''),15)])
     }
     case 'guide':return guide(game,s,opt,q)
     case 'wiki':return wiki(q,opt)

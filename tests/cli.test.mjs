@@ -5,18 +5,24 @@ import {randomUUID} from 'node:crypto'
 import {rmSync} from 'node:fs'
 
 // Exercise only the public terminal. Keep the player's slots out of the test.
-test('terminal numbers, text input, interrupted batches and checkpoints survive restart',t=>{
+function terminal(t){
   const root=new URL('../',import.meta.url)
   const slot='test-'+randomUUID(), branch=slot+'-b'
   t.after(()=>{
     for(const id of [slot,branch])rmSync(new URL('.unabridged/play-'+id+'.sav',root),{force:true})
   })
-  function run(...args){
-    const r=spawnSync(process.execPath,['play.mjs','--slot',slot,'--brief',...args],{cwd:root,encoding:'utf8'})
-    const code=args.includes('missing:action')?1:0
+  function launch(args,input,code=0){
+    const r=spawnSync(process.execPath,['play.mjs','--slot',slot,...args],{cwd:root,encoding:'utf8',input})
     assert.equal(r.status,code,(r.stderr||r.stdout||'').slice(-220))
     return r.stdout
   }
+  const run=(...args)=>launch(['--brief',...args],undefined,args.includes('missing:action')?1:0)
+  const repl=(...lines)=>launch(['--repl','status'],[...lines,'quit',''].join('\n'))
+  return {slot,branch,run,repl}
+}
+
+test('terminal numbers, text input, interrupted batches and checkpoints survive restart',t=>{
+  const {slot,branch,run}=terminal(t)
   const n=run('actions','go:green').match(/^(\d+) go:green /m)?.[1]
   assert.ok(n)
   const batch=run(n,'bake','missing:action','go:market')
@@ -26,4 +32,12 @@ test('terminal numbers, text input, interrupted batches and checkpoints survive 
   assert.ok(run('load',branch).includes(slot+' #2'))
   assert.ok(run('undo').includes(slot+' #3'))
   assert.ok(run('character').includes('Mira Bell'))
+})
+
+test('changing rooms within a single map location reveals the new prose',t=>{
+  const {repl}=terminal(t)
+  const trip=repl('walk mine','deep:descend deep:down deep:down','map inn','walk inn')
+  assert.match(trip,/2C · Penny Drop — .+\n/)
+  assert.match(trip,/3C · Tern Station — .+\n/)
+  assert.equal(trip.match(/Off the public roads/g)?.length,2)
 })

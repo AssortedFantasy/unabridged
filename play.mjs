@@ -4,7 +4,7 @@ import {createInterface} from 'node:readline'
 import {createGame} from './engine.mjs'
 import {remember} from './catalog.mjs'
 import {openSlot,slotName,slots} from './cli/storage.mjs'
-import {character,changes,display,format,header,numbered,options,panel,recent,roads} from './cli/view.mjs'
+import {character,changes,display,format,header,numbered,offRoadHint,options,panel,recent,roads} from './cli/view.mjs'
 
 const help=`node play.mjs [--slot NAME] [command or action IDs]
   (no arguments) / look          Read the scene and local options
@@ -51,6 +51,7 @@ function destination(game,s,q) {
   const paths=roads(game,s)
   if(paths.has(q)) return paths.get(q)
   const hits=[...paths].filter(([id])=>game.places[id].name.toLowerCase()===q.toLowerCase())
+  if(!hits.length&&!paths.has('inn')) throw Error(offRoadHint)
   if(hits.length!==1) throw Error('Use map [words] for reachable destinations. Then walk PLACE using a listed ID.')
   return hits[0][1]
 }
@@ -85,15 +86,17 @@ function act(game,before,action,answer) {
 }
 function perform(game,slot,view,opt,moves,walking) {
   const steps=[],output=[],slotStart=slot.state.turns
-  let s=slot.state,last,stop='',arrived=false,group,previous=[]
+  let s=slot.state,last,stop='',showDescription=false,group,previous=[]
   for(let i=0;i<moves.length;i++) {
     try {
       const {action,answer}=actionFor(game,view,moves[i])
       const {next,view:updated}=act(game,s,action,answer)
       const moved=s.at!==next.at
+      // Some adventures use one map location for many rooms or stations.
+      const changedRoom=!moved&&view.desc!==updated.desc
       output.push(...previous)
       previous=opt.full?[updated.desc,...updated.scene]:
-        moved&&!s.seen[next.at]&&!opt.brief?[updated.desc]:[]
+        !opt.brief&&(changedRoom||moved&&!s.seen[next.at])?[updated.desc]:[]
       const travelTag=moved?' → '+updated.name:''
       const heading=moves.length>1?'['+(i+1)+'] ':''
       output.push(heading+(moved&&action.group==='Travel'?updated.name:action.label+travelTag))
@@ -101,7 +104,7 @@ function perform(game,slot,view,opt,moves,walking) {
       if(news) output.push(news)
       const hurt=next.hp<s.hp
       const rerouted=action.id.startsWith('go:')&&next.at!==action.id.slice(3)
-      last=action;arrived=moved;group=panel(action)
+      last=action;showDescription=moved||changedRoom;group=panel(action)
       view=updated;s=next
       steps.push(game.save(next))
       if(steps.length>41)steps.shift()
@@ -117,7 +120,7 @@ function perform(game,slot,view,opt,moves,walking) {
   slot.commit(s,steps)
   if(stop)output.push(stop+'\n'+(s.turns-slotStart)+' completed. Resume here or undo.')
   output.push(header(game,s,slot))
-  if(arrived||!last)output.push(view.desc)
+  if(showDescription||!last)output.push(view.desc)
   output.push(...view.scene)
   const localOpt={...opt,page:1}
   if(group&&!stop)output.push(character(game,s,view,group,localOpt),'look · local choices')

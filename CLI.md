@@ -24,7 +24,7 @@ node play.mjs --slot mira actions sell
 
 Arguments run left to right. Prefer IDs in batches because each move changes the available numbers. Append `=answer` for text input, quoting the whole argument if it contains spaces. Prefix a choice with `do` if its ID is also a command. Costs and hours appear in brackets. A cross marks an unavailable choice and explains why.
 
-Batches print events and changes along the way and choices at the end. A blocked step stops the batch and saves the completed prefix. The one-shot command exits with code 1. Read the final options before resuming. Use `--full` for intermediate scene descriptions or `--brief` to omit hints.
+Batches print events, new rooms and changes along the way and choices at the end. A blocked step stops the batch and saves the completed prefix. The one-shot command exits with code 1. Read the final options before resuming. Use `--full` for complete intermediate scenes or `--brief` to omit hints and intermediate descriptions.
 
 ## Looking things up
 
@@ -36,6 +36,8 @@ Batches print events and changes along the way and choices at the end. A blocked
 | `pack`, `journal`, `deeds`, `log` | Possessions, leads, milestones or recent narrative |
 | `map`, `map market`, `walk market` | Public roads, route details or travel one step at a time |
 | `guide railway`, `wiki Start`, `wiki Travel` | Discover adventures or read the same player articles as in the browser |
+
+When you leave the public roads, `walk` can only reach places connected to your current location. Use `look` or `actions` to find an exit before trying to walk home.
 
 Use `--page 2` or `--limit 8` on lists. Searches ignore case. Use `wiki` with an article ID to read it. Solutions stay folded unless you add `--spoilers`. A blind playtester can stay entirely within the scene and character commands.
 
