@@ -14,7 +14,8 @@ export const destitute=(f,i)=>f.evicted.includes(i)
 export const wage=(f,h,i)=>Math.max(1,people[i][2]+Number(count(h,'stove')>0)+
   Number(count(h,people[i][3])>0)+Number(f.cases[i]===1)+Number(h.projects.includes('road'))-
   Number(i===10&&f.cases[i]===2)*3)
-export const dueRent=(f,h,l)=>Math.max(0,Math.min(l.rate,protectedTitle(h)?3:10)-l.free)
+const rateFor=(h,l)=>Math.min(l.rate,protectedTitle(h)?3:9)
+export const dueRent=(f,h,l)=>Math.max(0,rateFor(h,l)-l.free)
 export const roomOf=(c,h,p)=>tile(leaseAt(h,p))
 const rows=(c,h)=>people.map((_,i)=>i).filter(i=>!gone(c,i)&&!housed(c,i)).sort((i,j)=>
   Number(destitute(c.f,j))-Number(destitute(c.f,i)) ||
@@ -72,7 +73,7 @@ export function tenantScene(c) {
   const f=c.f,h=current(c),p=f.who
   if(f.menu==='roster') return residents(h).length?residents(h).map(i=>{
     const l=h.plan[leaseAt(h,i)].lease
-    return roomOf(c,h,i)+' · '+first(i)+' · '+l.rate+' rent · '+l.arrears+' due · goodwill '+f.opinion[i]+(l.work?' · working lease':'')
+    return roomOf(c,h,i)+' · '+first(i)+' · '+rateFor(h,l)+' rent · '+l.arrears+' due · goodwill '+f.opinion[i]+(l.work?' · working lease':'')
   }).join('\n'):'No residents. Let an empty bedroom or keep it for your own use.'
   if(f.menu==='applicants') return 'Applicants for '+tile(f.room)+' · comfort '+comfort(c,h,f.room).n+'. A working tenant pays one coin and contributes labour. Each household can take only one lease at a time.'
   if(f.menu==='contract') return welcome(c,h,p)
@@ -82,6 +83,7 @@ export function tenantScene(c) {
   return welcome(c,h,p)+'\n'+tile(f.room)+' · '+l.weeks+' weeks · '+v.reason+' · comfort '+v.quality+' · asks up to '+v.limit+
     ' · due '+v.ask+' · income '+v.wage+' · purse '+l.purse+' · arrears '+l.arrears+' · anger '+l.anger+'/4'+
     (l.protected?' · '+l.protected+' more weeks protected':'')+(l.hurt?' · lost wages '+l.hurt:'')+
+    (l.move?'\nMoved from '+tile(l.move.room)+' this week. On rent day they compare the new room with comfort '+l.move.quality+'.':'')+
     (l.last?'\n'+l.last:'')+(f.cases[p]?'\n'+people[p][f.cases[p]===1?9:11]:'')
 }
 function petition(c,add) {
@@ -95,6 +97,7 @@ function petition(c,add) {
       credit(f,-fee); f.cases[p]=opt
       relate(c,p,opt===1?2:1); reputation(f,1)
       c.xp(opt===1?'heart':'craft',2); c.log(data[opt===1?9:11])
+      if(p===5&&opt===2)c.log('Under Use the building, spend Osa’s lessons on classes or help the children win a vote at the ward table.')
       mark(c,'aid'+p,data[6]+' settled at '+sites[h.at][0])
       if(f.cases.filter(Boolean).length===4 && mark(c,'trusted','Answered four calls in the night')) {
         c.give('deedsBook'); c.log('Four households club together for a bound pocket ledger. Your initials are picked out in silver.')
@@ -105,13 +108,13 @@ function petition(c,add) {
   }
 }
 function changeRent(c,add,h,l) {
-  const f=c.f,p=l.who
+  const f=c.f,p=l.who,rate=rateFor(h,l)
   for(const n of [-1,1]) {
-    if(l.rate+n<0 || l.rate+n>(protectedTitle(h)?3:9)) continue
-    add(n<0?'cut':'raise',n<0?'Reduce rent to '+(l.rate-1):'Raise rent to '+(l.rate+1),{group:'Lease',
+    if(rate+n<0 || rate+n>(protectedTitle(h)?3:9)) continue
+    add(n<0?'cut':'raise',n<0?'Reduce rent to '+(rate-1):'Raise rent to '+(rate+1),{group:'Lease',
       disabled:n>0&&(l.protected||l.work)?'Protected or working lease':l.trial?'Already changed this week':'',
       hint:n<0?'Gain goodwill. One rent change per week.':'Lose goodwill. One rent change per week.'},()=>{
-      l.rate+=n; l.trial=true; relate(c,p,-n)
+      l.rate=rate+n; l.trial=true; relate(c,p,-n)
       if(n>0) l.anger=clamp(l.anger+1,0,4)
       c.log('A figure in the margin. Both of you initial the change.')
     })
@@ -189,11 +192,13 @@ export function tenants(c,add) {
 }
 export function move(c,add) {
   const f=c.f,h=current(c)
-  for(const i of vacant(h)) add('place'+i,'Move to '+tile(i),{group:'Transfer',hours:3,hint:'Comfort '+comfort(c,h,i).n},()=>{
-    const nicer=comfort(c,h,i).n>comfort(c,h,f.room).n
-    h.plan[i].lease=h.plan[f.room].lease
+  const l=h.plan[f.room].lease
+  const original=l.move||{room:f.room,quality:comfort(c,h,f.room).n}
+  for(const i of vacant(h)) add('place'+i,'Move to '+tile(i),{group:'Transfer',hours:3,
+    hint:'Comfort '+comfort(c,h,i).n+'. Compared with '+tile(original.room)+' ('+original.quality+') on rent day. Better gains goodwill, worse loses it.'},()=>{
+    l.move=i===original.room?null:original
+    h.plan[i].lease=l
     h.plan[f.room].lease=null
-    if(nicer) relate(c,f.who,1)
     nav(f,'tenant',{room:i}); c.log('It takes three trips to shift the furniture. The new key works on the first try.')
   })
 }

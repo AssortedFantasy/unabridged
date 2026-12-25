@@ -2,6 +2,7 @@ import {current,active,count,sites,vacant,staffed,tile,title,hasAny,owned,mark,a
   residents,relate,leaseAt,clamp,reputation,households} from './base.mjs'
 import {effects,comfort} from './design.mjs'
 import {staff,first} from './people.mjs'
+import {weather} from '../weather/climate.mjs'
 
 export const items={
   deedsRule:{name:'Joiner’s folding rule',desc:'The brass ends are set a thumb short. Unfold the last length to make it right.',slot:'tool',traits:{craft:1,focus:1},tags:'brass tool'},
@@ -119,11 +120,17 @@ const services={
  hospital:['Open a free surgery','At least two care each week. Raise your reputation.'],
  college:['Collect school fees','At least two teaching strength. Earn one coin per two points, rounded up.']
 }
+// Osa's yard school (household 5, second settlement) travels with her.
+// A delegation she has already taught stays to finish its local business.
+const yardSchool=(c,h)=>c.f.cases[5]===2&&leaseAt(h,5)>=0
+const sheltered=h=>count(h,'common')||count(h,'class')
+const badWeather=(c,h)=>{const w=weather(c,h.at);return w.wet||w.storm}
 export function useScene(c) {
   const h=current(c),e=effects(c,h)
   return 'Public use: '+(services[h.venue]?.[0]||'private household')+'. Operate one at a time. Visitors do not stay between rent days.\n'+
     'Spare beds '+vacant(h).length+' · care '+e.care+' · teaching '+e.study+' · goods '+h.stock+' · lessons saved '+h.train+
-    '\nLodgers served '+h.served+' · patients helped '+h.saved+' · pupils taught '+h.merits
+    '\nLodgers served '+h.served+' · patients helped '+h.saved+' · pupils taught '+h.merits+
+    (yardSchool(c,h)?'\nOsa’s rope walk class · '+(sheltered(h)?'room indoors':badWeather(c,h)?'yard too wet to write in':'handcart set up in the yard')+'.':'')
 }
 export function use(c,add) {
   const f=c.f,h=current(c),e=effects(c,h)
@@ -155,19 +162,26 @@ export function use(c,add) {
     h.strife=Math.max(0,h.strife-1)
     c.log('You have to find another bench. Two people stay on to talk after you have put the table away.')
   })
-  if(count(h,'class')) link(c,add,'lesson','Hold a class','lesson','Spend saved lessons. Long-serving workers can teach.','Household trades')
+  if(yardSchool(c,h)&&!h.deputies) add('deputies','Help the children petition the ward',{group:'Household trades',hours:3,
+    disabled:h.train<1?'Need one saved lesson. Osa teaches on rent day.':!sheltered(h)&&badWeather(c,h)?'Wait for dry weather or provide a parlour or schoolroom.':'',
+    hint:'Spend one lesson. The children get one vote until a motion passes. They back every improvement except paving their play street.'},()=>{
+    h.train--;h.deputies=true
+    c.log('Osa writes “We, the undersigned” across the top. By supper the children have drawn the lane in charcoal, with a cross for every place a cart has knocked one of them down. They elect the girl with the broken arm to take it in.')
+  })
+  if(count(h,'class')||yardSchool(c,h)) link(c,add,'lesson','Hold a class','lesson','Spend saved lessons. Long-serving workers can teach.', 'Household trades')
   if(e.stock || h.stock) link(c,add,'orders','Take a delivery contract','orders','Sell workshop goods in another town.','Household trades')
 }
 const classes=['craft','craft','heart','wild','lore','heart','guile','blade']
 export function study(c,add) {
   const f=c.f,h=current(c)
-  for(const k of h.staff) if(staffed(h,k) && f.staffXP[k]>=4) add('mentor'+k,'Learn '+classes[k]+' from '+staff[k][0],{hours:4,group:'Lessons',
+  const damp=!sheltered(h)&&badWeather(c,h)?'Wait for dry weather or provide a parlour or schoolroom.':''
+  for(const k of h.staff) if(count(h,'class')&&staffed(h,k) && f.staffXP[k]>=4) add('mentor'+k,'Learn '+classes[k]+' from '+staff[k][0],{hours:4,group:'Lessons',
     hint:'Three lessons for 4 XP. Once per worker.',disabled:f.trained.includes(k)?'Already learned':h.train<3?'Need 3 lessons':''},()=>{
     h.train-=3;f.trained.push(k);c.xp(classes[k],4)
     c.log(staff[k][0]+' arrives with the tools of the trade and a small bundle of mistakes to look over.')
     if(f.trained.length>=3) mark(c,'student','Learned from three members of the household')
   })
-  for(const skill of ['lore','heart','craft']) add('teach'+skill,'Lead a '+skill+' class',{hours:3,group:'Lessons',disabled:h.train<2?'Need 2 lessons':'',
+  for(const skill of ['lore','heart','craft']) add('teach'+skill,'Lead a '+skill+' class',{hours:3,group:'Lessons',disabled:damp||(h.train<2?'Need 2 lessons':''),
     hint:'Spend two stored lessons. Earn 2 XP.'},()=>{
     h.train-=2;c.xp(skill,2);c.log('You learn a great deal by trying to explain it to a roomful of other people.')
   })

@@ -28,6 +28,7 @@ function seats(c,h,bill) {
     ['The relief fund',bill==='clinic'||bill==='ceiling'||f.relief>=3||good>=5]
   ]
   for(const [name,yes] of fixed) pop.push([name,yes])
+  if(h.deputies) pop.push(['Children of the rope walk',bill!=='road'])
   for(const k of h.staff) pop.push([staff[k][0],staffed(h,k)])
   for(const p of residents(h)) {
     const l=h.plan[leaseAt(h,p)].lease
@@ -65,6 +66,10 @@ export function ward(c,add) {
     add('ballot','Call the vote',{hours:2,group:'Ward meeting',disabled:meeting(c,h)||need(f,cost)||(v.yes<v.needed?'Not enough support':''),
       hint:'Commit '+cost+' estate coin to the works. Permanent.'},()=>{
       credit(f,-cost);h.road=h.weeks+1;h.projects.push(k)
+      if(h.deputies) {
+        h.deputies=false
+        c.log(k==='road'?'The girl folds up the map. “Then tell us where we’re to go.”':'The clerk lends the girl his chair so she can reach the book. She signs for the whole class.')
+      }
       if(k==='clinic') h.medicine=Math.min(12,h.medicine+6)
       if(k==='ceiling') {
         for(const p of h.notices) h.plan[leaseAt(h,p)].lease.hearing=false

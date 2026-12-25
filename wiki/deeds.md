@@ -63,6 +63,8 @@ A bedroom houses one household. Applicants move around the whole county, so you 
 
 Working tenants pay one coin and contribute their trade. A high rate may look profitable until food prices rise. A household with four anger withholds rent. Listen over tea, bring provisions, cancel arrears, improve the room or agree terms at the ward table. A closed room cannot collect current rent.
 
+Moving a household preserves the lease and arrears. On rent day they compare the new room with the one they started in. A more comfortable room gains one goodwill, a worse one loses one. Moving back cancels the comparison.
+
 You can pay for a move by agreement. To seek possession, serve notice after the first week and visit the ward table. A warrant requires a sound room and either three arrears or a strike. Consider a repayment plan. Families put out into the street remember what happened and appear first among future applicants.
 
 ## Work and public use
@@ -88,6 +90,12 @@ For a cheap home on the green, take a head lease. Work for the owner before each
 For a tenancy without a purchase fee, take stewardship. The rent ceiling is three. Pay attention to the sitting household’s problem. Paying for a solution improves wages. The other settlement gets their trade under any lease. Marn’s salary falls if you turn in his second book. Choices are permanent.
 
 A happy tenant with four weeks in place and no arrears can give you a four-notch loaf. It extends a routine by two days. After six weeks a tenant with at least four goodwill earns a share. At the ward table you can then transfer a freehold to the tenants forever. This cancels arrears and ends your right to evict or sell.
+
+### Osa’s pupils
+
+Give Osa Kern a lease and help her start a school in the yard. She saves a lesson each week she can work. Under **Use the building**, you can spend two lessons on a class without a schoolroom. A wet day calls for a parlour or schoolroom, or you can wait for dry weather.
+
+Spend one lesson instead to help the rope walk children petition the ward. They get a vote until the next successful motion, even if Osa moves. They back every proposal except paving the lane. With just Osa and the three standing votes, a rent ceiling can tie 2–2. Her pupils can break that tie. You can then cut a formerly expensive lease straight from three to two.
 
 ### Number five
 

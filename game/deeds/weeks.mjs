@@ -88,6 +88,14 @@ function householdWeek(c,h,period,e,entries) {
       else l.hurt=period.event===2?2:Math.max(0,l.hurt-1)
     }
     const v=living(c,h,l)
+    if(l.move) {
+      const change=Math.sign(v.quality-l.move.quality)
+      if(change) {
+        relate(c,p,change)
+        entries.push(first(p)+(change>0?' settled in at ':' misses ')+tile(change>0?i:l.move.room))
+      }
+      l.move=null
+    }
     const income=v.wage+(period.event===5?2:0)
     const meal=h.food>0?1:0
     h.food-=meal

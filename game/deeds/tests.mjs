@@ -4,11 +4,20 @@ const standing=run('cash roster let4 ask4 low home week close close close close 
 const draw=run('finance salvage rescuewood rescueore rescuecloth rescuewood back layout tile3 planbench useframe buildwood home use patterns pattern0 makewood home layout tile4 fit fitdeedsChair home')
 const work=run('layout tile5 planstove usemetal buildore home layout tile0 planplot usemat buildcloth home roster let4 ask0 care case case2 home bank put9 back week close close close close')
 const owner=run('title duty back week close back')
+const moving=run('cash salvage rescuewood back layout tile1 planbed useframe buildwood home roster let4 ask4 low')
+const roundTrip=run('transfer place1 transfer place4')
 const nine=[
   run('cash salvage rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood back'),
   ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
 ]
 export const tests=[
+  {name:'Moving back to the same bed wins no goodwill',steps:[begin,moving,roundTrip,roundTrip],
+    check:c=>c.f.opinion[4]===0&&!c.f.houses.green.plan[4].lease.move},
+  {name:'A better room through rent day',steps:[begin,moving,roundTrip,run('transfer place1 home week close')],
+    check:c=>c.f.opinion[4]===1&&c.f.houses.green.ledger.includes('settled in at B1')},
+  {name:'Rope walk pupils break the tie and lower their teacher’s rent',steps:[begin,
+    run('cash bank put2 back roster let4 ask5 plain case case2 home week close back use deputies back ward billceiling ballot back roster talk5 cut')],
+    check:c=>c.f.houses.green.projects.includes('ceiling')&&!c.f.houses.green.deputies&&c.f.houses.green.plan[4].lease.rate===2},
   {name:'Keep an isolated room on an overhead gallery',steps:[begin,run('rent out go:market buy:rope go:green yard salvage rescuewood rescuewood back layout tile3 routes connect7 arch home layout tile4 knock back layout tile3 routes connect7')],
     check:c=>!c.f.houses.green.plan[4]&&c.f.houses.green.lines[0].type==='arch'},
   {name:'Carry heat past a padded wall',steps:[begin,run('rent out go:market buy:iron go:green yard salvage rescuewood rescuecloth back layout tile4 routes connect3 panel connect7 conduit')],
