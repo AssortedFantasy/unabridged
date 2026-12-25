@@ -11,15 +11,17 @@ import {roadPlaces,roadItems,roadDefaults,witnesses,secret,roads,roadScene,roadN
 import {schoolPlaces,schoolItems,schoolDefaults,ferryScene,ferry} from './monk/ferry.mjs'
 
 import {chamber,weightItems,weightDefaults,finalOpponents,heartScene,sightScene,weight,heartNote} from './monk/weight.mjs'
+import {restDefaults,restPlaces,restItems} from './monk/houses.mjs'
+import {bench,benchView,benchNote} from './monk/bench.mjs'
 
-const places={...chamber,...schoolPlaces,...roadPlaces,
+const places={...restPlaces,...chamber,...schoolPlaces,...roadPlaces,
   mkHall:{name:'The House of Weight',links:['red'],desc:'A long low house set on the lip of the great kettle. Steam beads on the iron shutters. In the yard a novice sweeps the same patch of earth with the wrong end of a broom.'},
   mkSteps:{name:'The leaning stair',links:['mkHall'],desc:'A hundredweight of chains and not a single nail. The steps rise in a shimmering arc from the meadows into low cloud. An abbot in a straw hat sits on the first one.'},
   mkBath:{name:'The nine pools',links:['mkHall'],desc:'Water the colour of pears runs through the bathing chambers. The mistress of the sluices walks on the partitions in a pair of wooden shoes.'},
   mkWheel:{name:'The chamber of glosses',links:['mkHall'],desc:'A single brass wheel takes up most of the floor. Sister Flint is making a rubbing. She holds the charcoal in the crook of her elbow.'},
   mkYard:{name:'The wrestling floor',links:['mkHall'],desc:'Three battered flagstones. Above the door someone has chalked the word PLEASE in letters you could read from the other side of the valley.'}
 }
-const init=()=>({...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
+const init=()=>({...restDefaults(),...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
 const intro='The novice sets the broom aside. You see now how she has used the handle to make a hole for every chestnut in the basket on her arm. “Take a cord if you want to stay. The three teachers are all awake for once.”'
 function practice(f) {
   return arts(f)+'\n'+vows[f.vow][0]+' • '+vows[f.vow][1]+(f.text?'\n“'+verses[f.text][0]+'.” '+verses[f.text][1]:'')
@@ -69,6 +71,7 @@ function session(c,add,g) {
 }
 function journal(f) {
   const lines=roadNotes(f)
+  if(benchNote(f))lines.push(benchNote(f))
   if(heartNote(f))lines.push(heartNote(f))
   for(let i=0;i<3;i++)if(f.depth[i]===3&&!f.told[i])lines.push('Ask '+names[i]+' about the accident.')
   if(tier(f)===3&&f.scholar===-1)lines.push(f.rule?'Settle village calls at the dry ferry.':'Found a school at the dry ferry beyond the wrestling floor.')
@@ -79,7 +82,7 @@ function journal(f) {
 export default {
   id:'monk',title:'The House of Weight',init,tests,places,
   guide:{at:'red',text:'Live at a monastery on the lip of a volcano, win a fight by changing a mind, and teach what you learn.'},
-  items:{...weightItems,...schoolItems,...skillItems,...roadItems},
+  items:{...restItems,...weightItems,...schoolItems,...skillItems,...roadItems},
   scene(c){
     const f=c.f,g=f.game
     if(g&&c.at===g.at){
@@ -87,9 +90,10 @@ export default {
       if(g.kind==='lesson')return lessonScene(g)
       if(g.kind==='fight')return battleScene(f,fighters[g.key],g)
     }
-    if(!Object.hasOwn(places,c.at))return sightScene(c)
+    if(!Object.hasOwn(places,c.at))return !g&&f.line.begun?([benchView(c),sightScene(c)].filter(Boolean).join('\n\n')||undefined):sightScene(c)
     if(!f.novice)return c.at==='mkHall'?intro:'Ask for a novice’s cord at the House of Weight.'
     if(g)return 'A lesson is waiting at '+c.place(g.at).name+'.'
+    if(c.at==='mkLong')return benchView(c)
     if(c.at==='mkHeart')return heartScene(f)
     if(c.at==='mkFerry')return ferryScene(f)
     const field=roadScene(c)
@@ -108,6 +112,7 @@ export default {
       return
     }
     if(g){if(c.at===g.at)session(c,add,g);return}
+    bench(c,add)
     weight(c,add)
     ferry(c,add)
     roads(c,add)

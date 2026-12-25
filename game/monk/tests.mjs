@@ -51,3 +51,15 @@ tests.push(
   {name:'a witness at Stillwater',steps:[door,'go:mkWheel',study[2],m('tell2'),'go:mkHall','go:red','go:glass','go:ruin','go:court','go:still','monk:dead','go:court','go:ruin','go:glass','go:mkStand',testimony,m('affidavit name')],check:c=>c.f.won.judge==='law'&&c.f.roads[2]==='named'}
 )
 
+export const roadStart=[door,arts(2),school,'go:mkYard','go:mkFerry','go:mkLong','monk:circle','go:red',
+ m('teacher meet0 hands show0 show1 show2 show2 roadstyle2 station roof2 labour'),'go:mkLong']
+export const firstPassenger=[m('lineboard runtrip0 move2 roadreply0 move0 station roof1 labour move2 station roof0 labour'),
+ 'go:woods','go:fell','go:red','go:mkLong']
+export const examPassenger=[m('lineboard runtrip1 move0 roadreply0 move2 move0'),'go:high','go:frost','go:red','go:mkLong']
+export const estranged=[m('lineboard runtrip2 move2 move0 roadreply0 move2 move0'),'go:green','go:woods','go:fell','go:red','go:mkLong']
+export const longYear=[roadStart,firstPassenger,examPassenger,estranged]
+tests.push(
+ {name:'a paid chair on both roads',steps:longYear,check:c=>c.f.line.report.length===3&&c.has('mkLetter')&&c.f.line.staff[0].served.length===3},
+ {name:'weathered the rope house',steps:[roadStart,'go:red',m('station bed leavehouse'),'go:mkLong',m('lineboard runtrip1 relief')],check:c=>c.has('iron',2)&&!c.f.line.work}
+)
+
