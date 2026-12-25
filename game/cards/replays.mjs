@@ -6,3 +6,20 @@ export const tests=[
   {name:'lesson and print shop',steps:[join,lesson,act('press ink packI back album suitO cardO4')],check:c=>c.f.won.lesson&&c.f.album.includes('O4')&&c.at==='cardsParlour'},
   {name:'plate and concession',steps:[join,'go:green','go:market','buy:wood','go:green','go:woods','go:fell','cards:rubM19','go:woods',act('meetM17 concede cancel concede resign')],check:c=>c.f.album.includes('M19')&&c.at==='woods'&&!c.f.games}
 ]
+const game=line=>line.split(' ').map(m=>['cards:pick'+m[0],'cards:board'+m.slice(1)])
+tests.push(
+  {name:'portrait from Sila',seed:7,steps:[join,'go:green','go:woods','cards:meetM17',game('10 31 02 02 11p 02p 12 02 02')],check:c=>c.f.won.M17===1&&c.f.album.includes('M17')&&c.at==='woods'},
+  {name:'bootmakers after a draw',steps:[join,act('events cupapprentices round'),game('30 11 02 31 11 12 30p 31 00'),
+    'cards:round',game('00 20 12 10 31 32p 12 01 32'),'cards:round',game('20 30 32 01p 21 32 20 01p 02')],check:c=>c.f.cups.apprentices===1&&c.f.games===3},
+  {name:'draft comeback',seed:7,steps:[join,act('events cupdraft draftG11 draftC5 draftO3 draftO8 draftG4 draftG6 draftQ7 draftO6 draftC15 draftM10 draftM1 draftO13 round'),
+    game('31 01 10 10p 21 22p 31 21 00'),'cards:round',game('31 30 12p 10 21 31 02 22p 02'),
+    'cards:round',game('30 12 11 02 01 10 10 32p 12p')],check:c=>c.done('cards:drafter')&&c.f.album.length===23&&!c.f.run}
+)
+tests.push({
+  name:'restore the beekeeper and cross the white road',seed:7,
+  steps:[join,'go:green','go:woods','cards:meetM17',game('10 31 02 02 11p 02p 12 02 02'),
+    'go:green','go:market','buy:herb','go:green','go:woods','go:fell','cards:rubM19','go:woods','go:green','go:vine',
+    'cards:rubM20','cards:meetM18',game('00 21p 11 30p 30 22 31 31 00'),
+    'go:green','go:cardsParlour',act('files restoreM back sailings punch landM')],
+  check:c=>c.at==='vine'&&c.f.album.includes('M21')&&c.has('cardsToken')
+})

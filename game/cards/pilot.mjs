@@ -2,7 +2,7 @@
 // Higher levels evaluate every reply. A player going second also leads next
 // bell, so plan the pair as one turn, keeping a beam of promising positions.
 import {cards} from './stock.mjs'
-import {copy,board,sail,moves,totals,compare,lanes,cur,soon,prize,clamp} from './battle.mjs'
+import {copy,board,sail,moves,totals,compare,lanes,clamp} from './battle.mjs'
 
 function evaluate(b,s){
   const r=1-s,lead=b.score[s]-b.score[r]
@@ -61,6 +61,9 @@ function leadValue(b,s,level){
   return {v:best,m:choice}
 }
 export function choose(b,s,level){
+  // A simulated reply next bell can turn up a second card. Price that
+  // unknown as a plain five on both sides, including for the Clerk's Wake.
+  b={...b,draw:b.draw.map(d=>d.map((id,i)=>i?'I2':id))}
   if(s===b.first)return leadValue(b,s,level).m
   const replies=moves(b,s).map(m=>{
     const next=simulate(b,s,m,true)

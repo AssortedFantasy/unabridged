@@ -150,7 +150,7 @@ g('Burning Letters',1,'Remove your last 3 archived cards. +2 each.',({ours,gain}
 g('Five Coffins',2,'Wake · On victory copy every waiting enemy as a silent 2 on your side.',null,({won,enemies,spawn})=>{
   if(won>0)for(const x of enemies)spawn(x.id,x.lane,2)
 })
-g('Returning Army',0,'Summon a silent 1 here for every card in your archive (30 passengers on the river at most).',({spawn,ours,lane})=>ours.forEach(id=>spawn(id,lane,1)))
+g('Returning Army',0,'Summon a silent 1 here for every card in your archive until the river holds 30.',({spawn,ours,lane})=>ours.forEach(id=>spawn(id,lane,1)))
 
 const c=register('C')
 c('Postboy',3,'Take 2 brass.',({coin})=>coin(2))

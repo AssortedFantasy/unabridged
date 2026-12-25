@@ -39,6 +39,7 @@ export function actions(c,add){
     add(id,'Play '+r.title,{hint:r.offer,group:'Nine Crossings'},()=>launch(c,id))
   }
   link(c,add,'events',f.run?'Resume contest':'Drafts and tournaments','Try a different rule, draft a deck or play a circuit.','events')
+  if(f.album.some(id=>id.endsWith('21')))link(c,add,'sailings','Board the white ferry','One token per crossing from the parlour.','sailings')
   for(const [id,text,hint] of [
     ['deck','Edit deck','Swap cards or file three decks.'],['album','Browse album','Read cards by suit. Print missing cards with proofs.'],
     ['press','Visit the print shop','Earn proofs and open parcels.'],['files','Find the passengers','Locate portraits and plates. Restore the missing woodcuts.']

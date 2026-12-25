@@ -36,6 +36,7 @@ const summary=d=>d.map(name).join(' · ')
 export function showAlbum(c){
   const f=c.f
   switch(f.screen){
+    case 'sailings':return 'Royal ferry · '+c.count('cardsToken')+' tokens · '+f.proofs+' proofs\n\nEach restored woodcut opens a landing for the white boat. One token buys a one-way crossing. The porter punches extra tokens for 3 proofs.'+(f.ending?' Your register travels with you.':'')
     case 'album':return collection(f)+'\n\n'+(f.swap?'Choose a passenger to replace '+name(f.swap)+'.':'Choose a suit to browse. Replace one card at a time. Decks use twelve distinct cards.')
     case 'browse':return suits[f.shelf]+' · leaf '+(f.page+1)+'/3 · '+f.proofs+' proofs\n\n'+(f.swap?'Replacing '+name(f.swap)+'.':'Choose a loose card to add it to your deck. Buying a print adds it to your album.')
     case 'replace':return face(f.add)+' · '+desc(f.add)+'\n\nTake out one card for this passenger.'
@@ -54,6 +55,19 @@ const endings={
   blank:['Scrape off every name','When the inquiry reopens, every name on the page is the name of a boat. The minister requires all four boats to appear in person. Nobody turns up. The company is fined the cost of a new road, and the first forty-eight receive, by post, the deeds to their old lives.','A road for the unnamed','guile'],
   double:['Bind the copies side by side','Every afternoon two copies of the passenger list reach the Court. One has a neat column for the dead. One has a neat column for the living. The names agree to the last letter. On the first day of winter the king sends a wedding invitation to both versions of a woman he once knew.','The double register','heart']
 }
+const stops={
+  M:['vine','A swarm settles on the chimney. The pilot wakes to the sound of a dozen little queens fighting in his hat.'],
+  I:['court','The iron hull reaches the colonnade before the water does. Servants run out to lay a carpet over the mud.'],
+  O:['sky','The last ten yards go straight up. Olive catches the line between her teeth.'],
+  G:['still','On the landing a familiar stranger mouths the words of your greeting a moment before you do.'],
+  C:['sun','A bow wave of sand breaks on the steps. The pilot starts counting grains for the harbourmaster.'],
+  Q:['clock','There is a ferry waiting to meet you. It has been here since tomorrow morning.']
+}
+const cargo={
+  public:['coin',3,'The postmaster pays you three coin for delivering the names of the living.'],
+  blank:['ink',1,'The clerk pours the unused ink into a horn and slips it into your hand.'],
+  double:['bread',2,'Two lunch parcels, each with your name on it.']
+}
 function swap(c,a,b){
   const f=c.f
   f.deck[f.deck.indexOf(a)]=b
@@ -67,6 +81,21 @@ function deckChoices(c,add,fn){
 export function albumActions(c,add){
   const f=c.f, open=(id,text,hint='',screen=id,fn)=>link(c,add,id,text,hint,screen,fn,'Album')
   switch(f.screen){
+    case 'sailings':
+      for(const [s,[at,text]] of Object.entries(stops)){
+        if(!f.album.includes(s+21))continue
+        add('land'+s,'Sail to '+c.place(at).name,{cost:{cardsToken:1},hint:name(s+21)+(f.ending?' · '+cargo[f.ending][2]:'')},()=>{
+          f.screen='hall';c.move(at);c.log(text)
+          if(f.ending){
+            const [item,n,note]=cargo[f.ending]
+            c.give(item,n);c.log(note)
+          }
+        })
+      }
+      add('punch','Punch a token',{hours:0,hint:'Costs 3 proofs.',disabled:f.proofs<3?'Need 3 proofs':''},()=>{
+        f.proofs-=3;c.give('cardsToken');c.log('The porter punches your place in the world out of a scrap of brass.')
+      })
+      break
     case 'album':
       for(const s in suits)open('suit'+s,suits[s]+' · '+f.album.filter(id=>suit(id)===s).length+'/21','', 'browse',()=>{f.shelf=s;f.page=0})
       open('deck','Review playing deck','','deck',()=>{f.swap=null})

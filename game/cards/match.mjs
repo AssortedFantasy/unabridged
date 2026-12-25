@@ -8,7 +8,7 @@ const rules=[
   'First player alternates. Both hands and the next draws are public. Choose a card for a preview. If you lead, your rival can answer after seeing your play. Both draw after the bell. Cards left aboard other ferries wait. The sailing ferry empties into the archives. The strongest or weakest tied target is the oldest aboard.',
   'An ordinary passage is free. Each side that didn’t win takes 1 brass, up to 9. Pay 2 when boarding to add 2 power before the card takes effect. Brass lasts for one game.',
   'Boarding effects happen once, immediately. Wake effects fire after scoring and archiving, oldest first, even on the last bell. “Next” looks one bell ahead, looping after nine. Growth ↑ and decay ↓ apply after all Wakes, even to new arrivals. Power stays between 0 and 30.',
-  'Ward ◇ blocks one enemy operation, then breaks. Silence × removes ward, rate and Wake. Silent copies use their printed suit and name but skip boarding and Wake. They can still gain a new ward or rate. Effects copied onto a card use its own name, suit and location. Copies may copy once more. The river holds 30 passengers at once.'
+  'Ward ◇ blocks one enemy operation, then breaks. Silence × removes ward, rate and Wake. Silent copies use their printed suit and name but skip boarding and Wake. They can still gain a new ward or rate. Effects copied onto a card use its own name, suit and location. Copies may copy once more. At 30 passengers only plays from hand can add more.'
 ]
 const sides=['You','Rival']
 const join=xs=>xs.join(' · ')||'—'
@@ -111,7 +111,7 @@ function commit(c,m,end){
 export function tableActions(c,add,end){
   const g=c.f.game,b=g.b
   function menu(id,label,fn,hint='',group='Table'){
-    add(id,label,{hours:0,group,hint},()=>{fn();c.log(label+'.')})
+    add(id,label,{hours:0,group,hint},()=>{fn();c.log(label+(label.endsWith('…')?'':'.'))})
   }
   if(g.confirm){
     menu('cancel','Keep playing',()=>{g.confirm=false})
