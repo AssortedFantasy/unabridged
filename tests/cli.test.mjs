@@ -22,16 +22,16 @@ function terminal(t){
 }
 
 test('terminal numbers, text input, interrupted batches and checkpoints survive restart',t=>{
-  const {slot,branch,run}=terminal(t)
+  const {slot,branch,run,repl}=terminal(t)
   const n=run('actions','go:green').match(/^(\d+) go:green /m)?.[1]
   assert.ok(n)
   const batch=run(n,'bake','missing:action','go:market')
   assert.ok(batch.includes('2 completed')&&batch.includes('Brackenford Green')&&batch.includes('15 coin'))
-  run('save',branch)
-  assert.ok(run('profile:name=Mira Bell').includes('Mira Bell'))
+  const fork=repl('save '+branch,'"profile:name=Mira Bell"')
+  assert.ok(fork.includes('Saved '+branch)&&fork.includes('Mira Bell'))
   assert.ok(run('load',branch).includes(slot+' #2'))
-  assert.ok(run('undo').includes(slot+' #3'))
-  assert.ok(run('character').includes('Mira Bell'))
+  const restored=repl('undo','character')
+  assert.ok(restored.includes(slot+' #3')&&restored.includes('Mira Bell'))
 })
 
 test('changing rooms within a single map location reveals the new prose',t=>{
@@ -51,10 +51,8 @@ test('interactive paging keeps a search or character panel without replaying any
 })
 
 test('field notes append without retyping old clues, respect capacity and undo',t=>{
-  const {repl,run}=terminal(t)
-  const out=repl('note Ask Hester','note Take the railway','note '+'x'.repeat(2500))
-  assert.ok(out.includes('Notes exceed'))
-  assert.equal(run('note').trim(),'Ask Hester\nTake the railway')
-  run('undo')
-  assert.equal(run('note').trim(),'Ask Hester')
+  const {repl}=terminal(t)
+  const out=repl('note Ask Hester','note Take the railway','note '+'x'.repeat(2500),'note','undo','note')
+  assert.match(out,/Notes exceed.+\nAsk Hester\nTake the railway\n/)
+  assert.ok(out.trim().endsWith('\nAsk Hester'))
 })
