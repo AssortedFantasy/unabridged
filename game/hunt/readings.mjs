@@ -70,10 +70,34 @@ const keys=Object.keys(causes)
 const records=['Across the herd','At the track','Alongside']
 const viewpoint=['Watch from the bank','Measure the prints','Move in beside a cow']
 const readCost=(c,i)=>[
-  c.trait('sight')||c.rank('lore')>=3?1:2,
-  c.trait('dig')||c.rank('craft')>=3?1:2,
-  c.trait('stealth')>0||c.rank('heart')>=4?1:3
+  c.past==='chart'||c.job==='glass'||c.trait('sight')||c.rank('lore')>=3?1:2,
+  c.past==='mill'||c.job==='field'||c.trait('dig')||c.rank('craft')>=3?1:2,
+  c.past==='field'||c.job==='wolf'||c.trait('stealth')>0||c.rank('heart')>=4?1:3
 ][i]
+function recognition(c,p,b){
+  if(p.seen[c.past]||!c.past)return
+  const r=b.issue
+  p.seen[c.past]=true
+  if(c.past==='siege'){
+    b.fear=cap(b.fear-1)
+    c.log('You wait for a gap in the sound of big feet. It is the way you learnt to move in a packed street when the shield line went through. For once you make the gap wider and let the little ones pass. The herd settles.')
+  }else if(c.past==='mill'){
+    r.help++
+    c.log('You can hear a wheel running hot even over the sound of the herd. You get the pin drawn before the bearing seizes. A drover wipes his black hands on his shirt and offers you a place on the cart. One extra help.')
+  }else if(c.past==='field'){
+    r.meal+=2
+    c.log('A good haystack needs a dry foot. Under this one the grass has gone sour for the depth of a hand. You cut high, save the sound top and leave the yellow bottom. Two more feed.')
+  }else if(c.past==='court'){
+    b.trust=cap(b.trust+1,5,-3)
+    c.log('At the weddings you could get a whole room breathing at the same speed. You sing the first four notes and find the cows already there waiting at the pause. They let you come nearer.')
+  }else if(c.past==='cell'){
+    p.pay+=4
+    c.log('Someone has ruled a second column under “wastage” and put the night men’s pay in it. You know the trick. Out comes the extra page. The tallyman pays four coin to keep you quiet.')
+  }else if(c.past==='chart'){
+    c.log('You turn the notebook to face the way the herd is going. The apparent curve in the front rank is a straight line seen in perspective. This makes sense of the other signs. '+causes[r.sign][0]+'.')
+    r.identified=true
+  }
+}
 const addFact=(p,id,b)=>{
   const item=p.studies[id]??={evidence:[],right:0,pages:[],bands:[]}
   if(!item.bands.includes(b.i))item.bands.push(b.i)
@@ -97,7 +121,7 @@ export function observations(c,p,b){
   return families[b.i].desc+' '+b.lead+' · '+trust(b)+'. '+timeLeft(c,b)+'h to departure.'+
     '\n\nAt departure expect '+x.food+' feed for '+x.hungry+' needed. Danger '+x.pressure+' + shortage '+x.shortage+' − help '+x.defence+'. '+(x.loss?'Likely loss '+x.loss+'.':'No losses expected.')+
     '\n\n'+(clue||'Read one or more signs before acting. An accurate response raises trust and protects the herd. A wrong one raises fear. One answer per halt.')+
-    (r.decided?'\n\n'+a[0]+'. '+a[6]:'')
+    (r.decided?'\n\n'+a[0]+'. '+a[6]:r.identified?' '+a[0]+'.':'')
 }
 export function observe(c,add,p,b,back){
   const q=p.sites[b.at],r=b.issue,sign=r.sign,a=causes[sign]
@@ -111,6 +135,7 @@ export function observe(c,add,p,b,back){
           r.watch=true;p.watch++;p.tally.seen++;b.studies++;q.watches++;p.pay++
           if(!b.ties.includes(q.id))b.ties.push(q.id)
           c.xp(['lore','craft','heart'][i],2)
+          recognition(c,p,b)
         }
         const record=addFact(p,sign,b)
         if(!record.evidence.includes(i))record.evidence.push(i)
@@ -167,18 +192,18 @@ export function observe(c,add,p,b,back){
 }
 export function takeScene(p,b){
   return 'One animal can keep a scattered camp together through a week of hunger. The cows remember who came to the killing ground. Taking a guide also costs a part of the route memory.\n\n'+
-    b.adult+' adults, '+b.calf+' calves, '+b.old+' elders. '+(p.rules.take==='free'?'The new articles protect this herd.':'Any kill permanently removes an adult from this passage.')
+    b.adult+' adults, '+b.calf+' calves, '+b.old+' elders. Any kill permanently removes an adult from this passage.'
 }
 export function take(c,add,p,b){
   const r=b.issue,q=p.sites[b.at]
-  const block=p.rules.take==='free'?'Protected by the articles':b.adult<=4?'Below the breeding reserve':r.hunted?'Share already taken':''
+  const block=b.adult<=4?'Below the breeding reserve':r.hunted?'Share already taken':''
   for(const [kind,title,desc]of [
     ['bull','Take a trailing bull','Three meat, a hide and a horn. Raises fear by 2 and lowers trust by 2.'],
     ['guide','Accept the guide’s price','One old cow for 16 coin. Lose a guide and the learned route. Fear +3, trust −3.'],
     ['share','Divide a share with the camp','Give up the meat to feed the drovers. Keep a hide and gut. Gain their support. Fear +1.']
   ]){
     add('cull'+kind,title,{group:'One animal',hours:3,hint:desc,
-      disabled:block||(kind==='guide'&&(!b.old||p.rules.take==='share')?'No guide for sale':'')},()=>{
+      disabled:block||(kind==='guide'&&!b.old?'No guide for sale':'')},()=>{
       kill(p,b,1,true);r.hunted=true;q.noise+=2;q.bones=cap(q.bones+1)
       if(kind==='guide'){
         b.old--;b.known={};b.lastWalk=[];b.fear=cap(b.fear+3);b.trust=cap(b.trust-3,5,-3);c.give('coin',16)

@@ -11,6 +11,8 @@ import {enrich,goods,bench,pattern,forecast} from './hunt/field.mjs'
 import {campID,campPlace,campScene,passageBoard,trackLead} from './hunt/passage.mjs'
 import {rangeGoods} from './hunt/range.mjs'
 import {advance} from './hunt/bands.mjs'
+import {gifts} from './hunt/kinship.mjs'
+import {floodTick} from './hunt/flood.mjs'
 
 const lodge='huntLodge'
 const places={
@@ -200,7 +202,7 @@ function house(c,add) {
   if(f.page!=='home')open('home','Back to Ulla','home')
 }
 export default {
-  id:'hunt',title:'The Long Kennel',needs:['atlas'],places,items:{...stockItems,...goods,...rangeGoods},enrich,
+  id:'hunt',title:'The Long Kennel',needs:['atlas','path'],places,items:{...stockItems,...goods,...rangeGoods,...gifts},enrich,
   guide:{at:'pass',text:'Take live or lethal writs at the Long Kennel, forge kit from your share and manage six hunting ranges.'},
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
     records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false,
@@ -214,6 +216,7 @@ export default {
   },
   tick(c,from,to){
     advance(c,to)
+    floodTick(c,c.f.passage,to)
     const h=c.f.h
     if(!h)return
     if(c.at!==field(h).place){c.f.h=null;return}

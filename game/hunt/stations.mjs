@@ -1,11 +1,11 @@
 // A stop has a physical job, a resident and two land uses. No universal
 // good-use score. A hedge gives cover to breeding birds and blocks a road.
 // A quiet ground protects the herd, but a market pays to keep the watch fed.
-import {weather} from '../weather/climate.mjs'
+
 import {available} from './field.mjs'
-import {cap,growth,local,neighbours} from './bands.mjs'
-import {countries,beasts} from './beasts.mjs'
-import {change} from './land.mjs'
+import {cap,neighbours} from './bands.mjs'
+
+
 
 export const stations={}
 function stop(id,person,land,ask,offer,use,costTag,yes,other,second,no){
@@ -153,7 +153,7 @@ stop('steppe','Pav, keeper of the count',
   'You make the first cut across the wind. The grass lies in long dark waves. By evening half the families have moved to the new line.')
 
 export const benefits={
-  watch:'A watch lowers danger by 1. Quiet approaches and a vote from the wardens.',
+  watch:'A watch lowers danger by 1. Quiet approaches and a field hand in flood time.',
   cover:'Restore cover. Reduce scars and danger, support nesting birds.',
   market:'A chandler pays 2 coin on every departure but the yard makes noise.',
   hay:'Store two extra feed for each passing band.',
@@ -189,4 +189,5 @@ export function neighbour(c,add,p,q){
     add('hire',t.other,{group:'Council',hours:2,cost:{coin:5-discount},hint:benefits[t.second]},()=>commit(c,p,q,t.second,t.no))
   }
 }
+
 

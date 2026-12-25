@@ -34,6 +34,17 @@ const inquiry=[
   'go:high','go:pass','go:huntLodge','rest',walk('founder','start'),tracks,walk('open2'),Array(5).fill(dodge),walk('cradle','endcommon')
 ]
 export const tests=[
+  {name:'Mother at the latch',steps:[toLodge,'hunt:joinroad',survey(0),
+    walk('animal','startcase','ground','follow0','study0','animal','id0','ground'),survey(0),
+    walk('animal','listen','family1')],check:c=>c.done('hunt:kin0')&&c.has('huntDrop')},
+  {name:'A siege veteran takes the punt',steps:[
+    'path:past','path:pastsiege','path:trainblade','path:takeward','wear:pathHelm',
+    'go:green','go:market','buy:wood','go:pass','go:huntLodge','hunt:joinroad',Array(20).fill(travel),
+    walk('spate','punt','boatred','clear1','aboardPera','aboardCol','row1',
+      'boatrail','clear0','aboardwhite','aboardbar','row1',
+      'boatbridge','clear1','aboardHett','aboarddog','row1',
+      'boatbell','clear1','aboardAda','aboardchest','row1')],
+    check:c=>c.done('hunt:fullPunt')&&c.has('huntWrit')},
   {name:'There and back along the white road',steps:[toLodge,'hunt:joinroad',survey(0),Array(17).fill(travel),'hunt:again',
       survey(0),Array(17).fill(travel),walk('route','paid','out')],
     check:c=>c.done('hunt:ringroad')&&c.at==='pass'&&!c.f.passage.active&&c.f.passage.sites.steppe.watches===1},

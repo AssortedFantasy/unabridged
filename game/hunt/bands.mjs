@@ -130,12 +130,12 @@ function arrive(c,p,b,k,hour,delay=0) {
   b.depart=hour+12+delay+(w.storm?4:0)+(q.grass>=4?2:0)+Number(b.i===2)
   b.issue={sign,reads:[],choice:'',help:0,watch:false,meal:0,decided:false,den:false,halt:false}
   q.visits++;p.visits++;q.tracks=[b.name,...q.tracks].slice(0,5)
-  if(p.rules.crossing==='mothers'&&b.i===0)b.depart+=3
+  if(b.i===0&&p.jobs[0]?.side===1)b.fear=cap(b.fear-1)
 }
 function breed(c,p,b){
   const oldSize=alive(b)
   const adults=cap(b.adult+b.calf,32)
-  const young=cap(Math.floor(adults/4)+Math.floor((b.fat-b.fear)/2)+(p.rules.take==='free'?2:0),10,1)
+  const young=cap(Math.floor(adults/4)+Math.floor((b.fat-b.fear)/2),10,1)+2*Number(b.i===0&&p.jobs[0]?.side===0)
   b.adult=adults;b.calf=young;p.born+=young
   b.fat=cap(b.fat+4,9);b.fear=cap(b.fear-3)
   b.old=cap(b.old+Number(b.trust>=2),3)
@@ -148,6 +148,7 @@ export function launch(c,p){
   p.notes=[]
   for(const b of p.bands){
     if(p.number>1&&!p.returning)breed(c,p,b)
+    if(b.i===2&&p.jobs[2]?.side===1)b.fat=9
     b.done=false;b.walk=[];b.stops=0;b.miss=0
     arrive(c,p,b,p.stop,c.hour,6*b.i)
   }
@@ -173,7 +174,8 @@ export function exposure(c,p,b){
   const food=growth(c,q,b.depart)+feed+r.meal+Number(q.accord==='hay')*2
   const shortage=Math.max(0,hungry-food)
   const pressure=Number(w.storm)*2+Number(q.fence)*2+Number(q.wolves>=3)+Number(q.noise>0)+Number(b.fear>=3)+Number(b.fat<=2)+Number(w.heat||w.frost)
-  const defence=help+r.help+Number(q.habitat)+Number(b.trust>=3)+Number(q.posts.includes('blind'))+Number(p.rules.watch==='pairs')+
+  const defence=help+r.help+Number(q.habitat)+Number(b.trust>=3)+Number(q.posts.includes('blind'))+
+    2*Number(b.i===2&&p.jobs[2]?.side===0&&['strand','ford'].includes(q.aspect))+
     Number(['watch','lane'].includes(q.accord))
   const risk=pressure+shortage-defence
   const loss=Number(risk>=3)+Number(risk>=6)+Number(b.fat===0&&shortage>0)
@@ -201,6 +203,7 @@ function pulse(c,p,q,b,carrion,hungry) {
   q.wolves=cap(q.wolves+Number(carrion>0||q.birds===4)-Number(q.fence||b.issue.den),4)
   q.noise=cap(q.noise-1)
   if(q.accord==='market'){p.pay+=2;q.noise=cap(q.noise+1)}
+  if(b.i===1&&p.jobs[1]?.side===1)p.pay++
   const changes=[]
   for(const [slot,delta]of [[0,q.scars>=2?-1:q.habitat&&q.grass>=2?1:0],[1,q.beetles===4?1:0],[2,q.wolves===4?1:q.wolves===0?-1:0],[3,carrion?1:0]]){
     const k=land.pack[slot],before=count(f,k)

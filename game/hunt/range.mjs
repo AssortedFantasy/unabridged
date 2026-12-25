@@ -11,7 +11,7 @@ export const rangeGoods={
   huntBones:{name:'Shoulder blade',desc:'A broad white scapula from the passage. Children ride them down the snowfields.',tags:'material bone',value:4},
   huntRound:{name:'Household tally',desc:'Split wood, one half to the settlement and one to the keeper of the road. Proof of a local agreement.',tags:'record',value:2},
   huntLedger:{name:'Book of ten dangers',desc:'Cattle, dogs, wolves and the places they come to drink. Copied by the travelling school.',tags:'book paper',slot:'tool',traits:{lore:2,sight:2},value:38},
-  huntCharter:{name:'Staff of twenty cuts',desc:'A twist of pale wood given by twenty houses. Its bearer may speak for the common.',slot:'hand',tags:'tool wood',traits:{speech:3,heart:2,guard:1},value:60},
+  huntCharter:{name:'Staff of twenty cuts',desc:'A twist of pale wood given by twenty houses. Five miles between the marks on a straight road.',slot:'hand',tags:'tool wood',traits:{speech:3,heart:2,guard:1},value:60},
   huntReins:{name:'Double leading strings',desc:'A pair of reins tied with a knot that slides to fit a foal. Used when walking a herd through a bottleneck.',slot:'tool',tags:'rope leather',traits:{speed:1,wild:1,haul:1},value:16},
   huntFelt:{name:'Felt groundsheet',desc:'Warm below even on snow, with little cords to pull it into a sack at night.',tags:'cloth felt wool bedding',slot:'back',traits:{warmth:2,vigor:3},value:14},
   huntMask:{name:'Hide bellows',desc:'A folded hide over a hollow shoulder. Gives a deep quiet note used to turn cattle.',slot:'offhand',tags:'tool leather',traits:{speech:1,spirit:2},value:18}
@@ -90,7 +90,7 @@ export function fauna(c,add,p,q){
   const {pack}=countries[q.range]
   const k=pack[2],b=beasts[k]
   if(q.birds>=3&&q.birdSeen!==p.number)add('pipits','Map the pipit nests',{hours:c.trait('sight')>0?1:3,
-    hint:'One family returns to the range. Earn two coin and a keeper’s vote.'},()=>{
+    hint:'One family returns to the range. Earn two coin and a field hand in flood time.'},()=>{
     q.birdSeen=p.number;change(c.f,pack[0],1);c.give('coin',2);c.xp('lore',2)
     p.votes.field=(p.votes.field||0)+1
     c.log('From a distance the field seems to be breathing. At every clump a parent slips through the stems with a bill full of black legs. Ulla reopens the grazer pens.')
@@ -101,7 +101,7 @@ export function fauna(c,add,p,q){
       c.log('A hank of wool tied low to a saddle is enough to bring an old dog to the trace. The stranger from the lodge country follows at a respectful distance.')
     })
     add('wolves','Mark a refuge for wolves',{hours:2,
-      hint:'Wolf pressure +1. Protect their prey on the lodge range. Lift one scar and gain two field votes.'},()=>{
+      hint:'Wolf pressure +1. Protect their prey on the lodge range. Lift one scar and recruit two field hands for a flood.'},()=>{
       q.wolfSeen=p.number;q.wolves=cap(q.wolves+1,4);q.scars=cap(q.scars-1,5)
       change(c.f,pack[0],1);p.votes.field=(p.votes.field||0)+2
       c.log('A white line on the far side of the knoll. Above it you can hear the cubs at play. Below it a tuft of moth-eaten grass is coming back green.')
@@ -139,4 +139,5 @@ export function dry(c,add){
     c.heal(6);c.log('A strip as thin as you can cut it. The smoke has gone all the way through.')
   })
 }
+
 
