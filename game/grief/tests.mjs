@@ -13,10 +13,14 @@ const book='boots pay hands'
 const last='balance family'
 const makePath='stock planpath mark6 mark2 mark5 mark3 mark4 mark4 cut'
 const neighbour=[start,paid,boat,'sell',paid,home,'ownRoom pageshift actpot pagecompany guest']
+const jill='@green @market buy:cloth @green @woods @fell @haGate hall:back hall:eye @haForge hall:wage @haRoot @haByre hall:lamb @haRoot @haFair hall:pins @haRoot hall:own hall:wall hall:boy hall:wake hall:field '+[...'NEWWESENWSSNN'].map(d=>'hall:roll'+d).join(' ')+' hall:sea @fell @woods @green @market @quay @coast hall:coat hall:glove @quay'
+const brothers=[jill,start.slice(start.indexOf('@grSteps')),'turn @grSteps @quay @coast speak brother mickFriend @quay @grSteps @grTable',boat,'sell turn @grLoft jill @grTable',home,'ownRoom turn',school,'river turn',both,'names turn',year,'riverDay turn',date,'space turn',book,'brothers @grSteps @quay']
 const whole=[start,'pagepay storefoodbread storefoodbread pagetable',paid,'@grSteps lodge @grTable',boat,'sell',paid,
  home,'homeWork @grYard',makePath,'wear:grRule @grTable',paid,
  school,'river',paid,both,'names',paid,year,'riverDay',paid,date,'space',paid,book,'cuts',paid,last,'old',paid]
 export default [
+ {name:'Two sets of boots',steps:plan(brothers,'watchBoard @grSteps @grTable @grLoft firstBook'),check:c=>c.f.jill&&c.f.boots&&c.done('grief:reader')&&c.done('grief:board')&&!c.f.todo.includes('board')},
+ {name:'The youngest hand',steps:plan(brothers,'wallBoard @grSteps @grTable turn'),check:c=>c.f.boy==='board'&&c.f.wallBoard&&c.f.ch===8},
  {name:'Pass the bowl',steps:plan(neighbour,'twoPots pagetable turn'),check:c=>c.f.exchange==='pot'&&c.f.week.food===1},
  {name:'Letters under the fence',steps:plan(neighbour,'twoBooks pageshift actboy @grLoft firstBook'),check:c=>c.f.exchange==='letters'&&c.done('grief:reader')},
  {name:'The boy’s version',steps:plan('path:past path:pastfield path:trainwild path:takefield',start,'story pageshift otherWork pagetable turn',boat,'sell turn',home,'ownRoom turn',school,'city turn',both,'names turn garble printIt @grLoft firstBook'),check:c=>c.done('grief:picture')&&c.done('grief:reader')},

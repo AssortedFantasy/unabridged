@@ -98,7 +98,7 @@ export function loft(c,add) {
       })
     }
   }
-  if(c.done('hall:glove')&&f.ch>=2)see('boots','Bring Jill to sit with Mara','They measure the width of the door by the yard. Jill goes out for a turn and returns with a pair of gritted boots she’s a mind to give Mara for the weather. “I like not to have the things I used hard in a cupboard,” she says. “What if I should need them?” Mara nods. “Then I’ll give them back.”',{},()=>{
+  if(c.done('hall:glove')&&f.ch>=2)see('jill','Bring Jill to sit with Mara','They measure the width of the door by the yard. Jill goes out for a turn and returns with a pair of gritted boots she’s a mind to give Mara for the weather. “I like not to have the things I used hard in a cupboard,” she says. “What if I should need them?” Mara nods. “Then I’ll give them back.”',{hint:'Jill can help with the yard path and second sash.'},()=>{
     f.projects.path=true;f.projects.sash=true
     c.mark('path','A way through to the yard');remember(c,'Jill left her good boots downstairs.')
   })

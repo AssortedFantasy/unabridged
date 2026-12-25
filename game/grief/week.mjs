@@ -68,7 +68,7 @@ function end(c,hours) {
     f.account==='quiet'?'The book with the new leaf has been put away. On top of it is a letter still in the envelope.':'Mara has put out two cups with saucers and ironed the good cloth.',
     f.year==='river'?'The boat hands are saying they must do it again next year. The children have their doubts.':'The towel from the baths has a willow leaf in the weave. You never quite get it out.',
     f.partner==='invite'?'There are now two people at the kitchen window who know which boat that is going by in the dark.':'On Sundays you have a little time to get your things in order. It’s how you notice the gap on the shelf.',
-    f.boy==='cut'?'A row of birds runs round the room up where the paper is torn.':'The spaces between the stones outside are white with the scrapings of old paint off little keels.'
+    f.boy==='board'?'Tod is teaching himself to write the names of boats sideways in a very narrow space.':f.boy==='cut'?'A row of birds runs round the room up where the paper is torn.':'The spaces between the stones outside are white with the scrapings of old paint off little keels.'
   ][f.ch])
 }
 

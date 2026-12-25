@@ -4,6 +4,7 @@ import {option,clear,arrange,trip,remember,earnings,coins} from './common.mjs'
 // was for has already happened. No clocks running on visits or letters.
 export const contacts={
   watch:['quay','a message for the night watch'],
+  board:['quay','Mick and Tod’s board'],
   mick:['coast','Mick by the nets'],
   bess:['quay','Bess and the boat'],
   visit:['green','Mara’s old friends'],
@@ -52,7 +53,7 @@ function mick(c,meet) {
   if(plus(c)||f.message==='now'||f.mother)meet('mickFriend','Ask him to come for an ordinary meal','You are ready for him to tell you that he never eats in other people’s houses. He asks if the kitchen stool’s still there. It has a place the shape of the back of his knee in it where he used to settle to his book. “I could get down as far as the step. If I’d someone to meet me.”',{hours:2,hint:'Mick will help at home. A visit to his garden follows.'},()=>{
     visit();arrange(f,'garden');remember(c,'Mick asked after the stool.')
   })
-  meet('soles','Give him a little time','On the way back you notice that you can’t feel a single one of the sharp stones of the sea road coming up through the soles. He has sent an extra pair for Nell. He would like you to tell her that the boots in the cupboard under the stairs are his, left over from when the two families used to go out together.',{hint:'Leave this meeting here. You can start again in Ada’s house.'},visit)
+  meet('soles',f.mickFriend?'Take the extra soles home to Nell':'Give him a little time','On the way back you notice that you can’t feel a single one of the sharp stones of the sea road coming up through the soles. He has sent an extra pair for Nell. He would like you to tell her that the boots in the cupboard under the stairs are his, left over from when the two families used to go out together.',{hint:f.mickFriend?'He’s already welcome at the table.':'Leave this meeting here. You can start again in Ada’s house.'},visit)
 }
 function ada(c,meet) {
   const {f}=c
@@ -111,8 +112,17 @@ export function abroad(c,add) {
   if(!f.started)return
   const meet=option(c,add,'Penny Stairs')
   for(const id of f.todo)if(where(c,id)[0]===at)switch(id) {
+    case 'board':{
+      const putUp=()=>{
+        clear(f,'board');f.training+=3;c.mark('board','A place to put the time you got in')
+        remember(c,'The brothers set the board low enough to reach.')
+      }
+      meet('watchBoard','Put the board in the watch hut','The night watch will keep it up to date for the price of a cup. “You come in the morning,” the old man tells Tod, “and give me my spelling marks out of ten.” It takes Mick four journeys to get the thing hung at the right height for both of them.',{hours:2,cost:{coin:1},hint:'Three reading afternoons. The watch keeps the hours, even at night.'},putUp)
+      meet('wallBoard','Give every crew a piece of chalk','You spend a day seeing the boats in. The last skipper reads the list all the way down before handing the chalk to the youngest hand. A cross, the hour and a fine dog chasing its tail. Tod rules an extra column in the morning for dogs.',{hours:8,hint:'Three reading afternoons. Each returning crew signs for itself.'},putUp)
+      break
+    }
     case 'watch':
-      meet('watchman','Take Mara’s note to the night watch','“Yes by all means,” said the note, in the little dark strokes she puts on her good work. He turns it over and back in his hand. “Are you one of the family?”\n\nYou tell him how it is and he asks if he might see the boat one day. “See who’s there. I used to have a good friend used to help get her in. Worked up in the yard where I did.” His voice goes into a different key for a moment. “Not him that died. A different fellow.”')
+      meet('watchman','Take Mara’s note to the night watch','“Yes by all means,” said the note, in the little dark strokes she puts on her good work. He turns it over and back in his hand. “Are you one of the family?”\n\nYou tell him how it is and he asks if he might see the boat one day. “See who’s there. I used to have a good friend used to help get her in. Worked up in the yard where I did.” His voice goes into a different key for a moment. “Not him that died. A different fellow.”'+(f.watchBoard?' He’s taken the spelling test too. Eight out of ten.':f.wallBoard?' At the foot of yesterday’s list he shows you a little dog with his own cap on.':''))
       if(f.watchman){
         meet('meetAgain','Offer to be there in the morning','“I can come up as far as the wall. I can’t stay for breakfast or anything. I’ve got to get the lamp in by six.” You make a little business of going over the order you’ll take his end in, his hands here, yours there, as if it was he who’d asked for your help.',{hint:'Pass the invitation on to Mara. She’ll decide about meeting him.'},()=>{
           clear(f,'watch');f.watchVisit=true

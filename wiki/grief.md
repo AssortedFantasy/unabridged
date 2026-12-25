@@ -61,6 +61,8 @@ Visit the old racing club at Brackenford Green to get the path built. Moving the
 - At Cloth Market, Heart 2, Lore 2, Speech 1 or guild membership covers Nell’s starting costs in Lorn. Otherwise the family pays six if it can. You can also work off the cost in Lorn. A sail-loft job instead brings two each later week. Follow either route to Saint Orra’s Keep, then look upstairs after the first anniversary to discuss her future.
 - Three afternoons reading with Tod unlock his book upstairs. The block printer on Brackenford Green can provide all three at once late in the story. If Tod takes up toy boats, giving him a punt upstairs also works.
 - Visit Mick at Shingle Bay for his cork soles. An early invitation to the vigil, Heart 2 or Speech helps get him to a meal. Calling on Ada in Lorn can bring him back even if you parted quietly. The pair of tin swallows opens a short road home from Brackenford Green when worn.
+- If Mick is welcome by the time Tod wants a boat job, ask him to listen. At Orr Ferry you can pay a penny for the night watch to keep the brothers’ board, or spend eight hours organising the crews. Either arrangement gives Tod three reading afternoons.
+- After helping Jill with her boots in [Hare’s End](hall.md), bring her to see Mara under the eaves from week three onward. She helps with both the path and the sash.
 
 ### After the two years
 

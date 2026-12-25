@@ -1,6 +1,6 @@
 // Penny Stairs off quay. grief:wake after funeral, :lodger the home key,
 // :path, :chair access and privacy, :launch, :work the trades. :reader,
-// :light, :toy, :two, :year and :shore are family memories. :home after
+// :light, :toy, :two, :year, :board and :shore are family memories. :home after
 // two years, :even no short weeks, :supper then :family to belong here.
 // All equipment, including grBrooch (Green shortcut), is in grief/common.
 // Paid furniture orders are in yard.mjs. External help comes via home.mjs.
@@ -57,7 +57,7 @@ function rooms(c,add) {
   }
 }
 export default {
-  id:'grief',title:'The Table at Penny Stairs',places,items,init:fresh,tests,needs:['path'],
+  id:'grief',title:'The Table at Penny Stairs',places,items,init:fresh,tests,needs:['path','hall'],
   guide:{at:'quay',text:'A girl on Penny Stairs needs help bringing a board inside. Follow a bereaved family through the next two years.'},
   scene(c) {
     const {at,f}=c

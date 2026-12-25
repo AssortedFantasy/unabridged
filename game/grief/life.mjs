@@ -182,6 +182,9 @@ export function chapters(c,add){
       if(!f.pay)break
       ask('hands','Offer him the earnings of his own hands','The boy is indignant. Then, suspicious. “Will I have to be always going to work?” You explain the difference between selling something he’s made and selling his afternoons. Very deliberately he gives you the hat to mind, inside out with the good lining showing.',{},()=>remember(c,'He gave you the hat to mind.'))
       if(!f.hands)break
+      if(f.mickFriend)choose('brothers','Ask Mick to hear Tod’s proposal','Mick goes into the packing case head first and stays so long you begin to doubt he can get out. At last a hand comes out sideways for a pencil. “I think we could have used this,” he says when you see the drawing. A board on the quay, one line for every boat that’s out. A space at the end to write the time she got in.\n\n“Only,” says Tod, “I don’t want it to be me that has to stand there waiting.”',{hint:'Help the brothers put up a board at Orr Ferry. Tod can practise his letters there, without taking a job on the boats.'},()=>{
+        resolve(c,'boy','board');arrange(f,'board')
+      })
       choose('cuts','Find work for a block and pencil','You set him up with the end of a plank and a very soft pencil. “A good picture they’ll buy twice. You can make it tell a story in one house and a different story in the other.” He puts so much of his tongue into the job of drawing a bird that you have to have yours out to look at it.',{hint:'Spend afternoons with Tod on pictures. A printer at Brackenford Green will lend a hand.'},()=>{
         resolve(c,'boy','cut')
       })
