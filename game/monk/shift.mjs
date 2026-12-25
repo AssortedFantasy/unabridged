@@ -133,16 +133,22 @@ function rota(c,add){
   if(!g.extra){
     const h=['house','hand','bear'].includes(c.job)||c.done('school:filedivide')||c.done('school:filestand')
     const civic=['oath','ward','folio'].includes(c.job)||c.done('bar:silk')
-    const shop=['join','clock','waste'].includes(c.job)
-    const hint=h?'Cover any two gaps with your contacts.':civic?'Two extra shifts of guaranteed leave.':shop?'Build a chair for two visits in one house.':'Trade two stores for one gap in the rota.'
-    add('cover',h?'Call the relief list':civic?'Claim civic leave':shop?'Build a kitchen chair':'Employ another neighbour',{group:'Relief',hours:2,hint,disabled:h||civic||shop||l.stores>=2?'':'Two stores required.'},()=>{
+    const shop=!h&&!civic&&['join','clock','waste'].includes(c.job)
+    const hint=h?'Cover any two gaps with your contacts.':civic?'Two extra shifts of guaranteed leave.':'Trade two stores for one gap in the rota.'
+    if(shop){
+      const gaps=g.visits.flatMap((r,i)=>g.done[i]<owed(r)?[i]:[])
+      gaps.forEach((i,j)=>{
+        const recall=g.at===i&&g.done[i]+1===owed(g.visits[i])
+        add(j?'chairfor'+i:'cover','Build a kitchen chair for '+area(g,i).name,{group:'Relief',hours:2,hint:'Save one visit here and gain one extra cover.'+(recall?' Recall the neighbour from this completed household.':'')},()=>{
+          if(recall)g.at=-1
+          g.extra=true;g.done[i]++;g.leave++
+          c.log('The seat fits under the table. '+area(g,i).name+' has the use of both hands again. One visit saved and a neighbour freed for an extra shift.')
+        })
+      })
+    }else add('cover',h?'Call the relief list':civic?'Claim civic leave':'Employ another neighbour',{group:'Relief',hours:2,hint,disabled:h||civic||l.stores>=2?'':'Two stores required.'},()=>{
       g.extra=true
       if(h||civic){g.leave+=2;c.log(h?'A card in a kitchen drawer. Four names, two of them people you thought had moved. Both can spare an hour.':'The town clerk stamps two leave slips. He seems rather pleased to be asked to do something so ordinary.')}
-      else if(shop){
-        let i=g.visits.findIndex((r,i)=>owed(r)>g.done[i])
-        if(i===-1)i=0
-        g.done[i]++;g.leave++;c.log('The seat fits under the table. '+area(g,i).name+' has the use of both hands again. One visit saved and a neighbour freed for an extra shift.')
-      } else {l.stores-=2;g.leave++;c.log('Two meals delivered. A neighbour puts a circle round the hour when she can leave the baby with her sister.')}
+      else {l.stores-=2;g.leave++;c.log('Two meals delivered. A neighbour puts a circle round the hour when she can leave the baby with her sister.')}
     })
   }
   function schedule(i){
@@ -198,11 +204,12 @@ export function household(c,add){
 export function settleIn(c,add,g){
   const r=c.f.rota
   if(!r?.locked)return
-  const i=r.visits.findIndex((v,j)=>r.out[j]>0&&households[v.id].at===where(c))
-  if(i===-1||g.used.includes(i))return
-  add('kin'+i,'Ask '+area(r,i).name+' for a hand',{hours:0,group:'On the doorstep',hint:'Recover one hour and two strain. A visit repaid.'},()=>{
-    g.used.push(i);g.left++;g.strain=Math.max(0,g.strain-2)
-    c.log(area(r,i).help)
+  r.visits.forEach((v,i)=>{
+    if(r.out[i]<=0||households[v.id].at!==where(c)||g.used.includes(i))return
+    add('kin'+i,'Ask '+area(r,i).name+' for a hand',{hours:0,group:'On the doorstep',hint:'Recover one hour and two strain. Once per household each trip.'},()=>{
+      g.used.push(i);g.left++;g.strain=Math.max(0,g.strain-2)
+      c.log(area(r,i).help)
+    })
   })
 }
 export function rotaNote(f){

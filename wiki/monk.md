@@ -52,9 +52,9 @@ Bear together to limit strain, or run to save time. Running right after bearing 
 
 After carrying three different households, ask **Who looks after them at home?** at the long bench. Each family needs one visit, another if you arrived late and another if they went unheard. Replaying a trip never erases that first visit.
 
-Pencil in the neighbour’s visit before scheduling your own for each of six shifts. You can both visit different households in the same shift. Your [past](path.md) affects when the neighbour can help. Your trade may free up time or let you build a seat that saves a visit. You can revise the rota until you choose how to pay for it.
+Pencil in the neighbour’s visit before scheduling your own for each of six shifts. You can both visit different households in the same shift. Your [past](path.md) affects when the neighbour can help. Your trade may free up time or let you build a seat for a household of your choice. The seat saves one visit and gives you one extra shift of cover. You can revise the rota until you choose how to pay for it.
 
-The paid option uses four stores and one coin from future fares for a relief shift on each trip. The exchange option adds two provisions to future trips. Visit the families afterwards wherever you first took them. A missed shift can cost a relative their job. Later help gives them a new arrangement, and previous passengers can help on the doorstep as other chairs pass.
+The paid option uses four stores and one coin from future fares for a relief shift on each trip. The exchange option adds two provisions to future trips. Visit the families afterwards wherever you first took them. A missed shift can cost a relative their job. Later help gives them a new arrangement. Each household with care in place can return the favour once per passing chair, even when two families live at the same stop.
 
 ## Connections
 

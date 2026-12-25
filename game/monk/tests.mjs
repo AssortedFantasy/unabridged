@@ -74,7 +74,10 @@ const attend=i=>c=>{
  return 'monk:'+(g.done[i]>=1+Number(!r.timely)+Number(!r.heard)?'skipvisit':'home'+i)
 }
 const mill=['path:past','path:pastmill','path:traincraft','path:takejoin']
+const bothNeighbours=[roadStart,firstPassenger,examPassenger,m('lineboard runtrip3 move2 move2 roadreply0 move2 move2 move2'),'go:woods','go:fell','go:red','go:mkLong',m('secondshift')]
 tests.push(
+  {name:'two households on the green return the favour',steps:[bothNeighbours,m('give0 home2 home0 home2 skipvisit skipvisit skipvisit agree1'),'go:red','go:fell','go:woods','go:green',m('aftercare0 aftercare2'),'go:woods','go:fell','go:red','go:mkLong',m('lineboard runtrip2 move2 move2 roadreply0 move2 kin0 kin2')],check:c=>c.f.line.work.used.join(',')==='0,2'},
+  {name:'the new chair frees a pencilled neighbour',steps:[mill,longYear,m('secondshift skipvisit skipvisit give1 chairfor1 skipvisit')],check:c=>c.f.rota.done[1]===1&&c.f.rota.slots[2].pair[0]===-1&&c.f.rota.leave===1},
   {name:'hear the households on the second shift',steps:[mill,longYear,m('linemap duty duty register secondshift cover'),attend(0),attend(2),attend(1),attend(0),attend(2),attend(1),m('agree0'),'go:red','go:fell','go:woods','go:green','monk:aftercare0','go:market','monk:aftercare2','go:pass','monk:aftercare1'],check:c=>c.done('monk:homeward')&&c.f.rota.out.every(n=>n===1)},
   {name:'a late visit cannot undo a lost job',steps:[longYear,m('linemap duty duty register secondshift skipvisit skipvisit skipvisit skipvisit skipvisit skipvisit redo skipvisit agree1'),'go:red','go:fell','go:woods','go:green',m('aftercare0 newvisit0')],check:c=>c.f.rota.out[0]===3&&c.f.rota.done[0]===0}
 )
