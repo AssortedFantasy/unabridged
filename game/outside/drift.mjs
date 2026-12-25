@@ -18,6 +18,13 @@ const turn=(f,b,i)=>{
 }
 const groups=['⊕','◈','⊿']
 const dots=(b,i)=>bright(i)+' '+signs(bits(b.x,4))+' '+(b.d<0?'◁':'▷')
+function nextBodies(f,bodies){
+  const next=bodies.map((b,i)=>turn(f,b,i))
+  for(const [i,b] of next.entries()){
+    if(next.some((other,k)=>k!==i&&other.x===b.x))b.d*=-1
+  }
+  return next
+}
 const overlay=(f,q)=>q.bodies.map((b,i)=>{
   const d=centre(f,b)
   return d===0?bright(i):d<5?'▷'+d:d>76?'◁'+(81-d):'·'
@@ -26,11 +33,7 @@ export function advance(f,t=1){
   if(!f.school||f.heldStill)return
   const h=f.school
   for(let beat=0;beat<t;beat++){
-    const next=h.bodies.map((b,i)=>turn(f,b,i))
-    for(let i=0;i<3;i++){
-      if(next.some((b,k)=>k!==i&&b.x===next[i].x))next[i].d*=-1
-    }
-    h.bodies=next;h.t++
+    h.bodies=nextBodies(f,h.bodies);h.t++
   }
 }
 export const proximity=f=>f.school&&!f.heldStill?overlay(f,f.school):''
@@ -140,15 +143,16 @@ function distance(f,b){
 export function tideView(c){
   const f=c.f,s=f.school
   if(!s)return join([compass(f),'○　→　Ⅰ\n△　⇄　Ⅰ\n□　→　Ⅲ','Three traces crossing the circumference. Each moves when the nearest surface moves. The traces continue while you look away.'])
+  const next=nextBodies(f,s.bodies)
   const v=s.bodies.map((b,i)=>{
     const z=dots(b,i)+'　'+glyph(f.axis[b.x])
     const show=can(c,['hiss','pair','knee'][i])||c.wears('otVein')
-    return z+(show?'　→ '+dots(turn(f,b,i),i):'')+(f.caught[i]?' ◆':'')
+    return z+(show?'　→ '+dots(next[i],i):'')+(f.caught[i]?' ◆':'')
   })
   return join([
     compass(f)+'　'+fragment(f),v.join('\n'),overlay(f,s),
     '○　→　Ⅰ\n△　⇄　Ⅰ\n□　→　Ⅲ\nⅠ   Ⅲ   Ⅸ   Ⅰ',
-    'A point touching a triangle recoils. A square stretches the next displacement to the larger interval. Two points crossing at the same instant both recoil.',
+    'A point touching a triangle recoils. A square stretches the next displacement to the next interval in the cycle. Points landing on the same mark all recoil.',
     f.heldStill?'⋈　│':'',
     c.job&&marks[c.job]?marks[c.job][0]:'',
     resonances(f)===3?'⋈　⊗':''

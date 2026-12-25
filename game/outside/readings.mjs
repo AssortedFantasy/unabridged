@@ -27,7 +27,7 @@ const universal={
  turn:'Turn',first:'Turn the left pair',last:'Turn the right pair',ends:'Turn the outside pair',
  prev:'Left',next:'Right',down:'Turn backward',reverseHand:'Reverse direction of reading',
  skip:'Forward three',unskip:'Back three',long:'Forward nine',short:'Back nine',trade:'Exchange with the point nine further on',
- full:'Nine by nine',ledger:'Traces and cuts',close:'Return to surface',draw:'Trace a sequence',repeat:'Repeat sequence',opposite:'Undo sequence from here',
+ full:'Nine by nine',ledger:'Traces and cuts',close:'Return to surface',draw:'Trace a sequence',repeat:'Repeat sequence',opposite:'Trace inverse sequence from here',
  save:'Take impression of whole surface',clearField:'Clear all 81 marks',print:'Place marks by coordinate',transpose:'Exchange axes',shear:'Incline rows',
   drift:'Moving traces',startTide:'Release three traces',quiet:'Change whether the traces move',resetTide:'Restore three traces',
   beat:'Advance traces once',count:'Advance traces nine times',stay:'Turn material under still traces',hand:'Inherited movement',
@@ -117,7 +117,7 @@ export function measures(c,add,scene){
   if(f.entered){
     if(f.held)put('release',f.audio?'Release the held reading':'│ ×',()=>{f.held=null;c.log('│　·')})
     else put('pin',f.audio?'Hold this reading beside the next':'││',()=>{
-      f.held={at:c.at,text:scene(c)}
+    f.held={at:c.at,text:join([f.audio?surface(c):'',scene(c)])}
       c.log('│ '+faces[c.at]+' │')
     },f.audio?'A frozen reading for comparison. Positions and results are unaffected.':'│　…　│')
   }

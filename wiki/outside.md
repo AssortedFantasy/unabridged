@@ -8,7 +8,7 @@ An opening you've used stays available. **↩ │** returns to the place you cam
 
 If you want to work out the symbols yourself, stop here. **Aa** adds literal readings to the controls and surfaces whenever you want them. Switch back with **○ △ □**.
 
-- **││** holds the current reading below the live one. Try holding a view, moving one step, and comparing the two. **│ ×** lets the old reading go.
+- **││** holds the current reading below the live one, including any literal readings you have on. Try holding a view, moving one step, and comparing the two. **│ ×** lets the old reading go.
 - **⟲ 1** undoes one operation where available. **⟲** followed by the sign of a room and a number resets that layer.
 - **↑ ◁ ● ▷** returns from a small room to the surrounding strip. You can work on another room and come back later.
 - **∷ …** shows recent changes and records of places you've opened. Some deeper openings persist at the same position even after you've changed the marks there.
@@ -25,6 +25,8 @@ After four manual operations on the strip, or earlier with certain abilities, **
 A number after a movement or group repeats it. For example, `(>+)3` moves right and turns the mark there, three times in succession. A count can go up to 81 and the line can expand to 243 movements. An invalid line does nothing.
 
 **⌁ ↻** repeats the last accepted line from here. **⌁ ↺** performs its inverse from here. This takes just as many movements. If something is following you, see where it ends up. To undo the entire line in one operation use **⟲ 1**.
+
+The arrow beside the four filled shapes gives the direction of reading. Reversing it changes which way is ahead, including for the **⊕** exchange nine steps ahead. Moving traces in **⋈ …** have their own direction. When two land on the same mark they both turn around, even if they came from the same side.
 
 ## Connections
 

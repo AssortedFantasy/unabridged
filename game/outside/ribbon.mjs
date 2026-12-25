@@ -146,7 +146,7 @@ export function enact(f,ch){
   if(ch==='/'||ch==='\\')cross(f,ch==='/'?9:-9)
   if(ch==='~')f.hand*=-1
   if(ch==='*'){
-    const a=mod(f.p+9,N)
+    const a=mod(f.p+9*f.hand,N)
     ;[f.axis[f.p],f.axis[a]]=[f.axis[a],f.axis[f.p]]
   }
 }

@@ -44,6 +44,8 @@ export default [
   {name:'Across the circumference',steps:[seq('path:past path:pastcell path:trainguile path:takesalt'),approach],check:c=>c.f.p===27&&c.f.school.t===0},
   {name:'Under the same motion',steps:[seq('path:past path:pastmill path:traincraft path:takeclock'),approach],check:c=>c.f.p===0&&c.f.school.t===3},
   {name:'Read from the other side',steps:[enter,seq('first first last last through next')],check:c=>c.f.hand===-1&&c.f.p===80},
+  {name:'Nine ahead in the other direction',steps:[seq('path:past path:pastchart path:trainlore path:takeglass'),enter,seq('audio first first last last through turn trade pin'),{id:'outside:draw',answer:'>9'}],check:c=>c.f.p===72&&c.f.axis[72]===1&&c.f.held.text.includes('Reading backward')},
+  {name:'The recoil in the glass',steps:[seq('path:past path:pastcell path:trainguile path:takesalt'),margin,seq('drift startTide stay count pin beat')],check:c=>c.f.held.text.includes('→ ▲ □△○○ ▷')&&c.f.school.bodies[1].d===1},
   {name:'A false sequence stays inert',steps:[tooth,{id:'outside:draw',answer:'(>5)81'}],check:c=>c.f.p===0&&c.f.axis[0]===1&&!c.f.path},
   {name:'Measure and leave',steps:[enter,seq('audio first exit enter last through pin turn release ledger close reverse exit')],check:c=>c.at==='veil'&&c.done('outside:margin')&&c.f.axis[0]===0},
   {name:'Tooth',steps:[tooth,seq('intotooth further'),step('xrrxxrxlxrrx'),next,step('xrrxxrrrxlxrxrrrxx'),seq('join press incise intootVane')],check:c=>c.at==='otVane'&&c.done('outside:tooth3')},
