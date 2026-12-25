@@ -77,7 +77,8 @@ const has=(f,k)=>f.fit.includes(k)
 const air=f=>hulls[f.hull][1]+(has(f,'lung')?4:0)+(f.watch?.air||0)
 const rating=f=>hulls[f.hull][2]+(has(f,'band')?2:0)+(f.end==='stitch'?1:0)+(f.watch?.pressure||0)
 const bays=f=>hulls[f.hull][3]+(f.frame?1:0)
-const ascent=c=>has(c.f,'lift')?1:Math.ceil(sites[here(c)][1]/2)
+const towCost=f=>f.job==='rescue'?0:2
+const ascent=(c,k=here(c))=>(has(c.f,'lift')?1:Math.ceil(sites[k][1]/2))+(c.f.towing?towCost(c.f):0)
 const list=xs=>xs.join(' · ')
 const plates=[
   ['Pearl lace','The bright fruit has six pips, each containing a picture of the same winter morning. Hold it up to the light and snow begins to fall.'],
@@ -182,6 +183,7 @@ function land(c,crash=false){
     f.ark=null
     c.hurt(4)
     c.log('The keel drops away. You spend the ascent braced on your elbows as the hull remembers its old shape. Four bruises and a lost catch. Even the drawings have gone.')
+    if(f.towing)c.log('The tow slips off the keel. The line to the Undersky takes the mail van safely back down.')
   } else {
     opened(c)
     const goods={}
@@ -205,7 +207,13 @@ function land(c,crash=false){
       c.give('belowBell')
       c.log('Mallow unfolds to her full six feet and two inches. Her father offers his hand. She takes him under both elbows and waltzes him to the end of the pier. In your hand she leaves her pilot’s bell.')
     }
+    if(f.towing){
+      c.mark('van','Brought the last post out of the iron rain')
+      c.log('A little postman cuts the string. The first dozen people tumble out together, still clutching the same strap. From the back of the van there comes a great banging and a cry of “Other door, please. We have a piano.”')
+      c.log(f.breach&&!f.rescue?'The families pitch their tents beside the ruined market. They can help rebuild it.':'By Sunday there is a stall selling hot bread on the pier. The families take payment in iron.')
+    }
   }
+  f.towing=false
   f.passenger=false
   f.haul=[]
   f.roll=[]
@@ -227,7 +235,7 @@ function helm(c,add){
   }
   for(const j of legs) {
     const damage=Math.max(0,sites[j][1]-rating(f))
-    const ret=has(f,'lift')?1:Math.ceil(sites[j][1]/2)
+    const ret=ascent(c,j)
     add('to'+j,'Steer to '+name(j),{group:'Helm',
       hint:'Pressure '+sites[j][1]+'. '+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')},()=>{
         f.integrity-=damage
@@ -398,7 +406,7 @@ const findings=f=>Object.keys(letters).filter(k=>f[k]).length
 function pier(c,add){
   const f=c.f
   const say=(id,label,opts,fn)=>add(id,label,{group:'Pier head',...opts},fn)
-  if(!f.father) say('father','Ask why the winchman is listening',{},()=>{
+  if(!f.father&&!f.missing) say('father','Ask why the winchman is listening',{},()=>{
     f.father=true
     c.log('“Our Mallow could hear a mislaid penny. She went down to find out why the mountain rings on a Monday. Two tides she’s missed.” He presses his ear to the rail again. “When she was eight she told me she was going to post herself to the seaside.”')
   })
@@ -413,13 +421,19 @@ function pier(c,add){
       c.log('The old men need convincing. Mallow’s father pulls a nail from the rail with his fingers and shows them how the tip has been pounded flat. By dusk they have the market up the hill, canvas roofs and all.')
     })
   }
-  if(f.breach&&!f.rescue) say('rescue','Rebuild the floating market',{hours:4,cost:{wood:2,rope:1},hint:'The surviving merchants will return.'},()=>{
+  const van=c.done('below:van')
+  if(f.breach&&!f.rescue) say('rescue','Rebuild the floating market',{hours:4,cost:van?{wood:1}:{wood:2,rope:1},hint:van?'The new families strip the timber and rope from the mail van.':'The merchants will return.'},()=>{
     f.rescue=true
     c.mark('rescue','Put the fish market back afloat')
     c.xp('craft',3)
     c.log('By happy accident the two halves fit together stern to stern. Nobody recognises the old streets. People take the long way round to see their neighbours, and for the first time in years the two fishmongers speak.')
   })
   if(f.end&&(!f.breach||f.rescue)&&f.sale!==c.day){
+    if(van)say('loaves','Trade iron for two hot loaves',{cost:{iron:1},hint:'Once a day instead of buying fish.'},()=>{
+      f.sale=c.day
+      c.give('bread',2)
+      c.log('They have taken the wheels off the van and set up a little oven. Your iron goes into the mould for a new set of keys. “Some of us would like to have a front door again.”')
+    })
     say('market','Buy the morning catch',{cost:{coin:2},hint:'Three fish, once a day.'},()=>{
       f.sale=c.day
       c.give('fish',3)
@@ -434,7 +448,7 @@ function pier(c,add){
     f.address=true
     c.mark('address','Exchanged letters with a country beneath the sky')
     c.give('belowGlass',2)
-    c.log('“Dear other end. A very fine day here. Our records show you lost a parcel of summer on the eleventh of last frost. Kindly accept replacement in two parts.” Between your hands two hard blue days, warm as eggs.')
+    c.log(f.end==='seal'?'“Dear other end. All further correspondence to the last mail van, under the clouds. There are forty of us aboard. We enclose the only two days of summer left.”':'“Dear other end. A very fine day here. Our records show you lost a parcel of summer on the eleventh of last frost. Kindly accept replacement in two parts.” Between your hands two hard blue days, warm as eggs.')
   })
 }
 function evidence(c,add){
@@ -475,7 +489,7 @@ function evidence(c,add){
       }else c.log('The shell answers with an echo. '+f.knock)
     })
   }
-  if(k==='Cloud'&&!f.cable) act('cable','Break the jammed cable free',{disabled:!has(f,'ram')?'Fit a piston hammer.':undefined,hint:'Opens a direct passage between Button Wood and the Undersky.'},()=>{
+  if(k==='Cloud'&&!f.cable) act('cable','Break the jammed cable free',{disabled:!capable(c,'ram')?'Fit a piston hammer or equip the deep grapnel.':undefined,hint:'Opens a direct passage between Button Wood and the Undersky.'},()=>{
     f.cable=true
     c.log('You beat at the rust until the cable leaps up through the slack. In one straight line it points the way back to Button Wood.')
   })
@@ -538,6 +552,18 @@ const outcome={
 }
 function aftermath(c,add){
   const f=c.f
+  // The blue envelope identifies the van. As with Mallow, only landing
+  // completes below:van. A lost load can be picked up on a later dive.
+  if(f.end==='seal'&&f.address&&!c.done('below:van')){
+    if(f.towing)add('slip','Send the mail van back down',{hours:0,hint:'The van returns to the Undersky. You can come back for it.'},()=>{
+      f.towing=false
+      c.log('Along the length of the fine wire a little procession of lights drops away into the dark.')
+    })
+    else if(here(c)==='Cloud')add('tow','Hitch the last mail van to the keel',{hours:0,hint:'Bring forty people out of the iron rain. Surfacing here with the van costs '+(ascent(c)+towCost(f))+' air. A Receiver watch waives the two extra air.'},()=>{
+      f.towing=true
+      c.log('There it is, the blue of your envelope, in the lee of a black hill. Hands come out of the letter slot to catch your rope. A thin wire runs back to the sorting office in case you have to let go.')
+    })
+  }
   if(here(c)==='Dam'&&f.end==='seal'&&f.ore!==c.day)
     add('ore','Skim the iron rain',{hint:'Collect two iron once a day.'},()=>{
       f.ore=c.day
@@ -573,13 +599,17 @@ function note(c){
     ' For a stitch, at least five shuttles at the Loom and five felt stags at the Bell Pasture.')
   } else reminders.push('Read the Post Office ledger and inspect the Undersky. Test delivery at the Water Stair. '+findings(f)+'/5 clues.')
   if(f.breach&&!f.rescue) reminders.push('Rebuild the market at the drydock.')
+  if(f.end==='seal'&&!c.done('below:van')){
+    if(f.address)reminders.push(f.towing?'Surface intact with the last mail van.':'Find the last mail van in the Undersky.')
+    else if(!f.letter&&!f.mailDue)reminders.push('Send word to the displaced families. Address a letter at the drydock.')
+  }
   if(f.letter) reminders.push('Post the weather letter.')
   if(f.mailDue&&!f.address) reminders.push(f.mailDue>c.hour?'Mail in '+(f.mailDue-c.hour)+'h.':'Mail at drydock.')
   if(!f.press) reminders.push(f.book.length+'/9 plates landed.')
   return reminders.join(' ')
 }
 const places={
-  [yards]:{name:'Thimble Drydock',links:['under'],desc:'Three bathyspheres hang like fruit above the black water. The winchman has his ear pressed to the rail. A keeper is turning the pages of a book with a gloved finger.'}
+  [yards]:{name:'Thimble Drydock',links:['under'],desc:c=>'Three bathyspheres hang like fruit above the black water. '+(c.f.missing?'Mallow has taken over the winch. Her father supervises from a folding chair.':'The winchman has his ear pressed to the rail.')+' A keeper is turning the pages of a book with a gloved finger.'}
 }
 for(const k of all) places[place(k)]={name:name(k),links:[],desc:sites[k][5]}
 const path=['go:green','go:woods','go:fen','go:under','go:belowSlip']
@@ -589,6 +619,8 @@ const platesTrip=route('fit fitgrab fitlens close go draw0 draw1 draw2 draw3 dra
 const meet=route('hullfist go toPost code toChime vent trace B B G home talk')
 const address=route('go toPost trace hook0 toChime vent toCloud trace home')
 const launchTest=route('go toPost toDam inspect start')
+const van=[buy('ink','wood'),route('hullfist'),address,launchTest,route('home rest rest rest go toLoom toDam seal home write go toPost post home rest rest rest answer go toPost toChime toCloud tow')]
+const rigging=['sail:stores','sail:counterbuy',...Array(3).fill('sail:buysailTackle'),'sail:shut']
 export default {
   id:'below',title:'The Small Almanac',places,
   needs:['sail'],guide:{at:'under',text:'Launch a bathysphere at Thimble Drydock. Keep a field book and follow the mail under a mountain.'},
@@ -615,7 +647,7 @@ export default {
     if(!diving(c))return
     const k=here(c),r=f.reefs[k]
     return (instrument(c)?instrument(c)+'\n':'')+list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/'+interior(f),'pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
-      (f.passenger?' · Mallow aboard':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'
+      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'
   },
   actions(c,add){
     if(c.at==='wheelYard')visitTyne(c,add)
@@ -637,6 +669,7 @@ export default {
     f.roll=[]
     f.haul=[]
     f.passenger=false
+    f.towing=false
     c.log('The empty sphere rises under its own steam.')
   },
   journal:note,
@@ -660,6 +693,9 @@ export default {
     {name:'evacuation',steps:[path,route('go trace home warn hullfist'),address,launchTest,
       route('home rest rest rest go toPost toDam seal home market')],check:c=>!c.f.breach&&c.has('fish',3)},
     {name:'blue letter',steps:[buy('ink'),route('hullfist'),address,route('write go toPost post home rest rest rest answer')],check:c=>c.done('below:address')},
+    {name:'mail van at the air limit',steps:[van,route('wait wait home rescue loaves')],check:c=>c.done('below:van')&&c.f.air===0&&c.done('below:rescue')&&c.has('bread',4)&&c.hp===20},
+    {name:'slip and recover the van',steps:[van,route('slip tow cut watch jobrescue go toPost toChime toCloud tow home')],check:c=>c.done('below:van')&&c.f.air===5&&c.hp===16},
+    {name:'grapnel on the cable',steps:[['go:green',...Array(3).fill('bake'),'go:woods','go:fen','go:under','go:belowSlip'],rigging,route('hullfist go toPost toChime lock draw draw draw strap home tyne fee'),rigging,route('go toPost toDam toCloud lock draw draw draw strap home'),'wear:belowHook',route('go toLoom toCloud cable home go toCloud home')],check:c=>c.f.cable&&c.wears('belowHook')&&!has(c.f,'ram')},
     {name:'overpressure',steps:[path,route('hullkite go hook0 toPost toChime toCloud')],check:c=>c.at===yards&&c.hp===16&&!c.has('fish')},
     {name:'spent air',steps:[path,route('go draw0 hook0 rest')],check:c=>c.at===yards&&c.hp===16&&!c.f.book.length&&!c.f.taken.length},
     {name:'transfer',steps:[path,route('fit fitgrab fitchest close go ark3 toPost let home')],check:c=>c.f.reefs.Post.n[1]===5&&c.f.ark==null},

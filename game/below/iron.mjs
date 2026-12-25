@@ -163,7 +163,7 @@ function doorControl(c,add,d,g,drop){
   shift('bleed','Drain one from the right',l,r-1)
   shift('right','Pass one right',l-1,r+1)
   shift('left','Pass one left',l+1,r-1)
-  if(f.fit.includes('ram')||c.trait('dig')+hand(c)>=4)shift('tap','Tap the upper plug',l+1,r)
+  if(capable(c,'ram')||c.trait('dig')+hand(c)>=4)shift('tap','Tap the upper plug',l+1,r)
   if(c.done('sail:lantern')||present(c,'lake'))shift('hot','Borrow the steam feed',l,Math.min(4,r+2))
   const effort=1+Number(present(c,'lake'))+Number(hand(c)>=4)
   if(dist<=effort) add('pry','Lever the seal across',{group:'Pressure tools',hours:0,hint:'Lose one hull to open now.'+(f.integrity===1?' This will break the hull.':'')},()=>{

@@ -75,13 +75,19 @@ Read the address on the stairs. Running the test starts a 24-hour clock that con
 - Use a stone letter salvaged at the Post Office to cancel delivery. The lower towns lose their homes. You receive 32 coin and four iron, then two iron daily at the stair.
 - Rescue Mallow and return the mountain for three gems. The old workings flood, opening a shortcut from Button Wood to the Bell Pasture.
 
-For a quieter exchange, after reading the ledger and inspecting the Undersky, use ink at the pier to write a letter. Post it underwater. Collect two moon glass at the drydock a day later.
+After reading the ledger and inspecting the Undersky, use ink at the pier to write a letter. Post it underwater at the Post Office. Collect two moon glass at the drydock a day later.
+
+### The last mail van
+
+If you kept the iron rain, the blue reply lets you find forty displaced people in the Undersky. It works even if you got the reply before cancelling delivery. Hitch their van to the keel and surface intact. Allow **two extra air** for ascent unless you chose Receiver watch. You can send the van back down for free. Even after a wreck, you can return for it.
+
+The families can help rebuild a wrecked market for just one wood. At a working market, choose between the usual fish and two loaves for one iron each day.
 
 ### The submerged station
 
 At the Bell Pasture, clear the dormitory for a pay packet. Read its address at the dock. You can sell it back to the company for 24 coin, or carry it to Isla Tyne at the Wheel Yard for a receiver cap and free cooling on dispatch runs.
 
-Clearing the dormitory or recovering the tally office papers opens the down engine in the Undersky. Bring its tools home for a chain apron and deep grapnel. The latter replaces the salvage hammer when equipped. A passage opens between the Loom and Undersky, and dispatch boats start with full spring.
+Clearing the dormitory or recovering the tally office papers opens the down engine in the Undersky. Bring its tools home for a chain apron and deep grapnel. Equip the grapnel to replace the piston hammer for salvage, the jammed cable and pressure doors. A passage opens between the Loom and Undersky, and dispatch boats start with full spring.
 
 For the winter search, assign the travelling crew to the lake or first tow the empty lighter to unlock the steam feed. At the Loom, dock at the silt door. Admit two on the left, borrow steam on the right and drain one. Open the first seal. Borrow steam, pass one right and drain one. Open, take the slate and surface.
 
