@@ -1,7 +1,7 @@
 // Stakes on the Back Stair are always posted in advance. The other player
 // commits a read on the public position before the entrant answers. A fold
 // settles only the matched money. Catching someone out changes future reads.
-import {face,cur,boats,crew,totals} from './battle.mjs'
+import {face,cur,boats,crew,totals,prize,copy} from './battle.mjs'
 import {link,back} from './album.mjs'
 import {bench,list} from './people.mjs'
 export const cellar=()=>({
@@ -171,15 +171,25 @@ function threat(c,g){
     Math.min(3,d.caught)+Number(c.done('arena:word'))
   return {raised:push>=4,fold:points>=r.fold,points,read:f.released||n.past==='cell'||c.trait('sight')>=2}
 }
-export function pauseScene(c,g){
+export function pauseScene(c,g,board){
   const n=g.night,b=g.b,r=opponent(c.f),risk=threat(c,g)
   return 'After bell '+b.t+' · '+n.player+' '+b.score.join('–')+' '+r.title+' · matched '+n.wage+' each\n'+
-    boats[cur(b)]+' '+totals(b).join('–')+' · '+(b.first?'They already boarded.':'You lead next.')+'\n'+
+    'Prize '+prize(b)+' · brass '+b.brass.join('–')+' · '+b.route.slice(b.t).map(l=>boats[l]).join(' → ')+'\n'+
+    board+'\n'+(b.first?'They already boarded.':'You lead next.')+'\n'+
     'You · '+b.hand[0].map(face).join(', ')+'\nThem · '+b.hand[1].map(face).join(', ')+'\n\n'+
     (gap(b)<0?r.ahead:r.behind)+'\n'+(risk.raised?'They demand another '+n.wage+' coin.':'They tap the table. You can check or double.')+
     (risk.read&&!risk.raised?' Your lookout thinks they will '+(risk.fold?'fold.':'call.'):'')+
-    (risk.read&&risk.raised?' You can stare them down for a proof.':'')+
-    (n.spent?'':' '+(tricks[n.job]?.[1]||''))
+    (risk.read&&risk.raised?' You can stare them down for a proof.':'')
+}
+// Only public changes enter a trick preview. Predict the rival's response
+// to a double only if the same lookout would reveal it after the trick.
+function previewTrick(c,g,move){
+  const b=copy(g.b)
+  move[2](b)
+  if(JSON.stringify(b)===JSON.stringify(g.b))return null
+  const risk=threat(c,{...g,b})
+  const response=risk.raised?'They raise.':risk.read?'They tap and will '+(risk.fold?'fold.':'call.'):'They tap.'
+  return boats[cur(b)]+' '+totals(b).join('–')+' · prize '+prize(b)+' · brass '+b.brass.join('–')+'. '+response
 }
 export function settleNight(c,g,won,draw,quit){
   const f=c.f,r=opponent(f),n=g.night
@@ -229,9 +239,13 @@ export function pauseActions(c,add,g){
     f.proofs--;stay();c.log('You name the foot under the table that made the signal. The extra money comes off the pile.')
   })
   const move=tricks[n.job]
-  if(move&&!n.spent)add('trick',move[0],{hours:0,hint:move[1]+' Once this game. The rival reconsiders the wager.'},()=>{
-    move[2](b);n.spent=true;c.log(move[3])
-  })
+  if(move&&!n.spent){
+    const preview=previewTrick(c,g,move)
+    add('trick',move[0],{hours:0,hint:move[1]+' Once this game.'+(preview?' Afterward · '+preview:''),
+      disabled:preview?'':'No effect on this board.'},()=>{
+      move[2](b);n.spent=true;c.log(move[3])
+    })
+  }
   add('walk','Walk out',{hours:0,hint:'Give up the '+n.wage+' coin already posted.'},()=>finish(false))
 }
 

@@ -58,7 +58,7 @@ function data(g){
 }
 export function tableScene(c){
   const g=c.f.game
-  if(pause(g))return pauseScene(c,g)
+  if(pause(g))return pauseScene(c,g,showBoard(g.b))
   if(g.night&&g.confirm)return 'Walk out? You lose the '+g.night.wage+' coin already posted.'
   if(g.confirm)return 'Leave the table? No prizes for a concession. In a contest this ends your run.'
   return (g.night?'Stake '+g.night.wage+' each · ':'')+data(g)

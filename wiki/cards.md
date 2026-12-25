@@ -56,7 +56,9 @@ Bring at least one coin and your standard twelve. You and your opponent put up e
 
 When the rival taps, check to play on or offer a double. A rival who folds pays the previous stake and your unmatched raise comes straight back. If they demand a raise, match it or fold. A good lookout can expose their signal and let you stay at the old price for one proof.
 
-The other players remember how often you walk and whether they’ve caught you raising from behind. They watch both the score and the lead aboard the departing ferry. A [calling](path.md) gives you one special move between circuits. Use it before deciding what to stake. For example, a cutpurse can lift brass, a river guide moves the entire sailing crew and a bone reader can switch departures. Watch for the rival to reconsider.
+The other players remember how often you walk and whether they’ve caught you raising from behind. They watch both the score and the lead aboard the departing ferry. A [calling](path.md) gives you one special move between circuits. For example, a cutpurse can lift brass, a river guide moves the entire sailing crew and a bone reader can switch departures.
+
+Check all three crews before using the move. Its hint shows the new prize, brass, departing totals and whether the rival will demand a raise. A lookout can also predict a fold. A move that would change nothing stays unavailable, so after bell three you can save it for bell six.
 
 ## Spoilers
 
