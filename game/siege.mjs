@@ -61,6 +61,6 @@ function journal(c) {
   if(g) return 'Shelter at '+g.exitName+'. Help in '+(g.limit-g.turn)+' beats. Leaving the defence to Wait or Rest puts everyone else at risk.'
   if(r?.scar) return report(r)
 }
-export default {id:'siege',title:'Under the Door',needs:['deeds'],
+export default {id:'siege',title:'Under the Door',needs:['deeds','host'],
   guide:{at:'green',text:'Face a single night attack in a house you manage. Permanent losses possible.'},
   places,scene,actions,journal,after,tick,modify,bonuses,tests}

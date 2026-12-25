@@ -103,5 +103,7 @@ export function read(c) {
   const m=g.map[g.at]
   return timer(g.turn)+' · '+name(g,g.at)+' · '+g.life+'/'+g.max+' strength · '+g.breath+'/'+g.lung+' breath'+
     (g.hidden?' · hidden':'')+(g.bleed?' · bleeding '+g.bleed:'')+(g.pail?' · water':'')+(g.mask?' · mask '+g.mask:'')+
-    '\nHelp in '+(g.limit-g.turn)+' beats · shelter '+label(g.escape)+' · '+g.exitName+'\n'+detail(g,m)
+    '\nHelp in '+(g.limit-g.turn)+' beats · shelter '+label(g.escape)+' · '+g.exitName+
+    g.doors.filter(e=>e.post?.blocks).map(e=>'\nWinter guard · '+label(either(e,e.post.room))+' → '+label(e.post.room)+' · '+e.post.blocks+' stands left').join('')+
+    '\n'+detail(g,m)
 }

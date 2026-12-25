@@ -212,6 +212,12 @@ export function aim(g,b) {
 
 export function enter(g,b,i) {
   const e=door(g,b.at,i)
+  if(e?.post?.room===i&&e.post.blocks) {
+    e.post.blocks--
+    say(g,'The sentry turns the '+b.name+' back from '+label(i)+'. '+(e.post.blocks?'One stand left.':'The coat drops to the boards.'))
+    hit(g,b,2,1)
+    return
+  }
   b.at=i
   const m=g.map[i]
   if(e?.trap) {

@@ -138,6 +138,13 @@ function build(g,e,n,solid=true) {
 export function edgeActions(c,add,play) {
   const g=c.f.game,i=g.focus,e=door(g,g.at,i),m=g.map[g.at]
   const open=!e.hp,k=e.kind
+  if(g.past.includes('sentry')&&inner(g.at)&&!g.doors.some(d=>d.post)) {
+    play('sentry','Post a winter guard here',{group:'Reinforce',
+      hint:'One post for the night. Turn back the next two beasts entering '+label(g.at)+' from '+label(i)+' and deal 2 damage each time. People pass freely.'},()=>{
+      e.post={room:g.at,blocks:2}
+      say(g,'A red coat slips off the peg. A man inside it sets his pike across the opening.')
+    })
+  }
   if(e.bolted||k!=='path'&&k!=='gap'&&k!=='gallery') {
     if(!open) {
       play('open',e.bolted?'Pull out the brace':'Open the '+k,{group:'Passage',hint:'Anyone can pass. Stays open until shut.'},()=>{
@@ -218,10 +225,11 @@ export function choices(c,add,play) {
   for(const p of alive(g)) tab(g,add,'person'+p.id,label(p.at)+' · '+p.name,'person',p.id<12?'Residents':'Workers',
     p.down?'Down. '+p.down+' beats.':p.hp+'/'+p.max+' · '+p.order+(p.bleed?' · bleeding':''),p.id)
   if(alive(g).length) {
-    for(const [key,label,hint] of orders) play('all'+key,'Everyone · '+label,{group:'Shout',hint:hint+' Loud. Suspicious people may run.'},()=>{
-      for(const p of alive(g)) direct(g,p,key)
-      noise(g,g.at,8)
-      say(g,'“'+label+'!”')
+    const signs=g.past.includes('signs')
+    for(const [key,label,hint] of orders) play('all'+key,'Everyone · '+label,{group:signs?'Hand signals':'Shout',hint:hint+(signs?' Silent. Even suspicious people follow the drill.':' Loud. Suspicious people may run.')},()=>{
+      for(const p of alive(g)) direct(g,p,key,!signs)
+      if(!signs) noise(g,g.at,8)
+      say(g,signs?'You give Nel’s sign. Hand to hand it passes through the house. '+label+'.':'“'+label+'!”')
     })
   }
 }

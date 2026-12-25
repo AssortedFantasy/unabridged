@@ -70,6 +70,8 @@ Train a second champion in [the fencing yard](lists.md) to recruit Six Boards fo
 
 **Victory.** Take the ninth gate to receive the Redoubt drum. A direct route runs from Flour Hall to Penny Square. Recruit the White Aprons first. They have extra strength at the Redoubt and can undermine its centre. Choose permanently between making the dead a winter guard and burning the roll to discharge them.
 
+This decision follows you into [a siege at home](siege.md). The winter guard can hold one opening against two crossings. If you discharge the army, Nel teaches the household to follow group orders silently, even when they distrust you. Either benefit requires settling the war before the attack begins.
+
 Except for the false payday, settlement pays fifteen coins. Any settlement opens three homecomings at the muster. Bring a wood, a rope, two bread and two ore for all three and the Two-faced medal.
 
 ### The four files

@@ -1,6 +1,7 @@
 // hostYard off court. hostPennon (commission), hostDrum (victory), hostPass (compact).
 // host:pupils brings in lists:teacher. host:peace covers host:compact, host:fraud
-// or host:victory. host:ward / host:recall settle a military victory.
+// or host:victory. host:ward / host:recall settle a military victory and
+// determine whether a household can call a sentry or use Nel's silent drill.
 // host:marshal, hostBaton for three distinct front-line wins. host:register,
 // hostBook for clearing the receiving tent. The tent stays open after peace.
 import * as command from './host/command.mjs'
@@ -114,6 +115,9 @@ function richest(f){
 }
 function warn(c){
   const f=c.f
+  // A fresh column has not seen either of our forgeries, even when the
+  // previous one withdrew because its road was cut.
+  f.stalls=0
   f.threat=richest(f)||''
   if(f.threat&&f.doctrine==='baggage'&&f.due>f.watch+1) f.due--
   if(f.threat) c.log('A crow brings a little lead model of '+name(f.threat)+' in its beak. The scouts expect an attack there on watch '+f.due+'.')
@@ -177,7 +181,6 @@ function marchClock(c){
   f.threat=''
   f.raids++
   f.due=f.watch+4
-  f.stalls=0
   if(f.wall.includes(k)){
     f.wall=f.wall.filter(x=>x!==k)
     c.log('The redcoats make a bonfire of the outer works at '+name(k)+'. By the time the cinders cool the road is clear. The place holds.')
@@ -358,8 +361,9 @@ const returns={
 function peaceActions(c,add){
   const f=c.f
   if(!f.end){
-    add('ward','Commission a winter guard',{group:'The roll',hint:'Keep the old army in the service of the villages.'},()=>conclude(c,'ward'))
-    add('recall','Burn the muster roll',{group:'The roll',hint:'Discharge all nine thousand.'},()=>conclude(c,'recall'))
+    const future=!c.done('siege:night')
+    add('ward','Commission a winter guard',{group:'The roll',hint:'Keep the old army in the service of the villages.'+(future?' In a home siege a sentry can turn beasts back at one opening.':'')},()=>conclude(c,'ward'))
+    add('recall','Burn the muster roll',{group:'The roll',hint:'Discharge all nine thousand.'+(future?' Nel teaches households to follow silent orders in a home siege.':'')},()=>conclude(c,'recall'))
     return
   }
   for(const [k,[label,story,cost,item,n]] of Object.entries(returns)) if(!f.aid.includes(k)){
@@ -558,7 +562,7 @@ function map(f){
 function fieldScene(f){
   const a=flow(f)
   const stats='Watch '+f.watch+' · '+name(f.at)+' · '+weather(f)[0]+' · '+f.food+' grain ('+delta(a.food)+'), '+f.pay+' silver ('+delta(a.pay)+')'+(a.supplied?'':' · road cut')+' · '+ready(f).length+'/'+f.host.length+' fit.'
-  const alarm=f.threat?'Nel marches on '+name(f.threat)+' in '+(f.due-f.watch)+' watches. Defend in person, raise earthworks or cut her road.':'No attack reported.'
+  const alarm=f.threat?'Nel marches on '+name(f.threat)+' in '+(f.due-f.watch)+' watches. Defend in person, raise earthworks or cut her road. False orders left · '+(2-f.stalls)+'.':'No attack reported.'
   const head=stats+'\n'+alarm+'\n\n'
   if(f.menu==='map') return head+map(f)
   if(f.menu==='parade') return head+parade.short(f)+'\n\nTeaching a drill costs a watch. The army keeps it even if you change equipment.'
@@ -580,6 +584,8 @@ function fieldScene(f){
 const enter=['go:green','go:market','go:quay','go:free','go:court','go:hostYard','host:accept']
 const play=line=>line.split(' ').map(k=>'host:'+k)
 const siege=play('talk bargainmill roster hirespade takesquare sendspade sendhorse sendpike strikeflank takekeep formhook sendpike sendspade sendbow strikehide takekeep sendpike sendspade sendhorse strikehide takekeep formwheel sendpike sendspade sendhorse sap strikehold')
+// Shared replay prefix for testing both military settlements in a household.
+export const stormRedoubt=[enter,siege]
 const leadSiege=siege.flatMap((k,i)=>k==='host:takekeep'?[k,'host:direct','host:orderlead'+siege.slice(0,i).filter(s=>s===k).length]:[k])
 const cases=play('filejon pot tax report1 filenon rut post report0 filecole grip strap report2 filerobin yarn ward report1')
 const graduates='bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt cup cut cut cut rest heave butt cut back butt dart back dart dart commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run'.split(' ').map(k=>'lists:'+k)
@@ -631,13 +637,14 @@ export default {
     else fieldActions(c,add)
   },
   tests:[
+    {name:'New raiders have not seen the old forgeries',steps:[enter,play('talk bargainmill delay delay talk bargainhill tomill talk signsquare delay')],check:c=>c.f.threat==='square'&&c.f.stalls===1&&c.f.due===12},
     {name:'family deputations',steps:['go:green','bake','bake','bake','bake',enter.slice(1),'wear:hostPennon',play('parade teachkin talk bargainmill talk signsquare')],check:c=>c.f.signed.includes('square')&&c.f.seal.length===1&&c.f.wall.includes('mill')},
     {name:'the stretchers',steps:[enter,'go:hostTent','host:jobletters','go:hostYard',play('talk bargainmill takesquare sendpike sendhorse sendbow direct orderchant strikehold')],check:c=>c.f.fights===1&&c.f.roll.missing.length===0&&c.f.scars>0},
     {name:'marshal of the first rank',steps:[enter,leadSiege,'host:ward','wear:hostBaton'],check:c=>c.hp===11&&c.wears('hostBaton')&&c.done('host:marshal')},
     {name:'the register',steps:[enter,play('talk bargainmarsh talk spylock talk bargainmill talk spysquare talk bargainhill talk spydig talk datenow'),'go:hostTent',cases],check:c=>c.has('hostBook')&&!c.f.roll.errors},
     {name:'carry out the missing',steps:[enter,'go:hostTent','host:jobroad','go:hostYard',siege,'go:hostTent',play('missingbow trail')],check:c=>c.f.roll.recovered===1&&!c.f.wounds.bow},
-    {name:'all three siege lines',steps:[enter,siege,'host:recall'],check:c=>c.f.wins===4&&c.has('hostDrum')&&c.done('host:recall')},
-    {name:'the winter guard',steps:[enter,siege,'host:ward'],check:c=>c.done('host:ward')&&c.done('host:peace')},
+    {name:'all three siege lines',steps:[stormRedoubt,'host:recall'],check:c=>c.f.wins===4&&c.has('hostDrum')&&c.done('host:recall')},
+    {name:'the winter guard',steps:[stormRedoubt,'host:ward'],check:c=>c.done('host:ward')&&c.done('host:peace')},
     {name:'a day with no tomorrow',steps:[enter,play('talk bargainmarsh talk spylock talk bargainmill talk spysquare talk bargainhill talk spydig talk datenow')],check:c=>c.done('host:fraud')&&c.done('host:bloodless')},
     {name:'the long payday',steps:[enter.slice(0,2),'buy:wood','buy:rope','buy:ore','buy:ore',enter.slice(2),
       play('talk bargainmill talk bargainhill delay tofield talk bargainmarsh talk signlock talk compact aidmill aidmarsh aidhill')],check:c=>c.has('hostPass')&&c.has('hostToken')&&c.done('host:bloodless')},

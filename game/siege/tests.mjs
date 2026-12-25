@@ -1,8 +1,14 @@
+import {stormRedoubt} from '../host.mjs'
 const run=s=>s.split(' ').map(k=>'siege:'+k)
 const deeds=s=>s.split(' ').map(k=>k.includes(':')?k:'deeds:'+k)
 const start=['go:green','deeds:office','deeds:view']
 const prepared=deeds('trust salvage rescuewood back out go:market buy:rope go:green yard layout tile4 routes connect12 landing refuge home')
+const veterans=order=>[stormRedoubt,'host:'+order,'go:court','go:free','go:quay','go:market',start,'deeds:trust',run('look begin')]
 export const tests=[
+ {name:'Winter guard at the north window',steps:[veterans('ward'),run('edges edge9 sentry guard guard guard guard guard')],
+   check:c=>c.f.game.stopped===1&&c.f.game.doors.some(e=>e.post?.blocks===0)&&c.f.game.pack[1].at===9},
+ {name:'General Nel’s silent drill',steps:[veterans('recall'),run('people allhold')],
+   check:c=>c.f.game.folk[0].order==='hold'&&!c.f.game.map[4].noise},
  {name:'Drive a slink through a trip line',steps:['go:green','go:market','buy:rope',start,'deeds:trust',run('look begin edges edge7 snare guard guard guard guard push shove0_7')],
    check:c=>c.f.game.stopped===1&&c.f.game.pack[0].at===-2&&!c.f.game.doors.some(e=>e.trap)},
  {name:'Take down a makeshift gallery brace',steps:[start,deeds('rent out go:market buy:rope go:green yard salvage rescuewood rescuewood back layout tile3 routes connect7 arch home'),

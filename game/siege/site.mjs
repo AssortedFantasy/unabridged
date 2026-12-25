@@ -256,7 +256,9 @@ const outsideSkill={
   tinker:['deeds:builder','Builder. Better makeshift barriers.'],
   rope:['crag:first','Knows how to haul a person through a window.'],
   stage:['stage:company','Can throw a voice.'],
-  fighter:['host:peace','Has stood in a siege line.'],
+  fighter:['host:peace','Served at the king’s muster. Extra strength and reach.'],
+  sentry:['host:ward','The winter guard will defend one opening. Post them from inside a room.'],
+  signs:['host:recall','Nel taught the household to pass orders in silence.'],
   guild:['guild:chair1','The company can find your door.']
 }
 export const trades=c=>Object.keys(outsideSkill).filter(k=>c.done(outsideSkill[k][0]))

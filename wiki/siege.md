@@ -42,8 +42,13 @@ A loud alarm brings help sooner. Stand your ground to guard others and recover b
 - Experience with [hunting](hunt.md) can identify threats earlier. A [fencing champion](lists.md) hits harder. Winning the service lift run in [Twelve Towers](mask.md) lets you carry someone without losing breath.
 - Working as a [smith](fire.md) gives you one free hinge repair. A [mountaineer](crag.md) can reach through a gap without a rope. A [theatre company](stage.md) gives you a voice that seems to come from another room.
 - Your neighbours and local road improvements affect how quickly help arrives. [Weather](weather.md) affects smoke, fire and visibility of the wind. Check the plan.
+- A commission in [the war of the unpaid dead](host.md) can change the way you defend the house. Finish the war before the attack to gain a point of strength and the reach to jab through an opening.
 
 ## Spoilers
+
+### After the Redoubt
+
+If you kept the winter guard, open **Doors and windows** from inside a room and post a sentry at one opening. He turns back the next two beasts trying to enter from that side and deals two damage each time. The opening stays usable by people. If you burned the muster roll, General Nel’s hand signals replace shouting. Everyone follows group orders quietly, even those who distrust you.
 
 ### What’s outside
 
