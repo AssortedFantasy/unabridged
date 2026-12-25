@@ -4,6 +4,8 @@ Use `node check.mjs sail --only` for fast iteration. Success is silent. Add `--s
 
 Use `node check.mjs sail` to replay against the shared world. During concurrent editing a named run may skip unfinished siblings. Run `node check.mjs` for the strict complete suite. Every replay compares uninterrupted play to a save and reload after each step.
 
+Run `node --test --test-reporter=dot` for compatibility, subset loading and a terminal playthrough across process restarts. The terminal test uses unique disposable slots.
+
 - Add `--test "name" --trace` to inspect one route or `--purity` to detect view mutations and inconsistent output.
 - Add `--coverage` to list visited places and observed action IDs. Unverified content may still be reachable.
 - Add `--timing` to separate module loading and game setup from replay time. Timings exclude Node startup.
