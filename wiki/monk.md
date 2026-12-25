@@ -30,14 +30,39 @@ Lessons cost one rice and teach one level, plus one if you completed the second 
 
 For a village call, send a different pupil for each requested style from their individual menus. Answer the call from the register. Each responder gains one fatigue. A pupil needs six total levels and at least three in their preferred style to bring you a personal problem. Settle one and complete all four calls to choose that student as successor.
 
+## The long bench
+
+After you choose a successor, read their letter at the dry ferry or **The long bench**, reached from Kettle Country. Fifteen years have gone by at the far end of the bench. Other stories keep their own clocks. The road circles from Kettle Country through the Pale Reach, Windward Steps, High Drovers’ Road, Cloth Market, Brackenford Green, Hartwood and Houndfell.
+
+Meet **Sal** in Kettle Country, **Ivo** in the Pale Reach, **Orra Venn** on the High Drovers’ Road and **Nanjo** on Brackenford Green. At the chair lesson add your gesture to the pupil’s current hand. Root counts 0, Rain 1, Hollow 2. Subtract 3 if the sum is 3 or more. Match each target in order, then teach a discipline for the road.
+
+At any stop, choose **Open a rest house**. Build once per site with materials, stores or a voluntary work day. The last option costs no resources. All three buildings let a team pause for one hour. When you visit without a passenger each site also has a daily service.
+
+| House | Arrival with the chair | Daily service |
+| --- | --- | --- |
+| Bunk room | Lose 3 strain | Sleep to full health and pack bread |
+| Hot table | Gain 2 stores | Three bread and two coin |
+| Repair shed | Gain 2 time | Two iron and two coin |
+
+Offer passage at the long bench. **Use the carrier actions to advance the party.** Ordinary travel leaves the chair waiting. You may be late and still finish. For full pay, arrive with nonnegative time and meet the listening target. The action previews include the effect of weather, equipment and the next house. The pause action clears strain. Sharing food at a stop buys three stores, reduces strain and earns one listening.
+
+Bear together to limit strain, or run to save time. Running right after bearing adds less strain. Letting the passenger set the pace gives you more listening. A carrier’s wrap, a walking stick and extra stores are available from **Houses and supplies** at the bench.
+
 ## Connections
 
 - [Kettle Country smiths](fire.md) and travellers with Craft 4 can bring an extra prop to the coal ropeway. The [surveyor’s chain](atlas.md) quest or Wild 4 earns an extra bypass at the long horn.
 - [The Last Court](bar.md) and [St Virga’s College](school.md) can help with the case among the glass leaves. A student of Flint can also seek testimony at Stillwater.
 - Hett’s tide basin restores eight health at Candle Fen once a day. The dry ferry’s oar lets you row from Orr Ferry to your school.
 - Complete all nine lessons and open the inner eye at the House. Revisit familiar places to find hidden traces. Turn this sight off at the House or a trace location.
+- Teaching at [Pear Court](school.md) gives a little extra food on departures. Founding the night school reduces rest-house costs. The dry ferry crew can cover Pell’s shift at Rimhaven. A [Guild road agreement](guild.md) buys more time on the circuit.
 
 ## Spoilers
+
+### Across two generations
+
+Take the same carrier on two distinct journeys and sit with them at the bench to choose a permanent post. High care pays the transition cost. Build three houses and carry three different passengers before walking to the far end of the bench. After this step you cannot recruit or choose posts. Another 23 years pass on the road. Hear every long-serving carrier, then sit in the chair yourself for a full circuit.
+
+The final charter sets a permanent rule and unlocks one optional benefit you can toggle at the bench. **Family round** makes relays between neighbouring houses free and grants Heart and speech. **Hourly wage** adds two coin per trip and grants might and vigor. **Control of the chair** starts each trip with two more listening and grants focus and sight. If short of stores, take a night watch before signing.
 
 ### Nine lessons
 
@@ -74,4 +99,5 @@ Return to the House with all three relics. Listen at the bedside. Assign the flo
 With Open Palm and the Hollow verse, answer Bast with Speak the interval, recite, Ask why, Take root, Draw the sleeve, Take root. If you kept all three vows and won by doubt, you can untie the knots instead of facing the novice.
 
 Invite Bast to stay for work with his bees or walk him out of the hill. Visit Orr Ferry, the Pale Reach, the Glass Marches and the Fox and Firkin to put the burdens down. Plant the seed at Brackenford Green for a permanent passage back to the House.
+
 

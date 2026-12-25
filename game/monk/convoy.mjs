@@ -76,14 +76,14 @@ const climate=(c,i)=>weather(c,stops[i])
 const climateText=w=>w.kind+' '+w.temp+'° • wind '+w.wind+' '+w.direction
 const styleText=k=>['Bear together','Run the easy ground','Let the passenger set the pace'][k]
 const take=(l,j)=>l.work.path[l.work.index+j]
-const limits=(c,g,p)=>8+Number(c.rank('blade')>=4||c.trait('might')>1)+Number(g.heavy)+Number(p.lesson===0)
+const limits=(c,g,p)=>8+Number(c.rank('blade')>=4||c.trait('might')>1)+Number(g.heavy)+Number(p.lesson===0)+3*Number(g.runner===2&&p.life===1)
 function prediction(c,k){
   const f=c.f,l=f.line,g=l.work,p=l.staff[g.runner],i=take(l,0),j=take(l,1)
-  const w=climate(c,j),rain=Number(w.wet&&c.trait('rain')<1),chill=Number(w.frost&&c.trait('warmth')<2)
+  const w=climate(c,j),rain=Number(w.wet&&c.trait('rain')<1),chill=Number(w.frost&&c.trait('warmth')<2&&!(g.runner===3&&p.life===1))
   const rise=Math.max(0,slope[j]-slope[i]),wind=Number(w.wind>=4),stone=Number(j===2||j===7)
   const steady=p.lesson===0||p.skill[0]>=3,quick=p.lesson===1||p.skill[1]>=3,kind=p.lesson===2||p.skill[2]>=3
   const burden=Number(g.boxes>0&&c.trait('haul')<2)
-  let time=[3,1,4][k]+Number(rise===2&&k!==1)+Number(w.fog&&c.trait('sight')<1&&c.rank('wild')<4)
+  let time=[3,1,4][k]+Number(rise===2&&k!==1)+Number(w.fog&&!(g.runner===3&&p.life===1)&&c.trait('sight')<1&&c.rank('wild')<4)
   let fatigue=[
     Math.max(0,rise+burden+rain-Number(steady)-Number(g.last===2)),
     2+rise+rain+wind+stone+burden-Number(quick)-Number(c.trait('speed')>=2),
@@ -103,13 +103,13 @@ function prediction(c,k){
 }
 function depart(c,i){
   const l=c.f.line,p=l.staff[l.lead],a=runs[i],steps=a.path.length-1
-  const fast=Number(p.lesson===1)*2+Number(c.rank('wild')>=4)+Number(c.done('guild:roads'))
+  const fast=3*Number(l.lead===1&&p.life===1)+Number(p.lesson===1)*2+Number(c.rank('wild')>=4)+Number(c.done('guild:roads'))
   const stock=Math.min(2,l.stores)
   l.stores-=stock
   l.opened=-1;l.mode=''
-  l.work={id:i,runner:l.lead,path:a.path.slice(),index:0,strain:0,left:a.time+fast,belief:Math.min(2,p.care),
-    stores:stock+2+Number(c.f.rule==='pot')+Number(c.done('school:teacher')),last:-1,heavy:c.trait('guard')>=2,rested:[],met:-1,
-    boxes:a.cargo,used:[],shelter:false,side:0,pathlog:[],acting:0}
+  l.work={id:i,runner:l.lead,path:a.path.slice(),index:0,strain:0,left:a.time+fast,belief:Math.min(2,p.care)+2*Number(l.lead===0&&p.life===0)+2*Number(l.end===3),
+    stores:stock+2+2*Number(l.lead===0&&p.life===1)+Number(c.f.rule==='pot')+Number(c.done('school:teacher')),last:-1,heavy:c.trait('guard')>=2,rested:[],met:-1,
+    boxes:a.cargo-Number(l.lead===2&&p.life===0),used:[],shelter:false,side:0,pathlog:[],acting:0}
   c.move('red')
   c.log(a.start+'\n\n'+schools[l.lead].name+' will take the front for '+steps+' stages. Use the carrier actions to move the passenger. A separate journey of your own leaves the chair exactly here.')
 }
@@ -128,7 +128,7 @@ function finish(c) {
   if(first)c.mark('stage'+g.id,'Kept the road for '+a.name)
   if(good)c.mark('care'+g.id,'Kept faith and time on '+a.name)
   if(g.id===4&&good)c.mark('hour','Won an hourly wage on the carrier road')
-  const pay=2+Number(good)*3+Number(c.done('monk:hour'))*2
+  const pay=2+2*Number(l.end===2)+Number(good)*3+Number(c.done('monk:hour'))*2
   if(g.id!==5){c.give('coin',pay);l.stores+=good?3:1;c.log('Your share of the fare is '+pay+' coin. The rest goes into stores.')}
   const row={id:g.id,runner:g.runner,good,timely,heard:g.belief>=a.voice,decision:g.met}
   const old=l.report.findIndex(q=>q.id===g.id&&q.runner===g.runner)
@@ -156,7 +156,7 @@ export function tripView(c){
 }
 function pause(c,g,p,add){
   const l=c.f.line,i=take(l,0),built=l.found[i]!==-1
-  const delay=built?1:Math.max(2,4-Number(c.rank('craft')>=3)-Number(c.trait('warmth')>=1))
+  const delay=built||g.runner===1&&p.life===0?1:Math.max(2,4-Number(c.rank('craft')>=3)-Number(c.trait('warmth')>=1))
   if(g.strain)add('pause','Set down the chair',{hours:delay,group:'Roadside',hint:'Clear all strain. Lose '+delay+' time. Houses and warm equipment help.'},()=>{
     g.strain=0;g.left-=delay;g.last=-1
     c.log(built?'Someone slides a folded sack under the handles. You lie on your backs looking up at the rafters.':'You find a little lee at the side of the road. Both handles go down at once and the earth takes the weight.')
@@ -167,7 +167,7 @@ function pause(c,g,p,add){
       g.stores+=3;g.belief++;g.left--;g.strain=Math.max(0,g.strain-2);g.rested.push(i)
       c.log('The meal is passed round hand to hand, beginning at the back of the line.')
     })
-    if(g.boxes>0&&c.rank('guile')+c.trait('speech')>=3)add('freight','Send a box on ahead',{hours:0,group:'Roadside',hint:'One less burden. Uses your stop here. Take off the last box for easier movements.'},()=>{
+    if(g.boxes>0&&(c.rank('guile')+c.trait('speech')>=3||g.runner===3&&p.life===0))add('freight','Send a box on ahead',{hours:0,group:'Roadside',hint:'One less burden. Uses your stop here. Take off the last box for easier movements.'},()=>{
       g.boxes--;g.rested.push(i);c.log('A cart from town takes the box as far as the next change of horses. You tie a plain red string round it so the loaders know to send it on.')
     })
   }
@@ -223,5 +223,3 @@ export function tripNote(l){
   const g=l.work
   return 'Chair waiting in '+stopNames[g.path[g.index]]+' for '+runs[g.id].name+'.'
 }
-
-

@@ -2,6 +2,7 @@ import {styles} from './common.mjs'
 import {schools,found,stops,stopNames,recruits,chartered,keepers,wardens,local,localScene,usable} from './houses.mjs'
 import {departures,trip,tripView,tripNote,varied} from './convoy.mjs'
 
+import {oldScene,oldBench,status,choiceLeft} from './old.mjs'
 const staffCard=(l,i)=>{
   const a=schools[i],p=l.staff[i]
   return a.name+' • '+(p.lesson<0?'meet in '+stopNames[a.at]:styles[p.lesson]+' • '+p.skill.join('/')+' • '+p.served.length+' trips • '+p.care+' care')+(l.lead===i?' • leads':'')
@@ -16,6 +17,7 @@ export function benchView(c){
     return [tripView(c),local].filter(Boolean).join('\n\n')
   }
   if(l.work)return tripNote(l)+' You can return to them by any route.'
+  const older=oldScene(c);if(older)return older
   if(l.mode==='map')return progress(l)+'\n\n'+map(l)+'\n\nAt any empty stop choose Open a rest house. Each site takes one permanent building. At three houses your letter will let you ride a relay between neighbours. The crew can use food, dry cloth and metal from your pack.'
   if(l.mode==='crew')return 'Root / Rain / Hollow\n'+schools.map((_,i)=>staffCard(l,i)).join('\n')+'\n\nFind the next carrier in person at the named stop. Take the same carrier on two different journeys to hear their plans.'
   if(l.mode==='board')return staffCard(l,l.lead)+'\n\nLead the chair along the marked route. Time matters for pay. A late arrival still counts. The household will keep the chair safe if you travel away during a journey. Work at the new rest houses, equip gear or change the weather by waiting.'
@@ -49,7 +51,7 @@ export function bench(c,add){
     if(l.mode==='map')supplies(c,add,l)
     if(l.mode==='crew'){
       recruits(l).forEach(i=>{
-        if(i!==l.lead)add('runner'+i,'Choose '+schools[i].name,{group:'Take the lead',hours:0},()=>{
+        if(i!==l.lead&&(l.chapter!==2||l.staff[i].life!==-1))add('runner'+i,'Choose '+schools[i].name,{group:'Take the lead',hours:0},()=>{
           l.lead=i;c.log(schools[i].name+' tries the length of the straps on the chair.')
         })
       })
@@ -57,9 +59,10 @@ export function bench(c,add){
     if(l.mode==='board')departures(c,add)
     return
   }
+  if(oldBench(c,add))return
   for(const [k,label,hint] of [
     ['map','Houses and supplies','Check sites, cut gear or earn stores.'],['crew','The carriers','Find or choose a pupil.'],['board','Offer a passage','Choose a passenger and set out.']
-  ])add('line'+k,label,{hours:0,group:'The long bench',hint,disabled:k==='board'&&l.lead<0?'Train a carrier on the road.':''},()=>{
+  ])add('line'+k,label,{hours:0,group:'The long bench',hint,disabled:k!=='board'?'':l.lead<0?'Train a carrier on the road.':l.chapter===2&&choiceLeft(l)?'Hear the elders first.':l.chapter===3&&!l.end?'Sign the charter first.':''},()=>{
     l.mode=k;l.opened=-1;c.log(label+'.')
   })
 }
@@ -69,7 +72,5 @@ export function benchNote(f){
   if(l.work)return tripNote(l)
   if(l.tryout)return 'Finish the lesson with '+schools[l.tryout.id].name+' in '+stopNames[schools[l.tryout.id].at]+'.'
   if(l.end)return ''
-  return 'Long bench • '+progress(l)+'.'
+  return status(l)||'Long bench • '+progress(l)+'.'
 }
-
-

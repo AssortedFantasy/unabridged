@@ -14,6 +14,7 @@ import {chamber,weightItems,weightDefaults,finalOpponents,heartScene,sightScene,
 import {restDefaults,restPlaces,restItems} from './monk/houses.mjs'
 import {bench,benchView,benchNote} from './monk/bench.mjs'
 
+import {roadBonus} from './monk/old.mjs'
 const places={...restPlaces,...chamber,...schoolPlaces,...roadPlaces,
   mkHall:{name:'The House of Weight',links:['red'],desc:'A long low house set on the lip of the great kettle. Steam beads on the iron shutters. In the yard a novice sweeps the same patch of earth with the wrong end of a broom.'},
   mkSteps:{name:'The leaning stair',links:['mkHall'],desc:'A hundredweight of chains and not a single nail. The steps rise in a shimmering arc from the meadows into low cloud. An abbot in a straw hat sits on the first one.'},
@@ -80,7 +81,7 @@ function journal(f) {
   return lines
 }
 export default {
-  id:'monk',title:'The House of Weight',init,tests,places,
+  id:'monk',title:'The House of Weight',init,tests,places,bonuses:roadBonus,
   guide:{at:'red',text:'Live at a monastery on the lip of a volcano, win a fight by changing a mind, and teach what you learn.'},
   items:{...restItems,...weightItems,...schoolItems,...skillItems,...roadItems},
   scene(c){
@@ -128,4 +129,3 @@ export default {
     if(lines.length)return 'Kettle Country. '+lines.join(' ')
   }
 }
-

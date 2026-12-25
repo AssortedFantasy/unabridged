@@ -197,8 +197,8 @@ function home(c,add,l,i){
     })
   }
   const next=[-1,1].map(d=>neighbour(i,d)).filter(j=>l.found[j]!==-1)
-  if(!l.work&&c.has('mkLetter'))for(const j of next)add('relay'+j,'Take the relay to '+stopNames[j],{hours:0,group:'Porter’s letter',hint:'One store for a lift on a passing wagon.',disabled:l.stores?'':'Need a store.'},()=>{
-    l.stores--;c.move(stops[j]);close(l);c.log('The relay cart takes you with the laundry. You smell of wood ash for the rest of the day.')
+  if(!l.work&&c.has('mkLetter'))for(const j of next)add('relay'+j,'Take the relay to '+stopNames[j],{hours:0,group:'Porter’s letter',hint:l.end===1?'A free family seat.':'One store for a lift on a passing wagon.',disabled:l.stores||l.end===1?'':'Need a store.'},()=>{
+    if(l.end!==1)l.stores--;c.move(stops[j]);close(l);c.log('The relay cart takes you with the laundry. You smell of wood ash for the rest of the day.')
   })
 }
 export function localScene(c){
@@ -220,7 +220,7 @@ export function local(c,add){
     add('station',k===-1?'Open a rest house':keepers[k][0]+' • '+plots[i][0],{group:'The long bench',hours:0,hint:k===-1?'Raise a permanent shelter on the road.':keepers[k][1]},()=>{
       close(l);l.opened=i;c.log(plots[i][1])
     })
-    if(j>=0&&l.staff[j].lesson<0&&!l.work&&!l.end)add('teacher','Meet '+schools[j].name+' on the road',{group:'The long bench',hours:0,hint:'Train a new carrier.'},()=>{
+    if(j>=0&&l.staff[j].lesson<0&&!l.work&&l.chapter===1)add('teacher','Meet '+schools[j].name+' on the road',{group:'The long bench',hours:0,hint:'Train a new carrier.'},()=>{
       close(l);l.opened=i;l.mode='recruit';c.log(schools[j].why)
     })
     return
@@ -230,5 +230,3 @@ export function local(c,add){
   else if(l.found[i]===-1)build(c,add,l,i)
   else home(c,add,l,i)
 }
-
-

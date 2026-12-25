@@ -63,3 +63,9 @@ tests.push(
  {name:'weathered the rope house',steps:[roadStart,'go:red',m('station bed leavehouse'),'go:mkLong',m('lineboard runtrip1 relief')],check:c=>c.has('iron',2)&&!c.f.line.work}
 )
 
+export const lastPassenger=[m('place0 stay0 years place0 returning1 lineboard lastroad move2 move2 move2 move2 roadreply0 move2 move2 move2 move2'),'go:mkLong']
+tests.push(
+ {name:'take the chair yourself',steps:[longYear,lastPassenger,m('linemap duty duty register term1 practice')],check:c=>c.done('monk:law1')&&c.has('mkBench')&&c.maxHp===25},
+ {name:'short chair and remote house',steps:[roadStart,'go:red','go:fell','go:woods','go:green',m('teacher meet1 hands show2 show0 show2 show2 show2 roadstyle1')],check:c=>c.f.line.staff[1].lesson===1}
+)
+
