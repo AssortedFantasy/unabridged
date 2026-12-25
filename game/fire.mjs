@@ -41,6 +41,7 @@ const screens={fireLane:laneScene,fireRow:rackScene,fireHearth:forgeScene,fireCu
 const actions={fireLane:lane,fireRow:rack,fireHearth:forge,fireCut:pit,fireTown:city,fireHall:hall,fireLift:below}
 export default {
   id:'fire',title:'The fires of Stoke',
+  needs:['lists'],
   guide:{at:'red',text:'Find Old Su on Nail Row to work strange ores, take guild commissions and raise a city above a buried clock.'},
   items,places,
   init:()=>({

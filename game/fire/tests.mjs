@@ -30,6 +30,8 @@ const all=[easy,play('@Hearth @Cut scree scree scree scree scree wash wash wash 
   guild('singers',[light,bell,lastS]),guild('water',[chain,hammer,plate,lastW]),guild('knives',[sword,plate,bright,lastK])]
 const fair=['knives','water','singers'].map(k=>play('fair versus'+k+' trialtrue trialbare trialbrace'))
 export default [
+  {name:'the chain saves a rope',steps:[row,play('@Hearth makechain chargeore chargeore set pump set pump set bathair @Row pack wear:fireChain'),'go:red','go:fell','go:woods','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods','home'],check:c=>c.done('core:home')&&c.f.rack[0].wear===c.f.rack[0].max-1},
+  {name:'a sabre for the boards',steps:[row,play('@Hearth '+sword+' @Row pack wear:fireSabre'),'go:red','go:fell','go:woods','go:green','go:listsYard','lists:bea','lists:stop','lists:cut'],check:c=>c.at==='listsYard'&&c.rank('blade')>2&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'dinner bell',steps:easy,check:c=>c.f.houses.singers.done===1&&c.f.rack.length===0},
   {name:'clock pin',steps:[build,align,save,play('@Town @Row @Cut scree @Hearth '+hammer+' @Cut @Lift pin')],check:c=>c.done('fire:hinge')},
   {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
