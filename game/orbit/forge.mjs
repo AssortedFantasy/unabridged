@@ -1,4 +1,4 @@
-import {age,stars} from './outer.mjs'
+import {age,meeting,stars} from './outer.mjs'
 import {earned,leave,opt,o,place} from './common.mjs'
 
 // Coordinates are west to east and north to south. A backslash exchanges
@@ -27,7 +27,7 @@ function board(f){
   const grid=Array.from({length:4},(_,y)=>Array.from({length:4},(_,x)=>{
     const i=tile(x,y);return i<0?'··':letter(i)+mirror(f,i)
   }).join('    '))
-  return 'Red enters W2, wants N1. Blue enters E3, wants S4. Count from top and left. Each wheel turns the next wheel too, F turns A.\n\n'+grid.join('\n')+'\n\nRed · '+ray(f,false).trace+'\nBlue · '+ray(f,true).trace
+  return 'Red enters W2, wants N1. Blue enters E3, wants S4. Count from top and left. '+(f.loose?'Gears disconnected. Wheels turn singly.':'Each wheel turns the next wheel too, F turns A.')+'\n\n'+grid.join('\n')+'\n\nRed · '+ray(f,false).trace+'\nBlue · '+ray(f,true).trace
 }
 function reflect(c,add){
   const f=c.f
@@ -55,7 +55,7 @@ function reflect(c,add){
     c.log('The wheels return to their seats. All the wires pull tight.')
   })
   opt(c,add,'align','Ask the lampman to trace a course',()=>{
-    c.log('“Red down at A, left at B, up at C. Blue up at D, right at E, down at F. Turn three alternate handles from the old settings. It’s only difficult when the roof’s on fire.”')
+    c.log('“Red down at A, left at B, up at C. Blue up at D, right at E, down at F. '+(f.loose?'Connect the wheels again. Then turn':'Turn')+' three alternate handles from the old settings. It’s only difficult when the roof’s on fire.”')
   })
   leave(c,add,'orbitForge','Go down to the lake','You take the last three steps together.')
 }
@@ -68,8 +68,6 @@ const meetings=[
   'There is no getting her up the steps now. You sit with her on the beach. The two of you read bits of the letters aloud, some of them in a hand neither of you can recognise any more. “Do you know,” she says, “you were a lot older than me for a lot longer than I was older than you.”',
   'Her daughter has laid out all six letters. Beneath the last one is a sheet of nearly transparent paper with the beginnings of a seventh. It says, “We are having such extraordinary weather.” A list of very ordinary temperatures follows.'
 ]
-const stages=[0,16,28,42,60,75,82]
-function meeting(f){return stages.findLastIndex(n=>age(f)>=n)}
 function forge(c,add){
   const f=c.f,i=meeting(f)
   if(!f.lamps)opt(c,add,'wheels','Climb to the mirror frame',()=>{
@@ -78,6 +76,7 @@ function forge(c,add){
   })
   if(!f.met.includes(i))add('meet',i===6?'Visit the family':'Look for Bem, age '+age(f),{},()=>{
     f.met.push(i);c.log(meetings[i])
+    if(i===0)c.log('“That’s my coat,” the girl says. “His name’s Farthing.” He shakes himself on your good side. Later she shows you how to fold a boat out of a letter, with the writing inwards so it stays dry.')
     if(i<6){
       c.xp('heart')
       if(!f.pin){f.pin=true;c.give('orbitPin');c.log('Bem takes a little twist of metal off her collar. “If you’re serious about calling again, wear this. They won’t stop you on the stairs.”')}
@@ -104,7 +103,7 @@ export default {
   },
   places:{orbitMirrors:place('The mirror frame','The lampmen stand well clear. A little practice beam in red and another in blue drop on the four-by-four board. The mirrors have leather-covered handles on the cool side.')},
   scene(c){
-    if(c.at==='orbitMirrors')return board(c.f)+(c.f.loose?'\nGears disconnected. Wheels now turn singly.':'')
+    if(c.at==='orbitMirrors')return board(c.f)
   },
   actions(c,add){
     const f=c.f
@@ -115,10 +114,11 @@ export default {
     })
     if(c.at==='green'&&c.has('orbitLetters')&&!f.school)add('teach','Read Bem’s letters with the children',{hours:2},()=>{
       f.school=true;c.give('orbitInk');c.mark('bem','Gave Brackenford a correspondence school')
-      c.log('You finish just in time for tea. The children have got together behind the schoolmistress’s back and begun a reply. You ask how they propose to get it to the right year, given the circumstances.\n\n“That’s the easy bit,” says the little girl at the back. “What I want to know is, what did she call the dog?”\n\nThey press a little bottle into your hand. On the label in a dozen versions of the same handwriting. INK THAT GOES BOTH WAYS.')
+      c.log('You finish just in time for tea. The children have got together behind the schoolmistress’s back and begun a reply. You ask how they propose to get it to the right year, given the circumstances.\n\n“That’s the easy bit,” says the little girl at the back. “What I want to know is, what did she call the dog?”'+(f.met.includes(0)?'\n\n“Farthing.” You show her how to fold the reply. When you come down to the river in the morning a flotilla of little boats is making slow headway against the current.':'')+'\n\nThey press a little bottle into your hand. On the label in a dozen versions of the same handwriting. INK THAT GOES BOTH WAYS.')
     })
   },
   tests:[
+    {name:'the school boat',steps:[stars,o('out out out go:market exchange order3 shipbread waitPost collect0 out go:quay saucer oar beyond early meet linger meet linger meet relief meet relief meet relief meet linger meet')],check:c=>c.f.met.join()==='0,1,2,3,4,5,6'&&c.has('orbitLetters')&&!c.has('voidPearl')},
     {name:'the substitute keeper',steps:[stars,o('sun2 meet wheels align mirror1 reset mirror0 mirror2 mirror4 light union downLight watch')],check:c=>c.done('orbit:watch')&&c.has('orbitPin')},
     {name:'a life in letters',steps:[stars,o('sun2 meet'),lights,o('union write2 linger linger meet linger linger meet linger linger meet linger linger linger meet linger meet downLight go:fell go:woods go:green teach')],check:c=>c.f.school&&c.has('orbitInk')}
   ]

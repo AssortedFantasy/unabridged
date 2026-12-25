@@ -35,7 +35,7 @@ Unlock the convoy to Oar by **any one** of three routes. Settle two household di
 
 At Oar, rehearse on the oilskin for free. Write orders for each launch, then advance one bell. All boats move before the guns fire. Orders reset to Row every bell. Each launch needs a clear path to 0. Collect shore parties by landing and bring their boat safely home. Your [calling](path.md) gives a special intervention once per exercise. You can restart or put the exercise aside. **Sending the real launches makes the result final.**
 
-After agreeing terms, go beyond the batteries and sign the deep watch. Home time and outer years are separate. Each first crossing to a new sun advances Bem’s age. Repeated crossings between lit stations take one home hour without advancing her clock. Watches advance six outer years. Meet Bem at the Forge at different ages. A letter gets an answer after six outer years, even if it’s from the archive.
+After agreeing terms, go beyond the batteries and sign the deep watch. Home time and outer years are separate. Each first crossing to a new sun advances Bem’s age. Repeated crossings between lit stations take one home hour without advancing her clock. Each watch takes four hours at home and six outer years. You can stand several watches together until the next visit at the Forge. A letter gets an answer after six outer years, even if it’s from the archive.
 
 ## Spoilers
 
@@ -58,6 +58,8 @@ Publish three exhibits to expose the paymaster, recruit the battery crews if fla
 ### Wrack and the Forge
 
 On Wrack, to carry everyone with the standard saddle, drop two sacks, take all three passengers, then **ride, skim, scatter salt, ride, ride, ride**. If your limit is above 10 this also works. Invite the fish to ride for a mount or learn a direct passage from Lo back to the relief barge.
+
+To meet Bem at sixteen, bring an hour pearl from Loom or the Cloth Market. Catch the school boat from Oar before you spend any outer years. You can go home for the pearl while the boat waits. See her again after a watch.
 
 At the Forge, turn A and B, C and D, then E and F from the original setting. Open the shutters. Meet the family and sign up for the watch to link the Forge to the Blue Stair. At 82 outer years of age Bem’s family gives you the letters to take to the Green.
 
