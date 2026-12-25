@@ -1,4 +1,5 @@
 // Brackenford's ten public places and common stock. buy:<id>, sell:<id> at market.
+// Milestones core:window (found Rue), core:home or core:post (the oak door).
 const places = {
   inn: {
     name: 'The Fox and Firkin', links: ['green'],
@@ -86,7 +87,7 @@ function trade(c, add) {
 const jobs = {
   green: [
     ['bake','Work the bread oven','heart', {bread:2, coin:3},
-      'Widower Beck pays you out of the blue jar. He still bakes one loaf in the shape of a hare, the way his wife liked it.'],
+      'Beck pays you out of the blue jar. He always bakes one loaf in the shape of a hare for his daughter Kit.'],
     ['spin','Spin flax for the weavers','craft', {cloth:1, coin:2},
       'The women singing at the wheels leave gaps where the rude words go. You soon learn what to put in them.'],
   ],
@@ -150,8 +151,127 @@ function work(c, add) {
   }
 }
 
+// Each oak grows an annual ring per hour. Store the hour of its first ring,
+// backdating neighbours for extra sunlight. Nothing needs ticking while away.
+const oaks = ['Bell', 'Spoon', 'Drum']
+const crop = age => age < 4 ? 'shoot' : age < 9 ? 'rope' : age < 14 ? 'wood' : 'ink'
+const ages = c => c.f.roots.map(h=>c.hour-h)
+const door = 'Bell in ink, Spoon in rope, Drum in wood'
+const ready = c => ages(c).map(crop).join() === 'ink,rope,wood'
+const grove = 'Three oaks'
+
+function scene(c) {
+  const f = c.f
+  if (c.at === 'green') {
+    if (f.end === 'home') return 'A woman in a green apron is helping the little knight nail a visor onto her saucepan. They squint the same way.'
+    if (f.end === 'post') return 'Every child on the green has a letter from the past tucked into a stocking. Beck has three.'
+    if (f.window) return 'The little knight waits on the well curb, her saucepan in her lap.'
+  }
+  if (c.at !== 'woods' || !f.roots.length) return
+  const rows = ages(c).map((age,i)=>oaks[i]+' '+age+' ('+crop(age)+')')
+  const status = rows.join(' · ')+'. Each hour adds one ring. Cut at 4 for rope, 9 for timber or 14 for ink. Cutting resets that tree and gives both others four extra rings.'
+  if (f.window) return f.told
+    ? 'Rue takes the toy sword. “There are people all through these woods, from years I’ve never heard of. Pull us through with a rope and the door will go with us. Wedge it with iron and we could get letters through. I’d stay here and find the others.”'
+    : 'The way to the old wood is wedged open with a saucepan. Take word of Rue to Kit on the green.'
+  if (f.end) return status
+  return status+(ready(c) ? ' A door stands open between the trees!' : ' The door needs '+door+'.')
+}
+
+function coppice(c,add) {
+  const f = c.f
+  if (c.at === 'green') {
+    if (!f.roots.length) add('helm','Challenge the saucepan knight',{group:'On the green',hint:'Ask about the oaks in Hartwood.'},()=>{
+      f.roots = [8,12,16].map(age=>c.hour+2-age)
+      c.xp('blade')
+      c.log('She beats you on a point of law. Only seven-year-olds may draw steel on the green.\n\n“I’m Kit. This was my mam’s pot. On the day I was born she took her axe to the three oaks and when Dad came up with me all he found was the pot. Still boiling. On the bottom it says how to get in.”\n\nShe turns it over. Under the soot you read “Hartwood. '+door+'.”')
+    })
+    if (f.window && !f.told) add('tell','Tell Kit about Rue',{group:'On the green'},()=>{
+      f.told = true
+      c.xp('heart',2)
+      c.log('You expect questions about time. Kit wants to know if her mother has freckles. She unlaces a painted wooden sword from her belt and sends it up to the wood as proof of her rank.\n\n“Tell her we need her here. Tell her Dad still can’t make soup.”')
+    })
+    return
+  }
+  if (c.at !== 'woods') return
+  if (!f.roots.length) {
+    add('rings','Read the marks on the oaks',{group:grove,hours:0},()=>{
+      c.log('A bell, a spoon and a drum. The marks match the dents in the saucepan worn by the little knight on Brackenford Green.')
+    })
+    return
+  }
+  // The door stays open even as the trees grow past the right ages.
+  if (f.window) {
+    if (!f.told) {
+      add('rue','Listen at the oak door',{group:grove,hours:0},()=>{
+        c.log('Rue has gone to tell the woodcutters what year it is. Take her news to Kit on Brackenford Green. The door will hold.')
+      })
+      return
+    }
+    add('home','Help Rue bring the crew through',{group:grove,cost:{rope:1},hours:3,
+      hint:'Everyone comes home. The door closes for good. The crew shares an extra unit of each harvest.'},()=>{
+      f.end = 'home'
+      f.window = false
+      c.xp('heart',3)
+      c.mark('home','Brought the lost woodcutters home')
+      c.log('You tie a line around a tree in each wood. The men come first, carrying an injured boy on a coat. Then Rue passes you the axe and steps out. The line goes slack.\n\nKit runs full tilt into her mother’s arms. “I was going to make you a little horse,” Rue says into her hair. “What do you like now?”\n\n“Horses,” says Kit.')
+    })
+    add('post','Hold the door with iron',{group:grove,cost:{iron:1},hours:3,
+      hint:'Rue stays to guide the lost. Letters can cross both ways. Carry a mailbag to the green for 8 coin once a day.'},()=>{
+      f.end = 'post'
+      f.window = false
+      c.xp('lore',3)
+      c.mark('post','Opened the post to the old wood')
+      c.log('The iron pinches the opening down to a slit. It goes deep through the years. Rue slides a shaving from the little sword through for Kit.\n\n“Hundreds back here yet,” she says. “I’ll bring them to the river and see if the ferry’s running. Put your ear to the door. You’ve a long letter to take down.”')
+    })
+    return
+  }
+  if (!f.end && ready(c)) add('window','Open the oak door',{group:grove,hours:0},()=>{
+    f.window = true
+    c.mark('window','Found Kit’s mother in the old wood')
+    c.xp('lore',2)
+    c.log('A pot rolls between your feet and jams the door. Its twin is still on the head of a little girl a mile away.\n\n“I only came to lend a hand,” says a woman on the other side. “I’m Rue. A tree fell on a lad. Can you tell Beck I’ll be back by dinner? Baby’s due a feed.”\n\nYou tell her how old the baby is. Rue sits down. “Tell her where I am. Please.”')
+  })
+  if (!f.end && !ready(c)) add('hint','Ask Kit for a hint',{group:grove,hours:0},()=>{
+    c.log('Kit puts two fingers to her mouth and whistles from the other side of a log. “Let them all get big. Cut Drum, then Spoon right away. Then wait three hours. Don’t go off on an adventure!”')
+  })
+  if (f.end === 'post' && !f.mail && f.last !== c.day) add('collect','Collect letters from Rue',{group:grove,cost:{ink:1},hint:'Deliver to Beck on the green for 8 coin.'},()=>{
+    f.mail = true
+    f.last = c.day
+    c.log(c.pick([
+      '“We found the river. It’s very little here. I can span it with a hand.”',
+      '“Ask the red-haired woman at the mill if her name is still Agnes. If so, her uncle’s well and expects to be married.”',
+      '“Tell Kit the boy can walk again. He says he’ll fight her for the well.”',
+    ]))
+  })
+  ages(c).forEach((age,i)=>{
+    const kind = crop(age)
+    const amount = (kind === 'wood' ? 4 : 1) + Number(f.end === 'home')
+    add('cut:'+i,'Cut '+oaks[i],{
+      group:grove, disabled:age < 4 ? 'Needs '+(4-age)+' more rings' : '',
+      hint:age < 4 ? 'New shoot.' : 'Take '+amount+' '+kind+'. Both neighbours gain four extra rings.',
+    },()=>{
+      f.roots = f.roots.map((h,j)=>i === j ? c.hour : h-4)
+      c.give(kind,amount)
+      c.xp(kind === 'ink' ? 'lore' : 'craft')
+      c.log((kind === 'rope' ? 'The young bark peels in ribbons. You twist them together against your thigh.'
+        : kind === 'wood' ? 'Every cut opens a new window of sky. The neighbouring trees shiver in the light.'
+        : 'You crush the galls in a rusty cup. Slow black drops gather at the lip.')+' You get '+amount+' '+kind+'.')
+    })
+  })
+}
+
+const meet = ['go:green','helm','go:woods']
+const find = [meet,'cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
 export default {
   id:'core', title:'Brackenford', places, items,
+  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0}),
+  scene,
+  journal(c) {
+    if (c.f.mail) return 'Carry the letters from the old wood to Beck on the green.'
+    if (c.f.end || !c.f.roots.length) return
+    if (c.f.window) return c.f.told ? 'Return to Hartwood with rope to rescue Rue or iron to keep the post open.' : 'Tell Kit on Brackenford Green where you found her mother.'
+    return 'In Hartwood, grow the three oaks to open a door. '+door+'.'
+  },
   actions(c, add) {
     if (c.hp < c.maxHp && c.has('bread')) add('eat:bread', 'Eat bread (+4 health)', {
       group:'Essentials', hours:0, cost:{bread:1},
@@ -167,11 +287,28 @@ export default {
     })
     if (c.at === 'market') trade(c, add)
     work(c, add)
+    coppice(c, add)
+    if (c.at === 'green' && c.f.mail) add('deliver','Deliver the letters to Beck',{group:'On the green'},()=>{
+      c.f.mail = false
+      c.give('coin',8)
+      c.xp('heart',2)
+      c.log('Beck tucks the letters inside his shirt for the walk home. You earn 8 coin from the parish box.')
+    })
   },
   tests: [
     {name:'Nan buys back goods at half price', steps:['go:green','go:market','buy:wood','sell:wood'],
       check:c=>c.count('coin') === 11 && !c.has('wood')},
+    {name:'All stalls open',steps:['go:green',Array(13).fill('bake'),'go:market',
+      Object.keys(goods).filter(id=>goods[id][2]).flatMap(id=>['buy:'+id,'sell:'+id])],
+      check:c=>c.has('key') && c.has('knife') && c.count('bread')===28},
+    {name:'A circuit of the commons',steps:['go:green','go:woods','go:fen','herb','go:woods','go:green','go:market','go:quay','fish','go:coast','salt','go:quay','go:market','go:pass','oil','go:ruin'],
+      check:c=>c.has('fish') && c.has('herb',3) && c.has('oil',2) && c.has('salt',3)},
     {name:'Empty pockets to a working smithy',steps:['go:green','go:market','buy:gem','sell:knife','go:green','bake','spin','go:woods','wood','go:green','go:market','go:pass','go:mine','ore','smelt','forge','ore','ore','wash'],
       check:c=>c.has('knife',2) && c.has('cloth') && c.has('gem',2) && c.has('bread',4)},
+    {name:'Young bark makes rope',steps:[meet,'cut:0'],check:c=>c.has('rope')},
+    {name:'Rescue Rue and harvest with the crew',steps:[find,'go:green','go:market','buy:rope','go:green','go:woods','home','cut:0'],
+      check:c=>c.done('core:home') && c.has('ink',4)},
+    {name:'Keep the post running',steps:[find,'go:green','go:market','buy:iron','go:green','go:woods','post','collect','go:green','deliver'],
+      check:c=>c.done('core:post') && c.has('coin',14) && !c.f.mail},
   ],
 }
