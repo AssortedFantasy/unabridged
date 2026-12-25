@@ -10,6 +10,10 @@ const oll=[start,turn('@spyKitchen stove guest0 travel stew @spyWash @spire @fre
 const back=turn('@free @spire @spyWash @spyKitchen')
 const shop=turn('@green @market')
 export const tests=[
+ {name:'Open the cells after the vans come in',steps:[start,turn('@spire @free copy3 copy3 @spire @spyWash staff agent1 hard @spyDesk post3 pick1 dotake map post0 pick0 dorescue'),round],
+   check:c=>c.done('spy:cells')&&c.f.people[1].held===-1&&c.f.success===1&&c.f.report.some(line=>line.includes('Arrested by White'))},
+ {name:'Empty cells and empty streets',steps:[start,turn('@spyDesk post4 pick0 dorescue pick1 dotail'),round],
+   check:c=>!c.f.success&&!c.f.board[4].work&&c.f.people[0].stress===1&&c.f.people[1].stress===1},
  {name:'Oll gets a pair of shoes',steps:oll,check:c=>c.done('spy:arrived0')&&c.done('spy:list')},
  {name:'a kitchen with a future',steps:[oll,turn('@market @quay'),back,turn('guest1 travel stew @spyWash @spire @ink quiet @still quiet refuse @court @free @quay @coast papers @quay'),back,turn('guest2 sellGuest guest3 sellGuest welcome'),'wear:spyStove'],check:c=>c.done('spy:welcome')&&c.done('spy:reward')&&c.wears('spyStove')},
  {name:'preparing the map',steps:[shop,'buy:wood',turn('@quay @free @spire @spyWash bell @spyDesk post0 prepescort pick1 dotail'),round],check:c=>c.done('spy:tail')&&c.f.people[1].stress===1&&c.f.support===null},

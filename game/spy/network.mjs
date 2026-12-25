@@ -10,7 +10,7 @@ const types={
   guard:['Escort the team','Cancel two dangers here. No arrest risk.'],
   lure:['Stage a diversion','Distract one patrol, including its search of the box. No arrest risk. +1 noise.'],
   tail:['Shadow the patrol','Bench the first active hunter here for one watch. Steal a private letter directly. Raises tension.'],
-  rescue:['Open the cells','Free every captive of any office patrolling here, or held by the district owner. Raises tension.']
+  rescue:['Open the cells','Go in after the arrests, even those made elsewhere this watch. Free captives of the owner and active patrols. A breakout raises tension.']
 }
 const canvass=t=>t.startsWith('for')
 const side=t=>Number(t.slice(3))
@@ -67,9 +67,16 @@ function forecast(f,i){
  const g=cover(f,i)
  const list=g.team.map(k=>{
    const {risk,read}=evaluate(f,k,g)
-   return agents[k].name+' '+(risk===0?'clear':risk===1?'seen':'arrest')+(read?' (anticipated)':'')
+   return agents[k].name+' '+(risk===0?'clear':risk===1?'seen':'arrest by '+powers[g.live[0]??f.board[i].owner].short)+(read?' (anticipated)':'')+target(f,i,g,f.people[k].order.type)
  })
  return 'Protection '+g.protection+' · '+g.live.length+' patrols · '+g.base+' extra from noise or blockade. '+list.join(', ')+'.'
+}
+const prisons=(holder,g)=>[...new Set([holder,...g.live])]
+function target(f,i,g,type){
+ if(type==='rescue')return ' · cells of '+prisons(f.board[i].owner,g).map(h=>powers[h].short).join(' and ')
+ if(type==='tail'&&!g.live.length)return ' · no patrol to follow'
+ if(type==='take'&&f.board[i].pouch.length===4&&g.live.length<=g.protection)return ' · box full'
+ return ''
 }
 export function transfer(c,i,k,amount,quiet=false){
  const f=c.f,x=f.board[i]
@@ -96,7 +103,7 @@ export function free(c,k){
 function trace(f,i,txt){
  f.report.push(posts[i].name+' · '+txt)
 }
-function resolve(c,i,g,lock){
+function resolve(c,i,g,lock,raids){
  const f=c.f,x=f.board[i],p=posts[i],holder=x.owner
  let noise=-1, sweep=0
  if(g.fooled.length){
@@ -143,13 +150,12 @@ function resolve(c,i,g,lock){
    }
    if(t==='guard'){record('Escorted.');continue}
    if(t==='lure'){noise++;record('Drew attention.');continue}
-   f.success++
-   x.work++
    if(t==='take'){
      noise++
      let n=Math.min(4-x.pouch.length,k===1?2:1)
      for(let j=0;j<n;j++)x.pouch.push(holder)
      record(n?n+' '+powers[holder].short+' file(s) in box.':'Box already full.')
+     if(!n)continue
      if(holder===s.side&&a.owed<0&&a.trust<2){
        a.owed=holder
        a.exposed=perk(f,5)
@@ -158,6 +164,7 @@ function resolve(c,i,g,lock){
    }
    if(canvass(t)){
      const b=side(t)
+     const full=x.owner===b&&x.hold===3
      if(!perk(f,2))noise++
      transfer(c,i,b,(k===2?2:1)+Number(g.support==='union'))
      if(b===s.side)a.trust=Math.min(3,a.trust+1)
@@ -166,6 +173,7 @@ function resolve(c,i,g,lock){
        if(a.trust===0&&a.owed<0){a.owed=s.side;a.exposed=perk(f,5)}
      }
      record('Argued for '+powers[b].short+'. Trust '+a.trust+'.')
+     if(full)continue
    }
    if(t==='tail'){
      const h=g.live.find(v=>!lock[v])
@@ -177,22 +185,32 @@ function resolve(c,i,g,lock){
      c.mark('tail','Followed a hunter home')
    }
    if(t==='rescue'){
-     let n=0
-     f.people.forEach((pr,j)=>{
-       if(pr.held!==-1&&(g.live.includes(pr.held)||holder===pr.held)){
-         free(c,j); n++
-       }
-     })
-     if(n){
-       flare(f)
-       c.mark('cells','Broke the district cells')
-       f.breakout=i
-     }
-     record(n+' released.')
+     raids.push({i,k,offices:prisons(holder,g)})
+     continue
    }
+   f.success++
+   x.work++
  }
  x.noise=Math.max(0,Math.min(4,x.noise+noise))
  if(g.team.length)x.seen=true
+}
+
+// Prison vans arrive before any cell opens. Planning an extraction must work
+// in both directions along the map, regardless of district or source order.
+function breakout(c,{i,k,offices}){
+ const f=c.f,released=[]
+ f.people.forEach((a,j)=>{
+   if(!offices.includes(a.held))return
+   free(c,j)
+   released.push(agents[j].name)
+ })
+ trace(f,i,agents[k].name+' · '+(released.length?'Freed '+released.join(', ')+'.':'Found the cells empty.'))
+ if(!released.length)return
+ f.success++
+ f.board[i].work++
+ flare(f)
+ c.mark('cells','Broke the district cells')
+ f.breakout=i
 }
 
 function choose(f,k,used){
@@ -221,7 +239,9 @@ export function tick(c,from,to){
    return g
  })
  for(const a of f.people)if(ok(a)&&!a.order)a.stress=Math.max(0,a.stress-(perk(f,4)?2:1))
- views.forEach((g,i)=>resolve(c,i,g,lock))
+ const raids=[]
+ views.forEach((g,i)=>resolve(c,i,g,lock,raids))
+ raids.forEach(raid=>breakout(c,raid))
  f.support=null
  f.round++
  f.due=0
@@ -254,7 +274,7 @@ export function deskScene(c){
  const f=c.f
  const list=f.board.map((_,i)=>boardLine(f,i))
  const routes=f.rivals.map((r,k)=>powers[k].rival+' → '+(r.benched?'lying low':posts[r.to].name)+(r.last?' · reads '+label(r.last):'')+(f.sides[k].fooled&&!perk(f,3)?' · ignores decoy':''))
- let show=['Watch '+(f.round+1)+' · '+tension(f)+'. '+(moving(f)?(f.due-c.hour)+'h to go.':'Set orders, then start a six-hour watch. Unassigned people rest.')]
+ let show=['Watch '+(f.round+1)+' · '+tension(f)+'. '+(moving(f)?(f.due-c.hour)+'h to go.':'Set orders, then start a six-hour watch. Unassigned people rest.')+(f.success<12?' Operations brought home '+f.success+'/12.':'')]
  if(f.map>=0){
    const i=f.map
    show.push(list[i],forecast(f,i))
@@ -285,6 +305,7 @@ export function board(c,add){
      c.log('Each patrol adds one danger. Add one for repeating its marked tactic, one for noise at 3+, one at tension 9, one per double. A guard cancels two. At 1 you take extra strain. At 2 you go to prison. Guards and decoys are safe. Unidentified doubles can fool the forecast.')
      c.log('Strain caps at 3. At 3 you must rest. Idle people recover one. A watch with no orders also cools tension by two. At 9 a blockade hits the next watch and costs two office files. Only a watch you start will run.')
      c.log('Collect a file at its box or call a runner. Sell it to a rival at the baths. Win three districts and six standing for a charter. The common air stays open for business afterwards.')
+     c.log('An operation counts when someone copies a file, catches a hunter, changes control or frees a prisoner. Rescue parties enter the cells after all arrests, wherever they happened.')
    })
    if(sending(f))add('forecast','Check every assignment',{group:ops,hours:0},()=>c.log(f.board.flatMap((_,j)=>where(f,j).length?[posts[j].name+' · '+forecast(f,j)]:[]).join('\n')))
    add('commit',sending(f)?'Start the watch':'Stand down for a watch',{group:ops,hours:0,hint:'Resolve in six hours. The map is locked until then.'},()=>{
@@ -326,7 +347,7 @@ export function board(c,add){
    const future={...f,people:f.people.map((a,m)=>m===k?{...a,order:{at:i,type:id}}:a)}
    const g=cover(future,i),{risk}=evaluate(future,k,g)
    const cost=risk>1?'Arrest':risk?'Seen':'Clear'
-   add('do'+id,title+' · '+cost,{hours:0,group:'Orders',hint},()=>{
+   add('do'+id,title+' · '+cost+target(future,i,g,id),{hours:0,group:'Orders',hint},()=>{
      f.people[k].order={at:i,type:id}
      f.sender=-1
      c.log(forecast(f,i))

@@ -28,6 +28,10 @@ Check the forecast after assigning everyone. Danger comes from patrols, repeatin
 - Pay bail, send a rescue team to the captor’s territory or patrol, or sacrifice a cover’s credibility to substitute a prisoner. An unexplained second pay packet merits an audit.
 - Canvass to change control. Helping a source’s own side raises trust. Displacing it lowers trust. Each patrol can strengthen its side and search the oldest letter out of a drop before new copies arrive.
 
+You can plan a jailbreak **before** anyone gets caught. Check every assignment to see which office will make an arrest. Send a rescue team to a safer district with that office’s cells. The vans arrive from every district before the rescue teams go in. Decoys can draw a patrol away and take its cells off your rescue list.
+
+The Night Map counts twelve successful operations. Each order that copies files, changes control or its strength, catches a hunter or gets prisoners out counts once. Empty cells, a full box or a missing patrol can still cost strain.
+
 At 4 standing accept rank from a service. At 6 standing and three districts secure its permanent charter. You can serve all three powers. If shut out, get a visitor’s ticket or wear the matching identity.
 
 You may prepare one district per watch before choosing a source. Timber buys extra protection unless craft plus focus 3 or a distribution guild saves the wood. At 4, guile plus stealth enables a quarrel that distracts a hunter, lore plus focus screens out doubles, and heart plus speech makes every canvasser stronger. Guile plus stealth 5 also reduces suspicion from personal copies.
