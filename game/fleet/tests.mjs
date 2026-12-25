@@ -1,0 +1,35 @@
+// No scripts bypass the company purse. Routes use real road and service IDs.
+const p=s=>s.trim().split(/\s+/).map(k=>k[0]==='@'?'go:'+k.slice(1):k.includes(':')?k:'fleet:'+k)
+const market=p('@green @market')
+const start=[market,p('@quay desk')]
+const first=p('fleet car0 dest tomarket save homeward save')
+const idleDays=n=>Array(n).fill(c=>c.f.fleet.some(v=>v.active)?'fleet:dayRun':'wait')
+const rich=[start,first,'fleet:send16',idleDays(4)]
+const newCar=(i,n)=>p('home staff person'+i+' hire buy bid'+n+' purchase')
+const bill=p('stores stock goodbread in2 home')
+const firstDay=[start,bill,p('fleet car0 dest tomarket modeown goods qty2 back guard save send1 dayRun')]
+const postStop=p('exit @market desk')
+const warehouse=[market,p('exchange:enter exchange:browse exchange:list0 exchange:inspectbread exchange:store exchange:exit @quay desk accounts bank5 home fleet car0 dest tomarket save send1 dayRun'),postStop]
+const lowBudget=p('accounts bank10 wage wage home')
+const charter=[rich,p('home committee cap home staff person0 grant home')]
+const testimony=p('claim case home exit @market @green @woods desk claim hear exit @green @market @pass @mine desk claim hear read public exit @pass @market @quay desk')
+const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun home claim')
+const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
+const transfer=[start,lowBudget,bill,postStop,newCar(1,0).slice(1),p('dest togreen modeown goods qty2 back guard save home fleet car0 dest tomarket modeown goods qty2 back guard save send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')]
+export const tests=[
+ {name:'Orr post',steps:[start,first,p('send2 dayRun')],check:c=>c.done('fleet:post')&&c.f.fleet[0].at==='quay'&&c.f.fleet[0].times===2},
+ {name:'return tickets',steps:[charter,p('ride chits ridemarket')],check:c=>c.at==='market'&&c.has('fleetCap')&&c.f.scholarship},
+ {name:'the bag reaches the other counter',steps:[firstDay,postStop,p('stores take goodbread out2')],check:c=>c.has('bread',2)&&!c.f.yards.market.stock.bread},
+ {name:'exactly timed freight handoff',steps:transfer,check:c=>c.done('fleet:relay')&&c.f.relays===2&&c.f.yards.green.stock.bread===2&&c.f.fleet[1].times===1},
+ {name:'same mail cannot pay two coaches',steps:[start,lowBudget,first,newCar(1,0),p('dest tomarket save send1 home fleet car0 send1 untilNext')],check:c=>c.f.fleet[0].load.mail&&!c.f.fleet[1].load.mail&&c.f.fleet[1].load.fee===c.f.fleet[1].load.units},
+ {name:'private exchange to private exchange',steps:[warehouse,p('fleet car0 dest area2 tofree modeown rules fromwithdraw intostore back guard save send1 dayRun')],check:c=>c.state.flags.exchange.towns.free.bin.bread===1&&!c.state.flags.exchange.towns.market.bin.bread},
+ {name:'hold a rejected wholesale sale',steps:[warehouse,p('fleet car0 dest area2 tofree modeown rules frombuy intosell floor5 floor10 floor15 back guard save send1 dayRun')],check:c=>c.f.yards.free.stock.bread===1&&c.f.sales===0},
+ {name:'on the river',steps:[rich,newCar(2,4),p('dest area2 tofree save homeward save send2 dayRun')],check:c=>c.done('fleet:river')&&c.f.fleet[1].at==='quay'},
+ {name:'a short hundred',steps:[rich, p('home'),testimony,transport,p('liability expose letter')],check:c=>c.done('fleet:courier')&&c.has('fleetBell')},
+ {name:'a clerk reads the dates',steps:[p('path:past path:pastcell path:trainguile path:takesalt'),rich,p('home'),testimony,transport,p('indict night')],check:c=>c.done('fleet:inquiry')&&c.done('fleet:shadow')},
+ {name:'road return',steps:[start,p('accounts bank10 home roads edgemarket lease tarifflow home'),first,p('send2 dayRun')],check:c=>c.done('fleet:road')&&c.f.tolls>0},
+ {name:'first surety',steps:[start,p('accounts bank10 wage wage home underwrite bid3 write guide until'),c=>c.f.under.bond?'fleet:honour':'fleet:home'],check:c=>c.f.under.good===1},
+ {name:'oven order',steps:[market,'buy:bread',p('@quay desk stores stock goodbread in3 home fleet car0 dest tomarket modejob guard save send1 dayRun')],check:c=>c.f.accounts[0].full===1},
+ {name:'a prompt change',steps:[start,lowBudget,p('exit @free desk'),newCar(1,0).slice(1),p('dest tocourt save home fleet car0 dest area2 tofree save home express bag0 accept home fleet car0 send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')],check:c=>c.done('fleet:connection')&&c.f.express[0].done},
+ {name:'the carriers name their firm',steps:[start,'fleet:accounts',{id:'fleet:name',answer:'Swan & the two Misses Snow'}],check:c=>c.f.title==='Swan & the two Misses Snow'}
+]

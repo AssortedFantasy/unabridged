@@ -1,3 +1,5 @@
+import {boardSack,landSack,awaiting} from './sorting.mjs'
+import {witnessOn,witnessOff} from './claim.mjs'
 // Time moves only through the engine. Resolve equal-time arrivals before
 // departures, then by vehicle id. Each licence has a finite leg budget.
 // No fee touches the player's own coin. No vehicle teleports to start a line.
@@ -55,7 +57,7 @@ export const condition=(c,v,l)=>Math.min(model(v).life,l.path.length-1+1)
 export const service=(c,v,l)=>v.life<condition(c,v,l)?repairPrice(c,v):0
 const customerCount=(c,l,v,h)=>{
  const f=c.f,at=l.from,w=f.yards[at],a=stationBonus(c,at)
- const seed=(Math.floor(h/6)+at.length+c.state.seed+v.id)%5
+ const seed=(Math.floor(h/6)+at.length+c.state.seed)%5
  const used=w?.last===Math.floor(h/6)?w.traffic:0
  return Math.max(0,2+Number(f.bells&&w?.rank>0)+seed+(w?.rank||0)+a+crewBonus(f,v)-used)
 }
@@ -84,18 +86,21 @@ function taken(c,v,l,h){
 // each end independently. A wholesale sale rejected later goes into the shed.
 export function estimate(c,v,l,h){
  if(!l||!l.path?.length||l.from===l.to)return failed('No route')
- const f=c.f,b=driver(f,v),d=l.path.length-1,at=l.from,site=f.yards[at]
+ const f=c.f,b=driver(f,v),d=l.direct??l.path.length-1,at=l.from,site=f.yards[at]
  const shop=stationBonus(c,l.to),demand=customerCount(c,l,v,h)
  let units=0,cost=0,income=0,base=0,text='',need=0,empty=false
- let market=false
+ let market=false,mail=false
  const repair=service(c,v,l)
  if(l.mode==='post'){
    if(!seats(v))return failed('No passenger seats')
    units=Math.min(demand,seats(v))
    const fare=1+Math.min(4,Math.floor(d/2))+Number(v.type===2||v.type===6&&h%24>=18)
-   income=(2+Math.min(8,d))+units*fare+Number(b.id===0)+Number(c.done('letter:counters'))+Number(c.done('messenger:six'))+Number(f.publicPost)
+   mail=site?.collection!==Math.floor(h/6)
+   const guarantee=mail?2+Math.min(8,d)+Number(b.id===0)+Number(c.done('letter:counters'))+Number(c.done('messenger:six')):0
+   income=guarantee+units*fare+Number(!!units&&f.publicPost)
    if(f.scholarship&&units>0)income-=fare
-   text=units+' passengers and the post'
+   if(f.charter==='crown'&&units)income+=3
+   text=units+' riders'+(mail?' + the post':' · ordinary bag already taken')
    need=units;base=income
  }else if(l.mode==='common'){
    const full=!!site?.waybills
@@ -103,8 +108,9 @@ export function estimate(c,v,l,h){
    income=units?2+Math.ceil(units/3)+Math.min(8,d)+shop+Number(b.id===7):0
    text=units+' bulk of hired freight'+(full?' · guarantee used':'')
    need=full?0:Math.ceil(units/2);base=income
-   if(!units&&!v.skip)return failed('No shippers. Wait until the next six-hour change or guarantee a load.')
+   if(!units&&!v.skip&&awaiting(c,l)<0)return failed('No shippers. Wait until the next six-hour change or guarantee a load.')
  }else if(l.mode==='revenue'){
+   if(f.cellar==='closed'||f.charter==='crown')return failed('No excise work under these terms')
    units=Math.min(8,maxLoad(c,v))
    income=6+units+d
    text=units+' jars of untaxed spirits';need=1
@@ -127,13 +133,15 @@ export function estimate(c,v,l,h){
      }
    }
  }else text='Empty vehicle'
+ const sack=awaiting(c,l)
+ if(sack>=0)text+=' + express'
  const staff=Math.max(1,fee(c,v)-Number(yardPlatform(f,v.at)))+Number(b.raise)+Number(b.tired>=4)
  const premium=l.mode==='revenue'||!base?0:insCost(v.cover,base)
  const guard=l.secure?2:0
  const total=staff+premium+guard+repair+cost
  const hours=tripLength(c,v,l,h)
  const error=repair&&!v.repair?'Service due':f.cash<total?'Short '+(total-f.cash)+' company coin':''
- return {error,n:units,buy:cost,income,total,staff,guard,need,premium,base,hours,repair,text,empty,market}
+ return {error,mail,n:units,buy:cost,income,total,staff,guard,need,premium,base,hours,repair,text,empty,market}
 }
 function flag(f,v,h,msg){
  stop(v,msg)
@@ -166,15 +174,18 @@ function load(c,v,h){
    }
  }
  const y=f.yards[v.at]??=warehouse(0)
+ if(q.mail)y.collection=Math.floor(h/6)
  if(l.mode==='common'&&y.waybills)y.waybills--
  if(q.repair)v.life=model(v).life
  if(y.last!==Math.floor(h/6)){y.last=Math.floor(h/6);y.traffic=0}
  y.traffic+=q.need
  wallet(f,-q.total,v)
  f.wages+=q.staff
- v.load={order:structuredClone(l),sent:h,expected:h+q.hours,paid:q.total,units:q.n,was:q.n,
+ v.load={mail:q.mail,order:structuredClone(l),sent:h,expected:h+q.hours,paid:q.total,units:q.n,was:q.n,
    pos:0,fee:q.income,base:q.base,premium:q.premium,damage:0,late:0,scare:false,bad:false,
    insurance:v.cover,conditions:null,text:q.text}
+ boardSack(c,v,l)
+ witnessOn(c,v,l,h)
  v.delayed=false
  v.note=''
  setEdge(c,v,h)
@@ -185,7 +196,7 @@ function incident(c,v,h){
  const at=v.at
  if(t.bad||!t.units)return
  if(l.mode==='revenue'){
-    const stop=Math.max(1,10+f.heat*2+(d.kind==='clear'?5:0)-rated(v,'hidden')*4-Number(r.id===6)*5-Number(f.coverup)*3-Number(f.signal)*3-Number(t.order.secure)*5)
+    const stop=Math.max(1,10+f.heat*2+(d.kind==='clear'?5:0)-rated(v,'hidden')*4-Number(r.id===6)*5-Number(f.coverup)*3-Number(f.signal)*3-Number(c.job==='salt')*5-Number(t.order.secure)*5)
     if(roll(c,v,3)>=stop)return
     t.bad=true;t.units=0;t.fee=0
     f.heat=Math.min(10,f.heat+3)
@@ -215,7 +226,7 @@ function toll(c,v,a,b,h){
  const f=c.f,r=f.roads[link(a,b)]
  if(!r)return
  r.runs++
- if(r.tariff==='free'||r.day===Math.floor(h/24))return
+ if(f.charter==='house'||r.tariff==='free'||r.day===Math.floor(h/24))return
  r.day=Math.floor(h/24)
  const take=(r.tariff==='high'?4:2)+Number(r.grade>1)-Number(f.outman)
  r.income+=take;f.tolls+=take
@@ -267,10 +278,10 @@ function unload(c,v,h){
    }
  }else if(l.mode==='own')income=0
  if(l.mode==='post'){
-    f.riders+=n;f.mail++;sink.post++
+    f.riders+=n;if(t.mail){f.mail++;sink.post++}
     if(!f.routes.some(z=>z.from===l.from&&z.to===l.to))f.routes.push({from:l.from,to:l.to,path:l.path})
     if(c.mark('post','Opened the first post-coach route'))c.log('A passenger taps the roof with a stick. No one knows whether this means stop or go on. By general agreement the coach goes on.')
-    if(f.mail%3===0)f.chits++
+    if(t.mail&&f.mail%3===0)f.chits++
     if(f.scholarship&&n)f.friends++
  }
  if(l.mode==='common')f.units+=n
@@ -280,12 +291,14 @@ function unload(c,v,h){
    c.mark('contraband','Landed a consignment below the excise line')
  }
  if(l.mode!=='revenue'&&f.heat>0&&l.mode!=='empty')f.heat--
+ income+=landSack(c,v,h)
+ if(f.charter==='common'&&income>0){income--;f.wages++}
  income+=payClaim(c,v,h)
  wallet(f,income,v)
  v.times++
  f.lastNet=income-t.paid
  r.trips++
- r.tired=r.raise?0:Math.min(5,r.tired+1)
+ r.tired=r.raise||f.charter==='common'?0:Math.min(5,r.tired+1)
  if(r.trips%5===0&&r.level<3){
    r.level++
    log(f,v,h,'Driver promoted to grade '+r.level)
@@ -297,6 +310,7 @@ function unload(c,v,h){
  if(f.riders>=100)c.mark('crowd','Carried a hundred passengers')
  if(f.earned-f.spent>=500)c.mark('trade','Earned five hundred net from inland transport')
  log(f,v,h,centre(c,l.to)+' · '+text+' · received '+income+' · net '+f.lastNet)
+ witnessOff(c,v,h)
  v.load=null
  v.left--
  v.index++

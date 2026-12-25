@@ -62,7 +62,7 @@ function legText(c){
  const good=l.mode==='own'||l.mode==='job'
  return [
    head+' · '+trail(c,l)+' · '+routePrefs[l.fav],
-   modes[l.mode]+' · '+clockText(l)+(l.secure?' · guarded':'')+'. '+(l.mode==='revenue'?'Untaxed spirits risk seizure and heat on every link.':l.mode==='common'?'Local shippers load and pay for space. No goods of yours needed.':l.mode==='post'?'Seat demand is shared by six-hour block. Letters pay even without passengers.':''),
+   modes[l.mode]+' · '+clockText(l)+(l.secure?' · guarded':'')+'. '+(l.mode==='revenue'?'Untaxed spirits risk seizure and heat on every link.':l.mode==='common'?'Local shippers load and pay for space. No goods of yours needed.':l.mode==='post'?'Seat demand and one mail collection shared per six-hour block. Fares use the shortest link count.':''),
    good?origin(l)+' → '+sink(l)+' · '+l.qty+' '+c.item(l.item).name+' · '+bulk(c,l.item)*l.qty+'/'+maxLoad(c,v)+' bulk.'+(l.partial?' Part loads allowed.':' Full consignment only.'):'',
    l.mode==='job'&&b?b.buyer+' wants '+b.n+' units · '+b.tags.join(', ')+' · '+b.hours+'h from loading. '+(preferred(c,l.tender)?'Preferred rates.':''):'',
    l.buy==='buy'?'Wholesale ceiling '+(l.limit||'none')+' coin per unit on average.':'',
@@ -124,11 +124,11 @@ function line(c,add){
  }else{
     const l=currentLeg(v),remaining=v.line.length-v.index,loop=closed(v)
     if(l){
-       const error=valid(c,v,l)||estimate(c,v,l,runAt(c.hour,l)).error
+       const error=valid(c,v,l), issue=estimate(c,v,l,runAt(c.hour,l)).error
        const plans=[[1,'Dispatch one leg']]
        if(remaining>1)plans.push([remaining,'Run to the end'])
        if(loop)for(const n of [3,8])plans.push([n*v.line.length,'Authorise '+n+' circuits'])
-       for(const [n,title] of plans)add('send'+n,title,{group:'Authorise work',hours:0,disabled:error&&!v.wait?error:undefined,hint:'Pay from company funds. Up to '+n+' departures, using every source and sale instruction in order.'},()=>start(c,v,n))
+       for(const [n,title] of plans)add('send'+n,title,{group:'Authorise work',hours:0,disabled:error||undefined,hint:(issue?'Queue for a future connection. Will stop if unresolved at loading. '+issue+'. ':'')+'Pay from company funds. Up to '+n+' departures, using every source and sale instruction in order.'},()=>start(c,v,n))
     }
     if(movable(c,v)){
        menu(c,add,'dest','Add a stop','dest','Select any accessible public terminal.',group,()=>{

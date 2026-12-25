@@ -107,7 +107,7 @@ export const weight=(c,y)=>Object.entries(y.stock).reduce((sum,[k,n])=>sum+bulk(
 export const limit=(c,k)=>24*(c.f.yards[k]?.rank||0)+8*works(c,'lift',k)
 export const here=(c)=>c.at===office?c.f.site:c.at
 export const leg=(v,stop,path,from)=>({
-    from,to:stop,path,mode:model(v).seats?'post':'common',item:'bread',qty:1,buy:'local',sell:'local',
+    direct:path.length-1,from,to:stop,path,mode:model(v).seats?'post':'common',item:'bread',qty:1,buy:'local',sell:'local',
     start:0,delay:1,method:'next',limit:0,floor:0,tender:-1,partial:false,secure:false,via:'',fav:'short'
 })
 export const currentLeg=v=>v.line[v.index]
@@ -165,12 +165,12 @@ export const ground=(c,v,a,b,h)=>{
  const signal=works(c,'signal',b)||rated(v,'signal')||worker.id===5
  const wait=Number(!!w.storm&&!shed)+Number(w.fog&&!signal)+Number(!!ice)+Number(mud)
  const toll=road?.tariff==='high'&&!signal&&!(m.river&&f.locks)
- const fast=Number(tow)+Number(worker.id===2&&m.river)+Number(paving>=2||worker.level>=3)+rated(v,'pace')+Number(runner)
+ const fast=Number(m.river&&c.job==='ford')+Number(tow)+Number(worker.id===2&&m.river)+Number(paving>=2||worker.level>=3)+rated(v,'pace')+Number(runner)
  const hours=Math.max(1,m.pace+Number(bad)-fast)+wait+Number(toll)
  const wear=1+Number(bad||w.storm&&paving===0)
  const exposed=!rated(v,'roof')&&!shed&&v.type!==3&&v.type!==6
  const risk=Math.max(0,3+Number(rough.has(b))*5+Number(h%24<6||h%24>=20)*3+Number(w.storm)*6+
-     Number(road?.tariff==='high')*5+f.heat-2*paving-4*rated(v,'guard')-(worker.id===3?5:0)-worker.level)
+     Number(road?.tariff==='high')*5+f.heat-Number(c.job==='wolf'||c.job==='ward')*3-2*paving-4*rated(v,'guard')-(worker.id===3?5:0)-worker.level)
  return {hours,wear,risk,wait,w,exposed,tow,road}
 }
 export const capacity=(c,v,k)=>Math.floor(maxLoad(c,v)/bulk(c,k))
