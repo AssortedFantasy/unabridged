@@ -24,6 +24,7 @@ function task(f,id){
   const s=f.story[id]
   if(!s)return desk[id][1]
   if(fixed(f,id))return 'Filed. '+f.story[id]
+  if(id==='mother'&&['mark','choice','time'].includes(s)&&!f.orphaned&&f.book.fen11?.away)return 'Release '+f.book.fen11.name+' from the Hartwood park for Arlet.'
   return {
     yard:{
       inspect:'Field at Hartwood · inspect Sella’s henhouse.',
@@ -41,7 +42,7 @@ function task(f,id){
       mark:'Mark a Fen otter in Candle Fen. Return to the local field and take a rubbing of the mark.',
       river:'Field at Orr Ferry · look under the landing. A trace of a Blue river dog may help.',
       search:'Track and study the Tar leech or the Arch beaver at Orr Ferry. Then look at the debris under the landing.',
-      choice:'Go back to the field in Candle Fen with the keeper.',
+      choice:f.orphaned?'Help Arlet raise the pups in Candle Fen. Bring two fish or stay a night.':'Go back to the field in Candle Fen with the keeper.',
       time:'Let two midnights pass, then see the report at the desk.'
     },
     light:{
@@ -148,7 +149,13 @@ export function inquiries(c,add){
   }
   if(id==='mother'&&f.story.mother==='time'&&c.day>=f.visitDay){
 
-    add('visit','Take the post from Arlet',{group:'Two mornings later'},()=>{
+    add('visit','Take the post from Arlet',{group:'Two mornings later',disabled:!f.orphaned&&f.book.fen11?.away?'Release the mother from the park first.':''},()=>{
+      if(f.orphaned){
+        f.story.mother='Arlet raised the three pups.'
+        f.land.fen.care=clip(f.land.fen.care+2,5)
+        answered(c,id,'Helped raise three orphaned otters','A scrap of paper wrapped in a length of old bootlace. Three wet paw prints in a row. “I have to let them feed by themselves now,” Arlet writes. “They know the sound of every footstep on the boards. I want them to forget ours.” She stays on to tend the reed bed. Two care in Candle Fen.')
+        return
+      }
       f.story.mother=f.moveOtter?'Room at the new landing.':'Mother and young reunited.'
       c.give('wildsWader')
       answered(c,id,'Followed a mother between two rivers',f.moveOtter?'“New house has two rooms,” Arlet writes. “I’ve seen her come in with fish. Once she came to my own door and bit the laces right through. I reckon we are even.” A pair of high boots wrapped carefully in reeds.':'“She is home,” says the note. “Found the smallest last. The hair came off the little tail before it grew back and I thought I was going to lose it, but I saw it swimming right in the middle of the line this morning.” There is a pair of high boots for you in the parcel.')
@@ -223,7 +230,7 @@ export function locals(c,add){
   },proof(f,'fell11')?'':'Bring a drawing or photograph of the Wall fox from Houndfell.')
   if(k==='fen'&&s.mother==='mark')offer('otter','Compare the mark on the doorsill','Work with Arlet.',()=>{
     s.mother='river';c.log('A fleck of your own paint. '+f.book.fen11.name+' has been in and out of the house all night. A much smaller track beside it, and a smaller one still. On the other side of the bed a hole big enough for a man’s arm has been cut through the planks.')
-  },f.book.fen11?.tag?'':'Mark a Fen otter first.')
+  },f.book.fen11?.away?'Release the mother from the park first.':f.book.fen11?.tag?'':'Mark a Fen otter first.')
   if(k==='quay'&&s.mother==='river')offer('landing','Look under the ferry landing','A dog’s trace can save a search.',()=>{
     const ready=f.book.quay11?.shed||c.job==='ford'||c.done('angle:alive')
     s.mother=ready?'choice':'search'
@@ -233,6 +240,19 @@ export function locals(c,add){
     s.mother='choice';c.log('As soon as you see where the water has scoured the wood you know which way to go up under the plank. A single push and the sack falls open. Three little otters tumble out with their feet going madly in every direction.')
   },knows(f,'quay1')||knows(f,'quay14')?'':'Study the Tar leech or the Arch beaver here.')
   if(k==='fen'&&s.mother==='choice'){
+    if(f.orphaned){
+      for(const feed of [false,true])add(feed?'fosterFish':'foster','Help Arlet · '+(feed?'bring fish':'stay overnight'),{
+        group:'Field cases',hours:feed?1:10,cost:feed?{fish:2}:{},hint:'Raise the pups without '+f.orphaned+'. Arlet keeps her boots and tends the fen.'
+      },()=>{
+        s.mother='time';f.visitDay=Math.floor((c.hour+(feed?1:10))/24)+3
+        c.log('You tell Arlet where '+f.orphaned+' went. She puts the three pups into the hollow of your lap. “Keep them warm. I’ll do the cutting.” '+(feed?'She scrapes the flesh off the bones with the back of a knife.':'All night you take turns dipping the little net into the run beside the house.')+' By morning the smallest will eat from your finger.')
+      })
+      return
+    }
+    if(f.book.fen11?.away){
+      offer('missing','Look for the marked mother','She is with the Hartwood keepers.',()=>{},'Release her from the park first.')
+      return
+    }
     offer('homeBank','Reopen the old run','Preserve the den under Arlet’s house. Improve cover here.',()=>{
       f.land.fen.cover=clip(f.land.fen.cover+1);s.mother='time';f.visitDay=c.day+2
       c.log('You lift one board of the floor at a time while Arlet lies on her stomach with the little ones on her back. A long nose comes round the corner. Arlet has the presence of mind to lie absolutely still.')

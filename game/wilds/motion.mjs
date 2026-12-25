@@ -117,6 +117,7 @@ export function together(c,add,a,release){
     }
     c.log(line+' '+b.name+'.')
     f.target=b.id;f.frame=false
-    f.track={range:3,alert:0,turn:0,form:f.land[b.home].form[b.i],cover:false,wind:false,marked:!!f.book[b.id]?.tag}
+    const record=f.book[b.id]
+    f.track={range:3,alert:0,turn:0,form:f.land[b.home].form[b.i],cover:false,wind:false,marked:!!record?.tag&&!record.away}
   })
 }

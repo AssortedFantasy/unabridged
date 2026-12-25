@@ -26,6 +26,17 @@ tests.push(
 )
 
 const woodCase=[start,go('office filemother hall @woods @fen field leaf2'), 'wear:wildsGlass', note('fen11','tag list otter out @woods @green @market @quay field landing')]
+const named=[start,go('park hall'),outside,go('findwoods0 follow hide rush study creep'),{id:'wilds:tag',answer:'Anne'},go('list marked')]
+const heldMark=[named,go('follow hide rush hide catch list out @wildsHall park settle')]
+const soldMother=[woodCase,note('quay1'),go('pole out @market @green @woods @fen field marked follow'),slow(),go('trap list foster out @woods @wildsHall office'),Array(6).fill('rest'),go('visit')]
+tests.push(
+  {name:'A round trip creates no stock',steps:[start,go('park hall'),outside,go('findwoods0 follow hide rush study creep hide catch list out @wildsHall park sendBack')],check:c=>c.day===1&&c.f.land.woods.pop[0]===4},
+  {name:'An empty paint pot',steps:[named,go('follow hide rush hide trap list findwoods0 follow')],check:c=>!c.f.track.marked&&!c.f.tags.woods&&c.f.book.woods0.sold.startsWith('Anne')},
+  {name:'Leave the marked one alone',steps:[named,go('other hide rush hide trap list marked follow')],check:c=>c.f.track.marked&&c.f.book.woods0.name==='Anne'},
+  {name:'One bee in two places',steps:[heldMark,go('hall @woods field findwoods0 follow')],check:c=>!c.f.track.marked&&c.f.pens[4].stock[0].named==='Anne'&&c.f.book.woods0.away},
+  {name:'Return the marked bee first',steps:[heldMark,go('free0 hall @woods field marked follow')],check:c=>c.f.track.marked&&!c.f.pens[4].stock[0].named&&!c.f.book.woods0.away},
+  {name:'Three wet paw prints',steps:soldMother,check:c=>c.done('wilds:mother')&&c.f.orphaned&&!c.has('wildsWader')&&c.f.land.fen.care>=2}
+)
 const cable=[start,go('office filestamp hall @woods @fell field wire leaf2'),'wear:wildsGlass',note('fell11'),go('out @woods @green @market @pass @ruin field endWire out @pass @market @green @woods @wildsHall office alibi')]
 tests.push(
  {name:'Reading by feel',steps:[file,place,go('foyer arrange catalogwoods0 placestudy catalogwoods1 placestudy catalogwoods2 placestudy catalogwoods3 placestudy foyer touring tour')],check:c=>c.done('wilds:guide')&&c.has('wildsSeal')},

@@ -59,7 +59,7 @@ function lifeStory(f,a){
     const id=k.split('.').find(x=>x!==a.id)
     return animals[id].name+' ('+f.relations[k]+')'
   })
-  return [b.tag?b.name+' · marked on day '+b.first+'. '+(b.notes||[]).join(' '):'',signs.length?'Observed · '+signs.join(', ')+'. Forms · '+colours.join(', ')+'.':'',ties.length?'Seen together · '+ties.join(', ')+'.':''].filter(Boolean).join('\n')
+  return [b.sold?b.sold:'',b.tag?b.name+' · marked on day '+b.first+'. '+(b.away?'With the keepers. ':'')+(b.notes||[]).join(' '):'',signs.length?'Observed · '+signs.join(', ')+'. Forms · '+colours.join(', ')+'.':'',ties.length?'Seen together · '+ties.join(', ')+'.':''].filter(Boolean).join('\n')
 }
 export function fieldScene(c){
   const f=c.f,k=f.range,l=f.land[k],a=animals[f.target],w=weather(c,k)
@@ -88,7 +88,7 @@ export function field(c,add){
         f.target=who.id;c.log(detail(f,who))
       })
     }
-    if(f.tags[k])add('marked','Look for '+f.book[f.tags[k]].name,{group:'Records',hours:0},()=>{
+    if(f.tags[k]&&!f.book[f.tags[k]].away)add('marked','Look for '+f.book[f.tags[k]].name,{group:'Records',hours:0},()=>{
       f.target=f.tags[k];c.log('You recognise the bend in the trail.')
     })
     return
@@ -104,14 +104,18 @@ export function field(c,add){
     }
     return
   }
-  const marked=ledger(f,a.id).tag
-  const range=Math.max(2,5-vision(c)-Number(!!marked)-Number(!!f.land[k].works.hide)+Number(!active(a,c.hour)))
+  const record=ledger(f,a.id),named=record.tag&&!record.away
   const cooldown=(f.spooked[a.id]||0)-c.hour
-  add('follow',cooldown>0?'Wait for the trail to settle':'Follow the sign',{group:'Tracking',hours:1+Math.max(0,cooldown),hint:'Start at range '+range+'. Study or draw from '+far(c)+' or closer. You can break off at any time.'},()=>{
-    const x=surface(f,a),form=x.form[a.i]
-    f.track={range,alert:0,turn:0,form,cover:!!f.land[k].works.hide,wind:false,marked:!!marked}
-    c.log(notes[a.sense][0]+' '+(marked?'Your marked animal has returned.':'You have the trail.'))
-  })
+  function trail(id,label,marked){
+    const range=Math.max(2,5-vision(c)-Number(marked)-Number(!!f.land[k].works.hide)+Number(!active(a,c.hour)))
+    add(id,label,{group:'Tracking',hours:1+Math.max(0,cooldown),hint:(cooldown>0?'Wait '+cooldown+'h for the trail to settle. ':'')+'Start at range '+range+'. Study or draw from '+far(c)+' or closer.'},()=>{
+      const x=surface(f,a),form=x.form[a.i]
+      f.track={range,alert:0,turn:0,form,cover:!!f.land[k].works.hide,wind:false,marked}
+      c.log(notes[a.sense][0]+' '+(marked?'You recognise '+record.name+' by the fleck of paint.':'You have the trail.'))
+    })
+  }
+  trail('follow',named?'Follow '+record.name:'Follow the sign',!!named)
+  if(named&&stock(f,a)>2)trail('other','Follow an unmarked '+a.name,false)
   if(!active(a,c.hour)){
     let n=1
     while(n<24&&!active(a,c.hour+n))n++
@@ -156,7 +160,7 @@ function plate(c,a){
 }
 function trackScene(c,a){
   const f=c.f,t=f.track,w=weather(c,f.range),p=plate(c,a),b=f.camera
-  const bits=[a.name+' · '+forms[t.form]+' · '+acts[p.m]+'. '+senses[a.sense]+' · '+defences[a.defence]+'.',
+  const bits=[a.name+(t.marked?' · '+f.book[a.id].name:'')+' · '+forms[t.form]+' · '+acts[p.m]+'. '+senses[a.sense]+' · '+defences[a.defence]+'.',
     'Range '+t.range+' · alarm '+t.alert+'/'+ceiling(c,a)+' · watch '+(t.turn+1)+'/14. '+w.kind+' · wind '+w.direction+w.wind+'. '+(t.wind?'Downwind. ':'')+(t.cover?'Hidden. ':'')+(t.alert>=3?notes[a.sense][1]:'')]
   if(expect(c,a))bits.push(expect(c,a))
   if(!present(c,a))bits.push('The trail has gone cold. Try the local list again.')
@@ -283,7 +287,7 @@ function handling(c,add,a,m){
     c.log('A dot of bright case paint where it will hardly show. '+b.name+' goes back exactly where you found it. Next time you will know the trail.')
     release(f)
   })
-  else if((b.last||0)<c.day)add('sight','Report '+b.name+' again',{group:'Field work',hint:'Compare numbers and behaviour without taking a catch. A report in a new season can establish a family.'},()=>{
+  else if(t.marked&&(b.last||0)<c.day)add('sight','Report '+b.name+' again',{group:'Field work',hint:'Compare numbers and behaviour without taking a catch. A report in a new season can establish a family.'},()=>{
     const p=l.pop[a.i],s=weather(c,a.home).season,young=m===1||s!==b.lastSeason&&p>=3
     let text=p>b.population?'A long line of prints from the same kind of animal. There were fewer of them the last time.':p<b.population?'You can walk the whole trail now before you cross a second trail.':'The same little turn just before the last patch of cover. You could almost do it with your eyes shut.'
     if(young){
@@ -306,17 +310,30 @@ function handling(c,add,a,m){
   if(!f.carrier&&f.parkOpen){
     const calm=c.rank('heart')+c.trait('speech')>=3||t.alert<=1
     add('catch','Bring a pair to the park',{group:'Field work',disabled:protectedNow||(!calm?'Wait for alarm 1 or lower.':stock(f,a)<3?'Need at least 3 stock.':''),
-      hint:'Lose one wild stock and gain two animals with the local trait. Rehouse or release before collecting more.'},()=>{
-      l.pop[a.i]--;f.carrier={id:a.id,form:t.form,n:2}
+      hint:'Lose two wild stock. '+(t.marked?b.name+' will travel with a mate. ':'')+'Rehouse or release before collecting more.'},()=>{
+      l.pop[a.i]-=2;f.carrier={id:a.id,form:t.form,n:2}
+      if(t.marked){b.away=true;f.carrier.named=b.name}
       c.log('The keeper kneels by the small travelling crate with a screen of branches until the breathing inside slows. Bring the pair to the park in Hartwood.')
       release(f)
     })
   }
   const money=2+a.size+(stock(f,a)<=3?3:0)
-  add('trap','Sell a catch to the dealers',{group:'Field work',disabled:protectedNow,hint:money+' coin and '+c.item(a.drop).name+'. Lose up to 2 stock. Raise pressure. Can cause local extinction.'},()=>{
+  const mother=t.marked&&a.id==='fen11'&&!f.orphaned&&['river','search','choice','time'].includes(f.story.mother)
+  add('trap',t.marked?'Sell '+b.name+' to the dealers':'Sell a catch to the dealers',{group:'Field work',disabled:protectedNow,hint:(mother?'Arlet’s otters will lose their mother. ':t.marked?'Permanently ends this marked animal’s record. ':'')+money+' coin and '+c.item(a.drop).name+'. Lose up to 2 stock. Raise pressure. Can cause local extinction.'},()=>{
     l.hunt=clip(l.hunt+2,5);l.pop[a.i]=clip(l.pop[a.i]-2)
     f.sales++;c.give('coin',money);c.give(a.drop)
     c.log('The buyer turns the animal over twice and offers '+money+' coin. There is a soft wet sound from inside the bag. You find a second trace in the jaws of the trap.')
+    if(t.marked){
+      b.sold=b.name+' · marked day '+b.first+', sold day '+c.day+'.'
+      if(mother){
+        f.orphaned=b.name
+        if(f.story.mother==='time')f.story.mother='choice'
+        c.log('You remember the little prints beside hers on the sill. Arlet will need help raising the young.')
+      }
+      delete b.tag
+      if(f.tags[a.home]===a.id)delete f.tags[a.home]
+      c.log('The man with the scales scrapes off the spot of paint with his thumbnail. You write a final line in the book. '+b.sold)
+    }
     if(!l.pop[a.i]){c.log('You come back to check the trail in the morning. No second set of tracks.');f.lost++}
     release(f)
   })

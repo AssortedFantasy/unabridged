@@ -14,7 +14,7 @@ const limit=p=>p.loft?24:14
 const rank=(c,k)=>Math.floor(c.rank(k))
 const foodnames={rot:'litter',live:'live prey',carrion:'scraps',scraps:'table scraps',leaf:'leaves',pollen:'nectar',seed:'seeds'}
 const types={brush:['Brush piles','Small animals can hide from larger ones.'],water:['Water garden','Adds 2 water and shelter from heat.'],stage:['Viewing gallery','More visitors. Nervous animals need screening.'],bank:['Nesting bank','Breeding pairs have an extra youngster if space permits.']}
-const identity=q=>animals[q.id].name+' ×'+q.n+' · '+forms[q.form]
+const identity=q=>animals[q.id].name+' ×'+q.n+' · '+forms[q.form]+(q.named?' · '+q.named:'')
 const home=(c,q)=>c.place(animals[q.id].home).name
 const description=(p,i)=>corners[i]+' · '+(p.open?(p.stock.length?p.stock.map(identity).join(' / '):'empty'):'unbuilt')
 const parkland=p=>({water:clip(p.water+(p.feature==='water'?2:0)),cover:p.cover,soil:6})
@@ -50,7 +50,11 @@ function compatible(p,q){
 }
 function insert(p,q){
   const found=p.stock.find(o=>o.id===q.id)
-  if(found){found.n+=q.n;if(q.form&&found.form!==q.form)found.form=q.form}
+  if(found){
+    found.n+=q.n
+    if(q.named)found.named=q.named
+    if(q.form&&found.form!==q.form)found.form=q.form
+  }
   else p.stock.push({...q})
 }
 const overview=f=>f.pens.filter(p=>p.open).length+' enclosures · '+f.pens.reduce((s,p)=>s+members(p),0)+' animals · '+size(f.breeds)+' species bred · '+f.guests+' visitors.'
@@ -60,7 +64,7 @@ export function parkScene(c){
   if(f.carrier)a.push('Carrier · '+identity(f.carrier)+'. Needs '+animals[f.carrier.id].size*f.carrier.n+' space.')
   if(f.parkPage==='yards')a.push(f.pens.map(description).join('\n'))
   else if(f.parkPage==='open')a.push('Open one day at a time. Keepers handle the intervals. Fit 6+ and a fed pair to breed. Food trays cover every enclosure on the next open day. Plants and litter suffice for browsers if cover is at least 3.','Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),f.daybook||'No public days yet.')
-  else if(f.parkPage==='loans')a.push('Borrow pairs of species you have studied and marked. No wild animals are removed. Find the right page of the registry with the arrows.')
+  else if(f.parkPage==='loans')a.push('Borrow a studied species with a mark, a photograph of quality 5+ or a live capture at the Long Kennel. No wild animals are removed.')
   else if(p.open){
     a.push(current(p,i))
     for(const q of p.stock){
@@ -144,18 +148,33 @@ function design(c,add,p){
     })
   }
 }
+// A wild pair costs two stock and returns two. A loan or park birth
+// contributes new stock. An individual mark travels with the group until
+// the first release, including when we combine groups or send a crate home.
+function returnAnimals(c,q,n){
+  const f=c.f,a=animals[q.id],l=f.land[a.home],empty=!l.pop[a.i]
+  l.pop[a.i]=clip(l.pop[a.i]+n);l.form[a.i]=q.form
+  if(empty)c.mark('return','Restored a lost population')
+  if(q.named){
+    const b=f.book[q.id]
+    delete b.away
+    f.tags[a.home]=q.id
+    b.last=c.day
+    b.notes=['Day '+c.day+' · released from the park.',...b.notes||[]].slice(0,3)
+    c.log('Maia reads the name off the crate. “'+q.named+'.” Out goes the animal with the little fleck of paint.')
+    delete q.named
+  }
+}
 function handle(c,add,p,q,j){
   const f=c.f,a=animals[q.id]
   if(!f.carrier)add('move'+j,'Move '+a.name,{group:'Rehouse',hours:0,hint:'Load the whole group to relocate.'},()=>{
     f.carrier={...q};p.stock.splice(j,1);c.log('Maia closes both gates before you open the carrier.')
   })
-  add('free'+j,'Release '+a.name,{group:'Return to the wild',hint:'Reinforce '+home(c,q)+' stock by one. Leave the remaining animals. Transfer the park trait.'},()=>{
-    const l=f.land[a.home],empty=!l.pop[a.i]
-    l.pop[a.i]=clip(l.pop[a.i]+1);l.form[a.i]=q.form
+  add('free'+j,'Release '+(q.named||a.name),{group:'Return to the wild',hint:'Reinforce '+home(c,q)+' stock by one. Leave the remaining animals. Transfer the park trait.'},()=>{
+    returnAnimals(c,q,1)
     q.n--
     if(!q.n)p.stock.splice(j,1)
     c.log('The ranger takes the parcel by the long road to '+home(c,q)+'. A few days later you receive a note in the empty basket. “Went straight to water.”')
-    if(empty)c.mark('return','Restored a lost population')
     if(f.breeds[a.id]){
       f.releases++
       if(f.releases>=3)c.mark('nursery','Returned three animals from breeding groups to the wild')
@@ -197,8 +216,8 @@ export function park(c,add){
   if(!f.carrier)page('loans','Review the loan book','loans')
   if(f.carrier){
     add('sendBack','Send carrier to the wild',{group:'Carrier',hint:'Return all animals to the home population.'},()=>{
-      const q=f.carrier,a=animals[q.id],l=f.land[a.home]
-      l.pop[a.i]=clip(l.pop[a.i]+q.n);l.form[a.i]=q.form;f.carrier=null;c.log('The return crate goes out on the evening cart.')
+      returnAnimals(c,f.carrier,f.carrier.n)
+      f.carrier=null;c.log('The return crate goes out on the evening cart.')
     })
   }
   if(!p.open){

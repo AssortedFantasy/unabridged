@@ -30,6 +30,8 @@ Every landscape has four pages of animals and sometimes a visiting flock. Select
 
 Study to learn a species. After studying, look for a second set of tracks and follow the other animal to record a relationship. Marking and releasing lets you name an individual and start closer next time. On a later day, close to 1 again and report a new sighting. The local file keeps recent reports, forms, behaviours and links to other animals.
 
+Selling a marked animal ends its record. The sale stays in the file and you can name a new animal. With at least 3 stock you can follow an unmarked animal instead, giving up the closer start.
+
 ### Drawings and photographs
 
 Drawing works without supplies. Close range, a study, lore, focus and a still subject help. Collect a trace for a physical exhibit without removing the animal.
@@ -56,7 +58,9 @@ Choose **Manage the habitat** on the main field page to inspect counts, food lin
 
 ### The keeper’s ground
 
-Visit the park once before trying to collect a live pair. Outside refuges, study a species with stock 3+ and approach to 1. Calm the animal to alarm 1 or less, or have heart and speech totalling 3. Transport takes one wild stock. You can carry one group at a time.
+Visit the park once before trying to collect a live pair. Outside refuges, study a species with stock 3+ and approach to 1. Calm the animal to alarm 1 or less, or have heart and speech totalling 3. Transport takes two wild stock. You can carry one group at a time.
+
+If you followed a marked animal, look for its name on the carrier and in the yard. While the keepers have it, you can still study other members of the species. The named animal goes home first when you release from that group.
 
 The loan book offers pairs of studied animals you have marked or photographed at quality 5 or better. A ranger loan costs 3 coin. Return groups through the carrier or release one individual at a time from an enclosure.
 
@@ -92,7 +96,7 @@ Open files here before seeking local encounters. Return to the main field list a
 
 - **Behind the henhouse.** Study Hartwood’s Sloe mouse and Red lace fox, compare the sill and find the boy on Brackenford Green. Return to Sella. A low shutter can preserve his confidence. Working off the rent gives a hide. A rewritten tenancy supports seed eaters. Blaming the fox costs two fox stock and closes the investigation early.
 - **Two names in the charge book.** Examine wire at Houndfell, draw or photograph the Wall fox and compare the fence at Saint Orra’s Keep. Defending Kit can secure a refuge or teach patrols to reduce pressure faster. The estate’s settlement pays 12 coin but raises Houndfell pressure to 5.
-- **A returning mother.** Mark the Fen otter, compare the mark and go to Orr Ferry. A Blue river dog trace can save a search. Otherwise study the Tar leech or Arch beaver. Settle the family, wait two midnights and collect Arlet’s boots.
+- **A returning mother.** Mark the Fen otter, compare the mark and go to Orr Ferry. A Blue river dog trace can save a search. Otherwise study the Tar leech or Arch beaver. Settle the family, wait two midnights and collect Arlet’s boots. Release the mother if you took her to the park. If you sold her after identifying her, bring two fish to Candle Fen or help feed the pups overnight. After two midnights Arlet stays on to tend the fen for two care and keeps her boots.
 - **The eggs under the light.** Meet Catt in the Pale Reach. Bring a Mirror owl photograph worth 4+, or a study plus any illustration. Publishing directions gives money at a cost to wildlife. Withhold the bearings and get two museum commissions or five relationships for a protected ledge and a Lampman’s screen.
 - **The railway for little things.** Link Hartwood, Candle Fen, Orr Ferry and Shingle Bay. At the ferry start a three-night count. On at least one night the combined stock of the first four species at each stop must reach eight. Check the trays at Shingle Bay. You can repair the weakest habitat and retry.
 
