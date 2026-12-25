@@ -1,3 +1,4 @@
+import {extra,fish,stalk,counter,strikeBack,watch} from './depth.mjs'
 import {buyout,contracts,seat,book,markName,join,balance,means,free,collateral,num,inputs,valueInput,record,say,
   next,sign,cap,exposure,maintenance,need,intrinsic,series,reference,draw,sample,portName,short,company,yard} from './model.mjs'
 import {disturbance} from '../exchange/world.mjs'
@@ -12,7 +13,7 @@ const moves=[
   ['A dressmaker cuts a sample bale and finds the centre still white.','They are laying a blue carpet the whole way up the stairs.'],
   ['The wreckers bring in a chest of working movements.','The sailing lists go up. Every cabin needs a new clock.']
 ]
-const fee=(c,n)=>Math.max(0,Math.ceil(n/12)+means(c).fee-Number(c.job==='barter'))
+const fee=(c,n,v=seat(c))=>Math.max(0,Math.ceil(n/12)+means(c).fee-Number(c.job==='barter'))+extra(v,n)
 const quantity=(c,add)=>{
   const f=c.f
   add('size','Set contracts · '+f.qty,{hours:0,group:'Ticket',input:inputs('Units from 1 to 10,000',f.qty),hint:'Used for futures, warrants and physical orders. Paper volume above 10,000 needs several tickets.'},answer=>{
@@ -57,13 +58,14 @@ export function tickerText(c){
     (v.hit?'Countermove '+sign(v.hit)+' at the next bell. ':'')+
     '\n\n'+pos(v)+(v.owned?' · open gain '+sign(v.total)+' · stop '+(v.stop||'off')+' · take '+(v.take||'off'):'')+sensitivity+
     '\nTicket '+num(f.qty)+' × '+v.mark+' = '+num(f.qty*v.mark)+' · margin rate 1/'+f.ratio+' · free '+num(free(f))+
+    '\nPaper dealt this bell '+num(v.volume)+' · above 30 pays a rising block charge. '+(v.watch?watch(v)+' '+v.watch.risk+'% chance.':'Rivals notice net exposure of '+fish(c)+' units.')+
     '\nOrders execute at this print. Stops close at the first qualifying later print. They cannot cap a gap.'
 }
 function valid(c,v,n){
   const f=c.f
   if(v.owned*n<0)return 'Close the opposite position first'
   if(Math.abs(v.owned+n)>1000000)return 'Million-unit line limit'
-  const amount=fee(c,Math.abs(n))
+  const amount=fee(c,Math.abs(n),v)
   const margin=Math.ceil((exposure(f)+Math.abs(n)*v.mark)/f.ratio)-Math.ceil(exposure(f)/f.ratio)
   if(f.cash<amount)return 'Need '+amount+' cash for the slip'
   if(free(f)<amount+margin)return 'Need '+num(margin+amount)+' free including fees'
@@ -71,17 +73,17 @@ function valid(c,v,n){
 }
 function take(c,i,n){
   const f=c.f,v=f.lines[i]
-  const charge=fee(c,Math.abs(n))
+  const charge=fee(c,Math.abs(n),v)
   if(!v.owned){v.total=0;v.basis=v.mark}
-  v.owned+=n
+  v.owned+=n; v.volume+=Math.abs(n); stalk(c,i)
   f.cash-=charge;f.fees+=charge; f.activity+=Math.abs(n)*v.mark
   say(c,markName(i)+' · '+pos(v)+' at '+v.mark+' · ticket −'+charge+'.')
 }
 function close(c,i,n,why){
   const f=c.f,v=f.lines[i]
-  const charge=fee(c,n)
+  const charge=fee(c,n,v)
   f.fees+=charge;f.cash-=charge
-  v.owned-=Math.sign(v.owned)*n
+  v.volume+=n;v.owned-=Math.sign(v.owned)*n
   if(!v.owned){v.stop=0;v.take=0;v.basis=0}
   say(c,why+' · '+n+' '+markName(i)+' off at '+v.mark+' · fee '+charge+'.')
 }
@@ -110,6 +112,7 @@ export function ticker(c,add){
     for(const n of new Set([Math.min(total,f.qty),total]))add(n===total?'close':'reduce','Close '+num(n),{hours:0,group:'Ticket',hint:'Already marked to cash. Ticket fee '+fee(c,n)+'.'},()=>close(c,i,n,'Closed'))
   }
   conditions(c,add)
+  counter(c,add)
   for(const [key,label] of [['bids','Leave a resting order'],['warrants','Trade warrants'],['stock','Corner physical stock'],['rumour','Deal in bad paper'],['board','Other fixings']]){
     add(key,label,{hours:0,group:'Other desks'},()=>{
       f.page=key;c.log(['A stack of slips held down with a piece of lead.','The dealer brings the strikes up to the print.','You ask the runner how much of this stuff is real.','“Keep it down. I have a customer on the other side of that partition.”','The boy with the pole pushes a fresh row of figures into place.'][['bids','warrants','stock','rumour','board'].indexOf(key)])
@@ -163,15 +166,15 @@ export function warrants(c,add){
   })
   for(const [key,dir] of [['call',1],['put',-1]])for(const s of [1,-1]){
     const w=warrant(f,f.which,dir),n=s*f.qty,charge=(s>0?w.offer:Math.max(1,w.offer-2))*n
-    const reserve=s>0?0:Math.ceil(Math.abs(n)*w.strike*0.26)
+    const bulk=extra(v,Math.abs(n)),reserve=s>0?0:Math.ceil(Math.abs(n)*w.strike*0.26)
     const full=f.options.length>=(c.job==='folio'?7:6)
     add((s>0?'buy':'write')+key,(s>0?'Buy ':'Write ')+f.qty+' '+key+' at '+w.strike,{
-      group:'New warrants',hours:0,hint:(s>0?'Pay ':'Receive ')+Math.abs(charge)+' now.'+(reserve?' Post '+reserve+' margin. Unlimited call loss.':' No further liability.'),
-      disabled:full?'No room on the sheet':charge>f.cash?'Not enough cash':charge+reserve>free(f)?'Insufficient margin':''
+      group:'New warrants',hours:0,hint:(s>0?'Pay ':'Receive ')+Math.abs(charge)+' now. Additional block charge '+bulk+'.'+(reserve?' Post '+reserve+' margin. Unlimited call loss.':' No further liability.'),
+      disabled:full?'No room on the sheet':charge+bulk>f.cash?'Not enough cash':charge+bulk+reserve>free(f)?'Insufficient margin':''
     },()=>{
       f.options.push({...w,n,premium:charge,length:f.length})
-      f.cash-=charge
-      say(c,(s>0?'Bought ':'Wrote ')+key+' · cash '+sign(-charge)+' · strike '+w.strike+'.')
+      f.cash-=charge+bulk; f.fees+=bulk;v.volume+=Math.abs(n);stalk(c,f.which)
+      say(c,(s>0?'Bought ':'Wrote ')+key+' · cash '+sign(-charge-bulk)+' · strike '+w.strike+'.')
     })
   }
   for(const [j,w] of f.options.entries()){
@@ -211,9 +214,10 @@ export function strike(c){
     const carry=Math.trunc(v.last/4)
     const rumour=v.whisper
     const cartel=v.stack>=Math.max(2,ref.goal-(c.job==='join'?2:0))&&ref.on<2?Math.min(16,v.stack*2):0
-    const step=origin+random+swing+carry+rumour+cartel+v.hit
+    const step=origin+random+swing+carry+rumour+cartel+v.hit+strikeBack(c,i)
+    v.volume=0
     v.mark=cap(current+step,3,5*base)
-    v.trend=origin; v.last=v.mark-current
+    v.trend=origin||0; v.last=v.mark-current
     v.hit=rumour?-Math.trunc(rumour*0.8):0; v.whisper=0
     v.ticks.push(v.mark)
     if(v.ticks.length>8)v.ticks.shift()

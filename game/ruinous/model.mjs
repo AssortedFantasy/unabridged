@@ -37,7 +37,7 @@ export const contracts=[
 ].map(([title,p,k,base,label,info],i)=>({title,p,k,base,label,info,i}))
 export function security(i){
   return {mark:contracts[i].base,last:0,trend:0,ticks:[],owned:0,stop:0,take:0,
-    cap:0,hit:0,whisper:0,stack:0,carry:0,borrow:0,basis:0,total:0,call:0,top:0,bot:0}
+    volume:0,watch:null,hit:0,whisper:0,stack:0,carry:0,borrow:0,basis:0,total:0,call:0,top:0,bot:0}
 }
 export const markName=i=>contracts[i].label
 export const seat=(c,i=c.f.which)=>c.f.lines[i]
@@ -92,7 +92,7 @@ export const practices={
   oath:'Back a demand for payment without paying the clerk.'
 }
 export const prior={
-  field:['I know that hook. If you had anything to reap with it you wouldn’t be here.','The grain clerk gives you one free corner order every four bells.'],
+  field:['I know that hook. If you had anything to reap with it you wouldn’t be here.','The grain clerk gives you one handling waiver every four bells.'],
   mill:['I saw you mend a bearing with a tin cup. I’ll lend against a workshop you can keep running.','A pledged workplace counts an extra 12.'],
   court:['I paid for the music. I can still hear you above the plates. Let me see what rate I can get.','One percentage point off all new interest.'],
   cell:['You recognise the weight on my desk. Yes, I bought it from the clerk who took your place.','Counterfeit receipts bring 10 more. All audits gain 5 percentage points.'],
@@ -135,8 +135,8 @@ export const need=f=>Math.ceil(exposure(f)/f.ratio)+writer(f)
 export const collateral=f=>f.cash+stake(f)+shares(f)-outstanding(f)
 export const free=f=>collateral(f)-need(f)
 export const drawable=f=>Math.max(0,Math.min(f.cash,free(f),f.cash-f.note-need(f)))
-export const paperValue=f=>f.cash+stake(f)+shares(f)*2+f.options.reduce((n,w)=>n+w.n*intrinsic(w,f.lines[w.i]),0)-f.note-f.arrears
-export const active=f=>!!(f.note||f.liens.length||f.options.length||f.dirt.length||f.bids.length||f.debts.length||f.lines.some(v=>v.owned||v.stack||v.borrow)||f.trusts.some(t=>t.stock))
+export const paperValue=f=>f.cash+stake(f)+f.trusts.reduce((n,v)=>n+v.stock*v.price,0)+f.options.reduce((n,w)=>n+w.n*intrinsic(w,f.lines[w.i]),0)-f.note-f.arrears
+export const active=f=>!!(f.note||f.liens.length||f.options.length||f.dirt.length||f.bids.length||f.debts.length||f.lines.some(v=>v.owned||v.stack||v.borrow||v.watch)||f.trusts.some(t=>t.stock))
 export function balance(c){
   const f=c.f
   return join(['Cash '+num(f.cash),'cover '+num(collateral(f)),'maintenance '+num(maintenance(f)),'loan '+num(f.note),f.arrears?'in collections '+num(f.arrears):null,f.warning?'CALL AT NEXT BELL':null])
