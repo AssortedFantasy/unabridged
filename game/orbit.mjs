@@ -8,14 +8,19 @@ import war from './orbit/war.mjs'
 import outer from './orbit/outer.mjs'
 import riders from './orbit/riders.mjs'
 import forge from './orbit/forge.mjs'
-const campaigns=[neighbours,fever,exchange,war,outer,riders,forge]
+import lo from './orbit/lo.mjs'
+const campaigns=[neighbours,fever,exchange,war,outer,riders,forge,lo]
 const places={},items={}
 for(const p of campaigns){Object.assign(places,p.places);Object.assign(items,p.items)}
 export default {
   id:'orbit',title:'The Inshore Stars',places,items,needs:['void','tide'],
   guide:{at:'quay',text:'After meeting the ocean of Lilt, finding the dark nursery or saving the lost day, look under the ferry for the first arrivals from March.'},
   init:()=>Object.assign({},...campaigns.map(p=>p.init?.())),
-  bonuses:c=>fever.bonuses(c),
+  bonuses(c){
+    const b=lo.bonuses(c)
+    for(const [k,n] of Object.entries(fever.bonuses(c)||{}))b[k]=(b[k]||0)+n
+    return b
+  },
   actions(c,add){for(const p of campaigns)p.actions(c,add)},
   scene(c){return campaigns.map(p=>p.scene?.(c)).filter(Boolean).join('\n\n')},
   journal(c){
