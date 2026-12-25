@@ -62,7 +62,7 @@ function hours(c,n){
   const hand=Math.min(4,Math.floor((c.rank('craft')+c.trait('focus'))/3))
   return Math.max(1,n-hand)
 }
-const sub=['cut','forms','supply','finish','fit']
+const sub=['cut','forms','supply','finish']
 export const benchPages=['board','plate','parts','patterns','folio','rack','bin','method',...sub]
 export function benchScene(c){
   const f=c.f,r=f.rig,p=f.pick
@@ -263,4 +263,3 @@ export function benchActions(c,add){
   go('patterns','Pattern book','Ten working examples.','','Drawings')
   go('folio','My six pages','Copy, replace or recall your own designs.','','Drawings')
 }
-

@@ -7,7 +7,7 @@ import {active,open,pages,turns} from './bench.mjs'
 import {stations,title,prove,badge,details,forms} from './model.mjs'
 import {basket} from './stock.mjs'
 export const siteInit=()=>({yards:{},focus:'',remote:'',shift:false,power:0,patrons:{},dest:'',day:0,link:'',satchel:{}})
-const publicStops=new Set(('inn green market quay coast woods pass fen mine ruin free vine high sun fell under court sky still clock rim jade steppe frost red glass spire ink bone orchard veil brass oxYard oxRift oxFens oxStep oxMill oxCouncil oxLine oxHorn wrBench wrWheel wrLoft').split(' '))
+const publicStops=new Set(('inn green market quay coast woods pass fen mine ruin free vine high sun fell under court sky still clock rim jade steppe frost red glass spire ink bone orchard veil brass oxYard oxRift oxFens oxStep oxMill oxCouncil oxLine oxHorn wrBench wrWheel').split(' '))
 const streams=new Set('quay coast fen mine free under still jade rim bone ink oxStep oxFens wrWheel'.split(' '))
 const highGround=new Set('high pass sky steppe spire frost wind red oxHorn'.split(' '))
 const foundry=new Set('mine red brass oxMill under'.split(' '))
@@ -82,7 +82,7 @@ export function siteScene(c){
     return title(r)+' · '+badge(m)+'. '+stations[m.kind][1]+' '+boon(m)+'\n\n'+(m.kind==='road'&&!publicStops.has(c.at)?'This is a private road. Carriers cannot take passengers here. ':'')+'The crew supplies its own foundations. Recover the machine later at this spot. Unused turns are lost on removal.'
   }
   if(f.page==='places')return rigCount(f)+' installations in '+towns(f).length+' places. '+(works(c,'signal')?'The watch can call any other beacon.':'Install a beacon to call distant works.')+' Local benefits apply automatically. Faster shifts are optional.'
-  if(f.page==='lines')return 'A coach runs between public carriage stops. A trip draws two turns from each end. Two grade 2 or better stops make a one-hour express.'
+  if(f.page==='lines')return 'A coach runs between public carriage stops. A trip draws two turns from each end. A freight road covers the far end. Two grade 2 or better stops make a one-hour express.'
   if(f.page==='dispatch'||f.page==='remote')return 'Signal crews can divert stored turns at a distant site into a shipment to you. The home beacon spends 2 turns per shipment. Goods come from the far site, never from your own bag.'
   if(f.page==='charter')return 'Faster shifts '+(f.shift?'on':'off')+'. Local works offer help with named chores only. A fast shift uses one turn at its source. Other services stay available.'
   if(f.page==='shaft')return 'Join bearings on the common shaft. Move 3 turns from '+stations[f.focus][0]+' to another work here. A side pulley at either end transmits all 3. Plain belts lose 1.'
@@ -187,7 +187,7 @@ export function siteActions(c,add){
     const m=prove(r)
     a('anchor','Commission '+stations[m.kind][0],boon(m),()=>{
       const set=f.yards[at]??=[]
-      const z={kind:m.kind,rig:f.pack.shift(),grade:m.grade,bank:3,hour:c.hour,skin:m.skin,drive:m.drive,addon:m.addon,shine:m.shine}
+      const z={kind:m.kind,rig:f.pack.shift(),grade:m.grade,bank:3,hour:c.hour,skin:m.skin,drive:m.drive,addon:m.addon||null,shine:m.shine}
       set.push(z);f.focus=m.kind
       c.mark('install'+m.kind,'Built a '+stations[m.kind][0].toLowerCase())
       if(set.length===3)c.mark('shaft','Established a three-machine yard')
@@ -234,11 +234,11 @@ export function siteActions(c,add){
     const view=pages(others,f)
     if(!view.list.length)a('notice','Where are the carriers?','',()=>c.log('Set up a road wheel or walking shoe on two public roads. Private halls do not take coaches.'))
     for(const k of view.list){
-      const dest=yard(f,k,'road'),t=src.grade+dest.grade
-      a('coach'+k,'Coach to '+c.place(k).name,display(c,dest,k)+' · 2 turns at each end.',()=>{
-        change(c,src,-2);change(c,dest,-2,k);f.openAt='';f.page='desk';c.move(k)
+      const dest=yard(f,k,'road'),t=src.grade+dest.grade,far=c.done('fleet:road')?0:2
+      a('coach'+k,'Coach to '+c.place(k).name,display(c,dest,k)+(far?' · 2 turns at each end.':' · 2 turns here, freight pays there.'),()=>{
+        change(c,src,-2);change(c,dest,-far,k);f.openAt='';f.page='desk';c.move(k)
         c.log('The carrier hands you a blanket for your knees. At '+c.place(k).name+' you give it back, folded in four.')
-      },'Carrier',{hours:Math.min(src.grade,dest.grade)>=2?1:region(at)===region(k)||t>=4?2:3,disabled:energy(c,src)<2||energy(c,dest,k)<2?'Each end needs 2 turns.':''})
+      },'Carrier',{hours:Math.min(src.grade,dest.grade)>=2?1:region(at)===region(k)||t>=4?2:3,disabled:energy(c,src)<2||energy(c,dest,k)<far?'Insufficient turns at a stop.':''})
     }
     turns(c,add,view)
     return

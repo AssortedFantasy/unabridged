@@ -1,0 +1,35 @@
+const play=(...parts)=>parts.flat(Infinity).join(' ').trim().split(/\s+/).map(s=>s.startsWith('@')?'go:'+s.slice(1):s.startsWith('.')?s.slice(1):s.includes(':')?s:'wright:'+s)
+const start='@green @wrBench join'
+const press='part1 forms formpedal fit'
+const again=(i,k)=>'requests client'+i+' deliver .rest .rest reply'+k+' desk'
+const city='@market @quay @free @spire @brass'
+const toMarket='@green @market'
+const handover='board build @green open '+again(0,0)
+const several=(n,s)=>Array(n).fill(s)
+const load=[start,several(9,'sweep'),handover,several(7,'.spin'),several(6,'.bake')]
+const clientRuns=[
+  '@market buy:ore buy:iron buy:salt buy:salt buy:rope buy:rope buy:ink',
+  'open patterns plan4 build',again(3,0),
+  '@quay open patterns plan2 build',again(1,0),
+  '@free open patterns plan6 build',again(6,1),
+  '@quay @market @green @wrBench @wrWheel patterns plan1 build',again(2,0)
+]
+const trial='mill father clue0 clue1 clue2 clue3 clue4 bell bell pin pin catch replay testify desk patterns plan0 '+press+' build mill lock lease .rest .rest .rest return'
+const extended=[
+  '@wrBench sweep sweep sweep @green @market @pass @mine open patterns plan0 part2 formlow fit part5 formstrut fit build',again(4,1),
+  '@pass @market @quay @coast open patterns plan3 part0 finish dressoil fit part1 finish dressoil fit build',again(5,0),
+  '@quay @market buy:salt buy:gem buy:gem @pass @mine @under open patterns plan8 part5 forms formpad supply stockcloth fit build',again(7,1),
+  '@mine @pass @market @green @wrBench sweep sweep sweep sweep @green .spin .spin @vine @orchard open patterns plan7',press,'part4 finish dresslap fit build',again(8,0),
+  '@vine @free @spire @brass open patterns plan0',press,'part0 finish dressquiet fit part4 forms cycle formrunner fit part5 formstrut fit build',again(9,1)
+]
+export default [
+  {name:'Ten families, the accident and a new lease',steps:play(load,clientRuns,trial,extended),check:c=>c.has('wrBook')&&c.has('wrHand')&&c.done('wright:testify')&&c.done('wright:lease')},
+  {name:'An interchangeable frame',steps:play(start,'board parts cut0 board folio record4 board plate prove board build rack strip parts bin copy0p0 build gear mount straptool wear:wrBlock'),check:c=>c.wears('wrBlock')&&c.trait('focus')>=1&&c.trait('craft')>=1&&!c.has('wood')},
+  {name:'Coaches and accelerated shifts',steps:play(start,several(4,'sweep'),'board build install anchor site charter help @green @woods open patterns plan0 build install anchor .wood .wood desk patterns plan3 build install anchor @green open patterns plan3 build install anchor lines coachwoods'),check:c=>c.at==='woods'&&c.f.yards.woods.length===2&&c.f.shift},
+  {name:'Fitted pair and recovery',steps:play(start,'sweep sweep board build gear mount strapcharm wear:wrBrooch desk board build gear mount straphead wear:wrCrown desk gear wearablehead detach desk rack strip desk bin scrap0'),check:c=>c.wears('wrBrooch')&&!c.has('wrCrown')&&c.count('wood')===2&&c.trait('luck')>=1},
+  {name:'Beacon goods',steps:play(start,several(4,'sweep'),'@green .bake .bake @market buy:iron buy:ore buy:iron buy:ore open patterns plan1 build install anchor wind @green open board build install anchor dispatch surveymarket callsignal'),check:c=>c.count('ink')===2&&c.done('wright:dispatch')},
+  {name:'Commission an instrument room',steps:play(start,'@green .bake @market buy:rope buy:rope buy:salt buy:salt open patterns plan4 build install anchor teach wind desk patterns plan9 plate'),check:c=>c.f.afterlight&&c.trait('lore')>=1},
+]
+
+
+
