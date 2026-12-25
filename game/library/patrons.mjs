@@ -45,7 +45,7 @@ export const buyers={
   },
   play:{
     mark:'laugh',name:'Turn Bird’s account over to the censor',rate:30,
-    pitch:'A young critic in soft black cuffs has put together a list of villages to which a touring company should no longer be admitted. “We prefer to deal with the man who owns a thing. If there isn’t one we shall have to continue buying all the tickets for every damned performance.”',
+    pitch:'A young critic in soft black cuffs has put together a list of villages to which a touring company should no longer be admitted. “We prefer to deal with the man who owns a thing. If there isn’t one we shall have to continue buying all the tickets for every damned performance.”\n\nOn tour the censor will offer eight extra coin for a successful show with the middle scene cut.',
     deal:'Two men in grey cotton come to measure the boards and attend a single presentation. They have little pans of fresh whitewash on the ground between their knees. Wherever Bird rises to put a point to the audience they cover the place the shadow comes back to with a quick, smooth flick of the brush.',
     view:'In the empty theatre a turn of the light makes the shape of a man clench and unclench like a fist in a narrow crack in the floor.',
     work:'Cut a play to order',take:10,

@@ -195,10 +195,10 @@ const cases = {
     fact:0,
     answer:'Bird in Hand signed the play at least three centuries ago. They were the shadow of an actor. When the company went bust at the Wick they bought the theatre in Lorn and have been living ever since in the black paint on the boards.',
     versions:[
-      ['stage','Pay the shadow in lamplight','In Lorn, put on a shadow show once a day for 7 coin and ink.',
+      ['stage','Pay the shadow in lamplight','In Lorn, put on a shadow show once a day for 7 coin and ink. Bird can double a line on tour.',
         'Three hundred years in arrears. They agree to take payment in the form of a bright light burning at all hours on an empty stage. On the first night the new company of one performs a work in six acts called The Moth.',
         'Play opposite Bird','The play calls for a duel between a shadow and the man who cast it. You do surprisingly well until the death scene. The shadow rises to bow, and you have no way of getting up.',{coin:7,ink:1},'blade'],
-      ['mask','Buy the shadow a seat at court','In Lorn, impersonate a courtier once a day for 10 coin.',
+      ['mask','Buy the shadow a seat at court','In Lorn, impersonate a courtier once a day for 10 coin. Bird can rearrange the audience on tour.',
         'Bird in Hand lifts themself from the boards like a piece of skin off hot milk. The usher to the royal box cuts a hole in the curtain for them. With a member of the company in the Last Court itself, there is a sudden improvement in the accuracy of the satires.',
         'Play the king’s double','On your cue you turn the young face of the royal penny towards the audience. Bird feeds you lines from the day’s proceedings until all seven stairs are full and a guard begs you to let the king go home.',{coin:10},'guile']
     ],
@@ -392,15 +392,19 @@ function pin(c,id,n,i) {
     c.log('Tib’s three ruled lines are full. '+cases[id].answer+'\n\nDecide which edition to print in the West Bank Library.')
   }
 }
+function registerRead(c,id,i){
+  const f=c.f
+  if(!f.read.includes(key(id,i)))f.read.push(key(id,i))
+  if(f.read.length===topics.length*shelves.length && c.mark('reader','Read the entire West Bank collection')){
+    c.give('ink',3)
+    c.log(c.at===hall?'Tib writes your name across the foot of the catalogue. There’s a small drawing there of somebody asleep on a book. On the desk, a present of three horns of ink.':'On the last page your name appears in Tib’s hand. The book shuts with some difficulty. There are three little horns of ink in the spine.')
+  }
+}
 function inspect(c,id,i){
   const f=c.f, [fact,title,by,text,note]=page(cases[id],i)
   f.open=i
   f.active=id
-  if(!f.read.includes(key(id,i)))f.read.push(key(id,i))
-  if(f.read.length===topics.length*shelves.length && c.mark('reader','Read the entire West Bank collection')){
-    c.give('ink',3)
-    c.log('Tib writes your name across the foot of the catalogue. There’s a small drawing there of somebody asleep on a book. On the desk, a present of three horns of ink.')
-  }
+  registerRead(c,id,i)
   const shown=f.refuted.includes(key(id,i))||f.pins[id]?.[fact]===i
   c.log(title+' · '+by+'\n\n'+text+(shown?'\n\nIn pencil — '+note:''))
 }
@@ -513,7 +517,10 @@ function actions(c,add){
     const i=f.shelf
     for(const id of topics){
       const [,name,by,text]=page(cases[id],i)
-      if(loan)menu('loan'+key(id,i),name,()=>c.log(name+' · '+by+'\n\n'+text),by,shelves[i])
+      if(loan)menu('loan'+key(id,i),name+badge(f,id,i),()=>{
+        registerRead(c,id,i)
+        c.log(name+' · '+by+'\n\n'+text)
+      },by,shelves[i])
       else book(id,i,shelves[i])
     }
     for(const [n,name] of shelves.entries())if(i!==n)menu('shelf'+n,name,()=>{
@@ -646,6 +653,12 @@ export default {
     if(pending.length)return pending.join(' ')
   },
   tests:[
+    {name:'Finish reading at the inn',steps:[library,
+      ['well7','pear0','dog1','bowl2','play6','nest4'].map((k,i)=>[
+        i?act('desk'):[],letter(k.slice(0,-1)),act('read'+k),act('reject'),act('mount'+k)]),
+      act('folio'),act('finish'),route('still under fen woods green inn'),act('loan'),
+      shelves.flatMap((_,i)=>[i?[act('shelf'+i)]:[],topics.map(id=>act('loan'+key(id,i)))])],
+      check:c=>c.done('library:reader')&&c.count('ink')===3&&c.f.active==='nest'&&c.f.read.length===48},
     ...issueTests,
     ...topics.map(id=>({
       name:'Monopoly · '+id,steps:[library,letter(id),[0,1,2].map(n=>[

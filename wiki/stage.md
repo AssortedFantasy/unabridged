@@ -40,6 +40,14 @@ The [Orr Ferry survey](atlas.md) covers several venues. The [theft of faces](hei
 
 ## Spoilers
 
+### The Second Face
+
+After delivery of the [West Bank Library](library.md) report on Bird in Hand, look for a new choice on stage.
+
+- Pay Bird in lamplight to add the previous delivery to a line once per show. Both moods of a combined delivery carry over. You pay one oil outside Lorn.
+- Give Bird a seat at court to exchange the remaining tastes of the boxes with the pit or gods once per show. Existing favour and targets stay put.
+- Sell to the censor for an offer before line three. Skip the middle pair for no favour or breath cost and still win two rows for 8 extra coin. The offer excludes public hearings and committee minutes. Take it before setting up the next delivery.
+
 ### Friends and residents
 
 Win your partner’s row in the right town to unlock a once-per-show trick.

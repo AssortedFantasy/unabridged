@@ -35,7 +35,7 @@ The middle column lists sources in question order. Rewards are available once pe
 | Second Face, Free City of Lorn | The Second Face, The performers v. the dark, To my excellent friend in exile | Stage pays 7 coin and ink. Court pays 10 coin. |
 | Blue Stair | In respect of the noise, Candling the great eggs, Directions to a stranger | Freight pays 6 coin and iron. Free flock gives instant trips to Brackenford Green or Stillwater. |
 
-Printing all six earns a gem. Reading all 48 books earns three horns of ink.
+Printing all six earns a gem. Reading all 48 books earns three horns of ink. The choice about Bird also changes what you can do during a performance of [the Borrowed Ladder](stage.md).
 
 ### Exclusive rights
 
@@ -54,6 +54,6 @@ After a sale, wait twelve hours for delivery as usual. The job pays once per day
 
 Challenge a dubious source to recover a strip of cloth. A failed citation of a dubious text works too. Bind one strip for each letter, using six different shelves. Binding a conflicting strip returns the old one to the box.
 
-One working set in letter order is Light duties, Claim to a stranded light, Dear Pudding, Sal and the willow, The purple king and The hammer of the heavens. After binding all six, examine the black folio and return Laet’s confession to print. Laet’s travelling folio lets you reread the collection at the Fox and Firkin, Stillwater and the Last Court. You still need the library to cite texts and publish.
+One working set in letter order is Light duties, Claim to a stranded light, Dear Pudding, Sal and the willow, The purple king and The hammer of the heavens. After binding all six, examine the black folio and return Laet’s confession to print. Laet’s travelling folio lets you read the collection at the Fox and Firkin, Stillwater and the Last Court. First readings there take no time and count towards all 48 books. You still need the library to cite texts and publish.
 
 Carrying the folio lets you read instantly in the archive. Equip it in the offhand for one lore and one focus. Restoring the original also saves materials when binding your own books or making private copies for other readers.

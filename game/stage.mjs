@@ -4,6 +4,8 @@
 // stage:<place id> (resident company), stage:commons, stage:patent or stage:wick.
 // Any milestone outside stage can be adapted. Only its title and date go into the script.
 // stage:report0..3 (a public performance of actual committee minutes).
+// The Second Face (library:stage/mask/laugh) changes the live performance.
+// stage:whitewash records a successful show with an entire scene struck out.
 import {cases} from './speech/rooms.mjs'
 import {projection,trained} from './speech/voice.mjs'
 
@@ -337,7 +339,7 @@ function open(c) {
 function review(c,g) {
   const f=c.f, h=houses[g.site], won=wins(g), n=won.length
   const partner=actors[g.actor], memoir=g.play.source==='deed'
-  const gate=([0,2,6,10][n]+(memoir&&n>=2?2:0))*(f.ruling===1?2:1)
+  const gate=([0,2,6,10][n]+(memoir&&n>=2?2:0))*(f.ruling===1?2:1)+(g.cut&&n>=2?8:0)
   f.live=null
   f.last={...g,gate}
   if(n>=2){
@@ -353,6 +355,10 @@ function review(c,g) {
     'One great roar. In the middle of it you notice a woman still sitting, very still, on the edge of her seat. She’s waiting to see what you’ll do next.'][n]+
     '\n\n'+indices.map(i=>h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]).join(' · ')+'. Your share after wages is '+gate+' coin.')
   if(n===1) c.give('bread')
+  if(g.cut){
+    if(n>=2)c.mark('whitewash','Made a success of the censor’s four-line play')
+    c.log(n>=2?'Eight coin of that came from the two men with the brushes. Outside, a child who saw the rehearsal is doing the missing scene alone on the steps.':'The two men with the brushes leave at the interval. There is no fee for a play nobody wants to see.')
+  }
   if(n===3) {
     c.give('stageTicket')
     c.mark('house','Brought down the house at '+c.place(g.site).name)
@@ -395,7 +401,7 @@ function plan(g,tones) {
   const natural=tones.length===1 && tones[0]===note
   const familiar=g.known?.[g.beat]===tones.join('')
   const spend=familiar?-1:natural||g.prompt==='pass'?0:tones.length
-  const hits=g.armed?[...tones,0]:tones
+  const hits=[...tones,...(g.armed?[0]:[]),...(g.shadow||[])]
   const gain=indices.map(i=>hits.includes(g.wants[i][g.beat])
     ? (familiar?1:2+Number(natural))+Number(g.actor===i && g.beat%2===1)+Number(g.prompt==='carry'):0)
   return {spend,gain,note}
@@ -408,10 +414,12 @@ function perform(c,tones) {
   const hit=indices.filter(k=>gain[k])
   let text=direction+(tones.length>1?' Underneath it the '+mood[tones[1]]+' comes through.':'')+
     '\n\n'+lines(g.play)[i].text+'\n\n'
+  if(g.shadow)text+='On the wall Bird plays the line before it, a fraction out of time. '
   if(hit.length) {
     text+=hit.map(k=>h.crowd[k]+' +'+gain[k]).join(' · ')+'. '+c.pick(responses[g.wants[hit[0]][i]])
   } else text+=c.pick(['The cheap seats have begun to count the candles.','From the darkness a small voice asks when it starts.','A long, leisurely search for a dropped coin.'])
-  g.log.push({tones,note,gain})
+  g.log.push({tones,note,gain,shadow:g.shadow||null})
+  g.shadow=null
   g.scores=g.scores.map((v,k)=>v+gain[k])
   g.breath-=spend
   g.armed=false
@@ -421,9 +429,45 @@ function perform(c,tones) {
   if(g.beat===6) review(c,g)
 }
 
+function secondFace(c,add,g){
+  const group='The Second Face'
+  if(g.bird)return
+  if(c.done('library:stage')&&g.beat){
+    const tones=g.log.at(-1).tones
+    add('shadow','Give Bird the previous line',{group,hours:0,cost:g.site==='free'?{}:{oil:1},
+      hint:'Add '+voice(tones)+' to the next delivery for matching, even across scenes. Once per show. The lamp in Lorn is free.'},()=>{
+      g.bird=true
+      g.shadow=tones
+      c.log('The shadow at your feet puts a finger to its lips. It has the last words all ready in its mouth.')
+    })
+  }
+  if(c.done('library:mask')){
+    for(const i of [0,2])add('seats'+i,'Exchange the boxes with the '+seats[i].toLowerCase(),{group,hours:0,
+      hint:'Bird slips the usher a royal order. Swap all remaining tastes between these rows, keeping favour and targets in place. Once per show.'},()=>{
+      g.bird=true
+      for(let j=g.beat;j<6;j++){
+        const old=g.wants[i][j]
+        g.wants[i][j]=g.wants[1][j]
+        g.wants[1][j]=old
+      }
+      c.log('Bird tips a crown sideways at the usher. A great scraping of feet in the dark. When the lights come back a man who paid for a very good seat is sharing a bench with a basket of onions.')
+    })
+  }
+  if(g.beat===2&&c.done('library:laugh')&&!c.state.flags.library?.due?.play&&!['trial','report'].includes(g.play.source)&&!g.armed&&!g.prompt){
+    add('whitewash','Let the censor strike the middle scene',{group,hours:0,
+      hint:'Skip both lines for no breath or favour. Still win two rows and the censor adds 8 coin to the gate.'},()=>{
+      g.cut=true
+      for(const line of lines(g.play).slice(2,4))g.log.push({tones:[],note:line.note,gain:[0,0,0]})
+      g.beat=4
+      c.log('They put a white cross on each of the two pages. It takes the paint a moment to soak in. You can see the desk through the paper where the names of the speakers used to be.')
+    })
+  }
+}
+
 function stageActions(c,add) {
   const f=c.f,g=f.live
   if(g.site===c.at) {
+    secondFace(c,add,g)
     for(const tones of [[0],[1],[2],[0,1],[1,2],[2,0]]) {
       const {gain,spend}=plan(g,tones)
       const hint=(spend<0?'Audience joins in. +1 breath. ':spend?spend+' breath. ':g.prompt==='pass'?'Free. ':'As written. ')+indices.map(i=>seats[i]+' +'+gain[i]).join(' · ')
@@ -445,11 +489,12 @@ function stageActions(c,add) {
         c.log('You let one of the apprentices in the front row catch you moving your lips. He fills in the missing words with considerable satisfaction.')
       })
       if(c.rank('lore')>=4||trained(c,3)||c.done('school:graduate')) direct('prompt','Go back to the source','All three banks now want this line as written.',()=>{
+        g.prompt='source'
         const l=lines(g.play)[g.beat]
         for(const row of g.wants)row[g.beat]=l.note
         c.log('You tell them what was happening to the person who first said these words. Somebody repeats the last bit for the people in the passage. They want to hear the line again in the original voice.')
       })
-      if(g.beat&&!g.log.at(-1).gain.some(Boolean)&&(projection(c)||trained(c,0)))direct('throw','Call out the lost line','Reclaim a complete miss. Add 2 to every bank.',()=>{
+      if(g.beat&&g.log.at(-1).tones.length&&!g.log.at(-1).gain.some(Boolean)&&(projection(c)||trained(c,0)))direct('throw','Call out the lost line','Reclaim a complete miss. Add 2 to every bank.',()=>{
         g.scores=g.scores.map(n=>n+2)
         c.log('This time the far wall throws it back. Two heads turn in the passage. You have their attention again.')
       })
@@ -556,8 +601,9 @@ function backstage(c,add) {
       const g=f.last
       c.log(title(g.play)+' at '+c.place(g.site).name+' · '+g.gate+' coin\n\n'+
         lines(g.play).map(({text},i)=>{
-          const {tones,note,gain}=g.log[i]
-          return text+'\n'+mood[note]+' → '+tones.map(k=>mood[k]).join(' over ')+' · '+indices.map(k=>seats[k]+' +'+gain[k]).join(', ')
+          const {tones,note,gain,shadow}=g.log[i]
+          if(!tones.length)return text+'\nStruck by the censor.'
+          return text+'\n'+mood[note]+' → '+voice(tones)+(shadow?' with Bird’s '+voice(shadow):'')+' · '+indices.map(k=>seats[k]+' +'+gain[k]).join(', ')
         }).join('\n\n'))
     },'Compare the script with the deliveries and favour earned.','','Repertory')
     indices.forEach(i=>{
@@ -640,7 +686,7 @@ function companyScene(c) {
   if(g) {
     if(c.at!==g.site) return
     const cue=lines(g.play)[g.beat]
-    return title(g.play)+' · '+(g.beat+1)+'/6 · '+(g.beat%2?actors[g.actor].name:'You')+' · '+g.breath+' breath'+(g.armed?' · wit added':'')+
+    return title(g.play)+' · '+(g.beat+1)+'/6 · '+(g.beat%2?actors[g.actor].name:'You')+' · '+g.breath+' breath'+(g.armed?' · wit added':'')+(g.shadow?' · Bird adds '+voice(g.shadow):'')+
       '\n\n'+cue.text+' ('+mood[cue.note]+')\n\nScript · '+lines(g.play).slice(g.beat).map(l=>sign[l.note]).join(' ')+'\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]+(success(g,i)?' ✓':'')+' · '+g.wants[i].slice(g.beat).map(k=>sign[k]).join(' ')).join('\n')+
       (g.known?.[g.beat]?'\nThey remember '+voice(g.known[g.beat])+'. Repeat it for 1 base favour per match and recover a breath.':'')+
       '\n\nEach row wants the leftmost letter next. W wit, G grief, F fire. Fresh matches give 2 favour, 3 as written. '+actors[g.actor].name+' adds 1 on a matching reply in the '+seats[g.actor].toLowerCase()+'. Win two rows.'
@@ -698,9 +744,15 @@ const hearing = [
   travel('vine'),compose('vine',2,1,0),premiere(2,true),
   S('resident','share','road','ridefree')
 ]
+const bird=decision=>[
+  'go:green','go:woods','go:fen','go:under','go:still','go:libHall','library:caseplay',
+  'library:readplay2','library:cite0','library:readplay0','library:cite1','library:readplay1','library:cite2',
+  decision==='censor'?['library:offerplay','library:auctionplay']:'library:print'+decision,
+  'go:still','go:court','go:free','rest','rest',S('found'),compose('free',0,0,0),S('invite1','practice','open')
+]
 
 export default {
-  id:'stage',title:group,
+  id:'stage',title:group,needs:['library'],
   guide:{at:'free',text:'Found a touring company, adapt your deeds for the stage and win over six different houses.'},
   items:{
     stageTicket:{name:'Wagon ticket',tags:'paper',desc:'One ride to any stage. Book at the company desk.'},
@@ -773,6 +825,12 @@ export default {
     ].filter(Boolean).join(' ')
   },
   tests:[
+    {name:'Two actors and a shadow',steps:[bird('stage'),S('play01','shadow','play2')],
+      check:c=>c.f.live.log[1].gain.every(n=>n>0)&&c.f.live.breath===2&&!c.f.live.shadow},
+    {name:'The royal box',steps:[bird('mask'),S('play0','seats2','play2')],
+      check:c=>c.f.live.log[1].gain[1]>0&&c.f.live.log[1].gain[2]===0},
+    {name:'The four-line play',steps:[bird('censor'),S('play01','play01','whitewash','play0','play1','rights','desk','shelf','review')],
+      check:c=>c.done('stage:whitewash')&&c.f.last.gate>=14&&c.f.last.log[2].tones.length===0},
     {name:'Everyone knows the words',steps:[revival,straight],
       check:c=>c.f.runs===2&&c.f.last.breath===9&&c.f.last.gate<=2&&!c.f.offer},
     {name:'The agent’s daughter',steps:[revival,S('play0','play01','play01','play2','play0','play12','defer','desk'),compose('free',1,0,0),S('open')],
