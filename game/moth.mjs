@@ -23,7 +23,7 @@ const routes=[
   [['quilt','partner','pair'],quiltScene,quilt],
   [['league','fixtures','rules','bill','bout'],leagueScene,league],
   [['cart','guest'],cartScene,cart],
-  [['office'],c=>'Return to the Pattern Rooms to '+(c.f.challenge?'settle the case.':'try the hearing again.'),()=>{}],
+  [['office'],c=>'Return to the Pattern Rooms to '+(c.f.challenge?'use the key.':'try another night shift.'),()=>{}],
 ]
 const route=f=>routes.find(([pages])=>pages.includes(f.page))
 function team(c) {

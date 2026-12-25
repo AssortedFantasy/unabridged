@@ -56,7 +56,7 @@ export function start(c,fixture,round=0,old=null) {
   if(fixture.copy)for(const a of [...originals,...others]){a.rank=0;a.max=20;a.hp=20;a.power=0;a.speed=3}
   const rule=match.rule||fixture.rule
   const b=f.ring={id:fixture.id,round,turn:1,rule,notes:[...match.notes],active:[0,0],last:[-1,-1],limit:fixture.limit||24,
-    sides:[originals,others],intent:'',switched:false,used:[],paid:old?.paid||0}
+    sides:[originals,others],intent:'',switched:false,used:[],paid:old?.paid||0,brace:[0,0],coached:!!old?.coached}
   if(old&&fixture.long){
     for(const a of originals){
       const before=old.sides[0].find(o=>o.id===a.id)
@@ -76,15 +76,19 @@ function info(a) {
   const flags=['ward','thorns','venom','daze','pin'].filter(k=>a[k]).map(k=>k+' '+a[k]).join(', ')
   return a.name+' ('+species[a.kind].name+') · '+a.hp+'/'+a.max+' life · '+a.fp+' focus'+(flags?' · '+flags:'')
 }
+const trim=(b,j,line)=>b.brace?.[j]>=b.turn?line.replace(/[zfd]\d*/g,''):line
+const visible=(b,j,line)=>gloss(trim(b,j,line))||'blocked by brace'
 function subs(b,j){
   return b.sides[j].filter((_,i)=>b.active[j]!==i).map(a=>a.name+' '+a.hp+'/'+a.max).join(', ')
 }
 export function ringScene(f,fixture){
   const b=f.ring,enemy=front(b,1),a=front(b,0),m=moves[b.intent]
   const text=b.notes.length?b.notes.map(n=>hearts[n]).join(' → '):'empty'
+  const protectedSide=[0,1].filter(i=>b.brace?.[i]>=b.turn).map(i=>i?'Rival':'Your team')
   return fixture.rounds[b.round].name+' · heat '+(b.round+1)+'/'+fixture.rounds.length+' · turn '+b.turn+'/'+b.limit+'. '+rules[b.rule]+
-    '\n\nShared notes — '+text+'. Oldest of three falls off. Either side can eat.\n\n'+info(enemy)+(subs(b,1)?'. Bench — '+subs(b,1):'')+
-    '\n'+m.name+' (speed '+countSpeed(enemy,b.intent)+') · '+gloss(m.base)+'. Eats '+hearts[m.eat]+' for '+gloss(m.bonus)+'. Leaves '+hearts[m.emit]+'.'+
+    '\n\nShared notes — '+text+'. Oldest of three falls off. Either side can eat.'+
+    (protectedSide.length?' '+protectedSide.join(' and ')+' braced against daze, forced swaps and drain this turn.':'')+'\n\n'+info(enemy)+(subs(b,1)?'. Bench — '+subs(b,1):'')+
+    '\n'+m.name+' (speed '+countSpeed(enemy,b.intent)+') · '+visible(b,0,m.base)+'. Eats '+hearts[m.eat]+' for '+visible(b,0,m.bonus)+'. Leaves '+hearts[m.emit]+'.'+
     '\n\n'+info(a)+(subs(b,0)?'. Bench — '+subs(b,0):'')+'.'+(b.switched?' You have switched.':'')
 }
 function enter(c,b,j,index,forced=false){
@@ -102,13 +106,18 @@ function strike(a,t,n,pierce=false) {
 }
 function perform(c,b,j,id,source) {
   const a=front(b,j),t=front(b,1-j)
-  if(a!==source||!a.hp||!t.hp)return
+  if(!a.hp||!t.hp)return
+  // One uninterrupted answer after losing a move, even if a different
+  // runner comes in. Stun-locking the bench by rotating three copies of
+  // Never mind used to let a player bypass all ten championship fixtures.
+  const brace=()=>{b.brace??=[0,0];b.brace[j]=b.turn+1}
+  if(a!==source){brace();return}
   a.turns++
   if(a.daze){
-    a.daze--;c.log(a.name+' is dazed. The move falls apart before it starts.');return
+    a.daze--;brace();c.log(a.name+' is dazed. The move falls apart before it starts.');return
   }
   const m=moves[id]
-  if(a.fp<m.cost){nerve(a,1);c.log(a.name+' has lost focus. Regains 1.');return}
+  if(a.fp<m.cost){nerve(a,1);brace();c.log(a.name+' has lost focus. Regains 1.');return}
   nerve(a,-m.cost)
   const match=b.notes.indexOf(m.eat),paid=match>=0
   if(paid){
@@ -118,7 +127,8 @@ function perform(c,b,j,id,source) {
   if(!paid||b.rule!=='hush'){
     b.notes.push(m.emit);if(b.notes.length>3)b.notes.shift()
   }
-  const sequence=m.base+(paid?m.bonus.repeat(b.rule==='double'?2:1):'')
+  const full=m.base+(paid?m.bonus.repeat(b.rule==='double'?2:1):'')
+  const sequence=trim(b,1-j,full)
   let shove=false
   for(const [e,n]of effects(sequence)){
     if(!a.hp)break
@@ -142,7 +152,7 @@ function perform(c,b,j,id,source) {
     }
   }
   if(!paid&&b.rule==='debt')hurt(a,3)
-  c.log(a.name+' uses '+m.name+(paid?' with '+hearts[m.eat]:'')+'. '+gloss(sequence)+'. '+t.name+' has '+t.hp+' life.')
+  c.log(a.name+' uses '+m.name+(paid?' with '+hearts[m.eat]:'')+'. '+gloss(sequence)+'. '+(full!==sequence?'Braced. ':'')+t.name+' has '+t.hp+' life.')
   if(shove&&t.hp){
     const next=b.sides[1-j].findIndex(p=>p!==t&&p.hp)
     if(next>=0)enter(c,b,1-j,next,true)
@@ -198,6 +208,7 @@ function turn(c,fixture,id,award) {
   }
   if(b.rule==='mill')b.notes=b.notes.map(n=>(n+1)%6)
   b.turn++;b.switched=false
+  for(const j of [0,1])if(b.brace?.[j]>=b.turn)for(const p of b.sides[j])p.daze=0
   const enemy=front(b,1)
   if(!enemy.pin&&b.last[1]===b.active[1]&&(b.rule==='relay'||enemy.daze||enemy.fp===0||enemy.venom>=3)){
     const order=b.sides[1].filter(p=>p.hp&&p!==enemy).sort((x,y)=>y.fp-x.fp||y.hp-x.hp)
@@ -205,20 +216,55 @@ function turn(c,fixture,id,award) {
   }
   choose(b)
 }
+// A single intervention from outside the dream. No replenishment between heats.
+function coach(c,add,b,a){
+  if(b.coached)return
+  const use=(key,title,hint,fn,disabled='')=>add(key,title,{group:'Once per fixture',hours:0,hint,disabled},()=>{
+    b.coached=true;fn()
+  })
+  if(a.daze||a.pin||a.venom)
+    use('rub','Rub down '+a.name,'Remove daze, pin and venom instead of using a trade cue.',()=>{
+      a.daze=a.venom=a.pin=0;c.log('A firm stroke the length of the back. You feel the muscles under your thumbs go soft, then draw up ready.')
+    })
+  const append=n=>{b.notes.push(n);if(b.notes.length>3)b.notes.shift()}
+  const id=c.past
+  if(id==='siege')use('shields','Close shields','Spend the oldest note for 7 ward.',()=>{
+    b.notes.shift();a.ward=Math.min(12,a.ward+7);c.log('The knock on the frame is the one you used when the stones came over. '+a.name+' gets down behind the rail.')
+  },b.rule==='paper'?'No ward this heat':!b.notes.length?'Need a note':'')
+  if(id==='field')use('glean','Pick up the tailings','Remove all shared notes. Recover 2 life per note.',()=>{
+    mend(a,b.notes.length*2);b.notes=[];c.log('Every child who went out after the reapers knew this much. Watch the places where the sheaves changed hands.')
+  },!b.notes.length?'Need a note':'')
+  if(id==='court')use('echo','Sing the answer','Add the note that pays for '+moves[a.book[2]].name+'.',()=>{
+    append(moves[a.book[2]].eat);c.log('You sing the part once given to the bride’s friends. A few people in the front row pick up the tune.')
+  })
+  if(id==='cell'){
+    const n=moves[b.intent].eat
+    use('erase','Cross out '+hearts[n],'Erase all '+hearts[n]+' to deny the rival’s bonus. Gain 1 focus.',()=>{
+      b.notes=b.notes.filter(i=>i!==n);nerve(a,1);c.log('An eye goes to the foot of the column first. By then your hand is out of sight.')
+    },!b.notes.includes(n)?'No matching notes':'')
+  }
+  if(id==='mill')use('reverse','Reverse the drive','Turn every note back one step. Sun follows Night.',()=>{
+    b.notes=b.notes.map(n=>(n+5)%6);c.log('The little wheel runs in reverse as neatly as it ever went forward. A trade worth keeping.')
+  },!b.notes.length?'Need a note':'')
+  if(id==='chart')use('measure','Measure the arc','Set the current runner’s speed equal to the intended rival move until the end of the heat.',()=>{
+    a.speed=countSpeed(front(b,1),b.intent);c.log('You mark two points on the white sheet. The interval between them is all the time there is.')
+  })
+}
 export function bout(c,add,fixture,award) {
   const b=c.f.ring,a=front(b,0)
   for(const id of a.book){
     const m=moves[id],first=quicker(b,id)
     // With a slower move, an opponent may spend the very note you wanted.
     const pool=b.notes.slice(),intent=moves[b.intent]
-    if(!first){
+    if(!first&&!front(b,1).daze){
       const match=pool.indexOf(intent.eat)
       if(match>=0)pool.splice(match,1)
       if(match<0||b.rule!=='hush'){pool.push(intent.emit);if(pool.length>3)pool.shift()}
     }
     const paid=pool.includes(m.eat)
     add('play'+id,m.name+' · '+(first?'first':'second')+(paid?' · combo':''),{group:a.name,hours:0,
-      hint:describeMove(id)+' Speed '+countSpeed(a,id)+'.',disabled:m.cost>a.fp?'Need '+m.cost+' focus':''},()=>{
+      hint:describeMove(id)+' Speed '+countSpeed(a,id)+'.'+(b.brace?.[1]>=b.turn&&/[zfd]/.test(m.base+m.bonus)?' Daze, drain and force swap blocked.':''),
+      disabled:m.cost>a.fp?'Need '+m.cost+' focus':''},()=>{
       turn(c,fixture,id,award)
     })
   }
@@ -228,8 +274,9 @@ export function bout(c,add,fixture,award) {
       enter(c,b,0,i);b.switched=true
     })
   })
+  coach(c,add,b,a)
   add('judge','Ask the referee',{hours:0,group:'Ring'},()=>c.log(
-    'Greater speed goes first except in slow heats. Combo forecasts assume the rival can act. A daze or a forced swap can cancel a move, and a drain can leave you short. The bench regains 1 focus each turn.\n\nWard absorbs hits and sweeps. Pierce ignores ward. A direct wound sets off all thorns. Venom hurts the acting runner each turn and fades by one. Pin prevents switching. At time, higher average fraction of life wins. Draws go to your opponent.'))
+    'Greater speed goes first except in slow heats. If daze, forced swap or drain cancels a move, that whole team braces against all three effects next turn. The bench usually regains 1 focus each turn.\n\nWard absorbs hits and sweeps. Pierce ignores ward. A direct wound sets off all thorns. Venom hurts the acting runner each turn and fades by one. Pin prevents switching. At time, higher average fraction of life wins. Draws go to your opponent.'))
   add('yield','Concede the fixture',{hours:0,group:'Ring'},()=>{
     c.f.ring=null;show(c.f,fixture.back||'fixtures')
     c.log('You throw your towel over the rail. The stewards hand it back freshly laundered.')

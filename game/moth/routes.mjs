@@ -12,6 +12,14 @@ const catchOne=(id)=>[at('find'+id),Array(6).fill(c=>{
 const pair=[start,at('doors','door0'),catchOne(6),
   at('house','loft','pet1','train','picnic','house','loft','pet2','train','picnic','house','quilt','first1','mate2','lay')]
 export const tests=[
+  {name:'A copied daze cannot suppress two consecutive answers',steps:[
+    go,at('welcome9','doors','door0'),[6,12,18,24].map(catchOne),
+    at('doors','door1'),[1,13,19,25].map(catchOne),
+    at('doors','door2'),catchOne(2),at('doors','door5'),catchOne(11),
+    ...[1,2].map(i=>at('house','loft','line1','pet'+i,'lessons','copy11')),
+    at('house','league','division0','billbeak','fight','plays11','playf1','playa3',
+      'billnightcap','fight','plays11','swap1','plays11')],
+    check:c=>c.f.ring?.sides[0][1].hp<c.f.ring?.sides[0][1].max&&c.f.ring.brace[1]===2},
   {name:'A passenger in a sling',steps:[start,'go:mothWard','moth:kit','go:mothHouse','go:veil','go:clock','go:sky','go:high','go:pass','go:market','buy:rope',
     'go:pass','go:high','go:sky','go:clock','go:veil','go:mothHouse',at('sewing','ride1','cutmothHarness','sewrope'),'wear:mothHarness'],
     check:c=>c.wears('mothHarness')&&c.trait('sight')===2&&c.trait('rain')===2},
