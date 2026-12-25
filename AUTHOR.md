@@ -1,5 +1,7 @@
 # Making Unabridged
 
+Start with [the short index](README.md). The base contract below is enough for most work. Advanced opt-in hooks are at the end.
+
 Write browser-safe JS modules in `game/`, one entry per adventure or system, named `game/yourid.mjs`. Additional helpers go in a subfolder. Node 24. No packages. The server and tests discover modules automatically. Read just this page to start. Keep git commits to your own paths (`git commit -m "..." -- game/yourid.mjs` after staging). If blocked, leave files intact. No recursive delegation.
 
 ## The country
@@ -65,3 +67,10 @@ Import `{createGame}` from `./engine.mjs`, default import modules (array) from `
 - save(state) -> JSON string. load(string) -> state, validates, fills new module defaults. context(state,moduleId) -> c.
 - actions(state) -> array {id,label,hint,group,hours,cost,disabled} (disabled empty string when available, otherwise reason; group default module title, 'Travel' for go:xxx, 'Essentials' for rest/wait). act(state,fullActionId) -> NEW state or throws on error. 
 - view(state) -> {name,desc,scene:string[],journal:[{id,title,text}],actions} (name/desc are current place, journal id is module id). Order actions as given within group. core adventure id is core, actions without prefix. 
+
+## Optional integration points
+
+- `guide:{at:'woods',text:'A one-sentence, spoiler-free hook for the directory.'}`. Point to the public place where a player starts.
+- `needs:['otherid']` for test dependencies. Reads of other flags must tolerate absence in focused tests. Prefer `c.done` and shared items. Check an external item's existence before calling count/has if its module is optional.
+- `defeat(c, placeId)` occurs at inn before the 8h recovery. `after(c, action, previousState)` follows every choice, including zero-time actions, after ticks, before defeat. previousState is read-only. Limit reactions to relevant actions. No arbitrary travel interruption. Respect choice and time.
+- `modify(c)` pure, called on each actions query. Only if player explicitly opted in, return a function `a=>{...}` mutating the displayed action's hours, cost or hint before payment. Never change IDs, override disabled, give negative costs or disrupt puzzles. Keep effects explained. Most modules do not need this.

@@ -91,8 +91,13 @@ export function createGame(modules) {
       }
     }
   }
+  // Opt-in systems such as equipped relics can alter costs and durations.
+  // Evaluate each active modifier once per view, not once per adventure per choice.
+  const adjusters = modules.filter(m=>m.modify)
+  const reactions = modules.filter(m=>m.after)
   function actions(s, callbacks) {
     const out = [], ids = new Set()
+    const modifiers = adjusters.map(m=>m.modify(context(s,m.id))).filter(Boolean)
     function bind(m,c) {
       return (key,label,options,effect) => {
         const id = m.id==='core' ? key : m.id+':'+key
@@ -100,13 +105,15 @@ export function createGame(modules) {
         ids.add(id)
         assert(typeof label==='string' && label && typeof effect==='function', 'Invalid action ' + id)
         const {hint='',group=m.title,hours=1,cost={}}=options
-        amount(hours)
+        const action={id,label,hint,group,hours,cost:{...cost},disabled:options.disabled||''}
+        for(const modify of modifiers) modify(action)
+        amount(action.hours)
         const missing=[]
-        for (const [k,n] of Object.entries(cost)) {
+        for (const [k,n] of Object.entries(action.cost)) {
           if (!c.has(k,amount(n))) missing.push((n-c.count(k))+' '+item(k).name)
         }
-        const disabled=options.disabled || (missing.length ? 'Need '+missing.join(', ') : '')
-        out.push({id,label,hint,group,hours,cost,disabled})
+        if (!action.disabled && missing.length) action.disabled='Need '+missing.join(', ')
+        out.push(action)
         callbacks?.set(id,effect)
       }
     }
@@ -142,6 +149,7 @@ export function createGame(modules) {
     callbacks.get(id)()
     s.turns++
     tick(s,a.hours)
+    for (const m of reactions) m.after(context(s,m.id),a,state)
     if (s.hp<=0) {
       const loss=Math.min(3,c.count('coin'))
       c.take('coin',loss)
@@ -167,10 +175,17 @@ export function createGame(modules) {
   }
   const save = s => JSON.stringify(s)
   function load(json) {
-    const s = JSON.parse(json,(k,v)=>{
-      assert(!['__proto__','constructor','prototype'].includes(k),'Invalid save key')
-      return v
-    })
+    const s = JSON.parse(json)
+    // JSON.parse revivers visit every scalar. Walk containers only.
+    const pending=[s]
+    while(pending.length) {
+      const obj=pending.pop()
+      if(!obj || typeof obj!=='object')continue
+      for(const k of Object.keys(obj)) {
+        assert(k!=='__proto__' && k!=='constructor' && k!=='prototype','Invalid save key')
+        if(typeof obj[k]==='object')pending.push(obj[k])
+      }
+    }
     assert(s?.version===1,'Unrecognized save version')
     place(s.at)
     for (const k of ['bag','seen','flags','xp','marks']) assert(object(s[k]),'Invalid '+k)
