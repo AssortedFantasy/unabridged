@@ -61,12 +61,23 @@ function actions(c,add){
 }
 // Only explicit commercial activities can also alter public stock in our
 // book. Ordinary shops retain their own quantities, timing and prices.
-function after(c,a){
+function after(c,a,old){
   const f=c.f
   if(!f.open)return
   let p,key,n
-  if(a.id==='tower:freight'){p='sun';key='exBrick';n=6}
+  if(a.id==='tower:emergency'){
+    p='sun';key='bread';n=6
+    const t=f.towns.sun
+    t.need=t.need.filter(group=>group!=='food')
+    t.health=Math.min(8,t.health+2)
+  }
+  else if(a.id==='road:discharge'){p='high';key=['exWool','exBrick','rope','salt'][old.flags.road.bill.i];n=3}
+  else if(a.id==='tower:freight'){p='sun';key='exBrick';n=6}
   else if(a.id==='tower:import'){p='sun';key='exBrick';n=-5}
+  else if(a.id==='nomad:arrive'){
+    const i=old.flags.nomad.option.i
+    p='steppe';key=['exHide','exFelt','exMilk'][i];n=[2,2,3][i]
+  }
   else if(a.id==='nomad:swap'){p='steppe';key='exWool';n=3}
   else if(a.id==='nomad:cloth'){p='steppe';key='cloth';n=1}
   else if(a.id==='nomad:mare'){p='steppe';key='exHide';n=-1}
@@ -79,7 +90,7 @@ function after(c,a){
   }
 }
 export default {
-  id:'exchange',title:'The Twelve Yards',items,tests,
+  id:'exchange',needs:['tower','nomad'],title:'The Twelve Yards',items,tests,
   guide:{at:'market',text:'Trade through twelve connected markets, hire a workshop, operate a freight line or keep a town fed through a shortage.'},
   places:{[desk]:{name:'The wholesale exchange',links:[],desc:c=>{
     const f=c.f

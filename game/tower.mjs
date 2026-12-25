@@ -1,3 +1,4 @@
+import {yards,plan,settle,factoryText,factory} from './tower/guild.mjs'
 // Places towerTell (enter from sun), towerRoof, towerTable. Items towerLens, towerSeed,
 // towerCrown, towerBook. Milestones tower:city, split, accord0..2, babel, river, stars,
 // diaspora, fourth, green, market, boat, host, alphabet. Reads road outcomes and roadFan.
@@ -21,7 +22,7 @@ const kinds=Object.keys(trades)
 const people=['Ada the gardener','Tum the mason','Ket the scribe']
 const types=['grain','brick','tablets','coin']
 const count=(f,b)=>f.lots.filter(x=>x.use===b).length
-const room=f=>4+3*count(f,'court')+(f.patron===2?1:0)+(f.end==='diaspora'?6:0)
+const room=f=>4+(f.dorm?2:0)+3*count(f,'court')+(f.patron===2?1:0)+(f.end==='diaspora'?6:0)
 const levels=[2,1,1,0,2,0]
 const dialects=['Rush','Hammer','Curtain']
 const names=['The Doe of Boundaries','Father Vessel','Noon at Dinner']
@@ -35,7 +36,7 @@ const need=(f,obj)=>{
 function levy(f,obj){ for(const [k,n] of Object.entries(obj))f[k]-=n }
 const sign=n=>n>0?'+'+n:String(n)
 const turn=f=>f.pulse%levels.length
-const flood=f=>Math.min(2,levels[turn(f)]+(f.patron===0?1:0)+(f.pump?1:0)+(f.accord[0]===1?1:0)+(f.end==='river'?2:0))
+const flood=f=>Math.min(2,levels[turn(f)]+(f.fly?1:0)+(f.patron===0?1:0)+(f.pump?1:0)+(f.accord[0]===1?1:0)+(f.end==='river'?2:0))
 function water(f){
   const wet=slots.map(()=>false)
   const queue=spokes.slice()
@@ -53,7 +54,7 @@ function ledger(c){
   const f=c.f,wet=water(f)
   const workers=f.order.slice(0,f.pop)
   const flush=slots.filter(i=>workers.includes(i)&&wet[i]&&f.lots[i].use==='reed')
-  const clean=slots.map(i=>f.end==='river'||f.accord[0]===0||flush.some(j=>i===j||near[i].includes(j)))
+  const clean=slots.map(i=>(f.measure&&(i===1||i===3))||f.end==='river'||f.accord[0]===0||flush.some(j=>i===j||near[i].includes(j)))
   const totals={grain:0,brick:0,tablets:0,coin:0}
   const rows=f.lots.map(({use,salt},i)=>{
     if(!use)return 'vacant'
@@ -89,12 +90,13 @@ function ledger(c){
   if(f.end==='diaspora')totals.coin+=count(f,'court')*3
   if(f.pact==='edict')totals.tablets=Math.max(0,totals.tablets-1)
   const eat=f.pop+(f.pump?1:0)+(f.accord[1]===0?2:0)
-  const spare=f.grain+totals.grain-eat
+  const run=plan(c,workers)
+  const spare=f.grain+totals.grain-eat-(run?.open?run.price.grain||0:0)
   const growth=spare<0&&f.pop>2?-1:spare>=4&&f.pop<room(f)&&f.gates?1:0
-  return {wet,clean,rows,totals,eat,growth,spare,workers}
+  return {wet,clean,rows,totals,eat,growth,spare,workers,run}
 }
 function prospects(f,x){
-  return joined(types.map(k=>sign(x.totals[k]-(k==='grain'?x.eat:0))+' '+k))+
+  return joined(types.map(k=>sign(x.totals[k]-(k==='grain'?x.eat:0)-(x.run?.open?x.run.price[k]||0:0))+' '+k))+
     (x.spare<0?' · famine':'')+(x.growth?' · '+sign(x.growth)+' family':'')
 }
 const seasons=[
@@ -106,6 +108,7 @@ const seasons=[
   'They load the night carts at dusk. Each donkey has a little moon drawn on its crupper to keep the next donkey from stumbling.'
 ]
 function harvest(c,x){
+  settle(c,x.run)
   const f=c.f
   for(const k of types){
     if(k==='coin'){ if(x.totals[k])c.give('coin',x.totals[k]) }
@@ -280,6 +283,7 @@ function town(c,add,x){
   if(f.site>=0)return site(c,add,x)
   if(f.menu){
     add('back','Return to the city plan',{hours:0},()=>{f.menu=''; c.log('The surveyor rolls the cords back onto the pegs.')})
+    if(f.menu==='guild')return factory(c,add)
     if(f.menu==='trade')return commerce(c,add)
     if(f.menu==='council')return council(c,add)
     for(const i of slots){
@@ -291,6 +295,7 @@ function town(c,add,x){
     return
   }
   const group='City plan'
+  if(yards(c))add('guild','Gate workshops',{group,hours:0,hint:'Unload goods, start export production or equip the city.'},()=>{f.menu='guild';c.log('The workshop is built across the line where the paving gives out.')})
   add('harvest','Call harvest '+(f.pulse+1),{group,hours:12,hint:prospects(f,x)+'. Families grow with 4 spare grain and room. City time passes only on harvest.'},()=>harvest(c,x))
   for(const [key,label,hint] of [
     ['plan','Survey and build','Cut channels, till salt, set the work roster and develop the eight districts.'],
@@ -302,7 +307,7 @@ function town(c,add,x){
   add('climb',f.height?'Climb the Tower of Babel':'Lay out the Tower of Babel',{group,hours:1,hint:'Raise the six storeys overlooking the desert.'},()=>{
     c.move(roof); c.log(f.height?'The shadow of your city falls in stripes through the stairs.':'Tum marks the limits of the sky with a thread.')
   })
-  if(!f.pump&&flood(f)<2)add('pump','Turn the water screw',{group,hours:2,hint:'Raise the water by 1 for this harvest. Workers need 1 extra grain.'},()=>{
+  if(!f.pump&&!f.fly&&flood(f)<2)add('pump','Turn the water screw',{group,hours:2,hint:'Raise the water by 1 for this harvest. Workers need 1 extra grain.'},()=>{
     f.pump=true; c.log('A low groan from the well. A boy leaning over the lip takes off his hat and bows to it.')
   })
   add('gate',f.gates?'Close immigration':'Invite new families',{group,hours:0,hint:'Controls growth. Hungry families may still leave.'},()=>{
@@ -464,12 +469,14 @@ function scene(c){
       (p.use?trades[p.use][3]+' ':'')+'Water crosses open channels at or below flood level. Wet groves gain 1 salt per harvest (−2 grain each, max 3). Dry soil or a working wet marsh next door clears it.'
   }
   const lines=[led(f)]
+  if(f.menu==='guild')return lines[0]+'\n\n'+factoryText(c,x.run)
   if(f.menu==='trade')return lines[0]+'\n\nKilns, schools and groves provide city stores. Build a caravanserai to ship brick to Penny Fold.'
   if(f.menu==='council')return lines[0]+'\n\nFirst speaker · '+founding[f.patron][0]+'. '+founding[f.patron][1]+(f.pact?' Language edict in force, costing up to 1 tablet per harvest.':'')+f.accord.map((a,g)=>a<0?'':'\n'+names[g]+' · '+demands[g][1+a][3]+'. '+demands[g][1+a][4]).join('')+'\n\n'+list(people.map((p,i)=>p+([f.host,f.boat,f.alphabet][i]?' ✓':'')))+(f.secret?' and Let, speaking for those who do not write.':'.')
   lines.push(level+'\n'+[[0,1,2],[3,-1,4],[5,6,7]].map(row=>joined(row.map(i=>i<0?'Well':district(f,x,i)))).join('\n'))
   if(f.menu==='plan')lines.push('Numbers are sill heights. Water flows through linked channels at or below flood level. Districts share edges. Staffed first to last, one family per workplace · '+list(f.order.map(i=>ids[i]))+'.')
   else{
     lines.push('Harvest '+(f.pulse+1)+' after feeding '+x.eat+' grain · '+prospects(f,x)+(f.gates?'':' · gates closed'))
+    if(x.run)lines.push(x.run.label+(x.run.reason?' · '+x.run.reason:''))
     if(f.event>=0)lines.push(events[f.event][0])
   }
   if(f.height>=3&&f.pact)lines.push('Common tongue enforced · up to 1 tablet per harvest. Repeal at the tower.')
@@ -492,13 +499,13 @@ export default {
     [table]:{name:'The fourth place',links:[],desc:'The table stands on three legs set so far apart that you cannot see where they touch ground.'}
   },
   items:{
-    towerSeed:{name:'Lake seed',desc:'From the greening of Babel. Break it at Ibis Gate for herbs and grain.'},
-    towerLens:{name:'Telescope of scattered kin',desc:'Look down the smallest side road and see a light burning in a familiar window.'},
-    towerCrown:{name:'Crown of alternating days',desc:'On the inside, stamped in small letters, the hours the gods are available for consultation.'},
-    towerBook:{name:'Book of moving hands',desc:'Turn the leaves quickly to see a child ask the gods to say please.'}
+    towerSeed:{tags:'seed plant',name:'Lake seed',desc:'From the greening of Babel. Break it at Ibis Gate for herbs and grain.'},
+    towerLens:{slot:'tool',tags:'glass lens',traits:{sight:3},name:'Telescope of scattered kin',desc:'Look down the smallest side road and see a light burning in a familiar window.'},
+    towerCrown:{slot:'head',tags:'crown gold',traits:{speech:2,spirit:1},name:'Crown of alternating days',desc:'On the inside, stamped in small letters, the hours the gods are available for consultation.'},
+    towerBook:{slot:'offhand',tags:'book writing',traits:{heart:1,lore:1},name:'Book of moving hands',desc:'Turn the leaves quickly to see a child ask the gods to say please.'}
   },
   init:()=>({
-    patron:-1,site:-1,menu:'',pop:3,grain:12,brick:14,tablets:0,order:[],event:-1,deck:[],
+    fly:false,dorm:false,measure:false,industry:'',pier:false,exported:0,patron:-1,site:-1,menu:'',pop:3,grain:12,brick:14,tablets:0,order:[],event:-1,deck:[],
     lots:slots.map(i=>({use:'',sill:sill[i],cut:i===1||i===3,salt:0})),
     pulse:0,gates:true,pump:false,host:false,boat:false,alphabet:false,green:false,secret:false,train:false,pony:false,
     height:0,truss:0,god:-1,phrase:[],offer:-1,accord:[-1,-1,-1],lex:[false,false,false],pact:'',end:''

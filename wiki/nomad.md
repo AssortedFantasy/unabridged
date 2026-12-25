@@ -33,7 +33,13 @@ Each discipline takes three lessons. Walk loose when nerves reach four. Sharing 
 
 Events in [The Five Mouths](road.md) change mare prices, riding time and access to a rare stud. Found [The Tower of Babel](tower.md) to show Cloth City's weavers the plan.
 
+Open [The Twelve Yards](exchange.md) to **Trade beyond the song**. Pack animal produce into your bag or bring in wheat, felt and cheese. Buy ewes at Red Apron once per crossing. Price depends on outside fleece stocks. Equipment with speed gives up to two extra wind in mounted trials.
+
+Forward contracts cost a two-coin bond. Take the listed stock to the pickup pasture, load, then ride to the destination and deliver before two crossings have passed. Heart raises the rate. Abandoning or missing the deadline returns the stock and loses the bond.
+
 ## Spoilers
+
+Serve all three outside buyers to decide who sets future terms. Signing with the households adds 4 coins per contract. Inviting outside buyers gives the Shepherd’s cloak and 5 coins per crossing during a Sorrel Sea food shortage.
 
 ### Inheritance
 

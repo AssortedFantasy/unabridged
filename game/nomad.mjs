@@ -1,3 +1,4 @@
+import {outside,text} from './nomad/market.mjs'
 // Off steppe. nomadLife contains the four lives and an open-ended pastoral game.
 // All time inside the cinder is local. Changing pasture never advances the saga.
 // Stable hooks nomad:saga, stud, herd, race, sun, four, dead, seam, garden,
@@ -15,7 +16,8 @@ function scene(c){
   if(c.at!==home)return
   const f=c.f
   if(f.page==='play')return playing(c)
-  if(f.page)return labels[f.page](f)
+  if(f.page==='outside')return text(c)
+  if(f.page)return labels[f.page](f,c)
   return stocks(f)+'\n'+forecast(f)+'\n'+mount(f).label+' · '+(4-mount(f).age)+' crossings to retirement.'+
     (f.errand?' A promise to keep · see Other travellers.':'')+
     (f.turn===0?'\n\nRide and explore freely. Only a family decision advances the season. Four crossings tell a life. Make arrangements for a foal before your mare retires.':'')
@@ -36,13 +38,17 @@ function actions(c,add){
     return
   }
   if(c.at!==home)return
-  if(f.page)sections[f.page](c,add)
+  if(f.page==='outside')outside(c,add)
+  else if(f.page)sections[f.page](c,add)
   else{
     add('cross',verseName(f),{group:'The crossing',hours:f.turn>=16?8:0,hint:f.turn<16?'Consider the next family decision before crossing.':'Graze here, gather produce and advance one season.'},()=>{
       if(f.turn>=16)pass(c)
       else{f.page='verse';c.log('The singer wets her lips. You can see her picking out the next stretch of the story in the patterns on the floor.')}
     })
     tabs(c,add)
+    if(c.state.flags.exchange?.open)add('outside','Trade beyond the song',{hours:0,group:'Household',hint:'Pack produce to carry out, provision your camp or haul stock for distant buyers.'},()=>{
+      f.page='outside'; c.log('The occasional traveller has become a line of black specks stretching down to the horizon.')
+    })
   }
   common(c,add)
 }
@@ -66,14 +72,15 @@ export default {
   },
   items:{
     nomadDawn:{name:'Spare dawn',desc:'A folded piece of bright morning. Open it at the Sorrel Sea to heal and gather herbs.'},
-    nomadSong:{name:'Felt epic',desc:'Sixteen lines of knots, each line a crossing of the plain. Run a finger down it and feel the road begin.'},
-    nomadMap:{name:'Lined map',desc:'A map of the riding country with twelve pastures on one side and the thirteenth underneath.'},
-    nomadBell:{name:'White herd bell',desc:'Even in tall grass a calf can find its mother by this sound.'},
-    nomadSun:{name:'Harness of four trials',desc:'Four pierced discs from the riders of the steppe. The one for the hunt is marked with an antler.'},
-    nomadStud:{name:'Mare tally',desc:'Four generations of mares in a stick the length of your hand.'}
+    nomadMantle:{name:'Shepherd’s cloak',slot:'back',tags:'wool clothing',traits:{warmth:3,guard:1},desc:'Two fleeces sewn at the shoulder. The back is printed with the names of the people you rode for.'},
+    nomadSong:{slot:'offhand',tags:'book textile',traits:{heart:1,lore:1},name:'Felt epic',desc:'Sixteen lines of knots, each line a crossing of the plain. Run a finger down it and feel the road begin.'},
+    nomadMap:{slot:'tool',tags:'map',traits:{sight:2},name:'Lined map',desc:'A map of the riding country with twelve pastures on one side and the thirteenth underneath.'},
+    nomadBell:{slot:'charm',tags:'bell bronze',traits:{wild:1,speech:1},name:'White herd bell',desc:'Even in tall grass a calf can find its mother by this sound.'},
+    nomadSun:{slot:'mount',tags:'tack gold',traits:{speed:2,might:1},name:'Harness of four trials',desc:'Four pierced discs from the riders of the steppe. The one for the hunt is marked with an antler.'},
+    nomadStud:{slot:'charm',tags:'wood',traits:{speech:2},name:'Mare tally',desc:'Four generations of mares in a stick the length of your hand.'}
   },
   init:()=>({
-    started:false,at:5,last:5,rider:'Iven',turn:0,talent:'',page:'',inherit:false,
+    shareBuy:-1,option:null,broker:'',runs:[],customers:[],started:false,at:5,last:5,rider:'Iven',turn:0,talent:'',page:'',inherit:false,
     fields:land.map(l=>l[1]),grassCut:[],sheds:[],planted:[],wells:[],focus:'mares',
     sheep:5,mares:3,oxen:1,hay:3,milk:3,felt:2,values:[0,0,0],laws:[],memories:[],flags:{},
     serial:0,string:[first()],sire:-1,retired:[],races:0,suns:0,play:null,sport:[],

@@ -1,3 +1,4 @@
+import {warehouse,notes} from './road/carriers.mjs'
 // Exports places roadFold (off pass), roadKilns, roadHair, roadPool, roadCup,
 // roadBreak, roadDive. Items roadBit, roadFan. Milestones road:merchant,
 // road:bride, road:lover, road:reckoning, road:queen, road:canal, road:wild, road:courier.
@@ -87,7 +88,7 @@ function market(c,add){
     c.give('coin',3); f.feed=Math.min(3,f.feed+1)
     c.log(c.pick(['The chestnut tells you where to scratch with deft flicks of the tail.','One little foal has a star on her forehead and the beginnings of a second.','A dapple grey falls asleep on your shoulder. When she wakes you have a very stiff neck.']))
   })
-  if(f.feed<3) add('feed','Load oats',{group,cost:{coin:1},hours:0,hint:'Save 4h next trip.'},()=>{
+  if(f.feed<3&&f.court!=='arrears') add('feed','Load oats',{group,cost:{coin:1},hours:0,hint:'Save 4h next trip.'},()=>{
     f.feed++; c.log('You tuck the bag under the box seat.')
   })
   if(f.hand) add('leave','Pay off '+hands[f.hand][0],{group,hours:0,hint:'Rehire at their home.'},()=>{
@@ -115,13 +116,14 @@ function travel(c,add){
   for(const [a,b,base,k] of roads){
     if(a!==t&&b!==t)continue
     const dest=t===a?b:a
-    const hours=base+(f.feed?0:4)-(c.has('roadFan')?2:0)
+    const fed=f.feed||f.court==='arrears'
+    const hours=Math.max(2,base+(fed?0:4)-(c.has('roadFan')?2:0)-Math.min(2,c.trait('speed')))
     const danger=risk(c,k)
     const forecast=goods.map(i=>names[i]+' '+quote(f,dest,i,h+hours).sell).join(', ')
     add('ride'+dest,'To '+name(dest),{group:'Horse roads',hours,
-      hint:(danger?perils[k][0]+' ('+danger+'/6 chance of delay, bypass with '+c.item(perils[k][5]).name+'). ':'Clear. ')+(f.feed?'Uses 1 feed. ':'Includes 4h grazing. ')+'Bids on schedule · '+forecast},()=>{
+      hint:(danger?perils[k][0]+' ('+danger+'/6 chance of delay, bypass with '+c.item(perils[k][5]).name+'). ':'Clear. ')+(f.court==='arrears'?'Free oats. ':f.feed?'Uses 1 feed. ':'Includes 4h grazing. ')+'Bids on schedule · '+forecast},()=>{
       f.arrived=f.cargo.slice()
-      if(f.feed) f.feed--
+      if(f.feed&&f.court!=='arrears') f.feed--
       c.log(c.pick(['Roadside shrines go by, each with its tuft of black tail hair tied in a different knot.','The cart tracks here are so deep the grass tickles your ankles from the box.','Grass gives way to knapped stone and back to grass. You pass a lark singing at eye level.']))
       if(c.rand(6)<danger){
         f.block={dest,k}
@@ -270,12 +272,13 @@ export default {
     roadDive:{name:'The drowned racecourse',desc:c=>track[c.f.dive.at][1],links:[]}
   },
   items:{
-    roadFan:{name:'Ford fan',desc:'A folding chart of the horse kingdoms. Saves two hours on every crossing.'},
-    roadBit:{name:'Gnawed gold bit',desc:'The first queen left a message. Let the lake out through the white mouth beneath the finish line.'}
+    roadBell:{name:'Through bell',slot:'charm',tags:'bell bronze',traits:{speed:1,speech:1},desc:'Three shippers guarantee passage with this little bronze bell.'},
+    roadFan:{slot:'offhand',tags:'map chart',traits:{sight:1,haul:1},name:'Ford fan',desc:'A folding chart of the horse kingdoms. Saves two hours on every crossing.'},
+    roadBit:{tags:'gold metal key',slot:'tool',traits:{sight:2},name:'Gnawed gold bit',desc:'The first queen left a message. Let the lake out through the white mouth beneath the finish line.'}
   },
   init:()=>({
     cargo:[0,0,0,0], arrived:[0,0,0,0], feed:0, wheels:0, hand:'', sold:0, mail:null, block:null, dive:null,
-    votes:[],rule:'',heard:false,bit:false,lover:false,bride:false,open:false,ring:false,
+    depot:false,hearing:0,bill:null,court:'',turns:0,votes:[],rule:'',heard:false,bit:false,lover:false,bride:false,open:false,ring:false,
     balance:Object.fromEntries(Object.keys(towns).map(t=>[t,[0,0,0,0]])),
     stamp:Object.fromEntries(Object.keys(towns).map(t=>[t,[0,0,0,0]]))
   }),
@@ -283,6 +286,8 @@ export default {
     if(c.at==='roadBreak')return obstacle(c,add)
     if(c.at==='roadDive')return diving(c,add)
     if(!towns[c.at])return
+    warehouse(c,add,load,capacity)
+    if(c.f.depot&&c.state.flags.exchange?.open)return
     travel(c,add); market(c,add); people(c,add)
   },
   scene(c){
@@ -291,6 +296,7 @@ export default {
     if(t==='roadDive')return track[f.dive.at][0]+' · '+f.dive.air+' air. Keep 2 for the winch.'
     if(!towns[t])return
     const stock=goods.filter(i=>f.cargo[i]).map(i=>f.cargo[i]+' '+names[i]).join(', ')
+    if(c.f.depot&&c.state.flags.exchange?.open)return (stock||'No freight loaded')+' · '+load(f)+'/'+capacity(f)+' lots\n'+notes(c)
     return 'Freight '+load(f)+'/'+capacity(f)+(f.sold<10?' · imports sold '+f.sold+'/10 for ford fan':'')+' · '+(stock||'no goods')+' · feed '+f.feed+'/3'+(f.hand?' · '+hands[f.hand][0]:'')+'. '+message(f,h)+
       '\n\nFair premium (+5) on '+demand(h)+' for '+close(h)+'h. Next, '+demand(h+48)+'. '+(f.rule?reports[f.rule]:'Spring pledges '+f.votes.length+'/4. The crown waits at the Cup of Kings.')
   },

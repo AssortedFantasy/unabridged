@@ -5,6 +5,7 @@ import {all,ports,portName,regions,roads,groups,short,uses,useOf,mills,join,pric
 export const ripples=[
   ['wanted:outlaw','free',{exSeal:-2,ink:-1,exBoot:-1},'Runners order new papers and walking shoes.'],
   ['wanted:haven','steppe',{exFelt:-2,exWheat:-2},'The refuge draws food and tents off the road.'],
+  ['road:union','high',{exWheel:-2,exFelt:-1},'The new owners refit the mail carts.'],
   ['road:queen','steppe',{exWheel:-2,exBoot:-1,exWool:2},'Lather pays for two remount wagons every morning.'],
   ['road:canal','steppe',{exWheat:3,exBrick:-3},'The lock crews send grain back in the brick carts.'],
   ['road:wild','steppe',{exHide:-2,exMilk:3},'Drivers switch to hide harnesses for the wilder herds.'],

@@ -30,7 +30,15 @@ Rank 4 removes the risk. Hire Oto at the Kilns to cover the first two hazards or
 
 A Ford fan and ten imports increase caravanserai income in [The Tower of Babel](tower.md). A freight service there links the desert to Penny Fold. Oto's story and the succession affect the herders in [The House in the Grass](nomad.md).
 
+After opening [The Twelve Yards](exchange.md), visit the carriers’ yard in any horse town. Break a freight lot into a bag item or pay a penny to seal one item into a lot. A Freight cart adds two slots. Equipping speed gear saves up to two hours per crossing.
+
+A through bill costs a two-coin bond. Check the route before signing. Bring an imported lot and settle at the destination. The scarce-goods premium is fixed when you sign and reflects stock at Windward. A further 6 coins is available within 16 hours. Three bills earn the Through bell.
+
 ## Spoilers
+
+### Dov’s case
+
+Follow the hearings from Penny Fold to the Red Kilns, Longhair and the Blue Pans, then back to the Fold. Craft 3 substitutes for a Wagon wheel, lore 3 for Rag paper and heart 3 for Tent felt. For the last examination bring a Ship chronometer, sight 2 or lore 4. Give drivers ownership to improve future through bills by 2 coins and increase demand for wheels at Windward. Collecting arrears instead pays 36 coins and provides free oats permanently.
 
 ### The drowned racecourse
 

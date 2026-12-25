@@ -9,7 +9,20 @@ const road=[start,e('browse list0 inspectbread store home warehouse privatebread
 const order=[start,e('orders post0 home district visitfree home orders')]
 const long=Array(6).fill('exchange:clear')
 const buyRoof=[start,finance(12),e('exit'),'buy:wood','buy:wood',e('enter browse list4 inspectexPlank')]
+const gate=[start,wheat,e('gather exit'),'go:pass','go:high','go:sun','tower:found1']
+const carriers=[start,e('exit'),'go:pass','go:roadFold','road:buy0','road:depot','road:bill','road:back','road:rideroadKilns',c=>c.at==='roadBreak'?'road:fix':'wait','road:depot','road:discharge']
+const prairie=['go:green','go:vine','go:steppe','exchange:enter','exchange:exit','nomad:carry','nomad:outside']
+const loom=[start,'exchange:exit','go:green','go:vine','go:steppe','exchange:enter',e('browse list2 inspectexWool gather gather gather gather same inspectexFelt make make')]
+const doubleShift=[shift,e('home'),finance(6),e('exit'),'buy:wood','buy:wood',e('enter browse list4 inspectwood store store home browse list0 inspectbread found modestore clear')]
 export const tests=[
+  {name:'feed a second shift',steps:doubleShift,check:c=>c.f.towns.market.bin.bread===4&&c.f.towns.market.works.length===2},
+  {name:'charter',steps:[doubleShift,e('home'),finance(6),e('relief choosefreehold')],check:c=>c.done('exchange:charter')},
+  {name:'hammer yard',steps:[buyRoof,e('make home exit'),'buy:iron','buy:iron','buy:wood',e('enter browse list5 inspectexPick make'),'wear:exPick'],check:c=>c.trait('dig')>=2},
+  {name:'wheat to Babel',steps:[gate,'tower:guild','tower:useexWheat','tower:back','tower:plan','tower:lot1','tower:builddates','tower:back','tower:guild','tower:linegrain','tower:back','tower:harvest'],check:c=>c.has('exWheat',4)&&c.state.flags.tower.exported===1},
+  {name:'through bill',steps:carriers,check:c=>c.state.flags.road.turns===1},
+  {name:'traders in the song',steps:[prairie,'nomad:offer0','nomad:back','nomad:ride','nomad:to9','nomad:ride','nomad:to8','nomad:outside','nomad:collect','nomad:back','nomad:ride','nomad:to9','nomad:ride','nomad:to10','nomad:ride','nomad:to6','nomad:ride','nomad:to2','nomad:outside','nomad:arrive'],check:c=>c.state.flags.nomad.customers[0]===0},
+  {name:'from field to cloth',steps:loom,check:c=>c.count('exFelt')===4},
+  {name:'signed delivery',steps:[start,e('orders post0 home exit'),'go:green','go:vine','go:free','go:quay','go:market','go:pass','go:mine',e('enter browse list1 inspectgem gather gather gather exit'),'go:pass','go:market','go:quay','go:free',e('enter orders deliver')],check:c=>c.done('exchange:order')},
   {name:'wholesale',steps:[start,wheat,e('lot3 buy sell exit')],check:c=>c.f.sold===3&&c.at==='market'&&!c.has('exWheat')&&c.count('coin')<12},
   {name:'daily clearing',steps:[start,long,long],check:c=>c.f.day===12&&c.f.loads.length>0&&c.f.merchants.some(m=>m.gain>0)},
   {name:'private lease',steps:shift,check:c=>c.f.towns.market.bin.exWheat===6&&c.f.wages===4},

@@ -1,3 +1,4 @@
+import {checkTerms} from './market.mjs'
 import {age,season,join,stocks,describe,custom,practice,schools,motto,law,enough,pay,grant} from './camp.mjs'
 import {forecast,moveHerd,name,crossing} from './land.mjs'
 import {changeHorses} from './horse.mjs'
@@ -155,7 +156,7 @@ export function pass(c){
   const f=c.f
   moveHerd(c); changeHorses(c)
   if(f.talent==='herder'){ f.hay+=2; f.milk++ }
-  f.turn++; f.page=''
+  f.turn++; checkTerms(c); f.page=''
   if(f.turn===16)conclusion(c)
   else if(f.turn<16&&!season(f)){
     f.inherit=true; f.page='verse'

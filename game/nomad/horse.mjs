@@ -108,13 +108,13 @@ const hints=[
   'Approach against the wind and loose once. Bring back meat and a hide or mark the stag for the wardens.',
   'Guide a wild filly through three gates of brush. A successful catch puts her on the saddle string.'
 ]
-export const gameText=f=>record(mount(f))+'\n\n'+wind(f)+' wind for each contest. Prize money once per game per crossing. A horse may enter every game.'
+export const gameText=(f,c)=>record(mount(f))+'\n\n'+(wind(f)+Math.min(2,c.trait('speed')))+' wind for each contest. Prize money once per game per crossing. A horse may enter every game.'
 export function contests(c,add){
   const f=c.f,h=mount(f)
   games.forEach((k,i)=>{
     add('enter'+i,labels[i],{group:'The riding ground',hint:hints[i],disabled:!h.trust?'Walk the mare first':k==='roundup'&&f.sire>=0?'Expecting a foal':k==='roundup'&&f.sport.includes(k)?'Filly already caught':''},()=>{
       f.page='play'
-      f.play={k,step:0,wind:wind(f),score:0,rival:c.rand(3),heat:0,dist:9,sign:c.rand(3),goals:0,focus:0,alert:0}
+      f.play={k,step:0,wind:wind(f)+Math.min(2,c.trait('speed')),score:0,rival:c.rand(3),heat:0,dist:9,sign:c.rand(3),goals:0,focus:0,alert:0}
       if(k==='race'){
         f.play.mark=18+Math.min(6,f.races)+Number(f.at===1)*2
         c.log('The post riders have hung their coats on the turning stakes. A small boy holds the end of a very long red thread between his teeth.')

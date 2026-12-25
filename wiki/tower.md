@@ -33,6 +33,10 @@ The six storeys need increasing amounts of brick, tablets and families. The fina
 
 A caravanserai allows brick exports and a freight train to Penny Fold in [The Five Mouths](road.md). Its Ford fan also shortens the journey. Visit Cloth City in [The House in the Grass](nomad.md) after founding Babel.
 
+After opening [The Twelve Yards](exchange.md), **Gate workshops** can turn Hard wheat, Fired brick, Potter’s clay and Rag paper into city supplies. Hard coal fires a kiln overnight. Fit a flywheel, a water register and a dormitory to raise the water level, protect N and W from salt and house two extra families. Craft, lore and heart can waive the fitting charges.
+
+Choose one export line. Have enough supplies before calling harvest and staff the required district. Finished goods arrive in your bag in addition to normal production. At Ibis Gate health 7 or higher, the line gives one extra unit. Halt it before the harvest if you need the grain. Three trade harvests and Bell bronze let you set relief rates and supply Ibis Gate in a food crisis.
+
 ## Spoilers
 
 ### Translating the guilds
