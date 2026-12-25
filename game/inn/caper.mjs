@@ -33,7 +33,7 @@ function exits(c,r){
   return xs
 }
 function show(r){
-  return ['jars','manifest','charter','gold','kit'].filter(k=>r[k]).join(', ')||'empty'
+  return ['jars','manifest','charter','gold','kit','proof'].filter(k=>r[k]).map(k=>({kit:'fox cub',proof:'mould'}[k]||k)).join(', ')||'empty'
 }
 function ship(r){
   return 'Landing — Galley — Office\nChain locker — Watch — Strongroom\nCold hold — Pumps — Kiln\n\nMove along rows and columns. The guard walks Galley → Office → Strongroom → Kiln → Pumps → Watch → Chain locker → Landing → repeat. Each action advances him once. Only sharing a stop after the move counts.\n\n'+
@@ -137,23 +137,33 @@ export function jobScene(c){
   if(f.raid)return ship(f.raid)
   if(!f.phase)return 'The black hound raises a lip at you, thinks better of it and goes back to sleep. Under the settle hangs a little curtained door the size of a penny.'
   if(f.phase===1)return 'The customs lighter · Take the jars in the cold hold and get back to Landing. The manifest in the office, charter in the strongroom and mould in the kiln will shape the next job. You can also steal the wages or rescue a trapped animal. At alarm 3 or out of time, swim back empty and retry.\n\nPreparations · '+(Object.keys(f.scout).map(x=>stations[x][3]).join(' ')||'None yet.')+' Two leads will do. The regulars can help.'
-  if(f.phase===2)return 'A hundred mouths ask you to keep the promises the king broke. “There’s only six need actual carrying,” says the girl. “But you’ll have his Excise after you. Get them proof, or get them on side.”\n\nHaul · '+show(f.booty)+(f.booty.proof?', mould':'')+'.'
-  if(f.phase===3)return 'Six households · '+f.delivered.length+'/6 kept. Suspicion '+f.risk+'/5. At five, customs seizes the cargo until you recover it at the Last Court. Each job adds 1 plus the distance tax shown. Hide the boat between runs for relief. A friend’s help saves the tax.\n\n'+jobJournal(c)
-  return 'A little blue flag flies under the settle. The girl in the red coat sits there with her feet in a thimble of water, waiting for her brother.'+(f.phase===4?' She has one last errand for you.':' The boat is yours to use.')
+  if(f.phase===2)return 'A hundred mouths ask you to keep the promises the king broke. “There’s only six need actual carrying,” says the girl. “But you’ll have his Excise after you. Get them proof, or get them on side.”\n\nHaul · '+show(f.booty)+'.'
+  if(f.phase===3)return 'Six households · '+f.delivered.length+'/6 kept. Suspicion '+f.risk+'/5. At five, customs seizes the cargo until you recover it at the Last Court.'+(f.risk>=5?'':f.delivered.length===5?' The last delivery clears suspicion.':covered(f)?' Copies cover the next '+(2-f.delivered.length)+' without suspicion.':' Hide the boat between runs to clear suspicion. A friend’s help saves the distance tax.')+'\n\n'+jobJournal(c)
+  if(f.phase===4)return 'A little blue flag flies under the settle. The girl in the red coat sits there with her feet in a thimble of water. She has one last errand for you.'
+  if(f.phase===5)return 'The girl pulls your collar up round her ears. “He used to whistle when he went looking for me. No tune, just the one note.”\n\n'+jobJournal(c)
+  if(f.phase===6)return 'The shield bearer hangs his coat on a nail. His sister hangs hers on the same nail. “Where are we going to live?”'
+  if(f.result==='fleet')return 'The little blue flag is gone. On its nail you find a letter in a very small hand. “Today he let me take her out alone.” A smear of river mud serves for a seal.'
+  if(f.result==='potter')return 'The siblings have set up a kiln in the old grate. A queue of new clay people waits to have their names cut into the soles of their feet.'
+  return 'A little blue flag flies over the snug. Behind the red curtain the shield bearer is reading to his sister. On the sill a whole row of thimbles has sprouted green.'
 }
 export function jobJournal(c){
   const f=c.f
   if(f.raid)return 'A raid on the customs lighter is waiting at the private table.'
-  if(f.phase===1)return 'Scout two leads at Orr Ferry, Lorn, the Last Court, Copper Delve or Stillwater. Plan the raid in the taproom.'
+  if(f.phase===1){
+    const n=Object.keys(f.scout).length
+    if(n>=2||knows(c,'oar'))return 'Ready to board the lighter at the Firkin’s private table. '+n+' of 5 leads scouted.'
+    return 'Scout '+(n?'one more lead':'two leads')+' at '+Object.keys(stations).filter(k=>!f.scout[k]).map(k=>c.place(k).name).join(', ')+'. Plan the raid in the taproom.'
+  }
   if(f.phase===2)return 'Decide how to move the promises at the Firkin’s private table.'
   if(f.phase===3){
     if(f.risk>=5)return 'Recover the cargo at the Last Court.'
     if(f.route===-1)return 'Choose a promise at the private table in the Firkin.'
     const [at,title,desc,,,mark]=patron(c)
-    return title+' at '+c.place(at).name+'. '+desc+' '+(c.done(mark)?'A friend can help.':'Bring '+patron(c)[4]+'.')
+    return title+' at '+c.place(at).name+'. '+desc+' '+(c.done(mark)?'A friend can help.':'Bring '+patron(c)[4]+'.')+' '+forecast(c,f.route,c.done(mark))
   }
   if(f.phase===4)return 'Ask after the last little passenger behind the settle.'
-  if(f.phase===5)return 'Find the girl’s brother in the barley or by the thirteenth knight. Ask the old company in the taproom if they came back to the Firkin.'
+  if(f.phase===5)return returned(c)?'Call the old company at the Firkin’s private table or look for the shield bearer on Brackenford Green or at Saint Orra’s Keep.':
+    'Look for the shield bearer at Saint Orra’s Keep'+(c.done('key:house')?'.':' or in the Hundred Acre War under the knight’s room.')
   if(f.phase===6)return 'Choose a home for the siblings at the private table.'
 }
 function board(c,add){
@@ -169,16 +179,23 @@ function board(c,add){
     c.mark(id,title)
   })
 }
-function tax(c,i){
-  return c.f.plan==='papers'||c.job==='ford'||i<2||c.trait('sail')>=2?0:1
+const covered=f=>f.plan==='copies'&&f.delivered.length<2
+function risk(c,i,help){
+  if(covered(c.f))return 0
+  return help||c.f.plan==='papers'||c.job==='ford'||i<2||c.trait('sail')>=2?1:2
+}
+function forecast(c,i,help=false){
+  if(c.f.delivered.length===5)return 'Last delivery clears suspicion.'
+  const next=c.f.risk+risk(c,i,help)
+  return 'Suspicion '+c.f.risk+' → '+next+(next>=5?' · boat seized.':'.')
 }
 function deliver(c,help){
   const f=c.f,[,,,story,,,line,closing]=patron(c)
-  const change=f.plan==='copies'&&f.delivered.length<2?0:1+(help?0:tax(c,f.route))
+  const change=risk(c,f.route,help)
   f.risk+=change;f.delivered.push(f.route);f.route=-1
   if(f.plan==='public')c.give('coin',4)
   c.xp(help?'heart':'craft',2)
-  c.log(story+'\n\n'+(help?line:closing)+' Suspicion +'+change+'.'+(f.plan==='public'?' Subscribers pay 4 coin.':''))
+  c.log(story+'\n\n'+(help?line:closing)+(f.delivered.length===6?' Suspicion cleared.':' Suspicion +'+change+'.')+(f.plan==='public'?' Subscribers pay 4 coin.':''))
   if(f.delivered.length===6){
     f.phase=4;f.risk=0;c.mark('cover','Kept six promises on the King’s behalf');c.give('innFlag')
     c.log('The last jar breaks along its seam like a ripe fruit. All over the river boats are lowering their flags to you. You have the freedom of the water. Back at the Firkin there is still one small voice behind the settle.')
@@ -207,7 +224,7 @@ export function jobActions(c,add){
   else if(f.phase===2)board(c,add)
   else if(f.phase===3&&f.risk<5){
     landings.forEach(([at,title,desc,,,mark],i)=>{
-      if(!f.delivered.includes(i)&&f.route!==i)job(add,'promise'+i,title,c.place(at).name+'. '+desc+' Tax '+tax(c,i)+(c.done(mark)?' or call a friend.':'.'),()=>{
+      if(!f.delivered.includes(i)&&f.route!==i)job(add,'promise'+i,title,c.place(at).name+'. '+desc+' '+(c.done(mark)?'With help · ':'')+forecast(c,i,c.done(mark)),()=>{
         f.route=i;c.log(jobJournal(c))
       })
     })
@@ -244,13 +261,18 @@ export function jobRoad(c,add){
       f.scout[c.at]=true;c.xp('guile');c.log(text+' '+benefit)
     },{hours:1,group:'The customs lighter'})
   }
-  if(f.phase===3&&f.risk>=5&&c.at==='court')job(add,'release','Recover the seized boat','Clear suspicion. Pay 3 coin, work a day, or use speech 2 or heart 4.',()=>{
-    f.risk=0;c.log('You have to tell the whole story four times. At the end of the fourth the clerk opens a drawer under the desk. There is the boat, sailing in an inch of ink.')
-  },{hours:c.trait('speech')>=2||c.rank('heart')>=4?1:c.has('coin',3)?2:8,cost:c.trait('speech')>=2||c.rank('heart')>=4||!c.has('coin',3)?{}:{coin:3}})
+  if(f.phase===3&&f.risk>=5&&c.at==='court'){
+    const argue=c.trait('speech')>=2||c.rank('heart')>=4,pay=!argue&&c.has('coin',3)
+    const release=work=>()=>{
+      f.risk=0;c.log((work?'You copy seizure notices until your thumb is black.':pay?'You pay three pennies. The clerk makes a great business of blotting the receipt.':'You have to tell the whole story four times.')+' The clerk opens a drawer under the desk. There is the boat, sailing in an inch of ink.')
+    }
+    job(add,'release','Recover the seized boat',argue?'Argue your case and clear suspicion.':pay?'Pay the fine and clear suspicion.':'Work off the fine and clear suspicion.',release(!argue&&!pay),{hours:argue?1:pay?2:8,cost:pay?{coin:3}:{}})
+    if(pay)job(add,'workfine','Work off the fine','Recover the boat and clear suspicion. Keep your money.',release(true),{hours:8})
+  }
   if(f.phase===3&&f.risk<5&&f.route>=0&&patron(c)[0]===c.at){
     const [,title,,hint,material,mark,line]=patron(c)
-    job(add,'keep','Keep the promise · '+title,hint,()=>deliver(c,false),{hours:2,cost:{[material]:1}})
-    if(c.done(mark))job(add,'aid','Ask for help · '+title,line,()=>deliver(c,true),{hours:1})
+    job(add,'keep','Keep the promise · '+title,hint+' '+forecast(c,f.route),()=>deliver(c,false),{hours:2,cost:{[material]:1}})
+    if(c.done(mark))job(add,'aid','Ask for help · '+title,line+' '+forecast(c,f.route,true),()=>deliver(c,true),{hours:1})
   }
   if(f.phase===5&&(['knMarch','ruin'].includes(c.at)||returned(c)&&c.at==='green'))job(add,'look','Look for the little shield bearer','The girl in your collar knows his name.',()=>found(c),{hours:1})
   if(f.fox&&c.at==='woods'&&f.hunt!==c.day)job(add,'hunt','Follow the six-footed cub','Recover a trinket once a day.',()=>{
@@ -258,7 +280,7 @@ export function jobRoad(c,add){
     c.log('A glint of white among the roots. You kneel, and a six-footed streak of fur hits you in the chest. The prize is '+item+'.')
   },{hours:2})
   const ports=['quay','free','still','under','coast']
-  if(f.phase>=4&&ports.includes(c.at))for(const p of ports)if(c.at!==p)job(add,'boat'+p,c.place(p).name,'Aboard the little boat.',()=>{
-    c.move(p);c.log('The little blue flag goes up. All the water between here and there slides under the keel.')
+  if(f.phase>=4&&ports.includes(c.at))for(const p of ports)if(c.at!==p)job(add,'boat'+p,c.place(p).name,f.result==='fleet'?'Free passage with the siblings.':'Aboard the little boat.',()=>{
+    c.move(p);c.log(f.result==='fleet'?'You whistle a single note. A girl in a red coat puts the tiller hard over and comes alongside to take you aboard.':'The little blue flag goes up. All the water between here and there slides under the keel.')
   },{group:'Free of the river',hours:1,cost:f.plan==='papers'&&f.result!=='fleet'?{coin:1}:{}})
 }

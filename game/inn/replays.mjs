@@ -1,3 +1,4 @@
+import {jobScene,jobJournal} from './caper.mjs'
 const tap='go:innTap'
 const role=(past,skill,job)=>['path:past','path:past'+past,'path:train'+skill,'path:take'+job]
 const dice=[tap,'inn:bones']
@@ -27,6 +28,15 @@ tests.push(
 )
 const walk=s=>s.split(' ').map(x=>'go:'+x)
 const run=(n,way,there=[],home=way.split(' ').slice(0,-1).reverse().join(' '))=>['inn:promise'+n,walk('inn green '+way),there,'inn:keep',home?walk(home):[],walk('green inn innTap')]
+const seized=[jars,'inn:cloak',walk('inn green'),'spin',walk('inn innTap'),run(0,'woods',['wood']),run(1,'market pass ruin'),
+  'inn:promise2',walk('inn green woods fen under'),c=>{
+    if(!jobJournal(c).includes('boat seized'))throw Error('Missing seizure warning on the third delivery')
+    return 'inn:keep'
+  },walk('still court')]
+tests.push(
+  {name:'Work for the Excise even with money in hand',steps:[seized,'inn:workfine'],check:c=>!c.f.risk&&c.count('coin')===18&&c.f.delivered.length===3},
+  {name:'Buy back the boat',steps:[seized,'inn:release'],check:c=>!c.f.risk&&c.count('coin')===15&&c.f.delivered.length===3}
+)
 tests.push({
   name:'The six households and the snug',
   steps:[truth,acts('raid deck6 lootjars deck7 deck8 lootproof deck7 deck6 deck0 land copies'),
@@ -35,7 +45,7 @@ tests.push({
     walk('inn green market'),'buy:ink','buy:oil','buy:rope',walk('green inn innTap'),
     run(3,'vine'),run(4,'market quay free'),'inn:conceal',run(5,'market pass high'),
     'inn:brother',walk('inn green market pass ruin'),'inn:look',walk('pass market green inn innTap'),'inn:safe'
-  ],check:c=>c.done('inn:cover')&&c.has('innSmall')&&c.trait('sail')===1
+  ],check:c=>c.done('inn:cover')&&c.has('innSmall')&&c.trait('sail')===1&&jobScene(c).includes('his sister')
 })
 tests.push(
   {name:'A stranger’s coat',steps:[role('cell','guile','salt'),tap,'inn:old',{id:'inn:denypast',answer:'East'},'go:inn','go:green','go:market',acts('again corner'),{id:'inn:send',answer:'I could hear your heart.'},'inn:profession','go:green','go:inn',tap,'inn:own',Array(5).fill('rest'),acts('unseal shutter')],check:c=>c.f.word==='quiet'&&c.f.publicName==='East'&&c.has('innPacket')&&c.done('inn:returncell')},

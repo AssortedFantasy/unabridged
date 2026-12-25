@@ -80,7 +80,9 @@ To widen your choices, get a manifest at the office, use a key or Long Petal in 
 
 Shield-bearers can change the watch. A cutpurse can lift the passing guard’s key. Copyists can reproduce the charter from the manifest and smugglers can lose all alarm with the jars aboard. River guides avoid distance tax on deliveries.
 
-Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. Check the journal for supplies. Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court.
+Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. The journal shows supplies and expected suspicion. Each delivery normally adds 1, plus 1 for the four distant households unless you call a friend, have Sail 2 or have another exemption.
+
+Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court. With Speech 2 or Heart 4 you can talk your way out in an hour. Otherwise work for eight hours or pay 3 coin and spend two hours. The sixth delivery clears suspicion without a seizure.
 
 After six deliveries the **Little blue flag** opens sailing between Orr Ferry, Lorn, Stillwater, Shingle Bay and the Lantern Sea. Hear the girl, find her brother at the thirteenth knight and return. Settle the pair in the snug for a charm, give them the boat for a pilot’s coat and free passage, or use the stolen mould for clay gloves.
 
