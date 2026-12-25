@@ -98,7 +98,7 @@ function bride(c,add){
     f.bargain=true
     c.log('She sets the stone in an old socket of her jaw. There are a great many rings about her person and very few of them on her fingers.')
   },{cost:{gem:1}})
-  if(f.lie)g('tell','Sell her the exact lie','Eight coin and another way to cheat the floor. Irrevocable.',()=>{
+  if(f.lie)g('tell','Sell her the exact lie','Eight coin and her help. The band will expose the lie. Saving Valentine now takes 12 infamy. Irrevocable.',()=>{
     f.bargain='sold';c.give('coin',8)
     c.log('She writes it down in her little book and tears the page into small squares for the band to play. “The music will follow his story right up to the point of departure.”')
   })
@@ -141,6 +141,7 @@ const guests=[
 ]
 const course=['','The soup','The boar','The wedding cake','The cheese cart']
 const cut=f=>f.post.includes('knLoft')?4:3
+const required=f=>f.bargain==='sold'?12:9
 const sitting=f=>f.table.map(n=>guests[n][0]).join(' → ')
 const front=f=>guests[f.table[0]]
 const guest=f=>front(f)[0]
@@ -150,10 +151,11 @@ const count=f=>f.post.includes('spire')?4:3
 export function feastScene(c){
   const f=c.f
   if(f.page!=='feast')return
-  if(f.course>cut(f))return 'The band holds a note. Valentine’s hand is halfway into the model hearse. Infamy '+f.clatter+'/9 · table money '+f.loot+'. Rosemary looks at you. A long, perfectly unnecessary pause.'
+  const goal=required(f)
+  if(f.course>cut(f))return (f.bargain==='sold'?'The band sings the story exactly as you sold it. By the last verse even the footmen know where you lied. ':'The band holds a note. ')+'Valentine’s hand is halfway into the model hearse. Infamy '+f.clatter+'/'+goal+' · table money '+f.loot+'. Rosemary looks at you. A long, perfectly unnecessary pause.'
   const [who,role,vice,line]=front(f)
-  return course[f.course]+' · course '+f.course+'/'+cut(f)+' · infamy '+f.clatter+'/9 · table money '+f.loot+' · distractions '+(count(f)-spent(f))+'.\n\n'+
-    sitting(f)+'. '+who+', '+role+' · '+vice+'. '+line+'\n\nOne insult per course. The next guest then steps up. At nine infamy the groom inherits the carriage. Distractions and shifting chairs are free. Your thefts from the table pay out at the end.'
+  return course[f.course]+' · course '+f.course+'/'+cut(f)+' · infamy '+f.clatter+'/'+goal+' · table money '+f.loot+' · distractions '+(count(f)-spent(f))+'.\n\n'+
+    sitting(f)+'. '+who+', '+role+' · '+vice+'. '+line+'\n\nOne insult per course. The next guest then steps up. '+(f.bargain==='sold'?'The band knows your lie. ':'')+'At '+goal+' infamy the groom inherits the carriage. Distractions cost no course. Your thefts from the table pay out at the end.'
 }
 const jokes={
  vanity:['Propose a toast to the original teeth','Valentine holds his wineglass under the chair. The footman crawling round to clink it finds the old set in a saucer. The applause is rather longer than the speech.'],
@@ -178,7 +180,7 @@ function finish(c,key,line,prize,cash){
 }
 function end(c,add){
   const f=c.f,actn=act(c,add,'The happy couple')
-  if(f.clatter>=9){
+  if(f.clatter>=required(f)){
     actn('marry','Raise the glass to Valentine','He keeps the carriage. You take twenty coin and the evening suit.',()=>{
       finish(c,'marry','The ring in the floor comes up in the porter’s hand. Absolutely nothing happens. For the first time in her life Rosemary shows a trace of uncertainty. “I believe I’m going to enjoy myself.” They are three streets away before the innkeeper discovers the spoons have gone.','disGold',20)
     })
@@ -197,7 +199,7 @@ function end(c,add){
   if(f.bargain)actn('drop','Give Rosemary the sign','Go through with the betrayal. Thirty coin and her hatpin.',()=>{
     finish(c,'drop','At the first note of the private tune the band goes up on its toes like a line of dancers. The groom goes down. In the sudden silence Rosemary reaches through your lapel to pin something to your shirt, and you feel the point of it exactly over your heart. “Next time I expect you to make more of an effort.”','disBride',30)
   })
-  if(clerk(c)&&(f.bargain||f.clatter>=9))actn('double','Pull him inside the coat again','Keep the heart you once heard. Twenty-four coin. A dangerous new travelling companion.',()=>{
+  if(clerk(c)&&(f.bargain||f.clatter>=required(f)))actn('double','Pull him inside the coat again','Keep the heart you once heard. Twenty-four coin. A dangerous new travelling companion.',()=>{
     finish(c,'double','“I think we’ve misunderstood one another,” you say. You turn the coat over his head as he once did for you. He goes down to the size of a little blue knot on the lining. For a long time after that you can feel the two heartbeats trying to outpace one another. Once a day, on the inside of the coat, a fresh red carnation.','disVole',24)
   })
 }

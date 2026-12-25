@@ -76,16 +76,17 @@ function journal(c){
     f.cargo.length?'Live cargo · '+f.cargo.length+'. Unwrap the goods under Good company.':''].filter(Boolean).join(' ')||undefined
 }
 function after(c,a,prev){
+  fail(c)
   if(!active(c)){if(c.f.page)c.f.page='';return}
   const f=c.f
-  if(f.page&&prev.at!==c.at)f.page=''
+  if(f.page&&(prev.at!==c.at||prev.flags.path?.job!==c.job))f.page=''
   if(f.used['bug'+prev.at]&&prev.at!==c.at)f.used['road'+prev.at]=true
   if(a.id==='disgrace:openhere')f.started=true
   if(target(c))opening(c,a)
-  reaction(c,a,prev);feed(c,a,prev);fail(c)
+  reaction(c,a,prev);feed(c,a,prev)
 }
 export default {
-  id:'disgrace',title:'Good company',items,init,actions,scene,journal,after,tests,needs:['path'],
+  id:'disgrace',title:'Good company for a rogue',items,init,actions,scene,journal,after,tests,needs:['path'],
   guide:{at:'inn',text:'Choose a clerk in disgrace, or work as a cutpurse, factor or smuggler. Look again at the people around you.'},
   defeat(c){c.f.page=''}
 }

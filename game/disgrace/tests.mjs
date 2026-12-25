@@ -16,5 +16,10 @@ export default [
  test('stranger','','!wear:pathCoat h meet pastwidow scribe @green h old @market @quay @free h join ruin speech insult double',c=>c.done('disgrace:double')),
  test('crowd','palm','!path:use h flick @green h openplant plantinn @inn h report',c=>c.has('disXgreen')&&c.f.swaps[0].done),
  test('animals','salt','!path:use h openzoo hatchschool @green h openzoo looseschool @inn @green h vermin',c=>c.has('disXgreen')&&c.f.used['ridgreen']),
+ test('Uninterested buyer','salt','h openzoo hatchwire @green @market h openzoo sellwire',c=>c.count('coin')===16&&!c.f.cargo.length),
+ test('The third new stop','salt','h openzoo hatchwire @green @market @green @market @quay h openzoo sellwire',c=>c.count('coin')===23&&!c.f.cargo.length),
+ test('Full grown before departure','salt','@green !bake !bake h openzoo hatchschool feedschool feedschool feedschool feedschool @inn h openzoo sellschool',c=>!c.f.cargo.length&&c.f.shame===1),
+ test('Hands out on changing trade','palm','!rest !rest h inspect liftLeft !path:trainguile !path:takebarter',c=>!c.f.page&&c.f.palm.inn.stack.length===4),
+ test('The band knows the lie','','h meet pastwidow scribe @green h old @market @quay h rose tell @free h join ruin speech insult again speech spoon spoon drop',c=>c.f.clatter===6&&c.done('disgrace:drop')),
  test('enterprise','barter','h openstock pitchvanity @green h study openstock float @market h study openstock float unload',c=>c.done('disgrace:house'))
 ]

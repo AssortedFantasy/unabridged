@@ -1,4 +1,4 @@
-# Good company
+# Good company for a rogue
 
 Choose **A clerk in disgrace** in [Training](path.md) or take up work as a **Cutpurse**, **Factor** or **Smuggler**. At the Fox and Firkin, take the measure of the cider taster. Look under Good company at other stops. There are people worth robbing in 55 existing places, from the bread oven on the green to the room under the eaves.
 
@@ -39,7 +39,7 @@ Live cargo travels separately from the sealed parcel in Training. Haul raises yo
 | Kiln toad | Ore | Uplands, woods and mines | Fear |
 | Money spider | Ink | Every third new stop | Greed |
 
-Sell away from the hatching place or turn an animal loose to steal someone’s prize. A matching vice or a local opening cuts the required size by one. Leave and come back to charge a second fee for removing the infestation.
+Sell away from the hatching place for three coin per size, or turn an animal loose to steal someone’s prize. A matching vice or a local opening adds four coin to a sale and cuts the size needed for an infestation by one. Leave and come back to charge a second fee for removing the infestation.
 
 ## Connections
 
@@ -61,4 +61,6 @@ The wedding is in the Free City of Lorn. It waits if you leave. Each insult uses
 
 For a straightforward win, take the cider taster’s Tin spur to embarrass the first guest, then give the speech from your calling and insult the third guest. An uncle from Cloth Market or the wolf from Hartwood gives you free points. Sir Pim’s room can buy a fourth course.
 
-At nine infamy you can let the couple marry. To steal the hearse, use your old crime or a cutpurse’s trick for the original lie, take a substitute bride from the Left Glove or earn three points of shame from bad behaviour such as bankrupting your subscribers. Below nine you can let the floor open or rewind dinner and lose the money on the table. Rosemary’s bargain permits betrayal at any score. A disgraced clerk with her support or nine infamy can put the groom back in the coat.
+At nine infamy you can let the couple marry. Selling Rosemary the exact lie earns eight coin but raises the target to twelve, even on a second attempt. Giving a gem or trophy keeps the target at nine.
+
+Meet the target to steal the hearse as well if you used your old crime or a cutpurse’s trick for the original lie, took a substitute bride from the Left Glove or earned three points of shame from bad behaviour such as bankrupting your subscribers. Below target you can let the floor open or rewind dinner and lose the money on the table. Rosemary’s bargain permits betrayal at any score. A disgraced clerk with her support or a winning score can put the groom back in the coat.

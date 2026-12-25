@@ -29,7 +29,7 @@ export function feed(c,action,prev){
   for(const egg of f.cargo){
     if(egg.trail.includes(c.at)||egg.size>=5)continue
     egg.trail.push(c.at)
-    const tr=egg.kind==='wire'?egg.trail.length%3===0:crossing.includes(egg.kind)
+    const tr=egg.kind==='wire'?(egg.trail.length-1)%3===0:crossing.includes(egg.kind)
     if(tr){
       const n=packet(c)?2:1
       egg.size=Math.min(5,egg.size+n)
@@ -42,7 +42,7 @@ export function manifest(c){
   if(f.page!=='zoo')return
   const local=classes(c).map(animal).join(', ')
   return 'A smuggler’s live cargo. Size up to five. New stops grow the animal matching that road by one, twice as fast with your sealed parcel. The spider counts every third new stop. Here · '+(local||'dry stone')+'.\n\n'+
-    (f.cargo.map(egg=>animal(egg.kind)+' '+egg.size+'/5 · '+egg.trail.length+' stops · likes '+animals[egg.kind][3]).join('\n')||'Nothing is moving under the coat.')+
+    (f.cargo.map(egg=>animal(egg.kind)+' '+egg.size+'/5 · '+(egg.trail.length-1)+' stops since '+c.place(egg.trail[0]).name+' · likes '+animals[egg.kind][3]).join('\n')||'Nothing is moving under the coat.')+
     '\n\n'+folk[c.at][2]
 }
 export function beasts(c,add){
@@ -62,7 +62,7 @@ export function beasts(c,add){
         c.log('The end of the feeding spoon goes in red and comes out white. Something has taken even the paint. '+name+' · size 1.')
       },{cost:{[item]:1},disabled:f.cargo.length>=capacity(c)?'Your coat is full. Haul adds space.':''})
     }else{
-      const easy=taste(k)===vice||f.angle[k],need=rank(k)+(easy?0:1)
+      const easy=taste(k)===vice||!!f.angle[k],need=rank(k)+(easy?0:1)
       const sold=egg.size*3+Number(easy)*4
       const drop=()=>{f.cargo=f.cargo.filter(t=>t.kind!==z)}
       const skill=act(c,add,name+' · '+egg.size+'/5')
@@ -77,10 +77,10 @@ export function beasts(c,add){
       if(egg.size<5)skill('feed'+z,'Feed the '+name.toLowerCase(),'One more size without travel.',()=>{
         egg.size++;c.log('A black tongue makes an affectionate circuit of your finger.')
       },{cost:{[item]:1}})
-      skill('sell'+z,'Sell for '+sold+' coin','Needs a journey away from its hatching place.',()=>{
+      skill('sell'+z,'Sell for '+sold+' coin','Three per size. A matching vice or opening adds four.',()=>{
         drop();c.give('coin',sold);f.shame+=Number(egg.size===5)
         c.log('The buyer gives the thing a good shake and listens to the contents. “Quiet,” he says with satisfaction. “The wife will never know.”')
-      },{disabled:egg.trail.length<2||egg.trail[0]===k?'Take the animal somewhere else.':''})
+      },{disabled:egg.trail[0]===k?'Sell away from the hatching place.':''})
     }
   }
 }
