@@ -26,6 +26,7 @@ const run=[q('launch'),Array(5).fill(steering)]
 const cook=s=>[s.split('').map(n=>'marrow:flavor'+n),'marrow:serve']
 const kite=[entry,form('slot1 growhooks back slot4 growbladder'),q('@mrTongue breathe @mrKite')]
 const blue=q('post0 fly2 fly1 fly2 fly3 fly2')
+const postFlight=[kite,blue,q('learn glide post1 fly2 fly2 fly1 fly3 fly0 fly2 glide post2 fly1 fly2 fly1 fly1 fly2 fly3 fly2')]
 const calm=Array.from({length:10},()=>c=>{
   const h=c.f.hunt
   if(!h.active) return 'wait'
@@ -53,7 +54,9 @@ export const tests=[
     blue,q('share thread compact workshops')],check:c=>c.done('marrow:small') && c.f.history.length===3 && c.has('wood',3)},
   {name:'old river',steps:[kingdom,q('yard collarDoor')],check:c=>c.at==='mrDoor' && c.done('marrow:yard') && c.done('marrow:dog') && c.has('mrHome')},
   {name:'leave by the orchard',steps:[kingdom,q('field')],check:c=>c.at==='woods' && c.done('marrow:concord')},
-  {name:'school flight',steps:[kite,blue,q('learn glide post1 fly2 fly2 fly1 fly3 fly0 fly2 glide post2 fly1 fly2 fly1 fly1 fly2 fly3 fly2'),form('slot2 growbeak'),q('blow postbox')],
+  {name:'A note in the wool',steps:[kite,q('@mrSail @mrMeadow learn'),form('slot3 growrose'),q('fleece hunt muffle guard release thread @mrScar @mrNursery raise4')],check:c=>c.f.pet===4&&c.f.results[4]==='released'&&c.has('mrWool')},
+  {name:'A second seat above the chimney',steps:[postFlight,q('glide @mrSail @mrMeadow learn'),form('slot3 growrose'),q('fleece @mrSail @mrKite @mrChimney learn'),form('slot1 growwings'),q('whistle peep confess down @mrTongue breathe @mrKite @mrChimney tandem sling sling')],check:c=>c.done('marrow:ida')&&c.f.letter==='together'&&c.at==='mrNest'},
+  {name:'school flight',steps:[postFlight,form('slot2 growbeak'),q('blow postbox')],
     check:c=>c.done('marrow:school') && c.done('marrow:cough') && c.f.letter==='delivered'},
   {name:'two coats',steps:[entry,form('slot0 growbark back slot1 growfists back slot3 growthorn back faces save0'),q('abroad @bone @under @mine'),'ore',q('split @under @bone @mrRib'),form('human'),form('faces wear0')],check:c=>c.has('ore',6) && c.f.parts[1]==='fists' && !c.f.abroad},
   {name:'brace and cut',steps:[entry,form('slot1 growfists back slot2 growteeth back slot3 growthorn'),q('@mrScar hunt guard bite bite')],check:c=>c.f.results[0]==='slain'},

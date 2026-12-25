@@ -28,7 +28,7 @@ const pos=['close','middle','far']
 const names=xs=>xs.map(i=>beasts[i][8]).join(', ')||'none'
 const foe=f=>beasts[f.hunt.id]
 const move=f=>{const choices=foe(f)[6];return choices[f.hunt.turn%choices.length]}
-// These three bindings can be removed without a song. Tell the player what
+// These bindings can be removed without a song. Tell the player what
 // opening to work toward before they start spending focus or taking blows.
 const openings={
   0:['Watch the hook. At middle range on Sigh, two focus lets you lift it with the butt of a spear.',
@@ -37,6 +37,9 @@ const openings={
   2:['The red tape has a counterfoil. Bring ink right up to him when he calls “Sign here”.',
     'Sign here',0,0,'Sign for the last traveller',
     'In the little space left on the roll you write your own name. He looks behind you, out over the road. You turn the page for him. It is blank.',{ink:1}],
+  4:['The bell outruns its cord. Muffle Alarm with lung fleece, stay far for Snap, then catch the slack cord from the middle on Roll.',
+    'Roll',1,0,'Slip the cord over his lip',
+    'The bell falls into your hand. For a moment you and the otter stand quite still waiting for the clang. He gives a tiny experimental bark.'],
   5:['She is giving you directions. Move far when she wags a finger, then move to the middle when she beckons. The current will carry you into her palm.',
     'Read a palm',0,0,'Show her where your ring used to be',
     'First the little finger, then the thumb. You let the knuckles open one at a time. She copies you. The ring slips off and lands with a sound like a gate falling flat.']
@@ -80,7 +83,7 @@ function fight(c,add) {
     act('release',label,'Free the creature before it moves. No trust required.',()=>{
       c.log(line)
       end(c,true)
-    },{cost,disabled:h.id===5&&h.invited!==h.turn?'Follow both gestures first.':h.range!==band?'Start this beat at '+pos[band]+' range.':h.focus<focus?'Need '+focus+' focus.':''})
+    },{cost,disabled:h.id===4&&!h.muffled?'Muffle the bell during Alarm.':h.id===5&&h.invited!==h.turn?'Follow both gestures first.':h.range!==band?'Start this beat at '+pos[band]+' range.':h.focus<focus?'Need '+focus+' focus.':''})
   }
   function respond(block=0) {
     if(h.hp<=0) return end(c,false)
@@ -98,6 +101,11 @@ function fight(c,add) {
     }
     if(c.hp>0 && has(f,'twin')) c.heal(1)
   }
+  if(h.id===4&&name==='Alarm'&&!h.muffled)act('muffle','Catch the clapper in lung fleece','Spend one fleece from the meadow. Mute this blow and drift out one band.',()=>{
+    h.muffled=true
+    c.log('The note goes into the wool. Even through two layers your fingers tingle. The otter snaps at the place where the sound should be.')
+    respond(n+2)
+  },{cost:{mrWool:1}})
   const price=h.range===2 && !has(f,'spool')?1:0
   const hit=Math.max(1,3+s.fang+Math.floor(c.rank('blade')/4)+h.focus-h.range*2)
   act('bite','Strike for '+hit,'Consumes all focus. Adds one fever.',()=>{

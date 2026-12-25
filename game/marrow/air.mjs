@@ -31,6 +31,7 @@ export function airText(c) {
       '\n\nWind and steering change your speed (±2 max). Move by speed plus thermal. Miss a hoop and spend a stay. Leave the 0–6 band and crash. Sight 4, focus 4 or a weather flower gives one height of leeway.'
   }
   if(c.at==='mrKite') return 'Rig a kite to reach the Tall Nest. The crew sell you nothing you don’t need. They expect the air to pay you back.'
+  if(c.at==='mrNest'&&f.letter==='together')return 'Two people hang a swing from an oar. The old bird holds the rope in her beak while the woman ties a knot with both hands.'
   if(c.at==='mrNest') return f.rescue?'The new arrivals have chalked a hopscotch court on a sleeping wing.':'The old bird, Ida, knows the names of every schoolchild who ever looked up and saw her coming.'
   if(c.at==='mrMeadow' && f.rescue) return 'A little flock of newly hatched kites follows the farmers down the hill. Each has a small child looking after it.'
 }
@@ -127,13 +128,28 @@ export function air(c,add) {
       c.give('mrSilk',4)
       c.xp('heart',2)
     })
-    send('peep','Hold the letter to the light','Learn what Ida wanted hidden.',()=>{
+    send('peep','Hold the letter to the light','Break Ida’s confidence. You can still confess to the verger or take it back unread by her.',()=>{
       f.letter='read'
       c.log('There is a picture on one side of the paper. The other is covered in a child’s attempts at the alphabet. At the bottom someone has written in an adult hand, Please will you let me try again at being your mother.')
       c.xp('guile',2)
     })
   }
-  if(c.at==='mrNest' && ['delivered','read'].includes(f.letter)) add('news','Bring word to Ida',{group:'The old bird'},()=>{
+  // Reading the letter does not deliver it. A confessed breach can still
+  // bring Ida and the verger together on a two-way flight through the chimney.
+  if(c.at==='mrEar'&&f.letter==='read')add('confess','Admit you read the letter',{group:'The square letter',hint:'Give her the open letter. Offer a flight from Blue Chimney with four wings and two lung fleece.'},()=>{
+    f.letter='invited'
+    c.log('“I’d have held it up too.” The verger touches her own small handwriting, the loops still going round the wrong way. “I can’t get up to the nest. I tried twice. Would you show me how you do it?” She will meet you at Blue Chimney.')
+  })
+  if(c.at==='mrChimney'&&f.letter==='invited')add('tandem','Carry the verger to Ida',{group:'The square letter',cost:{mrWool:2},disabled:has(f,'wings')?'':'Study a falling leaf and grow four wings.',
+    hint:'Make a sling with two lung fleece. Open permanent passage between Blue Chimney and the Tall Nest.'},()=>{
+    f.letter='together';c.move('mrNest');c.mark('ida','Brought the verger back to Ida');c.xp('heart',3)
+    c.log('At first she grips your neck so hard you see spots. Then a hand lifts away. She is waving.\n\n“Do you want to start over?” Ida asks. “From when I was little?” The verger shakes the hair out of her eyes. “I have to open the chapel in the morning. Can we start from now?”')
+  })
+  if(f.letter==='together'){
+    if(c.at==='mrChimney')station(c,add,'sling','mrNest','Take the verger’s sling up to the nest.')
+    if(c.at==='mrNest')station(c,add,'sling','mrChimney','Take the verger’s sling down to Blue Chimney.')
+  }
+  if(c.at==='mrNest' && ['delivered','read'].includes(f.letter)) add('news',f.letter==='read'?'Return the letter undelivered':'Bring word to Ida',{group:'The old bird',hint:f.letter==='read'?'Stay with Ida and keep her message from the verger permanently.':'Tell her what the verger said.'},()=>{
     c.log(f.letter==='read'?'Ida watches you carefully. “You knew,” she says, “and still you thought I might be lonely enough to come back and sit with me.”':'“She remembers too,” you say. Ida goes to the edge of the nest. A minute later the ledge in the chapel is bending under her weight.')
     f.letter=f.letter==='read'?'stay':'visit'
     c.mark('ida','Learned what the old bird missed')

@@ -58,6 +58,8 @@ At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new bo
 
 Brace twice against the Reed Widow, then ease out the hook during Sigh. Against Her Majesty’s Hand, move far on Wag a finger and to the middle on Beckon. Show your palm after the current carries you close. For Old Number bring ink. Brace twice and move close on Roll call, then sign the register.
 
+At Sneeze Meadow, shear the field for lung fleece. Muffle the Otter’s bell on Alarm, brace at far range during Snap, then slip the cord on Roll. Raise Gong in the White Nursery for better hearing in dreams.
+
 ### Service and flight
 
 The five dishes can be cooked without heat. Try crab and rose, two crabs with rose and tear, tongue with two roses, two crabs with rose and tongue, then crab with tongue and tear.
@@ -69,6 +71,10 @@ From a fresh start these steering sequences hit every hoop. Positive numbers go 
 | Blue run | 0, −1, 0, +1, 0 |
 | School train | 0, 0, −1, +1, −2, 0 |
 | Race the cough | −1, 0, −1, −1, 0, +1, 0 |
+
+After the cough race, bring Ida’s letter to the chapel. Blue Chimney off Kite Market teaches four wings, enough spring to whistle for a tow to the chapel. Deliver it sealed for four nerve silk and return to Ida for three sap.
+
+If you peek, you can return the letter undelivered or admit it to the verger. To take her up yourself, grow the wings and bring two lung fleece to Blue Chimney. A weather flower from Sneeze Meadow helps gather both at once. The sling stays open both ways between Blue Chimney and the Tall Nest.
 
 ### Inside the heart
 
