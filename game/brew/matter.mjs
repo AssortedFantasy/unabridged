@@ -36,6 +36,8 @@ export function material(c,id){
 }
 export function assay(c,id){
   if(Object.hasOwn(signsOf,id))return signsOf[id]
+  const pure=signs.findIndex((s,i)=>id===saltId(i)||id==='form'+s)
+  if(pure!==-1)return [pure,pure]
   const x=c.item(id),tags=x.tags
   const a=skins.find(([,ks])=>intersects(tags,ks))?.[0]??5
   let b=tint.findIndex(ks=>intersects(tags,ks))
@@ -82,3 +84,4 @@ export function props(products){
   }
   return upgrades
 }
+
