@@ -5,7 +5,7 @@ import {terrain,night,weatherAt} from './roads.mjs'
 import {fighter,can,resolve,cost,phase} from './beat.mjs'
 import {distance,plan,tell,clamp} from './mind.mjs'
 import {calls,utter,remembered,memory} from './origins.mjs'
-import {result,support} from './saga.mjs'
+import {result,support,vowHint} from './saga.mjs'
 
 const titles={dry:'road',thorn:'briars',wall:'cover',mud:'mud',pool:'water',fire:'fire',ward:'rune',frost:'ice'}
 function map(b){
@@ -114,13 +114,13 @@ function spoils(c,add,b){
       ['raise','Pull the captives out','Free every lost soul. The road dies.',f.story.freed<2&&f.honour<6&&c.rank('heart')<5?'Spare two captors on this trail, earn honour 6 or reach heart 5.':''],
       ['ride','Take the road for a mount','Keep the beast and its prisoners. Ride from the post to distant places.',f.infamy<4&&c.rank('wild')<5?'Infamy 4 or wild 5.':''],
       ['sever','Strike the cord','Kill the beast where it stands. Take the Breed-ender axe.',''],
-    ]) add('end'+k,label,{group:'Your last stroke',hours:1,hint:'Permanent. '+hint,disabled},()=>result(c,b,k))
+    ]) add('end'+k,label,{group:'Your last stroke',hours:1,hint:'Permanent. '+hint+vowHint(f,b,k),disabled},()=>result(c,b,k))
     return
   }
   const living=b.nerve<=0&&b.hp>0,prize=c.item(e.reward).name
-  add('spare','Let them live',{group:'Victory',hint:(b.max>=18||!f.victories[b.id]?'Two honour.':'No honour for repeating this easy fight.')+(living?' Keep '+prize+'.':' Leave the spoil.')+(e.clan?' Gain two standing with their faction.':'')},()=>result(c,b,'spare'))
-  add('kill','Finish the fight',{group:'Victory',hint:'Take '+prize+' and '+Math.floor(b.max/5)+' coin.'+(living||e.clan?' One honour lost. Two infamy gained.':'')},()=>result(c,b,'kill'))
-  if(speaking.includes(e.form)) add('bind','Take a prisoner',{cost:c.rank('blade')>=4||c.trait('might')>=2?{}:{rope:1},group:'Victory',hint:'Take '+prize+', one honour and five coin. Lose one standing. Rope waived at blade 4 or might 2.'},()=>result(c,b,'take'))
+  add('spare','Let them live',{group:'Victory',hint:(b.max>=18||!f.victories[b.id]?'Two honour.':'No honour for repeating this easy fight.')+(living?' Keep '+prize+'.':' Leave the spoil.')+(e.clan?' Gain two standing with their faction.':'')+vowHint(f,b,'spare')},()=>result(c,b,'spare'))
+  add('kill','Finish the fight',{group:'Victory',hint:'Take '+prize+' and '+Math.floor(b.max/5)+' coin.'+(living||e.clan?' One honour lost. Two infamy gained.':'')+vowHint(f,b,'kill')},()=>result(c,b,'kill'))
+  if(speaking.includes(e.form)) add('bind','Take a prisoner',{cost:c.rank('blade')>=4||c.trait('might')>=2?{}:{rope:1},group:'Victory',hint:'Take '+prize+', one honour and five coin.'+(e.clan?' Lose one standing.':'')+' Rope waived at blade 4 or might 2.'+vowHint(f,b,'take')},()=>result(c,b,'take'))
 }
 function play(c,b,r,mode,m,key){
   const f=c.f

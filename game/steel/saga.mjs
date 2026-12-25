@@ -125,6 +125,13 @@ export function contracts(c,add){
     })
   }
 }
+function kept(o,b,k){
+  return o==='clean'&&!b.cast||o==='mercy'&&(k==='spare'||k==='raise')||o==='alone'&&b.startKind==='hand'&&!b.armed
+}
+export function vowHint(f,b,k){
+  if(!f.oath||b.max<18)return ''
+  return kept(f.oath,b,k)?' Keeps your vow (+8 coin, +2 honour).':' Breaks your vow (−2 honour, +1 infamy).'
+}
 function stamp(c,b,k){
   const f=c.f,e=beasts[b.id]
   b.resolution=k
@@ -148,7 +155,7 @@ function stamp(c,b,k){
   }
   if(f.oath&&b.max>=18){
     const o=f.oath
-    if(o==='clean'&&!b.cast||o==='mercy'&&k==='spare'||o==='alone'&&b.startKind==='hand'&&!b.armed){
+    if(kept(o,b,k)){
       c.give('coin',8)
       f.honour+=2
       f.kept++
@@ -208,7 +215,8 @@ const pledges={
 export function oath(c,add){
   const f=c.f
   if(f.oath) return
-  for(const [k,[label,hint]] of Object.entries(pledges)) add('vow'+k,label,{group:'One battle vow',hours:0,hint:hint+' Next foe with at least 18 life. Keep it for eight coin and two honour. Breaking it costs two honour and one infamy.'},()=>{
+  for(const [k,[label,hint]] of Object.entries(pledges)) add('vow'+k,label,{group:'One battle vow',hours:0,hint:hint+' Next foe with at least 18 life. Keep it for eight coin and two honour. Breaking it costs two honour and one infamy.'+
+    (k==='mercy'&&f.story.index===5?' Against the road itself, rescue the captives. Requires two captors spared, honour 6 or heart 5.':'')},()=>{
     f.oath=k
     c.log('You tie the cord above your elbow. '+hint)
   })
