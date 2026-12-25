@@ -57,6 +57,10 @@ const stressed=(site,g,w)=>(w.heat&&!humid(site,w)&&rainNeed(g))||
   (w.frost&&!site.work.glass&&!['animal','woody','shade'].includes(g))
 export const seasonal=(k,d,w)=>k==='orchard'||d.months.includes(w.season)
 export const rooted=(site,p)=>p.grown>=p.wait
+// Named runs need a living source at each six-hour collection. Stock
+// collected before harvest or winter keeps its character in the box.
+export const forage=(k,s,w,group)=>land[k].all.some(id=>records[id].group===group&&seasonal(k,records[id],w))||
+  s.plots.some(p=>p.group===group&&rooted(s,p)&&niche(records[p.id],s).good)
 function pollination(k,s,w){
   const sources=land[k].all.filter(id=>['blooms','hedge','field'].includes(records[id].group)&&seasonal(k,records[id],w))
   return Math.min(3,sources.length)+s.plots.filter(p=>rooted(s,p)&&niche(records[p.id],s).good).length+Number(!!s.work.hedge)
@@ -73,6 +77,7 @@ export function apiary(k,s,w){
   if(b.type==='worm')return mulberry(s)||land[k].all.includes('Mulberry')?
     {n:1,note:'Leaves ready.'}:{n:0,note:'Tend a leafy plant to maturity or find wild mulberry.'}
   if(b.type==='lac')return trees(s)?{n:1,note:'Sap rising.'}:{n:0,note:'Needs two shade levels or a mature tree.'}
+  if(b.type==='bee'&&b.route&&!forage(k,s,w,b.route))return {n:0,note:'Run paused. Wait for a source in season, mature a matching stand or switch to mixed forage.'}
   if((w.storm||w.frost)&&!s.work.roof)return {n:0,note:'Storm or frost. Fit a covered stand.'}
   const n=pollination(k,s,w)
   return {n:n>=3?2:n?1:0,note:n?'Forage '+n+'.':'No forage. Plant a stand or lay a hedge.'}
@@ -115,9 +120,10 @@ export function read(c,k=c.at,t=c.hour){
   if(!prev)return fresh(k,t)
   const s={...prev,ready:{...prev.ready},bank:{...prev.bank},plots:prev.plots.map(p=>({...p})),work:{...prev.work},brood:prev.brood?{...prev.brood}:null}
   const target=Math.floor(t/6)
-  // Work saturates within 32 beats. Preserve the last weather sequence for
-  // sites where the only possible foraging window is narrow.
-  if(target-s.stamp>96)s.stamp=target-96
+  // A named run can be dormant for three seasons. Keep a full year of
+  // flowering windows beyond the usual allowance for growth and weather.
+  const limit=s.brood?.route&&s.brood.stock<6?96+4*14*4:96
+  if(target-s.stamp>limit)s.stamp=target-limit
   while(s.stamp<target){
     s.stamp++
     beat(k,s,weather(c,k,s.stamp*6))

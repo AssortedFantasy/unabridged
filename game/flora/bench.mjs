@@ -1,5 +1,5 @@
 import {records,land,ids,byTag,turn,pages,why} from './book.mjs'
-import {apiary,hiveCrops,insects,save,seasonal,rooted} from './land.mjs'
+import {apiary,hiveCrops,insects,save,forage} from './land.mjs'
 const product=(name,tags,value,desc,slot,traits)=>({name,tags,value,desc,...(slot?{slot,traits}:{})})
 export const finished={
   floraCharcoal:product('Coppice charcoal','wood charcoal fuel black',3,'Dry black lumps. A small bag for a long heat.'),
@@ -175,12 +175,15 @@ export function apiaries(c,add,s,w){
       if(f.runs.length===4){c.mark('nectar','Traced four honeys to their ground');c.give('floraSeedcase')}
     }
   })
+  if(b.type==='bee'&&b.route)add('mixed','Return to mixed forage',{group:'Move the hives',
+    hint:'Take ordinary honey from any forage. Clears the box. Keep the bees.'},()=>{
+    b.stock=0;b.route=null;save(c,s)
+    c.log('You take the little board off the flight hole. A scout zigzags between two rows, then makes straight for a gap in the hedge.')
+  })
   if(b.type==='bee')for(const [k,[label,,hint]] of Object.entries(hiveCrops)){
     if(k===b.route)continue
-    const forage=land[c.at].all.some(id=>records[id].group===k&&seasonal(c.at,records[id],w))||
-      s.plots.some(p=>p.group===k&&rooted(s,p))
     add('run'+k,label,{group:'Move the hives',hint:'Take '+hint+'. Changes the honey. Resets the box.',
-      disabled:why(!forage,'Need a mature or in-season source here.')},()=>{
+      disabled:why(!forage(c.at,s,w,k),'Need a mature or in-season source here.')},()=>{
       b.stock=0;b.route=k;save(c,s)
       c.log('At first light the bees start work on the new line. Their first journey draws a thin dark thread across the sky.')
     })

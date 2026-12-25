@@ -68,7 +68,7 @@ Harvest a stand repeatedly for one soil each time. All stands rest below two soi
 
 Keep one stock per holding. You can pay coin or offer a sample. Heart and Speech lower the fee. Check the box every six hours. It holds six measures. You need two to collect anything, and four or six adds a second product. A veil, Focus 2 or Wild 5 improves the haul.
 
-- Honey bees produce honey and wax. Switch to a named run when a source is in season or a matching stand is mature. Changing runs empties the box.
+- Honey bees produce honey and wax. A named run needs a local source in season or a mature matching stand on suitable ground. If you harvest the last source, the bees pause until it grows back. Honey already in the box keeps. Collect it before switching runs or returning to mixed forage, as either move empties the box.
 - Mason bees produce pollen and help seed crops. Both kinds of bees help managed fruits, flowers and crops. A covered stand protects them in storms and frost.
 - Silkworms take mulberry or a mature leafy stand and give silk.
 - Lac scales need two shade levels or a mature tree. They yield lac and crimson dye.

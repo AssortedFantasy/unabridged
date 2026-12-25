@@ -1,8 +1,10 @@
+import {read} from './land.mjs'
 const p=str=>str.trim().split(/\s+/).map(k=>k.includes(':')||k==='rest'?k:'flora:'+k)
 const green=p('go:green look')
 const fen=p('go:woods go:fen look')
 const bench=p('go:green look case wool go:woods look case sleepers go:fen look case sill go:woods go:green go:market go:quay look case key go:market look case')
 const list=answer=>({id:'flora:write',answer})
+const lastFlower=[green,p('pickClover go:market look stands plant plantClover rest rest rest rest rest rest home stock rearbee runblooms home stands uproot uproot0 home stock rest rest rest rest rest rest')]
 export default [
   {name:'Free up the willow',steps:[green,p('groups groupwoody pickWillow home tags'),list('fiber -herb -bark -grain, willow'),'flora:pickFlax'],
     check:c=>c.has('floraFlax')&&c.has('floraWillow')},
@@ -26,6 +28,9 @@ export default [
   {name:'Clipping and carrying',steps:[green,p('go:market buy:wood go:green look groups modesweep home pickFlax bag useFlax makefloraBag wear:floraBag go:woods look pickOak')],check:c=>c.trait('haul')>=2&&c.f.sites.green.soil===4},
   {name:'Carried plants',steps:[green,p('pickFlax go:woods look works thin home stands plant plantFlax rest rest rest reap0')],check:c=>c.done('flora:move')&&c.has('floraFlax',2)},
   {name:'First honey',steps:[green,p('stock rearbee runblooms rest rest lift')],check:c=>c.has('floraRoseHoney')},
+  {name:'Last clover at Cloth Market',steps:lastFlower,check:c=>read(c).brood.stock===0},
+  {name:'Move back to mixed forage',steps:[lastFlower,p('mixed rest rest rest rest rest rest lift')],
+    check:c=>c.has('floraHoney')&&!c.has('floraRoseHoney')&&c.f.sites.market.brood.type==='bee'},
   {name:'Leaf dressing',steps:[green,p('pickMint go:woods look works soil dressloam')],check:c=>c.f.sites.woods.dressed==='loam'},
   {name:'A clean collar',steps:[green,p('groups groupblooms pickRose home bag useRose makefloraRosewater tonic takefloraRosewater')],check:c=>c.trait('speech')===2},
   {name:'Beneath the reeds',steps:[green,fen,p('tags tagfiber pickReed')],check:c=>c.has('floraReed')},
