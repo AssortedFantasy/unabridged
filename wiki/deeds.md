@@ -1,0 +1,84 @@
+# A Place of Your Own
+
+Visit the County Land Office on Brackenford Green. View Carpenter’s Cut for a two-room house you can enter on day one. Keep the bedroom for yourself, take in a family or make a living selling to the street. The salvage yard offers paid work and basic materials even if you have no money.
+
+Turn on **Survey property on the road** to see offers at 22 public places. The county survey gives directions, prices and local conditions. Once you manage an address, you can put the map away. Visit the street itself to enter. Each property has its own rent day.
+
+## Getting the keys
+
+| Agreement | What you pay | What you keep |
+|---|---|---|
+| Freehold | Full price now | All receipts and the right to sell |
+| Mortgage | 3 coin now, then up to 3 per week | All receipts. Total price is four above cash. |
+| Head lease | 1 coin now, then 2–4 per week | A kitchen, permission to sublet and a chance to buy |
+| Stewardship | No purchase fee | Half the receipts rounded up. One sitting household. No resale. |
+
+Purchases come from your purse. **Move money** puts coin into the shared estate account for weekly bills and improvements. Withdraw earnings there too. Your purse never covers a shortfall automatically.
+
+On a head lease, review your title each week. Labour or supplies can cover rent. After two good weeks, half your payments count towards buying the house. Every third week the owner may raise the rent. Accept for a good week or appeal with ink, lore 3, a charter or admission to the court.
+
+Two short mortgage payments or six coin of head rent arrears stop new construction. Pay a full instalment or settle arrears. Repairs and day work remain available.
+
+## Planning a house
+
+The plot has nine squares. Row 1 faces the back. Row 3 faces the lane. B3 is the door and B2 starts as a bedroom. Add rooms that share a wall with the building. Heat and noise pass through those walls. You can’t demolish the entrance or cut off a room.
+
+Pick a room type and a family of materials. The build uses one loose item. Canvas and thatch start at strength 1, timber and glass at 2, stone and metal at 3. Fine materials, craft 4 or a glass level can improve the result. Strong walls resist weather. At four wear a room shuts. Patch it with wood or work a day for the builder.
+
+Each room holds two furnishings. Take equipment off first. Recover furniture by hand, by rebuilding or on sale. **Materials used as walls are spent.** For a comfortable bed, try some of these together.
+
+- Put it on the back row for daylight, near a kitchen for warmth or beside a bath or parlour.
+- Fit proper bedding. Art, a plant or a luxury adds comfort in the room. Decorate the entrance hall to help every bedroom.
+- Keep noisy workshops and stables away. In a busy street the front row also gets noise. A rug, curtain or tapestry can stop it.
+- Make space for a parlour before you let a third room. Hire a housekeeper if you can cover wages.
+
+**Spend the night** requires an empty bedroom. Prepare for travel using a room in the house. The benefit lasts 24 hours plus six per point of comfort in your best spare bedroom. A workshop improves craft and blade, a stable improves speed, wild and carrying capacity, and a schoolroom helps with lore and focus. A new routine replaces the last one.
+
+## Rent day
+
+A week is 168 game hours. Travel counts. Open Weekly accounts to settle a completed week or stay until it ends. Check the time before staying if you have other deadlines. Settlement uses the rooms, staff and agreements you have when you close. After a long trip only the latest three weeks are due. Older weeks are waived.
+
+1. Pay the ground owner or mortgage and then staff from the estate account. A worker you cannot pay stands down until you settle the missing wages. Dismissal costs back pay and one week’s notice.
+2. Rooms, workers and working tenants produce meals, goods, care and lessons. Shops sell goods, and public uses earn fees or support. Local conditions can change the result.
+3. Households earn wages, cover food and pay rent and arrears. Then your receipts enter the estate account.
+4. Weather and use wear down the building. Stored repairs go first to the worst damage. Cisterns help in hot and flooded areas.
+
+Inspect your rooms after a bad week. You can deposit money, add supplies or change terms between settlements. Up to twelve meals, remedies and goods of each kind carry over. Stored repairs are capped at six after upkeep.
+
+## Tenants
+
+A bedroom houses one household. Applicants move around the whole county, so you won’t find the same person at two addresses. The rent book shows each household’s expected income and comfort. Most spend two coin on food before rent. A shared meal saves one. A kitchen and a room suited to the household’s trade each raise its income.
+
+Working tenants pay one coin and contribute their trade. A high rate may look profitable until food prices rise. A household with four anger withholds rent. Listen over tea, bring provisions, cancel arrears, improve the room or agree terms at the ward table. A closed room cannot collect current rent.
+
+You can pay for a move by agreement. To seek possession, serve notice after the first week and visit the ward table. A warrant requires a sound room and either three arrears or a strike. Consider a repayment plan. Families put out into the street remember what happened and appear first among future applicants.
+
+## Work and public use
+
+- Put a shop on the lane beside a workshop. Tools help production. The local trade score affects prices. Keep stock for a delivery instead by building without a shop. Carry one order at a time and deliver at the named public place within 48 hours for full pay.
+- **Use the building** to make gear and furniture in a workshop. Remove equipped ingredients first. A paid smith helps meet craft requirements.
+- A kitchen and spare bedroom can take overnight lodgers. A public surgery needs two care each week. A fee-paying school needs two teaching strength. Only one public use runs at once.
+- A schoolroom can store lessons. Workers with four paid weeks can teach their trade there. A parlour adds a fourth staff post.
+- The ward table handles one successful street improvement per rent week. Paid workers, friendly tenants and residents on good terms help. Heart, speech and reputation can sway the standing votes.
+
+## Connections
+
+[Textiles](cloth.md) supply bedding and soundproofing. Installed pieces keep their labels when recovered. [Weather](weather.md) in the property’s own district affects wear. The glass level and Elector’s seal from [Twelve Towers](mask.md) help with building strength and purchase prices respectively. A local property baron pays less at Hens’ Stair. Admission at [the Last Court](bar.md) helps with appeals and the clerk’s vote.
+
+## Spoilers
+
+### Early routes
+
+For a cheap home on the green, take a head lease. Work for the owner before each of two rent days. Each job covers the two coin owed. Deposit eight of the eleven coin remaining in your purse and buy the ground under Review your title.
+
+For a tenancy without a purchase fee, take stewardship. The rent ceiling is three. Pay attention to the sitting household’s problem. Paying for a solution improves wages. The other settlement gets their trade under any lease. Marn’s salary falls if you turn in his second book. Choices are permanent.
+
+A happy tenant with four weeks in place and no arrears can give you a four-notch loaf. It extends a routine by two days. After six weeks a tenant with at least four goodwill earns a share. At the ward table you can then transfer a freehold to the tenants forever. This cancels arrears and ends your right to evict or sell.
+
+### Number five
+
+Open the file in the Land Office or at Carpenter’s Cut. Sort the accounts and survey the lane. Outside evidence comes from the school at Saint Orra’s Keep, the ferry at Orr Ferry (bring bread), the beam in Candle Fen (bring ink) and the county copy at the Last Court (three coin unless admitted). Three papers earn a survey that covers the cost of street drains.
+
+Settle with the survey and two outside sources or collect all six papers to recover ten coin of costs. Choose once. Paying the family wins five reputation. Rebuilding costs eight estate coin and adds a meal to every property every week. Keeping the award adds 24 estate coin but damages reputation and goodwill.
+
+To join the rate board, win six reputation and two improvements, hold three addresses with 40 estate coin, or answer four household requests and provide eight relief. Choose a permanent charter for extra care, better savings on new working leases or higher shop receipts.

@@ -9,6 +9,7 @@ const nine=[
   ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
 ]
 export const tests=[
+  {name:'Deposit before purchase',steps:run('go:green office bank put5 back view bank draw5 back cash'),check:c=>c.f.reserve===0&&c.has('coin',2)},
   {name:'Spare bedroom',steps:[begin,run('cash stay sleep0 out')],check:c=>c.at==='green'&&c.trait('vigor')===4&&c.done('deeds:home')},
   {name:'A tenant buys the ground',steps:[begin,run('rent'),owner,owner,owner,
     run('out go:market buy:ink go:green yard title object back bank put7 back title buyout')],

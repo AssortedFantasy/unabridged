@@ -217,8 +217,9 @@ export function close(c,h) {
 }
 
 export function weekScene(c) {
-  const f=c.f,h=current(c),p=forecast(c,h),e=effects(c,h)
+  const f=c.f
   if(f.menu==='money') return 'Estate account · '+f.reserve+' coin · purse '+c.count('coin')+' coin. The account covers every property. Rent and trade go here. Wages and mortgage payments come out before this week’s receipts. Nothing draws on your purse without your say.'
+  const h=current(c),p=forecast(c,h),e=effects(c,h)
   const due=waitingWeeks(c,h)
   return 'Rent week '+(h.weeks+1)+' · '+(due?due+' complete, up to three settle':'closes in '+period(c,h)+'h')+' · estate '+f.reserve+' coin\n'+
     events[p.event].join('. ')+' Severe weather on '+p.hard+' days. Exposure '+p.pressure+', protection '+e.protection+'.\n'+
