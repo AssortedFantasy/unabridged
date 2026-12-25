@@ -21,6 +21,7 @@ const rows=(c,h)=>people.map((_,i)=>i).filter(i=>!housed(c,i)).sort((i,j)=>
 export function startLease(c,h,index,p,rate,work=false) {
   const f=c.f
   h.plan[index].lease=contract(p,rate,work)
+  if(work && f.law==='guild') h.plan[index].lease.purse+=5
   const returning=destitute(f,p)
   f.evicted=f.evicted.filter(i=>i!==p)
   f.count++

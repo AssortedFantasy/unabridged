@@ -146,7 +146,7 @@ function design(c,add) {
     Object.entries(rooms).forEach(([kind,[name,text]],n)=>{
       if((kind==='hall')!==(i===7)) return
       add('plan'+kind,name,{...free,group:n<=6?'Living rooms':'Work and public rooms',hint:text,
-        disabled:kind==='plot'&&!sky(i)?'A garden needs an outside edge':''},()=>nav(f,'supply',{kind}))
+        disabled:current(c).miss>=2?'Missed two instalments. Pay the mortgage.':current(c).landlord?.arrears>=6?'Deal with head rent arrears.':kind==='plot'&&!sky(i)?'A garden needs an outside edge':''},()=>nav(f,'supply',{kind}))
     })
   } else if(f.menu==='supply') {
     for(const family of bonds[f.kind]) {

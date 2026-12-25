@@ -1,0 +1,32 @@
+const run=text=>text.trim().split(/\s+/).map(k=>k.includes(':')?k:'deeds:'+k)
+const begin=['go:green',run('office view')]
+const standing=run('cash roster let4 ask4 low home week close close close close close back roster talk4 evict back ward hearing4')
+const draw=run('finance salvage rescuewood rescueore rescuecloth rescuewood back layout tile3 planbench useframe buildwood home use patterns pattern0 makewood home layout tile4 fit fitdeedsChair home')
+const work=run('layout tile5 planstove usemetal buildore home layout tile0 planplot usemat buildcloth home roster let4 ask0 care case case2 home bank put9 back week close close close close')
+const owner=run('title duty back week close back')
+const nine=[
+  run('cash salvage rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood back'),
+  ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
+]
+export const tests=[
+  {name:'Spare bedroom',steps:[begin,run('cash stay sleep0 out')],check:c=>c.at==='green'&&c.trait('vigor')===4&&c.done('deeds:home')},
+  {name:'A tenant buys the ground',steps:[begin,run('rent'),owner,owner,owner,
+    run('out go:market buy:ink go:green yard title object back bank put7 back title buyout')],
+    check:c=>c.done('deeds:appeal')&&c.done('deeds:buyout')&&c.f.houses.green.tenure==='freehold'},
+  {name:'Toolmaking and a tenant trust',steps:[begin,draw,work,
+    run('back use orders order0 out go:market go:quay deliver go:market go:green yard week close close back ward mutual')],
+    check:c=>c.done('deeds:clear')&&c.done('deeds:mutual')&&c.has('deedsLoaf')&&c.has('coin',5)},
+  {name:'The case for possession',steps:[begin,standing,run('possession back roster let4 ask4 care')],
+    check:c=>c.done('deeds:displaced')&&c.done('deeds:return')&&!c.f.evicted.length},
+  {name:'Negotiating a strike',steps:[begin,standing,run('terms')],
+    check:c=>c.done('deeds:strike')&&c.done('deeds:terms')&&c.f.houses.green.plan[4].lease.protected===3},
+  {name:'Nine-room house',steps:[begin,nine,run('wear:deedsRule crew hire0 hire1 hire2 hire3 back week close')],
+    check:c=>c.done('deeds:built')&&c.done('deeds:staff')&&c.wears('deedsRule')&&c.f.houses.green.backpay[0]===3},
+  {name:'The county records',steps:[begin,run('trust file papers survey out go:market buy:ink go:quay witness go:market go:pass go:ruin roll go:court copy go:ruin go:pass go:market go:green go:woods go:fen marks go:woods go:green yard file claim0 back ward billdrain ballot back week close back ward billceiling ballot back file seat0 adoptimport')],
+    check:c=>c.done('deeds:bundle')&&c.has('deedsBadge')&&c.done('deeds:importCharter')},
+  {name:'Recover stored furniture on sale',steps:[begin,run('cash salvage rescuecloth back layout tile4 fit fitcloth home title sell out')],
+    check:c=>c.has('cloth')&&!c.f.houses.green&&c.f.reserve===6},
+  {name:'Follow the map',steps:[run('go:green office scout out go:market yard trust out go:quay yard trust out go:free yard rent out')],
+    check:c=>c.done('deeds:three')&&c.f.houses.free.tenure==='tenancy'}
+]
+

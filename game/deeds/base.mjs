@@ -31,7 +31,7 @@ export const hazards={
   noise:'Noise from the lane reaches front rooms. Curtains or a rug help people sleep.',
   dry:'Heat cracks thin walls. A cistern protects the whole plot.'
 }
-export const prices={freehold:'Own',credit:'Mortgage',trust:'Steward'}
+export const prices={freehold:'Freehold',credit:'Mortgage',trust:'Stewardship',tenancy:'Head lease'}
 export const start='deedsDesk', yard='deedsYard'
 export const address=c=>c.f.at
 export const site=c=>sites[c.f.at]
@@ -100,15 +100,15 @@ export function create(at,now,tenure,debt=0) {
   const plan=arr(9,()=>null)
   plan[7]=cell('hall')
   plan[4]=cell('bed')
-  return {at,plan,tenure,debt,miss:0,staff:[],backpay:{},paid:{},closed:now,weeks:0,ledgers:[],
-    count:0,wear:0,food:0,stock:0,medicine:0,maint:0,waits:[],strife:0,grace:0,policy:'share',saved:0,
-    projects:[],law:'',notices:[],wins:[],road:0,hours:[],made:[],served:0,venue:'',bills:0,sick:0,
-    casual:0,unrest:0,claim:false,train:0,ledger:'',notes:[],board:[],merits:0}
+  return {at,plan,tenure,debt,miss:0,staff:[],backpay:{},closed:now,weeks:0,ledgers:[],
+    food:0,stock:0,medicine:0,maint:0,strife:0,grace:0,policy:'share',saved:0,
+    projects:[],notices:[],road:0,made:[],served:0,venue:'',sick:0,
+    train:0,ledger:'',merits:0,landlord:null}
 }
 export const init=()=>({
   joined:false,menu:'',at:'green',origin:'green',last:'green',houses:{},page:0,room:4,kind:'',filter:'',who:0,
-  reserve:0,rep:0,scout:false,mail:[],count:0,moves:0,evicted:[],opinion:arr(12,()=>0),cases:arr(12,()=>0),
-  badges:[],bond:[],former:{},answers:{},fines:0,relief:0,dues:0,steward:0,placards:0,
-  staffXP:arr(8,()=>0),industry:0,months:0,sold:{},freed:[],trained:[],law:'',chair:0,finished:0,
-  benefit:{until:0,traits:{},name:''},visit:0,exits:0,tour:false,week:0,issue:0,stance:0
+  reserve:0,rep:0,scout:false,mail:[],count:0,evicted:[],opinion:arr(12,()=>0),cases:arr(12,()=>0),
+  badges:[],bond:[],former:{},relief:0,steward:0,placards:0,
+  staffXP:arr(8,()=>0),industry:0,months:0,sold:{},trained:[],law:'',chair:0,finished:0,
+  benefit:{until:0,traits:{},name:''},errand:null
 })
