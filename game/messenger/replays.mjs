@@ -1,4 +1,4 @@
-import {sparePlaces} from './bags.mjs'
+import {sparePlaces,handNote} from './bags.mjs'
 const m=(...s)=>s.map(k=>'messenger:'+k)
 const carrier=s=>s.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'fleet:'+k)
 const boat=[m('start'),carrier('@green @market @quay desk fleet car0 dest area2 tofree save home express bag0 accept home fleet car0 send1 untilNext untilNext exit @free desk liftBag0')]
@@ -11,6 +11,11 @@ const arrival=(n,steps=1)=>[m('bags','bag'+n),Array(steps).fill('messenger:wait'
 const first=[start,arrival(1),'messenger:reply0',arrival(2,2),'go:green','go:market','go:quay',m('book','meetgilly','act1')]
 const window=['go:green','go:market','buy:rope','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
 export const tests=[
+  {name:'An overdue letter does not hide a new deadline',steps:[start,m('jobs','take2'),'rest','go:green','go:market',m('book','jobs','take0')],
+    check:c=>handNote(c).includes('1 overdue')&&handNote(c).includes(c.place('green').name)&&c.f.jobs.length===2},
+  {name:'A local collection leaves personal mail sealed',steps:[start,'go:green','go:market',
+    m('book','bags','routing','set','book','supplies','seller0','lot0','buy','supplies','seller0','lot2','buy'),'wait',m('bags','unpack')],
+    check:c=>c.hour===11&&c.has('bread',4)&&c.has('cloth')&&c.f.collected===2&&c.f.mail.length===1&&c.f.mail[0].id==='gilly'},
   {name:'No second copy on the next coach',steps:[boat,'fleet:exit',m('book','jobs','take2'),carrier('desk fleet car0 dest tocourt save send1 untilNext exit @court desk dropBag0')],
     check:c=>{
       const f=c.state.flags.fleet

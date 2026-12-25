@@ -67,7 +67,9 @@ export function next(c,b,h) {
     b.due=0
     b.arrived=h
   } else {
-    b.due=h+cost(c,b.way[0],h,b.swift)
+    // The shop in this town needs one hour at the counter. There is no
+    // road for weather, express service or a relay house to accelerate.
+    b.due=h+(b.way[0]===b.at?1:cost(c,b.way[0],h,b.swift))
     b.arrived=-1
   }
 }

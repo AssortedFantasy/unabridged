@@ -34,6 +34,17 @@ export function windows(c,add,show) {
   if(f.page==='bags') {
     const pages=Math.max(1,Math.ceil(f.mail.length/6))
     const start=f.sheet%pages*6
+    const orders=atHome(c).filter(b=>b.kind==='goods')
+    if(orders.length>1){
+      const stock={}
+      for(const b of orders)for(const [k,n] of Object.entries(b.goods))stock[k]=(stock[k]||0)+n
+      add('unpack','Collect '+orders.length+' shop parcels',{hours:0,group:'Track or collect',hint:summary(c,stock)+'. Keep personal mail sealed.'},()=>{
+        give(c,stock)
+        f.mail=f.mail.filter(b=>!orders.includes(b))
+        f.collected+=orders.length;f.sheet=0
+        c.log('The clerk checks the shop labels against your counterfoils. '+summary(c,stock)+'.')
+      })
+    }
     for(const b of order(c,f).slice(start,start+6))add('bag'+b.n,bagTitle(c,b),{hours:0,group:'Track or collect',hint:leg(c,b)+landing(c,b)},()=>{
       f.pick=b.n
       show('bag','A red number on the label. '+b.n+'.')

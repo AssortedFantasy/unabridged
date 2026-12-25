@@ -37,7 +37,7 @@ For a **warehouse relay**, send private goods to a freight shed and collect them
 
 To wait for freight, save the incoming line first. On the outgoing draft open **Set timetable** and choose **Hold for** the incoming vehicle. It must already be on the way to this stop when the outgoing crew tries to load. The option won't wait for a vehicle still at its starting gate. Under **Driver, fittings and insurance** you can give an order a second loading attempt six hours later or send it on empty.
 
-For **Express bags**, set up mail or common freight legs matching every pair of successive stops before accepting. The deadline starts on acceptance. One eligible bag travels per departure. At each interchange it can change vehicle, including from boat to coach. Late delivery earns a quarter of the fee.
+For **Express bags**, set up mail or common freight legs matching every pair of successive stops before accepting. The deadline starts on acceptance. One eligible bag travels per departure. At each interchange it can change vehicle, including from boat to coach. Late delivery earns a quarter of the fee. The Journal shows a bag you’re carrying first, then the nearest unexpired deadline.
 
 Missed a connection? Once a vehicle has completed the first leg, a registered [mainland post](messenger.md) carrier can **carry one leg per express bag**. Visit the carrier office where the bag is waiting. Sign it out at the main desk and hand it in at the next named carrier office by any route. This uses one hand post space and keeps the original deadline. You can put it back on the same rack if you change your mind. The company collects the fee at the final stop. You still need two different vehicles for credit for a vehicle connection.
 

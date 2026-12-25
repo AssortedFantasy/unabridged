@@ -29,13 +29,13 @@ Open **Order goods** to see eight catalogues. Try the forest cottage for timber,
 
 Pay up front. A **carriage warrant** covers any parcel with a base price up to 5 coin and sends it express. A sealing wafer buys express service on a cash order. Wearing a signal item such as a route horn or reaching Lore + reading 9 makes express free on orders and replies.
 
-There are two open order slots to start. Get another at Lore + reading 4, another at Heart + speech 6 and one for opening [the pier office](letter.md). Collecting the goods clears a slot.
+There are two open order slots to start. Get another at Lore + reading 4, another at Heart + speech 6 and one for opening [the pier office](letter.md). Collecting the goods clears a slot. A shop in your current town takes one hour to fill the order before sending it to your return address. If several shop parcels are ready here, collect them together in **Mail bags**. Personal mail stays sealed.
 
 ## Carrying other people's mail
 
 **Hand deliveries** offers three jobs per stop per day. Check size, destination, deadline and the handling rule before signing. Carry the bag by whatever route you like. Open the post book at its destination and hand it in. Deadlines are inclusive. Late costs 4 coin of the possible fee, damage costs 3. You can still earn the base fee.
 
-You start with two spaces. Add haul, mail and one more at Wild 4. Speed adds up to two hours of grace when taking a job. Your Journal tracks the earliest deadline and suggests the next stop. Inspect a bag for the walking route from your current stop. Weather and handling are checked when you reach a different public stop, including by coach. Ducking into an office and back out is safe.
+You start with two spaces. Add haul, mail and one more at Wild 4. Speed adds up to two hours of grace when taking a job. Your Journal prioritizes the next deadline you can still meet and suggests the next stop. Inspect a bag for the walking route from your current stop. Weather and handling are checked when you reach a different public stop, including by coach. Ducking into an office and back out is safe.
 
 | Cargo | Risk | Protection |
 | --- | --- | --- |

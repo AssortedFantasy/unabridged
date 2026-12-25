@@ -96,7 +96,8 @@ const progress=(c,i)=>{
 const allowance=(c,s)=>s.time+Number(c.done('letter:gold')||c.done('messenger:twenty'))*3+Number(c.job==='clock')*2
 export function expressNote(c){
  const pending=c.f.express.flatMap((x,i)=>x.deadline&&!x.done?[i]:[])
- const [i]=pending.sort((a,b)=>Number(!!c.f.express[b].hand)-Number(!!c.f.express[a].hand)||c.f.express[a].deadline-c.f.express[b].deadline)
+ const priority=i=>c.f.express[i].hand?0:c.f.express[i].deadline>=c.hour?1:2
+ const [i]=pending.sort((a,b)=>priority(a)-priority(b)||c.f.express[a].deadline-c.f.express[b].deadline)
  return i===undefined?'':specials[i].label+' · '+progress(c,i)+'.'
 }
 const slot=(c,i)=>specials[i].path.map(k=>centre(c,k)).join(' → ')

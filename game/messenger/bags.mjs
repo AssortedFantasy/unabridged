@@ -69,12 +69,13 @@ const place=(c,b)=>jobs[b.kind][0]+' → '+title(c,b.to)
 const itinerary=(c,path)=>path.map(k=>title(c,k)).join(' → ')
 export function handNote(c){
   const jobs=c.f.jobs
-  const b=jobs.reduce((a,b)=>a.due<=b.due?a:b)
+  const live=jobs.filter(b=>b.due>=c.hour)
+  const b=(live.length?live:jobs).reduce((a,b)=>a.due<=b.due?a:b)
   const h=b.due-c.hour
   const time=h<0?-h+'h late':h?h+'h left':'due now'
   const route=all.includes(c.at)?walks(c,c.at).get(b.to):null
   const next=!route?'':!route.length?' · Hand in here':route.length===1?' · One road away':' · Next via '+title(c,route[0])+' ('+route.length+' roads)'
-  return 'Hand post ('+jobs.length+') · '+place(c,b)+' · '+time+next+'.'
+  return 'Hand post ('+jobs.length+(live.length&&live.length<jobs.length?', '+(jobs.length-live.length)+' overdue':'')+') · '+place(c,b)+' · '+time+next+'.'
 }
 function offers(c){
   const paths=walks(c,c.at)
