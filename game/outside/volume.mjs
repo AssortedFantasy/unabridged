@@ -78,6 +78,8 @@ const startMatter=()=>({stream:source.slice(0,3),sides:'',input:false})
 const word=s=>s.stream.slice(-3)
 const channel=s=>parseInt(word(s),3)
 function flow(s,axis,k){
+  // A road and a manual feed are the same operation in this history.
+  keep(s)
   const i=channel(s)+27*k
   s.stream=(s.stream+axis[i]).slice(-36)
   s.sides=(s.sides+k).slice(-33)
@@ -97,13 +99,11 @@ export function moveMatter(c,a,prev){
   c.log('⊙　'+signs(word(m)))
   if(cycle(m))markCycle(c)
 }
+const imprint=raw=>[...raw].map((n,i)=>[['focus','guard','might'],['speech','speed','sight'],['warmth','stealth','spirit']][i][n])
 export function matterBonus(c){
   const m=c.f.matter
   if(!m?.input||!c.wears('otEmpty'))return
-  const [a,b,d]=[...word(m)].map(Number)
-  const out={}
-  for(const k of [['focus','guard','might'][a],['speech','speed','sight'][b],['warmth','stealth','spirit'][d]])out[k]=2
-  return out
+  return Object.fromEntries(imprint(word(m)).map(k=>[k,2]))
 }
 function markCycle(c){
   if(c.mark('allWords','⊙　27 ∶ 1')){
@@ -262,7 +262,7 @@ function cavities(c,add){
   for(const k of slices){
     const n=channel(s)+27*k
     put('mouth'+k,bright(k)+'　↦',()=>{
-      keep(s);flow(s,f.axis,k)
+      flow(s,f.axis,k)
       if(cycle(s))markCycle(c)
       c.log(pin(n)+'　'+signs(s.stream.slice(-4)))
     },pin(n))
@@ -273,15 +273,22 @@ function cavities(c,add){
       })
     }
   }
-  if(s.past?.length)put('back','⟲　1',()=>{undo(s);c.log(signs(s.stream))})
-  put('reseed','⟲　⊙',()=>{f.matter=startMatter();c.log(signs(source.slice(0,3)))})
+  if(s.past?.length)put('back','⟲　1',()=>{
+    const input=s.input
+    undo(s);s.input=input
+    c.log(signs(s.stream))
+  })
+  put('reseed','⟲　⊙',()=>{f.matter={...startMatter(),input:s.input};c.log(signs(source.slice(0,3)))})
   if(s.stream.endsWith(source)&&!f.vaults.otCavity)put('join','⊙　◆',()=>engrave(c,'otCavity'))
   if(f.vaults.otCavity&&c.wears('otEmpty')){
     const voice=scribe(add,'⊙　↦')
-    for(const k of slices)voice('carry'+k,'↦　'+bright(k),()=>{
-      s.input=k+1
-      c.log('⊙　'+signs(word(s))+'　↦ '+bright(k))
-    },'On each road, advance this opening once. The newest three marks alter the worn surface.')
+    for(const k of slices){
+      const next=word(s).slice(1)+f.axis[channel(s)+27*k]
+      voice('carry'+k,'↦　'+bright(k),()=>{
+        s.input=k+1
+        c.log('⊙　'+signs(word(s))+'　↦ '+bright(k))
+      },'On each road, advance this opening once. '+(f.audio?'Next road · +2 '+imprint(next).join(', +2 ')+'.':'The newest three marks alter the worn surface.'))
+    }
     if(s.input)voice('mute','↦　×',()=>{s.input=false;c.log('⊙　×')})
   }
 }

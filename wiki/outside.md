@@ -45,3 +45,5 @@ Try The Blue Stair wearing the quill after Stint's flight in [The School of Case
 ### Taking a surface out
 
 If you have the body piece **⊙**, wear it inside **⊙** and choose a filled shape beside **↦**. Each ordinary road you take while wearing it will feed that choice back into the surface. Watch your traits as you go. Return and choose **↦ ×** to disconnect it.
+
+With **Aa** on, the three connection hints show the bonuses after your next road. Back inside, you can undo each road impression just as you would a manual feed. Rewinding or resetting the pits leaves your chosen connection in place, including if you’ve disconnected.

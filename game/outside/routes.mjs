@@ -36,6 +36,8 @@ const orbital=[...'021022111212220001002011012'].map(n=>seq('feed0 '.repeat(+n)+
 const approach=[margin,seq('drift startTide hand')]
 export default [
   {name:'Through a third pit',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink')],check:c=>c.wears('otEmpty')&&c.f.matter.sides.length===14&&c.f.matter.sides.endsWith('2')},
+  {name:'The last road left a single impression',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink go:veil enter back')],check:c=>c.f.matter.sides.length===14&&c.f.matter.input===3&&c.f.matter.sides.endsWith('2')},
+  {name:'Rewinding does not reconnect a muted pit',steps:[three,seq('intootCavity wear:otEmpty carry0 mouth0 mute back')],check:c=>!c.f.matter.input&&c.f.matter.sides.length===13},
   {name:'A line dated twice',steps:[tooth,visit('020','pair'),step('ruuu'),seq('join rise full save close reverseHand next full echo0 empty0 close')],check:c=>c.f.hand===1&&c.f.p===0&&!c.f.cache.length},
   {name:'A second contact',steps:[target,visitSite(0),...Array.from({length:6},()=>c=>!c.f.world.echo.length&&c.f.world.t%6===0?'outside:echo':'outside:wait')],check:c=>c.f.world.echo.includes(0)},
   {name:'Bare point',steps:[through,seq('thread wear:otRoot exit tie go:ink tie step0 inward')],check:c=>c.done('outside:nadir')&&c.at==='otNadir'&&c.f.link[0]==='veil'},
