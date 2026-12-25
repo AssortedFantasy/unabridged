@@ -6,7 +6,6 @@ export const market=(c,add,id,label,effect,opts={})=>add(id,label,{hours:0,...op
 export function walk(c,add,id,label,to,detail,hours=0,disabled=''){
   add(id,label,{group:'Passage',hours,disabled},()=>{c.move(to);c.log(detail)})
 }
-export const colors=['red','blue','white','black']
 export function has(c,id){return !!c.state.bag[id]}
 export function pay(f,n){f.chest=Math.max(0,f.chest+n)}
 export function cheer(f,n){f.spirit=Math.max(0,Math.min(6,f.spirit+n))}
@@ -53,6 +52,8 @@ export function collect(c,gross){
 }
 export function grantPort(c,i,kind){
   const f=c.f
+  f.gates[i]=false
+  f.govSeen=true
   f.gov[i]={kind,mood:kind==='elected'?4:2,rule:'open',bank:0,garrison:0,works:'',turns:0}
   c.mark('govern','Took office in a harbour of the Knife Tide')
   c.log('The old signal book goes over the side. The first new order at '+portName(i)+' is to open the gates. The fleet can govern from the chartroom or call in personally.')
@@ -72,6 +73,7 @@ export function dayAtSea(c){
       f.gov[i]=null
     }
   }
+  if(f.threat!=null&&!f.gov[f.threat])f.threat=null
   if(f.threat==null && f.heat>=4 && territory(f)){
     f.threat=f.gov.findIndex(Boolean)
     f.due=f.watch+2

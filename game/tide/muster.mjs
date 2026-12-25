@@ -1,8 +1,8 @@
 import {attack} from './fight.mjs'
-import {afloat,cheer,dayAtSea,has,market,pay,place,portName,repair,ship,start,t,territory,vessels,walk,wanted} from './sea.mjs'
+import {cheer,dayAtSea,has,market,pay,place,repair,start,t,territory,walk,wanted} from './sea.mjs'
 import {saved,before,bothDays} from './yesterday.mjs'
+import {recruit} from './loft.mjs'
 
-const muster=['Ladder','Bridal','Fathom']
 const history=[
   ['The Admiralty’s account','On the fourteenth of May the fleet of the Inner Sea, commanded by Admiral Maud Cod, took up a position in the channel and engaged a force of pirates from three municipalities. No losses. No expenditure of shot. No prisoners. The day concluded without incident.'],
   ['The prisoners’ account','They came under white flags by invitation to give terms of surrender. The admiral asked for the use of the roads in perpetuity. We thought she meant the anchorage. She meant the roads of the sun, from morning to evening. In exchange we were to get as much use as we wanted out of one particular day.'],
@@ -145,6 +145,7 @@ export default {
     if(c.at==='tideDeck'&&c.f.clear)walk(c,add,'next','Wind the admiral’s watch','tideNext','You step out into a soft rain.')
   },
   tests:[
+    {name:'first floating parliament',steps:[start,t('council toddy lawschool lawexiles lawboardLaw up map'),[0,1,2,3].map(i=>[t('port'+i),recruit,t('chart')]),t('patrol deck yesterday'),bothDays,t('muster roll2 court proveWitness proveBell proveCopy ruling fifteen oath')],check:c=>c.done('tide:oath')&&c.done('tide:league')&&c.done('tide:loft')},
     {name:'a pension for granny',steps:[before,bothDays,t('today map port3 streets groom history3 listen harbour chart deck yesterday muster roll0 roll1 roll2 roll3 court proveWitness proveCopy proveMarriage ruling fifteen visitCod oldKnife dance fifteenHome next fifteenHome dock go:rim packet')],check:c=>c.done('tide:tomorrow')&&c.f.retired&&c.at==='jade'},
     {name:'strike her colours',steps:[before,bothDays,t('today map port3 streets history3 listen harbour chart deck yesterday muster roll2 last in gun load gun load gun rescue fifteen')],check:c=>c.f.lastBattle},
     {name:'a signal from two sides',steps:[before,bothDays,t('today map port3 streets groom harbour chart deck yesterday muster roll2 net musterRoll unit3 unit0 unit2 unit2 unit4 unit4 relay fifteen')],check:c=>c.f.recall}

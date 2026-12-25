@@ -1,4 +1,4 @@
-import {afloat,cheer,collect,dayAtSea,divides,escortName,fleet,grantPort,has,market,pay,place,portName,ready,repair,ship,slots,start,t,vessels,wanted} from './sea.mjs'
+import {afloat,cheer,collect,dayAtSea,divides,escortName,fleet,grantPort,has,market,pay,place,ready,repair,ship,vessels,wanted} from './sea.mjs'
 
 // Combat lives entirely in a sortie. The enemy announces a manoeuvre, the
 // player moves and fires first, the enemy checks the NEW range. A fight
@@ -32,7 +32,6 @@ const knows=c=>c.f.scout||c.f.captain==='glass'||has(c,'sailLens')||c.done('sail
 const command=c=>c.f.spirit+(afloat(c.f,'whip')?2:0)+(c.f.captain==='gull'?2:0)+(c.rank('blade')>=3?1:0)+(c.f.boardLaw?1:0)
 const need=s=>s.hands+Math.ceil(s.hp/3)
 const prize=f=>f.sortie
-const capacity=f=>f.sortie.long?2:1
 const classOf=s=>s.type||targets[s.key][1]
 const opposition=s=>Math.max(0,s.hands)
 function shot(f,s){
@@ -66,7 +65,7 @@ function finish(c,won){
   if(s.key==='reply'&&won) {f.threat=null;wanted(f,-3)}
   if(s.key==='shade'&&won){f.mirror=true; c.mark('mirror','Outsailed yesterday’s self')}
   if(s.key==='admiral'&&won){f.lastBattle=true; c.mark('admiral','Broke the line of the Returning Fleet')}
-  if(s.key==='fort'&&won)f.gates[s.port]=true
+  if(s.key==='fort'&&won&&!f.gov[s.port])f.gates[s.port]=true
   if(s.key==='dispatch'&&won&&!s.sunk){f.papers++;f.postWon=true;c.log('You rescue a sealed mailbag. Use it at the signal loft in any of the four ports.')}
   if(s.key==='slaver'&&won&&!s.sunk){f.freed++;cheer(f,1);c.log('You pry out the last nail. The surgeon asks each passenger where they’d like to go. By the time she gets to the last one the hold is empty. They’ve all signed on.') }
   if(s.key==='merchant'||(s.key==='dispatch'&&f.letter)||s.key==='fort'){

@@ -1,5 +1,5 @@
 import {attack} from './fight.mjs'
-import {cheer,has,market,pay,place,repair,start,t,territory,walk} from './sea.mjs'
+import {has,market,place,start,t,territory,walk} from './sea.mjs'
 import {recruit} from './loft.mjs'
 
 // The fourteenth of May advances only on the six bell actions, never on
@@ -27,7 +27,7 @@ const friends=[
 const sites=['tideLadder','tideBride','tideFathom']
 const bellName=['First light','Falling tide','Noon','Long shadows','Sunset','Last bell']
 const job=id=>id==null?'no action':pair[id][2]
-const awake=f=>f.spy.some(s=>s.read)||f.seenRoll||f.governor||territory(f)>0||f.postWon
+const awake=f=>f.spy.some(s=>s.read)||f.seenRoll||f.govSeen||territory(f)>0||f.postWon
 export const saved=f=>f.cities.filter(Boolean).length
 function report(f){
   const hour=f.hourglass, town=Math.floor(hour/2)

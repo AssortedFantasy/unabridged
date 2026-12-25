@@ -1,4 +1,4 @@
-import {cheer,has,market,pay,place,portName,start,t,walk,wanted} from './sea.mjs'
+import {market,place,portName,start,t,wanted} from './sea.mjs'
 
 // Three pigeon loft galleries on the same circular gallery. The player
 // and inspector choose destinations simultaneously. The inspector walks
@@ -13,7 +13,6 @@ const effects=[
   ['Take a gate pass','Open the port to a bloodless takeover. Needs your contact.','Your new friend distracts the watch for the length of time it takes a piece of red wax to cool. You slip the pass into your shoe.']
 ]
 const agents=['Old Mave','Ludo Pike','Nurse Two','The Rear Admiral’s husband']
-const poses=['valet','messenger','lieutenant']
 const trail=(f,n)=>f.raid.bell!=null?f.raid.bell:(f.raid.guard+n)%6
 const risky=(f,x)=>x===trail(f,1)
 function alarm(c,x){
@@ -96,13 +95,14 @@ function loft(c,add){
   }
   if(c.at==='tideLoft')work(c,add)
 }
-export const recruit=t('loft act0 pass1 act1 pass1 act2 pass1 act3 window note loft pass5 act5 window accept')
+export const recruit=t('loft ring pass1 pass5 pass0 act0 pass1 act1 pass1 act2 pass1 act3 window note loft pass5 act5 window accept')
 export default {
   places:{tideLoft:place('The post and signal loft','The pigeon loft is a hollow tower. You can look straight across the open well to the opposite room. The inspector wears shoes that squeak in different keys.')},
   init:()=>({local:['','','',''],raid:null}),
   scene(c){if(c.at==='tideLoft')return visible(c.f)},
   actions:loft,
   tests:[
+    {name:'repel the Crown',steps:[start,t('map port0'),recruit,t('chart deck cruise merchant chain in in chain board auction merchant chain in in chain board auction back map defend in gun load gun load gun salvage')],check:c=>c.f.threat==null&&c.f.gov[0]&&c.f.heat===1},
     {name:'one town without a shot',steps:[start,t('map port0'),recruit],check:c=>c.f.spy[0].ally&&c.f.gov[0]},
     {name:'the other way round',steps:[start,t('cruise dispatch chain in in board parole back map port3 loft pass5 ring pass5 pass5 act3 window note ballot')],check:c=>c.f.gov[3]&&!c.f.papers},
     {name:'the inspector',steps:[start,t('map port1 loft ring pass0 ring pass0')],check:c=>c.at==='tideHarbour'&&c.f.heat===1}

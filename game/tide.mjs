@@ -84,7 +84,7 @@ export default {
   journal(c){
     const f=c.f
     if(!f.signed)return
-    const lead=f.clear?'Wind the admiral’s watch to visit the fifteenth.':f.seenRoll||f.postWon||f.gov.some(Boolean)||f.spy.some(s=>s.read)?'Look for the fourteenth of May from the quarterdeck. Cities rescued '+f.cities.filter(Boolean).length+'/3.':'Board the Green Ribbon, take a port or copy a muster at a signal loft.'
+    const lead=f.clear?'Wind the admiral’s watch to visit the fifteenth.':f.seenRoll||f.postWon||f.govSeen||f.gov.some(Boolean)||f.spy.some(s=>s.read)?'Look for the fourteenth of May from the quarterdeck. Cities rescued '+f.cities.filter(Boolean).length+'/3.':'Board the Green Ribbon, take a port or copy a muster at a signal loft.'
     return 'Rimhaven · The greasy slip. '+fleet(f)+' '+seaWarning(f)+' '+lead
   },
   tests:[
