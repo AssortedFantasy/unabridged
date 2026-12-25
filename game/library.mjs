@@ -601,6 +601,7 @@ const all=topics.flatMap((id,n)=>[
 
 export default {
   id:'library',title:'West Bank Library',
+  guide:{at:'still',text:'Find evidence in a river library and publish answers to six letters from across the valley.'},
   places:{libHall:{name:'West Bank Library',links:['still'],
     desc:'Two long desks and a press in a grove of pear trees. The dead are allowed in through the windows. At the far desk a man is sharpening pencils with an extraordinarily fine little axe.'}},
   items:{libFolio:{name:'Laet’s travelling folio',desc:'Open at the inn, Stillwater or the Last Court to read the West Bank collection.'}},
