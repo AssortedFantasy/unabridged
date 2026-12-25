@@ -1,4 +1,5 @@
 import {bar,clanNames,clans,favor,gift,has,neighbours,needs,open,panel,pay,phase,plot,politics,rowNames,stock,tile,tides,totem,weather} from './common.mjs'
+import {rates,levyTick,evict} from './banner.mjs'
 
 const types={
   hall:['Longhouse',{},'The old seat. Holds at any depth. A stone staircase goes straight into the mud.'],
@@ -60,12 +61,14 @@ function project(f) {
   if(f.canal)gain.rice+=2
   if(f.glass) gain.honor++
   if(totem(0,f))gain.rice++
+  const levies=rates(f)
+  coin+=levies.coin;eat+=levies.extra;crew+=levies.crew
   const hunger=Math.max(0,eat-gain.rice-f.rice)
   crew=Math.max(1,crew-hunger)
   const enemy=f.rep.indexOf(Math.min(...f.rep))
   const raid=storm&&!f.truce&&!f.grace&&f.rep[enemy]<3
-  const navy=crew+sound.filter(i=>f.map[i].kind==='horn').length*2+(totem(1,f)?2:0)+f.drum
-  const foe=5-f.rep[enemy]+f.feud.length
+  const navy=crew+sound.filter(i=>f.map[i].kind==='horn').length*2+(totem(1,f)?2:0)+f.drum+levies.army
+  const foe=5-f.rep[enemy]+f.feud.length+levies.trouble
   return {gain,eat,crew,hunger,coin,dew,hit,ill,sound,raid,enemy,navy,foe}
 }
 const plots=list=>list.map(plot).join(', ')
@@ -107,6 +110,8 @@ export function gather(c) {
     }
   }
   if(p.sound.length>=10&&p.crew>=5&&!p.hunger&&!p.hit.length)c.mark('city','Raised a city on twelve moorings')
+  const roll=levyTick(c,p.hunger)
+  if(roll)log.push(roll)
   f.drum=0
   if(f.grace)f.grace--
   log.push(bar(f)+'.'+(p.coin?' Customs pay '+p.coin+' coins.':''))
@@ -193,7 +198,8 @@ function walk(c,add) {
       x.up=!x.up
       c.log('Four jacks, four men with strong backs. The new depth is '+level(f,i)+'.')
     },!x.up&&!f.wood?'Need one wood.':'')
-    select('remove','Dismantle the '+types[x.kind][0].toLowerCase(),'Clear the plot. Salvage '+(costOf(f,x.kind).wood>1?'one wood.':'nothing.'),()=>{
+    select('remove','Dismantle the '+types[x.kind][0].toLowerCase(),(x.family?'Expel the family. Lose two clan regard. ':'')+'Clear the plot. Salvage '+(costOf(f,x.kind).wood>1?'one wood.':'nothing.'),()=>{
+      evict(c,i)
       if(costOf(f,x.kind).wood>1)f.wood++
       f.map[i]=tile()
       c.log('The last peg comes out with a sharp report. Eels slip into the holes.')

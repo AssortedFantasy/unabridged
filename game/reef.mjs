@@ -8,6 +8,8 @@ import {garden,sprout,wheelScene} from './reef/garden.mjs'
 import {fleet,fleetScene,seaScene} from './reef/fleet.mjs'
 import {council,councilScene} from './reef/clans.mjs'
 import {house,kinScene,present} from './reef/house.mjs'
+import {founding,bannerScene,banners} from './reef/banner.mjs'
+import {passengerText} from './reef/passenger.mjs'
 import tests from './reef/tests.mjs'
 
 function call(c) {
@@ -36,7 +38,7 @@ function steps(c,add) {
       ['deep','At the drowned wells','One extra pitch every tide.','Little black globes come nudging up against your feet. You could caulk a navy with the oil here.']
     ])panel(add,'Choose a permanent landing')(id,where,hint,()=>{
       f.founded=id;present(f)
-      c.log(story+'\n\nOnda of the Salt Widows puts the town in your hands. You have a longhouse, two mangroves, a fish fence and one family on stilts. Ring the bell to gather their yield whenever you like. Four rings make a reign. Decide who follows Onda at the House of Masks.')
+      c.log(story+' '+founding(c)+'\n\nOnda of the Salt Widows puts the town in your hands. You have a longhouse, two mangroves, a fish fence and one family on stilts. Ring the bell to gather their yield whenever you like. Four rings make a reign. Decide who follows Onda at the House of Masks.')
     })
     return
   }
@@ -66,6 +68,7 @@ export default {
   id:'reef',title:'The Stair at Low Water',needs:['fen','silk'],
   guide:{at:'jade',text:'Claim a landing by the red wall, plant a floating orchard and raise a dynasty among three pirate clans.'},
   places:{
+    reefLedger:{name:'The Bridge Roll',links:['reefWalk','reefMask'],desc:'Two brothers in white shirts sit with their feet on a long board. The name of every householder who ever refused a levy has been cut into the surface.'},
     reef:{name:'The Royal Steps',links:['jade'],desc:c=>c.f.reigns.length?'Onda has finished the spoon. Nobody will take it from her. It has the proportions of a perfect human ear.':'A red staircase descends from the sea wall into the green water. A woman at the foot is shaving a spoon with a knife. She has the face of a king on the back of her head.'},
     reefWalk:{name:'The Survey Walk',links:['reef'],desc:'Three long rows of moorings, four to a row. The tallest trees have their feet in the deepest water.'},
     reefBridge:{name:'Builders’ Bridge',links:['reefWalk','reef'],desc:'Every nail in the town comes over this bridge twice. Once in a barrel, once in the hand of a small boy paid to straighten it.'},
@@ -90,19 +93,20 @@ export default {
     if(c.at==='reef')return !f.founded?'Onda needs a harbour steward. Choose the landing that will shelter your people. Only the bell here advances a tide.':
       (f.pending?'The mask is vacant. Visit the House of Masks.':title(f)+' · reign '+(f.reigns.length+1)+'.')+'\n\n'+forecast(f)+
       (f.under&&!f.below?'\n\nThere is a door in the last step.':'')
-    if(!f.founded&&['reefWalk','reefBridge','reefMask','reefMoot','reefWheel','reefJetty'].includes(c.at))return required
+    if(!f.founded&&['reefWalk','reefBridge','reefMask','reefMoot','reefWheel','reefJetty','reefLedger'].includes(c.at))return required
     switch(c.at){
+      case 'reefLedger':return bannerScene(c)
       case 'reefWalk':return workScene(f)
       case 'reefBridge':return bar(f)+'.'
       case 'reefMask':return kinScene(f)
       case 'reefWheel':return wheelScene(f)
-      case 'reefJetty':return fleetScene(c)
-      case 'reefSea':return seaScene(f)
+      case 'reefJetty':return fleetScene(c)+passengerText(f)
+      case 'reefSea':return seaScene(f)+passengerText(f)
       case 'reefMoot':return councilScene(f)
     }
   },
   actions(c,add) {
-    steps(c,add);settlement(c,add);garden(c,add);fleet(c,add);council(c,add);house(c,add)
+    steps(c,add);settlement(c,add);garden(c,add);fleet(c,add);council(c,add);house(c,add);banners(c,add)
   },
   journal(c) {
     const f=c.f

@@ -63,3 +63,22 @@ At the boundary fight the wall or use a **Widow’s lantern** and **Compass leaf
 Build the eighteenth step in the first reign and protect the hidden entrance in the second. Return to the Royal Steps. Joining the courts gives rice and shared inheritance. Hiding them gives three storm songs.
 
 Harvest all nine root and colour combinations. Catch the numbered louse at the wheel after discovering six seed types and take it to Jade. Plant the **Green scion** there. A wild grove saves one sinking ship per voyage. A family graft adds a permanent inheritance slot.
+
+### Bridge politics
+
+Founding a landing reflects the character who reaches it. Veterans can start with extra crew and permanent defence. A farming background makes wages cheaper. A clerk can change house flags without renown. Large holdings, a factor’s credentials or an equipped coracle can change how Onda classifies you. The founding message gives your specific advantages.
+
+Find the **Bridge Roll** between the Survey Walk and House of Masks. List stilt houses individually. The flag, work and grievances move with the building. Only active houses contribute. A family living beside its trade brings an extra vote when voting and another coin when taxed.
+
+| Terms | Effect per tide |
+|---|---|
+| Free | One vote |
+| Paid | Two more crew, three votes, remove one grievance. Spend two extra rice or one on the farming start |
+| Hearth money | Three coins, one vote, one grievance |
+| Press | Two more crew, one defence, two grievances, no votes |
+
+At four grievances a family refuses, taking away crew and strengthening attackers. Compensate them with food or use your crew to replace them at a loss of clan regard. Under crews law the extra votes can change the heir. Buy a candidate’s first levy before succession for two more hands. A win pays five coins plus twice the clan’s bridge votes. Losing creates a rival despite any pledge.
+
+A pressed family can provide a guide at the jetty. The household returns to free tenure, the sailor takes one hold space, shows the next bends and adds two crew at sea. At landfall sell the guide, demand a ransom from their family or leave an observer to add two wind on later trips to that harbour. Taking them home clears grievances and improves regard.
+
+Boat folk, smugglers, privateers and those who sold Low Street can take night freight. With the payroll aboard friendly colours no longer work at the patrol. Hand it over for six coins, evade or fight through and keep it until port. Splitting it with the crews trades some of the money for renown.

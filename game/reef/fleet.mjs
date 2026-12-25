@@ -1,4 +1,5 @@
 import {active} from './port.mjs'
+import {passenger,waiting,embark,goldRun} from './passenger.mjs'
 import {bar,captains,clans,clanNames,favor,gift,has,needs,open,panel,pay,politics,stock,totem} from './common.mjs'
 
 // The sea is a voyage, not a world clock. Each bend is a complete, saved
@@ -68,11 +69,13 @@ function begin(c,target) {
   f.rice-=2
   f.trip={...vessel(c),target,lane:1,step:0,event:'',cargo:[],course,crew:f.crew,
     map:f.quests[2]==='map'||active(f,'college')||c.done('fen:afloat')||c.rank('lore')+c.trait('sight')>=6,deckhand:false,spent:false,battle:null}
+  embark(f,f.trip)
   c.move('reefSea')
   c.log('The pilot pulls up the line. The lead has a fragrant smear of nutmeg on its base. In five bends you will be at '+['the Mourning Roads','the Stump Fort','the upside-down harbour','the white boundary'][target]+'.')
 }
 function home(c,why,success=false) {
   const f=c.f,t=f.trip
+  goldRun(c,success)
   if(!success)t.cargo=[]
   f.hold.push(...t.cargo)
   f.trip=null
@@ -257,7 +260,7 @@ function encounter(c,add) {
       option('drift','Sound with the keel','Lose one hull.','The wood groans. Something groans back.',()=>hit(c,1));return
     case 'patrol':
       act('fight','Stand and fight','Three enemy hull. Victory costs one regard locally.',()=>engage(c,false))
-      if(i===3||f.rep[i]>=2||c.rank('guile')>=3||has(f,'tongue')||c.rank('heart')+c.trait('speech')>=5)option('flag','Run up friendly colours','Pass without payment.','The watch officer returns the salute backwards. You have passed on the wrong side of the flag.')
+      if(t.rider?.kind!=='night'&&(i===3||f.rep[i]>=2||c.rank('guile')>=3||has(f,'tongue')||c.rank('heart')+c.trait('speech')>=5))option('flag','Run up friendly colours','Pass without payment.','The watch officer returns the salute backwards. You have passed on the wrong side of the flag.')
       if(c.has('reefLamp'))option('dark','Go by night with a lantern fruit','Use the fruit to slip through.','The light floats away with the tide. The galley follows.',()=>{},'',{reefLamp:1})
       option('pay','Pay the pilot','Pass without a fight.','Three coins in a soft hand. A baton comes down and the sweeps rise.',()=>{},'',{coin:3})
       option('run','Force the boom','Spend three wind.','The boom passes between the hulls like a needle.',()=>t.wind-=3,wind(t,3));return
@@ -338,7 +341,7 @@ export function fleetScene(c) {
     (f.hold.length?'\n\nWaiting to unload — '+load(f)+'.':'')+(f.trip?'\n\nYour crew are holding station at bend '+Math.min(5,f.trip.step+1)+'.':'')
 }
 export function fleet(c,add) {
-  if(c.at==='reefSea'){sail(c,add);return}
+  if(c.at==='reefSea'){sail(c,add);if(c.f.trip)passenger(c,add);return}
   if(c.at!=='reefJetty'||!c.f.founded)return
   const f=c.f,launch=panel(add,'Voyage')
   if(f.trip) {
@@ -346,6 +349,7 @@ export function fleet(c,add) {
     return
   }
   unload(c,add)
+  passenger(c,add);waiting(c,add)
   if(!f.loft) {
     const cloth=c.tagged('canvas').find(k=>!c.item(k).slot)
     const rig=panel(add,'Sail loft')

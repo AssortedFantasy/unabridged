@@ -1,4 +1,5 @@
 import {active} from './port.mjs'
+import {weight,tenantsCrown} from './banner.mjs'
 import {bar,captains,clans,clanNames,favor,has,needs,panel,pay,politics,title,totem} from './common.mjs'
 
 const trades={
@@ -66,7 +67,7 @@ export function present(f) {
   f.heard=false
   f.order=-1
 }
-const votes=(f,x)=>x.back+Math.max(0,f.rep[x.house])+Number(x.house===f.crown.house)+Number(totem(x.house,f))*2
+const votes=(f,x)=>x.back+Math.max(0,f.rep[x.house])+Number(x.house===f.crown.house)+Number(totem(x.house,f))*2+weight(f,x.house)
 function first(f) {
   if(f.law==='eldest')return 0
   const a=f.candidates
@@ -106,6 +107,7 @@ function coronation(c,i) {
   c.log(old.name+' kneels only long enough for the cords to come loose. '+m+chosen.name+' takes the mask and draws the first breath of a new reign. The old trade comes into the fingers before the face has settled. Inherited — '+(retain.join(', ')||'no second trade')+'. '+
     (rivals.length?rivals.map(x=>x.name).join(' and ')+' set up a rival court on the Bar.':'The family eat from a single bowl.')+
     (old.house!==crown.house&&!f.twins?' The old house loses one regard.':''))
+  tenantsCrown(c,old,chosen)
   present(f)
 }
 function rivalry(c,add) {

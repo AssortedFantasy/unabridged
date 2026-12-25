@@ -16,6 +16,10 @@ const orchard=[start,path('@reefWheel','botany','bed1','plant11','wheel'),
   hybrid('00','11'),hybrid('00','22'),hybrid('11','00'),hybrid('11','22'),hybrid('22','00'),hybrid('22','11'),
   path('nursery','louse'),['00','01','02','10','11','12','20','21','22'].map(harvest),path('@reef','@jade','lab')]
 export default [
+  {name:'cheap wages at the bridges',steps:[['path:past','path:pastfield'],start,path('@reefWalk','@reefLedger','count','visit1','rentpaid','@reefMask','lawcrews','heir1','backer','@reef'),tides,path('@reefMask','heir1','crown')],check:c=>c.done('reef:client')&&c.f.crown.house===1},
+  {name:'living hostage',steps:[start,path('@reefWalk','@reefLedger','count','visit1','rentpress','@reefMask','@reef','bell','@reefJetty'),path('send1','sail1','lane1','shade','lane1','escort','lane1','strip','lane1','flag','lane1','ancestor','ransom','visit')],check:c=>c.done('reef:ransom')&&c.has('coin',26)},
+  {name:'night money',steps:[['path:past','path:pastcell','path:trainguile','path:takesalt'],start,path('@reefJetty','night','sail0','lane1','shade','lane1','escort','lane1','strip','lane1','soft','lane1','ancestor','visit')],check:c=>c.done('reef:payroll')&&c.has('coin',36)},
+  {name:'hearth levy',steps:[['path:past','path:pastsiege'],start,path('@reefMask','@reefLedger','count','visit1','renttax','@reefWalk','@reef'),tides,path('@reefWalk','@reefLedger','force')],check:c=>c.done('reef:levy')&&c.f.banners.exiles===1},
   {name:'sail loft outfitting',steps:[path('@green'),'spin','spin','spin','go:market','buy:rope',path('@quay','@coast','@rim','@jade','@reef','deep','@reefJetty','loft'),'wear:reefStrap','reef:sail0'],
     check:c=>c.f.trip.wind===6&&c.trait('sail')===1},
   {name:'restore the wild grove',steps:[orchard,'reef:wild'],check:c=>c.has('reefLeaf')&&c.has('reefLamp')&&c.done('reef:wild')},
