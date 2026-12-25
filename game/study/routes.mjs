@@ -1,4 +1,5 @@
 // Every route uses the public field book, ordinary travel and real equipment.
+import {forms} from './forms.mjs'
 const s=seq=>seq.split(' ').filter(Boolean).map(key=>key.includes(':')||['rest','wait','smelt','ore','oil','wood','herb','spin'].includes(key)?key:'study:'+key)
 const join=s('go:green go:market go:pass go:ruin join')
 const survey=[join,s('notesurvey go:pass go:high book notesurvey go:pass go:ruin go:court go:stHall')]
@@ -30,6 +31,10 @@ export default [
   {name:'The six chairs',steps:[licences,s('openlaw minor back go:stRoll vote')],check:c=>c.done('study:college')&&c.has('stRegister')&&c.f.minor==='law'},
   {name:'The carrier of the copies',steps:[licences,s('go:stRoll vote go:stHall go:court go:free book copylaw go:quay book copytide go:free go:spire go:brass book copyassay go:clock book copystar go:sun go:steppe book copysurvey go:vine go:orchard book copyward allowance')],check:c=>c.done('study:circulation')&&c.hp===c.maxHp},
   {name:'All six methods',steps:[licences,s('openstar major back openassay minor back go:stForge shapes formglass mould assume gift')],check:c=>c.trait('fire')>=5&&c.done('study:changed')},
+  {name:'A fresh shadow on the same tide',steps:[licences,s('go:stForge shapes formneap mould assume gift undoShape formneap assume'),c=>{
+    if(!forms.neap.blocked(c)||c.f.shape.spent)throw Error('Changing shape replenished the deposits')
+    return 'study:undoShape'
+  },s('rest rest formneap assume rest gift')],check:c=>c.f.neapDay===c.day&&c.f.shape.spent&&c.count('stAmber')===15},
   {name:'Personal inscription',steps:[survey,land,set,s('go:stHall go:court go:stHall go:stForge seals inspect0 refill remove:knife')],check:c=>c.f.glyphs[0].used===3&&c.f.glyphs[0].reserve===3&&!c.trait('speed')&&c.count('stClay')===8},
   {name:'A debt survives removal',steps:[survey,land,s('go:stForge wear:key seals cut gearkey bindsurvey grantsight chooseroad choosegrace choosesilence engrave go:stHall remove:key')],check:c=>c.trait('speech')===1&&c.trait('heart')===1&&!c.wears('key')},
   {name:'Cross the fold',steps:distant,check:c=>c.at==='inn'&&c.f.shape.spent},

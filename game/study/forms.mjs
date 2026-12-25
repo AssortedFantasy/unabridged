@@ -107,12 +107,14 @@ export const forms={
   neap:{
     pair:['tide','star'],name:'Neap shadow',stats:{stealth:5,sail:2,guile:1,spirit:3,might:-1},
     change:'Your shadow ceases to follow you uphill. You see it moving instead with the level of the water in the ditches.',
-    act:'Gather the night’s deposits',effect:'Each recorded tide or star site yields one school reagent. Three deposits or more yield an amber too.',
+    act:'Gather the night’s deposits',effect:'Once a day, each recorded tide or star site yields one school reagent. Three deposits or more yield an amber too.',
+    blocked:c=>c.f.neapDay===c.day?'You gathered this tide already. Fresh deposits wash in at midnight.':'',
     perform(c){
+      c.f.neapDay=c.day
       let n=0
       for(const k of this.pair)for(const [at] of courses[k].evidence)if(c.f.records[k+at]){c.give(courses[k].material);n++}
       if(n>=3)c.give('stAmber')
-      return 'The falling tide brings '+n+' deposits within reach.'
+      return 'The falling tide brings '+n+' deposits within reach.'+(n>=3?' A bead of amber rolls out of the last one.':'')
     }
   },
   glass:{
@@ -161,7 +163,7 @@ export function shapeActions(c,add){
       disabled:!c.wears('stRule')&&c.at!=='stForge'?'Work at the Engravers’ Court or equip a travelling rule.':'',hint:'The mould remains after the form ends.'},()=>{
       f.moulds[id]=true;c.xp('lore',2);c.log('The foil comes free with a double impression in it.')
     })
-    else if(!f.shape)add('assume','Assume '+h.name,{group:'Forms',hours:0,cost,hint:attrs(h.stats)+' for '+duration(c)+'h.'},()=>{
+    else if(!f.shape)add('assume','Assume '+h.name,{group:'Forms',hours:0,cost,hint:attrs(h.stats)+' for '+duration(c)+'h.'+(id==='neap'&&h.blocked(c)?' Fresh deposits arrive at midnight.':'')},()=>{
       f.shape={id,until:c.hour+duration(c),spent:false}
       f.page='forms';c.mark('changed','Assumed a body under two disciplines');c.log(h.change)
     })

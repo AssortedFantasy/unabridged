@@ -54,6 +54,8 @@ Every pair of licences unlocks a form. Make a permanent mould once with charter 
 
 For a permanent refuge try land measure with household physic. Pair land measure with hydraulics to mark the ends of a towpath over two changes. The mineral art with the sidereal tables lets you refill all amber settings at once.
 
+Pair hydraulics with the sidereal tables to become a **Neap shadow**. Gather one reagent per recorded site in those subjects, plus one amber for three or more sites. Fresh deposits wash in at midnight. You can take the form again for its traits while you wait.
+
 Land measure with the sidereal tables gives **Axial distance**. You can check destinations and back out freely. Take the crossing before the form expires. Household physic with the sidereal tables gives **Keeper of the night ward**, which extends active inscription gifts to at least 18 hours.
 
 ## Connections
