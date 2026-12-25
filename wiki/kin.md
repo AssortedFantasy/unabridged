@@ -40,7 +40,7 @@ Leave the hall to work at a house or share bread if the forecast looks bad. Your
 
 After one completed call, make a casebook frame from oak pegs, flax tow and rush paper. Equip it, use a water reader or reach Lore 5 for a complete first observation. Focus 2 adds a ribbon move. A hare loaf earns two trust and clears two drift.
 
-An apron lunch from [The White Apron](feast.md) takes the place of bread when sharing a meal. It earns three trust and clears two drift. After three stays at the inn you can arrange beds for the practice. Resolving the [Hartwood oak door](core.md) makes the oak frame available before you have three study leaves.
+An apron lunch from [The White Apron](feast.md) takes the place of bread when sharing a meal. It earns three trust and clears two drift. After three stays at the inn and one completed call, arrange beds at the surgery for five practice funds and one less drift in every district. Resolving the [Hartwood oak door](core.md) makes the oak frame available before you have three study leaves.
 
 ## Spoilers
 

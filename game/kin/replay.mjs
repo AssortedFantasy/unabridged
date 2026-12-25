@@ -33,7 +33,16 @@ const send=c=>{
   return 'kin:route'+target.i
 }
 const calm=['kin:aid',send,send,send,'kin:ring']
+// Host three travellers before opening the surgery. The two practice
+// actions must be usable on the same return visit.
+const stay=(n,a,b,method)=>['feast:seat'+n,'go:feastHearth','feast:add'+a,'feast:add'+b,
+  'feast:cook'+method,'feast:serve','go:feastHouse',...(n?[]:['feast:expand']),'feast:bed']
 export const tests=[
+  {name:'Beds and a round list at the same desk',steps:['go:green','go:market','buy:wood','buy:wood',
+    'go:green','go:vine','go:feastHouse','feast:sign',stay(0,'bread','feastCurd','fire'),'feast:favor0',
+    stay(1,'fish','herb','pot'),'rest','rest','feast:turn0','feast:turn1','feast:laundry',
+    stay(2,'feastCap','herb','fire'),'rest','rest','go:vine',start.slice(2),house(0),visit(0),home,'kin:board','kin:beds'],
+    check:c=>c.f.inn&&c.f.fund===9&&c.f.drift.every(n=>n===0)},
   {name:'The clerk brings an unsealed case',steps:['path:past','path:pastcell','path:trainguile','path:takesalt',
     start,house(3),'kin:call','kin:listen',test(3),test(3),c=>'kin:say'+c.f.houses[3].active.pool[0],'kin:plan0','kin:fit'],
     check:c=>c.f.houses[3].active.paidHand&&c.has('coreWax')},

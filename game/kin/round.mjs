@@ -242,7 +242,7 @@ export function officeActions(c,add) {
     grant(f,2)
     c.log('The box has a slot just the width of a silver piece. Four small clinks, two measures of help.')
   })
-  if (c.done('feast:host')&&!f.inn) add('board','Arrange beds with the White Apron',{group,hint:'The inn will contribute 5 funds and a night of respite.'},()=>{
+  if (c.done('feast:host')&&!f.inn) add('beds','Arrange beds with the White Apron',{group,hint:'The inn will contribute 5 funds and a night of respite.'},()=>{
     f.inn=true
     grant(f,5)
     district.forEach(i=>ease(f,i,1))

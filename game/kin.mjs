@@ -145,7 +145,7 @@ function journal(c) {
   return clues.join(' ')
 }
 export default {
-  id:'kin',title:'The Travelling Surgery',needs:['path'],
+  id:'kin',title:'The Travelling Surgery',needs:['path','feast'],
   guide:{at:'orchard',text:'Take the lost doctor’s bag and visit five families living in the wrong seasons.'},
   places,items,init,scene,actions,journal,tests,
 }
