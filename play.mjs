@@ -15,6 +15,7 @@ const help=`node play.mjs [--slot NAME] [command or action IDs]
   status | character             Health, weather, skills, profile and equipment
   training | gear | identity     Character actions
   pack | journal | deeds | log   Inspect possessions, leads and past events
+  note [words]                   Read your notes or append a line
   map [place] | walk PLACE       Find a public route or walk it
   guide [words] | wiki [topic]   Browse adventures or read a player article
   slots | save NAME | load NAME  Copy a checkpoint or load into this slot
@@ -147,6 +148,16 @@ function run(game,slot,words,opt) {
   }
   const view=game.view(slot.state)
   if(dataCommands.includes(cmd)) return {text:display(game,slot,view,cmd,opt,q)}
+  if(cmd==='note') {
+    const notes=slot.state.identity?.note
+    if(!q)return {text:notes||'No personal notes. Use note followed by a message.'}
+    const edit=view.actions.find(a=>a.id==='profile:note')
+    if(!edit)throw Error('Open identity and return to the journal choices before writing a note.')
+    const value=notes?notes+'\n'+q:q
+    if(value.length>edit.input.limit)
+      throw Error('Notes exceed '+edit.input.limit+' characters. Use "profile:note=..." to replace them.')
+    return perform(game,slot,view,opt,[edit.id+'='+value],false)
+  }
   if(cmd==='walk') {
     const path=destination(game,slot.state,q)
     if(!path.length)return {text:'You are already here.'}

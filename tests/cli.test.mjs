@@ -49,3 +49,12 @@ test('interactive paging keeps a search or character panel without replaying any
   assert.match(out,/^\d+ profile:note /m)
   assert.ok(out.includes(slot+' #1')&&out.includes('Undo 1'))
 })
+
+test('field notes append without retyping old clues, respect capacity and undo',t=>{
+  const {repl,run}=terminal(t)
+  const out=repl('note Ask Hester','note Take the railway','note '+'x'.repeat(2500))
+  assert.ok(out.includes('Notes exceed'))
+  assert.equal(run('note').trim(),'Ask Hester\nTake the railway')
+  run('undo')
+  assert.equal(run('note').trim(),'Ask Hester')
+})

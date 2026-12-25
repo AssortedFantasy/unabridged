@@ -34,6 +34,7 @@ Batches print events, new rooms and changes along the way and choices at the end
 | `status`, `character` | Time, weather, health, coin, skills, profile and active bonuses |
 | `training`, `identity`, `gear` | Choose a past or profession, write notes, equip items or save outfits |
 | `pack`, `journal`, `deeds`, `log` | Possessions, leads, milestones or recent narrative |
+| `note`, `note Check the well after dusk` | Read your personal notes or add a line to them |
 | `map`, `map market`, `walk market` | Public roads, route details or travel one step at a time |
 | `guide railway`, `wiki Start`, `wiki Travel` | Discover adventures or read the same player articles as in the browser |
 
@@ -42,6 +43,8 @@ When you leave the public roads, `walk` can only reach places connected to your 
 Use `--page 2` or `--limit 8` on lists. At the interactive prompt, a bare `--page 2` keeps the previous list, search and page size. For example, after `actions go: --limit 2`, use `--page 2` to see the next two roads. In separate invocations, repeat the command with the page flag. Searches ignore case.
 
 Use `wiki` with an article ID to read it. Solutions stay folded unless you add `--spoilers`. A blind playtester can stay entirely within the scene and character commands.
+
+The whole message after `note` belongs to one entry. Your notes also appear in `journal`. Use `"profile:note=New text"` to replace all notes or `profile:note=` to clear them. Writing costs no game time and can be undone.
 
 ## Saves
 

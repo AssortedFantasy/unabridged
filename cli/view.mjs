@@ -22,7 +22,8 @@ export function format(game,a,brief=false) {
   const cost=Object.entries(a.cost).filter(([,n])=>n).map(([id,n])=>n+' '+game.items[id].name)
   const terms=[...(a.hours?[a.hours+'h']:[]),...cost]
   const input=a.input?' =text ('+(a.input.label||'input')+', max '+a.input.limit+
-    (a.input.initial?' · default '+JSON.stringify(a.input.initial):'')+')':''
+    (a.id==='profile:note'?' · replaces notes, use note to append':
+      a.input.initial?' · default '+JSON.stringify(a.input.initial):'')+')':''
   return a.n+' '+a.id+' '+a.label+(terms.length?' ['+terms.join(', ')+']':'')+
     input+(!brief&&a.hint?' — '+a.hint:'')+(a.disabled?' × '+a.disabled:'')
 }
