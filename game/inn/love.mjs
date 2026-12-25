@@ -13,6 +13,7 @@ const dates={
     ],
     fork:'“One day I’d like to hang a bell where the river took Mam. It could sound for the boats, or it could ring for the dead.”',
     choices:[['For the boats','“I think so too. Warn the next one off.” You go down to the quay measuring the distance between each pair of lampposts.'],['For the dead','“For the ones that never got a funeral.” You spend the walk down to the quay thinking of names.']],
+    effects:['Learn the shortcut into the customs hold.','Recruit the dead singers for the customs raid.'],
     second:'quay',meet:['Rig a signal buoy','Call the names at the water'],
     together:['You brace the chain while she splices it. A boatman whistles from the other bank and raises his lamp twice.','She starts with her mother. You put in Pim. A man in the passing boat calls out three names so quickly you barely catch them. For hours the bell goes on ringing.'],
     love:'It is raining very gently. She lifts her palm against the rain and asks if she can kiss you. Her silver tooth is cold and the point of her nose is wet. For the rest of the day you are profoundly aware of your mouth.',
@@ -32,6 +33,7 @@ const dates={
     ],
     fork:'“They want to move the village. The people in it want to stay. I could doctor the chart. Or I could go up to Lorn with it and ask them to pay for a bank.”',
     choices:[['Draw the village uphill','“The sea will still come in. If we do this we’re building the bank ourselves.” Meet in Lorn for tools.'],['Petition the city','“Good. I’ve never seen a proper office. Do you think they’ll make us take our boots off?” Meet in Lorn.']],
+    effects:['Use the false chart to hide the boat once a day without cloth.','Reed’s petition will get a seized boat released for free.'],
     second:'free',meet:['Buy up the condemned shovels','Show the chart to the water board'],
     together:['You have to carry the whole bundle between you with a cloth tied over the blades. By the time you get home the villagers have already made a start.','They do make you take your boots off. The board votes to pay for half a bank. A muddy little woman in the gallery offers to give the village half a hill.'],
     love:'“It would be a bad idea to fall in love with someone in my line of work,” Reed says, holding your hand very tightly. “You’d have to get up in the middle of the night to see me off.” You arrange to meet at three.',
@@ -51,6 +53,7 @@ const dates={
     ],
     fork:'“When I’m on this side I think I should stay. Then I think of my widow. No, it’s all over there, we’ve had our talk. But she’s got a new lad and she wants me to see him. How do you introduce a dead husband?”',
     choices:[['As an old friend','“He and I were friends once. Mind you, I had all my parts in those days.” Meet on the green.'],['In your own name','“You’re right. If she says it’s all right I ought to believe her.” Meet on the green.']],
+    effects:['His old friend can bring him to the inn without a runner.','Open a way to Stillwater from the green.'],
     second:'green',meet:['Look up an old friend','Introduce Warril at the gate'],
     together:['The new lad turns out to be fifty with a white beard. “I know who you are,” he says, folding Warril into his arms. “I still have your best shirt.”','She comes to the gate herself. “You’ll have to stand by the window,” she says. “He’s never seen a ghost by daylight.” When you leave she presses the key to the back door into Warril’s palm.'],
     love:'The first time you try to kiss him you go right through him. For an instant you know the whole of his life. You feel a blush under your own skin. “Try it again,” he says.',
@@ -62,6 +65,20 @@ const dates={
   }
 }
 const act=list('Out together')
+// An outing matters even if you never set up house together. Linnet can
+// supply a lead before the raid. Reed's chart and petition work in caper.
+function afterwards(c,id){
+  const f=c.f,i=f.branch[id]
+  if(id==='lin'){
+    const place=i?'still':'quay'
+    if(f.scout[place])return 'Linnet looks over your preparations for the lighter. “You know that part already. Just as well.”'
+    f.scout[place]=true
+    c.xp('guile')
+    return i?'At the last name a whole choir answers from the water. They’ll sing again to cover your movements aboard the customs lighter.':'From the buoy you can see a gap under the bows of the customs lighter, right up into the cold hold. Linnet marks it on your palm.'
+  }
+  if(id==='reed')return i?'The public works order comes with a seal allowing the use of any impounded boat. “They never said how many trips.”':'On the new chart a whole stretch of navigable water is tucked away under the post office. An excellent place to hide a boat.'
+  return i?'“Open it from the garden,” she tells you. “You can let yourself straight through to Stillwater.”':'The white-haired man has kept his old whistle. He offers to call Warril to the Firkin for you, whenever you like.'
+}
 export const beloved=(c,id)=>{
   const f=c.f,d=dates[id]
   if(!d)return ''
@@ -110,15 +127,19 @@ export function outside(c,add){
           f.first[id]=true;c.log(text+'\n\n'+d.fork)
         },{hours:1,cost})
       }
-      else d.choices.forEach(([title,line],i)=>act(add,'choose'+id+i,title,d.fork,()=>{
+      else d.choices.forEach(([title,line],i)=>act(add,'choose'+id+i,title,d.fork+' '+d.effects[i],()=>{
         f.path[id]=2;f.branch[id]=i;c.log(line)
       }))
     }
     if(f.path[id]===2&&c.at===d.second)act(add,'meet'+id,d.meet[f.branch[id]],'Meet '+names[id]+'.',()=>{
       f.path[id]=3;c.xp('heart',2);f.trust[id]=Math.min(6,trust(c,id)+1)
-      c.log(d.together[f.branch[id]]+'\n\n'+d.plain+' Return to the long bench at the Firkin to speak of love or take rooms together.')
+      c.log(d.together[f.branch[id]]+' '+afterwards(c,id)+'\n\n'+d.plain+' Return to the long bench at the Firkin to speak of love or take rooms together.')
     },{hours:2})
   }
+  if(f.path.war===3&&f.branch.war===1&&c.at==='green')act(add,'garden','Take the garden door to Stillwater','Through the house where Warril lived.',()=>{
+    c.move('still')
+    c.log('You wipe your boots for the width of a little passage in a house in Brackenford. On the far side the dead are waiting their turn at the mat.')
+  },{hours:1,group:'Travel'})
   if(f.song&&c.at==='quay'&&f.sung!==c.day)act(add,'sing','Sing Jaw’s road song','Draw two fish to shore, once a day.',()=>{
     f.sung=c.day;c.give('fish',2);c.log('Two grey heads rise to listen. You lift them out before they can ask for another verse.')
   },{hours:1})

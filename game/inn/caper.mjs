@@ -228,9 +228,14 @@ export function jobActions(c,add){
         f.route=i;c.log(jobJournal(c))
       })
     })
-    if(f.risk)job(add,'conceal','Hide the boat','Remove all suspicion. Spend cloth, or use guile 4 or stealth 2.',()=>{
-      f.risk=0;c.log('Three long strips of grey and a handful of dandelion seeds. The customs boys pass your little patch of fog half a dozen times.')
-    },{hours:3,cost:c.rank('guile')>=4||c.trait('stealth')>=2?{}:{cloth:1}})
+    const chart=f.path.reed===3&&f.branch.reed===0&&f.chartDay!==c.day
+    if(f.risk)job(add,'conceal',chart?'Hide the boat under the post office':'Hide the boat',chart?'Clear suspicion with Reed’s chart. Once a day.':'Remove all suspicion. Spend cloth, or use guile 4 or stealth 2.',()=>{
+      f.risk=0
+      if(chart){
+        f.chartDay=c.day
+        c.log('The searcher puts his finger down exactly where your boat lies. “Two upstairs windows,” he says, “and a box for the outgoing post.”')
+      }else c.log('Three long strips of grey and a handful of dandelion seeds. The customs boys pass your little patch of fog half a dozen times.')
+    },{hours:chart?1:3,cost:chart||c.rank('guile')>=4||c.trait('stealth')>=2?{}:{cloth:1}})
   }else if(f.phase===4)job(add,'brother','Hear the one they left behind','Her brother fought for Sir Pim.',()=>{
     f.phase=5;c.log('“My brother used to carry Sir Pim’s shield. After the barley nobody came back to the village, so I walked all the way to court to ask the king.”\n\nShe climbs into your collar. “They put my words in a little jar. Here I am. Do you think he’d know me?”')
   })
@@ -262,11 +267,14 @@ export function jobRoad(c,add){
     },{hours:1,group:'The customs lighter'})
   }
   if(f.phase===3&&f.risk>=5&&c.at==='court'){
-    const argue=c.trait('speech')>=2||c.rank('heart')>=4,pay=!argue&&c.has('coin',3)
+    const order=f.path.reed===3&&f.branch.reed===1
+    const argue=order||c.trait('speech')>=2||c.rank('heart')>=4,pay=!argue&&c.has('coin',3)
     const release=work=>()=>{
-      f.risk=0;c.log((work?'You copy seizure notices until your thumb is black.':pay?'You pay three pennies. The clerk makes a great business of blotting the receipt.':'You have to tell the whole story four times.')+' The clerk opens a drawer under the desk. There is the boat, sailing in an inch of ink.')
+      f.risk=0
+      if(order)c.log('The seal is good. The clerk brings the boat round himself and insists on going with you as far as the bank to put in an hour with a shovel.')
+      else c.log((work?'You copy seizure notices until your thumb is black.':pay?'You pay three pennies. The clerk makes a great business of blotting the receipt.':'You have to tell the whole story four times.')+' The clerk opens a drawer under the desk. There is the boat, sailing in an inch of ink.')
     }
-    job(add,'release','Recover the seized boat',argue?'Argue your case and clear suspicion.':pay?'Pay the fine and clear suspicion.':'Work off the fine and clear suspicion.',release(!argue&&!pay),{hours:argue?1:pay?2:8,cost:pay?{coin:3}:{}})
+    job(add,'release',order?'Show Reed’s public works order':'Recover the seized boat',order?'Recover the boat and clear suspicion for free.':argue?'Argue your case and clear suspicion.':pay?'Pay the fine and clear suspicion.':'Work off the fine and clear suspicion.',release(!argue&&!pay),{hours:argue?1:pay?2:8,cost:pay?{coin:3}:{}})
     if(pay)job(add,'workfine','Work off the fine','Recover the boat and clear suspicion. Keep your money.',release(true),{hours:8})
   }
   if(f.phase===3&&f.risk<5&&f.route>=0&&patron(c)[0]===c.at){

@@ -37,6 +37,17 @@ const seized=[jars,'inn:cloak',walk('inn green'),'spin',walk('inn innTap'),run(0
     if(!jobJournal(c).includes('boat seized'))throw Error('Missing seizure warning on the third delivery')
     return 'inn:keep'
   },walk('still court')]
+const tide=i=>[walk('green market'),'buy:ink','buy:ink',walk('green inn innTap'),acts('bench sitreed hello gift date rise back'),walk('inn green market quay coast'),
+  'inn:tryreed0','inn:choosereed'+i,walk('quay free'),'inn:meetreed',walk('quay market green inn')]
+const dance=i=>[walk('green market'),'buy:wood','buy:herb',walk('green inn innTap'),acts('bench sitwar invite hello gift date rise back'),walk('inn green market pass mine under still'),
+  'inn:trywar0','inn:choosewar'+i,walk('under mine pass market green'),'inn:meetwar']
+tests.push(
+  {name:'The false chart',steps:[tide(0),jars,acts('cloak conceal')],check:c=>!c.f.risk&&!!c.f.chartDay&&!c.has('cloth')},
+  {name:'The public works seal',steps:[tide(1),seized,'inn:release'],check:c=>!c.f.risk&&c.count('coin')===18-2*c.item('ink').value},
+  {name:'An old whistle',steps:[dance(0),Array(6).fill('rest'),walk('inn innTap'),acts('bench sitwar invite')],check:c=>c.f.invite.war===c.hour+48&&c.count('coin')===7},
+  {name:'A door on the green',steps:[dance(1),'inn:garden'],check:c=>c.at==='still'},
+  {name:'The signal buoy',steps:[walk('green market'),'buy:ore','buy:rope',walk('green inn innTap'),acts('bench sitlin hello gift date rise back'),walk('inn green market pass ruin'),acts('trylin1 chooselin0'),walk('pass market quay'),'inn:meetlin'],check:c=>c.f.scout.quay&&!c.f.scout.still}
+)
 tests.push(
   {name:'Work for the Excise even with money in hand',steps:[seized,'inn:workfine'],check:c=>!c.f.risk&&c.count('coin')===18&&c.f.delivered.length===3},
   {name:'Buy back the boat',steps:[seized,'inn:release'],check:c=>!c.f.risk&&c.count('coin')===15&&c.f.delivered.length===3}

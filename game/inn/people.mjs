@@ -108,9 +108,12 @@ export function benchActions(c,add){
   talk(add,'rise','See the whole bench','Invite others or arrange a private supper.',()=>{f.friend='';c.log('You edge along the seat.')})
   if(!here(c).includes(id)){
     if(away(c,id))return
-    talk(add,'invite','Send a runner','Bring '+names[id]+' back for two days.',()=>{
-      f.invite[id]=c.hour+49;c.log('The runner comes back with '+names[id]+' close behind.')
-    },{cost:c.job==='wolf'?{}:{coin:1},hours:c.job==='wolf'?0:1})
+    const friend=id==='war'&&f.path.war===3&&f.branch.war===0
+    const free=friend||c.job==='wolf'
+    talk(add,'invite',friend?'Ask his old friend to whistle':'Send a runner','Bring '+names[id]+' back for two days.',()=>{
+      f.invite[id]=c.hour+48+Number(!free)
+      c.log(friend?'The whistle is hardly louder than the kettle. Two wet boots walk in and Warril steps into them.':'The runner comes back with '+names[id]+' close behind.')
+    },{cost:free?{}:{coin:1},hours:free?0:1})
     return
   }
   if(!f.met.includes(id))talk(add,'hello','Ask about their trade',title,()=>{

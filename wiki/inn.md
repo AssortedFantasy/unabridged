@@ -70,7 +70,13 @@ Hear both confidences in each pair, then choose **See the whole bench**.
 | Rosamund and Reed | A gem and a pass for the first guard encounter. |
 | Warril and Petrich | Access to the private table, a shortcut and permission to board without scouting. |
 
-Linnet’s outing starts at Saint Orra’s Keep and continues at Orr Ferry. Reed goes from Shingle Bay to the Free City of Lorn. Warril goes from Stillwater to Brackenford Green. Finish the outing and reach trust 4 or settle that person’s family story. Bring two bread and one cloth. Speak of love before taking rooms to marry, or live as friends. **Sharing rooms is permanent** either way. You can work together daily, exchange letters and return from nearby crossroads with the Latchstring once a day.
+Finish an outing as friends to keep its benefits.
+
+- Meet Linnet at Saint Orra’s Keep and Orr Ferry. Rig the buoy for the shortcut into the customs hold, or ring for the dead to recruit singers. Each counts as the corresponding scouting lead.
+- Go to Shingle Bay and Lorn with Reed. A false chart hides the boat in one hour without cloth once per day. A successful petition gets it released for free at the Last Court.
+- Take Warril to Stillwater and Brackenford Green. Introduce him as a friend to call him back to the inn instantly for free. Introduce him by name to open a one-hour garden door from the green to Stillwater.
+
+To share rooms, finish the outing and reach trust 4 or settle that person’s family story. Bring two bread and one cloth. Speak of love before taking rooms to marry, or live as friends. **Sharing rooms is permanent** either way. You can work together daily, exchange letters and return from nearby crossroads with the Latchstring once a day.
 
 ### The private table
 
