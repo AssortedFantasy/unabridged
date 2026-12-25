@@ -1,10 +1,10 @@
 // Every contract snapshots its party, terms, rolls and house bonuses. Jobs
 // settle legs in absolute time. Only the debrief pays out or advances a story.
-import {hall,field,jobLimit,partyLimit,bedrest,bond,built,near,list,goods,grant,skills,squad,traits,link,pause,named,status} from './common.mjs'
-import {lands,sequel,nameOf,opened,disputed,decide} from './countries.mjs'
+import {hall,jobLimit,partyLimit,bond,built,near,list,goods,grant,skills,squad,traits,link,pause,named,status} from './common.mjs'
+import {lands,sequel,nameOf,opened,disputed} from './countries.mjs'
 import {laws} from './house.mjs'
 const terms={
-  careful:['Survey','The parish pays 4 coin less. Lower all targets by 2. Each leg takes 2h longer.',-2,-4,2],
+  careful:['Survey','The client pays 4 coin less. Lower all targets by 2. Each leg takes 2h longer.',-2,-4,2],
   plain:['Deliver','Pass any two tests for full pay.',0,0,0],
   oath:['Swear completion','Earn another 9 coin. Need all three tests. Failed legs cause double injury.',0,9,0],
   race:['Race the mail','Each leg takes 2h less. All targets increase by 2. Earn 5 extra coin.',2,5,-2],
@@ -47,7 +47,7 @@ function contract(c){
   const paired=f.pairs.some(key=>key.split('-').every(k=>ids.includes(k)))
   const goodwill=Number(c.done(l.mark))
   const station=Object.keys(f.country).map(k=>sequel(c,k).stat)
-  const power=v.map((x,i)=>x+station.filter(n=>n===i).length+Number(paired)+goodwill+
+  const power=v.map((x,i)=>x+station.filter(n=>n===i).length+Number(paired)+goodwill+Number(f.end==='family')+
     Number(i===1&&near(c,'press','lamps'))+Number(i===0&&f.rank>=2)+
     (lead?Number(lead.bond>=4)+Number(Boolean(lead.office))+Number(lead.v[i]===Math.max(...lead.v)):0))
   const dt=5+l.need+t[4]+Number(law==='scout')-Number(built(c,'lamps'))
@@ -166,12 +166,12 @@ export function tracking(c,add){
       if(home)add('pay'+j.id,'Hear '+j.ids[0]+'’s report',{hours:0,group:g,hint:j.result+' · '+j.pass+'/3. Release party, collect pay and letters.'},()=>settle(c,j))
       continue
     }
-    if(!home&&!built(c,'birds'))continue
+    if(home&&f.page!=='reports'||!home&&!built(c,'birds')||!home&&!f.signals)continue
     const id=j.id
     add('check'+id,'Read dispatches from '+g,{hours:0,group:g,hint:test(j,j.i,built(c,'press'))+'. '+(j.next-c.hour)+'h remaining.'},()=>{
       c.log(headline(j)+'\n'+j.report.join('\n')+'\n\nAhead\n'+j.legs.slice(j.i).map((_,i)=>test(j,j.i+i,built(c,'press'))).join('\n'))
     })
-    if(home||f.signals){
+    if((home&&f.page==='reports')||(!home&&f.signals)){
       add('supply'+id,'Send a food parcel',{group:g,cost:{bread:1},hours:0,hint:'Cover a miss by up to 2.',disabled:j.food>=3-j.i?'Fully supplied':''},()=>{
         j.food++;c.log('Tied tight against the weather and away into the changing light.')
       })

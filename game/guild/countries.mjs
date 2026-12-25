@@ -1,7 +1,7 @@
 // Each country has an opening job and two possible sequels. Rulings
 // persist as f.country[id] = "a" or "b". The chosen local office is
 // available at the public landmark. Completing the sequel opens its ruin.
-import {grant,goods,skills,link,pause,list} from './common.mjs'
+import {grant,goods,skills,pause} from './common.mjs'
 export const lands={
   bell:{
     name:'Bell Meadow',at:'green',need:0,legs:[1,2,0],target:[5,6,4],goods:{wood:2},mark:'core:home',
@@ -87,7 +87,7 @@ export function decide(c,add,id){
   const f=c.f,l=lands[id]
   for(const k of ['a','b']){
     const choice=l[k]
-    add('vote'+k,choice.vote,{group:l.name,hint:'Permanent. +1 '+skills[choice.stat]+' on jobs worldwide. At '+c.place(l.at).name+' pay one coin daily for '+goods(choice.reward)+'. Opens “'+choice.title+'”.'},()=>{
+    add('vote'+k,choice.vote,{group:l.name,hint:'Permanent. +1 '+skills[choice.stat]+' on jobs worldwide. At '+c.place(l.at).name+' '+(f.end==='roads'?'collect daily with a 2 coin bonus — ':'pay one coin daily for ')+goods(choice.reward)+'. Opens “'+choice.title+'”.'},()=>{
       f.country[id]=k;c.mark(id+k,choice.vote+' in '+l.name);c.xp('heart',2);pause(c,'board')
       c.log('Avice folds the order, dots it with wax and posts it. By return of bird, a new petition.\n\n'+choice.tale)
     })
@@ -97,8 +97,8 @@ export function offices(c,add){
   for(const [id,k] of Object.entries(c.f.country)){
     const l=lands[id],v=l[k]
     if(c.at!==l.at)continue
-    add('office'+id,v.effect,{group:l.name,hint:'Once a day. Receive '+goods(v.reward)+'.',cost:{coin:1},disabled:c.f.visit[id]===c.day?'Already collected today':''},()=>{
-      c.f.visit[id]=c.day;grant(c,v.reward);c.log('At the back door of the branch office someone has left a parcel tied in red string. '+goods(v.reward)+'.')
+    add('office'+id,v.effect,{group:l.name,hint:'Once a day. Receive '+goods(v.reward)+(c.f.end==='roads'?' and 2 coin.':'.'),cost:c.f.end==='roads'?{}:{coin:1},disabled:c.f.visit[id]===c.day?'Already collected today':''},()=>{
+      c.f.visit[id]=c.day;grant(c,v.reward);if(c.f.end==='roads')c.give('coin',2);c.log('At the back door of the branch office someone has left a parcel tied in red string. '+goods(v.reward)+'.')
     })
   }
 }

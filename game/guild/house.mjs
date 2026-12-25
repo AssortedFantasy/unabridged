@@ -1,6 +1,6 @@
 // The eight sites are a ring round the kitchen. Store a room to leave its
 // site free without sacrificing the investment. Only placed rooms work.
-import {rooms,sites,gear,advanced,traits,near,built,roomsHere,pause,link,named,ready,status,bond,list} from './common.mjs'
+import {rooms,sites,gear,advanced,traits,near,built,roomsHere,pause,link,named,ready,bond,list} from './common.mjs'
 export const plans=c=>sites.map((s,i)=>s+' — '+(rooms[c.f.ring[i]]?.[0]||'vacant')).join('\n')
 export function plan(c,add){
   const f=c.f
@@ -68,7 +68,7 @@ const next=[
 ]
 export function council(c,add){
   const f=c.f,n=next[f.rank]
-  if(n)add('advance','Stand for '+chairs[f.rank+1],{group:'Election',disabled:n[1](c)?'':n[0],hint:['Set a standing rule for new jobs.','Charter a third captain’s lesson on every win (+1 steel for the party on all tests).','Take the old pennant for the peg rail (+2 all).'][f.rank]},()=>{
+  if(n)add('advance','Stand for '+chairs[f.rank+1],{group:'Election',disabled:n[1](c)?'':n[0],hint:['Set a standing rule for new jobs.','Gain +1 steel for all parties on future jobs.','Take the old pennant for the peg rail (+2 all).'][f.rank]},()=>{
     f.rank++;c.mark('chair'+f.rank,'Elected '+chairs[f.rank]+' of the Adventurers’ Guild');c.log(n[2]);c.xp('heart',3)
     if(f.rank===3)f.rail.push('banner')
   })
@@ -88,7 +88,7 @@ export function council(c,add){
 export function home(c,add){
   const f=c.f,all=named(c),sick=all.filter(k=>f.people[k].until>c.hour),here=all.filter(k=>ready(c,k))
   const group='Housekeeping'
-  add('sleep','Sleep in your own bed',{hours:6,group,hint:'Full health. Everyone at home gets a fresh loaf to share on the next journey, once daily.'},()=>{
+  add('sleep','Sleep in your own bed',{hours:6,group,hint:'Full health. Pack a fresh loaf once daily.'},()=>{
     c.heal(c.maxHp)
     if(f.lastBed!==c.day){f.lastBed=c.day;c.give('bread');c.log('In the bread bin there’s a little round loaf wrapped in yesterday’s handbills.')}
     c.log('Against the ceiling, the shadow of the pear tree. You can tell the hour of night by which branch is reaching in.')

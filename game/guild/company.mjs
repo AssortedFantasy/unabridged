@@ -1,7 +1,7 @@
 // Crew entries define the first conversation, a personal errand with two
 // possible destinations and the epilogue that feeds back into the household.
 // Mark guild:friend<Name> on either ending. f.people[Name].end is 1 or 2.
-import {hall,field,famous,has,study,bond,known,ready,status,named,gear,traits,squad,skills,near,built,pause,link,list} from './common.mjs'
+import {famous,has,study,bond,known,ready,status,named,gear,traits,squad,skills,near,built,link,list} from './common.mjs'
 
 const faces={
   Noll:{
@@ -106,7 +106,7 @@ const faces={
   },
 }
 export const ids=Object.keys(faces)
-export const face=k=>faces[k]
+
 function recruit(c,k){
   const f=c.f,h=faces[k]
   f.people[k]={v:[...h.v],bond:0,until:0,kit:'',jobs:0,lead:0,errand:false,end:0}
@@ -159,7 +159,7 @@ export function roll(c,add){
   }
   const k=f.focus,p=f.people[k],h=faces[k]
   link(c,add,'roll','Company roll','roll')
-  if(f.walk.includes(k))dismiss(c,add,k)
+  if(f.walk.includes(k)){if(!f.chat)dismiss(c,add,k)}
   else add('bring','Take '+k+' with you',{hours:0,disabled:status(c,k)|| (f.walk.length>=2?'Two already walking with you':''),hint:'Company on every road. Ask for help or send home at any time.'},()=>{
     f.walk.push(k);c.log(k+' takes down a coat and matches your step.')
   })
