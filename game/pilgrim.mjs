@@ -13,6 +13,7 @@ import {debate,parliament,docket} from './pilgrim/debate.mjs'
 import {infirmary,hearing,deposition,convictions,creed,pending} from './pilgrim/hearing.mjs'
 import {roadScene,gateScene,wayStatus,routeStatus,observe,bonuses,roadBook,itineraries,station} from './pilgrim/walk.mjs'
 import {tests} from './pilgrim/replays.mjs'
+import {following,company,bring,invite,travel} from './pilgrim/company.mjs'
 
 const house='pgHouse'
 const wing=(name,desc)=>({name,desc,links:[house]})
@@ -26,7 +27,7 @@ const rooms={
 const start='Enter your name at the hospice to work here. No faith required. Eight districts will open local meetings. They change only when you close a term at the Road Meeting. You can come and go freely.'
 function init() {
   return {
-    joined:false,paused:false,term:0,shifts:4,admit:false,floor:-1,leaflet:false,seat:'',motion:-1,
+    joined:false,paused:false,visitor:null,friends:{},chat:false,term:0,shifts:4,admit:false,floor:-1,leaflet:false,seat:'',motion:-1,
     towns:districtSetup(),riders:[],enacted:[],bills:[],harm:0,nav:'',focus:'pass',door:'',lessons:[],glean:-1,
     mix:'',offset:0,sold:0,works:'',case:'',bed:0,word:0,rope:0,extra:false,quiet:false,
     faults:[],answered:0,evidence:[],bedEnd:'',electEnd:'',wordEnd:'',ropeEnd:'',voice:false,belief:'',
@@ -49,7 +50,7 @@ function journal(c) {
   if(f.paused)return 'Resume work at the Hospice of the Lower Bar off High Drovers’ Road.'
   return [
     'Hospice of the Lower Bar off High Drovers’ Road. Term '+(f.term+1)+' · '+docket(f).issue+' · '+f.shifts+' commissions. Inspect the rolls at the Road Meeting.',
-    routeStatus(c),wayStatus(f),creed(f),...pending(c),
+    routeStatus(c),wayStatus(f),creed(f),company(c),...pending(c),
     f.faults.length>f.answered?'Unanswered complaints in the long ward.':'',
     f.term>=6&&!f.seat?'Lodgers ask for a ninth seat in the long ward.':''
   ].filter(Boolean).join('\n\n')
@@ -75,6 +76,8 @@ function actions(c,add) {
   if(c.at==='pgBeds')hearing(c,add)
   if(c.at==='pgRoad')itineraries(c,add)
   roadBook(c,add)
+  bring(c,add)
+  if(c.at===house)invite(c,add)
   if(!rooms[c.at]){
     ward(c,add)
     deposition(c,add)
@@ -82,16 +85,21 @@ function actions(c,add) {
   }
 }
 export default {
-  id:'pilgrim',title:'The Forty-four Steps',items,places:rooms,
+  id:'pilgrim',title:'The Forty-four Steps',items,places:rooms,needs:['shrine'],
   guide:{at:'pass',text:'Sleep at a roadside hospice, walk the routes of the poor and see whose beliefs take hold at the toll bars.'},
   init,scene,journal,actions,tests,
-  after(c,a,prev){if(c.f.joined&&!c.f.paused)observe(c,a,prev)},
+  after(c,a,prev){
+    if(!c.f.joined||c.f.paused)return
+    if(c.at!==prev.at)c.f.chat=false
+    observe(c,a,prev)
+    travel(c,a,prev)
+  },
   bonuses(c){
     if(!c.f.joined||c.f.paused)return
-    const b=bonuses(c),other=convictions(c)
-    if(!b||!other)return b||other
+    const b=bonuses(c),other=convictions(c),help=following(c)
+    if(!other&&!help)return b
     const result={...b}
-    for(const [k,n] of Object.entries(other))result[k]=(result[k]||0)+n
+    for(const stats of [other,help])if(stats)for(const [k,n] of Object.entries(stats))result[k]=(result[k]||0)+n
     return result
   }
 }

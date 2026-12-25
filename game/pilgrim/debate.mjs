@@ -8,7 +8,7 @@ export const acts=[
     issue:'The measure of bread',lean:'01001',
     story:'The house at Gate ward weighs out the Crown’s bushel with the lid down, the men at the cooperage with the grain heaped over the rim. At dusk they stop a cart and overturn it in the lane. A boy sits down in the grain and begins to eat.\n\n“Where do you send his mother for more?” asks Sal.',
     bills:[
-      ['endow','Endow the existing houses','A stipend to the Six. They gain two points of influence everywhere and issue two sacks of rice at each settlement.','The bearer’s book has a line for baptism. It is not supposed to be used. The little boy’s mother keeps a strip of wet paper with a smudge on it in case they ask.'],
+      ['endow','Endow the existing houses','A stipend to the Six. They gain two influence, issue two sacks of rice at each vote and Aday grants +1 Spirit.','The bearer’s book has a line for baptism. It is not supposed to be used. The little boy’s mother keeps a strip of wet paper with a smudge on it in case they ask.'],
       ['granary','Keep a public oven','Fed wards reduce want by one more. Your ration batches increase by one.','The first oven is built much too high, for the convenience of a very tall man at the cooperage. You see a mother standing her boy on her feet to reach it.']
     ],
     amend:['Let the patient set the measure','hearth','The committee agrees to let anyone who has waited in line that day turn the scales round. Gain four rations.','pgLoaf',4]
@@ -17,7 +17,7 @@ export const acts=[
     issue:'Who carries arms',lean:'00111',
     story:'Two carters have been beaten at the turnpike. The men they accuse stand at the rail with exactly the same broken lips. They say they had been instructed to levy an extra toll, and bring a sealed warrant. The seal is good. It is the same one on the free burial slips.',
     bills:[
-      ['warrant','Issue warrants for the night watch','Kneelers gain two influence. Fear falls by one in their wards and in protected wards, rises by one elsewhere. Patrol commissions need no iron.','The warrant has a space at the bottom for names. A sergeant holds his pen between his teeth while he feels for the ridge in a man’s coat where a knife would be. The coat is his own brother’s.'],
+      ['warrant','Issue warrants for the night watch','Kneelers gain two influence. Fear falls by one in their wards and in protected wards, rises by one elsewhere. Patrol commissions need no iron. Nel grants +1 Sight.','The warrant has a space at the bottom for names. A sergeant holds his pen between his teeth while he feels for the ridge in a man’s coat where a knife would be. The coat is his own brother’s.'],
       ['jury','Submit each arrest to a local jury','Protected wards reduce fear by one more. Witness sheets replace the cash bail for a hearing.','An apprentice on the jury is asked to look the toll keeper in the eye. She looks at the thumb resting on the little scale. “I can’t go back and work for him,” she says afterwards. “Not now.”']
     ],
     amend:['Name the unarmed escorts','steps','The names go up in the watch house, in a hand big enough for the road. Receive a pair of dressings.','pgSalve',2]
@@ -26,7 +26,7 @@ export const acts=[
     issue:'First rights at harvest',lean:'11010',
     story:'A newcomer is entitled to take a sheaf behind each reaper, according to the last harvest book. Someone has amended the word newcomer to neighbor. Two large families have spent the summer in tents beyond the ditch, waiting to see which sort of people they are.',
     bills:[
-      ['glean','Open the stubble to all','Threshers gain two influence. Newcomers can bring in two rations each term in Press lane.','The first sheaf is carried in on a hundred backs. They have the law now. There is not quite enough in the field for another week.'],
+      ['glean','Open the stubble to all','Threshers gain two influence. Newcomers can bring in two rations each term in Press lane. Pollen grants +1 Wild.','The first sheaf is carried in on a hundred backs. They have the law now. There is not quite enough in the field for another week.'],
       ['cottages','Let out cottages with garden ground','Reduce want by one in the four wards burdened with food costs. Pay fewer boards for ovens.','An agent sets the tenancies at nine years. You stay up late watching him do the sums. The agent’s own son is getting married in nine years.']
     ],
     amend:['Reserve the orchard for widows','flour','You find room in the old wood for a clause in a modern hand. Two copies are made for you.','pgPage',2]
@@ -36,7 +36,7 @@ export const acts=[
     story:'The school teaches letters in the order of the morning responses. A cooper’s daughter is stopped after the sixth line because the seventh would oblige her to say a thing she knows to be untrue. She has a very good hand. The teacher waits outside the door with her.',
     bills:[
       ['common','Hire a second teacher at each school','School wards reduce want by one. A lesson costs only one light.','The girl comes home well able to calculate the interest on her father’s loans. For several weeks the school has trouble getting him to come to meetings.'],
-      ['printing','Issue free primers','Thursday gains two influence. Public testimony costs one sheet less.','The books come by the hundred. The first page is a picture of an open road. The girl colors in the picture with a pencil cut down the middle to make two.']
+      ['printing','Issue free primers','Thursday gains two influence. Public testimony costs one sheet less. Lench grants +1 Craft.','The books come by the hundred. The first page is a picture of an open road. The girl colors in the picture with a pencil cut down the middle to make two.']
     ],
     amend:['Pay the teacher while she waits','coal','A week’s wage. The teacher closes her fingers over the money and gives you back the cost of the lights.','pgTaper',4]
   },
@@ -54,7 +54,7 @@ export const acts=[
     story:'At last the delegates consider the words spoken at this very table. To whom will the next eight answer? The chaplain has been working on an oath without a god in it. A young man objects that he believes in several and is quite prepared to swear to all of them.',
     bills:[
       ['altar','Preserve the oath at the altar','Hearths may send a sworn proxy. A pledged Kneeler or Six Houses ward can also carry its own chair’s unpledged neighbor with it on a close vote.','There is an evening procession. Some of the people carrying lights for it will never sit at the table. They say the wax is paid for by the inch.'],
-      ['word','Accept the bare word','The youngest tenant can answer in person. A pledged Thresher or Thursday ward can also carry its own chair’s unpledged neighbor with it on a close vote.','The delegates say their own names, one by one. The chaplain, who has worked here for forty years, writes them down. He spells the youngest man’s name wrong, and they have to begin again.']
+      ['word','Accept the bare word','Alis grants +1 Lore. A pledged Thresher or Thursday ward can also carry its own chair’s unpledged neighbor with it on a close vote.','The delegates say their own names, one by one. The chaplain, who has worked here for forty years, writes them down. He spells the youngest man’s name wrong, and they have to begin again.']
     ],
     amend:['Allow a witness from the far coast','salt','There is a long delay while a foreign word is explained to the clerk. You learn it too. Take the old delegate’s slate.','pgSlate',1]
   }

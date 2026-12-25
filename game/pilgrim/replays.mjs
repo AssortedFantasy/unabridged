@@ -12,7 +12,21 @@ const trip=[
   steps('@green'),short,watch,steps('@inn'),short
 ]
 const cases=[beds,steps('casebed','register','organize','joint','back','caseword','hold','read','night','bury','believemortal','back')]
+const convert=[
+  enter,steps('@pass','@ruin','@glass','@shNave','@shKiln','.shrine:joincoal','@shNave','@glass','@ruin','@pass','@market'),
+  Array(6).fill('buy:wood'),
+  steps('.shrine:pray','.shrine:anathema','@pass','@ruin','@glass','@shNave','@shChapter','.shrine:draft','.shrine:writecoin','.shrine:writeox','.shrine:writeox','.shrine:sign','@shNave','@glass','@ruin','@pass','@pgHouse'),
+  table,steps('navparties','admit','nav','@pgHouse','@pass','doorhome','relief','escort','doorvoices','serve4','@pgHouse'),table,term,
+  steps('@pgHouse','@pass','doorhome','doorvoices','serve4','companion')
+]
 export const tests=[
+  {name:'raise a generation of the fifth party',steps:[convert,steps('@market','.sell:gem','.buy:rope','@green','.helm','@woods','.cut:2','.cut:1','.wait','.wait','.wait','.window','@green','.tell','@woods','.home','@green','@vine','@orchard','@glass','speak','patient')],check:c=>c.f.visitor===4&&c.done('pilgrim:friend4')},
+  {name:'the chair changes hands',steps:[enter,steps('@pass','@market','@quay','doorhome','relief','companion','doorvoices','serve3')],check:c=>c.f.visitor===1&&c.f.towns.quay.chair===3&&c.maxHp===20},
+  {name:'the houses get their stipend',steps:[enter,steps('@pass','@market','@quay','doorhome','relief','companion','@market','@pass','@pgHouse'),table,term],check:c=>c.f.enacted.includes('endow')&&c.f.visitor===1&&c.trait('spirit')===1},
+  {name:'escort past the watch tower',steps:[enter,steps('@pass','doorhome','escort','companion','@ruin','@court','@ruin','speak','patient','speak','send','@pass','@pgHouse','rejoin0')],check:c=>c.done('pilgrim:friend0')&&c.trait('guard')===1&&c.trait('sight')===1},
+  {name:'bearers cross',steps:[enter,steps('@pass','@market','@quay','doorhome','relief','companion','@market','@green','.bake','.bake','@market','@quay','@free','@court','@still','speak','patient')],check:c=>c.maxHp===25&&c.trait('spirit')===1},
+  {name:'tenant in the Yearwood',steps:[enter,steps('@pass','@market','@green','doorhome','relief','companion','.bake','.bake','@vine','@orchard','speak','patient')],check:c=>c.done('pilgrim:friend2')&&c.trait('wild')===1},
+  {name:'the cooper',steps:[enter,steps('@pass','@mine','doorhome','relief','companion','@pass','.oil','.oil','@high','@sky','@clock','@brass','speak','patient')],check:c=>c.done('pilgrim:friend3')&&c.trait('craft')===1},
   {name:'hospice equipment',steps:[enter,steps('@pgBench','worktrade','shoppgBoard','workkit','fitpgCrutch','.wear:pgCrutch')],check:c=>c.trait('haul')>=2},
   {name:'skill and stock',steps:[enter,steps('@pgBench','batchbread','processbread','scull','worktrade','sendpgLoaf','shoppgBoard','workkit','fitpgCrutch')],check:c=>c.has('pgCrutch')&&c.has('pgLoaf',4)},
   {name:'road of kitchens',steps:[enter,trip,steps('book','ways','wayhearth','@green','.bake','.bake','.bake','.bake','book','usemeal')],check:c=>c.done('pilgrim:withhearth')&&c.f.count===0&&c.has('pgMitts')},

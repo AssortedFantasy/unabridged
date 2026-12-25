@@ -45,6 +45,20 @@ Visit local meetings at the Green, ferry, pass, mine, Red Cantons, Lorn, Last Co
 - **Read district rolls** to see the expected change if you vote now. Neighboring delegates, local campaigns, hardship, schools and laws all influence the next count. The strongest party can gain two hearths when its local volunteers have both fed and protected the ward.
 - Vote only when ready. New laws apply before the districts change. The six questions return in order, so you can replace a law later. A tie leaves the previous law in place. Each pilgrimage can add one lasting rider under **Inspect votes and lobby**.
 
+## Fellow travelers
+
+Feed a ward, protect it or volunteer for the party in the chair. Then invite that party’s traveler from the local meeting. They give bonuses anywhere, even on other adventures. If their sponsoring ward changes hands, aid stops until you transfer sponsorship at a friendly ward or finish their story. You can still make progress together without a sponsor.
+
+| Party | Traveler and aim | Base bonus | Extra bonus and law |
+| --- | --- | --- | --- |
+| Kneelers | Nel walks three roads, then goes to Saint Orra’s Keep | Guard 1 | Sight from warrants |
+| Six Houses | Aday sees two Heart gains or recoveries before Stillwater | Vigor 5 | Spirit from endowment |
+| Threshers | Pollen sees two food, timber or herb gains before the Yearwood | Haul 1 | Wild from gleaning |
+| Thursday | Lench sees two Craft gains before the Ninth Borough | Focus 1 | Craft from primers |
+| New congregation | Alis sees two Lore gains or new deeds before the Glass Marches | Speech 1 | Lore from accepting the bare word |
+
+Work outside the hospice adventure counts, one step per turn. Talk at the destination to finish a story. Pay for help to reduce want, bring an ally to gain two hearths for the party or stay to reduce fear. A finished story grants one point of the extra bonus. Its law adds another while in force. Talk at the hospice or a district to part company. You can invite an independent friend back at the hospice.
+
 ## Connections
 
 A religion founded at [the Division](shrine.md) can stand as a fifth party. A local house helps it spread. Walking the hospice roads also supplies testimony in the Hall of Faces.
