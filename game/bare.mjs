@@ -5,7 +5,7 @@
 // b/s/f, or 'none') and .spin ('hit' for a paid beating). Respect away.
 // Character builds for the tests only. A blank history is a valid route.
 import {jobs,pieces,contact,title,turn,options,silent} from './bare/common.mjs'
-import {gate,shifted,wages,missing,empty} from './bare/slip.mjs'
+import {gate,shifted,wages,missing,empty,hand} from './bare/slip.mjs'
 import {queue,bread,stool,wheels,witness} from './bare/green.mjs'
 import {openPlanks,planks,customer,beam,millGate,pan} from './bare/pans.mjs'
 import {pier,river,scene,missed,visit} from './bare/river.mjs'
@@ -44,12 +44,13 @@ function openings(c) {
 function page(c,add){
   const f=c.f,show=options(add),list=openings(c)
   if(!f.open||f.open!==c.at) {
-    if(list.length||c.at==='pass')show('edge',list.length?'Look round after work':'The hiring wall',list.length?'Optional scenes of violence and death. Read the individual warnings before you choose.':'See where work is offered, or turn these scenes off.',()=>{
+    if(list.length||c.at==='pass'||f.handHere===c.at)show('edge',list.length||f.handHere===c.at?'Look round after work':'The hiring wall',list.length?'Optional scenes of violence and death. Read the individual warnings before you choose.':'See where work is offered, or turn these scenes off.',()=>{
       f.open=c.at
       c.log(list.length?'A little time after the end of the shift. You can go straight home.':'Press oil here. On the lower roads, try flax, bread, timber, mint, salt, fishing or the spoil heaps. Anyone who has stood in the line twice can ask for work at a certain house in Lorn.')
     })
     return
   }
+  hand(c,add)
   for(const [id,label,hint,fn] of list)show(id,label,hint,()=>{
     delete f.open
     if(id!=='split'){

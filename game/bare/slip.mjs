@@ -39,6 +39,8 @@ export function shifted(c,action) {
   if(!f.enabled||f.away||f.active||!Object.hasOwn(jobs,action.id))return
   // Only real work under the eight original verbs at the expected site.
   if(c.at!==jobs[action.id])return
+  delete f.handHere
+  delete f.open
   f.worked[action.id]=true
   if(f.pay>=5){delete f.slip;return}
   f.slip=c.at
@@ -63,7 +65,41 @@ export function wages(c){
   f.latest=c.day
   delete f.slip
   c.give('coin',2)
-  c.log('“'+named(c)+' and Mave.”\n\n'+moving(c))
+  if(f.pay<5){
+    f.handHere=c.at
+    f.open=c.at
+  }else delete f.handHere
+  c.log('“'+named(c)+' and Mave.”\n\n'+moving(c)+(f.pay<5?'\n\nShe has a hand out for you, palm up.':''))
+}
+// Deliberately the same label next to the same action each time. She
+// wants a word and a rhythm she can set her feet to on the long walk.
+export function hand(c,add) {
+  const f=c.f
+  if(!f.handHere||f.handHere!==c.at||f.pay>=5||f.slip)return
+  const pick=options(add,'Outside the pay window')
+  const times=f.claps||0
+  pick('palm','Put your hand in hers',[
+    'Give her a word to take along on the walk home.',
+    'She wants you to keep time.',
+    'She has seen you somewhere.',
+    'She’s late getting round to this end of the queue today.'
+  ][times],answer=>{
+    f.claps=times+1
+    delete f.handHere;delete f.open
+    if(!times){
+      f.walkWord=answer||'January'
+      c.log('“'+f.walkWord+'.”\n\nShe breaks the word up into a number of short syllables and puts a finger on the base of your thumb for each one. There are more places on the thumb than you thought there were. “I take a word to say for the length of a field and I keep on with that one till I get to the gate. Then a different one as far as the toll.”\n\nThe hand is very light. There’s no power in it at all.')
+    }else if(times===1)c.log('She has “'+f.walkWord+'” down as far as the first turning now. She makes you set the pace with your own two fingers, just as you might for a horse, a pair of little hoof beats in the hollow of her palm.\n\nShe tells you this is all the sleep she gets between the two jobs. You ask her what she means but she’s already putting one foot in front of the other.')
+    else if(times===2) {
+      const s=f.saw
+      c.log((s.spin==='hit'?'“You don’t often see somebody do a thing in public that other people would give a week’s wages to be let do somewhere private.” She gives the little movement of your head that she saw you make at the wheels.':
+        s.curtain==='borrow'?'She does a very good impression of a man doing a very good impression of herself. “Four pennies for that, I’ve heard.”':
+        s.fish?'“There was a heap of us up on the bridge. There was a young woman up there had her hand right over the opening in her mouth. Looking down at the boat.”':
+        s.oil?'“You standing seeing to the seed. That time the man went round.” She turns her hand over, turns it back. “I was up in the yard.”':
+        s.herb?'“I saw you down at the fen.” There is a pause in the middle of the word. “You’re getting hard to look at under the eyes.”':
+        '“I’ve seen you on the road. I pass you some days with my eyes open.”')+'\n\nShe wants your wrist, so she can see where the old cane has rubbed hers away. The little bone on the outside of yours isn’t on the outside of hers. She finds she can’t make you understand this.')
+    }else c.log('She puts your hand against the front of her dress and moves it about trying to find the place. You can feel a stiff upright line in the cloth. There, in the fold, she makes out the letters.\n\n“'+f.walkWord+'.”\n\nIt has taken her the best part of an evening to get that stitched into the dress. She’s been losing whole stretches of the road.')
+  },times?{}:{input:{label:'One word you can say as you walk',initial:'',limit:26}})
 }
 export function missing(c,add) {
   const {f}=c,pick=options(add,'The room over the quarry')

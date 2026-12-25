@@ -10,6 +10,7 @@ const past=(p,k,j)=>'path:past path:past'+p+' path:train'+k+' path:take'+j
 const hired=p=>p+' '+start+' +oil edge split @market @green +spin edge split @market @quay @free edge curtain six'
 const play='@quay @market @green @inn edge someone'
 export default [
+ {name:'The word for the road',steps:[...route(start,'+oil edge split'),{id:'bare:palm',answer:'Occur'},...route('+oil edge split palm edge oil +oil edge split palm +oil edge split palm +oil edge split +oil')],check:c=>c.f.walkWord==='Occur'&&c.f.claps===4&&!c.f.handHere&&!c.f.slip},
  {name:'The other side',steps:route(past('mill','craft','join'),start,'+oil edge oil edge shape'),check:c=>c.f.beam==='handle'&&c.f.saw.shape==='watched'},
  {name:'Outside the line',steps:route(wood,'hang'),check:c=>c.f.saw.wood==='caught'&&c.hp===15},
  {name:'An outrider',steps:route(past('siege','blade','wolf'),wood,'bark @green @market @pass edge cart'),check:c=>c.f.saw.wood==='out'&&c.f.saw.cart==='want'},
