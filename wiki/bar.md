@@ -24,7 +24,7 @@ Eel reads the law, Spoon examines physical facts and Kit considers motives. Each
 
 Two votes secure a personal acquittal worth 12 coin. All three votes and two contradictions also allow a binding ruling worth 5 coin. Read the reported decisions to see where to enforce a ruling once every 24 hours and which future cases it affects.
 
-Settlement pays 4 coin on a paid brief and is final. Convictions can be appealed from the docket. If you still lack two votes when all three claims close or your turns run out, spend one ink and 12 hours to request a new panel instead. You keep your evidence. Any secrets already disclosed stay public.
+Settlement pays 4 coin on a paid brief and is final. Convictions can be appealed from the docket. Filing takes eight hours. If you put that appeal aside, the conviction stands and you can resume without paying that time again. If you still lack two votes when all three claims close or your turns run out, spend one ink and 12 hours to request a new panel instead. You keep your evidence. Any secrets already disclosed stay public.
 
 ### Professional moves
 
@@ -58,4 +58,6 @@ For The penny loaf, gather the oven clause and test loaf. Object to the secondha
 
 ### Building a practice
 
-Resolve five cases to unlock Sella’s trial. After eight decisions, three precedents allow public reports, doubling enforcement pay. Five confidences kept allow private chambers, where teaching pays ink and coin. If you qualify for neither you can take the paupers’ circuit, working for bread for a year before the paid petitions begin. The choice of practice is permanent.
+Resolve five cases to unlock Sella’s trial. After eight decisions, three precedents allow public reports, doubling enforcement pay. Five confidences kept allow private chambers, where teaching pays ink and coin. The choice of practice is permanent.
+
+If you qualify for neither, you can take the paupers’ circuit. Petitions pay two loaves for the first 56 days from signing on, then seven coins each. You can ride out the remaining year at the court. This advances time in every adventure.

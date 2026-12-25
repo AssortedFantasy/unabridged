@@ -241,6 +241,7 @@ function end(c,result) {
   const f=c.f,i=f.current,a=current(f),r=file(f)
   const money=f.hearing?.free?0:({win:12,law:5,bargain:4,loss:0})[result]
   r.result=result
+  delete r.appealing
   f.current=-1
   f.hearing=null
   if(result==='win'||result==='law'){
@@ -404,16 +405,23 @@ function hear(c,add){
   })
 }
 
+// Four 14-day seasons. Honour time served on older circuits that recorded
+// a 365-day threshold, using the hour of the player's original election.
+const circuitYear=56*24
+function firstFee(c){
+  const start=c.state.marks['bar:charter']?.hour
+  return start==null?c.f.paidAfter:Math.min(c.f.paidAfter,start+circuitYear)
+}
 function docket(c,add){
   const f=c.f
   cases.forEach((a,i)=>{
     const r=f.files[i]
     if(r.result&&r.result!=='loss')return
     const appeal=r.result==='loss'
-    add('case'+i,(appeal?'Appeal · ':'')+a.title,{hours:appeal?8:0,group:'Docket',
+    add('case'+i,(r.appealing?'Resume appeal · ':appeal?'Appeal · ':'')+a.title,{hours:appeal&&!r.appealing?8:0,group:'Docket',
       disabled:i===7&&closed(f)<5?'Resolve five cases.':undefined,hint:a.brief},()=>{
       f.current=i
-      r.result=''
+      if(appeal)r.appealing=true
       c.log(a.brief+' '+a.client)
       if(i===3&&[0,1,2].some(n=>c.done('heist:sold'+n)))c.log('Wren studies you. “I’ve seen you putting a price on things before. Try to remember which side of the glass I’m on.”')
     })
@@ -426,11 +434,11 @@ function docket(c,add){
   })
   if(closed(f)===8&&!f.charter){
     const faithful=f.files.filter(r=>!r.exposed).length
-    if(faithful<5&&rolls(f)<3)add('circuit','Take the paupers’ circuit',{group,hours:24,hint:'No chambers will take you. Take circuit cases for bread for the first year.'},()=>{
+    if(faithful<5&&rolls(f)<3)add('circuit','Take the paupers’ circuit',{group,hours:24,hint:'Permanent. Work for bread for 56 days from today. After that, each petition pays 7 coins.'},()=>{
       f.charter='circuit'
       c.mark('charter','Took the paupers’ circuit')
       c.log('A day on foot takes you to your first client, a carter with a cart but no horse. He asks whether you can pull. The road is long. When your year is out, there will be room on the cart for a desk.')
-      f.paidAfter=c.hour+24*365
+      f.paidAfter=c.hour+circuitYear
     })
     add('public','Open the reporters’ gallery',{group,disabled:rolls(f)<3?'Requires three binding rulings.':undefined,hint:'Publish all the depositions. Double fees for enforcing your precedents. Permanent.'},()=>{
       f.charter='public'
@@ -443,11 +451,17 @@ function docket(c,add){
       c.log('The clerk drops the keys into a pipe that goes down to the foundations. Some years later a student hurries to tell you about a small tree there with a key at the end of each twig.')
     })
   }
-  if(f.charter==='circuit')add('poor','Hear petitions from the cart',{group,hours:3,hint:c.hour>=f.paidAfter?'Your year is up. Earn 7 coin.':'Work for supper until the year is up.'},()=>{
-    c.give(c.hour>=f.paidAfter?'coin':'bread',c.hour>=f.paidAfter?7:2)
-    c.xp('heart',2)
-    c.log('You leave the court by the servants’ gate. A woman in a cart across the lane tips her hat to you. There is room on the running board for two.')
-  })
+  if(f.charter==='circuit'){
+    const left=firstFee(c)-c.hour
+    if(left>0)add('round','Ride out the rest of your circuit year',{group,hours:left,hint:'Time passes everywhere. Work for your keep until paid petitions begin.'},()=>{
+      c.log('In spring you are to ask for the woman at the toll. In summer the red house. Come the fruit, under the tree where the road divides. The carter knows them all. By the time the route comes round again he can put his feet up and let you drive.')
+    })
+    add('poor','Hear petitions from the cart',{group,hours:3,hint:left<=0?'Your year is up. Earn 7 coin.':'Earn two loaves. Paid work in '+Math.ceil(left/24)+' days.'},()=>{
+      c.give(left<=0?'coin':'bread',left<=0?7:2)
+      c.xp('heart',2)
+      c.log('You leave the court by the servants’ gate. A woman in a cart across the lane tips her hat to you. There is room on the running board for two.')
+    })
+  }
   if(f.charter==='private')add('teach','Teach a pupil in chambers',{group,hours:4},()=>{
     c.give('ink');c.give('coin',6);c.xp('heart')
     c.log(c.pick(['The pupil brings a case against a shadow and loses on the question of service.','You get as far as the rule against hearsay before the parrot walks in.','A little chalk dust in a white wig. You hear yourself saying the very words you once laughed at.'])+' You collect 6 coin and a bottle of ink.')
@@ -553,8 +567,12 @@ export default {
   journal(c){
     if(c.f.current<0&&civilLead(c))return civilLead(c)
     const f=c.f
-    if(!f.joined||f.charter&&f.current<0)return
-    if(f.current<0)return 'Three Kings at the Last Court · '+closed(f)+'/8 decided. '+rolls(f)+' binding rulings.'
+    if(!f.joined)return
+    if(f.current<0){
+      const appeals=cases.filter((_,i)=>f.files[i].result==='loss').map(a=>a.name)
+      if(f.charter&&!appeals.length)return
+      return 'Three Kings at the Last Court · '+closed(f)+'/8 decided. '+rolls(f)+' binding rulings.'+(appeals.length?' Can appeal for '+appeals.join(', ')+'.':'')
+    }
     const missing=current(f).finds.filter((_,k)=>!file(f).clues.includes(k)).map(x=>lead(c,x))
     return journalCase(c)+' '+(f.hearing?'Hearing in progress. ':'')+'Return to the Three Kings at the Last Court. '+missing.join('. ')
   },
@@ -564,6 +582,8 @@ export default {
     {name:'the working model',steps:[route,'bar:lens','wear:barGlass',play('case0 paid object0 line1 model back line1 press submit')],check:c=>c.f.files[0].result==='loss'},
     {name:'the eight reports',steps:[route,all,'bar:public','go:court','bar:duty7'],check:c=>rolls(c.f)===8&&c.f.files[7].visits===1&&c.has('barRibbon')&&c.done('bar:charter')},
     {name:'eat what you earn',steps:[route,cases.map((_,i)=>play('case'+i+' send2 free waive line0 show2 deal')),play('circuit poor')],check:c=>c.f.charter==='circuit'&&c.has('bread',4)},
+    {name:'a year on circuit',steps:[route,cases.map((_,i)=>play('case'+i+' send2 free waive line0 show2 deal')),play('circuit round poor')],check:c=>c.count('coin')===19&&c.hour-c.state.marks['bar:charter'].hour===56*24+3},
+    {name:'shelving an appeal preserves the conviction',steps:[route,play('case0 free waive submit case0 shelf')],check:c=>closed(c.f)===1&&c.f.files[0].result==='loss'&&c.f.files[0].appealing},
     {name:'the confidential practice',steps:[route,cases.map((_,i)=>play('case'+i+' deal')),play('private teach')],check:c=>c.has('ink')&&c.f.charter==='private'},
     {name:'a costly appeal',steps:[route,play('case0 paid waive line1 concede submit'),hearing(0),'bar:narrow'],check:c=>c.done('bar:won0')&&!rolls(c.f)},
     {name:'No claims left to question with three turns to spare',steps:[route.slice(0,2),'buy:ink',route.slice(2),
