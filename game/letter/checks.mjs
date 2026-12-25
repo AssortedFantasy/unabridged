@@ -1,0 +1,28 @@
+// Real routes only. Every trip starts with the lease at the Lettered Coast.
+const open=['go:green','go:vine','go:free','go:spire','go:ink','letter:lease']
+const m=(...names)=>names.map(k=>'letter:'+k)
+const send=m('sort','sail','wait')
+const write=(...who)=>who.map(i=>m('letter'+i,'answer'+(i%4<2?1:2)))
+const year=[m('tide'),write(0,2,4),send,m('tide','turn','seal','desk')]
+const allYear=[m('tide'),write(0,1,2,3,4,5),send,send,m('tide','turn','seal','desk')]
+const whole=Array(6).fill(allYear)
+const solve=[m('case'),[1,2,0,1,2,0].map((k,i)=>m('packet'+i,'guess'+k))]
+const web=(a,k)=>m('web','pal'+a,'join'+k,'desk')
+const build=Array.from({length:24},(_,i)=>[m('roads','lane'+Math.floor(i/4)),Array(i>=20?5:i>=12?4:3).fill(m('counter','pen','roads','lane'+Math.floor(i/4))),Array(i>=12?3:2).fill('letter:build'+i)])
+export const tests=[
+  {name:'Glass stays put while the post travels',steps:[open,m('tide'),write(0,1),m('sort','billp1','first','sail','out'),'rest','letter:enter'],
+    check:c=>c.f.bags.length===1&&c.f.answers[0][1]===1&&c.f.era===0},
+  {name:'Orla takes the late boat',steps:[open,whole,solve,m('send0','sail','wait','case','grant','bench','desk','shelf','lives','life2')],
+    check:c=>c.done('letter:whole')&&c.done('letter:bench')&&c.has('letterSeal')&&c.f.home.every(Boolean)},
+  {name:'A name for each old scholar',steps:[open,Array(5).fill(year),solve,m('send1','sail','wait','case','boys','bench')],
+    check:c=>c.f.sent===1&&c.done('letter:fund')},
+  {name:'A packet returned',steps:[open,Array(5).fill(year),solve,m('send2','sail','wait','case','open','bench')],
+    check:c=>c.f.sent===2&&c.f.harbor.includes(15)},
+  {name:'Every commission goes',steps:[open,build,m('roads','lane3','crew14'),Array.from({length:8},(_,i)=>[m('charter','trial'+i),send])],
+    check:c=>c.has('letterDial')&&c.done('letter:mesh')},
+  {name:'A parcel between the lights',steps:[open,m('tide'),write(0,1),send,send,web(0,0),send,
+    m('roads','lane0','build2','build3','desk','web','pal0','gift','pair0','trade0','sail','wait')],
+    check:c=>c.has('rope',5)&&c.has('oil')},
+  {name:'Ferry round',steps:['go:green','spin','go:market','buy:oil','go:green','go:inn',open,m('counter','round','out'),'go:still','letter:post','letter:stamp','go:ink','go:spire','go:free','go:quay','letter:post','letter:stamp','go:market','go:green','letter:post','letter:stamp','go:market','go:pass','letter:post','letter:stamp','letter:cart','letter:enter','letter:counter','letter:pay'],
+    check:c=>c.f.round===-1&&c.f.posts.length===4}
+]
