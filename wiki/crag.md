@@ -16,7 +16,7 @@ Your skill adds one at rank 2 and another at rank 4. Helping a partner earns the
 
 Each three supplies or fraction above five add one difficulty. Cache extras on ledges and collect them on another trip. A loaf packs as a supper. Iron makes a piton, steel makes two. Weather changes every three hours. A slow climb gets +2 and uses the weather an hour from now. Hauling ignores weight but tires both helpers. Retracing your steps is easier downhill unless ice has thawed.
 
-Drive a fixed line for +2 and a safe catch. Success establishes a permanent one-hour route either way with no stamina cost. Failure costs the iron too. **Follow the ropes** takes you the whole way along consecutive fixed lines at one hour per pitch. Use the single rope to stop at the next ledge.
+Drive a fixed line for +2 and a safe catch. Success establishes a permanent one-hour route either way with no stamina cost. Failure costs the iron too. **Follow the ropes** takes you the whole way along consecutive fixed lines at one hour per pitch. You can also stop at the next ledge or at a cache along the way. Your journal lists the contents by ledge number.
 
 If someone falls on an unprotected route, match tension with a helper’s strength. Drop food to reduce tension, spend an iron or accept bruised ribs and bind them in camp.
 
@@ -32,7 +32,7 @@ A full round trip earns the Tod braid. The survey pays sixteen coin and a double
 
 - Fix the first three pitches and take Vel’s examination on ledge three. The school stocks Camp Kettle once per trip.
 - Take Pip to ledge two for the fish and six for the lake.
-- Have Sef unpick the cradle on five. At the top ride the bucket, then give Eda the boots. Return on foot to get the letter.
+- Have Sef unpick the cradle on five. At the top ride the bucket, then give Eda the boots. Bring the letter down on foot. If you use the kite, climb back to the summit to pick it up. Any party can carry it down, including on fixed ropes.
 - The patrol plates are on one, four and seven. Take bearings on every ledge above the hut. You can collect these before signing up. Return with the matching contract, having reached the summit on the survey trip.
 - After fixing all eight pitches, sign up for the red stocking. The round trip takes sixteen of your twenty-four hours and earns thirty coin. The clock stops when you reach the hut, including the full time spent on the last pitch. For a separate challenge, climb each of the sixteen different routes under your own power, including on descent.
 

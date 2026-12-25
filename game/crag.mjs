@@ -102,6 +102,8 @@ const signed = n => n>0?'+'+n:String(n)
 const level = c => c.f.path.length
 const allFixed = (f,n) => Array.from({length:n},(_,i)=>f.lines[i]).every(Boolean)
 const load = f => f.food+f.iron+Number(f.mail)
+const cached=(f,h)=>['food','iron'].map(k=>f.cache[k+h]?f.cache[k+h]+' '+(k==='food'?'supper':'iron')+(f.cache[k+h]===1?'':'s'):'').filter(Boolean).join(', ')
+const stock=f=>Array.from({length:7},(_,i)=>cached(f,i+1)?(i+1)+' · '+cached(f,i+1):'').filter(Boolean).join(' / ')
 const drag = f => Math.max(0,Math.ceil((load(f)-5)/3))
 const stamina = (f,key) => f.energy[key]
 const status = f => f.team.map(k=>names(k)+' '+stamina(f,k)+'/5'+(f.injury.includes(k)?' hurt':'')+(k===f.lead?' leads':'')).join(' · ')
@@ -160,7 +162,7 @@ function home(c,bail) {
         c.log('They put your chart in the schoolhouse on a spindle. Geography lessons now conclude with a brisk spin. You get sixteen coin and a plummet that can find either down.')
       }
     }
-    if (f.letter && !f.kin) {
+    if (summit && f.letter && !f.kin) {
       f.kin=true; c.mark('kin','Two pairs of boots')
       c.log('A pair of boots stands beside the fire. Next to them, a much smaller pair, wet with well water. Sef tips a letter out of the toe. “She says she wants to get to know me again. That’s what I wanted too. Only I thought I’d be saying it to a heap of stones.”')
     }
@@ -189,6 +191,7 @@ function arrive(c,i,down,route,when=c.hour) {
   c.move('crag'+level(c))
   if (level(c)===8) {
     f.top=true
+    if(f.letter&&!f.kin)c.log('A dry envelope is waiting under a stone at the well. This time carry Eda’s letter down on foot to Broom Hut.')
     if (c.mark('first','Reached the bottom of the highest well')) {
       c.xp('wild',3)
       c.log('A bucket shoots up past your face. It hits the sky with the noise that rings the length of Mount Tod. A very small girl peers down the shaft at you. “Mother,” she shouts. “There’s people in our well!”\n\nYou put a hand through the circle of bricks and your blood goes the other way. Above the cloud is another country. Every drop coming through this well leaves a little stone behind. You’ve spent all this time climbing a stalactite.')
@@ -225,14 +228,21 @@ function climbs(c,add) {
       let end=h
       while(f.lines[down?end-1:end]) end+=step
       const hours=Math.abs(end-h)
-      if(hours>1) add(dir+'through','Follow the ropes to '+stops[end][0],{group:'Fixed ropes',hours,
-        hint:'Pass '+(hours-1)+' intermediate '+(hours===2?'ledge':'ledges')+' without stopping. One hour per pitch, no stamina cost.'},()=>{
-        c.log('You count the knots as they run through your fist. '+hours+' pitches to '+stops[end][0]+'.')
-        for(let n=0;n<hours;n++) {
+      const follow=(key,to,duration,hint)=>add(dir+key,'Follow the ropes to '+stops[to][0],{group:'Fixed ropes',hours:duration,hint},()=>{
+        c.log('You count the knots as they run through your fist. '+duration+' pitches to '+stops[to][0]+'.')
+        for(let n=0;n<duration;n++) {
           const j=i+n*step
           arrive(c,j,down,f.lines[j]-1,c.hour+n)
         }
       })
+      if(hours>1)follow('through',end,hours,'Pass '+(hours-1)+' intermediate '+(hours===2?'ledge':'ledges')+' without stopping. One hour per pitch, no stamina cost.')
+      for(let n=2;n<hours;n++){
+        const to=h+n*step
+        if(cached(f,to)){
+          follow('cache',to,n,'Stop at your cache on ledge '+to+' · '+cached(f,to)+'.')
+          break
+        }
+      }
     }
     const {style}=f, slow=style==='slow', haul=style==='haul', fix=style==='piton'
     const w=weather(c,Number(slow))
@@ -442,7 +452,7 @@ function crown(c,add) {
   })
   if (!f.mail) add('mail','Take the downhill post',{disabled:load(f)>=12?'Full pack':'',hint:'One space. Come down on foot for six coin.'},()=>{
     f.mail=true
-    c.log('Joan gives you a waxed bag. “If you fall, hold it above your head.” She thinks this over. “Or under your feet.”')
+    c.log(f.end==='spring'?'Inside the empty well house, on a nail above the high water mark, a waxed postbag. In a child’s hand on the flap, “Forward all replies to the camp below.”':'Joan gives you a waxed bag. “If you fall, hold it above your head.” She thinks this over. “Or under your feet.”')
   })
 }
 function hut(c,add) {
@@ -509,10 +519,13 @@ export default {
   },
   journal(c){
     const f=c.f
-    if (f.active) return 'Mount Tod '+level(c)+'/8 · '+(f.goal?goals[f.goal][1]:'Come down on foot for the braid.')+' '+f.team.slice(1).filter(k=>!f.trust.includes(k)).map(k=>roster[k].wish).join(' ')
-    if (f.goal) return 'Broom Hut, Windward Steps. '+goals[f.goal][1]+' '+plan(f)+'.'
-    if (f.council && !f.end) return 'Atop Mount Tod, decide the water rights. To share the water, help all three partners and bring two irons.'
-    if (f.end && !c.done('crag:home')) return 'Return from Mount Tod on foot for the Tod braid.'
+    const note=f.letter&&!f.kin?'Bring Eda’s letter from the summit to Broom Hut on foot.':''
+    const supply=stock(f)
+    const task=f.active?'Mount Tod '+level(c)+'/8 · '+(f.goal?goals[f.goal][1]:f.top?'Come down on foot.':'Climb to the well.')+' '+f.team.slice(1).filter(k=>!f.trust.includes(k)).map(k=>roster[k].wish).join(' '):
+      f.goal?'Broom Hut, Windward Steps. '+goals[f.goal][1]+' '+plan(f)+'.':
+      f.council && !f.end?'Atop Mount Tod, decide the water rights. To share the water, help all three partners and bring two irons.':
+      f.end && !c.done('crag:home')?'Return from Mount Tod on foot for the Tod braid.':''
+    return [task,note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
   },
   actions(c,add){
     const f=c.f
@@ -540,6 +553,8 @@ export default {
     }
   },
   tests:[
+    {name:'A kite cannot deliver Eda’s letter',steps:[tour,run('hirevel hiresef out uprope uprope uprope uprope uprope stashiron nest upthrough boots kite hiresef hirevel out uprope downrope')],check:c=>!c.f.kin&&c.f.letter},
+    {name:'The spare iron and the dry envelope',steps:[tour,run('hirevel hiresef out uprope uprope uprope uprope uprope stashiron nest upthrough boots kite hiresef hirevel out upcache takeiron upthrough downthrough')],check:c=>c.f.kin&&!c.f.cache.iron5},
     {name:'Red stocking on the last grain',steps:[tour,run('jobrace out upthrough'),'rest','crag:downthrough'],check:c=>c.hour-c.f.start===24&&c.done('crag:race')&&c.at==='cragHut'&&c.state.marks['crag:race'].hour===c.hour},
     {name:'Slow last pitch misses by an hour',steps:[tour,run('jobrace out upthrough'),fixed.slice(1),'rest',run('stanceslow down0')],check:c=>c.hour-c.f.start===25&&!c.done('crag:race')&&c.at==='cragHut'&&c.f.goal==='race'},
     {name:'Meet Eda and share the source',steps:[tour,run('hirevel hiresef jobrace out uprope uprope sample uprope uprope uprope nest uprope spawn uprope uprope boots gate linen'),fixed,'go:high','go:pass','go:market','go:quay','crag:fish','go:market','crag:sell'],check:c=>c.f.end==='gate'&&c.done('crag:kin')&&c.done('crag:race')&&c.has('cloth',3)&&c.has('fish',2)},
