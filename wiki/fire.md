@@ -51,7 +51,7 @@ Select a piece on Nail Row, **pack it**, then equip it in Character. One packed 
 | Chain | Might, haul, sail | Save one rope on outside costs |
 | Iron candle | Warmth, lore, sight | More air in the cut and save one oil outside |
 
-Traits last while equipped. Special uses run out. Service a selected piece on Nail Row with one ore to refill them.
+Traits last while equipped. Special uses run out. Service a selected piece on Nail Row with one ore to refill them. Taking off gear that lowers your maximum health does not spend a cuirass use.
 
 ## Guilds and town planning
 
@@ -66,6 +66,8 @@ After a fire, bring one wood to the burned site. The bucket crew can rebuild the
 Time in the town advances only when you open the next month. Even a small town earns works each month. Each surviving barter hall supplies one wood and one salt. Housing, jobs and water all limit population. Aim for twelve families, six buildings, a charter, four council cases heard and two safe months running.
 
 In Sawyers’ Lane you can rescue a rigging crew, investigate a wage claim and help Ada find work. A suitable piece with any quality of six can secure her apprenticeship. You keep it. Rebuilding the viaduct opens direct roads to Houndfell and the Glass Marches.
+
+After the bridge opens, select a steel mill or bell foundry during a fire risk. **Stop** it for one month to remove its heat, jobs and output while leaving the building in place. The preview shows which sites are still in danger. The works restart next month. Bring Ada’s stop key and spend one works point on wages. If the inspector gave the crew control, their deputy can stop work for free without your key.
 
 ## Spoilers
 

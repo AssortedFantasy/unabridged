@@ -30,7 +30,15 @@ const all=[easy,play('@Hearth @Cut scree scree scree scree scree wash wash wash 
   guild('singers',[light,bell,lastS]),guild('water',[chain,hammer,plate,lastW]),guild('knives',[sword,plate,bright,lastK])]
 const fair=['knives','water','singers'].map(k=>play('fair versus'+k+' trialtrue trialbare trialbrace'))
 const burnt=[easy,play('@Hearth copies copybell @Row @Town found site0 buildshop site3 buildmarket month ruledrink site0')]
+const hearing=[eclipse,play('@Row pack wear:fireSledge @Lane aidbrace ren test awardinspect placebrace spanpublic')]
 export default [
+  {name:'Lowering the health ceiling leaves the cuirass sound',steps:[row,play('@Hearth '+plate+' @Row pack wear:fireCuirass'),'go:red','go:glass','go:shNave','go:shYoke',
+    'shrine:joinox','shrine:under','shrine:brace0','shrine:lower1','shrine:lower2','shrine:lower1','shrine:lower0','shrine:lower2','shrine:divide','wear:shBell','rest','remove:shBell'],
+    check:c=>c.hp===c.maxHp&&c.f.rack[0].wear===c.f.rack[0].max},
+  {name:'The deputy halts an unsafe shift',steps:[hearing,play('@Row unpack @Town found site0 buildshop site3 buildmarket site0 halt ruledrink')],
+    check:c=>c.f.city.streak===1&&c.f.city.ring[0]==='shop'&&c.count('ore')===4&&c.has('wood')&&c.f.city.site===-1},
+  {name:'One stop key does not cool two distant mills',steps:[row,play('@Hearth '+plate+' @Row @Lane aidcrew ren awardsettle placebrace spanmoney @Town found site0 buildshop site5 buildshop site0 halt')],
+    check:c=>c.f.city.streak===0&&c.f.city.ring[0]==='shop'&&!c.f.city.ring[5]&&c.count('ore')===2&&c.f.city.flames[0].site===5},
   {name:'the bucket crew rebuilds a burned mill',steps:[burnt,play('rebuild month')],check:c=>c.f.city.ring[0]==='shop'&&c.f.city.streak===1&&c.has('ore')&&c.count('wood')===1},
   {name:'a replacement mill loses the fire lane',steps:[burnt,play('rebuild site0 demolish site0 buildshop month')],check:c=>!c.f.city.ring[0]&&!c.has('ore')&&c.f.city.flames.length===1},
   {name:'the chain saves a rope',steps:[row,play('@Hearth makechain chargeore chargeore set pump set pump set bathair @Row pack wear:fireChain'),'go:red','go:fell','go:woods','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods','home'],check:c=>c.done('core:home')&&c.f.rack[0].wear===c.f.rack[0].max-1},
@@ -39,7 +47,7 @@ export default [
   {name:'clock pin',steps:[build,align,save,play('@Town @Row @Cut scree @Hearth '+hammer+' @Cut @Lift pin')],check:c=>c.done('fire:hinge')},
   {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
   {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
-  {name:'the hearing',steps:[eclipse,play('@Row pack wear:fireSledge @Lane aidbrace ren test awardinspect placebrace spanpublic crossglass')],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
+  {name:'the hearing',steps:[hearing,'fire:crossglass'],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
   {name:'the ringing road',steps:[row,play('@Hearth '+bell+' @Row pack wear:fireBell'),'go:red','go:fell','go:woods','go:green','fire:echo','go:market','go:pass','go:mine','fire:echo','go:pass','go:ruin','fire:echo','go:court','fire:echo','go:still','go:under','fire:echo'],check:c=>c.done('fire:chorus')},
   {name:'pattern repeat',steps:[row,play('@Hearth '+bell+' copies copybell @Row pack wear:fireBell')],check:c=>c.f.packed.bell===2&&c.wears("fireBell")&&c.f.rack.length===2},
   {name:'proving fair',steps:[eclipse,'go:fireHall',fair],check:c=>c.has('fireCollar')&&c.has('fireBrand')},

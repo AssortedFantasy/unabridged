@@ -143,8 +143,8 @@ function recognise(c){
     c.log('The city gets its name back on a cold morning in the middle of a working week. A painted board on a post, a little bunting, two kinds of beer. One small girl walks gravely along the line of smiths, shaking hands. Over at the old lift a brass door slides open.')
   }
 }
-function month(c){
-  const f=c.f,t=f.city,a=metrics(f)
+function month(c,ring=c.f.city.ring.slice()){
+  const f=c.f,t=f.city,a=metrics(f,ring)
   t.month++
   t.stock+=a.income
   t.people+=a.change
@@ -156,11 +156,12 @@ function month(c){
     t.flames=t.flames.filter(r=>r.site!==i)
     t.flames.push({site:i,plan:t.ring[i]})
     t.ring[i]=''
+    ring[i]=''
   }
   const output={shop:'ore',market:'salt',song:'fireTongue',orchard:'herb'}
   const news=[]
-  for(const [k,item] of Object.entries(output)) if(t.ring.includes(k)){
-    const n=count(t.ring,k)
+  for(const [k,item] of Object.entries(output)) if(ring.includes(k)){
+    const n=count(ring,k)
     c.give(item,n)
     news.push(n+' '+c.item(item).name)
     if(k==='market'){c.give('wood',n);news.push(n+' '+c.item('wood').name)}
@@ -182,6 +183,22 @@ function buildActions(c,add){
   const t=c.f.city,i=t.site,old=t.ring[i]
   const scar=t.flames.find(r=>r.site===i)
   const clear=()=>{t.flames=t.flames.filter(r=>r.site!==i)}
+  if((old==='shop'||old==='song')&&c.f.lane.mended&&metrics(c.f).fires.length){
+    // A stopped works stays on the plan. Model the whole month, including
+    // the effects on neighbours, jobs and output, without its production.
+    const ring=t.ring.slice(),publicKey=c.f.lane.claim==='inspect'
+    ring[i]=''
+    const trial=metrics(c.f,ring)
+    add('halt','Stop the '+label(old).toLowerCase()+' for a month',{group:'Ada’s bridge',hours:8,
+      disabled:publicKey?'':!c.has('fireKey')?'Bring Ada’s stop key.':t.stock<1?'Need one works point for the lost shift.':'',
+      hint:(publicKey?'The elected deputy holds the key.':'Use Ada’s stop key and spend one works point on wages.')+' Open the month without this site’s heat, jobs or goods. It reopens automatically. '+outlook(c.f,trial)},()=>{
+        t.site=-1
+        if(!publicKey)t.stock--
+        c.log(publicKey?'The deputy pulls a key from under his shirt. The men walk out in pairs, counting each other through the gate.':'Ada puts your hand on the brake. The works turn over once, twice, then stand still. You can hear the stream under the floor.')
+        month(c,ring)
+        c.log('A whistle at '+title(i)+'. The '+label(old).toLowerCase()+' starts up again. Check the heat before the next month.')
+      })
+  }
   if(!old&&scar){
     const k=scar.plan,trial=t.ring.slice(),due=plans[k][1]-1
     trial[i]=k

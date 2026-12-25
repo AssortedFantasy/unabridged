@@ -139,10 +139,12 @@ export function after(c,a,prev){
     const p=tool(c,k)
     if(p&&a.hint.includes('with '+tag(p)+' [')) use(c,p)
   }
-  if(c.hp>0&&c.hp<prev.hp){
+  // Putting away a vigor item can lower the health ceiling without a hit.
+  const loss=Math.min(prev.hp,c.maxHp)-c.hp
+  if(c.hp>0&&loss>0){
     const p=tool(c,'plate')
     if(p){
-      const n=Math.min(soak(p),prev.hp-c.hp)
+      const n=Math.min(soak(p),loss)
       c.heal(n)
       c.log('The cuirass takes '+n+' of the harm.')
       use(c,p)
