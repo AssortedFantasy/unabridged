@@ -14,4 +14,6 @@ These opportunities come from your current calling. You don't have to be a forme
 
 Kest goes from the green to the market, Orr Ferry, Lorn, the Last Court, the keep, the pass and the market, then starts again. After watching him for three hours you know about his right leg. This opens two very different endings for Shield-bearers and Outriders. Talking to him can lead to recruiting for him instead.
 
-In the yard, strike opposite his guard. Pressure weakens your strikes and makes his counterattacks stronger. A feint clears it and sets him up for a low attack, especially effective if you watched him earlier. After four exchanges he hits harder. Swords for hire can sacrifice a belt knife for a nearly certain kill. If you fall here he escapes forever, and the damage to your hand costs two Might. You can flee until the last exchange.
+In the yard, strike opposite his guard. Pressure weakens your strikes and makes his counterattacks stronger. A feint clears it and sets him up for a low attack, especially effective if you watched him earlier. After four exchanges he hits harder. Swords for hire can sacrifice a belt knife for a nearly certain kill. If you fall here he escapes forever, and the damage to your hand costs two Might.
+
+You can flee until the last exchange. Kest also slips out if you spend time during the fight, including resting or waiting. Check your journal for his new location. He starts the next fight at full health. Eating a loaf takes no time.

@@ -72,7 +72,7 @@ function winter(c,add){
    f.end='truth';c.mark('truth','Said it aloud');c.xp('heart',8)
    c.log('She is waiting where she said she would be. She will not come inside. So you stand in the mud and the rain and say what you did. You get to the end. She says, “Again.”\n\nWhen she has it, every word of it by heart, she goes.')
  })
- add('cut','Catch him alone in a walled yard',{group,hours:0,hint:'Risk death. If you fall here, he escapes for good and leaves a lasting wound (−2 Might). You may still flee.'},()=>{
+ add('cut','Catch him alone in a walled yard',{group,hours:0,hint:'Risk death. If you fall here, he escapes for good and leaves a lasting wound (−2 Might). You may flee. Spending time lets him get away.'},()=>{
    f.stuck=c.at; f.blood=12; f.beat=0; f.pressure=0; f.stance='low'
    c.move('mudYard')
    c.log('You come out of the shade and close the door with your shoulder.\n\n“Ah,” he says.\n\nThe blade in his hand is about the length of a man’s forearm. He has had a lot of practice with it.')
@@ -114,7 +114,7 @@ function duel(c,add){
 }
 function scene(c){
  const f=c.f
- if(c.at==='mudYard')return 'Kest has '+f.blood+' health. Guard '+f.stance+'. Pressure '+f.pressure+'. '+(f.beat>3?'He is fighting to kill.':'After four exchanges he will strike harder.')
+ if(c.at==='mudYard')return 'Kest has '+f.blood+' health. Guard '+f.stance+'. Pressure '+f.pressure+'. '+(f.beat>3?'He is fighting to kill.':'After four exchanges he will strike harder.')+' If you spend time, he escapes and you must track him down again.'
  if(f.hunt&&!f.end&&!f.stuck&&where(c,f)===c.at)return 'Major Kest is here. He is due to leave in '+hour(c,f)+'h.'
  if(c.past==='siege'&&c.at==='inn'&&!f.saw)return 'The man drinking at the window was supposed to have died at Asch.'
  return study(c)
@@ -142,7 +142,17 @@ export default {
    mudGrip:{name:'Notched hilt',desc:'Each notch a paid engagement.',slot:'offhand',traits:{blade:2,might:2},tags:'wood tool'},
    mudCord:{name:'Regimental lanyard',desc:'The men who recognize the twist get out of the way.',slot:'charm',traits:{might:4,blade:1},tags:'cord'},
    mudBelt:{name:'Kest’s belt',desc:'Black hoghide lined with gilt wire.',slot:'body',traits:{speed:1,blade:2,guard:1},tags:'leather armor'}
- },scene,actions,after:react,
+ },scene,actions,
+ after(c,a,previous){
+   react(c,a,previous)
+   const f=c.f
+   if(previous.at!=='mudYard'||!f.stuck||!c.hp||(!a.hours&&c.at==='mudYard'))return
+   // The yard has no public road. Leaving by someone else's means also
+   // releases the quarry without pulling the player back from a new place.
+   if(c.at==='mudYard')c.move(f.stuck)
+   f.stuck='';f.start=previous.hour
+   c.log('For an instant you have to take your eyes off him. His coat is in your hand and the gate is swinging open. Pick up his trail at '+person(c,f)+'.')
+ },
  bonuses(c){if(c.f.end==='wound')return {might:-2}},
  defeat(c,at){if(at==='mudYard'){c.f.end='wound';c.f.stuck='';c.log('You remember him probing between your tendons with the point. You never see him again. Your left hand will never close properly.')}} ,
  journal(c){
@@ -153,6 +163,8 @@ export default {
    return 'Decide what to do about Kest at the Fox or on the green.'
  },
  tests:[
+   {name:'No sleeping through a duel',steps:[start,'mud:cut','mud:low','rest'],check:c=>c.at==='green'&&!c.f.stuck&&!c.f.end&&where(c,c.f)==='market'},
+   {name:'Track him down after losing the yard',steps:[start,'mud:cut','mud:high','rest','go:market','mud:cut'],check:c=>c.at==='mudYard'&&c.f.blood===12&&c.f.beat===0&&c.f.stuck==='market'},
    {name:'revenge',steps:[start,'mud:cut','mud:throw','mud:low'],check:c=>c.f.end==='dead'&&c.has('mudBelt')&&!c.has('knife')},
    {name:'join up',steps:[start,'mud:speak','mud:believe','mud:edge','mud:draft'],check:c=>c.f.draft.length===1&&c.has('mudCord')},
    {name:'another winter',steps:['path:past','path:pastsiege','path:trainblade','path:takeward','mud:face','mud:winter','mud:hunt','go:green','mud:tail','mud:confess','mud:ward'],check:c=>c.f.end==='truth'&&c.f.guard===1},
