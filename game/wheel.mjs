@@ -2,6 +2,9 @@
 // trials, common, echo, contrary, judge and wind (the flag scandal), road,
 // gold, clean, dozen, post, lamp and house. wheelPass opens the public mail
 // service at rally stops. All race mechanics live in wheel/drive.mjs.
+// wheel:locate and wheel:outbound are the two Short Rope runs.
+// wheel:pumps improves all dives. wheel:lamps helps navigate reefs.
+import {dispatch,dispatchText,departures,methodName,prizes} from './wheel/relief.mjs'
 import {race,raceMenu,raceScene,standings,jobs} from './wheel/race.mjs'
 import {standard,terrain} from './wheel/drive.mjs'
 import {cups,courses,drivers} from './wheel/courses.mjs'
@@ -22,7 +25,7 @@ const tab={
 }
 function yardScene(c){
   const f=c.f
-  const lines=[design(f)]
+  const lines=[design(f)+' '+methodName(f)+'.']
   if(!f.finishes&&!f.menu)lines.push('Start with a heat at the Corks. Recruit two free crew in the Crockery Tent. The drawing shed has the driver’s notes.')
   if(f.meet){
     const m=f.meet,city=cups[m.id]
@@ -36,6 +39,7 @@ function yardScene(c){
 }
 function yard(c,add){
   const f=c.f
+  departures(c,add)
   if(!f.menu){
     for(const [k,[label,hint]]of Object.entries(tab)){
       if(k==='echo'&&!Object.keys(f.records).some(t=>Object.values(cups).some(x=>x.tracks.includes(t))))continue
@@ -66,6 +70,7 @@ export default {
   id:'wheel',title:'The Crown on Wheels',
   needs:['sail','below'],guide:{at:'rim',text:'Visit the wheel yard at Rimhaven. Build a landship, meet the pit crew and race the old postal road.'},
   places:{
+    wheelFreight:{name:'The West Cutting',links:[],desc:'Deliver in five sectors. A skid, a heat spill or excess cargo speed each breaks a lashing. A breakdown breaks two.'},
     wheelYard:{name:'The Wheel Yard',links:['rim'],desc:'A bell swings from a spar between two oyster sheds. Below it, in rows on the beach, are the least seaworthy vessels in the world.'},
     wheelShed:{name:'Drawing Shed',links:['wheelYard'],desc:'Full-size patterns cover the floorboards. The shipwright’s boys walk on the narrow white spaces in between.'},
     wheelTent:{name:'Crockery Tent',links:['wheelYard'],desc:'The crews, the owners and the race officials eat together. An enormous dresser is tied down with a red rope.'},
@@ -74,18 +79,21 @@ export default {
     wheelMile:{name:'The Long Post',links:[],desc:'The old mail pennant streams away ahead of you.'}
   },
   items:{
-    wheelPass:{name:'Road list',desc:'Free passage on the post ships between the Wheel Yard and the stops on the twelve roads.'},
-    wheelCrown:{name:'Crown on Wheels',desc:'The wheel from a wheelbarrow set with jewels. Still turns freely on the end of a finger.'},
-    wheelPlate:{name:'Pit crew plate',desc:'Four small wishes under the glaze. One of them asks for more potatoes.'}
+    ...prizes,
+    wheelPass:{name:'Road list',desc:'Free passage on the post ships between the Wheel Yard and the stops on the twelve roads.',tags:'pass letter',value:18},
+    wheelCrown:{name:'Crown on Wheels',desc:'The wheel from a wheelbarrow set with jewels. Still turns freely on the end of a finger.',slot:'head',traits:{speech:2,luck:1},tags:'crown jewel metal',value:55},
+    wheelPlate:{name:'Pit crew plate',desc:'Four small wishes under the glaze. One of them asks for more potatoes.',slot:'offhand',traits:{heart:2,warmth:1},tags:'ceramic plate',value:18}
   },
   init:()=>({
     build:standard(),crew:[],owned:basic.slice(),plans:{},boat:0,shop:'',menu:'',tent:'',
     race:null,meet:null,trip:null,finishes:0,starts:0,records:{},seasons:0,wins:0,won:[],back:[],trials:[],cups:[],
-    turns:crews(),spoken:[],vets:[],maker:'',stamps:{red:0,mill:0,blue:0},favours:0,crossings:0,golds:0
+    turns:crews(),spoken:[],vets:[],maker:'',stamps:{red:0,mill:0,blue:0},favours:0,crossings:0,golds:0,
+    method:'plain',sentDay:{},dispatch:null
   }),
   scene(c){
     const f=c.f
     switch(c.at){
+      case 'wheelFreight':return dispatchText(c)
       case 'wheelYard':return yardScene(c)
       case 'wheelShed':return design(f)
       case 'wheelTent':return tentScene(f)
@@ -96,6 +104,7 @@ export default {
   },
   actions(c,add){
     switch(c.at){
+      case 'wheelFreight':return dispatch(c,add)
       case 'wheelYard':return yard(c,add)
       case 'wheelShed':return shed(c,add)
       case 'wheelTent':return tent(c,add)
@@ -110,6 +119,7 @@ export default {
       })
   },
   defeat(c,at){
+    if(at==='wheelFreight')c.f.dispatch=null
     if(at==='wheelLine'){
       if(c.f.race?.mode==='cup')c.f.meet=null
       c.f.race=null

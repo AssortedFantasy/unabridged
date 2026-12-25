@@ -24,7 +24,7 @@ export const towns={
     loss:'At Pig Iron Pier the watch kept its fire in a can. After the tide the men found the can still hot.',
     face:'Fenn stands the kettle where everyone can reach. “They found my sister on the last tide of the first winter. I asked what she had in her pocket, if anything. I had to tell them something a body might still have.”',
     history:'“It was a piece of rind. She used to keep a piece of lemon rind under her tongue on a long trip. The paper said drowned at sea. All that time she’d been on a railway under a mountain.”',
-    gear:'Fenn can give you a second turn on a running line, Mallow a reading of the current, Hester a sound towing post. Assign the travelling crew here for stronger pulls.'
+    gear:'Assign the travelling crew here for an extra yard on each hard pull.'
   },
   lake:{
     label:'Thimble Drydock',leader:'Mallow',job:'pump house',station:'Iron Gallery',evidence:'below:sluice',relief:'below:stretcher',
@@ -46,13 +46,12 @@ export const towns={
     loss:'Out on the west cutting they had tied a white sheet to the door of the shelter. It lay clean on a slope of dark mud.',
     face:'Hester turns over a long coil of steel wire with her boot. “I made that line. That was a spring job. Fifty fathoms for more than I’d earned in a year. All the neighbours came round for supper.”',
     history:'“The man who paid for fifty took delivery of thirty. I told him where that left the boat when the water fell. He told me he’d been up there himself and seen the tides.” She turns the coil right over. It bears the mark of the railway.',
-    gear:'Assign the travelling crew here for fresh wheels and faster loading on every dispatch.'
+    gear:'Assign the travelling crew here for one extra lashing and a free cushion on every dispatch.'
   }
 }
 const keys=Object.keys(towns)
 const ready=(c,k)=>c.done(towns[k].evidence)
 const free=(c,k)=>c.done(towns[k].relief)
-const good=c=>keys.filter(k=>ready(c,k))
 const empty=(c,w)=>keys.filter(k=>!free(c,k)&&!w.secured.includes(k))
 const hearing=[
   ['The ordered length','A school slate, three knots in a tarred line and Hester’s original order. The coroner cannot make fifty out of thirty. For the first time in seven years he asks a question without looking at the company solicitor.'],
@@ -240,7 +239,6 @@ function tribunal(c,k,act){
     })
   }
 }
-const remaining=w=>w.stage===2?' · '+(w.deadline)+'h':''
 export function notebook(c){
   const w=c.f.winter
   if(!w.on||w.read)return

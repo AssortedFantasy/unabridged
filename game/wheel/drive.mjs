@@ -69,7 +69,7 @@ export function stats(build,crew=[],vets=[],load=0){
   t.sail=parts.rig[t.rig][2]
   return t
 }
-export const ship=t=>({v:2,heat:0,wood:t.wood,spring:t.charge,x:0})
+export const ship=t=>({v:Math.min(t.limit,2+(t.rush||0)),heat:t.rush?2:0,wood:t.wood,spring:t.charge,x:0})
 export const moves={
   run:'Let her run',press:'Haul hard',tack:'Cross the wind',save:'Wind the spring',brake:'Take the corner',
   shoot:'Release spring',tow:'Ride the wake',stop:'Running repair'
@@ -164,10 +164,10 @@ export function brief(b){
   return 'Pull '+b.t.sail[b.wind]+(b.drag<0?' + descent '+(-b.drag):' − drag '+b.drag)+
     (b.threshold<99?' · safe to '+b.threshold:' · open road')+' · cool '+b.cooling
 }
-export function controls(add,b,run){
+export function controls(add,b,run,extra=()=>'' ){
   for(const m of choices(b)){
     const s=resolve(b,m)
-    add(m,moves[m],{group:'Helm',hint:report(s)},()=>run(m,s))
+    add(m,moves[m],{group:'Helm',hint:report(s)+extra(s)},()=>run(m,s))
   }
 }
 export const handbook=[

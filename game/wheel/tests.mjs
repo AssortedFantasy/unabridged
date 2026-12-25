@@ -1,4 +1,5 @@
 import {road} from './road.mjs'
+import {winterTests} from './winterTests.mjs'
 import {resolve,situation,choices,stats} from './drive.mjs'
 const yard=['go:green','go:market','go:quay','go:coast','go:rim','go:wheelYard']
 const play=s=>s.split(' ').map(k=>k.startsWith('@')?'go:wheel'+k.slice(1):'wheel:'+k)
@@ -26,6 +27,7 @@ const family=['letters','kin','bird','boy','roof','age','join','wick','snow','ho
 const glass=['cargo','send','dig','warn','bluff','fruit','break','tools','beam','duel','','fine']
 const begin=[practice,play('menuroad begin')]
 export const tests=[
+  ...winterTests,
   {name:'a home wheel',steps:[practice,reed],check:c=>c.done('wheel:reed')},
   {name:'three seasons',steps:[practice,reed,chain,expose,crown],check:c=>c.has('wheelCrown')&&c.f.cups.length===3&&c.done('wheel:wind')},
   {name:'long table',steps:[practice,early,late,play('@Tent supperma supperwind endma endwind')],check:c=>c.has('wheelPlate')},

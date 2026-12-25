@@ -26,7 +26,7 @@ function adjust(c){
   const f=c.f
   return {
     power:3+Number(hand(c)>=3)+Number(hand(c)>=6)+Number(present(c,'sea'))+Number(f.mate==='smith'),
-    cap:6+Math.min(3,c.trait('sail'))+Number(f.mate==='diver')+Number(f.kilnboat),
+    cap:6+Math.min(3,c.trait('sail'))+Number(f.mate==='diver')+Number(!!f.kilnboat),
     rescue:1+Number(stout(c)>=3)+Number(f.crew.includes('diver'))+Number(c.trait('warmth')>0||c.trait('rain')>=2)
   }
 }

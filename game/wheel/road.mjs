@@ -1,4 +1,5 @@
 import {stats,ship,terrain,brief,state,situation,controls,report,parts} from './drive.mjs'
+import {apply,trained,trackKit} from './relief.mjs'
 
 // The black line in the road book is the last crossing of the post ship Linnet.
 // Match its distance at each timing mark. A camp is a single evening, however
@@ -45,7 +46,7 @@ export const road=[
     route('Circle the white bay','t4=0 d3=0',22,1,'A broken hoop rolls out ahead of you, all the way to the finish.'))
 ]
 const burden=r=>Number(!!r.box)+Number(!!r.family&&!r.twin)
-const coach=(f)=>stats(f.build,f.crew,f.vets,burden(f.trip))
+const coach=(f)=>apply(stats(f.build,f.crew,f.vets,burden(f.trip)),f.trip.style)
 const now=f=>road[f.trip.i]
 const path=f=>now(f).routes[f.trip.way]
 const driving=f=>{
@@ -56,6 +57,9 @@ const sign=n=>n>=0?'+'+n:''+n
 export function startRoad(c){
   const f=c.f
   f.trip={i:0,s:ship(stats(f.build,f.crew,f.vets)),water:5,spares:2,lead:4,broken:0,scores:[],events:[],box:'',family:false,stars:0,sector:0}
+  f.trip.style=trained(c)
+  f.trip.s=ship(coach(f))
+  if(c.done('sail:aidroad')){f.trip.water++;f.trip.spares++}
   if(f.vets.includes('ma')&&f.crew.includes('ma'))f.trip.spares++
   f.menu=''
   c.move('wheelCamp')
@@ -270,6 +274,7 @@ export function mileScene(c){
 }
 export function mile(c,add){
   const f=c.f,r=f.trip
+  trackKit(c,add,r,r.s,coach(f))
   controls(add,driving(f),(m,out)=>{
     r.s=out
     c.log(report(out)+'.')
@@ -294,6 +299,10 @@ export function mile(c,add){
 }
 export function camp(c,add){
   const f=c.f,r=f.trip
+  if(r.water<6&&c.has('sailMug'))add('jugs','Add two water to the tank',{group:'Road service',cost:{sailMug:1},hours:0},()=>{
+    r.water=Math.min(6,r.water+2)
+    c.log('The cork goes back on the cord for the return run.')
+  })
   for(const [j,p] of now(f).routes.entries()){
     const miss=Math.max(0,p.cost-r.water)
     add('way'+j,p.name,{group:'Road to '+c.place(now(f).to).name,hint:terrain(p.road[0])+' → '+terrain(p.road[1])+'. Match '+p.pace+' lengths. '+p.cost+' water.'+(miss?' Buy the shortfall for '+(miss*4)+' lengths.':'')},()=>{

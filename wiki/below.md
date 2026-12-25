@@ -20,6 +20,23 @@ From Button Wood, the Post Office and the Loom both lead to the Water Stair. The
 
 Use **Change fittings** before launching. Opening the workshop and building a part adds it to the rack. You still need to fit it. A single socket upgrade applies to all hulls.
 
+### Diving watches
+
+Choose a watch at the drydock before launching. Each changes the base hull. Equip the relevant gear before departure.
+
+- **Naturalist** earns ink from plates and gives instant drawings at 4 combined lore and sight.
+- **Salvage** exchanges an hour of air for 1–3 integrity based on craft and might. With craft and focus totalling 5, take delicate finds without tongs.
+- **Receiver** loses one pressure rating for 1–4 extra air based on heart and speech.
+- **Lead diver** adds 1–3 pressure rating based on blade and focus. You cannot use the breathing stone at the Loom.
+
+From the wharf stores, a tin gives up to two air once per dive, or four with 4 heart plus speech. A pitch parcel repairs the hull. A tar torch makes drawings instant. In an emergency, use an oiled blanket or wear gear with warmth and rain totalling 3 to recover one air.
+
+### Pressure doors
+
+Dock at a lock and match both readings. Gauges run from zero to four. Admit water on the left, drain it on the right or transfer one unit between them. At the target, **Slide the seal open**. The seals remember your work if you back away and surface. After opening the last one, take the payload and surface intact.
+
+The piston hammer or 4 total dig, craft and might unlock a single-unit tap. Lever a close seal for one hull or spend a snatch block to set both readings immediately. Lore 2 also lets you sacrifice a pilot’s bell.
+
 ### Moon keeping
 
 Each reef ages only when you turn its moon. A year moves a single family in each population of six. The forecast shows the next generation. Changes propagate one generation at a time.
@@ -35,6 +52,8 @@ A tie gives no advantage. Once all six families are alike, the absent form canno
 ## Connections
 
 Bring a smoked lens from [the Pear Sea](sail.md) to make an etched window for instant drawings without using a socket. A whale scale makes a tension ring, and a silver boatswain’s whistle substitutes for the official knock. Pilot’s bells can also be useful at [Rimhaven](wheel.md).
+
+The double pump dispatch from Rimhaven adds one pressure rating to every launch. Saving the tile boat on the Pear Sea gives a free repair each dive. The [Short Rope search](sail.md) opens the silt door and a timed evacuation at the Water Stair.
 
 ## Spoilers
 
@@ -57,3 +76,13 @@ Read the address on the stairs. Running the test starts a 24-hour clock that con
 - Rescue Mallow and return the mountain for three gems. The old workings flood, opening a shortcut from Button Wood to the Bell Pasture.
 
 For a quieter exchange, after reading the ledger and inspecting the Undersky, use ink at the pier to write a letter. Post it underwater. Collect two moon glass at the drydock a day later.
+
+### The submerged station
+
+At the Bell Pasture, clear the dormitory for a pay packet. Read its address at the dock. You can sell it back to the company for 24 coin, or carry it to Isla Tyne at the Wheel Yard for a receiver cap and free cooling on dispatch runs.
+
+Clearing the dormitory or recovering the tally office papers opens the down engine in the Undersky. Bring its tools home for a chain apron and deep grapnel. The latter replaces the salvage hammer when equipped. A passage opens between the Loom and Undersky, and dispatch boats start with full spring.
+
+For the winter search, assign the travelling crew to the lake or first tow the empty lighter to unlock the steam feed. At the Loom, dock at the silt door. Admit two on the left, borrow steam on the right and drain one. Open the first seal. Borrow steam, pass one right and drain one. Open, take the slate and surface.
+
+After raising the gates, reach the Water Stair and dock at Iron Gallery. Admit two, borrow steam and drain one. Open the seal. Pass one right and open again. Take the bell train and surface. Leave enough time for the [other two rescues](sail.md).

@@ -24,9 +24,25 @@ Exposed reefs, squalls and the Navel at high tide each cost two hull. If they co
 
 Go ashore at E3 to keep your freight. Elsewhere the cutter will tow you home and repair the boat for the contents of your hold. Sinking also costs 5 health.
 
+### Working lines
+
+Read the rescue board aboard the Magpie at E3. Look for **Throw a line** at E1, B4 or A2. To take a tow, haul the indicated distance. The previews include the swell. Keep strain at or below the limit and water below 14, even on the last pull. If the skiff is lost, you lose one hull down to a minimum of one, and take 2 damage. Cutting the line early is free.
+
+Pay out line to lower strain, or bail to lower both strain and water. Rig a snatch block for the attempt. Send two fresh hands with a biscuit tin when the water is rising faster than you can bail. Equipped sailing gear raises the strain limit. Combined craft and might of 3 and 6 improve your pull.
+
+Once secured, the tow adds an hour to each leg, changing arrival tides. Deliver the oyster growers to any port, the tile boat to E5 and the lamp tenders to B1. Leaving the tow or taking a cutter home returns it to its original position.
+
+### Wharf stores
+
+Buy provisions and clothing or make them from shared materials. Wild 3 doubles packed biscuit tins. Craft 3 doubles other provisions. Equip work clothes in the character panel. Rain protection 3 reduces squall damage by one. Spend a water can to regain three water or pitch to repair without losing time.
+
+A storm watch prevents the next leg’s squall damage, once a day. A short reach ignores adverse wind and reefs for a leg at the cost of one extra water. It takes 2 sailing, 4 combined lore and sight, or the slate from the silt door.
+
 ## Connections
 
 The smoked lens, whale scales and silver boatswain’s whistle have uses at the [Lantern Sea drydock](below.md). You can also make a smoked lens from a scale at Kiln. At [Rimhaven](wheel.md), seagoing experience can help in the drawing shed.
+
+**Sign the winter search book** aboard the Magpie at E3, at Thimble Drydock or in the Wheel Yard. The Short Rope inquiry connects all three. The travelling crew can work at only one desk at a time. Joining the search does not start a timer. Raising the gates later does.
 
 ## Spoilers
 
@@ -51,3 +67,25 @@ Listen down the well at A3. Speak to Mat at B1 to choose Long Acre’s future.
 - Keep the light burning for 30 coin. Daily visits to the pear growers bring bread and 3 coin.
 - Arrange evacuation at C4 for 5 coin or use the whistle. Douse the lamp at B1 for two scales. The growers live on rafts and offer bread.
 - Master the stair, visit the bones at A1 and bring Mat a smoked lens. Visiting every port earns one and 12 coin. Mirror the northern lights for two gems. The reunited family brings a scale with each daily harvest.
+
+### Short Rope
+
+Find the empty lighter one square west of Shingle Bay at D3. With the travelling crew assigned to the bay, send two pairs of fresh hands using the two tins from the search book. Tow east to E3. The orders give the divers a steam feed and the drivers a three-length shortcut.
+
+Take a dispatch boat to [the tally office](wheel.md) and land the watchman’s slate from [the Loom](below.md). You can gather these three clues in any order. Work a shift with each witness and ask about the first night. Blanket and feed each shelter separately to improve survival if you miss the deadline.
+
+**Raise the gates only when ready.** Your 72 hours run everywhere, even during rest. Sorting lost property at the bay adds six hours. Supplying all three shelters with a tin and blanket before the start adds six more. After starting, if at least one shelter has supplies, brace the gate once with a snatch block for 12 more hours at a cost of two.
+
+Each rescue saves eight. One workable order is to start at the drydock.
+
+1. At the Water Stair bring up the Iron Gallery bell train.
+2. At the Wheel Yard complete the hospital cart dispatch.
+3. At E3 buy two biscuit tins. Go west, north and west to C2. Use a block and fresh hands, then tow east to Down. Check the course preview before every crossing.
+
+At the deadline, each unresolved group saves two, plus three for supplies, one for a completed witness story and one for the travelling crew posted there. The inquiry continues even after losses.
+
+### Settlement
+
+Hear evidence at all three desks. Each hearing raises 6 or 10 coin. Each local refuge costs 12. Raise more through suppers, personal contributions or the six family errands. A refuge gives the bay a storm lookout, the drydock a backup receiver on hull failure or rally drivers extra supplies. After all three, read out the names.
+
+Take one family parcel at a time. Bring the material requested or stay to help, using the indicated skill to shorten the work. Complete both errands from a district for longer express deadlines, a free first field drawing per dive or a free dispatch lashing. All six earn the six-house scarf.

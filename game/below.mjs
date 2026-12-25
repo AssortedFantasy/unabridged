@@ -149,7 +149,7 @@ function reef(c,add){
     c.log('“Six families of each animal under each moon. Watch for a majority. Needle crabs take after pearl fruit, shuttles after ink. Hammers follow needles, felt follows shuttles. Each generation one family gains ground. Once all six are alike you must bring in fresh stock. In such small worlds you may meet the end of a species in an afternoon.”')
   })
   for(const i of discoveries(c)){
-    add('draw'+i,'Draw '+title(i),{group:i<6?'Field plates':'Rare sights',hours:camera(f)||f.etched||has(f,'lens')?0:1,hint:'Land safely to file this plate.'},()=>{
+    add('draw'+i,'Draw '+title(i),{group:i<6?'Field plates':'Rare sights',hours:camera(f)||f.etched||has(f,'lens')||(!f.roll.length&&c.done('sail:kinlake'))?0:1,hint:'Land safely to file this plate.'},()=>{
       f.roll.push(i)
       c.log(plates[i][1])
     })

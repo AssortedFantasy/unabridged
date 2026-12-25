@@ -1,5 +1,6 @@
 import {standard,stats,ship,choices,resolve,situation,controls,brief,terrain,state,moves,parts,report} from './drive.mjs'
 import {drivers,courses,cups,trials,ships} from './courses.mjs'
+import {outfit,trackKit} from './relief.mjs'
 
 const points=[9,6,4,2,1]
 const rivalBuild=k=>{
@@ -10,13 +11,13 @@ const pilot=(f,k)=>k==='you'?ships[f.boat]:drivers[k].name
 const sort=(f,obj)=>Object.keys(obj).sort((a,b)=>obj[b]-obj[a]||Number(b==='you')-Number(a==='you'))
 export const standings=(f,obj)=>sort(f,obj).map(k=>pilot(f,k)+' '+obj[k]).join(' · ')
 const reversed=legs=>[...legs].reverse().map(x=>x.replace(/[+-]/,v=>v==='-'?'+':'-'))
-const seat=(f,track)=>track==='mule'?stats(standard()):stats(f.build,f.crew,f.vets,track==='irons'?2:0)
+const seat=(c,track)=>track==='mule'?stats(standard()):outfit(c,track==='irons'?2:0)
 const row=(f,r)=>Object.fromEntries(Object.entries(r.bodies).map(([k,b])=>[k,b.x]))
 const split=r=>Object.values(r.bodies).filter(b=>b!==r.bodies.you)
 const plan=r=>situation(r.bodies.you,r.t,r.legs[r.i],split(r))
 
 export function line(c,key,mode,roster=[]){
-  const f=c.f,course=courses[key],t=seat(f,key)
+  const f=c.f,course=courses[key],t=seat(c,key)
   const legs=mode==='back'?reversed(course.legs):[...course.legs]
   const r=f.race={key,mode,legs,i:0,t,bodies:{you:ship(t)},calls:[],wrecks:0,ghost:[],spite:'',proof:false}
   for(const k of roster) r.bodies[k]=ship(stats(key==='mule'?standard():rivalBuild(k)))
@@ -197,6 +198,7 @@ export function raceScene(c){
 }
 export function race(c,add){
   const f=c.f,r=f.race,b=plan(r)
+  trackKit(c,add,r,r.bodies.you,r.t,r.mode!=='stock')
   controls(add,b,(m,result)=>{
     const rowBefore=sort(f,row(f,r))[0]
     const next={you:result}

@@ -26,6 +26,27 @@ In ordinary heats, reverse races and championships, show a wheel once to force a
 
 Swap parts freely. Your two saved plans include hull, sail, wheels, fitting and trim. They leave crew and name alone. Sail ratings always read calm, headwind, beam wind, tailwind, gale. Baskets handle loose sand, snow and mud. Take ice spurs onto glass, ice and wet planks. Shift ballast forward for grip or aft for speed.
 
+### Driving styles
+
+Practise a style at the Wheel Yard. Every two points of combined skill and equipment give one grade, up to three. Grade is set at departure. The Common Race ignores these bonuses.
+
+| Style | Pair | Effect |
+|---|---|---|
+| Careful rigging | Craft and might | More timber and better repairs |
+| Survey line | Lore and sight | Longer clean turns |
+| Crew cadence | Heart and speech | More spring and capacity |
+| Running start | Blade and speed | Higher limit for one grip |
+| Lighten the load | Wild and haul | Ignore cargo burden and improve cooling |
+| False start | Guile and focus | Faster launch with two heat |
+
+Provision at the wharf stores. In races other than the Common Race and on rally roads, spend a tin for spring, pitch for timber or a water can to cool the drive. Use each once per event.
+
+### Dispatch
+
+Open the dispatch board to carry loads over the cutting. The first three sectors lead to a choice of two roads, each two sectors long. Meet the distance target and keep at least one lashing intact. One skid, heat spill or exit above cargo speed costs one lashing each. A breakdown costs two. A slow arrival can hire a pony for a sixth sector.
+
+Hester, the travelling relief crew and 2 haul each add a lashing. Bring rope or pitch for extra protection. Your first pump delivery improves every bathysphere. The lanterns protect the Magpie on its first exposed reef each day.
+
 ### Championships and trials
 
 Win the Reed Plate to unlock the Founders’ Chain, then win that for the Crown. Each title takes three races. Points run 9, 6, 4, 2, 1. At the board you can inspect the next course, leave to change rig and crew, then resume. The table waits for you.
@@ -43,6 +64,8 @@ Choose at most one local errand per camp. Service is separate. Each passenger ho
 ## Connections
 
 In the Drawing Shed, build the School horn from a pilot’s bell from [Thimble Drydock](below.md). The horn extends drafting to eight lengths and banks spring. Survey all seven ports in [the Pear Sea](sail.md) to build the Uphill schooner using rope and cloth. It gains two lengths on mud, wet planks and wet turf.
+
+Sign the [Short Rope winter search book](sail.md) to open the tally office run. The silt door, empty lighter and tally office are three parts of one inquiry. A working down engine beneath the Lantern Sea fills the spring on dispatch boats.
 
 ## Spoilers
 
@@ -72,3 +95,14 @@ Pike’s bribe adds five lengths per cup race. Settle the debt at two coin per f
 To reunite the household, take the family aboard at the Jade Estuary. Let the boy look under the tree in the Yearwood. Put the mirror on deck in the Glass Marches, then leave the family on the Windward Steps.
 
 The lens breaks in a breakdown. Deliver it at the Pale Reach for 18 coin. The letters survive a crash and pay 12 at the Lettered Coast. Flying the black flag in the Cantons makes the final mail stop harder. You can pay the toll there or post the letters, but you can’t do both.
+
+### West Cutting
+
+With Finn and Little Jud in the original boat, ordinary style, these orders meet the limits.
+
+- Tally office. Release spring, run twice, swing bridge, take the corner, run.
+- Double pump. Run, haul hard, take the corner, towpath, run, take the corner.
+- Lanterns. Haul hard, wind the spring, haul hard, skids, take the corner, run.
+- Hospital cart. Release spring, run, take the corner, kitchen road, run twice.
+
+Complete the hospital cart before the winter clock runs out. Hanging a stretcher with Hester beforehand adds a lashing. After the three hearings, the cutting stone becomes available. Its reward is Tyne’s handcart, a mount that adds haul and speed.
