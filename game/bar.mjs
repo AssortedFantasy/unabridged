@@ -1,3 +1,5 @@
+import {chamber,payInit,chamberText,civilLead,wages,practice} from './bar/wages.mjs'
+import {influence,ally,grudge,study,fingers,tools,hasItem} from './heist/ledger.mjs'
 // Last Court → barHall. Exports bar:admitted, :silk, :counsel, :charter,
 // :law0…7 (weight, death, passage, body, echo, notice, work, review),
 // :won0…7 for outright acquittals, and barRibbon (counsel’s ribbon).
@@ -265,9 +267,12 @@ function end(c,result) {
   if(closed(f)>=5&&c.mark('counsel','Earned the confidence of the bench')) c.log('A royal courier brings a summons. Sella’s name is written in the space usually reserved for the prisoner.')
   if(closed(f)===cases.length&&c.mark('practice','Heard eight cases at the Last Court')) c.log('The clerk places a clean sheet on the desk. For the first time since you came here nobody is waiting on the bench outside.')
 }
+const turns=(c,free)=>(free?6:5-Number(grudge(c,2)))+Number(influence(c)>=6||c.done('wanted:acquitted'))
+const posting=c=>ally(c,2)?4:Math.max(5,12-Math.floor(study(c)/2))
+const sealed=c=>ally(c,2)||c.done('press:immunity')||c.f.charter==='private'||c.f.hearing?.private
 function open(c,free){
   const f=c.f
-  f.hearing={free,sand:free?6:5,points:[0,0,0],focus:-1,opening:true,
+  f.hearing={free,sand:turns(c,free),points:[0,0,0],focus:-1,opening:true,
     pressed:[],broken:[],conceded:[],cited:[],silk:false,seal:false}
   c.log(current(f).witness+' takes the stand. '+current(f).opening)
 }
@@ -296,6 +301,29 @@ function hear(c,add){
   }
   if(n!==-1){
     const l=a.lines[n], next=(n+1)%3
+    if(!h.prepared){
+      if(n===1&&(tools(c)>=4||c.wears('barGlass')))add('model','Demonstrate with a working model',{group,hours:0,hint:'Craft + focus 4 or a measuring glass. Once per hearing, +2 Spoon without taking a turn.'},()=>{
+        h.prepared=true
+        bump(h,1,2)
+        c.log('You move the little brass figures across the table. Spoon gets down on the floor to see the matter at eye level. “That’s very different.”')
+      })
+      if(n===0&&study(c)>=5)add('binding','Read the original endorsement',{group,hours:0,hint:'Lore + focus 5. Once per hearing, +2 Eel without taking a turn.'},()=>{
+        h.prepared=true
+        bump(h,0,2)
+        c.log('You open the book from the back. A note on the free endpaper in Eel’s own hand limits the scope of the law.')
+      })
+      if(n===2&&influence(c)>=4)add('client','Ask the family to stand',{group,hours:0,hint:'Heart + speech 4. Once per hearing, +2 Kit without taking a turn.'},()=>{
+        h.prepared=true
+        bump(h,2,2)
+        c.log('For the first time the witness faces the whole gallery. A child scrambles up onto a bench to be included.')
+      })
+    }
+    if(!h.ambush&&(fingers(c)>=4||hasItem(c,'stageMask'))&&!h.pressed.includes(n))add('echo','Repeat the deposition from memory',{group,hours:0,hint:'Guile + stealth 4 or a speaking likeness. Gain the detail and point of a press without spending a turn. Once per hearing.'},()=>{
+      h.ambush=true
+      h.pressed.push(n)
+      bump(h,n,1)
+      c.log('You reproduce the voice down to the last hesitation. The witness corrects you. '+l.press)
+    })
     if(!h.pressed.includes(n))add('press','Press for detail',{group,hint:'+1 '+bench[n]+'. Reveal the witness’s explanation.'},()=>{
       h.pressed.push(n)
       bump(h,n,1)
@@ -304,8 +332,8 @@ function hear(c,add){
     for(const k of r.clues){
       const x=a.finds[k]
       if(h.broken.includes(x.refutes))continue
-      add('show'+k,'Put '+tag(a,k),{group:'Contradict the witness',hint:x.text+' Match +2 '+bench[n]+', +1 '+bench[next]+'. Miss −1 '+bench[n]+'.'+(k===2&&!r.exposed?' Discloses the confidence even on a miss.':'')},()=>{
-        if(k===2&&!r.exposed){
+      add('show'+k,'Put '+tag(a,k),{group:'Contradict the witness',hint:x.text+' Match +2 '+bench[n]+', +1 '+bench[next]+'. Miss −1 '+bench[n]+'.'+(k===2&&!r.exposed?(sealed(c)?' Evidence sealed.':' Discloses the confidence even on a miss.'):'')},()=>{
+        if(k===2&&!r.exposed&&!sealed(c)){
           r.exposed=true
           c.log(a.exposed)
         }
@@ -333,6 +361,10 @@ function hear(c,add){
     return
   }
   if(h.sand){
+    if(r.clues.includes(2)&&!r.exposed&&!sealed(c)&&(hasItem(c,'heistWax')||c.has('ink')&&study(c)>=3||hasItem(c,'silkDeed')))add('privilege','File under seal',{group,hours:0,cost:hasItem(c,'silkDeed')?{}:hasItem(c,'heistWax')?{heistWax:1}:{ink:1},hint:'Use wax, a Ninth ward deed, or lore + focus 3 and ink. Keep the private exhibit off the public record this hearing.'},()=>{
+      h.private=true
+      c.log('The usher pulls the wooden screen across the witness box. Three sheets of paper pass from one end of the bench to the other, face down.')
+    })
     a.lines.forEach((l,i)=>{
       if(h.broken.includes(i)||h.conceded.includes(i))return
       add('line'+i,'Question '+(i+1)+' · '+bench[i],{group:'Cross-examination',hours:0,hint:l.claim},()=>{
@@ -427,12 +459,22 @@ const prove=(i,k)=>play('line'+cases[i].finds[k].refutes+' show'+k)
 const hearing=i=>[investigate(i),play('paid object'+cases[i].objection),[0,1,2].map(k=>prove(i,k))]
 const report=i=>[hearing(i),'bar:publish']
 const all=cases.map((a,i)=>report(i))
+const civil=[route,'go:barPay','bar:petition','go:barHall','go:court','go:free','bar:visitbank','go:quay','bar:visitport','go:free','go:court','go:still','bar:visitcold','go:ink','bar:visitrunner','go:still','go:court','go:barHall','go:barPay','bar:draft']
 export default {
-  id:'bar',title:'The little door',
-  places:{barHall:{name:'Court of Three Kings',links:['court'],desc:'Three old kings in a draughty room. Eel has a book of statutes open on his lap. Spoon keeps a carpenter’s rule in his crown. Kit sits facing the families in the gallery.'}},
-  items:{barRibbon:{name:'Counsel’s black silk',desc:'Gives one free point with a judge during cross-examination at the Last Court.'}},
-  init:()=>({joined:false,current:-1,hearing:null,files:cases.map(freshRecord),charter:''}),
+  id:'bar',needs:['heist'],title:'The little door',
+  guide:{at:'court',text:'Defend the accused in the Court of Three Kings or take on the owners of the lodging houses.'},
+  after:practice,
+  places:{barPay:{name:'Wages Office',links:['barHall'],desc:'The clerks have put a black board over the entrance with the words CLAIMS AGAINST PERSONS OF SUBSTANCE in tall white capitals. There is a pitcher of water on the step.'},barHall:{name:'Court of Three Kings',links:['court'],desc:'Three old kings in a draughty room. Eel has a book of statutes open on his lap. Spoon keeps a carpenter’s rule in his crown. Kit sits facing the families in the gallery.'}},
+  items:{
+    barCard:{name:'Wage committee card',tags:'paper badge',slot:'charm',traits:{speech:1},value:10,desc:'Wear to draw 2 extra coin from public day work baking, spinning, cutting wood, picking mint, raking salt, pressing oil or sorting ore.'},
+    barKit:{name:'Anise’s medical bag',tags:'cloth medicine',slot:'back',traits:{vigor:4,heart:1},value:18,desc:'A clean dressing rolled up in a square of linen. A great help in the travellers’ kitchen.'},
+    barOrder:{name:'Travel warrant',tags:'paper pass',value:6,desc:'Court authority to move a witness past a checkpoint. Present at the travellers’ kitchen.'},
+    barGown:{name:'Black travelling gown',slot:'body',traits:{speech:2,warmth:1},tags:'cloth work',value:16,desc:'Tucked at the elbows so you can write in it. Useful wherever a hearing turns on a good address.'},
+    barGlass:{name:'Measuring glass',slot:'offhand',traits:{focus:1,sight:1},tags:'glass tool',value:12,desc:'A marked lens in a folding frame. Demonstrate a point to Spoon without spending a turn.'},
+    barRibbon:{slot:'charm',traits:{speech:1,heart:1},tags:'cloth badge',value:12,name:'Counsel’s black silk',desc:'Gives one free point with a judge during cross-examination at the Last Court.'}},
+  init:()=>({civil:payInit(),joined:false,current:-1,hearing:null,files:cases.map(freshRecord),charter:''}),
   scene(c){
+    if(c.at===chamber)return chamberText(c)
     const f=c.f
     if(c.at!==hall)return
     if(!f.joined)return '“Anyone may speak for a friend,” says Sella Quill, the clerk. “I can introduce you to eight perfect strangers.”'
@@ -451,10 +493,11 @@ export default {
     }
     return [...parts,'Contradictions '+h.broken.length+'. Each matched exhibit gives 2 to its judge and 1 to the next, cycling back to Eel.',
       ...a.lines.map((l,i)=>(i+1)+'. '+bench[i]+' · '+(h.broken.includes(i)?'Contradicted':h.conceded.includes(i)?'Conceded':l.claim+(h.pressed.includes(i)?' '+l.press:''))),
-      r.exposed?'Client confidence disclosed.':r.clues.includes(2)?'Private exhibit under seal.':'',
+      r.exposed?'Client confidence disclosed.':r.clues.includes(2)?(sealed(c)?'Private exhibit sealed for this hearing.':'Private exhibit unused. Presenting it will disclose a confidence.'):'',
       !h.sand?'Time is up. Choose a disposition.':''].filter(Boolean).join('\n')
   },
-  actions(c,add){
+  actions(c,add){ 
+    wages(c,add)
     const f=c.f
     if(!f.joined){
       if(c.at===hall)add('join','Swear in as counsel',{group},()=>{
@@ -463,6 +506,16 @@ export default {
         c.log('“Do you swear to tell no lies except those of your clients?” The kings start to chuckle. Sella prods you in the ribs. “Say no. Every year they try this.” You sign the roll.')
       })
       return
+    }
+    if(c.at===hall&&f.current<0){
+      if(!c.has('barGown'))add('gown','Have a travelling gown made',{group:'Robing room',hours:3,cost:{cloth:2,coin:tools(c)>=3?1:5},hint:'Wear for +2 speech and +1 warmth. Craft + focus 3 saves 4 coin.'},()=>{
+        c.give('barGown')
+        c.log('You stand on a box with your arms straight out. The tailor pins up one cuff a little higher than the other for the hand that takes the oath.')
+      })
+      if(!c.has('barGlass'))add('lens','Order a measuring glass',{group:'Robing room',hours:2,cost:{coin:7},hint:'Equip for focus and sight, plus a free demonstration at trial.'},()=>{
+        c.give('barGlass')
+        c.log('At the optician’s request you read the bottom line of the contract through the glass. It says that he will pay you the cost of repairs if you can read it.')
+      })
     }
     cases.forEach((a,i)=>{
       const r=f.files[i],[where,label,pay,text]=a.remedy
@@ -484,12 +537,12 @@ export default {
     if(!f.hearing||f.hearing.sand) a.finds.forEach((x,k)=>{
       if(r.clues.includes(k))return
       if(c.at===x.where)add('find'+k,x.label,{group:a.title,hours:2,hint:'Investigate for '+a.name+'.'},()=>getClue(c,k))
-      if(c.at===hall&&!f.hearing)add('send'+k,'Send a clerk · '+x.title,{group:'Commission evidence',hours:12,hint:lead(c,x)+'. Visit personally to save time.'},()=>getClue(c,k))
+      if(c.at===hall&&!f.hearing)add('send'+k,'Send a clerk · '+x.title,{group:'Commission evidence',hours:posting(c),hint:lead(c,x)+'. Visit personally to save time.'},()=>getClue(c,k))
     })
     if(c.at!==hall)return
     if(f.hearing)return hear(c,add)
-    add('paid','Open a paid brief',{group,hint:'Five turns. '+charged},()=>open(c,false))
-    add('free','Plead without a fee',{group,hint:'Six turns. Waive all fees.'},()=>open(c,true))
+    add('paid','Open a paid brief',{group,hint:turns(c,false)+' turns. '+charged},()=>open(c,false))
+    add('free','Plead without a fee',{group,hint:turns(c,true)+' turns. Waive all fees.'},()=>open(c,true))
     add('deal','Negotiate a settlement',{group,hint:a.bargain+' 4 coin. Final.'},()=>end(c,'bargain'))
     add('shelf','Put the file aside',{group,hours:0,hint:'Keep your evidence. Return to the docket.'},()=>{
       f.current=-1
@@ -497,6 +550,7 @@ export default {
     })
   },
   journal(c){
+    if(c.f.current<0&&civilLead(c))return civilLead(c)
     const f=c.f
     if(!f.joined||f.charter)return
     if(f.current<0)return 'Three Kings at the Last Court · '+closed(f)+'/8 decided. '+rolls(f)+' binding rulings.'
@@ -504,6 +558,9 @@ export default {
     return journalCase(c)+' '+(f.hearing?'Hearing in progress. ':'')+'Return to the Three Kings at the Last Court. '+missing.join('. ')
   },
   tests:[
+    {name:'housing and sick pay',steps:[civil,play('clause1 clause4 clause2 sign remand fund0 fund0 fund0 fund1 fund1 distribute'),'wear:barKit'],check:c=>c.done('bar:custody')&&c.done('bar:seal')&&c.has('barCard')&&c.wears('barKit')},
+    {name:'the bank walks away',steps:[civil,play('clause0 clause2 clause5 sign fund2 fund2 fund0 fund0 fund0 distribute')],check:c=>c.done('bar:register')&&c.has('barOrder',2)&&c.f.civil.warrant==='immune'},
+    {name:'the working model',steps:[route,'bar:lens','wear:barGlass',play('case0 paid object0 line1 model back line1 press submit')],check:c=>c.f.files[0].result==='loss'},
     {name:'the eight reports',steps:[route,all,'bar:public','go:court','bar:duty7'],check:c=>rolls(c.f)===8&&c.f.files[7].visits===1&&c.has('barRibbon')&&c.done('bar:charter')},
     {name:'eat what you earn',steps:[route,cases.map((_,i)=>play('case'+i+' send2 free waive line0 show2 deal')),play('circuit poor')],check:c=>c.f.charter==='circuit'&&c.has('bread',4)},
     {name:'the confidential practice',steps:[route,cases.map((_,i)=>play('case'+i+' deal')),play('private teach')],check:c=>c.has('ink')&&c.f.charter==='private'},
