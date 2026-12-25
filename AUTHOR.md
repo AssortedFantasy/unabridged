@@ -70,6 +70,8 @@ Import `{createGame}` from `./engine.mjs`, default import modules (array) from `
 
 ## Optional integration points
 
+[Shared characters and materials](CROSS.md) covers gear slots, tags, bonus traits and weather. In headless play, equip via `wear:knife` and take gear off via `remove:knife`. The gear map in state holds one item ID per equipped slot.
+
 - `guide:{at:'woods',text:'A one-sentence, spoiler-free hook for the directory.'}`. Point to the public place where a player starts.
 - `needs:['otherid']` for test dependencies. Reads of other flags must tolerate absence in focused tests. Prefer `c.done` and shared items. Check an external item's existence before calling count/has if its module is optional.
 - `defeat(c, placeId)` occurs at inn before the 8h recovery. `after(c, action, previousState)` follows every choice, including zero-time actions, after ticks, before defeat. previousState is read-only. Limit reactions to relevant actions. No arbitrary travel interruption. Respect choice and time.

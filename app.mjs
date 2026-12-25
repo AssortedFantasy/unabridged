@@ -2,6 +2,7 @@ import { createGame } from './engine.mjs'
 import modules from './world.mjs'
 import { catalog } from './catalog.mjs'
 import { hasPage, wiki } from './reader.mjs'
+import { weather } from './game/weather/climate.mjs'
 
 const game=createGame(modules)
 const adventures=catalog(game)
@@ -105,8 +106,12 @@ function paint(){
   if(!blocked && persistent)$('error').textContent=''
   $('undo').disabled=!trail.length
   const s=state
+  const w=weather(game.context(s,'core'))
+  const sky=el('span','sky',cap(w.season)+' · '+cap(w.kind)+' '+w.temp+'°')
+  sky.title=w.region+' · wind '+w.direction+' '+w.wind+'/5'
   $('status').replaceChildren(
-    el('b','date',date(s.hour)),
+    el('b','date',date(s.hour)),sky,
+    button('Character',()=>character()),
     el('span',s.hp<=6?'low':'','Health ',el('b','',s.hp+' / '+s.maxHp)),
     el('span','','Coin ',el('b','',s.bag.coin||0)),
     sub(blocked?'Autosave paused':persistent?'Autosaved':'Export to save'))
@@ -124,7 +129,7 @@ function paint(){
   roads.replaceChildren(); choices.replaceChildren()
   const make=(name,actions,grid=true)=>el('section','',heading(name),el('div',grid && actions.length>1?'options grid':'options',...actions.map(choice)))
   if(groups.has('Travel'))roads.append(make('Travel',groups.get('Travel'),false))
-  for(const [name,actions] of groups) if(!['Travel','Essentials'].includes(name)) choices.append(make(name,actions))
+  for(const [name,actions] of groups) if(!['Travel','Essentials','Equipment','Training'].includes(name)) choices.append(make(name,actions))
   if(groups.has('Essentials')) choices.append(make('Essentials',groups.get('Essentials')))
   showPanel()
 }
@@ -153,7 +158,14 @@ function showPanel() {
     }))))
     const bag=section('Inventory')
     for(const [k,n] of Object.entries(s.bag).sort(([x],[y])=>item(x).localeCompare(item(y)))) {
-      bag.append(el('details','',el('summary','',item(k)+' × '+n),para(game.items[k]?.desc||'')))
+      const i=game.items[k]
+      const d=el('details','',el('summary','',item(k)+' × '+n+(c.wears(k)?' · worn':'')),para(i?.desc||''))
+      if(i?.tags?.length)d.append(sub(i.tags.join(' · ')))
+      if(i?.slot){
+        const a=equipment(k)
+        if(a)d.append(choice(a))
+      }
+      bag.append(d)
     }
     p.append(bag)
   } else if(panel==='Map') renderMap(p)
@@ -233,6 +245,58 @@ function dialog(title,...body){
   $('dialog-title').textContent=title
   $('content').replaceChildren(...body)
   if(!$('dialog').open)$('dialog').showModal()
+}
+function equipment(k){return current.actions.find(a=>a.id==='wear:'+k||a.id==='remove:'+k)}
+const statsText=obj=>Object.entries(obj||{}).filter(([,n])=>n).map(([k,n])=>(n>0?'+':'')+n+' '+k).join(' · ')
+function character(tab='Equipment'){
+  const s=state,c=game.context(s,'core')
+  const nav=el('nav'),body=el('div','character')
+  for(const k of ['Equipment','Training']) {
+    const b=button(k,()=>character(k));b.setAttribute('aria-pressed',k===tab);nav.append(b)
+  }
+  function act(a){
+    const b=choice(a)
+    b.onclick=()=>{
+      const y=$('dialog').scrollTop
+      take(a)
+      character(tab)
+      $('dialog').scrollTop=y
+    }
+    return b
+  }
+  const skills=el('div','stats')
+  for(const k of game.skills){
+    const rank=c.baseRank(k)
+    const bonus=c.rank(k)-rank
+    skills.append(row(cap(k)+' '+rank+(bonus?' + '+bonus:''),sub(rank===10?'Master':s.xp[k]+'/'+((rank+1)**2)+' XP')))
+  }
+  const stats=section('Skills',skills)
+  const effects=statsText(game.bonuses(s))
+  if(effects)stats.append(para(effects))
+  if(tab==='Equipment'){
+    for(const slot of game.slots){
+      const group=section(cap(slot)), options=el('div','options')
+      const available=Object.keys(s.bag).filter(k=>game.items[k]?.slot===slot)
+      if(!available.length){group.replaceChildren(sub(cap(slot)+' · Empty'))}
+      else{
+        for(const k of available){
+          const a=equipment(k)
+          if(!a)continue
+          const b=act(a)
+          b.title=game.items[k].desc
+          if(c.wears(k))b.classList.add('equipped')
+          options.append(b)
+        }
+        group.append(options)
+      }
+      body.append(group)
+    }
+  }else{
+    const actions=current.actions.filter(a=>a.group==='Training')
+    body.append(para('Ranks rise through practice. Equipment adds to your rank up to 10. Training uses your learned rank.'))
+    if(actions.length)body.append(el('div','options',...actions.map(act)))
+  }
+  dialog('Character',stats,nav,body)
 }
 function swap(s){
   if(!confirm('Replace current progress? Save a copy first if you want to keep it.'))return

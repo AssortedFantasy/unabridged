@@ -61,6 +61,18 @@ const goods = {
   key:   ['Brass key', 'The hedge knight left this little key in your keeping.'],
 }
 const items = Object.fromEntries(Object.entries(goods).map(([id, [name, desc]]) => [id, {name, desc}]))
+const properties={
+  coin:'currency silver',bread:'food grain ration',fish:'food fish bait meat',herb:'herb medicine leaf plant',
+  wood:'material wood timber fuel stick',ore:'material ore mineral iron',salt:'material salt mineral spice',
+  rope:'material rope cord fiber',cloth:'material cloth textile linen fiber',oil:'oil fuel',ink:'ink dye pigment',
+  iron:'material iron metal',gem:'material gem crystal jewel luxury',knife:'knife blade tool',key:'key brass'
+}
+for(const [id,i] of Object.entries(items)){
+  i.tags=properties[id]; i.value=goods[id][2]
+}
+Object.assign(items.knife,{slot:'hand',traits:{blade:1}})
+Object.assign(items.rope,{slot:'tool',traits:{haul:1}})
+Object.assign(items.key,{slot:'charm',traits:{luck:1}})
 
 function trade(c, add) {
   for (const [id, [name, , price]] of Object.entries(goods)) {

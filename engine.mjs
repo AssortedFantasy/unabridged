@@ -1,5 +1,6 @@
 // Single source of rules for the browser and the replay tools. No I/O, no wall clock.
 const skills = ['blade','lore','craft','guile','wild','heart']
+const slots=['head','body','hand','offhand','feet','charm','tool','back','mount']
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
 function assert(ok, message) { if (!ok) throw new Error(message) }
 function amount(n, min = 0) {
@@ -22,7 +23,20 @@ export function createGame(modules) {
       define(places,key,{...p, links:[...new Set(p.links || [])]})
       providers[key] = m.id
     }
-    for (const [key,i] of Object.entries(m.items || {})) define(items,key,i)
+    for (const [key,i] of Object.entries(m.items || {})) define(items,key,{...i})
+  }
+  // Materials are indexed once. No linear scans through the entire catalogue on a turn.
+  const tags = value => Array.isArray(value)?value:(value||'').split(/\s+/).filter(Boolean)
+  for (const m of modules) for(const [id,extra] of Object.entries(m.enrich||{})) {
+    const i=items[id]
+    if(!i)continue
+    i.tags=[...tags(i.tags),...tags(extra.tags)]
+    i.slot??=extra.slot; i.value??=extra.value
+    if(extra.traits)i.traits={...extra.traits,...i.traits}
+  }
+  for(const [id,i] of Object.entries(items)){
+    i.tags=[...new Set(tags(i.tags))]
+    if(i.slot)assert(slots.includes(i.slot),'Bad gear slot '+i.slot+' on '+id)
   }
   const place = id => lookup(places,id,'location')
   const item = id => lookup(items,id,'item')
@@ -34,13 +48,34 @@ export function createGame(modules) {
     const s = {
       version:1, seed:seed>>>0, rng:seed>>>0, at:'inn', hour:8, hp:20, maxHp:20,
       bag:{coin:12,bread:2,knife:1,key:1}, xp:Object.fromEntries(skills.map(k=>[k,0])),
-      flags:{}, marks:{}, seen:{inn:1}, log:[], turns:0
+      flags:{}, marks:{}, seen:{inn:1}, log:[], turns:0, gear:{}
     }
     for (const m of modules) s.flags[m.id] = m.init?.() ?? {}
     s.log.push({hour:8,text:'The hedge knight died in the night. By breakfast both boots had walked off, the cloak had slipped under the door and the sword was halfway up the stairs.\n\nThe only thing willing to be inherited was a little brass key. It sits in your palm, warm as a bird.'})
     return s
   }
 
+  const sources=modules.filter(m=>m.bonuses)
+  const cached=new WeakMap()
+  function bonuses(s){
+    if(cached.has(s))return cached.get(s)
+    const out=Object.create(null)
+    function include(stats){
+      if(stats)for(const k of Object.keys(stats)){
+        assert(Number.isFinite(stats[k]),'Invalid trait '+k)
+        out[k]=(out[k]||0)+stats[k]
+      }
+    }
+    for(const id of Object.values(s.gear))if(s.bag[id])include(item(id).traits)
+    for(const m of sources) include(m.bonuses(context(s,m.id)))
+    cached.set(s,out)
+    return out
+  }
+  function refresh(s){
+    cached.delete(s)
+    s.maxHp=20+Math.max(0,Math.min(40,Math.floor(bonuses(s).vigor||0)))
+    s.hp=Math.min(s.hp,s.maxHp)
+  }
   function context(s,id) {
     const f = lookup(s.flags,id,'adventure')
     function count(k) { item(k); return s.bag[k] || 0 }
@@ -57,9 +92,13 @@ export function createGame(modules) {
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
       return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * n)
     }
-    function rank(skill) { return Math.min(10,Math.floor(Math.sqrt(lookup(s.xp,skill,'skill')))) }
+    function baseRank(skill) { return Math.min(10,Math.floor(Math.sqrt(lookup(s.xp,skill,'skill')))) }
+    function trait(k){return bonuses(s)[k]||0}
+    function rank(skill){return Math.max(0,Math.min(10,baseRank(skill)+trait(skill)))}
     return {
-      state:s, f, place, item, log, rand, rank, count,
+      state:s, f, place, item, items, log, rand, rank, baseRank, trait, count,
+      tagged:tag=>Object.keys(s.bag).filter(k=>items[k]?.tags.includes(tag)),
+      wears:k=>!!s.bag[k] && Object.values(s.gear).includes(k),
       get at(){return s.at}, get hour(){return s.hour}, get day(){return 1+Math.floor(s.hour/24)},
       get time(){return s.hour%24}, get hp(){return s.hp}, get maxHp(){return s.maxHp},
       pick:xs=>xs[rand(xs.length)], has:(k,n=1)=>count(k)>=n,
@@ -68,14 +107,18 @@ export function createGame(modules) {
         const rest = count(k)-amount(n)
         assert(rest>=0,'Insufficient ' + k + ' in ' + id)
         if (rest) s.bag[k]=rest
-        else delete s.bag[k]
+        else {
+          delete s.bag[k]
+          const slot=items[k].slot
+          if(slot && s.gear[slot]===k){delete s.gear[slot]; cached.delete(s)}
+        }
       },
       heal(n) { s.hp=Math.min(s.maxHp,s.hp+amount(n)) },
-      hurt(n) { s.hp=Math.max(0,s.hp-amount(n)) },
+      hurt(n) { s.hp=Math.max(0,s.hp-Math.max(0,amount(n)-Math.min(5,Math.max(0,Math.floor(trait('guard')))))) },
       xp(k,n=1) {
-        const was = rank(k)
+        const was = baseRank(k)
         s.xp[k] = amount(s.xp[k]+amount(n))
-        if (rank(k)>was) log(k[0].toUpperCase()+k.slice(1)+' reached rank '+rank(k)+'.')
+        if (baseRank(k)>was) log(k[0].toUpperCase()+k.slice(1)+' reached rank '+baseRank(k)+'.')
       },
       done:key=>Object.hasOwn(s.marks,key),
       mark(key,title) {
@@ -125,6 +168,18 @@ export function createGame(modules) {
       const c = context(s,m.id)
       m.actions?.(c,bind(m,c))
     }
+    for(const k of Object.keys(s.bag)){
+      const i=items[k]
+      if(!i?.slot)continue
+      const on=s.gear[i.slot]===k
+      const hint=Object.entries(i.traits||{}).map(([key,n])=>(n>0?'+':'')+n+' '+key).join(' · ')
+      add((on?'remove:':'wear:')+k,(on?'Remove ':'Equip ')+i.name,
+        {group:'Equipment',hours:0,hint},()=>{
+          if(on)delete s.gear[i.slot]
+          else s.gear[i.slot]=k
+          core.log((on?'You put away ':'You equip ')+i.name+'.')
+        })
+    }
     add('rest','Rest',{hours:8,group:'Essentials',hint:'Recover all health.'},()=>{
       core.heal(s.maxHp)
       core.log('Eight hours pass. You wake with your strength restored.')
@@ -148,6 +203,7 @@ export function createGame(modules) {
     for (const [k,n] of Object.entries(a.cost)) c.take(k,n)
     s.turns++
     callbacks.get(id)()
+    refresh(s)
     tick(s,a.hours)
     for (const m of reactions) m.after(context(s,m.id),a,state)
     if (s.hp<=0) {
@@ -161,6 +217,7 @@ export function createGame(modules) {
       s.hp=Math.max(1,s.hp)
       c.log('Someone got you home to the Fox and Firkin. Eight hours gone, '+loss+' coin lighter. You live.')
     }
+    if(sources.length)refresh(s)
     return s
   }
   function view(s) {
@@ -189,6 +246,9 @@ export function createGame(modules) {
     assert(s?.version===1,'Unrecognized save version')
     place(s.at)
     for (const k of ['bag','seen','flags','xp','marks']) assert(object(s[k]),'Invalid '+k)
+    s.gear??={}
+    assert(object(s.gear),'Invalid gear')
+    for(const [slot,k] of Object.entries(s.gear)) if(!s.bag[k]||items[k]?.slot!==slot) delete s.gear[slot]
     for (const k of ['hour','turns','seed','rng','hp','maxHp']) amount(s[k])
     assert(s.hp>0 && s.maxHp>=s.hp,'Invalid health')
     assert(Array.isArray(s.log) && s.log.every(l=>typeof l.text==='string' && Number.isSafeInteger(l.hour)),'Invalid history')
@@ -199,7 +259,8 @@ export function createGame(modules) {
       assert(object(f),'Invalid adventure '+m.id)
       for (const [k,v] of Object.entries(m.init?.() ?? {})) if (!Object.hasOwn(f,k)) f[k]=v
     }
+    refresh(s)
     return s
   }
-  return {fresh,save,load,context,actions,act,view,places,items,skills,modules}
+  return {fresh,save,load,context,actions,act,view,places,items,skills,slots,modules,bonuses}
 }
