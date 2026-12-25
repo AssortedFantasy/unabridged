@@ -90,6 +90,12 @@ function stove(c,add){
       f[key]+=n;c.log('You add '+n+' '+nouns[key]+' to the mess stores.')
     })
   }
+  for(const [tag,key,n] of [['coal','blocks',5],['copper','scrap',4],['steel','scrap',5]]){
+    const id=c.tagged(tag).find(x=>!c.item(x).slot)
+    if(id)add('stock'+tag,'Use '+c.item(id).name,{group:'From your pack',cost:{[id]:1},hours:0,hint:'Add '+n+' '+nouns[key]+'.'},()=>{
+      f[key]+=n;c.log('The mess accepts the whole parcel. You put '+n+' '+nouns[key]+' aside for later.')
+    })
+  }
   add('turn','Finish this watch',{hours:6-f.hour,group:'Stores',hint:'Let the crew work. Check the forecast and the next bill above.'},()=>{
     c.log('You lie down on your back with one hand on the deck. Even fast in the ice she has a little motion left.')
   })
@@ -151,8 +157,8 @@ function crew(c,add) {
       c.log('The bunk nearest the fire is the only one with a dry mattress.')
     })
   }
-  if(h.talk<3) add('talk','Stay for a story',{group,hint:'First conversation builds trust.'},()=>{
-    if(!h.talk)trust(f,k)
+  if(h.talk<3) add('talk','Stay for a story',{group,hint:'First conversation gives 1 trust, or 2 at heart rank 3.'},()=>{
+    if(!h.talk)trust(f,k,c.rank('heart')>=3?2:1)
     c.log(hands[k].talks[h.talk++]);c.xp('heart')
   })
   if(h.tired||h.trust<1) add('tea','Share your dinner',{group,hint:'2 food. Clear fatigue, restore low trust.',disabled:f.grub<2?'Need two servings':''},()=>{

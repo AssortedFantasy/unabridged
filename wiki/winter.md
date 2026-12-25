@@ -1,0 +1,45 @@
+# The Last Fire of the Oatcake
+
+From the Windward Steps go to the Pale Reach and the Herring Stairs. Pick a job on the tower packet. The engine room brings extra fuel and scrap, the pantry food and sailcloth, and carrying the horizon glass saves you building it later.
+
+## Play
+
+Survive twenty-four six-hour watches until dawn, or repair the lifeboat and find a channel sooner. Only time at camp and out on the ice counts. At camp **Follow the beam out** pauses the polar clock and returns to the stairs. You can shop or adventure elsewhere and come back.
+
+At each watch change the crew work, the camp pays heat against the weather, and the automatic stove burns blocks to reach its target. On even watches you also need one serving per awake person including you. Check the next bill before leaving or resting. A shortage puts one person in amber sleep. If you’re alone it costs health.
+
+- **Stove & stores** lets you fish, salvage and stoke immediately. Set a high target before an expedition. A tight damper burns hotter, but sweep it before the third automatic block costs you three heat.
+- **Workshop** lets you bank snow against the hull for free. The tide trap protects the catch in gales. The quilt saves another heat per watch. Strip ribs early for scrap and sailcloth before the woodcutters use them up.
+- **Watch bill** shows who will rest. Hands work three shifts, then sit one out. Stagger breaks with bunk duty. Select a name for jobs, stories and treatment. The first story adds trust, twice as much with heart 3. At −2 a hand strikes. Share dinner, or use a high stove and quilt while they sleep. Wake a sleeper for six heat and two food, less with firebricks or an herb.
+- **Mess meeting** handles petitions, relief and charters. Hear the petition to open choices. You can delay a vote while gathering evidence.
+
+### Sledge travel
+
+On the Sledge party screen, choose how much heat to draw when leaving. Pack a block for four extra warmth and food for the dogs. Companions leave their jobs while away. Bell adds three warmth, Noll guides through winds, Rem sees through clouds and Oss saves materials. Warmth gear of at least two or the sealskin coat helps every crossing. Mark both ends of a route to cut the cost.
+
+The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. If stranded, follow the rescue line from anywhere. Your load stays where you left it. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
+
+### Observations
+
+Build the horizon glass, or bring it aboard. Take a bearing for each star from both Split Tooth and the Gulf. Subtract each recorded turn from the corresponding bearing, adding twelve for a negative result. Aim at the midpoint of the shorter arc on a dial numbered zero to eleven. Get Rem’s confidence for help. A flake of old sky from the forest makes a prism that cuts through cloud.
+
+## Connections
+
+Coal, copper and steel supply the stove and workshop. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
+
+## Spoilers
+
+### Bring everyone through
+
+One reliable start is the horizon glass, both starting loaves donated, a snow wall and a tide trap. With the original duty roster left in place at camp, you can wait out the night. Avoid even voluntary amber sleep for the farthing sun, worth two extra warmth on every trip.
+
+For early sailing, complete all three lifeboat jobs, scout the Gulf at flood or with Noll, or restore the lamp. Gain two signatures by talking privately to awake hands. After dawn you can call the ferry without repairs. Either way, wake all four. A permanent station is also possible after dawn with the lamp, two aligned stars and three signatures. Both forms of relief end food and heat bills.
+
+Find the sounding book on Split Tooth before the chart hearing, or amend the record later. Hear Noll’s confidence for another peaceful solution. Bring two food to the Yard to recruit the dogs, then let Sunday lead for tracking gear. At the Gulf, catch the whale line and try **Haul hard, Take a turn, Pay out, Brace, Brace, Haul hard, Pay out, Take a turn**. Return to the Garden for black bees. Plant a Garden cutting in the forest for another way to read the dial.
+
+### The other fires
+
+- **Red Ladle, 11.** Send two coals, or one after feeding the visitors at the meeting. Open the letter and write back. At the tower restore the lamp with four warmth and a scrap or Oss. Pack two servings for the baby. Take the baby to the Gulf for a landing, then meet the family at the mess table after opening the packet route.
+- **The Mill, 4.** From the original settings advance the first vane twice and the third three times. Rem can now teach the children if she trusts you. Their moth scale opens a flight to the Blue Stair.
+- **Buried Seed, 8.** Copy the three shutters shown in the memory. Carry the travelling flame to the restored tower. Return to the Seed for the origin of the lamps.
+- **The fourth line.** Align all three stars and send twelve heat in total. Open the roof in the observatory. Light the beam with another twelve heat, or six if Rem gave the name to the stove. Use the small hard sun at the Pale Reach each day for two oil and six health.

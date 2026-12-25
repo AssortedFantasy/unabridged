@@ -1,0 +1,19 @@
+const dock=['go:green','go:market','go:pass','go:high','go:frost','go:winterJetty']
+const w=text=>text.split(' ').map(x=>'winter:'+x)
+const open=[dock,w('light givebread givebread pageyard makewall maketrap')]
+const night=[open,Array(18).fill('rest')]
+const circuit=[dock,w('light givebread givebread pageice pack12 loadgrub loadgrub inviterem toYard dogs toGulf lookred lookmill lookseed toSill chip toTooth lookred lookmill lookseed sound rope pageyard prism pagestars starred set11 starmill set4 starseed set8')]
+const mirror=[circuit,Array.from({length:3},(_,i)=>c=>'winter:shutter'+c.f.patterns[i]),w('starmill vane0 vane0 vane2 vane2 vane2')]
+const stoke=c=>c.f.heat<20?'winter:stoke':'winter:line'
+const kitchen=[mirror,w('pagehearth'),stoke,stoke,stoke,w('pagestars starred send send letter note starmill send send pagehearth'),stoke,stoke,stoke,w('pagestars roof first')]
+const keeper=[kitchen,w('pagehearth'),stoke,stoke,stoke,w('pageice loadgrub loadgrub inviteoss toGarden crop toTower keeper wick woman nurse toCamp')]
+export const tests=[
+  {name:'Open the new station',steps:[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')],check:c=>c.done('winter:station')&&c.done('winter:family')&&c.has('winterSeal')},
+  {name:'Meet yourself at the wreck',steps:kitchen,check:c=>c.has('winterSun')&&c.has('winterReceipt')},
+  {name:'Return the keeper and the baby',steps:[keeper,w('stoke pageice pack6 toYard toGulf landing')],check:c=>c.done('winter:landing')&&c.done('winter:woman')},
+  {name:'Down to the last serving',steps:[night,w('pagetable launch leave packet')],check:c=>c.done('winter:unbroken')&&c.at==='coast'&&c.has('winterPin')},
+  {name:'Solve the three sight pairs',steps:mirror,check:c=>c.done('winter:three')&&c.has('winterFlame')&&c.done('winter:mill')},
+  {name:'Whale and bees',steps:[dock,w('pantry pageice invitebell pack12 toYard toGulf throw pull hand give hold hold pull give hand rope stoke pageice pack6 toGarden bee rope leave')],check:c=>c.done('winter:breath')&&c.has('winterHoney',2)},
+  {name:'Emergency sleep and recovery',steps:[dock,w('coal ovenoff'),'rest','rest','rest','rest',w('ovenhigh stoke stoke pagecrew seerem wake')],check:c=>!c.f.crew.rem.still&&c.f.restored===1},
+  {name:'Letters in lemon juice',steps:[dock,w('coal pagecrew seenoll talk secret pageyard makewall boat boat boat pagetable hear voteadmit pagehearth stoke stoke pageice invitenoll pack12 toYard toGulf sail toCamp pagecrew seerem talk pagetable launch')],check:c=>c.done('winter:night')},
+]

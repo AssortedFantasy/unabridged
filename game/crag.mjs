@@ -227,14 +227,16 @@ function climbs(c,add) {
       const sinceThaw=(c.hour+Number(slow)+f.shift+12)%18
       const melted=same && t==='ice' && (sinceThaw<3 || c.hour+Number(slow)-trail.when>=sinceThaw)
       const grade=g+(down?d:0)+(melted?1:same?-1:0)
-      const gear=(t==='ice'?(f.end==='spring'?1:f.end==='well'?-1:0):0)+Number(t==='ice'&&c.has('cragLace'))+Number(i>=6&&c.has('cragPlumb'))+Number(i<4&&c.has('cragBook'))
+      const kit=Number((t==='ice'&&c.trait('warmth')>=2)||(t==='rock'&&c.trait('dig')>=2)||(t==='air'&&c.trait('focus')>=2))
+      const rapport=Number(k!=='you'&&f.trust.includes(k)&&c.rank('heart')>=4)
+      const gear=kit+rapport+(t==='ice'?(f.end==='spring'?1:f.end==='well'?-1:0):0)+Number(t==='ice'&&c.has('cragLace'))+Number(i>=6&&c.has('cragPlumb'))+Number(i<4&&c.has('cragBook'))
       const weight=haul?0:drag(f)
       const bonus=haul?help.length:(slow||fix?2:0)
       const need=grade+w[columns[t]]+weight-rating(c,k,t)-bonus-gear
       const odds=Math.min(6,Math.max(0,7-need))
       const cost=slow?2:1
       const disabled=stamina(f,k)<cost?'Change leaders or recover':fix&&line?'One rope per pitch':fix&&!f.iron?'Out of irons':haul&&help.some(x=>stamina(f,x)<2)?'Helpers need 2 stamina each':''
-      const hint=(melted?'Your steps melted (+1). ':same?'Retrace your line (−1). ':'')+'Grade '+grade+' '+t+' · '+w[0]+' '+signed(w[columns[t]])+' · pack +'+weight+' vs '+names(k)+' '+rating(c,k,t)+' + technique '+bonus+' + gear '+gear+'. '+cost+' stamina.'+(odds<6?' Roll '+need+' or more on a six-sided die.':'')
+      const hint=(melted?'Your steps melted (+1). ':same?'Retrace your line (−1). ':'')+'Grade '+grade+' '+t+' · '+w[0]+' '+signed(w[columns[t]])+' · pack +'+weight+' vs '+names(k)+' '+rating(c,k,t)+' + technique '+bonus+' + kit & trust '+gear+'. '+cost+' stamina.'+(odds<6?' Roll '+need+' or more on a six-sided die.':'')
       add(dir+j,name+' · '+odds+'/6',{group,hint,disabled,hours:slow?2:1},()=>{
         fatigue(f,k,cost)
         if (haul) help.forEach(x=>fatigue(f,x,2))
@@ -324,6 +326,10 @@ function bivouac(c,add) {
   })
   if (load(f)<12 && c.has('iron')) add('forge','File a new piton',{group,cost:{iron:1}},()=>{
     f.iron++; c.log('You sharpen one end, crook the other and put it on the rack.')
+  })
+  const steel=c.tagged('steel').find(id=>!c.item(id).slot)
+  if (steel&&load(f)<=10) add('steel','Forge two steel pitons',{group,cost:{[steel]:1},hours:c.rank('craft')>=3?1:2},()=>{
+    f.iron+=2;c.log('Two long slivers with a slight spring to them. In a pinch you could drive one through the eye of the other.')
   })
   if (h>0 && h<8) {
     for (const kind of ['food','iron']) {
@@ -451,7 +457,7 @@ function hut(c,add) {
   add('out','Tie in below Mount Tod',{group,hours:0,disabled:f.team.length!==3?'Choose two partners':'',hint:'Eight pitches up, eight down. The hut lends eight supplies per attempt. Technique resets after each pitch.'},()=>{
     reset(f); f.lead=f.team[1]; f.start=c.hour; f.active=true; f.supply=false; f.linen=false
     c.move('crag0')
-    c.log('You count the knots in the rope, all three of you, separately. '+names(f.lead)+' will take the first lead.\n\nChoose a technique, then a route. Six in six is sure. Steady hands matter below three stamina. Rock rewards craft, ice rewards wild skill, air rewards guile. For every three supplies over five, add one difficulty. Ordinary rest heals health. Camp to restore stamina.')
+    c.log('You count the knots in the rope, all three of you, separately. '+names(f.lead)+' will take the first lead.\n\nChoose a technique, then a route. Six in six is sure. Steady hands matter below three stamina. Rock rewards craft, ice rewards wild skill, air rewards guile. For every three supplies over five, add one difficulty. For another point use warmth 2 on ice, dig 2 on rock or focus 2 in air. At heart 4 trusted partners gain a point too. Camp to restore stamina.')
   })
 }
 const places={cragHut:{name:stops[0][0],desc:stops[0][1],links:['high']}}
@@ -466,12 +472,13 @@ const fixed=Array(8).fill('crag:downrope')
 const tour=[opening,run('leadpip stancepiton up1 map stancepiton up0 map leadvel stancepiton up0 map school stancepiton up1 map soup camp stashfood takefood plate leadpip stancepiton up0 map stancepiton up1 map stancepiton up1 map leadvel stancepiton up0 map council mail'),fixed]
 export default {
   id:'crag',title:'Mount Tod',
+  guide:{at:'high',text:'At Broom Hut, choose two rope partners. Climb eight pitches and find your own way down.'},
   places,
   items:{
-    cragLace:{name:'Tod braid',desc:'The laces of a returning party. +1 on ice at Mount Tod.'},
-    cragPlumb:{name:'Double plummet',desc:'It points in two directions at once. +1 on the last two pitches of Mount Tod.'},
-    cragBook:{name:'Week’s field book',desc:'Four very good maps of lower Tod. +1 on the first four pitches.'},
-    cragPearl:{name:'Glass loach pearl',desc:'A little stone the fish grows round the first grain of sand it ever swallowed. Pip’s people use these for windows.'},
+    cragLace:{name:'Tod braid',tags:'rope charm',slot:'charm',traits:{warmth:2},desc:'The laces of a returning party. +1 on ice at Mount Tod.'},
+    cragPlumb:{name:'Double plummet',tags:'tool survey',slot:'tool',traits:{focus:2,sight:1},desc:'It points in two directions at once. +1 on the last two pitches of Mount Tod.'},
+    cragBook:{name:'Week’s field book',tags:'book map',slot:'offhand',traits:{sight:2},desc:'Four very good maps of lower Tod. +1 on the first four pitches.'},
+    cragPearl:{name:'Glass loach pearl',tags:'pearl gem white',value:4,desc:'A little stone the fish grows round the first grain of sand it ever swallowed. Pip’s people use these for windows.'},
   },
   init:()=>({path:[],team:['you'],lead:'you',food:4,iron:4,mail:false,injury:[],energy:{you:5},trust:[],style:'free',top:false,active:false,lines:{},cache:{},talk:{},meals:0,climbed:[],goal:'',bearings:[],plates:[],paid:[],posts:0,start:0,shift:0,end:'',fall:null,catchDay:0}),
   scene(c){
