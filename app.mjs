@@ -1,7 +1,9 @@
 import { createGame } from './engine.mjs'
 import modules from './world.mjs'
+import { catalog } from './catalog.mjs'
 
 const game=createGame(modules)
+const adventures=catalog(game)
 const $ = id=>document.getElementById(id)
 function el(tag,cls,...children) {
   const n=document.createElement(tag)
@@ -74,16 +76,21 @@ function changes(a,b) {
   for(const [k,m] of Object.entries(b.marks))if(!a.marks[k])out.push(m.title)
   return out.join(' · ')
 }
-function take(a){
+function take(a,path){
   try {
-    const next=game.act(state,a.id)
-    // Keep just the new event in the reading pane, even after history fills up.
-    const prior=state.log.at(-1)
-    const i=next.log.findLastIndex(l=>l.hour===prior?.hour && l.text===prior?.text)
-    let start=state.log.length
-    if(next.log.length>=80)start=i+1
-    if(start>=next.log.length && !a.id.startsWith('go:') && i>=0)start=i
-    next.last={start,delta:changes(state,next)}
+    let next=state
+    if(path){
+      for(const at of path) {
+        next=game.act(next,'go:'+at)
+        if(next.at!==at || next.hp<state.hp)break
+      }
+    } else next=game.act(state,a.id)
+    const start=next.log.findIndex(l=>l.turn>state.turns)
+    next.last={start:start<0?next.log.length:start,delta:changes(state,next)}
+    if(a?.id.includes(':')) {
+      const module=a.id.split(':')[0]
+      next.recent=[module,...(state.recent||[]).filter(x=>x!==module)].slice(0,16)
+    }
     const view=game.view(next)
     trail.push(game.save(state))
     if(trail.length>40)trail.shift()
@@ -91,7 +98,7 @@ function take(a){
     store()
     paint()
     window.scrollTo(0,0)
-  }catch(e){$('error').textContent='Could not complete “'+a.label+'”. '+e.message}
+  }catch(e){$('error').textContent='Could not complete “'+(a?.label||'Travel')+'”. '+e.message}
 }
 function paint(){
   if(!blocked && persistent)$('error').textContent=''
@@ -129,9 +136,13 @@ function showPanel() {
   const p=$('panel'),s=state
   p.replaceChildren()
   if(panel==='Journal'){
-    for(const j of current.journal) p.append(section(j.title,para(j.text)))
+    const rank=id=>s.recent?.includes(id)?s.recent.indexOf(id):100
+    const notes=[...current.journal].sort((a,b)=>rank(a.id)-rank(b.id))
+    const extra=el('details','',el('summary','','Other leads · '+(notes.length-4)))
+    notes.forEach((j,i)=>(i<4?p:extra).append(section(j.title,para(j.text))))
+    if(notes.length>4)p.append(extra)
     const marks=Object.values(s.marks).reverse()
-    if(marks.length) p.append(section('Deeds · '+marks.length,...marks.map(m=>para(m.title+' · Day '+(1+Math.floor(m.hour/24))))))
+    if(marks.length) p.append(el('details','',el('summary','','Deeds · '+marks.length),...marks.map(m=>para(m.title+' · Day '+(1+Math.floor(m.hour/24))))))
     if(!p.childNodes.length)p.append(para('Your leads and deeds will be recorded here.'))
   } else if(panel==='Pack'){
     const c=game.context(s,'core')
@@ -147,9 +158,20 @@ function showPanel() {
   } else if(panel==='Map') renderMap(p)
   else for(const l of [...s.log].reverse())p.append(section(date(l.hour),para(l.text)))
 }
-function renderMap(p) {
+function paths() {
   const routes=new Map([[state.at,[]]])
   for(const [k,path] of routes)for(const dest of game.places[k].links)if(!routes.has(dest)) routes.set(dest,[...path,dest])
+  return routes
+}
+function travel(path){
+  const dest=game.places[path.at(-1)].name
+  return button('Walk to '+dest+' · '+path.length+'h',()=>{
+    $('dialog').close()
+    take(null,path)
+  })
+}
+function renderMap(p) {
+  const routes=paths()
   const search=el('input'), list=el('div')
   search.type='search'; search.placeholder='Find a place'; search.value=filter
   search.setAttribute('aria-label',search.placeholder)
@@ -162,8 +184,7 @@ function renderMap(p) {
       if(!path.length)list.append(line)
       else {
         const d=el('details','',el('summary','',name+' · '+path.length+'h'),para(path.map(id=>game.places[id].name).join(' → ')))
-        const a=current.actions.find(x=>x.id==='go:'+path[0])
-        if(a)d.append(button('Go to '+game.places[path[0]].name,()=>take(a)))
+        d.append(travel(path))
         list.append(d)
       }
     }
@@ -172,6 +193,34 @@ function renderMap(p) {
   search.oninput=()=>{filter=search.value; draw()}
   p.append(section(Object.keys(state.seen).length+' places visited',para('Public roads from here. Other routes open through local choices.')),search,list)
   draw()
+}
+$('guide').onclick=()=>{
+  const routes=paths(), list=el('div'), search=el('input')
+  search.type='search'; search.placeholder='Search adventures and places'
+  search.setAttribute('aria-label',search.placeholder)
+  const entries=adventures.map(a=>{
+    const distance=k=>routes.get(k)?.length??Infinity
+    const at=[...a.entries].sort((x,y)=>distance(x)-distance(y))[0]
+    return {...a,at,path:routes.get(at),steps:distance(at),name:game.places[at]?.name||''}
+  }).sort((x,y)=>x.steps-y.steps||x.title.localeCompare(y.title))
+  function draw(){
+    list.replaceChildren()
+    const words=search.value.trim().toLowerCase().split(/\s+/)
+    for(const a of entries) {
+      const haystack=[a.title,a.hook,a.name,a.id].join(' ').toLowerCase()
+      if(!words.every(w=>haystack.includes(w)))continue
+      const lead=section(a.title)
+      if(a.hook)lead.append(para(a.hook))
+      if(a.path?.length)lead.append(travel(a.path))
+      else if(a.name)lead.append(sub(a.path?'Here · '+a.name:'Start at '+a.name+' · no direct road from here'))
+      list.append(lead)
+    }
+    if(!list.childNodes.length)list.append(para('No matching adventures.'))
+  }
+  search.oninput=draw
+  dialog('Adventure guide',search,list)
+  draw()
+  search.focus()
 }
 function dialog(title,...body){
   $('dialog-title').textContent=title

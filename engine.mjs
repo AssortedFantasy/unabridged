@@ -46,7 +46,7 @@ export function createGame(modules) {
     function count(k) { item(k); return s.bag[k] || 0 }
     function log(text) {
       assert(typeof text === 'string' && text.trim(),'Missing narrative in ' + id)
-      s.log.push({hour:s.hour,text})
+      s.log.push({hour:s.hour,text,turn:s.turns})
       if (s.log.length > 80) s.log.splice(0,s.log.length-80)
     }
     function rand(n) {
@@ -146,8 +146,8 @@ export function createGame(modules) {
     assert(!a.disabled, id+' unavailable: '+a.disabled)
     const c = context(s,'core')
     for (const [k,n] of Object.entries(a.cost)) c.take(k,n)
-    callbacks.get(id)()
     s.turns++
+    callbacks.get(id)()
     tick(s,a.hours)
     for (const m of reactions) m.after(context(s,m.id),a,state)
     if (s.hp<=0) {
