@@ -32,10 +32,13 @@ const count=obj=>Object.keys(obj).length
 export const medals=f=>ladder.filter(k=>f.wins[k]).length
 export const proofs=f=>Object.keys(cards).filter(k=>f.wins[k]).length
 export const jobs=f=>Object.keys(services).filter(k=>f.wins[k]).length
+// A rehearsal earns the certificate. A household counts for wages once
+// its actual timetable has worked, even if the locker has since been emptied.
+const served=f=>Object.values(f.posts).filter(p=>p.met||p.earned).length
 export const readyPosts=f=>Object.keys(f.posts).filter(k=>f.posts[k].earned)
 function lineCopy(f,id){
   const p=factory(f,id)
-  return {id,p,s:rail(p),code:activeStrips(f)}
+  return {id,p,s:rail(p),code:f.s?.strips.map(strip=>strip.slice())??activeStrips(f)}
 }
 function hire(c,id){
   const f=c.f
@@ -86,7 +89,14 @@ export function tick(c,from,to){
     while(!s.finished)railStep(s,p,post.code)
     if(!railPass(s,p)){
       post.failed=true
+      delete f.repaired[id]
       c.log('News from '+papers[id][1]+'. The old timetable fails at '+c.place(papers[id][0]).name+'. Rehearse the repair on Eight Doors Lane.')
+      if(f.site==='street'&&f.id===id&&f.s){
+        // Never splice the new test onto the tail of the old rehearsal.
+        f.s=null
+        if(f.panel==='trace')f.panel=''
+        c.log('The reader rewinds for the changed timetable. Your strips are safe.')
+      }
     }else{
       const days=1+Math.floor((to-post.due)/24)
       post.earned=Math.min(3,post.earned+days)
@@ -126,7 +136,7 @@ export function outpost(c,add){
   }
 }
 export function officeView(f){
-  const bits=['Certificate cards '+proofs(f)+'/9','client jobs '+jobs(f)+'/5','bouts '+medals(f)+'/6','orders '+count(f.filled)+'/6']
+  const bits=['Certificate cards '+proofs(f)+'/9','rehearsals '+jobs(f)+'/5','households served '+served(f)+'/5','bouts '+medals(f)+'/6','orders '+count(f.filled)+'/6']
   const history=[
     f.archive&&'The sale of Dorr’s movements is on file.',
     f.speech&&'Wool can address the House.',
@@ -170,7 +180,7 @@ export function office(c,add,show){
     f.lake=true;c.move('under')
     c.log('The runner takes off its wheels and sits in the water with the axles exposed. “When you switched me off,” it says, “there used to be a light some way below.” You sit there a long time waiting for it to come on.')
   })
-  if(f.testimony&&!f.charter) add('charter','Negotiate wages for the line',{hours:4,disabled:!f.settled?'Settle the question of the old dies.':count(f.filled)<2?'Fill two different paid orders.':!f.free&&jobs(f)<3?'Seat an apprentice or serve three households.':'',
+  if(f.testimony&&!f.charter) add('charter','Negotiate wages for the line',{hours:4,disabled:!f.settled?'Settle the question of the old dies.':count(f.filled)<2?'Fill two different paid orders.':!f.free&&served(f)<3?'Seat an apprentice or complete a day’s service at three households ('+served(f)+'/3).':'',
     hint:'Full factory orders earn three extra silver after wages.'},()=>{
     f.charter=true;c.mark('charter','Made payday apply to every body');c.xp('heart',3)
     c.log('The first wages are accepted for filing by a little banking engine with a green shade. The second are refused. The banking engine has just discovered it has wages too and would like a word with its manager.')
@@ -215,8 +225,8 @@ export function crane(f,c,show){
 }
 export function authorize(c,add){
   const f=c.f,id=f.id,o=orders[id]
-  add('hire','Start a paid shift',{cost:o.fee,hours:0,group:'Order',disabled:f.shift?'Collect the previous shift first.':'',
-    hint:'Irrecoverable materials. Workers use your current strips and layout for up to 10h. Per delivery · '+o.rate+' × '+c.item(o.result).name+(o.wage?' + '+o.wage+' silver':'')+'.'},()=>{
+  add('hire',f.s?.pupil?'Start a paid shift with Wool’s strip':'Start a paid shift',{cost:o.fee,hours:0,group:'Order',disabled:f.shift?'Collect the previous shift first.':'',
+    hint:'Irrecoverable materials. Workers copy the strips on the bench and the layout for up to 10h.'+(f.s?.pupil?' Rewind to use your own strip A.':'')+' Per delivery · '+o.rate+' × '+c.item(o.result).name+(o.wage?' + '+o.wage+' silver':'')+'.'},()=>{
     hire(c,id);f.site='';f.s=null
   })
 }

@@ -23,9 +23,9 @@ Two bodies read sensors together. A gets first choice at a shared hopper or tool
 
 Arrange five tool heads on the Short Line by swapping pairs. **Fit** does one operation at the correct head. **Ring** frees a jam. Press hot work within four beats. The hopper and dock stay at 1 and 7.
 
-A paid shift charges the listed materials immediately and copies the strips and layout. You can leave, practice or edit while it works. Six beats pass per hour, up to ten hours. Collect the order back at the Short Line. Each finished piece pays, even below quota. The first full order of each kind earns five more silver.
+A paid shift charges the listed materials immediately and copies the strips and layout on the bench. After Wool tries a job, the shift uses Wool’s strip for A. Rewind first to use your own. You can leave, practice or edit while it works. Six beats pass per hour, up to ten hours. Collect the order back at the Short Line. Each finished piece pays, even below quota. The first full order of each kind earns five more silver.
 
-On Eight Doors Lane, rehearse a client’s request. A passing strip and a pocket dial let you place a runner at the client’s address. A changed schedule can require a repair. Pass the updated rehearsal, then refit the runner for free. Its locker holds three daily payments.
+On Eight Doors Lane, rehearse a client’s request. A passing strip and a pocket dial let you place a runner at the client’s address. A changed schedule can require a repair. The reader rewinds any practice run for that client when the news arrives. Pass the updated rehearsal, then refit the runner for free. Its locker holds three daily payments.
 
 | Client | Location | Daily payment |
 | --- | --- | --- |
@@ -77,4 +77,4 @@ Ask Tay about Wool after the first card. Find Dorr’s payroll and give Wool a v
 
 Have Wool pass a job with its own learned strip. Teaching the first successful carrier run and letting Wool try it after rewinding is enough. Seat the pupil with one blank reed and a split escapement. You can make both at the Short Line. Beating all six fighters or finishing all nine cards also awards an escapement.
 
-To win a wage charter, settle the old claim, meet two different paid quotas and either seat the pupil or help three households. Each future full order pays three more silver after wages.
+To win a wage charter, settle the old claim, meet two different paid quotas and either seat the pupil or complete a day’s service at each of three households. The House counts a household as soon as the first payment reaches its locker. Each future full order pays three more silver after wages.

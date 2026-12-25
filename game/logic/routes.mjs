@@ -33,9 +33,14 @@ const buy=['go:brass','go:spire','go:free','go:quay','go:market']
 
 const full=[...start.slice(0,2),'buy:ore','buy:ore','buy:wood',...start.slice(2),intro,go('teach back restart pupil leave why'),foundry]
 const split=[full,go('pair tools head0 head4 head1 head4 head2 head4 head3 head4 back orderheart hire watch settle')]
+const rescue=[yard,go('go:lgLane tryrescue'),add('x1&load:jump x3&!load:back '+team),go('run post')]
+const households=[split,go('orderdial hire watch settle go:lgYard go:lgLane trydoor'),add('stop:wait call:ring'),go('run post leave trywash'),make('stop:wait '+sort),go('run post leave trybeat'),make(bell),go('run post leave go:lgYard go:lgHouse book alphabet witness commons')]
 export default [
+  {name:'Wages after three working days',steps:[households,go('rest rest rest charter')],check:c=>c.done('logic:charter')&&!c.f.free&&Object.values(c.f.posts).every(p=>p.earned===1)},
   {name:'The second generation',steps:[split,go('go:lgYard go:lgLane trybeat'),make(bell),go('run leave go:lgYard go:lgHouse book alphabet witness akin freedom charter lake')],check:c=>c.done('logic:citizen')&&c.done('logic:charter')&&c.at==='under'},
-  {name:'An address changes',steps:[yard,go('go:lgLane tryrescue'),add('x1&load:jump x3&!load:back '+team),go('run post leave rest rest rest tryrescue'),make('call:ring two:wait x5&load:jump x7&!load:back pick:take give:give load:right yes:left'),go('run post leave rest rest rest')],check:c=>c.f.repaired.rescue&&c.f.posts.rescue.earned===1},
+  {name:'An address changes',steps:[rescue,go('leave rest rest rest tryrescue'),make('call:ring two:wait x5&load:jump x7&!load:back pick:take give:give load:right yes:left'),go('run post leave rest rest rest')],check:c=>c.f.repaired.rescue&&c.f.posts.rescue.earned===1},
+  {name:'The vents move during practice',steps:[rescue,go('restart five five five five step trace rest rest rest run')],check:c=>c.f.posts.rescue.failed&&!c.f.repaired.rescue&&c.f.s.scald>0},
+  {name:'Wool takes the shift',steps:[full.slice(0,-1),foundry.slice(0,2),go('run teach back edit samples patternclear yes close pupil hire watch settle')],check:c=>c.f.invoice.n===3&&c.f.filled.bar&&!c.f.racks[c.f.a].length},
   {name:'First day at Tay’s',steps:[lesson,go('trace back teach back restart pupil')],check:c=>c.f.apprentice&&c.f.wins.cradle.best===16},
   {name:'Wash and return',steps:[yard,go('trytwo'),make(sort),go('run leave go:lgLane trywash'),add('stop:wait'),go('run post leave rest rest rest go:lgYard'),buy,'go:green','logic:paywash'],check:c=>c.done('logic:wash')&&c.has('cloth',2)},
   {name:'Over the vents',steps:[yard,go('trysteam'),make('pick:take give:give load&badR:jump load:right badL:back yes:left'),go('run')],check:c=>c.f.wins.steam&&c.f.s.scald===0},
