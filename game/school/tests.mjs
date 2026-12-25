@@ -48,3 +48,14 @@ tests.push(
   {name:'The Gimlet survives censorship',steps:[door,sc('enter0 clubs press set2 publish hall'),easy(0),advance,sc('clubs press set1 publish hall'),easy(1),advance,sc('clubs press set1 set2 publish hall'),'go:vine','go:green','go:market','buy:ink','school:bills'],check:c=>c.has('scType')&&c.f.leads.includes('letter')&&c.f.press[1].includes('Suppressed')},
   {name:'perfect prank and potato duty',steps:[door,sc('enter0 clubs prank target2 shift rig0 hall'),easy(0),advance,sc('sleep clubs prank target2 rig0 hall')],check:c=>c.f.bond[2]===-1&&c.f.demerits===1&&c.f.extra===-2&&c.f.leads.includes('potato')}
 )
+const hearing=(route,favour,actions)=>[
+  door,sc('enter0 bell ring '+route+' hall'),all(0),advance,
+  sc('bell file copy0 copy1 cell '+favour+' hall'),easy(1),advance,sc('bell dawn '+actions)
+]
+const court=['go:vine','go:free','go:court',sc('service call0 call1 call2')]
+tests.push(
+  {name:'charter the house',steps:[hearing('key','chorus','passage2 plan1 plan0 compact'),court],check:c=>c.done('school:safe')&&c.has('scDeed')&&c.f.heard.length===3},
+  {name:'a cook, a printer and two people travelling under your name',steps:[hearing('wages','blank','forge0 forge1 forge2 open'),court],check:c=>c.done('school:open')&&c.f.night.alarm===3&&c.f.dockets.every(v=>v==='papers')},
+  {name:'a heavy wage packet',steps:[hearing('seal','divert','sign1 inspect dean'),court],check:c=>c.done('school:dean')&&c.f.dockets.every(v=>v==='duty')},
+  {name:'burn the debt after graduation',steps:[door,sc('enter2'),...[0,1,2].map(i=>[easy(i),advance]),sc('bell ring key file copy2 copy1 cell divert dawn inspect wreck'),court],check:c=>c.has('scAsh')&&c.f.dockets.every(v=>v==='released')}
+)
