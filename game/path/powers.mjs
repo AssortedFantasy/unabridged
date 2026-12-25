@@ -23,20 +23,21 @@ export function activate(c,add,job,r){
     job==='oath'&&f.promise?'Keep your promise first.':
     job==='ford'&&!water.includes(c.at)?'Try Orr Ferry or another landing.':''
   const cost=job==='bear'?{bread:2}:job==='hand'?{herb:1}:{}
-  const desc=hint+(job==='waste'?' Salvaged: '+(f.salvage.map(k=>c.item(k).name).join(', ')||'nothing yet')+'.':'')
+  const charges=({ward:6,wolf:4,folio:4,glass:5,clock:r>=6?4:3,barter:3,bear:9})[job]
+  const desc=hint+(job==='waste'?' Salvaged: '+(f.salvage.map(k=>c.item(k).name).join(', ')||'nothing yet')+'.':'')+
+    (charges&&f.charge?' Tops up to '+charges+' charges.':'')
   if(job==='oath'&&!disabled){
     for(const k of signs)add('swear'+k,'Pledge to '+k,{cost,hint,hours:0},()=>{
       f.promise=k;f.due=c.hour+12;c.log(prose)
     })
     return
   }
-  add('use',act,{cost,disabled,hint:desc,hours:0},()=>{
+  add('use',act,{cost,disabled:disabled||(charges&&f.charge>=charges&&job!=='barter'?'Use stored charges first.':''),hint:desc,hours:0},()=>{
     f.due=c.hour+12; c.log(prose)
+    // A factor may still want the impression of the seal in Good company.
+    if(charges){f.charge=Math.max(f.charge,charges);return}
     switch(job){
-      case 'ward':f.charge=6;break
-      case 'wolf':f.charge=4;break
       case 'edge':c.give('coin',15);f.contract=12;f.balance=15;break
-      case 'folio':f.charge=4;break
       case 'oracle':{
         const field=local(c), rare=['gem','iron','ink','oil']
         const k=c.time%4?field[c.time%3]:rare[Math.floor(c.time/4)%4]
@@ -44,10 +45,8 @@ export function activate(c,add,job,r){
         c.log('You find '+c.item(k).name.toLowerCase()+' where there should have been nothing.')
         break
       }
-      case 'glass':f.charge=5;break
       case 'waste':for(const k of f.salvage.splice(0,r>=9?10:5))c.give(k);break
       case 'join':c.give('wood',2);c.give('rope');break
-      case 'clock':f.charge=r>=6?4:3;break
       case 'palm':{
         const count=f.thefts[c.at]||0
         if(count>=(r>=6?2:1)){
@@ -58,28 +57,38 @@ export function activate(c,add,job,r){
         }
         f.thefts[c.at]=count+1;break
       }
-      case 'barter':f.charge=3;break
       case 'salt':f.packet={from:c.at,places:[],day:c.day};break
       case 'field':{
         c.give('bread');c.give('herb'); c.give('pathSeed',2)
         c.give(c.pick(local(c)))
         break
       }
-      case 'bear':f.charge=9;break
       case 'ford':for(const k of ['fish','fish','rope',c.pick(['oil','ink','iron','gem','cloth'])])c.give(k);break
       case 'hand':c.heal(c.maxHp);f.bandage+=3;if(r>=6)f.guard=c.hour+24;break
       case 'house':f.invites.push(c.at);c.heal(c.maxHp);c.give(c.pick(local(c)),3)
-        if(r>=6)f.charge=2
+        if(r>=6)f.charge+=2
         if(r>=9)c.give('coin',9)
     }
   })
-  if(job==='salt'&&f.packet&&inTown&&f.packet.from!==c.at&&f.packet.places.length){
-    const n=6+3*Math.min(12,f.packet.places.length)+(r>=6&&f.packet.day<c.day?8:0)
-    add('drop','Deliver for '+n+' coin',{hint:'Longer routes pay up to twelve distinct stops.',hours:0},()=>{
-      c.give('coin',n);if(r>=9)c.give('gem');f.packet=null
+}
+// The parcel survives changing calling. Only a practising smuggler earns
+// the overnight and gem bonuses. The first cry prompts the tin octopus
+// explanation in disgrace/clerk.mjs.
+export function delivery(c,add){
+  const f=c.f,p=f.packet
+  if(!p||!p.places.length||!town.includes(c.at)||p.from===c.at)return
+  const r=c.job==='salt'?c.baseRank('guile'):0
+  const n=6+3*Math.min(12,p.places.length)+(r>=6&&p.day<c.day?8:0)
+  add('drop','Deliver for '+n+' coin'+(r>=9?' and a gem':''),{hint:'Pay rises with the first twelve distinct stops.'+(r?'':' Only a practising smuggler earns bonuses.'),hours:0},()=>{
+    c.give('coin',n);if(r>=9)c.give('gem');f.packet=null
+    if(!r)c.log('“Thought you’d left us.” The porter takes the parcel with both hands. “We’ll settle up, then.”')
+    else if(!f.delivered){
+      f.delivered=true
       c.log('The package changes hands at a doorway. A moment later, from behind the locked door, you hear an infant crying.')
-    })
-  }
+    }else if(water.includes(c.at))c.log('They lower the parcel over the side on a line. Two careful tugs from below. You watch the knot come up untied.')
+    else if(p.day<c.day)c.log('A whole family is still up waiting. In the first room a little boy lies across three chairs, his ear against the door.')
+    else c.log('The woman signs your chit. From inside the parcel comes the scratch of a second pen.')
+  })
 }
 export function modify(c){
   const f=c.f,k=f.job
@@ -136,7 +145,7 @@ export function after(c,a,prev){
     }
   }
   if(a.trained===job&&f.charge>0) f.charge--
-  if(f.packet&&road&&!f.packet.places.includes(c.at))f.packet.places.push(c.at)
+  if(f.packet&&road&&c.at!==f.packet.from&&f.packet.places.length<12&&!f.packet.places.includes(c.at))f.packet.places.push(c.at)
   if(job==='wolf'&&first&&r>=6) {
     if(++f.newPlaces%3===0)pay(2)
     if(r>=9)f.charge=Math.min(6,f.charge+1)

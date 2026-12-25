@@ -1,7 +1,7 @@
 // Learned ranks unlock professions, external boosts cannot unlock their own source.
 // path:past, path:master. Techniques stay in Character → Training.
 import {past,trees,trades} from './path/trades.mjs'
-import {modify,after,activate} from './path/powers.mjs'
+import {modify,after,activate,delivery} from './path/powers.mjs'
 const goods={
   pathSickle:['Reaping hook','hand','blade tool',{wild:1,craft:1}],
   pathCalipers:['Brass calipers','tool','tool brass',{focus:2,craft:1}],
@@ -21,7 +21,7 @@ function join(c,job){
   const f=c.f
   f.job=job;f.menu='';f.charge=0
   const t=trades[job]
-  c.log('You take up the work of a '+t.name.toLowerCase()+'. Your time in the trade gives you '+describe(t.traits)+'.')
+  c.log('Your new calling is '+t.name.toLowerCase()+'. You gain '+describe(t.traits)+'.')
 }
 function options(c,add){
   const f=c.f,k=f.menu
@@ -52,10 +52,11 @@ function options(c,add){
     }
     return
   }
-  if(!f.past)button('past','Choose your past',{hint:'Remember a former life. Gain three starting ranks in a skill and an heirloom.'},()=>{f.menu='past'})
+  if(!f.past)button('past','Choose your past',{hint:'Gain an heirloom and 9 XP in one skill, enough for rank 3 from scratch.'},()=>{f.menu='past'})
   if(f.job){
     const t=trades[f.job],r=c.baseRank(t.skill)
     if(r>=3)activate(c,button,f.job,r)
+    delivery(c,button)
     if(f.contract)button('settle','Buy out the company contract',{cost:{coin:f.balance},hint:'Keep the pay from your next job. You can take another advance when the technique is ready.'},()=>{
       f.contract=0
       c.log('The clerk holds your receipt up to the light. He puts a line through your name and lets you draw the second one.')
@@ -71,7 +72,7 @@ function options(c,add){
 export default {
   id:'path',title:'Past lives and callings',items,
   guide:{at:'inn',text:'Choose a past and take up one of eighteen trades in Character, under Training. You can do this anywhere.'},
-  init:()=>({past:'',job:'',menu:'',due:0,change:0,charge:0,packet:null,promise:'',contract:0,balance:15,bandage:0,guard:0,
+  init:()=>({past:'',job:'',menu:'',due:0,change:0,charge:0,packet:null,delivered:false,promise:'',contract:0,balance:15,bandage:0,guard:0,
     roads:0,newPlaces:0,invites:[],thefts:{},salvage:[],find:0,paid:0,saved:0}),
   actions:options,modify,after,
   bonuses(c){
@@ -93,7 +94,7 @@ export default {
     }
     if(f.promise)a.push('Promised deed for '+f.promise+'.')
     if(f.contract)a.push('The company takes your earnings for '+f.contract+' more hours of paid work or '+f.balance+' coin, whichever comes first. This follows you if you change calling.')
-    if(f.packet)a.push('Parcel from '+c.place(f.packet.from).name+' · '+f.packet.places.length+' stops.')
+    if(f.packet)a.push('Parcel from '+c.place(f.packet.from).name+' · '+f.packet.places.length+' of 12 paid stops. '+(f.packet.places.length?'Deliver at another settlement.':'Take a public road to start the run.'))
     if(f.menu==='past')a.push('Pick one past. You can leave this decision for later.')
     else if(!f.job||f.menu)a.push('One calling at a time. Change after 12 hours. Changing clears stored charges and delays the new technique for at least 4 hours.')
     return a.join('\n')
@@ -119,6 +120,11 @@ export default {
       check:c=>c.f.charge===4&&c.has('oil',2)},
     {name:'carry the south parcel',steps:['path:past','path:pastcell','path:trainguile','path:takesalt','path:use','go:green','go:market','path:drop'],
       check:c=>!c.f.packet&&c.has('coin',25)},
+    {name:'finish a last run as an apprentice outrider',steps:['path:past','path:pastcell','path:trainguile','path:takesalt','path:use',
+      'go:green','helm','go:inn','rest','rest','path:trainblade','path:takewolf','go:green','go:market','path:drop'],
+      check:c=>!c.f.packet&&c.job==='wolf'&&c.count('coin')===25},
+    {name:'two households leave four meals',steps:['path:past','path:pastcourt','path:trainheart','path:takehouse','go:green',Array(14).fill('bake'),
+      'path:use','go:inn','rest','rest','path:use'],check:c=>c.f.charge===4},
     {name:'salvage',steps:['path:past','path:pastmill','path:traincraft','path:takewaste','go:green','go:market','sell:wood','path:use'],check:c=>c.has('wood')},
     {name:'new public roads',steps:['path:past','path:pastsiege','path:trainblade','path:takewolf','path:use','go:green','go:woods','go:fen','go:woods'],check:c=>c.hour===8&&c.f.charge===0},
     {name:'a hot stove',steps:['path:past','path:pastfield','path:trainwild','path:takebear','path:use','go:green'],check:c=>c.f.charge===8}

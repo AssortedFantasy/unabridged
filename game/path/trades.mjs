@@ -2,7 +2,7 @@
 // at 1, a technique at 3, a new way of doing existing work at 6 and a legacy at 9.
 export const trees={
  blade:[
-  ['ward','Shield-bearer',{guard:1,vigor:4},'Set a watch','Treat injuries on the next six timed moves. Regain 2 health after each.','An injury leaves you with a free strip of dressing. Use in Pack training.','You survive a mortal wound once per day at 5 health.',{guard:2},'You drive four stakes into the earth and string a single horsehair between them. When the first stake moves you feel it in your back teeth.'],
+  ['ward','Shield-bearer',{guard:1,vigor:4},'Set a watch','Treat injuries on the next six timed moves. Regain 2 health after each.','An injury leaves you with a free strip of dressing. Use it in Training.','You survive a mortal wound once per day at 5 health.',{guard:2},'You drive four stakes into the earth and string a single horsehair between them. When the first stake moves you feel it in your back teeth.'],
   ['wolf','Outrider',{speed:2,sight:1},'Ride hard','The next four public roads take no time.','Earn 2 coin for every third new place you reach.','Each journey to an unvisited place restores a use of Ride hard, up to six.',{speed:2,haul:2},'The world is full of little wasted distances, and you have been trained to cut them out without breaking stride.'],
   ['edge','Sword for hire',{might:3},'Take an advance','Take 15 coin against your next 12 hours of paid work. The company collects at most 15 coin. One contract at a time.','Your first injury of each day earns 6 coin in danger pay.','The company pays an extra gem on each new deed.',{blade:1,might:2},'A careful hand records which of your fingers are still present. You keep a copy. The money comes in a little wash-leather purse.']
  ],
