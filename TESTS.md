@@ -1,0 +1,11 @@
+# Replay checks
+
+Use `node check.mjs sail --only --brief` for fast iteration. This loads core, atlas, the named modules and their dependencies. It runs only the named modules’ tests. Add `--needs lists,fen` to include extra adventures or declare `needs: ['lists', 'fen']` on your module for every focused run. Dependencies are transitive. Keep module IDs identical to filenames without the extension.
+
+Use `node check.mjs sail` to replay against the shared world. During concurrent editing a named run may skip unfinished siblings with a warning. Run `node check.mjs` for the complete suite. Every replay compares uninterrupted play to a save and reload after each step.
+
+- Add `--test "name" --trace` to inspect one route or `--purity` to detect view mutations and inconsistent output.
+- Add `--coverage` to list visited places and observed action IDs. Unverified content may still be reachable.
+- Add `--timing` to separate module loading and game setup from replay time. Timings exclude Node startup.
+- Use `node check.mjs --explore --only --needs sail go:green go:market go:quay` to inspect state and action IDs after a route.
+- Run `node --test` for engine, save compatibility and tooling regressions.

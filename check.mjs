@@ -1,10 +1,14 @@
 // node check.mjs --help
 import { parseArgs, isDeepStrictEqual } from 'node:util'
 
-const help = `node check.mjs [module ...] [--test "name"] [--trace] [--coverage] [--purity]
+const help = `node check.mjs [module ...] [--only] [--test "name"] [--trace] [--coverage] [--purity]
 node check.mjs --explore [--seed 42] [go:green go:market buy:oil ...]
 
-Loads the entire world. Filters select the replays to run.
+Loads the entire world by default. Filters select the replays to run.
+  --only        Load core, atlas, named modules and their declared dependencies
+  --needs a,b   Include extra modules with --only (also works with --explore)
+  --brief       Omit coverage summary and lists of modules without tests
+  --timing      Print module count and elapsed time for setup and play
   --test NAME   Match a test name exactly
   --trace       Show action IDs, time, inventory and latest log entry
   --coverage    List visited places and exercised, unused and locked action IDs
@@ -115,6 +119,22 @@ function explore(game, steps, options) {
   if (error) throw Error(`Step ${step} ${action}: ${error.message}`)
 }
 
+// No directory scan. Sort by filename just like world.mjs so ticks run in the
+// same order. A Set extends its iteration to include dependencies added below.
+export async function loadSubset(ids, load = async id => (await import('./game/' + id + '.mjs')).default) {
+  const pending = new Set(['core', 'atlas', ...ids])
+  const loaded = new Map()
+  for (const id of pending) {
+    if (typeof id !== 'string' || !/^\w[\w-]*$/.test(id)) throw Error('Invalid module ID: ' + id)
+    const mod = await load(id)
+    if (mod?.id !== id) throw Error(`Expected module ${id} in game/${id}.mjs`)
+    if (!Array.isArray(mod.needs ?? [])) throw Error(id + '.needs must be an array of module IDs')
+    loaded.set(id + '.mjs', mod)
+    for (const dep of mod.needs ?? []) pending.add(dep)
+  }
+  return [...loaded.keys()].sort().map(k => loaded.get(k))
+}
+
 async function main() {
   const { positionals, values: options } = parseArgs({
     allowPositionals: true,
@@ -122,13 +142,22 @@ async function main() {
       trace: { type: 'boolean' }, coverage: { type: 'boolean' },
       purity: { type: 'boolean' }, explore: { type: 'boolean' },
       seed: { type: 'string' }, test: { type: 'string' },
+      only: { type: 'boolean' }, needs: { type: 'string' },
+      brief: { type: 'boolean' }, timing: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   })
   if (options.help) return console.log(help)
+  if (options.needs != null && !options.only) throw Error('Use --needs with --only')
+  if (options.only && !options.explore && !positionals.length) throw Error('Name the modules to test with --only')
+  const extra = options.needs?.split(',').map(id => id.trim()) ?? []
+  const start = performance.now()
   const { createGame } = await import('./engine.mjs')
-  const { default: modules } = await import('./world.mjs')
+  const modules = options.only
+    ? await loadSubset([...(options.explore ? [] : positionals), ...extra])
+    : (await import('./world.mjs')).default
   const game = createGame(modules)
+  const ready = performance.now()
   if (options.explore) return explore(game, positionals, options)
   if (options.seed != null) throw Error('Use --seed with --explore')
 
@@ -150,18 +179,26 @@ async function main() {
       const { error, state, step, action } = result
       const reason = error.message ?? String(error)
       if (options.trace) console.error(error.stack ?? error)
-      if (!failures.has(reason)) failures.set(reason, { count: 0, example:
-        `${id} "${test.name}" step ${step} (${action}) ${state ? summary(state) : ''}\n  node check.mjs ${id} --test ${JSON.stringify(test.name)}${options.purity ? ' --purity' : ''} --trace` })
+      if (!failures.has(reason)) {
+        const deps = [...new Set([...positionals, ...extra])].filter(other => other !== id)
+        let command = `node check.mjs ${id} --test ${JSON.stringify(test.name)}`
+        if (options.only) command += ' --only' + (deps.length ? ' --needs ' + deps.join(',') : '')
+        if (options.purity) command += ' --purity'
+        failures.set(reason, { count: 0, example:
+          `${id} "${test.name}" step ${step} (${action}) ${state ? summary(state) : ''}\n  ${command} --trace` })
+      }
       failures.get(reason).count++
     }
   }
   for (const [message, { count, example }] of failures) {
     console.error(`FAIL ×${count} ${message}\n  ${example}`)
   }
-  if (untested.length) console.log('No replays: ' + untested.join(' '))
+  if (!options.brief && untested.length) console.log('No replays: ' + untested.join(' '))
   if (!count) throw Error('No matching replays')
-  console.log(`${count - failed}/${count} passed, ${steps} steps.`)
-  report(game, stats, options.coverage)
+  const timings = options.timing
+    ? ` ${modules.length} modules, ${Math.round(ready - start)} ms setup, ${Math.round(performance.now() - ready)} ms play.` : ''
+  console.log(`${options.only ? 'Subset: ' : ''}${count - failed}/${count} passed, ${steps} steps.` + timings)
+  if (!options.brief || options.coverage) report(game, stats, options.coverage)
   if (failed) process.exitCode = 1
 }
 
