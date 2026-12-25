@@ -43,7 +43,9 @@ Run errands for the local houses, then return to the Yard. On the tenants’ sta
 
 Charting the [Pear Sea](sail.md) unlocks the Wire walker early. Mastering [silk weaving](silk.md) opens the Gem cutter. The silk union, a [quiet robbery](heist.md), graduating from the [School of Cases](words.md) and keeping house in [Aul](after.md) can each cover the cost of a different packed supply. Craft 4 adds a pin and Heart 4 adds one wax.
 
-Build all six workshops for the **Hairpin key**, which reverses the wash anywhere. The **City cat’s claw** is a trophy. Take the **Table set for two** and bread to the Fox and Firkin to open a train back to Lorn.
+Bring flint, wax, silk, nuts, milk or crystal to the kit bench to cut down a field supply. Haul 2 adds a pocket space. With Lore 2 or the complete animal book from [The Hungry Road](march.md), select a basic bottle to blend it with another in your pocket once you have discovered that mixture. Three days without a survival breakdown add two beats per run.
+
+Build all six workshops for the **Hairpin key**, which reverses the wash anywhere and improves Guile and Focus when equipped. The **City cat’s claw** grants Blade and Dig. The **Little pardon** improves Speech and Heart. Take the **Table set for two** and bread to the Fox and Firkin to open a train back to Lorn.
 
 ## Spoilers
 

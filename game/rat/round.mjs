@@ -27,7 +27,7 @@ export function descend(c,index,city = false) {
   const kit = f.kit, max = 10 + (built(3)?3:0) + (c.rank('heart') >= 4?1:0)
   const r = f.run = {
     ward:index, city, at:0, dir:index===1?-1:1, rooms:[], turn:0, hp:max, max,
-    cap:built(1)?7:5, left:(city?28:24)+(built(2)?6:0), edge:2+(kit==='cut'?1:0),
+    cap:(built(1)?7:5)+Number(c.trait('haul')>=2), left:(city?28:24)+(built(2)?6:0), edge:2+(kit==='cut'?1:0),
     fireproof:kit==='torch', jumps:kit==='run'?2:0, ladle:kit==='cook', rubber:kit==='bolt',
     prism:kit==='trim'?3:0, hand:kits[kit][2].slice(), view:'', aim:'', coins:0, haul:[],
     down:0, fed:0, seal:false, gentle:false, parcel:false, milk:false, smoke:false,
@@ -83,6 +83,7 @@ export function descend(c,index,city = false) {
   if (f.ending==='drain') r.edge++
   if (f.ending==='both') r.ladle=true
   if (c.rank('craft')>=4) tuck(r,'pin')
+  if (c.done('march:three')) r.left+=2
   f.menu=''
   f.runs++
   c.move('ratDrum')
@@ -333,6 +334,19 @@ function pocket(c,r,act,free,screen) {
     return
   }
   screen('again','Pick something else','bag')
+  if (basic.includes(key)&&(c.rank('lore')>=2||c.done('march:book'))) {
+    for (const other of new Set(r.hand)) {
+      if (other===key||!basic.includes(other)) continue
+      const result=mix(key,other)
+      if (!c.f.recipes.includes(result)) continue
+      act('mix'+other,'Blend with '+word(other)+' → '+word(result),gear[result][1],m=>{
+        r.hand.splice(r.hand.indexOf(key),1)
+        r.hand.splice(r.hand.indexOf(other),1)
+        r.hand.push(result)
+        m.push('You seal both liquids in a little pigskin bag. A soft hiss. '+word(result)+'.')
+      },'Known mixtures')
+    }
+  }
   function consume() {
     if (r.prism && (basic.includes(key) || c.f.recipes.includes(key))) r.prism--
     else r.hand.splice(r.hand.indexOf(key),1)

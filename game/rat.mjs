@@ -65,7 +65,7 @@ function yard(c) {
     archive(f),
   ].filter(Boolean).join('\n\n')
   if (f.menu==='choose') return [overview,'Walk a twelve-street ring. Neighbours are always connected. Side pipes offer shortcuts. Check the dial for grates, errands, caches, stories and guards. A flood costs the haul and 3 health.'].join('\n\n')
-  if (f.menu==='kits') return overview+'\n'+kits[f.kit][1]+'\nYour choice stays until you change it. Each run also takes one packed supply. Excess gear drops at Twelve. Craft 4 grants a pin. Heart 4 grants one more wax.'
+  if (f.menu==='kits') return overview+'\n'+kits[f.kit][1]+'\nYour choice stays until you change it. Each run also takes one packed supply. Excess gear drops at Twelve. Craft 4 gives a pin. Heart 4 adds one wax. Haul 2 adds one pocket. Lore 2 lets you mix known pairs in your pocket.'
   if (f.menu==='works') return [overview,'Every seal fits a different workshop. Send four chips and a little material down the pipe. Improvements stay on all rounds.',...f.buildings.map(i=>wards[i].work+' · '+works[i][0])].join('\n')
   if (f.menu==='stairs') return [
     'Take a local errand at Three or Nine, then surface with the news. Borrow a friend’s help for as many trips as you like. Permanent arrangements are separate.',
@@ -108,6 +108,13 @@ function yardActions(c,add) {
       add('pack'+key,'Pack '+word(key),{group:'Next run',hours:0,hint:gear[key][1]+(gift?' A gift from a friend.':''),cost:gift?{}:{[id]:n}},()=>{
         f.packed=key
         c.log('A little envelope of brown paper, with your name on the outside. She puts it away for your next visit to the drum.')
+      })
+    }
+    if (!f.packed) for (const [tag,key] of [['flint','spark'],['wax','grease'],['silk','silk'],['nut','crumb'],['milk','milk'],['crystal','bomb']]) {
+      const id=c.tagged(tag).find(k=>!c.wears(k)&&k!==pantry[key]?.[0])
+      if (id) add('trade'+tag,'Cut down '+c.item(id).name,{group:'Small parts',cost:{[id]:1},hours:0,hint:'Pack '+word(key)+' for next time. '+gear[key][1]},()=>{
+        f.packed=key
+        c.log('She slips the little piece into a paper cone. “Leave the offcuts for the children. They’re building a theatre.”')
       })
     }
     return
@@ -181,10 +188,10 @@ export default {
     ratDrum:{name:'The Twelve Streets',links:[],desc:c=>c.f.run?wards[c.f.run.ward].name+' · '+(c.f.run.city?'The city train':'The Little Flood'):'The drum has stopped.'},
   },
   items:{
-    ratClaw:{name:'City cat’s claw',desc:'A sliver of horn the length of a sword. Proof of an extraordinary escape.'},
-    ratWrit:{name:'Little pardon',desc:'A court order paying five extra coin on every seal you bring to the Yard.'},
-    ratKey:{name:'Hairpin key',desc:'The Company will reverse the wash for you anywhere in the drum.'},
-    ratTable:{name:'Table set for two',desc:'Fit for a pair of travellers as small as your thumb. Set it up at the Fox and Firkin.'},
+    ratClaw:{name:'City cat’s claw',desc:'A sliver of horn the length of a sword. Proof of an extraordinary escape.',tags:'bone blade weapon',slot:'hand',traits:{blade:2,dig:2},value:26},
+    ratWrit:{name:'Little pardon',desc:'A court order paying five extra coin on every seal you bring to the Yard.',tags:'paper',slot:'charm',traits:{speech:2,heart:1},value:22},
+    ratKey:{name:'Hairpin key',desc:'The Company will reverse the wash for you anywhere in the drum.',tags:'brass metal key',slot:'tool',traits:{guile:1,focus:2},value:24},
+    ratTable:{name:'Table set for two',desc:'Fit for a pair of travellers as small as your thumb. Set it up at the Fox and Firkin.',tags:'furnishing art',value:22},
   },
   init:()=>({
     runs:0,returns:0,bank:0,kit:'torch',menu:'',packed:'',spare:'',run:null,lost:null,

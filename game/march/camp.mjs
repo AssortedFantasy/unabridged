@@ -1,4 +1,4 @@
-import {camp,ground,inside,local,site,openCamp,supplies,clamp,heat,aid,directions,daylight} from './fields.mjs'
+import {camp,ground,inside,local,site,openCamp,supplies,ingredients,clamp,heat,aid,directions,daylight} from './fields.mjs'
 import {button,nav} from './kit.mjs'
 import {goods} from './stores.mjs'
 import {exposure,meal,room} from './life.mjs'
@@ -273,7 +273,7 @@ function outwork(c,add) {
     },{disabled:p.snare>c.hour?'Ready in '+(p.snare-c.hour)+' hours.':'',group:'Lay by'})
   }
   if (!p?.rack) {
-    const cost=supplies(c,['meat|fish',2])
+    const cost=ingredients(c,['marchJerky'],['meat|fish',2])
     button(add,'rack','Hang meat in the smoke','Convert two cuts into five dry strips. Needs six remaining hours of fire.',()=>{
       openCamp(c).rack=c.hour+6
       c.log('You split the meat with the grain and suspend each strip on its own little hook.')

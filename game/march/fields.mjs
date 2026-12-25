@@ -192,10 +192,13 @@ export function sheltered(c) {
 // Select actual held ingredients, preferring mundane stock. Every selected
 // ID goes through the normal cost UI. Never auto-spend something worn.
 export function supplies(c,...lines) {
+  return ingredients(c,[],...lines)
+}
+export function ingredients(c,exclude,...lines) {
   const cost={}, missing=[]
   for (const [type,n=1] of lines) {
     const tags=type.split('|')
-    const ids=Object.keys(c.state.bag).filter(k=>!c.wears(k)&&
+    const ids=Object.keys(c.state.bag).filter(k=>!exclude.includes(k)&&!c.wears(k)&&
       tags.some(t=>t===k||c.item(k).tags.includes(t))&&!c.item(k).tags.includes('poison'))
     const worth=id=>id===tags[0]?0:(c.item(id).value??50)+(c.item(id).slot?100:0)
     ids.sort((a,b)=>worth(a)-worth(b))

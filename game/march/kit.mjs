@@ -1,5 +1,5 @@
-import {camp,ground,housed,heat,openCamp,local,supplies,clamp,town,aid} from './fields.mjs'
-import {food,raw,fmt,label} from './stores.mjs'
+import {camp,ground,housed,heat,openCamp,local,supplies,ingredients,clamp,town,aid} from './fields.mjs'
+import {food,raw,fmt,label,rations} from './stores.mjs'
 import {capacity,room,meal,variety} from './life.mjs'
 
 export function button(add,key,label,hint,fn,opts={}) {
@@ -127,7 +127,7 @@ const cooked=[
 function cook(c,add) {
   const b=c.f.body, hot=heat(c)
   for (const [id,title,req,n,text] of cooked) {
-    const cost=supplies(c,...req)
+    const cost=ingredients(c,rations,...req)
     const d=food(c,'march'+id)
     button(add,'make'+id,title+' ×'+n,'Automatic ration. '+d[0]+' food each · '+d[2]+'.',()=>{
       c.give('march'+id,n+(id!=='Biscuit'&&c.rank('craft')>=4?1:0))
@@ -216,7 +216,7 @@ const recipes={
 }
 function work(c,add,group) {
   for (const [id,skill,...req] of recipes[group]) {
-    const price=supplies(c,...req)
+    const price=ingredients(c,['march'+id],...req)
     const bench=group==='metal'
     const bonus=(town(c)||camp(c)?.post?1:0)+(c.done('rat:town')?1:0)
     const yieldCount=id==='Board'||id==='Pin'||id==='Compress'?2:1
