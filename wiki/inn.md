@@ -1,0 +1,65 @@
+# The Fox and Firkin
+
+At the starting inn, go down to **Firkin Taproom**. Work behind the bar, court a regular, challenge the champions at dice or follow a rumour out onto the river. Use **Look around the taproom** to change tables. You can walk away from a shift, wager or raid and resume it on return.
+
+## Play
+
+### The long bench
+
+Nettle, Oates, Linnet and Jaw keep their places. The other four visitors come in overlapping pairs for two days out of every four. Check **Meet the regulars** for dates. Choose an absent guest’s calling card to bring them back for 48 hours at the cost of a penny.
+
+Talk about work, play a first game together, bring the favourite gift listed on the bench or serve a drink on shift. Gifts and good service each earn trust once a day per guest. At trust 2, ask for a confidence or arrange an outing. A confidence can lead to a private supper. Outings start as friendships. Visit the indicated places, then return to the bench to discuss your future.
+
+**Pass the dipper** to tell stories of your travels. Sign the book to receive camp visits from friends when you rest away from the inn. They’ll bring supplies. Blot out your name to stop visits.
+
+### Two mugs
+
+A shift costs three hours. Serve four guests in 13 beats, or lay on a feast with two loaves and a fish for six guests in 18. Each pour, stir or delivery heats both mugs one beat. A new drink starts at 1 after pouring. Deliver in any order, preferably while the second mug heats.
+
+| Pour | 0–1 | 2–3 | 4–5 |
+|---|---|---|---|
+| Milk | Fresh milk | Hot buttered milk | Curds |
+| Apple | Green cider | Mulled cider | Apple treacle |
+| Malt | Small ale | Old brown | Dragon stout |
+
+At 6 a drink boils away. Emptying a mug is free. Fit a cellar stone with two salt and one ore to chill a drink by two beats twice a shift. Each guest pays a penny. Perfect service earns two loaves and another 3 coin, or 8 at a feast.
+
+### Dice and rumours
+
+Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordinary wins return double your stake, ties return it and a forfeit loses it.
+
+- **The Vicar’s Orchard** gives three dice per pick. Choose a face you haven’t kept yet. Stop ahead or risk filling five baskets ahead for triple.
+- **Belfries** uses a shared draft. You take one die, your opponent takes two, you take two and they get the last. High wins except at the crooked tower. Win more towers than your opponent.
+- **Redcap** lasts up to three bouts. Each opponent has a different gesture for truth and lies, and one ambiguous gesture. Play to learn them. Guile 3 reveals readable tells. You can reverse the comparison once per match.
+- **Two Toll Roads** charges the stake twice. Split three dice, see the barriers, then split another two. Each road that meets its target pays twice its own stake.
+- **Two true tongues** asks which answer fits exactly two statements. Count out loud for help at the price of any profit.
+- **Round the houses** changes a word in a ring of four. On reverse puzzles, start with the last person and undo each move. A correct answer earns 2 coin.
+
+## Connections
+
+Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. A perfect round can yield a **House cordial** for 5 health after you train the house vine. The **Fox Cup** gives luck and speech when carried offhand.
+
+## Spoilers
+
+### The regulars
+
+Hear both confidences in each pair, then choose **See the whole bench**.
+
+| Pair | Result |
+|---|---|
+| Nettle and Oates | 4 extra coin for each future perfect round. Collect from the savings box. |
+| Linnet and Jaw | Learn a song for two fish a day at Orr Ferry. Three extra moves on the lighter. |
+| Rosamund and Reed | A gem and a pass for the first guard encounter. |
+| Warril and Petrich | Access to the private table, a shortcut and permission to board without scouting. |
+
+Linnet’s outing starts at Saint Orra’s Keep and continues at Orr Ferry. Reed goes from Shingle Bay to the Free City of Lorn. Warril goes from Stillwater to Brackenford Green. Finish the outing and reach trust 4 or settle that person’s family story. Bring two bread and one cloth. Speak of love before taking rooms to marry, or live as friends. **Sharing rooms is permanent** either way. You can work together daily, exchange letters and return from nearby crossroads with the Latchstring once a day.
+
+### The private table
+
+Win both rumour games or reconcile Warril and Petrich. Knock on the little door. Scout Orr Ferry and Lorn for the shortest safe run. Board, move from Landing straight to Cold hold, take the jars and return to Landing. Disembark. The chain locker holds a cub that can hunt in Hartwood after you show it to Oates.
+
+To widen your choices, get a manifest at the office, use a key or Long Petal in the strongroom for the charter, or take the mould in the kiln. The guard only catches you if you end a move together. Hiding is safe. At alarm 3 or when stranded out of moves, retry with preparations intact. **Leaving with the jars ends raiding.**
+
+Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. Check the journal for supplies. Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court.
+
+After six deliveries the **Little blue flag** opens sailing between Orr Ferry, Lorn, Stillwater, Shingle Bay and the Lantern Sea. Hear the girl, find her brother at the thirteenth knight and return. Settle the pair in the snug for a charm, give them the boat for a pilot’s coat and free passage, or use the stolen mould for clay gloves.
