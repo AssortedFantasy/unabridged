@@ -4,8 +4,11 @@ import {pitchScene,pitchActions,report,boardTitle} from './pitch.mjs'
 import {startGame,finish,yard,pitch,next,standings,chart,medals,openLeague,openCup,bracket,locked} from './league.mjs'
 import {clubScene,clubActions,link,back,treasury,line,register,signings} from './club.mjs'
 import {terraceActions,terraceScene,fans} from './terraces.mjs'
+import {gymActions,gymScene,academy} from './gym.mjs'
+import {grounds,roadActions,roadScene,tourDoor} from './road.mjs'
 
 export const init=()=>({
+  ...academy(),
   joined:false,title:'Sootwings',role:'coach',profile:[4,4,4,3],screen:'home',page:0,pick:'',target:'',rival:'',
   roster:[],line:[],bench:[],traits:{},work:{},stories:{},style:'mix',sore:{},mvp:{},lines:{},
   food:false,board:false,seats:false,band:false,marks:6,drills:0,match:null,last:null,headline:'',
@@ -65,10 +68,11 @@ function chamber(c){
 export function scene(c){
   const f=c.f
   if(c.at===pitch&&f.match)return pitchScene(c)
+  if(c.at===grounds)return roadScene(c)
   if(c.at!==yard)return
   if(f.match)return 'Play is suspended. Return to the ring when you’re ready.'
   if(!f.joined)return 'Maud Potts needs someone to run the Sootwings. Four players a side, both shooting at the same travelling chimney. Pass to heat the ball. Shoot before it changes hands.\n\nChoose a permanent personal style. You can switch between playing and coaching in the team office. Grades are Feet / Hands / Arc / Guard.'
-  return clubScene(c)||terraceScene(c)||chamber(c)
+  return gymScene(c)||roadScene(c)||clubScene(c)||terraceScene(c)||chamber(c)
 }
 function lobby(c,add){
   const f=c.f,s=f.season
@@ -125,6 +129,8 @@ function lobby(c,add){
       open('staff','Team office','staff','Set the squad, train, scout, change jobs and improve facilities.')
       open('committee','Committee room'+(pending(f)?' · '+pending(f)+' open':''),'committee','Hear disputes and investigate the officials.')
       open('record','Club records')
+      open('tour','Tour office','tour','Travel to rival grounds, recruit their athletes and invite guests.')
+      open('gym','Training ground','gym','Develop your physique and make wearable equipment.')
       return
   }
   back(c,add)
@@ -137,13 +143,17 @@ export function actions(c,add){
     return
   }
   if(f.match){
-    if(c.at===yard)add('resume','Resume Chimneyball',{hours:0},()=>{c.move(pitch);c.log('The runner uncovers the ball.')})
+    if(c.at===yard||c.at===f.match.road?.where)add('resume','Resume Chimneyball',{hours:0},()=>{
+      if(c.at===yard&&f.match.road)f.match.road.home=true
+      c.move(pitch);c.log('The runner uncovers the ball.')
+    })
     return
   }
+  if(c.at===grounds){roadActions(c,add,startGame);return}
   if(c.at===yard){
     if(!f.joined)register(c,add)
-    else if(!clubActions(c,add)&&!terraceActions(c,add))lobby(c,add)
-  }else if(f.joined){signings(c,add);fans(c,add)}
+    else if(!gymActions(c,add)&&!roadActions(c,add,startGame)&&!clubActions(c,add)&&!terraceActions(c,add))lobby(c,add)
+  }else if(f.joined){signings(c,add);fans(c,add);tourDoor(c,add)}
 }
 export function journal(c){
   const f=c.f
@@ -151,6 +161,7 @@ export function journal(c){
   if(f.match)return boardTitle(f.match,f)+' · '+f.match.n+'/'+total(f.match)+' plays. '+(c.at!==pitch?'Resume at the Wheel beyond the Sorrel Sea.':'')
   const k=f.target
   return (k&&!f.roster.includes(k)?'Recruit '+full(k)+' in '+c.place(region[k].at).name+'. ':'')+
+    (f.itinerary&&f.roadside?'Visit '+clubs[f.itinerary].name+' at '+c.place(clubs[f.itinerary].at).name+'. ':'')+
     'At the Wheel, Sorrel Sea · '+treasury(f)+(f.season?' · '+place(f):'')+(f.cup?' · '+medals[f.cup.key].label:'')+
     (pending(f)?' · '+pending(f)+' committee cases.':'')
 }

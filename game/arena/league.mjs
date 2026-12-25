@@ -1,6 +1,7 @@
 import {league,clubs,team,full,region,targets} from './people.mjs'
 import {kick,skies,laws,stars,box,merge,worth} from './field.mjs'
 import {fixture,autoShots,winner,prepare} from './tactics.mjs'
+import {fitRoad,tourResult} from './road.mjs'
 
 export const yard='arenaYard',pitch='arenaRing'
 export const medals={
@@ -165,6 +166,7 @@ export function startGame(c,ticket){
     c.log('The bandmaster’s man has switched the whistle. Their attacks lose another 10%.')
   }
   if(type==='duel'){g.surge[0]++;g.crowd[1]+=5}
+  if(type==='road')fitRoad(c,g)
   prepare(c,g);c.move(pitch)
   c.log((ticket.away?r.ground+' ':'')+r.song+' '+laws[ticket.law][0]+'. '+skies[ticket.sky][1]+' '+(g.side?r.name:f.title)+' open.')
 }
@@ -203,7 +205,8 @@ function updatePlayers(c,g){
 export function finish(c){
   const f=c.f,g=f.match,won=winner(g)===0,draw=winner(g)<0,vs=clubs[g.ids[1]]
   const r=record(f,g)
-  f.last=g;f.match=null;f.screen='final';c.move(yard)
+  f.last=g;f.match=null;f.screen='final'
+  if(!g.road)c.move(yard)
   f.headline=''
   if(!g.forfeit){
     f.headline=updatePlayers(c,g)
@@ -227,5 +230,6 @@ export function finish(c){
   }else c.log('The club surrenders the match. No gate receipts.')
   if(g.type==='league')leagueResult(c,g)
   if(g.type==='cup')cupResult(c,g)
+  if(g.road)tourResult(c,g)
 }
 

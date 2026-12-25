@@ -182,3 +182,47 @@ export function build(f,id){
 export const grades=x=>x.stats.join('/')
 export const describe=x=>grades(x)+' · '+traits[x.trait].join(' · ')
 
+
+// Signed players keep their real ID and career. The apprentice replaces
+// them on their old team, including all remotely simulated fixtures.
+const school={
+  law:['Pigeon Clerk','3454','scout'],salt:['Shellback','4434','quick'],
+  ice:['Skate','4434','wool'],post:['Stamp Pad','3543','relay'],
+  eels:['Trap Light','3444','spark'],bones:['Milk Tooth','5433','iron'],
+  glass:['Left Hand','4354','twin'],tea:['Saucer','4333','close'],
+  brass:['Bellows','3445','rooted'],crown:['Crumb','4444','turn'],
+  night:['Ten To','4544','high']
+}
+for(const [k,line] of Object.entries(school))person('young'+k,...line)
+export function clubRoster(f,k){
+  const signed=f.transfers?.[k]
+  return clubs[k].roster.map(id=>id===signed?'young'+k:id)
+}
+export const guests={}
+function guest(id,name,stats,trait,mark,hint,part,text){
+  person(id,name,stats,trait)
+  guests[id]={mark,hint,part,text}
+}
+guest('ada','Ada Felt','2535','scout','cards:lesson','Beat Ada at Nine Crossings.','Read one extra call.',
+  'Ada lays the four little portraits out in a line. “Those are my runners. I need to see these two next to each other.” At her first practice she numbers the corners of everyone’s collar.')
+guest('wood','Hester Wood','3553','ice','cards:drafter','Beat Hester in the Widow’s Draft.','Penalty takers gain 10%.',
+  '“My husband and I had a way of settling a drawn argument. Twelve paces apart with a tea tray each.” Hester takes a chipped tray out of a bag. You can just about see where the handles used to be.')
+guest('swift','Olive Swift','5344','air','cards:registry','Restore the ferry inquiry.','Runners get one additional substitution.',
+  'Della has sewn an extra pocket into Olive’s dress. On the first day of practice she gets a complete change of strip in there and draws it out at half-time, smooth as water.')
+guest('rue','Rue','4434','wool','core:home','Bring the woodcutters home.','Team ignores sleet and hail on tour.',
+  'Rue insists on bringing the little brass depth gauge she used to check tree roots. She finds a loose post in the ground and gets it fixed before a player breaks a foot.')
+guest('otto','Oto','6235','iron','road:bride','Stand up for Oto at Longhair.','Each runner’s first long drive costs one less breath.',
+  'The objection goes up at once. Four legs! Maud produces a copy of the rules. The rule says four pairs of boots a side. Oto takes his shoes off and hands them to his husband.')
+guest('zet','Zet','4543','rope','road:lover','Take Zet to meet her bride again.','Overworked players recover from soreness before kick-off.',
+  'Her fingers find the little knot in the tendon at the back of the heel. She unties it as easily as if it were a loose plait. “First field sport I’ve seen with so much sitting down.”')
+guest('bea','Bea of the Barley','4445','rooted','lists:champion','Win the Six Boards Cup.','Defenders gain 5 points on checks.',
+  'The practice yard sits on an old river bridge. Bea is delighted at how often the children have to be fished out of the water. “The ones who stay dry are the ones who haven’t tried to move yet.”')
+guest('hip','Hip','3445','quiet','stage:friend1','Earn Hip’s trust on stage.','Cut away crowd pressure by 6.',
+  'Hip watches the home end very carefully. “When everyone you know is liable to start crying at the same time, you learn to hear it coming.”')
+guest('orris','Orris','4354','ox','stage:friend0','Earn Orris’s trust on stage.','Screens are worth an extra 6 points.',
+  'Orris brings a carpenter’s square. He measures the gaps between the players, makes a few marks in chalk and shows the whole team how to build a wall without a single nail.')
+guest('tolly','Tolly','3544','spark','angle:loop','Give Tolly the rest of his life off.','A caught rebound restores 2 breath.',
+  'He keeps one hand in his pocket right up to the first whistle. “If I hear the same note twice I’m going home.” The game ends. He stays behind to learn the words to the club song.')
+guest('tin','Mrs Tin','4444','nurse','nomad:peace','Bring the three hosts into one house.','Half-time recovery fills every runner’s breath.',
+  'She sketches the ground on the back of her hand. By Saturday night the itch has gone and she has a perfect model. By Sunday it is already beginning to peel.')
+

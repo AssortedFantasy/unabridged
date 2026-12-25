@@ -1,4 +1,4 @@
-import {clubs,styles,full,athletes} from './people.mjs'
+import {clubs,styles,full,athletes,clubRoster} from './people.mjs'
 import {stars} from './field.mjs'
 import {link,back,page,pages} from './club.mjs'
 import {startGame} from './league.mjs'
@@ -32,7 +32,7 @@ export function terraceScene(c){
   const f=c.f,k=f.rival,club=clubs[k],r=f.rivals[k]
   switch(f.screen){
     case 'crowds':return 'The scarf shelf · '+f.scarves+'/11. After each meeting the rivalry grows by one, plus one for a close game and one if you foul. At 3, challenge for the scarf. Visit rival grounds to meet the supporters.'
-    case 'fan':return club.name+' · '+c.place(club.at).name+'\n'+club.ground+'\n\n'+styles[club.style]+' '+(r?score(r)+' · rivalry '+r.feud+'/9\n'+(r.bond?'You have a standing invite.':club.ritual)+' '+(r.crown?'Scarf won.':'')+(Math.abs(r.run)>1?' '+Math.abs(r.run)+' straight '+(r.run>0?'wins.':'losses.'):''):'First meeting ahead.')+'\n\n'+club.roster.map(id=>full(id)+' '+athletes[id].base.join('/')).join(' · ')
+    case 'fan':return club.name+' · '+c.place(club.at).name+'\n'+club.ground+'\n\n'+styles[club.style]+' '+(r?score(r)+' · rivalry '+r.feud+'/9\n'+(r.bond?'You have a standing invite.':club.ritual)+' '+(r.crown?'Scarf won.':'')+(Math.abs(r.run)>1?' '+Math.abs(r.run)+' straight '+(r.run>0?'wins.':'losses.'):''):'First meeting ahead.')+'\n\n'+clubRoster(f,k).map(id=>full(id)+' '+athletes[id].base.join('/')).join(' · ')
     case 'committee':return 'Maud Potts keeps the minutes on each successive layer of paint. The walls are half a yard thick.\n\n'+
       (f.games<2?'The next hearing follows two completed games.':
        'Double whistle · '+(f.verdict||'open')+'\nCare fund · '+(f.pledge||'hearing after four games')+'\nMirror registration · '+(f.mirror?'registered':f.released?'independent':'hearing after six games'))

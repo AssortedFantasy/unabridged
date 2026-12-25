@@ -1,5 +1,6 @@
 const go=['go:green','go:vine','go:steppe','go:arenaYard']
 const act=text=>text.split(' ').map(k=>'arena:'+k)
+const cards=text=>text.split(' ').map(k=>'cards:'+k)
 export const tests=[
   {name:'coach debut',steps:[go,act('coach scrub manage rules back manage delegate report final ledger final home')],check:c=>c.f.games===1&&c.f.last.n===8}
 ]
@@ -25,4 +26,24 @@ tests.push(
     'go:steppe','arena:fanstea','go:vine','go:orchard','go:glass','arena:glass','go:orchard','go:vine','go:steppe','go:arenaYard',
     act('committee mirror echo home staff squad slot0 swapecho home crowds next fanstea derby manage delegate')],
     check:c=>c.done('arena:echo')&&c.f.lines.echo.games===1&&c.f.rivals.tea.bond}
+)
+
+tests.push(
+  {name:'training ground to school and transfer',steps:[
+    'go:green','go:market','buy:cloth','go:green','go:vine','go:steppe','go:arenaYard',
+    act('captain gym gym2 reppans repbreathe reppans repbreathe reppans repbreathe forms form2 tour toggle home'),
+    'go:steppe',act('standtea admit dealschool formation planpairs away manage delegate away manage delegate school outgate'),
+    'go:arenaYard',act('tour transfers agenttea buytea0 home staff squad slot2 swaptea0 home scrub manage delegate')],
+    check:c=>c.f.stands.tea.school&&c.f.last.teams[1].some(x=>x.id==='youngtea')&&c.f.last.teams[0].some(x=>x.id==='tea0')&&c.trait('focus')>=1},
+  {name:'stitched kit at kick off',steps:['go:green','go:market','buy:iron','buy:cloth','go:green','go:vine','go:steppe','go:arenaYard',
+    act('runner gym equipment makearenaKicks choosecloth cutiron home'),'wear:arenaKicks',act('tour toggle home'),'go:steppe',act('standtea away')],
+    check:c=>c.f.match.teams[0][0].stride>=2&&c.wears('arenaKicks')},
+  {name:'Rue helps the travelling team',steps:['go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell',
+    'go:market','buy:rope','go:green','go:woods','home','go:green','go:vine','go:steppe','go:arenaYard',
+    act('coach tour guests inviterue staffer deputyrue toggle home'),'go:steppe',act('standtea away manage delegate')],
+    check:c=>c.f.last.road.id==='rue'&&c.done('arena:guest')},
+  {name:'open decks pay for the programme',steps:[go,act('coach tour toggle home'),'go:steppe','go:vine','go:green','go:cardsParlour',
+    cards('join press work work back studio block engrave open seat0 take0 file studio back'),'go:green','go:vine','go:steppe',
+    cards('circle supply bundle0 free leave'),act('standtea admit dealpress away manage delegate')],
+    check:c=>c.f.last.road.deal==='press'&&c.f.last.road.readers>0&&c.f.crowdTotal>0}
 )

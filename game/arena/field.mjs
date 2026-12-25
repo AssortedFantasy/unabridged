@@ -1,4 +1,4 @@
-import {athletes,build,clubs,full,nick} from './people.mjs'
+import {athletes,build,clubs,full,nick,clubRoster} from './people.mjs'
 export const skies={
   clear:['Fair','No wind.'],
   rain:['Sleet','Pass −9%, drive −5%.'],
@@ -29,7 +29,7 @@ export const nextPost=g=>wrap(g.ring+g.speed)
 export const left=g=>4+g.extra-g.age
 export const total=g=>g.half*2
 export const remaining=g=>(g.n<g.half?g.half:total(g))-g.n
-export const boost=(x,n)=>{x.breath=clamp(x.breath+n,0,6)}
+export const boost=(x,n)=>{x.breath=clamp(x.breath+n,0,x.max||6)}
 export const skill=(x,i)=>x.stats[i]-(x.breath<=1&&!(has(x,'iron')&&(i===0||i===3))?2:0)
 export const attackStat=m=>m.kind==='goal'?2:m.kind==='pass'?1:0
 export const box=()=>({games:0,points:0,goals:0,shots:0,long:0,passes:0,tries:0,catches:0,
@@ -53,7 +53,7 @@ function setFormation(g,side){
 }
 export function kick(c,f,ids,options={}){
   const {law='plain',sky='clear',away=false,playoff=false}=options
-  const teams=ids.map(id=>id==='us'?[...f.line,...f.bench].map(k=>athlete(f,k,true)):clubs[id].roster.map(k=>athlete(f,k,false)))
+  const teams=ids.map(id=>id==='us'?[...f.line,...f.bench].map(k=>athlete(f,k,true)):clubRoster(f,id).map(k=>athlete(f,k,false)))
   const g={ids,law,sky,away,playoff,teams,n:0,half:law==='scrub'?4:8,score:[0,0],speed:law==='gale'?2:1,ring:c.rand(8),
     subs:[3,3],support:false,screen:0,style:ids.map(id=>id==='us'?f.style:clubs[id].style),
     captain:ids.includes('us')&&f.role==='player',first:c.rand(2),read:0,chart:[],turns:[0,0],chances:[0,0],
@@ -83,7 +83,7 @@ export const goalValue=g=>2+g.heat+(dist(carrier(g).pos,g.ring)>=3?(g.law==='lon
 export function attacks(g){
   const x=carrier(g),result=[{kind:'goal'}]
   for(const [i] of runners(own(g)).entries())if(i!==g.ball)result.push({kind:'pass',i})
-  for(const step of [1,-1,2,-2,...(has(x,'quick')?[3,-3]:[])])result.push({kind:'run',step})
+  for(const step of [1,-1,2,-2,...(has(x,'quick')||x.stride>=2?[3,-3]:[])])result.push({kind:'run',step})
   return result
 }
 export function guards(g){
@@ -120,29 +120,29 @@ export function chooseGuard(g,m){
 }
 export function guardMove(g,m){
   const y=chooseGuard(g,m),target=endPos(g,m)
-  const reach=1+Number(skill(y,0)>=4)+Number(has(y,'fence')&&m.kind==='block')
+  const reach=1+Number(skill(y,0)>=4)+Number(has(y,'fence')&&m.kind==='block')+Number(y.stride>=2)
   const spot=approach(y.pos,target,reach)
   const gap=dist(target,spot)
   return {y,target,spot,gap}
 }
 function unopposed(g,m){
-  const x=carrier(g),range=dist(x.pos,g.ring),sky=has(x,'wool')?'clear':g.sky
+  const x=carrier(g),range=dist(x.pos,g.ring),sky=has(x,'wool')||x.protected?'clear':g.sky
   const a=skill(x,attackStat(m)),leading=g.score[g.side]-g.score[1-g.side]
   const bonus=g.screen+(has(x,'quiet')?(!g.away&&g.side===0?5:0):-g.crowd[1-g.side])+
     (has(x,'eager')&&leading<0&&m.kind!=='pass'?8:0)
   if(m.kind==='goal'){
-    return 92+(a-3)*6-range*14+bonus+
+    return 92+(a-3)*6-range*14+bonus+(g.aiming?12:0)+(range>=3?(x.aim||0)*3-(x.plan==='pairs'?10:0):0)+
       (has(x,'high')&&range>=3?15:0)+(has(x,'close')&&range<=1?12:0)+
       (has(x,'quickdraw')&&g.age===0?11:0)+(has(x,'ice')&&left(g)===1?8:0)-
       (sky==='high'&&range>=3?13:sky==='dust'?6:0)
   }
   if(m.kind==='pass'){
     const r=own(g)[m.i],d=dist(x.pos,r.pos)
-    return 99+(a+skill(r,1)-6)*4-(has(x,'throw')?0:Math.max(0,d-1)*5)+bonus+
+    return 99+(a+skill(r,1)-6)*4-(has(x,'throw')?0:Math.max(0,d-1)*5)+bonus+(x.plan==='pairs'?7:0)+
       (has(x,'relay')?7:0)+(has(r,'relay')?7:0)+(has(x,'turn')&&r.pos===g.ring?12:0)-
       (sky==='rain'?9:sky==='high'&&d>=3?8:0)
   }
-  return 96+(a-3)*5+bonus-(Math.abs(m.step)>1&&!has(x,'quick')?9:0)-
+  return 96+(a-3)*5+bonus+(x.stride||0)*4+(x.plan==='run'?9:0)-(Math.abs(m.step)>1&&!has(x,'quick')?9:0)-
     (sky==='rain'?5:sky==='hail'?12:0)
 }
 export function odds(g,m,d){
@@ -151,17 +151,20 @@ export function odds(g,m,d){
     (m.kind==='goal'?38:m.kind==='run'&&endPos(g,m)===g.ring?13:0):
     (m.kind==='pass'&&(d.i===m.i||(has(y,'twin')&&dist(target,endPos(g,m))<=1))?45:
       m.kind==='run'&&target===endPos(g,m)?12:0)
-  const cut=hit?Math.max(0,hit+(skill(y,3)-3)*4-gap*11+(has(y,'rooted')&&y.pos===target?10:0)):0
-  const foul=d.kind==='wrap'?Math.max(6,Math.round((24+gap*4-(skill(y,3)-3)*2)/(has(y,'teeth')?2:1))):0
+  const local=(d.kind==='check'?(y.grip||0)*3+Number(y.staff==='bea')*5:0)+
+    (y.plan==='high'&&['check','mark'].includes(d.kind)?7:0)+
+    (d.kind==='block'?(y.plan==='run'?-7:y.plan==='park'?10:0):0)
+  const cut=hit?Math.max(0,hit+(skill(y,3)-3)*4-gap*11+(has(y,'rooted')&&y.pos===target?10:0)+local):0
+  const foul=d.kind==='wrap'?Math.max(6,Math.round((24+gap*4-(skill(y,3)-3)*2-(y.grip||0)*2)/(has(y,'teeth')?2:1))):0
   return {y,target,spot,gap,cut,foul,p:clamp(unopposed(g,m)-cut,5,98)}
 }
 export function heatAfter(g,m){
   const r=own(g)[m.i]
   return Math.min(2,g.heat+(g.visited.includes(r.id)?0:has(r,'coal')||g.law==='sparks'?2:1))
 }
-export const shotChance=(x,keeper)=>clamp(67+(skill(x,2)-skill(keeper,3))*6+(has(x,'ice')?15:0),20,95)
+export const shotChance=(x,keeper)=>clamp(67+(skill(x,2)-skill(keeper,3))*6+(has(x,'ice')?15:0)+(x.staff==='wood'?10:0),20,95)
 export function effort(g,x,tax=0){
-  const price=1+tax+Number(g.sky==='sun'&&!x.fed)
+  const price=1+tax+Number(g.sky==='sun'&&!x.fed&&!x.protected)
   if(x.breath<price)x.wear++
   boost(x,-price)
 }
@@ -198,8 +201,11 @@ export function resolve(c,g,m,d){
   let receiver=null,reset=false,result
   g.turns[s]++
   x.box.plays++;y.box.plays++;y.pos=spot
-  effort(g,x,Number(m.kind==='run'&&Math.abs(m.step)>1))
-  effort(g,y,Number(d.kind==='wrap'))
+  const dash=m.kind==='run'&&Math.abs(m.step)>1
+  const saved=dash&&x.staff==='otto'&&!x.fresh
+  if(saved)x.fresh=true
+  effort(g,x,Number(dash&&!saved)+Number(success&&m.kind==='run'&&x.plan==='park'))
+  effort(g,y,Number(d.kind==='wrap')+Number(y.plan==='high'&&['check','mark'].includes(d.kind)))
   if(penalty){
     tally(g,1);y.box.fouls++
     g.age=0
@@ -246,6 +252,7 @@ export function resolve(c,g,m,d){
         change(g,i)
         receiver=carrier(g)
         receiver.pos=g.ring;receiver.box.boards++
+        if(receiver.staff==='tolly')boost(receiver,2)
         text.push(nick(receiver.id)+' gathers the rebound.')
         result='miss'
       }else{
@@ -261,11 +268,11 @@ export function resolve(c,g,m,d){
   if((g.sky==='dust'&&g.n%4===0)||(g.law==='gale'&&g.n%3===0))g.speed*=-1
   if(g.n===g.half){
     g.period=true
-    for(const t of g.teams)for(const z of t)boost(z,3)
+    for(const t of g.teams)for(const z of t)boost(z,z.staff==='tin'?12:3+Math.max(0,(z.max||6)-6))
     setFormation(g,1-g.first)
     text.push('Half-time. Both sides recover 3 breath and change the opening throw.')
   }else if(reset&&g.n<total(g))setFormation(g,1-s)
-  g.screen=0;g.support=false;g.focus=false;g.sung=false;g.selected=-1;g.menu='';g.plan=null
+  g.screen=0;g.support=false;g.focus=false;g.sung=false;g.aiming=false;g.selected=-1;g.menu='';g.plan=null
   const report=text.join(' ')
   g.log.push(report)
   return report

@@ -91,6 +91,7 @@ function penalties(c,add,g,done){
   }
   add('delegate','Let the assistant finish',{hours:0},()=>handOver(c,done))
 }
+const screenValue=x=>(has(x,'ox')?17:10)+(x.staff==='orris'?6:0)
 function support(c,g,i,op){
   const x=g.teams[0][i]
   let text=nick(x.id)
@@ -98,7 +99,7 @@ function support(c,g,i,op){
   if(op==='sit'){boost(x,3);text+=' takes three deep breaths.'}
   else if(op==='screen'){
     x.pos=carrier(g).pos
-    g.screen+=has(x,'ox')?17:10;effort(g,x,1)
+    g.screen+=screenValue(x);effort(g,x,1)
     text+=' sets a screen at '+post(x.pos)+'.'
   }else{
     x.pos=approach(x.pos,op==='here'?g.ring:op==='next'?nextPost(g):wrap(x.pos+op),2)
@@ -149,7 +150,7 @@ export function pitchActions(c,add,done){
         for(const [op,text] of [['here','Cut toward the chimney'],['next','Meet its next post'],[-2,'Cut two posts back'],[2,'Cut two posts on'],['sit','Catch breath'],['screen','Set a screen']]){
           const screen=op==='screen'
           const target=op==='here'?g.ring:op==='next'?nextPost(g):typeof op==='number'?wrap(x.pos+op):x.pos
-          button('off'+op,text,screen?'Move to carrier. +'+(has(x,'ox')?17:10)+'% attack for 2 breath.':op==='sit'?'Recover 3 breath.':'End at '+post(approach(x.pos,target,2))+' for 1 breath.',
+          button('off'+op,text,screen?'Move to carrier. +'+screenValue(x)+'% attack for 2 breath.':op==='sit'?'Recover 3 breath.':'End at '+post(approach(x.pos,target,2))+' for 1 breath.',
             ()=>support(c,g,g.selected,op),screen&&dist(x.pos,carrier(g).pos)>2?'Need within two posts of carrier':'')
         }
         break
@@ -183,6 +184,10 @@ export function pitchActions(c,add,done){
         progress(g)===1&&!shot&&!extra?'Clock expires · shoot now':'',m.kind==='run'?'Carry':'Throw')
     }
     if(!g.support&&!g.captain)go('direct','Move a teammate','Choose one off-ball run, screen or rest first.')
+    if(!g.support&&carrier(g).aim>=2)button('plant','Set your feet','Spend one breath and your support move. +12% if you shoot now.',()=>{
+      const x=carrier(g)
+      boost(x,-1);g.support=x.id;g.aiming=true;c.log(nick(x.id)+' lines up the shot.')
+    },carrier(g).breath<1?'Out of breath':'')
   }
   if(g.surge[0]&&!g.sung)button('sing','Lead the chant · '+g.surge[0]+' left','Swing attack odds 14 points your way for this play.',()=>{
     g.surge[0]--;g.sung=true;g.screen+=g.side?-14:14;c.log('The copper band hits the boards in unison. Nobody can hear the visitors’ calls.')
