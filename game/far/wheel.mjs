@@ -141,12 +141,12 @@ export function listen(c,a) {
 }
 function last(c,a,s) {
   const f=c.f
-  if(!f.savedStar)a('takeStar','Catch the last ray','A hard gem of night. This descent leaves the little lights in darkness.',()=>{
+  if(!f.savedStar)a('takeStar','Catch the last ray','A hard gem of night. Permanently leaves the little lights in darkness.',()=>{
     if(!f.night)c.give('frNight')
     f.night=true
     bind(c,'age','The light goes out by degrees. In your closed hand a point of the last day burns on with something like anger.')
   })
-  if(!f.night)a('giveStar','Turn the wings towards the light','Keep the small lives warm. Learn to ride the other side of a shadow.',()=>{
+  if(!f.night)a('giveStar','Turn the wings towards the light','Permanently shelter the small lives. Gain wings instead of a gem.',()=>{
     if(!f.savedStar)c.give('frShade')
     f.savedStar=true
     bind(c,'age','For once the light goes where you mean it to go. Each of the little hoops unfolds a tiny living body. They climb into the air and continue past you, making for a place at the other end of time where a newborn star is waiting.')

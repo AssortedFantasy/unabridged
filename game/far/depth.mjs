@@ -84,7 +84,7 @@ export function basic(c,a) {
   if(!j)return
   const safe=camps.includes(c.at)
   if(!safe)a('recall','Pull back to shelter','Abandon the current climb or flight. Keep the discoveries in this expedition.',()=>recoil(c),2,'Retreat')
-  if(safe&&r.air<cap(c)||safe&&r.noise)a('tent','Sleep under the rock','Reset breath and alarm. Heal all injury. The distant pulse stays still.',()=>{
+  if(safe&&(r.air<cap(c)||r.noise||r.spent[r.camp]||c.hp<c.maxHp))a('tent','Sleep under the rock','Reset breath and alarm. Heal all injury. The distant pulse stays still.',()=>{
     r.air=cap(c);r.noise=0;c.heal(c.maxHp);r.spent={}
     c.log('You sleep for a long time to the sound of the world breathing. Under your face the stone is almost warm.')
   },8,'Camp')

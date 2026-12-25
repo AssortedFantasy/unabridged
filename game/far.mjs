@@ -63,6 +63,7 @@ export default {
     const f=c.f
     if(!f.awake&&!job(c))return
     if(places[c.at]){
+      if(f.echo&&a.hours&&--f.left<=0)f.echo=''
       if(f.run){
         listen(c,a)
         if(f.run.noise>=6&&c.hp>0)recoil(c)

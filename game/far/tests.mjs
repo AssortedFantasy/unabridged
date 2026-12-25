@@ -11,5 +11,7 @@ export const tests=[
   {name:'Whole of a step',steps:[find,rig,climb,fly],check:c=>c.at==='green'&&c.has('frBlinkstone')&&c.done('far:home')},
   {name:'Focus an ember through a leaf',steps:[as('glass'),h('see go:green see join')],check:c=>c.has('frLight03')},
   {name:'Warm bones',steps:[as('oracle'),h('see foretell go:green go:market buy:wood go:green see wake')],check:c=>c.has('frBoneember')},
-  {name:'Echo the road',steps:[as('folio'),h('go:green go:market wait see bodyxxo')],check:c=>c.trait('speed')>=4}
+  {name:'Echo the road',steps:[as('folio'),h('go:green go:market wait see bodyxxo')],check:c=>c.trait('speed')>=4},
+  {name:'Loop in the near country',steps:[past,h('go:green see peg go:market go:pass go:high go:sky go:clock go:sun go:steppe go:vine go:green')],check:c=>c.has('frKnot')&&c.done('far:loop')},
+  {name:'The moon swimmer',steps:[find,h('crossfrStems crossfrTangle beat lift crossfrStems silk crossfrMirror wade turn bow bow bow crossfrLung sink leave')],check:c=>c.at==='green'&&c.has('frMoon')&&c.has('frDrop')}
 ]
