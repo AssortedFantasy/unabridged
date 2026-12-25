@@ -5,7 +5,7 @@
 // private. Grafts leave the species unchanged. No changes without signatures.
 import {signs} from './brew/signs.mjs'
 import {chemicals,lab,vats,vesselScene,close,ess,elixirs} from './form/vat.mjs'
-import {tone,changed,travel} from './form/body.mjs'
+import {wounded,tone,changed,travel} from './form/body.mjs'
 import {tact} from './brew/matter.mjs'
 import root from './form/root.mjs'
 import fang from './form/fang.mjs'
@@ -54,7 +54,7 @@ function trigger(c,a,p){
   const f=c.f
   switch(f.organ){
     case 0:if(c.hp<c.maxHp&&c.state.xp.wild>p.xp.wild){c.heal(3);c.log('The little root tastes rain. You feel stronger.')}break
-    case 1:if(c.hp<p.hp){c.give('brewMolar',2);c.log('Two drowned teeth fall from the second tongue.')}break
+    case 1:if(wounded(c,p)){c.give('brewMolar',2);c.log('Two drowned teeth fall from the second tongue.')}break
     case 2:if((a.cost.coin||0)>=4){c.give('formCoal');c.log('A sun coal falls into your change.')}break
     case 3:if(a.hint.includes('Kite bone −1h')){f.uses=1+(f.day===1+Math.floor(p.hour/24)?f.uses:0);f.day=1+Math.floor(p.hour/24)}break
     case 4:{

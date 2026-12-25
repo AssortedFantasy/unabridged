@@ -1,6 +1,6 @@
 // A swarm is both player and labour force. Each five-hour brood yields
 // three adult companies plus diet bonuses. Pupae mature on the road.
-import {action,cash,diet,moment,towns,travel,price,route,hint} from './body.mjs'
+import {wounded,action,cash,diet,moment,towns,travel,price,route,hint} from './body.mjs'
 import {grade,hand,tact} from '../brew/matter.mjs'
 import {has} from './vat.mjs'
 const names=['Crown','Hand','Nose','Gullet']
@@ -27,10 +27,13 @@ const dietTags='meat herb food fish animal grain sugar honey poison bait insect 
 function clutch(c,id){
   return Math.min(7,2+grade(c,id)+(has(c,id,'meat fish insect bait poison')?2:0)+(c.rank('wild')>=5?1:0))
 }
+// Employed pairs still belong to their role, even while a brood hatches.
+const capacity=(b,i)=>b.work?.i===i?2:4
 function addYoung(b,n){
   const old=total(b)
-  for(let j=0;j<n&&total(b)<12;j++){
-    const i=b.parts[b.favour]>=4?b.parts.indexOf(Math.min(...b.parts)):b.favour
+  for(let j=0;j<n&&total(b)<(b.work?10:12);j++){
+    const slots=b.parts.map((n,i)=>n<capacity(b,i)?n:Infinity)
+    const i=slots[b.favour]===Infinity?slots.indexOf(Math.min(...slots)):b.favour
     b.parts[i]++
   }
   return total(b)-old
@@ -71,7 +74,7 @@ export default {
     return {heart:-2+Math.floor(h/2),speech:Math.floor(h/2),might:x,blade:Math.floor(x/2),guard:Number(x>=3),sight:s,stealth:s,guile:s>=3?2:s>=1?1:0,haul:g-2,craft:x>=2?1:-1}
   },
   view(c,b){
-    return total(b)+'/12 companies · '+arrangement(b)+'. '+b.age+'/'+(5+b.parts[3])+' work hours before a loss. Lose one more for taking damage. Larger groups go first. At four companies or fewer, linked roads take one hour less.'+(b.parts[2]>=2?' Cart tracks '+b.track+'/3. Each public road counts once per day.':'')+'\n\nHatch first into '+names[b.favour]+'. '+(b.brood?b.brood.n+' young due in '+(b.brood.due-c.hour)+'h. ':'Feed the colony to start a brood. ')+(b.work?'Two companies working in '+c.place(b.work.at).name+(b.work.due<=c.hour?' · ready.':' · '+(b.work.due-c.hour)+'h left.'):'Find jobs in towns.')
+    return total(b)+'/12 companies · '+arrangement(b)+'. '+b.age+'/'+(5+b.parts[3])+' work hours before a loss. Lose one more for taking damage. Larger groups go first. At four companies or fewer, linked roads take one hour less.'+(b.parts[2]>=2?' Cart tracks '+b.track+'/3. Each public road counts once per day.':'')+'\n\nHatch first into '+names[b.favour]+'. '+(b.brood?b.brood.n+' young due in '+(b.brood.due-c.hour)+'h. ':'Feed the colony to start a brood. ')+(b.work?'Two '+names[b.work.i]+' places reserved. Collect in '+c.place(b.work.at).name+(b.work.due<=c.hour?' · ready.':' · '+(b.work.due-c.hour)+'h left.'):'Find jobs in towns.')
   },
   change(c,b){
     const small=total(b)<=4,nose=b.parts[2]
@@ -112,7 +115,7 @@ export default {
       }
     }
     if(action(a))b.age+=a.hours
-    const cost=Math.floor(b.age/(5+g))+Number(c.hp<p.hp&&a.hours>=0&&!a.id.startsWith('wear:')&&!a.id.startsWith('remove:'))
+    const cost=Math.floor(b.age/(5+g))+Number(wounded(c,p)&&a.hours>=0&&!a.id.startsWith('wear:')&&!a.id.startsWith('remove:'))
     b.age%=5+g
     if(cost)loss(c,b,cost)
   },
@@ -125,7 +128,7 @@ export default {
     if(b.from!==null){
       const i=b.from
       add('loose','Cancel rearrangement',{hours:0,group:'Society'},()=>{b.from=null;c.log('You shake out your cuffs.')})
-      for(const [j,title]of names.entries())if(j!==i)add('place'+j,'Move one to '+title,{group:'Society',hours:0,hint:roles[j],disabled:b.parts[j]===4?'Full.':!b.parts[i]?'Source empty.':''},()=>{
+      for(const [j,title]of names.entries())if(j!==i)add('place'+j,'Move one to '+title,{group:'Society',hours:0,hint:roles[j],disabled:b.parts[j]>=capacity(b,j)?(b.work?.i===j?'Two places reserved for returning workers.':'Full.'):!b.parts[i]?'Source empty.':''},()=>{
         b.parts[i]--;b.parts[j]++;b.from=null
         c.log('For a moment the world looks completely strange. '+arrangement(b)+'.')
       })
@@ -140,7 +143,7 @@ export default {
     if(b.work){
       const {i,due,at}=b.work
       add('pay','Recall workers in '+c.place(at).name,{group:'Piecework',disabled:c.at!==at?'Meet them on site.':c.hour<due?'Wait '+(due-c.hour)+'h.':''},()=>{
-        b.work=null;addYoung(b,2)
+        b.work=null;b.parts[i]+=2
         c.log(trades[i][4]+' Received '+cash(c,trades[i][5])+'.')
         if(!b.served.includes(i))b.served.push(i)
         c.xp(i%2?'craft':'heart',2)
@@ -149,7 +152,7 @@ export default {
     }else if(towns.includes(c.at)){
       for(const [i,[title,role]]of trades.entries()){
         const d=Math.max(3,10-Math.floor((i%2?hand(c):tact(c))/2))
-        add('send'+i,title,{group:'Piecework',hint:'Leave two '+role+' companies for '+d+'h. Collect here.',disabled:b.parts[i]<2||total(b)<4?'Need two of this kind and four in all.':''},()=>{
+        add('send'+i,title,{group:'Piecework',hint:'Leave two '+role+' companies for '+d+'h. They keep their places until you return.',disabled:b.parts[i]<2||total(b)<4?'Need two of this kind and four in all.':''},()=>{
           b.work={at:c.at,i,due:c.hour+d};b.parts[i]-=2
           c.log(trades[i][3])
         })

@@ -14,8 +14,8 @@ function mating(b,id){
   const t=b.trees[id],ks=Object.keys(b.trees),other=t.partner||ks[(ks.indexOf(id)+ks.length-1)%ks.length]
   return {other,dose:product([t.a,b.trees[other].b])}
 }
-function growth(c,id){
-  const w=outsideWeather(c,id)
+function growth(c,id,hour){
+  const w=outsideWeather(c,id,hour)
   return (w.season==='winter'?0:1)+(w.wet||w.fog||w.season==='spring'?1:0)+(w.season==='summer'&&!w.heat?1:0)
 }
 function fruit(c,b,t,n){
@@ -38,7 +38,8 @@ export default {
     let here=available(c.at)?'Plant a stock here with wood, seed, food or herb.':'Plant on an open public landmark, for example Candle Fen or the Green.'
     if(t){
       const {dose,other}=mating(b,c.at)
-      here=details(c,t)+' · sap '+t.sap+'/8 · growth now '+growth(c,c.at)+' per six hours. '+c.place(other).name+' pollen gives '+dose.name+'.'
+      const wait=6-c.hour%6
+      here=details(c,t)+' · sap '+t.sap+'/8'+(t.sap<8?' · forecast +'+Math.min(8-t.sap,growth(c,c.at,c.hour+wait))+' sap in '+wait+'h':'')+'. '+c.place(other).name+' pollen gives '+dose.name+'.'
     }
     return n+' stocks · '+b.picked+' harvests. '+here+'\n\nTake fruit at 3 sap. Travel between mature stocks through the roots. Tended trees add 2 Guard here. The last stock planted before this one supplies its marrow unless you direct the pollen.'
   },
@@ -48,10 +49,10 @@ export default {
     }
   },
   tick(c,b,from,to){
-    const hours=Math.floor(to/6)-Math.floor(from/6)
-    if(!hours)return
+    const next=(Math.floor(from/6)+1)*6
+    if(next>to)return
     for(const [id,t]of Object.entries(b.trees)){
-      if(t.sap<8)t.sap=bounded(t.sap+growth(c,id)*hours,8)
+      for(let h=next;h<=to&&t.sap<8;h+=6)t.sap=bounded(t.sap+growth(c,id,h),8)
     }
   },
   after(c,b,a,p){

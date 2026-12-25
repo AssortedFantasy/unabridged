@@ -20,6 +20,13 @@ export const tests=[
   {name:'coal belly',steps:[end(2),green,act('burn','eatwood','winter'),'bake','form:door'],check:c=>c.done('form:flame')&&c.f.body.done.includes('green')},
   {name:'a cloud passes',steps:[end(3),fen,act('gather','flyN','fold')],check:c=>c.at==='green'},
   {name:'become a widow',steps:[end(4),green,act('borrow0'),'bake',act('print','settle')],check:c=>c.done('form:eye')&&c.trait('heart')===3},
+  {name:'Sloughing a coat at full health',steps:[end(5),mine,'ore',act('stone','eatore','stone','eatore'),'rest','form:slough'],check:c=>c.hp===c.maxHp&&c.f.body.ring===0&&c.f.body.slabs.length===1},
+  {name:'Recall the pair after a hatch',steps:[born(1),green,act('favour','favour','favour','send0','lay','eatbread'),'rest','rest',c=>{
+    const b=c.f.body
+    if(b.parts[0]!==2||b.parts.reduce((a,x)=>a+x,0)!==10)throw Error('Brood took the returning workers’ places')
+    return 'form:pay'
+  }],check:c=>c.f.body.parts[0]===4&&c.f.body.parts.reduce((a,x)=>a+x,0)===12&&c.f.body.parts[1]>=3},
+  {name:'Recall the pair before a hatch',steps:[born(1),green,act('send3'),'rest','rest','form:pay'],check:c=>c.f.body.parts.join()==='2,2,2,2'},
   {name:'the ringing road',steps:[end(5),mine,'ore',act('stone','eatore','stone','eatore','wall')],check:c=>c.done('form:shell')&&c.trait('guard')===2}
 ]
 

@@ -2,7 +2,7 @@
 // weathering surface sets the extra skill. Opposite neighbours resonate.
 import {next,signs} from '../brew/signs.mjs'
 import {assay,grade,hand} from '../brew/matter.mjs'
-import {travel,price,bounded,diet,cash,moment,changed} from './body.mjs'
+import {wounded,travel,price,bounded,diet,cash,moment,changed} from './body.mjs'
 const suitable='stone rock clay glass gem ore metal shell bone ceramic chalk crystal sand gravel mineral salt iron'
 const faces=['wild','blade','craft','guile','lore','heart']
 const terrain=[
@@ -45,7 +45,7 @@ export default {
   },
   after(c,b,a,p){
     if(travel(a)&&b.ring)b.ring--
-    if(c.hp<p.hp&&!a.id.startsWith('wear:')&&!a.id.startsWith('remove:')&&b.slabs.length){
+    if(wounded(c,p)&&!a.id.startsWith('wear:')&&!a.id.startsWith('remove:')&&b.slabs.length){
       b.ring=bounded(b.ring+1+song(b),9)
       loss(c,b)
     }
