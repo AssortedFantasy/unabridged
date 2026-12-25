@@ -1,0 +1,84 @@
+// The hedge knight. key:house / key:wake / key:ride. knStep, knFold, knSteel, knBell.
+import {story} from '../story.mjs'
+export default story('key','The brass key',String.raw`
+>knLoft|The room under the eaves|A slope of white plaster. A ewer, a sprig of dried rosemary and a little square bed. Under the sheet the shape of a man is quite unmistakable.
+>knMarch|The Hundred Acre War|The barley stands at shoulder height. Amid a great many flags the battle goes on, so slowly that a bee has made a home in the eye of a passing arrow.
+>knTent|The hours tent|Men in the moss-green and the red of the two armies sit on the floor sharing a pipe. There are thirteen cuts in the tent wall and a different summer shows through each.
++knStep|Seven-league boots|They know their way home. Go back to the inn from any of the ten old landmarks in one hour.
++knFold|Tent of the field|The knight’s cloak. Spread it at an old landmark to dress your wounds for free.
++knSteel|Long Petal|A blade so thin that you can read through it.
++knBell|Supper bell|The people who fought in the barley will answer if you ring.
+@inn
+turn 0h|Examine the brass key|The teeth spell out a word in the old way. HOME. The shaft has three little hollows in it, a pair of boot prints, a spray of barley and a long thin wound.\n\nYou hear steel on wood upstairs. The door to the knight’s room has begun to splinter.
+ask 0h|Ask the innkeeper about the knight|“I knew him as Sir Pim. Paid seven years in advance for the room. Always took his meals upstairs. Sometimes I had to bring him as many as forty suppers.”\n\nShe holds out a greasy book. Under yesterday’s date, in many different hands, someone has been practising a signature.
+up* !sword >knLoft 0h|Follow the sword upstairs|It is taking the stairs in little bounds, like a salmon working its way upstream. You get there just as it hurls itself point first at the lock. The door flies open.
+room* sword >knLoft 0h|Visit the knight’s room|The key turns over in your pocket.
+@knLoft
+: !sword|The sword is trying to cut the bulge under the blanket out of the bed.
+pin !sword =sword +knSteel ~blade:2 +hurt:2|Pin the sword with your boot|A sharp kiss on your ankle and you have it. You slash the sheet. Hundreds of little men in green and red tumble out of the shape of the knight. They flee into a crack in the floor.|Lose 2 health.
+hush !sword =sword +knSteel ~heart:2|Sing a lullaby to the sword|You remember a verse about beating a sword into a ploughshare. It falls asleep, still quivering. Under the sheet about five hundred men no longer than your thumb give a tremendous cheer.
+: sword !inside|Some tiny soldiers have stayed behind. They lift a floorboard and motion for you to follow.
+talk sword 0h|Hear the two small captains|“Pim,” they say together. Each points at the other. They roll up their sleeves to show you the knight’s arms tattooed on their arms.\n\n“A whole war hid inside him when the roads came back. Now we have to find somewhere else to go.”|Learn what became of Sir Pim.
+inside* sword !ended >knMarch|Slip through the floor|The grain of the wood parts like stalks of corn. Somewhere high up a door shuts with a noise like the end of days.
+down* >inn 0h|Go downstairs|The fire smells of apples.
+@green
+prints !boots 0h|Inspect the little parade of footprints|The knight’s boots have tried every dance in the county while waiting for a partner. A girl points out where they’re hiding. “Couldn’t stand still for the funeral.” They jiggle behind the well.
+dance prints !boots =boots +knStep ~heart +hurt:1|Dance until the boots give in|Heel, toe, back and away. You go once around the well and seven times around the parish. Your feet are raw but you come home shod.|Lose 1 health. Unlock a quick way home.
+bait prints !boots -bread =boots +knStep ~guile|Lay a trail of crumbs|Behind the sparrows come the boots, tiptoeing elaborately. They let you in for the price of a heel of bread.|Unlock a quick way home.
+: sword !cloak|A red thread from Sir Pim’s cloak runs along the lane into Hartwood.
+@woods
+red !cloak 0h|Trace a red thread into the trees|An old woman is having a nap inside the knight’s cloak. The wind tries to lift it and it tucks her in again. On her other side sleeps a wounded wolf.
+trade red !cloak -cloth =cloak +knFold ~craft:2|Sew a blanket in its place|You make two pockets to warm the wolf’s feet. The cloak comes up on your shoulders like a cat.|Gain a shelter that heals wounds.
+sit red !cloak 5h =cloak +knFold ~wild:2|Sit with them until they wake|The woman and the wolf begin to talk, each in the other’s language. You hear your name. The woman gives you the cloak. “Look after them,” says the wolf.|Gain a shelter that heals wounds.
+@knMarch
+: !parley|A scout waves furiously at you from the far end of a violent, almost stationary volley.
+rush !parley =parley +hurt:4 ~blade:2 >knTent|Run between the arrows|You have time to watch the point of an arrow go in at one side of your hand and come out at the other. The scout pulls you through the last few feet.|Lose 4 health.
+bridge !parley &+rope =parley >knTent ~craft:2|String a rope above the volley|You lash the rope between two pikes that happen to be in flight. You are halfway across when the archers begin taking bets.
+duck !parley &+knFold =parley >knTent ~guile:2|Wear both armies’ colours|You turn the cloak to show a red lining, a green back. The volley opens in front of you like the teeth of a comb.
+tent* parley >knTent 0h|Cross to the hours tent|The arrows are still where you left them.
+trail* >knLoft 0h|Climb back up the straw|The roof of the world is surprisingly dusty.
+@knTent
+out* >knMarch 0h|Leave the tent|A bee bears down on the battle like a small yellow sun.
+terms 0h|Ask what the war was for|An old archer laughs and takes you out behind the tent. She points to a little heap of cannonballs. “The last two abbots of St Orra’s each wanted to be remembered as the man who rid the country of those. Here we are.”\n\nA cannonball hatches as you watch. Something with six small legs sprints away.
+share -bread +knBell =bell ~heart:2|Divide a loaf among the soldiers|The grain in a single slice is enough for a standing army. The archer takes the bell off the cook’s belt and gives it to you. “Ring when it’s time to go.”
+story terms !bell 0h =bell +knBell ~lore|Tell them about the Reversal|You draw the roads in the dirt in the order they came back. The men are quiet for a long while. A cook unbuckles his bell. “Could you show us?” 
+: bell|The captains have a plan. Find the boots on Brackenford Green and the cloak in Hartwood, then bring both to the tent. Or seek the thirteenth stone knight at Saint Orra’s Keep.
+roll bell &+knFold &+knStep =ready ~craft:3|Roll the field up in the cloak|With each turn of the cloth another furlong gives up its battle. At last you can hold the war in one hand. The boots paw the ground. The armies have elected you Sir Pim for the day.
+@ruin
+saint bell !ended 0h|Look into the stone knight’s hand|In the stone palm, a little stone farm. Behind the farm, two hundred and forty empty cottages. Under the cottages, the clean imprint of a key. The thirteenth knight lets a stone tear fall.
+house saint !ended =ended ~lore:5|Give the soldiers the stone village|The key turns and the cottages take on colour. The first thing the archers do is put up a stockade against mice. A year from now they will make peace and ride them.\n\nA man in his smallclothes appears beside you. “They’ve been standing on my heart for seven years,” says Sir Pim. He draws a long delighted breath, and dissolves.|Settle the armies here permanently. Keep your gear.|A country in the hand
+@knTent
+wake ready !ended =ended >inn +coin:20 ~heart:5|Ring them home to Brackenford|Suddenly the inn is full of naked strangers. Someone finds tablecloths. Someone rolls out a barrel. In the general confusion an old archer kisses the cook.\n\nThe last man out is so faint you can see through him. He presses twenty pennies into your hand, tries to say something and, with some relief, falls apart into a cloud of barley chaff.|Bring both armies back to full size. They will stay at the inn.|Forty suppers
+ride ready !ended =ended >green ~blade:5|Take the war into your own heart|The armies settle into the space between two beats. There is a little scuffling before everyone is comfortable. You are standing on the green and a girl with a saucepan on her head has just called you Sir Pim.\n\nWhen you laugh, half a thousand people laugh with you.|Become the next Sir Pim and gain a company of scouts.|The hundred acre heart
+@inn
+: wake|In the kitchen the archers are getting through the potatoes at a prodigious rate.
+cook* wake -fish +bread:4 +coin:3 2h|Help the old company cook|They pay in loaves and small change. One of the officers puts half a fish in his pocket, out of habit.
+: ended !wake|The innkeeper keeps the key to the empty room on a cord round her neck. Sometimes it moves when you pass.
+@ruin
+mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home with a small fortune in iron and a great deal of news about the private lives of birds.
+? house|The soldiers have settled in the stone village at Saint Orra’s Keep. Feed the cavalry bread for supplies.
+? wake|The old company cooks at the Fox and Firkin. Bring fish to help.
+? ride|Your scouts will forage at the ten old landmarks.
+? ready|Choose a home for the armies at the hours tent or Saint Orra’s Keep.
+? bell|Find boots on the green and a cloak in Hartwood. Bring them to the hours tent, or visit Saint Orra’s Keep with the bell.
+? parley|Talk to the soldiers in the hours tent. Bring bread or ask about the war.
+? sword|Go under the floorboards upstairs at the inn. Rope or a cloak from Hartwood will help.
+? !sword|The knight’s sword went upstairs at the Fox and Firkin. His boots went out to the green.
+%house up pin talk inside rush terms story out trail down @green @market @pass @ruin saint house mice
+%wake turn ask @green prints bait @woods red sit @green home up hush inside duck share roll wake
+%ride @green prints dance @market buy:cloth buy:rope @green @woods red trade home up pin inside bridge share roll ride forage
+`,{
+ actions(c,add){
+   if(!['inn','green','woods','market','quay','coast','fen','pass','mine','ruin'].includes(c.at))return
+   if(c.f.boots&&c.at!=='inn') add('home','Walk home in the boots',{group:'Travel',hint:'Return to the Fox and Firkin.'},()=>{
+     c.move('inn'); c.log('One enormous stride and you’re back at the inn.')
+   })
+   if(c.f.cloak&&c.hp<c.maxHp) add('mend','Shelter under the cloak',{group:'Essentials',hours:0,hint:'Heal 6 health.'},()=>{
+     c.heal(6); c.log('The old cloth smells faintly of lavender. Your wounds knit beneath it.')
+   })
+   if(c.f.ride) add('forage','Send out your scouts',{group:'Essentials',hours:2,hint:'Gather three kinds of supplies.'},()=>{
+     const loot=Array.from({length:3},()=>c.pick(['salt','herb','fish','ore','wood','ink','oil']))
+     loot.forEach(k=>c.give(k)); c.log('Your scouts bring back '+loot.join(', ')+'.')
+   })
+ }
+})
