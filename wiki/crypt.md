@@ -1,0 +1,82 @@
+# The Long Funeral
+
+At Saint Orra’s Keep take **1A1 · Orra’s Postern**. The other entrance is **3A4 · The Strand Below** at [the Lantern Sea](atlas.md). Eighty rooms lie in five ages beneath the keep. Dig your own passages, change the flow of hazards, guide convoys, and look for the first grave.
+
+## Play
+
+**Pull the blue cord** to return to the surface with your pack. Close any open menu or break away from battle first. The expedition resets your lamp to at least 16, clears Dread and leaves your changes to the dungeon in place. Defeat returns you to the inn under the ordinary [recovery rules](Rules.md).
+
+### Navigating
+
+The first number is depth, the letter is the column from west to east, and the last number is the row from north to south. A room directly below 1A1 is 2A1. **Survey and pin a route** works even for rooms you haven’t seen. It suggests your next step and recalculates when you dig. Choose safer routes to give present hazards more weight. The recommendation cannot predict what a breach will release.
+
+| Depth | Age | Places to start |
+| --- | --- | --- |
+| 1 | Siege Lines | Cookhouse 1B1, Blue Ropes 1A2, hospital 1B3 |
+| 2 | Bronze City | Deserters 2A2, Wheel Chapel 2D1, Little Triumph 2B4 |
+| 3 | White Mere | Mothers 3C1, drowned school 3B3, Organ Loft 3D4 |
+| 4 | Burning Wood | Last Hearth 4B2, Wolf Loom 4C2, spinner 4B4 |
+| 5 | Lower Sky | Lower Morning 5A1, Hill of All Graves 5B3, First Grave 5C4 |
+
+Every A4 has a hoist. Engage each one you want to connect. Bring a bronze nail or craft 2 to engage it, then oil to ride. The first free descent is from the barracks at 1A2 to 2A2.
+
+### Changing a room
+
+**Search** each room. Sift a searched room again in **Tools and salvage** for the same material at the cost of Dread. Wood and ore make a sapper’s beak. Equip it to dig faster. A lamp won’t illuminate a daylight mechanism. Grind an inscribed slate with black glass for powder of stars.
+
+Selecting a blocked direction opens the work menu. You can excavate any wall, roof or floor within the grid. Digging scales with dig, craft and might. New paths work both ways. Get squared ashlar from digging. You can use it to lower a sluice across an open path. You can still walk through, but flows and freight stop. Raising the sluice returns the block.
+
+**Work on the ground** lets you change even open paths. **Control sources** operates on the current room. Capping a source doesn’t stop flows from other rooms. Changing the ground won’t hurt you until the next crossing. Check the movement preview again before setting out.
+
+| Field | How it travels | Protection |
+| --- | --- | --- |
+| Water | Three rooms, never up | Sail, a coracle or a raised path |
+| Fire | Two rooms, never down | Fire resistance, frost or water |
+| Steam | Fire meets water | Rain and fire resistance |
+| Fumes | Two rooms, never down | Water, fire, wild skill or a charcoal screen |
+| Frost | Two rooms | Warmth |
+| Current | Six rooms over water or copper wire, even through walls on wire | Focus or a grounding cap |
+| Sunlight | Three rooms in a straight line | Protects against darkness and starfall |
+
+You can build a refuge for two ashlar, one wood and one cloth. A refuge protects against all terrain damage but flows keep moving through it. Sleep behind a closed door to refill health, clear Dread and get at least twelve lamp turns. Ordinary rest only heals. Dark crossings cost two health unless you have sight 4 or protection. At eight Dread enemies hit harder. At twelve even a lit crossing can hurt. Starlight under **Lamp and protection** protects the next step.
+
+### Guardians and relics
+
+You can keep walking past a guardian. It holds the local relic and sometimes blocks a story. Fight to break vigor or speak and make an offering to break resolve. Some guardians can be deceived. Equipment and ordinary food remain available. Resting ends the fight and restores the opponent.
+
+- Brace against Cleaver for a counterattack and three breath. Sidestep Needle. Brace against Gale.
+- Build momentum by avoiding damage. Spend it and two breath on a heavy stroke. Quick cuts and speech restore one breath.
+- Sight and lore reveal the next move. Heart and spirit improve speech. Guile unlocks a hidden strike. Craft, fire protection and sail help you weaponize terrain.
+- You can always break away with at least one health.
+
+The **Book of relics** lists all 34 powers and the locations of buried pieces. Search first and check the recovery condition. Equip a relic and do what its description suggests. The book shows awakened powers and can repeat certain remembered deeds. Awakened equipment improves your traits outside the dungeon too.
+
+### Diplomacy
+
+Accept all three commissions if you like. **Freight book** finds a clear route, or suggests the work needed to open one. Order a convoy partway by calling it to your position. Every gap needs a bridge. A barge needs water or a raised path in each intermediate room. Capping the current at 3A1 can spare a lot of work.
+
+## Connections
+
+Carry personal messages for the delegations to Candle Fen, the Ninth Borough and the Jade Estuary. A house in [Aul](after.md) offers another way to help Osric. Pitch from [Copper Delve](deep.md) and tallow hands from Aul fuel the lamp. Active shapes from [Ard](marrow.md) are useful for digging, reaching high relics and enduring the Lower Sky.
+
+## Spoilers
+
+### People and doors
+
+Get the cook’s story, lower yourself into the bell at 1D1 or tip it with two blocks, then take the boots to the cook. Watch the boat at Orr Ferry. Telling him what happened opens a refuge and a road. The other answer keeps the kitchen running.
+
+In Wheel Chapel turn the first crank once, the second twice and the third twice. In the Tin Orchard take Teal’s twig to the Yearwood. Let the image grow to open a road, or keep the old image for a daily pouch of coins.
+
+Take the school record at 3B3. Copy the marks at 3B1, 3C2 and 3D3. Or wear the moth from 3C3 and read a searched room in the relic book. Return to school, then overcome the Bellows Man at 3D4. Supply water without current. Play white, green, blue. Go to 3C3 for the decision.
+
+At 4B2 feed the fire three bundles. Follow the loom to the spinner, who needs daylight without fire. Resolve the Long Hunt and decide what to tell the father. One answer opens a refuge, the other a passage to Houndfell.
+
+### Peace and the first grave
+
+Resolve all three convoys. At Little Triumph each delegation needs four votes. With four trust in each, try bread first, a key at each port and a single list of names. Signing opens fast passages and a weekly grant. Selling the map ends talks.
+
+At 5C4 recover Iven’s name. Listen at 5C1, 5D2 and 5D3, settle the Only Witness, offer a memory on the hill, or finish Sol’s letter story in Aul. The grave offers three proofs. All three let you meet the mourner peacefully. A fight is possible without any proofs.
+
+Burial under stone creates shelter. Choosing the air lights the Lower Sky. To choose the garden and open a path to Brackenford Green, win the ring at 5B4, equip it and greet the dawn through the relic book at 5C4.
+
+Return for three optional winters of escalating difficulty. Blood wins Death’s first law. Mercy wins the head of the sun. Wake the sword to cut a permanent two-way door to the keep, Cloth Market or Stillwater.

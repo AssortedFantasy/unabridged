@@ -26,7 +26,7 @@ const relics=[
     'Cut in half a thousand years ago and still crisp along the edge.','Visit an old tree in Hartwood for harvests from another age.'],
   ['Whisk','Knife of Falling Rain','hand',{blade:1,rain:2},{speed:2,blade:2},'wet',
     'The blood groove fills with fresh water.','Your quick cut draws an extra three blood on wet ground.',23,'wet'],
-  ['Pin','A King’s Permission','charm',{speech:2,guile:1},{luck:2,spirit:1},'oath',
+  ['PinOfKings','A King’s Permission','charm',{speech:2,guile:1},{luck:2,spirit:1},'oath',
     'A permission slip rolled so tightly about a sharp pin that the two have fused.','An extra seal for the three embassies.'],
   ['Lid','Cap of the Blue Bolt','head',{sight:2},{focus:2,fire:2},'shock',
     'The blue enamel stands up on the surface like beads of sweat.','Ground the entire electrical current in the room when you enter.',27,'copper'],

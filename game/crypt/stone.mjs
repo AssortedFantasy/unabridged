@@ -28,7 +28,7 @@ for(const path of [
 ]) for(let i=1;i<path.length;i++)roads[edge(path[i-1],path[i])]='open'
 for(const [kind,pairs] of Object.entries({
   hinge:[[1,5],[2,3],[6,7],[10,14],[14,15],[18,19],[22,23],[26,27],[30,31],[33,37],[35,39],[40,41],[47,63],[54,55],[69,70]],
-  briar:[[5,6],[9,10],[10,11],[17,21],[37,41],[48,52],[49,53],[50,51],[52,53],[61,62],[62,66+12],[65,66]],
+  briar:[[5,6],[9,10],[10,11],[17,21],[37,41],[48,52],[49,53],[50,51],[52,53],[61,62],[62,78],[65,66]],
   glass:[[7,11],[15,31],[21,37],[25,29],[34,35],[36,40],[41,42],[45,46],[51,55],[58,74],[68,72],[74,78]],
   gap:[[11,15],[13,29],[19,35],[23,27],[31,47],[38,39],[42,43],[43,47],[50,66],[58,59],[67,71],[73,77]],
   seal:[[3,19],[5,21],[21,25],[27,43],[29,45],[39,55],[44,60],[48,64],[55,71],[57,73],[60,76],[66,70],[70,71],[72,73],[74,75],[77,78]],
@@ -142,19 +142,48 @@ export function chart(c,field) {
 }
 // Logistics takes the walkable graph, never a line through walls. Dams,
 // live currents and hazards can break supply lines without blocking players.
-export function path(f,a,b,field,kind) {
-  const queue=[[a]],seen=new Set([a])
-  for(const route of queue) {
-    const last=route.at(-1)
-    if(last===b)return route
-    for(const n of around[last]) {
-      if(n<0||seen.has(n)||!pass(f,last,n))continue
-      const x=field[n],k=type(f,last,n)
-      if(kind!=='ghost' && !x.shelter && (x.fire||x.volt||x.gas&&!f.forts[n]?.filter))continue
-      if(kind!=='ghost'&&k==='gap'&&!f.bridges[edge(last,n)])continue
-      if(kind==='barge'&&!x.water&&n!==b&&!f.forts[n]?.walk)continue
-      seen.add(n);queue.push([...route,n])
+export function stops(f,a,b,dest,x,kind) {
+  const k=type(f,a,b),key=edge(a,b),blocks=[]
+  if(!pass(f,a,b))blocks.push(f.dams[key]?'raise sluice':'break '+locks[k].toLowerCase())
+  if(!x.shelter) {
+    if(x.fire)blocks.push('quench fire')
+    if(x.volt)blocks.push('cut current')
+    if(x.gas&&!f.forts[b]?.filter)blocks.push('filter fumes')
+  }
+  if(k==='gap'&&!f.bridges[key])blocks.push('build bridge')
+  if(kind==='barge'&&!x.water&&b!==dest&&!f.forts[b]?.walk)blocks.push('flood or lay path')
+  return blocks
+}
+// A shared weighted search for a source, a footpath or the fewest works to
+// unblock a convoy. Importantly, the returned road is advice, never a jump.
+export function plan(a,b,score) {
+  const q=[a],distance={[a]:0},prev={}
+  while(q.length) {
+    q.sort((u,v)=>distance[v]-distance[u])
+    const n=q.pop()
+    if(n===b) {
+      const route=[n]
+      for(let i=n;i!==a;)route.unshift(i=prev[i])
+      return route
+    }
+    for(const m of around[n]) if(m>=0) {
+      const cost=distance[n]+score(n,m)
+      if(cost>=(distance[m]??Infinity))continue
+      prev[m]=n
+      distance[m]=cost
+      if(!q.includes(m))q.push(m)
     }
   }
   return null
+}
+export const path=(f,a,b,field,kind)=>plan(a,b,(n,m)=>stops(f,n,m,b,field[m],kind).length?Infinity:1)
+export function repair(f,a,b,field,kind) {
+  const blocking=(n,m)=>stops(f,n,m,b,field[m],kind)
+  const route=plan(a,b,(n,m)=>1+81*blocking(n,m).length)
+  const work=[]
+  for(let i=1;i<route.length;i++) {
+    const n=route[i-1],m=route[i],jobs=blocking(n,m)
+    if(jobs.length)work.push(code(n)+' → '+code(m)+' '+jobs.join(' and '))
+  }
+  return 'Suggested · '+route.map(code).join(' → ')+'. Work · '+work.join(' / ')+'.'
 }
