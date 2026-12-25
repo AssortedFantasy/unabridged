@@ -12,7 +12,7 @@ CottonGrass|Bog cotton|fiber cotton|fen fell frost|s3|White tassels drying on a 
 Papyrus|Paper sedge|fiber reed paper|jade sun|a4|A three-cornered stem with a fan of green streamers.
 Cane|Sweet cane|sugar food reed fiber|jade sun|h4|A little sweetness leaks from the joints.
 Straw|Rye straw|fiber grain|green steppe plotYard|h2|A tied bundle with a few unthreshed heads left in it.
-Bast|Dune grass|fiber root|coast rim ink|a2|Sand falls from the fine pale roots for days.
+DuneGrass|Dune grass|fiber root|coast rim ink|a2|Sand falls from the fine pale roots for days.
 Milk|Wind floss|fiber cotton|steppe pass|h3|A single pod holds enough down to fill a glove.
 Palm|Palm strips|fiber leaf|jade sun|a2|A young leaf split down the ribs into narrow bands.
 Teasel|Fuller’s heads|fiber flower|free market pass|hf3|The hooked teeth have a sheen from a hundred lengths of cloth.
@@ -78,7 +78,7 @@ SaltCrust|Salt cushion|lichen salt|bone rim|a3|Heavy with the little crystals ca
 Coral|Land coral|fungus dye red|glass steppe|bf4|A whole branching tree fits in a buttonhole.
 Sulphur|Hot spring beard|lichen dye yellow|red|a4|Fine yellow whiskers around the cooler edges of the stones.
 Copper|Copper penny|fungus dye green|mine brass|sh4|Thin overlapping discs with a blue-green stain through the centre.
-Veil|Veil lace|fungus silk fiber|veil sky|sf5|A net with such fine knots that nobody has yet copied it.
+Lace|Veil lace|fungus silk fiber|veil sky|sf5|A net with such fine knots that nobody has yet copied it.
 `
 export const animal=`
 Wool|Hedge wool|fiber wool|green pass fell|bs2|Combed from the fence where the ewes push through.
@@ -125,7 +125,7 @@ Rosin|Fiddle rosin|resin|high sky|bf4|A clear amber lump wrapped to keep it from
 MapleSap|Maple water|sap sugar food|woods orchard|b3|The tap pail rings once every few seconds.
 BirchSap|Birch water|sap food|fell frost|b3|The last pail before the leaves open. Clear as melted ice.
 Latex|Rubber milk|sap rubber|jade|a5|A milky cup with a springy skin across the top.
-Gum|Acacia gum|resin sap|sun steppe|s4|Amber chips that rattle on a metal tray.
+Acacia|Acacia gum|resin sap|sun steppe|s4|Amber chips that rattle on a metal tray.
 Mastic|Mastic tears|resin scent spice|vine sun|h4|Pearl-coloured beads with the bite of a pine forest.
 Frank|Temple incense|resin scent|sun court|sh5|An ounce of it changes the smell of a chapel for a week.
 Myrrh|Bitter gum|resin scent|sun bone|fh5|The cracked gum is dark at the centre and pale along each fault.
@@ -136,4 +136,5 @@ Waxberry|Bayberry wax|wax scent|coast rim|h4|Wax with a trace of green and the s
 BreadGum|Manna flakes|sap food sugar|under bone|sf4|The cave shepherds fold thin flakes into the morning dough.
 BlackSap|Night tar|resin poison|still under|f5|A lead seal on a stone jar. The stopper casts a shadow even in the dark.
 `
+
 

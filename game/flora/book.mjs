@@ -33,7 +33,7 @@ spire|Roof allotments|loam|22|Tea Mulberry Magnolia Silk|A thin layer of old sta
 ink|Dune slacks|sand|20|Wrack Winkle Tangle SaltSap|Strong wind drops the last of its sand in a hollow a few steps behind the dunes.
 bone|Rib strand|chalk|23|WhiteRoot SaltDate Myrrh Nacre|A skin of damp white sand accumulates on the sheltered side of each rib.
 orchard|Orchard floor|loam|23|Apple Honey Pear Wax|The shade moves with the trees. In the fork of two roots a whole season may pass before noon.
-veil|Threshold garden|loam|22|Jasmine Vanilla Moth Veil|A strip of garden along a succession of thresholds. The soil smells of lamp oil.
+veil|Threshold garden|loam|22|Jasmine Vanilla Moth Lace|A strip of garden along a succession of thresholds. The soil smells of lamp oil.
 brass|Rail embankment|cinder|10|Seam CoalRose Copper Teeth|The cinders have settled over older soil. Roots go down through the black grit until they find it.
 plotYard|Maud’s margin|loam|21|Pollen Ladybird Flax Honey|A few yards between the last furrow and the fence. Maud has a rule about leaving it rough.
 `
@@ -91,4 +91,5 @@ export function pages(c,add,list,n,action,group='Leaves'){
     }
   }
 }
+
 
