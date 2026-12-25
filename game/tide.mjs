@@ -8,7 +8,8 @@ import ashore from './tide/ashore.mjs'
 import yesterday from './tide/yesterday.mjs'
 import muster from './tide/muster.mjs'
 import gauge from './tide/gauge.mjs'
-const campaigns=[fight,company,ports,loft,ashore,yesterday,muster,gauge]
+import claims from './tide/claims.mjs'
+const campaigns=[fight,company,ports,loft,ashore,yesterday,muster,gauge,claims]
 const places={
   tideSlip:place('The greasy slip','The fleet is out of the sea on wheels. Even the boats too small to rate a name have a wheel at each end. On a ramp made slippery with tallow a long black sloop quivers at the end of a fraying rope. Somebody has chalked CAPTAIN WANTED on the sole of the rudder.','rim'),
   tideDeck:place('Little Knife • Quarterdeck','A lean ship, nearly all sail. From her stern Rimhaven is a pile of white chips. The sea ahead is blue except for one straight line of red water stretching from the east to the west. Birds crossing the line hang motionless for a moment.'),
@@ -84,7 +85,7 @@ export default {
         c.log('The packet goes over with a cargo of declarations of love. The purser signs the bill of lading with a sigh.')
       })
     }
-    if(!c.at.startsWith('tide'))return
+    if(!c.at.startsWith('tide'))return claims.actions(c,add)
     base(c,add)
     for(const p of campaigns)p.actions?.(c,add)
   },
