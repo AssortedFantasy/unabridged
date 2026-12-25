@@ -1,4 +1,5 @@
 import {goods,stores,buy,need,collect,has,gene,worker,loci,space,attacker,beastName,traitCount,missing} from './common.mjs'
+import {bonus} from './aperture.mjs'
 
 // Rules are first-match, top to bottom. Workers run in roll order.
 // Within one watch the stores, semaphore and defence register are live.
@@ -25,7 +26,7 @@ const cond={
 const match=(w,f)=>w.rules.findIndex(([k])=>cond[k][1](f))
 const recipe={cap:{dew:1,leaf:2},pearl:{cap:1,silk:1,grit:1}}
 const can=(f,k)=>!missing(f,recipe[k]).length
-const strength=f=>f.patrol+Number(!!f.buildings.wall)*2+Number(!!f.treaty)+Number(!!f.dog)
+const strength=f=>f.patrol+Number(!!f.buildings.wall)*2+Number(!!f.treaty)+Number(!!f.dog)+3*bonus(f,'resin')
 const danger=f=>[3,4,5,6][['mason','loom','spear','dusk'].indexOf(attacker(f))]||0
 const describe=([k,j])=>cond[k][0]+' → '+jobs[j]
 const ruleList=w=>w.rules.map((r,i)=>(i+1)+'. '+describe(r)).join('\n')
@@ -57,24 +58,25 @@ function order(f,w) {
   }
   if(j in recipe){
     if(!can(f,j))return tag+'short of '+missing(f,recipe[j]).join(', ')
-    const n=(j==='cap'?2:1)+Number(has(w,'comb'))+Number(j==='cap'&&!!f.buildings.garden)
+    const n=(j==='cap'?2:1)+Number(has(w,'comb'))+Number(j==='cap'&&!!f.buildings.garden)+bonus(f,'pollen')
     collect(f,recipe[j],-1)
     f.bin[j]+=n
     return tag+'made '+n+' '+j
   }
   const i=goods.indexOf(j)
   const haul=2+2*Number(has(w,'sack'))-Number(has(w,'wing'))+Number(j==='grit'&&!!f.bridge)+Number(j==='dew'&&!!f.rose)
-  const n=Math.min(haul,f.resources[i])
+  const n=Math.min(haul+bonus(f,'fiber'),f.resources[i])
   f.resources[i]-=n
   const extra=Number(i>=2&&has(w,'drill'))
   if(!n&&!extra)return tag+j+' exhausted'
   w.load={k:j,n:n+extra}
   if(has(w,'iron'))f.patrol++
-  if((has(w,'wing')&&f.clock%4!==1)||(j==='silk'&&f.ferry))return tag+takeHome(f,w)
+  if(((has(w,'wing')||bonus(f,'feather'))&&f.clock%4!==1)||bonus(f,'feather')===2||(j==='silk'&&f.ferry))return tag+takeHome(f,w)
   return tag+'out '+w.load.n+' '+j
 }
 export function pulse(f) {
   f.patrol=0
+  if(bonus(f,'flower')&&f.plan.left===4)for(const k of goods.slice(0,4))f.bin[k]+=2*f.plan.rank
   const notes=f.workers.map(w=>w.name+' '+order(f,w))
   const predator=attacker(f)
   if(f.clock%4===3&&predator) {
@@ -98,7 +100,8 @@ export function pulse(f) {
     notes.push(w.name+' molts · '+strain(w))
     f.brood=null
   }
-  f.resources=f.resources.map((a,i)=>Math.min(8,a+(f.clock%4===i?4:1)))
+  f.resources=f.resources.map((a,i)=>Math.min(8,a+(f.clock%4===i?4:1)+2*bonus(f,'seed')))
+  if(f.plan&&!--f.plan.left){notes.push('Crew released.');f.plan=null}
   if(f.tribute&&f.clock%4===3){f.bin[f.tribute]++; notes.push('Caravan +1 '+f.tribute)}
   f.clock++; f.patrol=0
   const text='Watch '+f.clock+' · '+notes.join(' / ')
@@ -120,13 +123,17 @@ export function march(c,add) {
     for(let i=0;i<n;i++)pulse(f)
     const delta=goods.filter(k=>before[k]!==f.bin[k]).map(k=>k+' '+(before[k]<f.bin[k]?'+':'')+(f.bin[k]-before[k])).join(', ')
     c.log((n===1?f.record[0]:f.record.slice(0,4).reverse().join('\n\n'))+'\n\n'+(delta||'No net change in stores.'))
-    if(f.miles>=20)c.mark('roads','Ran twenty loaded trails through Sixpence')
-    if(f.wins)c.mark('watch','Turned back a raid at the coin gate')
-    if(f.workers.length===6)c.mark('six','Raised all six columns')
+    recordWatch(c)
   })
   add('forecast','Look at the next watch',{group:'Bell',hours:0},()=>{
     c.log('The queen closes her eyes. “Here is what I remember.”\n\n'+pulse(JSON.parse(JSON.stringify(f))))
   })
+}
+export function recordWatch(c){
+  const f=c.f
+  if(f.miles>=20)c.mark('roads','Ran twenty loaded trails through Sixpence')
+  if(f.wins)c.mark('watch','Turned back a raid at the coin gate')
+  if(f.workers.length===6)c.mark('six','Raised all six columns')
 }
 const pages={
   orders:'Lay scent trails',nursery:'Tend the nursery',works:'Dig rooms',record:'Read the watch book',

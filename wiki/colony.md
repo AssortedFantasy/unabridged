@@ -19,6 +19,19 @@ Under **Lay scent trails**, select a column. Each free worker reads up to five r
 
 Under **Open the freight office**, each contract forecasts exactly four watches with your current programs. Change the programs or the starting position until the contract is available. The contract runs those watches itself. A request to add goods measures the net change after all spending and raids.
 
+### Work crews
+
+Choose **Bring in goods or make armour**, then **Organise a work crew**. Commit one full-sized material for the next four watches, including freight contracts. The crew’s strength is fixed when you issue the order. Replacing the crew ends the previous order.
+
+| Supply | Usual effect | At a combined score of four |
+| --- | --- | --- |
+| Resin | Three standing guard | Craft and Dig give six |
+| Fibre | One extra carrying space | Craft and Haul give two |
+| Feather | Immediate return except in rain | Lore and Sail add wet-weather flight |
+| Pollen | One extra cap or pearl per batch | Heart and Speech give two |
+| Flower | Two of each raw good at the first bell | Heart and Luck give four |
+| Seed | Refill every trail by two extra | Wild and Sight give four |
+
 ## Beyond the gate
 
 At the drovers’ stem, milk an aphid to advance it one paddock and wake all the others. Moving the whole flock advances everyone and wakes sleepers. The last drops in the jar must match an order in sequence. Completing all four improves dew hauling.
@@ -30,6 +43,8 @@ In a duel, the foe strikes the listed spaces after your move, then closes one sp
 ## Connections
 
 After your first [Mallow End](plot.md) harvest, bring Farm eggs for caps, Gourd honey for dew, Gourd glass for grit and silk, or Reed husks for leaf and silk. Bread also feeds the city. Export four silk as two Cloth. Bottled rose dew heals 12 anywhere. With the Rain Sea trophy, tell racing stories at Orr Ferry for fish.
+
+Bring [field samples](flora.md) to the crew screen. Fungus teaches Spore comb, an insect teaches Lamp belly and a shell teaches Borer. After recording 12 field finds, commission a lens case at the aperture. Finish 12 loaded returns and collect the case under **Organise a work crew**, along with two packets of pollen for Mallow End.
 
 ## Spoilers
 

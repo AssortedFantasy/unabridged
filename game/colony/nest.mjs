@@ -1,7 +1,8 @@
 // freight office contracts inspect a single four-watch period. The initial
 // position can be prepared at will. Each is an executable programming goal.
 import {need,collect,buy,unlock} from './common.mjs'
-import {pulse} from './trails.mjs'
+import {pulse,recordWatch} from './trails.mjs'
+import {fieldTrade,outfit} from './aperture.mjs'
 const commissions=[
   ['Build the dry road','Bring back at least 6 grit in four watches.',{grit:6},{wood:4,rope:1},
     'The road opens with a race between two old men on sledges. A week later the winner is still trying to stop.'],
@@ -27,6 +28,7 @@ function freight(c,add){
     add('job'+i,name,{group,hours:4,hint:goal+' Earn '+Object.entries(reward).map(([k,n])=>n+' '+c.item(k).name).join(', ')+'.',
       disabled:need(score.some(([,n,t])=>n<t),'Forecast · '+score.map(([k,n,t])=>k+' '+n+'/'+t).join(', '))},()=>{
       for(let n=0;n<4;n++)pulse(f)
+      recordWatch(c)
       f.jobs.push(i)
       for(const [k,n] of Object.entries(reward))c.give(k,n)
       c.xp('craft',2);c.log(msg)
@@ -64,6 +66,7 @@ function sovereign(c,add){
   })
 }
 export function office(c,add){
+  if(c.f.menu==='crew')outfit(c,add)
   if(c.f.menu==='contracts')freight(c,add)
   if(c.f.menu==='queen')sovereign(c,add)
 }
@@ -71,6 +74,7 @@ export function office(c,add){
 // A miniature warehouse is also a convenient way to start without any cargo.
 export function trade(c,add){
   const f=c.f, pay=buy(c,add), group='The aperture'
+  fieldTrade(c,add)
   if(c.has('bread'))add('crumb','Feed the city a crumb',{group,cost:{bread:1},hint:'Four leaf and two dew.'},()=>{
     collect(f,{leaf:4,dew:2});c.log('The crust falls slowly enough for two generations of weevils to watch it come down.')
   })

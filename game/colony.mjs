@@ -40,12 +40,14 @@ export default {
   guide:{at:'orchard',text:'Step into the little shoe to run an ant city, race across a hoofprint and speak to the sleeping buck.'},
   places:locations,
   items:{
-    colonySting:{name:'Sun tax needle',desc:'A gold point for the finest work. Turn grit into a gem at the mint.'},
-    colonyCrook:{name:'Rosewood crook',desc:'Sign of the dairy. Dew columns haul one more drop.'},
-    colonyDrop:{name:'Bottled rose dew',desc:'Drink anywhere for 12 health.'},
-    colonyKeel:{name:'Rain Sea trophy',desc:'Proof of three victories. Exchange racing stories for fish at Orr Ferry.'},
-    colonyHalf:{name:'The Larks’ halfpenny',desc:'A family keepsake. A letter from the tear opens a post at Mallow End.'},
-    colonyChain:{name:'Carrier’s chain',desc:'The insignia of a freight master. Send a shuttle from the Sixpence freight office.'}
+    colonySting:{name:'Sun tax needle',tags:'tool gold',slot:'tool',traits:{craft:2,focus:2},value:22,desc:'A gold point for the finest work. Turn grit into a gem at the mint.'},
+    colonyCrook:{name:'Rosewood crook',tags:'tool wood',slot:'hand',traits:{wild:1,heart:2},value:14,desc:'Sign of the dairy. Dew columns haul one more drop.'},
+    colonyDrop:{name:'Bottled rose dew',tags:'medicine flower extract',value:6,desc:'Drink anywhere for 12 health.'},
+    colonyKeel:{name:'Rain Sea trophy',tags:'token',slot:'charm',traits:{sail:3,luck:1},value:16,desc:'Proof of three victories. Exchange racing stories for fish at Orr Ferry.'},
+    colonyHalf:{name:'The Larks’ halfpenny',tags:'token',slot:'charm',traits:{spirit:2,speech:2},value:12,desc:'A family keepsake. A letter from the tear opens a post at Mallow End.'},
+    colonyPollen:{name:'Mason pollen',tags:'pollen flower',value:4,desc:'A tightly wrapped packet to take to Mallow End.'},
+    colonyBox:{name:'Lens case',tags:'bag',slot:'back',traits:{sight:2,focus:2},value:12,desc:'In a very good light you can read the tiny signatures of the workers on the buckle.'},
+    colonyChain:{name:'Carrier’s chain',tags:'token',slot:'charm',traits:{haul:3,speed:2},value:20,desc:'The insignia of a freight master. Send a shuttle from the Sixpence freight office.'}
   },
   init:()=>({...start(),grip:5}),
   scene(c){
@@ -53,7 +55,8 @@ export default {
     if(c.at==='orchard'&&!f.visited)return 'A little left shoe by a silver coin. An ant keeps polishing it with a rag.'
     if(!small.includes(c.at))return
     const note=challengeScene(f)||acreScene(c)||giantScene(c)||(c.at==='colonyNest'?labScene(f):'')
-    return [stores(f),note].filter(Boolean).join('\n\n')
+    const crew=f.plan&&f.plan.label+' · '+f.plan.left+' watches · '+f.plan.desc
+    return [stores(f),crew,note].filter(Boolean).join('\n\n')
   },
   journal(c){
     const f=c.f

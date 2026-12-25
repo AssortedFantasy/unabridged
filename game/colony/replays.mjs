@@ -7,7 +7,13 @@ const climb=p('@Leaf @Hide spring huddle huddle huddle huddle spring rain hoof h
 const races=p('@Silk @Pond cup0 sail10 sail21 sail21 sail10 sail21 cup1 sail30 sail20 sail21 sail10 sail20 sail21')
 const milk=p('@Dew flock milk1 moveflock milk0 moveflock milk2 blend2')
 const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right hear hear mercy thread'),red,clock,p('restore ladder queen home back'),climb,p('ask dream tear reachhand reachsound reachbread post')]
+const feather=['go:green','flora:look','flora:groups','flora:groupanimal','flora:pickFeather',start.slice(1)]
+const resin=['go:green','go:woods','flora:look','flora:pickPitch','go:green',start.slice(1)]
 export default [
+  {name:'Glider relay',steps:[feather,red,p('thread works buildwall back trade outfit planfeather contracts job4')],check:c=>c.f.miles>=8&&!c.f.plan&&c.has('gem',3)},
+  {name:'Keep the gate',steps:[resin,p('trade outfit planresin orders col0 autogrit col1 autogrit back contracts job0')],check:c=>c.f.wins===1&&c.f.alarm===0},
+  {name:'Flag line',steps:[resin,p('trade outfit planresin orders col1 line0 rewrite ifany dosignal all col2 autosilk back contracts job2')],check:c=>c.f.flag&&c.has('ink',2)},
+  {name:'Pearl kitchen',steps:[resin,prepare,p('trade outfit planresin orders col0 autopearl col1 autosilk back contracts job3')],check:c=>c.f.bin.pearl>=2&&c.has('oil',3)},
   {name:'A farmhouse delivery',steps:['go:green','go:woods','go:plotYard','plot:claim','plot:bed0','plot:sow000','rest','plot:bed0','plot:cut','go:woods','go:green',start.slice(1),p('trade sendplotHoney sendplotReed back nursery kid3 geneiron seal run4')],check:c=>c.f.bin.dew>=8&&c.f.workers[3].genes.includes('iron')},
   {name:'Night hospital',steps:[start,p('trade crumb crumb back orders col0 autocap col0 defend col1 autocap col1 defend back contracts job1')],check:c=>c.has('herb',5)&&c.f.wins===1},
   {name:'Long Rain',steps:[start,races,p('cup2 sail21 sail30 sail20 sail31 sail20 sail10 sail21 sail30')],check:c=>c.done('colony:sail')},
