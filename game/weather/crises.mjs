@@ -124,13 +124,15 @@ export function score(c,a){
     const w=weather(c,site,h)
     if(w.kind===a.kind||a.kind==='heat'&&w.heat||a.kind==='rain'&&w.wet)risk+=2
   }
-  const backed=f.works[a.z]?2:0,prepared=(d.warn||0)+(d.crew||0)+(d.saved||0)+backed
+  // Old saves store true. A new project only protects a verdict it finishes by.
+  const works=f.works[a.z]
+  const backed=works===true||works&&works<=a.peak?2:0,prepared=(d.warn||0)+(d.crew||0)+(d.saved||0)+backed
   const harm=Math.max(0,risk-prepared)
   return {risk,prepared,harm,loss:harm>3?2:harm>0?1:0}
 }
 export function note(c,a){
   const d=score(c,a)
-  return crises[a.z][0]+' · '+zones[a.z][1]+' at '+c.place(zones[a.z][0]).name+'. '+a.kind+' from '+day(a.start)+' · decision '+day(a.peak)+'. Protection '+d.prepared+'/'+d.risk+'. '+(d.loss?d.loss+' blocks at risk.':'Covered.')
+  return crises[a.z][0]+' · '+zones[a.z][1]+' at '+c.place(zones[a.z][0]).name+'. '+a.kind+' from '+day(a.start)+' · decision '+day(a.peak)+'. Protection '+d.prepared+'/'+d.risk+'. '+(d.loss?d.loss+(d.loss===1?' block':' blocks')+' at risk.':'Covered.')
 }
 export function localBrief(c,z){
   const a=local(c,z),d=crises[z],lost=c.f.damage[z]||0
@@ -143,22 +145,25 @@ export function localBrief(c,z){
 export function settle(c,from,to){
   const f=c.f
   if(!f.signed)return
-  // Ignore all but the latest ten crises for jumps longer than a whole circuit.
-  for(let n=Math.max(Math.floor(from/72),Math.floor(to/72)-9);n<=Math.floor(to/72);n++){
+  // A year's work on Black Shale can span two visits to one district.
+  // Resolve every verdict, including preparations made just before leaving.
+  for(let n=Math.floor(from/72);n<=Math.floor(to/72);n++){
     const a=hazard(c,n)
     if(a.peak<=from||a.peak>to||a.peak<=f.signed)continue
     const q=score(c,a),d=crises[a.z],x=record(f,n)
     x.ending=d[q.loss?7:6]
     f.damage[a.z]=Math.min(4,(f.damage[a.z]||0)+q.loss)
-    f.recent.unshift(d[0]+' · '+(q.loss?q.loss+' blocks displaced':'safe')+'. '+x.ending)
+    const displaced=q.loss+(q.loss===1?' block':' blocks')
+    f.recent.unshift(d[0]+' · '+(q.loss?displaced+' displaced':'safe')+'. '+x.ending)
     if(f.recent.length>4)f.recent.length=4
     if(!q.loss){
       f.saves++
+      c.mark('watch','Kept a district safe on weather watch')
       if(!f.kept.includes(a.z))f.kept.push(a.z)
       if(f.kept.length===10)c.mark('all','Kept all ten weather districts safe')
       f.pay+=6
     }
-    if(c.at.startsWith('weather')||f.field===c.at)c.log(d[0]+'. '+x.ending+(q.loss?' Displaced · '+q.loss+' blocks.':' Six coin waiting at the yard.'))
+    if(c.at.startsWith('weather')||f.field===c.at)c.log(d[0]+'. '+x.ending+(q.loss?' Displaced · '+displaced+'.':' Six coin waiting at the yard.'))
     f.plans[n]=x;delete f.plans[n-2]
   }
 }
@@ -198,9 +203,10 @@ export function protect(c,add,z){
   }
   if(!f.works[z]||f.damage[z]){
     const mend=f.damage[z]>0,exper=c.rank('craft')+c.trait('haul')>=3
-    add('repair',mend?'Rehouse a block':d[8],{group:'Public works',hours:exper?2:4,cost:{wood:exper?1:2,cloth:1},hint:mend?'Repair one displaced block.':'Permanent +2 protection here.'},()=>{
+    const hours=exper?2:4,late=a&&c.hour<a.peak&&c.hour+hours>a.peak
+    add('repair',mend?'Rehouse a block':d[8],{group:'Public works',hours,cost:{wood:exper?1:2,cloth:1},hint:mend?'Repair one displaced block.':'Permanent +2 protection here.'+(late?' Too late for this decision.':'')},()=>{
       if(mend)f.damage[z]--
-      else f.works[z]=true
+      else f.works[z]=c.hour+hours
       f.keepers[z]=true
       c.log(mend?'One by one the streets begin to smell of cooking again. '+d[1]+' gets the first bowl.':d[9])
       c.xp('craft',2)

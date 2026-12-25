@@ -1,6 +1,7 @@
 // Public climate API in weather/climate.mjs (no dependency on this entry).
 // Start at green. Watch actions at the ten public stations below.
-// Deeds weather:network, chain, book, master, reach, tilt, true, hett,
+// Deeds weather:watch (first safe verdict, an extra hour in hunt's flood),
+// network, chain, book, master, reach, tilt, true, hett,
 // rescuer, works, all. Inventory exports in items and weather/still.mjs.
 // Regional damage affects local weather work only. No ambient bystander tax.
 import {weather,zones} from './weather/climate.mjs'
@@ -114,7 +115,7 @@ function forecastWait(c,add,z){
   if(z===a.z&&c.hour>=a.start)add('decide','Wait for the verdict',{group:'Watch',hours:a.peak-c.hour,hint:'Resolution at '+day(a.peak)+'. Time passes everywhere.'},()=>c.log('You lay out the register and wait.'))
 }
 export default {
-  id:'weather',title:'The Weather Yard',
+  id:'weather',title:'The Weather Yard',needs:['giant'],
   guide:{at:'green',text:'Help Hett forecast storms, protect ten districts and put a change of weather in a jar.'},
   places:Object.fromEntries(Object.entries(spaces).map(([id,[name,desc,links]])=>[id,{name,desc,links:links||[]} ])),
   items:{...equipment,...jars},
@@ -161,7 +162,14 @@ export default {
     }
   },
   tick(c,from,to){
-    if(c.f.signed){settle(c,from,to);verify(c,from,to)}
+    if(c.f.signed){
+      const due=c.f.promise?.hour
+      if(due<=to){
+        settle(c,from,due)
+        verify(c,from,due)
+        settle(c,due,to)
+      }else settle(c,from,to)
+    }
     if(c.f.load)tickLoad(c,from,to)
   },
   tests

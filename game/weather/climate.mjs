@@ -56,10 +56,14 @@ export function hazard(c,n){
   return {n,z,start,peak:start+12,end:start+18,kind:eventKind[z]}
 }
 function current(list,z,h){
+  // A courier can set a wick before another pot is opened immediately.
+  // Compare opening times, keeping the last order only for equal starts.
+  let latest
   if(list)for(let i=list.length-1;i>=0;i--){
     const a=list[i]
-    if(a.region===z&&h>=a.start&&h<a.end)return a
+    if(a.region===z&&h>=a.start&&h<a.end&&(!latest||a.start>latest.start))latest=a
   }
+  return latest
 }
 // Neither campaign writes the other's flags. The latest active intervention
 // wins across campaigns, with a tied hour going to the local pot.

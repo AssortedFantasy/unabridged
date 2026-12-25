@@ -38,16 +38,16 @@ Ordinarily you need **6 protection**. Combine any of these.
 - Before onset, send a warning for 1 point. Local trust, a Three-handed map, or heart and speech totalling 3 raises this to 2.
 - Organise a work party over three hours or hire one for 4 coin in one hour. Either gives 2.
 - During the event, finish one local rescue for 3. Each offers two approaches. A suitable skill or equipped trait can replace the supply.
-- Build permanent public works for 2 protection every time that district is at risk.
+- Complete permanent public works by the decision for 2 protection here and at every future emergency in the district. Late construction helps only next time.
 - Change the weather itself. Each dangerous reading 8, 4 and 1 hour before the decision adds 2 to the requirement. Keep the district safe across all three and no other protection is required.
 
-Covering the full risk earns 6 coin. A shortfall of 1–3 displaces one block, a larger deficit two. Damage accumulates up to four blocks. Rehouse a block with wood and cloth or spend eight hours working with local materials. Damage affects weather jobs only. Other activities and your inventory stay safe.
+Covering the full risk earns 6 coin. A shortfall of 1–3 displaces one block, a larger deficit two. Damage accumulates up to four blocks per district, even during a year away. Rehouse a block with wood and cloth or spend eight hours working with local materials. Damage affects weather jobs only. Other activities and your inventory stay safe.
 
 ### Pressure bellows
 
 Buy bellows for 6 coin or build them from cloth and wood in the pressure still. At a field watch, bottle natural weather once per district every 24 hours. This clears the district for four hours. Artificial weather cannot be bottled. You can also distil several kinds of weather from supplies in the still.
 
-Open your case in the field or choose a linked destination on the chart. A pot affects the whole district for 12 hours, extended by spirit and mastery up to 18. You can delay opening until the next local emergency begins. The newest active pot wins. If it wears off before an earlier spell does, the earlier spell resumes.
+Open your case in the field or choose a linked destination on the chart. A pot affects the whole district for 12 hours, extended by spirit and mastery up to 18. You can delay opening until the next local emergency begins. The most recently opened active pot wins, even if you set its timer first. If two open together, the last order wins. If it wears off before an earlier spell does, the earlier spell resumes.
 
 ### Hett’s washhouse
 
@@ -56,6 +56,8 @@ Each order has a deadline, soil, strength and moisture. Return it clean and dry.
 On the outdoor line, rain removes 2 soil per hour and snow 1, but both add 3 water. Fog adds 1 water. Dry air removes 1 water plus 1 in wind of force 2 or higher and 1 above 18°. Lash the wash against gales and shade it against scorching heat. Loads stay safe in the basket. Rack and line work continues while you're away until the job is clean and dry, ruined or left for 48 hours.
 
 ## Connections
+
+Keeping your first district safe buys one extra hour at every flood deadline when you take the punt in [The Long Kennel](hunt.md).
 
 In [The Weight of a Penny](kite.md), open-sky flight follows conditions on the Blue Stair. Equipment from weather work can protect you against rain, frost and wind. Ice rushes make a lining. Hett’s help can matter on the sailmakers’ wage claim.
 
