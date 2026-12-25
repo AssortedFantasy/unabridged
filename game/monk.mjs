@@ -5,14 +5,16 @@ import {training,lessonScene,chooseLesson,grounds} from './monk/training.mjs'
 import {yard,challenges,battleScene,battle} from './monk/exchange.mjs'
 import {tests} from './monk/tests.mjs'
 
-const places={
+import {roadPlaces,roadItems,roadDefaults,witnesses,secret,roads,roadScene,roadNotes,fieldView,fieldPlay} from './monk/roads.mjs'
+
+const places={...roadPlaces,
   mkHall:{name:'The House of Weight',links:['red'],desc:'A long low house set on the lip of the great kettle. Steam beads on the iron shutters. In the yard a novice sweeps the same patch of earth with the wrong end of a broom.'},
   mkSteps:{name:'The leaning stair',links:['mkHall'],desc:'A hundredweight of chains and not a single nail. The steps rise in a shimmering arc from the meadows into low cloud. An abbot in a straw hat sits on the first one.'},
   mkBath:{name:'The nine pools',links:['mkHall'],desc:'Water the colour of pears runs through the bathing chambers. The mistress of the sluices walks on the partitions in a pair of wooden shoes.'},
   mkWheel:{name:'The chamber of glosses',links:['mkHall'],desc:'A single brass wheel takes up most of the floor. Sister Flint is making a rubbing. She holds the charcoal in the crook of her elbow.'},
   mkYard:{name:'The wrestling floor',links:['mkHall'],desc:'Three battered flagstones. Above the door someone has chalked the word PLEASE in letters you could read from the other side of the valley.'}
 }
-const init=()=>({novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
+const init=()=>({...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
 const intro='The novice sets the broom aside. You see now how she has used the handle to make a hole for every chestnut in the basket on her arm. “Take a cord if you want to stay. The three teachers are all awake for once.”'
 function practice(f) {
   return arts(f)+'\n'+vows[f.vow][0]+' • '+vows[f.vow][1]+(f.text?'\n“'+verses[f.text][0]+'.” '+verses[f.text][1]:'')
@@ -43,7 +45,7 @@ function sitting(c,add){
     f.tea=c.day;c.heal(6);c.log(c.pick(['You are trusted with a cup so thin you can see the bones in your fingers through it.','Somebody leaves a ginger sweet in the deep bowl at the end of the table.','The kettle lid bobs on the spout. It could be a little man trying to see over a wall.']))
   })
 }
-const fighters={...yard}
+const fighters={...yard,...witnesses}
 function win(c,k,route){
   if(k==='twig'&&c.mark('twig','Learned to land on the wrestling floor'))c.log('The ferryman asks if you’d care for a second match.')
   if(k==='boat'&&c.mark('oar','Broke the ferryman’s guard'))learn(c,'debt')
@@ -52,6 +54,7 @@ function win(c,k,route){
   }
 }
 function session(c,add,g) {
+  if(g.kind==='dig'||g.kind==='water')fieldPlay(c,add,g)
   if(g.kind==='lesson')chooseLesson(c,add,g)
   if(g.kind==='fight')battle(c,add,fighters[g.key],g,win)
   add('yield',g.kind==='fight'?'Yield the exchange':'Leave this lesson',{hours:0,group:'Release',hint:'You may start again.'},()=>{
@@ -59,7 +62,7 @@ function session(c,add,g) {
   })
 }
 function journal(f) {
-  const lines=[]
+  const lines=roadNotes(f)
   if(f.game)lines.push('Resume at '+f.game.at+'.')
   if(!tier(f))lines.push('Take a first lesson on the stair, at the pools or in the chamber of glosses.')
   else if(!f.won.skin)lines.push('Try the wrestling floor.')
@@ -68,16 +71,18 @@ function journal(f) {
 export default {
   id:'monk',title:'The House of Weight',init,tests,places,
   guide:{at:'red',text:'Live at a monastery on the lip of a volcano, win a fight by changing a mind, and teach what you learn.'},
-  items:{...skillItems},
+  items:{...skillItems,...roadItems},
   scene(c){
     const f=c.f,g=f.game
     if(g&&c.at===g.at){
+      if(g.kind==='dig'||g.kind==='water')return fieldView(g)
       if(g.kind==='lesson')return lessonScene(g)
       if(g.kind==='fight')return battleScene(f,fighters[g.key],g)
     }
     if(!atHome(c.at))return
     if(!f.novice)return c.at==='mkHall'?intro:'Ask for a novice’s cord at the House of Weight.'
     if(g)return 'A lesson is waiting at '+c.place(g.at).name+'.'
+    if(roadScene(c))return roadScene(c)
     if(c.at==='mkHall')return practice(f)+'\n\nTry a lesson at each of the stair, pools and wheel. A single lesson opens the wrestling floor.'
     if(c.at==='mkYard')return practice(f)
     const i=grounds.indexOf(c.at)
@@ -92,10 +97,11 @@ export default {
       return
     }
     if(g){if(c.at===g.at)session(c,add,g);return}
+    roads(c,add)
     if(c.at==='mkHall')sitting(c,add)
     if(c.at==='mkYard')challenges(c,add)
     const i=grounds.indexOf(c.at)
-    if(i!==-1)training(c,add,i)
+    if(i!==-1){training(c,add,i);secret(c,add,i)}
   },
   journal(c){
     if(!c.f.novice)return

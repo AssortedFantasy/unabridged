@@ -18,3 +18,17 @@ export const ladder=[
   m('vow wearstone'),'go:mkYard',m('skin word ask post'),'go:mkHall'
 ]
 tests.push({name:'three vows and a place by the window',steps:[door,arts(2),ladder],check:c=>c.done('monk:vowed')&&c.done('monk:mirror')})
+export const masters=[all,['mkSteps','mkBath','mkWheel'].map((k,i)=>['go:'+k,'monk:tell'+i,'go:mkHall'])]
+export const descent=m('wood dig1 dig3 dig1 dig4 dig6 dig7 dig6 dig4 dig5 dig4 dig2 dig0 lift cloak lighten')
+export const thaw=m('thaw send0 send2 send1 bypass0 send0 bypass2 moon river')
+export const testimony=m('ask0 ask1 ask2 record4 record2 record3 record1 record0 lodge')
+export const far=[['go:red','go:mkPit'],descent,['go:red','go:frost','go:mkHorn'],thaw,['go:frost','go:red','go:glass','go:mkStand'],testimony,m('judge ask leftward word post ask word anon'),['go:glass','go:red','go:mkHall']]
+export const lumber=['go:green','go:market','buy:wood','go:green','go:inn']
+export const relics=[lumber,masters,far]
+tests.push(
+  {name:'the three shadows',steps:relics,check:c=>c.done('monk:fifth')&&c.done('monk:song')&&c.done('monk:thaw')},
+  {name:'miners on the brake',steps:[door,'go:mkSteps',study[0],m('tell0'),'go:mkHall','go:red','go:mkPit',m('cage dig1 dig3 dig1 dig4 dig6 dig4 dig5 dig4 dig2 dig0 lift beck rightward ask post draw ask pay shift')],check:c=>c.f.roads[0]==='turn'}
+)
+
+
+
