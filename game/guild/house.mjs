@@ -94,8 +94,9 @@ export function home(c,add){
     if(f.lastBed!==c.day){f.lastBed=c.day;c.give('bread');c.log('In the bread bin there’s a little round loaf wrapped in yesterday’s handbills.')}
     c.log('Against the ceiling, the shadow of the pear tree. You can tell the hour of night by which branch is reaching in.')
   })
-  add('kitchen','Serve the common table',{hours:2,group,hint:'Earn 3 coin and a loaf. Every third shift earns a twist of salt.'},()=>{
-    f.shifts++;c.give('coin',3);c.give('bread');c.xp('heart')
+  const stone=c.done('guild:stone')
+  add('kitchen','Serve the common table',{hours:2,group,hint:'Earn 3 coin and '+(stone?'two loaves from the old stone':'a loaf')+'. Every third shift earns a twist of salt.'},()=>{
+    f.shifts++;c.give('coin',3);c.give('bread',stone?2:1);c.xp('heart')
     if(!(f.shifts%3))c.give('salt')
     c.log(c.pick(['A young man with a torn purse lingers till the room is empty. You put him to work and pay him in hot rolls.','Avice raps a ladle on the table until all the warring parties have put their weapons in the umbrella stand.','The inn has sent over a sack of onions. You tell each other sad stories while you chop.']))
   })

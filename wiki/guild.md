@@ -62,7 +62,9 @@ Each country’s letter gives a permanent choice of follow-up job, a bonus on fu
 
 Private errands permanently add 2 to the field named on the chosen action. To exceed the training cap, drill to 5 first.
 
-Three witnesses open the Original Brewery. The last door has three permanent outcomes.
+Three witnesses open the Original Brewery. In the fight with the House Fire you can save two things before you win. **Strike then Brace** to catch the baking stone for an extra loaf on every kitchen shift. **Feint then Sing** to recover the Sunday blue shirt (+3 fire, +2 speech). Make each pair of moves consecutively. Switching leaders or rallying in between is fine. The winning move counts. The things you save only come home when you choose an ending. Withdrawing resets the rescue.
+
+The last door has three permanent outcomes.
 
 - **Leave the door off its hinges** for a daily relief round in the map room that pays three field doses and two loaves.
 - **Divide the wood among the offices** to cancel branch fees and collect two extra coin per visit.

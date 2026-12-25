@@ -24,6 +24,9 @@ const locks={
   old:'door0 door2 door3',
 }
 const below=(id,ending='remember')=>g('enter'+id+' trap '+locks[id]+' actorNoll move3 '+(id==='bell'||id==='mill'?'':'actorMoss move3 ')+ending)
+const witnesses=[route,country('bell','a'),country('mill','b'),country('bow','b'),country('lace','a'),country('red','a'),
+  g('main roll meetNoll bring roll meetMoss bring main maps'),
+  below('bell'),below('mill'),below('bow'),below('lace'),below('red')]
 const callout=[
   'go:green','go:market','buy:oil','buy:rope','buy:wood','go:guildHouse',
   g('sign aid stores packlamp materialoil stores packlines materialrope stores packtimber materialwood stores packfood materialbread'),
@@ -74,8 +77,9 @@ export const tests=[
   {name:'Two simultaneous jobs, one captain alone',steps:[start,g('board planbell pickNoll terms setoath orders send planmill pickMoss pickIone send main reports supplymill forcemill'),
     'go:market','rest','rest','go:guildHouse',g('paybell paymill')],
     check:c=>c.f.wins===1&&c.f.people.Noll.jobs===1&&c.f.archive.length===2},
-  {name:'The fire doors and the family table',steps:[route,country('bell','a'),country('mill','b'),country('bow','b'),country('lace','a'),country('red','a'),
-    g('main roll meetNoll bring roll meetMoss bring main maps'),
-    below('bell'),below('mill'),below('bow'),below('lace'),below('red'),below('old','family')],
-    check:c=>c.done('guild:family')&&c.f.truce.length===6&&!c.f.run&&c.f.wins===10},
+  {name:'The fire doors and the family table',steps:[witnesses,below('old','family')],
+    check:c=>c.done('guild:family')&&c.f.truce.length===6&&!c.f.run&&c.f.wins===10&&!c.has('guildBlue')&&!c.done('guild:stone')},
+  {name:'Stay in the burning kitchen to save both heirlooms',steps:[witnesses,
+    g('enterold trap '+locks.old+' actorNoll move0 actorMoss move2 actorNoll move1 actorMoss move3 actorNoll move3 refuge hearth main home kitchen'),'wear:guildBlue'],
+    check:c=>c.done('guild:stone')&&c.done('guild:shirt')&&c.trait('fire')>=3&&c.count('bread')===8},
 ]

@@ -6,6 +6,8 @@
 // (countries) and shortcuts (expedition). No dependencies on other modules.
 // Timed relief calls use public places in guild/calls.mjs. Cross-game
 // marks and awards documented in guild/rebuild.mjs. Kit: guild/kit.mjs.
+// Completing the old door can save guild:stone (extra kitchen loaf) or
+// guild:shirt (guildBlue) or both. See keepsakes in guild/expedition.mjs.
 import {hall,field,gear,named,link,list,sites,rooms} from './guild/common.mjs'
 import {sign,doorstep,dossier,roadHint,hiring,roll,camp,modify,after as partner} from './guild/company.mjs'
 import {plans,plan,equipment,chairs,council,home,laws} from './guild/house.mjs'
@@ -110,6 +112,7 @@ export default {
     guildReach:{name:'Beyond the kitchen door',links:[],desc:'A length of red string runs back to the hall.'},
   },
   items:{...kitItems,...parcelItems,...medals,
+    guildBlue:{name:'Sunday blue shirt',desc:'Saved from the brewery fire. One cuff bears the mark of a hot iron.',tags:'garment cloth relic',value:32,slot:'body',traits:{fire:3,speech:2}},
     guildColours:{name:'Colours of the rescue fleet',desc:'Heavy with the rain of many countries. Nobody will let it touch the ground.',tags:'relief standard relic',value:60,slot:'back',traits:{rain:3,sail:3,heart:2,haul:2}},
     guildTea:{name:'Guild field medicine',desc:'A brown bottle with instructions in six languages. Drink anywhere to recover 5 health.',tags:'medicine tea',value:3}},
   journal(c){

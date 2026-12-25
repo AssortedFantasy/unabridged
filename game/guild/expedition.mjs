@@ -44,7 +44,12 @@ export function maps(c,add){
     })
   }
   for(const id of f.ruins)add('album'+id,deep[id].name,{hours:0,group:'Saved from the fire',hint:deep[id].benefit},()=>{
-    c.log(deep[id].memory+'\n\n'+deep[id].victory)
+    c.log((f.truce.includes(id)?deep[id].spare:deep[id].kill)+'\n\n'+deep[id].memory+'\n\n'+deep[id].victory)
+  })
+  if(f.end)add('hearth','Look in on the old kitchen',{hours:0,group:'Saved from the fire',hint:endings[f.end].label},()=>{
+    c.log((f.truce.includes('old')?deep.old.spare:deep.old.kill)+'\n\n'+endings[f.end].story+'\n\n'+
+      (c.done('guild:stone')?'The old baking stone is in the oven. Two loaves to a shift. ':'')+
+      (c.done('guild:shirt')?'Even now, when it rains, you can smell the starch on that blue shirt.':''))
   })
   link(c,add,'roll','Choose travelling companions','roll','On the roll, take up to two with you.')
   link(c,add,'board','Find a new way down','board','Settle a country’s second job to discover a ruin.')
@@ -81,23 +86,37 @@ function impact(c,r,i){
   if(r.id==='bow'&&i!==2)guard=0
   const won=hp<=0||song>=d.song
   const hurt=won?0:Math.max(0,hit-guard)
-  if(hurt&&r.id==='lace')song=Math.max(0,song-1)
   guard=Math.max(0,guard-Math.max(0,hit))
   // The shared engine subtracts the player's armour once, after guardian guard.
   const armour=Math.max(0,Math.min(5,Math.floor(c.trait('guard'))))
   const saved=r.save&&hurt-armour>=c.hp
   const raw=saved?Math.max(0,c.hp-1)+armour:hurt
   const damage=Math.max(0,raw-armour)
+  if(damage&&r.id==='lace')song=Math.max(0,song-1)
   return {hp,song,guard,open,saved,damage,raw,won}
+}
+// The Reversal holds the kitchen as it was until the player chooses an
+// ending. Rescue attempts live only in the current fight, never in the bag.
+const keepsakes=[
+  {key:'stone',name:'baking stone',first:0,next:2,
+    hint:'Strike the oven door, then Brace to catch the stone. An extra loaf every kitchen shift.',
+    line:'The latch gives. You catch the stone as the iron folds under it. In the flour is the print of a hand with a thumb missing.'},
+  {key:'shirt',name:'blue shirt',first:1,next:3,
+    hint:'Feint through the steam, then Sing the washing down. A shirt with +3 fire and +2 speech.',
+    line:'You whistle the first notes and the line comes down. Three pairs of sleeves go up in sparks. The blue shirt flutters into your arms.'},
+]
+function salvage(r){
+  return 'You can still save things from the kitchen. Make each pair of moves in order. You may switch leaders between them.\n'+
+    keepsakes.map(k=>r[k.key]?'Saved the '+k.name+'.':(r.previous===k.first?moves[k.next]+' now. ':'')+k.hint).join('\n')
 }
 const resultText=o=>'Foe '+o.hp+' · accord '+o.song+' · guard '+o.guard+' · opening '+o.open+' · lose '+o.damage+' health'+(o.saved?' (chapel reprieve)':'')+(o.won?' · victory':'')
 export function reachText(c){
   const r=c.f.run,d=deep[r.id],l=locks[r.id]
   if(r.phase==='entry')return d.name+'. '+d.tracks+'\nOutside — '+approach(c).hint
   if(r.phase==='lock')return l.name+'. '+l.desc(r.board)
-  if(r.phase==='memory')return d.memory
+  if(r.phase==='memory')return d.memory+(r.id==='old'?'\n\nTaking the door home ends the rescue. '+keepsakes.map(k=>k.name+' — '+(r[k.key]?'saved':'left behind')).join(' · ')+'. Withdraw to try again.':'')
   const s=d.pattern[r.turn%d.pattern.length]
-  return combatText(r,d,s)
+  return combatText(r,d,s)+(r.id==='old'?'\n\n'+salvage(r):'')
 }
 function combatText(r,d,s){
   return d.enemy+' '+intent[s]+'. '+moves[s]+' cuts incoming force by 4. '+d.twist+
@@ -131,13 +150,15 @@ function battle(c,add){
   }
   for(const [i,m] of moves.entries()){
     const out=impact(c,r,i)
-    add('move'+i,m+' · '+skills[i]+' '+power(c,r,i),{hours:1,group:r.who,hint:resultText(out)},()=>{
+    const rescue=r.id==='old'&&keepsakes.find(k=>!r[k.key]&&r.previous===k.first&&i===k.next)
+    add('move'+i,m+' · '+skills[i]+' '+power(c,r,i),{hours:1,group:r.who,hint:resultText(out)+(rescue?' · save '+rescue.name:'')},()=>{
       const actor=r.who
-      r.turn++;r.last=actor
+      r.turn++;r.last=actor;r.previous=i
       r.guard=out.guard;r.open=out.open;r.song=out.song;r.hp=out.hp
       if(out.saved)r.save=false
       c.hurt(out.raw)
       c.log(actor+' — '+m+'. '+resultText(out)+'.')
+      if(rescue){r[rescue.key]=true;c.log(rescue.line)}
       if(out.won){
         r.phase='memory';c.log(r.hp?d.spare:d.kill)
         c.log(d.memory)
@@ -202,6 +223,14 @@ function remember(c,add){
   if(id==='old'){
     for(const [k,e] of Object.entries(endings)){
       add(k,e.label,{group:'The old door',hours:2,hint:'Permanent. '+e.hint,disabled:k==='family'&&f.ruins.length<5?'Bring back all five witnesses first':''},()=>{
+        if(r.stone){
+          c.mark('stone','Caught the baking stone in the house fire')
+          c.log('The cook holds up his hand, four broad fingers. “My first day,” he says. “I came through the door still looking for my thumb.” From now on he puts in an extra loaf for you each shift.')
+        }
+        if(r.shirt){
+          c.mark('shirt','Brought the blue shirt through the fire');c.give('guildBlue')
+          c.log('The shirt fits. Looking down at the neat blue cuff, you know exactly how to make the town listen to you.')
+        }
         f.end=k;c.log(e.story);c.mark(k,e.label);close()
       })
     }
