@@ -49,6 +49,16 @@ Check the primer free during any exercise. Wrong guesses cost nothing and never 
 
 After qualifying, select that language’s primer again to offer paid work at its stops. The limit is one job per language per day. Close the primer to stop offering work. All three certificates together earn the **Dictionary of three languages**, an offhand book with two speech and one lore.
 
+### The cuttings cellar
+
+Under the bindery is a proscribed collection of fifteen works. Three papers still fight over what happened on the ninth water hoist at Twelve Towers. Depending on your background, the people on the door may thrust a particular account at you, put you to work or ask for an entrance fee. You can work instead of paying.
+
+Pin two pieces and take the bundle to one of three towns. A third pin replaces the first. You can reverse the order, or return an undelivered bundle to the cellar and break it up. **Each town takes only one delivery.**
+
+At the destination, put up both, take money to suppress the second or hand over the printers’ addresses. Posting a pair that exposes something new pays more than two unrelated works. Check the cellar description with both pinned. Lore 4 or the restored black folio lets you look up related pieces.
+
+The people watching you grow suspicious with each public delivery. Wealth, fame and a visible military helmet draw attention. Some callings and stealth help. Check the delivery hint for current risk. At four suspicion the watch gets your fee. Go to ground at the cellar before taking another bundle. A false binding protects one load. Handing over the addresses clears suspicion and hurts the printers.
+
 ## Connections
 
 Bank speech can supply field evidence at the West Bank Library for the Hare Penny and household cases. The prop knock covers Copper Delve and the Blue Stair. Outer Sound covers Long Acre and the Second Face. At [the Little Gull](press.md), set a witness account on the stone and use your qualification to certify an anonymous translation if offered. The source stays safe and the testimony counts double.
@@ -80,3 +90,9 @@ For an early pair of bonuses, open the root room shelf. Bookmark **Spring · the
 Bank speech gives the thing first, then the action and direction. In the prop knock the place comes first, followed by state and order. In Outer Sound put the warrant first, then the change and subject. The first Bank speech message asks for a bowl to be left with the speaker.
 
 Six new marginal accounts earn a gem. Reading all sixty works earns **Tib’s writing board**, an offhand tool with two focus and one craft.
+
+### The Nine
+
+BITE circulates in Twelve Towers, The Spur in the Ninth Borough and The Price of Things in Lorn. You can send any two texts to any of the three towns. Try **Who ran?** with **Loss in the quarter of the disturbance**, or **The weight of the third man** with **Minutes, seconds, feet**. Posting both halves of any two linked bundles unlocks the cylinder of the dead and its offhand weight, granting two guard and two sight.
+
+After the third delivery return to the cellar. You can always teach the works orally for a Loose End tooth with three speech and two spirit, or sell the plates for a wholesale licence with two guile and three haul. The price for the plates rises from 42 to 65 coin if you’ve betrayed a printer.

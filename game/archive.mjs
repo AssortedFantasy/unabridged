@@ -9,9 +9,12 @@ import {school,languages,lessonNote,lessonScene} from './archive/tongues.mjs'
 import {stacks,table,post,fieldActions,tableActions,roomScene,guestsNote} from './archive/table.mjs'
 import {tests} from './archive/replays.mjs'
 import {season,weather} from './weather/climate.mjs'
+// arCut off arBind. archive:turn/paid/names + lash/jack/rise (one per town).
+// cut + side for a linked pair. blood = sold names. Endings mouths/shaft/ironbox.
+import {pit,outlaw,outlawScene,outlawNote,banInit} from './archive/outlaw.mjs'
 
 const bind='arBind'
-const rooms=[school,stacks,table,bind]
+const rooms=[school,stacks,table,bind,pit]
 const shelves=Object.keys(books)
 const chapter=id=>titles[id]
 const title=id=>chapter(id)[1]
@@ -208,20 +211,24 @@ function fieldwork(c,add){
 export default {
   id:'archive',title:'The reading rooms',
   guide:{at:'still',text:'Pass through the West Bank Library into its archive. Read with other people, learn their languages and bind books to carry with you.'},
-  needs:['library','press'],
+  needs:['library','press','path'],
   places:{
+    [pit]:{name:'The cuttings cellar',links:[bind],desc:'A sweatbox under the library. Somebody is running a press down here on the old mains from the public baths. Each stroke shakes a little more of the white crust off the walls.'},
     [stacks]:{name:'West Bank archive',links:['libHall',school,table,bind],desc:'A straight flight down from Tib’s desk. Light wells set among the roots of the pears cast a green glow over the pages of the index. Heavy chains keep the ladders close to the walls.'},
     [table]:{name:'The long table',links:[],desc:'Little squares of sunlight, moving very slowly, divide up the wood between the cups. A boy has come in with an armful of cushions.'},
     [school]:{name:'The Ear Room',links:[],desc:'Tier on tier of small curved benches right up under the eaves. At a table in the pit a woman is tapping the backs of two spoons together. The people in the top row are copying down every word.'},
     [bind]:{name:'The library bindery',links:[],desc:'A great bed of oak with a strap and a treadle to hold down the pages under the knife. Goose quills roll about in a sieve over a pot of clear glue.'}
   },
   items:{
+    arLicence:{name:'Wholesale water licence',desc:'Bought with the rights to fifteen banned works.',slot:'charm',traits:{guile:2,haul:3},tags:'paper'},
+    arBite:{name:'Loose End tooth',desc:'A striped canine kept under the tongue for public speaking.',slot:'charm',traits:{speech:3,spirit:2},tags:'bone'},
+    arWeight:{name:'Weight of the Nine',desc:'Three lives crossing one another on the body of a brass cylinder.',slot:'offhand',traits:{guard:2,sight:2},tags:'brass metal'},
     arLexicon:{name:'Dictionary of three languages',desc:'Indexed by the movement of a hand, a mouth or a spoon.',slot:'offhand',traits:{speech:2,lore:1},tags:'paper leather'},
     arReader:{name:'Commonplace book',desc:'Bound in the archive. Check its current skills at the bindery. Plant and mining chapters give seasonal work when equipped.',slot:'tool',tags:'paper'},
     arBell:{name:'Library hand bell',desc:'Ring for a hand with heavy books.',slot:'charm',traits:{heart:1,haul:2},tags:'metal brass'},
     arDesk:{name:'Tib’s writing board',desc:'A sloping piece of pear with a little keeper for the pen.',slot:'offhand',traits:{focus:2,craft:1},tags:'hardwood wood'}
   },
-  init:()=>({read:[],comments:[],shelf:'',topic:'',hold:[],open:'',bound:[],almanac:0,guest:'',visits:{},heard:[],
+  init:()=>({...banInit(),read:[],comments:[],shelf:'',topic:'',hold:[],open:'',bound:[],almanac:0,guest:'',visits:{},heard:[],
     course:'',lessons:{},spoken:[],exercise:null,paid:{}}),
   bonuses(c){
     if(c.wears('arReader'))return bindTraits(c.f.bound)
@@ -230,10 +237,11 @@ export default {
     if(c.at===stacks)return indexText(c)
     if(c.at===table)return roomScene(c)
     if(c.at===bind)return benchScene(c)
-    return lessonScene(c)
+    return [lessonScene(c),outlawScene(c)].filter(Boolean).join(' ')
   },
   actions(c,add){
     languages(c,add)
+    if(c.at===pit||c.f.load)outlaw(c,add)
     if(c.at===stacks)browse(c,add)
     else if(c.at===bind)binding(c,add)
     else if(c.at===table)tableActions(c,add)
@@ -245,7 +253,7 @@ export default {
   tick(c,from,to){if(Object.keys(c.f.visits).length)post(c,to)},
   journal(c){
     const f=c.f
-    if(!f.course&&!f.exercise&&!f.guest&&!Object.keys(f.visits).length)return
-    return [lessonNote(c),guestsNote(c)].filter(Boolean).join(' ')||undefined
+    if(!f.course&&!f.exercise&&!f.guest&&!f.outlaw&&!Object.keys(f.visits).length)return
+    return [outlawNote(c),lessonNote(c),guestsNote(c)].filter(Boolean).join(' ')||undefined
   },tests
 }

@@ -17,7 +17,16 @@ const venues=[study('bank'),study('sea'),study('pit'),route('arStacks libHall st
   route('market quay coast'),live('sea'),route('rim jade'),live('sea'),route('bone under'),live('pit'),route('mine'),live('pit')]
 const reading=k=>[table,p('meet'+k+' private'),desk]
 const bond=[foyer,p('shelfbotany openmud mark openreed mark'),'go:arBind',p('bindcloth'),'wear:arReader']
+const cellar=route('arBind arCut'), street=route('arBind arStacks libHall still ink spire')
+const returnTrip=route('spire ink still libHall arStacks arBind arCut')
+const nine=[foyer,cellar,p('enter boxlash blackgone pin sides boxrise blackaudit pin runlash'),street,p('both'),
+  returnTrip.slice(1),p('boxjack blackdry pin blackshaft pin runjack'),street,'go:brass',p('both'),returnTrip,
+  p('hide boxrise blackcost pin sides boxjack blackheel pin flip runrise'),street,'go:free',p('both'),returnTrip]
 export const tests=[
+  {name:'A veteran recognises a deserter',steps:['path:past','path:pastsiege',foyer,cellar,p('enter pin')],check:c=>c.f.pins[0]==='olive'},
+  {name:'A singer under the bath',steps:['path:past','path:pastcourt',foyer,cellar,p('enter pin')],check:c=>c.f.pins[0]==='fly'},
+  {name:'Photographs on the cylinder',steps:[nine,p('shaft'),'wear:arWeight'],check:c=>c.done('archive:shaft')&&c.done('archive:cutlash')},
+  {name:'A price on a writer',steps:[foyer,cellar,p('enter boxlash blackfly pin blackgone pin runlash'),street,p('betray')],check:c=>c.done('archive:blood')},
   {name:'An interpreter in two editorial offices',steps:[start,study('bank'),route('arStacks libHall still'),live('bank'),
     route('court free vine'),live('bank'),'go:green',live('bank'),route('woods fen under still libHall'),
     'library:casewell','library:correspondwell',route('still ink pressRoom'),'press:start','go:ink','press:askbath','go:pressRoom',
