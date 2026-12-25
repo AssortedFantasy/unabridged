@@ -102,7 +102,7 @@ function perform(game,slot,view,opt,moves,walking) {
       const news=recent(next)
       if(news) output.push(news)
       const hurt=next.hp<s.hp
-      const rerouted=action.group==='Travel'&&next.at!==action.id.slice(3)
+      const rerouted=action.id.startsWith('go:')&&next.at!==action.id.slice(3)
       last=action;arrived=moved;group=panel(action)
       view=updated;s=next
       steps.push(game.save(next))

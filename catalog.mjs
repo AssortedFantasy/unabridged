@@ -1,3 +1,22 @@
+// Shared player navigation. A local activity may have the same title as
+// a character panel. Only specific controls belong off the main page.
+export function characterPanel(a) {
+  if(a.id.startsWith('wear:')||a.id.startsWith('remove:'))return 'gear'
+  if(a.group==='Training'&&a.id.startsWith('path:'))return 'training'
+  if(a.id.startsWith('profile:')) {
+    if(a.group==='Identity')return 'identity'
+    if(a.group==='Loadouts')return 'gear'
+  }
+}
+
+export function roads(game,s) {
+  const paths=new Map([[s.at,[]]])
+  for(const [at,path] of paths)
+    for(const id of game.places[at].links)
+      if(!paths.has(id)) paths.set(id,[...path,id])
+  return paths
+}
+
 // Existing adventures predate guide metadata. New ones can declare guide in place.
 const hooks = {
   after: 'Cross the river to dispute an inheritance among the dead.',

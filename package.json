@@ -5,6 +5,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node server.mjs",
+    "play": "node play.mjs",
     "test": "node check.mjs",
     "build": "node build.mjs"
   }

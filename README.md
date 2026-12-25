@@ -4,6 +4,8 @@ A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By bre
 
 **Play** by opening [Unabridged.html](Unabridged.html) in a modern browser. To rebuild, run `node build.mjs`. Or run `node server.mjs` and visit [the local game](http://127.0.0.1:8080). Development needs Node 24 and no packages. Progress saves in this browser. Export from **Saves** before moving the file or changing browsers.
 
+**Play in a terminal** with `node play.mjs`. See the [CLI guide](CLI.md) for short commands, saved games and batches. Terminal saves live in `.unabridged/`, separate from browser progress.
+
 ## Where to start
 
 | Task | First stop |

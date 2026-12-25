@@ -1,17 +1,10 @@
 // Output uses the same public views and panels as the browser. Only inventory
 // in hand, displayed costs and explicitly offered actions supply item names.
 import { weather } from '../game/weather/climate.mjs'
-import { catalog } from '../catalog.mjs'
+import { catalog, characterPanel as panel, roads } from '../catalog.mjs'
 import { articles } from '../wiki.mjs'
 
-export function panel(a) {
-  if(a.id.startsWith('wear:')||a.id.startsWith('remove:'))return 'gear'
-  if(a.group==='Training'&&a.id.startsWith('path:'))return 'training'
-  if(a.id.startsWith('profile:')) {
-    if(a.group==='Identity')return 'identity'
-    if(a.group==='Loadouts')return 'gear'
-  }
-}
+export { panel, roads }
 export const stamp = h => 'D'+(Math.floor(h/24)+1)+' '+String(h%24).padStart(2,'0')+':00'
 const signed = n => (n>0?'+':'')+n
 const stats = obj => Object.entries(obj).filter(([,n])=>n).map(([k,n])=>k+signed(n)).join(' ')
@@ -113,13 +106,6 @@ function pack(game,s,opt,q) {
 
 // Only traverse ordinary two-way public links. The guide can also name a
 // gated starting point, but walking never synthesizes an entrance to it.
-export function roads(game,s) {
-  const paths=new Map([[s.at,[]]])
-  for(const [at,path] of paths)
-    for(const id of game.places[at].links)
-      if(!paths.has(id)) paths.set(id,[...path,id])
-  return paths
-}
 function guide(game,s,opt,q) {
   const paths=roads(game,s)
   const distance=k=>paths.get(k)?.length??Infinity
