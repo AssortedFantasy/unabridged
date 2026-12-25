@@ -276,6 +276,8 @@ function gulf(c,add){
   })
   if(f.letter&&!f.people&&f.nurse)add('landing','Bring the basket to the gulf',{hours:2},()=>{
     f.people=7;c.mark('landing','Seven of seventeen')
+    // A dock meeting before this landing was by shadow, including old saves.
+    if(f.reunion)f.shadowOnly=true
     if(f.dispute==='name')f.heard=false
     c.log('The baby’s first cry brings a woman running through the underside of the ice. She stops with her feet against yours and her hands out. The ice goes clear as air and the next thing you know you are standing knee deep in a warm kitchen passing the baby to her mother. Six people follow her up. Ten send letters. Leven wants very much to see the sea again.')
   })
