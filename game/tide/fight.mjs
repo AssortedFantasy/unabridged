@@ -67,7 +67,7 @@ function finish(c,won){
   if(s.key==='shade'&&won){f.mirror=true; c.mark('mirror','Outsailed yesterday’s self')}
   if(s.key==='admiral'&&won){f.lastBattle=true; c.mark('admiral','Broke the line of the Returning Fleet')}
   if(s.key==='fort'&&won)f.gates[s.port]=true
-  if(s.key==='dispatch'&&won&&!s.sunk){f.papers++;c.log('You rescue a sealed mailbag. Use it at the signal loft in any of the four ports.')}
+  if(s.key==='dispatch'&&won&&!s.sunk){f.papers++;f.postWon=true;c.log('You rescue a sealed mailbag. Use it at the signal loft in any of the four ports.')}
   if(s.key==='slaver'&&won&&!s.sunk){f.freed++;cheer(f,1);c.log('You pry out the last nail. The surgeon asks each passenger where they’d like to go. By the time she gets to the last one the hold is empty. They’ve all signed on.') }
   if(s.key==='merchant'||(s.key==='dispatch'&&f.letter)||s.key==='fort'){
     wanted(f,s.key==='merchant'?2:1)

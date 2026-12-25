@@ -1,7 +1,8 @@
 // rim → tideSlip. Deeds tide:smoke, tide:govern, tide:mirror, tide:admiral.
 import {place,walk,start,t,slip,fleet,fleetInit,ready,repair,pay,cheer,wanted,seaWarning,maxHull} from './tide/sea.mjs'
 import fight from './tide/fight.mjs'
-const campaigns=[fight]
+import company from './tide/company.mjs'
+const campaigns=[fight,company]
 const places={
   tideSlip:place('The greasy slip','The fleet is out of the sea on wheels. Even the boats too small to rate a name have a wheel at each end. On a ramp made slippery with tallow a long black sloop quivers at the end of a fraying rope. Somebody has chalked CAPTAIN WANTED on the sole of the rudder.','rim'),
   tideDeck:place('Little Knife • Quarterdeck','A lean ship, nearly all sail. From her stern Rimhaven is a pile of white chips. The sea ahead is blue except for one straight line of red water stretching from the east to the west. Birds crossing the line hang motionless for a moment.'),
