@@ -5,6 +5,7 @@ import {actions,scene,journal,init} from './cards/games.mjs'
 import {tests} from './cards/replays.mjs'
 export default {
   id:'cards',title:'Nine Crossings',
+  guide:{at:'green',text:'Collect a free deck at the Silver Thimble. Seat the strongest crews on three ferries, then look for the passengers who modelled for the cards.'},
   places:{
     cardsParlour:{name:'The Silver Thimble',links:['green'],desc:'A card parlour above a bootmaker’s. Three model ferries on green felt.'},
     cardsTable:{name:'Nine Crossings',links:[],desc:'Your side is listed first.'}
