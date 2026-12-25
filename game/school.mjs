@@ -4,10 +4,12 @@ import {terms,subjects,staff,home,enrolled,passes,sheet,score,pupils,rankOf} fro
 import {gaol} from './school/gaol.mjs'
 import {tests} from './school/tests.mjs'
 
-const papers={gaol}
+import {soup} from './school/soup.mjs'
+import {wake} from './school/wake.mjs'
+const papers={gaol,soup,wake}
 const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board'}
 function init() {
-  return {term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],
+  return {term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
     bonus:[0,0,0,0],bond:[0,0,0,0],leads:[],cups:0}
 }
 const front='St Virga’s College for the Less Esteemed Trades occupies a convent, a stable and six feet of the neighbouring canton. Over the gate a saint in travelling clothes has slipped one wrist out of her chains.'
@@ -17,6 +19,7 @@ function board(f) {
 }
 function advance(c) {
   const f=c.f,won=pupils.every((_,i)=>score(f)>=rankOf(f,i))
+  for(const [k,n] of Object.entries(f.grades))if(n&&!f.qualified.includes(k))f.qualified.push(k)
   f.history.push(terms[f.term]+' • '+sheet(f)+' • '+score(f)+' points'+(won?' • Thimble':''))
   if(won){f.cups++;c.give('scCup');c.xp('heart',2)}
   c.log((won?'You drink to your health out of a silver thimble. It takes several refills.':'The winner lets you hold the thimble at arm’s length and look at the world upside down in it.')+'\n\n'+[
@@ -61,7 +64,7 @@ export default {
         ['gaol','Smuggle a debtor aboard',5,'The spare anchor sneezes just once on the crossing.'],
         ['soup','Cook the bonded crew’s supper',4,'By the fourth helping even the captain has heard the terms. The paymaster comes up with the arrears.'],
         ['wake','See off a lonely sailor',4,'You shake three hundred hands. On the far bank the sailor stands up in the coffin to wave goodbye.']
-      ])if(f.history.some(t=>t.includes(subjects[k]+' ★')))add('job'+k,label,{hours:5,group:'Virgan appointments',hint:'Earn '+pay+' coin.'},()=>{c.give('coin',pay);c.log(line)})
+      ])if(f.qualified.includes(k))add('job'+k,label,{hours:5,group:'Virgan appointments',hint:'Earn '+pay+' coin.'},()=>{c.give('coin',pay);c.log(line)})
     }
     if(c.at!=='scHall')return
     if(!f.term) {
@@ -89,3 +92,5 @@ export default {
   },
   journal(c){const f=c.f;if(enrolled(f))return 'St Virga’s in the Red Cantons. '+status(f)+' '+sheet(f)}
 }
+
+
