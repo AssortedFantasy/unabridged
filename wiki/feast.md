@@ -29,6 +29,10 @@ Buy ingredients at the kitchen hatch. In the Counting Cellar, put black figs, ch
 
 ## Connections
 
+From the front desk, go to **The Back Table**. Finish independent work at [Beck’s Back Oven, the Lower Stairs, the Counterweight or the Rush Shed](core.md) to meet each crew. The fifth comes after your first follow-up at [The Travelling Surgery](kin.md). Bring a finished plate from the kitchen. Serve one crew per day for coin or supplies. Heart, matching the weather and including a favourite improve cash offers. Feed all five for the Five-handed cup.
+
+Fine bedsheets here add three coin per stay, one room at a time. Two letter wax extend the double yield from crocks to 24 hours. Try roasting redfin perch with flower salt or stewing roasted malt and heather comb. Heart 3 or a long-handled peel lets you add one taste point for free. Lore 3 or Focus 2 lets you remove one. You get one adjustment per plate. Keep cellar reconstructions unaltered.
+
 Read Wick’s shopping list in the kitchen for ingredient pairs. Opening the inn lets you gather produce at Houndfell, the Windward Steps, Ibis Gate, Stillwater, the Lantern Sea and the Meridian. Try eggs and vine milk from [Mallow End](plot.md), or game and rose hips from [Houndfell](pack.md). An apron lunch earns extra trust when shared on rounds in [The Travelling Surgery](kin.md).
 
 ## Spoilers

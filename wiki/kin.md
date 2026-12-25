@@ -34,6 +34,10 @@ Leave the hall to work at a house or share bread if the forecast looks bad. Your
 
 ## Connections
 
+**The Second Bag**, beside the surgery, takes materials from [Brackenford’s workshops](core.md). Pack one of the two requested items and bring it to the household yourself. Each delivery clears two drift and adds a permanent service. A permanent fitting brings three funds and one trust, a shared arrangement one fund and two trust. Help all five for the Five-door strap. Ship’s biscuit or barrel herring supports an extra visitor on the next public turn.
+
+After one completed call, make a casebook frame from oak pegs, flax tow and rush paper. Equip it, use a water reader or reach Lore 5 for a complete first observation. Focus 2 adds a ribbon move. A hare loaf earns two trust and clears two drift.
+
 An apron lunch from [The White Apron](feast.md) takes the place of bread when sharing a meal. It earns three trust and clears two drift. After three stays at the inn you can arrange beds for the practice. Resolving the [Hartwood oak door](core.md) makes the oak frame available before you have three study leaves.
 
 ## Spoilers

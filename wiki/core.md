@@ -19,6 +19,35 @@ Each shift below takes two hours, needs no tools or supplies and gives 2 XP in t
 
 Start fishing **05:00–08:00 or 17:00–20:00**, inclusive, for 3 fish. At other hours you get 1. Wild 4 adds one fish to either catch. You can get two good shifts back to back by starting at 05:00 and 07:00. [Cooking fish](Rules.md) restores 6 health each.
 
+## Working for yourself
+
+Each shift has a workshop off the same road. Start with yesterday’s bread at **Beck’s Back Oven**. Finish a batch, talk to the workers and agree terms. You can commit your time or contribute stock. One agreement gives a local production benefit, the other adds 2 coin per lot shipped through the Piece Yard. Read the offer before accepting. News of the outcome travels to another shop.
+
+An agreement and **one first quality batch or three ordinary batches** qualify you to declare the trade. It gives +1 in the skill below, a second trait and an extra share on that day job. Choose one occupation at a time. Change or set it aside at the Piece Yard without losing qualifications. Two wage shifts, one completed batch or rank 3 in the trade’s skill open improved working techniques.
+
+| Workshop | Skill | Extra trait | How to work |
+| --- | --- | --- | --- |
+| Beck’s Back Oven | Heart | Warmth | Match centre and top heat. Each pass cools the chamber one step, to a minimum of 1. Four passes at the mouth make a perfect hare loaf in any weather. |
+| Slant Room | Craft | Focus | Bring two cloth, thread or fibre. Match the raised threads, then throw the shuttle. Lift by hand if stuck. Saved drafts repeat at ordinary quality. |
+| Long Pit | Blade | Might | Saw four feet between knots for a board, or put a bend inside the cut for knee timber. Score the cut or equip a pit saw to avoid wasting a foot. |
+| Rush Shed | Lore | Sight | Start on an edge. Pick every kind of plant in one trail for a chart. Two matching plants make paper, dye or wax. A chart shows next hour’s fishing. |
+| Lower Stairs | Wild | Sail | Change tackle before casting. Catch two distinct special fish for first quality. Release one fish to reopen the reaches. A knotless net fishes for six hours while you travel. |
+| Joint Pans | Craft | Rain | Under sailcloth the brine gains 1 per hour. Skim at 5–8, rake at 10–12. If you overshoot, top up to 6. A high tide guarantees milk glass. |
+| Counterweight | Guile | Speech | Add weights opposite the sack or subtract them on its side. Balance within five moves, dry damp seed and meet the carrier's request. For 7 lb use 9 and 1 opposite, 3 on the sack. |
+| Edge House | Blade | Dig | Each blow transfers one measure across a seam. End weights can be reversed. Reheat at the common fire or use fuel to keep a first quality finish. |
+
+Buy each workshop's tool for 12 coin or bring the listed components. **Equip it** from Character. Gear that protects from rain, frost or fire can improve the same work. Local buyers pay at the gate, even before you make an agreement.
+
+## The Piece Yard
+
+Go to Cloth Market for the Piece Yard. The work board lists products and gate prices. Use the common bench to turn supplies from several workshops into gear. A waxed carter’s hood takes close canvas and letter wax. A shipwright’s adze takes a socketed head and knee timber.
+
+Load products of shops you have agreements with. Compare the net freight quotes before dispatch. Fill a cart with at least three lots all wanted at the same destination for a 4-coin premium. Haul increases capacity, Guile reduces freight, Speed shortens the journey and Rain 2 covers weather losses. The terms are fixed when you send the load. Return here to collect even if you missed the delivery by days.
+
+After the first delivery you can buy a cart or fit a tilt. After two, hire Eb to bring goods back on the return journey for up to 4 coin per run. You can part ways and hire him again.
+
+Goods and experience in these trades bring work crews to [The White Apron](feast.md). Workshop materials can also change how whole families get help at [The Travelling Surgery](kin.md).
+
 ## Nan Crow’s prices
 
 From the green, walk to **Cloth Market**. Nan trades at any hour. Each purchase or sale is instant and covers one unit. Look for **Buy supplies** for prices up to 3 coin and **Buy wares** for the rest. Sell choices appear when you have the goods.
