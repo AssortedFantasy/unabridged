@@ -1,6 +1,7 @@
 import {board,copy,sail,start,shuffle,boats,crew,cur,desc,face,lanes,modes,name,prize,showMove,tag,toll,totals,compare} from './battle.mjs'
 import {choose} from './pilot.mjs'
 import {initializeTable,reception} from './circles.mjs'
+import {opening,pause,pauseScene,pauseActions,settleNight} from './stair.mjs'
 import {bench,list,table} from './people.mjs'
 import {get} from './album.mjs'
 
@@ -27,6 +28,7 @@ export function launch(c,id,custom){
   const b=start(c,lesson?decks:decks.map(d=>shuffle(c,d)),r.mode,r.first??1)
   if(r.press)initializeTable(b,r.press,decks[0])
   const g=f.game={b,id,title:r.title,level:r.level,origin:c.at,info:'',i:null,last:null,custom:!!custom}
+  if(r.night){g.night=r.night;opening(c,b,r.night)}
   c.move(table)
   c.log(r.greet+(b.first?'\n\n'+computer(g):' You board first.'))
 }
@@ -56,8 +58,10 @@ function data(g){
 }
 export function tableScene(c){
   const g=c.f.game
+  if(pause(g))return pauseScene(c,g)
+  if(g.night&&g.confirm)return 'Walk out? You lose the '+g.night.wage+' coin already posted.'
   if(g.confirm)return 'Leave the table? No prizes for a concession. In a contest this ends your run.'
-  return data(g)
+  return (g.night?'Stake '+g.night.wage+' each · ':'')+data(g)
 }
 function preview(b,m){
   const a=copy(b)
@@ -86,6 +90,7 @@ function finish(c,end,quit=false){
     else c.xp('heart')
   }
   if(g.id==='show'){reception(c,g,win,draw,quit);return}
+  if(g.night){settleNight(c,g,win,draw,quit);return}
   if(g.custom){end(c,g,win,draw,quit);return}
   if(win){
     if(!f.won[g.id]){
@@ -113,6 +118,7 @@ function commit(c,m,end){
 }
 export function tableActions(c,add,end){
   const g=c.f.game,b=g.b
+  if(pause(g)){pauseActions(c,add,g);return}
   function menu(id,label,fn,hint='',group='Table'){
     add(id,label,{hours:0,group,hint},()=>{fn();c.log(label+(label.endsWith('…')?'':'.'))})
   }

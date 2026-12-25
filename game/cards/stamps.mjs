@@ -42,7 +42,10 @@ export const paper={
   reed:['Rush','Grow 1.',1,p=>p.drift(1)],
   lead:['Slab','Gain 2 printed power. Decay 3.',-2,p=>p.drift(-3)]
 }
-export const stampId=(s,n)=>[s.suit,s.face,s.front,s.back,s.condition,s.stock,n].join('~')
+// Keep user text out of identifiers used as keys. A caption is represented
+// in the recipe value by a sequence of code points, including literal "~".
+export const stampId=(s,n)=>[s.suit,s.face,s.front,s.back,s.condition,s.stock,n].join('~')+
+  (s.caption?'~'+Array.from(s.caption,ch=>ch.codePointAt(0).toString(36)).join('.'):'')
 export const printed=k=>k?.[1]==='~'
 export function costOf(x,face){
   if(!x)return 0
@@ -53,11 +56,12 @@ export function costOf(x,face){
   return Math.max(0,Math.min(6,6-x.p))
 }
 export function imprint(id,base){
-  const [suit,face,front,back,condition,stock,n]=id.split('~')
+  const [suit,face,front,back,condition,stock,n,encoded]=id.split('~')
+  const caption=encoded?String.fromCodePoint(...encoded.split('.').map(x=>parseInt(x,36))):''
   const [title,detail,portrait]=plates[face],a=base[front],z=base[back]
   const [label,law,rebate,ok]=vows[condition],sheet=paper[stock]
   const p=6-Math.max(0,costOf(a,'play')-rebate)-costOf(z,'wake')-sheet[2]
-  return {id,suit,no:0,name:label+' '+title+' №'+n,p,
+  return {id,suit,no:0,name:(caption||label+' '+title)+' №'+n,p,
     text:[detail,sheet[3]?sheet[1]:'',condition!=='free'?law:'',a?a.text.split('Wake ·')[0].trim():'',z?'Wake · '+z.text.split('Wake · ').at(-1):''].filter(Boolean).join(' '),
     play(p){
       portrait(p)

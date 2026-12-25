@@ -25,12 +25,15 @@ export function flip(c,add,xs,draw){
   }
 }
 const budget=(c,f)=>2-Number(c.rank('craft')>=3)-Number(c.trait('focus')>=2)
-function duplicate(f){return f.editions.some(k=>k.slice(0,k.lastIndexOf('~'))===sample(f).slice(0,sample(f).lastIndexOf('~')))}
+function duplicate(f){
+  const structure=k=>k.split('~',6).join('~')
+  return f.editions.some(k=>structure(k)===structure(sample(f)))
+}
 function breakdown(f){
   const d=f.pattern,a=card(d.front),z=card(d.back)
   return 'Power 6 less '+costOf(a,'play')+' for '+(a?.name||'no boarding')+', less '+costOf(z,'wake')+' for '+(z?.name||'no Wake')+'. '+paper[d.stock][0]+' stock. Boarding discount '+Math.min(costOf(a,'play'),vows[d.condition][2])+'.'
 }
-export const note=(f,i)=>'Edition '+(i+1)+' · '+f.volumes[i].cards.filter(printed).length+' designs · '+f.volumes[i].copies+' lots on hand'
+export const note=(f,i)=>(f.volumes[i].title||'Edition '+(i+1))+' · '+f.volumes[i].cards.filter(printed).length+' designs · '+f.volumes[i].copies+' lots on hand'
 const makeText=(id,hook)=>hook==='play'?card(id).text.split('Wake ·')[0].trim():card(id).text.split('Wake · ').at(-1)
 export function editionScene(c){
   const f=c.f
@@ -88,6 +91,9 @@ export function editionActions(c,add){
   function opt(k,label,hint,field,v){open('set'+k,label,hint,'block',()=>{d[field]=v})}
   switch(f.screen){
     case 'block':
+      add('caption','Letter a name',{group:'Lettering',hours:0,input:{label:'Passenger name',initial:d.caption||'',limit:24},hint:'Blank uses the workshop title. A different name alone cannot duplicate a design.'},text=>{
+        d.caption=text;c.log('The reversed letters line up on the stone. '+face(sample(f))+'.')
+      })
       open('stamp','Suit · '+suits[d.suit])
       open('portrait','Portrait · '+plates[d.face][0],'New subjects appear as you travel.')
       open('front','Boarding · '+(d.front?name(d.front):'blank'),'Borrow one boarding effect from your album.')
@@ -125,9 +131,9 @@ export function editionActions(c,add){
     case 'open':
       active(f).forEach((k,i)=>open('seat'+i,face(k),desc(k),'replaceOpen',()=>{f.chosen=i},i<6?'First six':'Second six'))
       if(f.open.length)open('restoreOpen','Reset to playing deck','Previous filed editions survive.','open',()=>{f.open=[]})
-      add('file','File edition '+(f.volumes.length+1),{hours:0,group:'Small press',hint:'One free lot of twelve decks. Archived lists cannot be changed.',disabled:
-        !active(f).some(printed)?'Include an original card.':f.volumes.some(v=>v.cards.slice().sort().join()===active(f).slice().sort().join())?'Already filed. Change a card.':''},()=>{
-        f.volumes.push({cards:[...active(f)],copies:1});f.folio=f.volumes.length-1;f.screen='volume'
+      add('file','File edition '+(f.volumes.length+1),{hours:0,group:'Small press',input:{label:'Title for this edition',initial:'Edition '+(f.volumes.length+1),limit:36},hint:'One free lot of twelve decks. Archived lists cannot be changed.',disabled:
+        !active(f).some(printed)?'Include an original card.':f.volumes.some(v=>JSON.stringify(v.cards.slice().sort())===JSON.stringify(active(f).slice().sort()))?'Already filed. Change a card.':''},title=>{
+        f.volumes.push({cards:[...active(f)],copies:1,title});f.folio=f.volumes.length-1;f.screen='volume'
         c.log('Ada stitches the sample to the issue book. She gives you twelve sets for the road and charges them to her own account.')
         c.mark('edition','Filed an original deck at the Thimble')
       })

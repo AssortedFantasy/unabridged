@@ -35,3 +35,16 @@ tests.push({
     act('studio routes collect')],
   check:c=>c.f.profit>0&&c.f.volumes[0].copies>=3&&!c.f.groups.vine.payment
 })
+
+const pay=[join,act('stair sitbond post1'),game('00 11 10'),act('double'),game('20 20 12'),act('double'),game('32 12 02')]
+tests.push(
+  {name:'restore the wages',steps:[pay,act('return')],check:c=>c.count('coin')===12&&c.done('cards:wages')&&!c.f.purses},
+  {name:'pocket the wages',steps:[pay,act('pocket sitbond post1')],check:c=>c.count('coin')===15&&c.done('cards:strike')&&c.f.game.b.brass[1]===2},
+  {name:'call and lose',seed:7,steps:[join,act('stair sitbond post1'),game('00 21 30p'),act('double'),game('11p 32 12p'),act('double'),game('12 31 00')],
+    check:c=>c.count('coin')===8&&c.f.purses===-4},
+  {name:'optician makes Rees fold',seed:1,steps:['path:past','path:pastchart','path:trainlore','path:takeglass',join,act('stair'),{id:'cards:alias',answer:'Noonday'},
+    act('sitlice post1'),game('01 31 30'),act('trick double')],check:c=>c.f.tableName==='Noonday'&&c.f.purses===1&&c.done('cards:fold')},
+  {name:'letter an edition',steps:[join,act('press work work back studio block'),{id:'cards:caption',answer:'Wine ~ Smoke'},
+    act('engrave open seat0 take0'),{id:'cards:file',answer:'Two Crowns'},act('studio mirror pick0 hand study return concede resign')],
+    check:c=>c.f.volumes[0].title==='Two Crowns'&&c.f.open[0]===c.f.editions[0]}
+)

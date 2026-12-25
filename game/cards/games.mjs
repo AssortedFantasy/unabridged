@@ -4,15 +4,16 @@ import {tableActions,tableScene,launch} from './match.mjs'
 import {contests,contestScene,settle} from './tour.mjs'
 import {editionActions,editionScene,studio} from './edition.mjs'
 import {localDoor,room,clubScene,clubActions} from './circles.mjs'
+import {cellar,welcome,nightActions,nightScene} from './stair.mjs'
 
-export const init=()=>({...initial(),...studio(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
+export const init=()=>({...initial(),...studio(),...cellar(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
 export function scene(c){
   const f=c.f
   if(c.at===table&&f.game)return tableScene(c)
   if(c.at===room)return clubScene(c)
   if(c.at!==home)return
-  if(!f.joined)return 'A printer named Ada Felt is looking for players. Every face on her cards belonged to someone on the same missing ferry.'
-  return editionScene(c)||clubScene(c)||showAlbum(c)||contestScene(c)||collection(f)+'\n\nPlayed '+f.games+' · won '+f.victories+'. Take one ferry each bell by boarding the stronger crew. Oak sails first, then Ash, then Elm. Later crossings are worth more.'
+  if(!f.joined)return 'A printer named Ada Felt is looking for players. Every face on her cards belonged to someone on the same missing ferry.'+(c.past?'\n\nFrom the stair · '+welcome(c):'')
+  return nightScene(c)||editionScene(c)||clubScene(c)||showAlbum(c)||contestScene(c)||collection(f)+'\n\nPlayed '+f.games+' · won '+f.victories+'. Take one ferry each bell by boarding the stronger crew. Oak sails first, then Ash, then Elm. Later crossings are worth more.'
 }
 export function actions(c,add){
   const f=c.f
@@ -37,7 +38,7 @@ export function actions(c,add){
     })
     return
   }
-  if(editionActions(c,add)||clubActions(c,add,launch)||albumActions(c,add)||contests(c,add))return
+  if(nightActions(c,add,launch)||editionActions(c,add)||clubActions(c,add,launch)||albumActions(c,add)||contests(c,add))return
   link(c,add,'studio','Use the small press','Design and distribute cards. Enables open tables at twelve locations on first use.','studio',()=>{
     if(!f.introduced){f.introduced=true;f.pressMode=true}
   },'Collection')
@@ -46,6 +47,7 @@ export function actions(c,add){
     add(id,'Play '+r.title,{hint:r.offer,group:'Nine Crossings'},()=>launch(c,id))
   }
   link(c,add,'events',f.run?'Resume contest':'Drafts and tournaments','Try a different rule, draft a deck or play a circuit.','events')
+  link(c,add,'stair','Take the back stair','Stake your own coin. Rivals remember when you fold.','stair',()=>c.log(welcome(c)))
   if(f.album.some(id=>id.endsWith('21')))link(c,add,'sailings','Board the white ferry','One token per crossing from the parlour.','sailings')
   for(const [id,text,hint] of [
     ['deck','Edit deck','Swap cards or file three decks.'],['album','Browse album','Read cards by suit. Print missing cards with proofs.'],

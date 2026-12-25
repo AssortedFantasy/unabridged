@@ -173,7 +173,7 @@ export function clubScene(c){
   const table=setup(c,k)
   return d[0]+' · '+d[1]+' · '+g.readers+' readers · '+g.wins+' wins'+(g.patron?' · patron':'')+'\n'+
     modes[d[3]].join(' · ')+' '+table.info+' · rival brass '+table.rival+'\n\n'+
-    (g.edition>=0?'Playing edition '+(g.edition+1)+' · '+f.volumes[g.edition].cards.map(name).join(' · '):'House deck · '+list(bench[d[4]].deck).map(name).join(' · '))+
+    (g.edition>=0?'Playing '+(f.volumes[g.edition].title||'edition '+(g.edition+1))+' · '+f.volumes[g.edition].cards.map(name).join(' · '):'House deck · '+list(bench[d[4]].deck).map(name).join(' · '))+
     (c.done(d[5])?'\n\n'+d[7]:'')+(regionBonus(c,k)>Number(c.done(d[5]))?' The local Chimneyball end handles publicity.':'')
 }
 export function clubActions(c,add,launch){
