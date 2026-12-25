@@ -9,7 +9,7 @@ export default story('key','The brass key',String.raw`
 >knMarch|The Hundred Acre War|High overhead the floorboards run from one end of the sky to the other.
 >knTent|The hours tent|Men in the moss-green and the red of the two armies sit on the floor sharing a pipe. There are thirteen cuts in the tent wall and a different summer shows through each.
 +knStep|Seven-league boots|They know their way home. Go back to the inn from any of the ten old landmarks in one hour.
-+knFold|Tent of the field|The knight’s cloak. Spread it at an old landmark to dress your wounds for free.
++knFold|Tent of the field|At an old landmark, heal 6 instantly. The lavender renews in eight hours. Use a herb for each extra dressing.
 +knSteel|Long Petal|A blade so thin that you can read through it.
 +knBell|Supper bell|The people who fought in the barley will answer if you ring.
 @inn
@@ -92,6 +92,8 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
 %folded @green prints bait @woods red sit home up hush inside duck terms story roll out trail down room inside tent ride home room letter down @green @market home @green @woods home retrace|Leave with the field rolled up and replace a return journey|ride @woods
 %homeward up hush inside eye traceBoot traceSteel trail down room inside traceBoot traceGrain terms story out trail down @green @market @pass @ruin saint house|Get lost in the volley and find Pim’s way back|#key:homeward house
 %backwards turn up pin inside eye traceSteel traceBoot traceGrain terms story|Turn the key in the arrow|#key:homeward bell @knTent
+%dressing @green prints dance @woods red sit @green @market buy:herb home up pin inside rush out trail down mend dress|A second dressing from the market|cloak !+herb @inn
+%lavender @green prints dance @woods red sit home up pin inside rush out trail down mend wait wait wait wait wait wait wait wait mend|Eight hours to renew the lavender|cloak @inn
 `,{
  guide:{at:'inn',text:'Find Sir Pim’s wayward possessions and learn what became of the hedge knight.'},
  enrich:{
@@ -159,9 +161,14 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
        c.log('For an instant you see the inn from outside and yourself inside it, about to step out. The door shuts behind you. '+name+'.')
      })
    }
-   if(c.f.cloak&&c.hp<c.maxHp) add('mend','Shelter under the cloak',{group:'Essentials',hours:0,hint:'Heal 6 health.'},()=>{
-     c.heal(6); c.log('The old cloth smells faintly of lavender. Your wounds knit beneath it.')
-   })
+   if(c.has('knFold')&&c.hp<c.maxHp){
+     if(c.f.lavender>c.hour)add('dress','Dress a wound under the cloak',{group:'Essentials',hours:0,cost:{herb:1},hint:'Heal 6 health. The cloak can heal for free in '+(c.f.lavender-c.hour)+'h.'},()=>{
+       c.heal(6);c.log('You bruise the leaves between two folds. A green stain creeps up the cloth to the very spot where it hurts.')
+     })
+     else add('mend','Shelter under the cloak',{group:'Essentials',hours:0,hint:'Heal 6 health. Free once every eight hours.'},()=>{
+       c.f.lavender=c.hour+8;c.heal(6);c.log('The old cloth smells faintly of lavender. Your wounds knit beneath it. Give the flowers eight hours to grow back, or tuck a fresh herb in the lining.')
+     })
+   }
    if(c.f.ride) add('forage','Send out your scouts',{group:'Essentials',hours:2,hint:'Gather three supplies. They may bring duplicates.'},()=>{
      const loot=Array.from({length:3},()=>c.pick(['salt','herb','fish','ore','wood','ink','oil']))
      loot.forEach(k=>c.give(k)); c.log('Your scouts bring back '+loot.join(', ')+'.')

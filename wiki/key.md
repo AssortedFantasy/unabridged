@@ -27,7 +27,7 @@ Each pair of choices gets you the same item. The time, injury, supplies and expe
 All six options take one hour each except sitting with the sleepers. The footprints and thread are instant to inspect.
 
 - **Seven-league boots** give you **Walk home in the boots** under Travel. It takes one hour from any of the other nine old landmarks.
-- **Tent of the field** is the cloak. When hurt at an old landmark, use **Shelter under the cloak** under Essentials for 6 health instantly. Repeat until well.
+- **Tent of the field** is the cloak. When hurt at an old landmark, use **Shelter under the cloak** under Essentials for 6 health instantly. The lavender regrows in eight hours. In the meantime, **Dress a wound under the cloak** spends one herb for another 6 health without passing time.
 - **Long Petal** is the sword. Once you have it, hear the two small captains upstairs and **Slip through the floor** into the Hundred Acre War.
 
 ### The crossing and the bell
