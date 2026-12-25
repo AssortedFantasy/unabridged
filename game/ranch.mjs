@@ -1,0 +1,59 @@
+// Public ranchYard off pass. ranch/base.mjs defines shared animal products,
+// partner traits and gear. Milestones ranch:yard, :first, :line, :trained,
+// :homes. A stock day advances only on an explicitly booked night watch.
+import {items,stock,active,chosen,partner,breeds,go,page,rank} from './ranch/base.mjs'
+import {fieldsMenu,fieldScene,fieldActions,makeFields,tick} from './ranch/graze.mjs'
+import {brief,roster,rooms,own,animal,animalScene} from './ranch/stock.mjs'
+import {weather,season} from './weather/climate.mjs'
+import tests from './ranch/tests.mjs'
+
+function init(){
+  return {started:false,tab:'',serial:0,use:0,pick:0,herd:[],lines:[],fields:makeFields(),land:0,homes:0,
+    bias:0,watch:0,manger:2,muck:0,report:'',loft:false,byre:false,reserve:true}
+}
+function scene(c){
+  if(c.at!=='ranchYard')return
+  const f=c.f,a=chosen(f),w=weather(c,'pass')
+  if(!f.started)return '“We used to lend a family a good animal till she’d had her first young. Now there’s so few of us here, keep her. I’ll give you a corner to work in.” Marn, the yard keeper, holds out a bit of sheep chalk. Put your mark on one animal for free.'
+  const top=w.season+' · '+w.kind+' · '+w.temp+'° · '+rooms(f)+' Manger '+f.manger+' · watch '+(f.watch?f.watch+' nights':'off')+'.'
+  const detail={
+    '':a?brief(a)+'. Book nights under Pastures for feed, growth and new produce.':rooms(f),
+    herd:f.herd.map(brief).join('\n')||'The stalls are empty. Buy an animal at the yard sale.',
+    stock:'The yard also keeps a book of places further afield. Read the stud book for other breeds.'
+  }[f.tab]||(['animal','move','sell','stud','school'].includes(f.tab)?animalScene(c):['field','fields'].includes(f.tab)?fieldScene(c):'')
+  return [top,detail].filter(Boolean).join('\n\n')
+}
+function actions(c,add){
+  const f=c.f
+  if(c.at!=='ranchYard')return
+  if(!f.started)return own(c,add,true)
+  if(!f.tab){
+    page(c,add,'herd','Stock book','Gather products, care, training, breeding and sale.')
+    page(c,add,'fields','Pastures','Watch nights, mowing, drainage, feed and manure.')
+    page(c,add,'stock','Yard sale','Animals, stud register and extra stalls.')
+    add('work','Work the feed mill',{hours:rank(c,'craft','might')>=5?1:3,hint:'Earn four coin, one press cake and '+(2+f.homes)+' oats.'},()=>{
+      c.give('coin',4);c.give('ranchCake');c.give('ranchOats',2+f.homes);c.xp('craft')
+      c.log('The miller cups a little of the crushed seed in his palm. “Warmer than your hand,” he says. “That’s when you want to let the boards up.” He weighs you out a ration to take away.')
+    })
+    return
+  }
+  if(f.tab==='fields')fieldsMenu(c,add)
+  else if(f.tab==='field')fieldActions(c,add)
+  else if(f.tab==='stock')own(c,add)
+  else if(f.tab==='herd')roster(c,add)
+  else if(['animal','move','sell','stud','school'].includes(f.tab))animal(c,add)
+  add('back','Back to the yard',{hours:0,group:'Cross Sticks'},()=>go(c,'','The chalk board hangs from a twisted piece of wire.'))
+}
+export default {
+  id:'ranch',title:'Cross Sticks Stock Farm',items,init,tests,tick,actions,scene,
+  places:{ranchYard:{name:'Cross Sticks Stock Farm',links:['pass'],desc:'Three little fields and a wood on the lip of a chalk valley. The narrow track between the hedges has been laid a foot deep in oyster shells to keep the cattle out of the mud.'}},
+  guide:{at:'pass',text:'Mark a free ewe or a dray horse at Cross Sticks, graze the ridge and breed a herd of your own.'},
+  bonuses(c){if(c.wears('ranchTally'))return partner(active(c.f))},
+  after(c,a,old){
+    if(c.f.started&&old.at!==c.at)c.f.tab=''
+  },
+  journal(c){
+    const f=c.f
+    if(f.started&&f.watch)return 'Cross Sticks · '+f.watch+' booked nights. '+f.manger+' reserve feeds.'
+  }
+}
