@@ -1,6 +1,6 @@
 import { createGame } from './engine.mjs'
 import modules from './world.mjs'
-import { catalog } from './catalog.mjs'
+import { catalog, characterPanel as inCharacter, roads as publicRoads } from './catalog.mjs'
 import { hasPage, wiki } from './reader.mjs'
 import { weather } from './game/weather/climate.mjs'
 import { trades as callings, past as origins } from './game/path/trades.mjs'
@@ -96,7 +96,7 @@ function ask(a,submit,cancel){
   form.onsubmit=e=>{e.preventDefault();$('dialog').close();submit(field.value)}
   form.append(label,row(ok,back));dialog(a.label,form);field.focus();field.select()
 }
-function take(a,path,answer){
+function take(a,path,answer,quantity=1){
   try {
     const focus=document.activeElement?.dataset?.id
     const keyPress=focus&&document.activeElement.matches(':focus-visible')
@@ -108,9 +108,17 @@ function take(a,path,answer){
         next=game.act(next,'go:'+at)
         if(next.at!==at || next.hp<state.hp)break
       }
+    } else if(quantity>1){
+      // A batch still plays each trade. Never overcharge on an expired discount.
+      for(let i=0;i<quantity;i++){
+        const offer=game.actions(next).find(x=>x.id===a.id)
+        if(!offer||offer.disabled||offer.hours||JSON.stringify(offer.cost)!==JSON.stringify(a.cost))break
+        next=game.act(next,offer.id)
+        if(next.at!==state.at||next.hp!==state.hp)break
+      }
     } else next=game.act(state,a.id,answer)
     const start=next.log.findIndex(l=>l.turn>state.turns)
-    next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id}
+    next.last={start:start<0?next.log.length:start,delta:changes(state,next),action:a?.id,count:next.turns-state.turns}
     if(a?.id.includes(':')) {
       const module=a.id.split(':')[0]
       next.recent=[module,...(state.recent||[]).filter(x=>x!==module)].slice(0,16)
@@ -122,7 +130,7 @@ function take(a,path,answer){
     store()
     paint()
     const again=focus&&before===state.at&&[...document.querySelectorAll('main button[data-id]')].find(b=>b.dataset.id===focus&&!b.disabled&&b.getClientRects().length)
-    if(again&&window.scrollY>60&&state.log.slice(state.last.start).join('').length<300){
+    if(again&&window.scrollY>60&&state.log.slice(state.last.start).map(l=>l.text).join('').length<300){
       const entered=$('scene').querySelector('.event')
       const top=entered?window.scrollY+entered.getBoundingClientRect().top-16:Infinity
       window.scrollTo(0,Math.min(top,window.scrollY+again.getBoundingClientRect().top-oldTop))
@@ -148,19 +156,24 @@ function paint(){
   $('saves').title=blocked?'Autosave paused':persistent?'Autosaved in this browser':'Export to save'
   const scene=$('scene')
   scene.replaceChildren(el('h1','',current.name))
+  const batch=s.last?.count>1&&/^(buy|sell):/.test(s.last.action)
   const last=s.log.slice(s.last?.start??Math.max(0,s.log.length-1))
+    .filter((l,i,ls)=>batch?ls.findIndex(x=>x.text===l.text)===i:!i||l.text!==ls[i-1].text)
   const description=el('p','place',current.desc)
   const long=last.reduce((n,l)=>n+l.text.length,0)>700||current.scene.join('').length>850
   if(long&&s.seen[s.at])scene.append(el('details','recall',el('summary','','Look around'),description))
   else scene.append(description)
   if(last.length||s.last?.delta){
     const event=el('div','event',...last.map(l=>para(l.text)))
+    if(batch)event.prepend(sub(s.last.count+' trades'))
     if(s.turns===0)event.classList.add('opening')
     if(s.last?.delta)event.append(el('p','change',s.last.delta))
     scene.append(event)
   }
   for(const detail of current.scene)scene.append(el('p','detail',detail))
-  const groups=Map.groupBy(current.actions,a=>a.group)
+  // Adventure authors can use the same headings as character controls.
+  const here=current.actions.filter(a=>!inCharacter(a))
+  const groups=Map.groupBy(here,a=>a.group)
   const roads=$('roads'), choices=$('choices')
   roads.replaceChildren(); choices.replaceChildren()
   const make=(name,actions)=>el('section','',...(name?[heading(name)]:[]),el('div','options',...actions.map(choice)))
@@ -185,10 +198,9 @@ function paint(){
       roads.append(more)
     }
   }
-  if(lastHere!==s.at){pinned=null;lastHere=s.at}
-  const hidden=['Equipment','Training','Identity','Loadouts']
-  const here=current.actions.filter(a=>!hidden.includes(a.group))
-  const sections=[...groups].filter(([k])=>!['Travel','Essentials',...hidden].includes(k))
+  if(lastHere!==s.at){pinned=read('first.'+s.at);lastHere=s.at;tradeCount=1}
+  const sections=[...groups].filter(([k])=>!['Travel','Essentials'].includes(k))
+  if(!groups.has(pinned))pinned=null
   const body=el('div'),searchResults=el('div'),line=row()
   compose(sections,body,s)
   const basics=groups.get('Essentials')||[]
@@ -214,7 +226,11 @@ function paint(){
     }):[]
     body.hidden=!!q
     searchResults.replaceChildren()
-    if(q)searchResults.append(found.length?make('Matches · '+found.length,found):para('No matching choices here.'))
+    if(q){
+      searchResults.append(found.length?make('Matches · '+found.length,found):para('No matching choices here.'))
+      const elsewhere=adventures.filter(a=>words.every(w=>(a.title+' '+a.hook+' '+a.entries.map(k=>game.places[k].name).join(' ')).toLowerCase().includes(w)))
+      if(elsewhere.length)searchResults.append(button('See '+elsewhere.length+' in the adventure guide',()=>{guideQuery=q;guide()}))
+    }
   }
   field.oninput=update
   field.onkeydown=e=>{
@@ -228,7 +244,7 @@ function paint(){
   line.append(field,button('Close',()=>{field.value='';update();line.hidden=true}))
   line.hidden=true
   line.className='choiceSearch'
-  const again=here.find(a=>a.id===s.last?.action&&!a.input&&!a.disabled&&!['Travel','Essentials'].includes(a.group))
+  const again=here.find(a=>a.id===s.last?.action&&!a.input&&!a.disabled&&!['Travel','Essentials'].includes(a.group)&&!/^(buy|sell):/.test(a.id))
   actionSearch=()=>{line.hidden=false;field.focus();field.select()}
   const utility=el('div','utilities')
   if(here.length>13)utility.append(button('Find a choice  /',actionSearch))
@@ -238,13 +254,48 @@ function paint(){
   $('choices').className=here.length>13?'busy':''
   showPanel()
 }
-let expandedWays=false
+let expandedWays=false,tradeCount=1
+function trading(as,s){
+  const table=el('table','trade'),header=el('tr')
+  for(const name of ['Goods','Pack','Buy','Sell'])header.append(el('th','',name))
+  const body=el('tbody')
+  table.append(el('thead','',header),body)
+  const sizes=el('nav','sizes',sub('Quantity'))
+  for(const n of [1,5,10]){
+    const b=button(n,()=>{tradeCount=n;paint()})
+    b.setAttribute('aria-pressed',n===tradeCount)
+    sizes.append(b)
+  }
+  function price(a,value){
+    if(!a)return el('td','',sub('—'))
+    const units=Math.min(tradeCount,a.id.startsWith('sell:')?s.bag[a.id.slice(5)]||0:value?Math.max(1,Math.floor((s.bag.coin||0)/value)):tradeCount)
+    const b=button((tradeCount>1?units+' × ':'')+value,()=>take(a,null,undefined,units))
+    b.dataset.id=a.id;b.disabled=!!a.disabled
+    b.title=[a.label,a.disabled||a.hint].filter(Boolean).join(' · ')
+    b.setAttribute('aria-label',a.label+' · '+units+' at '+value+' coin each')
+    return el('td','',b)
+  }
+  const remarks=new Set()
+  for(const a of as.filter(a=>a.id.startsWith('buy:'))){
+    const k=a.id.slice(4)
+    const sell=as.find(x=>x.id==='sell:'+k)
+    const about=el('td','',item(k))
+    if(s.gear[game.items[k].slot]===k)about.append(sub(' · worn'))
+    const tr=el('tr','',about,el('td','',s.bag[k]||'–'),price(a,a.cost.coin||0),price(sell,Number(sell?.label.match(/(\d+) coin/)?.[1])||0))
+    body.append(tr)
+    if(a.hint)remarks.add(a.hint)
+  }
+  return el('section','shop',row(heading('Nan’s stall'),sizes),table,
+    sub('Prices in coin. '+(tradeCount>1?'Trade up to '+tradeCount+' at the displayed price. ':'')+[...remarks].join(' ')))
+}
 function compose(sections,body,s){
   if(!sections.length)return
   const provider=owner[s.at]
   const moduleOf=a=>a.id.includes(':')?a.id.split(':')[0]:'core'
   const related=a=>moduleOf(a)===provider
   const local=sections.some(([,as])=>as.some(related))
+  const shop=s.at==='market'?current.actions.filter(a=>/^(buy|sell):/.test(a.id)):[]
+  if(shop.length)sections=sections.map(([name,as])=>[name,as.filter(a=>!shop.includes(a))]).filter(([,as])=>as.length)
   const key=s.at==='inn'&&!s.flags.key?.sword
   const count=sections.reduce((n,[,a])=>n+a.length,0)
   const dense=count>9
@@ -259,7 +310,9 @@ function compose(sections,body,s){
   }
   sections.sort((a,b)=>weight(b)-weight(a))
   const root=el('div','primary'),minor=el('div','secondary')
+  const engaged=sections.some(([,as])=>as.some(a=>moduleOf(a)===s.recent?.[0]&&moduleOf(a)!=='core'&&moduleOf(a)!=='go'))
   let shown=0
+  if(shop.length&&!engaged&&!pinned){root.append(trading(shop,s));shown=shop.length}
   for(const [name,as] of sections){
     const w=weight([name,as])
     const primary=!shown || w>=75 || (!key&&(!local||w>=70)&&shown<5)
@@ -270,7 +323,8 @@ function compose(sections,body,s){
     if(showLabel||fold)part.append(head)
     if(dense&&sections.length>1&&as.length>1){
       const fix=button(name===pinned?'Unpin':'Pin first',()=>{
-        pinned=pinned===name?null:name;paint();$('choices').scrollIntoView({block:'start'})
+        pinned=pinned===name?null:name;write('first.'+s.at,pinned||'')
+        paint();$('choices').scrollIntoView({block:'start'})
       },'pin')
       if(fold)part.append(fix)
       else if(showLabel)head.append(fix)
@@ -281,8 +335,13 @@ function compose(sections,body,s){
     if(primary){root.append(part);shown+=as.length}
     else minor.append(part)
   }
+  if(shop.length&&(engaged||pinned))minor.prepend(el('details','shop',el('summary','','Trade at Nan’s stall'),trading(shop,s)))
   body.append(root)
-  if(minor.childNodes.length)body.append(minor)
+  if(minor.childNodes.length){
+    if(engaged&&shown>=4&&minor.childNodes.length>2){
+      body.append(el('details','other',el('summary','','Other activities · '+minor.childNodes.length),minor))
+    }else body.append(minor)
+  }
 }
 function showPanel() {
   $('tabs').replaceChildren(...['Journal','Pack','Map','Log'].map(name=>{
@@ -293,11 +352,24 @@ function showPanel() {
   const p=$('panel'),s=state
   p.replaceChildren()
   if(panel==='Journal'){
-    const rank=id=>s.recent?.includes(id)?s.recent.indexOf(id):100
+    const tracked=read('lead')
+    const rank=id=>id===tracked?-1:s.recent?.includes(id)?s.recent.indexOf(id):100
     const notes=[...current.journal].sort((a,b)=>rank(a.id)-rank(b.id))
     if(s.identity?.note)p.append(section('Personal notes',para(s.identity.note)))
     const extra=el('details','',el('summary','','Other leads · '+(notes.length-4)))
-    notes.forEach((j,i)=>(i<4?p:extra).append(section(j.title,para(j.text))))
+    notes.forEach((j,i)=>{
+      const note=section(j.title,para(j.text))
+      if(notes.length>1||tracked===j.id){
+        const pin=button(j.id===tracked?'Unpin':'Pin',()=>{
+          write('lead',j.id===tracked?'':j.id);showPanel()
+          if(i>=4)p.scrollIntoView({block:'start'})
+        },'pin')
+        pin.title='Keep this lead first in the journal'
+        note.firstChild.append(pin)
+      }
+      const parent=i<4?p:extra
+      parent.append(note)
+    })
     if(notes.length>4)p.append(extra)
     const marks=Object.values(s.marks).reverse()
     if(marks.length) p.append(el('details','',el('summary','','Deeds · '+marks.length),...marks.map(m=>para(m.title+' · Day '+(1+Math.floor(m.hour/24))))))
@@ -332,11 +404,7 @@ function showPanel() {
   } else if(panel==='Map') renderMap(p)
   else for(const l of [...s.log].reverse())p.append(section(date(l.hour),para(l.text)))
 }
-function paths() {
-  const routes=new Map([[state.at,[]]])
-  for(const [k,path] of routes)for(const dest of game.places[k].links)if(!routes.has(dest)) routes.set(dest,[...path,dest])
-  return routes
-}
+const paths=()=>publicRoads(game,state)
 function travel(path){
   const dest=game.places[path.at(-1)].name
   return button('Walk to '+dest+' · '+path.length+'h',()=>{
@@ -465,7 +533,7 @@ function character(tab='Equipment'){
     body.append(para(game.modules.find(m=>m.id==='profile')?.profile(cFor({id:'profile'}))||''))
     body.append(el('div','options',...current.actions.filter(a=>a.group==='Identity').map(act)))
   }else{
-    const actions=current.actions.filter(a=>a.group==='Training')
+    const actions=current.actions.filter(a=>inCharacter(a)&&a.group==='Training')
     for(const m of game.modules)if(m.training){
       const note=m.training(cFor(m))
       if(note)body.append(para(note))
@@ -543,7 +611,7 @@ $('help').onclick=()=>{
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),
-    section('Finding choices',para('Press / to search local actions and travel. Press Enter to take the only available match. In a busy place you can pin an activity to the top until you leave. Search Pack by material, or Guide for a route to an adventure.')),
+    section('Finding choices',para('Press / to search local actions and travel. Enter takes the only available match. Pin an activity to keep it first on future visits, or pin a lead in your Journal. Search Pack by material or Guide for a route to an adventure.')),
     row(button('Player wiki',()=>wiki(dialog,'',()=>$('help').onclick())),button('Reading settings',reading)))
 }
 $('saves').onclick=saves
