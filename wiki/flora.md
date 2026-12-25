@@ -29,6 +29,8 @@ The nursery compares water and shade with the closest native habitat. Count step
 
 Use **Manage water and shade** to adjust either scale. This affects every stand. A cold frame increases tolerance to four steps and adds two stands. A feeder ditch or rain speeds growth below flood level. A mature stand also boosts wild yields in the same group.
 
+Choose a soil dressing under the same menu. A stand yields one extra unit if its ground matches any native site. Loam speeds recovery of wild crops, peat favours fungi, chalk favours flowers and grit favours herbs. Take leaves or clay for loam, moss or bark for peat, shells or limestone for chalk, and sand or gravel for grit. You can always restore the original soil.
+
 Harvest a stand repeatedly for one soil each time. All stands rest below two soil. Use mulch or let the ground recover. A mulch bay doubles the soil recovery rate. Grafting wax advances young plants by two growth.
 
 ## Bees and insects

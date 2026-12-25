@@ -5,6 +5,22 @@ import {land,records,family,clip,living,byTag,ids,pages,turn,why,materials} from
 export const moisture=['dry','drained','fresh','damp','flooded']
 export const light=['open','sunny','speckled','shady','dark']
 export const groups=Object.keys(family)
+// Soil families are intentionally broad. Water and shade gate survival.
+// Planting into earth like the donor's is a separate yield advantage.
+const earth={
+  loam:'loam',yard:'loam',loess:'loam',silt:'loam',
+  peat:'peat','leaf mould':'peat',
+  chalk:'chalk',limestone:'chalk',
+  sand:'grit',shale:'grit',scree:'grit',cinder:'grit',gravel:'grit'
+}
+const dressings={
+  loam:['leaf','clay','seaweed'],
+  peat:['moss','bark'],
+  chalk:['chalk','shell','limestone'],
+  grit:['gravel','sand','rock','charcoal']
+}
+export const ground=(k,s)=>s.dressed||earth[land[k].soil]
+const ideal=(d,k,s)=>d.keys.some(home=>earth[land[home].soil]===ground(k,s))
 export const hiveCrops={
   field:['Clover run','floraCloverHoney','dew from pasture and crop edges'],
   blooms:['Flower run','floraRoseHoney','nectar under the hedges'],
@@ -70,6 +86,8 @@ function beat(k,s,w){
     if(id==='woody'&&s.cover>=3)n++
     if(id==='field'&&s.cover<=1&&s.water>=1&&s.water<=3)n++
     if(id==='animal'&&s.work.hedge)n++
+    if((ground(k,s)==='peat'&&id==='shade')||(ground(k,s)==='loam'&&id==='field')||
+      (ground(k,s)==='chalk'&&id==='blooms')||(ground(k,s)==='grit'&&id==='herbs'))n++
     if(nicheBonus(s,id))n++
     g[id]=Math.min(maxBank(s,id),g[id]+n)
   }
@@ -215,7 +233,8 @@ export function stands(c,add,s,w){
     pages(c,add,stock,6,id=>{
       const d=records[id],lens=niche(d,s),z=land[lens.where]
       const wait=Math.max(2,(d.group==='woody'?8:d.group==='hedge'?6:4)-Number(c.rank('wild')>=4)-Number(c.rank('lore')>=5))
-      add('plant'+id,'Establish '+d.name,{group,cost:{[d.item]:1},hours:2,hint:wait+' growth. '+(lens.close?'Good conditions.':'Nearest habitat · '+moisture[z.water]+', '+light[z.cover]+'.'),
+      add('plant'+id,'Establish '+d.name,{group,cost:{[d.item]:1},hours:2,hint:wait+' growth. '+(lens.close?'Good conditions.':'Nearest habitat · '+moisture[z.water]+', '+light[z.cover]+'.')+
+        (ideal(d,c.at,s)?' Native soil bonus.':' Dress for '+earth[z.soil]+' for a larger crop.'),
         disabled:why(!lens.good,'Try '+moisture[z.water]+' and '+light[z.cover]+', or use glass.')||why(s.plots.length>=cap,'No unoccupied stand.')},()=>{
         s.plots.push({id,group:d.group,grown:0,wait})
         save(c,s); f.panel='stands'; f.offset=0
@@ -241,10 +260,10 @@ export function stands(c,add,s,w){
   s.plots.forEach((p,i)=>{
     const d=records[p.id],lens=niche(d,s),z=land[lens.where]
     const pollinated=s.brood?.type==='mason'||s.brood?.type==='bee'
-    const n=2+Number(lens.close)+Number(seasonal(c.at,d,w))+Number(s.soil>5)+Number(pollinated&&['hedge','blooms','field'].includes(d.group))
+    const n=2+Number(lens.close)+Number(seasonal(c.at,d,w))+Number(s.soil>5)+Number(pollinated&&['hedge','blooms','field'].includes(d.group))+Number(ideal(d,c.at,s))
     add('reap'+i,'Harvest '+d.name+' ×'+n,{group,disabled:why(!lens.good,'Restore '+moisture[z.water]+' and '+light[z.cover]+' or use glass.')||
       why(s.soil<2,'Thin soil. Mulch or rest.')||why(!rooted(s,p),'Needs '+(p.wait-p.grown)+' growth.'),
-      hint:'Perennial. Costs one soil. Regrows after harvest.'},()=>{
+      hint:'Perennial. Costs one soil. Regrows after harvest. Likes '+[...new Set(d.keys.map(k=>earth[land[k].soil]))].join(' or ')+'.'},()=>{
       p.grown=0; s.soil=Math.max(0,s.soil-1)
       note(c,p.id,false,n); c.give(d.item,n);save(c,s);c.xp('wild',1)
       c.log('You tie the last bundle, leaving a share at the foot of the stand for next year. '+d.name+' ×'+n+'.')
@@ -252,7 +271,7 @@ export function stands(c,add,s,w){
     })
   })
   if(s.plots.length)go('uproot','Clear a stand…','uproot','You fetch a spade.',{group})
-  if(c.has('floraGraft')&&s.plots.some(p=>!rooted(s,p)))add('bud','Seal the young stock',{group:'Grafting',cost:{floraGraft:1},hint:'Add two growth to every suitable young stand.'},()=>{
+  if(c.has('floraGraft')&&s.plots.some(p=>!rooted(s,p)&&niche(records[p.id],s).good))add('bud','Seal the young stock',{group:'Grafting',cost:{floraGraft:1},hint:'Add two growth to every suitable young stand.'},()=>{
     for(const p of s.plots)if(niche(records[p.id],s).good)p.grown=Math.min(p.wait,p.grown+2)
     save(c,s); c.log('You rub each cut with a little wax. The buds fill out in the warmth of your fingers.')
   })
@@ -268,6 +287,28 @@ const improvements=[
 ]
 export function works(c,add,s){
   const group='Water and shade'
+  if(c.f.panel==='soil'){
+    for(const [k,tags] of Object.entries(dressings)){
+      if(k===ground(c.at,s))continue
+      const material=tags.flatMap(tag=>c.tagged(tag)).filter(id=>!c.item(id).slot&&!c.item(id).tags.includes('poison'))
+        .sort((a,b)=>(c.item(a).value??10)-(c.item(b).value??10))[0]
+      const matches=s.plots.filter(p=>records[p.id].keys.some(id=>earth[land[id].soil]===k)).length
+      const bonus={loam:'crops',peat:'fungi',chalk:'flowers',grit:'herbs'}[k]
+      add('dress'+k,'Prepare '+k+' ground',{group:'Soil dressing',hours:c.trait('dig')>=2?1:3,
+        cost:material?{[material]:1}:{},disabled:why(!material,'Bring '+tags.join(' or ')+'.'),
+        hint:'Boost '+matches+' planted stands. Recover '+bonus+' faster. Replaces any previous dressing.'},()=>{
+        s.dressed=k;save(c,s);c.xp('wild')
+        c.log('You dig in a narrow band around the crop roots. '+bonus[0].toUpperCase()+bonus.slice(1)+' will return sooner.')
+      })
+    }
+    if(s.dressed)add('bare','Restore native ground',{group:'Soil dressing',hours:2},()=>{
+      delete s.dressed;save(c,s)
+      c.log('You move the top dressing into the ditch. The old ground shows through. '+land[c.at].soil+'.')
+    })
+    turn(c,add)('works','Back to earthworks','works','You knock the dirt from your boots.')
+    return
+  }
+  turn(c,add)('soil','Choose a soil dressing','soil','You fold back a square of turf and pinch some of the earth between finger and thumb.',{group,hint:'Bring organic matter, clay, chalk or grit. Match transplanted stock to its native soil for an extra unit.'})
   for(const [id,key,d,text] of [
     ['drain','water',-1,'Open a drain'],['bank','water',1,'Raise a bank'],['thin','cover',-1,'Admit more sun'],['screen','cover',1,'Plant a screen']
   ]){

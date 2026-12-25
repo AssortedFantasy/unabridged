@@ -51,7 +51,7 @@ const sets={woody,hedge,herbs,blooms,field,shade,animal,sap}
 export const records={}, materials={}, indexed={}
 for(const [group,text] of Object.entries(sets))for(const line of text.trim().split('\n')){
   const [id,name,tagtext,spots,s,note]=line.split('|')
-  if(!note||records[id])throw Error('Check field record '+id)
+  if(!note||records[id]||!/^([bshf]+|a)[1-9]$/.test(s))throw Error('Check field record '+id)
   const tags=tagtext.split(' '), keys=spots.split(' '), at=keys.map(k=>land[k])
   const months=seasons.filter((_,i)=>s.includes('a')||s.includes('bshf'[i]))
   const item='flora'+id, value=+s.at(-1)
@@ -60,6 +60,9 @@ for(const [group,text] of Object.entries(sets))for(const line of text.trim().spl
   materials[item]={name,value,tags:'natural '+tagtext,desc:note+' '+at[0].title+' · '+(months.length===4?'all year':months.join(', '))+'.'}
   for(const zone of at)zone.all.push(id)
   for(const key of tags)(indexed[key]??=[]).push(id)
+}
+for(const z of Object.values(land))for(const id of z.first){
+  if(!z.all.includes(id))throw Error('Missing local source '+z.key+'/'+id)
 }
 export const byTag=(d,k)=>d.tags.includes(k)
 export const taxa=Object.keys(records)

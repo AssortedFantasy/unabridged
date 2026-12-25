@@ -6,10 +6,12 @@
 // Fields are local investments outside the public movement graph.
 import {weather} from './weather/climate.mjs'
 import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase} from './flora/book.mjs'
-import {read,summarize,mode,gather,plotScene,stands,works} from './flora/land.mjs'
+import {read,summarize,mode,gather,plotScene,stands,works,ground} from './flora/land.mjs'
 import {finished,bench,broodScene,apiaries} from './flora/bench.mjs'
 import {local,casework,caseScene,lead} from './flora/parish.mjs'
 import tests from './flora/replays.mjs'
+
+for(const id of Object.keys(finished))if(materials[id])throw Error('Raw and finished goods share '+id)
 
 const panels={
   hand:'Gathering by hand',sweep:'Loading the cart',study:'Study in place',
@@ -21,7 +23,8 @@ const panels={
 function overview(c,s,w){
   const f=c.f,z=land[c.at],p=f.panel
   const count=Object.keys(f.book).length
-  const here=z.title+' · '+w.season+' · '+w.kind+' · '+summarize(s)
+  const here=z.title+' · '+w.season+' · '+w.kind+' · '+ground(c.at,s)+' · '+summarize(s)
+  if(p==='soil')return here+'\n\nLocal ground · '+z.soil+'. Loam favours crops, peat favours fungi, chalk favours flowers and grit favours herbs. A native soil match adds one unit at the harvest of each managed stand.'
   if(p==='case')return caseScene(c)
   if(p==='home')return here+'\n\n'+z.note+' '+panels[f.mode]+'. '+z.all.length+' local materials. Search out of season for smaller lots.'
   if(p==='groups'||p==='list')return here+'\n\n'+panels[f.mode]+'. Groups share reserves. Recovery at 00, 06, 12 and 18. A loaded cart lowers fertility and heavy woodcutting admits sun.'
@@ -133,7 +136,7 @@ export default {
     switch(f.panel){
       case 'home':return home(c,add,s,w)
       case 'plant':case 'stands':case 'uproot':return stands(c,add,s,w)
-      case 'works':return works(c,add,s)
+      case 'soil':case 'works':return works(c,add,s)
       case 'stock':return apiaries(c,add,s,w)
       case 'bag':case 'recipe':case 'tonic':return bench(c,add)
       case 'case':return casework(c,add,s)
