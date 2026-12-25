@@ -19,7 +19,9 @@ A flying object falls in the lane where it went up, after your move on the indic
 
 **Lunch** lasts five beats. Cover is the noise you can get away with. Release wind before each rise. The advance list shows the next cover values. Pepper adds 4 cover on the following beat. Blaming the groom diverts the next audible indiscretion. A projectile can still land during lunch.
 
-**Over the rooftops**, aim for free, then spend one beat throwing or changing height. The hint predicts the impact column and where Rollo will be. Light objects take two beats and drift twice. Heavy objects go straight down. Lose one height per beat before lift. Finish the sixth beat at roof height 3 for four lengths.
+**Over the rooftops**, Business gains 1 length on her first beat, then 2, 3, 4, 4 and 4 if left alone. Hit Rollo to gain the lengths shown, cancel that beat’s stride and send the horse back to 1 next beat. A hit in the middle of the run can buy more time than an early throw.
+
+Aim for free, then spend one beat throwing or changing height. The hint predicts the impact column and where Rollo will be. Light objects take two beats and drift twice. Heavy objects go straight down. Lose one height per beat before lift. Finish the sixth beat at roof height 3 for four lengths. A light object dropped on the last beat can still score a hit after the gallop ends.
 
 **The final bounds** give you three moves before the tape. Pace now needs to beat 5 to gain ground. Wind the elastic to 4–6 knots for double returns and release before the tape. At 7 it snaps. Your last pose can change the result again.
 
@@ -32,5 +34,5 @@ Borrow all four pieces in the yard for free. Equip them or use your own [clothes
 ## Spoilers
 
 - Win for the Laurel bog seat. Win on the final plank for Business herself. A silent lunch earns the Trouser whistle, 24 scandal the Decoy gentleman. Collect all four bets across replays for the Flushing chain of office.
-- For a tested Total loss win in plain clothes, take battered onions, keep centre six times, then hold, ease, hold, give it everything and hold. Stay horizontal all six beats in the sky. Pump twice, kick out a support and dive at the tape.
+- For a Total loss win in plain clothes, take battered onions, keep centre six times, then hold, ease, hold, give it everything and hold. Stay horizontal twice, aim at 3, drop the huge drawers and stay horizontal three more times. Pump twice, kick out a support and dive at the tape.
 - For the double, try the wedding singer past and Keeper of open doors job in plain clothes. Eat the egg. Steer right, call for a passage, steer centre, hold centre, steer left and hold left. At lunch take the high part, give it everything, blame the groom, give it everything and hold. You have already put two falling objects onto Rollo. For three more hits aim at 2 and drop the purse, 3 and drop the cake, 1 and drop the brush.

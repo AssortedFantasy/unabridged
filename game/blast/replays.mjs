@@ -2,9 +2,12 @@ const play=s=>s.trim().split(' ').map(k=>k.includes(':')?k:'blast:'+k)
 const start='go:blastYard stake '
 const quiet='path:past path:pastcourt path:trainheart path:takehouse meal0 bet3 start lane2 trade lane1 lane1 lane0 lane0 past trump accuse trump still aim2 droppurse aim3 dropcake aim1 dropbrush float float float pump tug let back'
 const gross='path:past path:pastcell path:trainguile path:takesalt clothes borrowblastMail ready wear:blastMail meal2 bet2 start lane0 lane0 trade lane1 lane2 lane2 still trump still still trump pluck pluck pluck pluck pluck pluck wreck wreck wreck kiss'
-const wreck='meal1 bet1 start lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float float float float float pump pump wreck kiss'
+const wreck='meal1 bet1 start lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float aim3 droppants float float float pump pump wreck kiss'
+const coast='meal0 bet0 start lane1 lane1 lane1 lane1 lane1 lane1 still still still still still float float '
+const runIn=' float float float drive drive drive nose'
 const cleanRoad='meal1 bet0 start quit resume lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float float float float float tug tug let nose'
 export default [
+ {name:'Business catches a coasting privy but stumbles on a direct hit',steps:play(start+coast+'float'+runIn+' again '+coast+'aim3 droppants'+runIn),check:c=>c.f.results[1].margin===-1&&c.f.results[0].margin===11&&c.f.results[0].hits===1&&c.f.wins===1},
  {name:'Claim the racing mare on the last board',steps:play(start+wreck),check:c=>c.has('blastHorse')&&c.done('blast:snap')&&c.done('blast:stake1')},
  {name:'House keeper and organist',steps:play(start+quiet),check:c=>c.f.race.trade==='house'&&c.f.race.recognised&&c.done('blast:triple')&&c.done('blast:stake3')&&c.has('blastFlute')},
  {name:'Armoured smuggler loses very loudly',steps:play(start+gross),check:c=>c.f.race.margin<0&&c.done('blast:stake2')&&c.has('blastDuck')&&c.wears('blastMail')},

@@ -52,8 +52,10 @@ const miss=[
   'On the castle lawn a man in a silk gown happens to be demonstrating the law of falling bodies. He breaks off, delighted, in the middle of a sentence.',
   'It lands on a stall marked THROW THREE FOR A PENNY. There is a pop. You appear to have won a small wooden leg.'
 ]
+const gallop=r=>Math.min(4,(r.gallop??0)+1)
 function resolve(c,t){
   const r=c.f.race
+  const hits=r.hits
   for(const x of r.volley.filter(x=>x.when===t)){
     const delta=x.where-targets[t]
     if(!delta){
@@ -70,6 +72,18 @@ function resolve(c,t){
     }
   }
   r.volley=r.volley.filter(x=>x.when>t)
+  // Beat seven only lets late projectiles land. The tree has already
+  // caught the horse by then, so there is no seventh stride.
+  if(t<=6){
+    if(r.hits>hits){
+      r.gallop=0
+      c.log('Business props on all four feet. Rollo slides up her neck to sit between her ears. The gallop stops dead.')
+    }else{
+      r.gallop=gallop(r)
+      apply(c,{lead:-r.gallop})
+      c.log('Business gains '+r.gallop+(r.gallop===1?' length.':' lengths.'))
+    }
+  }
 }
 function finishFall(c){
   const r=c.f.race
@@ -114,7 +128,7 @@ function fly(c,e={}){
 export function skyScene(c){
   const r=c.f.race,i=r.flight,q=clothes(c)
   return 'Over the town · beat '+(i+1)+'/6. Height '+r.height+' ('+heightNames[r.height]+'). '+status(r)+'\n\nRollo’s column next beat '+targets[i+1]+', beat after '+targets[i+2]+'. Aim '+r.aim+' of 6. Drift '+(breeze[i]>0?'+1':'−1')+'. '+(r.volley?.length?'In flight: '+r.volley.map(x=>cargo[x.key][0]+' → '+x.where).join(', ')+'.':'')+
-    '\n\nFall 1 each beat. Throw for lift. '+(q.sail?'Your back sail lifts even on the first beat and every other beat after. ':'')+'Land at 3 to gain four lengths. A clean hit puts the horse back. A short throw can hit a spectator.'
+    '\n\nBusiness gains '+gallop(r)+' this beat, one more each beat up to 4. Hit Rollo to stop her and reset the gallop. Fall 1 each beat. Throw for lift. '+(q.sail?'Your back sail lifts even on the first beat and every other beat after. ':'')+'Land at 3 to gain four lengths.'
 }
 export function skyActions(c,add){
   const r=c.f.race
@@ -123,7 +137,8 @@ export function skyActions(c,add){
   for(const key of new Set(r.bag)){
     const {where,when,weight}=aim(r,key,r.aim),count=r.bag.filter(x=>x===key).length
     a('drop'+key,'Drop '+cargo[key][0]+(count>1?' ×'+count:''),{key},
-      'Lift '+(weight>2?2:1)+'. Lands in '+where+' after '+(when-r.flight)+' beat'+(weight===1?'s':'')+'. Rollo at '+targets[when]+'.')
+      'Lift '+(weight>2?2:1)+'. Lands in '+where+' after '+(when-r.flight)+' beat'+(weight===1?'s':'')+'. Rollo at '+targets[when]+'.'+
+      (where===targets[when]?' Hit · +'+(weight+1)+' lengths'+(when<=6?' and halt the gallop.':'.'):''))
   }
   a('pluck','Snatch something on the way down',{grab:true,gas:1},'Wind +1. Collect a loose object at the new height.')
   a('tuck','Tuck knees under chin',{rise:-1,gas:2,line:'You make yourself into a small and very worried ball.'},'Drop an extra level. Wind +2.')
