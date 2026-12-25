@@ -20,7 +20,7 @@ export function foyerScene(c){
   return 'Field book · '+records(f).length+'/64 sites opened, '+countRead(f)+' attributed. '+f.welcome.length+'/8 delegations. '+f.links.length+'/21 hidden connections.'+
     (f.best?'\nBest visit · '+f.best+' interest on '+f.route+'.':'')+
     (f.lead?'\n'+shortLead(c,f.lead):'')+
-    (f.badge?'\nAppointment · '+boon[f.badge][0]+' · '+textBoon(f.badge):'')
+    (f.badge?'\nAppointment · '+boon[f.badge][0]+' · '+textBoon(f,f.badge):'')
 }
 function back(c,a) {
   a('foyer','Return to the entrance','Leave the room.',()=>move(c,home,'Inga is leaning on the counter, going through a drawer of receipts.'),0,'Travel')

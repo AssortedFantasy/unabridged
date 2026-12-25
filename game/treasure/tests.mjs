@@ -14,7 +14,7 @@ const returnVisits=[first,h('castAll pack near visitE3 fix cast citeb agree obje
 export const tests=[
   {
     name:'One house, eight return requests',
-    steps:[returnVisits,h('badges badgeH')],
+    steps:[returnVisits,h('badges badgeH desk go:market go:trHouse')],
     check:c=>c.done('treasure:commissions')&&c.trait('sight')>=1&&c.trait('wild')>=1
   },
   {
@@ -60,7 +60,7 @@ export const tests=[
   },
   {
     name:'Bread, law and a second source',
-    steps:[first,h('castAll pack close go:trHouse floor addoriginal place-trA0b addloan place-bread foyer visits inviteA talk end badges badgeA')],
+    steps:[first,h('castAll pack close go:trHouse floor addoriginal place-trA0b addloan place-bread foyer visits inviteA talk end badges badgeA desk go:market go:trHouse')],
     check:c=>c.done('treasure:open')&&c.trait('haul')>=2&&!c.has('trA0b')
   },
   {
