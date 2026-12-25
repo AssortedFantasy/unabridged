@@ -16,6 +16,7 @@ const acts=s=>s.split(' ').map(x=>'inn:'+x)
 const bench=[tap,'inn:bench']
 tests.push(
   {name:'Both stoves',seed:2,steps:[tap,acts('shift start pourmilk pourmalt stir servelin serveros pourapple servejaw pourmalt stir servereed')],check:c=>c.done('inn:shift')&&c.count('coin')===19},
+  {name:'Serve the older stout first',seed:6,steps:[tap,acts('shift start pourmilk pourmalt drain0 pourmalt stir stir stir servenet servereed')],check:c=>c.f.shift.score===2},
   {name:'A wedding and a letter',steps:['go:green','spin','spin','go:market','buy:ore','buy:rope','go:green','go:inn',bench,acts('sitlin hello gift date rise back bones game1 facelin bet0 fold back'),'go:inn','go:green','go:market','go:pass','go:ruin',acts('trylin1 chooselin1'),'go:pass','go:market','go:quay',acts('meetlin'),'go:market','go:green','go:inn',tap,acts('bench sitlin love home back house letter'),'go:inn','go:green','rest','rest','rest',acts('pull read')],check:c=>c.done('inn:wedding')&&c.has('innLatch')&&c.f.letters===1},
   {name:'Camp visitor after supper',steps:[tap,acts('toast guestBook spoons back bench sitnet hello secret rise back'),'go:inn','go:green','rest'],check:c=>c.f.visits===1&&c.has('herb')},
   {name:'Siblings of Tern',steps:['go:green','go:market','buy:oil','buy:ink','go:green','go:inn',bench,acts('sitros hello gift secret rise sitreed hello gift secret rise twins')],check:c=>c.done('inn:twins')&&c.has('gem')}
@@ -29,6 +30,7 @@ tests.push(
   {name:'Rumour on a wager',steps:[tap,acts('gossip rumour1'),solve,acts('rumour1 count'),solve],check:c=>c.count('coin')===14&&c.f.right===2}
 )
 const walk=s=>s.split(' ').map(x=>'go:'+x)
+tests.push({name:'No fruit before planting',seed:2,steps:[tests.find(t=>t.name==='Both stoves').steps,walk('inn green market'),'buy:rope','buy:herb',walk('green inn innTap'),acts('taste plant')],check:c=>c.f.rounds===1&&c.f.plucked===1&&!c.has('innCordial')})
 const run=(n,way,there=[],home=way.split(' ').slice(0,-1).reverse().join(' '))=>['inn:promise'+n,walk('inn green '+way),there,'inn:keep',home?walk(home):[],walk('green inn innTap')]
 const seized=[jars,'inn:cloak',walk('inn green'),'spin',walk('inn innTap'),run(0,'woods',['wood']),run(1,'market pass ruin'),
   'inn:promise2',walk('inn green woods fen under'),c=>{

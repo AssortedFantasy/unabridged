@@ -28,7 +28,7 @@ A shift costs three hours. Serve four guests in 13 beats, or lay on a feast with
 | Apple | Green cider | Mulled cider | Apple treacle |
 | Malt | Small ale | Old brown | Dragon stout |
 
-At 6 a drink boils away. Emptying a mug is free. Fit a cellar stone with two salt and one ore to chill a drink by two beats twice a shift. Each guest pays a penny. Perfect service earns two loaves and another 3 coin, or 8 at a feast.
+At 6 a drink boils away. If two mugs match an order, the older drink goes first. Emptying a mug is free. Fit a cellar stone with two salt and one ore to chill a drink by two beats twice a shift. Each guest pays a penny. Perfect service earns two loaves and another 3 coin, or 8 at a feast.
 
 Joiners can fit a third mug, winter sleepers can chill without a stone, rag pickers can strain dregs for bread and makers of small hours can wind a drink to the age someone wants. Keepers of open doors get three extra beats.
 
@@ -47,7 +47,7 @@ Readers of bones can see the next orchard throw and gleaners can replace a throw
 
 ## Connections
 
-Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. A perfect round can yield a **House cordial** for 5 health after you train the house vine. The **Fox Cup** gives luck and speech when carried offhand.
+Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. Taste Pim’s stout behind the bar and train the house vine with a rope and a herb. Each perfect round from then on grows one **House cordial** for 5 health. The **Fox Cup** gives luck and speech when carried offhand.
 
 A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends. A house account arranged with Ada and Em in Malt End provides two bottles of small beer a day behind the bar.
 

@@ -86,7 +86,8 @@ export function barActions(c,add){
       c.log('A black ring halfway down the mug. You put your tongue to it. Burnt grain, juniper, iron.\n\n“Always left a little for the house,” says Nettle. “Look here.” She tips the mug up and a root as fine as a hair feels its way out of a crack in the shutter and drinks the last drop.')
     })
     if(f.ale&&!f.vine)move(add,'plant','Train the root up the chimney','A house vine bears a flask after each perfect round.',()=>{
-      f.vine=true;c.log('You tie the tendril every few inches. In the morning a small green glass bud presses urgently against the shutter. Nettle grants you the harvest.')
+      f.vine=true;f.plucked=f.rounds
+      c.log('You tie the tendril every few inches. A small green glass bud presses urgently against the shutter. “Next perfect round,” says Nettle, “that’s yours.”')
     },{cost:{rope:1,herb:1},hours:2})
     if(f.vine&&f.rounds>f.plucked)move(add,'pluck','Pick '+(f.rounds-f.plucked)+' cordial','Drink on the road for 5 health each.',()=>{
       const n=f.rounds-f.plucked;f.plucked=f.rounds;c.give('innCordial',n)
@@ -96,7 +97,9 @@ export function barActions(c,add){
   }
   s.orders.forEach(({id,want,served})=>{
     if(served)return
-    const i=s.cups.findIndex(x=>x&&index(x)===want)
+    // Serve the oldest match first. A younger refill in the horn must
+    // not make an identical drink boil over in the pewter.
+    const i=s.cups.reduce((best,x,j)=>x&&index(x)===want&&(best<0||x.age>s.cups[best].age)?j:best,-1)
     if(i>=0)move(add,'serve'+id,'Serve '+names[id],mug(i)+' · '+drinks[want][3]+'.',()=>{
       s.cups[i]=null;s.score++;s.orders.find(o=>o.id===id).served=true
       if(f.served[id]!==c.day){f.served[id]=c.day;bond(c,id)}
@@ -113,7 +116,7 @@ export function barActions(c,add){
     s.cups.push(null);s.lined=true;c.log('A shaving from the stove bracket is all it takes to hold an extra wooden cup.')
   },{group:'Tools of the trade'})
   if(c.job==='waste'&&!s.saved&&s.cups.some(x=>x?.age>=4))move(add,'strain','Strain the dregs','Save two loaves’ worth of grain from a thick pot once per shift.',()=>{
-    s.cups[s.cups.findIndex(x=>x?.age>=4)]=null;s.saved=true;c.give('bread',2);c.log('The last of the malt is at the bottom of the sieve under the stove. You send it off to the oven with the potboy.')
+    s.cups[s.cups.findIndex(x=>x?.age>=4)]=null;s.saved=true;c.give('bread',2);c.log('The baker’s boy has been waiting for a good thick starter. He brings two loaves straight from the oven in exchange.')
   },{group:'Tools of the trade'})
   if(i>=0)for(const base of ['milk','apple','malt'])move(add,'pour'+base,'Pour '+base,mug(i)+' · '+drinks.filter(d=>d[1]===base).map(d=>d[0]).join(' → '),()=>{
     s.cups[i]={base,age:0};tick(c,'A twist of the tap. The '+base+' begins to heat.')
