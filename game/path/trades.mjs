@@ -17,7 +17,7 @@ export const trees={
   ['clock','Maker of small hours',{focus:3},'Wind a spare hour','Your next three jobs of at least 2h take one hour less.','One more job each time you wind.','Each new deed winds the watch three jobs further.',{speed:3},'You hold the spring by its edge and listen to the irregular little knocks of lost time.']
  ],
  guile:[
-  ['palm','Cutpurse',{stealth:3},'Work a crowd','Take a purse in a public settlement. Repetition in the same place before a new deed risks a beating.','One free repeat in each settlement.','Take silver, gold and an occasional precious stone.',{luck:3},'You keep your hands in plain view until you see a man with a handkerchief out. His will be the only pair of eyes down.'],
+  ['palm','Cutpurse',{stealth:3},'Work a crowd','Take a purse in a public settlement. A new deed makes the crowd forget your face.','One free repeat in each settlement.','Each purse holds 20 coin and sometimes a gem.',{luck:3},'You keep your hands in plain view until you see a man with a handkerchief out. His will be the only pair of eyes down.'],
   ['barter','Factor',{speech:2,luck:1},'Present your credentials','The next three purchases costing 3 coin or more cost 2 less.','Each new adventure milestone grants one extra discount.','Discount rises to 4, always paying at least one.',{speech:3},'You put the right seal on the wrong letter. For a few hours people will be remarkably helpful.'],
   ['salt','Smuggler',{stealth:2,haul:2},'Take a sealed parcel','Carry it between two public places for coin. Crossing more roads pays better.','Carry it through the night for a hazard bonus.','A clean delivery also earns a gem.',{stealth:3},'It fits between your shoulder blades. There is no way to test the weight without making a sound.']
  ],

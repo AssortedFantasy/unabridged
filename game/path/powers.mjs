@@ -1,4 +1,5 @@
 import {trades} from './trades.mjs'
+import {crowd,dealScore,lesson,lift,practise,runHint,runScore} from './guile.mjs'
 const water=['quay','coast','fen','under','still','jade','rim','ink','bone']
 const town=['inn','green','market','quay','vine','free','court','still','steppe','sun','spire','brass','red','rim','ink','jade']
 const signs=['blade','heart','wild','guile','craft','lore']
@@ -25,6 +26,7 @@ export function activate(c,add,job,r){
   const cost=job==='bear'?{bread:2}:job==='hand'?{herb:1}:{}
   const charges=({ward:6,wolf:4,folio:4,glass:5,clock:r>=6?4:3,barter:3,bear:9})[job]
   const desc=hint+(job==='waste'?' Salvaged: '+(f.salvage.map(k=>c.item(k).name).join(', ')||'nothing yet')+'.':'')+
+    (job==='palm'&&inTown?crowd(c,add,r):'')+
     (charges&&f.charge?' Tops up to '+charges+' charges.':'')
   if(job==='oath'&&!disabled){
     for(const k of signs)add('swear'+k,'Pledge to '+k,{cost,hint,hours:0},()=>{
@@ -54,6 +56,7 @@ export function activate(c,add,job,r){
         }else{
           c.give('coin',r>=9?20:7)
           if(r>=9&&!c.rand(3))c.give('gem')
+          lift(c)
         }
         f.thefts[c.at]=count+1;break
       }
@@ -79,8 +82,9 @@ export function delivery(c,add){
   if(!p||!p.places.length||!town.includes(c.at)||p.from===c.at)return
   const r=c.job==='salt'?c.baseRank('guile'):0
   const n=6+3*Math.min(12,p.places.length)+(r>=6&&p.day<c.day?8:0)
-  add('drop','Deliver for '+n+' coin'+(r>=9?' and a gem':''),{hint:'Pay rises with the first twelve distinct stops.'+(r?'':' Only a practising smuggler earns bonuses.'),hours:0},()=>{
+  add('drop','Deliver for '+n+' coin'+(r>=9?' and a gem':''),{hint:'Pay rises with the first twelve distinct stops.'+(r?runHint(c,p.places.length):' Only a practising smuggler earns bonuses.'),hours:0},()=>{
     c.give('coin',n);if(r>=9)c.give('gem');f.packet=null
+    if(r)practise(c,runScore(p.places.length))
     if(!r)c.log('“Thought you’d left us.” The porter takes the parcel with both hands. “We’ll settle up, then.”')
     else if(!f.delivered){
       f.delivered=true
@@ -100,7 +104,8 @@ export function modify(c){
     if(f.charge){
       if(k==='wolf'&&a.id.startsWith('go:')&&a.hours){a.hours=0;alter('Ride hard.')}
       if(k==='barter'&&a.cost.coin>=3){
-        a.cost.coin=Math.max(1,a.cost.coin-(r>=9?4:2));alter('Factor’s terms.')
+        a.factorDeal=dealScore(a.cost.coin)
+        a.cost.coin=Math.max(1,a.cost.coin-(r>=9?4:2));alter('Factor’s terms.'+lesson(c,a.factorDeal))
       }
       if(k==='clock'&&a.hours>=2&&a.id!=='rest'){a.hours--;alter('Spare hour.')}
     }
@@ -119,6 +124,7 @@ export function modify(c){
 export function after(c,a,prev){
   const f=c.f,job=f.job
   if(!job)return
+  if(job==='barter'&&a.factorDeal)practise(c,a.factorDeal,prev.at)
   const r=c.baseRank(trades[job].skill),first=!prev.seen[c.at],road=a.id.startsWith('go:')
   const mastery=()=>{
     if(c.baseRank(trades[job].skill)>=9&&c.mark('master','Master of a calling'))
