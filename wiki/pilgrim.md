@@ -21,7 +21,9 @@ An ingredient appraised at 7 coin or more adds one. Make equipment at the fittin
 
 ## Walking a road
 
-Read a bag in the Walkers’ porch and set off alone or with a companion. Travel to the four named places in order. **Stop** there to read what happened and choose what to do. A quick silent stop costs no time or strain but loses one trust. At zero your companion leaves and you can continue alone. Invite them on a later walk to try again.
+Read a bag in the Walkers’ porch and set off alone or with a companion. Travel to the four named places in order. **Stop** there to read what happened and choose what to do. A quick silent stop costs no time or strain but loses one trust. At zero your companion leaves. Once per journey at a later stop, you can wait six hours and share two rations to bring them back at one trust and remove three strain. If they leave at the last stop, try again on another walk.
+
+Each itinerary names a ward. Finish with two customary rites to protect it and reduce fear by one, or two practical stops to feed it and reduce want by one. You can do both. Each service applies only if the ward still needs it this term. A completely silent walk still earns the road’s gift and practice.
 
 The usual cost is one strain per stop. Warmth 2, Rain 2, Wild 3 and Haul 2 counter frost, rain or snow, heat and steep ground respectively. Use the road book to stay under six strain. Four hours on your mat removes it all. A ration removes three and restores one trust. Ordinary Rest only restores health.
 

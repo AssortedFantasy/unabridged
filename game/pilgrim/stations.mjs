@@ -3,6 +3,10 @@
 // These are ordinary public places, not copies where other work stops.
 export const paths={
   hearth:{
+    ward:'pass',
+    wait:'Ada arrives at the back of a file of schoolchildren, carrying the smallest and holding the tallest by the hand. She sits down to eat. You have time to learn all their names.',
+    silent:'A boy takes the cold pot from you. He gives you a receipt. On the back, in a different hand, someone has written down exactly how to lay a fire.',
+    alone:'The pot goes cold on the last doorstep. You put a hand in to be sure. The oldest woman in the house asks if you know a cook in need of a bed. You take down the address.',
     intro:'Long before the hospice, people came down this road to sit at the fires where their parents had found work. They took an ember away in a pot. At the last house someone must be persuaded to let the ember go out.',
     companion:'Ada', desire:'She wants to know which of the houses will take her in when she can’t stand at the range. She puts by a penny from each pot she cooks and will pay her way.',
     gift:'pgMitts', boon:'One extra district commission each new term.',
@@ -31,6 +35,9 @@ export const paths={
     ]
   },
   steps:{
+    ward:'court',
+    wait:'You set both plates down on the right of the road. Iven comes out of the ditch on that side. “I heard your spoon,” he says.',
+    silent:'At the last check the clerk points to an empty square. You cross it through. He lays down his pen. “I’ve had to put a number there every night for nineteen years.”',
     intro:'At the end of the wool riots the Kneelers escorted forty-four prisoners from the pass to Lorn. Their officer swore that no one would be lost on the road. A pilgrim counts the steps between the places where he stopped to check.',
     companion:'Iven',desire:'He had one end of the rope. He knows which names were struck through at the end of each stage. He does not want to walk on the left.',
     gift:'pgRosary',boon:'You know the signatures of the escort. Open the watch inquiry at the hospice without paying for a copy.',
@@ -59,6 +66,9 @@ export const paths={
     ]
   },
   flour:{
+    ward:'green',
+    wait:'In the dark a woman sits down beside you. She eats with her fingers. It takes you a while to realize that this is Mara, who always wears gloves.',
+    silent:'The sack is as heavy as when you set out. Halfway through emptying it you have to stop and change arms. A white ring spreads out on the water.',
     intro:'The old mill of the Threshers was torn down by the lord of the western hundred to preserve his right to grind. Once a year people carry a bag of flour backward through the length of the watercourse and empty it out over the ground.',
     companion:'Mara',desire:'She gave up her share in the mill to take service with the lord who closed it. Her sister has asked her back for the first time in twenty years.',
     gift:'pgLand',boon:'Supply the old charter in the case of a tenant family at the hospice.',
@@ -87,6 +97,9 @@ export const paths={
     ]
   },
   coal:{
+    ward:'mine',
+    wait:'Ebb comes up with both hands full. You hold his plate for him. Each time he bends to eat the flames lean towards one another.',
+    silent:'Someone has to go out in the little boat and bring the lamps back. The rower asks you to hold the stern. “No need to tell me which is which,” she says.',
     intro:'In the black-water settlements people keep five lamps for the dead. The first four are carried by the living. The fifth they let go with the body. If the fifth should be the last to go out the settlement is obliged to take in a stranger.',
     companion:'Ebb',desire:'The widower has brought his own lamp for his wife. He has been asked to carry somebody else’s in the same hand and has refused.',
     gift:'pgLamp',boon:'Identify the ledgers at a hearing and obtain a school rider for the Road Meeting.',
@@ -115,6 +128,9 @@ export const paths={
     ]
   },
   ridge:{
+    ward:'steppe',
+    wait:'Tor has had time to mend the split in his coat. He eats fast and puts the other half of his ration in the pocket he has just sewn up.',
+    silent:'For a long while after you leave the last hut you can hear the noise the wind makes in the nail holes. You catch yourself whistling it on the way down.',
     intro:'The pass once closed for five months of the year. The poor were laid in snow until someone could carry them home. The winter walkers still go up after the thaw to look for people who have been missed.',
     companion:'Tor',desire:'He made a living stripping warm coats off the dead. For several years he was the only person who knew their names. He has come back to give evidence.',
     gift:'pgCloak',boon:'A walker who knows the snow can protect a district without a light.',
@@ -143,6 +159,9 @@ export const paths={
     ]
   },
   salt:{
+    ward:'quay',
+    wait:'A woman walks up the beach, stopping every few yards to shake out her shoes. Tiss sits down opposite you. She makes you promise to keep the sand out of the food.',
+    silent:'You hand back the roll still tied in its green ribbon. The woman at the desk examines the knot. “Good,” she says. “Keep them guessing another year.”',
     intro:'The Salt Wives took the names of the drowned round the coast on foot. A court order made a wife liable to return the wages of a missing man on his reappearance. Every few years someone comes back and finds a different household at his door.',
     companion:'Tiss',desire:'Her husband came back after the funeral and is living in the lower town. She continues to claim his pension. She has asked for no advice.',
     gift:'pgHood',boon:'Speak for absent sailors at the Road Meeting and carry a rider on the oath.',

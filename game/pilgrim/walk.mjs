@@ -1,7 +1,7 @@
 import {weather} from '../weather/climate.mjs'
 import {paths} from './stations.mjs'
 import {roadNames} from './debate.mjs'
-import {current,clamp} from './board.mjs'
+import {current,clamp,name} from './board.mjs'
 
 // An interpretation of a route stays in the journal, a way of life is an
 // independent choice. A naturalist can keep a vigil and a devout person
@@ -76,6 +76,11 @@ export function wayStatus(f) {
   return f.way?practice[f.way][0]+' · '+f.count+'/8 acts. '+describe(f.way):''
 }
 const point=(f)=>paths[f.route.k].places[f.route.i]
+const canMeet=r=>r.startedWith&&!r.friend&&!r.metAgain
+function relief(p,answers=[]){
+  const count=i=>Math.min(2,answers.filter(a=>a===i).length)
+  return 'At journey’s end · '+name(p.ward)+' · rites protect ('+count(0)+'/2), practical stops feed ('+count(1)+'/2).'
+}
 function effort(c) {
   const w=weather(c)
   const cold=Number(w.frost&&c.trait('warmth')<2)
@@ -88,13 +93,14 @@ export function routeStatus(c) {
   const f=c.f,r=f.route
   if(!r)return
   const [at,title]=point(f)
-  return roadNames[r.k]+' · '+r.i+'/4 · next '+title+' at '+c.place(at).name+'. Strain '+r.load+'/6. '+(r.friend?paths[r.k].companion+' · trust '+r.trust+'/3. ':'')+'Use the road book to rest, dress wounds or turn back.'
+  const p=paths[r.k]
+  return roadNames[r.k]+' · '+r.i+'/4 · next '+title+' at '+c.place(at).name+'. Strain '+r.load+'/6. '+(r.friend?p.companion+' · trust '+r.trust+'/3. ':canMeet(r)?'You can wait for '+p.companion+' at a stop. ':'')+'Use the road book to rest, dress wounds or turn back.'
 }
 export function roadScene(c){
   const f=c.f,r=f.route
   if(r&&f.station) {
     const [,title,desc]=point(f),{w,n}=effort(c)
-    return title+' · '+w.kind+', '+w.temp+'° · '+n+' strain · carrying '+r.load+'/6.\n\n'+desc+(r.friend?' '+paths[r.k].companion+' waits nearby.':'')
+    return title+' · '+w.kind+', '+w.temp+'° · '+n+' strain · carrying '+r.load+'/6.\n'+relief(paths[r.k],r.answers)+'\n\n'+desc+(r.friend?' '+paths[r.k].companion+' waits nearby. Trust '+r.trust+'/3.':'')
   }
   if(f.pack==='book')return [routeStatus(c),wayStatus(f)].filter(Boolean).join('\n\n')
   if(f.pack==='ways')return 'Choose a practice. It changes your traits while active. Outside work builds up to two uses. Changing or leaving loses accumulated uses.'
@@ -146,7 +152,7 @@ export function gateScene(c) {
   if(f.route)return routeStatus(c)
   if(f.chosen) {
     const p=paths[f.chosen]
-    return p.intro+'\n\n'+p.places.map(([k])=>c.place(k).name).join(' → ')+'. '+p.companion+' · '+p.desire+'\n\n'+p.boon+' Opens '+practice[f.chosen][0]+' in the road book.'
+    return p.intro+'\n\n'+p.places.map(([k])=>c.place(k).name).join(' → ')+'. '+p.companion+' · '+p.desire+'\n\n'+relief(p)+' '+p.boon+' Opens '+practice[f.chosen][0]+' in the road book.'
   }
   return 'Each road calls at four places in order. Read an itinerary, take your share of the rations and invite someone with a reason to go. The first completion gives equipment and opens a new practice anywhere. '+Object.keys(f.walks).length+'/6 walked.'
 }
@@ -170,14 +176,24 @@ function arrive(c,r) {
   const f=c.f,p=paths[r.k],k=r.k
   const witness=r.answers.filter(n=>n===2).length
   const count=r.answers.filter(n=>n===0).length
-  const reading=count>=2?0:1
+  const practical=r.answers.filter(n=>n===1).length
+  const reading=r.answers.every(n=>n===3)?2:count>=2?0:1
   if(!f.walks[k]) {
     c.mark(k,'Walked '+roadNames[k])
     c.give(p.gift)
     c.log('The old walkers leave you '+c.item(p.gift).name+'. '+p.boon+' Practice as a '+practice[k][0]+' through the road book.')
   }
   f.walks[k]=[...new Set([...(f.walks[k]||[]),reading])]
-  c.log(p.finish[reading])
+  c.log(reading===2?p.silent:!r.friend&&reading===0&&p.alone?p.alone:p.finish[reading])
+  const d=f.towns[p.ward]
+  if(count>=2&&!d.peace){
+    d.peace=true;d.fear=clamp(d.fear-1)
+    c.log('The walkers take the watch at '+name(p.ward)+'. Protected this term. Fear '+d.fear+'.')
+  }
+  if(practical>=2&&!d.fed){
+    d.fed=true;d.want=clamp(d.want-1)
+    c.log('The people you helped send a cart of provisions to '+name(p.ward)+'. Fed this term. Want '+d.want+'.')
+  }
   if(r.friend) {
     c.log(p.stays)
     if(c.mark('with'+k,'Brought '+p.companion+' all the way')){
@@ -206,6 +222,10 @@ export function station(c,add) {
   }
   const {n}=effort(c)
   const friend=r.friend
+  if(canMeet(r))add('reunite','Wait for '+paths[r.k].companion+' on the long road',{group,hours:6,cost:{pgLoaf:2},hint:'Share supper. Once this walk, bring your companion back at one trust and remove three strain.'},()=>{
+    r.friend=true;r.trust=1;r.metAgain=true;r.load=Math.max(0,r.load-3)
+    c.log(paths[r.k].wait+' '+routeStatus(c))
+  })
   function option(id,label,hours,amount,index,hint,text,trust=0) {
     add('keep'+id,label,{group,hours,hint:amount+' strain. '+hint+(trust<0&&friend?' Lose one trust. At zero your companion leaves.':''),disabled:r.load+amount>6?'Rest or eat through your road book':''},()=>{
       r.answers.push(index);r.i++;r.load+=amount;f.station=false
