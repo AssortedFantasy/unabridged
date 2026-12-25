@@ -62,7 +62,7 @@ A sabre equipped on Nail Row in [Stoke](fire.md) earns extra coin and blade prac
 
 The Duke leaves fifteen coins and the Sword of the Six Boards. Decide permanently between a free school and a hereditary toll. Either lets you teach up to four moves, repeated in order. A tired pupil substitutes Breathe. A school victory pays three coins, bread and heart practice. A guard victory pays six coins. Defeat every rival in order to train another champion.
 
-One working set of drills is Cut alone for Bea and Amos, Lunge alone for Kit, Drive then Pommel for Vale, Drive then Cut for Kel, Pommel alone for Nettle and Riposte alone for Fia. Erase old moves when changing drills.
+For the first circuit try Cut alone for Bea and Amos, Lunge alone for Kit, Drive then Pommel for Vale, Drive then Cut for Kel, Pommel alone for Nettle and Riposte alone for Fia. Erase old moves when changing drills. Returning opponents change their starting distance and where they begin their sequence each circuit. Read the new opening at the yard. It stays the same after a loss.
 
 ### Under the boards
 

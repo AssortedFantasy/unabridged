@@ -121,7 +121,7 @@ const next = d=>{
     return d.range===2?'dart':d.range===1?'heave':'butt'
   }
   const seq=circuit[d.id].pattern.split(' ')
-  const key=d.id==='shade' && d.last ? d.last : seq[d.round%seq.length]
+  const key=d.id==='shade' && d.last ? d.last : seq[(d.round+(d.offset||0))%seq.length]
   return moves[key][1]>d.wind ? 'rest' : key
 }
 
@@ -266,6 +266,15 @@ function roundActions(c,add,d){
   })
 }
 
+// The first class learns the regular openers. Returning opponents meet
+// the next class at a new distance and start elsewhere in their sequence.
+// A loss keeps this arrangement so a teacher can correct the drill.
+function lesson(f){
+  const i=f.lesson%regular.length,id=regular[i],o=circuit[id]
+  const year=Math.floor(f.lesson/regular.length),seq=o.pattern.split(' ')
+  const offset=(year*(2*i+1))%seq.length
+  return {id,o,offset,range:(o.start+year*(1+i%2))%3,order:seq.slice(offset).concat(seq.slice(0,offset))}
+}
 function after(c,add){
   const f=c.f
   if(!f.office){
@@ -280,8 +289,8 @@ function after(c,add){
   } else {
     const toll=f.office==='warden'
     const learner=toll?'Guard':'Pupil'
-    const foe=regular[f.lesson%7]
-    const group=learner+' · '+circuit[foe].name
+    const {id:foe,o,offset,range}=lesson(f)
+    const group=learner+' · '+o.name
     if(f.plan.length<4) for(const key of [...basic,...(f.school?[circuit[f.school].move]:[])]){
       add('teach'+key,'Teach '+moves[key][0],{group,hours:0,hint:describe(key)},()=>{
         f.plan.push(key)
@@ -294,15 +303,14 @@ function after(c,add){
         c.log('You rub out the last mark with your heel.')
       })
       add('run','Run the drill',{group:'Drills',hours:2,hint:'Repeat the moves in order. Breathe instead when exhausted. Win to advance.'},()=>{
-        const o=circuit[foe]
-        let d={id:foe,range:o.start,round:0,ground:0,air:5,wind:5,you:0,them:0,echoes:0,parries:0,pommels:0,steel:false}
+        let d={id:foe,range,offset,round:0,ground:0,air:5,wind:5,you:0,them:0,echoes:0,parries:0,pommels:0,steel:false}
         const log=[]
         while(!d.result){
           const key=f.plan[d.round%f.plan.length]
           const choice=moves[key][1]>d.air?'rest':key
           const enemy=next(d)
           d=exchange(d,choice)
-          log.push(moves[choice][0]+' / '+moves[enemy][0]+' · '+d.you+'–'+d.them+' at '+d.range+', ground '+delta(d.ground))
+          log.push(moves[choice][0]+(key!==choice?' (too tired for '+moves[key][0]+')':'')+' / '+moves[enemy][0]+' · '+d.you+'–'+d.them+' at '+d.range+', ground '+delta(d.ground))
         }
         c.log(log.join('\n')+'\n\n'+learner+' · '+d.result+'.')
         if(d.result==='win'){
@@ -337,6 +345,8 @@ export default {
     {name:'a bruising watch victory',steps:[crossing,'go:listsYard',play('bea turn cut'),'go:listsLanding',play('watch challengehal butt heave heave dart butt rest turn')],check:c=>c.f.ferry.record[0]==='force'&&c.hp===16},
     {name:'seven schools',steps:[start,play('vale cut dart butt heave kel cut cut dart rest dart dart butt rest heave heave rest rest nettle butt rest heave heave heave fia turn turn back back turn cut equipbea')],check:c=>c.done('lists:master')&&c.f.school==='bea'},
     {name:'the free school',steps:[cup,play('commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run shade turn turn turn')],check:c=>c.has('listsSword')&&c.has('listsSash')&&c.done('lists:teacher')&&c.done('lists:truce')},
+    {name:'Amos changes the opening for a second class',steps:[cup,play('warden teachdart teachturn teachheave teachheave'),Array(9).fill('lists:run'),
+      play('erase erase erase erase teachbutt run')],check:c=>c.f.lesson===9&&c.done('lists:teacher')},
     {name:'a private bridge',steps:[cup,play('warden shade heave cut heave')],check:c=>c.done('lists:warden')&&c.done('lists:alone')},
     {name:'loss and concession',steps:[yard,play('bea rest rest rest bea salute')],check:c=>!c.f.duel&&c.at==='listsYard'&&!wins(c.f)},
   ],
@@ -366,8 +376,8 @@ export default {
       let desc=wins(f)+'/7 defeated · '+f.learned.length+'/7 lessons · '+(f.school?moves[circuit[f.school].move][0]+' equipped':'basic moves')+'. Rivals after Bea anticipate a third identical move, even if you pause to breathe.'
       if(!f.champion) desc+=' Defeat three different fighters to enter the Cup. Meet the lesson condition to equip a new move.'
       if(f.office){
-        const o=circuit[regular[f.lesson%7]]
-        desc+='\n\n'+(f.office==='warden'?'Toll guard':'Free school')+' · '+f.lesson+' wins. Teach up to four moves. Current drill · '+(f.plan.map(k=>moves[k][0]).join(' → ')||'empty')+'.\n'+o.name+' · first to '+o.goal+', starts at '+o.start+'. '+o.pattern.split(' ').map(k=>moves[k][0]).join(' → ')+'.'
+        const {o,range,order}=lesson(f)
+        desc+='\n\n'+(f.office==='warden'?'Toll guard':'Free school')+' · '+f.lesson+' wins. Teach up to four moves. Current drill · '+(f.plan.map(k=>moves[k][0]).join(' → ')||'empty')+'.\n'+o.name+' · first to '+o.goal+', starts at '+range+'. '+order.map(k=>moves[k][0]).join(' → ')+'.'+(f.lesson>=7?' Returning opponents vary their opening and distance each circuit.':'')
       }
       return desc
     }
