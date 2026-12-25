@@ -90,13 +90,21 @@ function response(f,i) {
   ][i]
   if (i===1&&h.acts.includes('names')) return 'She asks what you can remember about the three names. Her memory of the third is different from yours.'
   if (i===2&&h.acts.includes('inside')) return '“All that flour,” she says. “Tell me again how much you put in your own mouth.”'
-  const missed=h.nights.filter(n=>n.food[i]===0&&n.life[i]>0).length
+  // A relative evacuated before the sixth supper had no bowl to turn down.
+  const missed=h.nights.filter((n,w)=>(w<5||h.where[i]!=='across')&&n.food[i]===0&&n.life[i]>0).length
   if (missed>=2) return '“Do you remember how you used to turn the bowls down? There are days when I can’t get the sound out of my head.”'
+  if (h.where[i]==='across') return [
+    '','“I kept trying to call back to tell you about the key. You heard me, didn’t you?”',
+    '“I had my leg stuck straight up. The woman on the door said she could use it for a mast.” Nell puts her head back and laughs.',
+    '“For years I thought you pushed me because I ate too much.” He does up the last button. “I could have swum back.”',
+  ][i]
   if (i===3&&h.vow==='alone') return '“We took your tracks up as far as the mill. You had one sole with a hole in it. We lost it in the water.”'
   if (f.end==='river') return '“Tell me about the man you killed. Did he know why?”'
   return ['','“You’re very thin,” she says, just as she used to say it before there was reason to be thin.',
     '“Do you eat enough?” she asks. The question is so naked you look about to see who else has heard.',
-    '“You had a piece of horse in your hat,” he says. “I used to think about it at night.”'][i]
+    h.acts.includes('horse')?'“You had a piece of horse in your hat,” he says. “I used to think about it at night.”':
+      h.acts.includes('drag')?'“Brisk,” he says. “God knows why I can remember what they called the horse. What was the name of the lad?”':
+        '“We ate cake that week,” he says. You don’t tell him what paid for it.'][i]
 }
 export function lastText(c) {
   const f=c.f,i=kin(c)

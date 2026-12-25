@@ -66,6 +66,7 @@ function scene(c) {
     case 'now':return present(c)
     case 'then':case 'mind':return hearthText(c)
     case 'plan':return plan(c)
+    case 'crew':return voice(c)
     case 'raid':return picture(c)
     case 'bank':return 'The man sits in a wet shirt on the bank. His hands are bound. You have come all this way and you are suddenly so hungry you can hardly see.'
     case 'last':return lastText(c)
@@ -147,7 +148,7 @@ export default {
   init:()=>({
     house:home(),started:false,panel:'closed',muted:false,instinct:[],heard:[],seen:[],line:0,
     trail:[0,0,0,0],crew:[0,0,0,0],paper:false,pass:false,boat:false,
-    raid:null,fails:0,free:false,bank:false,end:'',parted:['','','',''],word:'',collection:'',
+    raid:null,soupStop:-1,fails:0,free:false,bank:false,end:'',parted:['','','',''],word:'',collection:'',
   }),
   after(c,a) {
     const f=c.f

@@ -11,11 +11,11 @@ You can play through the seven weeks in one place or put the past down between s
 - Dry food keeps. Raw food goes first and needs a fire. Any raw left at the end of the week spoils. Milling one measure of seed gives two dry meals.
 - A fire costs one fuel and cancels two cold. A coat cancels one. The forecast includes cold, searches and any special needs.
 - Each person starts with four strength. A bowl holds strength steady. Two bowls restore two. None costs two. Turn a bowl again to cycle from two back to zero. At zero your relatives die. You survive a collapse but lose a shift next week.
-- At four search the soldiers come. In weeks three, five and seven they come at two. They take up to four dry meals before supper. Check the quantities after each shift.
+- At four search the soldiers come. In weeks three, five and seven they come at two. They take up to four dry meals before supper. Hiding food saves up to two of the meals they would take, even if you have only one left. Check the quantities after each shift.
 
 The food you carry today stays in the present. Ordinary work, rest, trade and eating can recall extra ways of surviving in Rill. Look for **Remember another way**. Each recalled shift is single-use, but different places can bring back the same trick.
 
-Gleaners can find more under the dead crop. Winter sleepers can bank warmth and skip a meal. River guides fish in the overflow. Change careers after starting if you like. The story keeps going. **Leave this at the inn** hides it and silences memories until you take it up at the Fox again.
+Gleaners can find more under the dead crop. Winter sleepers can bank warmth and skip a meal. Banking the fire or sharing the big bed cancels all cold, even in week five. You still need a fire to cook raw food. River guides fish in the overflow. Change careers after starting if you like. The story keeps going. **Leave this at the inn** hides it and silences memories until you take it up at the Fox again.
 
 ## The kitchen on the road
 
@@ -36,6 +36,8 @@ The inn gives Copper, the Green gives Wheel, the market gives Spike and the quay
 ### Leaving the square
 
 Turn clockwise from Team for Kitchen, Barred cart, Pay wagon. The pay wagon is also one step back from Team. Cover the lamp first for a quiet approach.
+
+Eating over the pan heals six, cuts alarm by one and gives one extra beat after the cost of eating. The pot stays empty on repeat attempts until the kitchen moves.
 
 - Cut the hands loose at the Barred cart if you want them clear of a fire. Dip the rag at the Kitchen and light it there.
 - Lift the order book at the Pay wagon and leave at Team with 32 coin and the brass measure.

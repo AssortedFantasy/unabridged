@@ -86,22 +86,29 @@ export function start(c) {
   const f=c.f
   f.raid={
     at:0,point:2,noise:0,left:9+Number(f.crew[0]===1)*2+Number(leads(f)===4),
-    seen:false,divert:0,halt:false,stolen:false,soup:false,fire:false,knots:false,freed:false,
+    seen:false,divert:0,halt:false,stolen:false,soup:f.soupStop===Math.floor(c.hour/6),fire:false,knots:false,freed:f.free,
     oil:f.crew[1]===1,book:false,hand:false,held:false,met:false,listen:false,offered:false,
   }
   f.panel='raid'
   c.log('Rusk’s men have put their wagons in a hollow square. The sentry goes once round for each pot they serve. Once the lid is on, the teams move off. You slip in behind the lead mare.\n\nThis is now. You feel the heat of the animal against your chest.')
 }
 const next=(i,d=1)=>(i+d+4)%4
+function viewAt(r,i) {
+  if (i===1&&r.soup) return 'The pot has been scraped bare. The next batch goes on at the next stop.'
+  if (i===2&&r.freed) return 'The cart stands empty, the loose wire tapping against the boards. Someone left a blanket folded on the step.'
+  if (i===3&&r.held) return 'Rusk stands in his socks, his elbows bound behind him. He keeps looking at the lamp.'
+  if (i===3&&r.met) return 'Rusk sits on the cot with his bare feet out in front of him. The toe on the left foot has come through the sock.'
+  return views[i]
+}
 export function picture(c) {
   const f=c.f,r=f.raid
   const guard=r.divert?'Sentry absent for '+r.divert+' beats.':'Sentry · '+stops[r.point]+' → '+stops[next(r.point)]+'.'
   return [
     stops[r.at]+' · '+r.left+' beats left · alarm '+r.noise+'/4. '+guard,
-    r.at===3&&r.met?'Rusk sits on the cot with his bare feet out in front of him. The toe on the left foot has come through the sock.':views[r.at],
+    viewAt(r,r.at),
     [r.halt&&'Brake set.',r.book&&'Book in hand.',r.oil&&'Oil.',r.freed&&'Hands free.',r.held&&'Rusk bound.',r.listen&&'Lamp covered.'].filter(Boolean).join(' '),
     'After each beat the sentry moves clockwise. Meet on the same corner for +2 alarm. At four or on the final beat you are driven off and risk 5 health. Duck or distract him. Finish before the count runs out.',
-    r.held?'Bring him round to the Team and get to water.':r.book?'Bring the book to Rusk, or leave with the money at the Team.':'Look under Rusk’s cot in the Pay wagon. The hands are in the Barred cart. The kitchen will burn.',
+    r.held?'Bring him round to the Team and get to water.':r.book?'Bring the book to Rusk, or leave with the money at the Team.':'Look under Rusk’s cot in the Pay wagon. '+(r.freed?'The hands are clear.':'The hands are in the Barred cart.')+' The kitchen will burn.',
   ].filter(Boolean).join('\n')
 }
 export function leave(c,bad=false) {
@@ -172,7 +179,7 @@ export function raid(c,add) {
     const j=next(r.at,d)
     act(d===1?'right':'left','Go to the '+stops[j],r.divert?'Sentry distracted.':j===next(r.point)?'The sentry will be there.':'The way looks clear.',m=>{
       r.at=j
-      m.push('You go round the end of the wagon. '+views[j])
+      m.push('You go round the end of the wagon. '+viewAt(r,j))
     })
   }
   if (!r.divert) {
@@ -208,7 +215,8 @@ export function raid(c,add) {
       r.oil=true
       m.push('It takes very little. The grease is still hot. You hold the cloth by one dry corner.')
     })
-    if (!r.soup) act('taste','Eat over the pan','Buy two beats before spending this one. Heal 6. Alarm drops by one.',m=>{
+    if (!r.soup) act('taste','Eat over the pan','Once per stop. Buy two beats before spending this one. Heal 6. Alarm drops by one.',m=>{
+      f.soupStop=Math.floor(c.hour/6)
       r.soup=true;r.left+=2;r.noise=Math.max(0,r.noise-1)
       c.heal(6)
       m.push('It’s a vile grey soup full of little pellets of fat. You push up your sleeve, put your whole hand in it and eat until you have to stop for breath.')

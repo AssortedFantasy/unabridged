@@ -116,9 +116,9 @@ function chooseEvent(c,add) {
 function report(h) {
   const raid=h.search>=4||visit[h.week]&&h.search>=2
   const safe=h.smoke===h.week+1
-  const seized=raid&&!safe?Math.min(h.dry,Math.max(0,Math.min(4,h.search)-Number(h.hide)*2)):0
+  const seized=raid&&!safe?Math.max(0,Math.min(h.dry,4,h.search)-Number(h.hide)*2):0
   const fire=h.fire&&h.fuel>0
-  const freeze=Math.max(0,cold[h.week]-Number(fire)*2-Number(h.stove)-Number(h.sheltered))
+  const freeze=fire||h.sheltered?0:Math.max(0,cold[h.week]-Number(h.stove))
   const dry=h.dry-seized,edible=dry+(fire?h.wet:0)
   const need=h.bowls.reduce((sum,n)=>sum+n,0)
   const delta=h.bowls.map((v,i)=>{
@@ -139,7 +139,7 @@ export function hearthText(c) {
   lines.push(h.shifts+' shifts left · cold '+cold[h.week]+(h.stove?' · coat':'')+
     (h.sheltered?' · insulated':'')+(p.fire?' · burning 1 fuel tonight':' · no fire')+
     (p.raid?' · search takes '+p.seized+' dry':' · no search')+'.')
-  lines.push('Bowls '+p.need+'/'+p.edible+' available. Raw food requires fire. Uncooked food spoils.'+
+  lines.push('Bowls '+p.need+'/'+p.edible+' available. Raw food requires fire. Leftover raw food spoils.'+
     (p.freeze?' Everybody loses '+p.freeze+' strength to cold.':''))
   for (const i of count(h)) {
     const n=Math.min(4,h.life[i]+p.delta[i])
@@ -159,7 +159,7 @@ function end(c,h,p) {
   if (p.fire) h.fuel--
   if (p.raid) {
     h.search=0
-    notes.push(p.seized?'They empty '+p.seized+' measures of food into a bucket. One of them stays to wipe the lip of it clean with his tongue.':'The point of a sword works its way through the bedding. It goes no deeper.')
+    notes.push(p.seized?'They empty '+p.seized+' measure'+(p.seized===1?'':'s')+' of food into a bucket. One of them stays to wipe the lip of it clean with his tongue.':'The point of a sword works its way through the bedding. It goes no deeper.')
   }
   h.lost=false
   for (const i of count(h)) {
@@ -183,7 +183,9 @@ function end(c,h,p) {
   if (!notes.length) notes.push([
     'In the middle of the night you wake to the measured thump of flour sacks hitting the floor of a cart.',
     'A sound in the dark like someone working a file. It is your own teeth.',
-    'By morning someone has carried away every rib of the horse that died up at the bridge.',
+    h.acts.includes('drag')?'A lad in a forage cap goes past the house on foot. There are four wet hoofprints for every two of his.':
+      h.acts.includes('horse')?'By morning someone has carried away every rib of the horse that died up at the bridge.':
+        'At the millrace the water has come up over the bank. The iron ring where they tied the horse is the only thing you can see.',
     'The weathervane falls off the top of the church. There are six people waiting under it.',
     'You stand at the door for a long time in the morning, trying to place the smell of the yard.',
     'The ground by the crossing has been beaten to a black paste. Even the geese are gone.',
