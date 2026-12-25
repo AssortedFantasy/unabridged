@@ -61,7 +61,9 @@ Both contract terms earn two works for the city. Selling a patent earns more coi
 
 Found Stoke by giving up a piece at the rim. Districts form a ring. The first and last touch. Build previews show the effect on the whole town. A mill by a hot site produces extra jobs. A washhouse both cools its neighbours and expands adjacent tenements. At heat 4 or more, the first dangerous building burns when you open a month.
 
-Time in the town advances only when you open the next month. Even a small town earns works each month. Housing, jobs and water all limit population. Aim for twelve families, six buildings, a charter, four council cases heard and two safe months running.
+After a fire, bring one wood to the burned site. The bucket crew can rebuild the lost building in six hours for one fewer works point. Its fire lane lowers heat by one until you replace or demolish it. Check the preview before rebuilding. You may still need cooling next door.
+
+Time in the town advances only when you open the next month. Even a small town earns works each month. Each surviving barter hall supplies one wood and one salt. Housing, jobs and water all limit population. Aim for twelve families, six buildings, a charter, four council cases heard and two safe months running.
 
 In Sawyers’ Lane you can rescue a rigging crew, investigate a wage claim and help Ada find work. A suitable piece with any quality of six can secure her apprenticeship. You keep it. Rebuilding the viaduct opens direct roads to Houndfell and the Glass Marches.
 

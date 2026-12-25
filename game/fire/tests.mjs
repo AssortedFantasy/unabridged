@@ -29,7 +29,10 @@ const lastK='makesword chargefireRime chargefireRose fluxsoot '+varied
 const all=[easy,play('@Hearth @Cut scree scree scree scree scree wash wash wash wash wash cut dig0 haul cut dig1 haul cut dig2 haul cut dig2 haul @Hearth @Hall'),
   guild('singers',[light,bell,lastS]),guild('water',[chain,hammer,plate,lastW]),guild('knives',[sword,plate,bright,lastK])]
 const fair=['knives','water','singers'].map(k=>play('fair versus'+k+' trialtrue trialbare trialbrace'))
+const burnt=[easy,play('@Hearth copies copybell @Row @Town found site0 buildshop site3 buildmarket month ruledrink site0')]
 export default [
+  {name:'the bucket crew rebuilds a burned mill',steps:[burnt,play('rebuild month')],check:c=>c.f.city.ring[0]==='shop'&&c.f.city.streak===1&&c.has('ore')&&c.count('wood')===1},
+  {name:'a replacement mill loses the fire lane',steps:[burnt,play('rebuild site0 demolish site0 buildshop month')],check:c=>!c.f.city.ring[0]&&!c.has('ore')&&c.f.city.flames.length===1},
   {name:'the chain saves a rope',steps:[row,play('@Hearth makechain chargeore chargeore set pump set pump set bathair @Row pack wear:fireChain'),'go:red','go:fell','go:woods','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods','home'],check:c=>c.done('core:home')&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'a sabre for the boards',steps:[row,play('@Hearth '+sword+' @Row pack wear:fireSabre'),'go:red','go:fell','go:woods','go:green','go:listsYard','lists:bea','lists:stop','lists:cut'],check:c=>c.at==='listsYard'&&c.rank('blade')>2&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'dinner bell',steps:easy,check:c=>c.f.houses.singers.done===1&&c.f.rack.length===0},

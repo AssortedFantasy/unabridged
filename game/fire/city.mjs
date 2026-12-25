@@ -25,7 +25,7 @@ const plans={
   bath:['Washhouse',2,1,1,6,0,'Water for six. Cools each neighbour by two. Extra housing beside it.','The deep voices of the bathers come booming back through the new sewers. For two days nobody can have a private conversation in Stoke.'],
   pump:['Well tower',2,0,1,10,0,'Water for ten. Cools each neighbour by one.','The wheel turns once by itself. Chan slaps the axle with the flat of her hand. “Old girl. Good to have you back.”'],
   school:['Night school',2,1,2,0,0,'Two jobs. Teaches a neighbouring works to use less heat. Attracts families.','A room of black glass. When the fire outside is hot enough it reveals yesterday’s lesson beneath today’s.'],
-  market:['Barter hall',1,1,3,0,0,'Three jobs. Two more by a tenement. Traders bring charcoal and salt.','The magistrate drives a fresh brass nail into the door post to fix the length of the local foot. A disappointed giant limps away.'],
+  market:['Barter hall',1,1,3,0,0,'Three jobs. Two more by a tenement. Traders bring wood and salt.','The magistrate drives a fresh brass nail into the door post to fix the length of the local foot. A disappointed giant limps away.'],
   song:['Bell foundry',3,0,4,0,1,'Four jobs. Produce Tongue. A school next door unlocks song quenching.','A round quiet space in the middle of the noise. On the lip of the mould somebody has written WAIT FOR IT.'],
   orchard:['Lime grove',1,1,0,3,0,'Water for three. Cools neighbours by one. Feeds the city.','The whips you plant are white and slippery, like fish spines. The first leaf comes out in the time it takes to put the spade away.'],
 }
@@ -40,7 +40,9 @@ const policies={
   singers:['The late shift','Every school and foundry houses two extra families. One extra arrival a month.'],
   common:['Household vote','Add one home per public pattern, up to four. Equal votes for a foundry and a single forge.'],
 }
-export function metrics(f,ring=f.city.ring){
+// An empty burned site keeps its old plan. Rebuilding it with the crew
+// leaves a fire lane until a different building replaces it.
+export function metrics(f,ring=f.city.ring,replace=-1){
   const town=f.city,law=town.law
   let homes=2,jobs=2,water=2,income=2
   if(law==='common') homes+=Math.min(4,publicWork(f))
@@ -71,7 +73,8 @@ export function metrics(f,ring=f.city.ring){
       if(b==='bath'||b==='pump') return sum-(b==='bath'?2:1)-Number(law==='water')
       return sum
     },0)
-    return Math.max(0,hot+temp+transfer+Number(law==='knives'&&mill)-Number(town.solutions.vote==='pails'))
+    const lane=i!==replace&&town.flames.some(r=>r.site===i&&r.plan===k)
+    return Math.max(0,hot+temp+transfer+Number(law==='knives'&&mill)-Number(town.solutions.vote==='pails')-Number(lane))
   })
   const fires=heat.flatMap((n,i)=>n>=4?[i]:[])
   const max=Math.min(homes,jobs,water)
@@ -83,7 +86,9 @@ function outlook(f,a=metrics(f)){
   return 'Homes '+a.homes+' · jobs '+a.jobs+' · water '+a.water+'. Next month '+(f.city.people+a.change)+' families, +'+a.income+' works. '+(a.fires.length?'Fire risk · '+a.fires.map(title).join(', ')+'.':'No fire risk.')
 }
 function siteLine(town,h,i){
-  return title(i)+' · '+label(town.ring[i])+' · '+(town.ring[i]?'heat '+h[i]:'site heat '+wards[i][1])
+  const scar=town.flames.find(r=>r.site===i)
+  const note=scar?(town.ring[i]?' · fire lane':' · burned '+label(scar.plan)):''
+  return title(i)+' · '+label(town.ring[i])+' · '+(town.ring[i]?'heat '+h[i]:'site heat '+wards[i][1])+note
 }
 const cases={
   barge:{
@@ -147,7 +152,9 @@ function month(c){
   c.log('Month '+t.month+'. The clerk signs for '+a.income+' works. '+t.people+' families draw on the town well.')
   if(a.fires.length){
     const i=a.fires[0]
-    c.log('Fire crosses '+wards[i][0]+' in one long lick. You lose the '+label(t.ring[i]).toLowerCase()+'. The bucket line holds the rest.')
+    c.log('Fire crosses '+wards[i][0]+' in one long lick. You lose the '+label(t.ring[i]).toLowerCase()+'. The bucket line holds the rest. Bring wood to the burned site to rebuild with a fire lane.')
+    t.flames=t.flames.filter(r=>r.site!==i)
+    t.flames.push({site:i,plan:t.ring[i]})
     t.ring[i]=''
   }
   const output={shop:'ore',market:'salt',song:'fireTongue',orchard:'herb'}
@@ -156,7 +163,7 @@ function month(c){
     const n=count(t.ring,k)
     c.give(item,n)
     news.push(n+' '+c.item(item).name)
-    if(k==='market') c.give('wood',n)
+    if(k==='market'){c.give('wood',n);news.push(n+' '+c.item('wood').name)}
   }
   if(news.length) c.log('The works dividend · '+news.join(', ')+'.')
   if(a.song&&!f.unlocked.song&&!a.fires.length){
@@ -173,12 +180,23 @@ function month(c){
 }
 function buildActions(c,add){
   const t=c.f.city,i=t.site,old=t.ring[i]
+  const scar=t.flames.find(r=>r.site===i)
+  const clear=()=>{t.flames=t.flames.filter(r=>r.site!==i)}
+  if(!old&&scar){
+    const k=scar.plan,trial=t.ring.slice(),due=plans[k][1]-1
+    trial[i]=k
+    add('rebuild','Rebuild '+label(k)+' with a fire lane · '+due,{group:'Bucket crew',hours:6,cost:{wood:1},disabled:t.stock<due?'Need '+due+' works.':'',hint:'Reuse the footings. One less heat until replaced. '+outlook(c.f,metrics(c.f,trial))},()=>{
+      t.stock-=due;t.ring[i]=k;t.site=-1
+      c.log('A woman takes you to the spot where the buckets had to go over a wall. “Through here,” she says. This time the two halves of the '+label(k).toLowerCase()+' stand a cart’s width apart. The crew takes the first walk through.')
+    })
+  }
   for(const [k,[name,cost,,,,,desc,story]] of Object.entries(plans)) if(old!==k){
     const due=cost-Number(!!old)
     const trial=t.ring.slice()
     trial[i]=k
-    const a=metrics(c.f,trial)
-    add('build'+k,name+' · '+due,{group:old?'Replace '+label(old):'Build',hours:3,hint:desc+' '+outlook(c.f,a),disabled:t.stock<due?'Need '+due+' works.':''},()=>{
+    const a=metrics(c.f,trial,i)
+    add('build'+k,name+' · '+due,{group:old?'Replace '+label(old):'Build',hours:3,hint:desc+(scar?' Clear the old footings.':'')+' '+outlook(c.f,a),disabled:t.stock<due?'Need '+due+' works.':''},()=>{
+      clear()
       t.stock-=due
       t.ring[i]=k
       t.site=-1
@@ -186,6 +204,7 @@ function buildActions(c,add){
     })
   }
   if(old) add('demolish','Take down '+label(old),{group:'Planning',hint:'Clear this site. Recover 1 works.'},()=>{
+    clear()
     t.stock++
     t.ring[i]=''
     t.site=-1
