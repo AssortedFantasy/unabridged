@@ -1,4 +1,4 @@
-import {parties,faces,places,name,compact,current,lead,clamp,members,law,support,nextTerm,rollText,founding,witnesses} from './board.mjs'
+import {parties,faces,places,name,compact,members,law,support,nextTerm,rollText,founding,districts,forecast} from './board.mjs'
 
 // Ordinary votes offer two incompatible texts. The losing text can come
 // back in a later parliament. Neither an abstention nor a tie changes the
@@ -44,7 +44,7 @@ export const acts=[
     issue:'The sixpenny rate',lean:'10001',
     story:'The road treasurer has found that abolishing the charge on the sick would cost sixpence on every hearth. He holds up a coin the size of his thumbnail. “Surely,” he says. Three people get to their feet at once.',
     bills:[
-      ['fund','Fund traveling relief','One extra commission per term. New commissioners can serve without paying a fee.','The first relief cart is out before the seals are on the book. In the yard it passes a man carrying two geese under one arm, going to market to find the money for the rate.'],
+      ['fund','Fund traveling relief','One extra commission per term.','The first relief cart is out before the seals are on the book. In the yard it passes a man carrying two geese under one arm, going to market to find the money for the rate.'],
       ['fees','Keep payment at the gate','New patients get a bed from local funds. At the start of each term receive six coin for the work.','An entry in the day book for a warm bed, and beside it another in the same hand for the sale of the warm coat in which the patient arrived.']
     ],
     amend:['Waive the rate for the winter walkers','ridge','The walkers give you an old bale of wool and promise nothing in return.','pgPatch',3]
@@ -91,7 +91,14 @@ export function tally(f){
     }
   }
   const n=votes.filter(v=>v===0).length
-  return {votes,score:[n,8-n],winner:n===4?-1:n>4?0:1,proxy}
+  const score=[n,8-n]
+  if(n===4 && (f.seat==='lodgers'||f.seat==='rotate'&&f.motion>=0)) {
+    const poor=votes.filter((v,i)=>f.towns[places[i]].want>=3)
+    const cast=f.seat==='rotate'?f.motion:Number(poor.filter(v=>v===0).length<=poor.length/2)
+    score[cast]++
+    proxy+=(proxy?' · ':'')+'Ninth seat · '+(cast?'second':'first')
+  }
+  return {votes,score,winner:score[0]===score[1]?-1:Number(score[0]<score[1]),proxy}
 }
 const words=['First','Second']
 export function voteStatus(f) {
@@ -111,7 +118,6 @@ export function parliament(c) {
   if(f.nav==='finish')return voteStatus(f)+'\n\nThe vote ends the term. Without relief, want rises. Fear grows under hardship or intimidation. Want or fear of five means a crisis each term. Review the district rolls to see the expected changes under current law. The new law takes effect immediately.'
   return 'Term '+(f.term+1)+' · '+m.issue+' · '+f.shifts+' commissions left. '+voteStatus(f)+'\n\n'+m.story+'\n\n'+m.bills.map((b,i)=>words[i]+' · '+b[1]+'. '+b[2]).join('\n')
 }
-import {districts,forecast} from './board.mjs'
 function vote(c) {
   const f=c.f,m=docket(f),result=tally(f),i=f.term%6
   f.bills.push(result.winner)
@@ -131,6 +137,7 @@ function vote(c) {
     c.log(m.amend[2])
   }
   if(law(f,'fees')){c.give('coin',6);c.log('Six coin from the week’s beds.')}
+  if(f.seat==='guardian'){c.give('pgLoaf',2);c.log('The guardian releases two rations.')}
   if(law(f,'endow')){c.give('pgRice',2);c.log('Two sacks of rice from the Six Houses.')}
   nextTerm(c)
   if(f.term===6) {
@@ -169,6 +176,9 @@ export function debate(c,add) {
     if(f.nav==='lobby'){
       const group='On the floor'
       for(const i of [0,1]) {
+        if(f.seat==='rotate'&&f.motion!==i)add('motion'+i,'Ninth seat · '+words[i],{group,hours:0,hint:'Cast a vote in the event of a tie.'},()=>{
+          f.motion=i;c.log('You take the chair beside the clerk. '+voteStatus(f))
+        })
         if(f.admit&&f.floor!==i)add('floor'+i,'Direct your delegates · '+words[i],{group,hours:0,hint:'Applies only to unpledged members of your own congregation.'},()=>{
           f.floor=i;c.log('Maya turns her pencil over. '+voteStatus(f))
         })

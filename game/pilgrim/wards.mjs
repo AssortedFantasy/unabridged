@@ -114,8 +114,8 @@ export function ward(c,add) {
     })
   }
   if(!d.peace){
-    const free=c.rank('heart')>=5||c.trait('sight')>=2||d.watch
-    add('escort','Walk people home',{group,cost:free?{}:{pgTaper:1},hours:3,hint:'−2 fear and protect this term. Heart 5, Sight 2 or patrol saves a light.'},()=>{
+    const free=c.rank('heart')>=5||c.trait('sight')>=2||d.watch||c.done('pilgrim:ridge')
+    add('escort','Walk people home',{group,cost:free?{}:{pgTaper:1},hours:3,hint:'−2 fear and protect this term. Heart 5, Sight 2, patrol or Winter Burials saves a light.'},()=>{
       d.peace=true;d.fear=clamp(d.fear-2);c.xp('heart');c.log(c.pick(patrolLines))
     })
     if(c.rank('blade')>=2||c.has('knife'))add('raid','Drive the collectors off',{group,hours:1,hint:'Set fear to zero and protect the ward. Kneelers gain a hearth. Risk 4 health and take responsibility for an injury at the hospice.'},()=>{

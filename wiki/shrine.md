@@ -33,6 +33,8 @@ One saint, a completed mystery or a written defense of heresy qualifies you to f
 
 ## Connections
 
+The [Hospice of the Lower Bar](pilgrim.md) recognizes your new congregation as a fifth political party. The six pilgrimage routes also count as testimony for saints at the Green, pass, Lantern Sea, Shingle Bay, Houndfell and Last Court.
+
 - [Candle rush wax](fen.md) or a [glass nautilus](deep.md) gives Ula’s captain 22 light instead of 16.
 - [Long Petal](key.md), the [Sword of the Six Boards](lists.md) or Craft 4 grants an extra stroke at the grate. A Three-knot sash, the championship or Blade 4 reduces the pain of lowering floors.
 - A pardon, the inquiry at the [Court of Small Forfeits](heist.md) or Guile 4 gives two extra bidding beans.

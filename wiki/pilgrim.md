@@ -1,0 +1,62 @@
+# The Forty-four Steps
+
+On High Drovers’ Road, enter the **Hospice of the Lower Bar** and put your name in the road register. You can take kitchen work, keep a bedside vigil, follow six pilgrimage routes or get involved in the politics of relief. You can serve the hospice with any religion or none.
+
+Stepping away at the hospice hides local meetings and suspends your practice and convictions. Your place, journeys and civic work are kept. Only a vote at the Road Meeting advances the political calendar.
+
+## Work and equipment
+
+The back kitchen has paid scullery work even if you arrive empty-handed. Prepare supplies from your own materials or buy them in Hospital stores. Pick the exact piece to spend. A rare or equipped item goes just like any other ingredient.
+
+| Work | Example input | Base yield | Extra at rank 4 |
+| --- | --- | --- | --- |
+| Bake | Bread, fish or fruit | 2 rations | Heart |
+| Beat lining | Linen, fiber or leather | 1 square | Craft |
+| Cut planks | Timber or sticks | 1 plank | Craft |
+| Dip lights | Oil, wax or resin | 2 lights | Craft |
+| Corroborate testimony | Ink, dye or charcoal | 1 sheet | Lore |
+| Roll dressings | Herbs or moss | 1 dressing | Heart |
+
+An ingredient appraised at 7 coin or more adds one. Make equipment at the fitting bench. Ada can cover missing Craft for 2 coin per rank. The hospital buys eight consignments each term, at full price with Heart 5.
+
+## Walking a road
+
+Read a bag in the Walkers’ porch and set off alone or with a companion. Travel to the four named places in order. **Stop** there to read what happened and choose what to do. A quick silent stop costs no time or strain but loses one trust. At zero your companion leaves and you can continue alone. Invite them on a later walk to try again.
+
+The usual cost is one strain per stop. Warmth 2, Rain 2, Wild 3 and Haul 2 counter frost, rain or snow, heat and steep ground respectively. Use the road book to stay under six strain. Four hours on your mat removes it all. A ration removes three and restores one trust. Ordinary Rest only restores health.
+
+Completed roads open ways of life in the road book. Choose one for its traits and practice. Every four qualifying actions outside this adventure earn one use, with space for two. Changing practice discards stored work. You can reconsider your convictions separately in the Long ward.
+
+| Road | Practice | How to build it | What it gives |
+| --- | --- | --- | --- |
+| Cold Hearths | House visitor | Gain bread or fish | Healing and rations |
+| Forty-four Steps | Intercessor | Earn Blade or Heart | Witness sheets and Heart |
+| Orchard of Plenty | Day laborer | Work at least two hours in one turn | Timber, cloth or money |
+| Lamps Below | Reader to the blind | Spend ink or oil, or earn Lore | Teach any skill |
+| Winter Burials | Winter walker | Walk at night or in harsh weather | Healing and dressings |
+| Salt Wives | Fellow of the widows | Finish poorer in coin | Pension or district relief |
+
+## The road wards
+
+Visit local meetings at the Green, ferry, pass, mine, Red Cantons, Lorn, Last Court and Sorrel Sea. Each district has twelve voting hearths and one delegate. The largest party holds the chair. The sitting chair wins a tie.
+
+- Feeding and protecting a ward reduce want and fear without spending a commission. These services reset after a vote. At five in either measure the district records a crisis.
+- The four commissions each term let you construct lasting works, help a tradition win hearths or secure pledges. A pledge holds even when local loyalties change. You can also lobby with testimony at the Road Meeting.
+- **Read district rolls** to see the expected change if you vote now. Neighboring delegates, local campaigns, hardship, schools and laws all influence the next count. The strongest party can gain two hearths when its local volunteers have both fed and protected the ward.
+- Vote only when ready. New laws apply before the districts change. The six questions return in order, so you can replace a law later. A tie leaves the previous law in place. Each pilgrimage can add one lasting rider under **Inspect votes and lobby**.
+
+## Connections
+
+A religion founded at [the Division](shrine.md) can stand as a fifth party. A local house helps it spread. Walking the hospice roads also supplies testimony in the Hall of Faces.
+
+Other deeds make a difference on the road. For instance, [work on the drowned railway](deep.md) can change a district forecast and open new readings of old mine stories. [The Hundredweight](gaol.md) and [the Ninth Daughter](silk.md) offer evidence along the Forty-four Steps. High Lore or Focus also lets you compare records without strain. Check the Long ward for errands along your route.
+
+## Spoilers
+
+A companion who reaches the end for the first time gives two sheets. Two researched stops bring three lights. Cold Hearths gives an extra commission starting next term. Winter Burials makes ordinary escorts free of material cost. Walking all six can qualify you for the witness seat.
+
+For Hess, visit the Green for a wage statement or organize the other servants. Either route opens a joint lease. The Orchard of Plenty also qualifies you. For the Black Wednesday inquiry, get two statements among the pass, court, ferry and ledger. Bring Ellen’s account from the court and two others to keep an independent hearing. The tailor’s brother in Lorn is available before you read the names or try another voice.
+
+After six votes, return to the Long ward to decide representation for people without hearths. A guardian gives two rations per vote. The lodgers can break ties according to the preference of wards at three or more want. They require Hess’s case, schools or local deeds in four wards, and no unanswered complaints. The rotating seat lets you cast a deciding vote. It requires the watch inquiry, combined Heart and Lore 7 or all six roads, and settled complaints if you have had crises.
+
+Paying for a pledge or injuring a collector leaves a complaint in **Your own account**. Answer with restitution or a day of public testimony. Neither erases the record.

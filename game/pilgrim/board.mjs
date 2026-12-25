@@ -133,7 +133,7 @@ export function nextTerm(c) {
   }
   f.term++
   f.shifts=4+Number(law(f,'fund'))+Number(c.done('pilgrim:hearth'))
-  f.leaflet=false;f.bench=[];f.floor=-1;f.motion=-1
+  f.leaflet=false;f.floor=-1;f.motion=-1
   if(!riot.length)c.mark('quiet','Brought all eight wards through a quiet term')
   if(places.every(k=>f.towns[k].want<=1&&f.towns[k].fear<=1))c.mark('enough','Left no ward in serious want or fear')
   c.log((flipped.length?'Seats changed · '+flipped.join(', ')+'.':'The same eight delegates come up the road.')+' '+(riot.length?'Reports of hunger or violence · '+riot.join(', ')+'. See the roll before the next vote.':'No district reports an eviction or empty poor box.')+' You have '+f.shifts+' commissions this term.')
