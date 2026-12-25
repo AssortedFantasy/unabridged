@@ -187,6 +187,7 @@ export default {
   journal(c){
     const f=c.f
     if(!c.done('wyrm:hatch'))return
+    if(f.witness&&!f.delivered&&f.root.king)return 'Carry the letter from Dun Spear back through the bone door in the dragon’s den on the Pale Reach.'+(f.age<3?' Grow to Whitehorn first.':'')
     if(!places[c.at]&&f.root.egg===2)return
     return (places[c.at]?'':'Touch the egg at the Pale Reach. ')+progress(f)+(f.stage===3&&f.age>=3&&f.root.egg!==2?' Behind the bone door something is breathing.':'')
   },

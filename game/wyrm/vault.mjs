@@ -22,16 +22,17 @@ const memories={
     can:f=>f.build.archive||f.cubs.length||f.war.pair,token:[0,2,0]
   }
 }
+function deliver(c){
+  c.f.delivered=true
+  c.log('You remember the letter. At the smell of the wax on the seal he breaks into a run. The two of them are already together when you look round, passing the letter back and forth unopened.')
+  c.give('wyrmRing')
+}
 function done(c,id,outcome,title,text){
   const f=c.f
   c.log(text);f.root[id]=outcome;f.chamber=''
   c.xp('lore',2);tale(c,'vault'+id,title)
 
-  if(id==='king'&&f.witness){
-    f.delivered=true
-    c.log('You remember the letter. At the smell of the wax on the seal he breaks into a run. The two of them are already together when you look round, passing the letter back and forth unopened.')
-    c.give('wyrmRing')
-  }
+  if(id==='king'&&f.witness)deliver(c)
 }
 const full=f=>Object.keys(memories).every(k=>f.root[k])
 export function rootScene(f){
@@ -66,6 +67,10 @@ export function vault(c,add){
     return
   }
   if(!id){
+    if(r.king&&f.witness&&!f.delivered)add('letter','Carry the letter to the first king',{group:'The lungs of the world',hint:r.king==='speaker'?'Follow the sound of his voice.':'Look for his bare footprints in the garden.'},()=>{
+      c.log(r.king==='speaker'?'His seat is empty. From under the bench comes a small impatient cough. He is down on his hands and knees looking for a lost sixpence.':'The boot prints end at the threshold. You go barefoot yourself, the better to feel for the places where the grass is still warm.')
+      deliver(c)
+    })
     for(const [k,m] of Object.entries(memories))if(!r[k])add('room'+k,m.title,{group:'The lungs of the world',hint:m.reason+' Alternatively leave '+price(m.token)+' at the threshold.',disabled:m.can(f)||r['paid'+k]?'':need(f,m.token)},()=>{
       if(!m.can(f)&&!r['paid'+k]){pay(f,m.token);r['paid'+k]=true}
       f.chamber=k;c.log(m.room)

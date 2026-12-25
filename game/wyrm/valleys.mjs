@@ -13,14 +13,16 @@ const warning=[
   'The grey whales are coming through the pass tonight. Your glacier lies across the old route to their calving grounds.'
 ]
 const menace=f=>(f.season+1)%3
+const protection=(f,i)=>f.villages[i].ward?'watch posted':f.songs.oath?'guarded by law':f.post===i?'guarded by crest':''
 const policy=v=>v.status==='wild'?'independent':(v.status==='friend'?'ally':'subject')+' · '+loads[v.tax]
 const brief=(f,i)=>{
   const v=f.villages[i]
-  return countries[i]+' · '+policy(v)+'. Houses '+v.size+'/5 · fear '+v.fear+'/5'+(v.ward?' · guarded':menace(f)===i?' · exposed':'')+'.'
+  const guard=protection(f,i)
+  return countries[i]+' · '+policy(v)+'. Houses '+v.size+'/5 · fear '+v.fear+'/5'+(guard?' · '+guard:menace(f)===i?' · exposed':'')+'.'
 }
 function forecast(f,i){
   const v=f.villages[i],ally=v.status==='friend',owned=v.status!=='wild'
-  const attack=menace(f)===i&&!v.ward&&f.post!==i&&!f.songs.oath
+  const attack=menace(f)===i&&!protection(f,i)
   const strain=Number(v.tax===2)
   let size=clamp(v.size+(v.tax===0||v.tax===1&&ally?1:0)-strain-(attack?2:0))
   let fear=clamp(v.fear+2*strain+Number(attack)-Number(v.tax===0)-Number(v.ward)-Number(f.root.calf==='shore'&&i>0))
@@ -62,7 +64,7 @@ export function gather(c){
 }
 function ally(c,i,title,text){
   const f=c.f,v=f.villages[i],first=!f.stories[i]
-  v.status='friend';v.tax=1;v.year=-1;v.size=max(3,v.size);v.fear=0
+  v.status='friend';v.tax=1;v.size=max(3,v.size);v.fear=0
   c.log(text+' '+countries[i]+' agrees to a tithe. You can change it at will.')
   f.stories[i]=true
   if(first){
@@ -196,12 +198,12 @@ export function villages(c,add){
       pay(f,cost);ally(c,i,'','The old promises hold. At your approach the children remember the games their elders taught them.')
     },need(f,cost))
   }
-  if(v.status==='wild')act('threaten','Demand their submission','Set a tithe. Take 2 treasure now. +2 fear.',()=>{
+  if(v.status==='wild')act('threaten','Demand their submission','Set a tithe. Take '+(f.build.brand?4:2)+' treasure now. +2 fear.',()=>{
     v.status='subject';v.tax=1;v.fear=clamp(v.fear+2)
     f.gold[i]+=f.build.brand?4:2
     c.log('Your voice comes out very deep and low. From every house a small procession begins to climb the hill. At the foot of it one little figure turns round to look you in the eye.')
     tale(c,'rule','Made your first subjects')
-  })
+  },v.size?'':'Rebuild a house first. There is no one left to pay.')
   else for(const [j,n] of loads.entries())if(v.tax!==j){
     act('tax'+j,n,[ 'Suspend tribute. −1 fear and restore a house.','Take a regular share. Allies can still grow.','Double the take. Lose one house and gain 2 fear.'][j],()=>{
       v.tax=j

@@ -128,7 +128,7 @@ function simulate(f,move){
   if(blow&&move!=='breathe'&&move!=='signal'){
     if(d.id==='mill')blow--
     if(f.build.spurs)blow++
-    if(f.crest==='pit'&&q.y===0)blow+=2
+    if(f.crest==='pit'&&q.ty===0)blow+=2
   }
   const land=push>q.ty
   if(land){
@@ -160,10 +160,12 @@ function simulate(f,move){
 }
 const read=d=>'Gap '+d.x+' · levels '+d.y+' / '+d.ty+' · air '+d.air
 const available=(f,id)=>f.age>=foes[id].age&&(id!=='crown'||f.root.gate&&!f.root.peace&&!f.war.crown)
+// A saved trail can outlive a reign or a treaty. Recheck it on return.
+const quarry=f=>f.pick&&available(f,f.pick)?foes[f.pick]:null
 export function battleScene(f){
   const d=f.duel
   if(!d){
-    const a=foes[f.pick]
+    const a=quarry(f)
     return a?a.name+' · '+a.life+' blood. '+a.trait+'\n\n'+a.intro:'Choose a quarry. First victories leave a carving and a trophy. Later hunts earn half as much, rounded up.'
   }
   const e=intent[next(d)],seq=plans(d)
@@ -172,8 +174,8 @@ export function battleScene(f){
 export function sky(c,add){
   const f=c.f,d=f.duel
   if(!d){
-    if(f.pick){
-      const e=foes[f.pick]
+    const e=quarry(f)
+    if(e){
       add('attack','Take the air',{group:'Hunt',hint:'14 rounds. Losing costs 3 health outside the dream. You can withdraw without injury.'},()=>{
         f.duel=launch(f);f.duel.sky=weather(c,'frost');c.log('A downward stroke and the ground parts company with your feet. '+e.intro)
       })

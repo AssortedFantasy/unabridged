@@ -27,10 +27,10 @@ Dun Spear produces crowns, Walking Wood ivory, and the Glacier Fleet lenses. Dem
 
 - Exemption regrows a house and lowers fear by one.
 - A tithe takes one per surviving house up to three. Tithing allies grow a house and pay an extra unit.
-- Stripping takes double the base, costs a house and adds two fear. A raid takes an immediate payment and adds three fear.
+- Stripping takes double the base, costs a house and adds two fear. A raid takes an immediate payment, costs two houses and adds three fear. Each valley can be raided once per winter, even if it changes allegiance.
 - At five fear or zero houses when winter comes, subjects and allies revolt instead of paying. Raise a house with one local treasure to restore two houses and calm two fear. You can restore a broken alliance with one of each treasure.
 
-With heart and speech totalling 3, an open hearing can restore one house and calm two fear once a winter in each valley.
+You need a surviving house to demand submission. With heart and speech totalling 3, an open hearing can restore one house and calm two fear once a winter in each valley.
 
 ### Aerial combat
 
@@ -49,6 +49,8 @@ At the crossing, use the supply or meet the skill requirement to pass. You can a
 ### The Bench and the coils
 
 Listen to a speaker, satisfy one of their claims and ask for a share. Each clan stays friendly when you switch crests. Only the worn crest provides its special benefit. Three allied houses let you propose laws. Each motion needs three qualifying conditions. Move between crests for votes.
+
+The Tar Mothers’ crest adds 2 damage to physical strikes when your quarry is at height 0 after movement. You can strike from one level above. Drive a flier down with Rake, then spring at it while it’s grounded.
 
 In the dancing coils accept an invitation from an ally. Aim exactly one level above or below the partner’s height as requested, including the wind in your calculation. The action labels show final height. Mistakes let you retry. **A completed dance fixes your partner for this reign.**
 
@@ -88,12 +90,12 @@ As an Ancient you can spend a Pearl of succession at the Pale Reach to choose ne
 
 Pay two of each treasure or ally with all five houses. Then choose one route.
 
-- Pass the motion giving the dead a seat. Three votes come from taking the king’s letter or moving his gate, talking to whales and rearing a child. Speaking for the dead at the door ends the possibility of a hunt.
+- Pass the motion giving the dead a seat. Three votes come from taking the king’s letter or moving his gate, talking to whales and rearing a child. Speaking for the dead at the door ends the possibility of a hunt, even if you’ve already tracked the Deathkeeper.
 - Challenge the Deathkeeper on the hunting ledge. Close to contact to avoid her bolt. Guard against the dive, use claws against mirrors and expect her flight to change at half blood.
 
 Both routes open the same rooms. Meet their conditions or pay at the doors. Each meeting has a permanent outcome.
 
-- Let the first king retire for boots and two houses, or invite him to the Bench for a crown each winter. With the letter, either choice delivers it.
+- Let the first king retire for boots and two houses, or invite him to the Bench for a crown each winter. With the letter, either choice delivers it. If you take the commission later, return to the bone door to deliver it and claim the seal.
 - Swim for three lenses, or walk to calm fear in the Wood and Fleet every winter.
 - Turn the compass. Bringing Maud out gives a compass and a meeting at the Pale Reach where the boots can be exchanged for two gems. Leaving her in charge of the inn heals your human body each winter.
 
