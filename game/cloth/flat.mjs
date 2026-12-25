@@ -59,21 +59,30 @@ const tenants=[
 ]
 const wants=goals=>Object.entries(goals).map(([k,n])=>k+(n<0?' ≤ ':' ≥ ')+Math.abs(n)).join(' · ')
 const fits=(totals,goals)=>Object.entries(goals).every(([k,n])=>n<0?totals[scores.indexOf(k)]<=-n:totals[scores.indexOf(k)]>=n)
-export const flatInit=()=>({flat:sites.map(()=>null),site:-1,visit:false,tenants:[],stay:0,cushion:false,housing:'',flatPage:0})
+export const flatInit=()=>({flat:sites.map(()=>null),site:-1,visit:false,tenants:[],stay:0,cushion:false,housing:'',flatPage:0,aim:-1,washed:false})
+function progress(f,totals) {
+  if(!tenants[f.aim])return ''
+  const [name,goals]=tenants[f.aim]
+  const short=Object.fromEntries(Object.entries(goals).filter(([k,n])=>!fits(totals,{[k]:n})))
+  return name+' — '+(Object.keys(short).length?'still needs '+wants(short):'ready to receive')+'.'
+}
 export function flatScene(c) {
   if(c.at!=='clothFlat')return
   const f=c.f
   return sum(room(f))+'. '+f.tenants.length+'/6 households received.'+(f.stay>c.hour?' Room let for '+(f.stay-c.hour)+'h.':'')+
+    (tenants[f.aim]?'\n'+progress(f,room(f)):'')+
     '\n\n'+sites.map(([label],i)=>label+' — '+(f.flat[i]?book[f.flat[i].k].name:'bare')).join(' / ')+
     (f.site>=0?'\n\n'+sites[f.site][2]+' Fits '+sites[f.site][1].split(' ').map(k=>book[k].name.toLowerCase()).join(', ')+'.':'')
 }
-function guests(c,add) {
+function guests(c,add,direct=false) {
   const f=c.f,totals=room(f),act=row(add,'Guest book')
   for(const [i,[name,goals,ask,text]] of tenants.entries())if(!f.tenants.includes(i)) {
     const ok=fits(totals,goals)
-    act('tenant'+i,(ok?'Receive ':'Hear from ')+name,wants(goals)+(ok?'. Let the room for 12 hours.':''),()=>{
-      if(!ok){c.log(ask+' Needs — '+wants(goals)+'.');return}
+    if(direct&&(!ok||i!==f.aim))continue
+    act('tenant'+i,(ok?'Receive ':'Plan for ')+name,wants(goals)+(ok?'. Let the room for 12 hours.':'. Keep their request in view.'),()=>{
+      if(!ok){f.aim=i;f.visit=false;c.log(ask+' Needs — '+wants(goals)+'.');return}
       f.stay=c.hour+12
+      f.aim=-1;f.washed=false
       f.tenants.push(i)
       f.visit=false
       c.give('coin',6+i*2)
@@ -87,23 +96,47 @@ function guests(c,add) {
       if(f.tenants.length===6)c.mark('home','Received six households in the Show Flat')
     },'',ok?1:0)
   }
-  act('leavebook','Return to the room','',()=>{f.visit=false;c.log('You close the book on the pencilled enquiries.')},'',0)
+  if(!direct)act('leavebook','Return to the room','',()=>{f.visit=false;c.log('You close the book on the pencilled enquiries.')},'',0)
+}
+function changes(f,stats) {
+  const after=room(f).map((v,i)=>v+stats[i])
+  return (delta(stats)||'No change')+'. '+progress(f,after)
+}
+function shift(c,add,j) {
+  const f=c.f,there=f.flat[j],act=row(add,'Move furnishings')
+  const accepts=(i,r)=>!r||sites[i][1].split(' ').includes(r.k)
+  for(const [i,here] of f.flat.entries()) {
+    if(i===j||(!there&&!here)||!accepts(i,there)||!accepts(j,here))continue
+    const rearranged=f.flat.slice()
+    rearranged[j]=here;rearranged[i]=there
+    const before=room(f),stats=room({flat:rearranged}).map((v,n)=>v-before[n])
+    const label=there&&here?'Swap with ':there?'Move to ':'Bring from '
+    act('shift'+i,label+sites[i][0],changes(f,stats)+' '+brief(here||there),()=>{
+      f.flat=rearranged;f.site=-1
+      c.log('You move the fittings between '+sites[j][0].toLowerCase()+' and '+sites[i][0].toLowerCase()+'. '+sum(room(f))+'.')
+    })
+  }
 }
 export function flat(c,add) {
   if(c.at!=='clothFlat')return
   const f=c.f,j=f.site
   const act=row(add,'Show flat')
   if(f.stay>c.hour) {
+    if(f.washed){
+      act('waitroom','Wait for the key','Stay ends in '+(f.stay-c.hour)+'h.',()=>c.log('You wait downstairs.'),'',f.stay-c.hour)
+      return
+    }
     act('housekeep','Wash the spare linen','Pass the remaining stay. Receive two clean lengths of cloth.',()=>{
-      c.give('cloth',2)
-      c.log('The last hanging dries in the stairwell. By the time you collect it the key is back on its nail.')
+      c.give('cloth',2);f.washed=true
+      c.log('The last hanging dries in the stairwell. The housekeeper will leave the key on its nail.')
     },'',f.stay-c.hour)
     return
   }
   if(f.visit){guests(c,add);return}
   if(j>=0) {
     act('flatback','View the whole room','',()=>{f.site=-1;c.log('You stand in the doorway to see the whole room at once.')},'',0)
-    if(f.flat[j])act('lift','Pack up '+book[f.flat[j].k].name.toLowerCase(),'Return to inventory. '+brief(f.flat[j]),()=>{
+    shift(c,add,j)
+    if(f.flat[j])act('lift','Pack up '+book[f.flat[j].k].name.toLowerCase(),changes(f,features(f.flat[j],j).map(n=>-n))+' Return to inventory. '+brief(f.flat[j]),()=>{
       own(c,f.flat[j]);f.flat[j]=null;f.site=-1
       c.log('You brush off the dust, fold with the face inwards and put the piece back in your pack.')
     })
@@ -113,7 +146,7 @@ export function flat(c,add) {
       const prev=f.flat[j]
       const stats=features(r,j)
       if(prev)features(prev,j).forEach((v,i)=>stats[i]-=v)
-      put('place'+r.k,'Place '+book[r.k].name.toLowerCase(),(delta(stats)||'No change')+'. '+brief(r),()=>{
+      put('place'+r.k,'Place '+book[r.k].name.toLowerCase(),changes(f,stats)+' '+brief(r),()=>{
         consume(c,r)
         if(prev)own(c,prev)
         f.flat[j]=r
@@ -125,6 +158,7 @@ export function flat(c,add) {
     pager(c,put,'flatPage',p)
     return
   }
+  if(tenants[f.aim])guests(c,add,true)
   sites.forEach(([name,,help],i)=>row(add,'Place furnishings')('site'+i,name,help,()=>{
     f.site=i;f.flatPage=0
     c.log(help)

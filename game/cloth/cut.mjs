@@ -73,6 +73,63 @@ function diagram(r,s) {
   return s.match(new RegExp('.{1,'+r.width+'}','g')).map((line,i)=>(i+1)+' '+line.replaceAll('.','·')).join(' / ')
 }
 const currentCut=f=>f.rolls.find(r=>r.serial===f.cut?.serial)
+function wrongRoll(r,k) {
+  if(!r)return 'Open a length first.'
+  const n=area(book[k].cuts)
+  if(free(r)<n)return 'Need '+n+' free squares.'
+  if(special[k]&&![r.warp,r.weft].includes(special[k]))return 'Use a '+special[k]+' warp or weft.'
+  if(book[k].cuts.some(([w,h])=>w>r.width||h>r.height))return 'Needs a wider or longer roll.'
+  return ''
+}
+// Reuse the chalk, never the old grade or finishes on the source roll. Try
+// translating the whole old diagram before searching for room piece by piece.
+function translate(r,recipe) {
+  if(!recipe.pins||recipe.pins.length!==book[recipe.k].cuts.length)return null
+  const left=Math.min(...recipe.pins.map(p=>p.x)),top=Math.min(...recipe.pins.map(p=>p.y))
+  for(let i=0;i<r.grid.length;i++) {
+    const stack=[]
+    let grid=r.grid
+    for(const pin of recipe.pins) {
+      const x=i%r.width+pin.x-left,y=Math.floor(i/r.width)+pin.y-top
+      if(x+pin.w>r.width||y+pin.h>r.height)break
+      const p={w:pin.w,h:pin.h,i:r.width*y+x,turn:pin.turn}
+      if(!fit(r,grid,p.w,p.h,p.i))break
+      stack.push(p)
+      grid=put(r,grid,p,'#')
+    }
+    if(stack.length===recipe.pins.length)return stack
+  }
+  return null
+}
+function copyCut(c,add,r) {
+  const f=c.f
+  if(!f.recipes.length||!r||f.group)return false
+  const act=row(add,'Cutting ledger')
+  const old=f.recipes
+  if(f.repeats) {
+    act('leaveledger','Close the ledger','Choose a different pattern.',()=>{
+      f.repeats=0
+      c.log('You fold the cover back over the diagrams.')
+    },'',0)
+    if(old.length>6)act('morecuts','Turn the page','Six designs on a page.',()=>{
+      f.repeats=f.repeats===1?2:1
+      c.log('You smooth the fold with the edge of a ruler.')
+    },'',0)
+  } else if(old.length>1)act('choosecopy','Choose a previous cut','Reuse any of the last twelve cuts on this roll.',()=>{
+    f.repeats=1
+    c.log('The old measurements and trim notes are still here. The current fabric determines colour and grade.')
+  },'',0)
+  for(const rec of (f.repeats?old.slice((f.repeats-1)*6,f.repeats*6):old.slice(0,1))) {
+    act('repeat'+rec.k,'Mark another '+book[rec.k].name.toLowerCase(),rec.fit+' fit · '+edges[rec.edge][0]+'. Reuse the layout or refit to this length. Review before sewing.',()=>{
+      const x={k:rec.k,serial:r.serial,stack:[],turn:false,fit:rec.fit,edge:rec.edge,step:'',places:0}
+      const same=translate(r,rec),stack=same||lay(r,x)
+      if(!stack) {c.log('The cutter cannot fit the old paper to this piece. Try another length or place the panels by hand. Nothing has been cut.');return}
+      x.stack=stack;f.cut=x;f.repeats=0
+      c.log((same?'The original chalk plan fits.':'The cutter has rearranged the pieces to suit the new cloth.')+' Check the grade and cost before putting the shears in.')
+    },wrongRoll(r,rec.k),0)
+  }
+  return !!f.repeats
+}
 function openCategory(c,add,r) {
   const f=c.f
   if(!f.group) {
@@ -83,10 +140,7 @@ function openCategory(c,add,r) {
   }
   const choose=row(add,groups[f.group])
   for(const [k,p] of Object.entries(book))if(p.group===f.group) {
-    const size=area(p.cuts)
-    let reason=!r?'Open a length first.':free(r)<size?'Need '+size+' free squares.':''
-    if(!reason&&special[k]&&![r.warp,r.weft].includes(special[k]))reason='Use a '+special[k]+' warp or weft.'
-    if(!reason&&p.cuts.some(([w,h])=>w>r.width||h>r.height))reason='Needs a wider or longer roll.'
+    const reason=wrongRoll(r,k)
     choose('cut'+k,p.name,list(p.cuts)+' · '+p.style+(p.slot?' · '+describe(p.traits):' · furnishing'),()=>{
       f.cut={k,serial:r.serial,stack:[],turn:false,fit:'easy',edge:'plain',step:'',places:0}
       f.group=''
@@ -143,6 +197,11 @@ function finish(c,x,r,send=false) {
   if(f.shop)f.shop.trained=null
   r.grid=preview(r,x.stack).replace(/[0-9]/g,'#')
   if(!free(r))takeRoll(f,r)
+  const previous=f.recipes.findIndex(n=>n.k===x.k)
+  if(previous>=0)f.recipes.splice(previous,1)
+  const pins=x.stack.map(({w,h,i,turn})=>({w,h,turn,x:i%r.width,y:Math.floor(i/r.width)}))
+  f.recipes.unshift({...record,pins})
+  if(f.recipes.length>12)f.recipes.pop()
   if(send) {
     f.cut=null;f.group='';f.rollMenu=''
     return record
@@ -154,10 +213,6 @@ function finish(c,x,r,send=false) {
   if(f.collections.length===7)c.mark('cuts','Cut all seven regional styles')
   if(f.number===1)c.mark('needle','Finished a first piece in Brackenford')
   if(record.grade===4)c.mark('master','Made a fourth-grade piece')
-  const previous=f.recipes.findIndex(n=>n.k===x.k)
-  if(previous>=0)f.recipes.splice(previous,1)
-  f.recipes.unshift({...record})
-  if(f.recipes.length>12)f.recipes.pop()
   f.cut=null;f.group='';f.rollMenu=''
   c.xp('craft',2)
   c.log('The first cut is the longest. You work the curves in short bites, close the last seam and press it open under a hot iron. '+brief(record)+'. '+
@@ -203,6 +258,7 @@ export function cut(c,add) {
   const f=c.f,x=f.cut,r=x?currentCut(f):current(f)
   if(!x) {
     if(rolls(c,add))return
+    if(copyCut(c,add,r))return
     if(!f.rollMenu)openCategory(c,add,r)
     return
   }

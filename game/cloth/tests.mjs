@@ -21,6 +21,8 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'two chalk plans on one square',steps:[quick,a('@clothYard','@market','buy:oil','buy:oil','@clothYard','@clothCut'),sew('head','Cap','fit','fitclose','edge','edgewax'),a('repeatCap','sew')],check:c=>c.count('clothCap')===2&&c.f.labels.clothCap.every(x=>x.fit==='close'&&x.edge==='wax')&&!c.has('oil')&&c.f.rolls[0].grid.split('.').length===5},
+ {name:'move a curtain directly and follow a guest request',steps:[flat,a('site0','shift7','site1','shift7','guest','tenant1','site1','lift','tenant1','housekeep')],check:c=>c.f.tenants.includes(1)&&c.f.labels.clothCurtain[0].number===1&&c.f.aim===-1},
  {name:'Lis sees her own seam',steps:[['path:past','path:pastcell'],stairs,'cloth:rate',send,'cloth:false',a('@clothCut','@clothYard','@market','fair','sellCap')],check:c=>c.f.shop.barred.includes('market')&&c.done('cloth:cutter')},
  {name:'a closed ring',steps:[['path:past','path:pastfield'],stairs,'cloth:picket',send,'cloth:skim'],check:c=>c.done('cloth:picket')&&c.f.labels.clothCap[0].mark==='Lis'},
  {name:'the buyer takes the key',steps:[['path:past','path:pastcell','path:trainguile','path:takebarter'],stairs,'cloth:rate',send,'cloth:corner'],check:c=>c.done('cloth:corner')},

@@ -58,7 +58,7 @@ export default {
     clothTailor:{name:'Sisters’ Fitting Room',links:['clothYard','clothCut'],desc:'The mirror came from a house clearance. An old man’s name and the sum of his debts are written in pencil on the back.'},
     clothRoad:{name:'The Packet Room',links:['clothYard'],desc:'Letters from the factors are sorted by road and threaded on strings. A cart stands in the alley with its wheels off for repair.'}
   },
-  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[]}),
+  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[],repeats:0}),
   actions(c,add) {
     if(c.at==='clothYard') {
       const act=row(add,'Draper’s Yard')

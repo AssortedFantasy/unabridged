@@ -44,9 +44,13 @@ After your first cut, visit a cloth counter in one of 23 markets. Inspect local 
 
 Sell work with two local points to gain acquaintance. Wear two tailored articles to model one at the counter, or just one at acquaintance three. A combined grade, local and social score of six launches a fashion there and in two connected towns. The premium lasts at least two days. Study extends it. The counter accepts a new showing after 24 hours.
 
+**Repeat work** in the Cutting Room. Mark another of your last cut in one action or choose from twelve distinct cuts. The cutter tries to slide the original chalk diagram into the space remaining, then searches for another layout. Check fabric, grade, fit and edges before sewing. You pay for trim on each copy.
+
 ## The Show Flat
 
-Try furniture at eight positions. Each placement previews the change to light, privacy, warmth, quiet and washability. Remove or exchange it whenever the room is vacant. Check the guest book for exact limits. Each household pays once and stays twelve hours. Washing spare linen passes the remaining time. Privacy and warmth of two each let you sleep there in three hours when vacant.
+Try furniture at eight positions. Each placement previews the change to light, privacy, warmth, quiet and washability. Select either position to move or swap compatible pieces in one hour when vacant. Choose **Plan for** in the guest book to preview remaining needs after each proposed move. Receive that household directly from the room when ready.
+
+Each household pays once and stays twelve hours. Washing spare linen passes the remaining time. Privacy and warmth of two each let you sleep there in three hours when vacant.
 
 ## Connections
 
