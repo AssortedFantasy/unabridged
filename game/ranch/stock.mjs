@@ -1,3 +1,5 @@
+import {first as welcome,friend} from './person.mjs'
+import {shortcut,yieldAt} from './round.mjs'
 import {breeds,capacity,occupied,stock,room,traits,fields,statNames,fmt,describe,chosen,busy,rank,ready,clamp,go,page,tagged} from './base.mjs'
 
 export const starters=['red','tinder','hill','bell','apple','snow','grey']
@@ -17,6 +19,7 @@ export function animalScene(c){
 }
 export function roster(c,add){
   const f=c.f
+  shortcut(c,add)
   f.herd.forEach((a,i)=>add('see'+a.id,a.name+' · '+breeds[a.breed].name,{group:i<8?'Near byre':'Far byre',hours:0,hint:fields[a.land]+' · '+band(a)+' · '+a.bag+' collections · '+(f.use===a.id?'Assigned. ':'')+fmt(a)},()=>{
     f.pick=a.id;go(c,'animal',breeds[a.breed].text)
   }))
@@ -131,9 +134,7 @@ function stud(c,add,a,b){
   }
 }
 function collect(c,add,a,b){
-  const key=b.goods[a.care%b.goods.length],id='ranch'+key
-  const milk=key==='Milk'||key==='Cream'
-  const n=1+Number(traits(a)[1]>=4)+Number(a.shape===6&&a.trust>=4)+Number(milk&&c.wears('ranchMilkCan')||key==='Fleece'&&c.state.bag.clothShears>0)
+  const {key,id,n}=yieldAt(c,a,a.care)
   add('take','Gather '+n+' '+c.item(id).name,{disabled:!ready(a)?'Needs adult stock in good condition.':!a.bag?'Feed on a booked watch first.':'',hint:'One collection. '+(b.goods.length>1?'Next comes '+c.item('ranch'+b.goods[(a.care+1)%b.goods.length]).name+'.':'')},()=>{
     a.bag--;a.care++;c.give(id,n);c.xp('wild')
     c.log(a.name+' · '+({
@@ -188,4 +189,3 @@ export function animal(c,add){
   if(f.tab!=='animal')page(c,add,'animal','Return to '+a.name,'','Records')
   page(c,add,'herd','All stock','','Records')
 }
-import {first as welcome,friend} from './person.mjs'

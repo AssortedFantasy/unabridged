@@ -12,12 +12,13 @@ import {agents,tradeScene,waybill} from './ranch/roads.mjs'
 import {signs,signsScene} from './ranch/wild.mjs'
 import {ring,ringScene,letters} from './ranch/ring.mjs'
 import {keeper} from './ranch/person.mjs'
+import {dairyScene,collectStores,rounds,roster as markRoster} from './ranch/round.mjs'
 
 function init(){
   return {started:false,tab:'',serial:0,use:0,pick:0,herd:[],lines:[],fields:makeFields(),land:0,homes:0,
     bias:0,watch:0,manger:2,muck:0,report:'',loft:false,byre:false,reserve:true,
     salePage:0,traded:{},work:{},lots:{},prices:{},cheese:0,tan:0,
-    drawn:{},lent:-7,pickups:{},kept:{},prizes:[],round:null}
+    drawn:{},lent:-7,pickups:{},kept:{},prizes:[],round:null,parlour:{},only:null,circuits:0,tallied:0,cover:null}
 }
 function scene(c){
   if(c.at!=='ranchYard')return c.f.started?(tradeScene(c)||signsScene(c)):undefined
@@ -29,7 +30,8 @@ function scene(c){
     herd:f.herd.map(brief).join('\n')||'The stalls are empty. Buy an animal at the yard sale.',
     stock:'The yard also keeps a book of places further afield. Read the stud book for other breeds.'
   }[f.tab]||(['animal','move','sell','stud','school'].includes(f.tab)?animalScene(c):['field','fields'].includes(f.tab)?fieldScene(c):'')
-  return [top,detail,tradeScene(c),works.includes(f.tab)?shopScene(c):'',signsScene(c),f.tab==='ring'?ringScene(c):''].filter(Boolean).join('\n\n')
+  return [top,detail,tradeScene(c),works.includes(f.tab)?shopScene(c):'',signsScene(c),f.tab==='ring'?ringScene(c):'',
+    ['rounds','roster'].includes(f.tab)?dairyScene(c):''].filter(Boolean).join('\n\n')
 }
 function actions(c,add){
   const f=c.f
@@ -44,6 +46,8 @@ function actions(c,add){
   if(!f.started)return own(c,add,true)
   if(!f.tab){
     page(c,add,'herd','Stock book','Gather products, care, training, breeding and sale.')
+    page(c,add,'rounds','Working round','Gather many collections together. Mark a list or arrange relief.')
+    collectStores(c,add)
     page(c,add,'fields','Pastures','Watch nights, mowing, drainage, feed and manure.')
     page(c,add,'stock','Yard sale','Animals, stud register and extra stalls.')
     page(c,add,'workshop','Workshop and dairy','Process farm goods, raise fish or fit out a team.')
@@ -62,6 +66,8 @@ function actions(c,add){
   else if(f.tab==='field')fieldActions(c,add)
   else if(f.tab==='stock')own(c,add)
   else if(f.tab==='herd')roster(c,add)
+  else if(f.tab==='rounds')rounds(c,add)
+  else if(f.tab==='roster')markRoster(c,add)
   else if(works.includes(f.tab))workshop(c,add)
   else if(f.tab==='signs')signs(c,add)
   else if(f.tab==='ring')ring(c,add)
@@ -79,6 +85,6 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.started)return [waybill(c),f.watch?'Cross Sticks · '+f.watch+' booked nights. '+f.manger+' reserve feeds.':''].filter(Boolean).join(' ')||undefined
+    if(f.started)return [waybill(c),f.watch?'Cross Sticks · '+f.watch+' booked nights. '+f.manger+' reserve feeds.':'',Object.keys(f.parlour).length&&!f.watch?'Collect the night hand’s baskets at Cross Sticks.':''].filter(Boolean).join(' ')||undefined
   }
 }

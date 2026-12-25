@@ -73,11 +73,11 @@ function sales(c,add){
   const xs=Object.keys(c.state.bag).filter(k=>Object.hasOwn(items,k)&&category(k)&&!c.wears(k))
   const n=f.salePage>=xs.length?0:f.salePage
   for(const k of xs.slice(n,n+7)){
-    const pay=buyer(c,k)
-    add('trade'+k,c.item(k).name+' · '+pay+' coin',{cost:{[k]:1},hours:0,group:'Unworn wares',hint:titles[category(k)]+'. Each sale lowers the local offer for this group by two until tomorrow.'},()=>{
+    const unit=buyer(c,k)
+    const sale=(lots,pay)=>{
       if(f.prices[c.at]?.day!==c.day)f.prices[c.at]={day:c.day,sold:{}}
       const sold=f.prices[c.at].sold,key=category(k)
-      sold[key]=(sold[key]||0)+1;c.give('coin',pay)
+      sold[key]=(sold[key]||0)+lots;c.give('coin',pay)
       const [at,wants,text]=fair(c)
       if(at===c.at&&key===wants){
         f.traded[at]=true;c.log(text+' '+pay+' coin.')
@@ -85,7 +85,14 @@ function sales(c,add){
           c.give('gem',3);c.log('The last fairwoman counts back eight stops on a string. At every other knot there’s a hard blue chip. Three of them come off whole.')
         }
       }else c.log('You shake on '+pay+' coin. The buyer rubs a little chalk off the bottom figure on the door.')
-    })
+    }
+    add('trade'+k,c.item(k).name+' · '+unit+' coin',{cost:{[k]:1},hours:0,group:'Unworn wares',hint:titles[category(k)]+'. Each sale lowers the local offer for this group by two until tomorrow.'},()=>sale(1,unit))
+    if(c.count(k)>=3&&!c.item(k).slot){
+      const lots=Math.min(5+c.trait('haul'),c.count(k))
+      let total=0
+      for(let i=0;i<lots;i++)total+=Math.max(1,unit-i*2)
+      add('bundle'+k,'Sell '+lots+' '+c.item(k).name+' · '+total+' coin',{cost:{[k]:lots},hours:0,group:'Cart lots',hint:'Paid at the same falling rate as selling one by one. Carry five plus Haul.'},()=>sale(lots,total))
+    }
   }
   if(xs.length>7)add('nextsale','More wares',{group:'Unworn wares',hours:0},()=>{f.salePage=n+7>=xs.length?0:n+7;c.log('You untie the next bundle.')})
   add('prices','Read the fair circuit',{hours:0,hint:whereFair(c)},()=>{

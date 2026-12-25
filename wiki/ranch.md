@@ -24,11 +24,19 @@ A mother at condition 4 can borrow a sire from a registered line. Select a trait
 
 A pregnancy reserves one stall. Six initial stalls expand to sixteen with the hayloft and far byre. Sale, slaughter and sponsorship are permanent. The stud book keeps your registered lines.
 
+### Working rounds
+
+**Working round** lets you collect from a whole herd in one action. Select a field or mark individual animals. The list follows them if you move them. One pass takes the next collection from every fit adult on the list. Gather all clears every ready collection in order. Review the total and time before starting. Craft and Focus 5, Heart and Speech 6, and Haul 3 each speed up the work. Wild and Speed 4 eliminate time between gates.
+
+Sponsor a family to hire overnight cover on a booked watch. Pay one coin per night up front. After feeding, the night hand makes a single pass with ordinary tools, rotating through the selected adults. More sponsored homes, Heart and Speech increase the number of animals covered. Hiring fixes the list for that watch. Pick up the baskets at the farm, including refunds for idle or cancelled nights.
+
 ### Taking animals on the road
 
 **Assign the halter**, then equip the **Stock farm halter** in Mount. The stock book lists the current animal’s bonuses. Muscle adds carrying capacity. A riding animal’s Foot adds speed. Nerve 5 gives Heart, trust 5 gives Wild and a show winner adds 3 maximum health. Young, sick or exhausted stock give no bonuses.
 
 **Stock agents** in settlements sell local breeds and buy unworn farm goods. Each sale lowers that buyer’s offer for the group by two until midnight. Check the fair circuit for a five-coin premium. Fairs move every two days and repeat every sixteen. Use an assigned animal for draft work, such as ore haulage at the Copper Delve or pulling a flower boat in Stillwater. One job per stop per day costs one condition.
+
+With three or more of an ordinary product, sell a cart lot in one action. You can carry five plus Haul. The quote includes the same price drops as separate sales.
 
 Take a waybill with a fit animal. Capacity starts with Muscle plus half your Haul. Travel to the loading point, open Stock agents, load and bring the same animal to the destination. The clock starts after loading. Late loads pay half. In bad weather hire porters or aim for Nerve plus half your combined Heart and Speech of at least 5. A fourth distinct route earns the Drover’s warrant, three extra coins per delivery and an empty cart home from agents. Hand on a waybill to cancel it without pay.
 

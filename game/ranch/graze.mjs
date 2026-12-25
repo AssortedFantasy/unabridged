@@ -1,4 +1,5 @@
 import {weather} from '../weather/climate.mjs'
+import {coverDawn,handBack} from './round.mjs'
 import {breeds,fields,traits,load,stock,clamp,tagged,rank,ready,go} from './base.mjs'
 
 export const makeFields=()=>fields.map((_,i)=>({grass:[14,11,10,9][i],wet:[2,3,1,2][i],soil:2,fence:false,shelter:false,ditch:false,seed:false}))
@@ -93,6 +94,7 @@ function midnight(c,h){
   if(f.pond)f.pond.water=clamp(f.pond.water+(wet>=2?1:-1),0,5)
   f.report='Night '+(h/24)+' · '+manure+' fed, '+failed+' short. '+used+' stored feeds used. '+f.herd.filter(a=>a.ail).length+' needing care.'
   if(failed)f.watch=0
+  coverDawn(c)
   if(f.watch===0&&failed)c.log('A short ration at Cross Sticks. '+f.report+' The men stop the watch and take the stock back under cover.')
   if(f.watch===0&&!failed&&c.at==='ranchYard')c.log('The last watch comes in. '+f.report)
 }
@@ -116,7 +118,7 @@ export function fieldScene(c){
 export function fieldsMenu(c,add){
   const f=c.f
   for(let i=0;i<4;i++)add('field'+i,fields[i],{hours:0,group:'Fields',hint:summary(c,i)},()=>{f.land=i;go(c,'field',fieldWords[i])})
-  if(f.watch)add('stop','Stop the watch',{hours:0,hint:'Freeze grass and stock until you restart.'},()=>{f.watch=0;c.log('The keeper closes the book over a blade of grass. Your neighbours will see to the stock.')})
+  if(f.watch)add('stop','Stop the watch',{hours:0,hint:'Freeze grass and stock. Unworked cover is refunded in the dairy.'},()=>{f.watch=0;handBack(f);c.log('The keeper closes the book over a blade of grass. Your neighbours will see to the stock.')})
   else for(const n of [1,3,7,14])add('watch'+n,'Book '+n+(n===1?' night':' nights'),{hours:0,group:'Night watch',hint:'Until the next '+n+' midnights, even away. No money or bag supplies taken.'},()=>{
     f.watch=n;c.log('A red mark against each date on the slate. The first hand will come to work tonight.')
   })
