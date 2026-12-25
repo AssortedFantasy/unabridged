@@ -61,7 +61,7 @@ export function scene(c) {
   if(f.fed)return 'The whole company has gone down inside Bram. He is breathing through his mouth in little gasps like a new fish.'
   if(!a)return 'Four people under napkins, four courses. The cook in the long white apron has whispered to you that one of them always lies. The others always tell the truth.'
   return 'Aunt Butter always lies. Surgeon, pig and Bram tell the truth. Each sits once. The dishes must go to these four in that order.\n'+a.clues.slice(0,a.hear).map(clue).join('\n')+
-    '\n\n'+(a.hear<a.clues.length?'Hear more by raising the cloth with a gull, then reading the steam with rain. ':'All the evidence is in. ')+
+    '\n\n'+(a.hear<a.clues.length?'Read all the remaining statements in the steam with rain.'+(a.cloth?' ':' A gull can lift the cloth for two more. '):'All the evidence is in. ')+
     (a.served.length?a.served.map((s,i)=>roles[i]+' at '+seats[s]).join(' · ')+'. ':'')+
     (a.served.length===4?'Lift the napkins to check.':'Next — '+dishes[a.served.length]+' for '+roles[a.served.length]+'.')+
     (a.notes?'\nPossible seatings for your evidence and plates — '+count(a)+'.':'')
@@ -110,8 +110,9 @@ export function actions(c,add) {
     })
   }
   if(!a.voice&&(c.rank('heart')>=3||c.trait('speech')>=2||c.wears('dmTongue')||c.done('grief:wake')))pick('voice','Ask what they would like for their birthdays','Hear Bram’s childhood voice. Reveal his seat and the remaining statements.',()=>{
-    a.voice=true;a.hear=a.clues.length
+    a.voice=true
     a.clues.push([-1,a.order.indexOf(3),3,true])
+    a.hear=a.clues.length
     c.log('Three people tell you what they want to have. One, speaking into the stiff linen, tells you who he wants to come. “Not for long. Just till I can remember what her voice sounded like.”')
   })
   if(!a.guess&&c.rank('lore')>=3&&a.hear>=a.clues.length)pick('margins','Read the annotations on the portrait','Identify the liar from an old census of the dead.',()=>{

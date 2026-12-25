@@ -1,6 +1,7 @@
 // Use the evidence spoken at dinner to find a compatible seating.
 // No state changes or jumps. Symbols in capitals are beats, @ is travel.
 import {top} from './thread.mjs'
+import {lend} from './held.mjs'
 const steps=(...chunks)=>chunks.flat(Infinity).flatMap(row=>typeof row==='function'?row:row.split(/\s+/).filter(Boolean).flatMap(x=>
   x.startsWith('@')?'go:'+x.slice(1):x==='rest'||x.includes(':')?x:/^[RGDT]+$/.test(x)?[...x].map(k=>'dream:beat'+k):'dream:'+x))
 const road='@green @woods @fell @sky @clock @veil @dmHouse'
@@ -26,6 +27,16 @@ const meet='RGTD fifth invite giveR giveT giveD giveG propose'
 const all=[road,rack,'send GTD keepR wake',kite,'touch RTD keepG wake',dinner,'books RGD keepT wake',house,'lease RGT keepD wake']
 const town='map readPlan penR plot0 plot1 plot2 penD plot6 plot7 plot8 penT plot4 penG plot3 plot5 charter epilogue close'
 export default [
+  {name:'The last word at dinner',steps:steps('path:past path:pastcourt',road,'visitT TTT dine voice'),check:c=>{
+    const a=top(c.f).table
+    return a.voice&&a.hear===a.clues.length&&a.clues[a.hear-1][1]===a.order.indexOf(3)
+  }},
+  {name:'A day taken back stays home',steps:steps('path:past path:pastmill',road,'visitT lend wake echo keepDay returnDay visitG'),check:c=>{
+    let offered=false
+    lend(c,()=>{offered=true})
+    return !offered&&!top(c.f).borrowed
+  }},
+  {name:'Race your shadow',steps:steps(road,kite,'touch open hold steep skim rise hold plunge hold purse open hold steep skim rise hold plunge skim purse'),check:c=>c.f.oldBest[6]===12&&c.f.openCourse.best[6]===13&&c.f.record===1&&c.count('coin')===16},
   {name:'The old vice',steps:steps('path:past path:pastmill',road,'visitT lend granny smile wake echo returnDay'),check:c=>c.f.gifts.T&&c.f.returned&&c.has('dmIvory')},
   {name:'The atlas',steps:steps('path:past path:pastchart',road,'visitG lend wake echo keepDay visitT RDR underD breakIn chalk towash draw tohall getwax jump'),check:c=>top(c.f).room==='wash'&&top(c.f).hand==='wax'},
   {name:'Mrs Batt’s glass',steps:steps(road,'visitT GTD keepR wake visitD RGT keepD wake bench sewdmLoop wear:dmLoop visitR route tow tow tow dispatch wake'),check:c=>c.f.posted&&c.wears('dmLoop')},

@@ -60,7 +60,9 @@ For Tam’s buttercup, feel along the whale and eat the nail with the tooth law.
 
 The flags show allowed heights after applying your move and the wind. Starting at 3, **hold, skim, climb one, hold, plunge, hold, plunge** gets you home in 12 beats against 14. For Tam’s letter, stop just after the fourth gate, the blue lantern. Make a door law or break a gull law and catch the handkerchief. Pattern changes cost no race time.
 
-Give the girl the finish for a route from the Blue Stair to the exchange that costs a gull feather per trip. Land together to teach flying at the Velvet Border. Return to race new courses for one purse per day.
+Give the girl the finish for a route from the Blue Stair to the exchange that costs a gull feather per trip. Land together to teach flying at the Velvet Border.
+
+The open race changes each day. Set down and try again to race your fastest flight gate by gate. Touch the post to claim four coin for a tie and one more per beat ahead, up to eight coin. You can retry before collecting. Only the first purse of the day pays. The old route keeps its own best time and pays no purse.
 
 ### Bram’s dinner
 

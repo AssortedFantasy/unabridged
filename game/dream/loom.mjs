@@ -60,10 +60,11 @@ function run(trace) {
 function hint(f,id) {
   const next=(top(f).trace+id).slice(-4)
   if(run(next)===3) return 'Set this layer’s law. '+laws[id]+'.'
+  if(f.hand)return run(next)===2?'One more for “'+laws[id]+'”.':'Another beat on the stairs.'
   const open=mirror(next)
   if(open) return guest(f).includes(open)?'Dream down into '+names[open]+'’s night.':'That sleeper is already here.'
   const hole=missing(next)
-  if(hole) return 'Bring back '+figure[hole]+'.'+(unique(next)===4&&count(f)>=2?' Open the fifth bed.':'')
+  if(hole) return (f.carry===hole?'Already keeping '+figure[hole]+'.':f.carry?'Swap '+figure[f.carry]+' for '+figure[hole]+'.':'Bring back '+figure[hole]+'.')+(unique(next)===4&&count(f)>=2&&!f.nights.some(n=>n.id==='X')?' Open the fifth bed.':'')
   return run(next)===2?'One more for “'+laws[id]+'”.':'Another beat in the pattern.'
 }
 function write(c,id,quick=false){
@@ -81,6 +82,7 @@ function write(c,id,quick=false){
   } else {
     const open=mirror(t),hole=missing(t)
     c.log(weather[id][run(t)-1])
+    if(f.hand)return
     if(open&&guest(f).includes(open)) c.log('Between the two images you catch sight of '+names[open]+' asleep. You can follow them in. Your current law will hold there too.')
     if(hole&&!f.carry)c.log('Something missing can be brought back. You could keep the '+figure[hole]+' for the morning.')
     if(count(f)>=2&&unique(t)===4&&!f.nights.some(n=>n.id==='X'))c.log('Four corners to hold up a bed. A pair of brown eyes opens in the middle.')

@@ -18,7 +18,7 @@ const touch={
 }
 export function lend(c,add){
   const f=c.f,n=top(f)
-  if(!days[c.past]||f.loan||f.hand||n.id==='X')return
+  if(!days[c.past]||f.loan||f.returned||f.hand||n.id==='X')return
   const [law,day,story]=days[c.past]
   add('lend','Lend '+names[n.id]+' a day of your life',{hours:0,group:'The exchange',hint:'Give them '+day+'. Keep “'+spell(law)+'” in their layer and deeper. Only one sleeper can take it. They’ll remember.'},()=>{
     f.loan={past:c.past,id:n.id}
