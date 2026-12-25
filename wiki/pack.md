@@ -10,7 +10,7 @@ Breath counts towards hold. Short by one or two points, you can still catch the 
 
 Watch alarm. At three, the target hold rises by one. At the quarry’s limit it flees. Wind turns after each approach. Rush can swing into the wind for free. Roll in wet peat before starting for one less alarm per approach. A hunting partner can flank once, closing two lengths without using breath.
 
-Equip for Stealth 2 to start hidden, Sight 2 to hold a favourable wind through the first move, or Speed 2 for an extra breath. Hill boots give Speed while equipped. Binding them at the fold consumes the boots and gives Iron heel for the rest of that wolf’s life.
+Equip for Stealth 2 to start hidden, Sight 2 to hold a favourable wind through the first move, or Speed 2 for an extra breath. Hill boots give Speed and protect you from traps and palisades while equipped. Binding them at the fold consumes the boots. Iron heel keeps the protection and starts you one length closer for the rest of that wolf’s life.
 
 Kill the same species twice in succession and your wolf develops a taste for it. That gives three extra hold against that prey and costs one against others. Fast at the den to clear the preference or develop a new one.
 
@@ -26,7 +26,7 @@ The den shows the effects of your current hunting trade. There are other uses fo
 
 At the den, **Read the season ahead** previews the next raid and the meat bill. Only running into the next season advances the wheel. It costs six hours outside. Every two signed hills save one meat, and an unguarded hill normally loses one mark each turn. Set the den on a threatened hill for three extra defence and to preserve its marks.
 
-Give a wolf the requested gift. Hunt together or share meat to raise bond. After a successful catch the partner rests until fed or the season turns. At bond two, trade secrets. At three, braid shadows to choose a co-parent.
+Give a wolf the requested gift. Hunt together or share meat to raise bond. Mother Latch doubles the marks you lay together, including marks from catches and the atlas. After a successful catch the partner rests until fed or the season turns. At bond two, trade secrets. At three, braid shadows to choose a co-parent.
 
 Calling a pup costs three meat. A pup grows in two fed seasons. After the first, teach the wall game or let the next catch teach a gift. A bell lets the pup forget it. A lean season stalls growth and costs friends one bond.
 

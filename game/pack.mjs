@@ -50,6 +50,7 @@ const children=['Whistle','Wool','Milk Tooth','Linden','Riddle','The Little Mayo
 const size = f=>f.hills.filter(h=>h.mark>0).length
 const help = f=>f.side===null?null:f.kin[f.side]
 const has = (f,k)=> f.gifts.includes(k) || (help(f)?.bond>0 && help(f).gift===k)
+const shod = c=>has(c.f,'shoe')||c.wears('packBoots')
 const ready = f=>f.kin.filter(v=>v.bond>0).length
 const title = f=>year[f.turn%4]+' · year '+(1+Math.floor(f.turn/4))
 const load = f=>Math.max(0,1+ready(f)+Number(!!f.cub)-Math.floor(size(f)/2)-(f.end==='law'?1:0))
@@ -174,7 +175,6 @@ function result(c,spared){
     const v=help(f)
     v.bond=Math.min(3,v.bond+1); v.tired=true
     c.log(v.name+' touches a nose to yours and drops back to sleep. Bond '+v.bond+'/3.')
-    f.side=null
   }
   if(spared){
     c.log({
@@ -213,6 +213,8 @@ function result(c,spared){
     hill.traced=true;sign(f,(f.i+1)%6);flag(c)
     c.log('The line of the chase carries your scent over the next ridge. You have signed '+lands[(f.i+1)%6][0]+'.')
   }
+  // Mother Latch signs the kill with you, including a surveyor's second hill.
+  f.side=null
   if(f.cub && !f.cub.lesson && f.cub.age>=1){
     f.cub.lesson=({hare:'soft',fish:'ear',deer:'lungs',ram:'throat',rider:'shoe',ghost:'ear',sow:'jaw',hart:'jaw',grouse:'soft'})[id]
     c.log(f.cub.name+' has been watching from a rock. First lesson · '+giftName[f.cub.lesson]+'.')
@@ -316,10 +318,11 @@ function run(c,add){
   if(h.mark>0&&f.guard!==i) add('guard','Set the den here',{group,hours:2,hint:'Defend this hill at +3 and preserve its marks next season. Replaces the previous guard.'+(c.job==='ward'?' The shield line adds one defence everywhere.':'')},()=>{
     f.guard=i; f.shield=c.job==='ward'; c.log('First you carry the sleeping skins. Then the bones. Finally you bury a cracked cup where you will know to find it in the dark.')
   })
-  if(!h.helped&&f.end!=='empty') add('help','Spring the iron jaws',{group, hint:'Recover iron. '+(!has(f,'shoe')?'Lose 3 health. ':'')+(!f.end?'Gain a favour at the fold. ':'')+'Once here each season.',
-    disabled:reason(!has(f,'shoe')&&c.hp<=3,'Recover health or wear hill boots.')},()=>{
+  const trapDamage=shod(c)?0:Math.max(0,3-Math.max(0,Math.floor(c.trait('guard'))))
+  if(!h.helped&&f.end!=='empty') add('help','Spring the iron jaws',{group, hint:'Recover iron. '+(trapDamage?'Lose '+trapDamage+' health. ':'')+(!f.end?'Gain a favour at the fold. ':'')+'Once here each season.',
+    disabled:reason(c.hp<=trapDamage,'Recover health or wear hill boots.')},()=>{
     h.helped=true; c.give('iron')
-    if(!has(f,'shoe')){ c.hurt(3); c.log('The teeth close early, costing 3 health.') }
+    if(trapDamage){ c.hurt(3); c.log('The teeth close early, costing '+trapDamage+' health.') }
     if(!f.end)f.favour++
     c.log('There is a sheepdog in the trap. The moment he is free he tries to round you up. He will be home by dusk.')
   })
@@ -505,7 +508,7 @@ function fold(c,add){
       hint:c.job==='join'?'Lift out two stockades without injury. +2 feud.':'Destroy one stockade. +2 feud. Lose 4 health unless guile 3 or wearing hill boots.'},()=>{
       const n=Math.min(f.forts,c.job==='join'?2:1)
       f.forts-=n; feud(c,2); c.give('wood',2*n)
-      if(c.job!=='join'&&!has(f,'shoe')&&c.rank('guile')<3){ c.hurt(4); c.log('A quarrel catches you in the heel.') }
+      if(c.job!=='join'&&!shod(c)&&c.rank('guile')<3){ c.hurt(4); c.log('A quarrel catches you in the heel.') }
       c.log('The sound of the last post splitting wakes every dog on the hillside.')
     })
     if(f.feud>=3)add('ransom','Buy back the ear box',{group,cost:{coin:c.job==='barter'?2:6},hint:'Reduce feud by two and recover a memory.'},()=>{
@@ -632,7 +635,7 @@ export default {
     packBell:{name:'Ewe bell',tags:'metal bronze bell',value:4,desc:'A loose bronze tongue. Mother Latch at Houndfell collects them.'},
     packAntler:{name:'Antler of Houndfell',tags:'bone antler relic',value:30,slot:'hand',traits:{might:3,spirit:2},desc:'A walking stick a mile long. Plant it on Houndfell to reach the Blue Stair.'},
     packPelt:{name:'Fell hide',tags:'leather fur hide',value:4,desc:'Makes hill boots at the rib den. Trade at Mallow End.'},
-    packBoots:{name:'Hill boots',tags:'leather garment',value:8,slot:'feet',traits:{speed:2,warmth:1},desc:'Wear as gear, or bind permanently to a wolf at the fold for Iron heel.'},
+    packBoots:{name:'Hill boots',tags:'leather garment',value:8,slot:'feet',traits:{speed:2,warmth:1},desc:'Wear to protect your heels from traps and palisades. Bind to a wolf at the fold for the same protection and a shorter chase.'},
     packWing:{name:'Grouse quill',tags:'feather quill',value:2,desc:'A brown flight feather striped at the tip. Useful in the garden.'},
     packCord:{name:'Trout’s wrist cord',tags:'charm',slot:'charm',traits:{sight:2,speech:1},value:10,desc:'One strand for each way through the water.'},
     packBiltong:{name:'Smoked venison',tags:'food meat',value:4,desc:'Chew on the road for 7 health.'}
@@ -687,6 +690,10 @@ export default {
     if(c.at==='packFold')fold(c,add)
   },
   tests:[
+    {name:'Two voices across the ridge',steps:['path:past','path:pastchart',start,path('hills hill2 trailram pad pad bite home circle kin2 gift pair hills hill0 trailhare flank bite')],
+      check:c=>c.f.hills[0].mark===2&&c.f.hills[1].mark===2&&c.f.side===null&&c.f.kin[2].tired},
+    {name:'Boots before binding',steps:[start,ram,path('hills hill2 help home sew @wear:packBoots @rest hills hill3 help home fold pull')],
+      check:c=>c.hp===c.maxHp&&c.wears('packBoots')&&!c.f.gifts.includes('shoe')},
     {name:'The last ewe',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,ram,path('fold pull pull empty pick climb fast wheel turn')],check:c=>c.done('pack:empty')&&c.f.hills[2].stock===1&&!c.f.taste},
     {name:'Stored on the bone',steps:['path:past','path:pastfield','path:trainwild','path:takebear',start,fish,path('wheel turn')],check:c=>c.f.fat===2&&c.count('packMeat')===4},
     {name:'A repeated angle',steps:['path:past','path:pastchart',start,path('hills hill0 trailhare contour bite')],check:c=>c.f.hills[1].mark===1},
