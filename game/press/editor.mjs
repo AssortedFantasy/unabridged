@@ -1,6 +1,8 @@
 // Editorial model. Issues are immutable snapshots for the archive. A legal
 // supplement stays separate so that one can reread the article as first printed.
 import {leads} from './notes.mjs'
+import {carriers,special,damages,accepts} from './war.mjs'
+import {approach,arrival} from './company.mjs'
 import {wards,files,wires} from './copy.mjs'
 
 export const office='pressRoom'
@@ -66,11 +68,16 @@ const connected=(f,k)=>stories.filter(s=>files[s].evidence.includes(k)).map(s=>f
 
 export function record(c,k){
   const f=c.f, note=leads[k]
+  const terms=approach(c,k)
+  if(terms){
+    if(terms.mode==='ally')f.shelter.push(k)
+    c.log(terms.words+'\n\n'+terms.hint)
+  }
   f.know.push(k)
   if(f.trail===k)f.trail=''
   c.xp(witness(k)?'heart':'lore')
   const tips=names.filter(t=>leads[t][2].split(' ').includes(k)&&trail(f,t))
-  const warning=witness(k)?'\n\nOff the record. If named without protection, '+witness(k)[0]+' will be '+witness(k)[2]+'.':''
+  const warning=witness(k)&&!f.shelter.includes(k)?'\n\nOff the record. If named without protection, '+witness(k)[0]+' will be '+witness(k)[2]+'.':''
   c.log(note[4]+warning+'\n\nFiled under “'+connected(f,k)+'”.'+(tips.length?' Leads — '+tips.map(t=>formatTrail(c,t)).join(' • '):''))
 }
 export function field(c,add){
@@ -78,15 +85,16 @@ export function field(c,add){
   for(const k of names){
     const [at,title]=leads[k]
     if(at!==c.at||!trail(f,k))continue
-    const free=c.done(updates[c.at]||'press:none')
-    add('ask'+k,title,{group:'Little Gull · '+connected(f,k),hours:free?0:1,hint:'Gather a '+(witness(k)?'confidential account.':'new exhibit.')+(free?' Your earlier work here gets you straight in.':'')},()=>record(c,k))
+    const free=c.done(updates[c.at]||'press:none')||k==='order'&&c.past==='siege'
+    const terms=approach(c,k)
+    add('ask'+k,title,{group:'Little Gull · '+connected(f,k),hours:terms.hours??(free?0:1),hint:terms.hint||'Gather a '+(witness(k)?'confidential account.':'new exhibit.')+(free?' Your earlier work here gets you straight in.':'')},()=>record(c,k))
   }
 }
 const printer=f=>f.burn.includes('partner')&&!f.mended.includes('partner')
-const reach=e=>[...new Set([files[e.story].ward,e.route,e.wire?dispatch(e.wire)[1]:-1])].filter(i=>i>=0)
-const affected=e=>e.run==='extra'?districts:reach(e)
+const reach=(f,e)=>[...new Set([files[e.story].ward,e.route,e.wire?dispatch(e.wire)[1]:-1,...(e.outlets??carriers(f))])].filter(i=>i>=0)
+const affected=(f,e)=>e.run==='extra'?districts:reach(f,e)
 const result=(f,e,success)=>{
-  const a=affected(e)
+  const a=affected(f,e)
   return f.seats.map((x,i)=>{
     if(!a.includes(i)||!e.angle)return x
     const n=success?1+(e.run==='hand'&&i===e.route?1:0):1
@@ -95,8 +103,8 @@ const result=(f,e,success)=>{
 }
 export const mandate=f=>f.seats.filter(x=>x>=0).length
 export const leaning=seats=>seats.map((x,i)=>beat(i)+' '+(x>0?'+':'')+x).join(' · ')
-const baseFare=(f,e)=>4+f.trust+(e.wire?3:0)+(e.run==='extra'?4:0)-(f.law.land==='deeds'?2:0)
-const cost=e=>e.run==='hand'?{coin:2}:e.run==='extra'?{ink:1,cloth:1}:{}
+const baseFare=(c,e)=>4+c.f.trust+(e.wire?(c.past==='court'?5:3):0)+(e.run==='extra'?4:0)-(c.f.law.land==='deeds'?2:0)-damages(c.f)
+const cost=(c,e)=>e.run==='hand'?{coin:c.past==='chart'?1:2}:e.run==='extra'?{ink:1,cloth:1}:{}
 const copyLine=(f,e,k)=>{
   const w=witness(k)
   const by=w?(e.mask?(e.translation===k?'Certified translation · name withheld':'From a confidential source'):w[0]+', '+w[1]):notebook(k)
@@ -160,7 +168,8 @@ export function tick(c,from,to){
 
 function print(c){
   const f=c.f, e=f.draft
-  const fare=baseFare(f,e)
+  e.outlets=carriers(f)
+  const fare=baseFare(c,e)
   e.number=ordinal(f)
   e.state='out'
   e.late=[]
@@ -209,7 +218,7 @@ function dispute(c,add){
 }
 function shelter(c,k){
   const f=c.f
-  const discount=c.rank('heart')>=3||c.done('heist:mercy')||c.done('bar:counsel')
+  const discount=c.past==='field'||c.rank('heart')>=3||c.done('heist:mercy')||c.done('bar:counsel')
   return discount?3:6
 }
 function protection(c,add,k){
@@ -312,7 +321,7 @@ export function pages(c,add){
       menu(add,'wire'+m,h,'Dispatches',()=>{
         d.wire=m
         desk(c,'layout',h+'\n\n'+t)
-      },'Also send to '+beat(i)+'. Earn 3 more coin.')
+      },'Also send to '+beat(i)+'. Earn '+(c.past==='court'?5:3)+' more coin.')
     })
   }
   if(f.tab==='layout')layout(c,add,d)
@@ -321,6 +330,19 @@ export function pages(c,add){
 function layout(c,add,d){
   const f=c.f,s=d.story,j=files[s],reason=shortage(f,d)
   const proof='Choose up to three exhibits', news='At the stone'
+  // Select the shortest safe proof without touching the headline, press run,
+  // dispatch, route or decision to publish. Prefer the requested headline's
+  // source. A cooperating local paper can corroborate a confidential account.
+  const found=ready(f,s),key=basis(s,d.angle)
+  const signed=found.find(k=>witness(k)&&(d.translation===k||accepts(f,k)))
+  const selection=[...new Set([key,signed,...found.filter(k=>!witness(k)),...found].filter(k=>found.includes(k)))].slice(0,signed?2:3)
+  const complete={...d,mask:true,copy:selection,translation:signed||''}
+  if((reason||!d.mask)&&!shortage(f,complete)){
+    menu(add,'safecopy','Set a complete anonymous proof',news,()=>{
+      Object.assign(d,complete)
+      c.log('All names withheld. '+(signed?'The second account is certified. ':'')+'\n\n'+edition(f,d))
+    },'Replace the exhibits with '+selection.map(notebook).join(' and ')+'. Keep your headline and delivery choices. Review before printing.')
+  }
   menu(add,'another','Change the front page',news,()=>desk(c,'stories','The original stays on the stone until you choose another file.'))
   menu(add,'preview','Read the proof',news,()=>c.log(edition(f,d)))
   if(onWires(c).length)menu(add,'wire','Choose a dispatch',news,()=>desk(c,'wire','News of your other adventures, ready to run beside the leading article.'))
@@ -345,6 +367,11 @@ function layout(c,add,d){
   }
   for(const k of d.copy.filter(witness)){
     const [name,,risk]=witness(k)
+    if(accepts(f,k)&&d.translation!==k)menu(add,'backer','Ask the independent paper to corroborate',proof,()=>{
+      d.translation=k
+      d.mask=true
+      c.log('A second report, stamped with the seal of a print shop run by its workers. The details agree down to the time of day. Both sources remain unnamed.')
+    },'Two proof for the anonymous testimony.')
     if(c.done('archive:'+tongue[k])&&d.translation!==k)add('translate','Certify an anonymous translation',{group:proof,hours:c.rank('lore')>=5?0:1,
       hint:'Use your interpreter’s certificate. The anonymous account is worth two proof.'},()=>{
       d.translation=k
@@ -354,26 +381,26 @@ function layout(c,add,d){
     menu(add,'mask',d.mask?'Name '+name:'Withhold the name',proof,()=>{
       d.mask=!d.mask
       c.log(d.mask?'The tip of a knife lifts a line out of the block.':copyLine(f,d,k))
-    },d.mask?(d.translation===k?'No extra proof. ':'Gain one proof. ')+'Without advance protection this person will be '+risk+'.':(d.translation===k?'Keep both proof. ':'Lose one proof. ')+'Keep your source safe.')
+    },d.mask?(d.translation===k?'No extra proof. ':'Gain one proof. ')+(f.shelter.includes(k)?'Protected in advance.':'Without advance protection this person will be '+risk+'.'):(d.translation===k?'Keep both proof. ':'Lose one proof. ')+'Keep your source safe.')
     protection(c,add,k)
   }
   const routes='Hawkers'
   for(const i of districts)if(i!==d.route)menu(add,'route'+i,'Send to '+beat(i),routes,()=>{
     d.route=i
     c.log(wards[i][2])
-  },beat(i)+' currently '+f.seats[i]+'. '+(reach({...d,route:-1}).includes(i)?'Already on the list.':'Additional delivery.'))
+  },beat(i)+' currently '+f.seats[i]+'. '+(reach(f,{...d,route:-1}).includes(i)?'Already on the list.':'Additional delivery.'))
   const options={
     local:['Local run','Deliver to your list. No extra cost.'],
-    hand:['Knock on every door','Two coin. Double shift in the hawkers’ ward if upheld.'],
-    extra:['Print a special edition','Ink and cloth. Send to every ward and earn four more coin.']
+    hand:['Knock on every door',(c.past==='chart'?'One coin. ':'Two coin. ')+'Double shift in the hawkers’ ward if upheld.'],
+    extra:['Print a special edition',(f.warEnd==='empire'?'The house pays. ':'Ink and cloth. ')+'Send to every ward and earn four more coin.']
   }
   for(const [id,[label,hint]] of Object.entries(options))if(id!==d.run)menu(add,'run'+id,label,'Print run',()=>{
     d.run=id
     c.log(label+'. '+hint)
   },hint)
-  add('print','Print issue '+ordinal(f),{group:news,hours:2+Number(printer(f)),cost:cost(d),
+  add('print','Print issue '+ordinal(f),{group:news,hours:2+Number(printer(f)),cost:special(f,d)?{}:cost(c,d),
     disabled:d.copy.length?'':'Set at least one exhibit.',
-    hint:'Earn '+baseFare(f,d)+' coin. File closes once printed. '+(reason?'An injunction is certain. You can follow up at the office.':'Ready for release.')},()=>print(c))
+    hint:'Earn '+baseFare(c,d)+' coin. File closes once printed. '+(reason?'An injunction is certain. You can follow up at the office.':'Ready for release.')},()=>print(c))
 }
 export function start(c){
   Object.assign(c.f,{start:true,know:[],tab:'desk',page:0,draft:blank(),trail:'',trust:2,issues:[],
@@ -381,6 +408,7 @@ export function start(c){
   c.give('pressCard')
   c.mark('publisher','Took charge of the Little Gull')
   c.log('“The Sounding is this strip of land and the folk on it,” says Elver. “Plenty of kings up the river. Here we have to elect our own government. Five wards get a seat each. The men and women walk up either side of a line on the wet sand. It remembers every step.”\n\n“Captain Ord and the old rescue service have three. Marin Vetch and the reform fleet have two. We’ve got three editions before Parliament takes the vote. One paper might swing the lot.” She tips out a drawer of good type onto a tray. “It’s yours. I’ve had a bellyful of decisions.”')
+  arrival(c)
   record(c,'sole')
 }
 export function deskScene(c){
@@ -392,11 +420,11 @@ export function deskScene(c){
       'Set '+(d.copy.map(notebook).join(', ')||'nothing yet')+'. Proof '+total(f,d)+'/3. '+(reason?'Injunction if printed — '+reason+'.':'Evidence complete.')+
       (w?' '+(d.mask?'Anonymous.':f.shelter.includes(w)?'Named and protected.':'Name exposed! '+witness(w)[0]+' will be '+witness(w)[2]+'.'):'')+
       (d.wire?' Also running “'+dispatch(d.wire)[2]+'”.':'')+'\n\n'+
-      'Run '+d.run+' to '+affected(d).map(beat).join(', ')+'. '+(d.route>=0?'Hawkers at '+beat(d.route)+'. ':'')+'If upheld — '+leaning(result(f,d,true))+'. '+them
+      'Run '+d.run+' to '+affected(f,d).map(beat).join(', ')+'. '+(d.route>=0?'Hawkers at '+beat(d.route)+'. ':'')+'If upheld — '+leaning(result(f,d,true))+'. '+them
   }
   if(f.tab==='people')return 'Keep names out of print or put money aside before publication. '+(f.shelter.length?'Protected · '+f.shelter.map(k=>witness(k)[0]).join(', ')+'. ':'')+'In need · '+(f.burn.filter(k=>!f.mended.includes(k)).map(k=>witness(k)[0]).join(', ')||'none')+'.'
   if(f.tab==='leads')return 'Follow a lead in person even without tracking it. The reservoir is under the pier at the Lettered Coast. '+names.filter(k=>trail(f,k)).length+' leads open.'
-  if(f.tab==='wire')return 'A dispatch earns three extra coin and delivers the paper to a second district. Each can only run once.'
+  if(f.tab==='wire')return 'A dispatch earns '+(c.past==='court'?5:3)+' extra coin and delivers the paper to another district. Each can only run once.'
   if(f.tab==='stories')return 'Any file with an exhibit is printable once. Collect three proof for a clean run. Your political headline will ask for one particular exhibit among them.'
   const last=pending(f)
   const state=f.dispute?'Injunction · '+(shortage(f,{...last,copy:[...last.copy,...last.late]})||'ready to challenge in court')+'.':

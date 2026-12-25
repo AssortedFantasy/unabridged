@@ -18,12 +18,26 @@ const allBefore=[pair,route('ink'),p('asktide'),route('spire'),p('askstrand'),ro
   p('askdiary'),route('under bone jade'),p('askbank'),route('bone under still ink pressRoom')]
 const report=(s,a)=>[front(s),p(a.split(' ').map(k=>'use'+k).join(' ')),awaitPost]
 const government=[allBefore,report('votes','sole tally mould'),report('flood','tide gear rain'),report('loan','strand bill treaty'),into,p('vote')]
+const launch=[p('war'),{id:'press:mast',answer:'Gravel and Bone'},{id:'press:pen',answer:'Dent'}]
+const take=s=>p('target'+s+' startwar lie lie real lie own')
+const allPapers=[begin,launch,take('jack'),take('lash'),p('targetrise startwar sellout buyrun lie real lie pulp profit inscribe')]
 const complete=[government,room,p('askcellar askpartner'),into,p('askname'),route('ink'),p('down askhorns up asktrack'),route('veil'),p('askvisitor'),
   route('clock brass'),p('asktype askscale'),route('spire free court'),p('askfragment'),route('still'),p('askproof'),route('under'),p('askdiver'),
   route('still ink pressRoom'),report('captain','aide order diary'),report('fleet','bank kin deeds'),report('march','eye rows clock'),
   report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
   'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
 export const tests=[
+  {name:'Print both sides on the last day',steps:[begin,launch,take('jack'),p('targetjack past0 warback targetrise startwar real buyrun real real real free'),take('lash'),p('inscribe lastrivals')],check:c=>c.has('pressVisor')},
+  {name:'Dirty empire',steps:[allPapers,p('lastempire last deskwar'),into,p('asktally'),'go:ink',p('askbath'),room,
+    p('compose filevotes head-1 safecopy runextra print'),'rest'],
+    check:c=>c.f.issues[0].outlets.length===2&&c.done('press:empire')&&c.done('press:votes')&&c.done('press:riot')&&c.f.company==='Gravel and Bone'},
+  {name:'List of targets',steps:[allPapers,p('lastfury')],check:c=>c.done('press:fury')&&c.f.trust===0},
+  {name:'Halt the night work',steps:[allPapers,p('lastquiet deskwar expressrise')],check:c=>c.at==='free'&&c.has('pressRail')},
+  {name:'Another paper confirms the bath story',steps:[begin,launch,p('targetlash startwar noteswar'),
+    route('ink spire'),p('doorlash'),route('ink pressRoom'),p('real buyrun real real real free deskwar'),
+    'go:ink',p('askbath'),room,p('compose filevotes safecopy print'),'rest'],check:c=>c.done('press:votes')&&c.done('press:freelash')&&c.f.issues[0].mask},
+  ...['field','siege'].map(past=>({name:'The same door · '+past,steps:['path:past','path:past'+past,begin,
+    'go:ink',p('askbath'),room,launch,p('targetlash startwar')],check:c=>c.f.divisions.lash.stake===(past==='field'?2:0)&&c.f.shelter.includes('bath')===(past==='field')})),
   {name:'News of the woodcutters',steps:['go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window',
     'go:green','tell','go:market','buy:rope','go:green','go:woods','home',route('fen under still ink pressRoom'),
     p('start letters'),Array(3).fill('rest'),p('newscore_home againnews'),Array(9).fill('rest'),p('reply carry'),

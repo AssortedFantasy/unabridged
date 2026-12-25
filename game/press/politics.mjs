@@ -2,6 +2,7 @@
 // A file can swing a ward even if the party that gained from the story opposes
 // a motion. The governing party changes only on a formal confidence vote.
 import {wards,files} from './copy.mjs'
+import {spoils} from './company.mjs'
 import {bench,vault,office,mandate,leaning,discovered,certified,record} from './editor.mjs'
 
 const party=x=>x>0?'Ord':'Vetch'
@@ -188,6 +189,7 @@ function settlement(c,commune){
     f.vote>0?'Ord takes off his coat to show the seams, each one patched with sailcloth from the lost fleet. He says he will keep faith with the living as long as he can still get it on. The tailor in the gallery begins to laugh. One by one even the members opposite join in.':'Marin Vetch, First Speaker for the Sounding, brings a large green door with her on the morning of the oath. She stands it on its end between the benches and waits for the first person willing to walk through. It is a small boy in one of the Captain’s boots.')+
     '\n\n'+orders[f.law.land].effect+' '+orders[f.law.sile].effect+' '+(f.rescue?f.rescue:orders.close.effect)+
     '\n\nThey return your subscriptions in a velvet bag. The bottom two pieces scratch glass.')
+  spoils(c,commune)
 }
 export function chamberScene(c){
   const f=c.f
