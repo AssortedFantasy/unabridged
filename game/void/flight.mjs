@@ -30,10 +30,20 @@ export function plot(a,b,t) {
   const match = Math.abs(Math.sqrt(2/rb-1/major)-Math.sqrt(1/rb))
   const charge = 1 + Math.ceil(6*(kick+match)) + (opposed ? 3 : 0)
   const error = dt => arc(angle(b,t+dt+hours)-angle(a,t+dt)-180)
+  const trimAt = dt => Math.ceil(Math.max(0,Math.abs(error(dt))-12)/36)
+  const trim=trimAt(0), windows=[]
+  // Keep the first departure at each better price. Direct flight already
+  // beats every future arc needing four or more correction jars.
+  let best=Math.min(4,trim)
   let delay=0
   // 12° sail can absorb half a step of the fastest relative motion.
-  while (Math.abs(error(delay))>12 && delay<576) delay++
-  return {hours,charge,delay,miss:error(0),trim:Math.ceil(Math.max(0,Math.abs(error(0))-12)/36)}
+  while (best>0 && delay<576) {
+    const extra=trimAt(++delay)
+    if(extra>=best)continue
+    best=extra
+    if(extra)windows.push({wait:delay,extra})
+  }
+  return {hours,charge,delay,miss:error(0),trim,windows}
 }
 
 export const shipPlaces = {
@@ -55,11 +65,12 @@ function course(c) {
 }
 function arrive(c,w,mode,bill,elapsed) {
   const f=c.f, old=f.orbit
-  f.orbit=w; f.dest=''; f.fuel-=bill
+  f.orbit=w; f.dest=''; f.windows=''; f.fuel-=bill
   const log = {
     gustFly:'You give the wind its head. It scours the stove clean, whistles out of the roof and sends the house off sideways in an almighty hurry.',
     fly:'You open the stove. A single gold spark jumps the distance between two pins on the map. The house follows it.',
     coast:'You set the alarm. At the appointed hour the kettle starts to sing and the whole house swings out on a long, effortless curve. Halfway there the sun sets under the rug.',
+    trim:'The kettle whistles before the planets line up. You tip a little sunlight into the spout. The whistle drops an octave and the house slips sideways into the departing stream.',
     run:'You break the seals and stand well back. Beds, dishes and anything else without a nail in it pile up in the scullery. When the rush ends you find an egg, intact, in your pocket.'
   }[mode]
   c.log(log+'\n\n'+bodies[w][3]+' '+w+', '+deg(angle(w,c.hour+elapsed))+'.')
@@ -133,11 +144,19 @@ export function flight(c,add) {
   })
   if (f.dest) {
     const b=f.dest, g='Flight to '+b
-    const {hours,charge,delay,trim}=plot(a,b,c.hour)
-    const fly=(id,label,cost,total,hint) => add(id,label+' · '+cost+' jars',{group:g,hours:total,hint,disabled:f.fuel<cost?'Short '+(cost-f.fuel)+' jars':''},()=>arrive(c,b,id,cost,total))
+    const {hours,charge,delay,trim,windows}=plot(a,b,c.hour)
+    const fly=(id,label,cost,total,hint,mode=id) => add(id,label+' · '+cost+' jars',{group:g,hours:total,hint,disabled:cost>cap(f)?'Refit with pressure glass':f.fuel<cost?'Short '+(cost-f.fuel)+' jars':''},()=>arrive(c,b,mode,cost,total))
     if (delay) fly('coast','Wait '+delay+'h and coast',charge,hours+delay,'Wait aboard for alignment and make the transfer in '+hours+'h.')
-    fly('fly',trim?'Correct course and go':'Coast now',charge+trim,hours,'One extra jar per 36° beyond the sail.')
+    fly('fly',trim?'Correct course and go':'Coast now',charge+trim,hours,trim>=4?'Flying direct is faster and costs '+(trim>4?'one jar less.':'the same.'):'One extra jar per 36° beyond the sail.')
     fly('run','Fly direct',charge+4,Math.ceil(hours/3),'Fold the middle third of the arc over the other two.')
+    if(windows.length){
+      const open=f.windows===b
+      add('windows',open?'Close the launch table':'Compare earlier departures',{group:g,hours:0,hint:'Trade a shorter wait for a few extra jars. No time passes until you choose a flight.'},()=>{
+        f.windows=open?'':b
+        c.log(open?'You put the dividers away.':'You mark the hour when each correction drops by one jar. Flight time after launch is '+hours+'h.')
+      })
+      if(open)for(const {wait,extra} of windows)fly('trim'+extra,'Wait '+wait+'h and correct',charge+extra,hours+wait,'Arrive '+(delay-wait)+'h before the uncorrected arc.','trim')
+    }
     if(f.gust){
       const h=Math.ceil(hours/(1+f.gust/2)),bill=charge+Math.max(0,trim-f.gust)
       add('gustFly','Spend '+f.gust+' knots · '+bill+' jars',{hours:h,group:g,hint:'Each knot cancels one jar of correction. Refill above Tot’s range.',disabled:f.fuel<bill?'Short '+(bill-f.fuel)+' jars':''},()=>{
@@ -148,7 +167,7 @@ export function flight(c,add) {
   for (const w of known(f)) if(w!==a && w!==f.dest) {
     const p=plot(a,w,c.hour)
     add('plot'+w,'Plot for '+w,{hours:0,group:'Flight chart',hint:p.hours+'h in flight · '+p.charge+' jars '+(p.delay?'in '+p.delay+'h':'now')},()=>{
-      f.dest=w
+      f.dest=w; f.windows=''
       c.log(course(c))
     })
   }

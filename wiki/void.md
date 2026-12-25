@@ -8,6 +8,8 @@ Take a sighting before your first flight. Watch another star go out from a diffe
 
 Plotting and landing are free. In a coasting transfer the cottage travels halfway around the sun while the destination keeps moving. The chart compares **the planet’s position at arrival** with the end of your arc. Within 12° either way, the sail handles the difference. Otherwise you can wait aboard until the next window, pay extra jars to correct the course or fly direct in about a third of the time. Waiting and flying both advance the [world clock](Rules.md), sometimes by days.
 
+When a long wait and a costly flight both look bad, try **Compare earlier departures**. The table shows the first time each cheaper correction becomes possible. The price and total time include the flight. When a correction costs four extra jars or more, flying direct is faster for the same fuel or less.
+
 Sun jars refill in any orbit. Sunlight works fastest near Cinder. One lamp oil gives up to five jars. Pressure glass increases capacity from nine to fourteen. A walking seed and a piece of cloth triple the rate of solar charging.
 
 To leave an island, return to the landing place and board. **Ring for home** gets you straight back to the Blue Stair for free. The cottage waits at the Arch.
@@ -24,7 +26,7 @@ Read the missing person notice and take a home wick aboard the cottage. The turn
 
 | World | What to try |
 | --- | --- |
-| Cinder | Get the frozen gale at the white wind before touching the bright sea. It also speeds cooling at the dig. Brush to save finds. Steam clears two layers and yields glass but destroys the objects permanently. |
+| Cinder | Get the frozen gale at the white wind before touching the bright sea. It also speeds cooling at the dig. Brush to save finds. Steam clears up to two layers and yields glass but destroys the objects permanently. Check the hint before steaming. It warns when a cut will cost Senn her charter. Come back to the market after deciding the town’s fate. |
 | Lilt | Study all four field notes. A signal names the receiver or result first, then the doer, then the action. The third word sends it. At three swell, wait for the water to go down. |
 | Quince | Collect sleepy pollen in the whisker forest. Each move lands first, then gravity pulls. Both cells count. Grip to cancel a pull, leap to skip a column. Finish with a spare foot and at least one hide. You can retry freely. |
 | Loom | Pause the race to change shifts. While running it advances even if you leave. It stops at unison or when someone passes 24 winters. Rewind to retry. |

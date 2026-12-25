@@ -28,6 +28,14 @@ const count=f=>f.dig.reduce((a,x)=>a+x,0)
 const proofs=f=>new Set(f.finds.map(([a,b])=>layers[a][b][0]))
 const light=f=>f.shade?6:4
 const names=['Shell','Reed','Tin']
+// Preview exactly what could still be saved if every remaining cut were
+// brushed. Show the stakes without identifying objects still underground.
+function loss(f,jet=-1){
+  const eras=f.finds.map(([i,j])=>layers[i][j][0])
+  for(const [i,beds] of layers.entries())for(const [era] of beds.slice(f.dig[i]+(i===jet?2:0)))eras.push(era)
+  const missing=names.find(era=>!eras.includes(era))
+  return missing?'No '+missing+' finds left':eras.length<6?'Only '+eras.length+' finds left':''
+}
 const side=f=>sites.map((s,i)=>s+' '+(f.dig[i]?layers[i].slice(0,f.dig[i]).map(x=>x[0]).join(' / '):'uncut')).join(' · ')
 const held=f=>f.finds.map(([a,b])=>layers[a][b][1]).join(', ')
 function cut(c,i,blast) {
@@ -71,9 +79,16 @@ export default {
   actions(c,add){
     const f=c.f
     if(c.at==='voidRim') {
-      add('soot','Ask the woman about her prints',{hours:0},()=>{
+      if(!f.cinder)add('soot','Ask the woman about her prints',{hours:0},()=>{
         f.soot=true
         c.log('“My name is Senn. I used to be a chimney fire up on the ridge. I came down here to study my ancestors.” She hands you a print. Hot. “Each time we bake a world a little goes up the chimney. We’re that bit. If we could show the town was always occupied, through all three civilisations, we could get a charter. Keep me a find from each, will you? And three others to show we’ve roots.”')
+      })
+      if(f.cinder)add('soot','Find Senn in the market',{hours:0},()=>{
+        c.log({
+          school:'A child runs up to Senn and wipes the sums off her sleeve. “I keep the marks on my back now,” she tells you. “Harder for them to reach.”'+(f.fork?'':' She keeps a tuning fork at the dig in case you need it.'),
+          sell:'Senn is kneeling at the edge of her stall, printing a line of tiny feet in the dust. A man in a fine hat measures each set against his papers. “That province went with the lake,” he says. She brushes the prints away.',
+          ice:'Senn holds the sole of her shoe against the glacier. In the ice opposite her print a second print appears. Very small. She takes off the other shoe.'
+        }[f.cinder])
       })
       const safe=f.mitt||c.trait('fire')>=2
       add('fuse','Catch a drop of the bright sea',{hours:c.rank('craft')>=3?1:3,hint:'Gain pressure glass. A bare hand takes 3 harm. The ice mitt or Fire 2 protects it.'},()=>{
@@ -106,7 +121,9 @@ export default {
         if(d===4)return
         for(const fast of [false,true]){
           const delta=fast||d<2?1:2
-          add((fast?'jet':'dig')+i,(fast?'Steam ':'Brush ')+s+' · +'+delta+' heat',{hours:fast||c.trait('dig')?1:2,group:'Excavation',disabled:f.heat+delta>light(f)?'Cool the tools first':''},()=>cut(c,i,fast))
+          const last=fast&&!f.cinder&&!loss(f)&&loss(f,i)
+          const hint=last?'Permanently rules out Senn’s school. '+last+' after this cut.':fast?'Gain pressure glass. Destroy '+(d===3?'one find.':'two finds.'):'Keep one find.'
+          add((fast?'jet':'dig')+i,(fast?'Steam ':'Brush ')+s+' · +'+delta+' heat',{hours:fast||c.trait('dig')?1:2,group:'Excavation',hint,disabled:f.heat+delta>light(f)?'Cool the tools first':''},()=>cut(c,i,fast))
         }
       })
       if(f.finds.length)add('tray','Examine the finds',{hours:0},()=>{
@@ -140,17 +157,18 @@ export default {
       c.log('“Soft boiled,” says the man. “An entire province, soft boiled.” He is a recording. You can put a hand right through him. In the cup, a castle and a little town with the flags out.\n\nYou wait until he winds down. His apron bears the arms of Saint Orra, back to front. On the reverse you find the first instruction for opening Black. PRESS THE BLUNT END. You copy it into the flight book.')
     })
     else {
-      const resolve=(id,label,hint,disabled,msg,act)=>add(id,label,{hint,disabled},()=>{
+      const resolve=(id,label,hint,disabled,msg,act)=>add(id,label,{hint:'Final. '+hint,disabled},()=>{
         f.cinder=id; act(); c.xp('heart',2)
         c.mark('cinder','Settled the title to the egg works')
         c.log(msg); c.move('voidRim')
       })
-      resolve('school','Endow Senn’s school','Give the collection to the soot folk. Borrow their fork at the dig.',proofs(f).size<3||f.finds.length<6?'Preserve six finds including all three cultures':'','The charter curls a little at the edges when Senn signs it. The first lesson takes place that night. The children call out the names of their three grandmothers until they’re hoarse.',()=>{f.soot=true})
+      resolve('school','Endow Senn’s school','Give the collection to the soot folk. Borrow their fork at the dig.',loss(f)||(proofs(f).size<3||f.finds.length<6?'Preserve six finds including all three cultures':''),'The charter curls a little at the edges when Senn signs it. The first lesson takes place that night. The children call out the names of their three grandmothers until they’re hoarse.',()=>{f.soot=true})
       resolve('sell','Auction the eggs','Take 22 coins. The market will carve them up.','','A fellow with a saw buys the entire lot. You watch him open a world. There is a little hiss as all the weather comes out. The strip with the best fishing goes to the man in the front row.',()=>c.give('coin',22))
       resolve('ice','Turn the glacier into the oven','Seal the worlds in ice. Save a coil of brass and three pieces of pressure glass.','','Frost rimes the man’s moustache. Under a foot of ice his cup stops shaking. You take the scrap from the sluice and come up ahead of a great blue wave.',()=>{c.give('iron',2);c.give('voidGlass',3)})
     }
   },
   tests:[
+    {name:'the last Tin bed',steps:[start('Cinder'),v('go:voidDig jet0 jet2 jet2 dateShell dateReed dateTin down apron ice soot')],check:c=>c.f.cinder==='ice'&&!c.f.soot&&loss(c.f)==='No Tin finds left'},
     {name:'a charter for soot',steps:[start('Cinder'),v('soot go:voidGlacier mitt wind go:voidRim fuse go:voidDig dig0 dig1 dig2 cool dig0 dig1 dig2 cool dig2 dig2 dateTin dateReed dateShell dateShell dateReed dateTin tray down up down apron school go:voidDig fork')],check:c=>c.f.cinder==='school'&&c.has('voidFork')},
     ...['sell','ice'].map(id=>({name:'oven '+id,steps:[start('Cinder'),v('go:voidDig jet2 jet2 dateShell dateReed dateTin down apron '+id+' board tank')],check:c=>c.f.cinder===id&&c.f.tank}))
   ]
