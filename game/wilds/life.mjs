@@ -5,7 +5,7 @@
 // others. No draws from the adventure RNG, no write to another campaign.
 import {sheets} from './low.mjs'
 import {highSheets} from './high.mjs'
-import {weather,seasons} from '../weather/climate.mjs'
+import {weather} from '../weather/climate.mjs'
 export const habitats={
   green:['House margins',4,4,'Crumbs under the stable door, a dark place between two eaves and a little open ground by the pump. A cat has been round before you.'],
   woods:['Old coppice',7,5,'Sun on the cut stools of hazel. In the hollows of the old trees the air has a sweet smell, almost like pears.'],
@@ -109,11 +109,12 @@ export function links(c,k){
   const roots=flora&&Object.values(flora.bank||{}).some(n=>n<3)
   const bank=c.done('flora:common')&&!!flora||q?.habitat||k==='woods'&&c.done('plot:stay')
   const mess=k==='sky'&&c.done('kite:loft')||k==='frost'&&c.done('wyrm:crossing')
-  const human=Number(!!sow)+Number(!!hens)+Number(!!flock)
+  const margin=c.f.shelter&&farm
+  const human=Number(!!sow)+Number(!!hens)+Number(!!flock)+Number(!!margin)
   const threat=Number(!!roots)+Number(!!harm)+Number(!!q?.scars)
   const info=[sow?'planted beds':null,hens?'grain for hens':null,flock?'domestic grazers':null,fish?'released fish':null,
     roots?'exhausted flora':null,harm?'storm displacement':null,q?.scars?'old herd losses':null,bank?'protected margin':null,
-    q?.visits?'travelling herds':null,mess?'safe passage':null].filter(Boolean)
+    q?.visits?'travelling herds':null,mess?'safe passage':null,margin?'Sella’s margin':null].filter(Boolean)
   return {human,threat,bank:Number(!!bank),flock:Number(!!flock),fish:Number(!!fish),pass:Number(!!mess),herd:q||{},info}
 }
 export const level=l=>l.pop.filter(Boolean).length
@@ -129,6 +130,7 @@ export function niche(a,l){
 }
 function daily(c,k,date,near,inputs){
   const f=c.f,l=f.land[k],p=l.pop,w=weather(c,k,date*24-9),night=weather(c,k,date*24-20)
+  if((f.grant==='common'&&l.link)||(f.grant==='warden'&&local[k].every(a=>f.book[a.id]?.study)))l.refuge=true
   const h=inputs,old=level(l),base=habitats[k]
   const wet=Number(w.wet)+Number(night.wet),scorch=w.heat&&!wet,sick=w.storm||night.storm
   const seed=c.state.seed,N=date*1669+lands.indexOf(k)*47
@@ -174,7 +176,7 @@ function daily(c,k,date,near,inputs){
       a.food==='pollen'?Number(w.season==='spring')*2+h.bank:
       predator?Math.min(3,Math.floor(fed[i]/2))+(i===9?h.human:i===7?h.fish:0):0
     const migrants=(linked?1:0)+Number(i===15&&(h.pass||h.herd.birds>=3))
-    const bonus=Number(l.refuge)+Number(l.care>=3)+Number(form===2&&pre>2)+Number(i===0&&h.herd.beetles>=3)
+    const bonus=Number(l.refuge)+Number(l.care>=3)+Number(form===2&&pre>2)+Number(i===0&&h.herd.beetles>=3)+Number(!!f.smallWay&&i<4&&['woods','fen','quay','coast'].includes(k))
     const hunger=Number(predator&&!fed[i]&&i!==9)*3
     const stress=(form===3?0:l.shock)+h.threat+Number(!l.soil)+Math.floor(l.hunt/2)+Number(i===5&&h.herd.wolves>=3)+hunger
     const capacity=clip(fit+surplus+migrants+bonus-stress)
@@ -199,7 +201,7 @@ function daily(c,k,date,near,inputs){
   if(died.length)note.push('Absent · '+died.join(', ')+'.')
   l.rot=clip(carcasses+died.length)
   l.shock=clip(l.shock-1)
-  if(date%3===0||l.refuge)l.hunt=clip(l.hunt-1,5)
+  if(date%3===0||l.refuge||f.warn)l.hunt=clip(l.hunt-1,5)
   l.last='Day '+(date+1)+' · '+w.kind+'. '+(note.join(' ')||'No fresh losses.')+' Richness '+old+' → '+level(l)+'.'
 }
 export function turn(c,date){

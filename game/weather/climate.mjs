@@ -69,6 +69,7 @@ export function spell(c,z,h=c.hour){
   return !a||b&&b.start>a.start?b:a
 }
 export function weather(c,at=c.at,h=c.hour){
+  if(at==='wildsBlind')at=c.state.flags?.wilds?.range||'woods'
   const z=region(at),s=season(c,h),flags=c.state.flags?.weather,seed=c.state.seed>>>0
   if(z==='deep')return {region:z,season:s,kind:'cloud',temp:11,direction:'N',wind:0,rain:false,snow:false,wet:false,storm:false,fog:false,frost:false,heat:false}
   const [,,lag,warm,bias,breeze]=zones[z],hour=(h%24+24)%24

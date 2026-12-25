@@ -1,0 +1,36 @@
+const go=s=>s.split(' ').map(t=>t.startsWith('@')?'go:'+t.slice(1):'wilds:'+t)
+const start=go('@green @woods @wildsHall sign')
+const track=[start,'wear:wildsGlass',go('@woods field findwoods0 follow hide rush study')]
+export const tests=[
+  {name:'A first note',steps:track,check:c=>c.f.book.woods0.study===1},
+]
+// Movement uses the same visible range, concealment and alarm values a player
+// sees. Stop at one for a tag, on top of the track for a portrait.
+const slow=(range=1)=>Array.from({length:(5-range)*2},()=>c=>{
+  if(c.f.track.range<=range)return 'wait'
+  return c.f.track.cover?'wilds:creep':'wilds:hide'
+})
+const note=(id,last='draw leave list')=>[go('find'+id+' follow'),slow(),go('study '+last)]
+const outside=['wear:wildsGlass',go('@woods field')]
+const held=[start,go('park hall'),outside,note('woods0','catch list out @wildsHall park settle')]
+const file=[start,outside,note('woods0'),note('woods1'),note('woods2'),note('woods3'),go('out @wildsHall museum')]
+const place=[go('arrange catalogwoods0 placedraw catalogwoods1 placedraw catalogwoods2 placedraw catalogwoods3 placedraw foyer touring tour inviteblind tour')]
+const lesson=()=>c=>'wilds:answer'+c.f.exam.ids.indexOf(c.f.exam.answer)
+tests.push(
+  {name:'A marked bee',steps:[start,outside,go('findwoods0 follow'),slow(),'wilds:study',{id:'wilds:tag',answer:'Alice'},go('list marked')],check:c=>c.f.book.woods0.name==='Alice'&&c.f.target==='woods0'},
+  {name:'Placement',steps:[held,go('audience welcome pen free0')],check:c=>c.done('wilds:park')&&c.f.releases===1},
+  {name:'The school',steps:[file,place,go('foyer lesson quiz'),lesson(),lesson(),lesson()],check:c=>c.done('wilds:teacher')&&c.f.applause.school===20},
+  {name:'Across the web',steps:[start,outside,go('findwoods0 follow'),slow(),go('study branch')],check:c=>c.f.target!=='woods0'&&Object.keys(c.f.relations).length===1},
+  {name:'Case of the henhouse',steps:[start,go('office fileyard hall'),outside,'wilds:sill',note('woods2'),'wilds:leaf2',note('woods11'),go('sloe out @green field boy out @woods field kin out @wildsHall office fees')],check:c=>c.done('wilds:yard')&&c.has('wildsPelt')},
+  {name:'Growth',steps:[start,'go:woods','go:green','go:market','buy:wood','buy:herb','go:green','go:woods','go:wildsHall',outside,go('ground refuge build makehedge makepool overview counts'),Array(6).fill('rest')],check:c=>c.f.land.woods.cover>=7&&c.f.land.woods.water>=5&&c.f.land.woods.pop.every(n=>n>0)}
+)
+
+const woodCase=[start,go('office filemother hall @woods @fen field leaf2'), 'wear:wildsGlass', note('fen11','tag list otter out @woods @green @market @quay field landing')]
+const cable=[start,go('office filestamp hall @woods @fell field wire leaf2'),'wear:wildsGlass',note('fell11'),go('out @woods @green @market @pass @ruin field endWire out @pass @market @green @woods @wildsHall office alibi')]
+tests.push(
+ {name:'Reading by feel',steps:[file,place,go('foyer arrange catalogwoods0 placestudy catalogwoods1 placestudy catalogwoods2 placestudy catalogwoods3 placestudy foyer touring tour')],check:c=>c.done('wilds:guide')&&c.has('wildsSeal')},
+ {name:'Dry plate',steps:[start,go('shop rent hall'),outside,go('findwoods0 follow'),slow(0),go('study frame lens0 speed0 lamp photo')],check:c=>c.f.book.woods0.plate>=4},
+ {name:'The charge',steps:cable,check:c=>c.done('wilds:stamp')&&c.f.land.fell.refuge},
+ {name:'The mother',steps:[woodCase,note('quay1'),go('pole out @market @green @woods @fen field homeBank out @woods @wildsHall office'),Array(6).fill('rest'),'wilds:visit'],check:c=>c.has('wildsWader')},
+ {name:'Off the books',steps:[start,outside,go('findwoods0 follow'),slow(0),go('study trap list ground clear')],check:c=>c.f.land.woods.hunt>0&&c.f.sales===1&&c.has('wildsDust')}
+)
