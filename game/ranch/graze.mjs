@@ -127,11 +127,17 @@ export function fieldsMenu(c,add){
   add('reserve',f.reserve?'Graze to the roots':'Hold back two grass',{hours:0,group:'Feed',hint:'Leaving two grass protects soil. Off-field rations come from the manger.'},()=>{
     f.reserve=!f.reserve;c.log(f.reserve?'You raise the bottom rail. The sheep grumble about it.':'You let the stock at the short grass.')
   })
-  for(const [k,n] of [['ranchHay',1],['ranchCake',4],['bread',2],['ranchOats',3],['ranchWhey',1],[tagged(c,'vegetable fruit nut seed'),2]]){
-    if(!k||!c.has(k)||k==='ranchOats'&&n===2)continue
+  // Press cake and oats also count as seeds. Only offer each at its
+  // proper rate, and keep looking for an actual garden surplus.
+  const feed={ranchHay:1,ranchCake:4,bread:2,ranchOats:3,ranchWhey:1}
+  const extra=['vegetable','fruit','nut','seed'].flatMap(c.tagged).find(k=>
+    !Object.hasOwn(feed,k)&&!c.item(k).slot&&!c.item(k).tags.some(t=>t==='live'||t==='poison'))
+  if(extra)feed[extra]=2
+  for(const [k,n] of Object.entries(feed)){
+    if(!c.has(k))continue
     const qty=Math.min(5,c.count(k))
-    add('fill'+k,'Store '+qty+' '+c.item(k).name,{hours:0,group:'Feed',cost:{[k]:qty},hint:'Add '+qty*n+' feeds to the shared manger.'},()=>{
-      f.manger+=n*qty;c.log('You rake the new stuff up the front of the trough so the old will come out first.')
+    for(const count of qty===1?[1]:[qty,1])add((count===qty?'fill':'single')+k,'Store '+count+' '+c.item(k).name,{hours:0,group:'Feed',cost:{[k]:count},hint:'Add '+count*n+' feeds to the shared manger.'},()=>{
+      f.manger+=n*count;c.log('You rake the new stuff up the front of the trough so the old will come out first.')
     })
   }
   add('hay','Fork down hay',{group:'Feed',hours:2,hint:'Six armfuls of hay from the common stack.'},()=>{

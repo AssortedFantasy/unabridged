@@ -1,6 +1,14 @@
+import {workshop} from './works.mjs'
 const start=['go:green','go:market','go:pass','go:ranchYard']
 const act=s=>s.split(' ').map(k=>k.includes(':')||k==='rest'||k==='wait'?k:'ranch:'+k)
 export default [
+ {name:'Feed the herd and keep one measure for sowing',steps:[start,act('buyred back work pagefields fillranchCake singleranchOats watch14 pass')],check:c=>c.f.manger===9&&c.count('ranchOats')===1&&c.f.herd[0].days===14},
+ {name:'Press the oats and keep the bread',steps:[start,act('buyred back work pageworkshop pagemeat makeCake')],check:c=>!c.has('ranchOats')&&c.has('bread',2)&&c.has('ranchCake',2)&&c.has('oil')},
+ {name:'A hide only cuts once',steps:[start,act('buyred pagesell cut back pageworkshop pagehides makeRaw makeRaw makeRaw')],check:c=>{
+   let next
+   workshop(c,(id,label,opts)=>{if(id==='makeRaw')next=opts.cost})
+   return c.count('ranchRaw')===9&&!c.has('ranchHide')&&next.ranchHide===1
+ }},
  {name:'Basket refund when the watch ends early',steps:[start,act('buygrey kind kind kind pagesell give back pagestock buysnow back pagefields watch7 back pagerounds cover back pagefields sleep stop back pickup')],check:c=>c.has('ranchEgg')&&c.count('coin')===7&&!c.f.cover},
  {name:'Marked collection leaves other stock alone',steps:[start,act('buybell back pagestock buysnow back pagefields watch3 pass back pagerounds pageroster mark2 pagerounds gatherall back pageagents pagesales bundleranchFleece')],check:c=>!c.has('ranchFleece')&&!c.has('ranchEgg')&&c.f.herd[1].bag===4&&c.f.herd[0].bag===0},
  {name:'Four classes and separate holdings',steps:[start,act('buyred kind kind kind pagering enter0 dop doh dob dot dot dop rest rest rest enter1 dop doh dot dob doh dop rest rest rest enter2 doh doh dop dob dot dob rest rest rest enter3 dop dob doh dot dob doh back letter go:pass go:market buy:ink go:pass go:ranchYard copy interview share')],check:c=>c.has('ranchRosette')&&c.done('ranch:valley')&&c.f.fields.every(p=>p.seed)},

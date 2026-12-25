@@ -11,7 +11,7 @@ Open the **Stock book** to choose an animal. Gather its first product, brush it,
 Neighbours keep your animals safe indefinitely. **Book nights under Pastures** to grow grass, feed the herd, produce more goods and advance pregnancies. Each booked midnight counts even while you’re away. You can work to midnight, pass the entire watch or stop it early.
 
 - The forecast shows grass now, after growth and the amount needed. Young stock and thin animals eat first. By default you leave two grass standing to protect the soil. The rest of the feed comes from the shared manger. You must transfer supplies from your bag yourself.
-- One armful of hay gives one feed. Bread gives two, oats three and press cake four. **Fork down hay** is always available. A mineral lick reduces each mouth’s needs by one for three occupied nights, down to a minimum of one.
+- One armful of hay or sour whey gives one feed. Bread gives two, oats three and press cake four. Store one or up to five at once. A spare vegetable, fruit, nut or seed gives two feeds. **Fork down hay** is always available. A mineral lick reduces each mouth’s needs by one for three occupied nights, down to a minimum of one.
 - A shortage lowers condition and stops the watch. You can always hand feed. An adult needs condition 2 and no ailment to work. Look under its name for treatments.
 - The animal’s home field saves feed and prevents ailments. Away from home, heat on dry ground, deep mud and storms can cause trouble. Keep moisture between 1 and 4. A roof prevents ailments and extra cold-weather feed. Drainage caps moisture at 3. Resting an empty field rebuilds soil.
 - A strong animal or ash yoke speeds mowing and improves the cut. A hayloft keeps rain from spoiling it. Each full feed adds one forkful to the midden, up to 30. Use manure to improve grass or raise mushrooms.
@@ -42,7 +42,7 @@ Take a waybill with a fit animal. Capacity starts with Muscle plus half your Hau
 
 ### Workshop and dairy
 
-Inspect costs before making goods. Some recipes will take substitutes such as a feather, tagged meat or bark from another trade. Craft and Focus totalling 5 cut bench work to an hour. At 8 the first ordinary batch each day yields an extra piece.
+Inspect costs before making goods. Some recipes will take substitutes such as a feather, meat or bark from another trade. The benches skip equipment and poisonous goods. Cut whole hides into thongs or tan them into leather. You can’t work either back into a hide. Craft and Focus totalling 5 cut bench work to an hour. At 8 the first ordinary batch each day yields an extra piece.
 
 - Take milk and two salt. Make curds, then press them. Grey cheese takes eight hours. Wait 24 and supply fungus for a Cellar blue.
 - Steep hide with bark, tannin or wood for six hours. Wait 18 for a second piece of leather. The harness room turns leather and rawhide into working gear.

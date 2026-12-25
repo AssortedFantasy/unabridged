@@ -1,4 +1,4 @@
-import {page,rank,tagged} from './base.mjs'
+import {page,rank} from './base.mjs'
 import {weather} from '../weather/climate.mjs'
 
 // Recipe keys beginning + take a tagged ingredient, with a concrete
@@ -54,11 +54,25 @@ const recipes={
 }
 const titles={dairy:'Dairy',meat:'Kitchen and fat pans',hides:'Harness room',bench:'Horn and hair',cloth:'Wool and wicker'}
 const item=(c,k)=>c.items['ranch'+k]?'ranch'+k:k
+// Tags describe finished goods too. A thong is hide, but cannot be cut
+// into three more thongs or tanned back into full sides of leather.
+const processed=new Set([...Object.values(recipes).flat().map(([k])=>'ranch'+k),
+  'ranchHideRoll','ranchWhey','ranchBlue'])
+function supply(c,tags,fallback,n=1,reserved={}){
+  const eligible=id=>{
+    const i=c.item(id)
+    return c.count(id)>=(reserved[id]||0)+n&&!i.slot&&!i.tags.some(t=>t==='live'||t==='poison')
+  }
+  if(eligible(fallback)&&tags.split(' ').some(t=>c.item(fallback).tags.includes(t)))return fallback
+  return tags.split(' ').flatMap(c.tagged).find(id=>!processed.has(id)&&eligible(id))||fallback
+}
 function cost(c,raw){
   const price={}
-  for(const [k,n] of Object.entries(raw)){
+  // Set aside the fixed requirements before looking up substitutions.
+  for(const [k,n] of Object.entries(raw))if(!k.startsWith('+'))price[item(c,k)]=n
+  for(const [k,n] of Object.entries(raw))if(k.startsWith('+')){
     const [tags,fallback]=k.slice(1).split('/')
-    const id=k.startsWith('+')?tagged(c,tags,fallback):item(c,k)
+    const id=supply(c,tags,fallback,n,price)
     price[id]=(price[id]||0)+n
   }
   return price
@@ -83,7 +97,7 @@ function vats(c,add){
   else{
     const age=c.hour-f.cheese
     for(const blue of [false,true]){
-      const h=blue?24:8,req=blue?{[tagged(c,'fungus','ranchMush')]:1}:{}
+      const h=blue?24:8,req=blue?{[supply(c,'fungus','ranchMush')]:1}:{}
       add(blue?'blue':'grey',blue?'Needle in the blue':'Take a grey wheel',{disabled:age<h?(h-age)+'h to go.':'',cost:req,hint:blue?'Cellar blue. Better for distant buyers.':'Marl grey cheese.'},()=>{
         f.cheese=0;c.give(blue?'ranchBlue':'ranchWheel');c.xp('craft',2)
         c.log(blue?'You cut into the first narrow tunnel and smell the cool damp of the orchard floor.':'A knuckle on the rind gives a short hollow note. Marn lifts the edge, smells it and chalks the date on top.')
@@ -121,7 +135,7 @@ function pond(c,add){
   if(!p.due&&p.fish>=2){
     const water=weather(c,'green')
     const hours=water.frost?24:water.heat?6:12
-    add('pondfood','Feed the perch',{cost:{[tagged(c,'insect grain','bread')]:1},hint:'Grow a brood in '+hours+'h. The pond holds 16 fish.',disabled:p.fish>=16?'Use the net first.':''},()=>{
+    add('pondfood','Feed the perch',{cost:{[supply(c,'insect grain','bread')]:1},hint:'Grow a brood in '+hours+'h. The pond holds 16 fish.',disabled:p.fish>=16?'Use the net first.':''},()=>{
       p.due=c.hour+hours;p.food=true;c.log('The whole surface seems to rise an inch as you throw in the last handful.')
     })
   }else if(p.due){
