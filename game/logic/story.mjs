@@ -36,14 +36,20 @@ export const jobs=f=>Object.keys(services).filter(k=>f.wins[k]).length
 // its actual timetable has worked, even if the locker has since been emptied.
 const served=f=>Object.values(f.posts).filter(p=>p.met||p.earned).length
 export const readyPosts=f=>Object.keys(f.posts).filter(k=>f.posts[k].earned)
-function lineCopy(f,id){
-  const p=factory(f,id)
-  return {id,p,s:rail(p),code:f.s?.strips.map(strip=>strip.slice())??activeStrips(f)}
-}
-function hire(c,id){
+function hire(c,id,saved){
   const f=c.f
-  f.shift=lineCopy(f,id)
-  c.log('On the paid line the first bell rings. The reader holds a copy of today’s tools and strips. Six beats an hour, even when you go above ground.')
+  const p=factory(saved||f,id)
+  const code=(saved?.code||f.s?.strips||activeStrips(f)).map(strip=>strip.slice())
+  f.shift={id,p,s:rail(p),code,charter:!!f.charter}
+  f.shift.due=c.hour+hoursToBell(f.shift)
+  c.log('On the paid line the first bell rings. The reader holds a copy of '+(saved?'the last full order’s':'today’s')+' tools and strips. Six beats an hour, even when you go above ground.')
+}
+// Paid work has no random input. Stop the wait at the same hour the
+// order bell would ring if you stayed away and advanced an hour at a time.
+function hoursToBell(w){
+  const trial=structuredClone(w.s)
+  while(!trial.finished)railStep(trial,w.p,w.code)
+  return Math.ceil((trial.t-w.s.t)/6)
 }
 function settleShift(c){
   const f=c.f,{s,id}=f.shift,o=orders[id]
@@ -60,7 +66,11 @@ function settleShift(c){
     if(count(f.filled)===3) c.mark('works','Kept three short lines in business')
     if(count(f.filled)===count(orders)){ c.mark('master','Filled every book in the order house');c.give('lgHeart') }
   }
-  if(f.charter&&n>=o.need){
+  if(n>=o.need){
+    const {p,code}=f.shift
+    f.orders[id]={tools:p.line.slice(1,-1),pair:p.starts.length>1,rig:p.rig||'',code,n}
+  }
+  if(f.shift.charter&&n>=o.need){
     c.give('coin',3)
     c.log('After wages, three silver remain for the shop that cut the strips.')
   }
@@ -192,7 +202,7 @@ export function lineView(c){
   const w=f.shift
   return [
     'Heads · '+series(f.tools)+'\nCrew · '+names[f.a]+(f.pair?' and '+names[f.b]:' alone')+' · quotas met '+count(f.filled)+'/6',
-    w?[w.p.name+' · '+(w.done?'waiting for collection':Math.ceil((w.s.limit+1-w.s.t)/6)+'h or less to go'),railView(w.s,w.p)].join('\n'):'A shift runs up to ten hours. Every hour buys six beats. Paid work uses your materials. Rehearsals are free.'
+    w?[w.p.name+' · '+(w.done?'waiting for collection':(w.due-c.hour)+'h to go'),railView(w.s,w.p)].join('\n'):'A shift runs up to ten hours. Every hour buys six beats. Paid work uses your materials. Rehearsals are free.'
   ].join('\n\n')
 }
 export function lineHub(c,add,show){
@@ -204,9 +214,14 @@ export function lineHub(c,add,show){
   if(f.invoice) show('receipt','Read the last shift record','Inspect every beat of your last paid shift.',()=>{f.panel='receipt';c.log('The clock has printed an account of the whole shift.')})
   if(w){
     if(w.done) add('settle','Collect '+w.p.name.toLowerCase(),{hours:0,hint:w.s.give+' pieces delivered. Materials already paid for.'},()=>settleShift(c))
-    else add('watch','Stay until shift end',{hours:Math.ceil((w.s.limit+1-w.s.t)/6),hint:'Allow the full time even if they finish early.'},()=>c.log('Tay turns a lamp down on the wheel shed. You watch the patterns come and go.'))
+    else add('watch','Stay until shift end',{hours:w.due-c.hour,hint:'Wait until the order bell rings.'},()=>c.log('Tay turns a lamp down on the wheel shed. You watch the patterns come and go.'))
   }
-  for(const [id,o] of Object.entries(orders)) show('order'+id,(f.filled[id]?'Repeat · ':'Rehearse · ')+o.name,series(o.recipe)+' · quota '+o.need+'/4. '+o.desc,()=>{
+  if(!w)for(const [id,saved] of Object.entries(f.orders)){
+    const o=orders[id]
+    add('repeat'+id,'Repeat '+o.name.toLowerCase()+' · '+saved.n+'/4',{hours:0,cost:o.fee,group:'Paid repeats',
+      hint:'Start a paid shift with the last crew, tools, fitting and strips that met quota. Keeps your current setup. '+saved.n*o.rate+' × '+c.item(o.result).name+'.'},()=>hire(c,id,saved))
+  }
+  for(const [id,o] of Object.entries(orders)) show('order'+id,'Rehearse · '+o.name+(f.filled[id]?' · filled':''),series(o.recipe)+' · quota '+o.need+'/4. '+o.desc,()=>{
     f.site='factory'; f.id=id; f.s=null;c.log(o.desc)
   },'','Order book')
 }

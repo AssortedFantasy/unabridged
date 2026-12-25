@@ -25,6 +25,8 @@ Arrange five tool heads on the Short Line by swapping pairs. **Fit** does one op
 
 A paid shift charges the listed materials immediately and copies the strips and layout on the bench. After Wool tries a job, the shift uses Wool’s strip for A. Rewind first to use your own. You can leave, practice or edit while it works. Six beats pass per hour, up to ten hours. Collect the order back at the Short Line. Each finished piece pays, even below quota. The first full order of each kind earns five more silver.
 
+**Stay until shift end** waits only until the bell rings. Collect a shift that meets quota to unlock a paid repeat for that order. Repeats use fresh materials and the last successful crew, tools, fitting and strips. Your current practice setup stays intact.
+
 On Eight Doors Lane, rehearse a client’s request. A passing strip and a pocket dial let you place a runner at the client’s address. A changed schedule can require a repair. The reader rewinds any practice run for that client when the news arrives. Pass the updated rehearsal, then refit the runner for free. Its locker holds three daily payments.
 
 | Client | Location | Daily payment |

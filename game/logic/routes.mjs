@@ -33,9 +33,11 @@ const buy=['go:brass','go:spire','go:free','go:quay','go:market']
 
 const full=[...start.slice(0,2),'buy:ore','buy:ore','buy:wood',...start.slice(2),intro,go('teach back restart pupil leave why'),foundry]
 const split=[full,go('pair tools head0 head4 head1 head4 head2 head4 head3 head4 back orderheart hire watch settle')]
+const stocked=split.flat(Infinity).flatMap(k=>k==='buy:wood'?[k,k]:[k])
 const rescue=[yard,go('go:lgLane tryrescue'),add('x1&load:jump x3&!load:back '+team),go('run post')]
 const households=[split,go('orderdial hire watch settle go:lgYard go:lgLane trydoor'),add('stop:wait call:ring'),go('run post leave trywash'),make('stop:wait '+sort),go('run post leave trybeat'),make(bell),go('run post leave go:lgYard go:lgHouse book alphabet witness commons')]
 export default [
+  {name:'Repeat the two-body line after dismantling it',steps:[stocked,go('pair tools head0 head1 back orderheart edit samples patternclear yes close leave repeatheart watch settle')],check:c=>!c.f.pair&&!c.f.racks[c.f.a].length&&c.f.tools==='HCPQL'&&c.has('lgHeart',8)&&!c.has('wood')&&c.hour===47},
   {name:'Wages after three working days',steps:[households,go('rest rest rest charter')],check:c=>c.done('logic:charter')&&!c.f.free&&Object.values(c.f.posts).every(p=>p.earned===1)},
   {name:'The second generation',steps:[split,go('go:lgYard go:lgLane trybeat'),make(bell),go('run leave go:lgYard go:lgHouse book alphabet witness akin freedom charter lake')],check:c=>c.done('logic:citizen')&&c.done('logic:charter')&&c.at==='under'},
   {name:'An address changes',steps:[rescue,go('leave rest rest rest tryrescue'),make('call:ring two:wait x5&load:jump x7&!load:back pick:take give:give load:right yes:left'),go('run post leave rest rest rest')],check:c=>c.f.repaired.rescue&&c.f.posts.rescue.earned===1},

@@ -174,7 +174,7 @@ export default {
   id:'logic',title:'The Short Line',guide:{at:'brass',text:'Descend to Tay’s Wheel Shed to teach an automaton, lay out a factory or challenge the mechanical boxers.'},
   places,items,tests,tick,
   init:()=>({racks:[broken.slice(),...names.slice(1).map(()=>[])],a:0,b:0,panel:'',site:'',editor:null,s:null,tools:'HPQLC',
-    filled:{},wins:{},talked:{},scouted:{},posts:{},repaired:{},memory:{},sources:{},learned:[],fittings:{},rig:''}),
+    filled:{},orders:{},wins:{},talked:{},scouted:{},posts:{},repaired:{},memory:{},sources:{},learned:[],fittings:{},rig:''}),
   after(c,action,previous){
     if(c.at===previous.at||!Object.hasOwn(places,previous.at))return
     const f=c.f
