@@ -10,7 +10,7 @@ const show=xs=>xs.join(' · ')||'—'
 const remove=(xs,x)=>xs.splice(xs.indexOf(x),1)
 const games=['The Vicar’s Orchard','Belfries','Redcap','Two Toll Roads']
 const rules=[
-  'Beat the vicar’s harvest in five picks or fewer. Pick one of three dice each time. A repeat ends your run at zero. Stop ahead for double your stake or fill all five baskets ahead for triple. Ties return the stake.',
+  'Beat the vicar’s harvest in five picks or fewer. Pick a face you haven’t kept. If all three dice repeat you lose. Stop ahead for double your stake or fill all five baskets ahead for triple. Ties return the stake.',
   'Draft six dice between you. You open. Your rival takes two, you take two, they take the last. Highest wins each tower except the crooked one where lowest wins. More towers takes double. If level, the crooked tower decides it. Equal dice there leave the match drawn. Practise to preview the reply to your opening.',
   'Three bouts. Each of you rolls under a cup. Your rival claims high (4–6) or low (1–3), sometimes falsely. Fight for higher die, turn the cloth for lower once per match, or call a lie. Equal dice score neither. More points takes double, ties split.',
   'Two wagers in one. Divide three dice between two roads. Each die adds its face to that road. The first throw is yours to divide, then the house builds a barricade on each road and you get two more dice to divide. Equal or beat a barricade to recover twice that road’s stake. Each road costs the listed stake.'
@@ -42,7 +42,7 @@ function setCap(c,g){
 function board(g){
   const title=games[g.i]+' against '+names[g.foe]+(g.cup?' · Fox Cup':'')+' · '+(g.stake?g.stake*(g.i===3?2:1)+' coin down':'practice')
   return title+'\n\n'+[
-    ()=>`Vicar ${g.goal} · You ${sum(g.kept)} (${show(g.kept)}) · Next pick ${show(g.pool)}`,
+    ()=>`Vicar ${g.goal} · You ${sum(g.kept)} (${show(g.kept)}) · ${g.offered?'Stop or risk another throw.':'Next pick '+show(g.pool)}`,
     ()=>g.towers.map((x,k)=>`Tower ${k+1}${k===g.low?' · crooked ↓':' ↑'}  You ${x||'—'} / ${names[g.foe]} ${g.other[k]||'—'}`).join('\n')+'\nDice left  '+show(g.pool),
     ()=>`Bout ${g.round}/3 · You ${g.a} / ${names[g.foe]} ${g.b}\nYour die is ${g.you}. ${names[g.foe]} ${habits[g.foe][g.tell]} and calls “${g.claim}.”`,
     ()=>`North ${g.north} / ${g.first?'7–11':g.n} · South ${g.south} / ${g.first?'7–11':g.s}\n${g.first?'First throw':'Last throw'}  ${show(g.pool)}`
@@ -88,7 +88,13 @@ function finish(c,result,line,triple=false){
 }
 function orchard(c,add,g){
   const points=sum(g.kept)
-  if(c.job==='field'&&!g.glean&&g.kept.length)play(add,'glean','Glean one apple','Once per game. Pick the lowest unused face outside the throw and lose the old throw.',()=>{
+  const shake=()=>{
+    g.pool=g.oracle||dice(c,3);delete g.oracle
+    delete g.offered
+    if(g.pool.every(y=>g.kept.includes(y)))return finish(c,-1,'The throw comes up '+show(g.pool)+'. Every apple wormy.')
+    c.log('You shake the tree. Down come '+show(g.pool)+'.')
+  }
+  if(c.job==='field'&&!g.glean&&g.kept.length&&!g.offered)play(add,'glean','Glean one apple','Once per game. Pick the lowest unused face outside the throw and lose the old throw.',()=>{
     const x=[1,2,3,4,5,6].find(x=>!g.kept.includes(x));g.glean=true;g.pool=[x]
     c.log('You kick the leaves aside. A small sound apple worth '+x+'.')
   })
@@ -97,12 +103,14 @@ function orchard(c,add,g){
   })
   if(g.oracle)play(add,'lookahead','Recall the next throw','Coming up · '+show(g.oracle)+'.',()=>c.log('You can still feel the shape of that throw.'))
   if(g.kept.length) play(add,'bank','Stop at '+points,points<g.goal?'Concede.':points===g.goal?'Draw.':'Take the win.',()=>finish(c,Math.sign(points-g.goal),'You close the basket.'))
+  if(g.offered)play(add,'shake','Risk another throw','If every die repeats you lose the whole harvest.',shake)
   for (const x of faces(g.pool)) if(!g.kept.includes(x))play(add,'pick'+x,'Keep the '+x,'Harvest '+(points+x)+'.',()=>{
     g.kept.push(x); const score=sum(g.kept)
     if(g.kept.length===5)return finish(c,Math.sign(score-g.goal),'Five full baskets, '+score+' against '+g.goal+'.',score>g.goal)
-    g.pool=g.oracle||dice(c,3);delete g.oracle
-    if(g.pool.every(y=>g.kept.includes(y)))return finish(c,-1,'The throw comes up '+show(g.pool)+'. Every apple wormy.')
-    c.log('The '+x+' goes in. You shake the tree again.')
+    if(score>=g.goal){
+      g.pool=[];g.offered=true
+      c.log('The '+x+' goes in. '+(score===g.goal?'You’ve caught the vicar.':'You’re ahead.')+' The keeper puts a hand on the branch and waits for your nod.')
+    }else shake()
   })
 }
 const strength=(g,k,v)=>k===g.low?7-v:v

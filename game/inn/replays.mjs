@@ -4,7 +4,10 @@ const role=(past,skill,job)=>['path:past','path:past'+past,'path:train'+skill,'p
 const dice=[tap,'inn:bones']
 const start=i=>[dice,'inn:game'+i,'inn:bet1']
 const draft=c=>'inn:die'+c.f.game.pool[0]
+const harvest=[start(0),'inn:pick2','inn:pick4','inn:pick6','inn:pick5']
 export const tests=[
+  {name:'Stop at seventeen before the bad throw',seed:4,steps:[harvest,'inn:bank'],check:c=>c.f.wins[0]===1&&c.count('coin')===13},
+  {name:'Risk seventeen on the fifth basket',seed:4,steps:[harvest,'inn:shake'],check:c=>!c.f.game&&c.count('coin')===11},
   {name:'The crooked bell breaks a tie',seed:9,steps:[start(1),'inn:die1','inn:put0','inn:die5','inn:put1','inn:die5','inn:put2'],check:c=>c.f.wins[1]===1&&c.f.net===1&&c.count('coin')===13},
   {name:'Rehearse the opening and put the die back',seed:9,steps:[dice,'inn:game1','inn:bet0','inn:die1','inn:return','inn:die1','inn:put0'],check:c=>c.f.game.other.join()==='0,6,5'&&c.f.game.pool.length===3&&c.f.net===0},
   {name:'Towers through a long absence',steps:[start(1),draft,'inn:put0','inn:back','go:inn','rest',tap,'inn:bones',draft,'inn:put1',draft,'inn:put2'],check:c=>!c.f.game&&c.f.net===c.count('coin')-12},
