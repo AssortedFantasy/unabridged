@@ -41,6 +41,8 @@ Ordinarily you need **6 protection**. Combine any of these.
 - Complete permanent public works by the decision for 2 protection here and at every future emergency in the district. Late construction helps only next time.
 - Change the weather itself. Each dangerous reading 8, 4 and 1 hour before the decision adds 2 to the requirement. Keep the district safe across all three and no other protection is required.
 
+The field watch lists the three readings. You can still change a reading marked **now**, even if the emergency has begun. Check the pot’s projected protection before opening it. A blizzard still counts as a storm, and any rain or snow counts in a wet district. For heat emergencies you need temperatures below 30°, even under cloud or fog. The weather case also warns if the result would break a signed forecast.
+
 Covering the full risk earns 6 coin. A shortfall of 1–3 displaces one block, a larger deficit two. Damage accumulates up to four blocks per district, even during a year away. Rehouse a block with wood and cloth or spend eight hours working with local materials. Damage affects weather jobs only. Other activities and your inventory stay safe.
 
 ### Pressure bellows

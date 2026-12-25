@@ -1,5 +1,5 @@
 import {weather,zones,spell,kinds} from './climate.mjs'
-import {districts,nextEvent,day} from './crises.mjs'
+import {districts,nextEvent,day,score} from './crises.mjs'
 
 export const mark=w=>w.kind+' '+w.temp+'° · '+w.direction+w.wind
 const index=f=>Object.keys(f.stations).length
@@ -96,7 +96,18 @@ export function release(c,add,z,remote){
   const a=nextEvent(c),start=f.delay&&a.z===z&&a.start>c.hour?a.start:c.hour
   const when=start===c.hour?'now':day(start)
   for(const k of watches)if(c.has(stock[k])){
-    add('pour'+k,'Call '+k+' · '+zones[z][1],{group:'Change weather',hours:0,cost:{[stock[k]]:1},hint:'Starts '+when+' for '+span+' h. Newest spell wins.'},()=>{
+    // Run the real climate sampler with a proposed pot. An intervening
+    // courier or dragon can still have priority at the hour in question.
+    const shifts=[...f.shifts,{region:z,start,end:start+span,kind:k}]
+    const preview={f,state:{seed:c.state.seed,flags:{weather:{belts:f.belts,shifts},wyrm:c.state.flags.wyrm}}}
+    let effectHint=''
+    if(a.z===z){
+      const q=score(preview,a)
+      effectHint=' Projected protection '+q.prepared+'/'+q.risk+'.'
+    }
+    const p=f.promise
+    if(p?.z===z&&weather(preview,zones[z][0],p.hour).kind!==p.kind)effectHint+=' The signed forecast would fail.'
+    add('pour'+k,'Call '+k+' · '+zones[z][1],{group:'Change weather',hours:0,cost:{[stock[k]]:1},hint:'Starts '+when+' for '+span+' h. Latest opening wins.'+effectHint},()=>{
       change(f,z,start,start+span,k)
       f.jars=false;f.delay=false
       c.log((start===c.hour?effect[k]:'The courier lays the pot on its side and shows you the wick. It will go off at '+when+'.')+' '+zones[z][1]+' · '+span+' h of '+k+'.')

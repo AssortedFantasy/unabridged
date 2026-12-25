@@ -117,29 +117,34 @@ const local=(c,z)=>{
   if(last.n>=0&&last.z===z&&c.hour<last.end)return last
 }
 export function record(f,n){return f.plans[n]||{}}
+function readings(c,a){
+  return [a.peak-8,a.peak-4,a.peak-1].map(h=>{
+    const w=weather(c,zones[a.z][0],h)
+    // A white gale still tears off roofs, and snow still feeds a flood.
+    const unsafe=a.kind==='storm'?w.storm:a.kind==='rain'?w.wet:a.kind==='heat'?w.heat:w.kind===a.kind
+    return {h,kind:w.kind,unsafe}
+  })
+}
 export function score(c,a){
-  const f=c.f,d=record(f,a.n),site=zones[a.z][0]
-  let risk=0
-  for(const h of [a.peak-8,a.peak-4,a.peak-1]){
-    const w=weather(c,site,h)
-    if(w.kind===a.kind||a.kind==='heat'&&w.heat||a.kind==='rain'&&w.wet)risk+=2
-  }
+  const f=c.f,d=record(f,a.n),samples=readings(c,a)
+  const risk=samples.filter(x=>x.unsafe).length*2
   // Old saves store true. A new project only protects a verdict it finishes by.
   const works=f.works[a.z]
   const backed=works===true||works&&works<=a.peak?2:0,prepared=(d.warn||0)+(d.crew||0)+(d.saved||0)+backed
   const harm=Math.max(0,risk-prepared)
-  return {risk,prepared,harm,loss:harm>3?2:harm>0?1:0}
+  return {risk,prepared,harm,loss:harm>3?2:harm>0?1:0,samples}
 }
-export function note(c,a){
+export function note(c,a,detail=false){
   const d=score(c,a)
-  return crises[a.z][0]+' · '+zones[a.z][1]+' at '+c.place(zones[a.z][0]).name+'. '+a.kind+' from '+day(a.start)+' · decision '+day(a.peak)+'. Protection '+d.prepared+'/'+d.risk+'. '+(d.loss?d.loss+(d.loss===1?' block':' blocks')+' at risk.':'Covered.')
+  const times=detail?'\nReadings · '+d.samples.map(({h,kind,unsafe})=>(h<c.hour?'taken ':h===c.hour?'now ':'in '+(h-c.hour)+'h ')+kind+(unsafe?' +2':' safe')).join(' / '):''
+  return crises[a.z][0]+' · '+zones[a.z][1]+' at '+c.place(zones[a.z][0]).name+'. '+a.kind+' from '+day(a.start)+' · decision '+day(a.peak)+'. Protection '+d.prepared+'/'+d.risk+'. '+(d.loss?d.loss+(d.loss===1?' block':' blocks')+' at risk.':'Covered.')+times
 }
 export function localBrief(c,z){
   const a=local(c,z),d=crises[z],lost=c.f.damage[z]||0
   const out=[]
   if(lost)out.push('Still displaced · '+lost+' blocks. Field work pays less until the district rebuilds.')
   if(c.f.works[z])out.push('Public works protect 2 points here.')
-  if(a)out.push(c.hour>=a.peak?record(c.f,a.n).ending||'The worst is over.':note(c,a)+'\n'+d[c.hour<a.start?2:3])
+  if(a)out.push(c.hour>=a.peak?record(c.f,a.n).ending||'The worst is over.':note(c,a,true)+'\n'+d[c.hour<a.start?2:3])
   return out.join('\n')
 }
 export function settle(c,from,to){
