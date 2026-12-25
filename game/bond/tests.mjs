@@ -10,7 +10,13 @@ const oldMarriage=(lover)=>{
  ' @miLodge mirror:salute mirror:call mirror:sal mirror:switch mirror:cut mirror:switch mirror:cut mirror:walkPikehand mirror:kissPike @miBar mirror:otter mirror:string mirror:sink @miStair mirror:invite mirror:dancePike mirror:danceFig mirror:danceReed mirror:danceVeil mirror:loose @miLodge mirror:trystPike @miStair mirror:swords @miLodge mirror:lovePike mirror:vowPike @miBar mirror:riskReed @miFruit mirror:saveFig':
  ' @miBank mirror:bank mirror:numbers mirror:blamePike mirror:burn mirror:walkVeilhand mirror:kissVeil @miFruit mirror:lace mirror:tithe mirror:vote @miStair mirror:invite mirror:danceVeil mirror:dancePike mirror:danceReed mirror:danceFig mirror:loose @miBank mirror:trystVeil @miStair mirror:swords @miBank mirror:loveVeil mirror:vowVeil @miLodge mirror:riskPike @miStair @miFruit mirror:saveFig')+finish
 }
+const meal='meet takehester bowl @green @market with talk owe'
+const lies='@green @market @pass meet takenico @ruin s stone hero @pass @mine s deputy @pass @market @green @woods @fen s low measure @woods @green @market @pass @ruin s old deaf menu talk'
 export const tests=[
+ test('A fine distinction','path:past path:pastcell path:trainguile path:takebarter '+meal+' refuse',c=>c.f.roster.hester.broke&&c.f.roster.hester.question===2),
+ test('A dry year','path:past path:pastfield '+meal+' guilty',c=>!c.f.roster.hester.broke&&c.f.roster.hester.insight>=2&&c.has('bread',3)),
+ test('Not a hearing problem','path:past path:pastsiege '+lies+' undo',c=>c.f.roster.nico.recognised&&!c.f.roster.nico.broke),
+ test('The new favour rules',wedding+' @pairKitchen pair:moth meet takemoth @pairHall @vine @green @market buy:herb pair:help with help work work',c=>c.state.flags.pair.unpaid&&c.f.active==='moth'),
  test('The old guard',oldMarriage('Pike')+' meet takelinn @glass @ruin s terms @court s gate @ruin @pass @mine s guard @pass @ruin @court s sponsor @ruin @glass @miStair @miLodge s order',c=>c.has('boCuff')),
  test('Five estimates',oldMarriage('Veil')+' meet takeviol book @glass @ruin @pass @mine s bar @pass @market s wool @quay s fare @free s bid @court s seal @free @spire s offer penny @free @court @ruin @glass @miStair @miBank s share',c=>c.has('boWatch')),
  test('Winter off',family+' @free @spire @brass s divide @spire s apology @brass s dividend pane wear:boApron s visitCely',c=>c.done('bond:dividend')&&c.trait('fire')>=4),

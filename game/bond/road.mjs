@@ -1,3 +1,4 @@
+import {hiring,doubt} from './bias.mjs'
 import {cast,friend,affection,label,traits,name,allowed,init,names,halls,newRecord} from './company.mjs'
 import {aid,lessons,make,suppliers,capacity,bonus,items} from './skills.mjs'
 import {past,witness,remember} from './voices.mjs'
@@ -39,12 +40,12 @@ function invitations(c,add){
  const f=c.f
  for(const k of local(c)){
    const person=cast[k],met=f.roster[k]
-   add('take'+k,met?'Set out again with '+person.name:person.call||'Invite '+person.name+' along',{group:met?'Friends on the road':'Meet a companion',hours:1,hint:person.work+'. '+traits(person.base)+'. '+(f.active?'Relieve '+name(c)+' and clear preparations.':'Travel together. You can part any time.')},()=>{
+   add('take'+k,met?'Set out again with '+person.name:person.call||'Invite '+person.name+' along',{group:met?(person.meet?'Old friends':'Long ties'):'Meet a companion',hours:1,hint:person.work+'. '+traits(person.base)+'. '+(f.active?'Relieve '+name(c)+' and clear preparations.':'Travel together. You can part any time.')},()=>{
      leave(c)
      f.active=k
      f.roster[k]??=newRecord()
      f.page='story'
-     c.log(met?person.back:person.enter)
+     c.log(met?person.back:hiring(c,k))
      if(!met)c.mark(k,'Set out with '+person.name)
    })
  }
@@ -67,6 +68,7 @@ function headings(c,add){
 }
 function talk(c,add){
  const f=c.f,k=f.active,p=friend(f),v=cast[k]
+ doubt(c,add)
  if(p.disagree){
   add('listen','Hear the objection',{group:'Old trouble',hours:2,hint:'Set the matter to rest. Heart 3 restores extra trust.'},()=>{
     c.log(({
@@ -142,13 +144,13 @@ export function scene(c){
  const f=c.f
  if(!f.active||!f.page)return
  const p=friend(f),x=cast[f.active]
- const header=x.name+' · '+x.work+' · '+label(p)+' ('+p.trust+'/12). '+traits(bonus(c))+'. Effort '+f.reserve+'/'+capacity(c)+' · '+(p.insight||0)+' memories.'+(p.trust<5?' At 5 trust gain '+traits(x.later)+'.':'')+(f.until>c.hour?' '+f.plan+' · '+(f.until-c.hour)+'h.':'')
- const body=({story:lead(c),menu:lead(c),meet:'Change the lead at a meeting place or leave your companion to travel alone.',talk:p.stops.length+' places together. At 3 and 6 places make time for a walk. Memories come from deeds witnessed or retold.',make:'Use ordinary materials or substitute materials from your pack. Craft two ranks above the job saves all fitting costs.',help:'Rest to refill effort. Every three Heart ranks add one. Preparations improve at ranks 4 and 7. A new plan replaces the last one.',supplies:'Guile reduces markups every two ranks. At 5 trust save one more coin. Guile 7 shortens the wait to 1 hour.',lessons:'Recruit another friend and reach 3 trust with each. Heart 3 copies their first talent. Heart 6 and Lore 4 copy both. Heart 8 and Lore 7 include advanced talents. A new lesson or a new lead replaces the last lesson. Lore 3 saves a memory, 6 saves ink.'})[f.page]
+ const header=x.name+' · '+x.work+' · '+label(p)+' ('+p.trust+'/12). '+traits(bonus(c))+'. Effort '+f.reserve+'/'+capacity(c)+' · '+(p.insight||0)+' memories.'+(p.broke?' A private row. Talk it over to restore advanced talents.':p.trust<5?' At 5 trust gain '+traits(x.later)+'.':'')+(f.until>c.hour?' '+f.plan+' · '+(f.until-c.hour)+'h.':'')
+ const body=({story:lead(c),menu:lead(c),meet:'Change the lead at a meeting place or leave your companion to travel alone.',talk:(p.question&&!p.answer?p.words+'\n\n':'')+p.stops.length+' places together. At 3 and 6 places make time for a walk. Memories come from deeds witnessed or retold.',make:'Use ordinary materials or substitute materials from your pack. Craft two ranks above the job saves all fitting costs.',help:'Rest to refill effort. Every three Heart ranks add one. Preparations improve at ranks 4 and 7. A new plan replaces the last one.',supplies:'Guile reduces markups every two ranks. At 5 trust save one more coin. Guile 7 shortens the wait to 1 hour.',lessons:'Recruit another friend and reach 3 trust with each. Heart 3 copies their first talent. Heart 6 and Lore 4 copy both. Heart 8 and Lore 7 include advanced talents. A new lesson or a new lead replaces the last lesson. Lore 3 saves a memory, 6 saves ink.'})[f.page]
  return header+'\n\n'+body
 }
 export function journal(c){
  const f=c.f
- if(f.active)return name(c)+' · '+lead(c)+(friend(f).disagree?' There’s something to talk over.':'')
+ if(f.active)return name(c)+' · '+lead(c)+(friend(f).broke||friend(f).disagree?' There’s something to talk over.':'')
 }
 export function after(c,a,before){
  const f=c.f,k=f.active

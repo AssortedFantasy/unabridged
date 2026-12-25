@@ -1,3 +1,4 @@
+import {kitchen,confession,walk} from './bias.mjs'
 import {chapter,friend,owned} from './company.mjs'
 
 export const leadNico=p=>[
@@ -7,7 +8,7 @@ export const leadNico=p=>[
  'The old trestle is buried in Candle Fen. Nico says fourteen men went in with it.',
  'Read the tally on the old trestle in the fen.',
  'Leave the matter with the old men at the keep or take it to a witness in Kettle Country.',
- 'At the keep give your account, or find an advocate first at the Last Court.',
+ 'Go to the kitchen under the keep. First you can get Ida’s cupboard key at the Last Court.',
  'Find Nico’s sister on the high road at the pass.',
  'Take the timbers to a river crossing. Choose Orr Ferry, the fen or the Lantern Sea.',
  'Go with Nico over the bridge where you built it.',
@@ -34,16 +35,16 @@ export function nico(c,add){
     if(c.rank('craft')>=3||c.done('lists:master'))act('rule','Test the span by the bridge rule','Two more minutes under full load. You mark the limit of the old bridge in chalk and he stands on it a long while.\n\n“I had a man coming along the deck towards me,” he says. “One of theirs. He’d got a woman over his shoulders. As soon as I saw the uniform I gave the word.”',5,{hint:'Craft 3 or all seven bridge schools. Independent proof.',run:()=>p.proof=1})
   }else if(p.story===5){
     if(here==='red')act('stranger','Ask about the man in the other uniform','He’s out behind the shed with two dogs and an old, very elaborate brass spyglass on a stand. He watches you all the way up the path through it. “You’ll have to forgive me. I’m no good close up.”\n\nNico introduces himself. The man gets the spyglass lined up, looking through the wrong end. He smiles. “That’s how I remember you. Very little. Cutting me off.”\n\nThe woman he’d been carrying was his own sister. She got out. He didn’t speak to her again for seven years, thinking somebody had to be to blame.',6,{trust:2,run:()=>p.proof=1})
-    if(here==='ruin')act('old','Take it to the old soldiers’ kitchen','There’s a lot of banging of tankards. Just as you think they’re going to let it go, an old archer asks for the floor. He says you’ll find the order came from farther back. In the dark of the buttery, with a very unsteady hand, he makes you a little drawing of the order of march.',6)
+    if(here==='ruin')act('old','Go in through the mess kitchen',()=>kitchen(c,p),6)
   }else if(p.story===6){
     if(here==='court'&&!p.law){
       const lawyer=c.done('bar:admitted')||c.done('loop:witness')
-      act('law','Get an advocate to take the case','“As a general principle a corpse has no standing.” A small, dry man in a large, dry room. “As a general principle there should be no other considerations. But I should like to hear how it comes about that a man who died in defence of a bridge is required to go on paying the toll.”\n\nIt’s a good point. You have the receipts.',null,{cost:lawyer?{}:{coin:4},hint:'Defend the pensions. Free for advocates or witnesses to the payroll inquiry.'})
+      act('law','Get a copy of the brass cupboard key','The little shop under the great arches makes a business of keys to the living quarters at the keep. After all somebody ought to have access to the money sewn into the seams of the clothes of the departed. “It’s his own,” says Nico. “He’d have wanted me to have it.” He looks at least twice at your face to see if you’re convinced.',null,{cost:lawyer||c.job==='palm'?{}:{coin:4},hint:'Take the dead man’s money to pay for wood. Free to cutpurses and friends of the court.'})
     }
     if(here!=='ruin')return
-    act('tell','Have Nico tell it in his own words','He asks to stand with the men on his good side and the women in front where he can see their faces. He tells it all the way through and then he tells it again for the ones who were late. At the end they ask how much time he had.\n\n'+(p.proof?'You can tell them exactly. They enter the names of the fourteen as men who might have lived. They strike the sergeant’s name from the list of honours.':'“I never could measure it,” says Nico. “I’ve had a lot of it since.” The jury returns an open verdict.')+'\n\n'+(p.law?'The pensions go on.':'They’ll have to live on the subscription till the case is heard again.'),7,{mark:'Heard the evidence at Saint Orra’s',hint:'Evidence changes the verdict. An advocate protects pensions.',trust:2})
-    act('chain','Lay it at the feet of the officers','The archer’s sketch passes down the line of former officers. A characteristic look passes along with it. You find the chain of command has very little weight at the bottom and none at all at the top.\n\nIn the end they agree it was everyone’s fault. Nico puts his money in with the other contributions. “I thought I’d be relieved,” he says.',7,{when:!!p.old,mark:'Shared the blame for the bridge',give:{coin:3},hint:'The old soldiers contribute to the new span.'})
-    act('deaf','Let the clerk blame Nico’s hearing','“No,” he says. The clerk has already taken it down. “I heard every bloody word.” It takes him the better part of the afternoon to make them strike it out and begin again. When you get down to the gate he goes through in front and lets it come back at you.',7,{mark:'Watched a witness refuse his pardon',hint:'Strain the friendship.',trust:-3})
+    act('tell','Make Nico tell the family',()=>confession(c,p),7,{mark:'Got the truth out of Nico',hint:'He’ll say what you can prove. With the key he takes the money from the coat.',trust:2})
+    act('chain','Send for the man who gave the order','The old man lives in the little room over the kitchen, at no charge. He comes down in his pyjama bottoms with his teeth in his hand, puts them in and snaps them at you. “An order’s an order. The boy knew where his bread was buttered.”\n\n“That’s your man,” Nico says, very quietly. He strikes him just once, between the eyes. Nobody would have put money on the old boy still being there when Nico took his hand away. He is. With the other hand he puts three coins in Nico’s pocket. “For luck, son. You had a very good war.”',7,{when:!!p.old,mark:'Brought the old man down the stairs',give:{coin:3},hint:'Some money towards a new span.'})
+    act('deaf','Tell Ida he never heard the order','“No.” One word from the stool. “I heard every bloody word.” He gets his coat and goes out. You find out the next morning how much of an effort it has cost him to remember to leave the door unlocked for you.',7,{mark:'Put the worst words in Nico’s mouth',hint:'Betray his confidence. Lose the use of his advanced skills until you put it right.',trust:-3,run:()=>p.broke=true})
   }else if(p.story===7&&here==='pass'){
     act('eileen','Look for the Adans’ cottage','His sister is in the garden eating early peas standing up. She has the very same habit of rubbing the back of her neck when she’s thinking. “He can’t have the money,” she says at once. “It’s not a memorial I’m wanting. I want a bridge I can get a sow across in the rain.”\n\nHe’s laughing when he gets back to you with the bundle of stakes. “Did you know she’s had that pig since we were children? Must be the oldest thing alive.”',8,{give:{wood:3}})
   }else if(p.story===8&&['quay','fen','under'].includes(here)){
@@ -51,7 +52,7 @@ export function nico(c,add){
     const cost=p.law||p.chain?1:3
     act('span','Raise a new span at '+c.place(here).name,({quay:'On the little arm of the river where a boat would take the best part of an hour to turn. A way to and from school. A way back from the tavern after the ferryman’s gone to bed.',fen:'Just beyond the butter market. The new bridge will float up by itself when the eels come home.',under:'Where the dark water laps the sand there’s a little island with a cairn for the men who died on the long descent. The bridge reaches it by low water.'})[here]+'\n\nYou work till you can hardly stand, both of you, and then you go on for another hour just in case anyone should try to cross in the dark.',9,{cost:{[c.has(timber,cost)?timber:'wood']:cost},hours:c.rank('craft')>=4?3:6,xp:'craft',run:()=>p.bridge=here})
   }else if(p.story===9&&here===p.bridge){
-    act('first','Walk it with him','He walks a long way in front of you at first. Then, at about the place where the old one gave, he turns round and walks back to fetch you. His hand rests lightly in yours. On the last few planks the two of you break into a run.\n\nThe pig is on the other side. She is as good as her word. Every time you come this way there is a little fresh mud on the planks.',10,{give:{boRule:1},hint:'Nico’s folding rule. Open a route back to the High Drovers’ Road.'})
+    act('first','Walk it with him',()=>walk(c,p),10,{give:{boRule:1},hint:'Nico’s folding rule. Open a route back to the High Drovers’ Road.'})
   }
 }
 export function crossing(c,add){

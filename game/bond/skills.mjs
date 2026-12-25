@@ -39,7 +39,7 @@ export function bonus(c){
  const f=c.f,k=f.active,p=f.roster[k]
  if(!p)return
  const out={...cast[k].base}
- if(p.trust>=5)Object.assign(out,cast[k].later)
+ if(p.trust>=5&&!p.broke)Object.assign(out,cast[k].later)
  for(const set of [f.lesson?.owner===k&&f.lesson.bonus,f.until>c.hour&&f.ready])if(set)
    for(const [id,n] of Object.entries(set))out[id]=(out[id]||0)+n
  return out
@@ -60,8 +60,8 @@ export function aid(c,add){
  }
  const group='A helping hand'
  const [job,txt,cost,gain,num,skill]=actions[k]
- use('work',job,group,1,num+' '+c.item(gain).name.toLowerCase()+'. '+skill+' practice.',()=>{
-   c.give(gain,num);c.log(txt);c.xp(skill)
+ use('work',job,group,1,(num+(p.worker?1:0))+' '+c.item(gain).name.toLowerCase()+'. '+skill+' practice.',()=>{
+   c.give(gain,num+(p.worker?1:0));c.log(txt);c.xp(skill)
  },{cost:cost?{[cost]:1}:{},hours:p.trust>=5?1:2,disabled:c.state.flags.pair?.unpaid&&['sella','moth','joa'].includes(k)?'Share the work in The Wedding Breakfast first.':''})
  if(c.hp<c.maxHp)use('catch','Stop for breath',group,1,'Recover '+(5+c.rank('heart'))+' health.',()=>{
    c.log(cast[k].hurt);c.heal(5+c.rank('heart'))
@@ -111,7 +111,7 @@ export function lessons(c,add){
    const set=strong?{...base,...cast[other].later}:both?{...base}:{[Object.keys(base)[0]]:1}
    const pair=[k,other].sort().join('_'),known=f.combinations[pair]
    const fee=known||l>=6?0:1
-   const disabled=p.trust<3?'The current companion needs 3 trust.':r<3?'Heart 3 required.':!known&&!p.insight&&l<3?'One shared memory or Lore 3.':''
+   const disabled=p.broke||q.broke?'Resolve the quarrel before trading lessons.':p.trust<3?'The current companion needs 3 trust.':r<3?'Heart 3 required.':!known&&!p.insight&&l<3?'One shared memory or Lore 3.':''
    add('study'+other,'Learn '+cast[other].name+'’s methods',{group,hours:known?1:3,cost:fee?{ink:fee}:{},disabled,
      hint:traits(set)+' while with '+name(c)+'. Replaces your previous lesson. '+(!known&&l<3?'Uses one memory.':'')},()=>{
        if(!known&&l<3)p.insight--
