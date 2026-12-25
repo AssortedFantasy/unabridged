@@ -43,6 +43,7 @@ export function mission(c,t) {
 }
 function pay(c,t,x,text,outcome) {
   x.end=outcome
+  if(c.f.active===t)c.f.active=Object.keys(c.f.work).find(k=>!c.f.work[k].end)||''
   c.log(text)
   const item=nameFor(t)
   c.give(item);c.log('For your part in the case · '+c.item(item).name+'. '+c.item(item).desc)

@@ -41,6 +41,14 @@ export const tests=[
     check:c=>c.has('trChair')&&c.has('trCone')&&c.has('trLight')&&c.done('treasure:openDay3')&&c.at==='trHouse'
   },
   {
+    name:'The other hearing resumes after the public bake',
+    steps:[first,h('close go:green look visitA1 brace sieve citea close go:woods look visitA2 bath sieve cited'),
+      h('go:green go:market go:pass go:mine look visitB0 fix measure citeb go:pass go:market go:quay look rumour visitB6 brace measure citec'),
+      h('go:free look rumour visitB7 fix measure citea go:quay go:market go:trHouse office fileB hearB index fileA hearA'),
+      h('foyer go:market go:green weigh go:market go:trHouse office fileA oven')],
+    check:c=>c.f.active==='B'&&c.done('treasure:suitA')&&!c.f.work.B.end
+  },
+  {
     name:'Refresh the baker’s name',
     steps:[first,h('close go:green look visitA1 brace sieve citea close go:woods look visitA2 bath sieve cited close go:green go:market go:trHouse office fileA hearA foyer go:market go:green weigh go:market go:trHouse office fileA oven foyer go:market go:green collect')],
     check:c=>c.has('trBowl')&&c.done('treasure:suitA')&&c.count('bread')>=3

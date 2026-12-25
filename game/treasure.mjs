@@ -30,7 +30,10 @@ function journal(c) {
   if(!f.joined)return
   const lead=f.lead&&!discovered(f,f.lead)?shortLead(c,f.lead):''
   const text=[]
-  if(f.active&&!f.work[f.active]?.end)text.push(mission(c,f.active))
+  const active=f.active&&!f.work[f.active]?.end?f.active:Object.keys(f.work).find(k=>!f.work[k].end)
+  if(active)text.push(mission(c,active))
+  const final=chains.find(t=>f.work[t.id]?.end&&!f.work[t.id].bonus&&progress(f,t.id)===8)
+  if(final)text.push('Read the final account for '+final.name+' in the case room.')
   if(lead)text.push(lead)
   if(!text.length){
     const ready=chains.find(t=>!f.work[t.id]&&progress(f,t.id)>=3)

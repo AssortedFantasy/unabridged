@@ -8,6 +8,8 @@ Look for **Check for old caches**. Walk the boundaries to find unreported sites.
 
 In the case room, open any of eight files to follow it. Choose a lead and use the gazetteer if you want its exact location. Lore 3, sight 3 or the surveyor’s chain gives this information immediately. Three correct attributions in a file open a hearing. Finish all eight attributions and settle the case to claim a final account and 25 coin.
 
+You can work on several hearings together. **Follow this case** chooses which one the journal tracks. When you settle it, the journal returns to the oldest open case and flags any final account ready to collect.
+
 Stabilise the deposit and record its context. Lore 2, dig 2 or **Twenty Windows** reveals the right techniques. Lifting the whole block uses a material instead. Rushing or making mistakes leaves mixed evidence. You can always recover the objects and reconstruct the record later. Craft 5 or focus 4 catches mistakes in time.
 
 Read the question and the four descriptions, then cite an object. Try again if necessary. Heart and up to two points of speech totalling four let you take a family witness’s answer.
