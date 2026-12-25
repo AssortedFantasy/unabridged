@@ -4,6 +4,9 @@
 // Marks pack:hide, pack:claim, pack:kin, pack:heir, pack:winter, pack:war,
 // pack:guest, pack:law / pack:toll / pack:cross, pack:hart / pack:spare.
 // Houndfell time advances only on an explicit wheel turn. No global upkeep.
+// pack:blood marks the first rider killed. pack:empty permanently empties
+// the fold. pack:taste marks the first fixation on a prey species.
+import {opening,remember,instinct,denSmell,hillSmell,grudge,human,diet,pressure,forgotten,readKill,shift,guide,callings,butcher} from './pack/body.mjs'
 const year = ['Kidfall','Long Light','Blackberry','Deep Snow']
 const weather = ['nose to wind','crosswind','wind at your back']
 const lands = [
@@ -19,10 +22,10 @@ const prey = {
   grouse:['red grouse',4,4,6,3,'Tiny hollows of warm air among the roots. A bird calls once and waits to hear who answers.','You take her as she rises, wings beating against your cheeks. A cloud of rust-red down hangs where she stood.','Rush and the whole covey flies. Stalk or flank instead.'],
   hare:['red hare',3,4,4,2,'Two commas punched close together in the leaf mould. Further on, a dot.','The small hot life kicks once in your mouth. You lie in the grass and stop for breath.','Doubles back on a noisy rush.'],
   fish:['bank pike',2,3,5,2,'A silver line moves through the grass. The pike is hunting mice again.','You set your foot behind the gills and pull. The tail slaps the mud like a wet shirt on a rock.','A quiet step costs no breath.'],
-  deer:['drumming buck',5,5,7,5,'There are drumsticks in the tines of his antlers. He taps them against the trees to keep the does together.','The drums go tumbling down the hill. Through the stems of the hazels you see the herd regroup around a new sound.','Loses two hold when alone. Separate him by baying.'],
+  deer:['drumming buck',5,5,7,5,'His forefoot comes down on hard ground. An answering stamp in the cover. A third. Somewhere among the hazels a dozen sets of legs have come to a dead stop.','His weight comes on you sideways. A tine breaks off in the root of a tree. When you lift your head out of the steam, the does have started browsing again.','Loses two hold when alone. Separate him by baying.'],
   ram:['bell ram',3,6,6,4,'A bronze clapper matted with grease. The shepherd has tied this one on with a slip knot.','You eat the liver first, standing in a circle of staring sheep. There will be torches tonight.','Livestock. +2 feud. You can turn him home instead.'],
-  ghost:['the late marquis',4,4,8,0,'Snuff, laudanum, the smell of a man late for an appointment. No weight on the snow.','He looks back in great relief. “Tell the house I shan’t be down.” You swallow the last of his long vapour.','Passes straight through a rush. Carries memories and a gem.'],
-  sow:['shield sow',4,7,10,7,'Four little prints inside one great print. Her last litter has just learnt to fly.','She dies on her feet in a thorn grove. High above, the piglets bank as one and head south.','Rush into her tusks and lose 2 health.'],
+  ghost:['the late marquis',4,4,8,0,'Snuff, laudanum, a man’s bowels emptying. No weight on the snow.','Cold as a stone in winter. The fine hairs in your nostrils freeze together. A brief impression of a room with tall windows. The last of him goes down like a mouthful of air.','Passes straight through a rush. Carries memories and a gem.'],
+  sow:['shield sow',4,7,10,7,'A black tear in the turf. Hair on a thorn. The two little holes behind each print tell you how heavy she is.','She pushes you up against the tree and dies standing. For a long time you cannot get out from under her weight. The scratching at the base of the thorns is your own foot.','Rush into her tusks and lose 2 health.'],
   rider:['wolf catcher',4,6,8,0,'The pony is sweating iron. Its rider has a little box of ears tied under the saddle.','The horse goes free. You leave the body where the other riders will find it. It takes a long time to wash your muzzle.','Human. +3 feud and break a stockade. You may spare the rider.'],
   hart:['the walking country',6,8,13,15,'At first it is like tracking your own tail. Then the whole fell swings its ears round to listen. Far below, a place where the pulse comes close to the surface.','The sky goes over. Six hills lie in the snow with their legs folded under them. For a very long time nobody moves.','The hills themselves. Kill to still the wheel or let it carry you.']
 }
@@ -50,7 +53,7 @@ const has = (f,k)=> f.gifts.includes(k) || (help(f)?.bond>0 && help(f).gift===k)
 const ready = f=>f.kin.filter(v=>v.bond>0).length
 const title = f=>year[f.turn%4]+' · year '+(1+Math.floor(f.turn/4))
 const load = f=>Math.max(0,1+ready(f)+Number(!!f.cub)-Math.floor(size(f)/2)-(f.end==='law'?1:0))
-const score = (f,i)=>f.hills[i].mark+(f.guard===i?3:0)+(f.end==='cross'?1:0)+(f.hills[i].pitch?2:0)
+const score = (f,i)=>f.hills[i].mark+(f.guard===i?3:0)+(f.end==='cross'?1:0)+(f.hills[i].pitch?2:0)+(f.shield?1:0)
 const reason = (b,t)=>b?t:undefined
 const threat = f=> f.end ? 0 : f.feud>=5 ? 4 : f.feud>=3 ? 3 : 0
 const target = f=> {
@@ -84,19 +87,21 @@ function seal(c,text) {
 }
 function standing(c){
   const f=c.f
-  if(f.end) return {law:'Truce at the folds',toll:'The tribute road',cross:'A common skin'}[f.end]
+  if(f.end) return {law:'Truce at the folds',toll:'The tribute road',cross:'A common skin',empty:'No one left at the fold'}[f.end]
   const t=target(f)
   return 'Feud '+f.feud+'/6 · '+f.forts+' stockades · '+f.favour+' favours'+
     (threat(f)&&t!==null?' · riders next turn at '+lands[t][0]+' ('+score(f,t)+' defence against '+threat(f)+')':'')
 }
+const bill=(c)=>Math.max(0,load(c.f)-c.f.fat-Number(c.job==='house'))
 function returns(c) {
   const f=c.f
-  const loss=load(f)>c.count('packMeat')
-  return 'Next turn consumes '+load(f)+' meat ('+c.count('packMeat')+' stored). '+(loss?'Short rations cost each friend one bond. Pups stop growing. ':'')+
-    (f.still?'The land is still. Marks hold.':'One point fades from every unguarded mark. Game moves across the hills.')
+  const loss=bill(c)>c.count('packMeat')
+  return 'Next turn consumes '+bill(c)+' meat ('+c.count('packMeat')+' stored) after fat and hospitality. '+(loss?'Short rations cost each friend one bond. Pups stop growing. ':'')+
+    (f.still?'The land is still. Marks hold. Only one trail returns per hill.':'One point fades from every unguarded mark. Game moves across the hills.')
 }
 function advance(c) {
-  const f=c.f, t=target(f), need=load(f), fed=need<=c.count('packMeat')
+  const f=c.f, t=target(f), need=bill(c), fed=need<=c.count('packMeat')
+  f.fat=Math.max(0,f.fat-Math.max(0,load(f)-Number(c.job==='house')))
   c.take('packMeat',Math.min(need,c.count('packMeat')))
   if(t!==null && threat(f)){
     if(score(f,t)>=threat(f)){
@@ -122,10 +127,10 @@ function advance(c) {
   }
   f.hills.forEach((h,i)=>{
     if(f.guard!==i && !f.still) h.mark=Math.max(0,h.mark-1)
-    h.stock=Math.min(3,h.stock+(f.turn%4===2?1:2))
-    h.helped=false; h.pitch=false; h.birds=false
+    h.stock=Math.min(f.end==='empty'&&i===2?1:3,h.stock+(f.still||f.turn%4===2?1:2))
+    h.helped=false; h.pitch=false; h.birds=false;h.picked=false
   })
-  f.guard=null; f.side=null; f.fair=false; f.mud=false; f.coat=false
+  f.guard=null; f.shield=false; f.side=null; f.fair=false; f.mud=false; f.coat=false
   f.turn++
   if(!f.still)f.drift=(f.drift+1)%lands.length
   if(f.end==='toll'){c.give('coin',5); c.give('packMeat',2)}
@@ -133,7 +138,7 @@ function advance(c) {
   c.log(title(f)+'. '+[
     'The first of the wild kids tries its legs on a patch of ice. You have lived to smell the thaw.',
     'Grasshoppers ticking in the long white evening. It takes half an hour to lick the burrs out of your coat.',
-    'The teeth of the young wolves are stained a dreadful purple. All night there is laughter in the den.',
+    'Fat under the hair. You put on the weight of half your body and scarcely trouble to lift your feet over the heather.',
     'Snow has filled each footprint, even the long ones made by the houses when they move.'
   ][f.turn%4])
   seal(c,(fed?'Fed':'Hungry')+' · '+size(f)+' hills under '+f.name)
@@ -159,6 +164,7 @@ function begin(c,id) {
   f.scent=0
   f.mud=false; f.coat=false
   c.log(p[5]+' '+p[7])
+  shift(c,id)
 }
 function result(c,spared){
   const f=c.f, h=f.track, id=h.id, p=prey[id], hill=f.hills[f.i]
@@ -198,10 +204,15 @@ function result(c,spared){
       c.mark('hart','Brought down a country with your teeth')
       seal(c,'The wheel stands still.')
     }
+    readKill(c,h,p[4])
     if(!f.taken.includes(id))f.taken.push(id)
     c.xp('wild',2)
   }
   sign(f,f.i); flag(c)
+  if(c.past==='chart'&&!hill.traced){
+    hill.traced=true;sign(f,(f.i+1)%6);flag(c)
+    c.log('The line of the chase carries your scent over the next ridge. You have signed '+lands[(f.i+1)%6][0]+'.')
+  }
   if(f.cub && !f.cub.lesson && f.cub.age>=1){
     f.cub.lesson=({hare:'soft',fish:'ear',deer:'lungs',ram:'throat',rider:'shoe',ghost:'ear',sow:'jaw',hart:'jaw',grouse:'soft'})[id]
     c.log(f.cub.name+' has been watching from a rock. First lesson · '+giftName[f.cub.lesson]+'.')
@@ -210,31 +221,35 @@ function result(c,spared){
 function contact(f){
   const h=f.track, p=prey[h.id]
   const need=p[3]+Number(h.noise>=3)-(h.cry&&h.id==='deer'?2:0)
-  const power=h.air+2*Number(!h.gap)+2*Number(has(f,'jaw'))+Number(help(f)!==null)+2*Number(h.cry)+Number(f.hills[f.i].mark===3)
+  const power=h.air+2*Number(!h.gap)+2*Number(has(f,'jaw'))+Number(help(f)!==null)+2*Number(h.cry)+Number(f.hills[f.i].mark===3)+pressure(f,h.id)+(h.duet?2:0)
   const miss=Math.max(0,need-power)
   return {need,power,miss,hurt:miss>2?4:miss*3}
 }
 function chasing(c,add){
   const f=c.f, h=f.track, p=prey[h.id], group='On the scent'
+  guide(c,add)
   function close(id,label,air,dist,noise,msg){
     const risk=id==='rush'&&h.id==='sow'?2:0
     const n=h.scent?0:Math.max(0,noise-Number(has(f,'soft'))-Number(h.hidden))
-    const scare=n+h.noise>=p[2]
-    add(id,label,{group,hint:'Close '+dist+' · spend '+air+' breath · +'+n+' alarm'+(risk?' · lose 2 health':'')+(scare?' · prey escapes':''),
+    const scare=n+h.noise>=p[2],blind=scare&&c.past==='cell'&&!h.blind
+    add(id,label,{group,hint:'Close '+dist+' · spend '+air+' breath · +'+n+' alarm'+(risk?' · lose 2 health before guard':'')+(blind?' · vanish and reset alarm':scare?' · prey escapes':''),
       disabled:reason(h.air<air,'Out of breath.')},()=>{
       h.air-=air; h.noise+=n; h.gap=Math.max(0,h.gap-dist)
-      if(h.watch)h.watch=false
+      if(id==='pad'&&c.past==='mill')h.primed=true
+      if(id==='rush')h.primed=false
+      if(h.fixed||h.watch)h.watch=false
       else h.wind=(h.wind+1)%3
       if(h.scent)h.scent--
-      if(id==='bay')h.cry=true
+      if(id==='bay'){h.cry=true;h.duet=!!help(f)&&c.past==='court'}
       c.log(msg)
       if(risk)c.hurt(risk)
-      if(scare){ f.track=null; c.log('A shift in the grass, a single bound. Your quarry is gone. The wind brings you a last whiff of triumph.') }
+      if(blind){h.noise=0;h.blind=true;c.log('You flatten yourself in the blind interval. The great eye passes over you. Alarm falls to zero.')}
+      else if(scare){ f.track=null; c.log('The white underside of a tail. Hot scent in a hollow. Gone.') }
     })
   }
   if(h.gap){
     close('pad','Creep downwind',h.id==='fish'?0:1,1,h.wind,'You set each hind foot in the print of the forefoot.')
-    if(!['ghost','grouse'].includes(h.id))close('rush','Break into a run',3,h.id==='hare'?2:3,3,'The ground flies up to meet you in great generous strides.')
+    if(!['ghost','grouse'].includes(h.id))close('rush','Break into a run',h.primed?1:3,h.id==='hare'?2:3,3,'The line from your jaw to the tip of your tail goes tight. The ground leaves you.')
     if(h.wind!==0)add('cast','Swing into the wind',{group,hint:'Set wind in your face. '+(has(f,'ear')?'Free.':'Spend one breath.'),
       disabled:reason(!h.air&&!has(f,'ear'),'Out of breath.')},()=>{
       h.wind=0
@@ -246,11 +261,13 @@ function chasing(c,add){
       c.log('Two ears flicker across the skyline. The quarry edges towards you.')
     })
   }
-  if(!h.cry)close('bay','Bay for two more hold',has(f,'throat')?0:1,0,2,'For an instant the world holds its breath. You have two more hold.')
+  const duet=!!help(f)&&c.past==='court'
+  if(!h.cry)close('bay',duet?'Bay together for four hold':'Bay for two more hold',has(f,'throat')?0:1,0,duet?0:2,duet?'The lower note is coming through the ground into your feet. The prey cannot tell which way to turn.':'The cry goes out of you and for a moment the animal holds still.')
   if(h.gap<=1){
     const {miss,hurt}=contact(f)
-    const hint=miss>2?'Miss. Lose 4 health.':(hurt?'Lose '+hurt+' health. ':'Clean catch. ')
-    add('bite','Go for the throat',{group,hint:hint+(prey[h.id][4]?'Meat ×'+p[4]+'. ':'')+p[7]},()=>{
+    const hint=miss>2?'Miss. Lose 4 health before guard.':(hurt?'Lose '+hurt+' health before guard. ':'Clean catch. ')
+    const change=h.id==='hart'?' Permanent. Marks hold but growth falls to one trail per season.':f.lastKill===h.id?' Fixes your taste on this prey.':''
+    add('bite','Go for the throat',{group,hint:hint+(prey[h.id][4]?'Meat ×'+(p[4]+Number(c.job==='field'))+'. ':'')+p[7]+change},()=>{
       if(miss>2){ f.track=null; c.log('Your teeth come together hard on nothing. You go headlong into the rocks.') }
       else result(c,false)
       if(hurt)c.hurt(hurt)
@@ -296,10 +313,10 @@ function run(c,add){
   if(h.mark<3) add('mark','Score the turf',{group,hours:2,cost:{packMeat:1},hint:'Claim this ground. Three marks give +1 hold.'},()=>{
     sign(f,i); flag(c); c.log('You scratch a long message in the earth at '+name+'. Age, temper, friends, what you had for breakfast. Strength '+h.mark+'/3.')
   })
-  if(h.mark>0&&f.guard!==i) add('guard','Set the den here',{group,hours:2,hint:'Defend this hill at +3 and preserve its marks next season. Replaces the previous guard.'},()=>{
-    f.guard=i; c.log('First you carry the sleeping skins. Then the bones. Finally you bury a cracked cup where you will know to find it in the dark.')
+  if(h.mark>0&&f.guard!==i) add('guard','Set the den here',{group,hours:2,hint:'Defend this hill at +3 and preserve its marks next season. Replaces the previous guard.'+(c.job==='ward'?' The shield line adds one defence everywhere.':'')},()=>{
+    f.guard=i; f.shield=c.job==='ward'; c.log('First you carry the sleeping skins. Then the bones. Finally you bury a cracked cup where you will know to find it in the dark.')
   })
-  if(!h.helped) add('help','Spring the iron jaws',{group, hint:'Recover iron. '+(!has(f,'shoe')?'Lose 3 health. ':'')+(!f.end?'Gain a favour at the fold. ':'')+'Once here each season.',
+  if(!h.helped&&f.end!=='empty') add('help','Spring the iron jaws',{group, hint:'Recover iron. '+(!has(f,'shoe')?'Lose 3 health. ':'')+(!f.end?'Gain a favour at the fold. ':'')+'Once here each season.',
     disabled:reason(!has(f,'shoe')&&c.hp<=3,'Recover health or wear hill boots.')},()=>{
     h.helped=true; c.give('iron')
     if(!has(f,'shoe')){ c.hurt(3); c.log('The teeth close early, costing 3 health.') }
@@ -326,7 +343,7 @@ function hills(c,add){
   lands.forEach(([name],i)=>{
     const h=f.hills[i]
     add('hill'+i,name+' · '+h.mark+'/3'+(f.guard===i?' guarded':''),{
-      group:'Hunting grounds',hint:(h.stock?h.stock+' trails left · '+tracks(f,i).map(k=>prey[k][0]).join(', '):'No trails until next season.')+(h.helped?'':' Sheepdog trapped.' )},()=>{
+      group:'Hunting grounds',hint:(h.stock?h.stock+' trails left · '+tracks(f,i).map(k=>prey[k][0]).join(', '):'No trails until next season.')+(h.helped||f.end==='empty'?'':' Sheepdog trapped.' )},()=>{
       f.i=i; c.move('packRun'); c.log(lands[i][1])
     })
   })
@@ -365,12 +382,14 @@ function circle(c,add){
       add('heir','Give '+cub.name+' the human name',{group,
         disabled:reason(cub.age<2,'Raise the pup through two fed seasons.')||reason(!cub.lesson,'Give the pup a lesson.'),
         hint:'Play as your heir. Keep possessions, kin and land. Inherit '+giftName[v.gift]+(cub.lesson?' and '+giftName[cub.lesson]:'')+' plus one old gift.'},()=>{
-        const old=f.name
+        const old=f.name, previous=f.gifts
         f.generation++
         f.gifts=[...new Set([v.gift,cub.lesson,...f.gifts.slice(0,1)])]
+        f.lost=previous.find(k=>!f.gifts.includes(k))||null; f.voice=false
+        forgotten(f);f.fat=0
         f.name=cub.name; f.cub=null; f.bond=null; f.side=null; f.page='home'
         c.mark('heir','Passed the two-legged name to a second life')
-        c.log('“When they ask you for a name on the other side,” you say, “give them mine.”\n\nYou are '+f.name+'. The world is abruptly taller. '+old+' walks out into the snow without looking back. You have their knife, their debts, and a very strong opinion about worms.')
+        c.log('You go out at the hour when the small birds start to feed. The path you choose is steep enough to keep the young one from following. By the time your foreleg gives out there is no scent left from the den.\n\nYou are '+f.name+'. A great deal of fresh ground to cover. In the space where '+old+' slept there is already a patch of new grass.')
         seal(c,old+' gave the name to '+f.name+'.')
       })
       if(cub.age===2)add('scatter','Send '+cub.name+' to found a pack',{group,hint:'Keep playing this wolf. Your child signs all empty hills once.'},()=>{
@@ -400,7 +419,7 @@ function circle(c,add){
     f.side=i; f.page='home'; f.who=null
     c.log(name+' falls in beside you. '+gifts[v.gift])
   })
-  if(v.bond>=2&&!v.story)add('secret','Trade a secret',{group},()=>{
+  if(v.bond>=2&&!v.story&&!(i===0&&f.end==='empty'))add('secret','Trade a secret',{group},()=>{
     v.story=true; c.xp('heart',2)
     if(i===0){ c.give('packBell'); f.favour++ }
     if(i===1){ f.forts=Math.max(0,f.forts-1); c.give('iron',2) }
@@ -439,9 +458,28 @@ function fold(c,add){
   add('climb','Climb back into your pelt',{group:'Travel'},()=>{
     c.move('packDen'); c.log('By the time you reach the last stile the weight comes down on all fours.')
   })
+  if(!f.gifts.includes('shoe'))add('boots','Lace on hill boots',{group,cost:{packBoots:1},hint:'Add Iron heel for this lifetime. Traps no longer bite. Start one length closer.'},()=>{
+    f.gifts.push('shoe'); c.log('The leather moulds to the shape of all four feet. You can hear the traps complaining outside.')
+  })
+  if(f.ford)add('woods','Take the ford to Hartwood',{group:'Travel'},()=>{
+    c.move('woods'); c.log('Water closes round your ankles. The trees of Hartwood appear one branch at a time in the reflection.')
+  })
+  if(f.end==='empty'){
+    if(f.ash!==f.turn)add('pick','Dig through the ash',{group,hint:'A bell and iron once a season.'},()=>{
+      f.ash=f.turn;c.give('packBell');c.give('iron')
+      c.log('The old nails are red with rust. Something rings under your heel, just once. You have been missing that sound.')
+    })
+    return
+  }
   if(!f.visit)add('eve','Ask Eve about the spears',{group},()=>{
     f.visit=true
-    c.log('Eve turned her spear backwards to herd her ewes and has never bothered turning it round again. “It began when the hills moved and the fences didn’t. Now which side is trespassing?”\n\nShe taps the butt twice. “Save our dogs from the traps. Turn a ram home. There’s a law we could make between us.”')
+    if(c.done('flora:common')||c.done('plot:fair')||c.job==='house'){
+      f.favour+=2
+      c.log('Eve has heard of you. “Two favours,” she says, and makes two cuts in the shaft of her spear. “That’s all a name’s worth up here.”')
+    }else if(grudge(c)){
+      c.log('She tells you the rider’s name. Then the horse’s name. She stands over you until you can repeat both. “If we are going to keep accounts we shall do it properly.”')
+    }else c.log('“I used to know what field the sheep would be in when I got up.” Eve shows you a map with the names of her neighbours written on little loose squares of hide.')
+    c.log('“Bring a dog out of the jaws. Drive me a ram back alive. Enough of those and there’s a law I can make.”')
   })
   if(f.kin[0].story&&!f.ford){
     const thread=fieldGift(c,'fiber')
@@ -458,26 +496,34 @@ function fold(c,add){
       c.log('The bell on the post has two names. The cord round your wrist has two ends. When the dog at the gate hears you coming he puts one paw on each side of the ford, very deliberate, so that you can see he understands the arrangement.')
     })
   }
-  if(f.ford)add('woods','Take the ford to Hartwood',{group:'Travel'},()=>{
-    c.move('woods'); c.log('Water closes round your ankles. The trees of Hartwood appear one branch at a time in the reflection.')
-  })
   if(!f.end){
     if(!f.fair)add('pay','Put food out for the night watch',{group,cost:{packMeat:2},hint:'One favour, −2 feud. Once each season.'},()=>{
       f.fair=true; f.favour++; feud(c,-2)
       c.log('At dawn a pair of boots stand outside your door. They have been polished with sheep fat and stuffed with warm straw.')
     })
-    if(f.forts)add('pull','Saw through the palisade',{group,hours:3,
-      hint:'Destroy one stockade. +2 feud. Lose 4 health unless guile 3 or wearing hill boots.'},()=>{
-      f.forts--; feud(c,2); c.give('wood',2)
-      if(!has(f,'shoe')&&c.rank('guile')<3){ c.hurt(4); c.log('A quarrel catches you in the heel. You lose 4 health.') }
+    if(f.forts)add('pull','Saw through the palisade',{group,hours:c.job==='join'?1:3,
+      hint:c.job==='join'?'Lift out two stockades without injury. +2 feud.':'Destroy one stockade. +2 feud. Lose 4 health unless guile 3 or wearing hill boots.'},()=>{
+      const n=Math.min(f.forts,c.job==='join'?2:1)
+      f.forts-=n; feud(c,2); c.give('wood',2*n)
+      if(c.job!=='join'&&!has(f,'shoe')&&c.rank('guile')<3){ c.hurt(4); c.log('A quarrel catches you in the heel.') }
       c.log('The sound of the last post splitting wakes every dog on the hillside.')
     })
-    if(f.feud>=3)add('ransom','Buy back the ear box',{group,cost:{coin:6},hint:'Reduce feud by two and recover a memory.'},()=>{
+    if(f.feud>=3)add('ransom','Buy back the ear box',{group,cost:{coin:c.job==='barter'?2:6},hint:'Reduce feud by two and recover a memory.'},()=>{
       feud(c,-2); f.echo++
       c.log('A dozen wolf ears rise like moths from the little box. One brushes you and you remember running on the bottom of the sea.')
     })
+    const price=grudge(c)?5:3
     add('law','Write the low wall law',{group:'End the feud',hint:'Permanent. Reduce meat upkeep by one.',
-      disabled:reason(f.favour<3,'Earn three favours.')||reason(f.feud>=3,'Reduce feud below three.')},()=>settle(c,'law'))
+      disabled:reason(f.favour<price,'Earn '+price+' favours.'+(grudge(c)?' They know who killed the rider.':''))||reason(f.feud>=3,'Reduce feud below three.')},()=>settle(c,'law'))
+    if(f.feud>=3||!f.forts)add('empty','Run the flock over the edge',{group:'End the feud',hours:4,
+      disabled:reason(f.forts,'Break every stockade.')||reason(f.feud<5,'Feud must reach five.')||reason(f.hills[2].mark<2,'Put two marks on Bell Common.'),
+      hint:'Permanently destroy the fold. Take 18 meat and 6 pelts. Lose sheep, riders, dogs, Eve and any unfinished ford. Bell Common falls to one trail.'},()=>{
+      f.end='empty'; f.feud=0;f.hills[2].stock=Math.min(1,f.hills[2].stock)
+      c.give('packMeat',18);c.give('packPelt',6);c.give('packBell',3)
+      c.mark('empty','Ran a whole flock into the ravine')
+      c.log('First a few yards. A standstill. A cough somewhere at the front. Then the old ewe takes a step and a hundred ewes behind her take the same step.\n\nAt the lip, suddenly, there is nothing to run against. You stand with your tongue out and your tail high. Far below, the noise of bells goes on for an astonishing length of time.\n\nIn the morning the first cart leaves. By evening the doors of all six houses are open to the weather.')
+      seal(c,'No sheep left. The people have gone.')
+    })
     add('toll','Demand a tribute',{group:'End the feud',hint:'Permanent. Receive 5 coin and 2 meat each season.',
       disabled:reason(f.forts>0,'Break all stockades.')||reason(size(f)<3,'Mark at least three hills.')||reason(f.feud<3,'Provoke open war. Feud must reach three.')},()=>settle(c,'toll'))
     add('cross','Exchange the winter coats',{group:'End the feud',cost:{packBell:1,packPelt:2},
@@ -486,9 +532,6 @@ function fold(c,add){
   }else if(f.end==='cross')add('school','Teach children to track',{group,hours:3,hint:'Earn 5 coin and a bundle of herbs.'},()=>{
     c.give('coin',5); c.give('herb'); c.xp('heart',1)
     c.log('One small boy tracks a sausage all the way home. His sister follows a grandmother who died before she was born.')
-  })
-  if(!f.gifts.includes('shoe'))add('boots','Lace on hill boots',{group,cost:{packBoots:1},hint:'Add Iron heel for this lifetime. Traps no longer bite. Start one length closer.'},()=>{
-    f.gifts.push('shoe'); c.log('The leather moulds to the shape of all four feet. You can hear the traps complaining outside.')
   })
   if(c.has('plotPie')&&!f.pie)add('pie','Open a Mallow End pie',{group,cost:{plotPie:1},hint:'Feed both sides. All known wolves gain one bond and you earn two favours.'},()=>{
     f.pie=true; f.favour+=2
@@ -508,6 +551,7 @@ function den(c,add){
     if(f.page==='wheel')add('turn','Run into '+year[(f.turn+1)%4],{group:'The wheel',hours:6,hint:returns(c)},()=>advance(c))
     return
   }
+  butcher(c,add)
   add('out','Return to Houndfell',{group:'Travel'},()=>{
     c.move('fell'); c.log('You step through the stone wall buttoning a shirt you had forgotten you owned.')
   })
@@ -549,14 +593,14 @@ function status(c) {
   const young=pup?'\n\n'+pup.name+' · '+['newborn','watching your next catch','grown'][pup.age]+' · '+(pup.lesson?giftName[pup.lesson]:'no lesson yet'):f.bond!==null?'\n\nShadow braided with '+f.kin[f.bond].name+'.':''
   if(c.at==='packFold')return 'Two legs · '+standing(c)
   if(c.at==='packDen'){
-    const base=who+'\n\n'+title(f)+' · '+size(f)+'/6 hills · '+c.count('packMeat')+' meat · '+standing(c)+young
+    const base=who+'\n\n'+title(f)+' · '+size(f)+'/6 hills · '+c.count('packMeat')+' meat · '+f.fat+' fat · '+standing(c)+young
     if(f.page==='wheel')return base+'\n\n'+returns(c)+' A successful defence removes one stockade. Defeat costs the hill. Defend a hill by setting the den there. Every two claimed hills save one meat.'
     if(f.page==='history')return f.memory.join('\n\n')
     if(f.page==='circle'&&f.who!==null){
       const v=f.kin[f.who]
       return v.name+' · bond '+v.bond+'/3 · '+giftName[v.gift]+' · '+gifts[v.gift]+young
     }
-    return base
+    return [base,[instinct(c),callings(c),diet(f)].filter(Boolean).join(' ')].filter(Boolean).join('\n\n')
   }
   const h=f.track, hill=f.hills[f.i]
   if(h){
@@ -564,7 +608,7 @@ function status(c) {
     return p[0]+' · '+h.gap+' lengths · '+weather[h.wind]+' · '+h.air+' breath · '+h.noise+'/'+p[2]+' alarm · '+hold.power+'/'+hold.need+' hold'+(h.scent?' · silent moves '+h.scent:'')+
       (h.hidden?' · peat scent':'')+'\n\nLeap within one length. Close fully for +2 hold. Breath adds to hold. Alarm at three adds one to the target. At full alarm the quarry runs. Wind turns with each approach. '+p[7]
   }
-  return who+'\n\n'+lands[f.i][0]+' · '+hill.stock+' trails · '+hill.mark+'/3 marks'+(f.guard===f.i?' · guarded':'')+(f.mud?' · peat scent':'')+(f.coat?' · egg fed':'')+' · '+standing(c)
+  return who+'\n\n'+lands[f.i][0]+' · '+hill.stock+' trails · '+hill.mark+'/3 marks'+(f.guard===f.i?' · guarded':'')+(f.mud?' · peat scent':'')+(f.coat?' · egg fed':'')+' · '+standing(c)+' '+diet(f)
 }
 
 const path=s=>s.split(' ').map(k=>k.startsWith('@')?k.slice(1):'pack:'+k)
@@ -576,12 +620,12 @@ const great=[start,fish,ram,path('hills hill0 trailhare pad pad bite home hills 
 
 export default {
   id:'pack',title:'Under the ribs',
-  needs:['plot'],
+  needs:['plot','path'],
   guide:{at:'fell',text:'Crawl through the wall to hunt on six moving hills, live with a wolf pack and raise an heir.'},
   places:{
-    packDen:{name:'The rib den',links:[],desc:'Six great arches of bone come up out of the turf. Between them the wolves have strung their winter clothes on a line. Small shoes hang in pairs by the laces.'},
-    packRun:{name:'The moving hills',links:[],desc:c=>lands[c.f.i][1]},
-    packFold:{name:'The long sheepfold',links:[],desc:c=>c.f.end==='cross'?'At the school gate a man is handing out mittens, four to a child.':'Turf roofs sloping down to the ground. Someone has painted an eye on the back of each gate. Eve leans on a spear, counting.'}
+    packDen:{name:'The rib den',links:[],desc:denSmell},
+    packRun:{name:'The moving hills',links:[],desc:c=>hillSmell(c,lands[c.f.i])},
+    packFold:{name:'The long sheepfold',links:[],desc:human}
   },
   items:{
     packMeat:{name:'Cached meat',tags:'meat food',value:2,desc:'A wolf’s rations. Feed the pack or cure with salt at Houndfell.'},
@@ -596,11 +640,11 @@ export default {
   init:()=>({
     name:'Rush',generation:0,gifts:['ear'],taken:[],echo:0,kin:companions.map(([name,gift])=>({name,gift,bond:0})),
     side:null,who:null,bond:null,cub:null,births:0,hills:lands.map(()=>({stock:3,mark:0})),guard:null,turn:0,drift:0,
-    feud:0,forts:3,favour:0,page:'home',memory:[],i:0
+    feud:0,forts:3,favour:0,page:'home',memory:[],i:0,fat:0,killers:0
   }),
   scene(c){
     if(['packDen','packRun','packFold'].includes(c.at))return status(c)
-    if(c.at==='fell'&&!c.f.hide)return 'A narrow opening in the wall. Through it comes a smell so vivid that you see the hare before you see the grass.'
+    if(c.at==='fell'&&!c.f.hide)return opening(c)
   },
   journal(c){
     const f=c.f
@@ -623,7 +667,8 @@ export default {
           f.hide=true; c.give('packMeat',2)
           c.mark('hide','Found a second skin at Houndfell')
           seal(c,'Rush came through the wall.')
-          c.log('Your knuckles hit the ground. There is a pleasant ache between your shoulder blades. You smell mouse, hare, juniper, rain due in ten minutes, Gall the deserter, your own delighted surprise.\n\n“Rush,” says the old dog at the fire. She pushes two pieces of meat towards you. “Your name here. Keep it as long as you like.”')
+          if(c.past==='siege')f.forts=2
+          c.log(remember(c)+'\n\nA flat stab of the muzzle towards the earth. Your head goes down. The old one has given you meat and the sound you will come to when she calls. Rush.')
         }else c.log('You leave two footprints on this side and four on the other.')
       })
       if(c.has('packAntler'))add('stick','Plant the antler',{hours:0,hint:'Cross to the Blue Stair.'},()=>{
@@ -642,6 +687,9 @@ export default {
     if(c.at==='packFold')fold(c,add)
   },
   tests:[
+    {name:'The last ewe',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,ram,path('fold pull pull empty pick climb fast wheel turn')],check:c=>c.done('pack:empty')&&c.f.hills[2].stock===1&&!c.f.taste},
+    {name:'Stored on the bone',steps:['path:past','path:pastfield','path:trainwild','path:takebear',start,fish,path('wheel turn')],check:c=>c.f.fat===2&&c.count('packMeat')===4},
+    {name:'A repeated angle',steps:['path:past','path:pastchart',start,path('hills hill0 trailhare contour bite')],check:c=>c.f.hills[1].mark===1},
     {name:'The bird dog',steps:['go:green','flora:look','flora:pickMint','flora:groups','flora:groupanimal','flora:pickCricket','go:woods','go:fell','pack:hide',path('hills hill0 mask mud grouse pad pad cast pad pad bay bite')],check:c=>c.has('packWing',2)},
     {name:'Two crossings',steps:['go:green','flora:look','flora:pickFlax','go:woods','go:fell','pack:hide',fish,path('hills hill2 trailram pad pad spare trailram pad spare trailram pad spare home hills hill4 trailram pad pad spare home circle kin0 gift share secret pair fold bank ford woods fordback')],check:c=>c.has('packCord')&&c.at==='packFold'},
     {name:'At the palisade',steps:[start,ram,path('hills hill2 guard home wheel turn hills hill2 help home sew fold boots climb circle kin1 gift pair hills hill4 mud trailsow rush bay bite home history')],

@@ -12,6 +12,16 @@ Watch alarm. At three, the target hold rises by one. At the quarry’s limit it 
 
 Equip for Stealth 2 to start hidden, Sight 2 to hold a favourable wind through the first move, or Speed 2 for an extra breath. Hill boots give Speed while equipped. Binding them at the fold consumes the boots and gives Iron heel for the rest of that wolf’s life.
 
+Kill the same species twice in succession and your wolf develops a taste for it. That gives three extra hold against that prey and costs one against others. Fast at the den to clear the preference or develop a new one.
+
+## What the body remembers
+
+Your [past and calling](path.md) survive the crossing. A millwright can creep to load a one-breath rush. A disgraced clerk can lose the quarry’s attention once per trail, even at full alarm. A wedding singer with a partner bays without raising alarm for four extra hold. The atlas lets you trade a trail on the next hill for two lengths and sign both hills on your first catch.
+
+Remembering the lost harvest banks one fat on a meat kill. Winter sleepers add two more, up to six. The pack spends fat before cached meat each season. The siege gives two extra breath against riders and removes one stockade if you remember it before the first crossing.
+
+The den shows the effects of your current hunting trade. There are other uses for human knowledge. Joiners can pull two stockades at once, shield-bearers extend a guard across the range, and keepers of open doors cover one ration at every turn.
+
 ## Seasons and heirs
 
 At the den, **Read the season ahead** previews the next raid and the meat bill. Only running into the next season advances the wheel. It costs six hours outside. Every two signed hills save one meat, and an unguarded hill normally loses one mark each turn. Set the den on a threatened hill for three extra defence and to preserve its marks.
@@ -20,7 +30,7 @@ Give a wolf the requested gift. Hunt together or share meat to raise bond. After
 
 Calling a pup costs three meat. A pup grows in two fed seasons. After the first, teach the wall game or let the next catch teach a gift. A bell lets the pup forget it. A lean season stalls growth and costs friends one bond.
 
-A grown pup can sign empty hills and leave, or take over as the player. An heir keeps the pack, land and possessions and inherits the co-parent’s gift, the lesson and your first gift. Duplicates count once.
+A grown pup can sign empty hills and leave, or take over as the player. An heir keeps the pack, land and possessions and inherits the co-parent’s gift, the lesson and your first gift. Duplicates count once. A new body starts without fat or a fixed taste. Spend a memory to call back the first lost gift.
 
 ## Connections
 
@@ -40,12 +50,13 @@ A bell ram kill raises feud by two. Driving it home earns a favour and reduces f
 
 At three feud, riders attack a weak hill each season. A successful defence destroys a stockade. You can also saw one down at the fold or catch a rider. The following settlements are permanent.
 
-- **Low wall law** needs three favours and feud below three. Save one meat each season.
+- **Low wall law** needs three favours and feud below three. If you’ve killed a rider and recorded five deeds, you need five favours. Save one meat each season.
 - **Tribute** needs three signed hills, no stockades and feud of at least three. Collect five coin and two meat each season.
 - **Exchange the winter coats** needs Mother Latch’s secret, succession to an heir, two favours, one Ewe bell and two hides. Walk straight to the fold from any hill, collecting wood on the way.
+- **Run the flock over the edge** needs feud five, two marks on Bell Common and no stockades. Take 18 meat, six pelts and three bells. The people leave for good. The ford survives only if already open, the dogs and sheep disappear and Bell Common holds one trail. Search the ruins for a bell and iron each season.
 
 ### The great hunt
 
 Take four different kinds of prey, sign five hills and catch the late marquis or learn Mother Latch’s secret. Follow the heartbeat at the Nape. The marquis’s memory gives Big heart. Bring Gall for his jaw, sign the Nape three times, roll in peat, flank, close all the way and bay.
 
-Sparing the hart opens a route from the Nape to the Blue Stair. Killing it stops migration and mark decay and gives an antler that takes you from Houndfell to the Blue Stair.
+Sparing the hart opens a route from the Nape to the Blue Stair. Killing it stops migration and mark decay and gives an antler that takes you from Houndfell to the Blue Stair. Only one trail returns per hill each season after the kill.
