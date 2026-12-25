@@ -1,4 +1,4 @@
-import {option,first,remember,earnings,previous,coins} from './common.mjs'
+import {option,first,remember,earnings,previous,arrange} from './common.mjs'
 import {season} from '../weather/climate.mjs'
 
 // All outside help is a visit initiated by the player. People lend skills,
@@ -120,4 +120,19 @@ export function after(c,add){
     c.give('grCoat');remember(c,'Your height against the old green door.')
   })
   if(f.doorKey)eat('annual','Read them a page from the old book','Your own voice is a little thin to begin with. The words are just the way you left them. When you lift your head the kitchen is empty bar one small boy at the window. He stays there a little longer with his head turned towards the water. Then the light changes and it is Tod with a good deal more hair, a full head taller, standing in just that place.',{hours:1},()=>c.log(previous(c)))
+  if(f.doorKey)eat('otherBoy','Open the letter at the bottom of the pile','“Dear Mrs Pike, I have been walking the wrong way round the warehouses for a little over two years now. I can walk round the other way if it is all right by you. Please let me know by way of the night watch at Orr Ferry. I have to be up there for six. Yours truly, Dick Wash.”\n\nYou find the old watchman’s note where he has passed it on. He explains, because he was asked to, that this is the boy Arn fetched off the shoal. He was nineteen then. He didn’t sign on at the quay again until last week.',{},()=>{
+    arrange(f,'watch')
+  })
+  if(f.watchVisit) {
+    eat('allow','Give her his answer',()=>f.meetAgain?
+      '“He said he wanted to meet whoever goes out on the boat these days.” Mara puts down the piece of herring she is working on and looks straight at you. “So you told him he might come here? Well I shall go to Beryl’s that day.” She stands her knife up at the side of the plate. “I’m not pleased it was that way round. What happened. He doesn’t need me to tell him that.”':
+      '“He’s going to come round the short way in the mornings.”\n\nMara takes a little time to answer. “Go round that side when he’s coming and you’ll see it from there. It’s an awfully long way extra he’d have had to come out by the saw pit. In the dark too.”')
+    if(f.allow) eat('light','Leave a light burning for the morning',()=>{
+      const who=f.launched?'You and Bess are on your way out with the boat.':f.boat==='sold'?'Bess is mending the end of a rope.':'The boat is pulled up still, on two pieces of timber out of the yard.'
+      return who+' '+(f.meetAgain?'He comes up the path. Though you have heard people say how very young he looks you are taken aback by the loose, plain face of a man who has got up long before his time. “Have you ever fallen in?” he asks. And off you go together into the business of being wet in the dark.':'You are at the kitchen window when he passes the lighted house on his way to the watch. You don’t call out to him. He has an immense stride. He nearly misses his footing on the third step down but you are the only one who sees it.')+
+        '\n\n'+(f.firstBook?'Upstairs, Tod is opening the book to the back picture. He has started on a second book. This one too will have a picture of the river.':'Upstairs, Tod turns over in his sleep and gives a little cough.')+' Mara is back for breakfast. The old kettle comes up to the boil.'
+    },{hours:4},()=>{
+      c.mark('morning','The short way round the warehouses');c.xp('heart',3);remember(c,'Dick Wash came the short way to work.')
+    })
+  }
 }

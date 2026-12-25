@@ -3,6 +3,7 @@ import {option,clear,arrange,trip,remember,earnings,coins} from './common.mjs'
 // An errand survives a turn of the household book unless the event it
 // was for has already happened. No clocks running on visits or letters.
 export const contacts={
+  watch:['quay','a message for the night watch'],
   mick:['coast','Mick by the nets'],
   bess:['quay','Bess and the boat'],
   visit:['green','Mara’s old friends'],
@@ -110,6 +111,17 @@ export function abroad(c,add) {
   if(!f.started)return
   const meet=option(c,add,'Penny Stairs')
   for(const id of f.todo)if(where(c,id)[0]===at)switch(id) {
+    case 'watch':
+      meet('watchman','Take Mara’s note to the night watch','“Yes by all means,” said the note, in the little dark strokes she puts on her good work. He turns it over and back in his hand. “Are you one of the family?”\n\nYou tell him how it is and he asks if he might see the boat one day. “See who’s there. I used to have a good friend used to help get her in. Worked up in the yard where I did.” His voice goes into a different key for a moment. “Not him that died. A different fellow.”')
+      if(f.watchman){
+        meet('meetAgain','Offer to be there in the morning','“I can come up as far as the wall. I can’t stay for breakfast or anything. I’ve got to get the lamp in by six.” You make a little business of going over the order you’ll take his end in, his hands here, yours there, as if it was he who’d asked for your help.',{hint:'Pass the invitation on to Mara. She’ll decide about meeting him.'},()=>{
+          clear(f,'watch');f.watchVisit=true
+        })
+        meet('giveWay','Describe the boat and leave it there','He wants to know what every last part is like and where the new holes have been put in for the lashings. You draw the line of the hull with a wet finger on the table between you. You think he will be able to picture the boat as long as he likes now whether he goes down there or not.',{hint:'Let him come and go without a formal meeting.'},()=>{
+          clear(f,'watch');f.watchVisit=true
+        })
+      }
+      break
     case 'bess':bess(c,meet);break
     case 'mick':mick(c,meet);break
     case 'nell':nell(c,meet);break

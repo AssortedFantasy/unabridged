@@ -30,6 +30,8 @@ Mrs Batt’s workbench turns a missing raindrop into two salt, a gull feather in
 
 You can sew two missing things into equipment at the same bench. Craft 2 shortens the work from three hours to one. Equip the result in Character.
 
+Keeping vigil at [Penny Stairs](grief.md) also lets you hear Bram at dinner. Either ending for Bram lets you call him to the Pikes’ kitchen.
+
 | Equipment | Materials | Advantage |
 |---|---|---|
 | Glass for reading dreams | Pin, drop | Tow a boat directly to its mark. Focus 2, Sail 2 or Lore 3 also works. |

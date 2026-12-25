@@ -114,9 +114,9 @@ export function workshop(c,add) {
   if(!c.has('grSaw'))jobs('saw','Fit your own bow saw','You shape the warm wood of the grip about the crook of your hand. It has a black line on the back where you put the hot blade down before you knew where you wanted it.',{cost:{wood:1,iron:1},hours:3,hint:'Wear in hand for Craft, Blade and quicker cuts.'},()=>{c.give('grSaw');c.xp('craft',2)})
   if(!c.has('grBelt'))jobs('belt','Stitch a porter’s harness','The worn leather has two sets of holes from previous owners. You make another next to them. A little weight settles onto your hips when you try it with the first bag of nails. You feel up to another.',{hours:2,cost:{cloth:1,rope:1},hint:'Wear for Might and Haul. Improve your earnings at the slip.'},()=>{c.give('grBelt');c.xp('craft')})
   const {storm,wet,kind}=roadWeather(c)
-  const strength=Math.min(3,c.trait('haul')+Math.floor(c.trait('might')/2))
+  const strength=Math.max(0,Math.min(3,c.trait('haul')+Math.floor(c.trait('might')/2)))
   const pay=4+strength+(c.rank('wild')>=3?1:0)
-  const protection=c.trait('rain')||c.wears('grCoat')
+  const protection=c.trait('rain')>0||c.wears('grCoat')
   const hours=4+(wet&&!protection?2:0)
   add('porter','Unload at the slip · '+coins(pay),{group:'Paid work',hours,hint:'For your own pocket. Weather — '+kind+(wet&&!protection?'. Two extra hours without rain gear.':'.'),disabled:storm&&!protection?'Storm. Wear rain gear or work inside.':''},()=>{
     c.give('coin',pay)
@@ -127,7 +127,7 @@ export function workshop(c,add) {
     ]))
     if(!f.porter){f.porter=true;c.xp('wild',2)}
   })
-  const tally=3+Math.min(4,Math.floor(c.rank('lore')/2)+c.trait('focus'))
+  const tally=3+Math.max(0,Math.min(4,Math.floor(c.rank('lore')/2)+c.trait('focus')))
   add('tally','Sort the dry cargo · '+coins(tally),{group:'Paid work',hours:4,hint:'Your pay. Knowledge of marks and a steady eye are worth money.'},()=>{
     c.give('coin',tally)
     c.log(c.pick([

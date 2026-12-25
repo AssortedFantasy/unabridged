@@ -1,4 +1,4 @@
-import {season,weather} from '../weather/climate.mjs'
+import {weather} from '../weather/climate.mjs'
 
 // The gaps between domestic scenes can be spent anywhere. They aren't a
 // subscription: the household only settles a sample week's expenses when
@@ -29,7 +29,7 @@ export const titles=['The man on the boards','Three days of callers','A house to
 export const coins=n=>n+' '+(n===1?'penny':'pennies')
 export const startWeek=()=>({food:0,fire:0,used:0})
 export function fresh(){
-  return {ch:0,bank:2,arrears:0,shorts:0,week:startWeek(),letters:[],stock:[],projects:{},training:0,memories:[],todo:[]}
+  return {ch:0,bank:2,arrears:0,shorts:0,week:startWeek(),stock:[],projects:{},training:0,memories:[],todo:[]}
 }
 export function remember(c,s){
   if(!c.f.memories.includes(s))c.f.memories.push(s)
@@ -61,7 +61,7 @@ export function bill(c) {
   const f=c.f,w=f.week
   // The company of a paying guest trades privacy for rent relief. A
   // small permanent minimum keeps the house connected to the river trade.
-  const rent=(f.tenure==='share'?2:4)-(f.boarder?2:0)
+  const rent=f.boarder?2:4
   const plates=f.ch===0?(f.funeral==='open'?5:3):f.ch>=3&&(f.school==='town'||f.studio)&&!f.homeward?2:3
   const heat=Math.max(1,(f.snap?3:2)-(f.projects.sash?1:0))
   const food=Math.max(0,plates-w.food)*plateCost

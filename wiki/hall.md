@@ -28,6 +28,8 @@ Return to the gate after the wedding. Count heads and speak to the survivors. Wi
 
 If all three captives escape, ask about dreaming houses at the [Sleepers’ Exchange](dream.md) on the Velvet Border. An old acquaintance has left a mark there.
 
+After the vigil at [Penny Stairs](grief.md), you can answer Polly’s jam-paper call without a skill check. In turn, the whole wedding party escaping lets you call on the bakers at Penny Stairs.
+
 ## Spoilers
 
 ### Six knocks, three rescues
