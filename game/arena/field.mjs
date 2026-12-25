@@ -28,6 +28,7 @@ export const has=(x,trait)=>x.trait===trait
 export const nextPost=g=>wrap(g.ring+g.speed)
 export const left=g=>4+g.extra-g.age
 export const total=g=>g.half*2
+export const remaining=g=>(g.n<g.half?g.half:total(g))-g.n
 export const boost=(x,n)=>{x.breath=clamp(x.breath+n,0,6)}
 export const skill=(x,i)=>x.stats[i]-(x.breath<=1&&!(has(x,'iron')&&(i===0||i===3))?2:0)
 export const attackStat=m=>m.kind==='goal'?2:m.kind==='pass'?1:0

@@ -1,15 +1,15 @@
 // The two leading attacks form the public scouting report. Resolve the
 // committed plan only after choosing a guard. Neither side gets rerolls.
 import {attacks,guards,odds,carrier,dist,own,skill,goalValue,endPos,nextPost,
-  total,left,resolve,clamp,heatAfter,swap,kick,shotChance,runners,has} from './field.mjs'
+  total,remaining,left,resolve,clamp,heatAfter,swap,kick,shotChance,runners,has} from './field.mjs'
 
 function utility(g,m,d,style){
   const {p,foul}=odds(g,m,d)
-  const shot=m.kind==='goal',pass=m.kind==='pass',time=Math.min(total(g)-g.n,left(g))
+  const shot=m.kind==='goal',pass=m.kind==='pass',time=Math.min(remaining(g),left(g))
   const urgent=g.score[g.side]<g.score[1-g.side]&&total(g)-g.n<=3
   const shooting=p/100*goalValue(g)
   if(shot)return shooting+(style==='hunt'?.48:0)+(style==='read'&&dist(carrier(g).pos,g.ring)>=3?.43:0)+(urgent?.12:0)
-  if(time===1&&(!pass||!has(own(g)[m.i],'air')||g.extra||g.n+1===total(g)))return -4
+  if(time===1&&(!pass||!has(own(g)[m.i],'air')||g.extra||remaining(g)===1))return -4
   const r=pass?own(g)[m.i]:carrier(g)
   const distance=dist(endPos(g,m),nextPost(g))
   const heat=pass?heatAfter(g,m):g.heat

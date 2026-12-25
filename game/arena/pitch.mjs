@@ -1,12 +1,12 @@
 import {clubs,full,nick,traits,grades} from './people.mjs'
 import {
-  skies,laws,total,left,post,nextPost,wrap,approach,has,boost,skill,effort,
+  skies,laws,total,remaining,left,post,nextPost,wrap,approach,has,boost,skill,effort,
   goalValue,runners,carrier,own,guards,attacks,odds,guardMove,heatAfter,swap,
   resolve,label,shotChance,worth,endPos,dist
 } from './field.mjs'
 import {bestAttack,bestGuard,sees,refresh,prepare,simBeat,startShots,autoShots,shots,keeper} from './tactics.mjs'
 
-const progress=g=>Math.min(total(g)-g.n,left(g))
+const progress=g=>Math.min(remaining(g),left(g))
 const hero=g=>runners(g.teams[0]).find(x=>x.id==='me')
 const starRow=x=>nick(x.id)+' '+x.box.points+'pt · shots '+x.box.goals+'/'+x.box.shots+
   ' · pass '+x.box.passes+'/'+x.box.tries+' · '+x.box.assists+' assists · '+x.box.stops+' stops'
@@ -178,7 +178,7 @@ export function pitchActions(c,add,done){
     if(!g.support)button('cut','Move or screen','Make one supporting move before the pass.',()=>{g.selected=i;g.menu='move';c.log('You look for space.')})
   }else{
     for(const m of attacks(g)){
-      const shot=m.kind==='goal',pass=m.kind==='pass',extra=pass&&has(own(g)[m.i],'air')&&!g.extra&&g.n+1<total(g)
+      const shot=m.kind==='goal',pass=m.kind==='pass',extra=pass&&has(own(g)[m.i],'air')&&!g.extra&&remaining(g)>1
       button(m.kind+(m.i??m.step??''),label(g,m),difficulty(g,m),()=>play(c,m,g.plan.cover,done),
         progress(g)===1&&!shot&&!extra?'Clock expires · shoot now':'',m.kind==='run'?'Carry':'Throw')
     }

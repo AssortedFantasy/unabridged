@@ -3,3 +3,28 @@ const act=text=>text.split(' ').map(k=>'arena:'+k)
 export const tests=[
   {name:'coach debut',steps:[go,act('coach scrub manage rules back manage delegate report final ledger final home')],check:c=>c.f.games===1&&c.f.last.n===8}
 ]
+
+const home=act('coach')
+const week=act('playleague manage delegate league')
+const rounds=Array(7).fill(week)
+const short=act('scrub manage delegate home')
+tests.push(
+  {name:'player cuts',steps:[go,act('runner scrub sing pass2 cut offnext trust cut offnext trust goal mark2 pass2 cut offnext trust cut offnext trust')],
+    check:c=>c.f.lines.me.games===1&&c.f.lines.me.passes>0},
+  {name:'coach screens and substitutes',steps:[go,home,act('scrub direct choose2 offnext manage sub choose3 on0 pass2 run1 run1 goal mark2 pass2 run1 goal')],
+    check:c=>c.f.wins===1&&c.f.lines.nan.games===1&&c.f.last.subs[0]===2},
+  {name:'cup shootout',seed:29,steps:[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal pen0 pen1 pen2')],
+    check:c=>c.f.last.pens.over&&c.f.last.pens.n===3},
+  {name:'league and frying pan',seed:33,steps:[go,home,act('league season'),rounds,
+    act('schedule league results show0 league leaders league home cups enterfry playcup manage delegate cups playcup manage delegate cups oldcup')],
+    check:c=>c.f.season.place===1&&c.f.games===9&&c.f.cups.fry&&Object.values(c.f.season.clubs).every(x=>x.w+x.d+x.l===7)},
+  {name:'scout and hearing',steps:[go,act('coach staff scout lookpip home'),'go:steppe','go:vine','arena:signpip','go:green','go:market','buy:ink','buy:ore','go:green','go:vine','go:steppe','go:arenaYard',
+    act('staff squad slot1 swappip home'),short,short,act('committee case cast copy alarm home staff training trainpip drill0 training home cups enterworks playcup manage retire yield')],
+    check:c=>c.f.lines.pip.games===2&&c.f.work.pip[0]===1&&c.done('arena:witness')&&!c.f.cup},
+  {name:'a reflection and her own hook',steps:[go,home,Array(6).fill(short),act('committee carefund concert home'),
+    'go:steppe','arena:fanstea','go:vine','go:orchard','go:glass','arena:glass','go:orchard','go:vine','go:steppe','go:arenaYard',
+    act('committee mirror echo home staff squad slot0 swapecho home crowds next fanstea derby manage delegate')],
+    check:c=>c.done('arena:echo')&&c.f.lines.echo.games===1&&c.f.rivals.tea.bond}
+)
+
+
