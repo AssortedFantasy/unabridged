@@ -23,13 +23,13 @@ export function writeBelief(c,p,k,v,rows) {
   const changed=rows.filter(i=>table[i]!==v)
   for(const i of changed) table[i]=v
   const after=law(f,p,k)
+  if(changed.length&&table.every(n=>n===v)) c.mark('one','Made three circles speak as one')
   if(before!==after) {
     c.log(towns[p]+' · '+(after===null?'Nobody agrees. For the first time in years the water here is just wet.':words(k,after).change))
     if(!f.wonders.includes(k+':'+after)&&after!==null) {
       f.wonders.push(k+':'+after)
       c.xp('heart')
     }
-    if(after!==null && table.every(n=>n===after)) c.mark('one','Made three circles speak as one')
     if(after!==null && ports.every((_,q)=>law(f,q,k)===after) && c.mark('coast','Put a single tale in every port')){
       c.give('songConch')
       c.log('The same little change in all four harbours. Now even the tide pools inland will do it. A handful of water held to the ear repeats your poem. The boys at the Eye bring you a shell to carry it in. Send a line to every hearth at once.')
@@ -215,7 +215,7 @@ export function tell(c,add,p,go) {
       f.page='ready'
       c.log(block?'One wet sheet under every door. “If they catch me,” the boy says happily, “I’m too young to read.”':'“Do I have to be the one who saw it?” The boy rehearses an air of quiet certainty.')
     }
-    circles.forEach((name,i)=>add('runner'+i,'Whisper to the '+name,{hours:0,cost:{coin:2},group:press,hint:towns[q]+' · replace '+shortName(d.k,f.beliefs[q][d.k][i])+' with '+words(d.k,d.v).name+' in four hours.'},()=>run([i],false)))
+    circles.forEach((name,i)=>add('runner'+i,'Whisper to the '+name,{hours:0,cost:c.has('songPin')?{songPin:1}:{coin:2},group:press,hint:towns[q]+' · replace '+shortName(d.k,f.beliefs[q][d.k][i])+' with '+words(d.k,d.v).name+' in four hours.'},()=>run([i],false)))
     if(c.has('songBlock')) circles.forEach((name,i)=>add('print'+i,'Print for all but the '+name,{hours:0,cost:{ink:1},group:press,hint:'Send the same version to both other circles.'},()=>run([0,1,2].filter(k=>k!==i),true)))
   }
 }

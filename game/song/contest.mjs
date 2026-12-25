@@ -137,7 +137,7 @@ function open(c,p) {
   c.log(r.intro+'\n\nFirst to '+r.goal+' cheers in four exchanges. You must start speaking before the insult is finished. '+cases.join(' '))
 }
 const cardNo = m=>4-m.hand.length
-function faces(m) {
+export function faces(m) {
   const j=cardNo(m)
   if(m.read||j%2===1) return [m.cards[j]]
   const pair=m.cards.slice(j,j+2)

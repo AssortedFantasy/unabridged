@@ -84,7 +84,7 @@ export function sailing(c,add,p) {
   const f=c.f
   if(p>=0){
     add('sea','Take Toll’s boat to the ring',{group:route,hint:'Four jars, one stroke from each port. You can always sail home.'},()=>cast(c,p))
-    if(c.done('song:land')&&f.friends[4]) add('path','Follow Plait’s path to the well',{group:route,hours:2,hint:'Return directly to the inner shore.'},()=>{
+    if(c.done('song:land')&&(f.friends[4]||c.has('songCup'))) add('path','Follow Plait’s path to the well',{group:route,hours:2,hint:'Return directly to the inner shore.'},()=>{
       c.move(inside)
       c.log('A path of warm stones under a skin of sea. A pair of heavy boots hung on a post. You climb up the last few steps on your hands.')
     })
@@ -97,7 +97,7 @@ export function sailing(c,add,p) {
     return
   }
   if(c.at===inside) {
-    ports.forEach((k,i)=>add('return'+i,'Sail home to '+towns[i],{group:'Outward passage',hours:2},()=>dock(c,i,true)))
+    ports.forEach((k,i)=>add('return'+i,'Sail home to '+towns[i],{group:'Outward passage',hours:i===0?1:2},()=>dock(c,i,true)))
     return
   }
   if(c.at!==water) return
