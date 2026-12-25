@@ -3,7 +3,7 @@
 import {accounts,siteNames} from './orbit/common.mjs'
 import neighbours from './orbit/neighbours.mjs'
 import fever from './orbit/fever.mjs'
-import exchange from './orbit/exchange.mjs'
+import exchange,{tracking} from './orbit/exchange.mjs'
 import war from './orbit/war.mjs'
 import outer from './orbit/outer.mjs'
 import riders from './orbit/riders.mjs'
@@ -32,13 +32,14 @@ export default {
     const f=c.f
     if(!f.landed)return
     const tasks=siteNames((i,v)=>f.citizens[i]?'':v[1]+(f.houses[i]?' needs a ruling':' needs housing'))
-    const lead=f.lo?'Plan a city at Lo. Use the ruler on the king’s roads.':
+    const lead=f.lo&&f.doors.every(d=>d.shop>=0)?(f.petitions.length===3?'':f.petitions.length===2&&!f.prosper?'Open all three workshops during the same shift at Lo.':'Convene the three streets at Lo to run shifts and hear petitions.'):
+      f.lo?'Plan a city at Lo. Use the ruler on the king’s roads.':
       f.outer?'Take a rider from Wrack and light the Forge to reach Lo.':
       f.treaty?'Pass beyond the batteries at Oar.':
       f.ran?'Return to Oar to hear the testimony and set terms.':
       f.manifest||f.citizens.filter(Boolean).length>=2||c.done('orbit:witness')?'The convoy to Oar is sailing from the barge.':
       'Trade at the Cloth Market or house a family and visit the fever beds above the inn.'
-    return 'Relief barge at Orr Ferry. '+accounts(f)+' '+(tasks?tasks+'. ':'')+lead
+    return ['Relief barge at Orr Ferry.',accounts(f),tracking(c),tasks&&tasks+'.',lead].filter(Boolean).join(' ')
   },
   tests:campaigns.flatMap(p=>p.tests||[])
 }

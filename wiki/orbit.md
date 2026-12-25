@@ -27,7 +27,9 @@ The outland exchange opens in the Cloth Market as soon as the barge arrives. Tur
 | Quince | Salt or ore | Walking seed | Autumn |
 | Loom | Bread or fish | Hour pearl | Summer |
 
-Buyers pay extra after 48 hours without a delivery. Prices also respond to how you settled affairs in March. Craft plus Haul 4, a fleet mast and a complete [Pear Sea](sail.md) survey each add one transit slot to the starting two. Guile, Speech and active escorts reduce postage. Sky weather, Rain, Wild, Sail and escorts affect transit time.
+The first dispatch or personal delivery to a buyer after 48 quiet hours adds three coin to the quote. Post locks the price when you send it, before halving the quote. Picking up your parcel later doesn’t restart the wait. A personal lot can be unpacked, so it only counts when you hand it over. Check your journal for delivery addresses and incoming parcels.
+
+Prices also respond to how you settled affairs in March. Craft plus Haul 4, a fleet mast and a complete [Pear Sea](sail.md) survey each add one transit slot to the starting two. Guile, Speech and active escorts reduce postage. Sky weather, Rain, Wild, Sail and escorts affect transit time.
 
 ## Beyond the ferry
 

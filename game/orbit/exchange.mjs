@@ -42,16 +42,22 @@ function quote(c,i){
 const title=(c,i)=>lanes[i][0]+' · '+lanes[i][2]+' for '+c.item(lanes[i][5]).name
 const ledger=c=>lanes.map(([name,,, ,,, ,season],i)=>{
   const q=quote(c,i)
-  return name+' · '+q.price+' coin direct · '+q.tariff+' carriage · '+q.transit+'h · high in '+season
+  const cool=48+last(c.f,i)-c.hour
+  return name+' · '+q.price+' coin direct · '+q.tariff+' carriage · '+q.transit+'h · high in '+season+' · '+(cool>0?'premium in '+cool+'h':'premium included')
 }).join('\n')
+export const tracking=c=>c.f.parcels.map(({i,eta,direct,goods})=>{
+  const [name,port]=lanes[i]
+  if(direct)return 'Deliver '+c.item(goods).name+' at '+c.place(port).name+'.'
+  return name+' post · '+(eta<=c.hour?'ready at the Cloth Market.':eta-c.hour+'h to the Cloth Market.')
+}).join(' ')
 const rates=c=>accounts(c.f)+'\n'+c.f.parcels.length+'/'+cap(c)+' lots in transit · '+customers(c.f)+'/4 buyers supplied. Sky weather · '+weather(c,'sky').kind+'.'
 function sales(c,i,payout,personal){
   const f=c.f,id=lanes[i][5]
   c.give(id)
   if(payout)c.give('coin',payout)
   fund(f,personal?3:1)
-  f.sales[i]++;f.lastSale[i]=c.hour
-  if(personal)f.direct[i]=true
+  f.sales[i]++
+  if(personal){f.lastSale[i]=c.hour;f.direct[i]=true}
   c.log((personal&&special(c,i)?answers[i]:manifests[i])+'\n\nReceived '+c.item(id).name+', '+payout+' coin and '+(personal?3:1)+' in the common purse.')
   if(f.sales[i]===1)c.xp('guile',2)
   if(customers(f)===4)c.mark('routes','Brought every port of March into the Cloth Market')
@@ -68,6 +74,9 @@ function commission(c,add){
     const hint=direct?'Personally deliver at '+name+'. Receive import plus local price and 3 for the purse.':'Pay '+tariff+' coin now. Collect here after '+transit+'h for an import, '+Math.floor(price/2)+' coin and 1 for the purse.'
     choices(c,add,{id:direct?'carry':'ship',label:direct?'Take aboard':'Send by post',options:opts,group:direct?'Deliver yourself':'Post to March',cost:direct?{}:{coin:tariff},hint,disabled:f.parcels.length>=cap(c)?'Finish another delivery':'',effect:(id,item)=>{
       f.parcels.push({i,direct,eta:c.hour+transit,coin:Math.floor(price/2),goods:id})
+      // Post locks its rate at dispatch. Collection order cannot extend
+      // demand or claim the same premium twice. Carried lots are unpriced.
+      if(!direct)f.lastSale[i]=c.hour
       f.order=-1
       c.log(direct?'You chalk '+name+' on the top of the bale. Leave it at the landing there.':'A clerk weighs the '+item.toLowerCase()+' and slips a blank sheet between the folds. By the time it comes back it will be full of news.')
     }})
@@ -113,7 +122,7 @@ export default {
   places:{orbitExchange:place('The outland exchange','Two carefully ruled columns take up the whole shop window. This side, wool. That side, years. There is a third column in a hand so small and crabbed it takes you a while to read the heading. DEAD LETTERS.')},
   scene(c){
     const f=c.f
-    if(c.at==='orbitExchange')return rates(c)+'\n\n'+(f.order>=0?title(c,f.order)+' · bring '+lanes[f.order][3].split(' ').join(', ')+'.':ledger(c))+'\n\nCarriage falls with Guile, Speech and escorts. Bad sky weather slows the post. A buyer pays 3 extra after 48h without a delivery.'
+    if(c.at==='orbitExchange')return rates(c)+'\n\n'+(f.order>=0?title(c,f.order)+' · bring '+lanes[f.order][3].split(' ').join(', ')+'.':ledger(c))+'\n\nCarriage falls with Guile, Speech and escorts. Bad sky weather slows the post. A buyer adds 3 to the quote after 48h without a dispatch or hand delivery.'
     if(c.at==='market'&&f.parcels.some(p=>!p.direct&&p.eta<=c.hour))return 'There is a parcel for you at the outland exchange.'
   },
   actions(c,add){
@@ -132,6 +141,7 @@ export default {
     })
   },
   tests:[
+    {name:'One premium for two lots of bread',steps:[begin,o('out go:market exchange order3 shipbread order3 shipbread waitPost waitPost collect1')],check:c=>c.f.lastSale[3]<=c.hour-48&&c.f.parcels[0].coin===2&&c.count('coin')===7},
     {name:'the dead letters',steps:post,check:c=>c.has('voidGlass')&&c.has('orbitRain')&&c.f.manifest},
     {name:'return passage',steps:[begin,o('out go:market buy:wood exchange order1 carrywood out go:green go:woods go:fell go:sky go:voidArch void:cross void:board void:plotLilt void:fly void:land deliver1')],check:c=>c.has('orbitRain')&&c.f.direct[1]}
   ]
