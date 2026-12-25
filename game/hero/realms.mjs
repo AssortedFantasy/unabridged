@@ -51,7 +51,7 @@ const contexts={
 }
 export function arrival(c,id){
   const f=c.f
-  f.area=id;f.panel='landing'
+  f.area=id;f.panel='landing';f.breach=false
   const mark=allies[id].find(k=>c.done(k))
   const acclaim=mark?'A cry goes up among the king’s riders. “'+title(c)+'! We heard of you even here.” They bear a standard worked in gold with the image of your deed. '+c.state.marks[mark].title+'.':
     c.fame>=25?'Even the wounded get to their feet. All across '+names[id]+' your standard is known. The enemy sounds the alarm.':
@@ -60,6 +60,7 @@ export function arrival(c,id){
 }
 function placeText(c,id){
   const f=c.f,w=weatherAt(c,id)
+  if(f.breach)return 'The road is open only for this expedition. Challenge the sovereign now or complete the approach for a permanent foothold.\n\n'+foes[id].name+'. '+foes[id].intent
   if(f.opened[id])return 'Your standard flies over the captured ground. '+(f.great.includes(id)?posted[id][3]:'The greater feat can still be won by taking the approach again.')+'\n\n'+foes[id].name+'. '+foes[id].intent
   return missions[id][1]+'\n\n'+rewards(c,id)+'\nWind '+w.wind+'/5 · '+w.kind+' · '+w.temp+'°C.'
 }
@@ -75,6 +76,7 @@ function launch(c,id,flank=false){
 }
 function secure(c,greater,line,bonus={}){
   const f=c.f,id=f.area
+  f.breach=false
   if(!f.opened[id]||greater)f.opened[id]=bonus
   if(greater&&!f.great.includes(id)){
     f.great.push(id)
@@ -90,20 +92,21 @@ function rout(c,reason){
   c.log(reason+' The warriors of '+band(c)+' fall back through the storm. Return to the Rise to muster again.')
 }
 function landing(c,add){
-  const f=c.f,id=f.area,a=f.opened[id]
+  const f=c.f,id=f.area,a=f.opened[id]||(f.breach?{}:null)
   if(a){
     option(add,'challenge','Challenge '+foes[id].name,'Begin the battle. '+(a.cut?'Open with '+a.cut+' damage. ':'')+(a.guard?'Extra guard '+a.guard+'. ':'')+(a.fire?'Extra fire '+a.fire+'.':''),
       ()=>begin(c,id,a),'The enemy')
   }
   if(!a||!f.great.includes(id)){
-    option(add,'advance',posted[id][1],a?'Try again for the greater feat. Your previous victory stands.':'Take the field. Defeat here allows another expedition.',()=>launch(c,id),'Advance',{hours:1})
+    option(add,'advance',posted[id][1],f.breach?'Secure the foothold before you go.':a?'Try again for the greater feat. Your previous victory stands.':'Take the field. Defeat here allows another expedition.',()=>launch(c,id),'Advance',{hours:1})
     if(secret(c,id))option(add,'flank','Strike from the hidden approach','Gain ground before the first clash. Your old maps, allies or deeds show the road.',()=>{
       launch(c,id,true)
       if(id==='thorn')f.op.cut=2
       c.log('By the light of a single star you lead the host down through the cloud. The first enemy sentry dies with the horn still slung across his back.')
     },'Advance')
-    if(!a)option(add,'storm','Storm the road head on','Sacrifice 14 host to skip the approach. Forfeit the greater feat unless you come back before defeating the sovereign.',()=>{
-      f.host-=14;secure(c,false,'You cast the full might of the host at the enemy. Through a rain of burning iron they break the shield line and pour through the defile.')
+    if(!a)option(add,'storm','Storm the road head on','Sacrifice 14 host. Skip the approach for this expedition only. No greater feat for storming.',()=>{
+      f.host-=14;f.breach=true
+      c.log('Through a rain of burning iron the host breaks the shield line and pours through the defile. Behind you the two halves of the enemy line are already wheeling inwards. Withdraw and the way will close.')
     },'Advance',{disabled:f.host<=14?'Need more than 14 host':'',hours:2})
   }
 }

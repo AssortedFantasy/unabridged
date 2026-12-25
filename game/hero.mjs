@@ -115,7 +115,7 @@ function riseActions(c,add){
 }
 function home(c){
   const f=c.f
-  f.area='';f.op=null;f.war=null;f.panel='council';c.move(rise)
+  f.area='';f.op=null;f.war=null;f.breach=false;f.panel='council';c.move(rise)
 }
 function report(c,elapsed,won){
   if(respond(c,elapsed,won))home(c)
@@ -130,7 +130,7 @@ function actions(c,add){
   if(f.panel==='battle')duel(c,add,report,warn)
   if(f.assault)return lastChoice(c,add)
   if(!f.war)realms(c,add)
-  option(add,'home','Return to the Rise','End the expedition. Keep captured ground. An unfinished approach or battle starts over.',()=>{
+  option(add,'home','Return to the Rise',f.breach?'End the expedition. The gap you stormed will close behind you.':'End the expedition. Keep captured ground. An unfinished approach or battle starts over.',()=>{
     home(c);c.log('You sound the recall. At the Rise fresh ranks come forward to bear the standard.')
   },'Expedition',{hours:1})
 }
@@ -151,6 +151,6 @@ export default {
   },
   defeat(c,at){
     if(at===crown&&c.f.assault)disaster(c)
-    if(at===front&&c.f.area){c.f.area='';c.f.war=null;c.f.op=null;c.f.panel='council'}
+    if(at===front&&c.f.area){c.f.area='';c.f.war=null;c.f.op=null;c.f.breach=false;c.f.panel='council'}
   },
 }

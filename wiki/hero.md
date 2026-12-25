@@ -19,6 +19,8 @@ Destroy all enemy sectors. Each sector shows its remaining strength and attack f
 
 Each round allows a supply and a champion’s cry before your main blow. A champion normally has one cry for the whole expedition. Guard carries over within a fight, up to 40. Fire goes up to 9. Strike to build it, then spend it on Nova against many enemies or Godsplitter against one. A volley with the sky fleet hits every sector. Use Shield wall or Rally to bring the fleet back into formation.
 
+After two consecutive Shield walls, enemies go around the formation. Each further wall banks guard, but any surviving enemy strikes the host directly. Use a different main blow to cover your flanks. Cries, supplies and target changes don’t break the sequence.
+
 **Host is your army’s strength.** Resting heals your character. Use a Phoenix draught, Iram’s cry or Rally to replenish the army. At zero host you lose.
 
 ## Connections
@@ -31,7 +33,7 @@ Veterans of the [Pale Reach](winter.md) or the [Windward Steps](crag.md) may fin
 
 ### Greater feats
 
-You can repeat a secured approach for its greater feat **until you defeat the sovereign**. Storming the road costs 14 host and skips the approach.
+You can repeat a secured approach for its greater feat **until you defeat the sovereign**. Storming the road costs 14 host and skips the approach for that expedition only. If you withdraw or lose, the gap closes. Complete the approach itself to keep the foothold.
 
 | Kingdom | Greater feat | Final advantage |
 | --- | --- | --- |

@@ -7,7 +7,14 @@ const realms=[sea,'wear:heroAnchor',h('map tospire flank dive wing egg bound div
   'wear:heroOak',h('weapons armstaff trophy trophy trophy trophy council siege hard confirm vow')]
 const chains=[realms,h('cries cryVala supply burnhorn hitnova supply burnbolt hitvolley hitvolley hitvolley hitshield')]
 const king=[chains,h('hitvolley')]
+const walls=[start,h('weapons armaxe council pacts pactsappers council map tosea storm challenge hitshield hitshield')]
 export const tests=[
+  {name:'Storming leaves no free road on a second expedition',steps:[start,h('map tosea storm home map tosea')],
+    check:c=>!c.f.opened.sea&&!c.f.breach&&c.f.host===44},
+  {name:'A third shield wall leaves both flanks open',steps:[walls,h('hitshield')],
+    check:c=>c.f.war.guard===18&&c.f.host===9},
+  {name:'A volley closes both flanks',steps:[walls,h('hitvolley hitshield hitshield hitvolley hitshield')],
+    check:c=>c.done('hero:freesea')&&c.f.host>0},
   {name:'Banner and weapon of the iron host',steps:[start,h('banner'),{id:'hero:paint',answer:'The Iron Host'},h('council weapons armmaul'),{id:'hero:name',answer:'Red Wrath'},h('council captains leadAdara leadAdara council stores empty packlife packhorn council map tosea home')],
     check:c=>c.f.band==='The Iron Host'&&c.f.armName==='Red Wrath'&&c.f.party[0]==='Rann'},
   {name:'Siege veteran at the threshold',steps:['path:past','path:pastsiege','path:trainblade','path:takeward',start,h('pacts pactwall council map towinter storm challenge')],

@@ -9,7 +9,7 @@ const living=hp=>hp.flatMap((n,i)=>n?[i]:[])
 const broken=hp=>hp.filter(x=>!x).length
 const target=(hp,i)=>hp[i]?i:strongest(hp)
 const tally=hp=>hp.join('/')
-export const rules='Destroy every sector. A living sector strikes the host after your blow. Its current force is in brackets. Broken lines cannot attack. Any guard left over carries through the battle. Host lost carries into the next battle.\n\nChange target freely. Gain fire with ordinary blows. Spend it on Nova or Godsplitter. You can call one champion and use one supply between blows. Neither takes a round. Normal rest restores your personal health only. Host at zero means defeat.'
+export const rules='Destroy every sector. A living sector strikes the host after your blow. Its current force is in brackets. Broken lines cannot attack. Any guard left over carries through the battle. After two consecutive Shield walls the enemy can go round them. Use a different blow to secure your flanks. Host lost carries into the next battle.\n\nChange target freely. Gain fire with ordinary blows. Spend it on Nova or Godsplitter. You can call one champion and use one supply between blows. Neither takes a round. Normal rest restores your personal health only. Host at zero means defeat.'
 export function begin(c,id,boost={}){
   const f=c.f,d=foes[id],hp=[...d.hp]
   if(chosen(c,'shadow'))hp[strongest(hp)]-=6
@@ -41,6 +41,7 @@ export function combatText(c){
   if(w.sub==='cries')prompt='Once per champion per expedition. '+(f.used.length?'Spent — '+join(f.used)+'.':'All ready.')
   if(w.sub==='supply')prompt=inventory(c)+'.'
   const ward=w.banned&&w.hp[3]?' The shield binds '+moves[w.banned][0]+'.':''
+  if(w.walls>=2)prompt+=' Flanks exposed. Another Shield wall lets attacks bypass guard.'
   const fleet=chosen(c,'aerial')?(w.formation?' Sky fleet ready.':' Shield wall or Rally reforms the fleet.'):''
   return d.name+' · round '+(w.turn+1)+'. '+d.intent+ward+fleet+'\n'+foesAt+'\n\n'+
     title(c)+' · '+weaponName(c)+' +'+armPower(c)+' · target '+d.parts[w.aim]+'.\nHost '+f.host+'/'+full(c)+' · guard '+w.guard+' · fire '+w.fire+'/9. '+prompt
@@ -48,7 +49,7 @@ export function combatText(c){
 const moves={
   strike:['Drive the attack','Strike your target and build 2 fire.'],
   volley:['Rain of spears','Hit your target and the next standing sector. Gain 1 fire.'],
-  shield:['Shield wall','Strike and build guard. Gain 1 fire.'],
+  shield:['Shield wall','Strike and build guard. Gain 1 fire. After two walls, change blows or be flanked.'],
   feint:['Vanish in the clash','A swift cut. Silence the strongest reply. Gain 1 fire.'],
   rally:['Rally the host','Restore host as you strike. Spend 1 fire.',1],
   nova:['Nova','Consume all fronts in starfire. Spend 5 fire.',5],
@@ -125,7 +126,8 @@ function attack(c,key){
   const force=incoming(c,w,o.hp)
   if(key==='feint')force[strongest(force)]=0
   const harm=Math.max(0,sum(force)-2*Number(troop(c,'Rann'))-2*Number(arm(c,'bow')))
-  o.host-=Math.max(0,harm-o.guard);o.guard=Math.max(0,o.guard-harm)
+  if(key==='shield'&&w.walls>=2)o.host-=harm
+  else {o.host-=Math.max(0,harm-o.guard);o.guard=Math.max(0,o.guard-harm)}
   if(w.id==='winter'&&o.hp[0]&&w.last===key)o.host-=4
   return finish(c,o)
 }
@@ -154,6 +156,8 @@ const preview=o=>'Enemy '+tally(o.hp)+' · host '+o.host+' · guard '+o.guard+' 
 function apply(c,o,key,line,respond){
   const f=c.f,w=f.war
   if(key){
+    if(key==='shield'&&w.walls>=2&&sum(o.hp))line+=' The enemy pours around both ends of the wall, straight into your exposed ranks.'
+    w.walls=key==='shield'?(w.walls||0)+1:0
     if(!f.assault)f.repertoire[key]=(f.repertoire[key]||0)+1
     if(key==='volley')w.formation=false
     if(chosen(c,'aerial')&&(key==='shield'||key==='rally'))w.formation=true
@@ -208,7 +212,7 @@ export function duel(c,add,respond,warn){
     const end=!sum(o.hp)&&w.id==='king'&&o.host>0
     const danger=f.assault&&o.host<=0?' TOTAL DEFEAT.':!end?risk:''
     const blocked=k===w.banned&&w.hp[3]
-    const info=k==='volley'&&w.formation?'The fleet hits every sector. Shield wall or Rally reforms it.':hint
+    const info=k==='shield'&&w.walls>=2?'Flanked. Any reply ignores your guard.':k==='volley'&&w.formation?'The fleet hits every sector. Shield wall or Rally reforms it.':hint
     option(add,'hit'+k,name,info+' '+preview(o)+danger,()=>apply(c,o,k,cuts[k],respond),'Round '+(w.turn+1),{hours:1,disabled:blocked?'Break the Shield of skulls':cost>w.fire?'Need '+cost+' fire':''})
   }
   option(add,'cries','Champion’s war cry','Free. One per champion, one between blows.',()=>{w.sub='cries'},'Commands',{disabled:w.cry?'Used this round':''})
