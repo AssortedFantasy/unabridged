@@ -1,0 +1,20 @@
+// After void:contact, void:cradle or tide:tomorrow, at quay.
+// orbit:landing, orbit:houses and orbit:charter. Exports orbitRain.
+import {accounts,siteNames} from './orbit/common.mjs'
+import neighbours from './orbit/neighbours.mjs'
+const campaigns=[neighbours]
+const places={},items={}
+for(const p of campaigns){Object.assign(places,p.places);Object.assign(items,p.items)}
+export default {
+  id:'orbit',title:'The Inshore Stars',places,items,needs:['void','tide'],
+  guide:{at:'quay',text:'After meeting the ocean of Lilt, finding the dark nursery or saving the lost day, look under the ferry for the first arrivals from March.'},
+  init:()=>Object.assign({},...campaigns.map(p=>p.init?.())),
+  actions(c,add){for(const p of campaigns)p.actions(c,add)},
+  scene(c){return campaigns.map(p=>p.scene?.(c)).filter(Boolean).join('\n\n')},
+  journal(c){
+    const f=c.f
+    if(!f.landed)return
+    return 'Relief barge at Orr Ferry. '+accounts(f)+' '+siteNames((i,v)=>f.citizens[i]?'':v[1]+(f.houses[i]?' needs a ruling':' needs housing'))+'.'
+  },
+  tests:campaigns.flatMap(p=>p.tests||[])
+}
