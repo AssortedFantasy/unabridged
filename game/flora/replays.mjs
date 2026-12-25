@@ -2,7 +2,18 @@ const p=str=>str.trim().split(/\s+/).map(k=>k.includes(':')||k==='rest'?k:'flora
 const green=p('go:green look')
 const fen=p('go:woods go:fen look')
 const bench=p('go:green look case wool go:woods look case sleepers go:fen look case sill go:woods go:green go:market go:quay look case key go:market look case')
+const list=answer=>({id:'flora:write',answer})
 export default [
+  {name:'Free up the willow',steps:[green,p('groups groupwoody pickWillow home tags'),list('fiber -herb -bark -grain, willow'),'flora:pickFlax'],
+    check:c=>c.has('floraFlax')&&c.has('floraWillow')},
+  {name:'One of each',steps:[green,p('pickFlax pickMint pickWool tags'),list('fiber, flax, herb spice'),'flora:parcel'],
+    check:c=>c.count('floraWool')===c.f.book.Wool.total-1&&c.f.carrier>c.hour},
+  {name:'An opening in the weather',steps:[green,'flora:tags',list('mint -poison'),p('row0 sheetMint pickMint first pickMint useMint')],
+    check:c=>c.f.panel==='recipe'&&c.f.book.Mint.total>=2},
+  {name:'Different country',steps:[green,'flora:tags',list('mint, oak, rush'),p('row0 sheetMint pickMint go:woods look card row1 sheetOak pickOak go:fen look card row2 sheetRush pickRush card parcel')],
+    check:c=>c.done('flora:round')},
+  {name:'A bad spelling',steps:[green,'flora:tags',list('badspelling'),list('fibre'),p('row0 sheetFlax pickFlax card clear')],
+    check:c=>!c.f.list&&c.has('floraFlax')},
   {name:'What a pen can do',steps:[p('path:past path:pastcell'),bench,p('sale')],check:c=>c.done('flora:sale')&&c.f.sites.fen.warrant&&c.f.parish.ended},
   {name:'Boots',steps:[p('path:past path:pastsiege'),bench,p('breach')],check:c=>c.done('flora:breach')&&c.f.sites.fen.broken&&c.has('iron',4)},
   {name:'Two voices carry',steps:[p('path:past path:pastcourt'),bench,p('common')],check:c=>c.done('flora:common')},

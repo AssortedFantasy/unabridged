@@ -4,6 +4,7 @@
 // Permanent agreements flora:common or flora:carriers. See also :drain,
 // :move, :strip, :nectar, :glass, :homestead, :twelve, :shelf, :flora.
 // Fields are local investments outside the public movement graph.
+import {write,shortcut,listScene,listActions} from './flora/card.mjs'
 import {sense} from './flora/gaze.mjs'
 import {weather} from './weather/climate.mjs'
 import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase} from './flora/book.mjs'
@@ -25,6 +26,7 @@ function overview(c,s,w){
   const f=c.f,z=land[c.at],p=f.panel
   const count=Object.keys(f.book).length
   const here=z.title+' · '+w.season+' · '+w.kind+' · '+ground(c.at,s)+' · '+summarize(s)
+  if(['card','sheet','choices'].includes(p))return listScene(c)
   if(p==='soil')return here+'\n\nLocal ground · '+z.soil+'. Loam favours crops, peat favours fungi, chalk favours flowers and grit favours herbs. A native soil match adds one unit at the harvest of each managed stand.'
   if(p==='case')return caseScene(c)
   if(p==='home')return here+'\n\n'+sense(c,z,s)+' '+panels[f.mode]+'. '+z.all.length+' local materials. Search out of season for smaller lots.'
@@ -49,18 +51,20 @@ const allKeys=[...searchKeys,...Object.keys(indexed).filter(k=>!searchKeys.inclu
 function home(c,add,s,w){
   const f=c.f,z=land[c.at],go=turn(c,add,'Field book')
   for(const id of z.first)gather(c,add,s,w,records[id],'Nearby')
+  shortcut(c,add)
   go('groups','Browse all local finds','groups','You open the local list at '+z.title+'.',{group:'Nearby',hint:'Choose a material group, or change how you gather.'})
   go('bag','Work or sell a sample','bag','You shake the basket open. A few seeds roll into the seam.')
   go('stands','Plant and tend','stands','You walk the length of the margin.')
   go('works','Manage water and shade','works','You take the level of the ground with a weighted string.')
   go('stock','Keep bees and insects','stock','You check the legs of the nearest stand for signs of ants.')
-  go('tags','Find a material','tags','The guide is ordered by use. Most of it is in the hands of different writers.')
+  go('tags','Find a material','tags','The guide is ordered by use. Most of it is in the hands of different writers.',{hint:'Write a collecting list by name or use, or browse all materials.'})
   go('book','Read your field book','book','A folded leaf marks the last entry.')
   if(local(c))go('case','Ask about the parish road','case',caseScene(c))
 }
 function reference(c,add,s,w){
   const f=c.f,z=land[c.at],go=turn(c,add)
   if(f.panel==='tags'){
+    write(c,add)
     pages(c,add,allKeys,12,(k,i)=>go('tag'+k,titleCase(k)+' · '+indexed[k].length,'results','You turn to '+k+'.',{group:i<6?'Material guide':'More materials'},()=>f.tag=k))
   }
   if(f.panel==='results'){
@@ -135,11 +139,15 @@ export default {
     go('close','Close field book',null,'You wind the string twice round the cover.',{},()=>f.mode='hand')
     const s=read(c),w=weather(c)
     switch(f.panel){
+      case 'card':case 'choices':case 'sheet':return listActions(c,add,s,w)
       case 'home':return home(c,add,s,w)
       case 'plant':case 'stands':case 'uproot':return stands(c,add,s,w)
       case 'soil':case 'works':return works(c,add,s)
       case 'stock':return apiaries(c,add,s,w)
-      case 'bag':case 'recipe':case 'tonic':return bench(c,add)
+      case 'bag':case 'recipe':case 'tonic':
+        if(f.panel==='bag')write(c,add)
+        if(f.list)shortcut(c,add)
+        return bench(c,add)
       case 'case':return casework(c,add,s)
       default:return reference(c,add,s,w)
     }

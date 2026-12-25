@@ -2,6 +2,15 @@
 
 Choose **Work the land** at Brackenford Green, Hartwood or a stretch of open country. At the Green your first four finds are flax, mint, clover and wool. In Hartwood they’re oak, morels, hazel and pitch. **Browse all local finds** shows the rest. **Find a material** lists sources by use, including places you haven’t visited.
 
+## A collecting list
+
+Open **Find a material** or **Work or sell a sample** and choose **Write a collecting list**. Put up to six entries on one card, separated by commas. The card stays near the top of the margin everywhere until you put it away.
+
+- Try `mint, oak, rush` on a walk from the Green through Hartwood to Candle Fen. Or try `dye red, fiber, herb -poison`. Spaces combine requirements on one sample. A minus sign excludes a property. A known tag matches exactly, other words match part of a name.
+- Each line needs a different kind. If you already have willow, a card for `fiber, willow` looks for a second fibre. Up to three immediate harvests appear on the card. Each can close a gap. Picks are ranked by yield per work hour. Change method on any local entry.
+- Compare the three stops offering the most missing kinds in the wild. These estimates use habitat and season. Check an individual entry for local reserves, weather and the forecast. You can wait for a patch to recover or a better return. The estimate covers the next 24 hours, or 48 for a map reader or reader of bones. It assumes your abilities and the weather forecast hold. Waiting and gathering are separate actions.
+- Keep the goods for your own recipes, work a held sample directly from its entry, or sell a complete set of three or more to the carrier once per 24 hours. The parcel takes one of each marked kind. Payment includes two extra coin per distinct place of first record. Factors get one more per kind.
+
 ## Harvesting
 
 The field book covers 311 raw materials in 31 localities. The seasons last 14 days each. Out of season you can still find a small lot with more time. The Yearwood carries every season at once. Storms slow work in the open. Cold and drought can halve a harvest. Wet ground favours fungi.
