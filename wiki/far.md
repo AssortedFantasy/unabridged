@@ -43,7 +43,7 @@ Lift the root at the tangle at high water for a friend that ferries you across d
 Wind moves you after you lean. A miss costs health and sends you to the last spike. Stage an expedition with warm gear, rope and bread. Visit at least two ledges before the summit. The ledge action works from any position at the right height.
 
 - **3 left.** Touch clear, dark, then red.
-- **6 right.** Dive, swim twice, breathe at the island and return. Reaching into the depths for the heart and coming back needs seven strokes on a separate dive.
+- **6 right.** Dive, swim twice, breathe at the island and return. Reaching into the depths for the heart and coming back needs seven strokes on a separate dive. Pulling back to shelter abandons the dive and any light you haven’t brought to the surface.
 - **9 centre.** Answer the call in reverse order.
 - **11 left.** An optional nest. The tree’s warmth protects you.
 

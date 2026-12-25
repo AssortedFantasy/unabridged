@@ -23,6 +23,7 @@ const kit=c=>+(rope(c)?2:1)+(years(c).rig.includes('bone')?1:0)
 
 function start(c) {
   const r=years(c)
+  delete r.dive // Older saves could still be underwater at shelter.
   r.feats??=[]
   r.climb={h:0,x:1,peg:0,px:1,spikes:kit(c),hand:false}
   c.move('frBlue')
@@ -202,7 +203,8 @@ export function climbing(c,a) {
     return
   }
   if(c.at==='frBlue')return pitch(c,a)
-  if(!r.dive)a('wall','Back to the blue face','Take up the line at the same height.',()=>{
+  if(c.at!=='frEye'||!r.dive)a('wall','Back to the blue face','Take up the line at the same height.',()=>{
+    delete r.dive
     c.move('frBlue');c.log('A strong pull on the line. The blue face comes round to meet you.')
   },0,'Climb')
   if(c.at==='frTree')grove(c,a)

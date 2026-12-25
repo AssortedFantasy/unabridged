@@ -55,7 +55,7 @@ export function recoil(c){
   const f=c.f,r=f.run
   c.log('The air gets thinner until the outline of your own hand shakes. A great low sound passes through your chest. You catch at the narrow line you left stretched behind you.')
   r.noise=0;r.air=cap(c);r.pulse=0
-  delete r.climb;delete r.hawk;delete r.sky;delete r.gaze
+  delete r.climb;delete r.dive;delete r.hawk;delete r.sky;delete r.gaze
   c.move(r.camp)
 }
 export function cost(c,n,noise=0,hurt=0) {

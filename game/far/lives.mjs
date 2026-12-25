@@ -96,7 +96,9 @@ function see(c,j) {
 }
 function follow(c,j) {
   const f=c.f,v=sights[c.at]
-  c.log(v[j])
+  // The observation itself stays in the open panel.
+  if(active(f,v.kind))c.log('You recognise the '+names[v.kind]+'. '+directions[v.kind])
+  else if(note(f,c.at))c.log('You have this half of the '+names[v.kind]+'. Look for the other half somewhere else.')
   sense(c,c.at)
   if(j==='glass'&&!f.lens)f.lens=v.kind
 }
@@ -167,7 +169,10 @@ const omens={
 }
 function oracleScene(c) {
   const f=c.f,k=sights[c.at].kind
-  return (f.omen?'The '+names[f.omen]+' is listening. '+omens[f.omen][0]+' Then assemble its bones in another country.':'Take a sign from the local bones. Carry it out, then wake it in a place of a different kind.')+
+  let instruction='Take a sign from the local bones. Carry it out, then wake it in a place of a different kind.'
+  if(f.omen)instruction=f.met?'The '+names[f.omen]+' answered. '+(k===f.omen?'Carry the bones to a different sign.':'You can assemble the bones here.'):
+    'The '+names[f.omen]+' is listening. '+omens[f.omen][0]+' Then assemble its bones in another country.'
+  return instruction+
     ' Here · '+names[k]+'. '+Object.keys(f.alive||{}).length+'/4 creatures awake.'
 }
 function oracleActions(c,a) {

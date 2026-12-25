@@ -9,6 +9,7 @@ const climb=h('start lean0 lean0 lean2 ledge sap1 sap2 sap0 wall lean2 lean1 lea
 const fly=h('ride tack sail land kneel spin spin fly tack sail land print wait listen fly tack sail land giveStar fly sail heart meet offersun offersilence offerwings step')
 export const tests=[
   {name:'Whole of a step',steps:[find,rig,climb,fly],check:c=>c.at==='green'&&c.has('frBlinkstone')&&c.done('far:home')},
+  {name:'Retreat underwater and climb again',steps:[find,rig,climb.slice(0,climb.indexOf('far:swim')+1),h('recall start lean0 lean0 lean2 ledge wall')],check:c=>c.at==='frBlue'&&!c.f.run.dive&&c.has('frSap')},
   {name:'Focus an ember through a leaf',steps:[as('glass'),h('see go:green see join')],check:c=>c.has('frLight03')},
   {name:'Warm bones',steps:[as('oracle'),h('see foretell go:green go:market buy:wood go:green see wake')],check:c=>c.has('frBoneember')},
   {name:'Echo the road',steps:[as('folio'),h('go:green go:market wait see bodyxxo')],check:c=>c.trait('speed')>=4},
