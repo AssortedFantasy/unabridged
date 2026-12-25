@@ -186,11 +186,11 @@ export function social(c,add) {
     f.met[i]=c.day;c.log(notes[i][f.bond[i]<=0?1:f.bond[i]<3?2:f.bond[i]<5?3:4]);bond(c,i,1)
   })
   if(!enrolled(f))return
-  if(f.partner!==i)add('partner','Ask '+p+' to study together',{hours:0,group:p,disabled:f.bond[i]<2?'Needs friendship 2.':'',hint:'One partner at a time. Dropping a partner costs 1 friendship. Partners can gain a point together once per term.'},()=>{
+  if(f.partner!==i&&f.vow!==i)add('partner','Ask '+p+' to study together',{hours:0,group:p,disabled:f.bond[i]<2?'Needs friendship 2.':'',hint:'One partner at a time. Dropping a partner costs 1 friendship. Partners can gain a point together once per term.'},()=>{
     if(f.partner>=0)bond(c,f.partner,-1)
     f.partner=i;c.log('Two names in the library ledger. One chair with a broken back. You agree to take turns.')
   })
-  else add('study','Rehearse the examination together',{hours:3,group:p,hint:'Both gain 1 point.',disabled:f.study.includes(f.term)?'Already rehearsed this term.':f.bond[i]<1?'Repair the friendship first.':''},()=>{
+  else if(f.partner===i)add('study','Rehearse the examination together',{hours:3,group:p,hint:'Both gain 1 point.',disabled:f.study.includes(f.term)?'Already rehearsed this term.':f.bond[i]<1?'Repair the friendship first.':''},()=>{
     f.study[i]=f.term;f.extra++;f.bonus[i]++;bond(c,i,1);c.xp('lore')
     c.log(['You take turns breaking down at a fictitious graveside. The librarian comes over twice to offer her condolences.','You compose a joint ransom note for the missing library chair. Three more chairs arrive the same afternoon.','She tries to explain a truss with her hands. Two hours later your hands understand even if your head doesn’t.','Odo asks the questions in the voice of the dean. At the end you have to check he really wasn’t in the room.'][i])
   })
@@ -208,5 +208,3 @@ export function settle(c){
   }
   if(f.partner>=0&&f.bond[f.partner]<=0){c.log('Your old study chair has been taken.');f.partner=-1}
 }
-
-

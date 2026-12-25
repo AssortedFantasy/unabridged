@@ -2,13 +2,14 @@
 // conspiracy milestones are listed in the corresponding school/ files.
 import {terms,subjects,staff,home,enrolled,passes,sheet,score,pupils,rankOf} from './school/common.mjs'
 import {gaol} from './school/gaol.mjs'
-import {tests} from './school/tests.mjs'
 import {bellDefaults,bellScene,bellItems,bell,court,bellNote} from './school/bell.mjs'
 
 import {soup} from './school/soup.mjs'
 import {wake} from './school/wake.mjs'
 import {socialDefaults,friendItems,socialScene,social,away,settle,errands} from './school/social.mjs'
 import {clubDefaults,clubScene,clubs,bowls} from './school/clubs.mjs'
+import {tests} from './school/tests.mjs'
+
 const papers={gaol,soup,wake}
 const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room',clubs:'Clubs and pranks',bell:'The kitchen bell'}
 function init() {
@@ -18,7 +19,7 @@ function init() {
 const front='St Virga’s College for the Less Esteemed Trades occupies a convent, a stable and six feet of the neighbouring canton. Over the gate a saint in travelling clothes has slipped one wrist out of her chains.'
 const offer='A man with a clean apron and a pair of duelling scars takes your particulars. “We train the men and women who get you out of gaol, feed you in captivity and cry over you if all else fails. You’ll board with us. Fees in labour. Which stairs would you like?”'
 function board(f) {
-  return [sheet(f),'You have '+score(f)+' points including '+f.extra+' from outside class. Provisional scores • '+pupils.map((p,i)=>p+' '+rankOf(f,i)).join(', ')+'. Tie for first or better to keep the silver thimble.',...f.history].join('\n\n')
+  return [sheet(f)+(f.vow!==-1?' • Challenge outstanding against '+pupils[f.vow]+'.':''),'You have '+score(f)+' points including '+f.extra+' from outside class. Provisional scores • '+pupils.map((p,i)=>p+' '+rankOf(f,i)).join(', ')+'. Tie for first or better to keep the silver thimble.',...f.history].join('\n\n')
 }
 function advance(c) {
   const f=c.f,won=pupils.every((_,i)=>score(f)>=rankOf(f,i))
@@ -111,7 +112,7 @@ export default {
     clubs(c,add);bell(c,add)
     if(f.room==='common')social(c,add)
     if(f.room==='class')for(const [k,p] of Object.entries(papers))add(k,subjects[k]+' • '+staff[k],{hours:2,hint:p.notes,group:'Practicals'},()=>{f.game=p.start(c)})
-    if(f.room==='board'&&enrolled(f))add('end',f.term===3?'Graduate':'Finish term '+f.term,{disabled:passes(f)<2?'Pass any two trades.':'',hours:8,hint:'Close the papers and award the thimble. Your friends go up with you.'},()=>advance(c))
+    if(f.room==='board'&&enrolled(f))add('end',f.term===3?'Graduate':'Finish term '+f.term,{disabled:passes(f)<2?'Pass any two trades.':'',hours:8,hint:'Close the papers, clubs and pranks for this term. Your friends go up with you.'},()=>advance(c))
   },
   journal(c){const f=c.f;if(f.term&&(enrolled(f)||bellNote(f)||errands(f).length))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',bellNote(f),...errands(f)].filter(Boolean).join(' ')}
 }

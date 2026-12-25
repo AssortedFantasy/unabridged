@@ -2,6 +2,7 @@
 // Tower bowls is a one-dimensional game. Movement is resolved in single
 // ticks so a bank of bowls acts as a train until a gutter swallows the lead.
 import {year,pupils,bond,enrolled,slip} from './common.mjs'
+import {where} from './social.mjs'
 export const clubDefaults=()=>({
   collection:0,wonBowls:[],lostBowls:0,printed:[],readers:2,scandal:0,press:[],cut:[],
   pranked:[],demerits:0,decoy:false
@@ -148,7 +149,7 @@ function news(c,add){
 
 // Pranks use the real shift schedule in social.mjs. A partner on the
 // opposite stair can smuggle a prop in, except when part of the prank.
-import {where} from './social.mjs'
+
 const rigs=[
   ['Chalk','A ghost on a blackboard','chalkdust',{},'Chapel loft','Belfry','Anatomy theatre'],
   ['Soap','A slide to the chapel','suds',{oil:1},'Scullery','Stables','Joinery'],
@@ -216,5 +217,3 @@ export function clubs(c,add) {
     f.room=k;f.focus='';c.log(k==='press'?'The printer’s devil sticks out a small forked tongue.':'The cupboard will hold three at a squeeze.')
   })
 }
-
-
