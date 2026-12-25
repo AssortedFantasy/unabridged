@@ -25,11 +25,14 @@ const state=(f,i)=>{
   const [,,, ,lo,hi]=plots[i]
   return f.depth[i]<lo?'dry':f.depth[i]>hi?'flood':f.brine[i]>=2?'burn':'good'
 }
+// A shield hides arrears from the bailiff. It cannot protect a garden.
+export const allGardens=f=>plots.every((_,i)=>state(f,i)==='good')
+export const canProtect=f=>f.banks?.lots.every(p=>!p.owner||p.owner==='house')
 const summary=(f,i)=>{
   const p=f.banks.lots[i]
   const [where,title,who,desc,lo,hi]=plots[i]
   return title+' · '+where+' '+f.depth[i]+' (wants '+lo+'–'+hi+', at most one salt) · '+
-    (p.owner==='us'?'taken · receipts '+p.pay:p.owner==='sale'?'sold to the cutters':p.owner==='house'?'family tenure':state(f,i)+' · arrears '+p.bad+'/2'+(p.watch?' · shielded':''))
+    (p.owner==='us'?'taken · receipts '+p.pay:p.owner==='lease'?'lease sold · no receipts':p.owner==='sale'?'sold to the cutters':p.owner==='house'?'family tenure':state(f,i)+' · arrears '+p.bad+'/2'+(p.watch?' · shielded':''))
 }
 function side(c) {
   if(c.done('silk:wire')||c.done('cloth:corner')||c.done('silk:boss'))return 'landlord'
@@ -50,7 +53,9 @@ function first(c) {
 export function dryScene(c) {
   const f=c.f,b=f.banks
   if(!b)return f.tribute?'The old book is closed. For years people here paid for the mistakes of the pumpers. The wheel turns too regularly now for business.':'The court here used to meet in the open. Now the table stands in an old eel shed and you can hear even the smallest breath.'
-  return plots.map((_,i)=>summary(f,i)).join('\n\n')+(b.i<0?'\n\n'+(f.tribute?'Charter sealed. Accrued claims stand.':'Any damaging stroke adds one entry. Good water earns receipts on property you hold. Sealing the charter ends new entries.'): '\n\n'+plots[b.i][3])
+  const note=b.demand?'Bite takes the landing pennies to the buyer now.':f.tribute==='steps'?'Every family holds its ground. The public stair is open.':f.tribute?'Charter sealed. Accrued claims stand.':'Any damaging stroke adds one entry. Good water earns receipts on property you hold. Sealing the charter ends new entries.'+(canProtect(f)?' Keep all three gardens healthy through a full charter to free the street.':'')
+  const detail=b.i<0?note:({lease:'All three doors bear the same stripe of blue paint. The rent goes straight to the buyer.',sale:'The cutters took even the loose nails.'}[b.lots[b.i].owner]||plots[b.i][3])
+  return plots.map((_,i)=>summary(f,i)).join('\n\n')+'\n\n'+detail
 }
 export function notice(f) {
   const b=f.banks
@@ -156,6 +161,13 @@ function door(c,add) {
 }
 export function banks(c,add) {
   const f=c.f,b=f.banks
+  if(f.tribute==='steps'&&(c.at==='fenLane'||c.at==='quay')){
+    const out=c.at==='fenLane'
+    add('skiff','Take the Low Street skiff to '+(out?'Orr Ferry':'Low Street'),{hours:2,hint:'Free passage under the water charter.'},()=>{
+      c.move(out?'quay':'fenLane')
+      c.log(out?'Bite counts the passengers twice. An old habit. He sticks the oar into the bank and the stair goes sliding away.':'At the landing a boy catches the painter with one bare foot. A fine green onion is growing in his other boot.')
+    })
+  }
   if(c.at==='fenRafts'&&b&&c.done('fen:street')&&!b.demand)add('demand','Sell a year of landing pennies',{group:'Low street',hint:'Forty coins against all future private rents. No more receipts on any door.'},()=>{
     b.demand=true
     b.lots.forEach(p=>{p.owner='lease';p.pay=0})

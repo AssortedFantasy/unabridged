@@ -1,7 +1,7 @@
 // Exports fenWax, fenPearl, fenBoat. Roads via fenLock, fenRafts, fenWell,
 // fenMouth. Milestones fen:run, fen:tower, fen:afloat, fen:compact, fen:choir.
-// Downstream listeners can also check fen:lamps or fen:voices for the tithe.
-import {banks,notice,dryScene,dividend,settleWater} from './fen/streets.mjs'
+// Tithes: fen:lamps, fen:voices or fen:steps (protected Low Street and skiff to quay).
+import {banks,notice,dryScene,dividend,settleWater,allGardens,canProtect} from './fen/streets.mjs'
 const names = ['Well','Wick','Mouth']
 const strokes = [
   ['spring','Admit the spring',-1,0],
@@ -38,6 +38,7 @@ function run(c,id,a,b) {
   if(f.score) {
     f.score.notes.push(id+(salty?'*':''))
     if(!safe(f) || !garden(f)) f.score.fault=true
+    if(!allGardens(f)) f.score.clean=false
   }
 
   // The eels follow the pressure wave even if the pump draws from below.
@@ -235,7 +236,7 @@ export default {
       if(f.learned) {
         if(!f.stage && garden(f) && safe(f) && f.lines===2)
           add('strip',f.score?'Restart the strip':'Record a water charter',{group:'Bone hoop',hours:0,hint:'Up to 12 strokes. Run the eels, admit the spring and restore all levels without damage.'},()=>{
-            f.score={base:signature(f),legend:water(f),notes:[],ran:false,fault:false}
+            f.score={base:signature(f),legend:water(f),notes:[],ran:false,fault:false,clean:true}
             c.log('A blank length of whalebone feeds into the teeth. Each handle will punch its own pattern, deep or shallow according to the water it takes.')
           })
         else if(!f.score) add('strip','Record a water charter',{group:'Bone hoop',disabled:'Start between runs, both lines mended, beds and village at safe levels.'},()=>{})
@@ -246,12 +247,18 @@ export default {
           })
           for(const [id,title,hint] of [
             ['lamps','Endow the lamplighters','Each day brings two wax and a fish.'],
-            ['voices','Endow the school of tongues','Each day brings a talking pearl.']
-          ]) add(id,title,{group:'Seal the charter',hint:hint+' Permanently hand the pumps to the village.'+(!f.choir?' This ends the search at the belfry.':''),disabled:valid(f)},()=>{
+            ['voices','Endow the school of tongues','Each day brings a talking pearl.'],
+            ...(canProtect(f)?[['steps','Free the public stair','Clear all three accounts forever. Free skiff to Orr Ferry. One fish and one reed tow each day.']]:[])
+          ]) add(id,title,{group:'Seal the charter',hint:hint+' Permanently hand the pumps to the village.'+(!f.choir?' This ends the search at the belfry.':''),disabled:id==='steps'&&!f.score.clean?'Start a new strip. Keep Well and Mouth at 1–2, Wick at 2–3, at most one salt each on every stroke.':valid(f)},()=>{
             f.tribute=id; f.due=c.hour+24; f.score=null
             c.mark('compact','Wrote a living water charter')
             c.mark(id,title)
             c.xp('heart',3); c.give('coin',12)
+            if(id==='steps'){
+              for(const p of f.banks.lots)Object.assign(p,{owner:'house',bad:0,watch:false})
+              c.log('Hobb joins the strip and takes both hands off the wheel. Nobody moves. The water comes up to the first onion and goes down again.\n\nPask takes her page out of the book. Tern takes hers. Bite has brought a pot of paste. Between them they paper over the list of landing fees with three sheets of the very best writing paper, blank side out.\n\nTwelve coins for you. The skiff runs free between Low Street and Orr Ferry. Pick up fish and tow at the Lashings.')
+              return
+            }
             c.log('Hobb fits the ends together and slips the hoop over its spindle. Every house puts out a flag, even the little ones no bigger than a mitten, where the mice live. The first free election in seventy years lasts until the soup gets cold.'+
               (id==='voices'?' They vote to teach the children the language of eels. One child, consulted, says she speaks it already.':' They vote to keep a light on every shoal between here and the open sea.')+
               ' Your fee is twelve coins and a share of the harvest at the Lashings.')
@@ -299,7 +306,7 @@ export default {
         if(f.watch)c.give('fenTow',n)
         dividend(c,n)
         if(f.tribute==='voices') c.give('fenPearl',n)
-        else { c.give('fenWax',2*n); c.give('fish',n) }
+        else { if(f.tribute==='steps')c.give('fenTow',n);else c.give('fenWax',2*n); c.give('fish',n) }
         f.stock=0
         c.log('Hobb hands over '+n+' parcels wrapped in the minutes of Parliament. The ink comes off on your hands. A motion to grant the hen a vote has passed by one.')
       })
@@ -391,6 +398,7 @@ export default {
       ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')
   },
   tests:[
+    {name:'An inch below the onions',steps:[start,'go:fenLane','fen:rates','go:fenRafts','fen:hobb','go:fenLock',play('strip'),cycle,play('tear','east','out','sea','strip'),cycle,'fen:steps','go:fenLane',play('skiff','skiff'),'rest','rest','rest','go:fenRafts','fen:share'],check:c=>c.done('fen:steps')&&c.f.banks.lots.every(p=>p.owner==='house'&&!p.bad)&&c.has('fish')&&c.has('fenTow')&&!c.has('fenWax')},
     {name:'one stroke three doors',steps:['path:past','path:pastsiege',start,'go:fenLane','fen:rates','go:fenLock','fen:spring','fen:out','go:fenLane',play('door0','claim','door1','claim','door2','claim'),'go:fenRafts','fen:demand'],check:c=>c.done('fen:rack')&&c.has('fenLatch',3)},
     {name:'harvest mark',steps:['path:past','path:pastfield',start,'go:fenLane',play('rates','door1','shield','street'),'go:fenLock','fen:out'],check:c=>c.f.banks.lots[1].bad===0&&c.f.banks.lots[2].bad===1},
     {name:'move the entry',steps:['path:past','path:pastcell',start,'go:fenLane','fen:rates','go:fenLock','fen:out','go:fenLane',play('door1','carry2','street','door2','cutters')],check:c=>c.f.banks.lots[2].owner==='sale'},

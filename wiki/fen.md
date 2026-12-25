@@ -48,4 +48,8 @@ Before sealing the charter, visit **Low Street** beside the Seven Handles and si
 
 A field background can shield a garden once. A former clerk can transfer one charge and a veteran can seize on the first charge. A millwright or explorer can challenge one mark. Other careers and dealings at Lorn change who recognises you.
 
+To **Free the public stair**, leave all three families in place. Before starting a fresh strip, lower Well by one measure. From the original levels send Well → Wick → Mouth → sea. Now record the same eight strokes as above. This time every garden stays healthy on every stroke. A shield hides a charge but won’t save a garden.
+
+Choose this charter instead of the lamps or school to forgive even old charges permanently. You receive one fish and one reed tow daily at the Lashings. The skiff between Low Street and Orr Ferry takes two hours each way and charges no fare.
+
 At two charges take over the address for continuing receipts or sell to the stake cutters for seventeen coins. From one charge you can pay three coins to exempt the family and take a transferable claim on a neighbour. The choice for each door is permanent. After sealing, existing charges stand and collecting charter stores replaces good strokes for rent. Hold every door to sell all future rents at the Lashings.
