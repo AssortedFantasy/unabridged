@@ -117,6 +117,14 @@ const line={
   word:'You let the question hang until they have to put words in your mouth.',
   breathe:'You leave them room to come closer. There’s time for a long breath.'
 }
+// Keep the first outcome. A partner can teach its opposite once, even if
+// the player took the other three roads without fighting their guardians.
+const newKnot=f=>f.vow!=='none'&&!f.kept.includes(f.vow)
+function lesson(f,id){
+  if(!yard[id]||!f.won[id]||f.answers.includes(id)||f.kept.length===3)return ''
+  const other=f.won[id]==='mind'?'break guard':'win by doubt'
+  return 'For another knot, '+other+' under '+(newKnot(f)?vows[f.vow][0]:'a vow you have not kept yet')+'.'
+}
 function resolve(c,b,s,win){
   const f=c.f
   f.game=s
@@ -130,13 +138,22 @@ function resolve(c,b,s,win){
   f.game=null
   const route=s.doubt>=b.will?'mind':'body'
   c.log(route==='mind'?b.yield:b.fall)
-  if(!f.won[s.key]){
+  const first=f.won[s.key]
+  if(!first){
     f.won[s.key]=route;c.xp(route==='mind'?'heart':'blade',2)
-    if(f.vow!=='none'&&!f.kept.includes(f.vow)){
-      f.kept.push(f.vow)
-      c.log('You kept '+vows[f.vow][0]+' under pressure. The cord has a new knot.')
-      if(f.kept.length===3)awake(c,'vowed','Kept the three difficult vows','Three knots, a single cord. Suddenly you can feel which of the doors in a street will open to a hungry stranger. Try Brackenford Green.')
+  }
+  if(newKnot(f)&&(!first||first!==route&&lesson(f,s.key))){
+    if(first){
+      f.answers.push(s.key)
+      c.log({
+        twig:'Lilt steps out of the circle. “Now you know both halves. I had to fall off my pony to learn the other one.”',
+        boat:'Iram hands you his oar to hold while he gets the landing plank down. For once he is the passenger.',
+        skin:'For a little while you have her scar and she has yours. She sits down beside you to tie the cord.'
+      }[s.key])
     }
+    f.kept.push(f.vow)
+    c.log('You kept '+vows[f.vow][0]+' under pressure. The cord has a new knot.')
+    if(f.kept.length===3)awake(c,'vowed','Kept the three difficult vows','Three knots, a single cord. Suddenly you can feel which of the doors in a street will open to a hungry stranger. Try Brackenford Green.')
   }
   win(c,s.key,route)
 }
@@ -174,7 +191,11 @@ export function challenges(c,add){
   const f=c.f
   Object.entries(yard).forEach(([id,b],i)=>{
     if(!f.won[id]&&i&&!f.won[['twig','boat'][i-1]])return
-    add(id,(f.won[id]?'Spar again • ':'Meet • ')+b.name,{group:'The wrestling floor',hours:1,hint:'Break '+b.guard+' guard or raise '+b.will+' doubt in '+b.limit+' turns.',disabled:!tier(f)?'Complete a first lesson.':''},()=>openFight(c,id,b))
+    const second=lesson(f,id)
+    add(id,(f.won[id]?'Spar again • ':'Meet • ')+b.name,{group:'The wrestling floor',hours:1,hint:'Break '+b.guard+' guard or raise '+b.will+' doubt in '+b.limit+' turns.'+(second?' '+second:''),disabled:!tier(f)?'Complete a first lesson.':''},()=>{
+      openFight(c,id,b)
+      if(second)c.log(second)
+    })
   })
 }
 

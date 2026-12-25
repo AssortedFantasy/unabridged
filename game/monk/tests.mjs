@@ -26,6 +26,9 @@ export const far=[['go:red','go:mkPit'],descent,['go:red','go:frost','go:mkHorn'
 export const lumber=['go:green','go:market','buy:wood','go:green','go:inn']
 export const relics=[lumber,masters,far]
 tests.push(
+  {name:'Lilt teaches the other half only once',steps:[door,'go:mkSteps',study[0][0],'go:mkHall','go:mkYard',m('twig strike rightward strike'),
+    'go:mkHall',m('vow wearopen'),'go:mkYard',m('twig post draw ask'),'go:mkHall',m('vow wearfew'),'go:mkYard',m('twig post draw ask')],
+    check:c=>!c.f.game&&c.f.won.twig==='body'&&c.f.kept.join()==='open'&&c.f.answers.join()==='twig'&&!c.state.xp.heart},
   {name:'the three shadows',steps:relics,check:c=>c.done('monk:fifth')&&c.done('monk:song')&&c.done('monk:thaw')},
   {name:'miners on the brake',steps:[door,'go:mkSteps',study[0],m('tell0'),'go:mkHall','go:red','go:mkPit',m('cage dig1 dig3 dig1 dig4 dig6 dig4 dig5 dig4 dig2 dig0 lift beck rightward ask post draw ask pay shift')],check:c=>c.f.roads[0]==='turn'}
 )

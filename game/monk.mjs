@@ -23,7 +23,7 @@ const places={...restPlaces,...chamber,...schoolPlaces,...roadPlaces,
   mkWheel:{name:'The chamber of glosses',links:['mkHall'],desc:'A single brass wheel takes up most of the floor. Sister Flint is making a rubbing. She holds the charcoal in the crook of her elbow.'},
   mkYard:{name:'The wrestling floor',links:['mkHall'],desc:'Three battered flagstones. Above the door someone has chalked the word PLEASE in letters you could read from the other side of the valley.'}
 }
-const init=()=>({...shiftDefaults(),...restDefaults(),...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
+const init=()=>({...shiftDefaults(),...restDefaults(),...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},answers:[],page:'',tea:0})
 const intro='The novice sets the broom aside. You see now how she has used the handle to make a hole for every chestnut in the basket on her arm. “Take a cord if you want to stay. The three teachers are all awake for once.”'
 function practice(f) {
   return arts(f)+'\n'+vows[f.vow][0]+' • '+vows[f.vow][1]+(f.text?'\n“'+verses[f.text][0]+'.” '+verses[f.text][1]:'')
@@ -44,7 +44,7 @@ function sitting(c,add){
     add('close','Fold the cloth',{hours:0},()=>{f.page='';c.log('You put away the cloth.')})
     return
   }
-  add('vow','Make or release a vow',{hours:0,group:'Sitting hall',hint:'Optional restrictions with benefits in battle. Keep a new vow once against a new opponent to tie its knot.'},()=>{
+  add('vow','Make or release a vow',{hours:0,group:'Sitting hall',hint:'Tie a knot with a first win or by reversing a first win on the wrestling floor. Knots kept · '+(f.kept.map(k=>vows[k][0]).join(', ')||'none')+'.'},()=>{
     f.page='vow';c.log('The cord is spread on a white cloth. You may untie what you have tied.')
   })
   if(f.texts.length)add('texts','Choose a verse',{hours:0,group:'Sitting hall',hint:'Carry one verse into each contest.'},()=>{
@@ -58,8 +58,8 @@ const fighters={...yard,...witnesses,...finalOpponents}
 function win(c,k,route){
   if(k==='self')c.f.part=4
   if(k==='twig'&&c.mark('twig','Learned to land on the wrestling floor'))c.log('The ferryman asks if you’d care for a second match.')
-  if(k==='boat'&&c.mark('oar','Broke the ferryman’s guard'))learn(c,'debt')
-  if(k==='skin'&&c.mark('mirror','Gave the old self a place by the window')){
+  if(k==='boat'&&c.mark('oar',route==='mind'?'Changed the ferryman’s mind':'Broke the ferryman’s guard'))learn(c,'debt')
+  if(k==='skin'&&c.mark('mirror',route==='mind'?'Gave the old self a place by the window':'Caught the old self before she fell')){
     learn(c,'empty');c.give('gem');c.log('Under the stone where she knelt you find a gem with a line like your scar running all the way through it.')
   }
 }

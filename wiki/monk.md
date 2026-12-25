@@ -22,6 +22,8 @@ Each turn shows the incoming attack, the threatened tile and the stance that ans
 - In the sitting hall, choose one verse. Reciting it when its condition is met costs no turn. The first verse learned is equipped automatically.
 - Vows can be changed or released at the House. Open Palm forbids strikes and starts you at two doubt. Iron Post trades movement for two balance. Little Breath limits you to three breath but increases doubt from replies. Win against a **new** opponent with each vow to earn all three knots.
 
+Missed a knot before you took a vow? Each of the three partners on the wrestling floor can teach you the other way to win once. If you first broke their guard, fill their doubt in a rematch, or vice versa. Wear a vow whose knot you still need. The sparring hint shows the goal. Your first win stays on record and you gain no extra experience.
+
 ## The dry ferry
 
 Go beyond the wrestling floor and choose a founding rule. Admit pupils individually. Open each pupil’s entry to assign work or a lesson, then **Teach the next tide** to run six hours of school. There are no automatic expenses while you travel.
