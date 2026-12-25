@@ -1,4 +1,4 @@
-import {year,report,slip} from './common.mjs'
+import {year,report,slip,pencil,erase} from './common.mjs'
 
 // A small, open-hand game of exact tricks. The officiant always leads.
 // A false start changes the order in which suits are exhausted.
@@ -21,6 +21,15 @@ const wins=(k,l)=>k[0]===l[0]?k[1]>l[1]:trump(k)
 const earned=(g,b)=>Number(g.taken===b.target)*(1+Number(g.outcomes.includes(b.win))+Number(!g.outcomes.includes(b.lose)))
 const assessment=(b,id)=>id===b.win?'take':id===b.lose?'yield':''
 const cue=(g,b,i)=>card(g.lead[i])+(assessment(b,i)?' ('+assessment(b,i)+')':'')
+const missed=[
+  ['The first widow has to call the mourners in from the road herself.','Under the noise of your lament the other widow folds up her speech. She tucks it between the handles of the coffin.'],
+  ['The mayor gets through all fourteen verses of a poem he wrote about the horse.','When the groom tries to speak, your bell drowns him out. He lays a sugar lump on the lid.'],
+  ['The clerk reads the will aloud. At the third bequest a man slips out to change the locks.','You are still wailing when the cook reaches the lectern. She tears the list into strips and hands one to each person in the front row.']
+]
+function result(g,b){
+  const [quiet,loud]=missed[papers.indexOf(b)]
+  return [g.outcomes.includes(b.win)?'':quiet,g.outcomes.includes(b.lose)?loud:''].filter(Boolean).join(' ')||b.end
+}
 export const wake={
   notes:'Exact tricks with open cards. Follow suit, bells trump. Lead the mourners the prescribed number of times. You may exchange two consecutive cues once.',
   start(c){
@@ -35,20 +44,23 @@ export const wake={
   actions(c,add,g){
     const b=papers[year(c.f)-1],i=g.next,l=g.lead[i],follow=g.hand.some(k=>k[0]===l[0])
     if(g.swap&&g.hand.length>1)add('swap','Exchange the next two leads',{hours:0,hint:'Face '+card(g.lead[i+1])+' now, then '+card(l)+'.',group:'False start'},()=>{
+      pencil(g)
       g.lead[i]=g.lead[i+1];g.lead[i+1]=l;g.swap=false
       c.log('A little fit of coughing. The procession reforms in a different order.')
     })
     for(const k of g.hand) {
       const w=wins(k,l)
       add('cry'+k,card(k),{hours:0,hint:w?'Take this trick.':'Yield this trick.',disabled:follow&&k[0]!==l[0]?'Follow '+suits[l[0]]+'.':'',group:'Mourning cards'},()=>{
+        pencil(g)
         g.hand.splice(g.hand.indexOf(k),1);g.next++
         if(w){g.taken++;g.outcomes.push(i)}
         c.log(card(l)+' against '+card(k)+'. '+(w?{B:'A measured tolling spreads over the rooftops.',R:'Your howl brings two ushers at a run.',W:'Your silent tears carry the day.'}[k[0]]:'You dab at the corners of your eyes. The family takes the lead.'))
         if(g.hand.length)return
         const points=earned(g,b)
-        report(c,points,(points?b.end:g.taken>b.target?'“The widow is trying to speak.” Uncle Bell takes your arm and walks you round the block.':'A long silence. A baby begins to cry in the next street. “Someone at least,” says Bell.')+' You took '+g.taken+' of the required '+b.target+'.')
+        report(c,points,(points?result(g,b):g.taken>b.target?'“Give them a moment to speak.” Uncle Bell takes your arm and walks you round the block.':'A long silence. A baby begins to cry in the next street. “Someone at least,” says Bell.')+' You took '+g.taken+' of the required '+b.target+'.')
         if(points===3)slip(c,'book','The same six surnames occur over and over as mourners at public executions. Uncle Bell signs your copy. “And they’re always paid by the families of the judges.”')
       })
     }
+    erase(c,add,g)
   }
 }

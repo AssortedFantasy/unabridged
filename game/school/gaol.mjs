@@ -1,4 +1,4 @@
-import {year,report,slip} from './common.mjs'
+import {year,report,slip,pencil,erase} from './common.mjs'
 
 // Five by four. Each patrol loops through its own little string of rooms.
 // The action hints simulate patrols with the same function used for collisions.
@@ -39,6 +39,7 @@ export const gaol={
       const action={walk:dest===g.pos?'Hide at ':'Step to ',swing:'Swing to ',dose:'Drug the tea • '}[mode]
       const hint=[dest===b.friend&&!g.freed?'Rescue':dest===b.purse&&!g.stamp?'Stamp':dest===b.goal?'Gate':'',mode==='dose'?'Uses the draught. Patrols stay put.':mode==='swing'?'Uses the rope.':''].filter(Boolean).join(' ')
       add(mode+dest,action+dest,{hours:0,hint,group:{walk:'Floor',dose:'Draught',swing:'Rope'}[mode],disabled:risky&&mode!=='dose'?'Guard in reach':''},()=>{
+        pencil(g)
         g.pos=dest; g.time++
         if(mode==='swing')g.rope=false
         if(mode==='dose')g.drug--
@@ -56,6 +57,7 @@ export const gaol={
     for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
       move(dx,dy,'walk'); move(dx*2,dy*2,'swing'); move(dx,dy,'dose')
     }
+    erase(c,add,g)
   }
 }
 

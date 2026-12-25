@@ -4,7 +4,7 @@ From Brackenford Green, take the road to the Red Cantons and enter **St Virga’
 
 ## The school year
 
-Each of three terms has a new set of practicals. Start a paper for two hours, then take as many real-world breaks as you like. Travel away and the board stays put. Abandoning or failing a paper keeps your best mark. You can resit for free.
+Each of three terms has a new set of practicals. Allow two hours to start a paper. You can rewind individual steps until you reach the stamped exit, run out of moves, serve the soup or play the last card. Travel away and the paper stays put. Rewinding leaves your travels and the time you spent intact. Abandoning or failing a paper keeps your best mark. Resits cost time but no coin.
 
 Pass any two subjects with at least one star each. **Finish term** at the honours board when you're ready. This closes the term’s papers, newspaper, prank and challenge. Time alone never ends a term.
 
@@ -14,7 +14,7 @@ Pass any two subjects with at least one star each. **Finish term** at the honour
 | Ransom Cookery | Get savour and sleep each within one of the target. Rewind freely before serving. | Match both flavours exactly. Match heat exactly. |
 | Professional Mourning | Follow suit. Higher wins, bells trump. Take exactly the required number of tricks. | Take the marked trick and yield the other. Swapping the next two leads leaves the marks in place. |
 
-Each star gives one point. Three stars in a paper also pay 2 coin. Tie for first or better to win a **Silver thimble**. The highest unmodified classmate scores by term are 7, 8 and 9.
+Each star gives one point. Earning three stars pays 2 coin once per paper. Tie for first or better to win a **Silver thimble**. The highest unmodified classmate scores by term are 7, 8 and 9.
 
 ## Classmates and clubs
 
@@ -22,7 +22,7 @@ Visit the **Common room** between 06:00 and 22:00. Schedules change at 10:00, 14
 
 - At friendship 2, study together once per term for 1 point each. Switching partners costs 1 friendship with the old partner.
 - Challenge someone else and beat their score outright for 5 coin and 2 friendship. A tie or loss costs 2 friendship.
-- In **Tower bowls**, your opponent rolls first. Push bowls along the gutter. Land on the bell for 4, losing a point per tile away. Gaps swallow bowls only when they stop. Win once each term for 2 points.
+- In **Tower bowls**, your opponent rolls first. The score above the board includes that roll. Push bowls along the gutter. Land on the bell for 4, losing a point per tile away. Gaps swallow bowls only when they stop. Win once each term for 2 points.
 - Edit **The Gimlet** for 1 point. Fit five columns or fewer. Suspicion carries over. At 5 the dean seizes the issue and you lose a point instead. Ink pays for a portrait that cuts suspicion by 2.
 - Check the current duty rota before a prank. Fit the prop to the room, make a decoy with cloth or enlist a friendly study partner from the other stair. Success costs the target 2 points and 1 friendship. Failure costs you 2 points.
 

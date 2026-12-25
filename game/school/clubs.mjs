@@ -77,7 +77,7 @@ export const bowls={
   },
   scene(f,g) {
     const b=court(f),lead=choose(g,b,g.row)
-    return b.name+' • Round '+(g.round+1)+'/'+b.wind.length+' • ● You '+split(g.row,b)+' '+pupils[b.rival]+' ○\n'+pupils[b.rival]+' leads with weight '+lead.p+' to tile '+(14-lead.reach)+'.\n'+draw(lead.after,b)+'\n\nRoll from 0. Your opponent opens each round from 14, taking the best immediate score. Occupied tiles push each other one step at a time. A bowl stopping in a × gap falls. The ♢ bell at '+b.bell+' scores 4. Lose 1 per tile away, minimum 0. Lead after your last roll to win.\n\nWind adds to your range, subtracts from theirs. Each weight is single use. Wind now '+b.wind[g.round]+' • then '+(b.wind.slice(g.round+1).join(', ')||'end')+'. Their weights • '+g.them.join(', ')+'.'
+    return b.name+' • Round '+(g.round+1)+'/'+b.wind.length+' • ● You '+split(lead.after,b)+' '+pupils[b.rival]+' ○\n'+pupils[b.rival]+' leads with weight '+lead.p+' to tile '+(14-lead.reach)+'.\n'+draw(lead.after,b)+'\n\nRoll from 0. Your opponent opens each round from 14, taking the best immediate score. Occupied tiles push each other one step at a time. A bowl stopping in a × gap falls. The ♢ bell at '+b.bell+' scores 4. Lose 1 per tile away, minimum 0. Lead after your last roll to win.\n\nWind adds to your range, subtracts from theirs. Each weight is single use. Wind now '+b.wind[g.round]+' • then '+(b.wind.slice(g.round+1).join(', ')||'end')+'. Their remaining weights • '+g.them.filter(p=>p!==lead.p).join(', ')+'.'
   },
   actions(c,add,g){
     const b=court(c.f),wind=b.wind[g.round]

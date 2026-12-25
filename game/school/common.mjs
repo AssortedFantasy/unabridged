@@ -14,6 +14,20 @@ export const passes=f=>Object.values(f.grades).filter(Boolean).length
 export const score=f=>sum(Object.values(f.grades))+f.extra
 export const rankOf=(f,i)=>standings[year(f)-1][i]+f.bonus[i]
 export const home=f=>{f.room='hall';f.focus=''}
+// The map and the order of service are scratch work. Remember only the
+// exercise, never world time, gear changes or results from a finished paper.
+export function pencil(g){
+  const {drafts,...position}=g
+  g.drafts??=[]
+  g.drafts.push(structuredClone(position))
+}
+export function erase(c,add,g) {
+  if(!g.drafts?.length)return
+  add('undo','Rewind the last step',{hours:0,group:'Examiner',hint:'Change this paper only. The result is final when the paper ends.'},()=>{
+    c.f.game={...g.drafts.pop(),drafts:g.drafts}
+    c.log(g.kind==='wake'?'Uncle Bell slides the card back under your thumb.':'Five wipes a footprint from the plan with his cuff.')
+  })
+}
 export function bond(c,i,n) {
   const f=c.f, was=f.bond[i]
   f.bond[i]=Math.max(-3,Math.min(6,was+n))

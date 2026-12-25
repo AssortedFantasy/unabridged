@@ -21,6 +21,9 @@ export const all=i=>sc('class gaol '+escapes[i]+' soup '+recipes[i]+' wake '+fun
 export const advance=sc('board end')
 export const easy=i=>sc('class soup '+recipes[i]+' wake '+funerals[i]+' hall')
 tests.push(
+  {name:'rewind a patrol over lunch',steps:[door,sc('enter2 class gaol swingA2 doseA1'),'go:vine','wait','go:scHall',sc('undo undo '+escapes[0])],check:c=>c.f.grades.gaol===3&&c.count('coin')===14},
+  {name:'the second widow never spoke',steps:[door,sc('enter2 class wake swap cryW5 cryR7 cryR2 cryW1')],check:c=>c.f.grades.wake===2&&c.state.log.some(l=>l.text.includes('folds up her speech'))},
+  {name:'take back the false start',steps:[door,sc('enter2 class wake swap cryW1 undo undo '+funerals[0])],check:c=>c.f.grades.wake===3&&c.count('coin')===14},
   {name:'three thimbles and a living at the ferry',steps:[door,sc('enter2'),...[0,1,2].map(i=>[all(i),advance]),'go:vine','go:green','go:market','go:quay',sc('jobgaol jobsoup jobwake')],check:c=>c.f.cups===3&&c.has('scCup',3)&&c.done('school:treble')&&c.f.leads.length===3},
   {name:'keep a mark after failure',steps:[door,sc('enter0 class soup potapple undo '+recipes[0]+' soup potbone serve wake cryR7 cryW5 cryR2 cryW1')],check:c=>c.f.grades.soup===3&&!c.f.game},
   {name:'term with a subject missing',steps:[door,sc('enter0'),easy(0),advance],check:c=>c.f.term===2&&!c.f.cups}
