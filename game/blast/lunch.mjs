@@ -50,9 +50,10 @@ function calc(c,d){
 function out(c){
   const r=c.f.race
   if(!r.hush){
-    c.mark('silent','Got through the entire service without a peep')
-    c.give('blastFlute')
-    c.log('Not a single ear has turned in your direction. You leave with the trouser whistle of the late lamented, who has just poked it through the window and asked you to get him a chair.')
+    if(c.mark('silent','Got through the entire service without a peep')){
+      c.give('blastFlute')
+      c.log('Not a single ear has turned in your direction. You leave with the trouser whistle of the late lamented, who has just poked it through the window and asked you to get him a chair.')
+    }else c.log('The man at the window asks for his whistle back. You pretend you can’t hear him.')
     apply(c,{lead:4,loot:'cake'})
   }else if(r.hush>=4){
     c.mark('sign','Answered almost every prayer in person')

@@ -1,7 +1,7 @@
 // Enter the inn's back yard. All damage and positions are private to
 // the race. Re-enter to resume or abandon the current running for free.
 // blast:first, :bare, :silent, :disgrace, :answer, :all, :plank, :triple,
-// :snap, :sign, :tie. Stake ids 0 nose, 1 wreck, 2 scandal, 3 quiet double.
+// :snap, :sign, :tie, :photo (win by exactly one length). Stake ids 0 nose, 1 wreck, 2 scandal, 3 quiet double.
 // blastSeat, blastHorse, blastFlute, blastDuck and blastChain are prizes.
 import {items,card,clothes,calling} from './blast/cast.mjs'
 import {bets,resultScene,stretchScene,stretchActions} from './blast/tape.mjs'

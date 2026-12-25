@@ -70,6 +70,8 @@ Use **Training and career stats** for individual grades, records and ambitions. 
 
 The eight-team Sorrel League runs seven rounds. Each win earns 3 table points and a draw 1. Ties break on score difference, then points scored, then lots. The rest of the league plays when you do. Start another season when ready. Career totals persist. The top league scorer earns the Golden Ladle.
 
+A full season pays 3 club marks and 12 coin minus your finishing place. Each concession costs a seventh of both rewards, rounded down on the final payout. Delegated games count as completed fixtures.
+
 Enter one cup at a time, even during a league season. In a tied knockout, take three penalty pairs, then sudden death. Use all four shooters before repeating. The best Guard on each side keeps goal. Tired legs affect Guard and Arc, so check your lineup before the last play. The rival and your assistant send the available shooter with the highest chance against the actual keeper. After eight level pairs the side with fewer fouls plus lost balls wins, then the side which opened the second half.
 
 Under **Rival stands**, arrange a friendly with any club. Rivalry rises by 1 per meeting, another 1 for a margin of two points or less and another 1 if your side fouls. At 3, challenge for a Rival end scarf. Visit the club’s home region after a meeting to befriend the crowd and remove ordinary away pressure. A scarf game still adds 5% pressure.

@@ -37,6 +37,10 @@ function settle(c){
     if(f.wagers.every(Boolean)&&c.mark('all','Took the bookies for every penny')){c.give('blastChain');c.log('A length of gold chain is pressed into your hand. At the other end is the handle you pulled at breakfast.')}
   }
   r.prize=Math.min(12,r.tip)+(won?purse[r.bet]:0)+(r.margin>0?6:1)
+  if(r.margin===1&&c.mark('photo','Beat Business by a single length')){
+    r.prize+=8
+    c.log('Both of you fit on the plate. The photographer gives you eight pennies for the rights. In the picture the horse has one eye on you and the other on the money.')
+  }
   f.results.unshift({runner:r.runner,bet:r.bet,margin:r.margin,hits:r.hits,hush:r.hush,shame:r.shame,broken:r.broken,prize:r.prize,won})
   f.results=f.results.slice(0,5)
   c.give('coin',r.prize)
@@ -83,7 +87,7 @@ function stretch(c,move){
       c.log(trouble[r.broken%2]);apply(c,{breaks:3,lead:-5,scandal:6});c.mark('snap','Snapped the finishing post')
     }
   }
-  if(move.cheat)r.cheat=true
+  if(move.cheat){r.cheat=true;r.hits++}
   if(move.consume)r.bag.splice(r.bag.indexOf(move.consume),1)
   apply(c,{lead:r.speed-5})
   if(r.gas>=8){
@@ -94,14 +98,16 @@ function stretch(c,move){
 }
 export function stretchScene(c){
   const r=c.f.race
-  if(r.stretch===3)return 'The white tape is rushing at you. '+lead(r)+'. Still attached: '+body(r)+'. '+(!r.shot&&r.stress?'Trapped elastic will cost 2 lengths. ':'')+'Which bit of you shall they see first?'
-  return scenery[r.stretch][0]+' · '+(3-r.stretch)+' moves to the tape. '+status(r)+'\n\n'+(r.shot?'The elastic is gone.':'Elastic '+r.stress+'/6. Release now for '+sling(r.stress)+'. Four to six pays double. Seven snaps it. Release before the tape.')+' Gain your pace less 5 each move. Bet: '+bets[r.bet][0]+'.'
+  const photo=c.done('blast:photo')?'':' The photographer pays 8 extra for your first win by exactly one length.'
+  const stake=' Bet: '+bets[r.bet][0]+'.'+(r.bet===3?' Hits '+r.hits+'/2 · interruptions '+r.hush+'.':'')
+  if(r.stretch===3)return 'The white tape is rushing at you. '+lead(r)+'. Still attached: '+body(r)+'. '+(!r.shot&&r.stress?'Trapped elastic will cost 2 lengths. ':'')+'Which bit of you shall they see first?'+stake+photo
+  return scenery[r.stretch][0]+' · '+(3-r.stretch)+' moves to the tape. '+status(r)+'\n\n'+(r.shot?'The elastic is gone.':'Elastic '+r.stress+'/6. Release now for '+sling(r.stress)+'. Four to six pays double. Seven snaps it. Release before the tape.')+' Gain your pace less 5 each move.'+stake+photo
 }
 export function stretchActions(c,add){
   const r=c.f.race,q=clothes(c)
   const a=(id,label,hint,d)=>add(id,label,{group:'Last three bounds',hours:0,hint},()=>stretch(c,d))
   if(r.stretch===3){
-    const tape=(k,label,n,story,hint='')=>add(k,label,{group:'At the tape',hours:1,hint:(n>=0?'+':'')+n+' lengths. '+hint},()=>finish(c,k,n,story))
+    const tape=(k,label,n,story,hint='')=>add(k,label,{group:'At the tape',hours:1,hint:(n>=0?'+':'')+n+(Math.abs(n)===1?' length. ':' lengths. ')+hint},()=>finish(c,k,n,story))
     tape('nose','Lead with your nose',q.hat?2:1,q.hat?'Your '+q.hat+' arrives a little before your nose. The judge peers underneath it to make sure the nose is on its way.':'You put your head down and produce the longest face you have ever made. The tape catches under your nose and gives your upper lip a remarkably thorough polish.')
     tape('kiss','Dive straight through the plank',3,'The tape goes between your legs. For a brief, exquisite moment you and the two posts form a perfectly serviceable catapult. You are the stone.','Break two pieces.')
     tape('back','Reverse into the photograph',r.gas>=4?5:-1,r.gas>=4?'You brace both legs against what remains of the floor and give the operator a flash that makes his own little tray of powder seem a very second-rate affair.':'You go for a breeze and get an apologetic cough. It takes the operator the best part of a minute to get out from under the black cloth.')
@@ -118,7 +124,7 @@ export function stretchActions(c,add){
   a('wreck','Kick out a support','Break 2 pieces. Gain 2 lengths and 2 scandal.',{breaks:2,lead:2,scandal:2,text:r.broken<5?'You kick away a suspiciously load-bearing piece of wood. A wasp’s nest in the top of it makes the fastest start in the history of the sport.':'You kick out. The man getting up off the road is unfortunate enough to be precisely where the offending plank ought to be.'})
   if(!r.cheat&&r.bag.length){
     const k=r.bag.reduce((a,b)=>cargo[a][1]>=cargo[b][1]?a:b)
-    a('cheat','Put the '+cargo[k][0]+' under Rollo','Once. Gain '+cargo[k][1]+' lengths.',{lead:cargo[k][1],cheat:true,consume:k,text:cargo[k][2]})
+    a('cheat','Put the '+cargo[k][0]+' under Rollo','Once. One hit for the double. Gain '+cargo[k][1]+(cargo[k][1]===1?' length.':' lengths.'),{lead:cargo[k][1],cheat:true,consume:k,text:cargo[k][2]})
   }
 }
 export function resultScene(c){

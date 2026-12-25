@@ -5,8 +5,12 @@ const gross='path:past path:pastcell path:trainguile path:takesalt clothes borro
 const wreck='meal1 bet1 start lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float aim3 droppants float float float pump pump wreck kiss'
 const coast='meal0 bet0 start lane1 lane1 lane1 lane1 lane1 lane1 still still still still still float float '
 const runIn=' float float float drive drive drive nose'
+const lastHit='meal0 bet3 start lane1 lane1 lane1 lane1 lane1 lane1 still still past ease still float float aim3 droppants float float float pump tug cheat nose'
+const photo=coast+'float'+runIn.replace('nose','kiss')
 const cleanRoad='meal1 bet0 start quit resume lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float float float float float tug tug let nose'
 export default [
+ {name:'A bedpan at the tape seals the double twice',steps:play(start+lastHit+' again '+lastHit),check:c=>c.f.results.every(x=>x.hits===2&&x.won)&&c.count('blastFlute')===1},
+ {name:'Only the first close finish pays for the plate',steps:play(start+photo+' again '+photo),check:c=>c.done('blast:photo')&&c.f.results[1].prize===c.f.results[0].prize+8},
  {name:'Business catches a coasting privy but stumbles on a direct hit',steps:play(start+coast+'float'+runIn+' again '+coast+'aim3 droppants'+runIn),check:c=>c.f.results[1].margin===-1&&c.f.results[0].margin===11&&c.f.results[0].hits===1&&c.f.wins===1},
  {name:'Claim the racing mare on the last board',steps:play(start+wreck),check:c=>c.has('blastHorse')&&c.done('blast:snap')&&c.done('blast:stake1')},
  {name:'House keeper and organist',steps:play(start+quiet),check:c=>c.f.race.trade==='house'&&c.f.race.recognised&&c.done('blast:triple')&&c.done('blast:stake3')&&c.has('blastFlute')},

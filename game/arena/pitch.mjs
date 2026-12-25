@@ -141,7 +141,7 @@ export function pitchActions(c,add,done){
         go('retire','Discuss conceding')
         break
       case 'retire':
-        button('yield','Concede fixture','No gate money. Cup run ends.',()=>{g.forfeit=true;g.score=[0,Math.max(6,g.score[1])];done(c)})
+        button('yield','Concede fixture','No gate money.'+(g.type==='league'?' Lose this fixture’s share of the season dividend.':g.type==='cup'?' Cup run ends.':''),()=>{g.forfeit=true;g.score=[0,Math.max(6,g.score[1])];done(c)})
         break
       case 'direct':
       case 'sub':

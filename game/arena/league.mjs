@@ -55,7 +55,7 @@ export function openLeague(c){
   }
   f.year++
   const rows=shuffle(c,league).map((id,lot)=>[id,{id,lot,w:0,d:0,l:0,against:0,for:0,penalty:0}])
-  f.season={clubs:Object.fromEntries(rows),schedule,round:0,lines:{},affiliation:{},place:0}
+  f.season={clubs:Object.fromEntries(rows),schedule,round:0,lines:{},affiliation:{},place:0,forfeits:0}
   if(f.dock){f.season.clubs.us.penalty=f.dock;f.dock=0}
   c.log('Year '+f.year+'. The fixture clerk lifts eight boots from the drum. One by one, a pair of folded socks in each. “The boy who usually brings the balls has gone to get married.”')
 }
@@ -97,7 +97,10 @@ function endSeason(c){
   f.history.unshift('Year '+f.year+' · '+team(champion,f)+' · finished '+s.place+' · top scorer '+top)
   f.history.length=Math.min(12,f.history.length)
   c.log('Year '+f.year+' ends. '+team(champion,f)+' win the league. You finish '+s.place+' of eight. Golden Ladle to '+top+'.')
-  c.give('coin',12-s.place);f.marks+=3
+  const played=7-(s.forfeits||0),purse=Math.floor((12-s.place)*played/7),marks=Math.floor(3*played/7)
+  if(purse)c.give('coin',purse)
+  f.marks+=marks
+  c.log('League dividend for '+played+' completed fixtures · '+purse+' coin and '+marks+' club marks.')
   if(s.affiliation[lead[0]]==='us'){
     c.mark('ladle','Brought the Golden Ladle home')
     c.give('arenaLadle');f.ladles++
@@ -113,6 +116,7 @@ function endSeason(c){
 }
 function leagueResult(c,g){
   const s=c.f.season,row=s.schedule[s.round]
+  if(g.forfeit)s.forfeits=(s.forfeits||0)+1
   collect(s,g)
   row.scores.push(g.away?g.score.slice().reverse():g.score.slice())
   for(const pair of row.pairs.slice(1)){

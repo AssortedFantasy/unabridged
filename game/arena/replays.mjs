@@ -8,6 +8,10 @@ export const tests=[
 const home=act('coach')
 const week=act('playleague manage delegate league')
 const rounds=Array(7).fill(week)
+tests.push({
+  name:'an empty season earns no dividend',steps:[go,home,act('league season'),Array(7).fill(act('playleague manage retire yield league'))],
+  check:c=>c.f.season.forfeits===7&&c.f.season.clubs.us.l===7&&c.f.marks===6&&c.count('coin')===12
+})
 const short=act('scrub manage delegate home')
 const shootout=[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal')]
 tests.push(

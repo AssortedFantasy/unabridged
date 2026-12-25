@@ -25,6 +25,8 @@ Aim for free, then spend one beat throwing or changing height. The hint predicts
 
 **The final bounds** give you three moves before the tape. Pace now needs to beat 5 to gain ground. Wind the elastic to 4–6 knots for double returns and release before the tape. At 7 it snaps. Your last pose can change the result again.
 
+You can spend one of those three moves putting your heaviest remaining object under Rollo. This counts as a hit for the double. The photographer pays 8 extra coin for your first win by exactly one length. Unreleased elastic pulls you back 2 before the pose.
+
 ## Connections
 
 Your actual [past and job](path.md) determine who recognises you at the meal and what stunt you can pull on the hill. You get one of each per race. New characters have their own versions. You can name the privy yourself.
@@ -33,6 +35,6 @@ Borrow all four pieces in the yard for free. Equip them or use your own [clothes
 
 ## Spoilers
 
-- Win for the Laurel bog seat. Win on the final plank for Business herself. A silent lunch earns the Trouser whistle, 24 scandal the Decoy gentleman. Collect all four bets across replays for the Flushing chain of office.
+- Win for the Laurel bog seat. Win on the final plank for Business herself. Your first silent lunch earns the Trouser whistle, 24 scandal the Decoy gentleman. Collect all four bets across replays for the Flushing chain of office.
 - For a Total loss win in plain clothes, take battered onions, keep centre six times, then hold, ease, hold, give it everything and hold. Stay horizontal twice, aim at 3, drop the huge drawers and stay horizontal three more times. Pump twice, kick out a support and dive at the tape.
 - For the double, try the wedding singer past and Keeper of open doors job in plain clothes. Eat the egg. Steer right, call for a passage, steer centre, hold centre, steer left and hold left. At lunch take the high part, give it everything, blame the groom, give it everything and hold. You have already put two falling objects onto Rollo. For three more hits aim at 2 and drop the purse, 3 and drop the cake, 1 and drop the brush.
