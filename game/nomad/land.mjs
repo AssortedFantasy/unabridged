@@ -1,4 +1,4 @@
-import {join,signed,stocks,enough,describe,pay,grant,law,custom,season,seasons} from './camp.mjs'
+import {fields,join,stocks,enough,describe,pay,grant,law,season,seasons} from './camp.mjs'
 
 // Columns are watershed lanes. The river moves one lane at flood. Stones,
 // wells and seeded pasture survive descendants. The list is also the map key.
@@ -91,6 +91,7 @@ export function moveHerd(c){
   }
   f.milk+=p.milk; f.felt+=p.wool; f[f.focus]+=p.reward
   if(law(f,0))f.hay+=2
+  if(f.flags.poles)f.hay+=2
   if(f.flags.hitch)f.hay+=Math.min(f.oxen,2)
   if(f.flags.cistern)f.milk+=2
   if(f.flags.fair&&p.lost===0)c.give('coin',3)
@@ -189,4 +190,3 @@ export function market(c,add){
     })
   }
 }
-

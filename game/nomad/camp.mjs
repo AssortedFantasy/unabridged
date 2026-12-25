@@ -31,7 +31,7 @@ export function custom(f,k,n=1){ f.values[k]+=n }
 export const law=(f,k)=>f.laws.includes(k)
 export function common(c,add){
   const f=c.f
-  if(f.page&&f.page!=='play'){
+  if(f.page&&f.page!=='play'&&!f.inherit){
     add('back','Back to camp',{group:'Camp',hours:0},()=>{
       f.page=''; c.log('A twist of smoke in the east, just where you left it.')
     })
@@ -67,7 +67,3 @@ export const season=f=>f.turn%4
 export const seasons=['First grass','Tall sun','Seedfall','Black frost']
 export const fate=f=>f.turn>=16?'After the song':seasons[season(f)]
 export const title=f=>join([f.rider,age(f)<4?'Life '+(age(f)+1):'The living',fate(f)])
-export function clause(opts){
-  const {group,hint,hours=1,cost,disabled}=opts
-  return {group,hint,hours,cost,disabled:disabled||''}
-}

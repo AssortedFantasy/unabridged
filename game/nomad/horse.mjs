@@ -1,5 +1,5 @@
-import {join,law,season,custom,signed} from './camp.mjs'
-import {river,name} from './land.mjs'
+import {join,law,custom,signed} from './camp.mjs'
+import {name} from './land.mjs'
 const given=['Acorn','Little Tin','Bitter Pear','Dock','Matchbox','Little King','Rattle','Vinegar','Sunday','Hearth Ash','Black Tip','The General','Madder','Sandlark','Birdcatcher','Little Axe','Chestnut Soup','Smoke','Parchment','Red Knee','Lad','Rumour','Oar','Carp']
 const coats=['blue roan','sorrel','sooty bay','silver dun','spotted black','buttermilk']
 const traits=['pace','turn','lung']
@@ -16,7 +16,7 @@ export function newHorse(id,label,base,coat,story,wild=false){
 export const first=()=>newHorse(0,'Pip',[2,2,2],0,'A bit of a mare with two white eyebrows. You have been sharing the same sunburn since you were eight.')
 export const mount=f=>f.string[0]
 const stat=(h,i)=>h.base[i]+h.lessons[i]
-const wind=f=>5+stat(mount(f),2)+Number(law(f,1))*2+Number(f.flags.bow)
+const wind=f=>5+stat(mount(f),2)+Number(law(f,1))*2+Number(!!f.flags.bow)
 function addHorse(f,h){
   if(f.string.length>=4)f.string.pop()
   f.string.unshift(h)
@@ -151,10 +151,10 @@ function finish(c,success,text){
   }
   f.play=null; f.page='games'; c.log(text)
 }
-const plans=p=>[
-  {label:'Save breath',spend:0,n:1},
-  {label:'Ride the line',spend:1,n:0},
-  {label:'Break away',spend:3,n:3}
+const plans=[
+  {label:'Save breath',spend:0},
+  {label:'Ride the line',spend:1},
+  {label:'Break away',spend:3}
 ]
 const layout=[0,1,2,0,1,0]
 function gains(f){
@@ -188,7 +188,7 @@ export function playing(c){
 }
 function race(c,add){
   const f=c.f,p=f.play,points=gains(f)
-  plans(p).forEach(({label,spend},i)=>add('pace'+i,label+' · +'+points[i],{hours:0,hint:spend+' wind.'+(i===2?' Add 2 heat.':' Cool by 1.'),disabled:spend>p.wind?'Short of wind':''},()=>{
+  plans.forEach(({label,spend},i)=>add('pace'+i,label+' · +'+points[i],{hours:0,hint:spend+' wind.'+(i===2?' Add 2 heat.':' Cool by 1.'),disabled:spend>p.wind?'Short of wind':''},()=>{
     p.wind-=spend; p.score+=points[i]; p.step++
     p.heat=Math.max(0,p.heat+(i===2?2:-1))
     c.log(['You give her the rein. Her breathing settles under you.','You hold a knee to the saddle and watch the red thread.','The drum of four feet becomes a single rolling sound.'][i])
@@ -252,6 +252,7 @@ function stalk(c,add){
 }
 export function play(c,add){
   const p=c.f.play
-  ;({race,roundup,sun:ball,hunt:stalk})[p.k](c,add)
+  const field={race,roundup,sun:ball,hunt:stalk}
+  field[p.k](c,add)
   add('quit','Withdraw from the field',{hours:0},()=>finish(c,false,'You turn your head for home and the mare knows before you touch the rein.'))
 }
