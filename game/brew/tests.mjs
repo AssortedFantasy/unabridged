@@ -15,15 +15,16 @@ export const tests=[
 ]
 const raised=(...is)=>b('reset',...is.map(k=>'fin'+k),'run')
 const born=[start,pair(4,4),pair(1,2),'go:brewHouse','go:brewBird',b('fin2','fin4','run'),'go:brewHouse','go:brewNest',b('talk','body4','mind01','hatch0')]
-const sing=(i,n)=>b('dive'+i,...Array(n).fill('will4'),'kin')
-const hunt=(i,n)=>b('dive'+i,...Array(n).fill('will1'),'meat')
-const live=[born,sing(0,2),sing(1,2),sing(2,2),sing(3,3),sing(4,2),sing(5,3),'brew:endtown','brew:walk']
+const passage=(id,route,outcome)=>b('dive'+id,...Array.from(route,n=>'will'+n),outcome)
+const choir=['04','42','241','210','015','05243'].map((row,i)=>passage(i,row,'kin'))
+const teeth=['12','10','012','141','14','310'].map((row,i)=>passage(i,row,'meat'))
+const live=[born,choir,{id:'brew:chooseName',answer:'Minnow'},'wear:brewVoice','brew:endtown','brew:walk']
 tests.push(
   {name:'woman in a stone',steps:[start,pair(0,0),pair(1,1),pair(2,2),'go:brewHouse','go:brewBird',b('run','fin0','fin1','run'),raised(0,1,3),raised(0,1,2,4,5),raised(2,4),b('pupil')],check:c=>c.done('brew:pulse')&&c.done('brew:dam')&&c.done('brew:pupil')},
   {name:'bird on a spring',steps:[start,pair(1,1),pair(2,2),'go:brewHouse','go:brewBird',b('sky1','filter','run','wind'),Array(5).fill('rest'),'brew:trays'],check:c=>c.has('brewMoth',24)&&!c.f.bird.reel},
   {name:'the first series',steps:[start,pair(0,0),pair(1,1),pair(2,2),pair(3,3),pair(4,4),pair(5,5),'go:brewHouse',b('mud','air'),'go:brewStudy',b('sealself','series0'),'rest','brew:read','rest','rest',b('read','paper0')],check:c=>c.has('brewEye',2)&&c.f.beak.done.length===1&&!c.f.beak.queue},
-  {name:'the six colonies',steps:[live,'go:brewHouse','brew:stock','go:fen','go:under','go:still',b('sister','plant','litter')],check:c=>c.done('brew:born')&&c.done('brew:kin')&&c.done('brew:town')&&c.done('brew:sister')&&c.done('brew:farhouse')},
-  {name:'hunter of six houses',steps:[born,hunt(0,2),hunt(1,2),hunt(2,2),hunt(3,3),hunt(4,2),hunt(5,3),b('endflood','walk'),'go:brewHouse','brew:stock'],check:c=>c.done('brew:hunter')&&c.done('brew:flood')},
+  {name:'the six colonies',steps:[live,'go:brewHouse','brew:stock','go:fen','go:under','go:still',b('sister','plant','litter')],check:c=>c.done('brew:born')&&c.done('brew:kin')&&c.done('brew:language')&&c.f.child.name==='Minnow'&&c.wears('brewVoice')&&c.done('brew:town')&&c.done('brew:sister')&&c.done('brew:farhouse')},
+  {name:'hunter of six houses',steps:[born,teeth,b('endflood','walk'),'go:brewHouse','brew:stock'],check:c=>c.done('brew:hunter')&&c.done('brew:flood')},
   {name:'tracing the lineage',steps:[live,'go:brewHouse','go:fen','go:woods','brew:trail0','go:green','go:market','go:quay','brew:trail5','go:coast','brew:trail1','go:quay','go:market','go:pass','brew:trail3','go:ruin','brew:trail4','go:pass','go:mine','brew:trail2','go:under','go:fen','go:brewHouse','go:brewNest','brew:trait2'],check:c=>c.done('brew:species')&&c.f.child.trait===2}
 )
 const series=i=>['go:brewHouse',b('mud','air'),'go:brewStudy',...(i?[]:b('sealself')),b('series'+i),'rest','rest','rest','brew:read']
@@ -32,3 +33,7 @@ tests.push({name:'the woman pouring',steps:[
   ...Array.from({length:6},(_,i)=>series(i)),b('pension','stipend')
 ],check:c=>c.done('brew:square')&&c.has('brewFolio')&&c.done('brew:papers')&&c.f.beak.claim==='pension'})
 tests.push({name:'inspection glasses',steps:[start,pair(4,1),'wear:brewPrism','go:brewHouse','go:brewBird','brew:all'],check:c=>c.trait('assay')===2&&c.f.bird.depth===8})
+
+tests.push(
+  {name:'a remembered eye',steps:[born,b('dive0','will4','will4')],check:c=>c.f.child.delve.song===5&&c.f.child.delve.known.includes(4)},
+  {name:'go quiet between beats',steps:[born,b('dive0','will4','pause','will4','kin')],check:c=>c.f.child.gates[0]==='kin'})

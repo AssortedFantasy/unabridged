@@ -80,7 +80,20 @@ Beak’s independence waives ink costs. A partnership costs one ink per series a
 
 Ask Palla about the egg. Give it one pure salt for its body, a cordial or vice for its mind, and a pulse from the bird or two opposite salts. You can recover the body and mind materials before hatching. Hatching fixes both native signs. A cordial gives three extra health. A vice gives two starting cuts.
 
-A strong combination is **Eye body** (ant glass then little widow) with **Livery of wolves** (drowned tooth then fever knot). You can repeatedly Read for friendship or Bite to scatter. Matching the current sign adds notes and opposing it adds cuts. Other motions must rest a turn unless native. Pull the cord to restart an encounter. Defeat costs no player health.
+An **Eye body** (ant glass then little widow) and **Livery of wolves** (drowned tooth then fever knot) give strong opening moves for friendship and hunting. Colonies remember your motions. A remembered motion can defend or heal but gives no notes or cuts on its own. Meet or oppose the incoming sign to clear every other memory. Read the preview before committing. Non-native motions must rest through your next move.
+
+Once per dive, still the breathing to empty the colony’s memory. It normally costs a beat and two health. A maker of small hours, winter sleeper or surgeon’s mate can do it for free. Pull the cord to restart without losing player health.
+
+The lake swaps notes and cuts on even beats. The sister already knows your finishing moves when you arrive. Finish each colony with a different motion to teach the creature to speak and receive A little voice. For the Eye and Fang combination, here is one peaceful route in colony order.
+
+| Colony | Motions |
+|---|---|
+| Teeth | Grow, Read |
+| Wax | Read, Burn |
+| Stags | Burn, Read, Bite |
+| Turnpike | Burn, Bite, Grow |
+| Lake | Grow, Bite, Fold |
+| Sister | Grow, Fold, Burn, Read, Dart |
 
 Finish any two outer colonies, then the blood and lake, then the throat. Colony outcomes are permanent. At the throat, friendship opens the procession ending for daily muslin moths. Scattering opens the flood ending for oil and salt. Either lets Palla walk away alone for seven daily coin. You can finish remaining colonies afterward.
 

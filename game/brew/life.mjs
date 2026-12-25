@@ -82,12 +82,32 @@ const personal=a=>a.name+' · '+short[a.body]+' of '+signs[a.mind]+(a.taste?' (v
 const race=a=>[0,1,2,3,4,5].filter(i=>native(a,i)).map(i=>signs[i]).join(', ')
 function newRun(a,i){
   const max=11+(a.taste?0:3)+(kin(a,0)?2:0)+(a.body===5?2:0)
+  const known=i===5?[...new Set(Object.values(a.last||{}))]:[]
   return {i,t:0,hp:max,max,armour:0,cuts:(a.taste?2:0)+(meat(a,4)?3:0),song:kin(a,4)?2:0,
-    used:[0,0,0,0,0,0],boost:0,dew:false}
+    used:[0,0,0,0,0,0],boost:0,dew:false,known,last:null}
 }
 const scale=d=>gates[d.i]
+// Colony memory, distinct from the animal's own fatigue. A familiar
+// movement still heals and protects but cannot win by attrition. Match
+// or oppose the posted sign to make them forget all other motions.
+function pressure(d,t=d.t){
+  const base=Number(scale(d)[4][t])
+  if(t!==d.t)return base
+  if(d.i===1)return base+(d.known?.length||0)
+  if(d.i===2&&d.last===1)return base+3
+  return base
+}
+function law(d){
+  if(d.i===1)return 'In wax, every remembered motion adds one hurt.'
+  if(d.i===2)return 'The herd charges after Bite. The next blow hits 3 harder.'
+  if(d.i===3)return 'The crab pays for defence. Block a whole blow with a fresh motion for 3 notes.'
+  if(d.i===4)return 'Every even beat reflects notes into cuts and cuts into notes.'
+  if(d.i===5)return 'The sister learned your finishing motions from the other colonies.'
+  return 'The teeth learn every move you make.'
+}
 function act(a,d,i){
-  const g=scale(d),mark=Number(g[3][d.t]),bite=Number(g[4][d.t]),own=native(a,i)
+  const g=scale(d),mark=Number(g[3][d.t]),bite=pressure(d),own=native(a,i)
+  const read=d.known?.includes(i),reset=i===mark||i===next(mark,3)
   let song=i===mark?3:i===next(mark,3)?0:1
   let cuts=i===next(mark,3)?4:i===mark?0:1
   let armour=d.armour,heal=0,skip=1
@@ -100,18 +120,22 @@ function act(a,d,i){
     case 5:armour+=own?9:6;break
   }
   if(meat(a,3)&&mark===i)cuts+=2
+  if(d.i===3&&armour>=bite)song+=3
+  if(d.i===4&&d.t%2===1)[song,cuts]=[cuts,song]
+  if(read){song=0;cuts=0}
   if(d.boost){song+=2;cuts+=2}
   const hurt=Math.max(0,bite-armour)
   const over=d.cuts+cuts>=g[1]||d.song+song>=g[2]
   const hp=Math.min(d.max,d.hp+heal)-(over?0:hurt)
-  return {song,cuts,armour:(i===5?Math.max(0,armour-bite):0)+(kin(a,3)?1:0),skip,hp,over}
+  return {song,cuts,armour:(i===5?Math.max(0,armour-bite):0)+(kin(a,3)?1:0),skip,hp,over,read,reset}
 }
 const unlocked=(a,i)=>i<3||i<5&&count(a)>=2||i===5&&a.gates[3]&&a.gates[4]
 const complete=d=>d.cuts>=scale(d)[1]||d.song>=scale(d)[2]
 function report(a,d){
   const g=scale(d)
   return a.name+' in '+g[0]+' · health '+d.hp+'/'+d.max+' · armour '+d.armour+' · cuts '+d.cuts+'/'+g[1]+' to scatter · song '+d.song+'/'+g[2]+' to befriend.'+
-    (complete(d)?' Choose how to leave this place.':'\n\nBeat '+(d.t+1)+'/8 · '+Array.from(g[3]).slice(d.t).map((n,i)=>signs[n]+' '+g[4][d.t+i]).join(' → ')+'. Match to sing, oppose to cut. Finish first to avoid the blow. Native signs recover immediately: '+race(a)+'.')
+    (complete(d)?' Choose how to leave this place.':'\n\nBeat '+(d.t+1)+'/8 · '+Array.from(g[3]).slice(d.t).map((n,i)=>signs[n]+' '+pressure(d,d.t+i)).join(' → ')+'. Match to sing, oppose to cut. Finish first to avoid the blow. Native · '+race(a)+'.'+
+      '\n\n'+law(d)+' Remembered motions score nothing. Match or oppose to clear the others. Remembered · '+(d.known?.map(i=>actions[i]).join(', ')||'none')+'.')
 }
 const arrive=[
   'Palla unlocks a cupboard under the eaves. “This is the last egg. When I was a girl my mother let me sit on one. I was so careful I hardly breathed. Do you remember how long an afternoon took when you were four?”',
@@ -139,6 +163,10 @@ function enter(c,add,a,d){
       const good=id==='kin'
       add(id,title,{group,disabled:n<w?'Fell short this time.':'',hint:'Permanent. '+g[good?9:10]},()=>{
         a.gates[d.i]=id;a.delve=null
+        if(d.last!=null){
+          a.last??={}
+          a.last[d.i]=d.last
+        }
         c.log(g[good?7:8]+'\n\n'+g[good?9:10])
         c.xp(good?'heart':'blade',3);c.give(good?'brewOil':'brewStar')
         if(d.i===5)c.mark('vein','Reached the spring in Palla’s throat')
@@ -149,6 +177,11 @@ function enter(c,add,a,d){
           else c.mark('change','Made a new country under Palla’s skin')
           c.give('brewSeed')
           c.log('All six in turn send out a little drop of gold. You touch them with the point of a knife and they run together into the seed of the next house. Plant it on the Green or in Stillwater.')
+          if(new Set(Object.values(a.last||{})).size===6){
+            c.mark('language','Taught the animal its own language')
+            c.give('brewVoice')
+            c.log('A very long silence. Then from your sleeve you hear your own name. “'+c.name+'.” Every syllable is a motion in the dark. The little animal had a different one to finish each visit. It puts them all together now. “I’d like to be called something else.” Ask in the nursery.')
+          }
         }
       })
     }
@@ -157,8 +190,10 @@ function enter(c,add,a,d){
       const r=act(a,d,i), blocked=d.used[i]>d.t
       add('will'+i,title+' · '+signs[i]+(native(a,i)?' ★':''),{group,hours:0,
         disabled:blocked?'Recovers on beat '+(d.used[i]+1)+'.':'',
-        hint:'+'+r.song+' notes, +'+r.cuts+' cuts. '+(r.over?'Finishes before the blow.':r.hp<=0?'Return to nursery.':d.t+r.skip>=8?'Out of beats.':'Health → '+r.hp+', armour → '+r.armour+'.')
+        hint:(r.read?'Remembered. ':'')+(r.reset?'Clears others. ':'')+'+'+r.song+' notes, +'+r.cuts+' cuts. '+(r.over?'Finishes before the blow.':r.hp<=0?'Return to nursery.':d.t+r.skip>=8?'Out of beats.':'Health → '+r.hp+', armour → '+r.armour+'.')
       },()=>{
+        d.last=i
+        d.known=r.reset?[i]:[...new Set([...(d.known||[]),i])]
         d.t+=r.skip;d.hp=r.hp;d.armour=r.armour;d.cuts+=r.cuts;d.song+=r.song;d.boost=0
         if(!native(a,i))d.used[i]=d.t+1
         c.log(a.name+' '+[
@@ -168,11 +203,19 @@ function enter(c,add,a,d){
           'passes very close under the stroke, vanishing for a moment and coming back on the other side.',
           'looks the nearest creature in the eye and tells it a story about where it comes from.',
           'shuts tight. The outside rings like a bell.'
-        ][i]+' +'+r.song+' notes, +'+r.cuts+' cuts.')
+        ][i]+' '+(r.read?'They have seen it before. ':'')+'+'+r.song+' notes, +'+r.cuts+' cuts.')
         if(!r.over&&(d.t>=8||d.hp<=0)){
           c.log((d.hp<=0?'You pull the cord at the first sign of real pain.':'The last sand runs out.')+' The little animal tumbles out into the open air. Palla knits the wounds together with her thumbnail. This colony will be waiting for you.')
           a.delve=null
         }
+      })
+    }
+    if(!d.breathe&&d.known?.length&&d.t<7){
+      const safe=c.job==='clock'||c.job==='bear'||c.job==='hand'
+      add('pause','Still the breathing',{group:'Lifeline',hours:0,hint:'Make them forget everything. '+(safe?'Your trade saves the beat.':'Spend one beat and take 2 hurt.')+' Once per dive.',disabled:!safe&&d.hp<=2?'Too weak to hold still.':''},()=>{
+        d.breathe=true;d.known=[];d.last=null
+        if(!safe){d.t++;d.hp-=2}
+        c.log(safe?'You let a long blank space into the rhythm. The little faces turn away. In the silence each is thinking about something quite different.':'You pinch the thread between two nails. In the dark, very still, an animal is trusting that you will let go.')
       })
     }
     if(!d.call)add('call','Call '+a.name+' by name',{group:'Lifeline',hours:0,disabled:tact(c)<3?'Need Heart + Speech 3.':'',hint:'Recover tired signs and block '+tact(c)+' hurt on this beat. Once per dive.'},()=>{
@@ -183,7 +226,7 @@ function enter(c,add,a,d){
       d.dew=true;d.boost=1;d.hp=d.max;c.log('One shining drop runs down the cord and lights up the walls on both sides of the road.')
     })
     add('law','Study the six motions',{group:'Lifeline',hours:0},()=>{
-      c.log('The colony changes sign before each blow. Meeting it gives 3 notes, opposing it gives 4 cuts. Anything else gives 1 of each. Then apply the motion below. Faint or run out of beats and Palla will pull you out. Native motions can repeat, others must rest through your next move.\n\n'+effects.map((t,i)=>actions[i]+' · '+t).join('\n'))
+      c.log('Meeting the sign gives 3 notes, opposing it gives 4 cuts. Anything else gives 1 of each. Apply the motion below. The colony remembers it until you meet or oppose with another motion or still the breathing. Remembered motions still heal and defend but give no notes or cuts of their own. Native motions can repeat, others must rest through your next move.\n\n'+effects.map((t,i)=>actions[i]+' · '+t).join('\n')+'\n\nThe little animal keeps its last motion in each colony as a word. Six different words would be a language.')
     })
   }
   add('leave','Pull the cord',{group:'Lifeline',hours:0,hint:'Forget just this encounter. Start over at full health.'},()=>{
@@ -227,6 +270,11 @@ export function nursery(c,add){
     f.started=true;a.opened=true;c.log(arrive.join('\n\n'))
   })
   if(!a.name)return begin(c,add,a)
+  if(c.done('brew:language')&&!a.named)add('chooseName','Hear a name',{input:{label:'What will you call one another?',limit:32,initial:'Ours'},hours:0,hint:'Give the speaking animal a new name. A creature can only ask once.'},value=>{
+    const old=a.name
+    a.name=value||'Ours';a.named=true
+    c.log('“'+a.name+'.” You each say it once. You knew it as '+old+' in a cupboard in a bottle house under a woman’s heart. Now it wants to know what is on the other side of your own. It spends a long time listening. “It’s all right,” it says at last. “There’s room.”')
+  })
   if(f.bird.mother==='pupil'&&a.instinct===null)for(let i=0;i<6;i++)if(!native(a,i))add('teach'+i,'Teach '+actions[i],{group:'Ermine’s lesson',hint:'Permanently add a native sign. '+effects[i]},()=>{
     a.instinct=i;c.log('Ermine balances a spoon on the tip of her beak. With great dignity, '+a.name+' makes the same motion. They repeat the lesson until nobody has any doubt it will take.')
   })
@@ -237,7 +285,7 @@ export function nursery(c,add){
     c.log('The little animal touches the gold stripe on Palla’s forehead and shrinks to the size of a pinhead. A thread runs between you.\n\n'+g[6])
   })
   if(count(a))add('roster','Recall the colonies',{hours:0},()=>{
-    c.log(Object.keys(a.gates).map(i=>gates[i][0]+(kin(a,i)?' · kin. '+gates[i][9]:' · scattered. '+gates[i][10])).join('\n'))
+    c.log(Object.keys(a.gates).map(i=>gates[i][0]+(kin(a,i)?' · kin. '+gates[i][9]:' · scattered. '+gates[i][10])+(a.last?.[i]!=null?' Last word · '+actions[a.last[i]]+'.':'')).join('\n'))
   })
   if(a.gates[5]&&!a.end)for(const [id,title,hint,line]of endings)if(id==='free'||(id==='town'?kin(a,5):meat(a,5)))add('end'+id,title,{group:'Leave the kitchen',hint:hint+' Permanent. You can finish other dives.'},()=>{
     a.end=id;c.mark(id,'Palla left the kitchen · '+(id==='town'?'procession':id==='free'?'alone':'spring'));c.xp('heart',2)
@@ -247,8 +295,6 @@ export function nursery(c,add){
     a.road=true;c.log(a.name+' climbs on your shoulder, tests the purchase of its feet, and promptly falls asleep.')
   })
 }
-
-
 
 // :sister reunites the two Asters. :greenhouse or :farhouse selects the
 // permanent home of the new lineage. :species is the complete field journal.

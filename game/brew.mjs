@@ -13,6 +13,7 @@ import {tests} from './brew/tests.mjs'
 
 const catalogue={...materials,...products,
   brewFolio:{name:'The woman pouring',desc:'The back of Palla’s book. Perforated with the thirty-six stars of the table of marriages.'},
+  brewVoice:{name:'A little voice',desc:'Six different last words in one throat. Wear next to the heart.',tags:'quest',slot:'charm',traits:{heart:2,lore:2,speech:2,spirit:2}},
   brewMap:{name:'The seventh sign',desc:'A field book of the new animals. A motion to learn in the nursery at Blue Pottle.'},
   brewSeed:{name:'Seed of the next house',desc:'Gold from the heart of Palla. Plant on the Green or at Stillwater.'}}
 for(const [id,x] of Object.entries(props(products)))catalogue[id]={...catalogue[id],...x}
