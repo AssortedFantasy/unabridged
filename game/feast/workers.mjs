@@ -26,7 +26,7 @@ const parcels=[
   {name:'The night shift',from:'Beck’s Back Oven',gate:'bake',
     first:'The pit women come in with a clean handkerchief each to set under their plates. Susa brings a pair of boys who keep getting taller and thinner as they grow. “Give them something to last all the way up the hill.”',
     ask:'A hot bread dish. Roast, smoke or stew. Depth at least 3.',
-    ok:(c,p)=>['fire','pot','smoke'].includes(p.method)&&p.v[2]>=3&&p.input.some(k=>['bread','coreRusk','coreHare'].includes(k)),
+    ok:(c,p)=>['fire','pot','smoke'].includes(p.method)&&p.v[2]>=3&&p.bread,
     line:'The older boy cuts a little piece off the end, wraps it in his handkerchief and says he ate it all. Susa quietly puts a second piece beside it.',
     pay:{coreSteel:1,coreNail:2},food:'coreRusk'},
   {name:'The river watch',from:'The Lower Stairs',gate:'fish',

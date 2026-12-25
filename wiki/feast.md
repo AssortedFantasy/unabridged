@@ -19,6 +19,8 @@ Add up the differences from the order, ignoring the signs. A perfect match pays 
 
 Only perfect matches advance a guest's stories. Two make them a regular. **Ask for a favourite dish** in the kitchen for an exact recipe, or invent your own equivalent. Guests wait indefinitely. Before cooking you can take ingredients back. Afterwards you can pack the dish as a lunch that restores eight health anywhere without spending an hour.
 
+Once you put one ingredient down, check the hints on the others. Each shows how close you can get to the dinner order with the methods you know. **From your travels** puts the closest matches first. The forecast leaves room for a final adjustment.
+
 Once you know a favourite you can **Set out** the ingredients together on an empty board. The price includes anything you need from the hatch. You still choose the cooking method. A personal order depends on whom the guest recognises when you invite them. Nessa remembers all six [pasts](path.md). Changing equipment or jobs after taking an order won't change it.
 
 At two renown, build a smoke cupboard for 14 coin and one wood to smoke food and use three ingredients. A marble press costs 18 coin and lets you press food and keep a spare plate on the rack.
@@ -49,6 +51,8 @@ From the front desk, go to **The Back Table**. Finish independent work at [Beckâ
 Fine bedsheets here add three coin per stay, one room at a time. Two letter wax extend the double yield from crocks to 24 hours. Try roasting redfin perch with flower salt or stewing roasted malt and heather comb. Heart 3 or a long-handled peel lets you add one taste point for free. Lore 3 or Focus 2 lets you remove one. You get one adjustment per plate. Keep cellar reconstructions unaltered.
 
 Read Wickâ€™s shopping list in the kitchen for ingredient pairs. Opening the inn lets you gather produce at Houndfell, the Windward Steps, Ibis Gate, Stillwater, the Lantern Sea and the Meridian. Try eggs and vine milk from [Mallow End](plot.md), or game and rose hips from [Houndfell](pack.md). An apron lunch earns extra trust when shared on rounds in [The Travelling Surgery](kin.md).
+
+You can also cook with [wild plants](flora.md), [farm dairy](ranch.md), [trail rations](march.md) and [whole fish from the Orr](angle.md). Oily fish have more depth and sea fish add sharpness. Watch bread counts as bread for crews and parcels. Substitutions earn the four-coin bonus for outside ingredients, but only exact recipes go into the kitchen book.
 
 ## Spoilers
 

@@ -9,6 +9,7 @@
 import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,taste} from './feast/workers.mjs'
 import {arrival,expectation,payStory,richService,titleScene} from './feast/reputation.mjs'
 import {available,invite,offer,missing,recipient,gift,pack} from './feast/parcels.mjs'
+import {flavour,basket} from './feast/basket.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
   [hatch]:hall,
@@ -56,12 +57,12 @@ const items={
 const tags={feastFig:'fruit',feastGrape:'fruit',feastCurd:'cheese',feastCap:'fungus',feastRose:'berry fruit',feastSnow:'flower',
   feastDate:'fruit',feastPear:'fruit',feastMussel:'shell fish',feastOnion:'vegetable',feastJam:'fruit ration',feastBrine:'fungus',feastSour:'spice'}
 for (const [id,[name,,price,desc]] of Object.entries(food)) if (desc) items[id]={name,desc,tags:'food '+tags[id],value:price||4}
-const label=k=>food[k][0]
-const list=ids=>ids.map(label).join(' + ')
+const label=(k,c)=>food[k]?.[0]||c.item(k).name
+const list=(ids,c)=>ids.map(id=>label(id,c)).join(' + ')
 const tastes=['sweet','sharp','deep']
 const profile=v=>v.map((n,i)=>n+' '+tastes[i]).join(', ')
 const plus=(a,b)=>a.map((n,i)=>Math.max(0,n+Number(b[i])))
-const raw=ids=>ids.reduce((v,id)=>plus(v,food[id][1]),[0,0,0])
+const raw=(ids,c)=>ids.reduce((v,id)=>plus(v,food[id]?.[1]||flavour(c,id)),[0,0,0])
 const distance=(a,b)=>a.reduce((n,x,i)=>n+Math.abs(x-b[i]),0)
 const methods={
   pot:['Stew',[-1,0,1],'Soft edges and a broth that clings to the spoon.'],
@@ -108,10 +109,15 @@ const recipes={
   hour:['The thirteenth hour','press',['feastPear','feastDate','feastRose'],'A fruit that ripens in the time between the minute hand and its shadow.'],
 }
 const sameDish=(input,method,r)=>method===r[1] && input.slice().sort().join()===r[2].slice().sort().join()
-function dish(input,method) {
+function dish(input,method,c) {
   const key=Object.keys(recipes).find(k=>sameDish(input,method,recipes[k])) || ''
-  const name=key ? recipes[key][0] : methods[method][0]+' · '+list(input)
-  return {key,name,input,method,v:plus(raw(input),methods[method][1])}
+  const name=key ? recipes[key][0] : methods[method][0]+' · '+list(input,c)
+  const p={key,name,input,method,v:plus(raw(input,c),methods[method][1])}
+  if(c){
+    p.fish=input.some(k=>c.item(k).tags.includes('fish'))
+    p.bread=input.some(k=>k==='bread'||k==='marchBiscuit'||c.item(k).tags.includes('bread'))
+  }
+  return p
 }
 const recipe=k=>dish(recipes[k][2],recipes[k][1])
 const origin={
@@ -167,7 +173,7 @@ function request(f) {
 function judge(f,p,parcel=false) {
   const target=order(f,f.guest).v
   const gap=parcel?0:distance(p.v,target)
-  const bonus=(p.key?3:0)+(p.input.length===3?3:0)+(p.input.some(id=>!food[id][2])?4:0)
+  const bonus=(p.key?3:0)+(p.input.length===3?3:0)+(p.input.some(id=>!food[id]?.[2])?4:0)
   const big=f.big&&gap===0&&p.input.length===3?6:0
   const pay=((gap===0?14:gap===1?10:gap===2?7:3)+bonus+big)*(f.band?2:1)+(f.cups?4:0)
   const note=gap===0?'Perfect':gap===1?'Close':gap===2?'Fair':'Wide of the mark'
@@ -385,7 +391,7 @@ function kitchen(c,add) {
     if (parts.length>=2) {
       for (const [m,[verb]] of Object.entries(methods)) {
         if ((m==='smoke'&&!f.oven)||(m==='press'&&!f.press)) continue
-        const d=dish(parts,m)
+        const d=dish(parts,m,c)
         add('cook'+m,verb+(d.key?' · '+d.name:''),{group:'Finish the dish',hint:profile(d.v)+score(f,d)},()=>{
           f.parts=[]
           f.plate=d
@@ -402,20 +408,38 @@ function kitchen(c,add) {
         })
       }
     }
-    if (parts.length<(f.oven||c.done('core:mouth')?3:2)) for (const [k,[name,v,price]] of Object.entries(food)) {
-      // Optional imports are only exposed if actually present in the pack.
-      if (!c.state.bag[k]) continue
-      const bin=price?'Pantry':k.startsWith('core')?(['coreBream','coreCure','coreEel','corePerch','coreFlake'].includes(k)?'From the shore':'From the bakehouse'):k.startsWith('feast')?'Field and cellar':'Guest produce'
-      add('add'+k,'Add '+name.toLowerCase()+' ×1',{hours:0,group:price&&k.startsWith('feast')?'Canton produce':bin,
-        cost:{[k]:1},hint:profile([...v])+' · '+c.count(k)+' held'},()=>{
-        parts.push(k)
-        c.log('On the board, '+list(parts)+'.')
-      })
+    if (parts.length<(f.oven||c.done('core:mouth')?3:2)) {
+      const want=f.guest>=0&&parts.length?order(f,f.guest).v:null
+      const base=raw(parts,c)
+      const compare=(id,v)=>{
+        if(!want)return {gap:0,hint:''}
+        const current=plus(base,v)
+        let gap=Infinity,how=''
+        for(const [method,[verb,delta]] of Object.entries(methods)){
+          if((method==='smoke'&&!f.oven)||(method==='press'&&!f.press))continue
+          const d=distance(plus(current,delta),want)
+          if(d<gap){gap=d;how=verb}
+        }
+        return {gap,hint:' · '+how+' for '+(gap?gap+' off':'a perfect match')}
+      }
+      const place=(k,name,v,bin,hint=compare(k,v).hint)=>{
+        add('add'+k,'Add '+name.toLowerCase()+' ×1',{hours:0,group:bin,
+          cost:{[k]:1},hint:profile([...v])+' · '+c.count(k)+' held'+hint},()=>{
+          parts.push(k);f.basket=0
+          c.log('On the board, '+list(parts,c)+'.')
+        })
+      }
+      for (const [k,[name,v,price]] of Object.entries(food)) {
+        if (!c.state.bag[k]) continue
+        const bin=price?'Pantry':k.startsWith('core')?(['coreBream','coreCure','coreEel','corePerch','coreFlake'].includes(k)?'From the shore':'From the bakehouse'):k.startsWith('feast')?'Field and cellar':'Guest produce'
+        place(k,name,v,price&&k.startsWith('feast')?'Canton produce':bin)
+      }
+      basket(c,add,food,compare,place)
     }
-    if (parts.length) add('undo','Take back '+label(parts.at(-1)).toLowerCase(),{group,hours:0},()=>{
+    if (parts.length) add('undo','Take back '+label(parts.at(-1),c).toLowerCase(),{group,hours:0},()=>{
       const k=parts.pop()
-      c.give(k)
-      c.log(label(k)+' goes back in the basket.')
+      c.give(k);f.basket=0
+      c.log(label(k,c)+' goes back in the basket.')
     })
     add('shop','Buy ingredients',{group,hours:0,hint:'Staples and local produce, 1–3 coin.'},()=>{
       f.shop=true
@@ -545,11 +569,11 @@ function mystery(c,add) {
 
 // Three pairs make a circuit. The two new flavours must share the
 // unused ingredient of the previous course, closing on the first plate.
-function need(f) {
+function need(f,c) {
   const [a,b]=f.table
   if (!a) return 'Start with two different ingredients. Deep must be the strongest taste.'
-  if (!b) return 'Sweet must lead. Reuse one of '+list(a.input)+' with a new ingredient.'
-  return 'Sharp must lead. Close the circle with '+list([...a.input,...b.input].filter(k=>a.input.includes(k)!==b.input.includes(k)))+'.'
+  if (!b) return 'Sweet must lead. Reuse one of '+list(a.input,c)+' with a new ingredient.'
+  return 'Sharp must lead. Close the circle with '+list([...a.input,...b.input].filter(k=>a.input.includes(k)!==b.input.includes(k)),c)+'.'
 }
 function fault(f) {
   const p=f.plate
@@ -586,7 +610,7 @@ function farRoom(c,add) {
       }
     })
   } else if (f.table.length<3) {
-    add('course','Lay course '+(f.table.length+1),{disabled:fault(f),hint:need(f)},()=>{
+    add('course','Lay course '+(f.table.length+1),{disabled:fault(f),hint:need(f,c)},()=>{
       f.table.push(f.plate)
       f.plate=null
       c.log([
@@ -635,17 +659,17 @@ function scene(c) {
     crewOrder(f),
     request(f),ready,
     f.linger>=0?guestName(f.linger)+' is waiting at the front desk.':'',
-    f.parts.length?list(f.parts)+' · '+profile(raw(f.parts)):!f.plate?'Combine two ingredients'+(f.oven||c.done('core:mouth')?' or three':'')+'. Preview the finished tastes before you cook.':'',
+    f.parts.length?list(f.parts,c)+' · '+profile(raw(f.parts,c)):!f.plate?'Combine two ingredients'+(f.oven||c.done('core:mouth')?' or three':'')+'. Preview the finished tastes before you cook.':'',
     f.rack?'On the rack · '+f.rack.name:'',
     f.case?evidence(f):'',
-    f.spoken&&!f.end&&f.table.length<3?need(f):'',
+    f.spoken&&!f.end&&f.table.length<3?need(f,c):'',
   ].filter(Boolean).join('\n')
   if (c.at===cellar) return [
     'Recovered '+f.solved+'/3 lost meals.'+(f.case?' '+evidence(f):''),ready,
   ].filter(Boolean).join('\n')
   if (f.end) return f.end==='bridge'?'The kitchen hangs high above the road.':'The whole village has room here.'
   if (!f.spoken) return 'A woman in a white apron is trying to fit three pennies into one hole.'
-  return [f.table.map((d,i)=>(i+1)+'. '+d.name).join(' · '),f.table.length<3?need(f):'All three Wicks have come home.',ready].filter(Boolean).join('\n')
+  return [f.table.map((d,i)=>(i+1)+'. '+d.name).join(' · '),f.table.length<3?need(f,c):'All three Wicks have come home.',ready].filter(Boolean).join('\n')
 }
 function journal(c) {
   const f=c.f
@@ -653,7 +677,7 @@ function journal(c) {
   const clues=[
     request(f),f.linger>=0?guestName(f.linger)+' is waiting for a room.':'',
     f.case?evidence(f):!f.end&&f.solved===3?'Visit the far dining room through the Counting Cellar.':'',
-    f.spoken&&!f.end&&f.table.length<3?need(f):'',
+    f.spoken&&!f.end&&f.table.length<3?need(f,c):'',
     f.jars.map(j=>label(j.id)+' crock · '+(j.due>c.hour?'ready in '+(j.due-c.hour)+' h':'ready')).join(', '),
     ...f.beds.filter(b=>b?.until&&!b.extra).map(b=>guestName(b.i)+' wants '+guests[b.i][3]+' within '+(b.until-c.hour)+' h.'),
   ].filter(Boolean)
@@ -707,6 +731,13 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  {name:'A whole perch for Orris',steps:['go:green','go:market','go:quay','go:angChair','angle:begin','angle:pagecast','angle:hookcork',
+    'angle:wind','angle:true','angle:ice','go:quay','go:market','go:green','go:vine',up,'feast:sign','feast:seat1',k,
+    'feast:addangWholecork','feast:undo',cook('pot','herb','angWholecork'),'feast:serve'],
+    check:c=>c.f.calls[1]===1&&c.count('coin')===29&&!c.has('angWholecork')&&c.has('fish',2)},
+  {name:'Watch bread at the inn',steps:['go:green','march:ask','march:start','go:vine',up,'feast:sign','feast:seat0',k,
+    cook('fire','marchBiscuit',curd),'feast:serve'],
+    check:c=>c.count('marchBiscuit')===1&&c.f.calls[0]===1&&c.f.renown===2},
   {name:'A parcel instead of a third supper',steps:[first,up,'feast:goodbye','feast:seat0',k,cook('ice',fig,grape),
     'feast:serve',up,'feast:goodbye','feast:seat0',k,cook('ice','herb','herb'),'feast:parcel',up,'feast:seat0'],
     check:c=>c.f.meals===3&&c.f.renown===6&&c.f.calls[0]===2&&c.f.sent[0]===0&&c.has('feastBrine')&&!c.f.parcel&&!c.f.replies[0]},
@@ -758,4 +789,4 @@ const tests=[
     'feast:seat0',k,cook('fire','bread',curd),'feast:serve',up,'feast:oven',k,down,'feast:start'+cap,'feast:start'+fig,'rest','feast:jar1','rest','feast:jar0',
     k,cook('smoke','fish','feastBrine',curd),'feast:pack'],check:c=>c.has('feastJam',2)&&c.has('feastBrine')&&c.has('feastLunch')&&c.f.known.includes('captain')},
 ]
-export default {id:'feast',title:'The White Apron',needs:['path'],guide:{at:'vine',text:'Buy the White Apron for a penny, serve the valley and taste three lost meals.'},places,items,init,scene,actions,journal,tick,tests}
+export default {id:'feast',title:'The White Apron',needs:['path','angle','march'],guide:{at:'vine',text:'Buy the White Apron for a penny, serve the valley and taste three lost meals.'},places,items,init,scene,actions,journal,tick,tests}

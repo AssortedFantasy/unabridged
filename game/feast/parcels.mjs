@@ -3,7 +3,7 @@ import {season} from '../weather/climate.mjs'
 // Once a regular has told both stories you can feed someone on their route.
 // Snapshot the season on invitation. The booking can cross a season boundary.
 const hot=p=>['pot','fire','smoke'].includes(p.method)
-const fish=p=>p.input.some(k=>['fish','coreEel','corePerch','coreBream','coreCure','feastMussel'].includes(k))
+const fish=p=>p.fish
 const calendar={
   spring:['3 sharp or more',p=>p.v[1]>=3],
   summer:['chill or whisk, at most 2 deep',p=>['ice','foam'].includes(p.method)&&p.v[2]<=2],
@@ -34,7 +34,7 @@ const errands=[
   ['the grafting class','Black fig or green grape with mint or soft curd',p=>p.input.some(k=>['feastFig','feastGrape'].includes(k))&&p.input.some(k=>['herb','feastCurd'].includes(k)),'feastSour',
     'Sar binds the parcel like a graft. “I have a class of eight. Six of them will never have tasted the vine they’re working on.”',
     '“One of them asked for a slip to grow at home. That’s a first.”'],
-  ['the palace cooks','Use bread in an unnamed dish',p=>p.input.includes('bread')&&!p.key,'feastPear',
+  ['the palace cooks','Use bread in an unnamed dish',p=>p.bread&&!p.key,'feastPear',
     'Bette seals the basket with a thumbprint. “A recipe with a name has to go through the steward. This goes straight to the girls.”',
     'Bette reads you the note hidden under the basket lining. “Your Majesty. Can we have the recipe?”'],
 ]
