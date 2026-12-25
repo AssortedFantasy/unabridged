@@ -74,6 +74,8 @@ This decision follows you into [a siege at home](siege.md). The winter guard can
 
 Except for the false payday, settlement pays fifteen coins. Any settlement opens three homecomings at the muster. Bring a wood, a rope, two bread and two ore for all three and the Two-faced medal.
 
+Each town you evicted and never restored also needs three of your own coins to return the deed. Settle the right claim in the receiving tent instead and a witness will win it back for free. Jon Reed helps Lark Marsh, Non Pike helps Flour Hall and Jan Cole helps Bell Hill. Their help counts even if you resolved the claim before peace.
+
 ### The four files
 
 Two different men use the name Jon Reed. Non Pike is in the southern sick house. The officer hit Jan Cole first. Robin Harrow was one messenger who made seven trips.

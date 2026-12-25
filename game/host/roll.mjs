@@ -152,7 +152,7 @@ export function actions(c,add){
   })
   for(const k of names) if(!a.signed[k]){
     const h=cases[k]
-    add('file'+k,h.title,{hours:0,group:'Claims',disabled:open(f,k)?'':'Opens on watch '+h.opens+'.'},()=>{
+    add('file'+k,h.title+' · '+h.name,{hours:0,group:'Claims',disabled:open(f,k)?'':'Opens on watch '+h.opens+'.'},()=>{
       a.file=k
       c.log(h.intro)
     })

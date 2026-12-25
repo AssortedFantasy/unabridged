@@ -3,8 +3,8 @@
 const lines=['left','centre','right']
 export function orders(c){
   const f=c.f,b=f.battle,rank=c.rank('blade')
-  const n=1+Math.floor(rank/2)+Math.min(2,c.trait('might'))
-  const exact=Math.min(2,c.trait('focus'))
+  const n=Math.max(0,1+Math.floor(rank/2)+Math.min(2,c.trait('might')))
+  const exact=Math.max(0,Math.min(2,c.trait('focus')))
   const advice={}
   const give=(k,label,mods,damage,text,protectedLine=-1)=>{advice[k]={label,mods,damage,text,protectedLine}}
   const duty=f.roll.service
@@ -38,7 +38,8 @@ export const chosen=c=>c.f.battle.order?orders(c)[c.f.battle.order]:null
 export const invalid=c=>c.f.battle.order&&!chosen(c)?'Your equipment changed. Clear or replace the order.':''
 function effect(c,a){
   const text=a.mods.map(n=>'+'+n).join('/')
-  const loss=a.damage?' Take '+a.damage+' harm before guard ('+Math.max(0,a.damage-Math.min(5,c.trait('guard')))+' after).':''
+  const guard=Math.max(0,Math.min(5,Math.floor(c.trait('guard'))))
+  const loss=a.damage?' Take '+a.damage+' harm before guard ('+Math.max(0,a.damage-guard)+' after).':''
   return text+'.'+loss+(a.protectedLine===3?' Cover all retreats.':a.protectedLine===1?' Cover centre retreat.':'')
 }
 export function orderActions(c,add){

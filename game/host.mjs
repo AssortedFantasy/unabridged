@@ -3,7 +3,8 @@
 // or host:victory. host:ward / host:recall settle a military victory and
 // determine whether a household can call a sentry or use Nel's silent drill.
 // host:marshal, hostBaton for three distinct front-line wins. host:register,
-// hostBook for clearing the receiving tent. The tent stays open after peace.
+// hostBook for clearing the receiving tent. After peace, an outstanding
+// eviction can be settled during its homecoming using a witness or coin.
 import * as command from './host/command.mjs'
 import * as roll from './host/roll.mjs'
 import * as parade from './host/parade.mjs'
@@ -358,6 +359,16 @@ const returns={
   mill:['Bake for both armies','The potters make the ovens. The dead leave thumbprints in the dough, as proof that they have been here. On baking day a whole street smells of summer rain.',{bread:2},'herb',4],
   hill:['Cast a bell for the missing','The sisters have kept the old mould under the kitchen floor. A boy in a red coat climbs the tower on a rope. You hear the first note inside your teeth.',{ore:2},'gem',1],
 }
+const witnesses={
+  marsh:['jon','Jon Reed','Jon sets two pots on the table. The broker has signed for the rent on both halves of the river. He makes no further claim on the village.'],
+  mill:['non','Non Pike','Non backs her cart into the hall and leaves it there. The bailiff reads her load sheet. Every sack of flour taken from the bakers is accounted for, down to the mouse tax.'],
+  hill:['cole','Jan Cole','Jan takes his old place at the pay table. “Deduct the cost of the bell from the officer who signed the order.” The deputy suddenly remembers where he put the bronze.'],
+}
+function outstanding(f){return f.evicted.filter(k=>!f.aid.includes(k))}
+function tentNote(f){
+  const missing=f.roll.missing.length,claims=4-Object.keys(f.roll.signed).length
+  return missing||claims?' Receiving tent · '+missing+' missing parties, '+claims+' open claims.':''
+}
 function peaceActions(c,add){
   const f=c.f
   if(!f.end){
@@ -367,12 +378,18 @@ function peaceActions(c,add){
     return
   }
   for(const [k,[label,story,cost,item,n]] of Object.entries(returns)) if(!f.aid.includes(k)){
-    add('aid'+k,label,{group:'Homecomings',cost,hours:4,hint:f.evicted.includes(k)?'The old tenants still have a claim on this place.':'Receive '+n+' × '+c.item(item).name+'.'},()=>{
-      c.log(story)
+    const [file,witness,testimony]=witnesses[k],owed=f.evicted.includes(k),testifies=owed&&f.roll.signed[file]
+    const terms=!owed?'':testifies?witness+' will recover the deed for the old tenants. ':'Repay 3 coin to return the deed, or settle '+witness+'’s case in the receiving tent to waive it. '
+    add('aid'+k,label,{group:'Homecomings',cost:owed&&!testifies?{...cost,coin:3}:cost,hours:4,hint:terms+'Receive '+n+' × '+c.item(item).name+'.'},()=>{
+      if(testifies)c.log(testimony)
+      if(owed) {
+        f.evicted=f.evicted.filter(x=>x!==k)
+        c.log('You give back the deed. For the first time since you took command you go unescorted through '+name(k)+'.')
+      }
+      c.log(f.end==='fraud'&&k==='mill'?'The potters make the ovens. Half the loaves lie on a long table till the end of the week. A baker asks you which day exactly the other army is coming. You tell her to give the bread away.':story)
       f.aid.push(k)
       c.give(item,n)
       c.xp('heart',2)
-      if(f.evicted.includes(k)) c.log('On the way home you give back the deed. For the first time since you took command you go unescorted through '+name(k)+'.')
       if(f.aid.length===3) {
         c.mark('returns','Settled both armies in the valley')
         c.give('hostToken')
@@ -417,7 +434,7 @@ function council(c,add,spend){
     for(const kind of ['bargain','levy']){
       if(kind==='levy'&&f.doctrine==='kin') continue
       const [label,pay,food,story]=d[kind],fair=kind==='bargain'
-      spend(kind+k,label,'Treat with '+name(k),pay,food,d.ask+(fair?' Gain a seal and enter the town.':' Gain 4 silver. Forfeit this seal until you pay restitution.'),()=>{
+      spend(kind+k,label,'Treat with '+name(k),pay,food,d.ask+(fair?' Gain a seal and enter the town.':' Gain 4 silver. Forfeit this seal until you pay restitution. Unsettled deeds cost 3 personal coin after peace unless '+witnesses[k][1]+' can testify.'),()=>{
         f.land[k]='ours'
         f.at=k
         if(fair){
@@ -588,6 +605,7 @@ const siege=play('talk bargainmill roster hirespade takesquare sendspade sendhor
 export const stormRedoubt=[enter,siege]
 const leadSiege=siege.flatMap((k,i)=>k==='host:takekeep'?[k,'host:direct','host:orderlead'+siege.slice(0,i).filter(s=>s===k).length]:[k])
 const cases=play('filejon pot tax report1 filenon rut post report0 filecole grip strap report2 filerobin yarn ward report1')
+const requisition=[enter,play('talk levymarsh talk spylock talk levymill talk spysquare talk levyhill talk spydig talk datenow')]
 const graduates='bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt cup cut cut cut rest heave butt cut back butt dart back dart dart commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run'.split(' ').map(k=>'lists:'+k)
 export default {
   id:'host',title:'The war of the unpaid dead',
@@ -611,15 +629,19 @@ export default {
     if(c.at==='court'&&f.end) return finishers[f.end][2]
     if(c.at!=='hostYard') return
     if(!f.started) return 'Nine thousand redcoats came back with the old roads. They hold the three crossings of the Orr. They ask for two hundred years of back pay. The king offers you a commission and a very short order. “Send them home.”'
-    if(f.end) return finishers[f.end][0]+'. '+finishers[f.end][2]+'\n\n'+f.wins+' victories in '+f.fights+' battles. '+f.scars+' companies broken. '+f.aid.length+'/3 towns resettled.'
+    if(f.end) return finishers[f.end][0]+'. '+finishers[f.end][2]+'\n\n'+f.wins+' victories in '+f.fights+' battles. '+f.scars+' companies broken. '+f.aid.length+'/3 towns resettled.'+(outstanding(f).length?' Deeds still held · '+list(outstanding(f))+'.':'')+tentNote(f)
     if(f.won) return 'The Redoubt has fallen. General Nel is waiting for you to decide the fate of her men.'
     if(f.battle) return [battleScene(f),command.note(c)].filter(Boolean).join('\n\n')
     return fieldScene(f)+(f.doctrine&&f.menu!=='parade'?'\n\n'+parade.short(f):'')
   },
   journal(c){
     const f=c.f
-    if(!f.started||f.aid.length===3) return
-    if(f.end) return finishers[f.end][0]+' · '+f.aid.length+'/3 homecomings at the king’s muster off the Last Court.'
+    if(!f.started) return
+    if(f.end) {
+      const note=tentNote(f)
+      if(f.aid.length===3&&!note)return
+      return finishers[f.end][0]+' · '+f.aid.length+'/3 homecomings at the king’s muster off the Last Court.'+note
+    }
     if(f.won) return 'Decide what to do with the old army at the king’s muster.'
     return 'King’s muster off the Last Court · watch '+f.watch+' · '+name(f.at)+'. '+(f.battle?'Battle at '+name(f.battle.k)+'.':f.threat?'Raid on '+name(f.threat)+' at watch '+f.due+'.':'Awaiting orders.')
   },
@@ -637,6 +659,8 @@ export default {
     else fieldActions(c,add)
   },
   tests:[
+    {name:'pay the bakers from the false payday',steps:[requisition,'host:aidmill'],check:c=>c.count('coin')===31&&c.f.evicted.join(',')==='marsh,hill'&&c.f.aid.includes('mill')},
+    {name:'Non Pike wins back the mill',steps:[requisition,'go:hostTent',play('filenon rut post report0'),'go:hostYard','host:aidmill'],check:c=>c.count('coin')===38&&c.f.evicted.join(',')==='marsh,hill'&&c.f.aid.includes('mill')},
     {name:'New raiders have not seen the old forgeries',steps:[enter,play('talk bargainmill delay delay talk bargainhill tomill talk signsquare delay')],check:c=>c.f.threat==='square'&&c.f.stalls===1&&c.f.due===12},
     {name:'family deputations',steps:['go:green','bake','bake','bake','bake',enter.slice(1),'wear:hostPennon',play('parade teachkin talk bargainmill talk signsquare')],check:c=>c.f.signed.includes('square')&&c.f.seal.length===1&&c.f.wall.includes('mill')},
     {name:'the stretchers',steps:[enter,'go:hostTent','host:jobletters','go:hostYard',play('talk bargainmill takesquare sendpike sendhorse sendbow direct orderchant strikehold')],check:c=>c.f.fights===1&&c.f.roll.missing.length===0&&c.f.scars>0},
