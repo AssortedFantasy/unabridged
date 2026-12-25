@@ -68,6 +68,22 @@ export function dispatchLead(f){
 }
 export function street(c,add){
   const f=c.f
+  // Linn keeps her home after the day cart is parked. Old room choices
+  // unlock the same services without playing the appointments again.
+  if(f.guest==='inn'&&c.at==='inn'&&f.roomDay!==c.day&&party(f).some(p=>fatigue(c,p))){
+    add('keys','Borrow Linn’s key to room thirteen',{hours:0,group:'Moth House',hint:'Wake your whole travelling team immediately. Once a day.'},()=>{
+      f.roomDay=c.day
+      for(const p of party(f))p.sleep=c.hour
+      c.log('You hardly have time to close the door. Someone is rattling the handle from the inside. The bed has been slept in right down to the ticking and every one of them wants breakfast.')
+    })
+  }
+  if(f.guest==='boat'&&['quay','veil'].includes(c.at)){
+    const dest=c.at==='quay'?'veil':'quay'
+    add('berth','Take Linn’s ferry to '+c.place(dest).name,{group:'Travel',hours:1,hint:'A bunk in room thirteen. Free passage in either direction.'},()=>{
+      c.move(dest)
+      c.log(dest==='veil'?'Linn pulls the counterpane up to your chin. When she turns it down again the far edge of the blanket is hanging in Mo’s window.':'Water runs down the wallpaper in small, quick waves. By the time the room draws up at the steps the pattern is swimming with perch.')
+    })
+  }
   if(!f.work||f.ring)return
   const d=dispatch[c.at]
   if(!d)return
@@ -89,7 +105,7 @@ export function cartScene(c){
   if(f.page==='guest')return '“Linn was the first child in the lodging house,” says Mo. “Parents slept by day after working on the ferry. She used to come here with their boots for me to mend. When the Reversal came she and the room were on different sides of the curtain.”\n\nThere’s room for a little door under the stairs. There’s also a narrow berth on the ferry if somebody will stand surety for the new passenger.'
   return (f.work?'On duty. ':'Off duty. ')+'Put your team on the day cart to help with Brackenford day work and take special jobs on the road. The best awake runner goes first. Matching a frame or heart speeds the job.\n\n'+
     'Baking (Newt / Coal), spinning (Moth / Moss), wood (Hound / Moss), bog mint (Mouse / Rain), salt (Tortoise / Sun), oil (Kite / Glass), ore (Mouse / Night). Each match saves an hour and earns 2 coin.\n\n'+
-    (f.guest?f.guest==='inn'?'Linn is back at the little desk under the stairs.':'Linn is working on the night ferry.':count(f)+' special stops visited. Visit four, including the inn and ferry, to follow the missing room.')
+    (f.guest?f.guest==='inn'?'Linn can wake your team once a day at the Fox and Firkin.':'Linn ferries you between Orr Ferry and the Velvet Border.':count(f)+' special stops visited. Visit four, including the inn and ferry, to follow the missing room.')
 }
 export function cart(c,add) {
   const f=c.f
@@ -97,7 +113,7 @@ export function cart(c,add) {
     for(const [id,label,cost,text]of [
       ['inn','Build the door under the stairs',{wood:1},'The handle turns under your hand. A little room comes running over the hills on four straight bed legs. You help it fold itself into the space under the stairs. By morning Linn is taking bookings in ink at a desk not much bigger than a box of matches.'],
       ['boat','Buy Linn a berth',{coin:6},'The room floats beautifully. In the beginning Linn has to lean far out of the window to steer it, but a boy from the boatyard makes her a wheel that turns at the foot of the bed. The night ferry gets a sleeping compartment.']
-    ])add('guest'+id,label,{hours:3,cost,hint:'A permanent home for Linn. Take a folded hour.'},()=>{
+    ])add('guest'+id,label,{hours:3,cost,hint:'Permanent. Take a folded hour. '+(id==='inn'?'Wake your whole team instantly at the Fox once a day.':'Free one-hour crossing between Orr Ferry and the Velvet Border.')},()=>{
       f.guest=id;show(f,'cart');c.give('mothHour');c.mark('room','Found a home for room thirteen');c.log(text)
     })
     return

@@ -12,6 +12,10 @@ const catchOne=(id)=>[at('find'+id),Array(6).fill(c=>{
 const pair=[start,at('doors','door0'),catchOne(6),
   at('house','loft','pet1','train','picnic','house','loft','pet2','train','picnic','house','quilt','first1','mate2','lay')]
 const sun=[start,at('doors','door0'),catchOne(18),catchOne(24),at('haven','build','post','lend2')]
+const guest=[start,at('cart','duty'),'go:veil','moth:shift','go:ink','rest','moth:shift',
+  'go:spire','go:free','go:quay','rest','moth:shift','go:market','go:green','go:inn','rest','moth:shift',
+  'go:green','go:woods','rest','wood','go:green','go:market','go:pass','go:high','go:sky','go:clock','go:veil',
+  'go:mothHouse','moth:guest']
 export const tests=[
   {name:'A copied daze cannot suppress two consecutive answers',steps:[
     go,at('welcome9','doors','door0'),[6,12,18,24].map(catchOne),
@@ -41,11 +45,10 @@ export const tests=[
     at('kit','models','stamp1','graft','base1','art3','cases','caselunch','print','casekey','print','casescar','print','desk',
       'office','statutecharter','copies','adoptlunch','adoptkey','adoptscar')],
     check:c=>c.f.pets[1].lesson==='a3'&&!c.f.pets[1].stamped&&c.done('moth:partition')&&c.done('moth:charter')},
-  {name:'The travelling room',steps:[start,at('cart','duty'),'go:veil','moth:shift','go:ink','rest','moth:shift',
-    'go:spire','go:free','go:quay','rest','moth:shift','go:market','go:green','go:inn','rest','moth:shift',
-    'go:green','go:woods','rest','wood','go:green','go:market','go:pass','go:high','go:sky','go:clock','go:veil',
-    'go:mothHouse',at('guest','guestinn')],
-    check:c=>c.done('moth:room')&&c.f.labours===5&&c.has('mothHour')},
+  {name:'The travelling room',steps:[guest,'moth:guestinn','go:veil','go:clock','go:sky','go:high','go:pass','go:market','go:green','go:inn','moth:shift','moth:keys'],
+    check:c=>c.done('moth:room')&&c.f.labours===6&&c.has('mothHour')&&c.f.pets[1].sleep===c.hour},
+  {name:'The berth stays open off duty',steps:[guest,at('guestboat','duty'),'go:veil','moth:berth','moth:berth'],
+    check:c=>c.done('moth:room')&&!c.f.work&&c.at==='veil'&&c.has('mothHour')},
 ]
 
 

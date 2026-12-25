@@ -94,7 +94,10 @@ Win all four meetings at the foot of the bed, then Paper armour and The storm ce
 
 ### Room thirteen
 
-On duty, finish four different stops including the Fox and Firkin and Orr Ferry. The Velvet Border and Lettered Coast make a convenient pair on the way. Return to the cart. Choose a home under the stairs for one wood or a ferry berth for six coin. Either permanent choice earns a folded hour.
+On duty, finish four different stops including the Fox and Firkin and Orr Ferry. The Velvet Border and Lettered Coast make a convenient pair on the way. Return to the cart. Either permanent choice earns a folded hour and remains useful off duty.
+
+- Build the room under the stairs for one wood. At the Fox and Firkin, borrow Linn’s key to wake your travelling team instantly once a day.
+- Buy a ferry berth for six coin. Travel between Orr Ferry and the Velvet Border in one hour, free both ways.
 
 ### The Pattern Rooms
 
