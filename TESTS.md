@@ -7,5 +7,6 @@ Use `node check.mjs sail` to replay against the shared world. During concurrent 
 - Add `--test "name" --trace` to inspect one route or `--purity` to detect view mutations and inconsistent output.
 - Add `--coverage` to list visited places and observed action IDs. Unverified content may still be reachable.
 - Add `--timing` to separate module loading and game setup from replay time. Timings exclude Node startup.
+- The entire suite uses up to eight workers. Set `--jobs 1` for serial integration. Focused runs stay serial by default. Each worker runs real full replays including save comparisons.
 - Use `node check.mjs --explore --only --needs sail go:green go:market go:quay` to inspect state and action IDs after a route.
 - Run `node --test` for engine, save compatibility and tooling regressions.

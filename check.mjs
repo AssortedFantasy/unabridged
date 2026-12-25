@@ -1,5 +1,7 @@
 // node check.mjs --help
 import { parseArgs, isDeepStrictEqual } from 'node:util'
+import { availableParallelism } from 'node:os'
+import { Worker, parentPort, workerData } from 'node:worker_threads'
 
 const help = `node check.mjs [module ...] [--only] [--test "name"] [--trace] [--coverage] [--purity]
 node check.mjs --explore [--seed 42] [go:green go:market buy:oil ...]
@@ -11,6 +13,7 @@ Loads the entire world by default. Filters select the replays to run.
   --brief       Print only replay and step counts
   --state       Include the full save with --explore
   --timing      Print module count and elapsed time for setup and play
+  --jobs N      Replay workers (whole suite defaults to up to 8, trace stays serial)
   --test NAME   Match a test name exactly
   --trace       Show action IDs, time, inventory and latest log entry
   --coverage    List visited places and exercised, unused and locked action IDs
@@ -147,6 +150,7 @@ async function main() {
       only: { type: 'boolean' }, needs: { type: 'string' },
       brief: { type: 'boolean' }, timing: { type: 'boolean' },
       summary: { type: 'boolean' }, state: { type: 'boolean' },
+      jobs: { type:'string' },
       help: { type: 'boolean', short: 'h' },
     },
   })
@@ -166,13 +170,24 @@ async function main() {
 
   const selected = positionals.length ? positionals : game.modules.map(m => m.id)
   const stats = coverage(), failures = new Map(), untested = []
-  let count = 0, failed = 0, steps = 0
+  const jobs = options.trace ? 1 : workerData?.jobs ?? Number(options.jobs ?? (positionals.length ? 1 : Math.min(8,availableParallelism())))
+  if(!Number.isSafeInteger(jobs)||jobs<1||jobs>32)throw Error('Use --jobs 1 to 32')
+  // Only serializable counters and small sets leave the worker. Module functions
+  // stay local. Round-robin by replay, not by campaign size.
+  const peers = parentPort ? [] : Array.from({length:jobs-1},(_,i)=>new Promise((resolve,reject)=>{
+    const w=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{index:i+1,jobs}})
+    w.once('message',resolve)
+    w.once('error',reject)
+    w.once('exit',code=>reject(Error('Replay worker exited before reporting ('+code+')')))
+  }))
+  let count = 0, failed = 0, steps = 0, index=0
   for (const id of new Set(selected)) {
     const m = game.modules.find(m => m.id === id)
     if (!m) throw Error('Unknown module ' + id)
     if (!m.tests?.length) untested.push(id)
     for (const test of m.tests ?? []) {
       if (options.test != null && test.name !== options.test) continue
+      if(index++ % jobs !== (workerData?.index??0))continue
       count++
       if (options.trace) console.log(id, test.name, 'seed', test.seed ?? 42)
       const result = replay(game, id, test, options, stats)
@@ -191,6 +206,15 @@ async function main() {
           `${id} "${test.name}" step ${step} (${action}) ${state ? summary(state) : ''}\n  ${command} --trace` })
       }
       failures.get(reason).count++
+    }
+  }
+  if(parentPort)return parentPort.postMessage({stats,count,failed,steps,failures})
+  for(const run of await Promise.all(peers)){
+    count+=run.count; failed+=run.failed; steps+=run.steps
+    for(const [k,ids] of Object.entries(run.stats))for(const id of ids)stats[k].add(id)
+    for(const [k,err] of run.failures) {
+      if(failures.has(k))failures.get(k).count+=err.count
+      else failures.set(k,err)
     }
   }
   for (const [message, { count, example }] of [...failures].slice(0,options.trace?Infinity:4)) {

@@ -44,6 +44,7 @@ export function createGame(modules) {
     const back = place(link).links
     if (!back.includes(key)) back.push(key)
   }
+  const defaults=modules.map(m=>[m.id,Object.entries(m.init?.()??{})])
   function fresh(seed=42) {
     const s = {
       version:1, seed:seed>>>0, rng:seed>>>0, at:'inn', hour:8, hp:20, maxHp:20,
@@ -254,10 +255,10 @@ export function createGame(modules) {
     assert(Array.isArray(s.log) && s.log.every(l=>typeof l.text==='string' && Number.isSafeInteger(l.hour)),'Invalid history')
     for (const n of Object.values(s.bag)) amount(n)
     for (const k of skills) amount(s.xp[k] ??= 0)
-    for (const m of modules) {
-      const f = s.flags[m.id] ??= {}
-      assert(object(f),'Invalid adventure '+m.id)
-      for (const [k,v] of Object.entries(m.init?.() ?? {})) if (!Object.hasOwn(f,k)) f[k]=v
+    for (const [id,entries] of defaults) {
+      const f = s.flags[id] ??= {}
+      assert(object(f),'Invalid adventure '+id)
+      for (const [k,v] of entries) if (!Object.hasOwn(f,k)) f[k]=structuredClone(v)
     }
     refresh(s)
     return s
