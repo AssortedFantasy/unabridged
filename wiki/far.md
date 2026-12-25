@@ -40,12 +40,18 @@ Lift the root at the tangle at high water for a friend that ferries you across d
 
 ### Blue face
 
-Wind moves you after you lean. A miss costs health and sends you to the last spike. Stage an expedition with warm gear, rope and bread. Visit at least two ledges before the summit. The ledge action works from any position at the right height.
+Wind moves you after you lean. A miss costs health and sends you to the last spike. Stage an expedition with warm gear, rope and bread. Learn to breathe at two of the first three ledges before the summit. The ledge action works from any position at the right height.
 
 - **3 left.** Touch clear, dark, then red.
 - **6 right.** Dive, swim twice, breathe at the island and return. Reaching into the depths for the heart and coming back needs seven strokes on a separate dive. Pulling back to shelter abandons the dive and any light you haven’t brought to the surface.
 - **9 centre.** Answer the call in reverse order.
 - **11 left.** An optional nest. The tree’s warmth protects you.
+
+### A shadow in the orchard
+
+From the forest of wires, go to the Rattling orchard. You can enter a pod to refill your breath, or carry one up the cliff instead. Carrying costs two points of breath capacity unless you have Haul 3. Answer the call in the cave, warm the star at the nest, then put the shadow in its bowl. You can lower yourself back to a missed ledge before taking the last step to the summit. Do it all in one expedition.
+
+The little bird lets you **Change places with the rider** once per flight, even on future visits. From the start of the wheel this puts you one ring change from the last star.
 
 ### The wheel
 

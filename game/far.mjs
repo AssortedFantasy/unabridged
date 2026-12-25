@@ -1,6 +1,8 @@
 // 46 near sights. far:measure, other, rise, crown, between, wing / home.
 // frMoon, frDrop, frWing, frSap, frEyelet, frTongue, frHeart, frShell,
 // frNight / frShade, frBlinkstone. Other gear in far/lives.mjs.
+// Carry the pod from frRattle via frCave to a warm frNest for far:brood
+// (permanent exchange move on the wheel). Leaving the expedition loses the pod.
 import {job,sights} from './far/eye.mjs'
 import {nearActions,nearScene,nearJournal,nearItems,stats,reacts,panel} from './far/lives.mjs'
 import {depart,basic,recoil,voyage,altar,pit,leave} from './far/depth.mjs'

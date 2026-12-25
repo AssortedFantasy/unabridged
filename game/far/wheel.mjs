@@ -77,6 +77,11 @@ function circuit(c,a) {
   offer('swoop','Ride two places',2,false,2)
   offer('turn','Turn into the wind',-1)
   offer('shift','Change rings',0,true)
+  if(c.done('far:brood')&&!s.exchanged)a('exchange','Change places with the rider','Land at '+coord(s.b,s.by)+'. Your bird takes the rider to your old place. One breath, once per flight.',()=>{
+    ;[s.x,s.y,s.b,s.by]=[s.b,s.by,s.x,s.y]
+    s.exchanged=true;spend(c,1)
+    c.log('Something small and black darts under the rider’s arm. The great curved wing, the rim of the sun, the edge of the wheel all swing round you as if on a hinge. You are standing in the prints of your own heels.')
+  },1,'Fly',ready(c,1))
   if(j==='chart')offer('tack','Take a diagonal',1,true)
   if(j==='folio'||r.feats.includes('nest'))offer('twin','Copy the rider',2,true)
   if(j==='oracle')offer('skin','Step through your own shadow',-1,true)

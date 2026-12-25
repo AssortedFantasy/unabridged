@@ -46,7 +46,7 @@ function edge(c,k) {
 }
 function slope(c){
   const r=years(c),p=r.climb,l=ledges[p.h]
-  return 'Height '+p.h+'/12 · '+['left','centre','right'][p.x]+' ('+names[p.x]+'). Wind this pitch · '+gust(p.h)+'. Pin at '+p.peg+' · '+p.spikes+' spare. Breath forms '+found(r)+'/2.'+
+  return 'Height '+p.h+'/12 · '+['left','centre','right'][p.x]+' ('+names[p.x]+'). Wind this pitch · '+(p.hand?'blocked':gust(p.h))+'. Pin at '+p.peg+' · '+p.spikes+' spare. Breath forms '+found(r)+'/2.'+
     '\nLean a place left or right before the wind moves you. Ice costs more breath in the cold. Teeth can cut you. Down is noisy. '+guide+
     (l?'\nA ledge runs to the '+['left','centre','right'][l[0]]+' · '+c.place(l[1]).name+'.':'')
 }
@@ -61,7 +61,7 @@ export function cliffScene(c) {
   if(c.at==='frTree')return r.feats.includes('tree')?'The sap comes gently now, a little warmth along the bone.':'Three trees answer your hand. One takes the wind, one cools the fire, one brings it home. The tree with no colour must drink first. The dark trunk must not be last.\nSo far · '+(r.burn?.map(i=>ways[i]).join(', ')||'nothing yet')+'.'
   if(c.at==='frEye')return r.dive?'Underwater · '+r.dive.at+' · '+r.dive.air+' strokes left. A direct return costs '+distance(r.dive.at)+'. If you run out the undertow drives you into the ice.':'A ribbon of live air reaches from the middle island to the rim of the bubble. Down there is a way to breathe water. A little lower still you see a red glint.'
   if(c.at==='frCave')return r.feats.includes('voice')?'Everything you say now has a second meaning, inaudible to human ears.':'The mountain puts its tongue out to speak and draws it back in again. Answer in reverse order.\nCall · '+(r.call||[]).map(tune).join(', ')+'. Echoes returned · '+(r.reply||0)+'.'
-  return 'A young star is beginning to go out.'
+  return r.feats.includes('nest')?'The star has risen. The bowl of the nest still holds its heat.':'A young star is beginning to go out.'
 }
 function costs(c,x) {
   const r=years(c)
@@ -73,7 +73,8 @@ function costs(c,x) {
 function pitch(c,a){
   const r=years(c),p=r.climb,h=p.h,j=job(c)
   if(h===12){
-    a('crown','Take the last step','Reach a permanent shelter on the crown.',()=>{
+    a('crown','Take the last step','Reach a permanent shelter on the crown.'+(r.egg?' No way back to the nest from there. Lower yourself to finish the rescue first.':''),()=>{
+      delete r.egg
       camp(c,altar);delete r.climb;c.log('There is a moment above the last ridge when the weight comes off your hands but has not yet gone onto your feet. The whole country moves forward in a single long lurch.')
       c.mark('crown','Stood upright on the crown of the world')
     },1,'Above',found(r)<2?'Learn two breath forms first':'')
@@ -189,6 +190,10 @@ function tongue(c,a){
         if(r.reply===r.call.length){
           c.log('The noise that comes out of the polished rock is too large for the place. It rushes into your chest and lodges low behind your heart. Somewhere a very great distance away something answers.')
           edge(c,'voice')
+          if(r.egg){
+            r.egg='awake'
+            c.log('A sharp little crack answers you. From the stone on your back comes the same call in the same order, very faint. A voice in search of a body. Get it to the warm nest.')
+          }
         }else c.log('Your voice comes back softer. A little more air moves through the cave.')
       }else{
         r.reply=0;r.noise+=2;c.log('The two sounds meet and break in a shower of splinters. For a moment the whole cave shows you its teeth.')
@@ -210,6 +215,11 @@ export function climbing(c,a) {
   if(c.at==='frTree')grove(c,a)
   if(c.at==='frEye')pool(c,a)
   if(c.at==='frCave')tongue(c,a)
+  if(c.at==='frNest'&&r.egg==='awake'&&r.feats.includes('nest'))a('hatch','Put the shadow in the warm bowl','Release the little bird. It can trade places with the rider once on every flight.',()=>{
+    delete r.egg;boost(c,2)
+    c.mark('brood','Carried a shadow out of the orchard and hatched it in starlight')
+    c.log('The stone opens with a noise like somebody biting into an apple. The shadow lies for a time on the warm floor of the nest. Then it gets to its feet and shakes out a coating of fine black down.\n\nAt the first flutter it is sitting on your shoulder. At the second you are standing in the nest and it has both your hands on the rope.')
+  },1,'Incubation')
   if(c.at==='frNest'&&!r.feats.includes('nest')){
     const warm=r.feats.includes('tree')||c.trait('warmth')>=3||held(c,'frBoneember')
     a('nest','Lie over the star','Hold it alive through the cold. '+(warm?'You have a little heat of your own.':'Take 9 damage before guard.'),()=>{

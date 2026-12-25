@@ -9,7 +9,8 @@ export const pulse=r=>phases[r.pulse]+' → '+phases[next(r)]
 export const held=(c,id)=>!!c.state.bag[id]
 export const known=(f,k)=>!!f.shelter?.includes(k)
 export const years=c=>c.f.run
-export const cap=c=>9+Math.min(5,Math.floor(c.trait('haul')/2)+Math.floor(c.rank('wild')/4)+(held(c,'frKnot')?2:0))
+export const cap=c=>9+Math.min(5,Math.floor(c.trait('haul')/2)+Math.floor(c.rank('wild')/4)+(held(c,'frKnot')?2:0))-
+  (years(c)?.egg&&c.trait('haul')<3?2:0)
 export const boost=(c,n)=>{const r=years(c);r.air=Math.min(cap(c),r.air+n)}
 export const step=(c,n=1)=>{const r=years(c);r.pulse=(r.pulse+n)%6}
 export const ready=(c,n)=>years(c).air>=n?'':'Need '+n+' breath'
@@ -70,7 +71,8 @@ export function spend(c,n,noise=0,hurt=0) {
 }
 export function voyage(c){
   const f=c.f,r=f.run
-  return 'Breath '+r.air+'/'+cap(c)+' · alarm '+r.noise+'/6 · shelter at '+c.place(r.camp).name+'.'
+  const errand=r.egg==='asleep'?' The pod needs an echo at 9 centre.':r.egg?' The shadow wants warmth at 11 left.':''
+  return 'Breath '+r.air+'/'+cap(c)+' · alarm '+r.noise+'/6 · shelter at '+c.place(r.camp).name+'.'+errand
 }
 const jobs={
   chart:['Hold a measure','Stretch the stride by a handspan. Recover 5 breath.'],

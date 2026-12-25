@@ -33,6 +33,7 @@ export function basinScene(c){
   if(c.at==='frStems')s+='\n'+stalks[+fixed(c,'silk')]
   if(c.at==='frMirror'&&!fixed(c,'sun'))s+='\n'+(r.rayA==null?'The reflection has two bright shoulders that move when you move.':film(r))
   if(c.at==='frHook'&&!fixed(c,'bone'))s+='\n'+bead(r)
+  if(c.at==='frRattle'&&!r.pod&&!c.done('far:brood'))s+='\nOne of the shadows lifts a wing each time you speak. On the slope above it two long grooves run side by side up to the edge of the cliff.'
   if(c.at==='frLung')s+='\nWhen the tide begins to turn the bottom of this place briefly comes into reach.'
   if(c.at==='frTangle')s+='\n'+(r.friend?'A great curved back smooth as moonlight shines through the water below.':'The creature’s wing is caught under a root. At dead low the weight will be on its whole body.')
   if(c.at==='frMouth')s+='\nThe updraught bears weight only from the first rise to high water. Noise attracts the great dark feathers.'
@@ -150,6 +151,10 @@ function extras(c,a){
       r.pod=true;spend(c,0,soft?0:2);boost(c,99)
       c.log('You lie in the shadow under the stone. It comes up round you like a soft dark lung. When it breathes out you are lying on your back a long way away and full of cold new air.')
     },1)
+    if(!c.done('far:brood'))a('carry','Tie the smallest pod to your back','Forfeit the refill. Lose 2 breath capacity unless you have haul 3. Answer the cave at 9 centre and take the pod to 11 left in this expedition.',()=>{
+      r.pod=true;r.egg='asleep';spend(c,0);boost(c,0)
+      c.log('It settles into the hollow of your back. You cannot feel the weight of the stone when you breathe out. On the inward breath you have to lift the whole thing. Somewhere high on the cliff a great tongue is trying out a word.')
+    },1,'The orchard')
   }
   if(c.at==='frLung'&&r.pulse===0&&!f.drain) {
     const tether=r.friend||held(c,'rope')||c.trait('sail')>=3
