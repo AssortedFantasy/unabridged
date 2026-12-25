@@ -54,6 +54,8 @@ Record distinct species to open ranges. Two species in a range uncover its crown
 
 Stocks of 3 or 4 raise difficulty and pay. After every third writ the census updates. Check **Manage stocks** for each species’ food and forecast. A keeper pushes one stock in the range towards 2 at each census, even from zero. Switch keepers carefully. If there’s nothing left to hunt, assign a keeper, complete writs elsewhere or spend milk at the nursery.
 
+After recording six species, ask Ulla for **red writs**. They pay 2 extra coin. Beasts gain 3 life, 1 force, 1 strength per part and require another reading. From the second beat onward their sweeps cover your last distance, dropping the farthest target if necessary. Finish there again and the hit deals 2 extra damage. Read the current preview before moving. The next sweep can still change. Switch back to ordinary writs at Ulla’s.
+
 ## The white road
 
 **Take the drovers’ count** starts three independent bands of rag oxen from the pass. They move roughly twice a day, even if you leave. Once all three reach the Sorrel Sea, you can start a return journey there or send word from Ulla’s. The next outward journey ages the young and adds new calves. No more animals move until you order another passage.

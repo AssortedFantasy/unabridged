@@ -71,7 +71,7 @@ export function office(c,add,open) {
   if(f.page==='home'){
     open('case',f.end?'See the new charter':'Ask about the sixth share','claims')
     if(seen(f)>=6)add('red',f.veteran?'Take ordinary writs':'Take red writs',{hours:0,
-      hint:'Red writs add 3 life, 1 force, 1 part strength and 1 required reading for 2 more coin.'},()=>{
+      hint:'Red writs pay 2 more coin. +3 life, +1 force, part strength and readings. Sweeps track your last distance and hit for 2 more there.'},()=>{
       f.veteran=!f.veteran;c.log('Ulla gives you the '+(f.veteran?'red':'plain')+' ribbon. You knot it to your belt.')
     })
   }

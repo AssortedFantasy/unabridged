@@ -37,7 +37,7 @@ const field=h=>countries[beasts[h.id].home]
 function camp(c) {
   const f=c.f
   return arms[f.weapon].name+' '+rank(f)+' · '+coats[f.coat][0]+' · '+packs[f.pack][0]+' · '+meals[f.meal][0]+
-    '. '+seen(f)+' species. Next census in '+(3-f.wins%3)+' hunts.'
+    '. '+seen(f)+' species. Next census in '+(3-f.wins%3)+' hunts.'+(f.veteran?' Red writs · sweeps track your last distance.':'')
 }
 function charge(f) {
   const cost={...packs[f.pack][1]}

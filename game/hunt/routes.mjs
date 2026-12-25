@@ -33,7 +33,12 @@ const inquiry=[
   'go:sun',walk('meetLime','giftLime'),'go:high','go:sky',walk('meetLoft','proofLoft'),
   'go:high','go:pass','go:huntLodge','rest',walk('founder','start'),tracks,walk('open2'),Array(5).fill(dodge),walk('cradle','endcommon')
 ]
+const redSow=[toLodge,fromHouse,countries.Fold.pack.map(k=>['rest',release(k)]),
+  walk('board','rangeReed'),'rest',release(countries.Reed.pack[0]),walk('home','red','board','rangeFold'),
+  'rest',track('sow'),walk('open0','block')]
 export const tests=[
+  {name:'A red writ follows the guard',steps:[redSow,'hunt:block'],check:c=>c.hp===c.maxHp-1&&c.f.h.reads===1},
+  {name:'Roll out of the red sweep',steps:[redSow,walk('move2','move1','move2','cradle','free')],check:c=>c.hp===c.maxHp&&c.f.records.sow.live===2},
   {name:'Mother at the latch',steps:[toLodge,'hunt:joinroad',survey(0),
     walk('animal','startcase','ground','follow0','study0','animal','id0','ground'),survey(0),
     walk('animal','listen','family1')],check:c=>c.done('hunt:kin0')&&c.has('huntDrop')},

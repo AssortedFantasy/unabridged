@@ -49,7 +49,7 @@ export function begin(c,h) {
   const f=c.f, b=beasts[h.id], danger=h.danger
   Object.assign(h,{phase:'fight',hp:b.hp+danger*3,max:b.hp+danger*3,
     parts:b.anatomy.map(p=>p.hp+danger),regen:[0,0],beat:0,wind:maxWind(f),aim:-1,
-    moved:false,locked:false,used:false,shield:0,chain:0,venom:0,blood:0,fracture:false,last:'',
+    red:f.veteran,moved:false,locked:false,used:false,shield:0,chain:0,venom:0,blood:0,fracture:false,last:'',
     burn:0,bleed:0,snare:0,blind:0,rage:0,prev:-1,reads:0,known:[],stun:h.hide?1:0,
     limit:12+Number(c.rank('wild')>=4)*2+h.clues+Number(f.meal==='soup')*3,
     need:3+Math.floor(b.slot/2)+danger-Number(f.coat==='gilt')-Number(f.pact==='nursery'),
@@ -66,9 +66,16 @@ function threat(h,n=0) {
   let zones=m.zones
   if (b.trait==='choir'&&!h.parts.includes(0)&&!zones.includes('1')) zones+='1'
   if (b.trait==='veil'&&h.hp*2<h.max) zones='012'
-  return {...m,zones,power,quiet,broken,part:b.anatomy[slot(m)]?.name||'body'}
+  // Red quarry leads the last footprint. Moving the farthest edge of the
+  // sweep to that footprint always leaves as many safe distances as before.
+  const track=h.red&&h.prev>=0&&!n
+  if(track&&!zones.includes(h.prev)){
+    const drop=[...zones].sort((a,b)=>Math.abs(b-h.prev)-Math.abs(a-h.prev))[0]
+    zones=[...zones.replace(drop,h.prev)].sort().join('')
+  }
+  return {...m,zones,power,quiet,broken,track,part:b.anatomy[slot(m)]?.name||'body'}
 }
-const force=(h,m,moved=h.moved)=>m.power*(beasts[h.id].trait==='stoop'&&!moved&&m.source==='a'?2:1)
+const force=(h,m,moved=h.moved)=>m.power*(beasts[h.id].trait==='stoop'&&!moved&&m.source==='a'?2:1)+(m.track&&h.pos===h.prev?2:0)
 const able=h=>h.reads>=h.need&&h.known.length>=2
 const left=h=>h.limit-h.beat
 const target=(h,i=h.aim)=>beasts[h.id].anatomy[i]?.name||'body'
@@ -83,7 +90,8 @@ export function fightScene(c) {
   if(h.locked)active.push('anchored')
   const parts=b.anatomy.map(({name},i)=>name+' '+(h.parts[i]||'broken')).join(', ')
   return `${b.name} · ${h.hp}/${h.max} life · ${parts}. ${traits[b.trait]}\n\n`+
-    (m.quiet?'':m.text+' ')+line(h,m)+' Next in rotation — '+line(h,threat(h,1))+
+    (m.quiet?'':m.text+' ')+line(h,m)+(h.red?' Next before tracking — ':' Next in rotation — ')+line(h,threat(h,1))+
+    (h.red?'\nRed writ · '+(h.prev<0?'After this beat it will track your last distance.':'It tracks '+ranges[h.prev]+'. '+(h.prev===h.pos?'The extra 2 damage there is included.':'Returning there adds 2 damage.')):'')+
     `\n\nYou are ${ranges[h.pos]}, aiming at the ${target(h)}. Breath ${h.wind}/${maxWind(f)}. Beat ${h.beat+1}, ${left(h)} left. ${countries[b.home].hazard}`+
     (active.length?' Active — '+active.join(', ')+'.':'')+
     `\n\nCapture · ${h.reads}/${h.need} readings. `+(able(h)?'Ready.':'Dodge or fully block unbroken attacks. '+
