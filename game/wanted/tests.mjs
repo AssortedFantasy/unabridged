@@ -27,7 +27,7 @@ export default [
   test('missed signal','viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts !wait run',c=>c.f.chase?.gap===9),
   test('early lookouts','!path:past !path:pastmill !path:traincraft !path:takeclock !path:use viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts !wait run',c=>c.f.chase?.gap===7),
   test('rackets','viewstreet threat @market @quay @free viewhome viewstreet threat @court viewhome viewstreet threat',c=>c.done('wanted:outlaw')&&c.done('wanted:fire')),
-  {name:'old files',steps:['go:green','go:market','go:heistDen',first,'go:market','go:wantedRoom','wanted:sign'],check:c=>c.f.cases.some(x=>x.source==='heist:sold0')},
+  {name:'old files',steps:['go:green','go:market','go:heistDen',first,'go:market','go:wantedRoom','wanted:sign','wanted:viewcases','wanted:writ1','wanted:question'],check:c=>c.f.cases.some(x=>x.source==='heist:sold0'&&x.work.word)&&c.state.log.some(x=>x.text.includes('Pike asks for a chair'))},
   test('caught sleeping at maximum heat','@market @heistDen !heist:case'+' !heist:enter !heist:to1 !heist:wire !rest'.repeat(3),c=>c.f.cases.length===1&&c.f.cases[0].severity===3),
   test('sealed letter','@market @quay @free @spire @spyWash !spy:bell @spire !spy:copy0',c=>c.f.cases[0]?.ward===5),
   test('trial','viewstreet dip viewhome viewcases writ1 inspect question brief plead',c=>c.done('wanted:acquitted')),

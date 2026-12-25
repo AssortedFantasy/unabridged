@@ -8,6 +8,17 @@ const hints={
   'spy:trade':['Only half a footprint on the wet stair. The rest of it is in another district entirely.','Pell returns the old key. “Someone waited here all winter for a man with your name.”'],
   'gaol:escape':['There are two prints of the hound’s head pressed over one another. The bailiff has put in twice for his travelling expenses.','Voss has cut himself shaving with a new mirror. He touches the cut absently as you explain the terms.']
 }
+// Keep the factual dispute distinct from an acquittal. These witnesses
+// remember what happened even when the player gets the charge dismissed.
+const voices={
+  'heist:sold0':'Pike asks for a chair for the clerk. “We’ll be here a while.” He won’t have the word stolen. He put the stride into your hands himself, he says. He wants the clerk to put down what you did next.',
+  'heist:sold1':'Liska lays down a penny for the clerk. “Now show me where it says I agreed to be looked at every time a man pays for a drink.” The clerk puts his thumb over her face.',
+  'heist:sold2':'Kett writes his answers on cards. The clerk gets as far as “Did you hear the accused offer the goods for sale?” and turns to the next page. Kett takes the pen out of his hand and turns it back.',
+  'heist:crown':'Seven separate answers in the same round hand. The clerk admits he put the questions in the hour between two strokes of the bell. Until now you had not known they needed that long to draw breath.',
+  'heist:cut':'Ris counts out the missing wages, laying one match per household on the desk. It is a smaller pile than you had expected. Then she gets the second box out.',
+  'gaol:escape':'Voss runs his thumb along the brass scale. He has accounted for every missing ounce. At the bottom of his return, in an entirely different hand, are the weights of three people he swears he never admitted.',
+  'gaol:rescue':'The bridge men know the guard on duty, the number on his coat, the hour he put his foot on the rail to do his boot up. Asked about the people you took out, they look at one another. “We don’t get paid to look down.”'
+}
 const need=x=>5+x.severity+Math.min(3,x.strikes)+x.pressure
 const times=(f,x)=>{
   if(stayedUntil(f,x)>f.now)return 'stayed '+(stayedUntil(f,x)-f.now)+'h'
@@ -75,7 +86,7 @@ export function writs(c,add){
   },{disabled:off,hours:2})
   if(!b.word)act('question','Take '+person+'’s deposition','+2 defence. Heart + speech 3 adds one.',()=>{
     b.word=true;c.xp('heart')
-    c.log(x.source?person+' makes a correction on the second page. “That was what I was told. I didn’t see it myself.”':w.story+' When the day and hour come up again, the answers differ from the ones on the sheet.')
+    c.log(voices[x.source]||(x.source?person+' makes a correction on the second page. “That was what I was told. I didn’t see it myself.”':w.story+' When the day and hour come up again, the answers differ from the ones on the sheet.'))
   },{disabled:off,hours:heart(c)>=2?1:3})
   if(local&&x.due>f.now){
     const gift=w.wants
