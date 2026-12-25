@@ -11,6 +11,7 @@ their endings, and favor enabled alternatives rarely used by those routes.
   --steps N     Exploratory actions per walk, excluding the replay prefix
   --only        Load core, atlas, named modules and their declared dependencies
   --needs a,b   Include extra modules with --only
+  --summary     Print totals (success is silent by default)
   --trace       Print action IDs, state summaries, fork points and error stacks
   --coverage    Per target, list enabled action IDs still untried in these walks
 
@@ -192,6 +193,7 @@ async function main() {
     allowPositionals: true,
     options: {
       help: { type: 'boolean', short: 'h' }, trace: { type: 'boolean' }, coverage: { type: 'boolean' },
+      summary: { type: 'boolean' },
       only: { type: 'boolean' }, needs: { type: 'string' },
       runs: { type: 'string', default: '6' }, steps: { type: 'string', default: '32' },
       seed: { type: 'string', default: '0' },
@@ -236,15 +238,18 @@ async function main() {
       console.log(`${id} ${stats.used.size}/${stats.enabled.size} enabled. Untried: ${missing.join(' ') || '—'}`)
     }
   }
-  for (const [message, { count, shortest }] of failures) {
+  const examples = [...failures].sort((a, b) => a[1].shortest.step - b[1].shortest.step)
+  for (const [message, { count, shortest }] of examples.slice(0, 4)) {
     const { id, seed, step, action, at } = shortest
     const other = loaded.filter(k => k !== id)
     const subset = options.only ? ' --only' + (other.length ? ' --needs ' + other.join(',') : '') : ''
-    console.error(`FAIL ×${count} ${message} (${id} step ${step} ${action} at ${at})
+    const detail = `${message} (${id} step ${step} ${action} at ${at})`.replace(/\s+/g, ' ').slice(0, 180)
+    console.error(`FAIL ×${count} ${detail}
   node fuzz.mjs ${id}${subset} --seed ${seed} --runs 1 --steps ${options.steps} --trace`)
   }
+  if (examples.length > 4) console.error(`${examples.length - 4} more failure groups. Narrow by module or seed.`)
   const runs = targets.length * options.runs
-  console.log(`${runs - failed}/${runs} walks passed, ${turns} turns, ${defeats} defeats. Used ${used}/${enabled} observed enabled target IDs.`)
+  if (options.summary) console.log(`${runs - failed}/${runs} walks passed, ${turns} turns, ${defeats} defeats. Used ${used}/${enabled} observed enabled target IDs.`)
   if (failed) process.exitCode = 1
 }
 
