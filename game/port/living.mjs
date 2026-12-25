@@ -48,7 +48,7 @@ export function market(c,add){
   }
   for(const [id,rate] of orders[k]||[]){
     if(!c.has(id))continue
-    const n=rate+Number(work(c,'guile','speech')>=4)+Number(f.permit)
+    const n=rate+Number(work(c,'guile','speech')>=4)+Number(f.permit)-Number(f.laws.tithe)
     const cap=f.citizen?6:3
     add('sell'+id,'Supply '+c.item(id).name+' for '+n,{group:'Standing orders',cost:{[id]:1},disabled:sale>=cap?'Full until tomorrow.':undefined,
       hint:'Accepts '+cap+' deliveries here per day. Citizens can fill six orders.'},()=>{
@@ -196,7 +196,7 @@ export function rooms(c,add){
       c.log('You help with the blankets and the little things that fell behind the box. The bed is ready again.')
     })
   if(f.housemates.length&&f.board!==c.day){
-    const pay=f.housemates.length*(furnished(f,'linen')?3:2)
+    const pay=f.housemates.length*((furnished(f,'linen')?3:2)-Number(f.laws.rent))
     act('board','Collect '+pay+' coin in board',{hours:0,hint:'Or take supper together. One choice per day.'},()=>{
       f.board=c.day
       money(c,pay,'In the earthen pot under the stair the money is dry and warm.')

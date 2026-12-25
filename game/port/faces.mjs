@@ -1,4 +1,5 @@
 import {bond,friend,loc,site,move,ward,tongue,understands,social,here,addOnce,west,food,route,close} from './town.mjs'
+import {lifeAddress,introduction,followup} from './lives.mjs'
 // Schedule = night, morning, afternoon, evening. The first entry is also
 // the address of record. Recruitment perks are tied to the person's trade.
 const cast={}
@@ -152,7 +153,7 @@ const resettled={
   set:'House Bank Mill Chapel',vez:'Banker Banker Palm Cliff',mis:'Chapel Chapel Stairs Kitchen',nel:'Bank Lane Court Bank'
 }
 export function schedule(f,k){
-  return f.moves[k]&&resettled[k]?resettled[k].split(' '):cast[k].track
+  return f.moves[k]&&resettled[k]?resettled[k].split(' '):lifeAddress(f,k)||cast[k].track
 }
 export const namesOf=keys=>keys.map(k=>cast[k].name).join(', ')
 export const starts=[0,6,12,18]
@@ -248,10 +249,12 @@ export function talk(c,add,k){
       bond(f,k)
       c.log(p.name+' · '+p.job+'. '+(clear?p.voice:'You manage to exchange names. Your new acquaintance speaks '+tongue[p.l]+'. A grammar lesson or the right companion would help.'))
       if(clear)f.heard.push(k)
+      introduction(c,p)
       if(f.met.length===12)c.mark('streets','Learned a dozen names on the Long Quay')
     })
     return
   }
+  followup(c,add,p)
   if(!f.heard.includes(k)){
     act('interpret','Listen again in '+tongue[p.l],{hours:0,disabled:clear?undefined:'Learn five words, hire an interpreter or bring a bilingual friend.'},()=>{
       f.heard.push(k)

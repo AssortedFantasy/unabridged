@@ -1,0 +1,38 @@
+const p=s=>s.split(' ').map(a=>a.startsWith('@')?'go:port'+a.slice(1):a.includes(':')||a==='rest'||a==='wait'?a:'port:'+a)
+const city=p('go:green go:market go:quay go:coast @Gate')
+const crossing=p('passage hand bail bail bail bail bail')
+const returnEast=p('@Cliff @Light')
+const migrant=[city,p('button @Market @Works sleeve @Market @Stairs list @Market @Gate'),crossing,p('@Jetty @Palm palm @Hearth wait wait child @Palm ren')]
+const elder=[migrant,'go:portHearth',returnEast,crossing,p('@Bank @Kitchen')]
+const farm=[city,crossing,p('@Cliff @Hearth @Field ditch field rentfield')]
+const seal=[city,p('button @Market @Works sleeve @Market @Stairs list @Market @Works @Mill split @Kitchen @Bank contracts @Gate @Court audit @Gate @Bank copylist @Stairs @Press sizes')]
+const bind=[city,p('@Market goods buyfish buysalt @Lane @Kitchen cook brothfish back @Lane @House living rent back')]
+const lessons=k=>[p('school '+k+' lesson lesson lesson lesson lesson lesson'),
+  Array.from({length:3},()=>['port:exam',c=>'port:read'+c.f.quiz.slot]),'port:back']
+const service=p('prayers port:wait office port:wait office port:wait office port:wait office back')
+const career=(past,job,skill)=>p('path:past path:past'+past+' path:train'+skill+' path:take'+job)
+const strike=[city,p('@Bank @Kitchen @Mill split')]
+const labour=[city,p('shift @Bank @Kitchen shift @Lane shift @House living rent back')]
+export const tests=[
+  {name:'packet',steps:[city,p('passage hand freightlinen bail bail boat cast bail bail @Jetty goods buyportFruit @Light'),crossing],check:c=>c.done('port:west')&&c.has('portCompass')&&c.f.clean===2},
+  {name:'old letters',steps:[city,p('@Bank @Stairs'),lessons('osi'),lessons('mar'),p('@Bank @Gate hearings case00 case11 case20 case30 case41 case50')],check:c=>c.done('port:tongues')&&c.has('portLexicon')&&c.f.readings===6},
+  {name:'fresh water',steps:[farm,p('strip2 sowreed'),Array(9).fill('rest'),p('cutcrop back @Hearth @Jetty goods buywood buywood @Hearth @Field field dike back farm')],check:c=>c.done('port:weir')&&c.f.ready.includes('fara')&&!c.f.ready.includes('oro')},
+  {name:'two west tenants',steps:[farm,p('lease back farm @Hearth @Cliff @Light passage bookfara bookoro hand bail bail sit bail bail')],check:c=>c.f.moves.fara&&c.f.moves.oro&&c.done('port:salt')},
+  {name:'delivered coat',steps:[migrant],check:c=>c.f.found&&c.f.aunt&&c.f.promise},
+  {name:'child east',steps:[career('field','bear','wild'),migrant,p('east @Hearth @Cliff @Light passage booknia hand bail bail bail bail bail @Bank @Kitchen @Lane @House chairs')],check:c=>c.has('portGlass')&&c.f.moves.nia},
+  {name:'mother west',steps:[elder,p('@Lane @Works west @Market @Gate passage bookia hand bail bail bail bail bail @Cliff @Hearth chairs')],check:c=>c.done('port:chairs')&&c.f.moves.ia},
+  {name:'stopping a wheel',steps:[career('mill','waste','craft'),strike,p('picket @Kitchen @Bank contracts @Gate picketbread picketoath picketvote')],check:c=>c.done('port:union')},
+  {name:'crew replaced',steps:[strike,'port:picket',Array(9).fill('rest')],check:c=>c.done('port:out')&&!c.f.flaw},
+  {name:'bare arm',steps:[career('siege','ward','blade'),strike],check:c=>c.f.sling&&c.f.bonds.sen===3&&!c.f.flaw},
+  {name:'public',steps:[seal,p('@Stairs rest shift @Market goods buyink @Stairs @Press expose')],check:c=>c.done('port:list')},
+  {name:'other road to evidence',steps:[career('cell','barter','guile'),city,p('button @Market @Works sleeve @Market @Stairs list')],check:c=>c.f.duplicate},
+  {name:'law',steps:[city,p('@Court council lawwage speechkeel speechlamp divide')],check:c=>c.f.laws.wage},
+  {name:'at sea during division',steps:[city,p('@Court council lawopen speechhand @Gate'),crossing,p('rest rest rest')],check:c=>!c.f.bill&&c.f.laws.open},
+  {name:'room and a friend',steps:[bind,p('rest people faceava hello share invite back living lodge board')],check:c=>c.f.housemates.includes('ava')},
+  {name:'the red vat',steps:[city,p('@Market goods buycloth buysalt @Works bath soak dipr shake dipr shake dipb take')],check:c=>c.has('portBolt')},
+  {name:'both shores',steps:[city,p('@Court @Hill @Chapel'),service,p('@Kitchen @Bank @Gate'),crossing,p('@Cliff @Hearth'),service],check:c=>c.done('port:hours')&&c.has('portWick')&&c.has('portBowl')},
+  {name:'food for the sisters',steps:[city,p('shift @Court @Hill @Chapel prayers alms alms mission')],check:c=>c.f.mission},
+  {name:'Lise without intervention',steps:[city,p('@Market people facelise hello'),Array(12).fill('rest'),'port:return'],check:c=>c.f.lives.lise.closed&&!c.f.lives.lise.help&&c.has('fish')},
+  {name:'Lise with cart',steps:[city,p('@Bank goods buyrope @Gate @Market people facelise hello neighbour'),Array(12).fill('rest'),p('@Gate people facelise return')],check:c=>c.f.lives.lise.help&&c.has('fish',2)},
+  {name:'a new citizen',steps:[labour],check:c=>c.f.jobs===3}
+]

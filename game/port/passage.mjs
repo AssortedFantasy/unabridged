@@ -37,7 +37,7 @@ const fares={
   ordinary:['Take a hammock','One ration in the common hold.'],
   cabin:['Take a cabin','Three rations and two extra points of hull. One extra freight space.']
 }
-const cost=(c,id)=>id==='hand'?0:price(c,(id==='cabin'?11:5)-Number(c.f.laws.open))
+const cost=(c,id)=>id==='hand'?0:price(c,(id==='cabin'?11:5)-Number(c.f.laws.open)+Number(c.f.laws.wage))
 const until=c=>(6+8-c.time%8)%8
 const knowsSea=c=>c.done('sail:charted')||c.done('tide:packet')||c.trait('sail')>=2
 export function berthScene(c){
@@ -133,7 +133,7 @@ function finish(c){
   }
   for(const key of r.hold){
     const [, , ,gross,line]=manifests[key]
-    const left=gross-(c.hour-r.launch>38?4:0)+Number(f.permit)
+    const left=gross-(c.hour-r.launch>38?4:0)+Number(f.permit)-Number(f.laws.open)*2
     money(c,left,line)
   }
   if(r.id==='hand')money(c,6,'Your wages are counted out by the stone.')
@@ -213,7 +213,7 @@ export function sail(c,add){
   }
   if(!r.leg){
     for(const [k,[name,from,buy,pay]]of Object.entries(manifests))if(from!==r.to)
-      add('freight'+k,'Take '+name,{cost:{coin:buy},hours:0,group:'Purser',hint:'Pays '+pay+' coin intact. After 38 hours lose 4 coin. Three lots add one water each watch.',disabled:r.hold.length>=r.space?'Full':undefined},()=>{
+      add('freight'+k,'Take '+name,{cost:{coin:buy},hours:0,group:'Purser',hint:'Pays '+(pay+Number(c.f.permit)-2*Number(c.f.laws.open))+' coin intact. After 38 hours lose 4 coin. Three lots add one water each watch.',disabled:r.hold.length>=r.space?'Full':undefined},()=>{
         r.hold.push(k)
         c.log('The weight is shifted until both rails lie level. The mate takes your mark on the manifest.')
       })
