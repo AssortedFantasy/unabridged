@@ -178,6 +178,7 @@ export const dryFlat=(f,id,h)=>!highTide(h)||f.gates[bank(id)]
 export const daylight=h=>h%24>=6&&h%24<19
 export const clamp=(n,limit=100)=>Math.max(0,Math.min(limit,Math.floor(n)))
 export const aid=c=>c.f.cabins.includes(site(c))||!!(c.f.law==='host'&&camp(c)?.post)
+export const waterSource=c=>aid(c)||camp(c)?.post?'well':ground(c).water
 export const housed=c=>inside(ground(c))||aid(c)
 export const heat=c=>housed(c)||(camp(c)?.fire??0)>c.hour
 export function openCamp(c) {

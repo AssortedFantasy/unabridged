@@ -2,7 +2,7 @@
 // marchPath is a private backcountry map. Public routes are never redirected.
 // Exports march:len, garden/cart, ferry/lease, tools, names/lines, cattle/common,
 // book, posts, three, help, host/crew. Materials and wearable gear in stores.
-import {ground,local,site,atGate,inside,town,sheets,aid,clamp} from './march/fields.mjs'
+import {ground,inside,town,sheets,waterSource} from './march/fields.mjs'
 import {freshBody,stateLine,equipped,forecast,sustain,modify,bonuses,variety,troubled,restWarning} from './march/life.mjs'
 import {button,nav,drinkButton,kitchen,wrap} from './march/kit.mjs'
 import {items,rations,food} from './march/stores.mjs'
@@ -52,7 +52,7 @@ function panelText(c) {
   if (p==='chart'&&f.walk) return chart(c)
   if (p==='rules'||p==='care') return conditions(c)
   if (p==='work'||['sew','metal','bush'].includes(p)) return [stateLine(c),equipped(c),
-    'Towns and road posts give +1 to workshop checks. The six rat workshops add another. The cost shown uses unequipped materials. Keep valuable gear on, or check before spending.'].join('\n')
+    'Towns and road posts give +1 to workshop checks. The six rat workshops add another. The cost shown uses unequipped materials. Refitting road gear yields one item and no Craft experience. Keep valuable gear on, or check before spending.'].join('\n')
   if (p==='notes') return [
     'Four districts · '+f.finished.length+' settled. Talk to the road committee at Brackenford Green when all are done.',
     ...objectives(f).map((text,i)=>sheets[i].name+' · '+f.miles[i]+'/49. '+text+' Enter at '+Object.values(sheets[i].gates).map(k=>c.place(k).name).join(', ')+'.'),
@@ -73,7 +73,7 @@ function panelText(c) {
     p==='settings'&&'Auto-eat '+(f.autoFood?'on':'off')+' · automatic drinks '+(f.autoWater?'on':'off')+'. Both trigger at 38. '+restock(c)+' rations.',
     p==='settings'&&equipped(c),
     p==='water'&&'Clean water restores 58. The raw side needs boiling or filtering. Both sides share capacity. A double flask adds two slots. Every two Haul add one more, up to four.',
-    p==='water'&&'Local source · '+(aid(c)?'well':ground(c).water)+'.',
+    p==='water'&&'Local source · '+waterSource(c)+'.',
     p==='eat'&&('Last four · '+(f.body.meals.join(', ')||'none')+'. '+restock(c)+' trail rations. Other food is used only when chosen. Eat directly, or use the kitchen to make preserved rations.'),
     p==='cook'&&'Trail rations travel well. Craft 4 adds one to a batch except toast. Hot meals also heal three health.',
     p==='shop'&&'Outfitter · Heart and Speech earn a discount.',

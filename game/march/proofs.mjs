@@ -2,6 +2,9 @@ const start=['go:green','march:ask','march:start']
 const walk=steps=>steps.split(' ').map(id=>'march:'+id)
 const drive=[start,'go:vine','go:steppe',walk('pack enter3 drove stepE stepE stepE stepE')]
 export const tests=[
+  {name:'bring Len to the charcoal burner before hearing a single clue',steps:['go:green','go:market','buy:cloth','go:green','march:ask','march:start','go:woods',walk('pack enter0 stepE stepE stepS stepS sink pack wrap viewclosed0 lift stepW stepN cluefire tend'),'rest'],check:c=>c.f.cabins.includes('0-B5')&&c.f.rescue.warm===10&&c.f.body.chill===0&&c.at==='marchPath'},
+  {name:'reworking a staff cannot make an endless timber yard',steps:[start,'go:market','buy:wood',walk('pack viewwork0 viewbush0 craftBoard craftStaff craftBoard craftStaff craftBoard')],check:c=>c.count('marchBoard')===2&&c.state.xp.craft===1},
+  {name:'the kettle and the iron dogs conserve metal',steps:[start,'go:market','buy:iron',walk('pack viewwork0 viewmetal0 craftPin craftPot craftPin craftPot craftPin')],check:c=>c.count('marchPin')===2&&c.state.xp.craft===1&&c.has('knife')},
   {name:'A steer bolts at dusk',steps:[drive,walk('stepE stepE auction')],check:c=>c.done('march:cattle')&&c.count('marchCurd')===5},
   {name:'Settle the drove and survey in the dark',steps:[drive,walk('hum survey stepE stepE auction')],check:c=>c.done('march:cattle')&&c.count('marchCurd')===6},
   {name:'The cattle wait off the public road',steps:[drive,'march:return'],check:c=>c.at==='steppe'&&c.f.herd.id==='E4'&&!c.f.herd.follow},

@@ -1,4 +1,4 @@
-import {camp,ground,housed,heat,openCamp,local,supplies,ingredients,clamp,town,aid} from './fields.mjs'
+import {camp,ground,housed,heat,openCamp,local,supplies,ingredients,clamp,town,waterSource} from './fields.mjs'
 import {food,raw,fmt,label,rations} from './stores.mjs'
 import {capacity,room,meal,variety} from './life.mjs'
 
@@ -20,8 +20,8 @@ export function page(c,add,ids,callback) {
 }
 
 function water(c,add) {
-  const f=c.f,b=f.body,p=camp(c),t=ground(c),w=local(c)
-  const source=aid(c)||p?.post?'well':t.water
+  const f=c.f,b=f.body,p=camp(c),w=local(c)
+  const source=waterSource(c)
   const volume=room(c)
   const refill=(key,title,n,clean,hours,explain,disabled='')=>{
     const amount=Math.min(n,volume)
@@ -224,16 +224,21 @@ const recipes={
     ['Balm',0,['herb|medicine'],['oil|fat|wax']],['Board',0,['wood']],
   ],
 }
+// A plank can become a staff and an iron dog a kettle. Refitting that gear
+// back into materials must not multiply the original stock or train forever.
+const roadGear=new Set(Object.values(recipes).flat().map(([id])=>'march'+id))
 function work(c,add,group) {
   for (const [id,skill,...req] of recipes[group]) {
     const price=ingredients(c,['march'+id],...req)
     const bench=group==='metal'
     const bonus=(town(c)||camp(c)?.post?1:0)+(c.done('rat:town')?1:0)
-    const yieldCount=id==='Board'||id==='Pin'||id==='Compress'?2:1
-    button(add,'craft'+id,'Make '+label('march'+id)+(yieldCount>1?' ×2':''),c.item('march'+id).desc,()=>{
-      c.xp('craft',skill>=2?2:1)
+    const reused=Object.keys(price.cost).filter(k=>roadGear.has(k))
+    const yieldCount=!reused.length&&['Board','Pin','Compress'].includes(id)?2:1
+    const hint=reused.length?'Refit '+reused.map(k=>c.item(k).name).join(', ')+'. One item, no Craft experience. ':''
+    button(add,'craft'+id,(reused.length?'Refit into ':'Make ')+label('march'+id)+(yieldCount>1?' ×2':''),hint+c.item('march'+id).desc,()=>{
+      if(!reused.length)c.xp('craft',skill>=2?2:1)
       c.give('march'+id,yieldCount)
-      c.log('The last rough place comes off under the knife. '+c.item('march'+id).desc)
+      c.log((reused.length?'You work around the old joints. Only enough left for one. ':'The last rough place comes off under the knife. ')+c.item('march'+id).desc)
     },{hours:skill>1?2:1,...price,group:'Make',
       disabled:price.disabled||(bench&&!heat(c)?'Need a fire or a hearth.':c.rank('craft')+bonus<skill?'Need Craft '+skill+' (towns and posts give +1).':'')})
   }

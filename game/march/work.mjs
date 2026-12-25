@@ -20,7 +20,7 @@ function finish(c,i,key,title) {
   if (f.finished.length===4) c.log('There is a full meeting of the common road committee on Brackenford Green. They want to hear from you.')
 }
 const guideHome=f=>{
-  if (f.fold) return f.fold==='garden'?'Visit the family orchard at G7.':'The weekly carrier stops at F4.'
+  if (f.fold) return f.fold==='garden'?'Visit the family orchard at G7.':'Ride the carrier between F4 and B7.'
   if (f.recovered) return 'Take Len’s papers to G7 for the garden or F4 for the carrier.'
   if (f.rescue) return f.rescue.carry?'Get Len to D4 or E6. Keep him warm.':'Pick Len up at '+f.rescue.at+'.'
   if (f.clues.includes('fire')) return 'Search the old sink at C6.'
@@ -57,10 +57,11 @@ export function localStory(c) {
 }
 function fold(c,add,id) {
   const f=c.f,b=f.body,r=f.rescue,ask=choice(c,add,'The missing shepherd')
-  const clue=(what,why,label,text)=>{
-    if (f.clues.includes(what)||f.rescue||f.recovered) return
+  const clue=(what,why,label,text,act)=>{
+    if (f.clues.includes(what)||(f.rescue||f.recovered)&&!['fire','son'].includes(what)) return
     ask('clue'+what,label,why,1,()=>{
       f.clues.push(what)
+      act?.()
       if (what==='fire') {
         refuge(c)
         c.log('She takes the pot off the stove and makes you a place to sleep. The hut is a warm refuge now.')
@@ -69,13 +70,21 @@ function fold(c,add,id) {
       c.log(text)
     })
   }
-  if (id==='F4') clue('son','The shepherd’s son is staying in the roofless fold.','Speak to the boy',
-    '“He told me to hold the latch. Then he came back for his knife and told me again. I waited a whole day before I let go.” The boy points towards the west bank of the Orr. “He sleeps at the hut in Fly Wood. B5.”')
+  if (id==='F4') {
+    if(f.recovered)clue('son','His father is safe.','Tell the boy about the dogs',
+      'He listens to the part about the cart with both hands still on the latch. “Which dog got on first?” You tell him. “Then they’re all right.” He lets go.')
+    else if(r)clue('son','His father has been found. Get help with the litter.','Send the boy for the charcoal burners',
+      'The boy knows the call for a heavy load. Three short whistles and a long one. On the far bank two charcoal burners put down their baskets.',()=>{r.help=true;if(r.carry)f.walk.load=1})
+    else clue('son','The shepherd’s son is staying in the roofless fold.','Speak to the boy',
+      '“He told me to hold the latch. Then he came back for his knife and told me again. I waited a whole day before I let go.” The boy points towards the west bank of the Orr. “He sleeps at the hut in Fly Wood. B5.”')
+  }
   if (id==='A4') clue('driver','Look for someone who knew Len.','Ask the carrier',
     '“Len can whistle his dogs back across two miles of flat country. If he’d wanted a cart he’d have called out.” There’s a little silver whistle on the driver’s chest. He claps his hand over it. “Try Fly Wood. B5.”')
   if (id==='C2') clue('receipt','Turn over the foundation stones.','Search the hearths',
     'A man’s shirt folded so tightly the creases have eaten into the cloth. Inside, a receipt for a room at the charcoal hut, Fly Wood, B5. Paid to the end of next year.')
-  if (id==='B5') clue('fire','One of the charcoal burners has seen Len.','Push back the curtain',
+  if (id==='B5') clue('fire','Open a warm refuge with a hearth and drinking water.',r?.carry?'Bring Len in out of the cold':'Push back the curtain',
+    r?.carry?'Len tries to sit up. “I paid until the end of next year.” The old woman takes his boots off. “Then you know where to put your feet.” She spreads his blanket over the back of a chair by the stove.':
+    r||f.recovered?'The old woman takes down the shirt that has been drying over the stove for a week. “I knew he’d be wanting this again.”':
     'The old woman holds a piece of oilskin over her eyes to look at you. “Him and his brother went to lift an old boundary stone. No, I can’t say they seemed to be on good terms.” She sends you down towards the dog sink at C6.')
   if (id==='C6'&&!r&&!f.recovered) {
     const fast=f.clues.includes('fire')||c.trait('sight')>=2
@@ -98,7 +107,7 @@ function fold(c,add,id) {
         c.log('The oldest of the charcoal burners sits down beside him. They have a good deal to say to each other.')
       })
       if (id==='D4'||id==='E6') {
-        ask('bring','Signal the cart','Get Len to safety. A warm arrival earns his signal cloth.',1,()=>{
+        ask('bring','Signal the cart',r.slow?'Get Len to safety. The road party already used his signal cloth.':'Get Len to safety and receive his signal cloth.',1,()=>{
           f.recovered=true
           f.rescue=null
           f.walk.load=0
@@ -149,9 +158,9 @@ function fold(c,add,id) {
 
 function sea(c,add,id) {
   const f=c.f,ask=choice(c,add,'Mara and the banks')
-  if (id==='A5'&&!f.ship) ask('ship','Help the shipwright','Earn a throw line. Find out about the floods.',2,()=>{
+  if (id==='A5'&&!f.ship) ask('ship','Help the shipwright',f.mara?'Tell him how his mother got ashore. Earn a throw line.':'Earn a throw line. Find out about the floods.',2,()=>{
     f.ship=true;c.give('marchThrow');c.xp('craft')
-    c.log('You hold the iron while the boy hammers it in. “That’s where my mother lives,” he says. He points out into the open water, where the top of a chimney goes by. “She’ll come in when both the banks are raised. You want the chain from D4.”')
+    c.log(f.mara?'You help the boy turn a skiff over on its back. He has heard about the roof. “Did she go back for the oak?” You nod. “I told them she would.” He shows you the long splice in a throw line and puts it in your hands.':'You hold the iron while the boy hammers it in. “That’s where my mother lives,” he says. He points out into the open water, where the top of a chimney goes by. “She’ll come in when both the banks are raised. You want the chain from D4.”')
   })
   if (id==='D4'&&!f.chain) {
     const fast=c.trait('dig')>=2||c.rank('craft')>=2||!highTide(c.hour)
@@ -301,7 +310,8 @@ export function companions(c,dest) {
   if(t.i===0&&f.rescue?.carry) {
     const w=local(c)
     const warm=clamp(f.rescue.warm-1-Number((w.wet||w.frost)&&!c.has('marchBlanket')),10)
-    return {warm,hint:'Blanket warmth '+warm+'/10',warning:warm?'':'Stop to warm Len'}
+    const cloth=!warm&&!f.rescue.slow
+    return {warm,hint:'Blanket warmth '+warm+'/10'+(cloth?' · Warm him before moving to save his signal cloth.':''),warning:warm?'':cloth?'Use Len’s signal cloth':'Stop to warm Len'}
   }
   if(t.i!==3||!h?.follow||h.id!==t.id) return
   const l=land(3,dest),w=local(c)
@@ -320,8 +330,9 @@ export function travelled(c,party) {
     r.at=t.id
     r.warm=party.warm
     if (!r.warm) {
+      if(!r.slow)c.log('The road party tears Len’s red signal cloth into strips to bind the blanket round him.')
       r.slow=true;r.carry=false;r.warm=3;t.load=0
-      c.log('The litter begins to shake between your hands. The road party makes you stop while they warm Len up. You can lift him again here.')
+      c.log('The litter begins to shake between your hands. The road party stops to warm Len. You can lift him again here.')
     }
     return
   }

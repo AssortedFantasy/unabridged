@@ -26,7 +26,7 @@ Mix food groups. Two different groups in your last four meals give Focus, three 
 
 - **Water and flasks** shows local sources. Refill for free in towns and at springs. Boil or filter raw water. Rain fills more measures under a roof. Pack a double flask for two extra slots. Every two Haul add another, up to four.
 - **Make camp** stays at the exact place where you built it. Wind blows **toward** the direction shown. Turn your wall when the wind changes. A stone hearth or storm tent allows a fire in storms. A mattress and a carried bedroll both improve sleep.
-- **Make equipment** shows the actual material costs. It chooses from unequipped goods. Check the selected ingredients before spending a rare item. Craft, town workshops and posts help with difficult work. A flint or Wild 2 speeds fire lighting.
+- **Make equipment** chooses from unequipped goods. Check the selected ingredients before spending a rare item. Making planks, iron dogs or dressings from raw stock gives two. Refitting equipment made in the road pack gives one item and no Craft experience. Craft, town workshops and posts help with difficult work. A flint or Wild 2 speeds fire lighting.
 - **Forage and follow tracks** shows what grows locally. A patch comes back after a day or two. Stalk upwind, circle to lower alarm and read the skill comparison before a shot. At range one, drawing the animal instead improves the patch. Look for eight kinds of animal across woods, hills, pasture, marsh, water, ice, scree and sand.
 - Open a road post with a roof, bedding, heat, two planks and a cord. Three posts earn a common warrant for a daily meal and refill at a town outfitter.
 
@@ -46,7 +46,7 @@ Finish six workshops in [The Little Flood](rat.md) for a workshop bonus. Three d
 
 ### Back Fold
 
-Talk to the boy at F4 and the charcoal burner at B5. Rest there. Search C6 and lift Len out. Take the litter to D4 or E6. A bedroll limits the cold. Warm him by the fire or wrap him in cloth if needed. Keep his blanket warm to earn a Red square. Read the deed at G7 for a daily harvest and one extra gather per patch, or at F4 for 16 coin and a coach between F4 and B7.
+Talk to the boy at F4 and the charcoal burner at B5. Rest there. Search C6 and lift Len out. Take the litter to D4 or E6. If you found him first, you can still bring him to the hut for warmth or ask his son for help carrying him. A bedroll limits the cold. Warm him by the fire or wrap him in cloth if needed. Keep his blanket above zero to earn a Red square. If it reaches zero the road party uses the cloth to help him. Read the deed at G7 for a daily harvest and one extra gather per patch, or at F4 for 16 coin and a coach between F4 and B7.
 
 ### Shoulder of the Sea
 
