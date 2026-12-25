@@ -4,6 +4,7 @@ import {people,first,staff} from './people.mjs'
 import {living} from './leases.mjs'
 import {comfort,effects} from './design.mjs'
 import {ownerWeek} from './market.mjs'
+import {protectedSide} from './routes.mjs'
 import {weather} from '../weather/climate.mjs'
 
 const events=[
@@ -35,7 +36,7 @@ function upkeep(c,h,e,period,entries) {
     if(!r) continue
     const hazard=sites[h.at][3]
     const load=period.pressure+Number(i<3&&(hazard==='wind'||hazard==='water'))-e.protection
-    const support=Number(adj(i).filter(j=>active(h.plan[j])).length>=3)
+    const support=Number(adj(i).filter(j=>active(h.plan[j])).length>=3)+Number(protectedSide(h,i))*2
     const worn=(h.weeks+i)%5===4 || load>r.grade+support+(h.weeks+i)%3
     if(worn&&r.wear<4) {r.wear++;marks.push(tile(i))}
   }

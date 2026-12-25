@@ -2,6 +2,7 @@ import {current,sites,site,arr,headcount,leaseAt,residents,vacant,active,staffed
   owned,relate,clamp,loc,credit,need,mark,reputation,nav,link,pages,free,households,letter} from './base.mjs'
 import {comfort,effects} from './design.mjs'
 import {people,first,staff} from './people.mjs'
+import {gone} from './aftermath.mjs'
 
 export const contract=(who,rate,work=false)=>({who,rate,work,weeks:0,arrears:0,purse:1,hurt:0,anger:0,
   last:'',talked:-1,free:0,trial:false,shares:0,hearing:false,protected:0})
@@ -15,7 +16,7 @@ export const wage=(f,h,i)=>Math.max(1,people[i][2]+Number(count(h,'stove')>0)+
   Number(i===10&&f.cases[i]===2)*3)
 export const dueRent=(f,h,l)=>Math.max(0,Math.min(l.rate,protectedTitle(h)?3:10)-l.free)
 export const roomOf=(c,h,p)=>tile(leaseAt(h,p))
-const rows=(c,h)=>people.map((_,i)=>i).filter(i=>!housed(c,i)).sort((i,j)=>
+const rows=(c,h)=>people.map((_,i)=>i).filter(i=>!gone(c,i)&&!housed(c,i)).sort((i,j)=>
   Number(destitute(c.f,j))-Number(destitute(c.f,i)) ||
   Number(j===sites[h.at][5])-Number(i===sites[h.at][5]) || i-j)
 export function startLease(c,h,index,p,rate,work=false) {
@@ -204,6 +205,7 @@ export function staffScene(c) {
 export function hiring(c,add) {
   const f=c.f,h=current(c),cap=count(h,'common')?4:3
   staff.forEach(([name,role,rate,benefit,quote],i)=>{
+    if(gone(c,i+12)) return
     if(h.staff.includes(i)) {
       if(h.backpay[i]) add('dues'+i,'Pay '+name+' '+h.backpay[i]+' in arrears',{group:'Household',disabled:need(f,h.backpay[i])},()=>{
         credit(f,-h.backpay[i]);h.backpay[i]=0;c.log(name+' puts the money into an envelope for home.')

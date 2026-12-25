@@ -1,5 +1,6 @@
-import {adj,arr,sites,current,rooms,cell,label,active,count,near,fittings,vacant,residents,staffed,
+import {adj,arr,sites,current,rooms,cell,label,active,count,fittings,vacant,residents,staffed,
   tile,title,tags,hasAny,nav,link,pages,free,clamp,owned,mark} from './base.mjs'
+import {service as near,landing,clearLines} from './routes.mjs'
 
 export const supplies={
   frame:['Wood or bamboo','wood timber hardwood softwood bamboo',2],
@@ -22,7 +23,7 @@ const validItem=(c,k)=>!c.wears(k) && k!=='key' && k!=='coin'
 export const decorate='furnishing rug bedding cushion curtain tapestry art luxury garment plant flower tool book paper wool textile cloth glass ceramic medicine tea lamp instrument idol weapon blade'
 const grade=(c,k,key)=>Math.min(5,supplies[key][2]+Number(hasAny(c,k,'hardwood granite marble steel silk slate brick tile canvas'))+Number(c.rank('craft')>=4 || owned(c,'maskLevel')))
 const filter=(c,group)=>Object.keys(c.state.bag).filter(k=>validItem(c,k)&&hasAny(c,k,supplies[group][1]))
-const roomName=(h,i)=>tile(i)+' · '+label(h.plan[i])
+const roomName=(h,i)=>tile(i)+' · '+(h.plan[i].nickname?h.plan[i].nickname+' · ':'')+label(h.plan[i])
 const publicFront=i=>i>=6
 const sky=i=>i<=2 || i%3!==1
 function accessible(h,removed) {
@@ -41,7 +42,7 @@ export function comfort(c,h,i) {
   function add(ok,n,label){if(ok){value+=n;list.push(label+' '+(n>0?'+':'')+n)}}
   const hazard=sites[h.at][3]
   add(r.grade>=3,1,'solid walls')
-  add(i<3,1,'morning light')
+  add(i<3||landing(h,i),1,'morning light')
   add(fittings(c,r,'cloth textile wool bedding cushion'),1,'soft furnishings')
   add(fittings(c,r,'bedding'),1,'proper bedding')
   add(corner(c,r),1,'decoration')
@@ -71,10 +72,10 @@ export function features(c,h,i) {
     cistern:'Water reaches the whole site. Baths and gardens beside this room get extra supply.',
     bath:near(h,i,'cistern')?'Enough water to sell baths to the neighbours.':'Build an adjoining cistern to sell baths.',
     bench:'Total workshop output: '+level.stock+' per week. Tools or the smith add more.',
-    shop:'Shops can move '+level.sales+' goods per week. '+(publicFront(i)?'On the lane.':'Off the lane.'),
+    shop:'Shops can move '+level.sales+' goods per week. '+(publicFront(i)||landing(h,i)?'Street access.':'Off the lane.'),
     plot:'Weekly food for the estate: '+level.food+'. Grow a garden by a cistern for extra meals.',
     class:'Teaching strength '+level.study+'. Fit books or paper. A paid tutor adds two.',
-    stable:publicFront(i)?'Lane access. Takes overnight traffic.':'No access to the lane for teams.',
+    stable:publicFront(i)||landing(h,i)?'Street access. Takes overnight traffic.':'No access to the lane for teams.',
     common:'A gathering place. Crowding penalties cease. Good for supper and a public meeting.',
     sick:'Care strength '+level.care+'. Combine with a wash room for better results.'
   })[k]
@@ -88,8 +89,8 @@ export function effects(c,h) {
       case 'bench':stock+=1+Number(fittings(c,r,'tool metal'))+Number(near(h,i,'shop'));break
       case 'stove':food+=1+Number(near(h,i,'plot'));break
       case 'plot':food+=1+Number(near(h,i,'cistern'))+Number(fittings(c,r,'flower plant'));break
-      case 'shop':sales+=1+Number(publicFront(i))+Number(fittings(c,r,'luxury art'));break
-      case 'stable':trade+=publicFront(i)?s[2]+1:0;break
+      case 'shop':sales+=1+Number(publicFront(i)||landing(h,i))+Number(fittings(c,r,'luxury art'));break
+      case 'stable':trade+=publicFront(i)||landing(h,i)?s[2]+1:0;break
       case 'class':study+=1+Number(fittings(c,r,'paper book'));break
       case 'sick':care+=1+Number(fittings(c,r,'medicine'))+Number(near(h,i,'bath'));break
       case 'bath':trade+=near(h,i,'cistern')?s[2]:0;care++;break
@@ -209,6 +210,7 @@ export function plan(c,add) {
     })
   }
   if(r.things.length<2) link(c,add,'fit','Place furnishings','fit','Use loose items in your pack.','Interior')
+  link(c,add,'routes','Alter doors, services and exits','routes','Name a room, add a gallery, run pipes or build an outside landing.','Interior')
   r.things.forEach((k,n)=>add('take'+n,'Take back '+title(c,k)+' ('+(n+1)+')',{group:'Interior'},()=>{
     r.things.splice(n,1); c.give(k); c.log('You carry it outside. A clean mark is left against the wall.')
   }))
@@ -218,7 +220,7 @@ export function plan(c,add) {
     link(c,add,'alter','Replace this room','purpose','Existing walls are lost when you build. Furniture comes back to you.','Construction')
     if(i!==7) add('knock','Take down the walls',{hours:4,group:'Construction',hint:'Leaves an empty plot. Recovers furniture only.',
       disabled:accessible(h,i)?'':'Would cut off another room'},()=>{
-      reclaim(c,r); h.plan[i]=null; nav(f,'layout'); c.log('For a little while the sky hangs in a room in which it was never welcome.')
+      reclaim(c,r); clearLines(h,i); h.plan[i]=null; nav(f,'layout'); c.log('For a little while the sky hangs in a room in which it was never welcome.')
     })
   }
 }

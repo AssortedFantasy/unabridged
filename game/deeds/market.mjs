@@ -2,6 +2,7 @@ import {sites,current,active,prices,cell,create,credit,need,owned,mark,reputatio
   residents,free,nav,link,pages,households,loc,hazards,clamp,waitingWeeks} from './base.mjs'
 import {housed,startLease} from './leases.mjs'
 import {first} from './people.mjs'
+import {gone} from './aftermath.mjs'
 const owners={
   wind:['Tilda Brace','A widow with a carting business. She needs a pair of hands at the depot.', 'Haul freight','wood',1],
   noise:['The yard company','A committee of foremen with a single book of bad debts. They pay for tools and iron.', 'Sharpen the cutters','ore',2],
@@ -47,7 +48,7 @@ export function purchase(c,add) {
       h.landlord={rate:baseRent(at),credit:0,arrears:0,paid:0,good:0,talk:-1,labour:-1,dispute:false,papers:0}
       c.log(landlord(h)[1]+' In the kitchen the chimney is drawing well.')
     })
-    if(!housed(c,p)) add('trust','Take stewardship with '+first(p),{group,hours:4,hint:'No purchase fee. A protected household stays at 2 rent. Share half of receipts. Cannot sell.'},()=>{
+    if(!gone(c,p)&&!housed(c,p)) add('trust','Take stewardship with '+first(p),{group,hours:4,hint:'No purchase fee. A protected household stays at 2 rent. Share half of receipts. Cannot sell.'},()=>{
       const h=establish(c,at,'trust');startLease(c,h,4,p,2)
       mark(c,'steward','Put a sitting tenant before a purchase price')
     })

@@ -1,5 +1,5 @@
 import {inner,here,either,step,door,teeth,alive,residents,say,noise,label,name,zero,clamp,breeds} from './site.mjs'
-import {hit,dress,safe,shorten} from './hunt.mjs'
+import {hit,dress,safe,shorten,contact} from './hunt.mjs'
 import {smother} from './air.mjs'
 
 export const go=(g,menu='main',focus=null)=>{
@@ -29,8 +29,11 @@ export function walk(c,add,play) {
     play('go'+i,verb+name(g,i),{
       group:'Move',
       disabled:e.bolted?'Take down the brace first':tired(g,n),
-      hint:[e.kind,shut?'Leaves a clear opening.':'',risk?risk+' within reach.':'',to.fire?'Burning.':'',to.smoke?'Smoke '+to.smoke+'.':'',n?'Costs 1 breath.':''].filter(Boolean).join(' ')
+      hint:[e.kind,shut?'Leaves a clear opening.':'',teeth(g,g.at).some(b=>!b.wait&&!b.stun)&&!g.hidden&&!g.guard&&g.skills.stealth<3?'You risk a bite leaving.':'',risk?risk+' within reach.':'',to.fire?'Burning.':'',to.smoke?'Smoke '+to.smoke+'.':'',n?'Costs 1 breath.':''].filter(Boolean).join(' ')
     },()=>{
+      contact(g)
+      if(!g.life) return
+      g.hidden=false
       e.hp=0;e.seal=0
       g.breath-=n
       g.at=i
@@ -43,6 +46,7 @@ export function walk(c,add,play) {
   }
   if(g.at===g.escape) {
     play('escape','Reach the '+g.exitName,{
+      disabled:teeth(g,g.at).some(b=>!b.stun&&!b.wait)&&!g.hidden?'Stagger or evade the beast at the gate first':'',
       group:'Get out',hint:'Leave the house behind. Anyone here who can walk comes too. Those left must last until help arrives.'
     },()=>{
       for(const p of residents(g,g.at)) if(p.hp>0||g.carried===p.id) safe(g,p)
@@ -131,7 +135,7 @@ function build(g,e,n,solid=true) {
 export function edgeActions(c,add,play) {
   const g=c.f.game,i=g.focus,e=door(g,g.at,i),m=g.map[g.at]
   const open=!e.hp,k=e.kind
-  if(k!=='path'&&k!=='gap') {
+  if(k!=='path'&&k!=='gap'&&k!=='gallery') {
     if(!open) {
       play('open',e.bolted?'Pull out the brace':'Open the '+k,{group:'Passage',hint:'Anyone can pass. Stays open until shut.'},()=>{
         e.hp=0;e.seal=0;e.bolted=false;e.braced=false;noise(g,g.at,quiet(g)?1:4)
@@ -159,6 +163,9 @@ export function edgeActions(c,add,play) {
     })
     if(g.stock) play('crate','Use workshop goods',{group:'Reinforce',hint:'Spend one stored good. +'+(4+bonus)+' strength.'},()=>{
       g.stock--;g.used.stock++;build(g,e,4+bonus)
+    })
+    if(g.repairs) play('fix','Use repair stores',{group:'Reinforce',hint:'Spend a repair credit. +'+(3+bonus)+' strength.'},()=>{
+      g.repairs--;g.used.maint++;build(g,e,3+bonus)
     })
     if(g.past.includes('smith')&&!g.patch) play('rivet','Rework the hinge',{group:'Reinforce',hint:'Once. +5 strength.'},()=>{
       g.patch=true;build(g,e,5)
@@ -231,7 +238,7 @@ export function personal(c,add,play) {
     g.carried=null;p.order='hold';say(g,'You ease them down.')
   })
   if(g.carried===null) play('lift','Pick up '+p.name,{group:'Help',hint:'Carries them with you. Stops the countdown while down.'},()=>{
-    g.carried=p.id;p.hidden=false
+    g.carried=p.id;g.carriedOnce=true;p.hidden=false
     say(g,'You take the weight.')
   })
   if(p.hp<p.max||p.bleed) {

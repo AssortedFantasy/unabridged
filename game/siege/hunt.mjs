@@ -52,6 +52,7 @@ export function breach(g,e,n) {
     e.busted=true;e.seal=0;e.bolted=false;e.braced=false
     const i=inner(e.a)?e.a:e.b
     if(inner(i)) g.map[i].damage=Math.max(1,g.map[i].damage)
+    for(const p of residents(g,i)) if(p.trust<=0 && !p.down) p.scared=1
     say(g,label(e.a)+'–'+label(e.b)+' gives.')
   }
 }
@@ -69,7 +70,7 @@ export function safe(g,p) {
 }
 export function passable(g,p,e,j) {
   const m=g.map[j]
-  if(e.bolted || e.hp>=5 || m.fire>=3) return Infinity
+  if(e.bolted || m.fire>=3) return Infinity
   return 1+Number(e.hp>0)+teeth(g,j).length*4+m.smoke+m.fire*2
 }
 function stepPerson(g,p) {
@@ -87,6 +88,11 @@ function stepPerson(g,p) {
     say(g,p.name+' opens '+label(p.at)+'–'+label(dest)+'.')
     e.hp=0;e.seal=0;noise(g,p.at,3)
     return false
+  }
+  const grip=teeth(g,p.at).find(b=>!b.wait&&!b.stun)
+  if(grip&&!p.shield&&p.job!=='runner'&&!(g.at===p.at&&g.guard&&!g.escaped)) {
+    bite(g,grip,p)
+    if(p.hp<=0) return false
   }
   const other=residents(g,p.at).find(q=>p!==q&&q.hp<=0&&g.carried!==q.id)
   p.at=dest
@@ -247,6 +253,11 @@ function bite(g,b,t) {
     say(g,'A whistle through teeth. An answer at '+label(side)+'.')
   }
   b.wait=1+Number(b.type===1 || b.type===5)
+}
+export function contact(g) {
+  if(g.hidden||g.guard>0||g.skills.stealth>=3) return
+  const grip=teeth(g,g.at).find(b=>!b.wait&&!b.stun)
+  if(grip) bite(g,grip,'you')
 }
 function attack(g,b) {
   if(b.stun) {b.stun--;return}

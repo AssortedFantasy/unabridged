@@ -12,6 +12,8 @@ import {items,bonuses,restText,routines,useScene,use,craftScene,craft,study,orde
 import {ward,wardScene,record,recordScene,investigation} from './deeds/ward.mjs'
 import {listing,purchase,titleScene,titleActions,listScene,lists,cannotBuild} from './deeds/market.mjs'
 import {tests} from './deeds/tests.mjs'
+import {aftermath} from './deeds/aftermath.mjs'
+import {routes,routeScene} from './deeds/routes.mjs'
 
 const places={
   deedsDesk:{name:'County Land Office',desc:'A small room on the green with a privet hedge outside the window. A clerk works in her shirtsleeves at a table with a burnt corner. The drawers are labelled by street.'},
@@ -77,6 +79,7 @@ function house(c,add) {
 const screens={
  desk:[deskScene,desk],main:[houseScene,house],offer:[listing,purchase],title:[titleScene,titleActions],
  layout:[planScene,plan],tile:[planScene,plan,'layout'],purpose:[planScene,plan,'layout'],
+ routes:[routeScene,routes,'tile'],connection:[routeScene,routes,'routes'],
  supply:[planScene,plan,'purpose'],material:[planScene,plan,'supply'],fit:[planScene,plan,'tile'],
  roster:[tenantScene,tenants],applicants:[tenantScene,tenants,'roster'],contract:[tenantScene,tenants,'applicants'],
  tenant:[tenantScene,tenants,'roster'],move:[tenantScene,move,'tenant'],petition:[tenantScene,tenants,'tenant'],
@@ -121,5 +124,5 @@ function journal(c) {
 }
 export default {
  id:'deeds',title:'A Place of Your Own',guide:{at:'green',text:'Rent a home, build a neighbourhood or earn a living from other people’s rent.'},
- places,items,init,actions,scene,journal,bonuses,tests
+ places,items,init,actions,scene,journal,bonuses,after:aftermath,tests
 }

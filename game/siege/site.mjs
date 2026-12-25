@@ -4,6 +4,7 @@
 import {sites,tile,active,hasAny,tags,staffed,adj,rooms} from '../deeds/base.mjs'
 import {people,staff} from '../deeds/people.mjs'
 import {weather} from '../weather/climate.mjs'
+import {connections} from '../deeds/routes.mjs'
 
 export const arena='siegeNight'
 export const outside=[9,10,11,12]
@@ -77,13 +78,13 @@ function addRoom(c,g,h,i,r) {
   const furnishing=t=>r.things.some(id=>hasAny(c,id,t))
   const ok=active(r)
   const grade=ok?Math.max(1,r.grade-Math.floor(r.wear/2)):0
-  const m=place(i,rooms[k][0].toLowerCase(),k,grade)
+  const m=place(i,r.nickname||rooms[k][0].toLowerCase(),k,grade)
   m.weak=!ok
   m.fuel=(hasAny(c,r.material,'wood cloth fiber reed textile')?3:1)+r.things.length
   m.rag=Number(k==='bed')+Number(furnishing('cloth wool bedding curtain textile rug'))
   m.chairs=Number(['common','class','shop','stove','hall'].includes(k))+Number(furnishing('furnishing tool art'))
   m.hide=Number(['stable','shop','plot'].includes(k))+Number(furnishing('curtain bedding tapestry cloth'))
-  m.spare=Number(!!h.maint)+Number(k==='bench'&&ok)*2+Number(furnishing('tool metal'))
+  m.spare=Number(k==='bench'&&ok)*2+Number(furnishing('tool metal'))
   m.aid=Number(furnishing('medicine'))+Number(k==='sick'&&ok)*3
   m.water=Number(ok)*(k==='cistern'?8:k==='bath'?3:k==='stove'?1:0)
   m.hot=Number(k==='stove'&&ok)
@@ -141,8 +142,31 @@ function layout(c,g,h) {
     const hp=m.kind==='plot'||m.weak?0:hall?4+m.grade:leak?m.grade:1+m.grade+c.rand(2)
     join(g,i,side,hall?'gate':m.kind==='plot'?'gap':'window',hp)
   }
+  let refuge
+  for(const v of connections(h)) {
+    if(!g.map[v.a]||!g.map[v.b]) continue
+    let e=door(g,v.a,v.b)
+    if(v.type==='panel'&&e) Object.assign(e,{kind:'partition',hp:5,max:5,seal:1})
+    if(v.type==='arch'&&!e) join(g,v.a,v.b,'gallery',0)
+    if(v.type==='landing') {
+      if(!e) {
+        join(g,v.a,v.b,'landing',3)
+        e=door(g,v.a,v.b)
+      }
+      e.kind='landing'
+      e.trap=2
+      if(v.refuge) refuge=v.b
+    }
+    if(v.type==='shutter'&&e) {e.hp+=6;e.max+=6}
+    if(v.type==='conduit') {
+      const a=g.map[v.a],b=g.map[v.b]
+      if(a.water||b.water) {
+        a.water=Math.max(2,a.water); b.water=Math.max(2,b.water)
+      }
+    }
+  }
   const available=outside.filter(i=>here(g,i).some(e=>inner(e.a)||inner(e.b)))
-  g.escape=c.pick(available)
+  g.escape=refuge??c.pick(available)
   g.cut=[outside[cut],outside[(cut+1)%4]]
   g.at=g.map[4]?4:7
   if(g.map[g.at].kind!=='bed') g.at=g.map.find(m=>m?.kind==='bed')?.i??7
@@ -244,7 +268,7 @@ export function make(c,h) {
     skills:{},past:trades(c),events:[],last:[],focus:0,menu:'',page:0,mode:'',
     carried:null,wounds:0,bleed:0,hidden:false,shock:0,breath:5,brace:0,guard:0,spotted:0,
     echo:false,patch:false,blade:false,alarm:false,first:false,retreat:false,doorstep:0,
-    stock:Math.min(4,h.stock),food:Math.min(4,h.food),kit:Math.min(3,h.medicine),used:{food:0,stock:0,medicine:0,maint:0},
+    stock:Math.min(4,h.stock),food:Math.min(4,h.food),repairs:Math.min(3,h.maint),kit:Math.min(3,h.medicine),used:{food:0,stock:0,medicine:0,maint:0},
     done:false,stopped:0,escaped:false,fled:false,saved:0,panic:0,notes:[],rescue:0}
   for(const k of ['blade','craft','heart','guile','lore','wild']) g.skills[k]=c.rank(k)
   for(const k of ['might','guard','vigor','speed','focus','sight','fire','stealth','spirit','haul','speech','warmth','rain']) g.skills[k]=c.trait(k)

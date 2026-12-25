@@ -3,6 +3,7 @@ import {sites,current,count,staffed,sum,headcount,residents,leaseAt,active,tile,
 import {release,living} from './leases.mjs'
 import {first,staff} from './people.mjs'
 import {comfort} from './design.mjs'
+import {gone} from './aftermath.mjs'
 
 // A ward comprises the current tenants, paid workers and three standing votes.
 // Each bill must win a majority of the people actually living and working here.
@@ -147,7 +148,7 @@ const clues=[
 ]
 const have=(f,k)=>f.bond.includes(k)
 function evidence(c,k) {
-  const f=c.f;f.bond.push(k);c.log(clues[k]);c.xp('lore',1)
+  const f=c.f;f.bond.push(k);c.log(k===3&&gone(c,1)?'A signed account by Lor. '+clues[k]:clues[k]);c.xp('lore',1)
   if(f.bond.length>=3&&mark(c,'channel','Found the old course of the mill drain')) {
     c.give('deedsPlan');c.log('With three accounts to compare, you can make a plan of the lost channel. The water board pays for your drains from now on.')
   }
@@ -157,7 +158,7 @@ export function investigation(c,add) {
   const f=c.f
   if(!have(f,0)||f.finished) return
   if(c.at==='ruin'&&!have(f,2)) add('roll','Look up the children of number five',{hours:2,hint:'Search the school records for the mill enquiry.'},()=>evidence(c,2))
-  if(c.at==='quay'&&!have(f,3)) add('witness','Ask Lor about the missing house',{hours:2,hint:'Bring bread to the boatmen’s shelter.',cost:{bread:1}},()=>evidence(c,3))
+  if(c.at==='quay'&&!have(f,3)) add('witness',gone(c,1)?'Find Lor’s old account':'Ask Lor about the missing house',{hours:2,hint:'Bring bread to the boatmen’s shelter.',cost:{bread:1}},()=>evidence(c,3))
   if(c.at==='fen'&&!have(f,4)) add('marks','Read the old water marks',{hours:2,hint:'Copy the tallies from the beam by the sluice.',cost:{ink:1}},()=>evidence(c,4))
   if(c.at==='court'&&!have(f,5)) add('copy','Examine the bond for number five',{hours:3,cost:c.done('bar:admitted')?{}:{coin:3},hint:'Ask for the county copy.'},()=>evidence(c,5))
 }
