@@ -77,7 +77,7 @@ const home='go:green helm go:woods cut:2 cut:1 wait wait wait window go:green te
 const trip=(id,words)=>words.split(' ').map(k=>k.includes(':')||k==='rest'?k:id+':'+k)
 const stride=trip('heist','go:market go:heistDen hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell go:market')
 export default {
- id:'profile',title:'Name and reputation',needs:['heist','key','feast'],guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
+ id:'profile',title:'Name and reputation',needs:['heist','key','feast','path'],guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
  profile,scene,init:()=>({sets:{},titles:false,speaking:'',porters:0,echo:0,responses:{},closed:{},shelter:{},yards:{}}),
  items:{
    prBone:{name:'Speaking knuckle',desc:'One of the old soldiers answers your questions.',tags:'bone relic',slot:'charm',traits:{spirit:3,lore:1}},
@@ -121,6 +121,12 @@ export default {
    sets(c,add)
  },
  tests:[
+  {name:'taking off a supper belt is no injury',steps:[
+    'path:past','path:pastsiege','path:trainblade','path:takeward','profile:set0',
+    'go:coreBoar','boar:name','boar:seatmouth','boar:match','boar:eat0','boar:eat3','boar:eat8','boar:eat9','boar:eat13',
+    'go:inn','go:green','go:woods','go:corePit',Array(14).fill(['pit:free','pit:cut1','pit:pack']),
+    'wear:coreBelt','rest','profile:use0','path:trainblade','path:takeedge','wear:coreBelt','rest','profile:use0'],
+    check:c=>c.baseRank('blade')>=6&&!c.state.flags.path.bandage&&!c.state.flags.path.paid&&c.hp===20&&c.maxHp===20},
   {name:'one good turn pays for a bad one',steps:[home,stride,'profile:firstmaker','profile:teach','profile:surety','profile:ask',
     'path:past','path:pastsiege','path:trainblade','path:takeward','profile:house',
     c=>c.f.yards.market===c.day+5?'rest':'still owe six mornings',Array(17).fill('rest'),'profile:timber'],

@@ -156,8 +156,11 @@ export function after(c,a,prev){
     if(++f.newPlaces%3===0)pay(2)
     if(r>=9)f.charge=Math.min(6,f.charge+1)
   }
+  // Taking off Vigor gear (including a whole saved outfit) can lower the
+  // health ceiling. Only a loss below that ceiling is an injury.
+  const injured=c.hp<Math.min(prev.hp,c.maxHp)
   if(job==='ward'){
-    if(c.hp<prev.hp&&r>=6)f.bandage++
+    if(injured&&r>=6)f.bandage++
     if(r>=9&&c.hp<=0&&f.saved!==c.day){
       c.heal(5);f.saved=c.day
       c.log('A buckle gives. A shield turns half an inch. The blade just misses the artery.')
@@ -174,7 +177,7 @@ export function after(c,a,prev){
     if(!f.balance)f.contract=0
     c.log('The company collects '+n+' coin. '+(f.contract?f.contract+' hours or '+f.balance+' coin left on the contract.':'Your contract is paid off.'))
   }
-  if(job==='edge'&&r>=6&&c.hp<prev.hp&&f.paid!==c.day){f.paid=c.day;pay(6);c.log('The company pays 6 coin for the injury.')}
+  if(job==='edge'&&r>=6&&injured&&f.paid!==c.day){f.paid=c.day;pay(6);c.log('The company pays 6 coin for the injury.')}
   if(job==='oracle'&&first&&r>=6)c.give(c.pick(local(c)))
   if(job==='glass'&&r>=6&&f.find!==c.day){
     const t=['iron','gem','salt'].find(k=>c.count(k)>(prev.bag[k]||0))

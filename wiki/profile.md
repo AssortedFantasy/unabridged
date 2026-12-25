@@ -6,7 +6,7 @@ Your past and [calling](path.md) can change the way a situation plays out. Your 
 
 ## Outfits
 
-In **Equipment**, open **Outfits**. You can save four named sets of gear and change the whole set at once. This remembers the arrangement. The items remain in the ordinary inventory and can still be spent or sold. Missing pieces leave empty slots.
+In **Equipment**, open **Outfits**. You can save four named sets of gear and change the whole set at once. This remembers the arrangement. The items remain in the ordinary inventory and can still be spent or sold. Missing pieces leave empty slots. Removing Vigor gear can lower your health to the new maximum. That change alone earns no danger pay or dressings from [Training](path.md).
 
 ## Word of mouth
 
