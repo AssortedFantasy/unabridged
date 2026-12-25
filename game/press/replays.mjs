@@ -1,0 +1,49 @@
+// Replays run against actual proof, delivery and division rules.
+const route=s=>s.split(' ').map(k=>'go:'+k)
+const p=s=>s.split(' ').map(k=>'press:'+k)
+const begin=[route('green market quay free spire ink pressRoom'),p('start')]
+const into='go:pressBench',room='go:pressRoom'
+const awaitPost=[p('print'),'rest']
+const front=s=>p('compose file'+s)
+const pair=[begin,into,p('asktally'),'go:ink',p('askbath'),room]
+const first=[pair,front('votes'),p('head-1 usesole usetally usebath route0 runhand'),awaitPost]
+const poll=[first,'go:ink',p('asktide down askspout askrows up'),route('veil'),p('askeye'),route('ink pressBench'),p('askgear askoffer'),room,
+  front('march'),p('usespout userows useeye'),awaitPost,front('flood'),p('usetide usegear'),awaitPost,p('retract'),into,p('vote')]
+const rescue=[poll,p('billrent passrent rents'),'go:ink',p('down askhorns up asktrack'),route('still under'),p('askdiver'),route('still ink pressBench'),
+  p('billimmunity passimmunity billopen passopen'),'go:ink',p('down')]
+const allBefore=[pair,route('ink'),p('asktide'),route('spire'),p('askstrand'),route('brass'),p('askmould'),route('clock'),route('veil ink'),
+  p('down askspout askrows up'),route('veil'),p('askeye'),route('clock'),p('askclock'),route('sky high'),p('askrain'),
+  route('sky fell woods fen'),p('askbell'),route('under still court'),p('asktreaty'),route('free'),p('askbill'),route('spire ink pressBench'),
+  p('askclerk askgear askorder askoffer'),route('ink'),p('askdeeds down askkey up'),route('spire'),p('askaide'),route('free'),p('askkin'),route('court still'),
+  p('askdiary'),route('under bone jade'),p('askbank'),route('bone under still ink pressRoom')]
+const report=(s,a)=>[front(s),p(a.split(' ').map(k=>'use'+k).join(' ')),awaitPost]
+const government=[allBefore,report('votes','sole tally mould'),report('flood','tide gear rain'),report('loan','strand bill treaty'),into,p('vote')]
+const complete=[government,room,p('askcellar askpartner'),into,p('askname'),route('ink'),p('down askhorns up asktrack'),route('veil'),p('askvisitor'),
+  route('clock brass'),p('asktype askscale'),route('spire free court'),p('askfragment'),route('still'),p('askproof'),route('under'),p('askdiver'),
+  route('still ink pressRoom'),report('captain','aide order diary'),report('fleet','bank kin deeds'),report('march','eye rows clock'),
+  report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
+  'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
+export const tests=[
+  {name:'A story out of Hartwood',steps:['go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window',
+    route('green market'),'buy:ink','buy:cloth',route('quay free spire ink pressRoom'),p('start'),into,p('asktally'),
+    'go:ink',p('askbath'),room,front('votes'),p('wire wirecore:window head-1 usesole usetally usebath runextra preview'),awaitPost],
+    check:c=>c.f.issues[0].wire==='core:window'&&c.f.seats.every(x=>x<2)},
+  {name:'Ward petitions',steps:[poll,p('billiron canvass2 passiron')],check:c=>c.done('press:iron')},
+  {name:'Stop the injunction',steps:[begin,front('votes'),p('head-1 usesole'),awaitPost,into,p('asktally'),'go:ink',p('askbath'),room,p('latetally latebath defend old archive1')],
+    check:c=>c.done('press:appeal')&&c.done('press:votes')},
+  {name:'Daily sheet and exposed witness',steps:[pair,front('votes'),p('head-1 usetally usebath mask preview'),awaitPost,p('people mendbath back')],
+    check:c=>c.f.mended.includes('bath')&&c.done('press:votes')},
+  {name:'Read the streets',steps:[begin,p('leads trackbath'),'go:ink',p('askbath'),room,p('job people savebath back'),front('votes'),
+    p('head1 usesole usebath mask'),awaitPost,p('settle')],
+    check:c=>c.f.burn.length===0&&c.f.issues[0].state==='settled'},
+  {name:'Fleet takes the benches and the sea comes back',steps:[rescue,p('boat1 boat2 reset boat1 boat0 boat2 rescue up'),into,p('constitution')],
+    check:c=>c.done('press:broken')&&c.done('press:fleetRule')},
+  {name:'Dry ground',steps:[government,p('billiron passiron'),'go:ink',p('down askhorns metal up'),into,
+    p('billimmunity passimmunity billclose passclose constitution'),'go:ink',p('down ride')],
+    check:c=>c.at==='brass'&&c.done('press:captaincy')},
+  {name:'Two governments',steps:[government,room,front('march'),p('head-1 useclock userows useeye route0 runhand'),awaitPost,into,
+    p('again billdeeds leave')],
+    check:c=>c.done('press:recall')&&c.done('press:vetch')},
+  {name:'All evidence, all nine investigations and rotating chair',steps:complete,
+    check:c=>c.f.know.length===36&&c.done('press:wards')&&c.done('press:brake')&&c.has('pressType')},
+]
