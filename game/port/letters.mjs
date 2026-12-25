@@ -62,7 +62,7 @@ function text(q){
   return phrase.filter(Boolean).join(' ')+'.'
 }
 function english(q){
-  return [q.when&&'tomorrow',q.no&&'do not',meanings[q.v],q.many?'the':'the',noun(q.n,q.many),meanings[q.at]].filter(Boolean).join(' ')+'.'
+  return [q.when&&'tomorrow',q.no&&'do not',meanings[q.v],'the',noun(q.n,q.many),meanings[q.at]].filter(Boolean).join(' ')+'.'
 }
 function distract(q,i){
   const n=(i-q.slot+4)%4

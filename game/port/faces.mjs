@@ -1,5 +1,5 @@
 import {bond,friend,loc,site,move,ward,tongue,understands,social,here,addOnce,west,food,route,close} from './town.mjs'
-import {lifeAddress,introduction,followup} from './lives.mjs'
+import {lifeAddress,introduction,followup,occupation} from './lives.mjs'
 // Schedule = night, morning, afternoon, evening. The first entry is also
 // the address of record. Recruitment perks are tied to the person's trade.
 const cast={}
@@ -161,7 +161,7 @@ export const watches=['night','morning','afternoon','evening']
 export function spot(f,k,h){
   const a=schedule(f,k),i=Math.floor(h%24/6)
   if(i===2&&Math.floor(h/24)%7===6)return a[0]
-  if(f.housemates.includes(k)&&(i===0||i===3)&&!west(a[0]))return 'House'
+  if((f.deed||f.rent>h)&&f.housemates.includes(k)&&(i===0||i===3)&&!west(a[0]))return 'House'
   if(f.lockout==='standing'&&['sen','darm','jem'].includes(k)&&[1,2].includes(i)&&!west(a[0]))return 'Gate'
   if(f.garden==='open'&&k==='lio'&&i===3)return 'Field'
   if(f.vigil&&k==='mis'&&i===3&&!f.moves.mis)return 'Cliff'
@@ -214,9 +214,9 @@ export function directory(c,add){
     const p=cast[k]
     if(p.seat!==key||west(schedule(f,k)[0])!==w)continue
     const now=spot(f,k,c.hour)
-    add('find'+k,p.name+' · '+p.job,{group:w?'Tarsa':'Weighwater',hours:0,hint:site(now)+' · '+tongue[p.l]+'.'},()=>{
+    add('find'+k,p.name+' · '+occupation(f,p),{group:w?'Tarsa':'Weighwater',hours:0,hint:site(now)+' · '+tongue[p.l]+'.'},()=>{
       f.track=k
-      c.log(p.name+', '+p.job+'. '+tongue[p.l]+' · '+ward[p.seat]+'. Bond '+friend(f,k)+'/7. '+starts.map((hour,i)=>watches[i]+' at '+site(spot(f,k,Math.floor(c.hour/24)*24+hour))).join(', ')+'. '+route(c,now)+' Every seventh afternoon people go home.')
+      c.log(p.name+', '+occupation(f,p)+'. '+tongue[p.l]+' · '+ward[p.seat]+'. Bond '+friend(f,k)+'/7. '+starts.map((hour,i)=>watches[i]+' at '+site(spot(f,k,Math.floor(c.hour/24)*24+hour))).join(', ')+'. '+route(c,now)+' Every seventh afternoon people go home.')
     })
   }
 }
@@ -311,6 +311,6 @@ export function talk(c,add,k){
 }
 export const portrait=(c,k)=>{
   const p=cast[k]
-  return p.name+' · '+p.job+' · '+tongue[p.l]+' · '+ward[p.seat]+'. Bond '+friend(c.f,k)+'/7. Can use '+(p.likes==='wine'?'a gem':c.item(p.likes).name.toLowerCase())+'. '+trades[p.trade]
+  return p.name+' · '+occupation(c.f,p)+' · '+tongue[p.l]+' · '+ward[p.seat]+'. Bond '+friend(c.f,k)+'/7. Can use '+(p.likes==='wine'?'a gem':c.item(p.likes).name.toLowerCase())+'. '+trades[p.trade]
 }
 

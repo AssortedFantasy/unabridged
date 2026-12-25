@@ -6,7 +6,7 @@
 // is required. The court and the farm run on absolute time even when away.
 import {streets,places,here,site,west,stable,days,menu,close,panel,friend,understands,move,bond,addOnce} from './port/town.mjs'
 import {cast,crowd,local,portrait,tracker,talk,directory,onsite,spot} from './port/faces.mjs'
-import {checkLives} from './port/lives.mjs'
+import {checkLives,occupation} from './port/lives.mjs'
 import {languageScene,school,interpreter,press} from './port/letters.mjs'
 import {items,market,merchant,shift,rooms,roomText,cook,fits,dye,bathScene,furnished} from './port/living.mjs'
 import {berths,berthScene,sail,seaText} from './port/passage.mjs'
@@ -51,7 +51,7 @@ function residents(c,add){
   const f=c.f,current=local(c)
   for(const [i,k]of current.entries()){
     const p=cast[k],speech=understands(f,p.l)
-    menu(c,add,'face'+k,p.name+' · '+p.job,portrait(c,k)+(speech?'':' An interpreter would help.'),i<7?'Neighbours':'Also here')
+    menu(c,add,'face'+k,p.name+' · '+occupation(f,p),portrait(c,k)+(speech?'':' An interpreter would help.'),i<7?'Neighbours':'Also here')
   }
   add('later','Wait until the next watch',{hours:6-c.time%6,hint:crowd(c)},()=>c.log('The shadows shift. New voices in the street.'))
   if(f.track&&!current.includes(f.track)){
@@ -194,6 +194,12 @@ export default {
     if(f.nextChange<=to)checkLives(c)
     if(f.run||f.bill)civicTick(c)
     if(f.lockout==='standing'&&f.stop<=to)result(c)
+    if(f.reply&&f.reply<=to){
+      f.reply=0
+      bond(f,'lorn',2)
+      f.letters.push('set')
+      c.log('A letter from Benna with a little picture of a wooden horse. “My father will pay for the next year.” Tucked inside is a paid passage for Set Burn, the captain who brought the good news.')
+    }
     if(f.farm&&Math.floor(from/24)!==Math.floor(to/24))dawn(c,from,to)
   },
   after(c,a,old){

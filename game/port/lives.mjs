@@ -69,6 +69,18 @@ export const lifeAddress=(f,k)=>{
   const q=f.lives[k]
   return q?.closed?lives[k][q.help?'with':'alone'][0].split(' '):null
 }
+const newTrades={
+  jem:['works hand','furniture maker'],
+  lise:['stall keeper','fish hawker'],
+  quin:['verse writer','news printer'],
+  sil:['choir singer','street performer'],
+  ova:['night guard','works constable'],
+  tea:['kitchen worker','pepper merchant']
+}
+export function occupation(f,p){
+  const q=f.lives[p.id]
+  return q?.closed?newTrades[p.id][Number(q.help)]:p.job
+}
 export function checkLives(c){
   const f=c.f
   if(c.hour<f.nextChange)return

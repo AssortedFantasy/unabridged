@@ -170,7 +170,8 @@ export function households(c,add){
       c.give('portGlass')
       move(f,'hand',2)
       bond(f,'ben',3)
-      c.log('He leaves the signature off and draws instead a row of little wooden horses, each with one foot raised. He brings you the reply eleven days later in the form of a promise. “My father will pay for the next year.”')
+      f.reply=c.hour+264
+      c.log('He leaves the signature off and draws instead a row of little wooden horses, each with one foot raised. If his father replies on the next ship he should hear in eleven days.')
     },{cost:{ink:1}})
   }
   if(f.moves.ben&&k==='Hill'&&!f.explain)

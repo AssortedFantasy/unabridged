@@ -1,4 +1,4 @@
-import {ward,names,move,reputation,friend,bond,influence,social,work,money,stable} from './town.mjs'
+import {ward,names,move,reputation,friend,influence,social,price,stable} from './town.mjs'
 import {companion} from './faces.mjs'
 
 // An assembly is disposable. Laws, relationships and office survive the

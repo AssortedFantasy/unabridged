@@ -13,7 +13,9 @@ const service=p('prayers port:wait office port:wait office port:wait office port
 const career=(past,job,skill)=>p('path:past path:past'+past+' path:train'+skill+' path:take'+job)
 const strike=[city,p('@Bank @Kitchen @Mill split')]
 const labour=[city,p('shift @Bank @Kitchen shift @Lane shift @House living rent back')]
+const shared=[city,p('shift @Market goods buyoil buycloth @Stairs @Press @Chapel prayers light port:wait office port:wait office back @Kitchen @Bank @Gate'),crossing,p('@Cliff @Hearth prayers vigil port:wait office port:wait office back')]
 export const tests=[
+  {name:'the common table',steps:[shared,p('@Cliff grave @Hearth prayers roots back guest @Cliff @Light passage bookmis hand bail bail bail bail bail @Market goods buyfish buysalt @Lane @Kitchen cook brothfish @Chapel both')],check:c=>c.done('port:common')&&c.f.moves.mis},
   {name:'packet',steps:[city,p('passage hand freightlinen bail bail boat cast bail bail @Jetty goods buyportFruit @Light'),crossing],check:c=>c.done('port:west')&&c.has('portCompass')&&c.f.clean===2},
   {name:'old letters',steps:[city,p('@Bank @Stairs'),lessons('osi'),lessons('mar'),p('@Bank @Gate hearings case00 case11 case20 case30 case41 case50')],check:c=>c.done('port:tongues')&&c.has('portLexicon')&&c.f.readings===6},
   {name:'fresh water',steps:[farm,p('strip2 sowreed'),Array(9).fill('rest'),p('cutcrop back @Hearth @Jetty goods buywood buywood @Hearth @Field field dike back farm')],check:c=>c.done('port:weir')&&c.f.ready.includes('fara')&&!c.f.ready.includes('oro')},
@@ -34,5 +36,6 @@ export const tests=[
   {name:'food for the sisters',steps:[city,p('shift @Court @Hill @Chapel prayers alms alms mission')],check:c=>c.f.mission},
   {name:'Lise without intervention',steps:[city,p('@Market people facelise hello'),Array(12).fill('rest'),'port:return'],check:c=>c.f.lives.lise.closed&&!c.f.lives.lise.help&&c.has('fish')},
   {name:'Lise with cart',steps:[city,p('@Bank goods buyrope @Gate @Market people facelise hello neighbour'),Array(12).fill('rest'),p('@Gate people facelise return')],check:c=>c.f.lives.lise.help&&c.has('fish',2)},
-  {name:'a new citizen',steps:[labour],check:c=>c.f.jobs===3}
+  {name:'a new Speaker',steps:[labour,p('people faceava hello share walk people later facesa hello share walk back @Stairs @Press @Court roll roll jointable stand stumphand stumptable poll')],check:c=>c.f.jobs===3&&c.done('port:citizen')&&c.done('port:speaker')},
+  {name:'private square',steps:[seal,p('@Stairs rest shift @Market goods buyink catch buysalt @Lane @Kitchen shift cook brothfish @Bank @Stairs school osi lesson lesson lesson back school mar lesson lesson lesson @Press margins @Stairs @House'),{id:'port:final',answer:'Mackerel Square'}],check:c=>c.done('port:margin')&&c.done('port:square')&&c.f.square==='Mackerel Square'}
 ]
