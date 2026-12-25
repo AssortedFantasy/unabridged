@@ -11,7 +11,7 @@ const short=act('scrub manage delegate home')
 tests.push(
   {name:'player cuts',steps:[go,act('runner scrub sing pass2 cut offnext trust cut offnext trust goal mark2 pass2 cut offnext trust cut offnext trust')],
     check:c=>c.f.lines.me.games===1&&c.f.lines.me.passes>0},
-  {name:'coach screens and substitutes',steps:[go,home,act('scrub direct choose2 offnext manage sub choose3 on0 pass2 run1 run1 goal mark2 pass2 run1 goal')],
+  {name:'coach cuts and substitutes',steps:[go,home,act('scrub direct choose2 offnext manage sub choose3 on0 pass2 run1 run1 goal mark2 pass2 run1 goal')],
     check:c=>c.f.wins===1&&c.f.lines.nan.games===1&&c.f.last.subs[0]===2},
   {name:'cup shootout',seed:29,steps:[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal pen0 pen1 pen2')],
     check:c=>c.f.last.pens.over&&c.f.last.pens.n===3},
@@ -26,5 +26,3 @@ tests.push(
     act('committee mirror echo home staff squad slot0 swapecho home crowds next fanstea derby manage delegate')],
     check:c=>c.done('arena:echo')&&c.f.lines.echo.games===1&&c.f.rivals.tea.bond}
 )
-
-

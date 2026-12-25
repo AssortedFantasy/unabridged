@@ -50,7 +50,7 @@ Check where your defender will land. A distant defender may fall short. When pla
 
 At 0–1 breath most grades fall by 2. Actions cost a breath, long runs and wraps two. Idle athletes generally recover one and half-time restores three. Repeated exertion without enough breath can leave a runner sore for the next match. A herb in **Facilities and care** clears soreness. A packed lunch prevents extra breath costs in hot weather.
 
-Finish a short match for 1 club mark and 1 drill. A full match earns 2 marks, or 3 for winning, and 2 drills. Working the turnstile earns 1 mark in two hours. Spend marks on facilities or recruits. **Find recruits** lets you track one in the journal. Visit the listed place to sign them. They join the reserves.
+Finish a short match for 1 club mark and 1 drill. A full match earns 2 marks, or 3 for winning, and 2 drills. Working the turnstile earns 1 mark in two hours. Spend marks on facilities or recruits. **Find recruits** lets you track one in the journal. Visit the listed place to sign them. They join the reserves. The chain from [The King’s Survey](atlas.md) helps reach recruits on the far roads.
 
 Use **Training and career stats** for individual grades, records and ambitions. Each athlete can train four times for 2, 3, 4 and 5 drills. No grade exceeds 6. Finish a recruit’s ambition to earn 3 drills and unlock veteran trait changes.
 
