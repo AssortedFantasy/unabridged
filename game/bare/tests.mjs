@@ -26,6 +26,8 @@ export default [
  {name:'Tess’s pole cannot cut a hem',steps:route(pole,'sis'),check:c=>c.f.saw.fish==='none'&&c.hp===15},
  {name:'Kept his sister',steps:route(start,'@market buy:rope wear:rope wear:knife @quay +fish edge fish in sis loop'),check:c=>c.f.saw.fish==='sf'&&c.hp===17},
  {name:'An hour',steps:route('path:past path:pastsiege',quay,'bo wait @market @green @inn edge meeting'),check:c=>c.f.saw.fish==='b'&&c.f.missed},
+ {name:'The last man lets go',steps:route('path:past path:pastsiege',quay,'bo wait'),check:c=>c.f.saw.fish==='b'&&!c.f.active&&c.state.log.some(l=>l.text.includes('Only Bo got out.'))},
+ {name:'Walk away from the bar',steps:route(quay,'@market'),check:c=>c.f.saw.fish==='none'&&!c.f.active&&c.state.log.some(l=>l.text.includes('Nobody got out.'))},
  {name:'No reply',steps:route(mine,'@pass rest @mine goDown'),check:c=>c.f.saw.ore==='late'},
  {name:'The missing syllable',steps:route(past('chart','lore','folio'),mine,'say hour tap hour hour ear off @pass rest return @mine long goDown repeat edge house'),check:c=>c.f.saw.house==='voice'},
  {name:'The name',steps:[...route(mine,'say hour hour hour tap long goDown'),{id:'bare:repeat',answer:'Ab'},...route('edge house')],check:c=>c.f.gave==='Ab'&&c.f.saw.house==='name'},

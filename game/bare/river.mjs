@@ -58,7 +58,8 @@ export function river(c,add) {
   const f=c.f,pick=options(add,'At the draw ferry')
   if(f.part==='step'){
     const tools=kit(c)
-    pick('in','Get past him','Commit now with the kit you have. '+wait+' Even if you can get two out somebody will die.'+(c.has('rope')&&!held(c)?' To throw a rope, wear it first.':'')+(tools.edge?' You can cut cloth.':' No cutting edge ready.')+(tools.lever?' You have a lever.':''),()=>grip(c))
+    const line=held(c)?' Rope ready.':c.has('rope')?' To throw a rope, wear it first.':' No rope.'
+    pick('in','Get past him','Commit now with the kit you have. '+wait+' Even if you can get two out somebody will die.'+line+(tools.edge?' You can cut cloth.':' No cutting edge ready.')+(tools.lever?' You have a lever.':''),()=>grip(c))
     pick('high','Keep back on the high step','No chance to help. Watch until the boat turns.',()=>take(c,'','There are several of you there by the time they get a purchase on the side. One man finds it necessary to count out loud every time he comes to the top of a breath.'))
     return
   }
@@ -103,9 +104,9 @@ export function missed(c,action) {
   if(f.active!=='fish'||f.part==='step'||f.away)return
   if(action.hours||c.at!=='quay'){
     f.out=f.out||''
-    f.saw.fish=f.out||'none'
     f.missed=true
-    delete f.active;delete f.place;delete f.speech;delete f.part
+    const end=c.at==='quay'?'The last man on the bar takes his hands off it, one at a time. The rope comes up empty.':'Behind you the shouting at the draw ferry stops.'
+    done(c,end+' '+(f.out?'Only '+names(f.out)+' got out.':'Nobody got out.'),f.out||'none')
   }
 }
 export function visit(c) {

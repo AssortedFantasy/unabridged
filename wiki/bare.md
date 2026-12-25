@@ -24,7 +24,7 @@ An open incident takes precedence over all the others. You can usually leave and
 ### Two exceptions
 
 - **Copper Delve** — agreeing to the watch starts six hours on the world clock. You can speak without spending time. Move on by one hour to hear each change. Travel, waiting, work and resting all count. Return to the shaft if you miss the end.
-- **Orr Ferry** — prepare before you get past the man on the steps. Once you do, **leaving or spending any time ends the rescue**. Those still in the water die. The rescue choices themselves take no time. Read the damage warnings.
+- **Orr Ferry** — prepare before you get past the man on the steps. Once you do, **leaving or spending any time ends the rescue**. Those still in the water die. The log says who got out. The rescue choices themselves take no time. Read the damage warnings.
 
 To hide the scenes, use **Stop looking after work** or **Put these scenes aside**. You can always find the control at the hiring wall on High Drovers’ Road. The watch pauses while hidden. Once committed to the ferry rescue you must finish it or leave before pausing. Resume at the hiring wall.
 
