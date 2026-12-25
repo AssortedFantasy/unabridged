@@ -48,7 +48,7 @@ export function trial(s,d,axles) {
   const supports=joints.slice(1,-1).map(a=>({label:'pier '+a,a,limit:s.bed[a]+(d.posts[a]-1)*7,peak:0}))
   function stamp(p,v,pos) {
     if(v>p.peak){p.peak=v;p.pos=pos}
-    if(!p.failed && v>p.limit+1e-6)p.failed=pos
+    if(p.failed==null && v>p.limit+1e-6)p.failed=pos
   }
   for(let pos=0;pos<=N+axles.length-1;pos+=.5){
     const load=Array(N+1).fill(0)
@@ -166,6 +166,7 @@ export function bridgeActions(c,add){
     c.log('“Bend goes up roughly as the square of the length under the weight of a beam. Halving the span is better than doubling the timber. Chains carry their own weight back to the rock. Plate is strong but heavy. Horn grows in the shape of an arch. Collect the cast rings in spring.”\n\nThe model moves a load half a bay at a time. The dials remember each pier’s worst downward thrust and each beam’s worst bend (twice the moment) against their limits. A boot adds 7 bearing. Costs come out of a separate grant for each cut. The mill’s ram adds 1 crown to every grant.')
   },{group:'Drawings'})
 }
+
 
 
 
