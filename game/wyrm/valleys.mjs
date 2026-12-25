@@ -20,12 +20,12 @@ const brief=(f,i)=>{
 }
 function forecast(f,i){
   const v=f.villages[i],ally=v.status==='friend',owned=v.status!=='wild'
-  const attack=menace(f)===i&&!v.ward&&f.post!==i
+  const attack=menace(f)===i&&!v.ward&&f.post!==i&&!f.songs.oath
   const strain=Number(v.tax===2)
   let size=clamp(v.size+(v.tax===0||v.tax===1&&ally?1:0)-strain-(attack?2:0))
-  let fear=clamp(v.fear+2*strain+Number(attack)-Number(v.tax===0)-Number(v.ward))
+  let fear=clamp(v.fear+2*strain+Number(attack)-Number(v.tax===0)-Number(v.ward)-Number(f.root.calf==='shore'&&i>0))
   const revolt=owned&&(fear===5||!size)
-  const due=revolt||!owned?0:v.tax*min(size,3)+(ally&&v.tax?1:0)
+  const due=revolt||!owned?0:v.tax*min(size,3)+(ally&&v.tax?(f.songs.road?2:1):0)
   if(revolt)fear=3
   return {attack,size,fear,revolt,due}
 }

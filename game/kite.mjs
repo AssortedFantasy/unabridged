@@ -481,6 +481,7 @@ const K=s=>s.split(' ').map(a=>'kite:'+a)
 const tests=[]
 export default {
   id:'kite',title:'The Weight of a Penny',
+  guide:{at:'sky',text:'Borrow a kite at Six o’Clock Pier, fly the post and search the clouds for a missing mint.'},
   places:{
     ...Object.fromEntries(Object.entries(ports).map(([id,[,,name,desc]])=>[id,{name,desc,links:[]} ])),
     kiteAir:{name:'The Wheel of Air',desc:'You ride astride a wooden spar. The whole country turns about a white column of rising cloud.'},
