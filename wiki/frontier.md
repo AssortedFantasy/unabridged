@@ -1,0 +1,92 @@
+# Plover Basin
+
+Cross the old lake bed from **the Pale Reach** (E1), **Kettle Country** (A5) or **the Sorrel Sea** (I5). Sixty-one hexes, called acres here, surround a lake that used to cover the entire region. The terrain, national seats, former owners, three ages of history and ten black posts vary by world. You can make a living in the basin, lead a company or found a nation.
+
+## Play
+
+Only **Call the roll** advances the armies, payroll, food cycle, water and council. It takes eight hours. Everything else costs ordinary time, so seasons and weather can still change between rolls. Leave from any acre to return to the entrance you used. From a border gate you can leave directly for the adjoining country.
+
+### A first settlement
+
+1. At the gate, open **Inspect acre** and put up the first hall. It comes with three families, a wall and two companies on the gate. You can begin on other free land instead.
+2. Gather once a roll per acre. Four cuts can strip soft ground to chalk. A Coppice restores the plot between cuts.
+3. In **Works**, build a road toward free neighbouring ground. Walk there from the main screen and settle it. A plot off the frontier costs extra cane.
+4. For food try Raised fields. Bare holdings already produce some grain. A Landing provides food when flooded and keeps the road open.
+5. In **Company** read the rival intentions, then call the roll. Check **Survey → Last roll** for the full report. Three holdings and five households let you found a nation in Council.
+
+Orders are spent on expansion, diplomacy, combat and construction. After the opening roll you get five plus bonuses from messengers, population and government. You can always work the supply yard in **Stores** for grain and silver. Exchange two silver for tools or a speaker to get building materials or voice.
+
+### Land and supplies
+
+Read a coordinate as letter then number. Moving east increases the letter. Southeast increases the number. Southwest decreases the letter and increases the number. The six neighbours of E5 are F5, E6, D6, D5, E4 and F4.
+
+**Survey** has map layers for flags, water, supply, threats and old sites. Select a row, then an acre, for its records. **Take the post** moves you between visited locations on the supply network. With Lore and sight at four you can survey outward from a known but unvisited plot.
+
+The road runs from your seat through free, friendly, associated or home ground. Siege and unbridged floods break supply. A road needs building only once for both directions. Move the seat to another Moot barn in Inspect acre.
+
+Each settlement feeds one grain per two families, rounded up, plus one per three garrison companies. Local granaries feed their own people first. Connected holdings share surplus above a reserve of two. Starvation costs trust and can displace families or thin the garrison. A settlement at zero trust can break away between sieges. Issue grain or call a parish meeting to recover. If you lose your last holding you can start again for free on common ground.
+
+### People and possessions
+
+Open **Households → Invite a settler** on land you hold. Three locals are available at once. A recorded deed in another adventure brings a letter of introduction from that part of the world. Guests cost a silver every fourth roll. Match the guest to a workplace for two rolls, then grant permanent tenure in their entry. A Song room retrains guests. A Charter house has six beds. Recall workers who flee when a town falls.
+
+**Stores** lets you give up one named item for local supplies, lend it to a settlement or make equipment for your pack. A loan produces a benefit every roll you hold the acre. Visit the same place to reclaim it, paying five silver if the flag changed. Worn equipment stays off the list.
+
+### Waterworks
+
+The eight-roll lake cycle is visible in Survey. Land below the water level floods. A bank or Stone garth adds one height. A causeway preserves supply. Wet conditions interfere with ordinary workshops unless you employ a lighterman.
+
+**Works → Waterworks** opens the channel network. Each gate and four inland springs can feed a cut. Choose a single direction per acre. Uphill connections take ore. Open the source after preparing the route. Wind and weather change between rolls, and spring output ranges from one in frost to five in a storm.
+
+All water moves one cut before local uses and overflow. Bare ground holds two. A closed gate stops discharge. A lock stores eight and releases at a chosen rate. Fit a mill, fields, cistern or trench at the destination. The Flow register controls owned gates at a distance.
+
+Any overflow floods an acre for the roll. Four excess measures can breach a wall, collapse mine galleries and cost you foreign trust. A battle sluice stores six for a single release. Buy a water right before running open channels into neutral territory. A war revokes the licence.
+
+### Border politics
+
+The four courts post their next moves in Company. **Embassies → Trade talks** shows reserves, contracts, crises and opportunities to divert enemy supplies. Each special move spends two reserves. The old seasonal right shown at a location can belong to a different court from the current flag.
+
+| Nation | Pressure | Counter |
+| --- | --- | --- |
+| Osel fishing houses | Boats can cross a wet intermediate acre and tear up causeways. | Block the crossing or dry the land. |
+| Patrol of Ten | Remounts let riders cross dry pasture or a through road in one march. | Break the road, block the crossing or flood the approach. |
+| Peat Diet | Paid miners tunnel across suitable ground and ignore up to two wall levels. | Seal the drift, interrupt pay or let water in. |
+| Convent of Ward | Can take in distressed towns under asylum law even at peace. | Guarantee sanctuary, employ a nurse or restore trust and tend the dead. |
+
+A personal gift opens an accord. Fulfil the speaker’s request for ongoing benefits, suspended in war. At three trust exchange road rights. At four, hold a local vote to transfer a neighbouring town, except a national seat. At six, with the accord complete, a nation founded and infamy below four, invite a friend into association. They stop expanding. At minus five trust a court at peace can declare war.
+
+### Sieges
+
+Recruit on friendly or home ground. Each three travelling companies cost one silver per roll, rounded up. Send foot to the garrison if you need them to stay. Move to the enemy town and invest it to commit the whole travelling company. The besiegers then eat grain. Leave without them or bring in reinforcements. Return once a roll to direct the assault.
+
+Read the defence and casualties before committing. A lead of four wins two breach steps. Mantlets improve attack and protect against sorties until used. Bowmen suffer in fog and high wind. Invest in a mine against a wall or use a battery to damage both defences and town. At a full breach you can accept surrender or loot. Withdrawal returns the surviving troops.
+
+On defence, match their strength, whittle down their power or cut off the source. A three-roll picket helps. Evacuate families and offer them new crofts elsewhere. After a battle, sift the ditch or record the dead. Earthworks remain on the map. Read local history in Inspect acre.
+
+## Connections
+
+All eighteen [callings](path.md) have a once-per-roll action in Stores. A Joiner builds roads without cane, for example. Digging and Craft can save lime. Wild and sail speed wet crossings. Warmth, rain gear, stealth and guard help on dangerous ground.
+
+[Smallbeer](vault.md) can send a gunsmith, [the drowned railway](deep.md) a digger and [the Parliament of Wicks](fen.md) a nurse. Your established characters stay in their home adventures. The new arrivals bring stories and trades.
+
+## Spoilers
+
+### National ambitions
+
+The Reed Parishes favour small farms and diplomacy. The March of Crows adds defence and orders. The Companies of Noon earn silver and lower the cost of local votes. The constitution is permanent. You can keep playing after any of these achievements.
+
+- Associate all four courts for the Assembly matrix.
+- Connect twelve acres and settle six permanent residents for the Road bailiff’s rig.
+- Hold all four original seats for the Four bars of office. The Council shows their coordinates.
+
+Old rights depend on the three ages present in your world. Open Council → Old rights to see the witnesses you need. Record testimony in Inspect acre. Resolve all three for the Ring of the long table.
+
+### A first canal
+
+On a fresh map try E1 → D2 → C3 → B4 → A5, subject to local claims and height. Set all four outlets and open the E1 spring. Keep each intermediate gate open and avoid consuming the entire flow before it reaches A5. A continuous packet needs four rolls. Water from one border gate reaching another earns thirty coin and a Flood chain.
+
+### Black posts
+
+Date a ruin for clues. Spend a clue in Inspect acre to locate a post. Solve the bells by pulling the first and third wires. The pelt follows the displayed order cyclically. Lift the boat weights left to right, left to middle, right to middle, left to right, middle to left, middle to right, left to right. Five complete damper cycles light the oven. It controls the whole lake.
+
+After hearing six witnesses, visit E5 and inspect the acre. Choose a higher lake, restored international trust or the Walking spring. Take the spring to Shingle Bay to heal and catch fish daily. Find all ten accounts for the Mere spur. Walk all sixty-one acres for the walking sheets.
