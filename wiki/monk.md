@@ -48,6 +48,14 @@ Offer passage at the long bench. **Use the carrier actions to advance the party.
 
 Bear together to limit strain, or run to save time. Running right after bearing adds less strain. Letting the passenger set the pace gives you more listening. A carrier’s wrap, a walking stick and extra stores are available from **Houses and supplies** at the bench.
 
+### The second shift
+
+After carrying three different households, ask **Who looks after them at home?** at the long bench. Each family needs one visit, another if you arrived late and another if they went unheard. Replaying a trip never erases that first visit.
+
+Pencil in the neighbour’s visit before scheduling your own for each of six shifts. You can both visit different households in the same shift. Your [past](path.md) affects when the neighbour can help. Your trade may free up time or let you build a seat that saves a visit. You can revise the rota until you choose how to pay for it.
+
+The paid option uses four stores and one coin from future fares for a relief shift on each trip. The exchange option adds two provisions to future trips. Visit the families afterwards wherever you first took them. A missed shift can cost a relative their job. Later help gives them a new arrangement, and previous passengers can help on the doorstep as other chairs pass.
+
 ## Connections
 
 - [Kettle Country smiths](fire.md) and travellers with Craft 4 can bring an extra prop to the coal ropeway. The [surveyor’s chain](atlas.md) quest or Wild 4 earns an extra bypass at the long horn.

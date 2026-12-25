@@ -69,3 +69,12 @@ tests.push(
  {name:'short chair and remote house',steps:[roadStart,'go:red','go:fell','go:woods','go:green',m('teacher meet1 hands show2 show0 show2 show2 show2 roadstyle1')],check:c=>c.f.line.staff[1].lesson===1}
 )
 
+const attend=i=>c=>{
+ const g=c.f.rota,r=g.visits[i]
+ return 'monk:'+(g.done[i]>=1+Number(!r.timely)+Number(!r.heard)?'skipvisit':'home'+i)
+}
+const mill=['path:past','path:pastmill','path:traincraft','path:takejoin']
+tests.push(
+  {name:'hear the households on the second shift',steps:[mill,longYear,m('linemap duty duty register secondshift cover'),attend(0),attend(2),attend(1),attend(0),attend(2),attend(1),m('agree0'),'go:red','go:fell','go:woods','go:green','monk:aftercare0','go:market','monk:aftercare2','go:pass','monk:aftercare1'],check:c=>c.done('monk:homeward')&&c.f.rota.out.every(n=>n===1)},
+  {name:'a late visit cannot undo a lost job',steps:[longYear,m('linemap duty duty register secondshift skipvisit skipvisit skipvisit skipvisit skipvisit skipvisit redo skipvisit agree1'),'go:red','go:fell','go:woods','go:green',m('aftercare0 newvisit0')],check:c=>c.f.rota.out[0]===3&&c.f.rota.done[0]===0}
+)

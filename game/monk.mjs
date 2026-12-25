@@ -15,6 +15,7 @@ import {restDefaults,restPlaces,restItems} from './monk/houses.mjs'
 import {bench,benchView,benchNote} from './monk/bench.mjs'
 
 import {roadBonus} from './monk/old.mjs'
+import {shiftDefaults} from './monk/shift.mjs'
 const places={...restPlaces,...chamber,...schoolPlaces,...roadPlaces,
   mkHall:{name:'The House of Weight',links:['red'],desc:'A long low house set on the lip of the great kettle. Steam beads on the iron shutters. In the yard a novice sweeps the same patch of earth with the wrong end of a broom.'},
   mkSteps:{name:'The leaning stair',links:['mkHall'],desc:'A hundredweight of chains and not a single nail. The steps rise in a shimmering arc from the meadows into low cloud. An abbot in a straw hat sits on the first one.'},
@@ -22,7 +23,7 @@ const places={...restPlaces,...chamber,...schoolPlaces,...roadPlaces,
   mkWheel:{name:'The chamber of glosses',links:['mkHall'],desc:'A single brass wheel takes up most of the floor. Sister Flint is making a rubbing. She holds the charcoal in the crook of her elbow.'},
   mkYard:{name:'The wrestling floor',links:['mkHall'],desc:'Three battered flagstones. Above the door someone has chalked the word PLEASE in letters you could read from the other side of the valley.'}
 }
-const init=()=>({...restDefaults(),...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
+const init=()=>({...shiftDefaults(),...restDefaults(),...weightDefaults(),...schoolDefaults(),...roadDefaults(),novice:false,depth:[0,0,0],eyes:[],texts:[],text:'',vow:'none',kept:[],game:null,won:{},page:'',tea:0})
 const intro='The novice sets the broom aside. You see now how she has used the handle to make a hole for every chestnut in the basket on her arm. “Take a cord if you want to stay. The three teachers are all awake for once.”'
 function practice(f) {
   return arts(f)+'\n'+vows[f.vow][0]+' • '+vows[f.vow][1]+(f.text?'\n“'+verses[f.text][0]+'.” '+verses[f.text][1]:'')
@@ -82,6 +83,7 @@ function journal(f) {
 }
 export default {
   id:'monk',title:'The House of Weight',init,tests,places,bonuses:roadBonus,
+  needs:['path'],
   guide:{at:'red',text:'Live at a monastery on the lip of a volcano, win a fight by changing a mind, and teach what you learn.'},
   items:{...restItems,...weightItems,...schoolItems,...skillItems,...roadItems},
   scene(c){

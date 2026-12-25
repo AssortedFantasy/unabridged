@@ -3,6 +3,7 @@ import {schools,found,stops,stopNames,recruits,chartered,keepers,wardens,local,l
 import {departures,trip,tripView,tripNote,varied} from './convoy.mjs'
 
 import {oldScene,oldBench,status,choiceLeft} from './old.mjs'
+import {shiftScene,offerShift,household,rotaNote} from './shift.mjs'
 const staffCard=(l,i)=>{
   const a=schools[i],p=l.staff[i]
   return a.name+' • '+(p.lesson<0?'meet in '+stopNames[a.at]:styles[p.lesson]+' • '+p.skill.join('/')+' • '+p.served.length+' trips • '+p.care+' care')+(l.lead===i?' • leads':'')
@@ -17,6 +18,7 @@ export function benchView(c){
     return [tripView(c),local].filter(Boolean).join('\n\n')
   }
   if(l.work)return tripNote(l)+' You can return to them by any route.'
+  if(l.mode==='rota')return shiftScene(f)
   const older=oldScene(c);if(older)return older
   if(l.mode==='map')return progress(l)+'\n\n'+map(l)+'\n\nAt any empty stop choose Open a rest house. Each site takes one permanent building. At three houses your letter will let you ride a relay between neighbours. The crew can use food, dry cloth and metal from your pack.'
   if(l.mode==='crew')return 'Root / Rain / Hollow\n'+schools.map((_,i)=>staffCard(l,i)).join('\n')+'\n\nFind the next carrier in person at the named stop. Take the same carrier on two different journeys to hear their plans.'
@@ -42,7 +44,7 @@ export function bench(c,add){
     return
   }
   if(c.at!=='mkLong'){
-    trip(c,add);local(c,add)
+    trip(c,add);local(c,add);household(c,add)
     return
   }
   if(l.work)return
@@ -59,6 +61,7 @@ export function bench(c,add){
     if(l.mode==='board')departures(c,add)
     return
   }
+  if(l.mode!=='future'&&offerShift(c,add))return
   if(oldBench(c,add))return
   for(const [k,label,hint] of [
     ['map','Houses and supplies','Check sites, cut gear or earn stores.'],['crew','The carriers','Find or choose a pupil.'],['board','Offer a passage','Choose a passenger and set out.']
@@ -71,6 +74,7 @@ export function benchNote(f){
   if(!l.begun)return f.scholar>=0?'Read a letter at the long bench.':''
   if(l.work)return tripNote(l)
   if(l.tryout)return 'Finish the lesson with '+schools[l.tryout.id].name+' in '+stopNames[schools[l.tryout.id].at]+'.'
+  if(rotaNote(f))return rotaNote(f)
   if(l.end)return ''
   return status(l)||'Long bench • '+progress(l)+'.'
 }

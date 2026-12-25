@@ -1,6 +1,7 @@
 import {weather} from '../weather/climate.mjs'
 import {styles} from './common.mjs'
 import {stops,stopNames,schools,keepers,chartered,usable,recruits,where,trail} from './houses.mjs'
+import {remember,settleIn} from './shift.mjs'
 
 const around=d=>[...trail(0,d===1?7:1,d),0]
 export const runs=[
@@ -108,12 +109,13 @@ function depart(c,i){
   l.stores-=stock
   l.opened=-1;l.mode=''
   l.work={id:i,runner:l.lead,path:a.path.slice(),index:0,strain:0,left:a.time+fast,belief:Math.min(2,p.care)+2*Number(l.lead===0&&p.life===0)+2*Number(l.end===3),
-    stores:stock+2+2*Number(l.lead===0&&p.life===1)+Number(c.f.rule==='pot')+Number(c.done('school:teacher')),last:-1,heavy:c.trait('guard')>=2,rested:[],met:-1,
+    stores:stock+2+2*Number(freeMeals(c))+2*Number(l.lead===0&&p.life===1)+Number(c.f.rule==='pot')+Number(c.done('school:teacher')),last:-1,heavy:c.trait('guard')>=2,rested:[],met:-1,
     boxes:a.cargo-Number(l.lead===2&&p.life===0),used:[],shelter:false,side:0,pathlog:[],acting:0}
   c.move('red')
   c.log(a.start+'\n\n'+schools[l.lead].name+' will take the front for '+steps+' stages. Use the carrier actions to move the passenger. A separate journey of your own leaves the chair exactly here.')
 }
 function peak(a,g){return g.belief>=a.voice&&g.left>=0}
+function freeMeals(c){return c.f.rota?.plan===1}
 function finish(c) {
   const f=c.f,l=f.line,g=l.work,a=runs[g.id],p=l.staff[g.runner],good=peak(a,g),timely=g.left>=0
   c.log((timely?a.on:a.late)+(g.belief>=a.voice?' '+a.close:' The passenger thanks you for the lift. You have had very little conversation.'))
@@ -128,9 +130,10 @@ function finish(c) {
   if(first)c.mark('stage'+g.id,'Kept the road for '+a.name)
   if(good)c.mark('care'+g.id,'Kept faith and time on '+a.name)
   if(g.id===4&&good)c.mark('hour','Won an hourly wage on the carrier road')
-  const pay=2+2*Number(l.end===2)+Number(good)*3+Number(c.done('monk:hour'))*2
+  const pay=2+2*Number(l.end===2)+Number(good)*3+Number(c.done('monk:hour'))*2-Number(f.rota?.plan===0)
   if(g.id!==5){c.give('coin',pay);l.stores+=good?3:1;c.log('Your share of the fare is '+pay+' coin. The rest goes into stores.')}
   const row={id:g.id,runner:g.runner,good,timely,heard:g.belief>=a.voice,decision:g.met}
+  remember(c,row)
   const old=l.report.findIndex(q=>q.id===g.id&&q.runner===g.runner)
   if(old===-1)l.report.push(row)
   else if(good||!l.report[old].good)l.report[old]=row
@@ -156,6 +159,11 @@ export function tripView(c){
 }
 function pause(c,g,p,add){
   const l=c.f.line,i=take(l,0),built=l.found[i]!==-1
+  settleIn(c,add,g)
+  if(c.f.rota?.plan===0&&!g.volunteer)add('homehelp','Send for a paid visitor',{hours:0,group:'Roadside',hint:'Once per trip. Clear all strain and gain one time.'},()=>{
+    g.volunteer=true;g.strain=0;g.left++
+    c.log('A visitor steps in for the next stretch without waking the passenger. You walk alongside, keeping your hands out of the way.')
+  })
   const delay=built||g.runner===1&&p.life===0?1:Math.max(2,4-Number(c.rank('craft')>=3)-Number(c.trait('warmth')>=1))
   if(g.strain)add('pause','Set down the chair',{hours:delay,group:'Roadside',hint:'Clear all strain. Lose '+delay+' time. Houses and warm equipment help.'},()=>{
     g.strain=0;g.left-=delay;g.last=-1
