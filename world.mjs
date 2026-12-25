@@ -11,7 +11,7 @@ const modules = await Promise.all(files.map(async k=>{
     return m
   } catch(e) {
     if (!focused || k==='core.mjs' || process.argv.includes(k.slice(0,-4))) throw new Error(k+' — '+e.message,{cause:e})
-    console.warn('Skipped unfinished '+k)
+    if (process.argv.includes('--trace')) console.warn('Skipped unfinished '+k)
   }
 }))
 export default modules.filter(Boolean)

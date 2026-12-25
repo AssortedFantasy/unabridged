@@ -7,7 +7,9 @@ node check.mjs --explore [--seed 42] [go:green go:market buy:oil ...]
 Loads the entire world by default. Filters select the replays to run.
   --only        Load core, atlas, named modules and their declared dependencies
   --needs a,b   Include extra modules with --only (also works with --explore)
-  --brief       Omit coverage summary and lists of modules without tests
+  --summary     Print counts instead of staying silent on success
+  --brief       Print only replay and step counts
+  --state       Include the full save with --explore
   --timing      Print module count and elapsed time for setup and play
   --test NAME   Match a test name exactly
   --trace       Show action IDs, time, inventory and latest log entry
@@ -110,7 +112,7 @@ function explore(game, steps, options) {
   if (!Number.isSafeInteger(seed)) throw Error('Expected integer seed')
   const { state, view, error, step, action } = replay(game, 'core', { seed, steps }, options)
   if (state && view) {
-    console.log(game.save(state))
+    console.log(options.state ? game.save(state) : summary(state))
     console.log([view.name, view.desc, ...view.scene].join('\n'))
     for (const a of view.actions) {
       console.log(`${a.id}  ${a.label}${a.disabled ? ' [' + a.disabled + ']' : ''}`)
@@ -144,6 +146,7 @@ async function main() {
       seed: { type: 'string' }, test: { type: 'string' },
       only: { type: 'boolean' }, needs: { type: 'string' },
       brief: { type: 'boolean' }, timing: { type: 'boolean' },
+      summary: { type: 'boolean' }, state: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   })
@@ -190,19 +193,20 @@ async function main() {
       failures.get(reason).count++
     }
   }
-  for (const [message, { count, example }] of failures) {
-    console.error(`FAIL ×${count} ${message}\n  ${example}`)
+  for (const [message, { count, example }] of [...failures].slice(0,options.trace?Infinity:4)) {
+    console.error(`FAIL ×${count} ${message.slice(0,240)}\n  ${example}`)
   }
-  if (!options.brief && untested.length) console.log('No replays: ' + untested.join(' '))
+  if (!options.trace && failures.size>4) console.error('Additional failure groups: '+(failures.size-4))
+  if ((options.summary || options.coverage) && untested.length) console.log('No replays: ' + untested.join(' '))
   if (!count) throw Error('No matching replays')
   const timings = options.timing
     ? ` ${modules.length} modules, ${Math.round(ready - start)} ms setup, ${Math.round(performance.now() - ready)} ms play.` : ''
-  console.log(`${options.only ? 'Subset: ' : ''}${count - failed}/${count} passed, ${steps} steps.` + timings)
-  if (!options.brief || options.coverage) report(game, stats, options.coverage)
+  if (options.summary || options.brief || options.timing || options.coverage) console.log(`${options.only ? 'Subset: ' : ''}${count - failed}/${count} passed, ${steps} steps.` + timings)
+  if (options.summary || options.coverage) report(game, stats, options.coverage)
   if (failed) process.exitCode = 1
 }
 
 if (import.meta.main) main().catch(error => {
-  console.error(error.stack ?? error)
+  console.error(process.argv.includes('--trace') ? error.stack : error.message)
   process.exitCode = 1
 })

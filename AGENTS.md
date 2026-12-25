@@ -31,3 +31,5 @@ Decide early how you'll know that players can reach the content and that their s
 - Build fast scripts that answer useful questions in very few tokens. Summarize coverage and failures, group repeated problems by cause and give just enough detail to reproduce them. Keep verbose traces available on demand.
 
 Pay attention to both input and output tokens, context limits and time spent waiting. If agents keep reading huge logs, repeating manual checks or waiting on builds, fix that bottleneck. Put the savings straight back into the game.
+
+**Tests should be silent on success.** Use the exit code. Put counts, coverage, timing, traces and state dumps behind explicit options. Keep all automated output small by default. Group repeated failures, bound the output and give a short reproduction command. Inspect a specific failing step instead of printing whole playthroughs. During development use `node check.mjs yourid --only` and reserve whole-world checks for integration. Spend the bulk of the budget on ambitious playable content.
