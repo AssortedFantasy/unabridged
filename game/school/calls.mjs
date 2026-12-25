@@ -44,12 +44,17 @@ function maxHours(c,w){
   return 7+Number(y.room.includes(3))+Number(y.mentor===1)-exposure(c,w)
 }
 const subsidy=y=>y.charter==='college'?2:0
+function bill(y,b,g){
+  const grade=enough(g,b,true)?2:enough(g,b,false)?1:0
+  const union=y.charter==='tenants',wages=g.team.length
+  const rent=union&&!grade?0:2
+  const fee=grade?(grade===2?8:6)+2*Number(y.room.includes(2))+2*Number(union):union?wages:2
+  const delta=fee-rent-wages-subsidy(y)
+  return {grade,delta,text:'Fee '+fee+' − rent '+rent+' − wages '+wages+(subsidy(y)?' − college 2':'')+' = '+delta+' school coin.'}
+}
 function close(c,b,g) {
-  const y=c.f.yard,done=enough(g,b,false),full=done&&enough(g,b,true)
-  const n=full?2:done?1:0
+  const y=c.f.yard,{grade:n,delta,text}=bill(y,b,g),done=n>0,full=n===2
   const fresh=!y.book.some(r=>r.id===g.id)
-  const pay=(n===2?8:n===1?6:2)+2*Number(y.room.includes(2))+Number(y.charter==='tenants'&&done)*2
-  const delta=pay-2-g.team.length-subsidy(y)
   y.balance+=delta
   c.log([b.lost,b.basic,b.saved][n])
   if(done&&fresh)y.petition+=n
@@ -64,9 +69,11 @@ function close(c,b,g) {
       if(full)earn(y,i,1)
     } else c.log(names[i]+' was present but did no work. No reference.')
   })
-  y.book.push({id:g.id,grade:n,team:g.team.slice()})
+  // The receipt follows the people who did the work, even if an idle
+  // classmate later receives an appointment.
+  y.book.push({id:g.id,grade:n,team:g.team.slice(),workers:g.team.filter(i=>g.talent[i]!==undefined)})
   y.lesson=null;y.planned=-1;yardMenu(y)
-  c.log('After rent and wages • '+(delta>0?'+':'')+delta+' school coin. Cash '+y.balance+'.'+(y.balance<0?' Clear the arrears before another call. Take paid shifts at the desk.':''))
+  c.log(text+' Cash '+y.balance+'.'+(y.balance<0?' Clear the arrears before another call. Take paid shifts at the desk.':''))
   if(full&&fresh)c.mark('voice'+g.id,'Honoured '+b.person+'’s private request')
   if(y.book.length===3)c.log('People are asking what became of the first students. When you have appointed at least two, there will be letters.')
 }
@@ -83,11 +90,11 @@ export function callsScene(c){
   const f=c.f,y=f.yard,g=y.lesson
   if(g){
     const b=calls[g.id],r=diff(g,b)
-    return b.name+' • '+teamLabel(g)+' • '+g.time+' hours left\n'+b.starter+'\n'+b.person+' • '+b.wish+'\n\nDone • '+need(g.net)+'\nMinimum • '+need(b.need)+'\nWith the request • '+need(required(b,true))+'\n\n'+(enough(g,b,true)?'All requests met.':enough(g,b,false)?'The basic job is done. Still needed • '+need(r):'Reach the minimum in all three trades.')+' Each student can try each trade once. Their first trade goes on their reference. A demonstration is quicker, but students must work to earn credit.'
+    return b.name+' • '+teamLabel(g)+' • '+g.time+' hours left\n'+b.starter+'\n'+b.person+' • '+b.wish+'\n\nDone • '+need(g.net)+'\nMinimum • '+need(b.need)+'\nWith the request • '+need(required(b,true))+'\n\n'+(enough(g,b,true)?'All requests met.':enough(g,b,false)?'The basic job is done. Still needed • '+need(r):'Reach the minimum in all three trades.')+' Each student can try each trade once. At least one pupil must work to file.\n'+g.team.map(i=>names[i]+' • '+(g.talent[i]===undefined?'idle':y.people[i].worked.includes(g.id)?'returning worker':'reference in '+trades[g.talent[i]])).join(' / ')
   }
   if(y.planned===-1){
     const w=weatherAt(c)
-    return 'Staff two people at most. They earn one coin each. Room rent is two. '+(subsidy(y)?'College share two. ':'')+'Base fees 2, 6 or 8 depending on the result. Assign enough work before closing.\n\nLorn • '+w.kind+', '+w.temp+' °C. '+maxHours(c,w)+' case hours.'+(exposure(c,w)?' Lost time in bad weather. Wear rain or warmth gear or improve the rooms.':'')+'\n\nCases may be repeated for other pupils. Only new cases build public trust.'
+    return 'Staff two people at most. They earn one coin each. Room rent is two. '+(subsidy(y)?'College share two. ':'')+(y.charter==='tenants'?'Union fees 8 or 10. On failure the union waives rent and covers wages.':'Base fees 2, 6 or 8 depending on the result.')+'\n\nLorn • '+w.kind+', '+w.temp+' °C. '+maxHours(c,w)+' case hours.'+(exposure(c,w)?' Lost time in bad weather. Wear rain or warmth gear or improve the rooms.':'')+'\n\nCases may be repeated for other pupils. Only new cases build public trust.'
   }
   const b=calls[y.planned]
   return b.starter+'\n'+b.wish+'\n\nMinimum • '+need(b.need)+'\nWith the request • '+need(required(b,true))+'\n\nChoose one or two people. '+y.work.map(i=>names[i]).join(', ')+'. Each worker may try each trade once.'
@@ -127,7 +134,7 @@ export function cases(c,add) {
         const key='job'+i+k
         if(g.used.includes(key))return
         const amount=worth(c,p,k,b)
-        add('yard'+key,names[i]+' • '+t+' +'+amount,{hours:1,group:'On the job',hint:(g.talent[i]===undefined?'Their reference will be in '+t+'. ':'')+'One case hour.'},()=>{
+        add('yard'+key,names[i]+' • '+t+' +'+amount,{hours:1,group:'On the job',hint:(g.talent[i]===undefined&&!p.worked.includes(g.id)?'Their reference will be in '+t+'. ':'')+'One case hour.'},()=>{
           g.used.push(key);g.talent[i]??=k;work(c,g,amount,k,1)
           c.log(names[i]+' • '+b.lines[k])
         })
@@ -147,6 +154,14 @@ export function cases(c,add) {
       })
     }
   }
-  add('endwork','File the account',{group:'Close the case',hours:0,hint:enough(g,b,true)?'Full fee.':enough(g,b,false)?'Basic job done. Leaves the private request unmet.':'Unresolved. Workers still get paid.'},()=>close(c,b,g))
+  if(!g.team.some(i=>g.talent[i]!==undefined)){
+    add('cancelwork','Send the class home',{group:'Close the case',hours:0,hint:'Pay '+g.team.length+' in wages. No filing, fee or references. Supplies already used are spent.'},()=>{
+      y.balance-=g.team.length
+      y.lesson=null;y.planned=-1;yardMenu(y)
+      c.log('The pupils sign for their wages. A thumbprint on an empty sheet where the client’s name would go. The file goes back on the shelf. Cash '+y.balance+'.')
+    })
+    return
+  }
+  add('endwork','File the account',{group:'Close the case',hours:0,hint:(enough(g,b,true)?'All requests met.':enough(g,b,false)?'Basic job done. Leaves the private request unmet.':'Unresolved.')+' '+bill(y,b,g).text},()=>close(c,b,g))
 }
 

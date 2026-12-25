@@ -46,11 +46,13 @@ After graduation, go to the Free City of Lorn and enter **Pear Court**. Choose a
 | Bram | Twelve Towers | Release | Ninth Borough |
 | Isel | Red Cantons | Kitchen | Yearwood |
 
-Offer time for trust or pay for a head start in a trade. Send one or two pupils on a call. Each can work once in each trade. Their **first** task earns a level and a reference when they first work that case, even if it goes badly. An idle team member earns wages but no reference. Meet the minimum in all three trades for the basic fee or satisfy the private request for better pay and trust.
+Offer time for trust or pay for a head start in a trade. Send one or two pupils on a call. Each can work once in each trade. Their **first** task earns a level and a reference when they first work that case, even if it goes badly. An idle team member earns wages but no reference. At least one pupil must work to file the account. Otherwise you can send the class home for the cost of wages. Meet the minimum in all three trades for the basic fee or satisfy the private request for better pay and trust.
 
 You can demonstrate each trade once per call. Guile and sight help Release, Craft and focus help Kitchen, Heart and speech help Witness. Following a demonstration with the same trade earns an extra point. Supplying a material costs no case hours. Time away from a case is safe.
 
-Weather matters at the start of a call. Wear protection against rain and frost or improve the windows and cupboard. Friends at 3 friendship can visit as teachers. If you're short of school money, work the night counter under **Money and staff**. Rent is two coin, plus one per worker and any college remittance. Fees before bonuses are 2, 6 or 8.
+Weather matters at the start of a call. Wear protection against rain and frost or improve the windows and cupboard. Friends at 3 friendship can visit as teachers. If you're short of school money, work the night counter under **Money and staff**.
+
+Rent is two coin, plus one per worker and any college remittance. Fees before bonuses are 2, 6 or 8. The printing bench and tenant union each add two coin on successful jobs. On unresolved calls the union waives rent and reimburses wages instead of paying a fee. Check **File the account** for the net result before you commit.
 
 Give a pupil two references from distinct cases, then see them in **Pupils and appointments**. Extra time together can raise trust to 3. Check the register before ending the class.
 

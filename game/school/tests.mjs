@@ -69,6 +69,9 @@ export const deskYear=[twoHands,
   sc('yardenroll staff0 career0 register staff1 career1 office')
 ]
 tests.push(
+  {name:'the unsigned wages sheet',steps:[twoHands,sc('yardrooms build2 fit office yardjobs filework0 signon0 beginwork teach0 cancelwork')],check:c=>c.f.yard.balance===1&&!c.f.yard.book.length&&!c.f.yard.lesson&&!c.f.yard.people[0].worked.length},
+  {name:'the union pays for a failed call',steps:[twoHands,sc('yardrooms build2 fit office'),service(0,'yardjob11')],check:c=>c.f.yard.balance===2&&!c.f.yard.book[0].grade&&c.f.yard.book[0].workers.join()==='1'},
+  {name:'an idle witness',steps:[twoHands,service(0,'yardjob11'),deskYear.slice(1),sc('years later receipt')],check:c=>c.f.redress.worker===1&&c.f.redress.id===0&&c.f.redress.grade===0},
   {name:'an education on the fourth stair',steps:deskYear,check:c=>c.f.yard.people[1].job===2&&c.f.yard.book.every(r=>r.grade===2)&&c.done('school:teacher')},
   {name:'weatherproof rooms and kit',steps:[license,sc('leasecollege yarddesk shift subscribe office'),'go:free','go:quay','go:market','buy:wood','go:quay','go:free','go:scYard',sc('yardrooms build0 fitwood build2 fit office'),'wear:scPin'],check:c=>c.wears('scPin')&&c.f.yard.room.length===3}
 )

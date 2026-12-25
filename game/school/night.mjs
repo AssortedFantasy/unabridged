@@ -27,7 +27,7 @@ export const nightDefaults=()=>({
 export const trades=['Release','Kitchen','Witness']
 export const skills=['guile','craft','heart']
 export const contracts={
-  tenants:['Tenant union','Start with 7 coin. Each successful petition earns two more. No rent on failed calls.','A row of women in long aprons comes to hear you out. The first wants to know what you intend to do about the smell from the drain. By the time you answer the last question the keys are in your hand.'],
+  tenants:['Tenant union','Start with 7 coin. Each successful petition earns two more. On unresolved calls the union covers wages and waives rent.','A row of women in long aprons comes to hear you out. The first wants to know what you intend to do about the smell from the drain. By the time you answer the last question the keys are in your hand.'],
   college:['College branch','Start with 13 coin and a furnished kitchen. Remit two coin per case to the college.','The man with the duelling scars has put on weight. He taps the line about the remittance twice with his pen before letting you sign. On the way out he sends a barrow of kitchen implements round at his own expense.'],
   shares:['Worker shares','Start with 5 coin. Each new worker brings a share worth four. They expect a say in the school.','The first contract takes most of an afternoon. Typeset, it runs to a single sentence. Any person who works here may stop a vote and have it taken again in the morning.']
 }
@@ -181,7 +181,7 @@ export const exposure=(c,w=weatherAt(c))=>{
 export const works=[
   ['Sash windows','Keep rain out of case work and lectures.',['wood','glass','cloth'],3],
   ['Hot cupboard','No frost penalties. One extra point of Kitchen work.',['metal','brick','stone','wood'],4],
-  ['Printing bench','Two more coin per completed case.',['tool','paper','iron','ink'],5],
+  ['Printing bench','Two more coin per successful case.',['tool','paper','iron','ink'],5],
   ['Street door','One more hour on every case.',['metal','wood','cloth'],6]
 ]
 export const material=(c,tags)=>[...new Set(tags.flatMap(k=>c.tagged(k)))].filter(k=>!c.wears(k)&&!c.item(k).slot&&k!=='key'&&k!=='coin')

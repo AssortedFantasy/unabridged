@@ -103,10 +103,10 @@ const seen=d=>d.seen
 const strong=d=>d.private&&d.proof&&options(d)
 const key='scYard'
 function begin(c,r) {
-  const y=c.f.yard,a=files[r.id],w=r.team.find(i=>y.people[i].job)??r.team[0]
+  const y=c.f.yard,a=files[r.id],workers=r.workers??r.team,w=workers.find(i=>y.people[i].job)??workers[0]
   c.f.redress={id:r.id,grade:r.grade,worker:w,place:'family',stage:0,private:false,proof:false,split:false,promised:false,
     used:[],hours:0,kind:'',record:'',decision:'',ready:0,seen:false,admit:false}
-  c.log('“Dear '+c.name+',\n\nYou may not remember me. I remember the name on your receipt. Please come and get it. I don’t want it in the house.”\n\n'+a.person+' • '+c.place(a.at).name+'.\n\nYou find '+student(c.f.redress)+'’s first reference stapled to the duplicate. An office has asked to see the entire file.')
+  c.log('“Dear '+c.name+',\n\nYou may not remember me. I remember the name on your receipt. Please come and get it. I don’t want it in the house.”\n\n'+a.person+' • '+c.place(a.at).name+'.\n\nYou find '+student(c.f.redress)+'’s reference for this call stapled to the duplicate. An office has asked to see the entire file.')
 }
 function door(c,d){
   const o=welcome[c.past]||['Someone comes to the door twice, once to look and once to make sure the latch is set. Finally there is a scraping of chairs and they let you in.','They will tell you the story themselves.',0,0]
