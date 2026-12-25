@@ -1,12 +1,12 @@
-import {relay,give,summary,title} from './roads.mjs'
+import {all,relay,give,summary,title} from './roads.mjs'
 const items={
-  msgSheet:['Bank paper','A sheaf of cream rag paper broad enough for a deed, thin enough to post.','paper fiber material',2],
+  msgSheet:['Bank paper','A sheaf of cream rag paper broad enough for a deed, thin enough to post.','paper material',2],
   msgWafer:['Sealing wafer','A red gum disc between two tissue leaves. Send a reply by express or save stamps at the Post of the Banks.','wax resin material red',2],
   msgThread:['Bag twine','A little card of tightly twisted cord for binding the foot of a mail bag.','fiber yarn thread',2],
   msgCanvas:['Waxed canvas','The colour of middling tea. Water runs off it in large separate drops.','canvas textile cloth waterproof material',5],
   msgSand:['Pounce','Finely ground powder in a horn shaker. Saves the wet ink from a heavy hand.','powder mineral abrasive',2],
   msgBlack:['Lamp soot','Fine black collected on the cold side of a brass plate.','black pigment dye charcoal powder',2],
-  msgWaybill:['Carriage warrant','Entitles you to a paid basic parcel from Nan, or the services of an express runner.','paper voucher',5],
+  msgWaybill:['Carriage warrant','Covers a mail order with a base price up to 5 coin, or the services of an express runner.','paper voucher',5],
   msgSeat:['Road voucher','One ride under cover between adjacent post stops. Free and instant, even in a storm.','paper voucher',5],
   msgGlaze:['Letter glass','A thumbnail of clear rock on a reading card. A lettered gift from the school.','crystal glass lens',5],
   msgBag:['Rocking panniers','Two light baskets on a flexible yoke. Three more places for hand deliveries.','wood textile gear',14,'back',{haul:2,mail:1}],
@@ -133,5 +133,4 @@ export function bench(c,add,show) {
     c.log(c.pick(['An old man wants you to listen while he reads his letter. His daughter will tell at once if the words are not his own.','The queue parts for a girl carrying a wax seal on a saucer. Two people walk her home.','A boy has come to post the names of all the families on the lane to the king. You make quite sure he hasn’t left anybody off.']))
   })
 }
-import {all} from './roads.mjs'
 export const allRelays=c=>all.filter(k=>relay(c,k)).length

@@ -70,6 +70,10 @@ export function windowPage(c,add) {
   const f=c.f
   if(f.page!=='counter')return
   const group='Stamps'
+  if(c.state.bag.msgWafer)add('gum','Sell a sealing wafer for 5 stamps',{group,hours:0,cost:{msgWafer:1}},()=>{
+    f.cash+=5
+    c.log('The gum takes well even on a letter still wet from the crossing.')
+  })
   for(const n of [1,5]) {
     add('more'+n,'Buy '+n*2+' stamps',{group,hours:0,cost:{coin:n}},()=>{
       f.cash+=n*2;c.log('Orla wets her thumb to count them out.')

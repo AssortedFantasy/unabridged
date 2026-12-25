@@ -96,9 +96,9 @@ export function tradePage(c,add,show) {
   if(f.bags.some(t=>t.key==='x'+k))return
   for(const [s,t,goods] of [[a,b,x],[b,a,y]]) {
     add('trade'+s,'Start the parcel at '+ports[towns[s]],{group:'Exchanges',hours:0,
-      hint:'2 spaces to '+ports[towns[t]]+'. Earn 3 '+goods+' plus 1 '+(s===a?y:x)+'. Once per exchange per dispatch.'},()=>{
+      hint:(f.shift==='table'?'1 space':'2 spaces')+' to '+ports[towns[t]]+'. Earn 3 '+goods+' plus 1 '+(s===a?y:x)+'. Once per exchange per dispatch.'},()=>{
       f.bags.push({key:'x'+k,kind:'trade',pair:k,title,a:towns[s],b:towns[t],w:2,goods:{[goods]:3,[s===a?y:x]:1}})
-      show('sort','Both parties trust the post. The parcel will need two places on every road.')
+      show('sort','Both parties trust the post. '+(f.shift==='table'?'Mere’s helpers pack it down to a single place.':'The parcel will need two places on every road.'))
     })
   }
 }

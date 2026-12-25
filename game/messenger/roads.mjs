@@ -115,6 +115,5 @@ export function moveMail(c,back) {
       if(!b.due&&canCall(b))returned++
     }
   }
-  c.f.mail=c.f.mail.filter(b=>!b.spent)
   if(returned)c.log('Mainland post · '+returned+(returned===1?' bag is':' bags are')+' ready. Open the post book at a public stop to collect or forward.')
 }

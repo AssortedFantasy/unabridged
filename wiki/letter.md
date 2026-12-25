@@ -44,6 +44,21 @@ In **Roads and runners**, post a runner to make a link take one bell and add a s
 
 Headwind slows sails, mud slows carts and frost slows foot traffic. Each adds two bells. Runners and express links ignore the delay. If you're broke, go to **Counter and mainland post** and address letters for customers. Two hours earn five stamps.
 
+## Training the staff
+
+Choose **Teach the post staff** at the office desk. Training takes two hours once per method. Switch freely between departures. Only one method is active at a time.
+
+| Teacher | Training requirement | Working rule |
+| --- | --- | --- |
+| Leva | Lore + reading 4, bank paper or ink | Private letters and parcels pay 4 stamps each |
+| Mere | Heart + speech 4, bread | Trade parcels take just one space |
+| Sal | Craft + haul 4, two wood | The first link of each main road gains a space |
+| Don | Wild + sight 4, oil | No weather delays |
+| Han | Guile + stealth 3, cloth | A posted runner adds two spaces |
+| Neri | Heart + speed 6, rope | Carriers return two hours earlier |
+
+Five hand deliveries in [the mainland post](messenger.md), carrying the [scarlet satchel](road.md) or running a mail coach qualifies you for Neri's method without the rank or rope. A mainland sealing wafer sells for five stamps at the counter.
+
 ## Friends, parcels and counters
 
 After replying to two people, open the **Address book and exchanges** and introduce them. The note travels from one home to the other. When it arrives, read their exchange and try a two-space trade. The starting household supplies three items, the other supplies one. Start at the other end to reverse the quantities.
@@ -51,6 +66,8 @@ After replying to two people, open the **Address book and exchanges** and introd
 You can also ask an individual friend for a parcel once per dispatch for two stamps. Their most frequent kind of advice determines what they send. Your latest reply breaks a tie. The address book lists both possibilities.
 
 Mainland counters are separate from island roads. Check the counter book for supplies, then visit each place in person. A few adventures can cover opening costs. For example, [the Survey](atlas.md) helps at Orr Ferry and [Brackenford's oak door](core.md) can help on the green or in Hartwood. Four counters support another island runner.
+
+Each open counter also serves as a relay for [mainland mail](messenger.md). Equip the Six-hand route book to carry two more spaces of hand post or the Carrier’s dial to send express mail for free. Their original benefits still work from your Pack.
 
 **Take the travelling sheet** before leaving on a round. Take each counter's mark with its own action. Return to the office after four to eight marks for two coin and two stamps per stop. There's no time limit for ordinary pay.
 

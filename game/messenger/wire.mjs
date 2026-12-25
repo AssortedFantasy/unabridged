@@ -1,6 +1,6 @@
 import {weather} from '../weather/climate.mjs'
-import {districts,send,depart,route,summary,title,onDay,give} from './roads.mjs'
-import {voice,read,fast} from './bench.mjs'
+import {districts,send,depart,route,summary,title,onDay} from './roads.mjs'
+import {read,fast} from './bench.mjs'
 
 // A report both sends the local bulletin outward and commissions news from
 // the far stop. The recipient can send a second bag in response to an appeal.
@@ -84,11 +84,11 @@ export function report(c,b,h) {
   depart(c,b,b.dst,b.returnTo,h,b.swift)
 }
 export function clipping(c,b) {
-  c.f.clippings[b.src]={text:b.text,trouble:b.trouble,until:b.until,used:false}
-  c.f.source=b.src
+  c.f.clippings[b.place]={text:b.text,trouble:b.trouble,until:b.until,used:false}
+  c.f.source=b.place
   c.f.page='clip'
   c.xp('lore')
-  c.log('You unpin the local copy. The other copy is up at '+title(c,b.src)+'.')
+  c.log('You unpin the local copy. The other copy is up at '+title(c,b.place)+'.')
 }
 function projection(c,k){
   if(!c.trait('weather')&&!c.done('weather:network')&&read(c)<3)return ''

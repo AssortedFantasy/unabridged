@@ -4,7 +4,7 @@ import {answer} from './tides.mjs'
 import {addPair,award,list} from './pairs.mjs'
 
 function income(t) {return t.reduce((n,b)=>n+b.pay,0)}
-export const duration=f=>f.home[2]?4:6
+export const duration=f=>(f.home[2]?4:6)-(f.shift==='pace'?2:0)
 const trialOK=t=>t.some(b=>b.kind==='test')&&t.filter(b=>b.kind==='test').every(b=>b.trip&&b.trip.time<=b.max)
 
 function finishTrial(c) {
@@ -54,7 +54,7 @@ export function arrive(c) {
   f.run++
   f.due=0;f.flight=[];f.first='';f.hold=[];f.priority=[];f.sheet=0
 }
-const head=(f)=>'Tide '+(f.run+1)+' · '+forecast(f)+' · next '+forecast({run:f.run+1})+' · '+f.cash+' stamps · '+f.crew.length+'/'+f.runners+' runners posted.'
+const head=(f)=>'Tide '+(f.run+1)+' · '+forecast(f)+' · next '+forecast({...f,run:f.run+1})+' · '+f.cash+' stamps · '+f.crew.length+'/'+f.runners+' runners posted.'
 const summary=(f,t)=>t.filter(b=>b.trip).length+'/'+t.length+' can go · '+income(t)+' stamps'+(f.trial<0?'':trialOK(t)?' · Commission ready (+8)':' · Commission misses')+'.'
 export function glance(f) {
   const t=plan(f)

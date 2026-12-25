@@ -2,6 +2,9 @@
 // route score. Actual hours govern only the committed dispatch and mainland round.
 // Permanent hooks letter:years (letterGlass), whole, web (letterBook), mesh,
 // clock (letterDial), theo, answer, fund (letterSeal), bench, counters, gold.
+// School shift changes routing until switched. Messenger reads posts for
+// mainland relays; its five deliveries count as practical short-round training.
+import {current,schoolText,school} from './letter/school.mjs'
 // Hands owns the prose. Tides owns island years, lines the graph, sort the
 // dispatch and tick, pairs the trades, box the file, counters the mainland.
 import {lines,controls,rounds,years} from './letter/lines.mjs'
@@ -18,7 +21,7 @@ const init=()=>({
   era:0,answers:years.map(()=>Array(6).fill(0)),home:years.map(()=>false),outcomes:[],closed:false,volume:0,who:0,
   pairs:[],pickPair:0,given:Array(6).fill(-1),fullRun:-1,
   found:0,file:0,sent:-1,estate:'',orlaEnd:false,
-  posts:[],calls:[],round:-1,paper:0
+  posts:[],calls:[],round:-1,paper:0,shift:'regular',training:['regular']
 })
 const status=f=>f.closed?'All six volumes closed.':('Island year '+years[f.era]+' · '+rounds(f)+'/6 answered.')
 function scene(c) {
@@ -27,6 +30,7 @@ function scene(c) {
   if(f.due)return 'The bag is out. '+(f.due-c.hour)+' hours until the return. Orla will take delivery if you are away.'
   if(f.page==='desk')return status(f)+' '+f.bags.length+' in the tray · '+f.total+' delivered.\n\n'+glance(f)
   if(f.page==='counter')return windowText(c)
+  if(f.page==='school')return schoolText(f)
   return tides(f)||boxScene(f)||sortScene(f)
 }
 
@@ -68,6 +72,7 @@ function actions(c,add) {
     tab('web','Address book and exchanges',f.pairs.length+' of 15 pairs introduced.','The backs of old envelopes, sorted by house.')
     tab('shelf','Read the archive',f.closed?'The six lives and the old letters.':'Revisit letters and earlier tides.','The shelves behind you smell faintly of the people who last used them.')
     tab('primer','How the post works','Letters, clocks and a first dispatch.','Orla looks over your shoulder.')
+    tab('school','Teach the post staff',current(f)+'. Train runners and change working rules.','Orla takes down six letters of instruction.')
     if(f.last)add('last','Last dispatch',{group:'Office',hours:0},()=>c.log(f.last))
   } else {
     tab('desk','Back to the office desk','','You lay the current book to one side.','Desk')
@@ -76,6 +81,7 @@ function actions(c,add) {
   boxActions(c,add,show)
   pairsPage(c,add,show)
   tradePage(c,add,show)
+  school(c,add)
   windowPage(c,add)
   controls(c,add,show)
   sortControls(c,add,show)
@@ -93,10 +99,10 @@ export default {
   guide:{at:'ink',text:'Open the old post office. Lay out island routes, write to six households over thirty-nine years and trace the schoolboy who stopped answering.'},
   places:{letterHall:{name:'The pier post office',links:[],desc:'Bag hooks on a long wall, each with a number burned into the wood above it. Behind the pigeonholes a chink of moving green water.'}},
   items:{
-    letterSeal:{name:'Harbour school seal',desc:'Draw two free ink once a day at Twelve Towers.'},
-    letterGlass:{name:'Empty tide glass',desc:'Thirty-nine years of sand have run through it. The six lives can be read in the post office archive.'},
-    letterBook:{name:'Six-hand route book',desc:'Collect six friends’ gifts for six stamps at an open mainland counter, once per dispatch.'},
-    letterDial:{name:'Carrier’s dial',desc:'The cart between a mainland counter and the Desk travels free and instantly.'}
+    letterSeal:{name:'Harbour school seal',tags:'brass metal seal',slot:'tool',traits:{scribe:1,speech:1},value:18,desc:'Draw two free ink once a day at Twelve Towers. Wear it for an extra reading point at the mainland post.'},
+    letterGlass:{name:'Empty tide glass',tags:'glass time',slot:'charm',traits:{focus:2,sight:1},value:20,desc:'Thirty-nine years of sand have run through it. The six lives can be read in the post office archive.'},
+    letterBook:{name:'Six-hand route book',tags:'paper book map',slot:'tool',traits:{heart:1,mail:2},value:22,desc:'Collect six friends’ gifts for six stamps at an open mainland counter, once per dispatch. Equip for two more hand post spaces.'},
+    letterDial:{name:'Carrier’s dial',tags:'clock bronze metal',slot:'offhand',traits:{speed:1,signal:1},value:26,desc:'The cart between a mainland counter and the Desk travels free and instantly. Equip for free mainland express.'}
   },
   init,actions,scene,tick:arrive,tests,
   journal(c){

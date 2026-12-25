@@ -15,17 +15,22 @@ export const lines = [
   [0,3,3,0],[0,7,3,1],[0,11,3,2],[4,12,2,0]
 ]
 export const span = i=>lines[i].slice(0,2).map(k=>ports[k]).join('–')
-export const forecast = f=>['Clear','Headwind (+2 sail)','Mud (+2 cart)','Frost (+2 foot)'][f.run%4]
+export const forecast = f=>{
+  const t=f.run%4
+  if(t&&(f.shift==='lantern'||f.safe[t-1]))return ['','Headwind','Mud','Frost'][t]+' (protected)'
+  return ['Clear','Headwind (+2 sail)','Mud (+2 cart)','Frost (+2 foot)'][t]
+}
 export const mapNote = 'Desk–Shore–Netloft–Narrows–Cape. Desk–Slip–Whites–Fenlock–Mill. Desk–Dike–Rook–Ascent–Moss. Crossings join the three roads. Directs skip two stops or link the ends.'
 export const nextFee = (f,i)=>[i>=20?11:5,4,7][f.grade[i]]
 export const rounds = f=>f.answers[f.era].filter(Boolean).length
 
 export function road(f,i) {
   const [a,b,d,m]=lines[i], grade=f.grade[i]
-  const bad=f.run%4===m+1 && !f.safe[m]
+  const bad=f.shift!=='lantern'&&f.run%4===m+1 && !f.safe[m]
   const runner=f.crew.includes(i)
   const delay=bad&&!runner&&grade!==3 ? 2 : 0
-  return {a,b,dt:(grade===3||runner?1:d)+delay,cap:(grade>=2?2:1)+Number(runner)+Number(f.harbor.includes(i)),bad:delay>0}
+  const bonus=Number(f.shift==='turn'&&runner)+Number(f.shift==='beam'&&[0,4,8].includes(i))
+  return {a,b,dt:(grade===3||runner?1:d)+delay,cap:(grade>=2?2:1)+Number(runner)+Number(f.harbor.includes(i))+bonus,bad:delay>0}
 }
 
 function route(edges,src,dst,w) {
@@ -124,9 +129,10 @@ export function bills(f) {
 export function plan(f) {
   const edges=lines.map((_,i)=>f.grade[i]&&!f.ban.includes(i)?road(f,i):null)
   return bills(f).map(b=>{
-    const trip=route(edges,b.a,b.b,b.w)
-    const pay=trip?(b.kind==='job'?trip.time<=b.max?b.pay:1:b.kind==='test'?0:2):0
-    return {...b,trip,pay}
+    const w=f.shift==='table'&&b.kind==='trade'?1:b.w
+    const trip=route(edges,b.a,b.b,w)
+    const pay=trip?(b.kind==='job'?trip.time<=b.max?b.pay:1:b.kind==='test'?0:f.shift==='copy'?4:2):0
+    return {...b,w,trip,pay}
   })
 }
 export function dispatchNote(x) {
@@ -162,7 +168,7 @@ export function controls(c,add,show) {
     })
     if(!g)continue
     const staffed=f.crew.includes(i)
-    add('crew'+i,(staffed?'Recall runner from ':'Post runner on ')+group,{hours:0,group,hint:stats+'. A runner makes it 1 bell and adds a space.',
+    add('crew'+i,(staffed?'Recall runner from ':'Post runner on ')+group,{hours:0,group,hint:stats+'. A runner makes it 1 bell and adds '+(f.shift==='turn'?'two spaces.':'a space.'),
       disabled:!staffed&&f.crew.length>=f.runners?'Recall another runner first':''},()=>{
       f.crew=staffed?f.crew.filter(j=>j!==i):[...f.crew,i]
       c.log(staffed?'A man in a blue cap comes back with wet feet.':'The runner takes a short cut through the allotments.')
