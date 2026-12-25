@@ -41,12 +41,13 @@ Every completed post leg opens a one-way **Passenger connection**. Travel by lig
 
 ## The cost of a bad road
 
-Use **Survey each link** on a draft. [Weather](weather.md), time of day, road surface and crew affect the journey. Boats follow the inland reaches listed in the carrier’s handbook. Hire a spare driver before buying or building another vehicle.
+Use **Survey each link** on a draft. It estimates the risk to this load, including exposure for delicate goods and the chance of seizure for spirits. [Weather](weather.md), time of day, road surface and crew affect the journey. Boats follow the inland reaches listed in the carrier’s handbook. Hire a spare driver before buying or building another vehicle.
 
 - Fit idle vehicles in person. Plank sides give four extra bulk. Felt or wool canopies keep out cold as well as rain. A glass lockbox helps in fog. A steel tyre improves speed and protection. Replacing a fitting destroys the old one.
 - After four legs fatigue raises pay and risk. Give the driver a night off, guarantee a living wage or address it through a charter. Drivers gain a grade every five legs up to grade three.
 - Lease a neighbouring link in **Roads and tolls**. Collect on the first company crossing each day. Double tolls increase risk and opposition. Local improvements from [The Open Bench](wright.md) also help.
-- An escort costs two coin per departure. The half club and full cover reimburse assessed losses, excluding lateness and excise. Check **Excise and losses** within 72 hours of a road loss to look for a spare wheel and waybill.
+- An escort costs two coin per departure. The half club and full cover reimburse assessed losses, excluding lateness and excise.
+- Check **Excise and losses** within 72 hours of the most recent road loss. Follow the wheel for a spare and waybill, or wait for the vehicle to finish the leg to reclaim missing goods. Repay the indemnity and collect from the freight shed where the incident happened. Spoiled goods are lost.
 - **Write insurance** lets you back someone else's cargo. The reserve is unavailable to your fleet until settlement. Resolve a pending claim before taking more business.
 
 ## Spoilers
@@ -59,6 +60,6 @@ An inquiry needs three points. Each willing witness counts once. A public petiti
 
 ### Permanent decisions
 
-Spirits raise heat by one on delivery or three on seizure. Other commercial services cool it. At eight heat new spirit runs stop. After three successes choose between buying the private list and closing the distillery line for a parish payment.
+Spirits raise heat by one on delivery or three on seizure. Other commercial services cool it. At eight heat new spirit runs stop. After three successes choose between buying the private list and closing the distillery line for a parish payment. The private list and the clerk’s unlisted seats each cut seizure risk by three points, down to a minimum of one percent.
 
 Meet two Road committee ambitions and reduce opposition below eight to incorporate. Workers’ shares end fatigue for a coin per paying leg. A royal charter adds three coin on occupied post legs and bans spirits. Selling the roadside leases brings 90 coin and ends toll income. The improved surfaces remain.

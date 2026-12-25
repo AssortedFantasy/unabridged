@@ -1,7 +1,7 @@
 // Arrivals always win a tie at the event queue. A promise to wait applies
 // only to a physical inbound vehicle already moving, never a queued order.
 // This permits circular networks without two stationary crews waiting forever.
-import {centre,date,name,model,tripLength,currentLeg,runAt,closed,trail,cargoName,driver,ground,reach,weatherText} from './land.mjs'
+import {centre,date,name,model,tripLength,runAt,closed,cargoName,hazards,ground,reach} from './land.mjs'
 import {change,menu,pager,selected} from './ui.mjs'
 export function inboundTime(c,l,h){
  const feeder=c.f.fleet[l.connect]
@@ -79,9 +79,9 @@ export const runInfo=(c,v,l,h)=>{
     const a=l.path[i-1],b=l.path[i]
     const e=ground(c,vehicle,a,b,h)
     const line=model(v).river?reach(a,b)?.name:'road'
-    const risk=Math.max(0,e.risk+Number(driver(c.f,v).tired>=4)*6-Number(l.secure)*30-Number(c.f.convoy)*4-Number(c.f.outman)*2)
-    rows.push(date(h)+' · '+centre(c,b)+' · '+line+' · '+e.w.kind+' · '+e.hours+'h · '+e.wear+' wear · '+risk+'% base incident')
+    const {rate,reason}=hazards(c,v,l,b,{risk:e.risk,kind:e.w.kind,wet:e.w.wet,hot:e.w.heat,exposed:e.exposed})
+    rows.push(date(h)+' · '+centre(c,b)+' · '+line+' · '+e.w.kind+' · '+e.hours+'h · '+e.wear+' wear · '+(l.mode==='empty'?'empty':rate+'% '+reason))
     h+=e.hours
  }
- return rows.join('\n')+'\nDelicate cargo adds 15 points in heat or wet without the right hood. Spirits use separate excise rates.'
+ return rows.join('\n')+'\nForecast for a loaded vehicle with current crew, heat and fittings. A single consignment can suffer at most one incident.'
 }

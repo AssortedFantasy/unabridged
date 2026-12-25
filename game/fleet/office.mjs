@@ -1,4 +1,4 @@
-import {wallet,post} from './clock.mjs'
+import {wallet,addStore} from './clock.mjs'
 import {total,name,model,driver,centre,date,link,neighbours,tags,hasTag,worksAt,trail} from './land.mjs'
 import {menu,pager,change} from './ui.mjs'
 import {influence,ally,grudge,fingers,study} from '../heist/ledger.mjs'
@@ -64,8 +64,10 @@ export function riskText(c){
  return [
     'Heat '+f.heat+'/10 · Seizures '+f.seizures+' · Contraband delivered '+f.sly+'. At 8 heat no new spirits leave.',
     'Choose unlicensed spirits on a draft to take on a private distiller’s jars. They pay 6 plus one per jar and one per link. A single seizure loses the load. Heat rises by 1 on success, 3 on seizure. Other loaded services cool it by 1.',
-    f.lastLoss?'Latest road claim · '+centre(c,f.lastLoss.at)+' '+date(f.lastLoss.h)+' · '+f.lastLoss.price+' assessed.':'No road losses on file.',
-    f.signal?'Jack has taught the crews to recognise a short bottle.':f.coverup?'The clerk knows your coat.':''
+    f.lastLoss?'Latest road claim · '+centre(c,f.lastLoss.at)+' '+date(f.lastLoss.h)+' · '+f.lastLoss.price+' assessed. '+(f.lastLoss.closed?'Closed.':f.lastLoss.h+72<=c.hour?'Recovery expired.':f.lastLoss.damaged?'Contents spoiled. Only the wheel is worth following.':f.lastLoss.item&&!f.lastLoss.settled?'Wait for settlement to recover the load.':'Unclaimed until '+date(f.lastLoss.h+72)+'.'):'No road losses on file.',
+    f.signal?'Jack has taught the crews to recognise a short bottle.':'',
+    f.story.run==='shadow'?'The clerk knows your coat.':'',
+    f.cellar==='inside'?'The still sends you the private list.':''
  ].filter(Boolean).join('\n\n')
 }
 export function risk(c,add){
@@ -86,6 +88,27 @@ export function risk(c,add){
  }
  if(f.lastLoss&&f.lastLoss.h+72>c.hour&&!f.lastLoss.closed){
    const l=f.lastLoss
+   if(l.item&&l.n&&!l.damaged&&l.settled){
+     const local=f.site===l.at
+     const search=c.job==='wolf'||c.job==='field'||c.rank('wild')>=4
+     const contact=c.job==='waste'||ally(c,3)||c.done('wanted:runner')
+     const cost=l.indemnity+Number(!local&&!contact)*3
+     const to=centre(c,l.at)
+     add('recover','Reclaim '+l.n+' '+c.item(l.item).name,{group:'Unclaimed property',hours:search||contact?1:4,
+       hint:'Lands in the freight shed at '+to+'. Repay '+l.indemnity+' indemnity.'+(!local&&!contact?' A local agent costs another 3.':'')+' Forfeit the wheel.',
+       disabled:f.cash<cost?'Need '+cost+' company coin.':undefined},()=>{
+       wallet(f,-cost);l.closed=true
+       addStore(c,l.at,l.item,l.n)
+       c.log((c.job==='waste'?'You learned long ago to turn the sacking inside out before deciding who owned it. The mark is on the seam.':
+         contact?'A boy walks the length of a row of carts tapping each in turn. You hear a knock from within the last.':
+         search?'The wheel has sloughed dry mud all the way from the scene of the accident to a stable door.':
+         local?'On the clerk’s desk is a receipt for a coat with your consignment number on the back. The clerk is still wearing the coat.':
+         'The agent sends a receipt grubby with fingerprints. “If I had gone an hour later,” she writes, “you would have had to bid against yourself.”')+
+         ' The recovered goods are at '+to+'.')
+       c.mark('salvage','Recovered cargo at the scene of a loss')
+       c.xp(contact?'guile':'wild',2)
+     })
+   }
    add('track','Follow the tracks to the breaker’s yard',{group:'Unclaimed property',hours:5,hint:'Up to 72 hours after a loss. Pay 2 company coin to recover a wheel and a covering note.',disabled:f.cash<2?'Need 2 company coin.':undefined},()=>{
      wallet(f,-2);l.closed=true
      c.give('fleetWheel');c.give('fleetPaper')

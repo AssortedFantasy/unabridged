@@ -174,6 +174,20 @@ export const ground=(c,v,a,b,h)=>{
  return {hours,wear,risk,wait,w,exposed,tow,road}
 }
 export const capacity=(c,v,k)=>Math.floor(maxLoad(c,v)/bulk(c,k))
+// Run the same assessment on the survey desk and at the crossing.
+// The still's advance warning and the clerk's seats are separate favours.
+export function hazards(c,v,l,at,d){
+ const f=c.f,r=driver(f,v)
+ if(l.mode==='revenue'){
+   const contacts=Number(f.cellar==='inside')+Number(f.story.run==='shadow')+Number(f.signal)
+   const rate=Math.max(1,10+f.heat*2+(d.kind==='clear'?5:0)-rated(v,'hidden')*4-Number(r.id===6)*5-contacts*3-Number(c.job==='salt')*5-Number(l.secure)*5)
+   return {rate,reason:'seizure'}
+ }
+ const breakable=(l.mode==='own'||l.mode==='job')&&delicate(c,l.item)
+ const wet=breakable&&(d.wet&&d.exposed||d.hot&&!rated(v,'winter')&&!worksAt(c,'shelter',at))
+ const rate=Math.max(0,d.risk+Number(r.tired>=4)*6+Number(wet)*15-Number(l.secure)*30-Number(f.convoy)*4-Number(f.outman)*2)
+ return {rate,reason:wet?'incident including exposure':'incident',wet}
+}
 export const tripLength=(c,v,l,h)=>{
  let time=h
  const actual={...v,load:{order:l}}
