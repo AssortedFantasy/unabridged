@@ -19,7 +19,7 @@ const climate=[
  ['Melt year',[18,13,8],'On the terraces at the height of the cheek the children have taken to swimming in the streets.']
 ]
 const home=[0,1,2,3,4,5]
-export const fieldInit=()=>({year:0,bank:0,west:[9,5,2],cuts:[0,0],pumps:false,crop:[...home],lastSale:[],plot:-1,cycles:0})
+export const fieldInit=()=>({year:0,bank:0,west:[9,5,2],cuts:[0,0],pumps:false,crop:[...home],lastSale:home.map(()=>null),plot:-1,cycles:0})
 const cuts=x=>x===0?'straight':x>0?x+' west':-x+' east'
 const fields=f=>climate[f.year][1].map((v,i)=>v+(i-1)*f.bank+(f.pumps?2:0))
 export function runoff(f){
