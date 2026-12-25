@@ -55,7 +55,8 @@ function current(c,i) {
 export function houseScene(c,i) {
   const f=c.f,h=f.houses[i]
   return [
-    i===5?'Last call':h.files.length+'/3 calls · '+h.trust+'/6 trust · '+f.drift[i]+'/4 drift'+(h.taught?' · home visits trained':'')+(h.station?' · shelter ready':''),
+    i===5?'Last call':h.files.length+'/3 calls · '+h.trust+'/6 trust · '+f.drift[i]+'/4 drift'+(h.taught?' · home visits trained':'')+(h.station?' · shelter ready':'')+
+      (h.missed>=3?' · visit overdue':h.missed===2?' · visit due at the next bell':h.missed?' · one turn since a visit':''),
     i===5?'':(f.drift[i]>=3?homes[i].strain:f.drift[i]===0?homes[i].steady:''),
     current(c,i),
   ].filter(Boolean).join('\n')
@@ -237,6 +238,19 @@ export function caseActions(c,add,i) {
 export function houseActions(c,add,i) {
   const f=c.f,h=f.houses[i],home=homes[i],group='Household'
   caseActions(c,add,i)
+  // A settled household may have neither work nor need of food. Still
+  // allow a visit, including while a patient is deciding on a remedy.
+  if(h.missed)add('checkin','Make a courtesy call',{group,hours:1,
+    hint:'Reset the wait for a visitor. No change to drift, trust or the current case.'},()=>{
+    attend(f,i,0)
+    c.log([
+      'The pupils count the tiles in your bag. Four on the way in, four on the way out. You leave your mark in the attendance book. Somebody has pencilled in your age as a hundred.',
+      'Halfway down the walk a pair of hands takes your bag. You go the rest of the way backwards, talking to the woman who has it. By the time she hands it back you have the knack.',
+      'You sit on the edge of the deck with your heels against the hull. One by one the people on the lower deck come up to find out who it is that keeps knocking.',
+      'A boy brings you the proof of a visiting card. It says COME AGAIN. You turn the paper over. On the back, in his own hand, WHEN?',
+      'You take the front seat while the players test the trap. The same man falls through it five times. The last time he comes up with a cup of tea for you.'
+    ][i])
+  })
   if (h.active && !h.active.due) return
   if (h.files.length) add('read','Read the family book',{group,hours:0},()=>{
     c.log(h.files.map((file,j)=>{

@@ -47,6 +47,8 @@ export const tests=[
     check:c=>c.f.clear===4&&c.has('kinWheel')&&c.f.houses[3].missed===2},
   {name:'Call in person before the next bell',steps:[schoolRound,focusOnly,focusOnly,focusOnly,home,house(4),'kin:meal'],
     check:c=>!c.f.houses[4].missed&&c.f.drift[4]===1},
+  {name:'No business at the school',steps:[schoolRound,'kin:vote0','kin:ring','kin:ring',home,house(0),'kin:call','kin:checkin',home,hall],
+    check:c=>c.f.houses[0].trust===6&&c.f.drift[0]===0&&c.f.houses[0].active&&forecast(c.f).missed[0]===1},
   {name:'Beds and a round list at the same desk',steps:['go:green','go:market','buy:wood','buy:wood',
     'go:green','go:vine','go:feastHouse','feast:sign',stay(0,'bread','feastCurd','fire'),'feast:favor0',
     stay(1,'fish','herb','pot'),'rest','rest','feast:turn0','feast:turn1','feast:laundry',
