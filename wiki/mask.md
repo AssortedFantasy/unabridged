@@ -51,13 +51,18 @@ Enter the Old Clothes Club with fifteen faces. Six trades decide the result. Mar
 
 A commercial settlement gives your neighbour two extra faces of income each quarter and a personal benefit. The other settlement gives you their permanent council vote and improves your relationship with the witness. Decide once per case. Settle all twelve for the roll of the twelve.
 
-A bill needs seven votes. Friends and standing proxies suffice, or sponsor undecided households with faces or threaten them with confidences. Heart and speech lower the cost. You may pass one permanent law each quarter. Passing the public lift makes travel free for everyone. A fresh page cancels both your bank debt and your outstanding loans to others.
+A bill needs seven votes. Friends and standing proxies suffice, or sponsor undecided households with faces or threaten them with confidences. Sponsoring costs faces and keeps their confidence. A threat costs one confidence and one trust. Either pledge lasts until rent night. Heart and speech lower sponsorship costs. You normally pass at most one permanent law each quarter. Passing the public lift makes travel free for everyone. A fresh page cancels both your bank debt and your outstanding loans to others.
 
 Endowing a street gives up the deed forever and ends rents there. Owning all six at once earns Twelve Towers in miniature, so do that before any endowment if you want both achievements.
 
 ### The silver chair
 
 Seek office by holding three deeds, winning six friends, giving away three streets, passing three laws or mastering all trades. Mastery means delivering three parcels in one shift, making an exact fit and signing three policies together. Claim the triple key at work. You can choose just one mandate for life.
+
+- **Keeper of rents** can sponsor each household on a street they own for one face.
+- **Speaker for the street** gets the votes of both Well households unless their trust is negative.
+- **Master of trades** gets two extra beats on each parcel run.
+- **First minister** can pass a second law each quarter, starting with the quarter of election.
 
 In the treasury the Mile and Well touch. Use the triple key and roll for an extra stroke each, or buy two strokes for five faces apiece. You can recall an unfinished order. All three patterns are available once each.
 

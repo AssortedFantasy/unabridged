@@ -20,12 +20,19 @@ function reason(f,k,i) {
   if(f.paths[i]===2) return 'proxy'
   if(f.proxies[i]) return 'pledge'
   if(f.trust[i]>=3) return 'friend'
+  if(f.reign===2 && home(f,i)===0 && f.trust[i]>=0) return 'street mandate'
   if(f.trust[i]>=0 && instincts[k](f,i)) return 'interest'
   return ''
 }
 function count(f,k) {
   return names.filter((_,i)=>reason(f,k,i)).length
 }
+const privileges=[
+  'Sponsor your own tenants for one face each.',
+  'Well households with nonnegative trust support your bills.',
+  'Two extra beats on every parcel run.',
+  'Pass two laws per quarter.'
+]
 const mandate = f=>[
   ['Keeper of rents',owned(f)>=3,'Hold three deeds.'],
   ['Speaker for the street',friends(f)>=6 || sum(f.places)>=3,'Win six friends or give away three streets.'],
@@ -39,19 +46,19 @@ export function skyScene(c) {
     return bills[k][0]+' · '+count(f,k)+' of 12. Seven votes required. Standing proxies and friends support every bill. A pledge lasts until rent night.\n'+
       names.map((name,i)=>name+' ('+(reason(f,k,i)||'against')+')').join(' · ')
   }
-  return (f.reign?'You hold the seal as '+mandate(f)[f.reign-1][0]+'.':'The silver chair is empty. Choose a mandate to succeed the Elector, or build a majority first.')+
-    '\nPassed: '+(bills.filter((_,k)=>f.laws[k]).map(x=>x[0]).join(', ')||'none')+'. One successful motion per quarter.'
+  return (f.reign?'You hold the seal as '+mandate(f)[f.reign-1][0]+'. '+privileges[f.reign-1]:'The silver chair is empty. Choose a mandate to succeed the Elector, or build a majority first.')+
+    '\nPassed: '+(bills.filter((_,k)=>f.laws[k]).map(x=>x[0]).join(', ')||'none')+'.'+(f.reign===4?'':' One successful motion per quarter.')
 }
 export function sky(c,add) {
   const f=c.f
   bills.forEach(([title,text],k)=>{
     if(f.laws[k]) return
-    add('move'+k,title+' · '+count(f,k)+'/12',{...free,group:'Propose a bill',disabled:f.ballot===f.season+1?'One vote per quarter':'',hint:text},()=>{
+    add('move'+k,title+' · '+count(f,k)+'/12',{...free,group:'Propose a bill',disabled:(f.reign===4?f.extraBallot:f.ballot)===f.season+1?'No more votes this quarter':'',hint:text},()=>{
       f.motion=k; open(f,'vote')
     })
   })
   if(!f.reign) mandate(f).forEach(([office,ok,qualification],k)=>{
-    add('chair'+k,'Stand as '+office,{group:'The silver chair',hours:2,disabled:ok?'':qualification,hint:'Hold the chair for life. Choose once. Opens the treasury.'},()=>{
+    add('chair'+k,'Stand as '+office,{group:'The silver chair',hours:2,disabled:ok?'':qualification,hint:'Open the treasury. Choose once for life. '+privileges[k]},()=>{
       f.reign=k+1
       c.mark(['keeper','speaker','trades','minister'][k],'Elected '+office)
       c.mark('elector','Took the silver chair in Twelve Towers')
@@ -65,16 +72,21 @@ export function vote(c,add) {
   const f=c.f,k=f.motion
   for(let i=0;i<12;i++) {
     if(reason(f,k,i)) continue
-    const fee=Math.max(1,4+home(f,i)-Math.floor(c.rank('heart')/3)-Number(c.trait('speech')>=2))
-    const use=f.tips[i]>0
-    add('pledge'+i,(use?'Threaten ':'Court ')+names[i]+(use?'':' · '+fee+'f'),{
-      group:i<6?'Left benches':'Right benches',hint:use?'Spend 1 confidence and lose 1 trust.':'Sponsor the household until rent night.',disabled:use?'':deny(f,fee)},()=>{
-      if(use) { f.tips[i]--; liking(c,i,-1) }
-      else pay(f,fee,i)
+    const fee=f.reign===1&&f.deeds[home(f,i)]===12?1:Math.max(1,4+home(f,i)-Math.floor(c.rank('heart')/3)-Number(c.trait('speech')>=2))
+    const group=i<6?'Left benches':'Right benches'
+    add('pledge'+i,'Court '+names[i]+' · '+fee+'f',{
+      group,hint:'Sponsor until rent night. Keep their confidence and trust.',disabled:deny(f,fee)},()=>{
+      pay(f,fee,i)
       f.proxies[i]=1; c.log(names[i]+' nods to the clerk of the house.')
+    })
+    if(f.tips[i])add('threat'+i,'Threaten '+names[i],{
+      group,hint:'Secure a pledge until rent night. Spend 1 confidence and lose 1 trust.'},()=>{
+      f.tips[i]--; liking(c,i,-1); f.proxies[i]=1
+      c.log('You only have to whisper the first few words. '+names[i]+' takes a seat on your side of the aisle, as far from you as possible.')
     })
   }
   add('pass','Call the division',{group:'Vote',disabled:count(f,k)<7?'Need seven votes':'',hint:bills[k][1]+' Permanent.'},()=>{
+    if(f.ballot===f.season+1)f.extraBallot=f.season+1
     f.ballot=f.season+1; f.laws[k]=1
     if(k===4) {f.loans.fill(0);f.debt=0}
     c.mark('law'+k,bills[k][0]+' passed in Twelve Towers')
