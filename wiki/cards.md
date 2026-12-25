@@ -1,0 +1,73 @@
+# Nine Crossings
+
+Enter **The Silver Thimble** from Brackenford Green and take Ada Felt’s free starter deck. Play Ada to learn the game, or leave with the Ferry card album to look for other players. There are 126 cards, twelve travelling opponents and an old wreck inquiry to piece together.
+
+## Play a crossing
+
+Each of nine bells gives you one play and your opponent one play. Both hands and the next draws are visible. The lead alternates. When the rival has already boarded, your ferry choices preview the result of the bell. When you lead, check **Read rival and board cards** for possible replies. **Ask Ada for a line** selects a suggested card. You can change it freely until you choose a ferry.
+
+Send your card to any of the three boats. Its boarding effect happens immediately. Only the departing boat scores. Normally Oak, Ash and Elm each depart once per circuit. The stronger side takes 1 point on bells 1–3, 2 on bells 4–6 and 3 on bells 7–9. A tied prize rolls forward. The last three crossings alone are worth as much as the first six.
+
+- **Brass** stays in the match. Each side that didn’t win takes 1, up to 9. Pay 2 for +2 power before boarding effects. The paid option appears beside the free ferries once you have enough.
+- **Wake** happens after scoring. Everyone on the departing ferry enters their side’s archive before Wakes resolve, oldest passenger first. Waiting boats keep their crews. Growth ↑ and decay ↓ apply to those crews after Wakes.
+- **Ward ◇** blocks the next operation by the opponent. A second hit can still land. **Silence ×** clears growth, decay, ward and Wake. Silent copies keep their suit and name. They skip boarding effects and Wakes.
+- Most effects work on the ferry you chose. “Here” always means that card’s location. Equally strong targets break ties in favour of the earliest arrival.
+
+A match takes one hour to start. Card choices take no extra time. **Concede…** asks for confirmation and returns you to the place you started. Conceding forfeits the entire contest if you’re in one. You can leave between games or draft picks and resume from the parlour.
+
+## Tactics
+
+**Plan a circuit.** Rushlight starts at 3. Send it to Elm on bell one and it can reach 7 by bell three. On bell three play Bean King there to double it. Keep Bog Ox for a boat about to leave, since it loses 3 per bell waiting.
+
+**Price the reply.** Rope Cutter pushes the strongest enemy here onto the next ferry. Use it when playing second to steal a valuable prize, then give up the crowded next crossing. Check the route first. In The flood, the next boat can be the same one.
+
+**Buy two seats at once.** Pay for Twin Seal and the silent twin copies its boosted power. That’s two passengers at 3 each. High Choir’s Wake adds 3 to the twin if it’s still waiting. Use Fish Ink to repair silent copies whose printed power is higher.
+
+**Read the local law.** At Customs, 9 power scores as zero. Black Dog adds a silent 2 to the opposing side and can push a rival over the limit. In Moon race the lowest positive total wins on even bells. Keep a small passenger for the last reply.
+
+## Collection and contests
+
+In **Edit deck**, choose a card to replace, then browse by suit. A deck holds twelve distinct names. **Filed decks** stores three lists and can recover the starter. Ada uses your current deck in order. Other games shuffle.
+
+A win earns 3 proofs, a finished draw or defeat earns 2. The print shop also pays 1 for two hours of work or 4 for a horn of ink. A parcel costs 3 proofs for up to three different missing prints from one suit. When few gaps remain, print a specific card in **Browse album**. Cards 1–12 cost 2 each and 13–16 cost 4.
+
+In **Drafts and tournaments**, play a friendly to practise any of ten laws. Contests need two wins within three games. A draw uses up a round. The Bootmakers’ Cup accepts any deck. The Salt Circuit allows up to three suits. The Royal Regatta requires two masterworks in your playing deck.
+
+In the Widow’s Draft you and Hester alternate picks from three packets of eight. She will play the cards you pass her. You pick first from each packet. Win the contest to keep up to three missing prints from your twelve, highest card numbers first.
+
+## Spoilers
+
+### Ada’s lesson
+
+With the unchanged starter deck, this line wins 13–5. Each number is the position in your current hand, counting from 1. Use free passage unless marked paid.
+
+| Bells | First | Second | Third |
+| --- | --- | --- | --- |
+| 1–3 | 1 → Oak | 1 → Ash | 2 → Oak |
+| 4–6 | 2 → Oak | 4 → Ash, paid | 2 → Elm |
+| 7–9 | 1 → Oak | 2 → Ash, paid | 1 → Elm, paid |
+
+### The twelve portraits and plates
+
+Each first victory in the field gives a portrait. For each row, the first portrait lets you trace the first plate free and the second portrait covers the second plate. You can also bring the listed material or have rank 2 in the listed skill. Collect plates and portraits in either order.
+
+| Suit | Opponents | First plate | Second plate |
+| --- | --- | --- | --- |
+| Marsh | Sila in Hartwood, Mel in the Red Cantons | Houndfell, wood or wild | Red Cantons, herb or wild |
+| Iron | Tom at Copper Delve, Pip at Saint Orra’s Keep | Last Court, ore or blade | Saint Orra’s Keep, iron or craft |
+| Oar | Della at Orr Ferry, Olive on the Blue Stair | Shingle Bay, rope or craft | Lantern Sea, oil or wild |
+| Ghost | Pall in Candle Fen, Moss in Stillwater | Stillwater, salt or heart | Candle Fen, wood or lore |
+| Coin | Betony at Cloth Market, Len in Lorn | Copper Delve, ore or craft | Ibis Gate, salt or guile |
+| Quill | Nim at the Fox and Firkin, Cora on the Windward Steps | Lorn, cloth or guile | Meridian, ink or lore |
+
+Return to **Find the passengers** with all four pieces of one suit. Restoring it gives that suit’s masterwork, a White ferry token and a one-way route from the parlour. In table order the landings are the Red Cantons, Last Court, Blue Stair, Stillwater, Ibis Gate and Meridian. Each is also a station for [The King’s Survey](atlas.md). Extra tokens cost 3 proofs apiece.
+
+### The final register
+
+Restore all six suits and read the inquiry. Each permanent choice gives a gem and 3 experience. It also changes what you receive on every future white ferry trip.
+
+| Choice | Experience | Per trip |
+| --- | --- | --- |
+| File the living names | Lore | 3 coin |
+| Scrape off every name | Guile | 1 ink |
+| Bind the copies side by side | Heart | 2 bread |
