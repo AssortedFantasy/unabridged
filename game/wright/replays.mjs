@@ -1,3 +1,4 @@
+import {energy} from './sites.mjs'
 const play=(...parts)=>parts.flat(Infinity).join(' ').trim().split(/\s+/).map(s=>s.startsWith('@')?'go:'+s.slice(1):s.startsWith('.')?s.slice(1):s.includes(':')?s:'wright:'+s)
 const start='@green @wrBench join'
 const press='part1 forms formpedal fit'
@@ -33,6 +34,8 @@ const vennTwin=[
   'part5 forms formpad supply stockcloth fit build requests client2 chalk pair'
 ]
 export default [
+ {name:'A dry week keeps the turns from the rain',steps:play(start,'board part1 forms formstream fit build install anchor',several(17,'.rest')),check:c=>energy(c,c.f.yards.wrBench[0])===12},
+ {name:'The morning shift replaces the turn spent on timber',steps:play(start,'board build @green @woods open install anchor site charter help',several(8,'.rest'),'.wood'),check:c=>energy(c,c.f.yards.woods[0])===9&&c.count('wood')===3},
  {name:'Maker’s inscription',steps:[play(start,'board'),{id:'wright:rename',answer:'Het goes up'},play('build @green open requests client0 deliver')],check:c=>c.f.done.saw.original.inscription==='Het goes up'},
  {name:'A second drive in the rain',steps:play(ivaTwin),check:c=>c.f.workmates.green&&c.f.done.saw.original.parts[4].form==='winch'&&c.done('wright:pairsaw')},
  {name:'An off-beat warning',steps:play(vennTwin),check:c=>c.f.workmates.wrWheel&&c.f.done.mill.fault.phase===1&&c.done('wright:pairmill')},

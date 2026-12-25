@@ -1,5 +1,5 @@
-// No world tick. On inspection recover at most 12 completed four-hour
-// shifts. Storage is capped. A stopped drive may always be wound by hand.
+// Bank completed four-hour shifts after timed actions. Keep the partial
+// shift on the clock. A stopped drive may always be wound by hand.
 // Ordinary carrier roads exclude private quest rooms even after a visit.
 import {weather,region} from '../weather/climate.mjs'
 import {works} from './local.mjs'
@@ -29,7 +29,10 @@ const shiftRate=(c,y,at,hour)=>{
 export function energy(c,y,at=c.at){
   const shifts=Math.floor((c.hour-y.hour)/4)
   let n=y.bank
-  for(let i=Math.max(1,shifts-11);i<=shifts&&n<capacity(y);i++)n+=shiftRate(c,y,at,y.hour+4*i)
+  // Deep air is always still and dry. Avoid walking a long winter with
+  // a permanently idle drive, including when loading an old installation.
+  if(region(at)==='deep'&&(y.drive==='sail'||y.drive==='stream'&&!streams.has(at)))return n
+  for(let i=1;i<=shifts&&n<capacity(y);i++)n+=shiftRate(c,y,at,y.hour+4*i)
   return Math.min(capacity(y),n)
 }
 function change(c,y,delta,at=c.at){
@@ -106,7 +109,15 @@ export function speedy(c){
   }
 }
 export function account(c,a,prev){
-  if(prev.flags.wright?.shift&&fastJobs[a.id]&&a.hint.includes('Local crew −'))use(c,fastJobs[a.id],1,prev.at)
+  if(prev.hour===c.hour)return
+  // An assisted job consumes its turn on departure. If it crosses a shift,
+  // even a full bank should have space for that shift's new production.
+  if(prev.flags.wright?.shift&&fastJobs[a.id]&&a.hint.includes('Local crew −')){
+    use({state:prev,hour:prev.hour,at:prev.at,f:c.f},fastJobs[a.id],1)
+  }
+  for(const [at,works] of Object.entries(c.f.yards)){
+    for(const y of works)if(c.hour>=y.hour+4)change(c,y,0,at)
+  }
 }
 const shipments={
   water:[{fish:2},'A travelling fish tank under a damp blanket.'],

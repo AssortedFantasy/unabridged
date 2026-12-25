@@ -48,7 +48,7 @@ An installed machine serves the place where you commission it. Its score depends
 | Road wheel, walking shoe | Carriage stop for coaches, parcels and iron-tyred wheels |
 | Copying point, glazing table | Instrument room for drawing skins, echoes and night classes |
 
-Every four hours the crew winds the machine. The next shift estimate includes weather, driver and location. A mill race likes running water, a vane likes high ground and a sun piston likes daylight. Wind by hand if a drive stalls. A local shaft sends 3 stored turns to another machine with a loss of 1 unless either has a side pulley.
+Every four hours the crew winds the machine, even while you’re away. Stored turns keep until spent or the machine is removed. A full machine can’t store any more. The next shift estimate includes weather, driver and location. A mill race likes running water, a vane likes high ground and a sun piston likes daylight. Wind by hand if a drive stalls. A local shaft sends 3 stored turns to another machine with a loss of 1 unless either has a side pulley.
 
 Local benefits apply automatically. Faster work and rest require opting in on the shift sheet. Each shortened job spends one turn. Check the duty roster there. Carriers run between public roads, spending two turns at each end unless freight covers the destination. For a shipment, install a beacon at both ends. Spend 2 turns here and 4 at one of the far works.
 
