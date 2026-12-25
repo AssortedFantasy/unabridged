@@ -1,4 +1,5 @@
 import {hiring,doubt} from './bias.mjs'
+import {owed} from './promise.mjs'
 import {cast,friend,affection,label,traits,name,allowed,init,names,halls,newRecord} from './company.mjs'
 import {aid,lessons,make,suppliers,capacity,bonus,items} from './skills.mjs'
 import {past,witness,remember} from './voices.mjs'
@@ -70,14 +71,16 @@ function talk(c,add){
  const f=c.f,k=f.active,p=friend(f),v=cast[k]
  doubt(c,add)
  if(p.disagree){
-  add('listen','Hear the objection',{group:'Old trouble',hours:2,hint:'Set the matter to rest. Heart 3 restores extra trust.'},()=>{
+  add('listen','Hear the objection · '+c.state.marks[p.disagree].title,{group:'Old trouble',hours:2,hint:'Set the matter to rest. Heart 3 restores extra trust.'},()=>{
     c.log(({
       'sail:spoil':'“There was a woman came down to the water every morning. Her boy was on the list. I wish I’d been able to tell her what I knew.”',
       'lists:alone':'“You could go another hundred miles and never feel that pull on you again. All the same, when you turned round I should like you to think about who else is carrying the weight.”',
       'host:pupils':'“It was a game to them. It was a way of getting out of the house and having somebody to look up to. I know that’s how I got in.”',
       'silk:buyout':'“I know what they must have offered. I had the same thing once. I can still see the gentleman tapping the back of the envelope to make sure I knew there was a second sheet.”'
      })[p.disagree]+' You let the silence go on long enough for the pace of your breathing to fall together again.')
-    delete p.disagree;affection(p,c.rank('heart')>=3?2:1)
+    if(p.moreObjections?.length)p.disagree=p.moreObjections.shift()
+    else delete p.disagree
+    affection(p,c.rank('heart')>=3?2:1)
   })
  }
  const pending=past(c)
@@ -99,8 +102,10 @@ function talk(c,add){
    c.log(c.place(c.at).name+'. '+line+(also?' The second time you see a place you find out what you missed the first.':''))
    c.heal(3)
  })
- if(Object.keys(p.memory).length)add('look','Leaf through the travelling book',{group:'On the road',hours:0},()=>{
-   c.log('On the road with '+v.name+' · '+p.stops.length+' places.\n\n'+Object.entries(p.memory).slice(-8).map(([id,h])=>'Day '+(1+Math.floor(h/24))+' · '+(c.state.marks[id]?.title||p.saw[id]||'A day together')).join('\n'))
+ if(Object.keys(p.memory).length||p.returnDue||p.sorry||p.broke)add('look','Leaf through the travelling book',{group:'On the road',hours:0},()=>{
+   const note=p.returnDue?'“'+p.promised+'” · '+({owed:'my turn next',late:'overdue',kept:'kept',mended:'made good, late'})[p.returnDue]+'.':''
+   const row=p.broke?'An unfinished argument.':p.sorry?'An apology · “'+p.sorry+'”':''
+   c.log(['On the road with '+v.name+' · '+p.stops.length+' places.',note,row,...Object.entries(p.memory).slice(-8).map(([id,h])=>'Day '+(1+Math.floor(h/24))+' · '+(c.state.marks[id]?.title||p.saw[id]||'A day together'))].filter(Boolean).join('\n'))
  })
 }
 export function actions(c,add){
@@ -146,15 +151,15 @@ export function scene(c){
  const p=friend(f),x=cast[f.active]
  const header=x.name+' · '+x.work+' · '+label(p)+' ('+p.trust+'/12). '+traits(bonus(c))+'. Effort '+f.reserve+'/'+capacity(c)+' · '+(p.insight||0)+' memories.'+(p.broke?' A private row. Talk it over to restore advanced talents.':p.trust<5?' At 5 trust gain '+traits(x.later)+'.':'')+(f.until>c.hour?' '+f.plan+' · '+(f.until-c.hour)+'h.':'')
  const body=({story:lead(c),menu:lead(c),meet:'Change the lead at a meeting place or leave your companion to travel alone.',talk:(p.question&&!p.answer?p.words+'\n\n':'')+p.stops.length+' places together. At 3 and 6 places make time for a walk. Memories come from deeds witnessed or retold.',make:'Use ordinary materials or substitute materials from your pack. Craft two ranks above the job saves all fitting costs.',help:'Rest to refill effort. Every three Heart ranks add one. Preparations improve at ranks 4 and 7. A new plan replaces the last one.',supplies:'Guile reduces markups every two ranks. At 5 trust save one more coin. Guile 7 shortens the wait to 1 hour.',lessons:'Recruit another friend and reach 3 trust with each. Heart 3 copies their first talent. Heart 6 and Lore 4 copy both. Heart 8 and Lore 7 include advanced talents. A new lesson or a new lead replaces the last lesson. Lore 3 saves a memory, 6 saves ink.'})[f.page]
- return header+'\n\n'+body
+ return header+(owed(c)?'\n'+owed(c):'')+'\n\n'+body
 }
 export function journal(c){
  const f=c.f
- if(f.active)return name(c)+' · '+lead(c)+(friend(f).broke||friend(f).disagree?' There’s something to talk over.':'')
+ if(f.active)return name(c)+' · '+lead(c)+(friend(f).broke||friend(f).disagree?' There’s something to talk over.':'')+(owed(c)?' '+owed(c):'')
 }
 export function after(c,a,before){
  const f=c.f,k=f.active
- if(a.id.startsWith('bond:'))return
+ if(a.id.startsWith('bond:')&&before.at===c.at)return
  f.page=''
  if(!k)return
  if(!allowed(c,k)){

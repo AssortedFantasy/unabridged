@@ -1,6 +1,7 @@
 // First impressions persist when someone changes jobs. The present job and old
 // loyalties may pull in opposite directions when you meet their people.
 import {friend,cast} from './company.mjs'
+import {termsAt,owed,giveTime} from './promise.mjs'
 export function hiring(c,k){
  const p=friend(c.f,k),job=c.job,past=c.past
  p.hiredAs=job||past||'guest'
@@ -132,6 +133,7 @@ const fallbacks={
 }
 export function doubt(c,add){
  const f=c.f,k=f.active,p=friend(f),n=cast[k].name,group='The things you owe'
+ giveTime(c,add)
  if(p.broke){
    const why=k==='nico'&&p.deaf?'“You went and told her I couldn’t hear.” It’s as if you’d had your conversation with Ida only a second ago.':'“If you wanted something that would always do what it was told you could have got a bad horse. About the same price.”'
    add('undo','Name what you did wrong',{group,hours:c.rank('heart')>=4?1:4,input:{label:'What do you owe '+n+'?',limit:90},hint:'Recover the use of their advanced talents. The breach stays in the book.'},answer=>{
@@ -147,11 +149,12 @@ export function doubt(c,add){
       p.answer='paid';p.worker=1
       c.log(n+' takes the five without counting. The bit you never get used to is how fast the arm comes back out again for a handshake. “Now then. Is there anything else you’ve been wanting that you thought I’d do for the pleasure of it?”')
    })
-   add('guilty',work?'Ask them to name a fair return':'Tell them one thing you’ve never told anybody',{group,hours:2,input:{label:work?'What can you offer?':'A confidence',limit:90},hint:'Make a private exchange. More to write about.'},word=>{
+   add('guilty',work?'Promise a turn at their work':'Tell them one thing you’ve never told anybody',{group,hours:2,input:{label:work?'Your promise to '+n:'A confidence',limit:90},hint:'Gain two memories.'+(work?' Before their next job, give time in return. '+termsAt(c)+'.':'')},word=>{
       p.answer='promise'
-      p.promised=word||(work?'My company':'I didn’t want to come back')
+      p.promised=word||(work?'My turn next':'I didn’t want to come back')
       p.insight=(p.insight||0)+2
       c.log('“'+p.promised+'.” You didn’t think it would come out quite so easily.\n\n'+(({hester:'“Well thank you,” she says, in the tone of one who’s just been told the absolute last thing she wanted to hear. Then she turns her head and you see her trying desperately hard not to smile.',lua:'“Out of interest, have you ever said that to a man or woman in a position to put you in jail?” They move along so you can sit down. “No, neither have I.”',sen:'“Do you know, that hadn’t occurred to me. I’ve had a great many young people on the stool in the consulting room with a perfectly different story to tell me. I wonder how many of them meant what you just said.”',nico:'He blows between two fingers to get a noise like a very small bird calling across the water to another one. “You could learn how to do that,” he says, “if you wanted something to answer you back.”'})[k]||'The answer is an outstretched hand. A small, almost painful twist of the fingers round yours, then the hand disappears back into a pocket.'))
+      if(work){p.returnDue='owed';c.log(owed(c))}
       c.xp('heart',2)
    })
    if(work)add('refuse','Tell them the deal stands as it is',{group,hours:0,hint:'Keep the money. Lose their advanced talents until you make it right.'},()=>{

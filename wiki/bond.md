@@ -24,6 +24,10 @@ Change companions at the inn or other meeting places, including the green, marke
 - **Send for supplies** spends 1 effort plus coin anywhere. More options open at Guile 3 and 5. Each two ranks reduce the markup by one coin. At 7 your order takes only an hour.
 - **Make equipment** at 3 trust. Craft 2–5 opens the groundsheet, sling, interpreter’s roll and book. The menu lists which supplies you’ll spend. Appropriate materials save fitting costs. You can equip what you make in Character.
 
+If you **promise a turn at their work**, you earn two memories immediately. Check the journal for where to go with them. Under **Talk on the road**, keep your word for 2 trust. You can put it off indefinitely, even while travelling apart. Asking for another job first costs 2 trust and suspends further work, shared lessons and advanced talents until you do your part. Making good late leaves the trust loss in place. The travelling book records how you did. Sharing a confidence carries no obligation.
+
+If a companion objects to several deeds, hear them out one at a time. Clearing up one matter leaves the others to discuss later.
+
 ## Connections
 
 Friends and lovers travelling with you from [The Wedding Breakfast](pair.md) can take the lead. Their original relationship and daily abilities continue even if someone else leads. Work for a companion from the hall counts towards the same break as their other daily jobs. When they ask, help in The Wedding Breakfast to resume both kinds of work. If they stay at the hall or the partnership ends, they stop leading too.

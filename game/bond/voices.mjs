@@ -202,7 +202,10 @@ export function remember(c,key,later=false){
  p.memory[key]=c.hour
  p.insight=(p.insight||0)+1
  affection(p,bad?-1:1)
- if(bad)p.disagree=key
+ if(bad){
+   if(p.disagree)(p.moreObjections??=[]).push(key)
+   else p.disagree=key
+ }
  const prefix=later?'After you tell the story, '+cast[k].name+' sits a little while before answering.\n\n':cast[k].name+' · '
  c.log(prefix+txt+(bad?' You can talk it over later.':''))
 }
