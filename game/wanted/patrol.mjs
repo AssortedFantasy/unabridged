@@ -1,4 +1,4 @@
-import {wards,here,hub,offer,award,work,study,trail,heart,influence,risk,place,issue} from './law.mjs'
+import {wards,here,hub,offer,award,work,study,trail,heart,influence,risk,place,issue,posted} from './law.mjs'
 
 // A day book is opened explicitly. Two independent details single out one
 // suspect. The state of the roll determines which patrols may take orders.
@@ -32,7 +32,7 @@ export function police(c,add){
       f.tags['duty'+i]=day
       f.patrol={i,site:w.posts[c.rand(w.posts.length)],key:c.rand(4),turn:c.rand(4)}
       c.log(workdays[i][1]+' The incident was at '+place(c,f.patrol.site)+'.')
-    },{disabled:f.tags['duty'+i]===day?'Already posted today':f.cases.some(x=>x.due<=f.now&&x.hold<=f.now&&(x.ward===i||f.now>=x.due+12||i===2&&f.now>=x.due+4))?'Clear local writs first':''})
+    },{disabled:f.tags['duty'+i]===day?'Already posted today':posted(f,i).length?'Clear local writs first':''})
     return
   }
   const at=hub(c)===q.site,station=hub(c)===wards[q.i].seat

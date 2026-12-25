@@ -1,5 +1,5 @@
 import {ally} from '../heist/ledger.mjs'
-import {wards,here,hub,influence,seen,heart,trail,study,work,price,selected,pager,tab,close,offer,open,place,home,award,sponsor} from './law.mjs'
+import {wards,here,hub,influence,seen,heart,trail,study,work,price,selected,pager,tab,close,offer,open,place,home,award,sponsor,stayedUntil} from './law.mjs'
 const hints={
   'heist:sold0':['Two ostlers have seen a horse move at a man’s pace. Neither has seen the coat or heard the voice of the seller.','Pike says he has money for a doctor now. He must insist that the record say you took it, even if you aren’t to be held for it.'],
   'heist:sold1':['One of the new pennies has gone to another sitting. There are two faces underneath the top one.','She has no intention of appearing in court. Her signature floats a little way over the page.'],
@@ -10,7 +10,7 @@ const hints={
 }
 const need=x=>5+x.severity+Math.min(3,x.strikes)+x.pressure
 const times=(f,x)=>{
-  if(x.hold>f.now)return 'stayed '+(x.hold-f.now)+'h'
+  if(stayedUntil(f,x)>f.now)return 'stayed '+(stayedUntil(f,x)-f.now)+'h'
   if(x.due>f.now)return 'hearing in '+(x.due-f.now)+'h'
   return f.now>=x.due+12?'posted everywhere':'posted locally'
 }
@@ -27,6 +27,7 @@ function reasons(c,x){
   count(b.note,2,'counsel’s notes')
   count(b.review,3,'public review')
   count(b.packet,2,'separate exhibit')
+  count(b.doubleWitness,2,'testimony of your double')
   count(sponsor(c),sponsor(c),'the bar')
   count(precedent(c,x),2,'precedent')
   count(c.done('heist:trial')&&x.source.startsWith('heist:'),2,'inquiry')

@@ -1,6 +1,6 @@
 import {ally} from '../heist/ledger.mjs'
 import {people} from './posters.mjs'
-import {wards,hub,here,ward,place,hiding,offer,open,award,heart,sneak,work,fight,foot,study,trail,seen,influence,risk,issue} from './law.mjs'
+import {wards,hub,here,ward,place,hiding,offer,open,award,heart,sneak,work,fight,foot,study,trail,seen,influence,risk,issue,close} from './law.mjs'
 
 // Anyone may follow the circuit and wait at a stop. Perception saves travel,
 // a separate investigation opens a bloodless arrest or a third-party hearing.
@@ -49,6 +49,28 @@ function chances(c,t){
   return 'Out of reach on foot with this gear. Try a rope, a witness or lookouts at the next stop.'
 }
 const state=(f,j=f.hunt)=>f.traces[j]||{}
+// A betrayal follows the hunter from one circuit to another. The prisons
+// belong to gaol, but the petitions on its bridge belong to the common roll.
+const unheard=f=>people.filter((p,i)=>state(f,i).broken&&!state(f,i).heard)
+export function badWord(c){
+  const names=unheard(c.f).map(p=>p.name)
+  if(names.length)return 'Broken word · '+names.join(', ')+'. Others demand evidence before coming quietly. Reopen the hearing at the Hundredweight bridge.'
+}
+export function petitions(c,add){
+  if(c.at!=='gaolSteps')return
+  const f=c.f
+  for(const [j,p] of people.entries()){
+    const t=state(f,j)
+    if(!t.broken||t.heard)continue
+    const sum=t.broken==='hearing'?Math.floor(p.pay/2):0
+    const act=offer(c,add,'Broken promises')
+    act('petition'+j,'Stand surety for '+p.name,'Get the hearing you denied them. '+(sum?'Repay the extra '+sum+' coin. ':'')+'No letter or reward. Restore one trust in '+wards[p.issuer].name+'.',()=>{
+      t.heard=true;influence(f,p.issuer,1)
+      c.log('They call for the person who swore the first account. Your own name, three times. You stand up and tell the court which part you left out.\n\n'+p.clear+'\n\nThe clerk asks for a forwarding address. There is a noise from the public benches, a short unhappy laugh. Nobody gives you one.')
+      c.mark('appeal'+j,'Went back to court for '+p.name)
+    },{hours:t.evidence?3:8,cost:sum?{coin:sum}:{}})
+  }
+}
 // A spare hour can finish the setup before the fugitive arrives.
 export function signal(c,prev){
   const f=c.f,t=state(f)
@@ -73,7 +95,7 @@ export function lead(c){
   const f=c.f
   if(f.hunt<0)return ''
   const j=f.hunt,p=people[j],e=f.escort
-  if(e)return p.name+' · '+(e.mode==='caught'?'in custody at '+place(c,wards[e.lock].seat):e.mode==='hide'?'hiding, bound for '+place(c,p.home):'in your custody for '+place(c,wards[p.issuer].seat))
+  if(e)return p.name+' · '+(e.mode==='caught'?'in custody at '+place(c,wards[e.lock].seat):e.mode==='hide'?'hiding, bound for '+place(c,p.home):'in your custody for '+place(c,wards[p.issuer].seat))+(e.promised&&e.mode==='bound'?' · hearing promised'+(!state(f).evidence?', investigate at '+place(c,p.site):''):'')
   const r=road(f)
   if(hub(c)===r.pos)return p.name+' is here, moving in '+r.remaining+'h.'
   return p.name+' · '+(informed(c,j)?place(c,r.pos)+' for '+r.remaining+'h':'investigate at '+place(c,p.site))
@@ -89,9 +111,9 @@ export function huntScene(c){
   return report(c,j)+(road(f).pos===hub(c)?'\n\n'+p.face:'')+
     (watch.post===hub(c)&&watch.signal>f.now?'\n\nLookouts in place. Wait '+(watch.signal-f.now)+'h for the signal.':'')
 }
-function hold(c,mode){
+function hold(c,mode,promised=false){
   const f=c.f,p=people[f.hunt]
-  f.chase=null;f.escort={mode,seen:0}
+  f.chase=null;f.escort={mode,seen:0,promised}
   c.log(p.reason+' '+(mode==='hide'?'You agree to make for '+place(c,p.home)+'.':'You turn up the collar of the coat to show the paper badge. Everyone who needs to see it does.'))
 }
 function scramble(c,add,p){
@@ -165,8 +187,15 @@ function prisoner(c,add,p){
     return
   }
   const free=atCourt(c,p)?'':'Visit '+place(c,wards[p.issuer].seat)+' or the Last Court'
+  const costOfWord='Lose local trust. Other fugitives will demand evidence before trusting you.'
+  const breakWord=(promise,pay)=>{
+    t.broken=promise;f.tags.betrayed=true
+    finish(c,'cell',pay,p.cell)
+    influence(f,p.issuer,-5)
+    c.log('Someone in the queue writes down exactly what you promised '+p.name+'. By evening there’s a copy on the back of every notice. '+badWord(c))
+  }
   if(e.mode==='bound'){
-    act('handcuff','Collect '+p.pay+' coin on delivery','Leave the prisoner to the advertised proceedings.',()=>finish(c,'cell',p.pay,p.cell),{disabled:free})
+    act('handcuff',(e.promised?'Break your word · ':'')+'Collect '+p.pay+' coin on delivery',e.promised?costOfWord:'Leave the prisoner to the advertised proceedings.',()=>e.promised?breakWord('hearing',p.pay):finish(c,'cell',p.pay,p.cell),{disabled:free})
     act('hide','Break the seal and offer refuge','Breach of custody. Travel in hiding to '+place(c,p.home)+'.',()=>{
       e.mode='hide';issue(c,here(c),'Breaking an escort bond',1);c.log('You make a small cut in the red cord. One hard jerk will do it now. “We’ll have to look after each other.”')
     },{hours:0})
@@ -175,18 +204,11 @@ function prisoner(c,add,p){
     act('settle','Settle in '+place(c,p.home),'Use a local refuge or provide a coat. Lose the bounty and gain a friend.',()=>{
       finish(c,'shelter',0,p.refuge)
     },{cost:hiding(f,p.home)||c.done('spy:welcome')?{}:{cloth:1},disabled:local?'':'Reach '+place(c,p.home)})
-    act('betray','Turn in your passenger','Earn half the price. Local witnesses will remember.',()=>{
-      finish(c,'cell',Math.floor(p.pay/2),p.cell);influence(f,p.issuer,-5)
-      f.tags.betrayed=true
-    },{disabled:free})
+    act('betray','Turn in your passenger','Earn half the price. '+costOfWord,()=>breakWord('shelter',Math.floor(p.pay/2)),{disabled:free})
   }
   if(t.evidence)act('truth','Offer evidence for conditional discharge','Receive half the bounty, clear one local complaint if there is one and gain a correspondent.',()=>{
     const x=f.cases.find(x=>x.ward===p.issuer)
-    if(x){
-      f.cases=f.cases.filter(y=>y!==x)
-      if(f.selected===x.id)f.selected=f.cases[0]?.id||0
-      c.log('The bench withdraws your writ for '+x.title+'.')
-    }
+    if(x){close(c,x,'The bench withdraws one local complaint.');open(f,'hunt')}
     finish(c,'trial',Math.ceil(p.pay/2),p.clear)
   },{disabled:free,hours:3})
 }
@@ -226,8 +248,9 @@ export function hunt(c,add){
       c.log(p.chase)
     },{hours:0})
     if(t.evidence||heart(c)>=4){
-      act('promise','Promise a hearing','Ask the fugitive to come quietly. You decide the outcome at court.',()=>hold(c,'bound'))
-      act('protect','Offer shelter at '+place(c,p.home),'Travel in hiding. Risk a writ if the watch sees you.',()=>hold(c,'hide'))
+      const disabled=!t.evidence&&unheard(f).length?'They’ve heard about your last promise. Investigate at '+place(c,p.site)+'.':''
+      act('promise','Promise a hearing','Travel openly. Present evidence for half the bounty or break your word for full pay.',()=>hold(c,'bound',true),{disabled})
+      act('protect','Offer shelter at '+place(c,p.home),'Travel in hiding. Risk a writ if the watch sees you.',()=>hold(c,'hide'),{disabled})
     }
   }
   if(!informed(c,j))act('find','Ask around for a description','Get live locations. Wild + sight 3 or a deputy’s star also works.',()=>{

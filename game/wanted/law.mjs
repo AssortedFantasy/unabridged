@@ -90,7 +90,10 @@ export function beat(i,now){
 }
 export const chargeTime=(x,i)=>x.due+(i===x.ward?0:i===2?4:12)
 export const known=(x,i,t)=>chargeTime(x,i)<=t
-export const posted=(f,i,now=f.now)=>f.cases.filter(x=>known(x,i,now)&&x.hold<=now)
+// Sending a witness away and directing the watch to an alias run on
+// independent clocks. Ending either arrangement leaves the other intact.
+export const stayedUntil=(f,x)=>Math.max(x.hold,f.cast?.writ===x.id?f.cast.until:0)
+export const posted=(f,i,now=f.now)=>f.cases.filter(x=>known(x,i,now)&&stayedUntil(f,x)<=now)
 export const price=x=>x.severity*4+2*x.strikes
 export const reward=(f,i,now=f.now)=>posted(f,i,now).reduce((s,x)=>s+price(x),0)
 export const value=(c,k)=>Math.min(24,Math.max(1,Math.floor(c.item(k).value||3)))

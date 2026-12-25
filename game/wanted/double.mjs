@@ -11,8 +11,6 @@ const title=q=>owner(q.from)+' as “'+q.alias+'”'
 function drop(c,keep=false){
   const f=c.f,q=f.cast
   if(!q)return
-  const x=get(f,q.writ)
-  if(x)x.hold=0
   if(keep)c.give(id(q.from))
   f.cast=null
   if(f.page)open(f)
@@ -43,8 +41,8 @@ export function redirect(c,add){
       for(const k of pager(c,add,trophies(c))){
         act('blame'+k,'Put it on '+owner(k),'Spend '+prop(k)+'. Meet at '+place(c,wards[x.ward].seat)+'.',()=>{
           const alias=c.state.flags.disgrace.alias
-          x.work.double=true;x.hold=f.now+12
-          f.cast={from:k,alias,writ:x.id,meet:wards[x.ward].seat,until:x.hold}
+          x.work.double=true
+          f.cast={from:k,alias,writ:x.id,meet:wards[x.ward].seat,until:f.now+12}
           open(f,'cases')
           c.log('A man of ordinary intelligence would ask how you came by it. You make a point of waiting for the other clerk. He goes to the cupboard and comes out with a hat of the right size to arrest '+owner(k)+'.')
           c.mark('borrowed','Had a stand-in arrested on the common roll')
@@ -55,18 +53,18 @@ export function redirect(c,add){
   if(!['cases','writ'].includes(f.page))return
   if(q&&!prisoner(f)){
     const victim=owner(q.from),reason=present(c,q)?'':'Find '+victim+' at '+place(c,q.meet)
-    act('ditch','Show yourself to the escort','Recover the trophy. The writ comes straight back.',()=>{
+    act('ditch','Show yourself to the escort','Recover the trophy. End the diversion.',()=>{
       c.log('The escort sees the two of you together, right down to the same offensive tilt of the head. “Rotten luck,” he says, though it isn’t clear to which of you.')
       drop(c,true)
     },{disabled:reason})
     const easy=heart(c)>=4||taste(q.from)==='vanity'
-    act('split','Offer to share your name','Hire a double for three inspections. Lose the trophy. Writ resumes.',()=>{
+    act('split','Offer to share your name','Hire a double for three inspections. Lose the trophy. End the diversion.',()=>{
       c.log('“I get the east side of the street,” says '+victim+'. “And if I catch you using my name to borrow anything more substantial than a match I will knock your teeth out.”')
       f.cover+=3;drop(c);award(c,'mirror','Put a second self on wages','wantedSlip')
     },{cost:easy?{}:{coin:3},disabled:reason})
     act('van','Have the van called early','Restore the writ with two extra points of evidence. Move your double to prison.',()=>{
       const y=get(f,q.writ)
-      y.hold=0;y.pressure+=2;q.until=f.now
+      y.pressure+=2;q.until=f.now
       c.log('You give the first letter of the name. The van doors open like a saint’s two hands and clap shut on '+victim+'.')
     },{hours:0})
   }else if(q){
@@ -98,7 +96,7 @@ export function timeDouble(c,prev){
   if(!q||prev>=q.until||f.now<q.until)return
   const target=get(f,q.writ)
   if(!target)return
-  target.hold=0;target.pressure+=2
+  target.pressure+=2
   c.log('The van has taken '+title(q)+' to the Hundredweight. They gave a very good description of you on the way in. The writ is yours again.')
 }
 export function doubleAfter(c,a,prev){
@@ -116,7 +114,7 @@ export function doubleAfter(c,a,prev){
   const opened=!prev.marks['gaol:descent']&&c.done('gaol:descent')
   if(!route&&!opened)return
   const x=get(f,q.writ)
-  x.pressure=Math.max(0,x.pressure-2);x.work.packet=true
+  x.pressure=Math.max(0,x.pressure-2);x.work.doubleWitness=true
   f.cover+=2
   c.log('The last hand out of the prison fastens on your arm. “Suicide,” mutters '+owner(q.from)+', “ought to be very easy, looking at you.” They shake the prize out of a sleeve and give you two passes in the name you share. They will contradict the whole story.')
   award(c,'two','Broke the wrong self out of the Hundredweight','wantedInk')

@@ -9,7 +9,7 @@ import {initial,here,hub,ward,place,wards,oldCases,ingest,external,receipt,selec
 import {forecast,explain,modify,cross,cover,checkScene} from './wanted/watch.mjs'
 import {writs,caseScene} from './wanted/bench.mjs'
 import {freight,freightScene,arrive} from './wanted/freight.mjs'
-import {hunt,huntScene,lead,lose,signal} from './wanted/hunt.mjs'
+import {hunt,huntScene,lead,lose,signal,badWord,petitions} from './wanted/hunt.mjs'
 import {ring,ringScene,payroll} from './wanted/ring.mjs'
 import {police,patrolScene} from './wanted/patrol.mjs'
 import {redirect,redirectScene,leadDouble,timeDouble,doubleAfter,freed} from './wanted/double.mjs'
@@ -75,7 +75,7 @@ function actions(c,add){
     if(c.at===home||f.started&&here(c)>=0)start(c,add)
     return
   }
-  if(here(c)<0){pause(c,add);return}
+  if(here(c)<0){petitions(c,add);pause(c,add);return}
   if(!f.page){
     tab(c,add,'home','Open the local roll','Writs, cover, smuggling, crime and bounties')
     return
@@ -109,7 +109,7 @@ function journal(c){
   if(!f.active)return
   const x=selected(c)
   const line=[x?'Selected · '+x.title+' at '+place(c,x.site)+'. '+(x.due>f.now?'Posts locally in '+(x.due-f.now)+'h.':'Try '+place(c,wards[x.ward].seat)+' or the Last Court.'):'',
-    lead(c),leadDouble(c),f.job?'Payroll coach at '+place(c,payroll(f))+'.':'',f.ends.box&&!f.ends.fate?'Divide the payroll in the Tallow House.':'',
+    lead(c),leadDouble(c),badWord(c),f.job?'Payroll coach at '+place(c,payroll(f))+'.':'',f.ends.box&&!f.ends.fate?'Divide the payroll in the Tallow House.':'',
     f.patrol?'Report at '+place(c,f.patrol.site)+'.':'',f.loads.length?'Deliver to '+[...new Set(f.loads.map(x=>wards[x.dest].name))].join(', ')+'.':'']
   return line.filter(Boolean).join(' ')||'Common roll active. Open the local roll at public stations to work or suspend it.'
 }

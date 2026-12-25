@@ -48,6 +48,10 @@ If a spare hour gets the lookouts ready early, wait for the signal. In a foot ch
 
 Sworn prisoners travel openly. Deliver them at the issuing seat or the Last Court. A live delivery or conditional hearing earns a Deputy’s star. Wear it for exact reports. Take a deputy shift to investigate local complaints. Compare both the writing hand and the print before naming anyone.
 
+If you **promise a hearing**, present evidence to keep your word. You can investigate while travelling with the prisoner. Delivering them for full pay instead, or turning in a passenger you offered to shelter, costs trust. Word reaches the other fugitives. Heart alone won’t persuade them to come quietly until you’ve made amends.
+
+With the roll active, stand surety at [the Hundredweight](gaol.md) bridge for each person you betrayed. Repay the extra half of any full bounty. Evidence reduces the hearing from eight hours to three. You regain one local trust, but they never write to you.
+
 ## Connections
 
 - Selling stolen human attributes in [The court of small forfeits](heist.md) can leave old complaints on file. Allies from Rook Row help carry freight, evade scrutiny, argue your case or improve prices. A noisy robbery can open a fresh writ.
@@ -61,7 +65,9 @@ Sworn prisoners travel openly. Deliver them at the issuing seat or the Last Cour
 
 With a clerk’s past or an active Guile calling, introduce yourself under a better name in [Good company](disgrace.md). Get someone’s personal possession and unequip it. Select a writ, put it on somebody else and choose whose prize to spend. The watch leaves you alone on this charge for twelve active hours.
 
-Meet the double at the issuing seat in time. Get the trophy back or hire them to cover three inspections. Either way the charge returns. If you wait too long, the charge comes back with two extra points against you and the double goes to the Hundredweight. An escape from inside brings them out, restores the trophy, grants two passes and turns them into a defence witness. Clearing the writ also frees them, but they keep the prize.
+Meet the double at the issuing seat in time. Get the trophy back or hire them to cover three inspections. Either way the charge returns. If you wait too long, the charge comes back with two extra points against you and the double goes to the Hundredweight. If you paid the witness to go away, that stay continues independently. The two stays overlap.
+
+An escape from inside brings your double out, restores the trophy, grants two passes and turns them into a defence witness. Their testimony adds two points even if you’ve already entered a separate exhibit. Clearing the writ also frees them, but they keep the prize.
 
 Selling the second likeness closes the writ and sets a rival loose. On your next arrival at that seat they can cost two additional coin and two heat. Confront them through Writs and witnesses. You can sell them your name or take the trophy back.
 

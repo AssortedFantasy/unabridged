@@ -1,13 +1,17 @@
+import {reward} from './law.mjs'
 const route='go:green go:market go:wantedRoom wanted:sign'.split(' ')
 const moves=s=>s.trim().split(/\s+/).map(k=>k.startsWith('@')?'go:'+k.slice(1):k.startsWith('!')?k.slice(1):'wanted:'+k)
 const test=(name,s,check)=>({name,steps:[route,moves(s)],check})
 const payroll='@market !buy:wood !buy:oil viewhome viewstreet brigade viewcrew runbox bench @quay viewhome viewcrew grease @free viewhome viewcrew ticket @court viewhome viewcrew unlock'
 const chase='viewhunt hunt0 @market viewhome viewhunt waitfor run pace0 pace1 pace2 pace3 handcuff'
+const hearing='viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor promise @market viewhome viewhunt'
 const first='hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell'.split(' ').map(k=>'heist:'+k)
 const falseName='!path:past !path:pastcell @market !disgrace:openhere !disgrace:alias !disgrace:pastwidow !disgrace:scribe viewhome viewstreet threat viewhome viewcases writ1 viewalias blamemarket'
 const laundry='@market @quay @free @court @gaolSteps !gaol:spy !gaol:inside !gaol:corrupt !gaol:silver !gaol:hide !gaol:inside !gaol:import !gaol:spoon !gaol:close !gaol:toWash !gaol:cut !gaol:cart'
 const escapeAgain=' @court @gaolSteps !gaol:spy !gaol:toWash !gaol:inside !gaol:corrupt !gaol:silver !gaol:silver !gaol:silver !gaol:hide !gaol:close !gaol:cart'
 export default [
+  test('The witness stays away after the van',falseName+' writ1 question pressure !rest !rest',c=>c.f.cast.until<=c.f.now&&c.f.cases[0].pressure===4&&!reward(c.f,0)),
+  test('The witness stays away after a confession',falseName+' writ1 question pressure ditch !rest',c=>!c.f.cast&&!reward(c.f,0)&&c.f.now>=c.f.cases[0].due),
   test('frozen face',falseName+' viewhome pause !rest !rest sign',c=>!!c.f.cast&&c.f.now<c.f.cast.until),
   test('fleeing rival',falseName+' !rest !rest spend @green @market viewhome viewcases sellname',c=>!c.f.rival&&c.f.cases.length===0),
   test('another life','!path:past !path:pastchart viewstreet dip !path:trainguile !path:takepalm !disgrace:openhere !disgrace:inspect !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft',c=>c.has('disXwantedRoom')&&!c.state.flags.disgrace.heard),
@@ -15,7 +19,9 @@ export default [
   test('rival',falseName+' van spend viewcases strike',c=>!c.f.rival&&c.has('disXmarket')),
   test('wrong self',falseName+' van @quay @free @court @gaolSteps !gaol:spy !gaol:toWash !gaol:inside !gaol:import !gaol:spoon !gaol:close !gaol:cut !gaol:inside !gaol:corrupt !gaol:silver !gaol:hide !gaol:close !gaol:cart',c=>c.done('wanted:two')&&c.has('disXmarket')),
   test('dispatch','@market !buy:salt !buy:cloth viewhome viewhouses lease rider @quay @free viewhome viewhouses lease @quay @market viewhome viewtrade pack1 wrapsalt viewtrade line viewhome viewhouses send !rest',c=>c.done('wanted:runner')&&!c.f.remote.length),
-  test('evidence','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor promise @market viewhome viewhunt truth',c=>c.f.outcomes[0]==='trial'),
+  test('evidence',hearing+' truth',c=>c.f.outcomes[0]==='trial'&&!c.f.traces[0].broken),
+  test('The word goes round',hearing+' handcuff',c=>c.f.traces[0].broken==='hearing'&&c.f.trust[0]===-3&&c.count('coin')===22),
+  test('No forwarding address',hearing+' handcuff @quay @free @court @gaolSteps petition0',c=>c.done('wanted:appeal0')&&c.f.traces[0].heard&&c.count('coin')===17&&c.f.trust[0]===-2),
   test('intercept the return leg','viewhunt hunt0 !rest !rest !rest waitfor',c=>c.f.now===28),
   test('lookouts catch the bailiff','viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts run pace0 pace1 pace2 pace3 handcuff',c=>c.f.outcomes[2]==='cell'&&c.count('coin')===31),
   test('missed signal','viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts !wait run',c=>c.f.chase?.gap===9),
