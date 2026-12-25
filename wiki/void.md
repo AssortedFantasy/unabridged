@@ -1,0 +1,70 @@
+# The other side of March
+
+From Brackenford Green, go through Hartwood and Houndfell to the Blue Stair. Enter **The moon’s back kitchen**, ask about the garden and step into March. The knight left you the use of a flying cottage. Read the flight book at the Arch, then board the Small Mercy to explore a second solar system. You can leave immediately with no supplies.
+
+## Flying the cottage
+
+Take a sighting before your first flight. Watch another star go out from a different orbit. The two sightings will let you chart a hidden planet.
+
+Plotting and landing are free. In a coasting transfer the cottage travels halfway around the sun while the destination keeps moving. The chart compares **the planet’s position at arrival** with the end of your arc. Within 12° either way, the sail handles the difference. Otherwise you can wait aboard until the next window, pay extra jars to correct the course or fly direct in about a third of the time. Waiting and flying both advance the [world clock](Rules.md), sometimes by days.
+
+Sun jars refill in any orbit. Sunlight works fastest near Cinder. One lamp oil gives up to five jars. Pressure glass increases capacity from nine to fourteen. A walking seed and a piece of cloth triple the rate of solar charging.
+
+To leave an island, return to the landing place and board. **Ring for home** gets you straight back to the Blue Stair for free. The cottage waits at the Arch.
+
+## Fieldwork
+
+| World | What to try |
+| --- | --- |
+| Cinder | Get the frozen gale at the white wind before touching the bright sea. It also speeds cooling at the dig. Brush to save finds. Steam clears two layers and yields glass but destroys the objects permanently. |
+| Lilt | Study all four field notes. A signal names the receiver or result first, then the doer, then the action. The third word sends it. At three swell, wait for the water to go down. |
+| Quince | Collect sleepy pollen in the whisker forest. Each move lands first, then gravity pulls. Both cells count. Grip to cancel a pull, leap to skip a column. Finish with a spare foot and at least one hide. You can retry freely. |
+| Loom | Pause the race to change shifts. While running it advances even if you leave. It stops at unison or when someone passes 24 winters. Rewind to retry. |
+
+## Connections
+
+Pressure glass, walking seeds and hour pearls are also reagents at [Blue Pottle](brew.md). Save a piece of pressure glass for Lilt if you want every option. A seven-leaf sole from Dob takes you from Hartwood straight to the Blue Stair. An ear of Lilt lets you hear the river at Orr Ferry.
+
+## Spoilers
+
+### Find the nursery
+
+Fit the **−192h** orbit. You need two recipe clues to descend on Black and two settled worlds to decide the outcome. You can leave the gallery and return. The four-witness ending needs specific decisions on all four worlds, so check those before settling any of them.
+
+### Cinder
+
+Clear the kiln and date the town **Shell, Reed, Tin**, oldest first. Go below and ask what went wrong for the clue. For Senn’s school brush twice in each of the three trenches, cooling as needed, then finish the kiln. This preserves six finds from all three cultures. The school lets you borrow a fork at the dig which reveals the next instruction on Black. Get pressure glass separately from the bright sea. Alternatively auction the eggs for 22 coins or seal the oven for two iron and three glass.
+
+### Lilt
+
+Call the sea with **sh va io**, then ask it to shelter Pip with **im sh am**. Enter the hearing and hear the diver for the clue. To ask Pip privately, use **im va io**. The following calls at court are final.
+
+| Call | Outcome |
+| --- | --- |
+| im va am | Take Pip to the potboy at the inn for an ear of Lilt. |
+| im ur am | Return her to the common mind. Receive the ear and consult the tide. |
+| ur im el | Spend one pressure glass to make Pip an independent moon. |
+| im ur ut | The diver takes Pip. Receive 25 coins. |
+
+### Quince
+
+These routes assume a fresh drive with no inversions.
+
+- **Button** — Walk twice, descend, climb, walk twice.
+- **Mrs Blue** — Descend, climb three times, walk, descend, walk.
+- **The twins** — Walk, climb, walk four times, walk and grip, walk.
+
+Bringing back the twins opens the little door. Try on the shoe for the clue. Wake Quince for renewable seeds, root the stalk for a four-hour trip to the Arch or return all three herds to let the shepherds tend the dream and feed you.
+
+### Loom
+
+Read **The account** in the birthday hall for the clue. From hiring day, run two hours, swap Bell and Cor, run two hours, swap Ada and Bell and run two hours. Release the hands at twenty winters and return to the hall. The union pays an hour pearl every 24 hours, up to three. Ownership pays five coins every 12 hours, up to thirty. Collect either at the hall or the Arch. Cutting the belt gives four pearls and a diamond once and ends paid washing shifts.
+
+### Black
+
+Press the blunt end, turn the tooth towards home, stroke west to east, then wait a day or spend an hour pearl. Look into the three panes and take the hand. Lay your brass key in the print for the knight’s last words and nine coins. You keep the key.
+
+- **Bring the inns alongside** opens the green door at the Fox and Firkin. Trade bread for pressure glass there.
+- **Make a harbour** connects the Arch and Black by a two-hour line. Swim down for an ear of Lilt and guide dreams for hour pearls.
+- **Give the twin both its feet** grants the seven-leaf sole. Follow the last footprint for a star that fills the jars in one hour.
+- **Teach the worlds to choose** needs Senn’s school, Pip independent or settled at the inn, the shepherds tending Quince and the union running Loom. It opens both the green door and one-hour school roads from the moon’s kitchen to all four inhabited worlds.
