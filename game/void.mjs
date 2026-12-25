@@ -3,10 +3,10 @@
 import {flight,shipPlaces,aboard,place} from './void/flight.mjs'
 import {tests} from './void/routes.mjs'
 
-const campaigns=[]
+import cinder from './void/cinder.mjs'
+const campaigns=[cinder]
 const places={
   ...shipPlaces,
-  voidRim:place('Cinder','The sun hangs forever above a snowbound city.'),
   voidChoir:place('Lilt','A hollow sea full of singing wire.'),
   voidPith:place('Quince','Islands of porous green flesh.'),
   voidSpoke:place('Loom','A mill town on the ring.'),
