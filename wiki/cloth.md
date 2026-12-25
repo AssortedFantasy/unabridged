@@ -19,6 +19,8 @@ In the drawdown each group of eight marks is a pass of the shuttle. A square mea
 
 Every row and every column must contain both marks. The longest uninterrupted run, including across the repeat boundary, is the float. More than four needs working skill five or study four. Use hard warp and soft weft or two-ply, and keep floats to three or less for two quality points.
 
+Watch for **hand-set draft** on the frame. Recalling a house draft, starting on another row or repeating the same picks preserves the house pattern. Weave a different pattern to gain Lore. At study three, a hand-set draft with floats of four or less can recover one missing quality point. A hand-set length at full quality earns recognition at the mill.
+
 Working skill is Craft plus half focus rounded down. Study is Lore plus half sight rounded down. Social skill is Heart plus speech.
 
 ## Colour and cutting

@@ -38,7 +38,9 @@ export default [
  {name:'test the window light',steps:[flat,a('site0','lift','guest','tenant1','housekeep','site0','placeCurtain')],check:c=>c.f.tenants.includes(1)&&c.has('ink',2)&&c.has('cloth',2)},
  {name:'two caps different finishes',steps:[quick,sew('head','Cap'),'go:clothYard','go:market','buy:cloth','buy:oil',a('@clothYard','@clothCut','unroll','opencloth'),sew('head','Cap','edge','edgewax'),a('wear:clothCap','@clothTailor','labelCap','cycle')],check:c=>c.trait('rain')===1&&c.count('clothCap')===2&&c.f.labels.clothCap[0].number===1},
   {name:'the roadside hood',steps:[quick,sew('head','Hood'),'wear:clothHood'],check:c=>c.trait('warmth')===2},
-  {name:'hand draft',steps:[length,a('ties','tie0','end0','tieback','chain','press3','press4','frame','weave')],check:c=>c.f.lengths===1},
+  {name:'hand draft',steps:[length,a('ties','tie0','end0','tieback','chain','press3','press4','frame','weave')],check:c=>c.f.lengths===1&&c.done('cloth:design')},
+  {name:'A recalled herringbone keeps its figure',steps:[length,a('patterns','draftpoint','ties','record','recall0','frame','weave')],check:c=>c.f.rolls[0].weave==='fancy'&&!c.done('cloth:design')},
+  {name:'An extra repeat is still tabby',steps:[length,a('ties','chain','press1','press2','frame','weave')],check:c=>c.f.rolls[0].weave==='plain'&&!c.done('cloth:design')},
   {name:'coat and matching socks',steps:[purple,sew('coat','Coat','fit','fitclose'),sew('feet','Socks'),'wear:clothCoat','wear:clothSocks'],check:c=>c.f.labels.clothCoat[0].stripe==='purple'&&c.trait('warmth')>=5&&c.trait('speed')===1},
   {name:'pond and ply',steps:[yard,a('@clothWool','raw','flax','ret3'),'rest',a('break','away','yarn','spinlinen','drawPly','spinlinen','drawPly','@clothLoom','warp','warpclothLinenPly','weft','weftclothLinenPly','patterns','draftbasket','bolt','@clothYard','@clothCut','unroll','openclothLinenBasket'),sew('bed','Curtain')],check:c=>c.has('clothCurtain')},
   {name:'common grazing',steps:[yard,a('@clothPens','shear','rent','flock0','graze0','clip','flock1','graze1','clip','flock2','graze2','clip','rights','@fell','road','@clothPens','common')],check:c=>c.done('cloth:common')}

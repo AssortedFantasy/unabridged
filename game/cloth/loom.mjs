@@ -9,6 +9,14 @@ const settings={
   point:['Herringbone',[51,150,204,105],'1234'],
   rib:['Cross rib',[85,85,170,170],'1234']
 }
+const houseRows=Object.entries(settings).map(([key,[,lifts,order]])=>[key,[...order].map(n=>lifts[n-1])])
+function sameRepeat(rows,pattern) {
+  return pattern.some((_,start)=>{
+    for(let i=0;i<rows.length*pattern.length;i++)
+      if(rows[i%rows.length]!==pattern[(start+i)%pattern.length])return false
+    return true
+  })
+}
 export function setup() {
   return {
     loom:'',draft:'plain',lifts:[85,170,85,170],order:'1234',tie:0,warp:'',weft:'',
@@ -27,7 +35,11 @@ function longest(bits) {
 }
 function draft(f) {
   if(!f.order)return {block:'Choose at least two treadles.',picture:'Empty chain.',kind:'fancy'}
-  const mat=[...f.order].map(n=>Array.from({length:8},(_,x)=>(f.lifts[n-1]>>x)&1))
+  const rows=[...f.order].map(n=>f.lifts[n-1])
+  // Read the actual cloth. Recalling a house draft, renumbering bars or
+  // doubling the repeat changes neither its weave nor its authorship.
+  const house=houseRows.find(([,pattern])=>sameRepeat(rows,pattern))?.[0]
+  const mat=rows.map(mask=>Array.from({length:8},(_,x)=>(mask>>x)&1))
   const columns=Array.from({length:8},(_,j)=>mat.map(r=>r[j]))
   const a=Math.max(...mat.map(longest)),b=Math.max(...columns.map(longest))
   const block=!isFinite(a)?'A whole pick floats free. Change a lift.':!isFinite(b)?'A warp end never binds. Change the treadling or tie.':''
@@ -35,10 +47,10 @@ function draft(f) {
   const face=mat.flat().filter(Boolean).length/mat.flat().length
   let kind='fancy'
   if(peak===1)kind='plain'
-  else if(peak===2&&mat.every((r,i)=>i%2===0||r.join('')===mat[i-1].join('')))kind='basket'
-  else if(peak===2&&mat.every((r,i)=>r.join('')!==mat[(i+1)%mat.length].join(''))&&f.draft!=='point')kind='twill'
+  else if(peak===2&&a===2&&[0,1].some(start=>rows.every((m,i)=>i%2!==start||m===rows[(i+1)%rows.length])))kind='basket'
+  else if(peak===2&&rows.every((m,i)=>m!==rows[(i+1)%rows.length])&&house!=='point')kind='twill'
   else if(peak>=3&&(face>=0.70||face<=0.30))kind='satin'
-  return {block,peak,kind,face,picture:mat.map(r=>r.map(i=>i?'■':'·').join('')).join(' / ')}
+  return {block,peak,kind,face,house,picture:mat.map(r=>r.map(i=>i?'■':'·').join('')).join(' / ')}
 }
 function fibresFor(c,key) {
   const tags=c.item(key).tags
@@ -80,7 +92,7 @@ function rank(c,d) {
   let q=0
   if(c.item(f.warp).tags.includes('warp')||c.item(f.warp).tags.includes('ply'))q++
   if((c.item(f.weft).tags.includes('weft')||c.item(f.weft).tags.includes('ply'))&&d.peak<=3)q++
-  if(f.draft==='custom'&&study(c)>=3&&d.peak<=4)q++
+  if(!d.house&&study(c)>=3&&d.peak<=4)q++
   return Math.min(2,q)
 }
 function cutOff(c,bulk) {
@@ -96,9 +108,9 @@ function cutOff(c,bulk) {
     const r=makeRoll(f,{warp,weft,weave:d.kind,quality,draw:f.lifts.join('.')+'/'+f.order,face:Math.round(100*d.face)})
     c.log('The last three picks go in close together. You cut a little way beyond them and knot the loose ends. '+details(r)+'. Weaving quality +'+quality+'. It is on the table at the dyehouse and the cutting room.')
   }
-  if(f.draft==='custom'&&quality===2)c.mark('design','Bound every end in a hand-set draft')
+  if(!d.house&&quality===2)c.mark('design','Bound every end in a hand-set draft')
   if(f.woven.length>=5)c.mark('weaver','Wove the five cloth structures')
-  c.xp('craft',2);if(f.draft==='custom')c.xp('lore',2)
+  c.xp('craft',2);if(!d.house)c.xp('lore',2)
 }
 function threads(c,add) {
   const f=c.f,side=f.loom,act=row(add,side==='warp'?'Along the length':'Across the width')
@@ -233,7 +245,7 @@ export function loomScene(c) {
   if(c.at!=='clothLoom')return
   const d=draft(f)
   return 'Warp — '+ribbon(c,f.warp)+' · weft — '+ribbon(c,f.weft)+'. Two skeins each.\n\n'+
-    'Treadles '+(f.order||'empty')+' · '+d.kind+(d.block?' · '+d.block:' · longest float '+d.peak+' · warp covers '+Math.round(d.face*100)+'%')+'.\n\n'+
+    'Treadles '+(f.order||'empty')+' · '+d.kind+(d.block?' · '+d.block:' · '+(d.house?'house draft':'hand-set draft')+' · longest float '+d.peak+' · warp covers '+Math.round(d.face*100)+'%')+'.\n\n'+
     d.picture+'\n\n■ warp up · · weft up. '+(f.tie?'Editing bar '+f.tie+'.':'Each group shows one pick, left to right.')
 }
 
