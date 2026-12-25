@@ -11,7 +11,7 @@ export const items={
   wrFish:item('The fish of Grief','A flicker of a fin. Just behind it, a rush of bright scales under your skin.','charm',{wild:2,sail:3,luck:2}),
   wrSong:item('My six voices','What I say once I have said seven times, and the seventh may be heard as far as morning.','charm',{speech:4,spirit:3}),
   wrTimbrel:item('The seamless round','Stretched on a hoop of gold. Whatever is sounded here cannot be silenced.','tool',{focus:3,heart:1,lore:1}),
-  wrWheel:item('A white sun at my back','It rises with me. I feel its heat even at the bottom of the sea.','back',{fire:5,vigor:12,spirit:4}),
+  wrathWheel:item('A white sun at my back','It rises with me. I feel its heat even at the bottom of the sea.','back',{fire:5,vigor:12,spirit:4}),
   wrMace:item('The end of Doru','My name beaten into the iron so many times that it might be mistaken for decoration.','hand',{blade:2,might:5,guard:2}),
   wrFlood:item('The river that killed a god','A running shoal under each foot. No current in the world can drown them.','feet',{wild:2,sail:5,speed:4,rain:4}),
   wrChild:item('The little copper pan','I feel the hammering of her little hand right through the brass of the handle.','offhand',{heart:2,speech:3,guard:1}),
@@ -23,7 +23,7 @@ export const items={
 }
 const deaths={
   wheel:['Nail him to the sky','A sun at my back · fire, vigor, spirit.',
-    'I pound him flat against the sky. I take up the terrible remnant of him and hold it up between me and the sun. A coin of darkness over the face of the day.\n\nI put my thumb to the middle. I press. A little point of light. It burns through my thumb and I laugh. Another point of light. The bones of my arm are full of light. OUT THROUGH HIM, SUN. All at once the thousand holes are one great hole. I stand in it where my enemy was, and my shadow falls across the kingdom, and there is nothing in the air between me and the first of all mornings.','wrWheel',
+    'I pound him flat against the sky. I take up the terrible remnant of him and hold it up between me and the sun. A coin of darkness over the face of the day.\n\nI put my thumb to the middle. I press. A little point of light. It burns through my thumb and I laugh. Another point of light. The bones of my arm are full of light. OUT THROUGH HIM, SUN. All at once the thousand holes are one great hole. I stand in it where my enemy was, and my shadow falls across the kingdom, and there is nothing in the air between me and the first of all mornings.','wrathWheel',
     'Now there is a white sun hanging low over the world. As I walk I see my shadow walking ahead of me in the long grass. Where I leap it leaps over a mountain.'],
   mace:['Beat his last heart out upon the world','The end of Doru · blade, might, guard.',
     'I come down out of heaven at a run. All the way down the wall I am beating his heart against the world. I have the great red thing by the end of a cord and at the end of each long swing I let it strike. Once for the woman with the shutters! Once for the boat made of doors! Once for every little spit of fat on the coal of a poor man’s hearth!\n\nI see his face come up for the last time in the metal of the world under my feet. “Little animal,” he says.\n\nI give him the little animal. I drive him through the iron with the heel of my little foot.','wrMace',
