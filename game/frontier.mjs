@@ -1,0 +1,215 @@
+// Plover Basin. Gates at frost, red and steppe. Stable places ploverE1 through
+// ploverI5 etc. See frontier/basin.mjs for the axial index and generated strata.
+// Deeds frontier:camp, nation, vote, stand, breach, tenure, road, atlas, rent,
+// witnesses, concord, league, dominion. Exports in frontier/train.mjs.
+// Every source with a deed can send a settler, see frontier/people.mjs.
+// Only frontier:roll advances campaigns. No automatic turns outside the basin.
+import {hexes,ix,code,pid,toIndex,gates,exit,dirs,next,adj,region,you,sides,house,name,world,open,net,
+  wet,local,tide,elevated,road,count,mode,speed,job,list,tab,spend,give,plus,record,plots,generate,move,reveal} from './frontier/basin.mjs'
+import {ground,build,support,economy,siteName,realm} from './frontier/ground.mjs'
+import {settle,roster,rollPeople,hands} from './frontier/people.mjs'
+import {plan,campaigns,report,battleText,siege,drill,troops} from './frontier/front.mjs'
+import {statecraft,courtText,courtsMenu,claims,government,diplomacyTick} from './frontier/council.mjs'
+import {puzzles,wonders,legend,mysteries} from './frontier/wonders.mjs'
+import {prizes,chestText,train,gifts} from './frontier/train.mjs'
+import {tests} from './frontier/replays.mjs'
+
+const init=()=>({
+  land:[],courts:[],eras:[],i:-1,page:'field',view:0,row:0,skip:0,member:0,side:1,goods:'',
+  start:-1,home:-1,charter:'',name:'',tax:'ordinary',ends:[],acts:{},crisis:0,people:[],
+  turn:0,infamy:0,refugees:0,falls:0,held:0,taken:0,dead:0,jobTurn:-1,sluice:0,offset:0,
+  bag:{orders:6,grain:10,cane:6,lime:5,ore:3,salt:2,shot:3,silver:9,voice:5,clues:1},
+  arm:{foot:2,bows:1,horse:0},annals:[],news:[],boons:{},secrets:puzzles(),solved:[],lastWord:''
+})
+function setup(c) {
+  const f=c.f
+  generate(c);plan(c)
+  f.secrets.start=(c.state.seed>>>1)%5;f.secrets.shadow=c.state.seed%3
+  c.log('The old map has a blue oval here. You find wagons making a dry crossing, and among the wagon wheels the little high-finned bones of fish. A string of boys are picking mussels off a telegraph of bell wires someone ran out when the water first went down.')
+  c.log('“Plover Basin,” says a carter. “An acre is a piece of land you can see from the middle of itself. They’ve found sixty-one so far. They aren’t agreed on who it belongs to.”\n\nThree families and a little armed company have come with you. Settle here at the gate or walk farther in. Only Call the roll advances the other nations.')
+  record(f,'The first wagon crossed into Plover Basin.')
+}
+function roll(c) {
+  const f=c.f
+  f.turn++
+  const news=[]
+  const before=tide(f,-1)
+  if(tide(f)!==before)news.push('Water '+(tide(f)>before?'rises':'falls')+' to '+tide(f)+'.')
+  news.push(...campaigns(c),...rollPeople(c))
+  if(f.boons.boat)plus(f.bag,'grain',3)
+  gifts(c)
+  news.push(...economy(c),...diplomacyTick(c))
+  f.bag.orders=5+Number(f.charter==='watch')+Math.min(3,hands(f,'runner'))+Math.min(2,Math.floor(realm(f)/10))
+  plan(c)
+  for(const id of sides) {
+    const q=f.courts[id]
+    if(q.plan?.type==='ride'&&f.land[q.plan.at].flag===you)news.push(house(f,id)+' plan a raid at '+code(q.plan.at)+'!')
+  }
+  if(!news.length)news.push('The names on the page are all still living.')
+  f.news=news;f.page='field'
+  c.log('Roll '+f.turn+' · '+news.join(' '))
+}
+const guides=[
+  ['First holding','Inspect acre to settle free land and gather once per roll. Your first claim comes with a Moot barn and two companies on the wall. Walk into the next plot to settle there. Three holdings and five households let you found a nation in Council.'],
+  ['Orders','Orders pay for major works, diplomacy and assaults. Movement uses ordinary hours. Call the roll advances the lake, armies, wages and food. Orders reset to five, plus bonuses from population, messengers and your constitution. Nothing in the basin advances when you leave.'],
+  ['Roads','Build roads in Works from one acre to the next. Supply runs outwards from the seat through open, friendly or associated land. No passage through a siege or flood. A causeway carries supply over water. Each terrain below the water level is flooded. Raise banks or build a Stone garth to gain height.'],
+  ['Hunger','Each two households eat one grain, rounded up, plus one per three garrison. First local production, then road supply. Deficits force migration. A village at zero trust will break away. Give rations or call a meeting in Inspect acre. Stores always has paid work.'],
+  ['Borders','The four nations post their intentions in Company. The free gates are reserved. A neighbouring town can join you by vote. The former owner must trust you and keep its seat. A seasonal right is older than the current flag. Honouring it or outlawing it will change the border.'],
+  ['War','Recruit at a friendly acre. Each three travelling companies cost a silver per roll, rounded up. Invest a hostile town on its own plot using Siege. The whole train of soldiers stays behind and eats grain. Return to make an assault once a roll. Siege lines, old ruins and the names of the dead stay on the land.'],
+  ['People','Every other adventure with a deed can send one worker. Invite them at home. A building that suits a guest’s trade earns tenure after two rolls. A Song room teaches a new trade. Display an item in Stores to earn a benefit here. If the town falls you can ransom the piece.'],
+  ['Old lake','Black and white posts move from world to world. Identify one with a clue in Inspect acre. To learn more, date old stonework or raise a Song room. Read the three ages from the Survey. Six accounts bring you to E5.']
+]
+function counsel(f) {
+  return sides.map(id=>house(f,id)+' · '+mode(f,id)+' · '+f.courts[id].faith+' · '+report(f,id)).join('\n')
+}
+function summary(f,i) {
+  const h=f.land[i]
+  if(!h.known)return code(i)+' · uncharted'
+  return [name(f,i),plots[h.kind][0],house(f,h.flag),wet(f,i)?'flooded':'',h.site?siteName(h):'',
+    h.siege?'siege':'',h.wonder?'black post':'',h.seen?'':'unvisited'].filter(Boolean).join(' · ')
+}
+function mapText(f) {
+  const p=f.page
+  if(p==='ages')return f.eras.map(([t,s])=>t+' · '+s).join('\n\n')
+  if(p==='archive')return f.annals.slice(f.skip,f.skip+5).join('\n\n')
+  if(p==='survey')return 'E1 · Pale Reach. A5 · Kettle Country. I5 · Sorrel Sea. Rows run west to east. Select an acre to inspect the register.\n\n'+
+    'Water now and next seven rolls · '+Array.from({length:8},(_,i)=>tide(f,i)).join(' / ')+'. Black posts heard · '+f.solved.length+'/10.'
+  if(p==='strip')return 'Row '+f.row+' · select an acre. Your position · '+name(f,f.i)+'.'
+  const i=f.view,h=f.land[i],links=h.road.map(code)
+  return [summary(f,i),'Height '+elevated(h)+' · '+h.pop+' families · local grain '+h.stock+' · trust '+h.loyal+' · garrison '+h.unit+' · walls '+h.wall+' · defence '+support(f,i)+'.',
+    (i in net(f)?'On the supply road. ':'')+'Roads · '+(links.join(', ')||'none')+'. '+(h.wonder?wonders[h.wonder][0]+'.':''),
+    h.past.join('\n')].join('\n\n')
+}
+function survey(c,add) {
+  const f=c.f,p=f.page
+  if(p!=='survey')tab(add,f,'survey','Survey')
+  if(p==='survey') {
+    for(let r=1;r<=9;r++) {
+      const row=f.land.map((h,i)=>i).filter(i=>hexes[i].r===r-5)
+      const positions=row.filter(i=>f.land[i].known)
+      const label=code(row[0])+'–'+code(row.at(-1))
+      add('row'+r,label+' · '+positions.length+' surveyed',{hours:0,group:r<=5?'North and centre':'South',hint:positions.map(i=>code(i)+(f.land[i].flag===you?' home':'')+(f.land[i].wonder?' post':'')+(f.land[i].siege?' siege':'')).join(' · ')},()=>{f.row=r;f.page='strip'})
+    }
+    tab(add,f,'ages','The three ages','Oldest first.','Archive')
+    tab(add,f,'archive','Chronicle','Last forty notices.','Archive',{skip:0})
+  }else if(p==='strip') {
+    for(const [i,h] of f.land.entries())if(hexes[i].r===f.row-5)
+      add('view'+code(i),summary(f,i),{group:'Register',hours:0,disabled:h.known?'':'Approach from an adjacent acre'},()=>{f.view=i;f.page='register'})
+  }else if(p==='register') {
+    const routes=net(f),i=f.view,h=f.land[i]
+    tab(add,f,'strip','Return to row '+f.row)
+    if(i!==f.i&&i in routes&&f.i in routes&&h.seen)add('rush','Take the post to '+code(i),{
+      group:'Travel',hours:Math.max(1,Math.ceil((routes[i]+routes[f.i])/3)),hint:'Via the seat. No marching order.'},()=>{
+        c.log('Fresh teams at the turn. The driver calls out your destination and you are handed into the first cart away.');move(c,i)
+      })
+    if(!h.seen&&speed(c,'lore','sight')>=4)add('glass','Read the next ridge',{group:'Register',hours:1,hint:'Reveal neighbouring terrain. Does not count as a visit.'},()=>{
+      for(const j of adj[i])f.land[j].known=true;c.log('You line up the points of the gate with a crooked tree on the horizon and draw in the outline of the hill.')
+    })
+  }else if(p==='archive')for(let j=0;j<f.annals.length;j+=5)add('page'+j,'Notices '+(j+1)+'–'+Math.min(f.annals.length,j+5),{hours:0,group:'Chronicle'},()=>{f.skip=j})
+}
+function overview(c) {
+  const f=c.f,h=world(c),i=f.i,w=local(c),p=f.page
+  const status='Roll '+f.turn+' · '+f.bag.orders+' orders · water '+tide(f)+' → '+tide(f,1)+' · height '+elevated(h)+(wet(f,i)?' · flooded':'')+' · '+w.season+' '+w.kind
+  const localText=[house(f,h.flag),siteName(h),h.pop+' households',h.stock+' local grain',h.loyal+' trust',h.unit+' garrison',
+    'defence '+support(f,i),i===f.home?'seat':i in net(f)?'supplied':h.flag===you?'cut off':'',h.siege?'siege':''].filter(Boolean).join(' · ')
+  const extra=h.wonder?'Black post · '+wonders[h.wonder][0]+'. ':''
+  const stats='Train · '+list(f.bag)+'.'
+  let body
+  switch(p) {
+    case 'field':body=[localText,extra+(h.native?'Old claim · '+house(f,h.native)+'. ':'')+(h.road.length?'Road to '+h.road.map(code).join(', ')+'.':''),
+      !count(f)?'Start on free ground in Inspect acre.':'',f.news.slice(0,3).join(' ')].filter(Boolean).join('\n\n');break
+    case 'ground':body=[localText,stats,'Seasonal right · '+house(f,h.native)+'. '+extra+(h.find?'Worked '+h.find+' times. Strip soft ground four times and only chalk remains.':'')].join('\n\n');break
+    case 'works':case 'sites':body=localText+'\n\n'+stats+' Raise roads at both ends of a crossing above water or fit causeways.';break
+    case 'post':body=legend(f);break
+    case 'assembly':body=statecraft(f)+'\n\n'+stats;break
+    case 'diplomacy':body=counsel(f);break
+    case 'audience':body=courtText(f)+'\n\n'+stats;break
+    case 'war':body=battleText(c)+'\n\n'+stats;break
+    case 'army':body='Travelling · '+(list(f.arm)||'no troops')+'. Due '+Math.ceil(troops(f.arm)/3)+' silver each roll. Lost '+f.dead+' companies. '+f.held+' sieges held, '+f.falls+' lost. '+f.taken+' victories in the field.\n\n'+stats;break
+    case 'guest':case 'letters':case 'people':body=roster(c);break
+    case 'pieces':case 'train':case 'craft':case 'import':body=chestText(c);break
+    case 'help':body=guides[f.view].join(' · ');break
+    default:body=mapText(f)
+  }
+  return status+'\n\n'+body
+}
+function walk(c,add) {
+  const f=c.f,i=f.i
+  for(const [d,dir] of dirs.entries()) {
+    const j=next(i,d)
+    if(j<0)continue
+    const h=f.land[j],w=local(c,j),water=wet(f,j)&&!h.bridge
+    const pace=water?speed(c,'wild','sail'):speed(c,'wild','speed')
+    const hours=Math.max(1,(road(f,i,j)&&!water?1:water?4:2)+(w.storm?1:0)-Math.floor(pace/4))
+    const exposure=(w.frost?Math.max(0,2-c.trait('warmth')):w.storm?Math.max(0,2-c.trait('rain')):0)
+    const enemy=mode(f,h.flag)==='war'
+    const loss=Math.max(0,Math.ceil((enemy?2:0)+(water?1:0)+exposure-speed(c,'guile','stealth')/3))
+    add('go'+code(j),dir+' · '+name(f,j),{group:'Walk',hours,hint:[plots[h.kind][0],house(f,h.flag),h.wonder?'post':'',
+      road(f,i,j)?'road':'',water?'boat':'',h.siege?'siege':'',loss?loss+' damage before guard':''].filter(Boolean).join(' · ')},()=>{
+      if(loss)c.hurt(loss)
+      c.log((water?'You take a log punt across to ':'You follow the '+(road(f,i,j)?'high road':'wheel ruts')+' to ')+h.name+'.'+(enemy?' The patrol goes up the hill after you.':''))
+      move(c,j)
+    })
+  }
+}
+function act(c,add) {
+  const f=c.f,p=f.page,h=world(c),gate=exit(f.i)
+  if(p!=='field')tab(add,f,'field','Back to '+code(f.i))
+  if(['field','ground','works','army','war','assembly','diplomacy','train'].includes(p))
+    add('roll','Call roll '+(f.turn+1),{hours:8,group:'Plover Basin',hint:'Resolve wars, food, wages, flooding and reset orders. Read Company for rival plans.'},()=>roll(c))
+  if(p==='field') {
+    tab(add,f,'ground','Inspect acre','Gather, settle, investigate, hear claims.','Acre')
+    tab(add,f,'works','Works','Roads, walls and buildings.','Acre')
+    tab(add,f,'people','Households','Invite settlers from other adventures.','Acre',{skip:0})
+    tab(add,f,'train','Stores','Imports, supplies, wages and collections.','Acre')
+    if(h.flag||h.loss||h.siege)tab(add,f,'war',h.siege?'Siege lines':'Garrison and siege','Visit the line or the old battlefield.','Acre')
+    tab(add,f,'survey','Survey','Map, road post, three ages and chronicle.','Government')
+    tab(add,f,'army','Company','Muster troops and see rival intentions.','Government')
+    tab(add,f,'diplomacy','Embassies','Petitions, pledges and ceasefires.','Government')
+    tab(add,f,'assembly','Council','Nation, taxes, laws and ambitions.','Government')
+    tab(add,f,'help','Field manual','Play, rules and recovery.','Government',{view:0})
+    walk(c,add)
+  }
+  if(p==='ground'){ground(c,add);claims(c,add);mysteries(c,add)}
+  if(p==='post'){mysteries(c,add);tab(add,f,'ground','Inspect acre')}
+  if(p==='works'||p==='sites')build(c,add)
+  if(p==='sites')tab(add,f,'works','Back to works')
+  if(['people','letters','guest'].includes(p))settle(c,add)
+  if(['train','craft','pieces','import'].includes(p))train(c,add)
+  if(['survey','strip','register','ages','archive'].includes(p))survey(c,add)
+  if(p==='war')siege(c,add)
+  if(p==='army')drill(c,add)
+  if(p==='diplomacy'||p==='audience')courtsMenu(c,add)
+  if(p==='assembly')government(c,add)
+  if(p==='help')for(const [j,[title]] of guides.entries())add('topic'+j,title,{group:'Field manual',hours:0},()=>{f.view=j})
+  add('out',gate?'Leave for '+c.place(gate).name:'Return to '+c.place(f.entry).name,{group:'Travel',hours:gate?1:5,hint:'The basin waits at this roll.'},()=>{
+    c.move(gate||f.entry);c.log('A thread of blue wool tied to a post. Beyond it the world is old and the roads are dry.')
+  })
+}
+export default {
+  id:'frontier',title:'Plover Basin',
+  guide:{at:'frost',text:'Cross the old lake bed to lead an armed company, settle a nation or negotiate a border. Other entrances in Kettle Country and the Sorrel Sea.'},
+  places:Object.fromEntries(hexes.map((h,i)=>[pid(i),{
+    name:'Plover Basin · '+h.key,links:[],
+    desc:c=>{const r=c.f.land[i];return r?r.name+' · '+plots[r.kind][0]+'. '+plots[r.kind][1]:'A drying wind off the old lake.'}
+  }])),
+  items:prizes,init,
+  actions(c,add) {
+    if(Object.hasOwn(gates,c.at))add('enter','Cross into Plover Basin',{group:'Plover Basin',hint:'A territorial campaign across sixty-one acres. Stop whenever you want.'},()=>{
+      if(!c.f.land.length)setup(c)
+      c.f.entry=c.at
+      move(c,gates[c.at])
+    })
+    if(Object.hasOwn(toIndex,c.at))act(c,add)
+    if(c.at==='coast'&&c.has('frontCup')&&c.f.sip!==c.day)add('spring','Speak through the walking spring',{group:'Plover Basin',hint:'Recover ten health and catch two fish.'},()=>{
+      c.f.sip=c.day;c.heal(10);c.give('fish',2);c.log('The sea purls up round your knees. A pair of white fish come through from the old lake.')
+    })
+  },
+  scene(c){if(Object.hasOwn(toIndex,c.at))return overview(c)},
+  journal(c) {
+    const f=c.f
+    if(f.land.length)return 'Roll '+f.turn+' · '+count(f)+' holdings · '+f.solved.length+' black posts heard. '+(f.solved.length>=6&&!f.lastWord?'Listen at E5. ':'')+
+      'Gates in the Pale Reach, Kettle Country and Sorrel Sea.'
+  },
+  tests
+}
