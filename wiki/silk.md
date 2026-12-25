@@ -1,0 +1,48 @@
+# The Ninth Daughter
+
+From Orr Ferry enter the Free City of Lorn and look for Ninth Daughter Mill. Work the Common Shaft to earn wages and stock the warehouse. Visit the Buttonhole to organise the hands and the Counting House to fill orders or settle a strike.
+
+## Play
+
+The belt visits up to eight machines from left to right, once per pass. Each machine immediately puts its output in the common bins. Missing inputs cause a skip. The preview shows the resulting bins and heat. Refit the line without losing stock. Save one custom drawing with **Trace this layout**.
+
+| Machine | Takes | Makes | Heat |
+|---|---|---|---|
+| Reel | Free cocoons | Three yarn and one husk | +1 |
+| Double | Two yarn | Beam | 0 |
+| Plain loom | Beam and yarn | Bolt | 0 |
+| Indigo vat | Yarn | Blue | +3 |
+| Brocade loom | Blue and beam | Flag | +1 |
+| Card punch | Blue | Card | 0 |
+| Flue | Husk | Oil | −4 |
+| Splice | Card and bolt | Lace | +1 |
+
+Heat starts at zero each shift and carries between passes. Place a flue **before** the next machine would exceed six. Seal the jacket to raise the limit to eight. A shift producing any bolt, flag, card or lace pays two coins. Choose more passes to fill orders faster. Three passes require a delegate.
+
+### Organising
+
+- **Io** wants a pay floor. Bring two bolts or testify about waiting wages after two shifts. Io’s reels produce an extra yarn.
+- **Tull** wants closed vats. Use a vat, skip no machines and finish cold. Tull improves both vats and flues.
+- **Nera** wants pattern rights. Return two cards to her. Nera doubles punch output.
+
+Put a signed delegate in charge on the floor. For a stoppage, include two signed delegates’ demands and stock the kitchen. Bring bread or fish or exchange plain bolts for stew. Only picket rounds consume meals. If supplies run out, work the street kitchen. Production stops during a strike. Returning to work resets pressure but keeps delegates, stock and demands.
+
+Each personal clause costs three pressure. The elected board costs four more and needs all three trades. Send the matching delegate to answer each of the first three challenges. Each can answer once per strike. Every fourth round consumes two meals. Settle with Venn at the Counting House.
+
+## Connections
+
+[Candle Fen](fen.md) wax can seal the jacket or help Tull. Sign out a **Wind flag** for instant passage between Lorn, Orr Ferry, Shingle Bay and the Oyster Steps. **Surgeon’s lace** heals twelve instantly. A mill settlement and an elected board both help at [the Royal Steps](reef.md).
+
+## Spoilers
+
+### A clean shift and the board
+
+Work the original line first. Add a second flue to Tull’s blue pattern and run one pass with a spare husk. Sign Tull and put him in charge. For the night school prize, run three passes of Reel, Double, Plain loom, Reel, Double, Indigo vat, Brocade loom, Flue.
+
+For all four clauses, sign all three delegates and demand the board. Start with five meals or more. Counter with Io, Tull and Nera, then walk the line. Underwrite the vats with two oil at the Counting House and hold the vote. The board enables all three machine bonuses together. Venn’s private offer permanently ends the strike with the pay floor alone.
+
+### Ninth ward petition
+
+Bring one flag and one card in mill stock to the Card Loft. Recruit Nera with the signature and follow the coal buckets in the Counting House. At the Last Court call Nera and the porter to cover copying, theft and profit. You can clear the seats without losing the case. Hobb at the Lashings, a Talking pearl and the copper cook after the choir can also testify.
+
+Judgment ends the toll and gives you the **Ninth ward deed** to present at the Lashings. Alternatively, spend a lace in the loft to teach abstention and turn cards into wind flags, or sell the petition for 25 coins and leave the toll in force. Each resolution closes the other two.

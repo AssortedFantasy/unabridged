@@ -1,0 +1,61 @@
+# The Stair at Low Water
+
+From Shingle Bay follow Rimhaven to the Jade Estuary. At the Royal Steps choose a landing to start a harbour, plant a floating garden or fit out a pirate vessel. Only ringing the bell moves the tide. Your settlement will wait while you travel.
+
+## The harbour
+
+The landing is permanent. Behind the wall, Creek escapes wind damage. The customs post earns a coin per tide. The drowned wells supply a pitch per tide.
+
+The Survey Walk has three rows of four plots. Only neighbours sharing a side count. Inspect a plot to build, raise, exchange or repair it. Raising costs one wood and reduces depth by one. A building at the wrong depth sits idle. The bell forecast shows yields, hunger, damage and raid strength before you commit.
+
+| Tide | Bank / Creek / Bar | Other effects |
+|---|---|---|
+| Bare feet | 0 / 1 / 2 | Low water |
+| Blue flood | 1 / 2 / 3 | High water |
+| Flower rain | 0 / 1 / 2 | Garden ponds sweeten one step |
+| Black wind | 1 / 2 / 3 | Storm, possible raid and succession |
+
+- Keep fish fences at depths one and two. They yield an extra rice beside mangroves. Trees produce more beside open plots.
+- Each working house eats one rice and supplies one crew, doubled beside a working yard. Each missing rice costs one crew and one renown.
+- Protect Creek and Bar beside a mangrove or with a working horn tower anywhere in the row. Wind damage follows harvest. Mend it for free on the Survey Walk.
+- Visit Builders’ Bridge for free wood and rice, pitch production, patrols and public works. The breakwater ends wind damage. Raids are separate. Meeting enemy strength repels a raid.
+
+## Finch’s Garden Wheel
+
+The six baskets form a ring. Pond roots want sweet water, reed roots mixed and coral roots sea. Match water twice to ripen a seed. ↑ means it will grow at the next bell. Anchor the wheel to stop rotation, turn it manually, fit a cup to keep the right water for one tide or use dew for immediate growth.
+
+Select a ripe basket for its **roots**, then take pollen from a ripe neighbour for the **flower colour**. Both parents return to bud. The library keeps every new cross permanently. Harvest also returns a plant to bud. After five seed types, open a school to cross distant baskets.
+
+## The fleets
+
+A voyage costs two harbour rice. Steer through five bends. Crossing a lane costs one wind. Every turn in combat shows the enemy’s next move. You act first. Wet mats block an attack and gain wind against fire. Grapple once, then board through shields. Raking deals one while evading, free on a flying proa.
+
+Abandoning a voyage or sinking loses its cargo. Return to the Nutmeg Jetty to try again. After a successful return, unload before setting sail. Sell goods for coins or issue them to the harbour.
+
+A peaceful visit, local sale or flagship victory opens a clan’s business at Three Stools. Escorting traders and sharing meals improves regard. At negative regard an oath stops giving its benefit. The least friendly clan raids at Black wind unless all three have at least three regard or you have secured peace.
+
+## Succession
+
+Prepare at the House of Masks before Black wind. A reign lasts four tides. You can train grown heirs, gain supporters with rice and obtain promises to stand down. The star marks the lawful heir. The eldest law follows roll order, crews rewards support and ebb favours the lowest standing clan.
+
+When the mask falls vacant, call the next ruler and crown them. The lawful choice is free. Overruling costs renown. A passed-over lawful heir or a much stronger rival may set up a rival court, adding one to raids. Feed, recall or expel rivals. Each successor keeps a trade and inherits another. Choose which to preserve. A working chart school increases inheritance capacity.
+
+## Connections
+
+A [Candle Fen](fen.md) coracle unlocks the proa without a yard. Rush wax gives the garden a steady dew supply and a completed charter unlocks automatic watering. [The Ninth Daughter](silk.md) supplies storm-deflecting wind flags. Its elected board helps abolish inherited sentences.
+
+## Spoilers
+
+### Three captains
+
+Take the channel through all five bends. Moor, escort the trader, patch the ship, fly friendly colours and tie a ribbon at the buoy. Escorting from the starting regard gives enough for friendly colours. Exchange names at landfall.
+
+For the Salt Widows use a red reed flower or fund the arrears. For the Green Knives use iron or buy out the sentences. The Divers take a Talking pearl or an air chamber. With all three oaths active spend four renown to end raids and open the white boundary.
+
+At the boundary fight the wall or use a **Widow’s lantern** and **Compass leaf** together. Grow the leaf from pond roots and red pollen. Take the tooth to Jade. Breaking it awards gems and renown. Making a gate permanently opens a ferry to the Lashings.
+
+### The lower court and the old grove
+
+Build the eighteenth step in the first reign and protect the hidden entrance in the second. Return to the Royal Steps. Joining the courts gives rice and shared inheritance. Hiding them gives three storm songs.
+
+Harvest all nine root and colour combinations. Catch the numbered louse at the wheel after discovering six seed types and take it to Jade. Plant the **Green scion** there. A wild grove saves one sinking ship per voyage. A family graft adds a permanent inheritance slot.
