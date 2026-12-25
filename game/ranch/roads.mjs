@@ -1,6 +1,7 @@
 import {breeds,traits,room,active,rank,page,go,ready,items,tagged} from './base.mjs'
 import {adopt} from './stock.mjs'
-import {weather,season} from '../weather/climate.mjs'
+import {weather} from '../weather/climate.mjs'
+import {watchMenu} from './wild.mjs'
 
 const fairs=[
   ['green','kitchen','The Cross parish cook is taking shares in a winter kitchen. She tastes your salt from the tip of a very small spoon.'],
@@ -175,9 +176,10 @@ export function agents(c,add,field=false){
   if(f.tab==='sales')sales(c,add)
   if(f.tab==='hauls')hauls(c,add)
   if(f.tab==='agents'){
+    watchMenu(c,add)
     const special=f.freight
     if(special)hauls(c,add)
-    else page(c,add,'hauls','Take a waybill','Carry freight on the roads. Equip the halter first.')
+    else if(!f.round)page(c,add,'hauls','Take a waybill','Carry freight on the roads. Equip the halter first.')
     page(c,add,'sales','Sell farm goods',whereFair(c))
     team(c,add)
     for(const [k,b] of Object.entries(breeds)){

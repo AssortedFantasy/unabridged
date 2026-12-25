@@ -1,4 +1,4 @@
-import {weather,season} from '../weather/climate.mjs'
+import {weather} from '../weather/climate.mjs'
 import {breeds,fields,traits,load,stock,clamp,tagged,rank,ready,go} from './base.mjs'
 
 export const makeFields=()=>fields.map((_,i)=>({grass:[14,11,10,9][i],wet:[2,3,1,2][i],soil:2,fence:false,shelter:false,ditch:false,seed:false}))
@@ -19,7 +19,7 @@ const fieldWords=[
 export function need(a,p,i,w){
   const breed=breeds[a.breed]
   const extra=(w.frost||w.storm)&&!p.shelter&&breed.land!==2
-  return Math.max(1,load(a)-Number(i===breed.land)+Number(extra))
+  return Math.max(1,load(a)-Number(i===breed.land)+Number(extra)-Number(p.lick>0))
 }
 export function cycle(p,i,w){
   const wet=clamp(p.wet+(w.wet?2:w.heat?-2:i===1?0:-1),0,5)
@@ -79,6 +79,7 @@ function midnight(c,h){
       if(qty)failed++;else manure++
       care(c,a,i,p,w,!qty,born)
     }
+    if(p.lick&&group.length)p.lick--
     if(grazed&&p.grass<2)p.soil=clamp(p.soil-1,0,5)
     else if(!group.length)p.soil=clamp(p.soil+1,0,5)
   }
@@ -101,7 +102,7 @@ export function summary(c,i){
   const tomorrow={...p}
   cycle(tomorrow,i,w)
   const needAll=stock.reduce((n,a)=>n+need(a,tomorrow,i,w),0)
-  return fields[i]+' · '+stock.length+' head · grass '+p.grass+'/'+cap(p,i)+' → '+tomorrow.grass+' · need '+needAll+(f.reserve&&needAll?' + 2 held':'')+' · '+w.kind
+  return fields[i]+' · '+stock.length+' head · grass '+p.grass+'/'+cap(p,i)+' → '+tomorrow.grass+' · need '+needAll+(f.reserve&&needAll?' + 2 held':'')+' · '+w.kind+(p.lick?' · lick '+p.lick+' nights':'')
 }
 export function fieldScene(c){
   const f=c.f,i=f.land,p=f.fields[i],w=next(c)
@@ -142,6 +143,9 @@ function strong(f){
 }
 export function fieldActions(c,add){
   const f=c.f,i=f.land,p=f.fields[i],w=climate(c,i),draft=strong(f)
+  if(!p.lick)add('lick','Put out a salt lick',{cost:{ranchSalt:1},hint:'For three occupied nights each animal needs one less feed, minimum one.'},()=>{
+    p.lick=3;c.log('They crowd round the post like bees at a flowering bush.')
+  })
   const mower=Boolean(draft||c.wears('ranchDraft'))
   const work=mower||rank(c,'craft','might')>=5?1:3
   const dry=w.wet&&!f.loft

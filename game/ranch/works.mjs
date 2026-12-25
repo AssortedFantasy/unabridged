@@ -1,4 +1,4 @@
-import {page,go,rank,tagged,ready,traits,breeds,fields} from './base.mjs'
+import {page,rank,tagged} from './base.mjs'
 import {weather} from '../weather/climate.mjs'
 
 // Recipe keys beginning + take a tagged ingredient, with a concrete

@@ -49,7 +49,7 @@ item('String','Horsehair bow','weapon wood hair',15,'A short bow recurved at bot
 item('Lash','Three-strand catch rope','rope tool leather',11,'The spliced loop stands open on its own.','tool',{wild:1,haul:1})
 item('Bell','Brazen cow bell','bell brass metal',12,'First prize at a stock fair. You can hear it under the ground.','charm',{luck:2,speech:1})
 item('Rosette','Rosette of the four yards','silk cloth luxury',30,'The other way up, the pleats spell out the names of the judges.','charm',{heart:2,luck:2})
-item('Tally','Stock farm halter','mount animal horse',9,'Wear to bring the animal assigned at Cross Sticks with you. View the animal for its traits.','mount',{})
+item('Tally','Stock farm halter','mount harness',9,'Wear to bring the animal assigned at Cross Sticks with you. View the animal for its traits.','mount',{})
 item('Draft','Long ash yoke','wood tool harness',12,'Two ash bows adjusted to the cleft of a shoulder.','tool',{haul:2,might:2})
 item('Saddle','Trade saddle','leather harness pack',20,'Split tree, double cinch and a strap for the rider to hold in a pinch.','back',{speed:2,haul:3})
 item('Nest','Reed hamper','basket reed pack',6,'For carrying the smallest animals.','back',{haul:2,rain:1})

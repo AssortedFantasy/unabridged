@@ -1,5 +1,4 @@
 import {breeds,capacity,occupied,stock,room,traits,fields,statNames,fmt,describe,chosen,busy,rank,ready,clamp,go,page,tagged} from './base.mjs'
-import {season} from '../weather/climate.mjs'
 
 export const starters=['red','tinder','hill','bell','apple','snow','grey']
 export const band=a=>a.young?'young · '+a.young+' nights':a.ail||a.shape<2?'needs care':a.preg?'due in '+a.preg.days+' fed nights':a.bag?'ready':'resting'
@@ -167,7 +166,7 @@ export function animal(c,add){
     collect(c,add,a,b)
     if(a.ail){
       const remedy={thirst:'Carry two buckets up the bank','sore foot':'Wash and pack the hoof',fright:'Sit out the weather together'}[a.ail]
-      const herb=tagged(c,'medicine herb','herb')
+      const herb=c.has('ranchMedicine')?'ranchMedicine':tagged(c,'medicine herb','herb')
       add('treat',remedy,{hint:'Clear '+a.ail+' and gain 1 trust.',cost:a.ail==='sore foot'?{[herb]:1}:{},hours:rank(c,'lore','focus')>=4?1:3},()=>{
         a.ail='';a.trust=clamp(a.trust+1);a.shape=clamp(a.shape+2);c.xp('lore',2);c.log('When you stand up she follows you. You put the gate back on its hinge and wait to see that she is eating.')
       })
