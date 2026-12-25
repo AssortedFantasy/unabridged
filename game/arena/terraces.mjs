@@ -2,6 +2,7 @@ import {clubs,styles,full,athletes,clubRoster} from './people.mjs'
 import {stars} from './field.mjs'
 import {link,back,page,pages} from './club.mjs'
 import {startGame} from './league.mjs'
+import {looseWhistle,clinic,shadow,gamble} from './pit.mjs'
 const teams=Object.keys(clubs)
 const score=r=>r.w+' won, '+r.d+' drawn, '+r.l+' lost · '+r.for+'–'+r.against
 export function fans(c,add){
@@ -15,7 +16,7 @@ export function fans(c,add){
       if(Object.values(f.rivals).filter(x=>x.bond).length===5)c.mark('terrace','A seat in five rival grounds')
     })
   }
-  if(f.games>=2&&!f.verdict){
+  if(looseWhistle(f)&&!f.verdict){
     if(c.at==='brass'&&!f.mould)add('mould','Inspect the wrong whistle mould',{group:'Chimneyball'},()=>{
       f.mould=true;c.log('The foundry whistle has a second mouth. Blow gently and it ends a possession. Blow hard and it erases the sound of the first whistle. The maker stamps the mould with a small crooked W.')
     })
@@ -23,7 +24,7 @@ export function fans(c,add){
       f.stamp=true;c.log('Each referee is paid twice. A blue line between the columns gives the initials of the person who bought the extra breath. W. Potts. Maud’s father.')
     })
   }
-  if(f.games>=6&&!f.mirror&&!f.released&&c.at==='glass'&&!f.glass)add('glass','Interview the second player',{group:'Chimneyball'},()=>{
+  if(shadow(f)&&!f.mirror&&!f.released&&c.at==='glass'&&!f.glass)add('glass','Interview the second player',{group:'Chimneyball'},()=>{
     f.glass=true
     c.log('The girl in the pitch is wearing your opponent’s colours. She puts a hand to her face. So do all four runners. “I’ve spent my career doing as I’m told,” she says, “and the only name on my letters is To Whom It May Concern. Tell them I want my own dressing hook.”')
   })
@@ -33,13 +34,13 @@ export function terraceScene(c){
   switch(f.screen){
     case 'crowds':return 'The scarf shelf · '+f.scarves+'/11. After each meeting the rivalry grows by one, plus one for a close game and one if you foul. At 3, challenge for the scarf. Visit rival grounds to meet the supporters.'
     case 'fan':return club.name+' · '+c.place(club.at).name+'\n'+club.ground+'\n\n'+styles[club.style]+' '+(r?score(r)+' · rivalry '+r.feud+'/9\n'+(r.bond?'You have a standing invite.':club.ritual)+' '+(r.crown?'Scarf won.':'')+(Math.abs(r.run)>1?' '+Math.abs(r.run)+' straight '+(r.run>0?'wins.':'losses.'):''):'First meeting ahead.')+'\n\n'+clubRoster(f,k).map(id=>full(id)+' '+athletes[id].base.join('/')).join(' · ')
-    case 'committee':return 'Maud Potts keeps the minutes on each successive layer of paint. The walls are half a yard thick.\n\n'+
-      (f.games<2?'The next hearing follows two completed games.':
-       'Double whistle · '+(f.verdict||'open')+'\nCare fund · '+(f.pledge||'hearing after four games')+'\nMirror registration · '+(f.mirror?'registered':f.released?'independent':'hearing after six games'))
+    case 'committee':return (f.verdict==='rig'?'Maud still makes you knock. She has moved her father’s photograph to face the wall.':f.verdict==='alarm'?'An empty wooden hook for every official who left town after the match. Maud saved the one at the end for her father.':'The room behind the showers smells of tobacco and wet boots. Maud stands on the drain to stop anyone listening through it.')+
+      (!f.games?' “Get a game under you. Then we’ll talk.”':'')+(f.pledge==='both'?' A framed ticket from Kit’s benefit hangs by the door.':'')
     case 'case':return 'The double whistle\n\nThe club laundress stamps on the spare whistle. Two different notes, both loud enough to stop play. Every Friday a man from the foundry collects the ones that no longer work. Maud used to tell him which players had good lungs. This time she followed him.\n\n'+
       (f.mould?'The foundry makes whistles that cancel the first call.':'Look at the mould in the Ninth Borough, or send for a casting.')+' '+(f.stamp?'Two columns of payments. Both signed W. Potts.':'Find the officials’ payroll in the Last Court, or order a copy.')+
-      (f.stamp&&f.mould?'\n\nMaud takes out a third, little whistle. “My father forgot he had a daughter. I was an apprentice when he placed the first order. Call the hearing if you like. He’ll say he did it for me.”':'')
-    case 'carefund':return 'When Kit strained a knee the team couldn’t afford the surgeon. The band pawned the brass for her. Now the surgeon wants to open a clinic in the bandstand and the band have come to get their instruments out of pawn. Both want half the same gate.'
+      (f.stamp&&f.mould?'\n\nMaud takes out a third, little whistle. “My father forgot he had a daughter. I was an apprentice when he placed the first order. Go on. Ask him who he did it for.”':'')
+    case 'carefund':return 'Kit’s knee went out on the stairs. You can hear the joint slip every time she stands. The band pawned the brass to pay for a surgeon to come out from the city. He wants the bandstand for a clinic. The drummer wants to know who’s buying his instruments back.'+
+      (c.job==='hand'?' You take Kit’s weight. The surgeon sees the way you brace the knee. He offers his old ground for a benefit, free of charge.':c.past==='court'?' The drummer knows you from the wedding circuit. He’ll cover the pitch hire.':'')
     case 'mirror':return 'A reflection has left the Glass Does and filed for wages. The league says a reflection belongs to whoever is nearest the glass. You have an offer for the registration. The other side has a petition, signed by children who have been training after dark to keep their shadows out of the wrong hands.\n\n'+
       (f.glass?'She wants a hook with a name on it. Maud has written ECHO on the rail. A note follows from the players’ union. They could use a roving witness.':'Find the second player in the Glass Marches.')
   }
@@ -48,6 +49,7 @@ export function terraceActions(c,add){
   const f=c.f
   const open=(...xs)=>link(c,add,...xs)
   const k=f.rival,r=f.rivals[k]
+  gamble(c,add,startGame)
   switch(f.screen){
     case 'crowds':
       for(const id of pages(teams,f)){
@@ -62,17 +64,17 @@ export function terraceActions(c,add){
       open('crowds','Other stands')
       break
     case 'committee':
-      if(!f.verdict)open('case','Inspect the laundry find','case','Chimney inquiry · opens the Foundry Shield.','Hearings',null,f.games<2?'Finish two games.':'')
-      if(!f.pledge)open('carefund','Hear the brass band','carefund','Decide how to spend the care fund.','Hearings',null,f.games<4?'Finish four games.':'')
-      if(!f.mirror&&!f.released)open('mirror','Read the duplicate contract','mirror','A grievance from the Glass Does.','Hearings',null,f.games<6?'Finish six games.':'')
+      if(!f.verdict&&looseWhistle(f))open('case','Split the whistle','case','Who pays for a second call? Opens the Foundry Shield.','Back room')
+      if(!f.pledge&&clinic(f))open('carefund','Visit Kit in the sick bay','carefund','Pay for the clinic, the band or a benefit match.','Back room')
+      if(!f.mirror&&!f.released&&shadow(f))open('mirror','Look behind the glass','mirror','A second player wants the shirt on her back.','Back room')
       break
     case 'case':{
       if(!f.mould)add('cast','Send for a casting',{cost:{ore:1},hint:'Alternatively visit the Ninth Borough.'},()=>{f.mould=true;c.log('One blow stops the match. The next takes the first blow out of the air. A crooked W is stamped into the handle.')})
       if(!f.stamp)add('copy','Order a payroll copy',{cost:{ink:1},hint:'Alternatively visit the Last Court.'},()=>{f.stamp=true;c.log('W. Potts has paid each official twice. Maud says her father was never generous without a reason.')})
       if(f.stamp&&f.mould){
-        add('alarm','Call a public hearing',{hint:'Permanent · one extra read per league match.'},()=>{
+        add('alarm','Blow it from the centre spot',{hint:'Permanent · one extra read per league match.'},()=>{
           f.verdict='alarm';c.mark('witness','Made the double whistle public');c.xp('heart',3)
-          c.log('Old Potts stands up, says he did it for Maud and sits down again. She puts her own whistle on the table beside his. Since that day the visiting captain can stop play once to consult the officials’ notes.')
+          c.log('You blow once and Old Potts tears out of the box. You blow twice and the sound dies in every throat. The officials run. “For you,” he shouts, throwing the book at Maud. She passes out the pages. By nightfall every captain in the league has the right to see the officials’ notes.')
           f.screen='committee'
         })
         add('rig','Take the hush payment',{hint:'Permanent · 15 coin and stronger defence for three full fixtures. Two league points deducted this season or next.'},()=>{

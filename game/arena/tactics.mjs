@@ -1,5 +1,6 @@
 // The two leading attacks form the public scouting report. Resolve the
 // committed plan only after choosing a guard. Neither side gets rerolls.
+import {turnNoise} from './pit.mjs'
 import {attacks,guards,odds,carrier,dist,own,skill,goalValue,endPos,nextPost,
   total,remaining,left,resolve,clamp,heatAfter,swap,kick,shotChance,runners,has} from './field.mjs'
 
@@ -21,18 +22,41 @@ function utility(g,m,d,style){
   if(style==='grind'&&g.score[g.side]>=g.score[1-g.side])bias+=.33
   return (1-foul/100)*(p/100*(value*aim+(time>2?.24:0))-.12)+foul/100+bias
 }
+// Watch voluntary plays only. A shot taken because time ran out tells
+// us nothing about whether the next possession will start with a shot.
+export function readPattern(g){
+  const tape=g.chart.filter(x=>x.s===g.side&&!x.forced).slice(-3)
+  if(tape.length<2||Math.min(remaining(g),left(g))<=1)return {}
+  if(tape.slice(-2).every(x=>x.m==='goal')&&(tape.length<3||tape[0].m!=='goal'))return {cover:{kind:'block'},warning:true}
+  if(tape.length<3)return {}
+  const a=tape[0].m,d=tape[0].d
+  const result={}
+  if(tape.every(x=>x.m===a)){
+    if(a==='pass'){
+      // Repeated give-and-go. Mark the most frequent available target.
+      const count=id=>tape.filter(x=>x.target===id).length
+      const i=[0,1,2,3].filter(i=>i!==g.ball).sort((i,j)=>count(own(g)[j].id)-count(own(g)[i].id))[0]
+      if(count(own(g)[i].id)>=2)result.cover={kind:'mark',i}
+    }else result.cover={kind:a==='goal'?'block':'check'}
+  }
+  if(d!=='mark'&&tape.every(x=>x.d===d))result.guess={kind:d}
+  return result
+}
 export function attacking(g){
   const style=g.style[g.side],ds=guards(g)
+  const {guess}=readPattern(g)
   return attacks(g).map(m=>{
     // Price a general check and the danger of a good read.
     const check=utility(g,m,ds[0],style)
     const focus=m.kind==='goal'?ds[1]:m.kind==='run'?ds[2]:ds.find(d=>d.kind==='mark'&&d.i===m.i)
-    const v=.63*check+.37*utility(g,m,focus,style)
+    const typical=.63*check+.37*utility(g,m,focus,style)
+    const v=guess?typical*.18+.82*utility(g,m,guess,style):typical
     return {m,v}
   }).sort((a,b)=>b.v-a.v)
 }
 function defending(g,plans){
   const style=g.style[1-g.side]
+  const {cover,warning}=readPattern(g)
   return guards(g).map(d=>{
     let v=0
     for(const [i,{m}] of plans.slice(0,3).entries()){
@@ -43,6 +67,7 @@ function defending(g,plans){
     if(style==='guard'&&d.kind==='block')v+=12
     if(style==='read'&&d.kind==='mark')v+=10
     if(style==='storm'&&d.kind==='check')v+=8
+    if(cover&&d.kind===cover.kind&&d.i===cover.i)v+=warning?18:45
     return {d,v}
   }).sort((a,b)=>b.v-a.v)
 }
@@ -62,7 +87,8 @@ export function bestAttack(g,d){
   return attacks(g).map(m=>({m,v:utility(g,m,d,style)})).sort((a,b)=>b.v-a.v)[0].m
 }
 export function sees(g){
-  return !!(g.focus||g.plan.pair.length===1||runners(g.teams[0]).some(x=>has(x,'scout')))
+  return !!(g.focus||g.plan.pair.length===1||runners(g.teams[0]).some(x=>has(x,'scout'))||
+    (g.pit?.job==='glass'&&g.pit.noise>0))
 }
 export function bestGuard(g){
   const plans=(sees(g)?[g.plan.move]:g.plan.pair).map(m=>({m}))
@@ -79,6 +105,7 @@ export function simBeat(c,g){
   prepare(c,g)
   const {move,cover}=g.plan
   const text=resolve(c,g,move,cover)
+  turnNoise(g)
   refresh(g,0);refresh(g,1)
   return text
 }

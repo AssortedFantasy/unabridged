@@ -193,6 +193,7 @@ function tally(g,n){
 // a shot can score at the final beat, except a foul on any attempted play.
 export function resolve(c,g,m,d){
   const s=g.side,x=carrier(g),y0=guardMove(g,d),{y,spot,foul,p}=odds(g,m,d)
+  const forced=Math.min(remaining(g),left(g))===1
   const marker=g.support?runners(g.teams[0]).find(z=>z.id===g.support):null
   const pos=endPos(g,m),from=x.pos,points=goalValue(g),shot=m.kind==='goal'
   const text=[nick(x.id)+' · '+label(g,m)+'. '+nick(y.id)+' · '+label(g,d)+'.']
@@ -263,7 +264,9 @@ export function resolve(c,g,m,d){
     }
   }
   if(!reset)reposition(g,x,y,receiver,marker)
-  g.chart.push({s,id:x.id,from,ring:g.ring,p,m:m.kind,d:d.kind,r:result,pts:penalty?1:result==='goal'?points:0})
+  g.chart.push({s,id:x.id,from,ring:g.ring,p,m:m.kind,d:d.kind,r:result,
+    forced,
+    target:m.kind==='pass'?g.teams[s][m.i].id:'',pts:penalty?1:result==='goal'?points:0})
   g.n++;g.ring=nextPost(g)
   if((g.sky==='dust'&&g.n%4===0)||(g.law==='gale'&&g.n%3===0))g.speed*=-1
   if(g.n===g.half){

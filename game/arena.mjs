@@ -7,7 +7,7 @@ import {actions,scene,journal,init} from './arena/game.mjs'
 import {tests} from './arena/replays.mjs'
 import {kit,bonus} from './arena/gym.mjs'
 export default {
-  id:'arena',title:'Chimneyball',needs:['cards'],
+  id:'arena',title:'Chimneyball',needs:['cards','path'],
   guide:{at:'steppe',text:'Join the Sootwings at the Wheel. Coach or play in a travelling league where both teams shoot at one moving goal.'},
   places:{
     arenaGround:{name:'The away end',links:[],desc:'Maud checks the gate count against the pile of ticket stubs.'},
@@ -16,6 +16,7 @@ export default {
   },
   items:{
     ...kit,
+    arenaHorn:{name:'Pit horn',slot:'offhand',traits:{speech:2,might:1},value:15,tags:'brass award',desc:'Dent at each end. A promise made through this horn carries to the top row.'},
     arenaPassport:{name:'Stamped season ticket',slot:'charm',traits:{speech:2,sight:1},value:14,tags:'paper award',desc:'Five visiting stands gave you the freedom of the ground.'},
     arenaCoach:{name:'Travelling school manual',slot:'tool',traits:{focus:2,heart:2,lore:1},value:28,tags:'paper book',desc:'Eleven schools contributed drills. The last two pages are blank for yours.'},
     arenaBadge:{name:'Sootwings badge',slot:'charm',traits:{heart:1},desc:'A bird in a cloud of soot. The same badge hangs over the Wheel on the Sorrel Sea.'},

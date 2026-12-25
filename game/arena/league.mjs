@@ -2,6 +2,7 @@ import {league,clubs,team,full,region,targets} from './people.mjs'
 import {kick,skies,laws,stars,box,merge,worth} from './field.mjs'
 import {fixture,autoShots,winner,prepare} from './tactics.mjs'
 import {fitRoad,tourResult} from './road.mjs'
+import {prelude,noiseResult,developments} from './pit.mjs'
 
 export const yard='arenaYard',pitch='arenaRing'
 export const medals={
@@ -17,7 +18,7 @@ export const medals={
 export const weathers=Object.keys(skies)
 export function locked(f,k){
   if(k==='wire'&&f.games<2)return 'Play two fixtures.'
-  if(k==='works'&&!f.verdict)return 'Resolve the chimney inquiry in the committee room.'
+  if(k==='works'&&!f.verdict)return 'Settle with the whistle maker in the back room.'
   if(k==='past'&&!f.titles&&!f.cups.wire)return 'Win the league or the High Wire Cup.'
   return ''
 }
@@ -160,7 +161,8 @@ export function startGame(c,ticket){
   const g=f.match=kick(c,f,['us',id],ticket)
   g.type=type;f.food=false
   if(f.verdict==='alarm'&&type==='league')g.read++
-  if(f.pledge==='band')g.surge[0]++
+  if(['band','both'].includes(f.pledge))g.surge[0]++
+  if(type==='benefit')g.score[1]=2
   if(f.verdict==='rig'&&f.rig>0&&type!=='scrub'){
     g.crowd[0]+=10;f.rig--
     c.log('The bandmaster’s man has switched the whistle. Their attacks lose another 10%.')
@@ -168,6 +170,8 @@ export function startGame(c,ticket){
   if(type==='duel'){g.surge[0]++;g.crowd[1]+=5}
   if(type==='road')fitRoad(c,g)
   prepare(c,g);c.move(pitch)
+  const welcome=prelude(c,g)
+  if(welcome)c.log(welcome)
   c.log((ticket.away?r.ground+' ':'')+r.song+' '+laws[ticket.law][0]+'. '+skies[ticket.sky][1]+' '+(g.side?r.name:f.title)+' open.')
 }
 function record(f,g){
@@ -190,7 +194,7 @@ function updatePlayers(c,g){
     if(!x.box.games)continue
     const k=x.id,b=f.lines[k]??=box()
     merge(b,x.box)
-    if(x.wear>1&&f.pledge!=='clinic')f.sore[k]=1
+    if(x.wear>1&&!['clinic','both'].includes(f.pledge))f.sore[k]=1
     const r=region[k]
     if(r&&!f.stories[k]&&b[r.goal]>=targets[r.goal]){
       f.stories[k]=true;f.drills+=3
@@ -224,10 +228,9 @@ export function finish(c){
     }
     if(g.type==='duel'&&f.revenge===vs.id&&won){f.revenge='';f.drills+=4;c.log('The white glove goes back. Four extra drills for beating the league holders.')}
     if(r.feud>=3&&!r.crown&&g.type!=='duel')c.log(vs.name+' challenge you to a scarf match. Look under Rival stands.')
-    if(f.games===2)c.log('A whistle with two mouths turns up in the laundry. See the committee after the match.')
-    if(f.games===4)c.log('Someone has pawned the band’s instruments to pay for player care. They need a vote in committee.')
-    if(f.games===6)c.log('Two versions of a player have signed the same contract. A letter from the Glass Does waits in committee.')
+    developments(c,g)
   }else c.log('The club surrenders the match. No gate receipts.')
+  noiseResult(c,g)
   if(g.type==='league')leagueResult(c,g)
   if(g.type==='cup')cupResult(c,g)
   if(g.road)tourResult(c,g)

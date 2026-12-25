@@ -16,7 +16,7 @@ tests.push(
     check:c=>c.f.wins===1&&c.f.lines.nan.games===1&&c.f.last.subs[0]===2},
   {name:'cup shootout',seed:29,steps:[go,home,act('cups enterfry playcup pass1 pass2 wrap mark1 pass1 goal mark1 goal mark1 mark3 mark0 block goal mark2 block goal pen0 pen1 pen2')],
     check:c=>c.f.last.pens.over&&c.f.last.pens.n===3},
-  {name:'league and frying pan',seed:33,steps:[go,home,act('league season'),rounds,
+  {name:'league and frying pan',seed:2,steps:[go,home,act('league season'),rounds,
     act('schedule league results show0 league leaders league home cups enterfry playcup manage delegate cups playcup manage delegate cups oldcup')],
     check:c=>c.f.season.place===1&&c.f.games===9&&c.f.cups.fry&&Object.values(c.f.season.clubs).every(x=>x.w+x.d+x.l===7)},
   {name:'scout and hearing',steps:[go,act('coach staff scout lookpip home'),'go:steppe','go:vine','arena:signpip','go:green','go:market','buy:ink','buy:ore','go:green','go:vine','go:steppe','go:arenaYard',
@@ -29,7 +29,7 @@ tests.push(
 )
 
 tests.push(
-  {name:'training ground to school and transfer',steps:[
+  {name:'training ground to school and transfer',seed:2,steps:[
     'go:green','go:market','buy:cloth','go:green','go:vine','go:steppe','go:arenaYard',
     act('captain gym gym2 reppans repbreathe reppans repbreathe reppans repbreathe forms form2 tour toggle home'),
     'go:steppe',act('standtea admit dealschool formation planpairs away manage delegate away manage delegate school outgate'),
@@ -55,3 +55,15 @@ tests.push({
     act('forms form3'),'wear:arenaBelt'],
   check:c=>c.done('arena:allround')&&c.trait('vigor')>=10
 })
+
+const names=[act('songs'),{id:'arena:writebanner',answer:'Bring it home!'},{id:'arena:writeheadlineName',answer:'Usher'},act('home')]
+const boast=act('sing pass2 run1 run1 goal mark2 pass2 run1 goal')
+tests.push(
+  {name:'a called duel',steps:[go,home,names,act('scrub pit duel0'),boast],check:c=>c.f.kept===1&&c.f.slights.tea0.wins===1&&c.f.banner==='Bring it home!'},
+  {name:'a win that tastes like a loss',steps:[go,home,names,act('scrub pit promiseFour'),boast],check:c=>c.f.wins===1&&c.f.thunder===-2&&c.f.burns.tea.score==='3–0'},
+  ...[['cell','guile','barter'],['chart','lore','glass']].map(([past,skill,job])=>({
+    name:job+' in the pit',steps:['path:past','path:past'+past,'path:train'+skill,'path:take'+job,go,home,act('scrub pit promiseClean')],
+    check:c=>c.f.match.pit.job===job&&(past==='cell'?c.f.stamp&&!c.f.board:c.f.board&&!c.f.stamp)
+  })),
+  {name:'sting at the works',steps:[go,home,short,short,act('committee case sting manage delegate')],check:c=>c.f.mould&&c.f.last.type==='sting'}
+)

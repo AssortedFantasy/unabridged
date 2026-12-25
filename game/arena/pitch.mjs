@@ -4,7 +4,8 @@ import {
   goalValue,runners,carrier,own,guards,attacks,odds,guardMove,heatAfter,swap,
   resolve,label,shotChance,worth,endPos,dist
 } from './field.mjs'
-import {bestAttack,bestGuard,sees,refresh,prepare,simBeat,startShots,autoShots,shots,keeper} from './tactics.mjs'
+import {bestAttack,bestGuard,sees,refresh,prepare,simBeat,startShots,autoShots,shots,keeper,readPattern} from './tactics.mjs'
+import {pitActions,pressure,startNoise,chant,turnNoise} from './pit.mjs'
 
 const progress=g=>Math.min(remaining(g),left(g))
 const hero=g=>runners(g.teams[0]).find(x=>x.id==='me')
@@ -33,6 +34,7 @@ export function pitchScene(c){
   const title=boardTitle(g,f)
   if(g.pens)return title+'\n\nPenalty pairs '+g.pens.n+' · '+g.pens.score.join('–')+'. Shoot against '+full(keeper(g.teams[1]).id)+'. '+tutorial.at(-1)
   const panel=g.menu
+  if(panel==='pit')return startNoise(c,g)
   if(panel==='rules')return tutorial.join('\n\n')
   if(panel==='stats')return title+'\n\n'+report(g)
   if(panel==='cards')return 'Feet / Hands / Arc / Guard\n\n'+g.teams.map(t=>runners(t).map(card).join('\n')).join('\n\n')
@@ -47,7 +49,10 @@ export function pitchScene(c){
   if(panel==='direct'||panel==='move')return basic+'\n\n'+field(g)+'\n\nOne support order per play. The carrier still acts.'
   const plan=g.side?(sees(g)?'Read · '+label(g,g.plan.move):'Watch for '+g.plan.pair.map(m=>label(g,m)).join(' or ')):
     full(guardMove(g,g.plan.cover).y.id)+' · '+label(g,g.plan.cover)
-  return basic+'\n\n'+field(g)+'\n\n'+plan+'.'+(g.screen?' Crowd and screens '+(g.screen>0?'+':'')+g.screen+'% attack.':'')+
+  const tape=readPattern(g)
+  const habit=g.side?(tape.guess?' They are planning for your repeated '+tape.guess.kind+'.':''):
+    (tape.cover?' They expect another '+({block:'shot',check:'run',mark:'pass'}[tape.cover.kind])+'.':'')
+  return basic+pressure(g)+'\n\n'+field(g)+'\n\n'+plan+'.'+habit+(g.screen?' Crowd and screens '+(g.screen>0?'+':'')+g.screen+'% attack.':'')+
     (g.period?' Half-time recovery applied.':'')+(g.sky!=='clear'?' '+skies[g.sky][1]:'')+(g.law!=='plain'?' '+laws[g.law][1]:'')
 }
 function difficulty(g,m){
@@ -60,8 +65,10 @@ function play(c,m,d,done){
   const f=c.f,g=f.match,before=g.n
   g.period=false
   const text=resolve(c,g,m,d)
+  const noise=turnNoise(g)
   refresh(g,1)
   c.log(text)
+  if(noise)c.log(noise)
   if(g.chart[before].r==='goal'){
     const club=clubs[g.ids[1]]
     if(g.chart[before].s)c.log(club.cheer)
@@ -112,6 +119,7 @@ function support(c,g,i,op){
 export function pitchActions(c,add,done){
   const g=c.f.match,our=g.teams[0]
   if(g.pens){penalties(c,add,g,done);return}
+  if(pitActions(c,add))return
   const button=(id,text,hint,fn,disabled='',group='Touchline')=>add(id,text,{hours:0,hint,group,disabled},fn)
   function go(id,text,hint='',screen=id){
     button(id,text,hint,()=>{g.menu=screen;c.log(text+'.')})
@@ -190,7 +198,7 @@ export function pitchActions(c,add,done){
     },carrier(g).breath<1?'Out of breath':'')
   }
   if(g.surge[0]&&!g.sung)button('sing','Lead the chant · '+g.surge[0]+' left','Swing attack odds 14 points your way for this play.',()=>{
-    g.surge[0]--;g.sung=true;g.screen+=g.side?-14:14;c.log('The copper band hits the boards in unison. Nobody can hear the visitors’ calls.')
+    g.surge[0]--;g.sung=true;g.screen+=g.side?-14:14;c.log(chant(c,g))
   })
   go('manage','Touchline','Substitutes, rules, stats, hand over or concede.')
 }

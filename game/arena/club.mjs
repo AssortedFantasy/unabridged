@@ -66,7 +66,7 @@ export const profiles={
   captain:['Take the field as a playmaker',[3,5,3,4],'coal'],
   coach:['Coach from the touchline',[4,4,4,3],'scout']
 }
-export function register(c,add){
+export function register(c,add,sign){
   const f=c.f
   for(const [id,[label,stats,trait]] of Object.entries(profiles)){
     add(id,label,{hours:0,hint:id==='coach'?'Control every play and choose runs for your teammates.':stats.join('/')+' · '+traits[trait][1]},()=>{
@@ -75,6 +75,8 @@ export function register(c,add){
       f.bench=id==='coach'?locals.slice(4):locals.slice(3)
       f.roster=locals.slice()
       c.mark('signed','Joined the Sootwings');c.give('arenaBadge')
+      const intro=sign(c)
+      if(intro)c.log(intro)
       c.log('Maud Potts signs the contract with a foot in a bucket of ink. “Played the last sixteen years with my hands. This is how we get an extension.” She gives you the sash and six marks from the gate. “Try the Teapot first. Nice people. Not too fast.”')
     })
   }
