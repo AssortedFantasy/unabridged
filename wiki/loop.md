@@ -27,7 +27,7 @@ Local time starts at 06:00. Each walk, conversation or job takes one beat. Peopl
 
 On each beat you act first. Then active recordings act from oldest to newest. Tools belong to whoever took them. You can leave a tool at a new stop, get there before an earlier self or change the schedule of someone they expected to meet. A missed action costs the beat. A later walk can get a lost recording back on route.
 
-Keep up to four recordings. Review them any time. At 06:00 you can mute, restore or erase recordings. At day’s end you can erase them to make room. When preparing several jobs, keep an eye on **Also acting now**.
+Keep up to four recordings. **Recordings** counts missed beats today. Open it to see which actions failed and who had a missing tool, even after a long wait. At 06:00 you can mute, restore or erase recordings. At day’s end you can erase them to make room. When preparing several jobs, keep an eye on **Also acting now**.
 
 ## Connections
 

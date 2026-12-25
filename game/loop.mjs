@@ -363,6 +363,18 @@ function events(c){
     case 17: news('The hands catch on the stroke of six. All along the line the evening birds open their beaks and wait.');break
   }
 }
+function missed(f,ghost,m,alt){
+  if(ghost.pos!==m.p)return 'Expected at '+room(m.p)+'.'
+  if(alt?.why)return alt.why
+  if(m.id.startsWith('take')){
+    const tool=m.id.slice(4)
+    const owner=[f.live,...f.replay].find(a=>a.bag.includes(tool))
+    if(owner)return holder(owner)+(owner.n?' has':' have')+' the '+tools[tool]+'.'
+    if(f.s.items[tool])return 'The '+tools[tool]+' is at '+room(f.s.items[tool])+'.'
+    return 'The '+tools[tool]+' has been used.'
+  }
+  return 'Conditions have changed.'
+}
 function beat(c,id){
   const f=c.f, s=f.s, a=f.live
   const kit=training(c)
@@ -377,7 +389,9 @@ function beat(c,id){
     const alt=options(f,ghost,m.kit).find(x=>x.id===m.id)
     const prefix=holder(ghost)+' · '+room(ghost.pos)+' · '+m.label
     if(!alt||alt.why||ghost.pos!==m.p&&!m.id.startsWith('walk')){
-      lines.push(prefix+' — missed. '+(ghost.pos!==m.p?'Expected at '+room(m.p)+'.':alt?.why||'Conditions have changed.'))
+      const reason=missed(f,ghost,m,alt)
+      ;(ghost.failed??={})[s.t]=reason
+      lines.push(prefix+' — missed. '+reason)
       f.misses++
     }else{
       alt.run()
@@ -490,8 +504,9 @@ function status(f){
   ].filter(Boolean).join('\n\n')
 }
 function playback(f){
-  const reel=(label,steps)=>label+'\n'+steps.map((m,n)=>local(n+6)+' '+room(m.p)+' · '+m.label+(m.voice?' · voice kept':'')).join('\n')
-  return ['The present acts first, then the older days in order. Each tries the original action with its own tools. Missed actions cost a beat. Walking can put a lost self back on course. Set playback at 06:00.',...f.tapes.map(t=>reel('Day '+title(t)+(t.off?' (muted)':''),t.moves)),f.log.length?reel('Today',f.log):''].filter(Boolean).join('\n\n')
+  const reel=(label,steps,failed={})=>label+'\n'+steps.map((m,n)=>local(n+6)+' '+room(m.p)+' · '+m.label+(m.voice?' · voice kept':'')+
+    (failed[n+6]?' — missed. '+failed[n+6]:'')).join('\n')
+  return ['The present acts first, then the older days in order. Each tries the original action with its own tools. Missed actions cost a beat. Walking can put a lost self back on course. Set playback at 06:00.',...f.tapes.map(t=>reel('Day '+title(t)+(t.off?' (muted)':''),t.moves,f.replay.find(g=>g.n===t.day)?.failed)),f.log.length?reel('Today',f.log):''].filter(Boolean).join('\n\n')
 }
 function controls(c,add){
   const f=c.f,s=f.s
@@ -526,9 +541,10 @@ function controls(c,add){
     menu('keep','Record today and return to dawn',()=>reset(c,true),'Keep up to four earlier days. Partial days are fine. Your earlier selves repeat only what you did.',f.tapes.length>=4?'Erase a day under Recordings at dawn or after 17:00.':'','Last departure')
     menu('reset','Discard today and return to dawn',()=>reset(c,false),'Keep your discoveries and all previously recorded days.','','Last departure')
   }
-  if(f.tapes.length||f.log.length) menu('reels','Recordings · '+f.tapes.length+'/4',()=>{
+  const misses=f.replay.reduce((n,g)=>n+Object.keys(g.failed||{}).length,0)
+  if(f.tapes.length||f.log.length) menu('reels','Recordings · '+f.tapes.length+'/4'+(misses?' · '+misses+' missed today':''),()=>{
     f.panel='reels';c.log('You unroll the narrow strips on the bench.')
-  },'View all actions. Mute or erase at dawn. Erase at dusk.')
+  },'Review actions and missed beats. Mute or erase at dawn. Erase at dusk.')
   if(Object.keys(f.knows).length) menu('facts','Read your notes',()=>{
     f.panel='facts';c.log('Some of these are in a hand you have only just begun to recognize.')
   })
@@ -639,6 +655,8 @@ export default {
     return 'Little Sunday · day '+f.day+', '+local(f.s.t)+' · '+f.tapes.length+' recorded. '+(c.at!=='lpStation'?'Resume at the Meridian.':f.report?'Record or discard today to try again.':'Stop either train at 16:00. Record a partial day to get another pair of hands.')
   },
   tests:[
+    {name:'A skipped shift remembers the missing line',steps:[route,loop('walky takeline walkm well keep walky takeline skip skip skip reels')],
+      check:c=>c.f.replay[0].failed[7]==='You have the lifeline.'&&c.f.replay[0].failed[9]==='Carry the lifeline.'},
     {name:'The voices on a muted strip',steps:[voicesAtDawn,loop('hearK wallK hearI sendI ride ride'),'rest','rest','rest',loop('replyI hearK')],
       check:c=>c.done('loop:voice')&&c.f.echoes.K.wall&&c.f.echoes.I.read&&c.f.echoes.I.text.endsWith('over.”')&&!c.f.tapes.length},
     {name:'Erased voices stay erased',steps:[route,loop('askK keep reels erase1 close walkr flags skip skip flag stay accept')],
