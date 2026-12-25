@@ -52,7 +52,7 @@ Spare materials such as a feather, silk or a piece of hardwood can replace a tac
 
 ## Connections
 
-Scoop perch fry from a bank with a brush shelter to stock the pond at [Cross Sticks](ranch.md). The shepherd at the Hanging Pastures has a lamb for the farm if you bring the flock home.
+Scoop perch fry from a bank with a brush shelter to stock the pond at [Cross Sticks](ranch.md) or the feeder pond at [the Hartwood Collection](wilds.md). The shepherd at the Hanging Pastures has a lamb for the farm if you bring the flock home.
 
 The folding coracle from [Candle Fen](fen.md) gives immediate survey boat access. Restoring the lost tributary [under the Delve](deep.md) brings the Drowned vicar to both the Cut and the mill. [Rue’s woodcutters](core.md) can bring Scrumpers to the Chair and Willows or help with the bottom post. Opening the glass loach run in the mountains lets you fish for them at the Chair and the Fold throughout the year.
 

@@ -71,7 +71,7 @@ export function offer(c,x){
 export function board(c,add){
   const f=c.f,i=bank(c),xs=list(c)
   if(f.tab==='board'){
-    if(f.beds[i])add('scoop','Scoop a bucket of fry',{hint:'Once per day across the river. Take to the stock farm on the High Drovers’ Road.',disabled:f.fryDay===c.day?'Leave the fry in peace until tomorrow.':''},()=>{
+    if(f.beds[i])add('scoop','Scoop a bucket of fry',{hint:'Once per day across the river. Stock the pond at Cross Sticks or the Hartwood Collection.',disabled:f.fryDay===c.day?'Leave the fry in peace until tomorrow.':''},()=>{
       f.fryDay=c.day;c.give('angFry');c.log('A few peppercorns with tails. They make for the shadow of your thumb on the surface of the water.')
     })
     const start=xs.length<=f.cutPage?0:f.cutPage

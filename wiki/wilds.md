@@ -67,7 +67,8 @@ The loan book offers pairs of studied animals you have marked or photographed at
 - Each of the nine yards can hold three kinds of animal within its space limit. Begin with the centre yard. Build other yards with wood. A second tier raises the limit from 14 to 24.
 - Adjust cover and water to the animals’ preferences. Each yard holds one furnishing. A brush pile protects prey, a water garden cools the ground, a gallery draws visitors and a nesting bank increases births.
 - Open gates on both sides of a shared edge to allow company, mates and predator stress across that boundary. The animals stay in their assigned yards.
-- A fed pair with welfare 6+ and space breeds on an open day. Feeding trays cost one fish or bread for the whole park. Plant and litter feeders can live off cover 3+. The pond feeds everything except live hunters. Keepers handle all days between your visits.
+- A fed pair with welfare 6+ and space breeds on an open day. When pairs compete for the remaining space, inspect the enclosure and give one group first use of the nursery. This sets the order for later openings too.
+- **Plan an open day** previews attendance, ticket earnings, births and early closures across the park. Feeding trays cost one fish or bread for the whole park. Plant and litter feeders can live off cover 3+. Stock the feeder pond with two fish and a herb, or a bucket of perch fry from [the Orr](angle.md). It feeds everything except live hunters. Keepers handle all days between your visits.
 - Free admission doubles visits. Tickets earn a coin per four visitors up to 20. Releasing an animal increases the wild stock and passes on the park’s prevailing trait.
 
 ### The natural history museum

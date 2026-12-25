@@ -58,18 +58,45 @@ function insert(p,q){
   else p.stock.push({...q})
 }
 const overview=f=>f.pens.filter(p=>p.open).length+' enclosures · '+f.pens.reduce((s,p)=>s+members(p),0)+' animals · '+size(f.breeds)+' species bred · '+f.guests+' visitors.'
+// Breeding claims the remaining space in keeper order. Compute from the
+// same snapshot for the individual pens, gate forecast and actual births.
+function nursery(c,p,i){
+  const space=limit(p)-occupied(p)
+  let left=space
+  return p.stock.map(q=>{
+    const w=welfare(c,i,q),unit=animals[q.id].size
+    const room=n=>w.birth?Math.min(Math.floor(n/unit),p.feature==='bank'?2:1):0
+    const n=room(left)
+    left-=n*unit
+    return {i,q,w,n,first:room(space)}
+  })
+}
+function plan(c){
+  const f=c.f,records=f.pens.flatMap((p,i)=>nursery(c,p,i))
+  const visitors=records.reduce((sum,r)=>sum+r.w.visits,0)*(f.tickets?1:2)
+  return {records,visitors,reward:f.tickets?Math.min(20,Math.floor(visitors/4)):0}
+}
+function forecast(c){
+  const {records,visitors,reward}=plan(c)
+  if(!records.length)return 'Settle a group before opening.'
+  return ['Next opening · '+visitors+' guests · '+reward+' coin.',
+    ...records.map(({i,q,w,n,first})=>corners[i]+' · '+animals[q.id].name+' · '+w.score+'/8 · '+
+      (w.score<3?'closes early · '+w.reason:n?'+'+n+' young':first?'another group takes the space':w.birth?'no room':w.reason))
+  ].join('\n')
+}
 export function parkScene(c){
   const f=c.f,i=f.pen,p=f.pens[i]
   const a=[overview(f)]
   if(f.carrier)a.push('Carrier · '+identity(f.carrier)+'. Needs '+animals[f.carrier.id].size*f.carrier.n+' space.')
   if(f.parkPage==='yards')a.push(f.pens.map(description).join('\n'))
-  else if(f.parkPage==='open')a.push('Open one day at a time. Keepers handle the intervals. Fit 6+ and a fed pair to breed. Food trays cover every enclosure on the next open day. Plants and litter suffice for browsers if cover is at least 3.','Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),f.daybook||'No public days yet.')
+  else if(f.parkPage==='open')a.push('Fed pairs need welfare 6+ and room to breed. Trays feed every enclosure for one opening. Keepers handle the intervals.','Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),forecast(c),f.daybook?'Last opening · '+f.daybook:'No public days yet.')
   else if(f.parkPage==='loans')a.push('Borrow a studied species with a mark, a photograph of quality 5+ or a live capture at the Long Kennel. No wild animals are removed.')
   else if(p.open){
     a.push(current(p,i))
-    for(const q of p.stock){
-      const w=welfare(c,i,q),b=ideal(animals[q.id])
-      a.push(identity(q)+'. Wants cover '+b.cover+', water '+b.water+'. Welfare '+w.score+'/8 · '+w.reason+'. '+(w.birth?'Ready to breed.':''))
+    for(const {q,w,n,first} of nursery(c,p,i)){
+      const b=ideal(animals[q.id])
+      a.push(identity(q)+'. Wants cover '+b.cover+', water '+b.water+'. Welfare '+w.score+'/8 · '+w.reason+'. '+
+        (n?'Room for '+n+' young.':first?'Another pair has first use of the space.':w.birth?'No room for young. Release or move animals, or raise a tier.':''))
     }
     if(p.gate)a.push('Sharing ground with '+(near(f,i).map(j=>corners[j]).join(', ')||'no neighbours')+'. Open gates on both sides for contact.')
     if(f.parkPage==='design')a.push('A furnishing replaces the previous one. An open pair of gates joins adjacent pens for breeding, company and predator stress. Hedges still contain the animals.')
@@ -78,24 +105,15 @@ export function parkScene(c){
 }
 function event(c){
   const f=c.f
-  const report=[],records=[]
-  let visitors=0,disquiet=0,born=0
-  f.pens.forEach((p,i)=>{
-    for(const q of p.stock){
-      const w=welfare(c,i,q)
-      visitors+=w.visits
-      records.push({i,q,w})
-    }
-  })
-  for(const {i,q,w} of records){
-    const p=f.pens[i],a=animals[q.id]
+  const report=[],{records,visitors,reward}=plan(c)
+  let disquiet=0,born=0
+  for(const {i,q,w,n} of records){
+    const a=animals[q.id]
     if(w.score<3){
       report.push(keeper[i]+' closed '+corners[i]+' early. '+a.name+' · '+w.reason+'.')
       disquiet++
     }
-    if(w.birth){
-      const n=Math.min(Math.floor((limit(p)-occupied(p))/a.size),p.feature==='bank'?2:1)
-      if(!n)continue
+    if(n){
       q.n+=n;born+=n
       const mate=neighbours(f,i).find(g=>g!==q&&g.id===q.id&&g.form!==q.form)
       if(mate&&c.rand(2))q.form=mate.form
@@ -104,8 +122,6 @@ function event(c){
       report.push(a.name+' · '+n+' young, '+forms[q.form]+' line.')
     }
   }
-  if(!f.tickets)visitors*=2
-  const reward=f.tickets?Math.min(20,Math.floor(visitors/4)):0
   f.guests+=visitors
   if(reward)c.give('coin',reward)
   f.daybook=visitors+' guests. '+reward+' coin. '+born+' young. '+report.slice(0,6).join(' ')
@@ -115,7 +131,7 @@ function event(c){
   if(born&&c.mark('park','Bred a wild species in the Hartwood park'))c.give('wildsTrace')
   if(size(f.breeds)>=8&&c.mark('keeper','Bred eight different kinds of animal')){c.give('wildsCape');c.log('Maia leaves her old keeper’s cape on your hook. The pockets have the names of several very small patients stitched on the inside.')}
   if(!disquiet&&visitors>=50)c.mark('gate','Welcomed fifty people in a day without disturbing the animals')
-  if(!f.tickets&&visitors>=12&&!disquiet){
+  if(!f.screen&&!f.tickets&&visitors>=12&&!disquiet){
     f.screen=true;c.log('A school in the next village sends over a hurdle of peeled white rods. The animals can see straight out. The children need to be quiet to see in. All enclosures gain the benefit of screening.')
   }
 }
@@ -203,6 +219,10 @@ export function park(c,add){
         f.pond=true;c.log('The little fry go down the channels through the water garden. For an hour the whole park is looking the same way.')
       })
     }
+    if(!f.pond&&c.state.bag.angFry)add('fry','Stock the pond with perch fry',{group:'Visitors',cost:{angFry:1},
+      hint:'The fry from the Orr feed all except live hunters on every open day.'},()=>{
+      f.pond=true;c.log('Maia floats the bucket until the water inside and outside feels the same. A quick silver turn and the whole school is gone.')
+    })
     add('tickets',f.tickets?'Let everyone in free':'Charge admission',{group:'Visitors',hours:0},()=>{
       f.tickets=!f.tickets;c.log(f.tickets?'You put a wooden box on the gate post.':'You turn the admission board to the wall.')
     })
@@ -230,6 +250,14 @@ export function park(c,add){
     insert(p,f.carrier);f.carrier=null;c.log('The last thing you do is walk away. For a very long time there is nothing to see. Then a small movement by the gate.')
   })
   page('design','Shape the enclosure','design')
+  for(const [j,{q,n,first}] of nursery(c,p,i).entries())if(first>n){
+    const name=animals[q.id].name
+    add('first'+j,'Give '+name+' first use of the nursery',{group:'Breeding',hours:0,
+      hint:'Room for '+first+' young. The other pairs get the remaining space. Keeps this order.'},()=>{
+      p.stock.splice(j,1);p.stock.unshift(q)
+      c.log(keeper[i]+' moves the name of the '+name.toLowerCase()+' to the top of the breeding slate.')
+    })
+  }
   add('gate',p.gate?'Shut the connecting gate':'Open the connecting gate',{group:'Ground',hours:0},()=>{
     p.gate=!p.gate;c.log('A clean bar of iron goes through the hasp.')
   })

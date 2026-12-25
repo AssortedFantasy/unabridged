@@ -13,10 +13,17 @@ const slow=(range=1)=>Array.from({length:(5-range)*2},()=>c=>{
 const note=(id,last='draw leave list')=>[go('find'+id+' follow'),slow(),go('study '+last)]
 const outside=['wear:wildsGlass',go('@woods field')]
 const held=[start,go('park hall'),outside,note('woods0','catch list out @wildsHall park settle')]
+const nursery=[held,go('audience welcome pen hall @woods field findwoods2 follow hide rush study creep hide catch list out @wildsHall park settle design raise pen audience'),
+  Array(4).fill('wilds:welcome'),'wilds:pen']
 const file=[start,outside,note('woods0'),note('woods1'),note('woods2'),note('woods3'),go('out @wildsHall museum')]
 const place=[go('arrange catalogwoods0 placedraw catalogwoods1 placedraw catalogwoods2 placedraw catalogwoods3 placedraw foyer touring tour inviteblind tour')]
 const lesson=()=>c=>'wilds:answer'+c.f.exam.ids.indexOf(c.f.exam.answer)
 tests.push(
+  {name:'The last place in the nursery',steps:[nursery,go('first1 audience tickets welcome')],
+    check:c=>c.f.pens[4].stock[0].id==='woods2'&&c.f.pens[4].stock.every(q=>q.n===7)&&c.f.daybook.includes('3 coin. 1 young.')},
+  {name:'Perch fry from the Willows',steps:['go:green','go:market','buy:wood',go('@green @woods @wildsHall sign @woods @angWillow'),
+    'angle:begin','angle:pagefolk','angle:bed','angle:back','angle:pageboard','angle:scoop',go('@woods @wildsHall park audience fry')],
+    check:c=>c.f.pond&&!c.has('angFry')},
   {name:'A marked bee',steps:[start,outside,go('findwoods0 follow'),slow(),'wilds:study',{id:'wilds:tag',answer:'Alice'},go('list marked')],check:c=>c.f.book.woods0.name==='Alice'&&c.f.target==='woods0'},
   {name:'Placement',steps:[held,go('audience welcome pen free0')],check:c=>c.done('wilds:park')&&c.f.releases===1},
   {name:'The school',steps:[file,place,go('foyer lesson quiz'),lesson(),lesson(),lesson()],check:c=>c.done('wilds:teacher')&&c.f.applause.school===20},

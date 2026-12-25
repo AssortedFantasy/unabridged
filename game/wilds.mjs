@@ -124,7 +124,7 @@ function landscape(c,add){
   }
 }
 export default {
-  id:'wilds',title:'The Hartwood Collection',
+  id:'wilds',title:'The Hartwood Collection',needs:['angle'],
   guide:{at:'woods',text:'Take a field glass to sixteen landscapes, follow wild animals and build a living collection.'},
   places:Object.fromEntries(Object.entries(rooms).map(([k,[name,desc,links]])=>[k,{name,desc,links:links||[]}])),
   items:Object.fromEntries(Object.entries(goods).map(([id,[name,desc,tags,value,slot,traits]])=>[id,{name,desc,tags,value,...(slot?{slot,traits}:{})}])),
