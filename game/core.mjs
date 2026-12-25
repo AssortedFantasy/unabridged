@@ -29,7 +29,7 @@ const places = {
     desc: 'Lights hover the height of a man’s chin above the bog. Little steps cut in the peat go down into perfectly still water.',
   },
   pass: {
-    name: 'High Drovers’ Road', links: ['mine', 'ruin'],
+    name: "High Drovers' Road", links: ['mine', 'ruin'],
     desc: 'The road climbs a saddle of grey rock. Far below, the Orr makes a loop so tight that the boatmen on opposite banks can shake hands.',
   },
   mine: {
@@ -37,7 +37,7 @@ const places = {
     desc: 'Blue water drips into a trough at the adit. On the lintel someone has scratched a tally of days since the last cave-in. Fifty-six, if you count the newest crack.',
   },
   ruin: {
-    name: 'Saint Orra’s Keep', links: [],
+    name: "Saint Orra's Keep", links: [],
     desc: 'Pigeons nest in the eye slits of twelve stone knights. The thirteenth has taken off his helm to look at something in the palm of his hand.',
   },
 }
@@ -82,6 +82,74 @@ function trade(c, add) {
   }
 }
 
+// Simple repeatable jobs remain available even if you sell your last knife.
+const jobs = {
+  green: [
+    ['bake','Work the bread oven','heart', {bread:2, coin:3},
+      'Widower Beck pays you out of the blue jar. He still bakes one loaf in the shape of a hare, the way his wife liked it.'],
+    ['spin','Spin flax for the weavers','craft', {cloth:1, coin:2},
+      'The women singing at the wheels leave gaps where the rude words go. You soon learn what to put in them.'],
+  ],
+  woods: [
+    ['wood','Gather fallen timber','wild',{wood:3},
+      'In the lee of a great fallen beech the branches have dried straight as arrows.'],
+  ],
+  fen: [
+    ['herb','Pick bog mint','wild',{herb:3},
+      'A cold smell comes off the leaves. The midges leave you in peace as long as you keep your fists clenched.'],
+  ],
+  coast: [
+    ['salt','Rake the salt pans','craft',{salt:3},
+      'The sand under the crust is pink with tiny shrimp. A gull keeps careful pace with your rake.'],
+  ],
+  pass: [
+    ['oil','Turn the linseed press','craft',{oil:2},
+      'You lean your back against the beam. Slabs of warm cake go to the sheep, the oil to you.'],
+  ],
+  mine: [
+    ['ore','Sort the spoil heaps','wild',{ore:2},
+      'The trick is to pick the stones that leave rusty streaks on your palm.'],
+  ],
+}
+function work(c, add) {
+  for (const [id,label,skill,yielded,line] of jobs[c.at] || []) {
+    const pay = Object.entries(yielded).map(([k,v])=>v+' '+k).join(', ')
+    add(id,label,{group:'Day work',hint:'Earn '+pay+'.',hours:2},()=>{
+      for (const [k,v] of Object.entries(yielded)) c.give(k,v)
+      c.xp(skill,2)
+      c.log(line+' You take home '+pay+'.')
+    })
+  }
+  if (c.at === 'quay') {
+    const run = c.time >= 5 && c.time < 9 || c.time >= 17 && c.time < 21 || c.done('deep:river')
+    const catchSize = (run ? 3 : 1) + (c.rank('wild') >= 4 ? 1 : 0)
+    add('fish','Fish off the steps',{group:'Day work',hours:2,
+      hint:`${catchSize} fish. Best from 5–9 and 17–21. An extra fish at Wild 4.`},()=>{
+      c.give('fish',catchSize)
+      c.xp('wild',2)
+      c.log(`You land ${catchSize} fish. `+(run ? 'The whole shoal turns at once, like a coin tossed in the air.' : 'You have time to unpick three knots in the borrowed line.'))
+    })
+  }
+  if (c.at === 'mine') {
+    if (c.has('ore')) add('smelt','Smelt a bar of iron',{group:'Day work',hours:2,cost:{wood:1,ore:1}},()=>{
+      c.give('iron')
+      c.xp('craft',2)
+      c.log('Under a crust of black slag lies a spongy mass of iron. You hammer it down into a single bar.')
+    })
+    if (c.has('iron')) add('forge','Forge two small knives',{group:'Day work',hours:2,cost:{iron:1,wood:1}},()=>{
+      c.give('knife',2)
+      c.xp('craft',2)
+      c.log('A sheep horn from the midden supplies both handles. You test the knives on a lock of your hair.')
+    })
+    if (c.has('ore')) add('wash','Wash out a gem',{group:'Day work',hours:2,cost:{ore:c.rank('wild') >= 3 ? 3 : 4},
+      hint:'Wild 3 saves one ore.'},()=>{
+      c.give('gem')
+      c.xp('wild',2)
+      c.log('A long afternoon’s colour turns in the bottom of the pan. One little stone survives the hammer.')
+    })
+  }
+}
+
 export default {
   id:'core', title:'Brackenford', places, items,
   actions(c, add) {
@@ -98,9 +166,12 @@ export default {
       c.log('You eat the fish off a stick, picking the hot flesh away from the bones.')
     })
     if (c.at === 'market') trade(c, add)
+    work(c, add)
   },
   tests: [
     {name:'Nan buys back goods at half price', steps:['go:green','go:market','buy:wood','sell:wood'],
       check:c=>c.count('coin') === 11 && !c.has('wood')},
+    {name:'Empty pockets to a working smithy',steps:['go:green','go:market','buy:gem','sell:knife','go:green','bake','spin','go:woods','wood','go:green','go:market','go:pass','go:mine','ore','smelt','forge','ore','ore','wash'],
+      check:c=>c.has('knife',2) && c.has('cloth') && c.has('gem',2) && c.has('bread',4)},
   ],
 }
