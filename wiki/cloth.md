@@ -1,0 +1,69 @@
+# The Draper’s Yard
+
+Enter **Draper’s Yard** from Brackenford’s Cloth Market. For a first piece, spin flax on Brackenford Green or buy plain cloth. Go to the Cutting Room, open the cloth from your pack and choose Headwear, then Shoulder hood. Lay the pieces, cut and sew. Equip the hood in Character for two warmth.
+
+The yard has 36 wearable patterns and 12 furnishings. The Sisters’ Fitting Room handles orders and alterations. The Packet Room lists regional buyers. You can leave a dye bath, a fitting or an unfinished layout and return later.
+
+## From fleece to cloth
+
+1. At Pell’s Shearing Board, take a turn to earn a greasy fleece. Equipped long shears or a working skill of four doubles the yield.
+2. In the Wool Room choose **Prepare raw fibres** and scour the fleece. Each gives two carded wool and a little grease. Alternatively pull flax by the pond, soak one or three sheaves, then return after eight hours. The foreman lifts it for you.
+3. Change benches to **Spin, ply and finish**. Spin one wool into hard warp and another into soft weft. One length needs two skeins of each. Strong two-ply works in either direction. A soft yarn used lengthwise needs starch paste.
+4. In the Four-Bar Weaving Shed choose warp and weft, then **Weave for the cutting room**. Your active length is shared between cutting room and dyehouse. **Bind a trade bolt** instead for a portable length. It keeps the warp fibre and weave but loses the private finish and blend.
+
+The factor sells prepared fibres, tools, cotton bolls to gin and pierced cocoons to comb. Two prepared wool can also be rolled straight into felt. Make tape, lace, waxed thread, starch and batting at the spinning bench. Check the ingredient shown before using a valuable yarn.
+
+### Setting the loom
+
+In the drawdown each group of eight marks is a pass of the shuttle. A square means warp up. A dot means weft up. Four treadles lift different sets of ends. In **Draw your own draft** you can change each lift and build a chain of up to eight picks. Save three drafts in the book. House drafts reset both lifts and chain.
+
+Every row and every column must contain both marks. The longest uninterrupted run, including across the repeat boundary, is the float. More than four needs working skill five or study four. Use hard warp and soft weft or two-ply, and keep floats to three or less for two quality points.
+
+Working skill is Craft plus half focus rounded down. Study is Lore plus half sight rounded down. Social skill is Heart plus speech.
+
+## Colour and cutting
+
+At the Bluehouse, buy dyestuff or grind flowers, bark, pigment and dye plants. Charge the kettle for two dips. Add a second colour to mix a fresh bath. Blue plus red gives purple, blue plus yellow gives green and red plus yellow gives rust. A full dip colours the ground. A stamp or tied pattern leaves contrast. Wave resist uses starch. A fixing bath uses salt or tannin unless your study is five. It improves one length. Strip and bleach to start again.
+
+Plain market cloth gives a **4 × 4** square. Full bolts, felt and woven lengths give **6 × 6**. All panels for one article must fit the same roll. The cutter searches for a layout, or you can pin the upper left corner of each piece yourself. A failed search spends nothing. Turn a piece across the grain if necessary. It costs one grade unless the length is starched or felt. Lift the whole pattern to switch rolls or return to the dyehouse. The unused area remains available after sewing. Cut scraps into bundles for batting or pockets.
+
+| Grade | What the worn piece gains |
+|---|---|
+| 1 | Base traits and any selected edge, such as proofing for rain |
+| 2 | Fit bonus. Close gives speed, loose gives haul, stage gives speech and lined gives warmth |
+| 3 | Weft bonus. Wool and goat hair give warmth, hemp haul, nettle stealth, silk speech and cotton vigor. Linen is neutral |
+| 4 | One extra focus |
+
+Start at one, add weaving quality, one for fast dye and one for working skill four. Grade caps at four. Apply any cross-grain penalty before the cap. Inspect labels at the Sisters’ Fitting Room to see extra traits, change which copy is worn or remake seams with waxed thread. The front copy is also the one offered for sale or fitting. The Show Flat and [player housing](deeds.md) keep labels with installed pieces.
+
+## Customers and markets
+
+Take one order at the Sisters’ Fitting Room. Travel to the named customer with the requested hand-cut piece in your pack. Pin the seams until reach, ease and length all match. Ask where the cloth pulls for a direct hint. Reset the pins freely or return the order to the book. Only delivery consumes the piece.
+
+After your first cut, visit a cloth counter in one of 23 markets. Inspect local preferences in the Packet Room. The offer depends on cut, material, colour, pattern, grade, season, weather and personal standing. A repeat of the same cut at the same counter brings half price for 36 hours.
+
+Sell work with two local points to gain acquaintance. Wear two tailored articles to model one at the counter, or just one at acquaintance three. A combined grade, local and social score of six launches a fashion there and in two connected towns. The premium lasts at least two days. Study extends it. The counter accepts a new showing after 24 hours.
+
+## The Show Flat
+
+Try furniture at eight positions. Each placement previews the change to light, privacy, warmth, quiet and washability. Remove or exchange it whenever the room is vacant. Check the guest book for exact limits. Each household pays once and stays twelve hours. Washing spare linen passes the remaining time. Privacy and warmth of two each let you sleep there in three hours when vacant.
+
+## Connections
+
+- [Field margins](flora.md) supplies fibres and dye plants. At [Candle Fen](fen.md) Enid’s tow spins like nettle. Fit Ibb’s cape to tow without owning a coracle.
+- [The Ninth Daughter](silk.md) issues warp and weft in the Counting House. Fit Dene’s gown to bring two bolts to her infirmary. A hand-set draft can shorten the boiler work.
+- [The Royal Steps](reef.md) supply boat cotton and accept canvas for working sails. Fit Ban Ko’s apron to double the rice from bread shipments.
+
+## Spoilers
+
+### The common and the register
+
+After shearing, share Madra’s grazing. Take each flock to pasture and clip it. Each has a new lot after 24 hours. With three lots completed, read the rent book. Find the road crew at Houndfell to hold the common jointly. Each grazing then restores the other two fields. Buying privately costs twenty coins and gives six wool plus one skein per spinning job. Either choice closes the claim.
+
+After three customer fittings, hear the sisters’ accounts. Printing consenting makers’ names adds four coins to future fittings. Keeping a sealed register adds a cutting grade instead. Either settlement brings the outworkers to the Lorn strike.
+
+### A room for every household
+
+Make a bed curtain, table linen, runner and sheet in undyed linen. Add a wool floor rug, blanket and two story hangings. Keep the table covered and the floor clear of heavy rugs for the painter. Leave the windows bare. For the baker use one bed curtain at a window, the heavy rug on the floor and no table covering.
+
+Put the table linen back. Leave one curtained window and the rug. Put the blanket on the bed, one story hanging at the divider and the second on the street wall. This suits Ado, Nell and the two families. Lift the divider for the seamers. After all six stays choose between a sewing-room lease, which yields tape on every future piece, and lodging income of three coins a day, collected up to four days at once.

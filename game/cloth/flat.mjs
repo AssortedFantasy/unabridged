@@ -1,4 +1,4 @@
-import {book,word,id,brief,own,consume,wardrobe,row,picks,pager,hand,taste} from './book.mjs'
+import {book,word,brief,own,consume,wardrobe,row,picks,pager} from './book.mjs'
 const sites=[
   ['North light','Curtain Drape Shade','A hanging keeps off the street. A heavy one costs two light.'],
   ['South light','Curtain Drape Shade','A hanging keeps off the sun. A heavy one costs two light.'],

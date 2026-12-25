@@ -1,4 +1,4 @@
-import {id,word,weaves,fibres,row,pager,picks,study,hand,brief} from './book.mjs'
+import {id,word,weaves,fibres,row,pager,picks,study,hand} from './book.mjs'
 // One uncut order has an eight-ended warp repeat. The four lift words are
 // eight-bit masks. A custom treadling repeats until the chosen length is full.
 const settings={
@@ -11,9 +11,9 @@ const settings={
 }
 export function setup() {
   return {
-    loom:'',draft:'plain',lifts:[85,170,85,170],order:'1234',working:0,tie:0,warp:'',weft:'',
+    loom:'',draft:'plain',lifts:[85,170,85,170],order:'1234',tie:0,warp:'',weft:'',
     spoolPage:0,storePage:0,draftBook:[],rolls:[],roll:-1,next:0,rollMenu:'',
-    lengths:0,woven:[],booklet:false
+    lengths:0,woven:[]
   }
 }
 function longest(bits) {
@@ -52,7 +52,6 @@ function bill(c) {
   if(f.warp&&c.item(f.warp).tags.includes('weft'))cost.clothSize=1
   return cost
 }
-const full=(r)=>!r.grid.includes('#')
 export const current=f=>f.rolls.find(x=>x.serial===f.roll)
 export const clothLabel=r=>'No. '+r.serial+' · '+r.warp+(r.warp!==r.weft?'/'+r.weft:'')+' '+r.weave+' · '+r.ground+(r.stripe!=='natural'&&r.stripe!==r.ground?'/'+r.stripe:'')+' '+r.motif
 export const free=r=>r.grid.split('.').length-1

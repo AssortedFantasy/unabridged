@@ -1,5 +1,5 @@
-import {id,word,dyes,row,picks,pager,hand,study} from './book.mjs'
-import {current,details,rolls,free} from './loom.mjs'
+import {id,word,dyes,row,picks,pager,study} from './book.mjs'
+import {current,details,rolls} from './loom.mjs'
 
 // Colour wheel. A second bath changes a ground or a stock of dye. Resist
 // preserves the old ground beneath the print. Prints stay distinct from dips.
@@ -18,7 +18,7 @@ const motifs={
   diamond:['Diamond stamp','A square stamp set point up.'],
   wave:['Wavy resist','Paint a narrow river in resist paste.']
 }
-export function dyeInit(){return {pan:'',hue:'',baths:0,tonePage:0,mode:'solid',fix:false,tasted:[],favourite:null,tones:[],stencil:false}}
+export function dyeInit(){return {pan:'',hue:'',baths:0,tonePage:0,mode:'solid',fix:false,tasted:[],tones:[],stencil:false}}
 const mix=(a,b)=>{
   if(a==='natural'||a==='white'||a===b)return b
   if(b==='white')return a

@@ -1,4 +1,4 @@
-import {book,groups,edges,word,id,extra,describe,brief,row,picks,pager,study,hand,taste,own,fitting,matBonus} from './book.mjs'
+import {book,groups,edges,word,extra,describe,brief,row,hand,own} from './book.mjs'
 import {current,details,free,rolls,takeRoll} from './loom.mjs'
 
 const fits={
@@ -137,7 +137,8 @@ function makeRecord(c,r,x) {
 }
 function finish(c,x,r) {
   const f=c.f,p=book[x.k],record=makeRecord(c,r,x)
-  if(f.housing==='guild')c.give('clothTape'); f.number++
+  if(f.housing==='guild')c.give('clothTape')
+  f.number++
   own(c,record)
   r.grid=preview(r,x.stack).replace(/[0-9]/g,'#')
   if(!free(r))takeRoll(f,r)

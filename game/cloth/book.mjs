@@ -66,7 +66,7 @@ item('Shears','Long shears','Set the heavy blade on the table and let the cloth 
 item('Thimble','Brass thimble','A short cap with dimples worked into it by hand.',8,'tool brass','hand',{focus:1})
 item('Distaff','Spinning distaff','Willow, bound with a worn linen ribbon. Speeds spinning at the yard.',6,'tool wood spindle','tool',{craft:1})
 item('Measure','Knotted measure','An apprentice’s gift. Marks spans, palms and the little finger joint.',9,'tool cord','tool',{focus:1,speech:1})
-item('Pin','Pearl pin','A moon pearl on a long silver shank. Pin through the seam allowance.',17,'jewel pin pearl','charm',{speech:2,spirit:1})
+item('Pin','Pearl pin','A moon pearl on a long iron shank. Pin through the seam allowance.',17,'jewel pin pearl','charm',{speech:2,spirit:1})
 item('Stamp','Calico block','The block cutters of the lower Orr leave one corner square to register the repeat.',9,'tool wood print','tool',{focus:1,lore:1})
 item('Cart','Draper’s pack pony','Small and careful on cobbles. The pack frame takes two rolls on each side.',32,'animal horse carrier','mount',{haul:4,speed:1})
 const groups={

@@ -1,15 +1,46 @@
 // Physical stock is in the common inventory. A label in f.labels records
 // the construction of each hand-cut piece. The front label is the one worn.
 // Labels are trimmed after outside sales. A bare item keeps its base traits.
-import {items,book,id,row,addTraits,extra,brief} from './cloth/book.mjs'
+// cloth:ibb, dene, ban unlock local favours in Fen, Silk and Reef.
+// cloth:names/drawer and home bring sewing hands out at the Lorn strike.
+// cloth:design and weaver lower material or time costs in industrial work.
+import {items,book,row,addTraits,extra,isFinished} from './cloth/book.mjs'
 import {initial,supplyScene,supplies} from './cloth/supply.mjs'
 import {setup,loomScene,loom} from './cloth/loom.mjs'
 import {dyeInit,dyeScene,dye} from './cloth/dye.mjs'
 import {cutScene,cut} from './cloth/cut.mjs'
 import {flatInit,flatScene,flat} from './cloth/flat.mjs'
-import {tailorInit,tailorScene,tailor} from './cloth/tailor.mjs'
+import {tailorInit,tailorScene,tailor,details} from './cloth/tailor.mjs'
 import {marketInit,localScene,catwalkScene,fairExit,markets,routes} from './cloth/market.mjs'
 import tests from './cloth/tests.mjs'
+
+// Keep the label with the exact installed copy even in a room with two
+// identical article IDs. Deeds already moves the physical item. Never edit
+// the house, since deeds owns it. Sale and rebuilding both return contents.
+function household(f,action,old) {
+  if(!old||!action.startsWith('deeds:'))return
+  const {at,room}=old,plan=old.houses[at]?.plan
+  if(!plan)return
+  const slot=i=>at+'/'+i
+  if(action.startsWith('deeds:fitcloth')){
+    const k=action.slice('deeds:fit'.length)
+    if(!isFinished(k))return
+    const rack=f.storage[slot(room)]??=[]
+    while(rack.length<plan[room].things.length)rack.push(null)
+    rack.push(f.labels[k]?.shift()||null)
+    return
+  }
+  function retrieve(i,one=-1) {
+    const rack=f.storage[slot(i)]
+    if(!rack)return
+    const pieces=one<0?rack:rack.splice(one,1)
+    for(const piece of pieces)if(piece)(f.labels['cloth'+piece.k]??=[]).unshift(piece)
+    if(one<0||!rack.length)delete f.storage[slot(i)]
+  }
+  if(action==='deeds:take0'||action==='deeds:take1')retrieve(room,Number(action.at(-1)))
+  if(action==='deeds:knock'||action.startsWith('deeds:build'))retrieve(room)
+  if(action==='deeds:sell')plan.forEach((_,i)=>retrieve(i))
+}
 
 export default {
   id:'cloth',needs:['fen'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
@@ -25,13 +56,13 @@ export default {
     clothTailor:{name:'Sisters’ Fitting Room',links:['clothYard','clothCut'],desc:'The mirror came from a house clearance. An old man’s name and the sum of his debts are written in pencil on the back.'},
     clothRoad:{name:'The Packet Room',links:['clothYard'],desc:'Letters from the factors are sorted by road and threaded on strings. A cart stands in the alley with its wheels off for repair.'}
   },
-  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},sewn:[],collections:[],recipes:[]}),
+  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[]}),
   actions(c,add) {
     if(c.at==='clothYard') {
       const act=row(add,'Draper’s Yard')
       act('help','Ask the cutter where to start','Learn how to make or buy cloth.',()=>{
         c.f.first=true
-        c.log('“Quick job? Spin flax on Brackenford Green or buy cloth in the market. Open it in my cutting room. A shirt, a bag or a hood should fit.”\n\n“For a full length, shear a fleece and scour it in the Wool Room. Spin once each for warp and weft. Take both to the weaving shed. Weave for the cutting room, dye it in the Bluehouse and mark it in chalk before you cut. Everything keeps until you get back.”')
+        c.log('“Quick job? Spin flax on Brackenford Green or buy cloth in the market. Open it in my cutting room. A smock, a bag or a hood should fit.”\n\n“For a full length, shear a fleece and scour it in the Wool Room. Spin once each for warp and weft. Take both to the weaving shed. Weave for the cutting room, dye it in the Bluehouse and mark it in chalk before you cut. Everything keeps until you get back.”')
       },'',0)
     }
     supplies(c,add);loom(c,add);dye(c,add);cut(c,add);flat(c,add);tailor(c,add);markets(c,add);routes(c,add)
@@ -42,13 +73,14 @@ export default {
   },
   journal(c) {
     const f=c.f
-    if(f.job>=0)return tailorScene({...c,at:'clothTailor',f:{...f,alter:''}})
+    if(f.job>=0)return 'On order — '+details(c,f.job)
     if(f.cut)return 'Finish marking the '+book[f.cut.k].name.toLowerCase()+' at the Cutting Room in Draper’s Yard.'
     if(f.ledger&&!f.shepherd)return f.witness?'Settle Madra’s claim at Pell’s Shearing Board.':'Find the road crew at Houndfell for Madra.'
     if(f.first&&!f.number)return 'Weave or open a length at the yard and cut a piece. Ask at the Fitting Room for orders.'
   },
   after(c,a,prev) {
     fairExit(c,prev)
+    household(c.f,a.id,prev.flags.deeds)
     for(const [k,list] of Object.entries(c.f.labels)) {
       const n=c.state.bag[k]||0
       if(!n)delete c.f.labels[k]

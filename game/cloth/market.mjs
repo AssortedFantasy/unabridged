@@ -1,5 +1,5 @@
 import {weather,season} from '../weather/climate.mjs'
-import {book,edges,row,word,id,wardrobe,worn,picks,pager,taste,study,brief,display,consume,extra,describe} from './book.mjs'
+import {book,row,id,wardrobe,worn,picks,pager,taste,study,brief,consume} from './book.mjs'
 
 // Neighbours refer to other selling places, not travel connections. A fashion
 // travels with the packet boat or drove herd of that market, never by radius.
@@ -40,10 +40,9 @@ const welcome=(f,t)=>company(f,t)>=3
 const matching=(r,t)=>r.ground===t||r.stripe===t
 const belongs=(r,k)=>r.warp===k||r.weft===k
 const repeat=(c,r)=>Math.max(0,36-(c.hour-(c.f.sold[c.at+r.k]??-100)))
-const style=(c,r)=>influence(c.f,c.at,c.hour)?.style===cuts(r.k)
 const weatherproof=(r)=>r.edge==='wax'||['Cape','Cap','Gaiters'].includes(r.k)
 export function marketInit(){
-  return {fair:'',fairAt:'',shelfPage:0,stockPage:0,friends:{},sold:{},current:{},introduced:[],sales:0,fairday:{},route:[],sample:'',licence:false,service:false}
+  return {fair:'',fairAt:'',shelfPage:0,stockPage:0,friends:{},sold:{},current:{},introduced:[],sales:0,fairday:{},route:[],sample:'',licence:false}
 }
 function warm(r){return r.edge==='quilt'||r.fit==='lined'||belongs(r,'wool')||belongs(r,'hair')}
 function points(c,r,t=c.at) {

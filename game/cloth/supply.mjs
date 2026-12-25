@@ -1,11 +1,10 @@
 import {weather} from '../weather/climate.mjs'
-import {word,id,fibres,row,picks,pager,hand,study,taste} from './book.mjs'
+import {word,id,fibres,row,picks,pager,hand,taste} from './book.mjs'
 export const initial={
-  trade:'',warpPick:'',vat:'',fillPick:'',rawPage:0,ret:0,stems:0,clip:0,herd:-1,
-  pasture:[3,3,3],wear:0,flock:[],shepherd:'',ledger:false,ewes:0,winter:0,
-  first:false,heard:false,cold:false,clauses:[],bench:''
+  warpPick:'',threadSource:'',rawPage:0,ret:0,stems:0,clip:0,herd:-1,
+  pasture:[3,3,3],flock:[],shepherd:'',ledger:false,ewes:0,
+  first:false,bench:''
 }
-const bins=['fold','salt','gorse']
 const mouths=['Meadow flock','Salt flock','Heath flock']
 const field=['meadow','salt marsh','gorse common']
 const effects=['Two extra fleeces.','A bag of soft underdown.','A jar of wool grease and two bags of dye bark.']
@@ -180,7 +179,12 @@ function yarn(c,add) {
   }
   const threads=extras(c,['yarn','thread']).concat(c.tagged('yarn').filter(k=>k.startsWith('cloth')))
   if(threads.length) {
-    const yarn=threads[0]
+    const chosen=Math.max(0,threads.indexOf(f.threadSource))
+    const yarn=threads[chosen]
+    if(threads.length>1)act2('switchthread','Next yarn for finish work','Using '+c.item(yarn).name+'. Change to '+c.item(threads[(chosen+1)%threads.length]).name+'.',()=>{
+      f.threadSource=threads[(chosen+1)%threads.length]
+      c.log('You hang the '+c.item(f.threadSource).name.toLowerCase()+' by the band loom.')
+    },'',0)
     for(const [key,label,goods] of [['thread','Wax sewing thread','Thread'],['tape','Weave binding tape','Tape'],['lace','Work a bobbin edging','Lace']]) {
       const fees=key==='thread'?{[yarn]:1,[c.tagged('wax').find(k=>!c.item(k).slot)||'clothTallow']:1}:{[yarn]:1}
       act2(key,label,key==='lace'?'One insertion for the cutting table.':'Two lengths.',()=>{
@@ -189,6 +193,10 @@ function yarn(c,add) {
       },'',key==='lace'?3:1,fees)
     }
   }
+  if(c.has('fenPearl'))row(add,'Fastenings')('pin','Set a pearl pin','Fit the pearl to an iron stem. Trade the voice for a dress fastening.',()=>{
+    c.give('clothPin');c.xp('craft',2)
+    c.log('The pearl falls quiet when the glue sets. Its surface still trembles a little when a voice rises across the room.')
+  },'',1,{fenPearl:1,iron:1})
   act2('starch','Boil starch paste','Two pots for sizing or resist.',()=>{
     c.give('clothSize',2);c.log('You work the crumbs into water and strain the paste through a stocking.')
   },'',1,{bread:1})

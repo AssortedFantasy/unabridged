@@ -1,4 +1,4 @@
-import {book,row,brief,word,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display} from './book.mjs'
+import {book,row,brief,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display} from './book.mjs'
 
 // Measurements track ease at the shoulder, side and hem. Each pinning
 // operation changes two edges. There is always an exact fit in three pins
@@ -51,11 +51,11 @@ const jobs=[
 ]
 const titles=['ferry','ruth','ibb','dene','porter','margit','ban','lale']
 export function tailorInit() {
-  return {job:-1,made:[],seat:false,pins:[],advice:false,joined:false,board:0,measure:false,tradeEnd:'',question:'',labelPage:0,alter:'',copies:0,repeat:0}
+  return {job:-1,made:[],seat:false,pins:[],advice:false,joined:false,board:0,measure:false,tradeEnd:'',labelPage:0,alter:''}
 }
 const limits=c=>3+Math.min(3,Math.floor(hand(c)/3))+Number(c.f.advice)
 const dimsNow=f=>f.pins.reduce((n,i)=>sum(n,pins[i][1]),[0,0,0])
-const details=(c,n)=>{
+export const details=(c,n)=>{
   const [t,name,k,style]=jobs[n]
   return name+' · '+book[k].name+' at '+c.place(t).name+' · accepted in any cloth.'
 }
