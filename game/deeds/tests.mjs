@@ -41,6 +41,8 @@ export const tests=[
   {name:'Recover stored furniture on sale',steps:[begin,run('cash salvage rescuecloth back layout tile4 fit fitcloth home title sell out')],
     check:c=>c.has('cloth')&&!c.f.houses.green&&c.f.reserve===6},
   {name:'Follow the map',steps:[run('go:green office scout out go:market yard trust out go:quay yard trust out go:free yard rent out')],
-    check:c=>c.done('deeds:three')&&c.f.houses.free.tenure==='tenancy'}
+    check:c=>c.done('deeds:three')&&c.f.houses.free.tenure==='tenancy'},
+  {name:'Work in the salvage yard before owning a house',steps:run('go:green office salvage rescuewood back view salvage rescuecloth back cash'),
+    check:c=>c.has('wood')&&c.has('cloth')&&c.f.houses.green.tenure==='freehold'}
 ]
 

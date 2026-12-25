@@ -107,13 +107,13 @@ function planText(h) {
   }).join('   /   ')).join('\n')+'\nLane · B3 is the door. * let · ! shut'
 }
 export function planScene(c) {
+  if(c.f.menu==='salvage') return 'Use the old mill’s salvage pile for basic materials. A long day also puts coin in your purse.'
   const f=c.f,h=current(c),r=h.plan[f.room],loc=tile(f.room)
   if(f.menu==='layout') return planText(h)+'\nChoose a room or an empty plot next to a room. Walls carry heat and sound horizontally and vertically.'
   if(f.menu==='purpose') return loc+' · Choose what to build. Materials make up the walls and stay there. You can recover furniture when you rebuild.'
   if(f.menu==='supply') return loc+' · '+rooms[f.kind][0]+'. Choose a family of materials. Each build uses one piece. Craft 4 or the glass level adds 1 strength.'
   if(f.menu==='material') return loc+' · '+rooms[f.kind][0]+' · '+supplies[f.filter][0]+'. Only loose materials appear. Remove worn gear first. High strength resists wear.'
   if(f.menu==='fit') return loc+' · Place up to two items. Furniture stays here until you take it back. Worn gear must come off first.'
-  if(f.menu==='salvage') return 'Use the old mill’s salvage pile for basic materials. A long day also puts coin in your purse.'
   if(!r) return planText(h)
   return roomName(h,f.room)+' · '+title(c,r.material)+' · strength '+r.grade+' · wear '+r.wear+'/4\n'+
     (r.things.map(k=>title(c,k)).join(' and ')||'Unfurnished')+'\n'+features(c,h,f.room)
