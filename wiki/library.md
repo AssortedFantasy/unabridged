@@ -12,6 +12,8 @@ One question per case can also be settled with field notes. Check the journal fo
 
 Once you have three answers, return to that letter. Printing takes two hours, pays five coin and commits you to one edition for that case. Delivery takes another twelve hours while you go about your business. Follow the news back to the correspondent’s town.
 
+Before committing, you may **Hear a private offer**. Listening is free. Selling exclusive rights permanently replaces both public options in that case. A private buyer pays a larger advance and employs you in town, but readers at the archive and sources for the newspaper may recognise your part in what happens.
+
 ## Connections
 
 The stairs to [the reading rooms](archive.md) lead to another sixty works, a bindery and three language courses. Certified interpreters can translate existing field reports here when the relevant proof is still missing. Bank speech covers the Hare Penny and the household. The prop knock covers pensions and the Blue Stair. Outer Sound covers the lighthouse and the play. Translating takes an hour, or no time with Lore 5.
@@ -34,6 +36,19 @@ The middle column lists sources in question order. Rewards are available once pe
 | Blue Stair | In respect of the noise, Candling the great eggs, Directions to a stranger | Freight pays 6 coin and iron. Free flock gives instant trips to Brackenford Green or Stillwater. |
 
 Printing all six earns a gem. Reading all 48 books earns three horns of ink.
+
+### Exclusive rights
+
+After a sale, wait twelve hours for delivery as usual. The job pays once per day. The last column shows which past or current trade adds ten coin to the advance and shortens later work to one hour. A press baron qualifies in every case. A publisher who has printed a deliberate libel or sold a banned writer’s name gets five extra coin per job.
+
+| Exclusive right | Advance | Daily fee | Advantage |
+| --- | --- | --- | --- |
+| Rolly Moss takes the draw | 32 | 11 | Lost harvest or factor |
+| Wreckers get the light | 25 | 14 | Map in a book or river guide |
+| Fighting dogs | 28 | 13 | Winter under arms or wolf outrider |
+| Matchmakers control partings | 26 | 12 | Wedding singer or witness |
+| Censor acquires Bird | 30 | 10 | Disgrace or keeper of open doors |
+| Navy takes the eggs | 35 | 15 | Millwright or maker of small hours |
 
 ### The black folio
 

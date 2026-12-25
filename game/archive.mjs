@@ -229,7 +229,7 @@ export default {
     arDesk:{name:'Tib’s writing board',desc:'A sloping piece of pear with a little keeper for the pen.',slot:'offhand',traits:{focus:2,craft:1},tags:'hardwood wood'}
   },
   init:()=>({...banInit(),read:[],comments:[],shelf:'',topic:'',hold:[],open:'',bound:[],almanac:0,guest:'',visits:{},heard:[],
-    course:'',lessons:{},spoken:[],exercise:null,paid:{}}),
+    course:'',lessons:{},spoken:[],exercise:null,paid:{},expelled:[],deposit:{}}),
   bonuses(c){
     if(c.wears('arReader'))return bindTraits(c.f.bound)
   },

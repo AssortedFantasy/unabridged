@@ -16,7 +16,11 @@ Sit with a visitor and **Listen in private**. The person wants one of two kinds 
 
 Read something from either matching subject in the stacks. Return with the book open or bookmarked. Each approach leads to a different scene. Choose one reading per person. A reading together takes two hours and a copy is ready to pick up at their home in twelve more. A private copy takes one hour, uses one cloth and gives extra lore practice. Visit in 24 hours. Craft 3 or restoring Laet’s black folio saves the cloth.
 
+You can fetch a previously read book straight from the table. The latest one under each requested subject is available if you’re not already carrying another match. Fetching leaves both bookmarks intact.
+
 Neither visit expires. Start other readings or leave the library while you wait. The journal keeps track of places and times. Speaking the reader’s language saves an hour at home. Rain protection saves another in bad weather. Return to the table to reread the notes from past visits.
+
+Readers may remember a [private library deal](library.md), the sale of a banned writer’s address or an attack in [the newspaper](press.md). Someone directly affected may refuse to speak privately without a deposit of 9 coin, or 3 for sworn witnesses and experienced listeners. You get it back on your visit. Selling a visitor’s story instead pays immediately and closes that relationship permanently.
 
 ### In the bindery
 

@@ -7,6 +7,9 @@
 // A book supplies one independent fact (0–2), or fails as evidence (-1).
 // Last string = editor’s marginal note after an attempted citation.
 
+// library:private (first assigned monopoly), dealer, strandings, matches,
+// doubt, laugh, blacksky. These replace the public outcome for that case.
+import {assignment,auction,hired} from './library/patrons.mjs'
 const shelves = ['Acts & judgements','Letters','Poetry & the stage','The working shelf',
   'Histories','Private papers','Tales told aloud','Scraps & fragments']
 
@@ -276,7 +279,11 @@ const key = (id,i) => id+i
 const readCount = (f,id) => cases[id].books.filter((_,i)=>f.read.includes(key(id,i))).length
 const count = o => Object.keys(o).length
 const proved = (f,id) => count(f.pins[id] || {}) === 3
-const edition = (f,id) => cases[id].versions.find(v=>v[0] === f.print[id])
+const edition = (f,id) => {
+  const b=assignment(f,id)
+  if(b)return [b.mark,b.name,b.work+' · '+b.take+' coin per day before premiums.',b.view]
+  return cases[id].versions.find(v=>v[0] === f.print[id])
+}
 const onLoan = c => ['inn','court','still'].includes(c.at) && c.has('libFolio')
 const hall = 'libHall'
 const page = (j,i) => j.books[i]
@@ -342,6 +349,8 @@ const news = {
 function local(c,add) {
   const f=c.f, id=site(c)
   if(!id) return
+  const patron=assignment(f,id)
+  if(patron)return hired(c,add,id,patron)
   const j=cases[id], v=edition(f,id)
   if(!v){
     if(id!==f.active || filed(f,id,j.fact))return
@@ -457,6 +466,7 @@ function folio(c,add){
 function printing(c,add,id){
   const f=c.f,j=cases[id]
   if(!proved(f,id)||f.print[id])return
+  auction(c,add,id)
   for(const [stamp,label,hint] of j.versions){
     add('print'+stamp,label,{group:'Print one edition',hint:hint+' Arrives in 12 hours. Permanent choice.',hours:2},()=>{
       f.print[id]=stamp
@@ -478,7 +488,7 @@ function scene(c){
   const f=c.f
   if(c.at!==hall){
     const id=site(c)
-    const text=f.print[id]&&!f.due[id]?news[f.print[id]]:''
+    const text=f.print[id]&&!f.due[id]?(assignment(f,id)?.view||news[f.print[id]]):''
     if(onLoan(c)&&f.loan===c.at)return [text,'Laet’s little book lies open at '+shelves[f.shelf]+'.'].filter(Boolean).join(' ')
     return text||undefined
   }
@@ -617,7 +627,7 @@ export default {
   places:{libHall:{name:'West Bank Library',links:['still'],
     desc:'Two long desks and a press in a grove of pear trees. The dead are allowed in through the windows. At the far desk a man is sharpening pencils with an extraordinarily fine little axe.'}},
   items:{libFolio:{name:'Laet’s travelling folio',desc:'Open at the inn, Stillwater or the Last Court to read the West Bank collection. Read instantly in the archive.',slot:'offhand',traits:{lore:1,focus:1},tags:'paper cloth'}},
-  init:()=>({active:'',open:-1,mode:'desk',shelf:0,pins:{},print:{},due:{},last:{},read:[],refuted:[],patch:{},loan:''}),
+  init:()=>({active:'',open:-1,mode:'desk',shelf:0,pins:{},print:{},due:{},last:{},read:[],refuted:[],patch:{},loan:'',rights:'',known:{}}),
   scene, actions,
   tick(c,from,to){
     const f=c.f
@@ -637,6 +647,12 @@ export default {
   },
   tests:[
     ...issueTests,
+    ...topics.map(id=>({
+      name:'Monopoly · '+id,steps:[library,letter(id),[0,1,2].map(n=>[
+        read(id,cases[id].books.findIndex(([a])=>a===n)),act('cite'+n)]),
+        act('offer'+id),act('auction'+id),route(trips[id]),'rest','rest',act('rent'+id)],
+      check:c=>c.done('library:private')&&c.f.last[id]>0
+    })),
     {name:'Correction and reshelving',steps:[library,act('shelf0'),read('well',0),act('cite0'),act('reject'),act('cite1'),
       act('neighbours'),act('shelf3'),read('well',3),act('cite0'),act('mountwell3'),act('putaway')],
       check:c=>!c.f.active&&c.f.patch.well===3&&c.f.pins.well[1]===0},

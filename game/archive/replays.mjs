@@ -22,7 +22,13 @@ const returnTrip=route('spire ink still libHall arStacks arBind arCut')
 const nine=[foyer,cellar,p('enter boxlash blackgone pin sides boxrise blackaudit pin runlash'),street,p('both'),
   returnTrip.slice(1),p('boxjack blackdry pin blackshaft pin runjack'),street,'go:brass',p('both'),returnTrip,
   p('hide boxrise blackcost pin sides boxjack blackheel pin flip runrise'),street,'go:free',p('both'),returnTrip]
+const firstLie=[route('green market quay free spire ink pressRoom'),
+  ['start','war','mast','targetjack','startwar','lie'].map(k=>'press:'+k),route('ink still libHall arStacks'),
+  p('shelfletters opencloth openempty'),table,p('meetreporter')]
 export const tests=[
+  {name:'Elver throws the book',steps:[firstLie,p('betrayguest')],check:c=>c.f.expelled.includes('reporter')&&c.done('archive:dealer')},
+  {name:'Elver asks a price for silence',steps:[firstLie,p('bond private')],check:c=>c.f.deposit.reporter===9&&c.f.heard.includes('reporter')},
+  {name:'A remembered passage',steps:[foyer,p('shelfletters opencloth openempty'),table,p('meetsister private fetchAsk givecloth')],check:c=>c.f.visits.sister.book==='cloth'},
   {name:'A veteran recognises a deserter',steps:['path:past','path:pastsiege',foyer,cellar,p('enter pin')],check:c=>c.f.pins[0]==='olive'},
   {name:'A singer under the bath',steps:['path:past','path:pastcourt',foyer,cellar,p('enter pin')],check:c=>c.f.pins[0]==='fly'},
   {name:'Photographs on the cylinder',steps:[nine,p('shaft'),'wear:arWeight'],check:c=>c.done('archive:shaft')&&c.done('archive:cutlash')},
