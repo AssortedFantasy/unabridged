@@ -105,6 +105,9 @@ function chooseEvent(c,add) {
         'You buy it for the iron ring off the pig trough. The woman waits for you to break it up before she starts walking down the river.')
       break
     case 6:
+      if(f.run)pick('run','Follow the hare under the hedge','Lose one shift to open the run. No search. You can cook and leave together. Remember a way under the wagons.',()=>{
+        h.shifts--;h.smoke=h.week+1;h.vow='run'
+      },'You lift the latch. The hare goes out past your foot. On the far side of the midden it vanishes. When you get down on your belly the whole field is there in a little arch of light. You start to break the lower branches off, one by one.')
       pick('hare','Kill the hare','Gain 4 raw food. Try to take everyone out together.',()=>{h.wet+=4;h.vow='all'},
         'The legs drum against your wrist. Afterwards, for as long as it takes the pot to come to the boil, there is a small bright space on the hearth where it used to sit.')
       pick('smuggle','Go out with the wagons','A free seat for you. +2 dry food. Relatives left in Rill will leave separately.',()=>{h.dry+=2;h.open=true;h.vow='alone';f.pass=true},
@@ -159,7 +162,8 @@ function end(c,h,p) {
   if (p.fire) h.fuel--
   if (p.raid) {
     h.search=0
-    notes.push(p.seized?'They empty '+p.seized+' measure'+(p.seized===1?'':'s')+' of food into a bucket. One of them stays to wipe the lip of it clean with his tongue.':'The point of a sword works its way through the bedding. It goes no deeper.')
+    notes.push(h.vow==='run'?'From the field you see the soldiers stop at the lighted window. One of them lifts the latch. Your fire is the last one burning in Rill.':
+      h.vow==='seed'?'The footsteps pass your dark house and keep going.':p.seized?'They empty '+p.seized+' measure'+(p.seized===1?'':'s')+' of food into a bucket. One of them stays to wipe the lip of it clean with his tongue.':'The point of a sword works its way through the bedding. It goes no deeper.')
   }
   h.lost=false
   for (const i of count(h)) {

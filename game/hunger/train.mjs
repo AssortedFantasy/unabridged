@@ -182,6 +182,14 @@ export function raid(c,add) {
       m.push('You go round the end of the wagon. '+viewAt(r,j))
     })
   }
+  if(f.house.vow==='run'&&!r.crawled&&!r.held){
+    const j=next(r.at,2)
+    act('crawl','Crawl across to the '+stops[j],'Once per attempt. Cross two corners in one beat unseen. Leave room to get under the axle.',m=>{
+      r.crawled=true;r.at=j
+      m.push('The trick is to put one arm straight ahead and leave the other at your side. Two pairs of boots pass the little arch of light. '+viewAt(r,j))
+      return true
+    })
+  }
   if (!r.divert) {
     act('duck','Duck out of sight','Let him pass. Lose one alarm.',m=>{
       r.noise=Math.max(0,r.noise-1)

@@ -143,14 +143,14 @@ function actions(c,add) {
 }
 
 export default {
-  id:'hunger',title:'Hare Month',needs:['path'],items,actions,scene,tests,
+  id:'hunger',title:'Hare Month',needs:['path','march'],items,actions,scene,tests,
   guide:{at:'inn',text:'Remember the last seven weeks of Rill with a lost harvest or a Wild calling.'},
   init:()=>({
     house:home(),started:false,panel:'closed',muted:false,instinct:[],heard:[],seen:[],line:0,
     trail:[0,0,0,0],crew:[0,0,0,0],paper:false,pass:false,boat:false,
     raid:null,soupStop:-1,fails:0,free:false,bank:false,end:'',parted:['','','',''],word:'',collection:'',
   }),
-  after(c,a) {
+  after(c,a,previous) {
     const f=c.f
     if (!f.started||f.muted) return
     if (a.id.startsWith('hunger:')) {
@@ -160,7 +160,7 @@ export default {
     }
     if (f.raid) leave(c)
     f.panel='closed'
-    ordinary(c,a)
+    ordinary(c,a,previous)
   },
   defeat(c) {
     if (c.f.started) {c.f.raid=null;c.f.panel='closed'}

@@ -6,7 +6,14 @@ const winter=[
   'dogs scrape rob','same scrape rob','hare scrape rafters',
 ].map(week=>play('then '+week+' night'))
 const start=[past,play('start trace'),'go:green',play('open trace'),winter]
+const watch=[past,play('start trace'),'go:green',play('open trace'),'march:ask','march:start','go:woods']
+const approach=['march:pack','march:viewrange0','march:viewhunt0','march:trail','march:run']
 export const tests=[
+  {name:'Nothing left to dress',steps:[watch,approach,'march:take'],check:c=>c.f.run&&!c.f.instinct.includes('root')&&!c.has('marchHaunch')},
+  {name:'A dressed reed duck',steps:[watch,'go:fen',approach,'march:take'],check:c=>!c.f.run&&c.f.instinct.includes('root')&&c.has('marchHaunch')},
+  {name:'The run under the hedge',steps:[watch,approach,'march:record','go:green','hunger:open',winter.slice(0,6),
+    play('then run scrape night'),'go:market','go:quay','go:coast',play('open camp crawl emptyCart right lamp duck book right take')],
+    check:c=>c.f.house.vow==='run'&&c.done('hunger:free')&&c.done('hunger:take')&&c.done('hunger:four')},
   {name:'One pan of soup at each stop',steps:[start,'go:market','go:quay',play('open camp left book camp right taste out camp right')],
     check:c=>c.hp===20&&c.f.fails===1&&c.f.raid.soup&&c.f.raid.left===8},
   {name:'An empty cart stays empty',steps:[start,'go:market','go:quay',play('open camp right right emptyCart out camp right right')],

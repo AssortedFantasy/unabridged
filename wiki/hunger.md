@@ -33,6 +33,10 @@ Wearing the reaping hook helps you glean even in a different calling. Working Be
 
 The inn gives Copper, the Green gives Wheel, the market gives Spike and the quay gives Ford. Follow up with Sot in Hartwood, Fess at the inn, Ina in Copper Delve and Pai in Candle Fen. Each will do one of two favours. A second trace can unlock a harder request. Three Wheel, Copper or Spike traces make the corresponding work quieter. Tracing all four lines gives a bonus beat.
 
+### The run under the hedge
+
+While playing [The Hungry Road](march.md), draw a deer, hare, goat or fox alive before settling the last week in Rill. Missing a shot at one of them also works. Following the hare under the hedge costs a shift. You can still cook, avoid the search and leave together. On each attempt at Rusk’s kitchen you can crawl under the wagons once, reaching the opposite corner in one beat without drawing the sentry. You can’t bring a captive that way.
+
 ### Leaving the square
 
 Turn clockwise from Team for Kitchen, Barred cart, Pay wagon. The pay wagon is also one step back from Team. Cover the lamp first for a quiet approach.

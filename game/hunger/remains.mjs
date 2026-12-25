@@ -37,9 +37,22 @@ const sleep={
   bear:'You wake with a hand over your mouth to hold the warmth in. You know how small a space four people can sleep in, given good reason.',
   ford:'An oar knocks under your bed all night. You get down to see what it’s caught in. The floor is dry.',
 }
-export function ordinary(c,a) {
+export function ordinary(c,a,previous) {
   const f=c.f,id=a.id
   if (f.house.week>=7) return
+  // Only a successful shot leaves offal. An escaped animal or a field
+  // drawing can instead disclose the old run before the seventh supper.
+  if(id==='march:take'||id==='march:record'){
+    const quarry=previous.flags.march.hunt.game
+    const meat=quarry==='fish'?'fish':'marchHaunch'
+    if(id==='march:record'||c.count(meat)<=(previous.bag[meat]||0)){
+      if(!f.run&&['deer','hare','fox','goat'].includes(quarry)&&!(f.house.week===6&&f.house.decided)){
+        f.run=true
+        c.log('You see where it went. A place under the hedge worn smooth by many feet. You used to climb over the hedge at Rill, until the last week when you learnt another way. You remember what the hare did on the seventh night.')
+      }
+      return
+    }
+  }
   let pair=acts[id]
   const j=calling(c)
   if (id==='rest') pair=[j==='field'?'hook':j==='ford'?'tide':'bed',sleep[j]||'You have taken your shoes to bed with you. You find one of them under your head when you wake. There was always someone waiting to take them.']
@@ -99,6 +112,7 @@ function response(f,i) {
     '“For years I thought you pushed me because I ate too much.” He does up the last button. “I could have swum back.”',
   ][i]
   if (i===3&&h.vow==='alone') return '“We took your tracks up as far as the mill. You had one sole with a hole in it. We lost it in the water.”'
+  if (i===3&&h.vow==='run') return '“When I got through the hedge the hare was still there. Sitting up on its back legs. I thought it was going to count us.”'
   if (f.end==='river') return '“Tell me about the man you killed. Did he know why?”'
   return ['','“You’re very thin,” she says, just as she used to say it before there was reason to be thin.',
     '“Do you eat enough?” she asks. The question is so naked you look about to see who else has heard.',
