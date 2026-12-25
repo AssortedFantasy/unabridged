@@ -4,7 +4,7 @@ export const wards = [
   {
     name:'Stockpot Row', gate:'The Kitchen Plug', seal:'carrot of ivory', work:'Stockpot',
     history:'Lorn grew rich on the salt herring. Before they could build the fish exchange they had to buy off six thousand little scalded tenants under these kitchens. The payment was a single yellow carrot, properly witnessed.',
-    danger:'Warm floors. Milk on every third street. The first drink of milk on your round also mends a seam (+1 wax).',
+    danger:'Warm floors. Milk starts at Three and Nine. The first drink of milk on your round also mends a seam (+1 wax).',
     boss:'apron', peace:'Set down a saucer of milk or whey at Six and stay for supper.',
     unlock:'Everyone eats for free along the old walls. By decree this includes the walls.',
     friends:[0,1], pools:['milk','grease','rain'], goods:['bread','fish','salt'],
@@ -27,7 +27,7 @@ export const wards = [
   {
     name:'The Silken Mile', gate:'The Cuff', seal:'black bride button', work:'Loom',
     history:'A duchess once paid a year’s wages to the rat girls who took in her winding sheet. It arrived too small. She came down herself for a fitting and contracted some very low friendships.',
-    danger:'The spindle turns against the clock. Dry streets at Three and Nine hold a spare spool.',
+    danger:'The spindle turns against the clock. Three and Nine start dry with a spare spool of silk.',
     boss:'moth', peace:'Slick the Cuff at Six with grease and turn the drum clockwise.',
     unlock:'Coats come out with a second, much smaller coat stitched inside each pocket.',
     friends:[1,2], pools:['ink','grease','rain'], goods:['cloth','rope','ink'],
@@ -119,7 +119,7 @@ export const wards = [
   {
     name:'Penny Weight', gate:'The King’s Bite', seal:'copper tongue', work:'Mint',
     history:'The coiner demanded seven pennies to buy his first child out of debt. His son took the mould, climbed inside it, and came out with the face of the king.',
-    danger:'Coin rain. Loose treasure at every stall. Each time the press strikes, it stamps a counterfeit on the next street.',
+    danger:'Coin rain. Loose treasure at every stall. The press stamps a counterfeit on the next street if there’s space.',
     boss:'press', peace:'Feed the press at Six a crown of curds, made from milk and bite. Wait for the jaws to close.',
     unlock:'The first coins struck have two tails. A little boy takes the first handful up to the sunlight.',
     friends:[2,1], pools:['bite','grease','milk'], goods:['gem','iron','ore'],
@@ -144,21 +144,21 @@ export const wards = [
 // Name, wax, damage, special. A ward's keeper stays at Six.
 export const foes = {
   roach:['Turnspit beetle',3,2,'It follows you through a side pipe or along the street.'],
-  bone:['Ham bone',5,3,'Armoured. A good solid blow knocks two wax back into you when it falls.'],
+  bone:['Ham bone',5,3,'A good solid blow knocks two wax back into you when it falls.'],
   louse:['Pantry louse',3,1,'Punctures the winding drum. Lose two beats whenever it bites.'],
-  claw:['Tin crab',4,3,'Armoured. Will cut through silk on its next beat.'],
+  claw:['Tin crab',4,3,'Will cut through silk on its next beat.'],
   skater:['Canal skater',3,2,'Rides the wash into empty streets, even when snared.'],
   spooler:['Cotton spider',4,2,'Steals your last pocket item on a hit. It drops the item here.'],
   bat:['Peal bat',3,2,'Follows. Ink does not hide you from its ears.'],
   eellet:['Blue wire eel',4,3,'Lightning heals this eel. A charged strike also stings you on an adjacent wet street.'],
-  chain:['Penitent',6,3,'Armoured. Follows while you carry treasure.'],
+  chain:['Penitent',6,3,'Follows while you carry treasure.'],
   coin:['False king',2,2,'Stamps a second identical face on an empty street after each attack.'],
   apron:['Old Apron',7,3,'After each cut, grease runs off her hands.'],
   moth:['The black bride',9,3,'Her wings raise a gale. A hit reverses the flow and blows you a street along.'],
   child:['The bell child',10,3,'The bell rings every eight beats. Snare him to muffle it.'],
   eel:['Saint Elver',10,4,'Any spark carried by water brings her peace. A dry spark hurts.'],
-  lock:['Turnkey',11,4,'Armoured. A hit locks a link of your chain around you. Lose two beats.'],
-  press:['The coiner’s boy',14,5,'Armoured. The jaws stamp a new king when they close.'],
+  lock:['Turnkey',11,4,'A hit locks a link of your chain around you. Lose two beats.'],
+  press:['The coiner’s boy',14,5,'The jaws stamp a new king when they close.'],
   cat:['The big paw',16,5,'Follows. Cannot be hidden from with ink. The paw belongs to a much larger animal.'],
 }
 

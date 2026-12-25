@@ -58,6 +58,10 @@ export function descend(c,index,city = false) {
   if (city) {
     r.rooms[6].foe = enemy('cat')
     r.rooms[6].text = 'A huge ginger paw is pushing past the turnstile. Its owner makes one long complaining sound. The houses tremble.'
+  } else if (f.kind.includes(index)) {
+    r.rooms[6].foe=null
+    r.rooms[6].text='The keeper recognises your brass eyes. A fresh cast of the seal waits for you, wrapped in a scrap of newspaper.'
+    r.gentle=true
   }
   if (f.lost?.ward === index) {
     r.rooms[f.lost.at].bag = true
@@ -158,7 +162,8 @@ function summary(r) {
       [r.ladle&&'Ladle.',r.rubber&&'Insulated.',r.fireproof&&'Fireproof.',r.smoke&&'All streets hidden.',
        r.jumps&&r.jumps+' leaps.',r.prism&&r.prism+' doubles.'].filter(Boolean).join(' '),
     instructions(r),
-    !r.seal && !r.city && ('Lift the '+wards[r.ward].seal+' at Six. Drive off the keeper or make peace. '+wards[r.ward].peace),
+    !r.seal && !r.city && ('Lift the '+wards[r.ward].seal+' at Six.'+
+      (r.rooms[6].foe?' Drive off the keeper or make peace. '+wards[r.ward].peace:' The way is clear.')),
   ].filter(Boolean).join('\n')
 }
 export function streetScene(c) {
@@ -211,7 +216,8 @@ export function streetActions(c,add) {
     screen('close','Back to the street','')
     if (r.view==='map' || r.view==='rules') return
     if (r.view==='hinge') {
-      for (let i=1;i<12;i++) if (i!==at && i!==6 && i!==p.pipe && !exits(r,at).includes(i)) {
+      for (let i=1;i<12;i++) if (i!==at && i!==6 && !exits(r,at).includes(i) &&
+          !exits(r,p.pipe).includes(r.rooms[i].pipe)) {
         act('link'+i,'Join '+dial(at)+' to '+i,streets(r,i,true),m=>{
           join(r.rooms,p.pipe,r.rooms[i].pipe)
           join(r.rooms,at,i)
