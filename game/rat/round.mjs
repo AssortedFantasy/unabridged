@@ -26,7 +26,7 @@ export function descend(c,index,city = false) {
   const built = i => f.buildings.includes(i)
   const kit = f.kit, max = 10 + (built(3)?3:0) + (c.rank('heart') >= 4?1:0)
   const r = f.run = {
-    ward:index, city, at:0, dir:index===1?-1:1, rooms:[], turn:0, hp:max, max,
+    ward:index, city, returning:city&&f.train, at:0, dir:index===1?-1:1, rooms:[], turn:0, hp:max, max,
     cap:(built(1)?7:5)+Number(c.trait('haul')>=2), left:(city?28:24)+(built(2)?6:0), edge:2+(kit==='cut'?1:0),
     fireproof:kit==='torch', jumps:kit==='run'?2:0, ladle:kit==='cook', rubber:kit==='bolt',
     prism:kit==='trim'?3:0, hand:kits[kit][2].slice(), view:'', aim:'', coins:0, haul:[],
@@ -72,7 +72,6 @@ export function descend(c,index,city = false) {
   if (f.spare) { tuck(r,f.spare); f.spare='' }
   if (f.packed) { tuck(r,f.packed); f.packed='' }
   if (built(0)) tuck(r,'crumb')
-  if (built(5)) r.coins += 3
   if (f.ally===0) r.hp = r.max += 2
   if (f.ally===1) r.jumps += 2
   if (f.ally===2) { r.rubber=true; tuck(r,'spark') }
@@ -120,7 +119,11 @@ function leave(c,washed = false) {
   if (r.cat && !f.cat) {
     f.cat = true
     c.give('ratClaw')
-    c.mark('paw','Cut a claw from the city cat')
+    c.mark('paw','Brought back the city cat’s claw')
+    if(r.freed){
+      c.mark('kindpaw','Eased the split claw out of the big paw')
+      c.log('The big cat comes limping down the steps. It sniffs the claw in your hand and sets the bad foot down, very carefully, on the stone. Then it runs the length of the yard and back, twice. The washerwoman says you can keep the claw.')
+    }
   }
   if (r.down) c.xp('blade',Math.min(r.down,3))
   if (r.fed) c.xp('wild',2)
@@ -129,7 +132,7 @@ function leave(c,washed = false) {
     r.coins += first?8:3
     r.haul.push(c.pick(ward.goods))
   }
-  if (f.buildings.includes(5) && r.haul.length) r.haul.push(c.pick(r.haul))
+  if (f.buildings.includes(5) && r.haul.length) { r.coins+=3; r.haul.push(c.pick(r.haul)) }
   for (const id of r.haul) c.give(id)
   const cash = Math.floor(r.coins/3)+(r.seal && f.sofia==='writ'?5:0)
   c.give('coin',cash)

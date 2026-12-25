@@ -35,7 +35,9 @@ Rain, whey and suds carry **5 damage** through all connected wet streets. Rubber
 
 ### Between runs
 
-Each three chips brought home pay a coin. You also keep all the chips for construction. Each different seal opens a workshop for four chips and a common material. The improvements apply to every neighbourhood. Even after fighting a keeper you can try for friendship another time. Come home with a seal earned peacefully and the keeper stands aside on future visits.
+Each three chips brought home pay a coin. You also keep all the chips for construction. Each different seal opens a workshop for four chips and a common material. The improvements apply to every neighbourhood. The Penny Weight workshop gives three bonus chips and copies one trade good when you surface with cargo. Seals count because they come with goods.
+
+Even after fighting a keeper you can try for friendship another time. Come home with a seal earned peacefully and the keeper stands aside on future visits.
 
 Run errands for the local houses, then return to the Yard. On the tenants’ stairs, borrow one friend’s help and hear their household question. You can change companions whenever you like. Household decisions are permanent.
 
@@ -64,7 +66,9 @@ The Cooks want both sickbeds served within eight beats. Runner leaps help. The U
 
 Maud offers bread on each safe return or an extra seed cake at launch. Pill offers an extra leap or passage for your first remaining item between runs. Rook offers a pin or three more beats. Pick one arrangement per friend.
 
-Bring home three different seals and settle two households. On the train run, couple the carriages at Three, Six and Nine in order. Silk works on the cat if you just need time to hitch. Defeat it and return alive for the claw. Pull the brake at Twelve and get out.
+Bring home three different seals and settle two households. On the train run, couple the carriages at Three, Six and Nine in order. Silk works on the cat if you just need time to hitch. Pull the brake at Twelve and get out.
+
+For the claw you can fight, or help the cat while it’s quiet. With the Runner kit, throw silk at the paw and ease out the splinter with a pin. Soap and smoke work as well. [Mott’s stop](miller.md) can replace the pin. Return alive to keep the claw. If you missed it on the train, **Go back for the big paw** in the Yard, even after voting.
 
 The assembly’s choice is final. The eaves give a leap and a ride to the Blue Stair. The drains give stronger cuts and a ride to the Lantern Sea. Make peace in all six districts before voting to keep both routes and get a ladle with every kit. Each ride costs one chip.
 

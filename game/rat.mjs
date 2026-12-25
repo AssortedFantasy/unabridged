@@ -1,6 +1,7 @@
 // free ↔ ratYard. The drum is private clockwork. Every fourth beat advances
 // world time. Claims include rat:seal0…5, rat:peace0…5, rat:friend0…2,
-// rat:train, rat:roof/drain/both, rat:post/writ and rat:paw.
+// rat:train, rat:roof/drain/both, rat:post/writ and rat:paw. Bringing the
+// torn claw home peacefully also sets rat:kindpaw (see rat/tenants.mjs).
 // Public items ratClaw, ratWrit, ratKey and ratTable. No required siblings.
 import { wards, kits } from './rat/streets.mjs'
 import { word, gear } from './rat/wash.mjs'
@@ -14,7 +15,7 @@ const works = [
   ['Six extra beats every round.',{wood:1}],
   ['Three more wax each round.',{herb:1}],
   ['An exit grate at Six in every neighbourhood.',{iron:1}],
-  ['Start with three chips and copy a random trade good in each haul.',{ore:1}],
+  ['Bring home cargo to get three extra chips and copy a random trade good.',{ore:1}],
 ]
 const endings = {
   roof:['Move up to the eaves','One extra leap each round. Open a shortcut to the Blue Stair.',
@@ -169,6 +170,7 @@ function yardActions(c,add) {
   interview(c,add)
   if (!f.train && civic(f)) add('train','Draw the city train',{group:'Three carriages',hint:'A 28-beat run. Couple at Three, Six and Nine. Pull the brake at Twelve, then get out.'},()=>descend(c,c.pick(f.seals),true))
   if (f.train && !f.ending) menu('assembly','Call the city assembly','Settle the future of the train.')
+  if (f.train && !f.cat) add('paw','Go back for the big paw',{group:'Three carriages',hint:'The cat is limping. Quiet it at Six and ease out a split claw with a pin, or fight it. Surface safely to keep the claw. No carriages to couple.'},()=>descend(c,c.pick(f.seals),true))
   const ways={sky:'Blue Stair',under:'Lantern Sea',inn:'Fox and Firkin'}
   for (const [id,name] of Object.entries(ways)) {
     if (id==='sky' && !['roof','both'].includes(f.ending) || id==='under' && !['drain','both'].includes(f.ending) || id==='inn' && f.sofia!=='post') continue
@@ -185,7 +187,7 @@ export default {
   guide:{at:'free',text:'Borrow a clockwork rat and ride the wash through the sewers under Lorn.'},
   places:{
     ratYard:{name:'Washerwoman’s Yard',links:['free'],desc:'A long trough of black stone and an alley of drying sheets. A brass dial with twelve holes runs round the drain.'},
-    ratDrum:{name:'The Twelve Streets',links:[],desc:c=>c.f.run?wards[c.f.run.ward].name+' · '+(c.f.run.city?'The city train':'The Little Flood'):'The drum has stopped.'},
+    ratDrum:{name:'The Twelve Streets',links:[],desc:c=>c.f.run?wards[c.f.run.ward].name+' · '+(c.f.run.returning?'The big paw':c.f.run.city?'The city train':'The Little Flood'):'The drum has stopped.'},
   },
   items:{
     ratClaw:{name:'City cat’s claw',desc:'A sliver of horn the length of a sword. Proof of an extraordinary escape.',tags:'bone blade weapon',slot:'hand',traits:{blade:2,dig:2},value:26},
@@ -222,7 +224,8 @@ export default {
   journal(c) {
     const f=c.f
     if (f.run) return wards[f.run.ward].name+' · '+f.run.left+' beats, '+f.run.hp+' wax. Return by grate or suds.'
-    if (!f.runs || f.supper) return
+    if (!f.runs) return
+    if (f.supper) return !f.cat?'A cat is limping at the Washerwoman’s Yard in Lorn. A Runner has silk and a pin.':undefined
     if (f.ending) return 'Set the little table at the Fox and Firkin with bread.'
     return 'Washerwoman’s Yard in Lorn · '+f.seals.length+'/6 seals, '+f.kind.length+'/6 at peace. '+
       (f.train?'Call the assembly.':civic(f)?'Draw the city train.':'For the train, lift 3 seals and settle 2 questions on the tenants’ stairs.')

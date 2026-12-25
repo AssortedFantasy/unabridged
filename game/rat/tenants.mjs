@@ -59,6 +59,10 @@ export function instructions(r) {
     'Have water at '+dial(j.home)+' and one linked street on a wash beat (before the pools move).',
   ][j.id] : ''
   const next=[3,6,9][r.train.length]
+  if(r.returning){
+    const at=r.rooms.findIndex(p=>p.foe?.key==='cat')
+    return [job,r.cat?'Claw aboard. Get out alive.':'Big paw at '+dial(at)+'. Silence it with silk, soap or smoke and ease the claw out with a pin.'].filter(Boolean).join('\n')
+  }
   return [job, r.city && (r.brake ? 'Brake set. Surface through a grate or on suds to bring the train home.' : next ? 'City train · Couple the carriage at '+next+'. Finish at Twelve. The cat can be bound or driven off.' :
     'Three carriages coupled. Return to Twelve and pull the city brake before climbing out.')].filter(Boolean).join('\n')
 }
@@ -77,7 +81,15 @@ function note(c,r,p,free) {
 export function errands(c,r,act,free,tuck) {
   const at=r.at, p=r.rooms[at], id=p.guild, j=r.job
   if (p.note) note(c,r,p,free)
-  if (r.city && [3,6,9][r.train.length]===at) {
+  if (p.foe?.key==='cat') {
+    const stop=Boolean(c.state.bag.millerPlug)
+    act('release','Ease out the split claw',stop?'Wedge the crack with Mott’s stop. Keep the stop.':'Spend a pin. Leave the paw whole and bring the broken claw home.',m=>{
+      if(!stop)r.hand.splice(r.hand.indexOf('pin'),1)
+      r.cat=r.freed=true;p.foe=null
+      m.push('There is a long white splinter in the pad, still attached at the root. You lever it out. The paw closes round you with all five toes and holds you for a moment against a loud and intimate purring.')
+    },'The big paw',!stop&&!r.hand.includes('pin')?'Need a pin or Mott’s stop':'')
+  }
+  if (r.city && !r.returning && [3,6,9][r.train.length]===at) {
     act('hitch','Couple carriage '+(r.train.length+1),'A carriage carries a whole street. Adds one beat. The paw can follow.',m=>{
       r.left++
       r.train.push(at)

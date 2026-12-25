@@ -26,4 +26,9 @@ export const tests = [
   {name:'An empty round',steps:[yard,clock,Array(24).fill('rat:pace')],
     check:c=>c.at==='ratYard' && c.hp===17 && !c.f.run},
   {name:'The city train',steps:train,check:c=>c.done('rat:roof') && c.has('ratTable')},
+  {name:'Return after the vote to help the cat',steps:[train,'rat:paw',go(6),play('bag readysilk use6 release'),go(6),'rat:rise'],
+    check:c=>c.done('rat:kindpaw')&&c.has('ratClaw')&&c.count('ratTable')===1&&c.f.ending==='roof'},
+  {name:'Cheese for the coiner but no pay for an empty launch',steps:[yard.slice(0,2),'buy:ore',yard.slice(2),cook,
+    play('choose ward5 ccw ccw ccw ccw ccw ccw bag readymilk use6 bag readybite use6 pace seal ccw ccw rise works build5 back choose ward5 rise')],
+    check:c=>c.done('rat:peace5')&&c.f.bank===4&&c.count('coin')===11},
 ]
