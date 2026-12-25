@@ -13,6 +13,11 @@ const mainland=verb=>['go:still',verb,'go:ink','go:spire',verb,'go:free','go:qua
   m('cart','enter','counter')]
 const build=Array.from({length:24},(_,i)=>[m('roads','lane'+Math.floor(i/4)),Array(i>=20?5:i>=12?4:3).fill(m('counter','pen','roads','lane'+Math.floor(i/4))),Array(i>=12?3:2).fill('letter:build'+i)])
 export const tests=[
+  {name:'Don writes back after thirty-nine years of silence',steps:[open,Array(6).fill(year),web(1,0),send,
+    m('web','pal1','late0','billl1','hold','sail','wait'),send,m('web','pal1','gift','desk','shelf','lives','life1')],
+    check:c=>c.f.forwards[1]===0&&c.f.answers.every(a=>!a[1])&&!c.done('letter:whole')&&c.has('herb',4)},
+  {name:'A lending chest pays on returning tides',steps:[open,m('tide','letter0','answer2','letter2','answer2','sort','ordinary','sail','wait','tide','turn','seal','letter4','answer1'),send],
+    check:c=>c.f.home[0]&&c.f.cash===19&&c.f.run===2},
   {name:'Clear both bottlenecks without displacing Sal',steps:[open,m('tide'),write(0,1),
     m('sort','billp1','inspect0','crew0','review','inspect0','crew1','review','sort','sail','wait')],
     check:c=>c.f.answers[0][0]===1&&c.f.answers[0][1]===1&&c.f.run===1},

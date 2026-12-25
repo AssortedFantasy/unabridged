@@ -21,7 +21,25 @@ export const pairs=[
   [4,5,'The bassinet song','In at least six houses on the ridge you can hear a slight variation on Han’s song. Neri has been teaching the mothers to hum it into the head of a fretful child. Han would very much like to know what happened to the middle verse.','cloth','herb']
 ]
 export const pairName=([a,b])=>people[a]+' & '+people[b]
-export const known=(f,i)=>f.answers.some(a=>a[i])
+// An introduction after the glass runs out can start a new friendship.
+// It never fills a blank in the original volumes or awards letter:whole.
+const late=[
+  [1,'At fifteen I would have taken any advice anybody could give me. We took the wall down in the end. I put it back last spring. There’s a door cut in it the width of a boat. Come in that way.'],
+  [1,'I have all six dates in my watch book. Against the last one, “No reply. Strong west wind.” We have a paper for everything here. You could begin by letting me know the first day you hear a cuckoo.'],
+  [0,'I set up the type for your address when I was thirteen. I needed the capitals again almost straight away. Now I have a case of my own. This is the first thing I have printed in it.'],
+  [0,'Do you know I wrote to a dozen places about that oven? One fellow sent a whole cart of bricks. He comes up to have a loaf out of it on his birthday. If you were to come the same day it would save a firing.'],
+  [1,'We had a turn in the old show where a boy waited at a window for the post. Every season he would have a longer beard. One night a woman came up out of the pit and gave me a note. It said I could go home.'],
+  [0,'For a long time I thought I had written the address down wrong. I wrote it on the inside of the bag in case we ever met, so you could see. There it is this morning on the bag of the girl who takes my round.']
+]
+export const known=(f,i)=>f.answers.some(a=>a[i])||f.forwards?.[i]!=null
+export const lateNote=(f,i)=>f.forwards?.[i]!=null?'By way of '+people[f.forwards[i]]+'\n\n“'+late[i][1]+'”':''
+export function makeContact(c,b){
+  const f=c.f
+  f.forwards??={}
+  f.forwards[b.who]=b.via
+  c.xp('heart',2)
+  c.log(people[b.who]+' · '+lateNote(f,b.who)+'\n\nYou can now ask for parcels in the address book.')
+}
 export function addPair(c,i) {
   const f=c.f
   const [a,b,title,text]=pairs[i]
@@ -45,7 +63,7 @@ export function weight(f,i) {
   return f.answers.reduce((n,a)=>n+(a[i]===1?1:a[i]===2?-1:0),0)
 }
 export function side(f,i) {
-  return weight(f,i)<0?1:weight(f,i)>0?0:([ ...f.answers ].reverse().find(a=>a[i])?.[i]||1)-1
+  return weight(f,i)<0?1:weight(f,i)>0?0:([ ...f.answers ].reverse().find(a=>a[i])?.[i]||late[i][0]+1)-1
 }
 export const gift=(f,i)=>hands[i].gifts[side(f,i)]
 export const list=goods=>Object.entries(goods).map(([k,v])=>v+' '+k).join(', ')
@@ -56,7 +74,7 @@ export function pairsPage(c,add,show) {
     people.forEach((name,i)=>{
       add('pal'+i,name+' · '+ports[towns[i]],{group:'Address book',hours:0,
         disabled:known(f,i)||f.closed?'':'Answer a letter from '+name+' first',
-        hint:f.pairs.filter(j=>pairs[j].slice(0,2).includes(i)).length+' of 5 introductions. Trade with a friend or send a note.'},()=>{
+        hint:f.pairs.filter(j=>pairs[j].slice(0,2).includes(i)).length+' of 5 introductions. '+(f.closed&&!known(f,i)?'Six unanswered letters. Ask a friend for news.':'Trade with a friend or send a note.')},()=>{
         f.who=i
         show('pal','The keeper of the book gets out a little dish of sand.')
       })
@@ -70,9 +88,15 @@ export function pairsPage(c,add,show) {
     const j=i===a?b:a
     if(f.pairs.includes(k)) {
       add('pair'+k,people[j]+' · '+title,{group:'Exchanges',hours:0,hint:'Read their exchange. They send '+x+' and '+y+' in a trade.'},()=>{f.pickPair=k;show('trade',text)})
+      if(f.closed&&!known(f,i)&&known(f,j)&&!f.bags.some(b=>b.key==='l'+i)){
+        add('late'+j,'Ask '+people[j]+' to carry a note',{group:'After the last boat',hours:0,hint:ports[towns[j]]+' → '+ports[towns[i]]+'. Ask how life turned out. The six volumes stay closed.'},()=>{
+          f.bags.push({key:'l'+i,kind:'late',title:'News of '+people[i],who:i,via:j,a:towns[j],b:towns[i],w:1})
+          show('sort','You leave off the date. “I still have your letters. I should like to know what you did.”')
+        })
+      }
     } else {
       const head=f.bags.some(b=>b.key==='i'+k)
-      add('join'+k,'Introduce '+people[i]+' to '+people[j],{hours:0,group:'Introductions',hint:ports[towns[i]]+' → '+ports[towns[j]]+'. Unlock trade in '+x+' and '+y+'.',
+      add('join'+k,'Introduce '+people[i]+' to '+people[j],{hours:0,group:'Introductions',hint:ports[towns[i]]+' → '+ports[towns[j]]+'. Unlock trade in '+x+' and '+y+'.'+(f.closed&&!known(f,i)&&known(f,j)?' '+people[j]+' can then carry your note.':''),
         disabled:head?'Waiting for dispatch':!known(f,j)&&!f.closed?'Answer '+people[j]+' first':''},()=>{
           f.bags.push({key:'i'+k,kind:'pair',pair:k,title:pairName(pairs[k]),a:towns[i],b:towns[j],w:1})
           c.log('Two return addresses on the back. If all goes well they will not need your services as go-between again.')

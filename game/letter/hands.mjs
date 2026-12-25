@@ -177,7 +177,7 @@ export const hands = [
       'Rehearse the evidence together','Give the clerk a written account',
       'We gave it one after the other. It came out different in the telling. The magistrate went to see the corner himself.',
       'They read out what the clerk had written. We stayed at home and listened to the horses passing.'],
-    ['The benef it',
+    ['The benefit',
       'Sorry for the space. A moth. We’re getting a benefit up for a woman who used to sing with me. She can’t quite sing long enough for a concert. I’d like to sing her parts. She’d like to hire the room and teach us all to do it properly.',
       'Put up a bill for a concert','Take a lesson with her',
       'At the last song she came on in her coat to finish it with us. That did for the roof on her house and half the staircase.',

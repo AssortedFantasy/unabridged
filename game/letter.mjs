@@ -19,7 +19,7 @@ const init=()=>({
   live:false,page:'desk',cash:10,run:0,total:0,grade:lines.map((_,i)=>Number(i<12)),crew:[],ban:[],harbor:[],safe:[false,false,false],lane:0,runners:2,
   due:0,flight:[],bags:[],first:'',public:true,priority:[],hold:[],bill:'',sheet:0,last:'',trial:-1,passed:[],
   era:0,answers:years.map(()=>Array(6).fill(0)),home:years.map(()=>false),outcomes:[],closed:false,volume:0,who:0,
-  pairs:[],pickPair:0,given:Array(6).fill(-1),fullRun:-1,
+  pairs:[],pickPair:0,given:Array(6).fill(-1),fullRun:-1,forwards:{},
   found:0,file:0,sent:-1,estate:'',orlaEnd:false,
   posts:[],calls:[],round:-1,paper:0,shift:'regular',training:['regular']
 })

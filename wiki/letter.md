@@ -15,7 +15,7 @@ The office has three clocks. Ordinary hours govern departures and returns. **Bel
 
 There are six bundles, for years 1, 5, 11, 19, 28 and 39. You can seal a year once you've **delivered** two replies and have no replies still in the tray. Sealing leaves any remaining letters unanswered. Read them later in the archive. You can catch up on Orla's case at any time.
 
-Each reply favours a household pursuit and one of the year's two public projects. Two votes for a project secure its benefit when you seal that year. A split vote of one each secures neither. Send at least four replies to do both. The next letter from a person usually opens with news of how your advice worked out.
+Each reply favours a household pursuit and one of the year's two public projects. Two votes for a project secure its benefit when you seal that year. A split vote of one each secures neither. Send at least four replies to do both. The next letter from a person usually opens with news of how your advice worked out. If you stock the lending chest, every subsequent dispatch earns three extra stamps on return, including after the last year.
 
 ## Planning routes
 
@@ -92,6 +92,8 @@ All three give the Harbour school seal. Draw two ink per day at Twelve Towers. R
 ### Completing the services
 
 The last year leaves the office running. Read **The six lives** in the archive. All six names now open in the address book, even if you missed someone. Three introductions add a runner. All fifteen earn a route book. At an open mainland counter you can then spend six stamps once per dispatch to collect all six households' gifts.
+
+If you never answered someone, introduce them to a household you did write to. After the introduction arrives, return to the neglected person’s address and ask that friend to carry a note. Dispatch it like a letter. Their answer opens individual parcels and stays in **The six lives**. The old volumes still show the letters you left unanswered.
 
 For **The bones of a king**, look at the four loads approaching Netloft. They need seven spaces between them. Even with all three incoming links doubled, you'll want a runner on Whites–Netloft. For **A common hour**, double the three directs out of the Desk and the first two links of each main road. Express service on those links puts all six destinations within three bells. Keep private post out of the way. All eight commissions earn the Carrier's dial for instant free counter carts.
 

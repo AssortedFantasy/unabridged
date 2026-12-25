@@ -1,6 +1,6 @@
 import {years,ports,people,towns,rounds} from './lines.mjs'
 import {hands} from './hands.mjs'
-import {list,gift,side,known} from './pairs.mjs'
+import {list,gift,side,known,lateNote} from './pairs.mjs'
 
 // Years turn at the glass, never in tick. Events follow delivered advice,
 // including minority decisions. Both works can succeed in the same year.
@@ -8,7 +8,7 @@ export const tides=[
   ['The school boats',
    'A new island school is taking names. The lists go from house to house under oilcloth, rolled up tight as a flute. Some want the boats to run even when a family cannot pay. Some are collecting for the children who never get as far as the beach.',
    ['Fit a school boat','The school boat puts out in all weathers. A little bell on the prow clears the landing for the least of the passengers.','Headwind adds no delay.'],
-   ['Stock the lending chest','A chest with a painted lid, full of good boots and button hooks. There is no running account of who has had what.','Every new tide pays 3 stamps.']],
+   ['Stock the lending chest','A chest with a painted lid, full of good boots and button hooks. There is no running account of who has had what.','Each returning dispatch pays 3 extra stamps.']],
   ['An empty winter',
    'The herring shoal turned west. A long string of empty nets hangs in the water, still marked out by little corks. There is flour on the other side of the Banks. There are roots in the gardens under the snow.',
    ['Lay a road for grain','The first heavy cart leaves a great white track behind. All along the road there are people ready with spoons.','Mud adds no delay.'],
@@ -46,7 +46,8 @@ const sealTitle=(f,i)=>f.answers[f.era][i]?'Answered':f.bags.some(b=>b.key==='p'
 function biography(f,i) {
   const h=hands[i]
   const last=f.answers[5][i]
-  return h.name+' · '+h.job+'\n\n'+(last?h.letters[5][3+last]+'\n\n':'')+h.end[side(f,i)]+'\n\n'+(known(f,i)?'Their parcels now bring '+list(gift(f,i))+'.':'Ask for an introduction in the address book.')
+  const news=lateNote(f,i)
+  return h.name+' · '+h.job+'\n\n'+(last?h.letters[5][3+last]+'\n\n':news?news+'\n\n':'')+h.end[side(f,i)]+'\n\n'+(known(f,i)?'Their parcels now bring '+list(gift(f,i))+'.':'You never answered. In the address book introduce them to a friend who knows you, then ask the friend to carry a note.')
 }
 
 export function scene(f) {
@@ -60,6 +61,8 @@ export function scene(f) {
   if(f.page==='lives')return biography(f,f.who)
   if(f.page==='pal'){
     const i=f.who,h=hands[i]
+    if(f.closed&&!known(f,i))return h.name+' · '+ports[towns[i]]+' · '+h.job+'\n\n'+(f.bags.some(b=>b.key==='l'+i)?'Your note is in the tray.':'Six letters went unanswered. Introduce '+people[i]+' to someone you have written to. Once the introduction arrives, ask that friend to carry a note.')
+    if(lateNote(f,i))return biography(f,i)
     return h.name+' · '+ports[towns[i]]+' · '+h.job+'\n\nThe advice you send most often shapes the parcels that arrive, with the latest reply breaking a tie. '+h.works.map((name,k)=>name+' · '+list(h.gifts[k])).join('. ')+'.'
   }
 }
@@ -81,7 +84,6 @@ export function turn(c,show) {
   }
   if(!text.length)text.push('They make do among themselves. There is no agreement on a common work.')
   f.outcomes[r]=text.join('\n\n')
-  if(f.home[0]&&r<5)f.cash+=3
   if(r===5) {
     f.closed=true
     c.give('letterGlass')

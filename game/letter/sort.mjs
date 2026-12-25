@@ -1,9 +1,9 @@
 import {span,plan,dispatchNote,trials,bills,forecast,mapNote,ports,lanes,spaces,trouble,journey} from './lines.mjs'
 import {deliverSecret} from './box.mjs'
 import {answer} from './tides.mjs'
-import {addPair,award,list} from './pairs.mjs'
+import {addPair,award,list,makeContact} from './pairs.mjs'
 
-function income(t) {return t.reduce((n,b)=>n+b.pay,0)}
+function income(f,t) {return t.reduce((n,b)=>n+b.pay,f.home[0]&&t.some(b=>b.trip)?3:0)}
 export const duration=f=>(f.home[2]?4:6)-(f.shift==='pace'?2:0)
 const trialOK=t=>t.some(b=>b.kind==='test')&&t.filter(b=>b.kind==='test').every(b=>b.trip&&b.trip.time<=b.max)
 
@@ -32,13 +32,14 @@ export function arrive(c) {
   const f=c.f
   if(!f.due||c.hour<f.due)return
   const t=f.flight, successful=t.filter(b=>b.trip)
-  f.cash+=income(t)
+  f.cash+=income(f,t)
   f.last=t.map(dispatchNote).join('\n')
   f.bags=f.bags.filter(b=>!successful.some(x=>x.key===b.key))
-  c.log('Lettered Coast · '+successful.length+' of '+t.length+' delivered for '+income(t)+' stamps. '+(f.bags.length?f.bags.length+' still in the tray.':'The private tray is clear.'))
+  c.log('Lettered Coast · '+successful.length+' of '+t.length+' delivered for '+income(f,t)+' stamps. '+(f.bags.length?f.bags.length+' still in the tray.':'The private tray is clear.'))
   for(const b of successful) {
     if(b.kind==='reply')answer(c,b)
     if(b.kind==='pair')addPair(c,b.pair)
+    if(b.kind==='late')makeContact(c,b)
     if(b.kind==='secret')deliverSecret(c,b)
     if(b.kind==='trade'){
       award(c,b.goods)
@@ -55,7 +56,7 @@ export function arrive(c) {
   f.due=0;f.flight=[];f.first='';f.hold=[];f.priority=[];f.sheet=0;f.bill=''
 }
 const head=(f)=>'Tide '+(f.run+1)+' · '+forecast(f)+' · next '+forecast({...f,run:f.run+1})+' · '+f.cash+' stamps · '+f.crew.length+'/'+f.runners+' runners posted.'
-const summary=(f,t)=>t.filter(b=>b.trip).length+'/'+t.length+' can go · '+income(t)+' stamps'+(f.trial<0?'':trialOK(t)?' · Commission ready (+8)':' · Commission misses')+'.'
+const summary=(f,t)=>t.filter(b=>b.trip).length+'/'+t.length+' can go · '+income(f,t)+' stamps'+(f.home[0]&&t.some(b=>b.trip)?' including 3 from the lending chest':'')+(f.trial<0?'':trialOK(t)?' · Commission ready (+8)':' · Commission misses')+'.'
 export function glance(f) {
   const t=plan(f)
   return head(f)+'\n\n'+summary(f,t)+' '+(f.bags.length?'Private bags first unless you put another first.':'Town mail pays for new roads.')
@@ -152,7 +153,7 @@ export function sortControls(c,add,show) {
         show('sort',held?'Back into the tray.':'Set aside under a weight.')
       })
     }
-    if(b.kind==='reply'||b.kind==='pair'||b.kind==='trade')add('remove','Take it out of the tray',{hours:0,group:'Order',hint:'Cancel the unsent letter or exchange. You can write again.'},()=>{
+    if(['reply','pair','trade','late'].includes(b.kind))add('remove','Take it out of the tray',{hours:0,group:'Order',hint:'Cancel the unsent letter or exchange. You can write again.'},()=>{
       f.bags=f.bags.filter(x=>x.key!==b.key)
       f.hold=f.hold.filter(k=>k!==b.key)
       f.priority=f.priority.filter(k=>k!==b.key)
