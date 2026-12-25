@@ -7,6 +7,7 @@ import {stockroom,contraband,year,workshop,block,blockActions,rowText,finalOrder
 import {tailoring} from './marrow/kit.mjs'
 import {openCase,sol,solLead,solText} from './after/sol.mjs'
 import {moreTests} from './after/tests.mjs'
+import {invite,itinerary,sunset,accompany} from './after/visitors.mjs'
 
 const places = {
   afterRow:{name:'Tarry Row',links:['afterHouse','afterHall'],desc:'The street rises so steeply that the woman in the top house looks down the chimney of the bottom house to see if her sister is up yet. Against the candle shop wall two people are sheltering from the rain under an open ledger.'},
@@ -45,7 +46,7 @@ const crops=[
 const init=()=>({
   ...block(),...openCase(),trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
   family:[],friends:[],meals:0,deed:false,loft:false,hearth:false,
-  petition:null,right:0,errors:0,public:0,rule:'',bribes:0,
+  petition:null,right:0,errors:0,public:0,rule:'',bribes:0,outings:{},walker:null,
   cargo:[],heat:0,cover:0,runs:0,
   case:false,sites:[],tree:[-1,-1,-1],page:0,puts:0,seal:false,
   verdict:'',body:false,voice:false,lung:false,raised:false,days:0,
@@ -142,6 +143,7 @@ function hall(c,add) {
         f.bowls+=wage
         c.log(['The city sends a boy with a blanket and a tiny brass door key.','A family party with handcarts cheers in the hall.','The writ turns into a little green bird and flies ahead to warn the living.'][i]+' Earned '+wage+' bowls.')
         c.xp('lore',2)
+        if(actual===2)invite(c,cases[p.who][0])
         if(rank(f)>before) c.log('The chief finds you a longer desk. Your new title is '+workers[rank(f)]+'.')
       } else {
         f.errors++
@@ -150,7 +152,7 @@ function hall(c,add) {
       }
       deal(c)
     }))
-    if(!p.writ || !p.fee) file('underwrite','Stand surety for the visit',{price:1,hint:'Sign and pay toll. Gain one vote. Winter rules still apply.'},()=>{
+    if(!p.writ || (!p.fee&&f.rule!=='pass')) file('underwrite','Stand surety for the visit',{price:1,hint:'Sign and pay toll. Gain one vote. Winter rules still apply.'},()=>{
       p.writ=true;p.fee=1;f.public++
       c.log('The applicant touches the wet ink with one fingertip, then the tip of their tongue.')
     })
@@ -264,9 +266,9 @@ function house(c,add) {
   garden(c,add,'bed','ripe','Back garden')
   if(f.loft) garden(c,add,'second','secondRipe','Roof garden')
 }
-const limit=c=>6+Math.min(4,c.trait('haul'))
+const limit=c=>6+Math.min(4,c.trait('haul'))+Number(c.f.outings.Jory==='aboard')
 const bulk=f=>f.cargo.reduce((n,i)=>n+goods[i][2],0)
-const hide=c=>c.f.cover+Number(helper(c.f,0))+Number(!!c.f.gift)+(c.f.rule==='custom'?2:0)+Math.min(4,c.trait('stealth')+Math.floor(c.rank('guile')/4))
+const hide=c=>c.f.cover+Number(helper(c.f,0))+Number(!!c.f.gift)+Number(c.f.outings['The Abbess of Silt']==='silence')+(c.f.rule==='custom'?2:0)+Math.min(4,c.trait('stealth')+Math.floor(c.rank('guile')/4))
 const risk=c=>c.f.cargo.length?Math.max(0,Math.min(6,bulk(c.f)+c.f.heat-hide(c))):0
 const load=(c,f)=>f.cargo.map(i=>c.item(goods[i][0]).name).join(', ') || 'empty'
 function market(c,add) {
@@ -599,8 +601,14 @@ const rule=c=>{
   return p.kin<2?'after:stamp0':'after:stamp1'
 }
 const election=['after:deal',Array(6).fill(rule)]
+const visit=[seat,'after:deal']
+const west=['after:stamp2','go:afterGate','after:leave']
 const tests=[
   ...moreTests,
+  {name:'A sailor goes home',steps:[start,'buy:rope',river,'go:afterHall','after:deal',west,'after:escort0','go:court','go:free','go:quay','go:coast','after:launch'],check:c=>c.f.outings.Jory==='aboard'&&limit(c)===7},
+  {name:'No more than one day',steps:[visit,west,'after:escort0','rest','rest','rest'],check:c=>!c.f.walker&&!c.f.outings.Jory},
+  {name:'A silent witness',seed:43,steps:[visit,'after:underwrite',west,'after:escort1','after:quiet'],check:c=>hide(c)===1&&c.f.public===2},
+  {name:'A name at breakfast',seed:45,steps:[visit,west,'after:escort2','go:under','go:mine','go:pass','go:market','go:green','go:inn','after:breakfast'],check:c=>c.f.stew===8},
   {name:'amended succession',steps:[seat,casework.slice(0,-1),'after:name0','after:prove','after:name1','after:prove'],check:c=>c.f.puts===1 && c.done('after:line')},
   {name:'one more breath below the railway',steps:[start,'buy:cloth','buy:cloth',river,'go:afterMarket','after:buy2','go:afterGate','after:wrap','after:wrap','after:leave','go:under','go:mine','deep:descend',Array.from({length:11},()=>['deep:down','deep:up']),'deep:down'],check:c=>c.at==='inn' && c.hp===c.maxHp && !c.has('afterLung') && c.done('after:runner')},
   {name:'the city kitchen',steps:[seat,election,'after:pass','go:afterHouse','after:hearth','after:invite2','after:feast','after:bed1','after:bedwater','after:bedpick'],check:c=>c.f.rule==='pass' && c.f.meals===1 && c.f.bed===-1},
@@ -616,11 +624,13 @@ const tests=[
 export default {
   id:'after',title:'The ninth bowl',places,items:stockroom,init,tests,bonuses:tailoring,needs:['deep'],
   guide:{at:'still',text:'Cross to Aul to work the register of the dead, keep a household and contest a disputed will.'},
+  tick:sunset,
   scene(c) {
     if(Object.hasOwn(places,c.at)) return inside(c)
     if(c.at==='still' && c.f.verdict==='return' && !c.f.raised) return 'On the mud by the crossing, a shadow lying on its back. Malt still needs '+(['body','voice','lung'].filter(k=>!c.f[k]).join(', ')||'a call from the shore')+'.'
   },
   actions(c,add) {
+    accompany(c,add)
     sol(c,add,desk)
     if(Object.hasOwn(places,c.at)) workshop(c,add,desk)
     if(c.at==='afterRow') return blockActions(c,add,desk)
@@ -647,6 +657,6 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.trips) return
-    return (solLead(c)?solLead(c)+' ':'')+'Aul, east of Stillwater · '+shifts(f)+'. '+(!f.case?'Ask about Malt at the Court of Open Wills.':!f.seal?'Prove Malt’s family line. Records '+f.sites.length+'/3.':!f.verdict?'Claim judgment at the Court of Open Wills.':f.verdict==='commons'?'Meet day visitors at Stillwater.':!f.raised?'Restore Malt at Stillwater with wood, cloth, bread and a smuggled breath.':!f.purse?'Find Malt at Orr Ferry.':f.purse===1?'Malt cooks at Orr Ferry.':'Malt writes at Saint Orra’s Keep.')+(f.days?' Visiting passes '+f.days+'.':'')
+    return [itinerary(c),solLead(c),'Aul, east of Stillwater · '+shifts(f)+'. '+(!f.case?'Ask about Malt at the Court of Open Wills.':!f.seal?'Prove Malt’s family line. Records '+f.sites.length+'/3.':!f.verdict?'Claim judgment at the Court of Open Wills.':f.verdict==='commons'?'Meet day visitors at Stillwater.':!f.raised?'Restore Malt at Stillwater with wood, cloth, bread and a smuggled breath.':!f.purse?'Find Malt at Orr Ferry.':f.purse===1?'Malt cooks at Orr Ferry.':'Malt writes at Saint Orra’s Keep.')+(f.days?' Visiting passes '+f.days+'.':'')].filter(Boolean).join(' ')
   }
 }

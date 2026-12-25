@@ -12,6 +12,8 @@ Take a number at the office. Judge the current file under the current season’s
 
 A correct ruling earns a vote and three bowls plus rank bonuses. Promotions come at 2, 5 and 10 correct rulings. Errors pay one bowl. Taking a bribe pays six, costs up to two votes and adds two suspicion.
 
+Some people you grant a visit ask for company. Meet them at Stillwater when ready. Each waits until you invite them along. Start their last errand within **24 hours** of taking them ashore. Check the journal for destinations and hours left. If you miss the day, you can grant them another visit when they next apply. This needs no visiting pass.
+
 ### Eight Ladles Lane
 
 Wash up for two bowls and one stew whenever funds run short. Water a crop to advance growth an extra season. Ripe crops keep. Peas give stew, gourds give bowls and glass pears hide cargo.
@@ -43,6 +45,14 @@ Fire tiles in Ul to get tooth powder for a mask. Press paper on the rafts and bu
 Plant a pip of the dead in Hartwood for wood and herbs. A minute in a bottle earns eight coin instantly at Cloth Market. A spare breath is automatically spent on defeat to restore full health at the inn. Glass nautiluses from [The drowned railway](deep.md) sell for eight bowls. The [Chapel of Lost Parts](marrow.md) has business with Aul too.
 
 ## Spoilers
+
+### A day among the living
+
+Each guest can finish one outing. The benefit lasts even if you end Malt’s fund.
+
+- Take Jory to Orr Ferry for two rope or spend one rope at Shingle Bay to add one bulk to your satchel permanently.
+- Sit with the Abbess of Silt at Stillwater for one permanent concealment or speak for her at the Last Court for four votes.
+- Take Mum Bream to the Fox with bread for six stew or to the Green with ink for a glass pear.
 
 ### Election
 
