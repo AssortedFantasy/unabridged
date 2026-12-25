@@ -30,8 +30,11 @@ const explicit={
   sun:'sun',under:'deep',mine:'deep'
 }
 const families={
-  kite:'sky',wyrm:'frost',weather:'orr',sail:'shore',tide:'shore',reef:'shore',crag:'high',nomad:'steppe',
-  winter:'frost',fen:'marsh',below:'deep',deep:'deep',heist:'court',spy:'court',mask:'court',silk:'jade'
+  kite:'sky',wyrm:'frost',weather:'orr',sail:'shore',tide:'shore',reef:'jade',crag:'high',nomad:'steppe',
+  winter:'frost',fen:'marsh',below:'deep',deep:'deep',spy:'court',mask:'court',silk:'court',
+  void:'sky',hs:'sky',arena:'steppe',wheel:'shore',press:'shore',mr:'jade',song:'jade',moth:'court',
+  bar:'court',dm:'court',ox:'court',gaol:'court',host:'court',lg:'court',rat:'court',mi:'court',wd:'court',
+  sh:'court',brew:'marsh',lib:'marsh',after:'marsh',fire:'high',ha:'high',hunt:'high',mk:'high',road:'high'
 }
 export const region=at=>explicit[at]||families[at.match(/^[a-z]+/)?.[0]]||'orr'
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -42,6 +45,16 @@ const mix=(key,n)=>{
 }
 const tempWave=[-4,-5,-3,1,4,5,2,-2]
 const dirs=['N','E','S','W']
+// One exceptional event per three days, travelling through all ten surface
+// regions before repeating. Calendar pressure is natural, even if nobody
+// takes a watch. Subsequent player interventions can weaken or displace it.
+const order=['shore','jade','orr','court','high','steppe','sun','marsh','sky','frost']
+export const eventKind={shore:'storm',jade:'rain',orr:'storm',court:'fog',high:'blizzard',steppe:'heat',sun:'heat',marsh:'rain',sky:'storm',frost:'blizzard'}
+export function hazard(c,n){
+  const z=order[(((c.state.seed>>>0)%10+3*n)%10+10)%10]
+  const start=n*72+24+zones[z][2]
+  return {n,z,start,peak:start+12,end:start+18,kind:eventKind[z]}
+}
 export function weather(c,at=c.at,h=c.hour){
   const z=region(at),s=season(c,h),flags=c.state.flags?.weather,seed=c.state.seed>>>0
   if(z==='deep')return {region:z,season:s,kind:'cloud',temp:11,direction:'N',wind:0,rain:false,snow:false,wet:false,storm:false,fog:false,frost:false,heat:false}
@@ -62,6 +75,17 @@ export function weather(c,at=c.at,h=c.hour){
   let storm=stormBand
   let fog=!wet&&wind<=2&&(hour<8||hour>20)&&(power>=47||z==='marsh')
   let cloudy=power>=42&&phase<core+14||power>=83
+  const event=hazard(c,Math.floor(h/72))
+  if(h>=0&&event.z===z&&h>=event.start&&h<event.end){
+    const k=event.kind
+    storm=k==='storm'||k==='blizzard'
+    wet=storm||k==='rain'
+    cloudy=wet;fog=k==='fog'
+    wind=storm?5:fog?0:3
+    if(k==='blizzard')temp=Math.min(-7,temp)
+    else if(k==='heat')temp=Math.max(36,temp)
+    else if(wet)temp=Math.max(4,temp)
+  }
   const shifts=flags?.shifts
   if(shifts)for(let i=shifts.length-1;i>=0;i--){
     const a=shifts[i]
