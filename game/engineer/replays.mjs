@@ -27,6 +27,7 @@ const rails=route.map((r,i)=>{
   return play(s+' run pageoffice')
 })
 export default [
+ {name:'Keep Long Petal at the rolling shop',steps:['key:up','key:hush','wear:knSteel','key:down',start,play('@oxRift '+milk+' '+dye+' @oxYard quarry')],check:c=>c.f.quarry&&c.wears('knSteel')&&!c.has('iron')},
  {name:'Four economical roads and heavy trains',steps:[start,span,play('wear:oxRule')],check:c=>c.f.bridges.every(n=>n===2)&&c.done('engineer:economy')&&c.trait('focus')>=1},
  {name:'Steam trials and hot wax',steps:[start,play('@oxMill '+ram+' '+elevator+' '+heel+' drive3 delay1 delay1 delay1 fork1 delay3 fork3 spin drives drive4 delay2 delay2 delay3 fork3 spin drives @oxYard @oxRift '+milk+' @oxYard @oxCouncil read0 clause1 read1 clause1 read2 clause1 seal '+relief+' bodies truth walk')],check:c=>c.has('oxSpoke')&&c.done('engineer:drive')&&c.done('engineer:walk')},
  {name:'Melt, drought, six medals and flood relief',steps:[start,play('@oxMill '+elevator+' @oxYard @oxFens '+season+' sow climate bank bank bank bank bank pump west0up west2down crop climate pump bank bank west0up west2up cut0 cut1 plot2 plant0 crop @oxStep ship0 fill undo berth '+barge.join(' ')+' @oxYard chart')],check:c=>c.done('engineer:stairs')&&c.f.dust&&c.f.melt&&c.f.chart&&c.has('oxWrit')},

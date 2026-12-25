@@ -63,10 +63,16 @@ function yard(c,add){
     else c.log('For the first time you notice how many fingers each woman has. You decide to keep the number to yourself.')
   })
   if(!f.quarry){
-    const alloy=c.tagged('alloy')[0]||c.tagged('steel')[0]
-    add('quarry','Set up a rolling shop',{group:g,hours:2,cost:alloy?{[alloy]:1}:{iron:2},hint:'Adds 2 rail bonds and 1 crown on every bridge. Accepts a single alloy or steel sample.'},()=>{
+    const build=()=>{
       f.quarry=true;c.log('The draughtsmen cut the sample into thin sections and lay them in order like a pack of cards. “There’s your problem,” says Birch, lifting the top one. “Grain’s going the wrong way.”')
-    })
+    }
+    const hint='Adds 2 rail bonds and 1 crown on every bridge.'
+    add('quarry','Set up a rolling shop with two iron bars',{group:g,hours:2,cost:{iron:2},hint:hint+' A steel or alloy sample also works.'},build)
+    for(const id of new Set([...c.tagged('alloy'),...c.tagged('steel')])){
+      const name=c.item(id).name
+      add('quarry'+id,'Cut up '+name+' for the rolling shop',{group:g,hours:2,cost:{[id]:1},hint:'Destroys one '+name+'. '+hint,
+        disabled:c.wears(id)&&c.count(id)===1?'Unequip '+name+' first.':''},build)
+    }
   }
   if(!f.chart)add('chart','Recover the grants for flood relief',{group:g,hours:1,disabled:c.rank('lore')<3&&!c.has('oxWrit')?'Lore 3 or a mirror writ from the last barge.':'',hint:'An extra measure for every lock order and 2 rail bonds.'},()=>{
     f.chart=true;c.xp('lore');c.log('The petition was entered under H for High Water, the grant under D for Drowning and the receipt under a name that nobody in the office can pronounce. Birch folds them together and sends for the money.')
@@ -74,7 +80,7 @@ function yard(c,add){
 }
 
 export default {
-  id:'engineer',title:'The Country on the Ox',guide:{at:'brass',text:'Descend to Clover’s Office of Public Works. Bridge a moving country, lay its railways and decide where it goes when the ox stands up.'},
+  id:'engineer',title:'The Country on the Ox',needs:['key'],guide:{at:'brass',text:'Descend to Clover’s Office of Public Works. Bridge a moving country, lay its railways and decide where it goes when the ox stands up.'},
   places,items,
   init:()=>({...bridgeInit(),...motorInit(),...fieldInit(),...lockInit(),...railInit(),...councilInit(),...cableInit()}),
   scene(c){
