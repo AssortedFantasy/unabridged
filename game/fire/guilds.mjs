@@ -1,5 +1,5 @@
-import {summary,selected,release,patterns,stats,active} from './forge.mjs'
-import {pickPiece} from './rack.mjs'
+import {summary,selected,release,patterns,stats} from './forge.mjs'
+import {pickPiece,packed} from './rack.mjs'
 // Orders progress independently. A public pattern can found a household
 // in the city, a private one increases a guild's power at council.
 export const houses={
@@ -97,7 +97,7 @@ export function hall(c,add){
   pickPiece(c,add,'Show a piece')
   const h=houses[k],a=f.houses[k],r=h.orders[a.done]
   if(!r) return
-  const disabled=!p||p.kind!==r[1]?'Select a '+patterns[r[1]][0].toLowerCase()+'.':active(f)===p?'Put it away on Nail Row.':!match(p,r[2])?'Need '+stats(r[2])+'.':a.done===3&&!proof[k][1](p)?proof[k][0]:''
+  const disabled=!p||p.kind!==r[1]?'Select a '+patterns[r[1]][0].toLowerCase()+'.':packed(f,p)?'Put it away on Nail Row.':!match(p,r[2])?'Need '+stats(r[2])+'.':a.done===3&&!proof[k][1](p)?proof[k][0]:''
   for(const privateSale of [false,true]){
     const price=9+4*a.done+Number(privateSale)*6
     add(privateSale?'monopoly':'share',(privateSale?'Sell the patent':'Publish the pattern')+' · '+price+' coin',{group:r[0],disabled,hint:'Give up the piece. +2 city works. '+(privateSale?'Three council seats for '+h.name+'.':'One council seat and one family for Stoke.')},()=>{

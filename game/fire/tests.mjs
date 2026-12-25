@@ -31,7 +31,12 @@ const all=[easy,play('@Hearth @Cut scree scree scree scree scree wash wash wash 
 const fair=['knives','water','singers'].map(k=>play('fair versus'+k+' trialtrue trialbare trialbrace'))
 export default [
   {name:'dinner bell',steps:easy,check:c=>c.f.houses.singers.done===1&&c.f.rack.length===0},
-  {name:'pattern repeat',steps:[row,play('@Hearth '+bell+' copies copybell @Row equip')],check:c=>c.f.worn===2&&c.f.rack.length===2},
+  {name:'clock pin',steps:[build,align,save,play('@Town @Row @Cut scree @Hearth '+hammer+' @Cut @Lift pin')],check:c=>c.done('fire:hinge')},
+  {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
+  {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
+  {name:'the hearing',steps:[eclipse,play('@Row pack wear:fireSledge @Lane aidbrace ren test awardinspect placebrace spanpublic crossglass')],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
+  {name:'the ringing road',steps:[row,play('@Hearth '+bell+' @Row pack wear:fireBell'),'go:red','go:fell','go:woods','go:green','fire:echo','go:market','go:pass','go:mine','fire:echo','go:pass','go:ruin','fire:echo','go:court','fire:echo','go:still','go:under','fire:echo'],check:c=>c.done('fire:chorus')},
+  {name:'pattern repeat',steps:[row,play('@Hearth '+bell+' copies copybell @Row pack wear:fireBell')],check:c=>c.f.packed.bell===2&&c.wears("fireBell")&&c.f.rack.length===2},
   {name:'proving fair',steps:[eclipse,'go:fireHall',fair],check:c=>c.has('fireCollar')&&c.has('fireBrand')},
   {name:'guild books',steps:all,check:c=>c.done('fire:union')&&c.f.unlocked.song},
   {name:'the great city',steps:build,check:c=>c.done('fire:city')},

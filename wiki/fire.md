@@ -1,0 +1,91 @@
+# The fires of Stoke
+
+From Hartwood cross Houndfell to Kettle Country, then take Nail Row. Old Su offers four measures of iron sand. At her smithy you can make equipment for travel, sell work to rival guilds or lay the first iron of a new city. You can leave a hot piece, a mining trip or a city project and come back.
+
+## A first commission
+
+Choose a bell and add iron sand twice. Ring, pump once, ring, pump once, ring. Hang the piece in air. Take it next door to the Hall of the three guilds. Little Aunt wants a dinner bell with voice 6. Choose between publishing the pattern and selling the patent. You give up the actual bell either way.
+
+The last piece forged by hand for each shape becomes a pattern. Repeat it at the smithy to spend the original ingredients and make an identical piece in three hours. The rack holds eight pieces including packed ones. Free space on Nail Row by selling or dismantling work.
+
+## The anvil
+
+Bite is hardness, give is toughness and voice is resonance. The shape and both ores contribute their starting values. You can mix ores or double up. Read the assay book for all 21 reactions or check the hint on the second measure before committing.
+
+Shape in **three blows**. Only the middle heat and the temperatures one step either side are workable. A draw, set or ring at the middle gains an extra point. The upper temperature costs one extra strain.
+
+| Blow | Gain | Heat lost |
+| --- | --- | --- |
+| Draw | 2 bite | 2 |
+| Set | 2 give | 1 |
+| Ring | 2 voice | 1 |
+| Fold | 1 of each, costs 1 strain | 3 |
+| Cut a fuller, sabre at blade 3 | 3 bite and 1 give, costs 1 strain | 3 |
+| Opposed hammers, craft 5 | 1 bite, 2 give and 1 voice | 2 |
+
+Alloys can change these numbers. Check the preview. Cooling is free. Refill a low brazier by raking charcoal. At craft 3 you can trim straight to ideal for one charcoal. Emptying the hearth returns both ores but loses your flux.
+
+Add one flux before the final stroke. River sand uses salt for one voice and two strain allowance. Bone charcoal uses wood for two bite but loses one allowance. Shell lime uses a fish for two give and one allowance.
+
+Hanging in air adds two give. Oil adds two bite and one give for one strain. Brine adds four bite for three strain. Each point over budget cracks the piece, subtracting one from **each** quality. The finish preview includes cracks.
+
+## Where to get metal
+
+The drowned cut is off Nail Row. Sift the scree for four plain ore. The salt house produces salt and wood. A bar of iron can be drawn into Rime, Rose and Tongue. Otherwise enter the seams.
+
+- The first cut offers Rime west, Tongue in the middle and Rose east. Once you've chosen a column, stay or shift one place. A wedge lets you cross two.
+- The flood moves east after each cut. The flooded column costs an extra air. A **wet seam** can cost the first ore in the bag when you leave. Drain the cut with wood to prevent both.
+- Hot seams cost two extra air unless you have a chill from a cold seam or fire resistance 2. Air vents refill one after payment. Lore 3 can redirect the flood once.
+- You can haul up at any time for free. Bring a rope for four extra air, an equipped iron candle for three, dig for up to three or wild 4 for one. Look for Tide from the second level and Noon from the third. There are also refining recipes at the surface.
+
+## Equipment and connections
+
+Select a piece on Nail Row, **pack it**, then equip it in Character. One packed piece per shape. The rack shows the exact bonuses from your design. If you spend the item elsewhere, you lose the original too. Unpack before selling or delivering.
+
+| Shape | Traits from bite, give, voice | Special use |
+| --- | --- | --- |
+| Sabre | Blade, might, focus | Extra coin and practice finishing bouts in [the fencing yard](lists.md) or battles with [the king’s host](host.md) |
+| Cuirass | Vigor, guard, fire | Extra healing against nonlethal harm |
+| Bell | Heart, speech, spirit | Hear iron at five old sites |
+| Sledge | Dig, craft, focus | Extra output gathering timber or ore, smelting or forging knives |
+| Chain | Might, haul, sail | Save one rope on outside costs |
+| Iron candle | Warmth, lore, sight | More air in the cut and save one oil outside |
+
+Traits last while equipped. Special uses run out. Service a selected piece on Nail Row with one ore to refill them.
+
+## Guilds and town planning
+
+Each guild has four permanent commissions. Visit a guild to track its current order in your journal. The proving fair tests a piece without taking it. Win two tests for a prize. Each technique works once and can affect the next test.
+
+Both contract terms earn two works for the city. Selling a patent earns more coin and three seats for that guild. Publishing gives one seat and helps attract families. A leading guild or one with all orders filled may propose a charter. Two published patterns open a household vote.
+
+Found Stoke by giving up a piece at the rim. Districts form a ring. The first and last touch. Build previews show the effect on the whole town. A mill by a hot site produces extra jobs. A washhouse both cools its neighbours and expands adjacent tenements. At heat 4 or more, the first dangerous building burns when you open a month.
+
+Time in the town advances only when you open the next month. Even a small town earns works each month. Housing, jobs and water all limit population. Aim for twelve families, six buildings, a charter, four council cases heard and two safe months running.
+
+In Sawyers’ Lane you can rescue a rigging crew, investigate a wage claim and help Ada find work. A suitable piece with any quality of six can secure her apprenticeship. You keep it. Rebuilding the viaduct opens direct roads to Houndfell and the Glass Marches.
+
+## Spoilers
+
+### Masterwork and commissions
+
+A sound piece totalling 22 earns the Master’s stamp. For a strong all-round sledge, draw two iron bars into wire flowers. Work the salt house. Grow Tide, then burn it with Tongue to make Noon. Charge Rime and Noon. Draw, set and ring at ideal heat, then hang in air. This Eclipse sledge can sweep all three masters with Show the seam, Plain trial and Brace the work, in that order each time.
+
+For the fourth commissions, try these designs at ideal heat and hang in air.
+
+- **Pers** wants mixed Rime. Use Rime and Rose, bone charcoal, then draw, set and ring.
+- **Chan** wants a sound folded chain. Use double Rose, bone charcoal, then set, ring and fold.
+- **Little Aunt** wants Tongue and three different blows. Use iron and Tongue, river sand, then draw, set and ring.
+
+### The old lift
+
+Open it by founding great Stoke, finishing all twelve commissions, visiting all three columns on level five of the cut, or ringing an equipped bell at Brackenford Green, Copper Delve, Saint Orra’s Keep, the Lantern Sea and the Last Court. Voice 9 covers all five. The first bell in this guide works.
+
+From zero turn Hour four times, Minute once and Bell twice. The city below repeats every eight beats. Travel elsewhere doesn't use beats. The following trips start from Lower station.
+
+1. Visit school. Catch the chalk, draw two chairs, return and raise the cage.
+2. Go through school to the orchard. Listen to the note, sing the answer and return by school. Raise the cage.
+3. Go to the governor. Listen twice. Read the gauge. Return to the station, listen once, ask Su about the oil and raise the cage.
+4. Catch the lamp. Go through the governor to the gate. Light the float and return to the governor. Relieve the watch, return to the station and raise the cage.
+
+The final choice is permanent. Bring up the lower street to move the town upstairs. Join the clocks to link both cities after hearing Su and selecting a piece with at least five bite and give. To preserve a garden of slow time, first return to the orchard after all three rescues and ask the gardener. All three conclusions unlock the reverse-fire quench.

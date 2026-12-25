@@ -1,6 +1,6 @@
 import {leader,houses,clans,publicWork,progress} from './guilds.mjs'
-import {selected,release,summary,active} from './forge.mjs'
-import {pickPiece} from './rack.mjs'
+import {selected,release,summary} from './forge.mjs'
+import {pickPiece,packed} from './rack.mjs'
 
 // The district graph is a ring. Growth is submitted deliberately at the
 // council table. No fires, tax loss or unrest while the player travels.
@@ -197,7 +197,7 @@ export function city(c,add){
   if(!t.begun){
     pickPiece(c,add)
     const p=selected(f)
-    if(p) add('found','Lay '+tagOrName(p)+' in the foundation',{group:'Founding',hours:3,disabled:p===active(f)?'Unequip on Nail Row.':'',hint:'Give up the piece. Earn an extra works point for each quality of six or better.'},()=>{
+    if(p) add('found','Lay '+tagOrName(p)+' in the foundation',{group:'Founding',hours:3,disabled:packed(f,p)?'Unequip on Nail Row.':'',hint:'Give up the piece. Earn an extra works point for each quality of six or better.'},()=>{
       t.stock+=p.v.filter(v=>v>=6).length
       t.begun=true
       release(f,p.id)

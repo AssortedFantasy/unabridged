@@ -51,6 +51,8 @@ export const strokes={
   set:['Set down',[0,2,0],1,'Close the grain with the flat. +2 give. Lose 1 heat.'],
   ring:['Ring',[0,0,2],1,'Tuck the folds around a pocket of air. +2 voice. Lose 1 heat.'],
   fold:['Fold',[1,1,1],3,'Weld two faces. +1 to all. Lose 3 heat and take 1 extra strain.'],
+  fuller:['Cut a fuller',[3,1,0],3,'Blade 3. Draw a groove leaving a springy spine. Lose 3 heat, 1 extra strain.'],
+  twin:['Opposed hammers',[1,2,1],2,'Craft 5. Chase both faces at once. Lose 2 heat.'],
 }
 const fluxes={
   sand:['River sand',{salt:1},[0,0,1],2,'The new glass flux carries off little scales of black iron.'],
@@ -92,8 +94,8 @@ function blow(p,key){
   const [,gain,drop]=strokes[key],code=alloyKey(p.pair),offset=p.heat-ideal(p)
   const last=p.seq.at(-1)
   let delta=-drop, v=plus(p.v,gain)
-  let strain=(offset>0?1:0)+Number(key==='fold')
-  if(!offset&&key!=='fold') v=plus(v,gain.map(n=>n?1:0))
+  let strain=(offset>0?1:0)+Number(key==='fold'||key==='fuller')
+  if(!offset&&['draw','set','ring'].includes(key)) v=plus(v,gain.map(n=>n?1:0))
   if(code==='01'&&offset<0) v[0]++
   if(code==='02'&&last&&last!==key) v[1]++
   if(code==='03'&&new Set([...p.seq,key]).size===3) v[2]+=3
@@ -203,6 +205,7 @@ export function forge(c,add){
         p.pair.push(k)
         if(p.pair.length===2) {
           charge(p)
+          if(f.lane.workshop==='brace') p.room++
           c.log('Su rakes down the clinker. In the heart of the fire you see '+name(p)+' begin to take shape.')
         } else c.log('The first measure settles in the crucible.')
       })
@@ -223,12 +226,19 @@ export function forge(c,add){
   }
   const n=ideal(p)
   for(const [k,[label,,,hint]] of Object.entries(strokes)){
+    if(k==='fuller'&&(p.kind!=='sword'||c.rank('blade')<3)) continue
+    if(k==='twin'&&c.rank('craft')<5) continue
     const after=blow(p,k)
     add(k,label,{group:'Shape',hours:1,disabled:Math.abs(p.heat-n)>1?'Bring the heat to '+(n-1)+'–'+(n+1)+'.':'',hint:hint+' Result · '+stats(after.v)+', heat '+after.heat+', strain left '+after.room+'.'},()=>{
       f.draft=after
       c.log(['A thin black flake leaps off the anvil.','The hammer kicks back in your palm.','The last stroke leaves a bright stripe all along the anvil.'][p.seq.length]+' '+stats(after.v)+'.')
     })
   }
+  if(c.rank('craft')>=3&&p.heat!==n&&p.fuel>=1) add('balance','Trim to ideal heat',{hours:0,group:'Fire',hint:'Craft 3. Use one charcoal to reach '+n+'.'},()=>{
+    p.heat=n
+    p.fuel--
+    c.log('You close the damper with the side of a thumb and stop the colour on the turn.')
+  })
   for(const [k,label,amt,cost] of [['pump','Pump once',1,1],['blast','Open the blast',3,2],['cool','Lay on copper',-1,0],['mist','Mist with water',-3,0]]){
     const h=degrees(p.heat+amt)
     if(h===p.heat) continue

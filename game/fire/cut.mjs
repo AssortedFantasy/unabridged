@@ -1,5 +1,5 @@
-import {use} from './rack.mjs'
-import {active,keys,ores} from './forge.mjs'
+import {use,tool} from './rack.mjs'
+import {keys,ores} from './forge.mjs'
 // The seam table is stable. A rotating flood changes the toll, never the ore.
 // name, ore index, yield, air, effect
 const seams=[
@@ -42,9 +42,10 @@ export function pit(c,add){
       c.give('salt',2);c.give('wood')
       c.log('You lift a lid of new salt off the pool. The wooden rake is too thick with crystals to use again.')
     })
-    const p=active(f),lit=p?.kind==='light'
-    add('cut','Enter the seams',{group:'Mine',hint:(lit?'Spend one candle use. ':'')+'Start with '+(7+3*Number(lit))+' air. No gear required.'},()=>{
-      f.cut={depth:0,bag:[],air:lit?10:7,pos:1,wedge:false,dry:false,wet:false,chill:false,rope:false,flood:c.rand(3)}
+    const p=tool(c,'light'),lit=p?.kind==='light'
+    const air=7+3*Number(lit)+Math.min(3,c.trait('dig'))+Number(c.rank('wild')>=4)
+    add('cut','Enter the seams',{group:'Mine',hint:(lit?'Spend one candle use. ':'')+'Start with '+air+' air. Dig adds up to 3. Wild 4 adds one. Fire 2 chills the bag.'},()=>{
+      f.cut={depth:0,bag:[],air,pos:1,wedge:false,dry:false,wet:false,chill:c.trait('fire')>=2,rope:false,flood:c.rand(3)}
       if(lit) use(c,p)
       c.log('You take the air bladder from the peg. The more you breathe the tighter it will fit your chest.')
     })
@@ -62,6 +63,11 @@ export function pit(c,add){
     })
     return
   }
+  if(m.depth<5&&c.rank('lore')>=3&&!m.divert) add('course','Divert the flood',{group:'Mine',hours:0,hint:'Lore 3. Shift the flooded column one place east, once per descent.'},()=>{
+    m.divert=true
+    m.flood=(m.flood+1)%3
+    c.log('The old survey cuts are still there under the moss. You prise a plug from the one marked with a blue cross.')
+  })
   if(m.depth<5) for(const i of choices(m)){
     const [n,ore,count,,kind]=seams[m.depth][i],cost=toll(m,i)
     add('dig'+i,letters[i]+' · '+n,{group:'Cut',hours:1,disabled:m.air<cost?'Need '+cost+' air.':'',hint:cost+' air for '+count+' '+ores[keys[ore]][0]+'. '+tricks[kind]},()=>{
