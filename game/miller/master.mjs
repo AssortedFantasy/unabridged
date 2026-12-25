@@ -35,12 +35,12 @@ export function mott(c,add){
   if(signed(f,'answer')&&!f.end){
     add('shop','Share the bench again',{group,hours:3,hint:'Open a private practice here. Earn from perfect traces.'},()=>{
       f.end='shop';c.mark('partners','Set a price on a pair of hands')
-      c.log('It costs more than you remember to run a workshop. He shows you the column headed losses and points out the first week you were there and the week you left. They’re the two highest figures on the page.\n\nYou cut matching notches in a pair of leather aprons. The left hooks of yours go on the right of his. When the next customer comes through the door he sees two old men’s habits of work in two very different bodies.')
+      c.log('It costs more than you remember to run a workshop. He shows you the column headed losses and points out the first week you were there and the week you left. They’re the two highest figures on the page.\n\nYou cut matching notches in a pair of leather aprons. The left hooks of yours go on the right of his. When the next customer comes through the door he sees one set of habits in two very different bodies.')
     })
     add('apart','Take your calipers and go',{group,hours:2,hint:'Set up alone. Receive a travelling drum for your frame.'},()=>{
       f.end='road';c.mark('apart','Left the second vice behind')
       if(!c.has('millerProof'))c.give('millerProof')
-      c.log('“That bit of screw under the bench,” you say. “You going to file it off?” He says no.\n\nOn the road you find he’s put a little drum in with your tools, a fine piece of work. One row of holes is his grip closing on a pin. Another row is the action of a hand slipping a present into the pack of a person who has made it very difficult to give him anything.')
+      c.log('“That bit of screw under the bench,” you say. “You going to file it off?” He says no.\n\nOn the road you find he’s put a little drum in with your tools, a fine piece of work. One row of holes is his grip closing on a pin. Another row is the action of a hand slipping a present into the pack of a person who has made it very difficult to give anything away.')
     })
     return
   }

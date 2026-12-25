@@ -5,12 +5,14 @@
 // tags (cu, fe, sn, au, …), refined metals have metal + copper/iron/tin/…
 // Public deeds: stone:map, :atlas, :whole, :types, :cases, :museum,
 // :builder, :works, :deed, :trust, :trial, :patrons, :guild, :gallery,
+// :beam, :inspector, :scales, :reader for the assay beam.
 // :settle / :pension / :district and :record (the missing shift).
 import {items,ground} from './stone/ground.mjs'
 import {opening,fieldScene,shown,wash,washText} from './stone/pit.mjs'
 import {shop,shopText,wornBonuses} from './stone/workshop.mjs'
 import {studio,atelier,patrons} from './stone/studio.mjs'
 import {archive,archiveText,hall,petition,court} from './stone/register.mjs'
+import {assay,balanceText,beamBonus} from './stone/beam.mjs'
 import {tests} from './stone/tests.mjs'
 
 const places={
@@ -22,7 +24,7 @@ const places={
 }
 const local={
   stoneHall:[hall,petition],stoneShop:[shop,shopText],stoneStudio:[studio,atelier],stoneArchive:[archive,archiveText],
-  stoneWash:[wash,washText],
+  stoneWash:[(c,add)=>{assay(c,add);if(!c.f.bmode)wash(c,add)},c=>c.f.bmode?balanceText(c):washText(c)],
 }
 function sign(c,add){
   if(c.f.office)return
@@ -36,13 +38,19 @@ export default {
   guide:{at:'mine',text:'Take a field book at Copper Delve to follow seams across the country. Work the ground, sign an artist’s commission or give evidence for the widows.'},
   places,items,
   init:()=>({
+    beam:['','',''],levers:[1,1],chair:0,bmode:'',jobs:[],test:-1,ask:'',posted:{},received:[],orderAt:'',
     office:false,ever:false,here:'',gpage:'',plots:{},finds:[],sections:[],works:[],notes:[],trusts:[],repairs:0,batches:0,lots:[],pan:0,
     worked:0,match:false,foundBook:false,pension:0,evidence:[],file:false,verdict:'',recorded:false,writ:false,lead:false,
     room:'',recipe:'',pick:-1,picks:{},fire:null,made:[],expert:[],proven:[],p:0,
     mounted:[],sales:{},index:'atlas',district:'',article:'',ap:0,
     gallery:[],clients:[],patron:'',art:null,wall:-1,briefs:false,part:'',daily:{},
   }),
-  bonuses:wornBonuses,
+  bonuses(c){
+    const combined=wornBonuses(c)||{}
+    const extra=beamBonus(c)
+    if(extra)for(const [k,n] of Object.entries(extra))combined[k]=(combined[k]||0)+n
+    return combined
+  },
   actions(c,add){
     const f=c.f
     if(c.at==='mine'||c.at==='stoneHall')sign(c,add)

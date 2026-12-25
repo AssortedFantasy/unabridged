@@ -33,6 +33,17 @@ Check water, strain and spoil before working. At their limits, drain, bring down
 
 **Mixed loads** go into six portable sorting trays. Lift magnetic grains with a lodestone from C1 at Copper Delve. Wash by settling grade or break away soft inclusions. A tray containing just one material tips straight into your bag and counts towards the sorting rack. Hand sorting recovers everything more slowly. Backfilling spends a tray to repair its original bank.
 
+### The travelling assay beam
+
+On the **Sorting Floor**, fit three raw specimens. The left is your scratch point, the right is a counterweight and the middle is the bearing. You can recover or replace any of them without loss.
+
+- Move the two riders until wash grade × arm length is the same on each side.
+- The bearing’s hardness must cover the sum of both arm lengths and both end wash grades, divided by three and rounded up.
+- Make a level beam portable and equip it as a tool. The bearing’s colour sets its trait. Gain one point, another for a combined arm length of five or more, and another if the end stones come from different districts and the bearing has two hardness to spare. At any of the fitted stones’ home outcrops, add one sight and one dig.
+- Red gives might, orange fire, yellow luck, green rain, blue sight, purple spirit, pink speech, white focus, black stealth, brown dig and grey haul.
+
+Ask for a sample by post from any district with a complete survey. Match the requested stone’s hardness on the left, its wash grade on the right and its colour or district in the bearing. Pay the crew and wait four hours. One order per district per day. After three instrument trials, double samples arrive. Posted specimens can be mounted but only fieldwork counts towards the discovery awards.
+
 ### Make something
 
 At Nine Shops Yard pick a design or browse **Ready to make**. Locate materials to see sample sources. Check which actual items the bench selected before paying. You can substitute matching materials, including goods from other trades. Equipment stays out of the recipes.
@@ -61,6 +72,8 @@ Three pieces of evidence and one witness get you a writ. Complete five sections 
 The choices are final. A private settlement pays thirty coin without recognition. A hearing at the Last Court can secure a tunnel pension and courier fees after future shifts. With five pieces of evidence and two witnesses you can instead win a district pension and extra bed yield on open charters. Bring ink to the Register afterwards to bind the widows’ testimony.
 
 ### First commissions and awards
+
+For the mason’s line, survey Widow’s Yard and rake A1 for brass cubes. Fit vein quartz on the left, brass cubes on the right and kidney ore in the bearing. Set the arms to two and one. To order more brass cubes, replace the bearing with ribbon malachite, put the freed kidney ore on the left and shorten both arms to one.
 
 For Nett, take all four cores at the Delve and A1 at the Pass. Choose relief and The shift. Lay flat, in order, Drovers’ slate, kidney ore, ribbon malachite and roof shale.
 
