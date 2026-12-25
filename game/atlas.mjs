@@ -1,6 +1,36 @@
 // Public interchanges. Each is a meeting point for multiple campaigns.
 // Keep outward journeys short. Link back across the continent too.
 import {story} from '../story.mjs'
+// atlas:finish unlocks the chain. line records a walk between two old poles.
+// midpoint is a movable extra stop, never a pole for measuring a new line.
+const readings={
+  free:'A courier holds the foot of your pole steady with her boot. The upper town is nine inches farther away on paydays.',
+  vine:'You beat the stake in with a stone. A voice beneath the vines asks you in the old tongue to move it a foot to the left.',
+  high:'You have to lie on the ice to read the scale. A length of white sewing cotton is all that separates the day’s two weathers.',
+  sun:'The birds rise. For three breaths the shadow of the arch lies clean on the sand. You drive a peg through its tip.',
+  fell:'You put a nick in the wall. By the time you pack up you can fit your little finger between the nick and your mark on the turf.',
+  under:'Your chalk floats off the rock and settles on the water. Across the lake another surveyor lifts a lamp in answer.',
+  court:'The court has grown one pillar since the last survey. Behind it somebody has put out a clean chair.',
+  sky:'Your plumb line points straight up. You wind it in quickly before the swifts can start building on it.',
+  still:'A woman on the east bank sets down her basket and lines her thumb up with your pole. You used to know her.',
+  clock:'Your own shadow arrives late. You mark the spot where it should have been. It steps neatly into place.'
+}
+const sites=Object.keys(readings)
+const marked=(f,k)=>sites.includes(k)&&f[k]
+function lineNote(c){
+  const line=c.f.line, n=line.length-1
+  const middle=n%2===0&&n?line[n/2]:null
+  const next=!n?'Walk an even number of roads to a different marked station.':
+    !middle?'One more road for an even length.':
+    sites.includes(middle)?'Middle falls on an old pole. Extend the line.':
+    c.f.midpoint===middle?'Halfway at your current stop. Extend the line.':
+    'Halfway at '+c.place(middle).name+'. '+(marked(c.f,c.at)?'Fold here or keep walking.':'Finish at a marked station.')
+  return 'Line from '+c.place(line[0]).name+' · '+n+' roads. '+next+' No repeats or shortcuts.'
+}
+function breakLine(c){
+  c.f.line=null
+  c.log('The survey line goes slack. Start again at any marked pole. Your chain is intact.')
+}
 export default story('atlas','The King’s Survey',`
 >free quay|Free City of Lorn|Couriers take the seven stairways two steps at a time. The whale-oil lamps burn all day under the arcades. In a tobacconist’s window a little model of the city is smoking.
 >vine free green|The Red Cantons|A footpath among the vines. At each wall the accent changes a little and you have to put your hat on a different way round. By the last field people are speaking the language of the dead.
@@ -28,22 +58,59 @@ export default story('atlas','The King’s Survey',`
 @quay
 sign 0h|Take the surveyor’s oath|“And if the map and the country differ?” asks the clerk. “I will correct the map.” He tears a strip of blue paper in half, gives you one piece and eats the other.|Mark any six survey stations for a travel shortcut.
 ? finish|Use the chain between any two surveyed stations.
-? sign|Mark six stations, then report at Orr Ferry. Look in Lorn, the Red Cantons, the Windward Steps, Ibis Gate, Houndfell, the Lantern Sea, the Last Court, the Blue Stair, Stillwater and the Meridian.
-finish sites:6 +atPass +coin:15 ~lore:4|Turn in the survey|The clerk lays the links of your chain on one another. “A mile out there, barely a hair in here. Mind you don’t get your finger caught.”||Six stations for the Survey
+finish sites:6 +atPass +coin:15 ~lore:4|Turn in the survey|The clerk lays the links of your chain on one another. “A mile out there, barely a hair in here. Mind you don’t get your finger caught.”\\n\\nHe leaves one link open. “For a stop of your own. Run a line between two marked poles and fold it in half. The bend will always remember where it was.”||Six stations for the Survey
 %finish @green @market @quay sign @free mapfree @vine mapvine @free @court mapcourt @still mapstill @under mapunder @mine @pass @high maphigh @sky mapsky @fell mapfell @sky @clock mapclock @sun mapsun @coast @quay finish @free leapvine|First chain|+atPass @vine sites:10
+%fold @green @market @quay sign @free mapfree @vine mapvine @steppe @sun mapsun @high maphigh @sky mapsky @clock mapclock @sun @coast @quay finish @free leapvine line @steppe wait @sun fold leapsteppe leaphigh leapsteppe|Fold the Sorrel Sea into the chain|@steppe #atlas:fold sites:6
+%lost @green @market @quay sign @free mapfree @vine mapvine @steppe @sun mapsun @high maphigh @sky mapsky @clock mapclock @sun @coast @quay finish @free line @vine @free line leapvine|A retraced step or chain jump parts the line|@vine !line !#atlas:fold
 `,{
   guide:{at:'quay',text:'Survey the far roads for a chain that folds miles into a single step.'},
   actions(c,add) {
-    const sites=['free','vine','high','sun','fell','under','court','sky','still','clock']
     const f=c.f
-    if (!f.sign || !sites.includes(c.at)) return
-    if (!f[c.at]) add('map'+c.at,'Mark the station ('+(f.sites||0)+'/6)',{group:'Survey'},()=>{
+    if (!f.sign) return
+    if(f.line)add('coil','Reel in the survey line',{hours:0,group:'Survey',hint:'Abandon this measurement. Keep your current stops.'},()=>{
+      f.line=null;c.log('You coil up the wire.')
+    })
+    if (!sites.includes(c.at)&&f.midpoint!==c.at) return
+    if (sites.includes(c.at)&&!f[c.at]) add('map'+c.at,'Mark the station ('+(f.sites||0)+'/'+(f.sites>=6?10:6)+')',{group:'Survey',hint:'Earn 2 coin.'},()=>{
       f[c.at]=true; f.sites=(f.sites||0)+1; c.give('coin',2)
-      c.log('You measure the shadow of the pole and hammer two silver pennies out of the notch at its foot.'+(f.sites===6?' Time to report at Orr Ferry.':''))
+      c.log(readings[c.at]+(f.sites===6?' Time to report at Orr Ferry.':f.sites===10?' Every pole on the roll is accounted for.':''))
     })
-    else if(f.finish) for(const k of sites) if(f[k]&&k!==c.at) add('leap'+k,c.place(k).name,{group:'Surveyor’s chain', hours:0},()=>{
-      c.move(k); c.log('You take a single step. For the briefest instant your legs are miles long.')
-    })
+    else if(f.finish){
+      if(!f.line&&marked(f,c.at))add('line','Run a survey line',{group:'Survey',hours:0,
+        hint:'Add a private chain stop halfway between marked poles. Walk an even number of roads without repeating a place.'},()=>{
+        f.line=[c.at];c.log('You hook the open link over the foot of the pole and walk out a yard of fine wire.')
+      })
+      if(f.line?.length>=3&&f.line.length%2&&marked(f,c.at)){
+        const k=f.line[(f.line.length-1)/2]
+        if(!sites.includes(k)&&k!==f.midpoint)add('fold','Fold the line at '+c.place(k).name,{group:'Survey',hours:0,
+          hint:f.midpoint?'Replace your private stop at '+c.place(f.midpoint).name+'.':'Add this stop to the chain.'},()=>{
+          f.midpoint=k; f.line=null
+          c.mark('fold','Added a stop to the King’s Survey')
+          c.log('The wire doubles back on itself. Where the halves meet you can hear the sounds of '+c.place(k).name+'. You close the link.')
+        })
+      }
+      const stops=sites.filter(k=>f[k])
+      if(f.midpoint)stops.push(f.midpoint)
+      for(const k of stops) if(k!==c.at) add('leap'+k,'Step to '+c.place(k).name,{group:'Surveyor’s chain', hours:0,hint:f.line?'Breaks your survey line.':''},()=>{
+        c.move(k); c.log('You take a single step. For the briefest instant your legs are miles long.')
+      })
+    }
   },
-  journal(c){if(c.f.sign&&!c.f.finish)return (c.f.sites||0)+' of 6 stations. '+((c.f.sites||0)>=6?'Report at Orr Ferry.':'Mark the survey poles on the far roads. Start in Lorn beyond Orr Ferry, then try the Red Cantons and the Last Court.')}
+  after(c,a,prev){
+    const line=c.f.line
+    if(!line||c.at===prev.at)return
+    if(a.id!=='go:'+c.at||line.includes(c.at))breakLine(c)
+    else line.push(c.at)
+  },
+  defeat(c){if(c.f.line)breakLine(c)},
+  scene(c){if(c.f.line)return lineNote(c)},
+  journal(c){
+    const f=c.f
+    if(f.line)return lineNote(c)
+    if(!f.sign)return
+    const remaining=sites.filter(k=>!f[k]).map(k=>c.place(k).name).join(', ')
+    if(f.finish)return 'Step between marked stations.'+(f.midpoint?' Private stop · '+c.place(f.midpoint).name+'.':' Run a survey line to add a private stop.')+(remaining?' Unmarked · '+remaining+'.':'')
+    if(f.sites>=6)return f.sites+' stations marked. Report at Orr Ferry for your chain.'
+    return (f.sites||0)+' of 6 marked. Unmarked poles · '+remaining+'.'
+  }
 })
