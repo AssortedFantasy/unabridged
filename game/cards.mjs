@@ -1,0 +1,17 @@
+// Nine Crossings. Places cardsParlour (off green), cardsTable.
+// Items cardsBook, cardsToken. Marks cards:joined, lesson, plates, registry,
+// public / blank / double, complete, champion. See cards/games.mjs for flow.
+import {actions,scene,journal,init} from './cards/games.mjs'
+import {tests} from './cards/replays.mjs'
+export default {
+  id:'cards',title:'Nine Crossings',
+  places:{
+    cardsParlour:{name:'The Silver Thimble',links:['green'],desc:'A card parlour above a bootmaker’s. Three model ferries on green felt.'},
+    cardsTable:{name:'Nine Crossings',links:[],desc:'Your side is listed first.'}
+  },
+  items:{
+    cardsBook:{name:'Ferry card album',desc:'Back at the Silver Thimble, off Brackenford Green, Ada keeps the printing blocks.'},
+    cardsToken:{name:'White ferry token',desc:'A royal passage, punched once. Issued to the living and collected from the dead.'}
+  },
+  actions,scene,journal,init,tests
+}
