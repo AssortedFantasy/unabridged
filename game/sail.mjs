@@ -1,6 +1,11 @@
 // sailDeck (board at coast). Items sailLens, sailPeal, sailScale.
 // Deeds sail:pilot, sail:orchard, sail:escape, sail:accord, sail:inquest,
 // sail:spoil, sail:hatch, sail:charted, sail:bones, sail:circuit.
+// The winter inquiry owns shared relief flags. See sail/winter.mjs for
+// the public handoffs with below and wheel. sail:aidsea funds a lookout.
+import {winter,inquiry,settle,notebook} from './sail/winter.mjs'
+import {stores,kit} from './sail/stores.mjs'
+import {lineText,lineWork,deckWork,deliver,loseTow} from './sail/lines.mjs'
 const ports = {
   E3: ['Shingle Bay', 'A thin white line of broken pottery marks high water. A notice offers the use of a confiscated boat in exchange for soundings.', 'apples','B1'],
   D2: ['Down', 'A hundred cliff nests face the prevailing wind. In the schoolyard children practise gliding with sheets stretched between their wrists.', 'quilts','A5'],
@@ -41,16 +46,19 @@ function course(c,i) {
   const f=c.f, x=f.p.charCodeAt(0)-65+[0,1,0,-1][i], y=+f.p[1]+[-1,0,1,0][i]
   if(x<0||x>4||y<1||y>5) return
   const p='ABCDE'[x]+y, w=wind(c.hour), head=(i+2)%4===w
-  const h=i===w?1:head&&!f.canvas&&f.mate!=='gull'?3:2
+  const h=(i===w?1:head&&!f.canvas&&!f.reach&&f.mate!=='gull'?3:2)+(f.towline?1:0)
   const at=c.hour+h
-  const reef=reefs.includes(p)&&tide(at)==='low'&&f.mate!=='diver'
-  const storm=(at+x+2*y)%7===0
+  const reef=reefs.includes(p)&&tide(at)==='low'&&f.mate!=='diver'&&!f.reach
+  const force=Math.max(0,2-Number(f.mate==='smith')-Number(c.done('sail:aidsea'))-Number(c.trait('rain')>=3))
+  const storm=(at+x+2*y)%7===0&&!f.brace&&force>0
   const whirl=p==='C3'&&tide(at)==='high'&&!f.pilot
-  const hit=(reef?2:0)+(storm?(f.mate==='smith'?1:2):0)+(whirl?2:0)
+  const hit=(reef?2:0)+(storm?force:0)+(whirl?2:0)
   return {p,h,hit,danger:[reef&&'exposed coral',storm&&'squall',whirl&&'whirlpool'].filter(Boolean).join(', ')}
 }
 function reset(c) {
   const f=c.f
+  loseTow(c)
+  f.brace=f.reach=false
   f.p='E3'
   f.hull=capacity(f)
   f.water=water(f)
@@ -60,10 +68,12 @@ function reset(c) {
 }
 function arrive(c,p) {
   const f=c.f
+  f.brace=f.reach=false
   f.p=p
   f.pattern=''
   if (ports[p]) {
     f.water=water(f)
+    deliver(c)
     c.log('You tie up at '+site(p)+'. The water jars go ashore and come back full.')
     if(!f.visits.includes(p)){
       f.visits.push(p)
@@ -98,7 +108,8 @@ function navigate(c,add){
       })
   }
   function deck(id,name,opts,fn){add(id,name,{group:'On deck',...opts},fn)}
-  if(f.p==='E3') deck('land','Go ashore at Shingle Bay',{hours:0},()=>{
+  if(f.p==='E3') deck('land','Go ashore at Shingle Bay',{hours:0,hint:f.towline?'The tow returns to anchor.':''},()=>{
+    if(f.towline)loseTow(c)
     c.move('coast')
     c.log('The harbour boys watch your lines. Perishables keep aging in the hold.')
   })
@@ -373,6 +384,7 @@ const dive=run('S S W W W W dive deep air deep box up')
 const crossing=run('W W tapN tapE tapW W W listen')
 export default {
   id:'sail',title:'The Pear Sea',
+  guide:{at:'coast',text:'Board the Magpie at Shingle Bay to run freight, handle salvage lines and survey seven island ports.'},
   places:{sailDeck:{name:'Aboard the Magpie',links:[],desc:c=>{
     const f=c.f
     if(f.air) return 'Below the Last Anchorage · Deck '+f.depth+' · '+f.air+' air · Surface costs '+f.depth+'.'
@@ -382,21 +394,25 @@ export default {
     return site(f.p)+' · '+(ports[f.p]?.[1]|| (f.p==='C3'?'Four brass rails run up the stair. '+f.pattern:'The mainland is a low blue line to the east.'))
   }}},
   items:{
-    sailLens:{name:'Smoked lens',desc:'A glass for bending cold light at King’s Wick.'},
-    sailPeal:{name:'Silver boatswain’s whistle',desc:'Calls up the old naval reserve at Straw Roads.'},
-    sailScale:{name:'Whale scale',desc:'A plate of silver skin. Glaze it at Kiln.'}
+    ...kit,
+    sailLens:{name:'Smoked lens',desc:'A glass for bending cold light at King’s Wick.',slot:'tool',tags:'glass lens',traits:{sight:2,focus:1},value:12},
+    sailPeal:{name:'Silver boatswain’s whistle',desc:'Calls up the old naval reserve at Straw Roads.',slot:'charm',tags:'silver metal whistle',traits:{sail:1,speech:2},value:18},
+    sailScale:{name:'Whale scale',desc:'A plate of silver skin. Glaze it at Kiln.',tags:'shell scale',value:7}
   },
-  init:()=>({p:'E3',visits:['E3'],crew:[],hold:[],delivered:[],clues:[],fished:[],water:6,hull:7,pattern:''}),
+  init:()=>({p:'E3',visits:['E3'],crew:[],hold:[],delivered:[],clues:[],fished:[],water:6,hull:7,pattern:'',winter:winter()}),
   scene(c){
     if(c.at!=='sailDeck') return
     const f=c.f
+    if(f.line)return lineText(c)
     if(f.air) return 'Bag holds '+(f.bag.join(', ')||'nothing')+'.'
-    return f.p+' · Hull '+f.hull+'/'+capacity(f)+' · Water '+f.water+'/'+water(f)+' · Hold '+f.hold.length+'/'+(f.rack?5:3)+(f.mate?' · '+crew[f.mate][0]:'')+
+    return (f.towline?lineText(c)+'\n':'')+f.p+' · Hull '+f.hull+'/'+capacity(f)+' · Water '+f.water+'/'+water(f)+' · Hold '+f.hold.length+'/'+(f.rack?5:3)+(f.mate?' · '+crew[f.mate][0]:'')+(f.brace?' · storm watch':'')+(f.reach?' · short reach':'')+
       '\n\nWind toward '+headings[wind(c.hour)].toLowerCase()+' · '+tide(c.hour)+' tide. Both turn in '+(3-c.hour%3)+'h. One water per leg, refill at any port.'+
       '\n\nWest to east, rows from north. '+names.slice().sort().map(p=>p+' '+site(p)).join(' · ')+' · C3 The Navel.'
   },
   actions(c,add){
     const f=c.f
+    stores(c,add)
+    inquiry(c,add)
     if(c.at==='coast') add('board','Board the Magpie',{hours:0,hint:'Survey seven ports, run express freight or hunt wrecks.'},()=>{
       c.move('sailDeck')
       f.begun=true
@@ -404,15 +420,19 @@ export default {
     })
     if(c.at!=='sailDeck') return
     if(f.air) return wreck(c,add)
+    if(lineWork(c,add))return
+    deckWork(c,add,capacity,water,ports[f.p])
     island(c,add)
     navigate(c,add)
     freight(c,add)
   },
+  after(c){settle(c)},
   tick(c,from,to){
     if(Math.floor(from/24)!==Math.floor(to/24)) c.f.fished=[]
   },
   defeat(c,at){
     if(at==='sailDeck'){
+      loseTow(c)
       c.f.air=0
       c.f.bag=[]
       c.f.p='E3'
@@ -425,12 +445,12 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(!f.begun) return
+    if(!f.begun) return notebook(c)
     return ['Landings '+f.visits.length+'/7. Express lines '+f.delivered.length+'/7.',
       f.egg&&(c.hour<=f.egg?'Reach Kiln in '+(f.egg-c.hour)+'h for the egg.':'Cold egg needs oil at Kiln.'),
       f.box&&!f.verdict&&'Drowning list. Choose between E3 customs and A5 navy.',
       f.heard&&!f.end&&'The whale wants to go north. Decide at B1. Boats at C4, bones at A1.',
-      f.pilot?'At C3 draw any visited port near.':f.clues.map(p=>fragments[p]).join(' ')
+      f.pilot?'At C3 draw any visited port near.':f.clues.map(p=>fragments[p]).join(' '),notebook(c)
     ].filter(Boolean).join(' ')
   },
   tests:[

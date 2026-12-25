@@ -2,6 +2,9 @@
 // Deeds below:abyss, below:change, below:folio, below:patent, below:missing,
 // below:breach, below:rescue, below:stitch, below:seal, below:flood, below:address.
 // The little moons each run on a separate clock. Only turning one ages its reef.
+// below:sluice and below:stretcher advance the Short Rope inquiry. below:isla
+// and below:engine are permanent support for landship dispatches.
+import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges} from './below/iron.mjs'
 const yards='belowSlip'
 const hulls={
   cup:['The Teacup',10,4,2,'Blue porcelain. You sit cross-legged, painted dragons swimming up your shins.'],
@@ -71,8 +74,8 @@ const name=k=>sites[k][0]
 const here=c=>c.at.slice(5)
 const diving=c=>Object.hasOwn(sites,here(c))&&c.at===place(here(c))
 const has=(f,k)=>f.fit.includes(k)
-const air=f=>hulls[f.hull][1]+(has(f,'lung')?4:0)
-const rating=f=>hulls[f.hull][2]+(has(f,'band')?2:0)+(f.end==='stitch'?1:0)
+const air=f=>hulls[f.hull][1]+(has(f,'lung')?4:0)+(f.watch?.air||0)
+const rating=f=>hulls[f.hull][2]+(has(f,'band')?2:0)+(f.end==='stitch'?1:0)+(f.watch?.pressure||0)
 const bays=f=>hulls[f.hull][3]+(f.frame?1:0)
 const ascent=c=>has(c.f,'lift')?1:Math.ceil(sites[here(c)][1]/2)
 const list=xs=>xs.join(' · ')
@@ -146,7 +149,7 @@ function reef(c,add){
     c.log('“Six families of each animal under each moon. Watch for a majority. Needle crabs take after pearl fruit, shuttles after ink. Hammers follow needles, felt follows shuttles. Each generation one family gains ground. Once all six are alike you must bring in fresh stock. In such small worlds you may meet the end of a species in an afternoon.”')
   })
   for(const i of discoveries(c)){
-    add('draw'+i,'Draw '+title(i),{group:i<6?'Field plates':'Rare sights',hours:f.etched||has(f,'lens')?0:1,hint:'Land safely to file this plate.'},()=>{
+    add('draw'+i,'Draw '+title(i),{group:i<6?'Field plates':'Rare sights',hours:camera(f)||f.etched||has(f,'lens')?0:1,hint:'Land safely to file this plate.'},()=>{
       f.roll.push(i)
       c.log(plates[i][1])
     })
@@ -180,6 +183,7 @@ function land(c,crash=false){
     c.hurt(4)
     c.log('The keel drops away. You spend the ascent braced on your elbows as the hull remembers its old shape. Four bruises and a lost catch. Even the drawings have gone.')
   } else {
+    opened(c)
     const goods={}
     for(const [k,j] of f.haul){
       f.taken.push(k+j)
@@ -205,6 +209,7 @@ function land(c,crash=false){
   f.passenger=false
   f.haul=[]
   f.roll=[]
+  reset(c)
 }
 function helm(c,add){
   const k=here(c),f=c.f,back=ascent(c), legs=[...sites[k][2]]
@@ -216,13 +221,17 @@ function helm(c,add){
     if(k==='Glade') legs.push('Cloud')
     if(k==='Cloud') legs.push('Glade')
   }
+  if(c.done('below:engine')){
+    if(k==='Loom')legs.push('Cloud')
+    if(k==='Cloud')legs.push('Loom')
+  }
   for(const j of legs) {
     const damage=Math.max(0,sites[j][1]-rating(f))
     const ret=has(f,'lift')?1:Math.ceil(sites[j][1]/2)
     add('to'+j,'Steer to '+name(j),{group:'Helm',
-      hint:'Pressure '+sites[j][1]+'. '+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?' Hull will fail!':f.air<=ret?' Too little air to return directly.':'')},()=>{
+      hint:'Pressure '+sites[j][1]+'. '+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')},()=>{
         f.integrity-=damage
-        if(f.integrity<=0){
+        if(f.integrity<=0&&!guard(c)){
           c.log('A crack walks all the way round the glass.')
           land(c,true)
           return
@@ -242,7 +251,7 @@ function helm(c,add){
     land(c)
   })
   add('cut','Drop the keel',{group:'Helm',hours:1,hint:'Emergency return. Lose the catch, any passengers and drawings. Take 4 damage.'},()=>land(c,true))
-  if((k==='Loom'||k==='Chime')&&!f.breathed.includes(k))
+  if(((k==='Loom'&&f.job!=='lead')||k==='Chime')&&!f.breathed.includes(k))
     add('vent','Tap a breathing stone',{group:'Helm',hours:0,hint:'Gain up to 4 air once here per dive.',disabled:f.air>=air(f)?'Already full':undefined},()=>{
       f.breathed.push(k)
       f.air=Math.min(air(f),f.air+4)
@@ -251,7 +260,7 @@ function helm(c,add){
   for(const [j,[thing,tool,,text]] of sites[k][6].entries()){
     if(f.taken.includes(k+j)||f.haul.some(([s,i])=>s===k&&i===j)) continue
     add('hook'+j,'Lift '+thing,{group:'Salvage',hint:'Secure by surfacing intact.',
-      disabled:tool!=='hand'&&!has(f,tool)?'Fit '+fittings[tool][0].toLowerCase()+' at the dock.':undefined},()=>{
+      disabled:!capable(c,tool)?'Fit '+fittings[tool][0].toLowerCase()+' at the dock.':undefined},()=>{
         f.haul.push([k,j])
         c.log(text)
       })
@@ -265,6 +274,7 @@ function helm(c,add){
 }
 function workbench(c,add){
   const f=c.f
+  if(f.page==='watch')return
   const make=(id,label,opts,fn)=>add(id,label,{group:'Boatbuilder',...opts},fn)
   if(f.page==='fit'){
     for(const [k,[label,hint,cost]] of Object.entries(fittings)){
@@ -361,7 +371,8 @@ function dock(c,add){
   else {
     add('go','Launch into Button Wood',{group:'Drydock',hours:0,hint:'One air per hour below. Return before it runs out. Pressure above your rating damages the hull on entry.'},()=>{
       f.begun=true
-      f.integrity=4
+      launch(c)
+      f.integrity=interior(f)
       f.air=air(f)
       f.dredged=[]
       f.breathed=[]
@@ -370,6 +381,7 @@ function dock(c,add){
     })
     pier(c,add)
   }
+  watches(c,add)
   workbench(c,add)
 }
 
@@ -579,20 +591,22 @@ const address=route('go toPost trace hook0 toChime vent toCloud trace home')
 const launchTest=route('go toPost toDam inspect start')
 export default {
   id:'below',title:'The Small Almanac',places,
+  needs:['sail'],guide:{at:'under',text:'Launch a bathysphere at Thimble Drydock. Keep a field book and follow the mail under a mountain.'},
   items:{
-    belowGlass:{name:'Moon glass',desc:'A marble containing a single day. Powers a moon fork at Thimble Drydock.'},
-    belowBell:{name:'Pilot’s bell',desc:'A bronze cup with a note the size of a mountain. The drydock broker buys these.'},
-    belowBallast:{name:'Stone letter',desc:'Useful at the Water Stair or rolled into a tension ring at Thimble Drydock.'},
-    belowBook:{name:'The Small Almanac',desc:'Nine drawings on oilcloth. The bottom of every page says, in tiny type, PLEASE ADD TO THIS.'}
+    ...foundryItems,
+    belowGlass:{name:'Moon glass',desc:'A marble containing a single day. Powers a moon fork at Thimble Drydock.',tags:'glass light',value:7},
+    belowBell:{name:'Pilot’s bell',desc:'A bronze cup with a note the size of a mountain. The drydock broker buys these.',tags:'bronze metal bell',value:6,slot:'offhand',traits:{spirit:1,sail:1}},
+    belowBallast:{name:'Stone letter',desc:'Useful at the Water Stair or rolled into a tension ring at Thimble Drydock.',tags:'stone letter',value:4},
+    belowBook:{name:'The Small Almanac',desc:'Nine drawings on oilcloth. The bottom of every page says, in tiny type, PLEASE ADD TO THIS.',tags:'book guide',value:18,slot:'offhand',traits:{lore:2,wild:1}}
   },
   init:()=>({
     hull:'cup',fit:['lift','grab'],made:[],frame:false,haul:[],taken:[],roll:[],book:[],fixed:[],knock:'',page:'',ark:null,
-    reefs:Object.fromEntries(all.map(k=>[k,initial(k)]))
+    reefs:Object.fromEntries(all.map(k=>[k,initial(k)])),job:'normal',payload:[],lock:'',gauges:gauges()
   }),
   scene(c){
     const f=c.f
     if(c.at===yards){
-      let text=status(f)
+      let text='Base rig · '+status(f)+' Watch · '+f.job+'.'
       if(f.page==='book') text+='\n\n'+f.book.length+'/9 plates filed. '+[...new Set(bookHints.filter((_,i)=>!f.book.includes(i)))].join(' ')
       else if(f.page==='forge') text+='\n\n'+(f.made.length?'Built '+list(f.made.map(k=>fittings[k][0]))+'. ':'')+'Use Change fittings to install a part.'
       else if(!f.page) text+='\n\nButton Wood (1) branches to the Post Office (2) and Loom (3). Both reach the Water Stair (4). The post road also leads to the Bell Pasture (5). Stair and pasture meet at the Undersky (7). Air vents at Loom and Pasture.'
@@ -600,12 +614,15 @@ export default {
     }
     if(!diving(c))return
     const k=here(c),r=f.reefs[k]
-    return list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/4','pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
+    return (instrument(c)?instrument(c)+'\n':'')+list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/'+interior(f),'pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
       (f.passenger?' · Mallow aboard':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'
   },
   actions(c,add){
+    if(c.at==='wheelYard')visitTyne(c,add)
     if(c.at===yards)return dock(c,add)
     if(!diving(c))return
+    provisions(c,add,air(c.f))
+    if(chamber(c,add,here(c),()=>land(c,true)))return
     helm(c,add)
     evidence(c,add)
     aftermath(c,add)
@@ -615,6 +632,7 @@ export default {
   defeat(c,at){
     if(!all.some(k=>place(k)===at))return
     const f=c.f
+    reset(c)
     f.ark=null
     f.roll=[]
     f.haul=[]
