@@ -52,6 +52,8 @@ Each [Western College](study.md) licence opens a technique. You can also qualify
 
 Walk from the platform to Points, then to the pump. Shut the intake by 08:00. Walk back to Points and wait until 16:00, after the inspector has gone. Divert red into the dry gravel. That saves the station, even if white runs through. Diverting into a flooded bed wrecks the station.
 
+Missed the first deadline? Close the intake by 10:00, then start the sump pump by 14:00. You can walk away immediately. Two beats later the pit dries, even if the final stroke falls on the same beat as red’s arrival. A recording can run the pump while you work elsewhere.
+
 Another option is reading the storm pennants and flagging white from the roof at 16:00. Or study the train diagram and have Ro evacuate the platform before the gate shuts. If the station is destroyed, only an evacuation lets you accept that day.
 
 ### Four shifts for the whole rescue

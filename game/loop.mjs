@@ -26,9 +26,9 @@ const schedule={
 }
 const facts={
   run:'At 16 hold white in the box with a working lamp or flag from the roof. Brake red with two hands in the brake house or divert it at Points. Stopping either prevents collision.',
-  water:'Shut the intake at the pump by 08 to save the pit and Ivo. A lifeline in the well by 10 or a job elsewhere can also save Ivo.',
+  water:'Shut the intake at the pump by 08 to save the pit and Ivo. A lifeline in the well by 10 or a job elsewhere can also save Ivo. If the pit floods, close the intake by 10 and start the sump pump by 14.',
   fire:'Venn burns Accounts at 09, strips the lamp at 12 and resets the points at 15. Distract him from the platform for three beats, arrest him or bring news of Edie.',
-  name:'Edie Venn was levied as a soldier. Show Venn the register or tell him her Red Cross name, Teacup.',
+  name:'Edie Venn was levied as a soldier. Show Venn the register or learn her hospital name from Ro at 11 or later.',
   ledger:'Copy the levy roll in Accounts before it burns. Show Pearl a copy and cite the oil trick for an arrest. File a copy in the box for a public inquiry.',
   oil:'Venn hides lamp oil in the melon under the clerk’s wig. Pearl needs a fresh copy of the roll as well as this tip.',
   brake:'Prime the brake before 16. Two people pull at 16. Ivo can supply one, so can another you. A third hand can prime it on the same beat.',
@@ -224,9 +224,9 @@ function options(f,a,trained=[]){
     if(t<=10&&!s.well&&!s.closed) add('well','Rig the well lifeline','Save Ivo even if the sluice runs.',()=>{
       use('line'); s.well=true; return 'You tie the running end to a brass ring in the wall. The ring has nearly parted from long use.'
     },no('line'))
-    if(s.flood&&!s.pumping&&t<15) add('drain','Run the sump pump','Empty the pit in two beats. The intake must be closed.',()=>{
+    if(s.flood&&!s.pumping&&t<15) add('drain','Run the sump pump','Dry gravel at '+local(t+2)+', before trains move. The intake must be closed.',()=>{
       s.pumping=t+2; return 'The pump strikes up a lively trot. The level will fall by the end of '+local(s.pumping)+'.'
-    },s.closed?'':'Close the intake first.')
+    },s.closed?'':t<=10?'Close the intake first.':'The intake wheel is submerged after 10.')
     add('pipes','Explore the maintenance tunnels','Learn faster routes for this day and all the rest.',()=>know('drain','You emerge in a lavatory. There is a notice affixed to the door asking explorers to knock.'))
     if(f.school&&s.flood) add('light','Lift the water out by its weight','Use the School of Cases to empty the pit in one beat.',()=>{
       s.flood=false; s.pumping=0
@@ -299,6 +299,11 @@ function options(f,a,trained=[]){
 function events(c){
   const f=c.f, s=f.s, t=s.t
   const news=(text,key)=>c.log(local(t)+' · '+text+(key?learn(f,key):''))
+  // The last possible pump stroke and the arrival of red share a beat.
+  if(s.pumping&&s.pumping<=t){
+    s.flood=false; s.pumping=0
+    news('The pump spits a last mouthful of pebbles. The gravel bed is dry.')
+  }
   switch(t){
     case 6: news('Two engine whistles. One note rises into the morning and the other falls away into yesterday.');break
     case 7: news('A dog wakes up in Pearl’s bag and registers a formal objection to the state of the railways.');break
@@ -459,7 +464,7 @@ function status(f){
     ['Ivo',s.aliveI?s.helper?'on brake':'on duty':'lost'],
     ['Fig',s.aliveK?s.sent?'on signal':s.fetch?'safe':'on duty':'lost'],
     ['Venn',s.caught?'detained':s.ally?'allied':s.delay>s.t?'paged':'on duty'],
-    ['pit',s.flood?'wet':'dry'],['points',s.divert?'divert':'straight'],['lamp',s.lamp?'lit':'out'],
+    ['pit',s.pumping?'draining until '+local(s.pumping):s.flood?'wet':'dry'],['points',s.divert?'divert':'straight'],['lamp',s.lamp?'lit':'out'],
     ['brake',s.lever?'extended':s.ready?'primed':'unset']
   ]
   return [
@@ -549,7 +554,7 @@ const well=loop('walky walkm close pipes stay strike walkb file walkh plate prim
 const roof=loop('walky helper walkp walkr flags strike walkp rescue walko walkh pull stay')
 const together=[route,accounts,'loop:keep',well,'loop:keep',roof,loop('keep walkb skip skip stay return')]
 export default {
-  id:'loop',title:'The last day of Little Sunday',
+  id:'loop',title:'The last day of Little Sunday',needs:['words'],
   guide:{at:'clock',text:'Board the last train to Little Sunday and work beside your earlier selves to avert a collision.'},
   places:{lpStation:{name:'Little Sunday',links:[],desc:'Only station actions move the local clock. Each takes one beat. Stop either train at 16:00 or get the passengers out. A recording can repeat your work tomorrow morning.'}},
   items:{
@@ -589,6 +594,8 @@ export default {
     {name:'Four shifts, one tomorrow',steps:[together,'loop:accept'],check:c=>c.f.misses===0&&['tomorrow','reunion','witness','returned'].every(k=>c.done('loop:'+k))&&c.has('lpPunch')},
     {name:'Close the line',steps:[route,failed,loop('reset evac skip skip skip accept')],check:c=>c.done('loop:mercy')&&c.f.s.lost&&!c.f.s.aliveK},
     {name:'Solo diversion',steps:[route,loop('walky walkm close walky skip skip divert stay accept ride')],check:c=>c.at==='ruin'&&c.f.s.red==='pit'&&c.f.s.aliveI},
+    {name:'Last stroke before red',steps:[route,loop('walky walkm stay stay close stay stay stay drain exit board walky divert stay accept')],check:c=>c.f.s.red==='pit'&&!c.f.s.flood&&!c.f.s.pumping&&c.done('loop:tomorrow')},
+    {name:'A recorded pump runs unattended',steps:[route,loop('walky walkm stay close drain keep walky skip skip divert stay accept')],check:c=>c.f.s.red==='pit'&&c.f.misses===0},
     {name:'Change the past',steps:[route,loop('walky takeline walkm well keep walky takeline walkm stay exit board skip skip skip reels erase1 close reset')],check:c=>!c.f.tapes.length&&c.f.misses===2&&c.f.day===3},
     {name:'One day off',steps:[route,loop('walko wig keep reels toggle1 close walko roll arrest askV walkp walkr flags skip flag stay accept')],check:c=>c.done('loop:witness')&&c.f.s.white==='held'},
     {name:'Pocket a winter',steps:[route,loop('walky walkh plate prime keep walky helper walkh skip skip pull steal accept timeblade')],check:c=>c.rank('blade')>=3&&!c.has('lpHours')},
