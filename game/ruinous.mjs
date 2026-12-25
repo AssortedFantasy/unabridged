@@ -13,6 +13,7 @@ import {stock,stockText,rumour,badText,investigate,stores} from './ruinous/ring.
 import {table,tableText,trust,trustText,directors,ordersText,earnings} from './ruinous/trusts.mjs'
 import {bank,bankText,claim,claimText,collectNotes,inventory} from './ruinous/claims.mjs'
 import {tests} from './ruinous/replays.mjs'
+import {clearing} from './exchange/clock.mjs'
 
 const pages={
   main:[index,summary],cash:[cash,cashText],pledge:[pledge,pledgeText],board:[board,boardText],ticker:[ticker,tickerText],
@@ -98,7 +99,7 @@ function instructions(c,add){
 function tick(c,from,to){
   const f=c.f
   if(!f.on)return
-  while(f.next<=to){
+  clearing(c,from,to,{fix(){
     f.next+=interval;f.turn++
     strike(c)
     investigate(c)
@@ -107,7 +108,7 @@ function tick(c,from,to){
     collectNotes(c)
     settle(c)
     movement(c)
-  }
+  }})
 }
 function actions(c,add){
   const f=c.f

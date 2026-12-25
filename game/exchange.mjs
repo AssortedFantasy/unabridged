@@ -10,6 +10,7 @@ import {operate,projects,projectText,shop,shopText,dispatch,dispatchText,train,t
 import {mainText,browse,browseText,list,listText,detail,detailText,compare,comparisonText,order,shipText,district,districtText,warehouse,warehouseText} from './exchange/dealing.mjs'
 import {accounts,accountsText,merchant,merchantText,orders,ordersText,relief,reliefText,concessions,roadsText} from './exchange/houses.mjs'
 import {tests} from './exchange/replays.mjs'
+import {clearing} from './exchange/clock.mjs'
 
 const desk='exDesk'
 const pages={
@@ -107,7 +108,7 @@ export default {
   tick(c,from,to){
     const f=c.f
     if(!f.open)return
-    forward(c,from,to,operate)
+    clearing(c,from,to,{advance:(start,end)=>forward(c,start,end,operate)})
     if(f.ticket&&f.ticket.until<to){
       logbook(f,'Order expired at '+portName(f.ticket.p)+'.')
       c.log('Your shipping order at '+portName(f.ticket.p)+' expires. The 2 coin bond is lost.');f.ticket=null

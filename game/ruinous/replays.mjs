@@ -16,8 +16,12 @@ const pasture=['go:green','go:vine','go:steppe','nomad:carry','nomad:out','excha
 const city=['go:green','go:market','go:pass','go:high','go:sun','tower:found2','tower:out','exchange:enter']
 const loan=[desk,r('cash put loan main board ticker0'),order('size',3),'ruinous:long']
 const mill=[money(10),r('bank purchase0 demand bell')]
+const pitch=[money(7),r('board ticker1 short leave')]
+const pitchPaid=c=>c.hour===72&&c.f.cash===25&&c.f.lines[1].ticks.join(',')==='55,61,64,60,75,71,68'
 const chosen=(k,tree,id)=>['path:past','path:past'+k,'path:train'+tree,'path:take'+id]
 export const tests=[
+  {name:'pitch across two wholesale clearings',steps:[pitch,'exchange:clear','exchange:clear'],check:pitchPaid},
+  {name:'same pitch sale one hour at a time',steps:[pitch,Array(34).fill('wait')],check:pitchPaid},
   {name:'no signature',steps:[exchange,r('door read leave'),'exchange:clear'],check:c=>!c.f.on&&c.f.turn===0&&c.count('coin')===12},
   {name:'close clean',steps:[enter,r('account closebook'),'exchange:clear'],check:c=>!c.f.on&&c.count('coin')===12&&c.f.turn===0},
   {name:'short stop',seed:1,steps:[money(1),r('board ticker0 short'),order('take',40),'ruinous:bell'],check:c=>c.f.lines[0].owned===0&&c.f.cash>12},
