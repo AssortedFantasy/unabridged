@@ -10,6 +10,7 @@ A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By bre
 | --- | --- |
 | Learn to play or document an adventure | [Player wiki](WIKI.md) · [Writing guide](wiki/WRITING.md) |
 | Understand the project | [Creative and engineering values](AGENTS.md) |
+| Start a new adventure with minimal context | [One-page author quick start](QUICK.md) · `node find.mjs --route jade` |
 | Find a location, item, deed or related system | [Search guide](INDEX.md) · `node find.mjs place:fen`, `node find.mjs deep` |
 | Write a branching adventure | [Short form](STORY.md) and [the opening mystery](game/key.mjs) |
 | Design a new system | [Author contract and starting map](AUTHOR.md), [far roads](game/atlas.mjs) |
