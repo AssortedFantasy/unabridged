@@ -1,6 +1,8 @@
 // Hare’s End off fell. hall:ash (fire), hall:drift (travelling house), hall:deed (another tenure),
 // hall:sea (Jill walks out), hall:sleep (Jill stays), hall:wedding (all three alive at the gate).
 // hallFeather calls the rook on the fell. hallLatch opens the road to Stillwater from the gate.
+// Each wrong ribbon leaves one silver coat. hall:tailors opens a one-way
+// mirror from Cloth Market to the gate, both ways for two surviving coats.
 import {story} from '../story.mjs'
 
 const wedding = ['Kit','Polly','Crook']
@@ -10,6 +12,7 @@ const toll = f => (f.knocks||0)%3
 const hookLoss=c=>6-Math.min(5,Math.max(0,Math.floor(c.trait('guard'))))
 const news = f => wedding.map((name,i)=>name+' '+(i===2&&f.deed?'in the wall':f['free'+i]?'out':f['dead'+i]?'dead':f['chalk'+i]?'marked':'clear')).join(' · ')
 const colours = ['green','blue','red']
+const loose=f=>colours.filter((_,i)=>f['fake'+i]&&!f['unpicked'+i])
 const face = {C:'chapel',X:'well',P:'porch',O:'oven',B:'bed',S:'stair'}
 // Top, bottom, north, west, east, south. A roll north puts the old north face down.
 const ways = [
@@ -88,6 +91,60 @@ const deaths = [
   'Polly tries to step out on her own. The glass takes her apart in long clear strips and stacks them neatly in the bed. The impressions of her fingers on the door handle stay warm.',
   'The slab comes shut as gently as a locket. There is just time to see that Crook has reached over for somebody’s hand.'
 ]
+function lastWords(f,i) {
+  if(f.sea)return [
+    'A loaf breaks the surface. A moment later the second one comes up.',
+    'Three ribbons stream out in the current, still tied in bows.',
+    'A coat floats in to shore. There is a heavy purse in the pocket.'
+  ][i]
+  if(f.ash)return [
+    'In the ashes of the dog oven the little metal ring has run into a lump.',
+    'The looking glass is a green pool on the floor. One end of a ribbon sticks out of it.',
+    'What is left of the chapel falls in with a long sweet note from the trumpet.'
+  ][i]
+  return deaths[i]
+}
+
+function silver(c,add){
+  const f=c.f,coats=loose(f)
+  if(!coats.length)return
+  const pair=coats.length===2,group='The silver coats'
+  if(c.at==='haFeast'&&f.will){
+    const colour=coats[0]
+    for(const [i,name] of wedding.entries())if(waiting(f,i)&&f['chalk'+i]){
+      add('unpick'+i,'Unpick the '+colour+' ribbon for '+name,{group,hours:0,hint:'Erase the mark on '+name+' without a knock. The runaway wearing this ribbon will unravel.'},()=>{
+        f['unpicked'+colours.indexOf(colour)]=1
+        delete f['chalk'+i]
+        c.log('The silver girl at the door holds out the end of her ribbon to show you what a good hem she has made. When you pull, she keeps turning to see what you are doing. There is just enough of her to rub the lime off '+name+'.')
+      })
+    }
+  }
+  if(!f.end||!f.count)return
+  if(c.at==='haGate'&&!f.silver){
+    add('silver','Count again with Noll',{group,hours:0,hint:'Someone else got through the glass.'},()=>{
+      f.silver=true
+      c.log((f.dead1?'“Polly’s dead,” you tell him. “You can stop looking.”':'“You’ve counted Polly already,” you tell him.')+' Noll walks down the backs of the chairs, counting under his breath. '+(pair?'On the last two chairs sit two more Pollys, one sewing a collar onto the other.':'On the last chair sits another Polly, trying to thread a needle.')+' “It’s the hands,” he says. “They go the wrong way.”')
+    })
+  }else if(c.at==='haGate'&&!f.promise){
+    add('promise','Offer work at Cloth Market',{group,hours:0,hint:'Bring one cloth per runaway to Cloth Market.'},()=>{
+      f.promise=true
+      c.log(pair?'“One of us could do the left sleeves and one the right,” says the taller. “Which are those?” the other asks.':'“I know all about wedding dresses,” she says. “I could make one you can get out of by yourself.”')
+    })
+  }else if(c.at==='market'&&f.promise&&!f.tailors){
+    add('tailors','Hang a mirror behind the cutting table',{group,cost:{cloth:coats.length},hint:'Open a passage to the wedding gate.'+(pair?' Two tailors can hold it open both ways.':'')},()=>{
+      f.tailors=true
+      c.mark('tailors','Found work for the other brides')
+      c.log('The first customer has a bad shoulder. She wants a dress she can do up from the front. They try it every which way in the glass. By the time she is satisfied the door of the fitting room opens on Houndfell.')
+    })
+  }
+  if(f.tailors&&(c.at==='market'||c.at==='haGate'&&pair)){
+    const out=c.at==='market'
+    add('mirror','Step through to '+(out?'the wedding gate':'Cloth Market'),{group},()=>{
+      c.move(out?'haGate':'market')
+      c.log(out?'Your hand meets a cold stone ear. The hares are standing back to back.':'Someone taking up a skirt lets you out from under the hem.')
+    })
+  }
+}
 function ring(c) {
   const {f}=c,i=toll(f),k='chalk'+i
   f.knocks=(f.knocks||0)+1
@@ -243,6 +300,8 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %protect ${road} front will hook dummy dummy dummy dummy hook dummy hook dummy toGate return|Share the blows|chalk0 chalk1 chalk2 !dead0 !dead1 !dead2 @haFeast
 %detour ${other} eye @haFair pins dance tune @haRoot @haByre lamb stick snow @haRoot @haForge wage pin old @haRoot ${truth} off again field rollN backstep field rollW rollE rollE rollW sea count|Piper and two dancers|dead2 free0 free1
 %errors @green @market buy:salt @green @woods @fell @haGate front will ${clues} hook unhook ward @haKirk blame0 blame2 @haFeast @haBed brush take0 hook take2 take1 @haFeast ash count|The silver coats|fake0 fake2 free1 dead0 dead2
+%tailors ${road} front will @haBed book brush take0 take2 @haFeast ash count silver promise @fell @woods @green @market buy:cloth buy:cloth tailors mirror mirror|Two more at tea|#hall:tailors dead1 @market
+%unpick ${road} front will @haBed book brush take0 @haFeast unpick0 dummy dummy|The price of the hem|fake0 unpicked0 chalk0 !dead0
 %ash ${road} front will guest ash count grave @fell rook call|Fire|#hall:ash dead0 dead1 dead2 grave call
 %deed ${road} front rules will dummy dummy dummy dummy dummy deed count|Father takes the house|dead0 dead1 deed
 %sleep ${other} ${memory} kitchen roof brother boy own wall boy wake sleep count talkKit talkPol talkDad yard silent|Another generation|#hall:wedding sleep yard silent
@@ -266,10 +325,11 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     if(at==='haRoll') return mapText(f)
     if(at==='haRoot' && f.wage && f.lamb && f.pins && !f.wake)
       return f.recalled===3?'You remember the whole of it.': ['Who carried the lime?','Who closed the wall?','Who fetched the parson?'][f.recalled||0]
-    if(at==='haGate' && f.end) return news(f)
+    if(at==='haGate' && f.end) return news(f)+(f.count&&!f.silver&&loose(f).length?'\nNoll is still counting.':'')
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f)
     const text=[news(f)]
+    if(at==='haFeast'&&loose(f).length)text.push('Runaway reflections at the door · '+loose(f).join(' and ')+'. '+(f.will?'Unpick a ribbon to erase a captive’s mark or let its owner escape.':'Read the marriage articles to learn how to use a ribbon.'))
     if (wedding.some((_,j)=>waiting(f,j))) text.push('Only actions marked “Knock” move her. After each she touches one in order — Kit, Polly, Crook, repeat. Second touch kills. Next — '+wedding[i]+(!waiting(f,i)?' (empty)':f.hook?' (you take '+hookLoss(c)+' damage)':f.ward?' (protected)':f.substitute?' (touches covered — '+f.substitute+')':f['chalk'+i]?' (fatal unless freed or protected)':' (first touch)')+'.')
     if(at==='haBake'&&waiting(f,0)) text.push('Dogs from left to right — '+[4,2,1].map(bit=>((f.dogs??5)&bit)?'teeth out':'asleep').join(', ')+'. Each lever reverses two dogs.')
     if(at==='haBed'&&waiting(f,1)&&f.show) text.push(mirrors(f))
@@ -278,11 +338,13 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
   },
   journal(c) {
     const f=c.f
+    if(f.end&&f.count&&!f.tailors&&loose(f).length)return news(f)+'. '+(f.promise?'Bring '+loose(f).length+' cloth to Cloth Market for the other brides.':f.silver?'Offer work to the other brides at the wedding gate.':'Count again with Noll at the wedding gate.')
     if(f.end && f.count) return news(f)+'. '+(f.deed?'Crook is married to the house.':f.sea?'Look for Jill at Shingle Bay.':f.drift?'Jill walks the hills.':f.sleep?'Jill still holds up Hare’s End.':'Hare’s End is burnt.')
     if(f.front&&!f.end) return news(f)+'. '+(wedding.some((_,i)=>waiting(f,i))?'Next bell after a knock — '+wedding[toll(f)]+'. ':'')+'Settle the wedding at the high table in Hare’s End on Houndfell.'
   },
   actions(c,add) {
     const {at,f}=c
+    if(at==='haGate'||at==='haFeast'||at==='market')silver(c,add)
     if(at==='haRoot'&&f.wage&&f.lamb&&f.pins&&!f.wake) memories(c,add)
     if(at==='haRoot'&&f.eye&&!f.share&&['hand','house','oath','oracle','bear','clock'].includes(c.job))
       add('share','Show Jill the use of your hands',{hours:0,hint:'Remember how to move a person without rolling the house. One chance at a rescue in the nine fields.'},()=>{
@@ -390,7 +452,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     f.settled=1
     for(let i=0;i<3;i++) if(waiting(f,i)&&!(i===2&&f.deed)){
       f['dead'+i]=1
-      c.log(deaths[i]+' '+wedding[i]+' is dead.')
+      c.log(lastWords(f,i)+' '+wedding[i]+' is dead.')
     }
     if(f.free0&&f.free1&&f.free2) c.mark('wedding','All three out of Hare’s End')
   }

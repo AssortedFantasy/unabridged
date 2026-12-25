@@ -51,6 +51,12 @@ Fish up the kitchen chimney after opening the pie and cut the weight free after 
 
 You can instead give a still-captive Crook to the house. He lives in the wall, Jill and the guests escape, and any trapped newlyweds die. Fire earns two gems and kills everyone left inside.
 
+### The other brides
+
+Each wrong ribbon releases a silver reflection. After reading the articles at the high table, you can unravel one reflection to erase a living captive’s mark without a knock.
+
+Let any reflections keep their ribbons and they escape even if the house burns. Afterward, count twice with Noll at the gate. Offer work and bring one cloth per reflection to Cloth Market. The fitting room opens a shortcut from the market to the wedding gate. With both tailors you can come back through it too.
+
 ### The whole dance
 
 Pull the pin at the smithy. With Craft 2, Lore 3 or Focus 2 you can turn the house halfway round once without spending a step. Skip that manoeuvre if following the route below.
