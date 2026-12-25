@@ -1,6 +1,11 @@
 // hostYard off court. hostPennon (commission), hostDrum (victory), hostPass (compact).
 // host:pupils brings in lists:teacher. host:peace covers host:compact, host:fraud
 // or host:victory. host:ward / host:recall settle a military victory.
+// host:marshal, hostBaton for three distinct front-line wins. host:register,
+// hostBook for clearing the receiving tent. The tent stays open after peace.
+import * as command from './host/command.mjs'
+import * as roll from './host/roll.mjs'
+import * as parade from './host/parade.mjs'
 const districts={
   field:{name:'Muster Field',links:['marsh','mill','hill'],terrain:'plain',food:2,pay:2,
     desc:'Warm mud. Women are making the camp in the order they remember from childhood. The trench around the officers’ tent describes the outline of a much grander tent.'},
@@ -53,7 +58,9 @@ function network(f,source='field',ours=true){
 function flow(f){
   const linked=network(f), supplied=linked.includes(f.at)
   const yieldOf=field=>linked.reduce((n,k)=>n+districts[k][field],0)
-  return {linked,supplied,food:(supplied?yieldOf('food'):0)-Math.ceil(f.host.length/2),pay:supplied?yieldOf('pay'):0}
+  const catchOfDay=f.doctrine==='eel'&&linked.includes('marsh')?2:0
+  return {linked,supplied,food:(supplied?yieldOf('food')+catchOfDay:0)-Math.ceil(f.host.length/(f.doctrine==='baggage'?4:2)),
+    pay:supplied?Math.ceil(yieldOf('pay')/(f.doctrine==='smoke'?2:1)):0}
 }
 const seasons=[
   ['Still air','All companies fight at full strength.'],
@@ -93,7 +100,7 @@ function fresh(){
   return {started:false,at:'field',land:Object.fromEntries(ids.map(k=>[k,k==='field'?'ours':border.includes(k)?'free':'red'])),
     watch:1,food:12,pay:9,sky:0,threat:'',due:4,raids:0,stalls:0,wall:[],seal:[],evicted:[],signed:[],papers:[],spies:0,
     host:['pike','horse','bow'],wounds:{},xp:{},shape:'line',patterns:{},seen:[],fights:0,wins:0,
-    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[]}
+    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[],roll:roll.fresh(),doctrine:''}
 }
 function richest(f){
   // Nel reads the roads. Cutting a convoy counts more than rich soil.
@@ -108,6 +115,7 @@ function richest(f){
 function warn(c){
   const f=c.f
   f.threat=richest(f)||''
+  if(f.threat&&f.doctrine==='baggage'&&f.due>f.watch+1) f.due--
   if(f.threat) c.log('A crow brings a little lead model of '+name(f.threat)+' in its beak. The scouts expect an attack there on watch '+f.due+'.')
 }
 function account(c){
@@ -139,8 +147,8 @@ function openBattle(c,k,defence=false){
   const terrain=k==='keep'?gates[stage][1]:districts[k].terrain
   const base=k==='keep'?5+stage:far?5:4
   const ranks=['bow','horse','pike']
-  const remembered=Object.keys(f.patterns).sort((a,b)=>f.patterns[b]-f.patterns[a])[0]||''
-  const counter=f.seen.length?f.fights%3:-1
+  const remembered=f.doctrine==='smoke'?'':Object.keys(f.patterns).sort((a,b)=>f.patterns[b]-f.patterns[a])[0]||''
+  const counter=f.seen.length&&f.doctrine!=='flags'?f.fights%3:-1
   const troops=order.map((_,i)=>i===counter?counters[f.seen[i]]:ranks[(ids.indexOf(k)+i+f.raids)%3])
   const cut=roads(k).filter(a=>allied(f,a)).length>=2
   const forces=troops.map((arm,i)=>base+Number(i===1)+Number(arm==='horse'&&terrain==='plain')-Number(cut&&!defence))
@@ -207,19 +215,21 @@ function column(f){
     const skill=arm==='engineer'&&b.k==='keep'?3:arm==='singer'&&b.defence?2:0
     const escort=b.slots.some(a=>companies[a].arm==='singer')&&i===1?1:0
     const vet=Math.min(2,Math.floor((f.xp[key]||0)/2))
-    return power+edge+place+sky+skill+escort+vet+formations[f.shape][1][i]-(f.shape===b.remembered?2:0)
+    const rule=f.doctrine==='wire'?Number(b.defence)-Number(arm==='horse'):f.doctrine==='guard'?(b.defence?2:-1):Number(f.doctrine==='eel'&&kind==='water')
+    return power+edge+place+sky+skill+escort+vet+rule+formations[f.shape][1][i]-(f.shape===b.remembered?2:0)
   })
 }
-function odds(f,key){
+function odds(f,key,sel){
   const b=f.battle,[,bonus]=tactics[key],left=column(f)
-  const scores=left.map((v,i)=>v+bonus[i]+Number(f.sky===3&&key==='feint'&&i!==1)+Number(b.sapped&&i===1)*2)
-  const held=scores.map((s,i)=>s>b.forces[i]||(b.defence&&s===b.forces[i]))
+  const scores=left.map((v,i)=>v+bonus[i]+(sel?.mods[i]||0)+Number(f.sky===3&&key==='feint'&&i!==1)+Number(b.sapped&&i===1)*2)
+  const ties=b.defence||f.doctrine==='sword'&&f.shape!==b.remembered
+  const held=scores.map((s,i)=>s>b.forces[i]||(ties&&s===b.forces[i]))
   const won=held.filter(Boolean).length>=2
   const note=scores.map((s,i)=>s+(held[i]?'✓':'×')+b.forces[i]).join(' · ')
   return {won,held,note}
 }
 function resolve(c,key){
-  const f=c.f, b=f.battle, k=b.k, [, ,food,pay]=tactics[key],r=odds(f,key)
+  const f=c.f, b=f.battle, k=b.k, [, ,food,pay]=tactics[key],sel=command.chosen(c),r=odds(f,key,sel)
   f.food-=food+(k==='keep'?4:0)
   f.pay-=pay
   f.patterns[f.shape]=(f.patterns[f.shape]||0)+1
@@ -227,12 +237,15 @@ function resolve(c,key){
   f.fights++
   f.battle=null
   c.log(formations[f.shape][0]+' · '+tactics[key][0]+' · '+r.note+'.')
+  command.execute(c,b,r,sel)
   for(const [i,a] of b.slots.entries()){
     if(r.held[i]) f.xp[a]=(f.xp[a]||0)+1
     else{
       f.scars++
-      f.wounds[a]=b.defence?2:3
-      c.log('The '+companies[a].name+' break on the '+order[i]+'. Two watches to regroup.')
+      const covered=sel?.protectedLine===i||sel?.protectedLine===3
+      f.wounds[a]=(b.defence?2:3)-Number(covered)
+      c.log('The '+companies[a].name+' break on the '+order[i]+'. '+(covered?'Covered withdrawal. One watch to regroup.':'Two watches to regroup.'))
+      if(!covered) roll.lost(c,a,name(k),companies[a].name)
     }
   }
   if(r.won){
@@ -267,6 +280,8 @@ const bill=(pay,food)=>[pay&&pay+' silver',food&&food+' grain'].filter(Boolean).
 const lack=(f,pay=0,food=0)=>(f.pay<pay||f.food<food)?'Need '+bill(pay,food)+'.':''
 function battleActions(c,add){
   const f=c.f,b=f.battle
+  command.orderActions(c,add)
+  if(b.choosing) return
   if(b.slots.length<3){
     for(const k of ready(f)) if(!b.slots.includes(k)){
       const unit=companies[k]
@@ -279,8 +294,8 @@ function battleActions(c,add){
     }
   } else {
     for(const [k,[label,,food,pay]] of Object.entries(tactics)){
-      const r=odds(f,k)
-      add('strike'+k,label+' · '+(r.won?'win':'lose'),{group:'Give battle',hours:4,disabled:lack(f,pay,food+(b.k==='keep'?4:0)),
+      const r=odds(f,k,command.chosen(c))
+      add('strike'+k,label+' · '+(r.won?'win':'lose'),{group:'Give battle',hours:4,disabled:command.invalid(c)||lack(f,pay,food+(b.k==='keep'?4:0)),
         hint:r.note+'. '+(bill(pay,food)||'No extra stores')+'. Losing companies must regroup.'},()=>resolve(c,k))
     }
     if(!b.sapped && b.slots.includes('spade')) add('sap','Dig under the centre',{group:'Command',hours:0,disabled:lack(f,0,1),hint:'Spend 1 grain to add 2 centre strength this battle.'},()=>{
@@ -312,7 +327,7 @@ function battleScene(f){
     return lane+' · '+(k?companies[k].name+' '+values[i]:'open')+' vs '+b.troops[i]+' '+b.forces[i]+(b.counter===i?' (counter)':'')
   }).join('\n')
   const predicted=b.remembered?' Nel expects '+formations[b.remembered][0]+'. Matching it costs 2 on every front.':''
-  return (b.defence?'Defend ':'Take ')+(b.k==='keep'?gates[b.stage][0]+' (4 grain per assault)':name(b.k))+' · '+b.terrain+' · '+weather(f).join('. ')+' '+f.food+' grain, '+f.pay+' silver.\n\n'+fronts+'\n\n'+formations[f.shape][0]+' · '+formations[f.shape][1].map(delta).join(' / ')+'.'+predicted+' Win two fronts. Defender takes ties. Winning companies gain strength every other win, up to +2. Broken companies miss two watches.\n\nPikes beat horse, horse beat bows, bows beat pikes. Boats beat bows in any terrain. Engineers beat pikes. Singers beat horse and lift the centre. Pupils excel on the wings.'
+  return (b.defence?'Defend ':'Take ')+(b.k==='keep'?gates[b.stage][0]+' (4 grain per assault)':name(b.k))+' · '+b.terrain+' · '+weather(f).join('. ')+' '+f.food+' grain, '+f.pay+' silver.\n\n'+fronts+'\n\n'+formations[f.shape][0]+' · '+formations[f.shape][1].map(delta).join(' / ')+'.'+predicted+' Win two fronts. '+(b.defence||f.doctrine==='sword'&&f.shape!==b.remembered?'You':'They')+' take ties. Winning companies gain strength every other win, up to +2. Broken companies miss two watches.\n\nPikes beat horse, horse beat bows, bows beat pikes. Boats beat bows in any terrain. Engineers beat pikes. Singers beat horse and lift the centre. Pupils excel on the wings.'
 }
 const finishers={
   compact:['The Long Payday','The cart stops outside the Redoubt at noon. One by one the dead come out to take their pay. A little girl on a low wall tries to count them. She grows up and has a daughter before the last man passes, but the noon bell is still ringing. General Nel hands you a safe conduct with the names of three towns on it. “Now we have something to leave our children.”','The three towns now elect their own treasurer. Each winter the court sends a cart to ask her for a loan.'],
@@ -373,7 +388,8 @@ const drills={
 function recruits(c,add,spend){
   const f=c.f
   for(const [k,u] of Object.entries(companies)) if(!f.host.includes(k)){
-    const lock=u.from&&!allied(f,u.from)?'Hold '+name(u.from)+'.':
+    const boat=k==='raft'&&f.doctrine==='eel'&&deep.includes(f.at)
+    const lock=u.from&&!allied(f,u.from)&&!boat?'Hold '+name(u.from)+'.':
       k==='pupils'&&!c.done('lists:teacher')?'Train a second champion in the fencing yard off Brackenford Green.':
       k==='pale'&&!f.signed.length?'Obtain a red company’s signature.':''
     spend('hire'+k,'Recruit '+u.name,'Muster',u.cost,0,u.arm+' · base '+u.power+'. '+drills[k],()=>{
@@ -395,11 +411,15 @@ function council(c,add,spend){
     const d=districts[k]
     if(f.land[k]!=='free'||!roads(here).includes(k)) continue
     for(const kind of ['bargain','levy']){
+      if(kind==='levy'&&f.doctrine==='kin') continue
       const [label,pay,food,story]=d[kind],fair=kind==='bargain'
       spend(kind+k,label,'Treat with '+name(k),pay,food,d.ask+(fair?' Gain a seal and enter the town.':' Gain 4 silver. Forfeit this seal until you pay restitution.'),()=>{
         f.land[k]='ours'
         f.at=k
-        if(fair) f.seal.push(k)
+        if(fair){
+          f.seal.push(k)
+          if(f.doctrine==='kin') f.wall.push(k)
+        }
         else {
           f.evicted.push(k)
           f.pay=clamp(f.pay+4)
@@ -420,14 +440,15 @@ function council(c,add,spend){
     const d=districts[k]
     if(!f.signed.includes(k)){
       const [label,pay,food,story]=d.demand
-      spend('sign'+k,label,'Envoys · '+name(k),pay,food,'A company signs the compact and yields the district. Requires two town seals.',()=>{
+      const seals=f.doctrine==='kin'?1:2
+      spend('sign'+k,label,'Envoys · '+name(k),pay,food,'A company signs the compact and yields the district. Required seals · '+seals+'.',()=>{
         f.signed.push(k)
         f.land[k]='ours'
         c.xp('heart',1)
         c.log(story)
-      },f.seal.length<2?'Two seals needed.':'')
+      },f.seal.length<seals?'Need '+seals+' town seal(s).':'')
     }
-    if(!f.papers.includes(k)){
+    if(!f.papers.includes(k)&&f.doctrine!=='kin'){
       const [label,story]=d.spy
       const tax=allied(f,k)?0:Math.max(1,2+2*f.papers.length-f.spies-Math.floor(c.rank('guile')/2))
       spend('spy'+k,label,'Envoys · '+name(k),tax,1,'Collect one of three pieces of the false payday. Occupation removes the bribe.',()=>{
@@ -464,6 +485,7 @@ function fieldActions(c,add){
     ['','Field orders','March, attack, entrench or recover.'],
     ['talk','Council','Enter a free town by treaty or force. Send envoys, steal papers or settle the war.'],
     ['roster','Companies','Recruit, release and inspect companies.'],
+    ['parade','Parade ground','Set a standing order based on your skills, equipment and deeds.'],
     ['map','War map','Inspect roads and supplies.'],
     ['plan','Read the commission','Review the three routes to peace and the rules of supply.'],
   ]) if(f.menu!==k){
@@ -473,6 +495,7 @@ function fieldActions(c,add){
     })
   }
   if(f.menu==='talk'){council(c,add,spend);return}
+  if(f.menu==='parade'){parade.teach(c,add,spend);return}
   if(f.menu==='roster'){recruits(c,add,spend);return}
   if(f.menu) return
   for(const k of roads(here)){
@@ -495,13 +518,13 @@ function fieldActions(c,add){
     c.log('You slash the traces. The last wagon goes over in the water. By evening the colours are flying at Muster Field.')
   })
   if(here!=='field'&&!f.wall.includes(here)){
-    spend('fort','Raise earthworks','Field',f.host.includes('spade')?1:3,1,'Repel the next raid here, even while away.',()=>{
+    spend('fort','Raise earthworks','Field',f.doctrine==='wire'?0:f.host.includes('spade')?1:3,1,'Repel the next raid here, even while away.',()=>{
       f.wall.push(here)
       c.log('You pile the ditch spoil in wicker baskets. Children watch to see who will dig up the first old penny.')
     })
   }
   if(f.threat && f.stalls<2){
-    spend('delay','Plant false orders','Field',2+f.stalls*2,0,'Delay the attack by two watches. Twice per raid.',()=>{
+    spend('delay','Plant false orders','Field',(1+f.stalls)*(f.doctrine==='flags'?1:2),0,'Delay the attack by two watches. Twice per raid.',()=>{
       f.due+=2
       f.stalls++
       c.log('With immense dignity the baggage train begins to turn about. Nel is said to be asking her officers to spell their mothers’ names.')
@@ -538,6 +561,7 @@ function fieldScene(f){
   const alarm=f.threat?'Nel marches on '+name(f.threat)+' in '+(f.due-f.watch)+' watches. Defend in person, raise earthworks or cut her road.':'No attack reported.'
   const head=stats+'\n'+alarm+'\n\n'
   if(f.menu==='map') return head+map(f)
+  if(f.menu==='parade') return head+parade.short(f)+'\n\nTeaching a drill costs a watch. The army keeps it even if you change equipment.'
   if(f.menu==='plan') return head+
     'A watch is one field order, four hours. The campaign waits when you leave. Each connected district pays and feeds the army each watch. Each pair of companies eats one grain, rounded up. Stores hold 30 each. If cut off, you collect nothing. Hunger costs a company two watches.\n\n'+
     'Treat with the three near towns in council. Take their roads across the river. Nel attacks from the Redoubt through red districts. A raiding party will turn back if you close its road. Earthworks stop one attack.\n\n'+
@@ -556,26 +580,35 @@ function fieldScene(f){
 const enter=['go:green','go:market','go:quay','go:free','go:court','go:hostYard','host:accept']
 const play=line=>line.split(' ').map(k=>'host:'+k)
 const siege=play('talk bargainmill roster hirespade takesquare sendspade sendhorse sendpike strikeflank takekeep formhook sendpike sendspade sendbow strikehide takekeep sendpike sendspade sendhorse strikehide takekeep formwheel sendpike sendspade sendhorse sap strikehold')
+const leadSiege=siege.flatMap((k,i)=>k==='host:takekeep'?[k,'host:direct','host:orderlead'+siege.slice(0,i).filter(s=>s===k).length]:[k])
+const cases=play('filejon pot tax report1 filenon rut post report0 filecole grip strap report2 filerobin yarn ward report1')
 const graduates='bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt cup cut cut cut rest heave butt cut back butt dart back dart dart commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run'.split(' ').map(k=>'lists:'+k)
 export default {
   id:'host',title:'The war of the unpaid dead',
-  places:{hostYard:{name:'The king’s muster',links:['court'],desc:'A hundred horses stand with their heads in the shade of the colonnade. Beyond them a line of low hills, a river and the red flash of a signal mirror.'}},
+  needs:['lists'],
+  guide:{at:'court',text:'Accept the commission at the king’s muster, command the river crossings and settle two centuries of unpaid wages.'},
+  places:{
+    hostTent:{name:'The receiving tent',links:['hostYard'],desc:'The tent is a patchwork of old regimental flags. You can lie on your back here and read the names of sixty engagements in reverse.'},
+    hostYard:{name:'The king’s muster',links:['court'],desc:'A hundred horses stand with their heads in the shade of the colonnade. Beyond them a line of low hills, a river and the red flash of a signal mirror.'}},
   items:{
-    hostPennon:{name:'King’s pennon',desc:'A square of sun-faded blue. The corner has been chewed by several generations of warhorse.'},
-    hostDrum:{name:'Redoubt drum',desc:'Gives the distance to the nearest soldier in slow solemn beats.'},
-    hostPass:{name:'Three seals',desc:'Safe conduct through the territory of the free towns, for you and the dead of your household.'},
-    hostToken:{name:'Two-faced medal',desc:'The other face ages in reverse. It is currently about three hundred years old.'},
+    hostPennon:{name:'King’s pennon',tags:'cloth banner',slot:'back',value:8,traits:{speech:1,heart:1},desc:'A square of sun-faded blue. The corner has been chewed by several generations of warhorse.'},
+    hostDrum:{name:'Redoubt drum',tags:'instrument wood',slot:'offhand',value:32,traits:{blade:1,sight:2,might:1},desc:'Gives the distance to the nearest soldier in slow solemn beats.'},
+    hostPass:{name:'Three seals',tags:'document seal',slot:'charm',value:32,traits:{speech:2,heart:2},desc:'Safe conduct through the territory of the free towns, for you and the dead of your household.'},
+    hostToken:{name:'Two-faced medal',tags:'metal award',slot:'charm',value:25,traits:{vigor:6,lore:1},desc:'The other face ages in reverse. It is currently about three hundred years old.'},
+    hostBook:{name:'Field register',tags:'book paper',slot:'offhand',value:18,traits:{heart:1,lore:2},desc:'Names in pencil which even the rain has failed to wash away.'},
+    hostBaton:{name:'Marshal’s baton',tags:'clay award',slot:'offhand',value:30,traits:{blade:2,focus:2},desc:'An earthenware rod bound at both ends in gold wire. Easy to break.'},
   },
   init:fresh,
   scene(c){
     const f=c.f
+    if(c.at==='hostTent') return roll.scene(f)
     if(c.at==='court'&&f.end) return finishers[f.end][2]
     if(c.at!=='hostYard') return
     if(!f.started) return 'Nine thousand redcoats came back with the old roads. They hold the three crossings of the Orr. They ask for two hundred years of back pay. The king offers you a commission and a very short order. “Send them home.”'
     if(f.end) return finishers[f.end][0]+'. '+finishers[f.end][2]+'\n\n'+f.wins+' victories in '+f.fights+' battles. '+f.scars+' companies broken. '+f.aid.length+'/3 towns resettled.'
     if(f.won) return 'The Redoubt has fallen. General Nel is waiting for you to decide the fate of her men.'
-    if(f.battle) return battleScene(f)
-    return fieldScene(f)
+    if(f.battle) return [battleScene(f),command.note(c)].filter(Boolean).join('\n\n')
+    return fieldScene(f)+(f.doctrine&&f.menu!=='parade'?'\n\n'+parade.short(f):'')
   },
   journal(c){
     const f=c.f
@@ -585,6 +618,7 @@ export default {
     return 'King’s muster off the Last Court · watch '+f.watch+' · '+name(f.at)+'. '+(f.battle?'Battle at '+name(f.battle.k)+'.':f.threat?'Raid on '+name(f.threat)+' at watch '+f.due+'.':'Awaiting orders.')
   },
   actions(c,add){
+    if(c.at==='hostTent') return roll.actions(c,add)
     if(c.at!=='hostYard') return
     const f=c.f
     if(!f.started) add('accept','Take command',{hours:1,hint:'Lead three companies. Win by force, treaty or fraud. The campaign waits for your orders.'},()=>{
@@ -597,6 +631,11 @@ export default {
     else fieldActions(c,add)
   },
   tests:[
+    {name:'family deputations',steps:['go:green','bake','bake','bake','bake',enter.slice(1),'wear:hostPennon',play('parade teachkin talk bargainmill talk signsquare')],check:c=>c.f.signed.includes('square')&&c.f.seal.length===1&&c.f.wall.includes('mill')},
+    {name:'the stretchers',steps:[enter,'go:hostTent','host:jobletters','go:hostYard',play('talk bargainmill takesquare sendpike sendhorse sendbow direct orderchant strikehold')],check:c=>c.f.fights===1&&c.f.roll.missing.length===0&&c.f.scars>0},
+    {name:'marshal of the first rank',steps:[enter,leadSiege,'host:ward','wear:hostBaton'],check:c=>c.hp===11&&c.wears('hostBaton')&&c.done('host:marshal')},
+    {name:'the register',steps:[enter,play('talk bargainmarsh talk spylock talk bargainmill talk spysquare talk bargainhill talk spydig talk datenow'),'go:hostTent',cases],check:c=>c.has('hostBook')&&!c.f.roll.errors},
+    {name:'carry out the missing',steps:[enter,'go:hostTent','host:jobroad','go:hostYard',siege,'go:hostTent',play('missingbow trail')],check:c=>c.f.roll.recovered===1&&!c.f.wounds.bow},
     {name:'all three siege lines',steps:[enter,siege,'host:recall'],check:c=>c.f.wins===4&&c.has('hostDrum')&&c.done('host:recall')},
     {name:'the winter guard',steps:[enter,siege,'host:ward'],check:c=>c.done('host:ward')&&c.done('host:peace')},
     {name:'a day with no tomorrow',steps:[enter,play('talk bargainmarsh talk spylock talk bargainmill talk spysquare talk bargainhill talk spydig talk datenow')],check:c=>c.done('host:fraud')&&c.done('host:bloodless')},

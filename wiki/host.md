@@ -24,6 +24,21 @@ General Nel looks for a road whose loss will hurt your supply line. The warning 
 
 An undefended district falls. Muster Field can lose stores but stays yours. An attack that cuts Nel’s route can cancel a raid just as it's about to hit.
 
+## Standing orders
+
+Visit the parade ground. Teaching one drill costs a silver and a watch. The army keeps it when you change gear. You can end it for free. Check the drill hints for alternate qualifications from equipment, deeds and the receiving tent.
+
+| Drill | Example qualification | Effect |
+| --- | --- | --- |
+| Pack train | Haul 2 | Four companies per grain. Less warning before raids |
+| Shield drills | Guard 2 | +2 defending, −1 attacking |
+| Loose files | Blade 3 | Take ties when attacking unless Nel predicts your formation |
+| Low fires | Guile 3 | Remove Nel’s formation prediction. Halve silver income |
+| Wire entanglements | Craft 3 | No silver for earthworks. +1 defending, horse lose 1 |
+| Family deputations | Heart 3 | One seal for a red signature. Bargains fortify towns. No evictions or spy work |
+| Flag code | Lore 3 | Stop Nel countering your previous deployment. Halve the cost of delays |
+| River patrol | Wild 3 | +1 on water, extra food from Lark Marsh, hire boats at any far crossing |
+
 ## Battle
 
 Deploy one company on each of three fronts. Hold two to win. The defender wins ties on individual fronts. The final tactic previews all three results. **Stand down** cancels an offensive without advancing the watch. Abandoning a defence gives up the district.
@@ -33,9 +48,19 @@ Deploy one company on each of three fronts. Hold two to win. The defender wins t
 - Nel counters one of the arms in your last deployment and penalises your most-used formation by two on every front. Look at her prediction before deploying.
 - Two friendly approaches weaken an enemy garrison. The Redoubt has three siege stages. Each additional crossing held bypasses one. Each assault there costs four grain beyond your chosen tactic.
 
+**Personal orders** last one battle. Pick one before giving battle. The tactic preview includes the order. Blade 1 lets you lead a front yourself. Blade 3, 5, 7 and 9 unlock the rearguard, breach, cutting the standards and vanguard. These cost health when the battle occurs. Guard reduces that risk. Win with three distinct front-line orders to earn the Marshal’s baton.
+
+Other skills unlock staff orders without personal harm. The receiving tent has three service jobs that qualify you for orders even with little experience. Reading letters gives Call the roll, which covers every retreat.
+
+## The receiving tent
+
+When a company breaks without cover, a party goes missing. Take a posting in the tent to learn a staff order or search for the missing. A successful search restores that company's readiness immediately. You can still bring people home after peace.
+
+Four claims open over the first six watches. Find at least two clues in each file, then sign a finding. Mistakes go in the amendment book. You can try again. Resolve every claim and clear the missing list to receive the Field register.
+
 ## Connections
 
-Train a second champion in [the fencing yard](lists.md) to recruit Six Boards for free. They excel on either wing. Equip a sabre from [Stoke](fire.md) for extra coin and blade practice in battle.
+Train a second champion in [the fencing yard](lists.md) to recruit Six Boards for free. They excel on either wing. Service at Orchard Steps qualifies you for shield drills. A joint lease qualifies you for family deputations. Equip a sabre from [Stoke](fire.md) for extra coin and blade practice in battle. Rebuilding Ada’s bridge unlocks wire entanglements.
 
 ## Spoilers
 
@@ -46,3 +71,7 @@ Train a second champion in [the fencing yard](lists.md) to recruit Six Boards fo
 **Victory.** Take the ninth gate to receive the Redoubt drum. A direct route runs from Flour Hall to Penny Square. Recruit the White Aprons first. They have extra strength at the Redoubt and can undermine its centre. Choose permanently between making the dead a winter guard and burning the roll to discharge them.
 
 Except for the false payday, settlement pays fifteen coins. Any settlement opens three homecomings at the muster. Bring a wood, a rope, two bread and two ore for all three and the Two-faced medal.
+
+### The four files
+
+Two different men use the name Jon Reed. Non Pike is in the southern sick house. The officer hit Jan Cole first. Robin Harrow was one messenger who made seven trips.
