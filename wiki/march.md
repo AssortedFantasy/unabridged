@@ -58,7 +58,9 @@ Get the roster at D7 or D4. Open refuges at B6, D4 or F5. Signal from B2 to spee
 
 ### White Miles
 
-Collect six cattle at A4. Thirst 10 or panic 8 costs one head. Water them at wells, share your flasks and settle them with a tune. The herd can wait while you scout. Reach G4 to sell for four coin per head plus curd, or visit two wells on the way and keep at least four cattle to secure permanent refuges at all the wells. Either outcome earns a **Drover’s horn**.
+Collect six cattle at A4. Thirst 10 or panic 8 costs one head. Check the walking hints for the herd’s next thirst and panic, including any drift. A risky leg says **Lose one head**. Water them at wells, share your flasks and settle them with a tune. Check the route again after singing, as night can bring drift.
+
+The herd can wait while you scout. If you leave the sheet, find the cattle at the square shown in the road book and choose **Start moving the drove**. Reach G4 to sell for four coin per head plus curd, or visit two wells on the way and keep at least four cattle to secure permanent refuges at all the wells. Either outcome earns a **Drover’s horn**.
 
 ### The committee
 

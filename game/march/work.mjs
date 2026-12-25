@@ -44,7 +44,7 @@ const guideGrass=f=>{
   if (f.chalk) return f.chalk==='road'?'There are watering rights along the road.':'See the cattle buyer at G4.'
   if (!f.herd) return 'Meet the drovers at A4.'
   const h=f.herd
-  return 'Drove at '+h.id+' · '+h.size+' head · thirst '+h.thirst+'/10 · panic '+h.panic+'/8 · '+(h.follow?'following.':'waiting.')+' Reach G4. Wells at A5, D2, F3 and F7.'
+  return 'Drove at '+h.id+' · '+h.size+' head · thirst '+h.thirst+'/10 · panic '+h.panic+'/8 · '+(h.follow?'following.':'waiting.')+' Reach G4. Wells at A5, D2, F3 and F7. Visited · '+(h.visits.join(', ')||'none')+'.'
 }
 export const objectives=f=>[guideHome(f),guideSea(f),guideSnow(f),guideGrass(f)]
 export function localStory(c) {
@@ -294,25 +294,42 @@ function scattered(c) {
     c.log('The last little cow breaks away at a trot. A new drove will come together at the weighing tree, A4.')
   } else c.log('A steer takes fright and runs for the hills. The others bunch together and come back to the sound of your voice.')
 }
-export function travelled(c,old) {
-  const f=c.f,t=f.walk,w=local(c)
-  if (t.i===0&&f.rescue?.carry) {
+// Resolve from departure conditions and the actual destination after drift.
+// Use the same numbers in the walking menu and when the party arrives.
+export function companions(c,dest) {
+  const f=c.f,t=f.walk,h=f.herd
+  if(t.i===0&&f.rescue?.carry) {
+    const w=local(c)
+    const warm=clamp(f.rescue.warm-1-Number((w.wet||w.frost)&&!c.has('marchBlanket')),10)
+    return {warm,hint:'Blanket warmth '+warm+'/10',warning:warm?'':'Stop to warm Len'}
+  }
+  if(t.i!==3||!h?.follow||h.id!==t.id) return
+  const l=land(3,dest),w=local(c)
+  const thirst=l==='w'?0:h.thirst+1+Number(daylight(c.hour)&&['a','d'].includes(l))+Number(w.heat)
+  let panic=clamp(h.panic+(l==='b'?3:l==='d'||w.storm?2:1)-Number(c.rank('heart')>=4)-Number(c.wears('marchHorn')),8)
+  if(l==='w'||l==='s') panic=clamp(panic-2)
+  const well=l==='w'&&!h.visits.includes(dest)
+  const warning=panic>=8||thirst>=10?'Lose one head':''
+  return {thirst,panic,well,warning,hint:'Drove · thirst '+thirst+'/10, panic '+panic+'/8'+(well?' · new well':'')}
+}
+export function travelled(c,party) {
+  if(!party) return
+  const f=c.f,t=f.walk
+  if (t.i===0) {
     const r=f.rescue
     r.at=t.id
-    r.warm=clamp(r.warm-1-Number((w.wet||w.frost)&&!c.has('marchBlanket')),10)
+    r.warm=party.warm
     if (!r.warm) {
       r.slow=true;r.carry=false;r.warm=3;t.load=0
       c.log('The litter begins to shake between your hands. The road party makes you stop while they warm Len up. You can lift him again here.')
     }
+    return
   }
-  if (t.i!==3 || !f.herd || f.herd.id!==old || !f.herd.follow) return
-  const h=f.herd,l=land(3,t.id),day=daylight(c.hour)
+  const h=f.herd
   h.id=t.id
-  h.thirst+=1+Number(day&&['a','d'].includes(l))+Number(w.heat)
-  h.panic=clamp(h.panic+(l==='b'?3:l==='d'||w.storm?2:1)-Number(c.rank('heart')>=4)-Number(c.wears('marchHorn')),8)
-  if (l==='w') {h.thirst=0;h.panic=clamp(h.panic-2)}
-  if (l==='s') h.panic=clamp(h.panic-2)
-  if (l==='w'&&!h.visits.includes(t.id)) h.visits.push(t.id)
+  h.thirst=party.thirst
+  h.panic=party.panic
+  if(party.well) h.visits.push(t.id)
   scattered(c)
 }
 function grass(c,add,id) {

@@ -3,7 +3,7 @@ import {
   dryFlat,bank,highTide,directions,ground,camp,clamp,atGate,supplies,
 } from './fields.mjs'
 import {button,nav} from './kit.mjs'
-import {fieldEvent,travelled,localStory} from './work.mjs'
+import {fieldEvent,companions,travelled,localStory} from './work.mjs'
 import {room} from './life.mjs'
 
 const scenery={
@@ -136,10 +136,11 @@ export function route(c,dir) {
   const hurt=Math.max(0,pain-guard)
   const hint=[known(f,i,dest)?name(i,dest):t.name,wet&&'+'+wet+' wet',bruise&&'+'+bruise+' strain',cold&&'+'+cold+' chill',water&&'−'+water+' water',
     hurt&&'−'+hurt+' health',improved&&'improved road',lose&&sideways&&'Drift to '+dest+'. Survey first to stay on course.'].filter(Boolean).join(' · ')
-  return {dest,aim,hint,hours:Math.max(1,h),wet,bruise,pain,cold,water}
+  const party=companions(c,dest)
+  return {dest,aim,hint:party?hint+' · '+party.hint:hint,party,hours:Math.max(1,h),wet,bruise,pain,cold,water}
 }
 function arrive(c,q) {
-  const f=c.f,b=f.body,t=f.walk,old=t.id
+  const f=c.f,b=f.body,t=f.walk
   t.id=q.dest
   b.wet=clamp(b.wet+q.wet)
   b.chill=clamp(b.chill+q.cold)
@@ -150,7 +151,7 @@ function arrive(c,q) {
   f.hunt=null
   c.log((q.dest===q.aim?'You make ':'The country tilts under you. You come out at ')+q.dest+' · '+name(t.i,q.dest)+'.')
   observe(c)
-  travelled(c,old)
+  travelled(c,q.party)
 }
 export function exits(c,add) {
   for (const [i,id] of atGate(c.at)) {
@@ -173,6 +174,10 @@ export function returnFrom(c,to) {
     f.rescue.at=t.id
     c.log('You ease the patient down into the waiting arms of the road party. Pick up the litter here when you come back.')
   }
+  if(t.i===3&&f.herd?.follow) {
+    f.herd.follow=false
+    c.log('A rider circles the drove at '+f.herd.id+'. Return there and start moving the drove when you are ready.')
+  }
   f.walk=null
   f.bearing=false
   f.hunt=null
@@ -188,7 +193,7 @@ export function path(c,add) {
   for (const [dir,[label]] of directions.entries()) {
     const q=route(c,dir)
     if (!q) continue
-    button(add,'step'+label,label+' to '+q.aim,q.hint,()=>arrive(c,q),{hours:q.hours,group:'Walk'})
+    button(add,'step'+label,label+' to '+q.aim+(q.party?.warning?' · '+q.party.warning:''),q.hint,()=>arrive(c,q),{hours:q.hours,group:'Walk'})
   }
   nav(c,add,'chart','Read field map','Gates, terrain and landmarks.','Walk')
   button(add,'survey','Survey the ground','See two miles around, three with Lore 3 or Sight 2. Prevent drift and reduce injury next leg.',()=>{
