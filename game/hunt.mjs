@@ -1,0 +1,196 @@
+// Exports huntLodge off pass. huntHorn, huntShell, huntSinew, huntGall, huntGold,
+// huntSalt and huntMilk. Milestones hunt:first, hunt:cradle, hunt:crown<country>.
+import {beasts,countries} from './hunt/beasts.mjs'
+import {arms,coats,packs,stock,stockItems,armory,ranges,rank} from './hunt/arms.mjs'
+import {count,seen,census,danger,change,season,settlement,density,roles,tend} from './hunt/land.mjs'
+import {traits,begin,fightScene,fight} from './hunt/fight.mjs'
+
+const lodge='huntLodge'
+const places={
+  [lodge]:{name:'The Long Kennel',links:['pass'],
+    desc:'Wet wool, black tea and five enormous fireplaces. An old woman with a boar spear is shoeing a three-legged dog. Over the lintel someone has written “Bring the other hunters home.”'}
+}
+for(const land of Object.values(countries))places[land.place]={name:land.name,links:[],desc:land.desc}
+
+const meals={
+  cold:['Cold lunch',{},'No cost.'],
+  honey:['Honeycomb',{bread:1},'One extra breath.'],
+  soup:['Onion soup',{herb:1},'Three extra beats before escape.'],
+  pepper:['Peppered fish',{fish:1},'One extra power on hits.'],
+  broth:['Bone broth',{salt:1},'One extra block with Hold guard.']
+}
+const menu=(f,page)=>{f.page=page}
+const field=h=>countries[beasts[h.id].home]
+function camp(c) {
+  const f=c.f
+  return arms[f.weapon].name+' '+rank(f)+' · '+coats[f.coat][0]+' · '+packs[f.pack][0]+' · '+meals[f.meal][0]+
+    '. '+seen(f)+' species. Next census in '+(3-f.wins%3)+' hunts.'
+}
+function charge(f) {
+  const cost={...packs[f.pack][1]}
+  for(const [k,n] of Object.entries(meals[f.meal][1]))cost[k]=(cost[k]||0)+n
+  return cost
+}
+function page(c) {
+  const f=c.f,b=beasts[f.writ],land=countries[f.land]
+  switch(f.page){
+    case 'ranges': return 'Ulla has coloured the ranges by the number of coffins needed in a hard year. Start on the common. Two local species bring out the crown.'
+    case 'list': return land.desc+' '+land.hazard+' '+census(f,land.id)+'.'
+    case 'census': return census(f,land.id)+'. Stocks run from 0 to 4. Scarce food or abundant predators reduce a stock. Abundant food or scarce predators help it grow. Absent stocks need reintroduction.'+
+      (f.rangers[land.id]?' Your keeper watches '+beasts[f.rangers[land.id]].name+'.':'')
+    case 'prep': return b.name+' · '+(b.hp+danger(f,b.id)*3)+' life. '+b.report+' '+traits[b.trait]+'\n\n'+
+      land.hazard+' '+packs[f.pack][2]+' '+meals[f.meal][2]+' Provisions spent on departure.'
+    case 'arms':return arms[f.weapon].moves.slice(0,rank(f)).map(([name,zones,,, ,note])=>name+' ('+[...zones].map(i=>ranges[i]).join(', ')+'). '+note).join(' ')+
+      (rank(f)===3?' '+arms[f.weapon].master:'')+' '+coats[f.coat][2]+
+      '\n\nGrazers give horn, diggers scale, hunters gut, thieves gall and crowns marrow. Forge with the first share, ore for the second technique and iron for mastery.'
+    case 'book':return 'The hide goes here, the head there, the names of your friends along the bottom. The page on how to be afraid has worn clean through.'
+    default:return f.wins?'Ulla noses through the day’s reports. “Choose your trouble.”':'“I’m Ulla. Coin for a clean kill or a safe capture. Better still if you can teach them to live here.” Start with the plough sow on Harebell Common.'
+  }
+}
+function scene(c) {
+  const f=c.f,h=f.h
+  if(c.at===lodge)return camp(c)+'\n\n'+page(c)
+  if(!h||c.at!==field(h).place)return
+  if(h.phase==='fight')return fightScene(c)
+  const b=beasts[h.id]
+  if(h.phase==='take')return b.name+' · '+(h.live?'asleep':'dead')+'. '+b.anatomy.map((p,i)=>p.name+(h.parts[i]?' intact':' broken')).join(', ')+'.'
+  return b.report+'\n\n'+(h.stage<2?(h.stage?'Which feeding sign?':'Which trail?')+' A good pick buys one more beat in the fight. A mistake costs 2 health.':'Choose your opening distance. Close → reach → far. The beast attacks after you each beat. Dodge or fully block its attacks to read it for live capture, or aim for the body to kill it.')+
+    ' '+field(h).hazard+' Time left '+(h.until-c.hour)+' hours. Rest loses the trail.'
+}
+function flee(c,text) {
+  c.log(text+' The kennel dogs lead you back to Ulla.')
+  c.f.h=null;c.move(lodge)
+}
+function start(c) {
+  const f=c.f,b=beasts[f.writ],pack=countries[b.home].pack
+  f.h={id:b.id,phase:'trail',stage:0,clues:0,hide:false,danger:danger(f,b.id),herd:pack.some(id=>id!==b.id&&count(f,id)>=3),
+    until:c.hour+10,order:[c.rand(3),c.rand(3)],marked:false}
+  c.move(field(f.h).place)
+  c.log('You wrap your provisions in a sheet of yesterday’s news and set off. '+b.report)
+}
+function finish(c,live) {
+  const f=c.f,h=f.h
+  h.phase='take';h.live=live
+  if(!live)change(f,h.id,-1)
+  c.xp(live?'heart':'blade',3)
+  c.log(live?'You throw the weighted net on the intake of a breath. It settles like a blanket. The heartbeat under your palm slows.':
+    'A last breath blows the dust out of the grass. The dogs gather round you without a sound.')
+}
+function done(c,key) {
+  const f=c.f,h=f.h,b=beasts[h.id],first=!f.records[b.id],pay=4+b.slot+h.danger*2+(first?3:0)
+  const record=f.records[b.id]??={dead:0,live:0,free:0,best:99}
+  record[h.live?'live':'dead']++
+  if(key==='free')record.free++
+  record.best=Math.min(record.best,h.beat+Number(!h.live))
+  f.wins++;c.give('coin',pay); c.xp('wild',2)
+  c.mark('first','Earned the Long Kennel’s first share')
+  if(h.live)c.mark('cradle','Brought a great beast in alive')
+  if(b.slot===4)c.mark('crown'+b.home,'Answered the writ for '+b.name)
+  c.move(lodge); f.h=null; f.page='list'; f.pack='kit'; f.meal='cold'
+  c.log('Ulla pays you '+pay+' coin. “Write the last part down while it still hurts.”')
+  if(f.wins%3===0)season(c)
+}
+function stalk(c,add) {
+  const f=c.f,h=f.h,land=field(h),b=beasts[h.id]
+  if(h.stage<2){
+    const j=h.stage
+    for(let i=0;i<3;i++){
+      const off=(i+3-h.order[j])%3
+      const other=beasts[land.pack[(b.slot+off*(j+1))%5]]
+      add('trail'+i,other.signs[j],{group:'Read the ground',hint:h.marked||c.rank('wild')>=6?other.name:''},()=>{
+        h.stage++;h.marked=false
+        if(!off){h.clues++; c.xp('wild'); c.log('A little farther on you find another just like it. You are gaining.')}
+        else {c.hurt(2); c.log(other.name+' saw you first. You lose 2 health getting clear. The dogs pick up the scent again.')}
+      })
+    }
+    if(!h.marked)add('study','Consult the hound',{hours:c.rank('lore')>=3?0:1,hint:'Identify each sign.'},()=>{
+      h.marked=true;c.log('Nip sniffs each mark and points a brown nose at the right entry in the book.')
+    })
+  }else{
+    if(!h.hide)add('blind',land.ambush,{cost:h.clues===2||c.rank('guile')>=3?{}:{wood:1},hours:2,hint:'Stun the beast for the first beat.'},()=>{
+      h.hide=true;c.log('You settle into cover and let the little birds get used to you.')
+    })
+    for(const [i,r] of ranges.entries())add('open'+i,'Engage · '+r,{hours:0,group:'Approach',hint:'Waiting or resting during a fight loses the beast.'},()=>{
+      h.pos=i;begin(c,h)
+    })
+  }
+}
+function out(c,add) {
+  const h=c.f.h
+  if(!h||field(h).place!==c.at)return
+  if(h.phase==='take'){settlement(c,add,done);return}
+  if(h.phase==='trail')stalk(c,add)
+  else fight(c,add,finish,flee)
+  add('flee','Withdraw to the lodge',{group:'Retreat',hours:1,hint:'Forfeit provisions and pay.'},()=>flee(c,'You give the long whistle.'))
+}
+const lessons={
+  feet:['Drawing a beast','You start each beat at one of three distances. Read what the next sweep will cover. A step changes distance by one and usually restores breath. Rolling crosses two distances but costs breath. If you do neither, consider blocking.'],
+  steel:['Where to hit','Body hits cost the beast full life. Hit a part to wound it and deal half the life damage. A broken part wastes the beast’s turn whenever it would strike with it, even on the very beat it breaks. Stuns also spend a beat of the rotation.'],
+  tag:['Using the cradle','You know enough to throw the net when you have read both parts and filled the readings tally. To read, make a live attack miss or block all its damage. Even a body attack counts towards the tally. A decoy saves time. Release gets you milk and one forge share.'],
+  field:['Making a living','Read the report before following prints or feeding signs. If you get both right, build a free blind. Pack supplies cost goods each hunt. Gear is yours forever. Rest here before a writ. A hunt lost in the field costs its preparations.'],
+  land:['Looking after the range','Culling abundant animals keeps them from eating up the country. More than two means a tougher hunt and more pay. At zero a species stays away until the nursery or a keeper brings it back. Every third writ changes the stocks together.']
+}
+function house(c,add) {
+  const f=c.f
+  function open(id,label,next,fn=()=>{},hint='',disabled='',group='Kennel'){
+    add(id,label,{group,hours:0,hint,disabled},()=>{menu(f,next);fn();c.log(label+'.')})
+  }
+  if(f.page==='home'){
+    open('board','Read the writs','ranges')
+    open('arms','Fit weapons and coats','arms')
+    open('book','Read the hunters’ manual','book')
+    if(f.wins)add('trade','Buy ore and iron',{cost:{coin:9},hours:1,hint:'One ore, one iron.'},()=>{
+      c.give('ore');c.give('iron');c.log('Ulla gives you the bag from the Delve, still warm from the mule’s back.')
+    })
+  }
+  if(f.page==='ranges')for(const land of Object.values(countries))
+    open('range'+land.id,land.name,'list',()=>{f.land=land.id},census(f,land.id),seen(f)<land.need?'Record '+land.need+' species':'','Writs')
+  if(f.page==='list'){
+    const land=countries[f.land],k=land.pack.filter(id=>f.records[id]).length
+    for(const id of land.pack){
+      const b=beasts[id],r=f.records[id],n=count(f,id)
+      open('writ'+id,b.name+' · '+roles[b.slot]+' · '+density[n],'prep',()=>{f.writ=id},
+        c.item(stock[b.slot]).name+'. '+(r?'Taken alive '+r.live+', killed '+r.dead+', best '+r.best+' beats. ':'' )+b.report,
+        !n?'Raise stock at the nursery':b.slot===4&&k<2?'Record two local species':'','Writs')
+      if(r?.free)add('notes'+id,'Read about '+b.name,{hours:0,group:'Field notes'},()=>c.log(b.release))
+    }
+    open('census','Manage stocks','census')
+    open('board','Change range','ranges')
+  }
+  if(f.page==='census'){tend(c,add,f.land);open('back','Back to writs','list')}
+  if(f.page==='prep'){
+    add('start','Leave on the hunt',{cost:charge(f),hours:1,hint:'Provisions apply to one hunt. Return here to change them after a retreat.'},()=>start(c))
+    open('back','Change quarry','list')
+    for(const [kind,table,group] of [['pack',packs,'Pack'],['meal',meals,'Kitchen']])
+      for(const [id,[name,cost,hint]]of Object.entries(table))if(id!==f[kind])
+        open(kind+id,name+(Object.keys(cost).length?' · '+Object.keys(cost).join(', '):' · free'),'prep',()=>{f[kind]=id},hint,'',group)
+  }
+  if(f.page==='arms')armory(c,add)
+  if(f.page==='book')for(const [id,[name,text]]of Object.entries(lessons))add('read'+id,name,{hours:0},()=>c.log(text))
+  if(f.page!=='home')open('home','Back to Ulla','home')
+}
+const tests=[
+  {name:'The first iron point',steps:['go:green','go:market','go:pass','go:huntLodge','hunt:board','hunt:rangeFold','hunt:writsow','hunt:start',
+    ...[0,1].map(i=>c=>'hunt:trail'+c.f.h.order[i]),'hunt:blind','hunt:open1','hunt:strike0','hunt:strike0','hunt:butcher'],
+    check:c=>c.has('huntHorn',3)&&c.done('hunt:first')}
+]
+export default {
+  id:'hunt',title:'The Long Kennel',places,items:stockItems,
+  init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
+    records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false}),
+  scene,
+  actions(c,add){if(c.at===lodge)house(c,add);else if(c.f.h)out(c,add)},
+  tick(c,from,to){
+    const h=c.f.h
+    if(!h)return
+    if(c.at!==field(h).place){c.f.h=null;return}
+    if(h.phase==='fight'||(h.phase==='trail'&&to>=h.until))flee(c,'Time closes the track.')
+  },
+  defeat(c){c.f.h=null},
+  journal(c){
+    const f=c.f
+    if(f.h)return beasts[f.h.id].name+' · '+({trail:'Follow tracks and feeding signs.',fight:'Read both parts for capture, or strike to kill.',take:'Choose the guild share.'})[f.h.phase]
+    if(f.wins)return 'Long Kennel off the High Drovers’ Road. '+seen(f)+' species recorded.'
+  },
+  tests
+}
