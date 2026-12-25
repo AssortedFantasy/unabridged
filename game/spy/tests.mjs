@@ -9,13 +9,25 @@ const duty=[start,turn('@spyDesk post4 pick1 dotake'),round,turn('post1 pick1 do
 const oll=[start,turn('@spyKitchen stove guest0 travel stew @spyWash @spire @free talk @quay papers promise @market @green talk')]
 const back=turn('@free @spire @spyWash @spyKitchen')
 const shop=turn('@green @market')
+const twoFees=[oll,turn('@market @quay'),back,turn('guest1 travel stew @spyWash @spire @ink quiet @still quiet refuse @court @free @quay @coast papers @quay'),
+ back,turn('guest2 sellGuest guest3 sellGuest')]
+const wagePage=[shop,'buy:rope',turn('@heistDen @heistRow'),'heist:bench0','heist:sign','heist:hear',
+ turn('@heistDen @market @quay'),'heist:fast0',turn('@market @heistDen @heistRow'),'heist:stand','go:heistYard',
+ 'shift claim1 read strike claim0 payout claim2 payout claim3 payout close'.split(' ').map(k=>'heist:'+k)]
 export const tests=[
+ {name:'The name on the wage page',steps:[wagePage,turn('@heistRow @heistDen @market @quay @free @spire @spyWash bell @spyKitchen stove guest1 sellGuest @spyWash @spire @free @quay @coast tally')],
+   check:c=>c.f.route.sold[1]==='tally'&&!c.has('heistPage')&&c.f.sides[1].rep===0&&c.done('spy:taken1')},
  {name:'Open the cells after the vans come in',steps:[start,turn('@spire @free copy3 copy3 @spire @spyWash staff agent1 hard @spyDesk post3 pick1 dotake map post0 pick0 dorescue'),round],
    check:c=>c.done('spy:cells')&&c.f.people[1].held===-1&&c.f.success===1&&c.f.report.some(line=>line.includes('Arrested by White'))},
  {name:'Empty cells and empty streets',steps:[start,turn('@spyDesk post4 pick0 dorescue pick1 dotail'),round],
    check:c=>!c.f.success&&!c.f.board[4].work&&c.f.people[0].stress===1&&c.f.people[1].stress===1},
  {name:'Oll gets a pair of shoes',steps:oll,check:c=>c.done('spy:arrived0')&&c.done('spy:list')},
- {name:'a kitchen with a future',steps:[oll,turn('@market @quay'),back,turn('guest1 travel stew @spyWash @spire @ink quiet @still quiet refuse @court @free @quay @coast papers @quay'),back,turn('guest2 sellGuest guest3 sellGuest welcome'),'wear:spyStove'],check:c=>c.done('spy:welcome')&&c.done('spy:reward')&&c.wears('spyStove')},
+ {name:'a kitchen with a future',steps:[twoFees,turn('repay2 repay3 welcome'),'wear:spyStove'],
+   check:c=>c.done('spy:welcome')&&c.done('spy:reward')&&c.wears('spyStove')&&c.count('coin')===22},
+ {name:'The little flat key',steps:[twoFees,turn('handOver @spyWash @spyDesk post1 pick1 dotake'),round],
+   check:c=>c.done('spy:independent')&&c.done('spy:welcome')&&!c.has('spyStove')&&c.f.people[1].stress===2&&c.f.route.past.length===3},
+ {name:'A name against a weight',steps:[twoFees,turn('repay2 @spyWash @spire copy0 @free @vine unseal3 @free @spire @spyWash @spyKitchen welcome')],
+   check:c=>c.f.route.sold[3]==='file'&&c.f.sides[0].files===0&&c.f.sides[0].rep===-2&&c.has('spyStove')&&c.done('spy:taken3')},
  {name:'preparing the map',steps:[shop,'buy:wood',turn('@quay @free @spire @spyWash bell @spyDesk post0 prepescort pick1 dotail'),round],check:c=>c.done('spy:tail')&&c.f.people[1].stress===1&&c.f.support===null},
  {name:'the names travel first',steps:[oll,turn('@market @quay @free @court @barHall'),'bar:join','go:barPay','bar:petition','bar:rule2','bar:rule3'],check:c=>c.state.flags.bar.civil.claim[2]===2},
  {name:'the child and the crossing',steps:[start,leak,dance,wire,accord,'spy:share'],check:c=>c.done('spy:choir')&&c.has('spyBlue')},

@@ -5,7 +5,7 @@ import {ally,grudge,tools,study,fingers,influence,hasItem,first,company} from '.
 import {posts,powers,postAt,raise,strain,fits,cool,flare} from './world.mjs'
 import {files,spend} from './social.mjs'
 export const kitchen='spyKitchen'
-export const passage=()=>({open:false,guest:-1,trip:null,result:['','','',''],read:[],hid:[],past:[],after:'',reward:0,readLetter:false})
+export const passage=()=>({open:false,guest:-1,trip:null,result:['','','',''],read:[],sold:{},past:[],after:'',reward:0})
 const stories=[
  {
    name:'Oll Merrow',title:'A missing docker',home:'green',threat:0,
@@ -85,6 +85,45 @@ const path=c=>{
 }
 const stat=c=>state(c).result
 const arrivals=c=>stat(c).filter(a=>a==='free').length
+// The kitchen distinguishes a failed escort from a room number sold.
+// Repayment never frees a captive or removes the spy:reward entry.
+const unpaid=x=>stories.flatMap((_,i)=>x.sold[i]==='due'?[i]:[])
+const answers=[
+ ['Ada has the rent. She goes up to the prison on Wednesday with a pair of good shoes and comes back in the evening wearing them over her own.',
+  'Use the night register to open the visiting stair',
+  'Ada reads the register twice. “He’s been paying the rent on that room since before I married.” She takes the paper round to the wives of the other prisoners. On Wednesday they all go up together.'],
+ ['The money buys the examiner’s daughter a passage to the coast. The undertaker has to look her in the face when he signs for her mother’s effects.',
+  'Match the false certificates to the fleet muster',
+  'On the first sheet alone a widow picks out two men who came into her shop yesterday. One comes in again while you are there. “You can keep your change,” she tells him. “Just sign this.”'],
+ ['The drainage shift puts the bounty into a tin with a slot in the lid. The next time a man comes for a debt, they have enough to send him away.',
+  'Trace the collectors through the shift lists',
+  'There are four men drawing wages who haven’t been underground in years. The miners make a little book of their signatures. A boy with a bicycle gets to the next house before the collectors do.'],
+ ['The women at the parish house buy a scale of their own. On the next weighing day they set it on the pavement by the door and call out both figures.',
+  'Find the child’s entry in the roof census',
+  'Saye’s sister lays a strip of blanket across the list. The little figure in the margin is the weight of the child the day she last held him. For the first time the clerk accepts a parcel of clothes.']
+]
+function account(c,add){
+ const f=c.f,x=state(c),group='The kitchen fund'
+ if(!x.reward||x.after)return
+ for(const i of unpaid(x)){
+   const s=stories[i],k=s.threat,office=powers[k].short,[paid,title,work]=answers[i]
+   const finish=(how,line)=>{
+     x.sold[i]=how
+     c.log(line+' The kitchen has the receipt. The room number is still in the recovery book.')
+   }
+   if(c.at===kitchen)add('repay'+i,'Return the fee for '+s.name,{group,cost:{coin:15},
+     hint:'Help the household. Or bring a '+office+' file to '+c.place(s.home).name+' and lose 2 standing there.'},()=>finish('paid',paid))
+   if(c.at!==s.home)continue
+   add('unseal'+i,title,{group,hours:3,hint:'Settle the kitchen claim for '+s.name+'. Give up a '+office+' file and 2 standing with that service.',
+     disabled:f.sides[k].files?'':'Collect a '+office+' file first.'},()=>{
+       f.sides[k].files--
+       raise(c,k,-2)
+       finish('file',work)
+   })
+   if(i===1&&hasItem(c,'heistPage'))add('tally','Compare the certificates to the wage page',{group,cost:{heistPage:1},hours:2,
+     hint:'Settle Nor’s claim without exposing the Saffron Admiralty.'},()=>finish('tally',work))
+ }
+}
 const nextGate=c=>path(c).map(k=>c.place(k).name).join(' or ')
 const heat=c=>{
  const f=c.f
@@ -110,12 +149,13 @@ export function tripJournal(c){
  const x=state(c)
  if(!x.open||x.after)return
  if(x.trip)return 'Escorting '+who(c).name+' · '+(x.trip.question?'Answer at '+c.place(x.trip.stop).name:nextGate(c))+'. Return to the Travellers’ Kitchen for help.'
- return 'Travellers’ Kitchen at the Window Baths · '+arrivals(c)+' safe, '+stat(c).filter(r=>!r).length+' awaiting passage.'
+ return 'Travellers’ Kitchen at the Window Baths · '+arrivals(c)+' safe, '+stat(c).filter(r=>!r).length+' awaiting passage.'+
+    (unpaid(x).length?' Return the fees there or take files to '+unpaid(x).map(i=>c.place(stories[i].home).name+' ('+powers[stories[i].threat].short+')').join(', ')+'.':'')
 }
 function result(c,safe,sold=false){
  const f=c.f,x=state(c),p=who(c),i=x.guest
  x.result[i]=safe?'free':'lost'
- x.past=x.trip?.styles||[]
+ if(x.trip)x.past=x.trip.styles
  x.trip=null
  c.log(safe?p.arrival:p.taken)
  if(safe){
@@ -133,6 +173,7 @@ function result(c,safe,sold=false){
    flare(f)
    if(sold){
      x.reward++
+     x.sold[i]='due'
      c.mark('reward','Took money from the recovery office')
      c.give('coin',15)
      c.log('Fifteen silver coins. The man doing the counting eats a little piece of apple between each one.')
@@ -175,7 +216,10 @@ export function passageScene(c){
  const x=state(c),t=x.trip
  if(c.at===kitchen){
     if(!x.open)return 'The woman at the stove puts a mug down in front of you and a second one in front of an empty chair. “Don’t wait for the others,” she says. “We never all get here the same day.”'
-    const line=stories.map((s,i)=>s.name+' · '+(x.result[i]==='free'?'safe':x.result[i]?'in custody':iActive(c,i)?'travelling':'waiting')).join('\n')
+    const line=stories.map((s,i)=>{
+      const fee=x.sold[i]==='due'?(x.after?'fee kept':'fee outstanding'):'receipt filed'
+      return s.name+' · '+(x.sold[i]?'sold · '+fee:x.result[i]==='free'?'safe':x.result[i]?'in custody':iActive(c,i)?'travelling':'waiting')
+    }).join('\n')
     return [line,company(c),t?terms(c)+' '+tripJournal(c):x.after?'The house is '+x.after+'.':x.guest<0?'Starting pursuit '+Math.min(4,heat(c))+'/6. At 6 the recovery office takes your passenger. Choose one guest to hear their story.':who(c).speech].filter(Boolean).join('\n\n')
  }
  if(!t)return
@@ -213,13 +257,20 @@ function inn(c,add){
  }
  if(x.result.every(Boolean)&&!x.after){
    const helped=arrivals(c)
-   if(helped>=2)add('welcome','Keep the kitchen open',{group,hint:'Draw a network of permanent guides into the service. One extra protection at every occupied drop. Renn −1.'},()=>{
+   if(helped>=2)add('welcome','Keep the kitchen open',{group,hint:'Draw a network of permanent guides into the service. One extra protection at every occupied drop. Renn −1.',
+     disabled:unpaid(x).length?'Settle the outstanding fees. The guides have seen the recovery book.':''},()=>{
      x.after='open'
      c.mark('welcome','Opened the kitchen to future travellers')
      c.log('The first night you light the lamp, a man runs across the square in stocking feet carrying a small chair. After that you keep a pile of shoes by the door in several sizes.')
      c.give('spyStove')
    })
-   add('closeHouse','Take down the sign',{group,hint:'Disperse the network. Receive a travel coat and 4 coin per person brought through.'},()=>{
+   if(helped>=2&&x.reward)add('handOver','Leave the keys with the survivors',{group,hint:'The kitchen stays open without your guides or matchbox. Keep the fees. The shelter still helps at the wages court.'},()=>{
+     x.after='independent'
+     c.mark('welcome','Left the kitchen in the hands of its travellers')
+     c.mark('independent','Surrendered the kitchen keys')
+     c.log('The woman at the stove holds out a mug. You drop the keys into it. She waits. You work the little flat one out of the seam of your coat and drop it in too. Behind her someone has started taking the names off the hooks.')
+   })
+   add('closeHouse','Take down the sign',{group,hint:'Disperse the network and close all outstanding claims. Receive a travel coat and 4 coin per person brought through.'},()=>{
      x.after='closed'
      c.give('spyPorter')
      if(helped)c.give('coin',4*helped)
@@ -229,7 +280,10 @@ function inn(c,add){
  }
  stories.forEach((s,n)=>{
    if(x.result[n]){
-     add('read'+n,'News of '+s.name,{group:'The letter rack',hours:0},()=>c.log(x.result[n]==='free'?s.later:s.claim))
+     add('read'+n,'News of '+s.name,{group:'The letter rack',hours:0},()=>{
+       const receipt=x.sold[n]&&x.sold[n]!=='due'?answers[n][x.sold[n]==='paid'?0:2]:''
+       c.log(x.result[n]==='free'?s.later:[s.claim,receipt].filter(Boolean).join('\n\n'))
+     })
    }else if(n!==i)add('guest'+n,'Sit with '+s.name,{group,hours:0,hint:s.title+'. Bound for '+c.place(s.home).name+'.'},()=>{
      x.guest=n
      c.log(s.speech)
@@ -240,16 +294,17 @@ function inn(c,add){
    x.trip={trace:Math.min(4,heat(c)),path:[],styles:[],last:'',question:false,stop:'',tired:0,fed:false,shelter:false,brief:false,diverted:false}
    c.log('The two of you go down different stairs at the same time. You are to meet in '+nextGate(c)+'.')
  })
- add('sellGuest','Give the office the room number',{group,hint:'Permanent betrayal. Take 15 coin. Ris −2, Orde −1, Renn +2.'},()=>result(c,false,true))
+ add('sellGuest','Give the office the room number',{group,hint:'Permanent betrayal. Take 15 coin. Ris −2, Orde −1, Renn +2. Guides refuse service until the claim is settled.'},()=>result(c,false,true))
 }
 export function escort(c,add){
  const x=state(c),t=x.trip
+ account(c,add)
  if(c.at===kitchen)return inn(c,add)
  if(!t)return
  const group='Escort · '+who(c).name
  if(t.question){
    if(t.stop===c.at){
-     add('promise',who(c).choice,{group,hint:who(c).effect},()=>ask(c,true))
+     add('promise',who(c).choice,{group,hint:(t.trace>=5?'The traveller will be taken. ':'')+who(c).effect},()=>ask(c,true))
      add('refuse','Keep moving without sending word',{group,hint:'No extra pursuit.'},()=>ask(c,false))
    }
    return

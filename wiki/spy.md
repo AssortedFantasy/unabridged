@@ -64,7 +64,11 @@ The inquiry in [The court of small forfeits](heist.md) or Counsel’s black silk
 
 The Wages Office can make travel safer by sealing the register or arresting Cress. Publishing the register or selling Cress the book makes it more dangerous. Orde’s grudge adds pursuit at the last crossing. Renn’s grudge adds starting pursuit. A friendly Ris gets your first crossing by cart for free.
 
-Leaving Oll’s list with the parish makes evidence available even if he is taken afterwards. Getting him safely to the green gives a second court statement. Selling a guest’s room number pays 15 coin, loses them permanently and upsets Ris and Orde. After four journeys, two safe arrivals let you keep the kitchen open for extra protection at every staffed drop. Closing pays 4 coin per survivor and gives a porter’s coat.
+Leaving Oll’s list with the parish makes evidence available even if he is taken afterwards. Getting him safely to the green gives a second court statement. Selling a guest’s room number pays 15 coin, loses them permanently and upsets Ris and Orde. Some [newspaper sources](press.md) will also remember it.
+
+After four journeys, two safe arrivals let you keep the kitchen open for extra protection at every staffed drop. If you sold any guests, the guides demand an accounting. Return 15 coin per guest at the kitchen or help their households at the intended destinations. Each household needs one file and costs two standing with its service. Bring White files for Oll or Saye, Saffron for Nor and Pots for Merrit. Nor’s household also accepts a [duplicate wage page](heist.md) instead, with no standing loss. Settling a claim does not bring the guest back.
+
+You can also leave the kitchen to the survivors after a betrayal. Keep the money and the shelter stays open for neighbours, but you get no matchbox or guides. Closing instead pays 4 coin per survivor and gives a porter’s coat. These decisions end all remaining claims.
 
 ### From the wet envelope to the wires
 
