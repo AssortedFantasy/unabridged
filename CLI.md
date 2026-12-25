@@ -39,7 +39,9 @@ Batches print events, new rooms and changes along the way and choices at the end
 
 When you leave the public roads, `walk` can only reach places connected to your current location. Use `look` or `actions` to find an exit before trying to walk home.
 
-Use `--page 2` or `--limit 8` on lists. Searches ignore case. Use `wiki` with an article ID to read it. Solutions stay folded unless you add `--spoilers`. A blind playtester can stay entirely within the scene and character commands.
+Use `--page 2` or `--limit 8` on lists. At the interactive prompt, a bare `--page 2` keeps the previous list, search and page size. For example, after `actions go: --limit 2`, use `--page 2` to see the next two roads. In separate invocations, repeat the command with the page flag. Searches ignore case.
+
+Use `wiki` with an article ID to read it. Solutions stay folded unless you add `--spoilers`. A blind playtester can stay entirely within the scene and character commands.
 
 ## Saves
 

@@ -19,7 +19,8 @@ const help=`node play.mjs [--slot NAME] [command or action IDs]
   guide [words] | wiki [topic]   Browse adventures or read a player article
   slots | save NAME | load NAME  Copy a checkpoint or load into this slot
   undo [N]                       Rewind previous actions (up to 40)
-  --repl                         Stay in the game. Type quit to exit.
+  --repl                         Stay in the game. Type --page 2 for the
+                                 next page of a list, or quit to exit.
 
 Default slot: main. A missing --slot starts fresh. Autosaved in .unabridged/.
 Filters ignore case. Use --page N, --limit N, --brief (omit hints), --full
@@ -43,7 +44,6 @@ function parse(args, interactive=false) {
     if(!Number.isSafeInteger(n)||n<(k==='turn'?0:1)) throw Error('Invalid --'+k+'.')
     v[k]=n
   }
-  v.page??=1
   if(v.help) return {words:['help'],opt:v}
   return {words,opt:v}
 }
@@ -125,7 +125,7 @@ function perform(game,slot,view,opt,moves,walking) {
   const localOpt={...opt,page:1}
   if(group&&!stop)output.push(character(game,s,view,group,localOpt),'look · local choices')
   else output.push(options(game,view,localOpt))
-  return {text:output.filter(Boolean).join('\n'),failed:!!stop}
+  return {text:output.filter(Boolean).join('\n'),failed:!!stop,listing:[group&&!stop?group:'look']}
 }
 function run(game,slot,words,opt) {
   const [cmd='look',...args]=words,q=args.join(' ').trim()
@@ -188,8 +188,19 @@ async function main() {
     game=createGame(modules)
   } catch {throw Error('The world could not be loaded. Check the game installation. Your saves have not changed.')}
   const slot=openSlot(game,name)
+  let listing=['look'],filters={}
   function command(words,options) {
+    // A bare page flag follows the displayed list. Never replay a walk,
+    // checkpoint load, undo or other action while browsing.
+    if(!words.length&&options.page!==undefined) {
+      words=listing
+      options={...filters,...options}
+    }
+    options={page:1,brief:opt.brief,limit:opt.limit,full:opt.full,...options}
     const result=run(game,slot,words,options)
+    listing=result.listing??(dataCommands.includes(words[0])?words:['look'])
+    const {brief,limit,spoilers}=options
+    filters={brief,limit,spoilers}
     print(result.text)
     if(result.failed&&!opt.repl)process.exitCode=1
   }
@@ -202,7 +213,7 @@ async function main() {
     if(['quit','exit'].includes(line.trim())) break
     try {
       const parsed=parse(wordsFor(line),true)
-      command(parsed.words,{brief:opt.brief,limit:opt.limit,full:opt.full,...parsed.opt})
+      command(parsed.words,parsed.opt)
     } catch(e) {print(e.message)}
     if(terminal) reader.prompt()
   }

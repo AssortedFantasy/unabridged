@@ -41,3 +41,11 @@ test('changing rooms within a single map location reveals the new prose',t=>{
   assert.match(trip,/3C · Tern Station — .+\n/)
   assert.equal(trip.match(/Off the public roads/g)?.length,2)
 })
+
+test('interactive paging keeps a search or character panel without replaying any move',t=>{
+  const {slot,repl}=terminal(t)
+  const out=repl('actions go: --limit 1','--page 2','-p 3','profile:name=Mira --limit 1','--page 2','status')
+  assert.equal(new Set(out.match(/^\d+ go:\S+/gm)).size,3)
+  assert.match(out,/^\d+ profile:note /m)
+  assert.ok(out.includes(slot+' #1')&&out.includes('Undo 1'))
+})
