@@ -52,3 +52,10 @@ tests.push(
   {name:'day face',steps:[born(1),act('lay','eatbread'),'wear:formVeil','rest','rest',c=>{if(c.trait('sight'))throw Error('Body remained active');return 'remove:formVeil'}],check:c=>c.f.body.brood.due>c.hour&&c.trait('sight')===2}
 )
 
+const asleep=[born(0),'go:formWard',act('wake','saykin'),'go:formBath',fen,harvest('herb'),'go:woods',harvest('wood'),'go:green',harvest('bread'),'go:inn',act('kneel','inside','trail'),breath('FCRF'),'form:nape','go:green','go:woods','go:fen','go:brewHouse','go:formBath','go:formWard','rest',Array(17).fill(c=>c.time>=21||c.time<5?'form:body':'wait'),act('underside','before')]
+const cross=s=>Array.from(s.replace(/\D/g,''),n=>'form:foot'+n)
+tests.push(
+  {name:'born before the mouth',steps:[asleep,cross('234232334241 2324314414 3214332134 11332342442 24!231142'),'form:outBefore','wear:formBelly','wear:formUnder'],check:c=>c.done('form:all')&&c.at==='formWard'&&c.hp>0&&c.trait('sail')>=3},
+  {name:'loss of air',steps:[asleep,Array(6).fill('rest')],check:c=>!c.f.ancient.run&&c.at==='formWard'&&c.hp<c.maxHp},
+  {name:'speak from inside',steps:[asleep,{id:'form:remember',answer:'heel'},'form:special','form:leaveBefore'],check:c=>!c.f.ancient.run&&c.at==='formWard'}
+)

@@ -203,4 +203,3 @@ export function ward(c,add){
     else c.log((r.house==='house'?'Two pairs of muddy boots under the bed in spite of everything said about wiping your feet. Det has put up a little shelf for your things.':'Det has taken all the prices off the blackboard and written the price of a ride home instead. On the sill something is rooting in a glass of water.')+' '+cash(c,r.house==='house'?{bread:3,cloth:2,coin:r.trust*2}:{brewDross:3,brewOil:1,formLife:r.trust>=4?1:0})+'.')
   })
 }
-

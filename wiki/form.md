@@ -67,7 +67,6 @@ Dissolve a bog mint herb for three pure Root grains. Alternatively dissolve two 
 
 For **lying blood and Lucent sweat** together, install a wood stirrer. Start empty. Add one fever knot and one ant glass. Turn three Fang grains forward to Flame. Bind lying blood from Root, Flame and Eye. Keep vapours and heat through Flame. Draw the remaining three Flame grains.
 
-
 ### Under the smell
 
 Follow the lead in your journal. Without a past, start beneath the bench at the inn. A soldier goes to the High Drovers’ Road, a clerk to the Green, a cartographer to Twelve Towers, a millwright to Orr Ferry, a gleaner with the lost harvest to Hartwood, a wedding singer to the inn. You can substitute a skill from your current calling. Keep any gift you find.
@@ -80,3 +79,25 @@ In the burrow, Det repeats your previous move. Add the two changes to distance a
 - **Let it escape** with Det through the hedge when very near or on a failed run. Meet again in Hartwood for milk, teeth and lying blood.
 
 With no past, give Det your sound and lie under the bench. Flatten, call, run, flatten to reach it quietly. Flatten, run, run for a louder approach.
+
+### Down through the bed
+
+After parting with Det, raise an animal at Blue Pottle, grow a graft, or finish your body’s special work (such as fruit from three different orchard stocks). Go to the long ward between 21:00 and 05:00. Remove the day face. **The migration can kill you.** Read the inherited organs before entering. You can let go at any time. Leaving the room also abandons the attempt.
+
+You have five passages, one set of feet and a shared supply of air. Start at lengths 1, 2, 3 and 4. Move that many words and replace the foot with the length of the landing word. Count letters in fours. For example, seven letters grow a foot of length 3. Feet carry over between passages.
+
+- Touch every star and land on the final word. Each step costs one air. Milk gives two back. A tooth hits for 8 damage. Armor helps.
+- If you lack a necessary length, break your longest foot for two extra air and six damage. Some gifts give free breaks. A sound remembered exactly can grow a foot of length 1.
+- Reaching zero air is safe. Going below zero wakes you with ten damage. Time spent on other tasks costs one air per hour, including rest.
+- Take every memory for a special mount. Memories cost one extra air unless your inheritance makes them gentle. Going unarmed and entirely unequipped on entry gives two air. An entire table of marriages gives two more.
+- Your past and how you parted with Det change the actual writing. Carrying the animal makes the memories gentle. Letting it out through the hedge gives a tooth shield, being bitten gives a free break, taking it inside lets you restore earlier feet. Your work, graft, calling, nursery and body also affect the run.
+
+One route through **all five memories** with no remembered past and the animal carried by the nape uses 43 air. The digits are stride lengths. Each line is a passage. In the last line, break for the second 2 (the third step). Bring enough health for teeth and a break.
+
+    234232334241
+    2324314414
+    3214332134
+    11332342442
+    24231142
+
+Wear the First Belly on your back outside. Timed work or travel can feed it. Match the length of the first word of a task to a foot and the last word replaces that foot. Turn your feet under Body. Every four matches yields lying blood, spent earth and healing. The mount doubles the yield.

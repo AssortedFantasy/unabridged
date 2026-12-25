@@ -14,6 +14,7 @@ import wing from './form/wing.mjs'
 import eye from './form/eye.mjs'
 import shell from './form/shell.mjs'
 import {ward,wardScene,wardState,scentState,scentScene,burrow,papers,shift,lead} from './form/ward.mjs'
+import {ancientState,inSea,underActions,underAfter,seaHint,relics} from './form/mouth.mjs'
 import {tests} from './form/tests.mjs'
 
 const vatChoice=f=>['part0','part1','part2','part3','add','forge','turn'].includes(f.where)
@@ -124,14 +125,15 @@ function summary(c){
 export default {
   id:'form',title:'The Second Bath',needs:['brew','path'],
   guide:{at:'fen',text:'Through Blue Pottle, find the wash house. Distil strange materials and decide if you want to spend the rest of your life in another body.'},
-  items:{...chemicals,...papers},
+  items:{...chemicals,...papers,...relics},
   places:{
     formBath:{name:'The wash house',links:['brewHouse'],desc:'A woman in a short dress is on her knees sponging out a bath. A little red stain keeps coming back at the plug. In a chair with its back to the wall sits a man in an empty suit of clothes.'},
+    formBefore:{name:'An opening in the dark',desc:inSea,links:[]},
     formBurrow:{name:'Under the smell',links:[],desc:burrow},
     formWard:{name:'The long ward',links:['formBath'],desc:'White bed frames along two walls. A row of photographs showing the bowls of small children, the spoon marks still visible inside the wood. The boiler next door kicks twice and starts again.'},
     formVat:{name:'Steam vault',links:['formBath'],desc:'The last fitter left his traces here. A heel mark in a slab of lead, a piece of dry sponge, a careful list of every screw in the place and where it came from.'}
   },
-  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,det:wardState(),scent:scentState(),vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
+  init:()=>({started:false,signed:false,kind:-1,organ:-1,body:null,det:wardState(),ancient:ancientState(),scent:scentState(),vat:vats(),open:false,where:'',sort:-1,page:0,try:-1,grafts:false,day:0,uses:0}),
   scene(c){
     const f=c.f,parts=[]
     const smell=scentScene(c);if(smell)parts.push(smell)
@@ -147,6 +149,7 @@ export default {
     if(c.at==='formWard'||f.det.talk)ward(c,add)
     if(c.at==='formVat'&&(!f.where||vatChoice(f)))lab(c,add)
     if(!hasBody(f))return
+    underActions(c,add)
     const s=bodies[f.kind]
     add('body',f.open?'Close body controls':s.short+' · body',{group:'Body',hours:0,hint:awake(c)?s.offer:'Day face on. Remove it to use your abilities.'},()=>{
       close(f);f.open=!f.open;c.log(f.open?summary(c):'You turn your attention outwards.')
@@ -175,16 +178,16 @@ export default {
     const f=c.f
     if(f.where&&(c.at!==p.at||a.id==='wear:formVeil'))close(f)
     if(f.det.talk)shift(c,a,p)
+    if(f.ancient.run||f.ancient.recovered)underAfter(c,a,p)
     if(!awake(c)||p.flags.form.kind<0||p.gear.head==='formVeil'||a.id.startsWith('wear:')||a.id.startsWith('remove:'))return
     bodies[f.kind].after?.(c,f.body,a,p)
     if(grafted(f))trigger(c,a,p)
   },
-  defeat(c){if(c.f.where)close(c.f)},
+  defeat(c){c.f.ancient.run=null;if(c.f.where)close(c.f)},
   journal(c){
     const f=c.f
-    if(hasBody(f))return (awake(c)?bodies[f.kind].title:'Wearing the day face')+'. '+(grafted(f)?organs[f.organ][0]+'.':'Grow another organ in the wash house with lying blood and a second essence.')+' '+lead(c)
+    if(hasBody(f))return (awake(c)?bodies[f.kind].title:'Wearing the day face')+'. '+(grafted(f)?organs[f.organ][0]+'.':'Grow another organ in the wash house with lying blood and a second essence.')+' '+lead(c)+' '+seaHint(c)
     if(f.started)return 'The Second Bath, through Blue Pottle. Fit a firebox and gauze in the steam vault. Dissolve one pure salt and draw a bodily essence.'
   },
   tests
 }
-
