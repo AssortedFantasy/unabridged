@@ -38,6 +38,62 @@ A dwarf who ends a watch with at least seven spirits after five watches can conc
 
 The enemy lands in a distant room and takes a shortest path to C1. Read **Defence** each watch. One sortie is available before each advance. A Fighting step protects adjacent rooms too. Scales protect just their own room. Either gives cover against the fusiliers. Sealing a route can turn a band back, but check for other paths. Eels swim through floods.
 
+### Personal duty and the pass
+
+At the Common table choose a **Personal duty**. You can change duties between watches. The score includes equipped skills and traits. Exact thresholds appear in each choice.
+
+| Duty | Score | Use |
+| --- | --- | --- |
+| Pattern maker | Craft + focus | A working Turning shop supplies gears. At five, powered jobs produce more. |
+| Schoolmaster | Lore + sight | Earn drawings with a Design house. At four, dig extra ore. |
+| Shop steward | Heart + speech | Restore spirits to the worst off. At five, help injuries heal. |
+| Kitchen gardener | Wild + warmth | Extra caps and protection from weather. |
+| Drill officer | Blade + might | Stronger guards and faster training. |
+| Factor | Guile + haul | More cart loads. At five, better pay in trade marks. |
+
+Wear digging equipment **before** a cut. Dig and might bring out more blocks. Wild and sight together at five reveal extra jewels in opal and moon spar. Each point of haul adds two loads regardless of duty.
+
+The Common table shows conditions on the **High Drovers’ Road**. Storms add another water to each open spring. In frost, unheated mushroom beds outside C2 stop growing. In heat they need moisture instead. Heat saves forge fuel, and autumn adds timber to Cablewood harvests.
+
+### Pattern room
+
+Use materials from your pack with supplies from C1. Recipes show the acceptable kinds of material. Choose the actual item to spend, particularly if you carry valuable curios. Worn items and the brass key stay off the bench. **Stores → Other materials** is a separate way to turn spare goods into stock.
+
+For a first tool, buy Ore and Wood at Cloth Market. In the Gauge shop turn Ore and one gate block into a Fishplate. Under Workwear use it, Wood and one gate iron to make a Drift jack. Equip it through Character. A powered Turning shop and Craft 5 let you make parts in pairs from raw materials.
+
+Use **Install machinery** in a room. Each fitting takes two real parts and can be recovered. A Wind trunk drives a rail network at wind two or more on the watch. A powered Inclined plane handles the whole connected column. A Hydraulic ram runs before gravity, so build a weir in the room above. Signal stations speed returning surface traffic.
+
+## Upper road
+
+Open the **surface office** in Smallbeer. The company starts with eighteen silver, separate from your coin. Transfer funds at Treasury. Company business appears at the corresponding [atlas](atlas.md) locations when the preceding office is open.
+
+| Station | Start a survey at | District order | Local apprenticeship |
+| --- | --- | --- | --- |
+| Houndfell | Smallbeer | Food | Fell harness |
+| Red Cantons | Smallbeer | Herb | Seven-fold mantle |
+| Lorn | Red Cantons | Dye | Scale reader |
+| Pale Reach | Houndfell | Fuel | Salt boots |
+| Ninth Borough | Lorn | Ore | Foundry claw |
+| Jade Estuary | Lorn | Salt | Gumwood float |
+| Grass Sea | Pale Reach | Cloth | Grass road mule |
+
+### Opening a station
+
+Pick Houndfell or the Red Cantons. A survey costs three gate meals. Each stage tests a different skill and trait. Study the ground repeatedly, pay guides, or go the long way and bind the rim between stages. Protective equipment counters the local weather. At zero provisions forage before advancing to avoid damage. A broken cart ends the trip. You can also walk to a destination by ordinary roads and commission a survey there. Lore and sight at five waive its fee.
+
+Sign in person. A local compact needs trust, earned by successful crossings and petitions. A company branch costs six treasury silver. A Crown grant pays nine outright. You can travel between open offices by stage. **Travel home** returns to Smallbeer even during a strike.
+
+### Trade and freight
+
+Sell a standard part at the **Local exchange**, then buy the local material and study the trade. Town demand and seasonal premiums increase prices. Selling the same part repeatedly depresses its price until the next watch. Bring a district order for extra trust. Workwear made from a local design fetches its best price there.
+
+Dispatch wagons remotely. **Dispatches** lets you assign captains, pack spares and rescue stalled teams. Captains still need food at home. Rate of travel and hazard depend on weather, season, convoy policy, captain and road works. If a convoy sticks, spend stock, deliver a spare or give up some proceeds. Open a Goods yard for an extra slot.
+
+### Administration
+
+Each third company watch, company branches cost two treasury silver each. Unpaid wages raise anger. Crown grants bring in four silver and risk unrest. Compacts with four trust replenish reserves. At six anger, pickets block the station **and its dependent routes**. Inspect the named station remotely and open Engineering to feed the pickets or release reserves. You can convert a station to a different form of government there too.
+
+
 ## Connections
 
 A full chart of the [drowned railway](deep.md) reveals every seam on founding. The refuge sends extra meals. Bring pressure pearls and glass nautiluses to Stores. The four caravan orders earn a Silver steelyard, increasing the price for wares from five to eight coin per pair.
@@ -45,6 +101,12 @@ A full chart of the [drowned railway](deep.md) reveals every seam on founding. T
 Carried masterpieces work in several places. The Spore pannier grows a loaf in Hartwood and the Tin kennel fetches ore at Copper Delve, each once a day. Try the Red psalter or Coal in a cage at the mine, and Reverse lens at Shingle Bay.
 
 ## Spoilers
+
+### The assembly
+
+Three offices unlock the assembly. League requires three voting offices. Compacts vote, company offices vote at five trust and picketed offices cannot vote. An empire needs two Crown grants. A chartered company needs two company branches. Your constitution is permanent. Standing laws can change each assessment.
+
+Learn all seven local trades for the Journeyman’s seal. For a life appointment, open all seven offices, decide the local case in each and settle three assembly cases. The first council case appears on founding, later ones at assessment. Permanent benefits apply throughout the world. Keeper adds speech and haul, marshal adds guard and might, teacher adds focus and sight.
 
 ### The chain
 
