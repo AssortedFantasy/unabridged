@@ -7,7 +7,7 @@ import {stockroom,contraband,year,workshop,block,blockActions,rowText,finalOrder
 import {tailoring} from './marrow/kit.mjs'
 import {openCase,sol,solLead,solText} from './after/sol.mjs'
 import {moreTests} from './after/tests.mjs'
-import {invite,itinerary,sunset,accompany} from './after/visitors.mjs'
+import {invite,itinerary,sunset,accompany,applicant} from './after/visitors.mjs'
 
 const places = {
   afterRow:{name:'Tarry Row',links:['afterHouse','afterHall'],desc:'The street rises so steeply that the woman in the top house looks down the chimney of the bottom house to see if her sister is up yet. Against the candle shop wall two people are sheltering from the rain under an open ledger.'},
@@ -46,7 +46,7 @@ const crops=[
 const init=()=>({
   ...block(),...openCase(),trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
   family:[],friends:[],meals:0,deed:false,loft:false,hearth:false,
-  petition:null,right:0,errors:0,public:0,rule:'',bribes:0,outings:{},walker:null,
+  petition:null,right:0,errors:0,public:0,rule:'',bribes:0,outings:{},walker:null,missed:{},previous:{},
   cargo:[],heat:0,cover:0,runs:0,
   case:false,sites:[],tree:[-1,-1,-1],page:0,puts:0,seal:false,
   verdict:'',body:false,voice:false,lung:false,raised:false,days:0,
@@ -92,8 +92,8 @@ function desk(c,add,group) {
   }
 }
 
-// Each applicant is a person with a fixed story but an independently
-// generated legal situation. The winter decree is live, even on old files.
+// The last ruling follows the applicant. A recalled visitor jumps the queue
+// without rerolling the file already on the desk. Scalding applies to both.
 const cases=[
   ['Mum Bream','Seventeen surviving children and none of them can agree on her Christian name. “We have narrowed it down to the second half of the alphabet.”'],
   ['Little Toft','“I was a dwarf in the palace of the giant of Ul.” Toft has to stoop to get his nose in the door.'],
@@ -109,8 +109,25 @@ const cases=[
   ['The Abbess of Silt','She spent forty years learning to be quiet. She lays a little river stone on the desk and lets it do the talking.']
 ]
 const rulings=['City lodging','Send to kin','Grant a visit']
+const history=[
+  'The lodging clerk has signed as a witness. The writ is in order.',
+  'The family sent the toll in advance, wrapped in the last ruling.',
+  'Someone they met on the west bank has signed as an extra sponsor.',
+  'A copy of the last payment lies face up on the desk. The chief is standing behind you.'
+]
 function deal(c) {
-  c.f.petition={who:c.rand(cases.length),kin:c.rand(4),writ:!!c.rand(2),fee:c.rand(3)}
+  const f=c.f
+  if(f.deferred){
+    f.petition=f.deferred
+    delete f.deferred
+    return
+  }
+  const p=f.petition={who:c.rand(cases.length),kin:c.rand(4),writ:!!c.rand(2),fee:c.rand(3)}
+  switch(f.previous[p.who]){
+    case 0:p.writ=true;break
+    case 1:p.fee=Math.max(1,p.fee);break
+    case 2:p.kin++;break
+  }
 }
 function decide(f) {
   const p=f.petition
@@ -121,13 +138,23 @@ function law(f) {
   const p=f.petition
   if(!p) return 'Take a number to begin a paid shift. Two sound rulings earn a promotion.'
   const [name,line]=cases[p.who]
-  return name+' — '+line+'\n\nLiving sponsors '+p.kin+' · '+(p.writ?'Signed writ':'No writ')+' · Toll paid '+p.fee+'.\n\n'+
+  const past=p.recalled?'The old writ is still good. The toll was for one crossing only.':history[f.previous[p.who]]
+  return name+' — '+(applicant(f,name)||line)+(past?'\n'+past:'')+'\n\nLiving sponsors '+p.kin+' · '+(p.writ?'Signed writ':'No writ')+' · Toll paid '+p.fee+'.\n\n'+
     (f.turn%4===3 ? 'Scalding. No visits this season.' : 'First grant a visit with a signed writ'+(f.rule==='pass'?'.':' and at least one toll.'))+
     ' Otherwise send to kin with two or more sponsors, house the rest.'
 }
 function hall(c,add) {
   const f=c.f,p=f.petition
   const file=desk(c,add,'The queue')
+  if(!f.deferred&&!p?.recalled)for(const name of Object.keys(f.missed)){
+    const who=cases.findIndex(row=>row[0]===name)
+    if(who<0||p?.who===who)continue
+    file('recall'+who,'Reopen the file · '+name,{price:1,hint:'Keep the current file for later. Bring back the signed writ. The toll and season still apply.'},()=>{
+      if(p)f.deferred=p
+      f.petition={who,writ:true,fee:0,kin:1,recalled:true}
+      c.log('You slide a bowl under the short leg of the filing cabinet. A drawer opens by itself. There it is, the little green bird, its tail still wet from the crossing.')
+    })
+  }
   if(!p) file('deal','Take a number',{},()=>{
     deal(c)
     c.log('You prick the next chit off a brass spike. The applicant takes a seat.')
@@ -136,6 +163,8 @@ function hall(c,add) {
     const wage=3+rank(f)+Number(helper(f,2))
     rulings.forEach((label,i)=>file('stamp'+i,label,{season:true,hint:'Correct ruling pays '+wage+' bowls. Mistakes pay one.'},()=>{
       const actual=decide(f)
+      // Even an overturned decision leaves a record of the chief’s ruling.
+      f.previous[p.who]=actual
       if(actual===i) {
         const before=rank(f)
         f.right++
@@ -156,7 +185,8 @@ function hall(c,add) {
       p.writ=true;p.fee=1;f.public++
       c.log('The applicant touches the wet ink with one fingertip, then the tip of their tongue.')
     })
-    file('bribe','Take a backhander',{season:true,hint:'Earn 6 bowls. Lose two votes, raise suspicion by two.'},()=>{
+    file('bribe','Take a backhander',{season:true,hint:'Earn 6 bowls. Lose two votes, raise suspicion by two. The chief will watch this applicant’s next hearing.',disabled:p.recalled?'Reopened files are audited.':f.previous[p.who]===3?'The chief is watching this hearing.':''},()=>{
+      f.previous[p.who]=3
       f.public=Math.max(0,f.public-2)
       f.bowls+=6; f.bribes++; f.heat=Math.min(6,f.heat+2)
       c.log('A little parcel passes beneath the desk. When you stand up you see your own hand in the model, still taking it.')
@@ -607,6 +637,15 @@ const tests=[
   ...moreTests,
   {name:'A sailor goes home',steps:[start,'buy:rope',river,'go:afterHall','after:deal',west,'after:escort0','go:court','go:free','go:quay','go:coast','after:launch'],check:c=>c.f.outings.Jory==='aboard'&&limit(c)===7},
   {name:'No more than one day',steps:[visit,west,'after:escort0','rest','rest','rest'],check:c=>!c.f.walker&&!c.f.outings.Jory},
+  {name:'Recover Jory’s lost day without losing Sisley’s case',steps:[visit,west,'after:escort0','rest','rest','rest','after:cross','go:afterHall',
+    'after:recall7','after:underwrite',west,'after:escort0','go:court','go:free','go:quay','after:moor'],
+    check:c=>c.f.outings.Jory==='mended'&&!c.f.missed.Jory&&!c.f.deferred&&c.f.petition.who===2&&c.f.petition.kin===2&&c.f.petition.fee===1&&!c.f.petition.writ},
+  {name:'Edra comes back with a writ from her lodging',seed:6,steps:[visit,'after:stamp0','after:stamp2'],check:c=>c.f.right===2&&c.f.previous[6]===2},
+  {name:'The chief audits a second bribe',seed:15,steps:[visit,'after:bribe'],check:c=>{
+    let audited=false
+    hall(c,(id,label,opts)=>{if(id==='bribe')audited=!!opts.disabled})
+    return audited&&c.f.previous[c.f.petition.who]===3
+  }},
   {name:'A silent witness',seed:43,steps:[visit,'after:underwrite',west,'after:escort1','after:quiet'],check:c=>hide(c)===1&&c.f.public===2},
   {name:'A name at breakfast',seed:45,steps:[visit,west,'after:escort2','go:under','go:mine','go:pass','go:market','go:green','go:inn','after:breakfast'],check:c=>c.f.stew===8},
   {name:'amended succession',steps:[seat,casework.slice(0,-1),'after:name0','after:prove','after:name1','after:prove'],check:c=>c.f.puts===1 && c.done('after:line')},

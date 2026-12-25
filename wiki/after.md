@@ -10,9 +10,13 @@ Bowls are Aul’s currency. You start with five. Only choices marked **One seaso
 
 Take a number at the office. Judge the current file under the current season’s rules, even if you drew it last season. In Scalding nobody visits. Otherwise grant a visit first if there is a writ and enough toll. If no visit, send applicants with at least two sponsors to kin and house everyone else. Standing surety supplies a writ and toll.
 
-A correct ruling earns a vote and three bowls plus rank bonuses. Promotions come at 2, 5 and 10 correct rulings. Errors pay one bowl. Taking a bribe pays six, costs up to two votes and adds two suspicion.
+A correct ruling earns a vote and three bowls plus rank bonuses. Promotions come at 2, 5 and 10 correct rulings. Errors pay one bowl. Taking a bribe pays six, costs up to two votes and adds two suspicion. The chief watches that applicant’s next hearing, so you can’t take a second bribe from them in a row.
 
-Some people you grant a visit ask for company. Meet them at Stillwater when ready. Each waits until you invite them along. Start their last errand within **24 hours** of taking them ashore. Check the journal for destinations and hours left. If you miss the day, you can grant them another visit when they next apply. This needs no visiting pass.
+Applicants return. City lodging secures a signed writ next time, kin cover the toll and a visit adds one sponsor. If you lose an appeal, the chief’s ruling goes on file.
+
+Some people you grant a visit ask for company. Meet them at Stillwater when ready. Each waits until you invite them along. Start their last errand within **24 hours** of taking them ashore. Check the journal for destinations and hours left. This needs no visiting pass.
+
+If you miss the day, grant another visit when they next apply or **Reopen the file** at Small Mercies for one bowl. The old writ still holds. Pay the toll by standing surety unless you’ve abolished it. If it’s Scalding, advance a season elsewhere before granting the visit. The case you set aside comes back intact after the hearing.
 
 ### Eight Ladles Lane
 

@@ -5,22 +5,35 @@ const walks={
   'The Abbess of Silt':['Carry the abbess’s stone','Last Court, or wait quietly at Stillwater','She puts a stone in your hand. You hear the charge inside it. Someone rang the bells when the river broke its banks. A woman who had taken a vow. The court is waiting to hear which one.'],
   'Mum Bream':['Take Mum to breakfast','Fox and Firkin with a loaf, or the Green with ink','“We’re having a little bit of a difficulty with the headstone. Would you come and see what they’ve done to it?” She counts seventeen heads across the river, then starts again.']
 }
+const accounts={
+  mended:'Jory takes the file out of his shirt pocket. “I’m afraid I forgot to give this back.”',
+  aboard:'Jory is a little out of breath. “The boat was off the coast of Ul when they called my name.”',
+  silence:'There’s no stone on the desk this time. The abbess waits for you to speak first.',
+  testimony:'The abbess has filled in her own name. Under witnesses she has put a little drawing of a bell.',
+  breakfast:'“Phyllis,” says Mum Bream, very distinctly. “They’ve got the bill to prove it.”',
+  stone:'Mum Bream has signed the new application in a hand you recognise from the stone. MOTHER OF SEVENTEEN.'
+}
+export const applicant=(f,name)=>accounts[f.outings[name]]
 export function invite(c,name){
   const f=c.f
   if(!walks[name]||f.outings[name]||f.walker?.name===name)return
+  delete f.missed[name]
   f.outings[name]='waiting'
   c.log(name+' asks for company on the day out. Meet at Stillwater when you’re ready.')
 }
 export function itinerary(c){
   const f=c.f,w=f.walker
-  if(w)return w.name+' · '+walks[w.name][1]+' · '+(w.until-c.hour)+'h to go.'
   const waiting=Object.keys(f.outings).filter(name=>f.outings[name]==='waiting')
-  return waiting.length?'Waiting at Stillwater for a day out · '+waiting.join(', ')+'.':''
+  const missed=Object.keys(f.missed)
+  return [w&&w.name+' · '+walks[w.name][1]+' · '+(w.until-c.hour)+'h to go.',
+    waiting.length?'Waiting at Stillwater for a day out · '+waiting.join(', ')+'.':'',
+    missed.length?'Reopen a missed visit at Small Mercies · '+missed.join(', ')+'.':''].filter(Boolean).join(' ')
 }
 export function sunset(c,from,to){
   const f=c.f,w=f.walker
   if(!w||to<w.until)return
-  c.log('All at once the hand through your arm weighs nothing. '+w.name+' has gone back to Aul. Another writ will give you another day.')
+  c.log('All at once the hand through your arm weighs nothing. '+w.name+' has gone back to Aul. You can reopen the file at Small Mercies for another day.')
+  f.missed[w.name]=true
   delete f.outings[w.name]
   f.walker=null
 }
