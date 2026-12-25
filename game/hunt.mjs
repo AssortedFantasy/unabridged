@@ -206,7 +206,7 @@ function house(c,add) {
   if(f.page!=='home')open('home','Back to Ulla','home')
 }
 export default {
-  id:'hunt',title:'The Long Kennel',needs:['atlas','path'],places,items:{...stockItems,...goods,...rangeGoods,...gifts},enrich,
+  id:'hunt',title:'The Long Kennel',needs:['atlas','path','ranch'],places,items:{...stockItems,...goods,...rangeGoods,...gifts},enrich,
   guide:{at:'pass',text:'Take a hunting writ at the Long Kennel or follow migrating rag oxen on the white road.'},
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
     records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false,

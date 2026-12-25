@@ -178,7 +178,8 @@ export function exposure(c,p,b){
   const q=p.sites[b.at],r=b.issue,w=clock(c,b.at,b.depart)
   const [aid,feed,help]=neighbours(c,b.at)
   const hungry=1+Number(alive(b)>19)+Number(alive(b)>32)+Number(w.frost||w.heat)
-  const food=growth(c,q,b.depart)+feed+r.meal+Number(q.accord==='hay')*2
+  const grass=growth(c,q,b.depart),stores=feed+r.meal+Number(q.accord==='hay')*2
+  const food=grass+stores,grazing=cap(hungry-stores,grass)
   const shortage=Math.max(0,hungry-food)
   const pressure=Number(w.storm)*2+Number(q.fence)*2+Number(q.wolves>=3)+Number(q.noise>0)+Number(b.fear>=3)+Number(b.fat<=2)+Number(w.heat||w.frost)
   const defence=help+r.help+Number(q.habitat)+Number(b.trust>=3)+Number(q.posts.includes('blind'))+
@@ -186,7 +187,7 @@ export function exposure(c,p,b){
     Number(['watch','lane'].includes(q.accord))
   const risk=pressure+shortage-defence
   const loss=Number(risk>=3)+Number(risk>=6)+Number(b.fat===0&&shortage>0)
-  return {pressure,defence,risk,loss,food,shortage,hungry,w,aid,feed}
+  return {pressure,defence,risk,loss,food,shortage,hungry,w,aid,feed,grazing}
 }
 export function kill(p,b,n,harvest=false){
   const young=harvest?0:Math.min(n,b.calf)
@@ -198,12 +199,11 @@ export function kill(p,b,n,harvest=false){
 }
 // Feed the lodge web from local changes rather than a simultaneous global
 // rescale. A beast absent from a district can return with the travelling herds.
-function pulse(c,p,q,b,carrion,hungry) {
+function pulse(c,p,q,b,carrion,n) {
   const f=c.f,land=countries[q.range],old=q.grass
-  const n=cap(hungry-b.issue.meal-Number(q.accord==='hay')*2,old)
   q.grass-=n;q.droppings=cap(q.droppings+n,8)
   q.bones=cap(q.bones+carrion);q.shed=cap(q.shed+Number(n>0))
-  if(!q.grass&&!q.habitat&&old<=1)q.scars=cap(q.scars+1,5)
+  if(n&&!q.grass&&!q.habitat&&old<=1)q.scars=cap(q.scars+1,5)
   if(q.habitat)q.scars=cap(q.scars-1,5)
   q.beetles=cap(q.beetles+Number(n>0)-Number(q.scars>=3),4)
   q.birds=cap(q.birds+Number(q.beetles>=3&&q.noise<2)-Number(q.scars>=2||q.noise>=2),4)
@@ -238,7 +238,7 @@ function depart(c,p,b){
   b.fat=cap(b.fat+(fed?1:-x.shortage)-Number(x.w.storm||x.w.frost),9)
   b.fear=cap(b.fear+(dead?2:x.risk>1?1:-1),6)
   if(dead)b.trust=cap(b.trust-1,5,-3)
-  pulse(c,p,q,b,dead,x.hungry)
+  pulse(c,p,q,b,dead,x.grazing)
   b.known[b.at]=(b.known[b.at]||0)+1
   if(dead&&b.adult<=6)b.old=cap(b.old-1,3)
   const msg=b.name+' · '+c.place(b.at).name+(dead?' lost '+dead:fed?' fed':' short '+x.shortage)+

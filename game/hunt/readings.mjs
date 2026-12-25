@@ -119,7 +119,7 @@ export function observations(c,p,b){
   const a=causes[r.sign]
   const clue=r.reads.map(j=>records[j]+' — '+a[j+2]).join('\n')
   return families[b.i].desc+' '+b.lead+' · '+trust(b)+'. '+timeLeft(c,b)+'h to departure.'+
-    '\n\nAt departure expect '+x.food+' feed for '+x.hungry+' needed. Danger '+x.pressure+' + shortage '+x.shortage+' − help '+x.defence+'. '+(x.loss?'Likely loss '+x.loss+'.':'No losses expected.')+
+    '\n\nAt departure expect '+x.food+' feed for '+x.hungry+' needed. Grazing takes '+x.grazing+' grass.'+(x.aid?' '+x.aid+'.':'')+' Danger '+x.pressure+' + shortage '+x.shortage+' − help '+x.defence+'. '+(x.loss?'Likely loss '+x.loss+'.':'No losses expected.')+
     '\n\n'+(clue||'Read one or more signs before acting. An accurate response raises trust and protects the herd. A wrong one raises fear. One answer per halt.')+
     (r.decided?'\n\n'+a[0]+'. '+a[6]:r.identified?' '+a[0]+'.':'')
 }
@@ -175,13 +175,20 @@ export function observe(c,add,p,b,back){
     b.depart+=5;r.halt=true;b.fear=cap(b.fear-1)
     c.log('A horn note held until your breath gives out. Here and there a youngster begins to fold its legs.')
   })
-  if(r.watch&&!r.meal){
+  if(r.watch&&!r.traded){
     const foods=[...new Set(['bread',...c.tagged('grain'),...c.tagged('hay')])].filter(k=>!c.wears(k))
-    for(const k of foods.slice(0,4))add('fodder'+k,'Trade '+c.item(k).name+' for hay',{hours:1,cost:{[k]:1},group:'Herd',
-      hint:'Two feed. Four for hay or a trained stock keeper.'},()=>{
-      r.meal=c.item(k).tags.includes('hay')||c.done('ranch:trained')?4:2
-      c.log('The drover weighs out the hay and scatters it in small heaps, far enough apart to give each small mouth a chance.')
+    const page=Math.ceil(foods.length/4),i=(r.fodderPage||0)%page
+    if(page>1)add('moreFodder','More fodder · '+(i+1)+'/'+page,{group:'Herd',hours:0},()=>{
+      r.fodderPage=(i+1)%page;c.log('The drover lifts the next sack onto the scale.')
     })
+    for(const k of foods.slice(i*4,i*4+4)){
+      const n=c.item(k).tags.includes('hay')||c.done('ranch:trained')?4:2
+      add('fodder'+k,'Trade '+c.item(k).name+' for hay',{hours:1,cost:{[k]:1},group:'Herd',
+        hint:'Add '+n+' feed before grazing. One trade per band at this halt.'},()=>{
+        r.meal+=n;r.traded=true
+        c.log('The drover weighs out the hay and scatters it in small heaps, far enough apart to give each small mouth a chance.')
+      })
+    }
   }
   if(r.watch&&!r.escort&&c.trait('speech')+c.rank('heart')>=4)
     add('bring','Ask for quiet hands',{hours:2,group:'Herd',hint:'Heart and speech 4. Two help and less fear.'},()=>{

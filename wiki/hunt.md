@@ -65,9 +65,11 @@ After recording six species, ask Ulla for **red writs**. They pay 2 extra coin. 
 ### Working a halt
 
 1. Watch a band. Compare the remaining hours with the length of a watch. Read one sign before intervening. All three identify the threat and increase trust. You can still act after just one if the signs are clear.
-2. Check the forecast. Danger plus shortage minus help costs one animal at 3 and two at 6. An exhausted, hungry band can lose another. A correct response adds three help and reduces fear. Trade food for hay before a shortage. Heart and speech totalling 4 can recruit quiet hands.
+2. Check the forecast. Danger plus shortage minus help costs one animal at 3 and two at 6. An exhausted, hungry band can lose another. A correct response adds three help and reduces fear. Heart and speech totalling 4 can recruit quiet hands.
 3. At a fork the lead cow weighs remembered ground, available grazing, crowds, weather and predators. Change the route with trust, double leading strings, an outrider’s training or Heart plus speech 4. Leading against the herd’s preference increases fear.
 4. Start an individual animal record under Watch. Describe the animal after a watch, identify it at another halt, then take a fresh watch with that band before visiting the people who know it. You can continue over several journeys.
+
+Each band eats stored feed and local contributions before grazing. After a watch, trade bread or grain for two feed, or hay for four. Training an animal at [Cross Sticks](ranch.md) makes every trade worth four. You can trade once per band at each halt even if you’ve already found food. Feeding the first band can leave grass for the second.
 
 Taking meat permanently removes an adult. A guide carries part of the band’s route memory. Carrying a hide, a shoulder blade or collecting loose wool lets you make camp gear. Two moult wool make a warm felt groundsheet.
 
@@ -89,7 +91,7 @@ Your [past and trade](path.md) can change field observations, leading and rescue
 
 ### All four lights
 
-Capacity is set when you take the punt. Combined haul, sail and might of 1 and 4 add one place each. A siege veteran gets another. A rescued family history can reduce a load. Local work recruits extra hands. Road hands give you fast returns, field hands can buy time and camp hands can take a load independently. Wet weather shortens the deadlines.
+Capacity is set when you take the punt. Combined haul, sail and might of 1 and 4 add one place each. A siege veteran gets another. A rescued family history can reduce a load. Local work recruits extra hands. Road hands give you fast returns, field hands can buy time and camp hands can take a load independently. Wet weather shortens the deadlines. Keeping a district safe at [the Weather Yard](weather.md) before you set out adds an hour to every deadline.
 
 One tested rescue starts as a siege veteran and shield-bearer wearing the kettle helm, with knife, rope and wood. Row out to the red wagon, split the tilt with your knife, take both people and row back. Lift the rail by trade and load both groups of cattle. Bring Hett and the dog from the bridge with your rope. Finally use wood to free Ada and the wage chest. Loading is free. You must be back on the bank **by** each deadline. A fast return costs no time.
 

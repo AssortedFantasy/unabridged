@@ -37,6 +37,11 @@ const redSow=[toLodge,fromHouse,countries.Fold.pack.map(k=>['rest',release(k)]),
   walk('board','rangeReed'),'rest',release(countries.Reed.pack[0]),walk('home','red','board','rangeFold'),
   'rest',track('sow'),walk('open0','block')]
 export const tests=[
+  {name:'Saved hay leaves room for a trade',steps:['path:past','path:pastfield',toLodge,walk('joinroad','study0','look0','fodderbread')],
+    check:c=>c.f.passage.bands[0].issue.meal===4&&c.f.passage.bands[0].issue.traded&&c.count('bread')===2},
+  {name:'Cross Sticks spares a strip of grass',steps:[toLodge.slice(0,-1),'go:ranchYard','ranch:buyred',Array(4).fill('ranch:kind'),
+    'ranch:pageschool','ranch:teach0','ranch:teach1','ranch:teach2','go:pass','go:huntLodge',walk('joinroad','study0','look0','follow0')],
+    check:c=>c.done('ranch:trained')&&c.f.passage.sites.pass.grass===4},
   {name:'A red writ follows the guard',steps:[redSow,'hunt:block'],check:c=>c.hp===c.maxHp-1&&c.f.h.reads===1},
   {name:'Roll out of the red sweep',steps:[redSow,walk('move2','move1','move2','cradle','free')],check:c=>c.hp===c.maxHp&&c.f.records.sow.live===2},
   {name:'Mother at the latch',steps:[toLodge,'hunt:joinroad',survey(0),
