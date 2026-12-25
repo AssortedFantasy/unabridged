@@ -27,7 +27,14 @@ export default {
   journal(c){
     const f=c.f
     if(!f.landed)return
-    return 'Relief barge at Orr Ferry. '+accounts(f)+' '+siteNames((i,v)=>f.citizens[i]?'':v[1]+(f.houses[i]?' needs a ruling':' needs housing'))+'.'
+    const tasks=siteNames((i,v)=>f.citizens[i]?'':v[1]+(f.houses[i]?' needs a ruling':' needs housing'))
+    const lead=f.lo?'Plan a city at Lo. Use the ruler on the king’s roads.':
+      f.outer?'Take a rider from Wrack and light the Forge to reach Lo.':
+      f.treaty?'Pass beyond the batteries at Oar.':
+      f.ran?'Return to Oar to hear the testimony and set terms.':
+      f.manifest||f.citizens.filter(Boolean).length>=2||c.done('orbit:witness')?'The convoy to Oar is sailing from the barge.':
+      'Trade at the Cloth Market or house a family and visit the fever beds above the inn.'
+    return 'Relief barge at Orr Ferry. '+accounts(f)+' '+(tasks?tasks+'. ':'')+lead
   },
   tests:campaigns.flatMap(p=>p.tests||[])
 }

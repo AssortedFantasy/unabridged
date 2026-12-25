@@ -73,12 +73,13 @@ function simulate(c){
     }
   }
   for(const [i,b] of m.boats.entries())if(afloat(b)){
-    if(event(m).includes(b.pos)&&b.order!=='wait'){
+    if(event(m).includes(b.pos)&&b.order!=='wait'&&m.screen!==i){
       if(--b.hp<=0){b.lost=true;text.push(crew(i)+' vanish in the spray.')}
       else text.push(crew(i)+' take a hit.')
     }
     b.order='row'
   }
+  m.screen=null
   m.turn++
   if(!m.boats.some(afloat)||m.turn>=12)m.done=true
   m.rescues=m.boats.filter(b=>!b.lost&&(!m.done||b.pos===0)).flatMap(b=>b.party||[])
@@ -105,6 +106,29 @@ function exercise(c,add){
     add('commit','Send the real launches',{hours:2*m.turn,hint:'Final. Take this result into the war. '+m.killed+' gun crews lost.',disabled:safe(m).length?'':'At least one boat must arrive'},()=>commit(c))
   } else {
     const b=m.boats[m.selected]
+    if(!m.used){
+      const special=(name,hint,fn)=>opt(c,add,'call',name,()=>{
+        m.used=true;fn()
+      },{hint:'Once per exercise. '+hint,group:'Calling'})
+      if(['ward','edge','hand'].includes(c.job))special('Take the exposed watch','The selected boat ignores fire on the next bell.',()=>{
+        m.screen=m.selected
+        c.log(c.job==='hand'?'You draw the sick berth on the safer side and straddle the line between the little beds and the rail.':'You take the crayon and mark out a place for yourself, between the child at the tiller and the guns.')
+      })
+      if(['glass','oracle','folio'].includes(c.job))special('Borrow a signal mirror','Send both white signals now from anywhere. Replaces two flag orders.',()=>{
+        m.flag=2;m.silenced=2;c.log('You lay a bit of glass against each of the guns. From here they look like the windows of a schoolhouse. You show them the little white squares that mean ENOUGH.')
+      })
+      if(b.pos>1&&['wolf','ford','salt','palm'].includes(c.job))special('Take a back channel','Slip one step towards the breakwater before the orders go out.',()=>{
+        b.pos--;b.order='row'
+        c.log('A channel through the chalk the width of a fingernail. “What’s over there?” asks the captain. “Depends who’s asking,” you say.')
+      })
+      if(['join','waste','clock'].includes(c.job))special('Strip a boat for parts','Gain 2 coal and 1 hull on the selected boat.',()=>{
+        b.fuel+=2;b.hp++;c.log('There’s an old hopper under the oilskin. You run your finger over the mended sides. They will take another row of nails.')
+      })
+      if([2,4,5].includes(b.pos)&&!m.rescues.includes(b.pos)&&['house','field','barter','bear','oath'].includes(c.job))special('Arrange a shore party','Recover people at the selected landing without spending a bell. The boat must survive.',()=>{
+        m.rescues.push(b.pos);(b.party??=[]).push(b.pos);b.order='row'
+        c.log('You give the boatmen a list of the people who will meet them at the landing. The list of people who have promised to carry the beds fills two more pages.')
+      })
+    }
     for(const [i,y] of m.boats.entries())if(i!==m.selected&&afloat(y))opt(c,add,'pick'+i,'Order the '+crew(i),()=>{
       m.selected=i;c.log(crew(i)+' · '+name(y.pos)+'.')
     },{group:'Launches'})
@@ -204,6 +228,7 @@ export default {
     })
   },
   tests:[
+    {name:'an optician at war',steps:[o('path:past path:pastchart path:trainlore path:takeglass'),oar,o('call execute execute execute execute execute execute commit accord')],check:c=>c.f.evacuated===3&&c.done('orbit:escort')},
     {name:'the wounded come home',steps:[oar,full,o('proof0 proof1 proof2 publish out out go:market go:pass go:mine ward2 reunion')],check:c=>c.done('orbit:mercy')&&c.f.treaty==='print'},
     {name:'white shirts',steps:[oar,full,o('accord wear:orbitCoat beyond out')],check:c=>c.done('orbit:escort')&&c.trait('guard')>=2},
     {name:'papers in false names',steps:[oar,guns],check:c=>c.done('orbit:pardon')&&c.f.dead===2}
