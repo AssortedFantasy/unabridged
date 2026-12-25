@@ -1,0 +1,70 @@
+# The Knife Tide
+
+From Shingle Bay, go to Rimhaven and **The greasy slip**. Take command of the Little Knife. You get a seaworthy sloop and six fleet marks. You can make a living taking prizes, govern the four harbours or investigate the day the Admiralty struck from the calendar.
+
+## Starting a fleet
+
+The slip exchanges coin and fleet marks. Shore leave recovers all spirit. Caulking repairs the entire hull. Both cost time alone. You can always return from the quarterdeck. Losing your last spirit or hull in a fight sends you back here with your fleet intact.
+
+The letter of marque is optional. With it, each victory over a prison ship or hunter earns a bounty and 3 extra marks. Spend two bounties at a harbour to claim a royal charter. Attacking the mail or market ships breaks your commission even if you retreat.
+
+On the quarterdeck, **Look for a prize** starts a hunt. Buy escorts at the fleet yard or board and enrol them after a fight. You can own every class. Only the two in line grant their bonuses. A fleet mast raises the limit to three. Change the line and your first mate under **Assign escorts and officers**.
+
+| Escort | Effect in line |
+| --- | --- |
+| Cutpurse | Move two ranges |
+| Little Aunt | Deal 3 hull on closing to contact |
+| Sister Vine | Recover 3 hull and 1 spirit after a win |
+| Sun Dog | Add 2 broadside damage at far or horizon |
+| Widow Seven | Board from close, +2 boarding strength |
+| Stair of Heaven | Reduce incoming hits by 1 |
+
+## Fighting
+
+The enemy announces an order. You act first. The enemy checks the **new** range. You have nine rounds. Guns reload while you do something else, including double charging. Brace reduces damage by 4 and stops hooks and boarding spirit loss. Chain shot takes three enemy hands off duty and blocks movement and hooks for two orders.
+
+To board, get alongside with strength at least equal to enemy hands plus one per three remaining hull, rounded up. Spirit is your base strength. Piers, the whaler, boarding insurance and Blade rank 3 all help. A wreck loses most of its value. Taking a prize intact lets you enrol it, sell it or parole its crew for a favour.
+
+### Articles
+
+Three votes pass a law. Your first mate backs you. The deck backs you at spirit 5 or higher, Petty once the crew have had four marks in shares. The wounded fund gives one mark in three to the crew, rounded up, and repairs 3 hull per division. Equal shares give them half, rounded up, and restore 2 spirit. Captain’s privilege gives them a single mark and costs 1 spirit.
+
+## Harbours
+
+Sail under truce from the chartroom. To take a port, win a siege, earn a charter, restore exiles with two favours under the asylum law, gain a local ally and win a vote, or steal a gate pass from the signal loft. The inspector moves **after** each gallery action. Avoid his next position. The bell draws him to where you stand on your next action. Complete the local street story for an extra cover point. Leaving drops your bird and working copy but retains completed work.
+
+Only patrols, concluded battles and the successful signal recall advance a **sea turn**. Visits, repairs and time away are safe. Patrols pay one mark and repair one hull. In the chartroom each governor can send you their treasury. It holds 18 marks. Free trade earns 2 per turn. Levies earn 4 but lose one mood. Kitchens raise mood by one. At zero mood the port revolts and takes the treasury.
+
+At pursuit 4 or higher a Crown squadron can sail for a port you hold. The chartroom gives two turns to respond. Intercept it, spend a favour to misdirect it or reach defence 3 to hold unaided. Count one per defence company, two for a fortress and one for mood 4 or 5. Lying low reduces pursuit but leaves an active squadron in play.
+
+## Connections
+
+In [the Pear Sea](sail.md), a full survey or a smoked lens pays for the chart table. A whale scale discounts copper sheathing. Mastering the Navel starts ship fights at closer range. A silver whistle can help the families under the fifty roofs at Scald.
+
+## Spoilers
+
+### Two ways to start
+
+- **By force** — With a fresh sloop hunt Green Ribbon. Cut rigging, close twice, board and enrol Cutpurse. You get a mailbag even if you keep the ship. Return for repairs. This route assumes you have no chart table or Navel mastery.
+- **By stealth** — In any signal loft ring the hand bell, go to the copy room, walk back to the roost and stand still once. Feed the pigeons. Go clockwise, copying the muster, altering the firing tables and meeting the contact on the roof. Slip out the window and read the signal book. Enter again, step directly from the roost into the guardroom and take the pass. Leave and accept surrender. Repeat for all four harbours, then patrol to mark the league.
+
+### The missing day
+
+Board the mail brig, copy a muster, take a port or read a contact’s signal book. From the quarterdeck look for the fourteenth of May. Only local bell actions advance this day. Each six-bell performance repeats alongside your next one. Travel between cities costs no bells.
+
+| Bell | First day | Next day |
+| --- | --- | --- |
+| 1 | Watch at Ladder | Watch at Ladder |
+| 2 | Cut the high cable | Haul the low cable |
+| 3 | Watch at Bridal | Watch at Bridal |
+| 4 | Flood the kitchens | Unbar the chapel |
+| 5 | Watch at Fathom | Watch at Fathom |
+| 6 | Show red | Show white |
+
+Speak to each rescued captain, including Blue Kitt after the sixth bell. Take Edy’s ring to the high bell at Vesper. Hear the paymaster’s account at the muster. End the blockade by any one of these routes.
+
+- **Court** — Present three exhibits. Petty, the loft muster copy and the wedding register suffice.
+- **Signals** — Get Kitt’s reader. Assign Petty and the wedding fleet east, Caspar and the school west. These balance at five each.
+- **Battle** — Caspar’s orders, the old pensioner’s salute at Vesper and beating yesterday’s ship all weaken Admiral Cod. The other Knife copies the orders from your last ordinary victory. Each rescued town reduces her starting hull by two. Board her for the Angry Mirror escort.
+
+With all three cities safe, advance to the fifteenth. You can still revisit the fourteenth. Six marks start a packet line earning four coins once per day on a crossing between Rimhaven and the Jade Estuary. Govern two ports and pass three different articles to found the Floating Parliament and fortify your harbours.
