@@ -77,7 +77,7 @@ export function learn(c,id) {
 export function warm(c,n=1) {
   const f=c.f, was=f.fever
   f.fever=Math.max(0,Math.min(6,f.fever+n))
-  if(f.fever>=4 && was<4) c.log('The little white guards stream past your feet. Fever! Expect hard blows and closed ferry gates. Cool Ard with the thread at any station.')
+  if(fever(f) && was<4) c.log('The little white guards stream past your feet. Fever! Expect hard blows and closed ferry gates. Cool Ard with the thread at any station.')
   if(f.fever<4 && was>=4) c.log('Cool rain. The ferry bells begin again.')
 }
 export function shock(c,n) {
@@ -99,7 +99,7 @@ export function station(c,add,key,to,hint,ok=true,act=null,hours=1) {
 }
 export const phase=c=>(c.hour+c.f.offset)%4
 export const rhythm=['Filling','Rising','Strike','Lull']
-export const fever=f=>f.fever>=4 && !has(f,'hush')
+export const fever=f=>f.fever>=4 && !has(f,'hush') && !f.cycles.includes(2)
 export const unsafe=f=>!!f.flying || f.hunt?.active || !!f.run?.active
 export const list=(xs,empty='none')=>xs.filter(Boolean).join(', ')||empty
 export const inside=id=>id.startsWith('mr') && id[2]===id[2]?.toUpperCase()

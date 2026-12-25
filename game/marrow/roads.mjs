@@ -85,7 +85,7 @@ export function roads(c,add) {
   })
   if(i!==-1) {
     const j=(i+1)%docks.length
-    station(c,add,'pulse',docks[j],'Downstream. Wait for Rising or Strike, grow gills, or calm a fever.',!fever(f) && (p===1 || p===2 || has(f,'gill') || f.concord))
+    station(c,add,'pulse',docks[j],'Downstream. Wait for Rising or Strike, grow gills, or calm a fever.',(!fever(f) || f.concord) && (p===1 || p===2 || has(f,'gill') || f.concord || f.cycles.includes(1)))
     station(c,add,'against',docks[(i+docks.length-1)%docks.length],'Upstream. Spring 3 or the Lull. Adds 1 fever.',p===3 || s.spring>=3 || f.concord,()=>warm(c))
     if(f.stops.length>=2 && !f.panel) {
       for(const dest of f.stops) if(dest!==c.at) add('signal'+dest,'Signal '+c.place(dest).name,{group:'Nerve lines',hint:'Spend one spool. Free with threaded legs.',cost:has(f,'spool')?{}:{mrSilk:1}},()=>{
@@ -102,7 +102,7 @@ export function roads(c,add) {
   }
   if(c.at==='mrTongue') {
     station(c,add,'swallow','mrStove','Ride a mouthful of water.')
-    station(c,add,'breathe','mrSail','Ride an intake of air. Spring 2 or Filling.',p===0 || s.spring>=2)
+    station(c,add,'breathe','mrSail','Ride an intake of air. Spring 2 or Filling.',p===0 || s.spring>=2 || f.cycles.includes(1))
   }
   if(c.at==='mrWhite') {
     station(c,add,'climb','mrEar','Use the handholds. Spring 2, hook feet or rope.',has(f,'hooks') || s.spring>=2 || c.has('rope'))
@@ -113,7 +113,7 @@ export function roads(c,add) {
     station(c,add,'float','mrSea','Let go of the line.')
     station(c,add,'jet','mrLeft','Slip up the return tube with gills or a honey bladder.',has(f,'gill') || has(f,'bladder'))
   }
-  if(c.at==='mrNook') a('spin','Spin nerve silk','Two spools. Use for repairs and instant routes between marked ports.',()=>{
+  if(c.at==='mrNook') a('spin','Spin nerve silk','Two spools. Use for repairs and routes between marked ports.',()=>{
     c.give('mrSilk',2)
     c.log('The net women show you how to loop it around your thumb so that a loud noise won’t undo your work.')
   })
@@ -122,4 +122,3 @@ export function roads(c,add) {
   if(c.at==='mrPearl') station(c,add,'hole','mrCellar','Find the hollow egg. Sight 3 or a pressure pearl.',s.sight>=3 || c.has('deepPearl'))
   if(c.at==='mrRoom') station(c,add,'secret','mrLeft','Walk through the closed valve. Mourning veil or sight 5.',has(f,'gauze') || s.sight>=5)
 }
-

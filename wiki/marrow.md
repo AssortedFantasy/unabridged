@@ -1,0 +1,69 @@
+# Inside Ard
+
+From the Rib Roads, enter **Stitcher’s Landing**. A god of shelter has swallowed whole towns. Borrow a body to cross the stomach, race an air current, hunt the creatures in a wound or seek an audience in the palaces of the heart.
+
+## Play
+
+**Follow the thread home** returns you to the landing. During a hunt, flight, dream or voyage, withdraw or wake first. If you leave a challenge by ordinary travel, you lose that attempt. The saved barge manifest stays packed.
+
+### Change shape
+
+Keep one part each for skin, limbs, throat, crown and core. The body holds eight bulk at first. Each change takes one hour. The list for each region tells you where to discover missing parts. Keep up to three whole bodies as imprints. You can recall one in an hour even if you’ve returned to human form. Shapes and knowledge survive defeat.
+
+| Rating | Useful for |
+| --- | --- |
+| Armor | Every two points soak one point of local damage. Also resists reefs. |
+| Spring | Move between distant bands on a hunt. Avoid steam and steer kites. |
+| Song | Calm prey, repel gulls and appeal to Admission. |
+| Fang | Hit harder, cut through mills and break seals. |
+| Sight | Read a dream, brace against a blow and see through eddies. |
+
+Matching parts give extra ratings. Try bark plates, stone mitts and a ram brow for combat, or velvet, whisper horns and a reed pipe for diplomacy. Fitting a barge, completing a flight, raising three nursery companions and reaching agreement between the thrones each add one bulk.
+
+The small inn on the tongue has travelers looking for rooms in your body. Open their room with the two indicated ratings. You can switch bodies on the journey and wake your passenger at the destination by changing back. After three placements return to Rusk.
+
+### Routes
+
+Each hour the pulse advances from Filling to Rising to Strike to Lull. Downstream boats work on Rising and Strike. The route circles from Stitcher’s Landing through the First Stomach, Admission, South Lung, Departure and Night Orchard. Travel upstream at Lull or with spring 3. That adds one fever. Fever 4 brings patrols, harder hits and downstream restrictions. **Cool the thread** removes three fever.
+
+Sight 2 or threaded legs let you mark ferry ports. Use nerve silk from Threadneedle to travel between them. With threaded legs these trips cost no silk.
+
+The tongue is a good starting point for the gut, lung and White Stair. Up the stair, sing to reach Admission or climb to the chapel in the ear. The two heart palaces connect through the House of Pulse.
+
+### Work inside Ard
+
+- At the Red Hunt, check which bands the next blow hits. Your movement comes first. Call to gain trust, then close in to free the creature. Striking to kill works too. Raise casts in the White Nursery for two white sap each. The last one raised follows you.
+- At the First Stomach, load a barge and survive five reaches. Every three weight makes the obstacles harder. Food shortfalls cost two hull per meal. The preview includes that cost. Bread adds three meals and silk repairs four hull. Buildings you rescue help on later runs.
+- In the Pot District, add up to four flavors. Heat turns sweetness into salt. Match both numbers before serving.
+- At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower or sight 4 lets you miss by one.
+- At the palace, earn one pass on each side, then solve Equal measure. Transfers stop when a cup empties or fills. Undo is free. Ib’s eyepiece or the nursery’s Ring allows single drops.
+
+## Connections
+
+At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new body at ordinary jobs. Pressure pearls from [The drowned railway](deep.md) open a shortcut at Pearl Beach. A freed choir can answer you in the chapel. Listen to the bottles there for a message to the Eastern Register in [The ninth bowl](after.md).
+
+## Spoilers
+
+### Service and flight
+
+The five dishes can be cooked without heat. Try crab and rose, two crabs with rose and tear, tongue with two roses, two crabs with rose and tongue, then crab with tongue and tear.
+
+From a fresh start these steering sequences hit every hoop. Positive numbers go up, negative go down and zero means glide.
+
+| Course | Steering |
+| --- | --- |
+| Blue run | 0, −1, 0, +1, 0 |
+| School train | 0, 0, −1, +1, −2, 0 |
+| Race the cough | −1, 0, −1, −1, 0, +1, 0 |
+
+### Inside the heart
+
+For Equal measure, start with all eight in the ventricle. Pour from ventricle to atrium, atrium to crown, crown to ventricle, atrium to crown, ventricle to atrium, atrium to crown, then crown to ventricle. Engage the mechanism.
+
+The girl can speak on Filling or Rising. The elder can speak on Strike. Both can speak on Lull. Your last line chooses a daily reward of fish and cooling, coin and silk, or healing and sap. Agreement opens both ferry directions and lets you set the pulse at either palace.
+
+### The door
+
+In the Night Orchard take the copper wedge, whistle and portrait from the three dreams. Carry the portrait into the tree, the wedge into the boarding house and the whistle to the shore. The restored memories also get you past the palace guards.
+
+Visit the Quiet Room for the tag. Take it to the Two Thrones after the audience. The door can open permanently onto Hartwood or Stillwater. Both choices let you return.
