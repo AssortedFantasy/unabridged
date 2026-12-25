@@ -1,7 +1,7 @@
 import { chains,stories,cases,finds,titles,cleared,discovered,offended,progress,records,location,stolen,countRead } from './catalogue.mjs'
 import { office,market,floor,home,ui,move,menu,issue,kept,paginate,fileScene,fileActions,indexActions,shortLead,reason,point } from './common.mjs'
 import { hearing,mission } from './suits.mjs'
-import { invite,guests,pairs,boon } from './visitors.mjs'
+import { invite,guests,pairs,boon,benefits } from './visitors.mjs'
 import { appraisal } from './field.mjs'
 
 export const positions={
@@ -11,12 +11,12 @@ export const positions={
   [floor]:{name:'The nine galleries',links:[],desc:'The public comes in under the clock at the Gate. The staff slip through a little door in the panelling.'},
   trVisit:{name:'Visiting hours',links:[],desc:'The porter has taken the umbrellas down to the cellar to dry.'}
 }
-const textBoon=t=>Object.entries(boon[t][1]).map(([k,n])=>'+'+n+' '+k).join(' · ')
+const textBoon=(f,t)=>Object.entries(benefits(f,t)).map(([k,n])=>'+'+n+' '+k).join(' · ')
 export function foyerScene(c){
   const f=c.f
   if(!f.joined)return 'The tenant is a woman named Inga Weir. She has cut the ends off the fingers of her good gloves. “I can find you employment. The countryside is lousy with old boxes. What I need is somebody willing to listen to the people who put them there.”'
   if(f.menu==='guests')return 'Visitors enter at G with '+(c.has('trChair')?'four':'three')+' steps. Display two objects from different sources with a shared material or subject to make a link. You can walk the party through open doors. Closing a tour takes one hour.'
-  if(f.menu==='boon')return 'One appointment at a time. These benefits travel with you. Current · '+(f.badge?boon[f.badge][0]+' · '+textBoon(f.badge):'none')+'.'
+  if(f.menu==='boon')return 'One appointment at a time. These benefits travel with you. Current · '+(f.badge?boon[f.badge][0]+' · '+textBoon(f,f.badge):'none')+'.'
   return 'Field book · '+records(f).length+'/64 sites opened, '+countRead(f)+' attributed. '+f.welcome.length+'/8 delegations. '+f.links.length+'/21 hidden connections.'+
     (f.best?'\nBest visit · '+f.best+' interest on '+f.route+'.':'')+
     (f.lead?'\n'+shortLead(c,f.lead):'')+
@@ -40,8 +40,8 @@ export function foyerActions(c,add) {
     if(f.menu==='guests'){
       for(const t of chains)invite(c,a,t.id)
     }else{
-      for(const t of f.welcome)if(t!==f.badge)a('badge'+t,boon[t][0],textBoon(t),()=>{
-        f.badge=t;c.log('You pin on the little strip of ribbon for '+guests[t].name+'. '+textBoon(t))
+      for(const t of f.welcome)if(t!==f.badge)a('badge'+t,boon[t][0],textBoon(f,t),()=>{
+        f.badge=t;c.log('You pin on the little strip of ribbon for '+guests[t].name+'. '+textBoon(f,t))
       },0,'Appointments')
       if(f.badge)a('unpin','Resign your appointment','Remove the bonus. You may take it up again later.',()=>{
         f.badge='';c.log('You fold the ribbon back into its envelope.')

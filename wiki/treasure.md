@@ -39,6 +39,10 @@ To earn a delegation’s favour, meet all three conditions.
 
 The case room’s **cross-references** give clues for 21 special pairings. Display them together or on consecutive stops. Three such discoveries and three satisfied delegations let you endow the public collection. Choose one appointment at the entrance to carry a delegation’s benefits into other adventures.
 
+Each delegation pays for its best successful guided visit of the day. Admission is half the interest score rounded down, up to 14 coin. Improve the tour before midnight to earn the difference. Each party has its own ticket.
+
+After a successful visit, read that party’s **return request** in the invitation list. They might ask for a bridge crossing or an empty room in the right place. Give a successful tour that also meets their request to improve their appointment permanently. The bonus works whenever you wear that appointment, even if it’s already pinned on.
+
 ## Open days
 
 After one successful guided visit, **Hold an open day** at the entrance. Now several parties walk independently. Each opening has a time limit, a target number of different rooms and a minimum number for each party. Only rooms with objects count, including the starting rooms. A party needs at least one favourite subject or find from its own file. Copies count.

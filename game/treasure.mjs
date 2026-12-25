@@ -6,7 +6,7 @@ import { home,floor,market,office,cells,shortLead } from './treasure/common.mjs'
 import { fieldScene,fieldActions } from './treasure/field.mjs'
 import { missions,mission,prizes } from './treasure/suits.mjs'
 import { floorScene,floorActions } from './treasure/floor.mjs'
-import { tourScene,tourActions,boon } from './treasure/visitors.mjs'
+import { tourScene,tourActions,benefits } from './treasure/visitors.mjs'
 import { positions,foyerActions,foyerScene,caseActions,caseScene,saleActions,saleScene } from './treasure/house.mjs'
 import { tests } from './treasure/tests.mjs'
 import { street,square,gifts,dayScene,dayActions } from './treasure/day.mjs'
@@ -45,13 +45,13 @@ function journal(c) {
 export default {
   id:'treasure',title:'House of Small Things',guide:{at:'market',text:'Go treasure hunting, handle disputed discoveries and build a museum in the old customs hall.'},
   places:{...positions,[street]:square},items:{...items,...prizes,...gifts,trRegister:{name:'Register of the House',desc:'A teaching collection. Wear to carry the knowledge of eight households.',slot:'tool',traits:{lore:2,heart:2,speech:1},tags:'treasure paper book'}},
-  init:()=>({files:{},tips:[],map:[],links:[],closed:[],work:{},welcome:[],sold:{},best:0}),
+  init:()=>({files:{},tips:[],map:[],links:[],closed:[],work:{},welcome:[],sold:{},best:0,tickets:{},commissions:[]}),
   actions(c,add){
     if(c.at===home&&!c.f.joined) {
       foyerActions(c,(id,label,options,run)=>add(id,label,options,()=>{c.f.rooms=cells();run()}))
     }else actions(c,add)
   },
-  bonuses(c){if(c.f.badge)return boon[c.f.badge][1]},
+  bonuses(c){if(c.f.badge)return benefits(c.f,c.f.badge)},
   after(c,a,old) {
     if(!c.f.joined||c.at===old.at)return
     if(old.at===street&&c.f.openDay)c.f.openDay=null

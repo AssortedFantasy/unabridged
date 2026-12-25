@@ -56,6 +56,51 @@ export const boon={
   F:['Shore pilot',{sail:2,rain:2}], G:['Family historian',{lore:1,heart:1}], H:['Crown tracker',{wild:1,stealth:2}]
 }
 
+// A second visit is a commission for a particular exhibition. Each upgrade
+// belongs to that family's appointment, including one already pinned on.
+const requests={
+  A:['craft','Visit a Law exhibit, then Food in a later room.',
+    'Milt leaves a little paper bag at the exit. Inside is one of the weights from his own scales, baked in dough. “Try it again when it cools.”'],
+  B:['focus','At a bench, show Work and Family together.',
+    'Nobody gets up when the bell goes. Dore sits down among them and begins to name the men by the way they folded a sleeve.'],
+  C:['stealth','Take a model bridge over an intervening room.',
+    'Fenil lies on the bridge with his ear to the boards. Below him a whole roomful of people have succeeded in crossing the border without being counted.'],
+  D:['guard','Use a reading light to show an attributed find with an intact record.',
+    'In the light a woman traces the little circles left by a restorer’s brush. At the door she writes a name on the list for evening classes.'],
+  E:['haul','Fill one high cabinet with originals of three different materials.',
+    'The porters bring down the top shelf without disturbing so much as the dust. “See? We could lend the whole room to a school.”'],
+  F:['speed','Show a guest object beside a Travel or Wild things find.',
+    'They put down a length of twine to show where the waterline would come. Well up above the cases. This room, they agree, will float.'],
+  G:['speech','Show one original and its facsimile in separate rooms.',
+    'Sal stands in the doorway where she can just see both things at once. “Now I understand,” she says. “He kept the other half.”'],
+  H:['sight','Walk through an empty room between Wild things and War, in that order.',
+    'Halfway across the empty floor the youngest keeper holds up a hand. A file of invisible deer passes through the party. They wait for the last one.']
+}
+export const benefits=(f,id)=>f.commissions.includes(id)?{...boon[id][1],[requests[id][0]]:1}:boon[id][1]
+const requested=(f,id)=>f.welcome.includes(id)&&!f.commissions.includes(id)
+const brief=id=>requests[id][1]+' +1 '+requests[id][0]+' with this appointment.'
+function fulfilled(c,t){
+  const route=t.route,rooms=route.map(i=>c.f.rooms[i])
+  const has=(r,key)=>r.objects.some(o=>subject(c,o.id)===key)
+  return rooms.some((r,i)=>{
+    switch(t.id){
+      case 'A':return has(r,'food')&&rooms.slice(0,i).some(x=>has(x,'law'))
+      case 'B':return r.fit==='bench'&&has(r,'work')&&has(r,'kin')
+      case 'C':return i>0&&bridge(route[i-1],route[i])
+      case 'D':return r.fit==='glass'&&r.objects.some(o=>{
+        const file=c.f.files[finds[o.id]?.site]
+        return file?.read&&!file.hurt
+      })
+      case 'E':return new Set(r.objects.map(o=>!o.copy&&finds[o.id]?.mat).filter(Boolean)).size===3
+      case 'F':return r.objects.some(o=>!finds[o.id])&&r.objects.some(o=>['route','wild'].includes(finds[o.id]?.theme))
+      case 'G':return r.objects.some(o=>o.copy&&rooms.some(x=>x!==r&&x.objects.some(y=>y.id===o.id&&!y.copy)))
+      case 'H':return !r.objects.length&&i>0&&i+1<rooms.length&&has(rooms[i-1],'wild')&&has(rooms[i+1],'war')
+    }
+  })
+}
+const paid=(c,id)=>c.f.tickets[id]?.day===c.day?c.f.tickets[id].fee:0
+const fee=t=>Math.min(14,Math.floor(t.score/2))
+
 // A few objects tell quite a different story when seen together. Pair
 // identities do not depend on the direction the party walked.
 const notes=[
@@ -144,9 +189,10 @@ export const goal=g=>'Show an original from '+stories[g.id].name+' or show both 
 export function invite(c,a,t){
   const f=c.f,g=guests[t]
   const debt=offended(f,t)
-  a('invite'+t,(f.welcome.includes(t)?'✓ ':'')+g.name,goal(g),()=>{
+  const hint=[goal(g),requested(f,t)&&'Request · '+brief(t),paid(c,t)&&'Paid '+paid(c,t)+' coin today. Only a better visit pays the difference.'].filter(Boolean).join(' ')
+  a('invite'+t,(f.welcome.includes(t)?'✓ ':'')+g.name,hint,()=>{
     f.tour={id:t,route:[],left:c.has('trChair')?4:3,score:0,links:0,seen:[],questions:0}
-    move(c,'trVisit',g.entry)
+    move(c,'trVisit',requested(f,t)?g.name+' have asked for another visit. '+brief(t):g.entry)
     enter(c,6)
   },0,'Visitors',debt.length?'Resolve claims at '+debt[0].name:'')
 }
@@ -157,7 +203,8 @@ const qualify=t=>wants(t)&&t.links>0&&t.score>=8
 export function tourScene(c){
   const f=c.f,t=f.tour,g=guests[t.id],i=t.route.at(-1)
   return [g.name+' · '+t.route.map(code).join(' → ')+' · '+t.left+' steps left.',
-    'Interest '+t.score+'/8 · links '+t.links+' · request '+(wants(t)?'met':'open')+'. '+goal(g),
+    'Interest '+t.score+'/8 · links '+t.links+' · subjects '+(wants(t)?'met':'open')+'. '+goal(g),
+    requested(f,t.id)?'Return visit · '+brief(t.id)+(fulfilled(c,t)?' Ready once the tour succeeds.':''):'',
     roomView(c,i),
     'Link matching materials or subjects from different sources in one room or on consecutive stops. No room repeats.',
     qualify(t)?'The delegation is ready to sign the visitor book.':''].filter(Boolean).join('\n')
@@ -179,12 +226,21 @@ export function tourActions(c,add){
     t.taught=true;t.score+=Math.ceil(c.rank('lore')/2)
     c.log('With the help of a pencil and three slips of paper you show the party how the shape of a hole can tell you what used to lie in it.')
   })
-  a('end','Close the tour',qualify(t)?'Collect admission and earn this family’s favour.':'Return without the favour. No penalty for trying again.',()=>{
+  const admission=Math.max(0,fee(t)-paid(c,t.id))
+  a('end','Close the tour',qualify(t)?(admission?'Collect '+admission+' coin.':'Admission already paid today.'):'Return without the favour. No penalty for trying again.',()=>{
     const ok=qualify(t)
     if(ok){
-      const fee=Math.min(14,Math.floor(t.score/2))
-      c.give('coin',fee)
-      c.log(g.good+' Admission · '+fee+' coin.')
+      if(admission){
+        c.give('coin',admission)
+        f.tickets[t.id]={day:c.day,fee:fee(t)}
+      }
+      if(requested(f,t.id)&&fulfilled(c,t)){
+        const [trait,,story]=requests[t.id]
+        f.commissions.push(t.id)
+        c.log(story+' '+boon[t.id][0]+' now gives +1 '+trait+'.')
+        if(f.commissions.length===8)c.mark('commissions','Mounted eight exhibitions by request')
+      }else if(!f.welcome.includes(t.id))c.log(g.good+' Next visit · '+brief(t.id))
+      c.log(admission?'Admission · '+admission+' coin.':'The porter punches a second hole in today’s ticket.')
       if(!f.welcome.includes(t.id)){
         f.welcome.push(t.id);c.xp('heart',2)
         c.log('New appointment available at the entrance · '+boon[t.id][0]+'.')

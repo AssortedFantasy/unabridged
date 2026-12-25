@@ -1,6 +1,32 @@
 const h=s=>s.split(' ').map(k=>k.includes(':')?k:'treasure:'+k)
 const first=h('go:green go:market go:trHouse join go:market look visitA0 fix sieve citec agree')
+// A single layout can host eight different commissions. Keep F empty for
+// the keepers and use the bridge at C to cross it on Fenil's tour.
+const returnVisits=[first,h('castAll pack near visitE3 fix cast citeb agree objectc take go:green'),'bake','go:woods','wood',
+  h('go:green go:inn look visitG0 fix cast citeb agree objecta take objectd take'),
+  h('go:green go:market buy:cloth buy:oil buy:iron buy:herb go:quay go:coast look visitF0 bath measure cited agree objecta take'),
+  h('go:quay go:market go:trHouse floor fit fitshelf addoriginal place-trA0c addoriginal place-trA0a addoriginal place-trA0d'),
+  h('change roomD fit fitglass addoriginal place-trA0b addloan place-bread change roomA fit fitbench addloan place-wood addcopy place-trA0d'),
+  h('change roomB addoriginal place-trG0d addoriginal place-trE3c change roomC fit fitbridge addoriginal place-trG0a'),
+  h('change roomE addloan place-herb addoriginal place-trF0a change roomH addloan place-cloth change roomI addloan place-knife foyer'),
+  Object.entries({A:'toD',B:'toD toA',C:'toD toA toB toC toI',D:'toD toE toH',E:'toD toA toB',F:'toD toE',G:'toD toA toB',H:'toD toE pause toF toI'})
+    .map(([id,walk])=>Array(2).fill(h('visits invite'+id+' '+walk+' end')))]
 export const tests=[
+  {
+    name:'One house, eight return requests',
+    steps:[returnVisits,h('badges badgeH')],
+    check:c=>c.done('treasure:commissions')&&c.trait('sight')>=1&&c.trait('wild')>=1
+  },
+  {
+    name:'One admission for two identical tours',
+    steps:[first,h('castAll pack close go:trHouse floor addoriginal place-trA0b addloan place-bread foyer'),Array(2).fill(h('visits inviteA talk end'))],
+    check:c=>c.count('coin')===17&&c.f.tickets.A.fee===5&&!c.f.commissions.length
+  },
+  {
+    name:'A new ticket at midnight',
+    steps:[first,h('pack close go:trHouse floor addoriginal place-trA0b addloan place-bread foyer'),Array(2).fill(h('visits inviteA talk end'))],
+    check:c=>c.count('coin')===22&&c.f.tickets.A.day===2
+  },
   {
     name:'The whole house lit',
     steps:[first,h('castAll pack close buy:herb buy:wood buy:cloth go:trHouse floor addoriginal place-trA0b addloan place-bread foyer visits inviteA talk end floor'),
