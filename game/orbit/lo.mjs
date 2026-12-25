@@ -159,6 +159,7 @@ function plan(c,add){
     }
   }
   add('uproot','Lift this door',{hint:'Close the site and its business. You may set up another anywhere on the roads.'},()=>{
+    if(f.stocks)f.stocks[f.buildSite]=[0,0,0]
     f.buildSite=-1;f.buildKind=-1;f.laying=true
     d.shop=-1;d.at=''
     c.log('The road rolls itself up with a little sigh. Where the door stood there is a strip of grass a different colour from the rest.')
