@@ -54,9 +54,13 @@ Each ending closes the way through the floor. You keep the gear you've collected
 | Forty suppers | In the tent, **Ring them home to Brackenford**. Return to the inn with 20 extra coin and 5 Heart XP. | At the inn, help the old company cook. Spend 1 fish and 2 hours for 4 bread and 3 coin. |
 | The hundred acre heart | In the tent, **Take the war into your own heart**. Arrive on the green with 5 Blade XP from the choice. | Under Essentials at any old landmark, send out scouts for 2 hours. They bring back three items drawn from salt, herb, fish, ore, wood, ink and oil. Duplicates are possible. |
 
-### A first-day route without injuries or purchases
+### The way back
 
-After any ending, visit the room upstairs again and look under the rosemary. What you find in the room depends on where you sent the soldiers.
+After any ending, visit the room upstairs again and **Lift the sprig of rosemary**. When you **Walk home in the boots**, the brass key now remembers where you came from. At the inn, **Turn the brass key** to go back there once in one hour. Another walk home replaces the destination. Check your journal if you forget which one it is.
+
+The boots will even remember the trip home from the stone village if you made it before reading the note. If you never caught the boots, they’re still on Brackenford Green.
+
+### A first-day route without injuries or purchases
 
 1. Walk to the green, inspect the footprints and lay crumbs.
 2. Walk to Hartwood, trace the thread and sit with the sleepers. Walk home in the boots.
