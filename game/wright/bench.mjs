@@ -62,7 +62,23 @@ function hours(c,n){
   const hand=Math.min(4,Math.floor((c.rank('craft')+c.trait('focus'))/3))
   return Math.max(1,n-hand)
 }
-const sub=['cut','forms','supply','finish']
+const sub=['cut','forms','supply','finish','measure','rank']
+// Compare the complete plan. A stronger end can hit a frame limit, and
+// one remaining blank may already be needed for another part or dressing.
+const gauges={
+  score:'Service score',pull:'Pull',pace:'Travel',clarity:'Clarity',skin:'Skin',
+  sound:'Least sound',mass:'Least mass',shake:'Least shake',forward:'Forward travel',turns:'Reversals'
+}
+function ranked(c,p){
+  const f=c.f,key=f.gauge,order=['mass','sound','shake'].includes(key)?1:-1
+  const materials=new Map(supplies(c).map(mat=>[mat.id,mat]))
+  for(const {p:part} of Object.values(f.box))materials.set(part.mat.id,part.mat)
+  return [...materials.values()].map(mat=>{
+    const alt={...p,mat},rig=partAt(f,alt),m=prove(rig),{bill,pieces}=inventory(f,rig)
+    const short=allowance(c,bill)
+    return {alt,m,bill,pieces,ready:!short.length&&!!m.beats}
+  }).sort((a,b)=>Number(b.ready)-Number(a.ready)||order*(a.m[key]-b.m[key])||b.m.score-a.m.score||a.m.mass-b.m.mass)
+}
 export const benchPages=['board','plate','parts','patterns','folio','rack','bin','method',...sub]
 export function benchScene(c){
   const f=c.f,r=f.rig,p=f.pick
@@ -78,6 +94,8 @@ export function benchScene(c){
   if(sub.includes(f.page)){
     if(!p)return 'The '+slots[f.part].toLowerCase()+' position is empty. Choose a form to start with ordinary wood.'
     const m=prove(partAt(f,p))
+    if(f.page==='measure')return 'Sort materials by the result at the working end. The other parts and dressings stay as drawn.\n\nCurrent plan · '+badge(m)+'\n'+table(m)+'.'
+    if(f.page==='rank')return slots[f.part]+' · '+gauges[f.gauge]+' · current '+m[f.gauge]+'. Moving designs with enough stock for the whole plan come first. Costs include matching parts in the box.'
     return slots[f.part]+' · '+titlePart(p)+'. '+forms[p.form][1]+'\n'+numbers(fitted(p))+'. Cost '+basket(c,goods(p))+'.\n\nIf fitted: '+wheel(m)+'\n'+table(m)+'.'
   }
   const m=prove(r)
@@ -201,12 +219,33 @@ export function benchActions(c,add){
       return
     }
     if(mode==='supply'){
+      go('measure','Compare materials under load','Rank by service score, weight, quietness or another reading. Check stock for the whole plan.')
       const view=pages(supplies(c),f,7)
       for(const mat of view.list){
         const alt={...p,mat}
         button('stock'+mat.id,mat.name+' · '+c.count(mat.id),numbers(fitted(alt))+'. '+wheel(prove(partAt(f,alt))),()=>{
           f.pick=alt;open(c,'cut','You lay the '+mat.name+' sample on the drawing.')
         },'Stock · including market samples')
+      }
+      turns(c,add,view)
+      return
+    }
+    if(mode==='measure'){
+      for(const [key,label] of Object.entries(gauges))button('sort'+key,label,'Compare the full mechanism.',()=>{
+        f.gauge=key;open(c,'rank','You line up the samples against the same scale.')
+      },'Gauge')
+      go('supply','Browse all materials','Return to the stock list.')
+      return
+    }
+    if(mode==='rank'){
+      go('measure','Change the gauge','Compare by another reading.')
+      const view=pages(ranked(c,p),f,7)
+      for(const {alt,m,bill,pieces,ready} of view.list){
+        const mat=alt.mat
+        button('stock'+mat.id,mat.name+' · '+gauges[f.gauge]+' '+m[f.gauge],
+          wheel(m)+'. '+pieces+' boxed. '+missing(c,bill)+' '+numbers(fitted(alt))+'.',()=>{
+            f.pick=alt;open(c,'cut','You lay the '+mat.name+' sample on the drawing.')
+          },ready?'Stock on hand':m.beats?'Short of stock':'Stalled')
       }
       turns(c,add,view)
       return

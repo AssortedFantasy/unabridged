@@ -69,9 +69,14 @@ function desk(c,add){
     add('supply','Exchange a sawyer’s chit',{group:'Offcuts',hours:0,cost:{wrCoupon:1},hint:'Three wood, one iron and one cloth.'},()=>{
       c.give('wood',3);c.give('iron');c.give('cloth');c.log('A little iron and a deal of wood. The cloth was a sleeve until last Thursday.')
     })
-    add('sweep','Sort offcuts with Sawney',{group:'Offcuts',hours:2,hint:'Two wood and a measure of oil.'},()=>{
-      c.give('wood',2);c.give('oil');c.xp('craft');c.log('Sawney knows most of the old chairs in town by the shape of their backs. When a familiar curve comes out of the heap she lays it gently to one side.')
-    })
+    for(const n of f.swept?[1,4]:[1])add(n===1?'sweep':'shift',n===1?'Sort offcuts with Sawney':'Sort a full shift of offcuts',
+      {group:'Offcuts',hours:2*n,hint:2*n+' wood and '+n+' oil.'},()=>{
+        c.give('wood',2*n);c.give('oil',n);c.xp('craft',n)
+        c.log(!f.swept?'Sawney knows most of the old chairs in town by the shape of their backs. When a familiar curve comes out of the heap she lays it gently to one side.':
+          n===1?'Two good lengths under the splinters. Sawney puts the oil in a stone bottle for you.':
+          'By the last bell you have a stack of eight good lengths and four measures of oil. Sawney has put together one whole kitchen chair. She sits down in it.')
+        f.swept=true
+      })
   }
 }
 const fieldNames={
@@ -96,7 +101,7 @@ function field(c,add){
   add('trace','Copy to drawing board',{hours:0},()=>{f.undo=f.rig;f.rig=structuredClone(r);open(c,'board','You trace around the moving parts.')})
 }
 export default {
-  id:'wright',title:'The Open Bench',guide:{at:'green',text:'Make a machine from your own materials. Try the motion, wear the result or build working installations out on the road.'},
+  id:'wright',title:'The Open Bench',needs:['stone'],guide:{at:'green',text:'Make a machine from your own materials. Try the motion, wear the result or build working installations out on the road.'},
   places,items,
   init:()=>({...benchInit(),...siteInit(),...gearInit(),...orderInit(),...millInit(),joined:false,rove:false,openAt:''}),
   scene(c){
@@ -105,7 +110,8 @@ export default {
     const section=panel(f)
     if(section){
       const txt=section[1](c)
-      return txt+(f.pin>=0&&['board','plate','cut','finish','supply'].includes(f.page)?pinned(c,['cut','finish','supply'].includes(f.page)?{...f.rig,parts:f.rig.parts.map((p,i)=>i===f.part&&f.pick?f.pick:p)}:f.rig):'')
+      const loose=['cut','finish','supply','measure','rank'].includes(f.page)
+      return txt+(f.pin>=0&&(loose||f.page==='board'||f.page==='plate')?pinned(c,loose?{...f.rig,parts:f.rig.parts.map((p,i)=>i===f.part&&f.pick?f.pick:p)}:f.rig):'')
     }
     if(f.page==='field')return title(active(f))+' · '+details(prove(active(f)))
     const r=active(f),job=clients.find(j=>j.at===c.at&&!f.done[j.id]?.pair)

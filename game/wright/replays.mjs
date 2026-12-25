@@ -7,7 +7,7 @@ const city='@market @quay @free @spire @brass'
 const toMarket='@green @market'
 const handover='board build @green open '+again(0,0)
 const several=(n,s)=>Array(n).fill(s)
-const load=[start,several(9,'sweep'),handover,several(7,'.spin'),several(6,'.bake')]
+const load=[start,'sweep shift shift',handover,several(7,'.spin'),several(6,'.bake')]
 const clientRuns=[
   '@market buy:ore buy:iron buy:salt buy:salt buy:rope buy:rope buy:ink',
   'open patterns plan4 build',again(3,0),
@@ -34,6 +34,7 @@ const vennTwin=[
   'part5 forms formpad supply stockcloth fit build requests client2 chalk pair'
 ]
 export default [
+ {name:'Working quartz from the Delve',steps:play(start,'sweep @green .spin @market buy:iron buy:ore buy:rope @pass @mine stone:join stone:visit stone:book stone:section stone:inspect stone:glean open board part4 supply measure sortclarity stockstoneQuartz fit build install anchor haul'),check:c=>!c.has('stoneQuartz')&&c.f.yards.mine[0].rig.parts[4].mat.id==='stoneQuartz'&&c.count('wood')===6},
  {name:'A dry week keeps the turns from the rain',steps:play(start,'board part1 forms formstream fit build install anchor',several(17,'.rest')),check:c=>energy(c,c.f.yards.wrBench[0])===12},
  {name:'The morning shift replaces the turn spent on timber',steps:play(start,'board build @green @woods open install anchor site charter help',several(8,'.rest'),'.wood'),check:c=>energy(c,c.f.yards.woods[0])===9&&c.count('wood')===3},
  {name:'Maker’s inscription',steps:[play(start,'board'),{id:'wright:rename',answer:'Het goes up'},play('build @green open requests client0 deliver')],check:c=>c.f.done.saw.original.inscription==='Het goes up'},

@@ -6,7 +6,11 @@ From Brackenford Green enter **The Open Bench** and take a joint in the bench. S
 
 Start on the drawing board. **Assemble** makes everything at once, using matching cut parts first. The new machine is in hand on the travelling rack. You can carry four. The first drawing matches Iva’s letter on the green.
 
+Sort offcuts once with Sawney to unlock a full shift. Each two hours gives two wood and one oil. A full shift takes eight hours.
+
 Drawing is free. Open any position, choose a form, try different materials, sizes and dressings, then **Fit sketch to plan**. The plate updates while you work. Frame, driver and working end are compulsory. Two stages and a fitting are optional. Swap with the previous sketch to undo an edit. Name your invention before assembly to keep the inscription on your machine. Six private pages hold copies for later.
+
+Under **Choose material**, select **Compare materials under load**. Pick a reading such as least sound or highest pull. The bench tests each sample in the complete machine, keeping the rest of your plan fixed. Working designs with enough stock come first. A matching piece in the box counts even if you have none of its raw material left.
 
 - **Parts and costs** lets you cut a particular piece ahead of time. The box holds paid pieces. Copying one into the plan leaves it in the box until assembly.
 - **Travelling rack** lets you copy a machine or take it apart. Taking it apart saves all the pieces. Strip a piece to recover its base material, losing the dressing.
