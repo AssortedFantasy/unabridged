@@ -59,7 +59,10 @@ function doors(c,add){
   }
   if(!f.ash&&!f.finish) {
     for(const [k,result,label,hint] of routes)if(!f[result])move(k,label,hint,'“'+f.cry+'!” On the far side of the square a door flies open. '+c.place(k).name+'. I go in at a run.')
-    if(f.rescued.length<5)move('wrBlast','Rescue those left in the storm','A new crossing. Earlier rescues hold.','Down the spiral of white steps with a loose board under each arm. I want them all. I want every swimmer.')
+    const rescue=f.rescued.length<5
+    if(rescue||!c.done('wrath:untouched'))move('wrBlast',rescue?'Rescue those left in the storm':'Cross the furnace unburned',
+      (f.ship.i>=0?'Resume this crossing.':'Set out again.')+' Earlier rescues hold. Earn snow feathers for a crossing without heat or hull damage.',
+      rescue?'Down the spiral of white steps with a loose board under each arm. I want them all. I want every swimmer.':'I have seen something white in the trough of the last wave. I take Tam by the sleeve and point. He gets up and goes for the shutters.')
   }
   if(breached(f)>=2)move('wrCrown',f.finish?'Destroy the last of Doru':f.war?'Return to the fight':'Climb the king','Reach him after two victories. All three weaken his armor.','I set my hand on the lowest black hair of his head. I look down all the way into the heart of Amar. I look up the length of the god. “Come down to me,” I say. “I’ll meet you halfway.”')
 }

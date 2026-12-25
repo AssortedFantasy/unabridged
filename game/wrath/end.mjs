@@ -79,15 +79,23 @@ const doors={
   coast:'In every tooth of the wave a boat of doors. Tam has taught the whole city to sail. The shore opens like a pair of hands and all the boats go sliding in.',
   sky:'I climb to the top of the last ladder and put my hand on the bare head of the morning. I can see the little boats coming up from below. I can see the edge of the world and a road going out beyond it.'
 }
+function ashes(c,k){
+  // These are the people the player remembers pulling aboard, never survivors.
+  const raised=id=>c.f.rescued.includes(id)
+  if(k==='mine')return 'The woman at the pan wants to know why I am sitting here watching a pin go white in the fire. '+(raised('M')?'I tell her about Miri. How to get a woman twice my weight out of the sea with one hand. The way you have to get a grip on the bone above the wrist. I show her on my own arm.':'I draw the five towns of the Hand for her in the dirt with the toe of my shoe.')+' She pushes the work to the back of the hearth and sits down beside me.'
+  if(k==='coast')return 'A shutter has washed up on Shingle Bay. I carry it the length of the strand and back looking for its fellow. Then I stand it up among the bonfires of the fishermen and cut Red Tam’s name into the wood. There is room underneath for his wife and his daughter. I never asked him their names.'
+  if(k==='sky')return raised('Z')?'There is a black feather on the top step. I know what Zet would have made of it. I spread it out over the blue and for half a breath there is evening in the world. When I let it go it comes apart in the ordinary way of ash.':'On the Blue Stair the wind lifts a little ash out of my hair. I watch it rise until my neck hurts. I was sure I could see the plan of a street in it.'
+  return 'The hound gets up from the settle. I have been saying “'+c.f.cry+'” to the apple logs in a voice too low for anyone else to hear. '+(raised('O')?'I remember the movement in Ossa’s throat when she took her mouth back. On my own throat I can find the very place.':'I lay the poker down where I found it.')+' He comes across the floor and leans his whole weight against my knees.'
+}
 export function epilogue(c,add){
   const f=c.f,k=c.at
   if(!f.end||!doors[k]||f.opened.includes(k))return
   add('look','Look through the fire after Doru',{group:'Every fire',hours:0,hint:'A final return to the place I heard them. One lesson and one door.'},()=>{
     f.opened.push(k);c.xp(k==='sky'?'lore':k==='coast'?'wild':k==='mine'?'craft':'heart',3)
-    c.log(f.ash?'In this fire too the hollow of the city. The ashes so hot that the bottom of the sky has turned to glass. Into that glass I carve a name, my own. I am '+c.name+'. I am the last of Amar.':doors[k])
+    c.log(f.ash?ashes(c,k):doors[k])
     if(f.opened.length===4){
       c.mark('world','Looked through all the doors of fire')
-      c.log('The journey is accomplished. I put my hand out to steady the world as I step off.')
+      c.log(f.ash?'I have been to all four fires. Into the glass at the bottom of the sky I carve one more name, my own. I am '+c.name+'. I am the last of Amar.':'The journey is accomplished. I put my hand out to steady the world as I step off.')
     }
   })
 }

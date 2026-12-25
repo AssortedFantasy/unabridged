@@ -4,6 +4,7 @@ import {origin} from './incense.mjs'
 
 const parts=['Eye','Crown','Breast','Heart']
 const caps=[10,12,12,18]
+const armor=f=>caps.map((n,i)=>n-(breached(f)===3&&i<3?2:0)-(f.ash?4:0))
 const vow=['iron','breath','salt']
 const intent=[
   ['iron','Chains down','I see a chain coming through the clouds with a sheer wall of prisoners swinging at the end.',5,1,0],
@@ -33,9 +34,9 @@ const pickTarget=(hp,to,step=0)=>{
   }
 }
 function begin(c) {
-  const f=c.f,all=breached(f)===3
+  const f=c.f,limits=armor(f)
   f.war={
-    hp:caps.map((n,i)=>n-(all&&i<3?2:0)-(f.ash?4:0)),struck:[false,false,false,false],
+    hp:limits.slice(),limits,struck:[false,false,false,false],
     turn:0,to:0,city:full(f),power:Math.min(rage(c),3+Number(c.rank('blade')>=4)+Number(kept(f,'O'))),used:[],
     frozen:Number(f.streams.includes(0)),echo:Number(f.twin),
     career:c.job,host:f.host,gold:c.count('coin'),repair:false,open:false
@@ -96,16 +97,20 @@ function predict(c,s,move) {
   const echo=Math.max(0,s.echo-Number(swung))+(move.echo||0)
   const repair=turn===3&&!f.streams.includes(2)&&!s.open
   const before=hp.map((n,i)=>s.hp[i]-n)
-  const mend=repair?hp.findIndex((n,i)=>i<3&&n>0&&n<caps[i]):-1
-  if(mend>=0)hp[mend]=Math.min(caps[mend],hp[mend]+3)
-  return {hp,to,city,power,heal,damage,turn,frozen,echo,struck,snapped,stopped,before,mend,open:to===3}
+  // The anvil closes wounds. It cannot undo a victory won before the climb.
+  const limits=s.limits??armor(f)
+  const mend=repair?hp.findIndex((n,i)=>i<3&&n>0&&n<limits[i]):-1
+  const restored=mend<0?0:Math.min(3,limits[mend]-hp[mend])
+  if(mend>=0)hp[mend]+=restored
+  return {hp,to,city,power,heal,damage,turn,frozen,echo,struck,snapped,stopped,before,mend,restored,open:to===3}
 }
 function forecast(c,s,p) {
   const n=p.before.flatMap((x,i)=>x?[parts[i]+' −'+x]:[])
   if(p.heal)n.push('heal '+p.heal)
   if(p.damage)n.push('hit '+p.damage+' before Guard')
   else n.push('safe')
-  if(p.mend>=0)n.push('repair '+parts[p.mend])
+  if(p.mend>=0)n.push('repair '+parts[p.mend]+' +'+p.restored)
+  if(!p.hp[3]&&!c.f.ash&&(breached(c.f)<3||c.f.rescued.length<5||!c.done('wrath:untouched')))n.push('Final blow. Closes the storm and unfinished battles.')
   if(p.city!==s.city)n.push(p.city<=0?'climb lost':'Amar → '+p.city)
   if(p.power!==s.power)n.push('fury → '+p.power)
   if(p.echo)n.push('double '+p.echo)

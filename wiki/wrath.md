@@ -8,7 +8,7 @@ Hear the Hammer at Copper Delve, Salt at Shingle Bay and Breath at the Blue Stai
 
 **The burning sea** moves the ship sideways before you steer. Port, Wake and Starboard run from left to right. You can see the next crest and the one after. Salt leaps straight to the second, using only its drift. Holding before the wind recovers lift. Hammer breaks obstacles and Breath stops the wind and the blast. Check the landing and hull damage before you commit. A wreck restarts the crossing with everyone you raised already safe.
 
-**Amar** has three ways to strike the king. Complete two to reach him. All three weaken his armor. Go back to sea for swimmers you missed before going for the kill.
+**Amar** has three ways to strike the king. Complete two to reach him. All three weaken his armor on the next climb. Go back to sea for swimmers you missed or for a crossing without heat or hull damage. Even after rescuing everyone, you can try again for the snow feathers. Breaking the king’s heart ends the crossings and any unfinished battles.
 
 - Under the Bronze Hand, run between neighboring roofs and cut through the fingers. Every finger strikes a different pattern. Watch the preview for safe ground, grip and health costs. Breaking the attacking finger cancels the blow. At zero grip you start the assault over.
 - In the rain, roll three rivers across the king’s pan. An exit works once, in the direction marked. Remember you can tilt toward an edge even when a river already sits on it. Undo up to twenty actions or start over. The finger hook lets you anchor one river.
@@ -39,4 +39,4 @@ With Ossa and no past chosen when you first saw the candle, call Keeper, Winter 
 
 Confirming **ASH** destroys Amar and everyone in it permanently. You lose future rescues, unfinished side battles and living reunions. You keep trophies already earned. You gain two Might and lose one effective Heart everywhere, subject to the usual skill limits. Doru loses four strength from every part and cannot break your footing. You still have to kill him.
 
-Breaking his heart gives you the choice of a sun at your back, a mace or river shoes. All three kill him forever. Go back to the city afterward. Look through the fires at the inn, mine, coast and Blue Stair to complete the return.
+Breaking his heart gives you the choice of a sun at your back, a mace or river shoes. All three kill him forever. Go back to the city afterward. Look through the fires at the inn, mine, coast and Blue Stair to complete the return. If you burned Amar, the people you first saved at sea still shape what you remember at those fires.

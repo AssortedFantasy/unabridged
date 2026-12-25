@@ -8,8 +8,12 @@ const rain=steps('towrFall','pan',...[...'10301212132'].map(k=>'tilt'+k),'pour',
 const mouth=steps('towrCry','sing',...'door moon bee wolf sea red'.split(' ').map(k=>'note'+k),'host','back')
 const crown=steps('towrCrown','climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','blowsalt','killmace')
 const burn=[steps('towrCrown','kindle'),{id:'wrath:ash',answer:'ASH'}]
+const ashes=[city,rain,mouth,burn,steps('climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','killflood','dawnash','out')]
 export const tests=[
-  {name:'king in the pit',steps:[city,rain,mouth,burn,steps('climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','killflood','dawnash','out','ashes')],check:c=>c.done('wrath:dead')&&c.has('wrShard')&&c.f.ash},
+  {name:'five rescues and a cracked hull',steps:[gate,travel.slice(0,-1),steps('shipwake','swear','towrBlast'),travel],check:c=>c.has('wrFoam')&&c.count('wrBell')===1&&c.count('wrFlag')===1&&c.f.rescued.length===5},
+  {name:'the anvil cannot restore a burned crown',steps:[city,hand,mouth,burn,steps('climb','blowiron','aim2','blowbreath','blowbreath')],check:c=>c.f.war.hp[1]===8&&c.f.war.hp[2]===5},
+  {name:'king in the pit',steps:[ashes,'wrath:ashes'],check:c=>c.done('wrath:dead')&&c.has('wrShard')&&c.f.ash},
+  {name:'four fires after the last fire',steps:[ashes,steps('@clock','@sky','look','@high','@pass','@mine','look','@pass','@market','@quay','@coast','look','@quay','@market','@green','@inn','look')],check:c=>c.done('wrath:world')&&['Ossa','Miri','Zet','Red Tam'].every(name=>c.state.log.some(e=>e.text.includes(name)&&e.turn>ashes.flat(Infinity).length))},
   {name:'knowledge of the workshop',steps:[steps('.path:past','.path:pastmill','.path:traincraft','.path:takeclock'),city,rain,hand,steps('towrCrown','climb','blowcalling','blowpast')],check:c=>c.f.war.hp[0]===0&&c.f.war.career==='clock'&&c.f.origin==='mill'},
   {name:'thrower of bones',steps:[steps('.path:past','.path:pastchart','.path:trainlore','.path:takeoracle'),city,rain,hand,steps('towrCrown','climb','blowcalling','blowpast')],check:c=>c.f.war.hp[1]===6&&c.f.origin==='chart'},
   {name:'the city behind three fires',steps:city,check:c=>c.at==='wrCity'&&c.f.rescued.length===5&&c.done('wrath:untouched')},
