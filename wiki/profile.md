@@ -10,13 +10,15 @@ In **Equipment**, open **Outfits**. You can save four named sets of gear and cha
 
 ## Word of mouth
 
-People talk fastest at the inn and on the green. Rumours take several days to travel as far as the Meridian or the Velvet Border. Each place takes an interest in different achievements. A fighter can attract a challenge where an explorer might be offered a guide. A healer who is also a thief can meet suspicion first. After answering one invitation, check for others.
+People talk fastest at the inn and on the green. Rumours take several days to travel as far as the Meridian or the Velvet Border. Each place takes an interest in different achievements. A fighter can attract a challenge where an explorer might be offered a guide. If several people recognize you, choose who gets to speak first. The others wait. Sometimes one answer changes what the next person will offer.
 
 Travel incognito to conceal your reputation on these roads. Friends who know you personally, other factions and the law can still recognize you. Putting your hood back restores introductions.
 
 ## Spoilers
 
 - A reputation for making things can get workshops established in your name. Teach instead of taking a fee to collect timber each day.
-- If a household opens its home to you, you can recover all health there in one hour. Extortion can close that door for good.
+- If a household opens its home to you, you can recover all health there in one hour. Selling protection or calling in a debt can close that door for good. A safe house earned by making amends for theft is a separate refuge.
+- Try bringing [the woodcutters home](core.md) and selling a prize from [the Left Glove](heist.md). At Cloth Market, hear the people with broken tools first. Teach them and you can sign over six days of timber to make amends. Look under Identity for the day your share resumes.
 - An echo from the unquiet dead can turn a mortal wound into a narrow escape. You can collect several in different places.
 - Try pairing [the royal survey](atlas.md) with [the retreat](hound.md) and [a mountain ascent](crag.md) to be called Waykeeper. Diplomats can earn The red judge by winning admission to [the bar](bar.md), ending [the siege](host.md) and facing [the Left Glove trial](heist.md).
+- For Hero of the common hearth, [ring the soldiers home](key.md), rescue the woodcutters and see three travellers safely through the night at [the White Apron](feast.md). Earning all eight signatures there also satisfies the last requirement.

@@ -45,25 +45,36 @@ const other={
 }
 const keyOf=(c,k)=>k+'-'+c.at
 const memory=(c,k)=>c.f.responses[keyOf(c,k)]
-function notoriety(c){
-  return recognitions(c).find(({key})=>!memory(c,key))
+const speakers={warrior:'the challenger',rogue:'the woman with the purse',dead:'the mourners',maker:'the people with broken tools',loved:'your friends',traveller:'the travellers'}
+function invitations(c){
+  const options=recognitions(c).filter(({key})=>!memory(c,key)&&!(key==='loved'&&c.f.closed[c.at]))
+  const n=options.findIndex(({key})=>c.f.speaking===keyOf(c,key))
+  if(n>0)options.unshift(...options.splice(n,1))
+  return options
 }
 export function scene(c){
-  const r=notoriety(c)
+  const [r]=invitations(c)
   if(!r)return
   const person=[c.name,c.state.identity?.title].filter(Boolean).join(', ')
   return other[r.key][(distance[c.at]+c.day)%2]+' They’ve heard of '+person+'. “'+r.title+'.”'
 }
 function react(c,k,story){
   c.f.responses[keyOf(c,k)]=c.hour+1
+  c.f.speaking=''
   c.log(story)
 }
 export function actions(c,add){
-  const r=notoriety(c)
+  const [r,...waiting]=invitations(c)
   if(!r)return
   const group='Your reputation'
   const cost=(cost,hint)=>({group,cost,hint})
   const k=r.key
+  for(const {key,title} of waiting){
+    add('first'+key,'Hear '+speakers[key]+' first',{group,hours:0,hint:'They know this story · '+title+'. Keep the other invitations.'},()=>{
+      c.f.speaking=keyOf(c,key)
+      c.log('You make room for '+speakers[key]+'.')
+    })
+  }
   if(k==='warrior'){
     const risk=Math.max(1,12-c.rank('blade')-c.trait('might'))
     add('meet','Accept a challenge to first blood',{group,hint:'The challenger pays '+(risk<6?'20':'9')+' coin. Risk '+risk+' damage.'},()=>{
@@ -72,7 +83,7 @@ export function actions(c,add){
       if(c.hp>0&&Object.keys(c.f.responses).filter(x=>x.startsWith('warrior-')).length>=4)c.mark('ring','The fighter to beat')
     })
     add('turn','Have them carry your baggage',{group,hours:0,hint:'Save time on your next two ordinary roads.'},()=>{
-      c.f.porters=2;react(c,k,'Every man who wanted to try his strength gets to try it. You walk out of town without a single thing in your hands.')
+      c.f.porters+=2;react(c,k,'Every man who wanted to try his strength gets to try it. You walk out of town without a single thing in your hands.')
     })
   }
   if(k==='rogue'){
@@ -82,9 +93,18 @@ export function actions(c,add){
       c.mark('money','Protection money')
     })
     add('settle','Pay for the losses yourself',cost({coin:18},'Make amends. A local safe house will open.'),()=>{
-      c.f.shelter[c.at]=true
+      c.f.shelter[c.at]='safe'
       react(c,k,'The woman finishes adding up the loss and slides your coins off the counter into her apron. “Back entrance,” she says. “If they come for you.”')
     })
+    const yard=c.f.yards[c.at]
+    if(yard!=null){
+      const resume=Math.max(yard,c.day-1)+7
+      add('surety','Sign over six days of timber',{group,hint:'Make amends and open a safe house. Your pupils keep your share until day '+resume+'.'},()=>{
+        c.f.yards[c.at]=resume-1
+        c.f.shelter[c.at]='safe'
+        react(c,k,'Your youngest pupil asks for the list of losses. At each name she makes a little drawing. A table. A cupboard. A child’s bed with a ship for a headboard. “Six mornings,” she says. The woman with the purse gives you a key to her back door.')
+      })
+    }
   }
   if(k==='dead'){
     add('hear','Speak for the unquiet dead',{group,hint:'An hour lost and a voice gained. Carry an echo for the next time you fall.'},()=>{
@@ -108,7 +128,7 @@ export function actions(c,add){
   }
   if(k==='loved'&&!c.f.closed[c.at]){
     add('stay','Stay with old friends',{group,hours:3,hint:'Full health and food for the road. Leave a door open to you.'},()=>{
-      c.heal(c.maxHp);c.give('bread',3);c.f.shelter[c.at]=true
+      c.heal(c.maxHp);c.give('bread',3);c.f.shelter[c.at]??=true
       react(c,k,'Somebody got the story wrong. By the time you’ve straightened it out the sun has moved the width of a door across the yard.')
     })
     add('ask','Call in the debt',{group,hours:0,hint:'A gift worth '+(10+3*c.rank('heart'))+' coin. You can never visit this household again.'},()=>{
@@ -123,13 +143,14 @@ export function actions(c,add){
       react(c,k,'You find yourself drawing in the bad parts first. Where the ship went down. Where you ran. The rest is filling in the distances between them.')
     })
     add('swap','Trade news of the roads',{group,hours:0,hint:'A guide for the next four public roads.'},()=>{
-      c.f.porters=4;react(c,k,'In exchange for telling the true depth of the fords you get an introduction to a company of runners.')
+      c.f.porters+=4;react(c,k,'In exchange for telling the true depth of the fords you get an introduction to a company of runners.')
     })
   }
 }
 export function services(c,add){
-  if(c.f.shelter[c.at]&&!c.f.closed[c.at]&&c.hp<c.maxHp)add('house','Slip into a friendly house',{group:'Essentials',hint:'Full recovery.'},()=>{
-    c.heal(c.maxHp);c.log('Your friends keep watch while you sleep.')
+  const safe=c.f.shelter[c.at]==='safe'
+  if((safe||c.f.shelter[c.at]&&!c.f.closed[c.at])&&c.hp<c.maxHp)add('house',safe?'Slip into the safe house':'Slip into a friendly house',{group:'Essentials',hint:'Full recovery.'},()=>{
+    c.heal(c.maxHp);c.log(safe?'You let yourself in by the back. A bolster under the covers fills the bed in the front room. You sleep upstairs.':'Your friends keep watch while you sleep.')
   })
   if(c.f.yards[c.at]!=null&&c.f.yards[c.at]<c.day)add('timber','Collect the first cut',{group:'Essentials',hint:'Three wood from your pupils.'},()=>{
     c.f.yards[c.at]=c.day;c.give('wood',3);c.log('Good straight grain from the very heart of the tree.')

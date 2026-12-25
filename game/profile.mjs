@@ -21,7 +21,7 @@ export const identities=[
  ['Waykeeper','atlas:finish','hound:knot','crag:first'],
  ['The red judge','bar:admitted','host:peace/host:victory','heist:trial'],
  ['Songs for a new country','song:family/song:land','stage:company/stage:house','press:issue','library:reader/library:editor'],
- ['Hero of the common hearth','key:wake','core:home','feast:star'],
+ ['Hero of the common hearth','key:wake','core:home','feast:host/feast:crown/feast:star'],
  ['Of the old road','hound:child/hound:river/hound:king/hound:trees'],
  ['The divided','mirror:free/mirror:twins','dream:child/dream:charter'],
  ['Of the drowned clock','words:graduate','loop:tomorrow','logic:champion/logic:master'],
@@ -49,6 +49,9 @@ function profile(c){
   if(i.note)rows.push(i.note)
   rows.push(c.fame+' recorded deeds · '+Object.keys(c.state.seen).length+' places visited')
   if(i.anon)rows.push('You travel incognito on the old roads.')
+  if(c.f.porters)rows.push('Local guides for '+c.f.porters+' more road journeys.')
+  for(const [at,day] of Object.entries(c.f.yards))if(day>c.day)
+    rows.push('Your timber at '+c.place(at).name+' goes to repay losses. Collect again on day '+(day+1)+'.')
   return rows.join('\n\n')
 }
 function sets(c,add){
@@ -70,9 +73,12 @@ function sets(c,add){
     })
   }
 }
+const home='go:green helm go:woods cut:2 cut:1 wait wait wait window go:green tell go:market buy:rope go:green go:woods home go:green'.split(' ')
+const trip=(id,words)=>words.split(' ').map(k=>k.includes(':')||k==='rest'?k:id+':'+k)
+const stride=trip('heist','go:market go:heistDen hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell go:market')
 export default {
- id:'profile',title:'Name and reputation',guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
- profile,scene,init:()=>({sets:{},titles:false,porters:0,echo:0,responses:{},closed:{},shelter:{},yards:{}}),
+ id:'profile',title:'Name and reputation',needs:['heist','key','feast'],guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
+ profile,scene,init:()=>({sets:{},titles:false,speaking:'',porters:0,echo:0,responses:{},closed:{},shelter:{},yards:{}}),
  items:{
    prBone:{name:'Speaking knuckle',desc:'One of the old soldiers answers your questions.',tags:'bone relic',slot:'charm',traits:{spirit:3,lore:1}},
    prPattern:{name:'Gelding’s hinge',desc:'A pattern for a joint that can stand twice the load.',tags:'tool metal',slot:'tool',traits:{craft:1,might:2}}
@@ -115,6 +121,17 @@ export default {
    sets(c,add)
  },
  tests:[
+  {name:'one good turn pays for a bad one',steps:[home,stride,'profile:firstmaker','profile:teach','profile:surety','profile:ask',
+    'path:past','path:pastsiege','path:trainblade','path:takeward','profile:house',
+    c=>c.f.yards.market===c.day+5?'rest':'still owe six mornings',Array(17).fill('rest'),'profile:timber'],
+    check:c=>c.f.closed.market&&c.f.shelter.market==='safe'&&c.count('wood')===3&&c.hp===c.maxHp},
+  {name:'protection money closes the family door',steps:[home,stride,'profile:take','profile:teach'],
+    check:c=>c.f.closed.market&&!scene(c)},
+  {name:'a place at three tables',steps:[
+    trip('key','turn ask go:green prints bait go:woods red sit go:green home up hush inside duck share roll wake'),home,
+    trip('feast','go:market buy:wood buy:wood go:green go:vine go:feastHouse sign seat0 go:feastHearth addbread addfeastCurd cookfire serve go:feastHouse expand bed favor0'),
+    trip('feast','seat1 go:feastHearth addfish addherb cookpot serve go:feastHouse bed rest rest turn0 turn1 laundry seat2 go:feastHearth addfeastCap addherb cookfire serve go:feastHouse bed rest rest'),
+    'profile:titles','profile:style11'],check:c=>c.state.identity.title==='Hero of the common hearth'},
   {name:'take a name and keep an outfit',steps:[{id:'profile:name',answer:'Kitt'},'wear:knife',{id:'profile:set0',answer:'Fisher'},'remove:knife','profile:use0','go:green','go:market','sell:knife','profile:use0'],
     check:c=>c.name==='Kitt'&&c.f.sets[0].name==='Fisher'&&!c.wears('knife')&&!c.has('knife')},
   {name:'leave a note',steps:[{id:'profile:note',answer:'The rooms have no corners.'},'profile:mask'],check:c=>c.state.identity.anon&&c.state.identity.note.endsWith('corners.')}
