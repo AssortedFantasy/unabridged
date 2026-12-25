@@ -24,6 +24,8 @@ All the laws above you still work, even opposites. If you want two powers at onc
 
 ## Connections
 
+With a [past](path.md) you can lend one sleeper a day of your life. It gives an extra law in that sleeper’s layer and below, even on future visits. The siege brings weight, the wedding flight, the mill repair, the map open doors, disgrace a wall and the harvest rain. Ask what they saw back at the exchange. Let them keep the day to invite them into other nested nights, or reclaim it for a missing object. Reclaiming ends this exchange permanently.
+
 Check the night ledger at the exchange. After an outcome, expect mail **12 hours after waking**. The journal names the meeting place. Visit even if you were elsewhere when the post arrived.
 
 Mrs Batt’s workbench turns a missing raindrop into two salt, a gull feather into two cloth, a night tooth into two ink or a door pin into two iron. It’s worth keeping one of each. Try the hedge knight’s brass key in the salt. If everyone escaped [Hare’s End](hall.md), ask Mrs Batt about a house that dreams.

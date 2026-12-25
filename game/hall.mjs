@@ -55,6 +55,34 @@ const stains = [
   'A face comes up under the bridal veil. Polly’s eyes bulge above it. When it sinks back there is a stripe of lime across her mouth.',
   'A wet thumb comes through the stone. It wipes the sign of a door on Crook’s forehead.'
 ]
+// A toast binds the reader to the place the guests remember them in.
+// Takeoff conditions use the remembered past, not a mutable profession.
+const placeCards={
+  siege:['Take command of the bells','There’s a strip of skin where the name should be. You wore a strip just such as that against the rub of a belt in the winter lines. Beneath the tapping of glasses you can hear a drum. It’s in the bread. The further down you press your thumb into the crumb the quicker they beat it.','There is trouble on your left. It will be on your right by morning. You give the order to turn the line about. Fifty faces pressed into the soft undersides of the rolls turn with you.'],
+  mill:['Offer Kit a vice for a hand','Your old master sits here. He is looking at you with his good hand in his mouth. The fingers are dark as damsons past the second joint. You notice a screw under the seat and the neat, workmanlike way it has been let into the oak. You know who did it.','You get your shoulder into the timber and lift it bodily, seat, man and all. “I want my wages,” you say, and carry him out to where Kit can set the dogs on him.'],
+  court:['Answer for Polly at the altar','A woman next to you opens her mouth. She has lost every word again. The man on the further side of her is too ill even to sit up straight. The taste of her name is on your tongue before you get yours out. “You’ll do it,” she says at last, with your own lips.','You sing the little word you gave the woman at the other wedding. Nobody in the room is at all pleased to hear you put it in the negative. The glass contracts like the pupil of an eye. A girl comes through on her hands and knees.'],
+  cell:['Put your face in the coat','Here’s a high stool drawn up under a beam. Here’s a piece of wool, coarse and greasy where the palms have rubbed it. Here, at the height of your dislocated arm, somebody has made a loop for a drinker to rest an elbow in. You know how this crowd will sound when they’ve worked themselves up to it.','A man wedges himself through the tight ranks, lifts the front of his coat and puts it over your face. You hear the scrape of one foot on the boards, a grunt and the sound of someone spitting a piece of tongue on the floor. You still don’t know what he looks like.'],
+  field:['Sow a strip of clean grain','You have been given the only clean white bread at table. Under it a hand’s length of the first bad straw that year. You can smell the house where everybody sat watching it rain. There was one window you could see the field through. For a long time there seemed nothing very much the matter with it.','You pick out a very few good heads. In the damp under the boards they come up at once. A woman goes down on her belly to eat, and fifty pairs of heavy boots come to life and trample right over her. She lies chewing. For a little while you can get people past her.'],
+  chart:['Fold the plan of the tomb','It’s the comma on your map. There is your whole town, a little red huddle under a thumbnail, and there is an addition to the town at the top end where the shop used to stand. There is a lid to the addition. Under the lid an old man trying to speak.','You turn the map over and get a fingernail under the back of the comma. On the other side the floor of the chapel turns up suddenly at one end, spilling a man and three dead mice down the aisle.']
+}
+function toast(c,add) {
+  const f=c.f,old=f.card||c.past
+  if(!placeCards[old])return
+  const [label,sight,result]=placeCards[old],group='The place laid for you'
+  if(!f.card)return add('drink','Drink from the cup marked '+c.name,{hours:0,group,hint:'The house sets a place according to the life you left.'},()=>{
+    f.card=old;c.log(sight)
+  })
+  const victim={mill:0,court:1,chart:2}[old]
+  if(f.usedCard||victim!==undefined&&!waiting(f,victim))return
+  const hint=victim!==undefined?'Free '+wedding[victim]+' without a knock.':old==='siege'?'Shift the next bell back one place now, without a knock.':old==='cell'?'The stranger will take the next two unprotected touches.':'The next two unprotected touches fall on the wheat.'
+  add('recall',label,{group,hint:hint+' Once only.'},()=>{
+    f.usedCard=true
+    c.log(result)
+    if(victim!==undefined)safe(c,victim)
+    else if(old==='siege')f.knocks=(f.knocks||0)+2
+    else f.substitute=2
+  })
+}
 const deaths = [
   'There is a dry settling sound. Kit is gone as far as the shoulders into the brick. The dogs draw him the rest of the way by his wrists. You hear the little metal sound of his ring coming off.',
   'Polly tries to step out on her own. The glass takes her apart in long clear strips and stacks them neatly in the bed. The impressions of her fingers on the door handle stay warm.',
@@ -74,6 +102,9 @@ function ring(c) {
   else if(f.ward) {
     delete f.ward
     c.log('The rook springs on the little white shadow and eats it like a moth. Your pinch of salt is gone.')
+  } else if(f.substitute){
+    f.substitute--
+    c.log(f.card==='cell'?'The stranger’s coat gives a little jump as the lash comes down.':'The rustle of a handful of stalks snapping at once.')
   } else if(!f[k]) {
     c.log(stains[i]+' One more touch will kill '+wedding[i]+'.')
     f[k]=1
@@ -219,7 +250,11 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %short ${other} ${memory} ${truth} field rollN rollE rollW sea count talkPol record|Leave after three steps|dead0 dead2 free1 record
 %reset ${other} ${memory} ${truth} field ${steps('NSNSNSNSNSNSN')} reset rollN rollW rollE sea count talkKit trade|The mill only|free0 dead1 dead2 trade
 %seat @green @market buy:wood buy:cloth @green @woods @fell @haGate back ${memory} ${truth} field ${walk} sea @fell @woods @green @market @quay @coast coat glove wear:hallMitts seat|On the shingle|+hallMitts seat
+%tune path:past path:pastcourt ${road} front drink recall|The singer|free1 !free0
+%vice path:past path:pastmill ${road} front drink recall|The millwright|free0 !free1
+%reach path:past path:pastfield path:trainwild path:takebear ${other} ${memory} share ${truth} field rollW rollN reach|By hand|free0 reach
 `,{
+  needs:['path'],
   guide:{at:'fell',text:'At the wedding gate, go in to save the bride and her family or find a way into the walls.'},
   enrich:{
     hallMitts:{slot:'hand',tags:'cloth garment wool red',traits:{warmth:2,guard:1,haul:1}},
@@ -235,7 +270,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f)
     const text=[news(f)]
-    if (wedding.some((_,j)=>waiting(f,j))) text.push('Only actions marked “Knock” move her. After each she touches one in order — Kit, Polly, Crook, repeat. Second touch kills. Next — '+wedding[i]+(!waiting(f,i)?' (empty)':f.hook?' (you take '+hookLoss(c)+' damage)':f.ward?' (protected)':f['chalk'+i]?' (fatal unless freed or protected)':' (first touch)')+'.')
+    if (wedding.some((_,j)=>waiting(f,j))) text.push('Only actions marked “Knock” move her. After each she touches one in order — Kit, Polly, Crook, repeat. Second touch kills. Next — '+wedding[i]+(!waiting(f,i)?' (empty)':f.hook?' (you take '+hookLoss(c)+' damage)':f.ward?' (protected)':f.substitute?' (touches covered — '+f.substitute+')':f['chalk'+i]?' (fatal unless freed or protected)':' (first touch)')+'.')
     if(at==='haBake'&&waiting(f,0)) text.push('Dogs from left to right — '+[4,2,1].map(bit=>((f.dogs??5)&bit)?'teeth out':'asleep').join(', ')+'. Each lever reverses two dogs.')
     if(at==='haBed'&&waiting(f,1)&&f.show) text.push(mirrors(f))
     if(at==='haKirk'&&waiting(f,2)&&f.named) text.push('The trumpet is hungry. '+(f.pie?'You feel the weight of the purse in your pocket.':'A trail of crumbs leads to the kitchen.'))
@@ -249,11 +284,23 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
   actions(c,add) {
     const {at,f}=c
     if(at==='haRoot'&&f.wage&&f.lamb&&f.pins&&!f.wake) memories(c,add)
+    if(at==='haRoot'&&f.eye&&!f.share&&['hand','house','oath','oracle','bear','clock'].includes(c.job))
+      add('share','Show Jill the use of your hands',{hours:0,hint:'Remember how to move a person without rolling the house. One chance at a rescue in the nine fields.'},()=>{
+        f.share=c.job
+        c.log({
+          hand:'You know the weight of a head well enough to take it with one palm. “Let me do that,” she says. You can feel a hand the size of a millpond moving gently under the back of your skull.',
+          house:'You make the motion of holding back a door so someone can come through with both hands full. A whole section of wall leans back to show you she understands.',
+          oath:'You lift two fingers. After a pause two tall black objects rise out of the fell. They come a little way towards each other, close enough to hold a body between them.',
+          oracle:'You show her how you can roll the bones of one person in your fist without disturbing the bones of another. A faint thunder. She has taken up some men and put them down again.',
+          bear:'You let her in under the weight of your winter sleep. When you come to, you’re holding the roof up with a single hand and she’s flexing her free fingers against the sky.',
+          clock:'You trace the little wheel that frees a single tooth and locks the whole train in place behind it. She turns one glass eye in its socket to watch how you do it.'
+        }[f.share])
+      })
     if(at==='haRoll') dance(c,add)
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f), group='The bells'
     const knock=(id,label,hint,act)=>{
-      const warning = !waiting(f,i)?'Empty room.':f.hook?'You take '+hookLoss(c)+' damage unless you free '+wedding[i]+'.':f.ward?'Noll protects the next victim.':f['chalk'+i]?wedding[i]+' dies unless freed this turn!':wedding[i]+' will be marked unless freed.'
+      const warning = !waiting(f,i)?'Empty room.':f.hook?'You take '+hookLoss(c)+' damage unless you free '+wedding[i]+'.':f.ward?'Noll protects the next victim.':f.substitute?'The next touch is covered.':f['chalk'+i]?wedding[i]+' dies unless freed this turn!':wedding[i]+' will be marked unless freed.'
       add(id,label+' · Knock',{group:'Break the spell',hint:hint+' '+warning},()=>{act();ring(c)})
     }
     if(waiting(f,i)&&!f.ward&&!f.hook){
@@ -268,6 +315,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
       delete f.hook;c.log('The hook leaves a dent like a wedding ring.')
     })
     if(at==='haFeast') {
+      toast(c,add)
       if(wedding.some((_,j)=>waiting(f,j))) knock('dummy','Ring for service','Pass a turn.',()=>c.log('Somewhere a chair legs it down a flight of stairs.'))
       if(f.will&&waiting(f,2)) add('deed','Give Crook to the house',{group:'The last toast',hint:'Ends the wedding. Crook will live in the walls. Jill escapes. Any of the couple still trapped will die.'},()=>{
         f.deed=f.end=1;c.mark('deed','A husband for Hare’s End')
@@ -373,6 +421,12 @@ function memories(c,add) {
 
 function dance(c,add) {
   const {f}=c, b=f.board||start, group='Roll Hare’s End'
+  const local=drops.findIndex(([t],j)=>t===tile(b)&&waiting(f,j))
+  if(local>=0&&f.share&&!f.reach)add('reach','Take '+wedding[local]+' out by hand',{group,hint:'Rescue here regardless of which room is down. Once per dance.'},()=>{
+    f.reach=true
+    c.log('The first time she goes in too deep. On the second try you can feel the little hot beating thing between her fingers.')
+    safe(c,local)
+  })
   if(b.path.length<13&&!f.swivel&&f.pin&&(c.rank('craft')>=2||c.rank('lore')>=3||c.trait('focus')>=2))
     add('hinge','Swing the house on the bent pin',{group,hint:'Once per dance. Turn a half circle without using a step. Top and bottom stay put.'},()=>{
       f.swivel=true
@@ -401,7 +455,7 @@ function dance(c,add) {
     })
   }
   if(b.path.length||f.swivel) add('reset','Begin the dance again',{group,hours:0,hint:'Return to Hill. Put everyone back inside for another try.'},()=>{
-    delete f.swivel
+    delete f.swivel;delete f.reach
     delete f.board
     for(let i=0;i<3;i++){
       if(f['free'+i]) f['practised'+i]=1

@@ -12,6 +12,7 @@ import * as bram from './dream/bram.mjs'
 import * as noon from './dream/noon.mjs'
 import * as tam from './dream/tam.mjs'
 import * as book from './dream/book.mjs'
+import {lend,visit,guest} from './dream/held.mjs'
 import {names,top,title,count,keys,figure} from './dream/thread.mjs'
 import {overview,school,weave} from './dream/loom.mjs'
 import {house,pension,agenda,wake,tick,contact} from './dream/day.mjs'
@@ -48,7 +49,7 @@ function bench(c,add) {
 }
 
 export default {
-  id:'dream',title:'The Fifth Bed',
+  id:'dream',title:'The Fifth Bed',needs:['path'],
   guide:{at:'veil',text:'At the Sleepers’ Exchange, learn to have someone else’s dream and change what happens in the morning.'},
   places:{
     dmHouse:{name:'Sleepers’ Exchange',links:['veil'],desc:'Four iron beds in the back room of a little dairy. Over each pillow a framed sampler. In the space between the beds the floor is scoured white by the passage of something heavy.'},
@@ -82,6 +83,7 @@ export default {
     })
     if(at==='dmHouse'){
       pension(c,add)
+      visit(c,add)
       bench(c,add)
       if(c.has('dmBook'))add('map','Open the book of possible lives',{group:'Tam Pepper',hours:0},()=>{
         c.move('dmTown');c.log('You pull the ribbon through the pages. A line of buildings comes into focus.')
@@ -91,7 +93,10 @@ export default {
       if(top(f)){
         if(!f.page) {
           if(f.hand)tam.stairs(c,add,wake)
-          else nights[top(f).id].actions(c,add)
+          else {
+            nights[top(f).id].actions(c,add)
+            lend(c,add);guest(c,add)
+          }
         }
         weave(c,add)
       }

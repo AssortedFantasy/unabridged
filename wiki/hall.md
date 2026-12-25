@@ -24,6 +24,8 @@ You have **13 steps** to bring the captives out and reach Sea gate. Step out of 
 
 ## Connections
 
+If you chose a [past](path.md), drink from the cup bearing your name at the high table. The follow-up depends on the life you led. A singer can speak for Polly, a millwright can free Kit, a map reader can reach Crook, a veteran can change the next bell, and a clerk or a former field hand can divert two touches. In the wall, try showing Jill your hands as a surgeon’s mate, keeper of open doors, witness, reader of bones, winter sleeper or maker of small hours. You can take one person straight out at their field each dance.
+
 Return to the gate after the wedding. Count heads and speak to the survivors. With **Noll’s visiting card** you can find the rook on Houndfell, collect a gem and share bread for 6 health. The **Latch of Hare’s End** opens a passage from the gate to Stillwater on the [King’s Survey](atlas.md).
 
 If all three captives escape, ask about dreaming houses at the [Sleepers’ Exchange](dream.md) on the Velvet Border. An old acquaintance has left a mark there.

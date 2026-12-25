@@ -14,7 +14,7 @@ export const prize={
 }
 export const keys=[...signs]
 export const top=f=>f.nights.at(-1)
-export const has=(f,key)=>f.nights.some(n=>n.law===key)
+export const has=(f,key)=>f.nights.some(n=>n.law===key||n.borrowed===key)
 export const outcome=(f,key)=>f.promises[key]||f.days[key]
 export const count=f=>Object.keys(f.days).length
 export const tones=f=>f.nights.map(n=>n.law).filter(Boolean)

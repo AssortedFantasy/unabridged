@@ -36,6 +36,8 @@ Speech and Guile raise delivery prices. Deliver a piece, share a yard shift with
 
 ## Connections
 
+After Tod hears about his father and before the anniversary, you can tell him about your [past](path.md). In the second year ask what he told the neighbours. The story drawn under your name or kept in your pocket will be different for each past. Check family afternoons for extra work in your current trade. A gleaner, for example, can cover all meals that week.
+
 **Read the messages** at the kitchen table or follow the journal. Most visits can still be made after two years. The glazier’s price must be arranged before settling Nell’s choice. Beryl’s outing is an alternative to the party at home.
 
 You can ask for one-time help from friends in [Hare’s End](hall.md), [The Fifth Bed](dream.md), the [Travelling Surgery](kin.md), [the guild](guild.md), the [taproom](inn.md), [the White Apron](feast.md) and several other adventures. Completing the vigil also opens a way to recognise Polly in the mirror and Bram at the dinner table.

@@ -12,6 +12,7 @@ import {company,after,loft,loftScene,known} from './grief/home.mjs'
 import {workshop,workScene,sell} from './grief/yard.mjs'
 import {abroad,list} from './grief/visits.mjs'
 import tests from './grief/tests.mjs'
+import {personal,paid} from './grief/tod.mjs'
 const sections={
   table:'Talk at the table',shift:'Plan family afternoons',pay:'Put in money or supplies',company:'Ask the neighbours',trip:'Read the messages',help:'How the household works'
 }
@@ -35,11 +36,12 @@ function rooms(c,add) {
   if(!f.started)return
   if(f.finished)return after(c,add)
   const page=f.page||'table'
-  if(page==='shift')accounts(c,add)
+  if(page==='shift'){accounts(c,add);paid(c,add)}
   if(page==='pay')pantry(c,add)
   if(page==='company')company(c,add)
   if(page==='table'){
     chapters(c,add)
+    personal(c,add)
     close(c,add)
   }
   for(const [id,name] of Object.entries(sections)) {
@@ -55,7 +57,7 @@ function rooms(c,add) {
   }
 }
 export default {
-  id:'grief',title:'The Table at Penny Stairs',places,items,init:fresh,tests,
+  id:'grief',title:'The Table at Penny Stairs',places,items,init:fresh,tests,needs:['path'],
   guide:{at:'quay',text:'A girl on Penny Stairs needs help bringing a board inside. Follow a bereaved family through the next two years.'},
   scene(c) {
     const {at,f}=c

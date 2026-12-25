@@ -26,6 +26,8 @@ const meet='RGTD fifth invite giveR giveT giveD giveG propose'
 const all=[road,rack,'send GTD keepR wake',kite,'touch RTD keepG wake',dinner,'books RGD keepT wake',house,'lease RGT keepD wake']
 const town='map readPlan penR plot0 plot1 plot2 penD plot6 plot7 plot8 penT plot4 penG plot3 plot5 charter epilogue close'
 export default [
+  {name:'The old vice',steps:steps('path:past path:pastmill',road,'visitT lend granny smile wake echo returnDay'),check:c=>c.f.gifts.T&&c.f.returned&&c.has('dmIvory')},
+  {name:'The atlas',steps:steps('path:past path:pastchart',road,'visitG lend wake echo keepDay visitT RDR underD breakIn chalk towash draw tohall getwax jump'),check:c=>top(c.f).room==='wash'&&top(c.f).hand==='wax'},
   {name:'Mrs Batt’s glass',steps:steps(road,'visitT GTD keepR wake visitD RGT keepD wake bench sewdmLoop wear:dmLoop visitR route tow tow tow dispatch wake'),check:c=>c.f.posted&&c.wears('dmLoop')},
   {name:'Morning',steps:steps(all,'visitR RTR underT RGR underG RDR underD',meet,'hand DDD break step GGG break step TTT break step RRR break step',town),check:c=>c.has('dmStamp')&&c.done('dream:town')&&c.done('dream:child')},
   {name:'Town beyond sleep',seed:127,steps:steps(all,'visitT',meet,'found wake',town,'brass rest @veil metlease mettouch @clock @sky @fell @woods @green @market metbooks chair @green @inn stamp'),check:c=>c.at==='dmHouse'&&c.done('dream:owner')&&c.done('dream:charter')},
