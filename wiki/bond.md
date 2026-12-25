@@ -34,6 +34,8 @@ Friends and lovers travelling with you from [The Wedding Breakfast](pair.md) can
 
 People from [The Country Under the Stairs](mirror.md) can join after judgment. Personal stories can use experience from the [Parliament of Wicks](fen.md), [the drowned railway](deep.md), [the court of small forfeits](heist.md) and many other journeys. If you’re curious how a companion views a decision you already made, look under Talk on the road.
 
+If you framed somebody in [Good company for a rogue](disgrace.md), Lua has strong views on the subject. Take them along to help put things right.
+
 ## Spoilers
 
 ### The four near home

@@ -77,6 +77,9 @@ const eyes={
   'deep:divorce':'“I can separate most married people in an evening if you give me a good start. A city! You have my most unqualified admiration.”',
   'heist:quiet':'“You went by that room where they have the little green boxes? Oh, I was in there once. Under the impression I was being tried for something. Turned out they thought I was a witness to the sale of a mule.”',
   'heist:trial':'“See how many can hear it from outside. You can be tried in open court in Lorn with room in the court for one member of the public and his pet bird.”',
+  'disgrace:accuse':'“It’s a lovely trick. You put a thing into somebody’s pocket and the name of a thief comes out of it.” Lua puts both hands in their own pockets. “I wonder if you’d mind showing me how to get the name back in.”',
+  'disgrace:admit':'“It takes quite a bit of nerve to make a good confession. I’d do it a lot more if I could get away with it.”',
+  'disgrace:recant':'Lua gives you the word for a retraction on the far bank. It turns out to be the noise the ferry makes going backwards against the chain.',
   'road:bride':'“Where there’s a single person entitled to say the marriage is good, there’s a single person who can make it very expensive. Always get the whole camp to stand up.”',
   'road:lover':'“People always ask me what you can get for a man who’s got two identities. It’s a woman with two wedding days I’d go out of my way to see.”',
   'road:courier':'“Carry a little bag of your own out where they can see it. Gives them something to take their minds off the one they’re being paid to watch.”',
@@ -191,7 +194,7 @@ Object.assign(eyes,{
   'loop:reunion':'“I should have thought once you got between the trains you’d be there forever. Did you get to see if there were many more in there with her?”'
  }
 })
-const bitter=new Set(['silk:buyout','host:pupils','sail:spoil','lists:alone'])
+const bitter=new Set(['silk:buyout','host:pupils','sail:spoil','lists:alone','disgrace:accuse'])
 export function past(c){
  const k=c.f.active,p=friend(c.f)
  return Object.keys(eyes[k]).filter(key=>key[0]!=='!'&&!p.memory[key]&&c.done(key))

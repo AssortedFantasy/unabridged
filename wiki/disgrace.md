@@ -18,9 +18,9 @@ Use an ordinary pen to part people from their valuables. Lore and focus totallin
 
 Test the lining. You can reach either end of a row of items. Take a thing and its weight fills your palm. Stolen goods are yours immediately. Slip them up your sleeve to reset your grip for free apart from the time. Overfilling your hand costs up to two health and leaves the item behind. Flash a coin for two points off the next lift, or brush past to rotate the first two things to the back.
 
-Taking the named prize still leaves the rest of the pocket. You’ll earn an Invisible sleeve for emptying two pockets completely. **Work a crowd** in Training can give you a shortcut straight to the prize at another stop, at the cost of the other loot.
+Taking the named prize still leaves the rest of the pocket. Once you’ve inspected a pocket, even taking its prize by another scheme leaves the other contents. You’ll earn an Invisible sleeve for emptying two pockets completely. **Work a crowd** in Training can give you a shortcut straight to the prize at another stop, at the cost of the other loot.
 
-Clerks and cutpurses can plant one prize on another person. This also lifts the recipient’s own prize if still available. Return to the original owner to collect. Matching vices add five coin. Visit the person you framed again to hear the consequences.
+Clerks and cutpurses can plant one prize on another person. This also lifts the recipient’s own prize if still available. Return to the original owner to collect or admit the theft and forgo the fee. Matching vices add five coin. Visit the person you framed to hear the consequences. You can clear their name before or after hearing the gossip. Either repay the fee or return their own unequipped prize. Clearing their name doesn’t erase what already happened.
 
 ### Factor
 
@@ -46,6 +46,7 @@ Sell away from the hatching place for three coin per size, or turn an animal loo
 - Ordinary actions in [Brackenford](core.md) can reveal a second income. Try working the oven or buying ink. Seize the opportunity according to your current calling. At the same oven a cutpurse gets an opening in the crowd, a factor gets two willing subscribers, a smuggler grows live cargo and a clerk gets stationery.
 - Look again in [Sir Pim’s rooms](key.md), at [the Left Glove](heist.md), in [the Window Baths](spy.md), in [the Hundredweight](gaol.md) or at [the Ninth Daughter](silk.md). Some opportunities rely on work done there.
 - With an alias and a stolen trophy, people enrolled in [The Hue and Cry](wanted.md) can put a writ on the wrong person. The common roll has to be active.
+- [Lua](bond.md) objects to paid accusations. With Lua leading, visit the person you framed and spend eight hours correcting the story together. You can keep both the reward and the prize.
 
 ## Spoilers
 

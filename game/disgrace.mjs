@@ -3,6 +3,8 @@
 // remember an earlier calling. Access follows current job OR the cell past.
 // Milestones :past, :vole, :paper, :velvet, :house, :beast, :plant, :all,
 // :circuit and one wedding ending :marry / :drop / :take / :double / :fail.
+// :admit (before payment), :accuse and :recant follow the planted prizes.
+// Each swaps entry keeps its own outcome. Lua notices paid accusations.
 import {items,init,clerk,active,job,title,target,taste,rank,owner,prop,id,act,menu,page,alias,hand,pen} from './disgrace/common.mjs'
 import {remember,tricks,papers,reaction} from './disgrace/clerk.mjs'
 import {exchanges,gossip,palms,fenceScene} from './disgrace/palm.mjs'

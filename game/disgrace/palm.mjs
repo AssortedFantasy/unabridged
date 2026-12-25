@@ -74,7 +74,7 @@ const truth=(x,y)=>taste(x)===taste(y)?'the same vice':taste(x)==='spite'?'an ol
 const offerPrice=(x,y)=>4+rank(x)+rank(y)+(taste(x)===taste(y)?5:0)
 export function fenceScene(c){
   if(c.f.page!=='plant')return
-  return 'Put a stolen thing into somebody else’s pocket. Name the person you planted it on to the old owner for coin. See the new owner again to hear what happened. Matching vices are especially profitable. Equipped trophies stay with you.'
+  return 'Put a stolen thing into somebody else’s pocket. Name them to the old owner for coin or admit the theft yourself. Visit the person you blamed to hear what happened or make amends. Matching vices are especially profitable. Equipped trophies stay with you.'
 }
 function plant(c,add){
   const f=c.f,actn=act(c,add,'A useful association'),k=c.at
@@ -85,7 +85,7 @@ function plant(c,add){
     actn('plant'+x,'Plant '+prop(x),'Spend it. Collect '+value+' coin later from '+owner(x)+' at '+c.place(x).name+'. '+truth(x,k)+'.',()=>{
       f.swaps.push({from:x,to:k,value,done:false})
       c.log('There is a click, scarcely audible, as two lives that ought never to have touched one another meet in the bottom of a pocket.')
-      if(!f.taken[k])steal(c,k,'palm');delete f.palm[k]
+      if(!f.taken[k])steal(c,k,'palm')
       c.xp('guile',2);page(f,'here')
     },{cost:{[id(x)]:1}})
   }
@@ -100,7 +100,7 @@ export function exchanges(c,add){
   if(f.page!=='here')return
   const p=f.palm[k],action=act(c,add,'A cutpurse’s eye')
   if(role==='palm'&&(p?p.stack.length:!f.taken[k])){
-    action('inspect','Test the lining of the pocket','Take a look at five things. Lift anything you like from either end.',()=>{
+    action('inspect','Test the lining of the pocket',(p?p.stack.length+' left. ':'Five things inside. ')+'Lift anything you like from either end.',()=>{
       f.palm[k]??=step(c,rank(c.at)===3);page(f,'hand')
       c.log('You lay a finger gently on the seam. The weight down one side is different to the weight down the other.')
     },{hours:0})
@@ -112,15 +112,21 @@ export function exchanges(c,add){
     },{hours:0})
   }
   if((role==='palm'||clerk(c))&&trophies(c).some(x=>x!==k))menu(c,add,'plant','Plant a stolen article','Swap a trophy for the prize here. Earn more on returning to the original owner.','The exchange')
-  const x=f.swaps.find(y=>y.from===k&&!y.done)
+  const x=f.swaps.find(y=>y.from===k&&!y.done&&!y.cleared)
   if(x){
+    action('admit','Tell '+owner(k)+' where you hid it','Give up the reward. Clear the other person before anyone is accused.',()=>{
+      x.cleared='admit'
+      c.log('You describe the pocket, the lining and the little shift of the hand. “Can you do it again?” asks '+owner(k)+'. You do. This time you have to put everything back.')
+      c.mark('admit','Owned up before the wrong name went round')
+    })
     action('report','Denounce '+owner(x.to),'Collect '+x.value+' coin for the information. Both parties will remember.',()=>{
       x.done=true;c.give('coin',x.value)
       c.log('You say the name once and then again, very slowly, to let the full outrage get in. '+owner(k)+' repeats it in a voice quite new to you. “That one?”')
+      c.mark('accuse','Took money for naming the wrong person')
       if(f.swaps.filter(s=>s.done).length>=3)award(c,'plant','Turned three strangers against one another','disTeeth')
     })
   }
-  const y=f.swaps.find(z=>z.to===k&&z.done&&!z.heard)
+  const y=f.swaps.find(z=>z.to===k&&z.done&&!z.heard&&!z.cleared)
   if(y){
     action('uproar','See what your lie has done','A new quarrel. A fresh opportunity.',()=>{
       y.heard=true;f.angle[k]=true;f.shame++
@@ -134,6 +140,24 @@ export function exchanges(c,add){
       c.give('disLouse')
     },{hours:0})
   }
+  // One accusation per stolen original. Resolve the one you just heard
+  // about first, even when several possessions were planted at this stop.
+  const r=f.swaps.findLast(z=>z.to===k&&z.done&&z.heard&&!z.cleared)||y
+  if(r){
+    const speaker=owner(r.from),mark=owner(k)
+    const clear=how=>{
+      r.cleared=how;f.angle[k]=true
+      c.mark('recant','Withdrew a paid accusation in public')
+      c.log('“Louder,” says '+mark+'. You have always thought of a confession as something to be done on your knees, in a small room. You have to get on a chair for this one.\n\n'+(how==='lua'?
+        'Lua gives it out in both voices. Then they start on all the little dialects between here and the coast. You spend the day going door to door with the stool.':how==='money'?
+        'The reward goes back to '+speaker+' with the '+prop(r.from).toLowerCase()+'. You stay on the chair until your knees hurt, answering questions from people in the back row.':
+        'When you bring out the '+prop(k).toLowerCase()+' there is a little gasp of recognition. '+mark+' makes you tell the story of that theft too, right up to the moment it came back.')+
+        (r.heard?' A correction has to go everywhere the first story went. Somebody lends you a pencil.':' The rumour gets as far as the door, meets the truth coming back and goes no further.'))
+    }
+    action('recant','Clear '+mark+' and repay the reward','Withdraw the charge over '+prop(r.from)+'. Repay '+speaker+' in full.',()=>clear('money'),{hours:2,cost:{coin:r.value}})
+    if(loose(c,k))action('restore','Hand back '+prop(k)+' and speak up','Return their own prize as evidence. Keep the fee for blaming them over '+prop(r.from)+'.',()=>clear('prize'),{hours:4,cost:{[id(k)]:1}})
+    if(c.state.flags.bond?.active==='lua')action('translate','Make the rounds with Lua','Clear '+mark+' over '+prop(r.from)+' in every language. Keep the fee and the prize.',()=>clear('lua'),{hours:8})
+  }
 }
 // Eyewitness statements are optional leads, not a demand to go back.
-export const gossip=(f,c)=>f.swaps.filter(x=>!x.done).slice(0,2).map(x=>'Collect from '+owner(x.from)+' at '+c.place(x.from).name+'.').join(' ')
+export const gossip=(f,c)=>f.swaps.filter(x=>!x.cleared&&!x.heard).slice(0,2).map(x=>x.done?'Face '+owner(x.to)+' at '+c.place(x.to).name+'.':'Speak to '+owner(x.from)+' at '+c.place(x.from).name+'.').join(' ')

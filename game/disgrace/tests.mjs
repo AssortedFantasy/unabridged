@@ -1,6 +1,7 @@
 const start=['path:past','path:pastcell']
 const steps=s=>s.trim().split(/\s+/).map(k=>k[0]==='!'?k.slice(1):k[0]==='@'?'go:'+k.slice(1):k==='h'?'disgrace:openhere':'disgrace:'+k)
 const test=(name,job,s,check)=>({name,steps:[start,job?['path:trainguile','path:take'+job]:[],steps(s)],check})
+const planted='!path:use h flick @green h openplant plantinn @inn h '
 export default [
  test('Whipping post','','h meet pastchurch miracle @green h old @market !buy:cloth h prop @quay @free h join callmarket speech insult insult marry',c=>c.has('disGold')),
  test('wedding bells','','h meet pastwidow scribe @green h old @market @quay h rose promise @free h join spoon spoon spoon drop',c=>c.done('disgrace:drop')&&c.f.loot===27),
@@ -15,6 +16,11 @@ export default [
  {name:'two invented names',steps:[start,...steps('!path:trainguile !path:takebarter h'),{id:'disgrace:alias',answer:'Mister'},'disgrace:openstock',{id:'disgrace:name',answer:'Prince and Co'}],check:c=>c.f.firm==='Prince and Co'&&c.f.alias==='Mister'},
  test('stranger','','!wear:pathCoat h meet pastwidow scribe @green h old @market @quay @free h join ruin speech insult double',c=>c.done('disgrace:double')),
  test('crowd','palm','!path:use h flick @green h openplant plantinn @inn h report',c=>c.has('disXgreen')&&c.f.swaps[0].done),
+ test('name yourself','palm',planted+'admit @green h',c=>c.f.swaps[0].cleared==='admit'&&!c.done('disgrace:accuse')&&c.count('coin')===20),
+ test('return the fee','palm',planted+'report @green h recant',c=>c.f.swaps[0].cleared==='money'&&!c.f.swaps[0].heard&&c.count('coin')===20&&c.has('disXgreen')),
+ test('the other theft','palm',planted+'report @green h uproar restore',c=>c.done('disgrace:recant')&&c.f.swaps[0].heard&&!c.has('disXgreen')&&c.count('coin')===26),
+ test('keep the lining','palm','!path:use h flick @green h inspect liftLeft h openplant plantinn @inn h admit @green h inspect',c=>c.f.palm.green.stack.length===3&&!c.f.palm.green.stack.includes('prize')&&c.count('disXgreen')===1),
+ test('already picked','palm','!path:use h flick @green h inspect liftLeft liftLeft loose liftLeft h openplant plantinn @inn h admit @green h inspect',c=>c.f.palm.green.stack.length===2&&c.count('disXgreen')===1),
  test('animals','salt','!path:use h openzoo hatchschool @green h openzoo looseschool @inn @green h vermin',c=>c.has('disXgreen')&&c.f.used['ridgreen']),
  test('Uninterested buyer','salt','h openzoo hatchwire @green @market h openzoo sellwire',c=>c.count('coin')===16&&!c.f.cargo.length),
  test('The third new stop','salt','h openzoo hatchwire @green @market @green @market @quay h openzoo sellwire',c=>c.count('coin')===23&&!c.f.cargo.length),

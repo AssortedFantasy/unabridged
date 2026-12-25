@@ -16,7 +16,10 @@ const breakWord=meal+' guilty buy:cloth @quay with talk smile view menu help mea
 const school='bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt cup cut cut cut rest heave butt cut back butt dart back dart dart commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run shade heave cut heave'.split(' ').map(k=>'lists:'+k).join(' ')
 const lies='@green @market @pass meet takenico @ruin s stone hero @pass @mine s deputy @pass @market @green @woods @fen s low measure @woods @green @market @pass @ruin s old deaf menu talk'
 const twoRows=lies.replace('s deputy','with talk owe refuse menu story deputy')
+const frame='path:past path:pastcell path:trainguile path:takepalm path:use disgrace:openhere disgrace:flick @green disgrace:openhere disgrace:openplant disgrace:plantinn @market @quay meet takelua @market @green @inn disgrace:openhere disgrace:report'
 export const tests=[
+ test('Lua hears a name',frame,c=>c.f.roster.lua.disagree==='disgrace:accuse'),
+ test('In every language',frame+' with talk listen @green disgrace:openhere disgrace:translate',c=>!c.f.roster.lua.disagree&&c.f.roster.lua.memory['disgrace:recant']&&c.state.flags.disgrace.swaps[0].cleared==='lua'&&c.has('disXgreen')),
  test('Two things wrong at Six Boards','@green @listsYard '+school+' @green @market @quay @free @court @hostYard host:accept host:roster host:hirepupils @court @ruin @pass meet takenico menu talk bond:pasthost:pupils bond:pastlists:alone listen listen',c=>!c.f.roster.nico.disagree&&c.f.roster.nico.trust>=2),
  test('A fine distinction','path:past path:pastcell path:trainguile path:takebarter '+meal+' refuse',c=>c.f.roster.hester.broke&&c.f.roster.hester.question===2),
  test('A dry year','path:past path:pastfield '+meal+' guilty',c=>!c.f.roster.hester.broke&&c.f.roster.hester.insight>=2&&c.has('bread',3)),

@@ -42,7 +42,9 @@ export function award(c,k,title,item){
 export function steal(c,k=c.at,as=job(c)){
   const f=c.f
   if(f.taken[k])return
-  if(f.page!=='hand')delete f.palm[k]
+  // A clerk or a planted item can claim the prize in a half-picked pocket.
+  // The crowd shortcut explicitly surrenders the lining in palm.mjs.
+  if(f.page!=='hand'&&f.palm[k])f.palm[k].stack=f.palm[k].stack.filter(x=>x!=='prize')
   f.taken[k]=as;c.give(id(k));c.xp('guile',rank(k)>1?2:1)
   c.log('You have the '+prop(k).toLowerCase()+'. '+folk[k][4])
   if(stolen(f)===1)award(c,'first','Made a start on a bad reputation')

@@ -73,6 +73,7 @@ function talk(c,add){
  if(p.disagree){
   add('listen','Hear the objection · '+c.state.marks[p.disagree].title,{group:'Old trouble',hours:2,hint:'Set the matter to rest. Heart 3 restores extra trust.'},()=>{
     c.log(({
+      'disgrace:accuse':c.state.flags.disgrace.swaps.some(x=>x.done&&!x.cleared)?'“You don’t need me to tell you what to do. If you want me to tell the other fellow, take me along. You can give it in your language and I’ll see they get it in theirs.”':'“I did notice you put it right. You see how long it takes. They’ll remember what you said the first time a good deal longer than the second.”',
       'sail:spoil':'“There was a woman came down to the water every morning. Her boy was on the list. I wish I’d been able to tell her what I knew.”',
       'lists:alone':'“You could go another hundred miles and never feel that pull on you again. All the same, when you turned round I should like you to think about who else is carrying the weight.”',
       'host:pupils':'“It was a game to them. It was a way of getting out of the house and having somebody to look up to. I know that’s how I got in.”',
