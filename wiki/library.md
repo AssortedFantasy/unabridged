@@ -14,6 +14,8 @@ Once you have three answers, return to that letter. Printing takes two hours, pa
 
 ## Connections
 
+The stairs to [the reading rooms](archive.md) lead to another sixty works, a bindery and three language courses. Certified interpreters can translate existing field reports here when the relevant proof is still missing. Bank speech covers the Hare Penny and the household. The prop knock covers pensions and the Blue Stair. Outer Sound covers the lighthouse and the play. Translating takes an hour, or no time with Lore 5.
+
 Field experience can save a journey’s worth of time at the desk. Relevant accomplishments include finding Rue in [Hartwood](core.md), walking the hanging stair [at sea](sail.md), surveying the drowned railway or witnessing [Tern’s divorce](deep.md), returning Liska’s face in [Brackenford](heist.md) and completing the [King’s Survey](atlas.md). All six letters can also be answered without leaving the building.
 
 ## Spoilers
@@ -38,3 +40,5 @@ Printing all six earns a gem. Reading all 48 books earns three horns of ink.
 Challenge a dubious source to recover a strip of cloth. A failed citation of a dubious text works too. Bind one strip for each letter, using six different shelves. Binding a conflicting strip returns the old one to the box.
 
 One working set in letter order is Light duties, Claim to a stranded light, Dear Pudding, Sal and the willow, The purple king and The hammer of the heavens. After binding all six, examine the black folio and return Laet’s confession to print. Laet’s travelling folio lets you reread the collection at the Fox and Firkin, Stillwater and the Last Court. You still need the library to cite texts and publish.
+
+Carrying the folio lets you read instantly in the archive. Equip it in the offhand for one lore and one focus. Restoring the original also saves materials when binding your own books or making private copies for other readers.

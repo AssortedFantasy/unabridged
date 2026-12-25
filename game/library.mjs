@@ -286,6 +286,17 @@ const margin = 'The editor’s desk'
 const issue = 'Open questions'
 const black = 'The black folio'
 const fieldName = (c,id) => c.place(cases[id].at).name
+// Archive interpreters can ask past correspondents to verify the field page.
+const interpreters={well:'bank',pear:'sea',dog:'pit',bowl:'bank',play:'sea',nest:'pit'}
+function testimony(c,add,id){
+  const j=cases[id],f=c.f
+  if(filed(f,id,j.fact)||!c.done('archive:'+interpreters[id]))return
+  add('correspond'+id,'Translate a field report from '+fieldName(c,id),{group:'Correspondence',hours:c.rank('lore')>=5?0:1,
+    hint:'Your interpreter’s qualification can settle “'+j.questions[j.fact]+'” here. Lore 5 saves the hour.'},()=>{
+    pin(c,id,j.fact,8)
+    c.log('Tib brings out the packet of accounts from local readers. One of the witnesses has written a very exact account of the inspection, putting the reader in their own shoes. You make a fair copy for the file.\n\n'+j.report)
+  })
+}
 const site = c => topics.find(id=>cases[id].at === c.at)
 const catalog = 'Catalogue'
 const delay = 12
@@ -540,6 +551,7 @@ function actions(c,add){
   if(f.mode==='case'){
     const id=f.active,j=cases[id]
     printing(c,add,id)
+    testimony(c,add,id)
     if(f.open!==-1){
       const i=f.open
       cite(c,add,id,i)
@@ -604,7 +616,7 @@ export default {
   guide:{at:'still',text:'Find evidence in a river library and publish answers to six letters from across the valley.'},
   places:{libHall:{name:'West Bank Library',links:['still'],
     desc:'Two long desks and a press in a grove of pear trees. The dead are allowed in through the windows. At the far desk a man is sharpening pencils with an extraordinarily fine little axe.'}},
-  items:{libFolio:{name:'Laet’s travelling folio',desc:'Open at the inn, Stillwater or the Last Court to read the West Bank collection.'}},
+  items:{libFolio:{name:'Laet’s travelling folio',desc:'Open at the inn, Stillwater or the Last Court to read the West Bank collection. Read instantly in the archive.',slot:'offhand',traits:{lore:1,focus:1},tags:'paper cloth'}},
   init:()=>({active:'',open:-1,mode:'desk',shelf:0,pins:{},print:{},due:{},last:{},read:[],refuted:[],patch:{},loan:''}),
   scene, actions,
   tick(c,from,to){

@@ -50,10 +50,13 @@ const chunk=(c,add,list,each)=>{
     c.log('The next page is almost too thin to turn without wetting a finger.')
   })
 }
-function point(f,k,mask=f.draft.mask){
-  return witness(k)&&!mask?2:1
+// Earned translations count as independent evidence only if selected on
+// the printing stone. The imprimatur is frozen with the printed article.
+const tongue={bath:'bank',clerk:'bank',visitor:'bank',bell:'pit',eye:'pit',aide:'sea',kin:'sea',partner:'sea'}
+function point(f,k,mask=f.draft.mask,translation=f.draft.translation){
+  return witness(k)&&(!mask||k===translation)?2:1
 }
-const total=(f,e)=>e.copy.reduce((n,k)=>n+point(f,k,e.mask),0)
+const total=(f,e)=>e.copy.reduce((n,k)=>n+point(f,k,e.mask,e.translation||''),0)
 const shortage=(f,e)=>{
   const key=basis(e.story,e.angle)
   const rest=3-total(f,e)
@@ -96,7 +99,7 @@ const baseFare=(f,e)=>4+f.trust+(e.wire?3:0)+(e.run==='extra'?4:0)-(f.law.land==
 const cost=e=>e.run==='hand'?{coin:2}:e.run==='extra'?{ink:1,cloth:1}:{}
 const copyLine=(f,e,k)=>{
   const w=witness(k)
-  const by=w?(e.mask?'From a confidential source':w[0]+', '+w[1]):notebook(k)
+  const by=w?(e.mask?(e.translation===k?'Certified translation · name withheld':'From a confidential source'):w[0]+', '+w[1]):notebook(k)
   return by+' — '+leads[k][3]
 }
 function edition(f,e){
@@ -342,10 +345,16 @@ function layout(c,add,d){
   }
   for(const k of d.copy.filter(witness)){
     const [name,,risk]=witness(k)
+    if(c.done('archive:'+tongue[k])&&d.translation!==k)add('translate','Certify an anonymous translation',{group:proof,hours:c.rank('lore')>=5?0:1,
+      hint:'Use your interpreter’s certificate. The anonymous account is worth two proof.'},()=>{
+      d.translation=k
+      d.mask=true
+      c.log('You take down the account a second time in the witness’s own words. Tib sends over the stamp of the school. The court can compare the texts without ever having to see a signature.')
+    })
     menu(add,'mask',d.mask?'Name '+name:'Withhold the name',proof,()=>{
       d.mask=!d.mask
       c.log(d.mask?'The tip of a knife lifts a line out of the block.':copyLine(f,d,k))
-    },d.mask?'Gain one proof. Without advance protection this person will be '+risk+'.':'Lose one proof and keep your source safe.')
+    },d.mask?(d.translation===k?'No extra proof. ':'Gain one proof. ')+'Without advance protection this person will be '+risk+'.':(d.translation===k?'Keep both proof. ':'Lose one proof. ')+'Keep your source safe.')
     protection(c,add,k)
   }
   const routes='Hawkers'

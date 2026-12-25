@@ -1,0 +1,44 @@
+import {speech,course} from './tongues.mjs'
+import {books,catalogue} from './books.mjs'
+const route=s=>s.split(' ').map(id=>'go:'+id)
+const p=s=>s.split(' ').map(id=>'archive:'+id)
+const foyer=route('green woods fen under still libHall arStacks')
+const school='go:arEar',table='go:arTable',desk='go:arStacks'
+const start=[foyer,school]
+const answer=Array.from({length:3},()=>c=>{
+  const {answers,data,l}=c.f.exercise
+  const i=(data[1]?speech[l].order:[0,1,2]).find(n=>answers[n]==='-')
+  return 'archive:word'+data[0][i]
+})
+const study=l=>[p('study'+l),...Array.from({length:3},()=>[p('lesson'),answer])]
+const live=l=>[p('speak'+l),answer]
+const venues=[study('bank'),study('sea'),study('pit'),route('arStacks libHall still'),live('bank'),
+  route('ink'),live('sea'),route('spire brass'),live('pit'),route('spire free vine'),live('bank'),route('green'),live('bank'),
+  route('market quay coast'),live('sea'),route('rim jade'),live('sea'),route('bone under'),live('pit'),route('mine'),live('pit')]
+const reading=k=>[table,p('meet'+k+' private'),desk]
+const bond=[foyer,p('shelfbotany openmud mark openreed mark'),'go:arBind',p('bindcloth'),'wear:arReader']
+export const tests=[
+  {name:'An interpreter in two editorial offices',steps:[start,study('bank'),route('arStacks libHall still'),live('bank'),
+    route('court free vine'),live('bank'),'go:green',live('bank'),route('woods fen under still libHall'),
+    'library:casewell','library:correspondwell',route('still ink pressRoom'),'press:start','go:ink','press:askbath','go:pressRoom',
+    'press:compose','press:filevotes','press:usesole','press:usebath','press:translate','press:print','rest'],
+    check:c=>c.done('press:votes')&&c.state.flags.press.burn.length===0&&c.state.flags.library.pins.well[1]===8},
+  {name:'Seat at the quay',steps:[foyer,reading('sister'),p('themeAsk opencloth mark'),table,p('givecloth'),desk,
+    'rest','rest',route('libHall still court free quay'),p('visitsister')],check:c=>c.done('archive:visitsister')&&c.has('rope')},
+  {name:'Three reading circles',steps:[foyer,reading('sister'),p('themeMake openlamp'),table,p('givelamp'),desk,
+    reading('father'),p('index themeWait openstone'),table,p('givestone'),desk,
+    reading('ferry'),p('index themeStand opencakes'),table,p('givecakes'),desk,'rest','rest',route('libHall still'),
+    p('visitferry'),route('court free quay'),p('visitsister'),'go:market',p('visitfather')],check:c=>c.has('arBell')&&c.done('archive:listeners')},
+  {name:'A private copy for Elver',steps:[route('green'),'spin',route('market quay free spire ink pressRoom'),'press:start',
+    route('ink still libHall arStacks'),reading('reporter'),p('themeNotice openprint'),table,p('copyprint'),desk,
+    'rest','rest','rest',route('libHall still ink'),p('visitreporter')],check:c=>c.done('archive:visitreporter')},
+  {name:'Read and write back',steps:[start,p('studybank lesson word3 word3 primer supply lose'),venues,route('under still libHall arStacks arEar'),
+    p('studybank'),route('arStacks libHall still'),p('daybank'),answer,'wear:arLexicon'],
+    check:c=>c.done('archive:translator')&&course.every(l=>c.done('archive:'+l))&&c.f.paid.bank>0&&c.trait('speech')>=2},
+  {name:'A spring book',steps:['go:green','spin','go:inn',bond,route('arStacks libHall still under fen'),p('almanac')],
+    check:c=>c.has('herb',3)&&c.trait('wild')===1&&c.trait('craft')===1&&c.trait('focus')===2},
+  {name:'All shelves',steps:[foyer,Object.entries(books).flatMap(([s,[,rows]])=>[
+      p('shelf'+s),rows.map(([id])=>p('open'+id)),p('index')
+    ]),'wear:arDesk'],
+    check:c=>c.f.read.length===catalogue.length&&c.done('archive:full')&&c.wears('arDesk')}
+]

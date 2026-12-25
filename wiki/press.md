@@ -46,6 +46,8 @@ News from finding Rue in [Hartwood](core.md), completing the [King’s Survey](a
 
 Heart 3, showing mercy in [the heist](heist.md) or earning counsel’s standing at [court](bar.md) cuts advance protection from 6 coin to 3. A charter at court, the West Bank nursery, the [maritime accord](sail.md), the [silk workers’ union](silk.md) and [peace at court](host.md) can each win free canvassing in one ward.
 
+With the right language certificate from [the reading rooms](archive.md), set a witness account and **Certify an anonymous translation**. This gives two proof while withholding the name. It takes one hour, free at Lore 5. Bank speech covers Nell, Pavo and Dill. The prop knock covers Gin and Moss. Outer Sound covers Tam, Lu and Elver.
+
 ## Spoilers
 
 ### Finding the stories
