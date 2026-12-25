@@ -19,7 +19,11 @@ Count forward from skin to marrow on the wheel **Root → Fang → Flame → Win
 | 4 | Sulphur | Set at the place named on the item for a daily action |
 | 5 | Vice | Drink from the case or imprint the egg |
 
-Dig the willow bank and sweep the high reeds for two of each local reagent. Consult **Beak’s index** to look up past results or have Beak lay out a batch from identified materials. He protects knives and rare reagents unless you include them.
+Dig the willow bank and sweep the high reeds for two of each local reagent. Consult **Beak’s index** to look up past results or have Beak lay out a batch from identified materials. He protects rare reagents, other materials and spare gear unless you include them.
+
+Use **Show other materials** to experiment with the wider world’s timber, plants, stone, metals and textiles. Equipment you’re wearing stays off the bench. Substance sets the skin, while colour and processing can change the marrow. Check the hint for any extra salt. To read untested marrow, combine Lore, Sight and Assay for 4, 6 or 8 according to grade. Craft + Focus + Assay 8 makes an extra dose on matching castoffs from two different ingredients. You can wear loose glass fittings as equipment.
+
+With Lore + Sight + Assay 5 you can forecast all eight beats at the Pelican at once. Craft + Focus + Assay 7 shortens each flywheel interval from eight hours to five. Inside Palla, Heart + Speech 3 lets you call your animal by name once per dive to block that much harm and recover tired signs.
 
 ### Physic case
 

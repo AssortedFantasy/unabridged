@@ -3,6 +3,7 @@
 // as example masks. Free rotation by salt investment is part of the solution.
 // :dam restores the maker. :pulse catches a heartbeat for the nursery.
 import {next,signs,wheel,saltId} from './signs.mjs'
+import {lore,hand} from './matter.mjs'
 
 export const pelicanState=()=>({
   raised:0,sun:0,skies:[true,false,false,false,false,false],
@@ -99,8 +100,8 @@ export function chamber(c){
 export function drift(c,from,to){
   const t=c.f.bird.reel
   if(t?.remaining&&to>=t.due){
-    const n=Math.min(t.remaining,Math.floor((to-t.due)/8)+1)
-    t.due+=n*8;t.remaining-=n;t.ready+=n
+    const n=Math.min(t.remaining,Math.floor((to-t.due)/(t.period||8))+1)
+    t.due+=n*(t.period||8);t.remaining-=n;t.ready+=n
     if(!t.remaining)c.log('A faint succession of knocks in the ground. Your Pelican has wound down. Collect the trays at Blue Pottle.')
   }
 }
@@ -126,6 +127,9 @@ export function pelican(c,add){
     r.depth=r.depth%8+1
     c.log(verse(flight(r)[r.depth-1],r.depth-1)+(r.depth===8?' Yield · '+goods(c,output(r))+'.':''))
   })
+  if(lore(c)>=5)add('all','Read all eight beats',{hours:0,group:'Two lights',hint:'Lore + Sight + Assay 5. Forecast yield.'},()=>{
+    r.depth=8;c.log('You trace both paths in the soot. '+trace(r,8)+' · '+goods(c,output(r))+'.')
+  })
   add('legend','Read the catch chart',{group:'Two lights',hours:0},()=>{
     c.log(legends.join('\n')+'\n\n'+sinks.join('\n\n'))
   })
@@ -148,8 +152,9 @@ export function pelican(c,add){
   if(o)add('clue','Ask about '+o[0],{group:'Two lights',hours:0,hint:'Show a solution.'},()=>{
     c.log('The boy takes out a little folded square of paper. “This is what my mother had last time. She didn’t press hard enough on the handle, that’s all.” '+o[4])
   })
-  if(!r.reel&&r.run&&Object.keys(output(r.run)).length)add('wind','Repeat last flight five times',{group:'Flywheel',cost:{brewDross:3},hint:description(r.run)+'. Every eight hours · '+goods(c,output(r.run))+'. No further costs.'},()=>{
-    r.reel={...r.run,remaining:5,ready:0,due:c.hour+8};c.log('The bucket sinks into the cold water. A shift at the handle puts enough spring into the Pelican for five long flights while you are away.')
+  const period=hand(c)>=7?5:8
+  if(!r.reel&&r.run&&Object.keys(output(r.run)).length)add('wind','Repeat last flight five times',{group:'Flywheel',cost:{brewDross:3},hint:description(r.run)+'. Every '+period+' hours · '+goods(c,output(r.run))+'. Craft + Focus + Assay 7 cuts the interval to 5h.'},()=>{
+    r.reel={...r.run,remaining:5,ready:0,due:c.hour+period,period};c.log('The bucket sinks into the cold water. A shift at the handle puts enough spring into the Pelican for five long flights while you are away.')
   })
   if(r.reel?.ready)add('trays','Collect '+r.reel.ready+' trays',{group:'Flywheel',hours:0,hint:'Per tray · '+goods(c,output(r.reel))+'.'},()=>{
     const t=r.reel;c.log('In the drip room '+t.ready+' shallow trays have been left out to cool. Each holds '+pay(c,t,t.ready)+'.')

@@ -31,3 +31,4 @@ tests.push({name:'the woman pouring',steps:[
   home,b('lesson','mud','air','mud','mud'),'go:brewStill',...Array.from({length:6},(_,i)=>pair(0,i)),
   ...Array.from({length:6},(_,i)=>series(i)),b('pension','stipend')
 ],check:c=>c.done('brew:square')&&c.has('brewFolio')&&c.done('brew:papers')&&c.f.beak.claim==='pension'})
+tests.push({name:'inspection glasses',steps:[start,pair(4,1),'wear:brewPrism','go:brewHouse','go:brewBird','brew:all'],check:c=>c.trait('assay')===2&&c.f.bird.depth===8})

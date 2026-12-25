@@ -3,6 +3,7 @@
 // independent. :born, :vein, :kin, :hunter, :free/:town/:flood are public.
 import {signs,next,saltId} from './signs.mjs'
 import {powers} from './powers.mjs'
+import {tact} from './matter.mjs'
 
 export const nurseryState=()=>({
   body:null,mind:null,taste:0,pulse:false,name:'',instinct:null,
@@ -174,6 +175,10 @@ function enter(c,add,a,d){
         }
       })
     }
+    if(!d.call)add('call','Call '+a.name+' by name',{group:'Lifeline',hours:0,disabled:tact(c)<3?'Need Heart + Speech 3.':'',hint:'Recover tired signs and block '+tact(c)+' hurt on this beat. Once per dive.'},()=>{
+      d.call=true;d.armour+=tact(c);d.used.fill(0)
+      c.log('You put your mouth to the thread and whisper. The animal’s ears go flat. At the other end of the world somebody knows it is there.')
+    })
     if(!d.dew)add('dew','Anoint with lynx oil',{cost:{brewOil:1},hours:0,hint:'Restore health. +2 notes and +2 cuts on next move. Once per dive.',group:'Lifeline'},()=>{
       d.dew=true;d.boost=1;d.hp=d.max;c.log('One shining drop runs down the cord and lights up the walls on both sides of the road.')
     })

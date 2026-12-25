@@ -3,14 +3,18 @@
 // incidental travel, a defeated player or a gift cannot spend a stale quote.
 import {draws,names,signs,wheel,label,next,inBag,signsOf,families,glass,blanks,signNotes} from './signs.mjs'
 import {powers,quick,fixed} from './powers.mjs'
+import {assay,canSee,danger,external,grade,hand,lore,selected} from './matter.mjs'
 export const rows=[blanks.slice(0,6),powers[0],quick,blanks.slice(6),fixed,powers[1]]
 export const products=Object.fromEntries(rows.flat().map(({id,name,desc})=>[id,{name,desc}]))
 export const product=([a,b])=>rows[next(b,-a)][a]
 const family=([a,b])=>families[next(b,-a)]
 const stock=(c,id)=>c.item(id).name+' ×'+c.count(id)
 const code=pair=>pair.join('')
-const learning=(c,id)=>c.f.known[id]!==true
-const what=(c,id)=>signs[signsOf[id][0]]+' / '+(learning(c,id)?'?':signs[signsOf[id][1]])+(signsOf[id][2]?' · sheds '+signsOf[id][2]+' salt':'')
+const learning=(c,id)=>!canSee(c,id)
+const what=(c,id)=>{
+  const [a,b,s]=assay(c,id)
+  return signs[a]+' / '+(learning(c,id)?'?':signs[b])+(s?' · sheds '+s+' salt':'')+(c.item(id).slot?' · gear':'')
+}
 const newPlan=ids=>({ids,flip:[false,false],shift:[0,0],mirror:false,batches:1})
 const turn=(p,i,d)=>{const q={...p,shift:[...p.shift]};q.shift[i]=d;return q}
 function result(c,p){
@@ -18,7 +22,7 @@ function result(c,p){
   let heat=0
   function add(map,k,n=1){map[k]=(map[k]||0)+n*p.batches}
   for(const [i,id]of p.ids.entries()){
-    const j=p.flip[i]?1-i:i, signs=signsOf[id]
+    const j=p.flip[i]?1-i:i, signs=assay(c,id)
     used.push(next(signs[j],p.shift[i])); left.push(signs[1-j])
     unknown.push(Boolean(j&&learning(c,id)))
     if(signs[2]) {add(out,'brew'+signs[2]);ashes.push(signs[2])}
@@ -30,6 +34,8 @@ function result(c,p){
   const extra=left[0]===left[1], sour=next(left[0],3)===left[1]
   const d=product(used)
   add(out,d.id,extra?2:1)
+  // A single extra phial per manual firing, independent of trellis size.
+  if(!p.automatic&&p.ids[0]!==p.ids[1]&&extra&&hand(c)>=8)out[d.id]++
   add(out,'brewDross',sour?3:1)
   const visible=used.map((n,i)=>unknown[i]?'?':signs[n]).join(' / ')
   return {used,left,extra,sour,cost,out,d,visible,blind:unknown.some(Boolean),ashes}
@@ -43,7 +49,7 @@ function record(c,p,r,automatic=false){
   if(!automatic)f.last=p
   for(const [k,n]of Object.entries(r.out))c.give(k,n)
   if(!automatic)c.xp(first?'lore':'craft',first?2:1)
-  c.log((automatic?'Beak reports. ':'')+p.ids.map(k=>c.item(k).name+' ('+label(signsOf[k])+')').join(' + ')+'. '+
+  c.log((automatic?'Beak reports. ':'')+p.ids.map(k=>c.item(k).name+' ('+label(assay(c,k))+')').join(' + ')+'. '+
     label(r.used)+' · '+family(r.used)+' · '+r.d.name+(first?' discovered.':'.')+' '+r.d.text+
     '\n\nCastoffs '+label(r.left)+(r.extra?' match, doubling the dose.':r.sour?' are opposed, leaving three times the earth.':'.')+
     ' Collected '+detail(c,r.out)+'. '+r.d.desc)
@@ -61,19 +67,23 @@ function record(c,p,r,automatic=false){
 }
 export function benchScene(c){
   const f=c.f, p=f.plan
-  if(f.index!==null)return 'Beak’s index · '+families[f.index]+'. The suggestion uses identified marrow and skin, prefers common materials and a double yield, and leaves fitted glasses in place. Turn pages to change the family.'+(f.allow?' Rare materials included.':' Rare materials and knives protected.')
-  if(f.assay)return 'The testing spoon · Every skin has one of six marks. Spend one measure to learn its marrow and recover two spent earth. A marriage identifies both partners for free.'
+  if(f.index!==null)return 'Beak’s index · '+families[f.index]+'. The suggestion uses identified marrow and skin, prefers common materials and a double yield, and leaves fitted glasses in place. Turn pages to change the family.'+(f.allow?' Other materials, rares and spare gear included.':' Rares, other materials and gear protected.')
+  if(f.assay)return 'The testing spoon · Spend a measure to record its marrow and recover two spent earth. Lore + Sight + Assay '+lore(c)+' reads common, fine and rare marrow at 4, 6 and 8. A marriage identifies both partners for free.'
   if(!p?.ids.length)return 'Choose a first partner for its skin, then a second for its marrow. Every pair works. Try two herbs for a Root salt or an herb and bread for a healing cordial. Nothing spent until firing.\n\n'+wheel+' · '+Object.keys(f.book).length+'/36 known · '+c.count('brewDross')+' spent earth.'
   if(p.ids.length===1)return 'Skin of '+c.item(p.ids[0]).name+' ('+what(c,p.ids[0])+'). Choose the second partner for its marrow. A question mark means you’ll identify it when you fire.'
   const r=result(c,p)
   const d=r.blind?'An unknown sign. Fire to identify.':family(r.used)+' · '+(f.book[code(r.used)]?r.d.name+' · '+r.d.desc:'New experiment.')
   return p.ids.map((k,i)=>c.item(k).name+' ('+what(c,k)+') '+(p.flip[i]!==!!i?'marrow':'skin')+(p.shift[i]?p.shift[i]>0?' +1':' −1':'')).join(' + ')+(p.mirror?' · reflected':'')+
     '\n\n'+r.visible+' · '+d+' '+(p.ids.some(k=>learning(c,k))?'Fire to learn the castoffs.':'Castoffs '+label(r.left)+(r.extra?' double the dose.':r.sour?' triple the spent earth.':'.'))+
-    '\n\n'+wheel+'. Turning each sign costs '+(f.fitted.brewHearth?'nothing.':'one spent earth.')+' '+c.count('brewDross')+' earth in hand.'
+    '\n\n'+wheel+'. Turning each sign costs '+(f.fitted.brewHearth?'nothing.':'one spent earth.')+' '+c.count('brewDross')+' earth in hand. Craft + Focus + Assay '+hand(c)+' · at 8, matching castoffs from unlike materials give an extra phial.'
 }
 const home=f=>{f.plan=null;f.assay=false;f.index=null;f.page=0}
 function choose(c,add){
-  const f=c.f, p=f.plan||newPlan([]), ids=inBag(c).sort((a,b)=>signsOf[a][0]-signsOf[b][0]||a.localeCompare(b))
+  const f=c.f, p=f.plan||newPlan([]), supplies=external(c), ids=(f.shelf?supplies:inBag(c).filter(k=>selected(c,k))).sort((a,b)=>assay(c,a)[0]-assay(c,b)[0]||a.localeCompare(b))
+  if(f.shelf||supplies.length)add('shelf',f.shelf?'Show usual reagents':'Show other materials · '+supplies.length,{hours:0,group:'Ingredients',hint:'Use tagged timber, food, stone, textiles, metals and more. Equipped items stay off the bench.'},()=>{
+    f.shelf=!f.shelf;f.page=0
+    c.log(f.shelf?'A drawer of fragments. Skin follows substance. Colour, scent and treatment can change the marrow. Rare matter leaves a pure salt behind.':'You pull the old drawer out a little further.')
+  })
   const pages=Math.ceil(ids.length/8)||1, page=f.page%pages
   if(pages>1)for(const d of [-1,1]){
     const n=(page+d+pages)%pages
@@ -84,7 +94,7 @@ function choose(c,add){
     const test=f.assay
     add((test?'test':'pick')+id,(test?'Test ':'')+stock(c,id),{
       hours:test?1:0,group:test?'Testing spoon':p.ids.length?'Second · marrow':'First · skin',
-      cost:test?{[id]:1}:{},hint:what(c,id),disabled:test?(learning(c,id)?'':'Already identified.'):p.ids.includes(id)&&!c.has(id,2)?'Only one measure.':''
+      cost:test?{[id]:1}:{},hint:what(c,id)+' · grade '+grade(c,id),disabled:test?(c.f.known[id]?'Already identified.':''):p.ids.includes(id)&&!c.has(id,2)?'Only one measure.':''
     },()=>{
       if(test){
         f.known[id]=true;c.give('brewDross',2);c.xp('lore')
@@ -118,25 +128,30 @@ function adjustments(c,add,p,r){
   if(f.fitted.brewTrellis)add('size','Batches · '+p.batches+' → '+(p.batches%3+1),{group:'Glass fittings',hours:0,hint:'Multiply costs and yields. Hourly firing time stays fixed.'},()=>{
     p.batches=p.batches%3+1;c.log('You set '+p.batches+' tray(s) on the trellis.')
   })
-  add('fire','Fire '+r.visible+' ×'+p.batches,{group:'Marriage',hours:1,cost:r.cost,
+  add('fire','Fire '+r.visible+' ×'+p.batches,{group:'Marriage',hours:1,cost:r.cost,disabled:p.ids.some(k=>c.wears(k))?'Remove equipped ingredients first.':'',
     hint:r.blind||!f.book[code(r.used)]?'Discover this reaction. Spend both ingredients.':'Make '+r.d.name+'.'},()=>{
       record(c,p,r)
       home(f)
     })
 }
 
-// Search works in two one-dimensional passes (candidate ends), never the
-// Cartesian product of recipes. A sign and its castoff completely specify a lot.
-const rare=id=>signsOf[id][2]||id==='knife'
+// No benefit to more than two distinct items of the same type on this list.
 function recommendations(c,allow){
   const f=c.f
-  const pool=inBag(c).filter(k=>!learning(c,k)&&(allow||!rare(k)))
+  const types={}
+  const pool=[...inBag(c),...external(c)].filter(k=>{
+    if(!selected(c,k)||learning(c,k)||(!allow&&danger(c,k)))return false
+    const type=assay(c,k).join('')+(danger(c,k)?'!':'')
+    types[type]=(types[type]||0)+1
+    return types[type]<=2
+  })
   const canHeat=f.fitted.brewHearth||c.has('brewDross')
   const ends=[0,1].map(i=>pool.flatMap(id=>{
     const flip=f.fitted[i?'brewStopper':'brewRasp']
     return (flip?[false,true]:[false]).flatMap(rev=>(canHeat?[0,1,-1]:[0]).map(shift=>{
       const j=rev?1-i:i
-      return {id,rev,shift,sign:next(signsOf[id][j],shift),left:signsOf[id][1-j],score:(rare(id)?12:0)+(shift?2:0)+(rev?1:0)}
+      const sig=assay(c,id)
+      return {id,rev,shift,sign:next(sig[j],shift),left:sig[1-j],score:(danger(c,id)?12:0)+(shift?2:0)+(rev?1:0)}
     }))
   }))
   const best={}
@@ -157,8 +172,8 @@ function openIndex(c,add){
   for(const [i,s]of families.entries())if(i!==tab)add('tab'+i,'Find '+s.toLowerCase(),{group:'Beak’s index',hours:0},()=>{
     f.index=i;c.log('Beak taps the '+s.toLowerCase()+' column with the end of a pencil.')
   })
-  add('allow',f.allow?'Protect rare reagents':'Include rares and knives',{group:'Beak’s index',hours:0},()=>{
-    f.allow=!f.allow;c.log(f.allow?'Even the good knives go on the slate.':'You draw a line through the expensive things.')
+  add('allow',f.allow?'Protect other materials and gear':'Include rares, materials and gear',{group:'Beak’s index',hours:0},()=>{
+    f.allow=!f.allow;c.log(f.allow?'Even the good knives go on the slate. Equipped gear stays off it.':'You draw a line through the expensive things.')
   })
   for(let i=0;i<6;i++){
     const pair=[i,next(i,tab)], k=code(pair), d=product(pair), rec=best[k]?.p, known=f.book[k]
@@ -285,7 +300,7 @@ export function study(c,add){
   if(t?.ready.length)add('read','Collect '+t.ready.length+' trials',{group:'Automatic trials',hours:0,hint:'Add discoveries to the index and take the products.'},()=>{
     for(const [i,j]of t.ready){
       const p=newPlan([draws[i],draws.find(k=>signsOf[k][1]===j)])
-      record(c,p,result(c,p),true)
+      p.automatic=true;record(c,p,result(c,p),true)
     }
     t.ready=[]
     if(!t.list.length){

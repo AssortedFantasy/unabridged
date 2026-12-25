@@ -8,8 +8,14 @@ import {products,benchScene,bench,kitchen,fieldBench,study,studyState,notes,rese
 import {pelican,pelicanState,chamber,drift} from './brew/pelican.mjs'
 import {nursery,nurseryState,room,outside} from './brew/life.mjs'
 import {ongoing,field,caseActions,circulate,modify} from './brew/powers.mjs'
+import {props} from './brew/matter.mjs'
 import {tests} from './brew/tests.mjs'
 
+const catalogue={...materials,...products,
+  brewFolio:{name:'The woman pouring',desc:'The back of Palla’s book. Perforated with the thirty-six stars of the table of marriages.'},
+  brewMap:{name:'The seventh sign',desc:'A field book of the new animals. A motion to learn in the nursery at Blue Pottle.'},
+  brewSeed:{name:'Seed of the next house',desc:'Gold from the heart of Palla. Plant on the Green or at Stillwater.'}}
+for(const [id,x] of Object.entries(props(products)))catalogue[id]={...catalogue[id],...x}
 export default {
   id:'brew',title:'Blue Pottle',
   guide:{at:'fen',text:'Study the six signs of matter at Blue Pottle. Marry skin and marrow to brew cordials, grow glass and coax a new animal out of the still.'},
@@ -20,13 +26,13 @@ export default {
     brewNest:{name:'The Nursery',links:['brewHouse'],desc:'A shelf lined with moss. Three small holes in the ceiling let in the air, the light and the sound of people talking in the kitchen.'},
     brewStudy:{name:'The Writing Room',links:['brewHouse'],desc:'Sheets of paper weighted at the corners with old teeth. Under the table, a second still small enough to fit in an ordinary writing case.'}
   },
-  items:{...materials,...products,
-    brewFolio:{name:'The woman pouring',desc:'The back of Palla’s book. Perforated with the thirty-six stars of the table of marriages.'},
-    brewMap:{name:'The seventh sign',desc:'A field book of the new animals. A motion to learn in the nursery at Blue Pottle.'},
-    brewSeed:{name:'Seed of the next house',desc:'Gold from the heart of Palla. Plant on the Green or at Stillwater.'}},
+  items:catalogue,
+
+
+
   init:()=>({
     started:false,lesson:false,case:false,portable:false,known:{},plan:null,last:null,assay:false,index:null,page:0,allow:false,
-    fitted:{},book:{},heart:[null,null],shrines:{},bird:pelicanState(),child:nurseryState(),beak:studyState()
+    shelf:false,fitted:{},book:{},heart:[null,null],shrines:{},bird:pelicanState(),child:nurseryState(),beak:studyState()
   }),
   scene(c){
     const f=c.f

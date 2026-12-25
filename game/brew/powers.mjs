@@ -10,7 +10,7 @@ const trained=(c,a,p)=>Object.keys(p.xp).filter(k=>c.state.xp[k]>p.xp[k])
 const spent=a=>(a.cost.coin||0)>0
 const offered=a=>Object.keys(a.cost).some(k=>k!=='coin'&&a.cost[k]>0)
 function heal(c,n){const was=c.hp;c.heal(n);return (c.hp-was)+' health.'}
-function bleed(c,n) {const loss=Math.min(Math.max(c.hp-1,0),n);c.hurt(loss);return loss+' health lost.'}
+function bleed(c,n) {const loss=Math.min(Math.max(c.hp-1,0),n);const hp=c.hp;c.hurt(loss);return (hp-c.hp)+' health lost.'}
 function pay(c,id,n=1){c.give(id,n);return n+' '+c.item(id).name.toLowerCase()+'.'}
 function advance(c,k,n=1){c.xp(k,n);return '+'+n+' '+k+'.'}
 const tonic=[
