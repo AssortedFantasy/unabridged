@@ -1,6 +1,7 @@
 // Lettered Coast → pressRoom (Little Gull), pressBench, gated pressCistern.
 // Items pressCard (publisher), pressDie (Sile convicted), pressType (all 9 reports upheld).
-// Deeds press:publisher, issue, appeal, record. Each upheld report earns its file id:
+// Deeds press:publisher, issue, appeal, record. press:reply<lead> marks a
+// published source's answer. Each upheld report earns its file id:
 // votes, flood, loan, march, captain, fleet, rights, road, type. See press/copy.mjs.
 // ord/vetch on gaining office, recall if overturned. Ratified regime (exclusive):
 // press:captaincy, fleetRule or wards, also settlement. Permanent laws: deeds/iron/rent,
@@ -37,7 +38,7 @@ export default {
     pressDie:{name:'Sile’s plate',desc:'Print a fresh sheet of bank paper at the Little Gull once a day for 8 coin.'},
     pressType:{name:'Golden alphabet',desc:'Set a letter of credit daily at the Little Gull for a gem.'}
   },
-  init:()=>({start:false,vote:0,recall:false,law:{},bill:'',petition:{},teeth:[],rescue:'',final:'',...lettersInit(),...mediaInit()}),
+  init:()=>({start:false,vote:0,recall:false,law:{},bill:'',petition:{},teeth:[],rescue:'',final:'',replies:{},...lettersInit(),...mediaInit()}),
   tick,
   journal(c){return [lettersNote(c),leadText(c)||tasks(c),warNotes(c)].filter(Boolean).join(' ')||undefined},
   scene(c){

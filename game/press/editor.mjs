@@ -3,6 +3,7 @@
 import {leads} from './notes.mjs'
 import {carriers,special,damages,accepts} from './war.mjs'
 import {approach,arrival} from './company.mjs'
+import {answers} from './replies.mjs'
 import {wards,files,wires,letters} from './copy.mjs'
 
 export const office='pressRoom'
@@ -84,6 +85,14 @@ export function record(c,k){
 }
 export function field(c,add){
   const f=c.f
+  for(const k of f.burn){
+    if(leads[k][0]!==c.at||f.mended.includes(k)||f.replies[k])continue
+    const [name]=witness(k)
+    add('hear'+k,'Hear '+name+'’s reply',{group:'Right of reply',hint:'They want space in the paper. Read the letter before deciding. You can still pay restitution.'},()=>{
+      f.replies[k]='held'
+      c.log(witness(k)[3]+'\n\n“For your next sheet. Every word.”\n\n'+answers[k][1]+'\n\nAt the Little Gull, open Protect or help sources to decide.')
+    })
+  }
   for(const k of names){
     const [at,title]=leads[k]
     if(at!==c.at||!trail(f,k))continue
@@ -122,7 +131,8 @@ function edition(f,e){
     wire?'From '+beat(wire[1])+'’s postbag — '+wire[2]+'\n\n'+wire[3]:'',
     e.state==='withdrawn'?'WITHDRAWN · Insufficient support for our original report.':'',
     e.state==='settled'?'Private settlement. No independent finding was made.':'',
-    e.late?.length?'Supplement — '+e.late.map(k=>copyLine(f,{mask:true},k)).join(' '):''
+    e.late?.length?'Supplement — '+e.late.map(k=>copyLine(f,{mask:true},k)).join(' '):'',
+    e.reply?'Right of reply · '+witness(e.reply)[0]+'\n'+answers[e.reply][1]:''
   ].filter(Boolean).join('\n\n')
 }
 function expose(c,e){
@@ -134,7 +144,7 @@ function expose(c,e){
     }else{
       c.f.burn.push(k)
       trust(c.f,-1)
-      c.log(witness(k)[3]+' Trust falls by one. You can arrange restitution at the press.')
+      c.log(witness(k)[3]+' Trust falls by one. Visit '+c.place(leads[k][0]).name+' to hear their reply or arrange restitution at the press.')
     }
   }
 }
@@ -228,9 +238,29 @@ function protection(c,add,k){
   if(f.shelter.includes(k)||f.mended.includes(k))return
   const g='Sources'
   if(f.burn.includes(k)){
+    const held=f.replies[k]==='held'
+    if(held){
+      const e=f.issues.find(e=>e.copy.includes(k)),ward=files[e.story].ward
+      const [direction,letter,after]=answers[k]
+      const swing=Math.max(-4,Math.min(4,f.seats[ward]+direction))
+      menu(add,'reread'+k,'Read '+name+'’s letter',g,()=>c.log(letter))
+      add('reply'+k,'Print '+name+'’s reply in full',{group:g,hours:3,cost:{ink:1},
+        disabled:f.due||f.dispute?'Finish the current issue first.':'',
+        hint:'Restore 1 trust. '+beat(ward)+' moves towards '+leader(direction)+' ('+f.seats[ward]+' → '+swing+'). The original finding stands.'},()=>{
+        e.reply=k
+        f.replies[k]='printed'
+        f.mended.push(k)
+        f.seats[ward]=swing
+        trust(f,1)
+        c.xp('heart',2)
+        c.mark('reply'+k,'Gave '+name+' the right of reply')
+        c.log(letter+'\n\n'+after+'\n\nTrust '+f.trust+'/6. '+leaning(f.seats)+'.')
+      })
+    }
     add('mend'+k,'Stand by '+name,{group:g,hours:2,cost:{coin:8},
-      hint:'Fund a new start. Recover 1 trust.'+(k==='partner'?' Restore the regular press speed.':'')},()=>{
+      hint:'Fund a new start. Recover 1 trust.'+(k==='partner'?' Restore the regular press speed.':'')+(held?' Return their letter unpublished.':' Or hear their reply at '+c.place(leads[k][0]).name+'.')},()=>{
       f.mended.push(k)
+      if(held)f.replies[k]='returned'
       trust(f,1)
       c.xp('heart',2)
       c.log(mend[k])
@@ -257,8 +287,8 @@ const mend={
 export function onTheRoad(c){
   const f=c.f
   if(!f.start)return
-  const here=f.know.find(k=>witness(k)&&leads[k][0]===c.at&&hasCase(f,stories.find(s=>files[s].evidence.includes(k))))
-  if(here&&!f.mended.includes(here)&&!f.shelter.includes(here))return witness(here)[f.burn.includes(here)?3:4]
+  return f.know.filter(k=>witness(k)&&leads[k][0]===c.at&&!f.shelter.includes(k)&&hasCase(f,stories.find(s=>files[s].evidence.includes(k))))
+    .map(k=>f.replies[k]==='printed'?answers[k][2]:f.mended.includes(k)?mend[k]:witness(k)[f.burn.includes(k)?3:4]).join('\n\n')
 }
 const jobs='At the press'
 export function pages(c,add){

@@ -7,6 +7,9 @@ const awaitPost=[p('print'),'rest']
 const front=s=>p('compose file'+s)
 const pair=[begin,into,p('asktally'),'go:ink',p('askbath'),room]
 const first=[pair,front('votes'),p('head-1 usesole usetally usebath route0 runhand'),awaitPost]
+const nell=[route('green market'),'buy:ink',route('quay free spire ink pressRoom'),p('start'),into,p('asktally'),'go:ink',p('askbath'),room,
+  front('votes'),p('head-1 usetally usebath mask'),awaitPost,'go:ink',p('hearbath')]
+const pavo=[route('spire'),p('askstrand'),route('ink pressBench'),p('askclerk')]
 const poll=[first,'go:ink',p('asktide down askspout askrows up'),route('veil'),p('askeye'),route('ink pressBench'),p('askgear askoffer'),room,
   front('march'),p('usespout userows useeye'),awaitPost,front('flood'),p('usetide usegear'),awaitPost,p('retract'),into,p('vote')]
 const rescue=[poll,p('billrent passrent rents'),'go:ink',p('down askhorns up asktrack'),route('still under'),p('askdiver'),route('still ink pressBench'),
@@ -27,6 +30,13 @@ const complete=[government,room,p('askcellar askpartner'),into,p('askname'),rout
   report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
   'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
 export const tests=[
+  {name:'Nell writes the next sheet',steps:[nell,room,p('people rereadbath replybath back old archive1')],
+    check:c=>c.done('press:replybath')&&c.f.issues[0].reply==='bath'&&c.f.seats[0]===-1&&c.f.trust===3&&c.f.issues[0].state==='upheld'},
+  {name:'Pay for the tubs instead',steps:[nell,room,p('people mendbath back')],
+    check:c=>c.f.replies.bath==='returned'&&!c.f.issues[0].reply&&c.f.seats[0]===0&&c.f.trust===3},
+  {name:'Pavo heard about Nell',steps:['path:past','path:pastcell',nell,pavo],check:c=>!c.f.shelter.includes('clerk')},
+  {name:'Pavo reads her reply',steps:['path:past','path:pastcell',nell,room,p('people replybath back'),'go:ink',pavo],
+    check:c=>c.f.shelter.includes('clerk')},
   {name:'Door knocks default to the home ward',steps:[pair,front('votes'),p('head-1 safecopy runhand'),awaitPost],
     check:c=>c.f.seats[0]===-1&&c.f.seats[1]===-2},
   {name:'Win readers without swinging a vote',steps:[pair,front('votes'),p('safecopy runhand'),awaitPost],

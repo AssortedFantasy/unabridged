@@ -43,11 +43,13 @@ const contacts={
     '“I suppose you’d like a photograph of me with my hand on the thing.” You can’t remember having been so afraid of anybody. Elver holds out a plate of pitted metal. “Learn your trade. You could have the name of every man you want under your hand and still have to come begging to an old bitch like me to find out whose they are.”'
   ]
 }
-const poisoned=c=>c.done('archive:blood')||c.done('press:butcher')||c.done('library:private')
+const poisoned=c=>c.done('archive:blood')||c.done('archive:dealer')||c.done('press:butcher')||c.done('library:private')||c.done('spy:reward')
 export function approach(c,k){
   if(!contacts[k])return ''
   const [past,job,deed,good,bad]=contacts[k],cause=poisoned(c)
-  if(cause&&!c.done(deed))return {mode:'against',hours:3,words:bad,hint:'They know your work. Three hours to win a hearing.'}
+  const committee=c.state.flags.speech
+  const witness=c.f.burn.some(id=>!c.f.mended.includes(id))||committee?.exposed.some((v,i)=>v&&!committee.fixed[i])
+  if((cause||witness)&&!c.done(deed))return {mode:'against',hours:3,words:bad,hint:(witness?'A witness you named still needs help.':'They know your work.')+' Three hours to win a hearing.'}
   if(c.past===past||c.job===job||c.done(deed))return {mode:'ally',hours:0,words:good,hint:'A tie of experience. Immediate access and free protection.'}
   return ''
 }

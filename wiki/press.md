@@ -20,11 +20,13 @@ Each of nine files has four possible exhibits. Read the notebook to review origi
 
 Each exhibit is worth one proof. Naming a confidential source makes their testimony worth two. Lifting that exhibit removes permission to print the name. If you do name someone, pay for protection **before printing** or the source will suffer and trust will fall by one. Restitution costs 8 coin and recovers the lost trust. Three exhibits with the name withheld give full proof without risking anyone.
 
+You can also return to the interview site and hear the person’s reply. At **Protect or help sources** choose whether to pay for a new start or print their letter in full for one ink and three hours. Either way you recover one trust. Their letter moves the story’s home ward one step towards **their** candidate. Read it before choosing. It stays with the original issue without changing its finding.
+
 An incomplete case draws an injunction. You can still collect missing exhibits and append them at the counter. Each adds one proof. File the supplement to get a finding. Alternatively retract for a loss of one trust and no political shift, or pay 8 coin and lose two trust to keep a single step of political movement without a finding. A straight report that stands gains two trust. Partisan reports gain one. Trust ranges from zero to six and adds directly to sales. Small ads always earn 5 coin.
 
 When you have enough evidence, **Set a complete anonymous proof** fills the stone at once. It keeps your chosen headline, dispatch and routes. It checks for a required exhibit and for certified testimony. Review the draft, swap any exhibits you like and print when ready.
 
-Check the interview hint. A source who recognises your trade, past or previous work may arrive with their own protection and take no time to interview. If you’ve sold confidential names, sold library rights or invented a scandal, some sources will make you work three hours to see them. Only a specific earlier deed they respect overrides that reaction.
+Check the interview hint. A source who recognises your trade, past or previous work may arrive with their own protection and take no time to interview. Selling confidential names, library rights or a [kitchen guest](spy.md), or inventing a scandal, makes some sources insist on a three-hour interview. So does leaving a witness exposed here or at [the Day Committee](speech.md), until you help them. A specific deed they respect can override that reaction.
 
 ### Deliveries and Parliament
 
