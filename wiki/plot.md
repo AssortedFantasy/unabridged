@@ -20,6 +20,23 @@ Harvest the receiving bed to add the new seed to your book. The current fruit st
 
 **Tend by hand** uses [field materials](flora.md). Pollen carries a single trait from a ripe donor. With Lore plus Focus of at least three, record the new line immediately without using an hour. Bind a feather and a Reed husk into a Pollinating brush in the kitchen and equip it to reach that threshold. A leafy or mossy mulch speeds ripening. Resin saves a side shoot for a second harvest, which grows in half the time at Craft 3.
 
+Name a planted hybrid to pin your house variety to the front of every empty bed. You can replace it whenever you have another hybrid growing. At seven lines, **Find a line** lets you open the book by filling, shell or unharvested varieties.
+
+## Different tenants
+
+Your [past](path.md) affects the tenancy and your work outdoors.
+
+| Past | Benefit |
+| --- | --- |
+| Lost harvest | Start with four litter. Each first harvest saves a volunteer. Transplant these in any empty beds, newest first, for instantly ripe crops. |
+| Millwright | Two wood. Each harvest brings the other growing beds three hours closer to maturity. |
+| Wedding singer | One pollen. An ordinary cross also saves its reciprocal immediately. The donor remains available. |
+| Disgraced clerk | Two Ink. Keep an extra filling from each variety’s first harvest. |
+| Winter under arms | Three bread. Recover four health per harvest. |
+| Map in a book | A rope. Each first harvest reveals the next shape of that filling and shell, cycling from button to melon to trumpet and back. |
+
+Gleaners recover litter from unfed crops, opticians split off an extra sheet of glass, and a surgeon’s mate can transfer a single trait instantly with pollen.
+
 ## The henhouse
 
 Nests stop at two eggs. Choose a hen with room, feed her and wait for her next egg. Select her again and set the marked egg before gathering. **Gather all the eggs** removes the markings. A brood takes 12 hours. The loft doubles the household limit from two hens to four.
@@ -46,6 +63,12 @@ Plant all three starter lines. When ripe, use outer pollen from the pepper glass
 
 ### Saturday
 
-Rooting the house permanently opens a seed exchange for two eggs and one Ink per missing line. The charcoal burners trade timber and oil for a pie. Fitting the stop bell instead opens two-way travel to Orr Ferry and a postal round paying 12 coin and a fish per pie.
+Rooting the house feeds Saturday on the burial ground and opens a seed exchange for two eggs and one Ink per missing line. The charcoal burners trade four wood and two oil for a pie. Veterans and swords for hire serve the garrison for 18 coin and two ore. Otherwise, keepers of open doors and survivors of the lost harvest trade a pie for two wood, four bread and two herbs.
 
-Harvest 12 distinct varieties for a fair stall and two gems. At the stall, sell one of each edible filling together for 10 to 15 coin depending on Heart and Speech. Recording all 48 seed lines earns four more gems.
+The stop bell wears away the road and opens two-way travel to Orr Ferry. A postal round pays 12 coin and a fish per pie. A disgraced clerk or smuggler carries contraband for 22 coin and an Ink. Otherwise, outriders, river guides and allies of the [carriers](flora.md) run a convoy for eight coin, two ropes and three fish. Both choices lock in your current trade even if you retrain.
+
+### Hartwood fair
+
+Harvest 12 distinct varieties for a fair stall and two gems. Eight deeds lower the requirement to ten varieties, and a disgraced clerk needs only eight. Sell one of each edible filling together for 10 to 15 coin depending on Heart and Speech. Factors earn four extra coin. Recording all 48 seed lines earns four more gems.
+
+Emptying [Houndfell](pack.md) bars you from the fair. After six varieties the slaughter yard offers four iron and will trade 13 coin and a hide for three sheets of Gourd glass. Existing stallholders also lose their customers. The only new contracts available aboard Saturday are the garrison or contraband.
