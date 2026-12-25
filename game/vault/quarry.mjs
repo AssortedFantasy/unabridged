@@ -1,11 +1,12 @@
-import { gate,pos,row,around,rock,plans,sections,short,page,buy,route,frontier,
-  intact,span,powered,tide,plus,list,addAll,records,hurt,workers } from './rules.mjs'
+import { sky,total,digBonus,install,fixtures } from './plant.mjs'
+import { gate,pos,row,around,rock,plans,sections,short,page,buy,route,frontier,intact,span,powered,tide,plus,list,addAll,records,hurt,workers } from './rules.mjs'
 
 export function collapse(c,i) {
   const f=c.f,r=f.rooms[i]
   r.ruin=true; r.strain=0; r.post=false; r.wet=0
   r.trap='';r.rails=false
-  const crew=workers(f).filter(p=>p.job===i)
+  const rescue=[i,...around(i)].some(j=>f.rooms[j].rig==='horn')
+  const crew=rescue?[]:workers(f).filter(p=>p.job===i)
   for(const p of crew)hurt(p,3)
   f.falls++
   const text=pos(i)+' caves in. '+(crew.length?crew.map(p=>p.name).join(', ')+' carried out by stretcher. ':'')+'The air tastes of old pennies. Repair from any open neighbour.'
@@ -17,7 +18,7 @@ export function weather(c,siphon) {
   if(high)out.push('High water. A line of oily froth goes up the guide ropes.')
   // First gravity, then sideways overflow. Retaining lips keep a wheel running.
   for(const [i,r] of rooms.entries()) if(intact(r)) {
-    if(r.type==='a'&&!r.plug)r.wet+=high?3:1
+    if(r.type==='a'&&!r.plug)r.wet+=(high?3:1)+(sky(c).storm?1:0)
     if(r.type==='h'&&r.wet)r.wet--
     if(i===gate)r.wet=0
   }
@@ -62,6 +63,7 @@ export function mapText(f) {
       r.wet>=3?'Under water. Bail from next door.':!(i in d)?'No path to C1.':d[i]+' steps from the gate.',
     span(f,i)?(r.strain?'Will collapse next watch!':'Will crack next watch.')+' A post protects this roof and eases its neighbours.':'',
     r.plug?'Spring capped.':'',r.lip?'Retains 2 water.':'',r.rails?'Rail and power shaft laid.':'',
+    r.rig?fixtures[r.rig][0]+' · '+fixtures[r.rig][3]+(r.rig==='cistern'?' Holds '+r.tank+'.':''):'',
     r.trim?'Carving · '+r.trim+'.':'',r.trap?'Trap · '+r.trap+'.':'',r.hook?'Sail drive attached.':'',
     list(r.pile)?'On site · '+list(r.pile)+'.':'',
     'Remaining cuts · '+r.vein+'.',
@@ -106,6 +108,7 @@ export function survey(c,add,inspect,orders) {
     back()
     return
   }
+  if(f.page==='plant'){install(c,add,i);back();return}
   if(f.page==='fit') {
     if(i in d&&i!==gate) {
       if(r.site==='motor'&&f.bags&&!r.hook)add('bag','Attach a lift bag',{group:'Fittings',hint:'Permanent drive without water.'},()=>{
@@ -138,12 +141,13 @@ export function survey(c,add,inspect,orders) {
   if(f.page==='orders'){orders(c,add,i);back();return}
   const access=frontier(f,i,d)
   if(!r.cut) {
-    add('dig','Excavate '+pos(i),{group:'Quarry',hours:c.rank('craft')>=4?1:2,hint:access?'First cut goes straight to the gate. Nearby roofs may need props.':'',disabled:access?'':'Open a neighbouring passage first'},()=>{
+    add('dig','Excavate '+pos(i),{group:'Quarry',hours:total(c,'craft','dig')>=4?1:2,hint:access?'First cut goes straight to the gate. Nearby roofs may need props.':'',disabled:access?'':'Open a neighbouring passage first'},()=>{
       r.cut=true
       const [name,haul,text]=rock[r.type]
       addAll(f.stock,haul)
       c.xp('craft')
       c.log('At '+pos(i)+' the pick strikes '+name+'. '+text+' '+list(haul)+' to C1.')
+      digBonus(c,i)
       if(r.type==='k')inspect(c,i,true)
       const loose=[i,...around(i)].filter(j=>span(f,j))
       if(loose.length)c.log('Long spans at '+loose.map(pos).join(', ')+'. Check before sounding the watch.')
@@ -187,6 +191,7 @@ export function survey(c,add,inspect,orders) {
           addAll(f.stock,r.pile);r.pile={};c.log('You shift the last crate off your back and feel six inches taller.')
         })
         page(add,f,'fit','Fit the room','Rails, weir, traps and carving.','Room')
+        page(add,f,'plant',r.rig?fixtures[r.rig][0]:'Install machinery','Uses real parts from the pattern room.','Room')
         if(r.type==='k')inspect(c,i,false,add)
       }
     }

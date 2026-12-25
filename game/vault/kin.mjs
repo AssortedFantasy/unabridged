@@ -1,4 +1,4 @@
-import { active,around,route,workers,pos,plans,beds,mood,list,spend,plus,hurt,buy,records } from './rules.mjs'
+import { active,around,route,workers,pos,beds,mood,plus,hurt,buy,records } from './rules.mjs'
 import { fields,skills,assignment,appoint,level } from './work.mjs'
 
 // Each pair shares a household. One remembered object survives a walkout.
@@ -37,7 +37,12 @@ const blood=[
     'Other side',{silk:4,jewels:1},'On one side of the hanging an adult dwarf is just leaving home. On the other he’s still at the table, chewing.',
     'Everyone sleeps well regardless of beds or noise.','Spin spare silk into cloth at Smallbeer.']
 ]
-export const items=Object.fromEntries(blood.map(([name,,,,,title,,,,use],i)=>['vaultArt'+i,{name:title,desc:name+'’s masterpiece. '+use}]))
+const artistGear=[
+  ['back',{wild:1,haul:2}],['tool',{craft:1,dig:1}],['charm',{warmth:2,fire:1}],
+  ['tool',{sight:2,guile:1}],['charm',{craft:1,fire:2}],['offhand',{blade:1,guard:1}],
+  ['tool',{lore:1,sight:2}],['body',{heart:1,warmth:2}]
+]
+export const items=Object.fromEntries(blood.map(([name,,,,,title,,,,use],i)=>['vaultArt'+i,{name:title,slot:artistGear[i][0],traits:artistGear[i][1],tags:'art luxury',value:36,desc:name+'’s masterpiece. '+use}]))
 export const person=id=>{
   const [name,house,best]=blood[id]
   return {id,name,house,best,job:'free',age:0,skills:{[best]:6},morale:7,hurt:0,away:false,

@@ -109,7 +109,7 @@ export function route(rooms,start=gate,pass=walk) {
 }
 export function powered(f) {
   const on=new Set()
-  for(const [i,r] of f.rooms.entries()) if(intact(r)&&r.site==='motor'&&(r.wet||r.type==='h'||r.hook)) {
+  for(const [i,r] of f.rooms.entries()) if(intact(r)&&((r.site==='motor'&&(r.wet||r.type==='h'||r.hook))||(r.rig==='vane'&&f.wind>=2))) {
     on.add(i)
     for(const j of on) for(const k of around(j))
       if(intact(f.rooms[k])&&f.rooms[k].rails) on.add(k)
@@ -118,7 +118,7 @@ export function powered(f) {
 }
 export const active = (f,kind,dist=route(f.rooms)) => Object.keys(dist).map(Number).filter(i=>f.rooms[i].site===kind)
 export const workers = f=>f.people.filter(p=>!p.away)
-export const beds = (f,dist) => 2+active(f,'beds',dist).length*4+active(f,'keep',dist).length*2
+export const beds = (f,dist) => 2+(f.line?.stations.some(r=>r.case==='crypt')?2:0)+(f.line?.rule==='company'?f.line.stations.filter(r=>r.road>=2).length:0)+active(f,'beds',dist).length*4+active(f,'keep',dist).length*2
 export const mood = (p,n)=>p.morale=Math.max(0,Math.min(10,p.morale+n))
 export const hurt = (p,n=2)=>{p.hurt=Math.min(6,p.hurt+n);mood(p,-2)}
 export const tide = f=>(f.watch+1)%6===0

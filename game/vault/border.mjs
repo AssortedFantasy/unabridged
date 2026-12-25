@@ -1,4 +1,6 @@
-import { gate,around,active,route,pos,row,intact,workers,hurt,mood,list,buy,plus,addAll,records,height,spend,need,page } from './rules.mjs'
+import { lineGuard } from './politics.mjs'
+import { bonus,skill } from './plant.mjs'
+import { gate,around,active,route,pos,row,intact,workers,hurt,mood,list,buy,plus,addAll,records,height,spend,need } from './rules.mjs'
 import { level } from './work.mjs'
 import { display } from './kin.mjs'
 
@@ -17,22 +19,24 @@ function path(f) {
   const d=road(f),i=f.invader.at
   return around(i).filter(j=>j in d).sort((a,b)=>d[a]-d[b])[0]
 }
-export function defences(f) {
+export function defences(c) {
+  const f=c.f
   const b=f.invader,i=b.at,r=f.rooms[i],d=route(f.rooms),troop=guards(f)
   const fort=active(f,'keep',d).some(j=>j===i||around(j).includes(i))
   const reach=f.stand===-1||f.stand===i||around(i).includes(f.stand)&&f.stand in d
   const rifles=b.kind==='volley'&&!fort&&r.trim!=='scales'
   const swords=Math.min(troop.length,f.stock.arms)
   const trained=troop.reduce((n,p)=>n+1+Math.floor(level(p,'blade')/2),0)
-  const strength=reach?trained+swords*(f.tech.armour?2:1)+(display(f,5)?2*troop.length:0)+(f.stand===i?2:0):0
-  const staticDef=(f.charter==='mixed'?2:0)+Number(fort)*3+Number(r.trim==='scales')*2+Number(r.trap==='gong')*2+(i===gate?(display(f,3)?4:1):0)
+  const strength=reach&&troop.length?bonus(c,'blade',3)+trained+swords*(f.tech.armour?2:1)+(display(f,5)?2*troop.length:0)+(f.stand===i?2:0):0
+  const staticDef=lineGuard(f.line)+(f.charter==='mixed'?2:0)+Number(fort)*3+Number(r.trim==='scales')*2+Number(r.trap==='gong')*2+(i===gate?(display(f,3)?4:1):0)
   const trap=r.trap==='shears'?3:r.trap==='cask'&&!r.wet?6:0
   return {reach,rifles,fort,trap,damage:staticDef+trap+(rifles?0:strength)}
 }
-export function threat(f) {
+export function threat(c) {
+  const f=c.f
   const b=f.invader
   if(!b)return 'Next approach on watch '+f.next+'. Scouts weaken a new band. A Fighting step covers its own room and neighbours.'
-  const [name,text,hint]=hosts[b.kind],{reach,rifles,damage}=defences(f),j=path(f)
+  const [name,text,hint]=hosts[b.kind],{reach,rifles,damage}=defences(c),j=path(f)
   return name+' · '+b.n+' strength at '+pos(b.at)+'. '+text+' '+hint+
     '\n\n'+(!(b.at in road(f))?'Cut off. They retreat next watch.':
       'Defence here · '+damage+'. '+(rifles?'Guards exposed, no damage. ':!reach?'Out of guard range. ':'')+
@@ -70,7 +74,7 @@ export function fight(c) {
     records(f,s)
     return [s]
   }
-  const {reach,fort,damage}=defences(f),r=f.rooms[b.at]
+  const {reach,fort,damage}=defences(c),r=f.rooms[b.at]
   if(!(b.at in road(f)))return [endRaid(c,true,'No route in. The last fires go out and you hear the clatter of a hasty retreat.')]
   if(r.trap!=='gong')r.trap=''
   b.n-=damage
@@ -230,7 +234,7 @@ export function trade(c,add) {
   if(k) {
     const [name,,bill,gift]=orders[k.id]
     buy(c,add,'fill','Fill · '+name,'Order',bill,list(gift)+' and eight coin.',()=>{
-      addAll(f.stock,gift);f.credit+=f.truce==='buy'?4:3;f.contract=null
+      addAll(f.stock,gift);f.credit+=(f.truce==='buy'?4:3)+(skill(c,'guile')>=5?1:0);f.contract=null
       c.give('coin',8);c.xp('guile',2)
       c.log('A cheering from the yard. On the return trip the wagons will carry letters free of charge.')
       if(!f.orders.includes(k.id))f.orders.push(k.id)

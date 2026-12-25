@@ -1,5 +1,5 @@
-import { gate,row,pos,rock,plans,around,near,active,route,powered,list,need,spend,addAll,plus,
-  workers,mood,buy,page } from './rules.mjs'
+import { sky,extraLoads,skill } from './plant.mjs'
+import { row,pos,rock,plans,around,near,active,route,powered,list,need,spend,addAll,plus,workers,mood,buy,page } from './rules.mjs'
 
 // A workplace takes one worker. Products stay on the floor until the hauling
 // phase. Free hands try explicit orders before automatic jobs.
@@ -13,23 +13,29 @@ export const fields={soil:'Growing',pick:'Mining',pot:'Cooking',thread:'Art',fir
 export const level=(p,skill)=>Math.min(4,Math.floor((p.skills[skill]||0)/3))
 export const skills=p=>Object.entries(p.skills).map(([k])=>fields[k]+' '+level(p,k)).join(', ')
 const names={
-  free:'Relief',guard:'Guard',carter:'Carter',idle:'Leave',scout:'Scout'
+  runner:'Road captain',free:'Relief',guard:'Guard',carter:'Carter',idle:'Leave',scout:'Scout'
 }
 export const assignment=(f,p)=>names[p.job]||pos(p.job)+' '+plans[f.rooms[p.job].site][0]
 const practiced=(p,k)=>{if(level(p,k)<4)plus(p.skills,k)}
 const title = (r,k)=>k==='seam'?rock[r.type][0]:k
-function form(f,i,k,dist,on,p) {
+function form(c,i,k,dist,on,p) {
+  const f=c.f,w=sky(c)
   const r=f.rooms[i], skill=trades[r.site][0]
   const side=around(i).filter(j=>j in dist).map(j=>f.rooms[j])
-  const steam=r.type==='h'||side.some(n=>n.type==='h'||n.site==='kiln')||on.has(i)
+  const steam=w.heat||r.type==='h'||side.some(n=>n.type==='h'||n.site==='kiln')||on.has(i)
   const damp=r.wet>0||r.type==='a'&&!r.plug||side.some(n=>n.wet>0||n.type==='a'&&!n.plug)
   const talent=p?level(p,skill)+(p.morale>=8?1:0):0
-  const extra=(on.has(i)?1:0)+(talent>=3?1:0)+(r.trim==='grapes'?1:0)
+  const extra=(on.has(i)?skill(c,'craft')>=5?2:1:0)+(talent>=3?1:0)+(r.trim==='grapes'?1:0)
   const cheap=(k)=>on.has(i)||f.tech.lathe?{}:{[k]:1}
   const recipe=(bill,goods,why='')=>({bill,goods,skill,why})
   switch(k) {
-    case 'caps':return recipe({}, {caps:3+extra+Number(!!damp)+Number(side.some(n=>n.site==='garden'))+Number(!!f.tech.mulch)})
-    case 'wood':return recipe({}, {wood:2+extra+Number(!!damp)})
+    case 'caps': {
+      const frozen=w.frost&&!steam&&!side.some(n=>n.site==='kitchen')&&i!==7
+      const parched=w.heat&&!damp&&i!==7
+      const problem=f.duty==='wild'?'':frozen?'Cold. Heat the beds or take gardener duty.':parched?'Heat. Irrigate or take gardener duty.':''
+      return recipe({}, {caps:3+extra+Number(!!damp)+Number(side.some(n=>n.site==='garden'))+Number(!!f.tech.mulch)}, problem)
+    }
+    case 'wood':return recipe({}, {wood:2+extra+Number(!!damp)+(w.season==='autumn'?1:0)})
     case 'pitch':return recipe({}, {pitch:1+extra+Number(!!damp)})
     case 'blocks':return recipe({}, {blocks:3+extra+Number(row(i)>=5)})
     case 'seam': {
@@ -68,13 +74,13 @@ export function orders(c,add,i) {
   if(!trades[r.site])return
   const p=workers(f).find(p=>p.job===i),skill=trades[r.site][0]
   if(f.page!=='orders') {
-    const what=form(f,i,order(r),dist,on,p)
+    const what=form(c,i,order(r),dist,on,p)
     page(add,f,'orders',(r.off?'Stopped':p?p.name:'Relief')+' · '+title(r,order(r)),
       result(what)+' per watch'+(what.why?' · '+what.why:'')+'. Change worker or recipe.','Room')
     return
   }
   for(const k of trades[r.site].slice(1)) {
-    const what=form(f,i,k,dist,on,p)
+    const what=form(c,i,k,dist,on,p)
     add('order'+k,'Make '+title(r,k),{group:'Production',hours:0,hint:result(what),disabled:what.why},()=>{
       r.order=k;r.off=false;c.log('A chalk drawing of '+title(r,k)+' goes up at '+pos(i)+'.')
     })
@@ -84,7 +90,7 @@ export function orders(c,add,i) {
   })
   if(p)add('release','Release '+p.name+' to relief',{group:'Production',hours:0},()=>{p.job='free';c.log('The job is open to anyone again.')})
   for(const q of workers(f)) if(p!==q)add('hire'+q.id,'Assign '+q.name+' · '+fields[skill]+' '+level(q,skill),
-    {hours:0,group:'Appoint',hint:'From '+assignment(f,q)+'. '+result(form(f,i,order(r),dist,on,q))+(q.hurt?' after recovery.':'.')},()=>{
+    {hours:0,group:'Appoint',hint:'From '+assignment(f,q)+'. '+result(form(c,i,order(r),dist,on,q))+(q.hurt?' after recovery.':'.')},()=>{
       appoint(f,q,i);r.off=false
       c.log(q.name+' hangs up a jacket by the door of '+pos(i)+'.')
     })
@@ -108,7 +114,7 @@ export function works(c,add) {
     return
   }
   for(const [i,r] of f.rooms.entries())if(trades[r.site]) {
-    const p=workers(f).find(p=>p.job===i),what=form(f,i,order(r),d,on,p)
+    const p=workers(f).find(p=>p.job===i),what=form(c,i,order(r),d,on,p)
     const why=!(i in d)?'No path':r.off?'Stopped':p?.hurt?'Injured':what.why||need(f,what.bill)
     add('post'+pos(i),pos(i)+' · '+title(r,order(r))+' · '+(p?p.name:'relief'),
       {hours:0,hint:[why,result(what),list(r.pile)?'Waiting · '+list(r.pile):''].filter(Boolean).join(' / '),
@@ -130,15 +136,17 @@ const score=(f,k)=>{const n=priorities[f.focusJob].indexOf(k);return n<0?9:n}
 export function loads(f,d) {
   return 10+active(f,'store',d).length*4+(f.tech.axle?6:0)+workers(f).filter(p=>p.job==='carter'&&!p.hurt).length*9
 }
-function haul(f,d,on) {
+function haul(c,d,on) {
+  const f=c.f
+  const lifts=[...on].filter(i=>i in d&&f.rooms[i].rig==='lift')
   const waiting=[]
   for(const [i,r] of f.rooms.entries())if(i in d) {
-    const direct=f.tech.crane||near(i).some(j=>j in d&&f.rooms[j].site==='store')||(f.tech.axle&&on.has(i))
+    const direct=lifts.some(j=>j%5===i%5)||f.tech.crane||near(i).some(j=>j in d&&f.rooms[j].site==='store')||(f.tech.axle&&on.has(i))
     const price=direct?0:Math.ceil((1+Math.floor(d[i]/4))/(r.rails?2:1))
     for(const k of Object.keys(r.pile))if(r.pile[k])waiting.push({i,k,price})
   }
   waiting.sort((a,b)=>score(f,a.k)-score(f,b.k)||a.price-b.price)
-  let left=loads(f,d)
+  let left=loads(f,d)+extraLoads(c)
   const got={}
   for(const {i,k,price} of waiting) {
     const pile=f.rooms[i].pile,n=price?Math.min(pile[k],Math.floor(left/price)):pile[k]
@@ -155,14 +163,14 @@ export function produce(c) {
   const free=staff.filter(p=>p.job==='free'),jobs=[],notes=[],miss=[]
   for(const [i,r] of f.rooms.entries()) if(i in d&&open(r)) {
     const p=workers(f).find(p=>p.job===i),k=order(r)
-    const priority=score(f,Object.keys(form(f,i,k,d,on,p).goods)[0])
+    const priority=score(f,Object.keys(form(c,i,k,d,on,p).goods)[0])
     jobs.push({i,r,p,k,priority})
   }
   jobs.sort((a,b)=>Number(!a.p)-Number(!b.p)||a.priority-b.priority)
   for(const {i,r,p,k} of jobs) {
     const skill=trades[r.site][0]
     const hand=p||free.sort((a,b)=>level(b,skill)-level(a,skill)||b.morale-a.morale)[0]
-    const {bill,goods,why}=form(f,i,k,d,on,hand)
+    const {bill,goods,why}=form(c,i,k,d,on,hand)
     const problem=why||need(f,bill)||(!hand?'no hand':hand.hurt?'injury':'')
     if(problem){miss.push(pos(i)+' '+problem);continue}
     if(!p)free.shift()
@@ -183,7 +191,7 @@ export function produce(c) {
     practiced(p,'blade')
     if(active(f,'keep',d).length)practiced(p,'blade')
   }
-  const cargo=haul(f,d,on)
+  const cargo=haul(c,d,on)
   if(cargo)notes.push(cargo)
   if(miss.length)notes.push('Idle · '+miss.join(', ')+'.')
   return notes

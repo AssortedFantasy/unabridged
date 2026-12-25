@@ -1,4 +1,4 @@
-import { active,route,pos,near,buy,page,spend,plus,addAll,records,workers,mood,list,need } from './rules.mjs'
+import { route,pos,buy,page,plus,addAll,records,list } from './rules.mjs'
 
 // The timber rooms are anchored in rules.mjs. Reopening a sealed wreck restores
 // its system automatically. Only the first launch needs a connected hull.

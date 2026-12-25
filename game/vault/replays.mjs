@@ -5,7 +5,26 @@ const up=['go:green','go:market']
 const start=[...up,'go:pass','go:mine','vault:enter']
 const launch=[up,'buy:rope','buy:oil','buy:cloth','go:pass','go:mine',
   v('enter stores bringrope bringoil bringcloth desk map level2 roomC2 roomC3 dig roomC4 dig roomC5 dig roomC6 dig mend roomC7 dig mend post roomC6 roomC5 roomB5 dig mend roomC5 roomD5 dig mend roomC5 roomC4 roomC3 roomB3 dig roomA3 dig mend roomB3 roomC3 roomD3 dig roomE3 dig mend desk keel')]
+const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPin makeore desk signline station1 depart guide guide petition compact')]
+// Supplies top out at five stages even before any equipment.
+const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
 export const tests=[
+  {name:'The grant road',steps:[start,v('signline linebank draw10 linemap'),track(1,2),
+    v('linebank draw10 linemap'),track(4,4),v('linebank draw10 linemap'),track(7,5),
+    v('homeward line linebank draw10 linemap'),track(2,3),v('linemap'),track(3,3),
+    v('linebank draw10 linemap'),track(5,4),v('linebank draw10 linemap station3 passage linemap'),track(6,5),
+    v('linemarket purchase linebranch lineworks homeward')],check:c=>c.done('vault:seven')&&c.has('vaultGum')},
+  {name:'Survey and apprentice',steps:[investors,v('linemarket sellPin purchase learn linebranch linecase caseharness homeward catalog group3 planRig')],
+    check:c=>c.f.line.stations[1].trained&&c.f.line.stations[1].case==='harness'},
+  {name:'Road freight',steps:[investors,v('linedispatch drivecautious sendstaple captain1 homeward watch watch watch watch')],
+    check:c=>c.f.line.stations[1].trips===1&&c.has('vaultYoke')&&c.f.people[1].job==='free'},
+  {name:'Duty and gear',steps:[up,'buy:ore','buy:wood','go:pass','go:mine',
+    v('enter catalog group0 planPin makeore catalog group3 planJack makewood'),'wear:vaultJack',
+    v('desk duty chiefcraft desk map level1 roomA1 dig watch')],check:c=>c.trait('dig')>=2&&c.f.stock.blocks>=11},
+  {name:'Two ledgers',steps:[start,v('signline station1 depart guide guide grant linemap station4 depart guide guide guide guide grant linebank draw10 homeward line station2 depart guide guide guide petition compact linemap linecouncil ruleempire motionmuster lawday homeward watch watch watch')],
+    check:c=>c.done('vault:empire')&&c.f.line.issue==='2'&&c.f.stock.arms>=5},
+  {name:'Bridge and vanes',steps:[up,'buy:iron','buy:cloth','go:pass','go:mine',v('enter catalog group0 planLeaf makeiron catalog group1 planCloth makecloth desk map level1 roomA1 dig plant rigvane watch')],
+    check:c=>c.f.rooms[0].rig==='vane'},
   {name:'First watch',steps:[start,v('map level1 roomA1 dig build home buildgrove'),v('watch leave'),'rest','vault:enter'],check:c=>c.f.watch===1&&c.f.stock.wood>=12&&c.f.stock.meals>=24},
   {name:'Pressure',steps:[start,v('map level1 roomE1 dig roomE2 dig build works buildmotor fit lip room watch watch watch cap dry')],check:c=>c.f.rooms[9].plug&&!c.f.rooms[9].wet},
   {name:'Collapse',steps:[start,v('map level2 roomC2 roomC3 dig roomC4 dig roomC5 dig roomB5 dig roomC5 roomD5 dig roomC5 watch watch clear')],check:c=>c.done('vault:rescue')&&c.f.rooms[22].post},
