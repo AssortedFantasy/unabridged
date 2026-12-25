@@ -5,10 +5,10 @@ import {tests} from './void/routes.mjs'
 
 import cinder from './void/cinder.mjs'
 import lilt from './void/lilt.mjs'
-const campaigns=[cinder,lilt]
+import quince from './void/quince.mjs'
+const campaigns=[cinder,lilt,quince]
 const places={
   ...shipPlaces,
-  voidPith:place('Quince','Islands of porous green flesh.'),
   voidSpoke:place('Loom','A mill town on the ring.'),
   voidTooth:place('Black','A field of ivory teeth.')
 }
