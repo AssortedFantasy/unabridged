@@ -33,6 +33,8 @@ People making for shelter can open ordinary doors. A brace traps them on either 
 
 A loud alarm brings help sooner. Stand your ground to guard others and recover breath. It absorbs up to two points from the first blow. A beast in reach can bite as you leave. Guard, hide or push it through an opening before you move.
 
+**Drive one back** costs two breath. You can push a beast through a trip line, onto broken glass or into a room baited with food. A trip line works in either direction. People step over it. You can brace a gap or gallery with furniture and pull the brace out again from either side.
+
 **Open your pack** to choose an effect, then a specific ingredient. You spend that item. **Search this space** uses loose objects and leaves installed furnishings intact. Fire can drive the pack off a route but spreads smoke. Stop the cracks with cloth or let air in through an outside opening. You can carry water to another room.
 
 ## Connections

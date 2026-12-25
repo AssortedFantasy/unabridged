@@ -3,6 +3,13 @@ const deeds=s=>s.split(' ').map(k=>k.includes(':')?k:'deeds:'+k)
 const start=['go:green','deeds:office','deeds:view']
 const prepared=deeds('trust salvage rescuewood back out go:market buy:rope go:green yard layout tile4 routes connect12 landing refuge home')
 export const tests=[
+ {name:'Drive a slink through a trip line',steps:['go:green','go:market','buy:rope',start,'deeds:trust',run('look begin edges edge7 snare guard guard guard guard push shove0_7')],
+   check:c=>c.f.game.stopped===1&&c.f.game.pack[0].at===-2&&!c.f.game.doors.some(e=>e.trap)},
+ {name:'Take down a makeshift gallery brace',steps:[start,deeds('rent out go:market buy:rope go:green yard salvage rescuewood rescuewood back layout tile3 routes connect7 arch home'),
+   run('look begin go7 edges edge3 table edges edge3 open go3')],check:c=>c.f.game.at===3&&c.f.game.turn===4},
+ {name:'The ferrymen bring Ike across the threshold',steps:[start,deeds('cash roster let4 ask1 care home crew hire0 back'),
+   run('look begin go7 go11 go10 guard guard guard guard people allrun guard')],
+   check:c=>c.f.game.saved===2&&c.f.game.folk.some(p=>p.id===12&&p.hp===0&&p.out)},
  {name:'Leave it',steps:[start,'deeds:cash',run('look back')],check:c=>c.at==='deedsYard'&&!c.f.game&&!c.f.result},
  {name:'Carry the carter',steps:[start,'deeds:cash',run('look begin go7 people person-1 lift go11 escape')],
    check:c=>c.done('siege:outside')&&c.done('siege:closed')&&c.at==='deedsYard'},

@@ -1,5 +1,5 @@
 import {inner,here,either,step,door,teeth,alive,residents,say,noise,label,name,zero,clamp,breeds} from './site.mjs'
-import {hit,dress,safe,shorten,contact} from './hunt.mjs'
+import {hit,dress,safe,shorten,contact,enter} from './hunt.mjs'
 import {smother} from './air.mjs'
 
 export const go=(g,menu='main',focus=null)=>{
@@ -58,8 +58,9 @@ export function walk(c,add,play) {
 
 const combatPower=g=>1+Number(g.skills.blade>0)+Math.floor(g.skills.blade/3)+Number(g.skills.might>=2)+Number(g.past.includes('champion'))
 function push(g,b,to) {
-  b.at=to;b.stun=1;b.last=to;b.seen=true
+  b.stun=Math.max(b.stun,1);b.last=to;b.seen=true
   say(g,'The '+b.name+' goes back to '+label(to)+'.')
+  enter(g,b,to)
 }
 export function combat(c,add,play) {
   const g=c.f.game,m=g.map[g.at]
@@ -108,7 +109,9 @@ export function drive(c,add,play) {
     const j=either(e,g.at)
     if(e.hp) continue
     play('shove'+b.id+'_'+j,'Push '+b.name+' → '+label(j),{group:'Drive back',disabled:tired(g,2),
-      hint:'Spend 2 breath. Strike for 1, drive into the next space and stagger.'},()=>{
+      hint:'Spend 2 breath. Strike for 1, drive into the next space and stagger.'+
+        (e.trap?' Trip line · '+e.trap+' damage.':'')+(g.map[j].shards?' Glass · 2 damage.':'')+
+        (g.map[j].scent?' Food distracts it.':'')},()=>{
       g.breath-=2;hit(g,b,1)
       if(b.at>=0) push(g,b,j)
       noise(g,g.at,5)
@@ -135,7 +138,7 @@ function build(g,e,n,solid=true) {
 export function edgeActions(c,add,play) {
   const g=c.f.game,i=g.focus,e=door(g,g.at,i),m=g.map[g.at]
   const open=!e.hp,k=e.kind
-  if(k!=='path'&&k!=='gap'&&k!=='gallery') {
+  if(e.bolted||k!=='path'&&k!=='gap'&&k!=='gallery') {
     if(!open) {
       play('open',e.bolted?'Pull out the brace':'Open the '+k,{group:'Passage',hint:'Anyone can pass. Stays open until shut.'},()=>{
         e.hp=0;e.seal=0;e.bolted=false;e.braced=false;noise(g,g.at,quiet(g)?1:4)

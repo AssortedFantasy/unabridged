@@ -62,11 +62,18 @@ export function shorten(g,n) {
 }
 export function safe(g,p) {
   if(p.dead||p.out) return
+  // A porter can get a fallen neighbour across the last threshold, too.
+  // Leave anyone already in the player's arms to their own escape action.
+  const passenger=p.job==='porter'&&p.hp>0&&residents(g,p.at).find(q=>q.down&&q.id!==g.carried)
   p.out=true;p.down=0;p.bleed=0
   if(g.carried===p.id) g.carried=null
   g.saved++
   if(p.job==='caller') shorten(g,10)
-  say(g,p.name+' reaches the '+g.exitName+'.'+(p.job==='caller'?' Someone runs for help.':''))
+  say(g,p.name+' at the '+g.exitName+'.'+(p.job==='caller'?' Someone runs for help.':''))
+  if(passenger) {
+    say(g,'Between them, '+p.name+' lift '+passenger.name+' over the sill.')
+    safe(g,passenger)
+  }
 }
 export function passable(g,p,e,j) {
   const m=g.map[j]
@@ -203,7 +210,7 @@ export function aim(g,b) {
   return {at,action:e.hp?'break':'move'}
 }
 
-function enter(g,b,i) {
+export function enter(g,b,i) {
   const e=door(g,b.at,i)
   b.at=i
   const m=g.map[i]
