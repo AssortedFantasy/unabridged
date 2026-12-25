@@ -6,10 +6,10 @@ export const socialDefaults=()=>({
   lunch:0,study:[0,0,0,0],vow:-1
 })
 export const friendItems={
-  scShoes:{name:'Kit’s walking shoes',desc:'Designed for very quiet funerals. In Gaolbreaking they let you slip past a patrol without spending your draught.'},
-  scParcel:{name:'The red postal bag',desc:'A round trip to Lorn in two folds of a letter. Take the night post between St Virga’s and the Free City.'},
-  scWhistle:{name:'Forewoman’s whistle',desc:'From Malva. Call a working party at Copper Delve to help with the iron.'},
-  scBox:{name:'Odo’s lunch box',desc:'Inlaid with alder and horn. Odo leaves two packed lunches at St Virga’s for you every morning.'}
+  scShoes:{name:'Kit’s walking shoes',desc:'Designed for very quiet funerals. In Gaolbreaking they let you slip past a patrol without spending your draught.',slot:'feet',traits:{stealth:2,speed:1},tags:'garment leather'},
+  scParcel:{name:'The red postal bag',desc:'A round trip to Lorn in two folds of a letter. Take the night post between St Virga’s and the Free City.',slot:'back',traits:{rain:1,haul:2},tags:'canvas'},
+  scWhistle:{name:'Forewoman’s whistle',desc:'From Malva. Call a working party at Copper Delve to help with the iron.',slot:'charm',traits:{dig:2,speech:1}},
+  scBox:{name:'Odo’s lunch box',desc:'Inlaid with alder and horn. Odo leaves two packed lunches at St Virga’s for you every morning.',slot:'offhand',traits:{vigor:4,heart:1}}
 }
 const schedules=[
   ['Chapel loft','Scullery','Belfry','Under the pear tree'],

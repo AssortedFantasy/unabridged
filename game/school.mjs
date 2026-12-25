@@ -9,11 +9,13 @@ import {wake} from './school/wake.mjs'
 import {socialDefaults,friendItems,socialScene,social,away,settle,errands} from './school/social.mjs'
 import {clubDefaults,clubScene,clubs,bowls} from './school/clubs.mjs'
 import {tests} from './school/tests.mjs'
+import {nightPlaces,nightDefaults,nightItems} from './school/night.mjs'
+import {yardScene,yardActions,yardNote} from './school/yard.mjs'
 
 const papers={gaol,soup,wake}
 const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room',clubs:'Clubs and pranks',bell:'The kitchen bell'}
 function init() {
-  return {...bellDefaults(),...clubDefaults(),...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
+  return {...nightDefaults(),...bellDefaults(),...clubDefaults(),...socialDefaults(),term:0,house:'',room:'hall',focus:'',game:null,grades:{gaol:0,soup:0,wake:0},extra:0,history:[],qualified:[],
     bonus:[0,0,0,0],bond:[0,0,0,0],leads:[],cups:0}
 }
 const front='St Virga’s College for the Less Esteemed Trades occupies a convent, a stable and six feet of the neighbouring canton. Over the gate a saint in travelling clothes has slipped one wrist out of her chains.'
@@ -35,6 +37,7 @@ function advance(c) {
   f.term++;home(f)
   if(!enrolled(f)){
     c.give('scPin');c.mark('graduate','Graduated from St Virga’s')
+    c.log('There is a street address on the envelope. Pear Court in Lorn. A lease for a night school is attached.')
     if(f.cups===3)c.mark('treble','Won the silver thimble three terms running')
   } else {
     f.grades={gaol:0,soup:0,wake:0};f.extra=0;f.bonus=[0,0,0,0]
@@ -45,16 +48,16 @@ function status(f) {
 }
 export default {
   id:'school',title:'St Virga’s College',init,tests,
-  places:{scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?(subjects[c.f.game.kind]||'Tower bowls'):(rooms[c.f.room]||'After hours')+' • '+c.f.house+' stair'}},
-  items:{...bellItems,...friendItems,
-    scType:{name:'Iron alphabet',desc:'A case of type from The Gimlet. Print handbills at Cloth Market.'},
-    scBell:{name:'The roof captain’s bell',desc:'Awarded for three victories at tower bowls. Once a day, call the Red Cantons team to the college for a collection.'},
-    scCup:{name:'Silver thimble',desc:'A very small loving cup. The underside is engraved with the names of every winner in a script as delicate as flea tracks.'},
-    scPin:{name:'Virgan lapel pin',desc:'Two silver cuffs on a chain. Wear it at the Orr Ferry for work in any trade you passed.'}
+  places:{...nightPlaces,scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?(subjects[c.f.game.kind]||'Tower bowls'):(rooms[c.f.room]||'After hours')+' • '+c.f.house+' stair'}},
+  items:{...nightItems,...bellItems,...friendItems,
+    scType:{name:'Iron alphabet',desc:'A case of type from The Gimlet. Print handbills at Cloth Market.',slot:'tool',traits:{lore:1,focus:1},tags:'metal tool'},
+    scBell:{name:'The roof captain’s bell',desc:'Awarded for three victories at tower bowls. Once a day, call the Red Cantons team to the college for a collection.',slot:'offhand',traits:{luck:1,speech:2},tags:'brass'},
+    scCup:{name:'Silver thimble',desc:'A very small loving cup. The underside is engraved with the names of every winner in a script as delicate as flea tracks.',slot:'tool',traits:{craft:1},tags:'silver luxury',value:11},
+    scPin:{name:'Virgan lapel pin',desc:'Two silver cuffs on a chain. Show it at the Orr Ferry for work in any trade you passed.',slot:'charm',traits:{guile:1,speech:1}}
   },
   scene(c) {
     const f=c.f
-    if(c.at!=='scHall')return
+    if(c.at!=='scHall')return yardScene(c)
     if(!f.term)return offer
     if(f.game?.kind==='bowls')return bowls.scene(f,f.game)
     if(f.game)return papers[f.game.kind].scene(f,f.game)
@@ -70,6 +73,7 @@ export default {
   actions(c,add) {
     const f=c.f
     away(c,add);court(c,add)
+    yardActions(c,add)
     if(c.at==='market'&&c.has('scType'))add('bills','Print a run of handbills',{cost:{ink:1},hours:3,group:'The Gimlet',hint:'Sell them for 8 coin.'},()=>{
       c.give('coin',8);c.log('Nobody is quite sure what the meeting is about. Everyone would like a copy.')
     })
@@ -114,5 +118,5 @@ export default {
     if(f.room==='class')for(const [k,p] of Object.entries(papers))add(k,subjects[k]+' • '+staff[k],{hours:2,hint:p.notes,group:'Practicals'},()=>{f.game=p.start(c)})
     if(f.room==='board'&&enrolled(f))add('end',f.term===3?'Graduate':'Finish term '+f.term,{disabled:passes(f)<2?'Pass any two trades.':'',hours:8,hint:'Close the papers, clubs and pranks for this term. Your friends go up with you.'},()=>advance(c))
   },
-  journal(c){const f=c.f;if(f.term&&(enrolled(f)||bellNote(f)||errands(f).length))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',bellNote(f),...errands(f)].filter(Boolean).join(' ')}
+  journal(c){const f=c.f;if(f.term&&(enrolled(f)||bellNote(f)||errands(f).length||yardNote(f)))return ['St Virga’s in the Red Cantons. '+status(f),enrolled(f)?sheet(f):'',bellNote(f),...errands(f),yardNote(f)].filter(Boolean).join(' ')}
 }

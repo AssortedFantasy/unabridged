@@ -59,3 +59,16 @@ tests.push(
   {name:'a heavy wage packet',steps:[hearing('seal','divert','sign1 inspect dean'),court],check:c=>c.done('school:dean')&&c.f.dockets.every(v=>v==='duty')},
   {name:'burn the debt after graduation',steps:[door,sc('enter2'),...[0,1,2].map(i=>[easy(i),advance]),sc('bell ring key file copy2 copy1 cell divert dawn inspect wreck'),court],check:c=>c.has('scAsh')&&c.f.dockets.every(v=>v==='released')}
 )
+export const license=[door,sc('enter0'),...[0,1,2].map(i=>[easy(i),advance]),'go:vine','go:free','go:scYard']
+export const twoHands=[license,sc('leasetenants'),'go:free','go:quay',sc('visit0 enlist0'),'go:market',sc('visit1 enlist0'),'go:quay','go:free','go:scYard']
+const service=(n,work)=>sc('yardjobs filework'+n+' signon0 signon1 beginwork '+work+' endwork')
+export const deskYear=[twoHands,
+  service(0,'yardjob00 yardjob12 yardjob11 yardjob02'),
+  service(1,'yardjob00 yardjob11 yardjob12 yardjob01'),
+  service(2,'yardjob00 yardjob11 yardjob12 yardjob02'),
+  sc('yardenroll staff0 career0 register staff1 career1 office')
+]
+tests.push(
+  {name:'an education on the fourth stair',steps:deskYear,check:c=>c.f.yard.people[1].job===2&&c.f.yard.book.every(r=>r.grade===2)&&c.done('school:teacher')},
+  {name:'weatherproof rooms and kit',steps:[license,sc('leasecollege yarddesk shift subscribe office'),'go:free','go:quay','go:market','buy:wood','go:quay','go:free','go:scYard',sc('yardrooms build0 fitwood build2 fit office'),'wear:scPin'],check:c=>c.wears('scPin')&&c.f.yard.room.length===3}
+)

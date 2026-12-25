@@ -55,8 +55,8 @@ export function finish(c,i,n,text){
 }
 export function fail(c,text){c.f.game=null;c.log(text+' Start again when you like.')}
 export const skillItems={
-  mkPole:{name:'Mallow’s yoke',desc:'Two notches cut out where his neck should have gone. Take it to the old coal road for an extra length of shoring.'},
-  mkBasin:{name:'The tide basin',desc:'A clay bowl that holds a moving moon. At Candle Fen, recover health by bathing your feet.'},
-  mkCircle:{name:'Perforated mirror',desc:'A hole in place of a face. At Stillwater, ask for a reply from the dead.'},
-  mkCord:{name:'Undyed cord',desc:'A novice’s belt. A particular way of tying it says you need a cup of tea.'}
+  mkPole:{name:'Mallow’s yoke',desc:'Two notches cut out where his neck should have gone. Take it to the old coal road for an extra length of shoring.',slot:'back',traits:{haul:3,might:1},tags:'tool hardwood'},
+  mkBasin:{name:'The tide basin',desc:'A clay bowl that holds a moving moon. At Candle Fen, recover health by bathing your feet.',slot:'offhand',traits:{spirit:2,sail:1},tags:'ceramic'},
+  mkCircle:{name:'Perforated mirror',desc:'A hole in place of a face. At Stillwater, ask for a reply from the dead.',slot:'tool',traits:{sight:2,focus:1},tags:'brass glass'},
+  mkCord:{name:'Undyed cord',desc:'A novice’s belt. A particular way of tying it says you need a cup of tea.',slot:'charm',traits:{focus:1}}
 }

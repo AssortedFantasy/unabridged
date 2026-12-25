@@ -7,8 +7,8 @@ export const schoolPlaces={
   mkFerry:{name:'The dry ferry',links:['mkYard'],desc:'There used to be a river here. The boat lies on its side, the upturned deck forming one long wall. There is already a chalkboard where the waterline ought to be.'}
 }
 export const schoolItems={
-  mkBoat:{name:'The dry ferry’s oar',desc:'Your successor has the other one. At the Orr Ferry you can row a crew straight back to school.'},
-  mkBook:{name:'The common book',desc:'As many hands here as there are leaves. When the ground opens, these people will answer.'}
+  mkBoat:{name:'The dry ferry’s oar',desc:'Your successor has the other one. At the Orr Ferry you can row a crew straight back to school.',slot:'hand',traits:{sail:3,guard:1},tags:'hardwood tool'},
+  mkBook:{name:'The common book',desc:'As many hands here as there are leaves. When the ground opens, these people will answer.',slot:'offhand',traits:{heart:1,lore:1},tags:'book'}
 }
 const empty=()=>({skill:[0,0,0],tired:0,choice:'',called:false})
 export const schoolDefaults=()=>({
