@@ -1,5 +1,6 @@
 // Little Sunday. Access lpStation from clock. Exports lpPunch.
-// Marks loop:tomorrow, loop:reunion, loop:witness, loop:returned, loop:mercy.
+// Marks loop:tomorrow, loop:reunion, loop:witness, loop:returned, loop:mercy,
+// loop:voice (a recording left for a bereaved family or in the station).
 // Local time is an explicit twelve-beat simulation. An actor's tape stores
 // intentions. Rebuild its legal moves against the live world on every beat.
 const rooms={
@@ -106,7 +107,10 @@ function options(f,a,trained=[]){
   const no=id=>!bag.includes(id)?'Carry the '+tools[id]+'.':''
   const at=(k)=>cast[k][0]
   const talk=(k,id,label,hint,run,why='')=>add(id,label,hint,run,why,at(k))
-  const q=(k,key,text)=>talk(k,'ask'+k,'Talk to '+at(k),cast[k][2],()=>know(key,text))
+  const q=(k,key,text)=>{
+    talk(k,'ask'+k,'Talk to '+at(k),cast[k][2],()=>know(key,text))
+    if(k==='I'||k==='K')out.at(-1).voice=text.slice(0,text.lastIndexOf('”')+1)
+  }
   const extra={o:'m',m:'o',b:'h',h:'b'}
   for(const dest of rooms[p][1]+(w.drain&&extra[p]||'')){
     const who=Object.keys(cast).filter(k=>t<17&&loc(s,k,t+1)===dest).map(at)
@@ -363,7 +367,7 @@ function beat(c,id){
   const f=c.f, s=f.s, a=f.live
   const kit=training(c)
   const choice=options(f,a,kit).find(x=>x.id===id)
-  f.log.push({id,p:a.pos,label:choice.label,...(kit.length?{kit}:{})})
+  f.log.push({id,p:a.pos,label:choice.label,...(choice.voice?{voice:choice.voice}:{}),...(kit.length?{kit}:{})})
   const before=Object.keys(f.knows).length
   c.log(local(s.t)+' · '+choice.run())
   const lines=[]
@@ -390,12 +394,12 @@ function beat(c,id){
     c.log(f.report)
   }
 }
-function report(s){
+function report(s,payroll){
   const people=[
     s.aliveK?'Fig safe':'Fig lost on the roof',s.aliveI?'Ivo safe':'Ivo lost in the well',
     s.edie?(s.ally?'Edie reunited with Venn':'Edie safe in the shelter'):'Edie gone with the lift',
     s.filed?'roll filed':s.caught?'inspector detained':'no public evidence',
-    s.cargo==='home'?'hours restored':s.cargo==='stolen'?'payroll in your pocket':'hours outstanding'
+    s.cargo==='home'?'hours restored':s.cargo==='stolen'?payroll||'payroll in your pocket':'hours outstanding'
   ]
   const line=s.lost?(s.evac?'Forty people out by the luggage road. Station destroyed.':'Station destroyed with forty people inside.'):'Station intact. Forty people safe.'
   return line+' '+people.join(' · ')+'.'
@@ -442,6 +446,15 @@ function settle(c){
   if(s.cargo==='stolen'){ c.give('lpHours'); c.log('The vial ticks in your pocket. There is enough time in it to learn a trade.') }
   if(!s.aliveK||!s.aliveI) c.log('Ro brings a pot of paste and a black-edged card to the wall of the station at the Meridian. She writes '+[!s.aliveI&&'Ivo',!s.aliveK&&'Fig'].filter(Boolean).join(' and ')+' in her careful school hand.')
   c.log('The inspector’s punch comes away in your hand. You can travel between the Meridian and Saint Orra’s Keep.'+(s.aliveK&&s.aliveI?' Fig and Ivo have a proposal for you at the Meridian.':''))
+  // The punch can recover speech from saved strips, including muted ones.
+  // Keep exactly what was said on the recorded day, even if a ghost missed it.
+  f.echoes={}
+  for(const tape of f.tapes)for(const m of tape.moves){
+    if(!m.voice)continue
+    const k=m.id.slice(3)
+    if(!alive(s,k))f.echoes[k]={day:tape.day,text:m.voice}
+  }
+  if(Object.keys(f.echoes).length)c.log('A strip catches in the punch. Under the rattle of the wheels you hear someone who didn’t come home. Ro can play it back at the Meridian.')
   f.tapes=[]; f.log=[]; f.replay=[]
 }
 function timeline(f){
@@ -477,7 +490,7 @@ function status(f){
   ].filter(Boolean).join('\n\n')
 }
 function playback(f){
-  const reel=(label,steps)=>label+'\n'+steps.map((m,n)=>local(n+6)+' '+room(m.p)+' · '+m.label).join('\n')
+  const reel=(label,steps)=>label+'\n'+steps.map((m,n)=>local(n+6)+' '+room(m.p)+' · '+m.label+(m.voice?' · voice kept':'')).join('\n')
   return ['The present acts first, then the older days in order. Each tries the original action with its own tools. Missed actions cost a beat. Walking can put a lost self back on course. Set playback at 06:00.',...f.tapes.map(t=>reel('Day '+title(t)+(t.off?' (muted)':''),t.moves)),f.log.length?reel('Today',f.log):''].filter(Boolean).join('\n\n')
 }
 function controls(c,add){
@@ -524,8 +537,33 @@ function controls(c,add){
   },'Your exact place in this day is saved.')
 }
 
+function voices(c,add){
+  for(const [k,e] of Object.entries(c.f.echoes)){
+    const ivo=k==='I', name=ivo?'Ivo':'Fig', kin=ivo?'Ivo’s son':'Fig’s sister'
+    const group='Little Sunday · '+name
+    if(!e.home)add('hear'+k,'Play '+name+'’s voice',{hours:0,group,hint:'Day '+e.day+' · '+(e.wall?'On the station wall.':'Ro holds the strip up to the punch.')},()=>{
+      e.heard=true
+      c.log('Day '+e.day+'. '+e.text)
+    })
+    if(e.heard&&!e.home&&!e.wall){
+      add('wall'+k,'Put the strip behind the black card',{group,hours:0,hint:'Permanent. Anyone at the Meridian can hear this voice.'},()=>{
+        e.wall=true;c.mark('voice','Saved a voice from Little Sunday')
+        c.log(ivo?'A boy comes in at half past four, pulls the cord and sits very still until the voice stops. The next afternoon he brings a book.':'On the first morning every runner plays the strip before going out. By the end of the week the brass handle has been polished bright by small hands.')
+      })
+      add('send'+k,'Send the strip to '+kin,{group,hours:0,hint:'Give up the only copy. Come back a day later for an answer.'},()=>{
+        e.home=c.hour+24;c.mark('voice','Saved a voice from Little Sunday')
+        c.log('Ro wraps the strip round a little card with a pin through the middle. “A sewing needle will do it. Tell them to let it go round quite slowly.”')
+      })
+    }
+    if(e.home&&!e.read&&c.hour>=e.home)add('reply'+k,'Read the answer from '+kin,{hours:0,group},()=>{
+      e.read=true
+      c.log(ivo?'The boy has made a drawing of a wheel with a dog running inside it. “We have to keep him at a walk or Dad sounds like a mouse. Thank you for leaving the bit at the end where he clears his throat.”':'“I used to get cross with Fig for talking all the way through the pictures. Took the little wheel along on Saturday. The man who plays the piano let us sit right up next to him.”')
+    })
+  }
+}
 function onward(c,add){
   const f=c.f,s=f.s, main=c.at==='clock'
+  if(main)voices(c,add)
   if(main||c.at==='ruin') add('ride','Punch through to '+c.place(main?'ruin':'clock').name,{hours:0,hint:'Use the old ticket punch.'},()=>{
     c.move(main?'ruin':'clock'); c.log('A neat little disc of scenery falls out of the world. You step through the hole.')
   })
@@ -543,6 +581,7 @@ function onward(c,add){
     })
   }
   if(main&&c.has('lpHours')) for(const skill of ['craft','blade','guile','lore']) add('time'+skill,'Spend the vial studying '+skill,{group:'Stolen time',hours:0,cost:{lpHours:1},hint:'Gain 9 experience. You will remember a whole winter of practice.'},()=>{
+    f.studied=skill
     c.xp(skill,9); c.log('Every Thursday you do the same thing over and over again until you can do it blind. Then it is this morning again. A drop of winter rain falls off the end of your nose.')
   })
 }
@@ -553,6 +592,7 @@ const accounts=loop('walko roll appeal takedie send cable walkp stay stay walkb 
 const well=loop('walky walkm close pipes stay strike walkb file walkh plate prime stay')
 const roof=loop('walky helper walkp walkr flags strike walkp rescue walko walkh pull stay')
 const together=[route,accounts,'loop:keep',well,'loop:keep',roof,loop('keep walkb skip skip stay return')]
+const voicesAtDawn=[route,loop('askK walky askI keep reels toggle1 close walkr flags skip skip flag stay accept')]
 export default {
   id:'loop',title:'The last day of Little Sunday',needs:['words'],
   guide:{at:'clock',text:'Board the last train to Little Sunday and work beside your earlier selves to avert a collision.'},
@@ -561,7 +601,7 @@ export default {
     lpPunch:{name:'Little Sunday ticket punch',slot:'tool',tags:'metal tool brass',traits:{speed:1,focus:1},value:15,desc:'Step between the Meridian and Saint Orra’s Keep.'},
     lpHours:{name:'Vial of levy hours',slot:'charm',tags:'glass charm',traits:{spirit:2},value:21,desc:'A whole winter of other people’s time. Spend at the Meridian.'}
   },
-  init:()=>({day:0,knows:{},tapes:[],misses:0}),
+  init:()=>({day:0,knows:{},tapes:[],misses:0,echoes:{}}),
   scene(c){
     const f=c.f
     if(c.at==='lpStation'){
@@ -570,7 +610,7 @@ export default {
       if(f.panel==='reels') return playback(f)
       return f.report||status(f)
     }
-    if(c.at==='clock'&&f.end) return f.report
+    if(c.at==='clock'&&f.end) return report(f.s,f.studied?'hours spent studying '+f.studied:c.has('lpHours')?'':'payroll taken')
   },
   actions(c,add){
     const f=c.f
@@ -586,10 +626,23 @@ export default {
   journal(c){
     const f=c.f
     if(!f.day) return
-    if(f.end) return f.satchel?'The night letters are due at the School of Cases beyond the Keep.':undefined
+    if(f.end){
+      if(f.satchel)return 'The night letters are due at the School of Cases beyond the Keep.'
+      const notes=Object.values(f.echoes).filter(e=>e.home&&!e.read)
+      if(notes.length){
+        const left=Math.min(...notes.map(e=>e.home))-c.hour
+        return 'Little Sunday · A reply at the Meridian '+(left>0?'in '+left+'h.':'is ready.')
+      }
+      if(Object.values(f.echoes).some(e=>!e.heard))return 'Ro has a recording from Little Sunday at the Meridian.'
+      return
+    }
     return 'Little Sunday · day '+f.day+', '+local(f.s.t)+' · '+f.tapes.length+' recorded. '+(c.at!=='lpStation'?'Resume at the Meridian.':f.report?'Record or discard today to try again.':'Stop either train at 16:00. Record a partial day to get another pair of hands.')
   },
   tests:[
+    {name:'The voices on a muted strip',steps:[voicesAtDawn,loop('hearK wallK hearI sendI ride ride'),'rest','rest','rest',loop('replyI hearK')],
+      check:c=>c.done('loop:voice')&&c.f.echoes.K.wall&&c.f.echoes.I.read&&c.f.echoes.I.text.endsWith('over.”')&&!c.f.tapes.length},
+    {name:'Erased voices stay erased',steps:[route,loop('askK keep reels erase1 close walkr flags skip skip flag stay accept')],
+      check:c=>!c.f.s.aliveK&&!Object.keys(c.f.echoes).length},
     {name:'Night letters',steps:[...route.slice(0,2),'buy:ink','buy:iron',...route.slice(2),loop('schedule close walky walkm close walky takeline walkp walkr net flags facts close skip flag stay accept post bag ride'),'go:wdSchool','loop:deliver'],check:c=>c.f.post&&!c.f.satchel&&c.has('ink')},
     {name:'Four shifts, one tomorrow',steps:[together,'loop:accept'],check:c=>c.f.misses===0&&['tomorrow','reunion','witness','returned'].every(k=>c.done('loop:'+k))&&c.has('lpPunch')},
     {name:'Close the line',steps:[route,failed,loop('reset evac skip skip skip accept')],check:c=>c.done('loop:mercy')&&c.f.s.lost&&!c.f.s.aliveK},

@@ -82,3 +82,9 @@ The second recording teaches the brake drill before you begin the third. Both be
 Accepting a day permanently ends the loop. The inspector’s punch gives instant passage between the Meridian and Saint Orra’s Keep. If Ivo and Fig live, bring iron and ink to the Meridian for the night post. Deliver letters at the School of Cases for 5 coin and 1 ink.
 
 Filing the roll or arresting Venn opens an inquiry. For a reunion, rescue Edie and win Venn over. If red is held by the brake, the last beat lets you restore the soldiers’ missing hours from the signal box. Taking the vial in the brake house instead lets you spend it at the Meridian for 9 experience in one of four skills.
+
+### Voices on the counterfoil
+
+**Talk to Fig** or **Talk to Ivo** and record that day. If either dies on the day you accept, Ro can play their last recorded words at the Meridian. Muted recordings still count. Erasing or discarding the only recording loses the voice.
+
+After listening, you can put the strip on the station wall for anyone to play, or send the only copy to the family. A reply waits at the Meridian 24 hours after you send it. You can decide separately for each voice.
