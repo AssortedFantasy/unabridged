@@ -27,7 +27,7 @@ function wage(f,k){
 }
 function result(f,p,w){
   const r=site(p,w.k),t=f.towns[p],count=1+w.level
-  const n=r.yieldN*count+(w.master?1:0)
+  const n=r.yieldN*count+(w.master?(f.charter==='freehold'?2:1):0)
   const inputs=scaled(r.inputs,count)
   const orders=left(t.bin,inputs),shortage=show(orders)
   const fees=wage(f,w.k)*count
@@ -137,7 +137,7 @@ export function shop(c,add){
   })
   if(!w.master){
     const skill=c.rank('craft')>=4||c.rank('heart')>=5||w.days>=5
-    add('master','Set up an apprenticeship',{group:improvements,disabled:!skill?'Craft 4, heart 5 or 5 shifts':'',cost:{coin:18,ink:1},hint:'An extra unit every shift for the whole workplace.'},()=>{
+    add('master','Set up an apprenticeship',{group:improvements,disabled:!skill?'Craft 4, heart 5 or 5 shifts':'',cost:{coin:18,ink:1},hint:'An extra unit every shift, or two with a free workshop charter.'},()=>{
       w.master=true; c.xp('heart',2); c.log('Every worker gets a fortnight teaching the new hand. By the end the young woman knows three ways to do each job and has made a useful change to two of them.')
     })
   }

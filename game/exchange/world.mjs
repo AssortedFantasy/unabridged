@@ -233,7 +233,7 @@ function agents(f,h){
             const cost=quote(f,p,k,size,true)+freight(routes[q],size)
             if(cost>m.cash)break
             const bid=quote(f,q,k,size,false,base)
-            const value=bid-cost+(hungry?size*(f.charter==='mutual'?5:2):0)
+            const value=bid-cost+(hungry?size*(f.charter==='mutual'||j===0&&f.flags.grain?5:2):0)
             if(value>score){best={q,k,size,cost};score=value}
           }
         }
@@ -297,7 +297,7 @@ function families(f,p){
       let chosen
       for(const k of uses[need])if(t.stock[k]&&(!chosen||rank(k)>rank(chosen)))chosen=k
       if(!chosen){
-        if(t.ward===need&&i===qty-1)continue
+        if((t.ward===need||need==='tools'&&t.toolAid||need==='clothing'&&t.laundry)&&i===qty-1)continue
         missing.push(need); break
       }
       put(f,p,chosen,-1)
