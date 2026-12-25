@@ -10,19 +10,21 @@ import {person,personScene,supper,supperScene} from './mask/people.mjs'
 import {bookScene,capital,capitalScene,manage,manageScene,auction,auctionScene} from './mask/capital.mjs'
 import {sky,skyScene,vote,vault,vaultScene} from './mask/sky.mjs'
 import {tests} from './mask/tests.mjs'
+import {exchange,exchangeScene} from './mask/exchange.mjs'
 
 const items={
   maskSoap:{name:'Black soap',desc:'Four matching signs in a window. Wash a gem out of raw ore at the Rag Well.'},
-  maskHook:{name:'Trumpet hook',desc:'One more beat on each bell post route.'},
-  maskCoat:{name:'Coat of samples',desc:'Ride the lift to the highest address among your last six exact fits.'},
+  maskHook:{name:'Trumpet hook',desc:'One more beat on each bell post route.',tags:'metal tool',slot:'tool',traits:{haul:3}},
+  maskCoat:{name:'Coat of samples',desc:'Ride the lift to the highest address among your last six exact fits.',tags:'cloth silk garment',slot:'body',traits:{speech:2,heart:1}},
+  maskBell:{name:'Little market bell',desc:'Ring it once per Old Clothes session to post a notice of mourning.',slot:'charm',tags:'brass metal',traits:{guile:1}},
   maskKey:{name:'Triple key',desc:'The three guilds allow an extra stroke in the treasury.'},
   maskRoll:{name:'Roll of the twelve',desc:'Every household in the towers. Grants an extra stroke in the treasury.'},
   maskShade:{name:'Unfolded shadow',desc:'A piece of shade cut to the shape of an orchard. Trade it at Ibis Gate.'},
-  maskTown:{name:'Twelve Towers in miniature',desc:'Proof of sole ownership. The people in it are even smaller than you remember.'},
-  maskSeal:{name:'Elector’s seal',desc:'Enter any floor of Twelve Towers. The seal smells of laundry soap.'},
-  maskLevel:{name:'Glass level',desc:'A balance that always reads true. Check a parcel of ore at Copper Delve.'},
-  maskCrown:{name:'Night crown',desc:'The long evening of the rich. Rent it to the keepers of the Blue Stair.'},
-  maskWatch:{name:'Backward watch',desc:'Tells the hours since your last good deed. Show it to a watchmaker at the Meridian.'}
+  maskTown:{name:'Twelve Towers in miniature',desc:'Proof of sole ownership. The people in it are even smaller than you remember.',tags:'art luxury furnishing',value:90},
+  maskSeal:{name:'Elector’s seal',desc:'Enter any floor of Twelve Towers. The seal smells of laundry soap.',slot:'charm',traits:{speech:3}},
+  maskLevel:{name:'Glass level',desc:'A balance that always reads true. Check a parcel of ore at Copper Delve.',tags:'glass tool',slot:'tool',traits:{craft:1,focus:2}},
+  maskCrown:{name:'Night crown',desc:'The long evening of the rich. Rent it to the keepers of the Blue Stair.',slot:'head',traits:{sight:3,spirit:1}},
+  maskWatch:{name:'Backward watch',desc:'Tells the hours since your last good deed. Show it to a watchmaker at the Meridian.',slot:'charm',traits:{lore:1,speed:1}}
 }
 function bonus(c,add) {
   if(c.at==='mine' && c.has('maskLevel')) add('assay','Assay ore with the glass level',{cost:{ore:1},hours:2,hint:'Pick out a bar of iron.'},()=>{
@@ -45,7 +47,7 @@ function scene(c) {
   if(d<0) return
   const ledger='Floor '+d+' · '+f.cash+' faces'+(f.debt?' · owe '+f.debt:'')+' · standing '+worth(f)+' · quarter '+(1+f.season)+' · '+f.shift+'/4 shifts'
   if(f.job) return ledger+'\n'+workScene(c)
-  const special={person:personScene,supper:supperScene,capital:capitalScene,manage:manageScene,
+  const special={person:personScene,supper:supperScene,capital:capitalScene,manage:manageScene,exchange:exchangeScene,
     book:bookScene,auction:auctionScene,sky:skyScene,vote:skyScene,vault:vaultScene,clockwork:vaultScene}[f.menu]
   if(special) return ledger+'\n'+special(c)
   if(f.menu==='lift') return ledger+'\nSilver weighs twice while people remember you spending it. Your standing is cash '+f.cash+
@@ -111,10 +113,10 @@ function actions(c,add) {
   if(f.job) jobActions(c,add)
   else if(!f.menu) front(c,add)
   else {
-    const handler={lift,work,person,capital,manage,auction,supper,sky,vote,vault,clockwork:vault}[f.menu]
+    const handler={lift,work,person,capital,manage,auction,supper,sky,vote,vault,clockwork:vault,exchange}[f.menu]
     handler?.(c,add)
-    if(!['auction','clockwork'].includes(f.menu)) {
-      const back={manage:'capital',vote:'sky',vault:'sky'}[f.menu]||''
+    if(!['auction','clockwork'].includes(f.menu) && !f.pit) {
+      const back={manage:'capital',exchange:'capital',vote:'sky',vault:'sky'}[f.menu]||''
       show(f,add,'back',back==='capital'?'Back to the Exchange':back?'Back to council':'Back to the street',back,'',0,'Return')
     }
   }

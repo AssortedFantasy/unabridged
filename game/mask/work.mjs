@@ -70,7 +70,7 @@ function beginRoute(c) {
     const to=tenants(f,end)[n%2]
     return {from,end,to,reward:3+Math.floor(Math.abs(end-from)/2)}
   })
-  const bonus=Number(c.has('maskHook'))+Number(f.paths[8]===1)+Number(c.done('crag:school'))
+  const bonus=Number(c.has('maskHook'))+Number(f.paths[8]===1)+Number(c.done('crag:school'))+Number(c.trait('speed')>=2)
   f.job={type:1,at:origin,boxes,load:[],left:9+bonus,done:0,fees:0,fast:false}
   c.log('The bell porter takes your name off a hook and gives you the hook. “Three parcels to a man. Carry a fourth and I’ll have you for smuggling yourself.”')
 }

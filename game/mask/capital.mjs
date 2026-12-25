@@ -25,6 +25,7 @@ export function capitalScene(c) {
 }
 export function capital(c,add) {
   const f=c.f
+  show(f,add,'club','Join the Old Clothes Club','exchange','Trade shares against three rivals.',0,'Counting house')
   districts.forEach((name,d)=>{
     if(f.places[d]) return
     const owner=f.deeds[d], next=owner===-1?reserve(d):premium(f,d)
@@ -105,6 +106,12 @@ export function manage(c,add) {
       c.xp('craft',2); c.log('There is a rush of air, followed by a quite unmistakeable cough. The house is connected to the public pipes.')
     })
   }
+  const panel=c.tagged('tapestry')[0]
+  if(panel && f.improvements[d]<2) add('panel','Hang '+c.item(panel).name,{group:'Repairs',hours:2,cost:{[panel]:1},
+    hint:'Replaces one upgrade. +1 rent unless capped. +2 trust with both tenants.'},()=>{
+    f.improvements[d]++; for(const i of tenants(f,d)) liking(c,i,2)
+    c.log('The stair has a new wall. On winter nights people come from as far as the Well to warm their hands in front of it.')
+  })
   add('liquidate','Sell back for '+cashable(f,d)+'f',{group:'Sale',hint:'The city takes over. The next buyer gets the improvements.'},()=>{
     income(c,cashable(f,d)); f.deeds[d]=-1; f.mode[d]=0; open(f,'capital')
     c.log('You rub your name off the front of the house.')

@@ -65,7 +65,7 @@ export function vote(c,add) {
   const f=c.f,k=f.motion
   for(let i=0;i<12;i++) {
     if(reason(f,k,i)) continue
-    const fee=4+home(f,i)
+    const fee=Math.max(1,4+home(f,i)-Math.floor(c.rank('heart')/3)-Number(c.trait('speech')>=2))
     const use=f.tips[i]>0
     add('pledge'+i,(use?'Threaten ':'Court ')+names[i]+(use?'':' · '+fee+'f'),{
       group:i<6?'Left benches':'Right benches',hint:use?'Spend 1 confidence and lose 1 trust.':'Sponsor the household until rent night.',disabled:use?'':deny(f,fee)},()=>{
@@ -86,7 +86,7 @@ export function vote(c,add) {
 const clocks=[
   ['One hour each',[6,6,6,6,6,6],'equal','Start every household with equal cash once. Earn the glass level.',
    'The little hands on the clocks stand at six. All over the city, for a moment, the laundress and the lord have exactly the same length of afternoon. You spend yours with Min on a step, picking the stones out of your shoes.'],
-  ['The long evening',[0,0,0,6,12,18],'night','Double the upper rents once for your own purse. Earn the night crown.',
+  ['The long evening',[0,0,0,6,12,18],'night','Collect a one-time 56 faces. Earn the night crown.',
    'It is still tea time in the orchard when the chimneys go black at noon. At the uppermost window a woman holds her son against her shoulder, rocking him back and forth. You can watch for a very long time. He never quite grows up.'],
   ['The turn of the year',[12,10,8,4,2,0],'turn','Reverse the household fortunes once. Earn the backward watch.',
    'The boy on stilts reaches out a hand and catches the last drop of sunshine. The clocks go off in the wrong order. Out of the dripping Well sails a whole street of children in baskets, holding on to the rims with steady hands.']

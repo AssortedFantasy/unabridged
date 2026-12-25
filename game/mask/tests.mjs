@@ -13,6 +13,7 @@ const blocks=Array.from({length:6},(_,i)=>i)
 const tour=fn=>blocks.map(n=>run('lift ride'+n+' '+fn(2*n)+' '+fn(2*n+1)))
 const lead=[6,3,9,11,7,2,0,4,10,5,8,1]
 export const tests=[
+ {name:'A run on water',steps:[start,first,master,run('capital club float long1 long0 short0 long0 short0 long1')],check:c=>c.has('maskBell')&&c.done('mask:broker')},
  {name:'The first pay packet',steps:[start,run('wash0 wipe1 out start wipe2 wipe1 wipe0')],check:c=>c.at==='maskWell'&&c.f.cash===10&&c.done('mask:perfect')},
  {name:'From a hook to the silver chair',steps:[start,first,master,elect,keeper,run('back back settle')],check:c=>c.done('mask:hours')&&c.has('maskHook')&&c.has('maskKey')&&c.done('mask:law2')&&c.f.rescued===1},
  {name:'A reluctant landlord',steps:[start,first,mortgage,run('manage0 trust')],check:c=>c.f.deeds[1]===7&&c.f.paid===8&&c.f.debt===16&&c.f.places[0]},
