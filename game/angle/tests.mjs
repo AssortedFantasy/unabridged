@@ -1,8 +1,18 @@
 const chair=['go:green','go:market','go:quay','go:angChair','angle:begin']
-const play=s=>s.split(' ').map(k=>k.includes(':')||k==='rest'||k==='wait'?k:'angle:'+k)
+const play=s=>s.split(' ').map(k=>k.includes(':')||k==='spin'||k==='rest'||k==='wait'?k:'angle:'+k)
 const ring=play('pagecast hookcork wind true down')
 export default [
-  {name:'Perch reappears at sea',steps:[chair,ring,play('rest go:angWillow go:angCup go:angSalt go:angTongue pagecast ringcork')],check:c=>c.f.battle.tag&&c.f.battle.len>c.f.tags.cork.len},
-  {name:'Thaw ribbon on a worm',steps:[chair,play('pageleague race pagecast hooktie draw draw give true wind free go:angWheel pagecast hookmallet wind lift free go:angHands pagecast hookhinge draw true wind free pageleague finish')],check:c=>c.done('angle:ribbon0')&&c.f.ribbons.length===1},
+  {name:'Joint title and the wedding boats',steps:[chair,play('go:angWheel pagefolk wheel grind20 grind00 grind20 grind10 grind10 grind10 pond bread race go:angHands pagefolk loop stroke0 stroke0 stroke0 stroke1 stroke2 stroke3 stroke3 stroke3')],check:c=>c.f.gate==='race'&&c.f.bride&&c.f.rod==='ferry'},
+  {name:'Lantern crossing and a bell at sea',steps:[chair,play('go:angWheel go:angHands go:angFold pagefolk light hoof01 hoof00 hoof23 hoof11 hoof01 go:angEye pagefolk startclock go:angFold go:angHands go:angWheel go:angChair go:angWillow go:angCup go:angSalt go:angTongue pagefolk chime')],check:c=>c.done('angle:flock')&&c.done('angle:source')&&c.f.rod==='minute'},
+  {name:'Four buckets above the black water',steps:[chair,play('go:angWillow go:angCup pagefolk sound pipe00 pipe02 pipe11 pipe02 pipe00 pipe02')],check:c=>c.f.siphon},
+  {name:'Elm and the missing star',steps:play('go:green spin spin go:market buy:ink buy:ink buy:oil buy:salt go:quay go:angChair begin pagefolk sack send3 send1 back pagebox kitfly fitd go:angWillow go:angCup go:angSalt pagecast hookmail low wind true lift free go:angCup go:angWillow go:angChair pagefolk letter go:angWillow go:angCup go:angSalt pagefolk hat ink back pagebox kitfly fits go:angTongue rest wait wait wait pagecast hooksail lift brace true low free pagefolk spar face0 face1 face2 face2 go:angSalt go:angCup go:angWillow go:angChair pagefolk home'),check:c=>c.done('angle:post')&&c.has('angMoon')},
+  {name:'Perch reappears at sea',steps:[chair,ring,play('rest go:angWillow go:angCup go:angSalt go:angTongue pagecast ringcork true draw free')],check:c=>c.has('angCompass')},
+  {name:'Four ribbons on a worm',steps:[chair,
+    play('pageleague race pagecast hooktie draw true wind free go:angWheel pagecast hookmallet wind lift free go:angHands pagecast hookhinge draw true wind free pageleague finish'),
+    play('pageleague next race pagecast hookbuttons draw wind free go:angWheel pagecast hookmallet true wind free go:angChair pagecast hookcork true wind free go:angWillow pagecast hooktusk low true wind free go:angChair go:angWheel go:angHands go:angFold pagecast hookslip wind true free pageleague finish'),
+    play('pageleague next race pagecast hookslip wind true free go:angEye pagecast hookpin draw wind free go:angFold go:angHands pagecast hookbuttons wind true free pageleague finish'),
+    play('pageleague next race pagecast hookbuttons wind free go:angWheel pagecast hookmallet true wind free go:angChair pagecast hooktie wind true free pagecast hookcork draw draw free go:angWillow pagecast hooktusk true wind free go:angCup pagecast hooklamp draw draw free pageleague finish'),
+  ],check:c=>c.done('angle:champion')&&c.f.ribbons.length===4&&c.has('angBell')},
   {name:'Lure and outfit survive a cut line',steps:[chair,play('pagebox kitfly fitd pagebox record0 back pagecast hookprayer wait')],check:c=>!c.f.battle&&c.f.rigs[0].fly==='d'},
 ]
+

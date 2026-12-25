@@ -130,6 +130,7 @@ const play={
   true:['Correct to centre',0,-2,2],back:['Borrow a minute',0,-1,1],soar:['Cut the kite loose',0,-3,3]
 }
 export function code(b,shift=0){
+  if(!b.vim)return 't'
   const pat=fish[b.id].moves
   return pat[(b.beat+shift+pat.length)%pat.length]
 }
@@ -172,7 +173,7 @@ export function project(f,b,id){
 }
 export function fightScene(f){
   const b=f.battle,m=code(b)
-  return fish[b.id].name+' · beat '+(b.step+1)+'/20 · tension '+b.t+' (safe 1–'+b.max+', centre '+mid(b)+') · '+b.range+'/15 paces out · '+b.vim+' vigour. Get both to zero.\n\nNow it '+moves[m][0]+'. '+moves[m][3]+' Then it '+[1,2].map(n=>moves[code(b,n)][0]).join(', then ')+'. '+(b.fast?'Fast seam pushes running fish. ':'')+'Centred line drains one extra vigour.'
+  return fish[b.id].name+' · beat '+(b.step+1)+'/20 · tension '+b.t+' (safe 1–'+b.max+', centre '+mid(b)+') · '+b.range+'/15 paces out · '+b.vim+' vigour. Get both to zero.\n\nNow it '+moves[m][0]+'. '+moves[m][3]+(b.vim?' Unless tired, next it '+[1,2].map(n=>moves[code(b,n)][0]).join(', then ')+'. ':' Tired. Short pulls bring it straight in. ')+(b.fast?'Fast seam pushes running fish. ':'')+'Centred line drains one extra vigour.'
 }
 export function fight(c,add){
   const f=c.f,b=f.battle

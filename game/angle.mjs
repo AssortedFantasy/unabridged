@@ -8,6 +8,7 @@ import {known,stock,tackle,method,fight,fightScene,start,target} from './angle/t
 import {standing,league,ledger,visitors,record,meat,result} from './angle/league.mjs'
 
 import tests from './angle/tests.mjs'
+import {names,hooks,people,detail} from './angle/people.mjs'
 const items={
   angCompass:{name:'Warden’s compass',desc:'A brass wind rose with nine petals. Use the survey boat along the Orr.'},
   angBell:{name:'Penny’s ice bell',desc:'Proof of four ribbons on the Orr. The big fish hear this too. Free chum at any bank.'},
@@ -122,7 +123,8 @@ function scene(c){
     box:'Rods set the number of corrections. Tension normally runs from 1 to 6.',
     style:'Your choice lasts until changed.',
     league:'One match at a time, any bank. Report here to close it, even after time runs out.',
-    ledger:Object.keys(f.book).length+'/'+Object.keys(fish).length+' drawn. '+Object.keys(f.freed).length+' species released.'
+    ledger:Object.keys(f.book).length+'/'+Object.keys(fish).length+' drawn. '+Object.keys(f.freed).length+' species released.',
+    folk:f.tab==='folk'?detail(c):''
   }
   return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],standing(c)].filter(Boolean).join('\n\n')
 }
@@ -144,6 +146,7 @@ function actions(c,add){
     menu(c,add,'read','River chart','Forecast, local species and run times.')
     menu(c,add,'ledger','River book · '+Object.keys(f.book).length+'/'+Object.keys(fish).length,'Read records and track tagged fish.')
     menu(c,add,'league',f.match?'Match stewards':'Seasonal regatta',standing(c)||'Fish for a ribbon anywhere. Free entry.')
+    menu(c,add,'folk',names[i],hooks[i],'River people')
     if(f.longRing||c.state.bag.fenBoat)menu(c,add,'boat','Pole along the Orr','Take the survey boat or folding coracle.')
   }else{
     if(f.tab==='cast')fishing(c,add)
@@ -151,6 +154,7 @@ function actions(c,add){
     if(f.tab==='league')league(c,add)
     if(f.tab==='ledger')ledger(c,add)
     if(f.tab==='style')method(c,add)
+    if(f.tab==='folk')people(c,add)
     if(f.tab==='boat')route.forEach((k,j)=>{
       if(i!==j)add('row'+j,places[k].name,{hours:1,group:j>i?'Downstream':'Upstream'},()=>{c.move(k);c.log('You carry all the little bends in your wrist now.')})
     })
@@ -171,7 +175,11 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.begun)return standing(c)||'Orr Ferry → Penny’s Chair. '+Object.keys(f.book).length+'/58 species, '+f.ribbons.length+'/4 ribbons.'
+    if(!f.begun)return
+    const left=f.watch?f.watch.start+24-c.hour:0
+    return [standing(c),f.watch?(left>=0?'Meet the school bell at the Orr at Sea within '+left+'h.':'Bell missed. Recall at the Eye or the Tongue.'):'',
+      f.home?'':f.star?'Return to Penny’s Chair for the post.':f.hat?'Catch a Mourning sail and look for a star at sea.':f.pocket?'Knit a hat at the Nine Mouths.':f.post>=2?'Take a Letter Eater at the Nine Mouths and report to Ebi.':''
+    ].filter(Boolean).join(' ')||'Orr Ferry → Penny’s Chair. '+Object.keys(f.book).length+'/58 species, '+f.ribbons.length+'/4 ribbons.'
   }
 }
 
