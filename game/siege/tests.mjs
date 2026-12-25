@@ -5,6 +5,10 @@ const start=['go:green','deeds:office','deeds:view']
 const prepared=deeds('trust salvage rescuewood back out go:market buy:rope go:green yard layout tile4 routes connect12 landing refuge home')
 const veterans=order=>[stormRedoubt,'host:'+order,'go:court','go:free','go:quay','go:market',start,'deeds:trust',run('look begin')]
 export const tests=[
+ {name:'Escort Eda past the recovering gaunt',seed:3,steps:[start,'deeds:trust',run('look begin people allrun go9 guard')],
+   check:c=>c.f.game.saved===1&&c.f.game.folk[0].hp===4&&c.f.game.folk[0].out&&c.f.game.wounds===2},
+ {name:'Eda needs help at the same gate',seed:3,steps:[start,'deeds:trust',run('look begin people allrun guard guard')],
+   check:c=>!c.f.game.saved&&c.f.game.folk[0].hp===2&&!c.f.game.folk[0].out},
  {name:'Winter guard at the north window',steps:[veterans('ward'),run('edges edge9 sentry guard guard guard guard guard')],
    check:c=>c.f.game.stopped===1&&c.f.game.doors.some(e=>e.post?.blocks===0)&&c.f.game.pack[1].at===9},
  {name:'General Nel’s silent drill',steps:[veterans('recall'),run('people allhold')],

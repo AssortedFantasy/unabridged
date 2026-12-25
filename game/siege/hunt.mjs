@@ -1,4 +1,4 @@
-import {inner,residents,alive,step,here,teeth,wild,door,either,label,routes,noise,say,clamp,breeds,spawn,audible,seq} from './site.mjs'
+import {inner,residents,alive,step,here,teeth,wild,door,either,label,routes,noise,say,clamp,breeds,spawn,audible,seq,gateBlocked} from './site.mjs'
 
 export function markHurt(g,p,n) {
   if(p.dead||p.out||p.hp<=0) return
@@ -138,7 +138,7 @@ function civilians(g) {
     if(p.cooling) p.cooling--
     talent(g,p)
     const m=g.map[p.at],b=teeth(g,p.at)[0]
-    if(p.at===g.escape&&!b&&p.order==='run') {safe(g,p);continue}
+    if(p.at===g.escape&&!gateBlocked(g)&&p.order==='run') {safe(g,p);continue}
     if(p.scared && !m.fire && p.trust<2) {
       p.scared--;p.hidden=true;continue
     }
@@ -156,7 +156,7 @@ function civilians(g) {
     if(m.fire>=2||g.escaped) p.order='run'
     if(p.order==='run'||p.order==='follow') {
       if(stepPerson(g,p)&&p.job==='runner') stepPerson(g,p)
-      if(p.at===g.escape&&p.order==='run'&&!teeth(g,p.at).length) safe(g,p)
+      if(p.at===g.escape&&p.order==='run'&&!gateBlocked(g)) safe(g,p)
     } else if(p.order==='hold'&&p.trust>=2) {
       if(b) {
         hit(g,b,1);noise(g,p.at,4)

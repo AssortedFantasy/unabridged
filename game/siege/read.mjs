@@ -81,7 +81,7 @@ function detail(g,m) {
     return p.name+' · '+name(g,p.at)+' · '+p.hp+'/'+p.max+' strength · '+(p.trust>=2?'loyal':p.trust<0?'distrustful':'willing')+'\n'+jobHint(p.job)+
       (p.down?' Down. '+p.down+' beats. Reach them to stop the bleeding.':'')+(p.scared?' Frozen.':'')
   }
-  if(v==='people') return people(g)+'\nA brace stops people as well as beasts. Run for '+label(g.escape)+'. Doors can be opened, one per beat. Downed people need help.'
+  if(v==='people') return people(g)+'\nA brace stops people as well as beasts. Run for '+label(g.escape)+'. Doors can be opened, one per beat. Runners can pass a staggered beast. Join them at the gate to get them past one recovering from a bite. Downed people need help.'
   if(v==='edge') {
     const i=g.focus,e=door(g,g.at,i)
     return label(g.at)+'–'+label(i)+' · '+e.kind+' · '+(e.hp?e.hp+' strength':'open')+(e.bolted?' · bolted':'')+(e.busted?' · broken':'')+(e.seal?' · sealed':'')+(e.trap?' · line':'')+'\n'+

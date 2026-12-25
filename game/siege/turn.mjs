@@ -1,4 +1,4 @@
-import {inner,here,either,step,door,teeth,alive,residents,say,noise,label,name,zero,clamp,breeds} from './site.mjs'
+import {inner,here,either,step,door,teeth,alive,residents,say,noise,label,name,zero,clamp,breeds,gateBlocked} from './site.mjs'
 import {hit,dress,safe,shorten,contact,enter} from './hunt.mjs'
 import {smother} from './air.mjs'
 
@@ -45,9 +45,12 @@ export function walk(c,add,play) {
     })
   }
   if(g.at===g.escape) {
+    const present=residents(g,g.at)
+    const porters=present.filter(p=>p.job==='porter'&&p.hp>0).length
+    const left=alive(g).filter(p=>p.at!==g.at).concat(present.filter(p=>p.down&&p.id!==g.carried).slice(porters))
     play('escape','Reach the '+g.exitName,{
-      disabled:teeth(g,g.at).some(b=>!b.stun&&!b.wait)&&!g.hidden?'Stagger or evade the beast at the gate first':'',
-      group:'Get out',hint:'Leave the house behind. Anyone here who can walk comes too. Those left must last until help arrives.'
+      disabled:gateBlocked(g)&&!g.hidden?'Stagger or evade the beast at the gate first':'',
+      group:'Get out',hint:'Anyone here who can walk comes too. '+(left.length?'Left behind · '+left.map(p=>p.name+(p.down?' (down, '+p.down+' beats)':'')).join(', ')+'.':'Nobody left behind.')
     },()=>{
       for(const p of residents(g,g.at)) if(p.hp>0||g.carried===p.id) safe(g,p)
       g.fled=true;g.escaped=true

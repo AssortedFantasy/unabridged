@@ -23,7 +23,9 @@ There’s no real-time clock. Each decision takes **six seconds**. Reading, turn
 
 B3 is the hall. N, E, S and W are outside. The plan marks you with an asterisk, other people with a plus and audible beasts with an exclamation mark. A quiet space can still be occupied. Check the broken path around the outside before committing to a way out.
 
-**Wait, Rest and other outside actions that spend time abandon the defence.** Anyone left inside has to face the remaining attack alone. To get out deliberately, go to the marked exit and use the action to reach shelter. A beast ready to bite will block the gate unless you can hide or stagger it. People with you who can walk will follow you through. Carry anyone who can’t.
+**Wait, Rest and other outside actions that spend time abandon the defence.** Anyone left inside has to face the remaining attack alone. To get out deliberately, go to the marked exit and use the action to reach shelter. A beast ready to bite blocks the gate unless you can hide. People with you who can walk follow you through. Check who would be left behind and carry anyone who can’t walk.
+
+Anyone running for shelter can pass a staggered beast. If the beast is recovering from a bite, go to the gate yourself to get the others through. You can stay behind and keep fighting.
 
 ## Keeping people alive
 

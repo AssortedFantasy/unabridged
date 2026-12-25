@@ -21,6 +21,9 @@ export const gap=(g,i,j)=>!door(g,i,j)?.hp
 export const residents=(g,i)=>g.folk.filter(x=>x.at===i&&!x.dead&&!x.out)
 export const alive=g=>g.folk.filter(x=>!x.dead&&!x.out)
 export const teeth=(g,i)=>g.pack.filter(x=>x.at===i)
+// Anyone can pass a staggered beast. Exploiting the shorter opening after
+// a bite takes someone at the gate to lead the household through.
+export const gateBlocked=g=>teeth(g,g.escape).some(b=>!b.stun&&!(b.wait&&g.at===g.escape&&!g.escaped&&g.life>0))
 export const wild=g=>g.pack.filter(x=>x.at>=0)
 export const inner=i=>i>=0 && i<9
 export const step=(g,i)=>here(g,i).map(e=>either(e,i))
