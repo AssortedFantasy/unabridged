@@ -17,3 +17,5 @@ tests.push(
   {name:'Delayed sunshine',steps:[start,w('@green @market'),'buy:ink','buy:oil',w('@green @weatherYard @weatherLab buy stillclear @weatherYard @green watch jars delay pourclear approach decide')],check:c=>c.f.saves===1},
   {name:'Laundry in the rain',steps:[start,w('@weatherWash accept line'),'rest',w('basket wring wring wring wring wring wring finish')],check:c=>c.f.index===1}
 )
+const wash=n=>w(['accept',...Array(n).fill('soap'),...Array(Math.ceil(3*n/2)).fill('wring'),'finish'].join(' '))
+tests.push({name:'Register',steps:[start,'go:weatherWash',wash(2),wash(3),wash(2),wash(3),wash(2),'wear:weatherShirt'],check:c=>c.wears('weatherShirt')&&c.done('weather:hett')})

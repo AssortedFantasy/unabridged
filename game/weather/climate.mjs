@@ -55,6 +55,19 @@ export function hazard(c,n){
   const start=n*72+24+zones[z][2]
   return {n,z,start,peak:start+12,end:start+18,kind:eventKind[z]}
 }
+function current(list,z,h){
+  if(list)for(let i=list.length-1;i>=0;i--){
+    const a=list[i]
+    if(a.region===z&&h>=a.start&&h<a.end)return a
+  }
+}
+// Neither campaign writes the other's flags. The latest active intervention
+// wins across campaigns, with a tied hour going to the local pot.
+export function spell(c,z,h=c.hour){
+  const a=current(c.state.flags?.weather?.shifts,z,h)
+  const b=current(c.state.flags?.wyrm?.outflow,z,h)
+  return !a||b&&b.start>a.start?b:a
+}
 export function weather(c,at=c.at,h=c.hour){
   const z=region(at),s=season(c,h),flags=c.state.flags?.weather,seed=c.state.seed>>>0
   if(z==='deep')return {region:z,season:s,kind:'cloud',temp:11,direction:'N',wind:0,rain:false,snow:false,wet:false,storm:false,fog:false,frost:false,heat:false}
@@ -86,10 +99,8 @@ export function weather(c,at=c.at,h=c.hour){
     else if(k==='heat')temp=Math.max(36,temp)
     else if(wet)temp=Math.max(4,temp)
   }
-  const shifts=flags?.shifts
-  if(shifts)for(let i=shifts.length-1;i>=0;i--){
-    const a=shifts[i]
-    if(a.region!==z||h<a.start||h>=a.end)continue
+  const a=spell(c,z,h)
+  if(a){
     const k=a.kind
     wet=k==='rain'||k==='snow'||k==='storm'||k==='blizzard'
     storm=k==='storm'||k==='blizzard'
@@ -100,7 +111,6 @@ export function weather(c,at=c.at,h=c.hour){
     if(k==='clear')temp=Math.min(27,temp)
     wind=a.wind??(storm?5:fog?0:Math.min(3,wind))
     direction=a.direction||direction
-    break
   }
   const frost=temp<=0,heat=temp>=30,rain=wet&&!frost,snow=wet&&frost
   const kind=storm?(snow?'blizzard':'storm'):snow?'snow':rain?'rain':fog?'fog':cloudy?'cloud':heat?'heat':'clear'

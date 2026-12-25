@@ -56,5 +56,5 @@ export const init=()=>({
   stage:0,breath:0,wing:0,horn:0,age:0,year:0,season:0,gold:[0,0,0],stone:0,
   tales:{},build:{},root:{},shrines:{},houses:{},kin:{},siblings:{},stories:{},songs:{},
   villages:countries.map(()=>({size:3,fear:0,status:'wild',tax:0,ward:false,year:-1})),
-  marks:[],war:{},loot:{},eggs:[],cubs:[],generation:1,visits:0
+  marks:[],war:{},loot:{},eggs:[],cubs:[],generation:1,visits:0,crossings:{},outflow:[],funnel:0
 })

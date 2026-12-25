@@ -1,4 +1,4 @@
-import {weather,zones,region,kinds} from './climate.mjs'
+import {weather,zones,spell,kinds} from './climate.mjs'
 import {districts,nextEvent,day} from './crises.mjs'
 
 export const mark=w=>w.kind+' '+w.temp+'° · '+w.direction+w.wind
@@ -78,7 +78,7 @@ export function instrument(c,add,z){
   }
   if(!f.bellows)return
   const a=f.draws[z]??-24
-  const active=f.shifts.some(q=>q.region===z&&q.start<=c.hour&&q.end>c.hour)
+  const active=spell(c,z)
   add('draw','Bottle '+local.kind,{group:'Pressure',disabled:active?'Artificial weather cannot be caught.':a+24>c.hour?'Recharge here in '+(a+24-c.hour)+' h.':'',hint:'Leaves four hours of clear sky in this district. Once a day in each.'},()=>{
     f.draws[z]=c.hour;c.give(stock[local.kind]);change(f,z,c.hour,c.hour+4,'clear')
     c.log('You run the bellows with your knee. Something hard taps the bottom of the pot. '+c.item(stock[local.kind]).name+'. Clear air follows for four hours.')
@@ -180,5 +180,3 @@ export function steer(c,add){
     f.source='';f.link='';c.log('You ease the ribbons off the hooks.')
   })
 }
-
-

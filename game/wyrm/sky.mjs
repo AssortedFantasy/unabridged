@@ -1,6 +1,7 @@
 // One transition for both forecasts and play. Altitude belongs to each
 // animal. Gap is horizontal, so climbing can put you out of reach at gap 0.
 import {clamp,blood,lungs,tale,price,give,has} from './marrow.mjs'
+import {weather} from '../weather/climate.mjs'
 const foes={
   crow:{
     name:'The lamb thief',age:0,life:5,y:1,x:2,loot:[1,1,0],
@@ -73,6 +74,10 @@ const intent={
 }
 // Signed movement, signed height, air cost.
 const moves={
+  bank:['Steal their wind',-1,1,-2,'Force 3+ · close, climb, recover air and drive the other flier down one level. Once a fight.'],
+  flurry:['Hunt by ear',-2,0,1,'Low visibility · match their level, close two and hit 5 at contact. Once a fight.'],
+  charge:['Take a thunderbolt',0,0,2,'Storm · take 2, deal 8 at any distance, before their attack. Once a fight.'],
+  lure:['Show a false wing',0,0,1,'Let their attack pass, then take the same height and strike 2. Once a fight.'],
   rush:['Spring',-2,0,1,'Hit 2 at contact within one level.'],
   climb:['Climb',0,2,1,'Catch the upper current. Gain an extra level on swift wings.'],
   dive:['Dive',-1,-2,-1,'Strike 4 at contact within one level after a full dive. Regain air.'],
@@ -99,6 +104,7 @@ function simulate(f,move){
   q.x=clamp(d.x+m[1]+e[1],3)
   q.y=bounds(d.y+m[2]+Number(move==='climb'&&f.wing===0))
   q.ty=bounds(d.ty+e[2])
+  if(move==='flurry'||move==='lure')q.y=q.ty
   const dz=Math.abs(q.y-q.ty),near=q.x<=1&&dz<=1,touch=q.x===0&&dz<=1
   let blow=0,push=0,back=0
   const text=[]
@@ -115,6 +121,10 @@ function simulate(f,move){
   }
   if(move==='signal'){q.signal=true;blow=4}
   if(move==='lift')q.lift=true
+  if(move==='bank'){q.bank=true;push=1}
+  if(move==='flurry'){q.flurry=true;if(touch)blow=5}
+  if(move==='charge'){q.charge=true;blow=8;back=2}
+  if(move==='lure'){q.lure=true;blow=2}
   if(blow&&move!=='breathe'&&move!=='signal'){
     if(d.id==='mill')blow--
     if(f.build.spurs)blow++
@@ -138,7 +148,7 @@ function simulate(f,move){
   q.aim=them==='aim'&&!land
   if(d.id==='soot'&&move!=='cover'&&q.y<q.ty)back++
   if(move==='cover')back=Math.max(0,back-(f.horn===2?6:4))
-  if(move==='dodge')back=0
+  if(move==='dodge'||move==='lure')back=0
   if(!q.their)back=0
   q.hp=Math.max(0,q.hp-back)
   q.step++;q.turn++
@@ -165,7 +175,7 @@ export function sky(c,add){
     if(f.pick){
       const e=foes[f.pick]
       add('attack','Take the air',{group:'Hunt',hint:'14 rounds. Losing costs 3 health outside the dream. You can withdraw without injury.'},()=>{
-        f.duel=launch(f);c.log('A downward stroke and the ground parts company with your feet. '+e.intro)
+        f.duel=launch(f);f.duel.sky=weather(c,'frost');c.log('A downward stroke and the ground parts company with your feet. '+e.intro)
       })
       add('list','Change quarry',{hours:0,group:'Hunt'},()=>{f.pick='';c.log('You sniff the wind again.')})
       return
@@ -179,6 +189,10 @@ export function sky(c,add){
     return
   }
   for(const [id,a] of Object.entries(moves)){
+    if(id==='bank'&&(d.bank||!(d.sky?.wind>=3)))continue
+    if(id==='flurry'&&(d.flurry||!d.sky?.fog&&!d.sky?.snow||c.rank('wild')+c.trait('sight')<2))continue
+    if(id==='charge'&&(d.charge||!d.sky?.storm))continue
+    if(id==='lure'&&(d.lure||c.rank('guile')+c.trait('stealth')<3))continue
     if(id==='lift'&&(d.lift||!f.build.vane&&!c.done('kite:round')&&!has(c,'kiteBone')))continue
     if(id==='signal'&&(d.signal||!f.mate&&!f.cubs.length))continue
     if(id==='dodge'&&f.wing!==0&&!f.build.vane)continue

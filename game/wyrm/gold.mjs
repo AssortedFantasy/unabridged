@@ -52,6 +52,24 @@ export function gold(c,add){
       c.log('A small procession of ants comes up through the stone. The last of them hands over a receipt.')
     })
   }
+  // A skilled hand can translate physical goods into their dream equivalents.
+  // Never choose a valuable item on the player's behalf. The material is named
+  // and charged by the normal inventory rules, and worn objects are excluded.
+  if(c.rank('craft')>=2){
+    for(const [i,tag,verb] of [[0,'metal','Strike'],[1,'bone','Carve'],[2,'glass','Grind']]){
+      const stock=c.tagged(tag).filter(k=>!c.wears(k)&&!['key','coin','knife'].includes(k))
+        .sort((a,b)=>(c.item(a).value||100)-(c.item(b).value||100))
+      for(const id of stock.slice(0,2)){
+        const made=Math.min(5,1+Math.floor((c.item(id).value||0)/6)+Number(c.rank('craft')>=5))
+        add('shape'+i+id,verb+' '+c.item(id).name+' into '+made+' '+metals[i],{group:'The sleeping forge',cost:{[id]:1},hint:'Permanently consume this item. The two cheapest unequipped candidates appear first.'},()=>{
+          f.gold[i]+=made;c.xp('craft')
+          c.log(['A flat disc comes away with the image of your closed eye in the centre.','You find a smooth gleaming curve in the heart of the bone.','From the far side of the glass your human self looks up at you in surprise.'][i])
+          if(!f.shrines[tag])f.shrines[tag]=true
+          if(f.shrines.bone&&f.shrines.metal&&f.shrines.glass)tale(c,'forge','Brought three substances through the fire')
+        })
+      }
+    }
+  }
   if(pile(f)>=25&&!f.show)add('show','Hold an open day',{group:'Hoard',hint:'Let the little people see what they have paid for.'},()=>{
     f.show=true;for(const v of f.villages)v.fear=0
     tale(c,'shine','Shared the sight of the hoard');c.mark('rich','Displayed a hoard worth twenty-five treasures')

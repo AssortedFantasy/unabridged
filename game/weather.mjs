@@ -3,7 +3,7 @@
 // Deeds weather:network, chain, book, master, reach, tilt, true, hett,
 // rescuer, works, all. Inventory exports in items and weather/still.mjs.
 // Regional damage affects local weather work only. No ambient bystander tax.
-import {weather,zones,region,hazard} from './weather/climate.mjs'
+import {weather,zones} from './weather/climate.mjs'
 import {districts,nextEvent,note,localBrief,warn,protect,settle,day} from './weather/crises.mjs'
 import {jars,instrument,release,verify,progress,laboratory,steer,changes} from './weather/still.mjs'
 import {wash,washScene,tickLoad} from './weather/wash.mjs'
@@ -23,7 +23,6 @@ const items={
 }
 const equipment=Object.fromEntries(Object.entries(items).map(([k,[name,desc,slot,traits,tags,value]])=>[k,{name,desc,...(slot?{slot,traits}:{}),tags,value}]))
 const sites=Object.fromEntries(districts.map(z=>[zones[z][0],z]))
-const stationNames=districts.map(z=>zones[z][0])
 const main='weatherYard'
 const spaces={
   weatherYard:['The Weather Yard','A raw patch of ground behind Thread Row. A woman with the sleeves of her coat rolled up to the elbows chalks a line on a wet board. She tests the wind with a pair of men’s drawers.',['green','weatherLab','weatherWash']],

@@ -211,6 +211,16 @@ export function villages(c,add){
   if(!v.ward)act('watch','Post a watch','Prevent this winter’s raid and reduce fear by 1.',()=>{
     v.ward=true;c.log('You put a white stone on a post. The first to see trouble must knock it off. You will hear it fall.')
   })
+  if((v.size<5||v.fear)&&v.hearing!==f.year&&c.rank('heart')+c.trait('speech')>=3){
+    act('hearing','Hold an open hearing','Heart and speech 3. Restore one house and reduce fear by 2, once a winter.',()=>{
+      v.hearing=f.year;v.size=clamp(v.size+1);v.fear=clamp(v.fear-2)
+      c.log([
+        'Everyone but the king has to take their shoes off before speaking. By the time you reach the question of food rents he has taken his off too.',
+        'One by one the does line up to lay their heads in the crook of your left forearm. The last is very small. You hold perfectly still.',
+        'The deckhands would like lamps on both sides of the stair at night. You follow them below. It is so dark that you can hardly see the brass treads yourself.'
+      ][i])
+    })
+  }
   if(v.size<5||v.fear)act('raise','Raise a house','Give one local treasure. +2 houses, −2 fear.',()=>{
     f.gold[i]--;v.size=clamp(v.size+2);v.fear=clamp(v.fear-2)
     c.log('You steady the roof while the whole village crowds in with poles. Somebody kisses the end of your nose.')

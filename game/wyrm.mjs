@@ -1,5 +1,6 @@
 // Start at frost. After wyrm:path there is a free crossing frost ↔ still.
 // Major deeds wyrm:hatch, wyrm:ancient, wyrm:line, wyrm:accord, wyrm:squeeze,
+// wyrm:crossing, wyrm:outflow (projects real weather for up to 16 hours),
 // wyrm:bench, wyrm:speaker, wyrm:hunter, wyrm:slayer or wyrm:parley, wyrm:both.
 // Life and politics advance only at "Sleep through a winter". Genes, economics
 // and diplomacy are private. Portable rewards are listed under items below.
@@ -11,6 +12,7 @@ import {bench,benchScene} from './wyrm/houses.mjs'
 import {broodWinter,family,familyScene} from './wyrm/coils.mjs'
 import {vault,rootScene} from './wyrm/vault.mjs'
 import {tests} from './wyrm/replays.mjs'
+import {wear,crossing,crossingScene} from './wyrm/pass.mjs'
 const years=[1,16,127,856,200]
 const growing=[
   '',
@@ -20,6 +22,7 @@ const growing=[
   'The glaciers have been and gone. The silence is full of small familiar voices. When you walk the ground they lay down their burdens to call out the names you have been known by since the world was young.'
 ]
 const places={
+  wyrmSpur:['The road across your back','You can feel each footfall on the road from the ice to the inside of the egg. People have begun sleeping there. It is a little warmer than the frozen mountains on either side.'],
   wyrmShell:['Inside the egg','A dark place, warm and wet. Over your head a patch of blue light the size of a pinhole. On the other side of it someone is kneeling in the snow. Breathe slowly. You have rather more lungs than you remember.'],
   wyrmDen:['The lip of the great den','The valley below is full of little nicks of light. Miles of it. The river loops between your forefeet on its way down to the sea. Far above you hangs an empty eggshell.'],
   wyrmSky:['The hunting ledge','The stone is cut into steps a hundred feet high. You rub your claws against an old scar and wait for the itch of the hunt.'],
@@ -30,6 +33,9 @@ const places={
   wyrmRoot:['The bone door','A steep path right down through the earth. From time to time a fine tremor runs from the sole of your foot to the gold in your teeth.']
 }
 const items={
+  wyrmHide:['Orchard jack','A dragon-hide jacket with an embroidered sprig at the cuff.'],
+  wyrmTrace:['Judge’s traces','A twisted velvet line thick enough to tow a barge.'],
+  wyrmCup:['Choir cup','A silver cup shared by a company of the bereaved.'],
   wyrmSilk:['Dragon swaddling','Strong enough to hold a newborn. Helps keep the shrines safe on the southern trail.'],
   wyrmPin:['Tooth of the Deathkeeper','You could pin the last page of a book to the first with this.'],
   wyrmGem:['Beetle jewel','Five faces watching each other across a little circle of amber.'],
@@ -107,6 +113,7 @@ function den(c,add){
   go(c,add,'sky','wyrmSky','Hunt from the ledge','Tactical flights. Hunt to grow your hoard.')
   go(c,add,'low','wyrmLow','Visit the valleys','Win friends or demand tribute.',f.age<1?'Become a yearling.':'')
   go(c,add,'bench','wyrmBench','Sit with the great clans','Hear their claims, win crests and make laws.',f.age<1?'Become a yearling.':'')
+  if(f.age>=1)go(c,add,'spur','wyrmSpur','Guide people over the pass','Walk between the two worlds. Learn to change the weather in the human one.')
   if(f.age>=1)go(c,add,'star','wyrmStar','Fly the dancing coils','Court a dragon or tend your family.',f.age<2?'Grow to adulthood.':!allied(f).length?'Befriend a house at the Bench.':'')
   if(f.age>=2)go(c,add,'root','wyrmRoot','Explore the bone door','Enter the deep vault.',f.age<3?'Grow a white horn.':'')
 }
@@ -142,10 +149,14 @@ export default {
   id:'wyrm',title:'A Thousand Winters',
   guide:{at:'frost',text:'Look into a little egg in the ice and live a dragon’s life in the space behind its eye.'},
   places:Object.fromEntries(Object.entries(places).map(([k,[name,desc]])=>[k,{name,desc,links:[]} ])),
-  items:Object.fromEntries(Object.entries(items).map(([k,[name,desc]])=>[k,{name,desc}])),
+  items:Object.fromEntries(Object.entries(items).map(([k,[name,desc]])=>{
+    const [tags,value,slot,traits]=wear[k]
+    return [k,{name,desc,tags,value,...(slot?{slot,traits}:{})}]
+  })),
   init,
   scene(c){
     const f=c.f
+    if(c.at==='wyrmSpur')return crossingScene(c)
     if(c.at==='wyrmDen')return [
       name(f)+' · '+rank(f)+' · year '+f.year+' · line '+f.generation+'. '+progress(f),
       mouths[f.breath]+' / '+winds[f.wing]+' / '+horns[f.horn]+' · '+blood(f)+' blood · '+lungs(f)+' air. '+stores(f),
@@ -160,6 +171,10 @@ export default {
     if(!places[at])return
     if(at==='wyrmShell')hatch(c,add)
     if(at==='wyrmDen')den(c,add)
+    if(at==='wyrmSpur'){
+      crossing(c,add)
+      if(!f.trip)go(c,add,'home','wyrmDen','Return to the den')
+    }
     if(pages[at]){
       pages[at][0](c,add)
       if(!f.duel&&!f.dance)go(c,add,'home','wyrmDen','Return to the den')

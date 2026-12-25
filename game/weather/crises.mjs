@@ -158,7 +158,7 @@ export function settle(c,from,to){
       if(f.kept.length===10)c.mark('all','Kept all ten weather districts safe')
       f.pay+=6
     }
-    if(f.planOpen||c.at.startsWith('weather')||f.field===c.at)c.log(d[0]+'. '+x.ending+(q.loss?' Displaced · '+q.loss+' blocks.':' Six coin waiting at the yard.'))
+    if(c.at.startsWith('weather')||f.field===c.at)c.log(d[0]+'. '+x.ending+(q.loss?' Displaced · '+q.loss+' blocks.':' Six coin waiting at the yard.'))
     f.plans[n]=x;delete f.plans[n-2]
   }
 }

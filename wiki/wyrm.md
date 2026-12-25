@@ -19,6 +19,8 @@ First experiences leave carvings. Try the mouse or the river and sleep once. Lat
 
 Crowns, ivory and lenses each count one. Building keeps their value in your floor. Gifts, tolls and barter use loose treasure. Look in the hoard to read your carvings, turn human supplies into treasure or barter two units for one of the next kind. Hunts always pay something on victory, even when repeated.
 
+At craft 2 you can also forge unequipped metal, bone and glass from your human inventory into crowns, ivory and lenses. The forge offers the two cheapest available examples of each. **This consumes the named item**, including rare equipment. Wear an item to keep it off the list.
+
 ### Tribute
 
 Dun Spear produces crowns, Walking Wood ivory, and the Glacier Fleet lenses. Demand submission for a quick start or solve a local problem to win an ally. Read the forecast in the den. A threatened valley loses two houses and gains one fear unless guarded. Post a watch to prevent this and lower fear by one. It lasts one winter.
@@ -28,11 +30,21 @@ Dun Spear produces crowns, Walking Wood ivory, and the Glacier Fleet lenses. Dem
 - Stripping takes double the base, costs a house and adds two fear. A raid takes an immediate payment and adds three fear.
 - At five fear or zero houses when winter comes, subjects and allies revolt instead of paying. Raise a house with one local treasure to restore two houses and calm two fear. You can restore a broken alliance with one of each treasure.
 
+With heart and speech totalling 3, an open hearing can restore one house and calm two fear once a winter in each valley.
+
 ### Aerial combat
 
 Choose a quarry on the hunting ledge. Your level comes first. Heights run from 0 to 4 and horizontal gap from 0 to 3. Both sides move together. You strike first. Each move previews damage given and taken. Win in 14 rounds or lose 3 human health. Breaking off is free.
 
 Fire hits hard within one level. Rime drives enemies down two levels and inflicts extra damage when they would go below ground. Thunder works at any height but misses at gap zero. Mirrors return breath, so use claws then. Mantle blocks up to 4 damage and restores two air. Peel away to recover outside biting distance. Building a flue raises your air reserve.
+
+Conditions on the Pale Reach at takeoff can give you a move usable once per fight. Steal the wind at force 3 or higher, catch a bolt in a storm, or hunt by ear in fog or snow with wild and sight totalling 2. Guile and stealth totalling 3 unlock a false-wing feint in any weather.
+
+### The dragon pass
+
+From yearling onwards you can escort three parties between the ice and the valleys. Check each move’s forecast. Steps consume food. Warmth and rain protection reduce cold, sight and wild help in poor visibility, and haul adds supplies. Spend a breath to carry the party without cold or fear. Digging in when cold costs one food and restores warmth, courage and breath. The party retreats if warmth or courage hits zero or food drops below zero. You can try again.
+
+At the crossing, use the supply or meet the skill requirement to pass. You can also go the long way for one food and two warmth. Completing an escort restores its settlement to five houses, clears fear, posts a watch and gives three local treasures and a piece of equipment.
 
 ### The Bench and the coils
 
@@ -45,6 +57,8 @@ Build a nest, then spend one crown, two ivory and one lens on an egg. It inherit
 ## Connections
 
 A Hornet wing or a win in the postman’s round in [The Weight of a Penny](kite.md) unlocks a free gust once per battle. You can build a tower of lenses for the same move plus a dodge. Wild rank 2 or Dragon swaddling helps on the herd trail. Completing the palace gives a Dragon floor tile worth 18 coin at the Pale Reach.
+
+After one crossing, project your breath into the human world from the pass. Aim at the Pale Reach, Windward Steps, Blue Stair or Brackenford Green. Furnace clears the sky, Rime brings snow and Thunder calls a storm. One treasure buys 8 hours plus 2 per spirit and 2 for the archive, up to 16. Complete all three crossings to use other breaths for two treasures. Check [The Weather Yard](weather.md) for the effect on district emergencies and certified forecasts.
 
 ## Spoilers
 
