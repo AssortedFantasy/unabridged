@@ -1,6 +1,6 @@
 import {weather} from '../weather/climate.mjs'
 import {coverDawn,handBack} from './round.mjs'
-import {breeds,fields,traits,load,stock,clamp,tagged,rank,ready,go} from './base.mjs'
+import {breeds,fields,traits,draft,load,stock,clamp,tagged,rank,ready,go} from './base.mjs'
 
 export const makeFields=()=>fields.map((_,i)=>({grass:[14,11,10,9][i],wet:[2,3,1,2][i],soil:2,fence:false,shelter:false,ditch:false,seed:false}))
 export const cap=(p,i)=>[18,15,13,14][i]+p.soil+4*Number(p.seed)
@@ -150,7 +150,7 @@ export function fieldsMenu(c,add){
   })
 }
 function strong(f){
-  const a=f.herd.find(x=>ready(x)&&traits(x)[0]>=4&&!x.preg)
+  const a=f.herd.find(x=>ready(x)&&draft(x)&&traits(x)[0]>=4&&!x.preg)
   return a?.name
 }
 export function fieldActions(c,add){

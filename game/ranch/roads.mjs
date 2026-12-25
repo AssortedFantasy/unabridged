@@ -1,5 +1,5 @@
-import {breeds,traits,room,active,rank,page,go,ready,items,tagged} from './base.mjs'
-import {adopt} from './stock.mjs'
+import {breeds,traits,draft,room,active,rank,page,go,ready,items,tagged} from './base.mjs'
+import {adopt,terms} from './stock.mjs'
 import {weather} from '../weather/climate.mjs'
 import {watchMenu} from './wild.mjs'
 
@@ -99,7 +99,24 @@ function sales(c,add){
     c.log(fairs.map(([id,k],i)=>(f.traded[id]?'✓ ':'')+c.place(id).name+' · '+titles[k]+' · days '+(i*2+1)+'–'+(i*2+2)).join('\n')+'\n\nEvery sixteen days. Farm buyers take stock products and gear. Fairs pay five extra for the named group. Cold raises coat prices, heat raises dairy. Guile and speech help everywhere.')
   })
 }
-const burden=(c,a)=>a?traits(a)[0]+Math.floor(c.trait('haul')/2)+Number(c.state.bag.roadFan>0)+Number(c.done('road:merchant')):0
+const burden=(c,a)=>a&&draft(a)?traits(a)[0]+Math.floor(c.trait('haul')/2)+Number(c.state.bag.roadFan>0)+Number(c.done('road:merchant')):0
+const workHint='Carts need Muscle 2 or more on a grazing animal. Birds, rabbits and pigs have smaller jobs.'
+const smallJobs={
+  rabbit:[
+    [['mine','ruin'],'Run a line through the rubble','ore',2,'A loop of thread on the harness. Half a minute later the men on the far side whistle. You draw a cord through after the thread, then a rope thick as your wrist. The first basket up is yours.'],
+    [['green','pass','woods'],'Find a patch of sweet clover','herb',2,'The children put their heads down at rabbit height. From here you can see half a dozen little roads through the grass, all leading to the same white flowers.']
+  ],
+  bird:[
+    [['green','market','pass'],'Clear the mill yard of weevils','ranchOats',3,'When the last sack is lifted, the children in the mill have a penny on which side the beetles will run. Nobody has a penny on the bird standing still with her mouth open.'],
+    [['fen','quay','coast'],'Hunt the tide line for water moths','ranchFly',2,'The bird wades in after the grubs. All you have to do is follow the splash and collect the empty cases before the next wave lifts them.']
+  ],
+  pig:[
+    [['green','vine','woods','pass'],'Hunt for truffles','ranchMush',3,'A low grunt, the violent tearing of roots and a small black lump. You let her eat the first one. She has no intention of letting you see where the second one is.']
+  ],
+  sheep:[
+    [['green','pass','vine'],'Graze the steep bank','ranchHay',4,'The scythemen watch her pick her way down the face of a bank they haven’t cut in six years. They let you take the sweepings of the lower field.']
+  ]
+}
 const horse=c=>c.wears('ranchTally')&&active(c.f)
 export function waybill(c){
   const t=c.f.freight
@@ -111,7 +128,7 @@ function hauls(c,add){
   const f=c.f,a=horse(c),t=f.freight
   if(!t){
     for(const [k,[title,from,to,weight,hours,pay,goods,story]] of routes.entries()){
-      add('book'+k,title+' · '+pay+' coin',{hours:0,group:'Waybills',hint:c.place(from).name+' → '+c.place(to).name+'. Capacity '+weight+', '+hours+'h from loading. '+story,disabled:!a?'Equip the stock farm halter first.':!ready(a)||a.preg?'Needs fit stock, not expecting.':burden(c,a)<weight?'Capacity '+burden(c,a)+' of '+weight+' required.':''},()=>{
+      add('book'+k,title+' · '+pay+' coin',{hours:0,group:'Waybills',hint:c.place(from).name+' → '+c.place(to).name+'. Capacity '+weight+', '+hours+'h from loading. '+story,disabled:!a?'Equip the stock farm halter first.':!ready(a)||a.preg?'Needs fit stock, not expecting.':!draft(a)?workHint:burden(c,a)<weight?'Capacity '+burden(c,a)+' of '+weight+' required.':''},()=>{
         f.freight={id:a.id,k,loaded:false}
         go(c,'',story+' '+waybill(c)+' Use Stock agents at the stop.')
       })
@@ -154,22 +171,25 @@ function hauls(c,add){
 }
 function team(c,add){
   const f=c.f,a=horse(c)
-  const job=work[c.at]
-  if(!a||!job||f.freight)return
-  const [title,k,n,line]=job
-  const strong=burden(c,a)>=6,good=traits(a)[2]>=4
-  const qty=n+Number(strong&&n>1)
-  add('team',title+' with '+a.name,{group:'Draft work',hours:strong?1:2,hint:qty+' '+c.item(k).name+'. Costs one condition. '+(good?'Steady animal works through storms.':''),disabled:a.shape<2||!ready(a)?'Rest first.':a.preg?'Awaiting young.':weather(c).storm&&!good?'Need nerve 4 in a storm.':f.work[c.at]===c.day?'Finished here today.':''},()=>{
-    a.shape--;f.work[c.at]=c.day;c.give(k,qty);c.xp('wild',2);c.log(line+' You take '+qty+' '+c.item(k).name+'.')
-  })
+  if(!a||f.freight)return
+  const cart=draft(a),tasks=smallJobs[breeds[a.breed].kind]||[]
+  const local=tasks.find(([places])=>places.includes(c.at))
+  const job=cart?work[c.at]:local?.slice(1)
   if(a.shape<5)add('feedteam','Feed the team',{cost:{[tagged(c,'feed grain','bread')]:1},hint:'Restore three condition.'},()=>{
     a.shape=Math.min(6,a.shape+3);c.log('A turn of the nosebag to bring the last of the oats within reach.')
+  })
+  if(!job)return
+  const [title,k,n,line]=job
+  const strong=cart?burden(c,a)>=6:a.trust>=4,good=traits(a)[2]>=4
+  const qty=n+Number(strong&&n>1)
+  add('team',title+' with '+a.name,{group:cart?'Draft work':'Stock work',hours:strong?1:2,hint:qty+' '+c.item(k).name+'. Costs one condition. '+(cart?'':'Trust 4 saves an hour and earns one more. ')+(good?'Steady animal works through storms.':''),disabled:a.shape<2||!ready(a)?'Rest first.':a.preg?'Awaiting young.':weather(c).storm&&!good?'Need nerve 4 in a storm.':f.work[c.at]===c.day?'Finished here today.':''},()=>{
+    a.shape--;f.work[c.at]=c.day;c.give(k,qty);c.xp('wild',2);c.log(line+' You take '+qty+' '+c.item(k).name+'.')
   })
 }
 export function tradeScene(c){
   const f=c.f,a=horse(c)
   if(f.tab==='sales')return whereFair(c)+' Buyers take unworn farm goods. Local prices recover at midnight.'
-  if(f.tab==='hauls')return waybill(c)||(a?a.name+' · capacity '+burden(c,a)+' from muscle, gear and trade.':'Assign an adult in the stock book and equip the halter to take a waybill.')
+  if(f.tab==='hauls')return waybill(c)||(a?draft(a)?a.name+' · capacity '+burden(c,a)+' from muscle, gear and trade.':workHint:'Assign an adult in the stock book and equip the halter to take a waybill.')
   if(f.tab==='agents')return [whereFair(c),waybill(c)].filter(Boolean).join(' ')
 }
 export function agents(c,add,field=false){
@@ -192,8 +212,9 @@ export function agents(c,add,field=false){
     for(const [k,b] of Object.entries(breeds)){
       if(b.place!==c.at||k==='mule')continue
       const save=Number(c.rank('heart')>=4)+Number(c.done('hunt:cradle'))+Number(fair(c)[0]===c.at)*2
-      add('local'+k,'Buy '+b.name,{group:'Local breed',cost:{coin:b.price-save},hint:b.text+' Send to Cross Sticks. Muscle, yield, nerve, foot · '+b.stats.join('/'),disabled:room(f)?'':'No stall free.'},()=>{
-        adopt(c,k);f.tab='agents';c.log('You send '+chosenName(f)+' home with a boy who knows the gates.')
+      const paid=Math.max(1,b.price-save)
+      add('local'+k,'Buy '+b.name,{group:'Local breed',cost:{coin:paid},hint:b.text+' Send to Cross Sticks. Muscle, yield, nerve, foot · '+b.stats.join('/')+'. '+terms,disabled:room(f)?'':'No stall free.'},()=>{
+        adopt(c,k,{paid});f.tab='agents';c.log('You send '+chosenName(f)+' home with a boy who knows the gates.')
       })
     }
     if(field&&c.has('ranchTicket'))add('ride','Take the empty cart home',{hours:2,hint:'Travel to Cross Sticks.'},()=>{

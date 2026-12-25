@@ -102,6 +102,9 @@ line('mule','Pack mule','mule',2,24,'5254',2,'Hair','steppe','A cross of ass and
 export const fields=['Home ley','Sedge bottom','Crag','Pannage wood']
 export const statNames=['Muscle','Yield','Nerve','Foot']
 export const traits=a=>a.stats.map((v,i)=>v+a.learn[i])
+// A strong pack animal can draw a cart. Gear increases the load once
+// the animal can take the shafts, never the size of the animal.
+export const draft=a=>!['rabbit','bird','pig'].includes(breeds[a.breed].kind)&&traits(a)[0]>=2
 export const fmt=a=>traits(a).map((v,i)=>statNames[i]+' '+v).join(' · ')
 export const load=a=>Math.max(1,breeds[a.breed].ration-(a.young?1:0))
 export const active=f=>f.herd.find(a=>a.id===f.use)
@@ -116,7 +119,7 @@ export function page(c,add,id,name,hint='',group='Cross Sticks'){
 }
 export function tagged(c,tags,fallback=''){
   for(const t of tags.split(' ')){
-    const id=c.tagged(t).find(k=>!c.wears(k)&&k!=='ranchTally'&&!c.item(k).tags.includes('live'))
+    const id=c.tagged(t).find(k=>!c.item(k).slot&&!c.item(k).tags.some(t=>t==='live'||t==='poison'))
     if(id)return id
   }
   return fallback

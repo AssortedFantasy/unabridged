@@ -3,7 +3,9 @@ import {shortcut,yieldAt} from './round.mjs'
 import {breeds,capacity,occupied,stock,room,traits,fields,statNames,fmt,describe,chosen,busy,rank,ready,clamp,go,page,tagged} from './base.mjs'
 
 export const starters=['red','tinder','hill','bell','apple','snow','grey']
-export const band=a=>a.young?'young · '+a.young+' nights':a.ail||a.shape<2?'needs care':a.preg?'due in '+a.preg.days+' fed nights':a.bag?'ready':'resting'
+const settling=a=>a.paid&&!a.days
+export const band=a=>a.young?'young · '+a.young+' nights':a.ail||a.shape<2?'needs care':a.preg?'due in '+a.preg.days+' fed nights':settling(a)?'settling · needs a fed night':a.bag?'ready':'resting'
+export const terms='First collection and full sale price after one fed night. Earlier returns cost 1 coin.'
 export function brief(a){
   return a.name+' · '+breeds[a.breed].name+' · '+fields[a.land]+' · '+band(a)
 }
@@ -25,8 +27,8 @@ export function roster(c,add){
   }))
   page(c,add,'stock','Sales and stall space','Buy a foundation animal or expand.')
 }
-export function adopt(c,key,first=false){
-  const f=c.f,a=stock(f,key)
+export function adopt(c,key,{first=false,paid=0}={}){
+  const f=c.f,a=stock(f,key,paid?{paid,bag:0}:{})
   if(!f.lines.includes(key))f.lines.push(key)
   f.pick=a.id
   go(c,'animal',(first?welcome(c,a)+'\n\n':'')+a.name+' comes to you with a note of her feeding habits. '+breeds[key].text)
@@ -35,9 +37,9 @@ export function own(c,add,start=false){
   const f=c.f
   for(const k of starters){
     const b=breeds[k]
-    add('buy'+k,b.name,{hours:start?0:1,group:start?'First share':'Yard sale',cost:start?{}:{coin:b.price},hint:fields[b.land]+' · '+b.goods.map(x=>c.item('ranch'+x).name).join(', ')+'. '+b.text,disabled:room(f)?'':'Expand or sell a head first.'},()=>{
+    add('buy'+k,b.name,{hours:start?0:1,group:start?'First share':'Yard sale',cost:start?{}:{coin:b.price},hint:fields[b.land]+' · '+b.goods.map(x=>c.item('ranch'+x).name).join(', ')+'. '+b.text+(start?'':' '+terms),disabled:room(f)?'':'Expand or sell a head first.'},()=>{
       if(start){f.started=true;c.give('ranchHay',3);c.mark('yard','Took a share in Cross Sticks')}
-      adopt(c,k,start)
+      adopt(c,k,{first:start,paid:start?0:b.price})
     })
   }
   if(start)return
@@ -68,9 +70,11 @@ export function retire(c,a){
 }
 function end(c,add,a,b){
   const f=c.f,disabled=busy(f,a)?'Finish the contract first.':a.young||a.preg?'Wait for young to grow or be born.':''
-  const pay=value(c,a)
-  add('sell','Sell '+a.name+' · '+pay+' coin',{disabled,hint:'Permanent. The family keeps a place in the stud book.'},()=>{
-    retire(c,a);c.give('coin',pay);c.xp('guile')
+  const early=settling(a),pay=early?a.paid-1:value(c,a)
+  add('sell',(early?'Return ':'Sell ')+a.name+' · '+pay+' coin',{disabled,hint:early?terms:'Permanent. The family keeps a place in the stud book.'},()=>{
+    retire(c,a);c.give('coin',pay)
+    if(early){c.log('The dealer counts back the price less one coin for the pen. '+a.name+' knows the way back.');return}
+    c.xp('guile')
     c.log(a.name+' stops at the turn in the path. The woman who bought her puts down the bucket. It’s a while before either moves. She knows enough for that.')
   })
   const cuts={ranchMeat:Math.max(1,Math.floor((traits(a)[0]+a.shape)/2)),ranchBone:1,ranchLiver:1}
@@ -79,7 +83,7 @@ function end(c,add,a,b){
   if(b.kind==='bird')cuts.ranchGoose=2
   else cuts.ranchTallow=Math.ceil(b.ration/2)
   if(['cow','sheep','goat','deer'].includes(b.kind))cuts.ranchHorn=1
-  add('cut','Send '+a.name+' to slaughter',{disabled:disabled||(!c.has('knife')?'Bring a knife.':''),hint:'Permanent. '+Object.entries(cuts).map(([k,n])=>n+' '+c.item(k).name).join(', ')+'.',hours:c.rank('blade')>=3?1:3},()=>{
+  add('cut','Send '+a.name+' to slaughter',{disabled:disabled||(early?'Wait for one fed night.':!c.has('knife')?'Bring a knife.':''),hint:'Permanent. '+Object.entries(cuts).map(([k,n])=>n+' '+c.item(k).name).join(', ')+'.',hours:c.rank('blade')>=3?1:3},()=>{
     retire(c,a);for(const [k,n] of Object.entries(cuts))c.give(k,n)
     c.xp('blade');c.log('You take '+a.name+' down before the others are brought out. The slaughterman brings back the empty halter, then comes twice with the cuts. You scrub down the bench while he makes his mark in the book.')
   })
