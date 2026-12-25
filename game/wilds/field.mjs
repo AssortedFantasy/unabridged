@@ -49,7 +49,17 @@ export const present=(c,a)=>{
 const detail=(f,a)=>a.name+' · '+a.guild+' · '+clocks[a.clock]+'. '+senses[a.sense]+' · '+defences[a.defence]+'.'
 const status=(f,a)=>{
   const o=ledger(f,a.id)
-  return [o.study?'study':'',o.draw?'drawing '+o.draw:'',o.plate?'photo '+o.plate:'',o.tag?'marked':''].filter(Boolean).join(' / ')||'no records'
+  return [o.study?'study':'',o.draw?'drawing '+o.draw:'',o.plate?'photo '+o.plate:'',o.tag?'marked':'',o.family?'family observed':''].filter(Boolean).join(' / ')||'no records'
+}
+function lifeStory(f,a){
+  const b=ledger(f,a.id)
+  const signs=acts.filter((_,i)=>b.acts&(1<<i))
+  const colours=forms.filter((_,i)=>b.forms&(1<<i))
+  const ties=Object.keys(f.relations).filter(k=>k.split('.').includes(a.id)).map(k=>{
+    const id=k.split('.').find(x=>x!==a.id)
+    return animals[id].name+' ('+f.relations[k]+')'
+  })
+  return [b.tag?b.name+' · marked on day '+b.first+'. '+(b.notes||[]).join(' '):'',signs.length?'Observed · '+signs.join(', ')+'. Forms · '+colours.join(', ')+'.':'',ties.length?'Seen together · '+ties.join(', ')+'.':''].filter(Boolean).join('\n')
 }
 export function fieldScene(c){
   const f=c.f,k=f.range,l=f.land[k],a=animals[f.target],w=weather(c,k)
@@ -58,9 +68,9 @@ export function fieldScene(c){
     const book=ledger(f,a.id),p=stock(f,a),where=surface(f,a)
     const diet=a.prey.map(i=>local[a.home][i].name).join(', ')||a.food
     return [detail(f,a),'Stock '+p+'/9 · '+forms[where.form[a.i]]+' · '+(a.home===k?'habitat fit '+niche(a,l)+'/6':'visiting from '+habitats[a.home][0])+'. Diet · '+diet+'.',
-      status(f,a)+'. '+(book.name?'Marked animal · '+book.name+'. ':'')+(book.study?a.note:'Study it up close to learn its habits.'),
+      status(f,a)+'. '+(book.study?a.note:'Study it up close to learn its habits.'),lifeStory(f,a),
       !p?'Look for recovery in the habitat ledger. A refuge or a corridor can bring animals back.':active(a,c.hour)?'Active now.':'Off its usual hours. Tracks will be older but a sleeping animal is easier to draw.'
-    ].join('\n\n')
+    ].filter(Boolean).join('\n\n')
   }
   return habitats[k][0]+' · '+w.kind+' '+w.temp+'° · wind '+w.direction+w.wind+'. '+stage(l)+' · '+level(l)+'/16 local species.\n\n'+habitats[k][3]+'\n\n'+l.last
 }
@@ -194,6 +204,10 @@ function beat(c,a,newRange,alert,why,extra={},move=''){
     release(f)
   }
 }
+function exposureHint(c,a,noise){
+  const t=c.f.track,next=projected(c,a,t.range,t.alert+noise,'')
+  return 'After their move · range '+next.range+', alarm '+next.alert+'. '+(next.alert>=ceiling(c,a)?'They react!':'')
+}
 function film(c,add,a){
   const f=c.f,b=f.camera,t=f.track,p=plate(c,a)
   const set=(id,key,value,title,desc)=>add(id,title,{hours:0,hint:desc,group:'Camera'},()=>{
@@ -202,7 +216,7 @@ function film(c,add,a){
   for(const [i,n] of settings.entries())if(i!==b.speed)set('speed'+i,'speed',i,n+' exposure','Light −'+(i*2)+', stops motion '+i+'.')
   for(const [i,n] of lens.entries())if(i!==b.lens)set('lens'+i,'lens',i,n+' focus','Range '+(i*2)+'–'+(i*2+1)+'.')
   set('lamp','lamp',1-b.lamp,b.lamp?'Shade the lamp':'Light the lamp','Adds 3 light and 2 alarm to a photograph.')
-  add('photo','Expose plate · '+p.quality+'/6',{group:'Camera',cost:{wildsPlate:1},disabled:p.quality?'':'Adjust the image first.',hint:'Record '+acts[p.m]+'. '+(b.lamp?3:1)+' alarm.'},()=>{
+  add('photo','Expose plate · '+p.quality+'/6',{group:'Camera',cost:{wildsPlate:1},disabled:p.quality?'':'Adjust the image first.',hint:'Record '+acts[p.m]+'. '+exposureHint(c,a,1+2*b.lamp)},()=>{
     remember(c,a,'plate',p.quality,p.m);f.frame=false
     beat(c,a,t.range,t.alert+1+b.lamp*2,'In the bath the negative comes up pale first where you thought it would be dark. '+pose[p.m]+' '+p.quality+'/6.')
   })
@@ -251,7 +265,7 @@ function tracking(c,add,a){
       })
     }
     const q=clip(4-r+Number(!!b.study)+Number(c.rank('lore')>=2)+Number(c.trait('focus')>=1||c.job==='folio')+Number(m===4)-Number(speed[m]===3),6)
-    add('draw','Draw from life · '+Math.max(1,q)+'/6',{group:'Record',hint:'Add 1 alarm. Closer is better. Notes and stillness help.'},()=>{
+    add('draw','Draw from life · '+Math.max(1,q)+'/6',{group:'Record',hint:exposureHint(c,a,1)+' Closer is better. Notes and stillness help.'},()=>{
       remember(c,a,'draw',Math.max(1,q),m)
       beat(c,a,r,y+1,'You lay in the line of the spine first, then go back for '+markOf(a)+'. '+Math.max(1,q)+'/6. '+pose[m])
     })
@@ -265,10 +279,25 @@ function handling(c,add,a,m){
   const f=c.f,l=surface(f,a),b=ledger(f,a.id),t=f.track
   if(!b.tag)add('tag','Mark and release',{group:'Field work',input:{label:'Field name',initial:a.name,limit:28},hint:'Shortens future searches. Your last mark in a district can be found from the local list.'},(answer)=>{
     remember(c,a,'tag',1,m);f.tags[a.home]=a.id;b.name=answer||a.name
+    b.first=c.day;b.last=c.day;b.population=l.pop[a.i];b.lastSeason=weather(c,a.home).season;b.notes=[]
     c.log('A dot of bright case paint where it will hardly show. '+b.name+' goes back exactly where you found it. Next time you will know the trail.')
     release(f)
   })
-  if(!b.shed)add('shed','Collect a trace',{group:'Field work',hint:'Nonlethal. Gain '+c.item(a.drop).name+' and a museum specimen.'},()=>{
+  else if((b.last||0)<c.day)add('sight','Report '+b.name+' again',{group:'Field work',hint:'Compare numbers and behaviour without taking a catch. A report in a new season can establish a family.'},()=>{
+    const p=l.pop[a.i],s=weather(c,a.home).season,young=m===1||s!==b.lastSeason&&p>=3
+    let text=p>b.population?'A long line of prints from the same kind of animal. There were fewer of them the last time.':p<b.population?'You can walk the whole trail now before you cross a second trail.':'The same little turn just before the last patch of cover. You could almost do it with your eyes shut.'
+    if(young){
+      text='There is a youngster at the edge of your view. Every time '+b.name+' moves, the smaller animal stops, watches and tries the movement on a smaller scale.'
+      b.family=true
+      if(c.mark('generation','Recognised the young of a marked animal'))c.give('wildsPlate',4)
+    }
+    const record='Day '+c.day+' · '+acts[m]+' · stock '+p+(young?' · with young':'')+'.'
+    b.notes=[record,...(b.notes||[])].slice(0,3);b.last=c.day;b.population=p;b.lastSeason=s
+    remember(c,a,'study',1,m)
+    c.log(text+' '+record)
+    c.xp('lore',2);release(f)
+  })
+  if(!b.shed)add('shed','Collect a trace',{group:'Field work',hint:'Gain '+c.item(a.drop).name+' and a museum specimen. '+exposureHint(c,a,1)},()=>{
     remember(c,a,'shed',1,m);c.give(a.drop)
     beat(c,a,t.range,t.alert+1,'You wrap what was left at the edge of the trail in a little square of paper and write the place on the fold.')
   })

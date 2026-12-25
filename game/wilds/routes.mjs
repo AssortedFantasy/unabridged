@@ -34,3 +34,11 @@ tests.push(
  {name:'The mother',steps:[woodCase,note('quay1'),go('pole out @market @green @woods @fen field homeBank out @woods @wildsHall office'),Array(6).fill('rest'),'wilds:visit'],check:c=>c.has('wildsWader')},
  {name:'Off the books',steps:[start,outside,go('findwoods0 follow'),slow(0),go('study trap list ground clear')],check:c=>c.f.land.woods.hunt>0&&c.f.sales===1&&c.has('wildsDust')}
 )
+const links=go('field ground corridor out')
+const fourRoads=[start,go('office filecolony hall shop rub rub hall @woods @green @market'),Array(4).fill('buy:rope'),go('@green @woods'),links,'go:fen',links,go('@woods @green @market @quay'),links,'go:coast',links,go('@quay field survey'),Array(9).fill('rest'),go('out @coast field check out @quay @market @green @woods @wildsHall office maps')]
+const owl=[start,go('office filelight hall @woods @green @market @pass @high @frost field catt leaf2'),'wear:wildsGlass',note('frost10'),go('plates out @high @pass @market @green @woods @wildsHall office publish')]
+tests.push(
+ {name:'Ledge',steps:owl,check:c=>c.done('wilds:light')&&c.f.land.frost.hunt>=3},
+ {name:'Little crossing',steps:fourRoads,check:c=>c.done('wilds:colony')&&c.f.sample.length===3},
+ {name:'Named animal',steps:[start,outside,note('woods0','tag list marked'),Array(3).fill('rest'),'wilds:follow',slow(),'wilds:sight'],check:c=>c.f.book.woods0.notes.length===1}
+)
