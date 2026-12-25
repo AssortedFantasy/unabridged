@@ -2,13 +2,32 @@
 
 A free-roaming text adventure. A hedge knight dies at the Fox and Firkin. By breakfast his belongings have walked away. The brass key is yours.
 
-**Play** by opening [Unabridged.html](Unabridged.html) in a modern browser. To rebuild, run `node build.mjs`. Or run `node server.mjs` and visit [the local game](http://127.0.0.1:8080). Development needs Node 24 and no packages. Progress saves in this browser. Export from **Saves** before moving the file or changing browsers.
+**[Download Unabridged.html](https://github.com/AssortedFantasy/unabridged/releases/latest/download/Unabridged.html)** and open it in a modern browser. The game and [player wiki](WIKI.md) work offline.
 
-**Play in a terminal** with `node play.mjs`. See the [CLI guide](CLI.md) for short commands, saved games and batches. Terminal saves live in `.unabridged/`, separate from browser progress.
+Progress saves in your browser. Use **Saves → Export game** before moving the file, updating the game or switching browsers. Choose **Import game** to pick up where you left off.
 
-**Play on your phone** over trusted home Wi-Fi. Build once with `node build.mjs`, then run `node lan.mjs your-hostname.local 8787` on the PC, substituting its local hostname or private IPv4 address. Open the printed HTTP URL on your phone. Keep the PC awake. Press Ctrl+C in the serving terminal to stop. Rebuild and restart to pick up changes.
+## Run from source
 
-The LAN server shares only the built game, without a password. The phone saves in its own browser. Stick to one URL because the hostname and numeric address have separate saves. Use **Saves → Export game** and **Import game** to move progress.
+Use Node.js 24 or later. No packages are required. Run these commands from the project directory.
+
+| To play | Command |
+| --- | --- |
+| In a browser | Run `node server.mjs` and open [the local game](http://127.0.0.1:8080). |
+| In a terminal | Run `node play.mjs`. The [CLI](CLI.md) saves separately in `.unabridged/`. |
+| Offline | Run `node build.mjs` and open the resulting `Unabridged.html`. |
+
+<details>
+<summary>Play on a phone over home Wi-Fi</summary>
+
+Connect both devices to the same trusted network. The server shares only the built game, without a password.
+
+1. Run `node build.mjs` on your computer.
+2. Run `node lan.mjs 192.168.1.42`, replacing the example address with your computer’s private IPv4 address.
+3. Open the printed URL on your phone. Use the same URL each time so the browser can find your save.
+
+Keep the computer awake while playing. Press Ctrl+C to stop the server. Rebuild and restart after changing the game.
+
+</details>
 
 ## Where to start
 
