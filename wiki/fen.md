@@ -42,11 +42,15 @@ From the restored levels, collect a pearl at the Oyster Steps and make a coracle
 
 Switch to salt first. Admit sea water, send Mouth → Wick → Well, and repeat that three-stroke sequence four times in total. Lower the pearl at Well. The cook can now testify at the Last Court.
 
+You can still take a message to the cook after sealing the charter. Warm a pearl three times at the Oyster Steps, Lashings or coast and call down the chimney at Well. Keep the pearl and take a butter roll. Each charter parcel you collect from then on includes another roll.
+
 ### Buying Low Street
 
 Before sealing the charter, visit **Low Street** beside the Seven Handles and sign the bank book to opt in. Every pump stroke checks all three gardens. Well and Mouth need depth one or two. Wick needs two or three. Two salt harms any plot. Each bad stroke adds a charge. Nothing is seized automatically.
 
 A field background can shield a garden once. A former clerk can transfer one charge and a veteran can seize on the first charge. A millwright or explorer can challenge one mark. Other careers and dealings at Lorn change who recognises you.
+
+Check each handle before pumping. It previews new charges, spent shields and strokes that would spoil a clean strip for the public stair. A stroke can harm a garden even when it moves water somewhere else.
 
 To **Free the public stair**, leave all three families in place. Before starting a fresh strip, lower Well by one measure. From the original levels send Well → Wick → Mouth → sea. Now record the same eight strokes as above. This time every garden stays healthy on every stroke. A shield hides a charge but won’t save a garden.
 

@@ -1,7 +1,7 @@
 // Exports fenWax, fenPearl, fenBoat. Roads via fenLock, fenRafts, fenWell,
 // fenMouth. Milestones fen:run, fen:tower, fen:afloat, fen:compact, fen:choir.
 // Tithes: fen:lamps, fen:voices or fen:steps (protected Low Street and skiff to quay).
-import {banks,notice,dryScene,dividend,settleWater,allGardens,canProtect} from './fen/streets.mjs'
+import {banks,notice,dryScene,dividend,settleWater,allGardens,canProtect,charges} from './fen/streets.mjs'
 const names = ['Well','Wick','Mouth']
 const strokes = [
   ['spring','Admit the spring',-1,0],
@@ -29,12 +29,29 @@ function blocked(f,a,b) {
   if(a>=0 && a<3 && !f.depth[a]) return names[a]+' is dry.'
   if(b<3 && f.depth[b]===4) return names[b]+' is full.'
 }
-function run(c,id,a,b) {
-  const f=c.f, salty=layer(f,a)
-  const start = f.brine[2]>0 && f.brine[2]<f.depth[2]
-  const log = [salty?'A measure of heavy green brine.':'A measure of fresh water, peaty as tea.']
+function pump(f,a,b,salty) {
   if(a>=0 && a<3) { f.depth[a]--; if(salty) f.brine[a]-- }
   if(b<3) { f.depth[b]++; if(salty) f.brine[b]++ }
+}
+const mixed=f=>f.brine[2]>0 && f.brine[2]<f.depth[2]
+const hatch=f=>!f.brine[0] && f.depth[0]>=2
+function forecast(f,id,a,b) {
+  if(blocked(f,a,b)) return ''
+  const next={...f,depth:[...f.depth],brine:[...f.brine]}, salty=layer(f,a)
+  pump(next,a,b,salty)
+  const hints=[salty?'Salt':'Fresh']
+  if(id===path[f.stage] && (f.stage || mixed(f)))
+    hints.push(f.stage===1&&!hatch(next)?'Eggs won’t hatch':'Eel route')
+  if(!safe(next)&&f.lines) hints.push(f.spare?'Uses spare rope':'Breaks a mooring')
+  if(!garden(next)&&f.crop) hints.push('Loses a wax row')
+  if(f.score?.clean && canProtect(f) && !allGardens(next)) hints.push('Spoils public stair')
+  return hints.concat(charges(next)).join(' · ')
+}
+function run(c,id,a,b) {
+  const f=c.f, salty=layer(f,a)
+  const start = mixed(f)
+  const log = [salty?'A measure of heavy green brine.':'A measure of fresh water, peaty as tea.']
+  pump(f,a,b,salty)
   if(f.score) {
     f.score.notes.push(id+(salty?'*':''))
     if(!safe(f) || !garden(f)) f.score.fault=true
@@ -47,7 +64,7 @@ function run(c,id,a,b) {
     f.stage=0
   }
   if(id===path[f.stage] && (f.stage || start)) {
-    if(f.stage===1 && (f.brine[0] || f.depth[0]<2)) {
+    if(f.stage===1 && !hatch(f)) {
       log.push('The mothers turn back. Eggs need two measures of fresh water in Well and absolutely no salt.')
       f.stage=0
     } else {
@@ -214,7 +231,9 @@ export default {
     }
     if(c.at==='fenRafts') return 'Speaker Hobb wears a skirt of keys to houses carried off by storms. “We elect a speaker every time a child is born. I have high hopes of my niece.”\n\nMoorings '+f.lines+'/2 at '+names[f.town]+'. Wick has '+f.crop+'/6 rows of wax. '+(f.tribute?'Charter stores '+f.stock+'/4.':water(f)+'.')
     if(c.at==='fenMouth') return water(f)+'. '+(f.shells?f.shells+' spent moon(s) glitter in the racks.':'The oyster racks hang empty. The netter whistles the five strokes of the run.')
-    if(c.at==='fenWell' && f.tower && !f.choir) return 'The copper cook’s directions come back to you. “Cover the roof in pure sea water. Then come down by boat with a moon in your fist.” '+water(f)+'.'
+    if(c.at==='fenWell' && f.tower && !f.choir) return f.tribute?
+      'The charter keeps the sea off the roof. The market voices will stay in the stove. '+(c.done('fen:plate')?'The smell of hot bread drifts inland.':'You can still call down the chimney. A talking pearl might know what to say.'):
+      'The copper cook’s directions come back to you. “Cover the roof in pure sea water. Then come down by boat with a moon in your fist.” '+water(f)+'.'
   },
   actions(c,add) {
     const f=c.f
@@ -227,7 +246,7 @@ export default {
       })
       for(const [id,label,a,b] of strokes) add(id,label,{
         group:'Pump one measure',disabled:blocked(f,a,b)||(f.score?.notes.length===12?'Strip full. Seal it or start over.':undefined),
-        hint:(layer(f,a)?'Salt':'Fresh')+(id===path[f.stage]?' · Eel route':'')
+        hint:forecast(f,id,a,b)
       },()=>{f.visited=true;run(c,id,a,b)})
       add('draw',f.bottom?'Skim fresh water first':'Draw salt first',{group:'Pump house',hours:0},()=>{
         f.bottom=!f.bottom
@@ -301,14 +320,15 @@ export default {
         c.give('salt',2);c.xp('wild')
         c.log('Salt dries on the copper roofs in lacy maps of places the sea once covered. You put a little continent under your tongue.')
       })
-      if(f.stock) add('share','Collect charter stores',{hint:'Stores hold four days of your share.'},()=>{
+      if(f.stock) add('share','Collect charter stores',{hint:'Stores hold four days of your share.'+(c.done('fen:plate')?' The cook packs a roll in each parcel.':'')},()=>{
         const n=f.stock
+        if(c.done('fen:plate')) c.give('bread',n)
         if(f.watch)c.give('fenTow',n)
         dividend(c,n)
         if(f.tribute==='voices') c.give('fenPearl',n)
         else { if(f.tribute==='steps')c.give('fenTow',n);else c.give('fenWax',2*n); c.give('fish',n) }
         f.stock=0
-        c.log('Hobb hands over '+n+' parcels wrapped in the minutes of Parliament. The ink comes off on your hands. A motion to grant the hen a vote has passed by one.')
+        c.log('Hobb hands over '+n+(n===1?' parcel':' parcels')+' wrapped in the minutes of Parliament. The ink comes off on your hands. A motion to grant the hen a vote has passed by one.')
       })
       if(c.has('fenPearl')) add('sell','Sell a pearl to the nursery',{cost:{fenPearl:1},hint:'Earn 8 coins.'},()=>{
         c.give('coin',8)
@@ -333,6 +353,11 @@ export default {
       })
     }
     if(c.at==='fenWell') {
+      if(f.heard===3 && !c.done('fen:plate')) add('plate','Tell the cook what became of the lock keeper',{hint:'Call down the chimney. You can keep the pearl.'},()=>{
+        c.mark('plate','Found a place at the cook’s table')
+        c.xp('heart',2);c.give('bread')
+        c.log('You cup your hands and call down to the cook. You get as far as the horse.\n\n“Ah,” says a voice like a spoon in a pot. “I wondered why she’d stopped tapping on the pipe.”\n\nSomething warm bumps against your ankle. A butter roll on a blue plate. “You’ll have to help me eat these. I only know the recipe for two.” The cook promises a roll in every charter parcel at the Lashings.')
+      })
       if(!f.depth[0]) add('down','Go down the kitchen stairs',{},()=>{
         c.move('fenBelow');f.visited=true
         c.log('The mud tries politely but firmly to keep your shoes. Behind a pantry door someone is singing a marching song out of time.')
@@ -398,6 +423,7 @@ export default {
       ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')
   },
   tests:[
+    {name:'the other place at the table',steps:[start,'go:fenRafts','fen:hobb','go:fenLock',dry,'go:fenWell',play('down','cook','up'),'go:fenLock',play('spring','spring','strip'),cycle,'fen:voices','go:fenMouth',play('open','listen','listen','listen'),'go:fenLock','go:fenWell','fen:plate','rest','rest','rest','go:fenLock','go:fenRafts','fen:share'],check:c=>c.done('fen:plate')&&!c.done('fen:choir')&&c.has('bread',4)&&c.has('fenPearl',2)},
     {name:'An inch below the onions',steps:[start,'go:fenLane','fen:rates','go:fenRafts','fen:hobb','go:fenLock',play('strip'),cycle,play('tear','east','out','sea','strip'),cycle,'fen:steps','go:fenLane',play('skiff','skiff'),'rest','rest','rest','go:fenRafts','fen:share'],check:c=>c.done('fen:steps')&&c.f.banks.lots.every(p=>p.owner==='house'&&!p.bad)&&c.has('fish')&&c.has('fenTow')&&!c.has('fenWax')},
     {name:'one stroke three doors',steps:['path:past','path:pastsiege',start,'go:fenLane','fen:rates','go:fenLock','fen:spring','fen:out','go:fenLane',play('door0','claim','door1','claim','door2','claim'),'go:fenRafts','fen:demand'],check:c=>c.done('fen:rack')&&c.has('fenLatch',3)},
     {name:'harvest mark',steps:['path:past','path:pastfield',start,'go:fenLane',play('rates','door1','shield','street'),'go:fenLock','fen:out'],check:c=>c.f.banks.lots[1].bad===0&&c.f.banks.lots[2].bad===1},

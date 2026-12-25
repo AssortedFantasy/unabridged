@@ -63,6 +63,10 @@ export function notice(f) {
   const out=b.lots.map((p,i)=>!p.owner?short(i)+' '+p.bad+(p.watch?'*':''):p.owner==='us'?short(i)+' pays '+p.pay:'').filter(Boolean)
   return out.length?'\n\nBank book — '+out.join(' · ')+'. * one shield.':''
 }
+export function charges(f) {
+  return f.banks?.lots.flatMap((p,i)=>p.owner||p.bad===2||state(f,i)==='good'?[]:
+    [short(i)+(p.watch?' uses shield':' charge '+(p.bad+1)+'/2')])??[]
+}
 export function settleWater(c,log) {
   const f=c.f,b=f.banks
   if(!b)return
