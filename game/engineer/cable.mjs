@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // At oxHorn the lens and witness both open sight, but the assembly must
 // still pass the Act. Each successful cable route supplies a deed tow0..3.
 // engineer:walk / launch / winter name the final fate of the wax city.
@@ -39,7 +40,7 @@ export function hornScene(c){
 export function hornActions(c,add){
   const f=c.f,g='Horizon glass'
   if(!f.eye){
-    add('watch','Look across the gap',{group:g,hours:f.motors[4]?0:2,hint:'Use the Quiet or take a sight by hand.'},()=>{
+    add('watch','Look across the gap',{group:g,hours:f.motors[4]||works(c,'study')?0:2,hint:'Use the Quiet or an instrument room for an instant sight.'},()=>{
       f.eye=true;c.xp('lore')
       c.log(f.motors[4]?'Through the glass you see every hair on the back of a hand pressed flat against the sky. Then the hand turns palm upwards and you notice the sixth finger.':'At the top of a breath you catch sight of a face like a yellow moon. The eye is rimmed with frost. Far up in the lashes somebody has built a little red fire.')
       c.log('You set a marker on the nearer horn and wait for it to move out of line. It never does. The far horn belongs to another ox altogether.')

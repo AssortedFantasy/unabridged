@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // Piers at numbered joints. Articulated beams carry uniform dead load and
 // point loads. At every half-bay step record peak reaction and twice moment.
 // Sites, in rail order, give engineer:span0..3. A passed design remains in
@@ -82,7 +83,7 @@ function gauges(record){
 }
 export const bridgeInit=()=>({site:-1,edit:-1,drafts:spans.map(blank),bridges:[0,0,0,0],cheap:[0,0,0,0],certs:[null,null,null,null],heavy:false})
 export const rating=(f,i)=>['open cut','road','rail'][f.bridges[i]]
-const spare=c=>Number(!!c.f.quarry)+Math.max(c.f.bolts?2:0,c.rank('craft')>=4?1:0)+(c.f.motors?.[0]?1:0)
+const spare=c=>works(c,'lift')+Number(!!c.f.quarry)+Math.max(c.f.bolts?2:0,c.rank('craft')>=4?1:0)+(c.f.motors?.[0]?1:0)
 const limit=(c,s)=>s.bill+spare(c)
 export function bridgeScene(c){
   const f=c.f,i=f.site,s=spans[i]
@@ -143,7 +144,7 @@ export function bridgeActions(c,add){
     if(c.mark('span'+i,'Spanned '+s.name)){c.xp('craft',2);c.give('iron');c.log(s.pass)}
     if(f.heavy&&c.mark('rail'+i,'Heavy rail over '+s.name)){c.xp('craft');c.give('coin',5);c.log(s.hard)}
     c.log('The clerk files the bill for '+t.bill+' crowns. '+s.name+' rated for '+rating(f,i)+'.')
-  },{hours:t.ok?4:1,disabled:t.ok&&t.bill>limit(c,s)?'Cut '+(t.bill-limit(c,s))+' crowns. See Kitto or build the ram.':''})
+  },{hours:t.ok?4:1,disabled:t.ok&&t.bill>limit(c,s)?'Cut '+(t.bill-limit(c,s))+' crowns. Try a tackle yard, Kitto or the ram.':''})
   s.bed.forEach((v,j)=>{
     if(!v)return
     const n=(d.posts[j]+1)%3
@@ -166,7 +167,3 @@ export function bridgeActions(c,add){
     c.log('“Bend goes up roughly as the square of the length under the weight of a beam. Halving the span is better than doubling the timber. Chains carry their own weight back to the rock. Plate is strong but heavy. Horn grows in the shape of an arch. Collect the cast rings in spring.”\n\nThe model moves a load half a bay at a time. The dials remember each pier’s worst downward thrust and each beam’s worst bend (twice the moment) against their limits. A boot adds 7 bearing. Costs come out of a separate grant for each cut. The mill’s ram adds 1 crown to every grant.')
   },{group:'Drawings'})
 }
-
-
-
-

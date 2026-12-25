@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // A/B/C basins take 0..3. Shift a single measure downhill through one
 // paddle, or a boat between level reaches. The lay-by is a separate cut.
 // Launch creates a disposable board. No work orders expire while away.
@@ -51,19 +52,19 @@ export function moves(o,l,recover=false){
   return result
 }
 export const clear=l=>l.b.every(x=>x==='.')&&l.side==='.'
-const subsidy=f=>Number(!!f.chart)+(f.fen?2:0)
+const subsidy=c=>Number(!!c.f.chart)+(c.f.fen?2:0)+works(c,'water')
 export function lockScene(c){
   const f=c.f,l=f.lock
-  if(!l)return 'The Long Stair rises in three deep cuts on the inside of the folded knee. The lock houses have twin arched doors at the top and bottom, each with a little mat for the lock keeper’s wife to wipe her feet on. '+(f.fen?'The marsh supplies two extra measures per order.':'Restore the marsh for extra water.')
+  if(!l)return 'The Long Stair rises in three deep cuts on the inside of the folded knee. The lock houses have twin arched doors at the top and bottom, each with a little mat for the lock keeper’s wife to wipe her feet on. '+(f.fen?'The marsh supplies two extra measures per order.':'Restore the marsh or build a pump house here for extra water.')
   const o=orders[f.sluice]
   return o.name+' · '+o.goods+'. '+l.left+' fills left, '+l.moves+' moves, medal at '+o.par+'.\n\nFoot 0 → '+l.w.map((v,j)=>letters[j]+' '+v+' ('+cargo(l.b[j])+')').join(' → ')+' → Head 3. Lay-by at B '+o.pond+' ('+l.side.split('').map(cargo).join(' + ')+(o.double?', double berth':'')+').\n\nTow between equal levels. Pass water from higher to lower. Deliver down at A 0, up at C 3. '+(f.motors[3]?'The copper fish returns every drain to the supply.':'')
 }
 export function lockActions(c,add){
   const f=c.f,l=f.lock,o=orders[f.sluice],g='Long Stair'
-  function start(i){f.sluice=i;f.history=[];f.lock=launch(orders[i],subsidy(f));c.log(orders[i].letter)}
+  function start(i){f.sluice=i;f.history=[];f.lock=launch(orders[i],subsidy(c));c.log(orders[i].letter)}
   if(!l){
     orders.forEach((job,i)=>add('ship'+i,job.name+(f.ships[i]?' · best '+f.ships[i]+(f.ships[i]<=job.par?' ★':''):''),{
-      hours:0,group:g,hint:job.goods+'. Lay-by '+job.pond+', '+(job.budget+subsidy(f))+' fills.',disabled:job.food&&!f.food?'Harvest four plots at the terraces.':''
+      hours:0,group:g,hint:job.goods+'. Lay-by '+job.pond+', '+(job.budget+subsidy(c))+' fills.',disabled:job.food&&!f.food?'Harvest four plots at the terraces.':''
     },()=>start(i)))
     return
   }
@@ -94,6 +95,3 @@ export function lockActions(c,add){
     c.log('“Each boat fills a chamber. Paddle water one measure either way between neighbours, even if this makes the lower the higher. Only C can take fresh water. Only A can drain out. At B there’s an old toll ditch just long enough to hide a boat while another goes past. On three-boat runs we open a double berth. The last in comes out first. If the supply is short, empty from A as seldom as possible. You can always undo an order until the last delivery.”\n\n'+o.letter)
   })
 }
-
-
-

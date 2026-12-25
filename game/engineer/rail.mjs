@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // Permanent timetable certificates engineer:service0..4. Current track,
 // and only current track, supplies fast travel. Credits are recoverable.
 // A scheduled train reserves the earliest free interval on each block in
@@ -105,7 +106,7 @@ export function railActions(c,add){
     }
     f.patterns[k]={tracks:{...f.tracks},offsets:[...f.offsets[k]],order:[...f.order[k]]}
     c.log('All trains on time. The clerk files a fresh drawing of this scheme. Track allowance '+grant(f)+'.')
-  },'Permanent way',{hours:4,disabled:d.ok?'':'Resolve the late, missing or isolated trains.'})
+  },'Permanent way',{hours:4-works(c,'signal'),disabled:d.ok?'':'Resolve the late, missing or isolated trains.'})
   if(f.railPage==='office'){
     timetable.forEach((s,i)=>button('table'+i,s.name+(f.services[i]?' · awarded':''),s.runs.map(([e,t])=>e+' by '+t).join(', '),()=>{
       f.board=i;c.log(s.notes+' Current routes stay in place.')
@@ -115,9 +116,9 @@ export function railActions(c,add){
       f.tracks={...p.tracks};f.offsets[k]=[...p.offsets];f.order[k]=[...p.order]
       c.log('The chalk lines follow the faded grooves under the board.')
     })
-    if(!f.fund)button('fund','Put in four bonds','Buy four more track bonds. Free with a surveyor’s chain.',()=>{
+    if(!f.fund)button('fund','Put in four bonds','Buy four more track bonds. Free with a surveyor’s chain or local carriage stop.',()=>{
       f.fund=true;c.log('The company secretary cuts his unlit cigar in two and gives you half.')
-    },'Finance',{cost:c.has('atPass')?{}:{coin:6}})
+    },'Finance',{cost:c.has('atPass')||works(c,'road')?{}:{coin:6}})
     button('schedule','Consult the company secretary','Pricing, travel, timetables and grants.',()=>{
       c.log('“Start at Lay track. Try the Borough–Mill direct line, then Mill–Junction. The shift trains will meet head on. Double the direct line.”\n\nBuild on either end. Lift for a full refund. Each new service earns four bonds, each bridge medal and each completed barge order earns one, feeding the towns earns three. A rail certificate opens the corresponding cut. Steep lines cost three extra until Heeltap runs.\n\nA train takes the quickest path ignoring traffic. Higher names on the board book their whole trip before the next name starts. A train will wait at a station for a free line. You can move any train to the top, change its departure or alter the network. Contracts remember the last successful layout.')
     },'Finance')
@@ -175,4 +176,3 @@ export function ride(c,add){
     })
   })
 }
-

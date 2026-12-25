@@ -1,3 +1,4 @@
+import {raw as samples} from '../stone/ground.mjs'
 // Shared tags are the stock catalogue. Order here distinguishes raw ore
 // from metal, shaped timber from bast fibres and whole cloth from yarn.
 // Stock numbers: mass, strength, spring, hardness, weather skin, clarity.
@@ -45,6 +46,10 @@ export function sample(c,id){
     for(const tag of item.tags)if(weave[tag])v+=weave[tag][j]
     return Math.max(1,Math.min(9,v+(grain[id]?.[j]||0)))
   })
+  if(samples[id]){
+    nums[0]=Math.min(9,1+samples[id].mass+Math.max(0,nums[0]-4))
+    nums[3]=samples[id].hard
+  }
   return {id,key,name:item.name,n:nums}
 }
 export function supplies(c){
@@ -105,3 +110,4 @@ export function draw(f,key,n=1){
   if(rec.n===n)delete f.box[key]
   else rec.n-=n
 }
+

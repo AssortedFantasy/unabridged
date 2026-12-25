@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // Three orders become permanent on passage. engineer:stay / drive / loose
 // concern Clover, engineer:remain / descend / both concern settlement,
 // engineer:house / common / shore concern the land. The shadow vote and
@@ -114,7 +115,7 @@ export function councilActions(c,add){
     })
     if(!f.act&&f.patron!==i&&f.heard[i])a('patron','Pledge to speak for '+d[0],'One extra point for this delegate. Replaces your last pledge.',()=>{
       f.patron=i;c.log('“You may tell them what you heard here,” says '+d[0]+'.')
-    },'Assembly',{disabled:c.rank('heart')>=3||c.trait('speech')>=2?'':'Heart 3 or speech 2.'})
+    },'Assembly',{disabled:c.rank('heart')>=3||c.trait('speech')>=2||works(c,'shelter')?'':'Heart 3, speech 2 or a field kitchen here.'})
     a('return','Return to the floor','',()=>{f.talk=-1;c.log('A glass of water is waiting at your elbow.')})
     return
   }
@@ -163,4 +164,3 @@ export function councilActions(c,add){
     c.log('Late that night as you sit in the dark with a cup of untouched tea, a messenger passes you a paper still wet with snow. A country has drawn alongside. It begs assistance at the horn.')
   },'Assembly',{hours:6,disabled:count(f)<3?'Commission three different works.':v.blocked.length?v.blocked[0][3]:v.ayes<4?'Need four ayes. Try other orders or build trust.':''})
 }
-

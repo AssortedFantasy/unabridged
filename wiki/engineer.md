@@ -18,6 +18,8 @@ The assembly takes three orders together. Each delegate with a positive margin v
 
 ## Connections
 
+[The Open Bench](wright.md) can install local machinery at any district. A tackle yard at the Fetlock adds its grade in crowns to every bridge grant. A pump house at the Knee adds that many fills to a new order. A market garden cuts terrace hours and a beacon cuts timetable hours by grade. A power shed at the Mill pays for a leaded wheel. At the Junction a carriage stop covers the bond purchase. A field kitchen at the Comb enables a pledge, and an instrument room at Horn Station makes a sight instant.
+
 - A [surveyor’s chain](atlas.md) waives the railway bond purchase. [A mill in the depths](deep.md) or a bridge medal waives the leaded wheel’s ore cost. Craft 4 adds a crown per bridge unless you have donated iron for the larger bonus.
 - The Office takes two iron or one steel or alloy sample for a rolling shop. Lore 3 or a mirror writ recovers flood grants. These improvements increase railway funding and help the bridges or locks respectively.
 - Earn a **Blue railway pass** with any successful timetable. Consult the map at connected stations, including the Borough, Twelve Towers, the Lantern Sea, the Sorrel Sea and the Yearwood. Only current rails carry passengers. Restore a successful scheme from its contract.

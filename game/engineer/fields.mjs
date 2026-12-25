@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // A season is a hydraulic trial, not a clock. Reports persist as food,
 // fen, orchard, drought, flood. The lock game reads fen and food only.
 const hamlets=['Quill','Mutton','Dolly','Furze','Jack','Doon']
@@ -74,7 +75,7 @@ export function fieldActions(c,add){
       Object.assign(f,changes);c.log('The water on the model settles. '+verdict(next)+'.')
     })
   }
-  add('crop','Take the fields through a year',{hours:5,group:'Dew terraces',hint:'In the quick soil a year takes five hours. Receive silver and a sample from each different ripe crop.'},()=>{
+  add('crop','Take the fields through a year',{hours:5-works(c,'garden'),group:'Dew terraces',hint:'In quick soil a year takes five hours, less with a market garden. Receive silver and a sample from each different ripe crop.'},()=>{
     f.cycles++
     if(r.profit)c.give('coin',r.profit)
     const won=[...new Set(f.crop.filter((_,i)=>r.ripe[i]))]
@@ -122,4 +123,3 @@ export function fieldActions(c,add){
   }))
   if(f.food&&c.hp<c.maxHp)add('rice','Take a bowl of rice',{group:'Dew terraces'},()=>{c.heal(8);c.log('A smear of hot pepper and a fan of salted leaves. You can feel your ears again.')})
 }
-

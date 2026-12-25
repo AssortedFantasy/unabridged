@@ -1,3 +1,4 @@
+import {works} from '../wright/local.mjs'
 // Local deeds engineer:drive0..4. Each pair is period, steam per stroke.
 // Feed pattern repeats to twelve beats. Splitting a cam divides the draw
 // between successive beats. Test from a full wheel to a periodic orbit.
@@ -68,7 +69,7 @@ export function motorActions(c,add){
   const f=c.f,i=f.job,m=motors[i],g='Vel’s fitting shop'
   if(!m){
     motors.forEach((m,j)=>add('drive'+j,m.name+(f.motors[j]?' · fitted':''),{group:g,hours:0,hint:m.benefit},()=>{f.job=j;c.log(m.use)}))
-    if(!f.wheel)add('wheel','Fit a leaded flywheel',{group:g,cost:f.cheap.some(Boolean)||c.done('deep:mill')?{}:{ore:2},hint:'Adds 1 reserve to all engines. Free after a bridge medal or a mill in the depths.'},()=>{
+    if(!f.wheel)add('wheel','Fit a leaded flywheel',{group:g,cost:f.cheap.some(Boolean)||c.done('deep:mill')||works(c,'forge')?{}:{ore:2},hint:'Adds 1 reserve to all engines. Free with a power shed, bridge medal or mill in the depths.'},()=>{
       f.wheel=true;c.log('A big wheel and a small wheel, one on each side of the shaft. Vel presses your palm to the floor and starts them up. You can feel a third wheel turning underneath.')
     })
     if(f.motors[2])add('forge','Steam forge two bars',{group:g,cost:{ore:2},hours:1},()=>{
@@ -101,5 +102,3 @@ export function motorActions(c,add){
     c.log('Start on beat 1. Subtract the draw from the boiler, save any spare up to the reserve limit and vent the rest. Spare carries over from 12 to 1. On a short beat, draw on the reserve first. A stall shows the remaining deficit, then the model keeps turning on an empty wheel. Every beat has to work, lap after lap. Forks spread a single draw over two beats, larger half first.\n\n'+m.use)
   })
 }
-
-
