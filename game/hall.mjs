@@ -212,6 +212,7 @@ call* rook -bread +heal:6|Share a loaf with Noll|He takes the bigger piece. “O
 %short ${other} ${memory} ${truth} field rollN rollE rollW sea count talkPol record|Leave after three steps|dead0 dead2 free1 record
 %reset ${other} ${memory} ${truth} field ${steps('NSNSNSNSNSNSN')} reset rollN rollW rollE sea count talkKit trade|The mill only|free0 dead1 dead2 trade
 `,{
+  guide:{at:'fell',text:'At the wedding gate, go in to save the bride and her family or find a way into the walls.'},
   scene(c) {
     const {at,f}=c
     if(at==='haRoll') return mapText(f)

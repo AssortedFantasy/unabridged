@@ -26,6 +26,8 @@ You have **13 steps** to bring the captives out and reach Sea gate. Step out of 
 
 Return to the gate after the wedding. Count heads and speak to the survivors. With **Noll’s visiting card** you can find the rook on Houndfell, collect a gem and share bread for 6 health. The **Latch of Hare’s End** opens a passage from the gate to Stillwater on the [King’s Survey](atlas.md).
 
+If all three captives escape, ask about dreaming houses at the [Sleepers’ Exchange](dream.md) on the Velvet Border. An old acquaintance has left a mark there.
+
 ## Spoilers
 
 ### Six knocks, three rescues
