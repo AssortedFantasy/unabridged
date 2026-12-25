@@ -5,7 +5,6 @@ export const dial = n => n || 12
 export const exits = (r, n) => [around(n + 1), around(n - 1), r.rooms[n].pipe].filter(x => x !== null)
 export const keeper = r => wards[r.ward].boss
 export const beats = r => 4 - r.turn % 4
-export const guarded = room => !!room.foe && !room.foe.snare && room.pool !== 'soap'
 export const plated = key => ['claw','bone','chain','lock','press'].includes(key)
 export const enemy = key => ({ key, hp:foes[key][1], armour:plated(key), snare:0, ready:false })
 export const gear = {
@@ -274,7 +273,7 @@ function flood(r,messages) {
 
 // One rat beat. A player action resolves first, then the street takes its due,
 // then blows, pursuit and finally the wash. Menu choices never call this.
-export function beat(c,r,old,messages) {
+export function beat(c,r,old,messages,beforeWash) {
   r.turn++
   r.left--
   const six = r.rooms[6]
@@ -315,5 +314,8 @@ export function beat(c,r,old,messages) {
     if (p.foe.snare) p.foe.snare = p.foe.key === 'claw' ? 0 : p.foe.snare - 1
     if (r.ward === 2 && r.turn % 8 === 0) p.foe.ready = true
   }
-  if (r.turn % 4 === 0) flood(r,messages)
+  if (r.turn % 4 === 0) {
+    beforeWash(r)
+    flood(r,messages)
+  }
 }

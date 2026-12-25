@@ -1,0 +1,25 @@
+const yard=['go:green','go:market','go:quay','go:free','go:ratYard']
+const play = words=>words.split(' ').map(id=>'rat:'+id)
+const go = n=>Array(n).fill('rat:cw')
+const clock = play('choose ward0')
+const cook = play('kits kitcook back')
+
+const train = [
+  yard,cook,clock,go(6),'rat:seal',go(6),play('rise works build0 back'),
+  play('kits kitrun back'),clock,go(3),play('job0 leapBack deliver leap cw cw bag readysilk use5 deliver'),go(7),'rat:rise',
+  clock,play('ccw ccw ccw job1 ccw ccw bag readyink use7 deliver'),go(6),play('deliver ccw rise'),
+  play('stairs ask0 promise01 stairs ask1 promise10 kits kittorch back choose ward1'),go(6),
+  play('dodge cut dodge cut dodge cut dodge cut cut seal'),go(6),play('rise kits kitcut back choose ward2'),go(6),
+  play('bag readypin use6 bag readypin use6 cut seal'),go(6),play('rise kits kitrun back train'),
+  go(3),'rat:hitch',go(3),play('bag readysilk use6 hitch'),go(3),play('bag readypin use9 hitch'),go(3),play('brake rise assembly roof'),
+]
+
+export const tests = [
+  {name:'Borrow a coat and mix curds',steps:[yard,cook,clock,play('bag readybite use12 bag readymilk use12')],
+    check:c=>c.f.run.rooms[0].pool==='curds' && c.f.run.hp===8},
+  {name:'Leave a cache',steps:[yard,clock,go(2),'rat:bail',clock],
+    check:c=>c.f.run.rooms[2].bag && c.hp===17},
+  {name:'An empty round',steps:[yard,clock,Array(24).fill('rat:pace')],
+    check:c=>c.at==='ratYard' && c.hp===17 && !c.f.run},
+  {name:'The city train',steps:train,check:c=>c.done('rat:roof') && c.has('ratTable')},
+]
