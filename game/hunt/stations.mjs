@@ -162,8 +162,15 @@ export const benefits={
 }
 const category={market:'camp',hay:'camp',cover:'field',watch:'field',lane:'road',hedge:'road'}
 export function voice(p,k,n=1){p.votes[k]=(p.votes[k]||0)+n}
+export function host(p,q){
+  const t=stations[q.id]
+  if(q.id!=='sky'||p.flood?.status.Hett!=='lost')return t
+  return {...t,person:'Nell, Hett’s sister',
+    ask:'Nell wears her brother’s old cap, the brim still stiff with river mud. '+t.ask,
+    yes:t.yes.replace('Hett','Nell'),no:t.no.replace('Hett','Nell')}
+}
 export function neighbourScene(c,p,q){
-  const t=stations[q.id],aid=neighbours(c,q.id)[0]
+  const t=host(p,q),aid=neighbours(c,q.id)[0]
   return t.person+'. '+t.ask+'\n\n'+(q.accord?(q.accord===t.use?t.yes:t.no)+' '+benefits[q.accord]:'Agree one permanent use. '+t.costTag+' supplies can support the first proposal. Pay wages for the second.')+
     (aid?'\n\n'+aid+' helps shape this crossing.':'')
 }
@@ -178,7 +185,7 @@ function commit(c,p,q,type,text){
   if(p.pacts.length===20){c.mark('common','Brought all twenty households to the common table');c.give('huntCharter')}
 }
 export function neighbour(c,add,p,q){
-  const t=stations[q.id]
+  const t=host(p,q)
   if(!q.accord){
     const skill=c.rank('craft')+Math.floor(c.rank('lore')/2)
     const discount=Math.min(4,Math.floor((c.rank('heart')+c.trait('speech'))/2))

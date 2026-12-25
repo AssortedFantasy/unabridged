@@ -1,6 +1,6 @@
 import {weather} from '../weather/climate.mjs'
 import {sites,initPassage,seasonName,launch,local,ranking,exposure,guests,trail,growth} from './bands.mjs'
-import {stations,neighbour,neighbourScene} from './stations.mjs'
+import {stations,host,neighbour,neighbourScene} from './stations.mjs'
 import {observe,observations,take,takeScene,causes,knowledge,trust} from './readings.mjs'
 import {dry,habitat,fauna,useGround,build,projectScene} from './range.mjs'
 import {testimony,report,title} from './kinship.mjs'
@@ -121,7 +121,7 @@ function camp(c,add,p){
       follow(v)
     }
     nav('route','Open the route book','route','Find the other bands, check likely movements and advance time.')
-    nav('neighbour','Visit '+stations[p.stop].person,'neighbour','Agree how to use this stop. Each choice has lasting effects.')
+    nav('neighbour','Visit '+host(p,q).person,'neighbour','Agree how to use this stop. Each choice has lasting effects.')
     nav('habitat','Inspect the ground','habitat','Wolves, nesting birds, turf, lost wool and habitat work.')
     nav('kit','Make camp gear','kit')
     nav('readbook','Read the field notes','book')

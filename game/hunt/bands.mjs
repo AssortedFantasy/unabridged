@@ -129,6 +129,13 @@ function arrive(c,p,b,k,hour,delay=0) {
   b.at=k;b.stops++;b.walk.push(k);b.crossing=''
   b.depart=hour+12+delay+(w.storm?4:0)+(q.grass>=4?2:0)+Number(b.i===2)
   b.issue={sign,reads:[],choice:'',help:0,watch:false,meal:0,decided:false,den:false,halt:false}
+  const outcome=p.flood?.status
+  if(outcome){
+    if(q.aspect==='ford'&&outcome.Ada==='safe')b.issue.help++
+    if(q.aspect==='cliff'&&outcome.Hett==='safe')b.issue.help++
+    if(q.accord==='market'&&outcome.Pera==='safe')b.issue.meal++
+    if(q.wolves>=3&&outcome.dog==='safe')b.issue.help++
+  }
   q.visits++;p.visits++;q.tracks=[b.name,...q.tracks].slice(0,5)
   if(b.i===0&&p.jobs[0]?.side===1)b.fear=cap(b.fear-1)
 }

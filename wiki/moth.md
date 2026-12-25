@@ -19,6 +19,8 @@ Quiet every ringing bell. A touch flips several bells at once. Its hint shows th
 
 Failure leaves you at the curtain to try again. Success earns pillow dust, twice as much for a shortest path. Brush out bedding at Mo’s for two more. Use dust to copy signatures, pin inheritance or set up preserves.
 
+The weather at the Velvet Border favours one curtain, shown when you choose a door. It gives an extra touch. A coat of sleep and Spirit 3 can each add one more.
+
 ## Build a team
 
 The first three recruits join automatically. In the loft select anyone to lead, leave or join. Runners in the team can work and breed. Resting recovers fatigue. Bread wakes an individual. A folded hour can wake everyone and finish incubation instantly.
@@ -65,7 +67,8 @@ The first saucer fight uses your leader alone. Most fixtures admit three. Bring 
 
 - Pick a move after checking the rival’s intent. Fastest acts first except in slow heats. Swapping before a move is free once per turn. Most meetings restore 1 focus per waiting runner per turn, up to 4.
 - Each move eats its matching note for a bonus, then adds a note of its own. The last three notes are **shared**. A faster rival can take your combo or supply the missing ingredient. The preview assumes their move lands.
-- Daze cancels an action. Forced swaps interrupt an opponent who has yet to move. A drain can leave a slower rival unable to pay.
+- Daze cancels an action. Forced swaps interrupt an opponent who has yet to move. A drain can leave a slower rival unable to pay. **After a move is lost to any of these, the entire affected team braces against all three on the next turn.** Use that turn to hit hard, heal or build a combo.
+- Once per fixture you can rub away daze, pin and venom, or use a cue from [your past](path.md). A singer can set up a signature. A siege veteran can spend the oldest note on 7 ward. Save the cue for a tough heat.
 - Pierce ignores ward. Sweeps hit every opponent without triggering thorns. Venom hurts the acting runner and fades by one per turn. Leave a poisoned runner on the bench until you can cleanse.
 - Check the bill before entering. Special rules can reverse speed, double bonuses or undermine wards. The long meetings restore only 6 life between heats, even to knocked-out runners.
 
@@ -73,15 +76,19 @@ The first saucer fight uses your leader alone. Most fixtures admit three. Bring 
 
 The [Long Kennel](hunt.md) cradle opens Moss early. Finishing [the King’s Survey](atlas.md) opens Glass early.
 
+At Mo’s choose **Take a companion or sew gear**. An awake team member can travel with you and add two traits throughout the world. A shoulder harness doubles both. Rank 4 adds a skill. If the companion sleeps or leaves the team, the bonuses stop. Select the empty perch to turn them off. The embroidery case saves one dust on a pinned inheritance.
+
+Following rag oxen in the [Long Kennel](hunt.md) unlocks lessons at preserves. Observe a band at the High Drovers’ Road for Sun, Orr Ferry for Rain, Hartwood for Moss, Kettle Country for Coal, the Pale Reach for Glass or the Sorrel Sea for Night. Bring the observation back to the corresponding preserve to improve its deliveries, copying or capture opportunities.
+
 Inspect the day cart to opt into paid work in [Brackenford](core.md) and on the far roads. Matching day workers save an hour and earn two extra coin, then rest three hours. Special stops use your best awake runner for goods and growth. Return to Mo to get off duty.
 
 ## Spoilers
 
 ### A league route
 
-Lead with a Cinder rook and catch two Marigold kites under Sun. Fill ten portraits to open Night, find a Letter bat and teach its **Never mind** to all three kites. Train speed and power twice each and raise the team to rank 5. Rotate to a fresh runner with at least 2 focus before each attack. Fast dazes can shut down even the Porters’ healing team.
+Lead with a Cinder rook and catch two Marigold kites under Sun. Find a Cutpurse gull in Glass and a Letter bat in Night. Teach **Never mind** to two kites and **Heads I win** to the third. Train speed and power twice each and raise the team to rank 5. Rotate in a rested runner with at least 2 focus. Open with a fast daze, then pierce wards with the gull’s attack while the rival is braced.
 
-Win all four meetings at the foot of the bed, then Paper armour and The storm cellar. This team qualifies for The family likeness and Perfect recall. Those wins open the first watch and then Wake the master. Use the free frame move to recover focus if forced to stay in.
+Win all four meetings at the foot of the bed, then Paper armour and The storm cellar. Enter Plain blankets and Perfect recall. Those wins open the first watch and then Wake the master. For the final meeting try replacing the gull’s move with **Six before breakfast** from Morning errand. Pay it with Sun to get three hits, each benefiting from trained power, and recover both focus points.
 
 ### Room thirteen
 
@@ -89,12 +96,12 @@ On duty, finish four different stops including the Fox and Firkin and Orr Ferry.
 
 ### The Pattern Rooms
 
-Licensing brings coin and lunar silk but usually seals a runner against breeding. Petition for release for seven coin. Licensing also supplies a witness for the hearing. A second-generation hatchling or winning the two-heat examination can serve instead.
+Licensing brings coin and lunar silk but usually seals a runner against breeding. Petition for release for seven coin. A licensed model or a second-generation hatchling can open the blue door. Otherwise beat the sleeping patrol in two heats or use a cutpurse, joiner, keeper of open doors, smuggler or optician’s trade.
 
 Resolve all three waiting-list requests. Stamping pays six coin and one silk. Helping without the press earns two dust. Help at least two without stamps to keep the worker settlement available.
 
-- **Hear each signature** to clear existing seals and make grafts free. New models can breed.
-- **Keep the Guild charter** for eight coin per new license. Petitions cost two dust. Copies from stamped cases need release to breed.
-- **Hand over the presses** to void patents and exchange two dust for silk. No more licensing.
+- **Pierce the stamping head** to clear existing seals and make grafts free. New models can breed.
+- **Let the next shift in** for eight coin per new license. Petitions cost two dust. Copies from stamped cases need release to breed.
+- **Cut off the silk feed** to void patents and exchange two dust for silk. No more licensing.
 
-Each law is permanent. Visit the blue room afterwards to invite three new familiars home.
+Each choice is permanent. Visit the blue room afterwards to invite three new familiars home.

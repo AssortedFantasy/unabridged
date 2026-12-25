@@ -1,6 +1,9 @@
 // Exports huntLodge off pass. huntHorn, huntShell, huntSinew, huntGall, huntGold,
 // huntSalt and huntMilk. Milestones hunt:first, hunt:cradle, hunt:crown<country>,
 // hunt:share and one of hunt:wall/mint/nursery/court/common.
+// Passage exports hunt:passage, ringroad, kin0/1/2, families, allSigns,
+// spate, fourLights, whiteDog and fullPunt. Wildlife readers can inspect
+// flags.hunt?.passage?.sites?.[at] for grass, wolves, birds and beetles.
 import {beasts,countries} from './hunt/beasts.mjs'
 import {arms,coats,packs,stock,stockItems,armory,ranges,rank} from './hunt/arms.mjs'
 import {count,seen,census,danger,change,season,settlement,density,roles,tend} from './hunt/land.mjs'
@@ -128,8 +131,9 @@ function stalk(c,add) {
         else {const before=c.hp;c.hurt(2); c.log(other.name+' saw you first. You lose '+(before-c.hp)+' health getting clear. The dogs pick up the scent again.')}
       })
     }
-    if(!h.marked)add('study','Consult the hound',{hours:c.rank('lore')>=3?0:1,hint:'Identify each sign.'},()=>{
-      h.marked=true;c.log('Nip sniffs each mark and points a brown nose at the right entry in the book.')
+    const white=c.done('hunt:whiteDog')
+    if(!h.marked)add('study',white?'Call the two dogs':'Consult the hound',{hours:white||c.rank('lore')>=3?0:1,hint:'Identify each sign.'},()=>{
+      h.marked=true;c.log(white?'The white dog runs the line while Nip waits at the fork. You can tell by the pitch of the answer whether it is safe to follow.':'Nip sniffs each mark and points a brown nose at the right entry in the book.')
     })
   }else{
     if(!h.hide)add('blind',land.ambush,{cost:h.clues===2||c.rank('guile')+c.trait('stealth')>=3||c.wears('huntFolded')?{}:{wood:1},hours:c.rank('craft')>=5?1:2,hint:'Stun the beast for the first beat.'},()=>{
@@ -203,7 +207,7 @@ function house(c,add) {
 }
 export default {
   id:'hunt',title:'The Long Kennel',needs:['atlas','path'],places,items:{...stockItems,...goods,...rangeGoods,...gifts},enrich,
-  guide:{at:'pass',text:'Take live or lethal writs at the Long Kennel, forge kit from your share and manage six hunting ranges.'},
+  guide:{at:'pass',text:'Take a hunting writ at the Long Kennel or follow migrating rag oxen on the white road.'},
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
     records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false,
     end:'',joined:false,dossier:{},met:[],passage:null}),
@@ -221,6 +225,15 @@ export default {
     if(!h)return
     if(c.at!==field(h).place){c.f.h=null;return}
     if(h.phase==='fight'||(h.phase==='trail'&&(to>=h.until||to-from>=8)))flee(c,'Time closes the track.')
+  },
+  after(c,a){
+    const p=c.f.passage
+    if(p?.follow!=null){
+      // A trait may have shortened the wait by an hour. Don't move the
+      // camp later if the player chooses to do something else in that hour.
+      p.follow=null
+      c.log('You finished the watch early. The herd hasn’t moved yet. Follow again to leave with it.')
+    }
   },
   defeat(c){c.f.h=null},
   journal(c){
