@@ -2,6 +2,7 @@
 // (change the wind), silkLace (emergency dressing), silkDeed (court award).
 // Milestones silk:union, silk:strike, silk:treaty, silk:board, silk:buyout,
 // silk:brief, silk:paid, silk:free, silk:blank, silk:master. See tests for paths.
+import {assess,passage,privateList,track,due,firstStrike,unionHold,envelope} from './silk/black.mjs'
 const stations={
   R:['Reel',{}, {yarn:3,husk:1},1],
   D:['Double',{yarn:2},{beam:1},0],
@@ -81,7 +82,8 @@ function shift(c,p,times) {
   const f=c.f
   f.bins=p.bins
   f.shifts++
-  const pay=finished(p)?wage(f):0
+  const pay=due(c,finished(p)?wage(f):0)
+  if(f.advance&&finished(p))f.advance--
   c.give('coin',pay)
   c.xp('craft',times)
   const bits=[pay?'You take home '+pay+' coins.':'Preparation only. No finished work on the docket.']
@@ -95,9 +97,10 @@ function shift(c,p,times) {
     c.give('gem',2)
     bits.push('The night school crowds round the machine. One little girl finds the flow so beautiful that she throws up. Their master awards you the two glass eyes of the city leopard. Both are cut sapphire.')
   }
-  if(f.shifts===1) bits.push('The reelers have sewn an invitation to the union hall into your pay envelope. At the counting house they take orders for entire lots.')
+  if(f.shifts===1) bits.push(envelope(c)+' The reelers have sewn an invitation to the union hall into your pay envelope. At the counting house they take orders for entire lots.')
   if(p.made.card && !f.brief) bits.push('Every card has the same extra hole. Take a card and a flag to the loft.')
   c.log(bits.join(' ')+' '+report(p))
+  track(c,p)
 }
 function floorScene(f) {
   const p=plan(f)
@@ -154,8 +157,8 @@ function floor(c,add) {
   if(!f.strike) for(const times of [1,2,3]) {
     const p=plan(f,times)
     add('run'+times,'Work '+times+(times===1?' pass':' passes'),{group:'Shaft',hours:times+1,
-      disabled:!p.count?'Nothing can run with this stock.':times===3&&!coalition(f)?'Bring a delegate into the union first.':p.hit,
-      hint:(finished(p)?wage(f)+' coins. ':'Preparation only. ')+report(p)
+      disabled:!p.count?'Nothing can run with this stock.':times===3&&!coalition(f)&&f.cardKind!=='trade'?'Bring a delegate into the union first or earn a skilled bench card.':p.hit,
+      hint:(finished(p)?due(c,wage(f))+' coins. ':'Preparation only. ')+report(p)
     },()=>shift(c,p,times))
   }
   add('book','Read the shift book',{hours:0,group:'Shaft'},()=>{
@@ -229,7 +232,13 @@ function end(c,id) {
   c.xp('heart',3)
   c.mark('treaty','Settled the dispute at the Ninth Daughter')
   if(f.deal[3]) c.mark('board','Won an elected mill board')
-  if(id==='buyout') {
+  if(f.black?.end==='boss'&&id==='accept') {
+    c.give('silkFlag')
+    c.log('Venn insists you hand out the first wage packets yourself. A man in the queue wipes his palm on the seat of his trousers before he touches yours. He is the one who took you in when you had nowhere to sleep.\n\nThe hands get '+clauses(f)+'. As option holder you may still collect your rents on the back stair. The rent comes out last.'+(f.deal[3]?' The new directors give you the end chair. One has already arranged to sublet it.':''))
+  } else if(f.black?.end==='closed'&&id==='accept') {
+    c.give('silkFlag')
+    c.log('“Nobody new. Nobody comes in here unless they know somebody who’s already in.” They make the crowd repeat it all the way to the coat hooks. An old man at the far end who cannot speak the language repeats the sounds. The roll shuts. Terms for those inside — '+clauses(f)+'.')
+  } else if(id==='buyout') {
     c.give('coin',16)
     c.mark('buyout','Took the factor’s private terms')
     c.log('Venn counts sixteen silver pieces into your hand under the table. “I should have done this on the first day.” Two constables carry the soup urn away. For years to come, whenever a child asks why the school has no spoons, the adults will use your name as a verb.')
@@ -286,7 +295,7 @@ function hall(c,add) {
         f.bins.bolt-=2
         sign(c,0,'shrouds','Io tears the silk lengthwise. “The burial club lets the family choose the colour, then it’s three pennies extra for white. Imagine.” She cuts one shorter piece and pays a woman to carry it round the corner.')
       })
-      if(f.shifts>=2 || c.rank('heart')>=3) add('rent','Testify about waiting wages',{group:'Delegates',hours:2},()=>{
+      if(f.shifts>=2 || c.rank('heart')>=3||f.cardKind==='poor') add('rent','Testify about waiting wages',{group:'Delegates',hours:2},()=>{
         sign(c,0,'rents','You read out the hours the reelers spent waiting for an engineer to arrive. “They lock us in,” says Io. “Pay starts when the shaft goes round.” A landlady in the gallery gets up and tears a page from her rent book.')
       })
     }
@@ -310,7 +319,7 @@ function hall(c,add) {
     add('call','Call a stoppage',{group:'Mandate',disabled:mandate(f)||(!f.food?'Stock the kitchen first.':''),hint:'Halt all production. Picket rounds consume meals. You can stand down and try again.'},()=>{
       f.strike=true
       f.started=true
-      f.power=Number(!!f.brief && f.case!=='paid')+Number(coalition(f)===3)+Number(f.case==='free')*2
+      f.power=Number(!!f.brief && f.case!=='paid')+Number(coalition(f)===3)+Number(f.case==='free')*2+firstStrike(c)
       f.round=0
       f.used=[]
       c.mark('strike','Stopped all eight bays at Lorn')
@@ -536,7 +545,7 @@ const initial=()=>({
 function outside(c,add) {
   const f=c.f
   if(c.at==='silkFloor'&&!f.edit&&!f.strike&&!f.valve) {
-    const ready=c.rank('craft')+c.trait('focus')>=5
+    const ready=c.rank('craft')+c.trait('focus')>=5||f.quick
     const help=c.rank('lore')+c.trait('sight')>=4||c.done('cloth:design')
     if(ready||help||f.shifts>=2)add('valve','Reset the boiler governor',{group:'Shaft',hours:help?1:3,cost:ready?{}:{iron:1},hint:'Permanently add one degree of safe heat. Craft and focus 5 save one iron. Lore and sight 4 or a hand-set draft save time.'},()=>{
       f.valve=true
@@ -589,8 +598,9 @@ function outside(c,add) {
 export default {
   id:'silk',title:'The Ninth Daughter',
   guide:{at:'free',text:'Arrange a silk line, organise the three trades and look into a disputed roll of voters.'},
-  needs:['fen'],
+  needs:['fen','path'],
   places:{
+    silkStair:{name:'The Back Stair',links:['silkOffice','silkGate'],desc:'Pale dust falls between the steps on to the people waiting underneath. A small door at the height of your knee bears the letters A. V.'},
     silkGate:{name:'Ninth Daughter Mill',links:['free'],desc:'A narrow canal enters the mill on the third storey and comes out hot enough to boil an egg. Eight stone girls hold up the pediment. A place has been left for another.'},
     silkFloor:{name:'The Common Shaft',links:['silkGate'],desc:'A single belt, black and polished as a gentleman’s boot, runs the length of the floor. The reelers keep a box of dead moths for the city museum.'},
     silkHall:{name:'The Buttonhole',links:['silkGate'],desc:'Under a dress shop, behind a very convincing wall of drawers, the three trades keep a meeting room. A sliver of sky can be seen through the buttonhole of a velvet coat.'},
@@ -598,6 +608,8 @@ export default {
     silkLoft:{name:'The Card Loft',links:['silkFloor'],desc:'Cards hang in pleated lengths from a hundred hooks. Hold one to the window and the eight daughters on the pediment vanish. A ninth stands where there was only light.'}
   },
   items:{
+    silkKey:{name:'Counting key',slot:'charm',tags:'key official brass',traits:{speech:2},desc:'The key to Venn’s upstairs room. Recognised by the hands. Wearing it requires a six-coin bond before recruiting delegates.'},
+    silkBelt:{name:'Gate captain’s belt',slot:'charm',tags:'belt uniform leather',traits:{guard:1},desc:'An extra coin each paid shift on gate duty. Starting a strike in uniform costs two pressure.'},
     silkFlag:{name:'Wind flag',tags:'flag silk textile marine',value:7,slot:'offhand',traits:{sail:2,speed:1},desc:'Stores one short gust. Sail instantly between Lorn, Shingle Bay, Orr Ferry and the Oyster Steps.'},
     silkLace:{name:'Surgeon’s lace',tags:'lace silk textile medicine',value:9,desc:'Draws a wound together. Heals 12 health without taking time.'},
     silkDeed:{name:'Ninth ward deed',tags:'paper deed document',desc:'A court order, very slightly chewed. Hobb at the Lashings will want to see this.'},
@@ -610,9 +622,10 @@ export default {
     const f=c.f
     if(c.at==='silkGate') return f.end?'The terms of the settlement hang over the gate. '+clauses(f)+'.':
       f.strike?'The pickets at the Buttonhole are waiting for you. Venn will negotiate in the counting house.':
-      'A notice offers two coins per finished shift on the Common Shaft. The Buttonhole wants a delegate from each trade. At the counting house the factor pays for finished orders.'
-    if(c.at==='silkFloor') return floorScene(f)
-    if(c.at==='silkHall') return status(f)
+      (f.shifts?'The Buttonhole wants a delegate from each trade. At the counting house the factor pays for finished orders.':c.past==='field'?'Two coins a shift, including deductions. If they take you on as a hungry hand, the first envelope includes two loaves. One coin will come off each of the next two paid shifts.':c.past==='mill'?'The skilled bench has a place by the big end of the drive. A man you served time with at the works makes a sign to keep your mouth shut about your old rate.':'A notice offers two coins per finished shift on the Common Shaft. A porter sells places in the queue and keeps an eye on the back stair.')
+    if(c.at==='silkStair')return passage(c)
+    if(c.at==='silkFloor') return floorScene(f)+(assess(c)?'\n\n'+assess(c):'')
+    if(c.at==='silkHall') return status(f)+(!f.end&&!f.strike&&firstStrike(c)?' Starting adjustment '+firstStrike(c)+' pressure.':'')
     if(c.at==='silkOffice') return 'Stock — '+measures(f.bins)+'.'+(f.strike?'\n\n'+status(f):'')
     if(c.at==='silkLoft') return 'Stock — '+measures(f.bins)+'. '+leads(f)
     if(c.at==='court'&&f.brief&&!f.case) return 'The ninth ward suit. Seats '+(f.bench.map(k=>witnesses[k][0]).join(', ')||'empty')+'. Record — '+testimony(f)+'. Delegates, Hobb at the Lashings and the coal porter in the counting house can testify.'
@@ -620,12 +633,13 @@ export default {
   actions(c,add) {
     const f=c.f
     outside(c,add)
+    privateList(c,add)
     if(c.at==='silkGate'&&f.infirmary&&c.hp<c.maxHp) add('bed','Rest in the infirmary',{hours:2,hint:'Restore all health.'},()=>{
       c.heal(c.maxHp)
       c.log('A sister walks down the row tipping a spoonful of warm milk into every open mouth. You sleep through the whistle.')
     })
     if(c.at==='silkFloor') floor(c,add)
-    if(c.at==='silkHall') hall(c,add)
+    if(c.at==='silkHall') hall(c,(key,label,opts,run)=>add(key,label,opts.group==='Delegates'&&unionHold(c)?{...opts,disabled:unionHold(c)}:opts,run))
     if(c.at==='silkOffice') {
       bargain(c,add)
       stockroom(c,add)
@@ -650,7 +664,15 @@ function tests(){
   const to=place=>a('@silkGate','@silk'+place)
   const all=[floor,a('book','run2','plan','sky','fitF','done','run1','plan','deck','done','run2'),to('Hall'),a('io','tull','nera')]
   const brief=[floor,a('run1','plan','sky','done','run2','plan','deck','done','run2','@silkLoft','read')]
+  const night=[gate,'go:silkStair',{id:'silk:tally',answer:'Laurel'},a('@silkGate','@silkFloor','run2','plan','sky','done','run1','run1','plan','deck','done','run1','run1','@silkGate','@silkStair')]
+  const identify=names=>names.map(i=>a('person'+i,'trace','closefile'))
+  const known=j=>c=>'silk:person'+c.f.black.people.findIndex((x,i)=>x.proof&&c.f.black.secret[i]===j)
   return [
+    {name:'millwright first envelope',steps:['path:past','path:pastmill',floor,'silk:run1','silk:run3'],check:c=>c.f.cardKind==='trade'&&c.f.bins.yarn===3},
+    {name:'field first envelope',steps:['path:past','path:pastfield',floor,'silk:run1','silk:run1'],check:c=>c.count('bread')>=4&&c.count('coin')===15&&c.f.advance===1},
+    {name:'gate uniform',steps:['path:past','path:pastsiege',floor,'silk:run1','wear:silkBelt','silk:run1'],check:c=>c.count('coin')===17},
+    {name:'purchase the gate',steps:['path:past','path:pastcell','path:trainguile','path:takebarter',night,identify([0,1,2]),known(1),'silk:wire','silk:boss','silk:ratefull',a('@silkGate','@silkFloor'),Array(5).fill('silk:run1'),a('@silkGate','@silkStair','box','purge')],check:c=>c.done('silk:purge')&&c.f.black.sign==='Laurel'&&c.f.black.saved===0},
+    {name:'exposed on the wall',steps:[gate,a('@silkStair','tally','person0'),Array(6).fill('silk:payslip')],check:c=>c.done('silk:burnt')},
     {name:'Rill and the payroll',
       steps:[all,a('feedbread','call','counter0','counter1','counter2'),to('Office'),'silk:accept',to('Floor'),'silk:run3','silk:run1',to('Hall'),a('prentice','lesson'),'wear:silkRule',to('Floor'),'silk:valve',to('Office'),'silk:skeins'],
       check:c=>c.done('silk:lesson')&&c.has('silkTram',2)&&c.f.valve},

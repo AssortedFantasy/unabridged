@@ -50,3 +50,13 @@ For all four clauses, sign all three delegates and demand the board. Start with 
 Bring one flag and one card in mill stock to the Card Loft. Recruit Nera with the signature and follow the coal buckets in the Counting House. At the Last Court call Nera and the porter to cover copying, theft and profit. You can clear the seats without losing the case. Hobb at the Lashings, a Talking pearl and the copper cook after the choir can also testify.
 
 Judgment ends the toll and gives you the **Ninth ward deed** to present at the Lashings. Alternatively, spend a lace in the loft to teach abstention and turn cards into wind flags, or sell the petition for 25 coins and leave the toll in force. Each resolution closes the other two.
+
+### Two payrolls
+
+The first shift can change your access. A mill background or mechanical calling gives a skilled bench and early triple passes. A soldier gets a belt paying one extra coin per paid shift at the cost of two pressure when calling a strike in uniform. A disgraced clerk can bring the porter to the case early. A hungry hire gets two loaves, repaid over two paid shifts. Arrive as a factor, in a Factor’s suit or holding at least 45 coins and the pay clerk may give you a Counting key instead. Remove it or post six coins before recruiting delegates.
+
+On the Back Stair you can sign the second list under a name of your choice. Din, Trude and Cal are randomly assigned three roles once. Work shifts with reels, vats and punches respectively to earn a slip on each. A two-pass shift still gives only one slip per trade. Check slips to learn roles. Some histories and callings need only one.
+
+Selling the captain to Venn pays eighteen coins and earns four trust, but weakens the strike. Taking a cut from the captain while keeping them employed strengthens the strike. A dismissal cannot be reversed. Suspicion reaches a crisis at six. Pay off complaints before then.
+
+Five trust, one dismissal and twelve coins (six as a factor) buy the mill option. Alternatively put the captain on your line and dismiss the paid ear to take the hiring gate. Both let you set deductions and collect the box after shifts. Five shifts at full rent provoke a refusal. Pay the committee or replace the workers, weakening future strikes. A public agreement does not remove your control of the box.
