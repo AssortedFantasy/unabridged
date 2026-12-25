@@ -22,7 +22,7 @@ const handoffs=[
   ['Pay the school’s arrears','exFelt','A roll of tent felt buys the records.','The schoolmistress rolls the felt down the stairs. “I didn’t know,” she says. It is a long time before she says it again.'],
   ['Read the tiny figures','exClock','A chronometer has a good watch glass. Keep it.','A map of the road tax, in fractions too small to feel until someone drops a wheel. The largest fraction goes to whoever holds title to the Pass.']
 ]
-export function warehouse(c,add,load,capacity){
+export function warehouse(c,add,load,capacity,estimate){
   const f=c.f,t=c.at,stock=c.state.flags.exchange?.towns?.high
   if(!stock)return
   if(!f.depot){
@@ -67,7 +67,7 @@ export function warehouse(c,add,load,capacity){
     const [key,label]=loads[index]
     const deficit=Math.max(0,7-(stock.stock[key]||0))
     const rate=9+deficit+Number(f.court==='drivers')*2
-    add('bill','Supply '+label+' to '+route[index],{group,hours:0,cost:{coin:2},hint:'Bring an imported lot for '+rate+' coin, plus 6 within 16h. Terms fixed by Windward stock. No reservation of wagon space.'},()=>{
+    add('bill','Supply '+label+' to '+route[index],{group,hours:0,cost:{coin:2},hint:'Bring an imported lot for '+rate+' coin, plus 6 within 16h. Terms fixed by Windward stock. No reservation of wagon space. '+estimate(c,destinations[index],c.hour+16)},()=>{
       f.bill={i:index,rate,limit:c.hour+16}
       c.log('Dov passes you a promise to pay '+rate+' coins for '+label+' delivered to '+route[index]+'.')
     })
@@ -91,11 +91,16 @@ export function warehouse(c,add,load,capacity){
     })
   }
 }
-export function notes(c){
+export function billStatus(c,estimate){
+  const b=c.f.bill
+  if(!b)return ''
+  const time=b.limit-c.hour
+  return 'Bill for imported '+loads[b.i][1]+' at '+route[b.i]+' · '+b.rate+' coin. '+(time>=0?'+6 within '+time+'h.':'Premium expired.')+' '+estimate(c,destinations[b.i],time>=0?b.limit:null)
+}
+export function notes(c,estimate){
   const f=c.f,stock=c.state.flags.exchange?.towns?.high
   if(!f.depot||!stock)return ''
-  const b=f.bill
   return 'Windward stock · '+loads.map(([key,,label])=>label+' '+(stock.stock[key]||0)).join(', ')+'.'+
-    (b?'\nBill for '+loads[b.i][1]+' at '+route[b.i]+' · '+b.rate+' coin. '+(b.limit>=c.hour?'Premium valid for '+(b.limit-c.hour)+'h.':'Premium expired.'):'')+
+    (f.bill?'\n'+billStatus(c,estimate):'')+
     (!f.court?'\n\nNext hearing · '+c.place(posts[f.hearing%4]).name+'. '+trouble[f.hearing]:'')
 }

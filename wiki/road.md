@@ -17,6 +17,8 @@ A wagon carries three lots. Two additional carts can take you to seven. Freight 
 
 A bag of oats saves four hours. Carry three bags at most. Rub down the post horses for 3 coins and a bag if you're short of cash. A dispatch uses one slot, costs a 2 coin bond and pays 14 coins on delivery. The 21-hour deadline keeps running wherever you are.
 
+Check the estimated time before signing a dispatch or through bill. It assumes the fastest route with the oats already loaded and no delays. Carry enough for each leg or buy more at the next stop. The journal tracks both deadlines even after you settle the succession or leave the horse roads.
+
 | Delay | Skill that lowers the risk | What gets you past |
 | --- | --- | --- |
 | Wolves | Blade | Bread |

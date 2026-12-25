@@ -1,4 +1,4 @@
-import {warehouse,notes} from './road/carriers.mjs'
+import {warehouse,notes,billStatus} from './road/carriers.mjs'
 // Exports places roadFold (off pass), roadKilns, roadHair, roadPool, roadCup,
 // roadBreak, roadDive. Items roadBit, roadFan. Milestones road:merchant,
 // road:bride, road:lover, road:reckoning, road:queen, road:canal, road:wild, road:courier.
@@ -47,8 +47,30 @@ function risk(c,k){
   const rank=Math.max(c.rank(skill), ((k<2 && hand==='oto')||(k>=2 && hand==='zet'))?4:0)
   return rule==='wild'||(k===1&&rule==='queen') ? 0 : Math.max(0,4-rank)
 }
-function message(f,h){
-  return f.mail?'Dispatch for '+name(f.mail.to)+' · '+(f.mail.due-h)+'h left. ':''
+const crossing=(c,base,bags)=>Math.max(2,base+(bags>0||c.f.court==='arrears'?0:4)-(c.has('roadFan')?2:0)-Math.min(2,c.trait('speed')))
+// A detour can never save oats. Compare simple routes between the five
+// towns, charging a bag on each leg just as travel does.
+function estimate(c,to,due){
+  if(!towns[c.at])return ''
+  if(c.at===to)return 'At destination.'
+  let best=Infinity,via=[]
+  function visit(t,path,hours){
+    if(hours>=best)return
+    if(t===to){best=hours;via=path;return}
+    for(const [a,b,base] of roads){
+      if(t!==a&&t!==b)continue
+      const next=t===a?b:a
+      if(next===c.at||path.includes(next))continue
+      visit(next,[...path,next],hours+crossing(c,base,c.f.feed-path.length))
+    }
+  }
+  visit(c.at,[],0)
+  const margin=due-c.hour-best
+  return best+'h '+(via.length>1?'via '+via.slice(0,-1).map(name).join(', '):'direct')+' with current oats, before delays'+(due==null?'.':margin<0?' · '+(-margin)+'h late.':margin===0?' · no time to spare.':' · '+margin+'h spare.')
+}
+function message(c){
+  const m=c.f.mail
+  return m?'Dispatch for '+name(m.to)+' · '+(m.due-c.hour)+'h left. '+estimate(c,m.to,m.due):''
 }
 const reports={
   queen:'Queen Lather buys for a standing army at the Cup. Pickets salute your train. The other roads still carry danger.',
@@ -106,7 +128,7 @@ function market(c,add){
   }
   const dest=t===cup?fold:t===fold?cup:t===hair?kilns:hair
   add('mail','Carry a dispatch to '+name(dest),{group,disabled:full?'Requires one free slot':undefined,hours:0,
-    hint:'One slot for 21 hours. Earn 14 coins on time. Lose your 2 coin bond on expiry.',cost:{coin:2}},()=>{
+    hint:'One slot for 21 hours. Earn 14 coins on time. Lose your 2 coin bond on expiry. '+estimate(c,dest,h+21),cost:{coin:2}},()=>{
     f.mail={to:dest,due:h+21}
     c.log('The postmistress clips a scarlet satchel to the side of your wagon and sets her watch.')
   })
@@ -116,8 +138,7 @@ function travel(c,add){
   for(const [a,b,base,k] of roads){
     if(a!==t&&b!==t)continue
     const dest=t===a?b:a
-    const fed=f.feed||f.court==='arrears'
-    const hours=Math.max(2,base+(fed?0:4)-(c.has('roadFan')?2:0)-Math.min(2,c.trait('speed')))
+    const hours=crossing(c,base,f.feed)
     const danger=risk(c,k)
     const forecast=goods.map(i=>names[i]+' '+quote(f,dest,i,h+hours).sell).join(', ')
     add('ride'+dest,'To '+name(dest),{group:'Horse roads',hours,
@@ -263,6 +284,13 @@ const first=[start,...take('buy0','feed','mail'),trip(kilns),'road:sell0','road:
 const coalition=[start,'road:buy1','road:spring','road:work','road:work','road:work','road:work','road:work',
   trip(kilns),'road:buy2','road:spring']
 const dive=[...take('dive','swim1','breath','swim3','bit')]
+function journal(c){
+  const f=c.f
+  if(f.rule||f.heard||f.mail||f.bill||f.votes.length||f.hand||f.bit)return [
+    message(c),billStatus(c,estimate),
+    reports[f.rule]||'Penny Fold beyond the pass. '+f.votes.length+' springs pledged. Take two to the Cup to crown Lather or three to break the bowl. '+(f.open?'The fifth mouth runs. '+(f.bride?'Call the herds at the Cup.':'Oto at the Kilns knows the wild horses.'):'Divers at the Blue Pans know another way.')
+  ].filter(Boolean).join('\n')
+}
 export default {
   id:'road', title:'The Five Mouths',
   guide:{at:'pass',text:'Lead a freight train out of Penny Fold, dive into a drowned racecourse and settle the succession of the horse kingdoms.'},
@@ -286,18 +314,18 @@ export default {
     if(c.at==='roadBreak')return obstacle(c,add)
     if(c.at==='roadDive')return diving(c,add)
     if(!towns[c.at])return
-    warehouse(c,add,load,capacity)
+    warehouse(c,add,load,capacity,estimate)
     if(c.f.depot&&c.state.flags.exchange?.open)return
     travel(c,add); market(c,add); people(c,add)
   },
   scene(c){
     const {f,at:t,hour:h}=c
-    if(t==='roadBreak')return 'Bound for '+name(f.block.dest)+'. '+message(f,h)
+    if(t==='roadBreak')return 'Bound for '+name(f.block.dest)+'. '+message(c)+' '+billStatus(c,estimate)
     if(t==='roadDive')return track[f.dive.at][0]+' · '+f.dive.air+' air. Keep 2 for the winch.'
     if(!towns[t])return
     const stock=goods.filter(i=>f.cargo[i]).map(i=>f.cargo[i]+' '+names[i]).join(', ')
-    if(c.f.depot&&c.state.flags.exchange?.open)return (stock||'No freight loaded')+' · '+load(f)+'/'+capacity(f)+' lots\n'+notes(c)
-    return 'Freight '+load(f)+'/'+capacity(f)+(f.sold<10?' · imports sold '+f.sold+'/10 for ford fan':'')+' · '+(stock||'no goods')+' · feed '+f.feed+'/3'+(f.hand?' · '+hands[f.hand][0]:'')+'. '+message(f,h)+
+    if(c.f.depot&&c.state.flags.exchange?.open)return (stock||'No freight loaded')+' · '+load(f)+'/'+capacity(f)+' lots\n'+message(c)+'\n'+notes(c,estimate)
+    return 'Freight '+load(f)+'/'+capacity(f)+(f.sold<10?' · imports sold '+f.sold+'/10 for ford fan':'')+' · '+(stock||'no goods')+' · feed '+f.feed+'/3'+(f.hand?' · '+hands[f.hand][0]:'')+'. '+message(c)+' '+billStatus(c,estimate)+
       '\n\nFair premium (+5) on '+demand(h)+' for '+close(h)+'h. Next, '+demand(h+48)+'. '+(f.rule?reports[f.rule]:'Spring pledges '+f.votes.length+'/4. The crown waits at the Cup of Kings.')
   },
   tick(c,from,to){
@@ -305,11 +333,7 @@ export default {
       c.f.mail=null; c.log('The scarlet satchel comes unstitched at the appointed hour. Your bond is forfeit.')
     }
   },
-  journal(c){
-    const f=c.f
-    if(f.rule)return reports[f.rule]
-    if(f.heard||f.mail||f.votes.length||f.hand||f.bit)return message(f,c.hour)+'Penny Fold beyond the pass. '+f.votes.length+' springs pledged. Take two to the Cup to crown Lather or three to break the bowl. '+(f.open?'The fifth mouth runs. '+(f.bride?'Call the herds at the Cup.':'Oto at the Kilns knows the wild horses.'):'Divers at the Blue Pans know another way.')
-  },
+  journal,
   tests:[
     {name:'ford fan',steps:[start,'road:work',Array.from({length:3},()=>[
       'rest',take('buy0','buy0'),trip(kilns),take('sell0','sell0','buy1','buy1'),
@@ -319,6 +343,8 @@ export default {
     {name:'express',steps:first,check:c=>c.done('road:courier')&&c.f.sold===1},
     {name:'bond lost',steps:[start,'road:mail','rest','rest','rest'],check:c=>!c.f.mail},
     {name:'army',steps:[coalition,trip(cup),'road:queen'],check:c=>c.f.rule==='queen'},
+    {name:'dispatch after the coronation',steps:[coalition,trip(cup),'road:queen','road:mail'],check:c=>journal(c).includes('Dispatch for Penny Fold')&&journal(c).includes('via The Red Kilns')&&journal(c).includes('Queen Lather')},
+    {name:'feed only on the first leg',steps:[start,'road:feed','road:mail'],check:c=>message(c).includes('19h via The Red Kilns')&&message(c).includes('2h spare')},
     {name:'towns',steps:[coalition,'rest',trip(pool),'road:buy0','road:spring','rest',trip(cup),'road:canal'],check:c=>c.f.rule==='canal'},
     {name:'veil',steps:[start,trip(hair),'road:hirezet',trip(pool),dive,'road:mask','road:pull'],check:c=>c.f.lover&&c.at===pool},
     {name:'first drink',steps:[start.slice(0,2),'buy:iron',start.slice(2),trip(kilns),'road:hireoto','rest',trip(cup),trip(hair),'road:wedding','rest',trip(pool),dive,...take('swim2','swim4','drain','pull'),'rest',trip(cup),'road:wild'],check:c=>c.f.rule==='wild'&&c.has('roadBit')}
