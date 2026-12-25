@@ -116,6 +116,7 @@ function damage(b,p,m,a,mode){
   if(!m.power) return 0
   if(m.ground&&airborne) return 0
   if(weapon){
+    if(b.echo===p.k&&remains(b,'eye')) n-=5
     n+=Math.floor(p.stage/2)+(m.arrows?p.shot:magic?p.mind:p.hard)
     const special=p.weapon.effect
     if(special==='iron') pen++

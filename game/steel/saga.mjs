@@ -68,7 +68,7 @@ export function endRoad(c,b,kind){
     c.log('You drive the spurs into the white palate. The beast rises. The village falls away beneath you, then the river, then the whole green country cut into little pieces by the walls of men. You laugh and turn it west.\n\nBy the time the sun sets you have put the fear of your name into every fort on the Orr. In the dark below the saddle the dead beat their fists against the bone. You can call the road at the Ward.')
   }else{
     c.mark('sever','Cut the road in half with a single stroke')
-    c.give('steelMaster')
+    c.give('steelDivide')
     c.log('You see the single cord of muscle holding the jaw shut. Your weapon goes through it like fire through a sail.\n\nFrom one end of the country to the other every milestone splits clean in two. There is a flash of hard white light. When you open your eyes you are standing on the roof of the Fox and Firkin, holding a tooth the length of a man.\n\nBelow, the people of Brackenford draw back to give you room to jump. They catch you before your boots touch the ground.')
   }
   c.log('The Road Ward lays sixty-five gold pieces at your feet.')
@@ -137,13 +137,16 @@ function stamp(c,b,k){
     c.give('coin',f.grave.coins)
     c.log('Your double folds up like a wet cloak. Out of a pocket roll '+f.grave.coins+' of your own coins.')
     f.grave=null
-    c.mark('return','Faced the shape of a former death')
+    if(c.mark('return','Faced the shape of a former death')){
+      c.give('steelWake')
+      c.log('You wrench a root up out of your own grave. Tonight when the dead ask for directions they will ask you.')
+    }
   }
   if(f.writ?.id===b.id&&f.writ.at===b.at){
     f.writ.done=true
     c.log('Enough proof for the bounty. Return to the post.')
   }
-  if(f.oath){
+  if(f.oath&&b.max>=18){
     const o=f.oath
     if(o==='clean'&&!b.cast||o==='mercy'&&k==='spare'||o==='alone'&&b.startKind==='hand'&&!b.armed){
       c.give('coin',8)
@@ -172,7 +175,7 @@ export function result(c,b,k){
   }else{
     const surrendered=b.nerve<=0&&b.hp>0
     if(k==='spare'){
-      f.honour+=2
+      f.honour+=Number(b.max>=18||!f.victories[b.id])*2
       favour(c,e.clan,2)
       if(surrendered){c.give(e.reward);c.log('The enemy leaves '+prize+' behind.')}
       c.xp('heart',2)
@@ -205,7 +208,7 @@ const pledges={
 export function oath(c,add){
   const f=c.f
   if(f.oath) return
-  for(const [k,[label,hint]] of Object.entries(pledges)) add('vow'+k,label,{group:'One battle vow',hours:0,hint:hint+' Keep it for eight coin and two honour. Breaking it costs two honour and one infamy.'},()=>{
+  for(const [k,[label,hint]] of Object.entries(pledges)) add('vow'+k,label,{group:'One battle vow',hours:0,hint:hint+' Next foe with at least 18 life. Keep it for eight coin and two honour. Breaking it costs two honour and one infamy.'},()=>{
     f.oath=k
     c.log('You tie the cord above your elbow. '+hint)
   })

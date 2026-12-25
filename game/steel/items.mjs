@@ -39,6 +39,8 @@ const prizes={
   Guard:['Harness of the common man','Fitted to everyone according to the office of weights and measures.','metal armor plate','body',{guard:3,vigor:7,might:1},40],
   Fang:['The last milestone','A tremendous tooth, scored with the distances to all the cities it has eaten.','blade sword weapon bone edgeoath','hand',{blade:3,vigor:5,spirit:2},52],
   Master:['Old ward sword','The hilt is worn into eight hollows where the keepers’ thumbs rested.','sword blade weapon metal edgeoath','hand',{blade:3,focus:3,speed:1},64],
+  Divide:['The Breed-ender','A giant’s splitter. In the hollow of the beard there is a little red light that will go out when the last road dies.','axe weapon metal edgecoal','hand',{blade:2,might:3,fire:3},48],
+  Wake:['Wake staff','A length of blackthorn grown from the earth of your first grave. The bark shows your face asleep.','staff weapon wood edgeveil','hand',{spirit:3,lore:2,vigor:4},32],
   Vow:['Keeper’s clasp','Two hands twined in an old workman’s greeting.','silver metal award','charm',{heart:2,speech:2},32],
   Mask:['Black leather mask','The straps fasten at the throat. In its pockets are two small stones for closing eyes.','leather garment','head',{guile:2,stealth:2,sight:1},32],
   Knot:['Field knot','One end goes under the other so the person being pulled can undo it with a thumb.','rope fiber tool','back',{haul:2,guard:1},9],

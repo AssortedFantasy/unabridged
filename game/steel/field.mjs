@@ -15,7 +15,8 @@ const effects=x=>Object.entries(x).map(([k,n])=>k+' '+n).join(', ')
 export function make(c,o){
   const f=c.f,e=beasts[o.id],w=weatherAt(c),p=fighter(c)
   const iron=o.mod==='iron'?1:0,seed=(c.day+c.state.seed+f.wins)%127
-  const hp=e.hp+iron*4+(o.mod==='savage'?6:0)
+  const echo=o.id==='revenant'&&f.grave?.at===c.at?f.grave.school:''
+  const hp=e.hp+iron*4+(o.mod==='savage'?6:0)+(echo?Math.min(12,2*(f.grave.failures||0)):0)
   const gear=feature(c,'mount')
   const start=Math.min(p.lungs,4+Math.min(2,p.speed)+(remembered(f,'siege')?3:0))
   const b={...o,at:c.at,weather:w,night:night(c),seed,ground:terrain(w,e.id,seed),round:0,
@@ -24,7 +25,7 @@ export function make(c,o){
     energy:start,arrows:p.arrows,spark:Math.min(p.soul,2+p.mind+(remembered(f,'chart')?2:0)),fury:0,
     ambush:f.aid==='cinder'||c.trait('stealth')>=2&&night(c),aim:f.aid==='cinder'||remembered(f,'siege')||gear,
     startKind:p.k,used:'',weapon:p.weapon.id,tab:'',cast:0,armed:p.k!=='hand'||!!p.weapon.id,scores:{},feats:{},
-    calling:c.job||'',called:false,aid:f.aid,intent:'',free:remembered(f,'field'),charge:0,fix:false}
+    calling:c.job||'',called:false,aid:f.aid,intent:'',free:remembered(f,'field'),echo:echo||''}
   if(b.aid==='salt'){b.foe.pin=3;b.ground[b.them]='pool'}
   if(b.aid==='lamp'){b.foe.burn=3;b.spark=p.soul}
   if(remembered(f,'court')) b.foe.mute=1
@@ -63,6 +64,7 @@ export function scene(c){
     (b.aim?' · aimed':'')+(b.ambush?' · behind':'')+(b.riposte?' · counter ready':'')+(b.venom?' · coated '+b.venom:'')+(effects(b.self)?' · '+effects(b.self):'')
   line+='\n\n'+map(b)+'\nRange '+distance(b)+' · '+b.weather.kind+(b.night?' at night':'')+' · beat '+(b.round+1)+'/28. '+tell(b)+'.'
   if(phase(b)) line+='\n'+phase(b)
+  if(b.echo) line+='\nYour double knows '+schools[b.echo].name+'. It absorbs five from that school until you break its face.'
   if(b.tab==='anatomy') line+='\n\nCalled shots lose 2 force, reduced by focus and aim. A disabled part changes the fight immediately. Shattering it costs three nerve.'
   else if(b.tab==='help') line+='\n\nYou act first. Hints show the projected result. Foil a blow by leaving its reach or breaking the right part. Every beat restores one breath. Reducing nerve to zero takes a prisoner.\n\nCover weakens shots. Water conducts lightning. Mud slows movement. Briars cut, runes feed spark. Driving a foe against a boundary deals three extra harm. Resting leaves the fight.'
   else if(b.tab==='gear') line+='\n\n'+detail(p.weapon)+'. Wear another weapon in Character to make it available. Spells ready · '+(f.book.map(k=>spells[k].name).join(', ')||'none')+'.'
@@ -78,7 +80,7 @@ function leave(c,b,draw=false){
   f.bout=null
   f.screen=''
   c.move(b.at)
-  if(f.oath){
+  if(f.oath&&b.max>=18){
     f.oath=''
     f.honour-=2
     f.infamy++
@@ -93,8 +95,10 @@ export function fell(c,at){
   const f=c.f,b=f.bout
   if(!b||at!=='steelField') return
   f.dead++
-  f.grave={at:b.at,coins:Math.min(3,c.count('coin'))}
-  if(f.oath){f.oath='';f.honour-=2;f.infamy++}
+  const repeat=b.id==='revenant'
+  f.grave={at:b.at,coins:Math.min(3,c.count('coin'))+(repeat?f.grave?.coins||0:0),
+    school:b.used||b.startKind,failures:repeat?(f.grave?.failures||0)+1:0}
+  if(f.oath&&b.max>=18){f.oath='';f.honour-=2;f.infamy++}
   f.bout=null
   f.screen=''
   c.mark('fallen','Left a grave on the road')
@@ -106,12 +110,12 @@ function spoils(c,add,b){
     for(const [k,label,hint,disabled] of [
       ['raise','Pull the captives out','Free every lost soul. The road dies.',f.story.freed<2&&f.honour<6&&c.rank('heart')<5?'Spare two captors on this trail, earn honour 6 or reach heart 5.':''],
       ['ride','Take the road for a mount','Keep the beast and its prisoners. Ride from the post to distant places.',f.infamy<4&&c.rank('wild')<5?'Infamy 4 or wild 5.':''],
-      ['sever','Strike the cord','Kill the beast where it stands. Take the old ward sword.',''],
+      ['sever','Strike the cord','Kill the beast where it stands. Take the Breed-ender axe.',''],
     ]) add('end'+k,label,{group:'Your last stroke',hours:1,hint:'Permanent. '+hint,disabled},()=>result(c,b,k))
     return
   }
   const living=b.nerve<=0&&b.hp>0,prize=c.item(e.reward).name
-  add('spare','Let them live',{group:'Victory',hint:'Two honour.'+(living?' Keep '+prize+'.':' Leave the spoil.')+(e.clan?' Gain two standing with their faction.':'')},()=>result(c,b,'spare'))
+  add('spare','Let them live',{group:'Victory',hint:(b.max>=18||!f.victories[b.id]?'Two honour.':'No honour for repeating this easy fight.')+(living?' Keep '+prize+'.':' Leave the spoil.')+(e.clan?' Gain two standing with their faction.':'')},()=>result(c,b,'spare'))
   add('kill','Finish the fight',{group:'Victory',hint:'Take '+prize+' and '+Math.floor(b.max/5)+' coin.'+(living||e.clan?' One honour lost. Two infamy gained.':'')},()=>result(c,b,'kill'))
   if(speaking.includes(e.form)) add('bind','Take a prisoner',{cost:c.rank('blade')>=4||c.trait('might')>=2?{}:{rope:1},group:'Victory',hint:'Take '+prize+', one honour and five coin. Lose one standing. Rope waived at blade 4 or might 2.'},()=>result(c,b,'take'))
 }
@@ -172,5 +176,5 @@ export function actions(c,add){
     }
     if(b.tab==='bag') bag(c,add,b,p)
   }
-  add('flee','Withdraw',{hours:1,group:'Leave',hint:c.f.oath?'Lose your vow and two honour.':'Exit without spoils.'},()=>leave(c,b))
+  add('flee','Withdraw',{hours:1,group:'Leave',hint:c.f.oath&&b.max>=18?'Lose your vow and two honour.':'Exit without spoils.'},()=>leave(c,b))
 }

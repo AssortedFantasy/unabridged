@@ -25,8 +25,11 @@ export default [
   {name:'green rat',steps:[join,'wear:knife','go:green',rat],check:c=>c.f.wins===1&&c.has('steelFur')},
   {name:'first bow proof',steps:[trained,play('look findrat fight anatomy target1 actbow3 kill')],check:c=>c.f.proofs.bow.feat},
   {name:'the dead on the road',steps:[join,play('go:green go:woods look findpig fight actrest actrest actrest')],check:c=>c.f.grave.at==='woods'&&c.at==='inn'&&!c.f.bout},
+  {name:'recover a grave',steps:[join,play('go:green go:woods look findpig fight actrest actrest actrest rest go:green go:steelPost'),lesson('bow','steelBow'),
+    play('go:woods look findrevenant fight anatomy target2 actbow3 actbow2 gear actcoal actaway actbow2 actbow0 actbow2 actbow0 kill')],check:c=>c.has('steelWake')&&c.done('steel:return')&&!c.f.grave},
+  {name:'no oath money for rats',steps:[trained,play('go:steelPost bounties vowclean close go:green look findrat fight actbow3 spare rest look findrat fight actbow3 spare')],check:c=>c.f.kept===0&&c.f.honour===2&&c.f.oath==='clean'},
   {name:'released by a smuggler',steps:[play('path:past path:pastcell path:trainguile path:takesalt'),join,'steel:memory',lesson('bow','steelBow'),play('go:market go:quay go:free look findband fight actvocation gear actcoal actbow3 spare')],check:c=>c.done('steel:legacy')&&c.has('steelLedger')},
   {name:'lessons require new prey',steps:rats,check:c=>c.f.practised.bow===5&&c.f.proofs.bow.kinds.length===1},
   {name:'the lost host',steps:[road,'steel:endraise'],check:c=>c.done('steel:raise')&&c.has('steelFang')&&c.at==='green'},
-  {name:'the cutting stroke',steps:[road,'steel:endsever'],check:c=>c.done('steel:sever')&&c.has('steelMaster')},
+  {name:'the cutting stroke',steps:[road,'steel:endsever'],check:c=>c.done('steel:sever')&&c.has('steelDivide')},
 ]
