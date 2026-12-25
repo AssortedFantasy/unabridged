@@ -1,5 +1,10 @@
 // Brackenford's ten public places and common stock. buy:<id>, sell:<id> at market.
 // Milestones core:window (found Rue), core:home or core:post (the oak door).
+// Independent trades: see core/goods.mjs for products and places. coreYard
+// off market. core:work<ID>, core:calling<ID>, core:link<ID> use raw job
+// IDs bake/spin/wood/herb/fish/salt/oil/ore. core:priority, core:routes.
+import {places as workshops,goods as products,initWork,workScene,workChoices,workJournal,bonus,shift,panTick} from './core/work.mjs'
+import {replays} from './core/replay.mjs'
 const places = {
   inn: {
     name: 'The Fox and Firkin', links: ['green'],
@@ -274,16 +279,19 @@ function coppice(c,add) {
 
 const meet = ['go:green','helm','go:woods']
 const find = [meet,'cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
-export default {
-  id:'core', title:'Brackenford', places, items,
-  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0}),
-  scene,
-  journal(c) {
+function groveJournal(c) {
     if (c.f.mail) return 'Carry the letters from the old wood to Beck on the green.'
     if (c.f.end || !c.f.roots.length) return
     if (c.f.window) return c.f.told ? 'Return to Hartwood with rope to rescue Rue or iron to keep the post open.' : 'Tell Kit on Brackenford Green where you found her mother.'
     return 'In Hartwood, grow the three oaks to open a door. '+door+'.'
-  },
+}
+export default {
+  id:'core', title:'Brackenford', places:{...places,...workshops}, items:{...items,...products},
+  guide:{at:'green',text:'Work a shift, learn a trade, or ask the saucepan knight about three oaks in Hartwood.'},
+  init:()=>({roots:[],window:false,told:false,end:'',mail:false,last:0,...initWork()}),
+  scene:c=>workScene(c)||scene(c),
+  journal:c=>[groveJournal(c),workJournal(c)].filter(Boolean).join(' '),
+  bonuses:bonus,after:shift,tick:panTick,
   actions(c, add) {
     if (c.hp < c.maxHp && c.has('bread')) add('eat:bread', 'Eat bread (+4 health)', {
       group:'Essentials', hours:0, cost:{bread:1},
@@ -299,6 +307,7 @@ export default {
     })
     if (c.at === 'market') trade(c, add)
     work(c, add)
+    workChoices(c,add)
     coppice(c, add)
     if (c.at === 'green' && c.f.mail) add('deliver','Deliver the letters to Beck',{group:'On the green'},()=>{
       c.f.mail = false
@@ -308,6 +317,7 @@ export default {
     })
   },
   tests: [
+    ...replays,
     {name:'Nan buys back goods at half price', steps:['go:green','go:market','buy:wood','sell:wood'],
       check:c=>c.count('coin') === 11 && !c.has('wood')},
     {name:'All stalls open',steps:['go:green',Array(13).fill('bake'),'go:market',

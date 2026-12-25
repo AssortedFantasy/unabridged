@@ -95,7 +95,7 @@ const shapes=[
 ]
 const read=bar=>bar.join('  ·  ')
 const fits=q=>read(q.bar)===read(shapes[q.form][2])
-const forgeHeat=c=>3+Number(trained(c,'ore'))+Number(hasTool(c,'ore')||c.trait('fire')>=2)+Number(weatherFor(c,'mine').heat)
+const forgeHeat=c=>3+Number(trained(c,'ore'))+Number(hasTool(c,'ore')||c.trait('fire')>=2)+Number(weatherFor(c,'ore').heat)
 const flip=(c,q)=>hasTool(c,'ore')||rank(c,'ore')>=4||!q.turned
 function hammer(bar,i,d) {
   const b=bar.slice()
