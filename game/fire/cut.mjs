@@ -1,5 +1,5 @@
-import {active,use} from './rack.mjs'
-import {keys,ores} from './forge.mjs'
+import {use} from './rack.mjs'
+import {active,keys,ores} from './forge.mjs'
 // The seam table is stable. A rotating flood changes the toll, never the ore.
 // name, ore index, yield, air, effect
 const seams=[
