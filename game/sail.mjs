@@ -7,6 +7,7 @@ import {winter,inquiry,settle,notebook} from './sail/winter.mjs'
 import {stores,kit} from './sail/stores.mjs'
 import {lineText,lineWork,deckWork,deliver,loseTow} from './sail/lines.mjs'
 import {casebook,postscript,familiesAt} from './sail/letters.mjs'
+import {commissions} from './sail/orders.mjs'
 const ports = {
   E3: ['Shingle Bay', 'A thin white line of broken pottery marks high water. A notice offers the use of a confiscated boat in exchange for soundings.', 'apples','B1'],
   D2: ['Down', 'A hundred cliff nests face the prevailing wind. In the schoolyard children practise gliding with sheets stretched between their wrists.', 'quilts','A5'],
@@ -48,15 +49,18 @@ function course(c,i) {
   if(x<0||x>4||y<1||y>5) return
   const p='ABCDE'[x]+y, w=wind(c.hour), head=(i+2)%4===w
   const h=(i===w?1:head&&!f.canvas&&!f.reach&&f.mate!=='gull'?3:2)+(f.towline?1:0)
-  const at=c.hour+h
+  return {p,h,x,y}
+}
+function hazards(c,{p,x,y},hours){
+  const f=c.f,at=c.hour+hours
   const rocky=reefs.includes(p)&&tide(at)==='low'&&f.mate!=='diver'&&!f.reach
-  const lit=rocky&&c.done('wheel:lamps')&&f.litDay!==c.day
+  const lit=rocky&&c.done('wheel:lamps')&&f.litDay!==1+Math.floor(at/24)
   const reef=rocky&&!lit
   const force=Math.max(0,2-Number(f.mate==='smith')-Number(c.done('sail:aidsea'))-Number(c.trait('rain')>=3))
   const storm=(at+x+2*y)%7===0&&!f.brace&&force>0
   const whirl=p==='C3'&&tide(at)==='high'&&!f.pilot
   const hit=(reef?2:0)+(storm?force:0)+(whirl?2:0)
-  return {p,h,hit,lit,danger:[reef&&'exposed coral',storm&&'squall',whirl&&'whirlpool'].filter(Boolean).join(', ')}
+  return {at,hit,lit,danger:[reef&&'exposed coral',storm&&'squall',whirl&&'whirlpool'].filter(Boolean).join(', ')}
 }
 function reset(c) {
   const f=c.f
@@ -94,15 +98,12 @@ function navigate(c,add){
   for(let i=0;i<4;i++) {
     const leg=course(c,i)
     if(!leg) continue
-    const {p,h,hit,danger,lit}=leg
-    const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':
-      f.towline==='C2'&&c.hour+h>f.winter.deadline?' Arrive after the pier floods.':''
-    add(headings[i][0],headings[i]+' to '+p+' · '+site(p),{group:'Set course',hours:h,
-      hint:'Arrive at '+tide(c.hour+h)+' tide. '+(lit?'Use the shore lamps. ':'')+(hit?danger+' (−'+hit+' hull).':'Clear passage.')+warning,
+    const {p,h}=leg
+    const action=add(headings[i][0],headings[i]+' to '+p+' · '+site(p),{group:'Set course',hours:h,
       disabled:f.water?undefined:'Out of water. Distil a jar on deck.'},()=>{
         f.water--
         if(lit){
-          f.litDay=c.day
+          f.litDay=1+Math.floor(at/24)
           c.log('The new lamps go dark one after another. You steer through the only patch of light left.')
         }
         f.hull-=hit
@@ -113,6 +114,11 @@ function navigate(c,add){
           c.hurt(5)
         } else arrive(c,p)
       })
+    // The engine has applied time modifiers. Preview and sail on the same tide.
+    const {at,hit,danger,lit}=hazards(c,leg,action.hours)
+    const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':
+      f.towline==='C2'&&at>f.winter.deadline?' Arrive after the pier floods.':''
+    action.hint='Arrive at '+tide(at)+' tide. '+(lit?'Use the shore lamps. ':'')+(hit?danger+' (−'+hit+' hull).':'Clear passage.')+warning+(action.hint?' '+action.hint:'')
   }
   function deck(id,name,opts,fn){add(id,name,{group:'On deck',...opts},fn)}
   if(f.p==='E3') deck('land','Go ashore at Shingle Bay',{hours:0,hint:f.towline?'The tow returns to anchor.':''},()=>{
@@ -135,10 +141,10 @@ function navigate(c,add){
       c.xp('craft')
       c.log('You chisel out a soft spot and hammer in a new plug.')
     })
-    if(port) deck('yard','Work for a full refit',{hours:5},()=>{
+    if(port) deck('yard','Work for a full refit',{hours:f.yards?.includes(f.p)?2:5},()=>{
       f.hull=capacity(f)
       c.xp('craft')
-      c.log('You spend a tide on your back painting initials on other people’s boats. At last they get around to yours.')
+      c.log(f.yards?.includes(f.p)?'Two pairs of hands take each side. You are afloat again before the paint is dry.':'You spend a tide on your back painting initials on other people’s boats. At last they get around to yours.')
     })
   }
   if(!port&&f.p!=='C3'){
@@ -180,6 +186,7 @@ function navigate(c,add){
 }
 function freight(c,add) {
   const f=c.f, port=ports[f.p], room=f.rack?5:3
+  commissions(c,add,ports)
   if(port) {
     const [,,good,target]=port
     add('load','Load '+good,{group:'Freight',cost:{coin:2},hours:0,disabled:f.hold.length>=room?'Hold full':undefined,
@@ -205,6 +212,7 @@ function freight(c,add) {
       if(f.p===target&&fresh&&!f.delivered.includes(key)){
         f.delivered.push(key)
         c.xp('guile',2)
+        if(f.delivered.length===2)c.log('Two seals on your bill. The yards will take you on for mixed cargo now. Look under Freight for the shipyard orders.')
         if(f.delivered.length===names.length) {
           c.mark('circuit','Carried express freight on every line')
           c.give('gem',3)
@@ -395,8 +403,10 @@ const board=['go:green','go:market','go:quay','go:coast','sail:board']
 const run=s=>s.split(' ').map(x=>x==='-'?'wait':'sail:'+x)
 const dive=run('S S W W W W dive deep air deep box up')
 const crossing=run('W W tapN tapE tapW W W listen')
+const wardRun=[board.slice(0,2),'buy:cloth','buy:cloth','buy:rope',board.slice(2),
+  run('canvas load W W W N N sellE3 load E S E E S S S sellB1 yard orders load N N N W load load E S')]
 export default {
-  id:'sail',title:'The Pear Sea',
+  id:'sail',title:'The Pear Sea',needs:['path'],
   guide:{at:'coast',text:'Board the Magpie at Shingle Bay to run freight, handle salvage lines and survey seven island ports.'},
   places:{sailDeck:{name:'Aboard the Magpie',links:[],desc:c=>{
     const f=c.f
@@ -478,6 +488,10 @@ export default {
     ].filter(Boolean).join(' ')
   },
   tests:[
+    {name:'Keep an extra quilt on the ward run',steps:[wardRun,'sail:supply'],check:c=>c.f.yards[0]==='E3'&&c.f.hold.length===1&&c.f.hold[0].from==='D2'&&c.count('coin')===26},
+    {name:'First place on the slip after the ward run',steps:[wardRun,run('supply S N yard')],check:c=>c.hour===55&&c.f.hull===7},
+    {name:'A spare hour beats the whirlpool',steps:['path:past','path:pastmill','path:traincraft','path:takeclock','path:use',board,run('W W')],
+      check:c=>c.hour===14&&c.f.p==='C3'&&c.f.hull===7},
     {name:'all seven express lines',steps:[board.slice(0,2),'buy:cloth','buy:cloth','buy:rope',board.slice(2),
       run('canvas load W W W N N sellE3 load E S E E S S S sellB1 yard'),
       run('load W W N sellE5 load W W N sellC4 load N E E E sellA3'),

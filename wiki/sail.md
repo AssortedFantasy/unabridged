@@ -18,9 +18,13 @@ The chart runs A–E from west to east and 1–5 from north to south. You start 
 
 A lot costs 2 coin and pays 7 at its destination within 12 hours, 4 later or 1 anywhere else. Loading takes no time. The clock keeps running ashore. Lots from one port sell together. A rack made with two wood and two rope raises capacity from three to five.
 
+After express deliveries on two different lines, **Read the shipyard orders** under Freight. Each port has a one-time project requiring fresh cargo from two other islands. Load one of each and bring them together to the project. Both must still be express. **Supply** uses the earliest unexpired lot of each kind and leaves the rest aboard. Selling normally unloads every lot from that origin, including any you planned to use for the project.
+
+Each project pays 20 coin and cuts future refits at that port from five hours to two. You can use the hanging stair on a delivery.
+
 A leg uses one jar of water regardless of time. You have six and refill automatically in port. Offshore, distil two more in three hours. A bottom net works once a day per square in ordinary open water and on reefs.
 
-Exposed reefs, squalls and the Navel at high tide each cost two hull. If they coincide, damage adds up. Wait and check the new preview. Patch four points with one wood or work five hours in port for a full repair. Iron ribs add three to the starting seven hull.
+Exposed reefs, squalls and the Navel at high tide each cost two hull. If they coincide, damage adds up. Wait and check the new preview. Time saved by a calling can also change the arrival tide and the damage you take. Patch four points with one wood or work in port for a full repair. Iron ribs add three to the starting seven hull.
 
 Go ashore at E3 to keep your freight. Elsewhere the cutter will tow you home and repair the boat for the contents of your hold. Sinking also costs 5 health.
 
@@ -45,6 +49,10 @@ The smoked lens, whale scales and silver boatswain’s whistle have uses at the 
 **Sign the winter search book** aboard the Magpie at E3, at Thimble Drydock or in the Wheel Yard. The Short Rope inquiry connects all three. The travelling crew can work at only one desk at a time. Joining the search does not start a timer. Raising the gates later does.
 
 ## Spoilers
+
+### A first shipyard order
+
+For the ward at Shingle Bay, load tiles at Kiln, sail north three times and west to Down, collect quilts, then go east and south. Check when the tiles expire. The circuit works without mastering the stair. For longer orders, try sailing to the Navel and drawing the next port near.
 
 ### The watch
 
