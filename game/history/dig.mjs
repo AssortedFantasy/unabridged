@@ -140,6 +140,8 @@ export function dig(c,add) {
   })
   if(f.finished===31&&!f.report)act('report','Publish the account of the Reversal','Compare the five accounts and settle Tan’s question.',()=>{
     f.report=true;c.mark('report','The lost minute')
+    f.postDue=(Math.floor(c.hour/24)+1)*24+8
+    c.log('Tan asks you to check the morning post at the Meridian tomorrow at eight.')
     c.log('Tan lays a paw print on a footprint on a pot lid on the palm of his hand. “Look how often it happened right here. The animals took the road out to summer. The two banks learned to call them back. Gann wrote that invitation into law. The potters even made the water go home.”\n\nHe brings out a scrap torn from the dispatch ledger. A change of policy, seven years ago. ALL UNDELIVERED PARCELS TO BE RETURNED AT ONCE.\n\n“Think of all the lost places with just one thing waiting for them. One little thing. Think how many roads would need to be laid in one minute.”')
     c.log(f.boy?'He stares at the boy playing with a bucket across the cut. The boy waves with both hands. Tan waves back with one.':'Tan puts the paper in an envelope and writes the address very carefully. To the smallest bone of my right hand, wherever it lies.')
   })
@@ -147,11 +149,17 @@ export function dig(c,add) {
 
 export function external(c,add) {
   const f=c.f
+  if(c.at==='clock'&&f.returnTrain)add('hospital','Take the hospital train to the broken platform',{group:'The Cutting',hint:'Enter the parcel office layer seven years ago.'},()=>{
+    f.index=0;f.order='';c.move(room(0,2));c.log('The train runs backwards into an earlier winter. Beyond the platform the windows of the infirmary are bright.')
+  })
   if(c.at==='ink'&&c.has('hsBook')&&!f.print) add('print','Print Twenty Windows',{group:'The Cutting',cost:{ink:1}},()=>{
     f.print=true; c.give('coin',20);c.xp('lore',3)
     c.log('The printer’s apprentice jumps up and down on the press. A forest of little hills appears all over the shop. She can already tell which of the footprints belongs to you.')
   })
-  if(c.at==='clock'&&f.report&&!f.letter)add('post','Read the next day’s post',{group:'The Cutting'},()=>{
+  if(c.at==='clock'&&f.report&&!f.letter&&c.hour<f.postDue)add('waitPost','Wait for Tan’s morning post',{group:'The Cutting',hours:f.postDue-c.hour,hint:'Due on day '+(1+Math.floor(f.postDue/24))+' at 08:00. Other business continues.'},()=>{
+    c.log('The mail clerk lends you the chair by the stove. At eight the first bag comes down the chute.')
+  })
+  if(c.at==='clock'&&f.report&&!f.letter&&c.hour>=f.postDue)add('post','Read the next day’s post',{group:'The Cutting'},()=>{
     f.letter=true;c.give('hsStamp')
     c.log('A round bone like a button rolls out across the counter. With it a little square of gummed paper, good for journeys from the ten survey stations back to the Cutting. In the envelope you find a line of writing.\n\nI have found good work holding up a star. I can spare this much.')
   })

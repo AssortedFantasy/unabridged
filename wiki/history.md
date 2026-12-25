@@ -39,6 +39,8 @@ Record all twenty sections to finish **Twenty Windows**. Take it and one ink to 
 
 **Parcel office.** Route hot mail to the park, fish to the office, sleepers to the infirmary and letters to the platform. Release the trains to burn the warrants. To preserve the letters, expand the office and send hot mail there, fish to the platform and letters to the park. Dispatch fixes the outcome. Record all four sections or read the ledger before dispatch to call Tan by name in the park.
 
+**Hospital train.** To save Elsel’s patient without a gem or lens, expand the office with iron. Send hot mail to the park, fish to the infirmary, sleepers to the office and letters to the platform. After dispatch, use the fish ambassadors’ glass boots to repair the eyes in the infirmary. If you preserved the warrants instead, bring one ore to restart the engine on the broken platform. Once both the hospital and engine are ready, see the doll home from the platform. The train then runs both ways between the Meridian and the broken platform.
+
 **City in a pot.** At the south sluice send seven east and five west. At the ovens send one to the mills and two to the harbour. At the mills send three to the harbour. Release the flood at the harbour for a hard Queen. For a soft Queen, instead send two to the harbour twice from the ovens and one through the mill bypass. The fourth section or a loaf for the miller reveals it. Safe release fixes her shape. Failed tests leave the gates as set.
 
 **Dogs of Gann.** Gather six scents across the four districts. Use milk, fur, fennel for the households. Use blood, smoke, fennel for the wounded. Use fur, fish, fennel for the dogs. Present each pass at the north gate. Watch Hare in the west to arrange a separate peace by hound or forgery. A signed river treaty gives the households a shortcut. Leading the herd through the gorge gives the wounded one too.
@@ -51,7 +53,7 @@ Exclusive rights can supply extra services in town. Meet the interpreters at the
 
 ### The lost minute
 
-Finish the five crises and publish your account with Tan. At the Meridian, read the next day’s post for a **Little bone stamp** that brings you back from all ten survey stations.
+Finish the five crises and publish your account with Tan. At the Meridian, read the post from 08:00 the following day for a **Little bone stamp** that brings you back from all ten survey stations. You can wait there for the post or collect it later.
 
 One street plan welcomes every household and qualifies for a charter.
 

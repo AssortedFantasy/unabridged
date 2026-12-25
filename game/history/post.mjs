@@ -11,7 +11,7 @@ const loads=[
     'Letters addressed in a hand you have seen on notices of execution. Vea touches one with her pencil. Its edge glows red. “If the last king gets these back he’ll know who escaped.”']
 ]
 const names=['office','infirmary','platform','park']
-const moves=['into the sorting cubbies','through the surgery door','straight into the firebox','down the park railings']
+const moves=['into the sorting hall','through the surgery door','under the platform roof','through the park gates']
 const first=[2,2,2,1]
 function spaces(f,q) {
   let n=first[q]+(f.extra&bit(q)?1:0)
@@ -23,12 +23,16 @@ const spaceLine=f=>names.map((n,q)=>n+' '+spaces(f,q)).join(' · ')
 
 export function postScene(c,q) {
   const f=c.f,n=total(f)
-  const here=loads.filter((_,i)=>f.post[i]===q).map(row=>row[0])
+  const here=loads.filter((_,i)=>f.post[i]===q&&(!f.sent||i!==3)).map(row=>row[0])
   let text=(here.length?'Here · '+here.join(', ')+'. ':'')
   if(!f.sent) {
     text+='The minute stretches as long as a railway line. At the parcel office route all four arrivals without overfilling a station. Spare berths · '+spaceLine(f)+'.'
     if(q===0)text+='\n'+(n===4?'Vea stands ready to dispatch.':loads[f.cargo][0]+' · '+loads[f.cargo][1]+'. '+loads[f.cargo][3])
   } else text+='You can hear the little bell that means the line is clear. The air has started moving again.'
+  if(q===1&&built(f,0,1))text+=f.returnTrain?' Elsel has a postcard propped against the surgical lamp. A row of ash trees.':' A doll in a travelling suit sits up in bed. On her lap lies a ticket for the returning engine on the broken platform.'
+  if(q===2&&f.sent)text+=f.returnTrain?' The headboard reads MERIDIAN. Someone has put a small step under the first carriage door.':
+    !built(f,0,2)?' One tooth missing from the reversing gear. A lump of ore would do it.':
+    built(f,0,1)?' Elsel stands at the barrier with a very small passenger.':' The returning engine is ready. Elsel is still trying to get a patient fit to travel at the infirmary.'
   if(q===3&&!f.boy)text+=' From under the bridge comes the sound of an occasional sob being stifled.'
   return text
 }
@@ -113,4 +117,14 @@ export function post(c,q,a) {
     c.log('The engine leaps backwards out of its bed. Deep in the fire you see the slow stirring of a very large foot.')
     legacy(c,0,2)
   },2,'Repair','',{ore:1})
+  if(q===2&&f.sent&&built(f,0,1)&&built(f,0,2)){
+    if(!f.returnTrain)a('firstTrain','See the doll home','Ride to the Meridian. Open a permanent return service to this platform.',()=>{
+      f.returnTrain=true
+      c.mark('passage','Opened the returning line for Elsel’s patients')
+      c.log('Elsel hands you the doll through the window. “You have to tell her when it’s her stop.”\n\nThe stations go by too fast to read. Then you feel a stir inside your fist. Ash trees. You pull the cord. On the platform an old woman has got out of her chair.\n\n“You were only going in for your eyes,” she says. “I’ve been so long without you.” The doll sets one foot on the step and reaches up for your hand.')
+      c.move('clock')
+      c.log('The guard calls the Meridian. They’ll keep the line open for the hospital.')
+    },1,'The returning engine')
+    else a('ride','Take the returning train to the Meridian','The hospital service runs both ways.',()=>{c.move('clock');c.log('A carriage full of freshly mended passengers. One has a new painted smile.')},1,'The returning engine')
+  }
 }

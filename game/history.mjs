@@ -1,6 +1,8 @@
 // The Cutting, east of the Meridian. See history/layers.mjs for the strata.
 // Deeds: history:book, dated, minute, boy, warrants, tide, gate, hound,
 // treaty, both, calf, five, report, charter, guests, map, last.
+// history:passage opens the hospital service clock ↔ hs0S. The report
+// sets f.postDue to the next morning at eight on the ordinary clock.
 // Civic exports: hsBook, hsClay/hsShard, hsCaptain, hsCollar, hsFlute,
 // hsStone, hsTrowel, hsStamp, hsMap, hsMinute.
 // The interpreters’ names travel from sky to water. Tracing them sets
@@ -103,12 +105,14 @@ export default {
     const f=c.f
     if(!f.hired)return
     const twins=f.name&&!f.paint?'Trace the interpreters’ names on the Low Harbour steps in the city in a pot.':''
-    if(f.last)return [!f.letter?'At the Meridian, check for mail from Tan’s hand.':'',twins].filter(Boolean).join(' ')
+    const mail=f.report&&!f.letter?'Tan’s post at the Meridian · '+(c.hour<f.postDue?'due in '+(f.postDue-c.hour)+'h.':'ready.'):''
+    if(f.last)return [mail,twins].filter(Boolean).join(' ')
     const waiting=layers.filter((_,i)=>i<f.open&&!(f.finished&bit(i))).map(l=>l.name)
     const text=['The Cutting at the Meridian · '+f.open+'/5 layers dated.']
     if(f.open<5)text.push('Record three sections of '+layers[f.open].soil.toLowerCase()+' and interpret them.')
     if(waiting.length)text.push('Living layers still in crisis · '+waiting.join(', ')+'.')
     if(twins)text.push(twins)
+    if(mail)text.push(mail)
     if(f.works.some(Boolean)&&!f.charter)text.push('On the stair raise four streets, attract three households and sign a town charter.')
     if(f.finished===31)text.push(!f.report?'Give Tan the account of the Reversal.':f.settled!==31?'Bring all five households to the unbuilt town.':f.charter?'Open the last parcel in the square.':'')
     return text.join(' ')

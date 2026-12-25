@@ -12,6 +12,21 @@ const city=h('report town street2 raise2 rubbing square invite0 invite1 invite2 
 
 export const tests=[
   {
+    name:'Glass boots and a ticket home',
+    steps:[travel.slice(0,2),'buy:iron',travel.slice(2),dates[0],h('expand0 route3 route1 route0 route2 send walk1 eyes walk2 firstTrain hospital ride')],
+    check:c=>c.at==='clock'&&c.done('history:passage')&&c.done('history:warrants')&&c.f.works[0]===7
+  },
+  {
+    name:'Fish under cover while the warrants survive',
+    steps:[travel.slice(0,2),'buy:iron','go:pass','go:mine','ore',travel.slice(2),dates[0],h('expand0 route0 route2 route1 route3 send walk2 wheels')],
+    check:c=>!c.done('history:warrants')&&c.f.works[0]===13&&c.has('ink',3)&&c.count('ore')===1
+  },
+  {
+    name:'Mail arrives after the report',
+    steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],treaty,dates[4],herd,h('report'),'go:clock',h('waitPost post')],
+    check:c=>c.has('hsStamp')&&c.hour===c.f.postDue+1
+  },
+  {
     name:'A charter fed by the Stone fishery',
     steps:[travel,dates[0],trains,dates[1],sluices,dates[2],dogs,dates[3],
       h('say0 walk1 say1 say2 walk3 seal siblings names out page1 enter paint out town street3 raise3 square invite0 invite1 invite2 charter')],
