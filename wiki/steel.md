@@ -24,6 +24,8 @@ The fight runs along seven spaces. You act first. The foe then tries the announc
 
 Driving a foe against the boundary deals three extra harm. Cover on the ground weakens shots. Mud slows movement. Briars cut, ice dazes a body thrown across it and a rune gives spark or hurts an enemy. A soaking conducts lightning and enables freezing. Rain weakens fire, wind and fog hinder archery. Old enemies vary by region, day, weather, night, your deeds and the factions chasing you.
 
+On the Windward Steps, the Deer of the first snow casts **Hoarfrost** at the space you stand on. Move before it lands to avoid the damage and pin. The ice stays behind.
+
 Your own health is real. If you fall, look for a debtor in your colours where you died. The double resists the school you used. Break its face or fight with a different weapon. A second death at its hands makes it stronger. A death somewhere else moves the grave.
 
 ## Mastery

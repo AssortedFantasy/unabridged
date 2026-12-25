@@ -32,6 +32,7 @@ export const arts={
   steam:make('Scald',3,0,3,1,{spell:true,fire:1,push:1}),
   brand:make('Breath of fire',3,0,4,1,{spell:true,fire:1,burn:2}),
   bolt:make('Forked bolt',3,0,6,1,{spell:true,storm:1}),
+  rime:make('Hoarfrost',3,0,6,1,{spell:true,rime:true,pin:2}),
   drink:make('Drink blood',2,1,2,-1,{spell:true,drain:4}),
   curse:make('Hollow word',2,0,5,-1,{spell:true,drainMana:3,weak:2}),
   heal:make('Mend',3,0,0,0,{spell:true,heal:6}),
@@ -112,7 +113,7 @@ export function tell(b){
   const a=arts[b.intent],s=steps(b,a),block=thwarted(b,a)
   if(block) return a.name+' · '+block
   return [a.name,s>0?'advance '+s:s<0?'retreat '+(-s):'',a.reach?'hit at '+(a.min||1)+'–'+a.reach+' for '+raw(b,a):'',
-    a.parry?'counter close hits':'',a.block?'guard '+a.block:'',a.heal?'heal '+a.heal:'',
+    a.rime?'ices your starting space, move to dodge':'',a.parry?'counter close hits':'',a.block?'guard '+a.block:'',a.heal?'heal '+a.heal:'',
     ...['poison','bleed','burn','pin','weak','blind','drain','drainMana','pull','push','guardBreak'].filter(k=>a[k]).map(k=>({drainMana:'drain spark',guardBreak:'break cover'}[k]||k)+' '+a[k])
   ].filter(Boolean).join(', ')
 }

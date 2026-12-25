@@ -24,6 +24,8 @@ export default [
   ].map(([k,id,turns])=>({name:'first field credit · '+k,steps:[join,lesson(k,'steel'+id),play('look findrat fight '+turns+' kill')],check:c=>c.f.practised[k]===4})),
   {name:'green rat',steps:[join,'wear:knife','go:green',rat],check:c=>c.f.wins===1&&c.has('steelFur')},
   {name:'first bow proof',steps:[trained,play('look findrat fight anatomy target1 actbow3 kill')],check:c=>c.f.proofs.bow.feat},
+  {name:'step out of hoarfrost',steps:[join,play('go:green go:market go:pass go:high look findstag fight actstep')],check:c=>c.hp===20&&c.f.bout.ground[1]==='frost'&&!c.f.bout.self.pin},
+  {name:'cut the velvet',steps:[trained,play('go:market go:pass go:high look findstag fight anatomy target3 actbow3 actfocus actbow3 actfocus actbow3 kill')],check:c=>c.hp===20&&c.has('steelAntler')},
   {name:'the dead on the road',steps:[join,play('go:green go:woods look findpig fight actrest actrest actrest')],check:c=>c.f.grave.at==='woods'&&c.at==='inn'&&!c.f.bout},
   {name:'recover a grave',steps:[join,play('go:green go:woods look findpig fight actrest actrest actrest rest go:green go:steelPost'),lesson('bow','steelBow'),
     play('go:woods look findrevenant fight anatomy target2 actbow3 actbow2 gear actcoal actaway actbow2 actbow0 actbow2 actbow0 kill')],check:c=>c.has('steelWake')&&c.done('steel:return')&&!c.f.grave},

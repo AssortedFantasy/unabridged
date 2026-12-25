@@ -233,11 +233,16 @@ function applyAttack(b,p,m,a,mode){
   }
   b.main=n
 }
-function enemyTurn(b,p,m,a,key){
+function enemyTurn(b,p,m,a,key,origin){
   b.wind=clamp(b.wind-a.cost+(a.recover||0)+1)
   const block=thwarted(b,a)
   b.countered=false
   if(block){log(b,'Enemy '+block+'.');return}
+  if(a.rime){
+    b.ground[origin]='frost'
+    if(b.you!==origin){log(b,'A shell of ice closes round the print of your boot.');return}
+    log(b,'Snow pours from the antlers and sets hard underfoot.')
+  }
   if(a.clean) for(const k of ['poison','burn','bleed']) delete b.foe[k]
   if(a.heal) b.hp=Math.min(b.max,b.hp+a.heal)
   const go=steps(b,a)
@@ -375,7 +380,7 @@ export function resolve(src,p,key,m,mode){
   const dragged=m.pull&&Math.abs(src.them-b.them)>=2
   if(m.back) move(b,p,'you',-dir(b)*m.back)
   if(!b.hp||b.nerve<=0) log(b,b.hp?'The enemy gives ground and yields.':'The enemy goes down.')
-  else enemyTurn(b,p,m,a,key)
+  else enemyTurn(b,p,m,a,key,old)
   if(b.boss&&!b.risen&&b.hp>0&&b.nerve>0&&b.hp*2<=b.max){
     const [name,effect,act]=phases[b.id]
     b.risen=true
