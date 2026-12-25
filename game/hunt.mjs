@@ -8,9 +8,13 @@ import {traits,begin,fightScene,fight} from './hunt/fight.mjs'
 import {lead,hearing,office,roadside,claimant,weaken,verdict,returned} from './hunt/ule.mjs'
 import {tests} from './hunt/routes.mjs'
 import {enrich,goods,bench,pattern,forecast} from './hunt/field.mjs'
+import {campID,campPlace,campScene,passageBoard,trackLead} from './hunt/passage.mjs'
+import {rangeGoods} from './hunt/range.mjs'
+import {advance} from './hunt/bands.mjs'
 
 const lodge='huntLodge'
 const places={
+  [campID]:campPlace,
   [lodge]:{name:'The Long Kennel',links:['pass'],
     desc:'Wet wool, black tea and five enormous fireplaces. An old woman with a boar spear is shoeing a three-legged dog. Over the lintel someone has written “Bring the other hunters home.”'}
 }
@@ -56,6 +60,7 @@ function page(c) {
 }
 function scene(c) {
   const f=c.f,h=f.h
+  if(c.at===campID)return campScene(c,f.passage)
   if(c.at===lodge)return camp(c)+'\n\n'+page(c)
   if(!h||c.at!==field(h).place)return claimant(c)
   if(h.phase==='fight')return fightScene(c)
@@ -195,14 +200,20 @@ function house(c,add) {
   if(f.page!=='home')open('home','Back to Ulla','home')
 }
 export default {
-  id:'hunt',title:'The Long Kennel',needs:['atlas'],places,items:{...stockItems,...goods},enrich,
+  id:'hunt',title:'The Long Kennel',needs:['atlas'],places,items:{...stockItems,...goods,...rangeGoods},enrich,
   guide:{at:'pass',text:'Take live or lethal writs at the Long Kennel, forge kit from your share and manage six hunting ranges.'},
   init:()=>({page:'home',land:'Fold',writ:'',weapon:'spear',weapons:{spear:1},coat:'bare',coats:['bare'],pack:'kit',meal:'cold',
     records:{},stocks:{},rangers:{},h:null,season:0,wins:0,pact:'',veteran:false,
-    end:'',joined:false,dossier:{},met:[]}),
+    end:'',joined:false,dossier:{},met:[],passage:null}),
   scene,
-  actions(c,add){if(c.at===lodge)house(c,add);else if(c.f.h)out(c,add);else roadside(c,add)},
+  actions(c,add){
+    if(c.at===lodge)house(c,add)
+    else if(c.f.h)out(c,add)
+    else roadside(c,add)
+    passageBoard(c,add)
+  },
   tick(c,from,to){
+    advance(c,to)
     const h=c.f.h
     if(!h)return
     if(c.at!==field(h).place){c.f.h=null;return}
@@ -212,7 +223,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.h)return beasts[f.h.id].name+' · '+({trail:'Follow tracks and feeding signs.',fight:'Read both parts for capture, or strike to kill.',take:'Choose the guild share.'})[f.h.phase]
-    if(f.wins)return lead(c)
+    return [f.wins&&lead(c),trackLead(c,f.passage)].filter(Boolean).join(' ')||undefined
   },
   tests
 }

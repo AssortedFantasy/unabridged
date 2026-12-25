@@ -6,6 +6,11 @@ const fromHouse=['hunt:board','hunt:rangeFold']
 const track=id=>['hunt:writ'+id,'hunt:start',tracks]
 const sow=[track('sow'),'hunt:blind','hunt:open1','hunt:strike0','hunt:strike0','hunt:butcher']
 const walk=(...actions)=>actions.map(id=>'hunt:'+id)
+const travel=c=>{
+  const p=c.f.passage,b=p.bands[0],end=p.returning?'pass':'steppe'
+  return b.at===end?'rest':'hunt:follow0'
+}
+const survey=i=>[walk('study'+i,'look0'),c=>'hunt:answer'+c.f.passage.bands[i].issue.sign]
 function dodge(c) {
   const h=c.f.h,b=beasts[h.id],m=b.moves[h.beat%b.moves.length]
   const safe=[0,1,2].filter(i=>!m.zones.includes(i)&&!(b.trait==='choir'&&i===1))
@@ -29,6 +34,12 @@ const inquiry=[
   'go:high','go:pass','go:huntLodge','rest',walk('founder','start'),tracks,walk('open2'),Array(5).fill(dodge),walk('cradle','endcommon')
 ]
 export const tests=[
+  {name:'There and back along the white road',steps:[toLodge,'hunt:joinroad',survey(0),Array(17).fill(travel),'hunt:again',
+      survey(0),Array(17).fill(travel),walk('route','paid','out')],
+    check:c=>c.done('hunt:ringroad')&&c.at==='pass'&&!c.f.passage.active&&c.f.passage.sites.steppe.watches===1},
+  {name:'A fork, a watch and a yard',steps:[toLodge,'hunt:joinroad',survey(1),
+    walk('course','steerhigh','ground','neighbour','hire','ground','habitat','projectmat','crew','ground','follow1','out')],
+    check:c=>c.at==='high'&&c.has('huntRound')&&c.f.passage.sites.pass.habitat},
   {name:'A portable blind',steps:[toLodge,fromHouse,sow,'go:pass','go:market','buy:wood','go:pass','go:huntLodge',
     walk('home','outfit','patternhuntFolded','stitchwood'),'wear:huntFolded'],
     check:c=>c.wears('huntFolded')&&c.trait('stealth')>=2},
