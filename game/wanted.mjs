@@ -12,6 +12,7 @@ import {freight,freightScene,arrive} from './wanted/freight.mjs'
 import {hunt,huntScene,lead,lose} from './wanted/hunt.mjs'
 import {ring,ringScene,payroll} from './wanted/ring.mjs'
 import {police,patrolScene} from './wanted/patrol.mjs'
+import {redirect,redirectScene,leadDouble,timeDouble,doubleAfter} from './wanted/double.mjs'
 import {items} from './wanted/items.mjs'
 import tests from './wanted/tests.mjs'
 const title='The Hue and Cry'
@@ -59,13 +60,13 @@ function scene(c){
     if(f.cases.length||f.loads.length||f.escort)return status(c)
     return
   }
-  const more=caseScene(c)||freightScene(c)||ringScene(c)||huntScene(c)||patrolScene(c)||
+  const more=redirectScene(c)||caseScene(c)||freightScene(c)||ringScene(c)||huntScene(c)||patrolScene(c)||
     (f.page==='cover'?checkScene(c):f.page==='map'?wards.map((w,i)=>{
       const posts=beat(i,f.now)
       return w.name+' · seat '+place(c,w.seat)+' · heat '+f.heat[i]+' · trust '+f.trust[i]+' · posted '+reward(f,i)+' coin. '+w.posts.map(k=>place(c,k)+(posts.includes(k)?' *':'')).join(', ')+'.'
     }).join('\n\n')+'\n\n* Watch posts. Next change in '+(4-f.now%4)+'h.':
     f.page==='home'?'Roll day '+(Math.floor(f.now/24)+1)+', '+f.now%24+'h · watch at '+beat(here(c),f.now).map(k=>place(c,k)).join(' and ')+'. '+lead(c):'')
-  return [status(c),more].filter(Boolean).join('\n\n')
+  return [status(c),leadDouble(c),more].filter(Boolean).join('\n\n')
 }
 function actions(c,add){
   const f=c.f
@@ -94,7 +95,7 @@ function actions(c,add){
     if(f.page==='cover')cover(c,add)
     if(f.page==='hunt')hunt(c,add)
     if(f.page==='badge')police(c,add)
-    freight(c,add);ring(c,add)
+    redirect(c,add);freight(c,add);ring(c,add)
     tab(c,add,'home','Back to the roll','','Close')
   }
   add('close','Close the book',{group:'Close',hours:0},()=>{
@@ -107,7 +108,7 @@ function journal(c){
   if(!f.active)return
   const x=selected(c)
   const line=[x?'Selected · '+x.title+' at '+place(c,x.site)+'. '+(x.due>f.now?'Posts locally in '+(x.due-f.now)+'h.':'Try '+place(c,wards[x.ward].seat)+' or the Last Court.'):'',
-    lead(c),f.job?'Payroll coach at '+place(c,payroll(f))+'.':'',f.ends.box&&!f.ends.fate?'Divide the payroll in the Tallow House.':'',
+    lead(c),leadDouble(c),f.job?'Payroll coach at '+place(c,payroll(f))+'.':'',f.ends.box&&!f.ends.fate?'Divide the payroll in the Tallow House.':'',
     f.patrol?'Report at '+place(c,f.patrol.site)+'.':'',f.loads.length?'Deliver to '+[...new Set(f.loads.map(x=>wards[x.dest].name))].join(', ')+'.':'']
   return line.filter(Boolean).join(' ')||'Common roll active. Open the local roll at public stations to work or suspend it.'
 }
@@ -120,19 +121,19 @@ function tick(c,from,to){
   if(decay)for(const [i] of wards.entries())risk(f,i,-decay)
   const posted=f.cases.filter(x=>x.due>prev&&x.due<=f.now)
   if(posted.length)c.log('Posted on the common roll · '+posted.map(x=>x.title).join(', ')+'.')
-  arrive(c)
+  timeDouble(c,prev);arrive(c)
 }
 function after(c,a,before){
   const f=c.f
   if(!f.active||!before.flags.wanted.active)return
   if(f.chase&&(before.at!==c.at||a.hours||f.page!=='hunt'))lose(c)
-  external(c,a,before)
+  external(c,a,before);doubleAfter(c,a,before)
   if(c.at===before.at)return
   f.page=''
   if(here(c)>=0)cross(c,hub(c))
 }
 export default {
-  id:'wanted',title,needs:['gaol','heist','spy'],
+  id:'wanted',title,needs:['gaol','heist','spy','disgrace'],
   guide:{at:'market',text:'At the Six Courts Office, opt into a shared warrant roll. Pursue fugitives, carry contraband and buy your way into the fire clubs.'},
   places:{wantedRoom:{name:'Six Courts Office',links:['market'],desc:'An old curtain warehouse three steps down from the cloth stalls. Six small windows in a row and behind each a man on horseback, seen from the waist up. Anyone can come in to see what the neighbours have been doing.'}},
   items,init:initial,actions,scene,journal,tick,after,modify,

@@ -4,7 +4,14 @@ const test=(name,s,check)=>({name,steps:[route,moves(s)],check})
 const payroll='@market !buy:wood !buy:oil viewhome viewstreet brigade viewcrew runbox bench @quay viewhome viewcrew grease @free viewhome viewcrew ticket @court viewhome viewcrew unlock'
 const chase='viewhunt hunt0 @market viewhome viewhunt waitfor run pace0 pace1 pace2 pace3 handcuff'
 const first='hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell'.split(' ').map(k=>'heist:'+k)
+const falseName='!path:past !path:pastcell @market !disgrace:openhere !disgrace:alias !disgrace:pastwidow !disgrace:scribe viewhome viewstreet threat viewhome viewcases writ1 viewalias blamemarket'
 export default [
+  test('frozen face',falseName+' viewhome pause !rest !rest sign',c=>!!c.f.cast&&c.f.now<c.f.cast.until),
+  test('fleeing rival',falseName+' !rest !rest spend @green @market viewhome viewcases sellname',c=>!c.f.rival&&c.f.cases.length===0),
+  test('another life','!path:past !path:pastchart viewstreet dip !path:trainguile !path:takepalm !disgrace:openhere !disgrace:inspect !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft',c=>c.has('disXwantedRoom')&&!c.state.flags.disgrace.heard),
+  test('two faces',falseName+' split',c=>c.done('wanted:mirror')&&c.f.cover===3&&!c.f.cast),
+  test('rival',falseName+' van spend viewcases strike',c=>!c.f.rival&&c.has('disXmarket')),
+  test('wrong self',falseName+' van @quay @free @court @gaolSteps !gaol:spy !gaol:toWash !gaol:inside !gaol:import !gaol:spoon !gaol:close !gaol:cut !gaol:inside !gaol:corrupt !gaol:silver !gaol:hide !gaol:close !gaol:cart',c=>c.done('wanted:two')&&c.has('disXmarket')),
   test('dispatch','@market !buy:salt !buy:cloth viewhome viewhouses lease rider @quay @free viewhome viewhouses lease @quay @market viewhome viewtrade pack1 wrapsalt viewtrade line viewhome viewhouses send !rest',c=>c.done('wanted:runner')&&!c.f.remote.length),
   test('evidence','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor promise @market viewhome viewhunt truth',c=>c.f.outcomes[0]==='trial'),
   test('rackets','viewstreet threat @market @quay @free viewhome viewstreet threat @court viewhome viewstreet threat',c=>c.done('wanted:outlaw')&&c.done('wanted:fire')),

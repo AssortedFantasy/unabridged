@@ -55,6 +55,14 @@ Sworn prisoners travel openly. Deliver them at the issuing seat or the Last Cour
 
 ## Spoilers
 
+### A second self
+
+With a clerk’s past or an active Guile calling, introduce yourself under a better name in [Good company](disgrace.md). Get someone’s personal possession and unequip it. Select a writ, put it on somebody else and choose whose prize to spend. The watch leaves you alone on this charge for twelve active hours.
+
+Meet the double at the issuing seat in time. Get the trophy back or hire them to cover three inspections. Either way the charge returns. If you wait too long, the charge comes back with two extra points against you and the double goes to the Hundredweight. An escape from inside brings them out, restores the trophy, grants two passes and turns them into a defence witness. Clearing the writ also frees them, but they keep the prize.
+
+Selling the second likeness closes the writ and sets a rival loose. On your next arrival at that seat they can cost two additional coin and two heat. Confront them through Writs and witnesses. You can sell them your name or take the trophy back.
+
 ### A first case or a first pursuit
 
 In the Six Courts Office a novice can lift bread from the school porter. If reported, select the complaint, survey the scene, take the deposition and prepare a brief. The office counts as Cloth Market for all three. Six defence points beat a fresh petty theft charge.
