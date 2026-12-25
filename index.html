@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unabridged</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" width="30" height="30" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 4q7-1 13 4 5-5 13-4v21q-7-1-13 3-5-4-13-3zM16 8v20M7 10l5 1m-5 4 5 1m-5 4 5 1m8-10 5-1m-5 6 5-1m-5 6 5-1"/></svg>
+        Unabridged
+      </div>
+      <nav><button id="undo" disabled>Undo</button><button id="saves">Saves</button><button id="help">Help</button></nav>
+    </div>
+  </header>
+  <section id="status" aria-label="Character and time"></section>
+  <div id="error" role="alert"></div>
+  <main>
+    <article>
+      <div id="scene" aria-live="polite" aria-atomic="true">
+        <p>Opening the book…</p>
+        <noscript>Enable JavaScript to play.</noscript>
+      </div>
+      <div id="choices"></div>
+    </article>
+    <aside>
+      <section id="roads"></section>
+      <nav id="tabs" aria-label="Field book"></nav>
+      <section id="panel"></section>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialogbar"><h2 id="dialog-title"></h2><button id="close">Close</button></div><div id="content"></div></dialog>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
