@@ -1,4 +1,5 @@
 import {people,homes} from './people.mjs'
+import {doorstep,correction} from './recognition.mjs'
 import {diagnosis,indexOf,readings,openCase,observe,hand,turns,ribbon,shift,goal,route,layOut,toolsFor} from './signs.mjs'
 
 export const place=i=>i===5?'Mere’s door':homes[i].short
@@ -60,6 +61,7 @@ function visit(c,add,i,h,p) {
   add('call','Call on '+p.name,{group:'Rounds',hint:p.title+'. Travel away at any point and resume on return.'},()=>{
     h.active=openCase(c,p)
     c.log((prior?people[i][h.files.length-1].options[prior.path][2]+'\n\n':'')+p.arrival)
+    doorstep(c,h.active,i)
   })
 }
 function listen(c,add,i,h,p,q) {
@@ -121,6 +123,7 @@ function weave(c,add,i,h,p,q) {
     c.log(p.options[q.plan][1]+'\n\nLeave a little time for the new arrangement to settle. Come back in eight hours or more.')
   })
   if (!done) {
+    correction(c,add,q,i,goal(p,q),ribbon)
     if (left) for (const m of toolsFor(q)) {
       add(m,turns[m][0],{group,hours:0,hint:ribbon(shift(q.strip,m))},()=>{
         q.history.push(q.strip)
@@ -167,7 +170,7 @@ function weave(c,add,i,h,p,q) {
     q.moves=0
     q.assist=''
     q.borrowed=false
-    q.extra=0
+    q.extra=Number(Boolean(q.neighbour))
     q.hint=''
     c.log('“Before we fasten this, let’s take another look.”')
   })
@@ -178,7 +181,7 @@ function report(c,i,h,p,q,record) {
   h.files.push({path:q.plan,record,clean:q.fast})
   h.active=null
   c.xp(quiet?'heart':'lore',2)
-  grant(f,identified?4:quiet?(f.petitions[4]===0?2:1):2)
+  grant(f,identified?(q.donor?7:4):quiet?(f.petitions[4]===0?2:1):2)
   f.study+=(identified?1:quiet?0:2+Number(Boolean(f.outreach[3])))+q.plan
   goodwill(h,quiet?2:1)
   ease(f,i,2-q.plan)
@@ -213,7 +216,7 @@ function follow(c,add,i,h,p,q) {
     const group='Review and close the case'
     add('private','Leave the account with the family',{group,hint:'4 coin, '+(c.f.petitions[4]===0?'2 funds':'1 fund')+', 2 trust. No shared notes.'},()=>report(c,i,h,p,q,'private'))
     add('sketch','File an unnamed pattern',{group,hint:'4 coin, 2 funds, 1 trust and '+(c.f.outreach[3]?3:2)+' study leaves.'},()=>report(c,i,h,p,q,'sketch'))
-    if (p.privacy==='open') add('named','Co-sign public testimony',{group,hint:'7 coin, 4 fund, 1 trust and 1 study leaf. Names remain visible in the register.'},()=>report(c,i,h,p,q,'named'))
+    if (p.privacy==='open') add('named','Co-sign public testimony',{group,hint:'7 coin, '+(q.donor?7:4)+' funds, 1 trust and 1 study leaf. Names remain visible in the register.'},()=>report(c,i,h,p,q,'named'))
   }
 }
 

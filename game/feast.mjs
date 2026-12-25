@@ -7,6 +7,7 @@
 // feastHall takes five work crews (four core:work… and kin:rounds).
 // All five unlock feast:crew and the wearable feastCup.
 import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,taste} from './feast/workers.mjs'
+import {arrival,expectation,payStory,richService,titleScene} from './feast/reputation.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
   [hatch]:hall,
@@ -149,7 +150,7 @@ const guests=[
    '“It cost me a province to have hot grapes at breakfast. I think the people there are rather happier now.”',
    '“Nobody ever brought me an end piece when I was queen. Look at this.” She holds the last dark scrap up to the light.'],
 ]
-const order=(f,i)=>recipe(guests[i][1][f.calls[i]%2])
+const order=(f,i)=>recipe(f.special&&f.guest===i?f.special[0]:guests[i][1][f.calls[i]%2])
 const guestName=i=>guests[i][0]
 const regulars=f=>f.calls.filter(n=>n>=2).length
 const rooms=['The apple loft','The washhouse','The room behind the clock']
@@ -164,7 +165,8 @@ function judge(f,p) {
   const target=order(f,f.guest).v
   const gap=distance(p.v,target)
   const bonus=(p.key?3:0)+(p.input.length===3?3:0)+(p.input.some(id=>!food[id][2])?4:0)
-  const pay=(gap===0?14:gap===1?10:gap===2?7:3)+bonus
+  const big=f.big&&gap===0&&p.input.length===3?6:0
+  const pay=((gap===0?14:gap===1?10:gap===2?7:3)+bonus+big)*(f.band?2:1)+(f.cups?4:0)
   const note=gap===0?'Perfect':gap===1?'Close':gap===2?'Fair':'Wide of the mark'
   return {gap,pay,note}
 }
@@ -175,6 +177,10 @@ function score(f,p) {
 }
 function serve(c,p) {
   const f=c.f,i=f.guest,g=guests[i],result=judge(f,p),n=f.calls[i]
+  const wanted=order(f,i),r=f.special,show=f.band>0
+  if (f.band) f.band--
+  if (f.cups) f.cups--
+  f.special=null
   f.guest=-1
   f.plate=null
   f.meals++
@@ -182,7 +188,7 @@ function serve(c,p) {
   c.xp(result.gap?'craft':'heart',result.gap?1:3)
   c.log(g[0]+' pays '+result.pay+' coin for '+p.name+'. '+result.note+'.')
   if (result.gap>1) {
-    const delta=order(f,i).v.map((x,j)=>x-p.v[j])
+    const delta=wanted.v.map((x,j)=>x-p.v[j])
     c.log('“Next time, try it with '+delta.map((d,j)=>d?(d>0?'more ':'less ')+['sugar','acid','depth'][j]:'').filter(Boolean).join(' and ')+'. I’ll come again.”')
     return
   }
@@ -190,7 +196,8 @@ function serve(c,p) {
   c.mark('first','Served a welcome dinner at the White Apron')
   if (result.gap===0) {
     f.calls[i]++
-    if (n<2) c.log(g[n+5])
+    if (r) payStory(c,r)
+    else if (n<2) c.log(g[n+5])
     else c.log(g[0]+' turns the plate round and round, chasing the last few drops.')
     if (n===1) {
       c.give(g[4],3)
@@ -202,7 +209,7 @@ function serve(c,p) {
       c.log('Eight people sit down at six tables. They have brought you a silver trivet and the entire contents of a very large hat. The children outside are drawing stars on the shutters.')
     }
   } else c.log('One point off. A perfect meal will earn another story.')
-  if (freeBed(f)>=0) {
+  if (freeBed(f)>=0&&!show) {
     f.linger=i
     c.log(g[0]+' would like to stay the night. Offer a bed at the front desk or send them on their way.')
   }
@@ -212,7 +219,7 @@ function lodging(c,add) {
   const f=c.f, group='Rooms'
   if (f.linger>=0) {
     const i=f.linger,g=guests[i],pay=(f.calls[i]>=2?10:5)+3*Number(freeBed(f)<f.sheeted)
-    add('bed','Lodge '+g[0],{group,hours:0,hint:'12 hours · '+pay+' coin. Bring 1 '+g[3]+' before checkout for a tip and supplies.'},()=>{
+    add('bed','Lodge '+g[0],{group,hours:0,disabled:freeBed(f)<0?'Clean a room first.':'',hint:'12 hours · '+pay+' coin. Bring 1 '+g[3]+' before checkout for a tip and supplies.'},()=>{
       const j=freeBed(f)
       f.beds[j]={i,until:c.hour+12,extra:false,pay}
       f.linger=-1
@@ -258,22 +265,30 @@ function reception(c,add) {
     add('sign','Take the inn for a penny',{cost:{coin:1},hint:'Run the kitchen, serve travellers and let rooms. Includes a basket of provisions.'},()=>{
       f.open=true
       for (const k of ['bread','herb','fish',curd,fig,cap,grape]) c.give(k,2)
+      const note=arrival(c)
+      if (note) c.log(note)
       c.log('The keeper, a lean woman called Wick, sets a hot penny on your palm. It burns right through the paper deed. “Good. Now you own the place.” She keeps your cold penny for the road.\n\n“Ask a traveller in, then make them a meal in the Long Kitchen. Get within one point of their tastes and they might stay. Get it exactly right and they’ll tell you a story.”')
     })
     return
   }
   if (f.guest<0 && f.linger<0) guests.forEach((g,i)=>{
     if (f.beds.some(b=>b?.i===i)) return
-    add('seat'+i,'Invite '+g[0]+' · '+g[2],{group:'Dinner guests',hours:0,hint:fitting(f,i)+' · '+profile(order(f,i).v)},()=>{
+    const r=expectation(c,i)
+    add('seat'+i,'Invite '+g[0]+' · '+g[2],{group:'Dinner guests',hours:0,hint:fitting(f,i)+' · '+profile(r?recipe(r[0]).v:order(f,i).v)+(r?' · personal order':'')},()=>{
       f.guest=i
+      f.big=c.done('core:mouth')
+      f.special=r?.slice()||null
+      if (r) c.log(r[2])
       c.log(request(f)+' You have all the time you need. The inn takes no second order until the first is served.')
     })
   })
   if (f.guest>=0) add('leave','Cancel the order',{group:'Dining room',hours:0,hint:'Keep any prepared food.'},()=>{
     f.guest=-1
+    f.special=null
     c.log('You send the traveller to the neighbouring inn with your apologies.')
   })
   lodging(c,add)
+  richService(c,add)
   if (!f.oven && f.renown>=2) add('oven','Build a smoke cupboard',{cost:{coin:14,wood:1},hours:3,hint:'Smoke dishes and use up to three ingredients.'},()=>{
     f.oven=true
     c.log('A yellow leak of light follows the shape of the door. The fire has just enough air to keep it sulking.')
@@ -347,7 +362,7 @@ function kitchen(c,add) {
         })
       }
     }
-    if (parts.length<(f.oven?3:2)) for (const [k,[name,v,price]] of Object.entries(food)) {
+    if (parts.length<(f.oven||c.done('core:mouth')?3:2)) for (const [k,[name,v,price]] of Object.entries(food)) {
       // Optional imports are only exposed if actually present in the pack.
       if (!c.state.bag[k]) continue
       const bin=price?'Pantry':k.startsWith('core')?(['coreBream','coreCure','coreEel','corePerch','coreFlake'].includes(k)?'From the shore':'From the bakehouse'):k.startsWith('feast')?'Field and cellar':'Guest produce'
@@ -569,6 +584,7 @@ function scene(c) {
   if (!f.open) return 'Wick is selling the White Apron. Speak to her in the front room.'
   const ready=f.plate?'Ready · '+f.plate.name+' · '+profile(f.plate.v)+score(f,f.plate):''
   if (c.at===desk) return [
+    titleScene(c),
     f.renown+' renown · '+f.meals+' meals · '+regulars(f)+'/8 regulars · '+f.stays+' stays.',
     request(f)|| (f.linger>=0?guestName(f.linger)+' is waiting by the stairs.':'Two perfect meals for a guest make them a regular.'),
     f.beds.map((b,i)=>rooms[i]+' · '+(!b?'free':b.dirty?'needs cleaning':guestName(b.i)+', '+(b.until-c.hour)+' h left'+(b.extra?', supplied':''))).join('. '),
@@ -578,7 +594,7 @@ function scene(c) {
     crewOrder(f),
     request(f),ready,
     f.linger>=0?guestName(f.linger)+' is waiting at the front desk.':'',
-    f.parts.length?list(f.parts)+' · '+profile(raw(f.parts)):!f.plate?'Combine two ingredients'+(f.oven?' or three':'')+'. Preview the finished tastes before you cook.':'',
+    f.parts.length?list(f.parts)+' · '+profile(raw(f.parts)):!f.plate?'Combine two ingredients'+(f.oven||c.done('core:mouth')?' or three':'')+'. Preview the finished tastes before you cook.':'',
     f.rack?'On the rack · '+f.rack.name:'',
     f.case?evidence(f):'',
     f.spoken&&!f.end&&f.table.length<3?need(f):'',
@@ -629,6 +645,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
+  special:null,big:false,cups:0,band:0,
   groups:[0,0,0,0,0],party:-1,banquets:0,fed:0,sheeted:0,seals:false,
   open:false,guest:-1,linger:-1,calls:guests.map(()=>0),beds:[null],renown:0,meals:0,stays:0,
   laundry:false,oven:false,press:false,shop:false,parts:[],known:[],plate:null,rack:null,
@@ -648,6 +665,17 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  {name:'The innkeeper reserves a room for a waiting guest',steps:[
+    'go:coreBoar','boar:name','boar:seatkiss','boar:meet','go:inn','go:green','boar:ask','boar:labour','go:market',
+    'boar:ask','boar:labour','go:green','go:inn','go:coreBoar','boar:toast','boar:rooms','go:inn',
+    first,up,'feast:short','feast:turn0','feast:bed'],
+    check:c=>c.f.beds[0].i===0&&c.f.linger<0},
+  {name:'Beer from the main with dinner',steps:['go:coreBoar','boar:name','boar:seattun','boar:start','go:inn',
+    'go:green','boar:show','boar:duty','go:market','boar:show','boar:duty','go:quay','boar:show','boar:duty',
+    'go:market','go:green','go:inn','go:coreBoar','boar:cash','go:inn',start,'feast:broach','feast:seat0',k,cook('fire','bread',curd),'feast:serve'],
+    check:c=>c.f.cups===3&&c.f.calls[0]===1},
+  {name:'A singer orders the wedding grapes',steps:['path:past','path:pastcourt',start,'feast:seat0',k,buy('salt'),cook('fire',grape,'salt'),'feast:serve'],check:c=>c.has('coreSheet')&&c.f.calls[0]===1},
+  {name:'Nessa meets an old soldier',steps:['path:past','path:pastsiege',start,'feast:seat0',k,cook('pot','fish',cap),'feast:serve'],check:c=>c.has('coreSteel')&&c.f.calls[0]===1},
   {name:'A long shift and a hot meal',steps:['go:green','go:coreOven','oven:startbread','oven:shape0',Array(4).fill('oven:lip'),'oven:out',
     'go:green','go:vine',up,'feast:sign','go:feastHall','feast:crew0',up,k,cook('fire','coreHare',curd),up,'go:feastHall','feast:feedswap'],
     check:c=>c.f.groups[0]===1&&c.has('coreSteel')&&c.has('coreNail',2)},
@@ -677,4 +705,4 @@ const tests=[
     'feast:seat0',k,cook('fire','bread',curd),'feast:serve',up,'feast:oven',k,down,'feast:start'+cap,'feast:start'+fig,'rest','feast:jar1','rest','feast:jar0',
     k,cook('smoke','fish','feastBrine',curd),'feast:pack'],check:c=>c.has('feastJam',2)&&c.has('feastBrine')&&c.has('feastLunch')&&c.f.known.includes('captain')},
 ]
-export default {id:'feast',title:'The White Apron',guide:{at:'vine',text:'Buy the White Apron for a penny, serve the valley and taste three lost meals.'},places,items,init,scene,actions,journal,tick,tests}
+export default {id:'feast',title:'The White Apron',needs:['path'],guide:{at:'vine',text:'Buy the White Apron for a penny, serve the valley and taste three lost meals.'},places,items,init,scene,actions,journal,tick,tests}

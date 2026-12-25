@@ -34,6 +34,15 @@ const send=c=>{
 }
 const calm=['kin:aid',send,send,send,'kin:ring']
 export const tests=[
+  {name:'The clerk brings an unsealed case',steps:['path:past','path:pastcell','path:trainguile','path:takesalt',
+    start,house(3),'kin:call','kin:listen',test(3),test(3),c=>'kin:say'+c.f.houses[3].active.pool[0],'kin:plan0','kin:fit'],
+    check:c=>c.f.houses[3].active.paidHand&&c.has('coreWax')},
+  {name:'A second Saturday in place of a charter',steps:[start,three,trace,hall,'kin:ring','kin:ring',home,
+    door,visit(5,0,'private'),'kin:return',house(3),visit(3),home,house(4),visit(4),home,
+    hall,'kin:boot','kin:steal','kin:visit0','kin:arm','kin:elbow','kin:visit1','kin:shoo','kin:climb',
+    'kin:ring','kin:ring','kin:down','kin:visit2','kin:oars','kin:foul','kin:visit3',{id:'kin:libel',answer:'A man swallowed the river'},
+    'kin:visit4','kin:want','kin:everyone','kin:finale','kin:climb'],
+    check:c=>c.done('kin:stolen')&&!c.done('kin:charter')&&c.has('kinTable')&&c.f.saturday.headline==='A man swallowed the river'},
   {name:'A fine sheet from Brackenford to Monday',steps:['go:green','spin','spin','go:coreLoft','loom:warpcloth','loom:choose0','loom:throw',
     Array(3).fill(['loom:tip','loom:throw']),'go:green','go:vine','go:orchard','go:kinPost','kin:bag','go:kinStores',
     'kin:readbag2','kin:lash1','go:kinPost',house(2),'kin:handover'],

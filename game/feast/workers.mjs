@@ -5,11 +5,13 @@ export const hatch='feastHall'
 export const hall={name:'The Back Table',links:['feastHouse'],
   desc:'A board laid on two old trestles. Nails in the lower crosspiece for muddy clogs. Under the window someone has kept the space clear so that a person can stretch out on a bench between shifts.'}
 export const localFood={
+  coreBrown:['Croft’s brown ale','112'],
   coreHare:['Hare loaf','212'], coreRusk:['Ship’s biscuit','102'], coreMalt:['Roasted malt','301'],
   coreHoney:['Heather comb','410'], coreEel:['Orr silver eel','104'], corePerch:['Redfin perch','013'],
   coreBream:['Deep bream','203'], coreFlake:['Flower salt','021'], coreCure:['Barrel herring','023'],
 }
 export const localRecipes={
+  stout:['Porkless knuckle','pot',['coreBrown','bread'],'You steep the crust in the beer until it has all the weight and richness of the shank of a hog. An excellent excuse for another drink.'],
   tea:['First light','pot',['coreMalt','coreHoney'],'Beck sets a china saucer upside down on each cup until the last person has sat down. Nobody drinks cold tea this morning.'],
   twins:['The two hares','ice',['coreHare','feastFig'],'A split loaf round a dark fig. Separated at the waist the two halves go hopping off down the table.'],
   woodsmoke:['Winter on the Orr','smoke',['coreEel','coreRusk'],'The crumb soaks up the last of the good dark juices. The whole dish tastes of sitting close to a fire.'],

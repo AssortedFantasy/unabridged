@@ -165,6 +165,7 @@ function advance(c) {
   f.drift=r.result
   if (r.clear&&f.outreach[0]) ease(f,1,1)
   f.turn++
+  if (f.saturday.taken) f.saturday.balance+=4
   f.picnic=false
   f.relief=false
   f.team=[]

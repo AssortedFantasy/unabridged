@@ -4,6 +4,12 @@
 // Deeds kin:reading, :rounds, :home0..4, :families, :book, :bench, :year,
 // :calm, :witness, :door, :mere, :charter, :accord, :seal, :walking, :kin.
 // Continues core:home/post, feast:first/host and feastLunch if available.
+// kinStores accepts core workshop products. kin:doors gives kinStrap.
+// kin:stolen / kin:blaze is exclusive with kin:charter / kin:kin. Both
+// unlock kinTable. The second Saturday consumes its own borrowed hours.
+import {extra,holidayPlace,saturdayState,glimpse,startSaturday,saturdayScene,onSaturday} from './kin/saturday.mjs'
+import {pastSupplies} from './kin/recognition.mjs'
+import {stores,depot,storeScene,storeActions,drop} from './kin/stores.mjs'
 import {homes} from './kin/people.mjs'
 import {newHome,houseScene,houseActions,place,roster,count,aided} from './kin/care.mjs'
 import {district,roundScene,civicActions,officeActions} from './kin/round.mjs'
@@ -11,6 +17,8 @@ import {office,council,archive,search,witness,enquiries,archiveScene,archiveActi
 import {tests} from './kin/replay.mjs'
 
 const places={
+  [extra]:holidayPlace,
+  [stores]:depot,
   [office]:{name:'The Travelling Surgery',links:['orchard',...homes.map(h=>h.id),council],
     desc:'A low building on the runners of a very large sledge. On a nail by the stove hangs a travelling coat. On the desk a brass case stands open, showing four enamel tiles in the shape of leaves.'},
   [council]:{name:'The Round House',links:[],
@@ -22,11 +30,15 @@ homes.forEach((h,i)=>{
   places[h.id]={name:h.name,links:[homes[(i+1)%5].id],desc:h.desc}
 })
 const items={
-  kinWheel:{name:'Wheel of visits',desc:'Travel directly between any two households in the Yearwood without spending an hour.'},
-  kinClasp:{name:'Mere’s road clasp',desc:'Fold the road and return to the Travelling Surgery from any house, the Yearwood or the Round House.'},
-  kinTable:{name:'Board of places',desc:'Return to the travelling supper from Brackenford, the Cantons, Lorn or the great interchanges beyond them. The family will see you fed.'},
+  kinWheel:{name:'Wheel of visits',tags:'tool wood',slot:'offhand',traits:{speed:2},desc:'Travel directly between any two households in the Yearwood without spending an hour.'},
+  kinClasp:{name:'Mere’s road clasp',tags:'brass charm',slot:'charm',traits:{lore:1,spirit:2},desc:'Fold the road and return to the Travelling Surgery from any house, the Yearwood or the Round House.'},
+  kinTable:{name:'Board of places',tags:'wood furnishing',desc:'Return to the travelling supper from Brackenford, the Cantons, Lorn or the great interchanges beyond them. The family will see you fed.'},
+  kinStrap:{name:'Five-door strap',tags:'leather tool',slot:'back',traits:{haul:3,heart:1},desc:'The names of five homes are tooled into the underside. The padded section sits across the shoulder.'},
+  kinFrame:{name:'Casebook frame',tags:'tool paper',slot:'tool',traits:{lore:1,focus:2},desc:'A folded map of the year. Equip for a complete first observation and an extra ribbon move.'},
 }
 const init=()=>({
+  saturday:saturdayState(),
+  load:null,request:-1,outreach:Array(5).fill(''),rack:false,picnic:false,
   open:false,houses:Array.from({length:6},newHome),study:0,manual:'',fund:2,
   team:[],drift:[1,1,1,1,1],turn:0,focus:0,clear:0,streak:0,relief:false,
   letters:[],petitions:[],search:false,dispatches:[],route:[],unlocked:false,
@@ -64,8 +76,10 @@ function scene(c) {
   if (!Object.hasOwn(places,c.at)) return
   const f=c.f
   if (!f.open) return 'The Travelling Surgery needs a family doctor. Call there to take up the travelling bag.'
+  if (c.at===stores) return storeScene(c)
   if (c.at===archive) return archiveScene(c)
-  if (c.at===council) return f.debate?charterScene(f):roundScene(c)
+  if (c.at===council) return f.debate?charterScene(f):[roundScene(c),glimpse(c)].filter(Boolean).join('\n')
+  if (c.at===extra) return saturdayScene(c)
   if (c.at===office) {
     if (!count(f)) return roster(c).join('\n')||'Take the slate path to the Damson School for a first call, or start with any of the five families. You can keep several appointments open at once.'
     return [
@@ -85,11 +99,16 @@ function actions(c,add) {
       f.open=true
       f.focus=c.rand(5)
       c.log('A young clerk in a faded jacket is waiting behind the stove. “Doctor Mere went out on the last day of the year. We’re still on that day, in places. Can you take her round?”\n\nHe lifts out a ribbon with four coloured tiles. “Find the time that’s got loose and the thing carrying it. Put the year in an order the patient can live with. Go back later to see what became of them. Els at the school has been asking for you.”')
+      pastSupplies(c)
     })
     return
   }
   const i=index(c)
-  if (i>=0) houseActions(c,add,i)
+  if (i>=0) {
+    drop(c,add,i)
+    houseActions(c,add,i)
+  }
+  if (c.at===stores) storeActions(c,add)
   if (c.at===office) {
     longView(c,add)
     enquiries(c,add)
@@ -99,8 +118,10 @@ function actions(c,add) {
     })
   }
   if (c.at===archive) archiveActions(c,add)
+  if (c.at===extra) onSaturday(c,add)
   if (c.at===council) {
-    debate(c,add)
+    if (!f.saturday.taken) debate(c,add)
+    startSaturday(c,add)
     if (!f.debate) civicActions(c,add)
   }
   witness(c,add)
@@ -109,18 +130,22 @@ function actions(c,add) {
 
 function journal(c) {
   const f=c.f
-  if (!f.open || f.lastPage) return
+  if (!f.open) return
+  const delivery=f.load?'Take the second bag to '+homes[f.load.i].name+'.':''
+  if (f.lastPage||f.saturday.grand&&!roster(c).length) return delivery
   const clues=roster(c)
+  if (delivery) clues.push(delivery)
   if (!count(f)) clues.push('Take a first call from the Travelling Surgery off the Yearwood. Try the Damson School.')
   else if (!f.search) clues.push('Examine the coat at the Travelling Surgery.')
   else if (!f.unlocked) clues.push(search(f)||'Open the surgery drawer after seeing three houses and ringing the Round House bell twice.')
   else if (!f.houses[5].files.length) clues.push('Attend Doctor Mere through the surgery drawer.')
-  else if (!f.pact) clues.push('Negotiate the charter at the Round House. Need five households seen ('+aided(f)+') and four seasonal turns ('+f.turn+').')
+  else if (f.saturday.taken) clues.push(glimpse(c)+' Enter from the Round House.')
+  else if (!f.pact) clues.push('See the clerk under the table or negotiate a charter at the Round House. A vote needs five households seen ('+aided(f)+') and four seasonal turns ('+f.turn+').')
   else clues.push(count(f)===15?'Hold the travelling supper at the surgery.':'Complete the family books for the travelling supper. '+count(f)+'/15 calls.')
   return clues.join(' ')
 }
 export default {
-  id:'kin',title:'The Travelling Surgery',
+  id:'kin',title:'The Travelling Surgery',needs:['path'],
   guide:{at:'orchard',text:'Take the lost doctor’s bag and visit five families living in the wrong seasons.'},
   places,items,init,scene,actions,journal,tests,
 }
