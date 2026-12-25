@@ -145,7 +145,7 @@ export function flight(c,add) {
       c.log(course(c))
     })
   }
-  if (!f.solved && !f.sights.some(x=>x.site===a)) add('sight','Watch a star go out',{hours:3,group:'Occultations',hint:'Take two sightings from different orbits.'},()=>{
+  if (!f.solved && f.sights.length<2 && !f.sights.some(x=>x.site===a)) add('sight','Watch a star go out',{hours:3,group:'Occultations',hint:'Take two sightings from different orbits.'},()=>{
     const t=c.hour+3
     const x={site:a,h:t,lon:angle('Black',t)}
     f.sights.push(x)

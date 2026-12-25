@@ -174,6 +174,7 @@ export default {
     })
   },
   tests:[
+    {name:'outfit a botanical expedition',steps:[v('go:green go:market buy:cloth buy:cloth buy:oil go:green go:woods go:fell go:sky go:voidArch cook cross board plotCinder fly land go:voidGlacier shade go:voidRim go:voidDig jet0 jet1 go:voidRim board burn land'),v('board plotQuince fly land go:voidStalk drive0 high train drive0 low train drive0 bound train'),drive(2),v('go:voidPith board sail')],check:c=>c.f.sail&&c.f.shade},
     {name:'shepherds’ supper',steps:[start('Quince'),v('go:voidHair paste pollen go:voidPith go:voidStalk drive0 invert train'),drive(0),drive(1),drive(2),v('shoes sleep tend leaveBud soup go:voidPith go:voidHair cobble go:voidPith board lift go:fell go:woods stride')],check:c=>c.f.herds.length===3&&c.at==='sky'},
     {name:'shake a sleeper',steps:[start('Quince'),v('go:voidStalk'),drive(2),v('shoes sleep wake leaveBud wink')],check:c=>c.has('voidSpore',2)},
     {name:'a kitchen garden in orbit',steps:[start('Quince'),v('go:voidStalk'),drive(2),v('shoes sleep root leaveBud rootpath')],check:c=>c.at==='voidPort'&&c.f.orbit==='Arch'}

@@ -208,7 +208,7 @@ export default {
   tests:[
     {name:'inn alongside',steps:[common,v('imprint letters kin board lift go:fell go:woods go:green go:inn other you swapDrink ours')],check:c=>c.f.mirror&&c.has('key')&&c.done('void:kin')},
     {name:'deep anchorage',steps:[common,v('moor dive hook dreaming float mooring wages moorBack')],check:c=>c.f.fish&&c.at==='voidTooth'},
-    {name:'let it walk',steps:[common,v('recede crater enter free tail')],check:c=>c.has('voidStar')&&c.has('voidSole')},
+    {name:'let it walk',steps:[common,v('recede crater rim crater enter free tail board fill')],check:c=>c.has('voidStar')&&c.has('voidSole')&&c.f.fuel===9},
     {name:'the roads vote',steps:[start('Cinder'),school,v('go:voidDig fork go:voidRim board sight fit-192 land'),travel('Lilt'),lilt,travel('Quince'),herd,travel('Loom'),union,travel('Black'),v('crater ping press0 press1 press2 shortcut enter pane2 pane1 pane0 hand letters roads board lift go:voidArch classQuince board lift go:voidArch classLilt board lift go:voidArch classCinder board lift go:voidArch classLoom')],check:c=>c.done('void:roads')&&c.has('voidKnot')&&c.at==='voidSpoke'}
   ]
 }

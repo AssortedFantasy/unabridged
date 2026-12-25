@@ -156,6 +156,6 @@ export default {
     ...Object.keys(endings).map(id=>({
       name:'birthday '+id,steps:[start('Loom'),v('go:voidUnion clockHelp book0 book1 book2 book3 go:voidSpoke go:voidRace triplets start rest resetClock turn1 turn1 swap1 turn1 turn1 swap0 turn1 start wait unison go:voidSpoke go:voidUnion '+id),...(id==='break'?[]:v('rest rest rest wages'))],check:c=>c.f.loom===id&&c.has('voidPearl')
     })),
-    {name:'four years at the sink',steps:[start('Loom'),v('go:voidRace start go:voidSpoke go:voidLunch wash pour cake go:voidSpoke go:voidRace resetClock turn1 start wait stop')],check:c=>c.f.winters[0]===8&&c.f.running===null}
+    {name:'four years at the sink',steps:[start('Loom'),v('go:voidRace start go:voidSpoke go:voidLunch wash pour cake go:voidSpoke go:voidRace resetClock swap2 turn3 turn6 resetClock turn1 start wait stop')],check:c=>c.f.winters[0]===8&&c.f.running===null}
   ]
 }

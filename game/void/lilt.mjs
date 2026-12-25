@@ -176,7 +176,7 @@ export default {
   tests:[
     {name:'rain in a saucer',steps:[start('Lilt'),v('wordva wordsh wordio wordva wordva wordio wordsh wordva wordut drain '+hello+' '+ask+' wordim wordva wordam shore board lift go:fell go:woods go:green go:inn duet go:green go:market go:quay river')],check:c=>c.f.orr&&c.f.duet&&!c.has('voidPip')},
     {name:'moon of her own',steps:[start('Cinder'),v('fuse board fill'),c=>'void:plotLilt',c=>'void:fly',v('land '+hello+' wordur wordim wordel shore board')],check:c=>c.f.lilt==='solo'},
-    {name:'the price of a voice',steps:[start('Lilt'),v(hello+' wordim wordur wordut shore')],check:c=>c.f.lilt==='sell'},
+    {name:'the price of a voice',steps:[start('Lilt'),v(hello+' wordek unsay wordim wordur wordut shore wordek wordva wordut')],check:c=>c.f.lilt==='sell'},
     {name:'one vote in a sea',steps:[start('Lilt'),v(hello+' wordim wordur wordam shore tide wordur wordva wordel')],check:c=>c.f.lilt==='merge' && c.f.dream}
   ]
 }
