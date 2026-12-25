@@ -1,0 +1,111 @@
+import {has,top,outcome,once,prompt,award,reveal} from './thread.mjs'
+
+export const intro='There are two blue kites on the roof of the old infirmary. A girl of nineteen has one and an old woman of seventy-one has the other. Each of them says she is Sash. Each is wearing the same little ribbon of red wool to keep her hair out of her eye.'
+const gates=[
+  ['Washing',1,3,5,'A run of clean sheets snaps at your heels. From one of the billowing pockets a woman with an armful of pegs looks out in amazement.'],
+  ['Iron bride',0,2,3,'You duck through the round of the great wedding ring. The bride turns on her plinth so as to keep you in sight.'],
+  ['Smoke',-1,3,4,'The air goes black with soot. For the space of seven breaths you can see all the broken crockery of your childhood picked out in sparks.'],
+  ['Blue lantern',2,4,6,'You can see right down the chimney of Chance House. There is someone up on the lantern waving a blue handkerchief.'],
+  ['Low bridge',0,2,4,'The canal comes hurrying up. The two girls in the lock keeper’s boat belt out the tune you used to dance to on the towpath.'],
+  ['Bird cage',1,3,4,'Through the bars like a needle. Inside the big cage a man sitting on a swing folds up his newspaper and screams.'],
+  ['Salt pans',-1,1,2,'You bank so low you can see the little four-sided pyramids of salt forming on the surface of the water.']
+]
+const sail=[['steep','Climb steeply',2,3],['rise','Climb',1,3],['hold','Hold level',0,2],['skim','Skim',-1,1],['plunge','Plunge',-2,1]]
+const shown=x=>(x>0?'+':'')+x
+function run(c,custom) {
+  const n=top(c.f)
+  // Make the open course around a legal flight with a known par.
+  const track=[]
+  let z=3,par=0
+  if(custom) for(let i=0;i<7;i++) {
+    const wind=c.rand(3)-1
+    const usable=sail.filter(([,,d])=>z+wind+d>=1&&z+wind+d<=6)
+    const [,,d,t]=c.pick(usable)
+    z+=wind+d; par+=t
+    const room=c.rand(2)
+    track.push([wind,Math.max(1,z-room),Math.min(6,z+1-room)])
+  }
+  n.kite={z:3,t:0,i:0,par:custom?par:14,track,custom}
+  c.log(custom?'New flags go up on the old poles. Sash is binding a fresh spar with her teeth.':'You pull the knot with your teeth. Your shadow drops off the roof like a dinner plate. Then the silk takes.')
+}
+const data=(a,i)=>a.custom?a.track[i]:gates[i].slice(1,4)
+const course=a=>gates.slice(a.i).map(([name],j)=>{
+  const [w,l,h]=data(a,a.i+j)
+  return name+' '+l+'–'+h+' (wind '+shown(w)+')'
+}).join(' · ')
+export function scene(c) {
+  const f=c.f,a=top(f).kite
+  if(!a) return outcome(f,'G')?'Two bits of red wool lie side by side on the tiles. The flags are being reset for the open race.':'The blue flags above the course show the opening at each gate. Before you push off, check the course with Sash.'
+  if(a.i===7)return 'Finish · '+a.t+' beats. The other kite needs '+a.par+'.'+(a.t<=a.par?' You can call the result.':' Too late. Try again.') 
+  return 'Gate '+(a.i+1)+'/7 · Height '+a.z+' · '+a.t+' beats · Rival finishes in '+a.par+'.\n'+course(a)+'\nAdd wind and your move to your height. Fit the opening, including either end. Fewer beats wins. A tie counts. All flight actions show the landing height.'
+}
+export function actions(c,add) {
+  const f=c.f,n=top(f),a=n.kite
+  const ask=once(c,add,'Two Sashes'), choose=prompt(add,'Blue kite')
+  ask('girl','Ask who the girl is','“She’s just been offered a place on the high lines,” says the old one. “Good pay. All the flying she could want. Except she’s had word there’s a baby in one of the beds at home. Someone’s going to have to stick around to look after it.”\n\nThe girl laughs. “If I win, you can have her. I’m leaving on the next wind.”')
+  ask('talkSash','Ask Sash why she’s racing','“I want to see if I could still catch her.” Sash slips a finger under the harness. “You get a little space under your arm there. Every year I have to make another hole in it. The other night I came out of the thing altogether. She circled for ages looking for me.”')
+  if(!a){
+    ask('pilot','Walk the course with Sash','Start at height 3 and fly through all seven openings. A plunge or skim takes one beat, holding takes two, climbing takes three. Wind adds to your move. If you’re short of lift, make the law of the gull. Break it to give yourself weight. With a door you can pass through a gate from the wrong height once a race.\n\nOn the regular course hold for the washing, skim through the ring, climb one in the smoke. From there let the two big updraughts do the work and spend your height on plunges. You’ll hardly need a law.')
+    if(!outcome(f,'G')) choose('launch','Fly the blue kite','Race the younger Sash. You can always start again.',()=>run(c,false))
+    else {
+      choose('open','Fly the open race','New winds and openings each time. Tie or beat the posted time. One purse per waking day.',()=>run(c,true))
+      choose('launch','Fly the old route again','Revisit the lantern of Chance House. No purse.',()=>run(c,false))
+    }
+    return
+  }
+  choose('land','Set down on the roof','Abandon this flight.',()=>{
+    delete n.kite;c.log('You pull the red cord. The city rolls underneath you like cloth on a bolt until the infirmary is in the right place.')
+  })
+  if(a.i===7) {
+    if(a.t>a.par) return
+    if(a.custom) {
+      choose('purse','Touch the post','Collect a purse once per day. Improve your record by beating the course by more beats.',()=>{
+        const by=a.par-a.t
+        let text='Sash puts your time up in grease on the slates.'
+        if(f.lastRace!==c.day){
+          f.lastRace=c.day
+          c.give('coin',4+Math.min(4,by))
+          text+=' In your sleeping hand you find '+(4+Math.min(4,by))+' winding pennies.'
+        }
+        if(f.record==null||by>f.record) {
+          f.record=by
+          text+=' Your best margin is now '+by+'.'
+          if(by>=3) c.mark('pilot','Three beats ahead of the wind')
+        }
+        c.log(text);delete n.kite
+      })
+    } else if(!outcome(f,'G')) {
+      choose('pass','Give the girl the finish','Let the young Sash take the high lines. Sash will seek out her old crew.',()=>{
+        delete n.kite
+        award(c,'G','pass','You ease out a hand’s breadth of line. The girl has room to come through on your blind side. For an instant you are so close her hair blows in your face and you smell the soap they gave out on a Sunday at Chance House. Then she’s up and away. The harness bites like a mouth. “Well,” says the older Sash. “Good to have that cleared up.”')
+      })
+      choose('touch','Bring both kites down together','Make a dead heat. Sash will open the roof to students.',()=>{
+        delete n.kite
+        award(c,'G','touch','You hook ankles at the line and come down in a hopeless tangle in a heap of sawdust. You can hear Sash laughing. There’s a higher note in it you’ve never heard before. When the stewards get the two of you out of the silk they find the two blue kites have become one kite with a very long tail and two seats side by side.')
+      })
+    }
+    return
+  }
+  if(a.i===4&&!f.gifts.G) {
+    if(has(f,'g')||has(f,'D'))choose('kerchief','Catch the blue handkerchief','Drop an anchor or join the two edges of the air. No race time.',()=>{
+      reveal(c,'G','You get the handkerchief in passing. It’s a little square of writing in a child’s hand. “Dear Sash. There is no need to stay on my account. In the day I am invisible and don’t cost anything. At night when I can be seen I can do the cooking and the mending as well as anybody. Please let me.” A little mark underneath where she has tried to write her name and found that nobody had thought of one yet.')
+    })
+    else add('kerchief','Catch the blue handkerchief',{group:'Blue kite',hours:0,disabled:'After the lantern, break the gull law to drop an anchor, or make the law of the door.'},()=>{})
+  }
+  const [w,l,h]=data(a,a.i)
+  function go(z,t,slip=false){
+    a.z=z;a.t+=t
+    if(slip)a.short=true
+    c.log(gates[a.i++][4]+(a.i===7?(a.t<=a.par?' The tip of the other kite is level with your boot.':' The other kite is already on the grass.'):''))
+  }
+  const maneuvers=[...sail]
+  if(has(f,'G'))maneuvers.push(['lift','Ride the gull',1,1])
+  if(has(f,'g'))maneuvers.push(['lead','Drop like lead',-3,1])
+  if(has(f,'R'))maneuvers.push(['spray','Skate on the rain',0,1])
+  for(const [id,label,d,t] of maneuvers) {
+    const z=a.z+w+d,off=z<l||z>h
+    const help='Move '+shown(d)+' and wind '+shown(w)+'. '+t+(t===1?' beat.':' beats.')
+    add(id,label+' to '+z,{group:'Fly',hours:0,hint:help,disabled:off?'Outside the opening.':''},()=>go(z,t))
+  }
+  if(has(f,'D')&&!a.short)choose('slip','Slip through to height '+l,'Use the door once per flight. One beat.',()=>go(l,1,true))
+}
