@@ -1,5 +1,5 @@
 // Learned ranks unlock professions, external boosts cannot unlock their own source.
-// path:past, path:skilled, path:master. Techniques stay in Character → Training.
+// path:past, path:master. Techniques stay in Character → Training.
 import {past,trees,trades} from './path/trades.mjs'
 import {modify,after,activate} from './path/powers.mjs'
 const goods={
@@ -22,7 +22,6 @@ function join(c,job){
   f.job=job;f.menu='';f.charge=0
   const t=trades[job]
   c.log('You take up the work of a '+t.name.toLowerCase()+'. Your time in the trade gives you '+describe(t.traits)+'.')
-  if(c.baseRank(t.skill)>=9)c.mark('master','Master of a calling')
 }
 function options(c,add){
   const f=c.f,k=f.menu
@@ -57,6 +56,10 @@ function options(c,add){
   if(f.job){
     const t=trades[f.job],r=c.baseRank(t.skill)
     if(r>=3)activate(c,button,f.job,r)
+    if(f.contract)button('settle','Buy out the company contract',{cost:{coin:f.balance},hint:'Keep the pay from your next job. You can take another advance when the technique is ready.'},()=>{
+      f.contract=0
+      c.log('The clerk holds your receipt up to the light. He puts a line through your name and lets you draw the second one.')
+    })
     if(f.bandage)button('dress','Use a dressing · '+f.bandage,{disabled:c.hp===c.maxHp?'Uninjured':'',hint:'Recover health.'},()=>{
       f.bandage--;c.heal(f.job==='hand'&&r>=9?12:6);c.log('You tie the ends off with your teeth.')
     })
@@ -68,7 +71,7 @@ function options(c,add){
 export default {
   id:'path',title:'Past lives and callings',items,
   guide:{at:'inn',text:'Choose a past and take up one of eighteen trades in Character, under Training. You can do this anywhere.'},
-  init:()=>({past:'',job:'',menu:'',due:0,change:0,charge:0,packet:null,promise:'',contract:0,bandage:0,guard:0,
+  init:()=>({past:'',job:'',menu:'',due:0,change:0,charge:0,packet:null,promise:'',contract:0,balance:15,bandage:0,guard:0,
     roads:0,newPlaces:0,invites:[],thefts:{},salvage:[],find:0,paid:0,saved:0}),
   actions:options,modify,after,
   bonuses(c){
@@ -89,13 +92,25 @@ export default {
       a.push(r<3?'At rank 3 · '+t.hint:r<6?'At rank 6 · '+t.six:r<9?t.six+' At rank 9 · '+t.nine:t.six+' '+t.nine)
     }
     if(f.promise)a.push('Promised deed for '+f.promise+'.')
-    if(f.contract)a.push('Company wages assigned for '+f.contract+' hours of paid work.')
+    if(f.contract)a.push('The company takes your earnings for '+f.contract+' more hours of paid work or '+f.balance+' coin, whichever comes first. This follows you if you change calling.')
     if(f.packet)a.push('Parcel from '+c.place(f.packet.from).name+' · '+f.packet.places.length+' stops.')
     if(f.menu==='past')a.push('Pick one past. You can leave this decision for later.')
     else if(!f.job||f.menu)a.push('One calling at a time. Change after 12 hours. Changing clears stored charges and delays the new technique for at least 4 hours.')
     return a.join('\n')
   },
   tests:[
+    {name:'an advance is still outstanding after a holiday',steps:['path:past','path:pastsiege','path:trainblade','path:takeedge','path:use','rest','rest'],
+      check:c=>{
+        let reason
+        activate(c,(id,_,options)=>{if(id==='use')reason=options.disabled},c.job,3)
+        return c.hour>=c.f.due&&!!reason&&c.f.balance===15&&c.f.contract===12
+      }},
+    {name:'buy out after a change of trade',steps:['path:past','path:pastsiege','path:trainblade','path:takeedge','path:use','go:green','bake','rest','rest','path:trainheart','path:takehouse','spin','path:settle','bake'],
+      check:c=>!c.f.contract&&c.count('coin')===20},
+    {name:'the last penny buys back the sixth shift',steps:['path:past','path:pastsiege','path:trainblade','path:takeedge','path:use','go:green',Array(6).fill('bake')],
+      check:c=>!c.f.contract&&c.count('coin')===30},
+    {name:'master in service without changing jobs',steps:['path:past','path:pastcourt','path:trainheart','path:takehouse','go:green',Array(36).fill('bake')],
+      check:c=>c.done('path:master')&&c.baseRank('heart')===9&&c.trait('heart')===1},
     {name:'from drill to watch',steps:['path:past','path:pastsiege','wear:pathHelm','path:trainblade','path:takeward','path:use','go:green','remove:pathHelm'],
       check:c=>c.f.charge===5&&c.trait('guard')===1&&c.maxHp===24},
     {name:'factor',steps:['path:past','path:pastcell','path:trainguile','path:takebarter','path:use','go:green','go:market','buy:rope'],

@@ -15,6 +15,7 @@ export function activate(c,add,job,r){
   const blocked=job==='salt'&&f.packet
   const tired=c.hour<f.due
   const disabled=blocked?'Deliver your parcel first.':tired?'Available in '+(f.due-c.hour)+'h.':
+    job==='edge'&&f.contract?'Work off the current advance or buy out the contract.':
     job==='waste'&&!f.salvage.length?'Spend common supplies on a task first.':
     job==='hand'&&c.hp===c.maxHp?'You are uninjured.':
     job==='house'&&f.invites.includes(c.at)?'Return after a new deed.':
@@ -34,7 +35,7 @@ export function activate(c,add,job,r){
     switch(job){
       case 'ward':f.charge=6;break
       case 'wolf':f.charge=4;break
-      case 'edge':c.give('coin',15);f.contract=12;break
+      case 'edge':c.give('coin',15);f.contract=12;f.balance=15;break
       case 'folio':f.charge=4;break
       case 'oracle':{
         const field=local(c), rare=['gem','iron','ink','oil']
@@ -108,9 +109,15 @@ export function modify(c){
 }
 export function after(c,a,prev){
   const f=c.f,job=f.job
-  if(!job||!actual(a.id))return
+  if(!job)return
   const r=c.baseRank(trades[job].skill),first=!prev.seen[c.at],road=a.id.startsWith('go:')
+  const mastery=()=>{
+    if(c.baseRank(trades[job].skill)>=9&&c.mark('master','Master of a calling'))
+      c.log('You are a master of your calling. '+trades[job].nine)
+  }
+  mastery()
   const deed=Object.keys(c.state.marks).length>Object.keys(prev.marks).length
+  if(!actual(a.id)&&!deed)return
   const pay=(n)=>{c.give('coin',n)}
   if(deed){
     f.thefts={};f.invites=[]
@@ -122,6 +129,7 @@ export function after(c,a,prev){
     if(f.promise){
       c.log('You have kept the promise you made. Your training in '+f.promise+' bears fruit.')
       c.xp(f.promise,10)
+      mastery()
       if(job==='oath'&&r>=6)pay(10)
       if(job==='oath'&&r>=9)c.give('pathOath'+f.promise)
       f.promise=''
@@ -144,12 +152,14 @@ export function after(c,a,prev){
     f.charge--; c.heal(job==='bear'?3:2)
   }
   if(job==='bear'&&r>=9&&a.id==='rest')f.charge+=2
-  if(job==='edge'&&r>=6&&c.hp<prev.hp&&f.paid!==c.day){f.paid=c.day;pay(6)}
   if(f.contract&&c.count('coin')>(prev.bag.coin||0)&&a.hours){
-    const n=Math.min(15,f.contract+3,c.count('coin')-(prev.bag.coin||0))
+    const n=Math.min(f.balance,c.count('coin')-(prev.bag.coin||0))
     c.take('coin',n);f.contract=Math.max(0,f.contract-a.hours)
-    c.log('The company collects '+n+' coin. '+f.contract+' hours left on the contract.')
+    f.balance-=n
+    if(!f.balance)f.contract=0
+    c.log('The company collects '+n+' coin. '+(f.contract?f.contract+' hours or '+f.balance+' coin left on the contract.':'Your contract is paid off.'))
   }
+  if(job==='edge'&&r>=6&&c.hp<prev.hp&&f.paid!==c.day){f.paid=c.day;pay(6);c.log('The company pays 6 coin for the injury.')}
   if(job==='oracle'&&first&&r>=6)c.give(c.pick(local(c)))
   if(job==='glass'&&r>=6&&f.find!==c.day){
     const t=['iron','gem','salt'].find(k=>c.count(k)>(prev.bag[k]||0))

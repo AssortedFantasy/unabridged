@@ -25,7 +25,7 @@ Pick a skill and inspect all three callings. Your first choice gives its traits 
 
 ## What to try
 
-- **Blade.** Shield-bearers absorb punishment and can eventually survive death once a day. Outriders compress long walks into an instant. Swords for hire can take advances against future timed work.
+- **Blade.** Shield-bearers absorb punishment and can eventually survive death once a day. Outriders compress long walks into an instant. Swords for hire can take one 15-coin advance at a time. The company takes net coin gains from timed actions until you’ve worked 12 paid hours or returned 15 coin. Danger pay is yours to keep. Changing jobs leaves the contract in force. Buy out the balance under Training before taking a lucrative job.
 - **Lore.** Copyists conserve ink. Readers of bones find supplies determined by the hour and where they stand. Opticians recover salt, ore and lamp oil and can learn to double a valuable find.
 - **Craft.** Rag pickers recover a sample of spent supplies. Joiners make cheaper structures and eventually build faster. Makers of small hours wind a watch to shorten long tasks.
 - **Guile.** A factor can afford a lot on the first morning. Cutpurses should move between towns to avoid a beating. Smugglers get paid for each different stop before delivering their parcel.
