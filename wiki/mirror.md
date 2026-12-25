@@ -56,6 +56,8 @@ The king can get in where his bed stands. Decide whether to break the toll gate,
 
 All winter problems are optional. Solving one allows daily work at that house. Gifts and blackmail increase the price, as does carrying at least 60 coin. Some trades can work off the cost. You can also take a risk, bring in your lover or bring both rings with 4 combined standing. You can come back after parting.
 
+Taking a risk saves the fee but costs 1 standing. Daily work there takes five hours instead of three until you put things right. A single shift at the rival house supplies enough. Pike needs two bread from Fig, Fig needs one iron from Pike, Veil needs two fish from Reed and Reed needs one ink from Veil. Supplies from your own pack work too. Making amends takes an hour and restores 1 standing with the house for the person who does it.
+
 Go down under the stair. At the water carry the bird, return alone, take the dog, bring back the bird, take the bell, return alone, then take the bird. Tethering the hound or feeding the bird relaxes the rules. Listen to the doctor as both people, then bring both rings back to the stair.
 
 Choose as Tuesday, then let go as yourself. Tuesday can become a citizen, take ship or rejoin Friday. If you want to try something different from their wish, have three exhibits, answer the question about the first lie or ask to be left alone for a moment. A private vow takes precedence. For abolition, collect the pay list, the half arrow and two other exhibits. Reach first as Tuesday, then cut the bond as yourself. Tuesday chooses their own future.

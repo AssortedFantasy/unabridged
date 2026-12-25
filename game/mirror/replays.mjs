@@ -13,6 +13,8 @@ export const tests=[
  test('A soldier rides in','path:past path:pastsiege '+bedroom,c=>c.f.cabinet.includes('Pike')&&!c.f.cabinet.includes('Fig')),
  test('A clerk takes the same job','path:past path:pastcell path:trainguile path:takepalm '+bedroom,c=>c.f.cabinet.includes('Veil')&&c.f.nightWork==='cut'),
  test('No winter errands',bedroom+' '+river+' movecitizen switch judge',c=>c.done('mirror:citizen')&&!c.f.wins.Fig),
+ test('Ink for the ferries after the parting',bedroom+' '+river+' movecitizen switch judge @miBar riskReed jobReed @miStair @miBank riskVeil reliefVeil jobVeil @miStair @miBar reliefReed',
+   c=>c.f.relief.Reed&&c.f.relief.Veil&&!c.has('ink')&&!c.has('fish')&&c.f.wins.Reed==='risk'),
  test('Abolition and four seals',four+' call explain forgive papers '+vote.slice(9)+' @miBank trystVeil @miStair law01 law11 law21 forcePike forceReed giveFig audit pass @miBank loveVeil vowVeil @miLodge savePike @miBar riskReed @miFruit saveFig @miStair '+river+' movecitizen switch abolish @miBar ring ring @miStair @miBank visit',
    c=>c.done('mirror:free')&&c.done('mirror:union')&&c.done('mirror:winter')&&c.hp===20&&c.has('miBell')),
  test('The arrow and the passage',duo+' invite wearHound dancePike danceReed danceFig danceVeil cross hands @miLodge riskPike @miBank riskVeil @miFruit riskFig @miStair down below tame rowdog rowalone rowbell rowalone rowbird friday call switch returned up call movecitizen switch judge',

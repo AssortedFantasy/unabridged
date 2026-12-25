@@ -53,11 +53,26 @@ const notices={
  force:'There is a long thin knife waiting for you in a convenient crack. Your secret isn’t worth much since the affair of the bed.'
 }
 
+// Each rival house pays exactly what the other one needs. Winter cases
+// remain open after parting. f.relief records repairs without rewriting history.
+const bills={
+  Pike:['The old knights get to work on the least profitable road into town, because there they are sure to meet the people who can least afford to hit back.',
+    'bread',2,'Feed the pickets at the Lodge','the Fig kitchens','At first they come in armour. On the third morning there are two little boys in the queue and a horse with a napkin tucked into its halter. The cadets get the road back for drill.'],
+  Fig:['The first new shrine of Fig opens in a man’s left coat pocket. He is selling exemptions from hunger to people who can still afford to pay.',
+    'iron',1,'Fasten the orchard gates open','Pike drill','You forge two great hooks to hold the gates against the wind. Under the last tree the man in the coat is showing an old lady how to tell when a green fig is ripe. He has a surprisingly delicate touch.'],
+  Veil:['You learn the taste of beer that costs three hours at the back of a plough. The man beside you has just spent a month buying everyone a round.',
+    'fish',2,'Pay the portrait clerks in fish','Reed’s night ferry','The clerks have been charging each other for the time taken to go to dinner. You invite the whole office to lunch on the steps. For the first time since the bank closed, every little clock stops.'],
+  Reed:['There’s a perfectly respectable business in turning people away from the free boat and selling them tickets to go round the long way.',
+    'ink',1,'Paint the free fare on the hull','Veil’s portrait room','FREE. You put the same word on the bottom of the boat, for the benefit of the dead who come up underneath. The first one to see it gives such a thump that Mother Otter drops her hat.']
+}
+const trouble=(f,k)=>f.wins[k]==='risk'&&!f.relief?.[k]
+
 const complete=f=>Object.keys(f.wins).length
 export function winterScene(c){
   const f=c.f,k=atHouse(c.at)
   if(!f.crowned)return
   if(c.at==='miStair'&&!f.end)return f.returned?'Bring both lives here. As Tuesday choose what to take from the body. As yourself finish the separation.':'Go under the stair for Friday. There’s a winter’s worth of trouble up here if you can bear to stick around.'
+  if(k&&trouble(f,k))return bills[k][0]+' The extra work costs two hours on every shift.'
   if(k&&!f.wins[k]){
     const a=seasons[k]
     return a.title+'. '+a.law(f)+'\n\n'+(notices[f.debts[k]]|| (f.cabinet.includes(k)?'They helped you steal a bed. They expect something back.':'The people you left behind saw as much as the ones who came.'))+
@@ -67,9 +82,19 @@ export function winterScene(c){
 function remedy(c,add,k){
   const f=c.f,d=seasons[k],group=d.title
   if(f.wins[k]){
+    const delayed=trouble(f,k)
+    if(delayed){
+      const [,id,qty,offer,source,line]=bills[k]
+      add('relief'+k,offer,{group,cost:{[id]:qty},hours:1,hint:'Restore three-hour shifts permanently. Bring supplies from '+source+' or your own pack.'},()=>{
+        f.relief??={}
+        f.relief[k]=true
+        gain(c,k,1)
+        c.log(line+' Shifts here take three hours again.')
+      })
+    }
     if(f['day'+k]===c.day)return
     const [label,result,item,skill]=d.job,n=item==='iron'||item==='ink'?1:2
-    add('job'+k,label,{hours:3,group,hint:n+' '+c.item(item).name.toLowerCase()+'. Once a day.'},()=>{
+    add('job'+k,label,{hours:delayed?5:3,group,hint:n+' '+c.item(item).name.toLowerCase()+'. Once a day.'},()=>{
       f['day'+k]=c.day
       c.log(result)
       c.give(item,n)
@@ -91,7 +116,8 @@ function remedy(c,add,k){
     c.xp(n>0?'heart':'guile',2)
   }
   add('save'+k,d.remedy,{group,hint:trade?'They’ll take a shift of your labour.':'Pay extra for debts or a rich reputation.',cost:price?{coin:price}:{},hours:trade?5:2},()=>settle('save',d.service,1))
-  add('risk'+k,d.bluff,{group,hint:'Free. You’ll hear about it on the way out.',hours:2},()=>settle('risk',d.blow,-1))
+  const [,id,qty]=bills[k]
+  add('risk'+k,d.bluff,{group,hint:'No fee. Standing −1. Work here takes five hours instead of three until you bring '+qty+' '+c.item(id).name.toLowerCase()+'.',hours:2},()=>settle('risk',d.blow,-1))
   if(!f.end&&f.kept[k]===actor(f))add('love'+k,'Ask '+houses[k].name+' to intervene',{group,hint:'Call on your lover. Gain extra goodwill.'},()=>settle('love',d.love,2))
   if(!f.end&&f.other===c.at&&sum(f,k)>=4)add('common'+k,'Make them pay twice for the same service',{group,hint:'Two rings with 4 joint standing. Gain goodwill.'},()=>settle('together',
     'One job. One face. Two pay packets. You collect yours directly after Tuesday’s finished fishing the last coin out of the box.\n\n'+d.service,1))
@@ -228,8 +254,7 @@ function conclude(c,id){
   c.log(finals[id][1])
   if(id==='free')c.log(finals[w][1])
   c.log(sovereign(f))
-  const bills={Pike:'The old knights get to work on the least profitable road into town, because there they are sure to meet the people who can least afford to hit back.',Fig:'The first new shrine of Fig opens in a man’s left coat pocket. He is selling exemptions from hunger to people who can still afford to pay.',Veil:'You learn the taste of beer that costs three hours at the back of a plough. The man beside you has just spent a month buying everyone a round.',Reed:'There’s a perfectly respectable business in turning people away from the free boat and selling them tickets to go round the long way.'}
-  for(const k of keys)if(f.wins[k]==='risk')c.log(bills[k])
+  for(const k of keys)if(trouble(f,k))c.log(bills[k][0])
   if(f.indexOnly)c.log('A woman in a very clean dress asks where the list said she could find her father. You only got out the index. It’s perfectly clear to her from your face that you don’t have the rest.')
   if(f.vows?.hand)c.log('You have your own key to a door in the house of '+houses[f.vows.hand].name+'. It gets a good deal of use.')
   if(f.vows?.tue)c.log('Tuesday’s letter to '+houses[f.vows.tue].name+' comes by hand, with the author in attendance.')
