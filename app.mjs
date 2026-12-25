@@ -111,7 +111,7 @@ function paint(){
   sky.title=w.region+' · wind '+w.direction+' '+w.wind+'/5'
   $('status').replaceChildren(
     el('b','date',date(s.hour)),sky,
-    button('Character',()=>character()),
+    button('Character',()=>character(!s.flags.path?.past&&!s.flags.path?.job?'Training':'Equipment')),
     el('span',s.hp<=6?'low':'','Health ',el('b','',s.hp+' / '+s.maxHp)),
     el('span','','Coin ',el('b','',s.bag.coin||0)),
     sub(blocked?'Autosave paused':persistent?'Autosaved':'Export to save'))
@@ -260,6 +260,12 @@ function character(tab='Equipment'){
       const y=$('dialog').scrollTop
       take(a)
       character(tab)
+      const notices=state.log.slice(state.last?.start??state.log.length)
+      if(notices.length||state.last?.delta){
+        const note=el('div','event',...notices.map(l=>para(l.text)))
+        if(state.last?.delta)note.append(sub(state.last.delta))
+        $('content').querySelector('nav').after(note)
+      }
       $('dialog').scrollTop=y
     }
     return b
@@ -293,10 +299,14 @@ function character(tab='Equipment'){
     }
   }else{
     const actions=current.actions.filter(a=>a.group==='Training')
-    body.append(para('Ranks rise through practice. Equipment adds to your rank up to 10. Training uses your learned rank.'))
+    for(const m of game.modules)if(m.training){
+      const note=m.training(cFor(m))
+      if(note)body.append(para(note))
+    }
     if(actions.length)body.append(el('div','options',...actions.map(act)))
   }
   dialog('Character',stats,nav,body)
+  function cFor(m){return game.context(s,m.id)}
 }
 function swap(s){
   if(!confirm('Replace current progress? Save a copy first if you want to keep it.'))return
@@ -345,6 +355,7 @@ $('help').onclick=()=>{
   })
   dialog('How to play',
     section('Choose a lead',para('Follow the sword upstairs, step outside to find work, or leave town. You can pursue several stories at once. Look in Journal for leads, Pack for skills and item details, Map for roads and Log for recent events.')),
+    section('Your character',para('Open Character to choose your past and train in a calling. Your learned rank unlocks abilities. Equipment can improve ranks and protect you in danger. You can spend equipped items, which removes them.')),
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),
