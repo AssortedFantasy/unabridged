@@ -10,6 +10,7 @@ import {
 } from './watch.mjs'
 import {careText,aftercare,local,partners,networkText,citation} from './rebuild.mjs'
 import {personal} from './lives.mjs'
+import {intervention} from './intervention.mjs'
 
 const names=s=>s.map((n,i)=>stations[i]+' '+n).join(' · ')
 
@@ -47,7 +48,7 @@ export function watchText(c){
   if(!r)return
   const wave=2*Math.ceil((r.turn+1)/2)
   return notice(c)+' '+describeWeather(c,r,r.turn)+'.\n'+
-    'After watch '+wave+', injury to anyone still '+['missing','not carried out','outside shelter'][wave/2-1]+'. Two injuries kill.\n\n'+
+    (r.stay===wave?'No exposure at watch '+wave+'.':'After watch '+wave+', injury to anyone still '+['missing','not carried out','outside shelter'][wave/2-1]+'. Two injuries kill.')+'\n\n'+
     r.cases.map(p=>(p.id===r.priority&&p.place<3?'First · ':'')+describe(r,p)).join('\n')+
     '\n\n'+powerLine(c,r)+'\nPreparation '+r.bank.join('/')+'.'+(r.cover?' Covered for '+r.cover+' watches.':'')+(r.shored?' Shored.':'')+
     (c.at!==r.at?'\nVisit '+showPlace(c,r.at)+' for hands-on work.':'\nYou can contribute in person under Field work.')
@@ -192,6 +193,7 @@ function onCall(c,add){
   sub(c,add,'post','Send supplies','Use prepared parcels from your inventory.')
   if(c.at===r.at)sub(c,add,'onsite','Field work','Contribute in person using skills and equipment.')
   sub(c,add,'logs','Reports and forecast','Predict the outcome of current orders.')
+  intervention(c,add,r)
   add('next','Wait until watch '+(r.turn+1),{group:'Relief orders',hours:r.next-c.hour,hint:'All ordinary actions advance the clock too.'},()=>{
     c.log('A smudge of grey on the horizon. The runners are coming in.')
   })

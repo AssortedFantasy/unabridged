@@ -44,6 +44,8 @@ Work runs backwards from Shelter to Carry to Search. A group advances at most on
 
 Pack before you answer. Lanterns, slings and field kitchens add 6 work at their respective posts immediately. Shoring frames prevent the local penalty, flysheets protect the crew for two watches and litter kits treat everyone found. You can also travel to the public landmark and choose **Field work**. Each technique works once per call. If you need more hands, the Mule court and Warden rank each raise the limit by one.
 
+Every district has a special rescue you can use once. Check **Local help** in the dispatches. A local ally or related keepsake lets you organise it remotely. Otherwise go in person with rank 5 in the district’s skill. At the Last Court, for example, you can order a pause that prevents all injuries at the next deadline.
+
 Collect pay in **House reports and service awards**. After 24 hours, fund reconstruction at the guild or visit the site and save 5 coin. Stranded people can be brought home on site. Read a member’s letter in their **Service book**. Six credits qualify them for a post. On the road, ask them for an escort to gain their post’s bonuses.
 
 ## Connections

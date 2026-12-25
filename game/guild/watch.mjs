@@ -58,10 +58,11 @@ export function capacity(c,r){
   const site=places[r.at],front=sky(c,r)
   const reinforcements=allies(c,r.at)
   const local=[0,1,2].map(s=>echoes(c,s)+reinforcements.filter(x=>x[1]===s).length)
+  if(r.bell)local[1]+=3
   const jam=!r.shored&&(r.turn===1||r.turn===3)
   const efforts=r.crew.map((k,i)=>{
     const s=r.post[i]
-    const tired=Number(r.tired[i]>=2&&s===r.last[i])
+    const tired=Number(!r.warm&&r.tired[i]>=2&&s===r.last[i])
     const wet=s===front.at?Math.max(0,front.n-shelter(c,r,i,front.bad)):0
     return Math.max(0,base(c,k,s)+Number(together(c,k,r.crew))-tired-wet)
   })
@@ -81,7 +82,7 @@ export function labour(r,s,amount){
     if(!p.need[s]){
       p.place++
       if(!s)notes.push(label(r,p)+'. '+places[r.at].find[p.id])
-      else notes.push(label(r,p)+(s===2?' made it under cover.':' is through the cordon.'))
+      else notes.push(label(r,p)+(s===2?' made it under cover.':' — through the cordon.'))
     }
   }
   r.bank[s]=Math.min(4,left)
@@ -124,10 +125,12 @@ export function effort(c,s,n,line){
   const r=c.f.watch,notes=labour(r,s,n)
   const text=line+' +'+n+' '+stations[s]+'. '+notes.join(' ')
   r.messages.push(text);c.log(text)
-  if(!active(r).length)finish(c,r,c.hour)
+  endIfClear(c,r)
 }
+export function endIfClear(c,r){if(!active(r).length)finish(c,r,c.hour)}
 function conclude(c,r,dry=false){
   const {power,front,jam}=capacity(c,r)
+  r.previous=power
   const report=[]
   // Worker operations run from Shelter back to Search. A family cannot
   // skip across two posts in one automatic round.
@@ -138,7 +141,8 @@ function conclude(c,r,dry=false){
     r.last[i]=s
   }
   r.turn++;r.cover=Math.max(0,r.cover-1);r.weather.push(front.w.kind)
-  if(!(r.turn%2))report.push(...danger(r,r.turn/2))
+  if(r.stay===r.turn)report.push('The order holds. No injuries.')
+  else if(!(r.turn%2))report.push(...danger(r,r.turn/2))
   const status='Watch '+r.turn+' at '+c.place(r.at).name+'. '+front.w.kind+'. Work '+power.join('/')+'. '
   const line=status+(jam?places[r.at].danger+' ':'')+report.join(' ')
   r.messages.push(line)

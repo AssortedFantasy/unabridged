@@ -30,7 +30,24 @@ const callout=[
   g('aid callgreen predict answer post usetimber uselamp uselines usefood returnWatch'),
   'go:market','go:green',g('wire onsite worktrack worksling workrefuge'),'rest','rest',
 ]
+const allDistricts=['green','fen','free','court','under','steppe','frost','sky','brass','jade','ink','orchard','rim']
+const reconstruction=[
+  'go:green',Array(20).fill('bake'),'go:market',
+  ['wood','rope','rope','oil','oil'].map(k=>'buy:'+k),
+  ['wood','wood','rope','rope','rope','cloth','cloth','oil','oil','herb','herb'].map(k=>'buy:'+k),
+  'go:guildHouse',g('sign aid stores packtimber materialwood materialwood stores packlines materialrope materialrope materialrope'),
+  g('stores packcloth materialcloth materialcloth stores packlamp materialoil materialoil stores packmedicine materialherb materialherb stores packfood materialbread materialbread aid'),
+  allDistricts.slice(0,-1).map(k=>[g('call'+k+' answer'),'rest','rest','rest',g('account petition buildroad aid')]),
+  g('stores packtimber materialwood stores packlines materialrope materialrope stores packlamp materialoil materialoil stores packfood materialbread materialbread aid'),
+  g('callrim answer post usetimber uselamp uselamp uselines uselines usefood usefood returnWatch'),
+  'go:market','go:quay','go:coast','go:rim',g('wire special'),'rest',g('onsite workrefuge workledger'),'rest','rest','go:coast','go:quay','go:market','go:guildHouse',
+  g('account petition buildroad'),
+]
 export const tests=[
+  {name:'The winter fleet and all thirteen district crews',steps:reconstruction,
+    check:c=>c.done('guild:circle')&&c.has('guildColours')&&c.f.calls.rim.safe===4},
+  {name:'A joiner lifts the stand',steps:['go:green',Array(13).fill('spin'),'go:market','go:guildHouse',g('sign aid callgreen answer next'),'go:market','go:green',g('wire special')],
+    check:c=>c.done('guild:helpgreen')},
   {name:'Relief, letters and an escort on the road',steps:[callout,
     'go:market','go:guildHouse',g('account followMoss letter partners appoint0 back bring camp partnerMoss')],
     check:c=>c.done('guild:safegreen')&&c.done('guild:handsgreen')&&c.trait('sight')>=2&&c.f.pairs.length===1},
