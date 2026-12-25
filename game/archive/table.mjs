@@ -27,7 +27,9 @@ const refusal={
   train:['press:riot','“A man out in front, a man on the side of you, people pushing down from the top. A man that far off you could have got hold of his arm if you had a hand free. Advertising a crowd to come down there. For money. You are some piece of work.”'],
   child:['press:butcher','“My mother can look after herself. If I see her face in the papers one more time I’m going to go to the man who has a crowbar and come up here with him in the night.” The girl at the back is staring at the delicate bones of her daughter’s hands.']
 }
-const excluded=(c,k)=>c.done(refusal[k][0])&&!c.f.deposit[k]&&!c.f.heard.includes(k)
+// A reader who trusted us yesterday can still see today's paper. Once
+// we have made the copy, honour its privacy terms at the doorstep.
+const excluded=(c,k)=>c.done(refusal[k][0])&&!c.f.deposit[k]
 const harm=(c,k)=>c.done(refusal[k][0])||c.done('press:venom')||c.done('archive:blood')
 const delay=(f,k)=>f.visits[k].due
 const ready=(c,k)=>c.hour>=delay(c.f,k)
@@ -36,14 +38,14 @@ const privateAsk=(c,k)=>ease(c)>=4||fluent(c,k)
 const stop=(f,k)=>f.visits[k].home
 const wanted=(f,k)=>f.heard.includes(k)?actsOf(k).join(' or '):'hear them in private to learn what they want'
 const act=(add,id,label,fn,hint='',group='At the long table')=>add(id,label,{hours:0,hint,group},fn)
-const finish=(c,k)=>{
+const finish=(c,k,forfeit=false)=>{
   const f=c.f,v=f.visits[k],t=choice(f,k)
   v.home=c.hour
   const alternatives={wax:'oil',paper:'ink',leather:'cloth',glass:'gem'}
   const item=alternatives[t[3]]||t[3]
   c.xp('heart',2)
-  c.give(item,item==='coin'?7:1)
-  c.log(t[2]+'\n\nIn the wrapper of the returned book you find '+(item==='coin'?'seven coin':c.item(item).name.toLowerCase())+'.')
+  if(!forfeit)c.give(item,item==='coin'?7:1)
+  c.log(t[2]+'\n\n'+(forfeit?'The book goes back to Tib. Your share goes to the person who takes the name off the sheet.':'In the wrapper of the returned book you find '+(item==='coin'?'seven coin':c.item(item).name.toLowerCase())+'.'))
   c.mark('visit'+k,'Called on '+guestHead(k))
   if(f.deposit[k]){
     c.give('coin',f.deposit[k])
@@ -70,9 +72,9 @@ export function roomScene(c){
     return (invite.length?'Hear someone out, then read a book together. You can bring the last volume you opened in the stacks or either bookmark. Private copies take cloth. Reading here costs nothing.':'The salt is being brushed out of the joints in the table for the next visitors.')+
       ' '+Object.keys(f.visits).length+' readings. News in Hartwood, the Little Gull, the railway, the surgery and the debtors’ prison brings other guests.'
   }
-  if(excluded(c,k))return guestHead(k)+' · '+home(c,k)+'\n\n'+refusal[k][1]+'\n\nNo private conversation without a deposit. You can still take the first public question to a dealer.'
+  if(excluded(c,k))return guestHead(k)+' · '+home(c,k)+'\n\n'+refusal[k][1]+'\n\n'+(f.heard.includes(k)?'They want a deposit before you go any further with the reading.':'No private conversation without a deposit. You can still take the first public question to a dealer.')
   const g=guests[k]
-  return guestHead(k)+' · '+home(c,k)+'\n\n'+g[3]+'\n\n'+(f.heard.includes(k)?'Try “'+wanted(f,k)+'” in the subject index.':'Private talk is free. Heart and speech 4 or a certificate in '+speech[g[2]].name+' saves two hours.')+
+  return guestHead(k)+' · '+home(c,k)+'\n\n'+g[3]+'\n\n'+(f.heard.includes(k)?'Try “'+wanted(f,k)+'” in the subject index.':privateAsk(c,k)?'You can speak privately now without losing time.':'A private talk takes two hours. Heart plus speech 4 or a certificate in '+speech[g[2]].name+' saves the time.')+
     ' Brought · '+(carry(f).map(id=>titles[id][1]+' ('+titles[id][3]+')').join(', ')||'no books')+'.'
 }
 const carry=f=>[...new Set([f.open,...f.hold].filter(Boolean))]
@@ -143,7 +145,7 @@ export function tableActions(c,add){
     const group=title
     act(add,'read'+id,'Read “'+title+'” again',()=>c.log(text),'Review before choosing.',group)
     add('give'+id,'Read together at the table',{group,hours:2,hint:'Keep the notes here. Visit in 12 hours. Choose one book for this reader.'},()=>together(c,k,id,false))
-    add('copy'+id,'Make a private copy',{group,hours:1,cost:skilled?{}:{cloth:1},hint:'Extra lore practice. Visit in 24 hours. Craft 3 or Laet’s confession saves cloth.'},()=>together(c,k,id,true))
+    add('copy'+id,'Make a private copy',{group,hours:1,cost:skilled?{}:{cloth:1},hint:'Keep their name off the lending sheet. Extra lore practice. Visit in 24 hours. Craft 3 or Laet’s confession saves cloth.'},()=>together(c,k,id,true))
   }
 }
 
@@ -153,8 +155,18 @@ export function fieldActions(c,add){
     const [,at]=guests[k]
     if(at!==c.at||!ready(c,k))continue
     const w=weather(c), sheltered=c.trait('rain')>0||!(w.wet||w.storm)
-    add('visit'+k,'Call on '+guestHead(k),{group:'Returned books',hours:(fluent(c,k)?0:1)+(sheltered?0:1),
-      hint:titles[f.visits[k].book][1]+'. '+(sheltered?'':'An extra hour in bad weather without rain protection. ')+(fluent(c,k)?'You speak the local language.':'')},()=>finish(c,k))
+    const hours=(fluent(c,k)?0:1)+(sheltered?0:1),group='Returned books'
+    const hurt=excluded(c,k),publicName=hurt&&!f.visits[k].solo
+    const hint=titles[f.visits[k].book][1]+'. '+(sheltered?'':'An extra hour in bad weather without rain protection. ')+(fluent(c,k)?'You speak the local language. ':'')
+    if(publicName)add('clerk'+k,'Send a clerk to strike the name of '+guestHead(k),{group,hours,hint:hint+'The clerk gets your gift. You can still finish the visit.'},()=>{
+      c.log(refusal[k][1]+'\n\nYou send a message to the lending desk. A clerk comes back with the slip torn in two. They let you in.')
+      finish(c,k,true)
+    })
+    add('visit'+k,(publicName?'Strike the name yourself and visit ':'Call on ')+guestHead(k),{group,hours:hours+(publicName?3:0),
+      hint:hint+(publicName?'They’ve heard what you did. Spend three extra hours clearing the lending record to keep your gift.':hurt?'Your private copy kept their name off the record.':'')},()=>{
+      if(hurt)c.log(refusal[k][1]+'\n\n'+(publicName?'Three hours with the district ledger. You find the name under a different spelling and cut it out. You leave a small square of paper on the step. After a while the door opens.':'“Did you give them my name?” You hold up the wrapper, as plain as the day you folded it. They turn it over twice before they ask you in.'))
+      finish(c,k)
+    })
   }
 }
 export function post(c,to){
@@ -168,7 +180,7 @@ export function post(c,to){
 }
 export function guestsNote(c){
   const f=c.f,news=[]
-  if(f.guest)news.push(guestHead(f.guest)+' · '+wanted(f,f.guest)+'.')
-  for(const k of appointments(c))news.push(guestHead(k)+' · '+home(c,k)+(ready(c,k)?' now.':' in '+(delay(f,k)-c.hour)+'h.'))
+  if(f.guest)news.push(guestHead(f.guest)+' · '+(excluded(c,f.guest)?'deposit required at the long table':wanted(f,f.guest))+'.')
+  for(const k of appointments(c))news.push(guestHead(k)+' · '+home(c,k)+(ready(c,k)?' now.':' in '+(delay(f,k)-c.hour)+'h.')+(excluded(c,k)&&!f.visits[k].solo?' They want their name off the lending sheet.':''))
   return news.join(' ')
 }

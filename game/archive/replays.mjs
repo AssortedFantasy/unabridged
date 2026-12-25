@@ -25,7 +25,16 @@ const nine=[foyer,cellar,p('enter boxlash blackgone pin sides boxrise blackaudit
 const firstLie=[route('green market quay free spire ink pressRoom'),
   ['start','war','mast','targetjack','startwar','lie'].map(k=>'press:'+k),route('ink still libHall arStacks'),
   p('shelfletters opencloth openempty'),table,p('meetreporter')]
+const confidence=[route('green'),'spin',route('market quay free spire ink pressRoom'),'press:start',
+  route('ink still libHall arStacks'),p('themeNotice openprint'),table,p('meetreporter private')]
+const slander=[route('arStacks libHall still ink pressRoom'),['war','mast','targetjack','startwar','lie'].map(k=>'press:'+k)]
 export const tests=[
+  {name:'Yesterday’s confidence',steps:[confidence,slander,route('ink still libHall arStacks arTable'),p('bond giveprint')],
+    check:c=>c.f.deposit.reporter===9&&c.f.visits.reporter.book==='print'},
+  {name:'The clerk’s share',steps:[confidence,p('giveprint'),slander,'rest','go:ink',p('clerkreporter')],
+    check:c=>c.done('archive:visitreporter')&&!c.has('ink')},
+  {name:'A plain wrapper',steps:[confidence,p('copyprint'),slander,'rest','rest','rest','go:ink',p('visitreporter')],
+    check:c=>c.done('archive:visitreporter')&&c.has('ink')},
   {name:'Elver throws the book',steps:[firstLie,p('betrayguest')],check:c=>c.f.expelled.includes('reporter')&&c.done('archive:dealer')},
   {name:'Elver asks a price for silence',steps:[firstLie,p('bond private')],check:c=>c.f.deposit.reporter===9&&c.f.heard.includes('reporter')},
   {name:'A remembered passage',steps:[foyer,p('shelfletters opencloth openempty'),table,p('meetsister private fetchAsk givecloth')],check:c=>c.f.visits.sister.book==='cloth'},

@@ -22,6 +22,8 @@ Neither visit expires. Start other readings or leave the library while you wait.
 
 Readers may remember a [private library deal](library.md), the sale of a banned writer’s address or an attack in [the newspaper](press.md). Someone directly affected may refuse to speak privately without a deposit of 9 coin, or 3 for sworn witnesses and experienced listeners. You get it back on your visit. Selling a visitor’s story instead pays immediately and closes that relationship permanently.
 
+Readers can change their minds after you’ve spoken. If you hurt them before the reading, they’ll ask for the deposit when you return. If the book is already out, a private copy protects their name. For a public reading, spend three extra hours at the visit removing their name from the lending sheet or let a clerk take your gift for doing it. Either choice counts towards the bell.
+
 ### In the bindery
 
 Bookmark two different works. The bindery shows every change before you commit. Your **Commonplace book** gives its benefits while equipped in the tool slot. Rebinding replaces the contents without affecting your reading history. The same subject twice gives its benefit only once.
