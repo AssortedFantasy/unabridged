@@ -40,7 +40,7 @@ The Fork of the extra guest from [The Wedding Breakfast](pair.md), the old wood 
 
 With the letter in hand, visit Linn, Lace or Viol. Have a private conversation and get personal standing to 2 to ask for a kiss. Each of you can court one person. A breakup rules out courting that person again.
 
-Have the right person dance with their lover, in any mask. Return to the lover’s house after the ball and **before** moving the bed. Money, a calling and who else you’re travelling with can change what happens behind closed doors. Settle your lover’s house problem in winter, answer any private question you want them to remember, then make your vow before letting go of the second ring. A vow for Tuesday commits them to a life in the wood. Your own partner offers full recovery at home once a day.
+Have the right person dance with their lover, in any mask. Return to the lover’s house after the ball and **before** moving the bed. Money, a calling and who else you’re travelling with can change what happens behind closed doors. Settle your lover’s house problem in winter, answer any private question you want them to remember, then make your vow before letting go of the second ring. A vow for Tuesday commits them to a life in the wood, even if they already asked for another future at the stair. Your own partner offers full recovery at home once a day.
 
 ### The ball and the king’s bed
 

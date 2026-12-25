@@ -108,10 +108,14 @@ export function winter(c,add){
   if(f.end||!f.wins[k]||f.kept[k]!==actor(f))return
   privateDebt(c,add,k)
   const [ask,line]=affairs[k]
-  talk(c,add,'vow'+k,ask,line+later(c,k),{group:'Private life',hint:'Keep this relationship when you let the other ring go.'},()=>{
+  talk(c,add,'vow'+k,ask,line+later(c,k),{group:'Private life',hint:f.tue?'Promise to stay here as a citizen. This replaces any other choice at the stair.':'Keep this relationship when you let the other ring go.'},()=>{
     c.mark('vow'+k,'Made a home with '+houses[k].name+' for '+people[actor(f)])
     f.vows??={}
     f.vows[actor(f)]=k
+    if(f.tue&&f.motion&&f.motion!=='citizen'){
+      c.log(f.motion==='road'?'I send my berth back to the captain. He sends me a little drawing of the view I’ll be missing. I give him one of my own, from the window we’ll have upstairs.':'I tell Friday I’ve changed my mind. “I was rather counting on another pair of hands,” he says. “You shall have them,” I tell him. “You’ll just have to come round and knock.”')
+      f.motion='citizen'
+    }
   })
 }
 
@@ -256,7 +260,9 @@ export function judgment(c,add){
   }
   if(f.tue) add('alter','Pull my hand back',{group,hours:0},()=>{delete f.motion;c.log('The doctor goes on waiting for me, rocking a little on his heels.')})
   else{
-    add('judge','Let go · '+finals[f.motion][0],{group,hint:'End your shared life. Complete any private vows first.'},()=>conclude(c,f.motion))
+    // Earlier saves could keep a proposal made before Tuesday's private vow.
+    const motion=f.vows?.tue?'citizen':f.motion
+    add('judge','Let go · '+finals[motion][0],{group,hint:'End your shared life. Complete any private vows first.'},()=>conclude(c,motion))
     add('abolish',finals.free[0],{group,hint:'End all service in the windows. Tuesday chooses their fate.',disabled:!f.proof.money||!f.proof.shaft||count(f)<4?'Need the pay list, the half arrow and two more exhibits.':''},()=>conclude(c,'free'))
   }
 }
