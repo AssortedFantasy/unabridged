@@ -4,7 +4,7 @@ From Brackenford Green follow the path into the Red Cantons and enter the Hall o
 
 ## Play
 
-Get to know Joa in the hall, Moth and Fat in the kitchen, Sella and Petal in the wardrobe. Finish each conversation, then ask Moth for a rehearsal in the hall. The threatened bankruptcy can wait indefinitely.
+Get to know Joa in the hall, Moth and Fat in the kitchen, Sella and Petal in the wardrobe. The welcome and fee for carrying the flag depend on your reputation, purse and trade. Finish each conversation, then ask Moth for a rehearsal in the hall. The threatened bankruptcy can wait indefinitely.
 
 Until you serve supper you can climb into a trunk with Sella, sit for Moth and steal a boat with Joa after dark. You can do all three. A kiss is optional and doesn’t lock you into a relationship. Complete each outing to make it easier to get close later.
 
@@ -42,6 +42,10 @@ Choose just one person, as friend or lover, or leave single. Sitting beside some
 - Find Moth in the kitchen. Rent an allotment for 3 coin after a sale or sort the accounts after a voyage.
 - Find Sella upstairs. Build a stage if you divided the building.
 - Find Joa in the hall. Contribute 4 coin towards the houseboat after opening the theatre.
+
+The same declaration can land differently for a public figure, a broke adventurer or somebody with a lover in the mirrored wood. Once you’ve explored one place together you can spend an evening alone. You can give them a private name for you. They’ll remember it and what you asked about when you quarrel. Going to bed together is optional.
+
+Sharing labour matters too. Every daily favour and every corresponding lead companion work action in Good Company counts. After three jobs, take a turn at their work or contribute supplies. They resume helping the next eligible day. A shared evening completed or a previous turn doing their job stretches the limit to five jobs. Paying to lighten the load adds two to the limit. Travel and other relationship scenes continue during a break.
 
 Use the exploration action together in three different places outside the hall and its rooms. Each gives 4 health. After at least 48 hours together, talk through a disagreement. After 168 hours from choosing your companion, go back to the hall to decide between keeping house and travelling for life. Both choices allow further travel.
 

@@ -62,7 +62,7 @@ export function aid(c,add){
  const [job,txt,cost,gain,num,skill]=actions[k]
  use('work',job,group,1,num+' '+c.item(gain).name.toLowerCase()+'. '+skill+' practice.',()=>{
    c.give(gain,num);c.log(txt);c.xp(skill)
- },{cost:cost?{[cost]:1}:{},hours:p.trust>=5?1:2})
+ },{cost:cost?{[cost]:1}:{},hours:p.trust>=5?1:2,disabled:c.state.flags.pair?.unpaid&&['sella','moth','joa'].includes(k)?'Share the work in The Wedding Breakfast first.':''})
  if(c.hp<c.maxHp)use('catch','Stop for breath',group,1,'Recover '+(5+c.rank('heart'))+' health.',()=>{
    c.log(cast[k].hurt);c.heal(5+c.rank('heart'))
  },{hours:0})

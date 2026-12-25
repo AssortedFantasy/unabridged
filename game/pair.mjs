@@ -1,6 +1,7 @@
 // pair:commons, :divide or :sale settle the feud. :duet gets Sella and Joa together.
 // pair:sella, :moth, :joa, :friend or :single record a choice after supper.
 // pair:home or :road after a long courtship. Current travelling companion in f.away (S/M/J).
+import {begin,privateTime,labourDone,working,quarrel,reconcile,endnote,job} from './pair/private.mjs'
 import {story} from '../story.mjs'
 
 const opening = String.raw`
@@ -12,7 +13,6 @@ const opening = String.raw`
 : !door|A woman comes down the steps with a heavy carved chair on her back. She takes one look at you and shouts “ANOTHER.” From the house a voice calls “Is it a big one?”
 door +pairFork|Ask if there’s room at the wedding|“There was. Thirty years ago.” She puts the chair down under you. “I’m Fat Bell, proprietor. See the pretty one up there with the telescope? My ex-wife Petal Plover. Also proprietor. That’s the difficulty.”\n\nWhen they married here they swore to keep open house. When they divorced, each swore a solemn oath to drive the other out. Ever since the Reversal every promise made in the hall adds a chair to the wedding table and fetches a hungry stranger off a road somewhere.\n\n“You ought to have seen it the day we had the swearing in of the militia.”
 : door !work|Two families have drawn up in lines on the floor. A man with jam on his cuffs is walking between them with a very small white flag.
-work door +coin:3|Carry the flag for the man|“Thank you. Had to blow my nose.” He introduces himself as Moth, Petal’s nephew. She’s bringing an action against Fat for maliciously promising to pay the milkman on Plover credit. The Bells have retaliated with an undertaking to keep the peace, which has brought in a very large bear.\n\n“You’ve come at a good time. Going under on Friday, we are. Could you seat six for a settlement supper before we go bust? My aunt, Fat, Sella Bell and me, you and the bailiff. We’ll hold off Friday till you get back.”|Take charge of the settlement supper. No deadline.
 : work !ready|Moth and Fat are looking after the bear in the kitchen. Sella and Petal are dressing for battle up in the wardrobe. Joa the bailiff is making a valuation of the hall.
 jo work !ready|Help the bailiff count the spoons|Joa has one of those handsome faces that make it hard to guess a person’s age until they try to get up from a low seat. They get up in three goes. “Forty-eight. Including knees. Seven hundred and eleven spoons.” A wink. “Same question, usually.”\n\nThe crown will auction the hall if no better arrangement can be made. Joa hopes it comes to that. “I get one penny in twenty. I could buy a little boat. Get the hell away from furniture.”
 swear jo !answer =answer ~guile:2|Promise Joa a boat, very loudly|A wet sailor materialises at the table and starts in at once on his grace. He was going down for the third time, he tells you later. Joa takes you aside. “What if we tried it at the scene of a great disaster? On a sinking island? Could we be sure of getting the right people?” You have to remind them repeatedly about the boat.
@@ -250,7 +250,7 @@ function court(c,add) {
           f.visits=[]
           f[id]=1
           c.mark(id,romance?'Fell in love with '+n:'Took to the road with '+n)
-          c.log(romance?p.memory(f)+'\n\n'+p.love:p.friend)
+          begin(c,k,p,romance)
         })
       }
     }
@@ -274,12 +274,14 @@ function court(c,add) {
     })
   }
   if(!f.away)return
-  if(f.lastJob!==c.day)add('help',p.talent,{group,cost:p.cost,hint:p.benefit+' Once a day.'},()=>{
-    c.give(p.give,k==='J'?5:2)
+  privateTime(c,add)
+  if(working(c,add)&&f.lastJob!==c.day)add('help',p.talent,{group,cost:p.cost,hint:p.benefit+' Once a day.'},()=>{
+    c.give(p.give,(k==='J'?5:2)+(f.splitIncome?1:0))
     c.xp(p.xp,2)
     if(k==='M')c.heal(5)
     f.lastJob=c.day
     c.log(p.trick)
+    labourDone(c)
   })
   const count=f.visits.length
   if(!grounds.includes(c.at)&&!f.visits.includes(c.at)&&(count<3||p.special[c.at])){
@@ -293,16 +295,17 @@ function court(c,add) {
   if(count>=3&&c.hour>=f.together+48&&!f.talk){
     add('talk','Find out what’s troubling '+n,{group},()=>{
       f.talk=1
-      c.log(p.row)
+      f.scene=quarrel(c,p)
+      c.log(f.scene)
     })
   }
   if(f.talk&&!f.peace){
-    for(const id of ['keep','change'])add(id,p[id],{group},()=>{
+    for(const id of ['keep','change'])add(id,f.custom?f.custom[id==='keep'?0:1]:p[id],{group},()=>{
       f[id]=1
       f.peace=1
-      c.log(p[id==='keep'?'yes':'no'])
+      reconcile(c,p,id)
     })
-    add('recall','Go back over the trouble',{group,hours:0},()=>c.log(p.row))
+    add('recall','Go back over the trouble',{group,hours:0},()=>c.log(f.scene||p.row))
   }
   if(f.peace&&!f.future&&c.hour>=f.together+168&&here){
     for(const id of ['home','road'])add(id,id==='home'?'Keep house together':'Make a life on the road',{group,hours:6,hint:'Choose a future. You can still travel together.'},()=>{
@@ -310,6 +313,7 @@ function court(c,add) {
       f.future=1
       c.mark(id,(id==='home'?'Kept house with ':'Took to the road for good with ')+n)
       c.log((f.friend?'Friends for life. You shake hands on it in the yard, out of earshot of the chairs.':'On the steps, safely outside the hall, you make your promises to one another. The two little stone brides look on.')+'\n\n'+p[id])
+      endnote(c)
     })
   }
 }
@@ -325,6 +329,8 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 ? ready|Rehearse the seating at the Hall of the Two Wives. Before serving, optional outings in the kitchen, the wardrobe and the hall after dark.
 ? work|Get to know Joa in the hall, Moth and Fat in the kitchen, Sella and Petal in the wardrobe. Meet in the hall to plan supper.
 ? door|Take the flag in the Hall of the Two Wives in the Red Cantons.
+%cloak path:past path:pastcell path:trainguile path:takesalt ${first} ${date} ${inn} float joa @vine stop private direct secret stayIn @green stop @market stop ${week} talk keep @green @vine @pairHall road|A face on a poster|#pair:road stayIn
+%fair path:past path:pastcourt ${first} plan seatM seatF seatJ seatS seatP serve divide @pairKitchen moth @pairHall @vine @green @market buy:herb buy:herb buy:herb help rest rest rest help rest rest rest help shareWork|A turn in the kitchen|!unpaid care
 %duet ${first} boat name cook @pairLoft trunk past repertory @pairHall note ${inn} @pairKitchen book moth|Floating theatre|#pair:duet #pair:commons #pair:moth
 %road ${first} ${date} ${inn} float joa @vine @green @market @quay stop @market @green stop @inn stop ${week} talk recall keep @green @vine @pairHall road stay join|Houseboat|#pair:road #pair:joa join
 %home ${first} ${date} plan seatM seatF seatJ seatS seatP serve divide board @pairLoft stage sella @pairHall @vine stop @free stop @court stop ${week} talk change @free @vine @pairHall home help|The school|#pair:home +ink:2
@@ -336,7 +342,12 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 `,{
   enrich:{pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}}},
   guide:{at:'vine',text:'Set a table for six at the Hall of the Two Wives. A family feud and several private invitations await.'},
-  actions(c,add){seating(c,add);court(c,add)},
+  needs:['path'],
+  after(c,a){
+    if(a.id!=='bond:work'||!c.f.away)return
+    if(c.state.flags.bond?.active===({S:'sella',M:'moth',J:'joa'})[c.f.away])labourDone(c)
+  },
+  actions(c,add){job(c,add);seating(c,add);court(c,add)},
   scene(c){
     const f=c.f
     if(c.at==='pairHall'&&f.plan)return chart(f)
@@ -348,6 +359,7 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
     const n=people[f.partner]
     if(!f.away)return n+' is waiting in the Hall of the Two Wives.'
     const us=(f.friend?'Travelling with your friend ':'Travelling with ')+n+'. '
+    if(f.unpaid)return us+'Help with the work before asking for more.'
     if(f.future)return us+(f.home?'You keep house together.':'You live on the road.')
     if(f.visits.length<3)return us+'Explore together in three places outside the hall ('+f.visits.length+'/3).'
     const wait=f.together+(f.peace?168:48)-c.hour

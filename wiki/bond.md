@@ -26,7 +26,7 @@ Change companions at the inn or other meeting places, including the green, marke
 
 ## Connections
 
-Friends and lovers travelling with you from [The Wedding Breakfast](pair.md) can take the lead. Their original relationship and daily abilities continue even if someone else leads. If they stay at the hall or the partnership ends, they stop leading too.
+Friends and lovers travelling with you from [The Wedding Breakfast](pair.md) can take the lead. Their original relationship and daily abilities continue even if someone else leads. Work for a companion from the hall counts towards the same break as their other daily jobs. When they ask, help in The Wedding Breakfast to resume both kinds of work. If they stay at the hall or the partnership ends, they stop leading too.
 
 People from [The Country Under the Stairs](mirror.md) can join after judgment. Personal stories can use experience from the [Parliament of Wicks](fen.md), [the drowned railway](deep.md), [the court of small forfeits](heist.md) and many other journeys. If you’re curious how a companion views a decision you already made, look under Talk on the road.
 
