@@ -24,6 +24,10 @@ const complete=[government,room,p('askcellar askpartner'),into,p('askname'),rout
   report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
   'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
 export const tests=[
+  {name:'News of the woodcutters',steps:['go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window',
+    'go:green','tell','go:market','buy:rope','go:green','go:woods','home',route('fen under still ink pressRoom'),
+    p('start letters'),Array(3).fill('rest'),p('newscore_home againnews'),Array(9).fill('rest'),p('reply carry'),
+    route('ink still under fen woods green'),p('deliver')],check:c=>c.done('press:letters')&&c.f.returned['core:home']>0},
   {name:'A story out of Hartwood',steps:['go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window',
     route('green market'),'buy:ink','buy:cloth',route('quay free spire ink pressRoom'),p('start'),into,p('asktally'),
     'go:ink',p('askbath'),room,front('votes'),p('wire wirecore:window head-1 usesole usetally usebath runextra preview'),awaitPost],

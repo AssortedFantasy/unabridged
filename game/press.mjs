@@ -8,6 +8,9 @@
 import {office,bench,vault,start,field,pages,deskScene,tick,leadText,onTheRoad,openVault} from './press/editor.mjs'
 import {chamber,chamberScene,tasks,below,belowScene} from './press/politics.mjs'
 import {tests} from './press/replays.mjs'
+// Sunday supplement · press:letters, :reader (three). pressSatchel improves
+// haul and speech. Letter dates use absolute mark hours in press/letters.mjs.
+import {lettersInit,lettersNote,lettersScene,letters} from './press/letters.mjs'
 
 export default {
   id:'press',title:'The Little Gull',
@@ -18,13 +21,14 @@ export default {
     [vault]:{name:'The reservoir under the pier',links:[],desc:'Water welling up through the joints of a black tank. Ranks of little doors, numbered in white, reach away in long perspective. The beat of a drum feels like a finger tapping you between the shoulder blades.'}
   },
   items:{
-    pressCard:{name:'Publisher’s card',desc:'A gilt gull against a strip of grey sand. Follow your leads from the Little Gull at the Lettered Coast.'},
+    pressCard:{name:'Publisher’s card',desc:'A gilt gull against a strip of grey sand. Follow your leads from the Little Gull at the Lettered Coast.',slot:'charm',traits:{speech:1},tags:'paper'},
+    pressSatchel:{name:'Reader’s satchel',desc:'A little pocket for a strip of addresses. A very large one for everything else.',slot:'back',traits:{haul:2,speech:2},tags:'leather cloth'},
     pressDie:{name:'Sile’s plate',desc:'Print a fresh sheet of bank paper at the Little Gull once a day for 8 coin.'},
     pressType:{name:'Golden alphabet',desc:'Set a letter of credit daily at the Little Gull for a gem.'}
   },
-  init:()=>({start:false,vote:0,recall:false,law:{},bill:'',petition:{},teeth:[],rescue:'',final:''}),
+  init:()=>({start:false,vote:0,recall:false,law:{},bill:'',petition:{},teeth:[],rescue:'',final:'',...lettersInit()}),
   tick,
-  journal(c){return leadText(c)||tasks(c)||undefined},
+  journal(c){return [lettersNote(c),leadText(c)||tasks(c)].filter(Boolean).join(' ')||undefined},
   scene(c){
     const f=c.f
     if(!f.start){
@@ -33,7 +37,7 @@ export default {
       return
     }
     if(c.at===bench)return chamberScene(c)
-    if(c.at===office)return deskScene(c)
+    if(c.at===office)return lettersScene(c)||deskScene(c)
     if(c.at===vault)return belowScene(c)
     if(c.at==='ink'&&f.rescue)return f.rescue
     return onTheRoad(c)
@@ -45,6 +49,7 @@ export default {
       return
     }
     field(c,add)
+    letters(c,add)
     if(c.at==='ink'&&(openVault(f)||f.vote))add('down','Go below the pier',{hint:'The reservoir and the machines of the old rescue service.'},()=>{
       c.move(vault)
       c.log('The watch lets your card fall through a slot. It is waiting for you at the bottom, with a little round bite taken out of one corner.')
@@ -58,6 +63,7 @@ export default {
     }
     if(c.at===bench)chamber(c,add)
     if(c.at!==office)return
+    if(f.tab==='desk'&&f.papers)return
     pages(c,add)
     if(f.tab!=='desk')return
     if(c.has('pressDie')&&f.die!==c.day)add('sell','Print bank paper',{hint:'8 coin once today.'},()=>{

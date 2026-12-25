@@ -38,6 +38,10 @@ After three issues, clear any injunction and take the confidence vote in Parliam
 
 ## Connections
 
+**Open the Sunday letters** at the counter for a separate collection of local news. A report arrives 24 hours after a covered event, even if you took charge later. A personal letter follows at 96 hours. These also cover smaller stories, from a family returning to Brackenford to the fate of the Little Gull’s missing-person ads. The letters have no deadline. Carry one at a time to the named place to restore one trust and receive a local gift. Return an undelivered letter to the box to change assignments.
+
+Heart plus speech of 4 or training with the [archive](archive.md) shortens a visit from three hours to one and doubles the gift. Equip your Publisher’s card for one speech. Answer three letters for the Reader’s satchel, which grants two haul and two speech.
+
 News from finding Rue in [Hartwood](core.md), completing the [King’s Survey](atlas.md), achievements at the [West Bank Library](library.md) and many other adventures appears under **Choose a dispatch**. Each dispatch runs once. Completing the survey also speeds up interviews on the Lettered Coast.
 
 Heart 3, showing mercy in [the heist](heist.md) or earning counsel’s standing at [court](bar.md) cuts advance protection from 6 coin to 3. A charter at court, the West Bank nursery, the [maritime accord](sail.md), the [silk workers’ union](silk.md) and [peace at court](host.md) can each win free canvassing in one ward.
