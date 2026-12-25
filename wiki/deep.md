@@ -10,6 +10,8 @@ A new trip starts with 13 beats of light, no strain and a seven-item hod. Railwa
 
 Finds in the hod enter your pack only on extraction. Overflow stays at the station. At 8 strain a rockburst deals 4 damage, drops the oldest stack there and resets strain. Listen for shifting rock to shed 3 strain. Defeat caches the whole load where you fell. Check the journal for cache locations. A lethal blow on departure leaves the goods at the station you tried to leave.
 
+Use **Sort hod and cache** to make room for a better find or choose which stack to take. Opening the hod is free. Each transfer takes one beat, including enemy attacks and rescue time. **Recover cached goods** still takes everything that fits in a single beat.
+
 ### Beasts
 
 Read the next move. Even leaving on foot gives the beast a turn.
@@ -28,7 +30,7 @@ Each central valve steers the next drop. East from E wraps to W and west from W 
 
 Spend a pressure pearl at Nell’s workshop for a 22-beat lamp. Rope and cloth double the hod. Two iron buy a scale coat. A glass nautilus and pearl make a reusable winding horn that drives beasts off for 5 strain.
 
-After surveying seven stations, winding to the next seam replaces veins, beasts and plumbing. **Retrieve any caches first.** Survey progress, cage stops and settlement choices survive.
+After surveying seven stations, winding to the next seam replaces veins, beasts and plumbing. **Retrieve any caches first.** Survey progress, cage stops and settlement choices survive. You can't turn the mountain while miners are trapped. Finish the rescue or send the reserve crew from Copper Delve. Calling them early leaves only the people you haven't lifted badly hurt.
 
 ### Pit work and the night shift
 
@@ -40,7 +42,7 @@ After one trip, open Nell’s tool room at Copper Delve. Each pattern takes fixe
 
 ## Connections
 
-Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A tallow hand from Aul adds 12 lamp beats and clears strain when light falls below ten. A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md).
+Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A tallow hand from Aul adds 12 lamp beats and clears strain when light falls below ten. A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md). If a [Shield-bearer’s watch](mud.md) saves you while moving between stations, you stay where you started. Ring for extraction to get the load home safely.
 
 ## Spoilers
 

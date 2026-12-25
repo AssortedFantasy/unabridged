@@ -97,6 +97,14 @@ export function dogsAndTools(c,add) {
   if(!f.tours)return
   bench(c,add,plans,'Nell’s tool room')
   if(f.needle)return
+  if(f.bell==='running'||f.bell==='ready')add('reserve','Send the reserve crew instead',{
+    group:'The night shift',hours:6,
+    hint:'Final. End your rescue. '+remaining(f)+' will come up injured. Keep everyone already lifted safe.'
+  },()=>{
+    f.time=0
+    c.log('You leave the bell cord in Nell’s hand. She draws the long slow signal for the back road.')
+    resolve(c)
+  })
   add('props','Cut screw props',{group:'Pit supplies',cost:{wood:1,ore:1},hint:'Spend below to lever a fall or relieve strain. Two props. Three at craft 3.'},()=>{
     c.give('deepProp',2+Number(c.rank('craft')>=3))
     c.xp('craft',2)

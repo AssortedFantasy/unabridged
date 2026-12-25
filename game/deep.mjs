@@ -86,6 +86,7 @@ function fill(c) {
 function arrive(c,i) {
   const f=c.f
   f.at=i
+  f.sorting=false
   if(!f.seen.includes(i)) {
     f.seen.push(i)
     c.xp('lore')
@@ -167,7 +168,10 @@ function beat(c,noise=0,guard=0,target=null) {
     const before=c.hp
     c.hurt(hurt)
     if(c.trait('guard')) c.log('After protection you lose '+(before-c.hp)+' health.')
-    if(!c.hp) return
+    if(!c.hp) {
+      if(target!==null)c.log('You collapse before leaving '+pos(f.at)+'.')
+      return
+    }
   }
   if(target!==null) arrive(c,target)
 }
@@ -203,7 +207,6 @@ function surface(c,add) {
   const f=c.f
   function lower(i) {
     if(!f.rooms.length) fill(c)
-
     f.lamp=maxLight(c)
     f.strain=0
     f.petUses=1+Number(c.rank('heart')+c.rank('wild')>=6)
@@ -235,9 +238,33 @@ function surface(c,add) {
     c.give('coin',9)
     c.log('Nell holds it in her fist until it squeaks. “Real.”')
   })
-  if(f.seen.length>=7) add('shift','Wind the railway to the next seam',{hours:6,hint:'Replace veins, beasts and pipes. Abandon all caches. Keep settlements, survey and cage stops.'},()=>{
+  if(f.seen.length>=7) add('shift','Wind the railway to the next seam',{hours:6,disabled:f.bell==='ready'||f.bell==='running'?'Finish the rescue or send the reserve crew':'',hint:'Replace veins, beasts and pipes. Abandon all caches. Keep settlements, survey and cage stops.'},()=>{
     fill(c)
     c.log('The platform stays dead level while the mountain rotates. At the sixth hour you bite down on a tooth you lost in childhood.')
+  })
+}
+// Moving one stack is a real beat, even during a rescue or in a fight.
+// Opening the hod is free. Retain the ordinary one-beat bulk recovery.
+function sortHod(c,add){
+  const f=c.f,r=room(f),group='Hod and cache',free=Math.max(0,capacity(c)-count(f.bag))
+  if(!count(f.bag)&&!count(r.stash))return
+  const open=f.sorting===f.at
+  add('sort',open?'Close the hod':'Sort hod and cache',{group,hours:0,hint:'Inspect for free. Transfer one stack per beat. Beasts still act.'},()=>{
+    f.sorting=open?false:f.at
+    c.log(open?'You draw the straps tight.':'You set the hod between your boots. The oldest stack lies nearest the lid.')
+  })
+  if(!open)return
+  for(const [id,n] of Object.entries(f.bag))add('store'+id,'Cache '+n+' × '+c.item(id).name,{group,hint:'One beat. Leave the whole stack at '+pos(f.at)+' until the seam changes.'},()=>{
+    r.stash[id]=(r.stash[id]||0)+n
+    delete f.bag[id]
+    c.log('You scratch '+pos(f.at)+' on the slab above your '+c.item(id).name.toLowerCase()+'.')
+    beat(c)
+  })
+  for(const [id,n] of Object.entries(r.stash))add('pick'+id,'Take '+Math.min(free||n,n)+' × '+c.item(id).name,{group,disabled:free?'':'Make room in the hod',hint:'One beat. The rest stays under the slab.'},()=>{
+    delete r.stash[id]
+    const qty=pack(c,id,n)
+    c.log('You wrap '+qty+' × '+c.item(id).name+' and pack it beside the lamp.')
+    beat(c)
   })
 }
 function conflict(c,add) {
@@ -489,7 +516,7 @@ export default {
         beat(c,0,0,j)
       })
     }
-    add('out','Ring for extraction',{group,hint:'Return to the mine with your entire load. Always safe.'},()=>extract(c))
+    add('out','Ring for extraction',{group,hint:'Return to the mine with your entire load. Always safe.'+(f.bell==='running'?' Rescue clock pauses.':'')},()=>extract(c))
     add('map',f.chart?'Fold map':'Show survey map',{group,hours:0,hint:'No wick cost. ~ means wet.'},()=>{
       f.chart=!f.chart
       c.log(f.chart?'You spread your damp survey on your knee.':'You fold along the old creases.')
@@ -514,6 +541,7 @@ export default {
       c.log('You prise up the slab and reach in.')
       beat(c)
     })
+    sortHod(c,add)
     if(r.left) {
       const [name,item,noise,n]=seam[r.kind]
       add('dig','Mine '+name,{group:work,hint:n+' × '+c.item(item).name+' for '+noise+' strain. At '+calm(f)+' take 4 damage and drop one stack.'},()=>{
