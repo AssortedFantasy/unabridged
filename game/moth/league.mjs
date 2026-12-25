@@ -1,6 +1,6 @@
-import {hearts,species} from './book.mjs'
+import {species} from './book.mjs'
 import {rules,bout,start,ringScene} from './bout.mjs'
-import {option,party,row,note,tag,fatigue,size,pet,show} from './life.mjs'
+import {option,party,row,note,fatigue,size} from './life.mjs'
 
 export const fixtures={}
 const divisions=['At the foot of the bed','Specialty meetings','Breeders’ circuit','The long night']

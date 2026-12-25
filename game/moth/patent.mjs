@@ -1,5 +1,5 @@
-import {species,frames,hearts,moves} from './book.mjs'
-import {option,studs,list,pet,tag,size,note,row,addPet,show,party,fatigue,describeMove} from './life.mjs'
+import {species,hearts,moves} from './book.mjs'
+import {studs,list,pet,tag,note,row,addPet,show,party,fatigue,describeMove} from './life.mjs'
 import {fixtures} from './league.mjs'
 import {start} from './bout.mjs'
 
@@ -65,7 +65,6 @@ const active=f=>f.ring?.id==='patent'
 const allowed=f=>!f.ring&&!['partner','pair','quilt','turn'].includes(f.page)
 const models=f=>studs(f).filter(p=>!p.stamped&&!p.model)
 const witnesses=f=>Object.values(f.pets).filter(p=>p.generation>=2||p.model)
-const statute=f=>f.statute
 function freeAll(f){for(const p of Object.values(f.pets))p.stamped=false}
 function enact(c,id) {
   const f=c.f
@@ -190,5 +189,4 @@ export function patent(c,add){
   }
   nav('desk','Back to Kit','desk')
 }
-export function leaveRing(f) {return f.page==='office'}
 

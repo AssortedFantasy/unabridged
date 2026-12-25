@@ -12,7 +12,7 @@ export const studs=f=>Object.values(f.pets).filter(p=>!p.away)
 export const life=p=>stats[row(p)][0]+2*p.rank+2*p.drill[0]+(p.blush===2?4:0)
 export const speed=p=>stats[row(p)][1]+p.drill[2]+Number(p.blush===4)
 export const pedigree=p=>frames[row(p)]+' ('+frames[p.hidden[0]]+') / '+hearts[note(p)]+' ('+hearts[p.hidden[1]]+')'
-export const book=p=>['f'+row(p),'a'+note(p),'s'+p.kind,...(p.lesson?[p.lesson]:[])]
+export const book=p=>[...new Set(['f'+row(p),'a'+note(p),'s'+p.kind,...(p.lesson?[p.lesson]:[])])]
 export const appraise=p=>tag(p)+' · rank '+p.rank+' · '+hearts[note(p)]+' '+frames[row(p)]+' · '+life(p)+' life, '+p.drill[1]+' power, '+speed(p)+' speed'
 export const program=['Vitality','Power','Speed']
 const thresholds=[2,5,9,14,20]
@@ -140,7 +140,8 @@ export function profile(c) {
     (p.rank<5?p.growth+'/'+thresholds[p.rank]+' growth. ':'Fully grown. ')+
     'Exercises '+p.drill.reduce((a,b)=>a+b,0)+'/4.\n\n'+
     (f.page==='train'?'Each rank adds 2 life. Exercises also work on fully grown familiars.':
-    pedigree(p)+' · hidden traits in brackets. '+(p.parents.length?'Generation '+p.generation+' from '+p.parents.map(i=>pet(f,i).name).join(' and ')+'. ':p.origin+'. ')+
+    pedigree(p)+' · hidden traits in brackets. '+(p.stamped?'Patent blocks breeding. Petition in the Pattern Rooms. ':'')+
+    (p.parents.length?'Generation '+p.generation+' from '+p.parents.map(i=>pet(f,i).name).join(' and ')+'. ':p.origin+'. ')+
     species[p.kind].study+'\n\n'+book(p).map(id=>moves[id].name+' · '+describeMove(id)).join('\n'))
 }
 

@@ -1,5 +1,5 @@
 import {frames,hearts} from './book.mjs'
-import {party,pet,learn,tag,note,row,fatigue,option,show} from './life.mjs'
+import {party,learn,note,row,fatigue,option,show} from './life.mjs'
 
 // Hire out together. Riding the day cart is deliberately opt-in. The original
 // Brackenford work stays available at its normal time and rate when off duty.

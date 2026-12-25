@@ -1,0 +1,100 @@
+# Moth House
+
+At **The Velvet Border**, go inside Moth House. From the High Drovers’ Road you can get there by the Windward Steps, Blue Stair and Meridian. Mo offers one free familiar, a choice of Ford terrier, Cinder rook or Pinwheel. All three can be found again behind the curtains. The terrier is sturdy. The rook makes a fast first runner. Pinwheel hits the opposing bench.
+
+## Make a friend
+
+Each curtain belongs to one heart. The next curtain opens every two **different species**, up to ten for Night. Each has five wild species and one missing native. Repeated captures let you keep several of one species.
+
+Quiet every ringing bell. A touch flips several bells at once. Its hint shows the exact result. Touching the same bell twice puts everything back, and the order doesn’t affect the final pattern. **Ask Mo for the fingering** if stuck. Leave the temperament you want for last.
+
+| Last touch | Temperament | Benefit |
+| --- | --- | --- |
+| Sun | Bold | Start with 3 focus instead of 2 |
+| Rain | Tender | Heal 2 on returning to the ring after acting |
+| Moss | Sturdy | 4 extra life |
+| Coal | Fierce | 2 extra direct damage at half life or below |
+| Glass | Bright | 1 extra speed |
+| Night | Shy | 4 starting ward |
+
+Failure leaves you at the curtain to try again. Success earns pillow dust, twice as much for a shortest path. Brush out bedding at Mo’s for two more. Use dust to copy signatures, pin inheritance or set up preserves.
+
+## Build a team
+
+The first three recruits join automatically. In the loft select anyone to lead, leave or join. Runners in the team can work and breed. Resting recovers fatigue. Bread wakes an individual. A folded hour can wake everyone and finish incubation instantly.
+
+Each rank adds 2 life. A single walk to the toll gate reaches rank 1. Rank 5 takes 20 total growth. Exercise gives growth and lets you spend four drill slots, at most two each on vitality, power or speed. You can unlearn drills without losing rank. A quick attacker does well with two power and two speed.
+
+Every familiar has a free frame move, a one-focus heart art and a two-focus species signature. **Copy a signature** from a portrait for one dust to fill a fourth slot. At the Pattern Rooms you can fit an extra heart art in that same slot. Replacing one leaves the original three intact.
+
+## The hatching quilt
+
+Pick two awake parents of rank 1 or higher. Each gives one frame and one heart. The loft lists hidden possibilities in brackets. The passing trait is random unless pinned with one dust. A first-generation wild familiar always gives its visible traits.
+
+Once the egg is laid, roll it to choose the visible frame, sing to pick a heart, hum to set temperament and teach a family lesson. The unused frame and heart stay hidden in the young. You can raise very different siblings from the same pair. Sitting with the egg finishes the six-hour wait. A hatch also gives lunar silk.
+
+The table lists all 36 species. Read along a row for a family of one frame or down a column for the species behind one curtain. Bold entries are missing natives. Breed them or restore their wild habitats.
+
+| Frame | Sun | Rain | Moss | Coal | Glass | Night |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hound | **Morning errand** | Ford terrier | Orchard cur | Shovel jaw | Looking dog | Lost-and-found |
+| Kite | Marigold kite | **Blue mile** | Thistlemail | Cinder rook | Cutpurse gull | Letter bat |
+| Tortoise | Cathedral back | Soup island | **Old nursery** | Teakettle | Dish of stars | Basement moon |
+| Mouse | Saffron mouse | Wick rat | Button thief | **Match king** | Sugar glass | Pocket horror |
+| Newt | Butter newt | River knot | Tin gardener | Hearth tongue | **Prince of panes** | Long goodbye |
+| Moth | Silk trumpet | Linen rain | Tassel grub | Smoke widow | Pinwheel | **Pillow moth** |
+
+## Preserves
+
+Open a preserve inside a curtain for one dust. Lend up to two residents, keeping one familiar at home. Each resident gives an extra bell touch and earns growth on collection. Collect a delivery after 24 hours, up to three days at once. Recall residents freely.
+
+Help the sleeper with the right frame, then open a corridor with two residents, at least one with the local heart. The helper can be recalled between these steps.
+
+| Heart | Helper | Daily goods per resident |
+| --- | --- | --- |
+| Sun | Mouse | Bread |
+| Rain | Tortoise | Fish |
+| Moss | Hound | Cloth |
+| Coal | Newt | Iron |
+| Glass | Moth | Gem |
+| Night | Kite | Ink |
+
+## Bedside league
+
+The first saucer fight uses your leader alone. Most fixtures admit three. Bring awake runners. Knock out the opposing team or lead on average fraction of life when time runs out. Defeat costs the entry fee. Concede at any time. If you leave the house during a match, it waits for you.
+
+- Pick a move after checking the rival’s intent. Fastest acts first except in slow heats. Swapping before a move is free once per turn. Most meetings restore 1 focus per waiting runner per turn, up to 4.
+- Each move eats its matching note for a bonus, then adds a note of its own. The last three notes are **shared**. A faster rival can take your combo or supply the missing ingredient. The preview assumes their move lands.
+- Daze cancels an action. Forced swaps interrupt an opponent who has yet to move. A drain can leave a slower rival unable to pay.
+- Pierce ignores ward. Sweeps hit every opponent without triggering thorns. Venom hurts the acting runner and fades by one per turn. Leave a poisoned runner on the bench until you can cleanse.
+- Check the bill before entering. Special rules can reverse speed, double bonuses or undermine wards. The long meetings restore only 6 life between heats, even to knocked-out runners.
+
+## Connections
+
+The [Long Kennel](hunt.md) cradle opens Moss early. Finishing [the King’s Survey](atlas.md) opens Glass early.
+
+Inspect the day cart to opt into paid work in [Brackenford](core.md) and on the far roads. Matching day workers save an hour and earn two extra coin, then rest three hours. Special stops use your best awake runner for goods and growth. Return to Mo to get off duty.
+
+## Spoilers
+
+### A league route
+
+Lead with a Cinder rook and catch two Marigold kites under Sun. Fill ten portraits to open Night, find a Letter bat and teach its **Never mind** to all three kites. Train speed and power twice each and raise the team to rank 5. Rotate to a fresh runner with at least 2 focus before each attack. Fast dazes can shut down even the Porters’ healing team.
+
+Win all four meetings at the foot of the bed, then Paper armour and The storm cellar. This team qualifies for The family likeness and Perfect recall. Those wins open the first watch and then Wake the master. Use the free frame move to recover focus if forced to stay in.
+
+### Room thirteen
+
+On duty, finish four different stops including the Fox and Firkin and Orr Ferry. The Velvet Border and Lettered Coast make a convenient pair on the way. Return to the cart. Choose a home under the stairs for one wood or a ferry berth for six coin. Either permanent choice earns a folded hour.
+
+### The Pattern Rooms
+
+Licensing brings coin and lunar silk but usually seals a runner against breeding. Petition for release for seven coin. Licensing also supplies a witness for the hearing. A second-generation hatchling or winning the two-heat examination can serve instead.
+
+Resolve all three waiting-list requests. Stamping pays six coin and one silk. Helping without the press earns two dust. Help at least two without stamps to keep the worker settlement available.
+
+- **Hear each signature** to clear existing seals and make grafts free. New models can breed.
+- **Keep the Guild charter** for eight coin per new license. Petitions cost two dust. Copies from stamped cases need release to breed.
+- **Hand over the presses** to void patents and exchange two dust for silk. No more licensing.
+
+Each law is permanent. Visit the blue room afterwards to invite three new familiars home.

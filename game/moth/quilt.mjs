@@ -24,7 +24,7 @@ function price(f) {
   return n?{mothDust:n}:{}
 }
 const eta=c=>Math.max(0,c.f.egg.due-c.hour)
-const heritable=(f,g)=>[...new Set(g.parents.flatMap(id=>book(pet(f,id)).slice(2)))].filter(id=>id!=='s'+kind(g))
+const heritable=(f,g)=>[...new Set(g.parents.flatMap(id=>book(pet(f,id)).slice(2)))].filter(id=>id!=='s'+kind(g)&&id!=='a'+kind(g)%6)
 export function quiltScene(c) {
   const f=c.f
   if(f.page==='partner')return tag(pet(f))+' · '+pedigree(pet(f))+'. Choose an awake partner at rank 1 or higher. Both parents keep their skills.'
@@ -82,7 +82,7 @@ export function quilt(c,add) {
     return
   }
   const turn=(id,label,key,hint)=>nav(id,label,'quilt',()=>{
-    g[key]=1-g[key];if(g.memory==='s'+kind(g))g.memory=''
+    g[key]=1-g[key];if(!heritable(f,g).includes(g.memory))g.memory=''
   },hint)
   if(g.genes[0][0]!==g.genes[1][0])turn('roll','Roll to '+frames[g.genes[1-g.body][0]],'body','The other frame becomes hidden.')
   if(g.genes[0][1]!==g.genes[1][1])turn('sing','Sing for '+hearts[g.genes[1-g.voice][1]],'voice','The other heart becomes hidden.')
