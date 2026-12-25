@@ -11,13 +11,19 @@ Turn on **Survey property on the road** to see offers at 22 public places. The c
 | Freehold | Full price now | All receipts and the right to sell |
 | Mortgage | 3 coin now, then up to 3 per week | All receipts. Total price is four above cash. |
 | Head lease | 1 coin now, then 2–4 per week | A kitchen, permission to sublet and a chance to buy |
-| Stewardship | No purchase fee | Half the receipts rounded up. One sitting household. No resale. |
+| Stewardship | No purchase fee | Half the receipts. One sitting household. No resale. |
 
 Purchases come from your purse. **Move money** puts coin into the shared estate account for weekly bills and improvements. Withdraw earnings there too. Your purse never covers a shortfall automatically.
 
 On a head lease, review your title each week. Labour or supplies can cover rent. After two good weeks, half your payments count towards buying the house. Every third week the owner may raise the rent. Accept for a good week or appeal with ink, lore 3, a charter or admission to the court.
 
 Two short mortgage payments or six coin of head rent arrears stop new construction. Pay a full instalment or settle arrears. Repairs and day work remain available.
+
+### The tenants’ box
+
+Under stewardship, half of rent, trade, arrears collections and deliveries belongs to the tenants. You get the first odd coin and they get the next. Each address has a separate box. Choose how to spend it under **Review your title and the tenants’ box**. The highest offer for a new household here is **Ceiling rate** at three coin a week.
+
+After upkeep the tenants first spend two coin per repair on occupied rooms with three or four wear. They save for urgent repairs before other spending. The default fund then mends other damage, starting with bedrooms in use. Alternatively, pay one coin to each household with less than three saved, poorest first, or feed up to four neighbours a week for county relief. Money left over stays in the box.
 
 ## Planning a house
 
@@ -69,7 +75,7 @@ You can pay for a move by agreement. To seek possession, serve notice after the 
 
 ## Work and public use
 
-- Put a shop on the lane beside a workshop. Tools help production. The local trade score affects prices. Keep stock for a delivery instead by building without a shop. Carry one order at a time and deliver at the named public place within 48 hours for full pay.
+- Put a shop on the lane beside a workshop. Tools help production. The local trade score affects prices. Keep stock for a delivery instead by building without a shop. Carry one order at a time and deliver at the named public place within 48 hours for full pay. Late deliveries pay half. Return the goods at the original address under **Use the building → Review the delivery**.
 - **Use the building** to make gear and furniture in a workshop. Remove equipped ingredients first. A paid smith helps meet craft requirements.
 - A kitchen and spare bedroom can take overnight lodgers. A public surgery needs two care each week. A fee-paying school needs two teaching strength. Only one public use runs at once.
 - A schoolroom can store lessons. Workers with four paid weeks can teach their trade there. A parlour adds a fourth staff post.

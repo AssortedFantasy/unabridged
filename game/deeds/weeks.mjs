@@ -6,6 +6,7 @@ import {comfort,effects} from './design.mjs'
 import {ownerWeek} from './market.mjs'
 import {protectedSide} from './routes.mjs'
 import {weather} from '../weather/climate.mjs'
+import {setAside,distribute} from './common.mjs'
 
 const events=[
   ['Regular business','The stalls open on time. No change to the accounts.'],
@@ -204,8 +205,9 @@ export function close(c,h) {
     entries.push('fed '+n+' neighbours')
   }
   if(h.tenure==='trust') {
-    const share=Math.floor((rent+trade)/2)
-    f.relief+=share; credit(f,-share);entries.push('co-op −'+share)
+    const share=setAside(h,rent+trade)
+    credit(f,-share)
+    if(share)entries.push('co-op −'+share)
     if(headcount(h)) f.steward++
     if(f.steward>=5) mark(c,'cooperative','Saw five rent days through under common ownership')
   }
@@ -214,6 +216,7 @@ export function close(c,h) {
   if(trade) entries.push('trade +'+trade)
   h.food=Math.min(12,h.food); h.stock=Math.min(12,h.stock);h.medicine=Math.min(12,h.medicine)
   upkeep(c,h,e,period,entries)
+  if(h.tenure==='trust')distribute(c,h,entries)
   h.closed=ended;h.weeks++;f.months++
   h.ledger='Week '+h.weeks+' · '+events[event][0]+' · '+fmt(f.reserve-before)+' coin'+(entries.length?' · '+entries.join(', '):'')
   h.ledgers=[h.ledger,...h.ledgers].slice(0,4)

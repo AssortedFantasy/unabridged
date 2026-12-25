@@ -110,7 +110,7 @@ export function ward(c,add) {
         relate(c,p,3)
       }
       reputation(f,3); mark(c,'mutual','Put the freehold in the tenants’ hands')
-      c.log('They pass the pen around the table. A man who signs with a cross puts one arm of it right through the foundation line on the plan.')
+      c.log('They pass the pen around the table. A man who signs with a cross puts one arm of it right through the foundation line on the plan. The tenants put their share in a box for repairs. Review your title to agree a different use.')
     })
 }
 function hearing(c,add) {

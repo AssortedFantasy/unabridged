@@ -3,6 +3,7 @@ import {current,sites,site,arr,headcount,leaseAt,residents,vacant,active,staffed
 import {comfort,effects} from './design.mjs'
 import {people,first,staff} from './people.mjs'
 import {gone} from './aftermath.mjs'
+import {setAside,allocation} from './common.mjs'
 
 export const contract=(who,rate,work=false)=>({who,rate,work,weeks:0,arrears:0,purse:1,hurt:0,anger:0,
   last:'',talked:-1,free:0,trial:false,shares:0,hearing:false,protected:0})
@@ -130,8 +131,8 @@ function changeRent(c,add,h,l) {
     })
     if(l.purse) {
       const amount=Math.min(l.purse,l.arrears)
-      add('demand','Demand '+amount+' immediately',{group:'Lease',hint:'Take from savings. Lose 2 goodwill.'},()=>{
-        l.arrears-=amount;l.purse-=amount;credit(f,amount);relate(c,p,-2)
+      add('demand','Demand '+amount+' immediately',{group:'Lease',hint:'Take from savings. Lose 2 goodwill.'+(h.tenure==='trust'?' Tenants’ box gets '+allocation(h,amount)+'.':'')},()=>{
+        l.arrears-=amount;l.purse-=amount;credit(f,amount-setAside(h,amount));relate(c,p,-2)
         c.log('You hear small change shaken out of a jar behind the door.')
       })
     }
@@ -158,9 +159,10 @@ export function tenants(c,add) {
   if(f.menu==='contract') {
     const q=comfort(c,h,i).n
     const max=Math.max(2,Math.min(wage(f,h,p)+1,q+3+Number(c.rank('heart')>=4)+Number(c.trait('speech')>=2)))
-    for(const [key,name,rate,work] of terms) add(key,name+' · '+rate+' coin a week',{group:'Offer a lease',hours:2,
+    const offers=protectedTitle(h)?[terms[0],terms[1],['plain','Ceiling rate',3,false]]:terms
+    for(const [key,name,rate,work] of offers) add(key,name+' · '+rate+' coin a week',{group:'Offer a lease',hours:2,
       hint:work?'One coin plus '+duties[people[p][4]]+'.':'They need 2 coin for upkeep unless you provide food.',
-      disabled:rate>3&&protectedTitle(h)?'Rent ceiling of 3':rate>max?'Applicant offers up to '+max:f.opinion[p]<-2&&rate>2?'Only emergency terms accepted':''},()=>{
+      disabled:rate>max?'Applicant offers up to '+max:f.opinion[p]<-2&&rate>2?'Only emergency terms accepted':''},()=>{
       startLease(c,h,i,p,rate,work);nav(f,'tenant')
     })
     return

@@ -3,6 +3,7 @@ import {sites,current,active,prices,cell,create,credit,need,owned,mark,reputatio
 import {housed,startLease} from './leases.mjs'
 import {first} from './people.mjs'
 import {gone} from './aftermath.mjs'
+import {commonText,decide} from './common.mjs'
 const owners={
   wind:['Tilda Brace','A widow with a carting business. She needs a pair of hands at the depot.', 'Haul freight','wood',1],
   noise:['The yard company','A committee of foremen with a single book of bad debts. They pay for tools and iron.', 'Sharpen the cutters','ore',2],
@@ -81,12 +82,12 @@ export function titleScene(c) {
   const h=current(c),x=h.landlord
   if(x) return landlord(h)[0]+' · '+landlord(h)[1]+'\nHead rent '+x.rate+' · labour credit '+x.credit+' · arrears '+x.arrears+' · paid '+x.paid+
     ' · good weeks '+x.good+'\nYou may buy after two good weeks. Half your total payments count towards a purchase. Every third week brings a possible increase.'
-  if(h.tenure==='trust') return 'The freehold belongs to the housing trust. You keep half the takings, rounded up. The property stays with the tenants permanently.'
+  if(h.tenure==='trust') return commonText(h)
   return prices[h.tenure]+' · remaining charge '+h.debt+' · estimated sale '+asking(c,h)+' coin. The buyer will require a clear title, vacant rooms and no staff. Fixtures you installed come back to you.'
 }
 export function titleActions(c,add) {
   const f=c.f,h=current(c),x=h.landlord
-  if(h.tenure==='trust') return
+  if(h.tenure==='trust') return decide(c,add,h)
   if(x) {
     const [owner,,task,item,extra]=landlord(h)
     add('duty',task,{group:'The owner',hours:6,disabled:x.labour===h.weeks?'Already worked this week':'',

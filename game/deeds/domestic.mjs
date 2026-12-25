@@ -3,6 +3,7 @@ import {current,active,count,sites,vacant,staffed,tile,title,hasAny,owned,mark,a
 import {effects,comfort} from './design.mjs'
 import {staff,first} from './people.mjs'
 import {weather} from '../weather/climate.mjs'
+import {allocation,setAside} from './common.mjs'
 
 export const items={
   deedsRule:{name:'Joiner’s folding rule',desc:'The brass ends are set a thumb short. Unfold the last length to make it right.',slot:'tool',traits:{craft:1,focus:1},tags:'brass tool'},
@@ -169,7 +170,7 @@ export function use(c,add) {
     c.log('Osa writes “We, the undersigned” across the top. By supper the children have drawn the lane in charcoal, with a cross for every place a cart has knocked one of them down. They elect the girl with the broken arm to take it in.')
   })
   if(count(h,'class')||yardSchool(c,h)) link(c,add,'lesson','Hold a class','lesson','Spend saved lessons. Long-serving workers can teach.', 'Household trades')
-  if(e.stock || h.stock) link(c,add,'orders','Take a delivery contract','orders','Sell workshop goods in another town.','Household trades')
+  if(e.stock||h.stock||f.errand)link(c,add,'orders',f.errand?'Review the delivery':'Take a delivery contract','orders',f.errand?'Check the deadline or return the goods.':'Sell workshop goods in another town.','Household trades')
 }
 const classes=['craft','craft','heart','wild','lore','heart','guile','blade']
 export function study(c,add) {
@@ -192,9 +193,14 @@ const freight=[
  ['high','Shoring for an ice cellar',4,14],['still','A chest of drawers',5,18],['spire','Bell frames for the tower',5,20]
 ]
 export const delivery=c=>c.f.errand
+const payment=(c,e)=>c.hour<=e.deadline?e.fee:Math.floor(e.fee/2)
+export function orderNote(c){
+  const e=delivery(c),fee=payment(c,e),share=allocation(c.f.houses[e.from],fee)
+  return 'Deliver to '+c.place(e.at).name+' · '+(fee-share)+' coin to you'+(share?', '+share+' to tenants':'')+' · '+(c.hour>e.deadline?'late, half fee':(e.deadline-c.hour)+'h left')+'.'
+}
 export function orderScene(c) {
   const e=delivery(c)
-  if(e) return e.name+' · deliver to '+c.place(e.at).name+' for '+e.fee+' coin. '+Math.max(0,e.deadline-c.hour)+'h left. Late deliveries earn half.'
+  if(e) return e.name+' · '+orderNote(c)+(c.hour<=e.deadline?' Late deliveries earn half.':'')
   return 'Available stock '+current(c).stock+'. Carry one commission at a time. Deliver at the named public place within 48h. Late work earns half.'
 }
 export function orders(c,add) {
@@ -209,7 +215,7 @@ export function orders(c,add) {
   freight.forEach(([at,name,qty,fee],i)=>{
     if(at===h.at) return
     add('order'+i,name,{group:'Deliveries',disabled:h.stock<qty?'Need '+qty+' goods':'',
-      hint:qty+' goods · '+c.place(at).name+' · '+fee+' coin.'},()=>{
+      hint:qty+' goods · '+c.place(at).name+' · '+fee+' coin.'+(h.tenure==='trust'?' Split with the tenants on delivery.':'')},()=>{
       h.stock-=qty; f.errand={name,at,qty,fee,from:h.at,deadline:c.hour+49}
       c.log('The cases are roped and the address written out twice. Deliver at '+c.place(at).name+'.')
     })
@@ -218,10 +224,11 @@ export function orders(c,add) {
 export function handover(c,add) {
   const f=c.f,o=f.errand
   if(!o || c.at!==o.at) return
-  const fee=c.hour<=o.deadline?o.fee:Math.floor(o.fee/2)
-  add('deliver','Deliver to '+c.place(o.at).name,{hint:o.name+' · '+fee+' coin to your purse.'},()=>{
-    c.give('coin',fee);f.errand=null;c.xp('craft',1)
-    c.log('The buyer runs a thumb along the edge of a joint, counts out '+fee+' coin and asks how soon you can make another set.')
+  const fee=payment(c,o)
+  const h=f.houses[o.from],share=allocation(h,fee)
+  add('deliver','Deliver to '+c.place(o.at).name,{hint:o.name+' · '+(fee-share)+' coin to your purse.'+(share?' Tenants’ box gets '+share+'.':'')},()=>{
+    setAside(h,fee);c.give('coin',fee-share);f.errand=null;c.xp('craft',1)
+    c.log('The buyer runs a thumb along the edge of a joint, counts out '+fee+' coin and asks how soon you can make another set.'+(share?' You send '+share+' to the tenants.':''))
     if(!f.badges.includes(o.at)) f.badges.push(o.at)
     if(f.badges.length>=3 && mark(c,'trade','Supplied goods to three towns')) c.give('deedsBundle')
   })

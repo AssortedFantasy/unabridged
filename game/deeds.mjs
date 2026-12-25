@@ -1,14 +1,14 @@
 // From green → deedsDesk. Inspect property at addresses in deeds/base.mjs.
 // deedsYard is the interior of the active house. Ordinary time counts between
 // weekly settlements, but cash only changes on explicit orders. Optional checks:
-// deeds:keys, :home, :clear, :let, :row, :steward, :mutual, :board, :channel,
+// deeds:keys, :home, :clear, :let, :row, :steward, :mutual, :box, :board, :channel,
 // :shelter, :strike, :trusted, :all, :aid0…11, :built, :wardworks, :trade.
 // Equipment and household goods in deeds/domestic.mjs. No required dependencies.
 import {init,sites,prices,start,yard,free,nav,link,loc,current,households,residents,vacant,active,waitingWeeks,owned} from './deeds/base.mjs'
 import {plan,planScene,salvage} from './deeds/design.mjs'
 import {tenants,tenantScene,hiring,staffScene,move} from './deeds/leases.mjs'
 import {weekly,weekScene,money} from './deeds/weeks.mjs'
-import {items,bonuses,restText,routines,useScene,use,craftScene,craft,study,orderScene,orders,handover} from './deeds/domestic.mjs'
+import {items,bonuses,restText,routines,useScene,use,craftScene,craft,study,orderScene,orders,handover,orderNote} from './deeds/domestic.mjs'
 import {ward,wardScene,record,recordScene,investigation} from './deeds/ward.mjs'
 import {listing,purchase,titleScene,titleActions,listScene,lists,cannotBuild} from './deeds/market.mjs'
 import {tests} from './deeds/tests.mjs'
@@ -70,7 +70,7 @@ function house(c,add) {
   link(c,add,'week','Weekly accounts','week','Review the forecast, add supplies and collect rent.')
   link(c,add,'crew','Hire household staff','crew','Appoint workers to specific jobs.')
   link(c,add,'ward','Ward table','ward','Street improvements, tenants’ rights and hearings.')
-  link(c,add,'title','Review your title','title',h.tenure==='tenancy'?'Work for the owner or ask to buy.':'Terms of ownership or sale.')
+  link(c,add,'title',h.tenure==='trust'?'Review your title and the tenants’ box':'Review your title','title',h.tenure==='tenancy'?'Work for the owner or ask to buy.':h.tenure==='trust'?'Allocate their share to repairs, low earners or meals.':'Terms of ownership or sale.')
   records(c,add)
   link(c,add,'salvage','Work in the salvage yard','salvage','Earn money or supplies.','Estate')
   if(h.at==='green') link(c,add,'file','Open the file on number five','file','The old mill enquiry.','Estate')
@@ -119,7 +119,7 @@ function journal(c) {
   const count=households(c).length
   const todo=f.bond.length&&!f.finished?' The file on number five is open at the Land Office.':''
   const home=f.benefit.until>c.hour?' '+f.benefit.name+' · '+(f.benefit.until-c.hour)+'h left.':''
-  const job=f.errand?' Deliver to '+loc(c,f.errand.at)+' for '+f.errand.fee+' coin within '+Math.max(0,f.errand.deadline-c.hour)+'h.':''
+  const job=f.errand?' '+orderNote(c):''
   return (count?count+' addresses · '+f.reserve+' estate coin · '+households(c).filter(h=>waitingWeeks(c,h)).length+' awaiting settlement.':'See the County Land Office on Brackenford Green.')+home+job+todo
 }
 export default {

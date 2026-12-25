@@ -6,11 +6,26 @@ const work=run('layout tile5 planstove usemetal buildore home layout tile0 planp
 const owner=run('title duty back week close back')
 const moving=run('cash salvage rescuewood back layout tile1 planbed useframe buildwood home roster let4 ask4 low')
 const roundTrip=run('transfer place1 transfer place4')
+const sewing=run('trust salvage rescuewood back layout tile1 planbed useframe buildwood home roster let1 ask2 care home week close close back use orders order0')
 const nine=[
   run('cash salvage rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood back'),
   ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
 ]
 export const tests=[
+  {name:'No rounding away the tenants’ half',steps:[begin,run('trust roster talk0 exchange home week close close')],
+    check:c=>c.f.reserve===1&&c.f.houses.green.box===1&&!c.f.houses.green.odd},
+  {name:'Residents mend their own bedroom',steps:[begin,run('trust week close close')],
+    check:c=>c.done('deeds:box')&&c.f.houses.green.ledger.includes('tenants mended B2')&&!c.f.houses.green.box},
+  {name:'Residents feed the street',steps:[begin,run('trust title fundstreet back week close')],
+    check:c=>c.done('deeds:box')&&c.f.relief===1&&c.f.reserve===1},
+  {name:'The first payment reaches a tenant with low savings',steps:[begin,run('trust title fundwage back week close')],
+    check:c=>c.done('deeds:box')&&c.f.houses.green.plan[4].lease.purse===3&&!c.f.houses.green.box},
+  {name:'Let at the ceiling from the outset',steps:[begin,run('trust salvage rescuewood back layout tile1 planbed useframe buildwood home roster let1 ask2 plain')],
+    check:c=>c.f.houses.green.plan[1].lease.rate===3},
+  {name:'Return the last goods without a workshop',steps:[begin,sewing,run('back back use orders cancel')],
+    check:c=>c.f.houses.green.stock===2&&!c.f.errand},
+  {name:'Delivery from tenant labour shares its receipts',steps:[begin,sewing,run('out go:market go:quay deliver')],
+    check:c=>!c.f.errand&&c.count('coin')===15&&c.f.houses.green.odd&&c.f.houses.green.box>=2},
   {name:'Moving back to the same bed wins no goodwill',steps:[begin,moving,roundTrip,roundTrip],
     check:c=>c.f.opinion[4]===0&&!c.f.houses.green.plan[4].lease.move},
   {name:'A better room through rent day',steps:[begin,moving,roundTrip,run('transfer place1 home week close')],
