@@ -34,7 +34,35 @@ Reach ten readers to earn the **Iron alphabet**. At Cloth Market, turn one ink i
 
 The [King’s Survey](atlas.md) connects several destinations for classmates' errands, including Lorn, the Red Cantons and Stillwater.
 
+## The night school
+
+After graduation, go to the Free City of Lorn and enter **Pear Court**. Choose a lease for an adult night school. The tenant union rewards successful work. The college gives more starting cash and a kitchen but takes a share. Worker shares bring four school coin per recruit. The school keeps its own purse. Credits, wages and clock time change only when you act.
+
+| Student | First meeting | Preferred trade | Later address |
+| --- | --- | --- | --- |
+| Pell | Orr Ferry | Release | Rimhaven |
+| Fara | Cloth Market | Kitchen | Brackenford Green |
+| Dove | Last Court | Witness | Lettered Coast |
+| Bram | Twelve Towers | Release | Ninth Borough |
+| Isel | Red Cantons | Kitchen | Yearwood |
+
+Offer time for trust or pay for a head start in a trade. Send one or two pupils on a call. Each can work once in each trade. Their **first** task earns a level and a reference when they first work that case, even if it goes badly. An idle team member earns wages but no reference. Meet the minimum in all three trades for the basic fee or satisfy the private request for better pay and trust.
+
+You can demonstrate each trade once per call. Guile and sight help Release, Craft and focus help Kitchen, Heart and speech help Witness. Following a demonstration with the same trade earns an extra point. Supplying a material costs no case hours. Time away from a case is safe.
+
+Weather matters at the start of a call. Wear protection against rain and frost or improve the windows and cupboard. Friends at 3 friendship can visit as teachers. If you're short of school money, work the night counter under **Money and staff**. Rent is two coin, plus one per worker and any college remittance. Fees before bonuses are 2, 6 or 8.
+
+Give a pupil two references from distinct cases, then see them in **Pupils and appointments**. Extra time together can raise trust to 3. Check the register before ending the class.
+
 ## Spoilers
+
+### Pear Court across generations
+
+Appoint two pupils, work three different cases and clear any deficit. **Climb nine years up the stair** ends recruitment, appointments, renovations and calls. Only appointed pupils remain in touch. The jump belongs to the old road, so other adventures advance only by the hours on the action.
+
+Meet at least two former pupils at the later addresses above. Get two pieces of evidence in each dispute for a stronger result. A second shift buys three more hours for three school coin. Contacts at the [dry ferry](monk.md), [Fox and Firkin](inn.md), [Last Court](bar.md), [Nail Row](fire.md) or [Guild](guild.md) can cover a shift. The old students open night rooms, jobs and a boat route between Rimhaven and Orr Ferry.
+
+Choose a director and policy at Pear Court. At year 27, visit two of the old hands again and settle the final lease. You can reserve **all three services** before signing. Repair desks to raise funds. Trade public trust for district contributions. Former classmates with friendship 2 or more can help. The signed lease determines which support you can claim each day.
 
 ### Full marks
 

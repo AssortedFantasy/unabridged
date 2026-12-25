@@ -1,6 +1,7 @@
 import {contracts,roll,qualified,names,lives,yardMenu,recruitment,staffScene,staff,worksScene,building,weatherAt} from './night.mjs'
 import {calls,callsScene,cases} from './calls.mjs'
 import {pupils} from './common.mjs'
+import {studentsAway,localOldScene,olderScene,older,futureNote} from './after.mjs'
 const patrons=[
   ['Kit','Witness','She arrives with a basket of good black gloves. Inside the thumb of every right glove there is a small card with the name of a family.'],
   ['Sedge','Time','It takes him all afternoon to learn the names of the people who live on the stairs. In the morning there is a regular post as far as the corner shop.'],
@@ -57,12 +58,14 @@ function desk(c,add){
 export function yardScene(c){
   const f=c.f,y=f.yard
   if(c.at!=='scYard'){
+    if(y.age)return localOldScene(c)
     const i=y.visit
     if(i!==-1&&lives[i].at===c.at&&!y.age&&!y.people[i].in)return lives[i].story
     return
   }
   if(f.term!==4)return 'A college graduate can lease this yard for a night school. St Virga’s College is up the road in the Red Cantons.'
   if(!y.charter)return 'Nine households share this landing. They have been petitioning for a night class since before the road came back. “You did three years?” the caretaker asks. “Three terms? Fine. What hours can you manage?”\n\nChoose a permanent lease. School funds are separate from your own purse.'
+  if(y.age||y.page==='years')return olderScene(c)
   if(y.page==='enroll')return staffScene(y)
   if(y.page==='jobs')return callsScene(c)
   if(y.page==='rooms')return worksScene(c)
@@ -73,6 +76,11 @@ export function yardScene(c){
 export function yardActions(c,add){
   const f=c.f,y=f.yard
   if(!y||f.term!==4)return
+  if(y.age){
+    if(c.at==='scYard')older(c,add)
+    else studentsAway(c,add)
+    return
+  }
   recruitment(c,add)
   if(c.at!=='scYard')return
   if(!y.charter){
@@ -87,15 +95,20 @@ export function yardActions(c,add){
     if(y.page==='jobs')cases(c,add)
     if(y.page==='rooms')building(c,add)
     if(y.page==='desk')desk(c,add)
+    if(y.page==='years')older(c,add)
     return
   }
   for(const [k,[label,hint]] of Object.entries(tabs))add('yard'+k,label,{group:'Pear Court',hours:0,hint},()=>{
     yardMenu(y,k);c.log(label+'.')
   })
+  add('years','The first class reunion',{group:'Pear Court',hours:0,hint:'Preview what changes when the first class ends.',disabled:readyForAge(y)?'':'Appoint two pupils, take three different cases and clear arrears.'},()=>{
+    yardMenu(y,'years');c.log('A letter from a former pupil. The paper has gone yellow at the folds.')
+  })
 }
 export function yardNote(f){
   const y=f.yard
   if(!y.charter)return ''
+  if(y.age)return futureNote(y)
   return 'Pear Court in Lorn. '+(!roll(y).length?'Find pupils at Orr Ferry, Cloth Market, the Last Court, Twelve Towers or in the Red Cantons.':y.lesson?'Finish the call for '+calls[y.lesson.id].person+'.':qualified(y).length+' appointed, '+y.balance+' coin.')
 }
 

@@ -11,6 +11,7 @@ import {clubDefaults,clubScene,clubs,bowls} from './school/clubs.mjs'
 import {tests} from './school/tests.mjs'
 import {nightPlaces,nightDefaults,nightItems} from './school/night.mjs'
 import {yardScene,yardActions,yardNote} from './school/yard.mjs'
+import {oldItems} from './school/after.mjs'
 
 const papers={gaol,soup,wake}
 const rooms={hall:'Lower hall',class:'Practical rooms',board:'The honours board',common:'Common room',clubs:'Clubs and pranks',bell:'The kitchen bell'}
@@ -49,7 +50,7 @@ function status(f) {
 export default {
   id:'school',title:'St Virga’s College',init,tests,
   places:{...nightPlaces,scHall:{name:'St Virga’s College',links:['vine'],desc:c=>!c.f.term?front:c.f.game?(subjects[c.f.game.kind]||'Tower bowls'):(rooms[c.f.room]||'After hours')+' • '+c.f.house+' stair'}},
-  items:{...nightItems,...bellItems,...friendItems,
+  items:{...oldItems,...nightItems,...bellItems,...friendItems,
     scType:{name:'Iron alphabet',desc:'A case of type from The Gimlet. Print handbills at Cloth Market.',slot:'tool',traits:{lore:1,focus:1},tags:'metal tool'},
     scBell:{name:'The roof captain’s bell',desc:'Awarded for three victories at tower bowls. Once a day, call the Red Cantons team to the college for a collection.',slot:'offhand',traits:{luck:1,speech:2},tags:'brass'},
     scCup:{name:'Silver thimble',desc:'A very small loving cup. The underside is engraved with the names of every winner in a script as delicate as flea tracks.',slot:'tool',traits:{craft:1},tags:'silver luxury',value:11},

@@ -72,3 +72,15 @@ tests.push(
   {name:'an education on the fourth stair',steps:deskYear,check:c=>c.f.yard.people[1].job===2&&c.f.yard.book.every(r=>r.grade===2)&&c.done('school:teacher')},
   {name:'weatherproof rooms and kit',steps:[license,sc('leasecollege yarddesk shift subscribe office'),'go:free','go:quay','go:market','buy:wood','go:quay','go:free','go:scYard',sc('yardrooms build0 fitwood build2 fit office'),'wear:scPin'],check:c=>c.wears('scPin')&&c.f.yard.room.length===3}
 )
+const startNine=[deskYear,sc('years later'),'go:free','go:quay','go:coast','go:rim',sc('return0 extend fact0 fact1 decide0 oyster'),'go:market','go:green',sc('return1 extend fact1 fact2 decide1 local1'),'go:vine','go:free','go:scYard']
+const secondTour=['go:free','go:quay','school:oyster',sc('return0 lifetime1 oyster'),'go:market','go:green',sc('return1 lifetime0'),'go:vine','go:free','go:scYard']
+tests.push(
+  {name:'two lives and a new lease',steps:[startNine,sc('director0 plan1'),secondTour,sc('save0 save1 save2 recount save2 seallease pension')],check:c=>c.done('school:bequest')&&c.has('scStool')&&c.f.yard.vote.length===3},
+  {name:'an appointment without full evidence',steps:[deskYear,sc('years later'),'go:free','go:vine','go:green',sc('return1 decide0 lodge')],check:c=>c.has('scLadle')&&!c.f.yard.people[1].future.strong}
+)
+const otherThree=[license,sc('leaseshares'),'go:free','go:court',sc('visit2 enlist1'),'go:free','go:spire',sc('visit3 enlist0'),'go:free','go:vine',sc('visit4 enlist0'),'go:free','go:scYard',
+  sc('yardjobs filework3 signon2 signon3 beginwork yardjob22 yardjob30 teach0 endwork'),
+  sc('yardjobs filework4 signon2 signon4 beginwork yardjob22 yardjob41 teach1 endwork'),
+  sc('yardjobs filework5 signon3 signon4 beginwork yardjob30 yardjob41 teach2 endwork'),
+  sc('yardenroll staff2 career1 register staff3 career1 register staff4 career0 office years later')]
+tests.push({name:'an appointment upriver',steps:[otherThree,'go:free','go:spire','go:ink',sc('return2 decide0 local2'),'go:spire','go:brass',sc('return3 decide1 local3'),'go:spire','go:free','go:vine','go:orchard',sc('return4 decide1 local4'),'go:vine','go:free','go:scYard',sc('director3 plan2')],check:c=>c.has('scCase')&&c.has('scWeb')&&c.has('scStrip')&&c.f.yard.age===2})
