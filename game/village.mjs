@@ -5,11 +5,16 @@ import {lane,life,alive,menu,act,open,weatherNow,person,age} from './village/com
 import {tick} from './village/sim.mjs'
 import {street,houseCalls,register,doorstep,doorActions} from './village/calls.mjs'
 import {account,pages,calendar,timeActions} from './village/book.mjs'
+import {officeScene,office,coopScene,cooperative,workItems,offices} from './village/office.mjs'
+import {homeScene,homeActions,familyItems,domestic} from './village/home.mjs'
 import {tests} from './village/tests.mjs'
 const choose=act('Malt End')
 const views={
   street:['Call on a house','Follow a neighbour, earn trust or mend a roof.',street,houseCalls],
   register:['Find a neighbour','Call on someone by name.',()=> 'The hours beside each trade are working hours. People can be found at home, at work and about the lane. A sleepy neighbour can wait until morning.',register],
+  office:['Sit with the ratepayers','Make policy, fund repairs and build public works.',officeScene,office],
+  coop:['Visit the cooperative','Recruit workers, order goods or make equipment.',coopScene,cooperative],
+  home:['Visit Long Cottage','Keep a home, court a neighbour and raise children.',homeScene,homeActions],
   book:['Read the family book','See births, weddings and deaths, keep a wake or claim a bequest.',account,pages],
   time:['Spend time here','Check what’s coming and let days or years pass everywhere.',calendar,timeActions],
   door:[null,'',doorstep,doorActions]
@@ -23,6 +28,9 @@ function scene(c){
   return 'Day '+f.day+' · '+w.season+' · '+w.kind+' · '+alive(f).length+' neighbours · '+f.fund+' coin and '+f.food+' food in common.\n\n'+f.news.slice(0,3).join('\n')
 }
 function actions(c,add){
+  if(c.hp<c.maxHp&&c.has('villageLunch'))choose(add,'eat','Eat a packed dinner (+7 health)','',()=>{
+    c.heal(7);c.log('The cloth comes away from the crust. Something about the smell makes you want to go home.')
+  },{cost:{villageLunch:1},group:'Essentials'})
   if(c.at!==lane)return
   const f=c.f
   if(!f.day){
@@ -42,6 +50,7 @@ export default {
   id:'village',title:'The families of Malt End',
   guide:{at:'green',text:'Take the rate book at Malt End and live among the families behind Brackenford Green.'},
   places:{[lane]:{name:'Malt End',links:['green'],desc:'Behind the bakehouse six yards open onto a narrow lane. A long cart passes close enough to the wall to scrape the whitewash off it.'}},
-  init:()=>({...life(),mode:'',yard:-1,focus:0,detail:'',meet:{},family:[],page:0}),
+  items:{...workItems,...familyItems},
+  init:()=>({...life(),...offices(),...domestic(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0}),
   tick,actions,scene,tests
 }

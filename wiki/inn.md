@@ -39,6 +39,8 @@ Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordin
 
 Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to the dipper. Your choices there also change who can help on the river. A perfect round can yield a **House cordial** for 5 health after you train the house vine. The **Fox Cup** gives luck and speech when carried offhand.
 
+A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends.
+
 ## Spoilers
 
 ### The regulars

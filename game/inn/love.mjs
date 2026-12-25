@@ -77,13 +77,14 @@ export function courtship(c,add,id){
   })
   if(stage===1||stage===2)act(add,'remind','Confirm your plans','Meet at '+c.place(stage===1?d.first:d.second).name+'.',()=>c.log(stage===1?d.ask:d.choices[f.branch[id]][1]))
   if(stage!==3)return
-  if(!f.sweet&&!f.vow)act(add,'love','Speak of love','Court '+names[id]+'. One sweetheart at a time.',()=>{
+  const settled=c.state.flags.village?.spouse||c.state.flags.village?.walking
+  if(!f.sweet&&!f.vow&&!settled)act(add,'love','Speak of love','Court '+names[id]+'. One sweetheart at a time.',()=>{
     f.sweet=id;c.log(d.love)
   })
   if(f.sweet===id&&!f.vow)act(add,'part','Go back to friendship','Ends courtship amicably.',()=>{
     f.sweet='';c.log('The first cup is a little awkward. The second is much easier. By the third you are deep in an argument about the bill.')
   })
-  if(!f.vow&&(!f.sweet||f.sweet===id)){
+  if(!f.vow&&(!f.sweet||f.sweet===id&&!settled)){
     const ready=knows(c,d.pair)||trust(c,id)>=4
     act(add,'home',f.sweet?'Hold a wedding supper':'Take rooms as friends','Permanent household. Share work and letters. '+(f.sweet?'Marry ':'Live as friends with ')+names[id]+'.',()=>{
       f.vow=id;f.together=!!f.sweet

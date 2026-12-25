@@ -2,12 +2,13 @@
 // A year lasts four seasons. Weekly settlement uses today's job, roof and
 // reserve, then neighbours can change jobs. Fates have no shared RNG cost.
 import {season,weather} from '../weather/climate.mjs'
+import {bornAtHome} from './home.mjs'
 import {open,age,alive,adults,person,closeness,join,edge,kin,houses,trades,traits,jobs,jobName,make,record,pick,roll,name,clamp,days,residents} from './common.mjs'
 export const room=(f,h)=>h===6?(f.made.cottage?2+(f.made.loft?2:0):0):4+(f.made.homes?1:0)
 export const vacancy=(f,h)=>room(f,h)-residents(f,h).length
 const maxPop=f=>f.made.homes?27:23
 const adult=(f,p)=>age(f,p)>=18
-export const ready=(f,p)=>adult(f,p)&&!p.illness&&!p.grief&&!p.mate&&!p.suit&&!(p.stop>f.day)&&!p.ward
+export const ready=(f,p)=>adult(f,p)&&!p.illness&&!p.grief&&!p.mate&&!p.suit&&!(p.stop>f.day)&&!p.ward&&!p.spouse&&!p.walking
 export const compatible=(f,a,b)=>ready(f,a)&&ready(f,b)&&!kin(f,a,b)&&Math.abs(age(f,a)-age(f,b))<=18
 export const same=(a,b)=>a.h===b.h||a.trade===b.trade
 export function engage(f,a,b){
@@ -76,6 +77,12 @@ function loss(c,p){
   if(heir)heir.money+=p.money-share
   else f.fund+=p.money-share
   f.lost++;p.dead=f.day;p.lastAge=age(f,p)
+  if(f.spouse===p.id){
+    f.spouse=0;f.widow=p.name
+    c.mark('widowed','Kept the house after a spouse died')
+    record(f,'The hook by your door still holds '+p.name+'’s coat.',true)
+  }
+  if(f.walking===p.id){f.walking=0;f.dates=[]}
   if(b){b.suit=b.mate=0;b.stop=f.day+28}
   if(p.due&&b&&!b.due){b.due=p.due;b.other=p.id;if(p.bundle)b.bundle=p.bundle}
   if(f.chair===p.id)f.chair=0
@@ -178,6 +185,7 @@ function economy(c,at){
 function day(c,at){
   const f=c.f
   f.day++
+  bornAtHome(c)
   for(const p of alive(f)){
     if(p.grief)p.grief--
     if(p.illness)p.illness--

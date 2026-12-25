@@ -35,7 +35,7 @@ export const alive=f=>Object.values(f.people).filter(p=>!p.dead)
 export const residents=(f,h)=>alive(f).filter(p=>p.h===h)
 export const adults=f=>alive(f).filter(p=>age(f,p)>=18)
 export const person=(f,id)=>f.people[id]&&!f.people[id].dead?f.people[id]:null
-export const name=(f,id)=>f.people[id]?.name||f.names[id]||'a neighbour'
+export const name=(f,id)=>id===0?'you':f.people[id]?.name||f.names[id]||'a neighbour'
 export const edge=(a,b)=>a<b?a+'-'+b:b+'-'+a
 export const closeness=(f,a,b)=>f.links[edge(a,b)]||0
 export const clamp=(n,min=0,max=12)=>Math.min(max,Math.max(min,n))

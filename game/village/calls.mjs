@@ -197,7 +197,7 @@ export function doorActions(c,add){
     detail('gift','Offer a gift','Favourite · '+traits[p.nature][3]+'.')
     if(y>=4)detail('pair','Arrange a visit','Build friendships, propose a match or sow a quarrel.')
     if(y>=10&&y<70)detail('trade','Teach a trade','One lesson a day. Skilled friends help.',p.trust<1?'Needs trust 1':'')
-    if(y>=18)detail('move','Find another room','Move to a yard with space.',p.trust<3?'Needs trust 3':'')
+    if(y>=18&&!p.spouse)detail('move','Find another room','Move to a yard with space.',p.trust<3?'Needs trust 3':'')
     if(p.illness){
       const herb=oneOf(c,'herb','medicine')[0]||'herb'
       chatter(add,'nurse','Take a turn at the bedside','Clear sickness. Earn 2 trust.',()=>{
