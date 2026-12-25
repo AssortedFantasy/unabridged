@@ -16,7 +16,7 @@ Two scales rise together at the touch of one thumb.|Look under the trestles|You 
 A counter has been planed too thin for another winter.|Turn the counter over|Old tallies come up. The cost of a wedding breakfast seventy years ago.
 Every cloth merchant drops the first foot of binding wire where they stand.|Pay the sweeper a visit|She has it in a tight bright ball and knows which stall wants it back.
 The change bell sticks on the way up.|Catch the last bid|You give your price in the gap. The clerk hears the bell a moment too late.
-@quay 5 cord 4
+@quay 4 cord 4
 The ferry pilot hardly touches the tiller on the upstream crossing.|Watch her lean|A shift of the hip small enough to hide under a coat moves the boat six feet sideways.
 The plank springs up behind the last passenger.|Rebed the plank|You turn the rough edge into the load. The split closes under a cart.
 You know where the frayed end of a hawser goes.|Rake the mooring pit|The middle strands are sound. You twist a length between two rings.

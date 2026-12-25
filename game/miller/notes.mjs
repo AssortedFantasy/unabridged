@@ -1,6 +1,6 @@
 import {ledger} from './first.mjs'
 const field=`
-@steppe 5 cord 3
+@steppe 2 cord 3
 The head of a grass cutter goes sideways while the horse walks straight. There’s no wheel on the machine.|Lift the skirt of grass|A pair of paddles riding over the stems works the blade. Every step feeds it another stroke.
 A child is locking two roof poles together without getting out of the saddle.|Take down a roof|One pole has a hole like a keyhole. The other drops in broadside and rolls over in it.
 An abandoned house leaves a line of webbing in the grass. It looks like a track until you pull it.|Roll up the floor bands|There is enough left to hang a bed. The last yard has been chewed off by horses.
