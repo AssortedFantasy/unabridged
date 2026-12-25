@@ -44,7 +44,7 @@ Lease one refuge per district by doing six hours of work or paying in supplies. 
 
 Choose one notice. Investigate at the named location or intercept the fugitive along their circuit. Waiting in ambush brings them to you on their next visit. With at least two hours to prepare, **Post lookouts and wait** costs two coin. Local trust of three, a refuge here or a friendly witness on the case waives the fee. Give chase the moment they signal to start two closer.
 
-In a foot chase you have four moves. Repeating a move gains nothing. Rope or court cord takes two off the distance without using a move. Check the chase hint for a warning if your current gear and skills won’t get you there on foot. Leaving the chase lets the fugitive move on.
+If a spare hour gets the lookouts ready early, wait for the signal. In a foot chase you have four moves. Repeating a move gains nothing. Rope or court cord takes two off the distance without using a move. Check the chase hint for a warning if your current gear and skills won’t get you there on foot. Leaving the chase lets the fugitive move on.
 
 Sworn prisoners travel openly. Deliver them at the issuing seat or the Last Court. A live delivery or conditional hearing earns a Deputy’s star. Wear it for exact reports. Take a deputy shift to investigate local complaints. Compare both the writing hand and the print before naming anyone.
 

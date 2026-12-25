@@ -19,6 +19,7 @@ export default [
   test('intercept the return leg','viewhunt hunt0 !rest !rest !rest waitfor',c=>c.f.now===28),
   test('lookouts catch the bailiff','viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts run pace0 pace1 pace2 pace3 handcuff',c=>c.f.outcomes[2]==='cell'&&c.count('coin')===31),
   test('missed signal','viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts !wait run',c=>c.f.chase?.gap===9),
+  test('early lookouts','!path:past !path:pastmill !path:traincraft !path:takeclock !path:use viewhunt hunt2 @market @quay @free @court viewhome viewhunt lookouts !wait run',c=>c.f.chase?.gap===7),
   test('rackets','viewstreet threat @market @quay @free viewhome viewstreet threat @court viewhome viewstreet threat',c=>c.done('wanted:outlaw')&&c.done('wanted:fire')),
   {name:'old files',steps:['go:green','go:market','go:heistDen',first,'go:market','go:wantedRoom','wanted:sign'],check:c=>c.f.cases.some(x=>x.source==='heist:sold0')},
   test('caught sleeping at maximum heat','@market @heistDen !heist:case'+' !heist:enter !heist:to1 !heist:wire !rest'.repeat(3),c=>c.f.cases.length===1&&c.f.cases[0].severity===3),

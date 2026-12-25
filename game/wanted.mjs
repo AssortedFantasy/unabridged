@@ -9,7 +9,7 @@ import {initial,here,hub,ward,place,wards,oldCases,ingest,external,receipt,selec
 import {forecast,explain,modify,cross,cover,checkScene} from './wanted/watch.mjs'
 import {writs,caseScene} from './wanted/bench.mjs'
 import {freight,freightScene,arrive} from './wanted/freight.mjs'
-import {hunt,huntScene,lead,lose} from './wanted/hunt.mjs'
+import {hunt,huntScene,lead,lose,signal} from './wanted/hunt.mjs'
 import {ring,ringScene,payroll} from './wanted/ring.mjs'
 import {police,patrolScene} from './wanted/patrol.mjs'
 import {redirect,redirectScene,leadDouble,timeDouble,doubleAfter,freed} from './wanted/double.mjs'
@@ -122,7 +122,7 @@ function tick(c,from,to){
   if(decay)for(const [i] of wards.entries())risk(f,i,-decay)
   const posted=f.cases.filter(x=>x.due>prev&&x.due<=f.now)
   if(posted.length)c.log('Posted on the common roll · '+posted.map(x=>x.title).join(', ')+'.')
-  timeDouble(c,prev);arrive(c)
+  timeDouble(c,prev);arrive(c);signal(c,prev)
 }
 function after(c,a,before){
   const f=c.f

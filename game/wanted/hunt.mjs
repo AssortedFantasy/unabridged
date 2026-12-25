@@ -49,6 +49,12 @@ function chances(c,t){
   return 'Out of reach on foot with this gear. Try a rope, a witness or lookouts at the next stop.'
 }
 const state=(f,j=f.hunt)=>f.traces[j]||{}
+// A spare hour can finish the setup before the fugitive arrives.
+export function signal(c,prev){
+  const f=c.f,t=state(f)
+  if(f.hunt<0||t.post!==hub(c)||!(prev<t.signal&&f.now>=t.signal))return
+  c.log(f.now===t.signal?signals[f.hunt]+' Give chase now to start two closer.':'You missed the signal. The lookouts have gone home.')
+}
 const road=(f,j=f.hunt)=>{
   const p=people[j],t=state(f,j),h=f.now+(t.hurry||0),slot=Math.floor(h/p.speed)%p.path.length
   return {pos:p.path[slot],next:p.path[(slot+1)%p.path.length],remaining:p.speed-h%p.speed}
@@ -79,7 +85,9 @@ export function huntScene(c){
   if(e)return lead(c)+'. '+(e.mode==='hide'?'Seen '+e.seen+'/2. A refuge at the destination is enough to settle.':e.mode==='caught'?'Bail or call in a favour.':'The Last Court also accepts delivery.')+'\n\n'+p.reason+
     (state(f).evidence?'\n\n'+p.clue+' Present the evidence for a conditional discharge.':'\n\nInvestigate at '+place(c,p.site)+' before handing anyone over.')
   if(t)return p.name+' · distance '+t.gap+' · '+t.left+' moves left · last move '+(moves[t.last]||'none')+'. Next '+stations[t.road]+'. A repeated move earns nothing. Close to zero. '+chances(c,t)+'\n\n'+p.chase
-  return report(c,j)+(road(f).pos===hub(c)?'\n\n'+p.face:'')
+  const watch=state(f)
+  return report(c,j)+(road(f).pos===hub(c)?'\n\n'+p.face:'')+
+    (watch.post===hub(c)&&watch.signal>f.now?'\n\nLookouts in place. Wait '+(watch.signal-f.now)+'h for the signal.':'')
 }
 function hold(c,mode){
   const f=c.f,p=people[f.hunt]
@@ -231,11 +239,11 @@ export function hunt(c,add){
     act('waitfor','Wait here in ambush','On this circuit. When the next trip reaches you, give chase.',()=>{
       t.seen=true;c.log('You find a door with a covered entry and a good view of the road. There is a hollow in the stone from somebody else’s boots.')
     },{hours})
-    if(hours>=2){
+    if(hours>=2&&!(t.signal>f.now&&t.post===hub(c))){
       const local=hiding(f,hub(c))||f.trust[here(c)]>=3||friends[j](c)
       act('lookouts','Post lookouts and wait','Give chase immediately on the signal to start two closer. A refuge, trust 3 or a friendly witness covers the fee.',()=>{
         t.seen=true;t.signal=f.now+hours;t.post=hub(c)
-        c.log(signals[j]+' Give chase now to start two closer.')
+        c.log('A few words with the stallholders. One stays out on the step to watch the road.')
       },{hours,cost:local?{}:{coin:2}})
     }
   }
