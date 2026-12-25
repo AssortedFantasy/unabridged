@@ -38,6 +38,18 @@ export function wreck(c,i,first,add) {
     }
     return
   }
+  if(i===23&&(f.harbour==='road'||f.pilots)){
+    const room=f.pilots?'The cots have been rolled up and tied under the windows. With the water gone you can see where the children marked their heights on the wall. The pilots are down at the quay.':
+      f.rollCall?'Every empty bed has a name now. A cup with its handle pointing out, so it can be picked up in the dark.':'Under each fold of canvas a crust of salt has taken the shape of an ear, or a cheek, or two hands folded one over the other. The candles have burnt out.'
+    add('read','Inspect the empty cots',{hours:0,group:'The Fallow'},()=>c.log(room))
+    if(!f.pilots&&!f.rollCall)buy(c,add,'names','Set a place for each sleeper','The Fallow',{ale:1,meals:4},
+      'Hold a wake. Shorten mourning by one watch if it is still running.',()=>{
+        f.rollCall=true;f.grief=Math.max(0,f.grief-1)
+        c.mark('names','Read the names of the sleepers at Smallbeer')
+        c.log('Prudence brings the passenger list. The little mark after a name, she says, means there was a baby in the same bed. Bela goes back for more cups. By the time you reach the last name the gate watch have come down to sit with you.')
+      },{hours:3})
+    return
+  }
   add('read','Inspect · '+name,{hours:0,group:'The Fallow'},()=>c.log(text))
   if(!f.fixed.includes(i)) {
     buy(c,add,'mend',title,'The Fallow',bill,hint,()=>{
@@ -47,9 +59,15 @@ export function wreck(c,i,first,add) {
     return
   }
   if(i===32) {
-    add('post','Read dispatch '+(f.post%4+1),{group:'The Fallow',hours:0},()=>c.log(letters[f.post++%4]))
+    add('post','Read '+(f.harbour?'old ':'')+'dispatch '+(f.post%4+1),{group:'The Fallow',hours:0},()=>c.log(letters[f.post++%4]))
     return
   }
+  if(i===23&&f.harbour==='sail')buy(c,add,'wake','Wake the river pilots','The Fallow',{ale:2,meals:6},
+    'End the harvest of tears permanently. Future Fallow cargoes take one watch. A shipment already at sea keeps its date.',()=>{
+      f.pilots=true
+      c.mark('pilots','Woke the river pilots of the Fallow')
+      c.log('You lay out supper. One woman sits up with a wave running down her back. “Did we miss the turn?”\n\nAll through supper they draw little maps in spilled ale. By the time the lamps go out they have taken a whole watch off the journey. The youngest wants to know what year it is.')
+    },{hours:3})
   const [label,cost,goods,line]=({
     10:['Watch for shoals',{},null,'A silver queue passing through a narrow pipe. You put a hand out at the gate and come away with supper.'],
     14:['Weave on the screen',{wood:2},{silk:2},'The children won’t show you their faces. But their fingers move slowly enough for you to follow.'],
@@ -68,9 +86,10 @@ export function hull(f) {
 }
 export function table(f) {
   const activeHull=hull(f),d=route(f.rooms)
-  if(f.harbour)return f.harbour==='road'?
-    'The Fallow has put down roots. Prudence keeps a blue lamp burning in the low streets. Travellers can walk under the hill at last.':
-    'The Fallow goes on a short circuit under the mountain, calling at three different shores. On the bottom of the timetable Prudence has added, in a fine clear hand, “No landing in the meadow.”'
+  if(f.harbour)return (f.harbour==='road'?
+    'The Fallow has put down roots. Prudence keeps a blue lamp burning in the low streets. Travellers can walk under the hill at last.'+(f.rollCall?'':' There is a list of passengers to read at D5.')+(f.grief?' Mourning · '+f.grief+' watches left.':''):
+    'The Fallow goes on a short circuit under the mountain, calling at three different shores.'+(f.pilots?' The pilots take the narrow channel in a single watch.':' The sleepers in D5 used to pilot this passage.'))+
+    '\n\nCargoes delivered · '+f.run+'. '+(f.shipment?manifest(f):f.charter?'Charter in force.':f.run<3?'Deliver three cargoes to write a charter.':'The two Smallbeers can vote now.')
   const log=f.course
   if(log)return [
     'On passage · '+stages[log.at][0]+'. Hull '+log.shell+'/6 · breath '+log.air+' · drift '+log.off+'/5. Every manoeuvre costs one breath. At zero take damage. At five drift the ship grounds. Keep the hull above zero.',
@@ -116,10 +135,11 @@ export function sailing(c,add) {
   const f=c.f,l=f.course
   if(f.harbour) {
     const order=jobs[f.run%jobs.length]
-    if(!f.shipment)buy(c,add,'load','Dispatch · '+order[0],'Freight',order[1],order[2]+(f.harbour==='road'?' in one watch. ':' in two watches. ')+(f.friend?'Prudence pays double coin.':''),()=>{
-      f.shipment={due:f.watch+2};c.log('You take a rubbing of the mark on the last barrel. The porters will bring back the mate to it.')
+    const duration=f.harbour==='road'||f.pilots?1:2
+    if(!f.shipment)buy(c,add,'load','Dispatch · '+order[0],'Freight',order[1],list(payment(f))+' in '+duration+(duration===1?' watch.':' watches.')+(f.friend?' Includes Prudence’s double pay.':''),()=>{
+      f.shipment={arrival:f.watch+duration};c.log('You take a rubbing of the mark on the last barrel. '+manifest(f))
     })
-    else add('dispatch','Check manifest',{hours:0,group:'Freight'},()=>c.log(order[0]+' due watch '+f.shipment.due+'. '+order[2]+'.'))
+    else add('dispatch','Check manifest',{hours:0,group:'Freight'},()=>c.log(manifest(f)))
     if(f.run>=3&&!f.charter) {
       for(const [id,title,hint] of [
         ['common','Vote by supper bowl','Two meals and an ale arrive every watch.'],
@@ -145,15 +165,15 @@ export function sailing(c,add) {
         c.log('The mountain stays where it is. The model at the gate rises an inch off the table. Then the model is the mountain and the table is the world.')
       },{disabled:why})
     buy(c,add,'anchor','Anchor and dig through','Fate of the Fallow',{iron:5,blocks:6,gears:2},
-      'Permanent road. Three watches of grief. Freight takes one watch.',()=>settle(c,'road',true),{hours:5,disabled:why})
+      'Permanent road. The sleepers in D5 die. Three watches of grief. Freight takes one watch.',()=>settle(c,'road',true),{hours:5,disabled:why})
     return
   }
   for(const [idx,[title,cost,loss,drift,text]] of stages[l.at].slice(2).entries()) {
-    const damage=l.cargo&&l.at===2?0:loss
+    const damage=(l.cargo&&l.at===2?0:loss)+Number(l.air===0)
     buy(c,add,'turn'+idx,title,'Passage',cost,'Hull −'+damage+' · drift '+(drift>0?'+':'')+drift+'.',()=>{
       if(l.at===1&&!idx)l.cargo=true
-      c.log(l.cargo&&l.at===2?'Prudence shows you a gap between the trees. No damage.':text)
-      l.shell-=damage+(l.air===0?1:0);l.off=Math.max(0,l.off+drift);l.air=Math.max(0,l.air-1)
+      c.log((l.cargo&&l.at===2?'Prudence shows you a gap between the trees.':text)+(l.air?'':' Out of breath, the crew lose a plank.'))
+      l.shell-=damage;l.off=Math.max(0,l.off+drift);l.air=Math.max(0,l.air-1)
       if(!l.shell||l.shell<0||l.off>=5) {
         f.course=null;plus(f.stock,'blocks',2)
         c.log('A horrible scraping sound and a smell of hot iron. The model drops. You come to at the common table with two chips of stone in your mouth. You can try again.')
@@ -169,19 +189,27 @@ export function sailing(c,add) {
   add('quit','Abandon passage',{group:'Passage',hours:0},()=>{f.course=null;c.log('The model settles back on its four little feet.')})
 }
 const jobs=[
-  ['Salt for the meadow',{glass:2,pitch:1},'Salt and eight coin',{salt:3,coin:8}],
-  ['Timber for the quay',{wood:5},'Rope and six coin',{rope:2,coin:6}],
-  ['A cot for the Lantern Sea',{silk:2,blocks:2},'A gem and ten coin',{gem:1,coin:10}]
+  ['Salt for the meadow',{glass:2,pitch:1},{salt:3,coin:8}],
+  ['Timber for the quay',{wood:5},{rope:2,coin:6}],
+  ['A cot for the Lantern Sea',{silk:2,blocks:2},{gem:1,coin:10}]
 ]
+// Old saves wrote due as the two-watch sailing date, even on the road.
+const arrival=f=>f.shipment.arrival??(f.shipment.due-Number(f.harbour==='road'))
+const payment=f=>{
+  const goods={...jobs[f.run%jobs.length][2]}
+  if(f.friend)goods.coin*=2
+  return goods
+}
+const manifest=f=>jobs[f.run%jobs.length][0]+' due watch '+arrival(f)+' · '+list(payment(f))+'.'
 export function ship(c) {
   const f=c.f
   if(f.charter==='common')addAll(f.stock,{meals:2,ale:1})
   if(f.charter==='share')plus(f.stock,'wares')
-  if(f.shipment&&f.watch>=f.shipment.due-(f.harbour==='road'?1:0)) {
-    const [name,,,goods]=jobs[f.run++%jobs.length]
-    f.shipment=null
-    for(const [k,n] of Object.entries(goods))c.give(k,f.friend&&k==='coin'?n*2:n)
-    return [name+' delivered. The coin is in your pocket.']
+  if(f.shipment&&f.watch>=arrival(f)) {
+    const line=jobs[f.run%jobs.length][0]+' delivered · '+list(payment(f))+'.'
+    for(const [k,n] of Object.entries(payment(f)))c.give(k,n)
+    f.shipment=null;f.run++
+    return [line]
   }
   return []
 }

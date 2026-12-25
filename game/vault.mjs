@@ -1,6 +1,7 @@
 // Copper Delve -> vault:enter. Smallbeer only advances with vault:watch.
 // Milestones hearth (8), rescue, piece0..7, golden, factor, wall, tow/free,
-// timber, road/sail, union. Items vaultArt0..7, vaultScale, vaultTicket.
+// timber, road/sail, names/pilots (D5 after landing), union.
+// Items vaultArt0..7, vaultScale, vaultTicket.
 // Surface office after founding. vault:line, seven, schools, freight, works,
 // league/company/empire, seat. Patterns, imports and gear in vault/patterns.mjs.
 // vaultSeal from seven apprenticeships. Only the watch advances company time.
@@ -108,7 +109,7 @@ function desk(c) {
     case 'desk': text=[
       reports(c),
       f.watch?'':'Try Cross section → Level 1 → A1 for timber. A kitchen and a garden are already running. Sound the watch when ready.',
-      f.watch>=1&&f.watch<3?'The middle shaft runs clear to level seven. Try a Cutting face for extra stone. Set a carter in Households as the loads mount up.':'',
+      f.watch>=1&&f.watch<3?'Dig down from C2 for a direct route to level seven. Try a Cutting face for extra stone. Set a carter in Households as the loads mount up.':'',
       f.watch===6||f.watch===7?'An armed band is coming on watch eight. Muster guards in Defence.':'',
       f.rooms.some(r=>r.type==='k'&&r.cut)&&!f.harbour?'Investigate the timber rooms at the ship’s table.':'',
       f.news.join(' ')

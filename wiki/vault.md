@@ -122,6 +122,10 @@ Beat two human bands or hold four trade marks. Between sieges you can buy a shar
 
 Bring cloth, rope and oil from the market. Import all three in Stores. Dig down C from C2, then across both sides of levels 3 and 5. Restore A3, E3, B5, D5, C6 and C7. Keep all six connected. The rooms remain useful after repair, particularly the hands at C6 that turn iron into gears.
 
-At the ship’s table, anchoring costs iron, blocks and gears. It opens a permanent road with faster freight but three watches of grief. Sailing instead lets you preserve the sleepers. Try turning west, taking the woman aboard, digging in the oars, steering by the chimney pots and taking the fall head on. A failed run costs supplies and you can retry.
+At the ship’s table, anchoring costs iron, blocks and gears. It opens a permanent road with one-watch freight. The sleepers die and the town grieves for three watches. Return to D5 with one ale and four meals to hold a wake and shorten the mourning by one watch.
 
-Either outcome gives a Through ticket between Copper Delve, the Lantern Sea and Shingle Bay. Dispatch three cargoes to write a permanent charter. Choose meals and ale, wares, or extra defenders.
+Sailing instead preserves the sleepers. Try turning west, taking the woman aboard, digging in the oars, steering by the chimney pots and taking the fall head on. A failed run costs supplies and you can retry. Every manoeuvre after your breath runs out costs an extra hull.
+
+Sailing cargoes take two watches. After sailing, bring two ale and six meals to D5 to wake the river pilots. You permanently give up collecting their tears in exchange for one-watch delivery of future cargoes. Prudence doubles the coin payment if you took her aboard or anchored.
+
+Either outcome gives a Through ticket between Copper Delve, the Lantern Sea and Shingle Bay. Deliver three cargoes to write a permanent charter. Choose meals and ale, wares, or extra defenders.

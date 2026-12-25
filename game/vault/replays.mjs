@@ -38,5 +38,11 @@ export const tests=[
   {name:'Stand',steps:[start,v('war muster1 muster3 dare watch hold bolt'),c=>c.f.invader?'vault:watch':'vault:desk'],check:c=>c.done('vault:wall')},
   {name:'Barge',steps:[start,watch(2),v('port common sign desk map level2 roomC2 roomC3 dig desk port fill')],check:c=>c.f.credit===4&&c.has('coin',20)},
   {name:'Round the meadow',steps:[launch,v('launch turn0 turn0 turn0 turn1 turn0 leave rideunder ridecoast')],check:c=>c.at==='coast'&&c.done('vault:sail')&&c.f.friend},
+  {name:'The living pilots know a short channel',steps:[launch,v('launch turn0 turn0 turn0 turn1 turn0 desk map level5 roomD5 wake desk keel load desk watch')],
+    check:c=>c.done('vault:pilots')&&c.f.run===1&&c.count('salt')===3&&c.count('coin')===18},
+  {name:'Waking the pilots leaves existing contracts alone',steps:[launch,v('launch turn0 turn0 turn0 turn1 turn0 load desk map level5 roomD5 wake desk watch')],
+    check:c=>c.f.pilots&&c.f.shipment.arrival===2&&c.f.run===0},
+  {name:'Names in the salt',steps:[launch,v('wreckC6 use desk keel anchor desk map level5 roomD5 names desk keel load dispatch desk watch')],
+    check:c=>c.done('vault:names')&&c.f.grief===1&&c.f.run===1&&c.state.log.some(l=>l.text==='Salt for the meadow due watch 1 · 3 salt, 16 coin.')},
   {name:'A dry road',steps:[launch,v('wreckC6 use desk keel anchor leave ridecoast')],check:c=>c.done('vault:road')&&c.f.grief===3}
 ]
