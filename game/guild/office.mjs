@@ -3,10 +3,13 @@
 import {hall,jobLimit,partyLimit,bond,built,near,list,goods,grant,skills,squad,traits,link,pause,named,status} from './common.mjs'
 import {lands,sequel,nameOf,opened,disputed} from './countries.mjs'
 import {laws} from './house.mjs'
+import {weather} from '../weather/climate.mjs'
+import {kitTraits} from './kit.mjs'
 const terms={
   careful:['Survey','The client pays 4 coin less. Lower all targets by 2. Each leg takes 2h longer.',-2,-4,2],
   plain:['Deliver','Pass any two tests for full pay.',0,0,0],
   oath:['Swear completion','Earn another 9 coin. Need all three tests. Failed legs cause double injury.',0,9,0],
+  express:['Carry the surgeon’s chest','Earn 7 extra coin. Actual weather at each arrival raises targets by up to 4. Gear, field manuals and armour help.',1,7,0],
   race:['Race the mail','Each leg takes 2h less. All targets increase by 2. Earn 5 extra coin.',2,5,-2],
 }
 const empty={term:'plain',stock:0,boost:-1}
@@ -52,7 +55,7 @@ function contract(c){
     (lead?Number(lead.bond>=4)+Number(Boolean(lead.office))+Number(lead.v[i]===Math.max(...lead.v)):0))
   const dt=5+l.need+t[4]+Number(law==='scout')-Number(built(c,'lamps'))
   return {
-    id,ids,power,legs,law,term:f.term,dt,boost:f.boost,
+    cover:f.term==='express'?packCover(c,ids):null,id,ids,power,legs,law,term:f.term,dt,boost:f.boost,
     target:l.target.map(n=>n+(q?3:0)+t[2]),
     pay:9+3*l.need+(q?4:0)+t[3]-(law==='share'?2:0),
     skip:near(c,'beds','chapel'),reroll:near(c,'birds','lamps'),salvage:near(c,'forge','still'),meal:built(c,'pantry'),
@@ -63,15 +66,35 @@ function contract(c){
 const needed=j=>j.term==='oath'&&j.law!=='rescue'?3:2
 const roll=j=>j.power[j.legs[j.i]]+(j.boost===j.i?2:0)
 const headline=j=>j.ids.join(' · ')+'\n'+terms[j.term][0]+' · '+needed(j)+'/3 required · '+j.pay+' coin · '+j.food+' provisions · '+j.dt+'h per leg.'
-const test=(j,i,see)=>{
-  const score=j.power[j.legs[i]]+(j.boost===i?2:0), req=j.target[i]
-  return (i+1)+'. '+skills[j.legs[i]]+' '+score+' + '+(see?j.dice[i][0]:'0–3')+' vs '+req+(j.boost===i?' (push)':'')
+function packCover(c,ids){
+  const total={wet:0,fog:0,frost:0,heat:0}
+  for(const k of ids){
+    const p=kitTraits(c.f.people[k].kit),manual=c.f.manuals[k]
+    total.wet+=(p.haul||0)+(p.guard||0)
+    total.fog+=(p.sight||0)+(p.focus||0)
+    total.frost+=(p.warmth||0)+(p.vigor?2:0)
+    total.heat+=(p.might||0)+(p.stealth||0)
+    if(manual)total[['fog','heat','frost'][manual.station]]++
+  }
+  return total
+}
+function risk(c,j,i){
+  if(!j.cover)return {n:0,note:''}
+  const w=weather(c,lands[j.id].at,j.next+(i-j.i)*j.dt)
+  const k=w.frost?'frost':w.wet?'wet':w.fog?'fog':w.heat?'heat':''
+  const n=k?Math.max(0,(w.storm?4:w.wet||w.heat?3:2)-j.cover[k]):0
+  return {n,note:' · '+w.kind+' '+w.temp+'°C (+'+n+')'}
+}
+const test=(c,j,i,see)=>{
+  const {n,note}=risk(c,j,i)
+  const score=j.power[j.legs[i]]+(j.boost===i?2:0), req=j.target[i]+n
+  return (i+1)+'. '+skills[j.legs[i]]+' '+score+' + '+(see?j.dice[i][0]:'0–3')+' vs '+req+note+(j.boost===i?' (push)':'')
 }
 export function ordersText(c){
   const j=contract(c),l=lands[j.id]
-  return (sequel(c,j.id)?.tale||l.ask)+'\n\n'+headline(j)+'\n'+j.legs.map((_,i)=>test(j,i,built(c,'press'))).join('\n')+
+  return (sequel(c,j.id)?.tale||l.ask)+'\n\n'+headline(j)+'\n'+j.legs.map((_,i)=>test(c,j,i,built(c,'press'))).join('\n')+
     '\n\nEqual wins. A ration covers up to 2 short on a roll. Each miss injures a member. Captain adds 1 in their best fields. '+
-    (j.paired?'Campfire pair +1. ':'')+(j.goodwill?'Known here +1. ':'')+(j.reroll?'One reroll. ':'')+(j.skip?'First injury spared. ':'')+
+    (j.paired?'Campfire pair +1. ':'')+(j.goodwill?'Known here +1. ':'')+(j.reroll?'One reroll. ':'')+(j.skip?'First injury spared. ':'')+(j.cover?'Weather cover — wet '+j.cover.wet+', cold '+j.cover.frost+', fog '+j.cover.fog+', heat '+j.cover.heat+'. Forecasts may change. ':'')+
     (laws[j.law]?.[0]||'Ordinary pay')+'.'
 }
 export function orders(c,add){
@@ -100,8 +123,8 @@ export function tick(c,from,to){
   const f=c.f
   if(!f.joined||!f.jobs.length)return
   for(const j of f.jobs)while(!j.result&&j.next<=to){
-    const i=j.i, dice=j.dice[i], req=j.target[i], l=lands[j.id]
-    let score=roll(j)+dice[0], detail='Leg '+(i+1)+'. '+skills[j.legs[i]]+' '+score+'/'+req+'. '
+    const i=j.i, dice=j.dice[i], {n,note}=risk(c,j,i), req=j.target[i]+n, l=lands[j.id]
+    let score=roll(j)+dice[0], detail='Leg '+(i+1)+'. '+skills[j.legs[i]]+' '+score+'/'+req+note+'. '
     if(score<req&&j.reroll){score=roll(j)+dice[1];j.reroll=false;detail+='Reroll '+score+'. '}
     if(score<req&&j.food&&req-score<=2){j.food--;score=req;detail+='Used a provision. '}
     if(score>=req){
@@ -130,6 +153,7 @@ function settle(c,j){
   let final=''
   if(won){
     f.wins++
+    if(j.cover){c.give('guildTea',2);c.mark('express','Delivered the surgeon’s chest');c.log('The surgeon sends two field doses back with the runner.')}
     const pay=j.pay+j.bonus
     c.give('coin',pay);grant(c,l.goods);if(j.law==='scout')grant(c,l.goods)
     if(j.meal)c.give('bread')
@@ -168,8 +192,8 @@ export function tracking(c,add){
     }
     if(home&&f.page!=='reports'||!home&&!built(c,'birds')||!home&&!f.signals)continue
     const id=j.id
-    add('check'+id,'Read dispatches from '+g,{hours:0,group:g,hint:test(j,j.i,built(c,'press'))+'. '+(j.next-c.hour)+'h remaining.'},()=>{
-      c.log(headline(j)+'\n'+j.report.join('\n')+'\n\nAhead\n'+j.legs.slice(j.i).map((_,i)=>test(j,j.i+i,built(c,'press'))).join('\n'))
+    add('check'+id,'Read dispatches from '+g,{hours:0,group:g,hint:test(c,j,j.i,built(c,'press'))+'. '+(j.next-c.hour)+'h remaining.'},()=>{
+      c.log(headline(j)+'\n'+j.report.join('\n')+'\n\nAhead\n'+j.legs.slice(j.i).map((_,i)=>test(c,j,j.i+i,built(c,'press'))).join('\n'))
     })
     if((home&&f.page==='reports')||(!home&&f.signals)){
       add('supply'+id,'Send a food parcel',{group:g,cost:{bread:1},hours:0,hint:'Cover a miss by up to 2.',disabled:j.food>=3-j.i?'Fully supplied':''},()=>{

@@ -32,6 +32,7 @@ export function plan(c,add){
 export function equipment(c,add){
   const f=c.f
   link(c,add,'roll','Issue gear on the roll','roll','Choose a member to outfit.')
+  link(c,add,'rack','Draw or return your own kit','rack','Move gear between your inventory and the rail.')
   if(f.focus)link(c,add,'back','Return to '+f.focus,'member')
   for(const [id,[name,cost,v,hint]] of Object.entries(gear)){
     if(id==='banner')continue

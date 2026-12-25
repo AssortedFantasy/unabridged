@@ -48,8 +48,8 @@ export const gear={
 }
 export const advanced=['cross','beetle','fist','quill']
 export const bonus=(c,id,i)=>{
-  const h=c.f.people[id]
-  return h.v[i]+(h.kit?gear[h.kit][2][i]:0)
+  const h=c.f.people[id],m=c.f.manuals[id]
+  return h.v[i]+(h.kit?gear[h.kit][2][i]:0)+(m?.index===i?Math.ceil(m.tier/2):0)
 }
 export const squad=(c,ids)=>skills.map((_,i)=>ids.reduce((a,k)=>a+bonus(c,k,i),0))
 export const named=c=>Object.keys(c.f.people)

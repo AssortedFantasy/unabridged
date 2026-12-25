@@ -11,6 +11,7 @@ On the **Contract board**, choose **Hunt the bell wolf**. Lead with Noll, add Mo
 Each leg adds the party’s scores in one field, bonuses and a roll from 0 to 3. Meeting the target counts. The captain adds 1 in each of their strongest unmodified fields. Two passes usually win. A missed test can injure someone even on a successful job.
 
 - **Write the terms** before dispatch. Survey lowers targets by 2 for less pay. Swear completion raises pay but normally requires a clean sweep. Race the mail raises the stakes and shortens each leg.
+- Carrying the surgeon’s chest adds 7 coin and two doses of medicine on success. Actual weather at each arrival can raise the target beyond the initial forecast. Company kit provides cover. Try Felt boots for cold, the Brass beetle for rain or fog and a Forked pike for heat.
 - A push adds 2 on one leg and costs the captain four hours of recovery. A provision covers one shortfall of 1 or 2. You can change a pending push or send bread from the red book.
 - After your first win, dispatch costs a loaf plus any provisions. Kitchen shifts pay bread and coin. Recover by waiting or dress wounds under **Kitchen and beds**.
 - Two wins let you stand for Steward and set a rule for future jobs. Two wins by the same captain qualify them for promotion in the council.
@@ -20,6 +21,8 @@ Each leg adds the party’s scores in one field, bonuses and a roll from 0 to 3.
 Open the **Company roll** to invite applicants or pick someone to train, equip or travel with. Each can wear one piece from the peg rail. Drills cost bread and normally stop at 3. The Shield yard raises the cap for steel and trail to 5, Night school for tools and tongue. Put them side by side for double progress. There are eight sites in a ring. North touches Street corner. You can store and reinstall rooms without buying materials again.
 
 Bring up to two companions on the road. Talk to them to choose a coach, share a campfire or send them home before mustering. Coaching speeds up one kind of day work and adds experience once daily in a matching skill. Campfire pairs get +1 on jobs together. Build trust through jobs, drinks or resting together. At 2, check the journal for a personal errand. At 4, they gain +1 across the board as captain.
+
+Use **Draw or return your own kit** at the bench to move a piece from the peg rail to your inventory and equip it from Character. On a member’s page, **Write a field manual** records your current skill and gear bonuses for that lesson. You can change outfits afterwards. Each member keeps one manual. Higher grades add to jobs and unlock special moves when leading in the ruins. The party can use one field drill per battle, including your own.
 
 ### Expeditions
 

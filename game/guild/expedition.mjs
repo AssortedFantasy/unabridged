@@ -1,6 +1,9 @@
 import {hall,field,bonus,skills,study,list,bond,bedrest,built,near,link,pause} from './common.mjs'
 import {deep} from './deep.mjs'
 import {locks} from './locks.mjs'
+import {grade,manuals} from './kit.mjs'
+import {weather} from '../weather/climate.mjs'
+import {lands} from './countries.mjs'
 const you='You'
 const moves=['Strike','Feint','Brace','Sing']
 const intent=['charges','hunts a flank','draws up a shield','starts a chant']
@@ -80,14 +83,17 @@ function impact(c,r,i){
   const hurt=won?0:Math.max(0,hit-guard)
   if(hurt&&r.id==='lace')song=Math.max(0,song-1)
   guard=Math.max(0,guard-Math.max(0,hit))
-  const saved=r.save&&hurt>=c.hp
-  const damage=saved?Math.max(0,c.hp-1):hurt
-  return {hp,song,guard,open,saved,damage,won}
+  // The shared engine subtracts the player's armour once, after guardian guard.
+  const armour=Math.max(0,Math.min(5,Math.floor(c.trait('guard'))))
+  const saved=r.save&&hurt-armour>=c.hp
+  const raw=saved?Math.max(0,c.hp-1)+armour:hurt
+  const damage=Math.max(0,raw-armour)
+  return {hp,song,guard,open,saved,damage,raw,won}
 }
 const resultText=o=>'Foe '+o.hp+' · accord '+o.song+' · guard '+o.guard+' · opening '+o.open+' · lose '+o.damage+' health'+(o.saved?' (chapel reprieve)':'')+(o.won?' · victory':'')
 export function reachText(c){
   const r=c.f.run,d=deep[r.id],l=locks[r.id]
-  if(r.phase==='entry')return d.name+'. '+d.tracks
+  if(r.phase==='entry')return d.name+'. '+d.tracks+'\nOutside — '+approach(c).hint
   if(r.phase==='lock')return l.name+'. '+l.desc(r.board)
   if(r.phase==='memory')return d.memory
   const s=d.pattern[r.turn%d.pattern.length]
@@ -130,7 +136,7 @@ function battle(c,add){
       r.turn++;r.last=actor
       r.guard=out.guard;r.open=out.open;r.song=out.song;r.hp=out.hp
       if(out.saved)r.save=false
-      c.hurt(out.damage)
+      c.hurt(out.raw)
       c.log(actor+' — '+m+'. '+resultText(out)+'.')
       if(out.won){
         r.phase='memory';c.log(r.hp?d.spare:d.kill)
@@ -141,9 +147,31 @@ function battle(c,add){
   if(r.rally)add('rally','Rally the company',{hours:0,group:'Relay',hint:'Remove fatigue, add 4 guard and heal 4. No reply.'},()=>{
     r.last='';r.guard=Math.min(12,r.guard+4);r.rally--;c.heal(4);c.log('One clear whistle, hand to shoulder, a moment to breathe.')
   })
+  if(!r.used)for(const [id,m] of Object.entries(manuals)){
+    const tier=r.who===you?grade(c,m).tier:c.f.manuals[r.who]?.name===m.name?c.f.manuals[r.who].tier:0
+    if(tier<2)continue
+    const use={
+      sling:['Rig a counterweight','Guard +'+tier+', opening +'+tier,()=>{r.guard=Math.min(12,r.guard+tier);r.open=Math.min(8,r.open+tier)}],
+      track:['Lay a false trail','Opening +'+(2*tier),()=>{r.open=Math.min(8,r.open+tier*2)}],
+      listen:['Call the next move','Skip this stance. Add one rally',()=>{r.turn++;r.rally++}],
+      rear:['Close ranks','Guard +'+(2*tier),()=>{r.guard=Math.min(12,r.guard+2*tier)}],
+      refuge:['Reassure the company','Heal '+(3*tier)+' and clear fatigue',()=>{c.heal(3*tier);r.last=''}],
+      ledger:['Read the names','Accord +'+(tier+1)+', up to one short of peace',()=>{r.song=Math.min(d.song-1,r.song+tier+1)}],
+    }[id]
+    add('drill'+id,use[0],{hours:0,group:'Field drill',hint:use[1]+'. No reply. One drill per battle across all leaders.'},()=>{
+      r.used=true;use[2]();c.log(r.who+' — '+m.name+'. '+m.line)
+    })
+  }
   add('book','Review tactics',{hours:0,group:'Relay'},()=>{
     c.log('Strike takes 2 + steel off strength. Sing adds 2 + tongue to accord. Both use up any opening for that much extra.\n\nFeint builds opening by 2 + trail (max 8) and dodges 2 + half trail. Brace chips 1 strength and adds 4 + tools to guard (max 12). Guard absorbs force point for point. Match the foe’s stance with any move to cancel 4 more force. Acting twice in a row costs 2 skill. Switch leaders freely. The forecast includes all of this.')
   })
+}
+function approach(c){
+  const id=c.f.run.id,at=lands[id]?.at||'market',w=weather(c,at,c.hour+1)
+  const protection=w.frost?'warmth':w.heat?'fire':w.wet?'rain':w.fog?'sight':'speed'
+  const rank=c.rank('wild')+Math.floor(c.trait(protection))
+  const need=w.storm?7:w.wet||w.fog||w.frost||w.heat?5:3
+  return {ready:rank>=need,hint:c.place(at).name+', '+w.kind+' ('+w.temp+'°C) in 1h. Wild + '+protection+' '+rank+'/'+need+'.'}
 }
 const endings={
   refuge:{
@@ -188,6 +216,10 @@ export function expedition(c,add){
   const f=c.f,r=f.run
   if(r.phase==='entry'){
     const extra=near(c,'press','stage')||c.state.bag.atPass||c.state.bag.cragBook||c.state.bag.libFolio
+    const route=approach(c)
+    add('highline','Take the exposed path',{group:'Approach',hint:'One extra rally and +3 guard at the lock. '+route.hint,disabled:route.ready?'':'Not prepared for the forecast'},()=>{
+      r.rally++;r.guard+=3;r.phase='lock';c.log('You cross the broken roofs and sling a line down inside the building. There’s no need to fight your way in.')
+    })
     add('down','Trace the signs',{group:'Approach',hours:2,hint:'Reach the lock.'},()=>{r.phase='lock';c.log('A brass plate with diagrams is set into the floor.')})
     if(extra)add('skip','Follow the chart around the lock',{group:'Approach',hours:1,hint:'Straight to the guardian. Chart press by the theatre, surveyor’s chain, climbing book or travelling folio.'},()=>guardRoom(c))
     add('trap','Set a trip line on the way in',{group:'Approach',cost:{rope:1},hours:2,hint:'Reach the lock with 5 opening for a first strike or song.'},()=>{

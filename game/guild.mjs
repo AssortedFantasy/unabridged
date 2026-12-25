@@ -11,11 +11,12 @@ import {lands,offices,decide} from './guild/countries.mjs'
 import {boardLine,board,ordersText,orders,write,tick,tracking} from './guild/office.mjs'
 import {maps,mapText,reachText,expedition,defeat} from './guild/expedition.mjs'
 import {tests} from './guild/tests.mjs'
+import {kitItems,rack,teach,lessonText} from './guild/kit.mjs'
 
 function init(){
   return {
     joined:false,page:'main',focus:'',slot:0,ring:Array(8).fill(''),owned:[],rail:[],pattern:[],
-    people:{},walk:[],pairs:[],aid:'',chat:false,shifts:0,
+    people:{},walk:[],pairs:[],aid:'',chat:false,shifts:0,manuals:{},
     rank:0,law:'none',wins:0,picks:[],jobs:[],archive:[],dice:{},country:{},visit:{},letters:[],keys:[],
     run:null,ruins:[],end:'',truce:[],
   }
@@ -38,6 +39,8 @@ function scene(c){
     case 'roll':return 'Train, outfit or take a member with you. Complete jobs, rest together on the road or share a drink to build trust. At 2 they’ll ask a favour.'
     case 'hire':return 'A handpainted sign outside lists the going rate. Two coin on signing. A share of every prize, taken out before your own.'
     case 'kit':return 'Peg rail — '+list(f.rail.map(k=>gear[k][0]))+'. One piece per member. Return kit to the rail to share it.'
+    case 'rack':return 'Peg rail — '+list(f.rail.map(k=>gear[k][0]))+'. Draw a piece to wear it yourself. Anything you sell or give away must be replaced.'
+    case 'teach':return lessonText(c,f.focus)+'\n\nOne manual per member. Replaces their previous training notes. Your current rank plus the listed traits (up to 4 each) sets the grade. Grade 2 at 5, 3 at 10, 4 at 16. The lesson lasts even after you change equipment.'
     case 'home':return 'Over breakfast, a list of the wounded. '+list(named(c).filter(k=>f.people[k].until>c.hour).map(k=>k+' ('+(f.people[k].until-c.hour)+'h)'))+'.'
     case 'council':return chairs[f.rank]+' · '+f.wins+' wins · '+Object.keys(f.country).length+' rulings · '+f.owned.length+' rooms furnished.\nStanding rule — '+(laws[f.law]?.[0]||'Ordinary pay')+'.'
     case 'plan':return 'The rooms form a ring around the kitchen, clockwise from North. The last touches the first. Swap rooms to combine their uses.\n\n'+plans(c)
@@ -82,7 +85,7 @@ function actions(c,add){
     f.picks=[];c.log('The muster breaks up for dinner.')
   })
   if(f.page==='letter')return decide(c,add,f.land)
-  const pages={board,orders,terms:write,home,roll,member:roll,hire:hiring,council,kit:equipment,plan,site:plan,maps}
+  const pages={board,orders,terms:write,home,roll,member:roll,hire:hiring,council,kit:equipment,rack,teach,plan,site:plan,maps}
   pages[f.page]?.(c,add)
 }
 export default {
@@ -92,7 +95,7 @@ export default {
     guildHouse:{name:'Adventurers’ Guild',links:['market'],desc:'An old brewery behind the cloth stalls. The walls smell sweet. A pair of boots on every stair, some with feet still in them. The kitchen door is badly charred.'},
     guildReach:{name:'Beyond the kitchen door',links:[],desc:'A length of red string runs back to the hall.'},
   },
-  items:{guildTea:{name:'Guild field medicine',desc:'A brown bottle with instructions in six languages. Drink anywhere to recover 5 health.'}},
+  items:{...kitItems,guildTea:{name:'Guild field medicine',desc:'A brown bottle with instructions in six languages. Drink anywhere to recover 5 health.',tags:'medicine tea',value:3}},
   journal(c){
     const f=c.f
     if(!f.joined)return

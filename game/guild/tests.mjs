@@ -25,6 +25,11 @@ const locks={
 }
 const below=(id,ending='remember')=>g('enter'+id+' trap '+locks[id]+' actorNoll move3 '+(id==='bell'||id==='mill'?'':'actorMoss move3 ')+ending)
 export const tests=[
+  {name:'A manual written in borrowed kit',steps:['go:green','go:market','buy:ink','buy:wood','go:guildHouse',
+    g('sign kit makepike rack drawpike'),'wear:guildPike',g('kit roll meetMoss teach noterear kit rack pegpike kit roll meetMoss wearpike')],
+    check:c=>!c.has('guildPike')&&!c.wears('guildPike')&&c.f.manuals.Moss.index===0&&c.f.people.Moss.kit==='pike'},
+  {name:'Carrying medicine through a front',steps:[start,g('board planbell '+call+' terms setexpress pack2 orders send main reports checkbell waitbell waitbell waitbell paybell')],
+    check:c=>c.f.archive[0].includes('°C')},
   {name:'The first letter',steps:[start,first,finish,'go:market','go:green',g('officebell')],
     check:c=>c.has('wood',5)&&c.f.people.Noll.lead===1&&c.f.country.bell==='a'},
   {name:'On the road with Moss',steps:[start,g('roll meetMoss talk talk bring camp aidMoss'),'go:market','buy:herb','go:green','go:woods',g('askMoss'),

@@ -2,6 +2,7 @@
 // possible destinations and the epilogue that feeds back into the household.
 // Mark guild:friend<Name> on either ending. f.people[Name].end is 1 or 2.
 import {famous,has,study,bond,known,ready,status,named,gear,traits,squad,skills,near,built,link,list} from './common.mjs'
+import {lessonText} from './kit.mjs'
 
 const faces={
   Noll:{
@@ -148,7 +149,7 @@ export function roadHint(c,id){
 }
 export const dossier=(c,id)=>{
   const h=faces[id],p=c.f.people[id]
-  return h.title+'. '+(status(c,id)||'At home')+'. Trust '+p.bond+'/6. '+p.jobs+' jobs, '+p.lead+' wins as captain.\n\n'+traits(p.v)+'. '+(p.kit?gear[p.kit][0]+' brings totals to '+traits(squad(c,[id]))+'.':'Empty hands.')+'\n\n'+roadHint(c,id)
+  return h.title+'. '+(status(c,id)||'At home')+'. Trust '+p.bond+'/6. '+p.jobs+' jobs, '+p.lead+' wins as captain.\n\n'+traits(p.v)+'. '+(p.kit?gear[p.kit][0]+'. ':'Empty hands. ')+lessonText(c,id)+'\nTotal — '+traits(squad(c,[id]))+'.\n\n'+roadHint(c,id)
 }
 export function roll(c,add){
   const f=c.f
@@ -164,6 +165,7 @@ export function roll(c,add){
     f.walk.push(k);c.log(k+' takes down a coat and matches your step.')
   })
   if(!ready(c,k))return
+  link(c,add,'teach','Write a field manual','teach','Demonstrate your skills and equipment. Replaces the previous drill.','Training')
   if(p.bond<6)add('talk',p.bond?'Stay up late with '+k:'Share a bottle with '+k,{group:'By the fire',hours:2,cost:{coin:1},hint:'+1 trust. At 2, travel together on a personal errand. At 4, gain +1 as captain.'},()=>{
     c.log(!p.bond?h.toast:h.home[p.end-1]||c.pick([
       'You play a dozen hands of a game with no name. '+k+' cheats a little, and so do you.',
