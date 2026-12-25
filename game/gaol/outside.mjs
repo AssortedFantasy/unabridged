@@ -37,6 +37,18 @@ function reform(c,add){
 }
 function outer(c,add){
   const f=c.f,act=offer(c,add,'At the bridge')
+  // wanted owns all charges. The voluntary remand records a case number
+  // locally so wanted can credit gaol:release even on subsequent sentences.
+  const ledger=c.state.flags.wanted
+  const charge=ledger?.active&&ledger.cases.find(x=>x.id===ledger.selected)
+  if(charge){
+    const hours=4+charge.severity*4
+    act('surrender','Serve the writ for '+charge.title,{hours:0,hint:hours+' hours’ work. Claim release to close this case. Leaving early keeps it open.'},()=>{
+      start(c,'bond')
+      f.writ=charge.id;f.term=hours
+      c.log('The clerk puts the writ in a small square drawer. “I can give you these hours up here, or if you prefer the view you can work them out on the cliff.”')
+    })
+  }
   if(!f.bellFree){
     act('convict',c.done('heist:sold')?'Plead to handling stolen goods':'Take a potter’s place in irons',{
       hours:0,hint:'Twelve hours of service or find a way out. You keep your pack. Release on bond always available.'},()=>{
@@ -106,6 +118,7 @@ export function fallback(c,add){
   const service=f.mode==='bond',spy=f.mode==='spy'
   if(service&&!f.term)act('release','Claim your release',{hours:0,hint:'Clear your warrant. Go alone to the bridge.'},()=>{
     f.crew=[]
+    c.give('gaolPay')
     exit(c,'release','Voss gives you an iron pin and an inch of yellow cord. Mark of a debt honoured. Every joint in your body aches where the iron used to sit.')
   })
   else act('out',service?'Ask to be let out on bond':spy?'Give the signal for recall':'Return with the visitors',{hours:0,
@@ -114,5 +127,6 @@ export function fallback(c,add){
     exit(c,service?'bond':spy?'recall':'back',service?'The bailiff books you for a return at the pleasure of the court. The court is six hundred years behind on appointments.':spy?'Three knocks in quick succession and they bring you back your hat.':'A cold shuffle in the line for the bridge. The guard opens your packet of sandwiches, takes one and waves you through.')
   })
 }
+
 
 

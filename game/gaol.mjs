@@ -12,13 +12,18 @@ import {balanceScene,belly,dial} from './gaol/balance.mjs'
 import tests from './gaol/tests.mjs'
 
 const items={
-  gaolEye:{name:'Great bone eye',desc:'A ring cut from the knuckle of a giant. Cash out prison goods under the bridge at Broken Cups if you have kept faith with the club.'},
-  gaolLink:{name:'Link of the Hundredweight',desc:'A whole prison has swung on this. The potters have signed the sides in red slip.'},
-  gaolGap:{name:'Deed to a gap',desc:'Freehold of a crack in the king’s wall. Acts as a service key in the Hundredweight. Turn blanks into passes at the dog gate.'},
-  gaolBird:{name:'Clay sparrow',desc:'A potter’s receipt. Serve for a winding sheet in the swallows’ ward. Call a false alarm during the great descent.'},
-  gaolOar:{name:'Pilot’s oar',desc:'Take the punt from Broken Cups. Guide a whole crew down the spillway without floats.'},
-  gaolBrake:{name:'Wheel brake',desc:'Bennet’s invention. Work the hatch and the iron teeth, descend the chain, guide a crew through the copper pipe or share a line in the pastures.'},
-  gaolSeal:{name:'Visitor’s seal',desc:'Admit the bearer to the Hundredweight. Sign for a whole crew at the dog gate. Post reduced surety for friends.'}
+  gaolCane:{name:'Cane valise',desc:'The baskets from the weighing yard are made to fold flat. This one opens twice.',tags:'tool reed',slot:'back',traits:{haul:2,stealth:1},value:12},
+  gaolFile:{name:'Drawplate file',desc:'Foundry teeth held between turns of wire. In the Hundredweight, wear to work on the service doors.',tags:'tool metal',slot:'tool',traits:{focus:2,guile:1},value:14},
+  gaolBoots:{name:'Turnkey boots',desc:'A wedge of cork under each heel, dead quiet on stone.',tags:'garment leather',slot:'feet',traits:{stealth:2,speed:1},value:15},
+  gaolPaper:{name:'Visitor’s duplicate',desc:'One blank stamped for the prison van. Use before a crossing in The Hue and Cry to clear inspection.',tags:'paper pass',value:8},
+  gaolPay:{name:'Year of good conduct',desc:'A lead voucher redeemable against a charge in The Hue and Cry. The soft nose on the portrait has rubbed flat.',tags:'lead proof',value:12},
+  gaolEye:{tags:'bone badge',slot:'charm',traits:{speech:1},value:9,name:'Great bone eye',desc:'A ring cut from the knuckle of a giant. Cash out prison goods under the bridge at Broken Cups if you have kept faith with the club.'},
+  gaolLink:{tags:'metal iron chain',slot:'offhand',traits:{guard:2,might:1},value:25,name:'Link of the Hundredweight',desc:'A whole prison has swung on this. The potters have signed the sides in red slip.'},
+  gaolGap:{tags:'paper title proof',value:12,name:'Deed to a gap',desc:'Freehold of a crack in the king’s wall. Acts as a service key in the Hundredweight. Turn blanks into passes at the dog gate.'},
+  gaolBird:{tags:'ceramic whistle',slot:'charm',traits:{heart:1,sight:1},value:9,name:'Clay sparrow',desc:'A potter’s receipt. Serve for a winding sheet in the swallows’ ward. Call a false alarm during the great descent.'},
+  gaolOar:{tags:'wood tool',slot:'hand',traits:{sail:3,might:1},value:16,name:'Pilot’s oar',desc:'Take the punt from Broken Cups. Guide a whole crew down the spillway without floats.'},
+  gaolBrake:{tags:'metal tool',slot:'tool',traits:{craft:1,focus:1},value:16,name:'Wheel brake',desc:'Bennet’s invention. Work the hatch and the iron teeth, descend the chain, guide a crew through the copper pipe or share a line in the pastures.'},
+  gaolSeal:{tags:'badge pass',slot:'charm',traits:{lore:1,speech:1},value:20,name:'Visitor’s seal',desc:'Admit the bearer to the Hundredweight. Sign for a whole crew at the dog gate. Post reduced surety for friends.'}
 }
 function status(c){
   const f=c.f
@@ -89,4 +94,5 @@ export default {
     }else if(!a.hours&&c.f.heat>=danger(c))catchUp(c)
   }
 }
+
 

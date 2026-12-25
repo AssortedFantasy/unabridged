@@ -108,7 +108,7 @@ export function tick(c,from,to){
 }
 export function start(c,mode,to='Cell'){
   const f=c.f
-  f.mode=mode;f.started=true
+  f.mode=mode;f.started=true;f.writ=0
   f.heat=0;f.safe=0;f.cover=0;f.crew=[]
   if(f.judgment==='farm')f.safe=c.hour+6
   f.term=mode==='bond'?12:0
@@ -139,7 +139,7 @@ export function exit(c,id,text){
     c.mark('rescue','Brought a friend out of the Hundredweight')
     c.log(members(f.crew)+' will meet you under the bridge at the House of Broken Cups.'+(legal?' Their writs are clean.':' The warrants go to every gate by morning.'))
   }
-  f.mode='';f.crew=[];f.safe=0;f.cover=0;f.heat=0;f.menu=''
+  f.mode='';f.writ=0;f.crew=[];f.safe=0;f.cover=0;f.heat=0;f.menu=''
   if(['Steps','House'].includes(to))move(c,to)
   else c.move(to)
 }
@@ -157,5 +157,6 @@ export function offer(c,add,group){
 export function panel(c,add,key,label,group='Under the table',hint=''){
   add(key,label,{hours:0,group,hint},()=>{c.f.menu=key;c.log(label+'.')})
 }
+
 
 

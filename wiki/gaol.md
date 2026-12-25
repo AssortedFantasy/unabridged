@@ -27,6 +27,9 @@ To leave alone, close any menu and look under **Release**. You can always reques
 
 ## Connections
 
+- Under **Make, trade and plan**, commission wearable equipment or split outside materials with an appraisal up to 12 coin. Heart, Craft, Guile and Lore can waive the fees. Wear a Drawplate file for service doors. Stealth 2 from Turnkey boots avoids patrol notice.
+- If you opt into [The Hue and Cry](wanted.md), select a case there and serve it at the bridge. Claim release to discharge that writ and collect a Year of good conduct. Offer the voucher against a different charge. Visitor’s duplicates from the workshop cover inspections.
+
 - Admission to [the bar](bar.md) helps with sureties and entry. A charter there, a union at [the silk works](silk.md) and an inquiry into [small forfeits](heist.md) each add one finding.
 - Three seals from [the war of the unpaid dead](host.md), a Spare breath from [The ninth bowl](after.md), and the Latch of Hare’s End from [the wedding](hall.md) offer shortcuts. You keep them.
 - Plenty of exits work in reverse. Look for a new action at the place where you landed. A dry pipe can flood while you’re away.
@@ -66,3 +69,4 @@ Use a lamp behind the beds and climb the flue, or reach the roof from wire schoo
 - Pull Dog once and Bell twice for **1 / 1 / 4**. First prepare a landing party at Broken Cups. Training the potters for five hours is free.
 
 Move all six wards in ten turns. Send the mill early to enlarge the quarry lift. Keep the stair free for the cradles. A path closes the turn after use. The patrol advances one post per turn and costs two alarm to cross. A false bell diverts it without spending a turn. The greys draw it to their own path. The choir and holding each remove one alarm. At four alarm or on timeout, reset the wheels and try again. Success frees every remaining friend, clears warrants and ends prison searches and compulsory weighing permanently.
+

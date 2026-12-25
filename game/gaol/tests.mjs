@@ -7,6 +7,7 @@ const loft=head+' toWash swipe inside shop makeline close toMill swipe toYard sw
 const door=loft+' dial pull0 pull0 pull0 pull2 turn'
 const tank='convict '+hide+' toYard swipe toMill swipe toYard toMess swipe inside import spoon inside shop makelamp makehook close drain toTank pipe'
 export default [
+  trial('valise','spy inside corrupt silver close toYard swipe toWash swipe inside parcelwork exportgaolCane close out !wear:gaolCane',c=>c.trait('haul')>=2),
   trial('paid','convict piece piece piece release',c=>c.done('gaol:served')),
   trial('visitation',head+' out swear lawdoors',c=>c.f.law.doors),
   trial('charter',loft+' inside market club borrow expose close out swear lawcount lawdoors lawpay raid',c=>c.has('gaolSeal')&&c.at==='gaolGate'),
@@ -26,5 +27,6 @@ export default [
   trial('pass','spy '+hide+' toYard toBook swipe toYard toMess swipe inside import brass inside desk makeblank makepass close toYard !rest !rest toGate paper',c=>c.done('gaol:waypaper')),
   trial('ward','convict '+hide+' toYard toBook meetS toSick swipe toYard toWash swipe toYard toBook helpS joinS toYard toMess swipe inside desk makedrug makedrug close toSick death',c=>c.at==='still'&&c.f.out.S)
 ]
+
 
 

@@ -12,12 +12,12 @@ const crew=(f,k)=>f.crew.includes(k)
 const has=(c,k)=>!!c.state.bag[k]
 const shift=c=>['Gate','Book','Mill','Sick','Mess','Cell','Wash','Yard'][Math.floor(c.time/3)]
 const watch=c=>['Mill','Book','Gate','Sick'].includes(at(c))
-const common=c=>count(c.f,'key')||c.has('gaolGap')
+const common=c=>count(c.f,'key')||c.has('gaolGap')||c.wears('gaolFile')
 const bypass=(c,k)=>common(c)||(k==='Book'&&friend(c.f,'M'))||(k==='Sick'&&friend(c.f,'S'))||c.f.law.doors
 function price(c,k){
   const f=c.f
   if(k==='Cell'||k==='Yard'||secret.includes(k))return 0
-  const guard=shift(c)===k&&!count(f,'coat')?1:0
+  const guard=shift(c)===k&&!count(f,'coat')&&c.trait('stealth')<2?1:0
   if(bypass(c,k))return guard
   if(day(c))return guard+Number(k==='Gate'||k==='Book')*Number(!count(f,'coat'))
   return guard+(['Mess','Wash'].includes(k)?1:2)
@@ -61,8 +61,8 @@ export function ways(c,add){
 function room(c,add){
   const f=c.f,here=at(c),act=offer(c,add,'Blind spots')
   if(here==='Cell'&&!f.open.flue){
-    const light=count(f,'lamp')||friend(f,'T')||c.rank('wild')>=3
-    act('flue','Trace the draught behind the beds',{hint:'Permanent opening to the flue',disabled:light?'':'Find a lamp, befriend Tern or reach Wild 3'},()=>{
+    const light=count(f,'lamp')||friend(f,'T')||c.rank('wild')+c.trait('sight')>=3
+    act('flue','Trace the draught behind the beds',{hint:'Permanent opening to the flue',disabled:light?'':'Find a lamp, befriend Tern or reach Wild + sight 3'},()=>{
       f.open.flue=true
       c.log('The fiddle swings on a little hook. The hook, if you pull up, comes away on a long bar. A fireplace opens in the wall. A flake of soot as big as a wing settles on the bed.')
     })
@@ -140,7 +140,7 @@ export function paths(c,add){
   }
   if(here==='Gate'){
     const stamp=has(c,'heistPardon')||c.has('gaolSeal')
-    const pen=crew(f,'M')||c.has('gaolGap')
+    const pen=crew(f,'M')||c.has('gaolGap')||c.wears('gaolFile')
     run('paper','Walk out on forged papers',stamp?'The King’s own thumb. The dog on the stamp sniffs the one on the gate and the two seem to know each other.':'The beadle reads every word with his finger. Back at the top a second time he stops to worry a full stop. Then he sets his hand to the bottom.',{
       need:stamp?{}:pen?{blank:n}:{pass:n},disabled:!day(c)?'Office open 06–17':'',
       hint:stamp?'Royal seal covers everyone':'One pass per person, or blanks with Mab in your crew. Day only.'
@@ -199,4 +199,5 @@ export function plans(c){
     'Houndfell. Up the flue or hook the hatch at wire school. A hook and line on the pastures at night, or a sail by day for the Blue Stair. Rig the return chain in the balance house if you fancy your chances against a king.'
   ].join('\n\n')
 }
+
 

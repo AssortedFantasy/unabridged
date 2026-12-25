@@ -147,6 +147,7 @@ export function market(c,add){
 export function trades(c,add){
   const f=c.f
   if(f.menu==='inside'){
+    panel(c,add,'parcelwork','Commission gear or split supplies','Make','Take prison work outside. Adapt other materials worth up to 12 coin.')
     panel(c,add,'shop','Rigging and metalwork','Make')
     panel(c,add,'desk','Forgery, medicine and dress','Make')
     panel(c,add,'import','Break down outside goods','Make','Rope, cloth, oil, ore, iron, herb, wood, ink, salt and fish')
@@ -156,6 +157,7 @@ export function trades(c,add){
     panel(c,add,'roster','Look for your friends','Plans')
     return
   }
+  if(f.menu==='parcelwork')yardwork(c,add)
   if(f.menu in patterns){
     const act=offer(c,add,'Make')
     for(const [k,need,hint] of patterns[f.menu]){
@@ -231,4 +233,44 @@ export function fence(c,add){
 }
 
 
+
+
+// Optional exports and imports. Only unambiguously expendable inputs appear in
+// the parcel list. Players name the actual item spent, including its appraisal.
+const stores=[
+  ['poppy',['medicine','herb'],2],['linen',['cloth','textile','linen','wool','silk'],3],
+  ['paper',['paper'],3],['tallow',['wax','oil','resin'],3],['wire',['copper','steel','bronze','iron'],3],['reed',['reed','bark','wood','stick'],3]
+]
+function yardwork(c,add){
+  const f=c.f,act=offer(c,add,'Leave with it')
+  for(const [k,need,skill,trait,rating] of [
+    ['gaolCane',{reed:4,linen:1},'heart','speech',2],
+    ['gaolFile',{wire:3,saw:1},'craft','focus',3],
+    ['gaolBoots',{reed:2,coat:1},'guile','stealth',3],
+    ['gaolPaper',{paper:1,pass:1},'lore','focus',2]
+  ]){
+    const item=c.item(k),rank=c.rank(skill)+c.trait(trait)
+    act('export'+k,'Commission '+item.name,{need,price:rank>=rating?0:4,hint:item.desc+' '+skill+' + '+trait+' '+rating+' waives the fee.'},()=>{
+      c.give(k);c.xp(skill)
+      c.log('“Hold still while I sew this in.” You turn your back. The visitor’s parcel you came with feels considerably heavier on its way out.')
+    })
+  }
+  const room=offer(c,add,'Split outside supplies')
+  const options=Object.keys(c.state.bag).flatMap(k=>{
+    const item=c.item(k)
+    if(imports[k]||item.slot||item.tags.some(t=>['proof','pass','title','badge','key'].includes(t))||!item.value||item.value>12)return []
+    const opt=stores.find(([,tags])=>item.tags.some(t=>tags.includes(t)))
+    return opt?[[k,...opt]]:[]
+  })
+  const page=Math.min(Math.floor((options.length-1)/6),f.splitPage||0)
+  for(const [k,item,,n] of options.slice(page*6,page*6+6)){
+    room('split'+k,'Break down '+c.item(k).name+' for '+n+' '+goods[item],{cost:{[k]:1},hours:0,hint:'Appraised at '+c.item(k).value+' coin. Spends one.'},()=>{
+      give(f,item,n)
+      c.log('No telltale mark left on the pieces. You stow them in your shirt.')
+    })
+  }
+  if(options.length>6)room('cycle','Other parcels',{hours:0},()=>{
+    f.splitPage=(page+1)%Math.ceil(options.length/6);c.log('Someone makes a space on the table.')
+  })
+}
 
