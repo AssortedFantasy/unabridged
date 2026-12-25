@@ -10,9 +10,9 @@ import {council,councilScene} from './mirror/council.mjs'
 import {winter,winterScene,underneath,belowScene,judgment,post,number} from './mirror/winter.mjs'
 import {tests} from './mirror/replays.mjs'
 const items={
-  miDart:{name:'Arrow with two points',desc:'Taken out of your back and Tuesday’s hand. The feathers were cut from the same side of two different birds.'},
-  miSeal:{name:'Seal of the Antler Diet',desc:'Impress it on hot wax to see which way the glass forest leans. Your first commission as a minister of the wood.'},
-  miBell:{name:'Friday’s bell',desc:'He kept it through every life but his last. Ring for a passage between Orr Ferry and the Reeds at Night.'}
+  miDart:{tags:'arrow blade glass',slot:'hand',traits:{blade:1,spirit:2},name:'Arrow with two points',desc:'Taken out of your back and Tuesday’s hand. The feathers were cut from the same side of two different birds.'},
+  miSeal:{tags:'silver metal tool',slot:'tool',traits:{guile:1,speech:2},name:'Seal of the Antler Diet',desc:'Impress it on hot wax to see which way the glass forest leans. Your first commission as a minister of the wood.'},
+  miBell:{tags:'silver metal tool',slot:'charm',traits:{heart:1,spirit:2},name:'Friday’s bell',desc:'He kept it through every life but his last. Ring for a passage between Orr Ferry and the Reeds at Night.'}
 }
 function journal(c){
   const f=c.f
@@ -51,4 +51,3 @@ export default {
    return [splitScene(c),houseScene(c),ballScene(c),councilScene(c),winterScene(c),belowScene(c)].filter(Boolean).join('\n\n')
  }
 }
-

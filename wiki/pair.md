@@ -12,6 +12,8 @@ At the rehearsal, place five pastry figures around the table. Seat 3 faces you. 
 
 ## Connections
 
+The Fork of the extra guest can be worn in the off hand for +1 Heart and +1 Speech. A travelling friend or lover can also take the lead in [Good Company](bond.md), with a second personal story and additional skills. You can let someone else lead without leaving your partner behind.
+
 After supper you can take a companion anywhere, including the survey stations in [The King’s Survey](atlas.md). A companion can help once per day. Their help improves a skill and uses a supply you can buy in [Brackenford](core.md).
 
 | Companion | Daily help |

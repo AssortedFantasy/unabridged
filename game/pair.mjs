@@ -334,6 +334,7 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %meddle ${first} ${date} meddle ${inn} players @pairKitchen moth @pairHall @vine stop @green stop @woods stop ${week} talk keep @green @vine @pairHall home|The second chair|#pair:home #pair:duet #pair:moth
 %friend ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend|The frog|#pair:friend
 `,{
+  enrich:{pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}}},
   guide:{at:'vine',text:'Set a table for six at the Hall of the Two Wives. A family feud and several private invitations await.'},
   actions(c,add){seating(c,add);court(c,add)},
   scene(c){

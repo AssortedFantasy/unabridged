@@ -23,6 +23,8 @@ Each mask has a power. Hare earns the dancer 2 standing. Hound trades 1 standing
 
 ## Connections
 
+You can equip the Arrow with two points for Blade and Spirit, the Seal of the Antler Diet for Guile and Speech and the bell for Heart and Spirit. The bell also works from your pack. Some people here can join [Good Company](bond.md) after judgment.
+
 The Fork of the extra guest from [The Wedding Breakfast](pair.md), the old wood post from [Brackenford](core.md) or Guile 3 can lower alarm once during the dancing. Cloth helps with the blockade. Rope and bread help below the stair. A few coins make it easier to keep your promises after taking office.
 
 ## Spoilers
