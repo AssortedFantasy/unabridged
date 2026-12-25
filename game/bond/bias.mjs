@@ -59,7 +59,7 @@ export function storm(c,p){
    bought:'The owner lets you have his chair. Offers to split it with you straight down the middle. Says the fat one can have her money, the daughter’s a different proposition and you’ll understand he was hoping to get more for the use of the girl. He’s saying this to you quite in confidence. You will have to decide how much of it to tell her.',
    mouth:'The foreman has told everyone in the town about the two shillings. A whole queue outside the gate, men and women who have kept their mouths shut for years. They have a day off without permission and tell each other the worst things they’ve ever seen here until the boss comes personally to ask for the terms.',
    wine:'You find the man in the little room on the other side of the furnace. At this time of day he is extremely drunk. “Seeing double,” he says when the two of you come in. Hester turns the key, takes the piss pot off him and stays there till she has her terms. She says afterwards it was the smell of his shaving soap that nearly did for her.'
- })+'\n\nHe gives her the machine or its price in cash, whichever she wants, and a promise of a job if she’ll keep everybody off him for the rest of the year. Cely writes you a note. “Meet me at the Towers. Alone.”'
+ })[p.angle]+'\n\nHe gives her the machine or its price in cash, whichever she wants, and a promise of a job if she’ll keep everybody off him for the rest of the year. Cely writes you a note. “Meet me at the Towers. Alone.”'
 }
 export function kilns(c,p,id){
  const owns=p.rate&&p.mould&&p.mail
