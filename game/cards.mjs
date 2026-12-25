@@ -1,5 +1,6 @@
-// Nine Crossings. Places cardsParlour (off green), cardsTable.
-// Items cardsBook, cardsToken. Marks cards:joined, lesson, plates, registry,
+// Nine Crossings. Places cardsParlour (off green), cardsTable, cardsRoom.
+// Items cardsBook, cardsToken, cardsStud, cardsClip and cardsApron.
+// Marks cards:joined, lesson, plates, registry, wages/strike, shark, edition,
 // public / blank / double, complete, champion. See cards/games.mjs for flow.
 import {actions,scene,journal,init} from './cards/games.mjs'
 import {tests} from './cards/replays.mjs'

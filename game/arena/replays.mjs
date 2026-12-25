@@ -67,3 +67,7 @@ tests.push(
   })),
   {name:'sting at the works',steps:[go,home,short,short,act('committee case sting manage delegate')],check:c=>c.f.mould&&c.f.last.type==='sting'}
 )
+
+tests.push({name:'the Brine Barrels learn to block',seed:1,steps:[go,home,
+  act('crowds fanssalt friendly goal check check check check goal check check check check check check goal check')],
+  check:c=>c.f.match.plan.cover.kind==='block'&&c.f.match.chart.filter(x=>!x.s&&!x.forced&&x.m==='goal').length>=2})

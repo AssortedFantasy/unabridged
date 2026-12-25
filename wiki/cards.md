@@ -48,7 +48,21 @@ Check **Circles and royalties** for addresses, suit preferences and receipts. Gi
 
 **Choose a table advantage** before travelling. Craft or focus can start you with brass. Lore or spirit can seed your archive with the first card on your list. The advantage checks your gear at the deal. Changing clothes mid-game leaves the current match alone.
 
+Name a passenger with **Letter a name** before engraving. Giving the same design a different name won’t create a second copy. You can title each edition when you file it.
+
+## The back stair
+
+Bring at least one coin and your standard twelve. You and your opponent put up equal stakes. After the third and sixth bells you can walk away, losing only the stake already posted. If both sides double each time, a one-coin game can cost four. A draw returns what you posted.
+
+When the rival taps, check to play on or offer a double. A rival who folds pays the previous stake and your unmatched raise comes straight back. If they demand a raise, match it or fold. A good lookout can expose their signal and let you stay at the old price for one proof.
+
+The other players remember how often you walk and whether they’ve caught you raising from behind. They watch both the score and the lead aboard the departing ferry. A [calling](path.md) gives you one special move between circuits. Use it before deciding what to stake. For example, a cutpurse can lift brass, a river guide moves the entire sailing crew and a bone reader can switch departures. Watch for the rival to reconsider.
+
 ## Spoilers
+
+### The Pay Clerk
+
+Your first win against him brings the apprentices to the door. Your initial money is safe. Pocket their pay and the clerk gets two extra brass in future games unless your mill background cancels it. Return the wages to get a lookout at every table. Three consecutive stair wins earn the Bishop’s stud, which gives enough sight to spot signals.
 
 ### Ada’s lesson
 

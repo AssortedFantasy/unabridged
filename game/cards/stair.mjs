@@ -1,11 +1,11 @@
 // Stakes on the Back Stair are always posted in advance. The other player
 // commits a read on the public position before the entrant answers. A fold
 // settles only the matched money. Catching someone out changes future reads.
-import {name,face,cur,boats,crew,totals} from './battle.mjs'
+import {face,cur,boats,crew,totals} from './battle.mjs'
 import {link,back} from './album.mjs'
 import {bench,list} from './people.mjs'
 export const cellar=()=>({
-  tableName:'',seat:'lice',debts:{},purses:0,streetWins:0,tells:0,scar:'',door:'',
+  tableName:'',seat:'lice',debts:{},purses:0,streetWins:0,scar:'',
   promise:'',lastStake:null,streetRun:0,released:false
 })
 const crewNames={
@@ -119,8 +119,7 @@ export function nightActions(c,add,deal){
     const r=opponent(f),d=state(f)
     for(const wage of [1,3,6,12]){
       add('post'+wage,'Stake '+wage+' coin',{cost:{coin:wage},hint:'Match lasts nine bells. Max risk if you agree to both doubles · '+(wage*4)+' coin.'},()=>{
-        const face=title(c),v={wage,initial:wage,player:face,past:c.past,job:c.job,famous:c.fame>=12,
-          step:0,glimpse:null,spent:false,settled:0,fell:false,raw:false}
+        const face=title(c),v={wage,player:face,past:c.past,job:c.job,famous:c.fame>=12,step:0,spent:false}
         let greeting=r.greet
         if(d.caught)greeting='“'+face+'! Still passing off the same old shit?” '+greeting
         else if(d.l>d.w)greeting='“One of my regulars. Best investment I ever made.” '+greeting
@@ -205,7 +204,7 @@ export function settleNight(c,g,won,draw,quit){
     (withheld?' The men block the door.':draw?'':won?' Profit '+change+' coin.':' Down '+n.wage+' coin.'))
 }
 export function pauseActions(c,add,g){
-  const f=c.f,n=g.night,b=g.b,r=opponent(f),d=f.debts[f.seat]??null
+  const f=c.f,n=g.night,b=g.b,r=opponent(f)
   const risk=threat(c,g)
   const finish=won=>{
     f.game=null;c.move(g.origin);settleNight(c,g,won,false,true)

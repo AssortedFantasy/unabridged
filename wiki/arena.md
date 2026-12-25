@@ -37,6 +37,18 @@ The rival has committed to one of the moves shown. Each choice gives the rival�
 
 Check where your defender will land. A distant defender may fall short. When playing as an athlete you have to cover the distance yourself.
 
+Rivals learn your habits within a match. Two voluntary shots in a row can draw a chimney block next time. Repeating a run or feeding the same receiver also risks a counter. Shots forced by the clock don’t count. On defence, three straight checks, wraps or blocks tell the opposition what to plan for. When you see a warning, try breaking the pattern.
+
+## Put your name on a game
+
+In **The Pit**, rename the team, write a chant or choose what the stand calls you. Before your first play, **Take the horn** to promise a clean win, a four-point margin, two long goals or a personal victory over a rival. All require a team win. In a duel, compare the player captain or coach’s first starter with the opponent you called out. Rating counts points, runs, passes and rebounds, adds twice the stops and assists, then subtracts fouls and lost balls.
+
+Taking the horn activates a crowd meter. Each positive notch cuts rival attack odds by 3 percentage points. Each negative notch cuts yours by 4. A chant pulls the crowd one notch your way. In the second half, a hostile crowd lets you retract the promise to end the swings and lose just one standing.
+
+Keeping your word usually earns 3 coin, 2 drills and 2 standing. Breaking it loses 2 standing, or 3 for a well-known team. Even a 3–0 win can shame you if you promised four. Rivals hang the score up after a broken promise, surrender or defeat by six or more. Beat them without breaking another promise to make them pull it down.
+
+Your [background and calling](path.md) matter. A former copyist who is still in that trade can copy a play for an extra read. A factor doubles the purse for a kept promise. The horn tells you your current advantage before you commit.
+
 ## Build the squad
 
 **Team office → Pick the squad** exchanges starting positions or calls up a reserve. The first four start. You can substitute three times per match, including returns. The carrier and player captain must stay on. Check each athlete’s trait in **Read the players**.
@@ -100,10 +112,10 @@ Pip Nothing in the Red Cantons costs 2 marks. Put him on the field to read every
 | Foundry Shield | Resolve the whistle inquiry. Chimney moves two and reverses every third play. | 10 coin and Foundry boots |
 | Cup of Yesterday | Win the league or High Wire Cup. League scoring. | 20 coin, a gem and Yesterday’s watch |
 
-### Committee decisions
+### Back room
 
-All three votes are permanent. Short games count toward the hearings.
+These stories can surface during play. Short games count. The final choices are permanent.
 
-- **After two games**, visit the Ninth Borough and the Last Court, or bring ore and ink to the committee room. A public hearing grants one extra read per league match. Hush money gives 15 coin and cuts rival attack odds by another 10 points for three full matches, but costs two league points this season or next. Either resolves the inquiry.
-- **After four games**, choose a clinic to prevent soreness or redeem the instruments for an extra chant every game.
-- **After six games**, interview the second player in the Glass Marches. Register Echo and she copies the grades and trait of the opposing star from your latest fixture. Play a friendly against a strong club first. Alternatively, back the union for 6 drills and friendship with all clubs you have faced.
+- **Double whistle.** A foul can expose it, or finish two games. Set a trap at the works. Finishing the match gets the mould. Win or see at least two steals or fouls to get the pay book too. You can also visit the Ninth Borough and Last Court, or spend ore and ink. Blow the whistle for an extra read in league games. Hush money gives 15 coin and cuts rival attack odds by 10 points for three full fixtures, but costs two league points this season or next.
+- **Kit’s knee.** Make a public boast, play a scarf match, finish with a sore athlete or complete four fixtures. Choose a clinic to prevent soreness or redeem the band for an extra chant per game. For both, win the benefit against the King’s Kitchen from two points down. Losing costs the pitch hire. You can retry.
+- **The other player.** Face the Glass Does, finish on penalties, bind the double register in [Nine Crossings](cards.md) and play a fixture, or finish six games. Meet Echo in the Glass Marches. Opticians, readers of bones and keepers of the double register can reach her directly. Register her to copy the grades and trait of your latest opponent’s star. Alternatively, back the union for 6 drills and friendship with all clubs you have faced.

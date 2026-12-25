@@ -1,7 +1,8 @@
-// Chimneyball. arenaYard off steppe, arenaRing. arenaBadge, arenaScarf,
+// Chimneyball. arenaYard off steppe, arenaRing, arenaGround. arenaBadge, arenaScarf,
 // arenaLadle, arenaBoots and arenaWatch. arena:signed, captain, scouts,
 // witness/bought, echo/recognition, terrace, derby, champion, ladle,
-// fry, wire, works and past. See arena/game.mjs for menus and league.mjs
+// fry, wire, works, past, word, disgrace, guest, transfer, benefit, schools.
+// See arena/gym.mjs for wearables, arena/game.mjs for menus and league.mjs
 // for the season book. All clubs use the engine in arena/field.mjs.
 import {actions,scene,journal,init} from './arena/game.mjs'
 import {tests} from './arena/replays.mjs'
