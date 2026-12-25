@@ -26,6 +26,10 @@ tests.push({
 
 const engraving=act('press work work back studio block front setI1 wake setG1 condition setguest stamp setM engrave open seat0 take0 file')
 tests.push({
+  name:'one sponsored run per new block',steps:[join,engraving,act('use seat1 take0 file')],
+  check:c=>c.f.volumes.length===2&&c.f.volumes[0].copies===1&&c.f.volumes[1].copies===0
+})
+tests.push({
   name:'the back kitchen plays your own edition',seed:7,steps:[join,engraving,act('studio back'),'go:green','go:inn',
     act('circle supply bundle0 free visit'),game('00 31 02 10 01 22 20p 31p 02p'),act('leave'),'wear:cardsClip'],
   check:c=>c.done('cards:mirror')&&c.f.groups.inn.patron&&c.trait('focus')>=2&&c.f.deck[0]==='M3'

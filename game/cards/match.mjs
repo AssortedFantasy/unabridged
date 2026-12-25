@@ -72,7 +72,9 @@ function preview(b,m){
   const waiting=lanes.filter(l=>l!==cur(a)).map(l=>boats[l]+' '+totals(a,l).join('–'))
   if(b.first){
     sail(a)
-    return now+' · '+(winner>0?'Win':winner<0?'Lose':'Tie')+' → score '+a.score.join('–')+(a.t<9?' · brass '+a.brass.join('–'):'')
+    const result=now+' · '+(winner>0?'Win':winner<0?'Lose':'Tie')+' → score '+a.score.join('–')
+    if(a.t===9)return result+' · '+(a.score[0]>a.score[1]?'Victory':a.score[0]<a.score[1]?'Defeat':'Draw')
+    return result+' · brass '+a.brass.join('–')+' · next '+boats[cur(a)]+' '+totals(a).join('–')+' for '+prize(a)
   }
   return now+' before reply · '+waiting.join(', ')
 }

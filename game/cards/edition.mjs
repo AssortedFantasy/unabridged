@@ -29,6 +29,11 @@ function duplicate(f){
   const structure=k=>k.split('~',6).join('~')
   return f.editions.some(k=>structure(k)===structure(sample(f)))
 }
+// Ada fronts the first run of a new engraving. Merely rearranging album
+// cards around the same design must not mint more free stock.
+function firstRun(f){
+  return active(f).some(id=>printed(id)&&!f.volumes.some(v=>v.cards.includes(id)))
+}
 function breakdown(f){
   const d=f.pattern,a=card(d.front),z=card(d.back)
   return 'Power 6 less '+costOf(a,'play')+' for '+(a?.name||'no boarding')+', less '+costOf(z,'wake')+' for '+(z?.name||'no Wake')+'. '+paper[d.stock][0]+' stock. Boarding discount '+Math.min(costOf(a,'play'),vows[d.condition][2])+'.'
@@ -128,16 +133,18 @@ export function editionActions(c,add){
       opt('empty','Leave blank','Zero power cost.',field,'')
       bench();return true
     }
-    case 'open':
+    case 'open':{
+      const gift=firstRun(f)
       active(f).forEach((k,i)=>open('seat'+i,face(k),desc(k),'replaceOpen',()=>{f.chosen=i},i<6?'First six':'Second six'))
       if(f.open.length)open('restoreOpen','Reset to playing deck','Previous filed editions survive.','open',()=>{f.open=[]})
-      add('file','File edition '+(f.volumes.length+1),{hours:0,group:'Small press',input:{label:'Title for this edition',initial:'Edition '+(f.volumes.length+1),limit:36},hint:'One free lot of twelve decks. Archived lists cannot be changed.',disabled:
+      add('file','File edition '+(f.volumes.length+1),{hours:0,group:'Small press',input:{label:'Title for this edition',initial:'Edition '+(f.volumes.length+1),limit:36},hint:(gift?'New design. One free lot of twelve decks.':'Include a never-filed original for a free lot or print your own run.')+' Archived lists cannot be changed.',disabled:
         !active(f).some(printed)?'Include an original card.':f.volumes.some(v=>JSON.stringify(v.cards.slice().sort())===JSON.stringify(active(f).slice().sort()))?'Already filed. Change a card.':''},title=>{
-        f.volumes.push({cards:[...active(f)],copies:1,title});f.folio=f.volumes.length-1;f.screen='volume'
-        c.log('Ada stitches the sample to the issue book. She gives you twelve sets for the road and charges them to her own account.')
+        f.volumes.push({cards:[...active(f)],copies:Number(gift),title});f.folio=f.volumes.length-1;f.screen='volume'
+        c.log('Ada stitches the sample to the issue book. '+(gift?'She gives you twelve sets for the road and charges them to her own account.':'“I paid for that block the first time round.” She hands you the key to the press. Print a run with stock and ink or hire the shop.'))
         c.mark('edition','Filed an original deck at the Thimble')
       })
       up();return true
+    }
     case 'replaceOpen':
       flip(c,add,owned(f).filter(k=>!active(f).includes(k)),(k,i)=>open('take'+i,face(k),desc(k),'open',()=>{
         f.open=active(f).slice();f.open[f.chosen]=k
