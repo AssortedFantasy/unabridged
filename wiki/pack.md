@@ -30,7 +30,7 @@ Give a wolf the requested gift. Hunt together or share meat to raise bond. Mothe
 
 Calling a pup costs three meat. A pup grows in two fed seasons. After the first, teach the wall game or let the next catch teach a gift. A bell lets the pup forget it. A lean season stalls growth and costs friends one bond.
 
-A grown pup can sign empty hills and leave, or take over as the player. An heir keeps the pack, land and possessions and inherits the co-parent’s gift, the lesson and your first gift. Duplicates count once. A new body starts without fat or a fixed taste. Spend a memory to call back the first lost gift.
+A grown pup can sign empty hills and leave, or take over as the player. An heir keeps the pack, land and possessions and inherits the co-parent’s gift, the lesson and one gift of your choice. By default you pass on your first gift the pup has yet to learn. After two fed seasons, choose another at the fire before handing over your name. Duplicates count once. A new body starts without fat or a fixed taste. Spend a memory to call back the first lost gift.
 
 ## Connections
 

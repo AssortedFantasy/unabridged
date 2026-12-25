@@ -347,7 +347,7 @@ function hills(c,add){
     const h=f.hills[i]
     add('hill'+i,name+' · '+h.mark+'/3'+(f.guard===i?' guarded':''),{
       group:'Hunting grounds',hint:(h.stock?h.stock+' trails left · '+tracks(f,i).map(k=>prey[k][0]).join(', '):'No trails until next season.')+(h.helped||f.end==='empty'?'':' Sheepdog trapped.' )},()=>{
-      f.i=i; c.move('packRun'); c.log(lands[i][1])
+      f.i=i; c.move('packRun'); c.log(hillSmell(c,lands[i]))
     })
   })
 }
@@ -382,13 +382,23 @@ function circle(c,add){
           cub.lesson=null; c.log('You swallow a whole bell, sing the day from end to beginning and cough up a small white flower. The pup is ready for another lesson.')
         })
       }
+      const inherited=[...new Set([v.gift,cub.lesson].filter(Boolean))]
+      const choices=f.gifts.filter(k=>!inherited.includes(k))
+      const keep=choices.includes(cub.keep)?cub.keep:choices[0]
+      if(cub.age===2&&cub.lesson&&choices.length>1)for(const k of choices)if(k!==keep){
+        add('keep'+k,'Pass on '+giftName[k]+' instead',{group,hours:0,hint:gifts[k]},()=>{
+          cub.keep=k
+          c.log('You take '+cub.name+' out alone. For a little while you run so closely together there is only one set of tracks. Your gift will be '+giftName[k]+'.')
+        })
+      }
+      const next=keep?[...inherited,keep]:inherited,lost=choices.filter(k=>k!==keep)
       add('heir','Give '+cub.name+' the human name',{group,
         disabled:reason(cub.age<2,'Raise the pup through two fed seasons.')||reason(!cub.lesson,'Give the pup a lesson.'),
-        hint:'Play as your heir. Keep possessions, kin and land. Inherit '+giftName[v.gift]+(cub.lesson?' and '+giftName[cub.lesson]:'')+' plus one old gift.'},()=>{
-        const old=f.name, previous=f.gifts
+        hint:'Keep possessions, kin and land. Play with '+next.map(k=>giftName[k]).join(', ')+'.'+(lost.length?' Lose '+lost.map(k=>giftName[k]).join(', ')+'. A memory can restore '+giftName[lost[0]]+'.':'')},()=>{
+        const old=f.name
         f.generation++
-        f.gifts=[...new Set([v.gift,cub.lesson,...f.gifts.slice(0,1)])]
-        f.lost=previous.find(k=>!f.gifts.includes(k))||null; f.voice=false
+        f.gifts=next
+        f.lost=lost[0]||null; f.voice=false
         forgotten(f);f.fat=0
         f.name=cub.name; f.cub=null; f.bond=null; f.side=null; f.page='home'
         c.mark('heir','Passed the two-legged name to a second life')
@@ -618,7 +628,9 @@ const path=s=>s.split(' ').map(k=>k.startsWith('@')?k.slice(1):'pack:'+k)
 const start=path('@go:green @go:woods @go:fell hide')
 const fish=path('hills hill1 trailfish pad bite home')
 const ram=path('hills hill2 trailram pad pad bite trailram pad bite home')
-const heir=[start,fish,ram,path('circle kin2 gift share secret share bond pup back wheel turn circle teach back wheel turn circle heir')]
+const parenthood=path('circle kin2 gift share secret share bond pup back wheel turn circle teach back wheel turn circle')
+const heir=[start,fish,ram,parenthood,path('heir')]
+const legacy=[start,fish,ram,path('hills hill3 mark mud trailghost pad pad pad bay bite home recall'),parenthood,path('keeplungs heir')]
 const great=[start,fish,ram,path('hills hill0 trailhare pad pad bite home hills hill3 mark mud trailghost pad pad pad bay bite home recall circle kin1 gift pair hills hill5 mark mark mark mud great flank pad pad cast pad bay')]
 
 export default {
@@ -703,6 +715,10 @@ export default {
       check:c=>c.f.forts===2&&c.f.hills[2].mark===2&&c.f.gifts.includes('shoe')&&c.f.taken.includes('sow')},
     {name:'Dog rescuer',steps:[start,path('hills hill0 help home hills hill2 help trailram pad pad spare home fold eve law')],check:c=>c.done('pack:law')},
     {name:'Tribute',steps:[start,ram,fish,path('hills hill0 trailhare pad pad bite home fold pull pull @rest pull toll climb wheel turn')],check:c=>c.done('pack:toll')&&c.count('coin')===17},
+    {name:'A heart from the marquis',steps:[legacy,path('hills hill0 trailhare')],
+      check:c=>c.f.generation===1&&c.f.track.air===9&&c.f.lost==='ear'&&!c.f.gifts.includes('ear')},
+    {name:'The vanished wolf answers',steps:[legacy,path('hills hill3 mark mud trailghost pad pad bay bite home echo')],
+      check:c=>c.f.voice&&c.f.gifts.includes('ear')&&c.f.gifts.includes('lungs')&&!c.f.echo},
     {name:'Shared coats',steps:[heir,path('hills hill0 help home hills hill4 help home fold cross climb hills hill5 change')],check:c=>c.done('pack:cross')&&c.done('pack:heir')&&c.at==='packFold'},
     {name:'Walk the tine',steps:[great,path('spare sky')],check:c=>c.at==='sky'&&c.done('pack:spare')},
     {name:'Still the hills',steps:[great,path('bite home wheel turn')],check:c=>c.has('packAntler')&&c.f.still&&size(c.f)>=4},

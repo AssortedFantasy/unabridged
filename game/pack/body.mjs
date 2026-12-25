@@ -64,6 +64,7 @@ export function hillSmell(c,land){
     ][t.wind]
   }
   if(h.picked)return 'Crows walking in a ring where you fed. Nobody in the ring will move until you are well past it.'
+  if(f.end==='empty'&&f.i===2)return 'Long grass over a ridge of little pale bones. No bell. The scent of a fox in the old lambing shed.'
   if(f.still)return [
     'The ground is warm under a thin crust. The hares have come out of it and will not go back in.',
     'A thick yellow skin on the water. Flies sit so close together that they look like the stones of a ford.',
@@ -72,7 +73,6 @@ export function hillSmell(c,land){
     'A roll of fat under the turf has split in the sun. At night the smell goes all the way down to the river.',
     'Nothing here now to lift a single hair. At the edge a broad ditch is filling with rain.'
   ][f.i]
-  if(f.end==='empty'&&f.i===2)return 'Long grass over a ridge of little pale bones. No bell. The scent of a fox in the old lambing shed.'
   return land[1]
 }
 export function grudge(c){
