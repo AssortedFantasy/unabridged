@@ -28,7 +28,7 @@ Read the missing person notice and take a home wick aboard the cottage. The turn
 | --- | --- |
 | Cinder | Get the frozen gale at the white wind before touching the bright sea. It also speeds cooling at the dig. Brush to save finds. Steam clears up to two layers and yields glass but destroys the objects permanently. Check the hint before steaming. It warns when a cut will cost Senn her charter. Come back to the market after deciding the town’s fate. |
 | Lilt | Study all four field notes. A signal names the receiver or result first, then the doer, then the action. The third word sends it. At three swell, wait for the water to go down. |
-| Quince | Collect sleepy pollen in the whisker forest. Each move lands first, then gravity pulls. Both cells count. Grip to cancel a pull, leap to skip a column. Finish with a spare foot and at least one hide. You can retry freely. |
+| Quince | Collect sleepy pollen in the whisker forest. Each move lands first, then gravity pulls. Both cells count. Grip to cancel a pull, leap to skip a column. Finish with a spare foot and at least one hide. Bring back both feet together and the herd can help on another drive. |
 | Loom | Pause the race to change shifts. While running it advances even if you leave. It stops at unison or when someone passes 24 winters. Rewind to retry. |
 
 ## Connections
@@ -71,6 +71,10 @@ These routes assume a fresh drive with no inversions.
 - **The twins** — Walk, climb, walk four times, walk and grip, walk.
 
 Bringing back the twins opens the little door. Try on the shoe for the clue. Wake Quince for renewable seeds, root the stalk for a four-hour trip to the Arch or return all three herds to let the shepherds tend the dream and feed you.
+
+For a matched pair with Button, collect pollen, descend, walk twice, climb and leap. On Mrs Blue’s drive walk twice, whistle for Button to fetch the foot above you, climb, walk twice, descend and climb. The twins’ route above already collects both feet.
+
+You can call one other herd per drive. Mrs Blue adds a hide. The twins advance the pull without moving you. On repeat runs one foot earns two herbs, both feet together earn another walking seed.
 
 ### Loom
 

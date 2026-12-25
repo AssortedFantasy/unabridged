@@ -31,7 +31,35 @@ function advance(f,dy,jump,hold){
   return {x,y,end,here,there,tax,harm,loot}
 }
 function startRun(f,i){
-  f.race=i;f.x=0;f.y=1;f.beat=i;f.sap=f.pollen?4:2;f.hide=2;f.bites=[];f.feet=0;f.reverse=false
+  f.race=i;f.x=0;f.y=1;f.beat=i;f.sap=f.pollen?4:2;f.hide=2;f.bites=[];f.feet=0;f.reverse=false;f.helper=-1
+}
+// Each course has two lost feet. A matched pair brings that herd back
+// as a specialist on other courses. One intervention per attempt.
+const skills=['fetch a foot anywhere in your column','lend a hide','hold the herd still for one beat']
+function helpers(c,add){
+  const f=c.f,group='Other herds'
+  if(f.helper>=0)return
+  for(const i of f.pairs){
+    if(i===f.race)continue
+    const help=(label,hint,fn,disabled='')=>add('help'+i,label,{group,hint:hint+' One helper per drive.',disabled},()=>{
+      f.helper=i;fn()
+    })
+    if(i===0){
+      const y=rows.findIndex((_,y)=>path(f,f.x,y)==='F')
+      help('Whistle for Button','Fetch a loose foot in this column.',()=>{
+        f.bites.push(f.x+','+y);f.feet++
+        c.log('Button doubles back along the wall of the fruit. He comes bounding out of the '+rows[y].toLowerCase()+' with a foot in his mouth. It is trying to run faster than he can.')
+      },y<0?'No loose foot in this column':'')
+    }
+    if(i===1)help('Take shelter under Mrs Blue','Gain one hide.',()=>{
+      f.hide++
+      c.log('The hill gets up and walks along beside you. A shutter comes down over the nearest window. For one bite at least there will be a good inch of oak between the teeth and your charges.')
+    })
+    if(i===2)help('Let the twins argue','Advance the pull by one beat without moving or touching the ground.',()=>{
+      f.beat++
+      c.log('The twins each take a side of the fruit. While the world tries to look at both of them at once the herd hangs quite still in the air.')
+    })
+  }
 }
 function line(f){
   const board=field(f).map((row,y)=>rows[y]+' · '+Array.from(row,(_,x)=>x===f.x&&y===f.y?'★':path(f,x,y)).join(' ')).join('\n')
@@ -68,7 +96,14 @@ function step(c,o) {
           'The twins are two separate opinions on how to walk. As you watch them carry their shared body up the stalk, arm in arm and glaring at one another, a little door opens in the heart of the fruit.'
         ][i])
         if(f.herds.length===3)c.mark('drive','Returned all three herds to the stalk of Quince')
+      } else if(f.feet===2){
+        bits.push('A second track beside the first. Between them a walking seed pushes up through the soil.');c.give('voidSpore')
       } else {bits.push('They know the way now. You pick two sweet fruits as they pass.');c.give('herb',2)}
+      if(f.feet===2&&!f.pairs.includes(i)){
+        f.pairs.push(i)
+        bits.push('A matched pair. On other drives '+who[i]+' can '+skills[i]+'.')
+        if(f.pairs.length===3)c.mark('pairs','Brought home six feet in pairs')
+      }
       f.saved+=f.feet
     }
     c.move('voidStalk'); f.race=-1
@@ -77,20 +112,21 @@ function step(c,o) {
 }
 const course=['right right down up right right','down up up up right down right','right up right right right right level right']
 const drive=i=>v('drive'+i+' '+course[i])
+const sixFeet=[start('Quince'),v('go:voidHair pollen go:voidPith go:voidStalk drive0 down right right up bound drive1 right right help0 up right right down up drive2 right right right up right right bound')]
 export default {
-  init:()=>({race:-1,herds:[],saved:0}),
+  init:()=>({race:-1,herds:[],pairs:[],saved:0,helper:-1}),
   places:{
     voidPith:place('Quince • The navel','From the door of your cottage a single spiral path leads to a dimple deep enough to hold a sea. The grass is full of little pink eyes. Their pupils point down into the ground, even when you tread on them.','voidStalk','voidHair'),
     voidHair:place('The whisker forest','Each tree has a single black trunk and a silver root the shape of a teardrop. The wind runs its hand over the trees and each one bends in its turn. Up on a twig sits a little old woman with a pot of paste.'),
     voidStalk:place('The broken stalk','A rope as thick as an oak runs out to a speck of green light. Whole families of feet are returning to it from the interior of the fruit. Some go on four toes. Some on a wheel of thumbs. A great many go wrong at the teeth.'),
-    voidRun:place('Inside the fruit','The herd waits for your whistle. The gravity of this place follows the attention of the sleeper. When her gaze moves, so will the ground.'),
+    voidRun:place('Inside the fruit','The herd waits for your whistle. The gravity of this place follows the attention of Quince. When her gaze moves, so will the ground.'),
     voidBud:place('The room of shoes','Three hundred thousand tiny shoes hang from the ceiling. All left feet. Under each shoe is a globe in a pottery stand. On one, a pin the colour of butter marks the exact location of Brackenford.')
   },
   items:{voidSole:{name:'Seven-leaf sole',desc:'Fitted to a boot, it can walk the roads of a sleeping world. Try the Hartwood.'}},
   scene(c){
     const f=c.f
     if(c.at==='voidRun')return line(f)
-    if(c.at==='voidStalk')return 'Herds returned '+f.herds.length+'/3 · Feet saved '+f.saved+'. '+(f.herds.length<3?'Recover the twins to open the dreamer’s room.':'The green light is coming closer.')
+    if(c.at==='voidStalk')return 'Herds returned '+f.herds.length+'/3 · Feet saved '+f.saved+'. '+(!f.herds.includes(2)?'Recover the twins to open the dreamer’s room.':!f.bud?'The door to the room of shoes is open.':'')+'\nPairs · '+(f.pairs.map(i=>who[i]).join(', ')||'none')+'. Bring both feet across together to enlist a helper on other drives.'
     if(c.at==='voidPith'&&f.quince)return {
       wake:'The eyes of the grass are open to the sky. Every ten minutes or so the world blinks and a sharp little shower passes over.',
       root:'Quince is putting down roots. One already reaches the Arch. Tot is training beans on it.',
@@ -102,7 +138,7 @@ export default {
     if(c.at==='voidHair'){
       if(!f.gum)add('paste','Ask what she mends',{},()=>{
         f.gum=true
-        c.log('“The eyelids,” she says, patiently sticking two little blades of grass together. “My name’s Dob. I keep this one asleep. She dreams she’s walking. All the spare feet that come off in the night we send up the stalk to the next world. It’s a trade.”\n\nShe points out the little train at the foot of the stalk. “If you get into trouble on the drive, wave. Remember the teeth can’t catch you in the air. And get the twins across first if you want to talk to Her.”')
+        c.log((f.quince==='wake'?'“The eyelids,” she says, soaking two little blades of grass apart. “My name’s Dob. I had her asleep so long, the hinges have gone stiff. I’m teaching her to wink.”':'“The eyelids,” she says, patiently sticking two little blades of grass together. “My name’s Dob. I keep this one asleep. She dreams she’s walking. All the spare feet that come off in the night we send up the stalk to the next world. It’s a trade.”')+'\n\nShe points out the little train at the foot of the stalk. “If you get into trouble on the drive, wave. Remember the teeth can’t catch you in the air.'+(f.herds.includes(2)?'':' And get the twins across first if you want to talk to Her.')+'”')
       })
       add('pollen','Collect a jar of sleepy pollen',{hours:2,hint:'Start every drive with 4 sap. Heal 4.'},()=>{
         c.heal(4);f.pollen=true
@@ -114,7 +150,7 @@ export default {
       })
     }
     if(c.at==='voidStalk'){
-      for(const [i,name] of who.entries())add('drive'+i,'Drive '+name+(f.herds.includes(i)?' again':''),{hint:'Cross '+(fruit[i][0].length-1)+' columns with a spare foot. Retry freely.'},()=>{
+      for(const [i,name] of who.entries())add('drive'+i,'Drive '+name+(f.herds.includes(i)?' again':''),{hint:'Cross '+(fruit[i][0].length-1)+' columns. '+(f.herds.includes(i)?'One foot earns two herbs. A pair earns a walking seed.':'One foot earns a walking seed. Bring both to '+skills[i]+' on future drives.')},()=>{
         startRun(f,i)
         if(c.rank('wild')>=3)f.sap=Math.min(5,f.sap+1)
         if(c.trait('spirit')>=2)f.hide++
@@ -147,7 +183,8 @@ export default {
         const landing=rows[o.y]+' '+glyph[o.here]+(o.end===o.y?'':' → '+rows[o.end]+' '+glyph[o.there])
         add(id,label+(o.tax?' · '+o.tax+' sap':''),{group:'Herd',hint:landing+(o.harm>=f.hide?' · ends drive':''),disabled:f.sap<o.tax?'Not enough sap':''},()=>step(c,o))
       }
-      add('invert','Turn the sleeper’s head',{group:'Dream',hint:'Reverse the pull for 1 sap.',disabled:f.sap<1?'Not enough sap':'',hours:0},()=>{
+      helpers(c,add)
+      add('invert',f.quince==='wake'?'Ask Quince to look away':'Turn the sleeper’s head',{group:'Dream',hint:'Reverse the pull for 1 sap.',disabled:f.sap<1?'Not enough sap':'',hours:0},()=>{
         f.sap--;f.reverse=!f.reverse;c.log('A tickle on the cheek. The whole planet turns over.')
       })
       add('train','Call the train and abandon this drive',{group:'Dream'},()=>{
@@ -177,6 +214,8 @@ export default {
     })
   },
   tests:[
+    {name:'Button brings the fourth foot',steps:sixFeet,check:c=>c.done('void:pairs')&&c.f.saved===6&&c.count('voidSpore')===3},
+    {name:'Three herds take turns',steps:[sixFeet,v('drive0 help2 train drive2 help1 right right right up right right bound')],check:c=>c.f.helper===1&&c.f.saved===8&&c.count('voidSpore')===4},
     {name:'outfit a botanical expedition',steps:[v('go:green go:market buy:cloth buy:cloth buy:oil go:green go:woods go:fell go:sky go:voidArch cook cross board plotCinder fly land go:voidGlacier shade go:voidRim go:voidDig jet0 jet1 go:voidRim board burn land'),v('board plotQuince fly land go:voidStalk drive0 high train drive0 low train drive0 bound train'),drive(2),v('go:voidPith board sail')],check:c=>c.f.sail&&c.f.shade},
     {name:'shepherds’ supper',steps:[start('Quince'),v('go:voidHair paste pollen go:voidPith go:voidStalk drive0 invert train'),drive(0),drive(1),drive(2),v('shoes sleep tend leaveBud soup go:voidPith go:voidHair cobble go:voidPith board lift go:fell go:woods stride')],check:c=>c.f.herds.length===3&&c.at==='sky'},
     {name:'shake a sleeper',steps:[start('Quince'),v('go:voidStalk'),drive(2),v('shoes sleep wake leaveBud wink')],check:c=>c.has('voidSpore',2)},
