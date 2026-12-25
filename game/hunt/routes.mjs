@@ -29,6 +29,9 @@ const inquiry=[
   'go:high','go:pass','go:huntLodge','rest',walk('founder','start'),tracks,walk('open2'),Array(5).fill(dodge),walk('cradle','endcommon')
 ]
 export const tests=[
+  {name:'A portable blind',steps:[toLodge,fromHouse,sow,'go:pass','go:market','buy:wood','go:pass','go:huntLodge',
+    walk('home','outfit','patternhuntFolded','stitchwood'),'wear:huntFolded'],
+    check:c=>c.wears('huntFolded')&&c.trait('stealth')>=2},
   {name:'The first iron point',steps:[toLodge,fromHouse,sow],
     check:c=>c.has('huntHorn',3)&&c.done('hunt:first')&&c.f.stocks.sow===1},
   {name:'Quiet hands in every range',steps:[toLodge,'hunt:board',circuit,inquiry],

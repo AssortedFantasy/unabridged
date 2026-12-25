@@ -124,7 +124,7 @@ export function bedroom(c,add) {
   if(f.page==='lessons'){
     list(c,add,species.filter(s=>f.album[s.id]&&p.kind!==s.id&&p.lesson!=='s'+s.id),s=>{
       const id='s'+s.id
-      add('copy'+s.id,moves[id].name+' · '+s.name,{hours:2,cost:{mothDust:1},group:'Copy a signature',hint:describeMove(id)},()=>{
+      add('copy'+s.id,moves[id].name+' · '+s.name,{hours:c.rank('lore')>=5?1:2,cost:s.heart===4&&f.imprints.includes(4)?{}:{mothDust:1},group:'Copy a signature',hint:describeMove(id)},()=>{
         p.lesson=id;show(f,'care');c.xp('lore',2)
         c.log('A portrait climbs out of the field book and goes through the movements slowly, with pauses for your pupil to catch up.')
       })

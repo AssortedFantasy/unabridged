@@ -5,6 +5,7 @@ import {species,hearts,frames,blushes} from './moth/book.mjs'
 import {size,party,option,addPet,bedroom,profile,fatigue} from './moth/life.mjs'
 import {cart,cartScene,street,dispatchLead,modify,after} from './moth/work.mjs'
 import {rooms,patentScene,patent} from './moth/patent.mjs'
+import {enrich,cloth,sewing,sewingScene,bonuses} from './moth/travel.mjs'
 import {wildScene,field} from './moth/wild.mjs'
 import {quilt,quiltScene} from './moth/quilt.mjs'
 import {league,leagueScene} from './moth/league.mjs'
@@ -16,6 +17,7 @@ const items={
   mothHour:{name:'Folded hour',desc:'Sixty minutes in a tiny pleat. Spend at Moth House to refresh the entire loft and finish incubation instantly.'}
 }
 const routes=[
+  [['sewing'],sewingScene,sewing],
   [['doors','door','turn','haven','post','portraits','column'],wildScene,field],
   [['loft','care','train','lessons'],profile,bedroom],
   [['quilt','partner','pair'],quiltScene,quilt],
@@ -67,6 +69,7 @@ function actions(c,add) {
     nav('league','Enter the bedside league','league')
     nav('portraits','Read the field book','portraits')
     nav('cart','Inspect the day cart','cart',null,'Put your team to work in the waking world.')
+    nav('sewing','Take a companion or sew gear','sewing',()=>{f.pattern=''},'Carry an awake runner for bonuses on the roads.')
     add('brush','Brush out the bedding',{hours:2,group:'Housework',hint:'Collect two pillow dust.'},()=>{
       c.give('mothDust',2);c.xp('craft');c.log('The trick is to stop just as the shadows of the sleepers begin to show through the sheets.')
     })
@@ -87,7 +90,8 @@ function actions(c,add) {
 export default {
   id:'moth',title:'Moth House',guide:{at:'veil',text:'Adopt a dream familiar, train a relay team and raise new species under Mo’s quilt.'},
   places:{...rooms,mothHouse:{name:'Moth House',links:['veil'],desc:'A lodging house with six enormous beds and several hundred very small ones. Along the walls a pulse of colour travels through shut curtains.'}},
-  items,init:()=>({
+  enrich,bonuses,items:{...items,...cloth},init:()=>({
+    escort:0,imprints:[],pattern:'',
     serial:0,pets:{},team:[],album:{},eye:0,other:0,leaf:0,filter:-1,page:'house',door:0,glimpse:null,
     havens:{},posts:{},finished:[],egg:null,hatches:0,locks:[],ring:null,won:{},fixture:'',division:0,
     work:false,visits:{},labours:0,guest:'',signed:false,lab:'desk',model:0,patient:'',cases:{},challenge:false,statute:'',rescued:[]

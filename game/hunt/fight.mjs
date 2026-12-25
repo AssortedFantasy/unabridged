@@ -1,5 +1,6 @@
 import {beasts,countries} from './beasts.mjs'
 import {arms,packs,ranges,describe,rank} from './arms.mjs'
+import {weatherPlay} from './field.mjs'
 
 // Modifiers are displayed in the same preview used by the resolver. A round is
 // player footwork → stroke → beast's answer → ongoing effects → capture window.
@@ -123,10 +124,15 @@ function read(h,i,n=1) {
   h.reads+=n
   if(i>=0&&!h.known.includes(i))h.known.push(i)
 }
+function injury(c,n,why){
+  const before=c.hp
+  c.hurt(n)
+  c.log(why+' You lose '+(before-c.hp)+' health.')
+}
 function moveTo(c,pos) {
   const h=c.f.h
   if(pos===h.pos)return
-  if(h.bleed){c.hurt(2);c.log('The cut opens as you move. You lose 2 health.')}
+  if(h.bleed)injury(c,2,'The cut opens as you move.')
   h.moved=true; h.pos=pos
 }
 function strike(c,a) {
@@ -144,14 +150,14 @@ function strike(c,a) {
   h.hp-=a.hit
   const part=target(h)
   c.log(`${a.label}. The ${part} gives under the blow. ${a.hit} life lost`+(a.part?', '+a.part+' part damage.':'.'))
-  if(t==='quill'&&h.parts[0]&&h.pos===0){c.hurt(2); c.log('Pins in the knuckles. You lose 2 health.')}
+  if(t==='quill'&&h.parts[0]&&h.pos===0)injury(c,2,'Pins in the knuckles.')
   if(t==='furnace')h.rage++
   if(a.part){
     const j=h.aim
     h.parts[j]=Math.max(0,h.parts[j]-a.part)
     if(!h.parts[j]){
       h.regen[j]=4; h.aim=-1
-      if(t==='glass'){c.hurt(3);c.log('Shards rake you for 3 health.')}
+      if(t==='glass')injury(c,3,'Shards rake your shoulder.')
       if(f.coat==='hide')wind(f,1)
       c.log('The '+part+' breaks. Its attacks fall out of the pattern. You turn to the body.')
     }
@@ -175,16 +181,17 @@ function strike(c,a) {
 function answer(c,hit) {
   const f=c.f,h=f.h,b=beasts[h.id],t=b.trait,m=threat(h)
   for(const k of ['burn','bleed','blind','snare']) {
-    if(k==='burn'&&h[k]){c.hurt(2);c.log('Burns cost 2 health.')}
+    if(k==='burn'&&h[k])injury(c,2,'The burn flares.')
     if(h[k])h[k]--
   }
   if(!c.hp||h.hp<=0)return
   if(m.quiet)c.log('A pause in the pattern. Nothing comes.')
   else {
     const dodge=!m.zones.includes(h.pos)
-    const damage=dodge?0:Math.max(0,force(h,m)-h.shield-Number(f.coat==='stone')*2)
+    const before=c.hp
+    if(!dodge)c.hurt(Math.max(0,force(h,m)-h.shield-Number(f.coat==='stone')*2))
+    const damage=before-c.hp
     if(damage) {
-      c.hurt(damage)
       let effect=''
       if(m.status&&f.coat!=='wax'){
         if(m.status==='sap')wind(f,-3)
@@ -204,18 +211,18 @@ function answer(c,hit) {
       if(!dodge&&h.shield) {
         if(f.weapon==='spear'&&rank(f)===3){h.hp-=4;c.log('The spring haft kicks back for 4.')}
         if(f.coat==='gilt')c.heal(3)
-        if(t==='bell'||(t==='lantern'&&h.parts[0])){c.hurt(2);c.log('A pulse travels up your arm. You lose 2 health.')}
+        if(t==='bell'||(t==='lantern'&&h.parts[0]))injury(c,2,'A pulse travels up your arm.')
       }
     }
   }
   if(!c.hp||h.hp<=0)return
   if(t==='spool'&&h.parts[1]&&!h.locked)h.pos=0
-  if(b.home==='Lime'&&!h.wind){c.hurt(2);c.log('Salt stings your throat. You lose 2 health.')}
+  if(b.home==='Lime'&&!h.wind)injury(c,2,'Salt stings your throat.')
   if(b.home==='Scree'&&h.beat%3===2&&!h.locked){h.pos=step(h,1);c.log('An updraft lifts you off your feet.')}
   if(b.home==='Loft'&&h.beat%4===3&&!h.locked){h.pos=1;c.log('You duck under a beam and find yourself back at reach.')}
   if((t==='weaver'&&h.pos===h.prev)||(t==='storm'&&h.pos===2)){
     const n=t==='weaver'?4:2
-    c.hurt(n);c.log('The air crackles. You lose '+n+' health.')
+    injury(c,n,'The air crackles.')
   }
   if((t==='moss'&&!h.parts.includes(0))||(t==='root'&&slot(m)<0))h.hp=Math.min(h.max,h.hp+2)
   if(t==='moult'&&h.beat%4===3){h.venom=h.blood=0;h.fracture=false;c.log('A whole outer skin drops away like wet paper.')}
@@ -247,6 +254,10 @@ export function fight(c,add,finish,flee) {
   }
   if(able(h))option('cradle','Throw the cradle net','Cradle','Take it alive. Choose its fate once it sleeps.','',()=>finish(c,true))
   if(!left(h))return
+  weatherPlay(c,add,maxWind(f))
+  if(!h.soft&&c.rank('heart')>=4&&!able(h))option('calm','Offer an open hand','Cradle','Heart 4. Gain one reading once per fight.','',()=>{
+    h.soft=true;read(h,-1);c.log('Its nostrils widen. Your scent is part of the place now.')
+  })
   const nimble=f.coat==='red'
   if(nimble&&!h.moved)for(const i of [0,1,2])if(i!==h.pos)
     option('slip'+i,'Slip to '+ranges[i],'Fox slippers','Free once per beat.',h.snare?'Pinned':'',()=>{

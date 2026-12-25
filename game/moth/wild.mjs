@@ -1,5 +1,6 @@
 import {species,hearts,frames} from './book.mjs'
 import {option,addPet,size,pet,studs,list,tag,row,note,learn,show} from './life.mjs'
+import {extraTouches,mind,teachWild,imprints} from './travel.mjs'
 
 // Each door leads to five wild species and one old, locally missing native.
 // Any frame can lead a walk. Volunteers continue to work while you are away.
@@ -76,7 +77,7 @@ export function openDoor(c,i){
 }
 export function wildScene(c) {
   const f=c.f,d=doors[f.door]
-  if(f.page==='doors')return 'Each curtain opens on a different sleeper. Collect species to discover more doors. A resident in a preserve gives you more time to befriend wild things.'
+  if(f.page==='doors')return 'Each curtain opens on a different sleeper. Collect species to discover more doors. A resident in a preserve gives you more time to befriend wild things. The weather favours '+hearts[mind(c)]+' (+1 touch).'
   if(f.page==='door')return d.desc+'\n\n'+(f.finished.includes(d.i)?d.ending:d.story)
   if(f.page==='portraits')return size(f)+'/36 portraits. Review a familiar’s habits or find a missing frame. Cross frame and heart at the quilt to raise the sixth species in each column.'
   if(f.page==='column')return d.heart+' · '+d.name+'. '+species.filter(s=>s.heart===d.i).map(s=>frames[s.frame]+' — '+(f.album[s.id]?s.name+' ×'+f.album[s.id]:s.heart===s.frame?'native, absent':'unrecorded')).join('. ')
@@ -110,7 +111,9 @@ export function field(c,add){
   if(f.page==='door'){
     for(const s of species.filter(s=>s.heart===i&&(s.frame!==i||f.finished.includes(i))))
       add('find'+s.id,(f.album[s.id]?'Revisit ':'Seek ')+s.name,{group:'Befriend',hint:frames[s.frame]+' · '+s.place+'.'},()=>{
-        f.glimpse=scramble(c,s.id);f.glimpse.left+=keepers(f).length
+        f.glimpse=scramble(c,s.id)
+        f.glimpse.left+=keepers(f).length+extraTouches(c,i)+Number(i===3&&f.imprints.includes(3))
+        f.glimpse.perfect=f.glimpse.left-f.glimpse.limit+2
         show(f,'turn')
         c.log('You let one foot dangle over the edge of the dream. Where your toe touches, six little bells come up. '+s.place+'.')
       })
@@ -126,7 +129,7 @@ export function field(c,add){
         c.log(hearts[j]+'. '+(newBits?'A small ear flicks.':'The quiet holds.'))
         if(!newBits){
           addPet(c,g.kind,j);c.xp('wild',2);c.give('mothDust')
-          if(g.left>=2+keepers(f).length){c.give('mothDust');c.log('No wasted notes. Two pinches of dust fall on the quilt.')}
+          if(g.left>=(g.perfect??2+keepers(f).length)){c.give('mothDust');c.log('No wasted notes. Two pinches of dust fall on the quilt.')}
           else c.log('There is a pinch of dust on the quilt.')
           c.mark('bell','Quieted the bells of a wild dream')
         }else if(!g.left)c.log('A sleeper rolls over. The dream goes out like a lamp. You can try the same curtain again.')
@@ -166,6 +169,9 @@ function preserve(c,add,d,nav){
       c.log('You mark the boundary in red. On this side of the thread no one can call a creature out of its sleep.')
     })
   } else {
+    teachWild(c,add,d)
+    const bonus=f.imprints.includes(i)
+    if(bonus)add('tracks','Review the waking tracks',{hours:0,hint:imprints[i][2]},()=>c.log(imprints[i][1]))
     if(ps.length<2)nav('post','Lend a familiar','post')
     for(const p of ps)add('recall'+p.id,'Recall '+p.name,{hours:0,group:'Residents'},()=>{
       f.posts[i]=f.posts[i].filter(id=>id!==p.id);p.away=''
@@ -175,9 +181,12 @@ function preserve(c,add,d,nav){
       hint:ps.length+' per day, up to three days. Residents gain growth.'},()=>{
       const days=Math.min(3,1+Math.floor((c.hour-site.due)/24))
       site.due=c.hour+24
-      c.give(d.crop,days*ps.length)
-      ps.forEach(p=>learn(c,p,days))
-      c.log('In the bottom of the basket you find a note, a muddy print and '+days*ps.length+' '+c.item(d.crop).name+'.')
+      const amount=days*ps.length*(bonus&&i===2?2:1)
+      c.give(d.crop,amount)
+      if(bonus&&i===1)c.give('salt')
+      if(bonus&&i===5)c.give('mothSilk')
+      ps.forEach(p=>learn(c,p,days+(bonus&&i===0?2:0)))
+      c.log('In the bottom of the basket you find a note, a muddy print and '+amount+' '+c.item(d.crop).name+'.')
     })
     if(!site.helped)add('help',d.work,{hours:3,disabled:ready?'':'Lend a '+frames[d.frame],hint:'Help the sleeper. Open the return of the lost native.'},()=>{
       site.helped=true;ps.forEach(p=>learn(c,p,2));c.xp('heart',2);c.give('mothSilk')

@@ -19,9 +19,9 @@ function crosses(f){
   return [...ids]
 }
 const kind=g=>g.genes[g.body][0]*6+g.genes[g.voice][1]
-function price(f) {
-  const n=f.locks.filter(Boolean).length
-  return n?{mothDust:n}:{}
+function price(c) {
+  const n=c.f.locks.filter(Boolean).length-Number(c.wears('mothCase'))
+  return n>0?{mothDust:n}:{}
 }
 const eta=c=>Math.max(0,c.f.egg.due-c.hour)
 const heritable=(f,g)=>[...new Set(g.parents.flatMap(id=>book(pet(f,id)).slice(2)))].filter(id=>id!=='s'+kind(g)&&id!=='a'+kind(g)%6)
@@ -65,7 +65,7 @@ export function quilt(c,add) {
       for(const [n,value]of [null,x,y].entries())if(f.locks[index]!==n)
         nav('lock'+index+n,n?'Pin '+labels[value]:'Release '+(i?'heart':'frame'),'pair',()=>{f.locks[index]=n},n?'One dust on laying.':'Random inheritance.','',p.name)
     }))
-    add('lay','Lay the quilt between them',{hours:2,cost:price(f),hint:'Both parents sleep for 4h afterwards. Hatch in another 6h.'},()=>{
+    add('lay','Lay the quilt between them',{hours:2,cost:price(c),hint:'Both parents sleep for 4h afterwards. Hatch in another 6h.'},()=>{
       const genes=ps.map((p,k)=>options(p,k,f.locks).map(vals=>c.pick(vals)))
       f.egg={parents:ps.map(p=>p.id),genes,body:0,voice:1,blush:c.pick(ps).blush,memory:'',due:c.hour+8}
       for(const p of ps){learn(c,p,1);nap(c,p,6)}
