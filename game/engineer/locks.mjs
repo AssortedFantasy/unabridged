@@ -51,7 +51,7 @@ export function moves(o,l,recover=false){
   return result
 }
 export const clear=l=>l.b.every(x=>x==='.')&&l.side==='.'
-const subsidy=f=>f.fen?2:0
+const subsidy=f=>Number(!!f.chart)+(f.fen?2:0)
 export function lockScene(c){
   const f=c.f,l=f.lock
   if(!l)return 'The Long Stair rises in three deep cuts on the inside of the folded knee. The lock houses have twin arched doors at the top and bottom, each with a little mat for the lock keeper’s wife to wipe her feet on. '+(f.fen?'The marsh supplies two extra measures per order.':'Restore the marsh for extra water.')
@@ -94,5 +94,6 @@ export function lockActions(c,add){
     c.log('“Each boat fills a chamber. Paddle water one measure either way between neighbours, even if this makes the lower the higher. Only C can take fresh water. Only A can drain out. At B there’s an old toll ditch just long enough to hide a boat while another goes past. On three-boat runs we open a double berth. The last in comes out first. If the supply is short, empty from A as seldom as possible. You can always undo an order until the last delivery.”\n\n'+o.letter)
   })
 }
+
 
 

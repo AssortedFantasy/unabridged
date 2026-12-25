@@ -82,7 +82,7 @@ function gauges(record){
 }
 export const bridgeInit=()=>({site:-1,edit:-1,drafts:spans.map(blank),bridges:[0,0,0,0],cheap:[0,0,0,0],certs:[null,null,null,null],heavy:false})
 export const rating=(f,i)=>['open cut','road','rail'][f.bridges[i]]
-const spare=c=>Math.max(c.f.bolts?2:0,c.rank('craft')>=4?1:0)+(c.f.motors?.[0]?1:0)
+const spare=c=>Number(!!c.f.quarry)+Math.max(c.f.bolts?2:0,c.rank('craft')>=4?1:0)+(c.f.motors?.[0]?1:0)
 const limit=(c,s)=>s.bill+spare(c)
 export function bridgeScene(c){
   const f=c.f,i=f.site,s=spans[i]
@@ -166,5 +166,6 @@ export function bridgeActions(c,add){
     c.log('“Bend goes up roughly as the square of the length under the weight of a beam. Halving the span is better than doubling the timber. Chains carry their own weight back to the rock. Plate is strong but heavy. Horn grows in the shape of an arch. Collect the cast rings in spring.”\n\nThe model moves a load half a bay at a time. The dials remember each pier’s worst downward thrust and each beam’s worst bend (twice the moment) against their limits. A boot adds 7 bearing. Costs come out of a separate grant for each cut. The mill’s ram adds 1 crown to every grant.')
   },{group:'Drawings'})
 }
+
 
 
