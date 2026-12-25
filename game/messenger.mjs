@@ -7,9 +7,9 @@
 // copies[source] = {edition,mode,time,signature,note,prior} on delivery.
 // Register new contacts in contacts.mjs/far.mjs. No time work until opted in.
 import {title,onRoad,moveMail,atHome} from './messenger/roads.mjs'
-import {bench,benchScene,stock,allRelays} from './messenger/bench.mjs'
+import {bench,benchScene,stock,allRelays,recogniseRelays} from './messenger/bench.mjs'
 import {invitations,answerBack,letters,letterScene,calls} from './messenger/letters.mjs'
-import {carry,hands,bagScene,arrived} from './messenger/bags.mjs'
+import {carry,hands,bagScene,arrived,handNote} from './messenger/bags.mjs'
 import {report,news,newsScene} from './messenger/wire.mjs'
 import {purchased,shop,tradeScene} from './messenger/trade.mjs'
 import {receipt,copies,copyScene} from './messenger/returns.mjs'
@@ -30,13 +30,13 @@ function turn(c,b,h) {
   else answerBack(c,b,h)
 }
 const count=(f,stage)=>Object.values(f.chats).filter(t=>t.stage===stage).length
-const line=c=>c.f.mail.length+' bags · '+atHome(c).length+' ready here · '+count(c.f,'open')+' letters to answer · '+count(c.f,'call')+' invitations.'
+const line=c=>'Bags · '+c.f.mail.length+' ('+atHome(c).length+' ready here). Letters to answer · '+count(c.f,'open')+'. Invitations · '+count(c.f,'call')+'.'
 const first=c=>c.at==='inn'||c.at==='ink'
 function scene(c){
   const f=c.f
   if(!f.page||!onRoad(c))return
   if(f.page==='book')return 'The mainland post · '+line(c)+' Return address · '+title(c,f.home)+'.\n\n'+
-    (f.jobs.length?f.jobs.length+' hand deliveries in your charge. ':'')+
+    (f.jobs.length?handNote(c)+'\n\n':'')+
     (f.collected?'A new address applies to future mail. Use Forwarding and express to call in the old bags.':'Try tracking Gilly’s letter in Mail bags, or request a parcel. You can go about your business while the carriers work.')
   if(f.page==='guide')return [
     'Mail bags · Each name in the book is a real bag on a particular road. Collect it at the destination, catch the runner, or have it forwarded here. A round trip turns into a return bag with the same number. You can wait through either journey, or go do something else.',
@@ -91,12 +91,13 @@ function actions(c,add) {
 
 export default {
   id:'messenger',title:'The mainland post',items:stock,guide:{at:['inn','ink'],text:'Register for letters from people you’ve helped, follow the carriers on the roads and carry other people’s mail.'},
-  init,actions,scene,tests,
+  init,actions,scene,tests,needs:['letter','fleet'],
   tick(c){if(c.f.mail.length)moveMail(c,turn)},
   after(c,a,prev) {
     if(!c.f.live)return
     if(c.at!==prev.at)c.f.page=''
     carry(c,prev)
+    recogniseRelays(c)
     invitations(c)
   },
   journal(c){
@@ -104,7 +105,6 @@ export default {
     if(!f.live)return
     const n=count(f,'open'),m=count(f,'call')
     if(!n&&!m&&!f.jobs.length&&!f.mail.length)return
-    const j=f.jobs[0]
-    return 'At public stops · '+line(c)+(j?' Take '+f.jobs.length+' bags by hand. First to '+title(c,j.to)+' in '+Math.max(0,j.due-c.hour)+'h.':'')
+    return 'At public stops · '+line(c)+(f.jobs.length?' '+handNote(c):'')
   }
 }

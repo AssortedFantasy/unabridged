@@ -1,9 +1,20 @@
 const m=(...s)=>s.map(k=>'messenger:'+k)
 const start=m('start')
+const sixStops=['go:green','spin','go:market','buy:oil','go:green','go:vine','go:free','go:spire','go:ink','letter:lease','letter:out',
+  'go:still','letter:post','go:ink','go:spire','go:free','go:quay','letter:post','go:market','go:green','letter:post',
+  'go:market','go:pass','letter:post','go:market','go:green','go:woods','letter:post']
+const deskTrip=[start,'go:green','go:market','go:quay',m('book','jobs','take0'),Array(4).fill(['fleet:desk','fleet:exit'])]
 const arrival=(n,steps=1)=>[m('bags','bag'+n),Array(steps).fill('messenger:wait'),'messenger:take']
 const first=[start,arrival(1),'messenger:reply0',arrival(2,2),'go:green','go:market','go:quay',m('book','meetgilly','act1')]
 const window=['go:green','go:market','buy:rope','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods']
 export const tests=[
+  {name:'Palm writes when the fifth island counter opens',steps:[start,sixStops],
+    check:c=>c.done('messenger:six')&&c.f.chats.palm?.stage==='incoming'},
+  {name:'Register with six relays already open',steps:[sixStops,'go:green','go:inn',start],
+    check:c=>c.done('messenger:six')&&c.f.chats.palm?.stage==='incoming'},
+  {name:'A desk is not a road',steps:deskTrip,check:c=>!c.f.jobs[0].steps&&!c.f.steps&&c.f.incident===-1},
+  {name:'The first real crossing after errands',steps:[deskTrip,'go:coast',m('book','deliver1','incident','help0')],
+    check:c=>c.f.steps===1&&c.f.helped===1&&c.f.delivered===1},
   // Both advances must produce the same leg dates. A wire arriving at 14
   // shouldn't shorten an order that left Cloth Market earlier that day.
   ...[['rest'],Array(8).fill('wait')].map((advance,i)=>({

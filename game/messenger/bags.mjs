@@ -62,13 +62,23 @@ export const arrived=c=>c.f.jobs.filter(b=>b.to===c.at)
 const pay=(c,b)=>b.coins+Number(!b.hurt)*3+Number(c.hour<=b.due)*4
 const kit=(c,b)=>b.hurt?'Damaged':b.cover?'Wrapped':shield(c,b)?'Protected':'Exposed'
 const place=(c,b)=>jobs[b.kind][0]+' → '+title(c,b.to)
+const itinerary=(c,path)=>path.map(k=>title(c,k)).join(' → ')
+export function handNote(c){
+  const jobs=c.f.jobs
+  const b=jobs.reduce((a,b)=>a.due<=b.due?a:b)
+  const h=b.due-c.hour
+  const time=h<0?-h+'h late':h?h+'h left':'due now'
+  const route=all.includes(c.at)?walks(c,c.at).get(b.to):null
+  const next=!route?'':!route.length?' · Hand in here':route.length===1?' · One road away':' · Next via '+title(c,route[0])+' ('+route.length+' roads)'
+  return 'Hand post ('+jobs.length+') · '+place(c,b)+' · '+time+next+'.'
+}
 function offers(c){
   const paths=walks(c,c.at)
   const idx=all.indexOf(c.at),seed=(idx*11+c.day*5)%jobs.length
   return [0,1,2].map(i=>{
     const kind=(seed+i*7)%jobs.length, zone=Array.from(paths).filter(([k,way])=>i===0?way.length===1:i===1?way.length>=2&&way.length<=3:way.length>=4)
     const [to,path]=zone[(seed+i*5)%zone.length],distance=path.length
-    return {kind,to,path,key:c.day+'-'+c.at+'-'+i,n:c.f.serial+1,src:c.at,coins:distance+jobs[kind][3]+1,
+    return {kind,to,path,key:c.day+'-'+c.at+'-'+i,n:c.f.serial+1,src:c.at,stop:c.at,coins:distance+jobs[kind][3]+1,
       due:c.hour+distance+1+Number(i===2)+Math.min(2,Math.max(c.trait('speed'),0)),hurt:false,steps:0,cover:false}
   })
 }
@@ -112,13 +122,20 @@ export function carry(c,prev) {
   const f=c.f
   if(!f.jobs.length||c.at===prev.at||!all.includes(c.at))return
   const w=weather(c)
+  let moved=false
   for(const b of f.jobs) {
+    // Leaving a shop or carrier office at the same stop isn't a road journey.
+    // A coach taken from inside that office to another stop still counts.
+    if((b.stop??(b.steps?prev.at:b.src))===c.at)continue
+    b.stop=c.at
+    moved=true
     b.steps++
     if(!b.hurt&&!shield(c,b)&&exposed(c,b,w)){
       b.hurt=true
       c.log(jobs[b.kind][0]+' · '+rules[jobs[b.kind][4]][1]+' You can repack at a post stop or deliver for 3 coin less.')
     }
   }
+  if(!moved)return
   f.steps++
   if(f.steps%3===1&&f.incident<0&&f.nextScene<scenes.length) {
     f.incident=f.nextScene++
@@ -133,7 +150,8 @@ export function bagScene(c) {
   if(f.page==='incident')return scenes[f.incident]?.slice(0,2).join('\n\n')
   if(f.page==='hand') {
     const b=f.jobs.find(x=>x.n===f.piece)
-    return place(c,b)+' · '+onDay(b.due)+' · '+kit(c,b)+'\n\n'+jobs[b.kind][1]+'\n\n'+rules[jobs[b.kind][4]][0]+' '+(b.hurt?'Repack before turning in for the full fee.':'Wrap it to protect against all damage.')
+    const path=walks(c,c.at).get(b.to)
+    return place(c,b)+' · '+onDay(b.due)+' · '+kit(c,b)+'\n'+(path.length?'On foot · '+itinerary(c,path):'Hand in here.')+'\n\n'+jobs[b.kind][1]+'\n\n'+rules[jobs[b.kind][4]][0]+' '+(b.hurt?'Repack before turning in for the full fee.':'Wrap it to protect against all damage.')
   }
 }
 function deliver(c,b,show) {
@@ -178,7 +196,7 @@ export function hands(c,add,show) {
       const [name,,,size,type]=jobs[b.kind],locked=f.taken[b.key]
       if(locked)return
       add('take'+i,place(c,b),{group:'New bags',hours:0,disabled:load(f)+size>capacity(c)?'Need '+size+' free places':'',
-        hint:size+' spaces · up to '+(b.coins+7)+' coin · by '+onDay(b.due)+'. '+rules[type][0]},()=>{
+        hint:size+' spaces · up to '+(b.coins+7)+' coin · by '+onDay(b.due)+'. '+rules[type][0]+(b.path.length>1?' Route · '+itinerary(c,b.path):'')},()=>{
         if(f.jobDay!==c.day){f.jobDay=c.day;f.taken={}}
         f.taken[b.key]=true
         f.serial++;f.jobs.push(b);f.piece=b.n

@@ -35,7 +35,7 @@ There are two open order slots to start. Get another at Lore + reading 4, anothe
 
 **Hand deliveries** offers three jobs per stop per day. Check size, destination, deadline and the handling rule before signing. Carry the bag by whatever route you like. Open the post book at its destination and hand it in. Deadlines are inclusive. Late costs 4 coin of the possible fee, damage costs 3. You can still earn the base fee.
 
-You start with two spaces. Add haul, mail and one more at Wild 4. Speed adds up to two hours of grace when taking a job. Weather and rough handling are checked when you enter a public stop with a bag.
+You start with two spaces. Add haul, mail and one more at Wild 4. Speed adds up to two hours of grace when taking a job. Your Journal tracks the earliest deadline and suggests the next stop. Inspect a bag for the walking route from your current stop. Weather and handling are checked when you reach a different public stop, including by coach. Ducking into an office and back out is safe.
 
 | Cargo | Risk | Protection |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Use **Exchange road reports** to send news from here to another public stop. One
 
 The answer carries local news, weather and a call for supplies. The deadline runs from the original report's arrival, so collect it promptly. You can send relief by express immediately or reopen the district clipping later. A timely parcel brings 6 coin and a warrant by return post, and keeps the relay going for 72 hours from delivery. Late parcels still earn 2 coin.
 
-For permanent service choose **Local work and relays** at a stop. Hire a stable or fit a change rail. Heart + speech 5 cuts the hire fee from 7 coin to 3. Craft 4 lets you build for one wood and one bag twine. [Post of the Banks](letter.md) counters already count as relays.
+For permanent service choose **Local work and relays** at a stop. Hire a stable or fit a change rail. Heart + speech 5 cuts the hire fee from 7 coin to 3. Craft 4 lets you build for one wood and one bag twine. The [pier office and its counters](letter.md) count toward relay milestones, even if opened before registration. A counter and a stable at the same stop count once.
 
 ## Correcting an old notice
 

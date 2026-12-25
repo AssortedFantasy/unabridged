@@ -112,12 +112,6 @@ export function bench(c,add,show) {
       f.relays.push(c.at)
       c.xp('craft',2)
       c.log('A wet bridle under the eaves. The man on duty comes out to meet the next rider. The transfer takes as little time as a walk across the yard.')
-      const n=allRelays(c)
-      if(n>=6)c.mark('six','Brought fresh horses to six roads')
-      if(n>=20&&c.mark('twenty','Supplied twenty mainland relay houses')){
-        c.give('msgCrown')
-        c.log('The smallest post on the road sends you a badge with two brass wings.')
-      }
     }
     add('hire','Hire the local stable',{group:'Relay house',cost:{coin:paid},hours:1,hint:'Permanent. Heart + speech 5 reduces the fee.'},finish)
     add('brace','Fit a change rail and mail shelf',{group:'Relay house',cost:c.rank('craft')>=4?{wood:1,msgThread:1}:{wood:2,rope:1,iron:1},hours:2,hint:'Permanent. Craft 4 saves hardware.'},finish)
@@ -134,3 +128,19 @@ export function bench(c,add,show) {
   })
 }
 export const allRelays=c=>all.filter(k=>relay(c,k)).length
+
+// The pier and its counters also open relays, sometimes before registration.
+// Recount distinct public stops when either network grows, including old saves.
+export function recogniseRelays(c) {
+  const f=c.f, banks=c.state.flags.letter
+  const size=f.relays.length+(banks?.posts?.length||0)+Number(c.done('letter:office'))
+  if(f.relaySources===size)return
+  f.relaySources=size
+  if(size<6)return
+  const n=allRelays(c)
+  if(n>=6)c.mark('six','Brought fresh horses to six roads')
+  if(n>=20&&c.mark('twenty','Supplied twenty mainland relay houses')){
+    c.give('msgCrown')
+    c.log('The smallest post on the road sends you a badge with two brass wings.')
+  }
+}
