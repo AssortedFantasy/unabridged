@@ -8,6 +8,9 @@ const allYear=[m('tide'),write(0,1,2,3,4,5),send,send,m('tide','turn','seal','de
 const whole=Array(6).fill(allYear)
 const solve=[m('case'),[1,2,0,1,2,0].map((k,i)=>m('packet'+i,'guess'+k))]
 const web=(a,k)=>m('web','pal'+a,'join'+k,'desk')
+const mainland=verb=>['go:still',verb,'go:ink','go:spire',verb,'go:free','go:quay',verb,'go:market','go:pass',verb,
+  'go:market','go:green',verb,'go:woods',verb,'go:green','go:vine',verb,'go:steppe','go:sun','go:clock',verb,
+  m('cart','enter','counter')]
 const build=Array.from({length:24},(_,i)=>[m('roads','lane'+Math.floor(i/4)),Array(i>=20?5:i>=12?4:3).fill(m('counter','pen','roads','lane'+Math.floor(i/4))),Array(i>=12?3:2).fill('letter:build'+i)])
 export const tests=[
   {name:'Glass stays put while the post travels',steps:[open,m('tide'),write(0,1),m('sort','billp1','first','sail','out'),'rest','letter:enter'],
@@ -23,6 +26,12 @@ export const tests=[
   {name:'A parcel between the lights',steps:[open,m('tide'),write(0,1),send,send,web(0,0),send,
     m('roads','lane0','build2','build3','desk','web','pal0','gift','pair0','trade0','sail','wait')],
     check:c=>c.has('rope',5)&&c.has('oil')},
+  {name:'Fifteen exchanges',steps:[open,allYear,
+    [0,0,0,0,0,1,1,1,1,2,2,2,3,3,4].map((a,k)=>[web(a,k),send]),m('out'),'go:still',m('post','order')],
+    check:c=>c.has('letterBook')&&c.f.pairs.length===15&&c.has('rope',2)},
+  {name:'A gold round',steps:['go:green','bake','bake','spin','go:woods','wood','go:green','go:market','buy:rope','buy:oil','buy:ink',
+    'go:green','go:inn',open,m('out'),mainland('letter:post'),m('round','out'),mainland('letter:stamp'),m('pay')],
+    check:c=>c.done('letter:gold')&&c.f.runners===4},
   {name:'Ferry round',steps:['go:green','spin','go:market','buy:oil','go:green','go:inn',open,m('counter','round','out'),'go:still','letter:post','letter:stamp','go:ink','go:spire','go:free','go:quay','letter:post','letter:stamp','go:market','go:green','letter:post','letter:stamp','go:market','go:pass','letter:post','letter:stamp','letter:cart','letter:enter','letter:counter','letter:pay'],
     check:c=>c.f.round===-1&&c.f.posts.length===4}
 ]

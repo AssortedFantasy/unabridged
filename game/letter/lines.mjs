@@ -18,7 +18,6 @@ export const span = i=>lines[i].slice(0,2).map(k=>ports[k]).join('–')
 export const forecast = f=>['Clear','Headwind (+2 sail)','Mud (+2 cart)','Frost (+2 foot)'][f.run%4]
 export const mapNote = 'Desk–Shore–Netloft–Narrows–Cape. Desk–Slip–Whites–Fenlock–Mill. Desk–Dike–Rook–Ascent–Moss. Crossings join the three roads. Directs skip two stops or link the ends.'
 export const nextFee = (f,i)=>[i>=20?11:5,4,7][f.grade[i]]
-export const latest = f=>f.era===5
 export const rounds = f=>f.answers[f.era].filter(Boolean).length
 
 export function road(f,i) {
@@ -86,7 +85,7 @@ const ordinary = [
 export const trials = [
   ['Outdoor school','The brothers at Shore want a lesson by lantern slide. One set of lenses and three audiences. Arrange the boys in front, says the tutor. They never see a thing otherwise.',
     [[0,2,1,5,'Ground lens'],[0,6,1,5,'Oiled screens'],[0,10,1,5,'Magic lamp']]],
-  ['The vaccination tour','Every lane has a line of bare young arms. Take the thread from the dairy while the milk still stands warm in the pail.',
+  ['First shearing','They shear the young sheep in the middle of the green. Each household has a share marked off by the colour of the thread tied into the fleece.',
     [[2,6,1,3,'Whites thread'],[6,10,1,3,'Rook thread'],[2,10,1,7,'Return list']]],
   ['A bad night','The pilots have lost the second light. Three men are willing to go out there in a blow if you can get them enough line.',
     [[0,4,2,6,'Cable drum'],[8,4,1,4,'Diver’s slate'],[2,4,1,6,'Knots and leads']]],

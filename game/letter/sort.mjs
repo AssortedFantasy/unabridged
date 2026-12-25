@@ -1,4 +1,4 @@
-import {lines,span,road,lanes,modes,plan,dispatchNote,trials,bills,forecast,mapNote,ports} from './lines.mjs'
+import {span,plan,dispatchNote,trials,bills,forecast,mapNote,ports} from './lines.mjs'
 import {deliverSecret} from './box.mjs'
 import {answer} from './tides.mjs'
 import {addPair,award,list} from './pairs.mjs'
@@ -20,7 +20,7 @@ function finishTrial(c) {
     if(f.passed.length===trials.length) {
       c.mark('clock','Synchronized the post on all three roads')
       c.give('letterDial')
-      c.log('All eight commissions completed. Six clocks strike the same hour round the horizon. Wear the carrier’s dial to make free express trips between your counters.')
+      c.log('All eight commissions completed. Six clocks strike the same hour round the horizon. With the carrier’s dial you can take free express carts to and from the coast.')
     }
     f.trial=-1
   } else c.log('A bag missed its connection. The whole commission is ready for another try.')
@@ -66,7 +66,6 @@ function thisSheet(f) {
   return bills({...f,hold:[]}).slice(index*6,index*6+6)
 }
 export function sortScene(f) {
-  if(f.due)return 'Next return in '+(f.due)+'h on the office clock. You may leave the post in Orla’s care.'
   if(f.page==='sort') {
     const t=plan(f)
     return head(f)+'\n\n'+summary(f,t)+' Each load takes one space per link, ×2 takes two. Times are in island bells. Ties take the first route on the chart. A blocked private bag waits safely.\n\n'+thisSheet(f).map(b=>{

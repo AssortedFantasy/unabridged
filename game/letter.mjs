@@ -33,7 +33,7 @@ function scene(c) {
 function actions(c,add) {
   const f=c.f
   if(c.at==='ink') {
-    if(!f.live)add('lease','Open the old post office',{hours:1,hint:'A free lease, six letters from the islands and a widow’s case of school papers.'},()=>{
+    if(!f.live)add('lease','Open the old post office',{hours:1,hint:'A free lease, six letters from the islands and Orla’s case of school papers.'},()=>{
       f.live=true
       c.move('letterHall')
       c.mark('office','Opened the old post on the Lettered Coast')

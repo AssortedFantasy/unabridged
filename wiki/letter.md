@@ -1,0 +1,79 @@
+# Post of the Banks
+
+On **The Lettered Coast**, choose **Open the old post office**. The lease is free. Orla has kept thirty-eight years of school letters in an oilskin case. She would like you to find the boy who wrote them. Six households across the water are waiting for letters of their own.
+
+## A first dispatch
+
+1. Choose **Answer the island letters**. Open Sal's letter and choose some advice. Do the same for Leva and Han. Each lives on a different road, so their replies can all go together.
+2. Open **Sorting tray**. Check the routes and **Dispatch the mail**. Town mail fills spare space. It's fine to leave some behind.
+3. **Wait for the carriers** or leave the office. The bags come back in six game hours, even while you're away. You earn stamps for delivered mail.
+4. Return to the letters. You can answer Don, Mere and Neri and send a second dispatch. At the office desk, **Open Orla's case** to examine the first year's papers.
+
+The office has three clocks. Ordinary hours govern departures and returns. **Bells** measure the speed of a bag on the islands. **Years** change only when you turn the glass. You can spend a week trading and still come back to the same letters.
+
+## Deciding when to turn the glass
+
+There are six bundles, for years 1, 5, 11, 19, 28 and 39. You can seal a year once you've **delivered** two replies and have no replies still in the tray. Sealing leaves any remaining letters unanswered. Read them later in the archive. You can catch up on Orla's case at any time.
+
+Each reply favours a household pursuit and one of the year's two public projects. Two votes for a project secure its benefit when you seal that year. A split vote of one each secures neither. Send at least four replies to do both. The next letter from a person usually opens with news of how your advice worked out.
+
+## Planning routes
+
+All three main roads begin at the Desk. Each link starts with one space. On the original network, sending a reply to Sal uses the same first two links that Don needs.
+
+| Road | First stop | Second | Third | Fourth |
+| --- | --- | --- | --- | --- |
+| Salt road | Shore | Netloft (Sal) | Narrows | Cape (Don) |
+| Canal | Slip | Whites (Leva) | Fenlock | Mill (Mere) |
+| Ridge | Dike | Rook (Han) | Ascent | Moss (Neri) |
+
+The tray finds the fastest available path for each bag in order. A bag marked ×2 must find two spaces on **every link**. Traffic going the opposite way uses the same spaces. A time like **7/5** means two bells late.
+
+- **Private post** goes first. Replies, introductions and exchange parcels wait safely when blocked. Inspect a bag to put it first, hold it for a tide or cancel an ordinary unsent letter.
+- **Island commissions** come next. Every listed load must arrive on time on the same tide. Failure leaves the commission open for another try. You can change commissions without penalty.
+- **Town mail** goes last unless you put a bag first. On-time pieces pay the listed stamps, late ones pay one each and blocked pieces leave by another office.
+
+In **Roads and runners**, post a runner to make a link take one bell and add a space. Reassignment is free. **Bypass** removes a road from the plan until you reopen it. If you've tangled the routes, recall all runners and reopen all roads from the district list.
+
+| Permanent work | Stamps | Effect |
+| --- | --- | --- |
+| Open a crossing | 5 | Connect neighbouring roads at the same stop number |
+| Open a direct | 11 | Reach a third stop from the Desk or link Cape and Moss |
+| Double | 4 | Raise capacity to two |
+| Express | 7 after doubling | One bell in all weather |
+
+Headwind slows sails, mud slows carts and frost slows foot traffic. Each adds two bells. Runners and express links ignore the delay. If you're broke, go to **Counter and mainland post** and address letters for customers. Two hours earn five stamps.
+
+## Friends, parcels and counters
+
+After replying to two people, open the **Address book and exchanges** and introduce them. The note travels from one home to the other. When it arrives, read their exchange and try a two-space trade. The starting household supplies three items, the other supplies one. Start at the other end to reverse the quantities.
+
+You can also ask an individual friend for a parcel once per dispatch for two stamps. Their most frequent kind of advice determines what they send. Your latest reply breaks a tie. The address book lists both possibilities.
+
+Mainland counters are separate from island roads. Check the counter book for supplies, then visit each place in person. A few adventures can cover opening costs. For example, [the Survey](atlas.md) helps at Orr Ferry and [Brackenford's oak door](core.md) can help on the green or in Hartwood. Four counters support another island runner.
+
+**Take the travelling sheet** before leaving on a round. Take each counter's mark with its own action. Return to the office after four to eight marks for two coin and two stamps per stop. There's no time limit for ordinary pay.
+
+## Spoilers
+
+### Orla's file
+
+Follow the anchor inside the hoop to **Whites**. Compare the tailor's measurements year by year. The **name of the scholarship holder** stays the same while the boy shrinks and grows. The tram takes seven hours and both letters were sealed before noon, so **there had to be two writers**.
+
+The reversed letters SPELL lead to **the bindery at Whites**. The holes go two, one, two, the frame assigned to **Leva Corr**. Catalogue the case as **The letters of a school and of Leva Corr**.
+
+Save before choosing which reply to post. Send the drawing to meet the late boat, ask for the lists to help Orla put names to the children, or exchange the old letters to sit with her on the breakwater. Dispatch the reply, wait, then reopen the case. The settlement is an independent decision.
+
+- **Bursaries** add a runner.
+- **Pay the scholars** gives two more stamps per introduction, including past ones.
+- **Publish the accounts** adds one space on every road into Whites.
+
+All three give the Harbour school seal. Draw two ink per day at Twelve Towers. Return to Orla once more after settling the account.
+
+### Completing the services
+
+The last year leaves the office running. Read **The six lives** in the archive. All six names now open in the address book, even if you missed someone. Three introductions add a runner. All fifteen earn a route book. At an open mainland counter you can then spend six stamps once per dispatch to collect all six households' gifts.
+
+For **The bones of a king**, look at the four loads approaching Netloft. They need seven spaces between them. Even with all three incoming links doubled, you'll want a runner on Whites–Netloft. For **A common hour**, double the three directs out of the Desk and the first two links of each main road. Express service on those links puts all six destinations within three bells. Keep private post out of the way. All eight commissions earn the Carrier's dial for instant free counter carts.
+
+For a **gold travelling sheet** open all eight counters in advance. Take a new sheet and visit Stillwater → Twelve Towers → Orr Ferry → High Drovers' Road → Brackenford Green → Hartwood → The Red Cantons → The Meridian. Stamp at each stop. Take the cart back from the Meridian, enter the office and hand in the sheet within twenty hours. The first gold sheet adds a runner.
