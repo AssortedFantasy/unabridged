@@ -1,6 +1,6 @@
 // First impressions persist when someone changes jobs. The present job and old
 // loyalties may pull in opposite directions when you meet their people.
-import {friend,cast} from './company.mjs'
+import {friend,cast,affection} from './company.mjs'
 import {termsAt,owed,giveTime} from './promise.mjs'
 export function hiring(c,k){
  const p=friend(c.f,k),job=c.job,past=c.past
@@ -93,6 +93,7 @@ export function confession(c,p){
  return recipient+'\n\n'+line+'\n\n'+after
 }
 export function walk(c,p){
+ if(p.statement)return 'Ida has been out before anyone else this morning. The names run from one end of the handrail to the other. On the last post a space. “That’s for the ones nobody here knew,” she says. You find Nico there, counting the empty inches with his thumb.\n\nHis sister comes over with the sow, at a little run, one either side of the line of studs. “She likes the sound,” says Nico. He’s looking straight at you when he says it.'
  const text=p.deaf?'He puts you in front where he can see what you do with your hands. It’s half a year before he ever again lets you walk on his good side.':p.recognised?'Ida goes first. At about the place the other bridge gave she turns and puts the clot of cotton back under Nico’s nose. Then she sees how unsteady he is and gets just close enough to catch him if he goes.':p.trade?'He has you check the joint on the downstream side a second time. A third. You know as well as he does it will hold. You take him down underneath where the work is clean and ask him to look you in the eye and tell you who did it. It’s you. He’s trusted his life to a piece of your work for the first time in his life.':'He walks a very long way ahead of you. Where the old one gave he turns and comes back. The first of his fingers to take hold of yours is going white before you can tell him he doesn’t have to do it alone.'
  return text+'\n\nThere’s a sow waiting on the other side that has needed a shit for some time. Right in the middle, in full view of the people who’ve come along to help, she stands and delivers. His sister puts up a hand to stop any attempt to move her.\n\n“Now,” she shouts to you, “if you’ll remember what I actually asked for.”'
 }
@@ -134,12 +135,28 @@ const fallbacks={
 export function doubt(c,add){
  const f=c.f,k=f.active,p=friend(f),n=cast[k].name,group='The things you owe'
  giveTime(c,add)
+ // Clearing your name with a workmate and correcting the story you told
+ // about his hearing are separate promises, in either order.
+ const lie=k==='nico'&&p.deaf&&!p.hearing
+ if(lie)add('statement','Withdraw your story in front of Ida',{group,hours:3,disabled:c.at==='ruin'?'':'Return to Saint Orra’s Keep with Nico.',hint:'Speak for yourself. Nico decides what else gets said. Gain 2 trust.'+(p.law?' Give Ida the cupboard key.':'')},()=>{
+    p.statement=p.hearing=true;p.broke=p.answer==='no'&&!p.sorry
+    affection(p,2)
+    c.log('“I told you he hadn’t heard. I made it up.”\n\nIda folds her arms and waits for the rest of it. You have to sit on both hands to keep them still.\n\n'+(p.proof?'Nico takes the stick of charcoal she uses to keep the count of dinners. He writes two minutes on the wall in figures big enough for the men at the far end of the table to read.':'“I was the one gave the word,” Nico says. “I can give you the names of the men who were there. Some of them.”')+'\n\n'+(p.law?'You give her the cupboard key. She turns it twice. “You can have the cost of the wood,” she says when she comes back. “I’ll pay the timber yard myself.”':'Ida brings a book with a strip of red wool down the middle. She and Nico go through the names. You take over the dinners.'))
+    c.mark('statement','Withdrew a lie about Nico before the mess')
+ })
  if(p.broke){
-   const why=k==='nico'&&p.deaf?'“You went and told her I couldn’t hear.” It’s as if you’d had your conversation with Ida only a second ago.':'“If you wanted something that would always do what it was told you could have got a bad horse. About the same price.”'
-   add('undo','Name what you did wrong',{group,hours:c.rank('heart')>=4?1:4,input:{label:'What do you owe '+n+'?',limit:90},hint:'Recover the use of their advanced talents. The breach stays in the book.'},answer=>{
+   if(lie){
+     add('undo','Apologise to Nico in private',{group,hours:c.rank('heart')>=4?1:4,input:{label:'What do you owe Nico?',limit:90},hint:'Make peace with Nico alone. Leave your account with Ida uncorrected.'},answer=>{
+       p.hearing=answer||'I had no right to answer for you'
+       p.broke=p.answer==='no'&&!p.sorry
+       c.log('“You went and told her I couldn’t hear.” It’s as if you’d had your conversation with Ida only a second ago.\n\n“'+p.hearing+'.”\n\nNico watches the movement of your lips very carefully. “I had it from you the first time. You could have saved your breath.” He’s made you a new pair of heel plates. One for getting about on the damp stones and the other one with his initials inside where you’ll have them stamped on your foot all summer.')
+     })
+     return
+   }
+   add('undo','Apologise for refusing new terms',{group,hours:c.rank('heart')>=4?1:4,input:{label:'What do you owe '+n+'?',limit:90},hint:'Settle the argument over work. The breach stays in the book.'},answer=>{
      p.broke=false
      p.sorry=answer||'An apology'
-     c.log(why+'\n\n“'+p.sorry+'.”\n\n'+(k==='nico'?'Nico watches the movement of your lips very carefully. “I had it from you the first time. You could have saved your breath.” He’s made you a new pair of heel plates. One for getting about on the damp stones and the other one with his initials inside where you’ll have them stamped on your foot all summer.':'You wait a long time to see if they’ll take it. There’s no answer except that after a while the bit of the morning that belongs to both of you begins again.'))
+     c.log('“If you wanted something that would always do what it was told you could have got a bad horse. About the same price.”\n\n“'+p.sorry+'.”\n\nYou wait a long time to see if they’ll take it. There’s no answer except that after a while the bit of the morning that belongs to both of you begins again.')
    })
    return
  }

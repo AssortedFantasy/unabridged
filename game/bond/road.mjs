@@ -1,5 +1,5 @@
 import {hiring,doubt} from './bias.mjs'
-import {owed} from './promise.mjs'
+import {owed,atOdds} from './promise.mjs'
 import {cast,friend,affection,label,traits,name,allowed,init,names,halls,newRecord} from './company.mjs'
 import {aid,lessons,make,suppliers,capacity,bonus,items} from './skills.mjs'
 import {past,witness,remember} from './voices.mjs'
@@ -87,7 +87,7 @@ function talk(c,add){
  for(const key of pending.slice(0,5))add('past'+key,'Tell of “'+c.state.marks[key].title+'”',{hours:1,group:'Before we met',hint:'Hear a companion’s view and earn a memory. They may disagree.'},()=>remember(c,key,true))
  if(pending.length>5)add('tellall','Tell the whole story',{group:'Before we met',hours:4,hint:'Recall the next five past deeds together.'},()=>pending.slice(0,5).forEach(key=>remember(c,key,true)))
  if(!p.smile&&p.stops.length>=3)add('smile','Go a little way arm in arm',{group:'On the road',hint:'A good day. Gain 2 trust.'},()=>{p.smile=1;affection(p,2);c.log(v.laugh);c.xp('heart')})
- if(!p.oldFriend&&p.trust>=9&&p.stops.length>=6)add('oldFriend','Ask to be remembered',{group:'On the road',hint:'Put a name in the book. Gain a memory and 3 Heart experience.'},()=>{
+ if(!p.oldFriend&&p.trust>=9&&p.stops.length>=6)add('oldFriend','Ask to be remembered',{group:'On the road',disabled:atOdds(p)||p.disagree?'Settle what’s still between you first.':'',hint:'Put a name in the book. Gain a memory and 3 Heart experience.'},()=>{
    p.oldFriend=1
    const place=c.place(p.stops[0]).name
    c.log('“If I’m the one who goes first,” you begin, and find the rest much harder than you’d expected. '+v.name+' can give you the hour you arrived at '+place+', the way you were dressed and an almost word-perfect account of what you said to one another the first night out.\n\n“I’ll tell them that. Would that do?”')
@@ -102,10 +102,11 @@ function talk(c,add){
    c.log(c.place(c.at).name+'. '+line+(also?' The second time you see a place you find out what you missed the first.':''))
    c.heal(3)
  })
- if(Object.keys(p.memory).length||p.returnDue||p.sorry||p.broke)add('look','Leaf through the travelling book',{group:'On the road',hours:0},()=>{
+ if(Object.keys(p.memory).length||p.returnDue||p.sorry||p.broke||p.hearing)add('look','Leaf through the travelling book',{group:'On the road',hours:0},()=>{
    const note=p.returnDue?'“'+p.promised+'” · '+({owed:'my turn next',late:'overdue',kept:'kept',mended:'made good, late'})[p.returnDue]+'.':''
-   const row=p.broke?'An unfinished argument.':p.sorry?'An apology · “'+p.sorry+'”':''
-   c.log(['On the road with '+v.name+' · '+p.stops.length+' places.',note,row,...Object.entries(p.memory).slice(-8).map(([id,h])=>'Day '+(1+Math.floor(h/24))+' · '+(c.state.marks[id]?.title||p.saw[id]||'A day together'))].filter(Boolean).join('\n'))
+   const row=p.sorry?'An apology · “'+p.sorry+'”':p.answer==='no'?'An unfinished argument about work.':''
+   const record=p.statement?'You withdrew your words in front of Ida.':p.hearing?'A private apology · “'+p.hearing+'”':p.deaf?'You spoke for Nico in the mess kitchen.':''
+   c.log(['On the road with '+v.name+' · '+p.stops.length+' places.',note,row,record,...Object.entries(p.memory).slice(-8).map(([id,h])=>'Day '+(1+Math.floor(h/24))+' · '+(c.state.marks[id]?.title||p.saw[id]||'A day together'))].filter(Boolean).join('\n'))
  })
 }
 export function actions(c,add){

@@ -15,6 +15,7 @@ const keep=meal+' guilty @green @inn with talk returnTime'
 const breakWord=meal+' guilty buy:cloth @quay with talk smile view menu help meal work'
 const school='bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt cup cut cut cut rest heave butt cut back butt dart back dart dart commons teachcut run run erase teachdart run erase teachheave teachbutt run erase teachcut run erase erase teachbutt run erase teachturn run shade heave cut heave'.split(' ').map(k=>'lists:'+k).join(' ')
 const lies='@green @market @pass meet takenico @ruin s stone hero @pass @mine s deputy @pass @market @green @woods @fen s low measure @woods @green @market @pass @ruin s old deaf menu talk'
+const twoRows=lies.replace('s deputy','with talk owe refuse menu story deputy')
 export const tests=[
  test('Two things wrong at Six Boards','@green @listsYard '+school+' @green @market @quay @free @court @hostYard host:accept host:roster host:hirepupils @court @ruin @pass meet takenico menu talk bond:pasthost:pupils bond:pastlists:alone listen listen',c=>!c.f.roster.nico.disagree&&c.f.roster.nico.trust>=2),
  test('A fine distinction','path:past path:pastcell path:trainguile path:takebarter '+meal+' refuse',c=>c.f.roster.hester.broke&&c.f.roster.hester.question===2),
@@ -23,6 +24,9 @@ export const tests=[
  test('Last job on credit',breakWord,c=>c.f.roster.hester.returnDue==='late'&&c.f.roster.hester.trust===5&&c.trait('haul')===0&&c.has('oil',2)),
  test('A debt survives parting',breakWord+' menu meet alone @market @green @inn meet takehester menu talk returnTime look',c=>c.f.roster.hester.returnDue==='mended'&&c.f.roster.hester.trust===5&&c.trait('haul')===2),
  test('Not a hearing problem','path:past path:pastsiege '+lies+' undo',c=>c.f.roster.nico.recognised&&!c.f.roster.nico.broke),
+ test('Two separate apologies',twoRows+' undo look',c=>c.f.roster.nico.broke&&c.f.roster.nico.hearing&&!c.f.roster.nico.sorry),
+ test('At the mess',twoRows.replace('old deaf','old @court s law @ruin s deaf')+' statement undo look @pass s eileen @market @quay s span first',c=>c.done('bond:statement')&&!c.f.roster.nico.broke&&c.has('wood',4)),
+ test('The key alone buys no wood',lies.replace('old deaf','old @court s law @ruin s deaf')+' undo @pass s eileen @market @quay s span first',c=>c.count('wood')===2),
  test('The new favour rules',wedding+' @pairKitchen pair:moth meet takemoth @pairHall @vine @green @market buy:herb pair:help with help work work',c=>c.state.flags.pair.unpaid&&c.f.active==='moth'),
  test('The old guard',oldMarriage('Pike')+' meet takelinn @glass @ruin s terms @court s gate @ruin @pass @mine s guard @pass @ruin @court s sponsor @ruin @glass @miStair @miLodge s order',c=>c.has('boCuff')),
  test('Five estimates',oldMarriage('Veil')+' meet takeviol book @glass @ruin @pass @mine s bar @pass @market s wool @quay s fare @free s bid @court s seal @free @spire s offer penny @free @court @ruin @glass @miStair @miBank s share',c=>c.has('boWatch')),

@@ -49,7 +49,7 @@ export function nico(c,add){
     act('eileen','Look for the Adans’ cottage','His sister is in the garden eating early peas standing up. She has the very same habit of rubbing the back of her neck when she’s thinking. “He can’t have the money,” she says at once. “It’s not a memorial I’m wanting. I want a bridge I can get a sow across in the rain.”\n\nHe’s laughing when he gets back to you with the bundle of stakes. “Did you know she’s had that pig since we were children? Must be the oldest thing alive.”',8,{give:{wood:3}})
   }else if(p.story===8&&['quay','fen','under'].includes(here)){
     const timber=owned(c,'hardwood','wood')
-    const cost=p.law||p.chain?1:3
+    const cost=p.chain||p.law&&(p.tell||p.statement)?1:3
     act('span','Raise a new span at '+c.place(here).name,({quay:'On the little arm of the river where a boat would take the best part of an hour to turn. A way to and from school. A way back from the tavern after the ferryman’s gone to bed.',fen:'Just beyond the butter market. The new bridge will float up by itself when the eels come home.',under:'Where the dark water laps the sand there’s a little island with a cairn for the men who died on the long descent. The bridge reaches it by low water.'})[here]+'\n\nYou work till you can hardly stand, both of you, and then you go on for another hour just in case anyone should try to cross in the dark.',9,{cost:{[c.has(timber,cost)?timber:'wood']:cost},hours:c.rank('craft')>=4?3:6,xp:'craft',run:()=>p.bridge=here})
   }else if(p.story===9&&here===p.bridge){
     act('first','Walk it with him',()=>walk(c,p),10,{give:{boRule:1},hint:'Nico’s folding rule. Open a route back to the High Drovers’ Road.'})
