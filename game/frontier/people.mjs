@@ -1,8 +1,8 @@
 // A deed is a letter of introduction. No off-map NPC is taken out of another
 // adventure. These are their compatriots and apprentices. Future unlisted
 // letter writers get a name and trade from the origin plus its first mark.
-import {you,world,job,plus,give,hand,pool,clip,loyal,memory,record,wet,name,code,spend,tab,list,net,speed,adj} from './basin.mjs'
-import {cap,siteName} from './ground.mjs'
+import { you,world,plus,give,hand,pool,loyal,record,wet,name,code,spend,tab,net,adj } from './basin.mjs'
+import { cap,siteName } from './ground.mjs'
 export const trades={
   guard:['Watchman','Two defence here.','tower','The mason asks for a bell at the rear gate as well. The last men home are never the ones with free hands.'],
   grower:['Gardener','Two extra food locally.','garden','A crooked row of green comes up in the bed nearest the privy. The next row gets some of the same manure.'],

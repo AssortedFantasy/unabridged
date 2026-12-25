@@ -1,7 +1,6 @@
 // The ten posts move with the world seed. A solved post keeps its practical
 // use even when the political boundary runs over it.
-import {hexes,adj,ix,code,name,house,sides,mode,world,local,wet,tide,spend,tab,job,
-  list,record,memory,move,balance,speed,clip,plus,give} from './basin.mjs'
+import { ix,code,name,sides,world,wet,spend,tab,list,record,move,balance,speed,clip,plus,give } from './basin.mjs'
 
 export const wonders={
   bells:['The fishermen’s bells','A row of five brass skulls like the backs of human teeth. Each clapper shares a wire with its immediate neighbours. The mouths of all five are turned to the water.'],
@@ -201,7 +200,7 @@ export function mysteries(c,add) {
       ['carrymere','Take the lake to the sea','Take a portable spring. Permanently dry one step until the oven is used.','You take a full mouthful before the first frost. For the rest of your life, whenever you speak by the sea a little current will start up in the shallows.']
     ])add(id,label,{group:'The rent',hours:3,hint:hint+' Choose once.'},()=>{
       f.lastWord=id
-      if(id==='returnmere'){f.sluice=1;f.boons.fur=true}
+      if(id==='returnmere'){f.sluice=1}
       if(id==='reside'){for(const k of sides)balance(f,k,2);plus(f.bag,'voice',5)}
       if(id==='carrymere'){f.sluice=-1;c.give('frontCup')}
       c.log(line);c.mark('rent','Paid the old rent of Plover Basin');c.xp('lore',3)

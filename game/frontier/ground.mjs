@@ -1,6 +1,4 @@
-import {you,sides,house,adj,plus,give,need,pay,list,tab,spend,open,net,join,road,code,name,plots,local,
-  wet,tide,hand,pool,exit,speed,job,loyal,clip,count,world,record,memory,balance,mode,
-  ruins,artefacts,strong} from './basin.mjs'
+import { you,house,adj,plus,give,list,tab,spend,open,net,join,road,code,name,plots,local,wet,hand,speed,job,loyal,world,record,memory,balance,mode,ruins,artefacts,strong } from './basin.mjs'
 
 // Locations produce locally. Households eat from their own granary before
 // roads supply deficits. A disconnected settlement retains defensive value.
@@ -55,10 +53,11 @@ function farm(c,i) {
   if(h.site==='hall')gain.voice=1
   if(h.site==='horse'&&!water)gain.silver=2
   if(h.site==='mill'&&water)gain.shot=1
-  if(h.kind==='turf'&&!w.frost&&!water)gain.grain++
+  if(h.kind==='turf'&&!h.spent&&!w.frost&&!water)gain.grain++
   if(h.kind==='orchard'&&w.season==='autumn')gain.grain+=2
   if(f.charter==='parish'&&h.pop<=3)gain.grain++
-  if(f.boons.fur&&water)gain.grain++
+  if(f.acts.warm&&w.season==='winter')gain.grain++
+  if((f.boons.fur||f.acts.boat||f.lastWord==='returnmere')&&water)gain.grain++
   if(h.tools>0){h.tools--;plus(gain,water?'salt':'grain',2)}
   if(water&&!['boat','garden','mill'].includes(h.site)&&!hand(f,i,'pilot')) {
     for(const k of Object.keys(gain))gain[k]=Math.floor(gain[k]/2)
@@ -101,7 +100,8 @@ export function economy(c) {
     }
     if(h.stock<eat) {
       starved.push(code(i));loyal(h,-2)
-      if(h.pop>1){h.pop--;f.refugees++}
+      if(f.regimes?.[4].supplied&&h.pop>1)loyal(h,1)
+      else if(h.pop>1){h.pop--;f.refugees++}
       else if(h.unit)h.unit--
     }else if(h.loyal<5&&!h.siege&&f.tax!=='heavy')loyal(h,1)
     h.stock=Math.max(0,h.stock-eat)
@@ -147,7 +147,7 @@ export function ground(c,add) {
         })
     }
   }
-  const cargo=water?{grain:2,salt:1}:{...plots[h.kind][2]}
+  const cargo=water?{grain:f.acts.net?4:2,salt:1}:{...plots[h.kind][2]}
   if(job(c)==='field'||speed(c,'wild','sight')>=5)plus(cargo,'grain',1)
   if(job(c)==='waste')plus(cargo,'ore')
   if(speed(c,'craft','dig')>=5&&cargo.lime)cargo.lime++
@@ -200,6 +200,7 @@ export function ground(c,add) {
     spend(c,add,'welcome',displaced?'Settle a displaced family':'Offer a croft','Settlement',displaced?{grain:1}:{orders:1,grain:2,cane:1},
       'Grow to '+(h.pop+1)+' households. More taxes and militia, larger appetite.',()=>{
         if(displaced)f.refugees--
+        if(f.acts.freedom)h.stock++
         h.pop++;loyal(h,1)
         c.log('They choose a little ground behind the outbuildings. The first thing they plant is a cutting of gooseberry bush.')
       },{disabled:h.pop>=8?'All crofts taken':''})

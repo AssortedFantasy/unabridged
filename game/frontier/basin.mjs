@@ -1,7 +1,7 @@
 // Plover Basin. Pointy-top hexes in axial coordinates with E5 at the origin.
 // Each index is also an engine place. The row length grows from five to nine,
 // then shrinks to five. Only setup uses the private, seed-derived dice stream.
-import {weather} from '../weather/climate.mjs'
+import { weather } from '../weather/climate.mjs'
 export const hexes=[]
 for(let r=-4;r<=4;r++)for(let q=-4;q<=4;q++)if(Math.abs(q+r)<=4)
   hexes.push({q,r,key:'ABCDEFGHI'[q+4]+(r+5)})
@@ -31,7 +31,6 @@ export const name=(f,i)=>code(i)+' '+f.land[i].name
 export const clip=(n,min=0,max=9)=>Math.max(min,Math.min(n,max))
 export const world=c=>c.f.land[c.f.i]
 export const balance=(f,id,n)=>{if(id>0&&id<you)f.courts[id].faith=clip(f.courts[id].faith+n,-9,9)}
-export const act=(f,id)=>f.courts[id]
 export const count=(f,id=you)=>f.land.filter(h=>h.flag===id).length
 export const mode=(f,id)=>id===you?'home':id===0?'free':f.courts[id].terms
 export const pool=(f,id)=>f.people.filter(p=>p.tile===id&&!p.gone)
@@ -49,7 +48,10 @@ export const local=(c,i=c.f.i,h=c.hour)=>weather(c,region(i),h)
 export const tides=[0,1,2,2,1,0,0,0]
 export const tide=(f,delay=0)=>clip(tides[(f.turn+f.offset+delay)%8]+f.sluice,0,3)
 export const elevated=h=>h.z+Number(h.banks)+Number(h.site==='tower')
-export const wet=(f,i,delay=0)=>elevated(f.land[i])<tide(f,delay)
+export const wet=(f,i,delay=0)=>{
+  const h=f.land[i],r=f.cuts?.[i],level=tide(f,delay)
+  return !!(!delay&&r?.breach)||elevated(h)<level&&!(r?.house==='sink'&&h.banks&&level<=2)
+}
 export const speed=(c,k,t)=>Math.max(0,Math.floor(c.rank(k)+c.trait(t)))
 export const job=c=>c.state.flags.path?.job||''
 export const loyal=(h,n)=>h.loyal=clip(h.loyal+n)
@@ -101,7 +103,6 @@ export const plots={
 }
 export const ruins=['','beached boat','covered way','peat cutter','stone orchard','abandoned works']
 export const artefacts=['chalk spindle','bone harpoon','sling bullet','notched weight','cloister tile','broken buckle']
-export const natural=h=>plots[h.kind][0]
 export const strong=h=>plots[h.kind][3]+h.wall+(h.site==='tower'?2:0)+Number(h.old>0)
 export const suffixes=['Bank','Cross','Stairs','Hill','Mound','End','Close','Law','Bay','End','West','Port','Ford','Pit','Camp','Seat']
 const starts=[
@@ -139,8 +140,8 @@ export function generate(c) {
   const courses=shuffled(sides)
   const spurs=shuffled([ix('G2'),ix('G6'),ix('C8'),ix('B5')])
   f.courts=[null,...sides.map((id,n)=>({
-    seat:spurs[n],faith:roll(4)-1,terms:'peace',sold:0,levy:0,goal:courses[n],
-    plan:null,oath:'',year:0,border:0,tribute:0,stage:0,loss:0,strength:5+roll(4),shame:0
+    seat:spurs[n],faith:roll(4)-1,terms:'peace',goal:courses[n],
+    plan:null,oath:'',stage:0,loss:0,strength:5+roll(4)
   }))]
   // Broad shelves radiate from a different low point in each world. Clumps
   // of related soils and a buried river give the dry tiles a readable shape.
@@ -185,6 +186,7 @@ export function generate(c) {
       join(f,i,j)
     }
   }
+  f.springs=order.slice(10,14)
   for(const [a,wonder] of ['bells','mouth','fur','vault','white','port','skin','boat','oven','noon'].entries())
     f.land[order[a]].wonder=wonder
   const used=new Set()

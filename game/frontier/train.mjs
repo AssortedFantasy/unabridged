@@ -1,10 +1,11 @@
 // Imports consume a specific bag item. Public collections instead hold an
 // item in trust, by its real ID. Unworn only. They survive annexation and fire.
-import {world,plus,give,list,spend,job,tab,loyal,you,record,mode,speed,balance,house,
-  wet,adj,local,clip} from './basin.mjs'
-import {flip} from './people.mjs'
+import { world,give,list,spend,job,tab,loyal,you,record,speed,house,wet,local } from './basin.mjs'
+import { flip } from './people.mjs'
 
 export const prizes={
+  frontJudge:{name:'Ring of the long table',desc:'Three little panels of beaten tin carry judgements from the old lake.',tags:'jewel metal',slot:'charm',traits:{lore:1,speech:2,focus:1},value:26},
+  frontChain:{name:'Flood chain',desc:'A coil of thin brass wire. You can follow the old flood level from one end of the country to the other.',tags:'tool brass',slot:'tool',traits:{craft:1,focus:2,sail:2},value:32},
   frontCup:{name:'Walking spring',desc:'The water follows you. Speak at Shingle Bay to refill it each day.',tags:'tool silver',value:24,slot:'charm',traits:{sail:2,rain:2,spirit:1}},
   frontSpur:{name:'Mere spur',desc:'A curved rib of brass with a figure of a swimming horse mounted on its back.',tags:'art brass',value:30,slot:'feet',traits:{speed:3,warmth:2}},
   frontSeal:{name:'Assembly matrix',desc:'Four tiny flags impressed side by side on wax. Together the strips of cloth make a whole animal.',tags:'art silver',slot:'charm',value:48,traits:{heart:2,speech:2}},
@@ -87,8 +88,8 @@ export function train(c,add) {
     const options=show?Object.keys(c.state.bag).filter(id=>!['coin','key'].includes(id)&&!c.wears(id)):incoming(c,f.goods)
     for(const id of options.slice(f.skip,f.skip+6)) {
       const item=c.item(id),gain=show?exhibit(c,id):{[f.goods]:salvage[f.goods][1]+Number(item.value>=10)}
-      add('stock'+id,item.name+' · '+list(gain),{group:show?'Display':'Spend',hours:show?1:0,cost:{[id]:1}},()=>{
-        if(show){h.display=id;record(f,'Deposited '+item.name+' at '+h.name+'.',f.i);f.page='train';c.log('A strip of bright cloth is laid under it. The first visitor asks if it is really yours.')}
+      add('stock'+id,item.name+' · '+list(gain),{group:show?'Display':'Spend',hours:show?1:0,cost:show?{}:{[id]:1},hint:show?"Held in the collection until reclaimed.":""},()=>{
+        if(show){c.take(id);h.display=id;record(f,'Deposited '+item.name+' at '+h.name+'.',f.i);f.page='train';c.log('A strip of bright cloth is laid under it. The first visitor asks if it is really yours.')}
         else {give(f,gain);c.log('You hand over the '+item.name+'. Received '+list(gain)+'.')}
         f.skip=0
       })

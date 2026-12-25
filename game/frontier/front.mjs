@@ -1,10 +1,9 @@
 // Each national council posts one intention a roll ahead. Neutral land
 // changes hands immediately at muster. Opposed campaigns leave siege lines
 // on the actual plot. An investing player company stays there without you.
-import {you,sides,adj,plots,world,code,region,name,house,mode,hand,road,join,dist,exit,wet,strong,
-  tab,spend,speed,job,local,plus,give,list,record,memory,clip,loyal,count,balance,pay} from './basin.mjs'
-import {support,pressure,siteName} from './ground.mjs'
-import {hands} from './people.mjs'
+import { you,sides,adj,plots,world,code,name,house,mode,hand,road,join,exit,wet,strong,spend,speed,job,local,plus,give,list,record,memory,loyal,count,balance,pay } from './basin.mjs'
+import { support,siteName } from './ground.mjs'
+import { institutions,posture,reaches,legal,reportRoute,doctrine,style } from './powers.mjs'
 
 const types=['foot','bows','horse']
 export const troops=a=>a.foot+a.bows+a.horse
@@ -25,13 +24,13 @@ export function report(f,id) {
   const q=f.courts[id],a=q.plan
   if(!a)return 'Resting'
   if(a.type==='raise')return 'Fortifying '+code(a.at)
-  return (a.type==='ride'?'Target ':'Settling ')+code(a.at)+' from '+code(a.from)+' · '+a.power
+  return (a.type==='ride'?'Target ':'Settling ')+code(a.at)+' from '+code(a.from)+' · '+a.power+reportRoute(f,a)+(a.halted?' (halted)':'')
 }
 function prize(f,i,j,id) {
   const a=f.land[i],h=f.land[j],q=f.courts[id]
   if(h.flag===id||a.siege||h.siege||exit(j)&&!h.flag)return -999
-  if(h.flag===you&&q.terms!=='war')return -999
-  if(!h.flag&&h.claim>=f.turn+1)return -999
+  if(h.flag===you&&q.terms!=='war'&&!legal(f,id,i,j))return -999
+  if(!h.flag&&h.claim&&h.claim>=f.turn)return -999
   if(h.flag&&h.flag!==you&&(q.friend===h.flag||f.courts[h.flag].friend===id))return -999
   const goal=q.goal
   const wants=[false,wet(f,j)||h.z===0,h.kind==='turf'||h.site==='horse',h.kind==='scree'||h.kind==='ochre',h.kind==='orchard'||h.pop>1][goal]
@@ -39,7 +38,7 @@ function prize(f,i,j,id) {
     Number(road(f,i,j))*2-h.wall-h.unit-(wet(f,j)&&id!==1?3:0)+a.unit
 }
 export function plan(c) {
-  const f=c.f
+  const f=c.f;institutions(f)
   for(const id of sides) {
     const q=f.courts[id],cap=capital(f,id)
     if(q.faith<=-5&&q.terms==='peace') {
@@ -56,12 +55,13 @@ export function plan(c) {
       q.plan={at:lean,type:'raise'};continue
     }
     const options=[]
-    for(const i of border)for(const j of adj[i]) {
+    for(const i of border)for(const {j,via} of reaches(f,id,i)) {
       const score=prize(f,i,j,id)
       if(score< -8)continue
       if(own.length>=9&&!f.land[j].flag)continue
-      const power=2+Math.min(4,f.land[i].unit)+Math.floor(q.strength/4)+Number(id===2)
-      options.push({at:j,from:i,score:score+c.rand(4),power,type:f.land[j].flag?'ride':'plant'})
+      const terms=posture(f,id,i,j,via)
+      const power=2+Math.min(4,f.land[i].unit)+Math.floor(q.strength/4)+terms.gain
+      options.push({...terms,at:j,from:i,score:score+terms.priority+c.rand(4),power,type:f.land[j].flag?'ride':'plant'})
     }
     q.plan=options.sort((a,b)=>b.score-a.score)[0]||{at:lean,type:'raise'}
   }
@@ -74,7 +74,7 @@ export function declare(c,id) {
     for(const side of sides)balance(f,side,-2)
     record(f,'A broken pledge to '+house(f,id)+'.')
   }
-  q.terms='war';q.faith=Math.min(-3,q.faith);q.levy=0
+  q.terms='war';q.faith=Math.min(-3,q.faith)
 }
 export function cease(f,id) {
   const q=f.courts[id]
@@ -126,18 +126,20 @@ function intention(c,id) {
   const from=f.land[a.from]
   if(from.flag!==id||prize(f,a.from,i,id)<-100)return ''
   if(a.type==='plant'&&h.flag!==0)return ''
+  const result=doctrine(c,id,a)
+  if(result!==undefined)return result||''
   const focal=h.flag===you||h.known
   if(!h.flag) {
     h.flag=id;h.pop=Math.max(1,h.pop);h.year=f.turn;h.unit=1;h.loyal=5
     if(!h.site&&c.rand(2))h.site=['','boat','horse','pit','chapel'][id]
     if(from.unit>1)from.unit--
-    join(f,a.from,i)
+    if(a.via===undefined)join(f,a.from,i)
     memory(h,'Roll '+f.turn+' · Claimed by '+house(f,id)+' from '+from.name+'.')
     q.strength=Math.max(0,q.strength-2)
     return focal?house(f,id)+' raise a flag at '+code(i)+'.':''
   }
   q.strength=Math.max(0,q.strength-3)
-  war(c,{id,from:a.from,power:a.power},i)
+  war(c,{id,from:a.from,power:a.power,special:a.special||0,via:a.via??-1},i)
   return focal?house(f,id)+' lay siege at '+code(i)+' · '+a.power+' strong.':''
 }
 function relief(f,i,id) {
@@ -146,7 +148,7 @@ function relief(f,i,id) {
 export function defence(f,i) {
   const h=f.land[i],s=h.siege,home=h.flag===you
   const d=home?support(f,i):strong(h)+h.unit+Math.floor(h.pop/3)
-  return d+relief(f,i,h.flag)+(s?.screen||0)+(s?.intent==='wall'?1:0)
+  return d-(s?.special===3?Math.min(2,h.wall):0)+relief(f,i,h.flag)+(s?.screen||0)+(s?.intent==='wall'?1:0)
 }
 function lose(c,i) {
   const f=c.f,h=f.land[i],s=h.siege,prior=h.flag
@@ -177,7 +179,7 @@ function beat(c,i) {
     if(!troops(s.arm))return withdraw(f,i)
     return 'Your lines at '+code(i)+' eat '+cost+' grain. Next · '+orderNames[s.intent]+'.'
   }
-  if(f.land[s.from].flag!==s.id) {
+  if(f.land[s.from].flag!==s.id||(s.via>=0&&f.land[s.via].barrier>=f.turn)) {
     h.siege=null
     memory(h,'Roll '+f.turn+' · The relief column cut the road behind the siege.')
     return info?'Lines at '+code(i)+' abandoned.':''
@@ -282,7 +284,7 @@ export function battleText(c) {
       '. '+action.kind+' · wind '+action.wind+'.\n\n'+orderNames[s.intent]+'. '+tacticHint[s.intent]+
       ' A lead of four wins two steps. Bows lose range in fog and high wind. Horses fare best on dry, open ground. Casualties fall on foot, then bows, then horse.'
   }
-  return house(f,s.id)+' at the wall from '+code(s.from)+' · '+s.power+' power, '+orderNames[s.intent]+
+  return (s.special?style(s.special)+(s.via>=0?' via '+code(s.via):'')+'. ':'')+house(f,s.id)+' at the wall from '+code(s.from)+' · '+s.power+' power, '+orderNames[s.intent]+
     '. '+(s.intent==='charge'||s.intent==='fire'&&!wet(f,i)?'Extra attack +1. ':'')+
     'Defence '+defence(f,i)+'. Breach '+s.progress+'/'+s.need+'. Match or beat their strength for three exchanges or cut off their source.'
 }

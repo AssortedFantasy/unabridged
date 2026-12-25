@@ -1,8 +1,8 @@
-import {you,sides,world,tab,spend,adj,code,open,list,give,plus,house,net,hand,name,road,join,
-  count,balance,clip,record,memory,tide,wet,loyal,mode,job,speed} from './basin.mjs'
-import {capital,cease,declare,report} from './front.mjs'
-import {sit,realm,seats} from './ground.mjs'
-import {hands} from './people.mjs'
+import { you,sides,world,tab,spend,adj,code,open,give,plus,house,net,hand,name,road,join,count,balance,record,tide,wet,loyal,job,speed } from './basin.mjs'
+import { capital,cease,declare,report } from './front.mjs'
+import { sit,realm,seats } from './ground.mjs'
+import { forecast } from './powers.mjs'
+import { hands } from './people.mjs'
 
 const courts=[null,
   ['Sath-of-Pans','the last water','A woman sets out a supper in a punt. Before anyone eats she turns a cup over on a thwart for those who have gone under the new land. Her grandmother was the last magistrate of a town a mile offshore.',
@@ -64,6 +64,7 @@ export function courtsMenu(c,add) {
     return
   }
   tab(add,f,'diplomacy','Other embassies')
+  tab(add,f,'tactics','Trade talks',forecast(c,id),'Embassy')
   const seat=capital(f,id)
   if(seat>=0&&!f.land[seat].known)add('seat','Locate the council',{hours:0,group:'Embassy'},()=>{
     f.land[seat].known=true
@@ -164,7 +165,7 @@ const petitions=[
     ['Bind the courts',{clues:2},'ties','Earn one extra voice each roll.','Two seals are affixed to the paper. A grandmother has been waiting three years for it. She folds it away in a leather pocket on her belt.'],
     ['Recognise the boat',{cane:2},'boat','Flooded acres provide extra food.','The ferry master is assigned a little square of red ink on the map. It goes right across two established boundaries.']],
   ['The missing receipts','Someone has been taking the company pay on behalf of a regiment that was cut off on the ice thirty years ago. In the old quarter a whole street lives on it.',
-    ['Employ the street',{grain:3},' street','Extra shot each roll.','There are forty people on the first gang. A few are still wearing what is left of the uniforms.'],
+    ['Employ the street',{grain:3},'street','Extra shot each roll.','There are forty people on the first gang. A few are still wearing what is left of the uniforms.'],
     ['Hold a public inquiry',{voice:1},'records','Gain three clues and restore reputation.','The old order is read aloud. For the first time in thirty years somebody is allowed to ask why those men were on the ice.']]
 ]
 export function government(c,add) {
@@ -184,7 +185,6 @@ export function government(c,add) {
       f.acts[id.trim()]=true;f.crisis=0
       if(id==='settle')f.refugees+=2
       if(id==='records'){plus(f.bag,'clues',3);f.infamy=Math.max(0,f.infamy-3)}
-      if(id==='boat')f.boons.fur=true
       c.log(text);record(f,title+'.')
     })
   const flagsAt=sides.map(k=>f.land[f.courts[k].seat].flag)
@@ -203,8 +203,9 @@ export function diplomacyTick(c) {
   if(f.acts.street)plus(f.bag,'shot')
   if(f.acts.glean)plus(f.bag,'grain',2)
   if(f.acts.ties)plus(f.bag,'voice')
-  if(f.charter&&!f.crisis&&Object.keys(f.acts).length<3&&f.turn%2===0) {
-    f.crisis=Object.keys(f.acts).length+1;notes.push('Council · '+petitions[f.crisis-1][0]+'.')
+  const heard=petitions.filter(p=>p.slice(2).some(t=>f.acts[t[2]])).length
+  if(f.charter&&!f.crisis&&heard<3&&f.turn%2===0) {
+    f.crisis=heard+1;notes.push('Council · '+petitions[f.crisis-1][0]+'.')
   }
   for(const id of sides) {
     const q=f.courts[id]
