@@ -1,0 +1,59 @@
+# A Common Air
+
+Travel from the Free City of Lorn to Twelve Towers, enter **The Window Baths** and ring for cold water. Start Dory’s case at the Quiet Landing or go straight to the Night Map to run a spy ring. The ring continues after the story ends.
+
+## Your first watch
+
+Choose an unpatrolled district and send Gannet to steal there. She can copy two files. Return to the whole map and start the watch. Wait for the runners or spend the six hours elsewhere. **Nothing starts the next watch except your order.**
+
+Collect the files in person or call a runner at the baths. Sell a foreign file to another service for 6 coin and 2 standing. Its original owner loses 1 standing and tension rises by 1. Returning a file to its owner instead gains 1 standing and lowers tension by 3.
+
+| Drop | Location | Local source |
+|---|---|---|
+| Cradle | Twelve Towers | Pell |
+| Sandglass | The Lettered Coast | Gannet |
+| Hot lunch | The Ninth Borough | Hob |
+| Clay dog | Free City of Lorn | Ibis |
+| Child’s chair | The Velvet Border | Vetch |
+| Birdbath | The Last Court | Foxglove |
+
+Meet sources locally or recruit by post with lower trust. You can copy a file yourself in each district. This raises suspicion and noise. Sweep for observers to clear noise. Recover local memories to fit in the Changing Rooms. A fitted district counts as friendly for your own fieldwork.
+
+## Patrols and trust
+
+Check the forecast after assigning everyone. Danger comes from patrols, repeating a tactic they anticipate, noise of 3 or higher, a blockade and doubles in the team. Unknown doubles can make the forecast wrong.
+
+- At 1 danger the operative gains extra strain and makes noise. At 2 they are arrested. An escort cancels two dangers. A decoy distracts one hunter, but they learn the trick for the next watch. Escorts and decoys are safe.
+- At 3 strain let a source rest through a watch or share bread at the baths. A watch with no orders also reduces tension by 2. Starting at 9 tension brings a blockade and costs up to two office files.
+- Pay bail, send a rescue team to the captor’s territory or patrol, or sacrifice a cover’s credibility to substitute a prisoner. An unexplained second pay packet merits an audit.
+- Canvass to change control. Helping a source’s own side raises trust. Displacing it lowers trust. Each patrol can strengthen its side and search the oldest letter out of a drop before new copies arrive.
+
+At 4 standing accept rank from a service. At 6 standing and three districts secure its permanent charter. You can serve all three powers. If shut out, get a visitor’s ticket or wear the matching identity.
+
+## Borrowed lives
+
+Read the former tenant’s letters before going out among friends. Recognition opens a daily allowance and helps during Dory’s case. Suspicion caps at 5. Rinse the life to clear it, losing recognition and your fitted memory.
+
+Use **Locate dead drops** at the counter to suspend or resume spy actions in public places. No faction advances while you are away unless a watch is already underway.
+
+## Connections
+
+The inquiry in [The court of small forfeits](heist.md) or Counsel’s black silk from [The little door](bar.md) can free captives. A quiet robbery, admission to the bar and several later decisions open alternate routes in Dory’s case.
+
+## Spoilers
+
+### From the wet envelope to the wires
+
+The culprit varies. Match the warrant’s bath name with the runner’s window height, or match the mark on the seal to a source’s trade. Read the candidate hints before accusing anyone.
+
+The ballroom saves discoveries between visits. From the orchestra you can reach either the nursery or linen hall in one step. Study, listen and leave through a window. Repeat for each story. Seizing one traps that person forever. Catch the fourth tune before taking the key.
+
+On the wires the buttons already include the gust and watchers. With three intact dancers on a first attempt, alternate between the washing line and bell wire, starting on the washing line. Spare cloth prevents one lost pane per wrap. Starting over changes the hazards.
+
+### Whose promise?
+
+Each delegation can sign in exchange for its price. To demand terms instead, bring enough standing, territory, matching files or a charter. Notice before force, the divided last breath and the right to down tools give leverage over White, Saffron and Pots respectively.
+
+Three signatures earn the Blue coat of safe conduct for free runners. With a district charter too, you can make the promise public. Two intact dancers can share the room. Otherwise leave Ben there or permanently give up your current cover.
+
+Recover all six district memories and listen at the table. The fourth tune or Kett’s restored voice lets you sing the guest home. Giving her a separate room also earns the ripe black cherry, which clears suspicion once per watch without losing recognition.
