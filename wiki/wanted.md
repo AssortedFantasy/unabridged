@@ -51,7 +51,7 @@ Sworn prisoners travel openly. Deliver them at the issuing seat or the Last Cour
 - Selling stolen human attributes in [The court of small forfeits](heist.md) can leave old complaints on file. Allies from Rook Row help carry freight, evade scrutiny, argue your case or improve prices. A noisy robbery can open a fresh writ.
 - [A Common Air](spy.md) can supply charters, escorts and allies. Private copies can draw warrants if you lack the controlling service’s charter. Some choices about people in your care are remembered too.
 - Precedents, admission and counsel’s silk from [The little door](bar.md) help in your own defence. Notice before force gives two extra hours on a fresh complaint.
-- Select a writ and surrender at [The Hundredweight](gaol.md). Work the stated hours and claim release with the roll active. A Year of good conduct covers another case. Prison escapes and assistance can bring their own writs. A Visitor’s duplicate covers one inspection.
+- Select a writ and surrender at [The Hundredweight](gaol.md). Work the stated hours and claim release. Even if you suspend the roll during service, the receipt discharges that case. A Year of good conduct covers another case. Fresh escapes and assistance can bring further writs, including on reopening the roll. A Visitor’s duplicate covers one inspection.
 
 ## Spoilers
 

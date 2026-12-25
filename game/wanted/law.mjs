@@ -128,7 +128,8 @@ const applies=(c,key)=>{
   if(key==='gaol:rescue')return Object.values(c.state.flags.gaol?.claims||{}).some(Boolean)
   return true
 }
-export const oldCases=c=>entries.filter(([k])=>!c.f.history[k]&&c.done(k)&&applies(c,k))
+const filing=(c,k)=>k==='gaol:escape'?c.state.flags.gaol?.breaks||1:k==='gaol:rescue'?c.state.flags.gaol?.aided||1:1
+export const oldCases=c=>entries.filter(([k])=>c.done(k)&&Number(c.f.history[k]||0)<filing(c,k)&&applies(c,k))
 export function issue(c,i,title,severity=1,site=hub(c),source='',person='',testimony=''){
   const f=c.f,w=wards[i]
   risk(f,i,1)
@@ -149,7 +150,7 @@ export function issue(c,i,title,severity=1,site=hub(c),source='',person='',testi
 export function ingest(c){
   for(const x of [...c.f.cases])if(x.source.startsWith('gaol:')&&!applies(c,x.source))close(c,x,'The prison withdraws its complaint.')
   for(const [k,i,title,n,site,person,text] of oldCases(c)){
-    c.f.history[k]=true
+    c.f.history[k]=filing(c,k)
     issue(c,i,title,n,site,k,person,text)
   }
 }
@@ -161,18 +162,17 @@ export function close(c,x,desc){
   if(f.page)open(f,'cases')
   c.log(desc+' The clerk crosses off “'+x.title+'”.')
 }
+export function receipt(c,prev){
+  const id=prev.flags.gaol?.writ,served=id&&get(c.f,id)
+  if(served)close(c,served,'The receipt is as good as payment in full.')
+}
 export function external(c,a,prev){
-  const f=c.f,k=a.id
+  const k=a.id
   if((c.state.flags.heist?.reports||0)>(prev.flags.heist?.reports||0)){
     issue(c,0,'Breaking and entering',1,'market')
   }
   if(k.startsWith('gaol:')||k.startsWith('spy:')||k.startsWith('heist:')){
-    if(k.startsWith('gaol:')&&c.state.flags.gaol?.hot&&!prev.flags.gaol?.hot)delete f.history['gaol:escape']
     ingest(c)
-    if(k==='gaol:release'){
-      const served=get(f,prev.flags.gaol?.writ)
-      if(served&&prev.flags.gaol?.writ)close(c,served,'The receipt is as good as payment in full.')
-    }
 
     if(/^spy:copy\d+$/.test(k)&&ward(prev.at)>=0){
       const r=ward(prev.at)

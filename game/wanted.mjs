@@ -5,14 +5,14 @@
 // :coach and one of :owner/:steward/:auditor. No cross-module state writes.
 // To recognise a past act, add an entry in wanted/law.mjs and trigger ingest
 // there on relevant new actions. The watch checks only mapped public arrivals.
-import {initial,here,hub,ward,place,wards,oldCases,ingest,external,selected,beat,reward,risk,weight,cargo,tab,open,offer} from './wanted/law.mjs'
+import {initial,here,hub,ward,place,wards,oldCases,ingest,external,receipt,selected,beat,reward,risk,weight,cargo,tab,open,offer} from './wanted/law.mjs'
 import {forecast,explain,modify,cross,cover,checkScene} from './wanted/watch.mjs'
 import {writs,caseScene} from './wanted/bench.mjs'
 import {freight,freightScene,arrive} from './wanted/freight.mjs'
 import {hunt,huntScene,lead,lose} from './wanted/hunt.mjs'
 import {ring,ringScene,payroll} from './wanted/ring.mjs'
 import {police,patrolScene} from './wanted/patrol.mjs'
-import {redirect,redirectScene,leadDouble,timeDouble,doubleAfter} from './wanted/double.mjs'
+import {redirect,redirectScene,leadDouble,timeDouble,doubleAfter,freed} from './wanted/double.mjs'
 import {items} from './wanted/items.mjs'
 import tests from './wanted/tests.mjs'
 const title='The Hue and Cry'
@@ -31,8 +31,9 @@ const start=(c,add)=>{
     const returning=f.started
     f.active=true;f.started=true;open(f)
     c.log(returning?'The clerk finds the piece of string in the book and opens it to your name.':'The women at the door are passing a hat. They are buying up one warrant on a son of the street. “About fourpence a day,” says the eldest, “unless he’s been very busy.”')
-    if(returning)cross(c,hub(c))
     ingest(c)
+    freed(c)
+    if(returning)cross(c,hub(c))
   })
 }
 function pause(c,add){
@@ -125,6 +126,8 @@ function tick(c,from,to){
 }
 function after(c,a,before){
   const f=c.f
+  // A sentence already being served still earns its receipt during suspension.
+  if(a.id==='gaol:release'&&before.flags.gaol?.writ){receipt(c,before);freed(c)}
   if(!f.active||!before.flags.wanted.active)return
   if(f.chase&&(before.at!==c.at||a.hours||f.page!=='hunt'))lose(c)
   external(c,a,before);doubleAfter(c,a,before)

@@ -28,7 +28,7 @@ To leave alone, close any menu and look under **Release**. You can always reques
 ## Connections
 
 - Under **Make, trade and plan**, commission wearable equipment or split outside materials with an appraisal up to 12 coin. Heart, Craft, Guile and Lore can waive the fees. Wear a Drawplate file for service doors. Stealth 2 from Turnkey boots avoids patrol notice.
-- If you opt into [The Hue and Cry](wanted.md), select a case there and serve it at the bridge. Claim release to discharge that writ and collect a Year of good conduct. Offer the voucher against a different charge. Visitor’s duplicates from the workshop cover inspections.
+- If you opt into [The Hue and Cry](wanted.md), select a case there and serve it at the bridge. Claim release to discharge that writ and collect a Year of good conduct, even if you suspended the roll during service. Offer the voucher against a different charge. Visitor’s duplicates from the workshop cover inspections.
 
 - Admission to [the bar](bar.md) helps with sureties and entry. A charter there, a union at [the silk works](silk.md) and an inquiry into [small forfeits](heist.md) each add one finding.
 - Three seals from [the war of the unpaid dead](host.md), a Spare breath from [The ninth bowl](after.md), and the Latch of Hare’s End from [the wedding](hall.md) offer shortcuts. You keep them.

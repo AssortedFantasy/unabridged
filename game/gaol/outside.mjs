@@ -50,9 +50,10 @@ function outer(c,add){
     })
   }
   if(!f.bellFree){
-    act('convict',c.done('heist:sold')?'Plead to handling stolen goods':'Take a potter’s place in irons',{
+    const sold=['heist:sold0','heist:sold1','heist:sold2'].some(k=>c.done(k))
+    act('convict',sold?'Plead to handling stolen goods':'Take a potter’s place in irons',{
       hours:0,hint:'Twelve hours of service or find a way out. You keep your pack. Release on bond always available.'},()=>{
-      c.log(c.done('heist:sold')?'The bailiff shows you a page of evidence with no name on it. The goods are quite familiar. You fill in the blank.':'At the road end a family are trying to get the bands round a little old man’s wrists. He has outlived the date of his own recognisance. The bailiff will take a name, any name, so long as he can feed it into the machine.')
+      c.log(sold?'The bailiff shows you a page of evidence with no name on it. The goods are quite familiar. You fill in the blank.':'At the road end a family are trying to get the bands round a little old man’s wrists. He has outlived the date of his own recognisance. The bailiff will take a name, any name, so long as he can feed it into the machine.')
       start(c,'bond')
     })
   }
@@ -116,7 +117,7 @@ export function outside(c,add){
 export function fallback(c,add){
   const f=c.f,act=offer(c,add,'Release')
   const service=f.mode==='bond',spy=f.mode==='spy'
-  if(service&&!f.term)act('release','Claim your release',{hours:0,hint:'Clear your warrant. Go alone to the bridge.'},()=>{
+  if(service&&!f.term)act('release','Claim your release',{hours:0,hint:(f.writ?'Discharge the writ you served. ':'')+'Take a Year of good conduct and go alone to the bridge.'},()=>{
     f.crew=[]
     c.give('gaolPay')
     exit(c,'release','Voss gives you an iron pin and an inch of yellow cord. Mark of a debt honoured. Every joint in your body aches where the iron used to sit.')

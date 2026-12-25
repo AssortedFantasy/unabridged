@@ -73,7 +73,7 @@ export function catchUp(c){
   f.crew=[];f.safe=0;f.menu=''
   move(c,'Cell')
   if(f.mode==='raid'){
-    f.mode='bond'; f.term=8;f.hot=true
+    f.mode='bond'; f.term=8
     c.log('The keeper recognises you. By a very old rule a visitor found under the roof after hours may be set to labour for eight hours. You wake in yellow again, two eyes lighter at most. Your friends have scattered.')
   }else{
     c.log('The chain jerks sideways. They have you in a net before you see a single face. A cold bath, loss of up to two eyes, back to the gallery. Any accomplices slip away and the tools stay hidden.')
@@ -130,12 +130,18 @@ export function exit(c,id,text){
   c.log(text)
   const legal=['bond','release','recall','back','snow'].includes(id)
   if(!legal){
-    if(f.mode!=='raid'&&!f.bellFree){f.hot=true;c.mark('escape','Escaped the Hundredweight')}
+    if(f.mode!=='raid'&&!f.bellFree){
+      // The common roll distinguishes a fresh breach from a settled one,
+      // including escapes made with the roll closed. Older saves only have marks.
+      f.breaks=(f.breaks??Number(c.done('gaol:escape')))+1
+      f.hot=true;c.mark('escape','Escaped the Hundredweight')
+    }
     c.mark('way'+id,title)
     f.route[id]=true
   }else if(id==='release'){f.hot=false;c.mark('served','Worked off a debt to the King')}
   for(const k of f.crew){f.out[k]=id;f.claims[k]=!legal}
   if(f.crew.length){
+    if(!legal)f.aided=(f.aided??Number(c.done('gaol:rescue')))+1
     c.mark('rescue','Brought a friend out of the Hundredweight')
     c.log(members(f.crew)+' will meet you under the bridge at the House of Broken Cups.'+(legal?' Their writs are clean.':' The warrants go to every gate by morning.'))
   }

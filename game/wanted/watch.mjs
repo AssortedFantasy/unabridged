@@ -37,7 +37,6 @@ export function modify(c){
   return a=>{
     let extra=''
     if(busy&&a.id.startsWith('go:'))extra=explain(forecast(c,a.id.slice(3),a.hours))
-    else if(a.id==='gaol:surrender')extra='Case clears on claim of release while the roll is active.'
     else if(a.id==='heist:sell'||a.id==='heist:crown'||a.id==='heist:cut'||a.id==='spy:turn'||/^spy:copy\d+$/.test(a.id))extra='May open a writ in The Hue and Cry.'
     if(extra)a.hint=[a.hint,extra].filter(Boolean).join(' · ')
   }

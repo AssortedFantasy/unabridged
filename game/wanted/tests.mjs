@@ -5,6 +5,8 @@ const payroll='@market !buy:wood !buy:oil viewhome viewstreet brigade viewcrew r
 const chase='viewhunt hunt0 @market viewhome viewhunt waitfor run pace0 pace1 pace2 pace3 handcuff'
 const first='hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell'.split(' ').map(k=>'heist:'+k)
 const falseName='!path:past !path:pastcell @market !disgrace:openhere !disgrace:alias !disgrace:pastwidow !disgrace:scribe viewhome viewstreet threat viewhome viewcases writ1 viewalias blamemarket'
+const laundry='@market @quay @free @court @gaolSteps !gaol:spy !gaol:inside !gaol:corrupt !gaol:silver !gaol:hide !gaol:inside !gaol:import !gaol:spoon !gaol:close !gaol:toWash !gaol:cut !gaol:cart'
+const escapeAgain=' @court @gaolSteps !gaol:spy !gaol:toWash !gaol:inside !gaol:corrupt !gaol:silver !gaol:silver !gaol:silver !gaol:hide !gaol:close !gaol:cart'
 export default [
   test('frozen face',falseName+' viewhome pause !rest !rest sign',c=>!!c.f.cast&&c.f.now<c.f.cast.until),
   test('fleeing rival',falseName+' !rest !rest spend @green @market viewhome viewcases sellname',c=>!c.f.rival&&c.f.cases.length===0),
@@ -20,6 +22,8 @@ export default [
   test('sealed letter','@market @quay @free @spire @spyWash !spy:bell @spire !spy:copy0',c=>c.f.cases[0]?.ward===5),
   test('trial','viewstreet dip viewhome viewcases writ1 inspect question brief plead',c=>c.done('wanted:acquitted')),
   test('sentence','viewstreet dip @market @quay @free @court @gaolSteps !gaol:surrender !gaol:piece !gaol:piece !gaol:release',c=>c.has('gaolPay')&&!c.f.cases.length),
+  test('receipt while suspended','viewstreet dip @market @quay @free @court @gaolSteps !gaol:surrender pause !gaol:piece !gaol:piece !gaol:release @court sign',c=>c.has('gaolPay')&&!c.f.cases.length&&c.f.closed===1),
+  test('second and third escape',laundry+escapeAgain+' viewhome pause'+escapeAgain+' sign',c=>c.f.cases.length===1&&c.f.cases[0].severity===4),
   test('payroll',payroll+' share',c=>c.done('wanted:steward')),
   test('purchase',payroll+' take',c=>c.done('wanted:owner')),
   test('refuge','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor protect @vine viewhome viewhouses lease viewhome viewhunt settle',c=>c.f.outcomes[0]==='shelter'),
