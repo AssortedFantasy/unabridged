@@ -233,6 +233,26 @@ const troubles={
     ]
   },
 }
+// A player who went to the Seed before hearing the wedding petition can
+// now call the keeper herself. Don't stage the old wedding to a ghost.
+function petition(f){
+  const d=troubles[f.dispute]
+  if(f.dispute==='theft'&&f.woman)return {
+    ...d,
+    issue:'Oss has a silver ring on the table. He wants Rem to marry him in the tower tonight. “She agreed,” he says. “When?” asks Rem. “In the light. I held out my hand and she put a ring in it.” Rem examines the ring. “That is a washer out of a lamp.” Through the cabin window you can see the keeper pegging out her washing.',
+    choices:[
+      ['ask','Call her on the beam','Oss and Rem can ask her together.',{},['oss','rem'],'“Did I what?” She has a peg in her mouth. “No, that was to keep the stove from smoking. I’ll have to think about the other thing.” She takes down a sheet and begins to fold it, very carefully, all by herself.'],
+      ['stop','Fit the washer in the stove','Recover 4 heat. Oss loses two trust.',{},['rem','-oss','-oss'],'The stove burns clear. Oss does not speak to you for the rest of the meal. As you clear the table he asks for a clean sheet of paper and a pencil.'],
+    ],
+  }
+  if(f.dispute==='case'&&f.woman)return {...d,issue:'The keeper walks into the mess and hangs her wet coat over the clay bird. “I had a speech ready. I put it in there.” She looks at Oss. “I’ll have the house. The one with the quince tree. I want to be able to look up and see you working through the window. I want Sundays to myself.”'}
+  if(f.dispute==='name'&&f.nurse)return {
+    ...d,
+    issue:d.issue.replace('the baby in the tower','the baby'),
+    choices:d.choices.map(row=>row[0]!=='baby'?row:[...row.slice(0,5),f.people?'Rem writes the name on a spoon and sends it through the kitchen window. It comes back with two new teeth marks on the handle.':'In her basket by the stove the baby sleeps with a fist round the name. Rem stands guard with a spoon in case it gets swallowed.']),
+  }
+  return d
+}
 export function callMeeting(c){
   const f=c.f
   if(f.dispute)return
@@ -246,18 +266,25 @@ export function callMeeting(c){
   }
 }
 const voters=f=>awake(f).filter(k=>friend(f,k))
+function ashore(c){
+  c.f.shadowOnly=false
+  trust(c.f,'noll',2)
+  c.mark('ashore','Two shadows on the quay')
+}
 const outlook=f=>[
   'Ready to sign: '+(voters(f).map(name).join(', ')||'no one yet')+'. Earn trust in the bunks.',
   f.launch?'The packet runs again.':'For an early sailing: restore the lifeboat, find a channel, win two votes. At dawn the ferry needs only an awake crew.',
   f.station?'The new station has a permanent watch.':'For a station charter: survive till dawn, open the tower and tune two stars. Three signatures needed.',
 ].join(' ')
 function table(c,add){
-  const f=c.f,d=troubles[f.dispute]
+  const f=c.f,d=petition(f)
   if(d){
-    add('hear','Hear the petition',{group:'Mess meeting',hours:0},()=>{f.heard=true;c.log(d.issue)})
+    const sleepers=d.people.filter(k=>!ready(f,k)).map(name)
+    const hold=sleepers.length?'Thaw '+sleepers.join(' and ')+' first':''
+    add('hear','Hear the petition',{group:'Mess meeting',hours:0,disabled:hold},()=>{f.heard=true;c.log(d.issue)})
     if(f.heard) for(const [id,label,hint,cost,changes,text] of d.choices) {
       const disabled=id==='chart'&&!f.soundings?'Find the sounding book':id==='admit'&&!f.crew.noll.secret?'Ask Noll about the blank line':needs(f,cost)
-      add('vote'+id,label,{group:'Mess meeting',hint,disabled},()=>{
+      add('vote'+id,label,{group:'Mess meeting',hint,disabled:hold||disabled},()=>{
         spend(f,cost)
         for(const v of changes) v.startsWith('-')?trust(f,v.slice(1),-1):trust(f,v)
         f.drama.push(f.dispute);f[f.dispute+'Choice']=id;f.dispute='';f.heard=false
@@ -289,8 +316,13 @@ function table(c,add){
     f.station=true;c.mark('station','Put a light at the end of the world');c.give('winterSeal')
     c.log('A brass plate goes over the door. DISTRESSED TRAVELLERS PLEASE RING. You hear it almost at once. Three people on snowshoes with the most extraordinary long ears want to know the year. When you tell them, they look at one another and burst out laughing. “He said it would take us longer.”')
   })
-  if(f.launch&&f.letter&&!f.reunion)add('land','Meet the family on the dock',{group:'Relief'},()=>{
-    f.reunion=true;c.mark('family','The full manifest');c.give('coin',8)
+  if(f.launch&&f.letter&&!f.reunion)add('land','Meet the family on the dock',{group:'Relief',hint:f.people?'The landing party is coming ashore.':'Meet by lamplight. You can still bring Leven home from the Open Gulf.'},()=>{
+    f.reunion=true;f.shadowOnly=!f.people;c.mark('family','The full manifest');c.give('coin',8)
+    if(f.people)ashore(c)
     c.log((f.people?'A woman with her father’s nose climbs down out of the boat. Noll waits to be introduced. Leven puts him over her shoulder and carries him three times round the quay.':'Noll has borrowed a white wall. He holds the letter up to the lamp. His daughter’s shadow comes out on the wall and embraces his. She has to bend down a little.')+'\n\nBell’s brother has sent five thistle spoons on a string. She stands at the gate with her arms full of children trying to find the right end to start from.')
+  })
+  if(f.shadowOnly&&f.people)add('land','Bring Noll down to the quay',{group:'Relief',hint:'Leven has come through the ice in person.'},()=>{
+    ashore(c)
+    c.log('Noll has gone back for the lamp. He sets it on the quay and holds up the letter as before. A pair of wet feet in stockings comes into the light.\n\n“'+(f.note?'Got your drawing':'You never wrote back')+',” Leven says.\n\nHe puts out one finger and touches the darn on her big toe. Then she has him over her shoulder and is carrying him round the quay. Behind them their shadows keep pace all the way to the steps.')
   })
 }

@@ -7,8 +7,14 @@ const mirror=[circuit,Array.from({length:3},(_,i)=>c=>'winter:shutter'+c.f.patte
 const stoke=c=>c.f.heat<20?'winter:stoke':'winter:line'
 const kitchen=[mirror,w('pagehearth'),stoke,stoke,stoke,w('pagestars starred send send letter note starmill send send pagehearth'),stoke,stoke,stoke,w('pagestars roof first')]
 const keeper=[kitchen,w('pagehearth'),stoke,stoke,stoke,w('pageice loadgrub loadgrub inviteoss toGarden crop toTower keeper wick woman nurse toCamp')]
+const station=[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')]
+const tagged=[dock,w('pantry pageice loadgrub loadblocks toYard bone rope leave')]
 export const tests=[
-  {name:'Open the new station',steps:[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')],check:c=>c.done('winter:station')&&c.done('winter:family')&&c.has('winterSeal')},
+  {name:'Open the new station',steps:station,check:c=>c.done('winter:station')&&c.done('winter:family')&&c.has('winterSeal')&&c.f.shadowOnly},
+  {name:'A living keeper can speak for herself',steps:[station,w('back hear votechart hear voteno hear voteask hear votetree hear votebaby')],check:c=>c.f.theftChoice==='ask'&&c.f.caseChoice==='tree'&&c.f.nameChoice==='baby'},
+  {name:'Bring Leven home after the shadows meet',steps:[station,w('back pageice pack6 toYard toGulf landing rope pagetable land')],check:c=>c.done('winter:ashore')&&!c.f.shadowOnly},
+  {name:'Rescue line and a choice of cargo',steps:[tagged,w('back stoke pageice loadgrub loadgrub toYard fetchblocks')],check:c=>c.f.bag.blocks===4&&c.f.stashes.winterYard.grub===1&&c.f.stashes.winterYard.blocks===1},
+  {name:'Hear the captain after thawing him',steps:[dock,w('coal pagecrew seenoll talk pagehearth'),'rest','rest',w('pagetable hear pagecrew seenoll sleep pagehearth stoke pagecrew seenoll wake pagetable votestand')],check:c=>c.f.chartChoice==='stand'&&c.f.restored===1},
   {name:'Meet yourself at the wreck',steps:kitchen,check:c=>c.has('winterSun')&&c.has('winterReceipt')},
   {name:'Return the keeper and the baby',steps:[keeper,w('stoke pageice pack6 toYard toGulf landing')],check:c=>c.done('winter:landing')&&c.done('winter:woman')},
   {name:'Down to the last serving',steps:[night,w('pagetable launch leave packet')],check:c=>c.done('winter:unbroken')&&c.at==='coast'&&c.has('winterPin')},

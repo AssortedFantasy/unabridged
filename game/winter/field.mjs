@@ -24,17 +24,27 @@ const graph=[
   ['Gulf','Camp',1,'A little sled ferry runs up and down the old channel, drawn by a sail the size of a bedsheet.','lane'],
 ]
 const goods={blocks:'blocks',scrap:'scrap',grub:'food',canvas:'sailcloth'}
-const size=f=>6+Number(f.runner)*5+Number(f.dogs)*3+Number(Boolean(f.mate))*2
+const capacity=(f,mate)=>6+Number(f.runner)*5+Number(f.dogs)*3+Number(Boolean(mate))*2
+const size=f=>capacity(f,f.mate)
 const count=(f,k)=>f.bag[k]||0
 const empty=f=>Math.max(0,size(f)-load(f))
 const take=(f,k,n=1)=>{f.bag[k]=count(f,k)-n}
 const fill=(f,k,n)=>{const m=Math.min(n,empty(f));f.bag[k]=count(f,k)+m;return m}
 const loadText=bag=>Object.entries(bag).filter(([,v])=>v>0).map(([k,n])=>n+' '+goods[k]).join(', ')
 const total=bag=>Object.values(bag).reduce((a,b)=>a+b,0)
+export function cacheText(c){
+  const caches=Object.entries(c.f.stashes).filter(([,bag])=>total(bag)>0)
+  return caches.length?'Tagged stores · '+caches.map(([at,bag])=>c.place(at).name+' ('+loadText(bag)+')').join(' · ')+'.':''
+}
 const MAX=22
 export const fieldText=c=>{
   const f=c.f
-  if(c.at==='winterCamp')return 'Packed '+f.packing+' heat on departure. '+(f.escort?name(f.escort)+' will come.':'Travelling alone.')+' Warmth 2 saves one per crossing. Take food for the dogs. Sight from the summit above the Garden and at open water beyond the Yard.'
+  if(c.at==='winterCamp')return [
+    'Draw '+f.packing+' heat on departure. '+(f.escort?name(f.escort)+' will come.':'Travelling alone.')+' Warmth 2 saves one per crossing.'+(f.dogs?'':' Take food for the dogs.'),
+    'Packed '+load(f)+'/6 · '+(loadText(f.bag)||'empty')+' · capacity on ice '+capacity(f,f.escort)+'.',
+    cacheText(c),
+    f.tuned.length<3?'Sight from the summit above the Garden and at open water beyond the Yard.':'',
+  ].filter(Boolean).join('\n')
   const cache=f.stashes[c.at]
   return watchText(f)+'\nSledge '+load(f)+'/'+size(f)+' · '+(loadText(f.bag)||'empty')+' · '+f.warmth+'/'+MAX+' warmth'+(f.mate?' · '+name(f.mate):'')+(f.dogs?' · six dogs':'')+(cache&&total(cache)?'\nOn the ice: '+loadText(cache):'')+'\nAt camp: '+f.heat+' heat, '+f.blocks+' blocks, '+f.grub+' food.'+(f.line&&c.at==='winterGulf'?'\n'+lineText(f.line):'')
 }
@@ -111,10 +121,16 @@ function trail(c,add){
     })
   }
   const s=f.stashes[c.at]
-  if(s&&total(s)&&empty(f)>0)add('fetch','Recover cached stores',{group,hours:0},()=>{
+  if(s&&total(s))add('fetch','Recover cached stores',{group,hours:0,disabled:empty(f)?'':'Sledge full',hint:'Take up to '+empty(f)+' goods. The rest stay here.'},()=>{
     for(const [k,n] of Object.entries(s))s[k]-=fill(f,k,n)
     c.log('The tags lead you straight to the cache. On board: '+loadText(f.bag)+'.')
   })
+  if(s&&empty(f)&&total(s)>empty(f)&&Object.values(s).filter(Boolean).length>1){
+    for(const [k,n] of Object.entries(s))if(n)add('fetch'+k,'Recover only '+goods[k]+' · '+Math.min(n,empty(f)),{group:'Tagged stores',hours:0},()=>{
+      s[k]-=fill(f,k,n)
+      c.log('You lash the bundle to the runners. On board: '+loadText(f.bag)+'.')
+    })
+  }
   if(load(f))add('cache','Cache the whole load',{group,hours:0,hint:'Leave the goods here until you need them.'},()=>{
     const s=f.stashes[c.at]??={}
     for(const [k,n] of Object.entries(f.bag))s[k]=(s[k]||0)+n
@@ -213,10 +229,12 @@ function tower(c,add){
   }
   if(f.beam&&!f.nurse)add('nurse','Take the baby to the ship',{hint:'Requires two food on the sledge.',disabled:count(f,'grub')<2?'Pack two food':''},()=>{
     take(f,'grub',2);f.nurse=true;trust(f,'bell')
+    if(f.dispute==='name')f.heard=false
     c.log('On the third spoonful the baby wakes. By the fourth she has decided what she thinks of bell roots. You send her straight down the beam in her basket. The cry comes back to you a moment later from camp.')
   })
   if(f.beam&&f.sparkKey&&!f.woman&&c.has('winterFlame'))add('woman','Pour in the keeper’s last minute',{hours:2,hint:'Use the travelling flame.'},()=>{
     f.woman=true;c.take('winterFlame');c.mark('woman','Returned a keeper to her post')
+    if(['theft','case'].includes(f.dispute))f.heard=false
     c.log('The trick is to get the last drop of flame in before the first drop knows it’s home. The keeper leans back on her stool. “I left the gas on,” she says in horror. Then she sees the date. For a long time she watches the light go round.')
     trust(f,'oss',2)
   })
@@ -258,6 +276,7 @@ function gulf(c,add){
   })
   if(f.letter&&!f.people&&f.nurse)add('landing','Bring the basket to the gulf',{hours:2},()=>{
     f.people=7;c.mark('landing','Seven of seventeen')
+    if(f.dispute==='name')f.heard=false
     c.log('The baby’s first cry brings a woman running through the underside of the ice. She stops with her feet against yours and her hands out. The ice goes clear as air and the next thing you know you are standing knee deep in a warm kitchen passing the baby to her mother. Six people follow her up. Ten send letters. Leven wants very much to see the sea again.')
   })
 }

@@ -1,12 +1,13 @@
 // frost → winterJetty. Camp time pauses outside winter locations.
 // winter:day (24 watches), :unbroken (no sleepers), :night / :ferry (packet),
 // :station (permanent crew), :beam, :woman, :letter, :landing, :family,
+// :ashore (Leven physically home, possibly after a first meeting by lamplight),
 // :wood, :team, :breath, :spring, :three, :mill, :pupils and :first.
 // Exported goods below. Only winterFlame is a quest key. Crag's returned
 // mountaineers spend less warmth on the Tooth, surveyors solve star angles.
 import {activePlace,start,settled,watch,addHeat,win} from './winter/base.mjs'
 import {menu,campText,callMeeting} from './winter/hearth.mjs'
-import {places,field,fieldText} from './winter/field.mjs'
+import {places,field,fieldText,cacheText} from './winter/field.mjs'
 import {observe,sky,skyText,relay} from './winter/sky.mjs'
 import {tests} from './winter/tests.mjs'
 
@@ -86,9 +87,21 @@ export default {
   journal(c){
     const f=c.f
     if(!f.started)return
-    if(!settled(f))return 'The Oatcake · '+(win(f)?'Dawn. Thaw all hands for the ferry.':(24-f.watch)+' watches to sunrise. Hold out or repair the lifeboat and find a channel.')+(activePlace(c.at)?'':' Return from the Herring Stairs at the Pale Reach. The clock is stopped.')
-    if(!f.first)return 'Rebuild the horizon glass at the Oatcake. Take three sights each from Split Tooth and the Open Gulf, then aim at the three stars.'
-    if(f.letter&&!f.reunion)return 'Bring home the packet and meet the family at the mess table.'
+    const leads=[]
+    if(!settled(f))leads.push('The Oatcake · '+(win(f)?'Dawn. Thaw all hands for the ferry.':(24-f.watch)+' watches to sunrise. Hold out or repair the lifeboat and find a channel.')+(activePlace(c.at)?'':' Return from the Herring Stairs at the Pale Reach. The clock is stopped.'))
+    else if(!f.first){
+      if(!f.scope)leads.push('Build the horizon glass at the Oatcake workshop.')
+      else if(f.tuned.length<3){
+        const missing=['tooth','gulf'].map((site,i)=>[3-Object.values(f.sightings).filter(x=>x[site]).length,['Split Tooth','the Open Gulf'][i]])
+        const stops=missing.filter(([n])=>n).map(([n,at])=>n+' at '+at)
+        leads.push(stops.length?'Sights still needed · '+stops.join(', ')+'.':'Aim at the remaining stars in the Oatcake observatory.')
+      }else leads.push(f.fourth?'Light the beam over the wreck.':f.shone<12?'Send heat for the fourth line · '+f.shone+'/12.':'Open the fourth line in the observatory.')
+    }
+    if(f.letter){
+      if(!f.people)leads.push(f.nurse?'Take the baby to the Open Gulf.':f.beam?'Take two food to the Wick House for the baby.':'Restore the lamp at the Wick House to bring the baby home.')
+      if(!f.reunion||f.people&&f.shadowOnly)leads.push(f.launch?'Meet the family at the mess table.':'Open the packet route to meet the family.')
+    }
+    return [...leads,cacheText(c)].filter(Boolean).join(' ')
   },
   actions(c,add){
     const f=c.f

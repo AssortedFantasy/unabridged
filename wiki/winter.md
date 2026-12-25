@@ -11,13 +11,13 @@ At each watch change the crew work, the camp pays heat against the weather, and 
 - **Stove & stores** lets you fish, salvage and stoke immediately. Set a high target before an expedition. A tight damper burns hotter, but sweep it before the third automatic block costs you three heat.
 - **Workshop** lets you bank snow against the hull for free. The tide trap protects the catch in gales. The quilt saves another heat per watch. Strip ribs early for scrap and sailcloth before the woodcutters use them up.
 - **Watch bill** shows who will rest. Hands work three shifts, then sit one out. Stagger breaks with bunk duty. Select a name for jobs, stories and treatment. The first story adds trust, twice as much with heart 3. At −2 a hand strikes. Share dinner, or use a high stove and quilt while they sleep. Wake a sleeper for six heat and two food, less with firebricks or an herb.
-- **Mess meeting** handles petitions, relief and charters. Hear the petition to open choices. You can delay a vote while gathering evidence.
+- **Mess meeting** handles petitions, relief and charters. Hear the petition to open choices. You can delay a vote while gathering evidence. If a speaker falls into amber sleep, thaw them on the watch bill to resume the hearing.
 
 ### Sledge travel
 
-On the Sledge party screen, choose how much heat to draw when leaving. Pack a block for four extra warmth and food for the dogs. Companions leave their jobs while away. Bell adds three warmth, Noll guides through winds, Rem sees through clouds and Oss saves materials. Warmth gear of at least two or the sealskin coat helps every crossing. Mark both ends of a route to cut the cost.
+On the Sledge party screen, choose how much heat to draw when leaving. You can pack six supplies at camp, up to three of any kind. Extra capacity from runners, dogs and a companion is for finds on the ice. Pack a block for four extra warmth and food for the dogs. Companions leave their jobs while away. Bell adds three warmth, Noll guides through winds, Rem sees through clouds and Oss saves materials. Warmth gear of at least two or the sealskin coat helps every crossing. Mark both ends of a route to cut the cost.
 
-The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. If stranded, follow the rescue line from anywhere. Your load stays where you left it. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
+The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. If stranded, follow the rescue line from anywhere. Your load stays where you left it. Find tagged stores in your journal or on the Sledge party screen. If a mixed cache won’t fit, choose which goods to recover first. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
 
 ### Observations
 
@@ -39,7 +39,7 @@ Find the sounding book on Split Tooth before the chart hearing, or amend the rec
 
 ### The other fires
 
-- **Red Ladle, 11.** Send two coals, or one after feeding the visitors at the meeting. Open the letter and write back. At the tower restore the lamp with four warmth and a scrap or Oss. Pack two servings for the baby. Take the baby to the Gulf for a landing, then meet the family at the mess table after opening the packet route.
+- **Red Ladle, 11.** Send two coals, or one after feeding the visitors at the meeting. Open the letter and write back. At the tower restore the lamp with four warmth and a scrap or Oss. Pack two servings for the baby. Take the baby to the Gulf for a landing, then meet the family at the mess table after opening the packet route. If Noll already met his daughter by lamplight, bring him back to the quay after the landing for a second meeting in person.
 - **The Mill, 4.** From the original settings advance the first vane twice and the third three times. Rem can now teach the children if she trusts you. Their moth scale opens a flight to the Blue Stair.
-- **Buried Seed, 8.** Copy the three shutters shown in the memory. Carry the travelling flame to the restored tower. Return to the Seed for the origin of the lamps.
+- **Buried Seed, 8.** Copy the three shutters shown in the memory. Carry the travelling flame to the restored tower. If you leave the wedding petition open until then, hear it again and call the keeper herself. Return to the Seed for the origin of the lamps.
 - **The fourth line.** Align all three stars and send twelve heat in total. Open the roof in the observatory. Light the beam with another twelve heat, or six if Rem gave the name to the stove. Use the small hard sun at the Pale Reach each day for two oil and six health.
