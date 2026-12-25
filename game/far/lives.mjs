@@ -240,7 +240,7 @@ const lives={chart:[chartScene,chartActions],glass:[glassScene,glassActions],ora
 export function reacts(c,a,old) {
   const j=job(c),f=c.f
   if(f.echo&&a.hours&&--f.left<=0)f.echo=''
-  if(!j){f.panel=false;f.loop=null;return}
+  if(!j){if(f.awake){f.panel=false;f.loop=null}return}
   const moved=c.at!==old.at
   if(moved)f.panel=false
   if(j==='chart'&&moved)walk(c,a,old.at)
@@ -293,6 +293,12 @@ export function nearActions(c,add,depart){
   if(count(f))a('recall','Recall the four signs','What you know about a missing distance.',()=>{
     c.log(tones.map(t=>names[t]+' · '+(active(f,t)?directions[t]:['Look among trees.','Look near water.','Seek heights.','Look near fire.'][tones.indexOf(t)])).join('\n'))
   })
+  if(f.reply==='home'&&c.at!=='green')a('home','Go home in one step','Finish the step on Brackenford Green.',()=>{
+    c.move('green');c.log('The ground stops running away under you. You are standing where you started.')
+  },0,'The last mile')
+  if(f.reply==='wing'&&f.lastFlight!==c.day)for(const [k,at] of Object.entries({leaf:'woods',tide:'under',air:'high',ember:'sun'}))if(at!==c.at)a('fly'+k,'Fly to '+c.place(at).name,'One great wingbeat a day.',()=>{
+    f.lastFlight=c.day;c.move(at);c.log('Out of the corner of your eye you see the light dim in an arc across the whole of the world.')
+  },0,'The last mile')
   lives[j][1](c,a)
 }
 export function nearJournal(c){
