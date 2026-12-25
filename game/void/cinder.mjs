@@ -75,10 +75,11 @@ export default {
         f.soot=true
         c.log('“My name is Senn. I used to be a chimney fire up on the ridge. I came down here to study my ancestors.” She hands you a print. Hot. “Each time we bake a world a little goes up the chimney. We’re that bit. If we could show the town was always occupied, through all three civilisations, we could get a charter. Keep me a find from each, will you? And three others to show we’ve roots.”')
       })
-      add('fuse','Catch a drop of the bright sea',{hours:3,hint:'Gain pressure glass. A bare hand takes 3 harm. The ice mitt protects it.'},()=>{
+      const safe=f.mitt||c.trait('fire')>=2
+      add('fuse','Catch a drop of the bright sea',{hours:c.rank('craft')>=3?1:3,hint:'Gain pressure glass. A bare hand takes 3 harm. The ice mitt or Fire 2 protects it.'},()=>{
         c.give('voidGlass')
-        if(!f.mitt)c.hurt(3)
-        c.log(f.mitt?'Lead spatters the mitt. You shake a bead of cooled glass into your bag.':'The drop burns its way through three layers of skin. You flick it out with your nail. In the cool air it turns to purple glass.')
+        if(!safe)c.hurt(3)
+        c.log(safe?'Lead spatters your gear. You shake a bead of cooled glass into your bag.':'The drop burns its way through three layers of skin. You flick it out with your nail. In the cool air it turns to purple glass.')
       })
     }
     if(c.at==='voidGlacier') {
@@ -105,7 +106,7 @@ export default {
         if(d===4)return
         for(const fast of [false,true]){
           const delta=fast||d<2?1:2
-          add((fast?'jet':'dig')+i,(fast?'Steam ':'Brush ')+s+' · +'+delta+' heat',{hours:fast?1:2,group:'Excavation',disabled:f.heat+delta>light(f)?'Cool the tools first':''},()=>cut(c,i,fast))
+          add((fast?'jet':'dig')+i,(fast?'Steam ':'Brush ')+s+' · +'+delta+' heat',{hours:fast||c.trait('dig')?1:2,group:'Excavation',disabled:f.heat+delta>light(f)?'Cool the tools first':''},()=>cut(c,i,fast))
         }
       })
       if(f.finds.length)add('tray','Examine the finds',{hours:0},()=>{

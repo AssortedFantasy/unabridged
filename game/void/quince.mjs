@@ -35,7 +35,7 @@ function startRun(f,i){
 }
 function line(f){
   const board=field(f).map((row,y)=>rows[y]+' · '+Array.from(row,(_,x)=>x===f.x&&y===f.y?'★':path(f,x,y)).join(' ')).join('\n')
-  return who[f.race]+' · Hide '+f.hide+'/2 · Sap '+f.sap+'/5 · Feet '+f.feet+'. Pull '+winds[phase(f)]+' then '+winds[mod(phase(f)+1,4)]+'.\n\n'+board+'\n\nTravel right to the last column. ★ herd · T teeth (−1 hide) · N nectar (+2 sap) · F lost foot. Land first, then slide one row with the pull. Both spaces count. Get a foot across with at least 1 hide.'
+  return who[f.race]+' · Hide '+f.hide+' · Sap '+f.sap+'/5 · Feet '+f.feet+'. Pull '+winds[phase(f)]+' then '+winds[mod(phase(f)+1,4)]+'.\n\n'+board+'\n\nTravel right to the last column. ★ herd · T teeth (−1 hide) · N nectar (+2 sap) · F lost foot. Land first, then slide one row with the pull. Both spaces count. Get a foot across with at least 1 hide.'
 }
 function step(c,o) {
   const f=c.f
@@ -115,7 +115,10 @@ export default {
     }
     if(c.at==='voidStalk'){
       for(const [i,name] of who.entries())add('drive'+i,'Drive '+name+(f.herds.includes(i)?' again':''),{hint:'Cross '+(fruit[i][0].length-1)+' columns with a spare foot. Retry freely.'},()=>{
-        startRun(f,i); c.move('voidRun')
+        startRun(f,i)
+        if(c.rank('wild')>=3)f.sap=Math.min(5,f.sap+1)
+        if(c.trait('spirit')>=2)f.hide++
+        c.move('voidRun')
         c.log('You gather '+name+' at the mouth of the tunnel. Dob stands ready with the whistle cord of the rescue train.')
       })
       if(f.herds.includes(2))add('shoes','Open the little door',{},()=>{c.move('voidBud'); c.log('For a moment you stand in your own footprint. Then you are through.')})

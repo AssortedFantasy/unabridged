@@ -57,6 +57,7 @@ function arrive(c,w,mode,bill,elapsed) {
   const f=c.f, old=f.orbit
   f.orbit=w; f.dest=''; f.fuel-=bill
   const log = {
+    gustFly:'You give the wind its head. It scours the stove clean, whistles out of the roof and sends the house off sideways in an almighty hurry.',
     fly:'You open the stove. A single gold spark jumps the distance between two pins on the map. The house follows it.',
     coast:'You set the alarm. At the appointed hour the kettle starts to sing and the whole house swings out on a long, effortless curve. Halfway there the sun sets under the rug.',
     run:'You break the seals and stand well back. Beds, dishes and anything else without a nail in it pile up in the scullery. When the rush ends you find an egg, intact, in your pocket.'
@@ -137,6 +138,12 @@ export function flight(c,add) {
     if (delay) fly('coast','Wait '+delay+'h and coast',charge,hours+delay,'Wait aboard for alignment and make the transfer in '+hours+'h.')
     fly('fly',trim?'Correct course and go':'Coast now',charge+trim,hours,'One extra jar per 36° beyond the sail.')
     fly('run','Fly direct',charge+4,Math.ceil(hours/3),'Fold the middle third of the arc over the other two.')
+    if(f.gust){
+      const h=Math.ceil(hours/(1+f.gust/2)),bill=charge+Math.max(0,trim-f.gust)
+      add('gustFly','Spend '+f.gust+' knots · '+bill+' jars',{hours:h,group:g,hint:'Each knot cancels one jar of correction. Refill above Tot’s range.',disabled:f.fuel<bill?'Short '+(bill-f.fuel)+' jars':''},()=>{
+        f.gust=0;arrive(c,b,'gustFly',bill,h)
+      })
+    }
   }
   for (const w of known(f)) if(w!==a && w!==f.dest) {
     const p=plot(a,w,c.hour)

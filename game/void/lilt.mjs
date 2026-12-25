@@ -123,6 +123,7 @@ export default {
     voidCourt:place('The hollow of the wave','Above you a whole ocean hangs from its surface. A shoal of little fish, dressed in black with white bibs, hold a brass diving suit upright in the dock. Beside it a single drop of water is trying to keep very still.')
   },
   items:{
+    voidChoirBell:{name:'Bell of the absent',desc:'A diver’s air bell containing several dozen voices. Try it at the Cloth Market.',tags:'brass metal',slot:'hand',traits:{speech:2,heart:1}},
     voidPip:{name:'Pip, a drop of rain',desc:'A young ocean in the hollow of your collarbone. Wants to hear someone sing at the Fox and Firkin.'},
     voidEar:{name:'Ear of Lilt',desc:'At the edge of a body of water you can hear what it remembers. Try Orr Ferry.'}
   },
@@ -139,6 +140,13 @@ export default {
   actions(c,add){
     const f=c.f
     if(c.at==='voidChoir'){
+      if((c.rank('heart')+c.trait('speech')>=3||c.done('tide:recall'))&&!f.heard){
+        const phrase=f.contact?['im','sh','am']:['sh','va','io']
+        add('reflect','Borrow a stranger’s eyes',{group:'Field notes',hint:'Read the intended reply and answer in kind. Needs Heart + Speech 3 or experience with the signal buoys.'},()=>{
+          c.log('For a moment your place is in the water. You look up at the ungainly figure on the shore, pushing air back and forth through a tube in its face, and long to help it say the one easy thing.')
+          f.words=[];f.hiss=0;response(c,phrase)
+        })
+      }
       for(const [i,[id,label,words,msg,g]] of samples.entries())add(id,label,{group:'Field notes',hours:f.calls.includes(i)?0:1,hint:f.calls.includes(i)?words.join(' '):''},()=>{
         if(!f.calls.includes(i)){f.calls.push(i); c.xp('lore')}
         c.log(words.join(' ')+'\n\n'+msg+'\n\n'+g)
@@ -156,6 +164,10 @@ export default {
       dialogue(c,add)
     }
     if(c.at==='voidCourt'){
+      if(f.trial&&!f.voices&&!f.lilt)add('voices','Ask the suit who is inside',{hint:'Find witnesses to the sale of other voices.',disabled:f.dream||c.rank('lore')>=3||c.trait('sight')>=2?'':'Lore 3, Sight 2 or become the sea'},()=>{
+        f.voices=true;c.give('voidChoirBell');c.xp('heart',2)
+        c.log('You bend until your lips touch the screw that admits air to the helmet. “Would anybody like to go home?”\n\n“Yes,” says a voice from a very great distance. And then in a quite ordinary tone, a little impatient, “If anyone could tell me where it is.”\n\nYou undo the screw. Thirty or forty voices come out into a little brass bell. You promise to try them in the market at Brackenford.')
+      })
       add('shore','Return to the reef',{},()=>{c.move('voidChoir'); f.words=[]; c.log('The ceiling opens like an eyelid.')})
       if(!f.trial)add('diver','Hear the diver',{},()=>{
         f.trial=true
@@ -163,6 +175,11 @@ export default {
       })
       dialogue(c,add)
     }
+    if(c.at==='market'&&c.has('voidChoirBell')&&!f.voicesHome)add('chorus','Offer the voices a place to sing',{hours:2},()=>{
+      f.voicesHome=true
+      c.log('An auctioneer out with a sore throat hires the lot of them. You see him a week later on a little stool, silent and red in the face with happiness, forty people calling out bids through the same mouth. One has the very peculiar accent of your own mother.')
+      c.give('coin',8);c.mark('choir','Found work in the Cloth Market for the voices of Lilt')
+    })
     if(c.at==='inn'&&c.has('voidPip')&&!f.duet)add('duet','Introduce Pip to the potboy',{hours:2},()=>{
       f.duet=true; c.xp('heart',3); c.give('voidEar')
       c.log('The boy is singing as he works. A drop of water lands on the pot he has just dried. He wipes it away. It comes back singing the high part.\n\nBy supper the two of them have worked out a song for every dish in the house. Pip asks for a dish of her own. You leave her in a saucer on the sill with a view of the rain and take her gift, an ear to hear the river.')
@@ -174,6 +191,7 @@ export default {
     })
   },
   tests:[
+    {name:'the auctioneer finds a voice',steps:[start('Lilt'),v(hello+' '+ask+' voices wear:voidChoirBell wordim wordur wordut shore board lift go:fell go:woods go:green go:market chorus')],check:c=>c.done('void:choir')&&c.trait('speech')===2},
     {name:'rain in a saucer',steps:[start('Lilt'),v('wordva wordsh wordio wordva wordva wordio wordsh wordva wordut drain '+hello+' '+ask+' wordim wordva wordam shore board lift go:fell go:woods go:green go:inn duet go:green go:market go:quay river')],check:c=>c.f.orr&&c.f.duet&&!c.has('voidPip')},
     {name:'moon of her own',steps:[start('Cinder'),v('fuse board fill'),c=>'void:plotLilt',c=>'void:fly',v('land '+hello+' wordur wordim wordel shore board')],check:c=>c.f.lilt==='solo'},
     {name:'the price of a voice',steps:[start('Lilt'),v(hello+' wordek unsay wordim wordur wordut shore wordek wordva wordut')],check:c=>c.f.lilt==='sell'},

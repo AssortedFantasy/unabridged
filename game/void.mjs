@@ -8,7 +8,8 @@ import lilt from './void/lilt.mjs'
 import quince from './void/quince.mjs'
 import loom from './void/loom.mjs'
 import black,{guide} from './void/black.mjs'
-const campaigns=[cinder,lilt,quince,loom,black]
+import loft from './void/loft.mjs'
+const campaigns=[cinder,lilt,quince,loom,black,loft]
 const places={...shipPlaces}
 const items={
   voidGlass:{name:'Pressure glass',desc:'Violet glass from Cinder. A single bubble can hold a thunderstorm.'},
@@ -21,6 +22,17 @@ for(const part of campaigns) {
 }
 export default {
   id:'void',title:'The other side of March',places,items,
+  guide:{at:'sky',text:'Through the moon’s back kitchen, fly a cottage around another sun and learn to speak to an ocean.'},
+  enrich:{
+    voidGlass:{tags:'material glass crystal purple',value:6},
+    voidSpore:{tags:'seed root',value:7},
+    voidPearl:{tags:'gem jewel precious',value:9},
+    voidKnot:{slot:'charm',traits:{heart:1,spirit:2}},
+    voidStar:{slot:'offhand',traits:{warmth:4,sight:1,fire:1}},
+    voidSole:{slot:'feet',tags:'leaf garment',traits:{speed:2,wild:1}},
+    voidEar:{slot:'charm',tags:'shell',traits:{speech:1,sail:1,heart:1}},
+    voidFork:{slot:'tool',tags:'metal tool',traits:{dig:2,focus:2}}
+  },
   init:()=>Object.assign({fuel:9,orbit:'Arch',dest:'',flown:[],sights:[]},...campaigns.map(p=>p.init?.())),
   actions(c,add) {
     if(c.at.startsWith('void')) flight(c,add)
