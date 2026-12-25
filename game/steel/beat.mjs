@@ -85,6 +85,7 @@ function move(b,p,who,amount,forced=false,ram=false,leap=false){
         if(at(p,'hammer',1)) loss=enemy?loss+5:0
         if(enemy){
           hurt(b,loss)
+          b.crash=loss
           if(at(p,'axe',1)) status(b.foe,'stun',1)
         }else b.harm+=loss
         log(b,(enemy?'Your opponent hits':'You hit')+' the boundary for '+loss+'.')
@@ -135,10 +136,8 @@ function damage(b,p,m,a,mode){
     if(at(p,'knife',1)&&ambush) pen+=8
     if(at(p,'sword',0)&&m.step&&!armour(b)) n*=2
   }
-  if(spell){
-    n+=p.mind+(at(p,'staff',0)?2:0)
-    if(m.grave) n+=b.parts.filter(x=>!x.hp).length*3
-  }
+  if(spell) n+=p.mind+(at(p,'staff',0)?2:0)
+  if(m.grave) n+=b.parts.filter(x=>!x.hp).length*3
   if(magic) pen+=8
   if(m.type==='crush') pen+=2
   if(m.type==='point') pen++
@@ -248,6 +247,7 @@ function enemyTurn(b,p,m,a,key){
   if(brace&&go>0&&pre>d&&d<=2){
     const n=brace+Math.floor(p.hard/2)
     hurt(b,n)
+    b.intercept=n
     log(b,'You take the charge on your point for '+n+'.')
     return
   }
@@ -256,7 +256,7 @@ function enemyTurn(b,p,m,a,key){
     log(b,a.reach?'You are out of reach.':'The enemy takes a moment.')
     return
   }
-  let def=(m.block||0)+Number(p.shield&&(key==='cover'||m.counter))*3+Number(at(p,'staff',1))*2
+  let def=(m.block||0)+Number(p.shield&&(key==='cover'||!!m.counter))*3+Number(at(p,'staff',1))*2
   if(b.ground[b.you]==='wall'&&a.ranged) def+=4
   if(a.fire) def+=p.trait('fire')
   if(a.storm) def+=Math.floor(p.trait('rain')/2)
@@ -275,6 +275,7 @@ function enemyTurn(b,p,m,a,key){
     hurt(b,counter)
     b.nerve=Math.max(0,b.nerve-(m.fear||0))
     b.countered=true
+    b.retort=counter
     if(at(p,'sword',1)){b.riposte=true;b.energy++}
     log(b,'You counter for '+counter+'.')
   }
@@ -305,6 +306,7 @@ function finish(b,p){
   if(b.hp<old) log(b,'Wounds cost the enemy '+(old-b.hp)+'.')
   if(b.broke&&at(p,'axe',0)) b.heal+=2
   b.heal=Math.min(p.help-p.health,b.heal)
+  if(b.aid==='blue') b.harm=Math.max(0,b.harm-2)
   b.net=Math.max(0,b.harm-p.guard)
   b.left=Math.max(0,p.health+b.heal-b.net)
   b.energy=clamp(b.energy+1,p.lungs)
@@ -322,9 +324,38 @@ function finish(b,p){
   } else if(b.round>=28) b.result='draw'
   else b.intent=plan(b)
 }
+// The six hunters have individual second phases. Breaking the indicated part
+// is a way to commit early damage to cancelling it, before the phase fires.
+const phases={
+  inker:['String hand','Draw a second bow, blind you for two beats and step back.',b=>{
+    status(b.self,'blind',3)
+    b.them=dir(b)>0?6:0
+  }],
+  jar:['Speaking mouth','Swallow a captive’s breath to recover nine life.',b=>{b.hp+=9}],
+  gate:['Bridle','Drive you to the boundary for four harm.',b=>{
+    b.you=dir(b)>0?0:6
+    b.harm+=4
+  }],
+  maker:['Sword arm','Tear the weapon out of your grip. Lose all but one breath.',b=>{b.energy=0}],
+  bailiff:['Boiler','Lay fire across the arena and burn you for four beats.',b=>{
+    b.ground=b.ground.map(t=>t==='pool'?t:'fire')
+    status(b.self,'burn',5)
+  }],
+  road:['Neck sac','Fold the road around you. Pin you at one pace and bite for five.',b=>{
+    b.them=b.you+dir(b)
+    status(b.self,'pin',3)
+    b.harm+=5
+  }],
+}
+export function phase(b){
+  if(!b.boss||b.risen) return ''
+  const [name,effect]=phases[b.id]
+  return b.parts.find(p=>p.name===name)?.hp?'At half life · '+effect+' Break '+name+' to stop it.':'Second phase disabled.'
+}
 export function resolve(src,p,key,m,mode){
   // Copy only mutable values. The caller can run every forecast on one save.
   const b={...src,ground:src.ground.slice(),foe:{...src.foe},self:{...src.self},parts:src.parts.map(o=>({...o})),
+    scores:{...src.scores},feats:{...src.feats},intercept:0,retort:0,crash:0,
     tab:'',main:0,harm:0,heal:m.heal||0,broke:false,notes:[],round:src.round+1}
   const a=arts[b.intent],old=b.you
   b.energy+=-m.cost+(m.regen||0)
@@ -334,17 +365,44 @@ export function resolve(src,p,key,m,mode){
   if(m.venom) b.venom=m.venom
   if(m.aim) b.aim=true
   if(m.step) move(b,p,'you',dir(b)*(m.step+Number(key==='step'&&(p.speed>=2||p.mount))),false,false,m.leap)
+  // Experienced opponents read the exact line of the previous strike.
+  if(m.power&&src.last===key&&src.max>=18&&remains(src,'eye')&&!b.ambush&&!b.aim){
+    log(b,'They read the repeated attack. Its force is halved.')
+    m={...m,power:Math.ceil(m.power/2)}
+  }
   applyAttack(b,p,m,a,mode)
+  const dragged=m.pull&&Math.abs(src.them-b.them)>=2
   if(m.back) move(b,p,'you',-dir(b)*m.back)
   if(!b.hp||b.nerve<=0) log(b,b.hp?'The enemy gives ground and yields.':'The enemy goes down.')
   else enemyTurn(b,p,m,a,key)
+  if(b.boss&&!b.risen&&b.hp>0&&b.nerve>0&&b.hp*2<=b.max){
+    const [name,effect,act]=phases[b.id]
+    b.risen=true
+    if(b.parts.find(part=>part.name===name)?.hp){
+      log(b,'The enemy rallies. '+effect)
+      act(b)
+    }else log(b,'The enemy cannot rally with a broken '+name.toLowerCase()+'.')
+  }
   if(old!==b.you&&at(p,'bow',1)) b.aim=true
   b.lastHit=!!m.power
   b.lastMagic=mode==='spell'
   b.lastSpell=b.lastMagic?key:''
   b.repeat=key===src.last
   b.last=key
-  if(mode==='weapon') b.used=p.k
+  if(mode==='weapon'||b.intercept){
+    const credit=(mode==='weapon'?b.main+b.retort+b.crash:0)+b.intercept
+    if(credit>0){
+      b.scores[p.k]=(b.scores[p.k]||0)+credit
+      const feat={
+        knife:src.ambush&&b.main,sword:b.retort,axe:armour(src)>0&&!armour(b),
+        spear:b.intercept,hammer:b.crash,bow:held(src)&&distance(src)>=4&&b.main,
+        chain:dragged,
+      }[p.k]
+      if(feat) b.feats[p.k]=true
+      b.used=Object.keys(b.scores).sort((x,y)=>b.scores[y]-b.scores[x])[0]
+    }
+  }
+  if(mode==='spell'&&b.main&&src.scores.staff) b.feats.staff=true
   finish(b,p)
   return b
 }

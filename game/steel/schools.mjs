@@ -68,19 +68,48 @@ export function feature(c,tag){
 }
 export function proficiency(f,k){
   const n=f.practised[k]||0
-  return n>=12?6:n>=8?5:n>=5?4:n>=3?3:n>=1?2:1
+  const q=f.proofs?.[k]
+  if(n<5||!q||q.kinds.length<2) return n>=3?3:n>=1?2:1
+  if(n<8||!q.feat||!q.fierce) return 4
+  return n>=12&&q.great?6:5
+}
+export const feats={
+  knife:'Hit from behind. Duck under, then strike.',
+  sword:'Land a counter against a close attack.',
+  axe:'Strip the last point of armour.',
+  spear:'Catch an advance on a planted point.',
+  hammer:'Slam a target against a boundary.',
+  bow:'Damage a called part from four or more paces.',
+  chain:'Pull a target two or more paces in one stroke.',
+  hand:'Spare a beaten foe after winning in the open hand school.',
+  staff:'Strike with the staff and follow with a damaging spell.',
+}
+function goals(f,k){
+  const q=f.proofs?.[k]||{kinds:[]}
+  return 'Field proofs · '+Math.min(2,q.kinds.length)+'/2 enemies. '+(q.feat?'Feat earned.':'Feat · '+feats[k])+' '+(q.fierce?'Veteran earned.':'Veteran · defeat 18+ life.')+' '+(q.great?'Apex earned.':'Apex · defeat 28+ life.')
 }
 export function techniques(f,k){
   const path=f.path[k]||0,p=proficiency(f,k)
   return [0,1,...(p>1?[path?4:2]:[]),...(p>2?[path?5:3]:[]),...(p>4?[path?2:4]:[]),...(p>5?[path?3:5]:[])]
 }
 export const crown=(f,k)=>proficiency(f,k)>=4?f.path[k]||0:-1
-export function record(c,k){
+export function record(c,k,b=null){
   const f=c.f,stage=proficiency(f,k)
-  f.practised[k]=(f.practised[k]||0)+1
+  if(!k){c.log('No weapon found its mark. A weapon hit or counter earns school credit.');return}
+  if(b){
+    const q=f.proofs[k]??={kinds:[],fierce:false,great:false,feat:false}
+    if(!q.kinds.includes(b.id)) q.kinds.push(b.id)
+    if(b.max>=18) q.fierce=true
+    if(b.max>=28) q.great=true
+    if(!q.feat&&(b.feats[k]||k==='hand'&&b.resolution==='spare')){
+      q.feat=true
+      c.log('Field proof for '+schools[k].name+'. '+feats[k])
+    }
+  }
+  f.practised[k]=Math.min(12,(f.practised[k]||0)+1)
   if(proficiency(f,k)>stage){
     const rank=stage+1,s=schools[k]
-    c.log(s.name+' · mastery '+rank+'. '+(rank===4?'You earn the '+s.crowns[f.path[k]||0][0]+' capstone.':'New technique. Check your school at the post or between road fights.'))
+    c.log(s.name+' · mastery '+rank+'. '+(stage<4&&rank>=4?'You earn the '+s.crowns[f.path[k]||0][0]+' capstone.':'New technique. Check your school at the post or between road fights.'))
     if(rank===6){
       c.mark(k,'Mastered the '+s.name.toLowerCase()+' school')
       c.give('steelBraid')
@@ -98,7 +127,7 @@ export function schoolScene(c){
   if(!s) return 'In hand · '+detail(wield(c))+'\n\nEach first victory with a school opens a branch. Choose either line here between fights. At mastery 4 you earn its capstone. Mastery 5 and 6 open the other line’s techniques too.\n\n'+kinds.map(k=>schools[k].name+' '+proficiency(f,k)).join(' · ')
   const h=schools[s],p=proficiency(f,s),path=f.path[s]||0
   return h.name+' · mastery '+p+'/6 · '+(f.practised[s]||0)+' credits. '+h.desc+' Uses '+h.stat+'.\n\n'+h.crowns.map(([name,text],i)=>(path===i?'Active · ':'')+name+' · '+h.moves[2+i*2].name+' → '+h.moves[3+i*2].name+'. At mastery 4 · '+text).join('\n')+
-  '\n\nTechniques · '+techniques(f,s).map(i=>h.moves[i].name).join(', ')+'. Mastery rises at 1, 3, 5, 8 and 12 credits. Win using this school or drill the first three credits at the post.'
+  '\n\nTechniques · '+techniques(f,s).map(i=>h.moves[i].name).join(', ')+'. Mastery rises at 1, 3, 5, 8 and 12 credits. Drill the first three at the post. Rank 4 needs two enemy types, 5 adds the feat and veteran proof, 6 adds apex.\n'+goals(f,s)
 }
 export function choose(c,add,combat=false){
   const f=c.f,b=f.bout
