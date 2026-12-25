@@ -44,11 +44,31 @@ export function coverage() {
   return { places: new Set(), seen: new Set(), enabled: new Set(), used: new Set() }
 }
 
+// Catch missing interpolations before someone clicks an invalid offer.
+// Only scan what players can read, not optional data fields or private flags.
+export function checkText(view, state) {
+  function inspect(text, where) {
+    if (typeof text !== 'string') return
+    const match = /\b(?:NaN|undefined)\b|\[object Object\]/.exec(text)
+    if (match) throw Error(`Suspicious text in ${where}: ${text.slice(Math.max(0,match.index-30),match.index+45)}`)
+  }
+  inspect(view.desc, state.at)
+  for (const line of view.scene) inspect(line,'scene at '+state.at)
+  for (const note of view.journal) inspect(note.text,note.id+' journal')
+  for (const a of view.actions) {
+    inspect(a.label,a.id)
+    inspect(a.hint,a.id+' hint')
+    inspect(a.disabled,a.id+' requirement')
+  }
+  for(let i=state.log.length-1;i>=0 && state.log[i].turn===state.turns;i--) inspect(state.log[i].text,'log')
+}
+
 export function replay(game, moduleId, test, options = {}, stats = coverage()) {
   let state, saved, view, step = 0, action = 'start'
   function observe() {
     const original = options.purity && structuredClone(state)
     view = game.view(state)
+    checkText(view,state)
     if (options.purity) {
       same(view, game.view(state), 'Repeated view')
       same(original, state, 'View changed state')

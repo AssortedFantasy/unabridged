@@ -98,4 +98,9 @@ test('replays diagnose invalid steps, test cheats, lost data and impure views', 
   assert.match(fail({}, c => { c.give('coin'); return 'wait' }).error.message, /Test changed state/)
   assert.match(fail({ load: text => ({ ...game.load(text), rng: 0 }) }).error.message, /After reload.rng/)
   assert.match(fail({ view: s => { s.rng++; return game.view(s) } }).error.message, /View changed state/)
+  assert.match(fail({ view: s => {
+    const v=game.view(s)
+    v.actions[0].hint='Sell for NaN coin'
+    return v
+  }}).error.message, /Suspicious text in go:green hint: Sell for NaN coin/)
 })

@@ -1,6 +1,6 @@
 // node fuzz.mjs --help
 import { isDeepStrictEqual, parseArgs } from 'node:util'
-import { loadSubset } from './check.mjs'
+import { checkText, loadSubset } from './check.mjs'
 import { createGame } from './engine.mjs'
 
 const help = `node fuzz.mjs [module ...] [--only] [--runs 6] [--steps 32] [--seed 0]
@@ -101,6 +101,7 @@ function choose(game, target, state, available, walk) {
 function inspect(game, state, checkpoint) {
   const saved = game.save(state)
   const view = game.view(state) // engine also checks duplicate IDs, hours and costs
+  checkText(view,state)
   if (game.save(state) !== saved) throw Error('View mutated state')
   if (checkpoint) {
     const copy = game.load(saved)
