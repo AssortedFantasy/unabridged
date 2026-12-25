@@ -10,6 +10,8 @@ Breath counts towards hold. Short by one or two points, you can still catch the 
 
 Watch alarm. At three, the target hold rises by one. At the quarry’s limit it flees. Wind turns after each approach. Rush can swing into the wind for free. Roll in wet peat before starting for one less alarm per approach. A hunting partner can flank once, closing two lengths without using breath.
 
+Equip for Stealth 2 to start hidden, Sight 2 to hold a favourable wind through the first move, or Speed 2 for an extra breath. Hill boots give Speed while equipped. Binding them at the fold consumes the boots and gives Iron heel for the rest of that wolf’s life.
+
 ## Seasons and heirs
 
 At the den, **Read the season ahead** previews the next raid and the meat bill. Only running into the next season advances the wheel. It costs six hours outside. Every two signed hills save one meat, and an unguarded hill normally loses one mark each turn. Set the den on a threatened hill for three extra defence and to preserve its marks.
@@ -24,7 +26,13 @@ A grown pup can sign empty hills and leave, or take over as the player. An heir 
 
 At [Mallow End](plot.md), trade a Fell hide for two eggs after the first harvest. Swallow an egg on a hill for one more breath on the next trail. Share a Raised pie at the fold once for two favours and one bond with each known wolf. Two fish buried at the den count as three meat. Cure meat with Salt for travelling rations that heal seven.
 
+Collect [bait, scent and resin](flora.md) before crossing the wall. Bait draws grouse once per hill per season. Creep or flank them for meat and quills. Scent silences one move or two at Wild 3 or Guile 3. Resin adds two defence to a marked hill for one season.
+
 ## Spoilers
+
+### The two Trouts
+
+Trade secrets with Trout, run with her and take her to the sheep wash at the fold. Bring fibre and the Ewe bell. Heart plus Speech of three or a Raised pie brings the two Trouts together. The new ford links the fold to Hartwood, and Trout’s wrist cord gives Sight and Speech.
 
 ### Ending the feud
 

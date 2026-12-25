@@ -1,5 +1,5 @@
 // Places plotYard (woods), plotKitchen, plotShell. Exports plotEgg, plotHoney,
-// plotPepper, plotMilk, plotGlass, plotReed, plotPie, plotCordial.
+// plotPepper, plotMilk, plotGlass, plotReed, plotPie, plotCordial, plotBrush.
 // Milestones plot:first, plot:call, plot:stay, plot:roam, plot:fair, plot:book.
 // Seeds are permanent entries in a private library. First two digits index
 // contents and shell, third is habit. Crosses use a single point of exchange.
@@ -20,6 +20,53 @@ const yieldOf = (s,fed=false) => [
 ]
 const produce = (c,s,fed) => yieldOf(s,fed).map(([k,n])=>n+' '+c.item(k).name).join(', ')
 
+// Pollen paid to isolate one character in a cross. This works with pollen
+// from anywhere, including a stock of mason bees on the farm margin.
+const ingredient=(c,tag)=>c.tagged(tag).filter(k=>!c.item(k).slot&&!c.item(k).tags.includes('poison'))
+  .sort((a,b)=>(c.item(a).value??9)-(c.item(b).value??9))[0]
+function handwork(c,add,b,i){
+  const f=c.f,group='Hand work'
+  add('finish','Return to '+bedName[i],{group,hours:0},()=>{
+    f.handwork=false;c.log('You fold the paper over the pollen to keep it dry.')
+  })
+  const mulch=ingredient(c,'moss')||ingredient(c,'leaf')
+  if(!b.mulch&&mulch)add('mulch','Bank up with '+c.item(mulch).name,{group,cost:{[mulch]:1},
+    hint:'Ripen '+(c.rank('wild')>=3?6:3)+' hours sooner. Stacks with litter.'},()=>{
+    b.at-=c.rank('wild')>=3?6:3;b.mulch=true
+    c.log('You tuck the leaves in between the running stems and hold a hand above the bed. Warm already.')
+  })
+  const resin=ingredient(c,'resin')
+  if(!b.ratoon&&resin)add('seal','Keep a side shoot',{group,cost:{[resin]:1},hint:'Cut a second crop without sowing again. Craft 3 halves the regrowth time.'},()=>{
+    b.ratoon=true
+    c.log('You bind the lowest bud to a splint and dab the cut with a little sealant. Even the goats give it a wide berth.')
+  })
+  if(b.seed)return
+  const dust=ingredient(c,'pollen')
+  if(!dust){
+    add('source','Isolate one trait',{group,disabled:'Gather pollen on the margin. Both parents must be ripe.'},()=>{})
+    return
+  }
+  const fine=c.rank('lore')+c.trait('focus')>=3
+  for(const [pos,label] of ['filling','shell','shape'].entries()){
+    const used=new Set()
+    f.beds.forEach((v,j)=>{
+      if(!v||i===j||!ready(c,v))return
+      const child=b.s.slice(0,pos)+v.s[pos]+b.s.slice(pos+1)
+      if(f.book.includes(child)||used.has(child))return
+      used.add(child)
+      add('isolate'+j+'x'+pos,bedName[j]+' → '+strain(child),{
+        group:'Replace '+label,cost:{[dust]:1},hours:fine?0:2,
+        hint:'Carry over only the '+label+'. '+(fine?'Save seed immediately.':'Cut this crop to save the seed.'),
+        disabled:!ready(c,b)?'Wait until this vine is ripe.':undefined},()=>{
+        b.seed=child;f.handwork=false
+        if(fine)learn(c,child)
+        c.xp('lore',2);c.mark('brush','Carried a single trait across the garden')
+        c.log('The dry pollen keeps the lips apart. You touch the brush to the vein for '+label+' and watch a line of yellow climb the stem.')
+      })
+    })
+  }
+}
+
 function learn(c,s) {
   const f=c.f
   if (f.book.includes(s)) return
@@ -39,7 +86,7 @@ function garden(c,add) {
       const state = !v?'Sow':ready(c,v)?'Ripe':(v.at-c.hour)+'h'
       add('bed'+j,state+' · '+names[j],{group:'Beds', hours:0,
         hint:v ? produce(c,v.s,v.fed)+(v.seed?' · carries '+strain(v.seed):'') : 'Choose from the seed book.'},()=>{
-        f.focus=j; f.page=0
+        f.focus=j; f.page=0; f.handwork=false
         c.log('You kneel at the '+bedName[j]+' bed. '+(!v?'Fine brown tilth, still warm.':v.seed?'The flower wears a twist of yarn to name its father.':'Under the leaves, a smell of '+flesh[v.s[0]]+'.'))
       })
     })
@@ -65,6 +112,10 @@ function garden(c,add) {
     })
     return
   }
+  if(f.handwork)return handwork(c,add,b,i)
+  add('hand','Tend by hand',{group,hours:0,hint:'Use pollen to carry just one trait from another ripe vine. Use leaf mulch or seal a shoot with resin.'},()=>{
+    f.handwork=true;c.log('Maud unfolds a length of clean linen on the path. “It’s the separate veins you want. Just inside the lip.”')
+  })
   if(!b.fed) add('feed','Dig in poultry litter',{group,disabled:!f.litter?'Feed a hen in the kitchen.':undefined,
     hint:'Four hours earlier and one extra measure of filling, even on a ripe vine.'},()=>{
     f.litter--; b.at-=4; b.fed=true
@@ -81,6 +132,10 @@ function garden(c,add) {
     }
     if(!f.grown.includes(b.s)) f.grown.push(b.s)
     f.beds[i]=null; f.focus=null
+    if(b.ratoon){
+      f.beds[i]={s:b.s,at:c.hour+Math.ceil(time(f,b.s)/(c.rank('craft')>=3?2:1))}
+      c.log('A living bud under the cut. The second crop of '+strain(b.s)+' is already on its way.')
+    }
     c.xp('wild',1)
     c.mark('first','Brought in a harvest at Mallow End')
   })
@@ -138,6 +193,12 @@ function flock(c,add) {
     return
   }
   add('leavehen','Close the run',{group,hours:0},()=>{f.hen=null; c.log('The latch needs a half twist to outwit Pip.')})
+  const grain=ingredient(c,'grain')
+  if(grain&&!h.ration&&h.eggs<2)add('grain','Scatter '+c.item(grain).name,{group:'Feed bin',cost:{[grain]:1},
+    hint:'Bring the next egg forward by four hours without changing breed. Gain litter. Heart 3 brings it forward eight hours.'},()=>{
+    h.at=Math.max(c.hour+1,h.at-(c.rank('heart')>=3?8:4));h.ration=true;f.litter++
+    c.log('She pecks every grain from your palm, then has a go at your freckles.')
+  })
   if(h.mark) {
     const kind=h.mark
     add('brood','Set a '+breeds[kind][0]+' egg',{group,hours:12,
@@ -172,7 +233,7 @@ function poultryTick(c,from,to) {
   f.hens.forEach((v,i)=>{
     if(!v) return
     while(v.eggs<2 && v.at<=to) {
-      v.eggs++
+      v.eggs++; v.ration=false
       if(v.diet) {v.mark=v.diet; v.diet=null}
       if(v.kind==='coal') {
         for(const b of f.beds) if(b && b.at>v.at) b.at--
@@ -202,6 +263,11 @@ function kitchen(c,add) {
   const f=c.f
   flock(c,add)
   if(f.hen!==null) return
+  const feather=ingredient(c,'feather')
+  if(feather&&!c.has('plotBrush'))add('brush','Bind a pollinating brush',{group:'Carpentry',cost:{[feather]:1,plotReed:1},hint:'Equip for +2 focus, +1 lore.'},()=>{
+    c.give('plotBrush');c.xp('craft')
+    c.log('The long barbs spread inside the split reed. You trim them until only one can reach beyond its tip.')
+  })
   for(const [id,label,cost,out,msg] of recipes) add(id,label,{group:'Hearth',cost,
     hint:Object.entries(out).map(([k,n])=>n+' '+c.item(k).name+' · '+c.item(k).desc).join(' ')},()=>{
     for(const [k,n] of Object.entries(out)) c.give(k,n)
@@ -243,8 +309,9 @@ function neighbours(c,add) {
     c.mark('fair','Won the Hartwood bench for living produce')
     c.log('The judge bites a window pane. It cracks clean and tastes faintly of fruit. “Well,” she says, signing your stall papers, “it certainly is a vegetable.”')
   })
-  if(f.fair) add('stall','Sell a tasting flight',{group,cost:{plotHoney:1,plotPepper:1,plotMilk:1},hint:'10 coin.'},()=>{
-    c.give('coin',10)
+  const takings=10+Math.min(5,Math.floor((c.rank('heart')+c.trait('speech'))/2))
+  if(f.fair) add('stall','Sell a tasting flight',{group,cost:{plotHoney:1,plotPepper:1,plotMilk:1},hint:takings+' coin.'},()=>{
+    c.give('coin',takings)
     c.log('They go down the row of spoons from sweet to hot to cool. A little boy goes through twice in a different hat.')
   })
 }
@@ -301,6 +368,7 @@ const longHalf=[start,plant(0,'000'),plant(1,'111'),plant(2,'222'),mature,
 
 export default {
   id:'plot', title:'Mallow End',
+  needs:['flora'],
   guide:{at:'woods',text:'Take the free tenancy at Mallow End to breed gourds and hens and help Maud find the missing half of her house.'},
   places:{
     plotYard:{name:'Mallow End',links:['woods','plotKitchen'],
@@ -311,14 +379,15 @@ export default {
       desc:c=>c.f.end==='stay'?'A letterbox on every chair, each painted with the name of a camp. Saturday sleeps below.':'Thirty chairs bolted to the floor. Beyond the intact half of the dresser, two great velvet horns draw in and out with the weather.'}
   },
   items:{
-    plotEgg:{name:'Farm egg',desc:'For pies, bread and boat lunches at Mallow End.'},
-    plotHoney:{name:'Gourd honey',desc:'For cordial, lunches and Silk chicks.'},
-    plotPepper:{name:'Fire pepper',desc:'For pies and Coal chicks.'},
-    plotMilk:{name:'Vine milk',desc:'For pies, bread and Spoonbill chicks.'},
-    plotReed:{name:'Reed husk',desc:'Twist into rope or build with it at Mallow End.'},
-    plotGlass:{name:'Gourd glass',desc:'For windows and cordial at Mallow End.'},
-    plotPie:{name:'Raised pie',desc:'Eat anywhere for 10 health. Good on the road.'},
-    plotCordial:{name:'Honey cordial',desc:'Full healing anywhere, without losing an hour.'}
+    plotEgg:{name:'Farm egg',tags:'food egg',value:2,desc:'For pies, bread and boat lunches at Mallow End.'},
+    plotHoney:{name:'Gourd honey',tags:'food honey sugar',value:3,desc:'For cordial, lunches and Silk chicks.'},
+    plotPepper:{name:'Fire pepper',tags:'food spice vegetable',value:3,desc:'For pies and Coal chicks.'},
+    plotMilk:{name:'Vine milk',tags:'food milk',value:3,desc:'For pies, bread and Spoonbill chicks.'},
+    plotReed:{name:'Reed husk',tags:'reed fiber',value:2,desc:'Twist into rope or build with it at Mallow End.'},
+    plotGlass:{name:'Gourd glass',tags:'glass',value:3,desc:'For windows and cordial at Mallow End.'},
+    plotPie:{name:'Raised pie',tags:'food meal',value:6,desc:'Eat anywhere for 10 health. Good on the road.'},
+    plotBrush:{name:'Pollinating brush',tags:'tool feather',slot:'tool',traits:{focus:2,lore:1},value:6,desc:'A single long barb for choosing a vein inside a flower.'},
+    plotCordial:{name:'Honey cordial',tags:'drink medicine',value:10,desc:'Full healing anywhere, without losing an hour.'}
   },
   init:()=>({book:[...lines],grown:[],beds:[null,null,null],hens:[],hen:null,focus:null,litter:0}),
   tick:poultryTick,
@@ -364,6 +433,9 @@ export default {
     })
   },
   tests:[
+    {name:'One trait at a time',steps:[start,'flora:look','flora:pickPollen','flora:groups','flora:groupanimal','flora:pickFeather','flora:close',
+      plant(0,'000'),plant(1,'111'),plant(2,'000'),mature,'plot:bed2','plot:cut','go:plotKitchen','plot:brush','wear:plotBrush',
+      'go:plotYard','plot:bed0','plot:hand','plot:isolate1x0'],check:c=>c.f.book.includes('100')&&c.done('plot:brush')},
     {name:'The lock boat',steps:[longHalf,'plot:return','plot:bed1','plot:cut',plant(1,'331'),mature,
       'plot:bed1','plot:cut',plant(1,'000'),'rest','plot:bed1','plot:cut','plot:board','plot:stay'],
       check:c=>c.done('plot:stay')&&c.has('ore')},
