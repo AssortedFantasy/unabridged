@@ -50,7 +50,7 @@ Use **Survey each link** on a draft. It estimates the risk to this load, includi
 - Lease a neighbouring link in **Roads and tolls**. Collect on the first company crossing each day. Double tolls increase risk and opposition. Local improvements from [The Open Bench](wright.md) also help.
 - An escort costs two coin per departure. The half club and full cover reimburse assessed losses, excluding lateness and excise.
 - Check **Excise and losses** within 72 hours of the most recent road loss. Follow the wheel for a spare and waybill, or wait for the vehicle to finish the leg to reclaim missing goods. Repay the indemnity and collect from the freight shed where the incident happened. Spoiled goods are lost.
-- **Write insurance** lets you back someone else's cargo. The reserve is unavailable to your fleet until settlement. Resolve a pending claim before taking more business.
+- **Write insurance** lets you back someone else's cargo. The reserve stays locked until settlement. If the cargo gets through, you can spend the returned reserve and premium on departures from that same hour, even while away. A claim keeps the reserve locked until you rule on it.
 
 ## Spoilers
 

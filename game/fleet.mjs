@@ -94,8 +94,15 @@ export default {
  }),
  tick(c,from,to){
    if(!c.f.started)return
+   // Company funds become available on the insurer's return, even when a
+   // single rest spans several departures. A claim still needs a ruling.
+   const bond=c.f.under.bond
+   if(bond&&!bond.loss&&bond.due<=to){
+     if(bond.due>from+1)tick(c,from,bond.due-1)
+     advance(c,from,bond.due)
+     from=bond.due-1
+   }
    tick(c,from,to)
-   advance(c,from,to)
  },
  scene(c){
    const f=c.f

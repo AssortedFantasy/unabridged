@@ -3,6 +3,7 @@ import {hazards} from './land.mjs'
 const p=s=>s.trim().split(/\s+/).map(k=>k[0]==='@'?'go:'+k.slice(1):k.includes(':')?k:'fleet:'+k)
 const market=p('@green @market')
 const start=[market,p('@quay desk')]
+const reserve=[start,p('accounts bank10 home underwrite bid3 write home fleet car0 dest tomarket times lay24 back save send1')]
 const first=p('fleet car0 dest tomarket save homeward save')
 const idleDays=n=>Array(n).fill(c=>c.f.fleet.some(v=>v.active)?'fleet:dayRun':'wait')
 const rich=[start,first,'fleet:send16',idleDays(4)]
@@ -18,6 +19,10 @@ const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun ho
 const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
 const transfer=[start,lowBudget,bill,postStop,newCar(1,0).slice(1),p('dest togreen modeown goods qty2 back guard save home fleet car0 dest tomarket modeown goods qty2 back guard save send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')]
 export const tests=[
+ ...['dayRun','untilNext untilNext'].map(route=>({
+    name:'A returned reserve funds the afternoon coach · '+route,steps:[reserve,p(route)],
+    check:c=>c.f.cash===25&&c.f.fleet[0].load?.sent===35&&c.f.logs[1].startsWith('D2 09h · Insured load through')
+ })),
  {name:'Red Jenny cannot relay to herself',steps:[start,lowBudget,bill,p('fleet car0 dest tomarket modeown goods qty2 back guard save homeward modeown goods qty2 back guard save send2 dayRun')],
    check:c=>!c.done('fleet:relay')&&!c.f.relays&&c.f.yards.quay.stock.bread===2&&c.f.yards.quay.received.bread[0]===2},
  {name:'A missing backload does not cool excise',steps:[start,lowBudget,p('fleet car0 care setskip line dest tomarket moderevenue guard save homeward modeown save send2 dayRun')],

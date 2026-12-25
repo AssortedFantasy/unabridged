@@ -35,14 +35,14 @@ const quoteText=(c,q)=>[q.title+' · '+centre(c,q.from)+' → '+centre(c,q.to)+'
     'Leaves '+date(q.starts)+' in '+q.kind+' · Return '+date(q.due)+'. Risk '+q.risk+'/12. Premium '+q.pay+'. Reserve '+q.amount+' coin.',
     'One claim per day. You can send support before departure. Receipts stay in the company purse.'].join('\n\n')
 const open=c=>c.f.under.bond
-const settlement=(c,x,retained,word)=>{
+const settlement=(c,x,retained,word,h=c.hour)=>{
  const f=c.f,s=f.under
  f.cash+=retained
  wallet(f,x.pay)
  if(x.amount>retained)f.spent+=x.amount-retained
  s.profit+=x.pay-x.amount+retained
  s.bond=null;s.choice=-1
- post(f,word+' · net '+(x.pay-x.amount+retained),c.hour)
+ post(f,word+' · net '+(x.pay-x.amount+retained),h)
  if(s.good>=3&&c.mark('mutual','Honoured three outside policies')){
    c.give('fleetLedgers')
    c.log('The Mutual sends you a little folded set of rate tables. Somebody has struck out the printed rate for schoolchildren and written NOTHING alongside it.')
@@ -55,7 +55,7 @@ export function advance(c,from,to){
  draw=(draw*487+139)%811
  if((draw%12)>=x.risk){
    s.good++
-   settlement(c,x,x.amount,'Insured load through')
+   settlement(c,x,x.amount,'Insured load through',x.due)
  }else{
    x.loss=draw%3===0?'missing':draw%3===1?'damaged':'late'
    x.cause=x.loss==='missing'?'A passenger saw the driver put the brake on and go back alone. The wagon went forward without him.':
@@ -66,10 +66,11 @@ export function advance(c,from,to){
    if(f.notices)c.log('An insurance claim has arrived. Decide it at any carrier office.')
  }
 }
+const offers=c=>[0,1,2].map(n=>(c.day*3+n)%risks.length)
 export function suretyScene(c){
  const s=c.f.under,x=s.bond
  const line='Policies '+s.written+' · Honoured '+s.good+' · Refused '+s.denied+' · Net '+s.profit+'.'
- if(!x)return line+' '+(s.stamp===c.day?'Fresh business at midnight.':s.choice<0?'Choose one of today’s three requests. Only commercial coin goes into reserve. An unsettled claim blocks new business.':quoteText(c,sheet(c,s.choice)))
+ if(!x)return line+' '+(s.stamp===c.day?'Fresh business at midnight.':!offers(c).includes(s.choice)?'Choose one of today’s three requests. Only commercial coin goes into reserve. An unsettled claim blocks new business.':quoteText(c,sheet(c,s.choice)))
  return [line,quoteText(c,x),x.loss?'Claim · '+x.loss+' · '+x.claim+' coin. '+x.cause:x.guide?'A guide is on the way.':'The reserve is locked.'].join('\n\n')
 }
 export function suretyActions(c,add){
@@ -79,15 +80,15 @@ export function suretyActions(c,add){
       add('tomorrow','Stay until the next book opens',{group,hours:24-c.time},()=>c.log('You settle in for the night with a bowl of soup and a stack of letters.'))
       return
    }
-   const offers=[0,1,2].map(n=>(c.day*3+n)%risks.length)
-   offers.forEach(i=>{
+   const today=offers(c)
+   today.forEach(i=>{
      const q=sheet(c,i)
      if(s.choice!==i)add('bid'+i,q.title,{group,hours:0,hint:'Risk '+q.risk+'/12. Reserve '+q.amount+' to earn '+q.pay+'.'},()=>{
        s.choice=i
        c.log(q.note)
      })
    })
-   if(offers.includes(s.choice)){
+   if(today.includes(s.choice)){
      const q=sheet(c,s.choice)
      add('write','Write this policy',{group,hours:0,hint:'Lock '+q.amount+' coin until the return or your ruling on a claim.',disabled:f.cash<q.amount?'Insufficient company funds.':undefined},()=>{
        f.cash-=q.amount
