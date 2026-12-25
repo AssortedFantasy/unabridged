@@ -301,9 +301,38 @@ export function washText(c){
   return 'Tray '+(f.pan+1)+' of '+f.lots.length+' · '+ground[a.source].name+'\n'+Object.entries(a.lot).map(([id,n])=>n+' × '+grade(c,id)).join('\n')+'\nSplit into two trays or recover by hand. A single-grade tray with a single mineral can be tipped straight into your bag.'
 }
 function pop(f){f.lots.splice(f.pan,1);f.pan=Math.max(0,Math.min(f.pan,f.lots.length-1))}
+// The rack can automate exactly the three tests available to a player.
+// Equal fractions stay together in their original tray for backfill or hand sorting.
+function runRack(c,add){
+  const f=c.f,clean={},cuts=[]
+  for(const tray of f.lots){
+    const heaps=Object.groupBy(Object.keys(tray.lot),k=>[raw[k].mass,magnet(k),raw[k].hard<=4].join('/'))
+    for(const ids of Object.values(heaps))if(ids.length===1){
+      const k=ids[0]
+      stack(clean,k,tray.lot[k])
+      cuts.push([tray,k])
+    }
+  }
+  const stock=Object.entries(clean).map(([k,n])=>n+' '+noun(k)).join(', ')
+  add('screen','Run all trays over the rack',{group:'Concentrate',hours:0,
+    hint:(stock?'Recover '+stock+'. ':'')+'Mineral mixtures with matching wash, magnetic and breaking tests stay in their trays.',
+    disabled:cuts.length?'':'Only inseparable mixtures remain. Hand sort or backfill.'},()=>{
+    for(const [tray,k] of cuts)delete tray.lot[k]
+    for(const [k,n] of Object.entries(clean)){c.give(k,n);markFind(c,k)}
+    f.batches+=cuts.length
+    const current=active(f)
+    f.lots=f.lots.filter(t=>Object.keys(t.lot).length)
+    f.pan=Math.max(0,f.lots.indexOf(current))
+    c.log('The boards shake out '+stock+'. '+(f.lots.length?'Still mixed · '+f.lots.length+' trays.':'All trays clear.'))
+  })
+}
 export function wash(c,add){
   const f=c.f,a=active(f)
+  if(c.at==='stoneWash'&&c.done('stone:sort')&&!c.has('stoneRack'))add('replaceRack','Replace the concentration rack',{group:'Recover',cost:{coin:10},hint:'Recover the screens, magnet and sorting boards.'},()=>{
+    c.give('stoneRack');c.log('The mill hands find the ticket with your measurements. The new straps fit perfectly.')
+  })
   if(!a)return
+  if(c.has('stoneRack'))runRack(c,add)
   const all=Object.keys(a.lot)
   if(f.lots.length>1)for(const [i,x] of f.lots.entries())if(i!==f.pan)add('pan'+i,'Tray '+(i+1)+' · '+ground[x.source].name,{group:'Select tray',hours:0,hint:list(Object.keys(x.lot))},()=>{
     f.pan=i;c.log(washText(c))

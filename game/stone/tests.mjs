@@ -7,12 +7,16 @@ const nett=['go:green','go:market','buy:ink',s('@pass @mine join @stoneHall file
 const hammer=['go:green','go:market','buy:wood','buy:iron',s('@pass @mine @stoneHall @stoneShop roomkit planHammer trial adjustpush adjustease adjustcool adjustpush'),'wear:stoneHammer']
 const beam=[mine,s('visit book section inspect glean @stoneHall @stoneWash beam socket0 seatstoneQuartz socket1 seatstonePyrite socket2 seatstoneHematite shift0out benchjobs case4 publish carrybeam'),'wear:stoneBeam']
 const wire=['go:green','go:market','buy:iron','buy:iron',s('@pass @mine @stoneHall @stoneShop roommetal planWirecoil trial adjustpush adjustease adjustease adjustcold jig')]
+const sorted=s('splitwash4 liftstonePyrite splitwash3 liftstoneMalachite liftstoneAzurite liftstoneQuartz inspect break wash')
+const screened=[mine,s('visit core rights rent inspect break wash'),sorted,sorted,s('inspect scale break wash screen')]
 const offered=(c,k)=>{
   let can=false
   shop(c,(id,_,opts)=>{if(id===k)can=!opts.disabled})
   return can
 }
 export const tests=[
+  {name:'Two trays of inseparable blues',steps:screened,check:c=>c.f.batches===10&&c.count('stonePyrite')===8&&c.count('stoneQuartz')===11&&c.f.lots.length===2&&c.f.lots.every(t=>t.source==='mine'&&t.lot.stoneMalachite&&t.lot.stoneAzurite&&Object.keys(t.lot).length===2)},
+  {name:'The broker pays the premium once and the mill replaces a sold rack',steps:[screened,s('@stoneHall @stoneArchive listtrade cashstonePyrite lotstonePyrite cashstoneRack @stoneHall @stoneWash replaceRack')],check:c=>c.has('stoneRack')&&!c.has('stonePyrite')&&c.count('coin')===11},
   {name:'Set the jig twice, then run out of metal',steps:wire,check:c=>c.count('stoneWirecoil')===4&&!offered(c,'make')&&!offered(c,'trial')&&!offered(c,'jig')},
   {name:'Reshape a coil without doubling it',steps:[wire,s('back planPlate make')],check:c=>c.count('stoneWirecoil')===3&&c.has('stonePlate')&&offered(c,'make')&&!offered(c,'trial')},
   {name:'Save the red earth for the slip',steps:['go:green','go:market','buy:wood',s('@pass @mine join @pass @market @green @vine visit xC core @free visit xB core @quay @market @pass @mine @stoneHall @stoneShop roomkiln planTile make')],check:c=>c.has('stoneTile')&&!c.has('stoneCob')&&!c.has('stoneTerra')},

@@ -52,6 +52,15 @@ export function archive(c,add){
       add('cash'+id,noun(id)+' · '+n+' coin',{group:'Sell stock',cost:{[id]:1},hours:0,hint:'Sell one. '+items[id].desc},()=>{
         c.give('coin',n);f.sales[id]=c.day;c.log('The broker pays '+n+' coin. “Less for the next one until tomorrow. I have to get it out of the door first.”')
       })
+      const count=c.count(id)
+      if(count>1){
+        const rest=Math.max(1,Math.floor(items[id].value*.33)),total=n+rest*(count-1)
+        add('lot'+id,'Sell all '+count+' '+noun(id)+' · '+total+' coin',{group:'Sell whole lots',cost:{[id]:count},hours:0,
+          hint:'First piece '+n+' coin, the remaining '+(count-1)+' at '+rest+' each.'},()=>{
+          c.give('coin',total);f.sales[id]=c.day
+          c.log('The broker checks the weight twice. '+total+' coin for all '+count+' '+noun(id)+'.')
+        })
+      }
     })
     return
   }

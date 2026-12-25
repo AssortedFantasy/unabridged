@@ -6,7 +6,7 @@ Take a surveyor’s field book at Copper Delve. It opens local surveys in 29 dis
 
 ### Find a material
 
-The Sample Room’s field atlas lists all 232 specimens. Pick a district and then a material for its exact surface position and workshop uses. You can sell stock here or donate specimens to the permanent cabinet. The first sale of each kind each day pays more. Heart and speech help.
+The Sample Room’s field atlas lists all 232 specimens. Pick a district and then a material for its exact surface position and workshop uses. You can sell stock here or donate specimens to the permanent cabinet. Heart and speech help on the first sale of each kind each day. **Sell whole lots** pays the same total as selling one piece at a time.
 
 For a first survey, work Widow’s Yard at Copper Delve. Take a free core, then **Read the section** and survey the rest of the level. You keep all four bed materials and earn four coin for the first complete row in a district. Return to the face and move between A, B, C and D. Rake each logged surface for a trace mineral once every 48 hours without paying rent.
 
@@ -32,6 +32,8 @@ Follow a seam one column in the stated direction, wrapping between A and D. At l
 Check water, strain and spoil before working. At their limits, drain, bring down loose rock or regrade the bank. Props and pipe drains reduce future costs. Rain and frost can make surface work harder.
 
 **Mixed loads** go into six portable sorting trays. Lift magnetic grains with a lodestone from C1 at Copper Delve. Wash by settling grade or break away soft inclusions. A tray containing just one material tips straight into your bag and counts towards the sorting rack. Hand sorting recovers everything more slowly. Backfilling spends a tray to repair its original bank.
+
+After five pure trays, **Run all trays over the rack** recovers every mineral the screens can isolate with wash grade, magnetism and a hardness cut at four. Minerals that match on all three tests remain together in their original trays. Hand sort them or backfill. A lost rack costs ten coins to replace at the Sorting Floor.
 
 ### The travelling assay beam
 
