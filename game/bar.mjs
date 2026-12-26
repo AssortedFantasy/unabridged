@@ -1,3 +1,5 @@
+import {probateTests} from './bar/estateTests.mjs'
+import {probateInit,tribunalPlaces,tribunalItems,tribunalScene,tribunal,estateLead,citeConstitution} from './bar/probate.mjs'
 import {chamber,payInit,chamberText,civilLead,wages,practice} from './bar/wages.mjs'
 import {influence,ally,grudge,study,fingers,tools,hasItem} from './heist/ledger.mjs'
 // Last Court → barHall. Exports bar:admitted, :silk, :counsel, :charter,
@@ -287,6 +289,7 @@ function getClue(c,k){
 function hear(c,add){
   const f=c.f,h=f.hearing,r=file(f),a=current(f),n=h.focus
   const count=votes(h)
+  citeConstitution(c,add,bench)
   if(h.opening){
     objections.forEach((title,k)=>add('object'+k,title,{group:'Opening objection',hint:'One turn. Correct call +1 all.'},()=>{
       const yes=k===a.objection
@@ -477,18 +480,20 @@ const all=cases.map((a,i)=>report(i))
 const civil=[route,'go:barPay','bar:petition','go:barHall','go:court','go:free','bar:visitbank','go:quay','bar:visitport','go:free','go:court','go:still','bar:visitcold','go:ink','bar:visitrunner','go:still','go:court','go:barHall','go:barPay','bar:draft']
 export default {
   id:'bar',needs:['heist'],title:'The little door',
-  guide:{at:'court',text:'Defend the accused in the Court of Three Kings or take on the owners of the lodging houses.'},
+  guide:{at:'court',text:'Defend the accused, take on the lodging houses or sit in judgment over four heirs and a rising river.'},
   after:practice,
-  places:{barPay:{name:'Wages Office',links:['barHall'],desc:'The clerks have put a black board over the entrance with the words CLAIMS AGAINST PERSONS OF SUBSTANCE in tall white capitals. There is a pitcher of water on the step.'},barHall:{name:'Court of Three Kings',links:['court'],desc:'Three old kings in a draughty room. Eel has a book of statutes open on his lap. Spoon keeps a carpenter’s rule in his crown. Kit sits facing the families in the gallery.'}},
+  places:{...tribunalPlaces,barPay:{name:'Wages Office',links:['barHall'],desc:'The clerks have put a black board over the entrance with the words CLAIMS AGAINST PERSONS OF SUBSTANCE in tall white capitals. There is a pitcher of water on the step.'},barHall:{name:'Court of Three Kings',links:['court'],desc:'Three old kings in a draughty room. Eel has a book of statutes open on his lap. Spoon keeps a carpenter’s rule in his crown. Kit sits facing the families in the gallery.'}},
   items:{
+    ...tribunalItems,
     barCard:{name:'Wage committee card',tags:'paper badge',slot:'charm',traits:{speech:1},value:10,desc:'Wear to draw 2 extra coin from public day work baking, spinning, cutting wood, picking mint, raking salt, pressing oil or sorting ore.'},
     barKit:{name:'Anise’s medical bag',tags:'cloth medicine',slot:'back',traits:{vigor:4,heart:1},value:18,desc:'A clean dressing rolled up in a square of linen. A great help in the travellers’ kitchen.'},
     barOrder:{name:'Travel warrant',tags:'paper pass',value:6,desc:'Court authority to move a witness past a checkpoint. Present at the travellers’ kitchen.'},
     barGown:{name:'Black travelling gown',slot:'body',traits:{speech:2,warmth:1},tags:'cloth work',value:16,desc:'Tucked at the elbows so you can write in it. Useful wherever a hearing turns on a good address.'},
     barGlass:{name:'Measuring glass',slot:'offhand',traits:{focus:1,sight:1},tags:'glass tool',value:12,desc:'A marked lens in a folding frame. Demonstrate a point to Spoon without spending a turn.'},
     barRibbon:{slot:'charm',traits:{speech:1,heart:1},tags:'cloth badge',value:12,name:'Counsel’s black silk',desc:'Gives one free point with a judge during cross-examination at the Last Court.'}},
-  init:()=>({civil:payInit(),joined:false,current:-1,hearing:null,files:cases.map(freshRecord),charter:''}),
+  init:()=>({probate:probateInit(),civil:payInit(),joined:false,current:-1,hearing:null,files:cases.map(freshRecord),charter:''}),
   scene(c){
+    if(Object.hasOwn(tribunalPlaces,c.at))return tribunalScene(c)
     if(c.at===chamber)return chamberText(c)
     const f=c.f
     if(c.at!==hall)return
@@ -512,6 +517,7 @@ export default {
       !h.sand?'Time is up. Choose a disposition.':examined(h)?'All three claims are closed. You can still cite any applicable precedent.':''].filter(Boolean).join('\n')
   },
   actions(c,add){ 
+    tribunal(c,add)
     wages(c,add)
     const f=c.f
     if(!f.joined){
@@ -565,6 +571,7 @@ export default {
     })
   },
   journal(c){
+    if(c.f.current<0&&estateLead(c))return estateLead(c)
     if(c.f.current<0&&civilLead(c))return civilLead(c)
     const f=c.f
     if(!f.joined)return
@@ -577,6 +584,7 @@ export default {
     return journalCase(c)+' '+(f.hearing?'Hearing in progress. ':'')+'Return to the Three Kings at the Last Court. '+missing.join('. ')
   },
   tests:[
+    ...probateTests,
     {name:'housing and sick pay',steps:[civil,play('clause1 clause4 clause2 sign remand fund0 fund0 fund0 fund1 fund1 distribute'),'wear:barKit'],check:c=>c.done('bar:custody')&&c.done('bar:seal')&&c.has('barCard')&&c.wears('barKit')},
     {name:'the bank walks away',steps:[civil,play('clause0 clause2 clause5 sign fund2 fund2 fund0 fund0 fund0 distribute')],check:c=>c.done('bar:register')&&c.has('barOrder',2)&&c.f.civil.warrant==='immune'},
     {name:'the working model',steps:[route,'bar:lens','wear:barGlass',play('case0 paid object0 line1 model back line1 press submit')],check:c=>c.f.files[0].result==='loss'},

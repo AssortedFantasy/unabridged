@@ -7,6 +7,7 @@ import {founders,family,familyScene,vault} from './crown/house.mjs'
 import {calendar,planScene,districts,warning} from './crown/years.mjs'
 import {provincePlaces,fiefScene,local,treasuryActions} from './crown/lands.mjs'
 import {tree,treestate,towerRewards,treeActions,treeScene,passage} from './crown/tree.mjs'
+import {constitution,statute,canvass,regent} from './crown/law.mjs'
 import {tests} from './crown/replays.mjs'
 
 const begin=()=>({
@@ -15,6 +16,7 @@ const begin=()=>({
   watch:false,retired:false,imported:false,wins:0,horns:0
 })
 function sovereign(f){
+  if(f.ghost)return idName(f,f.king)+' · regent '+regent(f).name+' · '+powers[regent(f).gift]
   const p=ruler(f)
   return p?p.name+', '+p.age+' · '+powers[p.gift]:'The Commons hold the empty chair.'
 }
@@ -25,6 +27,7 @@ function council(c,add){
   if(f.page==='vault')return vault(c,add)
   if(f.page==='trade')return treasuryActions(c,add)
   passage(c,add)
+  statute(c,add)
   tab(c,add,'time','Divide twelve years','Choose two spans, then preview the result. Advances the council and restores orders.')
   tab(c,add,'house','Call the royal family','Meet the household, move kin, foster children or name the heir.')
   tab(c,add,'trade','Open the treasury','Trade stores, import supplies or connect the beacons.')
@@ -33,7 +36,7 @@ function council(c,add){
   })
 }
 export default {
-  id:'crown',title:'A Crown in the Yearwood',
+  id:'crown',needs:['bar'],title:'A Crown in the Yearwood',
   guide:{at:'orchard',text:'Enter the Hall of Boughs to divide years between four fiefs and steer a dynasty through the White Hunt.'},
   places:{
     crownHall:{name:'Hall of Boughs',links:['orchard'],desc:'The roof is a living crown of apple blossom. Four great branches go out at the windows and become roads. On the table is a tall silver cup with twelve years in it.'},
@@ -46,7 +49,7 @@ export default {
     crownHorn:{name:'Horn of the White Hunt',desc:'The horn hangs light. The echo weighs as much as a horse.',slot:'offhand',tags:'bone',traits:{speed:2,guard:1},value:25},
     crownShip:{name:'Pocket starship',desc:'Let down the little sail and a breath of the high air follows you.',slot:'tool',traits:{sail:3,sight:2},tags:'tool wood',value:40}
   },
-  init:()=>({started:false,burials:[],...treestate()}),
+  init:()=>({...constitution(),started:false,burials:[],...treestate()}),
   scene(c){
     if(c.at===tree)return treeScene(c)
     const f=c.f,i=places.indexOf(c.at)
@@ -71,7 +74,7 @@ export default {
       })
       return
     }
-    if(i>=0)return local(c,add,i)
+    if(i>=0){canvass(c,add,i);return local(c,add,i)}
     council(c,add)
   },
   journal(c){

@@ -1,3 +1,4 @@
+import {endorsed,nominee,rightful,veteran,lawText} from './law.mjs'
 import {lands,gifts,powers,titles,person,idName,adult,living,kinAt,elder,ruler,reign,orders,short,describe,spend,sub,quiet,back,grant,free} from './common.mjs'
 
 // Fia and Iva are the unnamed women from “Of a girl older than her mother”
@@ -69,6 +70,9 @@ export function crown(f,next,report){
   if(f.king===next?.id)return
   const rival=first(f)
   for(const d of f.fiefs)if(d.rebel===next?.id)d.rebel=0
+  const clear=next&&rightful(f,next)
+  f.elected=!!next&&endorsed(f,next)
+  f.votes=[0,0,0,0]
   f.heir=0
   f.king=next?.id||0
   if(!next){
@@ -78,7 +82,7 @@ export function crown(f,next,report){
   f.reigns++
   next.ruled=true
   report.push('The bells clash for '+next.name+' '+titles[next.gift]+', aged '+next.age+'. '+powers[next.gift])
-  if(rival&&rival.id!==next.id&&!rival.sworn){
+  if(!clear&&rival&&rival.id!==next.id&&!rival.sworn){
     const district=f.fiefs[rival.land]
     district.rebel=rival.id
     report.push('“I am the elder.” '+rival.name+' bars the road into '+lands[rival.land]+'. No tribute until you win a settlement there or the claimant dies.')
@@ -101,12 +105,14 @@ export function years(f,i,report){
     }
   }
   for(const p of group){
+    if(f.fiefs[i].wall===2&&adult(p))p.veteran=true
     p.age=Math.min(70,p.age+6)
     if(p.age>=70){
       f.burials.push(p.id)
       if(f.burials.length>12)f.burials.shift()
       report.push(p.name+' dies at seventy. '+funeral(p))
       if(f.heir===p.id)f.heir=0
+      f.votes=f.votes.map(id=>id===p.id?0:id)
       for(const d of f.fiefs)if(d.rebel===p.id){d.rebel=0;report.push('The claim lapses. The gates swing open.')}
     }else if(p.age>=18&&p.age<24){
       report.push(p.name+' comes of age. '+[
@@ -120,6 +126,11 @@ export function years(f,i,report){
 }
 export function succession(f,report){
   if(!ruler(f)||!adult(ruler(f))){
+    const child=person(f,f.heir)
+    if(f.law==='testament'&&child&&child.age<18){
+      if(f.king)report.push('The Commons guard the chair for '+child.name+'.')
+      f.king=0;f.elected=false;return
+    }
     const next=heir(f)||elder(f)
     if(next||f.king)crown(f,next,report)
   }
@@ -128,7 +139,7 @@ export function familyScene(f){
   const p=person(f,f.selected)
   if(!p){
     const claimant=first(f)
-    return 'Seniority follows age, even across generations. The eldest eligible adult'+(claimant?' is '+claimant.name:' will inherit')+'. Pass over an unsworn elder and they withhold the tribute of their fief. Death comes at 70. Children learn from an adult with a different gift and serve from 18.'
+    return (f.law?lawText(f)+'\n\n':'')+'Seniority follows age, even across generations. The eldest eligible adult'+(claimant?' is '+claimant.name:' will inherit')+'. Pass over an unsworn elder and they withhold the tribute of their fief. Death comes at 70. Children learn from an adult with a different gift and serve from 18.'
   }
   return epitaph(f,p)+'\n\n'+(p.age>=70?'At rest in '+lands[p.land]+'. '+funeral(p):say(f,p)+'\n\n'+
     'Age '+p.age+running(f,p)+' · '+lands[p.land]+'. If crowned, '+powers[p.gift].toLowerCase()+
@@ -178,6 +189,7 @@ export function family(c,add){
     return
   }
   sub(add,'list','See the whole family','',()=>{f.selected=0;f.page='house';c.log('The pages bring back the great roll.')})
+  nominee(c,add,p)
   if(p.age>=70)return
   const meeting=f.cities[3]===2?0:1
   if(!adult(p)&&p.second<0&&f.cities[0]===2)for(const [i,g] of gifts.entries())if(i!==p.gift)sub(add,'lesson'+i,'Learn '+g+' in the City in a Sheaf','Permanent second gift.',()=>{p.second=i;c.log('In the cornfields the child learns the art of '+g+'.')},'Childhood')
@@ -194,12 +206,12 @@ export function family(c,add){
     },'Succession')
     else{
       sub(add,'revoke','Withdraw the nomination','Return to seniority.',()=>{f.heir=0;c.log('The herald picks out the gold thread.')},'Succession')
-      const rival=first(f)
-      add('retire','Hold a coronation now',{hours:1,group:'Succession',disabled:orders(f)||short(f,[0,0,2])||(f.retired?'One coronation by decree per council':''),
-        hint:'One order and 2 silver. '+powers[p.gift]+(rival&&rival.id!==p.id&&!rival.sworn?' '+rival.name+' will secede with '+lands[rival.land]+'.':'')
+      const rival=first(f),service=veteran(f,p),cost=service?[]:[0,0,2],n=service?0:1
+      add('retire','Hold a coronation now',{hours:1,group:'Succession',disabled:orders(f,n)||short(f,cost)||(f.retired?'One coronation by decree per council':''),
+        hint:(service?'Free by service. ':'One order and 2 silver. ')+powers[p.gift]+(!rightful(f,p)&&rival&&rival.id!==p.id&&!rival.sworn?' '+rival.name+' will secede with '+lands[rival.land]+'.':'')
       },()=>{
         const report=[]
-        spend(f,[0,0,2]);f.retired=true
+        spend(f,cost,n);f.retired=true
         crown(f,p,report)
         c.log(quiet(f,report.join('\n\n')))
         grant(c,'succession','Set the next sovereign on the throne of the Yearwood')

@@ -71,6 +71,7 @@ function attack(f,report){
   if(win){
     spend(f,cost,0)
     f.wins++;f.horns++
+    for(const p of kinAt(f,i).filter(adult))p.veteran=true
     outcome+='Hold'+(gap?' for '+describe(cost):' without losses')+'. Gain one antler.'
   }else{
     f.fiefs[i].taken=true
@@ -93,13 +94,13 @@ export function forecast(src){
     succession(f,report)
   }
   // Keep initial characters, living kin, twelve tombs, and their direct relatives.
-  const keep=new Set([1,2,3,4,5,6,...f.burials,...living(f).map(p=>p.id)])
+  const keep=new Set([1,2,3,4,5,6,f.ghost,...f.burials,...living(f).map(p=>p.id)])
   for(const p of f.kin.filter(q=>keep.has(q.id))){keep.add(p.parent);keep.add(p.ward)}
   f.kin=f.kin.filter(q=>keep.has(q.id))
   const event=hunt[f.turn],story=event?.[2]||''
   const battle=event?attack(f,notes):''
   f.turn++;f.retired=false;f.imported=false
-  f.orders=2+Number(reign(f,2))+Number(f.ending==='The children have the ladder.')
+  f.orders=2+Number(f.elected)+Number(reign(f,2))+Number(f.ending==='The children have the ladder.')
   quiet(f)
   return {f,battle,story,notes,report}
 }

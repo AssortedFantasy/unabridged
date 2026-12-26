@@ -4,7 +4,16 @@ export const turn=(a,b)=>path('time year'+a+' year'+b+' pass')
 export const season=Array.from({length:8},(_,i)=>turn(i%4,(i+1)%4))
 const climb=(i,seq,choice=0)=>[path('climb'+i+' pair'),Array.from(seq,k=>'crown:step'+k),'crown:choose'+choice]
 export const all=[start,season,'crown:oren',climb(0,'01001101',1),climb(1,'11000101'),climb(2,'10110010'),climb(3,'11001001',1)]
+const suit=s=>s.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'bar:will'+k)
+const court=['go:green','go:vine','go:free','go:court','go:barHall','bar:join',...suit('@barReturn open')]
+const hall=suit('@barHall @court @free @vine @orchard @crownHall')
+const adopt=id=>[court,suit('seal flood bell bell bell bell pay0 pay3 pay3 '+id),hall,path('cup adopt')]
 export const tests=[
+  {name:'the sovereign in the glass',steps:[adopt('ancestors'),turn(1,1),turn(1,1),path('house tombs tomb2 regent')],check:c=>c.f.ghost===2&&c.f.king===3},
+  {name:'child under the will',steps:[adopt('testament'),path('house kin5 minor back'),turn(1,1),turn(1,1),turn(0,2)],check:c=>c.f.king===5&&c.f.fiefs.every(q=>!q.rebel)},
+  {name:'vote of the fiefs',steps:[adopt('electors'),path('house kin1 heir back @crownGold vote @crownHall @crownSpurs vote @crownHall'),turn(2,1),path('@crownPort vote @crownHall house kin1 retire'),turn(1,2)],check:c=>c.f.elected&&c.f.orders===3&&c.f.king===1},
+  {name:'a crown from the field',steps:[adopt('service'),turn(1,1),turn(2,3),path('house kin1 heir retire')],check:c=>c.f.king===1&&c.f.orders===2},
+  {name:'take the envoy home',steps:[court,hall,path('cup house kin3 envoy back @orchard @vine @free @court @barHall @barReturn'),suit('edit2 rule4 seal')],check:c=>c.done('crown:envoy2')&&c.state.flags.bar.probate.draft[2]===4},
   {name:'the missing week',steps:[all,path('week catch down')],check:c=>c.done('crown:week')&&c.has('crownWeek')&&c.done('crown:home')&&c.f.mem.length===4},
   {name:'separate generations',steps:[start,turn(1,1),turn(1,1)],check:c=>c.f.king===3&&c.f.kin[1].age===70&&c.f.kin[0].age===19&&c.done('crown:succession')},
   {name:'the rightful heir',steps:[start,path('house kin1 heir retire'),turn(0,1),path('@crownPort pardon')],check:c=>c.f.king===1&&c.done('crown:peace')},

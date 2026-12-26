@@ -43,6 +43,17 @@ Read **Of a girl older than her mother** under Ways of reckoning a year in the [
 
 The Seal of the four fiefs aids speech and Heart, the Horn of the White Hunt adds speed and guard, and a Pocket starship aids sailing and sight.
 
+### The law of the Four Gates
+
+At [the Court of Three Kings](bar.md), open the will through the little door. Return to the Hall of Boughs and select an adult in the royal family to testify. Each envoy travels once at a cost of one order. Greengold covers the Beacon, the Spurs cover Flood Mill, Merrowick covers the Garth and Vesper covers Salt Quay. Testimony enables local ballots and can cover one claim.
+
+A statute sealed at the Four Gates can be enacted here permanently.
+
+- **A right to name an heir** prevents opposition to a nomination. Name a child and the Commons govern until the child turns eighteen.
+- **A vote at every gate** allows a vote in each free fief for the nominee. Three votes prevent opposition and give an extra order at each refresh during the new reign.
+- **A place for the dead** lets you seat a deceased sovereign as regent from the family vault. Their power replaces the living sovereign’s. Children can learn from them anywhere.
+- **A crown for service** lets a veteran take the crown without cost or opposition. Adults qualify by winning a defence in residence or spending six years at a double wall.
+
 ## Spoilers
 
 Earn the seal by granting all four charters, the horn by winning four fields and the ship by building all four great works. A useful opening is to give six years each to the Spurs and Greengold. This brings in cavalry and food, and Kit learns Sheaf from Fia if you leave them in Greengold.

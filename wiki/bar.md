@@ -40,7 +40,40 @@ Open talks with 2 standing and 2 fraud. Terms cost bargaining power. Accepting c
 
 Divide the fund between pay, the sick room, passage and your fee. The union card pays extra on public day jobs while equipped. The medical bag adds health and heart. Travel warrants and medical supplies help at the [Window Baths](spy.md).
 
+## Court of the Four Gates
+
+Swear in and step through the little door to the **Court of the Four Gates**. This civil bench is independent of your other cases. Open the duchess’s will and hear the four claimants.
+
+### Dividing the estate
+
+People ask for their favourite property. If two people want the same place, the place keeps the one ranked earlier under its rule. The loser tries the next choice. **Read how the claims moved** to follow the chain. Change one rule at a time and see the new awards before sealing. Visit an estate to take its poll. Walking two estates also lets you switch desks so properties make the offers and people choose.
+
+Sealing is final. First choice gives the heir three writs of consent, second two, third one and last none. Visit each new owner before calling out the river guard for one extra writ or two with a promise attached.
+
+### The river guard
+
+Water arrives at the Beacon from upstream and at Salt Quay from the sea. Only the bell advances a watch. Issue up to two orders before each bell. Each owner can act once per watch. An order uses one of their writs. When they run out, compelling them creates a claim against the court.
+
+- A sluice moves up to three feet between a river or sea gate and either inland property. The receiving owner supplies the writ.
+- Will’s siphon moves up to four feet anywhere. Agnes adds two feet to any bank for the whole emergency.
+- Jory pumps three feet from the guild holding. Salt drains three at the Beacon or Quay.
+
+The mill and quay each drain one foot before testing the banks. Equal is safe. You can recall any order until you ring the bell.
+
+### Passing a law
+
+After four watches, pay claims out of four shares plus one for every two safe watches. Breach, last choice, each forced order and an outstanding covenant each cost one. Visit a property for relief or to keep your word. Old precedents may help. You can reconsider payments until you pass **one permanent statute**. Settle both sponsors’ claims first.
+
+| Statute | Sponsors | Once per criminal hearing |
+| --- | --- | --- |
+| A right to name an heir | Will and Jory | Seal the private exhibit |
+| A vote at every gate | Agnes and Will | Move two points between judges |
+| A place for the dead | Agnes and Salt | Recover two turns |
+| A crown for service | Jory and Salt | Contradict a claim without spending a turn or disclosing an exhibit |
+
 ## Connections
+
+In [A Crown in the Yearwood](crown.md), the royal family can send envoys after the will is opened. They enable local ballots and compensation. A royal succession lets you reverse the bidding desks. Four royal charters open all the polls. After passing a statute, enact it at the Hall of Boughs to change how the crown passes.
 
 In [The court of small forfeits](heist.md), return a stolen part or force an inquiry to call a witness in The queen’s left hand. Three acquittals earn Counsel’s black silk, a free point during cross-examination while turns remain. The silk can also free arrested operatives in [A Common Air](spy.md).
 
@@ -61,3 +94,14 @@ For The penny loaf, gather the oven clause and test loaf. Object to the secondha
 Resolve five cases to unlock Sella’s trial. After eight decisions, three precedents allow public reports, doubling enforcement pay. Five confidences kept allow private chambers, where teaching pays ink and coin. The choice of practice is permanent.
 
 If you qualify for neither, you can take the paupers’ circuit. Petitions pay two loaves for the first 56 days from signing on, then seven coins each. You can ride out the remaining year at the court. This advances time in every adventure.
+
+### Keeping all four banks dry
+
+Leave Family in force everywhere and seal. You can start immediately.
+
+1. Sluice from the Beacon to Flood Mill. Bank the Beacon. Ring.
+2. Sluice from the Beacon to the Garth. Drain Salt Quay. Ring.
+3. Bank Salt Quay. Drain the Beacon. Ring.
+4. Use Will’s siphon from the Beacon to Flood Mill. Drain Salt Quay. Ring.
+
+You receive the Lamp of the river guard. Pay one share to Jory to secure every signature and receive the Book of the Four Gates when you pass a law.
