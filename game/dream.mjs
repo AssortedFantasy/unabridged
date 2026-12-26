@@ -4,6 +4,8 @@
 // dream:child restores Tam's memory. dream:town or dream:owner gives dmBook.
 // dream:charter gives dmStamp (inn → dmHouse). dmDrop, dmWing, dmIvory,
 // dmHinge are the four renewable objects. The rest of the save is private.
+// band.mjs owns dreamStage. dream:reed gives dreamReed, dream:playbill
+// opens a stage door to wakingStall, dream:whole enables duet swaps.
 // To add a night interaction see thread.mjs and a sleeper module. top(f)
 // is transient. Long-lived discoveries and unfulfilled promises belong to f.
 import * as lin from './dream/lin.mjs'

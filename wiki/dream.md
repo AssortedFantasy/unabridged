@@ -64,11 +64,26 @@ The band’s visiting musicians come from the [lemon stall](waking.md). Hush let
 
 ### Annet’s operas
 
-The first thumb concert gives a reed of a borrowed minute. At the lemon stall it cancels one beat’s lead cost per chase. A first visit to the dew baths, hairs at the wrist, pen mark or little finger moon also yields a missing raindrop, gull feather, night tooth or door pin respectively after a successful show.
+The first thumb concert gives a reed of a borrowed minute. At the lemon stall it cancels one beat’s lead cost per chase. Mrs Batt replaces a lost reed for 1 wood. A first visit to the dew baths, hairs at the wrist, pen mark or little finger moon also yields a missing raindrop, gull feather, night tooth or door pin respectively after a successful show.
 
 The fifth show chooses the ending. Finishing it adds that opera’s law to the reed. Play the reed inside a dream for a second law lasting all night, even if you wake a single layer. Complete all four premieres on different tours to unlock the broken laws too.
 
 Try Marda at the dew baths. Play cover early, then use Trapdoor to score it without spending it. At the invisible audience, lean on requests and alternate two images to get the breath back. Keep noise low for the rainy finale. A hard bill adds 9 to every applause target and 2 to incoming noise. Finish one without retries for a conducting baton with 2 focus and 2 speech.
+
+### The entire audience is you
+
+After the first successful concert and the knight’s first four lines at the [lemon stall](waking.md), finish or disband the current company. Choose **Stage the diary in the hat**. This show includes Hush’s pocket and Rye’s foresight.
+
+Speak one new line in each of four bars, alternating hand and voice. A match with the last image earns 3 applause and a benefit specific to that line. Once per show you may speak a mismatch for 2 noise instead. The image survives the bar line, so Hide and Name can share the same gull. Bank cards for later bars in Hush’s pocket.
+
+| Image | Hand | Voice |
+| --- | --- | --- |
+| Rain | Take | Find |
+| Gull | Hide | Name |
+| Tooth | Give | Keep |
+| Door | Bite | Spit out |
+
+Finish all four lines with at least 48 applause. The stage door now goes both ways to the lemon stall. Repeat with fresh lines to cover all eight parts and learn to exchange the two halves of a duet.
 
 ### Lin’s post
 

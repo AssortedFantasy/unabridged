@@ -5,6 +5,7 @@
 import {figure,keys,top,spell,object} from './thread.mjs'
 import {cards,deck,rares,describe,label,shuffle,draw,play,preview,symbols} from './score.mjs'
 import {forks,houses} from './tour.mjs'
+import {lines,subtitle,speak,finishPortrait} from './portrait.mjs'
 
 export const reed={
   name:'Reed of a borrowed minute',desc:'Play a finished opera as an extra law in a dream. Steal a beat in the races inside a stone knight’s glove.',
@@ -27,6 +28,7 @@ const request=b=>houses[b.site].ask[b.bar]
 const sound=b=>+houses[b.site].din[b.bar]+(b.hard?2:0)
 const danger=b=>b.lock?0:Math.max(0,sound(b)-b.cover)
 const goal=b=>houses[b.site].goal+(b.hard?9:0)
+const won=b=>b.score>=goal(b)&&(b.site!=='life'||b.parts.length===4)
 const bill=b=>b.route.map(k=>houses[k].title).join(' → ')
 const chosen=c=>Object.values(c.f.days).filter(x=>cards[x])
 const cardList=a=>a.map(x=>cards[x].name).join(' · ')||'empty'
@@ -45,6 +47,7 @@ function deal(c,b){
 }
 function concert(c,id){
   const b=c.f.band,t=houses[id]
+  if(id==='life'){b.lines={...lines(c)};b.parts=[];b.prompted=false}
   Object.assign(b,{site:id,page:'show',bar:0,score:0,cover:b.cast==='river'?3:0,
     trace:'',chord:'',bank:false,next:0,used:[],discard:[],pile:shuffle(c,b.stock),hand:[],pocket:''})
   deal(c,b)
@@ -78,13 +81,14 @@ function premiere(c,b){
 }
 function stop(c,b){
   const f=c.f,id=b.site,t=houses[id]
-  if(b.noise>=12||b.score<goal(b)){
+  if(b.noise>=12||!won(b)){
     b.trips++;b.page='retry';b.noise=0
     c.log((b.score<goal(b)&&b.bar>=t.ask.length?'You reach the end of the score to a thin smattering of applause.':'Far above you a vast eyelid opens. The usher makes a grab for the orchestra.')+'\n\nThe company can begin this show again in a quiet house. Your deck and earlier concerts are safe.')
     return
   }
   b.total+=b.score;b.route.push(id)
   c.log(t.end+'\n\n'+b.score+' applause. '+b.noise+' noise carries to the next house.')
+  if(id==='life'){finishPortrait(c,b);return}
   if(!f.halls[id]){
     f.halls[id]=true
     if(id==='hem'){
@@ -108,7 +112,7 @@ function bar(c,b){
   b.cover=b.bank?left:0
   b.bar++
   c.log('The bar closes. '+hit+' noise gets through.'+(b.site==='basin'?' The baths return '+left+' applause.':''))
-  if(b.noise>=12||b.bar>=t.ask.length||b.score>=goal(b)){stop(c,b);return}
+  if(b.noise>=12||b.bar>=t.ask.length||won(b)){stop(c,b);return}
   if(b.site==='ink'&&b.used.length)c.log(cards[b.used.pop()].name+' vanishes down a drain in the writing.')
   b.discard.push(...b.used.splice(0))
   if(b.site!=='D')b.discard.push(...b.hand.splice(0))
@@ -119,7 +123,7 @@ function tap(c,b,i){
   const result=play(b,i,request(b))
   draw(c,b,result.pull)
   c.log(result.text)
-  if(b.noise>=12||b.score>=goal(b))stop(c,b)
+  if(b.noise>=12||won(b))stop(c,b)
 }
 function show(c,add,b){
   const {hand}=b
@@ -128,7 +132,12 @@ function show(c,add,b){
       const a=cards[id]
       add('note'+i,(i+1)+'. '+label(a),{...free,group:'Play a card',hint:preview(b,i,request(b)),disabled:a.cost>b.breath?'Out of breath':''},()=>tap(c,b,i))
     }
-    add('line','End bar · +'+danger(b)+' noise',{...free,hint:'Discard and draw a new hand. Check the local rule first.'},()=>bar(c,b))
+    const waiting=b.site==='life'&&b.parts.length<=b.bar
+    if(waiting)speak(c,add,b,()=>{if(won(b))stop(c,b)})
+    add('line','End bar · +'+danger(b)+' noise',{...free,disabled:waiting?'Speak a line first.':'',hint:'Discard and draw a new hand. Check the local rule first.'},()=>bar(c,b))
+    if(waiting&&(b.noise>=10||b.prompted))add('abortVerse','Give up this performance',{...free,hint:'Keep the company and retry from the first line.'},()=>{
+      b.noise=12;stop(c,b)
+    })
   }
   if(canPocket(b)){
     add('pocket',b.pocketing?'Return to the score':'Hush’s pocket',{...free,hint:'Store or exchange one card without spending breath. Empty it before the show ends.'},()=>{
@@ -174,13 +183,13 @@ export function stage(c){
   const f=c.f,b=f.band
   if(!b)return (f.lastBill?'Last tour · '+f.lastBill:'Pick a bandleader. Take a company of musicians through five concerts in the minute before Mrs Batt wakes.')+
     '\n\nPremieres · '+keys.map(k=>figure[k]+' '+(f.songs[k]||'—')).join(' · ')+(chosen(c).length?'\n\nFrom the waking world · '+cardList(chosen(c)):'')
-  const line='Concert '+(b.route.length+1)+'/5 · '+bandmates[b.cast][0]+(b.hard?' · Hard bill':'')+' · '+b.stock.length+' cards · '+b.noise+'/12 noise'
+  const line=(b.site==='life'?'Encore':'Concert '+(b.route.length+1)+'/5')+' · '+bandmates[b.cast][0]+(b.hard?' · Hard bill':'')+' · '+b.stock.length+' cards · '+b.noise+'/12 noise'
   if(b.page==='show'){
     const t=houses[b.site],i=b.bar
     return [t.title+' · Bar '+(i+1)+'/'+t.ask.length+' · '+b.score+'/'+goal(b)+' applause',
       b.breath+' breath · '+b.cover+' cover'+(b.bank?' banked':'')+' · '+b.noise+'/12 noise · '+(b.lock?'Gates locked':sound(b)+' incoming')+' · +'+danger(b)+' at bar line',
       'Request · '+figure[request(b)]+' (+'+(b.site==='cells'?5:2)+') · Played · '+(symbols(b.trace)||'—')+' · Draw '+b.pile.length+' · Discard '+b.discard.length,
-      t.law,canPocket(b)?'Pocket · '+(b.pocket?cards[b.pocket].name:'empty'):'',canRead(b)?'Next · '+cardList(b.pile.slice(-3).reverse()):'',
+      t.law,b.site==='life'?subtitle(b):'',canPocket(b)?'Pocket · '+(b.pocket?cards[b.pocket].name:'empty'):'',canRead(b)?'Next · '+cardList(b.pile.slice(-3).reverse()):'',
       i===0&&!b.used.length?'Hit the applause target before noise reaches 12. Cover stops incoming noise only. Read the score for patterns.':''
     ].filter(Boolean).join('\n\n')
   }
@@ -191,6 +200,9 @@ export function stage(c){
 export function invite(c,add){
   const f=c.f
   if(f.nights.length||!f.price&&!f.dawn&&!c.done('waking:taste'))return
+  if(f.halls.hem&&!c.has('dreamReed'))add('mendReed','Carve a new reed',{group:'Mrs Batt',cost:{wood:1}},()=>{
+    c.give('dreamReed');c.log('The first note comes out a whisper. By the third there are twelve people in the room asking what time the show starts.')
+  })
   add('needle',f.band?'Return to the miniature band':'Hear the band inside the needle',{...free,group:'Mrs Batt',hint:'Lead an opera company down to the little country on her thumb.'},()=>{
     c.move('dreamStage');c.log(f.seenBand?'You put your ear to the loop of thread. The overture has already begun.':first)
     f.seenBand=true
@@ -199,6 +211,11 @@ export function invite(c,add){
 export function band(c,add){
   const f=c.f,b=f.band
   if(!b){
+    if(c.done('waking:down')&&f.halls.hem&&lines(c)){
+      add('self','Stage the diary in the hat',{hours:1,group:'A personal encore',hint:'One performance, four lines drawn from your own adventures. '+(f.spoken?.length||0)+'/8 parts heard.'},()=>{
+        begin(c,'brim',false);concert(c,'life')
+      })
+    }
     const guests=['river','ice','blind']
     if(c.done('waking:taste'))guests.push('hush')
     if(c.done('waking:rye'))guests.push('catcher')
@@ -227,6 +244,9 @@ export function band(c,add){
     })
   }
   add('readScore','Read the score',{...free,group:'Conductor',hint:'Card play, patterns, noise and cover.'},()=>c.log(teacher))
+  if(f.booklet&&c.items.wakingHat)add('lemons','Stage door to the lemon stall',{group:'Conductor',hint:'Pause any tour. Return from the same stall.'},()=>{
+    c.move('wakingStall');c.log('Mrs Batt catches the hem of your coat in the needle as you go. The other end of the stitch is in a little lemon cart.')
+  })
   add('backstage','Climb back through the needle',{...free,group:'Conductor',hint:'Pause the tour exactly here.'},()=>{
     c.move('dmHouse');c.log('A dry snap of thread and the smell of warm milk.')
   })

@@ -98,10 +98,35 @@ function guide(c,path){
   }
   c.log('I don’t recognise this line. Try going back a move or two. From the start, in full slides: '+path+'.')
 }
+
+// Both halves of a ring can be present without satisfying either poem.
+// This trail is deliberately orthogonal to the house's demanded lines.
+const vows=[
+  ['Find','Rye takes a twist of the hair out of the brush. All this way he has carried hers in a locket at his throat. It is grey at both ends, with a reddish brown stretch where she tried being a redhead. She finds a second lock of hair. The dark brown of Hush’s youth and then nothing. Unkind of nature to take it all at once.\n\n“Put mine in with them,” says Box. He is much nearer being dead than either of them likes to think.'],
+  ['Name','In the baths the attendant asks them to put down on the paper what relation they are to the deceased. “I was his wife,” says Rye. “Likewise,” says Hush. They have a quiet argument about the very first night the three of them got together. Was there or was there not a small dog present?\n\nThe attendant cuts the hair off the dead man’s head and puts it in an envelope marked FAMILY.'],
+  ['Keep','They will have no children. They will get old. On the last night of the show somebody will have to close the gate.\n\n“But which of us?” says Rye.\n\nBox thinks. In the end they agree that the last two should have one more race. The loser must sweep out the ground. The winner gets to sit on a high stool and watch.']
+]
+function knots(c,add){
+  const f=c.f
+  if(!f.solved.trick||!c.done('waking:ear')||f.side!==2||c.done('waking:braid'))return
+  const i=f.pos.indexOf(12,4)-4
+  const ready=f.pos[3]===12&&i>=0&&i<3&&!f.vows.includes(i)
+  if(ready)add('strand',vows[i][0]+' the hair in the ring',{hours:0,hint:'A memory outside the poem. Keep your position.'},()=>{
+    f.vows.push(i);c.log(vows[i][1])
+    if(f.vows.length===3){
+      c.give('wakingChain');c.mark('braid','Saw the end of the winter fair');c.xp('heart',2)
+      c.log('You are back at the foot of the ladder. They came in level. Side by side on two high stools they sit long into the evening watching the snow come down over the litter of the fair. Each has a broom in one hand. Between the two free hands run three plaits of hair and on them the wedding rings go sliding to and fro.\n\nYou wake a little, just enough to feel what you have round your neck.')
+    }
+  })
+  else add('vows','Listen for the two rings',{hours:0,hint:'A second trail. Bite the ring and bring Find, Name or Keep to hair on the other side.'},()=>{
+    c.log('Three strands in one braid. Set Bite on the ring at the centre of the hand. At the same time put one of these on the hair at the centre of the face: '+vows.filter((v,j)=>!f.vows.includes(j)).map(v=>v[0]).join(', ')+'.\n\nTry one-square slides from the start of a duet. Move against the edge of the hand to send the face on alone.')
+  })
+}
 export function mind(c,add){
   const f=c.f,p=pieces[f.play],s=letters(f)
   const free={hours:0}
   if(match(f.pos,p.goal))add('listen','Let the impulse through',{...free,hint:extra(f,p)?'Hear both voices.':'Hear the memory. Revisit for other lines.'},()=>listen(c))
+  knots(c,add)
   if(!f.tools)for(let v=0;v<4;v++){
     for(let d=0;d<4;d++){
       const positions=slide(f.pos,v,d,f.mode),log=[],label=[]
@@ -116,6 +141,12 @@ export function mind(c,add){
     }
   }
   const group='In the nerves',opt={...free,group}
+  if(f.side===2&&c.done('dream:whole'))add('reverse','Swap both halves of the duet',{...opt,hint:'Move the hand’s four verbs to the face’s positions and vice versa.'},()=>{
+    f.past.push([f.pos,'the swap',''])
+    if(f.past.length>48)f.past.shift()
+    f.pos=f.pos.slice(4).concat(f.pos.slice(0,4));f.steps++
+    c.log('The footlights come up on the wrong side of the curtain. '+poem(f))
+  })
   if(f.past.length)add('undo','Undo '+f.past.at(-1)[1],{...opt,hint:'Up to 48 slides. The knight still remembers choosing the verb.'},()=>{
     f.pos=f.past.pop()[0];f.steps--;c.log(poem(f))
   })
@@ -133,7 +164,7 @@ export function mind(c,add){
     })
   }
   if(!match(f.pos,p.goal))add('nudge','Ask for the next move',opt,()=>guide(c,p.path))
-  if(p.extra&&!extra(f,p))add('deep','Ask about the undertone',opt,()=>guide(c,p.deep))
+  if(p.extra&&(!extra(f,p)||!match(f.pos,p.goal)))add('deep','Ask about the undertone',opt,()=>guide(c,p.deep))
   add('pause','Return to the lemon stall',{...opt,hint:'Pause the current poem. Starting another replaces the position.'},()=>{
     c.move('wakingStall');c.log('You let go of the knuckle. The pressure of it stays in the palm.')
   })

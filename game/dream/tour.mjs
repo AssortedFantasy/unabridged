@@ -1,6 +1,12 @@
 // Tour geography. Every house prints its request and incoming noise in
 // bar order. Special acoustics are applied in band.mjs.
 export const houses={
+  life:{
+    title:'The entire audience is you',ask:'RGTD',din:'3456',goal:48,
+    law:'Speak one new diary line per bar, hand then mouth in turn. Match the last image. Once per performance a prompter allows a mismatch for 2 noise. Finish all four and reach 48 applause.',
+    intro:'The company has turned the seats around. When the curtain goes up, you find yourself looking into the backs of your own heads. A very small knight walks out of your hat to take the stage. From somewhere in the gods a voice calls for the story of his life.',
+    end:'At the curtain call no one wants to get up. Three hundred versions of you! All remembering the same afternoon and hoping for another look at it. Eventually the little knight walks up the aisle along the tops of the seats, shaking hands and asking you to go home.'
+  },
   hem:{
     title:'The back of the thumb',ask:'RGD',din:'223',goal:15,
     intro:'You stand on a ridge of skin conducting twelve women with an eyelash. The drum is a fleck of biscuit in a tightly stretched stocking. In the distance a small green train is attempting the knuckle.\n\n“Our girl’s in there somewhere,” says Mrs Batt, very faintly. “We have till I wake up.”',

@@ -86,5 +86,5 @@ export function field(f,off=0){
   }).join('\n\n')
 }
 export function poem(f,pos=f.pos){
-  return pos.map((p,i)=>line(f,i,p)).join(' ').replace(/(\. )(I )/g,'$1$2')
+  return pos.map((p,i)=>line(f,i,p)).join(' ')
 }

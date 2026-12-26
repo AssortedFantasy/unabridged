@@ -1,3 +1,5 @@
+// dream/portrait reads f.diary only after waking:down. Integers 0..3 are
+// the four hands, 4..7 the four voices in the order listed below.
 // Opt-in diary. Event names and quantities come from play. A single sentence
 // of each kind is enough. No log inspection, no calls into another adventure.
 const kinds=[
@@ -58,6 +60,12 @@ export function bonuses(c){
 export function brim(c,add){
   const f=c.f,opt={group:'A hat of his own',hours:0}
   if(f.archive||!c.done('waking:crowd'))return
+  if(c.done('dream:playbill')&&c.items.dreamReed){
+    add('readBook','Read the opera inside the hat',opt,()=>c.log(c.state.flags.dream.booklet))
+    add('opera','Stage door to the theatre on the thumb',{group:opt.group,hint:'Go to the band inside Mrs Batt’s needle.'},()=>{
+      c.move('dreamStage');c.log('Linnet folds the world into a little cone of yellow light. The band has been expecting you.')
+    })
+  }
   if(!c.has('wakingHat')){
     add('mendHat','Make another hat of a hundred heads',{...opt,hours:1,cost:{cloth:1}},()=>{
       c.give('wakingHat');c.log('Everyone tries it on. Now it will do.')
@@ -83,6 +91,7 @@ export function brim(c,add){
     f.free=true;f.colour=[0,4].map(j=>kinds.findIndex((_,i)=>i>=j&&f.diary[i]))
     c.mark('down','Gave the thirteenth knight a life of his own');c.xp('heart',3)
     c.log(trail(f)+'\n\n“I,” he repeats a few times. And then, with a good deal of feeling, “You.”\n\nWhen he shakes your hand it feels like a fly landing, taking off and landing again. He tucks his little pencil up behind his ear and walks off on his own. The brim of your hat runs all the way round the world. He’ll be home by supper.')
+    if(c.items.dreamReed)c.log('Mrs Batt takes bookings at the Sleepers’ Exchange by the Velvet Border. Conduct one concert inside her needle and you can put these lines on the stage.')
   })
   if(f.free){
     for(const [i,[v,,trait]] of kinds.entries())if(f.diary[i]){

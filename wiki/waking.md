@@ -39,6 +39,8 @@ Use these full slides from the beginning of each piece to hear all the undertone
 | Steal the price of a bath | TS BS TW GS TE TN BW |
 | Take the whistle out of noon | TS HS GW TN TE HN GN |
 
+With three undertones and the big trick complete, replay any duet to look for the rings. Switch to one-square slides and play TN TN TW TW, then Find the hair. Reset, choose one-square slides again and use HE HE HS HS to Name it. Reset and try GS GS GW GW in single steps to Keep it. Each strand survives the reset. The winter fair braid gives 1 Heart, 2 spirit and 1 luck.
+
 ### Rescue the audience
 
 Rye predicts from your last 48 verb choices, including practice, undone moves and the corresponding face verbs. She favours recent moves and what usually comes next after a familiar sequence. Watch her call. You can follow the ghost of an old run to make her repeat your moves from that run before pursuing normally.
@@ -52,3 +54,5 @@ Every beat costs 1 lead, or 2 at a gap (!). A correct call cancels your move and
 ### A new hat
 
 After all three rescues, name the knight and equip the hat of a hundred heads. Wait, rest, travel and buy wood for the first four lessons. Return to the stall and read aloud. You can sew one hand trait and one voice trait into the hat and change them freely. The diary records the first instance of each kind of action while wearing it. Gain experience, earn a deed and spend or sell a non-coin item to finish the other lessons.
+
+Once the knight has a life of his own, win a concert with [Mrs Batt’s band](dream.md) and finish or disband your current tour. Stage your diary as an encore for a two-way stage door between the stall and the needle. Performing all eight parts across several shows lets you exchange the four positions on each side of any duet in one move.
