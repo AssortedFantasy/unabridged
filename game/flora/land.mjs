@@ -52,7 +52,7 @@ export function niche(d,site){
   return {distance:min,where,good:min<=(site.work.glass?4:2),close:min<=1}
 }
 const rainNeed=g=>['blooms','herbs','shade','field'].includes(g)
-const humid=(site,w)=>w.wet||site.water>2||site.work.leat
+const humid=(site,w)=>w.wet||site.water>2||site.work.leat||site.work.bath
 const stressed=(site,g,w)=>(w.heat&&!humid(site,w)&&rainNeed(g))||
   (w.frost&&!site.work.glass&&!['animal','woody','shade'].includes(g))
 export const seasonal=(k,d,w)=>k==='orchard'||d.months.includes(w.season)
@@ -108,7 +108,7 @@ function beat(k,s,w){
     const d=records[p.id]
     if(p.grown>=p.wait||!niche(d,s).good||s.soil<2)continue
     let n=1
-    if((w.wet&&!w.frost||s.work.leat)&&s.water<4)n++
+    if((w.wet&&!w.frost||s.work.leat||s.work.bath)&&s.water<4)n++
     if(stressed(s,d.group,w)&&!s.work.glass)n=Number(s.stamp%2===0)
     p.grown=Math.min(p.wait,p.grown+n)
   }
@@ -193,9 +193,9 @@ export function assess(c,s,d,w,t=c.hour){
     why(cut&&(amount<4||s.soil<3||s.damage),'Need four reserves, three soil and no recent heavy cutting.'))
   return {n,cost,hours,reason,cut,study,season,lens,amount,fair}
 }
-export function note(c,id,studied=false,n=0){
+export function note(c,id,studied=false,n=0,where=c.at){
   const f=c.f
-  const v=f.book[id]??={where:c.at,day:c.day,total:0}
+  const v=f.book[id]??={where,day:c.day,total:0}
   v.total+=n
   if(studied&&!v.study){v.study=true; f.studied++}
   const known=Object.keys(f.book).length
@@ -213,7 +213,12 @@ export function gather(c,add,s,w,d,group='Gather',extra=''){
   const {n,cost,hours,reason,cut,study,season,lens,amount,fair}=assess(c,s,d,w)
   const info=study?d.note:[d.tags.join(' '),(season?'in season':'out of season'),(!lens.good?'poor site':''),fair?'':'weather stress',amount+' reserves'].filter(Boolean).join(' · ')
   add('pick'+id,(study?'Study ':cut?'Load ':'Gather ')+d.name+(study?'':' ×'+n),{group,hours,hint:[info,annotate(c,s,d,cut,study),extra].filter(Boolean).join(' · '),disabled:reason},()=>{
-    note(c,id,study,study?0:n)
+    const lesson=!study&&!cut&&s.work.school&&!f.book[id]?.study
+    note(c,id,study||lesson,study?0:n)
+    if(lesson){
+      c.xp('lore',2)
+      c.log('The children bring a slate for your field notes. '+d.name+' counts as a study.')
+    }
     if(study){
       imprint(c,s,d,cut,true)
       if(c.past==='chart')save(c,s)
@@ -243,6 +248,11 @@ export function plotScene(s){
     const d=records[p.id]
     return d.name+' · '+(!niche(d,s).good?'out of range':rooted(s,p)?'ripe':p.grown+'/'+p.wait+' growth')
   }).join('\n')
+}
+export function standYield(s,k,p,w){
+  const d=records[p.id],lens=niche(d,s)
+  const pollinated=s.work.wildHive||s.brood?.type==='mason'||s.brood?.type==='bee'
+  return 2+Number(lens.close)+Number(seasonal(k,d,w))+Number(s.soil>5)+Number(!!pollinated&&['hedge','blooms','field'].includes(d.group))+Number(ideal(d,k,s))
 }
 export function stands(c,add,s,w){
   const f=c.f,go=turn(c,add),group='Managed stands',cap=s.work.glass?5:3
@@ -278,13 +288,13 @@ export function stands(c,add,s,w){
   })
   s.plots.forEach((p,i)=>{
     const d=records[p.id],lens=niche(d,s),z=land[lens.where]
-    const pollinated=s.brood?.type==='mason'||s.brood?.type==='bee'
-    const n=2+Number(lens.close)+Number(seasonal(c.at,d,w))+Number(s.soil>5)+Number(pollinated&&['hedge','blooms','field'].includes(d.group))+Number(ideal(d,c.at,s))
+    const n=standYield(s,c.at,p,w)
     add('reap'+i,'Harvest '+d.name+' ×'+n,{group,disabled:why(!lens.good,'Restore '+moisture[z.water]+' and '+light[z.cover]+' or use glass.')||
       why(s.soil<2,'Thin soil. Mulch or rest.')||why(!rooted(s,p),'Needs '+(p.wait-p.grown)+' growth.'),
       hint:'Perennial. Costs one soil. Regrows after harvest. Likes '+[...new Set(d.keys.map(k=>earth[land[k].soil]))].join(' or ')+'.'},()=>{
       p.grown=0; s.soil=Math.max(0,s.soil-1)
       note(c,p.id,false,n); c.give(d.item,n);save(c,s);c.xp('wild',1)
+      if(s.work.oven){c.give('bread');c.log('The baker adds a warm loaf to your basket.')}
       c.log('You tie the last bundle, leaving a share at the foot of the stand for next year. '+d.name+' ×'+n+'.')
       if(s.plots.length>=3)c.mark('strip','Brought in a crop from a mixed margin')
     })

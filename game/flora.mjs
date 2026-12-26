@@ -4,6 +4,9 @@
 // Permanent agreements flora:common or flora:carriers. See also :drain,
 // :move, :strip, :nectar, :glass, :homestead, :twelve, :shelf, :flora.
 // Fields are local investments outside the public movement graph.
+// Root barge: quay/fen/jade → look barge pole. :roots, :skiff (floraBarge
+// can tow forest salvage), :circuit, :six, :cartage, :fullbox, :comb,
+// :street. A forestPith canopy connects to Sun after forest:sky.
 import {write,shortcut,listScene,listActions} from './flora/card.mjs'
 import {sense} from './flora/gaze.mjs'
 import {weather} from './weather/climate.mjs'
@@ -12,6 +15,8 @@ import {read,summarize,mode,gather,plotScene,stands,works,ground} from './flora/
 import {finished,bench,broodScene,apiaries} from './flora/bench.mjs'
 import {local,casework,caseScene,lead} from './flora/parish.mjs'
 import tests from './flora/replays.mjs'
+import ferryTests from './flora/barge-routes.mjs'
+import {entry,bargeItems,bargeScene,bargeActions,skyReturn} from './flora/barge.mjs'
 
 for(const id of Object.keys(finished))if(materials[id])throw Error('Raw and finished goods share '+id)
 
@@ -24,6 +29,7 @@ const panels={
 }
 function overview(c,s,w){
   const f=c.f,z=land[c.at],p=f.panel
+  if(p.startsWith('barge'))return bargeScene(c,s)
   const count=Object.keys(f.book).length
   const here=z.title+' · '+w.season+' · '+w.kind+' · '+ground(c.at,s)+' · '+summarize(s)
   if(['card','sheet','choices'].includes(p))return listScene(c)
@@ -60,6 +66,7 @@ function home(c,add,s,w){
   go('tags','Find a material','tags','The guide is ordered by use. Most of it is in the hands of different writers.',{hint:'Write a collecting list by name or use, or browse all materials.'})
   go('book','Read your field book','book','A folded leaf marks the last entry.')
   if(local(c))go('case','Ask about the parish road','case',caseScene(c))
+  entry(c,add)
 }
 function reference(c,add,s,w){
   const f=c.f,z=land[c.at],go=turn(c,add)
@@ -111,24 +118,30 @@ function reference(c,add,s,w){
 export default {
   id:'flora',title:'Field margins',needs:['path'],
   guide:{at:'green',text:'Work the commons for flax and herbs, carry a field book across the country and improve the land wherever you settle.'},
-  items:{...materials,...finished},
+  items:{...materials,...finished,...bargeItems},
   init:()=>({panel:null,offset:0,mode:'hand',sites:{},runs:[],book:{},studied:0,dose:null}),
   bonuses(c){
     const d=c.f.dose
     if(d&&c.hour<d.until)return {[d.key]:d.n}
   },
   after(c,a,before){
-    if(c.f.panel&&c.at!==before.at){c.f.panel=null;c.f.mode='hand'}
+    if(c.f.panel&&c.at!==before.at){
+      c.f.panel=a.id.startsWith('flora:rootTo')?'barge':null
+      c.f.mode='hand'
+    }
   },
   journal(c){
     const f=c.f,d=f.dose
     const boost=d&&d.until>c.hour?'+'+d.n+' '+d.key+' for '+(d.until-c.hour)+'h.':''
-    return [boost,lead(c)].filter(Boolean).join(' ')||undefined
+    const b=f.barge
+    const ferry=b&&!b.town?'Call the root barge from any field margin. '+(b.house?'Look under the cottages for landing conditions.':'Find the drowned street at Candle Fen.'):''
+    return [boost,lead(c),ferry].filter(Boolean).join(' ')||undefined
   },
   scene(c){
     if(c.f.panel&&land[c.at])return overview(c,read(c),weather(c))
   },
   actions(c,add){
+    if(c.at==='forestSun')return skyReturn(c,add)
     if(!land[c.at])return
     const f=c.f,go=turn(c,add)
     if(!f.panel){
@@ -138,6 +151,7 @@ export default {
     if(f.panel!=='home')go('home','Back to the margin','home','You step back to the edge of the ground.')
     go('close','Close field book',null,'You wind the string twice round the cover.',{},()=>f.mode='hand')
     const s=read(c),w=weather(c)
+    if(f.panel.startsWith('barge'))return bargeActions(c,add,s)
     switch(f.panel){
       case 'card':case 'choices':case 'sheet':return listActions(c,add,s,w)
       case 'home':return home(c,add,s,w)
@@ -151,5 +165,5 @@ export default {
       case 'case':return casework(c,add,s)
       default:return reference(c,add,s,w)
     }
-  },tests
+  },tests:[...tests,...ferryTests]
 }

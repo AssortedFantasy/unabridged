@@ -20,7 +20,7 @@ const items={
   forestFins:{name:'Glider fins',desc:'Pale yellow skin stretched over cane. Wear to swim against the current.',tags:'leather waterproof',slot:'feet',traits:{speed:1,sail:1},value:12}
 }
 export default {
-  id:'forest',title:'The River That Goes Up',
+  id:'forest',title:'The River That Goes Up',needs:['flora'], // round-trip replay only
   guide:{at:'jade',text:'Go to Root Landing and read the message on a fish. A woman high in the rain forest wants a live crocodile.'},
   places:{...places,...seaPlaces},items:{...items,...gear},init:()=>({...initial(),...seaInit()}),
   scene(c){

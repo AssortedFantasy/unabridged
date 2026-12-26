@@ -73,13 +73,61 @@ Keep one stock per holding. You can pay coin or offer a sample. Heart and Speech
 - Silkworms take mulberry or a mature leafy stand and give silk.
 - Lac scales need two shade levels or a mature tree. They yield lac and crimson dye.
 
+## The root barge
+
+At Orr Ferry, Candle Fen or the Jade Estuary choose **Work the land → Meet the root ferrymen**. Take Doll’s pole for free. You can then call the barge from any field margin. Leaving it behind costs nothing.
+
+### Passages
+
+Two banks are connected if the same plant grows wild on both. A passage takes two hours and one local reserve of the guiding plant’s group. The carriers’ agreement cuts it to one hour. A ripe stand on deck or a suitable ripe stand on shore can take you to **any** of its native banks in an hour for no reserve.
+
+**Plot a route** marks the next passage with an arrow. It allows for your express routes at the first stop, then follows native plants. It ignores shortages. Wait for the next six-hour recovery if a passage is closed. **Choose a guiding plant** sets a preference where more than one plant connects two banks.
+
+### Deck garden
+
+Plant a sample on board or lift an entire stand from a holding. Each root passage adds growth according to the destination. Get 3 at a native bank, 2 for a close match, 1 for a fair one and nothing beyond that. A canopy guarantees at least 1 and adds a fourth bed. Waiting and ordinary travel give no growth.
+
+Each bed affects the next one, including the last bed affecting the first. Wood adds shade, fruit adds water, herbs drain water and crops let in sun. Flowers add one growth to suitable fruits, flowers and crops. A box of honey or mason bees provides the same bonus across the deck. Swap adjacent beds to change growing conditions.
+
+Harvest a ripe bed for two units, plus one at a native bank and another on bee-pollinated fruits, flowers or crops. This resets growth and steering. Or transfer the bed to an unoccupied stand on shore with all growth intact. You can plant it out of range but will have to adjust the land before reaping it.
+
+### Travelling hives
+
+Take a keeper’s box on board to move the insects, any named run and accumulated stock together. It forages once on each landing. Set it down ashore to collect. You can exchange two occupied boxes directly.
+
+The wild queen is a separate passenger. On every passage the workers bring one taste from the landing bank. Damp or flooded gives rain. On drier land, shade or darkness gives bark, open or sunny ground gives sun and speckled light gives malt. The ring keeps the last five tastes. Shut the comb to skip a bank, or trim the oldest taste. Match a recipe starting anywhere in its ring, in the order shown. Bottle before moving on. Journey honey brings one deck bed to maturity.
+
+### Circuits
+
+Under **Run a circuit**, sign the register and travel to three through eight distinct banks by different plants. Come back to the start by another unused plant. Read the previews for warnings. The ferrymen prefer unused plants unless you set a favourite. Ordinary travel pauses the attempt. Resume by barge from the last trial bank.
+
+From any bank on your school line, send the carrier to harvest one ready stand at each stop. Check the manifest first. Change a stop to skip, first ready or a particular stand. The carrier takes the harvests shown, spends one soil per harvest, then takes as many hours as there are stops. Another successful circuit can replace the line.
+
 ## Connections
 
 Choose **Work or sell a sample** and select a material. Turn reeds into a rain cape, wool into stalking shoes, wax into grafting wax or hardwood into a planting iron. Craft and Focus improve output. Heart and Speech improve the carrier’s offer. Each field preparation replaces the previous one. Check your journal for its remaining hours.
 
 Other trades can use the actual harvest. Try pollen and grain at [Mallow End](plot.md), scent and bait [on Houndfell](pack.md), or natural materials [under the coin](colony.md). Field products and their uses follow the rules of the game.
 
+Harvest a deck bed or set a ripe bed ashore to grow a folding root barge. It can tow heavy wreckage in [the Roof Sea](forest.md). Bring balloon pith back to your deck to inflate a canopy or line a cloth one. After swimming through the sea once you can then sail from any margin to Sun and return to that bank.
+
 ## Spoilers
+
+### The drowned street
+
+At Candle Fen choose **Find room for the cottages** on Doll’s barge. Raise the street. Lift one house at a time and return here for the next. Settle each permanently at a different bank. The following routes assume unaltered light and water and no preferred guiding plant.
+
+- Lift the baths, fill two buckets, go to Brackenford Green and then the High Drovers’ Road. Settle with at least three water on dry or drained ground. The baths irrigate stands like a feeder ditch.
+- Lift the bakery, go to Orr Ferry, Brackenford Green and Hartwood. Settle at exactly five rise. Knock back overshooting dough before the next crossing. Each stand harvest here adds a loaf, even by carrier.
+- Lift the school, go to Copper Delve, Hartwood, Candle Fen and the Jade Estuary. Use three different plant families. At the school, each new hand harvest also counts as a study.
+
+The three houses open a passenger ferry between them. You also get a cottage key ring and one more bed. At the baths or bakery check conditions in the crossing previews if you have changed water or shade.
+
+### Other voyages
+
+Try a six-bank circuit from Orr Ferry through the Red Cantons, Saint Orra’s Keep, Brackenford Green, Hartwood and Candle Fen, then back to the ferry. A circuit of six or more rewards the whistle.
+
+For Boatman’s breakfast take the wild queen from Orr Ferry to Candle Fen, Hartwood and Brackenford Green. Bottle the ring. Learn all four dances to leave daughter swarms for one honey apiece. They pollinate managed fruit, flowers and crops even without a keeper’s box.
 
 ### The parish road
 

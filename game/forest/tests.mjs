@@ -4,7 +4,9 @@ export const bell=[start,route('tag up1 pipes fork1 set1x2 up3 knock')]
 const ask=[bell,route('news home prints')]
 const choir=route('hold pipes fork2 set2x1 pulse')
 const raised=[start,choir,route('up2 sleep sleep home hold up1 pipes fork1 set1x2 up3 knock dive swim2 swim5 stops swim7 haul0 swim8 swim6 swim9 haul1 bail')]
+const roots='look pickWillow barge pole deck pot potWillow returnFerry rootTofen rootToquay rootTofen deck bed0 cutDeck returnFerry next rootTojade'.split(' ').map(k=>'flora:'+k)
 export default [
+  {name:'a barge in both directions',steps:['go:green','go:market','go:quay',roots,'go:forestRoot',bell[1],route('dive swim1 swim4 swim7 haul0 swim8 pith swim10 drop home go:jade flora:look flora:barge flora:deck flora:airRoof flora:returnFerry flora:liftSky flora:downSky')],check:c=>c.at==='jade'&&c.f.moor[0]===3&&c.state.flags.flora.barge.canopy==='air'},
   {name:'six-stream car',steps:[ask,route('pipes fork0 set0x6 pipes fork1 set1x6 lift supper')],check:c=>c.at==='forestBell'&&c.f.family==='lift'&&c.has('forestComb')},
   {name:'glass car',steps:[ask,route('up2 beds skim close home basket')],check:c=>c.f.family==='box'},
   {name:'single-stream scent',steps:[start,route('fish up1 lure3 up3 knock')],check:c=>c.f.open},
