@@ -27,7 +27,7 @@ export function profile(m) {
 export function choices(m,k) {
   return leaps({p:[m[k]],inside:false},0).flatMap(({end})=>{
     const other=Object.keys(m).find(q=>m[q]===end)
-    if(night.includes(other))return []
+    if(other&&night.includes(k)!==night.includes(other))return []
     const next={...m,[k]:end}
     if(other)next[other]=m[k]
     return [{end,other,next}]
@@ -48,7 +48,7 @@ export function mapText(f){
     'Night · '+night.map(k=>towns[k]+' '+m[k]).join(' · '),
     '　ＡＢＣＤＥ\n'+[1,2,3,4,5].map(j=>'１２３４５'[j-1]+[...'ABCDE'].map(i=>glyph(i+j)).join('')).join('\n'),
     status(m,f.signed),
-    f.lift?'Carrying '+towns[f.lift]+'. Fly in an L. You can trade places with another day town.':'A day town and a night town share a road on any clear row or column. Sign a charter on each road you want to keep.'
+    f.lift?'Carrying '+towns[f.lift]+'. Fly in an L. You can trade places with another '+(night.includes(f.lift)?'night':'day')+' town.':'A day town and a night town share a road on any clear row or column. Sign a charter on each road you want to keep.'
   ].join('\n')
 }
 export function carry(c,add){
@@ -60,15 +60,18 @@ export function carry(c,add){
         c.log({
           F:'The bells peal all the way down. The little children catch the slipping clappers in oven gloves.',
           B:'The salt pools tip like mirrors. Berwin reaches down to cup a white sail in his hand.',
-          V:'You set down the green first. The chapels follow one by one like lambs.'
+          V:'You set down the green first. The chapels follow one by one like lambs.',
+          M:'Kettle sneezes. White flour settles in drifts upon her back.',
+          W:'A thin line of mourners descends from the whale. The coffin follows on a sled.',
+          G:'For a moment every pane of glass in the city shows a little blue whale.'
         }[k]+(other?' '+towns[other]+' settles into the old hollow.':''))
       })
     }
     add('drop','Set it back down',{hours:0},()=>{f.lift='';c.log('You fold in the carrying poles.')})
     return
   }
-  for(const t of day)add('lift'+t,'Lift '+towns[t]+' at '+f.map[t],{group:'Move a town',hours:0,hint:'Preview possible roads.'},()=>{
-    f.lift=t;c.log('Two gryphons, twelve silk slings. The town rises as one.')
+  for(const t of c.done('kite:harbour')?[...day,...night]:day)add('lift'+t,(night.includes(t)?'Kettle lifts ':'Lift ')+towns[t]+' at '+f.map[t],{group:'Move a town',hours:0,hint:'Preview possible roads.'},()=>{
+    f.lift=t;c.log(night.includes(t)?'Kettle opens her mouth. An entire town goes in, lamps and all.':'Two gryphons, twelve silk slings. The town rises as one.')
   })
   if(f.back)add('undo','Undo the last move',{group:'Move a town',hours:0,hint:status(f.back,f.signed)},()=>{
     f.map=f.back;f.back=null;c.log('The birds retrace the last crossing.')

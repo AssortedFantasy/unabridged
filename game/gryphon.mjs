@@ -119,6 +119,7 @@ function cote(c,add){
 }
 export default {
   id:'gryphon',title:'The Knights of Cloth of Gold',
+  needs:['kite'], // Cross-replays below. Play tolerates the absence of Kite.
   guide:{at:'spire',text:'Ride a pair of gryphons over a country sewn into a king’s cloak.'},
   places:{
     gryphonCote:{name:'The high mews',links:['spire'],desc:'Two gryphons crouch on the battlements. One is the colour of a loaf pulled too late from the oven. The other has dark little beads for eyes and the white fur of a mouse. A gold thread runs from tail to tail.'},
@@ -143,6 +144,12 @@ export default {
     return [f.won.crown?'At the open gates of the palace the sea stands on end.':'Burel needs help in three parishes before you can storm the palace.',stars(f)+' stars. '+gear(c)].join('\n')
   },
   actions(c,add){
+    if(c.at==='kiteDeck'&&c.f.won.crown)add('dock','Fly to the high mews',{group:'Travel',hint:'Crumb knows the way back to Twelve Towers.'},()=>{
+      c.move('gryphonCote');c.log('Crumb snatches you from under an umbrella. The country ahead is so small you could cover it with your thumb.')
+    })
+    if(c.at==='gryphonCote'&&c.f.won.crown&&c.done('kite:harbour')&&c.state.flags.kite?.whale)add('barge','Fly to Kettle’s promenade',{group:'Travel',hint:'Reach the moving harbour on the Wheel.'},()=>{
+      c.move('kiteDeck');c.log('An umbrella opens to receive you. Under it is the smallest doorman in the world.')
+    })
     if(c.at==='gryphonCote')cote(c,add)
     if(c.at==='gryphonHem')hem(c,add,open,start)
     if(c.at==='gryphonAir'&&c.f.flight)fly(c,add,charts[c.f.job],finish,home)

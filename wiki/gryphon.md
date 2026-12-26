@@ -24,7 +24,9 @@ Try C2 then E3 at breakfast. In the ribbon trial, send Crumb to B3 and Thimble t
 
 ### The lining
 
-Take all three parishes, win at the palace and climb through the hem. Move Feast, Brine and Vows in knight’s leaps. You can swap them. Mill, Wake and Glass stay fixed. A day town forms a road to **each** night town in a clear row or column. Other towns block the view. The previews show all roads after a move.
+Take all three parishes, win at the palace and climb through the hem. Move Feast, Brine and Vows in knight’s leaps. You can swap them. Mill, Wake and Glass stay fixed until you launch [Kettle](kite.md). Then the whale can lift the night towns too. Swap only within the same side. You can fly between the high mews and Kettle’s promenade directly.
+
+A day town forms a road to **each** night town in a clear row or column. Other towns block the view. The previews show all roads after a move.
 
 Sign charters by completing the stories along roads. A check means both parties remember the agreement even if you move them apart. Glass roads launch sorties. Each landing strikes and touches its opposite through C3 as well, so A1 hits E5. A stretched line cuts its opposite too. For the double wedding try this route, taking the long side first except on the second leap.
 

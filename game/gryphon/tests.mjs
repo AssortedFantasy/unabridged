@@ -7,7 +7,13 @@ const hem=[crown,a('hem hearFM boy boy wood sew hearFW'),c=>'gryphon:blame'+((c.
 const glass=a('rideVG cB3 bend tC2 bend cC5 cA4 cC3 cA2 tA1 cC1 cB3 cA5')
 const wolves=a('rideBG tC2 bend tA3 bend cC2 tC4 cB4 tD2')
 const water=a('hearBW lower sink even take even even take haul rise even land')
+const pier=['go:spire','go:free','go:quay','go:market','go:pass','go:high','go:sky','kite:pier']
+const kite=s=>s.split(' ').map(k=>'kite:'+k)
+const sing=[0,1,2].map(i=>c=>'kite:call'+((c.state.flags.kite.belly.key[i]+[1,0,2][i])%3))
+const harbour=[crown,a('hem liftB setD3'),water,a('out'),pier,kite('ward bellDive inside tochapel tomart shift tochapel saw tobeach pump toletter totown pump toarch directions toear topier toear'),sing,kite('cord inside tochapel tomart topear fellWood cord wakeWhale')]
 export default [
+  {name:'A whale lifts the night country',steps:[harbour,a('dock hem liftM setC4 out barge')],check:c=>c.at==='kiteDeck'&&c.f.map.M==='C4'&&c.f.map.G==='B2'},
+  {name:'Return the fishing line by gryphon',steps:[pair,pier,kite('ward net leaveWard knight launch cast cw1 in birdTurn spur0cc')],check:c=>c.has('kiteDoctor')&&c.state.flags.kite.n===5},
   {name:'The tailor’s suit',steps:[crown,a('hem liftV setC3 liftF setC3 hearVM rideVM cB3 tC2 tE3 cC5 cA4 tD5 rideFG tD3 bend tC1 bend tA2 bend tB4 bend tD5')],check:c=>c.f.signed.VM&&c.f.stars.FG},
   {name:'Two signatures',steps:[crown,a('witness hem liftV setC3 liftF setC3 hearVM refuse')],check:c=>c.has('gryphonCoat')},
   {name:'Three cities',steps:[hem,glass,a('liftF setA3 liftF setB5 liftB setD3'),water,a('cut due')],check:c=>c.f.realm==='pairs'&&c.has('gryphonWings')},

@@ -11,7 +11,7 @@
 import {adjust,sideNote,unhook,pilotScene,skyControls,openDock,loft,loftScene} from './kite/outer.mjs'
 import {catchItems,netScene,castHint,tow,seine,workshop} from './kite/seine.mjs'
 import {whalePlaces,wardText,insideText,inside,ward} from './kite/belly.mjs'
-import {trace,whaleAir,whaleDock,timetables,deckActions,platform,wake} from './kite/harbour.mjs'
+import {trace,whaleAir,whaleDock,timetables,deckActions,platform,wake,crooked} from './kite/harbour.mjs'
 import {letters,lettersText} from './kite/letters.mjs'
 const rings=['Rim','Belt','Eye']
 const dial=n=>((n%12)+11)%12+1
@@ -197,6 +197,7 @@ function cockpit(c,add){
     steer('mend',quick?'Patch two panels in place':'Stitch wing · −1 height',{hp:Math.min(fabric(f),f.hp+(quick?2:1)),z:f.z-(quick?0:1)},'You sew till the whistling stops.','Rigging',{cost:{cloth:1}})
   }
   skyControls(c,add,steer)
+  crooked(c,steer)
   whaleAir(c,add)
   seine(c,add)
   if(f.r===1&&h>=f.clear)for(const [enemy,n,z] of [['Pie',dial(h),5],['Crown',dial(-h),9]]){

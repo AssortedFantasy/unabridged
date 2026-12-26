@@ -68,6 +68,18 @@ export function whaleAir(c,add){
   if(!w)return
   if(pin(f.r,f.n)===at(w,c.hour)&&Math.abs(f.z-5)<=2)board(c,add)
 }
+// Bend on the original ring before changing rings. The net sweeps that
+// horizontal edge too. Each flight lesson records the landing as one move.
+export function crooked(c,steer){
+  const f=c.f
+  if(!f.knight)return
+  for(const dr of [-2,-1,1,2])for(const dir of [-1,1]){
+    const r=f.r+dr,n=(f.n+11+(3-Math.abs(dr))*dir)%12+1
+    if(r<0||r>2)continue
+    steer('spur'+r+(dir>0?'cw':'cc'),'Turn to '+where(r,n)+' · −3',{r,n,z:f.z-3,last:dir},
+      'The wing throws you sideways, checks for a heartbeat and twists through the wind.','Crooked flight')
+  }
+}
 function finishLesson(c,add){
   const f=c.f,l=f.lesson,w=f.whale
   const loop=l[0]===l.at(-1)
@@ -84,6 +96,12 @@ function finishLesson(c,add){
 }
 export function whaleDock(c,add){
   const f=c.f,w=f.whale
+  if((c.done('gryphon:pair')||c.done('kite:master'))&&c.at==='kitePier'){
+    add('knight',f.knight?'Unhook the crooked spar':'Rig a crooked spar',{group:'Workshop',hours:0,hint:'Add L-shaped leaps. Move three edges per hour at a cost of 3 height. The net follows the ring first.'},()=>{
+      f.knight=!f.knight
+      c.log(!f.knight?'The wing relaxes.':c.done('gryphon:pair')?'Crumb watches you bend the spar against your knee. She puts one paw against it to give you purchase.':'The umbrella men show you a way to turn a corner fast enough to catch up with the rain.')
+    })
+  }
   if(!w)return
   const group='Living harbour'
   if(f.lesson){finishLesson(c,add);return}
