@@ -5,6 +5,11 @@
 // Stable marks wrath:gate, windM/Z/O/B/F, hand, rain, torrent, mouth,
 // round, heart, dead + wheel/mace/flood, world. No one survives ash.
 // A successful assault is permanent. A defeat resets only an active fight.
+// After death, wrath:high opens the drives. drive{rise,silver,rain,field,
+// red,dark}, black<id>, open, calf. wrathYoke uses herd.youth. wrathEmber
+// returns to Mother Dight after the optional red drive with curse:dog.
+import {sky,loft,enterSky,openScene,skyActions} from './wrath/migration.mjs'
+import {riding,rangeGoods} from './wrath/rearing.mjs'
 import {where,ready,border,map,leave} from './wrath/incense.mjs'
 import {blast,blastScene,ship,companions} from './wrath/storm.mjs'
 import {hand,handScene} from './wrath/hand.mjs'
@@ -15,6 +20,7 @@ import {items,destroy,cityAfter,epilogue} from './wrath/end.mjs'
 import {tests} from './wrath/replays.mjs'
 
 const places={
+  [sky]:loft,
   wrBlast:{name:'Sea of the Furnace',desc:'He has a ship of two wet shutters and a broken lance for a mast. His name for the sea of the furnace is the road home. I take the helm in both hands.'},
   wrCity:{name:'Amar',desc:c=>c.f.ash?'There is no bottom to the pit I have made. I walk on the bright edge of it.':c.f.end?
     'I stand on the sloping roof of the city that never saw the day. All the way down the long white steps the flowers are open. My enemy is dead.':
@@ -40,7 +46,7 @@ function init(){
   return {
     started:false,origin:'',cry:'',seen:[],gate:false,rescued:[],ship:ship(),vowed:false,
     hand:null,fist:'',tide:null,streams:[],rain:false,canon:null,voice:'',harmony:false,twin:false,
-    host:-1,war:null,collapse:false,ash:false,finish:false,end:'',morn:[],opened:[]
+    host:-1,war:null,collapse:false,ash:false,finish:false,end:'',morn:[],opened:[],herd:null
   }
 }
 function doors(c,add){
@@ -48,6 +54,7 @@ function doors(c,add){
   const move=(k,label,hint,line)=>add('to'+k,label,{group,hint},()=>{c.move(k);c.log(line)})
   if(f.end) {
     cityAfter(c,add)
+    enterSky(c,add)
     return
   }
   if(!f.vowed) {
@@ -68,6 +75,7 @@ function doors(c,add){
 }
 function scene(c) {
   const f=c.f
+  if(c.at===sky)return openScene(c)
   if(c.at===where&&!f.started)return 'For the space of a single breath I can see a woman running up a flight of stairs inside a lit candle.'
   if(c.at==='wrCity'){
     if(f.end)return f.ash?'There is only the light.':'“'+f.cry+'!” They are shouting it now for the pleasure of it.'
@@ -85,7 +93,8 @@ function actions(c,add) {
     epilogue(c,add)
     return
   }
-  if(c.at==='wrCity')doors(c,add)
+  if(c.at===sky)skyActions(c,add)
+  else if(c.at==='wrCity')doors(c,add)
   else {
     arenas[c.at][1](c,add)
     if(c.at==='wrCrown')destroy(c,add)
@@ -102,13 +111,19 @@ function journal(c) {
   const at='At the Velvet Border I can go back through the candle.'
   if(!f.cry)return 'I have seen Amar. I must give it a battle cry at the Velvet Border.'
   if(!ready(c))return 'I hear them through the fires. '+map(c)+'. Return to the Velvet Border.'
-  if(f.end)return (f.ash?'Amar is gone. −1 Heart, +2 Might forever. ':'')+(f.opened.length===4?'Every door stands open.':'I look for the fires at the Fox and Firkin, Copper Delve, Shingle Bay and Blue Stair. '+f.opened.length+'/4.')
+  if(f.end)return (f.ash?'Amar is gone. −1 Heart, +2 Might forever. ':'')+(f.opened.length===4?'Every door stands open.':'I look for the fires at the Fox and Firkin, Copper Delve, Shingle Bay and Blue Stair. '+f.opened.length+'/4.')+
+    (f.herd?.drive?' My herd waits at the Upper Fire.':f.herd?.book.dark?' I took the herd through the dark.':' Reach the Upper Fire through Amar.')
   return at+' '+(f.gate?f.ash?'I burned Amar. −1 Heart, +2 Might forever. Take the last fight to Doru.':breached(f)+'/3 wounds. At two I can climb to the crown.':'Ride Red Tam’s ship to the far side. The wind blows first. Steer against it.')
 }
 export default {
   id:'wrath',title:'Every Fire Is Amar',guide:{at:where,text:'Look into a candle at the Velvet Border. Follow three fires beyond the edge of the world and tear a god out of the sky.'},
-  places,items,init,actions,scene,journal,tests,needs:['path'],
-  bonuses(c){if(c.f.ash)return {heart:-1,might:2}},
+  places,items:{...items,...rangeGoods},init,actions,scene,journal,tests,needs:['path','curse'],
+  bonuses(c){
+    if(!c.f.herd||!c.wears('wrathYoke'))return c.f.ash?{heart:-1,might:2}:undefined
+    const t=riding(c.f.herd)
+    if(c.f.ash){t.might=(t.might||0)+2;t.heart=(t.heart||0)-1}
+    return t
+  },
   after(c,a,prev){if(prev.at==='wrCrown'&&c.at!=='wrCrown')c.f.collapse=false},
   defeat(c,at){
     if(at==='wrCrown'&&c.f.war)c.f.war=null

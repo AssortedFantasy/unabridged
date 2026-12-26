@@ -19,13 +19,33 @@ When Amar loses strength, **Hold the stair with Amar** costs two fury and stops 
 
 **Permanent consequences** are possible at the crown. The last fire is optional. Read the full warning before confirming it. You can destroy Doru completely while keeping Amar alive.
 
+## The Upper Fire
+
+After the war, look above Amar to find the cattle of the sun. The herd has its own 32 life. You can step through the candle and return mid-drive. A scattered herd comes back whole. Reach either target on each leg. Only the **final leg** decides which new animal joins you. Reach both targets together to claim both bloodlines. You can also come back for the other later.
+
+- Each of five beasts has two strokes. Play one from the front three to send its beast to the rear. Read the strokes for their numbers. The previews show the results after terrain, the hit and your bonuses.
+- Pace gets you past the obstacle. You recover 7 life and clear your calls. Horn breaks it. You recover 2 life, retain your calls and get 6 Hide for the next stroke. Doing both heals 7 and keeps the calls and Hide.
+- Milk heals first. Hide absorbs damage for one stroke. A finishing stroke prevents the attack. Threat rises by 2 for every six strokes spent on the same obstacle.
+- Repeat your last call to heal 2. Three different calls in succession give 3 more Pace, Horn and Hide. Keep cycling through Iron, Salt and Breath to keep the stampede going.
+- Once each drive you can graze, call an ally or trophy, and use the power of your last blow against Doru. These don’t take a stroke. Grazing clears the recent calls.
+
+After the first drive you can draw a calf in the stars. Put its parents first and second in the line and pick one stroke from each. Looking through the four fires after the war opens more birthplaces. Your new calf leads the herd and replaces any earlier calf. Equip **The ox under the stars** to ride with the birth gifts and a skill bonus per inherited call. Iron gives Blade, Salt gives Wild and Breath gives Heart.
+
+Drive again under a black sky for tougher opponents with no new bloodlines. The longest black drive carries a special prize.
+
 ## Connections
 
 Your [past and calling](path.md) matter separately. Your past when you first look through the candle shapes what you see, the order of the voices and a great stroke. Your calling when you climb the king gives another stroke. A maker of small hours can hold the king still and double the next attack. A keeper of open doors can shelter the city. Retreat and climb again to bring a different calling.
 
 Earlier adventures can open shortcuts and call allies. For example, [the drowned choir](deep.md) can supply the Hammer, [the Salt Wives](pilgrim.md) the Salt and [the Kite’s broods](shrine.md) the Breath. On the last climb you can bring a single host drawn from past deeds. Try the [Hundredweight](gaol.md), [Hartwood’s neighbors](pack.md) or [the House of Weight](monk.md).
 
+After reaching Amar, investigate [Mother Dight’s Rookery](curse.md) near Stillwater. Settle the whistling boy’s petition for a red house drive. Write in the red book for a birthplace. Look under the bed for an optional white spark that reverses the line and stops damage once per drive. Take the bell from the red house back to the rookery.
+
 ## Spoilers
+
+### The first drive
+
+With the original line use Great Stone’s Throw the ships, Red Cow’s The long horn and Old Nun’s Give milk. Then Throw the ships, Walk backwards, Lead the way and The quick road can take both targets together.
 
 ### Crossings and wounds
 

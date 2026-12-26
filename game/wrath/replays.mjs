@@ -10,7 +10,20 @@ const crown=steps('towrCrown','climb','aim1','blowiron','blowsalt','blowbreath',
 const lastFire=['wrath:kindle',{id:'wrath:ash',answer:'ASH'}]
 const burn=['wrath:towrCrown',lastFire]
 const ashes=[city,rain,mouth,burn,steps('climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','killflood','dawnash','out')]
+const upper=[city,hand,rain,mouth,crown,'wrath:upper']
+// Read a digit as one of the six front strokes, a space as the next animal.
+const drive=(name,path)=>steps('start'+name,...[...path.replaceAll(' ','')].map(x=>'drive'+Math.floor(+x/2)+(+x%2)))
+const first=drive('rise','504 5314')
+const country=[upper,first,drive('silver','5333 150 5224441'),drive('rain','2214 12034545451 12014251'),drive('field','1220 23013 35222441'),drive('dark','0505454542 234304 5313 13303024')]
+const steer=steps('low','out','@clock','@sky','look','@clock','@veil','return','upper','herd','seat0','fillwolf','seat1','fillmoon','seat2','fillsharp','seat3','fillheart','raise','inherit0','inherit0','bornsky','upfield','.wear:wrathYoke')
+const atHouse=steps('low','out','@ink','@still','@curseRookery')
+const curse=s=>s.split(' ').map(x=>x.startsWith('@')?'go:'+x.slice(1):'curse:'+x)
+const toBed=[atHouse,curse('@curseTable readdog hunt fly1 bury2 fly3 seal readhare hunt turn0 fly1 bury2 fly0 seal readeel hunt fly3 bury0 bury2 fly3 seal @curseRookery below enterpot sink sowBack1 sowBack5 sowForward4 enterember sink sowForward5 sowForward3 sowForward5 sowForward0 sowBack1 rise')]
+const fire=[upper,first,toBed,steps('@still','@ink','@veil','return','upper'),drive('red','2210 4544541')]
 export const tests=[
+  {name:'All five long drives and a calf born in the Blue Stair',steps:[country,steer,steps('hard'),drive('dark','0354 33021 1210 355251')],check:c=>c.has('wrathGold')&&c.trait('speed')===5&&c.f.herd.owned.includes('moon')&&c.done('wrath:blackdark')},
+  {name:'Take a wish from the red house and return a bell',steps:[fire,steps('startrise','aidspark')],check:c=>c.has('curseSpark')&&c.has('wrathEmber')&&c.f.herd.drive.silent},
+  {name:'What ash cannot call back',steps:[ashes,steps('ashes','upper','voices','guideash','startrise','aidused','aidvow','low','upper')],check:c=>c.f.herd.drive.pin&&c.f.herd.drive.guard===6&&c.f.ash},
   {name:'Ash cannot rebuild a broken god',steps:[city,hand,rain,mouth,crown.slice(0,-2),lastFire],
     check:c=>c.f.ash&&c.f.war.open&&c.f.war.turn===7&&c.f.war.hp.join()==='0,0,0,1'&&c.f.war.city===0},
   {name:'Set the stair back under the city',steps:[city,hand,rain,mouth,steps('towrCrown','climb','blowbreath','blowbreath','kindle','never','blowrally')],
