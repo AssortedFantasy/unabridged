@@ -33,3 +33,26 @@ Settling [the war of the unpaid dead](host.md) gives a spare trumpet in every ba
 Hold two towns in the sky or all four on the ground to attack Crown. For a truce instead hold five towns and take the gate with defenders surviving at two different towns. Both routes pay fourteen coins and the Drum of the long roll.
 
 For a fast opening have Ash attack Kilns with March, Strike, March. Have Hearth attack Mews with a trumpet March, drum Stand, trumpet Strike and drum Strike. Send Fawn against Apples with March, trumpet Vault and Strike. End the watch. Ash can now attack Choir and Hearth can reach Crown as soon as Choir falls.
+
+### Catching the wheel
+
+Take the ropes after peace. The fall waits for **Let the wheel fall**. Each army has one job between falls. Select a city, then issue the order. The arrow beside its name shows where it will go on the next fall. Each fall increases downward speed by one up to three and changes the site under each city from Peg to Kilns to Choir to Mews to Peg.
+
+- Ash brakes by two for one heat or pays out up to two for two heat back.
+- Hearth stokes for four heat or sets upward speed to four. Launch costs two heat after storming Crown or three after a truce.
+- Fawn swaps any two speeds or chains two towns at equal height permanently aloft. Chaining costs two heat after storming or nothing after a truce.
+- Once per fall campaign crack a Lightning root from [Six o’Clock Pier](kite.md) to fill heat and refresh Hearth.
+
+Reach height twelve to return to the star. Hit the ground at speed one or two on an empty site for a soft landing. Faster falls need rebuilding. Cities that run out of turns after nine falls or would land on an occupied site go to the ice beach for repairs. Finish with all four intact for the top rope.
+
+For all four petitions using the fast opening, take Choir and Crown on watch two. Brake Apples, exchange with Keels and fall. Brake Apples and fall. Exchange Chain with Keels and fall. Brake Crown and fall. Brake Keels and fall.
+
+### The four cities
+
+After the fall repair any damaged streets, then use the doors in the tent. Each city stays accessible wherever it landed.
+
+- **Apples**. Tune the sea egg to high, mid, low. Tap breast twice and beak twice. Each tap changes two notes. The Rose comb or a landing at Mews lets you change just one. Name the Pear gull for a flying mount. Come back daily for a pear that heals five.
+- **Chain**. Land the blind mares on rooms 3 and 5 to ring both bells before arriving in rooms 2 and 6 together. Walk, canter Hazel and turn both. Kilns allows extra strides. Haul 3 or the Padded shoe allows one mare to wait. The team becomes a mount and helps supply your diving bell.
+- **Keels**. Dive up the water, hook items at their exact height and return to zero within your air allowance. Each order costs one air. Hitting the cap costs two extra. Motion is lift plus current minus one per two load, capped at three either way. Recover the crown at nine to open the cabin well. Sail gear and a landing at Peg help. Recover all six for Tag’s guide line.
+- **Crown**. Hear both brothers to give judgement. Evidence from the wells, a witness from the war, Choir or the Field register from the receiving tent can open further rulings. A fresh witness can reopen a ruling. Bring the old Queen and Mother Tag together for the family reunion.
+
