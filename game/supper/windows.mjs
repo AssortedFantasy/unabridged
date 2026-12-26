@@ -25,12 +25,12 @@ function hands(f){
  return [
   '+3 portions',
   '+'+(h[1]==='boiler'?5:3)+' cups',
-  'Wrap against cooling for '+(h[2]==='paper'?'all crossings':'two crossings'),
+  'Wrap against cooling for '+(h[2]==='paper'||f.trips[24]==='proof'?'all crossings':'two crossings'),
   'Restore at least 5 heat, +2 cups'+(h[3]==='shoes'?', +2 portions':''),
   h[4]==='auction'?'Double cups':'Match cups to portions if short',
   '+4 portions'+(h[5]==='smoker'?'':' and lose 1 heat'),
-  '+1 portion and cup, next stop anywhere'+(h[6]==='curtain'?', enter from anywhere':''),
-  '+'+(h[7]==='kiln'?4:1)+' portions and +2 heat'
+  '+1 portion and cup, next stop anywhere'+(h[6]==='curtain'||f.trips[16]==='guide'?', enter from anywhere':''),
+  '+'+(h[7]==='kiln'?4:1)+' portions and +2 heat'+(f.trips['07']==='cabin'?', +2 cups':'')
  ]
 }
 function basket(f,path=f.plan.path,id=f.plan.id){
@@ -42,12 +42,12 @@ function basket(f,path=f.plan.path,id=f.plan.id){
   switch(i){
    case 0:a+=3;break
    case 1:b+=h[1]==='boiler'?5:3;break
-   case 2:w=h[2]==='paper'?8:2;break
+   case 2:w=h[2]==='paper'||f.trips[24]==='proof'?8:2;break
    case 3:r=Math.max(r,5);b+=2;if(h[3]==='shoes')a+=2;break
    case 4:b=h[4]==='auction'?2*b:Math.max(a,b);break
    case 5:a+=4;if(h[5]!=='smoker')r=Math.max(0,r-1);break
    case 6:a++;b++;break
-   case 7:a+=h[7]==='kiln'?4:1;r+=2;break
+   case 7:a+=h[7]==='kiln'?4:1;r+=2;if(f.trips['07']==='cabin')b+=2;break
   }
  }
  return {a,b,r,w}
@@ -94,7 +94,7 @@ export function lines(c,add){
   for(const i of ids){
    if(path.includes(i)||(job===3&&i===5))continue
    const linked=j==null?f.lines.some(k=>k.includes(i)):f.lines.includes(key(i,j))
-   if(!linked&&!(j===6||j!=null&&i===6&&f.home[6]==='curtain'))continue
+   if(!linked&&!(j===6||j!=null&&i===6&&(f.home[6]==='curtain'||f.trips[16]==='guide')))continue
    add('to'+i,name(i)+' · '+hands(f)[i],{group:'Next window',hours:0,hint:desc(basket(f,[...path,i]))},()=>{
     path.push(i);c.log(name(i)+' can take the basket here. '+desc(basket(f))+'.')
    })

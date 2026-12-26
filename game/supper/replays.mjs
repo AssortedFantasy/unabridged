@@ -11,6 +11,10 @@ const plate=(m,a,b)=>['go:feastHearth','feast:add'+a,'feast:add'+b,'feast:cook'+
 const script=['feast:compose',plate('ice','feastFig','feastGrape'),plate('pot','fish','herb'),plate('fire','bread','feastCurd'),{id:'feast:title',answer:'Young Comets'},'feast:premiere',...[...'01121220210'].map(x=>'feast:beat'+x),'feast:curtain']
 const toCity=['go:feastHearth','go:feastHouse','go:vine','go:free','go:spire','go:supperKitchen']
 export const tests=[
+ {name:'Land yacht',steps:[arrive,link('07','soup'),run('walks day07'),'go:spire','go:free','go:quay','go:coast','go:rim',run('join snack load1 load2 load4 roll freight'),'wear:supperCart','supper:ride'],check:c=>c.at==='spire'&&c.done('supper:day07')},
+ {name:'Travelling moon',steps:[arrive,link('16','rice'),run('walks day16'),'go:spire','go:free','go:vine','go:green','go:woods','go:fell','go:sky',run('join snack cord1 cord2 cord3 cord4 act cord0 cord3 cord4 act cord2 cord3 act house')],check:c=>c.has('supperMoon')},
+ {name:'Royal supper',steps:[arrive,link('24','fruit'),run('walks day24'),'go:spire','go:free','go:court',run('join snack ask0 ask2 ask3 private shared')],check:c=>c.f.trips[24]==='proof'},
+ {name:'Hot springs',steps:[arrive,link('35','fruit'),run('walks day35'),'go:spire','go:free','go:vine','go:green','go:woods','go:fell','go:red',run('join snack look ring soak question shell bowl cream')],check:c=>c.has('supperSalve',3)},
  {name:'Stage the original on tour',steps:[theatre,script,toCity,'supper:open',gala('rise','0164','006'),gala('tour','0124','001'),['go:spire','go:free','go:vine','go:feastHouse','go:feastHearth','go:feastRange'],'feast:tourFee','feast:play1','feast:chorus'],check:c=>c.done('supper:tour')&&c.done('supper:rise')&&!c.has('supperBill')&&c.has('feastCurd',2)},
  {name:'Launching party',steps:[arrive,link('01','toast'),gala('launch','0127','000'),'wear:supperBoat',run('window job0')],check:c=>c.f.plan.boat},
  {name:'New line mid-plan',steps:[arrive,link('01','toast'),run('window job0 to1 gap meet4 dishrice pass1 pair14 end to4 send')],check:c=>c.done('supper:lis')&&c.f.lines.includes('14')},

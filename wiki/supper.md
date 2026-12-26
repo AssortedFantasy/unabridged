@@ -29,6 +29,12 @@ Look for special occasions after an invitation from Ando, invitations from both 
 
 Take an original kitchen play on tour here to collect a stamped bill. Return to the Revolving Range for 20 coin and two each of the four local ingredients. Change the dishes or title at your next premiere for a fresh tour.
 
+## A day out
+
+After an introduction, **Plan a day out** lists pairs who’d like to travel with you. Link a pair at supper and choose their outing. Meet them at the place in your journal, then **Join** them for lunch. Prepare food locally for two hours or bring a window picnic, apron lunch, raised pie, hare loaf or round loaf. Either way heals six.
+
+You can leave an outing partway through, change plans in the kitchen and pick up where you left off. Each pair travels once. Check the hints before making a lasting choice. After all four outings your friends bring you an extra window picnic whenever you serve at least one course.
+
 ## Spoilers
 
 ### A picnic for five
@@ -54,3 +60,10 @@ Before making any changes on return visits, these routes work.
 | The ninth window | The whole long line with an herb |
 
 The last delivery earns Lis’s safety harness and opens the common room. Breakfast there fully heals you and gives you a picnic once a day. Finish all eight return visits for a kitchen door key. Link all 28 pairs for window lace.
+
+### Lunch away from home
+
+* Ando and Hedd at Rimhaven. Put the rum keg, oyster pan and egg basket forward. Take the roller galley for a two-hour ride between Rimhaven and Twelve Towers while equipped. Renting the cabin gives 16 coin and two extra cups when Hedd handles breakfast.
+* Bina and Gil on the Blue Stair. Pull the cords joining lamps 2–5, 1–6, 4–5 and 2–3. Raise the curtain. Then pull 1–3, 4–5 and 2–3. Raise it again. Finish with 1–6 and 4–5. Walking Bina down alone lets Gil join a delivery from anywhere. Bringing everyone down earns the travelling moon.
+* Cor and Ebb at the Last Court. Inspect the proclamation, ask who pays and use the reading glass before taking Cor aside. Putting the printers on the guest list makes Cor’s wrapping last the whole journey. Paying for the corrected bill instead gives a seed to plant in the kitchen for two bread per day.
+* Dulcie and Fara in Kettle Country. Lend Dulcie soap before soaking her hand, then hold the light for Fara. Mint supplies a herb a day. Choose balm for three tins and the recipe. A herb and an oil make two tins, each healing ten.

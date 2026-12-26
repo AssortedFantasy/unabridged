@@ -148,6 +148,7 @@ function menu(c,add){
   c.log((hungry.length?'You knead a little dough for the late eaters. ':'')+'As the plates pass down the line you hear '+name(t.seats[0])+' humming the tune you have been humming all evening.')
   if(t.happy.length)c.mark('first','Cooked a favourite at Sefe’s table')
   if(full){c.give('supperPicnic');c.mark('five','Delighted five at one supper');c.log('Five people wrap up the best bits for your breakfast.')}
+  if(c.done('supper:walks')&&t.round){c.give('supperPicnic');c.log('Your travelling companions leave a picnic for the next outing.')}
   award(c,t)
  })
 }
