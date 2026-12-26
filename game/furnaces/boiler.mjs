@@ -1,5 +1,6 @@
 import {dirs,ground,income,offset,tile,well,taps,sites,terrain} from './burn.mjs'
 
+import {wire} from './relay.mjs'
 export const actions={
   F:['Step forward',3],B:['Back one square',3],L:['Face left',1],R:['Face right',1],
   X:['Crab left',2],Y:['Crab right',2],P:['Pump',3],H:['Heap the grate',-2],V:['Bleed pressure',6],
@@ -64,14 +65,16 @@ export function describe(v,a){
 }
 export function fromTape(f,v){
   if(!v.play||!v.tape||v.pc>=v.tape.length||v.broken)return plan(f,v,'I')
-  const next=plan(f,v,v.tape[v.pc])
+  const {k,error,repeat}=wire(f,v,v.tape[v.pc])
+  if(error)return {...plan(f,v,'I'),why:error}
+  const next=plan(f,v,k)
   // An inserted valve or stoke does not advance the read head.
   if(v.auto&&(next.burst||v.trim&&next.p>6&&!next.why&&next.ch!=='I'&&next.ch!=='V'))return {...plan(f,v,'V'),hold:true}
   if(v.auto&&next.p<0&&!next.why.startsWith('Dry')){
     const h=plan(f,v,'H')
     if(!h.burst)return {...h,hold:true}
   }
-  return {...next,read:true}
+  return {...next,read:true,repeat}
 }
 export const active=v=>v.play&&!v.broken&&v.pc<v.tape.length
 export function course(f,command){
@@ -86,7 +89,7 @@ export function course(f,command){
 }
 // Apply only after checking the entire course. A rupture happens before work.
 export function fire(v,a){
-  if(a.read){
+  if(a.read&&!a.repeat){
     v.pc++
     if(v.loop&&v.pc===v.tape.length)v.pc=0
   }

@@ -39,7 +39,7 @@ function dispatch(c,k){
     first.held=true;first.pin=false;first.x=1
   }
   return {k,a,wrap:0,dressed:false,water:assist(w,'rain')?2:Number(c.done('furnaces:bells')||c.done('furnaces:circuit')),
-    quilt:assist(w,'seam'),skid:assist(w,'kiln'),yoke:assist(w,'float')||!!c.state.bag.furnacesSling,
+    quilt:assist(w,'seam'),skid:assist(w,'kiln'),yoke:assist(w,'float')||!!c.state.bag.furnacesSling||!!c.state.bag.furnacesCab,
     line:assist(w,'pin'),pull:c.trait('haul')>=2,press:!!c.state.bag.furnacesPlug}
 }
 export function pickup(c,add,enter){

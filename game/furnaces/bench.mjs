@@ -74,6 +74,7 @@ export function bench(c,add,v){
   }
   add('tow','Tow '+v.name+' back to the cistern',{group:'Salvage',hours:3,
     disabled:f.crew.some(w=>w!==v&&w.pos==='A4')?'Move the other bath off A4 first.':'',hint:'Rewind and park this roll. Face east with 5 pressure, full water. Keeps the cargo.'},()=>{
+    if(f.express?.carrier===v.name){f.express=null;c.log('The express goes back with the runners.')}
     v.pos='A4';v.d=1;v.w=cap(v);v.p=5;v.pc=0;v.play=false;v.broken=false
     c.log('The village hires out its longest chain. Half the Burn rings like a table with a loose leg. You are back at A4.')
   })

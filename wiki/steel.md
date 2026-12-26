@@ -87,7 +87,7 @@ Count paces from the left starting at 1. Hook patients towards you from up to fo
 - Once everyone is safe, take the stretcher out or stay to finish the fight. Leaving early is a withdrawal for battle vows and gives no victory or spoil.
 - Winning while carrying the last patient still answers the call. Payment is 3 coins plus 4 for each person already at safety. Win with anyone still loose, lose someone to the relief crew, fall or withdraw early and you can try again.
 - Return to the Ward to sit with the people you carried. Select a partner under Stretcher crew. Your choice lasts until you change it.
-- Visit [the baths of Little Rain](furnaces.md) in Kettle Country with the lifting jack. Hobb’s brake wheel works there too. A full delivery round or ringing both bells gives a pressure wash on future calls. A boiler pearl protects against boiler blasts. A Red Berth sling fits two patients at once. The twin bell and keel plane also work as a hammer and an axe.
+- Visit [the baths of Little Rain](furnaces.md) in Kettle Country with the lifting jack. Hobb’s brake wheel works there too. A full delivery round or ringing both bells gives a pressure wash on future calls. A boiler pearl protects against boiler blasts. A Red Berth sling or wedding carriage fits two patients at once. The twin bell and keel plane also work as a hammer and an axe.
 
 ## Spoilers
 

@@ -1,6 +1,8 @@
 import {taps,tile,dirs,ground,offset,terrain} from './burn.mjs'
 import {fire,course,active,plate,actions,plan,describe} from './boiler.mjs'
 import {wake,honk} from './street.mjs'
+import {relay} from './relay.mjs'
+import {delivery,note} from './express.mjs'
 import {spray,thaw} from './people.mjs'
 
 function bells(c,pumps){
@@ -45,6 +47,7 @@ export function beat(c,cmd='',loud=true){
   trace(f,line)
   if(loud)c.log(line)
   honk(c,plans)
+  delivery(c,plans,!!cmd)
   bells(c,pumps)
   if(plans.some(a=>a.burst))return 'A bath has burst.'
   return ''
@@ -66,6 +69,7 @@ function proof(c){
   const events=[]
   const ghost={f,log:s=>events.push(s),give(){},mark(){},xp(){}}
   const rows=[]
+  const shipment=!!f.express
   let stop=''
   for(let k=0;k<32;k++){
     const before=f.step
@@ -73,14 +77,14 @@ function proof(c){
     if(f.step>before)rows.push(f.crew.map(w=>w.pos+' '+dirs[w.d][0].toUpperCase()+' '+w.p+'/'+w.w).join('   |   '))
     if(stop)break
   }
-  c.log('Paper trial · square, facing, pressure/water\n'+rows.map((r,i)=>(i+1)+'   '+r).join('\n')+'\n'+(stop||'Trial ends at 32 strokes.'))
+  c.log('Paper trial · square, facing, pressure/water\n'+rows.map((r,i)=>(i+1)+'   '+r).join('\n')+'\n'+(stop||'Trial ends at 32 strokes.')+(shipment?' '+(note(f)||(f.ran.length>c.f.ran.length?'Express delivered.':'Express failed.')):''))
 }
 export function head(v){
   return !v.tape?'blank':(active(v)?'running':v.pc===v.tape.length?'finished':'parked')+' '+v.pc+'/'+v.tape.length+' · '+(v.loop?'loop':'once')+' · '+(v.auto?(v.trim?'regulated to 6':'regulated'):'raw')
 }
 export function tapeScene(f,v){
   const a=v.tape.slice(0,v.pc),b=v.tape.slice(v.pc)
-  return f.crew.map(w=>plate(w)+' · '+head(w)).join('\n')+
+  return (f.express?note(f)+'\n':'')+f.crew.map(w=>plate(w)+' · '+head(w)).join('\n')+
     '\n'+v.name+' · '+a+' ▸ '+b+'\n'+(v.copy?'Recording':'Last recording')+' · '+(v.record||'—')+
     '\n\nF forward · B back · J vault · L left · R right · P pump · H heap · V bleed · I idle · S horn. X/Y crab left/right with Road Ward gear. A number repeats the preceding letter. Up to 96 strokes.\nA regulator inserts H or V before a shortfall or burst. The asterisk in the record marks an insertion. Hand steering overrides your roll for one stroke. The other bath keeps reading.'
 }
@@ -89,7 +93,7 @@ function expand(text){
   const input=text.toUpperCase().replace(/[\s,.-]/g,'')
   for(const match of input.matchAll(/([A-Z])([0-9]*)|./g)){
     const [,letter,n]=match
-    if(!letter||!actions[letter])return ''
+    if(!letter||!actions[letter]&&!relay(letter))return ''
     const count=n===''?1:Number(n)
     if(count<1||count+s.length>96)return ''
     s+=letter.repeat(count)
@@ -102,9 +106,10 @@ function mount(c,v,tape){
 }
 export function rolls(c,add,v){
   const f=c.f,group='Punch rolls',on=f.crew.some(active)
+  add('relay','Signal box',{group,hours:0,hint:'Teach the rolls conditional orders with six relays.'},()=>{f.page='relay';c.log('The relays open like six pairs of brass scissors.')})
   add('write','Punch a new roll',{hours:0,group,input:{label:'Strokes for '+v.name,initial:v.tape||'F3P',limit:120},hint:'Mount and start it at the first letter. F3P from A4 serves Bread Street.'},answer=>{
     const s=expand(answer)
-    if(!s){c.log('The punch sticks. Use F B J L R P H V I S X Y and repeats like F3. Keep to 1–96 strokes. Your old roll is unchanged.');return}
+    if(!s){c.log('The punch sticks. Use levers or A C D G T W and repeats like F3. Keep to 1–96 strokes. Your old roll is unchanged.');return}
     mount(c,v,s)
   })
   add('record',v.copy?'End the recording':'Record hand strokes',{hours:0,group,hint:v.copy?'Keep what you have.':'Clear the old recording. Keep the last 96 strokes.'},()=>{

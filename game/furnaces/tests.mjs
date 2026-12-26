@@ -6,7 +6,12 @@ const school=[chorus,play('street lead2 heat letglass lead2 lead2 lead3 lead3 le
 const parcel=[start,play('rolls !F3PLFRFLFRFP run32 drive parcel')]
 const response='go:green go:steelPost steel:join steel:cart steel:casepin steel:close go:green steel:look steel:carry steel:actline0 steel:actstrap0 steel:extract go:steelPost rest steel:cart steel:storypin steel:close'.split(' ')
 const roof=[response,start,play('F F H H bridgeC3 bench jack drive X @red @fell @woods @green @steelPost -rest -steel:cart -steel:caserain -steel:close @green @woods @fell @red @furnacesRain -steel:look -steel:carry -steel:actstrap0 -steel:actaway -steel:actline1 -steel:actline1 -steel:actstrap1 -steel:extract')]
+const meals=[chorus,play('bench tow express take rolls relay shuttle rolls proof run4 loop express take rolls !JFHRFFP run12')]
+const wedding=[meals,play('switch bench tow rolls !F3JRFPLF'),play('run12 switch express take transfer switch rolls !B3RF2RFP run12 express take rolls !BRF3P run12')]
 export default [
+  {name:'Two towels for a bride',steps:wedding,check:c=>c.has('furnacesCab')&&c.f.ran.length===4},
+  {name:'A rule instead of an odometer',steps:[start,play('rolls relay'),{id:'furnaces:wire',answer:'A D4 P *F'},play('rolls !A run4')],check:c=>c.f.paid.b&&c.f.crew[0].pc===1},
+  {name:'Cyclic relay fails closed',steps:[start,play('rolls relay'),{id:'furnaces:wire',answer:'A D4 P A'},play('rolls !A run4')],check:c=>!c.f.crew[0].wires&&c.f.step===0},
   {name:'The catchers go back to the roof',steps:[roof,play('bench harness drive Y')],check:c=>c.done('steel:porterrain')&&c.f.crew[0].pos==='C4'&&c.has('steelRoof')},
   {name:'Three doors and a load of iron',steps:[school,play('lead1 load lead0 lead3 lead0 ship')],check:c=>c.has('furnacesRein')&&c.has('iron')&&c.has('salt')},
   {name:'A frozen summer',steps:[parcel,play('rolls !BV2RFRFLF4RFP run32')],check:c=>c.has('furnacesScale')},

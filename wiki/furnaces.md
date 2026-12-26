@@ -26,6 +26,16 @@ Record hand strokes or punch letters. **F3P** means forward three times, then pu
 
 Choose how many hours to give the rolls. You spend the full time even if they finish early. Winding lets the rolls advance while you travel or rest, for up to 24 hours. Stop the clockwork before taking the levers. Otherwise the baths wait for your commands.
 
+### Signal box
+
+Open the signal box from Punch rolls. Fit the Bread Street shuttle for a looping return service from A4 facing east. Try on paper, then run or wind the rolls. To make your own, set up to six relays named A, C, D, G, T and W. Separate rules with commas.
+
+**A D4 P *F, C A4 P *B** makes two relays. Punch **AC**. A pumps when the bath stands on D4. Else it moves forward and tries A again. C pumps at A4, otherwise backs up and tries C again. An asterisk holds the read head while the gauges and ground change. A relay can also call a different relay. Read the sensor plate for the full list, including blocked paths, tank levels, facing, the other bath and express orders.
+
+### Express office
+
+After watering Bread Street, open the express office. Load at the departure square and pump at the destination before the stroke counter runs out. Both baths advance the same counter. Changing pilot, shifting a parcel between neighbouring baths, leading the street by hand or travelling with the rolls stopped costs no strokes. The first run requires rolls. If you fail, return to the departure square to try again. Towing the carrier cancels a run.
+
 ### Trouble
 
 The fitting bench can tow a bath back to A4, facing east with fresh water and 5 pressure. Move the other bath out of the way first. Change fittings to carry extra water, take more pressure, spray away excess or cut movement costs. Overflow loses a stroke, pressure and water. Salvage puts you back on your feet.
@@ -54,3 +64,9 @@ Place a carriage itself on one of its two destinations. Adjust the heat to the l
 - Bread Street gets a night school that brings both working baths up to at least 4 pressure. Ice House crews can cool the Mare to zero. Stick Orchard can refill a bath to 3 water. Red Berth catches a full tank when a boiler bursts.
 - For one solution, lead south once. Raise heat to 5 for the school at Bread Street. Go south twice and west three times. Plant the carpenter’s boards at Stick Orchard. Go north once and reduce heat to 2 for the nursery there.
 - After all three homes, load hot stone with the head over a flue. Lose another 1 heat per step until you plunge the stone at the cistern or a pool. Earn salt and 1 iron, or 2 iron at 5+ heat. Fine adjustments take no time with your bath anywhere on the street.
+
+### Four express runs
+
+Load dinner at A4 facing east with a fresh tank. Run the shuttle for four strokes. Turn looping off. Load the wedding plate at D4 and punch **JFHRFFP**. The regulator will insert bleeds that keep the last strokes hot enough.
+
+For the dowry, position the other bath at G5 facing east, with water. Load at G6, transfer at the express office and run **B3RF2RFP** from G5. For the last trip, call the Mare back to Bread Street, load at C7 and run **BRF3P** facing west. The wedding carriage has room for a second patient on Road Ward calls.
