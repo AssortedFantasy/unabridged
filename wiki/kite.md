@@ -36,6 +36,16 @@ At any dock you can unclip the school apron and expose the wing to the actual [w
 
 Read the note in a sleeve at Six Pier to start a rescue. Take the traveller before launching. Every station and bank uses one length of line. A crash, another landing or exceeding the reel means starting the crossing again.
 
+### Cloud fishing
+
+Visit the whale hospital at Six Pier and borrow a free net. Cast in flight and return to the same spoke and ring, at any height. Haul before landing. Each station or bank uses one of eight lengths. Waiting, spilling height and circling use none. If there’s too little line to return, the net reels in empty. Falling or leaving the Wheel stows it too.
+
+Outer 6 is the gap between spokes 6 and 7 on the Rim and Belt. Inner 6 is the same gap on Belt and Eye. Spoke 12 leads back to 1. Each enclosed patch gives a catch. Crossing an area twice cancels it. Four cells fit at once. Avoid sawfish until you wire the net. Patches restock independently after 24 hours.
+
+Try launching low from Six Pier, casting, gliding clockwise once, banking in, gliding back and banking out. Haul the doctor fish. Read the fish chart to plan other casts. Ten species earn the Naturalist’s pearl.
+
+The hospital offers upgrades. After three species you can train a cormorant to close the last two edges of a loop. Rescuing Loft Seven or earning a spur in [Burel](gryphon.md) also brings help with closing and a royal bolt saves two cloth on the second pocket. After settling Burel the birds can close four edges.
+
 ## Connections
 
 Winning the postman’s round or buying the Hornet at the pier gives a Hornet wing. In [the dragon valley](wyrm.md), the wing or the racing title unlocks a gust in aerial combat. Sell Heavy pennies at any dock for 4 coin apiece or use them at Supper.

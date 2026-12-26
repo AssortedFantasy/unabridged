@@ -6,6 +6,7 @@
 // Optional open-air flight and rescue. Deeds kite:anchor, kite:loft,
 // kite:trialLoft / kite:freeLoft. Reward kiteHarness.
 import {adjust,sideNote,unhook,pilotScene,skyControls,openDock,loft,loftScene} from './kite/outer.mjs'
+import {catchItems,netScene,castHint,tow,seine,workshop} from './kite/seine.mjs'
 const rings=['Rim','Belt','Eye']
 const dial=n=>((n%12)+11)%12+1
 const address=(r,n)=>rings[r]+' '+dial(n)
@@ -86,6 +87,7 @@ function snare(c,enemy,h,attack=false){
 }
 function fly(c,change,why){
   const f=c.f,h=c.hour+1
+  tow(c,change)
   Object.assign(f,change)
   if(f.laying&&f.left<0)unhook(c)
   f.piloted=c.hour
@@ -123,7 +125,7 @@ function cockpit(c,add){
   const steer=(id,name,d,why,group='Flight',opts={})=>{
     const plan=adjust(c,id,d)
     const label=f.openAir&&d.z!==plan.z?name.split(' · ')[0]+' · '+signed(plan.z-f.z):name
-    add(id,label,{group,hint:preview(f,h,plan)+sideNote(f,plan),...opts},()=>{
+    add(id,label,{group,hint:preview(f,h,plan)+sideNote(f,plan)+castHint(c,plan),...opts},()=>{
       fly(c,plan,typeof why==='function'?why():why)
     })
   }
@@ -187,6 +189,7 @@ function cockpit(c,add){
     steer('mend',quick?'Patch two panels in place':'Stitch wing · −1 height',{hp:Math.min(fabric(f),f.hp+(quick?2:1)),z:f.z-(quick?0:1)},'You sew till the whistling stops.','Rigging',{cost:{cloth:1}})
   }
   skyControls(c,add,steer)
+  seine(c,add)
   if(f.r===1&&h>=f.clear)for(const [enemy,n,z] of [['Pie',dial(h),5],['Crown',dial(-h),9]]){
     if(n!==f.n||Math.abs(z-f.z)>2)continue
     add('hook'+enemy,'Hook the '+(enemy==='Pie'?'Magpie':'Crown packet'),{hours:0,group:'Privateering',hint:'Grapple at range '+(enemy==='Crown'&&f.indemnity?1:2)+'. '+(enemy==='Crown'?'Attacking the Crown makes you wanted.':f.friend?'Break with Linn. Bring rope to Supper or take a new Crown prize to make peace.':'Close the gap to take a prize.')},()=>{
@@ -446,7 +449,11 @@ function dock(c,add){
     })
   }
   if(f.laying)return
+  seine(c,add)
   if(at==='kitePier'){
+    add('ward','Visit the whale hospital',{group:'Pier',hours:0,hint:'Borrow a cloud net and help a beached sky whale.'},()=>{
+      c.move('kiteWard');c.log('Down three steps at the end of a jetty stands a doctor wearing a very large white glove. Beyond her on the shingle of a cloud lies a whale the size of a county.')
+    })
     if(!f.search)add('search','Borrow the hat man’s sinker',{group:'Pier',hours:0},()=>{
       f.search=true
       c.log('“Lent it to Aunt Mott once. She used it to sound for hollow clouds.” He spits on the lead for luck. “She went and hid the whole royal mint inside one. Three witnesses. Birds at Sayfair, potters at Blush, old fellow at the Apron.”')
@@ -495,6 +502,7 @@ function dock(c,add){
 }
 function scene(c){
   const f=c.f,air=c.at==='kiteAir',at=c.at
+  if(at==='kiteWard')return '“Doctor fish,” says the woman with the glove. “Outer 6. Just off the pier. Start there.”\n'+netScene(c)
   if(at==='kiteLoft')return loftScene(c)
   if(!air&&!ports[at]&&at!=='kiteMint')return
   const bits=[]
@@ -524,6 +532,7 @@ function scene(c){
   }
   if(owesLine(f))bits.push('Linn wants a rope at Supper or a fresh prize from the Crown packet.')
   if(f.openAir)bits.push(pilotScene(c))
+  if(f.seine&&netScene(c))bits.push(netScene(c))
   if(f.race)bits.push('Round · '+(c.hour-f.race.start)+'/16 h. Next · '+ports[Object.keys(ports)[f.race.i%5]][2]+'.')
   if(f.chart)bits.push(charts,lesson)
   return bits.join('\n\n')
@@ -535,12 +544,15 @@ export default {
   id:'kite',title:'The Weight of a Penny',
   guide:{at:'sky',text:'Borrow a kite at Six o’Clock Pier, fly the post and search the clouds for a missing mint.'},
   places:{
+    kiteWard:{name:'The whale hospital',desc:'Very small beds await the convalescence of very large creatures. A painted sign asks visitors to leave their umbrellas outside.'},
     ...Object.fromEntries(Object.entries(ports).map(([id,[,,name,desc]])=>[id,{name,desc,links:[]} ])),
     kiteAir:{name:'The Wheel of Air',desc:'You ride astride a wooden spar. The whole country turns about a white column of rising cloud.'},
     kiteLoft:{name:'Loft Seven',desc:'A flying sail loft stripped down to the frame. There is a hole between every other floorboard. A row of heavy sewing machines hangs from the rafters by their belts.'},
     kiteMint:{name:'The Royal Mint in Exile',desc:'A very deep glass bottle with a little air at the top. The only way to tell which way is down is to drop something.'}
   },
   items:{
+    ...catchItems,
+    kitePearl:{name:'Naturalist’s pearl',desc:'Ten varieties of cloud fish live in its depths.',tags:'gem pearl',slot:'charm',traits:{wild:2,sight:2},value:25},
     kiteBone:{name:'Hornet wing',desc:'A spar of hollow bone. Rig for racing at Six Pier.',tags:'bone wing sail',slot:'back',traits:{sail:2,speed:1},value:9},
     kiteGlass:{name:'Lightning root',desc:'Crack in flight for up to six height. Strike the storm above height 6 or visit Blush.',tags:'glass storm lightning',value:7},
     kitePenny:{name:'Heavy penny',desc:'A piece of somebody else’s weight. Worth four coin at a kite dock.',value:4,tags:'metal currency silver'},
@@ -552,6 +564,10 @@ export default {
   scene,
   actions(c,add){
     const f=c.f,at=c.at
+    if(at==='kiteWard'){
+      workshop(c,add)
+      add('leaveWard','Return to Six Pier',{group:'Travel',hours:0},()=>{c.move('kitePier');c.log('The doctor peers into the crook of her thumb.')})
+    }
     if(at==='sky')add('pier','Walk down to Six o’Clock Pier',{hint:'Ride a kite between cloud towns. No fare.'},()=>{
       if(!f.spoke){
         f.band=c.rand(3); f.spoke=1+f.band+3*c.rand(4);f.depth=3+c.rand(4);f.chart=true
@@ -579,6 +595,9 @@ export default {
     if(!f.spoke)return
     return [f.search?clues(f):'Borrow a sinker at Six Pier off the Blue Stair.',freight(f),f.wanted?'Wanted by the Collector. Buy a substitute at Supper.':''].filter(Boolean).join(' ')
   },
+  after(c){
+    if(c.f.net&&c.at!=='kiteAir')c.f.net=null
+  },
   tick(c,from,to){
     const f=c.f
     if(c.at!=='kiteAir'||f.piloted===from)return
@@ -599,6 +618,11 @@ export default {
 }
 
 const hunt=[start,K('search low cw1 cw1 cw1 in land case swear1 low cw1 cw1 cw1 in land clay fan fan huff huff quench launch out out cw2 cw1 land play launch cc1 in sink1 catch cut out cw1 land wake launch in cw1 cw1 circle sink1 sink1 sound meet tip0 tip0 tip1')]
+const cast=[start,K('ward net leaveWard low cast cw1 in cc1 out haulNet land ward')]
+tests.push(
+  {name:'A doctor aboard',steps:cast,check:c=>c.has('kiteDoctor')&&!c.f.net&&c.at==='kiteWard'},
+  {name:'A doubled line empties itself',steps:[start,K('ward net leaveWard low cast cw1 cc1')],check:c=>!c.f.net.cells.length}
+)
 tests.push(
   {name:'Free lift',steps:[hunt,K('break low sink1 ring')],check:c=>c.has('kiteBell')&&c.f.z===9&&c.done('kite:break')},
   {name:'Farm',steps:[hunt,K('lift return pay stairs')],check:c=>c.done('kite:pay')&&c.has('coin',60)&&c.at==='sky'},
