@@ -8,6 +8,7 @@
 // Sidra’s bell (winter:wire, :tern, :wings, :countries, :deed) runs at
 // winterBell, outside the watch clock. :tern and :wings grant extra calls
 // at Horn and winterTongs open blocked slabs in Glacier.
+// :belfry opens the Open Gulf parish after :breath. nextBreath is a watch.
 import {activePlace,start,settled,watch,addHeat,win} from './winter/base.mjs'
 import {menu,campText,callMeeting} from './winter/hearth.mjs'
 import {places,field,fieldText,cacheText} from './winter/field.mjs'

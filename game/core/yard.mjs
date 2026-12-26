@@ -56,7 +56,7 @@ function via(c,add) {
       if (f.bookings.every(Boolean)) c.mark('routes','Supplied six markets out of the Piece Yard')
       if (f.receipts===1) c.log('The carriers will now let you fit out a cart and take a partner on the road.')
     })
-    if (start>0) add('cart:wait','Wait for the carrier',{group,hours:start},()=>c.log('You wait under the pent roof. The carrier gets back just as the first lamps go up.'))
+    if (start>0) add('cart:wait','Wait for the carrier',{group,scheduled:true,hours:start},()=>c.log('You wait under the pent roof. The carrier gets back just as the first lamps go up.'))
     return
   }
   if (f.panel==='send') {

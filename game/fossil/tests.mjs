@@ -10,7 +10,17 @@ const trip=s=>['fossil:load',fly(s),'fossil:deliver']
 const history=s=>s.split(' ').map(k=>'history:'+k)
 const lift=[foot,tab,trail(1),play('rain pour1 pour0 pour0 pour0 pour0 down tea house')]
 const exchange=play('drop12 drop12 slide02 slide20 drop02 drop02 drop10')
+// Three mixed climbs cover the fifteen beds. The first runs dry at Kite
+// Grave, where the basket lets an unequipped rider resume with fresh water.
+const survey=[
+  foot,play('ride0 study0 ride1 study4 flip4 ride2 study6 ride2 study9 flip9 down basket hoist9 ride0 study13 down'),
+  play('ride1 study1 ride0 study5 shoe ride2 study7 ride1 study10 fill ride0 study12 down'),
+  play('ride2 study2 ride2 study3 fill ride2 study8 fill ride0 study11 tab ride0 study14')
+]
 export const tests=[
+ {name:'Plum Brake and Kite Grave complete the survey',steps:survey,check:c=>c.done('fossil:beds')&&c.has('herb',2)&&c.f.ready&&c.f.after.includes(4)&&c.f.after.includes(9)},
+ {name:'Stone stays in the lane where it fell',steps:[foot,trail(0),play('rain pour2 pour0 pour0')],check:c=>c.f.run.hp[1]===0&&c.f.run.pos[1]===2},
+ {name:'A standing stone at the west gate',steps:[foot,tab,play('ride2 study2 down post ride1 ride1 fill ride1 study7 flip7 ride1 ride1 rain pour0 pour2 pour0 lead4 pour0 call3 pour0')],check:c=>c.f.home&&c.f.casts[0]&&!c.f.casts[2]},
  {name:'The old breakfast room',steps:[lift,exchange,play('drop02 drop10 drop02 settle witness heap meal')],check:c=>c.f.roof===0&&c.f.claim==='open'&&c.has('ore')},
  {name:'Rigging school',steps:[lift,exchange,play('settle')],check:c=>c.f.roof===1&&c.f.water===5},
  {name:'Lunch in the sky',steps:[lift,play('drop12 drop12 jack drop20 settle meal')],check:c=>c.f.roof===3&&c.has('fish',2)},

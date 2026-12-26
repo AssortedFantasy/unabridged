@@ -1,6 +1,7 @@
 // glacier:fold (first crossing), :town (wall buckets), :fair/:hide/:milk
 // settle the cattle. :lift moves the houses, :procession gives glacierSwan,
 // :choir gives glacierHorn. f.projects[1] unlocks ice oranges in Winter.
+// :copies publishes both accounts and gives Tongue the dairy, like :admit.
 // The river runs only on explicit local moves.
 import {home,herd,mouth,loc} from './glacier/river.mjs'
 import {trade,controls,placeText,survey} from './glacier/voyage.mjs'
@@ -13,6 +14,7 @@ import {herd as cattle,herdText,herdItems} from './glacier/herd.mjs'
 const start=['green','market','pass','high','frost','glacierWorks'].map(k=>'go:'+k)
 const g=s=>s.split(' ').map(k=>'glacier:'+k)
 const wake=[start,g('launch n n ride n wake')]
+const claim=[wake,g('ride s w n hide claim shift0 shift0 shift0 shift1 shift3')]
 const dairy=[wake,g('ride s w n n ww milk town')]
 const whole=g('desk '+[381,271,262,0,81,357,321,156,315].map((r,i)=>'house'+i+' port'+routes[r].dock+' send'+routes[r].a+' book'+r).join(' ')+' sail')
 const scores=['nnn','nssnwssnnn','nneswsnn','ewsnsneeses','nswrwnnsss','enwwwsnnn','erwwswss','senwneswsnen']
@@ -71,6 +73,7 @@ export default {
     if(!c.state.seen.glacierRiver)return
     if(f.driving)return 'Drive the cattle to the fair, to Tongue under the ice, or to Mere the butcher on Cloud. Set the pilot to choose.'
     if(!f.outcome)return 'Find Coe at Lost herd on Cloud, now at '+loc(herd,f.t)+'. Enter the Pother at Whistling Works in the Pale Reach.'
+    if(f.appeal)return 'Print both counts at the Press on Cloud. Ride until the Lamp on Horse passes alongside, once in the sky and once in the cave.'
     if(!f.town)return 'Meet Coe under the ice at Tongue, '+loc(mouth,f.t)+'.'
     if(houseCount(f)<9)return houseCount(f)+' houses ashore. Draw up a sailing order at Tongue in the cave. The buckets cross faces at column 5 on either wall.'
     return c.done('glacier:procession')?'The houses of Tongue line the south wall.':'Back at Tongue, fit nine lantern houses into a single tide.'
@@ -78,7 +81,9 @@ export default {
   tests:[
     {name:'Dairy',steps:dairy,check:c=>c.done('glacier:milk')&&c.f.lift},
     {name:'Three cattle',steps:[wake,g('w w n fair bid offer0 offer7 offer7 offer8 offer0 sign')],check:c=>c.has('glacierTeam')&&c.has('glacierHeifer')},
-    {name:'Wet signatures',steps:[wake,g('ride s w n hide claim shift0 file')],check:c=>c.has('glacierTicket')},
+    {name:'Wet signatures',steps:[claim,g('file')],check:c=>c.has('glacierTicket')},
+    {name:'Two accounts',steps:[claim,g('copy shift0 shift1 shift3 shift3 compare coast ride ride ride ride print curl ride ride ride print coast town age0')],check:c=>c.done('glacier:copies')&&!!c.f.wheel&&!c.has('glacierTicket')},
+    {name:'Under and back',steps:[start,g('launch n n n n e s wake w n fair chart aim22 coast')],check:c=>c.done('glacier:fold')&&c.f.p===22},
     {name:'Rider',steps:[dairy,g('age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck')},
     {name:'Cheese board',steps:[wake,g('ride s w n hide claim return coast town age0 s e e ride ride cut chart aim85 coast age1 s s w e n cut coast age2 s s w e n s cut coast age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck',4)&&c.has('glacierKnife')},
     {name:'Supper on the ice',needs:['winter'],steps:[dairy,g('age0 s e e ride ride cut out'),'go:frost','go:winterJetty','winter:light','winter:cheese'],check:c=>c.state.flags.winter.grub===14&&!c.has('glacierTruck')},

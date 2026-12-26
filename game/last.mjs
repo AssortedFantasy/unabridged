@@ -6,7 +6,7 @@ import {roads,people} from './last/roads.mjs'
 import {open,walk,passage} from './last/walk.mjs'
 import {precedents,voices,voiceMenu} from './last/voices.mjs'
 import {streets,streetMenu,chooseGuest,local} from './last/street.mjs'
-import {regalia,audience,enter} from './last/king.mjs'
+import {regalia,audience,audienceScene,enter} from './last/king.mjs'
 import {tests} from './last/tests.mjs'
 import {drillScene} from './last/drums.mjs'
 const hall='lastHall',group='The last road'
@@ -26,7 +26,10 @@ function chapter(c,add){
 function actions(c,add){
  const f=c.f
  if(c.at==='inn'&&(f.open||c.done('key:house')||c.done('key:wake')||c.done('key:ride'))){
-   add('door','Turn the brass key under the settle',{hours:0,group,hint:'The road the captains left behind.'},()=>{
+   const hint=f.walk?'Resume '+roads[f.walk.index].title+'. Your passengers kept their seats.':
+     f.audience?'Return to the Short King’s question.':f.ribbon?'The King is keeping your place with a ribbon.':
+     f.verdict?'Return to the arch to visit your neighbours or print another edition.':'The road the captains left behind.'
+   add('door','Turn the brass key under the settle',{hours:0,group,hint},()=>{
      c.move(hall);c.log('There is a keyhole on the underside of the bench. When the lock turns the whole inn gets to its feet.')
    })
  }
@@ -48,9 +51,10 @@ function actions(c,add){
  if(f.menu==='voices')return voiceMenu(c,add)
  if(f.menu==='street')return streetMenu(c,add)
  if(f.menu==='guest')return chooseGuest(c,add)
- if(f.roads[5])add('king',f.verdict?'Print another edition':'Pass under the uncut sheet',{group,hours:0,hint:'Visit the Short King. Your roads, neighbours and possessions stay with you.'},()=>enter(c))
+ if(f.roads[5])add('king',f.ribbon?'Open the book at the ribbon':f.verdict?'Print another edition':'Pass under the uncut sheet',{group,hours:0,hint:'Visit the Short King. Your roads, neighbours and possessions stay with you.'},()=>enter(c))
  add('roads','Take up the reins',{group,hours:0,hint:'Follow six shrinking roads. Each crossing can be retried.'},()=>{f.menu='roads'})
- add('book','Bring a page from your own life',{group,hours:0,hint:count(precedents(c))+' kinds of precedent from your deeds.'},()=>{f.menu='voices'})
+ const n=count(precedents(c))
+ add('book','Bring a page from your own life',{group,hours:0,hint:n+(n===1?' precedent':' precedents')+' from your deeds.'},()=>{f.menu='voices'})
  if(count(f.saved))add('street','Walk down the long street',{group,hours:0,hint:'Visit your neighbours. Ask one to guide the inn on its next crossing.'},()=>{f.menu='street';f.page=0})
  add('rules','Learn the gait of an inn',{group,hours:0},()=>c.log('Step one street or leap two for a meal. Skipped places pass behind you. The King cuts a numbered street after each stride or hold. Its neighbours close the gap. If the floor goes out under you, lose two spokes and the chance to board anyone there.\n\nGive people seats for free before you go on. Read the cost of each move. A broken last spoke ends an attempt. You need a new neighbour or the word from a binding to cross a new road. Guides take no seats. Ink lets you use the story you brought from home.'))
  if(f.verdict)add('reread','Read your last page again',{group,hours:0},()=>c.log(f.endtext))
@@ -71,14 +75,21 @@ export default {
    if(c.at!==hall)return drillScene(c)
    const f=c.f
    if(f.walk)return passage(c)
-   if(f.audience)return 'A pair of scissors at the threshold. Nothing on the other side but lamplight.'
+   if(f.audience)return audienceScene(f.audience)
    if(!f.open)return 'A brass key fits the empty space at the foot of the page.'
    return record(f)+'\n'+voices[f.voice][0]+' · '+voices[f.voice][1]+(f.guide?' Guide · '+people[f.guide][0]+'.':'')
  },
  journal(c){
    const f=c.f
-   if(!f.open||f.verdict&&!f.walk&&!f.audience)return
-   return record(f)+' '+(f.walk?'Resume '+roads[f.walk.index].title:streets(f).length?'Find your neighbours on the long street':'Return to the arch')+' under the inn settle or at Saint Orra’s Keep.'
+   if(!f.open||f.verdict&&!f.walk&&!f.audience&&!f.ribbon&&!f.drums)return
+   const next=f.walk?'Resume '+roads[f.walk.index].title:
+     f.audience?'Finish your audience with the Short King':
+     f.ribbon?'Open the King’s book at the ribbon':
+     f.roads[5]?'Pass under the uncut sheet to meet the Short King':
+     streets(f).length?'Take up the reins or visit the long street':'Take up the reins'
+   const where=c.at===hall?'.':' at the arch under the inn settle or at Saint Orra’s Keep.'
+   const march=f.drums?' Resume the last march at The two drums in the Fox and Firkin.':''
+   return record(f)+' '+next+where+march
  },
  after(c,a,old){if(c.f.door&&old.at!==c.at)c.f.door=''},
  tests

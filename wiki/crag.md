@@ -52,6 +52,8 @@ Wear the White road runners from the first rescue, or carry them to [Reeve’s L
 
 The water decision is permanent. You can go home and return before deciding. The summit is the bottom of Little Furlong’s well. Plugging it saves the village and lets you earn cloth at the summit but makes ice harder. Opening the spring displaces the village and makes ice easier. At Orr Ferry you can then fish once a day for two fish and a glass loach pearl worth four coin at Cloth Market.
 
+After opening the spring, take Sef to the summit to dismantle Eda’s loom. The beam, treadles and fittings occupy 5, 3 and 2 pack spaces. Leave pieces on ledges for another party. The kite returns anything you’re still carrying to its last pickup point. Arriving at Camp Kettle delivers the load, even by sled or on a longer fixed rope descent. Stop there to raise the loom. Weave a net once each expedition to catch the next unprotected slip.
+
 To keep both trades, help all three partners across at least two expeditions. Take two spare irons to the summit after the school, nursery discovery and family reunion there. Build the tilting sluice.
 
 ### The snow patrol

@@ -2,7 +2,7 @@ import {courses,next,calls,note,finished} from './flight.mjs'
 import {loc} from './river.mjs'
 
 const horn=80
-const strength=c=>Number(c.f.outcome==='milk')+Number(!!c.f.projects[6])+Number(c.done('winter:tern'))+Number(c.done('winter:wings'))*2
+const strength=c=>Number(c.f.outcome==='milk'||!!c.f.confessed)+Number(!!c.f.projects[6])+Number(c.done('winter:tern'))+Number(c.done('winter:wings'))*2
 const results=f=>Object.keys(f.records).length
 const power=c=>strength(c)+1
 const remain=c=>power(c)-c.f.score.path.filter(m=>m[1]!=null).length

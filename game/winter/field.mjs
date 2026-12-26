@@ -1,4 +1,4 @@
-import {keys,ready,name,hands,friend,hired,trust,weather,fronts,load,cap,watchText,addHeat,settled,awayBill} from './base.mjs'
+import {keys,ready,name,hands,friend,hired,trust,weather,fronts,load,cap,watchText,addHeat,settled,awayBill,thaw} from './base.mjs'
 
 const sites={
   Camp:['The Oatcake','What was the best cabin lies on its side. Everything small and precious has rolled into the deep end. A length of stovepipe comes out of the captain’s window.'],
@@ -30,7 +30,8 @@ const count=(f,k)=>f.bag[k]||0
 const empty=f=>Math.max(0,size(f)-load(f))
 const take=(f,k,n=1)=>{f.bag[k]=count(f,k)-n}
 const fill=(f,k,n)=>{const m=Math.min(n,empty(f));f.bag[k]=count(f,k)+m;return m}
-const loadText=bag=>Object.entries(bag).filter(([,v])=>v>0).map(([k,n])=>n+' '+goods[k]).join(', ')
+const cargo=(k,n)=>k==='blocks'&&n===1?'block':goods[k]
+const loadText=bag=>Object.entries(bag).filter(([,v])=>v>0).map(([k,n])=>n+' '+cargo(k,n)).join(', ')
 const total=bag=>Object.values(bag).reduce((a,b)=>a+b,0)
 export function cacheText(c){
   const caches=Object.entries(c.f.stashes).filter(([,bag])=>total(bag)>0)
@@ -75,7 +76,7 @@ function pack(c,add){
     f.escort=k;c.log(name(k)+' puts on an extra pair of socks.')
   })
   for(const k of ['grub','blocks','scrap']) {
-    if(count(f,k)<3)add('load'+k,'Pack one '+goods[k],{group:'Sledge load',hours:0,disabled:!f[k]?'Out of stock':load(f)>=6?'Pack the rest on the ice':'',hint:k==='blocks'?'Burn for 4 warmth.':k==='grub'?'Bribe dogs or share for 1 warmth.':'Build a bridge or repair the lamp.'},()=>{
+    if(count(f,k)<3)add('load'+k,'Pack one '+cargo(k,1),{group:'Sledge load',hours:0,disabled:!f[k]?'Out of stock':load(f)>=6?'Pack the rest on the ice':'',hint:k==='blocks'?'Burn for 4 warmth.':k==='grub'?'Bribe dogs or share for 1 warmth.':'Build a bridge or repair the lamp.'},()=>{
       f[k]--;fill(f,k,1);c.log('Packed: '+loadText(f.bag)+'.')
     })
   }
@@ -261,6 +262,44 @@ function tower(c,add){
 const beat=[1,-2,2,-1]
 const signed=n=>n>0?'+'+n:String(n)
 const lineText=l=>'Calf '+l.left+' fathoms out · tension '+l.tension+'/5 · next surges '+[0,1,2].map(i=>signed(beat[(l.turn+i)%4])).join(', ')+'. Land each pull between 1 and 5 tension.'
+// The whale's village can reach the wreck even while the sledge is stranded.
+// One shared breath per two local watches. A thaw doesn't undo a lost watch.
+function belfry(c,add){
+  const f=c.f,group='Parish of the Deep'
+  if(!f.lung)return
+  if(!f.belfry){
+    add('belfry','Answer the submerged bell',{group,hours:2,hint:'Melt the cable free with 8 sledge warmth. The parish can send heat to either end or wake a sleeper.',disabled:f.warmth<8?'Need 8 warmth':''},()=>{
+      f.warmth-=8;f.belfry=true;c.mark('belfry','Heard the parish under the sea')
+      c.log('The cable round the calf had a bell rope inside it. You thaw it out by inches and put your mitten against the frayed end. Somebody gives you three sharp tugs.\n\nAn old woman comes up in a barrel. Her hat is full of steam. “We’ve been trying to get through to the ship. Lovely pipe you’ve got in the captain’s window.” She can put one breath up it every other watch. A little heat anywhere along the line, or name somebody sleeping in amber and the whole parish will sing them up.')
+    })
+    return
+  }
+  const next=f.nextBreath??0
+  if(next>f.watch){
+    const hours=6*(next-f.watch)-f.hour
+    add('breath','Wait for the mother to surface',{group,hours,hint:'Another breath on watch '+(next+1)+'. The Oatcake still burns food and fuel unless relieved.'},()=>{
+      c.log('At first it looks like a black hill coming out of the sea. Washing flaps on the hill. Someone on it is waving a hat.')
+    })
+    return
+  }
+  const ring=(id,label,hint,disabled,run)=>add(id,label,{group,hours:0,hint:hint+' One breath shared. Next on watch '+(f.watch+3)+'.',disabled},()=>{
+    f.nextBreath=f.watch+2
+    run()
+  })
+  ring('pipe','Blow steam up the stovepipe','Add 8 heat at camp.',f.heat>=cap(f)?'Camp heat full':'',()=>{
+    addHeat(f,8)
+    c.log('A small white mushroom goes up over the Oatcake. “How can you tell whether it’s worked?” you ask. “You wait for the swearing.”')
+  })
+  ring('barrel','Hold your stones over the barrel','Recover 8 sledge warmth.',f.warmth>=MAX?'Stones hot already':'',()=>{
+    f.warmth=Math.min(MAX,f.warmth+8)
+    c.log('The stones come out smelling of lavender. “It’s washday,” says the old woman.')
+  })
+  for(const k of keys)if(f.crew[k].still)ring('ring'+k,'Ring for '+name(k),'Wake '+name(k)+' at camp for 6 sledge warmth. No food.',f.warmth<6?'Need 6 warmth':'',()=>{
+    f.warmth-=6
+    c.log('The old woman hums the name into the barrel. By the time it comes up through the stove at the Oatcake a hundred people are singing it.')
+    thaw(c,k)
+  })
+}
 function gulf(c,add){
   const f=c.f,l=f.line
   if(!f.lane)add('sail','Scout an open lead',{hours:3,disabled:weather(f)!=='tide'&&!hired(f,'noll')?'Wait for flood or bring Noll':'',hint:'Open a route for the launch, and a shortcut back.'},()=>{
@@ -281,7 +320,11 @@ function gulf(c,add){
         if(n>5){f.line=null;c.log('For the briefest instant the rope hums like a bowstring. Then it’s in the air. You will have to catch it again.');return}
         if(n<1){l.left++;l.tension=1;c.log('The calf dives through a loop. You lose a fathom getting it free.');return}
         l.left-=reach;l.tension=n
-        if(l.left>0){c.log('The line runs into the little V between your heels. You can feel the great heart through the soles of your boots.');return}
+        if(l.left>0){
+          const pull=l.left<=2?'For the first time you can see the knot. There is a little red thread running through each strand.':'The line runs into the little V between your heels. You can feel the great heart through the soles of your boots.'
+          c.log((id==='give'?'You let a fathom run through your gloves. The calf takes it all in a single gulp.':id==='hold'?'You lie down full length on the ice. The rope raises you by the shoulders.':n===5?'The rope sings. One of the strands pops out white as a tooth.':pull)+' '+l.left+' fathoms out.')
+          return
+        }
         f.calf=true;f.line=null;c.xp('wild',3);c.mark('breath','Freed the chimney whale')
         c.log('With one cut you slip the cable off the tail. The whale rolls over. Miles and miles away in the night its mother rolls too. The heat of their breath reaches you a minute later, laden with the smell of hot bread. The cold will be one less every watch. Watch the Garden for bees.')
       })
@@ -291,6 +334,7 @@ function gulf(c,add){
     f.lung=true;f.warmth=MAX
     c.log('One breath. The little chimney on the horizon leans over. On the next breath you see the cross on the church spire going down into the sea. A village has been growing there on the mother’s back. Its bells come through the ice like a pulse. Your stones are white hot.')
   })
+  belfry(c,add)
   if(f.letter&&!f.people&&f.nurse)add('landing','Bring the basket to the gulf',{hours:2},()=>{
     f.people=7;c.mark('landing','Seven of seventeen')
     // A dock meeting before this landing was by shadow, including old saves.

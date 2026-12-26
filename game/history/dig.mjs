@@ -156,7 +156,7 @@ export function external(c,add) {
     f.print=true; c.give('coin',20);c.xp('lore',3)
     c.log('The printer’s apprentice jumps up and down on the press. A forest of little hills appears all over the shop. She can already tell which of the footprints belongs to you.')
   })
-  if(c.at==='clock'&&f.report&&!f.letter&&c.hour<f.postDue)add('waitPost','Wait for Tan’s morning post',{group:'The Cutting',hours:f.postDue-c.hour,hint:'Due on day '+(1+Math.floor(f.postDue/24))+' at 08:00. Other business continues.'},()=>{
+  if(c.at==='clock'&&f.report&&!f.letter&&c.hour<f.postDue)add('waitPost','Wait for Tan’s morning post',{group:'The Cutting',scheduled:true,hours:f.postDue-c.hour,hint:'Due on day '+(1+Math.floor(f.postDue/24))+' at 08:00. Other business continues.'},()=>{
     c.log('The mail clerk lends you the chair by the stove. At eight the first bag comes down the chute.')
   })
   if(c.at==='clock'&&f.report&&!f.letter&&c.hour>=f.postDue)add('post','Read the next day’s post',{group:'The Cutting'},()=>{

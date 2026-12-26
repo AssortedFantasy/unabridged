@@ -101,7 +101,7 @@ function den(c,add){
       f.gold[1]++;tale(c,'mouse','The first thing you ever owned')
     })
   }
-  add('year','Sleep through a winter',{group:'Den',hint:(ready(f)?'Grow to '+ages[f.age+1]+'. ':'Stay this age. ')+'Pass '+years[f.age]+' years here. Collect tribute and resolve the forecast.'},()=>winter(c))
+  add('year','Sleep through a winter',{group:'Den',hint:(ready(f)?'Grow to '+ages[f.age+1]+'. ':'Stay this age. ')+'Pass '+years[f.age]+(years[f.age]===1?' year':' years')+' here. Collect tribute and resolve the forecast.'},()=>winter(c))
   add('forecast',f.news?'Fold the winter forecast':'Read the winter forecast',{hours:0,group:'Den'},()=>{
     f.news=!f.news;c.log(f.news?report(f):'You tuck your nose under one wing.')
   })

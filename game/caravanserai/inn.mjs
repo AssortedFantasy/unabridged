@@ -3,10 +3,11 @@ import {name,rating} from './cliff.mjs'
 export function innText(c,i){
   const f=c.f
   if(!i){
+    if(f.freight&&f.arrears&&!f.stop)return 'The first passenger coach hangs from two hooks. Send it down the freight line to choose a permanent stop in the gardens.'
     if(!f.visited.includes(10))return 'Senna, the innkeeper, holds a live coal in a pair of tongs. “For the signal fire. I’ve got my aunt down there with the last caravan. Clear a wheel on each tier on your way down. I’ll get the road working.”'
     if(f.moved.tel&&!f.arrears)return 'A crew of twelve is sitting cross-legged in the yard. They have come to ask Aunt Tel about nine years’ pay.'
     if(f.arrears==='crew')return 'The brake crew owns the road. On the gate in red paint, a passage timetable and twelve signatures.'
-    if(f.arrears==='paid')return 'The crew has taken its back pay. A boy sells half-hour visits to the far side of the rail on a string.'
+    if(f.arrears==='paid')return f.stop?'The boy in the green coat is calling out the stops. “'+name(f.stop)+'! Tin Beach! Mind your hats!”':'The crew has taken its back pay. A boy sells half-hour visits to the far side of the rail on a string.'
     return f.kin?'Three pairs of children’s shoes and a big row of muddy travellers’ boots stand outside the long room.':f.foster?'Thirty sets of shoes sit in tidy rows outside the dormitory.':'The mules turn their heads together when the brake is turning.'
   }
   if(i===10)return 'On the black water a rope lifts and falls in small arches. It leads to a folded boat. A man up to his knees in the water is teaching a rock to come when he whistles.'

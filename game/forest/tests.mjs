@@ -17,7 +17,7 @@ export default [
   {name:'cross to Ink',steps:[start,route('up1 up4 ink down2 sleep up5')],check:c=>c.has('forestLung')&&c.has('forestSeed')},
   {name:'five singers',steps:[start,choir],check:c=>c.f.choir},
   {name:'living pier',steps:[raised,route('dive swim3 survey repair cross')],check:c=>c.f.fate==='pier'&&c.at==='forestBell'&&c.has('forestVest')},
-  {name:'sapling over two dives',steps:[raised,route('dive swim3 tow2 swim0 dive tow2 swim1 swim4 plant bail dive swim3 repair')],check:c=>c.f.fate==='ship'&&c.has('forestSextant')},
+  {name:'sapling over two dives',steps:[raised,route('dive swim3 tow2 swim0 dive tow2 swim1 swim4 plant bail dive swim3 repair sail4 swim1 dock bail dive swim1 swim4 swim7 swim10 sail1')],check:c=>c.f.fate==='ship'&&c.has('forestSextant')&&c.f.diving.at===1&&c.f.diving.air===7},
   {name:'pardon',steps:[bell,route('dive swim2 swim6 tow3 swim8 swim10 read drop home up2 up5 pardon')],check:c=>c.at==='forestSun'&&c.has('forestRudder')},
   {name:'single tow',steps:[bell,route('pipes fork2 set2x0 dive swim1 swim4 swim7 swim10 launch strokef2 strokef3 strokef1 strokef3 strokef2 strokef3 strokef3 rainwoods')],check:c=>c.f.perfect&&c.at==='woods'},
   {name:'sawfish cut',steps:[bell,route('dive swim1 swim4 swim7 tow0 swim8 swim5 bail')],check:c=>c.f.moor[0]===8}

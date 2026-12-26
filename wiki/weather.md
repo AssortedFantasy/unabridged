@@ -71,13 +71,15 @@ Inspect a chit for a forecast. Lore 3 makes inspection instant. Lore 4, a linked
 | Half | Half the fee rounded up | Pay half a loss rounded up. A family caught short needs relief to become a friend. |
 | Failure | Pay half the claim rounded up | Collect the full claim for a reported loss. An actual disaster without relief costs goodwill. |
 
-Reinsurance caps an individual payout at two. Relief uses bread. Each meeting includes two telegraph orders. Send weather for the reading using a pot or reserve money. These conditions apply to the whole district for four hours. A later spell can supersede yours. Advance five personal coin to get another order every meeting. Only those five coin can be lost from your purse.
+Reinsurance caps an individual payout at two. Relief uses bread. Each meeting includes two telegraph orders. Send weather for the reading using a pot or reserve money. Advance five personal coin to get another order every meeting. Only those five coin can be lost from your purse.
+
+A wire changes the whole district for **four hours** starting at the reading. Move the start up to three hours earlier to catch a passing fire or a storm reading. The order must still cover the claim, and can’t start in the past. Check the start time before sending. A later spell can supersede yours. Preventing a peril can cause other trouble, especially if the policy needs a strong wind.
 
 After four meetings you can take the surplus above sixteen. To give the Society to its members you need six friends and sixteen plus your advance in reserve. That returns the advance, awards a seal and lets you collect pots of local weather at the reporting stations of districts that backed you.
 
 ## Connections
 
-The [summer watch](summer.md) can send its bell pilots to run another telegraph order. A kiln winter from the firebird can be cracked into three weather pots in the umbrella room. Try calling snow before the next flight of sparks.
+The [summer watch](summer.md) can send its bell pilots to run another telegraph order. A kiln winter from the firebird can be cracked into three weather pots in the umbrella room. Try calling snow before the next flight of sparks. Rebuild a burned station in stone to finish public works an hour sooner. Finishing exactly on the decision counts.
 
 Keeping your first district safe buys one extra hour at every flood deadline when you take the punt in [The Long Kennel](hunt.md).
 

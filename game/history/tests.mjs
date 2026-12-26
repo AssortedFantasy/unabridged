@@ -58,6 +58,7 @@ const opened=[travel,...dates.map(d=>[d,h('out')]),h('cabinet')]
 const objects=['W','SW','SWW','SSWW','SESEE'].map((s,i)=>loan(i,s,0))
 const echoes=['S','NN','SSE','NNNN','EEESS'].map((s,i)=>loan(i,s,1))
 tests.push(
+  {name:'A missing name after dispatch',steps:[travel,h('dig0 dig1 dig2 put3 put1 put0 put2 enter route3 route0 route1 route2 send out cabinet'),echoes[0],h('shut enter ledger walk3 boy')],check:c=>c.f.read&&c.f.boy&&c.f.samples[0]===7},
   {name:'All the unimportant things',steps:[opened,objects,echoes,h('step shut enter walk3 meet sandal lead0 lead1 deliver roam')],check:c=>c.has('hsVarnish')&&c.has('hsHeel')&&c.f.wall.length===10&&c.done('history:calf')},
   {name:'Working wheel and street museum',steps:[travel.slice(0,2),'buy:wood',travel.slice(2),dates[0],h('out cabinet loan0 soil0 undo soil3 collect0 shut enter walk1 expand1 walk0 route3 route1 route1 route2 send out cabinet exhibit chooseStand0 stand0 racks shut town')],check:c=>c.f.mounts[0]===0&&c.done('history:warrants')},
   {name:'The witness and her workbench',steps:[opened,echoes,h('remain loan4 fix0 soil2 fix2 soil1 undo giveBack'),objects.slice(1,4),h('shut page1 enter walk2 east walk1 chute walk0 sip out page2 enter plate jaw')],check:c=>c.f.gann===4&&c.count('fish')===2&&c.f.flow[0]===1}

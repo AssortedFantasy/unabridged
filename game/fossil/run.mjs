@@ -49,10 +49,11 @@ export function step(r,rain){
     const score=u=>(ground[u]==='flower'&&!wet(u)?10:0)-(wet(u)?5:0)-Math.abs(u-r.pos[3])
     return score(y)-score(x)
   })
-  pos[0]=toward(r.pos[0],rain)
-  pos[1]=r.cast===0&&live(0)?pos[0]:toward(r.pos[1],live(0)?r.pos[0]:rain)
-  if(r.cast!==1)pos[2]=toward(r.pos[2],live(1)?r.pos[1]:r.pos[4])
-  pos[3]=fly[0];pos[4]=toward(r.pos[4],rain)
+  if(live(0))pos[0]=toward(r.pos[0],rain)
+  if(live(1))pos[1]=r.cast===0&&live(0)?pos[0]:toward(r.pos[1],live(0)?r.pos[0]:rain)
+  if(live(2)&&r.cast!==1)pos[2]=toward(r.pos[2],live(1)?r.pos[1]:r.pos[4])
+  if(live(3))pos[3]=fly[0]
+  if(live(4))pos[4]=toward(r.pos[4],rain)
   for(const i of [0,1])if(live(i)){
     const g=ground[pos[i]]
     if(g==='tar')risk(i,2,'stuck in pitch')

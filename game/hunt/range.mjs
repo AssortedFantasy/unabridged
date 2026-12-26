@@ -119,9 +119,9 @@ export function fauna(c,add,p,q){
     q.digSeen=p.number;q.beetles-=2;change(c.f,pack[1],2)
     c.log('A dry trench hardly a foot wide goes through to the other side of the wall. Before morning the first arrivals have combed the ground clean.')
   })
-  if(!count(c.f,pack[0])&&q.habitat&&q.grass>=3)add('nurse','Bring back the grazer',{hours:4,
+  if(!count(c.f,pack[0])&&q.habitat&&growth(c,q)>=3)add('nurse','Bring back the grazer',{hours:4,
     hint:'Return the lost lodge species here at the cost of three grass.'},()=>{
-    q.grass-=3;change(c.f,pack[0],1)
+    q.grass=growth(c,q)-3;q.changed=c.hour;change(c.f,pack[0],1)
     c.log('The empty field takes on the small domestic noises of a pasture again.')
   })
 }

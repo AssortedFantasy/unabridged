@@ -79,15 +79,13 @@ function estimate(c,t,distance,cover=false){
   const extra=distance>1?1:0
   const warm=Math.min(2,Math.floor((c.trait('warmth')+c.trait('rain'))/2))
   const guide=c.trait('sight')+c.rank('wild')>=3
-  const cold=cover?0:Math.max(0,chill-warm-Number(t.fire))
+  const cold=cover?0:Math.max(0,chill-warm-Number(t.fire>0))
   const stress=cover?0:Math.max(0,blind-Number(guide))+extra+Number(w.storm)
   const extraFood=distance===1&&w.wind===5&&!cover&&!c.trait('haul')
   return {pos,cold,stress,cost:extraFood?2:1,w}
 }
 function outcome(c){
   const f=c.f,t=f.trip,q=groups[t.id]
-  if(t.fire)t.fire--
-  if(t.fire<0)t.fire=0
   if(t.warm<=0||t.courage<=0||t.food<0){
     c.log('A long silence in the line. Somewhere a pack comes off and is laid neatly in the snow. You get your wings under the whole party and lift them back to camp. They will wait for you there.')
     f.trip=null;return
@@ -115,8 +113,9 @@ function expedition(c,add,t){
   const f=c.f,q=groups[t.id]
   if(t.pos===3&&!t.pass){
     for(const [i,[label,skill,item,text]] of q.options.entries()){
-      const trained=c.rank(skill)+Math.floor(c.trait(skill==='heart'?'speech':'focus')/2)>=3
-      add('bridge'+i,label,{group:'At the crossing',cost:trained?{}:{[item]:1},hint:'Spend a supply or use '+skill+' 3. Gain a point of courage.'},()=>{
+      const bonus=skill==='heart'?'speech':'focus'
+      const trained=c.rank(skill)+Math.floor(c.trait(bonus)/2)>=3
+      add('bridge'+i,label,{group:'At the crossing',cost:trained?{}:{[item]:1},hint:'Spend a supply or use '+skill+' + half '+bonus+' at 3. Gain a point of courage.'},()=>{
         t.pass=true;t.courage=Math.min(t.courage+1,6);c.log(text);c.xp(skill)
       })
     }
@@ -131,6 +130,7 @@ function expedition(c,add,t){
       add('hike'+n+Number(carry),(carry?'Carry to ':'March to ')+locations[pos][0],{group:'Crossing',hint:describe(w)+'. Costs '+cost+' food, '+cold+' warmth, '+stress+' courage'+(carry?' and 1 breath.':'.')},()=>{
         t.pos=pos;t.warm-=cold;t.courage-=stress;t.food-=cost
         if(carry)t.air--
+        if(t.fire)t.fire--
         c.log(carry?'They climb the ladder up the side of your neck and sit down in pairs just behind your ears.':locations[pos][2])
         outcome(c)
       })
@@ -144,7 +144,7 @@ function expedition(c,add,t){
     c.log('You put the soft underside of a wing over them. In the dark someone begins to laugh. “When we were little we used to be frightened of these things.”')
     outcome(c)
   })
-  if(t.air&&t.fire<2)add('tent','Shelter the road with '+mouths[f.breath],{group:'Camp',hint:'Spend one breath. Reduce cold by 1 for the next '+(f.breath===0?4:2)+' moves.'},()=>{
+  if(t.air&&t.fire<2)add('tent','Shelter the road with '+mouths[f.breath],{group:'Camp',hint:'Spend one breath. Reduce cold by 1 for the next '+(f.breath===0?4:2)+' marches or carries.'},()=>{
     t.air--;t.fire=f.breath===0?4:2
     c.log(['An orange light goes ahead of you along the ground.','You drive a low wall of ice in front of the wind.','The snow compacts with a long zipper sound. You can walk in the lee of the ridge.'][f.breath])
   })

@@ -96,5 +96,20 @@ From the box, swim to the finish line, then to the drain. Turn the bit and pull 
 Each spring pledge costs one donated lot. Penny Fold wants tiles, the Kilns want bowstrings, Longhair wants blue salt and the Pans want fleece. Choose once at the Cup.
 
 - With two pledges, crown Lather. Prices at the Cup rise by 3 and the pickets leave you alone.
-- With three pledges, split the Cup. The gap between buying and selling falls from 2 to 1 throughout the region.
+- With three pledges, split the Cup. The gap between buying and selling falls from 2 to 1 throughout the region. Water levels change the market.
 - Open the drain, bring Oto to Longhair and forge wedding shoes with one iron. Call the wild horses at the Cup. All routes become safe and the dispatch service closes. You need no spring pledges.
+
+### Trading on the canal
+
+Full towns sell their own product for 1 less. Low towns pay 3 extra for the cargo in the table. Both changes apply to wagon and telegraph prices, including during fairs. The Kilns and Longhair have first water until **The lower water** watch sends it to the Fold and the Pans and opens the locks.
+
+| Low town | Wanted cargo | Send from |
+| --- | --- | --- |
+| Fold | Tiles | Kilns or Longhair |
+| Kilns | Fleece | Fold or Pans |
+| Longhair | Blue salt | Fold or Pans |
+| Pans | Bowstrings | Kilns or Longhair |
+
+At a full lock, float every lot of one good to a connected low town. You get the posted total in two hours. The sale moves the destination’s market as if you sold the lots individually. Your wagon stays put. A raft won't pay a through bill or count towards the Ford fan. The receiving town fills and your town runs low.
+
+Send each town its requested cargo once to collect four water marks. At the Cup you can make every town full permanently. This ends scarcity premiums and lets rafts go either way without draining a lock.

@@ -1,6 +1,6 @@
 // Six pulls of the endless chain. The shoes under the idle platforms bear
 // their weight. Only the saddle crossing a gap strains the descending tank.
-import {col,rating,steps} from './cliff.mjs'
+import {col,rating,steps,brakeLimit} from './cliff.mjs'
 const weight=[3,5,6,6,5,3]
 const load=['Button','Turnstone','Kettle','Kettle','Turnstone','Button']
 const prose=[
@@ -17,7 +17,7 @@ function settings(c){
   const loads=weight.map((v,k)=>v+extra[k])
   const source=(f.line[0]===1?8:6)+Number(!!f.tap)+(c.done('tower:river')?2:0)+(f.homeHerd===15?2:0)
   const water=Math.min(source,...f.line.map(j=>rating(f,j)))
-  const brake=f.freight?6:(f.line[0]===2?3:1)+Number(!!c.state.bag.roadFan)+Number(f.arrears==='crew')
+  const brake=brakeLimit(c)
   return {loads,water,brake}
 }
 export function ascentText(c){

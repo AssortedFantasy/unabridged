@@ -41,6 +41,10 @@ const start=(c,at)=>{
   const f=c.f
   f.diving={at,air:capacity(c),din:0,tow:-1,seed:false,blind:false}
   c.move('forestSea')
+  if(at>0&&at<10){
+    c.log('The Good November puts her nose to the air spout at '+n[at]+'. You go down the ladder with a pocket full of rain. The ladder comes back up by itself.')
+    return
+  }
   c.log(at?'The last rung gives a little under your foot. You duck beneath a market boat.':'You put your head through the surface above you. As you kick free, two little crocodiles grab at your toes.')
 }
 function beach(c,at){
@@ -56,13 +60,23 @@ function beach(c,at){
 }
 const refill=(f,i)=>i===8||i===2&&f.ink||f.docks.includes(i)
 const here=(f,i)=>cargo.filter((_,k)=>f.moor[k]===i).join(', ')
+function viewAt(f,i){
+  if(i===3){
+    if(f.fate==='pier')return 'A narrow street follows the old keel. On either side people lean out of little round windows to shake crumbs into the sea.'
+    if(f.fate==='ship')return 'A ship-shaped patch of white sand, already half green. You can see where every nail lay.'
+    if(f.loose)return 'The split hull opens and shuts with the swell. A little cloud of fish still holds the shape of the roots that were here.'
+  }
+  if(i===9&&f.moor[1]!==9)return 'A red sash tied round the bare axle draws a slow circle in the water. A little fish still goes round with it.'
+  if(i===4&&f.nursery)return 'The sapling has thrown out a crown of green chambers. The hatchlings have punched little breathing holes in the floor.'
+  return sight[i]
+}
 export function diveScene(c){
   const f=c.f,d=f.diving
   if(!d)return 'You hang in the shallows above Bell, within reach of the diving line.'
   const i=d.at
   const info=n[i]+' · air '+d.air+'/'+capacity(c)+' · noise '+d.din+'/3'+(d.blind?' · sawfish distracted':'')+(d.tow>=0?' · towing '+cargo[d.tow]:'')
-  const tip=d.map?'Up from Bell · Sawgrass → Egg Bank → Mast → Sun. Pump → Organ → Bubble Wood → Sun. Keel → Cabin → Paddle → Sun.\nCrossings · Sawgrass → Organ, Pump → Cabin, Organ → Mast, Cabin → Bubble Wood, Mast → Bubble Wood. Every way runs both directions.\n\nAir fills at Bell, Sun, Bubble Wood'+(f.ink?', Pump':'')+f.docks.map(k=>', '+n[k]).join('')+'. Fast water helps one way and costs air coming back. Tow one load at a time (+1 air and noise per swim). Noise 3 brings a sawfish. Tie off anywhere to continue another day.':
-    sight[i]+(here(f,i)?'\nMoored here · '+here(f,i)+'.':'')+(refill(f,i)?' Fresh air here.':'')
+  const tip=d.map?'Up from Bell · Sawgrass → Egg Bank → Mast → Sun. Pump → Organ → Bubble Wood → Sun. Keel → Cabin → Paddle → Sun.\nCrossings · Sawgrass → Organ, Pump → Cabin, Organ → Mast, Cabin → Bubble Wood, Mast → Bubble Wood. Every way runs both directions.\n\nAir fills at Bell, Sun, Bubble Wood'+(f.ink&&!f.docks.includes(2)?', Pump':'')+f.docks.map(k=>', '+n[k]).join('')+'. Fast water helps one way and costs air coming back. Tow one load at a time (+1 air and noise per swim). Noise 3 brings a sawfish. Tie off anywhere to continue another day.':
+    viewAt(f,i)+(here(f,i)?'\nMoored here · '+here(f,i)+'.':'')+(refill(f,i)?' Fresh air here.':'')
   return info+'\n'+amounts(f)+'\n\n'+tip+(d.map&&manifest(f)?'\n\n'+manifest(f):'')
 }
 function swim(c,add){
@@ -135,9 +149,9 @@ function deep(c,add){
   }
   if(i===4&&f.moor[2]===4)add('plant','Set the sapling among the eggs',{group,hint:'Permanently free the ship to sail. The living pier becomes impossible.'},()=>{
     f.moor[2]=-1
-    d.tow=-1
+    if(d.tow===2)d.tow=-1
     f.nursery=true
-    f.docks.push(4)
+    if(!f.docks.includes(4))f.docks.push(4)
     d.air=capacity(c)
     c.give('forestPith',2)
     c.mark('nursery','Planted a roof tree in the crocodile nursery')
@@ -151,7 +165,7 @@ function deep(c,add){
     const afloat=f.nursery
     add('repair',afloat?'Raise the Good November':'Grow a living pier through the ship',{group,hours:4,
       disabled:f.moor[0]!==3||f.moor[1]!==3?'Tow the windlass and wheel here.':!afloat&&f.moor[2]!==3?'Bring the sapling back or plant it at Egg Bank.':'',
-      hint:afloat?'Sail from Sun. Permanently rules out the pier.':'Permanent passenger service from Bell and new air chambers. The ship will never sail.'},()=>{
+      hint:afloat?'Sail from Sun to your planted air stations. Two more towing strokes. Permanently rules out the pier.':'Permanent passenger service from Bell and new air chambers. The ship will never sail.'},()=>{
       f.fate=afloat?'ship':'pier'
       f.moor[0]=f.moor[1]=f.moor[2]=-1
       c.mark(f.fate,afloat?'Launched the Good November a second time':'Grew a pier between two sides of a sea')
@@ -207,6 +221,11 @@ export function shore(c,add,sun){
   const f=c.f,group='The Roof Sea',i=sun?10:0
   const quick=f.line||f.fate==='pier'
   add('dive','Dive from '+n[i]+' · '+capacity(c)+' air',{hours:1,group,hint:'Swim between Bell and Sun. Free emergency line to Bell. Only swims and underwater manoeuvres use air.'+(c.wears('forestMask')?'':' Equip the mask before diving for one more.')},()=>start(c,i))
+  // The new deep-water ship follows the bubbles from trees you planted.
+  // Keep those berths useful even after the six-house procession is over.
+  if(sun&&f.fate==='ship')for(const j of new Set(f.docks)){
+    add('sail'+j,'Sail to '+n[j]+' and dive',{group:'Good November',hours:2,hint:'Start with full air at your breathing tree. The emergency line still returns to Bell.'},()=>start(c,j))
+  }
   if(sun&&!quick)add('line','Rig a line down to Bell',{group,cost:{rope:1},hint:'Cross either way without a dive.'},()=>{
     f.line=true
     c.log('The lead goes down through a hole in the market. A few seconds later you feel a series of tugs. Five people below have already tied on baskets of washing.')
@@ -215,7 +234,7 @@ export function shore(c,add,sun){
     c.move(sun?'forestBell':'forestSun')
     c.log(f.fate==='pier'?'The car stops to let on a family with a table and six chairs.':'You hold your breath for the middle stretch and come through perfectly dry from the waist down.')
   })
-  if(sun&&!quick)add('drop','Drop down to Bell on a lead',{group,hint:'Cross one way. You must swim back.'},()=>beach(c,0))
+  if(sun&&!quick)add('drop','Drop down to Bell on a lead',{group,hint:'Cross one way. The lead stays at Sun.'},()=>beach(c,0))
   if(f.moor[3]===i)add('read','Open the ship’s logbook',{group,hint:'Dry the pages and read the last entry.'},()=>{
     f.moor[3]=-1
     f.log=true

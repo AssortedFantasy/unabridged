@@ -1,20 +1,20 @@
 # The People Who Bring Summer
 
-From Hartwood go to Houndfell, then the **summer watch house**. Take Bee’s whistle. Choose a migration to begin a timed rescue, or stay and learn the handling of firebirds first. Unpicking old flags gives you cloth for the first nest. The watch house counts as Houndfell for every fire.
+From Hartwood go to Houndfell, then the **summer watch house**. Take Bee’s whistle. Choose a migration to begin a timed rescue, or stay and learn the handling of firebirds first. You can unpick old flags for cloth at the watch house, even during a migration. It takes two hours. The watch house shares Houndfell’s weather and counts as Houndfell for every fire.
 
 ## The fire chart
 
 The birds move over the ten old landmarks and the 22 towns on the far roads. **Real game hours count everywhere.** Putting away the chart keeps the birds flying. Pause the migration to freeze the watch, then resume at any of the 32 stations. The weather can still change while you are away.
 
 - A spark grows into a red nest. A red nest sends one spark down a road, then turns white. A white nest throws two sparks and burns its district. Strong winds and heat can throw an extra spark. Rain and snow usually slow the birds.
-- **Show every flight and wind** to see where the birds will go. The chart forecasts conditions at the next flight. Sparks crossing paths can raise a nest several shades at once. Firebreaks intercept arrivals.
-- Signal from anywhere. The bucket line cools a nest by one shade, or blocks a landing on clear ground. The cart evacuates a district instantly. The gong draws flights towards one target, even a firebreak. Signals refresh each flight.
+- **Show every flight and wind** to see where the birds will go. Each row shows the current nest, its next shade or burn, then the weather and roads it will take. Sparks crossing paths can raise a nest several shades at once. Firebreaks intercept arrivals.
+- Signal from anywhere. The bucket line cools a nest by one shade, or blocks a landing on clear ground. The cart evacuates a district instantly. The gong draws flights towards one target, even a firebreak. Signals refresh each flight. If the bell pilot or Society seal gives you a signal on the same flight as your bird’s tongue, you can use all three.
 - Go in person to cool a nest with branches or lift it intact. Wild 3, Fire 2 or the resin boys let you work without cloth and beat down two shades. A white nest can deal 4 damage. Guard 2 or Bee’s glove keeps you safe. Lifting a white nest earns two feathers.
 - Rescue and field work take effect before the hours pass. Stop all the nests to end the run early. Burns, losses and feathers are settled immediately. You'll get a new flight itinerary after each first attempt, including a changing wild year.
 
 ## Coming home
 
-A burned district that you evacuated becomes a meadow. Gain one Heart there and collect a herb each day. A ruin needs relief. Visit it and clear the wreckage for timber and ore. You can rebuild both ruins and meadows.
+Evacuate a district before it burns and the families come home to a meadow. Gain one Heart there and collect a herb each day. The bell pilot counts evacuations where the district actually burned. If you put out the fire after evacuating, the families return to their old homes. A ruin needs relief. Visit it and clear the wreckage for timber and ore. You can rebuild both ruins and meadows.
 
 | Settlement | Lasting effect |
 | --- | --- |
@@ -34,7 +34,7 @@ Build lasting perches from wood. The bird can drink from a chimney or roost once
 
 ## Connections
 
-- The [Weather Yard](weather.md) can change a forecast before the birds move. Return a kiln winter to the umbrella room. A district you evacuated can send telegraph runners, and wearing the Society seal gives you another signal on flights 2, 5, 8 and 11.
+- The [Weather Yard](weather.md) can change a forecast before the birds move. With the fire chart open, a pot or insurance wire previews the first flight whose nests would change if you give no further orders. Time the wire up to three hours early to catch that flight. Return a kiln winter to the umbrella room. A district you evacuated can send telegraph runners, and wearing the Society seal gives you another signal on flights 2, 5, 8, 11 and 14.
 - Finishing the [King’s Survey](atlas.md), surveying the [Magpie’s landings](sail.md) or finding homes for [the armies](key.md) can put experienced hands at your disposal.
 - Work three feathers into a pair of boots. Wear them on the public chart for a free flight along a connecting road every eight hours.
 

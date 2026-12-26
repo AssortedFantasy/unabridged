@@ -41,7 +41,9 @@ On a straight line send the letters up, then the children up with the teachers c
 
 If the children go first without the teachers or Babel's hosts, start a school in the long room for two bread before holding a naming day. You can still trace their relatives after the post goes up.
 
-Send the orchard through the Sweat opposite the bridge builders for a permanent extra tank. Pair the boats with the tide organ through White Gate and Five Arches to learn the bull call. Carry all eleven named loads for the Key to the great brake, which holds six excess.
+Send the orchard through the Sweat opposite the bridge builders for a permanent extra tank. Pair the boats with the tide organ through White Gate and Five Arches to learn the bull call. Carry all eleven named loads for the Key to the great brake, which holds six excess. The crew and Ford fan bonuses still add one each, even on the first ascent.
+
+Once you have the key and have settled the wages, book the first passenger coach going down. Choose its permanent stop by putting the garden you want on the line. Send thin salt up opposite it. The coach weighs 10, so try White Gate, Five Arches and a braced garden. You earn 10 coins for the coach and can ride free between either inn and the chosen stop in one hour. The freight line can move independently.
 
 ### The spoonbills
 

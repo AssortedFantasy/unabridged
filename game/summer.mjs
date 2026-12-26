@@ -12,18 +12,23 @@ import {sky,skyScene,skyTitle} from './summer/sky.mjs'
 const group='The summer watch'
 const order=Object.keys(seasons)
 const wait=c=>Math.max(0,c.f.next-c.hour)
+function flags(c,add){
+ if(!c.has('cloth')&&!c.wears('summerGlove'))add('linen','Unpick a pair of old flags',{hours:2,group,hint:'Make one cloth to lift a nest.'},()=>{
+   c.give('cloth');c.log('The red thread shrivels in your fingers. You get one square of stout linen.')
+ })
+}
 function invitations(c,add){
  const f=c.f
  if(!f.on){
    add('join',f.year?'Sign back on':'Take the brass whistle',{hours:0,group,hint:'Opt in to an expedition on the public roads. The watch starts when you release a bird.'},()=>{
      f.on=true
-     if(!f.year)c.give('summerWhistle')
+     if(!c.has('summerWhistle'))c.give('summerWhistle')
      c.log('Bee Whiting shows you her left arm. Under the thin skin a little sun rises and sets. “We used to shoot them. Then the orchards stopped bearing.”')
    })
    return
  }
  if(wait(c)){
-   add('sleep','Sleep on the bell rope',{group,hours:wait(c),hint:'New birds due in '+wait(c)+'h. Rest and heal.'},()=>{
+   add('sleep','Sleep on the bell rope',{group,scheduled:true,hours:wait(c),hint:'New birds due in '+wait(c)+'h. Rest and heal.'},()=>{
     c.log('A goat comes up the stairs and eats the corner of the map.');c.heal(10)
    })
  }else if(f.menu==='years'){
@@ -47,9 +52,7 @@ function invitations(c,add){
  }
  if(f.year||c.fame)add('team','Choose two crews',{hours:0,group},()=>{f.menu='team'})
  add('lesson','Ask how to handle a firebird',{group,hours:0},()=>c.log('“See the way she holds her head? She’s counting the roads. One spark to start a nest. Then it turns red, then white. A red nest sends out one spark, a white one throws two before it burns the whole district. Wind and rain change that. Our chart will tell you exactly where they’re going.”\n\n“Signal a bucket line to cool a nest or block a landing. The gong can pull them into a break. If you get there yourself, lift the nest in cloth for a feather. When every nest is gone the run ends. Try it here. This house stands on Houndfell ground.”'))
- if(!c.has('cloth')&&!c.has('summerGlove'))add('linen','Unpick a pair of old flags',{hours:2,group,hint:'Make one cloth to lift a nest.'},()=>{
-   c.give('cloth');c.log('The red thread shrivels in your fingers. You get one square of stout linen.')
- })
+ flags(c,add)
  if(f.year){
    add('roll','Read the list of burned districts',{group,hours:0},()=>c.log(ledger(c)))
    if(!c.has('summerGlove'))add('glove','Line a fireman’s glove',{group,cost:{summerPin:2,cloth:1},hours:2,hint:'Wear to lift any nest safely without cloth.'},()=>{
@@ -80,7 +83,10 @@ export default {
  actions(c,add){
    const f=c.f
    if(f.flight)return sky(c,add)
-   if(f.run)fight(c,add)
+   if(f.run){
+     fight(c,add)
+     if(c.at===home&&!f.paused&&['watch','chart'].includes(f.menu))flags(c,add)
+   }
    else if(c.at===home)invitations(c,add)
    nest(c,add);sky(c,add)
    if(f.on)relief(c,add)

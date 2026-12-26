@@ -118,7 +118,7 @@ export function observations(c,p,b){
   const q=p.sites[b.at],r=b.issue,x=exposure(c,p,b)
   const a=causes[r.sign]
   const clue=r.reads.map(j=>records[j]+' — '+a[j+2]).join('\n')
-  return families[b.i].desc+' '+b.lead+' · '+trust(b)+'. '+timeLeft(c,b)+'h to departure.'+
+  return families[b.i].desc+' '+b.lead+' · '+trust(b)+'. '+timeLeft(c,b)+'h to departure.'+(r.relief?' '+r.relief+'.':'')+
     '\n\nAt departure expect '+x.food+' feed for '+x.hungry+' needed. Grazing takes '+x.grazing+' grass.'+(x.aid?' '+x.aid+'.':'')+' Danger '+x.pressure+' + shortage '+x.shortage+' − help '+x.defence+'. '+(x.loss?'Likely loss '+x.loss+'.':'No losses expected.')+
     '\n\n'+(clue||'Read one or more signs before acting. An accurate response raises trust and protects the herd. A wrong one raises fear. One answer per halt.')+
     (r.decided?'\n\n'+a[0]+'. '+a[6]:r.identified?' '+a[0]+'.':'')

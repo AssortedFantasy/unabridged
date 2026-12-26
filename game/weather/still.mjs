@@ -1,5 +1,6 @@
 import {weather,zones,spell,kinds} from './climate.mjs'
 import {districts,nextEvent,day,score} from './crises.mjs'
+import {fireForecast} from '../summer/fire.mjs'
 
 export const mark=w=>w.kind+' '+w.temp+'° · '+w.direction+w.wind
 const index=f=>Object.keys(f.stations).length
@@ -34,6 +35,24 @@ export function change(f,z,start,end,kind,extra={}){
   // work. The newest spell wins. Earlier ones resume when it ends.
   f.shifts=f.shifts.filter(a=>a.end>=start-144)
   f.shifts.push({region:z,start,end,kind,...extra})
+}
+// Use the same sampler as the actual district, including overlapping pots,
+// dragon weather and time-limited telegraph orders. Leave the save untouched.
+export function previewChange(c,z,start,end,kind,extra={},reading){
+  const f=c.f,a=nextEvent(c)
+  const shifts=[...f.shifts,{region:z,start,end,kind,...extra}]
+  const preview={f,state:{seed:c.state.seed,flags:{weather:{belts:f.belts,shifts},wyrm:c.state.flags.wyrm}}}
+  let hint=''
+  if(reading!=null&&spell(preview,z,reading)?.start>start){
+    hint=' Another order takes precedence at the reading · '+mark(weather(preview,zones[z][0],reading))+'.'
+  }
+  if(f.signed&&a.z===z){
+    const q=score(preview,a)
+    hint+=' Projected protection '+q.prepared+'/'+q.risk+'.'
+  }
+  const p=f.promise
+  if(p?.z===z&&weather(preview,zones[z][0],p.hour).kind!==p.kind)hint+=' The signed forecast would fail.'
+  return hint+fireForecast(c,preview.state,start,end)
 }
 const effect={
   clear:'Windows open in a long row. The first thing to go up is a damp pair of trousers on a forked stick.',
@@ -96,17 +115,7 @@ export function release(c,add,z,remote){
   const a=nextEvent(c),start=f.delay&&a.z===z&&a.start>c.hour?a.start:c.hour
   const when=start===c.hour?'now':day(start)
   for(const k of watches)if(c.has(stock[k])){
-    // Run the real climate sampler with a proposed pot. An intervening
-    // courier or dragon can still have priority at the hour in question.
-    const shifts=[...f.shifts,{region:z,start,end:start+span,kind:k}]
-    const preview={f,state:{seed:c.state.seed,flags:{weather:{belts:f.belts,shifts},wyrm:c.state.flags.wyrm}}}
-    let effectHint=''
-    if(a.z===z){
-      const q=score(preview,a)
-      effectHint=' Projected protection '+q.prepared+'/'+q.risk+'.'
-    }
-    const p=f.promise
-    if(p?.z===z&&weather(preview,zones[z][0],p.hour).kind!==p.kind)effectHint+=' The signed forecast would fail.'
+    const effectHint=previewChange(c,z,start,start+span,k)
     add('pour'+k,'Call '+k+' · '+zones[z][1],{group:'Change weather',hours:0,cost:{[stock[k]]:1},hint:'Starts '+when+' for '+span+' h. Latest opening wins.'+effectHint},()=>{
       change(f,z,start,start+span,k)
       f.jars=false;f.delay=false

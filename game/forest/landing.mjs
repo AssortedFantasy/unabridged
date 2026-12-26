@@ -92,7 +92,7 @@ export function banks(c,add,i){
   }
   if(i===5&&!f.fan){
     for(const [name,item] of [['your own cloth','cloth'],['a necklace of snailglass','forestGlass'],['a canopy pearl','forestPearl']]){
-      add('fan'+item,'Offer '+name+' to the glider',{group,cost:{[item]:1},hint:item==='forestPearl'?'Keep a spare pair of fins, too.':'She needs a new suit of wings.'},()=>{
+      add('fan'+item,f.lele?'Leave '+name+' for a pair of fins':'Offer '+name+' to the glider',{group,cost:{[item]:1},hint:item==='forestPearl'?'Keep a spare pair of fins, too.':f.lele?'Leave payment in the pocket.':'She needs a new suit of wings.'},()=>{
         f.fan=true
         c.give('forestFins',item==='forestPearl'?2:1)
         c.log(f.lele?'You leave payment in a pocket and fit the yellow skin to your boots.':'“This’ll buy me a new coat,” the old woman says. She slices the last two sound panels away from the yellow skin. “These’ll take you right past the sawfish. My name’s Lele. Tell them I’m still coming.”')

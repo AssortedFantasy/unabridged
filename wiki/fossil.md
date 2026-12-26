@@ -55,7 +55,7 @@ The Birth stone’s story in [the Cutting](history.md) or a Ram’s horn stone f
 
 From the foot ride Bell, Kite. Open the front door. Take Kite twice more, then call for Tab. Rappel. If you want a spare standing stone, study Nine Cradles at the end of the first Kite stride and bring two egg caps to the foot. Placing the stone lets Tab wait one day and then ride the same animal.
 
-For a rescue on untouched terrain, start from the foot and ride Bell five times. Refill at Moon Pool and the Honeycomb. From the summit bring rain in **middle, west, west, west, west**. Accept the suggested rides. Tab needs to change mounts each day and end in the west. Rappel and join the sawyers.
+For a rescue on untouched terrain, start from the foot and ride Bell five times. Refill at Moon Pool and the Honeycomb. From the summit bring rain in **middle, west, west, west, west**. Accept the suggested rides. Tab needs to change mounts each day and end in the west. The swarm cannot carry him. Check the next ride on each forecast before committing to a lane. Rappel and join the sawyers.
 
 ### Moving day
 

@@ -1,7 +1,7 @@
 // Exports huntLodge off pass. huntHorn, huntShell, huntSinew, huntGall, huntGold,
 // huntSalt and huntMilk. Milestones hunt:first, hunt:cradle, hunt:crown<country>,
 // hunt:share and one of hunt:wall/mint/nursery/court/common.
-// Passage exports hunt:passage, ringroad, kin0/1/2, families, allSigns,
+// Passage exports hunt:passage, ringroad, charter (20 households), kin0/1/2, families, allSigns,
 // spate, fourLights, whiteDog and fullPunt. Wildlife readers can inspect
 // flags.hunt?.passage?.sites?.[at] for grass, wolves, birds and beetles.
 import {beasts,countries} from './hunt/beasts.mjs'
@@ -193,7 +193,8 @@ function house(c,add) {
   }
   if(f.page==='census'){tend(c,add,f.land);open('back','Back to writs','list')}
   if(f.page==='prep'){
-    add('start','Leave on the hunt',{cost:charge(f),hours:1,hint:'Provisions apply to one hunt. Return here to change them after a retreat.'},()=>start(c))
+    add('start','Leave on the hunt',{cost:charge(f),hours:1,hint:'Provisions apply to one hunt. Return here to change them after a retreat.',
+      disabled:count(f,f.writ)?'':'The last of this species has gone. Change quarry or restore its stock.'},()=>start(c))
     open('back','Change quarry',f.writ==='founder'?'claims':'list')
     for(const [kind,table,group] of [['pack',packs,'Pack'],['meal',meals,'Kitchen']])
       for(const [id,[name,cost,hint]]of Object.entries(table))if(id!==f[kind])

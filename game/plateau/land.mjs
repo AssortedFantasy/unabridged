@@ -6,7 +6,10 @@ import {launchOption} from './flight.mjs'
 export function gateScene(c){
   const f=c.f
   if(!f.started)return 'Tin holds the trousers up to the wind. Beyond the spring a whole forest is ticking. “They’re ripe. Cut one loose with fire and climb on. Look up once you’re clear of the smoke. If there’s a dinner table up there, tell my sister I’ve still got her cup.”'
-  return 'Dry spell '+f.year+' · '+f.visited.length+'/12 grounds · '+f.visits.length+'/4 harbours. '+(f.met&&!f.answer?'Tin is waiting to hear about Pen.':f.braids.length?'Shed forks '+f.braids.length+'/3.':'The white trousers are for someone who sees all twelve grounds.')+'\n'+map(c)
+  const news=f.met&&!f.answer?'Tin is waiting to hear about Pen.':
+    !f.coat&&f.visited.length===12?'Tin has finished your trousers.':
+    f.coat||f.braids.length?'Shed forks '+f.braids.length+'/3.':'The white trousers are for someone who sees all twelve grounds.'
+  return 'Dry spell '+f.year+' · '+f.visited.length+'/12 grounds · '+f.visits.length+'/4 harbours. '+news+'\n'+map(c)
 }
 export function atGate(c,add){
   const f=c.f

@@ -3,7 +3,8 @@
 // weather:mutual, common, marble, grey, clearcase. No access to the player's
 // own money except explicit, capped investments.
 import {zones,weather} from './climate.mjs'
-import {stock,change,mark} from './still.mjs'
+import {stock,change,mark,previewChange} from './still.mjs'
+import {day} from './crises.mjs'
 export const room='weatherUnder'
 const bank='Friendly Society for Rain'
 export const hall={name:'The umbrella room',links:['weatherYard'],desc:'A schoolroom full of umbrellas. The last eight on the back row are open. Under each sits an old man in a green velvet jacket, adding up the losses of the winter before you were born.'}
@@ -75,14 +76,16 @@ function round(c){
 }
 function margin(c,d){
  const w=at(c,d)
- const precise=speed(c,d)||d.survey||left(c,d)<=3
- const now=weather(c,zones[d.z][0])
- return (precise?'Forecast '+mark(w)+' · '+(hit(d,w)?'claim expected':'likely clear'):'Now '+mark(now)+' · inspect for forecast')+
-   (d.survey&&d===book(c).rows[book(c).rig]&&!book(c).cleared?' · scratched seal':'')
+ const precise=speed(c,d)||d.survey||d.wire||left(c,d)<=3
+ if(!precise)return 'Now '+mark(weather(c,zones[d.z][0]))+' · inspect for forecast'
+ const crooked=d.exposed&&!book(c).caught&&!book(c).cleared
+ return 'Forecast '+mark(w)+' · '+(crooked?'scratched seal, loss will be reported':hit(d,w)?'claim expected':'likely clear')
 }
 function summary(c,u){
- return 'Meeting '+u.n+'/4 · '+coin(u.cash)+' in reserve · '+u.friends+' friends · '+u.claims+' paid · '+Math.max(0,u.deadline-c.hour)+'h left · '+Math.max(0,wires(c,u)-u.orders)+' wire orders.'
+ const count=Math.max(0,wires(c,u)-u.orders)
+ return 'Meeting '+u.n+'/4 · '+coin(u.cash)+' in reserve · '+friends(u)+' · '+u.claims+' paid · '+Math.max(0,u.deadline-c.hour)+'h left · '+count+(count===1?' wire order.':' wire orders.')
 }
+const friends=u=>u.friends+(u.friends===1?' friend':' friends')
 const traces=[
  ['bone glue','a forked thumbprint','the smell of pipe smoke','brown paper'],
  ['blue ink','a forked thumbprint','the smell of almonds','brown paper'],
@@ -138,7 +141,7 @@ export function settleMutual(c,from,to){
  if(lines.length)c.log(lines.join('\n'))
  if(to>=u.deadline){
    u.closed=true;u.page='audit'
-   const row='Meeting '+u.n+' · '+coin(u.cash)+' · '+u.friends+' friends.'
+   const row='Meeting '+u.n+' · '+coin(u.cash)+' · '+friends(u)+'.'
    u.record.push(row)
    c.log(row+' The committee stands adjourned. Return to the umbrella room in the Weather Yard.')
  }
@@ -152,7 +155,8 @@ export function mutualScene(c){
  if(u.closed)return s+'\n'+u.rows.map(d=>lives[d.z][0]+' · '+d.reading+' · '+d.result).join('\n')+(u.n===4?'\nThe committee expects '+level(u)+'.':'')
  if(u.page==='detail'){
    const d=u.rows[u.pick]
-   return s+'\n'+title(d)+'. '+lives[d.z][4]+'\nInsured against '+key(d)+' in '+left(c,d)+'h. '+margin(c,d)+'.'
+   return s+'\n'+title(d)+'. '+lives[d.z][4]+'\nReading for '+key(d)+' in '+left(c,d)+'h. '+margin(c,d)+'.'+
+     (d.wire?' Telegraph · '+d.wire+' from '+day(d.wireStart??d.due)+' for 4h.':'')
  }
  return s+'\nAccept up to three chits. A full policy earns goodwill even if it costs you the reserve. Every reading is real. You can still change the weather.'
 }
@@ -212,17 +216,30 @@ function offer(c,u,d,i,add){
    d.relief=true;c.log(lives[d.z][4]+' The relief cart arrives just before dark.')
  })
  if(u.orders<wires(c,u)&&!d.wire){
+   // The four-hour interval must include the reading. Recheck its left edge
+   // after travel or an inspection since choosing an earlier bell costs no time.
+   const earliest=Math.min(3,left(c,d)),lead=Math.min(earliest,d.lead||0)
+   const start=d.due-lead,end=start+4
+   const timing='Starts '+day(start)+' for 4h.',nextLead=lead===earliest?0:lead+1
+   add('advancewire',lead===earliest?'Reset the wire to the reading':'Start the wire an hour earlier',{group:'Telegraph',hours:0,
+     hint:'Move the start from '+day(start)+' to '+day(d.due-nextLead)+'. The four hours will still cover the reading.'},()=>{
+      d.lead=nextLead
+      c.log('The clerk moves a brass pin along the clock face. “Start at '+day(d.due-d.lead)+'. Four hours, just as before.”')
+   })
    for(const yes of [false,true]){
      const k=peril[d.key][yes?2:3],item=stock[k]
      const has=c.has(item)
      const cost=has?{[item]:1}:{}
      const wind=d.key==='blow'||d.key==='still'?(k==='storm'?5:0):undefined
      const price=has?0:c.f.stations[d.z]?2:4
-     add(yes?'breakchit':'savechit',(yes?'Call the peril':'Protect the district')+' · '+k,{group:'Telegraph',hours:0,cost,
-       disabled:price>u.cash?'Reserve too low':'',hint:(price?coin(price)+' from reserve. ':'')+'Change actual weather from the reading for four hours. Later magic can supersede it.'},()=>{
-       u.orders++;d.wire=k;u.cash-=price;u.changed++
-       change(c.f,d.z,d.due,d.due+4,k,wind==null?{}:{wind})
-       c.log('Hett sends a message to '+zones[d.z][1]+'. She does not ask who holds the policy.')
+     const extra=wind==null?{}:{wind}
+     const impact=previewChange(c,d.z,start,end,k,extra,d.due)
+     const fraud=!yes&&d.exposed&&!u.caught&&!u.cleared?' The forged claim still stands.':''
+     add(yes?'breakchit':'savechit',(yes?'Call the peril':'Prevent the peril')+' · '+k,{group:'Telegraph',hours:0,cost,
+       disabled:price&&price>u.cash?'Reserve too low':'',hint:(price?coin(price)+' from reserve. ':'')+timing+fraud+impact+' Later magic can supersede it.'},()=>{
+       u.orders++;d.wire=k;d.wireStart=start;u.cash-=price;u.changed++
+       change(c.f,d.z,start,end,k,extra)
+       c.log('Hett wires '+zones[d.z][1]+' for four hours of '+k+' from '+day(start)+'. She does not ask who holds the policy.')
      })
    }
  }
@@ -284,8 +301,8 @@ export function society(c,add){
    })
  }
  const due=Math.min(...upcoming(c,u).map(d=>d.due))
- add('bellbank','Wait for the next readings',{group:bank,hours:due-c.hour},()=>c.log('The ink is almost dry.'))
- add('closebank','Wait until the committee rises',{group:bank,hours:u.deadline-c.hour},()=>c.log('You put your feet up on the old coal scuttle.'))
+ add('bellbank','Wait for the next readings',{group:bank,scheduled:true,hours:due-c.hour},()=>c.log('The ink is almost dry.'))
+ add('closebank','Wait until the committee rises',{group:bank,scheduled:true,hours:u.deadline-c.hour},()=>c.log('You put your feet up on the old coal scuttle.'))
 }
 export function patron(c,z,add){
  const n=c.f.patrons?.[z]

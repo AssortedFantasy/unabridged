@@ -40,6 +40,8 @@ tests.push(
     check:c=>c.f.pond&&!c.has('angFry')},
   {name:'A marked bee',steps:[start,outside,go('findwoods0 follow'),slow(),'wilds:study',{id:'wilds:tag',answer:'Alice'},go('list marked')],check:c=>c.f.book.woods0.name==='Alice'&&c.f.target==='woods0'},
   {name:'Placement',steps:[held,go('audience welcome pen free0')],check:c=>c.done('wilds:park')&&c.f.releases===1},
+  {name:'Three nights out of the pen',steps:[held,go('free0 hall @woods'),'wood',go('field ground counts screen0'),Array(9).fill('rest')],
+    check:c=>{const l=c.f.land.woods,r=l.returns[0];return r.counts.length===3&&!r.aid&&r.counts.at(-1)>0&&c.done('wilds:rooted')&&l.rooted[0]}},
   {name:'The school',steps:[file,place,go('foyer lesson quiz'),lesson(),lesson(),lesson()],check:c=>c.done('wilds:teacher')&&c.f.applause.school===20},
   {name:'Across the web',steps:[start,outside,go('findwoods0 follow'),slow(),go('study branch')],check:c=>c.f.target!=='woods0'&&Object.keys(c.f.relations).length===1},
   {name:'Case of the henhouse',steps:[start,go('office fileyard hall'),outside,'wilds:sill',note('woods2'),'wilds:leaf2',note('woods11'),go('sloe out @green field boy out @woods field kin out @wildsHall office fees')],check:c=>c.done('wilds:yard')&&c.has('wildsPelt')},

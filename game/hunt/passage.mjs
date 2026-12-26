@@ -22,7 +22,25 @@ export function bookTitle(c,p){
 }
 function directions(c,p,b){
   return b.name+' · '+heading(c,p,b)+'. '+heads(b)+'. '+b.lead+' · '+trust(b)+'. Reserve '+b.fat+'/9. Fear '+b.fear+'/6. '+
-    (b.done?'':(ranking(c,p,b)[0]?'Next '+c.place(ranking(c,p,b)[0].id).name+'.':'At the destination.'))
+    (b.done?'':(ranking(c,p,b)[0]?'Next '+c.place(ranking(c,p,b)[0].id).name+'.':'At the destination.'))+
+    (b.cart?' '+(b.cart.hay?'Hay':'Watchers')+' waiting at '+c.place(b.cart.at).name+'.':!b.done&&b.issue.relief?' '+b.issue.relief+'.':'')
+}
+function missing(c,b){
+  return b.losses.map(l=>c.place(l.at).name+' · '+[l.calves&&(l.calves===1?'1 calf':l.calves+' calves'),l.adults&&(l.adults===1?'1 adult':l.adults+' adults')].filter(Boolean).join(', ')+
+    ' lost. Danger '+l.pressure+' + shortage '+l.shortage+' − help '+l.defence+'.').join('\n')
+}
+function relief(c,add,b){
+  if(!b.done||b.cart)return
+  for(const {at} of b.losses){
+    for(const hay of [true,false]){
+      const place=c.place(at).name
+      add((hay?'haycart':'watchcart')+at,(hay?'Send hay':'Hire watchers')+' · '+place,{group:b.name,hours:1,cost:hay?{bread:1}:{coin:3},
+        hint:(hay?'Four extra feed.':'Two extra help.')+' One cart for '+b.name+'. Waits until the band returns here.'},()=>{
+        b.cart={at,hay}
+        c.log('Sidra makes a small cut across the old notch. “'+place+'. I remember.” '+(hay?'The carter weighs your loaf against the sacks of hay and puts one more on the cart.':'Two of the drovers who walked that stretch last time take the reins.'))
+      })
+    }
+  }
 }
 function nextClock(p){return p.bands.filter(b=>!b.done).sort((a,b)=>a.depart-b.depart)[0]}
 function header(c,p){
@@ -35,6 +53,7 @@ export function campScene(c,p){
   if(urgent)return urgent
   switch(menu(p)){
     case 'route':return bookTitle(c,p)+'\n\n'+p.bands.map(v=>directions(c,p,v)+'\n'+v.walk.map(k=>c.place(k).name).join(' → ')).join('\n\n')
+    case 'missing':return directions(c,p,b)+'\n\n'+missing(c,b)+(b.cart?'':b.done?'\n\nSend one cart ahead before starting the next passage. It waits even if the band changes course.':'\n\nOnce the band settles, you can send a cart ahead for its return.')
     case 'ground':return header(c,p)+'\n\n'+stations[p.stop].land+' '+(p.watch?'':"Choose a band, read a sign and intervene before it moves. Time passes even away from the camp.")
     case 'course':return directions(c,p,b)+'\n\nA band takes its highest scoring road. It remembers past feeding and an elder can remember the way out. Crowds, fences, wolves and hard weather count against a road. Gain trust or wear double leading strings to lead it elsewhere.\n\n'+ranking(c,p,b).map(x=>c.place(x.id).name+' · '+x.score+' points · memory '+x.memory+', grazing '+x.graze+', other bands '+x.kin).join('\n')
     case 'read':return observations(c,p,b)
@@ -132,11 +151,17 @@ function camp(c,add,p){
     for(const v of local(p,p.stop))follow(v)
     nav('accounts','Check the running count','accounts')
     const e=nextClock(p)
-    if(e)add('nextband','Wait for the next movement',{hours:e.depart-c.hour,hint:e.name+' at '+c.place(e.at).name+'. You stay here.'},()=>c.log('You tend the fire until the next horn sounds.'))
+    if(e)add('nextband','Wait for the next movement',{scheduled:true,hours:e.depart-c.hour,hint:e.name+' at '+c.place(e.at).name+'. You stay here.'},()=>c.log('You tend the fire until the next horn sounds.'))
     if(p.pay)add('paid','Collect '+p.pay+' coin',{hours:0,hint:'Wages for the watch and your market shares.'},()=>{
       c.give('coin',p.pay);p.pay=0;c.log('The paymaster bites a piece of lead flat and seals your account with it.')
     })
   }
+  if(page==='route'||page==='accounts'){
+    for(const v of p.bands)if(v.losses?.length)nav('losses'+v.i,v.name+' · trace the losses','missing',
+      'See where animals died this passage. Send aid once the band settles.','',()=>{p.pick=v.i},'The missing')
+  }
+  if(page==='missing')relief(c,add,b)
+  if(page==='missing'||page==='accounts')nav('route','Back to the route book','route')
   if(page==='read'){
     observe(c,add,p,b,nav)
     nav('animal',title(p),'animal','Identify an animal across different stops.')

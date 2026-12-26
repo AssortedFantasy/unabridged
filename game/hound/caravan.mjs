@@ -9,7 +9,7 @@ const families=[
  'They come down in an undignified heap on the cricket pitch. The sight of one another after all this time sets them roaring with laughter. They’re going to do it again on Saturday.',
  'Someone fetches up a long string and three very big kites. The old men play a hand of whist up there, with a space for a fourth.',
  'Old men on the wind','The club can turn a whole route round.','The kites can skip one broken join.'],
- ['The eel-wife','Put rain between two different green roads.','The fishwives used to warn their children about a woman who lived in the river with lampreys for fingers. They didn’t usually mention she was the best seamstress in the county.',p=>/2.*0.*2/.test(p.seq.join('')) && p.seq.filter(n=>n===2).length>=2,
+ ['The eel-wife','Put rain between two leaf lamps on different roads.','The fishwives used to warn their children about a woman who lived in the river with lampreys for fingers. They didn’t usually mention she was the best seamstress in the county.',p=>/2.*0.*2/.test(p.seq.join('')),
  'There is an eel standing up in the river. You take its cold hand, all five of its cold little hands. The tips of the old woman’s fingers put their noses out of the water and draw their first breaths.',
  'You turn the lining of the river inside out for her. Underneath, where all the running stitches show, it is very quiet. You thread her needle and leave her to her work.',
  'The lining of the Orr','Forage fish at fresh rain stops.','Gain cloth on closed loops with fresh stops.'],

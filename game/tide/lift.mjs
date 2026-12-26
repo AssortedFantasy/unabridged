@@ -16,6 +16,7 @@ const latchName=(a)=>complete(a)?'All latches open.':'Next latch '+spec(a.key).l
 function launch(c,key){
   const f=c.f
   const a=begin(key,afloat(f,'nurse')?2:0,afloat(f,'wall')?1:0)
+  if(key==='slaver'&&f.timebook===1)a.book='sealed'
   f.caisson=a
   c.move('tideLift')
   c.log(spec(key).detail+'\n\nThe order is bow, keel, stern. A bag keeps blowing, holding or flooding until you change it. '+latchName(a)+' Get all three to zero.')
@@ -27,6 +28,10 @@ function right(c){
   c.log(first?v.ashore:'The marked section comes up through the old trail of bubbles. Petty counts the unbroken seals.')
   if(first){
     collect(c,v.gross);c.xp('craft',2)
+    if(a.book==='open'){
+      f.timebook=2
+      c.log('The divers tip a sheaf of tin sheets onto the deck. Against each thumbprint, tidy rows of little holes. The sun shining through one woman’s years at the boilers makes a whole sky of stars on the sail. Bring the timebook to the fifty roofs at Scald.')
+    }else if(a.book)c.log('The timebook is still sealed. Try another prison transport. The catch opens at 2 / 2 / 2.')
     if(key==='ringer'){
       c.give('tideSounder');c.mark('sounder','Raised the bell boat from the Knife Tide')
       c.log('The bell keeper lends you his ship’s sounding pipe. In the caverns of the Blue Sink it can throw your voice through a wall.')
@@ -97,16 +102,19 @@ function handle(c,add){
   const f=c.f,a=f.caisson
   const turn=(id,label,i,val=1)=>{
     const result=stroke(a,i,val)
+    const book=a.book==='sealed'&&result.next.join('')==='222'
+    const report=prediction(result)+(book?' · timebook opens':'')
     const extra=a.cast&&i!==-1
     add(id,label+(extra?' · free':' · '+result.next.join('/')),{group:extra?'River family':i===-1?'All three':holds[i][0].toUpperCase()+holds[i].slice(1),
-      hours:extra?0:1,hint:extra?'Set without moving. Your next order moves normally.':prediction(result)+'.'},()=>{
+      hours:extra?0:1,hint:extra?'Set without moving. Your next order moves normally.':report+'.'},()=>{
       if(extra){
         a.cast=false;a.air[i]=val
         c.log('A dolphin presses the catch with her jaw. '+holds[i]+' set to '+bags[val]+'. Give the next order.')
         return
       }
       advance(a,result)
-      c.log(prediction(result)+(result.lock?'. A deep knock travels up the chain.':'.'))
+      if(book)a.book='open'
+      c.log(report+(result.lock?' A deep knock travels up the chain.':'.'))
       if(result.fail)return abandon(c,a.wear<=0?'The iron straps break like stalks of straw.':'A last desperate tug at the hose. No air left in the bell.')
       if(result.win)right(c)
     })
@@ -126,7 +134,8 @@ function chart(c,add){
     add('lift'+key,(cash?'Raise ':'Recover the latches of ')+v.name,{
       group:historical(key)?'Wreck chart':'Your guns',disabled:cash?ready(f):'',
       hint:(cash?v.gross+' marks before shares and one sea turn on landing. ':'No pay or sea turn. ')+
-        (historical(key)?key==='pen'?'Open a passage for Pigeon. ':'Earn her as an escort. ':'Recover '+escortName(sunk[key][1])+'. ')+'Latches '+line(key)+'.'
+        (historical(key)?key==='pen'?'Open a passage for Pigeon. ':'Earn her as an escort. ':'Recover '+escortName(sunk[key][1])+'. ')+'Latches '+line(key)+'.'+
+        (key==='slaver'&&f.timebook===1?' Scald timebook at 2/2/2.':'')
     },()=>launch(c,key))
   }
   job('ringer')
@@ -182,11 +191,13 @@ function scene(c){
   return spec(a.key).name+' · '+a.left+' beats left · '+a.wear+' rivets.\n\n'+holds.map((h,i)=>h+' '+a.depth[i]+' ('+bags[a.air[i]]+')').join(' · ')+
     '\n\nCurrent now → '+[now,water(a,1),water(a,2)].map(current).join(' → ')+'. '+(a.aid==='pot'?'Sun Dog lifts all three this beat. ':'')+latchName(a)+
     '\n\nEvery bag moves. Blow rises one, lock holds, flood sinks one. Keep depths within two. Surface at 0 / 0 / 0.'+
+    (a.book==='sealed'?' Timebook · pass through 2 / 2 / 2 before surfacing. Independent of the latch.':a.book==='open'?' Timebook aboard. Surface to keep it.':'')+
     (a.cast?' Set a bag for free before you move.':'')
 }
 const lift=(key,code)=>['tide:lift'+key,...[...code].map(ch=>ch==='.'?'tide:coastLift':'tide:heave'+ch)]
 const first=[start,t('barge'),lift('ringer','258...')]
 const horse=[first,lift('horse','..8.5..')]
+const transport=[start,t('cruise slaver gun load gun rescue back barge')]
 export default {
   places:{
     tideDredge:place('The caisson barge','Three diving bells hang over a well in the deck. A little old woman weighing out rivets presses a finger to her lips. The diver under her feet is asleep.'),
@@ -196,13 +207,16 @@ export default {
     tideSounder:{name:'Ship’s sounding pipe',tags:'brass metal tool',slot:'tool',traits:{sight:1,sail:1},value:9,desc:'Carries the voice through water and stone. Bring to the Blue Sink beyond Ibis Gate.'},
     tideVest:{name:'Diver’s lead vest',tags:'lead metal garment',slot:'body',traits:{guard:2,rain:2,vigor:4},value:24,desc:'The smell of the bottom of the sea comes through the stitching after rain.'}
   },
-  init:()=>({caisson:null,lifted:{},latched:{},foundered:{}}),
+  init:()=>({caisson:null,lifted:{},latched:{},foundered:{},timebook:0}),
   scene,
   tests:[
     {name:'the lost squadron',steps:[horse,lift('lemon','154582.....'),lift('ransom','18.2.568....')],check:c=>c.has('tideVest')&&c.f.watch===4&&c.f.keels.includes('lemon')},
     {name:'double signalling from the bell boat and fair',steps:[horse,t('offBarge cruise dispatch divingBell roundabout in board parole')],check:c=>c.f.wins===1&&c.f.papers===1},
     {name:'cut free, raise the hull, return for the latch',steps:[start,t('barge'),lift('ringer','2...'),lift('ringer','852...'),lift('ringer','258...')],check:c=>c.f.watch===1&&c.f.latched.ringer&&c.count('tideSounder')===1},
-    {name:'raise the Undertaking after sinking her',steps:[start,t('cruise slaver gun load gun rescue back barge'),lift('slaver','852.....')],check:c=>c.f.keels.includes('nurse')&&c.f.watch===2&&!c.f.foundered.slaver},
+    {name:'raise the Undertaking after sinking her',steps:[transport,lift('slaver','852.....')],check:c=>c.f.timebook===1&&c.f.keels.includes('nurse')&&c.f.watch===2&&!c.f.foundered.slaver},
+    {name:'surface with the timebook and the escort',steps:[transport,lift('slaver','852..012'),t('offBarge map port2 streets history2 timebook harbour accept')],check:c=>c.f.keels.includes('nurse')&&c.f.gov[2]?.kind==='elected'&&c.done('tide:timebook')},
+    {name:'save a book instead of a keel after settling with the cook',steps:[transport,t('offBarge map port2 streets history2 pressure settle harbour chart deck barge'),lift('slaver','85..2...'),t('offBarge map port2 streets timebook stew')],check:c=>!c.f.keels.includes('nurse')&&c.f.local[2]==='settle'&&c.f.timebook===3&&c.f.chest===10&&c.f.favors.length===1},
+    {name:'demand the book as ransom after boarding',steps:[start,t('cruise slaver chain brace in chain board parole back map port2 streets history2 strike timebook')],check:c=>c.f.local[2]==='strike'&&c.f.favors.length===4&&c.f.heat===0&&c.f.timebook===3},
     {name:'rescue boats without loss of half prize',steps:[first,lift('lemon','154582.....'),t('offBarge cruise slaver gun load gun lemonBoats salvage')],check:c=>c.f.rescued===3&&c.f.watch===3}
   ],
   actions(c,add){

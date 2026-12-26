@@ -6,7 +6,7 @@ export const things=[
     intro:'The head porter calls you into the stairwell. “The little iron wheels don’t fit the prams. The wooden ones do. I’ve been swapping them after dark.” In the keeper’s book, under missing, she has entered her own name.',
     ends:[
       [[4,2,null],'Wheel a patient','Beds','The wood swells in the warmth of the surgery. It is just the right size. From now on Elsel can put a bed out into the street when a new train comes. The porter crosses her name off the list of thieves.'],
-      [[0,2,4],'Trace the empty rim','Roads','On the first lap of the wheel you hear the ticket man. On the second a child crying. The last turn sounds like the rumble of a summer afternoon. Every road the porter kept off the books is printed, end to end, on a small circle of air.']
+      [[0,2,4],'Trace the empty rim','Roads','On the first lap of the wheel you hear the ticket man. On the second a child crying. The last turn sounds like the rumble of a summer afternoon. Every road the porter kept off the books is printed, end to end, on a small circle of air. Vea could play back the roll of missing persons with this, even after the trains have gone.']
     ],
     work:'The living wheel adds one infirmary berth before dispatch.'
   },

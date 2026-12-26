@@ -32,7 +32,27 @@ export const people={
  bones:['Saint Orra',2,'ink','grass','At the entrance to the chapel they are giving out little finger bones. The saint is down to her last three. She touches your sleeve. “May I?”','“Forgive the smell of lilies. I have been doing my best.”','A gardener. It turns out she knows enough about the inside of a grave to be very good with tulips.'],
  grass:['A field of barley',2,'bread','bones','There is a green patch at the edge of the print where the last hundred years of the war are going on. Someone has stuck a white flag in it.','The field folds itself smaller and smaller until it fits across two benches.','A whole country comes up in the public park. The children have to be taught where to put their feet.']
 }
-export const gifts={axe:'Cut thorns for free',lamp:'Read two future cuts and enter locked gates',key:'Open gates',brake:'Stay for free once per road',cloak:'Cross customs unseen',bread:'Two meals on boarding',saw:'Mend two spokes on boarding',sail:'Free gallop over one stop',ox:'All climbs free',water:'Pass through fire or water safely',ink:'One more use of your legend'}
+// Each can board first, or be the one who comes back as a guide.
+const meetings={
+ reed:'Reed offers Wren his sword. Wren offers Reed the torch. After an anxious moment they put the two together and make toast.',
+ lock:'Dora rolls her hoop up the aisle. Each of the iron frames gives a little click as it goes by. “That was the easy part,” says the locksmith.',
+ veil:'The bees fly into Petal’s mouth. For the first time in thirty years Mother Ash hears her own voice. “Mind the step,” it says.',
+ saw:'Nell takes the tooth out of her oilskin pocket. “There,” she says. “You can tell the harbourmaster I’m finished with the sea.”',
+ bear:'Tull unbuttons the collar under the bear’s chin. Beneath it is a brass plate. He holds his thumb over the address until the bear gives him leave to read it.',
+ aunt:'The ape cuts a portrait of Aunt Mercy into the end of a loaf. She gathers up all the little shavings to make him one too.',
+ blue:'The moth climbs into the empty neck of the dress. The people at the next stop will see a young woman with a lighted window for a face.',
+ tub:'Lady Paper leans down to sign the boys up. They ask her very politely to launch herself instead.',
+ wit:'The goat eats the question off the end of Tobit’s tongue. He gets out a little slate. “Did that help?”',
+ page:'The queen turns the page’s hand over. She knows the name that used to be there. She writes it again with one cold finger.',
+ south:'South turns round for the first time in his life. “How long have you been there?” North takes the pins out of her mouth. “Hold still.”',
+ bones:'The barley bends down. The saint bends down. The two spend a happy quarter of an hour comparing the things they have found in the earth.'
+}
+export function meeting(c,a,b){
+ if((a==='reed'||b==='reed')&&c.done('key:ride'))return 'One of the captains puts an ear to your chest. “You were right,” she tells the other. “They did wait for us.”'
+ if((a==='bones'||b==='bones')&&c.done('key:house'))return 'A little mouse emerges from the barley. The saint kneels down in the aisle. “How many of the houses have roofs now?” she asks. The mouse counts on its toes.'
+ return meetings[a]||meetings[b]
+}
+export const gifts={axe:'Cut thorns for free',lamp:'See two more cuts and enter locked gates',key:'Open gates',brake:'Stay for free once per road',cloak:'Cross customs unseen',bread:'Two meals on boarding',saw:'Mend two spokes on boarding',sail:'Leap without spending a meal',ox:'All climbs free',water:'Pass through fire or water safely',ink:'One more use of your legend'}
 export const roads=[
  ['The surrender of the hay','The armies are the size of thumbnail sketches again. They have drawn up in good order on either side of a line in the road, waiting for somebody to tell them which way to lose.',
   '1+Reed 2-Wren 3o 4*Lock 5-Dora 6?', [5,3,2,4,1,6],

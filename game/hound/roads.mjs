@@ -43,9 +43,41 @@ export const witnesses={
  ruin:['words:graduate'],fell:['hall:ash'],court:['host:victory','host:peace'],clock:['loop:witness'],
  free:['stage:house'],still:['library:editor'],vine:['pair:home','pair:road'],coast:['sail:orchard'],
  inn:['key:house','key:ride'],high:['crag:first'],sky:['kite:round'],woods:['plot:first'],
- market:['heist:trial','heist:crown'],mine:['deep:atlas'],fen:['fen:compact'],sun:['tower:river']
+ market:['heist:trial','heist:crown'],mine:['deep:atlas'],fen:['fen:compact'],sun:['tower:river'],
+ frost:['wyrm:crossing']
 }
 export const known=(c,k)=>c.done(roads[k][2]) || (witnesses[k]||[]).some(c.done)
+// Several roads admit mutually exclusive witnesses. Don't thank a player who
+// sold seven deaths to the Crown for the quiet return of three heirlooms.
+const otherStories={
+  green:'A crowd gathers round you. Some younger admirers want to know if a champion’s dog can be beaten at anything.',
+  pass:'Oto has had the whole story written out. A man at the fire reads your part aloud and everybody looks up.',
+  under:'Three wet copies of the Small Almanac hang by their spines to dry. One is open at a page you never wrote.',
+  ruin:'The school has sent a question by the shortest route. It concerns the case of a dog in possession of a road.',
+  fell:'A hare shakes the last of the ash from one ear. At the top of the hill it sits up to watch you go.',
+  court:'An old gunner from the Redoubt takes off his hat to you. He has a pair of earplugs on a string round his neck.',
+  clock:'Some of the men from the inquiry are still here. They keep dividing up the money on the table and starting over.',
+  free:'For once the audience sees you coming. Sail takes a very creditable bow.',
+  still:'Six volumes hold the ferry steps above the water. The ferryman hopes you will forgive the use he has found for your work.',
+  vine:'The old woman has made up a bed for two. In the morning she will find a single large hollow full of black hair.',
+  coast:'Out at the pump the keeper raises a hand. A long way out to sea a tail stands up in answer.',
+  inn:'A man the size of a thumb cuts a knot from Sail’s coat. It takes him three swings of an axe.',
+  high:'The well party are still paying out line. At a certain mark on the rope they always say your name.',
+  sky:'A boy who saw you make the round hangs on to the running board. He wants to know your best time by dog.',
+  woods:'A mouse from Mallow End sits up in the leaf litter. It has had a good harvest too.',
+  mine:'The last station on your map has put out a dog bowl. It is the only dry thing on the platform.',
+  fen:'A copy of the charter is growing on the sluice gate. Under your name the reeds have begun to sign.',
+  sun:'A schoolgirl from the well has sent a fish by post. Sail signs for it.',
+  frost:'Three parties have cut steps across the ice. Each step is exactly long enough for a human foot and a dog’s paw side by side.'
+}
+export function witnessStory(c,k){
+  if(c.done(roads[k][2]))return roads[k][3]
+  if(k==='market')return c.done('heist:crown')?
+    'A boy holds up a broken buckle. You see him again at the next stall, a little older, alive and well. Sail has found the road he should have taken.':
+    'A clerk from the inquiry stops to take down your account. Sail puts his chin on the book when he has heard enough.'
+  if(k==='pass'&&c.done('hunt:first'))return 'Ulla has sent Nip down to meet you. The two dogs have a great deal to tell one another about the underside of hedges.'
+  return otherStories[k]||roads[k][3]
+}
 export function pattern(path){
   const seq=[],joints=[]
   let last=-1

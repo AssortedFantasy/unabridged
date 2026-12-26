@@ -11,6 +11,8 @@ const travel=c=>{
   return b.at===end?'rest':'hunt:follow0'
 }
 const survey=i=>[walk('study'+i,'look0'),c=>'hunt:answer'+c.f.passage.bands[i].issue.sign]
+const unattended=[toLodge,walk('joinroad','neighbour','hire','out'),'go:huntLodge',Array(20).fill('rest'),
+  walk('road','route','losses1')]
 function dodge(c) {
   const h=c.f.h,b=beasts[h.id],m=b.moves[h.beat%b.moves.length]
   const safe=[0,1,2].filter(i=>!m.zones.includes(i)&&!(b.trait==='choir'&&i===1))
@@ -37,6 +39,19 @@ const redSow=[toLodge,fromHouse,countries.Fold.pack.map(k=>['rest',release(k)]),
   walk('board','rangeReed'),'rest',release(countries.Reed.pack[0]),walk('home','red','board','rangeFold'),
   'rest',track('sow'),walk('open0','block')]
 export const tests=[
+  {name:'The carter finds a band after an unattended passage',steps:[unattended,
+    walk('watchcartsteppe','out'),'go:huntLodge','hunt:send'],
+    check:c=>{
+      const b=c.f.passage.bands[1]
+      return b.issue.help===2&&b.issue.relief&&!b.cart&&!b.losses.length
+    }},
+  {name:'Hay for the return trip',steps:[unattended,walk('haycartsteppe','out'),'go:huntLodge','hunt:send'],
+    check:c=>c.f.passage.bands[1].issue.meal===4&&!c.f.passage.bands[1].cart},
+  {name:'The landing whistle brings the dog home on a full punt',steps:[toLodge,'hunt:joinroad',survey(2),
+    walk('animal','startcase','ground','follow2','study2','animal','id1','ground'),survey(2),
+    walk('animal','listen','family0','ground'),Array(20).fill(c=>c.f.passage.bands[2].at==='steppe'?'rest':'hunt:follow2'),
+    walk('spate','punt','boatbridge','clear2','aboardHett','aboarddog','row1'),'rest','rest'],
+    check:c=>c.done('hunt:whiteDog')&&c.f.passage.flood.seats===2&&c.f.passage.flood.status.Hett==='safe'},
   {name:'Saved hay leaves room for a trade',steps:['path:past','path:pastfield',toLodge,walk('joinroad','study0','look0','fodderbread')],
     check:c=>c.f.passage.bands[0].issue.meal===4&&c.f.passage.bands[0].issue.traded&&c.count('bread')===2},
   {name:'Cross Sticks spares a strip of grass',steps:[toLodge.slice(0,-1),'go:ranchYard','ranch:buyred',Array(4).fill('ranch:kind'),

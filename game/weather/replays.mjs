@@ -10,6 +10,10 @@ const joinbank=w('@green @weatherYard @weatherUnder joinbank')
 const investigate=[c=>'weather:bid'+c.f.mutual.rig,w('inspect reseal writefull savechit chits')]
 const pair=[investigate,c=>'weather:bid'+((c.f.mutual.rig+1)%6),w('writefull savechit chits closebank')]
 export const tests=[
+  ...[false,true].map(early=>({name:'Clear the insured roof '+(early?'one hour early':'at the reading'),seed:122,
+    steps:[start,'go:weatherUnder','rest','rest',w('joinbank bid2 writefull'),early?['weather:advancewire']:[],
+      w('savechit chits closebank @weatherYard @green watch paid')],
+    check:c=>c.hour===42&&!c.f.mutual.rows[2].claim&&c.f.damage.orr===(early?0:1)&&c.f.saves===Number(early)})),
   {name:'Return the umbrella room to the districts',steps:[joinbank,pair,w('againbank'),pair,
     w('showcase'),c=>'weather:accuse'+c.f.mutual.enemy,w('againbank'),pair.slice(1),w('againbank'),pair.slice(1),w('trust')],
     check:c=>c.done('weather:common')&&c.done('weather:clearcase')&&c.has('weatherWire')&&c.has('weatherSeal')&&c.f.mutual.claims===0},

@@ -13,7 +13,7 @@ export const layers=[
       'A fire bucket upside down in the snow. Old soot INSIDE the bucket. A handle branded with a child’s name, TAN.'
     ],
     key:'Drifts were cut by the rails, which were scorched by the fire. The first stretcher crossed the ashes.',
-    secret:'Tan’s bucket gives you a way to call him out of hiding at the parcel office.',
+    secret:'The name on Tan’s bucket lets you call him out from under the bridge in Winter park.',
     reveal:'A silk ticket flutters out of the layers of the rail like a tongue. On it, your destination in violet ink. HERE. The station clock has stopped at six minutes past four.',
     rooms:[
       ['Parcel office','A glass roof with three panes missing. A woman at a standing desk makes a rapid succession of crosses in a ruled ledger. The noise under it all is a great slow beating of wings.'],

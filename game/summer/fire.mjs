@@ -5,7 +5,7 @@ import {nearby,country,along,name} from './country.mjs'
 // A shared pure projection drives the board, journal and actual simulation.
 export const seasons={
   first:{title:'The first kite',beat:4,n:6,fire:{fell:2},pay:12,
-   story:'One small red kite is trapped in a fold of the hills. It is trying to hatch. You have four hours between flights. Try cutting a line around the nest, then lifting it by hand.'},
+   story:'One small red kite is trapped in a fold of the hills. It is trying to hatch. You have four hours between flights. Try the bucket line, or unpick an old flag here to lift the nest intact.'},
   twins:{title:'The trotting fires',beat:3,n:9,fire:{pass:2,free:2},pay:26,
    story:'Two married birds come up the stairs of Lorn and over the pass. Their careless courtship has already burned three holes in the map. Every collision makes twins.'},
   deep:{title:'An oil sea',beat:3,n:10,fire:{under:3,coast:1,bone:2},pay:38,
@@ -65,6 +65,29 @@ export function project(c,r){
  }
  return {flights,burn,incoming,fire,guard,arrival,final:wave>=rule.n||!Object.keys(fire).length}
 }
+// Weather pots and insurance wires can overlap several flights. Read only the
+// open watch. Stop at the first changed nest, before our two skies diverge.
+export function fireForecast(c,proposed,start,end){
+ const f=c.state.flags.summer
+ if(!f?.run||!f.menu||f.paused)return ''
+ const now={state:c.state,f,place:c.place},next={...now,state:proposed}
+ const r={...f.run,burn:{...f.run.burn}}
+ while(r.due<end){
+   const p=project(now,r)
+   if(start<=r.due){
+     const q=project(next,r)
+     const diff=Object.keys({...p.fire,...q.fire}).filter(k=>p.fire[k]!==q.fire[k])
+     if(diff.length){
+       const labels=diff.slice(0,3).map(k=>name(c,k)+' '+(grade[p.fire[k]]||'clear')+' → '+(grade[q.fire[k]]||'clear'))
+       return ' Without further orders, fire flight '+(r.n+1)+' · '+labels.join(', ')+(diff.length>3?' + '+(diff.length-3):'')+'.'
+     }
+   }
+   if(p.final)break
+   for(const k of p.burn)r.burn[k]=1
+   r.n++;r.due+=seasons[r.id].beat;r.fire=p.fire;r.lure=null
+ }
+ return ''
+}
 export const losses=r=>Object.keys(r.burn).filter(k=>!r.rescued[k])
 export const protectedCount=r=>Object.keys(r.burn).length-losses(r).length
 export function evacuate(c,r,k){
@@ -96,7 +119,8 @@ export function end(c,r){
  for(const k of Object.keys(r.burn))if(r.rescued[k]&&!f.ruins[k]&&!f.land[k])f.land[k]='meadow'
  const wage=Math.max(0,Math.floor(rule.pay*(out?1:.5))-lost.length*5)+safe*2+r.caught*2
  const stars=Number(lost.length===0)+Number(out)+Number(lost.length===0&&burned===0&&out)
- const line=rule.title+' · '+(out?'contained':'migration passed')+' · '+burned+' burnt, '+safe+' evacuated, '+lost.length+' lost · '+r.caught+' nests lifted · '+wage+' coin.'
+ const returned=Object.keys(r.rescued).length-safe
+ const line=rule.title+' · '+(out?'contained':'migration passed')+' · '+burned+' burnt ('+safe+' evacuated, '+lost.length+' lost)'+(returned?' · '+returned+' evacuated and returned home':'')+' · '+r.caught+(r.caught===1?' nest':' nests')+' lifted · '+wage+' coin.'
  if(wage)c.give('coin',wage)
  if(safe)c.xp('heart',safe)
  if(out)c.xp('wild',2)
@@ -132,20 +156,34 @@ function flight(c,r){
  r.orders=[];r.lure=null
  r.remark='Flight '+r.n+' · '+(events.join(' · ')||'the fire thickens')+'.'
  r.due+=seasons[r.id].beat
- if(final){
-   end(c,r)
-   c.f.next=r.due-seasons[r.id].beat+12
- }
- return r.remark
+ return final
 }
 export function tick(c,from,to){
  const f=c.f,r=f.run
  if(!r)return
  if(f.paused){r.due+=to-from;return}
- const lines=[]
- while(f.run&&r.due<=to)lines.push(flight(c,r))
- if(lines.length&&f.run){
+ if(r.due>to)return
+ const start=r.n+1,old=new Set(Object.keys(r.burn)),lines=[]
+ let final=false
+ while(!final&&r.due<=to){
+   final=flight(c,r)
+   lines.push(r.remark)
+ }
+ if(lines.length<=2)c.log(lines.join('\n'))
+ else {
+   const burned=Object.keys(r.burn).filter(k=>!old.has(k))
+   const lost=burned.filter(k=>!r.rescued[k]),safe=burned.filter(k=>r.rescued[k])
+   const list=keys=>keys.map(k=>name(c,k)).join(', ')
+   const report=['Flights '+start+'–'+r.n+' while you were away.']
+   if(lost.length)report.push('Lost · '+list(lost))
+   if(safe.length)report.push('Burned after evacuation · '+list(safe))
+   if(!burned.length)report.push(r.remark)
+   c.log(report.join('\n'))
+ }
+ if(final){
+   end(c,r)
+   f.next=r.due-seasons[r.id].beat+12
+ }else if(f.menu&&f.menu!=='chart'){
    f.menu='watch'
-   c.log(lines.length<=2?lines.join('\n'):lines.length+' flights while you were away. '+lines.at(-1))
  }
 }

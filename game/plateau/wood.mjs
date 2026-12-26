@@ -81,6 +81,7 @@ const balance=f=>3+f.trim+wings.reduce((a,w,n)=>a+(present(f,n)?w.lift:0),0)
 const show=f=>homeNames.map((name,n)=>name+' '+(f.homes[n]===-2?'aloft':f.homes[n]>=0?letters[f.homes[n]]:signed(wings[n].lift))).join(' · ')
 export function townScene(c){
   const f=c.f,n=f.house
+  if(settled(f)===6)return 'Over '+site(above(f))+' · '+show(f)+'\n'+map(c,above(f))+'\n'+(f.reunion?'Tin has tied a second cord to the handle of the cup. You can feel her counting off the stops.':'A knife lies between two empty places. Tin is waiting at the ladder.')
   return 'Over '+site(above(f))+' · lift balance '+balance(f)+'/6 · ballast trim '+signed(f.trim)+'.\n'+show(f)+'\n'+map(c,above(f))+'\n'+(n!=null?wings[n].story:f.supper?'Pick a household to plan a permanent berth. Leave the balance between 0 and 6 as trees come down.':'Pen lays down six spoons. “Help us eat. There’s rather a lot left.”')
 }
 function decide(c,n,where){
@@ -134,6 +135,17 @@ export function supper(c,add){
         c.log('The dinner things are cleared away. By the time the tea comes you are over '+site(above(f))+'.')
       })
     }
+  }
+  if(settled(f)===6){
+    // The cup line calls at the spring and every household settled below.
+    // Each stop still costs real watches, including every intervening burn.
+    const stops=[8,...f.homes.filter(x=>x>=0)]
+    const steps=Array.from({length:12},(_,j)=>j+1).find(j=>stops.includes(above(f,j)))
+    const next=above(f,steps),where=next===8?'the spring':homeNames[wingAt(f,next)]
+    add('drift','Ride to '+where+' · '+letters[next]+' in '+steps+'h',{group:'Cup line',hours:steps,hint:'Spend no lift. The fire and herd advance each watch.'},()=>{
+      for(let j=0;j<steps;j++)pulse(c)
+      c.log(next===8?'The rim of a tin cup taps on the rail. Somebody has left a rose in it.':'The cord twitches over the '+where+'. A hand waves from the roof.')
+    })
   }
   add('unhook','Take your tree back over '+letters[i],{group:'Descent',hours:0},()=>{
     f.pos=i;f.house=null;c.move(air);c.log('The dinner table rises above you.')

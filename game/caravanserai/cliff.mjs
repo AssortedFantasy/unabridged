@@ -25,6 +25,11 @@ export const menu=(c,add,id,label,page,hint,group='The Long Drop')=>add(id,label
   c.f.page=page;c.log(hint||label+'.')
 })
 export const rating=(f,i)=>cliff[i][1]+(f.braced.includes(i)?2:0)
+// The key replaces the shoe, not the extra hands. The first ascent uses the same rig.
+export function brakeLimit(c,line=c.f.line){
+  const f=c.f
+  return (f.freight?6:line[0]===2?3:1)+Number(!!c.state.bag.roadFan)+Number(f.arrears==='crew')
+}
 export const steps=f=>f.line.map(name).join(' → ')
 function visit(c,i){
   const f=c.f
@@ -47,6 +52,10 @@ function visit(c,i){
 }
 export function walk(c,add,i){
   const f=c.f,r=row(i)
+  if(f.stop&&(i===0||i===10||i===f.stop)){
+    for(const j of [0,f.stop,10])if(j!==i)add('coach'+j,'Ride the local to '+name(j),{hours:1,group:'Passenger service',
+      hint:'The waiting coach runs on a separate line. Both freight bookings stay put.'},()=>visit(c,j))
+  }
   const roads=[...(r<4?tier(r+1):[]),...tier(r).filter(j=>Math.abs(j-i)===1),...(r>0?tier(r-1):[])]
   for(const j of roads){
     const d=Math.abs(col(j)-col(i))

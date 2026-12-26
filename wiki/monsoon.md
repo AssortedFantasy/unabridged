@@ -16,7 +16,7 @@ Zero pegs or slipping the line returns you to launch. Only loose fish, green sca
 
 Sweep a borer, then a salt lid to open a permanent spring. Sweep a fig, then sand to plant a permanent forest. Unused borers and figs stay with you between runs. Look one reach downstream in the same lane. Springs bring driftwood and fish. Trees shelter green fish. Send Pigeon through them and finish with green sickle scales. Check the flood charts on shore to see the changes.
 
-After opening a spring or planting a tree, step into a footprint with the washerwoman at the Blue Sink. A baby tortoise will follow on each unfinished trail. At every reach it takes the **previous** door lane. Let it visit a spring and a patch of green fish in either order on a single successful ride. A washout or missed meal just means another try. Completing all three trails earns a Marching tortoise mount.
+After opening a spring or planting a tree, step into a footprint with the washerwoman at the Blue Sink. A baby tortoise will follow on each unfinished trail. At every reach it takes the **previous** door lane. Let it visit a spring and a patch of green fish in either order on a single successful ride. It can drink on the same throw that opens a spring. Check the steering preview for when it drinks or feeds. A washout or missed meal just means another try. Completing all three trails earns a Marching tortoise mount.
 
 After the White Run, take the laundry cart back from the Blue Sink. You can now walk between the two places or ride the Quarry Race.
 

@@ -15,7 +15,7 @@ Open **Find a material** or **Work or sell a sample** and choose **Write a colle
 
 The field book covers 311 raw materials in 31 localities. The seasons last 14 days each. Out of season you can still find a small lot with more time. The Yearwood carries every season at once. Storms slow work in the open. Cold and drought can halve a harvest. Wet ground favours fungi.
 
-Under **Browse all local finds**, choose your method. It persists until you change it, close the book or leave.
+Under **Browse all local finds**, choose your method. It persists until you change it, close the book or leave. At a leased margin choose **Load the cart** or **Study in place** directly above the nearby finds.
 
 | Method | Effect |
 | --- | --- |

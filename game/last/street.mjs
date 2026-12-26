@@ -1,6 +1,7 @@
-import {people,gifts} from './roads.mjs'
+import {people,gifts,roads} from './roads.mjs'
 import {localStories,voices} from './voices.mjs'
 import {rehearsal} from './drums.mjs'
+import {open} from './walk.mjs'
 
 // A street is chartered in the ordinary world only once its two residents
 // have crossed. The pair can be ferried separately or travel in one inn.
@@ -55,7 +56,7 @@ export function local(c,add){
    }
    add('leave'+k,'Leave '+title,{hours:0,group},()=>{f.door=''})
    const amount=n+Number(!!f.pairs[k])
-   add('work'+k,job,{group,hours:2,disabled:f.work[k]===c.day?'Come back tomorrow':'',hint:amount+' '+c.item(item).name+' and '+skill+' practice. A shared crossing adds one to the pay.'},()=>{
+   add('work'+k,job,{group,hours:2,disabled:f.work[k]===c.day?'Come back tomorrow':'',hint:amount+' '+c.item(item).name+' and '+skill+' practice.'+(f.pairs[k]?' Includes one extra for the shared ticket.':' Ask either friend on the long street to cross together for one extra.')},()=>{
      f.work[k]=c.day;c.give(item,amount);c.xp(skill,2);c.log(result)
    })
    if(!f.walk)for(const j of [k,mate])if(f.guide!==j)add('sign'+j,'Take '+who(j)+' as guide',{group,hours:0,hint:'On the last road · '+gifts[people[j][2]]},()=>{
@@ -69,7 +70,7 @@ export function streetMenu(c,add){
  const keys=Object.keys(f.saved),i=f.page
  for(const k of keys.slice(i,i+6)){
    const [title,,gift,mate]=people[k],yard=yards[k]||yards[mate]
-   const hint=(f.saved[mate]?yard[2]+' · '+c.place(yard[1]).name:'Still waiting for '+who(mate))+'. '+gifts[gift]+'.'
+   const hint=(f.saved[mate]?yard[2]+' · '+c.place(yard[1]).name+(f.pairs[k]?' · shared ticket':' · can cross together'):'Still waiting for '+who(mate))+'. '+gifts[gift]+'.'
    add('talk'+k,title+(k===f.guide?' · your guide':''),{group,hours:0,hint},()=>{
      f.menu='guest';f.guest=k
      c.log(people[k][6]+'\n\n'+(f.saved[mate]?yard[3]:title+' asks whether you could look out for '+who(mate)+' next time.'))
@@ -85,6 +86,11 @@ export function chooseGuest(c,add){
   f.guide=k;f.menu='';c.log(title+' will ride on the roof.')
  })
  if(f.saved[mate]){
+   if(!f.pairs[k]){
+     const i=f.saved[k]-1,road=roads[i],stop=road.stops.find(s=>s.who===mate)
+     add('rejoin','Cross again with '+title+' and '+who(mate),{group,hours:0,
+       hint:road.title+'. '+title+' guides this trip. Pick up '+who(mate)+' at '+stop.name+' to earn a shared ticket and better pay. Both keep their home.'},()=>open(c,i,k))
+   }
    const [,,name]=yards[k]||yards[mate],at=(yards[k]||yards[mate])[1]
    add('address','Call at '+name,{group,hours:1,hint:'Follow the new street to '+c.place(at).name+'.'},()=>{
      f.menu='';c.move(at);c.log('At the foot of the street you find the old road again.')

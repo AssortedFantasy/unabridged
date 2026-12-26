@@ -60,6 +60,7 @@ function finish(c,reason){
     shut:'A line of ice goes from bank to bank. The fish that are left will spend the winter under it.',
     release:'The smell of your own hands comes back first. The shoal goes on without you.',
     settled:'The last two nestle into the redd. There is no part of you left in the moving water.',
+    shared:'You wake with the impression of a small blue knot on the tip of each finger. The rest of the run belongs to next spring.',
   }[reason]+' '+r.pairs+' pairs settled. Another shoal is gathering at the Hospice.')
   f.run=null
 }
@@ -74,7 +75,8 @@ function swim(c,j,high,step){
   const f=c.f,r=f.run
   r.loss+=r.n-step.n
   r.n=step.n;r.power=step.power;r.pos=j;c.move(ids[j])
-  const text=j===ice?'A green circle over your head.':j===13||j===10?bites[j===13?0:1]:[
+  const text=j===ice?'A green circle over your head.':j===10&&f.net!=='tied'?
+    (f.net==='cut'?'Blue ends trail loose in the current.':'The shadow of a net high out of the water. Your backs pass through the pattern of its knots.'):j===13||j===10?bites[j===13?0:1]:[
     bites[4],bites[3],bites[2],
     'The air has holes in it. You can see the thin legs of birds hanging through.',
     'You taste what the snow has carried down. Very far away, a mammoth has sneezed.',
@@ -141,10 +143,15 @@ export function fishActions(c,add,i){
   if(!r.silver&&c.state.bag.winterHoney)add('honey','Float black honey downriver',{group,hours:0,cost:{winterHoney:1},hint:'The Garden’s bees open a memory of summer. Regain five strength, once per shoal.'},()=>{
     r.silver=true;r.power=Math.min(9,r.power+5);c.log('For the length of one kick there is sun on the bottom of the river.')
   })
-  if(i===10&&!r.offered&&r.n>=2&&f.net!=='shared')add('share','Turn two runners into the blue net',{group,hours:0,hint:'Feed the Net House. The family will leave the channel open forever.'},()=>{
-    r.n-=2;r.offered=true;f.net='shared'
-    c.log('The bodies thrash hard in the net. One of your hearts stops. Another. Above you a thread parts and the sky looks in. The woman has let go of the ropes.')
-    if(!r.n)finish(c,'settled')
+  // A promise made on foot lets two fish go ahead up the actual channel.
+  // Gifts to Ire are losses. Pairs living on the gravel are not.
+  const upstream=f.will&&f.net==='tied'&&choices.some(([j])=>j===10)
+  if((i===10||upstream)&&!r.offered&&r.n>=2&&f.net!=='shared')add('share',upstream?'Send two ahead to Ire':f.net==='cut'?'Give two runners to Ire':'Turn two runners into the blue net',{group,hours:0,hint:'Lose two runners. Feed the Net House and open the channel forever.'+(r.n===2?' Ends this run.':'')},()=>{
+    const cut=f.net==='cut'
+    r.n-=2;r.loss+=2;r.offered=true;f.net='shared'
+    c.log(cut?'A little girl scoops two of you up in the skirt of her dress. Ire puts her hand over the child’s hands to show her how to hold on.':
+      (upstream?'Two of you take the thread of water up to the waiting hands. ':'')+'The bodies thrash hard in the net. One of your hearts stops. Another. Above you a thread parts and the sky looks in. The woman has let go of the ropes.')
+    if(!r.n)finish(c,'shared')
   })
   add('release','Let the shoal go',{group,hours:0,hint:'End this run. Keep every settled pair. Start again at the Hospice.'},()=>finish(c,'release'))
 }

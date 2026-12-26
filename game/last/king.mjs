@@ -35,19 +35,29 @@ function ending(c,t,e){
 }
 export function enter(c){
  const f=c.f
+ if(f.ribbon){
+   f.audience=f.ribbon;f.ribbon=null
+   c.log('The King pulls out the ribbon. The ink has dried, but the blank space is still warm.')
+   return
+ }
  f.audience={page:0,word:''}
- const key=c.state.flags.key||{}
- c.log('He is called the Short King because the further you go back in the book the shorter he becomes. Here at the wrong end of it he is a very little boy, with a pair of shears you recognise.\n\n'+opening[['ride','house','wake'].find(k=>key[k])||'alone']+'\n\n“Will there be a place for me when you have finished writing about yourself?”')
+ c.log('He is called the Short King because the further you go back in the book the shorter he becomes. Here at the wrong end of it he is a very little boy, with a pair of shears you recognise.\n\n'+opening[['ride','house','wake'].find(k=>c.done('key:'+k))||'alone']+'\n\n“Will there be a place for me when you have finished writing about yourself?”')
+}
+export function audienceScene(t){
+ if(!t.page)return 'The Short King is waiting for a title. “Will there be a place for me in your book?”'
+ const cover=t.word?'“'+t.word+'” lies open between you.':'The book lies open, its cover blank.'
+ if(t.page===1)return cover+' The little King traces the edge of the page. “Who else is in it?”'
+ return cover+' The King is keeping a space at the foot of the last page. “Put a word there and it will come true.”'
 }
 export function audience(c,add){
  const f=c.f,t=f.audience,group='The very last page'
  if(t.page===0){
-   add('royalname','Tell him what the book is called',{group,hours:0,input:{label:'Title for your own copy',initial:'The travels of '+c.name,limit:68}},answer=>{
+   add('royalname','Tell him what the book is called',{group,hours:0,input:{label:'Title for your own copy',initial:t.word||'The travels of '+c.name,limit:68}},answer=>{
      t.word=answer;t.page++
      c.log('He tries the first word in his mouth. It reminds him of a person he used to be afraid of, who sometimes used to carry him on his shoulders.\n\n“Who else is in it?”')
    })
    add('royalblank','Show him the blank cover',{group,hours:0},()=>{
-     t.page++;c.log('“We can put the title in at the end,” he says. “That’s what we used to do before we knew the endings. Who else is in it?”')
+     t.word='';t.page++;c.log('“We can put the title in at the end,” he says. “That’s what we used to do before we knew the endings. Who else is in it?”')
    })
  }else if(t.page===1){
    const offer=(id,label,story)=>{
@@ -61,6 +71,7 @@ export function audience(c,add){
    const p=precedents(c)
    offer('name','Tell what happened · '+(p[f.voice]||p.way).title,'It takes as long to tell as it did to happen. On the table between you a candle burns down to the last half inch.')
    offer('crown','Only the things that got away','You turn over the rescued pages and begin to read the gaps in the print. On the fourth page he begins to cry.')
+   add('retitle','Go back to the cover',{group,hours:0},()=>{t.page=0})
  }else{
    const word={green:'Dismissed',house:'Welcome',name:'Home',crown:'Mine'}[t.hope]
    add('write','Write “'+word+'”',{group,hint:'Close this edition. Your adventures can continue.'},()=>ending(c,t,t.hope))
@@ -68,5 +79,5 @@ export function audience(c,add){
    add('whole','Set the six missing words back in type',{group,disabled:n<6?'Find the binding on every road · '+n+'/6':'',hint:'Close this edition. Your adventures can continue.'},()=>ending(c,t,'wide'))
    add('rethink','Take back the last answer',{group,hours:0},()=>{t.page=1})
  }
- add('postpone','Leave the ending unwritten for now',{group,hours:0},()=>{f.audience=null;f.menu='';c.log('You leave a ribbon between the last two pages.')})
+ add('postpone','Leave the ending unwritten for now',{group,hours:0,hint:'Keep your place while you return to the roads.'},()=>{f.ribbon=t;f.audience=null;f.menu='';c.log('You leave a ribbon between the last two pages.')})
 }

@@ -1,4 +1,4 @@
-import {cliff,col,row,tier,name,rowName,menu,rating,steps,wired} from './cliff.mjs'
+import {cliff,col,row,tier,name,rowName,menu,rating,steps,wired,brakeLimit} from './cliff.mjs'
 import {up,down,obstacle,transport,collision} from './freight.mjs'
 import {forecast,changeText,irrigate} from './gardens.mjs'
 
@@ -10,7 +10,7 @@ export function plan(c,line=c.f.line){
   const spans=4+extra, drag=1+extra/2
   const rope=8+(f.life[2]||f.spliced?2:0)
   const source=(line[0]===1?8:6)+(f.tap?1:0)+(c.done('tower:river')?2:0)+(f.homeHerd===15?2:0)
-  const brake=f.freight?6:(line[0]===2?3:1)+(c.state.bag.roadFan?1:0)+(f.arrears==='crew'?1:0)
+  const brake=brakeLimit(c,line)
   const water=Math.max(0,u.w+drag-d.w)+f.extra
   const excess=water+d.w-u.w-drag
   const max=Math.min(...line.map(i=>rating(f,i))),weight=water+d.w
@@ -18,8 +18,8 @@ export function plan(c,line=c.f.line){
   const problem=obstacle(c,f.up,u,line)||obstacle(c,f.down,d,line)||
     (spans>rope?'Need '+spans+' lengths. Straighten the line or splice more rope':
     water>source?'Need '+water+' water. Add descending weight or use Raincomb':
-    excess>brake?'Excess '+excess+' beats the brake. Add rising weight or use Brake House':
-    weight>max?'Brace '+weak.join(', ')+' or shorten the line':'')
+    excess>brake?'Excess '+excess+' beats the brake. Add rising weight'+(f.freight?' or route farther sideways':' or use Brake House'):
+    weight>max?'Bearing too low at '+weak.join(', ')+'. Brace, reroute or reduce weight':'')
   return {u,d,spans,drag,rope,source,brake,water,excess,max,weight,problem}
 }
 const results=p=>p.problem||'Ready · '+p.water+' water · '+p.weight+'/'+p.max+' bearing'
@@ -71,8 +71,9 @@ export function load(c,add){
   const f=c.f,side=f.page,book=side==='up'?up:down
   for(const [k,x] of Object.entries(book)){
     if(f.moved[k])continue
+    if(k==='coach'&&(!f.freight||!f.arrears))continue
     const disabled=x.after&&!f.moved[x.after]?'First send '+up[x.after].label:''
-    add('load'+k,(f[side]===k?'Keep ':'Take ')+x.label+' · '+x.w,{group:side==='up'?'From Tin Beach':'From the rim',hours:0,disabled,
+    add('load'+k,(f[side]===k?'Keep ':'Take ')+x.label+' · '+x.w+(x.cost?' · 1 bread on haul':''),{group:side==='up'?'From Tin Beach':'From the rim',hours:0,disabled,
       hint:x.w?x.fee+' coins. '+x.note:'Clear this cage.'},()=>{
       f[side]=k;f.page='winch';c.log((side==='up'?'Rising':'Descending')+' cage · '+x.label+'.')
     })

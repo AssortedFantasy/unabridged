@@ -8,7 +8,7 @@ export const up={
   mare:{label:'Pepper, last of the post mares',w:5,fee:12,via:4,note:'Quiet at Black Fig, or show her a Felt epic from the Sorrel Sea. Gives a pack saddle.'},
   ark:{label:'The fold of boats',w:6,fee:15,via:3,also:5,note:'White Gate for the masts and Five Arches for the beam. Puts a boat at the rim.'},
   tel:{label:'Aunt Tel and the inn accounts',w:3,fee:8,after:'cradle',note:'The school must be safe first. Take her past Black Fig if you want a family secret.'},
-  salt:{label:'Thin salt for bookbinders',w:3,fee:3,repeat:true,note:'Repeatable. Two salt and three coins.'}
+  salt:{label:'Thin salt for bookbinders',w:3,fee:3,repeat:true,note:'Keep two salt. Repeatable.'}
 }
 export const down={
   empty:{label:'Ballast alone',w:0},
@@ -17,7 +17,8 @@ export const down={
   bees:{label:'Hives under wet wool',w:4,fee:7,avoid:6,note:'Avoid the Sweat. Wild bees take up residence in all three gardens.'},
   organ:{label:'The belly of the tide organ',w:6,fee:11,via:5,note:'Broad load. The echo pipe at Tin Beach will help you navigate the Sound.'},
   judge:{label:'A visiting magistrate',w:1,fee:2,after:'letters',note:'Answers the mail. Let her meet Tel in midair to hold a public hearing.'},
-  grain:{label:'Millet for the lower inn',w:3,fee:2,repeat:true,note:'Repeatable. Costs one bread, pays two coins. Send a heavy load up with less water.',cost:{bread:1}}
+  coach:{label:'First passenger coach',w:10,fee:10,note:'Permanently connect both inns and the lowest wheel on this line. Carry thin salt up for balance.'},
+  grain:{label:'Millet for the lower inn',w:3,fee:2,repeat:true,note:'Costs one bread. Send a heavy load up with less water. Repeatable.',cost:{bread:1}}
 }
 
 export function obstacle(c,k,load,line){
@@ -29,6 +30,7 @@ export function obstacle(c,k,load,line){
 }
 export function collision(c){
   const f=c.f
+  if(f.down==='coach')return 'Permanent stop · '+name(f.line[2])+'. One hour from either inn.'
   if(f.up==='cradle'&&f.down==='teachers')return 'School in the air · the teachers help the children settle and leave their slates.'
   if(f.up==='tel'&&f.down==='judge')return 'The magistrate can hear Tel in public · open the case of the missing wages.'
   if(f.up==='palm'&&f.down==='masons')return 'The masons pack spare lime around the trees · a permanent tap at the inn.'
@@ -105,6 +107,16 @@ export function transport(c){
       case 'judge':
         c.log('Aunt Tel’s thumbprint on the old receipts matches the black whorl on every glazed pot in the lower inn. The judge sends her findings back up under a clay seal.')
         break
+      case 'coach':
+        // The first party pays to lay a permanent parallel line. Later freight can move freely.
+        f.stop=f.line[2]
+        c.mark('local','Opened the local service through '+name(f.stop))
+        c.log((f.arrears==='crew'?'The first passenger is a woman who has worked the brake for nine years. An hour before departure she comes to ask what to do with her hands.':
+          'The boy who sold rides on a string is wearing a green coat with “'+f.inn+'” in gold across the shoulders. He punches your ticket twice for luck.')+
+          '\n\nAt '+name(f.stop)+' they unroll a little carpet and nail it down. The first person off the coach is '+
+          ['a cook with a vinegar bottle.','a sleepless baby. The humming puts her out in a moment.','a girl carrying a bundle of rushes taller than she is.'][f.stop-7]+
+          ' The new line runs between both inns and this stop in an hour. You ride free.')
+        break
       case 'grain':
         c.log('A sack of seed millet makes the passage in the dry basket. Your loaf goes round the brake crew.')
         break
@@ -112,7 +124,8 @@ export function transport(c){
   }
   if(Object.keys(f.moved).length===11&&!f.freight){
     f.freight=true;c.give('caravanseraiHook');c.mark('freight','Carried every guest of the Long Drop')
-    c.log('A bare yard, for the first time in nine years. Senna hangs the key to the great brake round your neck. With it you can stop an excess of six.')
+    c.log('A bare yard, for the first time in nine years. Senna hangs the key to the great brake round your neck. With it you can stop an excess of six. Keep any help from the crew and the Ford fan.'+
+      (f.arrears?' The first passenger coach is ready at the rim.':' Settle the wages at the rim to start a passenger service.'))
   }
   f.up=f.down='empty'
 }

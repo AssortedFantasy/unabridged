@@ -57,7 +57,7 @@ Bring the windlass from Mast and the wheel from Paddle to Keel. You can moor a l
 To do all the towing yourself, send six streams through Sago, two of them to Bell. Wear the mask. Dive through Pump, Organ and Bubble Wood to Sun. Swim down to Paddle, take the wheel in tow and descend via Cabin to Keel. Reel back to Bell and cross to Sun again. This time take the windlass from Mast to Bubble Wood. Wait silently, take it to Cabin, wait silently again and haul it to Keel.
 
 - Leave the sapling at Keel and grow a living pier. The passenger car connects the shores, five more sites refill air and you receive a waistcoat of living wood. The pier lets you dock at 16 and 1 as well as 0 in the backwater.
-- Instead, take the sapling from Keel down to Bell, dive again and tow it through Sawgrass to Egg Bank. Plant it there permanently to open another refill. Raise the ship at Keel for a two-sided sextant and two extra strokes in the backwater.
+- Instead, take the sapling from Keel down to Bell, dive again and tow it through Sawgrass to Egg Bank. Plant it there permanently to open another refill. Raise the ship at Keel for a two-sided sextant and two extra strokes in the backwater. The Good November also sails from Sun to Egg Bank and every air station you planted with balloon pith. You start the dive with full air. The emergency line still goes to Bell.
 
 ### Skiff’s hatchlings
 

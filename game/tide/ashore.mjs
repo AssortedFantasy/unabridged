@@ -56,8 +56,35 @@ function roan(c,add){
 }
 function scald(c,add){
   const f=c.f
+  if(f.timebook===1)market(c,add,'pressure','Read the scrap from the knife',()=>{
+    c.log('The woman has scratched two little lines above each of the three air bags. On the caisson barge, raise a wreck of the Undertaking through 2 / 2 / 2. Or board one and demand the book for parole.')
+  })
+  if(f.timebook===2){
+    const local=f.local[2]
+    const gates=!local&&!f.gov[2]&&!f.gates[2]
+    const benefit=gates?'Open Scald to surrender without pursuit.':local==='settle'?'Recover your 3 marks and earn a favour. The cook stays.':'Earn a favour and remove 2 pursuit.'
+    add('timebook',local?'Claim the missing wages':'Discharge the fifty roofs',{hint:benefit},()=>{
+      f.timebook=3
+      c.mark('timebook','Restored the stolen summers at Scald')
+      c.log('A little girl puts a shell into each hole on her mother’s page. By the end of the first row the bucket is empty. By the end of the second, the man with the bag is bringing her shells.')
+      if(!local)agree(c,'days','One by one, the foremen bring the fifty keys down to the beach. Nobody goes near the locks. The doors have all been open for years.')
+      if(gates){
+        f.gates[2]=true
+        c.log('The guard on the sea gate looks for his own mark in the book. “Ah,” he says. He takes off his belt and hangs it on the gate. You can accept the surrender in the harbour.')
+      }else{
+        f.favors.push('Timekeepers')
+        if(local==='settle'){
+          pay(f,3)
+          c.log('The cook has you open your mouth. Three marks under your tongue, cold as ice. “Did you think I’d let you pay for a meal in my house?” Her kitchen owes you a favour.')
+        }else{
+          wanted(f,-2)
+          c.log('By sundown the paymaster has acquired a personal escort of a hundred sailors. They have unfurled your wanted posters to add up their back pay on the blank side. One favour, pursuit down two.')
+        }
+      }
+    })
+  }
   if(!f.local[2]){
-    add('strike','Raise the sheds in a strike',{hint:'Stop the boilers. Gain two favours and 2 pursuit.',disabled:f.freed||f.gov[2]||has(c,'sailPeal')?'':'Free a prison ship, govern Scald or carry the silver whistle'},()=>{
+    add('strike','Raise the sheds in a strike',{hint:'Stop the boilers. Gain two favours and 2 pursuit.',disabled:f.freed||f.gov[2]||has(c,'sailPeal')?'':'Board a prison ship intact, govern Scald or carry the silver whistle'},()=>{
       agree(c,'strike','One by one the pillars of steam collapse. In the sudden, appalling quiet you hear somebody crying. The child is pouring out the bucket. Her mother is on her knees trying to catch every shell as it falls.')
       wanted(f,2);f.favors.push('Scald','Salt')
     })
@@ -92,7 +119,7 @@ export default {
     if(f.local[i])return [
       f.local[0]==='door'?'Breeze has taken up painting on his own account. He does the sky very well.':'On Sunday the cliff is covered with families teaching one another to read.',
       f.local[1]==='iron'?'The foundry has a new owner, aged eleven.':'At each noon tide the memorial guns fire a silent salute.',
-      f.local[2]==='strike'?'Low grass has begun to grow between the tiles of the cooling floor.':'Outside the sheds somebody has planted fifty little shells in the pattern of a heart.',
+      f.local[2]==='days'?'A girl is teaching the former gate guard to count. She pays him a shell for every mistake.':f.local[2]==='strike'?'Low grass has begun to grow between the tiles of the cooling floor.':'Outside the sheds somebody has planted fifty little shells in the pattern of a heart.',
       f.local[3]==='salute'?'He knows you now. As soon as you appear on the steps he begins to play.':'The old man’s place has been taken by a young woman selling checked shirts.'
     ][i]
     if(i===1&&f.heard[i])return 'The memorial guns rest on a balance. Match the counterweight to free them. Magnet · '+f.scrap.reduce((s,j)=>s+weights[j],0)+'/8 lb.'

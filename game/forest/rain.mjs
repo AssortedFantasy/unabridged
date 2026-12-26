@@ -1,4 +1,4 @@
-// The rafts are tied at seven piers round a 17-mark backwater. An exactly
+// The rafts are tied at six piers round a 17-mark backwater. An exactly
 // closed circuit brings back the entire tow. No timers outside this loop.
 import {river,amounts} from './river.mjs'
 const piers=[
@@ -19,10 +19,13 @@ export function skyScene(c){
     const targets=piers.map(([x,name])=>x+' '+name+(t.load.includes(x)?' ✓':'')).join(' · ')
     return 'Mark '+t.pos+' of 17 · '+t.left+' strokes left · '+t.load.length+' in tow. '+amounts(f)+'.\n\n'+targets+'\n\nMove by the flow of one branch. Land exactly at 0'+(f.fate==='pier'?' (or 16 or 1)':'')+' to keep the tow. Pass 16 to come around. An exhausted crew lets the houses drift back. Change flows at Bell between journeys.'
   }
-  return (f.log&&!f.lele?'Someone recognizes the logbook. “The whole town owes that woman a boat. You find her, you tell her.” Look for Lele at Fan. ':
-    f.lele?'An older woman in a yellow coat demonstrates the belly flop from a third-storey window. ':
-    'The harbourmaster points through the water. “See that wreck at Keel? We’ve lost our only deep-water boat. Tie the windlass and the paddle wheel to her if you can.” ')+
-    (count(f)===6?'All six outlying houses have come home.':'Six houses broke loose in the flood. Brought home · '+(f.safe?.map(i=>berth(i)[1]).join(', ')||'none')+'.')+'\n\nThe backwater · '+amounts(f)+' · '+range(f)+' strokes. Moorings 2, 5, 6, 9, 11, 14. Home 17.'
+  const quay=f.fate==='ship'?(f.lele?'Lele has put a chair on the prow of the Good November. Anyone who wants a turn at the wheel must first have a haircut.':'The Good November rides high on her marks. The harbourmaster keeps a chart of the bubbles rising from your air trees.'):
+    f.fate==='pier'?'A pair of boys are racing the passenger car to Bell. From above you can see their feet beating faster and faster.':
+    'The harbourmaster points through the water. “See that wreck at Keel? We’ve lost our only deep-water boat. Tie the windlass and the paddle wheel to her if you can.”'
+  const captain=f.log&&!f.lele?' “Find Lele and tell her to come home.” Look for her at Fan.':f.lele&&f.fate!=='ship'?' An older woman in a yellow coat demonstrates the belly flop from a third-storey window.':''
+  const houses=count(f)===6?'All six outlying houses have come home.':'Six houses broke loose in the flood. Brought home · '+(f.safe?.map(i=>berth(i)[1]).join(', ')||'none')+'.'
+  const course=f.perfect?'':('\n\nThe backwater · '+amounts(f)+' · '+range(f)+' strokes. Moorings 2, 5, 6, 9, 11, 14. Home '+(f.fate==='pier'?'16, 0 or 1.':'0.'))
+  return quay+captain+' '+houses+course
 }
 function finish(c){
   const f=c.f,t=f.boat
@@ -51,11 +54,11 @@ function finish(c){
 export function sailing(c,add){
   const f=c.f,t=f.boat,group='The backwater'
   if(!t){
-    if(!f.perfect)add('launch',f.rescue?'Try the six-house procession':'Take a towboat after the houses',{group,
-      hint:range(f)+' strokes to land at 17. Touch a house to take it in tow. Bring back as many as you can.'},()=>{
+    if(!f.perfect)add('launch',f.rescue?'Try the six-house procession':f.fate==='ship'?'Take the Good November after the houses':'Take a towboat after the houses',{group,
+      hint:range(f)+' strokes to return to '+(f.fate==='pier'?'16, 0 or 1':'0')+'. Touch a house to take it in tow. Bring back as many as you can.'},()=>{
       f.safe??=[]
       f.boat={pos:0,load:[],left:range(f),rudder:!!f.lele,back:true}
-      c.log('The entire backwater runs in a circle. The harbourmaster lends you three sets of oars, cut from different arms of the climbing river.'+(f.safe.length?' For the procession, returning households send their rafts back out, this time with dancing children on them.':''))
+      c.log((f.fate==='ship'?'The Good November works her wheel free of the mud. Two strokes saved before you even get to the backwater.':'The entire backwater runs in a circle. The harbourmaster lends you three sets of oars, cut from different arms of the climbing river.')+(f.safe.length?' For the procession, returning households send their rafts back out, this time with dancing children on them.':''))
     })
     if(f.rescue)for(const id of ['jade','orchard','woods'])add('rain'+id,'Come down in rain at '+c.place(id).name,{group,hours:2,hint:'One way. Return through Jade.'},()=>{
       c.move(id)

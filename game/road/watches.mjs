@@ -34,14 +34,14 @@ export const watches={
     shut:['01','12','14','03','23','03','24'],
     intro:'The sluice keepers measure the flow by tossing in a little red ball at each fork. Only the upstream towns have enough water to float one. Carry the balls overland to the four weirs before the inspectors count them. Each opening of a gate closes a road.',
     end:'The inspectors are still counting when the same red ball washes past them for the third time. At the next division the mare who lives farthest downstream gets to set the weights. You can hear the hooves of the lock ponies turning all night.',
-    prize:'Put the last town first. Keepers guard the roads out of the Pans.'
+    prize:'Give the Pans and Fold first water. Float freight from full locks. Keepers guard the roads out of the Pans.'
   },
   wild:{
     name:'The unmounted',limit:6,paths:['24','30','14','02','13'],
     hold:[[2,3,0],[4,2,1]],
     intro:'A woman left at a post station asks how her mother will know when she dies now the dispatches are gone. The wild stallion puts his nose in her hand. A horse can choose to go. Minnow must meet the mother at the Fold. Soap must stop for the station girl at the Kilns.',
     end:'The next time a letter travels by horse it goes in an open hand. At the bottom of the page two words in a large uncertain script. “I came.” Oto recognises the handwriting of his husband.',
-    prize:'Open a voluntary post. Every sale by telegraph earns two extra coins.'
+    prize:'Open a voluntary post. Every fare and sale by telegraph earns two extra coins.'
   },
   lake:{
     name:'The rider who would not finish',limit:10,paths:['23','024','140','412','30'],

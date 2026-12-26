@@ -1,6 +1,6 @@
 // The parish survey. A preserved open verge and a rights-of-way agreement
-// benefit different modes of harvesting. The private record follows the
-// certificate, not the historical deed, so the agreement can be renegotiated.
+// benefit different methods of harvesting. The verdict is permanent.
+// Only the two public verdicts leave the wages and Ellen’s tally in play.
 import {why,turn} from './book.mjs'
 import {save,read} from './land.mjs'
 const jobs={
@@ -15,7 +15,8 @@ const jobs={
 export const local=c=>jobs[c.at]&&(c.at==='green'||!!c.f.parish)
 export function lead(c){
   const q=c.f.parish
-  if(!q||q.ended)return
+  if(!q)return
+  if(q.ended)return q.verdict&&!q.keepsake?'Return the rest of the wool to Ellen on Brackenford Green.':undefined
   if(!q.wood)return 'Find the sleeper yard in Hartwood through the field book.'
   if(!q.fen)return 'Look in on the bottom cottages at Candle Fen.'
   if(!q.lock)return 'Meet the woman at the sluice by Orr Ferry.'
@@ -40,6 +41,7 @@ export function caseScene(c){
   if(q?.sale)return 'A pole in the water marks where the bottom cottages used to stand. The carrier’s colours hang from it.'
   if(c.at==='fen'&&!q?.fen&&voices[c.past])return voices[c.past][0]
   if(c.at==='market'&&q?.lock&&q.wood&&!q.verdict)return (contempt(c)?'People know which side you took on the sheep walk. A voice against you before you even begin. ':c.fame>=8?'A great many spectators. They have come to hear '+c.name+'. ':'')+'Votes for the verge · '+district(c,q)+'/2.'
+  if(q?.ended&&c.at==='green'&&!q.keepsake)return 'Ellen is holding out her hand. A little ball of wool in your pocket catches on the lining.'
   if(q?.ended)return 'The boundary is settled. '+(q.verdict==='common'?'The verge is open.':'The carriers maintain the road.')
   return jobs[c.at]?.[1]
 }
@@ -52,7 +54,7 @@ export function casework(c,add,s){
       put('wool','Free the strand for her','“I’m Ellen Orr. My husband cut wood for a living. Now he sleeps in a box made of it.” She winds the strand round a finger. “If there’s the same fleece on both sides of a fence, does that tell you where the fence belongs?”\n\nShe wants you to take a look at the sleepers in Hartwood. The borough put in a new road from the coppice down to the river. The people at the bottom keep having to raise their doors.',{},()=>f.parish={})
       return
     }
-    if(!q.names)put('names','Take down the names','Ellen counts on her knuckles. A charcoal burner. Two sisters who sold baskets in the market. A family that moved up to the pass with the last two sheep. Ellen’s own name comes at the end. She makes you write it first.',{hours:2,hint:'Earn trust for the hearing.'},()=>{q.names=true;c.xp('heart',2)})
+    if(!q.names&&!q.verdict)put('names','Take down the names','Ellen counts on her knuckles. A charcoal burner. Two sisters who sold baskets in the market. A family that moved up to the pass with the last two sheep. Ellen’s own name comes at the end. She makes you write it first.',{hours:2,hint:'Earn trust for the hearing.'},()=>{q.names=true;c.xp('heart',2)})
     if(q.ended&&!q.keepsake)put('thanks','Return the rest of the wool','“There was enough here for the cuff of a sock,” Ellen says, weighing the ball in her palm. “Maybe both.” She hands you the old parish tally. The people of the fen know the marks on it.',{},()=>{
       q.keepsake=true;c.give('floraMark')
     })

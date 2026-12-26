@@ -146,7 +146,9 @@ export function summarize(s){
 const modeNames={hand:'Gather by hand',sweep:'Load the cart',study:'Study in place'}
 export function mode(c,add){
   const f=c.f
+  const site=f.sites[c.at]
   for(const [m,label] of Object.entries(modeNames))if(f.mode!==m){
+    if((m==='sweep'&&site?.broken)||(m==='hand'&&site?.warrant))continue
     add('mode'+m,label,{group:'Method',hours:0,hint:{
       hand:'A small harvest. Preserve the soil and gather again sooner.',
       sweep:'Triple yield, taking up to four reserves and two soil. Stops at low fertility.',
@@ -212,7 +214,7 @@ export function gather(c,add,s,w,d,group='Gather',extra=''){
   const f=c.f,id=d.id,g=d.group
   const {n,cost,hours,reason,cut,study,season,lens,amount,fair}=assess(c,s,d,w)
   const info=study?d.note:[d.tags.join(' '),(season?'in season':'out of season'),(!lens.good?'poor site':''),fair?'':'weather stress',amount+' reserves'].filter(Boolean).join(' · ')
-  add('pick'+id,(study?'Study ':cut?'Load ':'Gather ')+d.name+(study?'':' ×'+n),{group,hours,hint:[info,annotate(c,s,d,cut,study),extra].filter(Boolean).join(' · '),disabled:reason},()=>{
+  const pickup=add('pick'+id,(study?'Study ':cut?'Load ':'Gather ')+d.name+(study?'':' ×'+n),{group,hours,hint:[info,annotate(c,s,d,cut,study),extra].filter(Boolean).join(' · '),disabled:reason},()=>{
     const lesson=!study&&!cut&&s.work.school&&!f.book[id]?.study
     note(c,id,study||lesson,study?0:n)
     if(lesson){
@@ -228,7 +230,7 @@ export function gather(c,add,s,w,d,group='Gather',extra=''){
     }
     c.give(d.item,n)
     s.bank[g]-=cost; s.history++
-    s.ready[id]=c.hour+hours+(cut?24:c.rank('wild')>=4?4:7)
+    s.ready[id]=c.hour+pickup.hours+(cut?24:c.rank('wild')>=4?4:7)
     if(cut){
       s.soil=Math.max(0,s.soil-(s.work.compost?1:2)+Number(c.f.parish?.verdict==='carriers')); s.damage=2
       if(g==='woody')s.cover=Math.max(0,s.cover-1)

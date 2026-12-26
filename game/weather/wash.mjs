@@ -184,7 +184,7 @@ export function wash(c,add){
       act('hour','Stay by the wash',description,()=>c.log('A blackbird whistles on the wall.'))
       if(hours>1)act('attend','Tend the wash for '+hours+' hours',description+' Time passes everywhere.',()=>{
         c.log('The light moves from one side of the basket to the other.')
-      },{hours})
+      },{scheduled:true,hours})
     }
   }else act('replace','Replace torn cloth','Restore strength. Keep working.',()=>{
     a.life=a.max;c.log('The patch is a shade brighter than the fabric around it. Hett looks the other way.')

@@ -31,5 +31,7 @@ tests.push(
 const pass=[hatch,w('spur party0 hike20 camp hike11 round supply hike21 hike10')]
 tests.push(
   {name:'On a dragon’s back',steps:[pass,'wear:wyrmHide',w('aim2 exhale1 home wake')],check:c=>c.f.crossings[0]&&c.wears('wyrmHide')&&c.done('wyrm:outflow')&&c.f.outflow[0].region==='sky'&&weather(c,'sky').snow},
+  {name:'Shelter keeps while the party digs in',steps:[hatch,w('spur party0 hike10 tent camp')],check:c=>c.f.trip.fire===2},
+  {name:'A shelter lasts two marches under Rime',steps:[hatch,w('spur party0 hike10 tent camp hike20 round')],check:c=>c.f.trip.fire===1&&c.f.trip.pass},
   {name:'Borrow the wind',steps:[hatch,w('sky trackcrow attack airbank airbreathe')],check:c=>c.f.war.crow}
 )

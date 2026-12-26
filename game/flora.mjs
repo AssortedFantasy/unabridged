@@ -57,6 +57,7 @@ const searchKeys=['wood','herb','fiber','fruit','flower','fungus','grain','scent
 const allKeys=[...searchKeys,...Object.keys(indexed).filter(k=>!searchKeys.includes(k)).sort()]
 function home(c,add,s,w){
   const f=c.f,z=land[c.at],go=turn(c,add,'Field book')
+  if(s.warrant||f.mode!=='hand')mode(c,add)
   for(const id of z.first)gather(c,add,s,w,records[id],'Nearby')
   shortcut(c,add)
   go('groups','Browse all local finds','groups','You open the local list at '+z.title+'.',{group:'Nearby',hint:'Choose a material group, or change how you gather.'})

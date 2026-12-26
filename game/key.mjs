@@ -66,7 +66,7 @@ story terms !bell 0h =bell +knBell ~lore|Tell them about the Reversal|You draw t
 roll bell &+knFold &+knStep =ready ~craft:3|Roll the field up in the cloak|With each turn of the cloth another furlong gives up its battle. At last you can hold the war in one hand. The boots paw the ground. The armies have elected you Sir Pim for the day.
 @ruin
 saint bell !ended 0h|Look into the stone knight’s hand|In the stone palm, a little stone farm. Behind the farm, two hundred and forty empty cottages. Under the cottages, the clean imprint of a key. The thirteenth knight lets a stone tear fall.
-house saint !ended =ended ~lore:5|Give the soldiers the stone village|The key turns and the cottages take on colour. The archers begin putting up a stockade against mice. By the time they get the gate hung a mouse is holding it for them. Two more are being fitted for saddles.\n\nA man in his smallclothes appears beside you. “They’ve been standing on my heart for seven years,” says Sir Pim. He draws a long delighted breath, and dissolves.|Settle the armies here permanently. The mouse riders forage for ore and herbs in return for bread. Keep your gear.|A country in the hand
+house saint !ended =ended ~lore:5|Give the soldiers the stone village|The key turns and the cottages take on colour. You ring the supper bell. A file of men comes down the handle and over your thumb into the lane. The archers begin putting up a stockade against mice. By the time they get the gate hung a mouse is holding it for them. Two more are being fitted for saddles.\n\nA man in his smallclothes appears beside you. “They’ve been standing on my heart for seven years,” says Sir Pim. He draws a long delighted breath, and dissolves.|Settle the armies here permanently. The mouse riders forage for ore and herbs in return for bread. Keep your gear.|A country in the hand
 @knTent
 wake ready !ended =ended >inn +coin:20 ~heart:5|Ring them home to Brackenford|Suddenly the inn is full of naked strangers. Someone finds tablecloths. Someone rolls out a barrel. In the general confusion an old archer kisses the cook.\n\nThe last man out is so faint you can see through him. He presses twenty pennies into your hand, tries to say something and, with some relief, falls apart into a cloud of barley chaff.|Bring both armies back to full size. They will stay at the inn and pay you in bread and coin for fish.|Forty suppers
 ride ready !ended =ended >green ~blade:5|Take the war into your own heart|The armies settle into the space between two beats. There is a little scuffling before everyone is comfortable. You are standing on the green and a girl with a saucepan on her head has just called you Sir Pim.\n\nWhen you laugh, half a thousand people laugh with you.|Become the next Sir Pim and gain a company of scouts.|The hundred acre heart
@@ -83,7 +83,8 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
 ? bell cloak|Find boots on the green and return to the hours tent, or visit Saint Orra’s Keep with the bell.
 ? bell|Find boots on the green and a cloak in Hartwood. Bring them to the hours tent, or visit Saint Orra’s Keep with the bell.
 ? parley|Talk to the soldiers in the hours tent. Bring bread or ask about the war.
-? sword|Go under the floorboards upstairs at the inn. Rope or a cloak from Hartwood will help.
+? sword|Slip through the floor upstairs at the inn. Look for the bee in the barley, bring a rope or find the cloak in Hartwood.
+? boots !sword|Follow the sword upstairs at the Fox and Firkin. The boots know the way back to the inn.
 ? !sword|The knight’s sword went upstairs at the Fox and Firkin. His boots went out to the green.
 %house up pin talk inside rush terms story out trail down @green @market @pass @ruin saint house mice
 %wake turn ask @green prints bait @woods red sit @green home up hush inside duck share roll wake room letter down|Forty suppers and a signature|wake letter @inn
@@ -104,6 +105,7 @@ mice* house -bread +ore:3 +herb:2|Send the mouse riders to forage|They come home
  },
  journal(c){
    const f=c.f
+   if(!f.ended&&f.bell&&c.at==='ruin')return f.saint?'Give the armies the stone village here or return to the hours tent for another home.':'Look into the stone knight’s hand. You can still return to the hours tent.'
    if(c.at==='knMarch'&&!f.parley)return f.eye?'Read the bee’s account of the march. Press the three hollows on the brass key in reverse order.':'Cross the volley to the hours tent. Try the brass key, a rope or the knight’s cloak to avoid injury.'
    if(c.at==='knLoft'&&!f.sword)return 'Free the knight from the sheet. You can pin the sword or sing it to sleep.'
    if(!f.ended)return

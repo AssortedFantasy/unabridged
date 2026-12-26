@@ -72,7 +72,7 @@ export const places={
   [port(1)]:{name:ports[1],links:[],desc:'An old heron has built a nest round a rock spire. There are houses in it. Amongst the young birds moves a woman on stilts with a pair of spoons.'},
   [port(2)]:{name:ports[2],links:[],desc:'Taut brown nets in the gap between two mountains. Underfoot a river of clouds parts to show the floor of a great city in abandoned kitchens and roof beams. A catcher lifts something out with tongs.'},
   [port(3)]:{name:ports[3],links:[],desc:'The palace is made entirely of trees which have died standing up. Their silver veins extend into a most unquiet sky. There is a bed against each trunk.'},
-  [town]:{name:'The Wandering Wood',links:[],desc:'Six crowns of impossible age bound together with living roots. At the point where they meet stands the dinner table. Far below, the ground slides past the holes in the wicker.'},
+  [town]:{name:'The Wandering Wood',links:[],desc:c=>settled(c.f)===6?'A hard white rope slides through a pulley at the centre of the wicker floor. Each knot is a house.':'Six crowns of impossible age bound together with living roots. At the point where they meet stands the dinner table. Far below, the ground slides past the holes in the wicker.'},
 }
 export const items={
   plateauPitch:{name:'Sky pitch',tags:'fuel resin oil amber',value:4,desc:'A bead of fuel. Burn one in the air for three lift once per flight.'},

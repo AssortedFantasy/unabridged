@@ -1,3 +1,4 @@
+import {loom,loomLoad,loomNote,unload} from './crag/loom.mjs'
 import {flock,flockNote} from './crag/herd.mjs'
 // crag off high via cragHut. crag:first (summit), crag:home (round trip),
 // crag:gate / crag:well / crag:spring (water settlement), crag:school,
@@ -104,7 +105,7 @@ const eta = c => 3-(c.hour+c.f.shift)%3
 const signed = n => n>0?'+'+n:String(n)
 const level = c => c.f.path.length
 const allFixed = (f,n) => Array.from({length:n},(_,i)=>f.lines[i]).every(Boolean)
-const load = f => f.food+f.iron+Number(f.mail)
+const load = f => f.food+f.iron+Number(f.mail)+loomLoad(f)
 const cached=(f,h)=>['food','iron'].map(k=>f.cache[k+h]?f.cache[k+h]+' '+(k==='food'?'supper':'iron')+(f.cache[k+h]===1?'':'s'):'').filter(Boolean).join(', ')
 const stock=f=>Array.from({length:7},(_,i)=>cached(f,i+1)?(i+1)+' · '+cached(f,i+1):'').filter(Boolean).join(' / ')
 const drag = f => Math.max(0,Math.ceil((load(f)-5)/3))
@@ -128,11 +129,13 @@ const plack = {
   7:'WEEK, O., captain. Dented in the middle. You turn it over. “We voted three to none. Fed up of being given orders by men with all their toes. If found send back pay to the Horse. Look after my dog.”',
 }
 function reset(f) {
+  f.woven=f.web=false
+  if(f.lash)f.lash=[]
   f.doeRide=false;f.sled=null;f.dogTea=false;f.dogRations=false
   Object.assign(f,{energy:{you:5,sef:5,vel:5,pip:5},injury:[],path:[],fall:null,style:'free',lead:'you',top:false,mail:false})
 }
 function pack(f) {
-  return f.food+' suppers · '+f.iron+' irons'+(f.mail?' · postbag':'')+' · load '+load(f)+'/12 (difficulty '+signed(drag(f))+')'
+  return f.food+' suppers · '+f.iron+' irons'+(f.mail?' · postbag':'')+(f.web?' · net set':'')+(f.lash?.length?' · loom +'+loomLoad(f):'')+' · load '+load(f)+'/12 (difficulty '+signed(drag(f))+')'
 }
 function plan(f) {
   return f.goal==='race'?'24h race':f.goal==='map'?'Bearings '+f.bearings.length+'/8':'Nameplates '+f.plates.length+'/3'
@@ -180,6 +183,7 @@ function home(c,bail) {
 // and any changes to travel time from the rest of the world.
 function finish(c,a,previous) {
   const f=c.f
+  if (c.at==='crag4') unload(c) // includes a sled returning from the Acre
   if (c.at!=='cragHut' || f.goal!=='race' || !a.id.startsWith('crag:down') || !previous.flags.crag.top) return
   const over=c.hour-f.start-24
   if (over>0) return c.log('The last grain of sand fell '+over+'h ago. Vel’s neighbours have been keeping your soup hot.')
@@ -193,13 +197,15 @@ function arrive(c,i,down,route,when=c.hour) {
   f.style='free'
   if (level(c)===0) return home(c,false)
   c.move('crag'+level(c))
+  if (level(c)===4) unload(c) // even when following ropes straight through
   if (level(c)===8) {
     f.top=true
     if(f.letter&&!f.kin)c.log('A dry envelope is waiting under a stone at the well. This time carry Eda’s letter down on foot to Broom Hut.')
     if (c.mark('first','Reached the bottom of the highest well')) {
       c.xp('wild',3)
       c.log('A bucket shoots up past your face. It hits the sky with the noise that rings the length of Mount Tod. A very small girl peers down the shaft at you. “Mother,” she shouts. “There’s people in our well!”\n\nYou put a hand through the circle of bricks and your blood goes the other way. Above the cloud is another country. Every drop coming through this well leaves a little stone behind. You’ve spent all this time climbing a stalactite.')
-    } else c.log('A crowd of faces at the rim. Someone tosses you an apple and it comes to rest in the middle of the air.')
+    } else if(f.end==='spring')c.log('No one at the rim. The wind through the hole in a broken roof tile makes a noise like a cat asking to be let in.')
+    else c.log('A crowd of faces at the rim. Someone tosses you an apple and it comes to rest in the middle of the air.')
   }
   if (!down && f.lines[i] && f.lines[i]!==route+1) c.log('You can take the other line down on the fixed rope.')
 }
@@ -291,6 +297,9 @@ function climbs(c,add) {
           arrive(c,i,down,j)
         } else if (fix) {
           c.log('The iron bends into a fishhook and holds. You all get back to the ledge. The iron stays where it is.')
+        } else if (f.web) {
+          f.web=false
+          c.log('The new net sags almost to the next ledge. '+(k==='you'?'You land':names(k)+' lands')+' gently on a ladder of knots. It takes a knife to get you all free. The net is spent.')
         } else {
           f.fall={key:k,tension:Math.min(6,1+need-roll+weight),terrain:t}
           c.log(k==='you'?'First you lose the wall. Then you lose the air out of your lungs. There is a jerk and the two halves of the cliff close round you like a book.':roster[k].slip)
@@ -418,6 +427,7 @@ function ledge(c,add) {
     friend(c,'pip'); c.mark('spawn','Found the glass nursery')
   })
   if (h===8) crown(c,add)
+  loom(c,add,h,load(f))
 }
 const settlements = {
   well:['Set the white plug','A full well for the village. The lake will shrink and the ice routes get harder. Collect cloth at the well.',
@@ -436,7 +446,8 @@ function crown(c,add) {
   if (!f.council) return
   if (f.team.includes('sef') && f.clue && !f.letter) add('boots','Hand over the little boots',{},()=>{
     f.letter=true
-    c.log('Eda turns them over and over in her hands. “You’ve had these all this time?” Sef nods. “You owe me six years’ rent on those boots.” She opens her arms and he goes into them like a little boy.\n\nThe little girl in the square is her daughter, Joan. Eda’s been taking her halfway down the mountain on fine days to see where her uncle lives. She’ll send a letter down the old way. “You’ll have to go home for it. Don’t you dare go out on the kite.”')
+    if(f.end==='spring')c.log('As you hold the boots over the dark shaft, a voice from a tent made of sailcloth calls out, “Don’t you dare.” Eda lifts the flap. “First you lose me, Sef. Now you’re going to lose my boots.” He goes down on his knees to help her put them on.\n\nHer daughter Joan laces up the other one. They’ve stayed behind to mind the last of the furniture. Eda asks you to carry a letter down on foot. “If you take the kite it’ll blow away.”')
+    else c.log('Eda turns them over and over in her hands. “You’ve had these all this time?” Sef nods. “You owe me six years’ rent on those boots.” She opens her arms and he goes into them like a little boy.\n\nThe little girl in the square is her daughter, Joan. Eda’s been taking her halfway down the mountain on fine days to see where her uncle lives. She’ll send a letter down the old way. “You’ll have to go home for it. Don’t you dare go out on the kite.”')
     friend(c,'sef')
   })
   if (!f.end) for (const [id,[label,hint,story]] of Object.entries(settlements)) {
@@ -468,7 +479,10 @@ function hut(c,add) {
         f.team.splice(f.team.indexOf(k),1)
         c.log(r.name+' takes a turn minding the hut.')
       } else {
-        f.team.push(k); c.log(r.intro)
+        f.team.push(k)
+        if(k==='sef'&&f.letter)c.log('Sef is ready at the door with a pair of new boots on a string. “She sent measurements. These are for Joan.”')
+        else if(k==='pip'&&f.spawn)c.log('Pip shuts the lid of a tiny silver watch. “In another minute we’d have had to call it tomorrow.”')
+        else c.log(r.intro)
       }
     })
   }
@@ -521,7 +535,7 @@ export default {
     if (!on(c)) return
     if (f.fall) return names(f.fall.key)+' hanging free · tension '+f.fall.tension+'. Match tension to haul safely.\n\n'+status(f)+'\n'+pack(f)
     const w=weather(c)
-    return 'Ledge '+level(c)+'/8 · '+(c.hour-f.start)+'h'+(f.goal?' · '+plan(f):'')+' · '+styles[f.style][0]+'\n'+status(f)+'\n'+pack(f)+'\n\n'+w[0].toUpperCase()+' · rock '+signed(w[1])+' · air '+signed(w[2])+' · ice '+signed(w[3])+'. '+w[4]+' Next: '+weather(c,eta(c))[0]+' in '+eta(c)+'h, then '+weather(c,eta(c)+3)[0]+'.'+(f.end?'\n'+settlements[f.end][1]:'')
+    return 'Ledge '+level(c)+'/8 · '+(c.hour-f.start)+'h'+(f.goal?' · '+plan(f):'')+' · '+styles[f.style][0]+'\n'+status(f)+'\n'+pack(f)+'\n\n'+w[0].toUpperCase()+' · rock '+signed(w[1])+' · air '+signed(w[2])+' · ice '+signed(w[3])+'. '+w[4]+' Next: '+weather(c,eta(c))[0]+' in '+eta(c)+'h, then '+weather(c,eta(c)+3)[0]+'.'+(f.end?'\n'+settlements[f.end][1]:'')+(f.loom&&!f.mill?'\n'+loomNote(f):'')
   },
   journal(c){
     const f=c.f
@@ -531,7 +545,7 @@ export default {
       f.goal?'Broom Hut, Windward Steps. '+goals[f.goal][1]+' '+plan(f)+'.':
       f.council && !f.end?'Atop Mount Tod, decide the water rights. To share the water, help all three partners and bring two irons.':
       f.end && !c.done('crag:home')?'Return from Mount Tod on foot for the Tod braid.':''
-    return [task,dogNote(c),flockNote(c),note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
+    return [task,dogNote(c),flockNote(c),loomNote(f),note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
   },
   actions(c,add){
     if(dogActions(c,add))return
@@ -568,6 +582,7 @@ export default {
     {name:'Slow last pitch misses by an hour',steps:[tour,run('jobrace out upthrough'),fixed.slice(1),'rest',run('stanceslow down0')],check:c=>c.hour-c.f.start===25&&!c.done('crag:race')&&c.at==='cragHut'&&c.f.goal==='race'},
     {name:'Meet Eda and share the source',steps:[tour,run('hirevel hiresef jobrace out uprope uprope sample uprope uprope uprope nest uprope spawn uprope uprope boots gate linen'),fixed,'go:high','go:pass','go:market','go:quay','crag:fish','go:market','crag:sell'],check:c=>c.f.end==='gate'&&c.done('crag:kin')&&c.done('crag:race')&&c.has('cloth',3)&&c.has('fish',2)},
     {name:'Return the patrol tags and drain the well',steps:[tour,run('jobrescue out uprope plate uprope uprope uprope uprope uprope uprope plate uprope spring'),fixed],check:c=>c.has('cragBook')&&c.done('crag:spring')},
+    {name:'Relay the loom through a kite retreat',steps:[tour,run('hirevel hiresef out upthrough spring dismantle lash1 downrope secure1 kite dropiron dropiron dropiron out upthrough lash0 lash2 downrope stashfood stashfood stashfood lash1 downthrough out uprope uprope uprope uprope mill weave up1 uprope up0')],check:c=>c.done('crag:mill')&&c.at==='crag6'&&c.f.woven&&!c.f.web&&!c.f.fall&&!c.f.lash.length},
     {name:'The village looms',steps:[tour,run('out'),Array(8).fill('crag:uprope'),run('well linen kite')],check:c=>c.done('crag:well')&&c.has('cloth',3)&&!c.f.active},
     {name:'Fall in sleet',steps:[approach,run('hirevel hirepip out up0 up1 dump liftpip kite')],check:c=>!c.f.active&&c.at==='cragHut'},
     {name:'Unprotected retreat',steps:[approach,run('hirevel hirepip out up0 up1 swing splint cold stancehaul down1')],check:c=>!c.f.active&&c.at==='cragHut'},

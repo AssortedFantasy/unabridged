@@ -9,12 +9,15 @@ const kitchen=[mirror,w('pagehearth'),stoke,stoke,stoke,w('pagestars starred sen
 const keeper=[kitchen,w('pagehearth'),stoke,stoke,stoke,w('pageice loadgrub loadgrub inviteoss toGarden crop toTower keeper wick woman nurse toCamp')]
 const station=[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')]
 const tagged=[dock,w('pantry pageice loadgrub loadblocks toYard bone rope leave')]
+const parish=[dock,w('pantry pagecrew seenoll talk sleep pageice invitebell pack12 toYard toGulf throw pull pull give hold give pull give pull lung belfry')]
 const pier=[dock,w('light leave pier')]
 const deep=[pier,w('lower floodW coastM floodM wire winch lower floodM coastE floodM coastW core brake coastE coastE nest winch')]
 const birds=[deep,w('lower coastE coastE floodE coastE floodM coastM hatch wind trainfloat trainknife trainrag brake climbM coastE coastW brake haul floodW climbW climbM coastW coastW coastW land')]
 const garden=[birds,w('atlas isle0 plot1 plantb plot2 plantc green isle1 plot0 plantm green isle2 plot5 plantm green')]
 const picture=[pier,w('lower floodW coastM floodM wire winch west coastW trace coastE coastE coastE ink floodM climbE develop climbW climbW coastW land stairs back pagetable picture')]
 export const tests=[
+  {name:'A name down the pipe',steps:[parish,w('ringnoll breath barrel')],check:c=>!c.f.crew.noll.still&&c.f.restored===1&&c.f.warmth===16&&c.done('winter:belfry')},
+  {name:'Heat from the parish',steps:[parish,w('pipe rope')],check:c=>c.at==='winterCamp'&&c.f.nextBreath>c.f.watch&&c.f.heat>=8},
   {name:'A ship before she sailed',steps:[picture,w('printcrew')],check:c=>c.has('winterProof')&&c.f.crew.noll.trust===1},
   {name:'The moving floor',steps:[picture,w('printsea')],check:c=>c.f.cross&&c.f.lane},
   {name:'An engraved hub',steps:[picture,w('printburn pageyard gear pageice loadgrub loadgrub toYard dogs kennel')],check:c=>c.f.auto&&c.f.copper},

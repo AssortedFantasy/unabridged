@@ -13,7 +13,8 @@ export function down(c,i,forced=false){
   const f=c.f
   const danger=f.fire[i]>0
   if(forced){
-    const dmg=Math.max(0,(danger?6:3)-c.trait('guard')-c.trait('fire'))
+    const dmg=Math.max(0,(danger?6-Number(inSky(f,2)):3)-c.trait('guard')-c.trait('fire'))
+    if(f.course)c.log('The judge drops her flag. A forced landing ends the race.')
     c.hurt(dmg)
     c.log('The needles turn edge on and let you fall. '+(dmg?'Lost '+dmg+' health.':'You land on your feet.'))
   }else c.log('You lean on the long tiller root until the world comes to meet it.')
@@ -25,6 +26,7 @@ export function down(c,i,forced=false){
     f.breaks=f.breaks.filter(x=>x!==i)
     c.log('The '+species[f.kind]+' roots at '+site(i)+'. The grove can fly again.')
   }
+  if(f.land[i]===5||wingAt(f,i)===2)f.jug=2
   c.move(ground(i));unique(f.visited,i)
   if(f.course&&!forced)finishCourse(c,i)
   leave(c)
@@ -98,25 +100,30 @@ export function arrival(c,d,i){
     if(f.dispatch.length===3){c.mark('relay','Served all three outlying harbours');f.relay=true}
   }
 }
-function leg(c,d,j,cost,bonus){
+// A bird-assisted crossing is free but still goes through the ring and
+// catches a thermal. Only a timed leg advances the wind and spends a flare.
+function leg(c,d,j,cost,bonus,birds=false){
   const f=c.f
   const i=f.pos
   if(f.bird&&!f.turned&&f.kind!==0&&d!==wind(f)&&d!==(wind(f)+2)%4)f.turned=true
   f.power=Math.min(18,f.power-cost+bonus)
-  if(f.freight)f.freight.left--
-  if(f.course){
-    f.course.moves++;f.course.lit=false
-    if(bonus)f.course.fires++
+  if(!birds){
+    if(f.freight)f.freight.left--
+    if(f.course){f.course.moves++;f.course.lit=false}
   }
   if(bonus){
+    if(f.course)f.course.fires++
     unique(f.drawn,j)
     c.log('The roots curl tight as fists in the heat. +'+bonus+' lift.')
     if(f.kind===1&&!f.cupped){f.cupped=true;c.give('plateauPitch');c.log('Under the boiling water in the cups you find a bead of sky pitch.')}
     if(!f.triedFire){f.triedFire=true;c.xp('wild',2)}
   }
-  pulse(c)
+  if(!birds)pulse(c)
   if(j<0){
-    if(f.course)f.course=null
+    if(f.course){
+      c.log('A red flag on the last gate. You have flown out of the race.')
+      f.course=null
+    }
     c.log('The last strut clears the rim. A man goes past you on the return wind, trailing a white handkerchief.')
     arrival(c,d,i);return
   }
@@ -140,13 +147,14 @@ export function fly(c,add){
   for(let d=0;d<4;d++){
     const j=neighbor(i,d),cost=force(f,d),bonus=boost(f,j),left=Math.min(18,f.power-cost+bonus)
     const to=j<0?ports[d]:site(j)
-    const warning=left===0&&j>=0?'Forced landing. '+(tide(f)[j]?'6':'3')+' damage before protection.':''
-    add('fly'+arrows[d],directions[d]+' · '+to,{group:'Fly one watch',disabled:cost>f.power?'Need '+cost+' lift to steer.':'',
-      hint:'Spend '+cost+(bonus?', gain '+bonus+' from fire':'')+'. '+(warning||(j<0?'Safe mooring.':left+' lift left.'+(above(f,1)===j&&flightReady(f)?' Meet the Wood.':'')))},()=>leg(c,d,j,cost,bonus))
+    const warning=left===0&&j>=0?'Forced landing. '+(tide(f)[j]?6-Number(inSky(f,2)):3)+' damage before gear.':''
+    const outcome=cost>f.power?'':warning?' · forced landing':j<0&&f.course?' · leave race':' · '+left+' lift left'
+    add('fly'+arrows[d],directions[d]+' · '+to+outcome,{group:'Fly one watch',disabled:cost>f.power?'Need '+cost+' lift to steer.':'',
+      hint:'Spend '+cost+(bonus?', gain '+bonus+' from fire':'')+'. '+(warning||(j<0?'Safe mooring.':above(f,1)===j&&flightReady(f)&&!f.course&&!f.freight?'Meet the Wood.':''))},()=>leg(c,d,j,cost,bonus))
   }
   add('land','Set down at '+letters[i],{group:'Fly one watch',hours:0,disabled:f.fire[i]?'Fire below.':'',hint:f.land[i]===5||wingAt(f,i)>=0?'Leave the tree on a mooring.':'Replace this grove or break with a '+species[f.kind]+'.'},()=>down(c,i))
   if(f.power>1)add('circle','Circle above '+letters[i],{group:'Fly one watch',hint:'Spend 1 lift to advance one watch.'},()=>{
-    f.power--;if(f.freight)f.freight.left--;if(f.course)f.course.moves++
+    f.power--;if(f.freight)f.freight.left--;if(f.course){f.course.moves++;f.course.lit=false}
     pulse(c);c.log('The wind changes in the high branches. '+f.power+' lift.')
   })
   if(f.course&&f.course.matches>0&&!f.course.lit){
@@ -162,8 +170,9 @@ export function fly(c,add){
   if(!f.flared)add('flare','Burn a bead of pitch',{group,cost:{plateauPitch:1},hours:0,hint:'+3 lift once per flight, up to 18.'},()=>{
     f.flared=true;f.power=Math.min(18,f.power+3);c.log('Three quick kicks, like a foal. '+f.power+' lift.')
   })
-  if(!f.poured&&(f.kind===1||inSky(f,2)||f.rill)&&f.fire.some(Boolean))add('pour','Spill rain along the row',{group,hours:0,hint:'Douse all fires east and west of you, including this square. Once per flight.'},()=>{
-    for(let j=i-i%4;j<i-i%4+4;j++)if(f.fire[j]){f.fire[j]=0;unique(f.breaks,j)}
+  const row=i-i%4
+  if(!f.poured&&(f.kind===1||inSky(f,2)||f.rill)&&f.fire.slice(row,row+4).some(Boolean))add('pour','Spill rain along the row',{group,hours:0,hint:'Douse all fires east and west of you, including this square. Once per flight.'},()=>{
+    for(let j=row;j<row+4;j++)if(f.fire[j]){f.fire[j]=0;unique(f.breaks,j)}
     f.poured=true;c.log('A shadow runs right across the Table. At its heels come the white egrets.')
   })
   if(!f.called&&(f.bellows||c.state.bag.kiteBell||inSky(f,5)))add('up','Ring for a rising wind',{group,hours:0,hint:'Once per flight. +2 lift, up to 18.'},()=>{
@@ -176,8 +185,10 @@ export function fly(c,add){
     })
   }
   if(inSky(f,4)&&!f.feather){
-    add('slip','Follow Dapple’s flight of birds',{group,hours:0,hint:'Shift one square with the wind without time or lift. Once per flight.',disabled:neighbor(i,wind(f))<0?'Beyond the edge.':''},()=>{
-      f.pos=neighbor(i,wind(f));f.feather=true;c.log('Thousands of feet take your tree up and set it down again.')
+    const d=wind(f),j=neighbor(i,d)
+    add('slip','Follow Dapple’s birds'+(j<0?'':' to '+letters[j]),{group,hours:0,hint:'Shift one square with the wind without time or lift. Once per flight.',disabled:j<0?'Beyond the edge.':''},()=>{
+      f.feather=true;c.log('Thousands of feet take your tree up and set it down again.')
+      leg(c,d,j,0,boost(f,j),true)
     })
   }
   add('map','Read the wind chart',{group,hours:0},()=>legend(c))
@@ -208,7 +219,7 @@ function finishCourse(c,i){
   c.give('coin',prize);c.xp('wild',2)
   if(!prior||prior>x.moves)f.records[x.race]=x.moves
   c.log('The little girl with the white flag jumps up and down in a storm of needles. '+prize+' coin. Best run '+f.records[x.race]+' legs.')
-  if(Object.keys(f.records).length===3){c.mark('racer','Flew the dragon’s teeth in a living tree');f.bellows=true;c.log('The judges let you keep the starting horn. Ring it for two lift once per flight.')}
+  if(!f.bellows&&Object.keys(f.records).length===3){c.mark('racer','Flew the dragon’s teeth in a living tree');f.bellows=true;c.log('The judges let you keep the starting horn. Ring it for two lift once per flight.')}
 }
 export function races(c,add){
   const f=c.f

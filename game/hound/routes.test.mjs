@@ -9,6 +9,10 @@ const three=[meet,on('layinn laygreen'),guests(0),on('clear'),loop,guests(1),on(
 const four=[three,on('clear'),loop,guests(4),guests(5)]
 const final=[four,guests(6),on('clear layinn laygreen layfen laymarket'),guests(3)]
 const begin=on('out warrant begin')
+const abandoned=[three,begin,'rest','rest','rest',on('talk king'),'go:green','go:market','go:pass','go:ruin',
+  on('board clear laywoods flip laypass layruin layinn')]
+const noVolunteers=[meet,on('layinn laygreen'),guests(0,2),on('clear'),loop,guests(1,2),on('clear laywoods laygreen'),guests(2,2)]
+const roadTown=[noVolunteers,on('clear'),loop,guests(4,2),guests(5,2),guests(6,2),on('clear layinn laygreen layfen laymarket'),guests(3,2)]
 export default [
  {name:'sightseeing',steps:[meet,loop,on('ride')],check:c=>c.f.scent.length===5&&c.done('hound:knot')},
  {name:'Reversing a paid circuit cannot refill the gates',steps:[four,guests(6),on('ride board reverse ride')],
@@ -26,6 +30,20 @@ export default [
    }},
  {name:'A missed position shows wounded in the march',steps:[three,begin,'rest','rest'],
    check:c=>c.f.harm===1&&report(c).includes('Hartwood · wounded')},
+ {name:'A torn litter road',steps:[abandoned,'hound:flip'],check:c=>{
+   let reason
+   train(c,(id,_,options)=>{if(id==='litter')reason=options.disabled})
+   return reason?.includes('gap')&&c.f.harm===3
+ }},
+ {name:'Three stretchers after the pension',steps:[abandoned,'hound:litter'],
+   check:c=>c.at==='inn'&&c.done('hound:wagon')&&c.done('hound:stretcher')&&!c.done('hound:escorts')&&!c.f.harm&&c.f.scent.length===0},
+ {name:'The Yearwood can bring all six home in one wagon',steps:[roadTown,begin,'rest','rest','rest',on('talk trees'),
+   'go:green','go:vine','go:free','go:court','go:free','go:quay','go:market','go:pass','go:ruin',
+   on('board clear laypass flip layruin layquay laywoods layvine laycourt layinn litter')],
+   check:c=>c.at==='inn'&&c.done('hound:roll')&&c.done('hound:escorts')&&!c.f.harm},
+ {name:'Sail waits for the last stretcher after the warrant',steps:[noVolunteers,abandoned.slice(1),'hound:litter',
+   'go:green','go:vine','hound:mend0','go:free','go:court','hound:mend1','go:free','go:quay','hound:mend2'],
+   check:c=>c.done('hound:king')&&c.done('hound:escorts')&&c.done('hound:stretcher')&&!c.f.harm},
  {name:'The Crown can wait for the last stretcher',steps:[three,begin,'rest','rest','rest',on('talk king'),
    'go:green','go:woods','hound:mend3','go:green','go:market','go:pass','hound:mend4','go:ruin','hound:mend5'],
    check:c=>c.done('hound:king')&&c.done('hound:stretcher')&&!c.f.harm&&!report(c).includes('wounded')},

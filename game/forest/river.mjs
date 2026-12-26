@@ -90,7 +90,7 @@ export function riverScene(c,i){
   const scene=[gauge(f)]
   if(i)scene.push(stage[f.shells[i]]+' · snails '+f.shells[i]+'/4. '+[
     '',
-    'A miller with flour in his eyebrows says the cap over Bell is hard enough to blunt an axe.',
+    f.open?'A miller with flour in his eyebrows has a basket of yellow fruit from Bell in his lap. He is peeling each one in a single strip.':'A miller with flour in his eyebrows says the cap over Bell is hard enough to blunt an axe.',
     '“I get off at Fan,” says a small boy in a hammock. “If the water’s running. Otherwise I’m asleep.”',
     f.open?'A few white fragments still spin in the open shaft. “Watch the currents,” Iri says. “Two streams will take you straight through to the other side. If you lose your way, read the chart.”':'A woman in red trousers crouches on a great white lid, with a wooden mallet between her knees. “I’m Iri. Did you get the note? I need Skiff up here.”',
     f.ink?'The frogs have cleared a path down to the little pump.':'Behind the frogs, something shines in the black water.',
@@ -157,7 +157,7 @@ export function riverActions(c,add,i){
   })
   for(const [k,j] of (forks[i]||[]).entries()){
     const n=split[i][k], safe=f.choir||c.has('rope')||c.trait('speed')||c.state.bag.wildsTrace
-    if(n)go('up'+j,'Ride a surge to '+names[j]+' · '+n+' streams',{hint:'Advances snail beds. Skiff '+crossing(f,course(f))+'.'},()=>flood(c,j))
+    if(n)go('up'+j,'Ride a surge to '+names[j]+' · '+n+(n===1?' stream':' streams'),{hint:'Advances snail beds. Skiff '+crossing(f,course(f))+'.'},()=>flood(c,j))
     else go('up'+j,'Climb the dry slide to '+names[j],{hours:2,hint:safe?'Safe ascent. No surge.':'Lose 2 health without rope or Speed. No surge.'},()=>{
       c.move(port(j))
       if(!safe)c.hurt(2)

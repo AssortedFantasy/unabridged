@@ -1,4 +1,4 @@
-import {roads,people,gifts,signs} from './roads.mjs'
+import {roads,people,gifts,signs,meeting} from './roads.mjs'
 import {precedents,voices} from './voices.mjs'
 const house='The walking inn'
 const idAt=(r,p)=>r.stops.find(s=>s.id===p)
@@ -6,17 +6,21 @@ const word=(r,p)=>p===-1?'the far bank':p===0?'the near bank':idAt(r,p).name
 const powers=r=>[...r.aboard,r.guide].filter(Boolean).map(x=>people[x][2])
 const knows=(r,x)=>powers(r).includes(x)
 const used=r=>r.aboard.reduce((n,x)=>n+people[x][1],0)
-const waiting=(c,r,s)=>s?.who&&!c.f.saved[s.who]&&!r.aboard.includes(s.who)
+const waiting=(c,r,s)=>s?.who&&(!c.f.saved[s.who]||r.reunion===s.who)&&!r.aboard.includes(s.who)
 const show=(r,p)=>word(r,p)+' ('+p+')'
 const proof=c=>Object.keys(c.f.proofs).length
 const nameOf=id=>people[id][0]
+const amount=(n,noun)=>n+' '+noun+(Math.abs(n)===1?'':'s')
+const seatCost=k=>amount(people[k][1],'seat')
 const intact=r=>r.axle>0&&r.food>=0
-export function open(c,index){
+// A neighbour on the long street can hire the whole inn for another
+// crossing. Their friend waits at the original stop. Both stay saved.
+export function open(c,index,guest=''){
  const f=c.f,road=roads[index],voice=f.voice||'way',precedent=precedents(c)[voice]||precedents(c).way
  f.menu=''
  const r=f.walk={
    index,voice,ink:2+Number(precedent.n>=3),title:precedent.title,
-   guide:f.guide||'',now:0,cut:[...road.order],left:road.stops.map(s=>s.id),stops:road.stops.map(s=>({...s})),
+   guide:guest||f.guide||'',reunion:guest?people[guest][3]:'',now:0,cut:[...road.order],left:road.stops.map(s=>s.id),stops:road.stops.map(s=>({...s})),
    gone:[],aboard:[],axle:3,food:3,seats:4,turn:0,proof:false,brake:false,held:false
  }
  if(knows(r,'bread'))r.food+=2
@@ -25,23 +29,33 @@ export function open(c,index){
  if(f.kept==='you')r.ink++
  if(f.kept==='them')r.food++
  c.log(road.prose+'\n\nYou set your feet against the bar under the counter. The Fox and Firkin draws up one enormous leg and waits for you to say where.')
+ if(guest)c.log(nameOf(guest)+' climbs up on the roof with half a ticket. Somewhere ahead on this road, '+nameOf(r.reunion)+' is holding the other half.')
 }
-const giftsLine=r=>[...r.aboard,r.guide].filter(Boolean).map(id=>nameOf(id)+' · '+gifts[people[id][2]]).join('\n')
+const giftsLine=r=>[...r.aboard,r.guide].filter(Boolean).map(id=>nameOf(id)+' · '+(r.guide===id?'guide':seatCost(id))+' · '+gifts[people[id][2]]).join('\n')
+function waitingLine(r,s){
+ const [, ,gift,mate]=people[s.who]
+ return ' · '+nameOf(s.who)+(r.detail?' · '+seatCost(s.who)+' · '+gifts[gift]+' · with '+nameOf(mate):'')
+}
 export function passage(c){
  const r=c.f.walk,spot=idAt(r,r.now),who=waiting(c,r,spot)
- const lines=[roads[r.index].title+' · '+word(r,r.now)+' · '+r.axle+' spokes · '+r.food+' meals · seats '+used(r)+'/'+r.seats+' · '+r.ink+' ink.']
- if(who)lines.push(people[spot.who][4])
+ const here=r.gap?'the gap at '+word(r,r.gap):word(r,r.now)
+ const lines=[roads[r.index].title+' · '+here+' · '+amount(r.axle,'spoke')+' · '+amount(r.food,'meal')+' · seats '+used(r)+'/'+r.seats+' · '+r.ink+' ink.']
+ if(who)lines.push(spot.who===r.reunion?'A familiar face at the stop. '+nameOf(r.reunion)+' holds half a ticket up to the window.':people[spot.who][4])
+ if(r.reunion&&!r.aboard.includes(r.reunion)&&!waitingFor(r,r.reunion))lines.push('You missed '+nameOf(r.reunion)+'. Both friends keep their home. You can try again.')
  if(r.aboard.length||r.guide)lines.push(r.detail?giftsLine(r):'Riding · '+r.aboard.map(nameOf).concat(r.guide?[nameOf(r.guide)+' (guide)']:[]).join(', '))
  if(!r.turn&&r.index===0)lines.push('Each stride lands before the King cuts the marked street out of the road. Land on the cut and you break two spokes. A leap skips a street for one meal. Take people aboard before moving on.')
  if(r.left.length)lines.push('Ahead · '+r.left.map(p=>{
   const s=idAt(r,p),w=waiting(c,r,s)
-  return p+' '+s.name+(s.sign==='-'?'':' ['+signs[s.sign]+']')+(w?' · '+people[s.who][0]:'')
+  return p+' '+s.name+(s.sign==='-'?'':' ['+signs[s.sign]+']')+(w?waitingLine(r,s):'')
  }).join(r.detail?'\n':' → '))
  else lines.push('The far bank is one stride away.')
- const soon=r.cut.slice(0,knows(r,'lamp')?5:3).map(p=>show(r,p)+(r.left.includes(p)?'':' behind'))
+ const soon=r.cut.slice(0,knows(r,'lamp')?5:3).map(p=>show(r,p)+(r.left.includes(p)?'':p===r.now?' here':' behind'))
  if(soon.length)lines.push('Cut next · '+soon.join(' → ')+'.')
  if(r.proof)lines.push('A piece of the true page lies under the till.')
  return lines.join('\n\n')
+}
+function waitingFor(r,k){
+ return idAt(r,r.now)?.who===k||r.left.some(p=>idAt(r,p).who===k)
 }
 function board(c,add,s,remote=false){
  const r=c.f.walk
@@ -49,14 +63,14 @@ function board(c,add,s,remote=false){
  const [name,n,gift,pair,,line]=people[s.who]
  const seats=r.seats-used(r),mate=people[pair][0]
  add((remote?'reach':'seat')+s.who,(remote?'Reach ahead for ':'Give a seat to ')+name,{group:remote?'What lives will live':'Someone at the door',hours:0,
-    disabled:n>seats?'Needs '+n+' free seats':'',hint:n+' seats. '+gifts[gift]+'. Wants to cross with '+mate+'.'+(remote?' Costs 1 ink.':'')},()=>{
+    disabled:n>seats?'Needs '+amount(n,'free seat'):'',hint:seatCost(s.who)+'. '+gifts[gift]+'. Wants to cross with '+mate+'.'+(remote?' Costs 1 ink.':'')},()=>{
     if(remote)r.ink--
     r.aboard.push(s.who)
     if(gift==='bread')r.food+=2
     if(gift==='saw')r.axle+=2
     if(gift==='ink')r.ink++
     c.log(line)
-    if(r.aboard.includes(pair)||r.guide===pair)c.log(mate+' moves up to make room. For a long while the two sit close together without looking at each other.')
+    if(r.aboard.includes(pair)||r.guide===pair)c.log(meeting(c,s.who,pair))
  })
 }
 function fail(c,reason){
@@ -66,15 +80,19 @@ function fail(c,reason){
 }
 function finish(c){
  const f=c.f,r=f.walk,i=r.index,newproof=r.proof&&!f.proofs[i],peopleCount=r.aboard.length
+ const arrivals=r.aboard.filter(k=>!f.saved[k])
  if(!peopleCount&&!r.proof&&!f.roads[i])return fail(c,'You have crossed with nothing and nobody aboard.')
  const first=!f.roads[i]
  f.roads[i]=1
  if(r.proof)f.proofs[i]=true
- for(const k of r.aboard)f.saved[k]=i+1
- const welcome=r.aboard.length?r.aboard.map(nameOf).join(', ')+' come down the steps.':'The inn kneels down, tired and empty.'
- c.log(roads[i].arrival+'\n\n'+welcome+' '+(r.proof?'One word on the true page reads “'+['There','is','room','for','you','too'][i]+'”.':'The Court keeps the missing word.'))
+ for(const k of arrivals)f.saved[k]=i+1
+ const welcome=peopleCount?r.aboard.map(nameOf).join(', ')+(peopleCount===1&&r.aboard[0]!=='tub'?' comes':' come')+' down the steps.':'The inn kneels down, tired and empty.'
+ const text=['There','is','room','for','you','too'][i]
+ const word=newproof?'One word on the true page reads “'+text+'”.':f.proofs[i]?'The word “'+text+'” is safe on the true page.':'The Court keeps the missing word.'
+ c.log(roads[i].arrival+'\n\n'+welcome+' '+word)
  if(newproof)c.give('lastLetter')
- if(peopleCount)c.give('coin',peopleCount*3)
+ if(arrivals.length)c.give('coin',arrivals.length*3)
+ if(r.reunion&&!r.aboard.includes(r.reunion))c.log('The two pieces of the ticket go back in two separate pockets. The old address is still good.')
  if(first){c.mark('road'+i,roads[i].title);c.xp('heart',3)}
  for(const k of r.aboard){
    const paired=people[k][3]
@@ -114,7 +132,7 @@ function effects(c,r,d,mode){
  return e
 }
 function cost(e){
- return ['axle','food','ink'].filter(k=>e[k]).map(k=>(e[k]>0?'+':'')+e[k]+' '+({axle:'spokes',food:'meals',ink:'ink'})[k]).concat(e.proof?['save the word']:[]).join(' · ')
+ return ['axle','food','ink'].filter(k=>e[k]).map(k=>(e[k]>0?'+':'')+(k==='ink'?e[k]+' ink':amount(e[k],k==='axle'?'spoke':'meal'))).join(' · ')
 }
 function step(c,r,d,mode){
  const e=effects(c,r,d,mode)
@@ -126,7 +144,7 @@ function step(c,r,d,mode){
    else r.food--
  }else{
    if(d===-1)return finish(c)
-   r.now=d
+   r.now=d;r.gap=0
    r.left.splice(0,r.left.indexOf(d)+1)
  }
  if(!intact(r))return fail(c,r.food<0?'Everyone is too hungry to go on.':'The last spoke splits.')
@@ -134,7 +152,7 @@ function step(c,r,d,mode){
  if(mode!=='song'&&r.cut.length){
   const p=r.cut.shift()
   if(p===r.now){
-    r.now=0
+    r.now=0;r.gap=p
     r.gone.push(p)
     line+=' The road is gone under your feet. You break two spokes coming down. Nobody can board at a vanished stop.'
   }else if(r.left.includes(p)){
@@ -151,8 +169,8 @@ function offer(c,r,add,n,mode,label){
  const need=r.food+e.food<0?'Out of meals':''
  const loss=e.axle+r.axle<=0
  const vanished=d===r.cut[0]&&mode!=='song'
- const stranded=!r.left.length&&d===-1&&!r.aboard.length&&!r.proof&&!c.f.roads[r.index]
- const hint=[cost(e),vanished?'Street disappears on arrival.':waiting(c,r,s)?people[s.who][0]+' waiting.':'',loss?'This breaks the last spoke.':'',stranded?'Empty crossing. This attempt will fail.':''].filter(Boolean).join(' · ')
+ const stranded=d===-1&&!r.aboard.length&&!r.proof&&!c.f.roads[r.index]
+ const hint=[cost(e),e.proof&&!c.f.proofs[r.index]?'save the word':'',vanished?'Street disappears on arrival.':waiting(c,r,s)?people[s.who][0]+' waiting.':'',loss?'This breaks the last spoke.':'',stranded?'Empty crossing. This attempt will fail.':''].filter(Boolean).join(' · ')
  add(mode,label+' '+word(r,d),{group:mode==='jump'||mode==='walk'?house:voices[r.voice][0],hours:1,disabled:need,hint},()=>step(c,r,d,mode))
 }
 function legend(c,r,add){
@@ -196,7 +214,9 @@ export function walk(c,add){
  if(r.left.length)offer(c,r,add,2,'jump','Leap to')
  if(r.cut.length){
   const free=knows(r,'brake')&&!r.brake
-  add('hold','Hold still for one cut',{group:house,hours:1,hint:(free?'Dora braces the wheels.':'One meal.')+(r.cut[0]===r.now?' Lose two spokes.':''),disabled:!free&&!r.food?'Need one meal':''},()=>step(c,r,r.now,'hold'))
+  const helper=free&&[...r.aboard,r.guide].find(k=>people[k]?.[2]==='brake')
+  const damage=r.cut[0]===r.now?(r.axle<=2?' This breaks the last spoke.':' Lose two spokes.'):''
+  add('hold','Hold still for one cut',{group:house,hours:1,hint:(free?nameOf(helper)+' braces the wheels.':'One meal.')+damage,disabled:!free&&!r.food?'Need one meal':''},()=>step(c,r,r.now,'hold'))
  }
  legend(c,r,add)
  add('list',r.detail?'Fold the list':'Read the passenger list',{group:house,hours:0},()=>{r.detail=!r.detail})

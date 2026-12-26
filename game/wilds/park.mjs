@@ -41,8 +41,9 @@ function welfare(c,i,q){
   const heat=weather(c,'woods').heat&&p.feature!=='water'&&land.cover<4&&q.form!==3
   const fed=f.rations||['seed','leaf','pollen','rot'].includes(a.food)&&land.cover>=3||f.pond&&a.food!=='live'
   const harm=!!hunted&&!protectedNow
-  const score=clip(niche(a,land)+Number(!!fed)+Number(!!care)+Number(company)-Number(!!heat)-Number(stress)-3*Number(harm)-2*Number(!fed),8)
-  const reason=[!fed?'needs '+foodnames[a.food]:null,harm?'afraid of '+animals[hunted.id].name:null,heat?'too hot':null,stress?'wary of gallery':null,pair?'can pair':'no mate'].filter(Boolean)
+  const homebred=f.land[a.home].rooted?.[a.i]
+  const score=clip(niche(a,land)+Number(!!fed)+Number(!!care)+Number(company)+Number(!!homebred)-Number(!!heat)-Number(stress)-3*Number(harm)-2*Number(!fed),8)
+  const reason=[!fed?'needs '+foodnames[a.food]:null,harm?'afraid of '+animals[hunted.id].name:null,heat?'too hot':null,stress?'wary of gallery':null,pair?'can pair':'no mate',homebred?'release notes +1':null].filter(Boolean)
   return {score,reason:reason.join(' / '),birth:score>=6&&pair&&fed,visits:Math.max(0,score-2)+2*Number(p.feature==='stage')+Number(q.form!==0)}
 }
 function compatible(p,q){
@@ -91,7 +92,7 @@ export function parkScene(c){
   if(f.carrier)a.push('Carrier · '+identity(f.carrier)+'. Needs '+animals[f.carrier.id].size*f.carrier.n+' space.')
   if(f.parkPage==='yards')a.push(f.pens.map(description).join('\n'))
   else if(f.parkPage==='open')a.push('Fed pairs need welfare 6+ and room to breed. Trays feed every enclosure for one opening. Keepers handle the intervals.','Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),forecast(c),f.daybook?'Last opening · '+f.daybook:'No public days yet.')
-  else if(f.parkPage==='loans')a.push('Borrow a studied species with a mark, a photograph of quality 5+ or a live capture at the Long Kennel. No wild animals are removed.')
+  else if(f.parkPage==='loans')a.push('Borrow a studied species with a mark, release notes, a photograph of quality 5+ or a live capture at the Long Kennel. No wild animals are removed.')
   else if(p.open){
     a.push(current(p,i))
     for(const {q,w,n,first} of nursery(c,p,i)){
@@ -137,12 +138,12 @@ function event(c){
   }
 }
 function loans(c,add){
-  const f=c.f,options=all.filter(a=>f.book[a.id]?.study&&(f.book[a.id].tag||c.done('hunt:cradle')||f.book[a.id].plate>=5))
+  const f=c.f,options=all.filter(a=>f.book[a.id]?.study&&(f.book[a.id].tag||f.land[a.home].rooted?.[a.i]||c.done('hunt:cradle')||f.book[a.id].plate>=5))
   const start=(f.loans||0)*6
   if(start>0)add('previous','Previous register page',{hours:0,group:'Ranger loans'},()=>{f.loans--;c.log('A page of claw marks.')})
   if(options.length>start+6)add('next','Next register page',{hours:0,group:'Ranger loans'},()=>{f.loans++;c.log('A page of seat fees and rations.')})
   for(const a of options.slice(start,start+6)){
-    add('loan'+a.id,'Borrow '+a.name,{group:'Ranger loans',disabled:f.carrier?'Empty the carrier first.':'',cost:{coin:3},hint:'Two animals. Space '+(a.size*2)+'. A mark, photo 5 or the Long Kennel’s cradle qualifies.'},()=>{
+    add('loan'+a.id,'Borrow '+a.name,{group:'Ranger loans',disabled:f.carrier?'Empty the carrier first.':'',cost:{coin:3},hint:'Two animals. Space '+(a.size*2)+'.'},()=>{
       f.carrier={id:a.id,n:2,form:f.land[a.home].form[a.i]}
       f.parkPage=''
       c.log('A ranger’s cart comes through the double gates at dusk. '+a.name+' · a pair in good condition. The loan terms allow a release back into the wild.')
@@ -170,7 +171,13 @@ function design(c,add,p){
 // the first release, including when we combine groups or send a crate home.
 function returnAnimals(c,q,n){
   const f=c.f,a=animals[q.id],l=f.land[a.home],empty=!l.pop[a.i]
+  const before=l.pop[a.i]
   l.pop[a.i]=clip(l.pop[a.i]+n);l.form[a.i]=q.form
+  // Follow the population, never claim to know which animal bred. Further
+  // returns join an active watch without restarting its clock.
+  l.returns??={}
+  if(!l.returns[a.i]||l.returns[a.i].counts.length===3)l.returns[a.i]={counts:[],born:0}
+  c.log(a.name+' at '+home(c,q)+' · '+before+' → '+l.pop[a.i]+'/9. Check the field census there over three midnights. The ranger can lend a hand on the first two nights.')
   if(empty)c.mark('return','Restored a lost population')
   if(q.named){
     const b=f.book[q.id]
@@ -191,7 +198,6 @@ function handle(c,add,p,q,j){
     returnAnimals(c,q,1)
     q.n--
     if(!q.n)p.stock.splice(j,1)
-    c.log('The ranger takes the parcel by the long road to '+home(c,q)+'. A few days later you receive a note in the empty basket. “Went straight to water.”')
     if(f.breeds[a.id]){
       f.releases++
       if(f.releases>=3)c.mark('nursery','Returned three animals from breeding groups to the wild')

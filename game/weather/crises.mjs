@@ -190,10 +190,11 @@ export function protect(c,add,z){
     warn(c,add,a)
     if(!x.crew){
       for(const [id,n,hh,cost] of [['gang',2,3,{}],['paid',2,1,{coin:4}]]){
-        add(id,id==='gang'?'Organise a work party':'Hire the night crew',{group:'Watch',hours:hh,cost,disabled:c.hour+hh>a.peak?'Too late to finish.':'',hint:'Two protection. Only one crew per event.'},()=>{
+        const party=add(id,id==='gang'?'Organise a work party':'Hire the night crew',{group:'Watch',hours:hh,cost,hint:'Two protection. Only one crew per event.'},()=>{
           x.crew=n;f.plans[a.n]=x
           c.log(d[1]+' goes door to door and comes back with six people who own their own tools. You put the strongest in charge of getting tea to the others.')
         })
+        if(!party.disabled&&c.hour+party.hours>a.peak)party.disabled='Too late to finish.'
       }
     }
     if(c.hour>=a.start&&!x.saved){
@@ -208,15 +209,16 @@ export function protect(c,add,z){
   }
   if(!f.works[z]||f.damage[z]){
     const mend=f.damage[z]>0,exper=c.rank('craft')+c.trait('haul')>=3
-    const hours=exper?2:4,late=a&&c.hour<a.peak&&c.hour+hours>a.peak
-    add('repair',mend?'Rehouse a block':d[8],{group:'Public works',hours,cost:{wood:exper?1:2,cloth:1},hint:mend?'Repair one displaced block.':'Permanent +2 protection here.'+(late?' Too late for this decision.':'')},()=>{
+    // Rebuilt fire districts and other trades can shorten the displayed job.
+    const work=add('repair',mend?'Rehouse a block':d[8],{group:'Public works',hours:exper?2:4,cost:{wood:exper?1:2,cloth:1},hint:mend?'Repair one displaced block.':'Permanent +2 protection here.'},()=>{
       if(mend)f.damage[z]--
-      else f.works[z]=c.hour+hours
+      else f.works[z]=c.hour+work.hours
       f.keepers[z]=true
       c.log(mend?'One by one the streets begin to smell of cooking again. '+d[1]+' gets the first bowl.':d[9])
       c.xp('craft',2)
       if(Object.keys(f.works).length>=5)c.mark('works','Built permanent defences in five weather districts')
     })
+    if(!mend&&a&&c.hour<a.peak&&c.hour+work.hours>a.peak)work.hint+=' Too late for this decision.'
   }
   if(f.damage[z]){
     add('house','Spend a day rebuilding',{group:'Public works',hours:8,hint:'Repair one block with local materials.'},()=>{

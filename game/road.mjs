@@ -2,6 +2,7 @@ import {warehouse,notes,billStatus} from './road/carriers.mjs'
 import {prizes,belfry,loftScene,protectedBy} from './road/belfry.mjs'
 import {fresh} from './road/signals.mjs'
 import {bells} from './road/replay.mjs'
+import {locks,lockScene,waterLine,waterPrice} from './road/locks.mjs'
 // Mane telegraph at Penny Fold or Longhair. road:choir tunes the Salt Sound;
 // road:wireislands and road:post export roadHalter and roadPlait respectively.
 // Exports places roadFold (off pass), roadKilns, roadHair, roadPool, roadCup,
@@ -41,7 +42,7 @@ function quote(f,t,i,h){
   const surge=fair(h)===t && i===(local.indexOf(t)+2)%4
   const pressure=f.balance[t][i]
   const delta=Math.sign(pressure)*Math.max(0,Math.abs(pressure)-(Math.floor(h/24)-Math.floor(f.stamp[t][i]/24)))
-  const base=towns[t][2][i]+delta+(surge?5:0)+(t===cup && f.rule==='queen'?3:0)
+  const base=towns[t][2][i]+delta+(surge?5:0)+(t===cup && f.rule==='queen'?3:0)+waterPrice(f,t,i)
   const low=Math.max(1,base-1)
   return {buy:low+(f.rule==='canal'?1:2),sell:low,delta}
 }
@@ -259,7 +260,7 @@ function people(c,add){
   const i=local.indexOf(t)
   if(i>=0&&!f.votes.includes(t)){
     const need=(i+1)%4
-    add('spring','Secure the '+name(t)+' spring',{group:'Succession',disabled:!f.cargo[need]?'Bring one lot of '+names[need]:undefined,hint:'Donate one lot of '+names[need]+'. Take two pledges to the Cup for Lather, three for the towns.'},()=>{
+    add('spring','Secure the spring at '+name(t),{group:'Succession',disabled:!f.cargo[need]?'Bring one lot of '+names[need]:undefined,hint:'Donate one lot of '+names[need]+'. Take two pledges to the Cup for Lather, three for the towns.'},()=>{
       f.cargo[need]--; f.arrived[need]=Math.min(f.cargo[need],f.arrived[need]); f.votes.push(t); c.xp('heart',2)
       c.log([
         'The tiles go on the school. No more will the children have to put their slates under their shirts when it rains. Nan signs for the Fold with one black hoof.',
@@ -296,7 +297,7 @@ const wildTrip=[start.slice(0,2),'buy:iron',start.slice(2),trip(kilns),'road:hir
 function journal(c){
   const f=c.f
   if(f.rule||f.heard||f.mail||f.bill||f.votes.length||f.hand||f.bit||f.callers)return [
-    message(c),billStatus(c,estimate),
+    message(c),billStatus(c,estimate),waterLine(f),
     f.callers?'Mane telegraph in every wagon yard · '+f.belfry.length+' watches served.'+(f.patrol?' Rehearsal paused at beat '+f.patrol.beat+'.':''):'',
     reports[f.rule]||'Penny Fold beyond the pass. '+f.votes.length+' springs pledged. Take two to the Cup to crown Lather or three to break the bowl. '+(f.open?'The fifth mouth runs. '+(f.bride?'Call the herds at the Cup.':'Oto at the Kilns knows the wild horses.'):'Divers at the Blue Pans know another way.')
   ].filter(Boolean).join('\n')
@@ -336,22 +337,25 @@ export default {
     if(c.at==='roadBreak')return obstacle(c,add)
     if(c.at==='roadDive')return diving(c,add)
     if(!towns[c.at])return
+    if(c.f.lockside===c.at)return locks(c,add,quote)
     if(c.f.loft)return belfry(c,add,quote)
     warehouse(c,add,load,capacity,estimate)
     if(c.f.depot&&c.state.flags.exchange?.open)return
     if(belfry(c,add,quote))return
     travel(c,add); market(c,add); people(c,add)
+    if(c.f.rule==='canal')locks(c,add,quote)
   },
   scene(c){
     const {f,at:t,hour:h}=c
     if(t==='roadBreak')return 'Bound for '+name(f.block.dest)+'. '+message(c)+' '+billStatus(c,estimate)
     if(t==='roadDive')return track[f.dive.at][0]+' · '+f.dive.air+' air. Keep 2 for the winch.'
     if(!towns[t])return
+    if(f.lockside===t)return [lockScene(c),message(c),billStatus(c,estimate)].filter(Boolean).join('\n')
     if(f.loft)return [loftScene(c,quote),message(c),billStatus(c,estimate)].filter(Boolean).join('\n')
     const stock=goods.filter(i=>f.cargo[i]).map(i=>f.cargo[i]+' '+names[i]).join(', ')
     if(c.f.depot&&c.state.flags.exchange?.open)return (stock||'No freight loaded')+' · '+load(f)+'/'+capacity(f)+' lots\n'+message(c)+'\n'+notes(c,estimate)
     return 'Freight '+load(f)+'/'+capacity(f)+(f.sold<10?' · imports sold '+f.sold+'/10 for ford fan':'')+' · '+(stock||'no goods')+' · feed '+f.feed+'/3'+(f.hand?' · '+hands[f.hand][0]:'')+'. '+message(c)+' '+billStatus(c,estimate)+
-      '\n\nFair premium (+5) on '+demand(h)+' for '+close(h)+'h. Next, '+demand(h+48)+'. '+(f.rule?reports[f.rule]:'Spring pledges '+f.votes.length+'/4. The crown waits at the Cup of Kings.')
+      '\n\nFair premium (+5) on '+demand(h)+' for '+close(h)+'h. Next, '+demand(h+48)+'. '+(f.rule==='canal'?waterLine(f):f.rule?reports[f.rule]:'Spring pledges '+f.votes.length+'/4. The crown waits at the Cup of Kings.')
   },
   tick(c,from,to){
     if(c.f.mail&&c.f.mail.due<to){

@@ -23,7 +23,7 @@ Wild and Sail together add 1 lift per four points up to 2. A neighbouring fire a
 
 Set down for free to plant your tree on open land. Running out of lift over the Table forces a landing for 3 damage, 6 over fire, reduced by Guard and Fire. Flying off any edge is safe. Unmoor with at least 6 lift. Use the cup line to abandon a tree or parcel and walk away. Keep discoveries, the burn and settled homes.
 
-The harbours have a river to dive, a heron to fledge, a parcel service and a ward full of sleepers. Visit two to open crown races above J. A flare lights the next thermal before you move. Land deliberately at the finish.
+The harbours have a river to dive, a heron to fledge, a parcel service and a ward full of sleepers. Visit two to open crown races above J. A flare lights the next thermal before you move. Land deliberately at the finish. Flying out to a harbour or running out of lift over the Table ends your run.
 
 ## Slate does
 
@@ -43,7 +43,9 @@ Draw ice north and then to L, visiting at least seven different squares includin
 
 After visiting a harbour, fly to the Wood’s current square. It moves one step each watch, so aim for the next letter. Catch the roots. Eat the pie before negotiating. Each household can settle below on suitable ground or stay above for a different service. Each berth is permanent. A house replaces its grove and stops fires. Lowering a positive house reduces balance, lowering a negative one raises it. Catch rain to lower the balance, tip water out to raise it. Stay between 0 and 6.
 
-On a fresh start, launch at J, fly south to the Nets and unmoor. Fly east twice and circle once. Board over L. For an entirely grounded town, land the sawmill at L, school at K, foundry at F, baths at J, dairy at E and aviary at A. Drift with the Wood between berths. Return to Tin for dinner after all six decisions.
+On a fresh start, launch at J, fly south to the Nets and unmoor. Fly east twice and circle once. Board over L. For an entirely grounded town, land the sawmill at L, school at K, foundry at F, baths at J, dairy at E and aviary at A. Drift with the Wood between berths. Return to Tin for dinner after all six decisions. The Wood keeps a route between the spring and every house on the ground. Ride to the next stop without spending lift. The fires and herd keep moving.
+
+Leaving the aviary aloft gives one free step downwind per flight. Dapple’s birds can carry you through a race gate or into a thermal. The step costs no leg, lift or watch.
 
 ### Wildlife and harbours
 

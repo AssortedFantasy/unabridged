@@ -155,7 +155,7 @@ function daily(c,k,date,near,inputs){
   const killed=new Array(16).fill(0),fed=new Array(16).fill(0)
   for(const a of local[k]){
     if(!p[a.i]||!a.prey.length)continue
-    const prey=a.prey.filter(j=>p[j]>killed[j])
+    const prey=a.prey.filter(j=>p[j]>killed[j]&&l.returns?.[j]?.aid!=='screen')
     if(!prey.length)continue
     const j=prey[random(a.i+1,prey.length)]
     fed[a.i]=Math.max(1,p[j]-killed[j])
@@ -177,17 +177,18 @@ function daily(c,k,date,near,inputs){
       predator?Math.min(3,Math.floor(fed[i]/2))+(i===9?h.human:i===7?h.fish:0):0
     const migrants=(linked?1:0)+Number(i===15&&(h.pass||h.herd.birds>=3))
     const bonus=Number(l.refuge)+Number(l.care>=3)+Number(form===2&&pre>2)+Number(i===0&&h.herd.beetles>=3)+Number(!!f.smallWay&&i<4&&['woods','fen','quay','coast'].includes(k))
-    const hunger=Number(predator&&!fed[i]&&i!==9)*3
+    const watch=l.returns?.[i],tray=watch?.aid==='tray'
+    const hunger=Number(predator&&!fed[i]&&i!==9&&!tray)*3
     const stress=(form===3?0:l.shock)+h.threat+Number(!l.soil)+Math.floor(l.hunt/2)+Number(i===5&&h.herd.wolves>=3)+hunger
-    const capacity=clip(fit+surplus+migrants+bonus-stress)
-    let value=pre-killed[i]
+    const capacity=clip(fit+surplus+migrants+bonus-stress+(tray?2:0))
+    let value=pre-killed[i],born=0
     if(pre===0){
       // Natural recolonisation needs a protected source or a disperser.
       if(capacity>=3&&(l.refuge||linked||form===5||i===15)&&random(71+i,4)===0){
         value=1;note.push('Fresh sign of '+a.name.toLowerCase()+'.')
       }
     }else{
-      if(value<capacity&&random(91+i,4)!==0)value+=1+Number(capacity-value>4)
+      if(value<capacity&&random(91+i,4)!==0){born=1+Number(capacity-value>4);value+=born}
       if(value>capacity)value--
       if(stress>=5&&value&&random(i+121,3)===0)value--
       if((l.refuge||f.ear?.settled[k]===i)&&value<1)value=1
@@ -197,6 +198,18 @@ function daily(c,k,date,near,inputs){
       }
     }
     p[i]=clip(value)
+    if(watch&&watch.counts.length<3){
+      watch.counts.push(p[i]);watch.born+=born
+      delete watch.aid
+      if(watch.counts.length===3&&watch.born&&p[i]){
+        l.rooted??={}
+        if(!l.rooted[i]){
+          l.rooted[i]=true
+          c.log('A pencilled scrap from '+habitats[k][0]+' · '+a.name+'. “Young in the wild. Sketched the sleeping places for Maia.” Ranger loans open. Park welfare +1 for this species.')
+          c.mark('rooted','Saw new growth after a park release')
+        }
+      }
+    }
   }
   if(died.length)note.push('Absent · '+died.join(', ')+'.')
   l.rot=clip(carcasses+died.length)

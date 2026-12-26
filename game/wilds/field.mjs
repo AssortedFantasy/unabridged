@@ -120,7 +120,7 @@ export function field(c,add){
   if(!active(a,c.hour)){
     let n=1
     while(n<24&&!active(a,c.hour+n))n++
-    add('hours','Wait for its active hours',{group:'Tracking',hours:n,hint:'Time passes everywhere. Weather and abundance may change.'},()=>{
+    add('hours','Wait for its active hours',{group:'Tracking',scheduled:true,hours:n,hint:'Time passes everywhere. Weather and abundance may change.'},()=>{
       c.log('You doze with your chin on your knees. Something close by goes on eating.')
     })
   }

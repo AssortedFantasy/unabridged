@@ -42,13 +42,16 @@ function status(f){
   return puppies.map((name,i)=>name+' '+(f.calves[i]===home?'home':code(f.calves[i])+' ('+kinds[i]+')')).join(' · ')+(f.saw>=0?' · Saw '+code(f.saw):'')
 }
 export function sinkStatus(f){
+  if(f.tame)return 'Pip, Dash and Spoon are home.'+(f.saw>=0?' Saw '+code(f.saw)+'.':'')
   return saved(f)+'/3 calves in Mother Lake. '+status(f)+'.'
 }
+const calling=f=>!f.tame||f.saw>=0
 export function wetScene(c){
   const f=c.f,n=f.dive.n
   const air=rooms.map((_,i)=>vent(f,i)?code(i):'').filter(Boolean).join(', ')
   return label(n)+' · air '+f.dive.air+'/'+maxAir(c)+'. '+rooms[n][1]+
-    '\n\n'+sinkStatus(f)+' Pull or push down clear rows and columns. Bring calves to B2. The sawfish follows the same signals and scares calves back to their nurseries.'+
+    '\n\n'+sinkStatus(f)+(calling(f)?' Pull or push down clear rows and columns.':'')+
+    (!f.tame?' Bring calves to B2.'+(f.saw>=0?' The sawfish follows the same signals and scares calves back to their nurseries.':''):'')+
     '\n\nA–D west to east, 1–4 north to south. Stone at B3'+(!f.grate?' and C2':'')+'. Air at '+air+'.'+
     (f.saw>=0?' Lead the sawfish into A1 to trap it'+(f.grate?' or C2 to send it out to sea.':'.'):'')+
     (f.echo?' Sound from '+code(f.echo-1)+'.':'')
@@ -60,13 +63,17 @@ function go(c,n){
 }
 export function diveIn(c,add){
   const f=c.f
-  add('dive','Dive with Pigeon',{group:'Lake under the salt',hint:'Enter at A4. Find her family at B2 and call the three lost calves home.'},()=>go(c,start))
+  add('dive','Dive with Pigeon',{group:'Lake under the salt',hint:'Enter at A4.'+(f.tame?'':' Call the lost calves home to B2.')},()=>go(c,start))
   for(const [index,k] of Object.entries(springs)){
     const i=Number(index)
     if(vent(f,i))add('spring'+i,'Descend by '+label(i),{group:'Lake under the salt',hint:'Start here with full air.'},()=>go(c,i))
   }
   add('tune','Listen with your chin in the water',{hours:0,group:'Lake under the salt',hint:sinkStatus(f)},()=>{
-    c.log('Low note pulls, sharp note pushes. Down a straight row or column every animal that hears will move one space, Dash up to two. Spoon only feels a sound in the next chamber. Lead the calves to B2. The old sawfish scares away calves and takes two extra air on contact with a swimmer.\n\nYou have '+maxAir(c)+' air. Swimming and sounding cost one. Air holes refill on arrival. Run out and Pigeon takes you back up. All animal positions hold. '+sinkStatus(f))
+    const note=calling(f)?'Low note pulls, sharp note pushes. Sound travels along clear rows and columns.'+
+      (!f.tame?' Pip moves one space, Dash up to two. Spoon only feels a sound in the next chamber. Lead the calves to B2.':'')+
+      (f.saw>=0?' The sawfish moves one space. Contact outside an air pocket costs two extra air.'+(!f.tame?' It scares away calves.':''):''):
+      'Three replies come out of Mother Lake. Two high notes, and a tap on the sole of your foot.'
+    c.log(note+'\n\nYou have '+maxAir(c)+' air. Swimming and sounding cost one. Air holes refill on arrival. Run out and Pigeon takes you back up. All animal positions hold. '+sinkStatus(f))
   })
 }
 function direction(n,source){
@@ -147,7 +154,7 @@ export function lakeActions(c,add){
       c.log(rooms[k][1]);swim(c,k)
     })
   }
-  for(const push of [false,true]){
+  if(calling(f))for(const push of [false,true]){
     const plan=sound(f,push)
     const report=plan.changes.join(' · ')
     add(push?'push':'pull',(push?'Sharp · push':'Low · pull')+' from '+code(f.echo?f.echo-1:n),{
@@ -170,7 +177,7 @@ export function lakeActions(c,add){
       swim(c,n)
     })
   }
-  if(c.state.bag.tideSounder||f.archive){
+  if(calling(f)&&(c.state.bag.tideSounder||f.archive)){
     for(const k of [n,...adj(n)]){
       if(wall(f,k)||k===(f.echo?f.echo-1:n))continue
       add('echo'+k,'Throw your voice to '+code(k),{group:'Speaking tube',hours:0,hint:'Sound once from this chamber. Swimming resets the tube.'},()=>{

@@ -5,7 +5,6 @@ export const pegLimit=f=>3+Number(f.shod)
 export const airLimit=f=>3+Number(f.pod)
 export const slack=f=>f.splice?3:2
 const trailing=(f,r)=>f.herd&&!f.hatches[r]
-const track=(a,lane)=>({drink:a.drink||lane.includes('v'),fed:a.fed||lane.includes('r')})
 const progress=b=>[b.drink?'water ✓':'needs water',b.fed?'fish ✓':'needs green fish'].join(', ')
 export function launch(c,r) {
   const f=c.f
@@ -24,7 +23,7 @@ export function rideScene(c){
     (s+1<water.length?'\n\nNext → '+rowText(f,r,s+1):'\n\nLand on the far side.')+
     '\n\n'+(first?'Aim Pigeon first, then steer your door. Sweep anything strictly BETWEEN you. Try Pigeon 4 and door 2 for the borer.':'Straddle to sweep. Safe span '+slack(f)+'. Live cargo · '+f.mussels+' borers for salt lids, '+f.seeds+' figs for sand.')+
     (a.helpers?' Calves · '+a.helpers+(a.spread?' casting over both ends.':' ready.'):'')+
-    (trailing(f,r)?'\n\nTortoise follows at '+a.door+' this reach · '+progress(track(a,lanes(f,r,s)[a.door-1]))+' after crossing. Your door sets its NEXT lane.':'')+
+    (trailing(f,r)?'\n\nTortoise takes lane '+a.door+' here · '+progress(a)+'. Your door sets its NEXT lane.':'')+
     (a.pearls||a.fish?' Aboard · '+a.pearls+' pearls, '+a.fish+' fish.':'')
 }
 function rescue(c,r){
@@ -50,7 +49,7 @@ function salvage(c,r) {
     c.log('The box bears six impressions of an ear. Someone hid it in the magistrate’s steps before the stone set. On the lid, two words in an old salt hand. LISTEN WET. Open it at the Sink.')
     c.mark('ear','Fished a hearing out of the court')
   }else{
-    c.log('The egg is warm. A crack runs round it like the line on a map where land runs out. Bring it back to the white desert before it hatches.')
+    c.log('The egg is warm. A crack runs round it like the line on a map where land runs out. Something inside is waiting to hear the water of the Blue Sink.')
     c.mark('egg','Swept an egg from the head of the rain')
   }
   c.xp('lore',2)
@@ -97,10 +96,22 @@ function lineEffect(f,a,row,door,target){
       }
     }
   }
+  // One yard behind the line, in the previous door lane. A lid bored on
+  // this throw is already running by the time the hatchling passes it.
+  let drink=a.drink,fed=a.fed
+  if(trailing(f,a.r)){
+    const lane=row[a.door-1]
+    if(!drink&&(lane.includes('v')||lane.includes('o')&&effects.includes('o'))){
+      drink=true;changes.push('tortoise drinks')
+    }
+    if(!fed&&lane.includes('r')){
+      fed=true;changes.push('tortoise feeds')
+    }
+  }
   if(wood)changes.push('+1 peg')
   const pegs=Math.min(pegLimit(f),a.pegs+wood-damage)
   const preview=(pegs<=0?'Wreck! ':'')+'Pegs '+Math.max(0,pegs)+' · breath '+air+(changes.length?' · '+changes.join(', '):'')
-  return {damage,pegs,air,fish,green,pearls,mussels,seeds,effects,preview}
+  return {damage,pegs,air,fish,green,pearls,mussels,seeds,effects,drink,fed,preview}
 }
 function finish(c,abandon){
   const f=c.f,a=f.run,r=a.r
@@ -150,7 +161,7 @@ function finish(c,abandon){
 function cross(c,door,plan){
   const f=c.f,a=f.run,{r,s}=a
   c.log(rivers[r].reaches[s].text+' '+plan.preview+'.')
-  if(trailing(f,r))Object.assign(a,track(a,lanes(f,r,s)[a.door-1]))
+  a.drink=plan.drink;a.fed=plan.fed
   a.door=door;a.pigeon=a.aim
   if(a.spread){a.helpers--;a.spread=false}
   a.pegs=plan.pegs;a.air=plan.air;a.strikes+=plan.damage

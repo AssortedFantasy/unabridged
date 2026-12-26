@@ -12,10 +12,12 @@ const riders=[
   ['Chimney girl',1,'She has put her wages in a sock and her sock in her mouth in case the brigands have dogs.','She is back in time to see the flaming arrow go into the new kiln. Her sock is still full of money.']
 ]
 const badge=load=>load.person?riders[load.from][0]+' → '+post[load.to]:stock[load.good]+' from '+post[load.from]
+// Calling the wild herds closes the royal post. The voluntary post needs its own watch.
+const bonus=f=>f.belfry.includes('wild')?2:0
 const postpay=(c,quote,k)=>{
   const f=c.f,l=f.freight[k],here=f.station[k]
-  if(l.person)return 4+(f.rule==='wild'?2:0)+(c.hour<=l.due?4:0)
-  return Math.max(1,quote(f,town[here],l.good,c.hour).sell-1)+(f.rule==='wild'?2:0)
+  if(l.person)return 4+bonus(f)+(c.hour<=l.due?4:0)
+  return Math.max(1,quote(f,town[here],l.good,c.hour).sell-1)+bonus(f)
 }
 const desc=c=>c.f.duet?c.f.first?'Pairing '+edgeName(c.f.first)+'.':'Pick the first road.':'Signal to move. Open the booking sheet to load and unload horses. Each ring costs two hours. Only ringing changes wind. Your own wagon stays put.'
 const deliveries=(c,p)=>{
@@ -34,7 +36,7 @@ export function postText(c,quote){
   if(k<0||f.loft!=='trunk')return basic
   const l=f.freight[k]
   return basic+'\n\n'+lead[k]+' at '+post[f.station[k]]+'. '+(!l?'An empty pannier or a passenger.':l.person?riders[l.from][2]:
-    'Net bids now · '+town.map((t,i)=>post[i]+' '+Math.max(1,quote(f,t,l.good,c.hour).sell-1)).join(', ')+(f.rule==='wild'?' plus 2 each.':'.'))
+    'Net bids now · '+town.map((t,i)=>post[i]+' '+(Math.max(1,quote(f,t,l.good,c.hour).sell-1)+bonus(f))).join(', ')+'.')
 }
 function book(c,add,quote){
   const f=c.f,k=f.dispatching,a=f.station[k],t=town[a],l=f.freight[k],group='Station master'
@@ -75,7 +77,7 @@ function book(c,add,quote){
     })
     const [who,to]=riders[a]
     const busy=f.freight.some(l=>l?.person&&l.from===a)
-    add('passenger',who+' to '+post[to],{group,hours:0,disabled:busy?'Passenger already travelling':'',hint:'Fare '+(f.rule==='wild'?6:4)+' coins, plus 4 if you arrive and collect within six hours.'},()=>{
+    add('passenger',who+' to '+post[to],{group,hours:0,disabled:busy?'Passenger already travelling':'',hint:'Fare '+(4+bonus(f))+' coins, plus 4 if you arrive and collect within six hours.'},()=>{
       f.freight[k]={from:a,to,person:true,due:c.hour+6}
       f.loft='books';f.dispatching=-1;c.log(riders[a][2])
     })

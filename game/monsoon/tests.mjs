@@ -17,7 +17,14 @@ const canopy=[family,doIt('ride2','aim2','spread','door4','abort','back',
   'ride1','aim2','spread','door4','aim1','door3','aim2','door4','aim3','door5','aim2','spread','door4','spread','door4','aim3','door5','aim4','door5',
   'ride2','aim1','door3','aim2','spread','door2','aim4','spread','door3','aim3','door2','aim2','door2','aim3','door3','aim4','spread','door2','aim2','door2','door3')]
 const trail=(r,doors)=>doIt('ride'+r,'aim2',...[...doors].map(d=>'door'+d))
+// Arrive on one peg at the Last Leap. Follow the new spring to Spoon,
+// bring two calves home with one call, then spend all three throws uphill.
+const newTrail=[enter,doIt('ride0','aim5','door2','door3','aim4','door4','aim5','door3','door3','door3','door4',
+  'belt','print','spring14','pull','swim13','pull','swim12','pull','swim8','pull','swim4','pull','swim5','pull',
+  'gate','swim1','pull','swim5','pull','rise','ride2','spread','aim2','door2','spread','aim1','door2','spread','aim2','door3',
+  'aim1','door2','door3','aim3','door3','aim2','door2','aim3','door2','aim4','door2')]
 export default [
+  {name:'drink on the very throw that bores the spring',steps:newTrail,check:c=>c.f.hatches[2]&&c.f.trips[2]===1&&c.f.fate==='sea'&&c.f.relics[2]&&c.has('monsoonBell')},
   {name:'every spring restored and every tortoise home',steps:[canopy,doIt('hike','print','mother','back'),trail(0,'2222222'),'monsoon:back',trail(1,'22322223'),trail(2,'223223223')],check:c=>c.done('monsoon:wood')&&c.done('monsoon:water')&&c.has('monsoonScale',3)&&c.has('monsoonTortoise')},
   {name:'bring Pigeon’s sister across the Knife Tide',steps:[sound,passes,doIt('basket'),'tide:liftlemon','tide:haulturn','tide:cutLift','monsoon:basket'],check:c=>c.at==='monsoonSink'&&c.has('monsoonButton')&&c.done('monsoon:twins')},
   {name:'return a witness and give up the fishing grounds',steps:[wax,doIt('release','spring2')],check:c=>c.f.helped[1]&&c.f.city&&c.f.dive.n===2},

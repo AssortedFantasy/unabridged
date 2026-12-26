@@ -49,7 +49,9 @@ Dispatch the trains to open the High River earlier at Spillway Farm. Each delive
 
 ### Five crises
 
-**Parcel office.** Route hot mail to the park, fish to the office, sleepers to the infirmary and letters to the platform. Release the trains to burn the warrants. To preserve the letters, expand the office and send hot mail there, fish to the platform and letters to the park. Dispatch fixes the outcome. Record all four sections or read the ledger before dispatch to call Tan by name in the park.
+**Parcel office.** Route hot mail to the park, fish to the office, sleepers to the infirmary and letters to the platform. Release the trains to burn the warrants. To preserve the letters, expand the office and send hot mail there, fish to the platform and letters to the park. Dispatch fixes the outcome. Record all four sections or read the ledger before dispatch to call Tan by name in Winter park.
+
+If the trains took the ledger before you read it, borrow the mail cart wheel at the Cabinet of Use. Bury it in the south and **Trace the empty rim**. Take the echo to the parcel office to hear the last roll call. You can now call Tan out from under the bridge without a rope.
 
 **Hospital train.** To save Elsel’s patient without a gem or lens, expand the office with iron. Send hot mail to the park, fish to the infirmary, sleepers to the office and letters to the platform. After dispatch, use the fish ambassadors’ glass boots to repair the eyes in the infirmary. If you preserved the warrants instead, bring one ore to restart the engine on the broken platform. Once both the hospital and engine are ready, see the doll home from the platform. The train then runs both ways between the Meridian and the broken platform.
 

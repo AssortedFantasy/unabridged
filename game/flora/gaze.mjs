@@ -32,6 +32,7 @@ export function sense(c,z,s){
   if(c.at==='orchard'&&c.done('colony:swarm'))return 'An ant will eat an egg. An ant will eat a bird if you hold it still for her. Between fallen apples you see the shining lines of black backs. The slow insects are all gone.'
   if(c.at==='orchard'&&c.done('colony:sisters'))return 'The two women sit up in the branches with their bare heels pressed together. Wherever the shadow falls the apples gleam. Every last one is clean.'
   if(c.at==='pass'&&c.done('pack:empty'))return 'A man with one arm leads the ponies down the hill away from you. The wool has already been picked out of the thorns along the road.'
+  if(s.broken)return 'The barrow tracks run straight out into open water. Someone has stuck a blackthorn wand in the mud where the driver went over. You can gather on foot.'
   if(s.warrant)return 'The men with the split sticks are still here. You can hear their figures called aloud over the sound of the cutting. Nobody is allowed to work on foot.'
   if(s.history&&c.fame>=8&&!s.offer)return 'Somebody has put up a notice. CARTS WANTED. The name underneath is yours. You could endorse the lease in the earthworks book.'
   if(!s.history&&signs[c.past])return signs[c.past][s.water>=3?2:s.cover>=2?1:0]

@@ -23,9 +23,14 @@ const local=[
   ['The fifty roofs','A little girl stands in the steam with a handful of broken shells. One by one she lets them fall into a bucket between her feet. Behind her a man with the skin of his face peeling in strips is trying to take the bucket away.'],
   ['The high bell','On the steps of the Admiralty building a naval pensioner plays the fiddle for pennies. You put a coin in his cap. He turns it over, inspects the date and gives it back with a little shake of the head.']
 ]
+function approach(f,i){
+  if(i===2&&f.local[i]==='strike')return 'Fifty long roofs, and not a thread of steam between them. A line of washing stretches from the first chimney to the last.'
+  if(i===2&&f.local[i]==='days')return 'The boilers go out one by one at the evening bell. A hundred people sit on the harbour wall swinging their bare feet over the water.'
+  return ports[i][4]
+}
 function arrival(c,i){
   const f=c.f; f.port=i; c.move('tideHarbour')
-  c.log('You leave the guns run in and the washing up to dry. '+ports[i][4])
+  c.log('You leave the guns run in and the washing up to dry. '+approach(f,i))
 }
 function chart(c,add){
   const f=c.f
@@ -131,7 +136,7 @@ function harbour(c,add) {
     })
   }
   const [label,desc]=local[i]
-  walk(c,add,'streets',label,'tideStreet',desc)
+  walk(c,add,'streets',label,'tideStreet',f.local[i]?'You take the familiar path up from the quay.':desc)
   walk(c,add,'chart','Return to the chartroom','tideMap','Petty calls the last boat out of the harbour.')
 }
 export default {
@@ -139,8 +144,8 @@ export default {
   places:{
     tideMap:place('The chartroom','A wide white sheet of vellum made from the hide of a single ox. The four harbours are inked on it in black and red. There is plenty of room for more, especially on the pale underside.'),
     tideHouse:place('The office of the port',c=>'A desk, a folding chair and a stack of documents relating to '+portName(c.f.port)+'. Above them, a plate engraved with the duties of a good governor. The plate is turned to the wall.'),
-    tideHarbour:place('Under a flag of truce',c=>portName(c.f.port)+' · '+ports[c.f.port][4]),
-    tideStreet:place('Ashore',c=>local[c.f.port].join(' · '))
+    tideHarbour:place('Under a flag of truce',c=>portName(c.f.port)+' · '+approach(c.f,c.f.port)),
+    tideStreet:place('Ashore',c=>c.f.local[c.f.port]?local[c.f.port][0]:local[c.f.port].join(' · '))
   },
   scene(c){
     const f=c.f

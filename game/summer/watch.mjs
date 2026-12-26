@@ -8,11 +8,14 @@ export const crew={
  dam:['Open a sluice','Wash two shades away at any of the water stations.']
 }
 const water=['quay','coast','fen','under','still','rim','jade','bone','ink']
-function extra(c,r){
+function spare(c,r){
  const f=c.f
- return Number(!!((f.team.includes('pilot')&&r.n%3===0)||f.bird?.adult&&f.bird.talents.includes('bell')&&r.n%2===0||c.wears('weatherSeal')&&r.n%3===1))
+ let n=1
+ if(f.team.includes('pilot')&&r.n%3===0)n++
+ if(f.bird?.adult&&f.bird.talents.includes('bell')&&r.n%2===0)n++
+ if(c.wears('weatherSeal')&&r.n%3===1)n++
+ return Math.max(0,n-r.orders.length)
 }
-function spare(c,r){return 1+extra(c,r)-r.orders.length}
 function strong(c){
  return c.rank('wild')>=3||c.trait('fire')>=2||c.wears('summerGlove')||c.f.team.includes('resin')
 }
@@ -26,7 +29,8 @@ export function headline(c){
  const threat=heatOrder(r)
  const white=threat.filter(k=>r.fire[k]===3&&!r.rescued[k])
  const next=white.length?'Evacuate '+white.slice(0,3).map(k=>name(c,k)).join(', ')+(white.length>3?' and '+(white.length-3)+' more':''):threat.slice(0,3).map(k=>color(c,k)).join(', ')+(threat.length>3?' + '+(threat.length-3):'')
- return 'Flight '+(r.n+1)+'/'+seasons[r.id].n+' in '+(r.due-c.hour)+'h · '+spare(c,r)+' signals · '+next+'.'
+ const signals=spare(c,r)
+ return 'Flight '+(r.n+1)+'/'+seasons[r.id].n+' in '+(r.due-c.hour)+'h · '+signals+(signals===1?' signal':' signals')+' · '+next+'.'
 }
 export function scene(c){
  const f=c.f,r=f.run,k=here(c)
@@ -37,19 +41,23 @@ export function scene(c){
  if(f.menu==='chart'){
   for(const {k,to,p:v,w} of p.flights){
     const d=to.map(j=>name(c,j)+(r.breaks[j]?' ×':'')).join(', ')
-    rows.push(name(c,k)+' · '+grade[v]+(r.rescued[k]?' · empty':'')+' · '+w.kind+' '+w.direction+w.wind+' → '+(d||'stays')+(v===3?' then burns':''))
+    const fate=v===3?'burns':grade[p.fire[k]]
+    rows.push(name(c,k)+' · '+grade[v]+' → '+fate+(r.rescued[k]?' (empty)':'')+' · '+w.kind+' '+w.temp+'° '+w.direction+w.wind+' → '+(d||'no sparks'))
   }
   if(Object.keys(r.breaks).length)rows.push('Breaks · '+Object.keys(r.breaks).map(k=>name(c,k)).join(', '))
   if(Object.keys(r.burn).length)rows.push('Burned · '+Object.keys(r.burn).map(k=>name(c,k)).join(', '))
  }else{
   if(k)rows.push('Here · '+(r.burn[k]?'burnt ground':r.fire[k]?grade[r.fire[k]]+' nest':r.breaks[k]?'firebreak':'clear')+' · '+(r.rescued[k]?'evacuated':country[k].stake)+'.')
   if(p.burn.length)rows.push('Burns next · '+p.burn.map(k=>name(c,k)+(r.rescued[k]?' (empty)':'')).join(', '))
-  if(Object.keys(p.incoming).length)rows.push('Sparks landing · '+arrivals(c,p))
   if(p.guard.length)rows.push('Stopped · '+p.guard.map(j=>name(c,j)).join(', '))
  }
- if(p.arrival)rows.push('Incoming flock at '+name(c,p.arrival)+'.')
+ if(Object.keys(p.incoming).length)rows.push('Sparks landing · '+arrivals(c,p))
+ if(p.arrival){
+   const k=p.arrival
+   rows.push('Incoming flock at '+name(c,k)+(r.breaks[k]?' · stopped at the break':r.burn[k]||p.burn.includes(k)?' · no nest on burnt ground':'')+'.')
+ }
  if(f.menu==='watch'&&r.n<2)rows.push('Spark → red → white → burnt. Red and white send out more sparks. A wet nest grows slowly. Stop all the nests to end the run.')
- rows.push('Lifted '+r.caught+' · lost '+losses(r).length+' · '+Object.keys(r.rescued).length+' districts clear.')
+ rows.push('Lifted '+r.caught+' · lost '+losses(r).length+' · evacuated '+Object.keys(r.rescued).length+'.')
  return rows.join('\n')
 }
 function cool(r,k,n){
@@ -87,6 +95,9 @@ function orderMenu(c,add){
      const {flights}=project(c,{...r,lure:k})
      const coming=flights.filter(a=>a.to.includes(k)).map(a=>name(c,a.k))
      after=coming.length?'Draws from '+coming.join(', ')+'.':'No flight reaches this road yet.'
+   }else if(key==='wet'||key==='dam'){
+     const left=(r.fire[k]||0)-(key==='dam'?2:1)
+     after=left>0?'Cools to '+grade[left]+'.':'Makes a permanent firebreak.'+(r.fire[k]&&fronts(r).length===1?' Ends the run.':'')
    }
    add(key+k,name(c,k)+' · '+ground,{group:label,hours:0,hint:after||about},()=>useCrew(c,key,k))
  }
@@ -108,7 +119,7 @@ function field(c,add,k){
    const tools=strong(c)||c.has('cloth')
    const cost=strong(c)?{}:{cloth:1}
    add('lift','Lift the '+grade[v]+' nest intact',{group,cost,hours:1,disabled:pain&&c.hp<=pain?'Too hurt to lift':!tools?'Bring cloth, Fire 2 or Wild 3':'',
-    hint:'A firebreak and '+(v===3?'two feathers':'one feather')+' at settlement. '+(pain?'Up to 4 damage. ':'')+(last?'Ends the run.':'')},()=>{
+    hint:'A firebreak and '+(v===3?'two feathers':'one feather')+' at settlement. '+(pain?'Up to '+pain+' damage. ':'')+(last?'Ends the run.':'')},()=>{
       lift(c,r,k)
       if(pain)c.hurt(pain)
       c.log('The nest is as heavy as a soaked coat. Inside the bird’s mouth you see a little landscape, and the sun coming up.')
@@ -167,7 +178,7 @@ export function actions(c,add){
  }
  const delay=r.due-c.hour
  if(k&&fronts(r).some(j=>j!==k))add('march','Ride towards a fire',{group,hours:0,hint:'See distances and ride one road.'},()=>{f.menu='march'})
- add('wait','Wait for flight '+(r.n+1),{hours:delay,group,hint:'Due in '+delay+'h. A time bonus may leave you early.'},()=>{c.log('The bells begin at the western edge of the world.')})
+ add('wait','Wait for flight '+(r.n+1),{scheduled:true,hours:delay,group,hint:'Due in '+delay+'h.'},()=>{c.log('The bells begin at the western edge of the world.')})
  const full=f.menu==='chart'
  add('detail',full?'Fold the wind chart':'Show every flight and wind',{group,hours:0},()=>{f.menu=full?'watch':'chart'})
  add('small','Put the chart away',{group,hours:0,hint:'Flights continue.'},()=>{f.menu=''})

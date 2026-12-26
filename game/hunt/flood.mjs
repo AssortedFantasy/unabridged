@@ -54,7 +54,10 @@ const onboard=(a,k)=>outcome(a,k)==='aboard'
 const waiting=(a,k)=>outcome(a,k)==='out'
 const tasks=a=>Object.keys(people).filter(k=>['out','aboard','crew'].includes(outcome(a,k)))
 const left=(a,j)=>places[j].ids.filter(k=>waiting(a,k))
-const weight=(a,id)=>id==='white'&&a.foster||id==='dog'&&a.whistle||id==='bar'&&a.straps||id==='chest'&&a.cash?1:people[id][0]
+function weight(a,id){
+  if(id==='dog'&&a.whistle)return 0
+  return id==='white'&&a.foster||id==='bar'&&a.straps||id==='chest'&&a.cash?1:people[id][0]
+}
 const loaded=a=>Object.keys(people).filter(k=>onboard(a,k))
 const load=a=>loaded(a).reduce((s,k)=>s+weight(a,k),0)
 const until=(c,a,j)=>a.deadlines[j]-c.hour
@@ -183,7 +186,7 @@ function rescue(c,add,p){
         a.where=j;c.log('You pay out the line through a fold of your sleeve. '+site.risk)
       })
       if(a.help&&!a.team)for(const k of left(a,j)){
-        const length=weight(a,k)===1?2:3
+        const length=weight(a,k)<=1?2:3
         add('crew'+k,'Crew for '+people[k][1],{hours:0,group:'Second boat',disabled:until(c,a,j)<length?'Too late for the crew':'',
           hint:'Bring this load to safety in '+length+'h without using the punt. One crew run.'},()=>{
           a.help--;a.team={id:k,until:h+length};a.status[k]='crew'
@@ -212,11 +215,15 @@ function rescue(c,add,p){
     if(expert)clear(0,'Your trade or equipment saves the hour.')
     else if(tool)clear(1,'Use your tool. You keep it.')
     else clear(2,'Without tools this costs two hours.')
-  }else for(const id of left(a,j))add('aboard'+id,'Lift '+people[id][1],{
-    hours:0,group:'Load',hint:people[id][2]+' Takes '+weight(a,id)+' place(s).',
-    disabled:load(a)+weight(a,id)>a.seats?'Punt is full':''},()=>{
-    a.status[id]='aboard';c.log(people[id][2]+' You pull them into the punt.')
-  })
+  }else for(const id of left(a,j)){
+    const n=weight(a,id)
+    add('aboard'+id,n?'Lift '+people[id][1]:'Whistle the white dog onto the stern',{
+      hours:0,group:'Load',hint:people[id][2]+(n?' Takes '+n+(n===1?' place.':' places.'):' Rides outside the punt. No seat needed.'),
+      disabled:load(a)+n>a.seats?'Punt is full':''},()=>{
+      a.status[id]='aboard'
+      c.log(n?people[id][2]+' You pull them into the punt.':'One high note. A wet nose comes up over the stern. The dog balances on the rudder board, legs wide apart, looking straight ahead.')
+    })
+  }
   function back(n){
     add('row'+n,n?'Row back':'Haul on the warp',{group:'Get ashore',hours:n,
       hint:'Save everyone aboard. '+(n?'Consumes one hour.':'Uses a fast return.')},()=>{

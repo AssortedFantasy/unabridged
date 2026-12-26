@@ -36,7 +36,7 @@ export function hearing(c,add){
     })
     if(f.records.length===3&&!f.tutor)add('speak','Play the voices to the sisters',{group:'Court of Dust',disabled:f.talk?'':'Sweep Ber at the Toll on the White Run. Ask about her belt.'},()=>{
       f.tutor=true
-      c.log('“They asked for one boat,” Tima says. “You took the boat. That was seven years ago.”\n\nBer opens the little wheel. She puts it over Tima’s finger. A ring made out of a pen. “We’ve been diving every day. I was going to do it until they gave up the fisheries. Then I found out the magistrate has been dead for four years.”\n\nTima is the first to speak. “So who’s been paying you?”\n\nBer hands you a folded letter. On the flap, the seal of the estate. On the other side, the assignment of all debts to the highest bidder. The auction is tomorrow.”')
+      c.log('“They asked for one boat,” Tima says. “You took the boat. That was seven years ago.”\n\nBer opens the little wheel. She puts it over Tima’s finger. A ring made out of a pen. “We’ve been diving every day. I was going to do it until they gave up the fisheries. Then I found out the magistrate has been dead for four years.”\n\nTima is the first to speak. “So who’s been paying you?”\n\nBer hands you a folded letter. On the flap, the seal of the estate. On the other side, the assignment of all debts to the highest bidder. At the bottom, in Ber’s hand, a note to the auctioneer. “I have a witness. Hold the sale until we arrive.”')
     })
     if(f.tutor){
       const option=(key,title,hint,action)=>add(key,title,{group:'Buy the debt · choose once',hint},()=>{

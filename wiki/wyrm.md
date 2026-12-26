@@ -36,7 +36,7 @@ You need a surviving house to demand submission. With heart and speech totalling
 
 Choose a quarry on the hunting ledge. Your level comes first. Heights run from 0 to 4 and horizontal gap from 0 to 3. Both sides move together. You strike first. Each move previews damage given and taken. Win in 14 rounds or lose 3 human health. Breaking off is free.
 
-Fire hits hard within one level. Rime drives enemies down two levels and inflicts extra damage when they would go below ground. Thunder works at any height but misses at gap zero. Mirrors return breath, so use claws then. Mantle blocks up to 4 damage and restores two air. Peel away to recover outside biting distance. Building a flue raises your air reserve.
+Fire hits hard within one level. Rime drives enemies down two levels and inflicts extra damage when they would go below ground. Thunder works at any height but misses at gap zero. Mirrors return breath, so use claws then. Mantle blocks up to 4 damage (6 with Tine horns) and restores two air. Peel away to recover outside biting distance. Building a flue raises your air reserve.
 
 Conditions on the Pale Reach at takeoff can give you a move usable once per fight. Steal the wind at force 3 or higher, catch a bolt in a storm, or hunt by ear in fog or snow with wild and sight totalling 2. Guile and stealth totalling 3 unlock a false-wing feint in any weather.
 
@@ -44,7 +44,9 @@ Conditions on the Pale Reach at takeoff can give you a move usable once per figh
 
 From yearling onwards you can escort three parties between the ice and the valleys. Check each move’s forecast. Steps consume food. Warmth and rain protection reduce cold, sight and wild help in poor visibility, and haul adds supplies. Spend a breath to carry the party without cold or fear. Digging in when cold costs one food and restores warmth, courage and breath. The party retreats if warmth or courage hits zero or food drops below zero. You can try again.
 
-At the crossing, use the supply or meet the skill requirement to pass. You can also go the long way for one food and two warmth. Completing an escort restores its settlement to five houses, clears fear, posts a watch and gives three local treasures and a piece of equipment.
+Shelter costs one breath and reduces cold by one for four moves with Furnace or two with Rime or Thunder. Only marching and carrying use a move. Camping and getting past the obstacle leave your shelter intact.
+
+At the crossing, use the supply or meet the skill requirement to pass. Half your speech counts towards Heart and half your focus towards other skills, rounded down. You can also go the long way for one food and two warmth. Completing an escort restores its settlement to five houses, clears fear, posts a watch and gives three local treasures and a piece of equipment.
 
 ### The Bench and the coils
 
@@ -57,6 +59,8 @@ In the dancing coils accept an invitation from an ally. Aim exactly one level ab
 Build a nest, then spend one crown, two ivory and one lens on an egg. It inherits one trait from you and two from your partner. It hatches next winter. You can raise three children, borrow one gift at a time and settle children for income. A settled child can still inherit.
 
 ## Connections
+
+Guide all three companies over the dragon pass to find a witness on [the black road](hound.md) at the Pale Reach.
 
 A Hornet wing or a win in the postman’s round in [The Weight of a Penny](kite.md) unlocks a free gust once per battle. You can build a tower of lenses for the same move plus a dodge. Wild rank 2 or Dragon swaddling helps on the herd trail. Completing the palace gives a Dragon floor tile worth 18 coin at the Pale Reach.
 

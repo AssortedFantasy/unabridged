@@ -73,7 +73,7 @@ function netHouse(c,add,i){
   if(i===10){
     if(f.net==='tied'&&!f.will)add('woman','Ask about the seventh knot',{group},()=>{
       f.will=true
-      c.log('“Every seventh fish went straight up for breeding. On my mother’s river.” Ire wears a ring of braided thread where a finger should be. “Here there’s only this one run a year. Leave me two whole runners from a shoal, I’ll lift the net. Or persuade Verd to split the bone flour. Catch him at the mill when the water’s up.”')
+      c.log('“Every seventh fish went straight up for breeding. On my mother’s river.” Ire wears a ring of braided thread where a finger should be. “Here there’s only this one run a year. Send two whole runners ahead of the shoal. I’ll lift the net before the rest get here. Or persuade Verd to split the bone flour. Catch him at the mill when the water’s up.”')
     })
     if(f.net==='tied'&&f.will)add('cut','Cut the net in two',{group,hint:'Open the bottom channel immediately. The family loses its winter catch until you arrange flour or bring roe.'},()=>{
       f.net='cut';c.log('She takes up an armful of the fallen net. Nearly all of it is blue thread by now.')

@@ -216,13 +216,17 @@ function disposal(c,add){
   if(s.sunk) {
     choice('salvage','Lower the boats for salvage','Divide half the value. '+(s.castlemon?'Survivors already aboard.':f.mercy?'Give up two marks to rescue survivors.':'Leave the survivors. Gain 1 pursuit.'),()=>{
       collect(c,Math.max(2,Math.ceil(s.value/2)-(f.mercy&&!s.castlemon?2:0)))
-      if(s.castlemon)c.log('A barge of clear timber arrives with the last boat.')
+      if(s.castlemon){
+        c.log('A barge of clear timber arrives with the last boat.')
+        if(s.key==='slaver')readKnife(c)
+      }
       else if(f.mercy){cheer(f,1);f.rescued++;c.log('One of the men you fish out of the wreckage has a live kitten under his hat.')}
       else {wanted(f,1);c.log('An empty barrel bumps against the ladder. Someone looks down and takes the ladder in.')}
     })
-    if(!s.castlemon)choice('rescue','Take aboard every survivor','Recover 3 spirit. Reduce pursuit by 2. No salvage.',()=>{
+    if(!s.castlemon)choice('rescue','Take aboard every survivor','Recover 3 spirit. Reduce pursuit by 2. No salvage.'+(s.key==='slaver'&&!f.timebook?' Find the woman with the knife.':''),()=>{
       f.rescued+=2;cheer(f,3);wanted(f,-2)
       c.log('The boats go back and back until there’s only wreckage in the water. A woman who was trying to kill you an hour ago comes up on deck and asks for a mop.')
+      if(s.key==='slaver')readKnife(c)
     })
   } else {
     if(!f.keels.includes(id))choice('commission','Enrol '+escortName(id),'Take the '+vessels[id][1]+' as an escort. '+vessels[id][3]+' Pay 1 spirit in lieu of shares.',()=>{
@@ -232,11 +236,22 @@ function disposal(c,add){
     choice('auction','Send the prize to auction','Keep '+net+' of '+s.value+' marks after shares.',()=>{
       c.log('A knock of the mallet. Her captain takes off his hat.'); collect(c,s.value)
     })
-    choice('parole','Release ship and company','Recover 2 spirit. Reduce pursuit by 2 and gain a favour in the ports.',()=>{
+    choice('parole','Release ship and company','Recover 2 spirit. Reduce pursuit by 2 and gain a favour in the ports.'+(s.key==='slaver'&&f.timebook<2?' Demand the timebook for Scald.':''),()=>{
       cheer(f,2);wanted(f,-2);f.favors.push(id)
       c.log('The two crews part after a short, awkward meal. A folded note on your plate gives a name and an address ashore.')
+      if(s.key==='slaver'&&f.timebook<2){
+        f.timebook=2
+        c.log('The woman on the foredeck points with her knife at the captain’s stool. “He sits on it.” Before he gets his ship back he has to stand up and deliver the timebook. Every day worked under the fifty roofs of Scald is punched through a sheet of tin. Take it there.')
+      }
     })
   }
+}
+// Scald timebook: 1 = know the pressure catch, 2 = have the punched tin,
+// 3 = used at the sheds. The same case is fitted to every prison transport.
+function readKnife(c){
+  if(c.f.timebook)return
+  c.f.timebook=1
+  c.log('The woman from the foredeck is still gripping her knife. You have to unwind the paper through her fingers. Three little drawings of a ship, perfectly level.\n\n“Every transport carries a copy of the timebook. All the days they stole from us at Scald. The catch opens in two fathoms, coming up. Look for my thumbprint. I did six summers.”\n\nOn the caisson barge, pass through 2 / 2 / 2 while raising the Undertaking. Bring the book to the fifty roofs.')
 }
 export default {
   places:{

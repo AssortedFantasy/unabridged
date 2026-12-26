@@ -5,6 +5,7 @@ const grand=[start,take('walk1 walk2 walk3 walk6 walk5 walk4 walk7 walk8 walk9 w
 const across=[straight,take('horn launch punt1 punt2 punt3 drive')]
 const blue=[straight,take('horn launch call call punt1 punt2 punt3 drive call call call settle3')]
 const road=spec=>spec.split(' ').map(k=>'road:'+k)
+const freight=[grand,take('winch route hang2 hang5 hang8 toWinch up loadletters haul up loadcradle down loadteachers haul up loadtel down loadjudge haul route hang6 toWinch up loadpalm down loadmasons haul route hang4 toWinch up loadmare down loadbees haul route hang3 hang5 toWinch up loadark down loadorgan haul')]
 const through=[start,take('walk2 walk4 birds walk8 walk10'),blue[1],take('return tunnel'),
   road('home loft watchbook watchlesson wire03 wire01 wire34 watchbook watchmoulting duet wire14 wire23 duet wire01 wire24 duet wire03 wire14 silence duet wire01 wire23 wire34 wire01'),
   road('watchbook watchislands duet wire12 wire34 wire02 wire01 duet wire03 wire24 wire34 duet wire02 wire14 silence wire01 stairs'),
@@ -22,6 +23,10 @@ export const tests=[
   {name:'The class between the cars',steps:[straight,take('winch up loadcradle down loadteachers haul back lesson home parcel')],check:c=>c.f.class&&c.f.lesson&&c.has('caravanseraiSlate')},
   {name:'A hearing in open air',steps:[straight,take('winch up loadletters haul up loadcradle down loadmasons haul up loadtel down loadjudge haul back home deed')],check:c=>c.f.hearing&&c.f.arrears==='crew'&&c.f.braced.length===3},
   {name:'The first school and a new sign',steps:[straight,take('winch up loadcradle haul up loadtel haul back home house'),{id:'caravanserai:buyout',answer:'The Little Sun'}],check:c=>c.f.foster&&c.f.ward&&c.f.inn==='The Little Sun'},
-  {name:'Every passenger',steps:[grand,take('winch route hang2 hang5 hang8 toWinch up loadletters haul up loadcradle down loadteachers haul up loadtel down loadjudge haul route hang6 toWinch up loadpalm down loadmasons haul route hang4 toWinch up loadmare down loadbees haul route hang3 hang5 toWinch up loadark down loadorgan haul')],check:c=>c.f.tap&&c.f.call&&c.f.freight&&c.has('caravanseraiBoots')},
+  {name:'Every passenger',steps:[freight,take('back home deed walk3 carve walk5 brace winch route hang2 toWinch up loadsalt down loadcoach extra haul back home coach8 coach10')],
+    check:c=>c.f.tap&&c.f.call&&c.f.freight&&c.has('caravanseraiBoots')&&c.done('caravanserai:local')&&c.f.stop===8&&c.at==='caravanserai10'},
+  {name:'A ticket stamped twice',steps:[freight,take('back home'),{id:'caravanserai:buyout',answer:'Pepperton'},
+    take('winch up loadsalt down loadcoach haul route hang7 back coach8 coach0')],
+    check:c=>c.f.inn==='Pepperton'&&c.f.stop===8&&c.f.line[2]===7&&c.at==='caravanserai0'},
   {name:'The pink shadow',steps:[grand,take('winch route hang2 hang5 toWinch up loadsalt haul up loadsalt haul back walk7 beds linePool back winch route hang8 toWinch up loadsalt haul down loadbees haul route hang9 toWinch extra haul')],check:c=>c.f.colony}
 ]

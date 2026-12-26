@@ -62,7 +62,9 @@ Visit the park once before trying to collect a live pair. Outside refuges, study
 
 If you followed a marked animal, look for its name on the carrier and in the yard. While the keepers have it, you can still study other members of the species. The named animal goes home first when you release from that group.
 
-The loan book offers pairs of studied animals you have marked or photographed at quality 5 or better. A ranger loan costs 3 coin. Return groups through the carrier or release one individual at a time from an enclosure.
+The loan book offers pairs of studied animals you have marked, photographed at quality 5 or better, or followed through a successful release. A ranger loan costs 3 coin. Return groups through the carrier or release one individual at a time from an enclosure.
+
+At the animal’s home landscape, **Manage the habitat → Read the census** tracks the population for three midnights after release. More returns join a running count. On each of the first two nights, spend wood to screen prey from hunters or leave a feeding tray for two extra capacity and relief from hunger. A screen may send predators after another species. The last night is unaided. If the population produces young during the count and survives the third night, Maia’s notes give that species +1 welfare in every yard.
 
 - Each of the nine yards can hold three kinds of animal within its space limit. Begin with the centre yard. Build other yards with wood. A second tier raises the limit from 14 to 24.
 - Adjust cover and water to the animals’ preferences. Each yard holds one furnishing. A brush pile protects prey, a water garden cools the ground, a gallery draws visitors and a nesting bank increases births.

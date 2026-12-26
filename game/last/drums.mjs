@@ -28,12 +28,18 @@ export function drillScene(c){
  const lane=(title,y,goal,bad)=>title+' '+y+' → '+goal+(bad.length?' · shells at '+bad.join(', '):'')
  return title+' · '+(limit-d.t)+' beats left.\n'+lane('Reed',d.r,R,badR)+'\n'+lane('Wren',d.g,G,badG)+'\nWren hears '+d.q.map(echoName).join(' then ')+'. Reach both numbers on the same beat.'
 }
-const more=c=>c.done('key:ride')?'Inside your chest the musicians join in. The first notes are horribly loud and then, as you get used to them, as quiet as thought.':c.done('key:house')?'A mouse at the window stands on its hind legs. On its back sits a very small officer, powdered in stone dust, with an invitation from the village.':c.done('key:wake')?'The men from the kitchen come up with their aprons still on. The cook recognises a particular set of the shoulders and the whole room stands up.':'Upstairs a blade taps out the same measure against a door.'
+function more(c){
+ if(c.done('key:ride'))return 'Inside your chest the musicians join in. The first notes are horribly loud and then, as you get used to them, as quiet as thought.'
+ if(c.done('key:house'))return 'A mouse at the window stands on its hind legs. On its back sits a very small officer, powdered in stone dust, with an invitation from the village.'
+ if(c.done('key:wake'))return 'The men from the kitchen come up with their aprons still on. The cook recognises a particular set of the shoulders and the whole room stands up.'
+ if(c.state.bag.knSteel)return 'Long Petal slides a little way out of its scabbard. In the blade you can see a room under the eaves. Someone is lifting a floorboard.'
+ return 'Upstairs a blade taps out the same measure against a door.'
+}
 export function rehearsal(c,add){
  const f=c.f,group='The two drums',d=f.drums
  if(f.concert){
    if(!f.signature)add('signpim','Read the name on the drumhead',{group,hours:0},()=>{
-     f.signature=true;c.log('The signature has been made with a thousand separate pinpricks. Each man must have known where he stood to the nearest hair.\n\n'+more(c))
+     f.signature=true;c.log('The signature has been made with a thousand separate pinpricks. Each man must have known where he stood to the nearest hair.\n\n'+(c.done('key:homeward')?'A bee is darning a tear in the skin. You recognise the little stitch that closed the wound. She has left just enough room for one more name.':'Wren wets her finger and holds it behind the skin. By the light of the fire the name comes out in little stars on her hand. Pim.'))
    })
    if(!f.kept){
      add('redcoat','Leave Pim’s name to the captains',{group,hours:1,hint:'Reed lends his campaign drum. Guide the walking inn with an extra meal.'},()=>{

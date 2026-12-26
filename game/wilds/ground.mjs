@@ -10,11 +10,31 @@ const plans={
   hide:['Build a hide','Start concealed one length closer.','craft','cloth','You make the entrance lower than seems strictly necessary. Even a tall visitor will break the skyline only once.']
 }
 const skill=(c,k)=>['craft','wild'].includes(k)?c.rank(k)>=2:c.trait(k)>=1
+function report(l,i){
+  const r=l.returns?.[i]
+  if(!r)return ''
+  const status=r.counts.length===3?'closed':r.aid==='screen'?'screened':r.aid?'fed':r.counts.length===2?'last night unaided':'open'
+  return ' · release '+(r.counts.join(' → ')||'tonight')+' · '+r.born+' young · '+status+(l.rooted?.[i]?' · park +1':'')
+}
+function aftercare(c,add,l){
+  for(const a of local[c.f.range]){
+    const r=l.returns?.[a.i]
+    if(!r||r.aid||r.counts.length>=2||!l.pop[a.i])continue
+    const group='Tonight · '+a.name
+    const item=['live','scraps','carrion'].includes(a.food)?'fish':'bread'
+    add('tray'+a.i,'Leave a feeding tray',{group,cost:{[item]:1},hint:'Capacity +2 and no hunger tonight. Leaves the run open to hunters.'},()=>{
+      r.aid='tray';c.log('You leave the food still wrapped. By the time you reach the gate a small hole has appeared in the paper.')
+    })
+    if(local[c.f.range].some(p=>p.prey.includes(a.i)))add('screen'+a.i,'Screen the run',{group,cost:{wood:1},hint:'Hunters pass over this prey tonight. They may turn to another species.'},()=>{
+      r.aid='screen';c.log('Split sticks laid crosswise over the trail. There are tracks all the way through before you finish.')
+    })
+  }
+}
 export function worksScene(c){
   const f=c.f,k=f.range,l=f.land[k],w=weather(c,k),a=links(c,k)
   const title=habitats[k][0]+' · '+stage(l)+' · '+w.kind+' '+w.temp+'°. Cover '+l.cover+', water '+l.water+', soil '+l.soil+' (0–9). Richness '+level(l)+'/16. Care '+l.care+'/5. Pressure '+l.hunt+'/5.'
   if(f.landPage==='counts'){
-    return title+'\n\n'+local[k].map((q,i)=>q.name+' · '+l.pop[i]+'/9 · fit '+niche(q,l)+'/6 · '+forms[l.form[i]]).join('\n')
+    return title+(l.returns?'\nRelease counts at three midnights. Choose one aid each of the first two nights. Wild births and a surviving population earn ranger loans and park welfare +1.':'')+'\n\n'+local[k].map((q,i)=>q.name+' · '+l.pop[i]+'/9 · fit '+niche(q,l)+'/6 · '+forms[l.form[i]]+report(l,i)).join('\n')
   }
   if(f.landPage==='food'){
     return 'The arrow points to possible prey. Predators choose among the kinds still present.\n\n'+local[k].map(q=>q.name+' → '+(q.prey.map(i=>local[k][i].name).join(', ')||q.food)).join('\n')+'\n\nDeaths feed cleaners. Cleaners and litter feeders improve the soil. Flower visitors help seed eaters. Browsers can open closed ground. Builders keep water in dry areas.'
@@ -53,6 +73,7 @@ export function works(c,add){
   if(f.landPage){
     add('overview','Habitat ledger',{hours:0,group:'Survey'},()=>{f.landPage='';c.log('You close the inner folds of the map.')})
     if(f.landPage==='build')build(c,add,l)
+    if(f.landPage==='counts'&&l.returns)aftercare(c,add,l)
     return
   }
   for(const [id,title] of [['counts','Read the census'],['food','Trace the food web'],['build','Change the ground']])add(id,title,{hours:0,group:'Survey'},()=>{

@@ -34,6 +34,7 @@ export function postScene(c,q) {
     !built(f,0,2)?' One tooth missing from the reversing gear. A lump of ore would do it.':
     built(f,0,1)?' Elsel stands at the barrier with a very small passenger.':' The returning engine is ready. Elsel is still trying to get a patient fit to travel at the infirmary.'
   if(q===3&&!f.boy)text+=' From under the bridge comes the sound of an occasional sob being stifled.'
+  if(q===0&&f.sent&&!f.read&&!f.boy)text+=f.wall.includes(1)?' The wheel from the cabinet is going round under the desk.':'Vea has sent the list of missing persons away on the mail cart. Its wheels left two deep ruts in the floor.'
   return text
 }
 
@@ -80,9 +81,9 @@ export function post(c,q,a) {
         legacy(c,0,0)
         end(c,0,'minute','Dispatched four trains inside a minute')
       },1,'Dispatch')
-      if(!f.read)a('ledger','Read the list of missing persons','Look for the boy in the park.',()=>{
+      if(!f.read)a('ledger','Read the list of missing persons',f.boy?'Tell Vea who came out from under the bridge.':'Look for the boy in the park.',()=>{
         f.read=true
-        c.log('The last name entered is TAN. “The porter’s boy,” says Vea. “Took his bucket out to put the fire out all by himself. His mother has gone the length of the line with a lantern.”')
+        c.log(f.boy?'TAN. Vea writes FOUND beside the name, presses hard and peels the page away. On every sheet below it, in faint relief, FOUND.':'The last name entered is TAN. “The porter’s boy,” says Vea. “Took his bucket out to put the fire out all by himself. His mother has gone the length of the line with a lantern.”')
       })
     }
     if(!(f.extra&bit(q))) {
@@ -94,6 +95,11 @@ export function post(c,q,a) {
       },1,'Make room','',old?{}:[{iron:1},{wood:1},{oil:1},{salt:1}][q])
     }
   }
+  // Dispatch takes the roll away. Its sound remains in the cart wheel.
+  if(q===0&&f.sent&&!f.read&&!f.boy&&f.wall.includes(1))a('ledger','Listen to the last roll call','Recover a missing name from the wheel’s echo.',()=>{
+    f.read=true
+    c.log('Vea takes the little circle of air from you. She runs a pencil round the inside. With every turn of the rim a voice says “Here.”\n\nA silence, a quarter of the way round. Vea stops the pencil. “Tan?” From under the bridge in Winter park, very faintly, comes the beat of a stick on a bucket.')
+  },1,'The missing boy')
   if(q===3&&!f.boy) {
     if(!f.track)a('track','Track the footprints','Learn who is hiding here.',()=>{
       f.track=true

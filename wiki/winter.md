@@ -90,6 +90,12 @@ For early sailing, complete all three lifeboat jobs, scout the Gulf at flood or 
 
 Find the sounding book on Split Tooth before the chart hearing, or amend the record later. Hear Noll’s confidence for another peaceful solution. Bring two food to the Yard to recruit the dogs, then let Sunday lead for tracking gear and five servings. Any that won't fit stay tagged at the Yard. At the Gulf, catch the whale line and try **Haul hard, Take a turn, Pay out, Brace, Brace, Haul hard, Pay out, Take a turn**. Return to the Garden for black bees. Plant a Garden cutting in the forest for another way to read the dial.
 
+### Parish of the Deep
+
+After freeing the whale, **Listen at the breathing hole** at the Gulf to refill the stones to 22 warmth. Answer the submerged bell for 8 warmth. Spend the next breath to send 8 heat to camp, recover 8 sledge warmth, or wake one sleeping hand at camp for 6 sledge warmth and no food. Waking someone this way still leaves a break in the watch.
+
+One breath serves one request. The next comes two watches later. If you wait at the Gulf, the camp has to survive both changes of watch. You can leave and come back.
+
 ### The other fires
 
 - **Red Ladle, 11.** Send two coals, or one after feeding the visitors at the meeting. Open the letter and write back. At the tower restore the lamp with four warmth and a scrap or Oss. Pack two servings for the baby. Take the baby to the Gulf for a landing, then meet the family at the mess table after opening the packet route. If Noll already met his daughter by lamplight, bring him back to the quay after the landing for a second meeting in person.

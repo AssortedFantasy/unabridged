@@ -97,7 +97,15 @@ export function controls(c,add){
   }
   const path=aim(c)!=null?pilot(c):null
   if(path?.length>=(f.projects[6]?1:2)&&!f.driving&&!f.wheel&&(f.outcome||c.done('atlas:finish')||f.town)){
-    add('coast','Follow the pilot · '+path.length+' beats',{group,hours:f.projects[6]?Math.ceil(path.length/2):path.length,hint:dest(aim(c),f.t+path.length)+' via '+path.map(m=>m[1].toLowerCase()).join(', ')+'.'},()=>advance(c,aim(c),path.length))
+    add('coast','Follow the pilot · '+path.length+' beats',{group,hours:f.projects[6]?Math.ceil(path.length/2):path.length,hint:dest(aim(c),f.t+path.length)+' via '+path.map(m=>m[1].toLowerCase()).join(', ')+'.'},()=>{
+      // A sky-to-sky shortcut can spend several beats under the lip.
+      const q=aim(c)
+      if(!f.under&&side(at(q,f.t+path.length))==='sky'&&path.some((m,i)=>side(at(m[2],f.t+i+1))==='cave')){
+        f.under=true;c.mark('fold','Crossed the lip of the river')
+        c.log('Halfway there the pilot takes you under. For a few beats you can see a city hanging by its ankles. Then the sky comes back.')
+      }
+      advance(c,q,path.length)
+    })
   }
 }
 const towns={

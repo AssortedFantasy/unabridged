@@ -36,7 +36,7 @@ export function report(c){
   const f=c.f
   if(!f.war)return helped(f)>=3?'Speak to the deputy at the Fox and Firkin when ready. The warrant starts a 24-hour retreat.':''
   if(active(f))return 'The last retreat. '+safe(f)+'/6 clear, '+f.harm+' late. Volunteers left: '+f.orders.length+'.\n'+plan(c)
-  const wounded=f.harm?'\nCarry the wounded home from '+fronts.filter((_,i)=>f.rescue[i]==='late').map(([k])=>c.place(k).name).join(', ')+'.':''
+  const wounded=f.harm?'\nCarry the wounded home from '+fronts.filter((_,i)=>f.rescue[i]==='late').map(([k])=>c.place(k).name).join(', ')+'. Or lay an unbroken road through their stops ending at the Fox.':''
   if(f.end)return {
     river:'A public road. Walk to the Fox for free from any stop with a witness.',
     child:'A child inherits the way. She waits for you at the Fox.',
@@ -68,6 +68,50 @@ export function march(c,from,to){
 }
 function save(c,i,reason,text){
   c.f.rescue[i]=reason;c.log(text);c.xp(fronts[i][4],2);c.give('houndMedal')
+}
+// A direct lift and a coach journey settle the same stretchers. The order
+// of filing the warrant and bringing the last one in makes no difference.
+function escorts(c){
+  const f=c.f
+  if(f.end&&!f.harm&&!spent(f))c.mark('escorts','No one left by the road')
+}
+function home(c,i){
+  const f=c.f
+  f.rescue[i]='mended';f.harm--;c.xp('heart',2)
+  c.log([
+    'A woman has put her best tablecloth under him to keep the soil out of the wound. At the last turn in the path you look back. She is still at the gate in her bathrobe.',
+    'While you lower him past the guns he whistles the signal for a ceasefire. A long way upriver, another battery answers.',
+    'You pole the last barge across. Its passenger insists on getting out a penny for the fare. His fingers won’t close. You hold his hand around it all the way over.',
+    'The kennelman has sent out three dogs to keep her warm. They take turns riding on her chest until you get her down to the green.',
+    'The boy asks who carried his drum away. You take him up the road to find it. The man in the next bed at the Fox has been keeping it for him.',
+    'You sling the lamp through the crook of your elbow to leave both hands free. Along the valley the farmhouse lights go out one by one behind you.'
+  ][i])
+  if(!f.harm){
+    c.mark('stretcher','Brought the last of the wounded home')
+    c.log('At the Fox the deputy takes down the list from the door. Sail waits until she has folded it away before he gets up.')
+    escorts(c)
+  }
+}
+export function stretchers(c,add,p){
+  const f=c.f
+  if(!f.battle||!f.harm)return
+  const waiting=f.road.map(({k})=>fronts.findIndex(([stop])=>stop===k)).filter(i=>f.rescue[i]==='late')
+  const places=waiting.map(i=>c.place(fronts[i][0]).name)
+  const disabled=f.guest!=null?'Let your passenger off to fold back the seats.':
+    !waiting.length?'Lay a road from a wounded person’s stop.':
+    p.joints.includes(false)?'A stretcher cannot cross a gap.':
+    f.road.at(-1).k!=='inn'?'Finish at the Fox and Firkin.':''
+  add('litter','Drive the stretcher wagon to the Fox',{group:'The last retreat',hours:2,disabled,
+    hint:'One continuous road. No tolls. '+(places.length?'Pick up at '+places.join(', ')+'.':'Visit any of the wounded in your journal.')},()=>{
+    c.log('You fold the seats flat. A little ring in the floor lifts out of its socket and the coach settles very gently into the grass. Somebody has done all this before.')
+    for(const i of waiting)home(c,i)
+    f.home='inn';c.move('inn')
+    if(waiting.length>=3)c.mark('wagon','Three or more stretchers on one road')
+    if(waiting.length===fronts.length){
+      c.log('They ask the drummer to call the roll. He has no drum, so he beats time on the roof of the coach with the flat of his hand.\n\nSix names. Six answers.\n\nFrom somewhere deep in the Yearwood there comes the sound of seven hundred men knocking on wood.')
+      c.mark('roll','Answered all six names on one journey')
+    }
+  })
 }
 export function pursuit(c,add){
   const f=c.f
@@ -104,21 +148,7 @@ export function pursuit(c,add){
     return
   }
   const i=fronts.findIndex(([k])=>c.at===k)
-  if(i!==-1&&f.rescue[i]==='late')add('mend'+i,'Carry the wounded home',{group,hours:6,hint:'Spend six hours on foot or two with a good mount.' ,...c.state.gear.mount?{hours:2}:{}},()=>{
-    f.rescue[i]='mended';f.harm--;c.xp('heart',2)
-    c.log([
-      'A woman has put her best tablecloth under him to keep the soil out of the wound. At the last turn in the path you look back. She is still at the gate in her bathrobe.',
-      'While you lower him past the guns he whistles the signal for a ceasefire. A long way upriver, another battery answers.',
-      'You pole the last barge across. Its passenger insists on getting out a penny for the fare. His fingers won’t close. You hold his hand around it all the way over.',
-      'The kennelman has sent out three dogs to keep her warm. They take turns riding on her chest until you get her down to the green.',
-      'The boy asks who carried his drum away. You take him up the road to find it. The man in the next bed at the Fox has been keeping it for him.',
-      'You sling the lamp through the crook of your elbow to leave both hands free. Along the valley the farmhouse lights go out one by one behind you.'
-    ][i])
-    if(!f.harm){
-      c.mark('stretcher','Brought the last of the wounded home')
-      c.log('At the Fox the deputy takes down the list from the door. Sail waits until she has folded it away before he gets up.')
-    }
-  })
+  if(i!==-1&&f.rescue[i]==='late')add('mend'+i,'Carry the wounded home',{group,hours:c.state.gear.mount?2:6,hint:'Spend six hours on foot or two with a good mount.'},()=>home(c,i))
   if(f.end||c.at!=='inn')return
   if(!f.talk)add('talk','Find the deputy’s father',{group,hours:0},()=>{
     f.talk=1
@@ -128,7 +158,7 @@ export function pursuit(c,add){
   function ending(id,label,title,desc,hint,disabled){
     add(id,label,{group,hours:1,hint,disabled},()=>{
       f.end=id;c.log(desc);c.mark(id,title);c.give('houndHeart')
-      if(!f.harm&&spent(f)===0)c.mark('escorts','No one left by the road')
+      escorts(c)
     })
   }
   ending('king','Return the warrant to the Crown','The long pension',

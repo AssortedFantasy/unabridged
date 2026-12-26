@@ -1,5 +1,6 @@
-import {roads,ends,known,pattern,symbol} from './roads.mjs'
+import {roads,ends,known,pattern,symbol,witnessStory} from './roads.mjs'
 import {passengers,helped,caravan,dividends} from './caravan.mjs'
+import {stretchers} from './pursuit.mjs'
 export const roadName=(c,k)=>c.place(k).name
 // Old saves can contain the same rope tied in both directions. Show one
 // crossing but keep both knots in the carriage so each rope can be recovered.
@@ -93,7 +94,7 @@ function journey(c,add,p){
         c.xp('wild')
       }
       if(known(c,k)&&!f.visited.includes(k)){
-        f.visited.push(k);seen.push(row[3]||'The people here remember you.');c.xp('heart',2)
+        f.visited.push(k);seen.push(witnessStory(c,k));c.xp('heart',2)
       }
     }
     if(!p.joints.includes(false)&&p.light>=2)c.mark('knot','A continuous road')
@@ -130,6 +131,7 @@ export function train(c,add){
     if(f.guest!=null)caravan(c,add,p)
     else if(helped(f)<7)tab('folk','Choose a passenger','Look for the lost people of the Reversal.')
     map(c,add,p)
+    stretchers(c,add,p)
     journey(c,add,p)
   }else if(f.tab==='folk'){
     caravan(c,add,p);tab('road','Arrange a road')

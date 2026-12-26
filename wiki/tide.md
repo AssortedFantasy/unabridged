@@ -68,6 +68,8 @@ With Heart plus Speech 4, promise a ship’s hands safe passage to remove two op
 
 Three votes pass a law. Your first mate backs you. The deck backs you at spirit 5 or higher, Petty once the crew have had four marks in shares. The wounded fund gives one mark in three to the crew, rounded up, and repairs 3 hull per division. Equal shares give them half, rounded up, and restore 2 spirit. Captain’s privilege gives them a single mark and costs 1 spirit.
 
+The castaway vote governs salvage. You can always give up the salvage entirely to take everyone aboard. Look for the woman with the knife on the Undertaking if you plan to visit Scald.
+
 ## Harbours
 
 Sail under truce from the chartroom. To take a port, win a siege, earn a charter, restore exiles with two favours under the asylum law, gain a local ally and win a vote, or steal a gate pass from the signal loft. The inspector moves **after** each gallery action. Avoid his next position. The bell draws him to where you stand on your next action. Complete the local street story for an extra cover point. Leaving drops your bird and working copy but retains completed work.
@@ -103,6 +105,14 @@ Keep the ferry at Pale and call Pale. Move to Vesper and call Vesper. Return to 
 ### Resolve the claims
 
 Reinstate two claimants and resolve the third to form a society. Take its daily sick berth and 2 spirit at Orr Ferry. Paying someone 3 marks closes their case without reinstatement. Alternatively sue after resolving all three cases. This pays 18 marks and gives the audit ledger but voids your commission and raises pursuit by 3.
+
+### The stolen summers at Scald
+
+Board the Undertaking and release the ship and company to demand its timebook. Alternatively sink it and take aboard every survivor, or send Lemon Prison’s boats before salvage. The woman with the knife shows you how to open the case. Raise the Undertaking on the caisson barge through **2 / 2 / 2** and surface. You can try again on another prison transport.
+
+To get both Sister Vine and the book, blow stern, keel and bow, then keep settings twice. Flood bow for one beat, lock bow for one, then blow bow. The ordinary hull latch at 3 / 4 / 4 and the timebook catch work independently.
+
+At Scald, hear the girl in the fifty roofs. Use the book to discharge the workers and open a Crown port to surrender without pursuit. If the gates are already open or the port is yours, gain a favour and lose 2 pursuit instead. You can also bring it after helping the family. A strike earns the same follow-up favour and pursuit reduction. If you bought the family’s time, the cook returns your 3 marks and owes you a favour.
 
 ### Two ways to start
 

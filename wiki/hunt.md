@@ -62,6 +62,8 @@ After recording six species, ask Ulla for **red writs**. They pay 2 extra coin. 
 
 **Follow** waits with a band and walks beside it to the next halt. **Return** leaves camp at the public place you’re actually visiting. Use the normal roads to get ahead and visit the drovers there. Open the route book to see all three bands, collect wages or wait in place for the next movement. Put away the tally at the lodge to hide the camp actions. This leaves the herd on its own.
 
+Use **Trace the losses** in the route book to see where a band lost calves or adults this passage. After it settles and before ordering another passage, pick one of those stops. Send a hay cart for one bread to add four feed, or hire watchers for three coin to add two help. Each band can have one cart waiting. It stays until that band arrives, even if the band takes a different fork for several trips.
+
 ### Working a halt
 
 1. Watch a band. Compare the remaining hours with the length of a watch. Read one sign before intervening. All three identify the threat and increase trust. You can still act after just one if the signs are clear.
@@ -87,6 +89,8 @@ At the destination **after a completed passage**, check flood watch before order
 
 Your [past and trade](path.md) can change field observations, leading and rescue work. Local choices such as fixing the pumps in [Candle Fen](fen.md) or making peace in [the Sorrel Sea](nomad.md) change food or danger at crossings. A watch at the pass, ferry, Hartwood, Kettle Country, Pale Reach or Sorrel Sea can be brought back to a corresponding [Moth House preserve](moth.md).
 
+The first share earns you a witness on [the black road](hound.md). If you handle every crossing there yourself, Sail helps keep hounds clear at Houndfell and gives you a useful whistle for the flood.
+
 ## Spoilers
 
 ### All four lights
@@ -96,6 +100,8 @@ Capacity is set when you take the punt. Combined haul, sail and might of 1 and 4
 One tested rescue starts as a siege veteran and shield-bearer wearing the kettle helm, with knife, rope and wood. Row out to the red wagon, split the tilt with your knife, take both people and row back. Lift the rail by trade and load both groups of cattle. Bring Hett and the dog from the bridge with your rope. Finally use wood to free Ada and the wage chest. Loading is free. You must be back on the bank **by** each deadline. A fast return costs no time.
 
 Pera helps feed future market stops, Hett protects cliff crossings, Ada protects fords and the white dog helps on ground with at least three wolves and lets you consult the hounds instantly on lodge hunts. The chest pays sixteen coin into the route book and gives a hauling strap.
+
+Settle the case of Surf’s cow from the wreck or earn Sail’s help before taking the punt. At the bridge you can then whistle the white dog onto the stern even when Hett fills both seats. Bring the punt back in time to save them both.
 
 ### First kill or first release
 

@@ -182,7 +182,7 @@ function commit(c,p,q,type,text){
   if(type==='lane')q.fence=false
   c.log(text+' '+benefits[type]+' The household cuts you a tally.')
   if(p.pacts.length===6)c.mark('gates','Agreed six local uses for the white road')
-  if(p.pacts.length===20){c.mark('common','Brought all twenty households to the common table');c.give('huntCharter')}
+  if(p.pacts.length===20){c.mark('charter','Brought all twenty households to the common table');c.give('huntCharter')}
 }
 export function neighbour(c,add,p,q){
   const t=host(p,q)

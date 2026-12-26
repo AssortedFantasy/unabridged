@@ -26,7 +26,7 @@ const explicit={
   coast:'shore',rim:'shore',ink:'shore',jade:'jade',bone:'jade',fen:'marsh',still:'marsh',
   inn:'orr',green:'orr',market:'orr',woods:'orr',quay:'orr',vine:'orr',orchard:'orr',
   court:'court',ruin:'court',brass:'court',spire:'court',free:'court',veil:'court',glass:'court',
-  high:'high',pass:'high',fell:'high',red:'high',sky:'sky',clock:'sky',frost:'frost',steppe:'steppe',
+  high:'high',pass:'high',fell:'high',summerHouse:'high',red:'high',sky:'sky',clock:'sky',frost:'frost',steppe:'steppe',
   sun:'sun',under:'deep',mine:'deep'
 }
 const families={

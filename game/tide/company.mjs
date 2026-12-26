@@ -10,7 +10,7 @@ const laws=[
   ['equal','Equal shares','Half to the crew, rounded up. Restore 2 spirit from prize money.',f=>f.shares==='equal',f=>{f.shares='equal'},[1,1,1,0,1],'Every hand gets a small bone counter. Piers walks half a mile across the harbour to give one to the boy who turns the grindstone.'],
   ['captain','Captain’s privilege','Keep all but 1 mark. Lose 1 spirit per purse divided.',f=>f.shares==='captain',f=>{f.shares='captain'},[0,0,0,1,0],'Petty turns the hourglass on its side and waits through a long silence. “Entered under protest,” she says.'],
   ['wound','Wounded fund','One mark in three for the crew, rounded up. Repair 3 hull when sharing.',f=>f.shares==='wound',f=>{f.shares='wound'},[1,0,1,1,0],'The first claim is for a lost eye. The claimant was born without it. Under the new law the question is whether he would have used it in a fight. The answer is yes.'],
-  ['refuse','Take no castaways','Keep the full salvage share. Gain 1 pursuit when leaving survivors.',f=>!f.mercy,f=>{f.mercy=false},[0,1,0,1,0],'Ash picks up a knife. Before anyone can stop her she has cut the names of the old boats into the mess table. “So we know where to look if it’s us.”'],
+  ['refuse','Leave castaways during salvage','Keep the full salvage share. Gain 1 pursuit when leaving survivors. You can still forgo salvage to save everyone.',f=>!f.mercy,f=>{f.mercy=false},[0,1,0,1,0],'Ash picks up a knife. Before anyone can stop her she has cut the names of the old boats into the mess table. “So we know where to look if it’s us.”'],
   ['mercy','Put out rescue boats','Give up 2 marks of salvage to save lives. Recover 1 spirit.',f=>f.mercy,f=>{f.mercy=true},[0,1,1,0,1],'They fit new white rowlocks to both boats that very afternoon.'],
   ['boardLaw','First over the rail','Add 1 boarding strength. Pay 2 marks now for injury insurance.',f=>f.boardLaw,f=>{f.boardLaw=true;pay(f,-2)},[1,1,0,0,1],'It is decided that anyone first aboard by accident still qualifies. The cooks, who berth on the outside of the line, applaud.'],
   ['exiles','A berth for exiles','Paroled captains may petition to take a port without firing.',f=>f.exiles,f=>{f.exiles=true},[0,0,1,1,0],'All the dry lockers are let out to governments in exile. You can tell whose is whose by the smell of the tobacco.'],
@@ -23,7 +23,7 @@ function tally(f,law){
   if(f.captain)votes[Object.keys(officers).indexOf(f.captain)+1]=1
   return {count:votes.reduce((a,b)=>a+b,0),names:voters.filter((_,i)=>votes[i]).join(', ')}
 }
-const articles=f=>'Shares · '+{wound:'wounded fund',equal:'equal division',captain:'captain’s privilege'}[f.shares]+' · '+(f.mercy?'rescue boats':'leave castaways')+(f.boardLaw?' · boarding insurance':'')+(f.exiles?' · asylum':'')+(f.school?' · school':'')+'.'
+const articles=f=>'Shares · '+{wound:'wounded fund',equal:'equal division',captain:'captain’s privilege'}[f.shares]+' · '+(f.mercy?'rescue boats':'leave castaways during salvage')+(f.boardLaw?' · boarding insurance':'')+(f.exiles?' · asylum':'')+(f.school?' · school':'')+'.'
 function council(c,add){
   const f=c.f
   for(const law of laws){

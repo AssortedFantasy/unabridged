@@ -199,8 +199,13 @@ export function sky(c,add){
     if(id==='signal'&&(d.signal||!f.mate&&!f.cubs.length))continue
     if(id==='dodge'&&f.wing!==0&&!f.build.vane)continue
     const {q,text,loss,damage}=simulate(f,id)
-    const info=(id==='breathe'?breaths[f.breath]:a[4])+' '+read(q)+'.'
-    add('air'+id,a[0]+' · give '+damage+', take '+loss,{hours:0,group:['rush','dive','hook','breathe','signal'].includes(id)?'Strike':'Manoeuvre',hint:info,disabled:d.air<a[3]?'Need '+a[3]+' air.':''},()=>{
+    const detail=id==='breathe'?breaths[f.breath]+(f.build.lamp?' Shrines add 2.':''):
+      id==='cover'&&f.horn===2?'Tine horns block 6. Recover air and shelter from branches.':
+      id==='dive'&&f.wing===2?'Hooked wings strike 6 at contact within one level after a full dive. Regain air.':
+      id==='hook'&&f.horn===0?'Saw horns hit 5 at contact within one level. Drive them down two.':a[4]
+    const info=detail+' '+read(q)+'.'
+    const result=damage<0?'heal enemy '+(-damage):'give '+damage
+    add('air'+id,a[0]+' · '+result+', take '+loss,{hours:0,group:['rush','dive','hook','breathe','signal'].includes(id)?'Strike':'Manoeuvre',hint:info,disabled:d.air<a[3]?'Need '+a[3]+' air.':''},()=>{
       f.duel=q
       c.log(a[0]+'. '+(damage>0?'Your blow takes '+damage+' blood. ':'')+(loss?'You lose '+loss+'. ':'')+text)
       if(q.their===0){

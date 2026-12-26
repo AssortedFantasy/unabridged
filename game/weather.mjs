@@ -110,10 +110,10 @@ function yard(c,add){
 }
 function forecastWait(c,add,z){
   const a=nextEvent(c)
-  if(z===a.z&&c.hour<a.start)add('approach','Wait for the onset',{group:'Watch',hours:a.start-c.hour,hint:'Wait until '+day(a.start)+'. Time passes everywhere.'},()=>{
+  if(z===a.z&&c.hour<a.start)add('approach','Wait for the onset',{group:'Watch',scheduled:true,hours:a.start-c.hour,hint:'Wait until '+day(a.start)+'. Time passes everywhere.'},()=>{
     c.log('The air moves. Someone at the end of the street begins to run.')
   })
-  if(z===a.z&&c.hour>=a.start)add('decide','Wait for the verdict',{group:'Watch',hours:a.peak-c.hour,hint:'Resolution at '+day(a.peak)+'. Time passes everywhere.'},()=>c.log('You lay out the register and wait.'))
+  if(z===a.z&&c.hour>=a.start)add('decide','Wait for the verdict',{group:'Watch',scheduled:true,hours:a.peak-c.hour,hint:'Resolution at '+day(a.peak)+'. Time passes everywhere.'},()=>c.log('You lay out the register and wait.'))
 }
 export default {
   id:'weather',title:'The Weather Yard',needs:['giant'],

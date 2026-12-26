@@ -17,6 +17,8 @@ const quests=[
   'Salt flats burn like ash. Bring all five animals out alive, both bells through the east chimney.'
 ]
 const other=f=>f.weathered||f.studies.length>=6
+const heel=c=>c.state.bag.hsHeel&&c.wears('hsHeel')
+const reached=(c,r)=>r.tab===0||r.tab>0&&heel(c)
 function completeRain(c,r){
   const f=c.f,live=r.hp.every(Boolean),win=live&&(r.age===1?r.fed>=4:r.pos[0]===2&&r.pos[1]===2)
   const mark=r.age===1?'tar':'fire'
@@ -49,22 +51,22 @@ function awards(c,r) {
     f.all=true;c.mark('whole','Brought an entire landscape through the fire')
     c.log('It happens at the instant the fire goes out. Rain continues to fall. The bells set off along a path they have never taken before. A little country of their own making. In the middle of the road you find a single black feather.')
   }
-  if((r.tab===0||r.tab>0&&c.state.bag.hsHeel&&c.wears('hsHeel'))&&!f.home){
+  if(reached(c,r)&&!f.home){
     if(r.tab>0)c.log('Your heel touches the ground once and the plain moves sideways. The west gate is just in reach.')
     f.home=true;c.mark('tab','Brought Tab back from the Running Wall');c.xp('heart',4)
     c.log('You put out a hand beyond the gate. He grabs your arm with both hands and in his fright nearly has the two of you over the edge. One step onto the road and he begins to cough. Below the cliff somebody drops a saw.\n\nYou let him down in the basket. Marit is waiting at Sawyers’ Lip.')
   }
-  f.last='Last rain '+r.record.map(fmt).join('')+'. '+stats(r)+'. Meals '+r.fed+', fruit '+r.visits+'. '+(newborn.length?'New living casts at the quarry below — '+newborn.join(', ')+'.':'No new casts.')+(f.ready&&!f.home?' Tab missed the west gate.':'')
+  f.last='Last rain '+r.record.map(fmt).join('')+'. '+stats(r)+'. Meals '+r.fed+', fruit '+r.visits+'. '+(newborn.length?'New living casts at the quarry below — '+newborn.join(', ')+'.':'No new casts.')+(f.ready&&!f.home?r.tab<0?' Tab turned to stone.':' Tab missed the west gate.':'')
   c.log(f.last)
   if(!c.done('fossil:rain'))c.mark('rain','Watched the last day of the summer plain')
   f.run=null
 }
 
 const postAllowed=r=>r.tab>=0&&r.prints.includes(3)&&!r.patched.includes(3)
-const tabText=r=>{
+const tabText=(c,r)=>{
   if(r.tab<0)return ''
   const id=rider(r)
-  return 'Tab at '+fmt(r.tab)+' → '+(r.cast===3?'post':id<0?'no ride':names[id])+'. Change rides each day. End west. No ride or a lost mount sends him back into stone.'
+  return 'Tab at '+fmt(r.tab)+' → '+(r.cast===3?'post':id<0?'no ride':names[id])+'. Change mounts every rain. The swarm cannot carry him. '+(heel(c)?'The first farmer’s heel brings him home from any lane.':'End west.')+' No ride or a lost mount sends him back into stone.'
 }
 export function migrateScene(c){
   const f=c.f,r=f.run
@@ -72,10 +74,19 @@ export function migrateScene(c){
   if(!r)return [goals,f.last,c.done('fossil:rain')&&!other(f)&&!c.state.flags.history?.open&&'Study six beds, settle the farm or date the first layer at the Cutting to find two older rains.'].filter(Boolean).join('\n\n')
   if(r.menu)return [...guide,quests[r.age]||goals,'Climb all five strides in one set of tracks to learn its call. Studying an outcrop from the wall lets you expose an older bed for future migrations.'].join('\n\n')
   const map=field(r).map((g,x)=>fmt(x)+' '+g+' ('+site(3*r.t+x)+')').join(' · ')
-  return [r.age?buried[r.age]+' · '+quests[r.age]:'','Rain '+(r.t+1)+'/5 · '+map,stats(r)+'. Meals '+r.fed+'/2, fruit '+r.visits+'/2. W west, M middle, E east. Numbers show life.',tabText(r),r.cast<0?'':calls[r.cast]+' ready. '+explains[r.cast]].filter(Boolean).join('\n')
+  const tally=r.age===2?'':r.age===1?' Meals '+r.fed+'/4.':' Meals '+r.fed+'/2, fruit '+r.visits+'/2.'
+  return [r.age?buried[r.age]+' · '+quests[r.age]:'','Rain '+(r.t+1)+'/5 · '+map,stats(r)+'.'+tally+' W west, M middle, E east. Numbers show life.',tabText(c,r),r.cast<0?'':calls[r.cast]+' ready. '+explains[r.cast]].filter(Boolean).join('\n')
 }
-function forecast(r,x){
+function forecast(c,r,x){
   const {next,events}=step(r,x)
+  if(next.tab>=0){
+    if(next.t===5)events.push(reached(c,next)?'Tab reaches Marit':'Tab misses the gate')
+    else{
+      const mounts=carriers(next).map(i=>names[i])
+      if(postAllowed(next))mounts.push('Post')
+      events.push(mounts.length?'next ride · '+mounts.join(' or '):'no ride next rain')
+    }
+  }
   return stats(next)+(events.length?'. '+events.join(', ')+'.':'')
 }
 export function migrateActions(c,add){
@@ -112,7 +123,7 @@ export function migrateActions(c,add){
   })
   if(r.menu)return
   for(const x of [0,1,2]){
-    add('pour'+x,'Rain in the '+cuts[x],{group:'Forecast',hint:forecast(r,x)},()=>{
+    add('pour'+x,'Rain in the '+cuts[x],{group:'Forecast',hint:forecast(c,r,x)},()=>{
       const {next,events}=step(r,x)
       c.log('Rain in the '+cuts[x]+'. '+(events.join('. ')||'The whole line moves ahead')+'.')
       if(next.t===5)awards(c,next)

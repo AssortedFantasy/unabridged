@@ -129,6 +129,16 @@ function arrive(c,p,b,k,hour,delay=0) {
   b.at=k;b.stops++;b.walk.push(k);b.crossing=''
   b.depart=hour+12+delay+(w.storm?4:0)+(q.grass>=4?2:0)+Number(b.i===2)
   b.issue={sign,reads:[],choice:'',help:0,watch:false,meal:0,decided:false,den:false,halt:false}
+  // A relief cart stays at the named stop even if the herd takes another fork.
+  if(b.cart?.at===k){
+    if(b.cart.hay)b.issue.meal+=4
+    else b.issue.help+=2
+    b.issue.relief=b.cart.hay?'Four feeds from the hay cart':'Two extra hands on watch'
+    b.cart=null
+    const msg=b.name+' · '+c.place(k).name+'. '+b.issue.relief+'.'
+    logBook(p,msg)
+    if(c.at==='huntCamp'&&(p.stop===k||p.follow===b.i))c.log(msg)
+  }
   const outcome=p.flood?.status
   if(outcome){
     if(q.aspect==='ford'&&outcome.Ada==='safe')b.issue.help++
@@ -156,7 +166,7 @@ export function launch(c,p){
   for(const b of p.bands){
     if(p.number>1&&!p.returning)breed(c,p,b)
     if(b.i===2&&p.jobs[2]?.side===1)b.fat=9
-    b.done=false;b.walk=[];b.stops=0;b.miss=0
+    b.done=false;b.walk=[];b.stops=0;b.miss=0;b.losses=[]
     arrive(c,p,b,p.stop,c.hour,6*b.i)
   }
   const src=c.place(p.stop).name
@@ -233,7 +243,11 @@ function depart(c,p,b){
   const now=b.depart,q=p.sites[b.at],r=b.issue,x=exposure(c,p,b)
   const next=ranking(c,p,b)[0]
   recover(c,q,now)
-  const dead=kill(p,b,x.loss)
+  const before=b.calf,dead=kill(p,b,x.loss)
+  if(dead){
+    const calves=before-b.calf
+    ;(b.losses??=[]).push({at:b.at,calves,adults:dead-calves,shortage:x.shortage,pressure:x.pressure,defence:x.defence})
+  }
   const fed=x.shortage===0
   b.fat=cap(b.fat+(fed?1:-x.shortage)-Number(x.w.storm||x.w.frost),9)
   b.fear=cap(b.fear+(dead?2:x.risk>1?1:-1),6)
