@@ -1,6 +1,8 @@
 // Moth House off veil. Goods mothDust, mothSilk, mothHour.
 // Deeds moth:friend, bell, hatch, line, twelve, album, parks, ring, weave, master, crowns,
 // room, round, statute, charter/guild/strike, partition. Pattern Rooms at mothWard.
+// :rafter gives a Hunt pin. :cats, :nine, :fold and :catloft/catroam/catquilt
+// from the roof. A travelling familiar of origin 'roof' lends a badge to fairy.
 import {species,hearts,frames,blushes} from './moth/book.mjs'
 import {size,party,option,addPet,bedroom,profile,fatigue} from './moth/life.mjs'
 import {cart,cartScene,street,dispatchLead,modify,after} from './moth/work.mjs'
@@ -10,6 +12,9 @@ import {wildScene,field,rounds} from './moth/wild.mjs'
 import {quilt,quiltScene} from './moth/quilt.mjs'
 import {league,leagueScene} from './moth/league.mjs'
 import {tests} from './moth/routes.mjs'
+import {roofState,roofScene,roofActions} from './moth/roof.mjs'
+import {catSchool,foster} from './moth/tenth.mjs'
+import {roofTests} from './moth/rooftests.mjs'
 
 const items={
   mothDust:{name:'Pillow dust',desc:'Six colours of soft dust from the bells of a dream. Used in preserves, the exercise yard and on the hatching quilt.'},
@@ -17,6 +22,7 @@ const items={
   mothHour:{name:'Folded hour',desc:'Sixty minutes in a tiny pleat. Spend at Moth House to refresh the entire loft and finish incubation instantly.'}
 }
 const routes=[
+  [['upstairs'],roofScene,roofActions],
   [['sewing'],sewingScene,sewing],
   [['doors','door','turn','haven','post','portraits','column'],wildScene,field],
   [['loft','care','train','lessons'],profile,bedroom],
@@ -71,6 +77,7 @@ function actions(c,add) {
     nav('cart','Inspect the day cart','cart',null,'Put your team to work in the waking world.')
     nav('sewing','Take a companion or sew gear','sewing',()=>{f.pattern=''},'Carry an awake runner for bonuses on the roads.')
     rounds(c,add)
+    nav('upstairs',f.roof?'Resume the roof outing':'Follow the cats onto the roof','upstairs',()=>{f.pane=''},'Send awake runners after the nine lives of Mo’s old cat.','','The tenth life')
     add('brush','Brush out the bedding',{hours:2,group:'Housework',hint:'Collect two pillow dust.'},()=>{
       c.give('mothDust',2);c.xp('craft');c.log('The trick is to stop just as the shadows of the sleepers begin to show through the sheets.')
     })
@@ -86,12 +93,15 @@ function actions(c,add) {
     return
   }
   route(f)[2](c,add)
+  if(f.page==='care')catSchool(c,add,f.pets[f.eye])
+  if(f.page==='quilt')foster(c,add,f.egg)
   if(f.page!=='bout')nav('house','Back to Mo','house',()=>{f.glimpse=null},'','','Moth House')
 }
 export default {
   id:'moth',title:'Moth House',guide:{at:'veil',text:'Adopt a dream familiar, train a relay team and raise new species under Mo’s quilt.'},
   places:{...rooms,mothHouse:{name:'Moth House',links:['veil'],desc:'A lodging house with six enormous beds and several hundred very small ones. Along the walls a pulse of colour travels through shut curtains.'}},
   enrich,bonuses,items:{...items,...cloth},init:()=>({
+    ...roofState(),
     escort:0,imprints:[],pattern:'',
     serial:0,pets:{},team:[],album:{},eye:0,other:0,leaf:0,filter:-1,page:'house',door:0,glimpse:null,
     havens:{},posts:{},finished:[],egg:null,hatches:0,locks:[],ring:null,won:{},fixture:'',division:0,
@@ -110,6 +120,7 @@ export default {
     const f=c.f
     if(f.egg)return 'Moth House at the Velvet Border. Egg '+(c.hour>=f.egg.due?'ready on the quilt.':'ready in '+(f.egg.due-c.hour)+'h.')
     if(f.ring)return 'A league fixture is waiting at Moth House. Return to play or concede.'
+    if(f.roof)return 'On the roof of Moth House · '+f.attic.length+'/9 lives. Beat '+f.roof.t+'/'+f.roof.limit+'.'
     if(f.work&&!f.guest)return dispatchLead(f)
-  },tests
+  },tests:[...tests,...roofTests]
 }

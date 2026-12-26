@@ -7,7 +7,12 @@ const coast=[p('@fell @woods @green @market @quay @coast'),ride(4,lines[4])]
 const three=[start,coast,p('@quay @market @pass @ruin'),ride(2,lines[2]),
   p('lesson2 @glass @orchard'),ride(3,lines[3]),p('@vine @green @woods @fell @fairyFord')]
 const finish=[three,ride(6,lines[6])]
+const roof=[start,p('wear:fairyBridle bridle beasts beast2 shut @fell @sky @clock @veil @mothHouse moth:welcome1 moth:upstairs moth:climb'),
+  p('moth:rooftalent moth:imprint moth:tilego1 moth:tiletake0 moth:tilego0 moth:tileblanket moth:tilego4 moth:tiletake1 moth:tilego0 moth:comeDown'),
+  p('moth:roofprints moth:fold0 moth:climb moth:tilego1 moth:tilego2 moth:tilego6 moth:tilego15 moth:tiletake9 moth:tilego14 moth:tileblanket moth:tilego10 moth:tilego9 moth:tilego5 moth:tilego0 moth:comeDown')]
 export const tests=[
+  {name:'Hound and Milk make a Morning errand',steps:[roof,p('moth:house moth:sewing moth:ride2 @veil @clock @sky ride5 pick0 heart pick1 pet')],
+    check:c=>c.state.flags.moth.pets[2].kind===0&&c.f.race.b.r[0].l===0&&c.f.race.b.r[1].k===2&&c.f.race.b.pins===2},
   {name:'first landing',steps:start,check:c=>c.f.won[0]&&c.has('fairyBridle')&&c.f.pairs.includes(12)},
   {name:'sing for a Doe',steps:[ford,ride(0,'song '+lines[0]),p('wear:fairyBridle bridle beasts beast1 pantry loafiron')],check:c=>c.has('iron')&&c.f.dew===5},
   {name:'pause in the river',steps:[ford,p('ride0 go pick0 pin undo pause @fell @fairyFord ride0 reset pick2 k0 pick1 l2 land')],check:c=>c.f.won[0]},

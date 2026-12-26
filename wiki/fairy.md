@@ -31,6 +31,8 @@ Milk earns dew for a rest of four hours or more, Key for a timed action that ear
 
 Bring an awake travelling companion from [Moth House](moth.md). Once each ride you can give a rider the familiar’s mount for the rest of the ride. Hound lends Hound, Kite lends Stag, Tortoise lends Cat, Mouse lends Hare, Newt lends Seal and Moth lends Doe.
 
+Return one keepsake on the roof at Moth House for another pin on every ride. After two, fold any captured pair as a paper familiar. A rescued paper companion can lend a badge too. Sun, Rain, Moss, Coal, Glass and Night lend Milk, Key, Briar, Veil, Spur and Bell respectively.
+
 ## Spoilers
 
 Let them ride once. Exchange Alis and Will’s mounts, then let them ride again. Land and read the marriage lines.

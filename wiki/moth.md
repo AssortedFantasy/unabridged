@@ -76,6 +76,32 @@ The first saucer fight uses your leader alone. Most fixtures admit three. Bring 
 
 ## Connections
 
+### The tenth life
+
+**Follow the cats onto the roof** at Mo’s. The awake team goes up together. Each outing lasts 18 beats plus the highest rank. On a beat, move one runner or use an action. Switch leaders freely. Waiting runners stay where you put them. Only roof actions advance the patrols. You can go back to Mo or leave the house and resume with the same crew later.
+
+Start by taking the Milk tooth from the Pantry and returning to the Hatch. Each delivery earns two growth for the carrier, one pillow dust for a keepsake and a permanent advantage on the roof. Look for lives and switches to check the other locations and requirements.
+
+- The cats strike on the roof they **land on**. Passing through a cat that’s leaving is safe. Check the action forecast for hits, including those on waiting runners. Watch the cats for the next fourteen beats. Cover everyone for three safe beats with a blanket.
+- A hit sends a runner home and puts their cargo back. Three strikes or dawn end the outing. Keep anything you delivered. Restart as often as you like.
+- Stand on a switch or leave a tin soldier there. At the same roof, use tricks to pass cargo between runners.
+- Use tricks for a free heart spell, twice at rank 3. If a runner has different hidden traits you can switch between both sets on the roof. The waking runner keeps their original traits.
+
+| Frame | Movement | Heart | Spell |
+|---|---|---|---|
+| Hound | Follow a cat to its current roof | Sun | Freeze cats for three beats |
+| Kite | Cross diagonally | Rain | Remove strikes and fill cups |
+| Tortoise | Safe on switches, no heavy load penalty | Moss | Hold a switch for the night |
+| Mouse | Travel between corners | Coal | Return home with cargo |
+| Newt | Swim between Wash, Well, Furnace and Barge | Glass | Jump to the opposite square |
+| Moth | Fly to a pressed switch | Night | Four beats of cover |
+
+After two deliveries, **Fold paper familiars** before climbing. Pick up the dream at the marked roof and take it home. It learns its rescuer’s regular signature and carries the rescuer’s current roof frame and heart as hidden traits. Each keepsake unlocks a pattern. A repeat rescue costs one dust.
+
+Every captured mount and badge pair in [the Wild Hunt](fairy.md) also gives a pattern. Equip the Foxglove bridle before climbing to try its current combination with each runner. Take a rescued paper familiar as a travelling companion to lend both a mount and a badge in the Hunt. Your first keepsake gives a spare pin there.
+
+### Away from the roof
+
 The [Long Kennel](hunt.md) cradle opens Moss early. Finishing [the King’s Survey](atlas.md) opens Glass early.
 
 At Mo’s choose **Take a companion or sew gear**. An awake team member can travel with you and add two traits throughout the world. A shoulder harness doubles both. Rank 4 adds a skill. If the companion sleeps or leaves the team, the bonuses stop. Select the empty perch to turn them off. The embroidery case saves one dust on a pinned inheritance.
@@ -85,6 +111,14 @@ Following rag oxen in the [Long Kennel](hunt.md) unlocks lessons at preserves. O
 Inspect the day cart to opt into paid work in [Brackenford](core.md) and on the far roads. Matching day workers save an hour and earn two extra coin, then rest three hours. Special stops use your best awake runner for goods and growth. Return to Mo to get off duty.
 
 ## Spoilers
+
+### The cats
+
+Six keepsakes open the brakes at Clock and Lantern. With a fresh patrol, reach Clock by beat 3 and stop Red at Well. On beat 10 use cover, step into Well and pick up the cats. White arrives on beat 11. Drop through to the Hatch if you have the tooth.
+
+End the outing to choose a permanent home. The loft lets you train any temperament at a familiar’s care page. The skylight opens all 36 paper patterns. With all nine lives, the quilt lets you replace an egg’s visible frame or heart with one from a trained, awake, unsealed familiar for one dust. This clears the selected lesson.
+
+Linn’s room under the stairs gives an extra blanket. Her berth holds Lantern down. A charter in the Pattern Rooms unlocks all your recorded species as paper dreams. The Guild pays four coin per new paper species. With the silk feed cut, repeat rescues cost nothing.
 
 ### A league route
 

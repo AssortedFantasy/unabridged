@@ -55,5 +55,5 @@ export default {
       (f.hidden?'Crossings hidden at Whiteclover Ford.':names.length?'Rides left · '+names.join(', ')+'. ':'All five witnesses. ')+
       (f.aid?'Help · '+aid[f.aid].name+'. ':'')+f.pairs.length+' pairs caught.'
   },
-  tests
+  needs:['moth'],tests
 }

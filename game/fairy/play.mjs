@@ -16,12 +16,12 @@ function recite(d,id){
 export function escort(c){
   const m=c.state.flags.moth,p=m?.pets[m.escort]
   if(!p||p.away||p.sleep>c.hour||!m.team.includes(p.id))return null
-  return {name:p.name,k:[2,4,3,0,5,1][Math.floor(p.kind/6)]}
+  return {name:p.name,k:[2,4,3,0,5,1][Math.floor(p.kind/6)],l:p.origin==='roof'?p.kind%6:-1}
 }
 function reset(c,id){
   const f=c.f,p=escort(c)
   f.race={id,eye:-1,undo:[],b:{...start(chases[id],1+Number(c.done('moth:rafter'))+Number(f.vow===1)),
-    spare:!!f.aid,aid:f.aid,mount:f.k,pet:p?p.k:-1}}
+    spare:!!f.aid,aid:f.aid,mount:f.k,pet:p?p.k:-1,heart:p?p.l:-1}}
 }
 const titles=['Brought the missing wife ashore','Strung a river between two brothers','Corked the thirteenth knight','Raised the lightning orchard','Gave a wave three days off','Taught a groom to fall','Took the reins of the Wild Hunt']
 const found=(f,b)=>[...new Set(b.r.filter(x=>x.o).map(x=>x.k*6+x.l))].filter(p=>!f.pairs.includes(p))
@@ -50,7 +50,7 @@ function land(c){
 export function enter(c,add,id){
   const d=chases[id],f=c.f,p=escort(c),resume=f.race?.id===id
   if(f.race&&!resume)return
-  const help=p?' '+p.name+' can lend '+saddle(p.k)+'.':''
+  const help=p?' '+p.name+' can lend '+saddle(p.k)+(p.l>=0?' and '+signs[p.l]:'')+'.':''
   add('ride'+id,(resume?'Resume · ':f.won[id]?'Ride again · ':'Ride · ')+d.name,{
     group:'The Wild Hunt',hours:resume?0:1,hint:resume?d.goal:d.hook+help+(f.won[id]?' Catch more pairs.':'')
   },()=>{
@@ -65,6 +65,7 @@ export function ringScene(c){
   const more=[]
   if(b.spare)more.push(aid[b.aid].name+' once.')
   if(b.pet>=0)more.push('Familiar · '+saddle(b.pet)+' once.')
+  if(b.heart>=0)more.push('Paper heart · '+signs[b.heart]+' once.')
   if(d.win(b))more.push('You can land now. New pairs · '+(combinations(found(c.f,b))||'none')+'.')
   else if(b.t===d.max)more.push('They have passed. Undo a stroke or call them back for free.')
   if(id===6)more.push(laws[b.r[0].l].name+' · '+laws[b.r[0].l].hint)
@@ -108,6 +109,7 @@ export function moves(c,add){
       if(b.spare&&b.aid===3)tryIt('pip',eye,null,'Reflect '+x.name+' through 0')
       if(b.spare&&b.aid===5)tryIt('flight',eye,null,'Call '+saddle(b.mount)+' for '+x.name)
       if(b.pet>=0)tryIt('pet',eye,null,'Familiar · give '+x.name+' '+saddle(b.pet))
+      if(b.heart>=0)tryIt('heart',eye,null,'Paper heart · give '+x.name+' '+signs[b.heart])
       btn('drop','Let go of '+x.name,()=>{q.eye=-1;c.log('The name slips off your tongue.')},'No stroke.')
     }
   }
