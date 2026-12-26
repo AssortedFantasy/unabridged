@@ -31,7 +31,7 @@ const signals=[
   ['Recall the brigade',24,'8 together · 16 post · 20 iron · 24 post','Ise’s whistle answers. The pipe runs all the way to Stoke. She works her way up the ladder with her helmet under one arm and hands you a very wet invitation to dinner.']
 ]
 const signalText=r=>r.wire.map(x=>x.join(' ')).join(' · ')||'silence'
-const sample=(f,n)=>run({team:f.team.map((p,i)=>({...p,at:'ABC'[i],load:'',n:0})),pulse:0,stores:fresh()},n)
+const sample=(f,n)=>run({team:f.team.map((p,i)=>({...p,at:'ABC'[i],out:false,load:'',n:0})),pulse:0,stores:fresh()},n)
 const remaining=f=>signals.findIndex((_,i)=>!f.signals.includes(i))
 export function shed(c){
   const f=c.f

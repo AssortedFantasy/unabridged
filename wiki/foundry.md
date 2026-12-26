@@ -26,6 +26,12 @@ At the drum, trace eight pulses for free. Only explicit runs move the ponies. Th
 
 Each shoe adds a step. Springs add two if empty after the first pickup. Plates let heavy freight move on odd pulses. Floats open the flooded E–F crossing then. Hooks carry two lots. With a hook and bell a pony can get two lots out of a mill with stock for just one.
 
+## Camera tours
+
+Take an empty pony on tour from the stable. It leaves the live ring until you return it there. Timing trials can still use a copy. Equip the Camera pony as a mount for the benefits of its two fittings. A shoe gives 2 speed, a hook 3 haul, a plate 2 guard, a bell 2 speech, a spring 2 might and a float 2 sail.
+
+Read the camera book at the stable or a listed stop. Photograph two places on the same glass. Day runs from 06 through 17. The interval counts all elapsed hours between exposures, including rests. You can erase the last exposure at any stop. Develop the glass at the stable. Each fulfilled commission earns eight coin and a piece of equipment.
+
 ## Connections
 
 Use black tin or white zinc spar from the [Stone Register](stone.md) in the Ninth Borough for three charges and six thin runners. Statuary bronze gives eight and twelve. [Candle rush wax](fen.md) and [Letter wax](core.md) each line six pours. A lined pour gets twelve metal instead of eleven.

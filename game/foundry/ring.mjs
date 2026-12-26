@@ -15,7 +15,7 @@ const fits={
   F:'Cross the E–F flood on odd pulses too.',B:'Ring for a free second lot from a working mill when it has only one. Fit a hook too.'
 }
 const freight=p=>p.load?p.n+' '+goods[p.load][0]+' → '+goods[p.load][1]:'empty'
-const card=p=>p.name+' · '+p.at+(p.dir===1?' →':' ←')+' '+(p.route||'parked')+' · '+freight(p)+' · '+(bill(p.gear)||'bare')+(p.strip?' · '+p.strip:'')
+const card=p=>p.name+' · '+(p.out?'camera tour · ':'')+p.at+(p.dir===1?' →':' ←')+' '+(p.route||'parked')+' · '+freight(p)+' · '+(bill(p.gear)||'bare')+(p.strip?' · '+p.strip:'')
 const inventory=s=>'D coal '+s.A+' · F pears '+s.B+' · G dinners '+s.F+', oil '+s.C+' · E windows '+s.G+' · H iron '+s.D
 const routeText='Clockwise A B C D E F G H then A. Empty ponies load at marked letters only. Deliver at the destination even if unmarked. One stop per step. Ponies move in stable order.\n\nA coal → D iron → H returns → A charges. B pears → F dinners and C oil both feed G. A dinner and oil make one lit window → E letters → A. Mills need one incoming lot of each kind per load unit. On odd pulses iron and returns stand still and the E–F crossing shuts.'
 const horse=(i,name)=>({name,at:['A','B','C'][i],route:['ADH','BFG','C'][i],dir:1,gear:'',load:'',n:0})
@@ -36,6 +36,7 @@ export function saddles(c,add){
   }
   if(!p)return
   for(const [j,q] of f.team.entries())if(q!==p)add('pick'+j,'Select '+q.name,{hours:0},()=>{f.pick=j;c.log(card(q))})
+  if(p.out)return
   add('orders','Change pickups for '+p.name,{hours:0,input:{label:'Any of A–H, or a dash to park empty',initial:p.route||'-',limit:20},hint:'Only the stops matter. ADH brings charges. Try BEFG and C together for letters.'},answer=>{
     const a=answer.toUpperCase().replace(/[ ,]/g,'')
     if(!/^([A-H]+|-)$/.test(a)||a==='-'&&p.load)return c.log('Use pickup letters A to H. Only empty ponies can park.')
@@ -74,7 +75,7 @@ export function run(f,count){
     const odd=++result.pulse%2
     let home=''
     for(const p of team){
-      if(!p.route)continue
+      if(!p.route||p.out)continue
       const signal=p.strip?.[(result.pulse-1)%p.strip.length]
       if(signal==='-'){
         if(count===1)result.log.push(p.name+' waits at '+p.at)
@@ -118,7 +119,7 @@ export function drive(c,add){
   if(!f.team.length)return
   for(const n of [1,4,8,16]){
     const r=run(f,n)
-    add('run'+n,'Run '+n+' pulse'+(n===1?'':'s'),{hours:Math.ceil(n/4),disabled:f.team.some(p=>p.route)?'':'All parked.',hint:show(r)+(n===1?' · '+r.log.join('. '):'')},()=>{
+    add('run'+n,'Run '+n+' pulse'+(n===1?'':'s'),{hours:Math.ceil(n/4),disabled:f.team.some(p=>p.route&&!p.out)?'':'All parked or on tour.',hint:show(r)+(n===1?' · '+r.log.join('. '):'')},()=>{
       const first=!f.mail&&r.mail,meet=!f.meet&&r.meet
       f.team=r.team;f.pulse=r.pulse;f.stores=r.stores
       f.loads+=r.loads;f.feed+=r.loads;f.mail+=r.mail;f.lit+=r.lit;f.meet||=r.meet

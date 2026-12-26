@@ -8,6 +8,7 @@ import {office,wages,next,pay} from './foundry/office.mjs'
 import {civic,chamber,session,visit} from './foundry/charter.mjs'
 import {wire,copy,shed,timing} from './foundry/relay.mjs'
 import {housing,landing,tenants} from './foundry/house.mjs'
+import {camera,cameraItems,cameraWork,riding,roadNote} from './foundry/camera.mjs'
 import {tests} from './foundry/tests.mjs'
 const places={
   foundryRooms:{name:'The Crooked Rooms',links:['foundryBelow'],desc:'Two floors of lodgings on a staircase that goes all the way round the shaft. The last tenant can reach through a little door and shake hands with the first.'},
@@ -20,6 +21,7 @@ const places={
   foundryTable:{name:'The speaking table',links:['foundryBelow'],desc:'An engineer has made a table at which the smallest voice will carry. It sits on six chairs. The delegates have to stand.'}
 }
 const items={
+  ...cameraItems,
   foundryMap:{name:'Winnie’s hand map',desc:'The world in the palm of a schoolteacher’s hand, skilfully printed on linen.',slot:'offhand',tags:'cloth map record',traits:{sight:2,wild:1,lore:1},value:22},
   foundryClock:{name:'Double birthday clock',desc:'One face tells the age you are, the other how old you would have been.',slot:'charm',tags:'metal brass clock',traits:{speed:2,luck:2},value:22},
   foundryCow:{name:'Shaft cow',desc:'A broad-backed yellow cow and an entourage of three.',slot:'mount',tags:'animal mount',traits:{haul:3,heart:1,warmth:1},value:25},
@@ -41,9 +43,13 @@ const local={foundryHall:[wages,pay],foundryFloor:[floor,casting],foundryStable:
   }]}
 export default {
   id:'foundry',title:'The Pit Ponies of Neverday',guide:{at:'brass',text:'Enter Crown & Thistle, cast three brass ponies and run the freight ring under the Ninth Borough.'},
-  places,items,init:()=>({...setup(),...depot(),...office(),...civic(),...wire(),house:housing()}),tick,
-  actions(c,add){local[c.at]?.[1](c,add);if(c.at==='foundryStable')copy(c,add)},
+  places,items,init:()=>({...setup(),...depot(),...office(),...civic(),...wire(),...camera(),house:housing()}),tick,bonuses:riding,
+  actions(c,add){
+    local[c.at]?.[1](c,add)
+    if(c.at==='foundryStable')copy(c,add)
+    if(c.f.rider>=0||c.at==='foundryStable')cameraWork(c,add)
+  },
   scene(c){return local[c.at]?.[0](c)},
-  journal(c){if(c.f.pours)return next(c.f)+(c.f.job?' '+c.f.job.n+' pours due.':'')},
+  journal(c){if(c.f.pours)return (roadNote(c)||next(c.f))+(c.f.job?' '+c.f.job.n+' pours due.':'')},
   tests
 }
