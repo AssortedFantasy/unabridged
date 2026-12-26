@@ -9,6 +9,8 @@ const roof=[response,start,play('F F H H bridgeC3 bench jack drive X @red @fell 
 const meals=[chorus,play('bench tow express take rolls relay shuttle rolls proof run4 loop express take rolls !JFHRFFP run12')]
 const wedding=[meals,play('switch bench tow rolls !F3JRFPLF'),play('run12 switch express take transfer switch rolls !B3RF2RFP run12 express take rolls !BRF3P run12')]
 export default [
+  {name:'A route over a rift',steps:[twins,play('switch map'),{id:'furnaces:chart',answer:'D1'},play('run12')],check:c=>c.f.crew[1].pos==='D1'},
+  {name:'A roll for both pilots',steps:[twins,play('rolls relay shuttle rolls shelf'),{id:'furnaces:savecard0',answer:'First water'},play('switch loadcard0 run4')],check:c=>c.f.crew[1].pos==='D4'&&c.f.crew[1].w===2&&c.f.shelf[0].label==='First water'},
   {name:'Two towels for a bride',steps:wedding,check:c=>c.has('furnacesCab')&&c.f.ran.length===4},
   {name:'A rule instead of an odometer',steps:[start,play('rolls relay'),{id:'furnaces:wire',answer:'A D4 P *F'},play('rolls !A run4')],check:c=>c.f.paid.b&&c.f.crew[0].pc===1},
   {name:'Cyclic relay fails closed',steps:[start,play('rolls relay'),{id:'furnaces:wire',answer:'A D4 P A'},play('rolls !A run4')],check:c=>!c.f.crew[0].wires&&c.f.step===0},
@@ -22,7 +24,3 @@ export default [
   {name:'A roll while away',steps:[start,play('rolls !F3P proof wind @red -rest')],check:c=>c.f.paid.b&&c.f.wind===0},
   {name:'Catch the roof',steps:[start,play('F F H H bridgeC3')],check:c=>c.f.land.C3==='%'&&c.has('furnacesPlug')}
 ]
-
-
-
-

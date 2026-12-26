@@ -1,4 +1,4 @@
-import {bed,tile,taps,terrain,offset,well,gap} from './burn.mjs'
+import {tile,offset,gap} from './burn.mjs'
 import {wagon,cap,limit,plate} from './boiler.mjs'
 import {served} from './people.mjs'
 

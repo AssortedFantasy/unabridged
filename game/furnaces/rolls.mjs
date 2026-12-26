@@ -1,5 +1,5 @@
-import {taps,tile,dirs,ground,offset,terrain} from './burn.mjs'
-import {fire,course,active,plate,actions,plan,describe} from './boiler.mjs'
+import {dirs} from './burn.mjs'
+import {fire,course,active,plate,actions} from './boiler.mjs'
 import {wake,honk} from './street.mjs'
 import {relay} from './relay.mjs'
 import {delivery,note} from './express.mjs'
@@ -28,7 +28,7 @@ export function beat(c,cmd='',loud=true){
   f.step++
   for(const [i,v] of f.crew.entries()){
     const a=plans[i]
-    if(!a.read&&!cmd&&!a.hold)continue
+    if(!a.read&&!(cmd&&i===f.helm)&&!a.hold)continue
     if(cmd&&i===f.helm&&v.copy){
       v.record=(v.record+cmd).slice(-96)
     }
@@ -66,18 +66,20 @@ export function run(c,count,loud=true){
 // Use exactly the same integrator in the dry run and the live boiler.
 function proof(c){
   const f=JSON.parse(JSON.stringify(c.f))
-  const events=[]
-  const ghost={f,log:s=>events.push(s),give(){},mark(){},xp(){}}
+  const ghost={f,log(){},give(){},mark(){},xp(){}}
   const rows=[]
   const shipment=!!f.express
   let stop=''
   for(let k=0;k<32;k++){
-    const before=f.step
+    const before=f.step,orders=course(f).plans
     stop=beat(ghost,'',false)
-    if(f.step>before)rows.push(f.crew.map(w=>w.pos+' '+dirs[w.d][0].toUpperCase()+' '+w.p+'/'+w.w).join('   |   '))
+    if(f.step>before)rows.push(f.crew.map((w,i)=>{
+      const a=orders[i]
+      return a.ch+(a.hold?'*':'')+' '+w.pos+' '+dirs[w.d][0].toUpperCase()+' '+w.p+'/'+w.w+(w.broken?' burst':w.parcel==='cricket'?' cricket':'')
+    }).join('   |   '))
     if(stop)break
   }
-  c.log('Paper trial · square, facing, pressure/water\n'+rows.map((r,i)=>(i+1)+'   '+r).join('\n')+'\n'+(stop||'Trial ends at 32 strokes.')+(shipment?' '+(note(f)||(f.ran.length>c.f.ran.length?'Express delivered.':'Express failed.')):''))
+  c.log('Paper trial · lever (* regulator), square, facing, pressure/water\n'+rows.map((r,i)=>(i+1)+'   '+r).join('\n')+'\n'+(stop||'Trial ends at 32 strokes.')+(shipment?' '+(note(f)||(f.ran.length>c.f.ran.length?'Express delivered.':'Express failed.')):''))
 }
 export function head(v){
   return !v.tape?'blank':(active(v)?'running':v.pc===v.tape.length?'finished':'parked')+' '+v.pc+'/'+v.tape.length+' · '+(v.loop?'loop':'once')+' · '+(v.auto?(v.trim?'regulated to 6':'regulated'):'raw')
@@ -106,6 +108,7 @@ function mount(c,v,tape){
 }
 export function rolls(c,add,v){
   const f=c.f,group='Punch rolls',on=f.crew.some(active)
+  add('shelf','Roll cupboard',{group:'Inspector',hours:0,hint:'Save four named rolls and their relay settings. Share them with the other bath.'},()=>{f.page='shelf';c.log('The cupboard has a little salt in the bottom to keep the rolls dry.')})
   add('relay','Signal box',{group,hours:0,hint:'Teach the rolls conditional orders with six relays.'},()=>{f.page='relay';c.log('The relays open like six pairs of brass scissors.')})
   add('write','Punch a new roll',{hours:0,group,input:{label:'Strokes for '+v.name,initial:v.tape||'F3P',limit:120},hint:'Mount and start it at the first letter. F3P from A4 serves Bread Street.'},answer=>{
     const s=expand(answer)

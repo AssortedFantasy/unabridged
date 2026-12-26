@@ -1,4 +1,4 @@
-import {dirs,ground,income,offset,tile,well,taps,sites,terrain} from './burn.mjs'
+import {dirs,income,offset,tile,well,taps,sites,terrain} from './burn.mjs'
 
 import {wire} from './relay.mjs'
 export const actions={
@@ -96,4 +96,3 @@ export function fire(v,a){
   if(a.burst){v.broken=true;v.p=v.w=0;return}
   Object.assign(v,{pos:a.pos,p:a.p,d:a.d,w:a.w})
 }
-

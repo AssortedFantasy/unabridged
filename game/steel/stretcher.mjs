@@ -27,9 +27,9 @@ export function patientScene(b){
   const r=b.rescue
   if(!r)return ''
   const line='\n\nStretcher · you at '+(b.you+1)+(r.trial?' · ':' · exit 1 · ')+r.a.map(p=>label(p)+(r.trial&&!p.safe?' → '+(p.end+1):'')).join(' / ')+'.'
-  if(r.trial)return line+'\n'+(failed(r.a)?'The cart has intervened. Try again on a fresh trail.':safe(r.a)?'Everyone safe. Leave with them or finish the fight.':b.result==='win'?'Too late for the certificate. Settle the fight to return.':circuits[r.k].rules+(r.k==='watch'?' Steady '+(r.steady||0)+'/2.':''))
+  if(r.trial)return line+'\n'+(failed(r.a)?'The cart has intervened. Try again on a fresh trail.':safe(r.a)?(b.result==='win'?'Everyone safe. Settle the fight.':'Everyone safe. Leave with them or finish the fight.'):b.result==='win'?'Too late for the certificate. Settle the fight to return.':circuits[r.k].rules+(r.k==='watch'?' Steady '+(r.steady||0)+'/2.':''))
   return line+'\n'+(failed(r.a)?'The relief crew intervenes. Withdraw or finish the fight and try the call again.':
-    safe(r.a)?'All safe. Take them out now or stay for the fight.':
+    safe(r.a)?(b.result==='win'?'Everyone out under fire. Settle the fight.':'All safe. Take them out now or stay for the fight.'):
     b.result==='win'?ready(r.a)?'All secure. Settle the fight for a rescue after battle.':'The cart will return for those left loose. Try the call again after settling the fight.':
     danger(b)+(r.wrap?' · sheltered '+r.wrap:''))
 }

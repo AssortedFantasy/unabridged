@@ -1,4 +1,4 @@
-import {taps,tile,well,sites,ground,bed,offset} from './burn.mjs'
+import {taps,tile,well,sites,bed,offset} from './burn.mjs'
 import {cap} from './boiler.mjs'
 
 export const homes={
@@ -140,4 +140,3 @@ export function bread(c,add,v){
     c.log('The little dish fills and goes on filling. A seam opens down the middle of the dough, just the shape of Bread Street. It takes four loaves to get it back down to size.')
   })
 }
-

@@ -26,6 +26,10 @@ Record hand strokes or punch letters. **F3P** means forward three times, then pu
 
 Choose how many hours to give the rolls. You spend the full time even if they finish early. Winding lets the rolls advance while you travel or rest, for up to 24 hours. Stop the clockwork before taking the levers. Otherwise the baths wait for your commands.
 
+The roll cupboard keeps four named copies, including loop, regulator and relay settings. Either bath can load a copy. Road Ward fittings and the brake stay with the bath.
+
+After your first delivery to Red Berth, raising a second bath or earning the [surveyor’s chain](atlas.md), the chart can punch a route to any clear square. Park the other roll. Tracing a route replaces the pilot’s roll and uses no water, pumps or horns. It avoids thawing a frozen parcel. Use the paper trial if you change anything before departure.
+
 ### Signal box
 
 Open the signal box from Punch rolls. Fit the Bread Street shuttle for a looping return service from A4 facing east. Try on paper, then run or wind the rolls. To make your own, set up to six relays named A, C, D, G, T and W. Separate rules with commas.

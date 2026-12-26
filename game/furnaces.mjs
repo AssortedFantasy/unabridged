@@ -1,14 +1,18 @@
 // Public entry off red. The two baths, roll heads, local terraforming and
-// service record live in f.crew/land/paid. furnaces:water[bior] addresses,
+// service record live in f.crew/land/paid. f.street.off maps relocated
+// households to permanent homes. f.ran records the express sequence.
+// The cart in steel reads the boiler pearl, sling and wedding carriage.
+// furnaces:water[bior] addresses,
 // :circuit, :roots, :letter, :burst, :twin and :bells persist after leaving.
-import {grid,tile,terrain,well,horizon,taps,sites} from './furnaces/burn.mjs'
+import {grid,tile,terrain,well,horizon,taps} from './furnaces/burn.mjs'
 import {actions,plate,describe,course,wagon,active} from './furnaces/boiler.mjs'
-import {rolls,head,tapeScene,run,beat} from './furnaces/rolls.mjs'
+import {rolls,tapeScene,run,beat} from './furnaces/rolls.mjs'
 import {goal,bread,homes,district} from './furnaces/people.mjs'
 import {bench,benchScene,salvage} from './furnaces/bench.mjs'
 import {board,street,duties,roadItems} from './furnaces/street.mjs'
 import {relayScene,relayActions} from './furnaces/relay.mjs'
 import {expressScene,expressActions,note} from './furnaces/express.mjs'
+import {shelf,shelfText,planner} from './furnaces/chart.mjs'
 import tests from './furnaces/tests.mjs'
 
 const items={
@@ -26,7 +30,7 @@ const items={
 const pages={drive:'Steering levers',map:'Chart of the Burn',rolls:'Punch rolls',bench:'Fitting bench'}
 const home='furnacesRain'
 function init(){
-  return {started:false,page:'drive',crew:[],helm:0,step:0,trace:[],wind:0,paid:{},round:'',circuits:0,land:{},parts:[],visit:'',mother:'',letter:'',sleep:false,roots:false,salvage:false,chorus:false,street:null,express:null,ran:[]}
+  return {started:false,page:'drive',crew:[],helm:0,step:0,trace:[],wind:0,paid:{},round:'',circuits:0,land:{},parts:[],visit:'',mother:'',letter:'',sleep:false,roots:false,salvage:false,chorus:false,street:null,shelf:[null,null,null,null],express:null,ran:[]}
 }
 function scene(c){
   if(c.at!==home)return
@@ -35,6 +39,7 @@ function scene(c){
   const status=f.crew.map((w,i)=>(i===f.helm?'Pilot · ':'')+plate(w)+(active(w)?' · roll '+w.pc+'/'+w.tape.length:'')+(w.parcel?' · '+w.parcel:'')+(f.mother===w.name?' · dough':'')).join('\n')
   if(f.wind)return status+'\nClockwork engaged for up to '+f.wind+' more hours. Stop it before taking the levers.'
   if(v.broken)return status+'\nThe bath sits open like a mussel. Inside the split, a white pearl. The molten edge is still running. You can guide it before the shell sets.'
+  if(f.page==='shelf')return shelfText(f,v)
   if(f.page==='relay')return relayScene(f,v)
   if(f.page==='express')return expressScene(f,v)
   if(f.page==='street')return board(f)
@@ -81,6 +86,8 @@ function choices(c,add){
   }
   if(v.broken)salvage(c,add,v)
   else if(f.page==='drive')controls(c,add,v)
+  else if(f.page==='shelf')shelf(c,add,v)
+  else if(f.page==='map')planner(c,add,v)
   else if(f.page==='relay')relayActions(c,add,v)
   else if(f.page==='express')expressActions(c,add,v)
   else if(f.page==='street')street(c,add,v)
