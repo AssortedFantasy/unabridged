@@ -35,6 +35,7 @@ function settle(c,s){
       c.mark('mouths','Found two voices in the ballast')
       c.give('orbitSpirit')
       c.log('Where the waters touch, a narrow river runs between two little hills. You can see blue smoke rising. Somebody down there has made a fire. You take a little of the water away in a spirit level.')
+      if(c.items.signalRadio)c.log('The two currents run in different directions. At Sleet Four, off the Pale Reach, you can give separate orders to two heads now. Bring passengers back to ride the river.')
     }
     if(z.freed.length===12)c.mark('twelve','Gave twelve voices back to the sea')
   }else c.log('You put the cup back on its mark.')

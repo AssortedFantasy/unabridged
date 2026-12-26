@@ -129,7 +129,8 @@ function townScene(c){
   const p=c.f.negative
   return ['A town of '+c.f.saved.length+' voices. The houses are made of light. You can walk straight through them but people would rather you used the doors.',
     p.final==='a lamp'?'The lamp shines across the broken ice. At this hour every other house is a ward.':p.final==='a photograph'?'The neighbours are covering the walls with pictures. There are places where the trees have their roots in the sky.':'The red airship puts in twice a day. There is a queue of people waiting for their first flight.',
-    p.door?'The moon road goes down to the Orr.':'Try finding the moon in the lake.'].join('\n\n')
+    p.door?'The moon road goes down to the Orr.':'Try finding the moon in the lake.',
+    c.items.orbitSpirit&&p.walks?.length!==8?'Take passengers down to the ballast room under Orr Ferry. On the river between cups each can find a way to walk this street.':''].filter(Boolean).join('\n\n')
 }
 function town(c,add){
   const p=c.f.negative

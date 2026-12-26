@@ -74,6 +74,7 @@ function deliver(c,p){
     if(f.saved.length===1){
       c.mark('life','Pulled a living voice out of the air')
       c.log('Tove turns her wage packet upside down and counts four coins into your palm. “I can do that for each one. The lighthouse board pays a bounty on wrecks.”')
+      if(c.items.orbitSpirit)c.log('One more sound in the headphones. A fist knocking on the underside of a boat. “That’s the ferry on the Orr,” says Tove. “Look underneath it. Somebody else is coming through.”')
     }
     if(k==='station'){
       c.mark('flash','Heard both ends of the flash')
@@ -84,7 +85,10 @@ function deliver(c,p){
   if(!f.best[k]||f.best[k].length>f.tape.length)f.best[k]=f.tape
   if(p.extra&&!f.outtakes.includes(k)){
     f.outtakes.push(k);c.log('Outtake · '+d.extra)
-    if(c.items.kiteGlass)c.give('kiteGlass')
+    if(c.items.kiteGlass){
+      c.give('kiteGlass')
+      if(f.outtakes.length===1)c.log('The static cools into a Lightning root. Wire it into the receiver or save it for a kite flight from the Blue Stair.')
+    }
     else c.give('gem')
     if(f.outtakes.length===8)c.mark('complete','Recovered every outtake on Vanishing Street')
   }
