@@ -2,11 +2,14 @@
 // settle the cattle. The river runs only on explicit local moves.
 import {home,herd,mouth,loc} from './glacier/river.mjs'
 import {trade,controls,placeText,survey} from './glacier/voyage.mjs'
+import {councillors,houseCount,planText} from './glacier/exodus.mjs'
+import {routes} from './glacier/timetable.mjs'
 
 const start=['green','market','pass','high','frost','glacierWorks'].map(k=>'go:'+k)
 const g=s=>s.split(' ').map(k=>'glacier:'+k)
 const wake=[start,g('launch n n ride n wake')]
 const dairy=[wake,g('ride s w n n ww milk town')]
+const whole=g('desk '+[381,271,262,0,81,357,321,156,315].map((r,i)=>'house'+i+' port'+routes[r].dock+' send'+routes[r].a+' book'+r).join(' ')+' sail')
 export default {
   id:'glacier',title:'Ice at Both Ends',
   guide:{at:'frost',text:'At the Whistling Works, go looking for a stolen herd on a river that turns inside out.'},
@@ -14,10 +17,14 @@ export default {
     glacierWorks:{name:'Whistling Works',links:['frost'],desc:'Three broad belts of ice run side by side down a long valley. At the lip of the great precipice the whole river rolls over like a tongue into a mouth. On your side an enormous pair of bellows opens and shuts. A boy with bad teeth holds out the harness of a catapult.'},
     glacierRiver:{name:'The Pother',links:[],desc:placeText}
   },
-  init:()=>({p:home,t:0,menu:'',target:null,face:''}),
+  items:{
+    glacierDoor:{name:'Gold house door',desc:'The lock clicks shut behind you each time you take a step. A broad shield from drowned Tongue.',tags:'shield wood',slot:'offhand',traits:{guard:2,rain:2}},
+    glacierSwan:{name:'Paper swan',desc:'An enormous rice-paper bird, lit from within by a small child with a taper. Skates over the Pother.',slot:'mount',traits:{speed:2,sail:2,haul:1},tags:'bird mount'}
+  },
+  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0}),
   scene(c){
     const f=c.f
-    if(c.at==='glacierRiver')return survey(c)
+    if(c.at==='glacierRiver')return planText(c)||survey(c)
     if(c.at==='glacierWorks'&&!f.outcome)return 'Missing since the last thaw — one girl in a sweater, thirteen head of cattle, whereabouts '+loc(herd,f.t)+'. The pilot has their bearing.'
   },
   actions(c,add){
@@ -30,6 +37,7 @@ export default {
       return
     }
     if(c.at!=='glacierRiver')return
+    if(councillors(c,add))return
     trade(c,add)
     controls(c,add)
     add('out','Call the catapult',{group:'Shore',hint:'Return to Whistling Works. The belts stop.'+(f.driving?' The herd returns to its slab.':'')},()=>{
@@ -38,21 +46,24 @@ export default {
     })
   },
   after(c,a,prev){
-    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu=''}
+    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu='';c.f.office='';c.f.selected=null}
   },
-  defeat(c){c.f.driving=false},
+  defeat(c){c.f.driving=false;c.f.office='';c.f.selected=null},
   journal(c){
     const f=c.f
     if(!c.state.seen.glacierRiver)return
     if(f.driving)return 'Drive the cattle to the fair, to Tongue under the ice, or to Mere the butcher on Cloud. Set the pilot to choose.'
     if(!f.outcome)return 'Find Coe at Lost herd on Cloud, now at '+loc(herd,f.t)+'. Enter the Pother at Whistling Works in the Pale Reach.'
     if(!f.town)return 'Meet Coe under the ice at Tongue, '+loc(mouth,f.t)+'.'
-    return 'The buckets cross between sky and cave at column 5 on both walls.'
+    if(houseCount(f)<9)return houseCount(f)+' houses ashore. Draw up a sailing order at Tongue in the cave. The buckets cross faces at column 5 on either wall.'
+    return c.done('glacier:procession')?'The houses of Tongue line the south wall.':'Back at Tongue, fit nine lantern houses into a single tide.'
   },
   tests:[
     {name:'Dairy',steps:dairy,check:c=>c.done('glacier:milk')&&c.f.lift},
     {name:'Sale',steps:[wake,g('w w n fair coast town out')],check:c=>c.done('glacier:fair')&&c.at==='glacierWorks'},
     {name:'Insurance',steps:[wake,g('ride s w n hide coast town')],check:c=>c.done('glacier:hide')&&c.done('glacier:town')},
-    {name:'Runners',steps:[start,g('launch n shift chart aim43 wantcave map back out')],check:c=>c.f.skates&&c.f.target===43}
+    {name:'Runners',steps:[start,g('launch n shift chart aim43 wantcave map back out')],check:c=>c.f.skates&&c.f.target===43},
+    {name:'One tide',steps:[dairy,whole,whole],check:c=>c.has('glacierSwan')&&c.done('glacier:one')&&c.f.tides===1},
+    {name:'Two tides',steps:[dairy,g('desk house3 port0 send0 book0 break desk undo3 house3 port0 send0 book0 sail desk house4 port0 send1 book81 sail')],check:c=>houseCount(c.f)===2&&c.f.tides===2}
   ]
 }
