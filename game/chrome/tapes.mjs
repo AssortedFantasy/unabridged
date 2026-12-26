@@ -143,6 +143,8 @@ export function booth(c,add){
   })
   if(k)add('undo','Erase last beat',{group:'Splicer',hours:0},()=>change(t.slice(0,-1)))
   if(j.scans&&d.debt&&c.state.bag.maskSoap&&!f.soap)add('wash','Wash a camera plate',{cost:{maskSoap:1},group:'Splicer',hours:0,hint:'Cover one more sighting on the next live take.'},()=>{f.soap=true;c.log('The factory stamp washes right off the film.')})
-  add('live','Go live · '+n+(n===1?' beat':' beats'),{hours:1,disabled:d.success?'':'End on all the marked floors together.',hint:'Keep this tape for the descent.'+(d.debt?' '+d.debt+' claims. A cleaner recut can lower that.':' Clean take.')+(d.star?' Includes '+j.prize+'.':'')},()=>live(c,d))
+  const retained=Math.min(films[f.cut]?.debt??d.debt,d.debt)
+  const claims=retained===d.debt?'':retained?' Your earlier cut keeps claims at '+retained+'.':' Your earlier cut keeps the film free of claims.'
+  add('live','Go live · '+n+(n===1?' beat':' beats'),{hours:1,disabled:d.success?'':'End on all the marked floors together.',hint:'Keep this tape for the descent.'+(d.debt?' '+d.debt+(d.debt===1?' claim.':' claims.')+(claims||' A cleaner recut can lower that.'):' Clean take.')+(d.star?' Includes '+j.prize+'.':'')},()=>live(c,d))
   add('eject','Eject rehearsal',{hours:0,hint:'Discard these edits. Keep finished work.'},()=>{f.cut=''; c.log('The pin comes away carrying a small red crescent of skin.')})
 }

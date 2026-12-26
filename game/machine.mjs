@@ -2,6 +2,7 @@
 // A room's number is its index in tickets. :all earns machineSleeve.
 // :sea0 sends sailcloth to Clover. :sea6 links engineerBuckle via a stitched road.
 // :relief opens postal work. :watch, :seam, :tide persist as flight rules.
+// After :post the leave slip can go to :ward or :ferry, unlocking that panel.
 import {tickets} from './machine/tickets.mjs'
 import {inspect,wringer} from './machine/rescue.mjs'
 import {loft,loftScene,hangar} from './machine/loft.mjs'
@@ -24,7 +25,13 @@ const parcel=id=>['engineer:home'+id,'engineer:district6',
   'engineer:landHouse'+id,'engineer:rideWard6']
 const post=['machine:draft','machine:pace','machine:launch7',
   ...Array.from({length:5},(_,i)=>c=>'machine:fly'+options(c.f.trip.history.at(-1)).find(q=>q.label===c.f.project.steps[i]).id),'machine:land']
+const leave=[first,'go:machineLoft',post,post,post,'machine:launch8',
+  ...'hold hold over2 ease over1 over2'.split(' ').map(x=>'machine:fly'+x)]
 const tests=[
+  {name:'Send both Brins away after changing the address',steps:[leave,'machine:flyunder1','machine:back','machine:flyunder2','machine:leaveF','machine:slot1','machine:fitferry'],
+    check:c=>c.done('machine:ferry')&&!c.done('machine:ward')&&c.f.slots[1]==='ferry'},
+  {name:'A pear for each visitor',steps:[leave,'machine:flyunder1','machine:leaveD','machine:slot4','machine:fitward'],
+    check:c=>c.done('machine:ward')&&c.f.slots[4]==='ward'},
   {name:'Three post runs across one tide',steps:[first,'go:machineLoft',post,post,post],check:c=>c.f.post===3&&c.has('machineLetter')},
   {name:'Second watch',steps:[first.slice(0,-1),'go:machineMangle',restore(tickets[2],2),restore(tickets[3],3),'go:machineLaundry','machine:watch','go:machineLoft','machine:launch4','machine:peg','machine:flyhold','machine:peg','machine:flyhold'],check:c=>c.done('machine:watch')&&c.f.trip.history.at(-1).damage===0},
   {name:'A strap through two worlds',steps:[crossing,parcel(6),'go:machineMangle',...tickets.map(restore).slice(2),'go:machineLaundry','go:machineLoft','machine:slot0','machine:fithoof','machine:slot1','machine:fitclass','machine:rig',sail(6,'hold over2 under2 spread over3'),'go:machineLaundry','machine:cross','engineer:stitch'],check:c=>c.done('engineer:lesson')&&c.done('machine:sea6')&&c.at==='machineLaundry'},
@@ -71,6 +78,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.trip)return 'A flight is waiting in the drying loft at Black Beach. Undo a turn or abandon it for free.'
+    if(f.post>=3&&!f.leave)return 'There’s a year of paid leave inside Brin’s first pay packet. Decide where it goes in the drying loft at Black Beach.'
     if(f.chart.includes(5)&&!f.end)return 'Talk to Brin on Black Beach. She needs a way out of the drain.'
     if(f.table)return tickets[f.table.i].title+' is in the wringer at Black Beach. Folding is free. The chalk line can help.'
     if(f.hem||f.saved.length)return 'At the Lantern Sea laundry, '+f.saved.length+' of eight strips clear. '+f.extra.length+' sets of effects recovered. '+(f.end?'Postal flights in the loft.':f.saved.length>=2?'Fly from the loft. '+f.chart.length+' voyages clear.':'Two rescues open the ship.')

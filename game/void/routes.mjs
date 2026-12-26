@@ -16,6 +16,7 @@ const tenancy=[sky,v('board plotCinder run fareBook fare2 fare3 swapFare0 heatDo
   v('board cabin chooseFare0 settleyard fare6 fare7 heatDown slidestove slidestove upFare fill'),go('Lilt'),
   v('board cabin chooseFare3 settledock fare4 fare5 heatUp upFare fareSun plotCinder run cabin chooseFare2 settleink upFare fareInk')]
 export const tests=[
+  {name:'the landladies come home by the root',steps:[start('Loom'),v('board fareBook fare8 fare9 upFare fill'),go('Quince'),v('go:voidStalk drive2 right up right right right right level right shoes sleep root leaveBud rootpath')],check:c=>c.at==='voidPort'&&c.f.fares.delivered.length===2&&c.f.fares.bunks.every(n=>n<0)},
   {name:'a rough crossing and a free tow',steps:[sky,v('board plotCinder run fareBook fare2 fare3 upFare fill'),go('Loom'),v('board cabin fare8 upFare lift')],check:c=>!c.f.fares.bonds.length&&c.f.fares.delivered.length===2&&c.f.fares.bunks.every(n=>n<0)},
   {name:'the spare room',steps:tenancy,check:c=>c.done('void:mates')&&c.has('voidFare')&&c.has('ink')},
   {name:'warm hands',steps:[storm,night('221P+010P/000+012/241P/1'),v('upKeel plotCinder fly weatherGuests0')],check:c=>c.f.orbit==='Arch'&&c.f.currents[0]===1},

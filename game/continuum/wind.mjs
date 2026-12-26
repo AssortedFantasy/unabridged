@@ -31,7 +31,7 @@ export function start(c,hard=false){
   c.move('continuumWind')
   c.log(again?'On the other side of the needle an entire country wakes at once. You lend it the shape of the six.':'It takes both hands to open the eye. The light falls in through the cut ends of their universe. It has teeth.')
 }
-const isReader=c=>c.f.eye||c.f.broken>=2||c.state.bag.silkRule||c.rank('lore')+c.trait('sight')>=5
+export const isReader=c=>c.f.eye||c.f.broken>=2||c.state.bag.silkRule||c.rank('lore')+c.trait('sight')>=5
 function spacing(c,w){
   return w.hard?0:(c.f.brace?3:2)
 }
@@ -39,7 +39,8 @@ export function windScene(c){
   const f=c.f,w=f.wind
   if(!w)return 'The iron hooks are bare. Start a crossing in the Weftless Room.'
   const i=w.history.length,[s,t]=w.strip[i]
-  return 'Light '+(i+1)+'/'+w.strip.length+' from the '+left(s)+' needs '+t+'. '+(w.hard?'No tears allowed.':(spacing(c,w)-w.miss)+' spare patches.')+' Then '+(w.strip.slice(i+1).map(report).join(' → ')||'dark')+'.\n\n'+show(w.line)+'\n\n'+
+  const spare=spacing(c,w)-w.miss
+  return 'Light '+(i+1)+'/'+w.strip.length+' from the '+left(s)+' needs '+t+'. '+(w.hard?'No tears allowed.':spare+' spare '+(spare===1?'patch.':'patches.'))+' Then '+(w.strip.slice(i+1).map(report).join(' → ')||'dark')+'.\n\n'+show(w.line)+'\n\n'+
     'R red · B blue · G gold. Curl from the '+left(s)+' to turn that stretch over. Match the first '+(t.length===1?'mouth':t.length+' mouths')+' facing the light, counting inward. '+(i===0&&!f.saved?'Try curling the first two. The forecasts below show each result. ':'')+
     (isReader(c)&&w.strip[i+1]?'A star leaves at least one safe reply to the next light. ':'')+'Only a curl or holding still advances the light.'
 }
@@ -86,13 +87,18 @@ export function wind(c,add){
   const index=w.history.length,[s,t]=w.strip[index],next=w.strip[index+1],reader=isReader(c)
   for(const n of options(s)){
     const p=fold(w.line,n),answer=pattern(p,s,t.length),hit=t===answer
-    const star=next&&reader&&options(next[0]).some(m=>safe(fold(p,m),next))
-    const hint=(hit?'Safe':w.miss>=spacing(c,w)?'Tear. Start this crossing over':'Use a patch')+'.'
+    const tear=!hit&&w.miss>=spacing(c,w)
+    const star=!tear&&next&&reader&&options(next[0]).some(m=>safe(fold(p,m),next))
+    const hint=(hit?'Safe':tear?'Tear. Start this crossing over':'Use a patch')+'.'
     add('turn'+n,label(w.line,n)+' → '+answer+(star?' ★':''),{group:'Light from the '+left(s),hint},()=>{
-      if(!hit&&w.miss>=spacing(c,w)){
+      if(tear){
         if(!f.saved)f.broken++
         f.streak=0;reset(w)
         c.log('The line comes apart in your fingers. In the lens below, its reflection is still whole. You take that one instead. Same lights, all the way back at the first.')
+        if(!f.saved&&f.broken===2&&!f.eye){
+          f.eye=true
+          c.log('The apprentice props a sliver of your first sky against the second. “You can keep that. We were going to throw it away.” A star now marks turns with a safe reply to the following light.')
+        }
         return
       }
       w.history.push([n,hit]);w.line=p

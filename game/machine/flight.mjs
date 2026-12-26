@@ -5,7 +5,8 @@ export const bare=['SE','MC','ES','SS','CM','SE']
 export const parts={
   wing:['Flight cap','TS'],foil:['Dividing window','MM'],lung:['Pressure lung','CC'],
   snare:['Snare','LC'],motor:['Heart muscle','TT'],scope:['Night class','AE'],
-  keel:['Orbit','RM'],prism:['Two oceans','AA'],hoof:['Running plate','RT'],class:['Flying school','TR']
+  keel:['Orbit','RM'],prism:['Two oceans','AA'],hoof:['Running plate','RT'],class:['Flying school','TR'],
+  ward:['Two halves of a pear','LL'],ferry:['A year on the promenade','TA']
 }
 export const sails=f=>bare.map((p,i)=>parts[f.slots[i]]?.[1]||p)
 export const glyphs={S:'sail',E:'eye',M:'mirror',C:'cup',T:'twin sail',A:'twin eye',L:'twin cup',R:'roundhouse',X:'torn'}
@@ -17,7 +18,7 @@ export const launch=()=>({path:[],dark:[],score:[0,0,0],damage:0,spent:false})
 export const finished=(state,run)=>state.damage<run.hull&&run.need.every((n,i)=>state.score[i]>=n)
 export const wind=w=>w[0]==='+'?'Above':'Below'
 export const weather=w=>wind(w)+' '+(w.slice(1).split('').join(', ')||'clear')
-export const tally=a=>a[0]+' miles · '+a[1]+' photos · '+a[2]+' drops'
+export const tally=a=>a.map((n,i)=>n+' '+['mile','photo','drop'][i]+(n===1?'':'s')).join(' · ')
 
 export function options(state){
   const sheet=unfold(state.path)

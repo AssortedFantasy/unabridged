@@ -3,6 +3,8 @@ import {works} from '../wright/local.mjs'
 // and only current track, supplies fast travel. Credits are recoverable.
 // A scheduled train reserves the earliest free interval on each block in
 // priority order. Dijkstra ignores reservations, tie breaks by station code.
+// dispatch[board][train] pins a particular station string for that contract.
+// These orders don't affect ordinary passenger travel.
 export const stops={
   B:['Borough','brass'],F:['Fetlock','oxRift'],K:['Knee','oxStep'],
   R:['Rice','oxFens'],M:['Mill','oxMill'],C:['Comb','oxCouncil'],
@@ -36,7 +38,7 @@ const timetable=[
 ]
 export const railInit=()=>({
   tracks:{},station:'B',railPage:'office',board:0,offsets:timetable.map(t=>t.runs.map(()=>0)),order:timetable.map(t=>t.runs.map((_,i)=>i)),
-  services:timetable.map(()=>false),patterns:timetable.map(()=>null),tickets:false
+  services:timetable.map(()=>false),patterns:timetable.map(()=>null),tickets:false,dispatch:{}
 })
 const cuts=['Milk Gap','Dyer’s Leap','Comb Viaduct','Unbuckling']
 const price=(f,[,cost,,cut])=>cost+(cut===-1&&!f.motors[2]?3:0)
@@ -60,10 +62,27 @@ export function route(f,start,end){
     }
   }
 }
+// Only enumerate loop-free alternatives that can make the bell on an empty
+// line. Even the longest contract allows just nine bells.
+function alternatives(f,[start,end],deadline){
+  const paths=[]
+  function visit(here,time,via,path){
+    if(here===end){paths.push({time,via,path});return}
+    for(const link of from(here)){
+      const [edge,,duration]=link,dest=other(edge,here)
+      if(!f.tracks[edge]||via.includes(dest)||time+duration>deadline)continue
+      visit(dest,time+duration,via+dest,[...path,link])
+    }
+  }
+  visit(start,0,start,[])
+  return paths.sort((a,b)=>a.time-b.time||a.via.localeCompare(b.via))
+}
 export function diagram(f){
   const k=f.board,table=timetable[k],usage={}
   const reports=f.order[k].map(i=>{
-    const [[start,end],deadline,name]=table.runs[i],plan=route(f,start,end)
+    const [[start,end],deadline,name]=table.runs[i],direct=route(f,start,end)
+    const order=f.dispatch?.[k]?.[i]
+    const plan=order?alternatives(f,start+end,deadline).find(p=>p.via===order):direct
     const depart=f.offsets[k][i]
     let time=depart,log=[]
     for(const [edge,,duration] of plan?.path||[]){
@@ -74,12 +93,13 @@ export function diagram(f){
       if(f.tracks[edge]<2)use.push([time,time+duration])
       time+=duration
     }
-    return {i,name,deadline,depart,time,ok:!!plan&&time<=deadline,via:plan?.via||start+'…'+end,log}
+    if(order&&!plan)log.push('missing track on '+order)
+    return {i,name,deadline,depart,time,ok:!!plan&&time<=deadline,via:plan?.via||start+'…'+end,log,order,direct}
   })
   const missing=table.all?stations.filter(k=>!route(f,'B',k)):[]
   return {missing,reports,ok:!missing.length&&reports.every(r=>r.ok)}
 }
-const report=r=>r.name+' '+r.via+' '+r.depart+'→'+(r.via.includes('…')?'?':r.time)+'/'+r.deadline+(r.ok?' ✓':'')+(r.log.length?' · '+r.log.join(', '):'')
+const report=r=>r.name+' '+r.via+(r.order?' (fixed)':'')+' '+r.depart+'→'+(r.via.includes('…')?'?':r.time)+'/'+r.deadline+(r.ok?' ✓':'')+(r.log.length?' · '+r.log.join(', '):'')
 const summary=f=>'Track '+spent(f)+'/'+grant(f)+' bonds. '+(lines.filter(([e])=>f.tracks[e]).map(([e])=>e+(f.tracks[e]===2?'×2':'')).join(' ')||'No rails.')
 const key=stations.map(k=>k+' '+stops[k][0]).join(' · ')+'.'
 export function railScene(c){
@@ -88,6 +108,13 @@ export function railScene(c){
     reports.map(report).join('\n')+'\n\n'+(f.railPage==='times'?'Top train books first. Each line is occupied in both directions for the whole crossing. Double track clears all conflicts. Numbers show departure → arrival / deadline.':key)
 }
 const pages={office:'Service contracts',select:'Find a station',track:'Lay track',times:'Departure board'}
+function restore(c,k){
+  const f=c.f,p=f.patterns[k]
+  f.tracks={...p.tracks};f.offsets[k]=[...p.offsets];f.order[k]=[...p.order]
+  f.dispatch??={}
+  f.dispatch[k]={...p.dispatch}
+  c.log('The chalk lines follow the faded grooves under the board.')
+}
 export function railActions(c,add){
   const f=c.f,k=f.board,t=timetable[k],at=f.station
   function button(id,label,hint,effect,group='Permanent way',extra={}){
@@ -104,22 +131,28 @@ export function railActions(c,add){
       if(!f.tickets){f.tickets=true;c.give('oxPass');c.log('Your pass is good between any connected stations. Lay or lift rails here to change the service.')}
       if(f.services.every(Boolean)){c.mark('marshal','Marshal of the ox railways');c.give('gem',2)}
     }
-    f.patterns[k]={tracks:{...f.tracks},offsets:[...f.offsets[k]],order:[...f.order[k]]}
+    f.patterns[k]={tracks:{...f.tracks},offsets:[...f.offsets[k]],order:[...f.order[k]],dispatch:{...f.dispatch?.[k]}}
+    if(!f.relay&&d.reports.some(r=>r.order&&r.via!==r.direct?.via)){
+      f.relay=true
+      c.mark('relay','Brought a train in on time by the long way round')
+      c.log('The pointsman gives you a key to the little white box at the end of every platform. Inside each box is a tiny copy of the ox built of wire. Touch a line on its back and somewhere far away a whistle blows. You can now recall filed layouts from any station they serve.')
+    }
     c.log('All trains on time. The clerk files a fresh drawing of this scheme. Track allowance '+grant(f)+'.')
   },'Permanent way',{hours:4-works(c,'signal'),disabled:d.ok?'':'Resolve the late, missing or isolated trains.'})
   if(f.railPage==='office'){
     timetable.forEach((s,i)=>button('table'+i,s.name+(f.services[i]?' · awarded':''),s.runs.map(([e,t])=>e+' by '+t).join(', '),()=>{
       f.board=i;c.log(s.notes+' Current routes stay in place.')
     },'Board of trade'))
-    if(f.patterns[k])button('pattern','Relay the last certified layout','Replaces current lines and this timetable.',()=>{
-      const p=f.patterns[k]
-      f.tracks={...p.tracks};f.offsets[k]=[...p.offsets];f.order[k]=[...p.order]
-      c.log('The chalk lines follow the faded grooves under the board.')
-    })
+    if(f.patterns[k])button('pattern','Relay the last certified layout','Replaces current lines and this timetable.',()=>restore(c,k))
+    if(spent(f))button('liftAll','Lift all track · recover '+spent(f)+' bonds','Start a fresh network. Filed layouts and dispatch orders stay in the book.',()=>{
+      f.tracks={}
+      c.log('The clerk takes an india rubber to the ox. All twelve stations stand alone.')
+    },'Recover track')
     if(!f.fund)button('fund','Put in four bonds','Buy four more track bonds. Free with a surveyor’s chain or local carriage stop.',()=>{
       f.fund=true;c.log('The company secretary cuts his unlit cigar in two and gives you half.')
     },'Finance',{cost:c.has('atPass')||works(c,'road')?{}:{coin:6}})
     button('schedule','Consult the company secretary','Pricing, travel, timetables and grants.',()=>{
+      if(!f.relay)c.log('“Two trains fighting over one line? Build a way round. Look on the departure board for diversions. Get one through on a different route and they’ll let you work the points from the platform.”')
       c.log('“Start at Lay track. Try the Borough–Mill direct line, then Mill–Junction. The shift trains will meet head on. Double the direct line.”\n\nBuild on either end. Lift for a full refund. Each new service earns four bonds, each bridge medal and each completed barge order earns one, feeding the towns earns three. A rail certificate opens the corresponding cut. Steep lines cost three extra until Heeltap runs.\n\nA train takes the quickest path ignoring traffic. Higher names on the board book their whole trip before the next name starts. A train will wait at a station for a free line. You can move any train to the top, change its departure or alter the network. Contracts remember the last successful layout.')
     },'Finance')
     return
@@ -131,7 +164,7 @@ export function railActions(c,add){
     return
   }
   if(f.railPage==='times'){
-    for(const {i,name,depart,via} of d.reports){
+    for(const {i,name,depart,via,order,direct,deadline} of d.reports){
       const next=(depart+1)%4
       button('retime'+i,name+' · depart at '+next,'Cycle bells 0–3. '+(via.includes('…')?'Line incomplete.':codes(via)),()=>{
         f.offsets[k][i]=next;c.log('The clerk resets the minute hand on the '+name+' clock.')
@@ -139,6 +172,16 @@ export function railActions(c,add){
       if(i!==f.order[k][0])button('first'+i,'Give priority to '+name,'Book this train before all others.',()=>{
         f.order[k]=[i,...f.order[k].filter(n=>n!==i)];c.log('The clerk slips the '+name+' card into the first slot.')
       },'Dispatch order')
+      const choices=alternatives(f,t.runs[i][0],deadline).filter(p=>p.via!==direct?.via)
+      const index=choices.findIndex(p=>p.via===order)
+      const pin=order&&index<0?null:choices[index+1]
+      if(order||pin)button('divert'+i,name+' · '+(pin?'fix route '+pin.via:'take fastest route'),
+        pin?codes(pin.via)+' · '+pin.time+' bells before waits. Cycle through detours to return to automatic routing.':'Forget the fixed route and follow the fastest line again.',()=>{
+          const orders=(f.dispatch??={})[k]??={}
+          if(pin)orders[i]=pin.via
+          else delete orders[i]
+          c.log(pin?'The pointsman repeats your order. “'+name+' by way of '+codes(pin.via)+'.”':'The pointsman takes down the flag for '+name+'.')
+        },'Diversions')
     }
     return
   }
@@ -159,14 +202,23 @@ export function ride(c,add){
   const f=c.f
   if(!f.tickets)return
   const s=stations.find(k=>stops[k][1]===c.at)
-  if(!s||!from(s).some(([e])=>f.tracks[e]))return
+  if(!s)return
+  const layouts=f.relay?f.patterns.map((p,i)=>p&&from(s).some(([e])=>p.tracks[e])?i:-1).filter(i=>i>=0):[]
+  if(!layouts.length&&!from(s).some(([e])=>f.tracks[e]))return
   if(f.riding!==s){
     add('tickets','Consult the ox railway map',{group:'Ox railway',hours:0},()=>{
-      f.riding=s;c.log('You fold the map to the '+stops[s][0]+' district. Fast trains serve every connected station.')
+      f.riding=s;c.log('You fold the map to the '+stops[s][0]+' district. '+(from(s).some(([e])=>f.tracks[e])?'Fast trains serve every connected station.':'The lines are up. Open the white box to call them back.'))
     })
     return
   }
   add('close','Fold the railway map',{group:'Ox railway',hours:0},()=>{f.riding='';c.log('You slip the map into your coat.')})
+  for(const i of layouts){
+    const p=f.patterns[i]
+    if(lines.every(([e])=>(p.tracks[e]||0)===(f.tracks[e]||0)))continue
+    const serves=stations.filter(k=>k!==s&&route(p,s,k)).map(k=>stops[k][0])
+    add('relay'+i,'Recall '+timetable[i].name,{group:'Platform signal box',hours:0,
+      hint:'Replace current lines and this timetable. Serves '+serves.join(', ')+'.'},()=>restore(c,i))
+  }
   stations.forEach((k,i)=>{
     if(k===s)return
     const r=route(f,s,k)

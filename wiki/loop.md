@@ -8,6 +8,8 @@ Local time starts at 06:00. Each walk, conversation or job takes one beat. Peopl
 
 **Check staff routes** gives current plans. Accidents and orders change them. Your notes survive every restart. You can pause, return to the Meridian and come back at the same beat. Fold the counterfoil to leave an inspection screen.
 
+If Ro brings Fig downstairs or you put Fig on the relief list, visit the platform by 16:00. Fig has a penny for the parcel tubes. Once each day, call a loose lifeline, lamp fuse or dispatch seal from another room. It lands on the platform floor immediately. You can pick it up next beat, or a recording can grab it this beat. Check who expected to find it in the old room.
+
 | At the end of | Watch for |
 | --- | --- |
 | 08:00 | Water in the gravel siding |

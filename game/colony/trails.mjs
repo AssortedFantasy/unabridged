@@ -8,8 +8,11 @@ const weather=['clear','rain','sun','dusk']
 const jobs={
   dew:'Milk aphids',leaf:'Cut leaves',grit:'Mine grit',silk:'Spin silk',
   cap:'Garden caps from dew and leaf',pearl:'Distil pearls from caps, grit and silk',
-  patrol:'Guard the gate',signal:'Raise red flag',clear:'Lower red flag',idle:'Wait here'
+  relay:'Take a later column’s load',patrol:'Guard the gate',signal:'Raise red flag',clear:'Lower red flag',idle:'Wait here'
 }
+// A porter may meet a column yet to act on this pass. Earlier departures
+// are out of reach. The returning column still gets its turn in roll order.
+const inbound=(f,w)=>f.workers.find((v,i)=>v.load&&i>f.workers.indexOf(w))
 const cond={
   any:['Always',()=>true],
   raid:['Raid due',f=>f.clock%4===3&&!!attacker(f)],
@@ -19,12 +22,14 @@ const cond={
   wet:['In rain',f=>f.clock%4===1],
   clear:['In clear air',f=>f.clock%4===0],
   sun:['In sun',f=>f.clock%4===2],
+  eve:['One watch before a raid',f=>f.clock%4===2&&!!attacker(f)],
+  inbound:['A later column has cargo',(f,t,w)=>inbound(f,w)],
   caps:['Can garden',(f,t)=>can(f,'cap',t)],
   pearls:['Can distil',f=>can(f,'pearl')],
   ...Object.fromEntries(goods.map(k=>[k,['Under 4 '+k,f=>f.bin[k]<4]])),
   ...Object.fromEntries(goods.map(k=>['full'+k,['At least 8 '+k,f=>f.bin[k]>=8]]))
 }
-const match=(w,f,t)=>w.rules.findIndex(([k])=>cond[k][1](f,t))
+const match=(w,f,t)=>w.rules.findIndex(([k])=>cond[k][1](f,t,w))
 const recipe={cap:{dew:1,leaf:2},pearl:{cap:1,silk:1,grit:1}}
 const bill=(k,t)=>k==='cap'&&t?.job==='join'?{dew:1,leaf:1}:recipe[k]
 const can=(f,k,t)=>!missing(f,bill(k,t)).length
@@ -50,6 +55,10 @@ function order(f,w,t) {
   const line=match(w,f,t)
   if(line===-1)return 'no match'
   const j=w.rules[line][1], tag='#'+(line+1)+' '
+  if(j==='relay'){
+    const v=inbound(f,w)
+    return tag+(v?'met '+v.name+' · '+takeHome(f,v,t):'no load to meet')
+  }
   if(j==='signal'||j==='clear'){
     f.flag=j==='signal'
     if(f.flag&&t.job==='folio'&&!t.ink){t.ink=true;f.bin.silk++;return tag+'flag up +1 silk'}
@@ -134,7 +143,7 @@ export function pulse(f,c) {
 const marchScene=f=>{
   const a=attacker(f)
   return 'Next watch '+(f.clock+1)+' · '+weather[f.clock%4]+' · red flag '+(f.flag?'up':'down')+'\n\n'+
-  (a?beastName[a]+' in '+(4-f.clock%4)+' watches · '+strength(f)+' standing guard against '+danger(f)+' · defeat costs up to three raw stores and one worker rests.':'Quiet gates. All four trails are safe.')+
+  (a?beastName[a]+' in '+(4-f.clock%4)+(f.clock%4===3?' watch':' watches')+' · '+strength(f)+' standing guard against '+danger(f)+' · defeat costs up to three raw stores and one worker rests.':'Quiet gates. All four trails are safe.')+
   '\n\nOn the trails · '+f.resources.map((n,i)=>n+' '+goods[i]).join(', ')
 }
 export function project(c,n){
@@ -241,7 +250,12 @@ export function lab(c,add){
       }
     })
     for(const k of goods)turn('auto'+k,'Always gather '+k,'orders','One straight trail. '+jobs[k]+'.',{group:'Replace all rules',hint:jobs[k]},()=>w.rules=[['any',k]])
-    if(w.rules.length<5)turn('defend','Prepend a guard rule','orders','Whenever the gates are short, '+w.name+' will stand guard if at home.',{group:'Shortcuts',hint:'First priority when a raid is due and defence is short.'},()=>w.rules.unshift(['weak','patrol']))
+    const guarding=w.rules[0]?.join('/')==='weak/patrol'
+    if(!guarding&&w.rules.length<5)turn('defend','Prepend a guard rule','orders','Whenever the gates are short, '+w.name+' will stand guard if at home.',{group:'Shortcuts',hint:'Guard only if free on the raid watch. Returning workers skip orders.'},()=>w.rules.unshift(['weak','patrol']))
+    if(w.rules.length<=(guarding?4:3)&&w.rules[0]?.[0]!=='eve')turn('reserve','Hold back for a raid','orders',w.name+' will stay by the gate in the last of the sun. At dusk the guard counts heads.',{group:'Shortcuts',hint:'Wait one watch before each raid. Guard if short at dusk. '+(guarding?'Keep your guard rule.':'Adds two rules.')},()=>{
+      if(!guarding)w.rules.unshift(['weak','patrol'])
+      w.rules.unshift(['eve','idle'])
+    })
   }
   if(f.menu==='copy'){
     turn('keep','Keep current rules','column','The trail stays as it is.')
@@ -256,10 +270,10 @@ export function lab(c,add){
     turn('cancel','Keep rule','column','The oil dries clear.')
   }
   if(f.menu==='test'){
-    for(const [i,[k,v]] of Object.entries(cond).entries())turn('if'+k,v[0],'job','Choose the order.',{group:i<7?'Signals and weather':i<14?'Availability':'Stores'},()=>f.when=k)
+    for(const [k,v] of Object.entries(cond))turn('if'+k,v[0],'job','Choose the order.',{group:['inbound','caps','pearls'].includes(k)?'Availability':goods.includes(k)||k.startsWith('full')?'Stores':'Signals and weather'},()=>f.when=k)
   }
   if(f.menu==='job'){
-    for(const [k,label] of Object.entries(jobs))turn('do'+k,label,'column','You set the scent. '+describe([f.when,k])+'.',{group:goods.includes(k)?'Work':'Signals and defence'},()=>{
+    for(const [k,label] of Object.entries(jobs))turn('do'+k,label,'column','You set the scent. '+describe([f.when,k])+'.',{group:goods.includes(k)||k==='relay'?'Work':'Signals and defence',hint:k==='relay'?'Deliver the first load further down the roll. That worker can act this pass. If no load is coming, this turn is lost.':''},()=>{
       if(f.row===-1)w.rules.unshift([f.when,k])
       else w.rules[f.row]=[f.when,k]
       c.mark('code','Wrote a rule in the scent language')

@@ -62,11 +62,12 @@ export function walkScene(c){
   ' Each film loop turns a capstan on the bridge. You can walk a second foot to a far road and leave it there as a public lift.'+
   (f.anchor?' Lift down to '+c.place(f.anchor).name+'.':'')+
   (f.routes.length?'\n\n'+f.routes.map(i=>legs[i].name+' · '+(missed(f,i).length?'still waiting at '+missed(f,i).join(', '):'public lift installed')).join('\n'):'')
- const p=legs[r.n], todo=p.stops.filter(x=>x>r.at)
+ const p=legs[r.n], todo=p.stops.filter(x=>x>r.at), unserved=missed(f,r.n).filter(x=>!r.got.includes(x))
  return p.name+' · '+r.at+' of '+p.length+' · '+(p.beats-r.t)+' steps left · lean '+bank(r.tilt)+' · next foot '+boot(r.swap?-r.foot:r.foot)+'\n'+
    'A right stride adds its length to lean, a left stride subtracts. Wind adds '+sign(p.wind[r.t%p.wind.length])+' now, '+sign(p.wind[(r.t+1)%p.wind.length])+' next. Beyond four either way you fall.'+
    '\n\nAboard '+r.got.length+'/'+p.need+' · pickups ahead '+(todo.join(', ')||'none')+' · soft ground adds two to that foot at '+(p.bog.filter(x=>x>r.at).join(', ')||'no more stops')+'.'+
    (r.n===1?' A pickup adds one to that foot.':r.n===2?' Clear two or more on every third stride.':'')+
+   (f.passengers[r.n].length?'\nPermanent lift · '+(!missed(f,r.n).length?'installed':unserved.length?'still need '+unserved.map(x=>x+(x<r.at?' (passed)':'')).join(', '):'finish this crossing to install')+'.':'')+
    '\n\nCall one pair of rights before a stride to use both, then that loop advances. Plain strides leave the loops alone.\n'+captions(f,r)
 }
 function march(c,n){
@@ -129,7 +130,8 @@ export function bridge(c,add){
    const p=legs[r.n],a=power(f,r)
    for(let n=1;n<=Math.min(p.length-r.at,a.includes(2)?4:3);n++){
      const m=project(f,r,n)
-     add('pace'+n,'Stride to '+m.end+(m.stop>=0?' · lift':'')+' · '+(Math.abs(m.tilt)>4?'fall':bank(m.tilt)),{
+     const pickup=m.stop<0?'':!f.passengers[r.n].includes(m.end)?' · lift':' · lift again'
+     add('pace'+n,'Stride to '+m.end+pickup+' · '+(Math.abs(m.tilt)>4?'fall':bank(m.tilt)),{
        hours:0,hint:m.caught?'Ramona will catch you and reset lean.':'Advance '+n+' on the '+boot(m.foot)+' foot.',disabled:m.blocked?'Clear the shadow with a longer stride.':''},()=>march(c,n))
    }
    actors(f,r).forEach((actor,i)=>{

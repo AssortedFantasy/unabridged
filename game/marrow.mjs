@@ -5,7 +5,8 @@
 // Body changes persist after exit. Outside work only responds if opted in.
 // Resource and souvenir IDs live here. See marrow/common.mjs for grafts,
 // roads.mjs for the public graph and wiki/marrow.md for player-facing rules.
-import {lodgings,tenancy,tenantsText,startTenants} from './marrow/lodgings.mjs'
+// :carried for the first two-watch trip, :atlas and mrAtlas for all nine.
+import {lodgings,tenancy,tenantsText,startTenants,carry} from './marrow/lodgings.mjs'
 import {unsafe} from './marrow/common.mjs'
 import {body,bodyText,outside,harvest,startBody} from './marrow/body.mjs'
 import {places,roads,roadText} from './marrow/roads.mjs'
@@ -52,6 +53,7 @@ export default {
     if(c.at==='parasiteAcre')job(c,add)
     if(!Object.hasOwn(places,c.at)) {
       if(!f.visits) return
+      carry(c,add)
       if(c.at==='bone' && f.rule==='depart') add('lane','Take the Nine Chimneys road',{},()=>{
         c.log('Seth waves from a flat roof above the river.')
         c.move('mrTable')
@@ -93,11 +95,13 @@ export default {
   },
   after(c,a,prev) {
     const f=c.f
+    if(!f.abroad)f.watch=''
     if(a.id==='rest'&&f.hunt?.active){
       f.hunt.active=false
       c.log('Someone has drawn a blanket over you. Long since, the hoof marks have filled up with blood. You will have to pick up the trail again.')
     }
     if(c.at!==prev.at) {
+      f.watch=''
       if(prev.at==='marrowWard')f.wardRun=null
       if(f.fitting) f.fitting=false
       if(Object.hasOwn(places,prev.at)) clear(f)

@@ -49,7 +49,7 @@ export const rescues={
     open:'The village hung its bell across a shaft. Low at the foot of the shaft and High at its mouth must pull in opposite directions to get one true stroke. Poor Nellum the sexton fell in last year. His shadow is still doing the rounds.',
     listen:'“The shadow knows all the new addresses,” says Low. “Nellum knows all the old.” High will not speak to you, except with his feet.\n\nThe Bell takes Low with it on the first Raft. Stop it exactly halfway with Root. Shade trades with High before High moves.',
     need:[goal('Bell over the shaft (4)',tooth(0,4)),goal('Low at 1 and High at 7',p=>p[1]===1&&p[3]===7)],
-    extra:[goal('Nellum and Shade together to revive him',p=>p[2]===p[4]),goal('Nellum alone under the Bell (4) for a speaking bell',tooth(4,4))],
+    extra:[goal('Nellum with Shade · revive him to teach pursuit',p=>p[2]===p[4]),goal('Nellum apart on 4 · speaking bell to teach anticipation',p=>p[2]!==p[4]&&p[4]===4),goal('Nellum apart elsewhere · shadow to teach reflection',p=>p[2]!==p[4]&&p[4]!==4)],
     keep:([b,l,s,h,n])=>({sexton:n===s?'man':n===4?'bell':'shadow'}),
     after:k=>'The sound takes a long time coming back. The others eat boiled potatoes. Somebody offers you the burnt ones from the bottom of the pan. '+({
       man:'At last the shadow rolls itself up under Nellum’s feet. He climbs the ladder, asks for salt and very shyly inquires whether a man has to pay for a second burial.',
@@ -63,7 +63,7 @@ export const rescues={
     open:'A writ of seizure has been sent for the only boat big enough to carry the sick. A postwoman is cutting across the drained bed with the countermand. Both banks must stamp it. She whistles her walking song through a hole in her cheek. Three paint pots rock in the mud.',
     listen:'“Writ and Boat can cross if they do it quick. It’s where they land that counts.”\n\nPost can use Trade to borrow Writ’s place. Try putting Hiss into Writ early. You need both stamps at any time, in either order. Undo a beat if the bailiff catches the boat.',
     need:[goal('Post has landed at 1',(_,h)=>h.some(p=>p[0]===1)),goal('Post has landed at 7',(_,h)=>h.some(p=>p[0]===7)),goal('Writ and Boat apart after every beat',(_,h)=>!h.some(p=>p[1]===p[2]))],
-    extra:[goal('All three paints together to name the boat',p=>p[3]===p[4]&&p[4]===p[5]),goal('Post home in bed (4)',tooth(0,4))],
+    extra:[goal('All three paints together to name the boat',p=>p[3]===p[4]&&p[4]===p[5]),goal('Post home in bed (4) to teach Fold',tooth(0,4))],
     keep:([p,w,b,r,u,g])=>({paint:r===u&&u===g,home:p===4}),
     after:k=>'The postwoman has the left bank’s mark on one cheek and the right bank’s on the other. She presses them in turn to the face of the bailiff. The sick boat goes out over the fields.'+(k.paint?' The pots break open. The paint flows backwards into gilded letters, waiting for a name.':' Her stern is bare.')+(k.home?' For the first time in ten years the postwoman gets a whole night in her own bed.':''),
   }

@@ -37,6 +37,12 @@ const calm=Array.from({length:10},()=>c=>{
 const hunter=form('slot0 growvelvet back slot2 growreed back slot3 growantlers back slot4 growdrum')
 const makeRoute=s=>s.split(' ').map(x=>x.startsWith('@')?'go:'+x.slice(1):x.startsWith('!')?x.slice(1):x.includes(':')?x:'marrow:'+x)
 const rescue=makeRoute('@green @woods !wood @green @market @pass @mine !ore !ore deep:descend deep:out deep:props deep:props deep:bell deep:descend deep:down deep:jack deep:lift deep:down deep:down deep:jack deep:lift deep:down deep:down deep:jack deep:lift deep:out @pass @market @green @inn deep:kin @green @market @pass @mine deep:deposition deep:descend deep:down deep:down deep:down deep:down deep:record deep:out deep:accord @pass @market @green @inn deep:ena @green @market @pass @mine @under @bone @mrRib rusk visit')
+const caravan=[entry,q('@mrTongue'),form('slot0 growbark back slot1 growhooks back slot2 growreed back faces save0'),
+  q('rent0 @mrWhite climb @mrDream @mrEyes @mrCataract share thread @mrTongue swallow @mrSea learn'),
+  form('slot0 growvelvet back slot1 growfins back slot3 growantlers back faces save2'),
+  q('thread @mrTongue rent2 swallow @mrSea sink share thread @mrTongue breathe @mrKite learn'),
+  form('slot3 clear back slot0 growsail back slot2 growteeth back faces save1'),q('thread @mrTongue rent1 breathe @mrKite'),
+  blue,q('share thread compact')]
 export const tests=[
   {name:'the barb',steps:[entry,q('@mrScar hunt guard guard release')],check:c=>c.f.results[0]==='released'&&c.done('marrow:mercy')},
   {name:'an eight hour head start',steps:[entry,q('@mrScar hunt charm rest hunt')],check:c=>c.f.hunt.turn===0&&c.f.hunt.trust===0&&c.hp===c.maxHp},
@@ -46,12 +52,11 @@ export const tests=[
   {name:'share the work',steps:[rescue,makeRoute('@bone @under @mine fitting partner @pass @market @quay fitting partner @market @green fitting partner @inn change @green @market @quay first daywork')],check:c=>c.done('marrow:kitchen') && c.has('mrTin')},
   {name:'world traits',steps:[entry,form('slot0 growbark back slot1 growfists back slot4 growdrum'),q('abroad @bone @under @mine'),makeRoute('deep:descend deep:scrape deep:out')],check:c=>c.trait('might')===3 && c.trait('guard')===1 && c.has('deepRind',2) && c.rank('heart')>=1},
   {name:'quilted boots',steps:[makeRoute('@green @market buy:cloth buy:cloth buy:wood @pass @mine !ore !smelt'),makeRoute('@under @bone @mrRib @mrTongue swallow @mrPot'),cook('01'),cook('0013'),makeRoute('thread bench cutmrBoot materialcloth finishcloth wear:mrBoot')],check:c=>c.trait('vigor')===2 && c.trait('speed')===2},
-  {name:'first prayer',steps:[entry,q('@mrTongue'),form('slot0 growbark back slot1 growhooks back slot2 growreed'),
-    q('rent0 @mrWhite climb @mrDream @mrEyes @mrCataract share thread @mrTongue swallow @mrSea learn'),
-    form('slot0 growvelvet back slot1 growfins back slot3 growantlers'),
-    q('thread @mrTongue rent2 swallow @mrSea sink share thread @mrTongue breathe @mrKite learn'),
-    form('slot3 clear back slot0 growsail back slot2 growteeth'),q('thread @mrTongue rent1 breathe @mrKite'),
-    blue,q('share thread compact workshops')],check:c=>c.done('marrow:small') && c.f.history.length===3 && c.has('wood',3)},
+  {name:'first prayer',steps:[caravan,q('workshops')],check:c=>c.done('marrow:small') && c.f.history.length===3 && c.has('wood',3)},
+  {name:'nine roads asleep',steps:[caravan,q('abroad @bone carry road11 roads stay'),
+    ['11','12','22','20','00','01','10','02','21'].map(id=>q('rest rest rest carry road'+id+' wake'+(Number(id[1])+1))),
+    q('rest rest rest carry road11 wake0 rest rest rest carry road11 wake0')],
+    check:c=>c.done('marrow:carried')&&c.done('marrow:atlas')&&c.has('mrAtlas')&&c.at==='bone'&&c.f.walks.length===9&&c.f.abroad&&c.f.parts[0]==='sail'},
   {name:'old river',steps:[kingdom,q('yard collarDoor')],check:c=>c.at==='mrDoor' && c.done('marrow:yard') && c.done('marrow:dog') && c.has('mrHome')},
   {name:'leave by the orchard',steps:[kingdom,q('field')],check:c=>c.at==='woods' && c.done('marrow:concord')},
   {name:'A note in the wool',steps:[kite,q('@mrSail @mrMeadow learn'),form('slot3 growrose'),q('fleece hunt muffle guard release thread @mrScar @mrNursery raise4')],check:c=>c.f.pet===4&&c.f.results[4]==='released'&&c.has('mrWool')},

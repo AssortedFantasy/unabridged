@@ -38,7 +38,7 @@ A peaceful visit, local sale or flagship victory opens a clan’s business at Th
 
 ## Succession
 
-Prepare at the House of Masks before Black wind. A reign lasts four tides. You can train grown heirs, gain supporters with rice and obtain promises to stand down. The star marks the lawful heir. The eldest law follows roll order, crews rewards support and ebb favours the lowest standing clan.
+Prepare at the House of Masks before Black wind. A reign lasts four tides. You can train grown heirs, gain supporters with rice and obtain promises to stand down. The star marks the lawful heir. The eldest law follows roll order. Crews rewards support and gives ties to the oldest. Ebb favours the lowest standing clan and gives ties to the youngest. A recalled rival keeps their age even at the end of the roll.
 
 When the mask falls vacant, call the next ruler and crown them. The lawful choice is free. Overruling costs renown. A passed-over lawful heir or a much stronger rival may set up a rival court, adding one to raids. Feed, recall or expel rivals. Each successor keeps a trade and inherits another. Choose which to preserve. A working chart school increases inheritance capacity.
 
@@ -62,7 +62,7 @@ At the boundary fight the wall or use a **Widow’s lantern** and **Compass leaf
 
 ### The lower court and the old grove
 
-Build the eighteenth step in the first reign and protect the hidden entrance in the second. Return to the Royal Steps. Joining the courts gives rice and shared inheritance. Hiding them gives three storm songs.
+Build the eighteenth step in the first reign and protect the hidden entrance in the second. Return to the Royal Steps. Joining the courts gives twelve rice and one extra inherited trade. Hiding them gives three storm songs. In the third reign, putting both names on the foster roll grants another inheritance slot. Both reforms can apply together. Either ends the old clan’s loss of regard after a change of house.
 
 Harvest all nine root and colour combinations. Catch the numbered louse at the wheel after discovering six seed types and take it to Jade. Plant the **Green scion** there. A wild grove saves one sinking ship per voyage. A family graft adds a permanent inheritance slot.
 
@@ -86,5 +86,7 @@ A pressed family can provide a guide at the jetty. The household returns to free
 - Leave an observer ashore to add two wind on all later trips to that harbour. One observer per harbour.
 - Demand a ransom from their own clan for 14 coin. This adds two grievances and costs one regard. Losing the guide at sea adds three grievances and costs one regard.
 - Sell the guide to a different clan for ten coin. Four grievances close the family’s bridge. To bring the sailor back, take cloves to the buyers’ harbour and exchange them for safe conduct at landfall. This clears grievances, ends refusal and restores one regard. Look up the buyers in the Bridge Roll.
+
+If the family barricade the bridge while their sailor is away, bringing the sailor home reopens it on free terms. Households evicted while waiting for a sailor stay in boats off Three Stools. You can still redeem a sold sailor with cloves. With an unlisted stilt house and four rice, bring the family back through the Bridge Roll. They return on wages under their own flag and restore one clan regard.
 
 Boat folk, smugglers, privateers and those who sold Low Street can take night freight. With the payroll aboard friendly colours no longer work at the patrol. Hand it over for six coins, evade or fight through and keep it until port. Once battle starts you must defeat the patrol or abandon the voyage. Splitting the pay with the crews at landfall trades some of the money for renown.

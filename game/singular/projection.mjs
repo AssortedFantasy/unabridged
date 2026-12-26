@@ -23,6 +23,27 @@ function chart(g,r){
   return map
 }
 
+// A print can cross the pedal for just one frame. The bus gate tests
+// arrival, so the image needn't stay put during the walk to the exit.
+function busPrompt(g,r,t,flash){
+  const at=r.path.at(-1),here=g.board[at]
+  if(here==='X'||t===g.limit)return ''
+  if(here==='A')return 'You’re through. Step east to X even if the image moves away.'
+  // From the left half of this set every approach to A goes through C2.
+  const first=t+3-at%g.w+Math.abs(Math.floor(at/g.w)-1)
+  const open=[]
+  for(let i=first;i<g.limit;i++)
+    if(r.prints.some(p=>g.board[stop(p,i)]==='a'))open.push(i)
+  if(open.length){
+    const timing=open.length===1?'frame '+open[0]:'frames '+open.join(', ')
+    return 'Enter A from C2 on '+timing+'. Leave one step for X.'
+  }
+  if(flash&&!r.flash&&first<g.limit)return 'Your flash can open A even without an image. Leave one step for X.'
+  if(here==='a')return 'Print this walk. Your image will hold the pedal from frame '+t+'. The new you starts back at B2.'
+  if(!t)return (r.prints.length?'No image opens A in time for X. ':'')+'Walk north then east to the pedal. Print your walk. The new you starts back at B2.'
+  if(r.prints.length)return 'No more openings in time for X. Cut back a step or start a fresh walk.'
+  return 'Stand on the pedal at C1 and print your walk. From B2 the shortest route is north then east.'
+}
 export function reelScene(c){
   const f=c.f,g=activeFilm(f),r=activeReel(f),t=frame(r)
   const prize=r.prize?'keepsake safe':r.path.includes(g.board.indexOf('P'))?'carrying keepsake':'keepsake on set'
@@ -34,8 +55,7 @@ export function reelScene(c){
     chart(g,r)+'\n@ you · & image · # wall · dot floor\n'+legend,
     actors.concat('You · '+(r.script||'start')).join('\n'),
     law.join(' ')+' Check images on arrival. They repeat your walk and stay on its last square.',
-    f.now==='bus'&&!r.won&&!r.prints.length?'Walk north then east to the pedal. Print your walk. The new you starts back at B2.':'',
-    f.now==='bus'&&!r.won&&r.prints.length?(r.prints.some(p=>p.path.at(-1)===g.board.indexOf('a'))?'Go to X once your image holds a. Detour to P on this walk for a keepsake.':'No print ends on a. Rewind to frame zero to remove a print. Try north then east from the start.'):'',
+    f.now==='bus'&&!r.won?busPrompt(g,r,t,lamp(c)):'',
     r.path.at(-1)!==g.board.indexOf('X')&&t===g.limit?'No frames left. Undo a step, rewind or print this walk.':'',
     f.tip?g.tip:'',
   ].filter(Boolean).join('\n\n')

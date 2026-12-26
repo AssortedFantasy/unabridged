@@ -133,7 +133,7 @@ export function ingotActions(c,add){
     c.log('The new hours go up on the board. A queue forms at once.')
   })
   if(days(c,t))add('harvest','Visit the city at noon',{hours:0,hint:'Take up to three days of earnings. Each visit advances the stories once.'},()=>collect(c,t))
-  else add('noon','Wait for the city to turn',{hours:24-(c.hour-t.since)%24,hint:'Advance the world clock to the next full day.'},()=>c.log('Steam rises from the streets. You can smell the first pot of coffee boiling over.'))
+  else add('noon','Wait for the city to turn',{scheduled:true,hours:24-(c.hour-t.since)%24,hint:'Advance the world clock to the next full day.'},()=>c.log('Steam rises from the streets. You can smell the first pot of coffee boiling over.'))
   if(t.years===3&&!t.heir)add('heir','Answer the child',{hours:0,input:{label:'What will the city call its first child?',initial:'June',limit:22}},name=>{
     t.heir=name||'June'
     c.log('“'+t.heir+'.” The child nods. There is a long business with the stamp and the pad. Then you all go outside, into a morning no one has ever seen before.')

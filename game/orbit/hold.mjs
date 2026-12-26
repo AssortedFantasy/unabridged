@@ -65,6 +65,12 @@ function glass(c,add){
   }
   if(c.done('signal:life')||z.phase){
     const next=(z.phase+1)%3
+    opt(c,add,'splitSequence','Edit separate currents',answer=>{
+      const moves=answer.replace(/\s/g,'')
+      if(!/^[NESWnesw1234]+$/.test(moves))return c.log('Use NESW for both, nesw for water or 1234 for vapour.')
+      z.pours=moves;z.phase=0
+      c.log('One hand under the bottle and one above it. The pilot counts the turns aloud.')
+    },{group:'Pilot',input:{label:'Both NESW · water nesw · vapour 1234',initial:z.pours||z.best[i]?.tape||'',limit:64},hint:'Replay from the start. Digits tilt north, east, south, west. Vapour rises against the tilt.'})
     opt(c,add,'phase',['Move both phases','Move water alone','Move vapour alone'][next],()=>{
       z.phase=next;c.log(['The two voices are singing together.','Vapour waits. Use lowercase directions.','Water waits. 1, 2, 3, 4 tilt north, east, south, west.'][next])
     },{group,hint:'Sleet Four can tell the two voices apart. Fire and cold still work.'})

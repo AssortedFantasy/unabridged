@@ -66,7 +66,7 @@ export function daughter(f){
 }
 export const tune=f=>{const e=daughter(f);return word(e.jaw)+' · '+score(e.tape)}
 const sum=f=>Object.keys(gears).reduce((total,k)=>total+(f.records[k]??99),0)
-export const recordText=f=>'Your fewest interventions · '+Object.keys(gears).map(k=>gears[k].name+' '+(f.records[k]??'–')).join(' / ')+'. '+(f.lesson?'The daughters hunt on their own.':'Finish all three with at most five interventions in total for a hollow wing. A bite or a skipped daughter’s turn costs one.')
+export const recordText=f=>'Your fewest interventions · '+Object.keys(gears).map(k=>gears[k].name+' '+(f.records[k]??'–')).join(' / ')+'. '+(f.lesson?'The daughters hunt on their own.':'Finish all three with at most five interventions in total for a hollow wing. Each bite, skip or redirection costs one.')
 function remember(c,k,n){
   const f=c.f
   f.records[k]=Math.min(f.records[k]??99,n)

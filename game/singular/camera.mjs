@@ -143,7 +143,7 @@ function benefits(c,add){
       })
     }
   }
-  if(mode(f,'weather')===1)add('watch','Wait for the next watch',{group:hall,hours:6-c.time%6},()=>c.log('Marr turns a page on the stand.'))
+  if(mode(f,'weather')===1)add('watch','Wait for the next watch',{group:hall,scheduled:true,hours:6-c.time%6},()=>c.log('Marr turns a page on the stand.'))
   if(mode(f,'weather')===2)add('sleep','Sleep through the next showing',{group:hall,hours:6,hint:'Heal fully.'},()=>{c.heal(c.maxHp);c.log('You wake to the sound of rain on a roof thousands of miles away.')})
   if(c.at==='under'){
     if(mode(f,'flood')===1)add('fish','Trawl for silver salmon',{group:hall,hours:2,hint:'Three fish.'},()=>{c.give('fish',3);c.log('A whole silver dollar of a moon in each eye.')})

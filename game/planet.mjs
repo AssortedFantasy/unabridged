@@ -1,5 +1,6 @@
 // Off frost. planet:chorus (all have spoken), grave, round, record, council,
-// map, hound, tailor, relief (selected a replacement), holiday (walk completed).
+// map, hound, tailor, relief (selected a replacement), holiday (walk completed),
+// neighbours (walked a mixed street into a four-way settlement).
 // planetThought/planetSkin, planetPost, planetShard, planetFossil.
 // World integration uses held imports from orbit, void and moth.
 import {world,advance,plans,ringScene,standing,peoples,sites,plan} from './planet/world.mjs'
@@ -13,6 +14,7 @@ import {laundry} from './planet/laundry.mjs'
 import {works} from './planet/works.mjs'
 import {relief,cabinet,clothes,council,fetch,outing,walkNote,teach,homework,tea,reliefActions,reliefScene} from './planet/relief.mjs'
 import {roomsForRent,prospects,checkOut,boardScene,boarding} from './planet/lodgers.mjs'
+import {streets} from './planet/street.mjs'
 
 const rooms=['planetHearth','planetRoad','planetWeb','planetAlbum']
 const sitesOfMind=[
@@ -87,7 +89,8 @@ export default {
         const next=plan(f)
         checkOut(c,next);advance(c);walkFire(c);teach(c,next.clouds.length>0)
       })
-      if(f.menu!=='dig')plans(c,add)
+      if(f.menu!=='dig'&&f.menu!=='street')plans(c,add)
+      streets(c,add)
       fetch(c,add)
       if(!f.menu){
         council(c,add)

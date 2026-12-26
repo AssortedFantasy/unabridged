@@ -3,18 +3,18 @@
 // The surety travels only by an explicit choice. A lost voyage loses the
 // gear and the payment. Political effects on arrival depend on the shore.
 import {clans,favor,panel,plot} from './common.mjs'
-import {guideOutcome} from './banner.mjs'
+import {afloat,familyOf,guideOutcome} from './banner.mjs'
 
 function redemption(c,add) {
   const f=c.f,t=f.trip
-  const buyers=f.map.map(x=>x.family).filter(x=>x?.guide?.kind==='sold'&&x.guide.where===t.target&&x.n!==t.soldGuide)
+  const buyers=f.map.map(x=>x.family).concat(afloat(f)).filter(x=>x?.guide?.kind==='sold'&&x.guide.where===t.target&&x.n!==t.soldGuide)
   for(const x of buyers)panel(add,'Family passage')('free'+x.n,'Bring the guide from '+x.name+' home',
-    'Trade one load of cloves for safe conduct. End the household’s refusal, clear grievances and restore one regard with its clan. A shore boat takes them home.',()=>{
+    'Trade one load of cloves for safe conduct. Restore one clan regard. '+(afloat(f).includes(x)?'Reunite the family at Three Stools.':'End the household’s refusal and clear grievances.'),()=>{
       t.cargo.splice(t.cargo.indexOf('cloves'),1)
       x.guide.kind='home';x.grief=0;x.refuse=false;x.rate='free'
       favor(f,x.house,1)
       c.mark('redemption','Exchanged a cargo for a sailor’s freedom')
-      c.log('The clerk opens the bag of cloves with his thumbnail. The sailor reads the slip twice, as slowly as a person sounding out a prayer. At the water’s edge he asks for a seat in a different boat.')
+      c.log('The clerk opens the bag of cloves with his thumbnail. The sailor reads the slip twice, as slowly as a person sounding out a prayer. At the water’s edge he asks for a seat in a different boat.'+(afloat(f).includes(x)?' His family are waiting off Three Stools. Find them an unlisted stilt house through the Bridge Roll.':''))
     },t.cargo.includes('cloves')?'':'Bring cloves from a clove boat.')
 }
 export function passenger(c,add) {
@@ -121,13 +121,19 @@ export function goldRun(c,success) {
       c.log('The sack goes down under a pile of palm leaves. At the market a man with a crooked back gives you '+take+' coins for the lot. They need only the buttons off the uniforms to draw the next pay too.')
     }
   } else {
-    const i=f.map.findIndex(h=>h.family?.n===p.n)
+    const x=familyOf(f,p.n)
     if(!success) {
       favor(f,p.house,-1)
       guideOutcome(c,p,'missing',t.target)
       c.log('The sailor from '+p.name+' reaches a different shore. No word comes back over the bridge. The '+clans[p.house]+' lose one regard.')
     } else {
-      if(i>=0)f.map[i].family.grief=0
+      if(x){
+        x.grief=0
+        if(x.refuse){
+          x.refuse=false;x.rate='free'
+          c.log('They take down the barricade plank by plank. By the time the boat ties up the bridge is open again, on free terms.')
+        }
+      }
       favor(f,p.house,1)
       c.log('A brother wades to the waist to meet '+p.name+'. The family have their sailor back. The '+clans[p.house]+' gain one regard.')
     }

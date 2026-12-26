@@ -33,7 +33,7 @@ Lightning roots also come from [kite flying](kite.md) and the kiln at Blush. Wir
 
 The Golden alphabet from [The Little Gull](press.md) copies a firing order without spending a beat.
 
-After one rescue, look under the ferry at Orr Ferry for [The Inshore Stars](orbit.md). On the barge, go down to the ballast room. Recovering two seas gives a Spirit level. Return to Sleet Four to send separate commands to a pair of heads. Cycle **Split** to choose A, B or both. Lowercase directions move A alone. The numbers 1, 2, 3 and 4 move B alone north, east, south and west. Solo commands bypass B’s usual rule and cancel any delayed command.
+After one rescue, look under the ferry at Orr Ferry for [The Inshore Stars](orbit.md). In the ballast room you can now edit separate currents. Recovering two seas gives a Spirit level. Return to Sleet Four to send separate commands to a pair of heads. With the level, cycle **Split** to choose A, B or both, or punch a mixed tape directly. Lowercase directions move A alone. The numbers 1, 2, 3 and 4 move B alone north, east, south and west. Solo commands bypass B’s usual rule and cancel any delayed command.
 
 Take wireless passengers to the river between cups on the relief barge. Each has a special move once per voyage and a personal meeting in one channel. You can repeat a route if you missed a meeting. The crew list tells you where to look.
 

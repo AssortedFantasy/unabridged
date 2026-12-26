@@ -4,6 +4,8 @@
 // silk:boss and silk:closed establish permanent control of access to work.
 // silk:cover keeps all three people in work. The informer's name is fixed
 // by the same original payroll used for the levy and the ninth ward suit.
+// silk:relays transfers the private box permanently to the elected board.
+// Its relief crews cool the shaft between passes. The original deed remains.
 // silk:wire = sold a name, silk:print = struck first against the informer,
 // silk:burnt = exposed as an agent, silk:agent = collecting a rent on shifts.
 const names=['Din','Trude','Cal']
@@ -122,10 +124,11 @@ const risk=b=>b.smoke>=6
 function alarm(c) {
   const b=c.f.black
   if(!risk(b)||b.end)return
+  b.smoke=6
   b.end='burnt'
   b.desk=-1
   c.mark('burnt','Named on the wall of the Ninth Daughter')
-  c.log('A house painter has to stand on the shoulders of another man to get the last letter in. “PRIVATE EAR — '+b.sign+'.” A few people who knew you before add '+c.name+' below. There is no room for your version of it. You lose the option on the business and two pressure at the start of a strike. The mill keeps you on as a casual hand.')
+  c.log('A house painter has to stand on the shoulders of another man to get the last letter in. “PRIVATE EAR — '+b.sign+'.” A few people who knew you before add '+c.name+' below. There is no room for your version of it. You lose the private payments, the option on the business and two pressure at the start of a strike. The mill keeps you on as a casual hand.'+(b.people[b.secret.indexOf(1)].lever?' The captain strikes a line through your cut. “I said I’d bring them out for you. I still will.”':''))
 }
 export function assess(c) {
   const b=c.f.black
@@ -136,54 +139,71 @@ export function assess(c) {
 function report(b) {
   return names.map((n,i)=>{
     const x=b.people[i]
-    return n+' — '+(x.dismissed?'gone':x.lever?'paying you':x.marks+' slips')+(x.proof?' · '+jobs[b.secret[i]]:'')
+    return n+' — '+(x.dismissed?'gone':x.lever?'paying you':x.marks+(x.marks===1?' slip':' slips'))+(x.proof?' · '+jobs[b.secret[i]]:'')
   }).join(' / ')
 }
 export function passage(c) {
   const f=c.f,b=f.black
   if(!b)return 'On the landing a girl listens with her ear against a pipe. “Hire sheet comes down here. Other one goes up.” She calls the second sheet the list of people they can afford to lose.'
   if(b.end) {
+    if(b.end==='relays')return 'Rill’s relief roll hangs beside the door. There are two names against every station. The key to the box passes between them at the whistle.'
     if(b.end==='burnt')return 'Last week’s rain has carried part of your name down the wall in a black streak. The gate captain can still read it.'
     if(b.end==='cover')return 'Three cups and a letter addressed to an empty house. '+insider(b,0)+' knows how the votes were paid for.'+(!f.end?' At the Buttonhole the three can divert one court levy per strike.':'')
     return b.sign+' holds the '+(b.end==='boss'?'mill option':'hiring ticket')+'. Rent — '+b.tax+'. Receipts waiting '+b.saved+'. Walkouts '+b.debt+'/5. '+(b.debt===5?'No further receipts until you break the refusal.':'')
   }
   return 'Payable to '+b.sign+'. '+assess(c)+'\n\n'+report(b)+'\n\n'+(b.desk<0?
-    'Run the reels for Din, indigo vat for Trude, card punch for Cal. A shift makes one slip per active trade. A live paid ear adds suspicion every third shift. At six the names come out.':
+    'Run the reels for Din, indigo vat for Trude, card punch for Cal. A shift makes one slip per active trade. '+(ear(b).dismissed||ear(b).lever?'The regular complaints have stopped.':'The paid ear reports every third shift with an active trade.')+' At six the names come out.':
     introduction[b.desk]+' '+(b.people[b.desk].proof?'The sheet says '+jobs[b.secret[b.desk]]+'.':'It takes '+lens(c)+' slips to check this account.'))
 }
-export function track(c,p) {
-  const f=c.f,b=f.black
-  if(!b||b.end==='burnt'||b.end==='cover')return
+// The preview and cash box both count working trades once per shift. A
+// skipped machine does not create a slip or advance the informer's count.
+function account(b,p) {
+  if(!b||['burnt','cover','relays'].includes(b.end))return
   const work=[p.made.yarn,p.made.blue,p.made.card]
+  const hits=work.filter(Boolean).length
+  if(!hits)return
   if(b.end) {
-    if(b.debt>=5||b.tax==='none')return
-    const rent=b.tax==='full'?3:1
-    const hits=work.filter(Boolean).length
-    b.saved+=rent*hits
-    if(b.tax==='full'&&hits)b.debt=Math.min(5,b.debt+1)
-    if(b.tax==='share'&&hits)b.debt=Math.max(0,b.debt-1)
-    if(hits)c.log('You put '+rent*hits+' coins in the upstairs box. '+(b.debt===5?'All three trades have refused further deductions. See to it on the stair.':'Walkouts '+b.debt+'/5.'))
+    if(b.debt>=5)return {refused:true}
+    if(b.tax==='none')return
+    const full=b.tax==='full'
+    return {rent:(full?3:1)*hits,debt:full?b.debt+1:Math.max(0,b.debt-1)}
+  }
+  const reportDue=(b.round+1)%3===0&&!ear(b).dismissed&&!ear(b).lever
+  const cuts=work.map((yes,i)=>yes&&b.people[i].lever&&!b.people[i].dismissed?(b.secret[i]===2?5:2):0)
+  const smoke=b.smoke+Number(reportDue)+cuts.filter((n,i)=>n&&b.secret[i]!==1).length
+  return {work,reportDue,cuts,smoke:Math.min(6,smoke)}
+}
+export function payrollHint(f,p) {
+  const a=account(f.black,p)
+  if(!a)return ''
+  if(a.refused)return ' No deductions until the refusal is settled on the Back Stair.'
+  if(a.rent)return ' Rent +'+a.rent+' · '+(a.debt===5?'fifth walkout, further deductions stop.':'walkouts '+a.debt+'/5.')
+  const pay=a.cuts.reduce((sum,n)=>sum+n,0)
+  return (pay?' Private pay +'+pay+'.':'')+(a.smoke===6?' This shift exposes you.':a.smoke>f.black.smoke?' Suspicion rises to '+a.smoke+'/6.':'')
+}
+export function track(c,p) {
+  const b=c.f.black,a=account(b,p)
+  if(!a||a.refused)return
+  if(a.rent) {
+    b.saved+=a.rent;b.debt=a.debt
+    c.log('You put '+a.rent+' coins in the upstairs box. '+(b.debt===5?'All three trades have refused further deductions. See to it on the stair.':'Walkouts '+b.debt+'/5.'))
     return
   }
-  if(!work.some(Boolean))return
   b.round++
   const tips=[]
-  work.forEach((yes,i)=>{
+  a.work.forEach((yes,i)=>{
     const x=b.people[i]
     if(!yes||x.dismissed)return
     x.marks++
-    if(x.lever) {
-      const n=b.secret[i]===2?5:2
+    const n=a.cuts[i]
+    if(n) {
       c.give('coin',n)
-      b.smoke+=Number(b.secret[i]!==1)
       tips.push(names[i]+' pays you '+n+'.')
     }
   })
-  if(b.round%3===0&&!ear(b).dismissed&&!ear(b).lever) {
-    b.smoke++
-    tips.push('A complaint goes upstairs.')
-  }
-  c.log(report(b)+'. '+tips.join(' ')+' Suspicion '+b.smoke+'/6.')
+  if(a.reportDue)tips.push('A complaint goes upstairs.')
+  b.smoke=a.smoke
+  c.log([report(b)+'.',...tips,'Suspicion '+b.smoke+'/6.'].join(' '))
   alarm(c)
 }
 const trust=(c)=>c.rank('guile')+c.trait('stealth')>=5||c.job==='barter'||c.job==='oath'
@@ -252,7 +272,7 @@ function take(c,end) {
 }
 function owners(c,add) {
   const b=c.f.black
-  if(b.end==='burnt'||b.end==='cover')return
+  if(!['boss','closed'].includes(b.end))return
   for(const [id,label,hint] of [['none','Suspend deductions','No revenue.'],['share','Take the ordinary fee','One per active trade. Ease walkouts by one per productive shift until a refusal.'],['full','Take the full rent','Three per active trade. Each productive shift adds a walkout. Five force a refusal.']])if(b.tax!==id)add('rate'+id,label,{group:'Rent',hint,hours:0},()=>{
     b.tax=id
     c.log(id==='full'?'One man tears his pay docket across and mends it again with a pin. He wants his children to know what the work was worth before you came.':'The cashier writes the new amount on the board. Nobody bothers to turn around.')
@@ -263,6 +283,15 @@ function owners(c,add) {
     b.saved=0
   })
   if(b.debt>=5) {
+    if(c.done('silk:board'))add('relays','Hand the box to the elected board',{group:'Refusal',hours:2,
+      disabled:!c.f.lesson?'Teach Rill to read the bins at the Buttonhole first.':'',
+      hint:'Permanent. Surrender future rents and the '+b.saved+' coins in the box. End the refusal. Relief crews start every pass cold.'},()=>{
+      const gate=b.end==='closed'
+      b.end='relays';b.tax='none';b.saved=b.debt=0
+      c.mark('relays','Put the mill rents into relief shifts')
+      c.log((gate?'You take the stool away from the hiring gate. The first person through is a stranger, with a letter of introduction half eaten away by the rain.':'You put the option on the table. Venn puts down his hand to cover the blank in the lease. Rill has already found it by touch.')+
+        '\n\nA second name goes against every station. At the whistle Rill fits a little slotted key to the box and the relief hands come in. Six of them open the drains together. For the first time in forty years there is a minute between passes when you can see the far wall. Someone has drawn a very good likeness of a dog on it.')
+    })
     add('relief','Pay off the committee',{group:'Refusal',hint:'End the refusal. Two walkouts remain.',cost:{coin:8}},()=>{
       b.debt=2
       c.log('The committee sends a man with a yellow eye round to tell the others it was a false alarm. The money goes to the committee. You do not ask after the rest.')

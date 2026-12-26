@@ -91,6 +91,9 @@ export function gather(c) {
   f.crew=p.crew
   if(p.coin)c.give('coin',p.coin)
   if(p.dew)f.dew=(f.dew||0)+p.dew
+  // Count the families whose labour and tax we just collected, before
+  // storm damage makes their homes idle for the next muster.
+  const roll=levyTick(c,p.hunger)
   if(p.hunger)log.push('The families that go without hang their paddles over the door until the next tide.')
   if(p.hit.length) {
     p.hit.forEach(i=>{f.map[i].hurt=true})
@@ -110,7 +113,6 @@ export function gather(c) {
     }
   }
   if(p.sound.length>=10&&p.crew>=5&&!p.hunger&&!p.hit.length)c.mark('city','Raised a city on twelve moorings')
-  const roll=levyTick(c,p.hunger)
   if(roll)log.push(roll)
   f.drum=0
   if(f.grace)f.grace--

@@ -117,11 +117,19 @@ function anger(f,i,n) {
 }
 // A guide is attached to the numbered household, even if it moves to a new plot.
 // Sale, desertion, a paid ransom or service ashore ends its obligation to the press.
+// Households evicted while a guide is away wait in boats off Three Stools.
+// Their number survives demolition, eviction, a sale and the return voyage.
+export const afloat=f=>f.banners?.boats||[]
+export const familyOf=(f,n)=>f.map.find(h=>h.family?.n===n)?.family||afloat(f).find(x=>x.n===n)
 export function guideOutcome(c,p,kind,where) {
   const f=c.f,i=f.map.findIndex(x=>x.family?.n===p.n)
-  if(i<0)return
-  const x=roll(f,i)
+  const x=familyOf(f,p.n)
+  if(!x)return
   x.guide={kind,where}
+  if(i<0) {
+    c.log(x.name+' still live in the boats at Three Stools. Word travels fast on water.')
+    return
+  }
   const n={sold:4,missing:3,ransom:2}[kind]
   if(n){
     const message=anger(f,i,n)
@@ -155,6 +163,11 @@ export function evict(c,i) {
   if(!x)return
   favor(f,x.house,-2)
   if(f.banners)f.banners.exiles++
+  if(x.guide?.kind==='sold'||f.passenger?.n===x.n||f.trip?.rider?.n===x.n) {
+    f.banners.boats??=[]
+    f.banners.boats.push(x)
+    c.log('The '+x.name+' family moor at Three Stools to wait for their sailor. The clerk keeps a space on the Bridge Roll.')
+  }
   c.log('The family carry the front board with the name on it all the way to the Three Stools. The '+clans[x.house]+' lose two regard. Another household joins the boats outside the fleet.')
 }
 export function tenantsCrown(c,old,next) {
@@ -199,6 +212,7 @@ export function bannerScene(c) {
     const h=roll(f,n)
     return plot(n)+(h?' — '+h.name+' · '+clanNames[h.house]+' · '+(h.refuse?'refusing':h.rate)+' · grievance '+h.grief+'/4'+(kin(f,n)?' · neighbours':''):' — unlisted')+(!active(f,n)?' · idle':'')+(h&&pressBlock(f,h)?' '+pressBlock(f,h):'')
   })
+  for(const h of afloat(f))show.push('At Three Stools — '+h.name+' · '+clanNames[h.house]+'. '+pressBlock(f,h))
   return 'Extra succession votes — '+totals+'. '+f.rice+' rice · '+f.wood+' wood · '+f.honor+' renown. '+b.exiles+' houses expelled.\n\n'+show.join('\n\n')+
     (x?'\n\n'+rows[x.kind][2]+' '+(kin(f,i)?'Their trade is next door. +1 vote or an extra tax coin.':'They want to live beside a '+rows[x.kind][1]+'.'):'')
 }
@@ -262,6 +276,19 @@ export function banners(c,add) {
   }
   if(b.place>=0&&roll(f,b.place)){schedule(c,add,b,b.place);return}
   const board=plots(f)
+  const berth=board.find(i=>!roll(f,i))
+  for(const h of afloat(f)) {
+    panel(add,'Boats at Three Stools')('berth'+h.n,'Bring '+h.name+' back to the bridges',
+      'Four rice. Put them on wages'+(berth==null?'':' at '+plot(berth))+'. Restore one regard with the '+clans[h.house]+'.',()=>{
+        f.rice-=4
+        b.boats=b.boats.filter(x=>x.n!==h.n)
+        h.rate='paid';h.grief=0;h.refuse=false
+        f.map[berth].family=h
+        favor(f,h.house,1)
+        b.place=berth
+        c.log('The family hang the old board over a new door. It has spent so long on the water that a little white crab lives in the first letter. They leave it there.')
+      },h.guide?.kind==='sold'?'Bring their sailor home from the '+clans[h.guide.where]+' first.':berth==null?'Build an unlisted stilt house.':f.rice<4?'Need four rice.':'')
+  }
   board.forEach((i,j)=>{
     const x=roll(f,i)
     const free=f.origin==='owner'&&i<4||f.origin==='yard'&&trade(f,i)===0

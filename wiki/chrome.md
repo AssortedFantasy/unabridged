@@ -39,7 +39,7 @@ Use F to fold between listed pairs in one beat. Hob’s stock layout works with 
 
 Go to the freight after the exchange and choose a train and film. Reach the last car before time runs out to keep your rescues. Return by lift mid-run to pause or bail out to try again. No one stays lost. Even one rescue opens the next train.
 
-You start on the rock side at car zero. Ripcord moves one and grabs, Coast moves one and cools, Cross under switches sides while moving one. Hang back switches sides in place and grabs. Redline leaps two. Jets heat you only on landing. Fire 2 adds one heat capacity.
+You start on the rock side at car zero. Ripcord moves one and grabs. Hang back switches sides in place and grabs. If you coast onto the right car without grabbing, hang back twice to double back for the sleeper. Coast moves one and cools, Cross under switches sides while moving one and Redline leaps two. None of those three grabs. Jets heat you only on landing. Fire 2 adds one heat capacity.
 
 Each beat you can substitute a film stunt. Every track loops at its own length whether used or not. All stunts grab. E leaps two, N moves one to rock, S moves one to air, W leaps two and switches sides. A pause moves one and cools.
 
@@ -59,7 +59,7 @@ Sid cancels soft ground, Ramona catches falls, Ten allows a fourth pace, Lettice
 
 The city alternates feet. Land on enough numbered pickups before reaching the exact end of the road. On the Blue Stair, lifts add one extra point of lean toward the leading foot. In the Lantern Sea, every third stride must be at least two. Landing too far ahead can leave you short of passengers. Recall the foot to restart.
 
-The foot lift connects the Knee to the latest successful destination. Visit every pickup over one or more successful trips and the connection becomes permanent. The three crossings earn a Portable horizon. These stride lengths pick up everyone without calling any pairs.
+The foot lift connects the Knee to the latest successful destination. Visit every pickup over one or more successful trips and the connection becomes permanent. On a return trip **lift again** counts toward the passenger minimum for this crossing. Look for the stops you still need under **Permanent lift**. The three crossings earn a Portable horizon. These stride lengths pick up everyone without calling any pairs.
 
 | Road | Strides |
 | --- | --- |

@@ -54,7 +54,7 @@ export function offices(c){
  const i=postAt(c)
  if(i>=0&&f.active&&f.field){
    const d=f.board[i]
-   if(d.pouch.length||!d.clue||!f.people[i].in||d.noise>=3)return boardLine(f,i)+' · '+self(f)+'. '+posts[i].box
+   if(d.pouch.length||!d.clue||!f.people[i].in||d.noise>=2)return boardLine(f,i)+' · '+self(f)+'. '+posts[i].box
  }
 }
 
@@ -303,8 +303,12 @@ export function field(c,add){
    if(f.board.every(d=>d.clue))c.mark('album','Recovered all six rooms of memory')
  })
  if(x.pouch.length)add('collect'+i,'Empty the drop',{group,hint:p.box+' Collect '+x.pouch.length+' files.'},()=>{
+   const haul=powers.flatMap((h,k)=>{
+     const count=x.pouch.filter(n=>n===k).length
+     return count?[count+' '+h.short+(count===1?' file':' files')]:[]
+   })
    deliver(f,i)
-   c.log(p.card)
+   c.log(p.card+' Collected '+haul.join(', ')+'.')
  })
  if(x.noise>=2)add('clear'+i,'Sweep for observers',{group,hours:3,hint:'Clear all noise here. No patrol movement.'},()=>{
    x.noise=0

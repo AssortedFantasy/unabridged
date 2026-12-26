@@ -205,6 +205,16 @@ export function umbraActions(c,add){
     for(const [i,g] of forms.entries())if(i<(n===0?1:n<3?3:6))
       put('sheet'+i,show(c,g.sign+(u.done[i]?' ◆':''),g.name),()=>{launch(f,i);etch(c,g.sign)},show(c,...aim(g,origin(g))))
     if(f.negative||readCuts(c).length)put('pickWalk',show(c,'⌁　■','Choose a repeating reply'),()=>{u.pick=true;c.log('⌁　■')})
+    if(u.sample){
+      const tune=(id,sign,label,path)=>{
+        if(path===u.sample)return
+        put(id,show(c,sign,label),()=>{
+          u.sample=path;etch(c,'■ '+glyphLine(path))
+        },'■ '+glyphLine(path))
+      }
+      tune('shiftWalk','■　▷ ↻','Move the first reply to the end',u.sample.slice(1)+u.sample[0])
+      tune('unwindWalk','■　⇤','Retrace the walk backwards',[...u.sample].reverse().map(d=>({N:'S',E:'W',S:'N',W:'E','.':'.'})[d]).join(''))
+    }
     if(n>=3)put('pressSheet',show(c,'◐　⊞','Open the sixteen-point press'),()=>{u.press=true;c.log('◐　⊞')})
   }
   scribe(add,'↑')('rise',show(c,'↑　◁ ● ▷','Return to circumference'),()=>enter(c,'otRim'))

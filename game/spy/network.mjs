@@ -75,16 +75,27 @@ function forecast(f,i){
  const g=cover(f,i)
  const list=g.team.map(k=>{
    const {risk,read,doubled}=evaluate(f,k,g)
-   return agents[k].name+' '+(risk===0?'clear':doubled?'seen (double takes the arrest)':risk===1?'seen':'arrest by '+powers[g.live[0]??f.board[i].owner].short)+(read?' (anticipated)':'')+target(f,i,g,f.people[k].order.type)
+   return agents[k].name+' '+(risk===0?'clear':doubled?'seen (double takes the arrest)':risk===1?'seen':'arrest by '+powers[g.live[0]??f.board[i].owner].short)+(read?' (anticipated)':'')+(risk>=2?'':target(f,i,g,k))
  })
- return 'Protection '+g.protection+' · '+g.live.length+' patrols · '+g.base+' extra from noise or blockade. '+list.join(', ')+'.'
+ return 'Protection '+g.protection+' · '+g.live.length+' patrols · '+g.base+' extra from noise or blockade.'+(list.length?' '+list.join(', ')+'.':'')
 }
 const prisons=(holder,g)=>[...new Set([holder,...g.live,...g.adjoining])]
-function target(f,i,g,type){
+const capacity=k=>k===1?2:1
+const searched=(g,x)=>g.live.length>g.protection&&x.pouch.length>0
+function target(f,i,g,k){
+ const type=f.people[k].order.type
  if(type==='rescue')return ' · cells of '+prisons(f.board[i].owner,g).map(h=>powers[h].short).join(' and ')
- if(type==='tail'&&!g.live.length)return ' · no patrol to follow'
- if(type==='take'&&f.board[i].pouch.length===4&&g.live.length<=g.protection)return ' · box full'
- return ''
+ if(type!=='take'&&type!=='tail')return ''
+ // Resolution spends letters and patrols in source-book order, even
+ // when the player sent the team out in a different order.
+ const before=g.team.filter(n=>n<k&&f.people[n].order.type===type&&evaluate(f,n,g).risk<2)
+ if(type==='tail'){
+   const hunter=g.live[before.length]
+   return hunter==null?' · no patrol to follow':' · follows '+powers[hunter].rival
+ }
+ const x=f.board[i],room=4-x.pouch.length+Number(searched(g,x))-before.reduce((sum,n)=>sum+capacity(n),0)
+ const copies=Math.min(room,capacity(k))
+ return copies<=0?' · box full':' · '+copies+' '+powers[x.owner].short+(copies===1?' file':' files')
 }
 export function transfer(c,i,k,amount,quiet=false){
  const f=c.f,x=f.board[i]
@@ -126,7 +137,7 @@ function resolve(c,i,g,lock,raids){
      if(!g.live.includes(a.owed))transfer(c,i,a.owed,1)
    }
  }
- if(g.live.length>g.protection&&x.pouch.length){
+ if(searched(g,x)){
     x.pouch.shift()
     trace(f,i,'A patrol took the oldest letter.')
  }
@@ -160,9 +171,9 @@ function resolve(c,i,g,lock,raids){
    if(t==='lure'){noise++;record('Drew attention.');continue}
    if(t==='take'){
      noise++
-     let n=Math.min(4-x.pouch.length,k===1?2:1)
+     const n=Math.min(4-x.pouch.length,capacity(k))
      for(let j=0;j<n;j++)x.pouch.push(holder)
-     record(n?n+' '+powers[holder].short+' file(s) in box.':'Box already full.')
+     record(n?n+' '+powers[holder].short+(n===1?' file':' files')+' in box.':'Box already full.')
      if(!n)continue
      if(holder===s.side&&a.owed<0&&a.trust<2){
        a.owed=holder
@@ -304,7 +315,7 @@ export function board(c,add){
  const ops='Night map'
  if(f.report.length)add('report','Read the last watch',{hours:0,group:ops},()=>c.log(f.report.join('\n')))
  if(moving(f)){
-   add('wait','Wait for the runners',{hours:f.due-c.hour,group:ops},()=>c.log('You sit up with a kettle and a heel of cheese.'))
+   add('wait','Wait for the runners',{scheduled:true,hours:f.due-c.hour,group:ops},()=>c.log('You sit up with a kettle and a heel of cheese.'))
    return
  }
  if(i===-1){
@@ -346,6 +357,7 @@ export function board(c,add){
      const hint=stats(f,m)+'. '+agents[m].skill
      if(a.order)add('cancel'+m,'Recall '+agents[m].name,{hours:0,group:'Sources',hint},()=>{
        a.order=null
+       if(f.crease.role===m)f.crease.role=-1
        c.log('You catch the runner on the landing.')
      })
      else add('pick'+m,'Send '+agents[m].name,{hours:0,group:'Sources',hint,disabled:a.held!==-1?'In custody':a.stress>=3?'Let them rest for a watch.':undefined},()=>{
@@ -359,7 +371,7 @@ export function board(c,add){
    const future={...f,people:f.people.map((a,m)=>m===k?{...a,order:{at:i,type:id}}:a)}
    const g=cover(future,i),{risk}=evaluate(future,k,g)
    const cost=risk>1?'Arrest':risk?'Seen':'Clear'
-   add('do'+id,title+' · '+cost+target(future,i,g,id),{hours:0,group:'Orders',hint},()=>{
+   add('do'+id,title+' · '+cost+(risk>1?'':target(future,i,g,k)),{hours:0,group:'Orders',hint},()=>{
      f.people[k].order={at:i,type:id}
      f.sender=-1
      c.log(forecast(f,i))

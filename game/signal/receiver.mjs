@@ -21,7 +21,7 @@ export function available(f){
 
 export function scene(f){
   const d=calls[f.line]
-  if(!d)return 'Station '+f.sign+' · '+f.heard.length+' carriers tuned · '+f.saved.length+' people through · '+f.outtakes.length+' outtakes.\n\n'+
+  if(!d)return 'Station '+f.sign+' · '+f.heard.length+(f.heard.length===1?' carrier':' carriers')+' tuned · '+f.saved.length+(f.saved.length===1?' person':' people')+' through · '+f.outtakes.length+(f.outtakes.length===1?' outtake':' outtakes')+'.\n\n'+
     (f.heard.length<2?'Match two addresses to power the return beam. The baths are easiest.':
       f.saved.length<4?'Open a tuned line to sweep for survivors. Four rescues will let Tove triangulate a faint eighth address.':
       !f.saved.includes('station')?'The last address is coming from directly under the floor.':'You can still bring people through and hunt for missed outtakes.')
@@ -100,7 +100,7 @@ export function controls(c,add){
   if(!d){
     for(const id of available(f)){
       const x=calls[id],heard=f.heard.includes(id),done=f.saved.includes(id)
-      add('line'+id,heard?x.name+(done?' · '+x.person:' · tuned'):x.ear,{hours:0,group,hint:done?'Shortest tape '+f.best[id]+(f.outtakes.includes(id)?'. Outtake saved.':'. Outtake missing.'):heard?'Rehearse a sweep.':x.plates.length+' plates'},()=>{
+      add('line'+id,heard?x.name+(done?' · '+x.person:' · tuned'):x.ear,{hours:0,group,hint:done?'Shortest tape '+f.best[id]+(f.outtakes.includes(id)?'. Outtake saved.':'. Outtake missing.'):heard?'Rehearse a sweep.':x.plates.length+(x.plates.length===1?' plate':' plates')},()=>{
         f.line=id;f.shape=0;f.pol=1;f.plates=[];f.tape=f.best[id]||'';f.split=0
         c.log(heard?'The line is still there.':x.ear+'. You hold your breath to hear it.')
       })

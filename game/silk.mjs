@@ -2,7 +2,7 @@
 // (change the wind), silkLace (emergency dressing), silkDeed (court award).
 // Milestones silk:union, silk:strike, silk:treaty, silk:board, silk:buyout,
 // silk:brief, silk:paid, silk:free, silk:blank, silk:master. See tests for paths.
-import {assess,passage,privateList,track,due,firstStrike,unionHold,envelope,insider,gateBlock} from './silk/black.mjs'
+import {assess,passage,privateList,track,payrollHint,due,firstStrike,unionHold,envelope,insider,gateBlock} from './silk/black.mjs'
 const stations={
   R:['Reel',{}, {yarn:3,husk:1},1],
   D:['Double',{yarn:2},{beam:1},0],
@@ -53,6 +53,7 @@ function plan(f,times=1) {
   const bins={...f.bins},made={},miss=[]
   let peak=0,heat=0,count=0,hit=''
   for(let n=1;n<=times;n++) {
+    if(f.black?.end==='relays')heat=0
     for(const [index,key] of [...f.line].entries()) {
       const {input,output,heat:change}=recipe(f,key)
       const short=missing(bins,input)
@@ -105,7 +106,7 @@ function shift(c,p,times) {
 function floorScene(f) {
   const p=plan(f)
   return (f.line?[...f.line].map((k,i)=>(i+1)+' '+stations[k][0]).join(' → '):'Eight empty bays')+
-    ' ('+f.line.length+'/8). '+(f.end&&f.deal[3]?'Joint crew':delegates[f.lead]||'House crew')+'. Heat limit '+heatLimit(f)+'.\n\nOn hand — '+measures(f.bins)+
+    ' ('+f.line.length+'/8). '+(f.end&&f.deal[3]?'Joint crew':delegates[f.lead]||'House crew')+'. Heat limit '+heatLimit(f)+'.'+(f.black?.end==='relays'?' Relief crews cool the line between passes.':'')+'\n\nOn hand — '+measures(f.bins)+
     '.\n\nOne pass — '+report(p)+(p.hit?' '+p.hit:'')+(f.strike?'\n\nThe hands are out. The pulleys turn loose on their shafts.':'')
 }
 function floor(c,add) {
@@ -158,17 +159,18 @@ function floor(c,add) {
     const p=plan(f,times)
     add('run'+times,'Work '+times+(times===1?' pass':' passes'),{group:'Shaft',hours:times+1,
       disabled:!p.count?'Nothing can run with this stock.':times===3&&!coalition(f)&&f.cardKind!=='trade'?'Bring a delegate into the union first or earn a skilled bench card.':p.hit,
-      hint:(finished(p)?due(c,wage(f))+' coins. ':'Preparation only. ')+report(p)
+      hint:(finished(p)?due(c,wage(f))+' coins. ':'Preparation only. ')+report(p)+payrollHint(f,p)
     },()=>shift(c,p,times))
   }
   add('book','Read the shift book',{hours:0,group:'Shaft'},()=>{
-    c.log('The belt turns once per pass, left to right. Each machine works once and puts its goods into the common bins at once. If short it sits idle. Heat starts at zero each shift, carries through all passes and can’t go below zero. The governor refuses unsafe runs.\n\nPay per shift requires a bolt, flag, card or lace. Aim for a blue shift ending cold without skips to win Tull. The night school offers a prize for three passes like that producing at least three flags and three plain bolts together. Stockpiling is legal.')
+    const heat=f.black?.end==='relays'?'The relief crew cools the shaft to zero before each pass.':'Heat starts at zero each shift, carries through all passes and can’t go below zero.'
+    c.log('The belt turns once per pass, left to right. Each machine works once and puts its goods into the common bins at once. If short it sits idle. '+heat+' The governor refuses unsafe runs.\n\nPay per shift requires a bolt, flag, card or lace. Aim for a blue shift ending cold without skips to win Tull. The night school offers a prize for three passes like that producing at least three flags and three plain bolts together. Stockpiling is legal.')
   })
   if(!f.jacket) {
-    for(const [id,cost] of [['copper',{iron:1,oil:1}],['wax',{fenWax:1}]]) if(id==='copper'||c.has('fenWax')) add(id,'Seal the water jacket with '+(id==='wax'?'rush wax':'iron'),{group:'Shaft',cost,hint:'Raise the heat limit from 6 to 8.'},()=>{
+    for(const [id,cost] of [['copper',{iron:1,oil:1}],['wax',{fenWax:1}]]) if(id==='copper'||c.has('fenWax')) add(id,'Seal the water jacket with '+(id==='wax'?'rush wax':'iron'),{group:'Shaft',cost,hint:'Raise the heat limit from '+heatLimit(f)+' to '+(heatLimit(f)+2)+'.'},()=>{
       f.jacket=true
       c.xp('craft',2)
-      c.log('You find the leak by the pale colony of mushrooms in the hold. The last mushroom vanishes with a fat little pop. Eight degrees now before the bell.')
+      c.log('You find the leak by the pale colony of mushrooms in the hold. The last mushroom vanishes with a fat little pop. The bell now allows '+heatLimit(f)+' degrees.')
     })
   }
   if(!(f.end && f.deal[3])) for(const [i,name] of delegates.entries()) if(f.signed[i]||f.lead===i) {
@@ -678,7 +680,12 @@ function tests(){
   const identify=names=>names.map(i=>a('person'+i,'trace','closefile'))
   const known=j=>c=>'silk:person'+c.f.black.people.findIndex((x,i)=>x.proof&&c.f.black.secret[i]===j)
   const cover=[night,identify([0,1,2]),'silk:cover']
+  const gatekeepers=[night,identify([0,1,2]),to('Floor'),a('run1','run1'),to('Stair'),known(1),a('lever','closefile'),known(0),a('wire','closed','ratefull'),to('Floor'),Array(5).fill('silk:run1')]
+  const vote=[gatekeepers,to('Hall'),a('rent','tull','nera','demand3','call','counter0','counter1'),to('Office'),a('coffer','accept'),to('Hall'),a('prentice','lesson')]
   return [
+    {name:'Full rent outlasts a public vote',steps:[vote,to('Floor'),'silk:run3'],check:c=>c.f.black.debt===5&&c.f.black.saved===45&&c.f.black.end==='closed'},
+    {name:'The second shift opens the drains',steps:[vote,to('Stair'),'silk:relays',to('Floor'),line('RKCKC'),'silk:run3'],check:c=>c.done('silk:relays')&&c.f.black.end==='relays'&&!c.f.black.saved&&!c.f.black.debt&&c.f.bins.card===18},
+    {name:'A cut and a complaint on the same shift',steps:[night,identify([0,1,2]),to('Floor'),a('run1','run1'),to('Stair'),known(2),'silk:lever',to('Floor'),Array(3).fill('silk:run1')],check:c=>c.f.black.smoke===6&&c.done('silk:burnt')},
     {name:'dismissed captain cannot hand over the gate',steps:[night,a('person0','lever','wire','person1','wire')],check:c=>c.f.black.people[0].dismissed&&!c.f.black.people[0].lever&&!!gateBlock(c.f.black)},
     {name:'back stair kitchen with an empty pot',steps:[cover,to('Hall'),a('rent','nera','call','counter0','march','soup','counter2','writ'),to('Office'),'silk:accept'],check:c=>c.done('silk:cover')&&c.done('silk:treaty')&&!c.f.food&&c.f.power===9},
     {name:'the informer takes the stand',steps:[cover,to('Floor'),a('run1','@silkLoft','read','@silkFloor'),to('Hall'),a('evidence','@silkGate','@free','@court','seatear','seatnera','judgment')],check:c=>c.done('silk:free')&&!c.f.porter&&!c.f.black.saved},

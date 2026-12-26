@@ -10,6 +10,8 @@ Walk to X and bring the subject of the picture through. For a souvenir, cross P 
 
 An image keeps its walk even if you erase a print that helped it. Erase at frame zero. With every slot full, print your current walk directly over an old one. To run several frames, enter N E S W for the four directions and a dot to hold. Spaces are fine. A blocked step stops the walk.
 
+A passing foot works too. Enter a gate on the exact frame an image crosses the pedal, then step off the gate next frame even if the image has moved away.
+
 ## Under the stalls
 
 After two rescues look under the seats. At the freight lift, choose crew from the people you've brought through. You can pause a flight, undo any number of beats or start again. Opening the gate commits a landing. Failed takes cost nothing.
@@ -46,7 +48,7 @@ After landing the city at the lift, go back upstairs and step between the titles
 
 After the first rescue add a third print with a gem and ore, just ore at Craft 3, or pressure glass from [March](void.md). A flashgun automatically covers one missing pedal, light or shadow each walk. Bring iron and two oil, a lightning root from [Six Pier](kite.md), Lore 5 or an optician’s training.
 
-Night shift opens [Outside](outside.md) at the Blue Stair. Try **↓ ◐** inside the strip. Cinema takes become walks there. Fix a sheet to recruit a crew that inverts all radii and speeds for one beat. Back at the cinema you can also project the sheet as a new film. Each triangle becomes water and each square becomes sun, with the top right mark replaced by a portrait. Changing a sheet in Outside doesn't affect a film until you project it again.
+Night shift opens [Outside](outside.md) at the Blue Stair. Try **↓ ◐** inside the strip. Each first rescue becomes a walk there. Shift or retrace that walk before starting a sheet to change when the square turns. Fix a sheet to recruit a crew that inverts all radii and speeds for one beat. Back at the cinema you can also project the sheet as a new film. Each triangle becomes water and each square becomes sun, with the top right mark replaced by a portrait. Changing a sheet in Outside doesn't affect a film until you project it again.
 
 Night shift also gives you a version of the portrait film on the drumskin. Bring the portrait through either way to mirror prints horizontally at frame zero. Mirrored images can walk through walls.
 

@@ -24,7 +24,9 @@ Leave any visit with **Return to the mantle**. You can change the world during a
 - The Flames need help getting a living fire to the far side of the planet. Shift noon along with her. Lamp oil restores memory.
 - For the Loam, collect letters and deliver them to the opposite strip. Each signature pays three strides. Get at least four signatures and return to your start. Meals restore four strides. Water, heat and ridges each add one stride to a road. Sail 2, Fire 1 and Might 2 respectively cancel those surcharges.
 - For the Nets, pin one shoal shut and hunt a thought in the rest. After every missed sweep the thought moves one shoal. The list shows all the places it can still be.
-- For the Long Ice, find a strip where a different people has reached three on top of ruins.
+- For the Long Ice, find a strip where a different people has reached three on top of ruins. Restoring a lost people can give them their first voice.
+
+When two or more peoples speak in one strip, **Walk a street** moves all its strength-three populations to a neighbouring strip. They move immediately, leaving ruins. Choose one move per age. Weaker populations stay put. At the destination, newcomers of the same kind as the locals join them at strength three. Tell Dala to wait on a departing street and she can ride it without losing memory. She still needs her orders for the next age.
 
 ## Flying a planet
 
@@ -34,7 +36,7 @@ A friendly city at strength three makes the jet on the opposite strip free once 
 
 ## Connections
 
-A walking seed from [The other side of March](void.md) lets you shelter one strip against decline each age. Pressure glass or Sight 2 shows where the thought can escape. Lunar silk from [Moth House](moth.md) or Haul 2 adds a third pocket to your postbag. Lunar silk, a cook’s hood or Craft 5 can save you the first sewing job.
+A walking seed from [The other side of March](void.md) lets you shelter one strip against decline each age. Spend one to walk a street straight to the opposite strip. Pressure glass or Sight 2 shows where the thought can escape. Lunar silk from [Moth House](moth.md) or Haul 2 adds a third pocket to your postbag. Lunar silk, a cook’s hood or Craft 5 can save you the first sewing job.
 
 After a successful weather crossing below the stove of the Small Mercy, **Look under the mountains** at the mantle. Give the lodgers a starting place and shape their weather. You can house all five at once. The forecast shows their progress and you can rehouse any unfinished visitor to start their story again. Each successful visitor will return the favour by taking a watch in every encounter on that crossing.
 
@@ -48,6 +50,10 @@ Let three ages pass without making changes to hear everyone.
 - Starting at Comb, take mail at Comb and Dimple. Run east, deliver and collect at Fin and Apron. Deliver at Comb and Dimple. Turn back to Comb and finish. The living saddle gives a mount and a third pocket. Reading rooms give a free first meal on future runs.
 - Put the sinker at Apron. Sweep Comb, Dimple, Elbow, Elbow, Dimple, Comb. Conceal the fugitive for a private thought with Sight and Heart, or tell the sea for armour with Guard and Rain.
 - From the initial landscape, move Bell’s water to Comb. Advance three ages in all. Take evidence at Bell. Your first decision opens a fossil quarry or gives a piece of Long Ice that shelters one strip each age. You can restore the dead on later excavations either way.
+
+### Four front doors
+
+Restore the Nets at Bell as above, then walk the street to Apron. Shelter Apron for one age. Walk to Fin, shelter Fin for an age, walk to Elbow, shelter Elbow for an age and walk to Dimple. All four peoples shelter each other as long as they live together at strength three.
 
 ### Give a sun a day off
 

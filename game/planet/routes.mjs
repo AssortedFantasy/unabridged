@@ -23,6 +23,14 @@ const across=['go:green','go:woods','go:fell','go:sky','go:voidArch','void:cook'
   p('off go:frost go:high go:sky go:voidArch void:cross void:board void:keel void:notes'),
   p('void:note2 void:storm0 void:relieve')]
 export const tests=[
+  {name:'a walking seed carries the funeral across the world',steps:[
+    p('go:green go:woods go:fell go:sky go:voidArch void:cook void:cross void:board void:plotQuince void:run void:land go:voidStalk void:drive0 void:right void:right void:down void:up void:right void:right'),
+    p('go:voidPith void:board void:lift go:high go:frost go:planetTower wake age age age'),ice,
+    p('street street10 pin preserve0 age visit0 outWest rise stay street street03 visit0 grass')
+  ],check:c=>c.f.urn==='grass'&&c.done('planet:grave')&&c.done('planet:neighbours')&&!c.has('voidSpore')},
+  {name:'four front doors on one landing',steps:[start,ice,p('street street10 pin preserve0 age street street05 pin preserve5 age street street54 pin preserve4 age street street43 age')],check:c=>c.done('planet:neighbours')&&c.f.life[3].every(v=>v===3)&&c.f.bone[0]===7},
+  {name:'a passenger in a drainpipe',steps:[start,ice,p('street street10 pin preserve0 age visit0 outWest rise stay street street05')],check:c=>c.f.fire.pos===5&&c.f.fire.fuel===1},
+  {name:'the sea speaks for the first time under the ice',steps:[start.slice(0,-3),p('sky gas land from2 to0 age land from4 to3 age age age visit3 bore32 return rise visit2')],check:c=>c.at==='planetWeb'&&c.f.life[3][2]===3&&c.f.heard.includes(2)},
   {name:'the weather comes home',seed:1,steps:across,check:c=>c.done('planet:guesthouse')&&c.has('planetPendulum')&&c.state.flags.void.keel.letter==='knot'&&c.f.westerly},
   {name:'in the solar laundry',steps:[coat,seam(1,[4,8,12,13,9,10,14,15,11,7,3,2,1]),seam(2,[2,7,8,3,4,9,14,19,18,13,12,17,16,15,10,5]),seam(3,[1,0,5,10,11,16,15,20,21,22,17,18,23,24,19,14,9,4,3,8,7,12])],check:c=>c.has('planetSail')&&c.done('planet:tailor')},
   {name:'stars learn too',steps:[coat,p('home'),friend,p('tap againWorld sky jump2 age off go:frost walk go:red walk go:frost go:planetTower summer breakfast')],check:c=>c.done('planet:holiday')&&c.f.sun===2&&c.has('planetCuff')},

@@ -1,4 +1,4 @@
-import {peoples,sites} from './world.mjs'
+import {peoples,sites,restore} from './world.mjs'
 
 // Relic bitsets persist through recolonisation. Only places subsequently
 // settled by someone else can testify to succession.
@@ -27,12 +27,12 @@ const replies=[
 ]
 export function iceScene(f){
   const t=f.drill
-  if(t)return 'Beneath '+sites[t.i]+', among the '+things[t.k]+', you find a picture scored into the rock.\n\n'+readings[t.k]+'\n\nAbove you, the '+peoples[t.above]+' wait to hear what you found.'
+  if(t)return 'Beneath '+sites[t.i]+', beside '+things[t.k]+', you find a picture scored into the rock.\n\n'+readings[t.k]+'\n\nAbove you, the '+peoples[t.above]+' wait to hear what you found.'
   const rows=traces(f)
   return [
     'You walk between two massive walls of ice. The walls begin to close very gently around you. Someone the size of a sea is trying to show you an album.',
     f.witness?'The ice makes a new page for every burial. Your last excavation is safe here.':'“Who lived here BEFORE?” The Ice want the testimony of people living on top of someone else’s ruins. Change a habitat, then hold it until the old people fall to 0 and the new reach 3. Try moving a river from one mild strip to another.',
-    rows.map(t=>sites[t.i]+' · '+peoples[t.k]+' under '+(t.above<0?'open ground':peoples[t.above])).join('\n')||'No ruins yet.'
+    rows.map(t=>sites[t.i]+' · '+peoples[t.k]+' under '+(t.above<0?'open ground':peoples[t.above])+(f.archive.includes(t.i+'-'+t.k)?' · read':'')).join('\n')||'No ruins yet.'
   ].join('\n\n')
 }
 export function dig(c,add,bond){
@@ -54,7 +54,7 @@ export function dig(c,add,bond){
     ['return','Give the dead a second habitat','Restore the old people at strength 3 alongside the present ones for a time. First decision gives a tool for sheltering life.','A few of them step into the sun. Some ask the way home. One, considerably older than the rest, turns round and goes straight back down again.']
   ])add(id,label,{hint},()=>{
     f.archive.push(t.i+'-'+t.k)
-    if(id==='return')f.life[t.i][t.k]=3
+    if(id==='return')restore(c,t.i,t.k)
     f.drill=null
     c.log(line)
     if(!f.witness){

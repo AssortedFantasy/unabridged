@@ -6,7 +6,7 @@ From the Free City of Lorn go to Twelve Towers and enter the **Weftless Room**. 
 
 A person has two mouths. R is red, B blue and G gold. Curling a length turns the whole stretch end for end, reversing the order of the people and swapping each one’s left and right. Look after the arrow to see which mouths face the incoming light after that move. Match the letters in order, starting at the end that gets hit.
 
-You have two patches for misses. A third miss restarts the crossing. Taking back a turn returns its patch. You can leave by the lens and resume at any time. World time and other adventures won’t advance a flash. A second lens costs 2 coin and marks moves that leave at least one safe reply next turn with a star. Lore plus sight 5 does the same.
+You have two patches for misses. A third miss restarts the crossing. Taking back a turn returns its patch. You can leave by the lens and resume at any time. World time and other adventures won’t advance a flash. A second lens costs 2 coin or comes free after two tears on the first crossing. Lore plus sight 5 does the same. A star marks a move that leaves a safe reply next turn. It can still cost a patch now.
 
 In the street the ends also touch. Match two adjacent mouths of the same colour to hear a meeting. Check the meeting lists for pairs you haven’t tried. After six meetings you can arrange an introduction directly from a list in two hours. This changes the layout.
 

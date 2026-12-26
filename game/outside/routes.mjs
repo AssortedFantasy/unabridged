@@ -37,6 +37,8 @@ const approach=[margin,seq('drift startTide hand')]
 const surface=(i,answer)=>['outside:sheet'+i,{id:'outside:traceSheet',answer},'outside:fixSheet']
 const firstSheets=[tooth,seq('audio umbra'),surface(0,'ESS'),surface(1,'SSENS'),surface(2,'SSSNN')]
 export default [
+  {name:'A contact unwound for the exchange',steps:[tooth,seq('umbra'),surface(0,'ESS'),seq('pickWalk walkFace unwindWalk shiftWalk exit enter'),surface(1,'ESS')],check:c=>c.f.umbra.sample==='NWN'&&c.f.umbra.done[1]==='ESS'&&c.f.negative.back==='NWN'},
+  {name:'The pin does not unlock a closed square',steps:[tooth,seq('umbra'),surface(0,'ESS'),seq('wear:outsideFilm sheet2'),{id:'outside:traceSheet',answer:'SSSN'},seq('staySheet walkN fixSheet')],check:c=>c.f.umbra.done[2]==='SSSNN'&&c.f.negative.back==='NSWW.'},
   {name:'Two feet under paper',steps:[firstSheets,surface(3,'ESSNSSWENEENN'),surface(4,'EEEWWSSSWNE'),surface(5,'EWEESNNSWW')],check:c=>c.done('outside:twin')&&c.has('outsideTwin')},
   {name:'Press and lift',steps:[firstSheets,seq('pressSheet stampreplace reverse')],check:c=>c.f.axis.join('')==='1'+'0'.repeat(80)&&c.done('outside:emulsion')},
   {name:'A game on the outer margin',steps:[firstSheets,seq('pressSheet lab0 walkE rise umbra walkS walkS fixSheet pressSheet stampadd')],check:c=>c.done('outside:contactPrint')&&c.f.negative.walk==='ESS'&&c.f.axis[0]===0},

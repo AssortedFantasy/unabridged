@@ -17,7 +17,7 @@ The belt visits up to eight machines from left to right, once per pass. Each mac
 | Flue | Husk | Oil | −4 |
 | Splice | Card and bolt | Lace | +1 |
 
-Heat starts at zero each shift and carries between passes. Place a flue **before** the next machine would exceed six. Seal the jacket to raise the limit to eight. A shift producing any bolt, flag, card or lace pays two coins. Choose more passes to fill orders faster. Three passes require a delegate.
+Heat starts at zero each shift and normally carries between passes. Place a flue **before** the next machine would exceed six. Seal the jacket to raise the limit by two. A shift producing any bolt, flag, card or lace pays two coins. Choose more passes to fill orders faster. Three passes require a delegate or a skilled bench card.
 
 Reset the governor for one extra degree after two shifts, or earlier with enough skill. Craft and focus totalling five save the iron. Lore and sight totalling four speed the work. After a settlement, hire Rill at the Buttonhole and bring a punched card for his lesson. His notched gauge grants two focus and one sight when equipped.
 
@@ -57,8 +57,10 @@ The first shift can change your access. A mill background or mechanical calling 
 
 On the Back Stair you can sign the second list under a name of your choice. Din, Trude and Cal are randomly assigned three roles once. Work shifts with reels, vats and punches respectively to earn a slip on each. A two-pass shift still gives only one slip per trade. Check slips to learn roles. Some histories and callings need only one.
 
-Selling the captain to Venn pays eighteen coins and earns four trust, but weakens the strike. Taking a cut from the captain while keeping them employed strengthens the strike. A dismissal cannot be reversed. Suspicion reaches a crisis at six. Pay off complaints before then.
+Selling the captain to Venn pays eighteen coins and earns four trust, but weakens the strike. Taking a cut from the captain while keeping them employed strengthens the strike. A dismissal cannot be reversed. The ear reports every third shift that runs a reel, vat or punch, unless dismissed or paying you. Check the shift preview for suspicion. At six, exposure ends the private payments and both ownership routes. Pay off complaints before then.
 
 Five trust, one dismissal and twelve coins (six as a factor) buy the mill option. Alternatively put the captain on your line and dismiss the paid ear to take the hiring gate. Dismissing the captain ends any arrangement with them and closes that route. Both forms of ownership let you set deductions and collect the box after shifts. Five shifts at full rent provoke a refusal. Pay the committee or replace the workers, weakening future strikes. A public agreement does not remove your control of the box.
+
+During a refusal, an elected board offers a third choice. Teach Rill to read the bins, then **Hand the box to the elected board** on the Back Stair. You permanently give up future rents and any coins left inside. Relief crews reset heat to zero between passes. For example, Reel → Indigo vat → Card punch → Indigo vat → Card punch now runs three passes in one shift without flues.
 
 To keep everyone employed, identify all three roles, give up any cuts of their pay and show them one another’s files on the Back Stair. This ends the private payroll and rules out both rents. Once per strike, send the bailiff to the old warehouse on a levy round for two pressure without spending meals. The paid ear can also prove theft and profit at the Last Court.

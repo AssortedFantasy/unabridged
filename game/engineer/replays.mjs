@@ -27,6 +27,9 @@ const rails=route.map((r,i)=>{
   return play(s+' run pageoffice')
 })
 export default [
+ {name:'Singling the shift line, then calling it back from the platform',
+  steps:[start,play('@oxLine pagetrack lineBM lineBF followBM lineMJ lineFM pagetimes first1 retime1 divert0 run pageoffice liftAll @oxYard @oxRift tickets relay0 trainM @oxLine pagetimes divert0 pageoffice pattern run')],
+  check:c=>c.done('engineer:relay')&&c.f.tracks.BM===1&&c.f.dispatch[0][0]==='BFM'&&c.f.order[0][0]===1&&c.f.offsets[0][1]===1},
  {name:'Only the east bank sells its first harvest',steps:[start,play('@oxFens crop west1up')],check:c=>[null,1,null,3,null,5].every((k,i)=>k===c.f.lastSale[i])&&c.count('coin')===17},
  {name:'Full stores still feed the towns',steps:[start,play('@oxFens '+season+' crop crop')],check:c=>c.count('coin')===24&&c.count('cloth')===3&&c.f.food},
  {name:'Rotate Quill and rest a field at Mutton',steps:[start,play('@oxFens '+season+' plot0 plant1 plot1 plant7 crop plot0 plant0 plot1 plant1 crop')],check:c=>c.count('coin')===28&&c.f.lastSale[0]===0&&c.f.lastSale[1]===1},

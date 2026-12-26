@@ -37,7 +37,7 @@ Ask about the ballast on the relief barge. Tip a bottle to move **all** its wate
 
 Pour once enough drops reach home. Each new voice puts one penny in the common purse. For a bottled rain and a stronger crew member, also get all the stars without losing a drop to a drain. You can retry bottles, undo, try whole sequences or ask the pilot for one more step on a full route. Two voices unlock the river and middle shelf and give a Spirit level for Sleet Four. Four voices unlock the bottom shelf.
 
-If you’ve rescued a voice in [Vanishing Street](signal.md), the wireless lets you move either water or vapour independently. Stationary drops still block the others. In saved records lowercase letters move water only, and 1 through 4 tilt north, east, south and west with vapour alone. The sequence box uses ordinary gravity.
+If you’ve rescued a voice in [Vanishing Street](signal.md), the wireless lets you move either water or vapour independently. Stationary drops still block the others. **Edit separate currents** replays the current sequence or your best saved run. Capitals tilt both, lowercase letters move water only, and 1 through 4 tilt north, east, south and west with vapour alone. Vapour travels opposite the tilt. **Try a sequence** still uses ordinary gravity.
 
 ## The river between cups
 
@@ -47,6 +47,7 @@ Each crew member rolls one die per round. Row to cover the distance, or answer a
 
 - A matching knock also adds two shield. The mist current answers any knock. Six different friends earn a Speaking knocker. Answer all three reaches in one voyage to earn an hour pearl once per route.
 - Turn all remaining dice over once per round. A 1 becomes 6, a 2 becomes 5 and so on. Your shield usually lasts one round. Mend repairs hull, which lasts the whole voyage.
+- With Fey aboard, each action that adds shield also moves you one mile. That includes Reef, Translate, exact knocks and passenger powers. Ivo stops even the heat damage for one round.
 - A house for Ven and an escort from Oar each add two hull. A rescue at Sleet Four lets you answer one knock per voyage without a die.
 - Put passengers in the wireless at Sleet Four before launching. Each gets a special action once per voyage. Check the crew list for a personal meeting on one channel. Put that passenger ashore to gain a friend without rolling and open a walk on [Vanishing Street](signal.md). You keep your passengers.
 - Bring the Green Linnet home to assign three permanent berths. Visit each trade at its new address for supplies once a day. A personal right in that ward doubles the gift.

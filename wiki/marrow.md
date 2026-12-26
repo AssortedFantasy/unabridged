@@ -22,6 +22,8 @@ Matching parts give extra ratings. Try bark plates, stone mitts and a ram brow f
 
 The small inn on the tongue has travelers looking for rooms in your body. Open their room with the two indicated ratings. You can switch bodies on the journey and wake your passenger at the destination by changing back. After three placements return to Rusk.
 
+If you want the residents to carry you in turn, offer citizenship and keep an imprint of each body that opens a room. You can make those imprints later if you forget.
+
 ### Routes
 
 Each hour the pulse advances from Filling to Rising to Strike to Lull. Downstream boats work on Rising and Strike. The route circles from Stitcher’s Landing through the First Stomach, Admission, South Lung, Departure and Night Orchard. Travel upstream at Lull or with spring 3. That adds one fever. Fever 4 brings patrols, harder hits and downstream restrictions. **Cool the thread** removes three fever.
@@ -70,6 +72,20 @@ At [the Widow’s Acre](parasite.md), finish the picnic for an extra command onc
 At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new body at ordinary jobs. Pressure pearls from [The drowned railway](deep.md) open a shortcut at Pearl Beach. A freed choir can answer you in the chapel. Listen to the bottles there for a message to the Eastern Register in [The ninth bowl](after.md).
 
 ## Spoilers
+
+### The residents’ roads
+
+Accept the office of shelter to put your permanent residents to work. Each day, either collect goods at Stitcher’s Landing from every open workshop or **Ask the residents to carry you** with adaptations awake. Start at the Rib Roads, Brackenford Green, the inn, the Jade Estuary, the Widow’s Acre or any arrival in the table.
+
+The first crew needs an open room now. For the second, choose your current shape or a saved imprint. You wake in that shape four hours later with 10 health restored and cargo from the road. Use the same road from its destination to get back to the Rib Roads.
+
+| First watch | Glassblowers finish | Ladder guild finishes | Astronomer finishes |
+| --- | --- | --- | --- |
+| Glassblowers (armor 2, song 2) | Cloth Market | High Drovers’ Road | Orr Ferry |
+| Ladder guild (spring 3, fang 2) | Copper Delve | Hartwood | Saint Orra’s Keep |
+| Deaf astronomer (sight 3, song 3) | Lantern Sea | Candle Fen | Shingle Bay |
+
+For the **Atlas of a sleeper**, give all three parties citizenship and travel all nine roads. Starting with the ladder guild, hand over to the guild, astronomer, astronomer, glassblowers, glassblowers, guild, glassblowers, astronomer and guild on successive trips.
 
 ### The unworn choir
 

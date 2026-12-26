@@ -7,6 +7,12 @@ import {boarding,signalHelp} from './guests.mjs'
 const names=id=>id===-1?'Pilot':mouths[id][0]
 const power=id=>id===-1?'pool':mouths[id][4]
 const aboard=(s,id)=>s.crew.includes(id)
+// Fey rides any fresh shield, including a visitor's. Carrying spare
+// protection between rounds doesn't count as raising it again.
+function shield(s,n){
+  s.block+=n
+  if(aboard(s,6))s.miles++
+}
 const restored=(c,id)=>c.f.brine.remember.includes(id)
 const powers=[
   'Catch one hull after each crossing.',
@@ -34,6 +40,7 @@ export function crewHint(c,i){
 const current=s=>river[s.enemy]
 const is=(s,rule)=>current(s)[4]===rule
 function roll(c,s){
+  s.still=false
   s.dice=s.crew.map(()=>c.rand(6)+1);s.slot=-1;s.first=true;s.talked=false
   s.flips=aboard(s,2)?2:1
 }
@@ -55,7 +62,7 @@ function row(s,d){
 function damage(s){
   const incoming=Math.max(0,+current(s)[3][s.round]-(s.round===0&&aboard(s,5)?3:0))
   const stopped=Math.max(0,s.block-(is(s,'rust')&&!aboard(s,8)?2:0))
-  const heat=is(s,'heat')&&!aboard(s,8)?2:0
+  const heat=is(s,'heat')&&!aboard(s,8)&&!s.still?2:0
   return {incoming,net:Math.max(0,incoming-stopped)+heat,spare:Math.max(0,stopped-incoming)}
 }
 const next=s=>+current(s)[2][s.heard]
@@ -117,8 +124,8 @@ function special(c,s){
   switch(power(id)){
     case 'pool':heal(s,2+a);s.miles+=2;break
     case 'jet':s.miles+=6+a;break
-    case 'mist':knock(s);s.block+=1+a;break
-    case 'reef':s.block+=6+a;s.miles++
+    case 'mist':knock(s);shield(s,1+a);break
+    case 'reef':shield(s,6+a);s.miles++
   }
 }
 function openChoices(s){
@@ -151,12 +158,12 @@ export function helm(c,add){
   }else{
     const j=s.slot
     if(j<0){
-      signalHelp(c,s,add,(calm=true)=>land(c,s,calm))
+      signalHelp(c,s,add,(calm=true)=>land(c,s,calm),shield)
       for(const [i,d] of s.dice.entries())if(d)opt(c,add,'die'+i,names(s.crew[i])+' · '+d,()=>{
         s.slot=i;c.log('The die is still wet.')
       },{group,hint:'Row '+row(s,d)+' · shield '+(d+1)+' · '+currentNames[power(s.crew[i])]+(d===next(s)?' · exact knock':'')})
       if(s.dice.includes(next(s)))opt(c,add,'match','Answer '+next(s)+' with a matching die',()=>{
-        s.slot=s.dice.indexOf(next(s));knock(s,aboard(s,11)?2:1);s.block+=2;spend(c,s,'Something taps back against the hull.')
+        s.slot=s.dice.indexOf(next(s));knock(s,aboard(s,11)?2:1);shield(s,2);spend(c,s,'Something taps back against the hull.')
       },{group,hint:'Uses the first matching die. Also gain 2 shield.'})
       if(s.flips)opt(c,add,'turnDice','Turn remaining dice over',()=>{
         s.dice=s.dice.map(d=>d?7-d:0);s.flips--;c.log('A little shower of spray.')
@@ -173,8 +180,8 @@ export function helm(c,add){
     }else{
       const d=s.dice[j],n=s.crew[j],role=power(n)
       opt(c,add,'paddle','Row '+row(s,d),()=>{s.miles+=row(s,d);s.first=false;spend(c,s,'The oar bites.')},{group})
-      opt(c,add,'guardBoat','Brace · '+(d+1)+' shield',()=>{s.block+=d+1;if(aboard(s,6))s.miles++;spend(c,s,'You lean into the swell.')},{group})
-      opt(c,add,'answerBoat','Answer '+next(s),()=>{knock(s,aboard(s,11)?2:1);s.block+=2;spend(c,s,'The water is listening.')},{group,disabled:d===next(s)?'':'Need a '+next(s)+'.',hint:'Also gain 2 shield.'})
+      opt(c,add,'guardBoat','Brace · '+(d+1)+' shield',()=>{shield(s,d+1);spend(c,s,'You lean into the swell.')},{group})
+      opt(c,add,'answerBoat','Answer '+next(s),()=>{knock(s,aboard(s,11)?2:1);shield(s,2);spend(c,s,'The water is listening.')},{group,disabled:d===next(s)?'':'Need a '+next(s)+'.',hint:'Also gain 2 shield.'})
       opt(c,add,'current',currentNames[role],()=>{special(c,s);spend(c,s,names(n)+' takes the boat in hand.')},{group,hint:roles[role]+(restored(c,n)?' Memory adds one '+({pool:'repair',jet:'mile',mist:'shield',reef:'shield'})[role]+'.':'')})
       opt(c,add,'releaseDie','Choose again',()=>{s.slot=-1;c.log('You put it back.')},{group})
     }

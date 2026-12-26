@@ -107,7 +107,8 @@ export function sweepActions(c,add,d,deliver){
   })
   add('write','Punch a whole tape',{group:group2,hours:0,hint:'Replace with up to '+b.limit+' letters. N S W E move, P pauses.'+(split?' Lowercase for A alone, 1234 for B alone in NESW order.':''),input:{label:'Tape',initial:t,limit:24}},answer=>{
     const s=(split?answer:answer.toUpperCase()).replace(/\s/g,'')
-    if(!/^[NSWEPnswe1234]+$/.test(s)||s.length>b.limit)return c.log('The punch balks. Use one to '+b.limit+' letters from N S W E P.')
+    const alphabet=split?/^[NSWEPnswe1234]+$/:/^[NSWEP]+$/
+    if(!alphabet.test(s)||s.length>b.limit)return c.log('The punch balks. Use one to '+b.limit+' beats from N S W E P.'+(split?' Add n s w e for A alone or 1 2 3 4 for B alone.':''))
     f.tape=s;c.log('The head skates to the start of '+s+'.')
   })
   if(f.amp||f.outtakes.includes('pool'))add('boost',f.boost?'Damp the echo':'Add a late echo',{group:group2,hours:0,hint:'Toggle one extra lap.'},()=>{

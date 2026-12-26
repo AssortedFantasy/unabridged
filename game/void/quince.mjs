@@ -32,6 +32,7 @@ function advance(f,dy,jump,hold){
 }
 function startRun(f,i){
   f.race=i;f.x=0;f.y=1;f.beat=i;f.sap=f.pollen?4:2;f.hide=2;f.bites=[];f.feet=0;f.reverse=false;f.helper=-1
+  f.blinked=false
 }
 // Each course has two lost feet. A matched pair brings that herd back
 // as a specialist on other courses. One intervention per attempt.
@@ -126,6 +127,11 @@ export default {
   scene(c){
     const f=c.f
     if(c.at==='voidRun')return line(f)
+    if(c.at==='voidBud'&&f.quince)return {
+      wake:'The shoes are looking at you. “I’ve stopped sending feet away. The ones that come in now walk me round the garden. Have you seen my new trick? I can blink you back a step. Inside out.”',
+      root:'A white root has come through the ceiling of the little room. The shoe above Brackenford swings gently in the draught. At the far end of the root you can hear someone in a kitchen practising scales.',
+      tend:'Each little shoe has a ladder now. The hill folk go up at night to take the stones out. On the sole of yours someone has written “Needs a new heel by Thursday.”'
+    }[f.quince]
     if(c.at==='voidStalk')return 'Herds returned '+f.herds.length+'/3 · Feet saved '+f.saved+'. '+(!f.herds.includes(2)?'Recover the twins to open the dreamer’s room.':!f.bud?'The door to the room of shoes is open.':'')+'\nPairs · '+(f.pairs.map(i=>who[i]).join(', ')||'none')+'. Bring both feet across together to enlist a helper on other drives.'
     if(c.at==='voidPith'&&f.quince)return {
       wake:'The eyes of the grass are open to the sky. Every ten minutes or so the world blinks and a sharp little shower passes over.',
@@ -184,6 +190,17 @@ export default {
         add(id,label+(o.tax?' · '+o.tax+' sap':''),{group:'Herd',hint:landing+(o.harm>=f.hide?' · ends drive':''),disabled:f.sap<o.tax?'Not enough sap':''},()=>step(c,o))
       }
       helpers(c,add)
+      if(f.quince==='wake'&&f.x>0&&!f.blinked){
+        // Flip across the flesh and rewind one column. The world still takes
+        // a beat. Depleted cells stay empty when the herd crosses them again.
+        const o=advance(f,2-2*f.y,-1,true)
+        o.tax=0
+        add('blink','Ask Quince to blink',{group:'Dream',hint:'Back one column to '+rows[o.y]+' · '+glyph[o.here]+'. Swaps Rind and Core. No pull. Once per drive.'+(o.harm>=f.hide?' Ends drive.':'')},()=>{
+          f.blinked=true
+          c.log('The world closes one eye. You catch a glimpse of the orchard from the other side of the skin.')
+          step(c,o)
+        })
+      }
       add('invert',f.quince==='wake'?'Ask Quince to look away':'Turn the sleeper’s head',{group:'Dream',hint:'Reverse the pull for 1 sap.',disabled:f.sap<1?'Not enough sap':'',hours:0},()=>{
         f.sap--;f.reverse=!f.reverse;c.log('A tickle on the cheek. The whole planet turns over.')
       })
@@ -200,7 +217,7 @@ export default {
       })
       if(f.bud&&!f.quince){
         for(const [id,label,hint,msg] of [
-          ['wake','Wake Quince','End the export of feet. Harvest walking seeds.','You pull apart the two blades of grass. A ripple passes through the fruit as a million little eyes turn outwards for the very first time. “Oh,” says the voice. “Oh, look how many of us there are.”'],
+          ['wake','Wake Quince','End the export of feet. Harvest walking seeds and blink backwards on drives.','You pull apart the two blades of grass. A ripple passes through the fruit as a million little eyes turn outwards for the very first time. “Oh,” says the voice. “Oh, look how many of us there are.”'],
           ['root','Plant the stalk at the Arch','Make a quick road home. Quince will stay asleep.','The stalk catches on the stone. As you watch, a sleeping tendril winds its way round the arch and puts out a little white flower. At the kitchen window Tot lifts her hand in greeting.'],
           ['tend','Bring the shepherds into the dream','Return all three herds. Keep the roads alive and share the shepherds’ table.','Button snuggles into the curve of the dreamer’s instep. The twins take charge of the night shift. Mrs Blue goes down on one knee and a file of shepherds marches in, pails in hand, to wash the feet of the world.']
         ])add(id,label,{hint,disabled:id==='tend'&&f.herds.length<3?'Return every herd':''},()=>{
@@ -214,6 +231,7 @@ export default {
     })
   },
   tests:[
+    {name:'Quince looks back for Button',steps:[start('Quince'),v('go:voidStalk'),drive(2),v('shoes sleep wake leaveBud drive0 bound blink right right up right right')],check:c=>c.f.blinked&&c.f.pairs.includes(0)&&c.f.feet===2&&c.at==='voidStalk'},
     {name:'Button brings the fourth foot',steps:sixFeet,check:c=>c.done('void:pairs')&&c.f.saved===6&&c.count('voidSpore')===3},
     {name:'Three herds take turns',steps:[sixFeet,v('drive0 help2 train drive2 help1 right right right up right right bound')],check:c=>c.f.helper===1&&c.f.saved===8&&c.count('voidSpore')===4},
     {name:'outfit a botanical expedition',steps:[v('go:green go:market buy:cloth buy:cloth buy:oil go:green go:woods go:fell go:sky go:voidArch cook cross board plotCinder fly land go:voidGlacier shade go:voidRim go:voidDig jet0 jet1 go:voidRim board burn land'),v('board plotQuince fly land go:voidStalk drive0 high train drive0 low train drive0 bound train'),drive(2),v('go:voidPith board sail')],check:c=>c.f.sail&&c.f.shade},

@@ -76,6 +76,7 @@ export default {
     orbitKnocker:{name:'Speaking knocker',desc:'Knows the names of six people you cannot see. Fits a door of any size.',slot:'offhand',traits:{speech:3,spirit:2},tags:'brass metal instrument'}
   },
   tests:[
+    {name:'Fey rides two currents',steps:[begin,pairOfSeas,fillUp([2,3,6]),o('river mate2 mate6 leg0 reach0 die0 current die1 current')],check:c=>c.f.brine.boat.miles===3&&c.f.brine.boat.block===9},
     {name:'Every answer',steps:[mistCrew,route(0,0),route(1,0),route(2,0),route(0,1),route(1,1),route(2,1),o('lin landFamily0 landFamily1 landFamily2 moor mooring bank deck out ward0 neighbours out saucer oar')],check:c=>c.done('orbit:conversations')&&c.has('orbitKnocker')&&c.has('voidPearl',3)&&c.f.brine.settled&&c.at==='orbitOar'},
     {name:'Hot stroke',steps:[race,o('reach2 turnDice die0 releaseDie die1 current die0 current die2 current reach4 die0 current die1 current die2 current')],check:c=>c.done('orbit:river0')&&!c.f.brine.friends.length}
   ],

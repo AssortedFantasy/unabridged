@@ -21,7 +21,7 @@ const pasts=[
   ['remembers how the red wall looked when it was a row of fresh stakes.','breathes through lips cut into the heels of both feet.','was sold out of a fish trap for a piece of clear glass.']
 ]
 const laws={
-  eldest:'First name on the roll. Automatic choice unless overruled.',
+  eldest:'First name on the roll has the lawful claim.',
   crews:'Most support from houses and sponsors. Ties go to the oldest.',
   ebb:'Lowest standing clan. Ties go to the youngest.'
 }
@@ -54,8 +54,10 @@ const owner=(f,i)=>f.candidates[i]
 function kin(f,house,skill) {
   const id=++f.seal
   const n=f.reigns.length
-  const first=names[house][Math.floor((id-1)/3)%names[house].length]
-  return {name:first+(id>21?' '+id:''),id,skill,house,back:0,lesson:false,pledge:false,from:f.crown.name,
+  // Temple guests can put more than one member of a clan on the same roll.
+  const issued=f.namesIssued??=[0,0,0]
+  const index=issued[house]++,first=names[house][index%names[house].length]
+  return {name:first+(index>=names[house].length?' '+id:''),id,skill,house,back:0,lesson:false,pledge:false,from:f.crown.name,
     text:pasts[house][n%3]}
 }
 export function present(f) {
@@ -71,25 +73,38 @@ const votes=(f,x)=>x.back+Math.max(0,f.rep[x.house])+Number(x.house===f.crown.ho
 function first(f) {
   if(f.law==='eldest')return 0
   const a=f.candidates
-  return a.reduce((best,x,i)=>f.law==='crews'?(votes(f,x)>votes(f,a[best])?i:best):(f.rep[x.house]<=f.rep[a[best].house]?i:best),0)
+  // A recalled rival joins the end of the roll but can be older than everyone on it.
+  return a.reduce((best,x,i)=>{
+    const y=a[best],crews=f.law==='crews'
+    const edge=crews?votes(f,x)-votes(f,y):f.rep[y.house]-f.rep[x.house]
+    return edge>0||(!edge&&(crews?x.id<y.id:x.id>y.id))?i:best
+  },0)
 }
 const skills=x=>[x.skill,...x.line]
-const capacity=f=>1+Number(active(f,'college'))+Number(f.grove==='tame')+Number(!!f.twins)
+const capacity=f=>1+Number(active(f,'college'))+Number(f.grove==='tame')+Number(f.below==='share')+Number(!!f.foster)
+function inheritance(f,chosen) {
+  const old=f.crown
+  return [...new Set([f.handoff||old.skill,...skills(old)])].filter(k=>k!==chosen.skill).slice(0,capacity(f))
+}
 const claimCost=(f,i)=>i===first(f)?0:Math.max(1,3+votes(f,owner(f,first(f)))-votes(f,owner(f,i)))
-const roll=f=>f.candidates.map((x,i)=>(i===first(f)?'★ ':'')+x.name+' · '+clanNames[x.house]+' · '+x.skill+' · '+votes(f,x)+' hands').join('\n\n')
+const roll=f=>f.candidates.map((x,i)=>{
+  const n=votes(f,x)
+  return (i===first(f)?'★ ':'')+x.name+' · '+clanNames[x.house]+' · '+x.skill+' · '+n+(n===1?' hand':' hands')+(x.id===f.banners?.heir?' · backed':'')
+}).join('\n\n')
 export function kinScene(f) {
   if(!f.founded)return 'The royal mask hangs over an empty table.'
   const x=owner(f,f.selection),e=f.feud[0]
   return 'Reign '+(f.reigns.length+1)+' · '+title(f)+' · '+skills(f.crown).join(', ')+'. '+bar(f)+'.\n\n'+
-    (f.pending?'Succession is due. ':'At Black wind the office passes to an adult of the next house. ')+laws[f.law]+'\n\n'+roll(f)+
-    (x?'\n\n'+x.name+' '+x.text+' '+trades[x.skill]+(x.pledge?' Will stand down peacefully.':''):'')+
+    (f.pending?'Succession is due. ':'Choose a successor after Black wind. ')+laws[f.law]+'\n\n'+roll(f)+
+    (x?'\n\n'+x.name+' '+x.text+' '+trades[x.skill]+(x.id===f.banners?.heir?' Will rebel if passed over.':x.pledge?' Will stand down peacefully.':'')+
+      (f.pending?' Inherits '+(inheritance(f,x).join(', ')||'no other trade')+'.':''):'')+
     (e?'\n\n'+e.name+' keeps a rival court. Each rival adds one strength to raids.':'')
 }
 function coronation(c,i) {
   const f=c.f,chosen=owner(f,i),old=f.crown,lawful=first(f)
   const cost=claimCost(f,i)
   f.honor-=cost
-  const retain=[...new Set([f.handoff||old.skill,...skills(old)])].filter(k=>k!==chosen.skill).slice(0,capacity(f))
+  const retain=inheritance(f,chosen)
   const rivals=f.candidates.filter((x,j)=>i!==j&&!x.pledge&&(j===lawful||votes(f,x)>votes(f,chosen)+1))
   f.feud.push(...rivals)
   const crown={name:chosen.name,house:chosen.house,skill:chosen.skill,line:retain,id:chosen.id}
@@ -99,13 +114,13 @@ function coronation(c,i) {
   if(old.house!==crown.house&&!f.twins)favor(f,old.house,-1)
   f.pending=false
   c.xp('heart',3)
-  c.mark('throne','Passed the royal mask to a new house')
+  c.mark('throne','Passed on the royal mask')
   if(new Set([...f.reigns,crown].map(x=>x.house)).size===3)c.mark('circuit','Passed the crown through all three clans')
   if(f.reigns.length>=3&&f.reigns.slice(-3).every(x=>x.house===crown.house))c.mark('dynasty','Kept one house on the stair for four reigns')
   if(skills(crown).length>=4)c.mark('memory','Held four lifetimes in a royal mask')
   const m=f.order<0?'The last petition of the reign remains unanswered. ':['The eighteenth step creaks under the changing of the guard. ','The household below sends a little boat of flowers. ','Two foster mothers lift the train. ','The hour strikes twice. '][f.reigns.at(-1).choice>>1]
   c.log(old.name+' kneels only long enough for the cords to come loose. '+m+chosen.name+' takes the mask and draws the first breath of a new reign. The old trade comes into the fingers before the face has settled. Inherited — '+(retain.join(', ')||'no second trade')+'. '+
-    (rivals.length?rivals.map(x=>x.name).join(' and ')+' set up a rival court on the Bar.':'The family eat from a single bowl.')+
+    (rivals.length?rivals.map(x=>x.name).join(' and ')+(rivals.length===1?' sets':' set')+' up a rival court on the Bar.':f.banners?.heir&&chosen.id!==f.banners.heir?'One chair stands empty.':'The family eat from a single bowl.')+
     (old.house!==crown.house&&!f.twins?' The old house loses one regard.':''))
   tenantsCrown(c,old,chosen)
   present(f)
@@ -149,9 +164,9 @@ function petitions(c,add) {
     f.order=2*n+i
     if(n===0&&!i)f.door=true
     if(n===1&&i&&f.door)f.under=true
-    if(n===2&&!i)f.twins=true
+    if(n===2&&!i)f.foster=f.twins=true
     if(n===3&&i)f.freeLaw=true
-    c.log(text+(f.twins&&n===2?' Both lines may now leave a trade. A change of house no longer costs regard.':'')+(f.under&&n===1?' A key made of wet bark arrives at the royal steps.':''))
+    c.log(text+(n===2&&!i?' The foster line can leave an extra trade. A change of house no longer costs regard.':'')+(f.under&&n===1?' A key made of wet bark arrives at the royal steps.':''))
   },needs(f,cost)))
 }
 function succession(c,add) {
@@ -162,7 +177,7 @@ function succession(c,add) {
       c.log('You smooth the corners of the family roll.')
     },'',0)
     if(!f.pending) {
-      if(!x.pledge)act('peace','Obtain a promise to stand down','Two rice. Prevent a rival court even if passed over.',()=>{
+      if(!x.pledge&&f.banners?.heir!==x.id)act('peace','Obtain a promise to stand down','Two rice. Prevent a rival court even if passed over.',()=>{
         f.rice-=2;x.pledge=true
         c.log(x.name+' makes a mark in oil. The promise will hold even if someone overturns the law.')
       },needs(f,{rice:2}))
@@ -220,7 +235,7 @@ export function house(c,add) {
   if(c.at==='reefUnder') {
     const act=panel(add,'Lower city')
     if(!f.below)for(const [id,name,hint,story] of [
-      ['share','Join the two courts','Six renown. Share the lower city’s rice and inherit one extra trade.',
+    ['share','Join the two courts','Spend six renown. Gain twelve rice and one inheritance slot. Changing houses costs no regard.',
         'The two regents meet on the line between air and water. The one above looks down at her own face. The one below has been waiting so long that it takes her a moment to remember to smile.'],
       ['hide','Hide the stairs from both crowns','Protect the city below. Its masked singers teach you to still three storms.',
         'The key melts in your mouth, leaving a taste of wet bark. The top step slips into deep water. The masked singers put a song into your ear that will last for three black winds.']

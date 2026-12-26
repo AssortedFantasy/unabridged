@@ -21,7 +21,7 @@ Meet sources locally or recruit by post with lower trust. You can copy a file yo
 
 ## Patrols and trust
 
-Check the forecast after assigning everyone. Danger comes from patrols, repeating a tactic they anticipate, noise of 3 or higher, a blockade and doubles in the team. Unknown doubles can make the forecast wrong.
+Check the forecast after assigning everyone. Sources act in source book order, even if you assigned them in reverse. Each hunter can be followed once. A drop holds four files, so check how much space the earlier thieves leave for Gannet. Danger comes from patrols, repeating a tactic they anticipate, noise of 3 or higher, a blockade and doubles in the team. Unknown doubles can make the forecast wrong.
 
 - At 1 danger the operative gains extra strain and makes noise. At 2 they are arrested. An escort cancels two dangers. A decoy distracts one hunter, but they learn the trick for the next watch. Escorts and decoys are safe.
 - At 3 strain let a source rest through a watch or share bread at the baths. A watch with no orders also reduces tension by 2. Starting at 9 tension brings a blockade and costs up to two office files.

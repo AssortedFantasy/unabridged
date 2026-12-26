@@ -17,7 +17,8 @@ Under **Lay scent trails**, select a column. Each free worker reads up to five r
 - Workers act in roll order. Later ones see earlier deliveries, guard orders and changes to the red flag immediately. The flag stays as you left it.
 - Gathering normally uses one watch out and one home. Returning and resting workers skip their programs. Glass wings allow same-watch delivery except in rain, at a cost of one carrying space.
 - Production happens at home in one watch. A matching recipe with missing ingredients wastes that watch. Use **Can garden** or **Can distil** to avoid this.
-- Guard only counts on the raid watch. Prepend a guard rule to a home worker to cover a shortfall before other tasks. The coin gate adds two standing defence. A lost raid takes up to three raw goods and one worker rests for a watch.
+- Guard only counts on the raid watch. **Prepend a guard rule** covers a shortfall if the worker is free. A gathering trip started in sun normally gets home too late. **Hold back for a raid** also adds a wait on the watch before the attack. The coin gate adds two standing defence. A lost raid takes up to three raw goods and one worker rests for a watch.
+- A worker early in the roll can **Take a later column’s load**. The first loaded column below it delivers immediately and still gets its turn, enough to guard, start another trip or use the goods. A trip started earlier in this pass is out of reach. Use **A later column has cargo** to avoid a wasted turn.
 
 Use **Read the next four watches** in the scent trails or freight office to see which rules will run, who will be home to defend the city and what will remain in stores. Change the programs or the starting position until the contract is available. The contract runs those watches itself. A request to add goods measures the net change after all spending and raids.
 

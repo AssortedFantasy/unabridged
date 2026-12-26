@@ -3,7 +3,7 @@
 // Big Monday, :country sets her homes. :trade and :every are optional feats.
 // continuumFloss is silk fibre for Ninth Daughter. continuumParcel goes to loop.
 import {oldStreet} from './continuum/faces.mjs'
-import {start,wind,windInit,windScene} from './continuum/wind.mjs'
+import {isReader,start,wind,windInit,windScene} from './continuum/wind.mjs'
 import {ready,street,streetScene,nextStreet} from './continuum/neighbours.mjs'
 import {bottleInit,bottles,bottleScene} from './continuum/bottles.mjs'
 import {field,fieldInit,fieldScene,homesText} from './continuum/field.mjs'
@@ -20,7 +20,7 @@ function arrive(c,add){
       add('hard','Try high noon',{group:'Stray reflections',hint:'Ten triple lights. No patches'+(f.extras.rail?'': ' or undo')+'. Keep 3 sky silk and 9 coin.'},()=>start(c,true))
     }
   }
-  if(!f.eye&&!c.state.bag.silkRule&&c.rank('lore')+c.trait('sight')<5)add('eye','Polish a second lens',{cost:{coin:2},hint:'See one light ahead. Rill’s notched gauge or Lore plus sight 5 also works.'},()=>{
+  if(!isReader(c))add('eye','Polish a second lens',{cost:{coin:2},hint:'See one light ahead. Rill’s notched gauge or Lore plus sight 5 also works.'},()=>{
     f.eye=true;c.log('You balance the second lens against the first. Where an extra turn would lead to safety you see a star.')
   })
   if(!f.brace&&c.state.bag.silkLace)add('brace','Line the frame with surgeon’s lace',{cost:{silkLace:1},hint:'A third patch in every ordinary crossing, including one in progress.'},()=>{

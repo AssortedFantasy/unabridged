@@ -39,7 +39,7 @@ export function manifest(c,ids){
     return name+' · '+power+(c.done('orbit:walk'+k)?'':' · meet '+title+' on voyage '+(1+Math.floor(i/6)))
   }).join('\n')
 }
-export function signalHelp(c,s,add,finish){
+export function signalHelp(c,s,add,finish,shield){
   const group='Passengers'
   for(const k of s.guests||[]){
     const [name,i,hint,line,meeting]=visitors[k]
@@ -56,10 +56,10 @@ export function signalHelp(c,s,add,finish){
         case 'post':s.heard+=2;s.talked=true;break
         case 'film':s.dice=s.dice.map(d=>d||3);break
         case 'tank':s.miles+=s.block;break
-        case 'cells':s.block+=8;break
+        case 'cells':shield(s,8);break
         case 'crater':s.hull=Math.min(s.max,s.hull+6);break
         case 'box':s.heard++;s.talked=true;s.dice=s.dice.map(d=>d?6:0);break
-        case 'station':s.heard++;s.talked=true;s.block+=12;break
+        case 'station':s.heard++;s.talked=true;s.still=true;shield(s,12);break
       }
       c.log(line)
       if(s.heard>=river[s.enemy][2].length)finish()

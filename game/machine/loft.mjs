@@ -1,5 +1,6 @@
 import {tickets} from './tickets.mjs'
 import {seas} from './seas.mjs'
+import {reply,handoff,slip,deliver} from './reply.mjs'
 import {letter,diagram} from './paper.mjs'
 import {bare,sails,parts,advance,launch,finished,weather,tally,unfold,options,loadout,glyphs,manual} from './flight.mjs'
 
@@ -8,15 +9,15 @@ const names=code=>[...code].map(x=>glyphs[x]).join(' / ')
 const free={hours:0}
 const meter=(state,r)=>state.score.map((v,i)=>v+'/'+r.need[i]+' '+['miles','photos','drops'][i]).join(' · ')+' · '+(r.hull-state.damage)+' hull'
 const route=f=>{
-  const r=f.trip.i===7?f.project:seas[f.trip.i]
+  const r=f.trip.i===8?reply:f.trip.i===7?f.project:seas[f.trip.i]
   return f.end==='seam'?{...r,hull:r.hull+1}:r
 }
 const currentWind=(r,n,tr)=>tr.reverse?(r.sky[n][0]==='+'?'-':'+')+r.sky[n].slice(1):r.sky[n]
 const forecast=(r,n=0)=>r.sky.slice(n).map((w,i)=>(n+i+1)+'. '+weather(w)).join(' · ')
 const openSea=(c,i)=>!i||c.f.chart.includes(0)&&(i<5||i===5&&c.f.chart.filter(j=>j>0&&j<5).length>=2||i===6&&c.done('engineer:stride'))
 export const kit=['snare','prism','motor','keel','foil','wing']
-const crew=key=>tickets.find(t=>t.part===key)?.person||(key==='class'?'Brin':'Birch')
-const rack=c=>[...c.f.saved.map(i=>tickets[i].part),...(c.done('engineer:hitch')?['hoof']:[]),...(c.done('engineer:lesson')?['class']:[])]
+const crew=key=>tickets.find(t=>t.part===key)?.person||({class:'Brin',ward:'The ward',ferry:'The two Brins'}[key]||'Birch')
+const rack=c=>[...c.f.saved.map(i=>tickets[i].part),...(c.done('engineer:hitch')?['hoof']:[]),...(c.done('engineer:lesson')?['class']:[]),...(c.f.leave?[c.f.leave]:[])]
 const controls={group:'Flight',hours:0}
 const legend='Roof then floor. S sail, E eye, M mirror, C cup. T twin sail, A twin eye, L twin cup, R mirror and cup.'
 export function loftScene(c){
@@ -25,13 +26,13 @@ export function loftScene(c){
   if(f.fitting>=0)return ['Change panel '+letter(f.fitting+1)+'. A crew fits one panel at a time. Moving a part restores its old panel to stock.',loadout(b,launch()),legend].join('\n\n')
   if(!f.trip){
     const next=!f.chart.length?'Try the drip tray first.':!openSea(c,5)?'Complete two of the four outer voyages to find the plug.':!f.chart.includes(5)?'The drain is in range.':!f.end?'Take the news to Brin downstairs.':'The boat is yours.'
-    return [next+' '+f.chart.length+' voyages clear. '+f.medals.length+' without a tear.',loadout(b,launch()),legend].join('\n\n')
+    return [next+' '+f.chart.length+' voyage'+(f.chart.length===1?'':'s')+' clear. '+f.medals.length+' without a tear.',loadout(b,launch()),legend].join('\n\n')
   }
   const tr=f.trip,r=route(f),s=tr.history.at(-1),n=tr.history.length-1
   const message=s.damage>=r.hull?'Hull lost. Undo or return.':n<r.sky.length?
     'Next: '+weather(currentWind(r,n,tr))+(tr.reverse?' (reversed)':'')+'. Numbers are columns struck after your move.'+(tr.peg?' Peg set.':''):
-    finished(s,r)?'In range. Land the ship.':'The window has closed. Undo or return.'
-  return [r.title+' · '+meter(s,r),message,diagram(unfold(s.path))+'\n'+loadout(b,s),legend,'Remaining winds: '+(forecast(r,n)||'none')].join('\n\n')
+    canLand(s,r)?'In range. Land the ship.':'The window has closed. Undo or return.'
+  return [r.title+' · '+meter(s,r),message+(tr.i===8?'\n'+slip(s):''),diagram(unfold(s.path))+'\n'+loadout(b,s),legend,'Remaining winds: '+(forecast(r,n)||'none')].join('\n\n')
 }
 
 function fitting(c,add){
@@ -68,7 +69,10 @@ function land(c,r,s){
     c.give('coin',4)
     c.log(r.landing+' Four pennies in postage.')
     f.project=null
-    if(f.post===3){c.give('machineLetter');c.mark('post','Delivered the last three letters of a universe')}
+    if(f.post===3){
+      c.give('machineLetter');c.mark('post','Delivered the last three letters of a universe')
+      c.log('A pink slip falls out of the packet. LEAVE OWING. There are so many noughts after the figure that the two nurses agree to start with a year. “It says we can transfer it,” says Brin. Fly A year in hand from the loft.')
+    }
     return
   }
   if(!f.chart.includes(i)){
@@ -87,10 +91,12 @@ function land(c,r,s){
   }
 }
 
+const canLand=(s,r)=>finished(s,r)&&(!s.doors||s.doors.length>0)
 function flying(c,add){
   const f=c.f,tr=f.trip,r=route(f),b=sails(f),s=tr.history.at(-1),n=tr.history.length-1
-  if(n===r.sky.length&&finished(s,r)){
-    add('land','Land at '+r.title,controls,()=>land(c,r,s))
+  if(n===r.sky.length&&canLand(s,r)){
+    if(tr.i===8)deliver(c,add,s,controls)
+    else add('land','Land at '+r.title,controls,()=>land(c,r,s))
   }
   if(n)add('back','Undo last turn',controls,()=>{tr.history.pop();tr.peg=false;tr.reverse=false;c.log('Sen flies back down the reflection of the last wave.')})
   add('dock','Abandon flight',controls,()=>{f.trip=null;c.log('The sea puts the boat back in its tray. All six panels dry and whole.')})
@@ -106,12 +112,14 @@ function flying(c,add){
   for(const q of options(s)){
     const {state,report,gain,loss}=advance(b,s,w,q,tr.peg)
     state.shields=(s.shields||0)+Number(tr.peg)
-    const note=state.damage>=r.hull?' · wreck':n+1===r.sky.length&&finished(state,r)?' · land':''
+    const last=n+1===r.sky.length
+    const mail=tr.i===8?handoff(s,q,state,last)+' ':''
+    const note=state.damage>=r.hull?' · wreck':last&&canLand(state,r)?' · land':''
     add('fly'+q.id,q.label+note,{...controls,group:q.group||'Steer',
-      hint:tally(gain)+' · '+loss+' hits through. '+report
+      hint:mail+tally(gain)+' · '+loss+(loss===1?' hit':' hits')+' through. '+report
     },()=>{
       tr.history.push(state);tr.peg=false;tr.reverse=false
-      c.log(weather(w)+'. '+report+'. Gained '+tally(gain)+'. '+(loss?loss+' hull lost.':'No damage.'))
+      c.log(weather(w)+'. '+mail+report+'. Gained '+tally(gain)+'. '+(loss?loss+' hull lost.':'No damage.'))
     })
   }
 }
@@ -145,6 +153,11 @@ const letters=[
   ['To the child who wrote on the glass','You find him very old and quite deaf. He makes you read the letter into the trumpet twice, down to the stamp and the cost of carriage.'],
   ['To Brin, care of herself','It is her first pay packet. She puts the coins behind her eyes. When she opens them there is a little money on every star.']
 ]
+const replies=[
+  ['To the nursery behind the comb','A return envelope bursts in your hands. Seeds go everywhere. A tiny forest has come up in the seams of your coat by the time you get home.'],
+  ['To the keeper of the trumpet','A striped cat is asleep in the horn. At the sound of your knock an ear turns and the old man comes to the door.'],
+  ['To the hospital pay office','The clerk reads the question twice before going down on his knees to find the right number under the desk.']
+]
 function draft(c){
   const f=c.f,b=sails(f),sky=[],steps=[]
   let s=launch()
@@ -158,11 +171,12 @@ function draft(c){
     const pick=c.pick(safe.slice(0,2))
     sky.push(w);steps.push(pick.q.label);s=pick.state
   }
-  const [title,landing]=letters[(f.post||0)%letters.length]
+  const [title,landing]=(f.post>=3?replies:letters)[(f.post||0)%letters.length]
   f.project={title,landing,need:s.score,hull:s.damage+1,steps,sky,slots:f.slots.slice(),brief:'Match the postal pilot’s numbers in five winds.'}
 }
 function post(c,add){
   const f=c.f,r=f.project
+  if(f.post>=3&&!f.leave)offer(c,add,reply,8)
   if(r){
     offer(c,add,r,7)
     add('pace','See the postal pilot’s route',{...free,hint:'Restores the challenge rigging. Reveals a solution.'},()=>{

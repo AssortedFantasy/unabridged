@@ -12,24 +12,40 @@ function walk(p,t){
 export function forecast(f){
   const t=f.fire
   if(!t)return
-  if(t.pos===t.goal)return 'Dala has reached the grave at '+sites[t.goal]+'. Meet her among the Flames.'
+  if(t.pos===t.goal)return 'Dala has reached the grave at '+sites[t.goal]+' · memory '+t.fuel+'/3. Meet her among the Flames.'
   const {dest,fuel}=walk(plan(f).p,t)
   return 'Dala, '+sites[t.pos]+' → '+sites[t.goal]+' · memory '+t.fuel+'/3. Next age '+(t.dir===0?'wait at ':'walk to ')+sites[dest]+' · '+(fuel<0?'her mind will go out.':'memory '+fuel+'/3.')+' Hot restores 1, dry costs 1, wet or cold costs 2.'
+}
+function grave(c){
+  c.log('The six-legged skeleton lies folded in the young rock. On the inside of a rib the flame finds an old grease stain and settles in. Come down to the Flames for the funeral.')
+  c.mark('grave','Guided a living flame halfway round the world')
+}
+export function passenger(c,i,j){
+  const t=c.f.fire
+  if(t?.pos!==i||i===t.goal||t.dir!==0)return
+  t.pos=j
+  c.log('The bell rings for the last passenger. Dala climbs out of a drainpipe at '+sites[j]+', all her memories intact.')
+  if(j===t.goal)grave(c)
 }
 export function walkFire(c){
   const f=c.f,t=f.fire
   if(!t||t.pos===t.goal)return
   const {dest,fuel,hot,cold}=walk(f,t)
+  const before=t.fuel
   t.pos=dest;t.fuel=fuel
   if(fuel<0){
     f.fire=null
     c.log('At '+sites[dest]+' her fire winks out. For a thousand years the ash behaves just a little like Dala. Her cousins have kept a live coal at home. Speak to the Flames for another walk.')
     return
   }
-  if(t.goal===dest){
-    c.log('The six-legged skeleton lies folded in the young rock. On the inside of a rib the flame finds an old grease stain and settles in. Come down to the Flames for the funeral.')
-    c.mark('grave','Guided a living flame halfway round the world')
-  }else c.log(sites[dest]+'. '+(hot?'An hour of furious white burning. She remembers something new about her mother, the shape of her handwriting in particular.':cold?'She sheds every word she knows for the sea to cross it.':'She forgets all the names of trees.'))
+  if(t.goal===dest){grave(c);return}
+  const memory=[
+    'She has to draw a little arrow in the ash to remember which way she was going.',
+    'She remembers being allowed to light the supper fire all by herself.',
+    'With one fine finger of smoke she traces her mother’s handwriting in the air.',
+    'She remembers the last line of the letter. “If you do happen to be passing.”'
+  ]
+  c.log(sites[dest]+'. '+(hot?(before===3?'She runs ahead of you, bright enough to cast a shadow of her own.':memory[fuel]):fuel===0?memory[0]:cold?'She gives up the sound of her mother’s voice to pay for the crossing.':'She forgets all the names of trees.'))
 }
 export function steering(c,add){
   const t=c.f.fire

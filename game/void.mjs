@@ -3,7 +3,8 @@
 // Weather crossings on voidShip after the almanac or one flight.
 // void:weather, otherHouse, season, highwater. See void/keel.mjs for currents.
 // void:tenants (all ten fares), mates (all five pair settlements).
-// Route additions carrying passengers must extend route() in void/cabin.mjs.
+// Orbit changes carry passengers automatically. Extend route() and the departure
+// places in void/cabin.mjs to forecast comfort on new shortcuts.
 import {flight,shipPlaces,aboard} from './void/flight.mjs'
 import {tests} from './void/routes.mjs'
 

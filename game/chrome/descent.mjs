@@ -10,7 +10,8 @@ const line=[
     story:'The KNEE OF TOMORROW exhibit has been stolen by its own exhibits. They intend to bring every car back up the mountain on the wrong track. Get them off before the two trains meet.'}
 ]
 const side=b=>b<0?'air':'rock'
-const car=b=>Math.abs(b)+' '+side(b)
+const landing=(p,b)=>p+' '+side(b)
+const car=p=>landing(Math.abs(p),p)
 const codes={
   glide:['Coast',1,0,-2,false],
   weave:['Cross under',1,2,0,false],
@@ -59,12 +60,12 @@ function advance(r,key){
   const b=turn===2?-r.b:turn||r.b, p=Math.min(job.end,r.p+speed), i=job.loads.indexOf(p*b)
   const fire=job.hot.includes(p*b), load=i>=0&&!r.hooked.includes(i)
   const h=Math.max(0,r.heat+heat)+(fire?2:0)
-  return {p,b,h,i,load,save:load&&grab,fire,over:h>r.limit}
+  return {p,b,h,i,load,save:load&&grab,fire,over:h>r.limit,late:p<job.end&&r.beat+1>=r.cap}
 }
 function status(c,m){
   const r=c.f.ride
-  return car(m.p*m.b)+' · heat '+m.h+'/'+r.limit+(m.fire?' (jet)':'')+(m.over?' · forced off':'')+
-    (m.load?(m.save?' · lift ':' · MISS ')+people[r.num][m.i]:'')
+  return landing(m.p,m.b)+' · heat '+m.h+'/'+r.limit+(m.fire?' (jet)':'')+(m.over?' · forced off':m.late?' · out of time':
+    m.load?(m.save?' · lift ':' · MISS ')+(c.f.saved[r.num].includes(m.i)?'empty bed of ':'')+people[r.num][m.i]:'')
 }
 function resolve(c,key){
   const f=c.f, r=f.ride, job=line[r.num], m=advance(r,key)
@@ -121,10 +122,10 @@ export function downhill(c,add){
   }
   function option(id,key,label,group){
     const m=advance(r,key)
-    const note=m.over?' · forced off':m.save?' · lift':m.load?' · miss':''
-    add(id,label+' → '+car(m.p*m.b)+note,{hours:0,group,hint:status(c,m)},()=>resolve(c,key))
+    const note=m.over?' · forced off':m.late?' · out of time':m.save?' · lift':m.load?' · miss':''
+    add(id,label+' → '+landing(m.p,m.b)+note,{hours:0,group,hint:status(c,m)},()=>resolve(c,key))
   }
-  for(const k of ['glide','weave','snag','stall','jet'])option(k,k,codes[k][0]+(codes[k][3]?' · grab':''),'Throttle')
+  for(const k of ['glide','weave','snag','stall','jet'])option(k,k,codes[k][0]+(codes[k][4]?' · grab':''),'Throttle')
   r.moves.forEach((t,i)=>{const key=motion(r,i);option('echo'+i,key,crew[i]+' · '+codes[key][0],'Film · all grab')})
   if(f.films.dentist?.star&&!r.brake)add('kiss','Blow a kiss',{hours:0,hint:'Vent all heat once this run. No beat.'},()=>{r.heat=0;r.brake=true;c.log('The mouth spits a violet flare. Frost forms on your visor.')})
   add('off','Bail out',{hours:0,hint:'Lose this run only.'},()=>{f.ride=null;c.log('Sid leans over and plucks you off the road by the collar.')})

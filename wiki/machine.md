@@ -8,7 +8,7 @@ Choose a strip. Each column lists its layers from bottom to top. The arrow point
 
 Two hatches facing one another open a passage. A room with hatches on both sides can connect its neighbours. Read each passage either way. A → C → D means pass through C on the way from A to D. Other rooms may come between them. **Touching** requires a direct passage. **Apart** rules out even an indirect one. Top and bottom refer to the ends of a stack, regardless of where the roof points.
 
-Wind the strip out once all the ordinary goals are met. The first rescue from each strip earns four coin. Missed property can be recovered later at no cost. Undo or restart as often as you want. Travel leaves the current strip in place. Rolling it up returns you to the list and flattens the strip. The chalk line gives a complete solution from flat, including property.
+Wind the strip out once all the ordinary goals are met. The first rescue from each strip earns four coin. Recovering missed property later takes another hour. Undo or restart as often as you want. Travel leaves the current strip in place. Rolling it up returns you to the list and flattens the strip. The chalk line gives a complete solution from flat, including property.
 
 ## The drying loft
 
@@ -54,5 +54,16 @@ With the heavy weather set (Yal, Din, Grandmother Six, Aunt Ok, Oro and Pip, Sen
 After the plughole flight tell Brin what you saw. Her decision is permanent. Taking turns needs four rescues and gives two protected turns per flight even without the peg. Sewing the drain shut needs the long needle and gives one more hull point per flight. Teaching it to breathe needs the orrery and black snow. You can reverse the wind on any turn without changing which columns get hit.
 
 All three give the **Ring of hospital tin**. Bring two loaves to breakfast for the **Apron for two**. Take postal challenges upstairs. The postal pilot tests your current ship. Match their totals for four coin per flight. Asking to see their route restores the original fittings. Three delivered letters earn the **Postal pilot’s tail**.
+
+### A year in hand
+
+After the third letter you can fly a leave slip out of Brin’s pay packet. Move the slip from C to B, then A, then E. Each wind passes it automatically if the current panel and the next one touch in a stack, even if torn. Only one handoff per wind. Get to E before the final wind. Finish with E touching D or F and meet the usual flight totals. You can still undo until you land.
+
+With stock panels, hold twice, fold over 2, open, fold over 1, then over 2. For the last wind choose where to send the year. Landing makes the decision permanent.
+
+- Tuck under 1 for D. Give the ward a day off and unlock twin cups on both sides (LL).
+- Tuck under 2 for F. Send both Brins away and unlock a twin sail above a twin eye (TA).
+
+### Clover
 
 Return to Number Forty in Clover after relieving the nurse. Carry a Sail loft or Surgery to Black Beach. Giving the contract to the Sail loft unlocks a twin sail with a roundhouse below. The Surgery gives an extra protected turn every flight. Either opens parish rides between Number Forty and the beach.

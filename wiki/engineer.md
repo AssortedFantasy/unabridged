@@ -12,7 +12,11 @@ Take the surveyor’s stool for the story or go straight to any district. Design
 | Vel’s Mill | Match the cams to a repeating 12-beat steam supply. Each cam fires on its starting beat and every period thereafter. The wheel saves spare steam up to its limit across the end of the dial. A fork splits one draw across two beats, larger half first. Check the firing order for special constraints. |
 | Dew Terraces | The three numbers are thaw, rain and heat. Bank water from thaw for heat, then set a west limit for each season. All excess goes east. Each plot checks the **incoming** flow against its range, takes water even on failure and passes the rest downhill. Cuts shift water between banks after each row. |
 | Long Stair | Tow between equal levels. Pass one measure from high to low, fill C or drain A. Deliver up at C 3 and down at A 0. Hide a boat in the side berth at B at the marked level. In double berths the last in leaves first. Undo moves before the last delivery, or recall a convoy to start over. |
-| Ox Junction | Select either endpoint to lay a line. Lifting it refunds the bonds. Each train follows a fastest path. The top train reserves all its track intervals first, then the next train books around it. A single line blocks both directions. Double track eliminates waits. Priority, departure and the physical route can all change the result. |
+| Ox Junction | Select either endpoint to lay a line. Lifting it refunds the bonds. Each train defaults to a fastest path. The top train reserves all its track intervals first, then the next train books around it. A single line blocks both directions. Double track eliminates waits. |
+
+On the **Departure board**, change priority, departure or route. Diversions cycle through other connected routes short enough to meet the deadline from bell zero, then return to automatic routing. A fixed route stays on the books even if you pull up the track. Check the departure board for missing lines. Ordinary passenger travel always takes a fastest route.
+
+In **Service contracts**, lift all track to start over or recall a certified layout to restore the lines and that contract’s departure times, priorities and routes. Run a successful timetable with a diversion to unlock the platform signal boxes. Consult the ox railway map at any station served by a filed layout to recall its network, even when all its tracks are gone.
 | Buckle works | Start with **Over the doorstep**. Walk a house along two rails. Three different surveys together earn one commission and the keys to Number Forty. |
 
 At the terraces each hamlet pays for its first ripe harvest. Repeating that crop still feeds the town and gives samples. To earn silver there again, harvest a different crop or leave the plot fallow for a full year. A failed planting or a change of climate alone leaves demand unchanged. Fallow land passes all its water downstream.
@@ -93,7 +97,7 @@ Engine starting beats in displayed order, with an asterisk for a fork. Pile ram 
 
 For six old crops, leave both cuts straight and the lift off. Bank 2 in an ordinary year and set west to 6/5/4. For dust, start the lift, bank 1 and send 7/5/3 west. For melt, stop the lift, bank 3, set 8/5/4, move one west at each cut and plant paddy at Dolly. The latter two earn the five-crop marsh prizes.
 
-For Stonemason, fill C, pass B to A, tow to B, pass C to B, tow to C, fill and deliver. For the early shift, double Borough–Mill and add Mill–Junction. For the final timetable, use double BM and MJ, with single BF, FK, KR, RC, CH, JC, RS, SY, YT and FU. This uses 45 bonds with Heeltap running.
+For Stonemason, fill C, pass B to A, tow to B, pass C to B, tow to C, fill and deliver. For the early shift, double Borough–Mill and add Mill–Junction. To earn the signal boxes instead, build single BM, MJ, BF and FM, then divert Blackbirds via Fetlock. For the final timetable, use double BM and MJ, with single BF, FK, KR, RC, CH, JC, RS, SY, YT and FU. This uses 45 bonds with Heeltap running.
 
 ### The second country
 

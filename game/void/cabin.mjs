@@ -24,10 +24,13 @@ const route=(a,f)=>{
     return f.orbit===dest?'Arch':dest
   }
   if(id==='void:yardRide')return f.orbit==='Quince'?'Arch':'Quince'
+  if(id==='void:rootpath'||id==='void:mooring')return 'Arch'
+  if(id==='void:moorBack')return 'Black'
+  if(id.startsWith('void:class'))return id.slice('void:class'.length)
 }
 export function forecastPassengers(c){
   const f=c.f
-  if(c.at!=='voidShip'||!occupied(f))return
+  if(!occupied(f)||!['voidShip','voidStalk','voidPort','voidTooth','voidArch'].includes(c.at))return
   return a=>{
     const w=route(a,f)
     if(w)a.hint+=' Berths · '+display(f.fares,w,a.hours)+'.'
@@ -40,12 +43,13 @@ function disembark(b,i){
   b.rough=b.rough.filter(j=>j!==n)
 }
 export function carry(c,a,prev){
-  if(prev.at!=='voidShip'||a.module!=='void'||!occupied(c.f))return
-  const f=c.f,b=f.fares,w=route(a,prev.flags.void)
+  if(a.module!=='void'||!occupied(c.f))return
+  const f=c.f,b=f.fares,w=f.orbit
   if(a.id==='void:lift'){
     b.bunks.fill(-1);b.rough=[];c.log('The cook sees the passengers safely home. They will try again.');return
   }
-  if(!w||f.orbit!==w)return
+  // The cottage can be in tow even when the player is outside it.
+  if(w===prev.flags.void.orbit)return
   c.log('Over the intercom · '+display(b,w,a.hours)+'.')
   for(const [i,n] of b.bunks.entries())if(n>=0&&Math.abs(temp(b,i,w)-mark(n))>Number(a.hours<=24)&&!b.rough.includes(n))b.rough.push(n)
   for(let k=0;k<tenants.length;k++){

@@ -106,7 +106,7 @@ function office(c,add){
   const pending=f.parcels.filter(p=>!p.direct&&p.eta>c.hour)
   if(pending.length){
     const hours=Math.min(...pending.map(x=>x.eta))-c.hour
-    add('waitPost','Wait for the next parcel',{hours,group:'Parcels'},()=>{
+    add('waitPost','Wait for the next parcel',{scheduled:true,hours,group:'Parcels'},()=>{
       c.log('You watch a patient horse file its front teeth against the edge of a signboard. The bells ring out for the arrival of the post.')
     })
   }

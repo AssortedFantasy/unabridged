@@ -38,9 +38,13 @@ Move the circle first. Every mark you leave changes from circle to triangle to s
 
 One contact lets you borrow either of the last fixed walks as the square's reply with **⌁ ■**. It repeats from the beginning. **↻ ×** in that menu restores the usual replies. Wear **⊕** or **◐** to pin one reply per attempt. Reaching Intersection or wearing **● │ ■** lets you set one reply.
 
+Before starting a sheet, **■ ▷ ↻** moves the first borrowed arrow to the end. **■ ⇤** retraces the walk, reading from the last step to the first and turning every arrow around. Dots still hold. These changes last until you choose a different reply or clear it. On Enclosure even a resting or pinned square counts as trapped if it has no open step.
+
 After three contacts use **◐ ⊞** to take a sheet directly from the circumference and play on it. These positions may be impossible. You can also press your latest impression back onto the strip. The top left is your current mark, each row starts nine steps after the last, and your reading direction matters. Replace or add, wrapping at three. Undo the impression on the strip.
 
 ## Connections
+
+Wake all four sleepers in [The Fifth Bed](dream.md) to enter at the Velvet Border without equipment or a particular time of day.
 
 Your [calling and past](path.md), equipment and previous adventures can change what you sense and what gestures you can make. In particular, experiment with **⋈ …** before and after taking up a calling. You can take equipment back out. The tool **⊕** gives 2 focus and 1 craft. Worn on your feet, **◈** gives 2 stealth and 2 speed.
 

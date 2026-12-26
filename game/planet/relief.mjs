@@ -1,4 +1,4 @@
-import {peoples,sites} from './world.mjs'
+import {peoples,sites,restore} from './world.mjs'
 import {helm,ports,helmScene,landExit,launch,table,where} from './flight.mjs'
 import {stitch,laundryScene} from './laundry.mjs'
 import {gears,workshop} from './works.mjs'
@@ -151,7 +151,7 @@ export function fetch(c,add){
     add('stopDig','Call Hess off',{hours:0},()=>{f.menu=''})
     sites.forEach((s,i)=>peoples.forEach((name,k)=>{
       if(f.bone[i]&(1<<k)&&f.life[i][k]===0)add('fetch'+i+k,'Fetch '+name+' from '+s,{group:'Hess at '+s,hint:'Return at strength 3. Once per age.'},()=>{
-        f.life[i][k]=3;f.fetchAge=f.age;f.menu=''
+        restore(c,i,k);f.fetchAge=f.age;f.menu=''
         c.log('Hess comes bounding back with a city in her mouth. You have never seen so many wide-open eyes.')
       })
     }))

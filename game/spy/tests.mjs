@@ -1,3 +1,4 @@
+import {deskScene} from './network.mjs'
 const turn=s=>s.split(' ').map(w=>w[0]==='@'?'go:'+w.slice(1):'spy:'+w)
 const start=turn('@green @market @quay @free @spire @spyWash bell')
 const press=[start,turn('@spyDesk @spyPress foldL2 model')]
@@ -22,6 +23,14 @@ const wagePage=[shop,'buy:rope',turn('@heistDen @heistRow'),'heist:bench0','heis
  'shift claim1 read strike claim0 payout claim2 payout claim3 payout close'.split(' ').map(k=>'heist:'+k)]
 const eli=[mountain,turn('landkeep @spyDesk @spyWash staff agent1 hard @spyDesk @spyPress inquest cellar5 loadShip1 roof4 loadShip0')]
 export const tests=[
+ {name:'Two tails, one hunter',steps:[start,turn('@spyDesk post0 pick1 dotail pick0 dotail'),c=>{
+   if(!deskScene(c).includes('Gannet seen · no patrol to follow'))throw Error('Promised one hunter to two tails')
+   return 'spy:map'
+ },turn('commit wait')],check:c=>c.f.sides[0].files===1&&c.f.success===1&&c.f.people[1].stress===2},
+ {name:'Five letters in a four-letter box',steps:[start,turn('staff agent2 letter agent3 letter @spyDesk post3 pick3 dotake pick2 dotake pick1 dotake pick0 dotake'),c=>{
+   if(!deskScene(c).includes('Ibis clear · box full'))throw Error('Did not reserve the first four letters')
+   return 'spy:map'
+ },turn('commit wait @spyWash @spire @free collect3')],check:c=>c.f.sides[0].files===4&&c.f.success===3},
  {name:'The billiard room',steps:[eli,turn('roof5 cellar2 roof1')],check:c=>c.done('spy:eli')&&c.f.crease.widow==='home'&&c.f.people[1].owed===-1},
  {name:'Folding all the rooms at once',steps:[eli,turn('cellar3')],check:c=>c.f.crease.widow==='line'&&c.f.sides[2].rep===2},
  {name:'A pension in blue chalk',steps:[eli,turn('roof5 sail6')],check:c=>c.has('spyChalk')},

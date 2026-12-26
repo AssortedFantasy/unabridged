@@ -59,7 +59,7 @@ export function house(c,add){
       for(const [k,label,hint,text] of [
         ['wives','Lay two places together','Ask about the marriage. Earn a length of Sunday lace.',
           '“There was a second wife,” says Mardy. “Do you still have the furniture?” asks Doss. Mardy nods. They walk to the house and look at it together, the bed with its clever boards to keep a person’s feet warm, the cupboards exactly right for a person with a long reach. They go back to the lawn and bring in a chair.'],
-        ['strangers','Pass Mardy the address book','Let Doss find a place of her own. She leaves you the old winding key.',
+        ['strangers','Pass Mardy the address book','Let Doss find a place of her own. She leaves you a tooth of the old clock.',
           'Half the women have crossed out their maiden names. Beside the other half are tiny drawings of gates. Doss draws herself a gate and beside it a path leading to the old terraced street and the room she used to have in her girlhood. “Come on Tuesday,” she says. “I’ll have found the best grocer by then.”']
       ])add(k,label,{group,hint},()=>{
         f.picnic=k;c.give(k==='wives'?'parasiteLace':'parasiteFlake')
@@ -69,12 +69,12 @@ export function house(c,add){
     if(ferry?.paint&&!f.boat)add('name','Letter the sick boat',{group,input:{label:'Name on the stern',initial:'Always Like This',limit:32},hint:'Enters permanent service. The boat will carry you from here to the Lantern Sea.'},name=>{
       f.boat=name||'Always Like This';c.log('They pull the cloth away. On the far side of the lake the other boatmen sound their horns one by one for '+f.boat+'.')
     })
-    if(wake&&!f.named)add('sexton','Ask after the missing days',{group,hours:0,hint:'A lesson for your litter.'},()=>{
+    if(wake&&!f.named)add('sexton','Ask after the missing days',{group,hours:0,hint:'Learn to still or redirect a daughter once per scene.'},()=>{
       f.named=true
       c.log({
-        man:'Nellum draws a long tunnel on the cloth. “Keep a child from biting for one beat and you can get through the far wall.” He shows you where to pinch.',
-        bell:'A low hum. Your teeth vibrate, then the eyes of the knife, then the mouths of your daughters. For an instant they are too startled to bite. You remember the note.',
-        shadow:'The shadow puts a dark finger on the dark side of your daughter’s jaw. The little thing forgets to bite for one instant. You can do it too.'
+        man:'Nellum draws a long tunnel on the cloth. “Keep a child from biting for one beat and you can get through the far wall.” He shows you where to pinch. “Or leave a trail.” Once per scene, instead of stilling her, send her to the body you bit on the previous beat.',
+        bell:'A low hum. Your teeth vibrate, then the eyes of the knife, then the mouths of your daughters. For an instant they are too startled to bite. A higher note and they rush ahead. Once per scene, instead of stilling her, have her bite her next target early. She’ll bite it again on time.',
+        shadow:'The shadow puts a dark finger on the dark side of your daughter’s jaw. The little thing forgets to bite for one instant. Then she turns round and bites her own shadow. Once per scene, instead of stilling her, count her target from the other end of the list.'
       }[wake.sexton])
     })
     if(vows&&!f.needle)add('needle',vows.hot?'Borrow the brides’ voice':'Ask Bay to mark a pause',{group,hint:vows.hot?'Teach a daughter Hiss.':'Teach a daughter Root.'},()=>{

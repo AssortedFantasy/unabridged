@@ -141,7 +141,7 @@ function options(f,a,trained=[]){
     s.closed=true;return know('water','The speaking tube carries a deep knock like a door going shut. Across the yard the waste wheel stops.')
   },'','Professional practice')
   if(trained.includes('ward')&&p==='p'&&t<=13&&!s.fetch&&!s.sent) add('runner','Put Fig on the relief list','Assign a reserved place with Ro on the platform.',()=>{
-    s.fetch=true;return know('gust','The relief list is the only list from which management cannot take names for the roof. Ro folds it and puts it in the breast of her dress.')
+    s.fetch=true;return know('gust','The relief list is the only list from which management cannot take names for the roof. Ro folds it and puts it in the breast of her dress. Fig volunteers to run one parcel through the station tubes.')
   },'','Professional practice')
   if(trained.includes('smith')&&p==='h'&&t<16&&!s.ready) add('caliper','Fit an extension to the brake','Prime the brake. A single pull now suffices at 16.',()=>{
     s.lever=true;s.ready=true;return know('brake','You measure a spare axle and seat its tapered end in the yoke. Twice the arm, half the pull. There is barely room in the shed for the other end.')
@@ -178,7 +178,18 @@ function options(f,a,trained=[]){
   if(now('K')){
     if(p==='r') q('K','bell','“Sometimes I get on the roof and ring the bell. I think somebody rings back. Listen at eleven.”')
     else if(s.sent) q('K','flag','“I copied the flag code off the back of the box door. Helps me with my spelling.”')
+    else if(s.fetch) q('K','flag','“I’m staying down here. You can see the flags just as well in the puddles. Only you’ve got to read them upside down.”')
     else q('K','gust','“I’m going up on the roof after lunch. It’s the only place they can’t find me. Do you think the wind could take a whole person?”')
+    // Move the object on the shared floor. An earlier self can pick it up
+    // later in this same beat, or miss a planned pickup at the old location.
+    if(s.fetch&&!s.parcel&&t<=16)for(const [id,label] of Object.entries(tools)){
+      const src=s.items[id]
+      if(!src||src===p)continue
+      talk('K','tube'+id,'Have Fig call for the '+label,'From '+room(src)+' to the platform floor immediately. One parcel per day. Anyone here can take it.',()=>{
+        s.parcel=id;s.items[id]=p
+        return 'Fig whistles down a tube marked '+room(src)+'. A brass cylinder shoots into the basket and splits neatly in half. The '+label+' lands on the platform. “That was my last penny,” says Fig. “Mind you use it.”'
+      })
+    }
     if(!s.sent&&!s.fetch&&t<=13) talk('K','send','Give Fig a sealed telegram','Keep Fig in the box. At 16 the child can hold a working signal.',()=>{
       s.sent=true
       return know('flag','Fig runs off, counting the short and long strokes of the white train’s call on the buttons of a sleeve.')
@@ -187,7 +198,7 @@ function options(f,a,trained=[]){
   if(now('R')){
     q('R',t>=11?'edie':'ferries',t>=11?'“Did a stint in the field hospital. The little girl with the broken leg used to drink from the spout of the pot. We called her Teacup. Saw her go by in the lift just this morning.”':'“When there’s a fire we go out by the luggage road. I know the way. The guard ties the gates at two.”')
     if(!s.sent&&!s.fetch&&s.aliveK&&t<=13) talk('R','fetch','Ask Ro to bring Fig downstairs','Take Fig off the roof schedule. The child will stay on the platform.',()=>{
-      s.fetch=true; return 'Ro cups her hands. The shout carries from one end of the station to the other. A small, indignant shout comes back.'
+      s.fetch=true; return 'Ro cups her hands. The shout carries from one end of the station to the other. A small, indignant shout comes back. “Well, let me work the parcel tubes then!” Fig can call one loose supply to the platform.'
     },!w.gust?'Find out what Fig plans to do.':'')
     if(p==='p'&&!s.evac&&t<14) talk('R','evac','Lead the passengers out','Ro can clear the hall before the trains meet. Neither train has a crew.',()=>{
       s.evac=true; return 'Ro hands out buns. The last bun is for a man who wanted to go back for his dog. It turns out the dog was first in line.'
@@ -671,6 +682,10 @@ export default {
   },
   tests:[
     ...mondayTests,
+    {name:'A penny for the signal',steps:[route,loop('askK fetch tubefuse takefuse walkb stay stay repair skip beam stay keep skip skip skip accept')],
+      check:c=>c.f.s.parcel==='fuse'&&c.f.s.aliveK&&c.f.s.white==='held'&&!c.f.misses},
+    {name:'Someone on the platform takes the delivery first',steps:[route,loop('askK fetch tubefuse takefuse keep stay stay stay takefuse reels')],
+      check:c=>c.f.replay[0].failed[9]==='You have the lamp fuse.'&&c.f.misses===1},
     {name:'A skipped shift remembers the missing line',steps:[route,loop('walky takeline walkm well keep walky takeline skip skip skip reels')],
       check:c=>c.f.replay[0].failed[7]==='You have the lifeline.'&&c.f.replay[0].failed[9]==='Carry the lifeline.'},
     {name:'The voices on a muted strip',steps:[voicesAtDawn,loop('hearK wallK hearI sendI ride ride'),'rest','rest','rest',loop('replyI hearK')],

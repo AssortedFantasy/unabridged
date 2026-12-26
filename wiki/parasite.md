@@ -50,6 +50,18 @@ Each number means a body in order. A dash means coast. These are examples. Diffe
 
 Una at 3 makes Sunday lace. On 4 she offers dye work for 8 coin, on 5 a fishing job for three fish. Try **1 3 4 2** for a cold wedding. Visit the brides for Root after cold vows or Hiss after hot ones.
 
+### The sexton’s lesson
+
+After the hanging wake, **Ask after the missing days** at the picnic. Once per scene in the works, either still your daughter or redirect her for a single beat. You can toggle either before you act. Her tune continues on schedule. A redirection appears only if it would give her a different body to bite.
+
+| Wake bites | Who returns | Redirection |
+| --- | --- | --- |
+| – 1 – 5 | Nellum | Follow your bite from the previous beat. |
+| 5 1 4 5 | Speaking bell | Bite the next target a beat early, then again on time. |
+| – 1 – – | Shadow | Count from the other end of the list, turning 1 into 6, 2 into 5 and so on. |
+
+With Nellum and the unaltered **1 2** picnic tune, you can get the Key, Pen and refund together on the ice. Bite Debt, send your daughter after you with **Follow your last bite**, then play **1 5 4**.
+
 ### In the works
 
 Bring Sedge from the Hall of the Unworn to the picnic to edit every bite at once. Changing daughters clears the edits.
@@ -68,6 +80,6 @@ The holiday, jetty and Una’s work are each available once per day.
 
 ### The hunting lesson
 
-After the holiday, **Train the daughters to hunt alone** reopens the works without changing history. A bite or stilling the daughter counts as an intervention. Your best score per scene includes the live rescue. Bring the three best scores down to five in total for the hollow wing.
+After the holiday, **Train the daughters to hunt alone** reopens the works without changing history. Each bite, skip or redirection counts as an intervention. Your best score per scene includes the live rescue. Bring the three best scores down to five in total for the hollow wing.
 
 Try the picnic tune **1 –** with no edits for **– – 3 –** on the ice and **– 5 – – –** on the last day. Use picnic **1 2** for the shore route above.

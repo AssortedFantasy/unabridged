@@ -28,6 +28,7 @@ export function bonuses(c) {
   return out
 }
 export const goods={
+  mrAtlas:stock('Atlas of a sleeper','A folding chart of nine roads. The red one is warm to the touch.','map paper tool',36,'tool',{sight:2,focus:2,haul:2}),
   mrSilk:stock('Nerve silk','Spin in Threadneedle. Carries you between linked ports. Patches a barge or pulls you close on a hunt.','material silk fiber cord yarn thread',6),
   mrSap:stock('White sap','Feed a cast in Ard’s White Nursery. Helps recover images in the Court of Light.','material white sap resin extract medicine',4),
   mrLens:stock('Ib’s eyepiece','Stop the flow after a single drop at the House of Pulse.','glass tool lens',30,'tool',{focus:3,sight:2,lore:1}),

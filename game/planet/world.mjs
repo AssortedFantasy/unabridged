@@ -37,7 +37,8 @@ export function plan(f){
   p.life=f.life.map((row,i)=>row.map((v,k)=>{
     const fits=k===kinds[i]
     const shared=[ring(i+1),ring(i-1)].some(j=>f.life[j][k]>=2)
-    const next=fits?Math.min(3,v+(shared?2:1)):Math.max(0,v-(i===f.pin?0:1))
+    const sheltered=i===f.pin||row.every(strength=>strength===3)
+    const next=fits?Math.min(3,v+(shared?2:1)):Math.max(0,v-(sheltered?0:1))
     if(v<3&&next===3)births.push([i,k])
     if(v===1&&next===0){
       p.bone[i]|=1<<k
@@ -54,7 +55,7 @@ export function ringScene(f){
   const {p,kinds,clouds}=plan(f)
   const cells=sites.map((s,i)=>{
     const now=life(f.life[i]),after=life(p.life[i])
-    return s+' · '+terrain(p.land[i])+' '+heat(p,i)+'° · water '+p.sea[i]+' · '+now+(now===after?'':' → '+after)
+    return s+' · '+terrain(p.land[i])+' '+heat(p,i)+'° · water '+p.sea[i]+' · '+now+(now===after?'':' → '+after)+(f.life[i].every(v=>v===3)?' · mutual shelter':'')
   })
   const sky=f.sky?f.sky.label:'hold',stone=f.work?f.work.label:'hold'
   return [
@@ -70,17 +71,25 @@ const appear=[
   'In the shallow seas something sets up a rhythm of pulls. The same big net that catches all the food does all the thinking. It wants to know what you think about.',
   'Your glacier cracks along a mile of blue. Under the panic of the birds a slower sound begins, running back through a hundred winters to the start of a sentence.'
 ]
+// Born under a friendly sky or raised from an early extinction by the
+// Long Ice or Hess, every first speaker opens their visit and counts once.
+function firstVoice(c,i,k){
+  if(c.f.heard.includes(k))return ''
+  c.f.heard.push(k)
+  c.xp('lore',1)
+  return sites[i]+'. '+appear[k]
+}
+export function restore(c,i,k){
+  c.f.life[i][k]=3
+  const line=firstVoice(c,i,k)
+  if(line)c.log(line)
+  if(c.f.heard.length===4)c.mark('chorus','Raised four peoples on one world')
+}
 export function advance(c){
   const f=c.f,{p,births,burials}=plan(f)
   Object.assign(f,p,{age:f.age+1,sky:null,work:null,menu:'',pin:-1})
   const news=[]
-  for(const [i,k] of births){
-    if(!f.heard.includes(k)){
-      f.heard.push(k)
-      c.xp('lore',1)
-      news.push(sites[i]+'. '+appear[k])
-    }else news.push(peoples[k]+' speak again in '+sites[i]+'.')
-  }
+  for(const [i,k] of births)news.push(firstVoice(c,i,k)||peoples[k]+' speak again in '+sites[i]+'.')
   for(const [i,k] of burials)news.push('The last of the '+peoples[k]+' in '+sites[i]+' settles into stone.')
   c.log('Age '+f.age+'. '+(news.join('\n\n')||c.pick([
     'The mountains wear thin at the elbows. You swallow a comet so small you feel only a little pressure in your ear.',

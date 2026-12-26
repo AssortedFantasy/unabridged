@@ -4,7 +4,14 @@ const rescue=(k,...xs)=>move('enter'+k,...xs,'save')
 const picnic=[start,rescue('lawn',1,2)]
 const open=[picnic,rescue('vows',4,5,5,2),rescue('wash',3,4,0)]
 const jetty=[open,rescue('frost',1,2,3,2),rescue('shore',0,0,1,3,4)]
+const lesson=(...wake)=>[picnic,rescue('wake',...wake),rescue('wash',3,4,0),move('residents','sexton','back','enterfrost')]
 export const tests=[
+  {name:'Nellum follows the debt through ice',steps:[lesson(0,1,0,5),move(3,'redirect','leave','resume',1,5,4,'save')],
+    check:c=>c.f.records.frost===5&&c.f.kept.frost.key&&c.f.kept.frost.pen&&c.f.kept.frost.rent},
+  {name:'The bell rings early',steps:[lesson(5,1,4,5),move('redirect',6,'undo','redirect',6,1,0,4,'save')],
+    check:c=>c.f.records.frost===4&&c.f.kept.frost.key&&c.f.kept.frost.pen&&!c.f.kept.frost.rent},
+  {name:'Shadow of Night',steps:[lesson(0,1,0,0),move(6,'redirect','redirect','mute','mute','redirect',4,0,0,'save')],
+    check:c=>c.f.records.frost===3&&c.f.kept.frost.key&&!c.f.kept.frost.pen&&!c.f.kept.frost.rent},
   {name:'Five interventions without outside help',steps:[jetty,rescue('hands',0,0,3,1,6),
     move('rehearse','singlawn',1,0,'teach','encore','tryfrost',0,0,3,0,'record',
       'encore','tryhands',0,5,0,0,0,'record')],

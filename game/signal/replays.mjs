@@ -44,6 +44,15 @@ const wander=[
   a('town'),keys.map(k=>a('steps'+k)),a('roadpool')
 ]
 export const tests=[
+  {name:'Linnet in two currents',steps:[crossover,'go:frost','go:high','go:pass','go:market','go:quay',ship('saucer hold glass2'),{id:'orbit:splitSequence',answer:'34wsesnw'},'orbit:decant'],check:c=>c.state.flags.orbit.brine.best[2]?.full&&c.state.flags.orbit.brine.best[2].tape==='34wsesnw'},
+  {name:'Ivo holds the boiling bend still',steps:[full,board('station','film'),ship('open hold'),cup(0,'NES'),cup(1,'ESWNW'),cup(2,'WSESNW'),cup(3,'SSEWSEN'),cup(10,'SENSWSNESWNWSES'),
+    ship('river mate1 mate3 mate10 leg0 reach0 die0 current die1 current reach2'),boost,ship('reach4'),boost,
+    ship('leg1 reach7 voicestation die0 guardBoat die1 guardBoat die2 guardBoat')],check:c=>{
+      const s=c.state.flags.orbit.brine.boat
+      return s.round===1&&s.hull===s.max&&!s.still
+    }},
+  {name:'No solo channel yet',steps:[first,a('linepost'),{id:a('write'),answer:'S3E'}],check:c=>c.f.tape===calls.post.trick},
+  {name:'Solo channel after two seas',steps:[crossover,a('linepost'),{id:a('write'),answer:'S3e'}],check:c=>c.f.tape==='S3e'},
   {name:'Eight roads from the swallowed river',steps:wander,check:c=>c.has('signalShoes')&&c.at==='coast'},
   {name:'Arrest the beam',steps:[flash,local('slide21 expose12 replysafe ward')],check:c=>c.has('herb',3)&&c.done('signal:lamp')},
   {name:'Through the middle row',steps:[flash,local('slide00 expose9 expose10 slide10 slide21 expose13 replyimage trade')],check:c=>c.has('signalPear')&&c.done('signal:photograph')},

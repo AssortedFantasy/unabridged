@@ -32,7 +32,7 @@ After a flight or a weather victory, **Read the rent book** aboard the Small Mer
 
 The boiler affects all three berths. Move the fire and ice along the row, one berth at a time. Fire adds two degrees and ice takes two away. Put them together to cancel both. On trips of **24 hours or less**, passengers tolerate one degree either way. Longer trips require an exact match, including the time spent waiting for departure on a coasting transfer. Check the hints on your flight options before leaving.
 
-Each tenant automatically leaves on arrival in their destination orbit and pays three coins for their first trip. To hear both sides of a story, bring a pair together in neighbouring berths. Keep both comfortable on every leg. A rough trip still counts for delivery, and you can pick them up at their original port to try again. **Ring for home** sends any current passengers safely back. Opening the cabin again after a successful joint arrival lets you settle their lease.
+Each tenant automatically leaves on arrival in their destination orbit and pays three coins for their first trip. Shortcuts that tow the cottage count as trips, even when you’re walking. To hear both sides of a story, bring a pair together in neighbouring berths. Keep both comfortable on every leg. A rough trip still counts for delivery, and you can pick them up at their original port to try again. **Ring for home** sends any current passengers safely back. Opening the cabin again after a successful joint arrival lets you settle their lease.
 
 ## The loft and the kitchen wind
 
@@ -118,7 +118,9 @@ These routes assume a fresh drive with no inversions.
 - **Mrs Blue** — Descend, climb three times, walk, descend, walk.
 - **The twins** — Walk, climb, walk four times, walk and grip, walk.
 
-Bringing back the twins opens the little door. Try on the shoe for the clue. Wake Quince for renewable seeds, root the stalk for a four-hour trip to the Arch or return all three herds to let the shepherds tend the dream and feed you.
+Bringing back the twins opens the little door. Try on the shoe for the clue. Wake Quince for renewable seeds and a new move on drives, root the stalk for a four-hour trip to the Arch or return all three herds to let the shepherds tend the dream and feed you.
+
+Awake, Quince can blink once per drive. You go back one column without spending sap. Rind and Core swap places, Flesh stays in the middle. Gravity skips that beat. Teeth still bite, and you can’t collect a foot or nectar twice. Try leaping with Button on the first move, then blinking to catch the foot you jumped over.
 
 For a matched pair with Button, collect pollen, descend, walk twice, climb and leap. On Mrs Blue’s drive walk twice, whistle for Button to fetch the foot above you, climb, walk twice, descend and climb. The twins’ route above already collects both feet.
 

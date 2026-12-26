@@ -51,6 +51,9 @@ export function step(g,s,d,script=g.script){
   const n={...s,grid:[...s.grid],a}
   n.grid[s.a]=(n.grid[s.a]+1)%3
   const other=answer(n,d,script)
+  // A pin or borrowed rest doesn't open an escape route. Test for
+  // enclosure at reply time, before the centre turns.
+  const lock=other===-1||g.goal==='lock'&&other===-2&&dirs.every(i=>travel(n,i,true)<0)
   if(other>=0){
     n.grid[s.b]=(n.grid[s.b]+2)%3
     n.b=at(s.b,other)
@@ -63,7 +66,6 @@ export function step(g,s,d,script=g.script){
   }
   if(g.goal==='eyes')n.eyes=n.eyes.filter(i=>i!==n.a)
   if(g.goal==='relay'&&g.path[n.count]===(n.count%2?n.b:n.a))n.count++
-  const lock=other===-1
   if(g.goal==='eyes'&&n.a===n.b)n.end='caught'
   else if(g.goal==='meet'&&n.a===n.b||g.goal==='pair'&&n.a===g.a&&n.b===g.b||
     g.goal==='lock'&&lock||g.goal==='eyes'&&!n.eyes.length||g.goal==='relay'&&n.count===g.path.length)n.end='won'
