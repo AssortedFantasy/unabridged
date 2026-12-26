@@ -1,0 +1,39 @@
+// signal:duplex (transmit), :life (first rescue), :flash (Ivo), :street
+// (all eight), :complete (all outtakes). kiteGlass works in both directions.
+import {controls,scene} from './signal/receiver.mjs'
+import {tests} from './signal/replays.mjs'
+
+export default {
+  id:'signal',title:'Vanishing Street',
+  guide:{at:'frost',text:'Walk out to Sleet Four and answer a distress call from a street with no planet under it.'},
+  places:{
+    signalHut:{name:'Sleet Four',links:['frost'],desc:'A whale lookout on the end of a pier. Every time the tower light sweeps over the ice, a shoal of flowers comes up through the floorboards. Tove weeds with one hand and keeps the other on a big brass dial.'}
+  },
+  items:{
+    signalEye:{name:'Flash camera',slot:'tool',tags:'glass tool',traits:{sight:3,focus:1},value:22,desc:'A lens that opens like a flower. Tove has taken the flash powder out.'}
+  },
+  init:()=>({sign:'',line:'',heard:[],saved:[],best:{},outtakes:[],boost:false,amp:false,plates:[],tape:''}),
+  scene(c){
+    if(c.at==='signalHut'&&c.f.sign)return scene(c.f)
+  },
+  actions(c,add){
+    if(c.at!=='signalHut')return
+    const f=c.f
+    if(!f.sign){
+      add('start','Take the spare headphones',{hours:0,input:{label:'Your call sign',initial:'Minnow',limit:22}},answer=>{
+        f.sign=answer||'Minnow'
+        c.log('“This is '+f.sign+', reading you.” You hear a handbell and a voice saying, “Last orders, ladies, the sun’s going out.” A few minutes later it says the same thing.\n\n“It’s a town,” says Tove. “Going round and round in a belt of dust. They’re still sending their addresses. Here. Fit a plate under the two high points and I’ll turn it up.”')
+      })
+      return
+    }
+    controls(c,add)
+    if(!f.line&&!f.amp&&c.items.kiteGlass)add('amp','Wire in a Lightning root',{group:'Bench',cost:{kiteGlass:1},hint:'From the kite docks. Add a single pin to the tuner and an optional extra echo.'},()=>{
+      f.amp=true;c.log('The glass grows a network of branching silver veins. A tiny third shoe opens on the tuner.')
+    })
+  },
+  journal(c){
+    const f=c.f
+    if(f.sign)return 'Sleet Four off the Pale Reach · '+f.heard.length+'/8 tuned · '+f.saved.length+'/8 through · '+f.outtakes.length+'/8 outtakes. '+(f.heard.length<2?'Tune two lines to transmit.':f.saved.length<4?'Rescue four to find the eighth carrier.':'')
+  },
+  tests
+}
