@@ -121,7 +121,7 @@ export function start(c,mode,to='Cell'){
 }
 export const exits={
   bond:['Steps','Recognisance'],release:['Steps','Receipt in full'],recall:['Steps','The King’s visitor'],back:['Steps','Home by the bridge'],
-  cart:['free','Clean linen'],rope:['fell','The long abseil'],kite:['sky','Wings over the wall'],dive:['under','Below the falls'],
+  tooth:['House','A hollow tooth'],cart:['free','Clean linen'],rope:['fell','The long abseil'],kite:['sky','Wings over the wall'],dive:['under','Below the falls'],
   mine:['mine','Into the copper'],paper:['Steps','A fine hand'],death:['still','Among the dead'],turn:['House','The light side'],
   army:['court','Marching order'],snow:['gaolHouse','The last weighing']
 }
@@ -163,6 +163,7 @@ export function offer(c,add,group){
 export function panel(c,add,key,label,group='Under the table',hint=''){
   add(key,label,{hours:0,group,hint},()=>{c.f.menu=key;c.log(label+'.')})
 }
+
 
 
 

@@ -9,6 +9,7 @@ import {outside,fallback,atBridge,total} from './gaol/outside.mjs'
 import {trades,duty,marketScene} from './gaol/trade.mjs'
 import {paths,situation,ways,plans} from './gaol/escape.mjs'
 import {balanceScene,belly,dial} from './gaol/balance.mjs'
+import {teaPlace,teaItems,teaScene,teaActions,teaLead} from './gaol/cups.mjs'
 import tests from './gaol/tests.mjs'
 
 const items={
@@ -37,6 +38,7 @@ function status(c){
 }
 const supply=f=>list(Object.fromEntries(Object.entries(f.goods).filter(([k,n])=>n)))
 function scene(c){
+  if(c.at==='gaolMosaic')return teaScene(c)
   const f=c.f
   if(c.at==='gaolSteps')return atBridge(c)||'A debt of twelve hours on one side. A commission to inspect the gaols on the other. Against the rail a line of cooks handing out boiled eggs to both.'
   if(c.at==='gaolHouse'&&f.started){
@@ -50,6 +52,8 @@ function scene(c){
   return [status(c),supply(f),extra,!f.menu&&near.length?'Here · '+members(near):''].filter(Boolean).join('\n\n')
 }
 function actions(c,add){
+  if(c.at==='gaolMosaic'||c.f.cups)teaActions(c,add)
+  if(c.at==='gaolMosaic')return
   if(!inside(c.at))return outside(c,add)
   const f=c.f
   if(f.wave)return dial(c,add)
@@ -71,6 +75,11 @@ function actions(c,add){
   fallback(c,add)
 }
 function journal(c){
+  const tea=teaLead(c)
+  if(tea&&!inside(c.at))return [ordinary(c),tea].filter(Boolean).join(' ')
+  return ordinary(c)
+}
+function ordinary(c){
   const f=c.f
   if(!f.started)return
   if(inside(c.at))return 'Make, trade and plan for recipes, bribes, routes and shifts. Six hours of service unlock night work. At the notice limit a search sends you to the gallery. Leave alone under Release.'
@@ -85,7 +94,7 @@ function journal(c){
 }
 export default {
   id:'gaol',title:'The Hundredweight',guide:{at:'court',text:'Work off a debt or inspect a prison in disguise. The warders count you by weight.'},
-  init:initial,places,items,actions,scene,journal,tick,tests,
+  init:initial,places:{...places,gaolMosaic:teaPlace},items:{...items,...teaItems},actions,scene,journal,tick,tests,
   after(c,a,prev){
     if(!inside(prev.at)&&!inside(c.at))return
     if(!inside(c.at)){
@@ -94,5 +103,6 @@ export default {
     }else if(!a.hours&&c.f.heat>=danger(c))catchUp(c)
   }
 }
+
 
 

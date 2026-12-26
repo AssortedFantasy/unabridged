@@ -35,6 +35,18 @@ To leave alone, close any menu and look under **Release**. You can always reques
 - Plenty of exits work in reverse. Look for a new action at the place where you landed. A dry pipe can flood while you’re away.
 - Deliver two wholesale orders to earn a Great bone eye. The fence at Broken Cups will strip tools for supplies or exchange twelve eyes for five coin once you’re out of debt.
 
+## The potters’ table
+
+From Broken Cups, visit the potters’ table and lend a hand. You can do this without a conviction, during an investigation or after the descent. Each painted road contains a prisoner (*) and a stolen hour (+). Reach the prisoner with either end of the chain, then take either end to the exit (X). Drink the tea to accept the result. You can replay a rescue to collect its missing hour.
+
+Eel (E) and Pin (P) lead. The two numbered links between them follow. Every move advances one end and vacates the opposite tail. An end may step into the square the other one is leaving. Eel can enter water (~). Pin can enter a grille (|). Once inside, the whole chain can follow. Wear the Drawplate file or befriend Bennet to let Eel use grilles. The Pilot’s oar or Tern’s friendship lets Pin swim.
+
+- A pedestal (o) under any link opens a portcullis (I) for the next move. A weak tile (!) disappears when the last link leaves. Walls (#) block both ends.
+- At the end of your move the dog goes to its indicated next stop. It barks if any link is there. Two barks end the attempt, three with a Clay sparrow or the Trainer’s lure from [The Two Pins](hostages.md).
+- Undo as many moves as you like. Waiting for the dog counts as one move. Travel away and the picture waits.
+
+The Cuff of the little hours can help at the Two Pins. After the lift there, try the white feeding cup on the table and take its kernel back to the flying ledge.
+
 ## Spoilers
 
 ### Friends and warrants
@@ -72,3 +84,33 @@ Use a lamp behind the beds and climb the flue, or reach the roof from wire schoo
 
 Move all six wards in ten turns. Send the mill early to enlarge the quarry lift. Keep the stair free for the cradles. A path closes the turn after use. The patrol advances one post per turn and costs two alarm to cross. A false bell diverts it without spending a turn. The greys draw it to their own path. The choir and holding each remove one alarm. At four alarm or on timeout, reset the wheels and try again. Success frees every remaining friend, clears warrants and ends prison searches and compulsory weighing permanently.
 
+
+### Stolen lives
+
+Each painted prisoner is a missing hour. Return an hour to its old address, then visit the table again to restore a memory for supplies and one finding. Alternatively give the separate person a tenancy right away. For both outcomes visit the old address and spend two recovered hours to make a cast. A finished inside project for their friend, a reunion or founding the flying school at the Two Pins waives this cost.
+
+| Picture | Tenant | Address | Friend | Tenant benefit |
+| --- | --- | --- | --- | --- |
+| Hunt breakfast | Crumb | Free City of Lorn | Mab | Both ends can open grilles |
+| Old gallowglass | Ships | Orr Ferry | Tern | Both ends can swim |
+| Wheel of births | Mint | Stillwater | Sister Dorn | One more bark, like the sparrow |
+| Sky barracks | Stroke | Copper Delve | Bennet | Four more moves per picture |
+
+Settle two lives and rescue the enameller in the centre. A freehold opens a refuge for royal wards and a daily meal for two eyes and a stolen hour per loaf. An amnesty gives four passes and one double each day in prison. Renting pays 15 eyes and lets you collect four more a day.
+
+In the yellow gallery, spend recovered hours to shorten a sentence. After any one tenant’s rescue you can enter the hollow tooth. Complete it to escape from the dog gate to Broken Cups with your whole crew for one stolen hour, or one prison line if out of hours. The wrist cord of the Two Pins waives both.
+
+### Painted road routes
+
+Use **capital letters for Eel**, small letters for Pin. N, E, S and W are compass directions. The letter h means wait. Each route takes the extra hour.
+
+| Picture | Moves |
+| --- | --- |
+| Red saucer | `NEEEsseseeeW` |
+| Hunt breakfast | `neeeseeWWssswww` |
+| Old gallowglass | `ESEEEENNwsswww` |
+| Wheel of births | `SEEhEEsswWNNEEESENWWseenn` |
+| Sky barracks | `Esseeeeeennnnw` |
+| Dog’s hollow tooth | `EEEEEESWNESswwsswwwEEE` |
+| Centre of the table | `SheeenneESSwwwwnnw` |
+| White feeding cup | `EeeeenneESSE` |
