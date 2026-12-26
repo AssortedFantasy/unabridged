@@ -12,7 +12,7 @@ const parts={
  otZero:'The slit',otRim:'The circumference',otTooth:'Teeth',otPair:'The two surfaces',
  otKnee:'Hollow joint',otHiss:'Two waves',otCut:'Membrane',otLash:'Absorption',
  otVane:'Three projections',otBody:'Moving points',otCavity:'Three pits',otBelow:'Intersection',
- otSpace:'Distance',otNadir:'Point'
+ otSpace:'Distance',otNadir:'Point',outsideUmbra:'The other walker'
 }
 const part=k=>parts[anchors[k]?.where||k]||k
 const trits=v=>[...v].map(k=>triad[Number(k)]).join(', ')

@@ -6,6 +6,8 @@
 // a complete family), :vane/body/cavity, :coincide, :space and :nadir.
 // Public gear and tags in outside/base.mjs. First tour in wiki/outside.md.
 // The full topology is intentionally not enumerated in the player guide.
+// outside:umbra / :emulsion / :twin reward 1/3/6 sheets. f.negative feeds
+// the cinema (see umbra.mjs). singular:shift opens sky and the sheet room.
 import {born,items,faces,edgeOf,rim} from './outside/base.mjs'
 import {findDoor,home,threshold,zero,rimView,rimActions} from './outside/ribbon.mjs'
 import {arrive,pocketView,pocket} from './outside/pockets.mjs'
@@ -14,14 +16,17 @@ import {below,belowView,outside,space,spaceView} from './outside/infinite.mjs'
 import {beyond,nadirView,nadirActions,link} from './outside/nadir.mjs'
 import {captions,sense,measures} from './outside/readings.mjs'
 import tests from './outside/routes.mjs'
+import {umbraView,umbraActions,umbraDoor} from './outside/umbra.mjs'
 
 const descriptions={
+  outsideUmbra:'●　│　■',
   otZero:'·　·　·',otRim:'◁　…　▷',otTooth:'○ ＋ △　　△ ＋ □　　□ ＋ ○',
   otPair:'●   ∶   ■',otKnee:'◯   △   □',otHiss:'▷　　◁',otCut:'↑　⋯　↓',otLash:'·  ∶  ·',
   otVane:'＋   ＋   ＋',otBody:'● ∶ ▲ ∶ ■',otCavity:'∴　∴　∴',otBelow:'⊗',otSpace:'≀　≀　≀',otNadir:'·'
 }
 const places=Object.fromEntries(Object.entries(faces).map(([key,name])=>[key,{name,links:[],desc:descriptions[key]}]))
 function scene(c){
+  if(c.at==='outsideUmbra')return umbraView(c)
   if(edgeOf(c.at))return pocketView(c)
   if(deep.includes(c.at))return vaultView(c)
   return ({otZero:threshold,otRim:rimView,otBelow:belowView,otSpace:spaceView,otNadir:nadirView})[c.at](c)
@@ -47,7 +52,9 @@ export default {
   actions(c,add){
     if(!rim(c)){findDoor(c,add);link(c,add);return}
     const put=captions(c,add)
-    interior(c,put)
+    if(c.at==='outsideUmbra')umbraActions(c,add)
+    else interior(c,put)
+    if(c.at==='otRim')umbraDoor(c,add)
     home(c,put)
     measures(c,add,scene)
   },

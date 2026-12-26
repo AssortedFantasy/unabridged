@@ -30,7 +30,7 @@ export function chart(a,mark=-1){
   }).join(' ')).join('\n')
 }
 export const progress=(n,total=3)=>range(total).map(i=>n>i?'◆':'◇').join('')
-export const rim=c=>c.at.startsWith('ot')&&Object.hasOwn(faces,c.at)
+export const rim=c=>Object.hasOwn(faces,c.at)
 export const sealed=f=>Object.values(f.depth).filter(Boolean).length
 export const tier=(f,k)=>f.depth[k]||0
 export const allDepth=f=>sums(Object.values(f.depth))
@@ -45,7 +45,7 @@ export const anchors={
 export const ids=Object.keys(anchors)
 export const faces={
   otZero:'· ∶ ·',otRim:'◁　●　▷',otTooth:'⊕',otPair:'◈',otKnee:'⊿',otHiss:'≈',otCut:'⊞',otLash:'∴',
-  otVane:'∥',otBody:'⬡',otCavity:'⊙',otBelow:'⊗',otSpace:'≀',otNadir:'·'
+  otVane:'∥',otBody:'⬡',otCavity:'⊙',otBelow:'⊗',otSpace:'≀',otNadir:'·',outsideUmbra:'◐'
 }
 export const edgeOf=where=>ids.find(k=>anchors[k].where===where)
 export const born=()=>({
@@ -129,6 +129,8 @@ export function enter(c,place){
   c.f.face='';c.move(place);etch(c,faces[place])
 }
 export const items={
+  outsideFilm:{name:'◐',desc:'Two sides of the same skin. Wear it on a sheet to pin the other walker once.',slot:'offhand',tags:'film glass',traits:{stealth:2,focus:2},value:27},
+  outsideTwin:{name:'● │ ■',desc:'Two feet following an instant behind your own. Wear to choose one reply on a sheet.',slot:'feet',tags:'skin garment',traits:{speed:3,guile:2},value:58},
   otPin:{name:'⊕',desc:'Three holes, one straight passage. At the limit the line can move by threes.',slot:'tool',tags:'tool metal',traits:{focus:2,craft:1},value:29},
   otFin:{name:'◈',desc:'Two wet surfaces on one side. A second way of reading.',slot:'feet',tags:'skin water',traits:{stealth:2,speed:2},value:28},
   otSocket:{name:'⊿',desc:'A socket for a joint with no fixed angle. There are ridges at intervals of nine.',slot:'offhand',tags:'bone shield',traits:{might:2,guard:2},value:31},

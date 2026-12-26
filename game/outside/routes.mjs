@@ -34,7 +34,12 @@ const through=[far,seq('blank rise'),visit('020','pair'),step('ruuu'),finish,'ou
   write('1102201'),seq('null vane clearField rise null remove:key remove:knife still')]
 const orbital=[...'021022111212220001002011012'].map(n=>seq('feed0 '.repeat(+n)+'mouth0'))
 const approach=[margin,seq('drift startTide hand')]
+const surface=(i,answer)=>['outside:sheet'+i,{id:'outside:traceSheet',answer},'outside:fixSheet']
+const firstSheets=[tooth,seq('audio umbra'),surface(0,'ESS'),surface(1,'SSENS'),surface(2,'SSSNN')]
 export default [
+  {name:'Two feet under paper',steps:[firstSheets,surface(3,'ESSNSSWENEENN'),surface(4,'EEEWWSSSWNE'),surface(5,'EWEESNNSWW')],check:c=>c.done('outside:twin')&&c.has('outsideTwin')},
+  {name:'Press and lift',steps:[firstSheets,seq('pressSheet stampreplace reverse')],check:c=>c.f.axis.join('')==='1'+'0'.repeat(80)&&c.done('outside:emulsion')},
+  {name:'Under a held sheet',steps:[tooth,seq('umbra sheet0 wear:otPin staySheet walkE pin exit enter undoSheet release walkE walkS walkS fixSheet')],check:c=>c.has('outsideFilm')&&c.done('outside:umbra')},
   {name:'Through a third pit',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink')],check:c=>c.wears('otEmpty')&&c.f.matter.sides.length===14&&c.f.matter.sides.endsWith('2')},
   {name:'The last road left a single impression',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink go:veil enter back')],check:c=>c.f.matter.sides.length===14&&c.f.matter.input===3&&c.f.matter.sides.endsWith('2')},
   {name:'Rewinding does not reconnect a muted pit',steps:[three,seq('intootCavity wear:otEmpty carry0 mouth0 mute back')],check:c=>!c.f.matter.input&&c.f.matter.sides.length===13},

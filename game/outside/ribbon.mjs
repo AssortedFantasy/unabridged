@@ -24,7 +24,7 @@ export const gates={
     c.done('moth:master')||c.done('moth:room')||c.done('dream:awake'),
   glass:c=>c.done('mirror:seventh')||c.done('mirror:whole')||c.done('mirror:citizen')||
     c.job==='glass'&&c.trait('sight')>=2&&c.tagged('glass').length>=2,
-  sky:c=>c.done('void:contact')||c.done('void:roads')||c.done('void:free')||
+  sky:c=>c.done('singular:shift')||c.done('void:contact')||c.done('void:roads')||c.done('void:free')||
     c.done('words:flight')&&c.wears('wdQuill'),
   under:c=>c.done('after:raised')||c.done('deep:choir')||c.done('after:crew')||
     c.done('logic:citizen')&&c.wears('lgHeart')||c.trait('dig')>=3&&c.trait('sail')>=3&&c.time===0,
