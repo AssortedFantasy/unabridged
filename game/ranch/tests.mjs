@@ -1,7 +1,14 @@
 import {workshop} from './works.mjs'
+import {trials} from './trials.mjs'
 const start=['go:green','go:market','go:pass','go:ranchYard']
 const act=s=>s.split(' ').map(k=>k.includes(':')||k==='rest'||k==='wait'?k:'ranch:'+k)
+const dog=[start,act('buyred go:ranchChalk')]
+const ground=i=>[i?act('grounds'+i):[],...trials.slice(i*3,i*3+3).map((m,j)=>['ranch:drove'+(i*3+j),...Array.from(m.answer,d=>'ranch:sweep'+d)])]
+const firstwinter=[act('table winter workshop0 workshop1 scratch workshop1 workshop2 donate2 endweek'),...[2,1,0,0,0].map(i=>act('cutmeal'+i+' endweek'))]
 export default [
+ {name:'Three hundred feet on the chalk',steps:[dog,...[0,1,2,3,4].map(ground)],check:c=>c.done('ranch:white')&&c.has('ranchCollar')},
+ {name:'Three fires and a duck',steps:[dog,ground(0),firstwinter,act('irrigate shelterherd winterstock1')],check:c=>c.done('ranch:fires')&&c.f.herd[1].breed==='runner'},
+ {name:'A biscuit returns to the pocket',steps:[dog,act('drove0 doghold0 sweeps dogundo')],check:c=>!c.f.white.drive.history.length&&c.f.white.drive.p.x.join()==='7,8'},
  {name:'Feed the herd and keep one measure for sowing',steps:[start,act('buyred back work pagefields fillranchCake singleranchOats watch14 pass')],check:c=>c.f.manger===9&&c.count('ranchOats')===1&&c.f.herd[0].days===14},
  {name:'Press the oats and keep the bread',steps:[start,act('buyred back work pageworkshop pagemeat makeCake')],check:c=>!c.has('ranchOats')&&c.has('bread',2)&&c.has('ranchCake',2)&&c.has('oil')},
  {name:'A hide only cuts once',steps:[start,act('buyred pagesell cut back pageworkshop pagehides makeRaw makeRaw makeRaw')],check:c=>{

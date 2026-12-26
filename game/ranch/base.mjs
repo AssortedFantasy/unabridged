@@ -66,6 +66,11 @@ item('Medicine','Green salve','medicine herb fat',5,'A little clay pot with burd
 item('Ticket','Drover’s warrant','paper trade',20,'A licence to bring goods of all four sorts across the ridge toll free.')
 item('MilkCan','Locked cream can','metal tool dairy',12,'An iron can with a double wall. In dairy work you waste less in spills.','tool',{craft:1,focus:1})
 item('Cloak','Heather rain cloak','wool fur garment waterproof',18,'Peat smoke and a little lanolin.','body',{rain:4,warmth:3})
+item('Drove','White Drove whistle','wood tool',16,'A fork of elder. Carry it to Oyster Street for an extra relay call.','tool',{wild:2,focus:1})
+item('Collar','Old red dog’s collar','leather',20,'Sized to go round a wrist. A piece of straw caught under the brass tag.','offhand',{speed:2,heart:2})
+item('Winter','Winter warrant','paper trade',16,'The old promise of feed honoured at last. Take it to the race roof at Twelve Towers.')
+item('Ladle','Common ladle','tool wood',18,'A measure of salt, or enough soup for one working hand.','tool',{heart:2,craft:1})
+item('Wrap','Calving cloak','wool garment',24,'The hems are singed from nights in the hay with a lantern.','back',{warmth:4,vigor:5})
 // weight = daily ration. Stats = muscle / produce / nerve / foot.
 // Breeding groups share a stud book; local breeds can be crossed freely.
 export const breeds={}

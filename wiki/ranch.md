@@ -60,6 +60,31 @@ Look for **Watch the field edges** under Stock agents at the fifteen grounds in 
 
 Enter one show per animal per day. Classes are open year round and pay double in season. Match the six calls to earn four marks per match. First use of each scored movement earns one more. Bringing both pull and turn to zero adds two. Going outside ±2 pull or ±1 turn costs three. Exhaustion costs four. Rub down resets both and restores three energy. Aim for 30 marks. You can withdraw and retry.
 
+### White Drove dog school
+
+From the stock farm yard take the path to the dog school. Start with Marn’s garden. Lowercase letters are stock. Each disappears into its matching capital. Sweep in a direction to move the whole herd, starting at the front.
+
+| Stock | Movement |
+| --- | --- |
+| C, cow | Two squares, stopping on mud (~) |
+| S, ewe | One square |
+| G, goat | One square or jump a single fence (#) |
+| R, rabbit | One square the opposite way, after everyone else |
+
+Planks (=) turn to fences behind you. Preview a sweep before committing. A biscuit holds one animal back for a sweep. A solo whistle moves just one animal. An air signal brings one animal home through obstacles if it’s in the right row or column. The signal takes a turn.
+
+Choose a fit adult in the yard stock book. Each trait at 4 helps. Muscle adds time, Yield gives another hay per new field, Nerve adds a biscuit and Foot adds a solo whistle. A show winner buys one more turn. Finish two show classes for the air signal. Holding the valley in common adds a biscuit, separate holdings add a solo whistle and a charter gives one more turn.
+
+Each cleared field gives hay and builds trust on the first success. Meet par for another 3 coin once per field. After the first three, change grounds for Sparrow Cut and Well Head. Complete both to unlock Winter doors, then the examinations. It’s safe to undo. Marn can show every route.
+
+### The winter table
+
+Clear the three school fields. Sit for six weeks at the winter table, one hour apiece. Each village can work once a week. Only **one village can gather** with the shared scythe. Transfers take up to three feed. You can pass on a delivery in the same week. Weather applies after work. Check **At close** and keep all three balances at zero or better to avoid loans.
+
+Each workshop costs one feed and one crew. The cobbler adds one free feed per transfer. The well adds one each week. Roofs cancel one loss in bad weeks. Benefits begin immediately. Sponsored homes, a valley settlement and all four show ribbons each offer relief. You can also spend a real armful of hay once a week for two feed. This locks earlier orders. Leaving pauses the table. Abandoning loses donated hay.
+
+Finish without loans for seven coin. Deep winter pays sixteen and changes the order of events. Each shop built in a successful winter opens a daily service. Reassign one trained lesson at the cobbler, water and grow grass in all fields at the well, or call the ridge women to improve condition and cure ailments across the herd. The villages also offer one permanent choice of animal.
+
 ## Connections
 
 - At [the Orr](angle.md), put a brush shelter on a bank and scoop fry for the pond. Rescue the sheep at the Hanging Pastures for a Forktail lamb at the yard. Whole fish also make good farm sausage.
@@ -67,8 +92,15 @@ Enter one show per animal per day. Classes are open year round and pay double in
 - Trade on [the Five Mouths](road.md) for extra cargo capacity. A live capture at [the Long Kennel](hunt.md) takes one pace off wildlife trails and cuts local breed prices.
 - A goose feather makes a dry fly at the Orr. Bone, leather, wool, eggs, food and other stock products travel in your ordinary pack.
 - Carry muck or rotted dressing to [Mallow End](plot.md) to feed the gourd beds when poultry litter runs out.
+- At [Oyster Street](derby.md), a pigeon win gives a dog school air signal. Bed gates open a shortcut between the Stair and school and add a solo whistle. A green roof adds one biscuit and one extra hay per new field. The tenants’ roll grants winter relief. The White Drove whistle adds one call on every Stair delivery.
 
 ## Spoilers
+
+### A first winter with all three shops
+
+Leave one armful of hay in your pack. In the first week build all three shops and donate the hay to the Doors. Then gather at Doors, Well, Cut, Cut, Cut in order. End each week after gathering. This route needs no relief.
+
+The cobbler offers a Black muzzle, the well a Rain duck and the doors an Abbey White. You can wait until all are available before picking one.
 
 ### Old trades
 
