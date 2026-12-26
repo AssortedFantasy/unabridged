@@ -44,11 +44,38 @@ Invite Merel to live with you or buy the house. Her patterns accept particular m
 
 Fire tiles in Ul to get tooth powder for a mask. Press paper on the rafts and buy tea at the Bridge of Kitchens. Carry burial leaf, widow’s lace or a tallow hand through customs for specialist work across the river.
 
+### Basin of Whole Animals
+
+Follow the Court of Open Wills to the Raft Republic and walk down to the Basin. A very large fish would like to register as one individual. You can hear her petition before you take Malt’s case.
+
+The map is four rows of four addresses. Swim the nose one step horizontally or vertically. The back follows the nose, the tail follows the back. Any building you swallow comes out **where the tail was**. Try to put the old tail at the address you want before taking a bite. You can undo forty moves, restart or leave a map in progress.
+
+Match one complete proposal. **Hear the petition again** compares the benefits. Signing takes one season and gives four bowls and two votes. Old maps stay open for practice. Only your first ruling counts. Three more rulings after the first petition open the campaign for a new country.
+
 ## Connections
 
 Plant a pip of the dead in Hartwood for wood and herbs. A minute in a bottle earns eight coin instantly at Cloth Market. A spare breath is automatically spent on defeat to restore full health at the inn. Glass nautiluses from [The drowned railway](deep.md) sell for eight bowls. The [Chapel of Lost Parts](marrow.md) has business with Aul too.
 
+The first crossing of [I Was a Boat on the Min](river.md) gives you a tug that moves a building to any empty square once per map. Otherwise charter one for four bowls after the first petition. Complete the song, found a country or dismiss the inspectors to swim tail first. In return, settle the fish’s first petition to ride a reverse current for free on the Min.
+
 ## Spoilers
+
+### A country for Downstairs
+
+These are nose positions from a fresh map. Stop to sign the proposal you want. No tug or reversal required.
+
+| Petition | Route | Result |
+|---|---|---|
+| One fish or several | D1 D2 | Open the countercurrent |
+| A lease on a shadow | C2 B2 B3 A3 A2 | Earn two cloth a season, or continue to A1 for one cloth and two less suspicion |
+| The argument of the sons | C2 C3 D3 D4 C4 | Earn three stew, or continue B4 B3 B2 C2 C1 to trade fish for four stew and two bread |
+| The hospital | D1 D2 C2 B2 A2 A3 B3 C3 | Harvest two glass pears, or continue C2 D2 D3 to heal and earn three bowls and a vote with stew |
+| An hour in irons | C2 D2 D3 C3 C4 B4 A4 A3 | Pack bottled minutes for two bowls, or continue A2 B2 C2 C1 to trade Ferry tea for a glass pear and four bowls |
+| The paper republic | C2 B2 B3 C3 D3 D2 D1 C1 B1 | Sell old reed paper for seven bowls and a vote, or continue A1 A2 B2 B3 B4 to earn two paper |
+| A city of her own | D1 D2 D3 C3 B3 B2 C2 C1 B1 A1 A2 A3 A4 B4 C4 C3 D3 D4 | Open the Free State launch and take the Reversible pilot coat |
+| The house under the house | C2 B2 A2 A3 B3 C3 D3 D2 D1 C1 B1 A1 A2 B2 B3 B4 C4 D4 D3 C3 | Take the Bell of the underside |
+
+The launch connects seven Aul districts through the Free State. Settle the living fish on the Min to open six agreements here. Afloat costs two bowls per delegate, ashore costs one stew. Three agreements help fly a kite on the Min. All six give two permanent concealment at customs. Answer the light of the living ship to earn two day passes at Stillwater, even without Malt’s fund.
 
 ### A day among the living
 

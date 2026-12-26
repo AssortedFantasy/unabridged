@@ -8,8 +8,11 @@ import {tailoring} from './marrow/kit.mjs'
 import {openCase,sol,solLead,solText} from './after/sol.mjs'
 import {moreTests} from './after/tests.mjs'
 import {invite,itinerary,sunset,accompany,applicant} from './after/visitors.mjs'
+import {docks,portInit,register,basin,basinText,ferry} from './after/whale.mjs'
+import {chartTests} from './after/charts.mjs'
 
 const places = {
+  ...docks,
   afterRow:{name:'Tarry Row',links:['afterHouse','afterHall'],desc:'The street rises so steeply that the woman in the top house looks down the chimney of the bottom house to see if her sister is up yet. Against the candle shop wall two people are sheltering from the rain under an open ledger.'},
   afterGate:{name:'Eastern Register',links:[],desc:'A staircase leads up out of the river. Dry things are handed to you as you climb it. A towel, a biscuit, the news that you are dead. Above the landing stretches a red brick city called Aul.'},
   afterHall:{name:'Office of Small Mercies',links:['afterGate'],desc:'The queue coils around a model of the world on a scale of an inch to the inch. The section in this building is a model of the queue. A clerk beckons from inside it.'},
@@ -44,7 +47,7 @@ const crops=[
   ['Glass pears',5,2,'fruit','The fruit is so clear you can already see the little trees inside. Each pear can hide goods at customs.']
 ]
 const init=()=>({
-  ...block(),...openCase(),trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
+  ...block(),...openCase(),...portInit(),trips:0,turn:0,bowls:5,stew:2,fruit:0,bed:-1,ripe:0,second:-1,secondRipe:0,
   family:[],friends:[],meals:0,deed:false,loft:false,hearth:false,
   petition:null,right:0,errors:0,public:0,rule:'',bribes:0,outings:{},walker:null,missed:{},previous:{},
   cargo:[],heat:0,cover:0,runs:0,
@@ -298,7 +301,7 @@ function house(c,add) {
 }
 const limit=c=>6+Math.min(4,c.trait('haul'))+Number(c.f.outings.Jory==='aboard')
 const bulk=f=>f.cargo.reduce((n,i)=>n+goods[i][2],0)
-const hide=c=>c.f.cover+Number(helper(c.f,0))+Number(!!c.f.gift)+Number(c.f.outings['The Abbess of Silt']==='silence')+(c.f.rule==='custom'?2:0)+Math.min(4,c.trait('stealth')+Math.floor(c.rank('guile')/4))
+const hide=c=>c.f.cover+Number(helper(c.f,0))+Number(!!c.f.gift)+Number(c.f.outings['The Abbess of Silt']==='silence')+(c.f.rule==='custom'?2:0)+Math.min(4,c.trait('stealth')+Math.floor(c.rank('guile')/4))+(c.done('after:pouch')?2:0)
 const risk=c=>c.f.cargo.length?Math.max(0,Math.min(6,bulk(c.f)+c.f.heat-hide(c))):0
 const load=(c,f)=>f.cargo.map(i=>c.item(goods[i][0]).name).join(', ') || 'empty'
 function market(c,add) {
@@ -569,7 +572,7 @@ function restore(c,add) {
 }
 function future(c,add) {
   const f=c.f
-  if(c.done('after:commons') && c.at==='still' && f.days) add('visitor','Meet a day visitor',{hint:'Spend one visiting pass. Receive a small gift.'},()=>{
+  if((c.done('after:commons')||c.done('after:window')) && c.at==='still' && f.days) add('visitor','Meet a day visitor',{hint:'Spend one visiting pass. Receive a small gift.'},()=>{
     f.days--
     const [line,item]=c.pick([
       ['A man has come to inform his widow where he left the scissors. You get the old scabbard.','cloth'],
@@ -615,7 +618,7 @@ function inside(c) {
   const i=['afterClay','afterReed','afterBridge'].indexOf(c.at)
   const court=c.at==='afterCourt'?lawsuit(f):i<0?'':riddle(f,i)
   const orientation=c.at==='afterGate'?'Earn bowls at Small Mercies or at home. Reach the Court of Open Wills through the office or market.':''
-  return [top,solText(c),job,family,trade,court,c.at==='afterRow'?rowText(c):'',orientation].filter(Boolean).join('\n\n')
+  return [top,basinText(c),solText(c),job,family,trade,court,c.at==='afterRow'?rowText(c):'',orientation].filter(Boolean).join('\n\n')
 }
 
 const start=['go:green','go:market']
@@ -634,6 +637,7 @@ const election=['after:deal',Array(6).fill(rule)]
 const visit=[seat,'after:deal']
 const west=['after:stamp2','go:afterGate','after:leave']
 const tests=[
+  ...chartTests,
   ...moreTests,
   {name:'A sailor goes home',steps:[start,'buy:rope',river,'go:afterHall','after:deal',west,'after:escort0','go:court','go:free','go:quay','go:coast','after:launch'],check:c=>c.f.outings.Jory==='aboard'&&limit(c)===7},
   {name:'No more than one day',steps:[visit,west,'after:escort0','rest','rest','rest'],check:c=>!c.f.walker&&!c.f.outings.Jory},
@@ -661,7 +665,7 @@ const tests=[
   {name:'the laundress',steps:[start,'buy:cloth',river,'go:afterHouse','after:invite0','after:friend0','go:afterMarket','after:buy0','go:afterGate','after:leave','go:under','go:fen','go:woods','after:grow'],check:c=>c.has('wood',5) && c.done('after:runner')}
 ]
 export default {
-  id:'after',title:'The ninth bowl',places,items:stockroom,init,tests,bonuses:tailoring,needs:['deep'],
+  id:'after',title:'The ninth bowl',places,items:{...stockroom,...register},init,tests,bonuses:tailoring,needs:['deep'],
   guide:{at:'still',text:'Cross to Aul to work the register of the dead, keep a household and contest a disputed will.'},
   tick:sunset,
   scene(c) {
@@ -672,6 +676,8 @@ export default {
     accompany(c,add)
     sol(c,add,desk)
     if(Object.hasOwn(places,c.at)) workshop(c,add,desk)
+    if(Object.hasOwn(docks,c.at))return basin(c,add,desk,limit(c)-bulk(c.f))
+    if(Object.hasOwn(places,c.at))ferry(c,add,desk)
     if(c.at==='afterRow') return blockActions(c,add,desk)
     if(c.at==='afterHall') finalOrder(c,add)
     const i=['afterClay','afterReed','afterBridge'].indexOf(c.at)
