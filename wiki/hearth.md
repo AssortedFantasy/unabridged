@@ -91,9 +91,9 @@ Without waiting, use these directions for your own steps in order.
 | --- | --- |
 | Wardrobe | EES |
 | Mill race | WSSEEENEN |
-| First frost | NWNNEENSE |
+| First frost | NWNNENESE |
 | Education | NWWNWSWS |
-| Drift | NSWNWWNE |
+| Drift | NWSNWWNE |
 | Return | WNWNEEEESWSNWN |
 
 The second crossing opens **The third child** on the night lift and gives you an extra lane for future removal jobs. Finish all six. Giving Avice one room earns the Long candle and two more pins. Giving her the street earns a Door in the pocket and a shortcut both ways between managed properties and the Crooked End. Complete **The third child** and introduce the two Avices at the stair to keep both benefits.
