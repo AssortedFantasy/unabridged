@@ -28,6 +28,9 @@ export const sectors={
   sun:'Gate market',jade:'Dyers',rim:'Land ships',bone:'Ivory trade',under:'Lamp oil'
 }
 export const fleetItems={
+ fleetRelease:{name:'Signed release',desc:'One of Bea’s children has taken home the original scene. A brake for the Six Wagons.',tags:'paper letter',value:4},
+ fleetBrake:{name:'Showman’s winding key',desc:'Fits the rotary cradle on the Sixpenny Rise. Bring to the boatyard.',tags:'metal brass tool',slot:'tool',traits:{craft:1,focus:1},value:14},
+ fleetMoon:{name:'Moon on a string',desc:'Bea’s tin moon, turning round in the night air.',tags:'tin metal toy',slot:'charm',traits:{sight:2,heart:1},value:18},
  fleetPass:{name:'Coach chit',desc:'One place on any established coach route. Redeem it in the carrier’s office at the starting stop.',tags:'paper pass',value:4},
  fleetPlate:{name:'Common carrier’s plate',desc:'Wear while dispatching to save one loading coin on each commercial departure.',slot:'charm',traits:{speech:1,haul:1},tags:'metal brass badge',value:14},
  fleetCap:{name:'Tarred driving cap',desc:'A broad visor of thin ash under two layers of tarred flax. Cut to keep spray out of your eyes.',slot:'head',traits:{sight:1,rain:2},tags:'cloth waterproof',value:12},

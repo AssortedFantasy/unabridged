@@ -51,6 +51,13 @@ export function yard(c,add){
       f.deck.shift();c.give(id,n);c.log('The chandlery exchanges one bulk lot for '+n+' × '+c.item(id).name+'.')
     })
   }
+  if(!f.cradle&&(c.state.bag.fleetBrake||c.done('fleet:river')||f.stretch)){
+    const free=c.state.bag.fleetBrake||c.done('fleet:river')
+    add('cradle','Install a rotary cradle'+(free?'':' · 12 slips'),{group:'Landing',disabled:!free&&f.purse<12?'Short of slips.':'',hint:'Roll the bow lot to the stern instantly. Free with a showman’s key or a completed inland boat leg.'},()=>{
+      if(!free)f.purse-=12
+      f.cradle=true;c.log('Sedge turns the handle twice. Each time an old mattress rolls from one end of the hold to the other. The drum can do it too.')
+    })
+  }
   if(!f.piston&&c.state.bag.fenWax)add('wax','Seal the steam pumps with rush wax',{cost:{fenWax:1},group:'Landing',hint:'Candle Fen wax replaces the full pump upgrade.'},()=>{
     f.piston=true;c.log('Sedge works the green wax into the piston packing. The old pumps take pressure again. One hour per fill.')
   })

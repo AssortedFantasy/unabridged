@@ -18,7 +18,9 @@ A load buys local goods, and a sale offers whatever is at the bow. Playback chec
 
 ## Connections
 
-Bring **Candle rush wax** from [Candle Fen](fen.md) for the steam pumps. Two reed tow from the washing stage or one tram silk from [the Ninth Daughter Mill](silk.md) rigs the winding cables. Spend a wind flag to twin every lock. Under Accounts, unpack processed lots such as iron, meal, cable and tow for use elsewhere.
+Bring **Candle rush wax** from [Candle Fen](fen.md) for the steam pumps. Two reed tow from the washing stage or one tram silk from [the Ninth Daughter Mill](silk.md) rigs the winding cables. Spend a wind flag to twin every lock. Three different posters from Bea’s Six Wagons in [the carrier office](fleet.md) earn a Showman’s winding key. The key or an inland boat leg installs a free rotary cradle under Accounts. You can also buy one for 12 slips after lengthening the boat. Rolling the bow lot aft keeps the others in order and works on a drum.
+
+Under Accounts, unpack processed lots such as iron, meal, cable and tow for use elsewhere.
 
 ## Spoilers
 

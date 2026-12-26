@@ -8,7 +8,7 @@ import {diveNote,deepScene,deep,echo,mute} from './canal/deep.mjs'
 import {tests} from './canal/tests.mjs'
 const none=()=>[false,false,false,false]
 export default {
-  id:'canal',needs:['fen'],title:'The Sixpenny Rise',
+  id:'canal',needs:['fen','fleet'],title:'The Sixpenny Rise',
   guide:{at:'spire',text:'Take a narrowboat round a ring of working mills. Teach the locks your trade and listen for a voice below the keel.'},
   places:{
     canalBasin:{name:'The Sixpenny Rise',links:['spire'],desc:c=>towns[c.f.port]+'. '+wharves[c.f.port]}

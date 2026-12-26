@@ -55,6 +55,7 @@ export function helm(c,add,echo){
   if(g&&bids[p][g])order('sell','Sell '+goods[g]+' · '+rate(f,g)+' slips','Land the first lot.')
   order('load','Load '+goods[r]+' · '+cost[p]+' slip'+(cost[p]>1?'s':''),'Add to the bow. '+ends(f).filter(i=>mills[i][r]).map(i=>lifts[i]+' makes '+goods[mills[i][r]]+'.').join(' '))
   if(f.deck.length>1)order('turn','Wind the boat round','Reverse the order of all lots.')
+  if(f.deck.length>1&&f.cradle)order('rotate','Roll the bow lot aft','Move the first lot to the end, keeping all the others in order.')
   if(g&&!bids[p][g])order('dump','Salvage '+goods[g]+' · 1 slip','Sell the bow lot for scrap.')
   menu(f,add,'rates','Rates and lock map','Where to take your cargo. How water works.')
   menu(f,add,'yard','Accounts and boatyard','Earn slips, withdraw coin, import materials, improve the boat and locks.')
@@ -67,7 +68,7 @@ function save(c){
   f.record=0;f.draft=[]
 }
 export function organScene(f){
-  if(f.record)return 'Recording ordinary lock, pump and derrick orders only. Corrections to the strip leave the real boat alone.\n'+(f.draft.join(' · ')||'Blank.')
+  if(f.record)return 'Recording ordinary lock, pump and derrick orders only. Corrections to the strip leave the real boat alone.\n'+(f.draft.map(k=>({load:'load',pump:'pump',sell:'sell',turn:'wind',rotate:'roll',dump:'scrap'}[k]||'ABCD'[k[1]]+(k[0]==='m'?' mill':' pass'))).join(' · ')||'Blank.')
   const score=f.scores[f.which]
   if(!score.length)return 'Record a trip as you play it. A load takes local goods and a sale always offers the bow lot. Start at the same port, with enough water. Include a pump stroke to repeat a thirsty trip.'
   const {next,trace,net,hours,disabled}=trial(f,score)

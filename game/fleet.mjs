@@ -4,6 +4,9 @@
 // common / crown / house. fleetPass is an actual coach chit. Read freight
 // shed stock from c.state.flags.fleet?.yards?.[place]?.stock?.[item].
 // Only exchange/local's explicit order interface may move wholesale stock.
+// fleet:carousel first show, :tour three towns, :fair family reunion.
+// The Six Wagons occupy f.fair.at and ride exactly one scheduled leg per hitch.
+import {fair,fairActions,fairScene,fairNote} from './fleet/fair.mjs'
 import {boardText,boardActions} from './fleet/connections.mjs'
 import {sorting,expressActions,expressScene,countOpen,expressNote} from './fleet/sorting.mjs'
 import {footPost} from './fleet/hand.mjs'
@@ -22,6 +25,7 @@ import {fleetItems} from './fleet/land.mjs'
 import {tests} from './fleet/tests.mjs'
 
 const views={
+  fair:[fairActions,fairScene],fairRoad:[fairActions,fairScene],fairCast:[fairActions,fairScene],
   board:[boardActions,boardText],express:[expressActions,expressScene],sort:[expressActions,expressScene],
   accounts:[accounts,accountText],staff:[staff,staffScene],person:[staff,staffScene],
   committee:[hall,hallText],excise:[risk,riskText],underwrite:[suretyActions,suretyScene],
@@ -61,6 +65,7 @@ function top(c,add){
    ['claim','A short hundred',mission(c)],
    ['board','Departure board','Check incoming and outgoing connections for the next three legs.'],
    ['express','Express bags · '+countOpen(f)+' in progress','Time a relay across several services.'],
+   ['fair','Bea Parr’s Six Wagons',fairNote(c)||'Take a mechanical fair from town to town.'],
    ['committee','Road committee','Incorporation, working equipment and complaints.']
  ].entries())menu(c,add,k,label,k,hint,i<4?'Operations':i<8?'Routes and staff':'Appointments',()=>{f.assign=false})
  add('manual','Read the carrier’s handbook',{group:'Dispatch',hours:0},()=>{
@@ -85,7 +90,7 @@ export default {
  items:fleetItems,
  places:{fleetHouse:{name:'Carrier’s office',links:[],desc:banner}},
  init:()=>({
-   started:false,title:'',page:'home',site:'quay',offset:0,area:0,pick:0,draft:null,revise:-1,chosen:0,person:0,part:0,assign:false,
+   fair:fair(),started:false,title:'',page:'home',site:'quay',offset:0,area:0,pick:0,draft:null,revise:-1,chosen:0,person:0,part:0,assign:false,
    client:0,returnTo:'clients',category:-1,article:'bread',storePage:'stock',end:'market',logs:[],notices:true,
    yards:{quay:warehouse(1),market:warehouse(1),green:warehouse(1)},fleet:[vehicle(0,0,'quay',0)],staff:newStaff(),roads:{},
    cash:7,earned:0,spent:0,damage:0,losses:0,claims:0,claimValue:0,tolls:0,wages:0,lastLoss:null,relays:0,units:0,
@@ -142,6 +147,7 @@ export default {
    const f=c.f
    if(!f.started)return
    return [
+     fairNote(c),
      busy(f).length?busy(f).length+' lines active, next movement '+date(due(c))+'.':'',
      expressNote(c),
      f.under.bond?.loss?'Decide an insurance claim.':'',

@@ -261,6 +261,13 @@ function payClaim(c,v,h){
  log(f,v,h,'Indemnity '+amount+' coin')
  return amount
 }
+// Stops on the first arrival even if the line is authorised for many circuits.
+function fairArrival(c,v,l){
+  const r=c.f.fair
+  if(r.hook!==v.id||r.at!==l.from)return ''
+  r.hook=-1;r.at=l.to;r.rail++;r.night=false
+  return ' · Six Wagons unloaded'
+}
 function unload(c,v,h){
  const f=c.f,t=v.load,l=t.order,n=t.units,r=driver(f,v)
  const sink=f.yards[l.to]??=warehouse(0)
@@ -300,7 +307,9 @@ function unload(c,v,h){
      text='Landed '+n+' '+c.item(l.item).name+(l.sell==='local'?'':' · held at depot')
    }
  }else if(l.mode==='own')income=0
+ text+=fairArrival(c,v,l)
  if(l.mode==='post'){
+    if(n&&f.fair.posters[l.to]){income++;text+=' · show premium'}
     f.riders+=n;if(t.mail){f.mail++;sink.post++}
     if(!f.routes.some(z=>z.from===l.from&&z.to===l.to))f.routes.push({from:l.from,to:l.to,path:l.path})
     if(c.mark('post','Opened the first post-coach route'))c.log('A passenger taps the roof with a stick. No one knows whether this means stop or go on. By general agreement the coach goes on.')

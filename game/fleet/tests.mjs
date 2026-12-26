@@ -18,7 +18,14 @@ const testimony=p('claim case home exit @market @green @woods desk claim hear ex
 const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun home claim')
 const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
 const transfer=[start,lowBudget,bill,postStop,newCar(1,0).slice(1),p('dest togreen modeown goods qty2 back guard save home fleet car0 dest tomarket modeown goods qty2 back guard save send1 untilNext home fleet car1 edit0 times'),lay,p('back save send1 dayRun')]
+const arrange=row=>[...row].map(x=>'fleet:fairAdd'+x)
+const walk=s=>s.split(' ').map(k=>p('fairRoad fairGo'+k+' desk fair'))
+const family=(row,mode)=>[p('fairReset'),arrange(row),p('fairShow fairCast fair'+mode+' fair')]
+const vans=[start,p('fair fairJoin'),arrange('ABDMKW'),p('fairShow')]
+const reunion=[vans,walk('free'),family('WDMKAB','Rewrite'),walk('quay market pass ruin'),family('WMKADM','Retire'),walk('pass market green woods fen'),family('AADKMB','Rewrite'),walk('woods green market quay'),p('fairCast fairNight fairReset'),arrange('KDWMAB'),p('fairFinal')]
 export const tests=[
+ {name:'six wagons home',steps:reunion,check:c=>c.done('fleet:fair')&&c.done('fleet:tour')&&c.has('fleetMoon')&&c.has('fleetRelease')},
+ {name:'a trailer for Jenny',steps:[vans,p('fairRoad fairTow0'),first,p('send2 dayRun')],check:c=>c.f.fair.at==='market'&&c.f.fair.hook===-1&&c.f.fair.rail===1&&c.f.logs.some(t=>t.includes('show premium'))},
  ...['dayRun','untilNext untilNext'].map(route=>({
     name:'A returned reserve funds the afternoon coach · '+route,steps:[reserve,p(route)],
     check:c=>c.f.cash===25&&c.f.fleet[0].load?.sent===35&&c.f.logs[1].startsWith('D2 09h · Insured load through')

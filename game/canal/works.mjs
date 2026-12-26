@@ -38,7 +38,7 @@ export const maxHead=f=>f.tank?7:4
 export const maxLoad=f=>f.stretch?5:3
 export const ends=f=>[f.port,(f.port+3)%4]
 const money=n=>n+' slip'+(n===1?'':'s')
-export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
+export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),rotate:'Roll bow to stern',turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
 export function gate(f,i) {
   const rising=f.port===up[i]
   const target=rising?down[i]:up[i]
@@ -66,6 +66,11 @@ export function step(f,k) {
     f.purse+=value;f.repeat=f.last===g?Math.min(2,f.repeat+1):1;f.last=g
     f.sold[p]=true;f.deck.shift()
     return {hours:0,text:'The buyer clips your card for '+money(value)+'. Off comes the '+goods[g]+'.'}
+  }
+  if(k==='rotate'){
+    if(!f.cradle||f.deck.length<2)return block('Need a rotary cradle and two lots.')
+    f.deck.push(f.deck.shift())
+    return {hours:0,text:'The cradle carries the bow lot overhead and sets it down astern. '+loads(f)+'.'}
   }
   if(k==='turn'){
     if(f.deck.length<2)return block('Needs two or more lots.')

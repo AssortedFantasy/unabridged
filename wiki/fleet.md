@@ -54,7 +54,24 @@ Use **Survey each link** on a draft. It estimates the risk to this load, includi
 - Check **Excise and losses** within 72 hours of the most recent road loss. Follow the wheel for a spare and waybill, or wait for the vehicle to finish the leg to reclaim missing goods. Repay the indemnity and collect from the freight shed where the incident happened. Spoiled goods are lost.
 - **Write insurance** lets you back someone else's cargo. The reserve stays locked until settlement. If the cargo gets through, you can spend the returned reserve and premium on departures from that same hour, even while away. A claim keeps the reserve locked until you rule on it.
 
+## Bea Parr’s Six Wagons
+
+Take on a mechanical fair at any carrier office for free. Append up to six scenes in left to right order. Groups enter one after another from the tail of the arrow. Each takes the first scene matching the next letter on its list, flips that scene to the other side and walks on. Even partial matches flip. The preview shows the positions used and the row each group leaves behind. Each performance begins with your opening row.
+
+Open the lane for three hours. A partial show or repeat pays up to three company coin. Completing every request the first time pays six plus one per group, wins a poster and permanently adds a coin to occupied post arrivals at this stop. **The faces in the wagons** follows the people who posed for Bea.
+
+Walk the vans to an adjacent station or hitch them to a vehicle before loading and authorise a departure as usual. They unfold at its **first scheduled stop**. You're free to go separately. A brake after two trailer legs keeps one wagon from flipping. A third leg lets you swap entrances. A profitable three-turn drum at [the Sixpenny Rise](canal.md) unlocks the brake early and a completed lifeline unlocks swapped entrances.
+
+Three different posters earn a **Showman’s winding key**. Take it to the Rise for a free rotary cradle. Completing an inland boat leg also qualifies.
+
 ## Spoilers
+
+### Family night
+
+Use the original entrances and no brake. At Orr Ferry try ABDMKW. At Lorn use WDMKAB, at Candle Fen AADKMB and at Saint Orra’s Keep WMKADM. Meet each child at their home show with a local poster. You can give them the original, earning a signed release that unlocks the brake, or help rework it for two company coin, free at Craft 3. Choices are permanent.
+
+Bring the fair to Orr Ferry or Twelve Towers with all three answers. Call the family and arrange KDWMAB. The last show changes with the answers, earns twelve company coin and awards the Moon on a string.
+
 
 ### A short hundred
 
