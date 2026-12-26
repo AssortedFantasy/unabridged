@@ -11,14 +11,14 @@ const sites={
 }
 export const places=Object.fromEntries(Object.entries(sites).map(([id,[name,desc]])=>['winter'+id,{name,desc,links:[]}]))
 const graph=[
-  ['Camp','Yard',2,'The broken bows of the ship dwindle to the size of a bird’s beak as you pass the first arch of bone.'],
-  ['Camp','Garden',2,'You walk in a straight line from the smell of cabbage to the smell of flowers.'],
-  ['Yard','Gulf',3,'Water springs up in the hollows left by your feet.'],
+  ['Camp','Yard',2,'Between the broken bows and the first arch of bone you cross a long strip of ice swept clean of snow. Under it you can see all the plates that fell off the rack.'],
+  ['Camp','Garden',2,'Halfway along the trail the smell of flowers and the smell of boiled cabbage are equally strong.'],
+  ['Yard','Gulf',3,'Water springs up in the hollows left by your feet. You lengthen your stride. The little fountains keep pace.'],
   ['Garden','Tooth',3,'A few last trailing roots stick out through the snow almost to the crest of the ridge.'],
   ['Garden','Tower',4,'Every hundred paces there is a stone seat where you can turn your back to the wind and get your breath.'],
   ['Tooth','Sill',3,'The horizon splits. The lower of the two runs very close under your feet.'],
   ['Sill','Tower',2,'The weight of the tower has pressed a ring a little way into the forest floor.'],
-  ['Sill','Gulf',4,'You step round a patch of ice with a face in it. Then another and another. At the water’s edge you are going sideways on your toes.'],
+  ['Sill','Gulf',4,'You step round a patch of ice with a face in it. Then another and another. For the last quarter mile you go sideways on your toes.'],
   ['Yard','Tooth',3,'With a good rope across the cut you are able to haul the whole sledge up on its side.','cross'],
   ['Tower','Camp',1,'The lamp catches you up. You land with a bump and spend some time rubbing your eyes.','beam'],
   ['Gulf','Camp',1,'A little sled ferry runs up and down the old channel, drawn by a sail the size of a bedsheet.','lane'],
@@ -56,7 +56,7 @@ export function unload(c,panic=false) {
   if(panic){
     const s=f.stashes[c.at]??={}
     for(const [k,n] of Object.entries(f.bag))s[k]=(s[k]||0)+n
-    c.log('You tag the load and leave it on the ice. Following the long thin rescue line that runs back to the ship takes most of a watch.')
+    c.log('You mark the spot with a wooden tag and leave the load on the ice. The rescue line has a knot every hundred yards. For most of a watch you count them through your mittens. Your hand closes on a warm knot. The next one is inside the ship.')
   }else{
     for(const [k,n] of Object.entries(f.bag))f[k]+=n
     if(f.tank)addHeat(f,f.warmth)
@@ -149,7 +149,7 @@ function trail(c,add){
     for(const [k,n] of Object.entries(f.bag))s[k]=(s[k]||0)+n
     f.bag={};c.log('You mark the cache with a wooden tag.')
   })
-  add('rope','Follow the rescue line home',{group,hours:5,hint:'Leave the load here. No warmth required.'},()=>unload(c,true))
+  add('rope','Follow the rescue line home',{group,hours:5,hint:'No warmth required. Leave the load here for a later trip. The watch clock keeps running.'},()=>unload(c,true))
 }
 function yard(c,add) {
   const f=c.f

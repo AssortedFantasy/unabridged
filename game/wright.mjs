@@ -40,9 +40,9 @@ const desktop=c=>c.at==='wrBench'||c.at==='wrWheel'
 const shown=c=>desktop(c)||c.f.openAt===c.at
 function clerk(c,add){
   const f=c.f
-  add('join','Take a joint in the bench',{hours:0,hint:'Free. Includes plans, three wood and a travelling kit. The kit adds a folding action wherever you go.'},()=>{
+  add('join','Take a joint in the bench',{hours:0,hint:'Free. Includes plans, three wood and a travelling kit you can open anywhere.'},()=>{
     f.joined=true;f.rig=standard(c,0);f.rove=true;c.give('wood',3)
-    c.log('“Pay your share of the light by sitting near the window,” says the woman. “People call me Sawney. You can call me that, too.”\n\nShe pegs a drawing to the bench and puts three sticks of wood beside it. “Iva wants her sister’s dinner lifted up one storey. Put those together, take it out on the green and look for her in your order book. Or make up something of your own.”')
+    c.log('“Pay your share of the light by sitting near the window,” says the woman. “People call me Sawney. You can call me that, too.”\n\nShe pegs a drawing to the bench. “Iva wants her sister’s dinner lifted up one storey. Quietly. Last time they tried it, five heads came out of five windows.”\n\nShe lays three sticks of wood on the drawing. “Put those together, take it out on the green and look for Iva in your order book. Or make up something of your own.”')
     c.log('You can open the travelling kit anywhere. Stow it at the bench if you want to hide the action. Returning here always opens it.')
   })
 }
@@ -51,14 +51,14 @@ function desk(c,add){
   function a(id,label,hint,group='Open Bench'){add(id,label,{hours:0,group,hint},()=>open(c,id,'You open the '+label.toLowerCase()+'.'))}
   a('board','Drawing board','Change parts, test a motion or assemble the current plan.')
   a('patterns','Pattern book','Ten complete machines to alter or build.')
-  a('requests','Order book · '+served(f)+'/10 fitted','Choose a human problem and pin it beside your plan.')
+  a('requests','Order book · '+served(f)+'/10 fitted','Pin a customer’s letter to check the readings as you draw.')
   a('rack','Travelling rack · '+f.pack.length+'/4','Change machines, adjust the stroke, copy or dismantle.')
-  a('gear','Personal gear','Convert mechanisms into gear. Read and recover mounted work.')
+  a('gear','Personal gear','Fit a machine to wear, check its bonuses or put it back on the rack.')
   a('site','Local installations · '+list(f,c.at).length,'Commission a machine, use local services and manage all your works.')
-  a('method','Sawyer’s notes','Read the instructions.','Shop notes')
+  a('method','Sawyer’s notes','Read the wheel, trace a slipping drive or quiet a noisy machine.','Shop notes')
   a('bin','Cut parts box','Recover stock or use a shaped part.','Shop notes')
   if(r){
-    a('install','Installation sheet','Set up '+title(r)+' permanently here. Recover it later.','In hand')
+    a('install','Installation sheet','Leave '+title(r)+' working here. You can recover it on a later visit.','In hand')
     a('field','Hand test','Put '+title(r)+' to immediate use.','In hand')
   }
   if(c.at==='wrWheel')a('mill','Tail wheel file','Find out what happened in the clacking room.','Tail wheel')
@@ -115,7 +115,7 @@ export default {
     }
     if(f.page==='field')return title(active(f))+' · '+details(prove(active(f)))
     const r=active(f),job=clients.find(j=>j.at===c.at&&!f.done[j.id]?.pair)
-    return 'On paper: '+title(f.rig)+'. In hand: '+(r?title(r)+' · '+badge(prove(r)):'none')+'. '+(job?'Order book here: '+job.name+'. ':'')+(!f.built?'Try Assemble on the drawing board. The first drawing matches Iva’s letter.':'')
+    return 'On paper: '+title(f.rig)+'. In hand: '+(r?title(r)+' · '+badge(prove(r)):'none')+'. '+(job?'Order book here: '+job.name+'. ':'')+(!f.built?'Choose Assemble on the drawing board. The Wharf tackle in the pattern book fits Iva’s order as drawn.':'')
   },
   actions(c,add){
     const f=c.f

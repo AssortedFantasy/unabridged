@@ -28,7 +28,9 @@ export const tests=[
   {name:'the right antler holds both birthdays',steps:[start,season,path('oren climb0 pair lift1')],check:c=>Object.is(c.f.climb.history[0].shift,0)&&c.f.climb.shift===0},
   {name:'the throne of two gifts',steps:[start,path('house kin1 oath back'),turn(0,3),path('house kin5 heir retire house kin5 twin1')],check:c=>c.done('crown:paired')&&c.f.bearer===1},
   {name:'a wedding at sunrise',steps:[fast,path('embassy birth0 peace1 peace2 dawn')],check:c=>c.done('crown:vows')&&c.done('crown:union')&&c.has('crownFang')&&c.has('crownBoots')&&c.has('crownSun')},
-  {name:'light the hearths',steps:[three,path('embassy offer0 bind5 warhorn'),turn(0,0),turn(0,0),turn(0,0),turn(0,0),turn(0,0),path('embassy light')],check:c=>c.done('crown:little')&&!c.has('crownFang')},
+  {name:'light the hearths',steps:[three,path('embassy offer0 bind5 warhorn'),turn(0,0),turn(0,0),turn(0,0),turn(0,0),turn(0,0),path('embassy light back @crownPort commons @crownHall @crownGold charge @crownHall @crownSpurs charge @crownHall'),
+    turn(0,1),path('@crownSpurs wall @crownHall embassy refuge0 refuge1 refuge2 peace0 peace1 peace2 dawn')],
+    check:c=>c.done('crown:little')&&!c.has('crownFang')&&c.done('crown:morning')&&c.f.war.relief.length===3},
   {name:'the sovereign in the glass',steps:[adopt('ancestors'),turn(1,1),turn(1,1),path('house tombs tomb2 regent')],check:c=>c.f.ghost===2&&c.f.king===3},
   {name:'child under the will',steps:[adopt('testament'),path('house kin5 minor back'),turn(1,1),turn(1,1),turn(0,2)],check:c=>c.f.king===5&&c.f.fiefs.every(q=>!q.rebel)},
   {name:'vote of the fiefs',steps:[adopt('electors'),path('house kin1 heir back @crownGold vote @crownHall @crownSpurs vote @crownHall'),turn(2,1),path('@crownPort vote @crownHall house kin1 retire'),turn(1,2)],check:c=>c.f.elected&&c.f.orders===3&&c.f.king===1},
@@ -37,6 +39,7 @@ export const tests=[
   {name:'the missing week',steps:[all,path('week catch down')],check:c=>c.done('crown:week')&&c.has('crownWeek')&&c.done('crown:home')&&c.f.mem.length===4},
   {name:'separate generations',steps:[start,turn(1,1),turn(1,1)],check:c=>c.f.king===3&&c.f.kin[1].age===70&&c.f.kin[0].age===19&&c.done('crown:succession')},
   {name:'the rightful heir',steps:[start,path('house kin1 heir retire'),turn(0,1),path('@crownPort pardon')],check:c=>c.f.king===1&&c.done('crown:peace')},
+  {name:'buy a truce with no orders left',steps:[start,path('house kin1 heir retire'),turn(3,3),path('trade melt melt back @crownPort buy')],check:c=>c.f.orders===0&&c.f.stock[2]===3&&!c.f.fiefs[2].rebel&&!c.done('crown:peace')},
   {name:'a whole hunt',steps:[start,season],check:c=>c.done('crown:winter')&&c.f.turn===8},
   {name:'child of the stars',steps:[start,path('house kin2'),{id:'crown:foster3',answer:'Bee'},turn(1,1)],check:c=>c.f.kin[6].name==='Bee'&&c.f.kin[6].age===18&&c.f.kin[6].second===1}
 ]

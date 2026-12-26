@@ -42,21 +42,21 @@ export function shift(c,a){
     c.log('While you finish up, Det puts the extra aside. '+cash(c,{[id]:2,coin:2})+'.')
   }else if(!r.mode&&!r.work[a.id]){
     r.work[a.id]=true;r.trust++;q.work=a.id
-    c.log(line+' One more distinct smell the creature will recognise. It will be quieter when it first senses you.')
+    c.log(line+' The little animal will know the smell of your work. Trust lowers its starting alarm by up to three.')
   }
 }
 export function lead(c){
   const {det:r,scent:q}=c.f
   if(!r.promise)return 'Check the occupied bed in the long ward.'
-  if(!r.mode)return 'Det · follow the smell to '+c.place(remembered(c.f).at).name+'. '+(q.clue?'Enter the burrow there.':'Work ordinary shifts together first to ease the fright.')
+  if(!r.mode)return 'Det · follow the smell to '+c.place(remembered(c.f).at).name+'. '+(q.clue?'Enter the burrow there.':'To quiet the animal first, try a new trade together, such as baking, fishing or gathering herbs.')
   if(!r.house)return 'Take Det back to the long ward.'
-  return r.house==='road'?'Det shares your first shift each day.':r.house==='house'?'Call on Det at the inn.':r.house==='grass'?'Find Det beneath the beeches in Hartwood.':'Det keeps supplies in the long ward.'
+  return r.house==='road'?'Det shares one shift a day. Bake, spin flax, fish, cut wood, sort ore, fire the Marriage Still, gather herbs or press oil.':r.house==='house'?'Call on Det at the inn.':r.house==='grass'?'Find Det beneath the beeches in Hartwood.':'Det keeps supplies in the long ward.'
 }
 const gait={
-  flat:['Flatten','flat',0,-3,'The ground is giving off an old smell. Warm skin against it. An old smell of giving milk.'],
+  flat:['Flatten','flat',0,-3,'You press your cheek to the ground. Milk, still warm. You can hear a swallow as loud as a bucket going down a well.'],
   step:['One step','step',1,1,'Nostrils at work. Two hands far apart on the earth.'],
   rush:['Run','run',3,3,'The ground chatters against the ends of your fingers. A smoke of lice.'],
-  call:['Call','call',1,-1,'The little bones of the ear open. In the gap is the sound you gave to someone upstairs.'],
+  call:['Call','call',1,-1,'A little ear turns towards you. The tips of the teeth disappear.'],
   sleep:['Still','still',0,0,'']
 }
 function opening(c){
@@ -112,7 +112,7 @@ function chase(c,add){
   })
   if(!d)return
   if(d.stopped||!d.gap||d.gap<=2)add('feral','Let it go through the hedge',{group,hint:'Permanent. Det goes with it to Hartwood. A living skin and a wilder life.'},()=>{
-    finish(c,'feral','grass','The white stems bend. The animal jumps and so does Det, backwards, through the torn place. You have a moment to catch the heel of one shoe. You let it go.\n\nIn the wood the first person to see them is a boy who has never walked. He says he didn’t know before that a person could get along so well on all fours.','formMare','Let a wild part of yourself get away')
+    finish(c,'feral','grass','The white stems bend. The animal jumps and so does Det, backwards, through the torn place. You have a moment to catch the heel of one shoe. You let it go.\n\n“'+q.word+'.” It comes out of the wood in your own voice. You wait one beat and give it back. Det laughs. Far up in the beeches something heavy begins to run from branch to branch.','formMare','Let a wild part of yourself get away')
   })
   if(d.stopped)return
   if(d.gap>0){
@@ -126,14 +126,14 @@ function chase(c,add){
   }else{
     if(d.alarm<=3)add('nape','Lift it by the nape',{group,hint:'Carry your fright with you. Det shares road work. Permanent.'},()=>{
       r.trust++
-      finish(c,'fawn','road','When you lift it the legs stop working at once. All the weight comes to you, including the weight of things you thought you’d be well rid of. A lane, a schoolroom, the smell of your father coming home.\n\nDet asks to carry it just as you are about to give up. You change over. Twenty steps later you change again. You walk quite a long way like that.','formFright','Shared the weight of the first fright')
+      finish(c,'fawn','road','When you lift it the legs stop working at once. All its weight comes to you. The weight of the blanket you used to pull over your head. The weight of the foot on the stair.\n\n“'+q.word+'.” Det has both hands out. You pass the little body over. Twenty steps later you say it yourself. You walk quite a long way like that.','formFright','Shared the weight of the first fright')
     })
     if(d.alarm>3)add('nurse','Give the animal a finger',{group,hint:'Lose up to 5 health. Help Det keep the bell in the ward. Permanent.'},()=>{
       c.hurt(q.gift.bite?0:5)
       finish(c,'fed','clinic','It bites down hard. You may have cried out. As you feel Det’s arms go round you, you begin to remember a very long time with a tooth growing in your jaw and no way to tell anyone where it hurt.\n\nWhen Marta comes in to see what all the fuss is, Det asks quietly how much a bed costs. “If I take a job here will you let me bring the little one in with me? It’s good at finding the pain.”','formTooth','Put a biter to work in the long ward')
     })
     if(!d.rushes||q.gift.shed||c.job==='hand')add('skin','Let it climb inside you',{group,hint:'You feel what it feels. Det settles above the inn. Permanent.'},()=>{
-      finish(c,'skin','house','You open your mouth. The little one recognises it. There is such haste to get inside you it almost puts out one of your eyes.\n\nWhen it is over Det tucks your shirt back in and says “You’re going to need a place. I thought that room over the inn if it wasn’t taken.” You nod and it nods with you, hard enough to make your head ring.','formGlove','Let an animal wear you')
+      finish(c,'skin','house','You open your mouth. The little one recognises it. There is such haste to get inside you it almost puts out one of your eyes.\n\nDet tucks your shirt back in. “I’m taking that room over the inn. If I put a blanket under the bed, do you suppose you’d both come and stay?” You nod. One beat later something inside you nods hard enough to make your head ring.','formGlove','Let an animal wear you')
     })
     add('return','Give it more room',{group,hours:0,hint:'Try another approach before parting.'},()=>{q.chase=null;c.log('You slide backwards on the deep fur. Slowly the little body relaxes.')})
   }
@@ -161,7 +161,7 @@ function nurse(c,add){
   if(!r.talk){
     add('wake','Draw the curtain',{hint:'Speak to the other patient. No changes to your body.'},()=>{
       r.talk=1;c.mark('wake','Found another patient in your bed')
-      c.log('The face on the pillow is yours. The patient mouths your name. '+c.name+'. Your lids are swollen, your lips raw. There is a little bell on a table just out of reach. You put the cord in the hand lying open on the sheet.\n\n“Det,” says the patient. “She said it stood for detached and then she went off to find the doctor. I’m not waiting for him. If he comes in here I shall get up and walk right past him.”\n\n'+touch[f.kind]+' '+p.touch)
+      c.log('The face on the pillow is yours. The patient mouths your name. '+c.name+'. You put a finger to your lips. The raw place is on the other mouth. There is a bell on a table just out of reach. You put the cord in the hand lying open on the sheet.\n\n“Det,” says the patient. “She said it stood for detached and then she went off to find the doctor. I’m not waiting for him. If he comes in here I shall get up and walk right past him.”\n\n'+touch[f.kind]+' '+p.touch)
     })
     return
   }

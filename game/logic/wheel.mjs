@@ -34,7 +34,7 @@ export const groups={
     lit:['lamp on','Private memory. Off at the start, changed by rule endings.'],
     error:['last action failed','Includes a bump, wrong tool, empty dock or exhausted spring.'],
     heard:['heard a bell','Someone rang last beat, including you.'],
-    ready:['spring wound','Can leap or use the spring punch. Rewinds after two other beats.'],
+    ready:['spring wound','Can leap or use the spring punch. Rewinds after two other beats, or one with the short-return spring.'],
     first:['first beat','Only at the start of the run.'],
     odd:['odd beat','Beats 1, 3, 5 …'],
     third:['third beat','Beats 3, 6, 9 …'],

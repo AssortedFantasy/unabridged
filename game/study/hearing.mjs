@@ -41,36 +41,66 @@ const district={
     line:'“My mother died in a house the survey says never stood there. I cannot argue with my own licence. I can make you look at it.”',
     town:'steppe',name:'The last fold',pledge:'Pay for a second chain and remeasure the common.',
     item:'rope',report:'A flock comes through the gap before the end peg is in. The men on the other side complain. For the first time you know which side is theirs.',
+    reply:{
+      coin:'One of the ewes has a fine blue string round her neck. “First thing I bought with my back pay,” says a woman on your side of the gap. She whistles to an ancient grey dog. “Go on after her, there’s a good lad.”',
+      beds:'A shepherd pulls up his shirt to show the scar that will get him a place for winter. “Now have a look at the size of the bed I’d need.” He whistles up four dogs.',
+      repair:'Bren has an order for twelve fleeces to pack the joints of the new landing. The address for delivery is his mother’s house. He asks to keep the wrapper.'
+    },
     object:'stClay',deeds:['atlas:finish','deep:atlas']
   },
   law:{
     line:'“They say an act under colour of authority is a better kind of lie. Half the papers in my office are of that colour.”',
     town:'free',name:'The reading room',pledge:'Send a press proof outside the college.',
     item:'ink',report:'The printer has taken a slip of paper from the drawer. She holds it up to the window to check the light and finds a name on the other side.',
+    reply:{
+      coin:'“My father. They’re paying me to print the forms I have to fill in to get his wages.” She holds the slip to the light again. “I ought to do a good job of it.”',
+      beds:'It belongs to the woman who took her into the ward as a baby. The printer has a bed ticket for her. On the back, in beautiful close-set type, are directions to her own front door.',
+      repair:'She sets the name in capitals for a notice of the first sailing. The old ferryman has agreed to come out of retirement if he can have the afternoon boat.'
+    },
     object:'stPounce',deeds:['library:editor','press:record','loop:witness']
   },
   ward:{
     line:'“There were twenty-seven households in the room. If there were only twenty beds you can put the difference on my account.”',
     town:'orchard',name:'The unnumbered bed',pledge:'Put a spare quilt by the ward door.',
     item:'cloth',report:'An old carer shows you the marks on the doorpost. The numbered beds were on wheels. The children’s beds were fixed to the floor.',
+    reply:{
+      coin:'He has brought his first pay packet back here unopened. The joiner wants half of it to take the bedsteads up. He wants the other half to put wheels on.',
+      beds:'At the far end of the room a carpenter is taking the legs off a high cot. The girl whose scar got her the bed back is six feet tall.',
+      repair:'For the first time in years the carer can get home by boat. He’s taking a cot down to the landing in pieces. His daughter is due any day.'
+    },
     object:'stLinen',deeds:['kin:families','library:hospice','core:home']
   },
   tide:{
     line:'“Water came in by the old lock. The landing failed five minutes later. My father waited in the boat. He was paid by the hour.”',
     town:'quay',name:'The mooring',pledge:'Send bread down to the night boat.',
     item:'bread',report:'Along the wharf an apprentice walks the rope through his hands. He keeps one eye on the sky, exactly as Cam showed you.',
+    reply:{
+      coin:'The paymaster allows Cam’s father three hours for the rescue. The apprentice shows him the knot in the rope that marks high water. Very slowly the paymaster makes the three into an eight.',
+      beds:'He puts a loop in the line at the height of a seated man’s shoulders. The night boat has a new duty, carrying people who can’t climb a ladder up to their winter beds.',
+      repair:'The first boat comes in hard enough to make you wince. He gets a turn round a new stone post and checks her with a foot to spare. Cam applauds by knocking his iron cuff against the rail.'
+    },
     object:'stMud',deeds:['reef:city','deep:river','fen:compact']
   },
   assay:{
     line:'“My brother’s initials are on the end of the broken bolt. A strike of the hammer meant he had weighed it. They told the families it meant he had sworn to its strength.”',
     town:'brass',name:'A bed in the iron row',pledge:'Replace a cracked rail at the counting house.',
     item:'iron',report:'Hale takes the stamp out of his coat pocket. From here the upright looks like a man trying to get his head above water.',
+    reply:{
+      coin:'His brother’s widow has received a summons to court to claim the arrears. She has asked Hale to go with her and leave the stamp at home.',
+      beds:'He has the contract for the winter bedsteads. Every bar bears the weight in pounds, the initials of the tester and the words TRY IT YOURSELF.',
+      repair:'Two bolts from the new landing lie in a vice. Hale has been asked to swear to their strength. He offers to break one and let the court watch.'
+    },
     object:'stScale',deeds:['logic:charter','vault:union','logic:champion']
   },
   star:{
     line:'“The date of death makes a difference to the wages. There was a payment at noon. Most of the survivors remember seeing the sun go dark first.”',
     town:'clock',name:'Two entries for a girl',pledge:'Keep the lamp lit through a second reading.',
     item:'oil',report:'Ilse finds her two dates on a slate above the operator’s desk. The earlier one has been rubbed out. She asks for a cloth and begins work on the second.',
+    reply:{
+      coin:'The operator puts two envelopes on the counter. Ilse weighs them in her hands. “Well, whichever of us it was that worked the night shift, they owe her another penny.”',
+      beds:'“One of you can have a bed,” says the operator. “Which one shall I put down?” Ilse has rubbed a hole clean through the cloth.',
+      repair:'In the space below her name she chalks up the next train with a connection to the river stair. A porter comes over to ask if the line is really open all the way home.'
+    },
     object:'stSoot',deeds:['loop:returned','words:graduate','after:raised']
   }
 }
@@ -186,11 +216,10 @@ export function legacy(c,add){
   const key=ids.find(k=>district[k].town===c.at)
   if(key&&!f.towns[key]){
     const town=district[key]
-    add('copy'+key,'Present the return · '+town.name,{group:'Western return',hint:'Enter the local response. Earn two reagents and the support of the office.'},()=>{
+    add('copy'+key,'Present the return · '+town.name,{group:'Western return',hint:'Hear the local response. Receive two reagents, one amber and access to the daily allowance here.'},()=>{
       f.towns[key]=true
       c.give(town.object,2);c.give('stAmber')
-      const benefit={coin:'A row of petitioners has formed under the clock.',beds:'Outside the ward a woman is tacking a blanket over a broken window.',repair:'The youngest children have learned to swim in the lee of the new steps.'}
-      c.log(town.report+' '+benefit[share])
+      c.log(town.report+'\n\n'+town.reply[share])
       if(count(f.towns)===6){
         c.mark('circulation','Traced the scattered survivors of the lower ward')
         c.give('stSilver',3);c.xp('heart',3)

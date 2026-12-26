@@ -110,4 +110,6 @@ Marry Kit to Una. Bind Olve to Pell and Fia to Bela by sword oaths. Blow the hor
 | 4 | Walking House and Sun Fleet | Vesper twice |
 | 5 | Nobody | Vesper twice |
 
-Win in battle for the Tooth of the sun eater. Defeat still allows a ransom or a new sun. Fallen houses require resettlement before closing their embassies. At peace, choose between gifts for fulfilled promises and any eligible children. You need room in the royal family and both spouses alive for an heir.
+Win in battle for the Tooth of the sun eater. Defeat still allows a ransom or a new sun. At peace, choose between gifts for fulfilled promises and any eligible children. You need room in the royal family and both spouses alive for an heir.
+
+Even if all three keeps fall, you can settle their people and close the embassies. Reclaim any occupied or rebellious host fiefs first. The Long Valley needs six local years in Greengold, the Walking House needs a stone keep in the Spurs and the Sun Fleet accepts either charter in Merrowick. You can keep dividing the years to replenish orders and supplies.

@@ -1,8 +1,10 @@
 # Blind playtest handoff
 
-Open the local **Unabridged.html** or run `node play.mjs --slot otter --repl --changes` with your own fresh slot name. Use `look` for the full menu. [CLI basics](CLI.md) cover saving, batching and undo. Keep source and wiki solutions closed on a first attempt.
+Open the local **Unabridged.html** or run `node play.mjs --slot otter --repl --changes` with your own fresh slot name. Keep the prompt open between turns. [CLI basics](CLI.md) cover saving, batching and undo. Keep source and wiki solutions closed on a first attempt.
 
-Pick any adventure in **Guide**. The groups below divide the expansion for parallel testing. In the CLI, type `guide planet` with your chosen ID and use the displayed `walk` command. In the browser, type the ID in **Guide**. Try to form a plan from what you see. Note the first place you lose the thread or start repeating a move without thinking.
+Pick any adventure. The groups below divide the expansion for parallel testing. In the browser, type the ID in **Guide**. At the CLI prompt, replace `ball` in `guide ball --limit 1` with your chosen ID. Check **Local choices** if offered. Otherwise, follow the displayed `walk` command. Use `actions` with the same ID to find matching choices or `look` for the full menu.
+
+Try to form a plan from what you see. Note the first place you lose the thread or start repeating a move without thinking.
 
 | Group | New adventures to divide among testers |
 | --- | --- |
@@ -23,7 +25,7 @@ Pick any adventure in **Guide**. The groups below divide the expansion for paral
 ## Where play will tell us more
 
 - **Getting started.** Try Nine Shutters (`ball`) or the lamp (`djinn`) fresh from the inn. Can you predict the consequences of your first risky choice? Can you recover from a bad one?
-- **Coming back.** Leave a fire in progress (`summer`) or an inn halfway across a map (`last`). Spend a day elsewhere, save and return. Can you tell what changed and what you were trying to do?
+- **Coming back.** Leave a fire in progress (`summer`) or an inn halfway across a map (`last`). Spend a day elsewhere. Check the journal and find your way back. In the CLI, try `journal summer` or `journal last`. Compare a return in the same session with quitting and reopening the same slot. **Choices unchanged** describes the menu alone. Can you tell what happened while you were away and what you were trying to do?
 - **Crossovers.** Use **Guide → From your travels** or `guide + --full`. Follow one lead into an older adventure and bring something back. Does it change how you play? Try it in the other order.
 - **Crowded saves.** On a narrow screen, resume an old save with many active stories. Find a local action, read the journal, then retrace your route. Flag hidden choices, lost reading position and long stretches of unrelated text.
 

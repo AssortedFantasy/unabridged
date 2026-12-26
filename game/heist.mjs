@@ -263,7 +263,7 @@ function inside(c,add) {
     r.hidden=true
     c.log('The smoke makes two men out of one and none out of two. A sergeant calls off the search to take a count.')
   },{cost:{oil:1}})
-  step('flee','Cut away the sack and run','Free escape, lose this haul.',()=>{
+  step('flee','Cut away the sack and run','Escape now. Lose the sack. The alarm still counts.',()=>{
     r.bag=[]
     c.log('A knife through the strap. You let the watch follow the sack downhill.')
     leave(c)
@@ -402,7 +402,7 @@ export default {
     if(c.at==='heistHouse'){
       const p=r.room
       return [
-        'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. Finish there and add 2. At 6 lose the sack, 3 health and up to 3 coin. Bluffs left '+r.cover+'.'+(c.state.flags.wanted?.active?' Leave above '+(r.initial??f.heat)+' alarm and face a writ.':''),
+        'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. '+(r.cover?'A sighting spends 1 bluff ('+r.cover+' left).':'Out of bluffs. A sighting adds 2 alarm.')+' At 6 lose the sack, 3 health and up to 3 coin.'+(c.state.flags.wanted?.active?' Leave above '+(r.initial??f.heat)+' alarm and face a writ.':''),
         'Sack '+load(f)+'/'+capacity(f)+' · '+(r.bag.map(k=>goods(f,k)).join(', ')||'Empty')+'. Exit via '+j.rooms[0]+(f.rope?' or '+j.rooms[2]:'')+'.',
         r.open?'Vault open.':p===3?'Sun, Moon, Star read '+r.wheels.join(' ')+'. Match '+j.code.join(' ')+' to open.':'Vault shut. Service release in '+j.rooms[1]+'.',
         r.swore?'Seven witnesses to your oath. Bring the breath out and the crown can never buy it.':!s.prize&&!r.bag.includes('prize')?(s.ward?'Ward silent.':'Ward on '+j.prize+' (+3). Silence in '+j.rooms[2]+'.'):'',
@@ -415,7 +415,7 @@ export default {
       return [
         j.name+'. '+briefing(f),
         'Inside by bulk · '+(needed.join(', ')||'House empty')+'. '+(s.prize&&!s.settled?'In hand · '+j.prize+'.':''),
-        'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+(capacity(f)+canCarry(c)+2*Number(ally(c,0)))+'. Starting alarm '+alarm(c)+'/6. A sighting costs 2. A live ward costs 3. Oil clears 2.',
+        'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+(capacity(f)+canCarry(c)+2*Number(ally(c,0)))+'. Starting alarm '+alarm(c)+'/6. A sighting without a bluff adds 2. A live ward adds 3. Oil clears 2.',
         'Guile + stealth 4 gives an extra bluff. Heart + speech 5 gives a diversion. Dressmaker’s wax silences the west release. Gear for hauling is counted on entry.',
         'Evidence '+evidence(f)+'/4. '+(!unlocked(f)?'Settle all three claims to learn where the judge keeps the last breath.':''),
         s.plan&&needed.length?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[((s.start||0)+i)%j.route.length]]).join(' → ')+'.':'',

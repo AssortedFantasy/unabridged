@@ -19,7 +19,9 @@ Check **If still away at the next change** before setting off. This forecast sub
 
 On the Sledge party screen, choose how much heat to draw when leaving. You can pack six supplies at camp, up to three of any kind. Extra capacity from runners, dogs and a companion is for finds on the ice. Pack a block for four extra warmth and food for the dogs. Companions leave their jobs while away. Bell adds three warmth, Noll guides through winds, Rem sees through clouds and Oss saves materials. Warmth gear of at least two or the sealskin coat helps every crossing. Mark both ends of a route to cut the cost.
 
-The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. If stranded, follow the rescue line from anywhere. Your load stays where you left it. Find tagged stores in your journal or on the Sledge party screen. If a mixed cache won’t fit, choose which goods to recover first. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
+The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the Wick House. The Still Forest connects all three outer sites. Gales and knife winds cost an extra warmth without Noll. Flood adds another on crossings to or from the Gulf.
+
+At zero warmth, **Follow the rescue line home** from any sledge stop. The trip takes five hours. If a watch ends on the way, the crew cannot use the food or blocks you left behind. Find tagged stores in your journal or on the Sledge party screen. If a mixed cache won’t fit, choose which goods to recover first. Ordinary homecoming unloads the sledge, and an accumulator recovers spare warmth.
 
 ### Observations
 

@@ -19,7 +19,7 @@ const growing=[
   'The thorns on your elbows have fallen off. Your toes have grown in the right order. At the edge of the ledge you test your wings and by evening you have quite forgotten that walking was ever a sensible thing to do.',
   'The second row of eyes opens. Each looks straight up. Now you can see the fine threads that come down from the stars and lie tangled in the high winds. Some way away a dragon gives a short excited cry.',
   'You are so still that small trees root in your hide. When you stand up the tip of your great white horn passes through the stone of the roof. Something deep down in the mountain moves in its sleep.',
-  'The glaciers have been and gone. The silence is full of small familiar voices. When you walk the ground they lay down their burdens to call out the names you have been known by since the world was young.'
+  'The glaciers have been and gone. In the valley they lay down their burdens to call out the names you have been known by since the world was young.\n\nYou look up through the hole in the egg. On the eyelash of the person kneeling there, a snowflake has almost melted.'
 ]
 const places={
   wyrmSpur:['The road across your back','You can feel each footfall on the road from the ice to the inside of the egg. People have begun sleeping there. It is a little warmer than the frozen mountains on either side.'],
@@ -56,7 +56,7 @@ const turns=[
   ['Choose wings',winds,[
     ['Beat at the light','Climb an extra level. Dodge blows.','Six times before the sound of the first stroke reaches you.'],
     ['Fold yourself in half','Two extra air in battle.','There is enough of you left over to make a little tent. You lie quite comfortably in it for a year or two.'],
-    ['Hook your thumbs together','Dive for 2 extra damage.','Suddenly you understand the shapes of all the little bones along your arms.']
+    ['Hook your thumbs together','Dive for 2 extra damage.','A catch slips into place at each wrist. You know in your bones how to fold up small enough to fall like a stone.']
   ]],
   ['Break out',horns,[
     ['Saw through the top','Rake for 1 extra damage.','A perfect circle of blue drops into your lap. The air is on fire with the smell of grass.'],
@@ -97,7 +97,7 @@ function den(c,add){
   const f=c.f
   if(!f.tales.mouse){
     add('mouse','Follow a mouse into the kitchen',{group:'First hunt'},()=>{
-      c.log('It has been stealing from a tiny household at the back of the cave. Four people with the faces of mice are stirring a pot with a stick. They feed you a bowl of very hot porridge. When you go they send the stick with you, in case you get hungry again.')
+      c.log('It has been stealing from a tiny household at the back of the cave. Four people with the faces of mice are stirring a pot with an ivory stick. They feed you a bowl of very hot porridge.\n\n“Mind you blow on it,” says the smallest. The other three throw themselves over the pot.\n\nWhen you go they give you the stick to lick clean.')
       f.gold[1]++;tale(c,'mouse','The first thing you ever owned')
     })
   }

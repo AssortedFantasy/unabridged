@@ -114,7 +114,7 @@ function tick(c,from,to){
 function actions(c,add){
   const f=c.f
   if(c.at==='exDesk'&&c.state.flags.exchange?.page==='home'){
-    add('door',f.on?'Return to the private floor':'Read terms at the private floor',{group:'Exchange',hours:0,hint:'Speculation with personal liability. Reading costs nothing. No risk until you sign.'},()=>{
+    add('door',f.on?'Return to the private floor':'Read terms at the private floor',{group:'Exchange',hours:0,hint:f.arrears?num(f.arrears)+' still due. Pay here or work a shift on the meat boats.':f.on?'Your account is open. Next fixing in '+next(c)+'h.':'Speculation with personal liability. Reading costs nothing. No risk until you sign.'},()=>{
       f.read=false;f.page='main';c.move(room)
       c.log(f.on?'“I still have your name down.”':'A narrow staircase behind the scale house. The man at the desk looks first at your cuffs and then at your face.')
     })
@@ -167,12 +167,13 @@ export default {
     if(!c.f.on)return
     if(!c.f.ask.length)inventory(c.f)
     collect(c,a,old)
+    if(old.flags.ruinous?.arrears&&!c.f.arrears)c.log(c.at===room?'The clerk draws a line through the amount. You wait for him to cross out your name. He blows on the ink and closes the book.\n\nAttachment lifted. Your earnings are yours again. The default stays on file.':'The last payment clears the attachment. You keep your earnings from now on. The default stays on file.')
     if(c.at===room)movement(c)
   },
   journal(c){
     const f=c.f
     if(!f.on)return
-    if(f.arrears)return 'Private floor · '+num(f.arrears)+' under attachment. Two thirds of new money rounded up. Pay at the exchange.'
+    if(f.arrears)return 'Private floor · '+num(f.arrears)+' under attachment. The house takes two thirds of net coin gains, rounded up. Pay or work at the private floor inside the wholesale exchange.'
     return 'Personal liability · '+balance(c)+' · '+next(c)+'h to fixing. '+(f.note?'Principal due in '+f.term+' bells. ':'')+(f.dirt.length?'Inspection '+f.heat+'%. ':'')+'Close at the private floor.'
   }
 }

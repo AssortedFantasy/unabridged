@@ -77,6 +77,22 @@ const faces=[
  ['The double wage','Dan puts the pay down on the table. He shoves it across to you and you shove it back to him. It is some time before either of you realises this is all there is of the play.'],
  ['One hour fine','The King has waited an hour for you to arrive at precisely this point in the story. The least you can do is give him another minute. When you do it stops raining inside the house.']
 ]
+const atTheDoor=[
+ '“I shall require one small favour,” says Peal. “The first time you do a thing well, would you be so good as to look surprised? Otherwise I may miss it.”',
+ '“How do you do with the hands?” asks the bear. “I see where you keep them when you’re talking. It’s going from place to place on the other two that bothers me.”',
+ '“You know when you buy something,” says Fee, “and there’s a bit where you’ve got the thing and you’ve still got the money? Could we do that bit very slowly?”',
+ 'Aunt folds a clean handkerchief into a pad. “Which side do you fall on, as a rule? No, dear, don’t trouble to show me.”',
+ 'Dan puts on his cuffs inside out. “I want to get a good view of the money coming towards us for a change.”',
+ '“I used to have a fellow to do this for me,” says the King. “He went in procession while I stayed at home. I’d go early to get a good place at the window.”'
+]
+const afterReading=[
+ 'Peal writes CAN DO IT in the margin. “The part I haven’t got yet,” he says, “is you the day before, when you couldn’t.”',
+ 'The bear puts your boots neatly together at the side of the bed. There’s a long pause. “We seem to have left out the best part.”',
+ 'Fee holds an imaginary penny between finger and thumb. “Look. I’ve still got it.” She looks at you over the top of it. “I thought I’d be more pleased.”',
+ 'Aunt slips the clean pad back up her sleeve. “A very dull part for a handkerchief,” she says with considerable satisfaction.',
+ 'Dan waits at the stage door with his hands behind his back. After a minute you realise you’re both waiting for the other one to tip.',
+ '“How soon after I stop being you,” asks the King, “do I have to start being me?” You take your time about undoing the laces.'
+]
 const tones=[0,2,1,2,1,2,0,1]
 export const roadState=()=>({tour:null,casting:false,books:{},costumes:0,selectBook:-1})
 export const ready=c=>c.f.ship||c.f.done[3]&&c.done('stage:rescue')
@@ -100,7 +116,7 @@ export function record(c,a,before){
   if(a.id==='wait')put(6,where+' · an hour of waiting','Nothing happened. I was here the whole time.')
   if(a.module==='stage'&&a.id.startsWith('stage:play')&&before.flags.stage?.live)put(7,where+' · '+a.label,'I’d like you to tell me exactly what you saw.')
 }
-const summary=t=>viewName(t.id)+' is studying you · '+t.fold.length+'/3 scenes. Look for '+kind[preferred[t.id]]+'.'
+const summary=t=>'Understudy · '+viewName(t.id)+' · '+t.fold.length+'/3 scenes. Favourite moment · '+kind[preferred[t.id]]+'.'
 export function travelNote(c){
   const t=c.f.tour
   if(!t)return
@@ -118,7 +134,7 @@ export function face(c){
 }
 function finish(c,t){
   const f=c.f,i=t.id
-  const book={source:'original',study:true,name:faces[i][0],town:'free',setting:'At the stage door of the Yacht. '+cast[i]+' has put on your boots.',roles:[c.name||'Traveller',cast[i]],text:[],directions:[],cuts:[0,0,0]}
+  const book={source:'original',study:true,name:faces[i][0],town:'free',setting:'At the stage door of the Yacht. In your boots, '+cast[i]+'.',roles:[c.name||'Traveller',cast[i]],text:[],directions:[],cuts:[0,0,0]}
   chosen(t).forEach((p,k)=>{
     book.directions.push(p.what)
     book.text.push(t.model?.text[k*2]||[tones[p.i],p.reply],[(p.i+i)%3,lines[i][p.i]])
@@ -132,7 +148,7 @@ function finish(c,t){
       c.mark('part'+i,'Taught '+cast[i]+' the part of you')
     }
     if(i===3)c.heal(4)
-  }else c.log('The two of you exchange boots. “I think,” says '+cast[i]+', “I could do it again.”')
+  }else c.log(afterReading[i])
   if(f.costumes===63)c.mark('understudy','Let all six passengers play you')
   f.tour=null
 }
@@ -141,7 +157,7 @@ export function appoint(c,add){
   cast.forEach((s,i)=>add('learn'+i,viewName(i)+(f.costumes&1<<i?' ✓':''),{hours:0,hint:'Favourite · '+kind[preferred[i]]+'. '+luggage[tools[i]].name+'.'},()=>{
     f.casting=false
     f.tour={id:i,seen:{},fold:[],open:true,model:null}
-    c.log('“How do you do with the hands?” says '+s+'. “I can see where you keep them when you’re talking. I can’t make out where you put them when you go from place to place.”')
+    c.log(atTheDoor[i])
   }))
   add('noStudy','Back to the stage',{hours:0},()=>{f.casting=false;c.log('They give you back your boots.')})
 }

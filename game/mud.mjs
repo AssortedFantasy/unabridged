@@ -89,8 +89,8 @@ function winter(c,add){
    const tail=add('tail','Keep him in sight',{group,hours:3,hint:'Watch for a weakness and learn his recruiting round.'},()=>{
      f.dog=1;c.xp('guile',2)
      if(stop!==c.at)c.move(stop)
-     c.log('He walks as if there’s something hanging off his belt. By the time he gets to the very slight incline at the far end you know it’s the right leg. He turns that foot outwards to get up a stair.')
-     c.log('A woman is keeping pace with you. “I got out through the hayloft at Asch,” she says. “I’ll hear your part in it when you’re ready.”\n\nAhead, the major is buying a man a drink. “Watch. He’ll slip a penny into his hand. Now he can swear the man took the king’s pay.” She has his route by heart. “Get ahead of him. Warn three districts and we can give him a muster.”')
+     c.log('For half a street you put the hitch in his walk down to the weight of his belt. Then he comes to a single step. He has to turn his right foot out and swing the whole leg round to get it up.')
+     c.log('A woman is keeping pace with you. “I got out through the hayloft at Asch,” she says. “I’ve a question for the one who held the shield.”\n\nAhead, the major is buying a man a drink. “Watch. He’ll slip a penny into his hand. Now he can swear the man took the king’s pay.” She has his route by heart. “Get to his next stop first. Warn three districts and we’ll have enough people for a muster of our own.”')
    })
    // Use the actual duration, including any discounts on a timed action.
    const stop=where(c,f,tail.hours)
@@ -107,7 +107,7 @@ function winter(c,add){
  })
  if(f.dog&&c.job==='ward')add('confess','Tell it to a survivor instead',{group,hours:2,hint:'Leave the major for good. Bear the weight of your own actions.'},()=>{
    f.end='truth';c.mark('truth','Said it aloud');c.xp('heart',8)
-   c.log('She is waiting where she said she would be. She will not come inside. So you stand in the mud and the rain and say what you did. You get to the end. She says, “Again.”\n\nWhen she has it, every word of it by heart, she goes.')
+   c.log('“Which way were you facing?”\n\nYou raise your arm to show her how you held the shield.\n\n“In words,” she says. “I can’t take your arm home to my sister.”\n\nYou tell her where the fire was and which way you were facing and who there was room for under the shield. You get to the end. She says, “Again.”\n\nWhen she has it, every word of it by heart, she goes.')
  })
  add('cut','Catch him alone in a walled yard',{group,hours:0,hint:'Risk death. If you fall here, he escapes for good and leaves a lasting wound (−2 Might). You may flee. Spending time lets him get away.'},()=>{
    f.stuck=c.at; f.blood=12; f.beat=0; f.pressure=0; f.stance='low'

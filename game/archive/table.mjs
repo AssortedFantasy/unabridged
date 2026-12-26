@@ -60,7 +60,7 @@ const finish=(c,k,forfeit=false)=>{
   }
   if(Object.keys(f.visits).filter(a=>stop(f,a)).length>=3&&c.mark('listeners','Started an exchange of books between households')){
     c.give('arBell')
-    c.log('The fourth person at the table puts a little hand bell in your lap. “When you get here with your arms full of books, ring. We’ll get the door.” It makes the sound of a glass answering a glass at the far end of a long table. The Sunday readers of the Little Gull will know you by it.')
+    c.log('Tied to the returned book is a little hand bell. Three hands have written on the tag. “When you come.” “With your arms full of books.” “Ring and we’ll get the door.” It makes the sound of a glass answering a glass at the far end of a long table. The Sunday readers of the Little Gull will know you by it.')
   }
 }
 const together=(c,k,id,solo)=>{
@@ -70,13 +70,13 @@ const together=(c,k,id,solo)=>{
   f.guest=''
   c.xp(solo?'craft':'heart',2)
   if(solo)c.xp('lore')
-  c.log(name+' with “'+book[1]+'”\n\n'+choice(f,k)[1]+'\n\n'+(solo?'A private copy in a plain wrapper. You keep the old name off the lending sheet.':'A reader by the window takes a little slip of paper and writes the title on it for the next gathering.')+' Visit '+home(c,k)+' in '+turn+' hours.')
+  c.log(name+' with “'+book[1]+'”\n\n'+choice(f,k)[1]+'\n\n'+(solo?'A private copy in a plain wrapper. You leave the reader’s name off the lending sheet.':'A clerk by the window enters the reader’s name beside the title. The sheet goes up on a nail by the door.')+' Visit '+home(c,k)+' in '+turn+' hours.')
 }
 export function roomScene(c){
   const f=c.f,k=f.guest
   if(!k){
     const invite=keys.filter(id=>offered(c,id))
-    return (invite.length?'Hear someone out, then read a book together. You can bring the last volume you opened in the stacks or either bookmark. Private copies take cloth. Reading here costs nothing.':'The salt is being brushed out of the joints in the table for the next visitors.')+
+    return (invite.length?'Hear someone out, then bring the open book or either bookmark from the stacks. A shared reading puts a name on the lending sheet. A private copy keeps it off.':'The salt is being brushed out of the joints in the table for the next visitors.')+
       ' '+Object.keys(f.visits).length+' readings. News in Hartwood, the Little Gull, the railway, the surgery and the debtors’ prison brings other guests.'
   }
   if(excluded(c,k))return guestHead(k)+' · '+home(c,k)+'\n\n'+objection(c,k)+'\n\nPay a refundable deposit or ask a past reader with a suitable book for an introduction.'
@@ -134,14 +134,14 @@ export function tableActions(c,add,volume){
   if(via)act(add,'decline','Return the borrowed copy',()=>{
     // The book can go to someone else. The conversation stays confidential.
     f.vouched[k]=null
-    c.log('You give the book back. The introduction is still good for another reader. You need surety to continue here.')
+    c.log('You give the book back. The introduction is free to use again. You’ll need an introduction or a deposit to read here.')
   },'Withdraw the introduction before committing to a reading. The conversation stays private.')
   add('private',heard?'Recall the conversation':'Listen in private',{hours:heard||privateAsk(c,k)?0:2},()=>{
     if(!heard){
       f.heard.push(k)
       c.xp('heart')
     }
-    c.log(guests[k][4]+'\n\nLook in the stacks under '+wanted(f,k)+'.')
+    c.log(guests[k][4]+'\n\n'+(via?'The borrowed copy of “'+titles[f.visits[via].book][1]+'” lies between you.':'Look in the stacks under '+wanted(f,k)+'.'))
   })
   if(!heard)return
   // No need to change rooms and browse ten titles again to fetch a book
@@ -163,7 +163,7 @@ export function tableActions(c,add,volume){
     const skilled=c.rank('craft')>=3||c.done('library:founder')
     const group=title
     act(add,'read'+id,'Read “'+title+'” again',()=>volume(c,id,true),'Review before choosing.',group)
-    add('give'+id,'Read together at the table',{group,hours:2,hint:'Keep the notes here. Visit in 12 hours. Choose one book for this reader.'},()=>together(c,k,id,false))
+    add('give'+id,'Read together at the table',{group,hours:2,hint:'Put the reader’s name on the public lending sheet. Visit in 12 hours. Choose one book for this reader.'},()=>together(c,k,id,false))
     add('copy'+id,'Make a private copy',{group,hours:1,cost:skilled?{}:{cloth:1},hint:'Keep their name off the lending sheet. Extra lore practice. Visit in 24 hours. Craft 3 or Laet’s confession saves cloth.'},()=>together(c,k,id,true))
   }
 }

@@ -15,7 +15,7 @@ Four shafts run from A on the left to D on the right. Read each group of four as
 | :A, :B, :C | Swap on even rows. |
 | HA, HB, HC, HD | Hold that shaft one row. A dot goes at the front. The last thing comes out on an extra row if needed. |
 
-Change gate type to fit individual gates or use **Write the whole strip** to replace them all. Spaces between gates are optional. After your first job you can save and name three cuts. **Trace every gate** lets you see where a cut goes wrong.
+Change gate type to fit individual gates or use **Write the whole strip** to replace them all. You can separate gates with spaces or commas, or run them together. After your first job you can save and name three cuts. **Trace every gate** lets you see where a cut goes wrong.
 
 Special orders pay five coins each on first delivery. Reopening one loads your shortest successful strip. Finish every order for a Brass thumb.
 

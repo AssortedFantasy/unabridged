@@ -41,8 +41,8 @@ export function windScene(c){
   const i=w.history.length,[s,t]=w.strip[i]
   const spare=spacing(c,w)-w.miss
   return 'Light '+(i+1)+'/'+w.strip.length+' from the '+left(s)+' needs '+t+'. '+(w.hard?'No tears allowed.':spare+' spare '+(spare===1?'patch.':'patches.'))+' Then '+(w.strip.slice(i+1).map(report).join(' → ')||'dark')+'.\n\n'+show(w.line)+'\n\n'+
-    'R red · B blue · G gold. Curl from the '+left(s)+' to turn that stretch over. Match the first '+(t.length===1?'mouth':t.length+' mouths')+' facing the light, counting inward. '+(i===0&&!f.saved?'Try curling the first two. The forecasts below show each result. ':'')+
-    (isReader(c)&&w.strip[i+1]?'A star leaves at least one safe reply to the next light. ':'')+'Only a curl or holding still advances the light.'
+    'R red · B blue · G gold. Curl from the '+left(s)+' to reverse that stretch and swap each person’s mouths. Read one '+left(s)+' mouth per person, starting at the '+left(s)+' edge. '+(i===0&&!f.saved?'Curl two and Gill comes first, red mouth out. The arrow shows the result. ':'')+
+    (isReader(c)&&w.strip[i+1]?'A star promises a safe reply next turn. Check this turn’s cost separately. ':'')+'Only a curl or holding still advances the light.'
 }
 function reset(w){w.line=w.origin;w.miss=0;w.history=[]}
 function land(c,w){

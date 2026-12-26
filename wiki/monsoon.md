@@ -10,7 +10,7 @@ Read lanes 1–5 from left to right. Aim Pigeon first. She holds still by defaul
 | --- | --- | --- |
 | Door | Stay or move one. Swing two across Pigeon if she holds in the lane beside you. | Thorn or pillar costs a peg. Plank or fig tree restores one. |
 | Pigeon | Hold to regain one breath, swim one free or dive two for one breath. | Grass or pillar takes two breath and prevents resting. Fish restores two. A spring refills. Going below zero costs one peg. |
-| Line | Sweep only what lies **strictly between** you. | Span three costs a peg without a splice. Sweeping a pillar costs two. |
+| Line | A normal sweep covers the lanes **strictly between** you. | Span three costs a peg without a splice. Sweeping a pillar costs two. |
 
 Zero pegs or slipping the line returns you to launch. Only loose fish, green scales and pearls are lost. Land fish for food and pearls for three coin each. The first crossing of each river pays five coin. Win another four and a rope once per river by crossing without losing a single peg, even one you repair.
 
@@ -26,7 +26,7 @@ Dive from the Blue Sink at A4. Every spring you open gives another entry and ref
 
 Get the three calves to Mother Lake at B2. Low calls pull along a clear row or column. Sharp calls push away. Animals on your square stay there. Dash moves up to two spaces, Pip one. Spoon only feels calls from an adjacent chamber. The sawfish moves one space on the same signals. Calves caught with it retreat to their starting rooms. End a move with it outside an air pocket and you lose two extra air.
 
-Two calves home open the Standing Fall, an uphill ride from the Blue Sink to the Door Market, and give Pigeon another breath. Bring all three home to call a calf three times per ride. These sweeps include the lanes at both ends of your line. Check for pillars before you commit.
+Two calves home open the Standing Fall, an uphill ride from the Blue Sink to the Door Market, and give Pigeon another breath. Bring all three home to call a calf three times per ride. These sweeps include both landing lanes. A pillar under your door now costs three pegs on that throw, one for the impact and two for snagging the line. Call the calf back before steering to narrow the sweep again.
 
 ## Connections
 

@@ -118,8 +118,8 @@ const outcomes={
     'Take a factor’s papers and 18 coin. The delegations you blamed will have no further dealings with you.'],
   visitor:['Visitor to the four districts','Four times the judge makes you give the hours at which a person may call on you without an appointment. “You see,” she says, “it’s very well to accept responsibility. I want them to know where to take it.”',
     'You get a mutual aid pin. Each admission carries a personal obligation to make restitution.'],
-  delegate:['Elected speaker of the day committee','The clerk closes the book with an apology for having to read so much of it aloud. There’s a short adjournment. The first person to speak to you is Mary Harrow. “I’m told they’ve put you in charge,” she says. “You’ll have to see me now.”',
-    'Keep the original minutes and earn a meal token after every four day jobs.']
+  delegate:['Elected speaker of the day committee','The clerk closes the book with an apology for having to read so much of it aloud. You wait for him to carry it away.\n\n“It goes with the office,” he says, pushing it across to you.\n\nMary Harrow is first through the door. “I’m told they’ve put you in charge,” she says. “You’ll have to see me now.” She pulls up a chair. You open the book at the first clean page.',
+    'Keep the original minutes. With committee rates active, every fourth day job earns a meal token.']
 }
 function judgment(c){
   const f=c.f,kind=classify(f)
@@ -142,7 +142,7 @@ function readmit(c){
   const f=c.f
   if(f.restored||!f.relief.every(Boolean))return
   f.restored=true
-  c.log('A note in the hand of the clerk. “At the request of four households the order of removal has been struck from the book.” You may use committee rates again.')
+  c.log('A note in the hand of the clerk. “At the request of four households the order of removal has been struck from the book.” Down one side, where he usually tries a new nib, somebody has written “We kept your chair.”\n\nYou can switch committee rates back on at the workshop. Any delegation you blamed still refuses you its terms.')
   c.mark('back','Earned readmission to the day committee')
 }
 function reply(c,k,a) {

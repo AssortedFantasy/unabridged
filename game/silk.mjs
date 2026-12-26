@@ -243,7 +243,7 @@ function end(c,id) {
   } else if(id==='buyout') {
     c.give('coin',16)
     c.mark('buyout','Took the factor’s private terms')
-    c.log('Venn counts sixteen silver pieces into your hand under the table. “I should have done this on the first day.” Two constables carry the soup urn away. For years to come, whenever a child asks why the school has no spoons, the adults will use your name as a verb.')
+    c.log('Venn counts sixteen silver pieces into your hand under the table. “I should have done this on the first day.”\n\nThe first cheer goes up when they read out the new rate. Five coins a finished shift. A woman at the back calls for quiet so they can hear the rest.\n\nTwo constables carry the soup urn away.')
   } else {
     c.give('silkFlag')
     c.log((f.deal[3]?'They take the seven brass chairs out of the counting house and put them on the street. The meeting runs until dawn. By then a flower seller has rented out five of the chairs. The board’s first act is to put her in charge of the books.':'Venn wipes his pen on his cuff. The room is so quiet you can hear a mouth open to shout before the whole house goes up.')+
@@ -283,11 +283,11 @@ function hall(c,add) {
         f.deal[2]?'Nera takes her mother’s initials off the backs of the cards and puts them on the front.':'Nera ties a black thread round her thumb every morning before she gives the day’s drawings away.'
       ].join('\n\n'))
     })
-    if(f.end==='buyout'&&!f.repaid) add('repay','Buy the soup urn back',{cost:{coin:16},hint:'Make amends with the kitchen. The agreement stands.'},()=>{
+    if(f.end==='buyout'&&!f.repaid) add('repay','Buy the soup urn back',{cost:{coin:16},hint:'Spend Venn’s payment to get the kitchen its urn back. Receive four loaves. The mill terms are final.'},()=>{
       f.repaid=true
       c.give('bread',4)
       c.xp('heart',2)
-      c.log('The children put a hat on the urn and parade it twice around the square. They do not invite you, but there is a parcel of warm bread on the step when you get back.')
+      c.log('The children put a hat on the urn and parade it twice around the square. Nobody invites you.\n\nThere are four warm loaves on your step when you get back. The cook has wrapped them in the ballot papers. Every little square is empty.')
     })
     return
   }
@@ -381,7 +381,7 @@ function bargain(c,add) {
     f.buy=true
     c.log('“It is an error to suppose I have no sympathy with the hands,” Venn tells you. “I spend half my life at the mercy of a committee.” He offers to cover your expenses. Sixteen coins if you settle for the pay floor alone. No vote.')
   })
-  if(f.buy) add('buyout','Take sixteen coins to end the strike',{group:'Bargaining',hint:'Final. Pay floor only. Bypass the vote.'},()=>{
+  if(f.buy) add('buyout','Take sixteen coins to end the strike',{group:'Bargaining',hint:'Final. Skip the vote. Finished shifts pay five coins. Give up closed vats, pattern rights and the elected board.'},()=>{
     f.deal=[true,false,false,false]
     end(c,'buyout')
   })

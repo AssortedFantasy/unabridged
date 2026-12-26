@@ -92,7 +92,7 @@ function perform(c,d){
   if(burn&&q.iron)c.log('Your '+q.name('body')+' rings in sympathy.')
   if(heard){
     if(r.blame>0){
-      c.log('Everybody looks at the groom. He is as surprised as anybody but has the presence of mind to say, “Pardon.”')
+      c.log(r.framed?'The groom opens his mouth to apologise again. The bride puts two fingers across his lips. “Save your breath, darling. You seem to need it at the other end.”':'Everybody looks at the groom. He is as surprised as anybody but has the presence of mind to say, “Pardon.”')
       r.blame--;r.framed++;apply(c,{scandal:1,tip:1})
     }else{
       r.hush++
@@ -110,14 +110,14 @@ function perform(c,d){
   if(d.full&&burn>=4)apply(c,{speed:1})
   if(d.dodge)r.lane=0
   rain(c)
-  if(!boom&&r.gas>=8){r.hush++;c.log('The hot filling strikes a second note. The entire back row looks under the seat. Even the groom.')}
+  if(!boom&&r.gas>=8){r.hush++;c.log('The hot filling gets an immediate answer. The entire back row looks under your seat. Even the groom. That one goes against you.')}
   advance(c,false)
   r.course++
   if(r.course>=5)out(c)
 }
 export function lunchScene(c){
   const r=c.f.race,q=clothes(c),[name,,gain]=rites[r.course]
-  return 'A few moments of absolute silence · '+(r.course+1)+'/5. '+name+'. '+status(r)+'\n\nCover now '+(rites[r.course][1]+r.clang)+'. Coming: '+(rites.slice(r.course+1).map(x=>x[1]).join(' / ')||'last beat')+'. Wind rises by '+gain+' after your move. Noise above cover gets noticed. '+(q.quiet?'Muffled −1. ':'')+(q.iron?'Armour +1. ':'')+'Audible indiscretions '+r.hush+', excuses ready '+r.blame+'. '+(r.sky.length?'Remember the '+forecast(r)+'.':'')
+  return 'A few moments of absolute silence · '+(r.course+1)+'/5. '+name+'. '+status(r)+'\n\nCover now '+(rites[r.course][1]+r.clang)+'. '+(r.course<4?'Next cover '+rites.slice(r.course+1).map(x=>x[1]).join(' / ')+'. ':'Last beat. ')+'Wind rises by '+gain+' after your move. Noise above cover gets noticed. '+(q.quiet?'Muffled −1. ':'')+(q.iron?'Armour +1. ':'')+'Interruptions blamed on you '+r.hush+', on the groom '+r.framed+'. '+(r.blame?'He takes the blame for the next one. ':'')+(r.sky.length?'Incoming · '+forecast(r)+'.':'')
 }
 export function lunchActions(c,add){
   const r=c.f.race
@@ -133,7 +133,7 @@ export function lunchActions(c,add){
     a('trump','Give it everything',{full:true},'Pace +1 for four or more.')
   }
   a('cough','Pass the pepper',{extra:1,next:4,line:'You put a little curl on the end of the pass. The pepper comes out in a solid lump. The whole left side of the table leans back to draw breath.'},'Next beat gets 4 extra cover.')
-  if(!r.blame)a('accuse','Look suspiciously at the groom',{line:misplaced[r.framed%3],frame:true},'Pin your next audible one on him.')
+  if(!r.blame)a('accuse','Look suspiciously at the groom',{line:misplaced[r.framed%3],frame:true},r.course===4?'Too late to blame him for this beat.':'From the next beat, he takes the blame once.')
   if(r.respect>0)a('helping','Slip a tier of cake into your lap',{steal:true,extra:1,line:'You cut the pillars away one at a time, keeping a finger on the little sugar couple. They revolve slowly on the point of the knife.'},'Take cake and 2 coin.')
   if(!r.recognised){
     const [who,,label,d,line]=acquaintance(c)

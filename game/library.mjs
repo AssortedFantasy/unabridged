@@ -342,7 +342,7 @@ const clues = (f,id) => cases[id].questions.map((q,n)=>{
 const instruction = 'Open a book and cite it against the question it answers.'
 const intro = '“I’m Tib, the penciller. Pick a letter. Three answers from three sources and I can get it under the press. I’ll show you what the readers say about your proofs.”'
 const seek = (c,id) => c.f.print[id] ? (assignment(c.f,id)?fieldName(c,id)+' · ':'')+edition(c.f,id)[2]
-  : proved(c.f,id) ? 'Both editions are ready for the press in the West Bank Library.'
+  : proved(c.f,id) ? 'Return to the West Bank Library to choose an edition or hear a private offer.'
   : filed(c.f,id,cases[id].fact) ? 'Keep reading in the West Bank Library at Stillwater.'
   : 'For “'+cases[id].questions[cases[id].fact]+'” try '+fieldName(c,id)+' or a book.'
 const news = {
@@ -446,7 +446,7 @@ function reject(c,id,i){
   const f=c.f
   f.refuted.push(key(id,i))
   c.xp('guile')
-  c.log('“'+page(cases[id],i)[4]+'”\n\nThe spine cracks as Tib shakes the book. A strip of black cloth slips out. “A piece of our founder’s confession! We can bind it again with one strip from each case. Use a different shelf for each hinge.”')
+  c.log('“'+page(cases[id],i)[4]+'”\n\nThe spine cracks as Tib shakes the book. A strip of black cloth slips out. '+(c.has('libFolio')?'“Another copy of that passage.” Tib holds it up to the light. “She must have been very sure of this bit.”':'“A piece of our founder’s confession! We can bind it again with one strip from each case. Use a different shelf for each hinge.”'))
 }
 function mount(c,add,id,i){
   const f=c.f
@@ -519,7 +519,8 @@ function scene(c){
     return j.plea+'\n\n'+clues(f,id)+'\n\n'+(proved(f,id)?j.answer+' ':'')+context+field
   }
   if(f.mode==='shelf')return shelves[f.shelf]+'. Open any volume to see the letter it might help answer.'
-  return intro+'\n\n'+f.read.length+' of '+topics.length*shelves.length+' read · '+count(f.print)+' of '+topics.length+' published. First readings take an hour. Return to any text for free.'
+  const welcome=c.done('library:editor')?'Tib has hung the six letters from a string above his desk. “I know where each one goes by the way it’s folded. You can always tell the people who’ve had a long think before they posted it.”':intro
+  return welcome+'\n\n'+f.read.length+' of '+topics.length*shelves.length+' read · '+count(f.print)+' of '+topics.length+' published. '+(c.done('library:reader')?'You can reread the entire collection for free.':'First readings take an hour. Return to any text for free.')
 }
 
 function actions(c,add){
@@ -595,8 +596,8 @@ function actions(c,add){
   if(f.mode==='folio')folio(c,add)
   else menu('folio','Examine the black folio · '+count(f.patch)+'/6',()=>{
     f.mode='folio'
-    c.log('“Our founder’s whole book was cut up and used to mend the least reliable works on the shelves. Challenge a source you doubt. I’ll help you look inside the binding.”')
-  },'A lost book hidden in dubious sources.',margin)
+    c.log(c.has('libFolio')?'In the catalogue under Laet, a second hand has added “See also Spoons, domestic.”':stitched(f)?'Tib bends the cover back until it touches the desk. All six hinges hold. “Shall I get the type out?”':'“Our founder’s whole book was cut up and used to mend the least reliable works on the shelves. Challenge a source you doubt. I’ll help you look inside the binding.”')
+  },c.has('libFolio')?'Reread Laet’s confession.':stitched(f)?'Read the assembled leaves or take them to press.':'A lost book hidden in dubious sources.',margin)
   if(f.active)menu('putaway','Set aside the active letter',()=>{
     f.active=''
     home()

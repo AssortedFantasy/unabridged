@@ -25,8 +25,12 @@ function intro(c){
   if(c.at==='stRoll')return councilView(c)
   return [
     fieldView(c),
-    c.at==='stHall'?'Use Disciplines to choose a slate. Each requires two sources. Record them at field sites or present relevant work. You can put down an unfinished practical.':
-    c.at==='stForge'?'Equip an article in Character first. Choose Inscriptions to set your terms. Make the materials for future work here.':'',
+    c.at==='stHall'?(c.done('study:college')?
+      'The clerk opens your book at the back. All six examiners have initialled the page. “You’ll have to tell me which chairs you want. I can’t sit you in all of them.” Choose a discipline to change your appointment.':
+      'Choose a discipline. Record two sites, or one site and a qualifying object or deed. You can leave a practical unfinished and return to it.') :
+    c.at==='stForge'?(f.major?
+      'Equip an article in Character, then choose Inscriptions to set your terms. You can prepare materials here.':
+      '“Help yourself to the little bench for the amber,” says an engraver. “The big ones are for graduates.” Choose Disciplines to check your sources or sit a practical here.'):'',
     f.shape?shapeName(f)+' · '+(f.shape.until-c.hour)+'h left.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -78,14 +82,14 @@ export default {
       case 'case':return caseView(f)
       case 'practice':return fieldSummary(c)
       case 'warrants':return permit(c)||'A warrant supplies one unit on the next eligible timed action that lists that material as a cost. Does not cover college work, buying or selling. You may cancel for a refund at any time before use. A paper of safe conduct is used before a reagent.'
-      case 'supplies':return 'Make supplies in either college workshop or with a rule equipped. You can make the rule anywhere. Compare your equipment with local standards for a sample allowance.'
+      case 'supplies':return 'Make supplies at the Western College, at the Engravers’ Court or with an engraver’s rule equipped. You can make the rule anywhere. Compare specimens once a day per discipline to receive reagents.'
       case 'forms':case 'shape':case 'destination':return shapesView(c)
     }
   },
   actions(c,add){
     const f=c.f
     if(!f.joined){
-      if(c.at==='ruin'||desktop(c))add('join','Sign the western roll',{hint:'Take a free field book. Collect evidence in six disciplines and sit for a licence at the Western College off the Last Court.'},()=>{
+      if(c.at==='ruin'||desktop(c))add('join','Sign the western roll',{hint:'Take a free field book. Collect two sources in any of six disciplines to sit for a licence at the Western College off the Last Court.'},()=>{
         f.joined=true;f.page='home'
         c.give('stAmber');c.xp('lore')
         c.log('The clerk gives you a book bound in the grey cloth of the late levy. There is a name under your own on the flyleaf. “You may use the blank pages. Leave the old entries where they are.”')

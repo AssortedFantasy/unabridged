@@ -133,21 +133,21 @@ export function treeActions(c,add){
 function wedding(c,add){
   const f=c.f,iva=person(f,2),fia=person(f,1)
   if(!f.ending){
-    const wed='On a branch over the wedding feast two young people are hurrying to get down before the cake is cut. Four children get in the way. One of them drops a shoe. Oren jumps for it. He has been falling for twenty years.\n\n'
+    const wed='On a branch over the wedding feast Iva and Oren are hurrying to get down before the cake is cut. Four children get in the way. One of them drops a shoe. The bridegroom jumps for it.\n\n“Missed,” says Oren at your elbow. He has been watching himself fall for twenty years.\n\n'
     sub(add,'look','Look down into the wedding','See the moment the Hunt began.',()=>c.log(wed+'“I tried to ride back through the years,” he says. “Every year I rode through was someone else’s.”'))
     add('catch','Reach out for Oren',{hint:'Keep him in the kingdom. He can open the royal roads at the hall.'},()=>{
       f.ending='Oren keeps the royal roads.'
-      c.log(wed+(adult(iva)?'Iva catches his other hand. They sit together a long time, dangling their legs over an empire.':'You bring him to Iva’s grave. He sleeps there until the rain comes down. In the morning he asks you to show him the roads she built.'))
+      c.log(wed+'Your hand closes round his wrist. '+(adult(iva)?'Iva catches his other hand. Oren draws a long, ragged breath. Iva lets hers out.\n\nThey sit together a long time, dangling their legs over an empire.':'You bring him to Iva’s grave. He lies down beside her in his wedding coat. In the morning, when you go to fetch him, he asks you to show him the roads she built.'))
       grant(c,'home','Caught a king on the way down')
     })
     add('give','Pass the ladder up to the children',{hint:'Set the Hunt free. Gain a permanent extra order each council from the next refresh.'},()=>{
       f.ending='The children have the ladder.'
-      c.log(wed+'This time there is a ladder. They come down in a rush, one after the other. The boy on the lowest rung holds out the little shoe to you. Behind them the white horses turn into a cloud of moths and blow away.')
+      c.log(wed+'This time his hand catches a rung. Four children come down in a rush, one after the other. The boy on the lowest rung holds out the little shoe to you. In the orchard below, the white horses tethered for the wedding turn into a cloud of moths and blow away.')
       grant(c,'ladder','Broke the White Hunt at its beginning')
     })
   }
   if(!f.reunited&&f.mem.length===4){
-    add('week','Give Fia her lost week',{hint:'A private hour together, even if either has died. Keep the rose.'},()=>{
+    add('week','Give Fia her lost week',{hint:'Let Fia spend those seven days with her baby, even if either has died. Keep the rose.'},()=>{
       f.reunited=true
       c.log('The baby’s fist knocks again on the side of the crib. This time the woman in the bed hears it. She gets up in her long shift and crosses the cold floor.'+
         (adult(fia)&&adult(iva)?'\n\nYou are still standing at the window when the two women come back to you hand in hand. “She had such funny hair,” Fia tells you. Her daughter makes a face.':'\n\nSeven days go by in the little room. When they are up, a woman in a long shift opens the door a crack and mouths thank you. You leave before the door shuts.'))
@@ -159,7 +159,7 @@ export function passage(c,add){
   const f=c.f
   if(f.turn<8)return
   add('oren',f.oath?'Pass through the white wicket':'Hear Oren’s account',{group:'The lost kingdom',hint:'Climb the kingdoms that grew up in the missing years.'},()=>{
-    if(!f.oath)c.log('“I was halfway down when the old king of the Hunt offered me his horse. I rode for a year. Every tree I passed bore a thousand little lights. After a while I made out houses between the lights.\n\n“I took his horse and his place in the saddle. If you go up there, take two ropes. Make sure there is someone at the other end to give you back your life.”')
+    if(!f.oath)c.log('“I was halfway down when the old king of the Hunt offered me his horse. We had time to argue about the length of the stirrups. I took his place at the head of the Hunt.\n\n“I rode for a year among a thousand little lights. One evening a woman put a pie out to cool on the sill of one of them. A whole house in there.\n\n“I could get down off the horse all right.” He looks up into the branches. “If you go up there, take two ropes. Make sure there is someone at the other end to give you back your life.”')
     else c.log('You pass under a flowering thorn. In the sky above it a hundred little sails lean to the wind.')
     f.oath=true;f.climb=null;c.move(tree)
   })

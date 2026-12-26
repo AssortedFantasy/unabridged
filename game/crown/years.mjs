@@ -140,7 +140,7 @@ export function resolve(c){
     grant(c,'winter','Lived through the eight councils of the White Hunt')
     const held=f.fiefs.filter(d=>d.taken).length
     const home=held===4?'He tries each of the four windows. At every one a horse puts its head in to have its nose rubbed. “I seem to have brought the whole stable home.”':held?'He whistles. Somewhere out in the kingdom a horse answers. “They’ll go on holding the roads till someone comes to turn them out.”':''
-    c.log(['All over the kingdom the horses put their heads down and begin to crop the grass. Only the little wicket in the trunk of the tree remains white.','A man comes through, thin and old, a ring loose on his hand. “My name is Oren,” he says. “I came down for a ladder.”',home,'Beyond the wicket lies the kingdom that grew up in the years you passed over. Speak to Oren at the high table.'].filter(Boolean).join('\n\n'))
+    c.log(['All over the kingdom the horses put their heads down and begin to crop the grass. Only the little wicket in the trunk of the tree remains white.','Something scrapes against the wood. A thin man comes through sideways, easing one antler after the other through the little door. His wedding ring hangs loose on his hand.\n\n“My name is Oren,” he says. “I came down for a ladder.”',home,'Beyond the wicket lies the kingdom that grew up in the years you passed over. Speak to Oren at the high table.'].filter(Boolean).join('\n\n'))
   }
 }
 export function calendar(c,add){

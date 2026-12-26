@@ -345,7 +345,7 @@ function open(c,solo=false) {
   if(!solo)f.rehearsed=false
   f.menu=''
   if(solo){
-    c.log(title(play)+' · Dobbin in both parts. '+script(play).curtain+'\n\nShe sets three hats on an upturned stool. “I shall have to go very quickly from one person to the other. You might take care of the hats. Take special care of the one with the pins in it.”')
+    c.log(title(play)+' · Dobbin in both parts. '+script(play).curtain+'\n\n“The trick is to come on while I’m still going off.” Dobbin sets three hats on the legs of an upturned stool. “You do the hats. Mind the pins. I shall be coming at you quite fast.”')
     return
   }
   c.log(title(play)+' with '+leading(f).name+' at '+h.spot.toLowerCase()+'. '+script(play).curtain+
@@ -368,15 +368,15 @@ function review(c,g) {
   c.give('coin',gate)
   c.xp(n>1?'heart':'guile',n||1)
   c.log(['A chair scrapes. The sound of a man counting chairs. That is the whole of your applause.',
-    'A brave little knot of admirers at the stage door. They’ve brought you something wrapped in a cloth.',
+    'Your admirers have brought you a loaf. There’s a thumbprint in the crust for every one of them. “You’ll have to eat it yourself,” says the baker. “There was some talk of having it framed.”',
     'A man in the aisle has been trying to leave for the last five minutes. Every time you come out to take another bow they pick him up and carry him back.',
     'One great roar. In the middle of it you notice a woman still sitting, very still, on the edge of her seat. She’s waiting to see what you’ll do next.'][n]+
     '\n\n'+indices.map(i=>h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]).join(' · ')+'. Your share after wages is '+gate+' coin.')
   if(n===1) c.give('bread')
   if(g.solo){
     if(n>=2){
-      c.log('Dobbin comes out to take a bow. Half the house are still calling for the other girl. She goes off, thinks better of it, and comes back holding her own hand.')
-      if(c.mark('solo','Put Dobbin on in both parts'))c.log('“Now I’ve got a piece of my own. I wonder if you’d read it?” Look for Eleven on Thursday at the writing table.')
+      c.log('Dobbin comes out to take a bow. Half the house are still calling for the other girl. She goes off and comes back holding her own hand.')
+      if(c.mark('solo','Put Dobbin on in both parts'))c.log('“I’ve left you a copy of mine,” she says. “Mind you give the girls the same size writing on the bill.” Look for Eleven on Thursday at the writing table.')
     }else c.log('Dobbin counts the hats on the stool. “Three,” she says. “Well, at least we’ve got everybody out.”')
   }
   if(g.cut){
@@ -408,7 +408,8 @@ function review(c,g) {
   }
   if(n>=2 && !f.residents[g.site] && stamp(g)) {
     f.offer=g.site
-    c.log(f.sold?.[bill(g.site,g.play)]?'The agent’s daughter comes round to the stage door. “They’ve asked me to get a company together. Would you help?”': 'Enough people want to learn the parts to keep a company here. At the stage door you can ask them to campaign for a change, or take a payment for the rights.')
+    c.log(f.sold?.[bill(g.site,g.play)]?'Dobbin is at the stage door taking names on the seat of her stool. “They want a company of their own. I’ve got three people for every part except the back legs of a horse. How long can you stay?”':
+      'You ask the crowd at the stage door what they’d put on if they had a company of their own. Somebody turns your bill over and writes “'+h.project+'”. By the time you get it back it’s a petition. You can help them put it into effect or sell the rights to the play.')
   }
   if(g.play.source==='trial' && n>=2 && f.ruling===null) {
     const [key,name,story,benefit]=endings[g.play.cuts[2]]

@@ -12,7 +12,7 @@ const samples={
 export const manual=[
   'Read from the top on every beat. Only the FIRST matching rule runs. Always matches anything, so keep it last. If nothing fits, wait. A full strip holds twelve rules.',
   'A rule can test one or two things. Choose Invert before a test to require its absence. Choose Also test to require both. A rule ending changes your private lamp even if its command fails. Each run starts dark.',
-  'Step + goes to higher stop numbers. Step − goes lower. A leap moves two stops and skips steam on the middle stop. A closed shutter blocks a leap through it. A leap or spring punch winds down the spring. Allow two other beats to wind it up.',
+  'Step + goes to higher stop numbers. Step − goes lower. A leap moves two stops and skips steam on the middle stop. A closed shutter blocks a leap through it. A leap or spring punch winds down the spring. Allow two other beats to wind it up, or one with the short-return spring.',
   'Bodies decide together from the same view. On rails A acts first over a contested parcel or tool. Bells have their effect after both bodies act. A second body can share your strip and test “second body” to find its part.',
   'Try a single beat. #3 means rule 3 ran. A dash means no rule matched. You can watch the next choice in Read sensors. Editing resets the test. It never changes a paid shift in progress.',
   'Strip A goes first. Set B to any slot, even the same slot as A. Only jobs with two bodies use B. B in a tournament is always the opponent. Each colour of wood is a separate save slot.'

@@ -13,7 +13,7 @@ A strip holds up to twelve rules in priority order. Every beat, read from the to
 
 ### Timing
 
-Steps move one stop. A leap moves two and can skip steam on the middle stop. Steam hurts where you land or stand. A shutter blocks even a leap through it. After a leap or spring punch, use two other beats to wind the spring.
+Steps move one stop. A leap moves two and can skip steam on the middle stop. Steam hurts where you land or stand. A closed shutter blocks even a leap through it. After a leap or spring punch, use two other beats to wind the spring, or one with the short-return spring.
 
 A lamp is one bit of private memory. It starts dark. An ending can light, darken or toggle it even if the action fails. A shape or address that disappears when you pick something up is a good reason to remember a sensor.
 
@@ -21,9 +21,18 @@ Two bodies read sensors together. A gets first choice at a shared hopper or tool
 
 ### Orders and service
 
-Arrange five tool heads on the Short Line by swapping pairs. **Fit** does one operation at the correct head. **Ring** frees a jam. Press hot work within four beats. The hopper and dock stay at 1 and 7.
+Arrange five tool heads on the Short Line by swapping pairs. **Fit** does one operation at the correct head. **Ring** frees a jam. In paid orders each head jams every second use and you have four beats to press heated work. The self-cleaning die changes those limits to five uses and six beats. The hopper and dock stay at 1 and 7.
 
-A paid shift charges the listed materials immediately and copies the strips and layout on the bench. After Wool tries a job, the shift uses Wool’s strip for A. Rewind first to use your own. You can leave, practice or edit while it works. Six beats pass per hour, up to ten hours. Collect the order back at the Short Line. Each finished piece pays, even below quota. The first full order of each kind earns five more silver.
+A paid shift charges the listed materials immediately and copies the strips and layout on the bench. After Wool tries a job, the shift uses Wool’s strip for A. Rewind first to use your own. You can leave, practice or edit while it works. Six beats pass per hour, up to ten hours. Collect the order back at the Short Line. Each piece delivered to the dock pays, even below quota. The first full order of each kind earns five more silver.
+
+| Order | Cost per shift | Quota out of four | Per delivery |
+| --- | --- | --- | --- |
+| Iron bars | 2 ore | 2 | 1 iron |
+| Pocket dials | 1 iron | 3 | 1 pocket dial and 1 coin |
+| Blank reeds | 2 wood | 3 | 1 blank reed and 1 coin |
+| Fireproof cable | 1 cloth and 1 salt | 3 | 2 rope |
+| Violet lenses | 1 iron and 1 oil | 3 | 1 gem |
+| Split escapements | 1 iron and 1 wood | 4 | 1 split escapement and 2 coin |
 
 **Stay until shift end** waits only until the bell rings. Collect a shift that meets quota to unlock a paid repeat for that order. Repeats use fresh materials and the last successful crew, tools, fitting and strips. Your current practice setup stays intact.
 

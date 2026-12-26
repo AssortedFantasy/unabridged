@@ -99,7 +99,7 @@ function dive(c,add){
 const lanes=['Copper','Bone','Glass'],gusts=[0,2,1,0,1,2]
 const formation=()=>[[3,6],[2,4,6],[4,5]]
 const towerHints={
-  light:'Ring all swords back a step before a catch.',
+  light:'Catch a sword first. The bell drives the others back one step before they advance.',
   deep:'The tower pits hold the first two swords to reach the wall on each beat.',
   many:'Catch every sword within reach in one street.',
   true:'Catch at distance four instead of two.',
@@ -126,17 +126,17 @@ function siege(c,add){
   }
   if(f.menu==='tower'){weave(c,add,'tower',towerHints);return}
   if(!rows){
-    add('shutter','Throw open the shutters',{hint:'Start the defence. Catch swords at distance one or two. A breach costs only time.'},()=>{
+    add('shutter','Throw open the shutters',{hint:'Start the defence. Check your reach on each snare. A breach costs only time.'},()=>{
       f.rows=formation();f.pulse=0;c.log('The seven swords hear your thumb slip against the latch. They all begin to run.')
     })
     return
   }
   if(!rows.flat().length){
-    add('treat','Ask what the swords want',{hint:'Permanent. Gain teachers, two extra air on dives and a desert escort.'},()=>{
+    add('treat','Ask what the swords want',{hint:'Permanent. Train with the swords, gain 2 air per dive and recover 1 guard after each march. They hold the lock.'},()=>{
       grant(c,'tower','parley','Won seven swords over','“To be held.” There is no shortage of volunteers. An old man with the shakes breaks down when he finds out how steady his hand is now. Two of the swords offer to work the lock.')
       f.guard=4
     })
-    add('rack','Forge the seven into a living gate',{hint:'Permanent. Gain knives, heavy armour on the march and help at the lock.'},()=>{
+    add('rack','Forge the seven into a living gate',{hint:'Permanent. Marches cost 1 less guard. The watch holds the lock. Sharpen the gate for a knife and full guard.'},()=>{
       grant(c,'tower','rack','Barred the gate with a dead army','You work the seven at red heat. Their old voices blend into one long note. On the other side of the gate a child turns the lock wheel, singing the same note.')
       f.guard=6
     })

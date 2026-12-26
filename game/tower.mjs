@@ -192,7 +192,7 @@ function site(c,add,x){
   })
   else{
     if(p.closed)change('open','Reopen the channel',{},1,'Admit water at the existing sill. No brick needed.',()=>{
-      p.closed=false; c.log(water(f)[i]?'A dozen small fish go through the gate backwards.':'You raise the gate. The high water mark is still well above the water.')
+      p.closed=false; c.log(water(f)[i]?'A dozen small fish go through the gate backwards.':'You lift the gate. A lizard sits down where the water ought to be. Check the sills and gates all the way back to the well.')
     })
     else change('stop','Close the channel',{},1,'Dry ground clears salt at harvest. Downstream plots may dry too. Reopen without brick.',()=>{
       p.closed=true; c.log('You ram the stop gate home. The ditch stays in place.')
@@ -200,7 +200,7 @@ function site(c,add,x){
     if(p.swing==null){
       const machinery=works(c,'lift')||works(c,'water')
       change('balance','Fit a counterweight',machinery?{}:{brick:2,tablets:1},3,
-        (machinery?'The local Open Bench crew supplies the parts. ':'')+'Reverse this gate after every harvest, starting from its present position. You can lock it later.',()=>{
+        (machinery?'The local Open Bench crew supplies the parts. ':'')+'The gate switches between open and closed after each harvest. Set it by hand or lock it to pause the cycle.',()=>{
           p.swing=true
           c.log('Tum hangs a clay lion over the channel by its tail. He gives you the end of the string. “When the harvest bell rings, pull.”\n\nA little girl with a gap in her teeth takes it from you. “I live here,” she explains.')
         })
@@ -327,7 +327,7 @@ function town(c,add,x){
   }
   const group='City plan'
   if(yards(c))add('guild','Gate workshops',{group,hours:0,hint:'Unload goods, start export production or equip the city.'},()=>{f.menu='guild';c.log('The workshop is built across the line where the paving gives out.')})
-  add('harvest','Call harvest '+(f.pulse+1),{group,hours:12,hint:prospects(f,x)+'. Families grow with 4 spare grain and room. City time passes only on harvest.'},()=>harvest(c,x))
+  add('harvest','Call harvest '+(f.pulse+1),{group,hours:12,hint:prospects(f,x)+'. With immigration open, a spare bed and 4 grain left over bring in a family. Only harvest advances city time.'},()=>harvest(c,x))
   for(const [key,label,hint] of [
     ['plan','Survey and build','Cut channels, till salt, set the work roster and develop the eight districts.'],
     ['trade','Supplies and caravans','Make brick or gather grain by hand. Trade at a caravanserai.'],
@@ -500,16 +500,16 @@ function scene(c){
   if(f.site>=0){
     const i=f.site,p=f.lots[i]
     return led(f)+'\n\n'+level+'\n'+plots[i]+', '+soils[i]+'. '+district(f,x,i)+'. Neighbours '+list(near[i].map(k=>ids[k]))+(spokes.includes(i)?' and well.':'.')+'\n\n'+
-      (p.use?trades[p.use][3]+' ':'')+'Water crosses open channels at or below flood level. Wet groves gain 1 salt per harvest (−2 grain each, max 3). Dry soil or a working wet marsh next door clears it.'
+      (p.use?trades[p.use][3]+' ':'')+'Water crosses open channels at or below flood level. Each salt costs a grove 2 grain. After the crop comes in, a worked wet grove gains 1 salt, up to 3. A dry harvest or a working wet marsh next door clears the salt instead.'
   }
   const lines=[led(f)]
   if(f.menu==='guild')return lines[0]+'\n\n'+factoryText(c,x.run)
-  if(f.menu==='trade')return lines[0]+'\n\nKilns, schools and groves provide city stores. Build a caravanserai to ship brick to Penny Fold.'
+  if(f.menu==='trade')return lines[0]+'\n\nGroves feed the city, kilns make brick and schools write tablets. A caravanserai lets you sell brick or ride the train to Penny Fold.'
   if(f.menu==='council')return lines[0]+'\n\nFirst speaker · '+founding[f.patron][0]+'. '+founding[f.patron][1]+(f.pact?' Language edict in force, costing up to 1 tablet per harvest.':'')+f.accord.map((a,g)=>a<0?'':'\n'+names[g]+' · '+demands[g][1+a][3]+'. '+demands[g][1+a][4]).join('')+'\n\n'+list(people.map((p,i)=>p+([f.host,f.boat,f.alphabet][i]?' ✓':'')))+(f.secret?' and Let, speaking for those who do not write.':'.')
   lines.push(level+'\n'+[[0,1,2],[3,-1,4],[5,6,7]].map(row=>joined(row.map(i=>i<0?'Well':district(f,x,i)))).join('\n'))
-  if(f.menu==='plan')lines.push('Numbers are sill heights. Water flows through linked channels at or below flood level. Districts share edges. Staffed first to last, one family per workplace · '+list(f.order.map(i=>ids[i]))+'.')
+  if(f.menu==='plan')lines.push('Water crosses shared edges through open channels with sills at or below flood level. Arrows show the next gate setting. One family per workplace, in this order · '+list(f.order.map(i=>ids[i]))+'.')
   else{
-    lines.push('Harvest '+(f.pulse+1)+' after feeding '+x.eat+' grain · '+prospects(f,x)+(f.gates?'':' · gates closed'))
+    lines.push('Harvest '+(f.pulse+1)+' after feeding '+x.eat+' grain · '+prospects(f,x)+(f.gates?'':' · immigration closed'))
     if(x.run)lines.push(x.run.label+(x.run.reason?' · '+x.run.reason:''))
     if(f.event>=0)lines.push(events[f.event][0])
   }

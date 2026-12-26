@@ -11,7 +11,7 @@ import tests from './reliquary/replays.mjs'
 function finish(c){
   const f=c.f,b=f.b,r=f.run
   if(b.fail){
-    c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” Unbanked slip, beds and statements stay below. You keep your own patterns.')
+    c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” You can still feel the lift rope running through your fingers. Everything in the lift stays below, including any coin and signed statements. You keep the patterns you learned.')
     returnBox(f,r)
     f.run=null;f.b=null;c.move(clinic);return
   }
@@ -105,7 +105,7 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.run&&c.at===vault)return 'Only lane actions move the sentries. The lift saves cleared beds, coin and slip. Breaking loses all three.'
+    if(f.run&&c.at===vault)return 'Only lane actions move the sentries. Ride the lift to bank everything from cleared lanes. If the shell breaks first, you lose the whole load.'
     if(f.run)return 'Your clay body is waiting at the Spare Arms in Kettle Country.'
     if(!f.first)return
     return 'The Spare Arms in Kettle Country · '+(f.home?'Bet is home. '+f.known.length+' finger patterns.':f.spoke?'Escort Bet’s ambulance train.':f.pin?'Look for Bet in the root hospital.':'Reach the bell after three lanes.')

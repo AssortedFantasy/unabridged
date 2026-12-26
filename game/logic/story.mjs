@@ -20,7 +20,7 @@ const trials={
   beat:{limit:16,pass:s=>s.notes.join(',')==='2,4,8,10,14,16',
     task:'There are four more beats at the market. Ring on 2, 4, 8, 10, 14 and 16. No extra bells.'},
   mail:{blind:'rrww',task:'Post four new letters at the Meridian. Blue to 1, plain to 7. Forget each address by the end of the delivery beat.'},
-  rescue:{vents:(t,x)=>x===6,task:'Two baskets to Copper Delve. The vents have moved to stop 6. Two bells together raise the shutter for nine beats. Avoid all steam.',
+  rescue:{vents:(t,x)=>x===6,task:'Two baskets to Copper Delve. The vents have moved to stop 6. Two bells together raise the shutter for nine beats, or twelve with a signal relay. Avoid all steam.',
     tip:'Protect your carrier from the steam at 6. Also remember the spring when turning back from the dock.'}
 }
 export function service(f,id){

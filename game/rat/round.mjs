@@ -114,7 +114,7 @@ export function abandon(c,cause) {
 function leave(c,washed = false) {
   const f = c.f, r = f.run, ward = wards[r.ward]
   if (washed) {
-    abandon(c,r.hp<=0?'The last of your wax runs out.':'The big flood rolls over the rooftops.')
+    abandon(c,r.hp<=0?'The last of your wax runs out. A cold drop lands on your real wrist.':'The flood rolls over the rooftops. You feel the string bite into your wrist.')
     c.move('ratYard')
     c.hurt(3)
     return
@@ -344,7 +344,7 @@ export function streetActions(c,add) {
     m.push('The Company hears the little click and reverses the drum.')
   },'Clockwork')
   act('pace','Let a beat pass','Stand still. Guards act and the wash advances.',m=>m.push('Tick.'),'Clockwork')
-  free('bail','Cut the string and flee','Lose the haul and take 3 damage before guard. Up to two pocket items and one trade good stay here until your next visit.',()=>{
+  free('bail','Cut the string and flee','Take 3 damage before guard. This can knock you out. Leave up to two pocket items and one trade good here. Lose the rest and replace any previous cache.',()=>{
     abandon(c,'You let go.')
     c.move('ratYard')
     c.hurt(3)

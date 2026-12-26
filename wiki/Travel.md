@@ -8,10 +8,12 @@ The Map puts up to five recent destinations first. A stop counts when you do som
 
 | What you know | Where to look |
 | --- | --- |
-| The next town | **Travel** lists adjacent roads and some special ways out. Ordinary roads run both ways. |
-| Part of a place name | **Map** searches public roads from here. Try “Orra” to avoid worrying about the apostrophe in the keep's name. |
+| The next town | **Travel** lists adjacent roads and some special ways out. Expand **All destinations** at a busy junction. Ordinary roads run both ways. |
+| Part of a place name | **Map** searches public roads from here. Try “Orra” or “Keep Orra” for Saint Orra's Keep. |
 | A story title or subject | **Guide** searches adventure titles, starting places and short descriptions. It puts nearby stories first. |
-| A person or a clue | Check **Journal** and **Log** for the last place mentioned. A name buried in dialogue may give no Guide results. |
+| A person or a clue | Try **Find a lead or deed** in a long **Journal**. For a name you heard in conversation, check **Log**. |
+
+To resume a story, choose **Pin** beside its lead or search a long **Journal**. **Revisit** can offer a road to a place you've already visited in that story. For example, **Guide** takes you to Twelve Towers for Nine Shutters. If you left a match with Lolo unfinished, look for “Lolo” in your journal and expand **Revisit Nine Shutters** to check the walk back to the court.
 
 A Map walk follows a route with the fewest public road segments. The hour estimate assumes one hour per segment. The game takes each step in turn, so any changes to travel time still apply. A walk can end early if you lose health or get diverted. Check where you arrived. **Undo** takes back the whole walk.
 

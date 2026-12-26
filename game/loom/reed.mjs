@@ -83,7 +83,7 @@ export function editor(c,add,reed,rows,max,tools=6) {
       reed.trace=!reed.trace;c.log(reed.trace?'A boy drops a handful of marbles down a model of the chutes.':'You fold up the layers of horn.')
     })
   }
-  change('cut','Write the whole strip',modes.slice(0,tools).map(([k,n])=>n+' '+k+'A').join(' · ')+'. Separate gates with spaces.',s=>load(parse(s)),
+  change('cut','Write the whole strip',modes.slice(0,tools).map(([k,n])=>n+' '+k+'A').join(' · ')+'. Spaces and commas are optional.',s=>load(parse(s)),
     '',{label:'Gates, left to right',initial:reed.tape.join(' '),limit:60})
   if(f.best.first)change('book','Three spare strips','Name, save or fit a cut anywhere in the Drop House.',()=>{
     reed.panel='book';c.log('The strips hang beside the door on an old spur.')

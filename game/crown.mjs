@@ -61,7 +61,7 @@ export default {
     if(c.at===tree)return treeScene(c)
     const f=c.f,i=places.indexOf(c.at)
     if(c.at!==seat&&i<0)return
-    if(!f.started)return i<0?'“My mother is nineteen,” says Queen Iva. “I am forty-six. I have children older than she is. We have not done well at sharing the years.” She looks at you over the rim of the cup. “Would you like to try?”':'Turn back to the Hall of Boughs to take up the silver cup.'
+    if(!f.started)return i<0?'“My mother is nineteen,” says Queen Iva. “I am forty-six. My eldest boy is five years older than his grandmother. We have not done well at sharing the years.” She looks at you over the rim of the cup. “Would you like to try?”':'Turn back to the Hall of Boughs to take up the silver cup.'
     if(i>=0)return fiefScene(f,i)
     const head=sovereign(f)+'\n'+summary(f)
     if(f.page==='wars')return head+'\n\n'+embassyText(f)
@@ -77,7 +77,7 @@ export default {
     if(!f.started){
       if(i<0)add('cup','Take the cup of years',{hint:'Start the first of eight councils. Only a confirmed division advances local years.'},()=>{
         Object.assign(f,begin(),{started:true})
-        c.log('The queen puts the silver cup into your hands. Summer is warm against your fingers.\n\n“At the eighth horn the White Hunt will come through the tree. My husband went up it for a ladder twenty years ago. If he comes down again I would like there to be a country for him to come home to.”\n\nSpend orders on family or estates, then divide the years. You can leave whenever you like.')
+        c.log('The queen puts the silver cup into your hands. Summer is warm against your fingers.\n\n“At the eighth horn the White Hunt will come through the tree. My husband went to fetch a ladder twenty years ago. Every time a chair scrapes on the floor I look up.”\n\nShe steadies the cup. “If he does come down I would like there to be a country for him to come home to.”\n\nSpend orders on family or estates, then divide the years. You can leave whenever you like.')
         grant(c,'cup','Accepted the cup of years')
       })
       return

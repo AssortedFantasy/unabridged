@@ -18,7 +18,7 @@ export const cards={
   },
   mint:{
     name:'Tin whistles',line:'SHP.QLD',queue:'rrr',limit:52,goal:3,wear:2,recipe:{r:'HPQL'},
-    task:'Make three whistles. Heat, press, quench, lathe in order. Each tool jams after every second use. Ring on a jam to free it. Iron cools after four beats without pressing.',
+    task:'Make three whistles. Heat, press, quench, lathe in order. Normally each tool jams every second use and iron stays hot for four beats. With the self-cleaning die, jams come every fifth use and heat lasts six beats. Ring to clear a jam.',
     tip:'Add “can fit → Fit” and “tool jammed here → Ring” above carrying. Fix jams on the return journey or on the next approach.',
     story:'Tay strikes the three blanks on the table. Three different notes. “If the finished ones all sound the same I’ll eat this cap.”',
     won:'The spring-mender takes a pinch of snuff and considers the cap. “One of them is a hair flat. God be thanked.”'
@@ -26,7 +26,7 @@ export const cards={
   steam:{
     name:'Before the relief valve',line:'S.....D',limit:25,goal:2,queue:'rw',
     vents:(t,x)=>x===3||x===6,
-    task:'Two deliveries, no steam burns. Stops 3 and 6 vent every beat. Leap two stops with a full spring. After a leap allow two ordinary beats for rewinding.',
+    task:'Two deliveries, no steam burns. Stops 3 and 6 vent every beat. Leap two stops with a full spring. Leave two beats between leaps, or one with the short-return spring.',
     tip:'Test “carrying” AND “unsafe toward +” to leap on the way out. Reserve the other leap for an empty hand and danger toward −. Wait for the spring when necessary.',
     story:'The man who very nearly sold the valve to the navy has offered to stand guard with a bucket. You ask him instead to take several steps back.',
     pass:s=>!s.scald,feedback:'Any contact with steam spoils this certificate, even with an empty hand.',
@@ -41,21 +41,21 @@ export const cards={
   },
   sluice:{
     name:'The narrow canal',line:'S.BGB.D',goal:2,limit:31,queue:'rr',
-    task:'Two deliveries. Ring on either bell to raise the shutter for the next three beats. “Call here” means you are on a bell beside a closed shutter.',
+    task:'Two deliveries. Ring on either bell to raise the shutter for three beats, or six with a signal relay. “Call here” means you are on a bell beside a closed shutter.',
     tip:'Prioritize calls above motion. Watch the shutter clock from the far side on the return journey.',
     story:'Men once hauled the bobbins across the water by hand. The shutter kept in the smell. Since the men went below the smell has become valuable to science.',
     won:'A long pale animal in a glass cylinder takes the air as Wool comes back from the far bank. Tay calls it Cousin.'
   },
   choir:{
     name:'Both banks at once',line:'SB.G.BD',goal:2,limit:36,queue:'ww',starts:[1,6],twin:true,duration:9,
-    task:'Deliver two. Only ringing both bells together opens the shutter for nine beats. A starts at 1. B can wait on 6. Bodies can share a stop.',
+    task:'Deliver two. Ring both bells together to open the shutter for nine beats, or twelve with a signal relay. A starts at 1. B can wait on 6. Bodies can share a stop.',
     tip:'The spare body can use A’s own strip. Put “call here → Ring” first, then “second body → Wait”. Both must be able to ring when the gate closes.',
     story:'This valve was designed by two brothers who so distrusted each other they refused to live on the same side of the water.',
     won:'The last bobbin goes over just as the second bell falls silent. The two bodies stay there a beat, face to face, looking for another question.'
   },
   bridge:{
     name:'A change of trains',line:'S.BGHPD',goal:2,limit:38,queue:'wr',recipe:{w:'HP',r:'HP'},wear:1,
-    task:'Send two wheels through a one-way shutter. Tools jam after each operation. The shutter stays open for twelve beats. Leap from 5 to 3 on the way back before it closes, or keep the crossings short.',
+    task:'Send two wheels through a one-way shutter. Tools jam every use, or every fifth use with the self-cleaning die. The shutter opens for twelve beats, or fifteen with a signal relay. Leap from 5 to 3 on the way back before it closes, or keep the crossings short.',
     duration:12,
     tip:'First piece reaches 3 on beat 3. Ring there on 4, then move. Give on 11 and hurry back. Clear jams on the second delivery.',
     story:'The train companies are haggling over a mile of track. Each has agreed to maintain the half nearest its own bank, including the two feet where the halves almost meet.',
@@ -120,7 +120,7 @@ export const services={
   },
   rescue:{
     name:'Under the stairs',line:'S.BGB.D',goal:2,queue:'rw',limit:37,starts:[1,5],twin:true,duration:9,
-    task:'Two rescue baskets across the shutter. Bells 3 and 5 together buy nine beats. The tunnel vents on stop 2 in both directions every beat. No burns.',
+    task:'Two rescue baskets across the shutter. Bells 3 and 5 together buy nine beats, or twelve with a signal relay. The tunnel vents on stop 2 in both directions every beat. No burns.',
     vents:(t,x)=>x===2,
     tip:'A can leap from 1 to 3 and back. Start from Both banks at once, then add leap rules by exact stop and load.',
     story:'A small band of holdouts from the last rent strike live under the floor. They are not on the roll of tenants. By the landlord’s arithmetic this means there is nobody to bring out.',
@@ -183,7 +183,7 @@ export function factory(f,id){
   const line='S'+f.tools+'D'
   return fitRail({
     name:o.name,line,limit:60,queue:'rrrr',goal:4,wear:2,recipe:{r:o.recipe},
-    starts:f.pair?[1,1]:[1],task:'Quota '+o.need+' of 4 · '+[...o.recipe].join(' → ')+'. Every second use jams a tool. Ring to clear it. Press hot iron within four beats. A and B can pass each other. A takes first.',
+    starts:f.pair?[1,1]:[1],task:'Quota '+o.need+' of 4 · '+[...o.recipe].join(' → ')+'. Tools jam every second use, or every fifth use with the self-cleaning die. Ring to clear a jam. Press heated pieces within four beats, or six with the die. A and B can pass each other. A takes first.',
     tip:'Put jam and fit rules before walking. Tools work on either trip. Rearrange heads on the floor, or program a return pass. Jams belong to the line, not the individual body.',
     story:o.desc
   },f.rig)

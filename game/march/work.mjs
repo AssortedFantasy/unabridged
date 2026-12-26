@@ -36,12 +36,12 @@ const guideSea=f=>{
 const guideSnow=f=>{
   if (f.spine) return 'The slate crews have moved on. The dressing floor at E6 still has stores.'
   if (f.crew===2) return 'Carry the workmen’s record down to D7.'
-  if (f.crew===1) return 'One group is out. Get the others out too.'
-  if (f.bell) return 'Dig at C4 or E2. Time matters from the first excavation.'
+  if (f.crew===1) return f.dug.includes('C4')?'The miners are out. Dig for the signallers at E2.':'The signallers are out. Dig for the miners at C4.'
+  if (f.bell) return 'Dig at C4 or E2. The first cut starts the clock on saving the tools. Both crews can always be rescued.'
   return 'Find out who worked the mountain. Check D7, the cutter’s shed, or D4, the high shelter.'
 }
 const guideGrass=f=>{
-  if (f.chalk) return f.chalk==='road'?'There are watering rights along the road.':'See the cattle buyer at G4.'
+  if (f.chalk) return f.chalk==='road'?'All four wells now offer shelter and water.':'Collect a daily share of curd at G4.'
   if (!f.herd) return 'Meet the drovers at A4.'
   const h=f.herd
   return 'Drove at '+h.id+' · '+h.size+' head · thirst '+h.thirst+'/10 · panic '+h.panic+'/8 · '+(h.follow?'following.':'waiting.')+' Reach G4. Wells at A5, D2, F3 and F7. Visited · '+(h.visits.join(', ')||'none')+'.'
@@ -52,7 +52,7 @@ export function localStory(c) {
   if (!t) return ''
   const hints=objectives(f)
   if (t.i===0 && f.rescue?.carry) hints[0]+=' Blanket warmth '+f.rescue.warm+'/10.'
-  if (t.i===2 && f.clock && f.crew<2) hints[2]+=' '+Math.max(0,f.clock-c.hour)+' hours to save the equipment.'
+  if (t.i===2 && f.clock && f.crew<2) hints[2]+=f.clock>c.hour?' Finish within '+(f.clock-c.hour)+'h to save the tools too.':' The salvage deadline has passed. The crew can still get out.'
   return hints[t.i]
 }
 function fold(c,add,id) {
@@ -114,7 +114,7 @@ function fold(c,add,id) {
           refuge(c)
           c.mark('len','Brought Len out of the dog sink')
           if (r.warm>0&&!r.slow) c.give('marchFlag')
-          c.log('The cart has a down mattress in it. Len makes them lift the dogs in first. Then he asks you to reach inside his shirt.\n\nIt’s a deed to the old garden at G7. One signature would give him a place to live. Another would sell it to his brother and put a public carrier on the road at F4. “I’m not going to sign it,” he says. “I can’t read.”')
+          c.log('The cart has a down mattress in it. Len makes them lift the dogs in first. Then he asks you to reach inside his shirt.\n\nIt’s a deed to the old garden at G7. One signature would give him a place to live. Another would sell it to his brother and put a public carrier on the road at F4.\n\n“I can’t read,” he says. “My brother reads me the bit about the cart. My son reads me the bit about the trees.” He pulls you down by the sleeve. “Read me the whole bloody thing.”')
         })
       }
     }
@@ -265,7 +265,7 @@ function mountain(c,add,id) {
           c.give('marchAxe')
           c.mark('tools','Got the cutters and their tools out before the thaw')
         }
-        c.log(f.savedTools?'You pull up the last box of steel before the dark water reaches it. The crew give you a blue wedge.':'You get the crews out by a rope. By the time anyone thinks to go back for the tools there is only black water in the hole.')
+        c.log(f.savedTools?'You pull up the last box of steel just as the first black water wells through the handles. Each tool has a name cut into it. The crew pick out a blue wedge with a clean face and pass it to you.':'The last cutter comes up holding a key between his teeth. He looks down at the black water where the tool chest went under. After a while he works the key back onto the ring with his house key.')
         c.log('The mark book is in your hands. Take it to the cutter’s shed, D7.')
       } else c.log('The seep has opened. '+window+' hours from the first cut to get the tools out of the other gallery. The crew can still be rescued later.')
     }
@@ -345,7 +345,7 @@ export function travelled(c,party) {
 }
 function grass(c,add,id) {
   const f=c.f,h=f.herd,ask=choice(c,add,'The drive')
-  if (!h && id==='A4'&&!f.chalk) ask('drove','Take the six young cattle','Get them to G4. They drink at wells. Panic 8 or thirst 10 loses one. Visit two wells to claim grazing rights.',1,()=>{
+  if (!h && id==='A4'&&!f.chalk) ask('drove','Take the six young cattle','Drive them to G4. Panic 8 or thirst 10 loses one. For watering rights, visit two different wells and arrive with at least four head.',1,()=>{
     f.herd={size:6,id,thirst:1,panic:0,follow:true,visits:[]}
     c.log('The buyer wants the yearlings hot and blown when they arrive. They weigh less. Their owner strokes the ears of the smallest one. “You could take the long way round instead. Let them have their fill at two of the wells and you’ll prove we still use the route.”')
   })

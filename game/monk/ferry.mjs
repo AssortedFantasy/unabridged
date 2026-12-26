@@ -73,9 +73,9 @@ const folk=[
   }
 ]
 const rules={
-  pot:['The Open Pot','Start with nine rice. Idle students share their rest.'],
-  loft:['The Night School','One extra level when teaching a class at night (18–05).'],
-  bridge:['The Bridge Crew','Repair work earns twice as much timber. Each new class starts with a sound roof.']
+  pot:['The Open Pot','Start with nine rice. Rest clears two fatigue per tide instead of one.'],
+  loft:['The Night School','Start a tide between 18:00 and 05:00 to teach one extra level per lesson.'],
+  bridge:['The Bridge Crew','Start with three boards and room for three lessons per tide. Repairs fit two boards at a time.']
 }
 const active=f=>f.boat.map((p,i)=>p.called?i:-1).filter(i=>i!==-1)
 const name=i=>folk[i].name
@@ -110,9 +110,9 @@ function release(c,i){
   c.log(name(i)+' comes off the list for '+jobNames[k]+'. '+(p.tired>=3?'Time for a rest.':'That lesson is already learned.'))
 }
 const signals=[
-  ['Shoulder','Unload every box and collect a store for each.','One taps the pole from below. The other takes the weight before the tap can be felt through the wood. They practise with a pot of boiling water.'],
-  ['Flying change','Gain three time and shed two strain.','One runs up beside the boat. The other jumps off. For a moment all four feet are in the air. The pony, who has been watching closely, tries it too.'],
-  ['The long question','Turn up to three strain into listening.','One asks a question. The other holds up a hand for silence. They wait so long that a woman fishing off the stern looks up and answers it.']
+  ['Shoulder','Unload every box and collect a store for each.','Two taps under the pole mean “I have it.” They practise with a full bowl balanced on the box. It takes most of the afternoon to get both pairs of boots dry.'],
+  ['Flying change','Gain three time and shed two strain.','An open hand held low, palm backwards. You run up behind and slip your hand under it. For half a stride you have the very peculiar sensation of running on four legs.'],
+  ['The long question','Turn up to three strain into listening.','“When did you last go home?” One finger goes up beside the ear. They wait so long that the woman hanging out sheets on the old river bed looks over and says, “Nine years come Tuesday.”']
 ]
 function partners(c,add,i){
   const f=c.f,p=f.boat[i],k=folk[i].wish
@@ -126,7 +126,7 @@ function partners(c,add,i){
       hint:'Spend one rice. Both gain one fatigue. '+(gainBy?name(j)+' gains '+Math.min(2,gainBy)+' '+styles[k]+'. ':'')+'One pair per style. On the carrier road, instead of ordinary relief • '+help},()=>{
       f.rice--;p.tired++;q.tired++;gain(q,k,Math.min(2,gainBy))
       ;(f.relays??={})[k]=[i,j]
-      c.log(name(i)+' shows '+name(j)+' the signal. '+line+' They draw it beside their names in the common book.')
+      c.log(name(i)+' shows '+name(j)+' the signal. '+line+' They draw it on a leaf for the common book. Underneath, in two hands, they sign their names.')
       release(c,i);release(c,j)
     })
   }
@@ -134,7 +134,7 @@ function partners(c,add,i){
 export function relay(c,add,g){
   for(const [k,[i,j]] of Object.entries(c.f.relays||{})){
     const [signal,help]=signals[k],pair=name(i)+' and '+name(j)
-    add('signal'+k,signal+' • '+pair,{hours:0,group:'Ferry signals',hint:help+' Uses the ferry’s relief for this journey.',
+    add('signal'+k,signal+' • '+pair,{hours:0,group:'Ferry signals',hint:help+' Choose one signal or ordinary relief per journey.',
       disabled:k==='0'&&g.boxes<=0?'No boxes left.':k==='2'&&!g.strain?'No strain to share.':''},()=>{
       g.shelter=true
       const n=Math.min(3,g.strain)
@@ -142,9 +142,9 @@ export function relay(c,add,g){
       if(k==='1'){g.left+=3;g.strain=Math.max(0,g.strain-2)}
       if(k==='2'){g.belief+=n;g.strain-=n}
       c.log('You make the sign that '+pair+' drew in the book. '+[
-        'A hand under each box. Before the load can shift, the last of it is on a little cart. The driver passes you a parcel of hot cakes.',
-        'Two runners come up behind you and take the chair at a gallop. The passenger never feels the change.',
-        'The strangers at the back take your share of the pole. You walk beside the chair. After a long silence your passenger begins again, a little further back this time.'
+        'Tap tap. The team at the cart takes the weight. A can of milk stands on the last box to go aboard. Nothing spills. The driver pays the freight in hot cakes.',
+        'A warm hand meets yours from behind. You step out of the way and the chair goes by at a run. The passenger is still watching you, waiting for the jolt.',
+        'A stranger takes your share of the pole. You walk beside the chair, one finger to your ear. Beyond the next bend your passenger says, very quietly, “Which home?”'
       ][k])
     })
   }
@@ -171,10 +171,10 @@ function perform(c) {
     } else {
       const n=1+Number(f.depth[k]>=2)+Number(f.rule==='loft'&&(c.time<6||c.time>=18))+Number(k===2&&has(f,3,0))
       gain(p,k,n)
-      report.push(name(i)+' applies '+styles[k]+' • '+[
-        'A hand on the beam. A foot very carefully placed between two splinters.',
-        'A step so light the deck hardly notices.',
-        'A question put to an empty stool. Everyone waits for an answer.'
+      report.push(name(i)+' practises '+styles[k]+' • '+[
+        'Take the weight of the beam on the heel. Now let go with one hand.',
+        'Walk the loose boards. Try to leave the cat asleep.',
+        'Ask the empty stool a question. Keep the next breath for the answer.'
       ][k])
     }
   }

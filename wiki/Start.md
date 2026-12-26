@@ -37,8 +37,9 @@ Pick a story by what you feel like doing. Enter a bold name in **Guide** for the
 
 ## When you come back
 
-- **Journal** lists leads. Expand **Other leads** and pin the one you're following. When the list grows, search your leads, personal notes and deeds by name or clue. A pinned lead or search result can show **Choices here** or a road back to a place you've visited. Expand the route to check the walk. **Deeds** records milestones and the day you reached them.
-- Press **/** to search local choices and travel. In a busy place, **Pin first** keeps a group near the top for future visits. **Again** repeats a choice that's still available.
+- Open **Journal** for your leads. If you have more than four, expand **Other leads** or type a name or clue in **Find a lead or deed**. This also searches personal notes. **Pin** keeps one lead first. **Deeds** records milestones and the day you reached them.
+- On a pinned lead or search result, look for **Choices here** to see local actions or **Revisit** to check a road back. Choose **Close** beside the choice search to see everything here again.
+- On a phone, tap **Choices** to skip straight to your options. In a busy place, use **Find a choice** or press **/** to search actions and destinations. **Pin first** keeps a group near the top on future visits. **Again** repeats a choice that's still available.
 - Open **Character** or your name for [training](path.md), [identity and outfits](profile.md). You can keep notes under Identity.
 - **Map** finds public roads to places, including ones you haven't visited. For a room you entered through a story choice, look for a local exit first. See [Travel](Travel.md).
 - **Undo** reverses a recent choice. For a fork you want to revisit another day, use **Saves** to make a copy before choosing. See [Rules and saves](Rules.md).

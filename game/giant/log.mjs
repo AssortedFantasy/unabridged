@@ -118,7 +118,10 @@ export function echoes(c,add){
   add('echo',action,{hours:1,hint:'Recognise the stroke of the fish. Permanent +1 '+trait+'.'},()=>{
     f.heard.push(k)
     c.log(line)
-    if(f.heard.length===4)c.mark('echoes','Heard the great fish from all four shores')
+    if(f.heard.length===4){
+      c.mark('echoes','Heard the great fish from all four shores')
+      c.log('You know the length of the pause now. You can take your hand away, walk a little way up the bank and put it down on the earth again just as the next stroke comes through.\n\nThis time you let it go by.')
+    }
   })
 }
 export function bonuses(c){
@@ -143,7 +146,10 @@ const years=[
  'A fine red root has passed through the eye of the needle you dropped the first summer. You leave the two growing together.',
  'The left hand has forgotten how to release the line quickly. Three days with a cord running over a stump before you can drop it cleanly without looking.',
  'The bucket has gone to a heap of black staves round a full-grown bush. You put your fingers round the stem. Your fingertips meet behind it.',
- 'You suddenly remember the word for the bit of skin between your fingers. For a good part of a morning you go round naming the parts of your hand.'
+ 'You suddenly remember the word for the bit of skin between your fingers. For a good part of a morning you go round naming the parts of your hand.',
+ 'Somebody has written directions to the slip on the back of a bill for lamp oil. Turn left at the bush. You remember hanging the bucket there.',
+ 'There is a second set of cuts on the inside of the door, low down. Somebody has been measuring a child here. The top mark is level with the latch.',
+ 'A young woman comes down to ask if the old boatbuilder is still alive. You give her a hand with the broken seat. It comes to you halfway through the work who she meant.'
 ]
 export function anniversary(c){
   const f=c.f
@@ -151,7 +157,12 @@ export function anniversary(c){
   const n=Math.floor((c.hour-f.start)/1344)
   if(n<=f.lastYear)return
   f.lastYear=n
-  c.log('Year '+(n+1)+' on the slip. '+(years[n-1]||'You take another shaving off the door. A thin line of light comes through. You go and look for another board.'))
+  c.log('Year '+(n+1)+' on the slip. '+(years[n-1]||[
+    'You take another shaving off the door. A thin line of light comes through. You go and look for another board.',
+    'You buy a new knife. It is the same pattern as the old one. Laid side by side on the step, one blade is nearly twice the width of the other.',
+    'On the other side of the bay a roof catches the sun. You can still pick out the one red tile. To thread the needle now you have to hold it at arm’s length.',
+    'A boy comes round selling bait. You show him how to turn the hook so it comes free of the rag. He shows you a better way.'
+  ][(n-years.length-1)%4]))
 }
 export const sky=[
  'The water has no surface in the dark. The thin salt smell comes and goes according to which way the boat swings.',
