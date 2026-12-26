@@ -12,7 +12,7 @@ import {items,market,merchant,shift,rooms,roomText,cook,fits,dye,bathScene,furni
 import {berths,berthScene,sail,seaText,finish} from './port/passage.mjs'
 import {field,beds,dawn,rows} from './port/sluices.mjs'
 import {chamber,civicTick,laws,elections,tally,pollText,registerScene} from './port/court.mjs'
-import {rites,observance,visit,cliff,reunion} from './port/faith.mjs'
+import {rites,observance,visit,cliff,reunion,burialNote} from './port/faith.mjs'
 import {households} from './port/households.mjs'
 import {audit,labour,labourNote,auditNote,result} from './port/labour.mjs'
 import {wellItems,wellInit,wellStreet,wellPages,wellScene,wellNote} from './port/well.mjs'
@@ -161,7 +161,7 @@ function scene(c){
 function journal(c){
   const f=c.f,a=[]
   if(!f.been)return
-  a.push(wellNote(c))
+  a.push(wellNote(c),burialNote(f))
   if(f.run)a.push(pollText(c))
   if(f.bill)a.push('Division in '+(f.bill.due-c.hour)+'h. '+tally(c).split('.')[0]+'.')
   if(f.rent>c.hour&&!f.deed)a.push('Eight Doors · lease '+(f.rent-c.hour)+'h.')

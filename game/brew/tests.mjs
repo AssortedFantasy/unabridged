@@ -5,6 +5,8 @@ export const start=[home,b('lesson','mud','air'),'go:brewStill']
 export const mate=(a,d,...mods)=>b('pick'+a,'pick'+d,...mods,'fire')
 export const pair=(a,d,...mods)=>mate(draws[a],draws.find(k=>signsOf[k][1]===d),...mods)
 export const tests=[
+  {name:'Self-taught at the garden bench',steps:[home,b('mud','air'),'go:brewStill',b('test',...draws.map(id=>'test'+id))],
+    check:c=>!c.f.lesson&&draws.every(id=>c.f.known[id]&&c.count(id)===1)&&c.count('brewDross')===12},
   {name:'Leeches leave a supper belt alone',steps:[
     'go:coreBoar','boar:name','boar:seatmouth','boar:match','boar:eat0','boar:eat3','boar:eat8','boar:eat9','boar:eat13',
     'wear:coreBelt','go:inn',start,pair(1,0),pair(0,1),b('case','drinkbrewLeech','drinkbrewClover'),'rest','remove:coreBelt'],

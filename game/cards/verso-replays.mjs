@@ -12,6 +12,15 @@ const runs={
 }
 const route=k=>[pick('sail'+k),runs[k].split(' ').map(p=>pick('rvpair'+p[0]+' rvland'+p[1])),pick('rvsign')]
 export const versoTests=[
+  {name:'Loose leaves without the sock mender',steps:[
+    enter,route('cast'),route('debt'),route('helm'),route('knot'),
+    pick('rvpeople rvseecast rvescort rvseedebt rvescort rvseehelm rvescort rvout'),
+    'go:green','go:vine','go:free','go:spire','cards:settlehelm','go:free','go:court','cards:settledebt','go:still','cards:settlecast',
+    'go:court','go:free','go:vine','go:green','go:cardsParlour',pick('verso rvriver rvspine rvbindloose rvpeople rvseecast rvdoor helpcast')
+  ],check:c=>c.done('cards:boundloose')&&!c.done('cards:backpint')&&c.at==='still'&&c.count('salt')===2},
+  {name:'Two days of their own printing',steps:[enter,Object.keys(runs).map(route),
+    pick('rvspine rvbindleaf rvprint rvout verso'),'rest','rest','rest','cards:rvprint'
+  ],check:c=>c.done('cards:boundleaf')&&c.count('coin')===27&&c.f.proofs===40&&c.f.verso.edition===c.day},
   {name:'Slag Cart pays the face fare, even after rewind',steps:[enter,
     pick('saillock rvpair1 rvland0 rvpair0 rvpay0 rvland1 rvundo rvpair0 rvpay0 rvland1')],
     check:c=>{const b=c.f.verso.game.b;return b.results[1].sums.join()==='8,8'&&b.brass.join()==='2,2'}},

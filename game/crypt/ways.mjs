@@ -157,7 +157,9 @@ function control(c,add,field) {
       if(!open&&k==='water')wake(c,'flood')
       const nxt=spread(f)
       const changed=nxt.filter((x,i)=>stateText(x)!==stateText(field[i])).length
-      c.log((open?'I turn the fitting a half turn to the right.':line)+' '+changed+' rooms changed. Here · '+stateText(nxt[n])+'.')
+      const effect=changed?changed+(changed===1?' room changed.':' rooms changed.'):
+        open?'Capped here. The surrounding flows hold steady.':'The source is open. Other flows mask its effect.'
+      c.log((open?'I turn the fitting a half turn to the right.':line)+' '+effect+' Here · '+stateText(nxt[n])+'.')
       if(changed>=6)c.mark('river','Changed the weather in six chambers at once')
     },{cost:open || t&&on(c,t)?{}:cost})
   }

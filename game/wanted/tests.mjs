@@ -43,6 +43,8 @@ export default [
   test('receipt while suspended','viewstreet dip @market @quay @free @court @gaolSteps !gaol:surrender pause !gaol:piece !gaol:piece !gaol:release @court sign',c=>c.has('gaolPay')&&!c.f.cases.length&&c.f.closed===1),
   test('second and third escape',laundry+escapeAgain+' viewhome pause'+escapeAgain+' sign',c=>c.f.cases.length===1&&c.f.cases[0].severity===4),
   test('payroll',payroll+' share',c=>c.done('wanted:steward')),
+  test('All four receipts and the first audit','@market !buy:wood !buy:rope !buy:ink @pass viewhome viewstreet viewcrew hire0 @market viewhome viewstreet brigade viewcrew runbox driver @quay !fish viewhome viewcrew hire2 dock @free viewhome viewcrew hire1 docket @court viewhome viewcrew audit sendup profit',c=>c.done('wanted:auditor')&&c.has('wantedRing')&&c.f.ends.evidence===4&&c.f.cover===5),
+  test('The pass goes on ahead of the coach','@market !buy:wood !buy:rope viewhome viewstreet threat viewcrew runbox climb repair viewhome viewcover fee viewhome viewcrew pilot @quay viewhome viewcrew ford',c=>c.f.job?.used.includes('watch1')&&c.f.job.alarm===3&&c.f.cover===0),
   test('purchase',payroll+' take',c=>c.done('wanted:owner')),
   test('refuge','viewhunt hunt0 @market @green @inn viewhome viewhunt inquire @green viewhome viewhunt waitfor protect @vine viewhome viewhouses lease viewhome viewhunt settle',c=>c.f.outcomes[0]==='shelter'),
   test('duty',chase+' viewhome viewbadge detail script track',c=>c.f.patrol?.hand),

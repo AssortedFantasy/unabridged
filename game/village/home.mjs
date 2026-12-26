@@ -45,7 +45,7 @@ const stages=[
 ]
 const lesson=[
   [['Take the night shift','You walk the boards all night. At dawn a head finally comes to rest on your shoulder.','heart','merry'],['Carve a teething ring','At three in the morning there is a small, determined sawing noise and then, miraculously, silence.','craft','shy']],
-  [['Let the child finish the errand','You follow at a distance. A loaf goes in the mud, is brushed carefully and presented at the right door.','wild','steady'],['Draw a map of the way','A dot for every dog. A cross for the big one. A picture of a hat to stand for you.','lore','careful']],
+  [['Let the child finish the errand','You follow at a distance. At the bakehouse a small voice asks for a receipt. “Only they’ll say I drank it.” The baker writes one in flour on a sleeve.','wild','steady'],['Draw a map of the way','A dot for every dog. A cross for the big one. A picture of a hat to stand for you.','lore','careful']],
   [['Go along the top together','The ground looks a good deal farther off than you expected. A warm hand takes yours.','blade','fierce'],['Organise a race round the safe way','The first three finishers get to ring the school bell. The last gets to call time.','guile','proud']],
   [['Take the penny seriously','You get the book out and enter it in the ledger. A small finger follows the nib from one column to the next.','lore','careful'],['Spend both pennies on a holiday','You are at the ferry before the morning mist has lifted. On the way home you see an otter turn a stone over with its foot.','wild','steady']],
   [['Arrange a place on a cart','The carrier has the good sense to pay a proper wage. The first letter you get has a picture of a waterfall on the back.','guile','proud'],['Ask to be shown the road','It takes you an hour to get your breath back at the top of the pass. From here the whole of Malt End would fit in a pocket.','heart','merry']],
@@ -68,7 +68,8 @@ export function homeScene(c){
   if(f.homeView==='care')return 'Each new arrival needs a bed. Take a child in from the parish, offer a place to an orphan in the lane, or plan a baby with a partner. All are entered in your family book and continue to grow while you travel.'
   if(f.homeView==='kitchen')return 'A good meal takes something filling and something to season it. Use two things from your pack. Stock · '+(f.nest?c.item(f.nest).name:'pot empty')+'. Leftovers · '+f.pantry+' portions.'
   const p=person(f,f.spouse),other=housemate(c)
-  return 'Long Cottage · '+vacancy(f,6)+' free beds. '+(p?'Married to '+p.name+'.':other?'You keep house with '+other+'.':f.widow?'The hook by the door still holds '+f.widow+'’s coat.':'An empty chair at the table.')+'\n\n'+(nursery(f).map(q=>q.name+' · '+age(f,q)+' · '+stages[phase(f,q)][1]).join('\n')||'A row of old pencil marks gives the height of people who grew up in this house.')+(f.bairn?'\nA birth expected on day '+f.bairn+'.':'')
+  const hook=f.chairLeft?'There’s a pale patch where '+f.widow+'’s coat used to hang.':'The hook by the door still holds '+f.widow+'’s coat.'
+  return 'Long Cottage · '+vacancy(f,6)+' free beds. '+(p?'Married to '+p.name+'.':other?'You keep house with '+other+'.':f.widow?hook:'An empty chair at the table.')+'\n\n'+(nursery(f).map(q=>q.name+' · '+age(f,q)+' · '+stages[phase(f,q)][1]).join('\n')||'A row of old pencil marks gives the height of people who grew up in this house.')+(f.bairn?'\nA birth expected on day '+f.bairn+'.':'')
 }
 const courting=[
   ['merry','Dance on the green','The first time round you hit the same patch of loose gravel in the same way. The second time each of you has made a private plan to save the other. The result is a long sit in the grass.','heart'],
@@ -226,7 +227,7 @@ export function homeActions(c,add){
   }
   const other=elsewhere(c),p=person(f,f.spouse)
   const view=(id,title,hint)=>home(add,id,title,hint,()=>{f.homeView=id;c.log(title+'.')})
-  if(p||f.widow)view('private',p?f.homecoming?'Talk about the journey':'Time alone with '+p.name:'Stand by the old coat','Promises, old loves and the time you spend away.')
+  if(p||f.widow)view('private',p?f.homecoming?'Talk about the journey':'Time alone with '+p.name:f.chairLeft?'Remember '+f.widow:'Stand by the old coat','Promises, old loves and the time you spend away.')
   if(!p&&!housemate(c)){
     if(other&&!f.walking)home(add,'invite','Invite '+other+' to keep house','Keep your other home. Share the cottage and plan for children.',()=>{
       f.other=other;note(c,'You leave a second key under a stone. At dusk two pairs of shoes stand side by side under the settle.',true)

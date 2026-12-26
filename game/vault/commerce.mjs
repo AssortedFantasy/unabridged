@@ -107,11 +107,14 @@ export function market(c,add) {
 }
 export function localCase(c,add) {
   const f=c.f,L=f.line,i=L.at,r=L.stations[i],t=towns[i]
+  if(r.case)return
   for(const [title,bill,key,text,hint] of t.choices) {
     const why=!r.opened?'Open the office first':r.trust<3&&!r.trips?'Reach three trust or complete a convoy':''
-    buy(c,add,'case'+key,title,'Settlement',bill,hint+' Permanent.',()=>{
+    const harsh=['tariff','pasture','rent'].includes(key)
+    const reaction=harsh?'Trust −2, anger +2.':key==='bills'?'Trust +2.':'Trust +2, anger −1.'
+    buy(c,add,'case'+key,title,'Settlement',bill,hint+' '+reaction+' Permanent.',()=>{
       r.case=key
-      const harsh=['tariff','pasture','rent'].includes(key)
+      L.page='branch'
       trust(r,harsh?-2:2);unrest(r,harsh?2:-1)
       if(key==='team'){c.give('coin',12);c.give('vaultYoke',2)}
       if(key==='audit')c.give('coin',20)

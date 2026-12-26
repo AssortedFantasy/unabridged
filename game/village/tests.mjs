@@ -1,4 +1,5 @@
 import {vacancy} from './sim.mjs'
+import {account} from './book.mjs'
 export const local=s=>s.split(' ').map(x=>'village:'+x)
 const start=['go:green','go:villageEnd','village:start']
 const skip=local('pass56 pass56')
@@ -49,6 +50,9 @@ tests.push(
   {name:'Ada’s last afternoon',steps:[start,local('stories readmalt paper ada em offer sharebeer last')],check:c=>c.has('villageMalt',2)&&c.done('village:housebeer')},
   {name:'Fifth chair',steps:['go:green','bake','spin','go:villageEnd',local('start register see8 talk pair tie10 match bells lane register see11 gift offercloth lane stories readbirds peg carter letter pack daughter table')],check:c=>c.done('village:five')},
   {name:'A door in the night',steps:[start,local('register see16 talk lane stories readnight round hook names'), 'go:green','go:market','buy:oil','go:green','go:villageEnd','village:nightly'],check:c=>c.has('villageBell')},
+  {name:'Rill remembers her father',steps:['go:green','go:market','buy:ink','go:green','go:villageEnd',local('start time'),...Array(20).fill(skip),
+    local('lane register see16 talk lane stories readnight round hook names families')],
+    check:c=>c.f.people[15].dead&&c.f.made.garden&&c.state.log.some(row=>row.text.includes('Dad without waking him'))},
   {name:'Strike kitchen',steps:[start,local('stories readshirts order union feed others won')],check:c=>c.done('village:union')},
   {name:'A better lock',steps:[start,local('register see9 talk lane stories readclem charge snuff'), 'go:green','go:market','buy:salt','go:green','go:villageEnd',local('lane register see9 gift offersalt lane stories clem hear expose')],check:c=>c.f.people[9].trade==='smith'&&c.has('villageLatch')},
   {name:'All five in eight strokes',steps:['go:green','go:woods','wood','go:green','go:villageEnd',local('start stories readwater rise float launch pier2 aboard pier0 aboard land pier4 aboard pier1 aboard land pier3 aboard land')],check:c=>c.done('village:all')&&c.has('villageBoat')&&c.f.made.drain}
@@ -63,6 +67,10 @@ const joa=['go:green','go:vine','go:pairHall','pair:door','pair:work','pair:jo',
   'pair:serve','pair:sale','pair:walk','pair:friend','go:vine','pair:stop','go:green','pair:stop','go:market',
   'pair:stop',Array(22).fill('rest'),'pair:talk','pair:keep','go:green','go:vine','go:pairHall','pair:road','pair:stay']
 tests.push(
+  {name:'Ada’s coat and her stone',steps:['go:green','bake','spin','go:woods','wood','go:green','go:villageEnd',
+    local('start home rent lane register see1 gift offerwood lane home love ask1 outing5 lane time pass1 lane home outing0 lane time pass1 lane home outing1 marry lane time pass14 pass14 lane home private'),
+    {id:'village:coat',answer:'She won the first bout.'},local('rooms lane book dead grave1')],
+    check:c=>c.done('village:widowed')&&account(c).includes('You married in Malt End')&&account(c).includes('She won the first bout.')},
   {name:'The boatman meets his match',steps:['path:past','path:pastfield','path:trainwild','path:takeford',joa.slice(0,joa.indexOf('pair:keep')+1),
     'go:quay','pair:swim','go:market','go:green','go:villageEnd',
     local('start stories readwater rise launch pier0 aboard land pier2 aboard pier3 aboard land joa pier1 aboard land')],
@@ -85,4 +93,7 @@ tests.push(
   {name:'Household name and first chapter',steps:[start,local('home rent care foster1 family17'),{id:'village:nameChild',answer:'Evergreen'},local('parent0 rooms lane time homeDate homeDate lane home family17 parent1')],check:c=>c.f.people[17].name==='Evergreen'&&c.f.people[17].memories.join()==='0,1'},
   {name:'A child tells it differently',steps:[start,local('home rent care foster16 family17 fable rooms lane time chapterDate chapterDate lane home family17 askChild leaveIt')],check:c=>c.f.people[17].choice==='self'}
 )
+tests.push({name:'An unchanged story and a new apprenticeship',steps:[labourer,start,
+  local('home rent care foster16 family17 fable parent0 rooms lane time chapterDate chapterDate lane home family17 askChild teachMe')],
+  check:c=>c.f.people[17].trade==='smith'&&c.f.people[17].rank===3&&c.state.log.some(row=>row.text.includes('asked another question'))})
 

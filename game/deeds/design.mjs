@@ -76,6 +76,7 @@ export function features(c,h,i) {
 export function effects(c,h) {
   const s=sites[h.at]
   let stock=0,food=0,study=0,care=0,sales=0,trade=0,protection=0
+  if(c.f.finished===2)food++ // Number five's shared kitchen also supplies future addresses.
   h.plan.forEach((r,i)=>{
     if(!active(r)) return
     switch(r.kind) {
@@ -99,6 +100,13 @@ export function effects(c,h) {
   if(h.projects.includes('drain')) protection+=2
   if(h.projects.includes('road') && sales) sales++
   return {stock,food,study,care,sales,trade,protection}
+}
+// Check at opening and again after wages, when a worker can stand down.
+export function venueIssue(h,e,key=h.venue) {
+  if(key==='inn'&&(!count(h,'stove')||!vacant(h).length))return 'Kitchen and spare bed required'
+  if(key==='hospital'&&e.care<2)return 'Need 2 care'
+  if(key==='college'&&e.study<2)return 'Need 2 teaching'
+  return ''
 }
 function planText(h) {
   return 'Back · A / B / C\n'+arr(3,y=>arr(3,x=>{

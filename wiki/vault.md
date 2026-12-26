@@ -116,9 +116,13 @@ Pick Houndfell or the Red Cantons. A survey costs three gate meals. Each stage t
 
 Sign in person. A local compact needs trust, earned by successful crossings and petitions. A company branch costs six treasury silver. A Crown grant pays nine outright. You can travel between open offices by stage. **Travel home** returns to Smallbeer even during a strike.
 
+At an open office, **Hear the local case** in person. You need three trust or a completed convoy to rule. Each station gets one permanent ruling. **Local history** records the outcome and its effects. Changing the office charter leaves that ruling intact.
+
 ### Trade and freight
 
 Sell a standard part at the **Local exchange**, then buy the local material and study the trade. Town demand and seasonal premiums increase prices. Selling the same part repeatedly depresses its price until the next watch. Bring a district order for extra trust. Workwear made from a local design fetches its best price there.
+
+In Lorn, study with one piece of Scrivener’s brass and keep another for the Scale reader. You’ll also need a Survey shutter and one jewel at C1. The Silver steelyard comes from caravan orders back in Smallbeer.
 
 Dispatch wagons remotely. **Dispatches** lets you assign captains, pack spares and rescue stalled teams. Stand down a new captain there before the next watch to put them back on relief. Once the horn sounds, you can only reassign a serving captain when the convoy returns or you abandon the shipment. Captains still need food at home.
 

@@ -175,11 +175,17 @@ export function investigation(c,add) {
   if(c.at==='fen'&&!have(f,4)) add('marks','Read the old water marks',{hours:2,hint:'Copy the tallies from the beam by the sluice.',cost:{ink:1}},()=>evidence(c,4))
   if(c.at==='court'&&!have(f,5)) add('copy','Examine the bond for number five',{hours:3,cost:c.done('bar:admitted')?{}:{coin:3},hint:'Ask for the county copy.'},()=>evidence(c,5))
 }
+const charters={
+  relief:['Create a sickness fund','Care for one more resident household at every property. This does not staff a public surgery.'],
+  guild:['Open a labour exchange','New working households enter with five extra savings.'],
+  import:['Set a common stall fee','Shops in all districts sell goods for one extra coin.']
+}
 export function recordScene(c) {
   const f=c.f
   if(!f.bond.length) return 'The clerk who serves Carpenter’s Cut arrives at your table with a very large box. “I meant to clear out the shed. I can send it for kindling if you like. Only there’s a number here keeps coming up. Number five.”'
   if(f.finished) return 'Number five · '+['','Compensation paid to the former tenants.','The house rebuilt with a shared kitchen.','A commercial settlement. The yard holds the bond.'][f.finished]+
-    '\n'+(f.chair?'You hold a seat on the rate board.':'The rate board is filling a vacancy.')
+    '\n'+(f.chair?'You hold a seat on the rate board.'+(f.law?' County charter · '+charters[f.law][1]:' Choose one permanent charter for all your properties.'):
+      'The rate board is filling a vacancy. Reputation '+f.rep+' · street improvements '+f.placards+' · addresses '+households(c).length+' · estate coin '+f.reserve+' · requests settled '+f.cases.filter(Boolean).length+' · relief '+f.relief+'.')
   return 'Number five · '+f.bond.length+' papers. A claim needs the mill book, the survey and any two outside sources. Bring the full set to recover court costs.\n'+
     clueNames.map((k,i)=>(have(f,i)?'✓ ':'')+k+' · '+['here','here','Saint Orra’s Keep','Orr Ferry','Candle Fen','The Last Court'][i]).join('\n')
 }
@@ -217,7 +223,7 @@ export function record(c,add) {
   if(!f.chair) {
     const routes=[
       ['By election',f.rep>=6 && f.placards>=2,'Need reputation 6 and two street improvements.'],
-      ['On the commercial list',households(c).length>=3&&f.reserve>=40,'Own three properties with 40 coin in the estate account.'],
+      ['On the commercial list',households(c).length>=3&&f.reserve>=40,'Manage three properties with 40 coin in the estate account.'],
       ['By petition',f.cases.filter(Boolean).length>=4&&f.relief>=8,'Settle four household requests and provide eight relief.']
     ]
     routes.forEach(([label,ok,condition],i)=>add('seat'+i,label,{group:'Take a seat',disabled:ok?'':condition,
@@ -225,11 +231,7 @@ export function record(c,add) {
       f.chair=i+1;c.give('deedsBadge');mark(c,'board','Took a seat on the rate board')
       c.log('The other members stand up. For half a minute the room is quiet enough to hear the glazier in the lane below. Your first question is about the price of glass.')
     }))
-  } else if(!f.law) for(const [id,label,hint] of [
-    ['relief','Create a sickness fund','Care for one more household on every property, permanently.'],
-    ['guild','Open a labour exchange','New working households enter with five extra savings.'],
-    ['import','Set a common stall fee','Shops in all districts sell goods for one extra coin.']
-  ]) add('adopt'+id,label,{group:'Choose a charter',hint,hours:3},()=>{
+  } else if(!f.law) for(const [id,[label,hint]] of Object.entries(charters)) add('adopt'+id,label,{group:'Choose a charter',hint,hours:3},()=>{
     f.law=id;mark(c,id+'Charter',label);c.log('A clerk walks the length of the county stamping the paper. On each street he waits until somebody has read it aloud.')
   })
 }

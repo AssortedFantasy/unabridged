@@ -52,7 +52,7 @@ export function roadText(c) {
       r.opened?'Two silver wages per company office or four income per grant at assessment. A compact at four trust builds reserves. At six anger this route closes.':
       r.survey?'Compacts require local trust. Office rent comes out of the treasury. A Crown grant pays at once but is likely to provoke a strike.':
       'This route takes '+length(L,i)+' stages. Provisions per survey · '+loadLimit(c)+'.'].join('\n\n');break
-    case 'book':text=t.history+'\n\n'+(r.trained?t.lesson:'')+(r.case?' '+t.choices.find(a=>a[2]===r.case)[3]:'');break
+    case 'book':text=[t.history,r.trained?t.lesson:'',r.case?t.choices.find(a=>a[2]===r.case).slice(3).join(' '):''].filter(Boolean).join('\n\n');break
     case 'dispatch':text=prefix+'\n\n'+logistics(c,i);break
     case 'fleet':text=fleetText(c);break
     case 'case':text=prefix+'\n\n'+t.case;break

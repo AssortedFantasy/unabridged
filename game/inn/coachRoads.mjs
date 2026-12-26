@@ -81,10 +81,10 @@ export const roads=[
     open:'The supporters have taken the roof off and laid it flat across the seats. You have to climb over nine rows of waving hats to get at the reins.',
     scene:'The other coach stands in the road. The front axle has driven up through the floor like a tusk. From the broken window a small boy politely asks how much further it is to the match.',
     choices:[
-      ['Tow the opposing stand','Lose 2 steam. Unlock both stands as supporters.',
+      ['Tow the opposing stand','Lose 2 steam. Both stands give you a fourth shout in away matches at Nine Shutters.',
         'The whole of the roof turns round to face backwards. For three miles they insult the folk behind them with great precision. Then everybody changes places and the other end gets a turn.',
         'They come by for supper after the match, six abreast. In the morning the two stands are still arm in arm.'],
-      ['Play the deciding point here','Spend one beat. Learn the road serve.',
+      ['Play the deciding point here','Spend one beat. Change the serve twice per away match at Nine Shutters.',
         'A shutter is chalked on every wheel. A county rolls up its sleeves. The boy gets first serve, misses the coach entirely and hits the church.',
         'At the coach house there is a new rule. Any place the wheels stand still for long enough is home ground.']
     ]

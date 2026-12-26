@@ -8,5 +8,5 @@ import * as road from './bond/road.mjs'
 import {tests} from './bond/tests.mjs'
 export default {
  id:'bond',title:'Good Company',guide:{at:'inn',text:'At the Fox and Firkin a potter is looking for someone to walk beside her. Find other companions on the green, at the ferry and on the High Drovers’ Road.'},
- needs:['key','pair','mirror','host','disgrace'],...road,tests
+ needs:['key','pair','mirror','host','disgrace','bar','silk'],...road,tests
 }

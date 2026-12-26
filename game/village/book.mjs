@@ -8,7 +8,9 @@ export function account(c){
     if(!g)return 'The old stone has been moved to make way for the new.'
     const p=f.people[g.id],child=f.family.includes(g.id)
     return g.name+' · '+g.age+' · '+jobName(g.job)+' · Died on day '+g.day+'.\nHeir · '+g.heir+'.'+
-      (child?' You raised '+g.name+' at Long Cottage.'+(p?.fable?' The story you told them went “'+p.fable+'”':''):g.friend?' A friend of yours.':'')+
+      (child?' You raised '+g.name+' at Long Cottage.'+(p?.fable?' The story you told them went “'+p.fable+'”':''):
+        p?.spouse?' You married in Malt End. You can still taste the bog mint.':p?.walking?' You were walking out together.':g.friend?' A friend of yours.':'')+
+      (g.coat?'\nAt Long Cottage you wrote “'+g.coat+'”':'')+
       (g.rite?'\n'+g.rite:'\nThe grave has yet to be marked.')+(g.passed?'\n'+g.passed:'')
   }
   if(f.bookView==='dead')return 'Names on the stones · '+f.lost+'. The sexton keeps the last twenty-four here. Personal bequests can be claimed even after a funeral.'

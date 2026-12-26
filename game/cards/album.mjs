@@ -36,7 +36,7 @@ const summary=d=>d.map(name).join(' · ')
 export function showAlbum(c){
   const f=c.f
   switch(f.screen){
-    case 'sailings':return 'Royal ferry · '+c.count('cardsToken')+' tokens · '+f.proofs+' proofs\n\nEach restored woodcut opens a landing for the white boat. One token buys a one-way crossing. The porter punches extra tokens for 3 proofs.'+(f.ending?' Your register travels with you.':'')
+    case 'sailings':return 'White ferry · '+c.count('cardsToken')+' tokens · '+f.proofs+' proofs\n\nEach restored woodcut opens a landing for the white boat. One token buys a one-way crossing. The porter punches extra tokens for 3 proofs.'+(f.ending?' '+cargo[f.ending][2]:'')
     case 'album':return collection(f)+'\n\n'+(f.swap?'Choose a passenger to replace '+name(f.swap)+'.':'Choose a suit to browse. Replace one card at a time. Decks use twelve distinct cards.')
     case 'browse':return suits[f.shelf]+' · leaf '+(f.page+1)+'/3 · '+f.proofs+' proofs\n\n'+(f.swap?'Replacing '+name(f.swap)+'.':'Choose a loose card to add it to your deck. Buying a print adds it to your album.')
     case 'replace':return face(f.add)+' · '+desc(f.add)+'\n\nTake out one card for this passenger.'
@@ -47,11 +47,11 @@ export function showAlbum(c){
       const keys=[17,18,19,20].map(i=>s+i).filter(id=>!f.album.includes(id))
       return suits[s]+' · '+(keys.length?keys.map(id=>(bench[id]?bench[id].title:'Plate')+' at '+c.place((bench[id]?.at||digs[id][0])).name).join(', '):f.album.includes(s+21)?'Restored':'Ready')
     }).join('\n')
-    case 'registry':return 'Under the pasted squares in Ada’s wreck inquiry is a fresh manifest. It lists every passenger on the white boat today. Tomorrow most will be officially dead, and the boat will make the crossing again.\n\n'+(f.ending?endings[f.ending][1]:'Ada cuts the stitches. “We can set the record straight. But tell me, which record? Half these people paid their last penny to be left out of it.”')
+    case 'registry':return f.ending?endings[f.ending][1]:'Under the pasted squares in Ada’s wreck inquiry is a fresh manifest. It lists every passenger on the white boat today. Tomorrow most will be officially dead, and the boat will make the crossing again.\n\nAda cuts the stitches. “We can set the record straight. But tell me, which record? Half these people paid their last penny to be left out of it.”'
   }
 }
 const endings={
-  public:['File the living names','A clerk at the Last Court spends the rest of his working life certifying that strangers are alive. Children find parents. Creditors find clients. The royal ferry closes at once. On the green a sign goes up offering jobs to ghosts who can prove they once had a trade.','A place on the royal rolls','lore'],
+  public:['File the living names','A clerk at the Last Court spends the rest of his working life certifying that strangers are alive. Children find parents. Creditors find clients. The white ferry takes on a mailbag for the certificates. On the green a sign goes up offering jobs to ghosts who can prove they once had a trade.','A place on the royal rolls','lore'],
   blank:['Scrape off every name','When the inquiry reopens, every name on the page is the name of a boat. The minister requires all four boats to appear in person. Nobody turns up. The company is fined the cost of a new road, and the first forty-eight receive, by post, the deeds to their old lives.','A road for the unnamed','guile'],
   double:['Bind the copies side by side','Every afternoon two copies of the passenger list reach the Court. One has a neat column for the dead. One has a neat column for the living. The names agree to the last letter. On the first day of winter the king sends a wedding invitation to both versions of a woman he once knew.','The double register','heart']
 }
@@ -149,7 +149,8 @@ export function albumActions(c,add){
       break
     case 'registry':
       if(!f.ending)for(const [id,[label,text,title,skill]] of Object.entries(endings)){
-        add(id,label,{hint:'Permanent · '+title,hours:2},()=>{
+        const [item,n]=cargo[id]
+        add(id,label,{hint:'Permanent · '+title+'. Each white ferry trip brings '+n+' '+c.item(item).name+'.',hours:2},()=>{
           f.ending=id;c.mark(id,title);c.xp(skill,3);c.give('gem');c.log(text)
         })
       }

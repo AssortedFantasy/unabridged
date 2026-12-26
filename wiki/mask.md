@@ -37,7 +37,9 @@ Standing only matters on the way up. A gilt pass covers a single otherwise unaff
 
 The Exchange mints five faces for five coin or changes six faces into three coin. You can exchange up to twenty lots at once, one hour per lot. If you owe the bank, it takes up to three faces from each lot you mint.
 
-The Exchange also offers an advance and auctions one street per quarter. You pay only if you win. Friends let you see their bidding limits. A rival who wins collects rent and can sell you the deed later.
+The Exchange also offers an advance and auctions one street per quarter. You win by matching or beating the highest rival ceiling and pay only if you win. A rival who wins collects rent and can sell you the deed later.
+
+Friends let you see their ceilings. Before a rival takes the lead, spend one trust to lower a friend’s ceiling by eight. Leaning on someone else costs one trust and a confidence. Their ceiling drops by twelve, but they bid harder in future auctions.
 
 Two households pay rent on each street. Higher rents earn more but can lose friends. Improvements bring in more rent and goodwill. At settlement wages and bills change the order of wealth. The poorest pair go to the Well, the richest to the Mile. Insurance pays **after** the move.
 

@@ -2,7 +2,7 @@ import {current,sites,arr,clamp,sum,active,count,vacant,residents,waitingWeeks,s
   credit,need,owned,mark,reputation,letter,relate,nav,link,free,tile,households} from './base.mjs'
 import {people,first,staff} from './people.mjs'
 import {living} from './leases.mjs'
-import {comfort,effects} from './design.mjs'
+import {comfort,effects,venueIssue} from './design.mjs'
 import {ownerWeek} from './market.mjs'
 import {protectedSide} from './routes.mjs'
 import {weather} from '../weather/climate.mjs'
@@ -178,7 +178,7 @@ export function close(c,h) {
   const e=effects(c,h)
   let trade=e.trade
   h.stock+=e.stock
-  h.food+=e.food+(event===1&&count(h,'plot')?2:0)+Number(f.finished===2)
+  h.food+=e.food+(event===1&&count(h,'plot')?2:0)
   h.train=Math.min(12,h.train+e.study)
   if(event===7) h.maint++
   for(const i of residents(h)) trade+=labour(c,h,i)
@@ -186,20 +186,22 @@ export function close(c,h) {
   const sold=event===6?0:Math.min(h.stock,Math.max(0,e.sales-Number(event===7)))
   h.stock-=sold
   trade+=sold*(1+Math.ceil(sites[h.at][2]/2)+Number(event===3)+Number(f.law==='import'))
-  const spare=vacant(h)
-  if(h.venue==='inn' && spare.length && count(h,'stove')) {
+  const issue=venueIssue(h,e)
+  if(issue) entries.push('public use paused · '+issue)
+  else if(h.venue==='inn') {
+    const spare=vacant(h)
     const beds=Math.min(spare.length,1+Number(event===3)+Number(staffed(h,2)))
     trade+=sum(spare.slice(0,beds).map(i=>Math.min(6,1+comfort(c,h,i).n)))
-    h.served+=beds;entries.push(beds+' lodgers')
-    if(h.served>=6) mark(c,'board','Made a living from the passing trade')
-  }
-  if(h.venue==='hospital' && e.care>=2) {
+    h.served+=beds;entries.push(beds+(beds===1?' lodger':' lodgers'))
+    if(h.served>=6) mark(c,'lodgers','Made a living from the passing trade')
+  } else if(h.venue==='hospital') {
     h.saved+=e.care;f.relief+=e.care
+    entries.push('treated '+e.care+' patients')
     if(h.saved>=10) mark(c,'ward','Nursed ten patients back to work')
     reputation(f,1)
-  }
-  if(h.venue==='college' && e.study>=2) {
+  } else if(h.venue==='college') {
     h.merits+=e.study
+    entries.push('taught '+e.study+' pupils')
     trade+=Math.ceil(e.study/2)
     if(h.merits>=10) mark(c,'school','Kept a school in the neighbourhood')
   }
@@ -240,7 +242,7 @@ export function weekScene(c) {
   const due=waitingWeeks(c,h)
   return 'Rent week '+(h.weeks+1)+' · '+(due?due+' complete, up to three settle':'closes in '+period(c,h)+'h')+' · estate '+f.reserve+' coin\n'+
     events[p.event].join('. ')+' Severe weather on '+p.hard+' days. Exposure '+p.pressure+', protection '+e.protection+'.\n'+
-    'Due before rent: '+collection(h)+' mortgage, '+Math.max(0,(h.landlord?.rate||0)-(h.landlord?.credit||0))+' head rent, '+sum(h.staff.map(k=>h.backpay[k]?0:staff[k][2]))+' wages. Estimated weekly output: '+e.stock+' goods, '+e.sales+' sales capacity, '+e.food+' meals, '+e.study+' lessons, '+e.care+' care.\n'+
+    'Due before rent: '+collection(h)+' mortgage, '+Math.max(0,(h.landlord?.rate||0)-(h.landlord?.credit||0))+' head rent, '+sum(h.staff.map(k=>h.backpay[k]?0:staff[k][2]))+' wages. Estimated weekly output: '+e.stock+' goods, '+e.sales+' sales capacity, '+(e.food+Number(p.event===1&&count(h,'plot')>0)*2)+' meals, '+e.study+' lessons, '+e.care+' care'+(f.law==='relief'?' plus 1 for residents':'')+'.\n'+
     'Stores: '+h.food+' meals, '+h.stock+' goods, '+h.medicine+' remedies, '+h.maint+' repairs. '+attitude(h)+'.\n'+
     (h.ledgers.join('\n')||'No rent collected yet.')
 }

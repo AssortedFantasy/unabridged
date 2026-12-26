@@ -14,7 +14,22 @@ const nine=[
 const packing=text=>run(text.split(' ').map(([id,n,l])=>'load'+id+' '+'turn '.repeat(+n)+'lane'+l).join(' ')+' away')
 const firstLift=[run('lift job0'),packing('010 101 200 302'),run('go:woods drop go:fell drop go:woods go:green office lift giftpin')]
 const secondLift=[run('job1'),packing('000 100 212 313 402'),run('go:market go:quay drop go:coast drop go:quay go:market go:green office lift giftboat')]
+const twoWitnesses=run('file papers survey out go:market go:quay witness go:market go:pass go:ruin roll go:pass go:market go:green office file')
+const room=(i,kind)=>run('layout tile'+i+' plan'+kind+' useframe buildwood home')
 export const tests=[
+  {name:'An innkeeper on the commercial list',steps:[begin,run('rent bank put11 back use runinn back week close close close close close close back'),twoWitnesses,
+    run('claim2 back scout out go:market yard trust out go:quay yard trust out go:market go:green yard salvage labour back bank put4 back file seat1 adoptguild back roster let4 ask0 care')],
+    check:c=>c.done('deeds:lodgers')&&c.done('deeds:board')&&c.f.chair===2&&c.f.houses.green.plan[4].lease.purse===6},
+  {name:'The surgery petitions the county',steps:[begin,run('cash salvage rescuewood rescuewood rescuewood rescuewood rescuewood back'),
+    room(3,'sick'),room(0,'bath'),room(1,'bed'),room(2,'bed'),room(5,'bed'),run('use runhospital back week close close close close back'),
+    [4,1,2,5].map((i,p)=>run('roster let'+i+' ask'+p+' care case case2 home')),twoWitnesses,run('claim0 seat2 adoptrelief')],
+    check:c=>c.done('deeds:ward')&&c.f.relief===12&&c.f.chair===3&&c.done('deeds:reliefCharter')},
+  {name:'Number five feeds a second kitchen',steps:[begin,run('rent bank put11 back'),twoWitnesses,run('claim1 back view week close')],
+    check:c=>c.done('deeds:shelter')&&c.f.houses.green.food===2},
+  {name:'The last bed goes to a tenant',steps:[begin,run('rent use runinn back roster let4 ask0 care home week close')],
+    check:c=>!c.f.houses.green.served&&c.f.houses.green.ledger.includes('public use paused')},
+  {name:'Two classrooms and a fee-paying school',steps:[begin,run('rent salvage rescuewood rescuewood back'),room(5,'class'),room(1,'class'),run('use runcollege back week close close close close close')],
+    check:c=>c.done('deeds:school')&&c.f.houses.green.merits===10},
   {name:'Eda breaks a deadlock in her own trust',steps:[begin,
     run('trust bank put5 back roster talk0 exchange tea home week close back roster talk0 tea home week close back roster talk0 tea home week close close close close back ward billdrain ballot')],
     check:c=>c.f.houses.green.projects.includes('drain')&&c.f.mail.some(s=>s.includes('casting vote'))},

@@ -49,7 +49,7 @@ export function rites(c,add){
         c.mark('grave','Laid the two carriers under one stone')
         c.log('Two new men at the gate and a single grave to dig. Their mothers arrive in separate carts. The one who has brought a cushion thinks of cutting it in two with her sewing scissors.')
       })
-      act('ashes','Prepare the eastern man for the crossing',{cost:{salt:1},hours:2,hint:'Return a closed urn to Saint Even’s. The owner of his ship will pay the costs.'},()=>{
+      act('ashes','Prepare the eastern man for the crossing',{cost:{salt:1},hours:2,hint:'Carry the urn to Saint Even’s for 12 coin. Return to Tarsa afterwards to invite Missa.'},()=>{
         f.burial='urn'
         c.give('portUrn')
         c.log('Missa writes the name on two slips. One for the urn and one for the record of the man who is staying. For the first time the record has a place of birth on it.')
@@ -73,7 +73,7 @@ export function rites(c,add){
       f.burial='return'
       c.mark('urn','Brought the eastern carrier home')
       c.give('coin',12)
-      c.log('A man who has been asleep in the third bed since you got here sits up to look. “I can see it in that chin.” There is nothing on the urn but the man’s name.')
+      c.log('A man who has been asleep in the third bed since you got here sits up to look. “I can see it in that chin.” There is nothing on the urn but the man’s name.\n\nThe shipowner sends twelve coin. Sister Otta presses a little square of window glass into your palm. “Show Missa how much light he gets. Ask her if she’d like to come and see.”')
     })
     if(!f.mission)act('mission','Open a bed for people off the ships',{hours:3,disabled:f.alms<6||f.nights<2?'Six in the fund and two shifts or two donations.':undefined,hint:'Spend six from the fund. Sponsored passage costs one less.'},()=>{
       f.mission=true
@@ -150,4 +150,20 @@ export function reunion(c,add){
   })
 }
 function stableEnough(f){return f.deed||f.ward}
+
+// The urn needs a second round trip. Once Missa accepts, the ordinary
+// passenger list takes over until she lands.
+export function burialNote(f){
+  if(!f.vigil||f.rite)return ''
+  if(!f.namesake)return 'Meet Missa at Forty Stairs between 18:00 and midnight.'
+  if(!f.burial)return 'Keep the hours at the Mothers’ House and choose a burial for the two carriers.'
+  if(f.burial==='urn')return 'Keep the hours at Saint Even’s Hospital in Weighwater to deliver the urn.'
+  if(f.moves.mis)return 'Meet Missa at Saint Even’s Hospital. Bring house supper and tend two lamps, or bring wood and provide a permanent home or an inshore ward.'
+  if(f.ready.includes('mis'))return ''
+  const needs=[]
+  if(f.devotion.lamp.length<2)needs.push('services at Saint Even’s '+f.devotion.lamp.length+'/2')
+  if(f.devotion.bowl.length<2)needs.push('services at the Mothers’ House '+f.devotion.bowl.length+'/2')
+  if(f.burial==='roots'&&f.lamps<2)needs.push('lamps tended at Saint Even’s '+f.lamps+'/2')
+  return needs.length?'Missa · '+needs.join(' · ')+'.':'Invite Missa at the Mothers’ House in Tarsa, then book her passage at Dar Light.'
+}
 

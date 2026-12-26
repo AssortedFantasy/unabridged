@@ -13,6 +13,8 @@ const special={
   Blanket:'wool',Coverlet:'cotton',Bolster:'cotton',Sheet:'linen',Curtain:'linen',
   Kilim:'wool',Rush:'linen',Drape:'silk',Panel:'wool',Cloth:'linen'
 }
+const stuffed=k=>k==='Bolster'||k==='Quilt'
+const supplies=k=>(special[k]?' · '+special[k]+' warp or weft':'')+(stuffed(k)?' · 1 quilt batting':'')
 const names='ABCDEF'
 const at=(i,w)=>names[i%w]+(Math.floor(i/w)+1)
 const slots=(w,h)=>w+'×'+h
@@ -133,8 +135,8 @@ function contrast(c,add,x,face,back) {
 function wrongRoll(r,k) {
   if(!r)return 'Open a length first.'
   const n=area(book[k].cuts)
-  if(free(r)<n)return 'Need '+n+' free squares.'
   if(special[k]&&![r.warp,r.weft].includes(special[k]))return 'Use a '+special[k]+' warp or weft.'
+  if(free(r)<n)return 'Need '+n+' free squares.'
   if(book[k].cuts.some(([w,h])=>w>r.width||h>r.height))return 'Needs a wider or longer roll.'
   return ''
 }
@@ -192,7 +194,7 @@ function copyCut(c,add,r) {
   for(const rec of (f.repeats?old.slice((f.repeats-1)*6,f.repeats*6):old.slice(0,1))) {
     const pair=roomForFirst(f,r,rec.k)
     const back=rec.contrast&&pair&&f.rolls.find(t=>t.serial===rec.contrast&&t!==r)
-    act('repeat'+rec.k,'Mark another '+book[rec.k].name.toLowerCase(),rec.fit+' fit · '+edges[rec.edge][0]+'. Refit to this length'+(back?' and roll '+back.serial:'')+'. Review before sewing.',()=>{
+    act('repeat'+rec.k,'Mark another '+book[rec.k].name.toLowerCase(),rec.fit+' fit · '+edges[rec.edge][0]+supplies(rec.k)+'. Refit to this length'+(back?' and roll '+back.serial:'')+'. Review before sewing.',()=>{
       const x={k:rec.k,serial:r.serial,stack:[],turn:false,fit:rec.fit,edge:rec.edge,step:'',places:0}
       const same=paper(r,back,rec),stack=same||(back&&split(x,r,back))||lay(r,x)
       if(!stack&&pair){
@@ -220,7 +222,7 @@ function openCategory(c,add,r) {
   for(const [k,p] of Object.entries(book))if(p.group===f.group) {
     const canPair=roomForFirst(f,r,k)
     const reason=wrongRoll(r,k)
-    choose('cut'+k,p.name,list(p.cuts)+' · '+p.style+(p.slot?' · '+describe(p.traits):' · furnishing')+(canPair&&reason?' · add a second length':''),()=>{
+    choose('cut'+k,p.name,list(p.cuts)+' · '+p.style+(p.slot?' · '+describe(p.traits):' · furnishing'+supplies(k))+(canPair&&reason?' · add a second length':''),()=>{
       f.cut={k,serial:r.serial,stack:[],turn:false,fit:'easy',edge:'plain',step:'',places:0}
       f.group=''
       c.log('The '+p.name.toLowerCase()+' requires '+list(p.cuts)+'. Lay chalk by hand or ask the cutter to fit the pieces. You can change every choice before the final cut.')
@@ -345,7 +347,7 @@ function join(c,add,x,r) {
   },'',0)
   const cost={...edges[x.edge][1]},lining={lined:'clothWadding',loose:'clothRag',stage:'clothTape'}[x.fit]
   if(lining)cost[lining]=(cost[lining]||0)+1
-  if(x.k==='Bolster'||x.k==='Quilt')cost.clothWadding=(cost.clothWadding||0)+1
+  if(stuffed(x.k))cost.clothWadding=(cost.clothWadding||0)+1
   const q=quality(c,r,x)
   const confirm=makeRecord(c,r,x)
   const wear=p.slot?describe(extra(confirm)):''

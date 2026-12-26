@@ -100,11 +100,11 @@ On the first coach line, carry the stretcher straight home. Pick up the watch an
 
 ### People and doors
 
-Get the cook’s story, lower yourself into the bell at 1D1 or tip it with two blocks, then take the boots to the cook. Watch the boat at Orr Ferry. Telling him what happened opens a refuge and a road. The other answer keeps the kitchen running.
+Get the cook’s story, then speak to the bell keeper at 1D1. To ride the clapper down, bring a rope or knotted escape line, or reach speed 3. If the bell is flooded, drain it or reach sail 2. A folded coracle worn on your back works. You can also tip the bell with two blocks to open the floor to Wheel Chapel. Take the boots to the cook and watch the boat at Orr Ferry. Telling him what happened opens a refuge and a road. The other answer keeps the kitchen running.
 
 In Wheel Chapel turn the first crank once, the second twice and the third twice. In the Tin Orchard take Teal’s twig to the Yearwood. Let the image grow to open a road, or keep the old image for a daily pouch of coins.
 
-Take the school record at 3B3. Copy the marks at 3B1, 3C2 and 3D3. Or wear the moth from 3C3 and read a searched room in the relic book. Return to school, then overcome the Bellows Man at 3D4. Supply water without current. Play white, green, blue. Go to 3C3 for the decision.
+Take the school record at 3B3. Copy the marks at 3B1, 3C2 and 3D3. Or wear the moth from 3C3 and read the survey in a searched room through the relic book. Keep the moth equipped while piecing the slates together at school. Then overcome the Bellows Man at 3D4. Supply water without current. Play white, green, blue. Go to 3C3 for the decision.
 
 At 4B2 feed the fire three bundles. Follow the loom to the spinner, who needs daylight without fire. Resolve the Long Hunt and decide what to tell the father. One answer opens a refuge, the other a passage to Houndfell.
 

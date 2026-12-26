@@ -205,7 +205,9 @@ function job(c,add){
     j.used.push('Matt');j.alarm=Math.max(0,j.alarm-3)
     c.log('An acre of wings on the road. You can hear the whistles of a pair of sentries trying to find one another.')
   },{hours:0})
-  if(!j.used.includes('watch'+j.step))act('pilot','Send a pass ahead','Cancel the patrol surcharge at this stop.',()=>{
+  const stop=payroll(f)
+  if(!j.used.includes('watch'+j.step))act('pilot','Send a pass ahead to '+place(c,stop),
+    (stop===k&&!beat(i,f.now).includes(k)?'No surcharge now. Cover a later change of watch.':'Prevent the patrol’s +1 alarm at this stop.')+' Spends one pass. Travel inspections still apply.',()=>{
     f.cover--;j.used.push('watch'+j.step)
     c.log('One of the watchmen raises a hand. The other opens the gate.')
   },{hours:0,disabled:f.cover?'':'One pass needed'})
@@ -221,7 +223,7 @@ function decide(c,add){
     c.give('coin',amount)
     c.log(log+' Your share is '+amount+' coin.')
   }
-  act('take','Purchase the Tallow House','Keep the whole take. Writs in two districts. The fire clubs pay more.',()=>{
+  act('take','Purchase the Tallow House','Keep the whole take. Writs in two districts. Collect 3 extra coin daily at each tribute district’s seat.',()=>{
     claim('owner',e.box,'The courier asks for the keys to the new house. He has had three employers in two months and he has not seen one of them twice. You open the purse with your name on it. Everything in it is gold.')
     issue(c,0,'Seizure of the pay coach',4,'market')
     issue(c,2,'Purchasing a royal office',4,'court')
@@ -234,11 +236,11 @@ function decide(c,add){
     award(c,'steward','Paid the arrears under the hounds','wantedToken')
   })
   const need=e.evidence+Number(c.done('press:record'))+Number(c.done('bar:charter'))+Number(c.done('heist:trial'))
-  act('sendup','Put the subscribers on trial','Three exhibits or equivalent public records. A permanent concession at the border and 12 coin.',()=>{
+  act('sendup','Put the subscribers on trial','Three exhibits or equivalent records. Take 12 coin and four passes. Audit each district seat daily for another pass and −3 heat.',()=>{
     claim('auditor',12,'In the box of the court you watch the men named in the book taking turns to stand up. One remains seated. The officer on his left takes the chair away.')
     f.cover+=4
     award(c,'auditor','Named the subscribers to the six fires','wantedRing')
-  },{disabled:need>=3?'':'Have '+need+'/3. Seek a published practice, complete press record or inquiry at the Left Glove.'})
+  },{disabled:need>=3?'':'Have '+need+'/3. Seek a practice charter, complete press record or inquiry at the Left Glove.'})
 }
 function business(c,add){
   const f=c.f,i=here(c),e=f.ends
@@ -263,7 +265,7 @@ export function ringScene(c){
   if(f.page==='street')return w.witness+', '+w.occupation+'. '+w.scene+'\n\nOne street job per post each active day. '+(f.partners[i]?'Fire club · '+f.partners[i].mode+'.':'Start a fire club at a refuge or '+place(c,w.seat)+'.')+' '+held(f)+' tribute districts · '+workhouses(f)+' neighbourhood clubs.'
   if(f.page==='crew')return [
     'The Tallow House collects fire subscriptions all along the king’s road. The payroll that covers the men who collect the money is itself insured against theft. The House pays out either way.',
-    'Crew · '+(f.gang.map(k=>hands[k].name).join(', ')||'none')+'. '+(j?objectives[j.step]+' at '+place(c,payroll(f))+'. Patrol on site adds one alarm. At six you lose the coach. Take '+(j.share+16)+' · exhibits '+j.tallies.length+'/3 · alarm '+j.alarm+'/6.':
+    'Crew · '+(f.gang.map(k=>hands[k].name).join(', ')||'none')+'. '+(j?objectives[j.step]+' at '+place(c,payroll(f))+'. '+(j.used.includes('watch'+j.step)?'Your pass covers the coach at that stop.':'Patrol on site adds one alarm.')+' At six you lose the coach. Take '+(j.share+16)+' · exhibits '+j.tallies.length+'/3 · alarm '+j.alarm+'/6.':
       f.ends.box&&!f.ends.fate?'Take '+f.ends.box+' · '+f.ends.evidence+' exhibits. Decide whose money it is.':'Position · '+role(c)+'.')
   ].join('\n\n')
 }

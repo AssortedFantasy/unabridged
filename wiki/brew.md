@@ -19,7 +19,9 @@ Count forward from skin to marrow on the wheel **Root → Fang → Flame → Win
 | 4 | Sulphur | Set at the place named on the item for a daily action |
 | 5 | Vice | Drink from the case or imprint the egg |
 
-Dig the willow bank and sweep the high reeds for two of each local reagent. Consult **Beak’s index** to look up past results or have Beak lay out a batch from identified materials. He protects rare reagents, other materials and spare gear unless you include them.
+Dig the willow bank and sweep the high reeds for two of each local reagent. Palla’s lesson identifies all six free. Before the lesson you can test one of each for a total of twelve spent earth. The spoon won’t take an ingredient you’ve already identified.
+
+Consult **Beak’s index** to look up past results or have Beak lay out a batch from identified materials. He protects rare reagents, other materials and spare gear unless you include them.
 
 Use **Show other materials** to experiment with the wider world’s timber, plants, stone, metals and textiles. Equipment you’re wearing stays off the bench. Substance sets the skin, while colour and processing can change the marrow. Check the hint for any extra salt. To read untested marrow, combine Lore, Sight and Assay for 4, 6 or 8 according to grade. Craft + Focus + Assay 8 makes an extra dose on matching castoffs from two different ingredients. You can wear loose glass fittings as equipment.
 

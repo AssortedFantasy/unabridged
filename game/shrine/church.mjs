@@ -1,4 +1,4 @@
-import {authors as gods,ids,page,bless,barred} from './vows.mjs'
+import {authors as gods,ids,page,bless,barred,maxDev} from './vows.mjs'
 import {lives,jobs} from './lives.mjs'
 import {join,enlist,dismissal} from './office.mjs'
 
@@ -85,15 +85,17 @@ const special=[
 const event=f=>f.round%events.length
 const cap=30
 function credit(f,i,n) {f.goods[i]=Math.min(cap,Math.max(0,f.goods[i]+n))}
+const devotion=(f,n)=>Math.min(n,maxDev(f)-page(f).dev)
+const reward=n=>n?'Gain '+n+' devotion.':'Devotion is full.'
 function conclude(c,i,line,cost) {
   const f=c.f
   cost.forEach((n,j)=>credit(f,j,-n))
-  const d=income(f)
+  const d=income(f),before=f.goods.slice(),gain=devotion(f,2)
   d.forEach((n,j)=>credit(f,j,n))
   f.tally[i]++
   f.round++
   c.xp(['craft','lore','heart'][i],2);bless(c,2)
-  c.log(line+'\n\nThe houses send their shares. '+show(d,true)+'. Your measure of devotion rises by two.')
+  c.log(line+'\n\nThe houses settle their accounts. '+show(f.goods.map((n,j)=>n-before[j]),true)+'. '+reward(gain))
   if(f.round===6)c.mark('council','Kept faith through six councils')
   if(f.round%6===0)c.log('The next generation takes the old cases out of their cabinet. You can convene a teaching council and try other judgments.')
 }
@@ -166,17 +168,19 @@ export function govern(c,add) {
   }
   if(f.policy==='school'||f.policy==='abbey'){
     const school=f.policy==='school',i=Number(school)
-    add('treasury',school?'Sit an exam for 3 devotion':'Draw 6 coin from the treasury',{group,hint:'Spend 3 '+costs[i]+'.',disabled:f.goods[i]<3?'Insufficient shares':''},()=>{
+    const gain=devotion(f,3)
+    add('treasury',school?'Sit an exam':'Draw 6 coin from the treasury',{group,hint:'Spend 3 '+costs[i]+'.'+(school?' '+reward(gain):''),disabled:f.goods[i]<3?'Insufficient shares':''},()=>{
       f.goods[i]-=3
       if(school)bless(c,3)
       else c.give('coin',6)
-      c.log(school?'You answer in the form of a little diagram. The examiner turns it over twice before she understands.':'They bring you the money wrapped tightly in a child’s mitten.')
+      c.log(school?'You answer in the form of a little diagram. The examiner turns it over twice before she understands. '+reward(gain):'They bring you the money wrapped tightly in a child’s mitten.')
     })
   }
   if(f.meeting==='policy')return policies(c,add)
   if(f.meeting==='houses'){
     costs.forEach((name,i)=>{
-      add('gift'+i,'Give 4 '+name,{group:'Stock the houses',cost:[{bread:2},{ink:1},{cloth:1}][i],disabled:f.goods[i]>=cap?'Full':''},()=>{
+      const amount=Math.min(4,cap-f.goods[i])
+      add('gift'+i,amount?'Give '+amount+' '+name:'Give '+name,{group:'Stock the houses',cost:[{bread:2},{ink:1},{cloth:1}][i],disabled:amount?'':'Full'},()=>{
         credit(f,i,4);c.log('Maya rules off another column in her book. '+show(f.goods)+'.')
       })
     })
@@ -202,8 +206,9 @@ export function govern(c,add) {
   }
   const j=event(f), [title,,...answers]=events[j], [label,mark,line]=special[j]
   const basis=['charity','scholarship','fellowship']
-  answers.forEach(([name,cost,text],i)=>add('judge'+i,name,{group:title,hours:2,hint:show(cost)+' · '+basis[i]+'. Gain 2 devotion.',disabled:cost.some((n,i)=>n>f.goods[i])?'Need shares. See Parish map and gifts.':''},()=>conclude(c,i,text,cost)))
-  if(c.done('shrine:'+mark))add('exception',label,{group:title,hours:1,hint:'A precedent in '+basis[j%3]+' without expense.'},()=>conclude(c,j%3,line,[0,0,0]))
+  const gain=reward(devotion(f,2))
+  answers.forEach(([name,cost,text],i)=>add('judge'+i,name,{group:title,hours:2,hint:show(cost)+' · '+basis[i]+'. '+gain,disabled:cost.some((n,i)=>n>f.goods[i])?'Need shares. See Parish map and gifts.':''},()=>conclude(c,i,text,cost)))
+  if(c.done('shrine:'+mark))add('exception',label,{group:title,hours:1,hint:'A precedent in '+basis[j%3]+' without expense. '+gain},()=>conclude(c,j%3,line,[0,0,0]))
 }
 export function parish(c,add) {
   const f=c.f,house=parishes[c.at]

@@ -1,4 +1,5 @@
 import {here} from './atlas.mjs'
+import {storyLead} from './lives.mjs'
 const r=s=>s.trim().split(/\s+/).map(x=>x.startsWith('@')?'go:'+x.slice(1):x.startsWith('!')?x.slice(1):['wait','rest'].includes(x)?x:'crypt:'+x)
 const entry=r('@green @market @pass @ruin @crypt1A1')
 const shore=r('@green @market @pass @mine @under @crypt3A4')
@@ -51,6 +52,17 @@ const survey=[onRoad,r(`
   look rest go3 look name proof0 proof1 proof2 go3 dig dig go3 look map nearest go3 look latch lift12 rope
 `)]
 export const tests=[
+  {name:'An escape line down the flooded bell',steps:[
+    r('@green !spin @woods !wood @green @market !buy:rope @pass !oil @ruin @crypt1A1 go1 cook go1 look tools makectLine makectBoats back'),
+    leg(1,3),r('chime !wear:ctBoats clapper go3 go3 boots')],
+    check:c=>c.f.porch===2&&!c.has('rope')&&storyLead(c.f).includes('blue seats')&&!storyLead(c.f).includes('boots')},
+  {name:'The moth supplies the whole coast',steps:[shore,r('go1 go0 chalk'),leg(1,42),
+    r('look moth !wear:ctFly relics recallFly back rest go3 slate')],
+    check:c=>!c.f.paper.length&&c.f.school===2&&storyLead(c.f).includes('white, green, blue')},
+  {name:'Frost and daystone in the same bough',steps:[
+    r('@green @market !buy:salt !buy:salt @pass @mine @under @crypt3A4 go1 go0 look rest go2'),
+    leg(1,46),r('look tools makectLime back'),leg(5,62),r('works source tapice tapsun back bud camp harvest')],
+    check:c=>c.f.seeded&&c.has('ctAmber',5)&&c.has('herb',2)},
   {name:'dry steel at the Bridge of Teeth',steps:[entry,r('go2 go5 go1 face cut catch')],check:c=>c.f.encounter?.guard===9&&c.f.encounter.hp===24},
   {name:'A surveyor at every hearth',steps:survey,check:c=>c.at==='ruin'&&c.f.target===76&&c.f.losses===0&&
     c.done('crypt:account')&&c.done('crypt:every')&&c.done('crypt:rest')&&c.done('crypt:trove')&&c.f.claim.length===3},

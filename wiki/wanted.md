@@ -83,8 +83,8 @@ For Fenn Moore, investigate the school loaf at the Fox and Firkin. Take bread. W
 
 One fire club, two street offences, a clean robbery, a freight sale or a deputy appointment gets the contract. Hire Sol at High Drovers’ Road, Bess in Lorn and Matt at Orr Ferry. The three former clients of the Left Glove can help you hire them from afar.
 
-Board at Cloth Market, turn the crane at Orr Ferry, cross the checkpoint at Lorn and open the chest at the Last Court. At six alarm you lose the job and take a writ. Try again with the same crew. The patrol surcharge can be paid with a pass, Matt can clear three alarm once and changing the wheels clears two.
+Board at Cloth Market, turn the crane at Orr Ferry, cross the checkpoint at Lorn and open the chest at the Last Court. At six alarm you lose the job and take a writ. Try again with the same crew. Sending a pass ahead cancels the patrol surcharge at the named coach stop. It leaves you one fewer pass for road inspections. Matt can clear three alarm once and changing the wheels clears two.
 
-Collect three exhibits for the public case. Sol’s seat, the crane signal or brake, a written receipt or stamped docket, and calling the figures through the lock each give one. An inquiry at the Left Glove, a legal practice and a complete press record can substitute.
+Collect three exhibits for the public case. Sol’s seat, the crane signal or brake, a written receipt or stamped docket, and calling the figures through the lock each give one. An inquiry at the Left Glove, a practice charter from [The little door](bar.md) and a complete press record can substitute.
 
 Buying the House keeps the money and opens two serious writs. Dividing it pays the arrears, improves trust and staffs your existing refuges. Trying the subscribers earns a signet and four passes. Revisit district seats under the Tallow House for daily benefits tied to your choice.

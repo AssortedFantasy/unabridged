@@ -3,8 +3,8 @@ const start=['go:green','go:market','go:quay','go:free','go:spire','mask:start']
 const run=text=>text.trim().split(/\s+/).map(x=>'mask:'+x)
 const first=run('wash0 wipe1 wipe2 wipe1 wipe0')
 const bank=[start,run('wash1 wipe1 wipe2 wipe1 wipe0 visit1 call1 listen1 extract1 back lift ride1 work lic0 back lift ride2 capital borrow')]
-const learned=run('lift ride1 work lic0 post load0 load1 load2 bell2 load3 bell3 bell5 bell4 load5 bell2 '+
-  'lift ride2 work lic1 pattern4 sew2 sew2 sew3 deliver lift ride3 work lic2 risks')
+const post=run('lift ride1 work lic0 post load0 load1 load2 bell2 load3 bell3 bell5 bell4 load5 bell2')
+const learned=[post,run('lift ride2 work lic1 pattern4 sew2 sew2 sew3 deliver lift ride3 work lic2 risks')]
 const master=[learned,run('under9 under10 under11 bind work master back')]
 const quarter=run('quit settle work post clock work post clock work post clock work risks')
 const elect=run('capital borrow back lift ride5 sky chair2 move2 pledge4 pledge5 pass')
@@ -20,6 +20,7 @@ const blocks=Array.from({length:6},(_,i)=>i)
 const tour=fn=>blocks.map(n=>run('lift ride'+n+' '+fn(2*n)+' '+fn(2*n+1)))
 const lead=[6,3,9,11,7,2,0,4,10,5,8,1]
 export const tests=[
+ {name:'A confidence buys a tie at the auction',steps:[start,first,post,run('lift ride2 work wash4 wipe0 wipe0 wipe1 wipe2 capital sale0 nudge4 bid3')],check:c=>c.f.deeds[0]===12&&c.f.cash===23&&!c.f.trust[4]&&!c.f.tips[4]&&c.f.rifts[1]===1},
  {name:'A pile of small receipts',steps:[bank,run('mintStack cashStack')],check:c=>c.f.cash===3&&c.f.debt===14&&c.count('coin')===14},
  {name:'Separate receipts',steps:[bank,run('foreign foreign cashout cashout cashout cashout')],check:c=>c.f.cash===3&&c.f.debt===14&&c.count('coin')===14},
  {name:'The public purse in the rent book',steps:[upstairs,run('move5 pledge10 pledge11 pass')],check:c=>forecast(c.f,0)===c.f.pockets[0]+5&&forecast(c.f,10)===c.f.pockets[10]},

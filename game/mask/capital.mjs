@@ -6,9 +6,9 @@ const premium = (f,d)=>reserve(d)+rent[d]*2+f.improvements[d]*3
 const cashable = (f,d)=>reserve(d)-3+f.improvements[d]*2
 const modes=['Share the stairs','Keep the old rent','Charge for air']
 const interests=[
-  'Gus favours street level. A friend can secure his withdrawal.',
-  'Button buys the floor above his own, wherever that may be.',
-  'Aunt Crow counts the previous quarter’s tenants. She wants a rich house.'
+  'Gus bids hardest on the bottom two streets.',
+  'Button favours the floor above his own, wherever that may be.',
+  'Aunt Crow counts the money in the current tenants’ pockets.'
 ]
 
 export function bookScene(c) {
@@ -76,7 +76,11 @@ export function capital(c,add) {
     if(!bulk || buy>1) add(bulk?'mintStack':'foreign','Mint '+5*buy+' faces from '+5*buy+' coin',{
       group:'Counting house',hours:buy,cost:{coin:5*buy},
       hint:f.debt?'The bank takes '+Math.min(f.debt,buy*3)+' faces toward your note.':'Fund a purchase with outside money.'},()=>{
-      income(c,5,buy); c.log('The porter bites the coins and holds the die up to your face.')
+      income(c,5,buy)
+      c.log(c.done('heist:sold1')?'The porter feeds a penny into the press. In goes Liska. Out you come. A little of her smile survives below your chin.':
+        c.done('heist:returned1')?'“Had your likeness on file,” says the porter. “A lady from the theatre brought it round.” Sure enough, the nose is wrong.':
+        bulk?'After the third impression the porter brings you a stool. “You can blink,” he says. “I’ve done the eyes.”':
+        'The porter bites the coins and holds the die up to your face.')
     })
   }
 }
@@ -137,7 +141,7 @@ const who=k=>k===-1?'no bid':names[rivals[k]]
 export function auctionScene(c) {
   const f=c.f,a=f.auction
   return 'Auction of '+districts[a.d]+' · '+(a.round?who(a.leader)+' leads at '+a.bid+'f.':'Opening price '+(a.bid+1)+'f.')+
-    ' You must beat all three ceilings. At most one rival raises by a face each turn.\n'+
+    ' Match or beat all three ceilings to win. At most one rival raises by a face each turn.\n'+
     rivals.map((i,k)=>names[i]+' · '+(f.trust[i]>=3 || a.spoken.includes(i) || c.done('cards:complete')?a.ceilings[k]+'f ceiling':f.pockets[i]+'f in purse')+' · '+interests[k]).join('\n')
 }
 function award(c,win,bid,amount) {
@@ -171,12 +175,13 @@ export function auction(c,add) {
     if(a.spoken.includes(i) || a.leader===k) return
     const friend=f.trust[i]>=3
     add('nudge'+i,(friend?'Call in a favour from ':'Lean on ')+names[i],{group:'Side room',
-      hint:friend?(i===1 && f.paths[1]===1?'−1 trust. Gus will withdraw.':'−1 trust. Lower ceiling by 8.'):'Spend a confidence. Lower ceiling by 12. They bid harder at future sales.',
+      hint:friend?(i===1 && f.paths[1]===1?'−1 trust. Gus will withdraw.':'−1 trust. Lower ceiling by 8.'):'Spend 1 confidence and lose 1 trust. Lower ceiling by 12. They bid harder at future sales.',
       disabled:friend||f.tips[i]?'':'Need a signature or a confidence'},()=>{
       a.spoken.push(i)
       if(!friend) {f.tips[i]--;f.rifts[k]++}
       liking(c,i,-1); a.ceilings[k]=friend&&i===1&&f.paths[1]===1?0:Math.max(0,a.ceilings[k]-(friend?8:12))
-      c.log(names[i]+' asks you very quietly to keep your voice down.')
+      c.log((friend?names[i]+' folds the bidding slip and writes a smaller number on the back.':names[i]+' asks you very quietly to keep your voice down.')+
+        (a.ceilings[k]?' New ceiling · '+a.ceilings[k]+' faces.':' Out of the bidding.'))
     })
   })
   add('fold','Stand aside',{group:'Raise',hint:'The leading bidder wins. Without a bid the highest willing rival takes it at reserve.'},()=>{

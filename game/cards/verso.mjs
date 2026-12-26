@@ -40,11 +40,12 @@ export function versoScene(c){
   if(r.page==='post')return postScene(c)
   if(r.focus){
     const k=r.focus,p=cases[k]
-    return title(k)+' · '+status(c,k)+'\n'+p.ask+'\n'+p.power+'\nHome · '+here(c,k)+'. '+p.work+'.'
+    return title(k)+' · '+status(c,k)+'\n'+(r.people[k]==='ashore'?p.shore:p.ask)+'\nMate · '+p.power+'\nHome · '+here(c,k)+'. '+p.work+'.'
   }
   if(r.page==='people')return 'One mate at a time. Take someone home to meet them in the world instead. You can send a letter of recall from here.\n'+crew(r).map(k=>title(k)+' · '+status(c,k)).join('\n')
   if(r.page==='spine')return 'Ada’s father has found three ways to make the book last. The passengers have each brought a chair to the meeting. A few are sitting on the chairs. The rest are standing on them.\n'+
-    'Found homes '+r.visits.length+'/6. '+(c.f.ending?'Ada has brought the register you made. “Let’s see who’s missing from it.”':'An empty place has been left for the passengers of the white boat.')
+    'Rescued '+crew(r).length+'/6 · homes found '+r.visits.length+'/6 · living ashore '+settled(r).length+'.\n'+
+    (c.f.ending?'Ada has brought the register you made. Bind it in for '+register[c.f.ending][2]+'.':'A blank page for the white ferry. Finish the wreck inquiry before binding to include the register and collect its reward.')
   const f=c.f
   return 'Turn one card to play both sides. Meet the inspection on enough departures in nine bells. Card powers, Wakes and brass work as usual. Both sides are yours.\n'+
     'Face · '+source[r.stock]+' deck. Back · local passengers. Mate · '+(r.mate?title(r.mate):'none')+'. '+crew(r).length+'/6 rescued.'+
@@ -133,12 +134,14 @@ function resident(c,add,k){
 }
 const bindings={
   loose:{name:'Loose leaves',hint:'Reach any settled friend from here in an instant. Three different homes needed.',
-    text:'Pint passes the needle exactly once through the spine. The rest of the distance between the two worlds he leaves to the reader. By the morning a boy has made the journey eighteen times on a dare.'},
+    text:'Ada’s father passes the needle exactly once through the spine. The rest of the distance between the two worlds he leaves to the reader. By the morning a boy has made the journey eighteen times on a dare.'},
   thread:{name:'Double thread',hint:'Keep two extra cuts and one pardon for every further reverse voyage. Includes the night post.',
     text:'“Go on. As tight as you can.” You wind the thread around two fingers. Ada takes one side of her father and you take the other. His face no longer comes off on your thumb.'},
-  leaf:{name:'A leaf of their own',hint:'Collect 3 proofs per day here. First printing pays 15 coin. Bring all six residents through.',
+  leaf:{name:'A leaf of their own',hint:'Collect 3 proofs each day at the crossings. First printing pays 15 coin. Bring all six residents through.',
     text:'The people on the backs get a book of their own and immediately begin to ask difficult questions about the illustrations. For a frontispiece they choose you. You are the person in the background looking at the main picture.'}
 }
+// The register earns its one-time bonus only if complete at binding.
+const register={double:['cardsToken',3,'3 White ferry tokens'],public:['coin',12,'12 coin'],blank:['ink',3,'3 ink']}
 function bind(c,add){
   const r=c.f.verso
   for(const [key,b] of Object.entries(bindings)){
@@ -148,9 +151,11 @@ function bind(c,add){
       c.mark('bound'+key,'Bound the two shores · '+b.name)
       if(key==='leaf')c.give('coin',15)
       c.log(b.text)
-      if(c.f.ending==='double')c.give('cardsToken',3)
-      else if(c.f.ending==='public')c.give('coin',12)
-      else if(c.f.ending==='blank')c.give('ink',3)
+      if(c.f.ending){
+        const [item,n,note]=register[c.f.ending]
+        c.give(item,n)
+        c.log('Ada fits the register inside the back cover. Your share for the white ferry pages · '+note+'.')
+      }
     })
   }
 }
@@ -187,7 +192,7 @@ export function versoActions(c,add){
     })
   }else{
     if(r.page==='people')for(const k of crew(r))add('rvsee'+k,title(k),{hours:0,hint:status(c,k)+'. '+cases[k].power},()=>{
-      r.focus=k;c.log(cases[k].rescue)
+      r.focus=k;c.log(r.people[k]==='ashore'?'News from '+here(c,k)+'. You open the letter with the edge of a card.':cases[k].rescue)
     })
     if(r.page==='spine')bind(c,add)
     if(r.page==='post')postMenu(c,add)

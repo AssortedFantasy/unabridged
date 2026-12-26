@@ -168,6 +168,9 @@ export function privacy(c,add){
   }else if(f.widow&&!f.chairLeft){
     quiet(add,'coat','Take down the old coat','Choose what to remember. Keep the words at Long Cottage.',line=>{
       f.chairLeft=true;f.firstChair=line||f.widow+' lived here.'
+      // Graves are newest first. A second marriage must not overwrite the first remembrance.
+      const grave=f.graves.find(g=>f.people[g.id]?.spouse)
+      if(grave)grave.coat=f.firstChair
       keep(f,f.firstChair);c.give('villageCoat');c.mark('coat','Took down a coat at Long Cottage')
       c.log('The first pocket is empty. The other has a whole fistful of the small rubbish that accumulates in a life beside somebody. You leave it in there.\n\n“'+f.firstChair+'”')
     },{input:{label:'For the household book',initial:f.widow+' came home by this door.',limit:120}})
@@ -222,21 +225,24 @@ export function childWords(c,add,p){
     }
     page(add,'askChild','Ask what they tell people','Recall the story shared at home. It is theirs to tell now.',()=>{
       p.asked=true
-      const changed=p.oldName!==bookName(c)||p.truth!==f.status
-      c.log('“'+p.fable+'” '+p.name+' has kept it word for word. '+(changed?'“I still tell people the old version. You never told me what made you change it.”':observer(c)&&!f.reform?'“I saw the two names. I’ve often wondered which of us you meant to protect.”':'“If I’d known I was going to remember it that well I’d have asked another question.”')+'\n\n“'+want+'”')
+      const changed=p.oldName!==bookName(c)||p.truth!==(f.status||'none')
+      const wish=y>=70?'You remember what '+p.name+' wanted at eighteen. ':''
+      c.log('“'+p.fable+'” '+p.name+' has kept it word for word. '+(changed?'“I still tell people the old version. You never told me what made you change it.”':observer(c)&&!f.reform?'“I saw the two names. I’ve often wondered which of us you meant to protect.”':'“If I’d known I was going to remember it that well I’d have asked another question.”')+'\n\n'+wish+'“'+want+'”')
     })
     if(p.asked){
-      page(add,'leaveIt','Leave them the story','Let them choose their trade · '+jobName(job)+'. +2 trust.',()=>{
+      page(add,'leaveIt','Leave them the story',y>=70?'Remember the working years together. +2 trust.':'Let them choose their trade · '+jobName(job)+'. +2 trust.',()=>{
         bond(p,2)
-        if(!same&&y<70){p.last=p.trade;p.trade=job;p.rank=2;p.study='';p.lessons=0}
+        if(y>=70)return reply('self','“I used to tell it at work. By the time I left, everyone thought it had happened to me.” '+p.name+' has to stop twice for laughing on the way home.')
+        if(!same){p.last=p.trade;p.trade=job;p.rank=2;p.study='';p.lessons=0}
         reply('self',p.name+' tries out the story with the places in it turned round. It starts to sound like the story of someone leaving home. You let them get to the end before you ask how far they mean to go.')
       })
-      page(add,'teachMe','Offer an apprenticeship together','Share your calling. They may prefer their first choice if trust is low.',()=>{
+      page(add,'teachMe','Offer an apprenticeship together',tutors[c.job]?'Teach the '+jobName(tutors[c.job][0])+' trade. At trust 6 they accept and add up to four shifts.':'Share your calling.',()=>{
         const k=tutors[c.job]?.[0]||p.trade
         const accepts=p.trust>=6&&y<70&&trades[k]
-        if(accepts){p.last=p.trade;p.trade=k;p.rank=3;f.jobs[k]=Math.min(20,(f.jobs[k]||0)+4)}
-        reply('trade',accepts?'“I’ll do it. But if anybody asks, you’re working for me.” The first four shifts go into the book under '+p.name+'’s name.':'“I know what you’re trying to give me. I heard the story. I can’t spend the rest of my life in it.” You still share the walk to work.')
-      },{hours:3,disabled:tutors[c.job]?'':'Take up a calling first.'})
+        const shifts=Math.min(4,20-(f.jobs[k]||0))
+        if(accepts){p.last=p.trade;p.trade=k;p.rank=3;f.jobs[k]=(f.jobs[k]||0)+shifts}
+        reply('trade',accepts?'“I’ll do it. But if anybody asks, you’re working for me.” '+(shifts?'The clerk enters '+shifts+' '+(shifts===1?'shift':'shifts')+' under '+p.name+'’s name.':'The shift book is full. '+p.name+' puts you down for the sweeping up.'):'“I know what you’re trying to give me. I heard the story. I can’t spend the rest of my life in it.” You still share the walk to work.')
+      },{hours:3,disabled:y>=70?'Retired at seventy.':tutors[c.job]?'':'Take up a calling first.'})
       if(c.fame>=12)page(add,'attribution','Put their name before yours','Your reputation draws custom. Their household receives 10 coin.',()=>{
         p.money+=10;bond(p)
         reply('name','The board goes up with '+p.name+' first, in very large letters. At the bottom, in a hand so small it’s hard to read from across the street, “and '+bookName(c)+'”.')

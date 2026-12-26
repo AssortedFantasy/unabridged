@@ -29,7 +29,25 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 const hang=s=>a('hanghouses',...[...s].map(n=>'house'+n),'castoff')
+const mixed=(purchase,...finishes)=>[a('@green','@market',...purchase,'buyBoll','buyCocoon',
+  'away','raw','scourcotton','scoursilk','away','yarn','spincotton','drawWarp','spinsilk','drawFill','starch',...finishes,
+  '@clothLoom','warp','warpclothCottonWarp','weft','weftclothSilkFill','weave','@clothVat','size')]
 export default [
+ {name:'One warp for cotton bedding and silk curtains',steps:[mixed(['@clothYard','@clothWool','shop','buyWool'],'batclothWool'),a('@clothYard','@clothCut'),
+   sew('bed','Coverlet'),sew('bed','Bolster'),again,sew('room','Drape')],
+   check:c=>c.has('clothCoverlet')&&c.has('clothDrape')&&c.has('clothWadding')&&c.f.labels.clothBolster[0].grade===3&&c.f.rolls[0].grid.split('.').length===3},
+ {name:'Fly a leaf print and stamp the remainder',steps:[mixed(['buy:wood','@clothYard','@clothWool','shop'],'tape','lace'),
+   a('mode','carve','patternleaf','cupboard','getred','rinse','paint','inkred','dip','@clothLoom','@clothSchool','airframe','aircut','sewclutch',
+     'aircut','sewtack','airback','launchgreen','flytack','flycoast','flycoast','@clothLoom','@clothVat','mode','patterndiamond','dip')],
+   check:c=>c.f.fly.records.green.gold&&c.f.fly.wings[0].fitting==='clutch'&&c.f.fly.wings[1].fitting==='tack'&&c.f.rolls[0].motif==='diamond'&&!c.f.baths},
+ {name:'Lease the common and ply the salt marsh underdown',steps:['go:green',Array(8).fill('spin'),
+   a('@market','buy:wood','@clothYard','@clothPens','shear','rent','flock0','graze0','clip','flock1','graze1','clip','flock2','graze2','clip',
+     'restfield','rights','private','@clothWool','yarn','spinhair','drawPly')],
+   check:c=>c.done('cloth:lease')&&c.has('clothWool',6)&&c.has('clothHairPly',4)&&c.f.pasture.every(n=>n===3)},
+ {name:'Refit the mitts with waxed wool',steps:['go:green','spin',a('@market','@clothYard','@clothWool','shop','buyShears','wear:clothShears',
+   '@clothPens','shear','@clothWool','away','raw','scourwool','away','yarn','spinwool','drawFill','thread','@clothYard','@clothCut','unroll','opencloth'),
+   sew('feet','Mitts','fit','fitclose'),a('@clothTailor','labelMitts','redo','redo','wear:clothMitts')],
+   check:c=>c.has('clothFleece')&&c.f.labels.clothMitts[0].grade===3&&c.trait('speed')===1&&!c.has('clothThread')},
  {name:'Ten neighbours and two different moorings',steps:[school,skytrail,fly('yellow','grsglsg'),'cloth:voyage',hang('15432'),
    a('alight','ridehome'),hang('25314'),hang('51234'),hang('15423'),'cloth:alight'],
    check:c=>c.at==='court'&&c.has('clothYoke')&&c.done('cloth:allnear')},

@@ -97,7 +97,9 @@ Ride from the night post. The first daily launch is free, then 3 coin. The livin
 
 After three rescues, take on **The knot in the binding**. Inspections change every bell. For the fleet inspection you need positive power on both sides of any two ferries. Six safe crossings bring back the binder. His needle lets you reverse a push in linked Bolster, twice with Left Bell rescued.
 
-The binding is permanent. **Loose leaves** gives instant one-way travel from the landing to any currently settled friend after you've found three different homes. **Double thread** gives two more cuts and a pardon on future voyages. **A leaf of their own** requires all six rescued and gives 15 coin and three proofs per day at the landing. A completed white ferry register adds 12 coin for the living, three ink for the empty register or three White ferry tokens for the double.
+The binding is permanent. **Loose leaves** gives instant one-way travel from the landing to any currently settled friend after you've found three different homes. **Double thread** gives two more cuts and a pardon on future voyages. **A leaf of their own** requires all six rescued and gives 15 coin. Return to the crossings under the felt to collect three proofs each day.
+
+Finish the white ferry register **before binding** to collect a one-time bonus of 12 coin for the living, three ink for the empty register or three White ferry tokens for the double. You can still complete the register afterwards for the usual rewards on each trip.
 
 For a perfect first rescue choose the sock mender with the starter deck and no mate. Board pairs 3, 1, 1, 3, 2, 1, 1, 4, 1 on the departing ferry each time. Pay no brass.
 

@@ -47,6 +47,13 @@ const reconstruction=[
   g('account petition buildroad'),
 ]
 export const tests=[
+  {name:'The first stretcher in from the Green',steps:['go:green','bake','bake','go:market','buy:herb','buy:cloth','buy:oil','go:guildHouse',
+    g('sign aid stores packlamp materialoil stores packmedicine materialherb stores packcloth materialcloth aid callgreen answer post usecloth uselamp usemedicine')],
+    check:c=>c.f.watch.cover===2&&c.f.watch.cases[3].place===1&&!c.f.watch.cases[3].hit&&!c.has('guildAid')},
+  {name:'Two letters qualify a litter captain and a host',steps:[
+    'go:green','bake','bake','go:market','buy:ink','buy:ink',callout.slice(2),'go:market','go:guildHouse',
+    g('account followIone letter recount appoint1 back bring main roll meetNoll career letter recount appoint2 back bring camp partnerIone partnerNoll')],
+    check:c=>c.f.careers.Ione.post===1&&c.f.careers.Noll.post===2&&c.f.partner==='Noll'&&c.trait('heart')===1&&!c.trait('haul')},
   {name:'Peony keeps the next crew in step',steps:[callout,'go:market','go:guildHouse',g('aid callfen answer neighbours invitegreen next next next')],
     check:c=>c.f.calls.green.helped==='fen'&&c.f.watch.neighbour==='green'&&c.f.watch.warm},
   {name:'The winter fleet and all thirteen district crews',steps:reconstruction,

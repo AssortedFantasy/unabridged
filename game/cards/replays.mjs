@@ -28,6 +28,11 @@ tests.push({
 
 const engraving=act('press work work back studio block front setI1 wake setG1 condition setguest stamp setM engrave open seat0 take0 file')
 tests.push({
+  name:'Hire the shop and collect at the counter',steps:[join,act('press work work work back'),engraving,act('rent studio back'),
+    'go:green','go:vine',act('circle supply bundle0 rare'),'rest','rest','rest','cards:rent'],
+  check:c=>c.f.volumes[0].copies===2&&c.f.profit>0&&!c.f.groups.vine.payment
+})
+tests.push({
   name:'one sponsored run per new block',steps:[join,engraving,act('use seat1 take0 file')],
   check:c=>c.f.volumes.length===2&&c.f.volumes[0].copies===1&&c.f.volumes[1].copies===0
 })

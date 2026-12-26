@@ -10,7 +10,18 @@ const launch=[up,'buy:rope','buy:oil','buy:cloth','go:pass','go:mine',
 const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPin makeore desk signline station1 depart guide guide petition compact')]
 // Supplies top out at five stages even before any equipment.
 const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
+const stockPair=k=>[up,'buy:'+k,'buy:'+k,start.slice(2),v('stores bring'+k+' bring'+k+' desk')]
+const three=(first,others)=>[start,v('signline station1 depart guide guide '+first+' linebank draw10 linemap station4 depart guide guide guide guide '+others+' homeward line station2 depart guide guide guide '+others+' linemap linecouncil')]
 export const tests=[
+  {name:'Houndfell closes the case after one ruling',steps:[stockPair('ink'),v('signline linebank draw10 linemap station1 depart guide guide branchseal linecase casecommon linebook')],
+    check:c=>c.f.line.stations[1].case==='common'&&c.f.stock.drawings===0},
+  {name:'The grave markers bring extra felt',steps:[stockPair('cloth'),v('signline station1 depart guide guide grant linebank draw10 linemap station4 depart guide guide guide guide branchseal linecase casemarkers linedispatch drivecautious sendstaple captain1 homeward'),watch(8)],
+    check:c=>c.f.line.stations[4].trips===1&&c.count('vaultFelt')===3},
+  {name:'Lorn brass becomes a scale reader',steps:[up,'buy:ore','buy:salt',start.slice(2),
+    v('map level2 roomC2 roomC3 dig desk catalog group0 planPin makeore catalog group2 planShutter makesalt desk signline station2 depart guide guide guide grant linebank draw10 draw10 linemap station3 depart guide guide guide branchseal linemarket sellPin purchase learn purchase homeward catalog group3 planGlass makevaultBrass'),'wear:vaultGlass'],
+    check:c=>c.wears('vaultGlass')&&!c.has('vaultScale')&&c.f.line.stations[3].trained},
+  {name:'The company pays both branches',steps:[three('grant','branchseal'),v('rulecompany homeward'),watch(3)],check:c=>c.done('vault:company')&&c.f.line.money===15},
+  {name:'A kitchen votes in every town',steps:[three('petition compact','petition compact'),v('ruleleague homeward'),watch(3)],check:c=>c.done('vault:league')&&c.f.line.money===11},
   {name:'a registered passenger needs both dogs to sign',steps:[dogs,whistle('tinMail postregistered WSSESSWSS tinpull')],
     check:c=>c.f.kennel.sent===1&&c.f.stock.gears===2},
   {name:'glass letters without a scratch',steps:[dogs,whistle('tinMail postfragile tincry ZWSSESSWSS')],

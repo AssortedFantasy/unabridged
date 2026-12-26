@@ -129,7 +129,7 @@ export function cook(c,add){
         c.xp(k==='tea'?'lore':'craft')
         if(addOnce(f.recipes,k)&&f.recipes.length===3){
           c.give('portLadle')
-          c.log('Rose hangs up a black ladle for you. Worn at the belt it means the cook gets to keep an extra share.')
+          c.log('Rose hangs up a black ladle for you. “Take it in your hand when you cook. The last helping in the pot is yours.”')
         }
       })
     }
@@ -254,7 +254,7 @@ export function dye(c,add){
       f.dyed={colors:'',heat:2}
       c.log('The cloth is clean and wet all the way through. '+bathScene(f))
     })
-    if(k>=1||f.order||c.has('portBolt',2))use('coat','Cut a Sunday coat',{cost:{portBolt:2},hours:2},()=>{
+    if(k>=1||f.order||c.has('portBolt',2))use('coat','Cut a Sunday coat',{cost:{portBolt:2},hours:2,hint:'Bring two bolts from the vats or Kingside. The coat grants 3 warmth, 2 speech and 1 craft.'},()=>{
       c.give('portCoat')
       c.log('Idel puts in two neat little pockets. “For when your hands don’t know what to do with the rest of you.”')
     })
@@ -277,7 +277,8 @@ export function dye(c,add){
     d.heat=2
     c.log('The wash runs into the outer stream.')
   })
-  use('fire','Throw a log on',{cost:work(c,'craft','fire')>=3?{}:{wood:1},hint:'Bring the heat back to 2. At 3 craft and fire, use waste heat.'},()=>{
+  const waste=work(c,'craft','fire')>=3
+  use('fire',waste?'Draw waste heat from the flue':'Throw a log on',{cost:waste?{}:{wood:1},hint:'Reset heat to 2. Craft plus fire of 3 saves the wood.'},()=>{
     d.heat=2
     c.log('The surface begins to move again.')
   })

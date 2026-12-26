@@ -45,7 +45,9 @@ Sweeting’s miracles turn one fish into two bread and 4 health for one devotion
 | Brides | Cloth | Oil |
 | Scholars | Ink | Herb |
 
-**Parish map and gifts** lets you donate goods or spend eight hours visiting the sick for two of each share. Every council consumes the shares shown, then collects income. Appoint saints to improve it. Establish houses in person as leader. Each adds two of one resource and consumes one of the next after each judgment. You can never owe shares. After six judgments you can adopt a constitution and replay the cases for teaching. Nothing runs down between judgments.
+**Parish map and gifts** lets you donate goods or spend eight hours visiting the sick for two of each share. Every council consumes the shares shown, then collects income. Each share stays between 0 and 30. Appoint saints to improve income. Establish houses in person as leader. Each adds two of one resource and consumes one of the next after each judgment.
+
+Each judgment earns up to 2 devotion. After six judgments you can adopt a constitution and replay the cases for teaching. Nothing runs down between judgments.
 
 ## The Back Wash
 
@@ -101,6 +103,6 @@ For A word in private, rehouse Threadneedle using NWSWNWNW to put the mill and c
 
 To establish a religion through dissent, serve the Aunt and buy six timber at Cloth Market. The first three purchases bring heresy, the next three earn devotion among the dissenters. Read the expulsion backwards in Prayer. Take your tract to the Chapter House.
 
-A constitution is permanent. Free houses require three parishes. Theology needs three scholarly decisions or the complete deposition. Refuge needs three fellowship decisions or all offices filled. Community of goods needs three charitable decisions or Dowry’s freedom.
+A constitution is permanent. Free houses require three parishes and add one of each share per council. Theology needs three scholarly decisions or the complete deposition. An exam costs 3 learning for up to 3 devotion, even if you have room for less. Refuge needs three fellowship decisions or all offices filled. Rest at the inn as leader for a loaf and an herb. Community of goods needs three charitable decisions or Dowry’s freedom and lets you draw 6 coin for 3 stores.
 
 Complete all six mysteries and bring the relics to the crack in the Division while vowed. Giving the Boy the six dreams raises every devotion limit by two. Keeping him company lets you wash out one heresy per rest at the inn. Showing him how to get up requires a church constitution and adds a new source of gifts at Glass.

@@ -1,6 +1,6 @@
 import {current,active,count,sites,vacant,staffed,tile,title,hasAny,owned,mark,arr,sum,free,need,credit,nav,link,pages,
   residents,relate,leaseAt,clamp,reputation,households} from './base.mjs'
-import {effects,comfort} from './design.mjs'
+import {effects,comfort,venueIssue} from './design.mjs'
 import {staff,first} from './people.mjs'
 import {weather} from '../weather/climate.mjs'
 import {allocation,setAside} from './common.mjs'
@@ -127,8 +127,8 @@ const yardSchool=(c,h)=>c.f.cases[5]===2&&leaseAt(h,5)>=0
 const sheltered=h=>count(h,'common')||count(h,'class')
 const badWeather=(c,h)=>{const w=weather(c,h.at);return w.wet||w.storm}
 export function useScene(c) {
-  const h=current(c),e=effects(c,h)
-  return 'Public use: '+(services[h.venue]?.[0]||'private household')+'. Operate one at a time. Visitors do not stay between rent days.\n'+
+  const h=current(c),e=effects(c,h),issue=venueIssue(h,e)
+  return 'Public use: '+(services[h.venue]?.[0]||'private household')+(issue?' · paused · '+issue+'.':'. Operate one at a time. Visitors do not stay between rent days.')+'\n'+
     'Spare beds '+vacant(h).length+' · care '+e.care+' · teaching '+e.study+' · goods '+h.stock+' · lessons saved '+h.train+
     '\nLodgers served '+h.served+' · patients helped '+h.saved+' · pupils taught '+h.merits+
     (yardSchool(c,h)?'\nOsa’s rope walk class · '+(sheltered(h)?'room indoors':badWeather(c,h)?'yard too wet to write in':'handcart set up in the yard')+'.':'')
@@ -137,8 +137,7 @@ export function use(c,add) {
   const f=c.f,h=current(c),e=effects(c,h)
   for(const [key,[label,hint]] of Object.entries(services)) {
     if(h.venue===key) continue
-    const disabled={inn:!count(h,'stove')||!vacant(h).length?'Kitchen and spare bed required':'',hospital:e.care<2?'Need 2 care':'',college:e.study<2?'Need 2 teaching':''}
-    add('run'+key,label,{group:'Open to the public',disabled:disabled[key],hint},()=>{
+    add('run'+key,label,{group:'Open to the public',disabled:venueIssue(h,e,key),hint},()=>{
       h.venue=key; c.log('You have the front step scrubbed and a notice put up at the corner.')
     })
   }

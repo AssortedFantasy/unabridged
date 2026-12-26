@@ -18,7 +18,8 @@ const hardware={
 const foreign={
   Yoke:['Split ash collar','Made in Houndfell for a small animal pulling a tall cart. Sold with the name of the carpenter burned into one wing.','wood hardwood timber tool',5],
   Cord:['Red tow','Wound on a roll of bark. The Rivallers used to pay their rent in it before every one of the inland customs posts took to demanding hard cash.','fiber textile cloth linen rope',5],
-  Scale:['Scrivener’s brass','An old coin rolled flat. Good brass has become harder to get since the guilds of Lorn called in the old weights.','metal brass copper material',7],
+  // vaultScale belongs to the four-house steelyard. Lorn trades raw brass.
+  Brass:['Scrivener’s brass','An old coin rolled flat. Good brass has become harder to get since the guilds of Lorn called in the old weights.','metal brass copper material',7],
   Felt:['Double felt','Two families felt each end, often in different valleys. A joining season in autumn settles the colour of the middle.','cloth textile wool felt bedding',8],
   Coke:['Lathe coke','Grey, nearly smokeless fuel for the gauge shops of the Ninth Borough.','fuel carbon coal material',5],
   Gum:['Tide resin','The harvest is measured out into clay bowls while the trees stand dry. At high water the bowls float free.','oil resin wax rubber material',6],

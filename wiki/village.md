@@ -46,9 +46,11 @@ Court an adult neighbour at trust 3. Take three different outings on separate da
 
 Visit your children at ages 0, 3, 6, 10, 14 and 18 to start a new chapter each time. Earlier choices shape temperament. Missed chapters stay in the past. A grown child can work, move away and start a household. Use **Visit** on the child’s page for ordinary house calls, lessons and gifts.
 
-You can name a child before age 3. Tell them your own story between 6 and 18 and ask what they remember after they come of age. They may want a different trade.
+You can name a child before age 3. Tell them your own story between 6 and 18 and ask what they remember after they come of age. Before retirement at 70 they can choose their own trade or learn yours. At trust 6 they accept an apprenticeship in your calling’s trade at rank 3, adding up to four shifts to the common stock.
 
 With a spouse from the lane, spend time alone in the cottage to agree on an optional return date of 7, 14 or 28 days. Leaving and coming back the same day doesn’t count. Keep a date for 1 trust or miss it for a loss of 2. Three kept dates earn the **Needle of the little clock**. After a week away, talk about your journey at the cottage.
+
+After a spouse dies, you can leave their coat on the hook or take it down and write a remembrance. You can read those words at their stone even if you marry again.
 
 ### The common purse
 
@@ -124,7 +126,7 @@ Give the back pay to the lane for two coin to each adult with under four at the 
 
 - **What the brewer owes** — Ada normally dies on day 13. Call on her with a herb and a loaf to extend her life once. Hear her story and Em’s before settling. Cost the roof to open a repair option. Paying half the beer bill allows you to collect two bottles daily behind the Firkin bar. Return to the papers before Ada dies for one last visit.
 - **A place at the table** — Jo Trott and Harry Hurd start at tie 5. Talk to Jo, arrange a visit with Harry, introduce them and host the wedding with two bread. Give Bird cloth before opening the letters. Let her choose a letter and serve supper for the fifth chair. Once Bird turns eighteen the story survives only in drawings.
-- **Latch by latch** — Talk to Rill for the hook or walk the round between 21h and 5h. Settling the barley war lets you answer Tom’s roll. A memorial garden or watch rota is also possible.
+- **Latch by latch** — Talk to Rill for the hook or walk the round between 21h and 5h. Wild plus sight of 2 saves two hours. You can still finish after Tom dies. Settling the barley war lets you answer his roll. Writing to the families opens a memorial garden. A watch rota adds five watch shifts, up to twenty.
 - **A hundred shirts** — The first cut starts the clock. Use remnants for free cloth. Check the seams before delivery unless you negotiated a sample fitting. A late or rejected order can sell locally. A strike needs food and support from another trade. Winning adds one shift per worker each week.
 - **A good character** — Examine the snuff box and hear Clem at trust 2 before closing the investigation. Call the weights man and Clem can become a locksmith.
 - **The day the Cut rose** — Lash on an outrigger with wood. For a full rescue with three spaces, take the hens, then the midwife, and return to the bakehouse. Fetch the old boatman, then the Pike chest, and return. Take the tools home on the last two strokes. Lift each load aboard before leaving its pier. The boatman gives you a tarred coracle and the tools secure storm drains. Only landed loads count.

@@ -1,7 +1,8 @@
 // From green → deedsDesk. Inspect property at addresses in deeds/base.mjs.
 // deedsYard is the interior of the active house. Ordinary time counts between
 // weekly settlements, but cash only changes on explicit orders. Optional checks:
-// deeds:keys, :home, :clear, :let, :row, :steward, :mutual, :box, :board, :channel,
+// deeds:keys, :home, :clear, :let, :row, :steward, :mutual, :box, :board (county seat),
+// :lodgers (six overnight guests), :ward (ten patients), :school, :channel,
 // :shelter, :strike, :trusted, :all, :aid0…11, :built, :wardworks, :trade.
 // Equipment and household goods in deeds/domestic.mjs. No required dependencies.
 import {init,sites,prices,start,yard,free,nav,link,loc,current,households,residents,vacant,active,waitingWeeks,owned} from './deeds/base.mjs'

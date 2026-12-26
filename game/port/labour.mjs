@@ -87,7 +87,7 @@ export function labour(c,add){
       f.strike+=2
       c.log('The loaves go down the whole length of the quay on a single pole like the catch from a very good day at sea.')
     },{cost:c.has('portBun')?{portBun:1}:{bread:2}})
-    if(!f.newsStrike)act('picketink','Read out the day’s news','Two points of strength.',()=>{
+    if(!f.newsStrike)act('picketink','Read out the day’s news','Two points of strength. The Song House prints two sheets for one ink. You can always print in Orr.',()=>{
       f.newsStrike=true
       f.strike+=2
       c.log('Halfway through the list of subscribers you have to stop so a man in the back can go on reading while you have a drink.')
@@ -105,7 +105,7 @@ export function labour(c,add){
       f.senChoice='west'
       c.log('He has been carrying a little piece of one of the doorposts in his pocket for seven years. He wants to put up the other one while it is still possible to find the hole.')
     })
-    act('stay','Get Sen a stall for carpentry','He will stay and take jobs at the walk.',()=>{
+    act('stay','Get Sen a stall for carpentry','He will stay and take jobs at the walk. This ends the chance to take him west.',()=>{
       f.senChoice='east'
       c.give('portBench')
       move(f,'table',2)

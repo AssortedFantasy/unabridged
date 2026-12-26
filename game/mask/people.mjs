@@ -79,7 +79,7 @@ const stories=[
 ]
 
 const benefits=[
- 'Print a sign without oil.', 'Gus will withdraw from auctions on request.', 'Two spare coils of rope.', 'A private lesson in lore.',
+ 'Print a sign without oil.', 'At 3 trust, Gus will withdraw for a favour before he takes the lead.', 'Two spare coils of rope.', 'A private lesson in lore.',
  'An introduction to the top lawn.', 'Use of the hot baths.', 'A free press notice.', 'A discount on property improvements.',
  'An extra beat on every post route.', 'A rain pearl.', 'An unfolded shadow.', 'A note for 15 faces.'
 ]
@@ -144,11 +144,11 @@ export function person(c,add) {
       hint:choice===1?'Permanent +2 earnings per quarter. '+benefits[i]:'Permanent support in council. +1 trust with '+names[s[3]]+'.'},()=>result(c,i,choice))
   }
   const once=f.asked[i]===f.season+1?'Already settled up this quarter':''
-  add('dine'+i,'Pay for supper with '+name,{group:'Terms',disabled:once||deny(f,3),hint:'Give 3 faces for 1 trust. Once per quarter, shared with borrowing and gifts.'},()=>{
+  add('dine'+i,'Pay for supper with '+name,{group:'Terms',disabled:once||deny(f,3),hint:'Give 3 faces for 1 trust. Choose supper, provisions or a share of the purse once per quarter.'},()=>{
     pay(f,3,i); f.asked[i]=f.season+1; liking(c,i,1)
     c.log(name+' puts the money away, then takes you up to the roof to eat out of a tin.')
   })
-  add('help'+i,'Bring provisions',{group:'Terms',cost:{bread:1,fish:1},disabled:once,hint:'Earn 2 trust in place of supper.'},()=>{
+  add('help'+i,'Bring provisions',{group:'Terms',cost:{bread:1,fish:1},disabled:once,hint:'Earn 2 trust. Give up supper and a share of the purse here this quarter.'},()=>{
     f.asked[i]=f.season+1; liking(c,i,2); c.log('You stay for the washing up. There is a chair for you in the kitchen now.')
   })
   if(f.trust[i]>=2 || f.tips[i]) add('extract'+i,'Ask for a share of the purse',{group:'Terms',disabled:once||(!f.pockets[i]?'Empty purse':''),

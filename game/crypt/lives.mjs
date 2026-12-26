@@ -1,7 +1,7 @@
 // Think of these stories as ways through the masonry. Old choices grant
 // routes and companions as well as titles. All outside work opts in inside.
 import {here,room,title,code,id} from './atlas.mjs'
-import {grant,on,wake} from './goods.mjs'
+import {grant,on,wake,awake} from './goods.mjs'
 import {occupied} from './war.mjs'
 import {changes} from './peace.mjs'
 import {put,join,pressure,section,page,mood,fort} from './base.mjs'
@@ -13,6 +13,7 @@ export const storyStart=()=>({
   school:0,paper:[],song:[],sung:false,voyage:'',marked:false,legacy:false,
   cub:0,coatWord:[],hunt:'',hearth:0,manor:0,weather:'',live:[],guide:'',cross:[],smoke:0
 })
+const schoolBends=[33,38,43]
 export function storyText(c,field) {
   const n=here(c),f=c.f
   if(n===1)return f.porch<2?'The cook is watching the steps. He is holding the handle of the pot with a fold of his shirt.':'There is a chalk line across the threshold at the height of the cook’s knee.'
@@ -20,15 +21,19 @@ export function storyText(c,field) {
   if(n===9)return f.arms?'The pit in the hospital bed has filled with dry leaves.':'He says his name is Osric. There is a piece of paper pinned to his pillow. It says, Do not let him stand.'
   if(n===19)return 'Raised letters around the wheel · day east, night west, dead by the short road. Three spokes turn against one another.\n\n'+['Sun','Moon','Gate'].map((s,i)=>s+' points '+['north','east','south','west'][f.gearRing[i]]).join(' · ')+(f.gearDone?' · stopped':'')
   if(n===25 && f.tree)return f.tree<3?'The orchard keeper turns each leaf over, holds it to the light, drops it into a sack. “You can graft a face. You just need the right tree.”':f.face==='new'?'New growth, the size and color of a small heart.':'Old tin glitters in the branches. The keeper has given up gathering leaves.'
-  if(n===41 && f.school===1)return 'The table has three grooves. Each one fits a thin slate. Look for the rest of the map at 3B1, 3C2 and 3D3. Fragments · '+f.paper.length+'/3.'
-  if(n===47 && f.school>=2)return f.sung?'The loft is so quiet that I can hear a beetle working its way through the smallest pipe.':'Blue, white, green · '+(f.song.map(i=>['blue','white','green'][i]).join(' / ')||'no notes yet')+'. The pipes need water and a dry place to draw breath. Cap the charge before you play.'
+  if(n===41 && f.school===1){
+    const gaps=schoolBends.filter(i=>!f.paper.includes(i)).map(i=>code(i))
+    return 'The table has three grooves. Each one fits a thin slate. Fragments · '+f.paper.length+'/3. '+
+      (!gaps.length?'The three cuts line up.':on(c,'Fly')?'The moth spreads its wings over the gaps. I can read the whole coast.':'Missing bends · '+gaps.join(', ')+'.')
+  }
+  if(n===47 && f.school>=2)return f.sung?'The loft is so quiet that I can hear a beetle working its way through the smallest pipe.':'School exercise · white, green, blue. Played · '+(f.song.map(i=>['blue','white','green'][i]).join(' / ')||'no notes yet')+'. The pipes need water and a dry place to draw breath. Cap the charge before you play.'
   if(n===53)return 'The fire has '+f.hearth+' bundles. '+(f.hearth>=3?'A man in grey lifts one end of a brand and the whole company stands up.':'Three will get the hunters through the winter.')
   if(n===61 && f.cub)return 'The spinner can work only in daylight, with no fire. Each skein shows one day of the old hunt.'
 }
 export function storyLead(f) {
   const leads=[]
   if(f.orphan===1)leads.push('Find a way down the bell at 1D1.')
-  if(f.orphan===2)leads.push('Take the boots to the cook at 1B1.')
+  if(f.orphan===2&&f.porch<2)leads.push('Take the boots to the cook at 1B1.')
   if(f.porch===2)leads.push('Ask for the boat with the blue seats at the Orr Ferry.')
   if(f.porch===3)leads.push('Give the cook an answer at 1B1.')
   if(f.debt===1)leads.push('Speak for Osric in the prison at 1D3.')
@@ -36,7 +41,7 @@ export function storyLead(f) {
   if(f.tree===1)leads.push('Carry a metal twig to the Yearwood.')
   if(f.tree===2)leads.push('Return to the Tin Orchard with proof.')
   if(f.school===1)leads.push('Recover the school map for 3B3.')
-  if(f.school===2&&!f.sung)leads.push('Play the map at 3D4.')
+  if(f.school===2&&!f.sung)leads.push('Play white, green, blue at 3D4.')
   if(f.sung&&!f.voyage)leads.push('Meet the schoolmistress at 3C3.')
   if(f.bride===1)leads.push('Carry the sash to the husbands at 3C2.')
   if(f.bride===2)leads.push('Find the chapel at 3B4.')
@@ -217,16 +222,17 @@ function mere(c,add,n,x) {
     f.school=1
     c.log('A blue line from the City of Keels to the Widow’s Walk. A white line to the Pit of Eels. The third is gone, but I can feel under my finger where a little green chalk lies in the cut. At each bend a circle with a note in it.')
   })
-  const parts=[33,38,43]
+  const parts=schoolBends
   if(f.school===1 && parts.includes(n)&&!f.paper.includes(n))record('fragment','Copy the bend in the coast','One sheet of slate. A scholar can take a rubbing on a sleeve.',()=>{
     f.paper.push(n)
     c.log(['At the city the song went white. A little downstroke to indicate the surface of the water.','At the walk it went green. In the margin a child has written “again from the top”.','At the eels it went blue. A long line underneath all three notes.'][parts.indexOf(n)])
   },{cost:mood(c,'lore')>=4?{}:{ctSlate:1}})
-  if(n===41&&f.school===1)record('slate','Piece the slates together','Find three fragments or use the awakened moth.',()=>{
+  if(n===41&&f.school===1)record('slate','Piece the slates together','Find three fragments or wear the awakened moth.',()=>{
     f.school=2
+    if(f.paper.length<3)c.log('The moth touches its feet to the empty grooves. Where the slate ought to be, three children’s hands appear in the shadow of its wings, each pointing to a note.')
     c.log('White, green, blue. The three notes of an exercise for a beginner on the organ. Three little slits on the slate where children pushed coins through to pay for their lives.')
     wake(c,'vision')
-  },{disabled:f.paper.length===3||on(c,'Fly')?'':'Find the three slates or wake the moth'})
+  },{disabled:f.paper.length===3||on(c,'Fly')?'':awake(f,'Fly')?'Equip Moth on the glass':'Find the three slates or wake the moth'})
   if(n===47 && f.school===2 && !f.sung && !occupied(f,n)) {
     for(let i=0;i<3;i++)record('note'+i,'Press '+['blue','white','green'][i],'Flood the chamber and stop the current first.',()=>{
       f.song.push(i)

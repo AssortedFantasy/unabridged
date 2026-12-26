@@ -13,7 +13,7 @@ export const towns=[
     case:'A girl brings a mule down to the office with two long cuts on the ear and no third. She wants the third mark to be her own. Her mother has bought a loom on the expectation that this mule will be sold outright.',
     choices:[
       ['Finance the loom',{wood:3},'harness','The loan goes on the loom. The girl keeps the mule for as long as it takes to pay off the timber. Tavy counts up the years on his fingers and looks rather pleased.','Porters carry three extra units everywhere.'],
-      ['Test the army deed',{drawings:2},'common','There is a little map sewn into the back of the deed. It shows a siege line twelve miles to the north. The drovers pull down the hedges in an afternoon. The mule comes up for sale on better terms.','Houndfell never closes to rain.'],
+      ['Test the army deed',{drawings:2},'common','There is a little map sewn into the back of the deed. It shows a siege line twelve miles to the north. The drovers pull down the hedges in an afternoon. The mule comes up for sale on better terms.','Convoy risk at Houndfell falls by five in rain.'],
       ['Buy the mule',{meals:2},'team','The agreement says the girl is to lead your teams. The next morning it is the mother at the head of the column. She has sold the loom back and taken her daughter’s place.','Gain twelve coin and a pair of ash collars.']
     ]},
   {place:'vine',name:'Red Cantons',parent:0,length:3,grade:'river',head:'Helle Brin',
@@ -28,7 +28,7 @@ export const towns=[
       ['Make the company the ferryman',{gears:1},'tariff','The first receipts are excellent. Then your own team come through carrying a stillborn boy in a box and you pay both fares out of your pocket.','Tolls earn three more coin here. Local trust falls.']
     ]},
   {place:'free',name:'Lorn',parent:2,length:3,grade:'river',head:'Amzi Qadar',
-    nation:'the Long Wharf clerks',import:'Scale',needs:['Dial','Bell'],want:'dye',returns:{gears:2,glass:2},favour:'guile',
+    nation:'the Long Wharf clerks',import:'Brass',needs:['Dial','Bell'],want:'dye',returns:{gears:2,glass:2},favour:'guile',
     intro:'“Write my name how you please,” says Amzi. “You need the one the guild uses for my father.” Amzi signs the name twice, in the long square hand of the north-shore dwarves and the running letters of the shore where he was born. Every house on Long Wharf has two sets of books.',
     history:'During the salt famine the city let foreign houses sell by their own weights. Three brothers made a living carrying a single heavy scale from shop to shop just ahead of the inspector. Their grandchildren run the guild.',
     lesson:'You copy out a book of exchange by hand. At the back, under the last sum, a list of dock labourers paid a half share for being born on the wrong bank.',
@@ -47,7 +47,7 @@ export const towns=[
     choices:[
       ['Turn the road uphill',{blocks:5},'summit','An extra turn in the mountain and the survey is good. On the first clear day you notice the new road is a perfect windbreak for the strip of graves below.','Better shelter on every high pass.'],
       ['Cut a winter crypt',{iron:2,wood:3},'crypt','The Sova take the first watch and you take the last. At dawn comes a thin line of mourners with new name boards under their arms. Each bears two sets of letters.','A permanent two beds at the gate for returning kin.'],
-      ['Offer the old route back',{silk:2},'markers','You put the bundles up again. Eru takes the skin off a sleeping bag and hands it to you to hold while she ties the tags.','Receive two felt on every return.']
+      ['Offer the old route back',{silk:2},'markers','You put the bundles up again. Eru takes the skin off a sleeping bag and hands it to you to hold while she ties the tags.','Receive two extra pieces of Double felt on each return from the Pale Reach.']
     ]},
   {place:'brass',name:'Ninth Borough',parent:3,length:4,grade:'bog',head:'Gannet White',
     nation:'the Nine Court moulders',import:'Coke',needs:['Leaf','Pin'],want:'ore',returns:{iron:3,ore:4},favour:'craft',

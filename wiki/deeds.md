@@ -93,7 +93,7 @@ You can pay for a move by agreement. To seek possession, serve notice after the 
 
 - Put a shop on the lane beside a workshop. Tools help production. The local trade score affects prices. Keep stock for a delivery instead by building without a shop. Carry one order at a time and deliver at the named public place within 48 hours for full pay. Late deliveries pay half. Return the goods at the original address under **Use the building → Review the delivery**.
 - **Use the building** to make gear and furniture in a workshop. Remove equipped ingredients first. A paid smith helps meet craft requirements.
-- A kitchen and spare bedroom can take overnight lodgers. A public surgery needs two care each week. A fee-paying school needs two teaching strength. Only one public use runs at once.
+- A kitchen and spare bedroom can take overnight lodgers. A public surgery needs two care each week. A fee-paying school needs two teaching strength. Only one public use runs at once. If you let the last bed or a worker stands down, check the weekly accounts. A paused service resumes on a rent day when it has what it needs again.
 - A schoolroom can store lessons. Workers with four paid weeks can teach their trade there. A parlour adds a fourth staff post.
 - The ward table handles one successful street improvement per rent week. Paid workers, friendly tenants and residents on good terms help. Heart, speech and reputation can sway the standing votes.
 
@@ -137,4 +137,6 @@ Open the file in the Land Office or at Carpenter’s Cut. Sort the accounts and 
 
 Settle with the survey and two outside sources or collect all six papers to recover ten coin of costs. Choose once. Paying the family wins five reputation. Rebuilding costs eight estate coin and adds a meal to every property every week. Keeping the award adds 24 estate coin but damages reputation and goodwill.
 
-To join the rate board, win six reputation and two improvements, hold three addresses with 40 estate coin, or answer four household requests and provide eight relief. Choose a permanent charter for extra care, better savings on new working leases or higher shop receipts.
+After settlement, reopen the file to check progress towards a seat on the rate board. You can win six reputation and two improvements, manage three addresses with 40 estate coin, or answer four household requests and provide eight relief. Stewardships and head leases count towards the three addresses. Patients at a public surgery count towards relief.
+
+Choose one permanent charter. The sickness fund treats one extra resident household per property each week, separate from public surgery staffing. The labour exchange adds five savings to new working leases. The common stall fee pays one more coin per good sold in a shop.

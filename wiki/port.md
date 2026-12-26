@@ -27,9 +27,11 @@ Shifts pay once a day per workplace. The job hint names the relevant skill and e
 
 From Vetch Market, head to Narrow Hill and the Eight Doors to rent or buy a room. Rent covers 72 hours with no automatic deductions. The furniture stays after expiry. A sleep loft and linen cupboard add one bed each. Bring a companion from the eastern shore home to offer them a bed. Collect board or share supper together once a day.
 
-The common stove at the Old Rope Kitchen, the Mothers’ House or your furnished room accepts local ingredients and substitutes from other adventures. Try fish and salt for supper, fruit and vetch for tide bread, herbs and bread for cordial.
+The common stove at the Old Rope Kitchen, the Mothers’ House or a room with a clay range accepts local ingredients and substitutes from other adventures. Try fish and salt for supper, fruit and vetch for tide bread, herbs and bread for cordial. The Far Berths sell pressed dates and red vetch together. Tanners’ Reach sells herbs. Cook all three recipes to earn the black iron ladle. Equip it in your hand for an extra portion if you don’t already have a cook along.
 
-At Tanners’ Reach, enter the dye bath with cloth and salt. Follow the colours in the order shown, keep heat between zero and four and finish at two or higher. Shaking cools by two. Rinsing takes off the last colour and returns heat to two. The first matching bolt earns eight coin and you keep the cloth.
+At Tanners’ Reach, enter the dye bath with cloth and salt. Follow the colours in the order shown, keep heat between zero and four and finish at two or higher. Shaking cools by two. Rinsing takes off the last colour and returns heat to two. To keep the colours and reset heat to two, use one wood or draw waste heat for free at Craft plus fire 3.
+
+Each matching bolt earns eight coin and one verge cloth. Two verge cloth make a dyer’s Sunday coat at the vats. You can also buy the cloth at Kingside.
 
 ### Two languages
 
@@ -66,6 +68,8 @@ Watering uses one from the tank and adds two to your strip. Drain downhill to se
 ### The four benches
 
 At the Court, any visitor with two coin can propose a motion. Citizens and the Speaker propose for free. Each bench votes yes at a score of one or more. Three yes votes carry a motion. Address individual benches, bring a court companion or print a sheet at the Song House to influence support.
+
+One ink makes two Weighwater sheets. You can always print in Orr. Printing raises standing with the chosen bench. You can spend a copy to add one point to every bench in a division, three signatures in an election or two strength at the picket.
 
 The division happens after 48 hours wherever you are, or earlier if you call it. Laws can be repealed. Read the costs alongside the benefits. A wage rise also raises fares, and cheaper rooms bring in less board.
 
@@ -137,7 +141,7 @@ The destination commits the family. In Weighwater Nia pays Ad East’s passage. 
 
 Visit the Rope Walk and catch the rope. A millwright may find the damaged governor. A soldier recognises danger to Sen in the crowd. Check the bond at the Far Berths before settling.
 
-An individual claim keeps work going and secures Sen a fare. Calling the spinners out gives you 72 hours to reach six strength. At the Long Quay bring two bread or one tide bread, a printed sheet and public testimony. Success raises the walk’s pay by three. If the stoppage fails a new crew takes over. Afterwards help Sen get his own stall or take him west and finish the door at the White Quarter.
+An individual claim requires the bond, keeps work going and secures Sen a fare. Calling the spinners out gives you 72 hours to reach six strength. At the Long Quay bring two bread or one tide bread, a printed sheet and public testimony. Success raises the walk’s pay by three. If the stoppage fails a new crew takes over. Afterwards bring two wood to the Long Quay to get Sen his own stall, or take him west and finish the door at the White Quarter.
 
 ### The two registers
 
@@ -158,6 +162,6 @@ Lift the cottage door at the White Quarter. You can grow two mats from one good 
 
 ### Two carriers and two houses
 
-Ask Missa about the graves at the Mothers’ House. Meet her at Forty Stairs from 18 onward, then return to the house. Choose a shared grave in Tarsa or take the eastern urn to Saint Even’s.
+Ask Missa about the graves at the Mothers’ House. Meet her at Forty Stairs from 18:00 until midnight, then return to the house and **Keep the hours**. Use cloth for a shared grave in Tarsa or salt to prepare an urn. If you take the urn, **Keep the hours** at Saint Even’s Hospital to deliver it for 12 coin. You’ll need to cross back to Tarsa for Missa.
 
-Attend two services on each shore. If you chose a common grave, tend two lamps in the hospital as well. Invite Missa west of the Strait, book her eastbound passage, then visit Saint Even’s. Share the table with house supper and two lamps, or give her a separate room if you own a home or have built the inshore ward.
+Attend two different services on each shore. If you chose a common grave, tend two lamps in the hospital as well. One oil trims two lamps. Invite Missa at the Mothers’ House, book her eastbound passage at Dar Light, then visit Saint Even’s. Share the table with house supper and two lamps tended, or spend one wood on a separate room if you own a home or have built the inshore ward.

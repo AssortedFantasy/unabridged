@@ -7,7 +7,7 @@ const turn=act('Letters and errands')
 const arcs={
   malt:['What the brewer owes','Ada Soot is going to die. There are two accounts of what should happen next.',brew],
   birds:['A place at the table','A wedding, a child and a long absence. Start before Bird turns eighteen.',bird],
-  night:['Latch by latch','Tom’s night rounds take him past a door that always stands open.',latch],
+  night:['Latch by latch','A little sun marks the one door Tom never latched on his rounds.',latch],
   shirts:['A hundred shirts','The job at the dyers’ yard needs every pair of hands in the lane.',shirts],
   clem:['A good character','A thief asks you to put in a word for a locksmith.',lock],
   water:['The day the Cut rose','Take charge of the boats when the water climbs the lane.',river]
@@ -130,20 +130,22 @@ function bird(c,add,r){
 function latch(c,add,r){
   const f=c.f,t=person(f,15),daughter=person(f,16)
   if(!r.step)turn(add,'round','Take the watch book','Follow the route on Chapel Row.',()=>{
-    change(c,r,1,'One door in the lane is marked with a little sun. The note below reads “Do not shake. If closed, knock. If no answer I have left a hook with my girl.”\n\nThe last two pages are nothing but suns.','Walk the round after 21h or before 5h, or ask Rill for the hook.')
+    change(c,r,1,'One door in the lane is marked with a little sun. The note below reads “Do not shake. If closed, knock. If no answer I have left a hook with my girl.”\n\nThe last two pages are nothing but suns.','Walk the round from 21h until 5h.'+(daughter?' If Rill is still about, ask for the hook.':''))
   })
   if(r.step===1){
-    turn(add,'watch','Walk the round','Night work. A watchman’s badge or sight 2 saves time.',()=>{
+    turn(add,'watch','Walk the round','Night work. Wild + sight 2 saves two hours.',()=>{
       r.night=true
-      change(c,r,2,'The unlatched door is Tom’s own. You kneel to look through the crack and see the pallet just inside, the rattle beside it and a row of little chalk marks where the pallet has moved closer and closer to the door. On the wall are pasted the names of men who died in the barley.','Find out what the marks mean.')
+      change(c,r,2,t?'The unlatched door is Tom’s own. You kneel to look through the crack and see the pallet just inside, the rattle beside it and a row of little chalk marks where the pallet has moved closer and closer to the door. On the wall are pasted the names of men who went missing in the barley.':
+        'The sun is on the door of Tom’s old room. Someone has fitted a bolt. You put your eye to the keyhole. A row of little chalk marks runs along the boards to the place where you are kneeling. You find the same marks in the watch book.','Find out what the marks mean.')
     },{hours:can(c,'wild','sight')>=2?1:3,disabled:c.time>=5&&c.time<21?'Between 21h and 5h':'',group:'The night watch'})
     if(daughter)turn(add,'hook','Borrow Rill’s hook','Rill needs trust 1 or heart 3.',()=>{
       r.hook=true
-      change(c,r,2,'Rill opens the door from the street and the hook folds the blanket back from the pillow. “This is how we check he’s all right,” she says. “When he was on his feet he’d go half a mile to check on a stranger. He won’t have anybody in to check on him.”','Find out what the marks mean.')
+      change(c,r,2,t?'Rill opens the door from the street and the hook folds the blanket back from the pillow. “This is how we check he’s all right,” she says. “When he was on his feet he’d go half a mile to check on a stranger. He won’t have anybody in to check on him.”':
+        'Rill catches the edge of your cuff with the hook. “I could pull the covers up over Dad without waking him. Watch.” She turns her wrist. Your sleeve comes down over your hand. “We found his list under the pillow. I put it in the back of the book.”','Find out what the marks mean.')
     },{disabled:daughter.trust||c.rank('heart')>=3?'':'Talk to Rill on Chapel Row first'})
   }
   if(r.step===2){
-    turn(add,'names',t?'Ask Tom about the names':'Read the list under the pillow','The names of men who went to war.',()=>{
+    turn(add,'names',t?'Ask Tom about the names':'Unfold Tom’s list','The names of men who went to war.',()=>{
       change(c,r,3,t?'“I kept the door to the field. I counted them in. I was meant to count them out.” Tom turns the book to show you a figure. “Still forty-one short.”':'The list has forty-one names on it, each with a space for the time the soldier came home. All the spaces are blank.','Speak to Pim’s company, set up a watch rota or give the list to the families.')
     })
   }
@@ -157,12 +159,12 @@ function latch(c,add,r){
       f.flags.company=true
       finished('company','Called the last forty-one names','The first man on the list answers with his mouth full. The next has changed his name. At the end there are two men missing, one who died in his sleep and one who went home to his mother before the war began. You write in the last two answers. The watch is over.')
     },{hours:3})
-    turn(add,'nightly','Put the lane on a rota','Share the watch. The next night shift earns extra stock.',()=>{
+    turn(add,'nightly','Put the lane on a rota','Add five watch shifts to the common stock, up to twenty.',()=>{
       f.jobs.watch=Math.min(20,(f.jobs.watch||0)+5)
       finished('rota','Established a night watch in the lane','Two names for each night of the week, one at the gate and the other at the far end. You put your own name down first. The latch, for the first time in years, stays down.')
     },{hours:3,cost:{oil:1}})
     turn(add,'families','Write to the forty-one families','A memorial garden by the chapel.',()=>{
-      f.made.garden=true;finished('letters','Gave the list to the families','There are thirty-seven replies, one undelivered, two returned unopened and a visit from a sister who asks if you can show her where the field used to be. You give her a spade. She plants a little bed of barley by the chapel.')
+      f.made.garden=true;finished('letters','Gave the list to the families','There are thirty-seven replies, one undelivered, two returned unopened and a visit from '+(t?'a sister':'a woman with a name on a scrap of cloth')+' who asks if you can show her where the field used to be. You give her a spade. She plants a little bed of barley by the chapel.')
     },{hours:4,cost:c.done('core:post')?{}:{ink:1}})
   }
 }
