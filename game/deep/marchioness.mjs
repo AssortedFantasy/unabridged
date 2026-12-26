@@ -34,6 +34,7 @@ function startBoat(c,deeps){
   m.boat={air,cap:10+Number(m.mods.includes('strap'))*2+Number(!!f.kit.coat),orders:[],trim:-1,roll:false,
     water:[0,0,0,0,0,0],tank:2+Number(m.mods.includes('tin'))+Number(f.end==='mill'),
     deeps,cache:[],leg:!deeps&&job(m,'spire')?1:0,bells:0,kills:0,tab:'',site:'',pilot:m.pilot,
+    chimes:c.state.bag.descentClock?3:0,echo:false,
     valve:c.has('deepValve'),jesses:!!c.state.bag.descentJesses,engine:!!c.state.bag.descentWing,third:m.future==='school',
     dyke:m.mods.includes('dyke'),paid:f.choir==='paid',flow:f.end==='river'}
   c.log('The doors turn shut from the outside. A child’s voice below the boards. “Last one in has to pull the river home.”')

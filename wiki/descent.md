@@ -25,11 +25,21 @@ Check each direction’s forecast. First comes the fall, then any extra fall in 
 
 You start each field with full breath. Turn through a right angle between falls to refill 1. Whistle orders are immediate. Kick to step Y one open square, hook to hold any body through the fall and wind, trade to change places with an object or spread wings to absorb up to 2 damage. A bell (*) salvaged on a nonfinal field mends 1 hull. You can moor to pause the flight. Losing all your hull or running out of falls without completing the objective ends the attempt.
 
+### The flying seine
+
+After three cabins, go fishing at the winch. A and B are opposite corners of a rectangular net that includes the boats. Move either corner or wait to set up a haul. The forecast tells you what you could catch *after* the next drift. Hauling costs a stroke and catches what’s inside now. Young boats follow the arrows and purses go the other way. Both wrap across the edges.
+
+Spend steam on the next stroke to move two squares, widen from 9 to 16 squares or stop drift. Purses give 1 steam and 1 coin. Anchors tear away 2 points of net. Shears take 1 if you haul them, or take a young boat if they meet one in the water. They swim on every second stroke towards the nearest young boat. You need at least 1 net left.
+
+Bring in the school before time runs out, keeping within the displayed loss limit. Each course opens the next. At the end, the open tide changes on every trip and awards a gem for 65 points. Each young boat scores 10, each purse 2, plus your remaining net and unused strokes. Bring every young boat home on all eight courses for a 30 coin bonus.
+
 ## Connections
 
 Carry the Tod braid from [Mount Tod](crag.md) to use a second hook. Five seals earn a falconer’s gauntlet. For all fifteen seals you get Bess’s turning glass. All fifteen cabins earn Tom’s leather rabbit and all fifteen white wings earn a white wing coat.
 
 The double plummet from Mount Tod cancels the second fall in gales. A winding horn from [The drowned railway](deep.md) starts flights with bellows, for extra breath. Ilsa’s diving sphere from the pressure launch at 6C grants three more falls per field. Take the Merlin flight engine to the launch to steer water away from threatened rooms, or the jesses of Harrow to improve every haul.
+
+Bringing Ilsa out also opens the flying seine early and lets you spend steam to reverse drift. The bell tower course earns a belfry clapper for changing attack patterns at 6C.
 
 ## Spoilers
 

@@ -8,7 +8,9 @@ import {holds} from './descent/holds.mjs'
 import {tests} from './descent/replay.mjs'
 import {fleetItems,airActions,airScene,hangar} from './descent/sortie.mjs'
 import {court,courtScene} from './descent/hearing.mjs'
+import {netItems,netMenu,seineActions,seineScene} from './descent/seine.mjs'
 const items={
+  ...netItems,
   ...fleetItems,
   descentGauntlet:{name:'Falconer’s gauntlet',desc:'The iron birds have iron feet.',slot:'offhand',tags:'armor leather steel',traits:{guard:1,focus:1,wild:1}},
   descentGlass:{name:'Bess’s turning glass',desc:'Look under a door, over a hill or around any sharp bend.',slot:'tool',tags:'glass tool',traits:{sight:3,guile:1}},
@@ -16,12 +18,14 @@ const items={
   descentLure:{name:'Tom’s leather rabbit',desc:'Whirl the lure on its cord to imitate a running hare.',slot:'tool',tags:'tool bait leather',traits:{wild:2,stealth:1}}
 }
 const places={
+  descentPool:{name:'The square river',links:[],desc:'Clouds under the water. A boat at each corner of the net.'},
   descentSky:{name:'The little Merlin',links:[],desc:'Five controls under a single hand. The gun flashes are visible a long way off.'},
   descentCrane:{name:'The kite winch',links:['high'],desc:'A royal falcon carrier has gone beak first into the glacier. MERLIN, in gold, ten feet high. In a window a long way down a drop of tea has been falling from a spoon for seven years.'},
   descentHold:{name:'Aboard the Merlin',links:[],desc:'You see every fall before it happens. Only the one that brings everyone out will stick.'}
 }
 function briefing(c){
   const f=c.f,n=count(f)
+  if(f.tab==='seine')return 'Choose a tide. Each fleet needs two boats, one at either corner of the net. Bring in all the young before the water falls away. Your first haul on a new tide opens the next course.'
   if(!n)return '“Turn the ship by the compass,” says Bess at the winch. “What you point to becomes the floor. Get my boy into the net. I’ll reel you both in.”\n\nThe first cabin is just below the ice. Bess can show you the way on the diagram.'
   if(f.tab==='repeat')return 'Revisit a cabin to recover its seal. Take it without hooks in the listed number of falls or fewer for a white wing. You can earn both together.'
   const next=holds.map((_,i)=>depth(i)).find(d=>d>n)
@@ -31,13 +35,15 @@ function briefing(c){
 export default {
   id:'descent',title:'The Last Stoop',guide:{at:'high',text:'Go down to the kite winch and turn a wrecked flying palace on its side to get the passengers out.'},
   items,places,needs:['deep'],
-  init:()=>({rescue:{},proofs:[],wings:[],rig:null,room:-1,tab:'',page:false,air:null,crashes:0,best:{},harrow:false,signatures:[],deal:'',taming:'',witness:-1}),
+  init:()=>({rescue:{},proofs:[],wings:[],rig:null,room:-1,tab:'',page:false,air:null,crashes:0,best:{},harrow:false,signatures:[],deal:'',taming:'',witness:-1,seine:null,sails:{},clean:[]}),
   scene(c){
+    if(c.at==='descentPool')return seineScene(c)
     if(c.at==='descentSky')return airScene(c)
     if(c.at==='descentHold')return cabin(c)
     if(c.at==='descentCrane')return courtScene(c.f)||briefing(c)
   },
   actions(c,add){
+    if(c.at==='descentPool')return seineActions(c,add)
     if(c.at==='descentSky')return airActions(c,add)
     if(c.at==='descentHold')return turn(c,add)
     if(c.at!=='descentCrane')return
@@ -45,6 +51,7 @@ export default {
     if(f.tab)add('close','Back to the winch',{hours:0},()=>{f.tab='';c.log('Bess gives you the handles.')})
     if(!f.tab||f.tab==='repeat')choose(c,add)
     hangar(c,add)
+    netMenu(c,add)
     court(c,add)
   },
   journal(c){

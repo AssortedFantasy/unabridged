@@ -6,9 +6,20 @@ export const full=holds.map((_,i)=>save(i))
 const dive=['go:high','go:pass','go:mine','deep:descend',Array(5).fill('deep:down'),'deep:board','deep:bdive','deep:sailspire']
 const grab=['deep:btrim','deep:bvalve3','deep:border0','deep:border3','deep:bring','deep:btrim','deep:bvalve1','deep:border1','deep:border3','deep:bring']
 const path=s=>play(...s.split(' '))
+const races=[
+  'stop cast be wide cast',
+  'stop an stop ae cast dash ae cast',
+  'aw stop as bn cast an stop ae dash ae wide cast',
+  'stop cast stop bn be cast stop wait wait wait bn aw be cast bw bw dash as wide cast',
+  'be dash ae cast cast an ae stop ae stop be dash an cast',
+  'dash bs stop as stop be wide cast dash ae cast cast',
+  'stop an stop an wide cast bs stop bw stop bw cast aw ae cast',
+  'stop bw stop cast dash aw wide cast stop aw wide cast stop as bw cast ae bs cast'
+].map((p,i)=>play('seine','pool'+i,...p.split(' ').map(x=>'net'+x)))
 const hunt=path('hunt fitarmour route0 moor resume flye flyn flyn fitbarb route0 flyn flyw flys fitline route0 flyn flys flye fitbell route0 flys flys flyw flye')
 const trial=path('run fitarmour route0 flyw flye flye flye flyw flyn fitbarb route0 flyn flyn flyw flye fitkeel route0 flys flyw flye fitchest route0 flyn flyn flye flys flyw flys flye fitline route0 flyn flye flyw fittwins route0 flyn flyn flye flys flyw flys flye fitbell route0 flys flyw flyn flye')
 export const tests=[
+  {name:'The flying seine and the clock below',steps:[start,full,races,dive,'deep:becho','deep:bring'],check:c=>c.done('descent:whole')&&c.has('descentSeine')&&c.state.flags.deep.march.boat.chimes===2},
   {name:'Take a Merlin engine down and a diving bell up',steps:[start,full,path('lift fitarmour route0 flyn flyn flyw flyn fitkeel route0 flyn flyw flys flye flyn fitbell route0 flys flyw flyn flye flys fitchest route0 flys flyw flyn flye flys'),dive,'deep:broll',grab,'deep:cash','deep:platform','deep:out','go:pass','go:high','go:descentCrane','descent:hunt'],check:c=>c.has('deepBathysphere')&&c.f.air.mods.includes('bell')},
   {name:'stand at the hearing',steps:[start,full,path('evidence next close stove state reopen ask7 show1 show7 enough ask8 show5 enough ask10 show9 enough ask12 show2 enough ask14 show13 enough ask0 show11 enough stand close hunt')],check:c=>c.done('descent:stand')&&c.f.air.mods.includes('twins')},
   {name:'seventh ribbon',steps:[start,full,hunt,trial,'descent:loose'],check:c=>c.done('descent:flags')&&c.f.harrow&&c.has('descentJesses')},

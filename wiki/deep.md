@@ -65,6 +65,8 @@ Each banked haul earns a brass for permanent upgrades. Repeat hauls still pay, b
 
 [The Last Stoop](descent.md) can change your voyage. Carry the Merlin flight engine to turn an attack two rooms clockwise twice per reach. The jesses of Harrow add 1 to every haul. Take the diving sphere back to the kite winch for three extra falls per field.
 
+Bringing Ilsa out of the church opens the flying seine at the kite winch with a special reverse current control. Return with the belfry clapper to ring the launch backwards three times per voyage. The previous attack repeats instead of the announced one and the pattern holds still for a bell.
+
 Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A tallow hand from Aul adds 12 lamp beats and clears strain when light falls below ten. A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md). If a [Shield-bearer’s watch](mud.md) saves you while moving between stations, you stay where you started. Ring for extraction to get the load home safely.
 
 ## Spoilers

@@ -16,7 +16,7 @@ export function trimmed(a){
   return w
 }
 export function incoming(a){
-  const seq=sites[a.site].attack,[t,hit]=seq[a.clock%seq.length]
+  const seq=sites[a.site].attack,[t,hit]=seq[(a.clock+seq.length-(a.echo?1:0))%seq.length]
   return [(t+(a.roll?2:0))%6,hit+(a.site==='throat'&&(a.clock%2)?2:0)+(a.deeps?1:0)]
 }
 export function allowed(a,i,w){
@@ -95,6 +95,7 @@ export function turnBell(a){
     log.push('A lung opens')
   }
   if(a.roll)b.rolls--
+  if(a.echo){b.echo=false;b.chimes--;b.clock--}
   if(a.deeps&&b.clock%3===0){flood(w,(i+3)%6,1,false);log.push('A seam opens aft')}
   const full=w.filter(n=>n===3).length
   b.air-=full
@@ -144,6 +145,9 @@ export function helm(c,add,a,ring){
   action('trim','Trim a tank','Flood a dry room by 1 or move 1 clockwise. Free once per bell.',()=>{a.tab='trim';c.log('The wheel spins down to a stop.')},'','Ballast')
   if(a.rolls>0)action('roll',a.roll?'Level out':'Roll the launch · '+a.rolls,'Merlin engine. Shift incoming water two rooms clockwise.',()=>{
     a.roll=!a.roll;c.log(a.roll?'Nell pushes the little lever marked DOWN.':'The ladder goes back under your feet.')
+  },'','Ballast')
+  if(a.chimes>0)action('echo',a.echo?'Let the clock go':'Ring backwards · '+a.chimes,'Use the previous attack instead. Hold the attack clock for one bell.',()=>{
+    a.echo=!a.echo;c.log(a.echo?'Cold bronze against your temple. The last note runs backwards.':'The pressure gauge ticks on.')
   },'','Ballast')
   action('manual',a.tab==='manual'?'Close the manual':'Read the launch manual','Water, flooding and docking.',()=>{
     a.tab=a.tab==='manual'?'':'manual';c.log('The corners are soft from use.')
