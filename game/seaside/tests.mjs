@@ -19,6 +19,12 @@ const pictureRide=[post('lease sunday coach toSun1 toSun2 sunskiff toSun1 sunWai
   post('coach toSun9 sunred toSun10 toSun11 sunWait sunrace toSun12 sunsnail0 sunEnd'),
   post('coach toSun5 toSun6 toSun7 toSun8 sunbuns toSun7 toSun6 sunshare0 sunEnd pictures mailSun0 mailSun3 mailSun5 sort sail wait out')]
 export const replays=[
+  {name:'Sal and Mere travel by poster',steps:[intro,path('surface'),inland,pictureRide,
+    post('enter sunday coach toSun1 toSun2 guestpick sunSalt toSun7 toSun8 guestpick guesthop toSun0 guestreturn sunEnd desk out'),
+    home,path('bill show0'),steps('RLHUDU'),path('pier'),post('enter beach')],
+    check:c=>c.at==='seasideSand'&&c.done('seaside:poster')&&c.done('letter:guests')},
+  {name:'edit the first ribbon into an empty slot',steps:[intro,path('ribbons editopposite write1 read0 finish')],
+    check:c=>c.f.book.length===2&&c.f.ribbon==='DLLHHH'&&c.f.book[1]==='URRHHH'},
   {name:'a Sunday ticket underwater',steps:[intro,path('surface'),inland,pictureRide,home,path('lobby room1 swimU ticket desk')],
     check:c=>c.has('letterSun')&&c.at==='seasideKiss'&&c.done('letter:sundayAlbum')},
   {name:'carry Nip and Lolo across the page',steps:[guests,path('bottle surface ride0 stepD stepD coast'),inland,

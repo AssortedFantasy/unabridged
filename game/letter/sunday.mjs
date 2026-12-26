@@ -2,11 +2,13 @@
 // dispatch forecast without changing the carrier clock or archived years.
 import {people,ports,towns,road,lines,forecast,lanes,mapNote} from './lines.mjs'
 import {titles,requests,replies,houseCalls,morning,pockets} from './sundayhouses.mjs'
+import {guests,travelNote} from './sundayfriends.mjs'
 export const sundayState=()=>({
   sunday:null,sundayPics:[0,0,0,0,0,0],sentSunday:[],sundayRoad:-1,sundaySeen:[],
-  sundayWith:[],sundaySign:'',sundayLinks:[]
+  sundayWith:[],sundaySign:'',sundayLinks:[],sundayGuests:[],sundaySeats:[]
 })
 export const sundayThings={
+  letterCarriage:{name:'Private paper coach',tags:'paper travel mount',slot:'mount',traits:{speed:3,haul:2,mail:2},value:40,desc:'A holiday for fifteen pairs of islanders. Fold it over once to keep the rain off.'},
   letterSun:{name:'Long Sunday ticket',tags:'paper pass travel',slot:'charm',traits:{speed:1,sail:1},value:20,desc:'Three island replies. Change a copy’s directions in the middle of a room at the Hotel Kiss.'},
   letterFold:{name:'Folding promenade',tags:'art paper map',slot:'back',traits:{heart:2,speed:2},value:32,desc:'A whole island road. Open it and you can hear the creak of the excursion coach.'}
 }
@@ -63,7 +65,8 @@ export function sunScene(c) {
     return ports[v.at]+' · bell '+v.bell+'/'+v.max+' · quarter '+v.bell%4+' · '+forecast(f)+'. '+(pocket?'\n\n'+pocket+'.':'')+
       (v.trace?'\n\nSalt steps · '+[...v.trace].map(k=>dir[k]).join(' · ')+'. Up towards Salt road, Down towards Ridge. Left towards Desk. Right away.':'')+
       '\n\n'+mapNote+'\n\nPictures '+booked(f)+'/6. '+(v.scene?jobs(f):'Go home from any stop. Completed pictures stay.')+
-      (v.driver?' Dinner stops · '+v.seat.map(i=>ports[i]).join(', ')+' · one per road.':'')
+      (v.driver?' Dinner stops · '+v.seat.map(i=>ports[i]).join(', ')+' · one per road.':'')+
+      (f.sentSunday.length>1&&f.sundayGuests.length<15?'\n\n'+travelNote(f):'')
   }
   if(f.page==='sunday')return 'Take the excursion coach into a picture of the Banks. '+forecast(f)+'. Use the roads and runners arranged for the next dispatch. You have 24 bells, with 3 more carrying a honeymoon album. Wait one bell to change the quarter.\n\n'+
     (jobs(f)||'All six pictures taken.')+'\n\n'+f.sundaySeen.length+'/12 stops visited · '+booked(f)+'/6 pictures · '+f.sentSunday.length+' posted. '+(ribbon(c)?'Your Sugar Sand ribbon can cross roads for a bell a step.':'')+(sea(c)?.trip?' Show Lolo and Nip three stops.':'')+
@@ -107,9 +110,15 @@ function album(c,add){
 }
 export function sunTabs(c,add,show){
   const f=c.f
+  if(f.page==='desk'&&c.done('seaside:poster')&&sea(c))add('beach','Ride the poster to Sugar Sand',{group:'Travel',hours:1},()=>{
+    c.move('seasideSand')
+    c.log('Orla folds down the corner of the card. For a few steps you have dry sand underfoot and most of a blue sky on your shoulders.')
+  })
   if(f.page==='desk'||f.page==='pictures')add('sunday','Ride the Sunday post',{hours:0,group:'Excursion',hint:'Visit twelve island stops in person between the years. Free.'},()=>show('sunday','Orla lifts a very long card from the back of the clock. There are thirteen little views on it, joined by strips of linen.'))
   if(f.page==='sunday')add('coach','Take the Sunday coach',{group:'Excursion',hours:1,hint:'Visit the islands yourself. No advance of island years or tide. Return anytime.'},()=>{
     f.sunday={...morning(),at:0,bell:0,max:c.state.bag.seasideAlbum?27:24,scene:false,trace:ribbon(c),wet:!!sea(c)?.trip,driver:false,seat:[]}
+    f.sunday.base=f.sunday.max
+    f.sundaySeats=[]
     c.move('letterSunday')
     c.log('“One day we don’t travel for anybody but ourselves.” Orla turns a panoramic postcard over in her hands. The little carriage painted on the front draws up at the bottom of the office steps. '+views[0])
     if(ribbon(c))c.log('Your kelp ribbon uncurls on the driver’s knee. After leaving the Desk you can use each step for one bell, even across a missing road.')
@@ -120,12 +129,13 @@ export function sunTabs(c,add,show){
 export function sundayRide(c,add) {
   const f=c.f,v=f.sunday
   add('sunEnd','Ride back to the post office',{hours:0,group:'Excursion',hint:'Finish this outing. Keep completed pictures. Unfinished errands reset.'},()=>{
-    f.sunday=null;f.page='sunday';c.move('letterHall')
+    f.sunday=null;f.sundaySeats=[];f.page='sunday';c.move('letterHall')
     c.log('The horse puts a foot on the very edge of the card. You land in your chair to the sound of the latch clicking shut.')
   })
   if(!v)return
   houseCalls(c,add)
   driver(c,add)
+  guests(c,add,cross)
   lines.forEach(([a,b],i)=>{
     if(!f.grade[i]||f.ban.includes(i)||(a!==v.at&&b!==v.at))return
     const j=v.at===a?b:a,dt=road(f,i).dt

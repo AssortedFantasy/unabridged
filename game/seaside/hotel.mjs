@@ -190,7 +190,8 @@ export function hotelActions(c,add) {
     boards(c,add,true)
     for(const [i,s] of f.book.entries())if(s!==f.ribbon)add('read'+i,'Use '+words(s),{group:'Ribbons',hours:0},()=>{f.ribbon=s;c.log('The pattern comes back to you.')})
     if(!f.book.includes(f.ribbon)){
-      for(let i=0;i<3;i++)add('write'+i,'Replace '+(i+1)+' · '+words(f.book[i]),{group:'Ribbons',hours:0,hint:'Store the current ribbon instead.'},()=>{
+      const slots=f.book.length<3?[f.book.length]:[0,1,2]
+      for(const i of slots)add('write'+i,f.book[i]?'Replace '+(i+1)+' · '+words(f.book[i]):'Keep in slot '+(i+1),{group:'Ribbons',hours:0,hint:'Store the current ribbon.'},()=>{
         f.book[i]=f.ribbon;c.log('The skate punches a new strip of kelp.')
       })
     }

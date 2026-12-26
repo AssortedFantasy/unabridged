@@ -68,6 +68,12 @@ After three different stops with at least one each, return to the desk for a par
 
 Ride the [Sunday post](letter.md) with the flasks. Your active ribbon works as six cheap shortcuts, the honeymoon album gives three extra bells, and showing the couple three distinct island stops lets them cancel a wave push once per ride. Three posted picture replies earn a long Sunday ticket. At the hotel you can use it after a swimming step to reverse each remaining direction on your copy’s ribbon.
 
+### A show for the visitors
+
+Take two correspondents on a coach excursion together at the pier post office. On Sugar Sand, **Play to the Sunday visitors**. On the Apricot wave score 21 and complete both two-gesture requests. They can come in either order and share a gesture. Both requests reverse direction with Tonio.
+
+For example, with Clary, Sal wants Right then Left and Mere wants Down then Up. Right, Left, Hold, Up, Down, Up makes both. Each successful show earns five coin. The first opens a one-hour ride to the Lettered Coast with a return from the post office desk. All fifteen earn the last print of the season.
+
 ### Orders and sittings
 
 For Clary’s orders, start pans on the stated ring, lift them when named and stir when instructed.

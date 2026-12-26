@@ -1,7 +1,7 @@
 // Rimhaven → seasideSand. copy opens Hotel Kiss, cup3 earns a sail sash,
 // room3 frees Lolo & Nip, the two people made of salt water.
 // surf.mjs: six strokes. hotel.mjs: each ribbon is also a walking route.
-import {people,boards,surfActions,surfScene} from './seaside/surf.mjs'
+import {people,boards,surfActions,surfScene,visitorBoard} from './seaside/surf.mjs'
 import {diveActions,hotelActions,hotelScene} from './seaside/hotel.mjs'
 import {startCompany,company,companyScene,visit} from './seaside/company.mjs'
 import {tourInit,deskTour,tourNote,outing} from './seaside/tour.mjs'
@@ -18,6 +18,8 @@ function sand(c,add) {
     })
   }
   if(!f.mate)return
+  visitorBoard(c,add)
+  if(f.bill&&c.state.flags.letter?.sundayGuests?.length)return
   boards(c,add)
   visit(c,add)
   if(!f.history)add('history','Ask about the pink roof',{hours:0},()=>{
@@ -41,6 +43,7 @@ export default {
     seasideRoom:{name:'The sideways hotel',links:[],desc:'A web of bright lines on the ceiling divides the room into sixteen squares.'}
   },
   items:{
+    seasidePrint:{name:'Last print of the season',tags:'paper art',slot:'charm',traits:{heart:3,spirit:2},value:42,desc:'At a distance a blue wave. Come closer and you can see the people.'},
     seasideStove:{name:'Walking stove',tags:'tool fire',slot:'tool',traits:{warmth:2},value:17,desc:'Wear on the road to bake a slice of the sky every six hours of walking between places.'},
     seasideAlbum:{name:'Honeymoon album',tags:'art book paper',slot:'tool',traits:{heart:2,lore:1},value:21,desc:'Six moving pictures. Orla at the pier post office can use a travelling album.'},
     seasideSlice:{name:'A slice of the sky',tags:'food cake sugar travel',value:4,desc:'The lightest ration in the world. Its paper wrapper adds greatly to the weight.'},
@@ -56,7 +59,7 @@ export default {
   },
   init:()=>({
     ...tourInit(),...startCompany(),mate:'',history:false,surf:null,rides:0,ribbon:'',book:[],rode:{},won:{},best:[0,0,0,0,0],cups:[],
-    desk:false,dive:null,long:false,rooms:[],bath:false
+    desk:false,dive:null,long:false,rooms:[],bath:false,bill:false,posters:[]
   }),
   scene(c){
     const f=c.f

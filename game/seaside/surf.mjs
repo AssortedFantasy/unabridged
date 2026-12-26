@@ -7,6 +7,46 @@ export const strokes = {
 }
 export const words = s => [...s].map(i=>strokes[i][0]).join(' · ')
 export const reverse = i => ({R:'L',L:'R',U:'D',D:'U',H:'H'})[i]
+// The six seats follow letter/lines.mjs household order. A visitor wants
+// the reflected pair if Tonio calls the wave. A poster opens a sea road.
+const callers=['Sal','Don','Leva','Mere','Han','Neri']
+const requests=['RL','UH','LR','DU','UD','HD']
+const motif=(f,i)=>f.mate==='t'?[...requests[i]].map(reverse).join(''):requests[i]
+const invite=(f,pair,s='')=>pair.map(i=>callers[i]+' · '+words(motif(f,i))+(s.includes(motif(f,i))?' ✓':'')).join('. ')
+const posterText=[
+  'Sal sticks a little sail into the board on the poster. It takes a following wind all the way to the back of the crowd.',
+  'Don signals the result with a pocket mirror. A flash answers him from a distance much too great to see across.',
+  'Leva lifts a print from the underside of your very wet foot. It makes a beautiful map of the archipelago.',
+  'Mere appears with a round basket full of yellow buns. Press a thumb to the underside of one and it turns into a little boat.',
+  'Han gives a demonstration of the very same ride from the safety of a deckchair. He is carried away in the chair, still taking bows.',
+  'Neri is a quarter of the way up a dune with her skirt over her head before she quite believes the wave is going to stop.'
+]
+const visits=c=>c.state.flags.letter?.sundayGuests||[]
+const pairLabel=g=>g.map(i=>callers[i]).join(' and ')
+export function visitorBoard(c,add){
+  const f=c.f,guests=visits(c)
+  if(!f.mate||!guests.length)return
+  if(!f.bill){
+    if(guests.length>f.posters.length)add('bill','Play to the Sunday visitors',{hours:0,hint:'Give two islanders a private surf exhibition. '+f.posters.length+'/'+guests.length+' posters.'},()=>{
+      f.bill=true
+      c.log('Two rows of figures cut from the excursion cards are sitting on the sand. When the wind blows the whole front row bends double with laughter.')
+    })
+    if(f.posters.length)add('pier','Ride the poster to the Lettered Coast',{hours:1,group:'Travel',hint:'Return on the Sunday coach from the post office desk.'},()=>{
+      c.move('ink')
+      c.log('You sit on the end of the pier in the picture. A little way below, your own feet are dangling over real water.')
+    })
+    return
+  }
+  guests.forEach((g,i)=>{
+    if(!f.posters.includes(i))add('show'+i,'Ride for '+pairLabel(g),{group:'Sunday show '+(1+Math.floor(i/6)),hint:'Score 21 on the Apricot wave. Include both pairs. '+invite(f,g)},()=>{
+      f.bill=false;launch(c,1,false)
+      f.surf.show=i
+      f.surf.duo=g.slice()
+      c.log('The two visitors hold up their cards. '+invite(f,g))
+    })
+  })
+  add('foldBill','Close the playbill',{hours:0},()=>{f.bill=false;c.log('The little people settle into their seats.')})
+}
 export const scoreTitle = ['Little Spoon','Apricot Open','Duel at the Spit','The Wedding','The Oyster Bed']
 const sign = n=>n>0?'+'+n:String(n)
 const tilt = n=>n>0?n+' nose':n<0?-n+' tail':'level'
@@ -96,6 +136,25 @@ function land(c,ok) {
   }
   c.log('Your copy knows '+words(r.track)+'.'+(n?' '+r.pts+' points · '+r.flat+' level.':''))
   if(!n)return
+  if(r.duo){
+    if(r.pts<21||r.duo.some(i=>!r.track.includes(motif(f,i)))){
+      c.log('Encore, please. Score 21 and include both requests. '+invite(f,r.duo,r.track))
+      return
+    }
+    f.posters.push(r.show)
+    c.log(r.duo.map(i=>posterText[i]).join(' ')+'\n\n'+pairLabel(r.duo)+' sign the poster. You find five coin in the staples.')
+    c.give('coin',5)
+    if(f.posters.length===1){
+      c.mark('poster','Made a road by giving a show')
+      c.log('You can ride the picture to the Lettered Coast and back from the post office.')
+    }
+    if(f.posters.length===15){
+      c.mark('fifteen','Gave a private show for every pair on the Banks')
+      c.give('seasidePrint')
+      c.log('The entire audience climb out of their pictures and come splashing into the sea. In a moment the ink runs. On the beach, one last, perfect print of everybody together.')
+    }
+    return
+  }
   if(r.pts>f.best[n])f.best[n]=r.pts
   if(!win(r)) {
     c.log(['','The twins beat you. They are identical right down to the tooth that each is missing.','Gaby upends the pot on herself. It was full of rose petals.','The tailors win again. From sheer force of habit one tries to take your inside leg as you pass.','A hundred small hard mouths open and close in polite applause.'][n]+' '+seas[n].split('. ').filter(t=>t.includes('core')||t.includes('points')||t.includes('30')).join('. ')+'.')
@@ -121,7 +180,7 @@ export function surfScene(c) {
   const r=c.f.surf
   if(!r)return 'The board has washed up on the sand.'
   if(!r.kind)return copy(c.f)+' balances you. '+r.track.length+'/6 · '+(words(r.track)||'Show the sea your steps.')+' Up, Down, Left and Right move your copy in the hotel. Hold keeps it still.'
-  return seas[r.kind]+'\n\nBeat '+(r.track.length+1)+'/6 with '+copy(c.f)+' · tilt '+tilt(r.tip)+' · '+r.pts+' points · '+r.flat+' level. '+(words(r.track)||'')+
+  return (r.duo?'Reach 21. Perform both requested pairs in sequence within the ride, either pair first. '+invite(c.f,r.duo,r.track):seas[r.kind])+'\n\nBeat '+(r.track.length+1)+'/6 with '+copy(c.f)+' · tilt '+tilt(r.tip)+' · '+r.pts+' points · '+r.flat+' level. '+(words(r.track)||'')+
     '\n\nWave pushes now and next · '+r.push.slice(r.track.length).map(sign).join(' / ')+'. Add your lean. Below −2 or above +2 spills both riders. '+(r.assist?'Clary will level the board this beat.':'')
 }
 export function surfActions(c,add) {

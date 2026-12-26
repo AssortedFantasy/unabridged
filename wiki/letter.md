@@ -83,6 +83,12 @@ Use **Sunday album** at the office to post a picture, then dispatch as usual. Ea
 
 Take a ribbon from [Sugar Sand](seaside.md). Each outing gives you a fresh copy of its six steps. After leaving the Desk, use a gesture for one bell, even across an unbuilt crossing. Right goes away from the Desk, Left towards it, Up towards the Salt road and Down towards the Ridge. Hold and blocked gestures wait in place. You can skip gestures free. The honeymoon album adds three bells.
 
+### Excursions for two
+
+After two Sunday replies, visit the homes of two people who sent replies on one outing. **Pick up** each and give them the window seats at Desk or one of Orla’s dinner stops. The second person must board on the listed quarter unless Don is first aboard or the two are already pen friends. The first passenger can help you along the road. Mere and Neri give three more bells. Sal, Leva and Han have different one-bell shortcuts.
+
+Each pair travels once. You get four stamps, seven if you’ve introduced them by post. Their pictures also go to Sugar Sand for a surf exhibition. Giving all fifteen pairs a day out earns a private paper coach. If a long journey takes too many bells, assign a runner or two first, build a crossing or use a ribbon to skip a slow link.
+
 ## Spoilers
 
 ### Sunday pictures
