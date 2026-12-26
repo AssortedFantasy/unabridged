@@ -16,9 +16,22 @@ Either head can collect any voice (*). Once all are collected, the first beat en
 
 Broadcast once the preview shows HOME. Rescue four people to find the last carrier. You earn four coin per person. Each outtake gives a Lightning root. Return for missed outtakes whenever you like. The manual reveals the start of a successful tape, one letter further each time you match it.
 
+## Take passengers
+
+After two rescues take up to two voices in Tove’s portable set. Wear the Two-seat wireless for focus 1 and the listed passenger talents. Leave it off if you only want to visit their destinations. Taking a third drops off the first. At each stop one passenger with an interest is enough. Your progress waits if you return for a different pair.
+
+| Road | Passengers | Outing |
+| --- | --- | --- |
+| Windward Steps | Gannet, Moss | Sound the ice for two snow-whales. Each post gives both distances in steps, nearer first. Together they can listen in no time. Sight 2 works too. |
+| Lettered Coast | Pim, Quince | Run from a dog and a gunman in the sand. Smears fade and the dog favours your own scent on ties. Pim can wash at Laundry and Quince can take the order at Arch. |
+| Glass Marches | Lo, Ivo | Edit films. A matching cut keeps the actor, a mismatch gives the new shot’s actor. Props always travel. Together they can force a match once per reel, as can Craft 4. |
+| Ninth Borough | Sen, Aunt Bell | Connect pairs at the exchange. You can use a caller more than once. You have three cords or four together. |
+
 ## Connections
 
 Lightning roots also come from [kite flying](kite.md) and the kiln at Blush. Wire one in at the dial to use a single pin that changes one number, and to add an optional extra lap to sweeps. Take spare roots flying to gain height.
+
+The Golden alphabet from [The Little Gull](press.md) copies a firing order without spending a beat.
 
 ## Spoilers
 
@@ -36,3 +49,24 @@ Start with the bouncing ball. Fit a pair at 1. Then try the string being pulled 
 | Sleet Four | −step 6, −pair 6, step 2, pair 3 | SESWNNEE |
 
 The baths outtake also gives the extra lap. Sleet Four gives a Flash camera with sight 3 and focus 1.
+
+### Outings
+
+Sound all four corners and dig at the remaining possibilities. Bring Gannet and Moss together to hear the count. Free the whales for a ride to the Blue Stair, or build a bridge for a ride to Sleet Four. Both grant a tooth. Repeat patrols for 6 coin.
+
+Smear at Pier, run to Laundry, smear again, go to Foundry, copy the order and run to Court. Giving evidence pays two ink daily. Giving the witness a new name pays two bread and a cloth daily, even if you never got the order.
+
+Screen these reels for 8 coin each, a Travelling cinema on your second and a gem on your third.
+
+- Gun deck, cage, last showing.
+- Window, shore, window, burning house, last showing.
+- Darkroom, cage, last showing.
+
+Connect Nina and Mother before opening any exit for worker control and 12 coin. With Aunt Bell, return Sal’s call afterwards.
+
+| Permanent exit | Connections | Benefit |
+| --- | --- | --- |
+| Flue | Nina to Jim, Nina to Sal | Pie oven gloves |
+| Cage | Nina, Jim and Sal each to Aubrey | Lift to the Windward Steps |
+| Stairs | Jim to Sal and to Mother | Stair to the Lettered Coast |
+| Chair | Sal to Mother, Aubrey to Mother | Mother’s key |

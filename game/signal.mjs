@@ -2,21 +2,28 @@
 // (all eight), :complete (all outtakes). kiteGlass works in both directions.
 import {controls,scene} from './signal/receiver.mjs'
 import {tests} from './signal/replays.mjs'
+import {fieldPlaces,fieldItems,fieldState,field,fieldScene,talents,lead} from './signal/field.mjs'
 
 export default {
   id:'signal',title:'Vanishing Street',
   guide:{at:'frost',text:'Walk out to Sleet Four and answer a distress call from a street with no planet under it.'},
   places:{
+    ...fieldPlaces,
     signalHut:{name:'Sleet Four',links:['frost'],desc:'A whale lookout on the end of a pier. Every time the tower light sweeps over the ice, a shoal of flowers comes up through the floorboards. Tove weeds with one hand and keeps the other on a big brass dial.'}
   },
   items:{
+    ...fieldItems,
     signalEye:{name:'Flash camera',slot:'tool',tags:'glass tool',traits:{sight:3,focus:1},value:22,desc:'A lens that opens like a flower. Tove has taken the flash powder out.'}
   },
-  init:()=>({sign:'',line:'',heard:[],saved:[],best:{},outtakes:[],boost:false,amp:false,plates:[],tape:''}),
+  init:()=>({...fieldState(),sign:'',line:'',heard:[],saved:[],best:{},outtakes:[],boost:false,amp:false,plates:[],tape:''}),
+  bonuses:talents,
   scene(c){
+    if(c.f.roster||c.at!=='signalHut')return c.f.saved.length>=2?fieldScene(c):undefined
     if(c.at==='signalHut'&&c.f.sign)return scene(c.f)
   },
   actions(c,add){
+    if(c.f.saved.length>=2&&(c.at!=='signalHut'||!c.f.line))field(c,add)
+    if(c.f.roster)return
     if(c.at!=='signalHut')return
     const f=c.f
     if(!f.sign){
@@ -33,7 +40,7 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.sign)return 'Sleet Four off the Pale Reach · '+f.heard.length+'/8 tuned · '+f.saved.length+'/8 through · '+f.outtakes.length+'/8 outtakes. '+(f.heard.length<2?'Tune two lines to transmit.':f.saved.length<4?'Rescue four to find the eighth carrier.':'')
+    if(f.sign)return 'Sleet Four off the Pale Reach · '+f.heard.length+'/8 tuned · '+f.saved.length+'/8 through · '+f.outtakes.length+'/8 outtakes. '+(f.heard.length<2?'Tune two lines to transmit. ':f.saved.length<4?'Rescue four to find the eighth carrier. ':'')+lead(c)
   },
   tests
 }
