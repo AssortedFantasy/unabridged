@@ -16,9 +16,9 @@ export const names={
   55:'Butcher',57:'Tusk',59:'Press',61:'Boulder',63:'Lamp',66:'Lost herd',69:'Boulder',71:'Boat',
   72:'Pass',76:'Cattle fair',80:'Horn',82:'Fountain',85:'Tongue',89:'School'
 }
-export const label=p=>names[p]||'Ice'
-export const board=t=>{
-  const line=(p,i)=>names[p]?names[p]+' '+(x(i)+1):''
+export const label=(p,cleared=[])=>cleared.includes(p)?'Gravel':names[p]||'Ice'
+export const board=(t,cleared)=>{
+  const line=(p,i)=>names[p]?label(p,cleared)+' '+(x(i)+1):''
   return ['sky','cave'].map((s,b)=>s+' · '+[0,1,2,3,4].map(l=>{
     const points=Array.from({length:9},(_,a)=>b?17-a:a).map(i=>line(address(l,i,t),i)).filter(Boolean)
     return lanes[l]+' — '+points.join(', ')
@@ -26,12 +26,12 @@ export const board=t=>{
 }
 // Return only legal moves. Advance the belts AFTER the hop. The same moves
 // power the pilot, ETA and player controls so equipment changes agree.
-export function moves(p,t,skates,shaft,long=false){
+export function moves(p,t,skates,shaft,long=false,cleared=[]){
   const l=lane(p),i=at(p,t),out=[]
   function offer(k,j,id,text){
     if(k<0||k>4||j<0||j>17||side(j)!==side(i))return
     let q=address(k,j,t)
-    if(names[q]!=='Boulder')out.push([id,text,q])
+    if(label(q,cleared)!=='Boulder')out.push([id,text,q])
   }
   const east=i<9?1:-1
   for(let d of [-1,1]){
@@ -45,13 +45,13 @@ export function moves(p,t,skates,shaft,long=false){
   if(shaft&&!speed[l]&&x(i)===4)out.push(['shaft','Ride the bucket',address(l,17-i,t)])
   return out
 }
-export function route(p,t,target,skates,shaft,face='',long=false){
+export function route(p,t,target,skates,shaft,face='',long=false,cleared=[]){
   const atGoal=(q,u)=>q===target&&(!face||face===side(at(q,u)))
   if(atGoal(p,t))return []
   const queue=[[p,[]]], seen=new Set([p*18+loop(t)])
   for(let i=0;i<queue.length;i++){
     const [q,path]=queue[i],u=t+path.length
-    for(const m of moves(q,u,skates,shaft,long)){
+    for(const m of moves(q,u,skates,shaft,long,cleared)){
       const k=m[2]*18+loop(u+1)
       if(seen.has(k))continue
       if(atGoal(m[2],u+1))return [...path,m]

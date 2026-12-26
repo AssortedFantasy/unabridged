@@ -9,7 +9,11 @@ const kitchen=[mirror,w('pagehearth'),stoke,stoke,stoke,w('pagestars starred sen
 const keeper=[kitchen,w('pagehearth'),stoke,stoke,stoke,w('pageice loadgrub loadgrub inviteoss toGarden crop toTower keeper wick woman nurse toCamp')]
 const station=[keeper,w('pageyard makewall maketrap pagehearth line line line line line'),Array(14).fill('rest'),w('pagetable station launch land leave supply')]
 const tagged=[dock,w('pantry pageice loadgrub loadblocks toYard bone rope leave')]
+const pier=[dock,w('light leave pier')]
+const deep=[pier,w('lower floodW coastM floodM wire winch lower floodM coastE floodM coastW core brake coastE coastE nest winch')]
 export const tests=[
+  {name:'The sleeping coast',steps:deep,check:c=>c.has('winterMedal')&&c.f.watch===0&&c.f.hour===3},
+  {name:'Tank and pointer',steps:[pier,w('lower floodW coastW load14 climbE coastE climbE coastE land lower coastE floodE coastE load19 coastW coastW climbW load31 climbM load24 climbW floodE land stairs back')],check:c=>c.f.deep.tank&&c.f.deep.gyro&&c.f.deep.airbag&&c.f.grub===14},
   {name:'Sunday finds food on a full sledge',steps:[dock,w('pantry pageice loadgrub loadgrub loadblocks loadblocks loadblocks toYard dogs bone bone kennel toCamp stoke pageice toYard fetch')],check:c=>c.f.bag.grub===5&&!c.f.stashes.winterYard.grub},
   {name:'The last heat goes over the ice',steps:[dock,w('pantry ovenoff pageice pack12 inviterem toYard'),'wait'],check:c=>c.f.watch===1&&c.f.crew.oss.still&&c.f.mate==='rem'},
   {name:'Open the new station',steps:station,check:c=>c.done('winter:station')&&c.done('winter:family')&&c.has('winterSeal')&&c.f.shadowOnly},

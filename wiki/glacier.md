@@ -40,6 +40,8 @@ Visit the houses at their new southern docks. Each has one project. A helper in 
 
 ## Connections
 
+Cross a lip to read courses in [Sidra’s sounding bell](winter.md). Bring her window tongs back to the Pother to lift a boulder directly beside you. Each gives an ore and opens the slab permanently to foot traffic. House boats still need smooth ice.
+
 Make blades from one iron at Whistle or work a shift at the Oil mill to earn them. Speed 2 or carrying Tod braid from [Mount Tod](crag.md) also gives diagonal jumps and long strides. The School of Falling opens the wall buckets early. Finishing [the King’s Survey](atlas.md) gives early automatic pilot trips. The herd needs manual steering and short strides in all cases.
 
 ## Spoilers

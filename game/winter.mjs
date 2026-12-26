@@ -10,6 +10,7 @@ import {menu,campText,callMeeting} from './winter/hearth.mjs'
 import {places,field,fieldText,cacheText} from './winter/field.mjs'
 import {observe,sky,skyText,relay} from './winter/sky.mjs'
 import {tests} from './winter/tests.mjs'
+import {bellItems,bellPlace,depthText,lower,helm,mooring} from './winter/bell.mjs'
 
 const jetty='winterJetty',camp='winterCamp'
 function approach(c,add){
@@ -66,8 +67,11 @@ function exportsAt(c,add){
 export default {
   id:'winter',title:'The Last Fire of the Oatcake',
   guide:{at:'frost',text:'At the Herring Stairs, sign onto a packet bound into polar night. Keep four hands alive and find out what the other stars burn.'},
-  places:{...places,winterJetty:{name:'The Herring Stairs',links:['frost'],desc:c=>c.f.started?'A strip of warm light runs right up to the last step. On the far side of it snow hangs perfectly still.':'The Oatcake lies alongside, brass rails wrapped in flannel for the cold. The captain needs a fifth hand for the tower run. On the wall of the pay office there is a picture of last year’s ship going out under full sail.'}},
+  places:{...places,
+    winterBell:{name:'Sidra’s sounding bell',links:[],desc:c=>c.f.deep?.off?'A set of tin pedals, three leather loops and a knotted cord leading up to the surface.':'A wooden wharf underneath the last stair. The current is strong enough to turn the mountains over.'},
+    winterJetty:{name:'The Herring Stairs',links:['frost'],desc:c=>c.f.started?'A strip of warm light runs right up to the last step. On the far side of it snow hangs perfectly still.':'The Oatcake lies alongside, brass rails wrapped in flannel for the cold. The captain needs a fifth hand for the tower run. On the wall of the pay office there is a picture of last year’s ship going out under full sail.'}},
   items:{
+    ...bellItems,
     winterPin:{name:'Farthing sun',slot:'charm',traits:{warmth:2},tags:'coin charm',desc:'Add two warmth on each sledge trip from the Oatcake.'},
     winterStone:{name:'Stone of Summer',slot:'charm',traits:{warmth:3},tags:'charm seed',desc:'A name older than fruit. Hold it at the Oatcake stove to recall a hot afternoon.'},
     winterReceipt:{name:'Red kitchen receipt',tags:'paper document',value:17,desc:'Walter’s account for seventeen suppers. Present in the Free City of Lorn.'},
@@ -80,6 +84,7 @@ export default {
   init:()=>({...start(),started:false,packing:6,escort:'',cairns:['Camp']}),
   scene(c){
     const f=c.f
+    if(c.at===bellPlace)return depthText(c)
     if(!activePlace(c.at))return
     if(c.at!==camp)return fieldText(c)
     return campText(c)+(f.page==='ice'?'\n'+fieldText(c):f.page==='stars'?'\n'+skyText(c):'')
@@ -88,6 +93,7 @@ export default {
     const f=c.f
     if(!f.started)return
     const leads=[]
+    if(f.deep)leads.push(!f.deep.wire?'In Sidra’s bell seek the wire at B4.':!f.deep.core?'Take a core at C6 under the Stairs.':!f.deep.nest?'Read the feathers at E6 under the Stairs.':'A voice at G6 calls to the sleeping coast.')
     if(!settled(f))leads.push('The Oatcake · '+(win(f)?'Dawn. Thaw all hands for the ferry.':(24-f.watch)+' watches to sunrise. Hold out or repair the lifeboat and find a channel.')+(activePlace(c.at)?'':' Return from the Herring Stairs at the Pale Reach. The clock is stopped.'))
     else if(!f.first){
       if(!f.scope)leads.push('Build the horizon glass at the Oatcake workshop.')
@@ -105,7 +111,8 @@ export default {
   },
   actions(c,add){
     const f=c.f
-    if(c.at===jetty)return approach(c,add)
+    if(c.at===jetty){lower(c,add);return approach(c,add)}
+    if(c.at===bellPlace)return f.deep.off?helm(c,add):mooring(c,add)
     if(!activePlace(c.at))return exportsAt(c,add)
     if(c.at===camp){
       menu(c,add)

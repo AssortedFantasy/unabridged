@@ -23,7 +23,7 @@ export default {
     glacierDoor:{name:'Gold house door',desc:'The lock clicks shut behind you each time you take a step. A broad shield from drowned Tongue.',tags:'shield wood',slot:'offhand',traits:{guard:2,rain:2}},
     glacierSwan:{name:'Paper swan',desc:'An enormous rice-paper bird, lit from within by a small child with a taper. Skates over the Pother.',slot:'mount',traits:{speed:2,sail:2,haul:1},tags:'bird mount'}
   },
-  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{}}),
+  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{},cleared:[]}),
   scene(c){
     const f=c.f
     if(c.at==='glacierRiver')return planText(c)||[f.ward==null?survey(c):'',ward(c)].filter(Boolean).join('\n\n')
@@ -64,6 +64,7 @@ export default {
   },
   tests:[
     {name:'Dairy',steps:dairy,check:c=>c.done('glacier:milk')&&c.f.lift},
+    {name:'Window tongs',needs:['winter'],steps:[start.slice(0,-1),'go:winterJetty','winter:light','winter:leave','winter:pier','winter:lower','winter:coastE','winter:coastE','winter:floodE','winter:coastE','winter:floodM','winter:load34','winter:brake','winter:climbW','winter:climbW','winter:floodW','winter:land','winter:stairs','go:frost','go:glacierWorks',g('launch ee ee break24 n')],check:c=>c.f.p===24&&c.f.cleared.includes(24)},
     {name:'Sale',steps:[wake,g('w w n fair coast town out')],check:c=>c.done('glacier:fair')&&c.at==='glacierWorks'},
     {name:'Insurance',steps:[wake,g('ride s w n hide coast town')],check:c=>c.done('glacier:hide')&&c.done('glacier:town')},
     {name:'Runners',steps:[start,g('launch n shift chart aim43 wantcave map back out')],check:c=>c.f.skates&&c.f.target===43},

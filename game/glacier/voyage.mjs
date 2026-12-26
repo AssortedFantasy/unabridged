@@ -10,8 +10,8 @@ export const aim=c=>{
   return f.target??(!f.outcome?(!f.driving?herd:76):!f.town?mouth:null)
 }
 const stride=f=>!f.driving&&f.projects[3]
-export const pilot=c=>route(c.f.p,c.f.t,aim(c),skis(c),lift(c),c.f.face,stride(c.f))
-export const dest=(p,t)=>label(p)+' · '+loc(p,t)
+export const pilot=c=>route(c.f.p,c.f.t,aim(c),skis(c),lift(c),c.f.face,stride(c.f),c.f.cleared)
+export const dest=(p,t,cleared)=>label(p,cleared)+' · '+loc(p,t)
 function hint(c){
   const f=c.f, q=aim(c)
   if(q==null)return ''
@@ -21,9 +21,9 @@ function hint(c){
 export function survey(c){
   let f=c.f
   return [
-    'Beat '+f.t+' · '+dest(f.p,f.t)+' → '+loc(f.p,f.t+1)+' if you stay. '+(skis(c)?'Skating. ':'')+hint(c),
+    'Beat '+f.t+' · '+dest(f.p,f.t,f.cleared)+' → '+loc(f.p,f.t+1)+' if you stay. '+(skis(c)?'Skating. ':'')+hint(c),
     f.driving?'The herd follows on foot. Nettle nips your thumb every time you stop. Choose a shelter at Cattle fair, Butcher or Tongue.':'',
-    f.menu==='map'?board(f.t)+'\n\nNext beat · '+board(f.t+1):'',
+    f.menu==='map'?board(f.t,f.cleared)+'\n\nNext beat · '+board(f.t+1,f.cleared):'',
     f.menu==='chart'?'The pilot uses your current gear. Pick a landmark to follow it. A name stays with its piece of ice even when it turns under.':'',
     f.menu==='help'?'Face north. Across the river from south to north lie Birch, Horse and Cloud. Birch flows east one place every beat, Horse east two, Cloud west one. Walk or jump FIRST. Your new slab carries you after you land. The last sky column to the east is 9. Drift beyond it and the river curls under, returning west along the cave ceiling. The west end at 1 folds the same way. Cloud does it all backwards. All numbers run from west to east.\n\nOnly actions marked in beats turn the belts. Ride to turn without walking. You can always call the catapult to return. Skates permit diagonal crossings and long jumps over boulders.':''
   ].filter(Boolean).join('\n\n')
@@ -38,7 +38,7 @@ export function advance(c,p,beats=1){
       c.log('As the world tips forward a few loose stones roll over the edge beside you. The sky goes brown and low. People with lamps in their mouths swarm up a rock on the north shore. They have their own sun down here, a tiny red point moving along a catenary of black iron.')
     }else c.log(here(f)==='sky'?'Sky! Your shadow comes running up to meet you.':'The cave turns over you like a hood.')
   }
-  c.log('Beat '+f.t+' · '+dest(f.p,f.t)+'.')
+  c.log('Beat '+f.t+' · '+dest(f.p,f.t,f.cleared)+'.')
 }
 export function controls(c,add){
   const f=c.f, group='Ice pilot'
@@ -66,8 +66,15 @@ export function controls(c,add){
   if(f.target!=null&&lane(f.target)%4!==0){
     for(const s of ['sky','cave'])if(f.face!==s)add('want'+s,'Arrive on the '+s+' face',{group,hours:0},()=>{f.face=s;c.log(hint(c))})
   }
-  for(const [id,dir,q] of moves(f.p,f.t,skis(c),lift(c),stride(f))){
-    add(id,dir+' · '+label(q),{group:dir.startsWith('South')||dir.startsWith('North')?'Cross · one beat':'Along · one beat',hint:loc(q,f.t)+' now → '+loc(q,f.t+1)+' on arrival.'},()=>advance(c,q))
+  if(c.state.bag.winterTongs)for(const [k,n] of Object.entries(names)){
+    const q=Number(k)
+    if(n!=='Boulder'||f.cleared.includes(q)||here(f)!==side(at(q,f.t))||Math.abs(lane(q)-lane(f.p))+Math.abs(at(q,f.t)-at(f.p,f.t))!==1)continue
+    add('break'+k,'Lift boulder at '+loc(q,f.t),{group,hint:'Use window tongs. Permanently open this slab to foot traffic. One ore.'},()=>{
+      f.cleared.push(q);c.give('ore');c.log('You squeeze the bright fingers together. Behind the boulder are a dozen more, much smaller. These you can carry.')
+    })
+  }
+  for(const [id,dir,q] of moves(f.p,f.t,skis(c),lift(c),stride(f),f.cleared)){
+    add(id,dir+' · '+label(q,f.cleared),{group:dir.startsWith('South')||dir.startsWith('North')?'Cross · one beat':'Along · one beat',hint:loc(q,f.t)+' now → '+loc(q,f.t+1)+' on arrival.'},()=>advance(c,q))
   }
   if(lane(f.p)%4){
     let n=1

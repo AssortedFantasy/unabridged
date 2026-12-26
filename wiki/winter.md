@@ -25,11 +25,27 @@ The Jawbone Yard leads to the Open Gulf. The Garden leads to Split Tooth and the
 
 Build the horizon glass, or bring it aboard. Take a bearing for each star from both Split Tooth and the Gulf. Subtract each recorded turn from the corresponding bearing, adding twelve for a negative result. Aim at the midpoint of the shorter arc on a dial numbered zero to eleven. Get Rem’s confidence for help. A flake of old sky from the forest makes a prism that cuts through cloud.
 
+## Sidra’s sounding bell
+
+After signing on, follow the beam back to the Herring Stairs. Below the stairs Sidra has a bell for surveying the sea floor. The Oatcake clock stays paused even if you spend a month down here.
+
+Read east from A to G and down from row 0 to row 6. Each move costs one air. **Flood** increases downward speed by one, **Lift** decreases it by one and **Hold** keeps the same vertical speed. Maximum speed is two in either direction. The bell moves vertically, then drifts with the current of the old row plus one sideways stroke if you steered west or east. Impossible moves are hidden. **Arrest the bell** stops you, and at rest you can haul sideways against a current.
+
+Start with 12 air. Refill at G1, B2, E4 and G5 once each per dive. Open the bell anywhere on row 0 to keep basket finds. The emergency winch costs you the basket but keeps notes, fixed work and discoveries. Mark a sounding to see currents, rock and the names of the stations. For turn-by-turn directions, read the wire on Split Tooth, build or recover a pointer, wear focus 2 or cross the lip of [the Pother](glacier.md).
+
+Awake friends on the Oatcake can staff the speaking tube. Noll gives directions, Bell packs three extra air, Oss brakes without spending air and Rem can add four air twice per dive.
+
 ## Connections
 
 Coal, copper and steel from [the Stone Register](stone.md) supply the stove and workshop. Its field book opens surveys under the stumps in the Still Forest, on polar time. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
 
 ## Spoilers
+
+### Survey the bottom
+
+Unbolt the tank at A2 for five more air and catch the plate at F2 for two. Recover the drum at D4 for the pointer. D3 gives six servings for camp and D5 gives four scrap and two sailcloth. The spider at G4 makes window tongs for moving boulders on [the Pother](glacier.md). Each basket can be recovered once.
+
+From D0 use Flood west, Hold straight, Flood straight. Haul down the wire at B4. This opens a B2 start. Use the emergency winch, start again at D0 and use Flood straight, Hold east, Flood straight, Hold west. Take the core at C6, arrest the bell and hold east twice to reach E6. Lift the feather for the medal and the G1 start. The packet and station also open B2 and G1 respectively.
 
 ### Bring everyone through
 
