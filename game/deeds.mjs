@@ -15,8 +15,10 @@ import {tests} from './deeds/tests.mjs'
 import {aftermath} from './deeds/aftermath.mjs'
 import {routes,routeScene} from './deeds/routes.mjs'
 import {lift,liftScene,liftNote,liftInit,liftItems,liftWing,vanRoad} from './deeds/lift.mjs'
+import {afloat,riverInit,riverScene,river,dock} from './deeds/river.mjs'
 
 const places={
+  deedsFlood:{name:'Sump Street',desc:'A street below the level of the river. At every door a little black line telling you how high the water came last time.'},
   deedsDesk:{name:'County Land Office',desc:'A small room on the green with a privet hedge outside the window. A clerk works in her shirtsleeves at a table with a burnt corner. The drawers are labelled by street.'},
   deedsYard:{name:'House and yard',desc:c=>sites[c.f.at][0]+' · '+loc(c,c.f.at)}
 }
@@ -98,10 +100,12 @@ const screens={
  salvage:[planScene,salvage]
 }
 function scene(c) {
+  if(c.at===afloat)return riverScene(c)
   if(c.at!==start&&c.at!==yard) return
   return screens[c.f.menu][0](c)
 }
 function actions(c,add) {
+  if(c.at===afloat)return river(c,add)
   const f=c.f
   if(c.at!==start&&c.at!==yard) {
     if(c.at==='green') add('office','Visit the County Land Office',{hint:'Find property, work for materials or follow a housing dispute.'},()=>{
@@ -109,7 +113,7 @@ function actions(c,add) {
     })
     if(!f.joined) return
     if(sites[c.at] && (f.houses[c.at] || f.scout)) add('yard',(f.houses[c.at]?'Enter ':'Inspect ')+sites[c.at][0],{hint:f.houses[c.at]?'Manage your property.':'View the house without obligation.'},()=>inspect(c,c.at))
-    investigation(c,add); handover(c,add); vanRoad(c,add)
+    investigation(c,add); handover(c,add); vanRoad(c,add);dock(c,add)
     return
   }
   const home=c.at===start?'desk':current(c)?'main':'offer'
@@ -126,10 +130,10 @@ function journal(c) {
   const count=households(c).length
   const todo=f.bond.length&&!f.finished?' The file on number five is open at the Land Office.':''
   const home=f.benefit.until>c.hour?' '+f.benefit.name+' · '+(f.benefit.until-c.hour)+'h left.':''
-  const job=(f.errand?' '+orderNote(c):'')+liftNote(c)
+  const job=(f.errand?' '+orderNote(c):'')+liftNote(c)+(f.boat?' Your room is afloat at Orr Ferry.':'')
   return (count?count+' addresses · '+f.reserve+' estate coin · '+households(c).filter(h=>waitingWeeks(c,h)).length+' awaiting settlement.':'See the County Land Office on Brackenford Green.')+home+job+todo
 }
 export default {
  id:'deeds',title:'A Place of Your Own',guide:{at:'green',text:'Rent a home, build a neighbourhood or earn a living from other people’s rent.'},
- places,items:{...items,...liftItems},init:()=>({...init(),...liftInit()}),actions,scene,journal,bonuses,after:aftermath,tests
+ places,items:{...items,...liftItems},init:()=>({...init(),...liftInit(),...riverInit()}),actions,scene,journal,bonuses,after:aftermath,tests
 }

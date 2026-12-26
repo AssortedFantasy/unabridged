@@ -9,6 +9,7 @@ import {cherry,cherryInit,cherryItems,cherryGrow,cherryText} from './hearth/cher
 import {midge,midgeInit,midgeItems,midgeText} from './hearth/midge.mjs'
 import {fair,fairInit,fairItems,fairText} from './hearth/fair.mjs'
 import {stair,stairInit,stairItems,stairText,canDescend} from './hearth/stair.mjs'
+import {visitInit,visitAvailable,visitText,guestStatus,visitDay,visit,lesson} from './hearth/visits.mjs'
 const sections={h:[hallText,hall],n:[nanceText,nance],t:[tobText,tob],c:[cherryText,cherry],m:[midgeText,midge],f:[fairText,fair]}
 const pins=f=>f.max+ +(f.finishH==='learn')+(f.meet||f.backdoor==='room'?2:0)
 const title='The Crooked End'
@@ -16,9 +17,12 @@ function day(c){
   const f=c.f,r={},lines=[],goods=[],talk=[]
   for(const k of f.inn){
     const p=who[k],a=r[k]=result(f,k)
-    if(a.work){c.give(p.makes);goods.push(c.item(p.makes).name)}
+    if(a.work){
+      const extra=['n0','c0','f0'].includes(f.rule)&&f.rule[0]===k
+      c.give(p.makes,extra?2:1);goods.push(c.item(p.makes).name+(extra?' ×2':''))
+    }
     if(a.easy&&a.work||a.close){
-      if(f.trust[k]<10){f.trust[k]++;talk.push(p.name)}
+      if(f.trust[k]<10){f.trust[k]=Math.min(10,f.trust[k]+(f.rule==='f1'?2:1));talk.push(p.name)}
     }
     if(a.close||!a.easy)lines.push(a.easy?p.good:p.bad)
     if(a.work&&a.close)lines.push(p.work)
@@ -26,6 +30,7 @@ function day(c){
   if(goods.length)lines.push('By the door · '+goods.join(', ')+'.')
   if(talk.length)lines.push('Closer to you · '+talk.join(', ')+'.')
   meetings(c,r,lines)
+  visitDay(c,lines)
   cherryGrow(c,lines)
   if(f.inn.length===6&&Object.values(r).every(a=>a.work&&a.easy)){
     c.mark('whole','A good day for everyone at the Crooked End')
@@ -35,17 +40,19 @@ function day(c){
   const s=slip(f)
   f.map=s.map;f.day++
   hallMove(c,lines)
-  c.heal(5)
+  c.heal(f.rule==='t0'?c.maxHp:5)
+  if(f.rule==='t1'&&f.until>c.hour)f.until+=8
   c.log(lines.join(' ')+'\n\nThe sheep lift their heads one by one. A long shudder through '+s.text+' and the house settles into the new hill.')
 }
 function house(f){
-  return f.name+' · day '+(f.day+1)+' · shifts '+slip(f).text+' after work.\n'+chart(f.map,f.pins)+'\n\n'+forecast(f)
+  return f.name+' · day '+(f.day+1)+' · shifts '+slip(f).text+' after work.'+(f.rule?' '+lesson(f)+'.':'')+'\n'+chart(f.map,f.pins)+'\n\n'+forecast(f)+(f.guest?'\n\n'+guestStatus(f):'')
 }
 function scene(c){
   if(c.at!=='hearthEnd')return
   const f=c.f,k=f.person,p=who[k]
   if(!f.name)return '“There’s a mark by your bed,” says Nance, handing you a plan. “It says YOU. I put it there last night. Nobody has been you in quite some time.”'
   switch(f.page){
+    case 'guests':return visitText(c)
     case 'below':return stairText(c)
     case 'doors':return neighbourText(f)
     case 'rooms':return house(f)+'\n\n'+(f.pick?'Swap '+names[f.pick]+' with any room, including one with a pin. Pins travel with their room.':
@@ -73,6 +80,7 @@ function actions(c,add){
   const tab=(id,label,hint)=>add(id,label,{hours:0,hint},()=>{f.page=id;f.pick='';f.pair='';c.log(label+'.')})
   if(f.page)add('home','Back to the kitchen',{group:'House',hours:0},()=>{f.page='';c.log('A little chain of wet footprints from the sink to the door.')})
   switch(f.page){
+    case 'guests':return visit(c,add)
     case 'below':return stair(c,add)
     case 'doors':return neighbours(c,add)
     case 'rooms':
@@ -129,11 +137,12 @@ function actions(c,add){
       return
     }
     default:
-      add('day','Spend the day at home',{hours:8,hint:'Take the listed goods, heal 5 and build trust. The hill then shifts '+slip(f).text+'.'},()=>day(c))
+      add('day','Spend the day at home',{hours:f.rule==='m0'?6:8,hint:'Take the listed goods, heal '+(f.rule==='t0'?'fully':'5')+' and build trust. The hill then shifts '+slip(f).text+'.'},()=>day(c))
       tab('rooms','Arrange the rooms','Swap any two. Pin rooms against a shift.')
       tab('people','Household · '+f.inn.length+'/6','Invite residents and furnish bedrooms.')
       tab('doors','Neighbours · '+paired(f)+'/15'+(Object.values(f.pairs).includes('open')?' · new':''),'Give two people adjoining bedrooms for a day to unlock their story.')
       if(canDescend(c))tab('below',f.stair?'The other stair · '+f.stops.length+'/6':'A knock under the wash house','Someone is trying to reach you through the floor.')
+      if(visitAvailable(c))tab('guests','Guests · '+f.lessons.length+' house rules','Welcome a guest, choose visits and learn a new way to keep house.')
   }
 }
 import {tests} from './hearth/tests.mjs'
@@ -142,7 +151,7 @@ export default {
   places:{hearthEnd:{name:title,links:['fell'],desc:'Fifteen rooms in three straight rows. Across the pasture a woman is pushing at the end of her cottage with a long pole.'}},
   needs:['deeds'],
   items:{...hallItems,...nanceItems,...tobItems,...cherryItems,...midgeItems,...fairItems,...stairItems},bonuses:tobBonus,
-  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),...midgeInit(),...fairInit(),...stairInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
+  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),...midgeInit(),...fairInit(),...stairInit(),...visitInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
   scene,actions,journal(c){const f=c.f;if(f.name)return f.name+' on Houndfell · '+f.inn.length+' in residence. '+paired(f)+' shared walls. Next shift '+slip(f).text+'.'},
   tests
 }

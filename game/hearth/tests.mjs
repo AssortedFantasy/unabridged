@@ -1,10 +1,17 @@
 const entry=['go:green','go:woods','go:fell','go:hearthEnd','hearth:name']
-const route=s=>s.split(' ').map(id=>id.startsWith('@')?'go:'+id.slice(1):'hearth:'+id)
+const route=s=>s.trim().split(' ').map(id=>id.startsWith('@')?'go:'+id.slice(1):'hearth:'+id)
 const run=(name,s,check)=>({name,steps:[entry,route(s)],check})
 const grow=(...a)=>a.map(([root,top,n])=>'stock'+root+' scion'+top+' cut'+n+' force pick').join(' ')
 const desk=s=>s.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'deeds:'+k)
 const stairs=['112','322111010','030010121','03303232','03203301','30301111232030'].map(s=>route('cross '+[...s].map(k=>'knock'+k).join(' ')))
+const full='people seet seem seef seec home rooms rt rT rm rM rf rF home day '
+const sleepNext=k=>['hearth:rooms','hearth:ryou',c=>{
+  const s=c.f.map,i=s.indexOf(k),j=i%5===0?i+1:i-1
+  return 'hearth:r'+s[j].replace('@','you')
+},'hearth:home','hearth:day']
 export const tests=[
+  run('house on good terms',full+'doors pairht trade pairct care pairfm care home below listen cross',c=>c.done('hearth:whole')&&c.f.max===4&&c.f.step.n===0),
+  {name:'Visit of Patience',steps:[entry,route(full),sleepNext('h'),sleepNext('h'),route('guests guesth home'),sleepNext('h'),route('guests intent1 home'),sleepNext('W'),sleepNext('n'),route('guests ruleh1 home day')],check:c=>c.f.rule==='h1'&&c.f.hosts===1},
   {name:'Two arrivals, estate street',steps:[
     desk('@green office lift job0 load0 turn lane0 load1 lane1 load2 lane0 load3 lane2 away @woods drop @fell drop @woods @green office lift giftpin out'),
     route('@woods @fell @hearthEnd name rooms pin skate0 home below listen'),stairs,route('room @fell @woods @green'),

@@ -19,6 +19,8 @@ Under **Arrange the rooms**, pick two rooms to swap for one hour. You can previe
 
 Give two residents adjoining bedrooms for a day. Under **Neighbours**, choose whether they share workplaces or help each other sleep when adjoining. You can change this later. Watch for more scenes when they actually need each other.
 
+With three people in residence, open **Guests**. At trust 3, a resident can bring a visitor. Put your room beside the requested bedroom or workshop for a day. Choose a plan under Guests, then arrange the next two visits the same way. You can take as long as you like. Choose one house rule learned from past visits to change daily life. Invite someone again to learn their other rule.
+
 ## Connections
 
 Visit someone through Household to fit a bedside improvement. This lets them sleep well anywhere. Use one wood and one cloth or bring a furnishing from [The Draper’s Yard](cloth.md). The first furnishing per person adds one trust. You can take it back. Hall takes bedding, Nance a sun awning, Tob a story hanging, Midge curtains, Cherry a rug or runner and Fair table linen.
@@ -29,7 +31,9 @@ At the County Land Office, [A Place of Your Own](deeds.md) runs the night lift. 
 
 ## Spoilers
 
-Give all six a day of both rest and work to earn two more pins.
+Give all six a day of both rest and work to earn two more pins. Before the first shift, invite everyone and trade Tob, Midge and Fair with their respective workplaces. This also starts three neighbour stories.
+
+Finish three flood runs at Orr Ferry to invite Hop. Start beside the Wash, then try the Shed and Forge. Use **Double hull** under Guests to carry another passenger and gain an extra stroke on your next flood runs.
 
 ### Hall
 

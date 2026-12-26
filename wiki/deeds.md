@@ -27,6 +27,14 @@ Pack later deliveries first. Take the van out and travel normally. Unload at the
 
 Each job pays 8 estate coin plus 5 for one trip and 3 for avoiding restacks. Invest in a wider axle for a fifth lane, a roof crane to lift blocked pieces or a hinged crate to compress one piece per load. After two jobs **Move a whole room** appears in managed yards. Lift an unoccupied room and set it down next to another room at the same or a different property. All furniture, wear and material move with it. Connections are lost. Dismantling a lifted room returns just the furniture.
 
+### Sump Street
+
+Finish one night lift job and go to Orr Ferry. Float a borrowed bedroom or a room on jacks through three floods. Help each party board at their stop and land at their destination. Go east or south with the tide for the first three bells, west or north for the next three and so on. A step costs one hour and one bell with the tide, two bells against it. Spend a stroke to cut that to one bell. Mooring costs one hour and one bell and restores a spent stroke. Leaving pauses the run.
+
+You start with three places. A parlour, stable or shop adds one. Bedding or a cushion adds another. Strong walls (strength 3 or more), a workshop or cistern, and a tool or Sail each add one stroke. A kitchen, a food furnishing or helping Cherry at the Crooked End adds two bells to every deadline. Finish all three runs to meet Hop at the Crooked End. Her Double hull rule gives another place and stroke.
+
+Late arrivals are safe. Bring everyone home to open the next route. First completions earn 7 estate coin, one reputation and two relief. Repeats earn 2 estate coin. Add one coin per party on time. Perfect crossings earn two gems once per route.
+
 ### The tenants’ box
 
 Under stewardship, half of rent, trade, arrears collections and deliveries belongs to the tenants. You get the first odd coin and they get the next. Each address has a separate box. Choose how to spend it under **Review your title and the tenants’ box**. The highest offer for a new household here is **Ceiling rate** at three coin a week.

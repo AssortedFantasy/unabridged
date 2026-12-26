@@ -85,7 +85,7 @@ function resolve(c,add,v){
       if(k==='embers')for(const h of Object.values(f.houses))h.stock=Math.min(12,h.stock+2)
       if(k==='wheels')f.cabinet=['wide','hoist','pallet']
       f.van=null;c.xp('craft',2)
-      if(f.stories.length===1)c.mark('porters','Rode with the night lift')
+      if(f.stories.length===1){c.mark('porters','Rode with the night lift');c.log('Bo needs someone who can steer a bedroom in the flooded streets. Meet him at Orr Ferry.')}
       if(f.stories.length===2){c.mark('jacks','A house on jacks');c.log('Bo signs you off to move whole rooms. Look in any managed yard.')}
       if(v.id===5)c.mark('child','Found the third child of number five')
       if(f.stories.length===moves.length){c.mark('night','Every house on the night lift');reputation(f,3)}

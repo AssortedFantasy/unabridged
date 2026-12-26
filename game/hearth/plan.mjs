@@ -45,6 +45,8 @@ export const drapes={
 }
 export function comforts(f,k,map=f.map){
   const p=who[k],i=map.indexOf(k)
+  if(f.rule==='p1'&&i>=10||f.rule==='n1'&&near(map,k,'N')&&result(f,'n',map,true).work||
+    f.rule==='m1'&&k==='h'&&beside(map,k,'@ntmcf').length||f.rule==='c1'&&k==='c')return true
   switch(p.need){
     case 'warm':return beside(map,k,'KFM').length>0
     case 'light':return edges(i)>0
@@ -54,9 +56,9 @@ export function comforts(f,k,map=f.map){
     case 'company':return beside(map,k,'@'+f.inn).length>0
   }
 }
-export function result(f,k,map=f.map){
-  const own=near(map,k,k.toUpperCase())
-  const fit=comforts(f,k,map)
+export function result(f,k,map=f.map,workOnly=false){
+  const own=near(map,k,k.toUpperCase())||f.rule==='h0'&&k==='h'&&f.inn.includes('t')||f.rule==='h1'&&map.indexOf(k)<5
+  const fit=!workOnly&&comforts(f,k,map)
   const friends=keys.filter(v=>f.inn.includes(v)&&v!==k&&f.pairs[[k,v].sort().join('')])
   const help=friends.find(v=>f.pairs[[k,v].sort().join('')]==='trade'&&near(map,k,v.toUpperCase()))
   const visit=friends.find(v=>f.pairs[[k,v].sort().join('')]==='care'&&near(map,k,v))

@@ -15,6 +15,11 @@ const packing=text=>run(text.split(' ').map(([id,n,l])=>'load'+id+' '+'turn '.re
 const firstLift=[run('lift job0'),packing('010 101 200 302'),run('go:woods drop go:fell drop go:woods go:green office lift giftpin')]
 const secondLift=[run('job1'),packing('000 100 212 313 402'),run('go:market go:quay drop go:coast drop go:quay go:market go:green office lift giftboat')]
 export const tests=[
+  {name:'Three floods in a bedroom',steps:[run('go:green office'),firstLift,run('out go:market go:quay flood'),
+    run('launch0 board0 row1 board1 row2 landParty0 row1 row4 landParty1 row5 board2 row8 row7 landParty2 board3 row4 row1 row0 landParty3 haulIn'),
+    run('launch1 board1 row3 board0 row6 landParty0 row7 row8 landParty1 board3 row7 row6 board2 row7 row4 row1 landParty3 row2 landParty2 row5 board4 row2 row1 row0 landParty4 haulIn'),
+    run('launch2 board0 row1 row4 landParty0 board1 row1 landParty1 row2 board2 row5 row8 row7 row6 landParty2 row7 board3 row8 board4 row5 landParty3 row4 row3 landParty4 board5 row0 landParty5 haulIn bankSide')],
+    check:c=>c.at==='quay'&&c.done('deeds:lifeboat')&&c.has('gem',6)},
   {name:'The night lift and a real room on jacks',steps:[run('go:green office'),firstLift,secondLift,run('back view cash salvage rescuewood back layout tile3 planbench useframe buildwood home wing jack3 land1')],
     check:c=>c.f.perfect.length===2&&c.f.reserve===38&&c.f.houses.green.plan[1].kind==='bench'&&c.has('deedsSkid')},
   {name:'The girl at number five',steps:[run('go:green office'),firstLift,secondLift,run('job2'),packing('010 222 312 400 100'),
