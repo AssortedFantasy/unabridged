@@ -27,7 +27,49 @@ You can equip the Arrow with two points for Blade and Spirit, the Seal of the ro
 
 The Fork of the extra guest from [The Wedding Breakfast](pair.md), the old wood post from [Brackenford](core.md) or Guile 3 can lower alarm once during the dancing. Cloth helps with the blockade. Rope and bread help below the stair. A few coins make it easier to keep your promises over the winter.
 
+## The black penny
+
+After making your pact on the Antler Stair, visit **Veil House** as yourself outside the ball. Look under the coin tray. You can do this even after parting from Tuesday.
+
+Follow a penny through six pockets. Each account names the people whose marks you need in order. **Take the mark** before paying again. Clockwise from Viol come Job, Otter, Snap, Lace and Linn, then Viol again.
+
+- Heads travels one pocket clockwise. Tails travels two back. An edge roll goes one back.
+- The red penny follows its own route. Land in its pocket and you spend a hide. Without a hide you lose that attempt. You keep finished accounts, promises and the people you’ve met.
+- Look for those people outside in their houses or at the Antler Stair. A private promise lets you start in that person’s pocket. When there, collect on it once per run for a hide and an edge roll. You can pause the account at Veil House.
+
+### The double stall
+
+Finish two accounts and go back to the Antler Stair as yourself. Under it, you and another rider share four steps per stride. Spend a spur for one horse to stop completely. **Only landing counts**. Jump over trouble, land on apples for more spurs and aim to bring both horses to 24 together. The route previews available protections, what you’ll spend and where each horse lands.
+
+You can restart the ride at no cost. Completed rides keep their evidence and wishes. The best apple count comes from a single ride. The hearing can wait while you ride again. An unfinished ride pauses when you leave the stall.
+
+### The handglass
+
+[Nine Fields of Glass](mirrorland.md) also starts in the Glass Marches. Three towns in your last year let you cross three purses unseen once per account. After the press hearing, extra prints can advance the collector without spending a payment. With at least one town, Ot can ride with you. Each town shields both horses when the shadow lands at twice the town’s position in reading order, from 2 for the first pane to 18 for the ninth.
+
 ## Spoilers
+
+### Gown’s last wages
+
+These routes start in Viol’s pocket with one hide and one edge roll. Take each mark as soon as it’s due.
+
+- **The rider**. Heads, tails, three heads, edge. You get the Groom’s cantle and an extra hide.
+- **The wages**. Mark Viol before moving. Tails, edge, three heads. You get six coin.
+- **The funeral**. Tails, five heads, edge. The coffin lets you trade the horses’ distances once per ride.
+
+The rider and wages each give one protection. Completing all three adds another. Promises from Job and Lace improve the rein and spurs. Snap adds protection. Otter removes tolls and Linn removes lancers. Open roads, parliament and your private vows can help too.
+
+Ride with Job after winning The rider and The wages. For Gown choose **2, 2, 2, 2, 1, 3, 1, 4, 4, 0, 0, 3**. The shadow takes the rest. This wins the Spur with two points for two pieces of evidence and two wishes on the same ride.
+
+Hear both prisoners. The court’s decision is permanent.
+
+- Pay six coin to take Gown as a mount and learn a Veil secret.
+- Bring two apples from one ride to take her shadow instead and gain a Reed secret and passage.
+- Two pieces of evidence and two wishes let you take both mounts and learn Pike and Fig secrets.
+
+Equip either mount in the wood for instant post roads between houses. Each house has a letter for another. Hand it over for four coin and standing with the recipient, or amend it for two goods and standing with both. Having a town and carrying the handglass adds another way to get the goods. Finish all four for two goods from one house of your choice per day. Return to the courthouse after parting from Tuesday for a last letter.
+
+Wear the handglass on the Antler Stair as yourself after the hearing. You can catch a pasture there, plus the landscape at each house whose letter you delivered. Gown can make one pane beside the pasture fertile under any light.
 
 ### Letters and secrets
 

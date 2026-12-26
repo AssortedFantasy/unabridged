@@ -21,7 +21,7 @@ export default {
     mirrorlandKeel:{name:'Cutter whistle',tags:'brass tool',desc:'In your pack this wakes the ferrymen of every town, even in unlit water.'},
     mirrorlandCoat:{name:'Coat of nine towns',slot:'body',tags:'cloth garment',traits:{guard:2,vigor:8,heart:1},desc:'At least one town has made itself at home in the breast pocket.'}
   },
-  init:()=>({...start(),...office()}), bonuses:powers,tests,
+  init:()=>({...start(),...office()}), bonuses:powers,needs:['mirror'],tests,
   actions(c,add){
     if(c.at!==sea)return outside(c,add)
     boardActions(c,add,forecast(c.f))

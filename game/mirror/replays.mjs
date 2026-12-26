@@ -2,6 +2,11 @@ const test=(name,path,check)=>({name,steps:path.trim().split(/\s+/).map(x=>x.sta
  x.includes(':')||['rest','wait'].includes(x)?x:'mirror:'+x),check})
 const start='@green @market @pass @ruin @glass @miStair look'
 const man=start+' cover oath honest'
+const penny=man+' @miBank mint'
+const bridle=' writsaddle head tail strike head head head strike edge strike'
+const purse=' writwages strike tail edge strike head strike head head strike'
+const grave=' writfuneral tail strike head head head strike head head strike edge strike'
+const horse=' drawer @miStair stable rideJob '+'222213144003'.split('').map(n=>'stride'+n).join(' ')+' appeal mare wish '
 const vote='@miStair invite danceVeil wearSun danceFig dancePike wearHare danceReed draw'
 const four=man+' @miBank bank numbers sale blamePike burn walkVeilhand kissVeil @miLodge salute call sal switch cut switch thrust switch ghost @miBar otter string open shoes @miFruit lace strike @miStair @miLodge drill @miStair @miFruit vote peaceFig switch @miBar switch @miBank peaceReed switch @miStair'
 const duo=man+' @miFruit lace tithe vote @miBar otter string sink @miStair'
@@ -10,6 +15,11 @@ const bedroom=duo+' invite danceFig wearHound danceVeil wearSun dancePike wearHa
 const viol=start+' duck oath enemy switch @miBank bank numbers till blameReed blameFig bribe steal walkVeiltue kissVeil @miFruit lace float call @miBar chain @miFruit vote @miStair invite danceVeil wearSun danceReed dancePike danceFig loose @miBank trystVeil @miStair law21 swords @miBank loveVeil '
 const winter='@miStair @miBar riskReed @miFruit saveFig @miStair switch '+river
 export const tests=[
+ test('Gown’s post',penny+bridle+purse+horse+'pleapost yard wear:mirrorNight expressPike collectPost expressReed deliver collectPost expressPike deliver expressFig collectPost expressVeil deliver collectPost expressFig deliver freight',c=>c.has('mirrorNight')&&!c.has('mirrorGown')&&c.done('mirror:route')&&c.has('ink',2)),
+ test('Both horses testify',penny+bridle+purse+horse+'pleapair',c=>c.has('mirrorSpur')&&c.has('mirrorNight')&&c.has('mirrorGown')&&c.done('mirror:appeal')),
+ test('Back wages buy a mare',penny+bridle+purse+horse+'pleabuy',c=>c.has('mirrorGown')&&!c.has('mirrorNight')&&c.count('coin')===12),
+ test('Three accounts and six friendly pockets',penny+bridle+purse+grave+' drawer slip @miLodge sleeve @miStair stableBoy alias @miFruit icing @miBar wetFeet',
+   c=>c.f.aliases.length===6&&c.done('mirror:farthing')&&c.has('mirrorBox')),
  test('A soldier rides in','path:past path:pastsiege '+bedroom,c=>c.f.cabinet.includes('Pike')&&!c.f.cabinet.includes('Fig')),
  test('A clerk takes the same job','path:past path:pastcell path:trainguile path:takepalm '+bedroom,c=>c.f.cabinet.includes('Veil')&&c.f.nightWork==='cut'),
  test('No winter errands',bedroom+' '+river+' movecitizen switch judge',c=>c.done('mirror:citizen')&&!c.f.wins.Fig),

@@ -36,11 +36,16 @@ const stock=[
   ['bone','Teeth','lonely','ore','blade','The setting sun goes between the ribs one by one. At the last rib the beast lets out a breath as long as a summer.'],
   ['orchard','Yearwood','sunset','herb','wild','In the time it takes you to cross a field the windfalls have grown into trees. You come home with a beard full of apple blossom.'],
   ['veil','Sleeves','dark','cloth','guile','All night in their sleep the seamstresses bring their needles together. By dawn three more marriages will have to be arranged.'],
-  ['brass','Pits','whirl','gem','craft','A relentless little engine runs in the cellar under the works. They have never found a way to stop it. Here it has room to grow.']
+  ['brass','Pits','whirl','gem','craft','A relentless little engine runs in the cellar under the works. They have never found a way to stop it. Here it has room to grow.'],
+  ['miStair','Pasture','any','bread','speed','Two mares take the grass shoulder to shoulder. The only way to tell which is the reflection is to look at the way the blades bend after each mouthful.'],
+  ['miLodge','Red Coats','sunset','iron','guard','The soldiers of the little country practise marching among the strawberries. One entire regiment breaks ranks in the presence of a large white butterfly.'],
+  ['miFruit','Pie Fair','farm','bread','heart','An old woman puts a top crust on the village and cuts a little hole where the steeple can come through. A great brown smell of butter passes over the world.'],
+  ['miBank','Strongbox','dark','gem','guile','The bankers are in the market for a night watchman. Every morning a few more coins are missing and a few more girls walk up to the factory gate and get jobs.'],
+  ['miBar','Underwake','blue','fish','spirit','The ferries come in two at a time, keel to keel. The first mate, a competent young man with gills, serves on both.']
 ]
 export const lands=Object.fromEntries(stock.map(([id,name,need,crop,aspect,story])=>[id,{id,name,need,crop,aspect,story}]))
 export const needs={
-  gold:'gold only',blue:'blue only',both:'both lights',dark:'dark',
+  any:'anywhere',gold:'gold only',blue:'blue only',both:'both lights',dark:'dark',
   dusk:'dark beside blue',sunset:'gold only beside dark',twin:'both lights with another double anywhere',
   edge:'any light on outer rim',sky:'any light on top row',lonely:'gold only in a corner',
   farm:'any light beside a bread or herb landscape',deep:'blue only on bottom row',
@@ -50,6 +55,7 @@ export const original=stock.slice(0,4).map(l=>l[0])
 export function fertile(f,r,i){
   const k=lands[f.tiles[i]]?.need, t=r.tones[i]
   const near=neighbors[i]
+  if(k==='any'||k&&near.includes(f.tiles.indexOf('miStair'))&&f.graze===i)return true
   switch(k){
     case 'gold':return t===1
     case 'blue':return t===2

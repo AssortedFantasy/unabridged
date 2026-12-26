@@ -1,4 +1,4 @@
-import {cells,light,route,names,hues} from './optics.mjs'
+import {cells,light,route,names,hues,neighbors} from './optics.mjs'
 import {lands,original} from './lands.mjs'
 import {title,field,map,crop,year,forecast,preview,labels} from './year.mjs'
 
@@ -25,7 +25,7 @@ export function start(){
     board:Array(9).fill(0),tiles:['','ice','','oat','pot','','pit','',''],
     pop:[0,1,0,1,1,0,1,0,0],names:Array(9).fill(''),ark:1,
     council:[],seats:[],basket:[],shores:[],menu:'map',pick:4,page:0,patterns:[null,null],
-    heard:false,tale:false,crew:'',voyage:null,saved:[]
+    heard:false,tale:false,crew:'',voyage:null,saved:[],graze:-1
   }
 }
 export function tab(add,f,id,label,to,opts={},extra=()=>{}){
@@ -33,7 +33,11 @@ export function tab(add,f,id,label,to,opts={},extra=()=>{}){
     f.menu=to; f.page=0; extra(word)
   })
 }
-export function eligible(c){return Object.hasOwn(lands,c.at)&&!original.includes(c.at)}
+const horseGates={miStair:'appeal',miLodge:'stampPike',miBar:'stampReed',miBank:'stampVeil',miFruit:'stampFig'}
+export function eligible(c){
+  if(horseGates[c.at])return c.done('mirror:'+horseGates[c.at])&&!c.state.flags.mirror?.tue&&!c.state.flags.mirror?.ball
+  return Object.hasOwn(lands,c.at)&&!original.includes(c.at)
+}
 export function enter(c){
   c.f.from=c.at
   c.f.menu=c.f.voyage?'keel':'map'
@@ -80,6 +84,7 @@ export function boardScene(c,sky){
   if(f.menu==='map')return panel+'\n\n'+(!f.year?'The four lands are fertile already. Give them a year. ':
     !f.busy?'Grow three towns in one year to earn a second fork. ':'')+
     '✓ fertile. Numbers show families now → next year. Three in a fertile pane make a town.'+
+    (f.tiles.includes('miStair')?'\nChoose a pane beside the Pasture. Gown can make one neighbouring land fertile in any light.':'')+
     (sky.drift.length?'\nMigration   '+sky.drift.join(' · '):'')+
     (f.year&&!f.album.some(id=>!original.includes(id))?'\nWear the handglass in the Glass Marches or on the old survey roads to collect new landscapes.':'')
   if(f.menu==='pane')return panel+'\n\n'+cells[i]+' · '+(id?lands[id].name+' · '+crop(c,id):'Open sea')+
@@ -138,6 +143,13 @@ function paneActions(c,add,sky){
     })
   }
   tab(add,f,'plates','Change the landscape','plates',{hint:'Fit a plate from the drawer or trade places with another pane.'})
+  if(current(f)&&neighbors[i].includes(f.tiles.indexOf('miStair'))){
+    const remove=f.graze===i
+    add('graze',remove?'Lead Gown home':'Put Gown to grass here',{hours:0,hint:'One pane beside the Pasture can flower in any light.'},()=>{
+      f.graze=remove?-1:i
+      c.log(remove?'You lead the mare home by the forelock.':'A hoof comes down on the marsh. Up between the spatter of black mud come a thousand points of green.')
+    })
+  }
   if(f.pop[i]<3)add('land','Ferry a family here',{hours:0,disabled:!f.ark?'Take a family aboard elsewhere.':''},()=>{
     f.pop[i]++;f.ark--
     c.log('First off the ark is the brindled cow. Then the cow’s people.')
@@ -157,11 +169,12 @@ function plans(c,add){
     if(plan)tab(add,f,'recall'+j,'Recall '+plan.name,'map',{hint:route(light(plan.board))},()=>{
       f.tiles=plan.tiles.slice()
       f.board=plan.board.slice()
+      f.graze=plan.graze??-1
       c.log('The nine skies and their nine reflections fall into place.')
     })
     tab(add,f,'save'+j,plan?'Overwrite '+plan.name:'Draw plan '+(j+1),'map',
       {input:{label:'Name the plan',limit:18,initial:'Map '+(j+1)}},word=>{
-        f.patterns[j]={name:word||'Map '+(j+1),tiles:f.tiles.slice(),board:f.board.slice()}
+        f.patterns[j]={name:word||'Map '+(j+1),tiles:f.tiles.slice(),board:f.board.slice(),graze:f.graze}
         c.log('Ida’s old tracing paper takes the print perfectly.')
       })
   }

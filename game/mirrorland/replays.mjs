@@ -8,7 +8,13 @@ const rescue=[
   r('launchot row7 row8 hold hold die row5 row4 dock')
 ]
 const wear='wear:mirrorlandLens'
+const m=s=>s.split(' ').map(k=>'mirror:'+k)
 export const tests=[
+  {name:'Two horses under two suns',steps:[league,wear,r('out @glass @miStair'),m('look cover oath honest'),r('@miBank'),
+    m('mint writsaddle head tail strike under strike edge strike writwages strike tail edge strike head strike head head strike drawer'),
+    r('@miStair'),m('stable rideOt'),...'222213144003'.split('').map(n=>'mirror:stride'+n),m('appeal mare wish pleapair yard'),
+    r('focus !wear:mirrorGown'),m('expressPike collectPost expressReed sendGlass expressPike'),r('focus focus pick5 plates fitmiStair back pick1 turn1 back pick4 graze back year')],
+    check:c=>c.done('mirror:stampPike')&&c.f.album.includes('miLodge')&&c.f.council.includes('pot')},
   {name:'Nine towns under plain glass',steps:[league,wear,r('year year out @glass @red @fell focus @woods @fen focus @woods @fell @sky @clock @veil focus @clock @sky @high @pass focus @mine focus focus'),
     r('pick0 plates fitfell land back pick2 plates fitfen land back pick8 plates fitveil land back pick5 plates fitpass land back pick7 plates fitmine land back year year')],
     check:c=>c.f.council.length===9&&c.has('mirrorlandCoat')},

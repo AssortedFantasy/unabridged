@@ -26,6 +26,8 @@ Equip the handglass and visit places on [the old survey roads](atlas.md) and aro
 
 For a shortcut, grow a town under blue light on a landscape you caught. You can cross to the original location from inside your mirror. The surveyor’s chain or [Friday’s bell](mirror.md) lets you use a town road even without blue light. You can always get back in from the burnisher’s shed.
 
+At [Veil House](mirror.md) your towns can ferry a penny and shelter a horse on the water road. Two finished accounts there give you an extra free turn and a way to skip two hammer blows each dive. The Arrow with two points also grants that extra turn, and Friday’s bell also lets you skip the blows. The Seal of the royal bedchamber can give the cutter a fourth berth.
+
 ## Spoilers
 
 ### Light
@@ -46,3 +48,7 @@ After all four rescues, depose Nall. The permanent ruling lets you copy equipped
 - Nall copies two pieces, at most one point per trait on each.
 - Ida copies one piece, at most three points per trait.
 - The families copy two pieces at two points per trait. Hear their petition and end a year with a whirlpool before deciding. Their copies work while you have at least one town.
+
+### Gown
+
+After a verdict on the mare in the wood, equip your handglass on the Antler Stair while playing as yourself outside the ball. Take the Pasture. Put it beside a difficult landscape, choose the difficult pane and put Gown to grass. That pane stays fertile as long as it has a landscape and the Pasture is next to it. Each letter delivered for Gown’s post opens another landscape at the **sending** house.
