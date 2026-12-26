@@ -29,3 +29,14 @@ tests.push(
     'hungerpit:land','hungerpit:middle','hungerpit:ride','hungerpit:run'
   ],check:c=>c.done('hunger:line')&&c.done('hunger:chair')&&c.f.reunion==='half'&&c.f.r.shell===2},
 )
+const nursery=[...run,'wing','land','nurse','wear:hungerpitSail','pool0',
+  'lure0',0,1,0,'lure0',0,'lure1',0,'lure2',1,'lure0',1,'soup',0,1,'lure0',2,'lure1',2,0,'keepCalf','land']
+const winter=[...nursery,'rest','nurse','pool1',0,'lure1',0,'lure2',0,'lure0',0,'lure1',0,2,'lure0',0,'soup',1,2,1,'lure1',1,'dig',0,'wildCalf','land']
+const pound=[...winter,'rest','nurse','pool2','lure2',0,'lure1',1,0,1,'lure1',2,'lure0',0,'lure2',0,1,'lure0',1,0,'lure1',2,'soup',0,'wildCalf','land']
+tests.push(
+  {name:'The mouth in the deep',steps:trek(...pound,'alone','guide3'),
+    check:c=>c.f.guideRay===3&&c.f.reef===8&&c.f.nursery===3&&c.done('hungerpit:freeSong')&&c.has('hungerpitConch')},
+  {name:'Willow ray',steps:trek(...run,'wing','land','nurse','pool0','lure0',0,'lure0',1,'lure0',2,'soup',1,
+    'lure0',0,'lure0',0,'lure0',0,'soup',1,2,'lure2',2,'lure0',1,'lure0',1,'keepCalf','land','herder',0,0,0),
+    check:c=>c.f.r.escort===0&&c.f.wards[0]==='Minnow'}
+)

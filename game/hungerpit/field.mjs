@@ -46,7 +46,8 @@ function beats(r,hit,notes){
   r.herd-=kills
   r.shell+=kills
   if(kills)fed.push(kills+' stoat kills ('+kills+' shells)')
-  if(wild){
+  if(wild&&r.escort===1)fed.push('the iron ray lets hungry stoats sleep under its fins')
+  else if(wild){
     hit(3*wild+1)
     starved.push(wild+' stoats turn on you and jump')
     r.cats=kills
@@ -54,7 +55,8 @@ function beats(r,hit,notes){
   const eaten=Math.min(r.grass,r.herd),lost=r.herd-eaten
   r.grass-=eaten
   r.herd=eaten
-  if(lost){
+  if(lost&&r.escort===0){r.shell+=lost;fed.push('the willow ray gathers '+lost+' fallen shells')}
+  else if(lost){
     gain(r,'root',-lost)
     starved.push(lost+' snails chew through a root apiece and fall')
   }
@@ -153,9 +155,17 @@ export function cross(old,lane,x,bonus=null){
   const k=terrain(old,r.ring)[lane], [label,hint,line,effect]=tiles[k]
   if(bonus)bonus(r,hit,notes)
   effect(r,hit,x)
+  if(r.reef&&r.ring>24&&r.ring%4===0){
+    if(r.reef&1)gain(r,'grass',2)
+    if(r.reef&2)r.shell++
+    if(r.reef&4)gain(r,'belly',2)
+    if(r.reef&8)gain(r,'root',1)
+    notes.push('The wild school comes visiting.')
+  }
   if(r.ring%3===0)beats(r,hit,notes)
   // Hunger at zero on entry to the night is a separate hit.
   const meal=r.guest==='pip'?2:1
+  if(r.belly<meal&&r.escort===2&&r.gold){r.gold--;gain(r,'belly',4);notes.push('Your coal ray cracks an amber cake. Four fullness.')}
   if(r.belly<meal){
     r.belly=0
     r.bites++
@@ -167,5 +177,3 @@ export function cross(old,lane,x,bonus=null){
   const delta=change(old,r)
   return {r,k,hits,line:line+' '+notes.join(' '),damage,label,hint,delta}
 }
-
-

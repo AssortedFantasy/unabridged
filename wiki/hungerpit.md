@@ -44,3 +44,13 @@ At ring 12 race to 24. Each lane’s shoal goes to the fastest boat in it. Ties 
 Weigh in to collect 4–13 coin. The winner gets the press. Tal opens the schools, adding a shell to herding rafts. Oli makes wings you can wear to cross the shaft. Win to choose either or start the kitchen for extra roots and clover on future runs.
 
 Offer nine stars to Goodwife before the finish and weigh in to wake her. You can still win. On this or any later run, finish the press work to reach the deep stream. Lifts appear every six rings and the town every twelve.
+
+### The milk sea
+
+Once Goodwife wakes, enter a nursery after weighing in or join the pilots directly from the Shears. Take a calf through twelve rings. The calf eats from the lane you **leave**. Holding your lane skips the meal, moves lift one step towards three and breaks the tune. A lure forces one meal, even if you hold still.
+
+- Reeds raise lift and give two clover. Shellfish lower lift and give one shell. Flies hold lift steady and give two fullness.
+- Three different meals in a row make a song. Restore two roots and one strand. Songs can overlap. Three identical meals bring a bonus.
+- Keep lift within 1–5. If you go outside the range, lose one of three strands and reset lift to three. The calf returns to the wild if all three break. Reach town with eight meals and at least one strand.
+- Your most frequent food decides the adult, with ties favouring reeds then shellfish. A three-way tie produces a reef choir. At the rim, choose one companion to guide future falls. Reeds protect roots from hungry snails, shellfish keep hungry stoats tame, flies turn amber into emergency food and the choir enables two-lane moves and singing in place of a lure. Releasing a calf instead gives a gift every fourth ring below 24, once per breed.
+- Raising one calf opens the winter route, two open the pound. Winter steals a lift every supper unless you feed flies that ring. The pound breaks a strand every supper without a song. Finish with four or more songs and choose a home for the calf to win the trumpet.

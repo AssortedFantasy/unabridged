@@ -1,5 +1,6 @@
 // A run belongs to one pasture. Rivals try to outbid the previous leader,
 // move around the same visible course and can benefit from player help.
+import {poolChoices} from './brood.mjs'
 import {lanes,gain} from './field.mjs'
 
 const names=['You','Tal','Oli']
@@ -63,6 +64,8 @@ const rules='Catch the live stars that rise each ring. Each shoal goes to the fa
 export function raceScene(c){
   const f=c.f,r=f.r
   if(r.ring===12)return (f.reunion==='son'?'Pip’s great-grandson has been given the key to the dairy. ':r.cow?'Half the quay is shouting Lark’s name. A man up a ladder, tears standing in his beard, is trying to milk her over the rail. ':f.dairy?'Lark and Pip stand in the open door of the dairy. ':'Pip has set out his old bucket at the quay. ')+'The race starts below the town. Twelve rings to catch the wild stars. You can rest here.'
+  if(r.nurseryBoat&&r.ring===24)return 'The pilots have tied the young rays to their wrists with three-stranded cords. Each one has a place to take them. You can rest here.'
+  if(r.pending)return r.child+' has come of age. Reeds '+r.rise+', shellfish '+r.sink+', flies '+r.level+', songs '+r.songs+'. Choose a home before leaving or let the nursery keep this calf.'
   if(r.ring===24)return 'Catch · you '+r.stars+' / Tal '+r.red+' / Oli '+r.blue+'. Goodwife ate '+r.share+' of nine. '+(r.judged?'The press has fallen silent.':'Weigh in before you leave to claim a result.')
   return 'New country. The town has kept up with you. A row of children line the edge, waving long white socks.'
 }
@@ -144,7 +147,8 @@ export function shore(c,add){
       ['cake','Bake star cakes','Three cakes. Future runs start the race with two extra roots and three clover.']
     ])add(id,label,{hint},()=>press(c,id))
   }else if(f.awake){
-    add('beyond','Pioneer the deep stream',{hint:'Endless fall. Lift every six rings. Meet the town every twelve.'},()=>{
+    poolChoices(c,add)
+    if(!r.pending)add('beyond','Pioneer the deep stream',{hint:'Endless fall. Lift every six rings. Meet the town every twelve.'},()=>{
       r.race=false
       c.move('hungerpitFall')
       c.log('Goodwife parts her lips to let you through. Down there the stars are thick as hedges.')

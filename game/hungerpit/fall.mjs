@@ -1,4 +1,5 @@
 import {lanes,terrain,tileName,skill,stock,gain,cross} from './field.mjs'
+import {calfInfo,nursingStep,broodJobs,settle,explain} from './brood.mjs'
 import {finish,wireJob,reachTown,townTalk,lineStatus} from './family.mjs'
 import {raceScene,raceOptions,raceStep,raceInfo,shore} from './race.mjs'
 
@@ -15,7 +16,7 @@ export function abandon(c){
 }
 export function cash(c){
   const f=c.f,r=f.r
-  if(r.chair&&r.ring===12){
+  if(r.chair&&r.ring===12||r.nurseryBoat&&r.ring===24){
     if(r.reserve)f.supply=r.reserve
     f.r=null
     c.move(lip)
@@ -43,7 +44,7 @@ export function cash(c){
 }
 function option(c,l){
   const r=c.f.r,x=skill(c)
-  return cross(r,l,x,r.race?raceStep(r,l):null)
+  return cross(r,l,x,r.race?raceStep(r,l):r.nurse?nursingStep(r,l):null)
 }
 function summary(c,p){
   const a=[p.delta]
@@ -76,6 +77,7 @@ function advance(c,l){
     c.log('The finish bell rings in your ears. You have fallen so fast that the sea of flags is still catching up.')
   }else if(r.ring%12===0&&r.ring>24){
     c.move(back)
+    settle(c)
     c.log('Goodwife catches you in a mouthful of broken trees. Her passengers haul you out.')
   }else if(r.ring===9)c.log('Above you the smoke stands perfectly still. A way up! Ride it now or fall on to the moving town at twelve.')
   else if(r.ring===6&&l===1&&!r.found)c.log('You have one ring to bring Lark aboard. Keep two clover for every supper.')
@@ -83,7 +85,7 @@ function advance(c,l){
 function returnOptions(c,add){
   const r=c.f.r
   if(c.at===back||r.ring===9||r.ring>24&&r.ring%6===0)
-    add('land','Ride the kiln wind home',{hint:r.chair&&r.ring===12?'Return the borrowed pasture. No cargo.':'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
+    add('land','Ride the kiln wind home',{hint:(r.chair&&r.ring===12||r.nurseryBoat&&r.ring===24)?'Return the borrowed pasture. No cargo.':'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
   add('cut','Cut loose to the rim',{hours:0,hint:'Lose this cargo and release Lark. Leave the pasture behind for a later fall.'},()=>{
     abandon(c);c.move(lip)
     c.log('You wrench the buckle across your chest. The little linen mushroom in your collar opens with a crack.')
@@ -102,7 +104,7 @@ export function scene(c){
       r.task?'Work done · '+r.task.replace(/[.?]$/,'')+'.':'One job before steering. Time spent here causes drift, even rest.',
       ahead
     ].join(' '),
-    lineStatus(c),
+    calfInfo(r),lineStatus(c),
     d&&d.at>=r.ring?'Castaway pasture at '+d.at+' · '+lanes[d.lane]+'.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -143,6 +145,7 @@ function work(c,add){
     else {gain(r,'belly',4);gain(r,'root',2)}
     r.reserve=''
   })
+  broodJobs(c,job)
   wireJob(c,job)
   if(r.race)raceOptions(c,add,job)
 }
@@ -157,10 +160,11 @@ export function actions(c,add){
   for(let l=0;l<3;l++){
     const p=option(c,l)
     const skip=Math.abs(l-r.lane)>1
-    if(skip&&!c.wears('hungerpitSail')&&!r.sprint)continue
-    add('lane'+l,lanes[l]+' · '+p.label,{group:'Steer to ring '+p.r.ring,hint:summary(c,p)+'. '+p.hint+'.'+(r.race?' '+p.r.report:'')},()=>advance(c,l))
+    if(skip&&!c.wears('hungerpitSail')&&!r.sprint&&r.escort!==3)continue
+    add('lane'+l,lanes[l]+' · '+p.label,{group:'Steer to ring '+p.r.ring,hint:summary(c,p)+'. '+p.hint+'.'+(r.race||r.nurse?' '+p.r.report:'')},()=>advance(c,l))
   }
   work(c,add)
+  if(r.nurse)explain(c,add)
   returnOptions(c,add)
   add('rules','Read the shepherd’s sleeve',{hours:0},()=>{
     c.log('You may work once before steering. Stay or shift one lane. Steering previews include the whole next ring. Fullness falls by one each ring. If already empty, take 8 damage. No roots means death, whatever your armour.\n\nEvery third ring, after landing and before hunger, Lark takes two clover to give milk. Each stoat eats a snail and leaves a shell or bites and jumps. Each snail left needs one clover or takes a root as it falls. Two fed hatch another, four hatch two. Finally clover grows by two, plus two per stoat kill. Maximum ten clover, six snails, three stoats.')

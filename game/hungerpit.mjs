@@ -2,6 +2,7 @@
 // :town meets Pip, :eye wakes Goodwife, :victor wins, :lamp / :wing /
 // :kitchen open civic services. Only r is expedition-local.
 // huntSinew, huntMilk and feastLunch are optional imports.
+import {podState,guides,guideText} from './hungerpit/brood.mjs'
 import {family,cast,homeTalk,lineStatus} from './hungerpit/family.mjs'
 import {lanes} from './hungerpit/field.mjs'
 import {lip,fall,back,actions,scene,after,abandon} from './hungerpit/fall.mjs'
@@ -12,6 +13,7 @@ const places={
   [back]:{name:'The town on Goodwife',links:[],desc:'The ground swells and flattens. Houses take in their washing as they crest each hill. On the highest point in town, a wooden screw press with room for a hundred men on the beam.'}
 }
 const items={
+  hungerpitConch:{name:'The pound’s trumpet',desc:'The old nurserymen would as soon cut off a hand as blow it. At the Rill basket line it makes a gentler sound.',tags:'shell horn instrument',slot:'hand',traits:{spirit:2,heart:1,sail:2},value:42},
   hungerpitAmber:{name:'Bee amber',desc:'A cold hard lump of light. Sell at the Shears or burn under a runner’s kettle.',tags:'amber resin fuel yellow gem',value:3},
   hungerpitPearl:{name:'Snail pearl',desc:'A hard white grain that spoils a perfectly good snail pie. Prized for whistling at the Shears.',tags:'gem pearl shell white',value:5},
   hungerpitHorn:{name:'Plated shell',desc:'Flexible as stiff leather. Grows on grazing snails.',tags:'shell material armor',value:4},
@@ -20,11 +22,11 @@ const items={
   hungerpitCake:{name:'Star cake',desc:'Eat for 7 health or pack one at the Shears. Best held by the little bones.',tags:'food ration fish',value:6},
   hungerpitCoat:{name:'Shepherd’s scales',desc:'Rows of thin white shell stitched to a thick felt smock. The sleeves carry the rules of survival.',tags:'cloth armor shell',slot:'body',traits:{wild:1,guard:2,fire:1},value:19},
 }
-const init=()=>({...family(),r:null,record:0,falls:0,returns:0,drift:null,supply:'',whistle:false,
+const init=()=>({...family(),...podState(),r:null,record:0,falls:0,returns:0,drift:null,supply:'',whistle:false,
   home:false,pip:false,city:false,dairy:false,runs:0,wins:0,school:false,wing:false,pantry:false,awake:false})
 function rim(c,add){
   const f=c.f
-  homeTalk(c,add)
+  homeTalk(c,add);guides(c,add)
   for(const [rig,label,hint] of [
     ['raft','Push off on a root raft','Six roots, one shell.'],
     ['herder','Lead a snail herd over','Four snails, catch Lark free.'+(f.school?' One shell.':'')],
@@ -68,7 +70,7 @@ export default {
   places,items,init,tests,
   scene(c){
     const f=c.f
-    if(c.at===lip)return (lineStatus(c)+' '+(f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Pip keeps Lark below.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' Stay aboard to reach the town at 12. Zero roots kills you. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')).trim()
+    if(c.at===lip)return (guideText(f)+' '+lineStatus(c)+' '+(f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Pip keeps Lark below.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' Stay aboard to reach the town at 12. Zero roots kills you. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')).trim()
     if(c.at===fall||c.at===back)return scene(c)
   },
   actions(c,add){

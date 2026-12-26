@@ -8,6 +8,7 @@ export function cast(c,rig){
   const f=c.f,r=f.r=begin(c,rig)
   if(rig==='herder'&&f.school)r.shell++
   if(f.home)r.belly=8
+  r.escort=f.guideRay;r.reef=f.reef
   if(f.reunion==='son')r.cats++
   if(c.wears('hungerPulley')){r.root=6;r.shell++}
   if(f.reunion==='half')r.shell++
@@ -105,6 +106,13 @@ export function homeTalk(c,add){
       c.log('You have to let it go down and up twice before you can trust it to carry a single egg. The second time it comes up with a little face on it.')
     })
   }
+  if(f.awake)add('nurse','Join Goodwife’s nursery at ring 24',{hint:'Begin in the deep stream. Borrow a fresh raft. No catch until you sail.'},()=>{
+    const r=cast(c,'raft')
+    r.ring=24;r.chair=true;r.judged=true;r.nurseryBoat=true
+    r.gold=1;r.herd=3;r.shell+=2;r.grass=8;r.cats=Math.max(1,r.cats)
+    c.move('hungerpitBack')
+    c.log('The nursery pilots pull you into their ranks. Goodwife is spawning. A thousand little rays are peeling off her back like leaves.')
+  })
   if(rail||f.chair||f.reunion)add('ride','Ride straight to Goodwife',{hint:'Start in town at 12. A root raft and a fresh reserve if packed.'},()=>{
     const r=cast(c,'raft')
     r.ring=12;r.chair=true
