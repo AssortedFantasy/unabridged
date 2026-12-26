@@ -5,6 +5,7 @@ import {people,boards,surfActions,surfScene,visitorBoard} from './seaside/surf.m
 import {diveActions,hotelActions,hotelScene} from './seaside/hotel.mjs'
 import {startCompany,company,companyScene,visit} from './seaside/company.mjs'
 import {tourInit,deskTour,tourNote,outing} from './seaside/tour.mjs'
+import {awayInit,roadPost,awayNote} from './seaside/away.mjs'
 import {replays} from './seaside/tests.mjs'
 
 function sand(c,add) {
@@ -58,15 +59,16 @@ export default {
     seasideParasol:{name:'Inside-out parasol',tags:'silk cloth waterproof',slot:'offhand',traits:{rain:3,spirit:1},value:16,desc:'A piece of sky with a handle. An excellent way of getting rain back into its cloud.'}
   },
   init:()=>({
-    ...tourInit(),...startCompany(),mate:'',history:false,surf:null,rides:0,ribbon:'',book:[],rode:{},won:{},best:[0,0,0,0,0],cups:[],
-    desk:false,dive:null,long:false,rooms:[],bath:false,bill:false,posters:[]
+    ...awayInit(),...tourInit(),...startCompany(),mate:'',history:false,surf:null,rides:0,ribbon:'',book:[],rode:{},won:{},best:[0,0,0,0,0],cups:[],
+    desk:false,dive:null,long:false,rooms:[],bath:false,bill:false,posters:[],practice:null
   }),
   scene(c){
     const f=c.f
     switch(c.at){
-      case 'seasideDunes':return companyScene(c)+(f.mate==='t'&&f.kept?' Latest miniature · '+f.kept:'')
+      case 'seasideDunes':return companyScene(c)+(f.mate==='t'&&f.kept?' Latest miniature · '+f.kept:'')+
+        (f.souvenir[f.mate]?(f.mate==='c'?' On the menu · ':' On the wall · ')+f.souvenir[f.mate]:'')
       case 'seasideSand':return !f.mate?'Clary Vale, a big woman with a plait the colour of a boiled lobster, sells fritters from a copper pan. Tonio Peat is painting a stormy sea on a piece of canvas in front of a perfectly good real one. Both are looking for someone to ride with.':
-        people[f.mate]+' has the board ready. '+(!f.rides?'Try Little Spoon first. The water remembers the last six moves you finish.':f.rooms.includes(3)?'Two salt people are waving from the windows of the hotel.':'A second pair of you are dancing in the shallows. Take your copy to the hotel.')
+        people[f.mate]+' has the board ready. '+(!f.rides?'Try Little Spoon first. The water remembers the last six moves you finish.':f.trip?'A small voice from the neck of a flask asks how long it is till the next stop.':f.rooms.includes(3)?'Two salt people are waving from the windows of the hotel.':'A second pair of you are dancing in the shallows. Take your copy to the hotel.')
       case 'seasideWave':return surfScene(c)
       case 'seasideRoom':case 'seasideKiss':return hotelScene(c)
     }
@@ -78,14 +80,16 @@ export default {
       case 'seasideSand':return sand(c,add)
       case 'seasideWave':return surfActions(c,add)
       case 'seasideKiss':
-        add('surface','Swim back to Sugar Sand',{group:'Travel'},()=>{c.f.desk=false;c.move('seasideSand');c.log('Water drains from your ears. The beach comes back with a rush.')})
+        add('surface','Swim back to Sugar Sand',{group:'Travel'},()=>{c.f.desk=false;c.f.practice=null;c.move('seasideSand');c.log('Water drains from your ears. The beach comes back with a rush.')})
         deskTour(c,add)
         return hotelActions(c,add)
       case 'seasideRoom':return diveActions(c,add)
     }
   },
   after(c,a,prev){
-    if(c.at===prev.at||!a.id.startsWith('go:')||!c.wears('seasideStove'))return
+    if(c.at===prev.at||!a.id.startsWith('go:'))return
+    if(c.f.postbag)roadPost(c)
+    if(!c.wears('seasideStove'))return
     c.f.cool+=c.hour-prev.hour
     if(c.f.cool>=6){
       c.f.cool%=6
@@ -96,7 +100,7 @@ export default {
   journal(c){
     const f=c.f
     if(!f.mate)return
-    return 'Sugar Sand, off Rimhaven. '+(f.surf?'There is a ride in progress.':!f.rides?'Finish six gestures on Little Spoon.':!f.rooms.includes(0)?'Swim down to the Hotel Kiss with your copy.':!f.rooms.includes(3)?'Bring down the cake and restore the portraits. Ring the bell.':tourNote(c))+(f.cups.length?' Surf titles '+f.cups.length+'/4.':'')
+    return 'Sugar Sand, off Rimhaven. '+(f.surf?'There is a ride in progress.':!f.rides?'Finish six gestures on Little Spoon.':!f.rooms.includes(0)?'Swim down to the Hotel Kiss with your copy.':!f.rooms.includes(3)?'Bring down the cake and restore the portraits. Ring the bell.':tourNote(c))+(f.cups.length?' Surf titles '+f.cups.length+'/4.':'')+awayNote(f)
   },
   needs:['letter'], // cross-replay only
   tests:replays

@@ -13,11 +13,15 @@ Score 2 points the first time you use each gesture, 2 each time you end a beat l
 - Clary can cancel the tilt once, ending the next beat level.
 - With Tonio the competition pushes start with the opposite signs. He can reverse every remaining push once per ride.
 
+**Ask Gaby to call a move** for a free hint. She looks for a way to win from the current position without any more help. If there’s no such line, you can still try a partner move and ask again.
+
 ## Hotel rooms
 
 Swim down from Sugar Sand. There’s no breath timer. Each ribbon makes a salt copy follow your last six gestures. You control the other swimmer. Both move once per beat. Left and Right change the letter, Up goes towards row 1 and Down goes towards row 4. You can share a square. Hitting a wall uses the beat in place.
 
 Read a room’s hint at the front desk to plan your copy’s path. **Change the ribbon** lets you make a fresh one in the bath, transform the current one or recover one of three saved patterns. The first three different patterns save automatically. Return to the desk for a different ribbon at any time. In a room, swim back a beat to undo a mistake. A failed attempt resets just that room.
+
+**Ask the skate for a hint** to see whether your ribbon can work from your current position. If it can, she suggests a move. Otherwise she may recommend a new ribbon. **Make another ribbon for this room** keeps the goal in view at the desk. Ride in the bath and use the return option to try that room again.
 
 Get another beat with a piece of cloth made into a spare air bag, a covered water can from [the Pear Sea](sail.md) or 2 sail. The copy Holds for that beat. The can stays in your pack.
 
@@ -26,6 +30,8 @@ Get another beat with a piece of cloth made into a spare air bag, a covered wate
 Finish one ride with a partner to walk on the dunes with them. You can share an outing and even a winter as friends. Ask for a kiss to start a romance. You can see one person at a time. To part, talk on the dunes and confirm. Complete another ride before reconsidering.
 
 To plan a winter, win a surf title with your companion, finish a commission with them or receive a Sunday picture reply from [the Banks](letter.md). The stove opens after finding the flying cake and the portrait studio opens after restoring the painted guests. You can do both by changing partners at the beach.
+
+After a winter together, leave a note on the dunes. Travel by ordinary roads to three different places outside Sugar Sand. Your companion writes back, and you can return to the dunes with that partner to name a keepsake. Each person will do this once.
 
 - At Clary’s stove each start, lift or stir uses a beat. A pan starts heating immediately. Lifting it prevents further cooking on that beat. Get all three pans off the fire exactly on target. A currant snowball buys two extra beats for one attempt.
 - For Tonio, place the sitters from left to right. At the end you’ll see whose requests you missed. Move someone to the right end or take back your last placement. The inside-out parasol or 3 focus lets you finish with one unhappy sitter.

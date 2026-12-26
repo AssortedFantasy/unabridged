@@ -139,9 +139,33 @@ function diveScene(v){
     '. Beat '+(v.i+1)+' of '+v.s.length+'. Copy now and next · '+words(v.s.slice(v.i))+
     '.\n\nA to D run left to right. 1 is the top row, 4 the bottom. A blocked move stands still. Both of you can share a square.'
 }
+// The concierge searches only the six (occasionally seven) remaining beats,
+// never during a view. A suggested first stroke assumes no further ticket flips.
+const sample=['DLLHHH','LLUUUH','LUUURH','UULURR','LDRHHH','LUURLL','LLUUHH']
+function findStep(v){
+  const misses=new Set()
+  function search(a){
+    if(a.i>=a.s.length)return ''
+    const key=a.i+a.you+a.salt+a.bed+a.flags.join('/')
+    if(misses.has(key))return ''
+    for(const k of Object.keys(strokes)){
+      const {t,win}=resolved(a,k)
+      if(win||search(t))return k
+    }
+    misses.add(key)
+    return ''
+  }
+  return search(v)
+}
 export function diveActions(c,add) {
   const f=c.f,v=f.dive
   if(v) {
+    add('concierge','Ask the skate for a hint',{group:'Ribbon',hours:0,hint:'Checks whether this ribbon can still work. Reveals one swimming move or a useful ribbon.'},()=>{
+      const k=findStep(v)
+      if(k)c.log('The skate writes on the fogged glass with the tip of her wing. “'+strokes[k][0]+' now. The ribbon can do the rest if you swim well.”')
+      else if(v.i&&findStep(fresh(v.n,v.s,v.extra)))c.log('“This ribbon can do it from the beginning. Swim back a beat and ask again.”')
+      else c.log('“There’s no way through on this line.” At the desk, change the ribbon. In the bath try '+words(sample[v.n])+'.')
+    })
     if(c.state.bag.letterSun&&v.i>0&&v.s.slice(v.i).match(/[UDLR]/)){
       const s=v.s.slice(0,v.i)+[...v.s.slice(v.i)].map(reverse).join('')
       add('ticket','Turn the Sunday ticket over',{group:'Ribbon',hours:0,hint:'Reverse each remaining direction here. '+words(s.slice(v.i))},()=>{
@@ -167,6 +191,12 @@ export function diveActions(c,add) {
       f.dive=t
       c.log('The concierge reels in a little breath.')
     })
+    add('retie','Make another ribbon for this room',{hours:0,group:'Ribbon',hint:'Restart the room with a fresh ribbon after a bath ride.'},()=>{
+      f.practice=v.n
+      f.dive=null;f.desk=true
+      c.move('seasideKiss')
+      c.log('The skate pulls a hot bath up to the door. '+room[v.n][3])
+    })
   }
   add('desk','Back to the desk',{hours:0,group:'Ribbon',hint:'Keep the ribbon. Restart this room later.'},()=>{
     c.move('seasideKiss');f.dive=null
@@ -181,7 +211,8 @@ export function hotelScene(c) {
   if(!f.rides)return 'Something like a person is waving through the water. Go back to Sugar Sand and finish one ride so you can bring a copy in here.'
   return (!f.rooms.length?'Take a ribbon through the purse of air. It plays your gestures here as directions. Meet your copy to get inside.':f.trip?'The two of you in the flask are inspecting their rooms.':f.rooms.includes(3)?'In a bowl on the front desk two little people have made themselves quite at home. They are conducting experiments with a fork.':'In the ballroom the two figures draw together. They are a hand’s breadth apart when the dance begins again.')+
     '\n\nRibbon · '+words(f.ribbon)+'. '+(extra(c)?'Extra air gives your copy a seventh beat of Hold.':'For a seventh beat of Hold use a covered water can, 2 sail or a local air bag.')+
-    (f.desk?' Store up to three favourites. Ride Little Spoon in the bath for any six moves.':' Choose a room or change the ribbon at the desk.')
+    (f.desk?' Store up to three favourites. Ride Little Spoon in the bath for any six moves.':' Choose a room or change the ribbon at the desk.')+
+    (f.desk&&f.practice!=null?'\n\n'+room[f.practice][0]+' · You '+room[f.practice][1]+' · copy '+room[f.practice][2]+'. '+room[f.practice][3]:'')
 }
 export function hotelActions(c,add) {
   const f=c.f
@@ -201,7 +232,14 @@ export function hotelActions(c,add) {
       const s=fn(f.ribbon)
       if(s!==f.ribbon)add('edit'+k,label,{group:'Alter the current ribbon',hours:0,hint:words(s)},()=>{f.ribbon=s;c.log('Your copy now knows '+words(s)+'.')})
     }
-    add('finish','Keep this ribbon and choose a room',{hours:0},()=>{f.desk=false;c.log('The skate slips your ribbon on like a bracelet.')})
+    if(f.practice!=null)add('retry','Return to '+room[f.practice][0],{hours:0,hint:'Enter with this ribbon.'},()=>{
+      const air=!!extra(c)
+      f.dive=fresh(f.practice,f.ribbon+(air?'H':''),air)
+      f.desk=false;f.practice=null
+      c.move('seasideRoom')
+      c.log('A fresh bubble of air goes up to the ceiling.')
+    })
+    add('finish','Keep this ribbon and choose a room',{hours:0},()=>{f.desk=false;f.practice=null;c.log('The skate slips your ribbon on like a bracelet.')})
     return
   }
   room.forEach(([name,a,b,goal,text],n)=>{

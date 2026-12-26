@@ -19,6 +19,12 @@ const pictureRide=[post('lease sunday coach toSun1 toSun2 sunskiff toSun1 sunWai
   post('coach toSun9 sunred toSun10 toSun11 sunWait sunrace toSun12 sunsnail0 sunEnd'),
   post('coach toSun5 toSun6 toSun7 toSun8 sunbuns toSun7 toSun6 sunshare0 sunEnd pictures mailSun0 mailSun3 mailSun5 sort sail wait out')]
 export const replays=[
+  {name:'three postmarks in a cake',steps:[start,fight(1,'RLHUDU'),path('dunes saya kiss winter choosehome'),
+    {id:'seaside:farewell',answer:'Come see the boats.'},path('backSand @rim @jade @rim @coast @rim @seasideSand dunes reread'),
+    {id:'seaside:returning',answer:'Blue Orr cake'}],check:c=>c.f.souvenir.c==='Blue Orr cake'&&c.f.letters.c.text.includes('Come see the boats.')&&c.done('seaside:homec')},
+  {name:'ask for a different ribbon',steps:[intro,path('room1 concierge retie ride0'),steps('LLUUU'),path('coast retry concierge'),moves('UUDUU')],
+    check:c=>c.has('seasideSponge')&&c.at==='seasideKiss'},
+  {name:'Gaby calls the first beat',steps:[start,path('ride1 coach'),steps('RLHUDU')],check:c=>c.done('seaside:cup1')},
   {name:'Sal and Mere travel by poster',steps:[intro,path('surface'),inland,pictureRide,
     post('enter sunday coach toSun1 toSun2 guestpick sunSalt toSun7 toSun8 guestpick guesthop toSun0 guestreturn sunEnd desk out'),
     home,path('bill show0'),steps('RLHUDU'),path('pier'),post('enter beach')],

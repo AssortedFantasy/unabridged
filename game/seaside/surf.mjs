@@ -110,6 +110,29 @@ function calc(r,k) {
 function win(r) {
   return [false,r.pts>=24,r.pts>=23&&r.flat>=3,r.pts>=25&&new Set(r.track).size===5,r.pts>=30&&!r.used][r.kind]
 }
+// Gaby's lesson is opt-in. At most six beats of the same rules the rider
+// sees. A tip only promises a line without *further* catches or reversals
+// of the wave, so it stays valid for either partner and for visiting pairs.
+function lesson(f,r){
+  const start=r.track.length
+  let best=null
+  function look(a){
+    if(a.track.length===6){
+      const ok=a.duo?a.pts>=21&&a.duo.every(i=>a.track.includes(motif(f,i))):win(a)
+      if(ok&&(!best||best.pts<a.pts))best=a
+      return
+    }
+    for(const k of Object.keys(strokes)){
+      const {tip,pts,fail}=calc(a,k)
+      if(fail)continue
+      look({...a,track:a.track+k,tip,pts:a.pts+pts,flat:a.flat+Number(!tip),assist:''})
+    }
+  }
+  look(r)
+  if(!best)return '“No winning line left without help,” Gaby calls. “Try changing the tilt or the wave, or take this one home for practice.”'
+  const k=best.track[start],t=calc(r,k)
+  return '“'+strokes[k][0]+' now. '+(t.back?'The reversal gives you three on top. ':!r.track.includes(k)?'They haven’t seen that one yet. ':'')+'That will leave you '+tilt(t.tip)+'. There’s a way to '+best.pts+' from there.”'
+}
 function launch(c,n,hotel) {
   const f=c.f
   let push=n===4?Array.from({length:6},()=>c.rand(5)-2):shifts[n].slice()
@@ -157,7 +180,7 @@ function land(c,ok) {
   }
   if(r.pts>f.best[n])f.best[n]=r.pts
   if(!win(r)) {
-    c.log(['','The twins beat you. They are identical right down to the tooth that each is missing.','Gaby upends the pot on herself. It was full of rose petals.','The tailors win again. From sheer force of habit one tries to take your inside leg as you pass.','A hundred small hard mouths open and close in polite applause.'][n]+' '+seas[n].split('. ').filter(t=>t.includes('core')||t.includes('points')||t.includes('30')).join('. ')+'.')
+    c.log(['','The twins beat you. They are identical right down to the tooth that each is missing. Try for 24.','Gaby upends the pot on herself. It was full of rose petals. Try for 23 with three level finishes.','The tailors win again. From sheer force of habit one tries to take your inside leg as you pass. Try for 25 with all five gestures.','A hundred small hard mouths open and close in polite applause. Try for 30 without a catch or a turn from your partner.'][n])
     return
   }
   f.won[f.mate]=true
@@ -211,6 +234,9 @@ export function surfActions(c,add) {
     r.track=r.track.padEnd(6,'H')
     c.log('You let the wave bring you in.')
     land(c,true)
+  })
+  if(r.kind)add('coach','Ask Gaby to call a move',{hours:0,group:'Partner',hint:'Reveal one winning step if any remain without more help. No effect on prizes.'},()=>{
+    c.log(lesson(f,r))
   })
   if(r.kind&&r.tip&&!r.flip&&f.festival==='pool')add('pool','Reflect the tilt in the pool',{group:'Partner',hours:0,hint:'Once per ride. Change tilt to '+tilt(-r.tip)+'. Legal at the Oyster Bed.'},()=>{
     r.tip=-r.tip;r.flip=true

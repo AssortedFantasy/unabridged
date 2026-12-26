@@ -2,11 +2,12 @@
 // presumed from a surf ride, a conversation or a gift. Winter is open
 // to friends too. letter:replySummer is a second way to send for winter.
 import {people} from './surf.mjs'
+import {summerPost} from './away.mjs'
 import {kitchen,kitchenScene} from './kitchen.mjs'
 import {sitters,portraitScene} from './portrait.mjs'
 
 export const startCompany=()=>({
-  love:'',talk:'',between:{c:'',t:''},walked:{},winter:{},away:{},promise:{},
+  love:'',talk:'',between:{c:'',t:''},walked:{},winter:{},away:{},
   bake:null,served:[],camera:null,portraits:[],kept:'',cool:0
 })
 const voice = {
@@ -134,6 +135,7 @@ export function company(c,add){
   }
   if(f.between[p]&&!f.winter[p]&&(f.won[p]||(p==='c'?f.served:f.portraits).length||c.done('letter:replySummer')))
     add('winter','Make plans for winter',{group:'Together',hours:0},()=>{f.talk='invitation';c.log('The question has been coming all afternoon.')})
+  summerPost(c,add)
   if(p==='c'&&f.rooms.includes(1))kitchen(c,add)
   if(p==='t'&&f.rooms.includes(2))sitters(c,add)
   walk()
