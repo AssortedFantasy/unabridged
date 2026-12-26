@@ -74,3 +74,5 @@ Ordinary strokes from the starting 5, in order.
 | Ward | 3 1 2 4 5 8 7 |
 
 In the drill use A to pick up at 1 and 2 and return to 5. Collect at 3, fire the boiler, collect at 4, return to 5. You earn 9 coin and a Flood bell for your first rescue, then just the coins.
+
+For the Firkin charter, carry the supporters up to 9 in A. Board the losing side there and take the dray into B at 1. Fire the boiler once. Stop at 5 to drop off the dray before taking A down to 1. Close early to collect the ticket.

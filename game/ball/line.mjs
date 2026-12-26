@@ -155,6 +155,7 @@ export function liftActions(c,add){
     if(f.stops.includes(1)&&f.stops.includes(9)&&(c.done('inn:coach')||f.fares>=5))add('charter','Take the Firkin charter',{hours:3,hint:'Carry three starred loads on time to earn an away ticket.'},()=>open(c,false,true))
     else add('plan','Read the Firkin booking',{hours:0,hint:'Needs 1 and 9, plus five deliveries or a coach trip at the Firkin.'},()=>c.log('The Fox and Firkin want to send their own supporters to the gallery. Get the Mud and Kites landings open and deliver five fares, or run their coach yourself.'))
     for(const i of f.friends)if(i!==f.crew)add('crew'+i,'Hire '+people[i].name,{group:'Crew',hours:0,hint:aid[i]+' Free until replaced.'},()=>{f.crew=i;c.log(aid[i])})
+    if(f.crew>=0)add('solo','Work the lift alone',{group:'Crew',hours:0,hint:'Give your assistant the day off. Rehire them whenever you like.'},()=>{c.log(people[f.crew].name+' takes a paper and two plums and goes to sit by the well.');f.crew=-1})
     for(const [id,label,cost,hint] of [['rack','Extend both cars',{wood:1,rope:1},'+1 capacity each.'],['flue','Rivet a flue',{iron:1},'+4 starting steam.'],['bell','Muffle the bell',{cloth:1},'Two extra bells.']]){
       if(!f[id])add(id,label,{group:'Improvements',cost,hint},()=>{f[id]=true;c.log(label+'. '+hint)})
     }

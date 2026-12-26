@@ -121,6 +121,7 @@ function resolve(c){
     if(s.course===5){
       c.mark('wheels','A door in every village')
       c.give('innSign')
+      c.log('Equip the Sign of the running fox to call '+(s.decision===1?'the travelling kitchen':'a passing bed')+' once a day.')
     }
     if(s.course===6)c.mark('stands','Both ends of the stand')
   }
@@ -227,7 +228,7 @@ export function coachActions(c,add){
   }
 }
 export function coachRest(c,add){
-  if(!c.done('inn:wheels')||c.f.bedDay===c.day)return
+  if(!c.done('inn:wheels')||!c.wears('innSign')||c.f.bedDay===c.day)return
   if(story(c.f,5)===1)add('tablecloth','Spread the travelling kitchen',{group:'Essentials',hours:1,hint:'Once a day, make two loaves.'},()=>{c.f.bedDay=c.day;c.give('bread',2);c.log('A little fire burns without scorching the cloth. You lift the loaves off it with the corners.')})
   else if(c.hp<c.maxHp)add('coachBed','Lie down in the passing coach',{group:'Essentials',hours:2,hint:'Once a day, heal fully.'},()=>{c.f.bedDay=c.day;c.heal(c.maxHp);c.log('You lie down to the clop of feet. When you wake, the coach is just turning back into the same street.')})
 }

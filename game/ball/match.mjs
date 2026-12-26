@@ -19,7 +19,7 @@ export function matchScene(f){
   const g=f.match,s=g.s,p=people[g.id]
   const tag=(x,t,b,k)=>x+' at '+t+' · '+b+' breath'+(k>=0?' · '+names[k]:'')
   return [forms[s.form][0]+' · '+score(g)+' to '+g.goal+'   |   '+tag('You',s.x,s.a,s.f)+'   |   '+tag(g.name||p.name,s.y,s.b,s.g),
-    board(s),g.line, g.learn || !f.played?rules(s):forms[s.form][1],
+    board(s),g.line, g.learn?rules(s):forms[s.form][1],
     g.learn?[s.f,s.g].map(k=>k<0?'':names[k]+' · '+tricks[k]).filter(Boolean).join('   '):'',
     standLine(g),g.help].filter(Boolean).join('\n\n')
 }
@@ -54,6 +54,7 @@ function serve(c,g,reverse=false){
   g.help=''
   g.line=''
   const theirTurn=(g.us+g.them+g.first+(reverse?1:0))%2===1
+  g.baseTricks=g.flourish
   g.reverse=reverse
   const closed=c.pick(['1','4','2','3','6','7','8','9','18','29','36','47','19','28','37','46'])
   const form=g.form
@@ -73,7 +74,7 @@ export function start(c,id,kind,form,goal=2,partner=-1){
   const f=c.f,p=people[id]
   const g=f.match={id,kind,us:0,them:0,first:c.rand(2),form,goal,partner,
     wind:kind!=='cup'&&(f.wind||c.trait('speed')>0||c.state.bag.knStep>0),depth:kind==='cup'?Math.min(4,p.depth+1):p.depth,
-    longest:0,aces:0,traps:0,flourish:0}
+    longest:0,aces:0,traps:0,flourish:0,learn:!f.played}
   if(kind!=='cup')f.wind=false
   if(kind==='exam')g.name=students[f.pupil].name
   c.log((g.name?g.name+' takes the other end.':p.intro)+' '+forms[g.form][0]+'. First to '+goal+'.'+(g.wind?' You start each point with 4 breath.':''))
@@ -97,6 +98,7 @@ export function matchActions(c,add,finish){
   if(!g.let||g.extraLet)add('let','Change the serve',{group,hours:0,hint:'Replay this point with the opposite server and fresh shutters. '+((g.let?0:1)+(g.extraLet?1:0))+' left. Spent shouts stay spent.'},()=>{
     if(g.let)g.extraLet=false
     g.let=true
+    g.flourish=g.baseTricks??g.flourish
     c.log('A white handkerchief drops. They change ends and move the stalls.')
     serve(c,g,!g.reverse)
   })

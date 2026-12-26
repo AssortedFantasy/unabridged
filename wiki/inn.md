@@ -94,7 +94,7 @@ For the first run, seat Nettle, Oates and Linnet. Pour milk and trot. Pour apple
 | Wrong birthday | Rosamund or Reed | Houses pay 4 | Start with 1 extra beat |
 | Third oar | Warril or Petrich | One free double rinse | Gallop for 1 steam |
 
-Finish two of those roads to move the whole inn. A travelling kitchen makes two loaves in an hour once daily. Permanent beds restore full health in two hours once daily. On the away end route, towing unlocks an extra shout in Firkin matches. Playing on the road gives a second change of serve instead.
+Finish two of those roads to move the whole inn. Equip the Sign of the running fox to call the service you chose. A travelling kitchen makes two loaves in an hour once daily. Permanent beds restore full health in two hours once daily. On the away end route, towing unlocks an extra shout in Firkin matches. Playing on the road gives a second change of serve instead.
 
 Beat three different houses to challenge the Last House for reins with speed and wild. The Half Moon’s favour stirs the first occupied mug once for free. The White Rabbit supplies 3 steam, the Miner’s Wife repairs 2 frame, the House at Sea sets the first occupied mug below 4 to heat 4 and the Last House gives an extra beat.
 
