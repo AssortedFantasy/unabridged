@@ -5,6 +5,7 @@ import {cast,props,rooms,name,gait,run,play,clears,good,perfect,status} from './
 import {acts,crib} from './playhouse/acts.mjs'
 import {business,wings} from './playhouse/business.mjs'
 import {waterInit,waterScene,waterActions,down,through} from './playhouse/prompt.mjs'
+import {nightInit,nightScene,nightActions,nightDoor} from './playhouse/night.mjs'
 
 const extras = ['Bolt Bed','Bolt Bath','Bolt Bar','Glue every prop','Roll the ship','Reverse all doors']
 const label = i=>i===0?'Let them go':i<=6?'Hold '+cast[i-1]:extras[i-7]
@@ -87,6 +88,7 @@ function rehearse(c,add){
 }
 function lobby(c,add){
   const f=c.f
+  if(f.ship)nightDoor(c,add)
   if(f.done[7])down(c,add)
   acts.forEach((a,i)=>{
     if(i&&!f.done[i-1])return
@@ -104,15 +106,18 @@ export default {
   guide:{at:'free',text:'Catch the royal yacht at the Yacht playhouse. They need a stagehand with a feel for doors.'},
   places:{playhouseShip:{name:'The Yacht playhouse',links:['free'],desc:'An entire ship has been hauled up the fourth stair of Lorn and fitted out as a theatre. A brass plate on the rail reads MAXIMUM PERSONS 6. Someone has added IN A SPEAKING CAPACITY.'}},
   items:{
+    playhouseLens:{name:'Night lens',slot:'head',tags:'glass tool',traits:{sight:2,focus:1},value:13,desc:'Turn it round for the other side of a photograph.'},
+    playhouseAlbum:{name:'Family of fifteen',slot:'charm',tags:'paper art',traits:{heart:2,luck:2,voice:1},value:24,desc:'A little book tied up with the string that held the bear.'},
     playhouseHeel:{name:'Dry shoes',slot:'feet',tags:'leather',traits:{speed:2,rain:3},value:16,desc:'Six people and a ship have worn these home one at a time.'},
     playhouseHook:{name:'Nib of the sea',slot:'tool',tags:'art metal',traits:{lore:2,focus:2,spirit:1},value:24,desc:'Even when held under water you can read what it has written.'},
     playhouseBell:{name:'Prompter’s bell',slot:'offhand',tags:'brass metal art voice',traits:{voice:1,speech:1},value:8,desc:'Ring once to come in over a laugh.'},
     playhousePelt:{name:'Bear’s evening coat',slot:'body',tags:'fur garment',traits:{warmth:4,heart:2,guard:1},value:22,desc:'Pure bear, hand gathered and brushed the right way.'}
   },
-  init:()=>({act:-1,order:[],done:[],top:[],...waterInit()}),
+  init:()=>({act:-1,order:[],done:[],top:[],...waterInit(),...nightInit()}),
   scene(c){
     if(c.at!=='playhouseShip')return
     const f=c.f
+    if(f.night)return nightScene(c)
     if(f.wet)return waterScene(c)
     if(f.act>=0)return stage(c)
     return (f.done[7]?'A small and ominous sound of dripping from the prompt box.':'“My name’s Nella. I built this thing.” The carpenter hands you six strings. “We’ll start you on three. Pull on one to hold a player back by the belt. Go wrong, turn the handle. The audience love to see a farce in reverse.”')+
@@ -120,17 +125,20 @@ export default {
   },
   actions(c,add){
     if(c.at!=='playhouseShip')return
+    if(c.f.night)return nightActions(c,add)
     if(c.f.wet)return waterActions(c,add)
     if(c.f.act>=0)rehearse(c,add)
     else lobby(c,add)
   },
   journal(c){
     const f=c.f
+    if(f.ship&&!f.photos)return 'Take two passengers out for a photograph at the Yacht playhouse in Lorn.'
     if(f.done[7]&&!f.ship)return 'Under the Yacht playhouse in Lorn, six passengers are waiting for you to read their parts.'
     if(f.act>=0)return 'At the Yacht playhouse in Lorn · '+acts[f.act].title+', '+f.order.length+'/'+acts[f.act].len+' beats. Free rewind.'
     if(f.done.length&&f.done.length<8)return 'Return to the Yacht playhouse in Lorn for '+acts[f.done.length].title+'.'
   },
   tests:[
+    {name:'night out',steps:[path,show,'playhouse:wet',through,'playhouse:surface','playhouse:night','playhouse:guest0','playhouse:guest1','playhouse:map',...['04','03','11','10','14','13'].map(x=>'playhouse:walk'+x),'playhouse:photo'],check:c=>c.f.double===1&&c.done('playhouse:photo0')},
     {name:'the seventh person',steps:[path,show,'playhouse:wet',through,'playhouse:surface'],check:c=>c.done('playhouse:afloat')&&c.has('playhouseHook')},
     {name:'all the laughs',steps:[path,show],check:c=>c.done('playhouse:roar')&&c.has('playhouseBell')&&c.done('playhouse:farce')},
     {name:'misfire',steps:[path,'playhouse:act0','playhouse:cue0','playhouse:cue0','playhouse:ask','playhouse:back','playhouse:cue2','playhouse:cue1','playhouse:bow'],check:c=>c.f.done[0]&&!c.f.top[0]}

@@ -40,3 +40,9 @@ Finish scene eight and open the prompt box. You can do the six pages in any orde
 Read a page to unlock its subject’s new verb on every page. They can use either their old or new verb in a reading. Change your answers through **Talk to the company**. Satisfy the margin as well to gain ink once and a star. Nella supplies a seventh move after three extra laughs, a rope, a wagon ticket or a resident company at Copper Delve.
 
 Nella can show you a line at a time from the start of a star reading. For the ship, get Dan to invite the bear, have Fee abandon the bear, use the bear to scare Peal, then have Peal absolve the ship. All seven stars give you the Nib of the sea for Lore, Focus and Spirit. Bringing up the ship earns Dry shoes for speed and rain.
+
+### A night off
+
+Once the ship is up, give the company a night off. Invite two people and walk them through Lorn in any order. Each has one fixed wish and a second set by your answers in the prompt box. Arrive **alone** at both kinds of street, then meet anywhere within eight shared steps. Reaching a street where the other person already stands won’t satisfy a wish. The photographer can point out a route and you can undo freely. Only taking a picture costs time.
+
+Finish at the suggested place for a second exposure, an extra story and an ink. You get 3 coin per new pair, a Night lens for three pairs and Family of fifteen for the complete album. All fifteen second exposures together pay three gems. Look through the album to reread pictures.
