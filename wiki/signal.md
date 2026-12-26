@@ -33,6 +33,12 @@ Lightning roots also come from [kite flying](kite.md) and the kiln at Blush. Wir
 
 The Golden alphabet from [The Little Gull](press.md) copies a firing order without spending a beat.
 
+After one rescue, look under the ferry at Orr Ferry for [The Inshore Stars](orbit.md). On the barge, go down to the ballast room. Recovering two seas gives a Spirit level. Return to Sleet Four to send separate commands to a pair of heads. Cycle **Split** to choose A, B or both. Lowercase directions move A alone. The numbers 1, 2, 3 and 4 move B alone north, east, south and west. Solo commands bypass B’s usual rule and cancel any delayed command.
+
+## The ninth line
+
+Rescue the voice at Sleet Four or bring the Spirit level after two rescues. Step into the photograph and move each part of the picture between three different times. Try actions when new things line up. Changes to the picture stay put when you shift the scenery. Read the darkroom notebook for remaining combinations. Even after you choose what to send, you can come back for missed discoveries.
+
 ## Spoilers
 
 Start with the bouncing ball. Fit a pair at 1. Then try the string being pulled through teeth. Fit pairs at 5 and 2. A minus below means invert for that plate, then switch back for positive ones.
@@ -70,3 +76,17 @@ Connect Nina and Mother before opening any exit for worker control and 12 coin. 
 | Cage | Nina, Jim and Sal each to Aubrey | Lift to the Windward Steps |
 | Stairs | Jim to Sal and to Mother | Stair to the Lettered Coast |
 | Chair | Sal to Mother, Aubrey to Mother | Mother’s key |
+
+### The photograph
+
+To stop the shot, combine Fire and Pear tree for soot. Use Lake and Lens to silver the glass. Pick Lens and Gun to reflect the beam. Alternatively, get the rope from Bell and Airship and take the slate from Children and Airship. Use Lake and Airship to rescue the pilot, then Lens and Airship to get the bearing. Bind the gun with Pear tree and Gun. Ven’s pilot brings a rope and the trial or safe house on the Lettered Coast supplies the bearing.
+
+For a third way out call the roll with Children and Bell. Use Bell and Moon to learn the boy’s name. Photograph Children with Lens and the silvered glass or a travelling cinema, then show the boy with Children and Moon. Put Children, Bell and Gun together and let Ivo act. The exchange can call the roll too.
+
+Choose one permanent use of the light.
+
+- A lamp opens a ward on the ice with full healing and three herbs each day.
+- A class portrait earns two ink and a gem a day on the street.
+- Get a pear from Pear tree and Moon. With a pilot, weave baskets under Lake, Pear tree and Airship. Send the airship to open rides to the Blue Stair and Ninth Borough.
+
+After stopping the shot, mix Lake, Lens and Moon to open a route from the street to Orr Ferry. If you helped the whales, a lake also reflects the moon even with something else in the sky.

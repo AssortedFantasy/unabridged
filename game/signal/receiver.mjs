@@ -97,7 +97,7 @@ export function controls(c,add){
     for(const id of available(f)){
       const x=calls[id],heard=f.heard.includes(id),done=f.saved.includes(id)
       add('line'+id,heard?x.name+(done?' · '+x.person:' · tuned'):x.ear,{hours:0,group,hint:done?'Shortest tape '+f.best[id]+(f.outtakes.includes(id)?'. Outtake saved.':'. Outtake missing.'):heard?'Rehearse a sweep.':x.plates.length+' plates'},()=>{
-        f.line=id;f.shape=0;f.pol=1;f.plates=[];f.tape=f.best[id]||''
+        f.line=id;f.shape=0;f.pol=1;f.plates=[];f.tape=f.best[id]||'';f.split=0
         c.log(heard?'The line is still there.':x.ear+'. You hold your breath to hear it.')
       })
     }

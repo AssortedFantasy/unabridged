@@ -22,7 +22,16 @@ const clips=(...ids)=>ids.map(k=>a('clip'+k))
 const booth=[first,lock('film'),sweep('film'),ride('film'),'go:pass','go:ruin','go:glass',a('visitfilm')]
 const sand=[first,ride('post'),'go:pass','go:ruin','go:court','go:still','go:ink',a('visitprint'),a('walk'),a('sanddrag'),a('sandLaundry')]
 const phone=[full,ride('tank','box'),'go:sky','go:clock','go:brass',a('visitphone')]
+const local=s=>s.split(' ').map(a)
+const flash=[full,local('enter expose0 expose1 expose2 slide22 expose3 slide12 expose5 slide01 expose4 slide02 slide11 expose8')]
+const crossover=[first,'go:frost','go:high','go:pass','go:market','go:quay',
+  ...'saucer open hold glass0 phase pourN pourE pourS decant glass1 pourN pourW decant deck out'.split(' ').map(x=>'orbit:'+x),
+  'go:market','go:pass','go:high','go:frost','go:signalHut']
 export const tests=[
+  {name:'Arrest the beam',steps:[flash,local('slide21 expose12 replysafe ward')],check:c=>c.has('herb',3)&&c.done('signal:lamp')},
+  {name:'Through the middle row',steps:[flash,local('slide00 expose9 expose10 slide10 slide21 expose13 replyimage trade')],check:c=>c.has('signalPear')&&c.done('signal:photograph')},
+  {name:'Baskets and moon',steps:[flash,local('slide20 expose6 expose7 slide12 expose14 slide21 expose11 slide11 slide22 expose15 replyride moon')],check:c=>c.at==='quay'&&c.has('signalWicker')},
+  {name:'Between cups into the picture',steps:[crossover,local('linepost clear cmdS cmdS split cmdS split split cmdE air enter ven expose1 slide11 expose7 slide12 slide21 expose11 replysafe')],check:c=>c.at==='signalTown'&&c.done('orbit:mouths')&&c.done('signal:stay')},
   {name:'Ice family',steps:[first,lock('crater'),sweep('crater'),ride('crater','pool'),'wear:signalRadio',a('visitice'),a('sound'),a('earA1'),a('earG1'),a('earA7'),a('earG7'),dig,dig,a('kin'),a('free'),a('whale')],check:c=>c.at==='sky'&&c.done('signal:family')&&c.trait('sail')>0},
   {name:'Court',steps:[sand,a('sanddrag'),a('sandFoundry'),a('sandseal'),a('sandCourt'),a('depose'),a('pension')],check:c=>c.has('ink',2)},
   {name:'Sanctuary',steps:[sand,a('sandFoundry'),a('sandCourt'),a('shelter'),a('pension')],check:c=>c.done('signal:house')},

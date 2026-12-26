@@ -42,8 +42,11 @@ export function run(b,tape,laps=b.laps){
     for(const ch of tape){
       open=on('+')
       heads=heads.map((pos,i)=>{
+        const soloB='1234'.indexOf(ch)
         let cmd=ch
-        if(i){
+        if(soloB>=0)cmd=i?'NESW'[soloB]:'P'
+        else if(ch===ch.toLowerCase())cmd=i?'P':ch.toUpperCase()
+        else if(i){
           if(b.second==='mirror')cmd=({E:'W',W:'E'})[ch]||ch
           if(b.second==='late')cmd=previous
           if(b.second==='turn')cmd=({N:'E',E:'S',S:'W',W:'N'})[ch]||ch
@@ -51,7 +54,7 @@ export function run(b,tape,laps=b.laps){
         const next=move(pos,cmd),push=arrows[b.grid[next[1]][next[0]]]
         return push?move(next,push):next
       })
-      previous=ch
+      previous=vectors[ch]?ch:'P'
       n++
       path.push(heads.map(position).join('/'))
       if(found.size===b.count&&on('H')){
@@ -73,6 +76,7 @@ export function sweepScene(f,d){
   let lines=[d.name+' · '+d.job,b.map,b.key+'. # blocks. '+b.rule,
     'Collect every * then end a beat on H with either head. Optional o must come before home. The same tape runs up to '+(b.laps+Number(f.boost))+' times.',
     'Tape '+(t||'empty')+' ('+t.length+'/'+b.limit+') · '+forecast(b,t,b.laps+Number(f.boost))]
+  if(b.starts.length>1&&f.split)lines.push('Split beam · '+(f.split===1?'A alone in lowercase.':'B alone with 1 north, 2 east, 3 south, 4 west.')+' Solo beats bypass B’s usual rule and clear any delayed order.')
   if(t){
     const routes=[]
     for(let i=0;i<p.path.length;i+=t.length)routes.push((1+i/t.length)+' · '+p.path.slice(i,i+t.length).join(' '))
@@ -85,8 +89,9 @@ export function sweepActions(c,add,d,deliver){
   const f=c.f,t=f.tape,b=d.b,laps=b.laps+Number(f.boost)
   const group='Cut the tape'
   if(t.length<b.limit){
-    for(const [letter,label] of Object.entries({N:'North',S:'South',W:'West',E:'East',P:'Pause'})){
-      add('cmd'+letter,label+' · '+(t+letter),{group,hours:0,hint:forecast(b,t+letter,laps)},()=>{
+    for(const [key,label] of Object.entries({N:'North',S:'South',W:'West',E:'East',P:'Pause'})){
+      const letter=key==='P'||b.starts.length<2||!f.split?key:f.split===1?key.toLowerCase():String('NESW'.indexOf(key)+1)
+      add('cmd'+key,label+' · '+(t+letter),{group,hours:0,hint:forecast(b,t+letter,laps)},()=>{
         f.tape+=letter;c.log('The pen marks '+letter+' on the ribbon.')
       })
     }
@@ -96,9 +101,13 @@ export function sweepActions(c,add,d,deliver){
     if(t.length>1)add('clear','Wipe the tape',{group,hours:0},()=>{f.tape='';c.log('A new length runs out.')})
   }
   const group2='Transmission'
-  add('write','Punch a whole tape',{group:group2,hours:0,hint:'Replace with up to '+b.limit+' letters. N S W E move, P pauses.',input:{label:'Tape',initial:t,limit:24}},answer=>{
-    const s=answer.toUpperCase().replace(/\s/g,'')
-    if(!/^[NSWEP]+$/.test(s)||s.length>b.limit)return c.log('The punch balks. Use one to '+b.limit+' letters from N S W E P.')
+  const split=b.starts.length>1&&c.done('orbit:mouths')
+  if(split)add('split',['Split · order A alone','Split · order B alone','Rejoin both heads'][f.split||0],{group:group2,hours:0,hint:'Your Spirit level gives one head its own command. The other holds.'},()=>{
+    f.split=((f.split||0)+1)%3;c.log('Two tiny waves run past each other in the glass.')
+  })
+  add('write','Punch a whole tape',{group:group2,hours:0,hint:'Replace with up to '+b.limit+' letters. N S W E move, P pauses.'+(split?' Lowercase for A alone, 1234 for B alone in NESW order.':''),input:{label:'Tape',initial:t,limit:24}},answer=>{
+    const s=(split?answer:answer.toUpperCase()).replace(/\s/g,'')
+    if(!/^[NSWEPnswe1234]+$/.test(s)||s.length>b.limit)return c.log('The punch balks. Use one to '+b.limit+' letters from N S W E P.')
     f.tape=s;c.log('The head skates to the start of '+s+'.')
   })
   if(f.amp||f.outtakes.includes('pool'))add('boost',f.boost?'Damp the echo':'Add a late echo',{group:group2,hours:0,hint:'Toggle one extra lap.'},()=>{
