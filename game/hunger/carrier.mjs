@@ -171,7 +171,7 @@ export function invitation(c,add){
       c.log(f.cable?'Ora has left a coat over the brake.':'The same turn by the double oak. You find you have been counting your steps, after all these years.')
     })
   }
-  if(c.has('hungerRye')&&c.hp<c.maxHp)add('eatRye','Eat a flood loaf (+6 health)',{hours:0,group:'Essentials',cost:{hungerRye:1}},()=>{
+  if(!f.raid&&!f.bank&&c.has('hungerRye')&&c.hp<c.maxHp)add('eatRye','Eat a flood loaf (+6 health)',{hours:0,group:'Essentials',cost:{hungerRye:1}},()=>{
     c.heal(6);c.log('It tastes slightly of iron. In the palms of your hands you can still feel the wire moving.')
   })
 }

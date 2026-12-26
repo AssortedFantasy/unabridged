@@ -10,7 +10,7 @@ export function cast(c,rig){
   if(f.home)r.belly=8
   r.coal=c.wears('hungerTongs')||c.done('hunger:hearth')
   if(r.coal)c.log('A live coal from Rill. It will save the last roots once this fall.')
-  r.escort=f.guideRay;r.reef=f.reef
+  r.escort=f.guideRay;r.reef=f.reef;r.drove=f.drove
   if(f.reunion==='son')r.cats++
   if(c.wears('hungerPulley')){r.root=6;r.shell++}
   if(f.reunion==='half')r.shell++
@@ -32,7 +32,7 @@ export function lineStatus(c){
   if(f.reunion==='half')return 'The family share the chair. All rafts start with an extra shell.'
   if(r?.guest==='pip')return 'Going up · get Pip through nine rings. Double hunger. At supper he uses a shell for heat or takes a root.'
   if(r?.guest==='gilly')return 'Gilly aboard · get her to 12. She eats a snail each supper or takes four fullness. If short, take 7 damage.'
-  if(f.heard===7)return 'Three voices answered. Bring Pip up from town, take Gilly down from the Shears or try the Rill bells.'
+  if(f.heard===7)return 'Three voices answered. Bring Pip up without Lark, take Gilly down from the Shears or try the Rill bells.'
   if(!f.asked)return f.pip?'Tell Gilly about her son at the rim.':''
   const missing=lanes.filter((_,i)=>!((f.heard|r?.calls)&bit(i)))
   return missing.length?'Call Pip before ring 12 · '+missing.join(', ')+'. One shell or snail each. Bring the calls to town.':'Bring the calls to town at 12.'

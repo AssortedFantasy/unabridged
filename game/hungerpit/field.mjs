@@ -7,7 +7,7 @@ export function gain(r,k,n) { r[k]=Math.max(0,Math.min(ceilings[k]??999,r[k]+n))
 export function begin(c,rig) {
   return {seed:(c.state.seed*937+39+c.f.falls*35173)&65535,ring:0,lane:1,rig,root:rig==='raft'?6:5,belly:6,grass:5,
     herd:rig==='herder'?4:2,cats:rig==='hunter'?1:0,gold:0,shell:rig==='raft'?1:0,
-    cow:false,milk:0,hungry:false,task:'',reserve:'',found:!!(c.f.home||c.f.dairy),
+    cow:false,hungry:false,task:'',reserve:'',found:!!(c.f.home||c.f.dairy),
     // Supplies and achievements on this fall, not on the next.
     kills:0,bites:0,light:false,red:0,blue:0,stars:0,sprint:0,share:0}
 }
@@ -15,7 +15,7 @@ function beats(r,hit,notes){
   const fed=[],starved=[]
   if(r.guest==='gilly'){
     if(r.herd){
-      r.herd--;r.shell++
+      r.herd--;r.shell++;r.kills++
       fed.push('Gilly boils one snail')
     }else{
       if(r.belly<4)hit(7)
@@ -31,7 +31,6 @@ function beats(r,hit,notes){
     if(r.grass>=2){
       r.grass-=2
       r.hungry=false
-      r.milk++
       gain(r,'belly',2)
       fed.push('Lark gives milk (+2 fullness)')
     }else if(r.hungry){
@@ -129,6 +128,10 @@ export function terrain(r,n){
   if(n===6)out[1]=r.found?'pearl':'cow'
   if(n===8)out[1]='hay'
   if(n>12&&n%4===0)out[roll(r.seed,n,3)%3]='spring'
+  if([3,6,8].includes(n)){
+    // A fixed stop sometimes replaced an ordinary tile with its neighbour.
+    for(const i of [0,2])if(out[i]===out[1])out[i]=ordinary[i].find(k=>!out.includes(k))
+  }
   return out
 }
 export const tileName=k=>tiles[k][0]
@@ -175,6 +178,8 @@ export function cross(old,lane,x,bonus=null){
   if(!r.root&&r.coal){r.root=2;r.coal=false;notes.push('The anchoring fire takes hold. Two roots left.')}
   if(r.root===0)notes.push('The last roots give. You go down through a ragged black hole in the turf.')
   const damage=hits.reduce((n,v)=>n+Math.max(0,v-x.guard),0)
-  const delta=change(old,r)
-  return {r,k,hits,line:line+' '+notes.join(' '),damage,label,hint,delta}
+  const delta=[change(old,r),old.cow&&!r.cow?'Lark leaves':r.cow&&!old.hungry&&r.hungry?'Lark hungry':'',
+    old.coal&&!r.coal?'last coal spent':''].filter(Boolean).join(', ')
+  const why=['kite','wolf','rot','ash','hive','crag'].includes(k)?hint+'. ':''
+  return {r,k,hits,line:[line,...notes].join(' '),damage,label,hint:why,delta}
 }

@@ -81,4 +81,3 @@ Eating over the pan heals six, cuts alarm by one and gives one extra beat after 
 - Bind him with rope, a line from Pai or the cotter rope from the Barred cart. Bring him to Team. Start at the quay or coast, or get help from Pai, a River guide calling or the remembered crossing. Decide what to do on the bank.
 
 The pursuit ends permanently on these routes. Open Hare Month again to find Bet, Nell and Will. Where and how you find them depends on the seven suppers. Your last meeting with each is final. After all three, answer the stranger.
-

@@ -23,13 +23,13 @@ const items={
   hungerpitCoat:{name:'Shepherd’s scales',desc:'Rows of thin white shell stitched to a thick felt smock. The sleeves carry the rules of survival.',tags:'cloth armor shell',slot:'body',traits:{wild:1,guard:2,fire:1},value:19},
 }
 const init=()=>({...family(),...podState(),r:null,record:0,falls:0,returns:0,drift:null,supply:'',whistle:false,
-  home:false,pip:false,city:false,dairy:false,runs:0,wins:0,school:false,wing:false,pantry:false,awake:false})
+  home:false,pip:false,city:false,dairy:false,runs:0,wins:0,shared:false,drove:false,school:false,wing:false,pantry:false,awake:false})
 function rim(c,add){
   const f=c.f
   homeTalk(c,add);guides(c,add)
   for(const [rig,label,hint] of [
     ['raft','Push off on a root raft','Six roots, one shell.'],
-    ['herder','Lead a snail herd over','Four snails, catch Lark free.'+(f.school?' One shell.':'')],
+    ['herder','Lead a snail herd over','Four snails, catch Lark free.'+(!f.drove?' Reach town with four, no boiled snails or starvation, to train racers.':' Four pull as fast as a stoat.')+(f.school?' One shell.':'')],
     ['hunter','Fly with a stoat','One stoat to eat snails and fend off kites.']
   ])add(rig,label,{group:'Enter the pit',hint:hint+' Lethal. Cut loose at any time without cargo.'},()=>{
     cast(c,rig)
@@ -70,7 +70,7 @@ export default {
   places,items,init,tests,
   scene(c){
     const f=c.f
-    if(c.at===lip)return (guideText(f)+' '+lineStatus(c)+' '+(f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Pip keeps Lark below.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' Stay aboard to reach the town at 12. Zero roots kills you. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')).trim()
+    if(c.at===lip)return (guideText(f)+' '+lineStatus(c)+' '+(f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Lark lives at the town dairy.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' The town is at 12. No roots means death. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')).trim()
     if(c.at===fall||c.at===back)return scene(c)
   },
   actions(c,add){

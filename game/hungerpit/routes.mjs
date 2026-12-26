@@ -4,6 +4,7 @@ const cow=['herder',2,1,1,'soup',1,1,'soup',1,'lark',0,1,1]
 const town=[...cow,'soup',2,'dig',2,'dig',1,'pip']
 const run=[...town,'dairy','run','light',0,1,'dig',2,'feed',2,'feed',1,'feed',1,0,1,0,1,1,2,'weigh']
 export const tests=[
+  {name:'Green food',steps:trek('herder',2,2,1,1,1,1,0,1,1,2,'dig',2,'dig',1,'drove','run'),check:c=>c.done('hungerpit:drove')&&c.f.r.drove&&c.f.r.herd>=4},
   {name:'cow',steps:['go:green','go:market','buy:rope','go:green','go:inn',trek(...cow,'land','sell','whistle','hunter','call')],check:c=>c.f.home&&c.f.r.cats===2&&c.count('coin')===20},
   {name:'two families',steps:trek(...town,'land'),check:c=>c.f.home&&c.f.pip&&!c.f.dairy},
   {name:'win and feed',steps:trek(...run,'wing','land'),check:c=>c.f.dairy&&c.f.wins===1&&c.f.awake&&c.has('hungerpitSail')},
@@ -48,3 +49,7 @@ tests.push({name:'Light reaches the nurseries',steps:[
   'hunger:feeproof',...'44331'.split('').map(v=>'hunger:pull'+v),'hunger:firstHouse',aid,
   'hunger:rillOut','go:fell','go:red','go:hungerpitLip','hungerpit:raft'
 ],check:c=>c.done('hunger:hearth')&&c.f.r.coal})
+tests.push({name:'Shares without winning',steps:trek(...run,'wing','land','wear:hungerpitSail','rest',
+  'raft',2,1,1,'soup',2,2,'soup',1,2,1,1,0,0,'patch',1,'rest','pact',
+  'room0',0,'room1',1,'room2',2,'room0',0,'room2',2,'room2',2,'room2',2,'soup',1,'room0',0,'patch',2,
+  'dig',2,'dig',1,'weigh','cake','land'),check:c=>c.f.shared&&c.f.wins===1&&c.f.school&&c.f.pantry})

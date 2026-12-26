@@ -4,7 +4,7 @@ From Houndfell go to Kettle Country and take the road to **The Shears**. Gilly w
 
 ## The fall
 
-Steer one lane at most per ring. The order is Wall, Shaft, Plume. Each steering hint previews the net change after landing, supper and hunger. Look for **FATAL**. The forecast in the scene looks a ring beyond your choices, or two with sight or lore 3. The course changes between falls.
+Steer one lane at most per ring. The order is Wall, Shaft, Plume. Each steering hint previews the net change after landing, supper and hunger. The lane list always reads from Wall to Plume, even when you can only reach two lanes. Look for **FATAL**. The forecast in the scene looks a ring beyond your choices, or two with sight or lore 3. The course changes between falls.
 
 You can work once before steering. **Cut loose** for free to return without cargo. At the end of ring 9 or in town at 12, **Ride the kiln wind home** instead. Keep the amber, one pearl per two snails and one plate per two shells. Two plates and cloth make protective armour.
 
@@ -17,7 +17,7 @@ You can work once before steering. **Cut loose** for free to return without carg
 
 Pack a loaf at the rim for emergency roots and fullness. An Apron lunch from [The White Apron](feast.md) or Cradle milk from [The Long Kennel](hunt.md) gives a stronger reserve. Singing gut from the kennel replaces a rope and one of the two pearls for a whistle. It calls one stoat each trip.
 
-A successful ride home can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line. Wear the tongs from Rill’s last kitchens when launching to restore two roots the first time they run out.
+After a successful ride home, you can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line. Wear the tongs from Rill’s last kitchens when launching to restore two roots the first time they run out.
 
 ## Spoilers
 
@@ -39,11 +39,13 @@ A successful meeting permanently settles the family and unlocks chair travel. If
 
 ### The star run
 
-At ring 12 race to 24. Each lane’s shoal goes to the fastest boat in it. Ties favour you, then Tal. A stoat and a running light each add one speed. A sprint or shell lets you cross two lanes. Watch the forecasts after choosing your job. Sometimes stealing two from the leader is worth more than an unopposed three.
+At ring 12 race to 24. Each lane’s shoal goes to the fastest boat in it. Ties favour you, then Tal. A stoat and a running light each add one speed. Bring at least four snails to town without boiling one or taking a starvation hit. Show them to the drovers and four snails can replace the stoat on this and every future race. A sprint or shell lets you cross two lanes. Watch the forecasts after choosing your job. Sometimes stealing two from the leader is worth more than an unopposed three.
 
 Weigh in to collect 4–13 coin. The winner gets the press. Tal opens the schools, adding a shell to herding rafts. Oli makes wings you can wear to cross the shaft. Win to choose either or start the kitchen for extra roots and clover on future runs.
 
 Offer nine stars to Goodwife before the finish and weigh in to wake her. You can still win. On this or any later run, finish the press work to reach the deep stream. Lifts appear every six rings and the town every twelve.
+
+After weighing in once, try the **three-net rule** at the next start. All three crews must catch something on at least seven rings and each must finish with at least 14 stars. Spend a shell to clear your lane. The other crews separate, with the richer of the other shoals going to the one behind. Meet both targets and you’ll get a press turn even if you lose, on this and every future race.
 
 ### The milk sea
 

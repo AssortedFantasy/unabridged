@@ -191,4 +191,3 @@ export function order(c,add) {
     c.log('The clerk raises an eyebrow at the quality of the bread. He has an onion with it for his dinner. You know perfectly well there’ll be another order in the morning.')
   },{cost:{bread:4}})
 }
-

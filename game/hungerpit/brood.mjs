@@ -42,7 +42,7 @@ export function calfInfo(r){
   return [
     depthNames[r.pool]+' · '+r.child+' · '+partial(r)+'. Last meals '+pattern(r)+'.',
     'Reeds '+r.rise+' / shellfish '+r.sink+' / flies '+r.level+'. '+aside,
-    'Move and feed from '+lanes[r.lane]+' · '+(r.bait>=0?food[r.bait]:food[shoal(r,n)[r.lane]])+'. Stay to skip and centre.'+
+    'Move and feed from '+lanes[r.lane]+' · '+(r.bait>=0?food[r.bait]:food[shoal(r,n)[r.lane]])+(r.bait>=0?'. Lure set, even if you stay.':'. Stay to skip and centre.')+
       (n%12?' At '+(n+1)+' · '+meadow(r,n+1)+'.':'')
   ].join(' ')
 }
@@ -175,7 +175,7 @@ export function poolChoices(c,add){
     'The pound bites through one strand each supper without a song. Sing four to put it to sleep.'
   ].entries()){
     if(i>0&&f.nursery<i)continue
-    add('pool'+i,'Enter '+depthNames[i],{group:'The nursery',hint,input:{label:'Name the calf',initial:['Minnow','Butter','Barley'][i],limit:24}},name=>startPool(c,i,name))
+    add('pool'+i,'Enter '+depthNames[i].toLowerCase(),{group:'The nursery',hint,input:{label:'Name the calf',initial:['Minnow','Butter','Barley'][i],limit:24}},name=>startPool(c,i,name))
   }
   explain(c,add)
 }

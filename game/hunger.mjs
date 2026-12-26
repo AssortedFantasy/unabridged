@@ -182,4 +182,3 @@ export default {
     return 'Rill · '+f.house.week+'/7 weeks. '+leads(f)+'/4 trails. Need two. '+(ready(f)?timetable(c):'Look for signs at the inn, Green, market and quay.')
   },
 }
-

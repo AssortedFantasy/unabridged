@@ -96,7 +96,7 @@ export function fireActions(c,add){
         if(b.fires===3){
           c.mark('fires','Got every hearth in Rill alight')
           c.give('hungerTongs')
-          c.log('They put the long tongs into your hands. Ora tells you she never did find out whether the chalk burner came home. “If he ever does he’ll be able to see the windows from the ridge.”')
+          c.log('They put the long tongs into your hands. Ora looks up at the ridge. “I wonder if he could see the lights from the yard,” she says. “That last night.”')
         }else if(b.fires===4)c.mark('hearth','Put fire in the kitchens of Goodwife')
       })
     }
