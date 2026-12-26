@@ -3,7 +3,7 @@
 import {name,centre,model,zone} from './land.mjs'
 const pairs={A:'W',W:'A',B:'K',K:'B',D:'M',M:'D'}
 const asText=row=>[...row].join(' ')||'empty'
-export function draw(row,pin,orders,reverse){
+export function draw(row,pin,orders,reverse,plates){
   const state=[...row],trace=[]
   let hits=0,paid=0
   for(const order of orders.split(' ')){
@@ -13,7 +13,7 @@ export function draw(row,pin,orders,reverse){
       const i=right?state.length-1-n:n
       if(state[i]!==wish[at])continue
       used.push(i+1)
-      if(pin!==i)state[i]=pairs[state[i]]
+      if(pin!==i)state[i]=plates[state[i]]||pairs[state[i]]
       at++
     }
     const good=at===wish.length
@@ -33,7 +33,7 @@ function reports(c){
   const r=c.f.fair,t=c.f.through
   let row=r.row
   return t.stops.map((l,i)=>{
-    const q=draw(restart(t,i)?r.row:row,r.pin,request(l.to),r.reverse)
+    const q=draw(restart(t,i)?r.row:row,r.pin,request(l.to),r.reverse,c.f.magic.plates)
     row=q.row
     return (t.live?(i<t.index?'Done · ':i===t.index?'Next · ':''):'')+legText(c,l)+(restart(t,i)?' · rewind':'')+' · '+q.trace[0]
   })
@@ -101,7 +101,7 @@ export function arrival(c,v,l){
     c.f.through=itinerary()
     return {fee:0,note:' · Six Wagons unloaded'}
   }
-  const q=draw(restart(t,t.index)?r.row:t.row,r.pin,request(l.to),r.reverse)
+  const q=draw(restart(t,t.index)?r.row:t.row,r.pin,request(l.to),r.reverse,f.magic.plates)
   t.index++;t.row=q.row;t.hits+=q.paid
   let fee=q.paid*2
   if(!next(t)){

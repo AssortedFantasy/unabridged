@@ -8,6 +8,7 @@
 // The Six Wagons occupy f.fair.at. Single hitches unload after a leg.
 // f.through binds one finite bill to scheduled loads. :pictures / :transfer
 // mark a perfect run / perfect vehicle change (see fleet/tour.mjs).
+import {lantern,lanternActions,lanternScene} from './fleet/lantern.mjs'
 import {itinerary,tourActions,tourScene} from './fleet/tour.mjs'
 import {fair,fairActions,fairScene,fairNote} from './fleet/fair.mjs'
 import {boardText,boardActions} from './fleet/connections.mjs'
@@ -28,7 +29,7 @@ import {fleetItems} from './fleet/land.mjs'
 import {tests} from './fleet/tests.mjs'
 
 const views={
-  fairTour:[tourActions,tourScene],fair:[fairActions,fairScene],fairRoad:[fairActions,fairScene],fairCast:[fairActions,fairScene],
+  fairLamp:[lanternActions,lanternScene],fairTour:[tourActions,tourScene],fair:[fairActions,fairScene],fairRoad:[fairActions,fairScene],fairCast:[fairActions,fairScene],
   board:[boardActions,boardText],express:[expressActions,expressScene],sort:[expressActions,expressScene],
   accounts:[accounts,accountText],staff:[staff,staffScene],person:[staff,staffScene],
   committee:[hall,hallText],excise:[risk,riskText],underwrite:[suretyActions,suretyScene],
@@ -93,7 +94,7 @@ export default {
  items:fleetItems,
  places:{fleetHouse:{name:'Carrier’s office',links:[],desc:banner}},
  init:()=>({
-   through:itinerary(),fair:fair(),started:false,title:'',page:'home',site:'quay',offset:0,area:0,pick:0,draft:null,revise:-1,chosen:0,person:0,part:0,assign:false,
+   magic:lantern(),through:itinerary(),fair:fair(),started:false,title:'',page:'home',site:'quay',offset:0,area:0,pick:0,draft:null,revise:-1,chosen:0,person:0,part:0,assign:false,
    client:0,returnTo:'clients',category:-1,article:'bread',storePage:'stock',end:'market',logs:[],notices:true,
    yards:{quay:warehouse(1),market:warehouse(1),green:warehouse(1)},fleet:[vehicle(0,0,'quay',0)],staff:newStaff(),roads:{},
    cash:7,earned:0,spent:0,damage:0,losses:0,claims:0,claimValue:0,tolls:0,wages:0,lastLoss:null,relays:0,units:0,

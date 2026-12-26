@@ -55,8 +55,8 @@ export function fairScene(c){
   if(f.page==='fairRoad')return fairNote(c)+' · '+r.rail+' trailer legs.'+'\n\nHitch to a vehicle here for its next complete leg, even on a river. The six little vans fold up on a single trailer. No bulk charge. You stay behind. Keep the vehicle at this station until loading. Or take the shaft and walk with the show.'
   if(f.page==='fairCast')return fairNote(c)+'\n\n'+(r.printed?r.last:'“The first things she made were copies of her children,” says Edna. “Kept them small. Watch them in the frames. Then go see the real ones.”\n\nWin a poster where each of Bea’s children lives. Ask them what to do with the old scenes. Bring all three answers back to Orr Ferry or Twelve Towers for a family showing.')+'\n'+friends(r)+(kids[r.at]&&!r.cast[r.at]?'\n\n'+kids[r.at][2]+' “'+kids[r.at][3]+'”':'')
   if(f.site!==r.at||r.hook>=0)return fairNote(c)+'\n\n'+(r.hook>=0?'Booked for one leg.':'Go to the show’s carrier office to set up.')+(full(r)?'\n'+friends(r):'')
-  const [orders,names]=report(r),q=draw(r.row,r.pin,orders,r.reverse)
-  return fairNote(c)+'\n'+keys+'\n\n'+(r.night?'Family night · ':'')+names+'\nOpening row · '+asText(r.row)+(r.pin>=0?' · brake on '+(r.pin+1):'')+'\n'+q.trace.join('\n')+
+  const [orders,names]=report(r),q=draw(r.row,r.pin,orders,r.reverse,f.magic.plates)
+  return fairNote(c)+'\n'+keys+(Object.keys(f.magic.plates).length?' · Changes '+Object.entries(f.magic.plates).map(([k,v])=>k+'→'+v).join(' '):'')+'\n\n'+(r.night?'Family night · ':'')+names+'\nOpening row · '+asText(r.row)+(r.pin>=0?' · brake on '+(r.pin+1):'')+'\n'+q.trace.join('\n')+
     '\n\nGroups enter one at a time from the arrow’s tail. Each takes the first matching scene, flips it and walks on looking for the next letter. Changes carry over to the next group. Finish everyone’s list for a poster.'+
     (!r.night&&r.posters[r.at]?' Already posted here.':!full(r)&&r.at==='quay'?' Try A, B, D, M, K, W.':'')
 }
@@ -116,6 +116,7 @@ export function fairActions(c,add){
     }
     return
   }
+  if(Object.keys(r.cast).length)nav('fairLamp','Reverse plates and coach lantern','Change the picture that follows a family scene.')
   if(full(r))nav('fairTour','Arrange a through show','Play one row on several scheduled services.')
   nav('fairRoad','Take the show on the road','Go with the vans or hitch to an actual service.')
   if(full(r))nav('fairCast','The faces in the wagons','Find Bea’s grown children and hear their requests.')
@@ -136,7 +137,7 @@ export function fairActions(c,add){
     }
     if(c.done('canal:cross')||r.rail>=3)add('fairFlip','Swap the entrances',{hours:0,group:'Set the row',hint:'Every group starts at the opposite end.'},()=>{r.reverse=!r.reverse;c.log('Bea exchanges the two boards.')})
   }
-  const [orders,,text]=report(r),q=draw(r.row,r.pin,orders,r.reverse)
+  const [orders,,text]=report(r),q=draw(r.row,r.pin,orders,r.reverse,f.magic.plates)
   if(r.night){
     add('fairFinal','Open for the family',{hours:3,disabled:q.all?'':'Complete all five requests.'},()=>{
       r.printed=true;r.night=false

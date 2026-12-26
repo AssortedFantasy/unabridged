@@ -305,6 +305,7 @@ function unload(c,v,h){
  const performance=arrival(c,v,l)
  income+=performance.fee
  if(l.mode==='post'){
+    if(n&&f.magic.act>=3&&(h%24>=18||h%24<6)){income+=2;text+=' · walking house'}
     if(n&&f.fair.posters[l.to]){income++;text+=' · show premium'}
     f.riders+=n;if(t.mail){f.mail++;sink.post++}
     if(!f.routes.some(z=>z.from===l.from&&z.to===l.to))f.routes.push({from:l.from,to:l.to,path:l.path})

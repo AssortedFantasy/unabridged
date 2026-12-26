@@ -74,6 +74,12 @@ Book, then authorise the vehicles. The vans travel on the next matching departur
 
 The company earns two coin per satisfied group plus three per leg for a perfect tour and four more if it changed vehicles on a perfect tour. A first perfect through show unlocks the paper projector at [the Sixpenny Rise](canal.md). The first perfect transfer earns three coach chits.
 
+### The reverse plates
+
+After meeting one of Bea’s children you can change what appears on the back of one scene. Each face has a separate reverse. For example, changing the kiss to show an apple still leaves boxers turning to a kiss. Both ordinary and through shows use your changes. Restore the original pairs to return to standard patterns.
+
+Family night opens the coach lantern. Read its display from top to bottom. Every face changes together, once per beat. A question mark accepts any picture. The brake and reversed entrances have no effect.
+
 ## Spoilers
 
 For an early through show, open the lane at Orr Ferry with ABDMKW. Save Red Jenny’s post leg to Cloth Market and a return. Append both to your through show, book it with the same row and then send Red Jenny for two legs.
@@ -83,6 +89,16 @@ For an early through show, open the lane at Orr Ferry with ABDMKW. Save Red Jenn
 Use the original entrances and no brake. At Orr Ferry try ABDMKW. At Lorn use WDMKAB, at Candle Fen AADKMB and at Saint Orra’s Keep WMKADM. Meet each child at their home show with a local poster. You can give them the original, earning a signed release that unlocks the brake, or help rework it for two company coin, free at Craft 3. Choices are permanent.
 
 Bring the fair to Orr Ferry or Twelve Towers with all three answers. Call the family and arrange KDWMAB. The last show changes with the answers, earns twelve company coin and awards the Moon on a string.
+
+For the lantern, call the three editable faces in order Els, Kip and Till. “Opposite” means the ordinary partner in the original pairs, even after you change one.
+
+| Show | Reverse for Els | Reverse for Kip | Reverse for Till |
+| --- | --- | --- | --- |
+| Catch the late mail | Opposite of Kip | Opposite of Till | Opposite of Els |
+| The hand at the window | Kip | Till | Opposite of Els |
+| The van behind us | Opposite of Till | Opposite of Els | Opposite of Kip |
+
+The walking house adds two company coin on every occupied post arrival between 18h and 05h inclusive.
 
 
 ### A short hundred
