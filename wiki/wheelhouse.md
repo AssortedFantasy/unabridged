@@ -32,8 +32,33 @@ Check behind a check to compare cards without more money. Against a bet, call by
 
 Opponents remember your last exposed raises in cash games. A losing raise makes them more likely to call, a winning one makes them less likely. Guile 3 shows the odds. Heart 4 or sight 2 narrows the possible cards. Inge’s lesson gives both benefits.
 
+### The counting room
+
+Finish a hand at two different games to meet Vale. Practice counts. **Start a six-bell watch** to manage the house and sail the water beneath the tables. Vale’s rescue chart shows every stop. You can leave and come back during a shift.
+
+Each bell, choose one of three patrons. The dealer draws one card from 1–6 without replacement. Meet or beat the number to win shells for the house and move clockwise. Lose and you pay out from the house float and move back. Three Piers moves one buoy, Split Keel two, Little Minister three. The sound wraps from 11 to 0. Spend a rope after the draw to adjust by one.
+
+You can move patrons between tables for one shell. A favourite game raises the threshold by one. Brick covers one loss, Liv swaps the two destinations, Inge shows the next card. Each lesson gives that dealer a second use per shift. Once per shift you can play for the house yourself, replacing a draw with a hand at that table. A draw in that game stays put and uses a bell.
+
+Rescue passengers at the odd buoys. Keep at least one shell until the end of the sixth bell, or dock early at 0. A failed shift resets its pickups. A safe return pays the increase in the float and any mail fees. The house covers losses. Exposing Judge Pike in [The Crown on Wheels](wheel.md) adds one starting shell, and Tyne’s handcart provides another steering rope.
+
 ## Spoilers
 
 Brick’s scow balances with the first two loads to port, the third to starboard, the fourth flipped to 2 on port and the rest to starboard.
 
 In Liv’s lesson land Tea 4, then Lime 3. Inge’s culprit is at the bar.
+
+### The last watch
+
+| Buoy | How to bring them home | Future shifts |
+| --- | --- | --- |
+| 1 Marra | Pay 2 shells, use Hester’s ratchet, craft 3 or might 2 | One more steering rope |
+| 3 Twins | Two berths, or one with cloth | See the first card |
+| 5 Ginger | No berth. Use bread, 2 shells, wild 3 or Cal | Recover 1 shell on your first loss |
+| 7 Piper | Arrive on a loss, use heart 3 or pay 3 shells | Put a card on the bottom once |
+| 9 Cal | Bring Ginger, the articles or 5 shells | A third berth |
+| 11 Articles | Two berths, or none with ink | Open the wager |
+
+Pickups count for one another on the same voyage. Once you’ve **returned** with the articles and two other rescues, land at 6 with at least 5 shells. Stand surety for 4 and finish solvent. The owner of the Prize will meet you in the counting room.
+
+Play each game once in any order. Finish with a positive total after stakes. You can double one result before play. Three Piers uses Old Oyster and you lose outside help at every game. Winning earns the Prize’s racing silk. Give the ship to the crew for one more shell each shift or fly your colours for 8 coin on your next victory. Win again to change the charter.

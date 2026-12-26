@@ -13,7 +13,7 @@ export function shuffle(c,ns){
 }
 export const names=a=>a.map(k=>games[k]).join(', ')
 export const signed=n=>n>0?'+'+n:String(n)
-export const title=h=>games[h.k]+' · '+(h.buy?h.buy+' coin a unit':h.mode==='lesson'?'staff lesson':h.mode==='match'?'match':'practice')
+export const title=h=>games[h.k]+' · '+(h.buy?h.buy+' coin a unit':h.mode==='lesson'?'staff lesson':h.mode==='match'?'match':h.mode==='stand'?'for the house':'practice')
 export function settle(c,total,report){
   const f=c.f,h=f.hand,k=h.k,delta=total-h.units
   f.hand=null
@@ -21,12 +21,15 @@ export function settle(c,total,report){
     c.log(report)
     return lessonEnd(c,k,delta>0)
   }
-  if(h.mode==='match'){
-    const m=f.match
-    m.points.push(delta)
-    c.log(report+' Match score '+signed(delta)+'.')
-    f.page='match'
+  if(h.mode==='stand'){
+    c.log(report)
+    f.night.result=delta
+    f.night.phase='result'
     return
+  }
+  if(h.mode==='match'){
+    c.log(report)
+    return scoreMatch(c,h,delta)
   }
   const first=!f.played.includes(k)
   if(first)f.played.push(k)
@@ -67,3 +70,17 @@ export function teach(c,k,pass,report){
   c.log(report)
   lessonEnd(c,k,pass)
 }
+const result=[
+  ['Brick wipes his moustache with the toe of his prosthesis. “Beats going over.”','A few wooden men bob in the miniature wake.'],
+  ['Liv calls the roll of the naval dead. Someone answers.','A boy in blue pushes your marines into the water with a stick.'],
+  ['Inge holds up your card to a great rush of air.','Your card blows out into the night.']
+]
+function scoreMatch(c,h,delta){
+  const m=c.f.match
+  const score=delta*(m.raise?2:1)
+  if(m.raise)m.doubled=true
+  m.raise=false
+  m.points.push(score)
+  c.log((score?result[h.k][Number(score<0)]:'The players lay their hands flat in a dead heat.')+' Score '+signed(score)+' · running total '+signed(m.points.reduce((a,b)=>a+b,0))+'.')
+}
+

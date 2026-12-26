@@ -32,12 +32,12 @@ export function minister(c,h){
   h.nerves=c.rand(100)
   h.reputation=h.mode==='match'?0:c.f.bluffs
   h.signal=h.mode!=='match'&&(c.f.trained[2]||c.rank('heart')>=4||c.trait('sight')>=2)
-  h.sharp=c.rank('guile')>=3||c.f.trained[2]
+  h.sharp=h.mode!=='match'&&(c.rank('guile')>=3||c.f.trained[2])
   h.clue=c.rand(2)
 }
 const seats=h=>h.live.filter(i=>i!==h.mine).sort()
 const tell=(h,i)=>h.clue?i%2===0:i<=4
-const possible=h=>seats(h).filter(i=>!h.signal||tell(h,i)===tell(h,h.foe))
+const possible=h=>seats(h).filter(i=>(!h.signal||tell(h,i)===tell(h,h.foe))&&(h.open?price(h,i)>0:price(h,i)<100))
 export function minView(h){
   const [name,tip,intro]=types[h.rival]
   const clue=h.signal?' Inge hangs '+(h.clue? h.foe%2?'one stocking (odd)':'two stockings (even)':h.foe<=4?'a short coat (1–4)':'a long coat (5–9)')+'.':''
@@ -80,4 +80,6 @@ export function wash(c,add){
     teach(c,2,i===1,i===1?'Window has the odd 3. Door’s short coat leaves only 4. You take an 8 off the barmaid.':'The barmaid rolls up the line before you can ask her to testify.')
   })
 }
+
+
 
