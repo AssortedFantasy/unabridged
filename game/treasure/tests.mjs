@@ -14,7 +14,10 @@ const returnVisits=[first,h('castAll pack near visitE3 fix cast citeb agree obje
 const nightKeys=h('go:green go:market go:trHouse join clock')
 const cuffs=[nightKeys,h('wind tapA tapC offer wind tapA tapC offer wind tapA tapA tapG tapE tapF tapI')]
 const articles=[cuffs,h('wind tapA tapC tapG offer wind tapA tapA tapI tapF tapI tapE wind')]
+const lining=[cuffs,h('wind tapA tapC tapG offer clockOut go:market look visitA0 fix sieve citec agree castAll close go:trHouse floor addcopy place-trA0b foyer clock lining patterntrA0b tapD tapE tapA tapF offer wear:treasureLining')]
 export const tests=[
+  {name:'A coat with a memory',steps:lining,check:c=>c.trait('stealth')===1&&c.f.pattern==='trA0b'&&c.done('treasure:lining')},
+  {name:'Recall the model',steps:[lining,h('clockOut floor remove0')],check:c=>c.wears('treasureLining')&&!c.trait('stealth')},
   {name:'Blue receipt',steps:[articles,h('tapA tapA tapG tapH tapF tapI exchange exchangeA exchangeI')],check:c=>c.done('treasure:guild')&&c.has('treasureStamp')},
   {name:'Night school',steps:[articles,h('articles tapA retryNight tapA tapA tapG tapA tapC tapE tapG tapG proveNight clockBack')],check:c=>c.done('treasure:school')},
   {name:'Remote casting',steps:[cuffs,h('clockOut go:market look visitA0 fix sieve citec agree go:trHouse clock casting castNightA0 tapE tapC tapC')],check:c=>c.f.files.A0.copies},

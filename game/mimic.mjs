@@ -2,10 +2,13 @@
 // the named furniture. :whole awards mimicClasp. :dream0…5 wake the sleepers,
 // :land/:sea choose the home of Pomfret. :runner/:ghost for delivery under customs.
 // sailLens copies the glass, sailPeal substitutes for the dinner bell. Neither spent.
+// :witness opens the sea church at fittings, :pair awards mimicSpurs.
+// :debut earns a night booking in treasure. :lot2 and :whole also cue performers there.
 import {lots,pieces,goods} from './mimic/cargo.mjs'
 import {begin,ship,shipScene} from './mimic/ship.mjs'
 import {sleep,house,bedroom,nights} from './mimic/dreams.mjs'
 import {charter} from './mimic/charter.mjs'
+import {contractDoor,hearing,hearingScene} from './mimic/contract.mjs'
 import {tests} from './mimic/replays.mjs'
 
 function beach(c){
@@ -34,6 +37,7 @@ function shore(c,add){
   if(f.night)add('resumeNight','Go back to sleep',{hours:0},()=>{c.move('mimicHouse');c.log('The floorboards settle.')})
   else if(f.open&&!f.home)add('night','Become a house · '+nights[f.day].name,{hint:'Carry a sleeper to safety. Undo any roll before waking.'},()=>sleep(c))
   else if(f.home)add('charter','Take on two sleeping passengers',{hint:'A fresh crossing for 6 coin plus unused steps.'},()=>sleep(c,charter(c)))
+  contractDoor(c,add)
   if(f.home==='land'&&f.breakfast!==c.day)add('breakfast','Call at the wedding kitchen',{hint:'Once per day. Two loaves, a herb and 6 health.'},()=>{
     f.breakfast=c.day;c.give('bread',2);c.give('herb');c.heal(6)
     c.log('One of the seven hundred is working the oven. The great slope behind the house is trying very hard to stay still while the bread rises.')
@@ -52,9 +56,11 @@ export default {
   places:{
     mimicBeach:{name:'Furniture Beach',links:['rim'],desc:'At the low end of Rimhaven the tide brings in tables and chairs. A high black auction ship turns slowly on its anchor.'},
     mimicShip:{name:'Bank of Plenty',links:[],desc:'Every knock of the sale hammer brings the inspector to another room.'},
+    mimicFitting:{name:'The divers’ fitting',links:[],desc:'Four signatories. A man, a woman, a diver and a right boot. The saddler holds the hammer.'},
     mimicHouse:{name:'The sleeping house',links:[],desc:'Wind fills your curtains. On the other side of the windows the sea goes by.'}
   },
   items:{
+    mimicSpurs:{name:'Spurs from the sea bed',desc:'The last enforced mile left these little spurs entirely covered in silver weed.',slot:'feet',tags:'metal silver garment',traits:{speed:2,rain:2}},
     mimicClasp:{name:'Gangway hinge',desc:'A hinge for the back of your head. You can swallow things twice your size.',slot:'back',tags:'metal brass tool',traits:{haul:2,guile:1}},
     mimicSoles:{name:'Customs slippers',desc:'The delicate slippers of someone who was never there.',slot:'feet',tags:'felt cloth garment',traits:{stealth:2,speed:1}},
     mimicChain:{name:'Sisters’ chain',desc:'Well chain with a ring of brass on it. One end is always in the water.',slot:'tool',tags:'iron metal rope',traits:{sail:2,dig:1}},
@@ -62,18 +68,20 @@ export default {
   },
   init:()=>({started:false,saved:{},trips:0,run:null,best:0,orders:0,day:0,night:null,crossings:0}),
   scene(c){
+    if(c.at==='mimicFitting')return hearingScene(c)
     if(c.at==='mimicShip')return shipScene(c)
     if(c.at==='mimicBeach')return beach(c)
     if(c.at==='mimicHouse')return bedroom(c)
   },
   actions(c,add){
+    if(c.at==='mimicFitting')hearing(c,add)
     if(c.at==='mimicBeach')shore(c,add)
     if(c.at==='mimicShip')ship(c,add)
     if(c.at==='mimicHouse')house(c,add)
   },
   journal(c){
     const f=c.f
-    if(f.started)return 'Furniture Beach, Rimhaven · '+pieces(f)+'/8 ashore. '+(f.home?'Pomfret '+(f.home==='sea'?'sails.':'settled.')+' Orders delivered '+f.orders+'. Dream fares '+f.crossings+'.':f.open?'Take the house to sea · '+nights[f.day].name+'.':'Copy the wedding bed in 8 and any two others. Bring them to 7.')+(f.run?' A boarding waits.':'')+(f.night?' A dream waits.':'')
+    if(f.started)return 'Furniture Beach, Rimhaven · '+pieces(f)+'/8 ashore. '+(f.home?'Pomfret '+(f.home==='sea'?'sails.':'settled.')+' Orders delivered '+f.orders+'. Dream fares '+f.crossings+'.':f.open?'Take the house to sea · '+nights[f.day].name+'.':'Copy the wedding bed in 8 and any two others. Bring them to 7.')+(f.run?' A boarding waits.':'')+(f.night?' A dream waits.':'')+(f.talk?' The divers’ fitting is still open.':'')
   },
   needs:['treasure'],tests
 }

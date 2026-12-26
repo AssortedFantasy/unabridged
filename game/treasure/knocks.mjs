@@ -21,6 +21,9 @@ export function tracks(kinds){
   const list=[]
   for(const group of kinds){
     if(group.length===1)for(const i of cells)list.push([group[0]*9+i])
+    else if(group.length===3){
+      for(const i of cells)for(const j of cells)if(i!==j)for(const k of cells)if(k!==i&&k!==j)list.push([i,9+j,18+k])
+    }
     else for(const i of cells)for(const j of cells)if(i!==j)list.push([group[0]*9+i,group[1]*9+j])
   }
   return list
@@ -39,7 +42,8 @@ function walk(w,n,to){
 export function movePack(w,pack,to){return pack.map(n=>walk(w,n,to))}
 function sound(w,x,to,next){
   if(to===-1)return x.map(n=>breeds[kind(n)]).join(' + ')
-  const ring=x.map(n=>dist(room(n),to)).sort().join(' & ')
+  const distances=x.map(n=>dist(room(n),to))
+  const ring=w.struck&&!w.clear?'sum '+distances.reduce((a,b)=>a+b,0):distances.sort().join(' & ')
   const light=next.filter(n=>w.lamps.includes(room(n)))
   return ring+(light.length?' · Lit '+describe(light):'')
 }
@@ -61,6 +65,7 @@ export function knock(w,to){
   w.live=next
   w.left--
   if(to!==-1){
+    if(w.struck){w.struck.push(to);if(w.clear)w.broken=true;w.clear=false}
     w.t++
     if(w.trick){w.spent.push(w.trick);w.trick=''}
   }

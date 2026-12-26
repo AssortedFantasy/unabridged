@@ -3,6 +3,7 @@ import {cases,finds,stolen} from './catalogue.mjs'
 import {capacity,roomView} from './floor.mjs'
 import {acts,crossings,clock,conservable,newCast} from './nightbook.mjs'
 import {cells,breeds,tracks,layout,possible,describe,delivery,knock,outcomes} from './knocks.mjs'
+import {stitch,fitting,thirteenth,model} from './lining.mjs'
 
 const index=f=>f.nightAct||0
 const sceneOf=(f,w)=>w.job==='act'?acts[index(f)]:w.job==='ship'?crossings[w.cross]:w.extra
@@ -28,6 +29,7 @@ function map(w){
 function clockScene(c){
   const f=c.f,w=f.watch
   if(!w){
+    if(f.menu==='lining')return 'Study an attributed, undisputed piece of equipment on display. A facsimile works. The living lining borrows the traits as long as you leave a model in the museum.\n'+(f.pattern?'Current model · '+c.item(f.pattern).name+(model(f,f.pattern)?'':' (missing or disputed)'):'No model set.')
     if(f.menu==='exchange')return (f.firstHall===-1?'Which exhibits should move?':roomView(c,f.firstHall)+'\nExchange with which room?')+' Furniture stays in place.'
     if(f.menu==='proof')return 'The school wants attributed originals in your pack without a maker on the books.'
     if(f.menu==='casting')return 'The night porters can work from an undamaged, attributed record. Pick a set to reproduce.'
@@ -38,7 +40,7 @@ function clockScene(c){
   const s=sceneOf(f,w)
   const tide=(w.pool?w.pool.some(x=>x.some(n=>n>=18)):loud(w))?' · Tide '+(w.t%2?'away':'closer'):''
   return s.title+' · '+w.left+' knocks'+tide+(w.trick?' · '+trickNames[w.trick][0]:'')+'\n'+summary(w)+(w.note?'\n'+w.note:'')+
-    '\n\n'+map(w)+'\n'+(w.pool?'Echo gives distance before movement. Solve the room and instinct of every voice.':'Knock to move everyone. Visit stops in order. All must end on their last stops together.')+
+    '\n\n'+map(w)+'\n'+(w.struck?'One knock per room. '+(w.clear?'Clear echo ready.':'Echo adds all three distances before movement.'):w.pool?'Echo gives distance before movement. Solve the room and instinct of every voice.':'Knock to move everyone. Visit stops in order. All must end on their last stops together.')+
     '\nPup closer · Hare away. Count across and down through walls, walk through one open door. Ties by display, then letter.'
 }
 function start(c,job,extra=null,cross=0,seed=null){
@@ -46,6 +48,7 @@ function start(c,job,extra=null,cross=0,seed=null){
   const s=sceneOf(f,w)
   w.left=s.turns
   if(s.types){
+    if(job==='lining')w.struck=[]
     w.pool=tracks(s.types)
     w.live=(seed||c.pick(w.pool)).slice()
     w.seed=w.live.slice()
@@ -64,6 +67,9 @@ function complete(c,w){
     s.finish(c,w)
     f.nightAct=index(f)+1
     c.xp('heart',2)
+  }else if(w.job==='lining'){
+    stitch(c,s.pattern)
+    if(!w.broken){c.give('coin',8);c.log('Eight coin, inside the unbroken seam.')}
   }else if(w.job==='ship'){
     c.mark('voyage'+w.cross,w.cross?'Fitted castors to a house at sea':'Measured a country in a box')
     c.give(w.cross?'iron':'wood',2)
@@ -80,6 +86,7 @@ function desk(c,add){
   const f=c.f,a=ui(add,'Night desk')
   a('clockOut','Return to the entrance','Keep your progress.',()=>move(c,home,'The morning papers have come.'),0,'Travel')
   if(f.menu){
+    if(f.menu==='lining')fitting(c,add,id=>start(c,'lining',thirteenth(id)))
     a('clockBack','Back to the night desk','',()=>{f.menu='';c.log('The big hand is getting close to the little one.')})
     if(f.menu==='casting')paginate(c,a,conservable(f),k=>a('castNight'+k,cases[k].name,'Guide two things to make the four facsimiles.',()=>start(c,'cast',newCast(c,k)),1))
     if(f.menu==='proof')paginate(c,a,Object.keys(c.state.bag).filter(id=>{
@@ -109,6 +116,7 @@ function desk(c,add){
   if(index(f)>=3){
     a('casting','Make casts from field notes','Run a pair of night porters instead of returning to the site.',()=>{f.menu='casting';f.page=0;c.log('The moulds are laid out.')},0,'Night work',conservable(f).length?'':'Need an attributed, conserved deposit without copies')
   }
+  if(index(f)>=4)a('lining','Study the thirteenth hour','Track three doubles. Learn to wear the traits of a displayed find.',()=>{f.menu='lining';f.page=0;c.log('The porter takes off his big coat.')})
   if(f.articles==='school')a('proveNight','Bring work to the school','Verify the maker of an attributed, undisputed original in your pack.',()=>{f.menu='proof';f.page=0;c.log('Inga brings out a little table.')})
   if(f.articles==='guild')a('exchange','Exchange two galleries','Trade all their objects. Fittings stay put.',()=>{f.menu='exchange';f.firstHall=-1;c.log('The porters gather on the counter.')})
   if(index(f)&&c.done('mimic:foot')){
@@ -128,7 +136,11 @@ function clockActions(c,add){
     if(s===acts[5]&&!w.t)free('articles',w.school?'Leave by the Wharf · guild':'Leave by the Gate · school','Changes the destination of Pup. Final on completing this route.',()=>{
       w.school=!w.school;w.route[0]=w.school?'DEG':'DEI';c.log(w.school?'The school at G.':'The guild at I.')
     })
+    if(w.struck&&!w.broken)free('unpick',w.clear?'Sew it up again':'Unpick the seam','Hear individual distances on your next knock. Forfeit the 8 coin bonus once used.',()=>{
+      w.clear=!w.clear;c.log(w.clear?'Three threads stand out in the moonlight.':'The threads twist back together.')
+    })
     for(const i of cells){
+      if(w.struck?.includes(i))continue
       const group=i<6?'Knock · north and centre':'Knock · south'
       const label=code(i)+' '+roomName(i)
       if(w.pool){

@@ -22,6 +22,14 @@ Changing shape adds one suspicion, three if the inspector checks your destinatio
 
 Smuggling orders open alongside the house. Customs lowers your limit by one and takes two knocks off the trip. Deliver all three named parcels together for 9 coin, or 15 and Customs slippers if you never meet the inspector. You also keep the goods.
 
+## The divers’ fitting
+
+After landing the wedding bed, **Look for the other boot** between boardings. Three nails decide who directs the divers, who can stop work and who collects the pay. Read the terms for all their effects. They change future boardings.
+
+Each move takes one meeting. You follow the person you take a nail from, give one to, or ride with. Your current shape also lets you sign a nail directly from one person to the other under certain conditions. You can carry one loose nail, but you need to place all three before filing.
+
+Every pair has its own testimony. Undoing a move or throwing out a draft keeps what you heard. Filing replaces the old terms. You can hold a new fitting the next day. It starts with the Bank’s original offer.
+
 ## Sleepers
 
 The house rolls one line at a time, wrapping around at the edges. Sleepers ride with the line. Then everyone turns according to the board beneath their feet and steps once. **F** keeps the current heading, **L** turns left, **R** turns right and **U** turns about. The signs travel with the boards. The numbered stops stay still.
@@ -47,6 +55,7 @@ Take a successful double act back to the museum’s night desk to earn a second 
 - On your first trip, go to 8, copy the bed, go to 7 and land. The urn in 4 and horse in 1 are both within easy reach of your boot. Wait between changes if suspicion would catch you.
 - Go to 8 and take the rug to 6 to catch the cake trolley. Now you have enough weight for the bell in 5. At 3, call the inspector with the bell before copying the glass. Cover the change with the veil if needed.
 - All eight pieces earn the Gangway hinge. Equip it on your back for haul and guile.
+- For the Spurs from the sea bed, lift Step from Flint, ride with Flint, plant Step on Rill, ride with Rill twice and sign Halt over to him. Leave Pay with Val. File the contract. You can now enter in 1, take a free change of shape each trip and receive 3 extra coin per successful landing.
 
 ### Dream routes
 

@@ -69,6 +69,12 @@ Once you’ve located every voice, offer dinner. In a procession you can see the
 
 The night porters can eventually cast facsimiles from attributed, undamaged field records here. Finish the articles to put on paid rehearsals for 4 coin plus unused knocks.
 
+### The thirteenth hour
+
+After **Spring tides**, you can study a coat with three creatures in its seams. Work out their rooms in five knocks. Each room sounds only once and the echo adds all three distances. Unpick the seam to hear the three individual distances for one knock, or leave it closed for 8 coin.
+
+Display an attributed, undisputed piece of equipment or its facsimile first to use it as a model. Win the hunt and equip the Night lining on your body to borrow the model’s traits. Keep the model on display. Wearing the original at the same time turns off the imitation. Return to the night desk to learn another model or switch between learned ones still on display.
+
 ### Connections
 
 Taking a boot’s shape at [Furniture Beach](mimic.md) lets you hold everyone still for one echo. The funeral veil holds Hare. The first night watch gives you a partner on the auction ship and a way to hold Pup. Deliver a parcel together to hold Tide and unlock a night commission for a second pocket. Bring home the wedding bed for another commission that helps with the sleeping house.

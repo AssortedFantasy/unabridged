@@ -1,5 +1,6 @@
 import {lots,positions,rooms,pieces,ready,goods,stock} from './cargo.mjs'
 import {forecast,accompany,second,enlist,unload} from './double.mjs'
+import {applyTerms,shipTerms,pay} from './contract.mjs'
 
 const patrol=[5,1,2,3,6,9,8,7,4]
 const watch=(r,n=0)=>n===0&&r.call?r.call:patrol[(r.step+n)%9]
@@ -14,7 +15,7 @@ const remaining=(r)=>r.limit-r.turn
 const knows=(c,r,i)=>!i||c.f.saved[i]||r.lots.includes(i)||(i===3&&c.state.bag.sailLens)
 const ids=(c,r)=>positions.filter(i=>i!==7&&!c.f.saved[i]&&!r.lots.includes(i))
 const floor=r=>Object.keys(r.stock).map(i=>i+' '+goods[r.stock[i]]).join(' · ')
-const room=i=>i+' '+rooms[i]
+const room=i=>i===-1?'no search':i+' '+rooms[i]
 function listed(c,r,i){
   const a=lots[i], w=watch(r)
   if(inside(r)+a.weight>r.size)return 'Not enough room inside.'
@@ -30,6 +31,7 @@ export function begin(c,hard=false){
     max:(hard?3:4)+(c.rank('guile')>=4||c.trait('stealth')>=2?1:0),
     bag:[],lots:[],stock:stock(c),veil:false,used:false,called:false,call:0,seen:0
   }
+  applyTerms(c,f.run)
   f.trips++
   c.move('mimicShip')
   c.log(hard?'Customs has put a man with a fork on the gangway. “Anything to declare?” You kick yourself under the rope.':'You set one foot on deck. Then you squeeze the rest of yourself into the foot and draw the laces tight.'+(f.trips===1?' Get to 8, copy the wedding bed and return to 7. The inspector checks your destination after each action. He loves seeing the same article twice.':''))
@@ -82,6 +84,7 @@ function finish(c){
     c.log('Unpacked '+r.bag.map(k=>c.item(k).name).join(', ')+(f.saved[9]?' and '+r.bag.length+' coin.':'.'))
   }
   if(newly)c.xp('heart',newly)
+  pay(c,r)
   c.xp('guile',r.hard?2:1)
   f.best=Math.max(f.best,bulk)
   if(r.hard&&f.order.every(k=>r.bag.includes(k))){
@@ -115,6 +118,7 @@ export function ship(c,add){
   if(i===7)add('land','Step ashore with your haul',{hours:0,hint:r.friend?.pocket.length?'Leave your partner’s unshipped parcels behind.':'Finish this boarding. Keep everything inside you.'},()=>finish(c))
   if(remaining(r)){
     enlist(c,add,r)
+    shipTerms(c,add,r)
     if(has){
       const a=lots[i]
       add('copy','Copy the '+a.name.toLowerCase()+' and take it inside',{cost:i===9&&!r.bag.length?{coin:1}:i===4&&r.heat?{fish:1}:{},
@@ -131,7 +135,7 @@ export function ship(c,add){
     }
     add('still','Do a convincing impression of a '+r.body,{hint:hint(r,r.body,i)+'. Spend one knock.'},()=>knock(c,r.body,i,'You settle into the small sounds that '+(r.body==='boot'?'leather makes when it dries.':'things make when no one is using them.')))
     if(knows(c,r,2)&&!r.used)add('veil','Draw the veil over you',{hours:0,hint:'Your next change costs no suspicion, even if inspected. Once per trip.'},()=>{r.veil=true;r.used=true;c.log('A fall of night in the middle of the deck.')})
-    if((knows(c,r,5)||c.state.bag.sailPeal)&&!r.called)add('ring','Call the inspector here',{hours:0,hint:'Replace the next inspection with this room. Once per trip.'},()=>{r.call=i;r.called=true;c.log('Two little notes, the sound of dinner on every sea. Heavy shoes break into a run.')})
+    if((knows(c,r,5)||c.state.bag.sailPeal)&&!r.called&&r.call!==-1)add('ring','Call the inspector here',{hours:0,hint:'Replace the next inspection with this room. Once per trip.'},()=>{r.call=i;r.called=true;c.log('Two little notes, the sound of dinner on every sea. Heavy shoes break into a run.')})
     if(r.bag.length&&r.heat)add('eat','Digest the '+goods[r.bag.at(-1)],{hours:0,hint:'Lose the last ordinary parcel to clear all suspicion.'},()=>{r.bag.pop();r.heat=0;c.log('A good square meal. You have the look of something bought and paid for.')})
     for(const j of positions)if(i!==j){
       const s=stride(i,j),body=forms[s]
