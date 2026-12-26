@@ -1,7 +1,7 @@
 // Cabinet of Use. Soil vectors affect body / likeness / voice, in that
 // order. Lifting one leg out of its socket once changes which side suffers
 // the loss. The old excavation and its choices stay intact.
-import {layers, banks, built, bit, title} from './layers.mjs'
+import {built,title} from './layers.mjs'
 export const cabinet='hsSleeve'
 export const cabinetPlace={name:'The Cabinet of Use',links:[],desc:'Twenty pigeonholes in the side of the Cutting. Each opens on the bare earth of a room. Behind a screen a woman with one shoe off is patiently scraping a century of muck off a wooden stocking.'}
 export const seams=[
@@ -41,11 +41,9 @@ export const values=(r,x)=>r.v.map((a,i)=>Math.min(5,Math.max(0,a+(i===r.coat?0:
 export const match=(v,g)=>g.every((x,i)=>x===null||(x===0?v[i]===0:v[i]>=x))
 export const request=g=>g.map((x,i)=>x===null?'':fibres[i]+' '+x+(x?'+':'')).filter(Boolean).join(', ')
 export const near=(a,b)=>a<0||Math.abs(a-b)!==2
-export const stateFor=(f,d)=>!!(f.finished&bit(d))
 export function routes(f,r){
   return seams[r.d].map(([name,vector,text],q)=>{
     const gain=values(r,vector),open=near(r.q,q)||built(f,r.d,q)||r.bypass
     return {q,gain,open,name,title:title(r.d,q),vector,text}
   })
 }
-

@@ -18,13 +18,28 @@ Try to reunite the bells, feed the hunter twice, set fruit twice with the swarm 
 
 ## Spillway Farm
 
-Bring one living cast down to Sawyers’ Lip. At the farm, tend a pit to create a pair from a cast. Water depth, grass and stock stay put until you turn the wheel. Review each forecast to see births, losses and new strains. A year in the dust pits takes four hours outside. Fresh casts are free but reset your run toward settling the farm.
+Bring one living cast down to Sawyers’ Lip. At the farm, tend a pit to create a pair from a cast. Only a turn of the wheel triggers a year of grazing and reproduction. Review each forecast to see births, losses and new strains. A year in the dust pits takes four hours outside. Fresh casts are free but reset your run toward settling the farm.
 
 At water 1 or 2 grass grows. At 2 or 3 eels breed. Bells eat grass, swarms add to it and hunters eat bells or eels. The fifth member of a species goes over the spillway. Reverse the overflow to change where it lands. Read the stock book for details.
 
 New strains are permanent. Take a single member of that species from any pit to raise a companion. Keep all four species through three years without recasting to settle the farm.
 
+## The older rains
+
+After your first migration, study six underprints, settle the farm or date the first layer of [the Cutting](history.md). The older rains have different starts, hazards and objectives. They do not produce stock. Your track calls and turned beds carry over.
+
+## The High River
+
+Win both older rains or dispatch the four trains at the Cutting. Board a raft at Spillway Farm. The river goes round in a circle with nine bearings, 0 to 8. Choose your new height and then move by that wind. Without cargo, low moves +1, middle −2 and high +3. You can only move one height at a time. Line up with both the bearing and height of a landing to dock. Check the river pilot for a list.
+
+Visit ports empty to drive in return pegs. Without cargo you can winch to any peg. A load changes the winds and gives you a deadline in strokes. Sail 2 gives you an extra stroke. An unsuccessful voyage takes the cargo back safely. Returning to the farm leaves the loaded boat right where it was.
+
 ## Connections
+
+[The Cutting](history.md) at the Meridian has a cabinet of lost objects. Helping Lye with all five echoes adds a stroke on freight runs. Wear the heel she leaves to get Tab home from any lane after he survives five rains. Her varnish lets you turn any studied bed from the summit.
+
+Each delivery on the High River supplies a service you can tie to any occupied street of the Unbuilt Town. Give all four streets a line to open a ferry between town and farm.
+
 
 The Birth stone’s story in [the Cutting](history.md) or a Ram’s horn stone from [the Stone Register](stone.md) can help with a rescue. The wall yields chalk, a climbing sole, a stone file and a mantle useful on the water.
 
@@ -45,3 +60,24 @@ On untouched terrain, after following the complete Bell track, rain in the west 
 Put Bells and Swarm in Head, Shears and Eel in Tail. Hold levels for three years. To finish breeding, deepen Head to three and cast two eels in Middle. Drain Middle completely. Hold levels once more.
 
 After settling the farm, completing a full Kite track and saving all four lines together in one migration, brood the egg. The soot kite can fly between the farm and the Meridian.
+
+
+### Older rain routes
+
+With the complete Bell and Shears tracks, on unchanged ground:
+
+- Bitumen Sea. East, Bait and middle, Herd and west, west, middle. This keeps all five alive and feeds the hunter four times.
+- Fall of the Sun. Middle, Bait and east, then east three more times. The whole party survives with both bells in the east.
+
+### Cargo routes
+
+Delivering fixes the destination for that cargo permanently. The letters below are successive wind heights, L low, M middle and H high. The approach is from Dust Falls without cargo. Once you have a load choose **one** of the two routes.
+
+| Load at | Approach | First destination | Second destination |
+|---|---|---|---|
+| Dust Falls | Already there | MHH to the Horns for water | LMHHH to Moth Fair for food |
+| Strings | MHHM | HM to the Reeds for beds | LMH to Last Post for roads |
+| False Sun | LLLLL | MLMHML to Barley Island for food | M to Summer Bridge for heat |
+| The Reeds | M | LLLMH to the Horns for voice | LLMMM to Strings for beds |
+
+Collect a share at each destination. Four deliveries earn the Mail coat of the upper air.

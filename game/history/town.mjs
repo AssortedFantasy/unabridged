@@ -59,7 +59,26 @@ const people=[
     work:'The children empty their pockets of leaves and choose a few sweet ones for you.'
   }
 ]
-const publicGoods=f=>f.roots.map((d,q)=>goods(f,d,q)+service(f,q)+(f.annex&&f.annex[1]===q?goods(f,...f.annex):''))
+// Freight choice marks are exported by fossil/river. Mounted service codes
+// remain available even if the wall is absent on a later visit.
+const ports=['Horns','Moth Fair','Reeds','Last Post','Barley Island','Summer Bridge','Bell ringers','Strings']
+const code='WFBRFHVB'
+const line=(f,q)=>f.wharves[q]<0?'':code[f.wharves[q]]
+function moor(c,q,a){
+  const f=c.f
+  if(f.roots[q]<0)return
+  for(let i=0;i<8;i++)if(c.done('fossil:freight'+Math.floor(i/2)+(i%2))&&f.wharves[q]!==i){
+    a('moor'+i,'Tie up the '+ports[i]+' ferry','Bring '+text(code[i])+' here. One line per street. Replaces any present ferry and clears an unfinished migration.',()=>{
+      f.wharves=f.wharves.map(n=>n===i?-1:n);f.wharves[q]=i;f.path=[]
+      c.log('A hawser swings out of a clear sky into your arms. A year of trade is tied to the far end.')
+      if(f.wharves.every(n=>n>=0)&&!f.flyTown){
+        f.flyTown=true;c.mark('flying','Put the Unbuilt Town under sail')
+        c.log('The four lines go tight. For one instant the whole town is afloat. The streets have come up out of the earth dripping, with the roots of earlier cities still clinging to them. You can sail to Spillway Farm from the square.')
+      }
+    },1,'High River')
+  }
+}
+const publicGoods=f=>f.roots.map((d,q)=>goods(f,d,q)+service(f,q)+line(f,q)+(f.annex&&f.annex[1]===q?goods(f,...f.annex):''))
 const missing=f=>keys.filter(k=>!publicGoods(f).join('').includes(k))
 const settled=(f,i)=>!!(f.settled&bit(i))
 const active=f=>people.filter((_,i)=>settled(f,i)).length
@@ -81,7 +100,7 @@ export const place={
 
 export function townScene(c) {
   const f=c.f
-  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(f,d,q)+(service(f,q)?' + '+text(service(f,q))+' from the cabinet':''))
+  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(f,d,q)+(service(f,q)?' + '+text(service(f,q))+' from the cabinet':'')+(line(f,q)?' + '+text(line(f,q))+' from '+ports[f.wharves[q]]:''))
   if(f.annex)lines.push('Shared · '+banks[f.annex[1]]+' · '+describe(f,...f.annex))
   if(f.street>=0){
     const q=f.street,d=f.roots[q]
@@ -159,6 +178,9 @@ function civic(c,a) {
 
 export function townActions(c,a) {
   const f=c.f,q=f.street
+  if(f.flyTown&&c.items.fossilKite&&q<0&&!f.locals)a('sailTown','Sail to Spillway Farm','Take the town ferry to the Running Wall.',()=>{
+    c.move('fossilFarm');c.log('The kitchen gardens dip beneath a bank of cloud. You catch the down line as it sweeps by.')
+  },1,'Travel')
   const back=()=>{f.street=-1;f.locals=false}
   a('leave','Descend to the Cutting','Return to the dig.',()=>{
     back(); c.move(cut);c.log('Halfway down you meet Tan going up. He shifts a stack of drawings to let you past.')
@@ -167,6 +189,7 @@ export function townActions(c,a) {
     back(); c.log('Below the coloured glass of the sky it is impossible to tell the time.')
   },0,'Travel')
   if(q>=0) {
+    moor(c,q,a)
     for(let d=0;d<5;d++)if(built(f,d,q)&&f.roots[q]!==d){
       a('raise'+d,'Raise '+root(d,q),text(goods(f,d,q))+'. Replaces the main building.',()=>{
         f.path=[]

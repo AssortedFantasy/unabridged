@@ -10,7 +10,7 @@ const start=()=>[
   {w:2,g:2,n:[0,0,0,0]},
   {w:3,g:0,n:[0,0,0,0]},
 ]
-export const farmInit=()=>({pool:start(),pit:-1,openBook:false,sweep:1,years:0,quiet:0,safe:0,breeds:[],weathered:false,trained:[],tower:false,dome:false,path:false})
+export const farmInit=()=>({pool:start(),pit:-1,openBook:false,sweep:1,years:0,safe:0,breeds:[],weathered:false,tower:false})
 export const strains=['Orchard bell','Diving shears','Wax ferries','Mud runners']
 const stock=['fossilYoke','fossilSnip','fossilHive','fossilRunner']
 export const farmItems={
@@ -167,4 +167,3 @@ export function returnFlight(c,add){
     c.move(farm);c.log('You circle the dust pits once, counting the new animals.')
   })
 }
-

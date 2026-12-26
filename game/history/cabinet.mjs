@@ -1,20 +1,20 @@
-import {cut,town,banks,bit,layers,compass} from './layers.mjs'
+import {cut,town,banks,layers,compass} from './layers.mjs'
 import {cabinet,report,request,match,routes,read,fibres} from './seams.mjs'
 import {things,pair} from './things.mjs'
 
 export const cupboardInit=()=>({
-  loan:null, wall:[], mounts:[-1,-1,-1,-1], stall:false, mount:-1, tables:false, cabinetSeen:false,
-  sole:false, soleUse:false, keeper:'', footpath:false
+  wharves:[-1,-1,-1,-1],flyTown:false,loan:null, wall:[], mounts:[-1,-1,-1,-1], stall:false, mount:-1, tables:false, cabinetSeen:false,
+  soleUse:false, keeper:''
 })
 export const cupboardItems={
   hsVarnish:{name:'Lye’s varnish',tags:'tool resin',slot:'tool',traits:{focus:2,dig:1},desc:'Brush it on and whole centuries will slip by without leaving a mark. On the Running Wall you can turn any studied bed from a summit.'},
-  hsHeel:{name:'The first farmer’s heel',tags:'stone fossil',slot:'charm',traits:{wild:2,heart:1},desc:'A tiny footfall trapped in stone. On the Running Wall, wear to keep a new migration from taking Tab’s last step.'},
+  hsHeel:{name:'The first farmer’s heel',tags:'stone fossil',slot:'charm',traits:{wild:2,heart:1},desc:'A tiny footfall trapped in stone. On the Running Wall, wear to bring Tab home from any lane if he survives all five rains.'},
 }
 const label=m=>things[Math.floor(m/2)].ends[m%2][1]
 const install=m=>things[Math.floor(m/2)].ends[m%2][2]
 const count=(f,p)=>f.wall.filter(k=>k%2===p).length
 const summary=(f,i)=>things[i].ends.map(([g,n,s],p)=>n+' · '+(f.wall.includes(2*i+p)?'kept':request(g))+' ('+s+')').join('\n')
-const directions='Stay in the same trench or move to a neighbour. A saved foundation lets you cross to its opposite bank from there in one step when it is your destination. Qualities range from 0 to 5. A plain zero must be exact.'
+const directions='Stay in the same trench or move to a neighbour. You can cross to the opposite trench if you saved the destination foundation. Qualities range from 0 to 5. A plain zero must be exact.'
 function open(c){
   c.move(cabinet)
   if(!c.f.cabinetSeen){
@@ -59,12 +59,12 @@ function place(c,add){
   const m=f.mount
   for(const [q,name] of banks.entries())if(f.roots[q]>=0&&f.mounts[q]!==m){
     add('stand'+q,'Place on '+name+' street',{hint:'Add '+install(m)+(f.mounts[q]===-1?'':'. Return “'+label(f.mounts[q])+'” to its case')+'.'},()=>{
-      f.mounts=f.mounts.map(x=>x===m?-1:x);f.mounts[q]=m;f.mount=-1
+      f.path=[];f.mounts=f.mounts.map(x=>x===m?-1:x);f.mounts[q]=m;f.mount=-1
       c.log('A little knot of people forms. By morning the exhibit is doing a full day’s work.')
     })
   }
   add('shelve','Return to the cabinet',{hours:0},()=>{
-    f.mounts=f.mounts.map(x=>x===m?-1:x);f.mount=-1;c.log('The hinge clicks softly shut.')
+    f.path=[];f.mounts=f.mounts.map(x=>x===m?-1:x);f.mount=-1;c.log('The hinge clicks softly shut.')
   })
 }
 function finish(c,p){

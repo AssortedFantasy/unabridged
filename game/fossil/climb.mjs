@@ -1,4 +1,4 @@
-import {foot,ids,site,beats,common,spring,height,next,water,supplies} from './land.mjs'
+import {foot,ids,site,beats,spring,height,next,water,supplies} from './land.mjs'
 
 export const climbInit=()=>({known:[],whole:[],line:-1,started:false,water:0,skin:false,hoist:false})
 

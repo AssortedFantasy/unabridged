@@ -28,7 +28,6 @@ export const places={
 }
 
 export const beats=['Bell','Shears','Kite']
-export const common=['bell cow','pair of shears','soot kite']
 export const spring=i=>[3,8,10,13].includes(i)
 export const height=i=>Math.floor(i/3)+1
 // Outgoing routes indexed by Bell, Shears, Kite. The three complete lines

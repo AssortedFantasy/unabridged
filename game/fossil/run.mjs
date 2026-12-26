@@ -97,4 +97,3 @@ export const goal=r=>[
   !!(r.hp[4]&&r.pos[4]===1)
 ]
 export const stats=r=>names.map((n,i)=>n+' '+(r.hp[i]?(r.t===5?shore[r.pos[i]]:fmt(r.pos[i]))+r.hp[i]:'out')).join(' · ')
-

@@ -1,7 +1,8 @@
 import {fresh,step,goal,calls,names,explains,fmt,stats,field,carriers,rider} from './run.mjs'
-import {ids,site,cuts,shore} from './land.mjs'
+import {lower} from './run.mjs'
+import {site,cuts,soil,height} from './land.mjs'
 
-export const migrateInit=()=>({run:null,after:[],casts:[false,false,false,false],last:'',all:false,post:false})
+export const migrateInit=()=>({run:null,after:[],casts:[false,false,false,false],last:'',all:false,post:false,tar:false,fire:false,turning:false})
 export const prints=['Bells','Shears','Swarm','Eel']
 const findings=[
   'The little bell pushes her nose up to drink. Milk spills from both sides of her mouth. All five toes sink into the mud together.',
@@ -9,6 +10,27 @@ const findings=[
   'A capsule in a flower wall splits along its length and the black seeds scatter down the wet cliff.',
   'A tide of little glass bodies fills the cistern, climbing over one another to get back up the stream.',
 ]
+const buried=['Summer plain','Bitumen Sea','Fall of the Sun']
+const quests=[
+  '',
+  'Every pool is pitch. Feed Shears at least four times and bring all five animals out alive.',
+  'Salt flats burn like ash. Bring all five animals out alive, both bells through the east chimney.'
+]
+const other=f=>f.weathered||f.studies.length>=6
+function completeRain(c,r){
+  const f=c.f,live=r.hp.every(Boolean),win=live&&(r.age===1?r.fed>=4:r.pos[0]===2&&r.pos[1]===2)
+  const mark=r.age===1?'tar':'fire'
+  if(win&&!f[mark]){
+    f[mark]=true;c.xp('lore',3)
+    c.mark(mark,r.age===1?'Fed a hunter on a sea of pitch':'Brought the herd out through a volcano')
+    c.log(r.age===1?
+      'Where the pitch closes round its feet the great hunter begins to swim. It takes a long, very narrow boat in its jaws and tows it to shore. As the keel scrapes on the rocks a woman steps out, one bare foot feeling for the ground. A ledge of air holds her weight.':
+      'The calf looks straight into the mouth of the furnace. The bells round her throat begin to melt and drop off one by one. She walks out among the stars with her mother. An old woman puts up both arms and catches her by her ears. Behind them the air is full of rowing boats.')
+    if(f.tar&&f.fire)c.log('Two halves of the same road. A river of air over the cliff. Look for its banks at Spillway Farm.')
+  }
+  f.last=buried[r.age]+' · '+r.record.map(fmt).join('')+'. '+stats(r)+'. Meals '+r.fed+'. '+(win?'All through.':'The sky closes. Try again.')
+  c.log(f.last);f.run=null
+}
 const goals='For living casts, bring both bells out together, feed Shears twice, set fruit twice with the swarm or bring the eel to Rain Head. Each must survive. Bring all four through together for a whole landscape.'
 const guide=[
   'Five rains, one per terrace. W west, M middle, E east. The number is life. Zero fixes the animal in stone until the next run. Every forecast includes injuries and bites.',
@@ -17,6 +39,7 @@ const guide=[
   'Shears follows Calf’s old lane one step, or Eel’s if Calf is gone. First choice is grubs in thorns. Else Cow wards the entire lane. In an unguarded lane it bites Calf, then Swarm, then Eel in that order. One bite costs 1 life. A meal refills Shears, hunger costs 1.',
 ]
 function awards(c,r) {
+  if(r.age)return completeRain(c,r)
   const f=c.f,result=goal(r),newborn=[]
   for(const [k,ok] of result.entries())if(ok&&!f.casts[k]){
     f.casts[k]=true; newborn.push(prints[k])
@@ -26,7 +49,8 @@ function awards(c,r) {
     f.all=true;c.mark('whole','Brought an entire landscape through the fire')
     c.log('It happens at the instant the fire goes out. Rain continues to fall. The bells set off along a path they have never taken before. A little country of their own making. In the middle of the road you find a single black feather.')
   }
-  if(r.tab===0&&!f.home){
+  if((r.tab===0||r.tab>0&&c.state.bag.hsHeel&&c.wears('hsHeel'))&&!f.home){
+    if(r.tab>0)c.log('Your heel touches the ground once and the plain moves sideways. The west gate is just in reach.')
     f.home=true;c.mark('tab','Brought Tab back from the Running Wall');c.xp('heart',4)
     c.log('You put out a hand beyond the gate. He grabs your arm with both hands and in his fright nearly has the two of you over the edge. One step onto the road and he begins to cough. Below the cliff somebody drops a saw.\n\nYou let him down in the basket. Marit is waiting at Sawyers’ Lip.')
   }
@@ -44,10 +68,11 @@ const tabText=r=>{
 }
 export function migrateScene(c){
   const f=c.f,r=f.run
-  if(!r)return [goals,f.last].filter(Boolean).join('\n\n')
-  if(r.menu)return [...guide,goals,'Climb all five strides in one set of tracks to learn its call. Studying an outcrop from the wall lets you expose an older bed for future migrations.'].join('\n\n')
+  if(f.turning)return 'Turn a studied bed before bringing rain. Every change also applies on the wall.'
+  if(!r)return [goals,f.last,c.done('fossil:rain')&&!other(f)&&!c.state.flags.history?.open&&'Study six beds, settle the farm or date the first layer at the Cutting to find two older rains.'].filter(Boolean).join('\n\n')
+  if(r.menu)return [...guide,quests[r.age]||goals,'Climb all five strides in one set of tracks to learn its call. Studying an outcrop from the wall lets you expose an older bed for future migrations.'].join('\n\n')
   const map=field(r).map((g,x)=>fmt(x)+' '+g+' ('+site(3*r.t+x)+')').join(' · ')
-  return ['Rain '+(r.t+1)+'/5 · '+map,stats(r)+'. Meals '+r.fed+'/2, fruit '+r.visits+'/2. W west, M middle, E east. Numbers show life.',tabText(r),r.cast<0?'':calls[r.cast]+' ready. '+explains[r.cast]].filter(Boolean).join('\n')
+  return [r.age?buried[r.age]+' · '+quests[r.age]:'','Rain '+(r.t+1)+'/5 · '+map,stats(r)+'. Meals '+r.fed+'/2, fruit '+r.visits+'/2. W west, M middle, E east. Numbers show life.',tabText(r),r.cast<0?'':calls[r.cast]+' ready. '+explains[r.cast]].filter(Boolean).join('\n')
 }
 function forecast(r,x){
   const {next,events}=step(r,x)
@@ -55,7 +80,26 @@ function forecast(r,x){
 }
 export function migrateActions(c,add){
   const f=c.f,r=f.run
+  if(f.turning){
+    add('doneTurning','Put away the varnish',{hours:0},()=>{f.turning=false;c.log('The clear film sets.')})
+    for(const j of [...f.studies].sort((a,b)=>a-b)){
+      const old=f.after.includes(j)
+      add('turn'+j,site(j)+' → '+(old?soil(j):lower[j]),{hours:0,group:'Terrace '+height(j)},()=>{
+        f.after=old?f.after.filter(x=>x!==j):[...f.after,j]
+        c.log('A flake of stone comes away. '+site(j)+' goes dark, then light.')
+      })
+    }
+    return
+  }
   if(!r){
+    if(c.state.bag.hsVarnish&&f.studies.length)add('varnish','Turn a bed with Lye’s varnish',{hours:0},()=>{
+      f.turning=true;c.log('A thousand little images in a single drop.')
+    })
+    if(c.done('fossil:rain')&&(other(f)||c.state.flags.history?.open))for(const a of [1,2]){
+      add('buried'+a,'Rain over '+buried[a],{group:'Older beds',hint:quests[a]+' These runs leave no stock.'},()=>{
+        f.run=fresh(f,a);c.log('You wipe one migration away with the palm of your hand. A still older one is running underneath.')
+      })
+    }
     add('rain','Bring rain to the fossil plain',{group:'Last migration',hint:'Guide five species through five rains. Only your rain choices move them. Replay freely.'},()=>{
       f.run=fresh(f)
       if(f.post)f.run.prints.push(3)

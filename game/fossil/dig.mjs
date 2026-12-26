@@ -1,7 +1,7 @@
-import {ids,site,foot,soil} from './land.mjs'
+import {ids,site,soil} from './land.mjs'
 import {lower} from './run.mjs'
 
-export const digInit=()=>({studies:[],front:false,back:false,ready:false,home:false,returned:false,patch:false})
+export const digInit=()=>({studies:[],front:false,back:false,ready:false,home:false,returned:false})
 // Each underprint is also a switch in the migration. Revealing a bed
 // leaves the surface active until the player explicitly turns the stone.
 const observations=[

@@ -33,6 +33,8 @@ Dig 2 or the pocket masonry colony removes the bracing delay. After your first [
 
 Record all twenty sections to finish **Twenty Windows**. Take it and one ink to the Lettered Coast to print it for 20 coin. Make street impressions of five different eras to earn a **Vertical map**, a free way back from the five households’ destinations.
 
+Dispatch the trains to open the High River earlier at Spillway Farm. Each delivery there lets you tie a ferry to an occupied street of the Unbuilt Town. These services stack with exhibits and public buildings. Each vessel visits one street at a time. Mounting or moving exhibits or ferries clears an unfinished migration route.
+
 ## Spoilers
 
 ### Field book answers
@@ -91,3 +93,5 @@ Each letter is a direction on successive layers, starting at the age of the obje
 | Left sandal | SESEE | EEESS | Sleep once per migration for 2 breath and 2 nerve |
 
 Five working objects earn Lye’s varnish. Five echoes let you make a lasting decision. Give her the shop to fix a quality on every burial, or the road for unrestricted crossings. Either way she leaves a heel behind.
+
+Put one ferry on each of the four streets to sail from the square to Spillway Farm and back.
