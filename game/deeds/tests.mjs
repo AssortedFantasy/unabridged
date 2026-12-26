@@ -11,7 +11,15 @@ const nine=[
   run('cash salvage rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood rescuewood back'),
   ...[1,0,2,3,5,6,8].map((i,n)=>run('layout tile'+i+' plan'+['plot','bench','stable','common','class','shop','bed'][n]+' useframe buildwood home'))
 ]
+const packing=text=>run(text.split(' ').map(([id,n,l])=>'load'+id+' '+'turn '.repeat(+n)+'lane'+l).join(' ')+' away')
+const firstLift=[run('lift job0'),packing('010 101 200 302'),run('go:woods drop go:fell drop go:woods go:green office lift giftpin')]
+const secondLift=[run('job1'),packing('000 100 212 313 402'),run('go:market go:quay drop go:coast drop go:quay go:market go:green office lift giftboat')]
 export const tests=[
+  {name:'The night lift and a real room on jacks',steps:[run('go:green office'),firstLift,secondLift,run('back view cash salvage rescuewood back layout tile3 planbench useframe buildwood home wing jack3 land1')],
+    check:c=>c.f.perfect.length===2&&c.f.reserve===38&&c.f.houses.green.plan[1].kind==='bench'&&c.has('deedsSkid')},
+  {name:'The girl at number five',steps:[run('go:green office'),firstLift,secondLift,run('job2'),packing('010 222 312 400 100'),
+    run('go:market go:pass go:mine drop go:pass go:ruin drop go:pass go:market go:green office lift giftread job5'),packing('200 012 302 400 100'),run('go:woods go:fen drop go:woods go:fell drop go:woods go:green office lift giftdoor')],
+    check:c=>c.f.perfect.length===4&&c.done('deeds:child')&&c.has('deedsWing')},
   {name:'No rounding away the tenants’ half',steps:[begin,run('trust roster talk0 exchange home week close close')],
     check:c=>c.f.reserve===1&&c.f.houses.green.box===1&&!c.f.houses.green.odd},
   {name:'Residents mend their own bedroom',steps:[begin,run('trust week close close')],

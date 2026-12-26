@@ -14,6 +14,7 @@ import {listing,purchase,titleScene,titleActions,listScene,lists,cannotBuild} fr
 import {tests} from './deeds/tests.mjs'
 import {aftermath} from './deeds/aftermath.mjs'
 import {routes,routeScene} from './deeds/routes.mjs'
+import {lift,liftScene,liftNote,liftInit,liftItems,liftWing,vanRoad} from './deeds/lift.mjs'
 
 const places={
   deedsDesk:{name:'County Land Office',desc:'A small room on the green with a privet hedge outside the window. A clerk works in her shirtsleeves at a table with a burnt corner. The drawers are labelled by street.'},
@@ -45,6 +46,7 @@ function desk(c,add) {
   link(c,add,'list','Read the county survey','list','Check prices, location and local problems.','Registry')
   link(c,add,'salvage','Work in the salvage yard','salvage','Earn coin or basic materials.','Registry')
   link(c,add,'file','Open the file on number five','file','Follow a dispute about a missing house.','Registry')
+  link(c,add,'lift','Join the night lift','lift','Pack a removal van, deliver furniture and learn to move whole rooms.','Registry')
   records(c,add)
 }
 function records(c,add) {
@@ -65,6 +67,7 @@ function house(c,add) {
   const h=current(c),f=c.f
   link(c,add,'stay','Spend the night','stay','Prepare for the road in a spare bed.')
   link(c,add,'layout','Plan and furnish rooms','layout','Inspect a room, make repairs or build next to an existing room.')
+  if(f.stories.length>=2)link(c,add,'wing','Move a whole room','wing','Put a vacant room on jacks or set one down here.','Estate')
   link(c,add,'roster','Meet tenants and applicants','roster','Let bedrooms and negotiate terms.')
   link(c,add,'use','Use the building','use','Make goods, teach, take in lodgers or feed neighbours.')
   link(c,add,'week','Weekly accounts','week','Review the forecast, add supplies and collect rent.')
@@ -77,6 +80,7 @@ function house(c,add) {
   survey(c,add)
 }
 const screens={
+ lift:[liftScene,lift],wing:[liftScene,liftWing],
  desk:[deskScene,desk],main:[houseScene,house],offer:[listing,purchase],title:[titleScene,titleActions],
  layout:[planScene,plan],tile:[planScene,plan,'layout'],purpose:[planScene,plan,'layout'],
  routes:[routeScene,routes,'tile'],connection:[routeScene,routes,'routes'],
@@ -102,7 +106,7 @@ function actions(c,add) {
     })
     if(!f.joined) return
     if(sites[c.at] && (f.houses[c.at] || f.scout)) add('yard',(f.houses[c.at]?'Enter ':'Inspect ')+sites[c.at][0],{hint:f.houses[c.at]?'Manage your property.':'View the house without obligation.'},()=>inspect(c,c.at))
-    investigation(c,add); handover(c,add)
+    investigation(c,add); handover(c,add); vanRoad(c,add)
     return
   }
   const home=c.at===start?'desk':current(c)?'main':'offer'
@@ -119,10 +123,10 @@ function journal(c) {
   const count=households(c).length
   const todo=f.bond.length&&!f.finished?' The file on number five is open at the Land Office.':''
   const home=f.benefit.until>c.hour?' '+f.benefit.name+' · '+(f.benefit.until-c.hour)+'h left.':''
-  const job=f.errand?' '+orderNote(c):''
+  const job=(f.errand?' '+orderNote(c):'')+liftNote(c)
   return (count?count+' addresses · '+f.reserve+' estate coin · '+households(c).filter(h=>waitingWeeks(c,h)).length+' awaiting settlement.':'See the County Land Office on Brackenford Green.')+home+job+todo
 }
 export default {
  id:'deeds',title:'A Place of Your Own',guide:{at:'green',text:'Rent a home, build a neighbourhood or earn a living from other people’s rent.'},
- places,items,init,actions,scene,journal,bonuses,after:aftermath,tests
+ places,items:{...items,...liftItems},init:()=>({...init(),...liftInit()}),actions,scene,journal,bonuses,after:aftermath,tests
 }

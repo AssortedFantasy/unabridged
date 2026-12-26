@@ -19,6 +19,14 @@ On a head lease, review your title each week. Labour or supplies can cover rent.
 
 Two short mortgage payments or six coin of head rent arrears stop new construction. Pay a full instalment or settle arrears. Repairs and day work remain available.
 
+## The night lift
+
+At the County Land Office, choose **Join the night lift**. No property needed. Each removal has two stops. Select an object, turn it if needed and choose its leftmost lane. The van has four rows. Slashes in the drawing separate rows from front to rear. Pieces slide as far forward as possible without passing through each other. A gap under an overhang can become unreachable.
+
+Pack later deliveries first. Take the van out and travel normally. Unload at the named stops. A piece can come off if nothing is behind it in any of its lanes. Restacking costs four hours and loses the tidy load bonus. You can unload just the accessible pieces and come back. Return to the office to pack the remainder or settle the bill. The journal tracks the van. There is no deadline.
+
+Each job pays 8 estate coin plus 5 for one trip and 3 for avoiding restacks. Invest in a wider axle for a fifth lane, a roof crane to lift blocked pieces or a hinged crate to compress one piece per load. After two jobs **Move a whole room** appears in managed yards. Lift an unoccupied room and set it down next to another room at the same or a different property. All furniture, wear and material move with it. Connections are lost. Dismantling a lifted room returns just the furniture.
+
 ### The tenants’ box
 
 Under stewardship, half of rent, trade, arrears collections and deliveries belongs to the tenants. You get the first odd coin and they get the next. Each address has a separate box. Choose how to spend it under **Review your title and the tenants’ box**. The highest offer for a new household here is **Ceiling rate** at three coin a week.
@@ -83,11 +91,19 @@ You can pay for a move by agreement. To seek possession, serve notice after the 
 
 ## Connections
 
+At [The Crooked End](hearth.md), help Hall, Fair and Midge to get the extra lane, crane and folding crate respectively. Helping Hall or carrying a House skate speeds room moves. Tob’s story or Speed 2 shortens dispatch. The night lift can also turn up evidence of a missing resident on Houndfell.
+
 [Textiles](cloth.md) supply bedding and soundproofing. Installed pieces keep their labels when recovered. [Weather](weather.md) in the property’s own district affects wear. The glass level and Elector’s seal from [Twelve Towers](mask.md) help with building strength and purchase prices respectively. A local property baron pays less at Hens’ Stair. Admission at [the Last Court](bar.md) helps with appeals and the clerk’s vote.
 
 **Check the marks on the sill** previews [Under the Door](siege.md), a single optional attack on the property. Your floor plan, alterations, stores, staff and tenants all take part. The preview is safe. Choosing to begin risks permanent losses.
 
 ## Spoilers
+
+### Bo’s removals
+
+For a clean first run with the newlyweds, stand the Giant upright in A, then load Stage in B, Hands in A and Soldiers in C. Unload at Hartwood before Houndfell. Give the puppets a joint for a House skate. The other ending gives a Salvaged sash.
+
+Settle the number five case, finish three removals or find the house below the Crooked End to open The third child. Paying compensation in the original case also supplies a wider axle. Rebuilding provides a roof crane. In The third child load Sill at A, Running gear turned once at C, Cupboard at C, Dry sheets at A and Pallets at A. Unload in Candle Fen first. Both settlements remember the child. Giving her the whole van unlocks all three fittings.
 
 ### Early routes
 
