@@ -28,6 +28,12 @@ Visit the passengers in Whalebone Common between voyages. Personal effects unloc
 
 Each mail run uses a new chart. You can put it aside or return the mailbag for another job. Aim to take the three letters in the posted order within 15 beats. A star earns a lost property stamp, worth 3 coins at the inn in Whalebone Common. Collect all three different guild orders for the postmaster’s coat.
 
+### Bell tag
+
+Visit the bell grounds after the nursery. Move Red (1) and watch White (A) reply. Hints predict the reply. Take the bell (*) through the stamping point (+) if there is one, then bring your head to X before White gets the bell to Y. The bell hangs on the carrier’s tail. To steal, move your head next to that tail and take the bell on your turn. A stolen bell keeps its stamp. The @ posts connect like a tunnel.
+
+You have two holds and one reversal. The turning strap gives a second reversal. The guard blocks the first theft. Your first fitting depends on where the calves live. Win two matches to unlock both. You can play with a plain collar at any time. Matches end in a draw after 22 turns.
+
 ## Connections
 
 Ring the Cut Stair in [The Long Funeral](crypt.md) and complete two scores. Carry Loy’s door chalk to open one adjacent stone wall per ferry board. Help both engineers at the Bridge of Teeth for a direct passage between Whalebone Common and the bridge. Bringing Edda home, saving the class and recovering the Bell from the well all help in the crypt.
