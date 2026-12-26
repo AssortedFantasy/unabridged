@@ -63,6 +63,7 @@ export function roofScene(c){
         'The dreams of Mo’s cat are hunting the rooftops. Send your awake team up for clues. Start at the Pantry beside the Hatch. Bring six lives home to wake the cat.'),
       f.print>=0?'Next outing · rescue '+species[f.print].name+' at '+place(den(f.print))+'.':'',
       f.guest==='inn'?'Linn lends you an extra blanket.':f.guest==='boat'?'Linn holds the Lantern switch for you.':'',
+      f.attic.length&&c.done('fairy:ride0')&&!c.done('fairy:ride7')?'A letter for the Wild Hunt is waiting on the Velvet Border.':'',
       grid
     ].filter(Boolean).join('\n\n')
   }
@@ -180,6 +181,12 @@ export function roofActions(c,add){
     talents(c,add,n,x,act);panel('','Back to the roof');return
   }
   for(const i of goals(f,n))if(spot(n,i)===x.at)act('take','Pick up '+target(n,i),i,'On the tiles',i>8?'Bring to Hatch.':lives[i][2],x.carry>=0?'Already carrying a find':due(n,i))
+  if(x.carry>=0&&c.state.bag.fairyPost)add('postLoad','Post '+target(n,x.carry)+' to Mo',{cost:{fairyPost:1},hours:0,group:'On the tiles',
+    hint:'Deliver immediately without moving or spending a beat.'},()=>{
+    const i=x.carry;x.carry=-1
+    c.log('The stamp is heavier than the package. The package is already going over the edge of the roof into Mo’s apron.')
+    keep(c,n,i,x.id)
+  })
   for(const [i,via] of options(n,f.attic))act('go',via+' · '+place(i),i,'Cross the roof',special[i]?'Switch · '+special[i]+'.':'')
   if(n.covers)act('blanket','Cover everyone',null,'On the tiles','Three safe beats. No time passes.')
   if(x.at===5&&!x.water)act('water','Fill a cup at the Well')

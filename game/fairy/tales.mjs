@@ -1,4 +1,6 @@
 import {chases} from './chases.mjs'
+import {beasts,signs} from './ring.mjs'
+import {colours,mastered} from './bridle.mjs'
 
 export const aid=[
   {name:'Alone',hint:'Keep just your pins and any familiar.'},
@@ -31,12 +33,16 @@ export const count=f=>f.won.slice(1,6).filter(Boolean).length
 export const due=f=>f.won[0]&&f.writ&&count(f)>=3
 export function docket(c){
   const f=c.f
-  if(!f.begun)return 'An old woman called Jude stands waist deep in the water, holding a paper high above her head. “That’s her on the white hare. Could you catch her for me? I’ll need two witnesses. Will you put your mark here?”'
+  if(!f.begun)return 'An old woman called Jude stands waist deep in the water, holding a paper high above her head. “That’s her on the white hare. Could you catch her for me? I’ll need three witnesses. Will you put your mark here?”'
   if(!f.won[0])return 'The white hare comes round again every time Jude says the bride’s name.'
   if(!f.writ)return 'Alis sits with her feet in a tub. Jude has caught hold of her sleeve. Before anyone signs, read what the pair promised.'
+  if(f.book==='silk')return f.pairs.length+'/36 pairs · '+(f.lining>=0?signs[f.lining]+' lining':'No lining')+'. Catch one badge on all six mounts and Jude can sew it into your bridle to earn a second way.\n\n'+signs.map((name,i)=>{
+    const need=beasts.filter((_,k)=>!f.pairs.includes(k*6+i))
+    return name+' · '+(need.length?'missing '+need.join(', '):'complete')
+  }).join('\n')+'\n\nAny FREE rider at landing counts. All six mounts and badges ride together with the Queen at the signing.'
   if(f.book==='laws')return 'The law can change with the next ride. You may also restore any law the Queen has already carried over the ford.'
   if(f.book==='aid')return 'Choose one friend per ride. At their own crossing, talk to the people you have brought home to learn their trick. It works once each ride, and undo gives it back.'
-  if(f.book==='map')return chases.slice(1,-1).map((d,i)=>c.place(d.at).name+' · '+(f.won[i+1]?'Landed. ':'')+d.hook+' '+aid[i+1].hint).join('\n')
+  if(f.book==='map')return chases.slice(1,6).map((d,i)=>c.place(d.at).name+' · '+(f.won[i+1]?'Landed. ':'')+d.hook+' '+aid[i+1].hint).join('\n')
   if(f.won[6])return laws[f.law].name+' · '+laws[f.law].hint+' '+(f.vow?terms[f.vow-1].then:'The witnesses are ready. Decide the fate of the marriage in private with the two women.')
   return count(f)+'/3 witnesses · '+(due(f)?'The Queen has come to drink. Catch her at the ford.':'Free any three other companies to make the Queen attend the signing. See the crossings in Jude’s writ.')
 }
@@ -77,6 +83,15 @@ export function visit(c,add,id){
     return
   }
   if(f.book){
+    if(f.book==='silk'){
+      signs.forEach((name,i)=>{
+        if(mastered(f,i)&&f.lining!==i)btn('line'+i,'Line the bridle with '+name,()=>{
+          f.lining=i;f.book=''
+          c.log('Jude bites through the silk and tugs each little knot tight with her teeth. “You used to do your own clothes,” she says to Alis. “Yes,” says Alis, “I used to do my own everything.”')
+        },'Earn one extra dew, even on the same badge. '+colours[i])
+      })
+      if(f.lining>=0)btn('unline','Unpick the lining',()=>{f.lining=-1;c.log('The thread comes out in one long, skittish run.')})
+    }
     if(f.book==='aid')aid.forEach((a,i)=>{
       if(!i||f.learned[i])btn('aid'+i,a.name,()=>{f.aid=i;f.book='';c.log(a.name+' · '+a.hint)},a.hint)
     })
@@ -93,6 +108,7 @@ export function visit(c,add,id){
   }
   const show=(id,label,line)=>btn(id,label,()=>{f.book=id;c.log(line)})
   show('map','Read the list of crossings','Each company can be found on the ordinary roads. Three bring out the Queen. All five earn a further say in the signing.')
+  show('silk','Inspect captured pairs · '+f.pairs.length+'/36','Jude unfolds the lining of the bridle. A tiny hunting scene has been worked around every eyelet.')
   if(f.learned.some(Boolean))show('aid','Choose help · '+aid[f.aid].name,'Jude reads out the names of the people who owe you a favour.')
   if(f.won[6]){
     show('laws','Recall a law of the Hunt','The Queen produces a bound volume of precedents.')

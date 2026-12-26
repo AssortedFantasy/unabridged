@@ -1,6 +1,7 @@
 // Rider rows are [name, stone, mount, badge, starts free]. Order also sets who
 // speaks for the ride. Each title uses a different condition for an escape.
 import {mod, beasts, signs} from './ring.mjs'
+import {post} from './letter.mjs'
 const either=(mask,a,b)=>mask===3?a+' and '+b:mask===1?a:mask===2?b:'neither'
 const marked=(mask,arr)=>arr.filter((_,i)=>mask>>i&1).join(', ')||'none'
 export const chases=[
@@ -77,5 +78,6 @@ export const chases=[
     track:b=>(b.trail?'Witnessed':'Unwitnessed')+' · Queen wears '+signs[b.r[0].l],
     win:b=>b.trail&&b.r[0].s===0&&b.r[0].o,
     home:'Every creature on the moor has come to the water’s edge. The Queen reaches out. Jude takes her hand, Alis takes the pen and a dozen fully fledged wrens shoot up through the sleeve of her wedding dress.'
-  }
+  },
+  post
 ]

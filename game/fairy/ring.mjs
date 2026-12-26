@@ -34,6 +34,7 @@ export function play(d,b,what='go',i=0,j=0){
   if(what==='flight'){n.spare=false;r[i].k=b.mount}
   if(what==='pet'){n.pet=-1;r[i].k=b.pet}
   if(what==='heart'){n.heart=-1;r[i].l=b.heart}
+  if(what==='coat'){n.coat=-1;r[i].l=b.coat}
   for(const x of r){
     x.s=mod(x.s+steps[x.k]*x.v)
     x.v=1

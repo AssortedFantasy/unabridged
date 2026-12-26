@@ -27,11 +27,17 @@ Automatic powers pause when unequipped or short of dew. Changing mounts disarms 
 
 Milk earns dew for a rest of four hours or more, Key for a timed action that earns experience, Briar for losing health, Veil for spending at least three coin, Spur for walking a road that takes time and Bell for earning at least three coin on a timed action. These apply outside the Hunt. Landing refills all seven drops. You can also refill with one herb and two hours.
 
+**Inspect captured pairs** at the ford. Bring a badge home on all six mounts to use it as a lining. It earns an extra drop on its own condition and stacks with the selected badge.
+
 ## Connections
 
 Bring an awake travelling companion from [Moth House](moth.md). Once each ride you can give a rider the familiar’s mount for the rest of the ride. Hound lends Hound, Kite lends Stag, Tortoise lends Cat, Mouse lends Hare, Newt lends Seal and Moth lends Doe.
 
 Return one keepsake on the roof at Moth House for another pin on every ride. After two, fold any captured pair as a paper familiar. A rescued paper companion can lend a badge too. Sun, Rain, Moss, Coal, Glass and Night lend Milk, Key, Briar, Veil, Spur and Bell respectively.
+
+After your first ride and one keepsake, find **The letter with no outside** at the Velvet Border. A free carrier passes the letter to the first free unsigned courier on the same stone, then back to Penn after all three sign. Take the regular couriers for a known solution. Send an awake Moth team in their places to try a different starting line. Each familiar’s frame and heart set its starting mount and badge. Some lineups cannot win.
+
+Each delivery pays a stamp plus another for every familiar sent. Post a load home instantly from the roof with a stamp. Win with a familiar to earn Penn’s coat. Wear it to cross between the Velvet Border and Whiteclover Ford or to give any rider your selected bridle badge once per ride.
 
 ## Spoilers
 

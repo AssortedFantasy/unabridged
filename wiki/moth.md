@@ -100,6 +100,8 @@ After two deliveries, **Fold paper familiars** before climbing. Pick up the drea
 
 Every captured mount and badge pair in [the Wild Hunt](fairy.md) also gives a pattern. Equip the Foxglove bridle before climbing to try its current combination with each runner. Take a rescued paper familiar as a travelling companion to lend both a mount and a badge in the Hunt. Your first keepsake gives a spare pin there.
 
+Land the first ride and bring back one keepsake to enter Penn’s relay at the Velvet Border. The stamps you win can post any load straight to Mo, leaving the runner in place. Win with a Moth team for a coat with a pocket leading to Whiteclover Ford.
+
 ### Away from the roof
 
 The [Long Kennel](hunt.md) cradle opens Moss early. Finishing [the King’s Survey](atlas.md) opens Glass early.

@@ -24,12 +24,13 @@ const signatures=['The Hare takes the road','The Hound waits for death']
 export const limit=f=>f.law===0?10:7
 const pair=f=>f.pairs.includes(f.k*6+f.l)
 const gain=f=>(pair(f)?2:1)+(f.vow===3?2:0)
+export const mastered=(f,l)=>beasts.every((_,k)=>f.pairs.includes(k*6+l))
 const cost=f=>f.law===2?2:4
 const spell=f=>f.law===4&&f.k===0?'Free instant roads while armed.':
   f.law===2&&f.k===2?'A mortal wound costs 2 dew while armed. Rise at 7 health.':
   f.law===5&&f.k===5?'Sleep in a bubble for 1 dew.':gifts[f.k]
 export function bridle(){
-  return {dew:0,k:0,l:0,pairs:[],armed:false,face:'',until:0,panel:''}
+  return {dew:0,k:0,l:0,pairs:[],lining:-1,armed:false,face:'',until:0,panel:''}
 }
 export const known=(f,k)=>!k||f.pairs.some(p=>Math.floor(p/6)===k)||f.laws[[-1,-1,2,3,1,5][k]]
 const badge=(f,l)=>!l||f.pairs.some(p=>p%6===l)
@@ -64,21 +65,22 @@ export function after(c,a,prev){
     c.mark('hound','Had a black hound fetch their death away')
   }
   if(f.dew>=limit(f)||a.module==='fairy')return
-  const yes=[
+  const ways=[
     ()=>a.id==='rest'&&a.hours>=4,
     ()=>a.hours&&skills.some(k=>c.state.xp[k]>prev.xp[k]),
     ()=>c.hp<prev.hp,
     ()=>a.cost.coin>=3,
     ()=>a.id.startsWith('go:')&&a.hours,
     ()=>a.hours&&c.count('coin')>=(prev.bag.coin||0)+3
-  ][f.l]()
-  if(yes)f.dew=Math.min(limit(f),f.dew+gain(f))
+  ]
+  const extra=f.lining>=0&&ways[f.lining]()?1:0
+  f.dew=Math.min(limit(f),f.dew+extra+(ways[f.l]()?gain(f):0))
 }
 export const summary=f=>beasts[f.k]+(f.armed?' armed':'')+' · '+signs[f.l]+' · '+f.dew+'/'+limit(f)+' dew'
 export function bridleScene(c){
   if(!wearing(c)||!c.f.panel)return
   const f=c.f
-  return summary(f)+'. '+spell(f)+'\n\nFor '+gain(f)+' dew · '+colours[f.l]+' Capture a pair together on a FREE rider for an extra drop. The Hunt itself never supplies badge dew.'+
+  return summary(f)+'. '+spell(f)+'\n\nFor '+gain(f)+' dew · '+colours[f.l]+(f.lining>=0?' '+signs[f.lining]+' lining for 1 more · '+colours[f.lining]:'')+' Capture a pair together on a FREE rider for an extra drop. The Hunt itself never supplies badge dew.'+
     (f.until>c.hour?' Cat’s '+f.face+' lasts another '+(f.until-c.hour)+'h.':'')
 }
 export function spells(c,add){
@@ -132,7 +134,7 @@ export function spells(c,add){
     f.face=k;f.until=c.hour+7;c.log('A talent for '+k+' settles over your skin like a fine pelt. Seven hours before it sheds.')
   })
   if(f.panel==='leap'){
-    const stops=chases.slice(0,-1).map(x=>x.at).filter((at,i)=>f.won[i]||f.law===1&&c.state.seen[at])
+    const stops=chases.slice(0,6).map(x=>x.at).filter((at,i)=>f.won[i]||f.law===1&&c.state.seen[at])
     if(stops.includes(c.at))for(const at of stops){
       if(at!==c.at)spend('leap'+at,'Leap to '+c.place(at).name,2,'An instant crossing.',()=>{
         c.move(at);c.log('The Stag clears a stretch of sky. A small rain of stars falls out of its antlers.')

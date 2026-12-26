@@ -6,9 +6,10 @@ import {count,due,docket,visit,aid} from './fairy/tales.mjs'
 import {enter,ringScene,moves} from './fairy/play.mjs'
 import {bridle,spells,bridleScene,modify,bonuses,after} from './fairy/bridle.mjs'
 import {tests} from './fairy/tests.mjs'
+import {letterGoods,border} from './fairy/letter.mjs'
 
-const sites=chases.slice(0,-1).map(d=>d.at)
-const empty=()=>Array(7).fill(false)
+const sites=chases.slice(0,6).map(d=>d.at)
+const empty=()=>Array(8).fill(false)
 export default {
   id:'fairy',title:'The inconvenient widow',
   guide:{at:'fell',text:'Catch a bride out of the Wild Hunt at Whiteclover Ford. Learn to ride her horses.'},
@@ -17,18 +18,22 @@ export default {
     fairyRing:{name:'Inside the Wild Hunt',links:[],desc:'A ring of seven stepping stones just under the skin of the river. A thousand years can pass between two hoofbeats.'}
   },
   items:{
+    ...letterGoods,
     fairyBridle:{name:'Foxglove bridle',slot:'mount',tags:'mount flower',desc:'Equip to choose a captured mount and badge outside the centre of Brackenford. Armed spells use dew automatically. The road home is always open.'}
   },
   init:()=>({...bridle(),begun:false,won:empty(),writ:false,law:-1,laws:empty(),vow:0,
-    learned:empty(),aid:0,race:null,hidden:false,book:''}),
+    learned:empty(),aid:0,race:null,hidden:false,book:'',runners:false}),
   scene(c){
     if(c.at==='fairyRing')return ringScene(c)
     if(c.at==='fairyFord')return [docket(c),bridleScene(c)].filter(Boolean).join('\n\n')
+    if(c.at==='veil'&&c.f.won[0]&&c.done('moth:rafter')&&!c.f.hidden&&!c.f.won[7])return ['A woman in a coat of pockets is going through them one by one, looking for a letter. She holds her breath each time she puts her hand in.',bridleScene(c)].filter(Boolean).join('\n\n')
     return bridleScene(c)
   },
   actions(c,add){
     if(c.at==='fairyRing'){moves(c,add);return}
     const f=c.f,id=sites.indexOf(c.at)
+    if(c.at==='veil'||id===0)border(c,add)
+    if(c.at==='veil'&&f.won[0]&&c.done('moth:rafter')&&(!f.hidden||f.race?.id===7))enter(c,add,7)
     if(id===0||id>0&&f.writ&&(!f.hidden||f.race?.id===id)){
       visit(c,add,id)
       if(!f.book&&f.begun){
