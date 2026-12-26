@@ -1,0 +1,43 @@
+# The Sixpenny Rise
+
+From **Orr Ferry** go through the **Free City of Lorn** to **Twelve Towers** and follow the towpath to the Sixpenny Rise. Sedge offers her narrowboat and five slips. Load a lot of rye at Rook. Use the stones at A and sell the meal on Bleach Green. The towpath always brings you back to your boat, even in the middle of a job.
+
+## Trading
+
+**Rates and lock map** lists bids, mills and the current position of every chamber. Mills work in both directions. Pass without milling to keep a lot for a later lock. Load and sell from the bow. Winding round reverses the entire load. Two identical sales in succession cut the second bid by one slip, further repeats by two. Another sale resets the penalty.
+
+Each lock finishes on your side after a trip. Turn an empty chamber first if it's on the wrong side. Every ascent and every descent that requires turning costs one head. Pumps work anywhere. If you're broke, work a bank shift under **Accounts and boatyard**. Each slip cashes out for one coin.
+
+Build at either end of a lock with slips or the listed bow cargo. Twin chambers save time on empty turns. Tail wheels recover one head on descents. A long mill bed processes both front lots where possible, even if only the second can be worked. Boat improvements apply everywhere.
+
+## The barrel organ
+
+After a sale, cut one of two cylinders. It records up to 24 ordinary lock, pump and derrick orders as you play. Include a pump stroke even if the head is full. Other activities, including building, won't be repeated. Pulling a pin changes the recording alone. Finish at the organ or fill the strip to save.
+
+A load buys local goods, and a sale offers whatever is at the bow. Playback checks the whole run before starting. If it fails, check your starting port, money, hold and water. Time passes as shown. Disconnect the little boat below before playing.
+
+## Connections
+
+Bring **Candle rush wax** from [Candle Fen](fen.md) for the steam pumps. Two reed tow from the washing stage or one tram silk from [the Ninth Daughter Mill](silk.md) rigs the winding cables. Spend a wind flag to twin every lock. Under Accounts, unpack processed lots such as iron, meal, cable and tow for use elsewhere.
+
+## Spoilers
+
+### A working cylinder
+
+Begin at Rook with an empty hold and record a pump stroke. At each stop load the local commodity, use the next mill in order A, B, C, D and sell at once. Finish the cylinder at Rook. The four buyers also give you a **Four-button coat**. Running three profitable laps earns Craft experience.
+
+### The brass heron
+
+Visit all four locks and look under the boards. Each surface crossing sends the heron one square north (A), east (B), south (C) or west (D). Start from any surface wharf. Spend one beat to cross with the sound muted if you need to change wharves without moving the heron. Visit P before returning to X. A side room only counts on a successful trip. Launches cost nothing. Gear with sailing or two ranks of Lore buys extra beats.
+
+The following route starts at Rook after one circuit and includes every side room. Pump when needed. Lowercase letters mean mute that crossing.
+
+| Trip | Crossings |
+| --- | --- |
+| Voice | ABBA |
+| Dinner | aBCC BBCD AAAA DCBB |
+| Water door | BBBB CDDDA AAB Cda BBA |
+| Shift | ABBB cDDC CDAB BBBA AA |
+
+The man in blue's button cuts the cost of settling the families' debts from 24 slips to nine if paid before opening the bank. Opening in daylight sets all tail wheels working. If you leave the debts standing you can still clear them for 24 slips afterward. A private stair needs the lead map or a bow lot of cable. It lets you sell any lot for five slips and keeps the workers' names secret. Either ending gives the **Brass sounding heron**.
+
