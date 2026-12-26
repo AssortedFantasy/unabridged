@@ -31,6 +31,8 @@ Your own engines and ditches now fight for the walking giant. Breached wards ret
 
 Any troop can be sent from range three without supplies. Prisoners start at one. After the truce above, release the stonecart at the Ovens and the ladders at the Minster. Sound the charge twice and climb. To silence a work for one charge use oil, an evacuated guide from that ward, a truce, Guile 4, an equipped Stoke bell or the King’s pennon.
 
+Each ward accepts one fresh column per stride in addition to prisoners. Without a truce, every standing ward that still has its people also gets a guard to absorb the first blow. Taking the Ovens lets you strip all guards with one order. Taking the Minster lets you silence every work for one charge. Taking the Mews lets you warn the whole valley with a single flight.
+
 ### Walking
 
 Alternate one and two squares along a row or column. Jump over old footprints. Only landings count. Retracing is free. Taking all three wards, Might 3 or wearing a Stoke chain allows one change of length.

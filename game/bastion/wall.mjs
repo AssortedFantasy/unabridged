@@ -5,7 +5,7 @@ export const wards=['Ovens','Minster','Mews']
 export const works={
   bow:['Great bow','2 to the nearest here at any range.'],
   pot:['Bronze lion','Boiling sand. 3 to all here at range 0–1. Ignores armour.'],
-  sling:['Queen’s sling','2 across ALL wards at one range. Starts at 2. Free to retune.'],
+  sling:['Queen’s sling','2 across ALL wards at one range. Free to retune.'],
   mill:['Saw mill','1 to all ground troops here. Hold the nearest of them still. Ignores armour.'],
   choir:['Stone choir','Restore 1 wall in every standing ward, up to 4.'],
   kite:['Kite strings','3 to every wing across ALL wards, then 1 to the nearest here.'],
@@ -75,7 +75,10 @@ export function resolve(lines){
         l.pit=false
         continue
       }
-      if(t.d<=reach)l.wall=Math.max(0,l.wall-hit)
+      if(t.d<=reach){
+        if(l.guard)l.guard=false
+        else l.wall=Math.max(0,l.wall-hit)
+      }
     }
     clear(l)
     l.army.sort((a,b)=>a.d-b.d)
@@ -100,18 +103,18 @@ export function board(f,attack=false){
     const p=after[i]
     const name=(i===f.eye?'› ':'')+wards[i]
     if(l.lost)return name+(attack?' • yours':' • fallen')
-    const changed=l.wall!==p.wall||silhouette(l)!==silhouette(p)||l.pit!==p.pit
-    const row=x=>x.wall+' wall'+(x.pit?' + ditch':'')+' • '+silhouette(x)
+    const changed=l.wall!==p.wall||silhouette(l)!==silhouette(p)||l.pit!==p.pit||l.guard!==p.guard
+    const row=x=>x.wall+' wall'+(x.pit?' + ditch':'')+(x.guard?' + guard':'')+' • '+silhouette(x)
     return name+' / '+weapon(l)+' / '+row(l)+(changed?' → '+(p.lost?'BREACH':row(p)):'')
   }).join('\n')
 }
 export function sights(c,add,attack=false){
   const f=c.f
   f.lines.forEach((l,i)=>{
-    if(i===f.eye||(l.lost&&!attack))return
-    add('look'+i,'Command at '+wards[i],{group:'Curtain',hours:0,hint:l.lost?'Your foothold.':weapon(l)+' • '+works[l.work][1]},()=>{
+    if(i===f.eye||l.lost)return
+    add('look'+i,'Command at '+wards[i],{group:'Curtain',hours:0,hint:weapon(l)+' • '+works[l.work][1]},()=>{
       f.eye=i
-      c.log(wards[i]+' • '+(l.lost?'Your colours above the gate.':weapon(l)+'. '+works[l.work][1]))
+      c.log(wards[i]+' • '+weapon(l)+'. '+works[l.work][1])
     })
   })
   const sling=f.lines.find(l=>!l.lost&&l.work==='sling')

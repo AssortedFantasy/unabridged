@@ -36,11 +36,11 @@ function deploy(c){
 export function scene(c){
   const f=c.f
   if(!f.phase)return 'A rider in white has shot a message through the chapel window. “Seven bells to pull down the crown of Glory. At the eighth your hill will stand.” The old king offers you his sword with both hands. “Stranger, I have twenty thousand people here. Take the wall.”'
-  if(f.phase==='rig')return 'Fit one work on each ward. Selecting a mounted work swaps the two. All fire every bell. Lose two wards and the Heron Queen gets in. Only the bell moves the battle.\n\n'+f.lines.map((l,i)=>(i===f.eye?'› ':'')+wards[i]+' • '+works[l.work].join(' — ')).join('\n')+'\n\nFirst line, range 3 • '+north(f)
+  if(f.phase==='rig')return 'Fit one work on each ward. Selecting a mounted work swaps the two. All fire every bell. Lose two wards and the Heron Queen gets in. Only the bell moves the battle.\n\n'+f.lines.map((l,i)=>(i===f.eye?'› ':'')+wards[i]+' • '+works[l.work].join(' — ')+(l.work==='sling'?' Aim '+l.range+'.':'')).join('\n')+'\n\nFirst line, range 3 • '+north(f)
   const out=f.phase==='out'
   return (out?'Stride '+f.turn+' • take two wards to board. '+risks(f):'Bell '+f.turn+'/7 • hold two. '+safe(f)+' • '+f.stock+' loads of stone.')+
     '\n'+f.left+' orders • life at range now → after the bell. Works shoot first. Then troops close toward 0 and strike.\n\n'+board(f,out)+
-    (out?'\n\nYour reserves • '+(f.prison.map(k=>ranks[k][0]).join(', ')||'none')+'. New troops always available.':
+    (out?'\n\nYour reserves • '+(f.prison.map(k=>ranks[k][0]).join(', ')||'none')+'. One new column per ward per stride. Prisoners exempt.'+(f.lines.some(l=>l.guard)?' A guard absorbs one whole hit.':''):
       '\n\nQuarter given '+f.prison.length+'/3.'+(f.turn<7?' Next at '+(f.turn>=5?1:3)+' • '+north(f)+(countFalls(f.lines)?'. Fallen routes turn to the first standing ward.':''):' Last charge.'))
 }
 const risks=f=>['Rye ford','Bell foundry'].map((name,i)=>name+' '+(f.warn[i]||('at stride '+[5,8][i]))).join(' · ')
@@ -61,13 +61,14 @@ function wake(c,truce){
     ' And then there is no hill.\n\nThere is a man. He is getting up off his knees. The castle sits upon his head like a crown. He pulls a beard of firs free of his belt and steps across the valley. Every iron thing in Glory rings to the tread, even the nails in your boots. You walk straight over the parapet.\n\nThe queen catches you on the saddle behind her. “The old kings gave him a road to march. There are towns on it now.”')
   for(const l of f.lines){
     l.trapped=l.lost&&!l.saved
+    l.guard=!truce&&!l.lost&&!l.saved
     l.wall=l.lost?1:l.wall
     l.lost=false
     l.army=[]
     l.quiet=false
   }
   Object.assign(f,{phase:'out',turn:1,left:2,eye:0})
-  c.log('The empty suits of armour man your own engines. Everything you left intact works against you. Breached walls have one last bar. Take two wards and board. The third will give you finer control of his feet. Warn the valley before he reaches it, or take command in time.')
+  c.log('The empty suits of armour man your own engines. Everything you left intact works against you. Breached walls have one last bar.'+(truce?' The queen knows the countersign to send away the guards.':' A guard at each standing, occupied ward will block the first blow.')+' Take two wards and board. The third will give you finer control of his feet. Warn the valley before he reaches it, or take command in time.')
 }
 function inside(c,add){
   const f=c.f,i=f.eye,l=f.lines[i],act=order(c,add)
@@ -104,7 +105,9 @@ function outside(c,add){
       send(l,k,d)
       c.log(ranks[k][0]+' to '+wards[f.eye]+', range '+d+'. '+armyCard(k))
     }
-    for(const k of Object.keys(ranks))act('send'+k,'Send '+ranks[k][0],'Starts at 3. '+armyCard(k),()=>launch(k,3))
+    if(l.sent!==f.turn)for(const k of Object.keys(ranks))act('send'+k,'Send '+ranks[k][0],'Starts at 3. '+armyCard(k),()=>{
+      l.sent=f.turn;launch(k,3)
+    })
     for(const k of new Set(f.prison))act('free'+k,'Release '+ranks[k][0],'Old prisoners know the paths to range 1. '+armyCard(k),()=>{
       f.prison.splice(f.prison.indexOf(k),1);launch(k,1)
     },'',{group:'Old allies'})
@@ -116,6 +119,21 @@ function outside(c,add){
     }
     if(l.pit)act('bridge','Bridge the wolf pit','Remove the ditch before the attack.',()=>{l.pit=false;c.log('Two orchard gates laid over the hole.')},'',{group:'Ruses'})
   }
+  const [oven,church,mews]=f.lines
+  if(oven.lost&&!oven.spent&&f.lines.some(x=>!x.lost&&x.guard))act('flour','Fire the flour chute','Blow flour into every remaining helmet. Strip all guards.',()=>{
+    oven.spent=true
+    for(const x of f.lines)x.guard=false
+    c.log('A great sneeze of white dust. One by one the soldiers in the gallery remove their heads and tip the flour out. Nobody puts a head back on.')
+  },'',{group:'Captured works'})
+  if(church.lost&&!church.spent&&f.lines.some(x=>!x.lost))act('tocsin','Ring the office of sleep','Once. Silence all standing works this stride.',()=>{
+    church.spent=true
+    for(const x of f.lines)if(!x.lost)x.quiet=true
+    c.log('Three falling notes. The engines fold up like the wings of enormous moths.')
+  },'',{group:'Captured works'})
+  if(mews.lost&&!mews.spent&&f.warn.includes(''))act('flock','Loose the whole flight','Warn every remaining settlement at once.',()=>{
+    mews.spent=true;f.warn=f.warn.map(v=>v||'warned')
+    c.log('A hundred shadowy crosses run down the road before the mountain. Every window opens.')
+  },'',{group:'Captured works'})
   f.warn.forEach((v,i)=>{
     if(!v)act('warn'+i,'Fly to '+['Rye ford','the bell foundry'][i],'Get everyone clear before stride '+[5,8][i]+'.',()=>{
       f.warn[i]='warned'
