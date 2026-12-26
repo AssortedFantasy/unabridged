@@ -1,9 +1,11 @@
+import {mount,turnDrum,glass,glassMap,glassActions,secondSeal} from './axle.mjs'
 import { wards, kits, fixtures } from './streets.mjs'
 import {
   around, dial, exits, keeper, beats, enemy, gear, basic, drink, mix, word,
   streets, mend, pour, throwAt, fight, breakNut, quiet, danger, beat, wet, oily,
 } from './wash.mjs'
 import { citizens, instructions, errands, afterBeat, current, settle } from './tenants.mjs'
+import {attach,recordEnd,duetStep,echoLine,streetDuet} from './duets.mjs'
 
 const prizes = ['spark','pin','crumb','silk','bomb',...basic]
 function shuffle(c,xs) {
@@ -20,19 +22,11 @@ export function tuck(r,key,n = r.at) {
 }
 function join(rooms,a,b) { rooms[a].pipe = b; rooms[b].pipe = a }
 
-export function descend(c,index,city = false) {
+function roll(c,index,city) {
   const f = c.f, w = wards[index], sites = shuffle(c,w.streets), jobs = shuffle(c,Object.keys(fixtures))
   if (index===1 && jobs.indexOf('bell')<2) jobs.push(jobs.splice(jobs.indexOf('bell'),1)[0])
   const built = i => f.buildings.includes(i)
-  const kit = f.kit, max = 10 + (built(3)?3:0) + (c.rank('heart') >= 4?1:0)
-  const r = f.run = {
-    ward:index, city, returning:city&&f.train, at:0, dir:index===1?-1:1, rooms:[], turn:0, hp:max, max,
-    cap:(built(1)?7:5)+Number(c.trait('haul')>=2), left:(city?28:24)+(built(2)?6:0), edge:2+(kit==='cut'?1:0),
-    fireproof:kit==='torch', jumps:kit==='run'?2:0, ladle:kit==='cook', rubber:kit==='bolt',
-    prism:kit==='trim'?3:0, hand:kits[kit][2].slice(), view:'', aim:'', coins:0, haul:[],
-    down:0, fed:0, seal:false, gentle:false, parcel:false, milk:false, smoke:false,
-    cat:false, evade:false, pass:[], job:null, honours:[], train:[], saved:'',
-  }
+  const r={ward:index,rooms:[],seal:false,gentle:false,smoke:false,dir:index===1?-1:1}
   const exit = c.pick([4,5,7,8])
   const special = c.pick([1,2,10,11])
   const trouble = c.pick([4,8])
@@ -69,6 +63,21 @@ export function descend(c,index,city = false) {
     r.rooms[f.lost.at].wreck = f.lost
     f.lost = null
   }
+  return r
+}
+
+export function descend(c,index,city=false,second=-1){
+  const f=c.f,w=wards[index],built=i=>f.buildings.includes(i)
+  const kit = f.kit, max = 10 + (built(3)?3:0) + (c.rank('heart') >= 4?1:0)
+  const r = f.run = {
+    ward:index, city, returning:city&&f.train, at:0, dir:index===1?-1:1, rooms:[], turn:0, hp:max, max,
+    cap:(built(1)?7:5)+Number(c.trait('haul')>=2), left:(city?28:24)+(built(2)?6:0), edge:2+(kit==='cut'?1:0),
+    fireproof:kit==='torch', jumps:kit==='run'?2:0, ladle:kit==='cook', rubber:kit==='bolt',
+    prism:kit==='trim'?3:0, hand:kits[kit][2].slice(), view:'', aim:'', coins:0, haul:[],
+    down:0, fed:0, seal:false, gentle:false, parcel:false, milk:false, smoke:false,
+    cat:false, evade:false, pass:[], job:null, honours:[], train:[], saved:'',
+  }
+  Object.assign(r,roll(c,index,city))
   if (f.spare) { tuck(r,f.spare); f.spare='' }
   if (f.packed) { tuck(r,f.packed); f.packed='' }
   if (built(0)) tuck(r,'crumb')
@@ -84,6 +93,8 @@ export function descend(c,index,city = false) {
   if (f.ending==='both') r.ladle=true
   if (c.rank('craft')>=4) tuck(r,'pin')
   if (c.done('march:three')) r.left+=2
+  attach(c,r)
+  if(second>=0)mount(c,r,roll(c,second,false))
   f.menu=''
   f.runs++
   c.move('ratDrum')
@@ -93,6 +104,7 @@ export function descend(c,index,city = false) {
 export function abandon(c,cause) {
   const f = c.f, r = f.run
   if (!r) return
+  recordEnd(c,r,false)
   f.lost = r.hand.length||r.haul.length ? {ward:r.ward,at:r.at,goods:r.hand.slice(0,2),cargo:r.haul[0]||''} : null
   f.run = null
   f.menu = ''
@@ -132,6 +144,7 @@ function leave(c,washed = false) {
     r.coins += first?8:3
     r.haul.push(c.pick(ward.goods))
   }
+  secondSeal(c,r)
   if (f.buildings.includes(5) && r.haul.length) { r.coins+=3; r.haul.push(c.pick(r.haul)) }
   for (const id of r.haul) c.give(id)
   const cash = Math.floor(r.coins/3)+(r.seal && f.sofia==='writ'?5:0)
@@ -147,6 +160,7 @@ function leave(c,washed = false) {
     r.saved && word(r.saved)+' put by for your next expedition.',
   ].filter(Boolean).join(' '))
   settle(c,r)
+  recordEnd(c,r,true)
   f.run=null
   f.menu=''
 }
@@ -174,6 +188,7 @@ function summary(r) {
 export function streetScene(c) {
   const r = c.f.run
   if (!r) return 'The little streets are empty.'
+  if(r.view==='underclock')return glassMap(r)
   const w = wards[r.ward]
   if (r.view==='map' || r.view==='hinge') return [
     w.name+' · you are at '+dial(r.at)+'. Streets join their two neighbours. Numbers in brackets lead through pipes.',
@@ -189,7 +204,7 @@ export function streetScene(c) {
     'This district · '+w.danger,
     'Discovered · '+(c.f.recipes.map(key=>word(key)+'. '+gear[key][1]).join(' ')||'No mixtures yet.'),
   ].join('\n\n')
-  return summary(r)
+  return [r.other&&glass(r),echoLine(r,c.f),summary(r)].filter(Boolean).join('\n')
 }
 
 // Effects supply a narrative and spend exactly one beat. A turn of the large
@@ -207,8 +222,10 @@ export function streetActions(c,add) {
     r.view=''
     r.aim=''
     fn(messages)
+    duetStep(c,r,at,id,messages)
     beat(c,r,at,messages,current)
     afterBeat(c,r,messages)
+    turnDrum(r,messages)
     c.log(messages.join(' '))
     if (r.hp<=0 || r.left<=0) leave(c,true)
   })
@@ -219,7 +236,7 @@ export function streetActions(c,add) {
   })
   if (r.view) {
     screen('close','Back to the street','')
-    if (r.view==='map' || r.view==='rules') return
+    if (r.view==='underclock' || r.view==='map' || r.view==='rules') return
     if (r.view==='hinge') {
       for (let i=1;i<12;i++) if (i!==at && i!==6 && !exits(r,at).includes(i) &&
           !exits(r,p.pipe).includes(r.rooms[i].pipe)) {
@@ -268,6 +285,8 @@ export function streetActions(c,add) {
     },'Ways')
   }
   if (p.pool==='suds' || p.grate) free('rise',p.grate?'Climb the grate':'Ride a bubble home','End this round now with your cargo.',()=>leave(c),'Ways')
+  streetDuet(c,r,act,free,()=>leave(c))
+  if(r.other)glassActions(c,r,free,screen)
   screen('bag','Pocket · '+r.hand.length+'/'+r.cap,'bag','Throw, drink, mix or drop gear. Browse freely.')
   screen('map','Read the dial','map','All streets, pipes, pools, guards and loose goods.')
   screen('rules','How to play','rules','Wash, guarding, alchemy and your discoveries.')
@@ -455,3 +474,4 @@ function fixture(c,r,act,screen) {
       screen('hinge','Rewire the side pipe','hinge','Choose a new connection. Costs one beat to fix in place.')
   }
 }
+

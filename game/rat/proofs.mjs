@@ -3,6 +3,15 @@ const play = words=>words.split(' ').map(id=>'rat:'+id)
 const go = n=>Array(n).fill('rat:cw')
 const clock = play('choose ward0')
 const cook = play('kits kitcook back')
+const punch=answer=>({id:'rat:punch',answer})
+const two=[yard,clock,play('rise duet duetOn paired ward0 cw cw cw ccw ccw ccw rise choose ward5 cw cw cw cw ccw ccw ccw ccw rise')]
+const production=(n,script)=>[play('hour'+n+' stage'),[...script].map(v=>'rat:'+({R:'right',L:'left','.':'stay',B:'short',F:'long'})[v]),'rat:thirteen']
+const allSix=[two,
+  play('duet strip'),punch('RLR'),play('duet paired ward1 pace cw ccw rise'),
+  play('duet strip'),punch('LLLL..LL'),play('duet paired ward2 cw cw cw cw pace pace cw cw cw cw cw cw cw cw rise'),
+  play('duet strip'),punch('D'),play('duet paired ward3 pace pace pace pace pace pace cw ccw rise'),
+  play('duet strip'),punch('L'),play('duet paired ward4 cw cw cw cw cw cw ccw ccw ccw ccw ccw ccw rise')
+]
 
 const train = [
   yard,cook,clock,go(6),'rat:seal',go(6),play('rise works build0 back'),
@@ -15,6 +24,15 @@ const train = [
 ]
 
 export const tests = [
+  {name:'Two wax people',steps:two,check:c=>c.done('rat:duet0')&&c.done('rat:duet5')&&c.f.trace==='RRRRLLLL'},
+  {name:'A double peace',steps:[two,play('duet thirteen'),production(0,'RRRRRRLBBL'),
+    play('back kits kitrun packmilk back street axle first2 second0 underclock close'),go(6),
+    play('bag readymilk use6 turnover bag readysilk use6 seal turnover seal'),go(6),'rat:rise'],
+    check:c=>c.done('rat:peace0')&&c.done('rat:peace2')&&c.f.crossings.includes(2)},
+  {name:'The thirteenth street',steps:[allSix,play('duet strip'),punch('M'),play('duet thirteen'),
+    production(0,'RRRRRRLBBL'),production(1,'LLLBLLLLLB'),production(2,'LLLB'),production(3,'RR.F.F.R'),
+    production(4,'RRRRBBRRRRLLLL'),play('choice bed1'),production(5,'LLB..LLLRFRR'),
+    play('back choose ward0 cw duetspring rise')],check:c=>c.f.rescued.length===6&&c.has('ratHands')&&c.has('ratFork')},
   {name:'Borrow a coat and mix curds',steps:[yard,cook,clock,play('bag readybite use12 bag readymilk use12')],
     check:c=>c.f.run.rooms[0].pool==='curds' && c.f.run.hp===8},
   {name:'Leave a cache',steps:[yard,clock,go(2),'rat:bail',clock],
@@ -32,3 +50,4 @@ export const tests = [
     play('choose ward5 ccw ccw ccw ccw ccw ccw bag readymilk use6 bag readybite use6 pace seal ccw ccw rise works build5 back choose ward5 rise')],
     check:c=>c.done('rat:peace5')&&c.f.bank===4&&c.count('coin')===11},
 ]
+

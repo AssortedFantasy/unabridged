@@ -1,5 +1,8 @@
 const enter=['go:green','go:woods','go:fen','go:under','go:bone','go:ratkingJaw','ratking:join']
 const act=s=>s.split(' ').map(v=>'ratking:'+v)
+const little=s=>s.split(' ').map(v=>'rat:'+v)
+const outward=['bone','under','fen','woods','green','market','quay','free','ratYard']
+const roads=path=>path.map(v=>'go:'+v)
 const house=act('cases case0 open act0 actX actX actX actX actX')
 const breath=act('cases case0 open act0 act0 actX act0')
 const tall=act('cases case1 open act0 act0 act0 act0 act0 act1')
@@ -10,6 +13,10 @@ const wick=[enter,breath,breath,house,tall,act('well'),
   voyage('to2 to4 to7 to7 build load to4 land'),voyage('to1 axe to3 load to4 land'),act('speak ask15 say well'),
 ]
 export const tests=[
+  {name:'Chop goes to Lorn, Lint comes home',steps:[enter,act('cases case0 open act1 act0 act0 act0 table eat0 back'),roads(outward),
+    little('choose ward0 rise duet duetOn faces mask0 back choose ward0 duetmask cw cw cw ccw ccw ccw rise'),
+    roads([...outward.slice(0,-1).reverse(),'ratkingJaw']),act('seat puppet puppet0 cases case0 open trick act0')],
+    check:c=>c.done('rat:duet0')&&c.f.run.q[0].n==='Duff'&&c.f.run.q[0].h===3&&!c.f.run.shadow},
   {name:'A fixed address',steps:[enter,house,act('shop loaf')],check:c=>c.f.winners[0]===1&&c.has('bread',4)},
   {name:'A breath held',steps:[enter,breath],check:c=>c.f.air===1&&c.f.cash===3},
   {name:'Six seats bought and sold',steps:[enter,

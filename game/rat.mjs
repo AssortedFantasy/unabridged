@@ -1,3 +1,4 @@
+import {streetRoads,roadScene} from './rat/axle.mjs'
 // free ↔ ratYard. The drum is private clockwork. Every fourth beat advances
 // world time. Claims include rat:seal0…5, rat:peace0…5, rat:friend0…2,
 // rat:train, rat:roof/drain/both, rat:post/writ and rat:paw. Bringing the
@@ -8,6 +9,9 @@ import { word, gear } from './rat/wash.mjs'
 import { descend, streetActions, streetScene, abandon } from './rat/round.mjs'
 import { citizens, archive, interview, verdict } from './rat/tenants.mjs'
 import { tests } from './rat/proofs.mjs'
+import {benchScene,bench} from './rat/bench.mjs'
+import {cast} from './rat/duets.mjs'
+import {theatre,theatreScene} from './rat/theatre.mjs'
 
 const works = [
   ['A seed cake in every new pocket.',{bread:1}],
@@ -50,12 +54,15 @@ const here = f => [
 ].filter(Boolean).join(' ')
 function yard(c) {
   const f=c.f
+  const wind=theatreScene(c)||benchScene(c)
+  if(wind)return wind
   const body = [
     'A washerwoman is stitching little brass eyes onto a pile of dead rats. She catches you looking. “Rag, dear. Rag and wax. You leave your big self with me, pop inside one of these and run down the drain. You’ve never seen a town like it.”',
     'Try Stockpot Row. Go to Six. Fight Old Apron, or pour milk at her feet. Lift the seal and get out through a grate. Each round reshuffles the streets and pipes. You can always leave early.',
   ]
   if (!f.runs && !f.menu) return body.join('\n\n')
   const overview = [
+    f.duet&&'Understudy · '+(f.player<0?'plain wax':cast[f.player].name)+' · '+f.tapes[f.reel]+'.',
     'Kit · '+kits[f.kit][0]+(f.packed?' + '+word(f.packed):'')+(f.spare?' + '+word(f.spare):'')+(f.ally<0?'':' · '+citizens[f.ally].person),
     f.bank+' chips · '+f.seals.length+'/6 seals · '+f.kind.length+'/6 at peace · '+f.stories.length+'/6 scraps.',
     f.lost && 'Lost cache at '+(f.lost.at||12)+' in '+wards[f.lost.ward].name+'.',
@@ -86,7 +93,10 @@ function yardActions(c,add) {
     c.log(({choose:'You lay your little finger across the brass dial.',kits:'She unrolls a strip of oilskin covered in little hooks.',records:'You spread the damp papers under the hot iron.',stairs:'You crouch at the foot of the stairs.',works:'The men at the hole raise their little lamps.',assembly:'There’s a great shuffling as the families find their seats.'})[to] ||
       (to.startsWith('deal')?'You take a seat beside '+citizens[Number(to.slice(4))].person+'.':'You return to the washing trough.'))
   })
+  if(f.menu)theatre(c,add,menu)
+  if(f.menu==='show')return
   if (f.menu) menu('','Back to the Yard','','back')
+  if(f.menu)bench(c,add,menu)
   if (f.menu==='choose') {
     for (const [i,w] of wards.entries()) {
       add('ward'+i,w.name+(f.kind.includes(i)?' · friendly':f.seals.includes(i)?' · claimed':''),{
@@ -166,6 +176,7 @@ function yardActions(c,add) {
   menu('kits','Fit out your rat',kits[f.kit][0]+' · '+kits[f.kit][1])
   menu('works','Build under the street','Spend chips and claim the workshops unlocked by seals.')
   menu('stairs','Visit the tenants’ stairs','Household requests, travelling companions and where to find them.')
+  if(f.runs)menu('duet','Wind a second rat at the bench','Program an understudy to run the streets with you. Rescue the missing wax people.')
   if (f.runs) menu('records','Read the damp papers','District histories and scraps you have found.')
   interview(c,add)
   if (!f.train && civic(f)) add('train','Draw the city train',{group:'Three carriages',hint:'A 28-beat run. Couple at Three, Six and Nine. Pull the brake at Twelve, then get out.'},()=>descend(c,c.pick(f.seals),true))
@@ -186,6 +197,7 @@ export default {
   id:'rat', title:'The Little Flood',
   guide:{at:'free',text:'Borrow a clockwork rat and ride the wash through the sewers under Lorn.'},
   places:{
+    ratClockStreet:{name:'Thirteenth Street',links:[],desc:'Two concentric drums fill a little archway under the clock.'},
     ratYard:{name:'Washerwoman’s Yard',links:['free'],desc:'A long trough of black stone and an alley of drying sheets. A brass dial with twelve holes runs round the drain.'},
     ratDrum:{name:'The Twelve Streets',links:[],desc:c=>c.f.run?wards[c.f.run.ward].name+' · '+(c.f.run.returning?'The big paw':c.f.run.city?'The city train':'The Little Flood'):'The drum has stopped.'},
   },
@@ -194,18 +206,24 @@ export default {
     ratWrit:{name:'Little pardon',desc:'A court order paying five extra coin on every seal you bring to the Yard.',tags:'paper',slot:'charm',traits:{speech:2,heart:1},value:22},
     ratKey:{name:'Hairpin key',desc:'The Company will reverse the wash for you anywhere in the drum.',tags:'brass metal key',slot:'tool',traits:{guile:1,focus:2},value:24},
     ratTable:{name:'Table set for two',desc:'Fit for a pair of travellers as small as your thumb. Set it up at the Fox and Firkin.',tags:'furnishing art',value:22},
+    ratFork:{name:'Teacher’s tuning fork',desc:'Once per outing with an understudy, reverse the wash by sounding the missing bell.',tags:'metal tool',slot:'tool',traits:{focus:2,lore:1}},
+    ratHands:{name:'The hands of the clock',desc:'Two little swords that fit inside one another. They open the thirteenth street under the Yard.',tags:'blade metal',slot:'hand',traits:{speed:2,stealth:1,blade:1}},
   },
   init:()=>({
     runs:0,returns:0,bank:0,kit:'torch',menu:'',packed:'',spare:'',run:null,lost:null,
     kind:[],seals:[],stories:[],buildings:[],recipes:[],friends:[0,0,0],deals:[0,0,0],
     ally:-1,train:false,ending:'',sofia:'',cat:false,supper:false,
+    duet:false,heard:false,tapes:['M','RRRR..RR','LLLRRR'],reel:0,trace:'',rescued:[],player:-1,mask:-1,
+    crossings:[],front:0,show:null,past:null,parts:[],best:Array(6).fill(0),review:0,finalShift:0,rewind:false,
   }),
   scene(c) {
+    if(c.at==='ratClockStreet')return roadScene(c)
     if (c.at==='ratYard') return yard(c)
     if (c.at==='ratDrum') return streetScene(c)
     if (c.at==='inn'&&c.f.supper) return 'There are two little chairs at the end of the long table. Tonight someone has left them a raisin, sliced very thin.'
   },
   actions(c,add) {
+    streetRoads(c,add,descend)
     if (c.at==='ratYard') yardActions(c,add)
     else if (c.at==='ratDrum') streetActions(c,add)
     else if (c.at==='inn' && c.has('ratTable') && !c.f.supper) {
@@ -233,3 +251,4 @@ export default {
   defeat(c) { abandon(c,'The string snaps.') },
   tests,
 }
+

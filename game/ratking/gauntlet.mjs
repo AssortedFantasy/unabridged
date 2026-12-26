@@ -1,5 +1,6 @@
 // A scare is simultaneous. Preview, live play and the solver in our local replays
 // use the same pure step. A visitor's n is unique within that delegation.
+import {stepShadow} from './understudy.mjs'
 export const names = ['Chop','Slit','Grout','Widow','Moth','Kite']
 export const jobs = ['cook','counterfeiter','mason','undertaker','actor','captain']
 export const roles = {
@@ -110,6 +111,7 @@ export function play(r,move) {
     if(thief.k==='hand'&&r.cash){r.cash--;thief.p++}
     if(i===2&&r.q.some(v=>v.k==='balm'))for(const v of r.q)if(v.k!=='balm')v.h++
   }
+  stepShadow(r,r.fled.length-start)
   return r
 }
 export const over = r=> !r.q.length || r.acts.length===r.seat.length

@@ -7,6 +7,7 @@ import {hearingScene,hearings,newCoaches} from './ratking/hearing.mjs'
 import {suits} from './ratking/suits.mjs'
 import {seaActions,seaScene} from './ratking/river.mjs'
 import {hasLine,spoken} from './ratking/vessels.mjs'
+import {openTo,desk,bench} from './ratking/understudy.mjs'
 import {tests} from './ratking/proofs.mjs'
 
 const at='ratkingJaw'
@@ -26,6 +27,7 @@ function shop(c,add){
 }
 export default {
   id:'ratking',title:'The Low King',
+  needs:['rat'], // Only the two-way understudy replay needs Lorn.
   guide:{at:'bone',text:'Take the levers of a living dungeon. Six rats share a crown and only one visitor can have a wish.'},
   places:{ratkingJaw:{name:'The Parliament of Teeth',links:['bone'],desc:'Far below the hunters’ soup pots, a little golden staircase descends into a mouth big enough to swallow a town.'}},
   items:{
@@ -39,12 +41,13 @@ export default {
     ratkingRing:{name:'The champion’s ring',slot:'charm',tags:'metal gold',traits:{heart:2,sail:2},desc:'For the little champion. For coming up again.'},
   },
   init:()=>({begun:false,seat:[0,1,2,3,4,5],deals:Array(6).fill(0),ready:Array(6).fill(false),laws:bills.map(()=>false),
-    deep:null,pack:false,lumber:false,immune:false,docks:Array(9).fill(false),lex:Array(7).fill(false),speech:[-1,-1,-1],again:0,question:-1,reading:-1,
+    puppet:-1,deep:null,pack:false,lumber:false,immune:false,docks:Array(9).fill(false),lex:Array(7).fill(false),speech:[-1,-1,-1],again:0,question:-1,reading:-1,
     winners:suits.map(()=>-1),medals:[false,false,false],coat:false,cash:0,air:0,page:'',plays:0,which:-1,who:-1,bill:-1,fix:-1,run:null,before:null,coaches:[],bait:false}),
   scene(c){
     if(c.at!==at)return
     const f=c.f
     if(!f.begun)return intro
+    if(f.page==='puppet')return desk(c)
     const body=seaScene(c)||hearingScene(c)||courtScene(f)
     if(f.run||f.deep)return body
     if(body)return summary(f)+'\n\n'+body
@@ -80,6 +83,8 @@ export default {
       return
     }
     hearings(c,add,goto)
+    if(f.page==='seat'&&openTo(c).length)goto('puppet','Invite a wax rat from Lorn')
+    bench(c,add)
     seaActions(c,add,goto)
     court(c,add,goto)
     if(f.page==='shop')shop(c,add)

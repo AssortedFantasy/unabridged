@@ -21,6 +21,8 @@ A law takes four votes, one royal breath and the listed silver. The first rat al
 
 Bread buys one extra pull in the kitchen. Guile plus Focus of 4 adds a pull. Complete the train run or hold the Hairpin key from [The Little Flood](rat.md) for another. Five pulls maximum. Trade dungeon silver for coin, rope or ink.
 
+Rescue wax people with an understudy in [The Little Flood](rat.md). Choose **Rebraid the King** to invite one. It starts on the first visitor. Each room advances the selected reel from Lorn around the surviving line. Spend a pull to play one trick per audience. Each private dinner also unlocks a royal mask at the winding bench in Lorn.
+
 ## Spoilers
 
 With the original braid, bite Duff for 3 in **A house on a cart** and stand aside five times to give Yen the house and open a free bakery. For a royal breath instead, bite Duff, mark Yen, stand aside and use Widow’s funeral. You can do this before settling the case for Yen.
@@ -38,3 +40,4 @@ Try taking Chop in the chair for three more rations. Widow can deliver one word 
 The easiest first voyage starts on slack water. Sail to the Quarry, take CARRY, go to the Heart and deliver. Return to Parliament and launch again. For MYSELF, sail to the Lung, wait out both red pulses, take the word, go to the Heart and deliver. If Vein won his case, the pulses start one step later.
 
 For the word at the Well, put the old alphabet to a vote and cut both passages. Saw timber and borrow a saw at the Quarry. Head through the Fist and Beach, building each cut for one timber. Take AGAIN to the Heart. After three sentences, let Wick speak once more to his sisters for a ring or to the old rat for a seventh dungeon room.
+

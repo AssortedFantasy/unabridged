@@ -1,6 +1,7 @@
 import {names,moves,lines,visitor,details,play,over,survivors,preview} from './gauntlet.mjs'
 import {suits,company} from './suits.mjs'
 import {tandem,braid,solved} from './court.mjs'
+import {wind,caption,trick} from './understudy.mjs'
 const off=(f,i)=>i>=suits.length?f.coaches[i-suits.length]:suits[i]
 const guests=(f,suit)=>suit.party.map((row,i)=>{
   const v=visitor(row)
@@ -17,6 +18,7 @@ function start(c){
   const f=c.f, q=guests(f,off(f,f.which)),seat=f.seat.slice()
   f.run={seat,q,links:seat.map((_,i)=>tandem(seat,i)),cash:firstSilver(f),pulls:pulls(c),song:f.winners[2],
     guest:'',acts:[],merits:Array(6).fill(false),fled:[],blind:f.laws[2],safe:'',free:f.speech[1]===4}
+  wind(c,f.run)
   f.bait=false;f.page='';f.before=null;f.recess=f.laws[3]
   c.log('A horn sounds in the roof of the mouth. Six tails tighten. '+q[0].n+' leads the way.')
 }
@@ -65,7 +67,7 @@ export function hearingScene(c){
     const i=r.acts.length
     return ['Room '+(i+1)+'/'+r.seat.length+' · '+(i===5&&r.seat.length===7?'the old rat’s room':rooms[Math.min(i,5)])+' · '+nextSeat(r),
       details(r.q)+'\n'+r.cash+' silver · '+r.pulls+' pulls · '+r.fled.length+' fled'+(r.guest?' · '+r.guest+' safe at supper':'')+(r.safe?' · '+r.safe+' blindfolded':''),
-      off(f,f.which).wishes?'Only one speaks. A lone survivor gets their wish permanently. Drive all away for one royal breath.':'Get '+off(f,f.which).party[0][0]+' through alone for full pay.',
+      caption(r)||(off(f,f.which).wishes?'Only one speaks. A lone survivor gets their wish permanently. Drive all away for one royal breath.':'Get '+off(f,f.which).party[0][0]+' through alone for full pay.'),
       (r.q.some(v=>v.m)?'* Mark adds 2 to the next scare. ':'')+(r.links[i]||r.free&&i?'A flight here restores a pull. ':'')+
       (f.page==='pull'?'Pull a visitor to the front or borrow the next rat. Each costs one pull.':f.page==='protect'?'Ignore direct scares this room. Broken glass and supper still work.':'Ties favour the front. At zero nerve a visitor flees and drops their purse.')
     ].join('\n\n')
@@ -135,6 +137,7 @@ export function hearings(c,add,goto){
   offer(0);offer(1)
   if(f.deals[rat]&&(rat!==0||!r.guest))offer(2)
   offer(-1)
+  trick(c,add)
   if(r.pulls&&(r.q.length>1||i<r.seat.length-1))goto('pull','Pull a visitor or swap rats · '+r.pulls+' left')
   if(r.blind)goto('protect','Use the blindfold')
   if(f.before)add('undo','Undo the last room · once',zero,()=>{

@@ -41,7 +41,53 @@ Even after fighting a keeper you can try for friendship another time. Come home 
 
 Run errands for the local houses, then return to the Yard. On the tenants’ stairs, borrow one friend’s help and hear their household question. You can change companions whenever you like. Household decisions are permanent.
 
+### A second rat
+
+After your first outing, visit the **winding bench** in Washerwoman’s Yard. Switch on an understudy to bring one into every outing, including the train. Switch it off at the same bench.
+
+The understudy starts at Twelve and walks a looping paper reel immediately after your action, before traps and the wash. It cannot get hurt. Swap places once per outing instead of playing the current instruction. You can also skip two instructions without spending a beat. The bracketed letter is the next step.
+
+| Punch | Move |
+|---|---|
+| R, L | Clockwise or back one street |
+| F, B | Leap forward or back two |
+| . | Wait |
+| P | Take the side pipe, or wait if there is none |
+| W | Follow the wash one street |
+| M, D | Mirror your stride or copy it |
+
+Three reels are saved. Select one and punch a strip of up to 24 instructions. You can also copy your last walk, including a failed one. Only the first 24 beats are recorded. Pipes follow the new layout, and pool rides count as waits.
+
+Each district has a missing wax person. **See rescues and cast a helper** at the bench for the conditions. Fulfil the request, then surface safely. Each rescue earns four chips and unlocks a travelling role for the understudy. You can still bring an ordinary helper.
+
+### Under the bench
+
+Rescue two people. **Look under the bench** for another city, where you can replay the morning of the old flood. These are free performances. There is no damage or loss of equipment. You drive one rat. Reels A and B drive the other two. All start at Twelve. Here a P crosses to the opposite number. Read the movement previews. You get two leaps, three brakes and one rewind per performance. Braking a reel for the beat keeps the rat still and saves that instruction for later.
+
+A rat picks up a package by landing on it with empty paws. You take priority over A, then B. Carry it to Twelve. When a job says **via Six**, the package must visit Six first. A collector can make one rat drop a package, but two standing together are safe. Finish a new memory for five chips and a lasting benefit. Improve a best time for two more chips.
+
+### Thirteenth Street
+
+Finish **The teacup**, or any three memories, then go to Thirteenth Street from the Yard. Mount two different districts. You have 32 beats before improvements. Each wash moves the contents of the active district, then switches you to the same number in the other. Read the other dial at any time. Guards and pools wait where you left them. Wax, pockets, time, the understudy and the haul go with you. Tenant errands and new wax rescues wait for single outings.
+
+Spend a notch to switch early, exchange pools or swap loose goods and chips at your number. These do not cost a beat. Start with two notches. Each matching royal dinner adds one. In order from Stockpot Row to Penny Weight, the districts match Chop, Slit, Grout, Widow, Moth and Kite.
+
+Take both seals home on one outing to bridge a pair. Each still counts for peace and workshops. When you pair those districts again you gain both benefits.
+
+| District | Bridge benefit |
+|---|---|
+| Stockpot Row | An extra seed cake |
+| The Silken Mile | An extra notch |
+| Bell School | Four more beats |
+| The Mercy Baths | Rubber insulation |
+| The City Gaol | A grate at Six in both districts |
+| Penny Weight | Six chips |
+
+Three different bridges, or the last memory’s clock hands, open a two-way road from Thirteenth Street to the Rib Roads.
+
 ## Connections
+
+At the Parliament of Teeth off the Rib Roads, [The Low King](ratking.md) offers six private dinners. Every dinner opens a different royal mask at the winding bench. Borrow one to give the understudy a trick once per outing. Rescued wax people can join the King's braid as visiting helpers. A visit to the roof gives another leap in the second city, and reuniting Sofia with Pill grants an extra brake.
 
 Charting the [Pear Sea](sail.md) unlocks the Wire walker early. Mastering [silk weaving](silk.md) opens the Gem cutter. The silk union, a [quiet robbery](heist.md), graduating from the [School of Cases](words.md) and keeping house in [Aul](after.md) can each cover the cost of a different packed supply. Craft 4 adds a pin and Heart 4 adds one wax.
 
@@ -75,3 +121,17 @@ The assembly’s choice is final. The eaves give a leap and a ride to the Blue S
 ### Sofia
 
 Look for a story on the dial in each district. Reading it survives a loss. Interview Sofia after all six. Returning her to Pill opens a one-chip ride to the inn. Giving evidence instead earns the **Little pardon** and five extra coin each time you bring home a seal.
+
+### Finding the wax people
+
+- With the original M reel, walk clockwise three times in Stockpot Row, then walk back. In Penny Weight walk four steps clockwise, then back.
+- On the Silken Mile, punch RLR. Wait once, go clockwise and step back.
+- At Bell School try LLLL..LL. Walk four steps clockwise, wait twice, walk twice and get out.
+- At the Mercy Baths use D. Wait at Twelve for the rain to arrive, wait another beat in it, then walk together to One.
+- At the City Gaol use L. Walk clockwise to Six and back through Three.
+
+For the last performance, rescue everyone or hear three of Wick’s sentences at Parliament. The first five memories are playable with the original two reels and no help from the Low King. Posy’s last bed is a permanent choice between a spring to Twelve and a free patch of four wax once per paired outing.
+
+### Two friendly keepers
+
+Fit the Runner and pack milk. Put Bell School first, Stockpot Row second. Walk clockwise six times. Pour milk at Six on beat seven. Switch early to the school. Snare the child at Six with silk on beat eight. The wash returns you to the Row. Lift the seal, switch early, lift the other seal and walk back to Twelve.
