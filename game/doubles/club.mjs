@@ -1,6 +1,7 @@
 import {partners,meets,cups,start,rules,foe,figures,judge,partnerAt,takeBeat,tally,target} from './program.mjs'
 import {getSkill,skills} from './partners.mjs'
 import {streets} from './night.mjs'
+import {shows,state,effect,curtain} from './company.mjs'
 
 const title=s=>s.charAt(0).toUpperCase()+s.slice(1)
 // Optional game/lists/float.mjs history: [human move, partner move, human board].
@@ -49,12 +50,12 @@ export function clubText(c){
   }
   const m=meets[r.kind],k=partnerAt(r),v=foe(r),u=r.us
   return [
-    m.name+' · Beat '+(r.i+1)+'/'+r.line.length+' · '+scoreboard(r),
+    m.name+' · Beat '+(r.i+1)+'/'+r.line.length+' · '+(r.art?state(r):scoreboard(r)),
     m.rule,
     'You on '+u.x+' · '+partners[k].name+' on '+u.y+' · Push '+u.push+'/3 · Calls '+r.calls,
     pairLine(r)+(r.adjust?' (using a call)':''),
     v?m.them+' skate '+v.fig+' now for '+v.points+'.':'Straight restores 1 push. Two lanes cost 1.'+(f.path[k]==='flight'?' Lifts are free.':' Lifts cost 1 extra.'),
-    u.used.length?'Used here · '+u.used.join(', ')+'. Last · '+u.last+'.':'',
+    !r.art&&u.used.length?'Used here · '+u.used.join(', ')+'. Last · '+u.last+'.':'',
     wish(f,r,k),
     r.help?'\n'+rules:''
   ].filter(Boolean).join('\n')
@@ -62,16 +63,17 @@ export function clubText(c){
 
 function finish(c){
   const f=c.f,r=f.run,kind=r.kind,m=meets[kind]
+  f.last={key:r.crew[0],line:r.line,tape:r.tape,lifts:r.lifts,beats:r.beats,kind,score:r.us.score}
+  for(const k of r.crew)if(!f.invited[k]&&r.wishes[k]>=partners[k].need){
+    f.invited[k]=true
+    c.log(partners[k].name+' has a private invitation for you. Talk off the ice.')
+  }
+  if(r.art)return curtain(c,r)
   const score=tally(r,r.us),against=target(r),win=score>=against,first=win&&!f.won[kind]
   const result=score+'–'+against+(kind==='flags'?' flags':kind==='crown'?' sections':kind==='bank'?' in the bank':' marks')
   f.result=m.name+' · '+(win?'Won':'Short')+' · '+result+' · '+r.beats.join(', ')+'.'
   c.log(f.result)
   f.best[kind]=Math.max(score,f.best[kind]||0)
-  f.last={key:f.key,line:r.line,tape:r.tape,lifts:r.lifts,beats:r.beats,kind,score:r.us.score}
-  for(const k of r.crew)if(!f.invited[k]&&r.wishes[k]>=partners[k].need){
-    f.invited[k]=true
-    c.log(partners[k].name+' has a private invitation for you. Talk off the ice.')
-  }
   if(first){
     f.won[kind]=true
     c.xp('heart',2)
@@ -101,15 +103,15 @@ function skate(c,add){
     const move=judge(r,u,x,y,lift,skill)
     if(!move)return
     const {fig,points,next}=move
-    const detail=[(move.fresh?'First '+fig:title(fig))+' +'+points,
+    const detail=[r.art?state({...r,i:r.i+1,beats:[...r.beats,fig]},effect(r,move)):(move.fresh?'First '+fig:title(fig))+' +'+points,
       move.echo?'includes copy':'',move.join?'includes finish':'',
       r.kind==='flags'?(points>v.points?'your flag':points===v.points?'tie':'their flag'):'',
       r.kind==='bank'&&x===y?'bank '+next.bank:'','push → '+next.push
     ].filter(Boolean).join(' · ')
-    add(lift?'lift':'lane'+x,(lift?'Lift '+partners[k].name+' to '+x+' ·':(x===u.x?'Straight on ':'Skate to ')+x+' · '+title(fig))+' +'+points,
+    add(lift?'lift':'lane'+x,(lift?'Lift '+partners[k].name+' to '+x:(x===u.x?'Straight on ':'Skate to ')+x+' · '+title(fig))+(r.art?'':' +'+points),
       {hours:0,group:'Skate with '+partners[k].name,hint:detail},()=>{
         const note=takeBeat(r,move,lift,skill)
-        c.log((lift&&k==='sedge'?'You lift Sedge. For a second the soles of her boots are higher than the roofs of the stands.':figures[fig][1])+' '+title(fig)+' +'+points+'.'+note)
+        c.log((lift&&k==='sedge'?'You lift Sedge. For a second the soles of her boots are higher than the roofs of the stands.':figures[fig][1])+' '+title(fig)+(r.art?'':' +'+points)+'.'+note)
         if(r.i===r.line.length)finish(c)
       })
   }
@@ -124,7 +126,11 @@ function skate(c,add){
       })
   }
   add('rules',r.help?'Fold the scorecard':'Read the figure rules',{group,hours:0},()=>{r.help=!r.help;c.log(r.help?'The figures are in order of precedence.':'You tuck the card away.')})
-  add('stop','Step off early',{group,hours:0,hint:'Abandon just this run. No entry fee.'},()=>{f.run=null;c.log('You wave the boy through. The next pair take the ice.')})
+  add('stop','Step off early',{group,hours:0,hint:'Abandon just this run. No entry fee.'},()=>{if(r.art)c.move(shows[r.kind].at);f.run=null;c.log('You wave the boy through. The next pair take the ice.')})
+}
+export function startShow(c,id,m){
+  const skill=getSkill(c.f,m.key)
+  c.f.run=start(id,m.key,2+Number(c.rank('heart')>=3)+(skill==='wire'?2:0),m.line)
 }
 export function clubActions(c,add){
   const f=c.f
@@ -142,6 +148,7 @@ export function clubActions(c,add){
     return
   }
   if(f.key)for(const [id,m] of Object.entries(meets)){
+    if(shows[id])continue
     if(id!=='school'&&!f.won.school)continue
     if(id==='crown'&&countCups(f)<2)continue
     const calls=1+Number(c.rank('heart')>=3)+Number(!!f.path[f.key])+(f.path[f.key]==='wire'?2:0)

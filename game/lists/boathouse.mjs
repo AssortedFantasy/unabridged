@@ -3,7 +3,7 @@ import {jobs,jobOf,partners,ship,exchange,preview,waves,advance} from './float.m
 export const fresh=()=>({crew:'fia',page:'',won:{},run:null,tape:[],setting:'',regattas:0,solved:false})
 export const items={
   listsOilskins:{name:'Double sleeves',slot:'body',traits:{sail:1,rain:2,guard:1},tags:'cloth waterproof',desc:'Oilskins stitched from a right-hand coat and a left-hand one.'},
-  listsFoil:{name:'Reed foil',slot:'hand',traits:{focus:2,blade:1,speed:2},tags:'weapon blade reed',desc:'The blade is the length of the shore you stood on as a child.'},
+  listsFoil:{name:'Reed foil',slot:'hand',traits:{focus:2,blade:1,speed:2},tags:'weapon blade reed',desc:'The length of the shore you stood on as a child. Wear it in a single bout for Two banks, a guard against blades and blows.'},
 }
 const group='Floating boards'
 const names=['Near','Far']
@@ -40,7 +40,7 @@ export function scene(c,e){
   if(p.page==='crew')return 'Choose a partner. Yard teachers join after a lesson. A pupil or guard can follow the drill you write at the yard. The Cutwater skater follows your latest performance.'
   const chosen=mate(c,e)
   return ['Partner · '+chosen.name+' · '+line(e,chosen.pattern),
-    !know(c)?'Fia Two-Fathers wants a second on the moving water. Start with a dry crossing. Any loss costs only time.':
+    !know(c)?'Fia Two-Fathers wants a second on the moving water. Start with a dry crossing. Any loss costs only time. For cargo work without a sword, take the path to the four locks.':
     total(p)<3?'Find the window, shirts and lamps in the old flood. '+total(p)+'/3 recovered.':
     !p.won.return?'Both fathers have come to make the crossing.':'The old flood is over. There are two names on the door of the boathouse.',
     p.won.return&&!c.done('doubles:door')?'The other girl was last seen under the millpond at Cutwater Ice Club in the Pale Reach.':'',

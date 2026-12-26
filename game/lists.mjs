@@ -34,15 +34,17 @@ const moves = {
   bind:  ['Disarm',3,0,0,2,0,0,'Blade 6. With positive ground, turn a blade and win outright.'],
   spring:['Pass behind',2,-2,0,0,1,3,'Blade 8. Close two. Blunt at 0. Push three.'],
   finish:['Master cut',2,0,0,2,3,0,'Blade 10. Blade at any distance for three touches.'],
+  reed:  ['Two banks',2,0,0,2,0,0,'Turn a blade, blunt blow or drive into one touch. Half sword slips through.'],
 }
 const basic = Object.keys(moves).slice(0,7)
 const blades = ['cut','dart','arch','mill','short','stop','finish']
-const turns = ['turn','toll','cross','bind']
-const specials=['stop','seize','cross','short','bind','spring','finish']
+const turns = ['turn','toll','cross','bind','reed']
+const specials=['stop','seize','cross','short','bind','spring','finish','reed']
 function techniques(c,d){
   const rank=c.rank('blade')
   return specials.filter((k,i)=>!d.used?.includes(k)&&(
-    rank>=[2,3,4,5,6,8,10][i]||k==='seize'&&c.trait('might')>=2||
+    rank>=[2,3,4,5,6,8,10,Infinity][i]||k==='seize'&&c.trait('might')>=2||
+    k==='reed'&&(c.wears('listsFoil')||c.state.bag.doublesTicket&&c.wears('doublesTicket'))||
     k==='cross'&&c.trait('focus')>=2||k==='short'&&c.tagged('blade').some(id=>c.wears(id))
   )&&(k!=='bind'||d.ground>0))
 }
@@ -137,7 +139,7 @@ function hit(key,enemy,range) {
   if(blades.includes(key) && key!=='short' && turns.includes(enemy))
     return {points:enemy==='toll'?0:enemy==='cross'?-2:-1,push:enemy==='toll'?-2:0,steal:0,counter:true}
   if(['butt','staff','heave','coil','slip','seize','spring'].includes(key)) {
-    if(enemy==='thorn') return {points:-1,push:0,steal:0,counter:true}
+    if(enemy==='thorn'||enemy==='reed') return {points:-1,push:0,steal:0,counter:true}
     if(enemy==='slip' && ['butt','staff','seize','spring'].includes(key)) return {points:0,push:0,steal:0,counter:false}
   }
   return {points,push,steal:key==='seize'?2:Number(key==='coil'),counter:false}
@@ -158,7 +160,7 @@ function exchange(d,choice){
     echoes:d.id==='shade' && choice===foe ? d.echoes+1 : 0,
     pommels:d.pommels+Number(choice==='butt' && a.points>0),
     parries:d.parries+Number(['turn','cross'].includes(choice) && b.counter),
-    steel:d.steel || blades.includes(choice) || ['turn','cross','bind'].includes(choice),
+    steel:d.steel || blades.includes(choice) || ['turn','cross','bind','reed'].includes(choice),
   }
   if(specials.includes(choice)) r.used=[...(d.used||[]),choice]
   if(choice==='bind'&&d.ground>0&&b.counter) r.disarmed=true

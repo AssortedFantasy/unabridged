@@ -15,6 +15,12 @@ const south=['frost','high','pass','market','green','listsYard','listsSlip'].map
 const home=[night,d('up'),south,l('pairlesson floatturn floatcut pairyard floatcut floatdart floatheave floatheave floatrest floatdart floatheave'),
   l('pairshirts floatturn floatcut floatback floatturn floatbutt pairlamps floatturn floatturn floatcut floatbutt floatback floatcut'),
   l('pairreturn floatturn floatturn floatbutt floatback floatcut floatcut tapping north')]
+const club=['go:frost','go:doublesClub']
+const tour=[regular,club,d('bookporters'),'go:frost','go:high',d('stage'),line('4L112L432'),club,
+  d('jory echo'),line('2454565L'),d('askjory'),'go:frost','go:red',d('pane3 pane5 glass'),club,
+  d('booklanterns'),'go:frost','go:red',d('stage'),line('111124223'),club,
+  d('tal school'),line('532121'),d('asktal'),'go:frost',d('test price spring'),'go:doublesClub',
+  d('bookduel'),'go:frost',d('stage stop stage'),line('113111113'),'go:doublesClub',d('coach carred')]
 export const tests=[
   {name:'Climb the falls',steps:[cups,d('crown'),line('5434553121')],check:c=>c.done('doubles:crown')&&c.has('doublesChain')},
   {name:'A call can be retracted',steps:[road,d('tal school left undo right rules rules stop sedge school'),line('54L434')],check:c=>c.has('doublesBoots')},
@@ -25,4 +31,7 @@ export const tests=[
   {name:'Hold the door',steps:[night,d('loaf up book teachbell school stop')],check:c=>c.done('doubles:door')&&c.has('doublesOar')&&c.f.taught==='33213242'},
   {name:'Rewind on the street',steps:[begin,d('pit streetwindow streetRules mine2 unpick'),pairs('24 26'),d('up jory pit back'),pairs('26 35 14 24 32'),d('up book teachself flags')],check:c=>c.has('doublesCoat')&&c.f.run.line==='34345454'},
   {name:'Two sisters on the old channel',steps:[home,d('book teachriver school stop south'),l('crew crewice pairRace')],check:c=>c.done('lists:sisters')&&c.f.taught.length===10&&c.state.flags.lists.reach.run.quick},
+  {name:'Tour the three houses',steps:tour,check:c=>c.done('doubles:tour')&&c.has('doublesBell')&&c.at==='red'},
+  {name:'Give May her own programme',steps:[home,d('booksisters south stage'),line('3242224232'),'wear:doublesTicket','go:listsYard',l('kit reed')],check:c=>c.has('doublesTicket')&&c.state.flags.lists.duel.you===1},
+  {name:'The children lend their runners',steps:[firstStreet,d('up'),south,'go:listsLocks',l('roundflour runners gate3 unwind gate0 gate1 gate0 gate3 gate3 collect')],check:c=>c.done('lists:locks')&&c.has('bread',4)},
 ]

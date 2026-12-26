@@ -1,5 +1,6 @@
 // Travel is always down the strip. A digit is the lane at the end of one beat.
 // A raised hand (in lifts) spends one extra push. Both teams use the same judge.
+import {shows,setup,effect} from './company.mjs'
 export const partners = {
   sedge:{
     name:'Sedge',line:'4454543345',wish:'one lift',figure:'lift',need:1,
@@ -18,6 +19,7 @@ export const partners = {
   }
 }
 export const meets={
+  ...shows,
   school:{
     name:'Sunday school',length:6,goal:18,
     rule:'Score 18 in six beats. Meet for a catch, then try a lift. New figures pay 2 extra.',
@@ -65,6 +67,7 @@ export function section(r){return r.kind==='crown'&&[3,6,10].includes(r.i+1)}
 export function start(kind,key,calls,line){
   const m=meets[kind],r={kind,crew:crew(key,kind),i:0,calls,adjust:0,us:frame(),them:frame(),tape:'',lifts:[],wishes:{},beats:[],help:false}
   r.line=line||Array.from({length:m.length},(_,i)=>partners[partnerAt(r,i)].line[i]).join('')
+  if(shows[kind])setup(r)
   return r
 }
 export function classify(u,x,y,lift){
@@ -103,6 +106,7 @@ export function foe(r){
 export function takeBeat(r,move,lift,skill){
   const other=foe(r),us=move.next
   const key=partnerAt(r)
+  if(r.art)r.art=effect(r,move)
   r.wishes[key]=(r.wishes[key]||0)+Number(partners[key].figure===move.fig)
   r.tape+=us.x
   r.line=r.line.slice(0,r.i)+us.y+r.line.slice(r.i+1)

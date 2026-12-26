@@ -44,6 +44,8 @@ These moves each work **once per bout**. The Three-knot sash and the Sword of th
 | 8 | Pass behind | Close two and drive three paces |
 | 10 | Master cut | Three touches anywhere, vulnerable to a riposte |
 
+Wearing a Reed foil or A ticket for two banks also gives **Two banks** once per single bout. It costs two breath and turns an incoming blade, blunt blow or drive into one touch. Half sword still gets through.
+
 ## Orchard Steps
 
 Take the road from the fencing yard or Orr Ferry. You get four crossings to carry a displaced settlement and its goods. You can leave and come back. Only casting off uses a crossing. Get the weight within capacity and the balance within tolerance. Loading on the left raises balance. The current changes each trip. A light boat can shift its stone ballast.
@@ -119,7 +121,7 @@ With Fia as your second, stay on the near plank and try the following moves. Eac
 
 For another finish against the fathers take Aunt Punt. Riposte, call a Riposte and riposte yourself, then change boards and Riposte. A win brings the Reed foil and 12 coin. Repeatable weir races pay five on a win.
 
-Under the six boards, a bound shadow gives one rail rescue. A free shadow can crew the boat. Free the girl at the burning door at Cutwater to gain another crew option with a rescue. After the crossing of the fathers answer the tapping at the boathouse. The sisters will row you directly between the club and the boathouse.
+Under the six boards, a bound shadow gives one rail rescue. A free shadow can crew the boat. Free the girl at the burning door at Cutwater to gain another crew option with a rescue. After the crossing of the fathers answer the tapping at the boathouse. The sisters will row you directly between the club and the boathouse. Book their performance at the club for a chance to earn the ticket.
 
 ### Gate orders
 
