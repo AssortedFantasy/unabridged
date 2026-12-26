@@ -1,4 +1,5 @@
 import {lanes,terrain,tileName,skill,stock,gain,cross} from './field.mjs'
+import {finish,wireJob,reachTown,townTalk,lineStatus} from './family.mjs'
 import {raceScene,raceOptions,raceStep,raceInfo,shore} from './race.mjs'
 
 export const lip='hungerpitLip',fall='hungerpitFall',back='hungerpitBack'
@@ -14,6 +15,13 @@ export function abandon(c){
 }
 export function cash(c){
   const f=c.f,r=f.r
+  if(r.chair&&r.ring===12){
+    if(r.reserve)f.supply=r.reserve
+    f.r=null
+    c.move(lip)
+    c.log('You leave the borrowed pasture tied up at the quay. The chair takes you and your unopened provisions back to the rim.')
+    return
+  }
   const cut=Math.floor(r.herd/2)
   if(cut)c.give('hungerpitPearl',cut)
   if(r.gold)c.give('hungerpitAmber',r.gold)
@@ -23,9 +31,10 @@ export function cash(c){
     c.give('coin',9)
     c.mark('home','Brought Lark up from the pit')
     c.xp('heart',3)
-    c.log('Gilly lets the winch run free for the last six feet. Lark has made the jump a hundred times in the milking yard. She lands with her head already turned to the left, as if the trough were still there. Gilly puts her forehead against the ridge between the horns. For a long time neither moves. Nine pennies, and as much milk as you can drink.')
+    if(f.reunion==='visit')c.log('The winch hands have orders in Gilly’s writing. Put Lark on the unfenced pasture. Take down the old wicket so nobody can shut it on her again. Nine pennies for you and a drink of milk at each departure.')
+    else c.log('Gilly lets the winch run free for the last six feet. Lark has made the jump a hundred times in the milking yard. She lands with her head already turned to the left, as if the trough were still there. Gilly puts her forehead against the ridge between the horns. For a long time neither moves. Nine pennies, and as much milk as you can drink.')
   }
-  c.log('Up on the great warm wind, folded into the roots. Gilly counts out '+r.gold+' pieces of bee amber, '+cut+' snail pearls and '+Math.floor(r.shell/2)+' plates of shell. The living part goes back into the stream.')
+  c.log('Up on the great warm wind, folded into the roots. A hand counts out '+r.gold+' pieces of bee amber, '+cut+' snail pearls and '+Math.floor(r.shell/2)+' plates of shell. The living part goes back into the stream.')
   f.returns++
   f.r=null
   c.xp('wild',2)
@@ -50,10 +59,17 @@ function advance(c,l){
   for(const n of p.hits)c.hurt(n)
   if(!r.root)c.hurt(c.hp+5)
   if(!c.hp)return
+  if(r.ring===9&&r.guest==='pip'){
+    finish(c,'son')
+    cash(c)
+    return
+  }
   if(r.ring===12){
+    reachTown(c)
     f.city=true
     c.mark('town','Set foot on the Goodwife')
-    c.log('The ground under the sheets begins to roll. It takes ten minutes for the ripple to get from one end to the other. The houses roll with it. Six hundred people, on the back of a hornray the size of Kettle Country. They call her Goodwife. There is a milk churn on the quay with Gilly’s name on it.')
+    if(!f.known)c.log('The ground under the sheets begins to roll. It takes ten minutes for the ripple to get from one end to the other. The houses roll with it. Six hundred people, on the back of a hornray the size of Kettle Country. They call her Goodwife. There is a milk churn on the quay with Gilly’s name on it.')
+    f.known=true
     c.move(back)
   }else if(r.ring===24&&r.race){
     c.move(back)
@@ -62,12 +78,12 @@ function advance(c,l){
     c.move(back)
     c.log('Goodwife catches you in a mouthful of broken trees. Her passengers haul you out.')
   }else if(r.ring===9)c.log('Above you the smoke stands perfectly still. A way up! Ride it now or fall on to the moving town at twelve.')
-  else if(r.ring===6&&l===1&&!f.home&&!f.dairy)c.log('You have one ring to bring Lark aboard. Keep two clover for every supper.')
+  else if(r.ring===6&&l===1&&!r.found)c.log('You have one ring to bring Lark aboard. Keep two clover for every supper.')
 }
 function returnOptions(c,add){
   const r=c.f.r
   if(c.at===back||r.ring===9||r.ring>24&&r.ring%6===0)
-    add('land','Ride the kiln wind home',{hint:'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
+    add('land','Ride the kiln wind home',{hint:r.chair&&r.ring===12?'Return the borrowed pasture. No cargo.':'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
   add('cut','Cut loose to the rim',{hours:0,hint:'Lose this cargo and release Lark. Leave the pasture behind for a later fall.'},()=>{
     abandon(c);c.move(lip)
     c.log('You wrench the buckle across your chest. The little linen mushroom in your collar opens with a crack.')
@@ -82,10 +98,11 @@ export function scene(c){
   return [
     'Ring '+r.ring+' · '+lanes[r.lane]+' · '+stock(r)+'.'+(r.cow?' Lark '+(r.hungry?'will jump without two clover at supper.':'aboard.'):''),
     c.at===back?raceScene(c):[
-      r.race?raceInfo(r):'Supper at '+next+'. '+(r.ring<6&&!c.f.home&&!c.f.dairy?'Lark in the Shaft at 6. ':r.ring===9?'Lift open now. ':r.ring<9?'Lift at 9. ':r.ring<12?'Town at 12. ':'Lift every six rings. '),
-      r.task?'Work done · '+r.task+'.':'One job before steering. Time spent here causes drift, even rest.',
+      r.race?raceInfo(r):'Supper at '+next+'. '+(r.guest==='pip'?'Ascent to 9. ':r.ring<6&&!r.found?'Lark in the Shaft at 6. ':r.ring===9?'Lift open now. ':r.ring<9?'Lift at 9. ':r.ring<12?'Town at 12. ':'Lift every six rings. '),
+      r.task?'Work done · '+r.task.replace(/[.?]$/,'')+'.':'One job before steering. Time spent here causes drift, even rest.',
       ahead
     ].join(' '),
+    lineStatus(c),
     d&&d.at>=r.ring?'Castaway pasture at '+d.at+' · '+lanes[d.lane]+'.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -95,9 +112,9 @@ function work(c,add){
   const job=(id,label,hint,run,cost={})=>add(id,label,{group:'One job before steering',hint,hours:0,cost},()=>{
     r.task=label
     run()
-    c.log(label+'. '+stock(r)+'.')
+    c.log(label.replace(/[.?]$/,'')+'. '+stock(r)+'.')
   })
-  if(r.ring===6&&r.lane===1&&!f.home&&!f.dairy){
+  if(r.ring===6&&r.lane===1&&!r.found){
     const fee=c.rank('heart')>=3||r.rig==='herder'||f.whistle?0:2
     add('lark','Lead Lark through the gate',{hours:0,disabled:r.grass<fee?'Needs two clover. Herding rig or heart 3 waives it.':'',hint:(fee?'Spend two clover. ':'Free. ')+'She eats two at every supper for +2 fullness. Uses this job.'},()=>{
       r.grass-=fee;r.cow=true;r.task='Lark aboard'
@@ -120,18 +137,20 @@ function work(c,add){
   if(r.root<6&&r.shell)job('patch','Patch with a shell','−1 shell, +'+(c.rank('craft')>=3?4:3)+' roots.',()=>{r.shell--;gain(r,'root',c.rank('craft')>=3?4:3)})
   if(r.root>1&&r.grass<10)job('dig','Split a root','−1 root, +3 clover.',()=>{r.root--;gain(r,'grass',3)})
   if(r.grass>=3&&r.herd<6)job('hatch','Wake buried eggs','−3 clover, +2 snails.',()=>{r.grass-=3;gain(r,'herd',2)})
-  if(r.reserve)job('pack','Open the '+r.reserve,r.reserve==='hay chest'?'Once. Fill your belly, +3 clover, heal 5.':'Once. +4 fullness, +2 roots.',()=>{
-    if(r.reserve==='hay chest'){r.belly=8;gain(r,'grass',3);c.heal(5)}
+  if(r.reserve)job('pack','Open the '+r.reserve,r.reserve==='flood loaf'?'Once. Restore all roots, +4 clover and +3 fullness.':r.reserve==='hay chest'?'Once. Fill your belly, +3 clover, heal 5.':'Once. +4 fullness, +2 roots.',()=>{
+    if(r.reserve==='flood loaf'){r.root=6;gain(r,'grass',4);gain(r,'belly',3)}
+    else if(r.reserve==='hay chest'){r.belly=8;gain(r,'grass',3);c.heal(5)}
     else {gain(r,'belly',4);gain(r,'root',2)}
     r.reserve=''
   })
+  wireJob(c,job)
   if(r.race)raceOptions(c,add,job)
 }
 export function actions(c,add){
   const r=c.f.r
   if(!r){add('out','Climb out',{},()=>{c.move(lip);c.log('You pull yourself clear.')});return}
   if(c.at===back){
-    shore(c,add)
+    townTalk(c,add);shore(c,add)
     returnOptions(c,add)
     return
   }
@@ -155,5 +174,3 @@ export function after(c,a,prev){
   c.log('The pasture keeps falling while you are busy.')
   for(let i=0;i<n&&c.at===fall&&c.hp;i++)advance(c,c.f.r.lane)
 }
-
-

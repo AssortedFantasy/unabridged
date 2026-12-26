@@ -2,7 +2,8 @@
 // :town meets Pip, :eye wakes Goodwife, :victor wins, :lamp / :wing /
 // :kitchen open civic services. Only r is expedition-local.
 // huntSinew, huntMilk and feastLunch are optional imports.
-import {begin,lanes} from './hungerpit/field.mjs'
+import {family,cast,homeTalk,lineStatus} from './hungerpit/family.mjs'
+import {lanes} from './hungerpit/field.mjs'
 import {lip,fall,back,actions,scene,after,abandon} from './hungerpit/fall.mjs'
 import {tests} from './hungerpit/routes.mjs'
 const places={
@@ -19,32 +20,28 @@ const items={
   hungerpitCake:{name:'Star cake',desc:'Eat for 7 health or pack one at the Shears. Best held by the little bones.',tags:'food ration fish',value:6},
   hungerpitCoat:{name:'Shepherd’s scales',desc:'Rows of thin white shell stitched to a thick felt smock. The sleeves carry the rules of survival.',tags:'cloth armor shell',slot:'body',traits:{wild:1,guard:2,fire:1},value:19},
 }
-const init=()=>({r:null,record:0,falls:0,returns:0,drift:null,supply:'',whistle:false,
+const init=()=>({...family(),r:null,record:0,falls:0,returns:0,drift:null,supply:'',whistle:false,
   home:false,pip:false,city:false,dairy:false,runs:0,wins:0,school:false,wing:false,pantry:false,awake:false})
 function rim(c,add){
   const f=c.f
+  homeTalk(c,add)
   for(const [rig,label,hint] of [
     ['raft','Push off on a root raft','Six roots, one shell.'],
     ['herder','Lead a snail herd over','Four snails, catch Lark free.'+(f.school?' One shell.':'')],
     ['hunter','Fly with a stoat','One stoat to eat snails and fend off kites.']
   ])add(rig,label,{group:'Enter the pit',hint:hint+' Lethal. Cut loose at any time without cargo.'},()=>{
-    const r=f.r=begin(c,rig)
-    if(rig==='herder'&&f.school)r.shell++
-    if(f.home)r.belly=8
-    r.reserve=f.supply
-    f.supply=''
-    f.falls++
+    cast(c,rig)
     c.move(fall)
     c.log('At first the drop knocks your breath out. After a while it is like riding a slow horse. A small snail grazes the shadow of your boot.\n\nOne job before steering. Read the sleeve for supper rules. Never let the roots run out.'+(!f.home&&!f.dairy?' Lark is in the Shaft at ring 6. Take her through supper to the lift at 9.':''))
   })
-  add('gilly','Talk to Gilly at the gate',{hours:0},()=>{
+  if(!f.asked)add('gilly','Talk to Gilly at the gate',{hours:0},()=>{
     c.log(f.home?'“She’s expecting somebody. Every day she stands here till sundown. Have you seen a boy down there?”':f.dairy?'Gilly smooths the hair at her temples. “It was a nasty job for one little boy to have, looking after a cow all on his own. Is he managing?”':'“My son used to keep Lark on the hill down there. When it went, I took a job cutting pastures for the crews. I’ve put more men over this edge than all the generals in the West.” She licks her thumb to get the clover seeds off it. “Bring her up to me. The boy will follow.”')
   })
   if(!f.supply){
-    for(const [id,label,pack] of [['bread','a loaf','bread bag'],['hungerpitCake','a star cake','hay chest'],['feastLunch','an Apron lunch','hay chest'],['huntMilk','Cradle milk','hay chest']]){
-      if(c.state.bag[id]||id==='bread')add('pack'+id,'Pack '+label,{cost:{[id]:1},hint:pack==='hay chest'?'Once next fall, refill fullness, heal 5 and gain 3 clover.':'Once next fall, +4 fullness and +2 roots.'},()=>{
+    for(const [id,label,pack] of [['bread','a loaf','bread bag'],['hungerRye','a flood loaf','flood loaf'],['hungerpitCake','a star cake','hay chest'],['feastLunch','an Apron lunch','hay chest'],['huntMilk','Cradle milk','hay chest']]){
+      if(c.state.bag[id]||id==='bread')add('pack'+id,'Pack '+label,{cost:{[id]:1},hint:pack==='flood loaf'?'Once next fall, restore all roots, +4 clover and +3 fullness.':pack==='hay chest'?'Once next fall, refill fullness, heal 5 and gain 3 clover.':'Once next fall, +4 fullness and +2 roots.'},()=>{
         f.supply=pack
-        c.log('Gilly stows it in a '+pack+' in the lee of the tallest tuft. She makes you check the lid twice.')
+        c.log('You stow it in a '+pack+' in the lee of the tallest tuft and check the lid twice.')
       })
     }
   }
@@ -67,11 +64,11 @@ function rim(c,add){
   }
 }
 export default {
-  id:'hungerpit',title:'The Falling Pasture',guide:{at:'red',text:'At the Shears, ride a falling hillside into a bottomless pit in search of Gilly’s lost cow.'},
+  id:'hungerpit',needs:['hunger'],title:'The Falling Pasture',guide:{at:'red',text:'At the Shears, ride a falling hillside into a bottomless pit in search of Gilly’s lost cow.'},
   places,items,init,tests,
   scene(c){
     const f=c.f
-    if(c.at===lip)return (f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Pip keeps Lark below.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' Stay aboard to reach the town at 12. Zero roots kills you. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')
+    if(c.at===lip)return (lineStatus(c)+' '+(f.home?'Lark is home. A draught of milk starts every fall at full belly.':f.dairy?'Pip keeps Lark below.':'Gilly’s cow is caught in the Shaft at ring 6. Get her to the kiln wind at 9.')+' Stay aboard to reach the town at 12. Zero roots kills you. The trip is free.'+(f.supply?' Packed · '+f.supply+'.':'')+(f.drift?' Castaway pasture · '+lanes[f.drift.lane]+' at '+f.drift.at+'.':'')).trim()
     if(c.at===fall||c.at===back)return scene(c)
   },
   actions(c,add){
@@ -88,4 +85,3 @@ export default {
     return 'The Shears in Kettle Country · deepest ring '+f.record+'. '+(!f.home&&!f.dairy?'Lark waits in the Shaft at 6. ':'')+(!f.city?'Reach the town at 12.':!f.awake?'Feed Goodwife nine live stars on the run.':'Star runs '+f.runs+' · victories '+f.wins+'. Sail beyond 24 after weighing in.')
   }
 }
-

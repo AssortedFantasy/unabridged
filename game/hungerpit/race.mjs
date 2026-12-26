@@ -62,7 +62,7 @@ export function raceOptions(c,add,job){
 const rules='Catch the live stars that rise each ring. Each shoal goes to the fastest boat in its lane. Ties favour you, then Tal. Your speed starts at one. A stoat on board adds one, as does a burning light. You can sprint or spring a shell to change two lanes. Tal follows the biggest catch, pulling harder if behind you. Oli takes second pick until she falls at least four behind the leader. Then she charges for first.\n\nAt 24 the biggest haul gets to use the town’s one working press. Tal wants lamp oil. Oli wants varnish. Or give up your stars along the way. Feed nine to Goodwife and see if Pip is right about her.'
 export function raceScene(c){
   const f=c.f,r=f.r
-  if(r.ring===12)return (r.cow?'Half the quay is shouting Lark’s name. A man up a ladder, tears standing in his beard, is trying to milk her over the rail. ':f.dairy?'Lark and Pip stand in the open door of the dairy. ':'Pip has set out a bucket for a cow that hasn’t come home. ')+'The race starts below the town. Twelve rings to catch the wild stars. You can rest here.'
+  if(r.ring===12)return (f.reunion==='son'?'Pip’s great-grandson has been given the key to the dairy. ':r.cow?'Half the quay is shouting Lark’s name. A man up a ladder, tears standing in his beard, is trying to milk her over the rail. ':f.dairy?'Lark and Pip stand in the open door of the dairy. ':'Pip has set out his old bucket at the quay. ')+'The race starts below the town. Twelve rings to catch the wild stars. You can rest here.'
   if(r.ring===24)return 'Catch · you '+r.stars+' / Tal '+r.red+' / Oli '+r.blue+'. Goodwife ate '+r.share+' of nine. '+(r.judged?'The press has fallen silent.':'Weigh in before you leave to claim a result.')
   return 'New country. The town has kept up with you. A row of children line the edge, waving long white socks.'
 }
@@ -114,21 +114,22 @@ function press(c,k){
 export function shore(c,add){
   const f=c.f,r=f.r
   if(r.ring===12){
-    add('pip','Ask Pip about the churn',{hours:0},()=>{
+    if(!f.pip)add('pip','Ask Pip about the churn',{hours:0},()=>{
       f.pip=true
       c.log('“Gilly’s boy,” he says. You look again. He might be seventy. “I was wrapping the bell to keep it quiet. Only meant to bring Lark down to the lower field. The whole hill gave. Years I spent looking for her before I found a boat.”\n\nHe keeps testing the air over your head with his hand, as if a familiar face might press through. “How old is Mam now?” Six months older. You cannot bring yourself to say it.')
     })
-    if(f.pip&&r.cow)add('dairy','Leave Lark at Pip’s dairy',{hint:'Permanent. She stays below. A milk ration for every racing crew, including yours.'},()=>{
+    if(f.pip&&r.cow&&f.reunion!=='son')add('dairy','Leave Lark at Pip’s dairy',{hint:'Permanent. She stays below. A milk ration for every racing crew, including yours.'},()=>{
       f.dairy=true;r.cow=false
       c.mark('dairy','Opened Pip’s dairy on Goodwife')
       c.xp('heart',3)
       c.log('It takes him a long time to get the stool to the right height. Lark looks back at him once, with complete confidence that he will sort it out.')
     })
     add('why','Study the shoals',{hours:0},()=>{
-      c.log('On Goodwife the sun rises in shoals. Countless little fires come up from below, each with a hard shining spine and the two blind white eyes of a fish. “She used to eat those till we came along,” Pip says. “I wonder what she’d do if she had a proper breakfast.”\n\n'+rules)
+      c.log('On Goodwife the sun rises in shoals. Countless little fires come up from below, each with a hard shining spine and the two blind white eyes of a fish. “She used to eat those till we came along,” Pip once said. “I wonder what she’d do if she had a proper breakfast.”\n\n'+rules)
     })
     add('run','Enter the star run',{hint:'Twelve more rings. Weigh in at 24. Bring a stoat for speed.'},()=>{
       if(f.dairy)r.belly=8
+      if(f.reunion==='visit'){r.grass=10;gain(r,'root',2)}
       if(f.pantry){gain(r,'grass',3);gain(r,'root',2)}
       r.race=true
       c.move('hungerpitFall')
@@ -150,4 +151,3 @@ export function shore(c,add){
     })
   }
 }
-

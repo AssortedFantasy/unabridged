@@ -12,3 +12,20 @@ export const tests=[
   {name:'drift in sleep',steps:trek('herder',2,1,1,1,1,1,'lark','rest'),check:c=>c.at==='inn'&&!c.f.r&&c.f.drift.at===8},
 ]
 
+const voice=[...town,'land','newsage','raft','callPip',0,'callPip',1,2,'callPip',2,'soup',2,'soup',1,2,1,1,0,0,'patch',1]
+const oldWeeks=[
+  'count scrape rob','coat scrape rafters','horse rafters rob','inside scrape rafters',
+  'dogs scrape rob','same scrape rob','hare scrape rafters',
+].map(w=>('then '+w+' night').split(' ').map(k=>'hunger:'+k))
+const cross=(k,t)=>['hunger:dispatch'+k,...[...t].map(v=>'hunger:pull'+v)]
+tests.push(
+  {name:'Up with Pip',steps:trek(...voice,'rest','son','soup',2,2,1,'soup',2,2,1,'soup',2,1,1),check:c=>c.f.reunion==='son'&&c.at==='hungerpitLip'},
+  {name:'Down with Gilly',steps:trek(...voice,'land','visit',2,1,1,'soup',1,1,1,1,1,1,1,1,1,'run'),check:c=>c.f.reunion==='visit'&&c.f.r.grass===10},
+  {name:'Twenty names',steps:[
+    trek(...town,'dairy','land','newsboy'),'hunger:start',oldWeeks,'go:red','go:fell','go:woods','hunger:rill','hunger:ora',
+    cross('stone','424313'),'hunger:bakeRye',cross('night','3514343'),cross('bones','52334242'),cross('toll','4154'),
+    'hunger:feeproof',...'44331'.split('').map(v=>'hunger:pull'+v),'hunger:firstHouse',cross('chair','251313131'),
+    'hunger:rillOut','go:fell','go:red','go:hungerpitLip','hungerpit:packhungerRye','hungerpit:ride','hungerpit:bothBells',
+    'hungerpit:land','hungerpit:middle','hungerpit:ride','hungerpit:run'
+  ],check:c=>c.done('hunger:line')&&c.done('hunger:chair')&&c.f.reunion==='half'&&c.f.r.shell===2},
+)

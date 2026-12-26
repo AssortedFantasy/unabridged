@@ -13,6 +13,20 @@ export function begin(c,rig) {
 }
 function beats(r,hit,notes){
   const fed=[],starved=[]
+  if(r.guest==='gilly'){
+    if(r.herd){
+      r.herd--;r.shell++
+      fed.push('Gilly boils one snail')
+    }else{
+      if(r.belly<4)hit(7)
+      gain(r,'belly',-4)
+      starved.push('Gilly has to eat out of your bowl')
+    }
+  }
+  if(r.guest==='pip'){
+    if(r.shell){r.shell--;fed.push('Pip burns a shell')}
+    else{gain(r,'root',-1);starved.push('Pip burns a root')}
+  }
   if(r.cow){
     if(r.grass>=2){
       r.grass-=2
@@ -141,14 +155,17 @@ export function cross(old,lane,x,bonus=null){
   effect(r,hit,x)
   if(r.ring%3===0)beats(r,hit,notes)
   // Hunger at zero on entry to the night is a separate hit.
-  if(!r.belly){
+  const meal=r.guest==='pip'?2:1
+  if(r.belly<meal){
+    r.belly=0
     r.bites++
     hit(8)
     notes.push('An empty belly. You wake with the collar of your coat in your mouth.')
-  }else r.belly--
+  }else r.belly-=meal
   if(r.root===0)notes.push('The last roots give. You go down through a ragged black hole in the turf.')
   const damage=hits.reduce((n,v)=>n+Math.max(0,v-x.guard),0)
   const delta=change(old,r)
   return {r,k,hits,line:line+' '+notes.join(' '),damage,label,hint,delta}
 }
+
 

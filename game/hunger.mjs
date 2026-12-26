@@ -7,6 +7,9 @@ import {local,trace,reread} from './hunger/marks.mjs'
 import {leads,ready,timetable,camp,contact,voice,plan,meet,start,raid,picture,bank,leave} from './hunger/train.mjs'
 import {ordinary,kin,lastText,last,order} from './hunger/remains.mjs'
 import {tests} from './hunger/proofs.mjs'
+import {station,places,goods,cableScene,cableActions,invitation} from './hunger/carrier.mjs'
+// :mill grants hungerPulley; :chair opens an optional route from the
+// Shears. The state of the carrier is independent of the memory panels.
 
 const gear={
   Grain:['Rill seed','A few ounces wrapped in the lining of the mattress. You can bite one and taste the good year before the rain.','seed food grain','charm',{wild:1,heart:1}],
@@ -34,7 +37,7 @@ const rules=[
   'All seven weeks can be played at the same place. Return to the present anytime. You can pause the story without losing anything. The raid on the wagons ends if you take an outside action.',
 ].join('\n\n')
 function available(c) {
-  return c.past==='field'||!!calling(c)
+  return c.past==='field'||!!calling(c)||c.done('hungerpit:wind')
 }
 function intro(c) {
   const f=c.f
@@ -52,6 +55,7 @@ function present(c) {
     h.week<7?'Rill · '+(h.week+1)+'/7 · '+weeks[h.week][0]+'. '+h.shifts+' shifts. '+f.instinct.length+' remembered ways through.':survivors(h),
     leads(f)+'/4 lines traced. You need two and the last night to approach the captain. Look at the trail for names.',
     ready(f)&&timetable(c),
+    h.week===7&&'The flooded lane to Rill begins in Hartwood.',
     contact(c)>=0&&voice(c),
     h.week<7&&calling(c)==='ford'&&'River guide · net the overflow every week. Cross on the door for free.',
     h.week<7&&calling(c)==='bear'&&'Winter sleeper · bank the fire for a free meal and warmth.',
@@ -59,6 +63,7 @@ function present(c) {
   ].filter(Boolean).join('\n')
 }
 function scene(c) {
+  if(c.at===station)return cableScene(c)
   const f=c.f
   switch(f.panel) {
     case 'closed':return
@@ -78,10 +83,12 @@ function scene(c) {
   }
 }
 function actions(c,add) {
+  if(c.at===station)return cableActions(c,add)
+  invitation(c,add)
   const f=c.f,h=f.house,p=f.panel
   const say=action(add,'Hare Month')
   if (!f.started) {
-    if (!available(c)||!local(c)) return
+    if (!available(c)||(!local(c)&&c.at!=='hungerpitLip')) return
     const label=({field:'The ears under the hedge',bear:'Four bodies in one bed',ford:'The door in the river'})[calling(c)]||'Remember the hunger at Rill'
     say('start',label,'Begin a story of famine, violent loss and the army that took the grain. Your choices decide who lived.',()=>{
       f.started=true
@@ -143,10 +150,10 @@ function actions(c,add) {
 }
 
 export default {
-  id:'hunger',title:'Hare Month',needs:['path','march'],items,actions,scene,tests,
+  id:'hunger',title:'Hare Month',needs:['path','march'],places,items:{...items,...goods},actions,scene,tests,
   guide:{at:'inn',text:'Remember the last seven weeks of Rill with a lost harvest or a Wild calling.'},
   init:()=>({
-    house:home(),started:false,panel:'closed',muted:false,instinct:[],heard:[],seen:[],line:0,
+    house:home(),cable:null,started:false,panel:'closed',muted:false,instinct:[],heard:[],seen:[],line:0,
     trail:[0,0,0,0],crew:[0,0,0,0],paper:false,pass:false,boat:false,
     raid:null,soupStop:-1,fails:0,free:false,bank:false,end:'',parted:['','','',''],word:'',collection:'',
   }),
@@ -167,9 +174,12 @@ export default {
   },
   journal(c) {
     const f=c.f
-    if (!f.started||f.muted||f.word) return
-    if (f.end) return 'Hare Month · '+[1,2,3].filter(i=>!f.parted[i]).length+' left to find. Open Hare Month for their whereabouts.'
+    if (!f.started||f.muted) return
+    if(f.cable?.trip)return 'A basket is tied off at Rill. Return through Hartwood. Span '+(f.cable.trip.step+1)+'.'
+    if(f.word)return
+    if (f.end) return 'Hare Month · '+[1,2,3].filter(i=>!f.parted[i]).length+' left to find. Open Hare Month for their whereabouts. Return to Rill through Hartwood.'
     if (f.bank) return 'Rusk is waiting at the water.'
     return 'Rill · '+f.house.week+'/7 weeks. '+leads(f)+'/4 trails. Need two. '+(ready(f)?timetable(c):'Look for signs at the inn, Green, market and quay.')
   },
 }
+

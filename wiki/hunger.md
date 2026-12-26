@@ -23,11 +23,35 @@ Look for signs of four members of the crew. Some are free. Others take time, sup
 
 Inside the square you have a limited number of beats. The sentry moves one corner clockwise after you act. If you end up together you normally gain two alarm. Duck to avoid him and lower alarm. At four alarm or zero beats you’re driven off and can lose five health. You can try again. Taking an ordinary action breaks off the attempt. Anyone you freed stays free.
 
+## Return to Rill
+
+After the seventh supper, go to Hartwood and take the flooded lane. Resume the story at the inn first if you put it aside. The village is still there in the present. Help Ora run a pair of baskets across the water. Leaving pauses a crossing, even if you go back to the pursuit. Your family’s past stays as you left it.
+
+For each span add the draw and wind to your last speed, then choose a stroke. Safe speeds are 1–4 unless the forecast gives narrower brackets. The first wind shown is the one you’re about to face. A star beside a number means a parcel if you hit that speed exactly.
+
+- A miss costs a slat and resets speed to two. Lose the last slat and you start that trip over. You can also recall both baskets.
+- A stroke of two costs a hand, three costs two. Coasting safely restores one. If you need a lasting change, spill one of the two tubs. You can trim once before each stroke. A flood loaf used as trim refills your hands.
+- Heart 4, saving the horse or sending someone across on the door adds a hand. Craft 4 or the old harness gives a third slat. Other help comes from reopening the village.
+
 ## Connections
 
 Wearing the reaping hook helps you glean even in a different calling. Working Beck’s oven on the Green brings a different recollection for each Wild calling. Try the techniques in Training, a lunch from [The White Apron](feast.md), hunting on [The Hungry Road](march.md) or bringing up a clockwork rat in [The Little Flood](rat.md). The present-day hours of investigations still count if you have survival enabled.
 
+Riding the kiln wind home in [The Falling Pasture](hungerpit.md) also lets you begin Hare Month. Boiling snails and catching Lark can stir memories. Plate the basket with a shell to absorb a bad stroke, or wear varnished wings to cancel the wind once a trip. The running block, carrier’s bells and flood loaves all have uses at the Shears.
+
 ## Spoilers
+
+### The carrier
+
+Coast, coast, coast, coast, touch the brake, coast on the millstone trip. Then bring the tow cow for another hand or the watch for a third slat. Plough the long field to gain four sacks and an extra sack per flour boat, or bury the earth for another hand. This choice is permanent.
+
+Both stars and an unbroken run to the kiln reveal what Ora’s father was doing in the second week. From speed two, use strokes −2, +2, 0, +1, 0, +1, 0, −3. A public deposition can stop the levy. A private one brings another hand.
+
+After four spans on the levy boat, you can buy the army off for three sacks, tip the officer out for a slat and a gust, or give up a sack from each later flour boat. Proof stops the levy too. Show the deposition, the first week’s count, a record of freeing the cart or the results of taking the book or joining Rusk.
+
+Visiting Goodwife in the pit opens a test chair job at the mill. Finish it to link the two ends of the pit by wire. Name the first household after settling the levy to let the family meet halfway.
+
+
 
 ### Finding the crew
 
@@ -49,3 +73,4 @@ Eating over the pan heals six, cuts alarm by one and gives one extra beat after 
 - Bind him with rope, a line from Pai or the cotter rope from the Barred cart. Bring him to Team. Start at the quay or coast, or get help from Pai, a River guide calling or the remembered crossing. Decide what to do on the bank.
 
 The pursuit ends permanently on these routes. Open Hare Month again to find Bet, Nell and Will. Where and how you find them depends on the seven suppers. Your last meeting with each is final. After all three, answer the stranger.
+

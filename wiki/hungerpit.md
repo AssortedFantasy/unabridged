@@ -17,6 +17,8 @@ You can work once before steering. **Cut loose** for free to return without carg
 
 Pack a loaf at the rim for emergency roots and fullness. An Apron lunch from [The White Apron](feast.md) or Cradle milk from [The Long Kennel](hunt.md) gives a stronger reserve. Singing gut from the kennel replaces a rope and one of the two pearls for a whistle. It calls one stoat each trip.
 
+A successful ride home can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line.
+
 ## Spoilers
 
 ### Lark and Pip
@@ -24,6 +26,16 @@ Pack a loaf at the rim for emergency roots and fullness. An Apron lunch from [Th
 Lead a herd, take the Plume, then the Shaft twice. Boil snails before you get hungry. Catch Lark in the Shaft just after ring 6. With other rafts it costs two clover unless you have heart 3 or the whistle. Save enough clover for your snails at 9.
 
 Bring her home for nine coin and a full belly at the start of every fall. Or reach 12 with her, speak to Pip and leave her with him for full bellies at the start of every star run. Her placement is permanent.
+
+### The two ends of the horn
+
+Ask Pip about the churn, then tell Gilly what you learned. Ask a question as a job from each of the three lanes before ring 12. Pay with a shell or a snail, or wear the carrier’s bells from Rill. Only questions delivered to the town count. After all three answers, tie in a chair at the rim with rope and plated shell to start future trips in town.
+
+- Take Gilly down to ring 12 to give future racers full clover and two extra roots. Each supper she eats a snail, or takes four fullness with 7 damage if you’re short.
+- Instead, go up with Pip from ring 12 without Lark on board. He needs double fullness and burns one shell or root each supper. Get through nine rings for an extra stoat on every raft.
+- Testing a chair in Rill gives direct passage and carries all three questions. Finish the levy and write the first name on the roll to let the family meet halfway. You gain an extra shell instead.
+
+A successful meeting permanently settles the family and unlocks chair travel. If you want Pip to keep Lark, settle that first.
 
 ### The star run
 

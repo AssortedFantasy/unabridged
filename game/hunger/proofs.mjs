@@ -40,3 +40,20 @@ export const tests=[
   {name:'Net the overflow',steps:[past,'path:trainwild','path:takeford',play('start then count net night')],
     check:c=>c.f.boat&&c.f.house.dry===5},
 ]
+
+const post=[start,'go:woods',play('rill ora')]
+const line=(id,strokes)=>['hunger:dispatch'+id,...[...strokes].map(s=>'hunger:pull'+s)]
+const stone=line('stone','424313')
+const kiln=line('kiln','15343430')
+tests.push(
+  {name:'Carrier on the water',steps:[post,stone,'hunger:bakeRye',line('night','3514343'),'hunger:rillOut'],
+    check:c=>c.at==='woods'&&c.f.cable.safety===1&&c.has('hungerPulley')&&c.has('hungerRye',2)&&c.f.house.week===7},
+  {name:'The kiln roll',steps:[post,stone,kiln,'hunger:rollpublic',line('cattle','3254321'),line('bones','52334242'),line('toll','4154'),'hunger:feeproof',
+    play('pull4 pull4 pull3 pull3 pull1'),{id:'hunger:firstHouse',answer:'Kelp’s kiln'}],
+    check:c=>c.f.cable.clean===5&&c.done('hunger:line')&&c.f.cable.levy==='proof'&&c.f.cable.name==='Kelp’s kiln'&&c.has('hungerBells')},
+  {name:'Loaves for the line',steps:[post,stone,kiln,'hunger:rollprivate',line('furrow','42243033'),line('bread','3332253')],
+    check:c=>c.f.cable.house==='furrow'&&c.f.cable.flour===14},
+  {name:'Two snapped slats',steps:[post,line('stone','15'),line('stone','4'),'hunger:spilldown','hunger:rillOut','hunger:rill','hunger:recall',stone],
+    check:c=>c.f.cable.slips===1&&c.f.cable.turns===1}
+)
+

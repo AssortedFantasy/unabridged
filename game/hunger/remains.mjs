@@ -3,6 +3,8 @@ import {calling,action,names,recollect} from './hearth.mjs'
 // These are reactions to things actually done out in the world. Each detail
 // is heard once. Omit an echo entirely if its shift is already available.
 const acts={
+  'hungerpit:soup':['root','You pull the meat out on a pin. A bare patch in the garden wall, and the sharp cool smell of ivy. You made Bet swear she would never tell Will what was in the pot.'],
+  'hungerpit:lark':['bed','Four of you asleep under the warm side of a cow. In the night it was the smell of her milk that kept waking you up.'],
   bake:['crust','Beck puts the lame one on the floor to cool. You know that if you lift it now there will be a second loaf, flat and very black, in the imprint it leaves.'],
   spin:['hem','You’ve spun the thread thick at one end again. They used to pay you for it that way. A welt in a skirt was a place to keep things.'],
   wood:['root','You look underneath the stump before you lift it. Even now, with the axe in your hand and your dinner paid for, you have to look.'],
@@ -189,3 +191,4 @@ export function order(c,add) {
     c.log('The clerk raises an eyebrow at the quality of the bread. He has an onion with it for his dinner. You know perfectly well there’ll be another order in the morning.')
   },{cost:{bread:4}})
 }
+
