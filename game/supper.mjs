@@ -1,0 +1,71 @@
+// Sefe's table, through Twelve Towers. Key milestones supper:first, five,
+// family, all, lis, room. f.lines holds sorted pairs of indices into folk.
+// supperPicnic is food grain ration. Portable gear from home visits or rounds.
+import {newMeal,table,tableScene} from './supper/table.mjs'
+import {home,homeScene,invitations} from './supper/homes.mjs'
+import {lines,lineScene} from './supper/windows.mjs'
+import {tests} from './supper/replays.mjs'
+
+const kitchen='supperKitchen',loft='supperLoft'
+const gear=(name,slot,tags,traits,desc)=>({name,slot,tags,traits,desc,value:17})
+export default {
+ id:'supper',title:'The Orange Kitchen',
+ guide:{at:'spire',text:'Borrow Sefe’s kitchen at Twelve Towers. Sit the neighbours down to supper and see who asks you back.'},
+ places:{
+  [kitchen]:{name:'The Orange Kitchen',links:['spire'],desc:'A room painted the colour of ripe oranges. A long bench against the wall. A little white sail billows in through the window, tethered by a loop of string.'},
+  [loft]:{name:'The Ninth Window',links:[],desc:'A room full of light. Around the walls the half-scraped paintings of other people’s houses. A pair of boots hangs from a hook by each window.'}
+ },
+ items:{
+  supperPicnic:{name:'Window picnic',tags:'food grain ration',value:8,desc:'Five small parcels tied up together. Heal 9 anywhere or send up the lines for breakfast.'},
+  supperHarness:gear('Lis’s safety harness','back','tool rope leather',{haul:3,guard:1},'A wide seat of oiled leather. For eating very high up.'),
+  supperKey:gear('Kitchen door key','charm','metal brass',{heart:2,warmth:2},'Eight different hands have engraved your name here.'),
+  supperIrons:gear('Bina’s heel irons','feet','iron metal',{speed:1,might:1},'Set the teeth against the brick and shift your weight.'),
+  supperTile:gear('Hedd’s warming tile','offhand','ceramic red',{warmth:4,vigor:3},'Red as a slice of sunset. Hot to the touch.'),
+  supperGlove:gear('Queen’s white glove','hand','cloth silk',{guile:1,speech:2},'Two little ink dots for her eyes.'),
+  supperLace:gear('Window lace','body','cloth garment',{heart:2,focus:3,vigor:5},'A shawl of twenty-eight threads. Every crossing is a knot.')
+ },
+ init:()=>({open:false,meal:null,count:0,invited:[],listened:[],lines:[],home:{},visit:null,window:false,plan:null,sent:[],last:0}),
+ scene(c){
+  if(c.at!==kitchen)return
+  const f=c.f
+  if(!f.open)return 'Hedd the landlady holds the door. “Sefe died four months ago. She used to feed this whole stair. I can’t bear to have the place sit empty. Can you cook?”'
+  if(f.meal)return tableScene(c)
+  if(f.visit)return homeScene(c)
+  if(f.window)return lineScene(c)
+  return (f.count?f.count+' suppers · '+Object.keys(f.home).length+'/8 return visits · '+f.lines.length+' lines · '+f.sent.length+'/7 breakfasts.':'The larder is a common one. A handful from each house is enough.')+
+    (f.lines.length&&!f.sent.length?' A little bowl taps at the sill.':'')
+ },
+ actions(c,add){
+  const f=c.f
+  if(c.state.bag.supperPicnic&&c.hp<c.maxHp)add('eat','Eat a window picnic',{hours:0,group:'Essentials',cost:{supperPicnic:1},hint:'Recover 9 health.'},()=>{c.heal(9);c.log('You unfold five small parcels and spread them round you like a flower.')})
+  if(c.at===loft){
+   if(c.day!==f.last)add('breakfast','Sit down with the night shift',{hours:1,hint:'Full healing and a picnic, once a day.'},()=>{
+    f.last=c.day;c.give('supperPicnic');c.heal(c.maxHp);c.log('They tell you the news of the upper air. Two more swifts have hatched in the chief glazier’s hat. A pair of trousers has come loose in the wind and found a new owner.')
+   })
+   add('down','Climb down to the Orange Kitchen',{},()=>{c.move(kitchen);c.log('You drop through the window, feet first.')})
+   return
+  }
+  if(c.at!==kitchen)return
+  if(!f.open){
+   add('open','Ask to borrow the kitchen',{hours:0},()=>{f.open=true;c.log('“You’ll want pepper,” Hedd says, and hands you an enormous tin. “Sit us side by side. See if you can get us talking again.”')})
+   return
+  }
+  if(f.meal)return table(c,add)
+  if(f.visit)return home(c,add)
+  if(f.window)return lines(c,add)
+  add('host','Invite people to supper',{hours:0,hint:'No provisions needed. You can leave at any time and return.'},()=>{f.meal=newMeal();c.log('You find a clean cloth for the table.')})
+  if(f.lines.length&&f.sent.length<7)add('window','Look out at the breakfast lines',{hours:0,hint:'Plan a delivery through people you’ve introduced.'},()=>{
+   f.window=true;c.log('Out there the city is beginning to stir.')
+  })
+  if(f.sent.length===7)add('up','Climb up to the common room',{},()=>{c.move(loft);c.log('Lis throws down a loop for your foot.')})
+  invitations(c,add)
+ },
+ journal(c){
+  const f=c.f
+  if(!f.open)return
+  if(f.meal)return 'Supper waits in the Orange Kitchen at Twelve Towers. Serve a shared course, then introduce neighbours or listen to one.'
+  if(f.visit)return 'Finish your visit in the Orange Kitchen, Twelve Towers.'
+  return 'Orange Kitchen, Twelve Towers · '+(f.invited.length-Object.keys(f.home).length)+' invitations waiting. '+(f.sent.length===7?'The common room serves breakfast daily.':f.lines.length?f.sent.length+'/7 breakfasts sent. Link neighbours over supper to make new routes.':'Introduce two neighbours over a shared course.')
+ },
+ tests
+}

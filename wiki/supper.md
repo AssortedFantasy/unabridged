@@ -1,0 +1,50 @@
+# The Orange Kitchen
+
+At **Twelve Towers**, enter **The Orange Kitchen** and ask Hedd for the use of Sefe’s table. From the Fox and Firkin go through Brackenford Green, the Cloth Market, Orr Ferry and the Free City of Lorn. You can put on a whole supper without spending anything.
+
+## The long bench
+
+Invite one to five neighbours, in seating order. You can leave even during a meal. The kitchen waits until you come back. Each meal has up to three courses.
+
+- Choose a dish, then decide who gets it first. Plates pass to the right. Anyone who dislikes even one flavour passes it on without taking a portion. Hearts show who will enjoy a favourite. Try another dish freely before serving.
+- Choose one conversation after each course. Talk to someone over a favourite to get invited to their place. Introduce two adjacent diners who shared this dish to link their windows. Either or both can invite you back in the same conversation. Listening to one person teaches you a recipe for future suppers with them.
+- Shifting the first guest to the end costs a conversation. You can wash up early. Allow two hours for rolls if anyone still needs feeding.
+- Get hearts for all five guests across one supper to take home a window picnic. Eat it when wounded to heal nine. Return visits offer a lasting choice between help with meals and something to carry away.
+
+## Breakfast lines
+
+After introducing two neighbours, look outside. Start at either end of a line. Follow the connections you made over supper. A basket starts with two portions, two cups and three heat. Each crossing cools it by one before the next person helps. Every stop shows the new totals. You can visit each person only once in a round.
+
+Check the shift’s request. Most numbers are minimums. Add one extra from your bag at any time, even after planning the journey. It travels from the beginning and is only spent at dispatch. Undo stops freely. Make more introductions over supper to open new routes. Each completed shift pays six coins.
+
+## Connections
+
+Craft 3 or having served your first guest at [the White Apron](feast.md) stretches every dish by one portion. Imported food takes no time to serve. Check the bag for bread, fish, herbs, oil and suitable produce from other kitchens and fields.
+
+Try an apron lunch, a raised pie from [Mallow End](plot.md) or Croft’s brown ale from [the Red Boar](core.md) at either meal. Hare loaves and barrel herring also make good extras on the lines. Some neighbours can supply timber, paper, bedding and fish for other trades.
+
+## Spoilers
+
+### A picnic for five
+
+Seat Ando, Bina, Cor, Dulcie and Fara in order. Pass burnt onion wafers from Ando and plums from Cor. Talk to two neighbours over each plate to make two links.
+
+### The missing room
+
+Connect each consecutive pair on the following line. Also link Ebb to Dulcie directly. Use wedding rice for Bina with Ebb and for Dulcie with Gil. Ebb and Fara share plums. Fara and Hedd share peas.
+
+Ando → Bina → Ebb → Fara → Hedd → Dulcie → Gil
+
+Before making any changes on return visits, these routes work.
+
+| Shift | Route |
+| --- | --- |
+| First breakfast | Ando to Bina |
+| East ropes | Ando, Bina, Ebb, Dulcie |
+| South ropes | Ando, Bina, Ebb, Fara |
+| The blind turn | East ropes with a loaf of bread |
+| Night glass | Follow the long line from Ando to Dulcie |
+| The missing room | Follow the whole long line |
+| The ninth window | The whole long line with an herb |
+
+The last delivery earns Lis’s safety harness and opens the common room. Breakfast there fully heals you and gives you a picnic once a day. Finish all eight return visits for a kitchen door key. Link all 28 pairs for window lace.
