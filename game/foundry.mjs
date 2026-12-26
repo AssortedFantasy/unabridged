@@ -7,8 +7,10 @@ import {depot,stable,saddles,dispatch,drive} from './foundry/ring.mjs'
 import {office,wages,next,pay} from './foundry/office.mjs'
 import {civic,chamber,session,visit} from './foundry/charter.mjs'
 import {wire,copy,shed,timing} from './foundry/relay.mjs'
+import {housing,landing,tenants} from './foundry/house.mjs'
 import {tests} from './foundry/tests.mjs'
 const places={
+  foundryRooms:{name:'The Crooked Rooms',links:['foundryBelow'],desc:'Two floors of lodgings on a staircase that goes all the way round the shaft. The last tenant can reach through a little door and shake hands with the first.'},
   foundryShed:{name:'The timing shed',links:['foundryStable','foundryRing'],desc:'A set of brass pipes come up out of the floor into a box with no lid. A boy sits beside it with his eyes closed and one finger pointed straight up.'},
   foundryHall:{name:'Crown & Thistle · Wages office',links:['brass'],desc:'A stair descends between mountains of old horseshoes. At the bottom Nim keeps the payroll for a line of pit ponies that died seven years ago. There is money enough in the box for three new ones, provided you make them of brass.'},
   foundryFloor:{name:'The casting floor',links:['foundryHall'],desc:'A long trench of black sand. The metal runs from left to right. At the end of the trench is a pair of boots with a warning nailed to them.'},
@@ -18,6 +20,8 @@ const places={
   foundryTable:{name:'The speaking table',links:['foundryBelow'],desc:'An engineer has made a table at which the smallest voice will carry. It sits on six chairs. The delegates have to stand.'}
 }
 const items={
+  foundryMap:{name:'Winnie’s hand map',desc:'The world in the palm of a schoolteacher’s hand, skilfully printed on linen.',slot:'offhand',tags:'cloth map record',traits:{sight:2,wild:1,lore:1},value:22},
+  foundryClock:{name:'Double birthday clock',desc:'One face tells the age you are, the other how old you would have been.',slot:'charm',tags:'metal brass clock',traits:{speed:2,luck:2},value:22},
   foundryCow:{name:'Shaft cow',desc:'A broad-backed yellow cow and an entourage of three.',slot:'mount',tags:'animal mount',traits:{haul:3,heart:1,warmth:1},value:25},
   foundryRein:{name:'Punched pony reins',desc:'A route for an iron pony on a fire call. Take it to the Volunteer pump house off Sawyers’ Lane in Stoke.',tags:'leather tool pattern'},
   foundryPass:{name:'Two birth certificates',desc:'One for each side of the shaft.',slot:'charm',tags:'record paper',traits:{speech:2,lore:1},value:19},
@@ -30,14 +34,14 @@ const items={
   foundryBeam:{name:'Beam’s nose print',desc:'Four dots of mud on a pink square. The very first likeness to reach the surface.',tags:'record paper art'}
 }
 const local={foundryHall:[wages,pay],foundryFloor:[floor,casting],foundryStable:[stable,saddles],foundryRing:[dispatch,drive],
-  foundryTable:[chamber,session],foundryShed:[shed,timing],
+  foundryTable:[chamber,session],foundryShed:[shed,timing],foundryRooms:[landing,tenants],
   foundryBelow:[c=>next(c.f),(c,add)=>{
     add('up','Return to the wages office',{},()=>{c.move('foundryHall');c.log('You ride up with a sack of pears between your knees.')})
     visit(c,add)
   }]}
 export default {
   id:'foundry',title:'The Pit Ponies of Neverday',guide:{at:'brass',text:'Enter Crown & Thistle, cast three brass ponies and run the freight ring under the Ninth Borough.'},
-  places,items,init:()=>({...setup(),...depot(),...office(),...civic(),...wire()}),tick,
+  places,items,init:()=>({...setup(),...depot(),...office(),...civic(),...wire(),house:housing()}),tick,
   actions(c,add){local[c.at]?.[1](c,add);if(c.at==='foundryStable')copy(c,add)},
   scene(c){return local[c.at]?.[0](c)},
   journal(c){if(c.f.pours)return next(c.f)+(c.f.job?' '+c.f.job.n+' pours due.':'')},

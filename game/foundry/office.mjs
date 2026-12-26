@@ -21,7 +21,8 @@ export function next(f){
   if(!f.delegate)return 'Choose who goes down at the wages office.'
   if(!f.welcome)return 'Ride the cage down from the wages office.'
   if(f.laws.length<3)return 'Charter · '+f.laws.length+'/3 articles settled. Call on neighbours in Bright Square or go to the speaking table.'
-  return f.supper?'The charter stands. The cage runs from the wages office.':'Share the charter supper in Bright Square.'
+  if(!f.supper)return 'Share the charter supper in Bright Square.'
+  return f.house.nights<3?'Settle six tenants in the Crooked Rooms off Bright Square.':'The charter stands. Collect rent at the Crooked Rooms.'
 }
 export function wages(c){
   const f=c.f

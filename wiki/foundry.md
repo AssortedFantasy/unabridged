@@ -59,3 +59,11 @@ The speaking table has six seats around a circle. After four speeches you need f
 - The public stair gives a Penny stair pony. Independent gates give a one-way passage to the Lantern Sea from Bright Square.
 
 For example, with Nim, publish the roll by pleading at A, fanning twice at A and echoing at B. For shares plead at A, fan at C, echo at A and record D. For the stair plead at A, fan at D, record E and echo at B. Return to the square for supper.
+
+### The Crooked Rooms
+
+After supper, house six tenants through three nights. Each needs two of three wishes. You need four content on the first night, five on the second and all six on the third. Swapping tenants leaves doors and fixtures in place. Close a door to block contact in both directions. A silent hinge keeps the room quiet on both sides without losing contact. Speaking tubes link every room equipped with one. Fixtures come back as parts when removed or at the end of the third night.
+
+One solution with no fixtures is to leave the first night unchanged. Choose the studio, swap rooms 1 and 3, then 5 and 6. Spend the second night and let Gell buy. Swap 2 and 3, 2 and 4, then 3 and 5. Shut the door between 6 and 1. Spend the third night.
+
+The rent pays five coin if Hearn lets the room or one iron if Gell buys it. Collect up to three periods of rent every 48 hours. One cake earns Winnie’s hand map. Two earn the Double birthday clock.

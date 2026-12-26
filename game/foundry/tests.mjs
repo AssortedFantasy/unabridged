@@ -10,6 +10,7 @@ const clock=[trial,path('reset glean glean glean glean glean glean pour pour pou
 const open=path('list plead seat0 spread seat0 spread seat0 echo seat1 shares plead seat0 spread seat2 echo seat0 seal seat3 stairs plead seat0 spread seat3 seal seat4 echo seat1')
 const privateLaw=path('masks plead seat0 spread seat0 spread seat0 echo seat0 pension plead seat0 spread seat4 spread seat4 echo seat2 doors plead seat0 spread seat1 echo seat2 seal seat2')
 export const tests=[
+  {name:'A house for everyone',steps:[court,open,path('@foundryBelow supper @foundryRooms night studio swap2 select4 swap5 night own select1 swap2 swap3 select2 swap4 select5 door night one'),Array(6).fill('rest'),'foundry:rent'],check:c=>c.has('foundryMap')&&c.done('foundry:lodgers')&&c.has('iron')},
   {name:'A stair into sunlight',steps:[court,open,path('@foundryBelow supper up @foundryRing run16 run16 run16')],check:c=>c.has('foundryPass')&&c.has('foundryCob')&&c.has('coin',28)},
   {name:'Pensions and keys',steps:[court,path('list plead seat0 withdraw'),privateLaw,path('@foundryBelow supper up @foundryRing run16 run16 run16 run16 @foundryHall descend sea')],check:c=>c.has('iron')&&c.has('foundrySeal')&&c.at==='under'},
   {name:'Night crew',steps:[start,path('pour crew'),'rest'],check:c=>!c.f.job&&c.f.stock.R===3},
