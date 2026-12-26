@@ -1,4 +1,5 @@
 import { layers, banks, cut, bit, built } from './layers.mjs'
+import { service } from './things.mjs'
 
 // Each foundation brings two public services into the present. Households
 // keep their private rooms even when the public streets are reconfigured.
@@ -58,7 +59,7 @@ const people=[
     work:'The children empty their pockets of leaves and choose a few sweet ones for you.'
   }
 ]
-const publicGoods=f=>f.roots.map((d,q)=>goods(f,d,q)+(f.annex&&f.annex[1]===q?goods(f,...f.annex):''))
+const publicGoods=f=>f.roots.map((d,q)=>goods(f,d,q)+service(f,q)+(f.annex&&f.annex[1]===q?goods(f,...f.annex):''))
 const missing=f=>keys.filter(k=>!publicGoods(f).join('').includes(k))
 const settled=(f,i)=>!!(f.settled&bit(i))
 const active=f=>people.filter((_,i)=>settled(f,i)).length
@@ -80,7 +81,7 @@ export const place={
 
 export function townScene(c) {
   const f=c.f
-  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(f,d,q))
+  const lines=f.roots.map((d,q)=>banks[q]+' · '+describe(f,d,q)+(service(f,q)?' + '+text(service(f,q))+' from the cabinet':''))
   if(f.annex)lines.push('Shared · '+banks[f.annex[1]]+' · '+describe(f,...f.annex))
   if(f.street>=0){
     const q=f.street,d=f.roots[q]

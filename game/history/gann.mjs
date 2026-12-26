@@ -46,6 +46,10 @@ export function gannScene(c,q) {
 
 export function gann(c,q,a) {
   const f=c.f,s=f.pass
+  if(f.wall.includes(6)&&!allowed(f,5))a('plate','Feed the guard from the twins’ bowl','Keep the scent of fish and some fish for the road.',()=>{
+    f.scents|=bit(5);c.give('fish',2)
+    c.log('You divide the fish along its backbone and the dogs attend solemnly to the ceremony.')
+  })
   for(const i of quarters[q])if(!allowed(f,i))a('scent'+i,gifts[i][0],'Reusable '+scent[i]+' for making passes.',()=>{
     f.scents|=bit(i)
     c.log(gifts[i][1])
@@ -79,6 +83,7 @@ export function gann(c,q,a) {
       f.pass=s.slice(0,-1);c.log('The wax rolls up into a little curl.')
     },0,'Make a pass')
     if(q===0) {
+      if(f.wall.includes(4)&&!(f.gann&bit(2)))a('jaw','Bite a leaf with the wooden jaw','Pass the kennel dogs. Clears any partial pass.',()=>free(2))
       if(s.length===3)a('sniff','Present the pass','The dogs point out the first failing layer. A rejected pass can be reworked.',()=>{
         const i=judges(s).indexOf(false)
         if(i<0)free(Number(s[0]))

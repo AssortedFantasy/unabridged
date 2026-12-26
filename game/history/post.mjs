@@ -14,7 +14,7 @@ const names=['office','infirmary','platform','park']
 const moves=['into the sorting hall','through the surgery door','under the platform roof','through the park gates']
 const first=[2,2,2,1]
 function spaces(f,q) {
-  let n=first[q]+(f.extra&bit(q)?1:0)
+  let n=first[q]+(f.extra&bit(q)?1:0)+(q===1&&f.wall.includes(0)?1:0)
   for(let i=0;i<f.post.length;i++) if(f.post[i]===q)n-=i===2&&q===3&&f.guard?0:loads[i][2][q]
   return n
 }

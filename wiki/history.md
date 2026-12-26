@@ -15,7 +15,17 @@ Brush at least three trenches on the same layer. Read the observations in the fi
 
 The first foundation you save on each side rises automatically. In the Unbuilt Town, check a street’s hint in the square to see alternative buildings and their services. Visit that street to switch which era supplies its public services. Once a household moves in, it stays even if you change the buildings. The town charter needs four occupied streets drawn from at least three eras, all six services and three households.
 
+## Cabinet of Use
+
+Date one layer and visit Lye from the Cutting. Borrow a cast from any dated age. Bury it once in each age, ending on the night of the Reversal. Each new burial must be in the same or a neighbouring trench, unless you have already saved the foundation in the destination trench. You can undo as many burials as you need.
+
+Body, likeness and voice range from 0 to 5. Targets with a plus sign are minimums, a 0 must be exact and omitted qualities can take any value. See younger soils for the effects still to come. Focus 2 or Craft 3 lets you fix one quality through one burial per loan.
+
+Borrow again to pursue the other result. Keep both. The working versions can help in the living layers. Once you have a foundation, send exhibits to the streets to supply town services. Each occupied street has one stand and you can move exhibits freely.
+
 ## Connections
+
+After guiding a migration on [the Running Wall](fossil.md) you can fix a quality even without gear or skills. A living cast of the bells lets you cross opposite trenches once per loan.
 
 The [King’s Survey](atlas.md) chain can guide a line through the salt. The [hedge knight’s](key.md) bell can call a child. A lens or scale from the [Pear Sea](sail.md) can help at the infirmary or the lake.
 
@@ -67,3 +77,17 @@ One street plan welcomes every household and qualifies for a charter.
 With this plan, visit the households and mark the returning calf’s trail south, east, north. The resulting waterway lets you answer the bathers’ petition without iron. The free bathhouse uses up the piece of the Queen you brought back.
 
 After the charter, the account and all five invitations, open the last parcel in the square. Saving young Tan changes who helps bury the sixth layer. You can keep changing streets afterwards and enter the town directly from the Meridian.
+
+### Cabinet routes
+
+Each letter is a direction on successive layers, starting at the age of the object. No fixative or foundations required.
+
+| Loan | Working | Echo | Working use |
+|---|---|---|---|
+| Cart wheel | W | S | Extra infirmary berth |
+| Drinking lip | SW | NN | Send single measures both ways between ovens and harbour |
+| Wooden jaw | SWW | SSE | Free the kennel dogs at the north gate |
+| Bowl for two | SSWW | NNNN | Collect fish and its scent in Gann |
+| Left sandal | SESEE | EEESS | Sleep once per migration for 2 breath and 2 nerve |
+
+Five working objects earn Lye’s varnish. Five echoes let you make a lasting decision. Give her the shop to fix a quality on every burial, or the road for unrestricted crossings. Either way she leaves a heel behind.

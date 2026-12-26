@@ -7,6 +7,11 @@
 // hsStone, hsTrowel, hsStamp, hsMap, hsMinute.
 // The interpreters’ names travel from sky to water. Tracing them sets
 // f.paint, so the bank recorded in f.phrase supplies that right in town.
+// Cabinet of Use at hsSleeve opens after dating the first layer.
+// f.wall stores 2*layer + 0 working / 1 echo. history:hands, :echoes,
+// :keeper grant the cabinet's legacies. Mounts stay with a street.
+import { cabinet, cabinetPlace } from './history/seams.mjs'
+import { cupboardInit,cupboardItems,cabinetDoor,cabinetScene,playCabinet } from './history/cabinet.mjs'
 import { layers, room, title, banks, bit, cut, town } from './history/layers.mjs'
 import { dig, digScene, surface, external } from './history/dig.mjs'
 import { post, postScene } from './history/post.mjs'
@@ -43,7 +48,7 @@ for(const [key,tags,slot,traits] of [
   ['hsMap','paper map','tool',{speed:2,focus:1}],
   ['hsMinute','relic','charm',{speed:2,luck:2,spirit:2}]
 ])Object.assign(items[key],{tags,slot,traits})
-const places={[cut]:surface,[town]:place}, locations={}
+const places={[cut]:surface,[town]:place,[cabinet]:cabinetPlace}, locations={}
 for(const [d,l] of layers.entries()) for(const [q,[name,desc]] of l.rooms.entries()) {
   const k=room(d,q)
   places[k]={name,desc,links:[]}
@@ -53,6 +58,8 @@ const scenes=[postScene,waterScene,gannScene,skyScene,herdScene]
 const play=[post,water,gann,sky,herd]
 function actions(c,add){
   const f=c.f
+  if(c.at===cabinet)return playCabinet(c,add)
+  cabinetDoor(c,add)
   if(c.at===cut)return dig(c,add)
   if(!locations[c.at]&&c.at!==town){
     if(!f.hired)return
@@ -87,13 +94,15 @@ function actions(c,add){
 
 export default {
   id:'history',title:'The Cutting',guide:{at:'clock',text:'Date a buried city, walk five layers of its past and build a town from the things you save.'},
-  places,items,actions,tests,
+  places,items:{...items,...cupboardItems},actions,tests,
   init:()=>({
+    ...cupboardInit(),
     index:0,depth:[0,0,0,0],samples:[0,0,0,0,0],open:0,order:'',tool:'trowel',
     roots:[-1,-1,-1,-1],works:[0,0,0,0,0],street:-1,rubbing:[],path:[],
     post:[-1,-1,-1,-1],cargo:0,flow:[0,0,12,0],pass:'',gann:0,phrase:[-1,-1,-1],
   }),
   scene(c) {
+    if(c.at===cabinet)return cabinetScene(c)
     if(c.at===cut)return digScene(c)
     if(c.at===town)return townScene(c)
     if(locations[c.at]) {

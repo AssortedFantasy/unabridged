@@ -37,6 +37,7 @@ export function water(c,q,a) {
         c.log(desc+' '+targets(f)+'.')
       },0,'Sluice gates',v[q]<n?'Need '+n+' in the '+short[q]:'')
     }
+    if(f.wall.includes(2)&&q<2)send('sip',1-q,1,'Children pass the water carefully from hand to hand along the steps.')
     if(q===2){
       send('east',1,7,'You turn a wheel and hear the dry whisper of pots rubbing against one another.')
       send('west',3,5,'A strip of cloth travels the length of the mill race in less than a second.')

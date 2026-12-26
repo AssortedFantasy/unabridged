@@ -64,6 +64,10 @@ export function herd(c,q,a) {
     },1,'Trail work','',cost)
   }
   if(f.herd!==q)return
+  if(f.wall.includes(8)&&!f.soleUse&&q!==1)a('sandal','Sleep in the sandal tracks','Once per migration, recover 2 breath and 2 nerve.',()=>{
+    f.soleUse=true;f.air+=2;f.calm+=2
+    c.log('One print fits a person and one an animal. In the cool of the morning she waits by yours for you to get up.')
+  },4,'Mother')
   if(complete(f,4)&&!f.beat&&q!==1)a('beat','Answer the calf’s heartbeat','Recover 2 nerve once.',()=>{
     f.beat=true;f.calm+=2
     c.log('Your hands beat a little faster than her heart, in answer to the small one you can hear beneath. The great head droops against you.')
@@ -83,7 +87,7 @@ export function herd(c,q,a) {
       },2,'Mother',air>f.air?'Short of breath':calm>f.calm?'Too frightened':'')
     }
     if(q!==3)a('reset','Wait for the next migration','Start again at the bed. Keep trail work and foundations.',()=>{
-      f.air=5;f.calm=4;f.fed=0;f.beat=false;f.herd=3
+      f.air=5;f.calm=4;f.fed=0;f.beat=false;f.herd=3;f.soleUse=false
       c.log('For one whole turning of the sun the mother stands as still as a mountain. You find her asleep in the grass.')
     },8,'Mother')
     return
