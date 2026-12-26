@@ -12,6 +12,8 @@ To avoid injury, keep a loaf of bread handy and take the time to investigate the
 
 If you're upstairs and the Map shows no roads, use **Go downstairs**. From deeper inside, **Leave the tent** and **Climb back up the straw** first. To return, **Visit the knight’s room**, go through the floor again and cross to the tent. You only have to solve the crossing once.
 
+After the armies find a home, try the brass key **under the settle** at the Fox and Firkin. [The Last Road](last.md) lets you find the two captains again and give them a new address.
+
 ## Spoilers
 
 ### Collecting the three belongings
