@@ -4,6 +4,8 @@ Use `node check.mjs sail --only` for fast iteration. Success is silent. Add `--s
 
 Use `node check.mjs sail` to replay against the shared world. During concurrent editing a named run may skip unfinished siblings. Run `node check.mjs` for the strict complete suite. Every replay compares uninterrupted play to a save and reload after each step.
 
+Run `node check.mjs --isolated` to catch missing dependencies across the project. Each adventure plays in its own `--only` world. For example, `node check.mjs sail lists --isolated` tests those two independently, so a route borrowing sailing gear has to declare that dependency. Add `--branches` to probe enabled choices separately in each world. Coverage combines the results. Run the shared world too for interactions.
+
 Run `node --test --test-reporter=dot` for compatibility, subset loading and a terminal playthrough across process restarts. The terminal test uses unique disposable slots.
 
 - Add `--test "name" --trace` to inspect one route or `--purity` to detect view mutations and inconsistent output.

@@ -47,5 +47,5 @@ export default [
   {name:'pressure break',steps:[start,...a('line1','parent','fromSnow','back','ring'),row,...a('iris')],check:c=>c.f.iris&&c.f.lake===1&&c.f.dry[1]===1},
   {name:'arrears and the fever round',steps:[start,...a('crew','post0to0','back','ring','ring'),row,...a('visit0','relief')],check:c=>!c.f.dry.some(Boolean)},
   {name:'restore saved plan',steps:[start,connect,...a('plans'),{id:'aqueduct:save0',answer:'Sunday'},...a('reset','plans','read0','ring')],check:c=>c.f.wins===1&&c.f.book[0].name==='Sunday'},
-  {name:'waxed yoke',needs:['fen'],steps:['go:green','go:woods','go:fen','go:fenLock','go:fenRafts','fen:cut','go:fenLock','go:fen','go:woods',...start,row,...a('wax')],check:c=>c.f.school&&!c.has('fenWax')}
+  {name:'waxed yoke',steps:['go:green','go:woods','go:fen','go:fenLock','go:fenRafts','fen:cut','go:fenLock','go:fen','go:woods',...start,row,...a('wax')],check:c=>c.f.school&&!c.has('fenWax')}
 ]

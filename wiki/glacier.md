@@ -12,7 +12,7 @@ Only actions measured in beats move the ice. Walk first, then ride the new slab.
 |Horse|East 2|West 2|
 |Cloud|West 1|East 1|
 
-Going over the end turns a slab under the river at the same column. Go over on the underside to return to daylight. Boulders block landing. Walk two spaces along a bank or skate two on ice to skip a boulder.
+Crossing the lip uses one step of drift and changes face at the same column. Horse takes two steps per beat. From sky 8 it runs to sky 9 and then cave 9. From sky 9 it runs to cave 9 and then cave 8. Boulders block landing. Walk two spaces along a bank or skate two on ice to skip a boulder.
 
 The pilot suggests the next step of a shortest route. **Set the pilot** to choose a different destination and optionally specify a face for a moving target. **Read both faces** lists landmarks by column now and one beat ahead. Calling the catapult takes you back to the works. You'll rejoin at Whistle and any unsettled cattle return to their slab.
 

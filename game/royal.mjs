@@ -7,7 +7,7 @@ import {poolScene,poolActions,poolJournal} from './royal/pool.mjs'
 import {tests} from './royal/tests.mjs'
 import {post} from './royal/charter.mjs'
 export default {
- id:'royal',title:'The Swans of Vair',needs:['hall'],
+ id:'royal',title:'The Swans of Vair',needs:['hall','kite'],
  guide:{at:'sky',text:'Manage a royal election on five flying palaces before the swans that carry them dive into a grave.'},
  places:{
    royalRail:{name:'The Swan Rail',links:['sky'],desc:'A hundred snowy miles of feathers, so close you can see water globes rolling along the shafts. Between the palaces on the five great backs, footbridges rise and fall like lacemakers’ fingers.'},

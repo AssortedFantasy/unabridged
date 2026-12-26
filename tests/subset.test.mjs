@@ -21,6 +21,21 @@ test('reject invalid module paths and dependency declarations', async () => {
   await assert.rejects(loadSubset([], () => ({ id: 'wrong' })), /Expected module core/)
 })
 
+test('isolated coverage excludes choices offered by other selected adventures', () => {
+  // The inn adventure adds a road from the starting room. Selecting both
+  // modules should leave the menu of a core-only route unchanged.
+  function choices(...args) {
+    const out = execFileSync(process.execPath, [
+      'check.mjs', 'core', ...args, '--test', core.tests[0].name, '--coverage',
+    ], { cwd: new URL('../', import.meta.url), encoding: 'utf8' })
+    return out.trim().split(/\r?\n/).filter(line => /^(Used|Enabled but untried|Only seen disabled):/.test(line))
+  }
+  const alone = choices('--only')
+  assert.equal(alone.length, 3)
+  assert.deepEqual(choices('inn', '--isolated', '--jobs', '2'), alone)
+  assert.notDeepEqual(choices('inn', '--only'), alone)
+})
+
 test('a seeded walk can begin after a route that includes typed answers', () => {
   const index=core.tests.findIndex(t=>t.steps.flat(Infinity).some(step=>step?.answer!==undefined))
   assert.notEqual(index,-1)

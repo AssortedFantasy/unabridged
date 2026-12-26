@@ -21,7 +21,7 @@ const scores=['nnn','nssnwssnnn','nneswsnn','ewsnsneeses','nswrwnnsss','enwwwsnn
 const calls=m=>[...m].map(k=>'glacier:say'+(k==='r'?'ride':k))
 const flock=[dairy,g('out launch bird pipe'),scores.map((s,i)=>[g('model song'+i),calls(s),g('play')])]
 export default {
-  id:'glacier',title:'Ice at Both Ends',
+  id:'glacier',title:'Ice at Both Ends',needs:['winter'],
   guide:{at:'frost',text:'At the Whistling Works, go looking for a stolen herd on a river that turns inside out.'},
   places:{
     glacierWorks:{name:'Whistling Works',links:['frost'],desc:'Three broad belts of ice run side by side down a long valley. At the lip of the great precipice the whole river rolls over like a tongue into a mouth. On your side an enormous pair of bellows opens and shuts. A boy with bad teeth holds out the harness of a catapult.'},
@@ -86,11 +86,11 @@ export default {
     {name:'Under and back',steps:[start,g('launch n n n n e s wake w n fair chart aim22 coast')],check:c=>c.done('glacier:fold')&&c.f.p===22},
     {name:'Rider',steps:[dairy,g('age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck')},
     {name:'Cheese board',steps:[wake,g('ride s w n hide claim return coast town age0 s e e ride ride cut chart aim85 coast age1 s s w e n cut coast age2 s s w e n s cut coast age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck',4)&&c.has('glacierKnife')},
-    {name:'Supper on the ice',needs:['winter'],steps:[dairy,g('age0 s e e ride ride cut out'),'go:frost','go:winterJetty','winter:light','winter:cheese'],check:c=>c.state.flags.winter.grub===14&&!c.has('glacierTruck')},
-    {name:'Blue weather',needs:['winter'],steps:[flock,g('out'),'go:frost','go:winterJetty','winter:light','winter:pagecrew','winter:sing'],check:c=>c.state.flags.winter.skyUntil===2},
+    {name:'Supper on the ice',steps:[dairy,g('age0 s e e ride ride cut out'),'go:frost','go:winterJetty','winter:light','winter:cheese'],check:c=>c.state.flags.winter.grub===14&&!c.has('glacierTruck')},
+    {name:'Blue weather',steps:[flock,g('out'),'go:frost','go:winterJetty','winter:light','winter:pagecrew','winter:sing'],check:c=>c.state.flags.winter.skyUntil===2},
     {name:'Continents',steps:flock,check:c=>c.has('glacierWing')&&c.has('glacierHorn')},
     {name:'Song for one',steps:[dairy,g('out launch bird pipe model song1 solo1 sayn unsay solo0 chorus saye fromtop abandon')],check:c=>c.f.atHorn&&!c.f.score},
-    {name:'Window tongs',needs:['winter'],steps:[start.slice(0,-1),'go:winterJetty','winter:light','winter:leave','winter:pier','winter:lower','winter:coastE','winter:coastE','winter:floodE','winter:coastE','winter:floodM','winter:load34','winter:brake','winter:climbW','winter:climbW','winter:floodW','winter:land','winter:stairs','go:frost','go:glacierWorks',g('launch ee ee break24 n')],check:c=>c.f.p===24&&c.f.cleared.includes(24)},
+    {name:'Window tongs',steps:[start.slice(0,-1),'go:winterJetty','winter:light','winter:leave','winter:pier','winter:lower','winter:coastE','winter:coastE','winter:floodE','winter:coastE','winter:floodM','winter:load34','winter:brake','winter:climbW','winter:climbW','winter:floodW','winter:land','winter:stairs','go:frost','go:glacierWorks',g('launch ee ee break24 n')],check:c=>c.f.p===24&&c.f.cleared.includes(24)},
     {name:'Sale',steps:[wake,g('w w n fair coast town out')],check:c=>c.done('glacier:fair')&&c.at==='glacierWorks'},
     {name:'Insurance',steps:[wake,g('ride s w n hide coast town')],check:c=>c.done('glacier:hide')&&c.done('glacier:town')},
     {name:'Runners',steps:[start,g('launch n shift chart aim43 wantcave map back out')],check:c=>c.f.skates&&c.f.target===43},

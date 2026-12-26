@@ -8,6 +8,7 @@ node check.mjs --explore [--seed 42] [go:green go:market buy:oil ...]
 
 Loads the entire world by default. Filters select the replays to run.
   --only        Load core, atlas, named modules and their declared dependencies
+  --isolated    Test each module separately with just its own --only dependencies
   --needs a,b   Include extra modules with --only (also works with --explore)
   --summary     Print counts instead of staying silent on success
   --brief       Print only replay and step counts
@@ -44,6 +45,10 @@ export function same(a, b, label) {
 export function coverage() {
   return { places: new Set(), seen: new Set(), enabled: new Set(), used: new Set(),
     branched: new Set(), landings: new Set() }
+}
+
+function mergeCoverage(target, source) {
+  for (const [key, ids] of Object.entries(source)) for (const id of ids) target[key].add(id)
 }
 
 // Catch missing interpolations before someone clicks an invalid offer.
@@ -196,7 +201,7 @@ async function main() {
       trace: { type: 'boolean' }, coverage: { type: 'boolean' },
       purity: { type: 'boolean' }, branches: { type: 'boolean' }, explore: { type: 'boolean' },
       seed: { type: 'string' }, test: { type: 'string' },
-      only: { type: 'boolean' }, needs: { type: 'string' },
+      only: { type: 'boolean' }, isolated: { type: 'boolean' }, needs: { type: 'string' },
       brief: { type: 'boolean' }, timing: { type: 'boolean' },
       summary: { type: 'boolean' }, state: { type: 'boolean' },
       jobs: { type:'string' },
@@ -204,13 +209,15 @@ async function main() {
     },
   })
   if (options.help) return console.log(help)
+  if (options.isolated && (options.explore || options.only || options.needs != null))
+    throw Error('Use --isolated on its own or with replay filters, without --only, --needs or --explore')
   if (options.branches && options.explore) throw Error('Use --branches with replays, without --explore')
   if (options.needs != null && !options.only) throw Error('Use --needs with --only')
   if (options.only && !options.explore && !positionals.length) throw Error('Name the modules to test with --only')
   const extra = options.needs?.split(',').map(id => id.trim()) ?? []
   const start = performance.now()
   const { createGame } = await import('./engine.mjs')
-  const modules = options.only
+  const modules = options.only || (options.isolated && positionals.length)
     ? await loadSubset([...(options.explore ? [] : positionals), ...extra])
     : (await import(options.explore || positionals.length ? './world.mjs?focused' : './world.mjs')).default
   const game = createGame(modules)
@@ -223,24 +230,29 @@ async function main() {
   const jobs = options.trace ? 1 : workerData?.jobs ?? Number(options.jobs ?? (positionals.length ? 1 : Math.min(8,availableParallelism())))
   if(!Number.isSafeInteger(jobs)||jobs<1||jobs>32)throw Error('Use --jobs 1 to 32')
   // Only serializable counters and small sets leave the worker. Module functions
-  // stay local. Round-robin by replay, not by campaign size.
+  // stay local. In isolation keep each module and its branch history on one worker.
   const peers = parentPort ? [] : Array.from({length:jobs-1},(_,i)=>new Promise((resolve,reject)=>{
     const w=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{index:i+1,jobs}})
     w.once('message',resolve)
     w.once('error',reject)
     w.once('exit',code=>reject(Error('Replay worker exited before reporting ('+code+')')))
   }))
+  const worker = workerData?.index ?? 0
   let count = 0, failed = 0, steps = 0, index=0
   for (const id of new Set(selected)) {
     const m = game.modules.find(m => m.id === id)
     if (!m) throw Error('Unknown module ' + id)
     if (!m.tests?.length) untested.push(id)
+    if (options.isolated && index++ % jobs !== worker) continue
+    const results = options.isolated ? coverage() : stats
+    let local = options.isolated ? null : game
     for (const test of m.tests ?? []) {
       if (options.test != null && test.name !== options.test) continue
-      if(index++ % jobs !== (workerData?.index??0))continue
+      if (!options.isolated && index++ % jobs !== worker) continue
+      local ??= createGame(await loadSubset([id]))
       count++
       if (options.trace) console.log(id, test.name, 'seed', test.seed ?? 42)
-      const result = replay(game, id, test, options, stats)
+      const result = replay(local, id, test, options, results)
       steps += result.step
       if (!result.error) continue
       failed++
@@ -251,6 +263,7 @@ async function main() {
         const deps = [...new Set([...positionals, ...extra])].filter(other => other !== id)
         let command = `node check.mjs ${id} --test ${JSON.stringify(test.name)}`
         if (options.only) command += ' --only' + (deps.length ? ' --needs ' + deps.join(',') : '')
+        if (options.isolated) command += ' --only'
         if (options.purity) command += ' --purity'
         if (options.branches) command += ' --branches'
         failures.set(reason, { count: 0, example:
@@ -258,11 +271,12 @@ async function main() {
       }
       failures.get(reason).count++
     }
+    if (options.isolated) mergeCoverage(stats, results)
   }
   if(parentPort)return parentPort.postMessage({stats,count,failed,steps,failures})
   for(const run of await Promise.all(peers)){
     count+=run.count; failed+=run.failed; steps+=run.steps
-    for(const [k,ids] of Object.entries(run.stats))for(const id of ids)stats[k].add(id)
+    mergeCoverage(stats, run.stats)
     for(const [k,err] of run.failures) {
       if(failures.has(k))failures.get(k).count+=err.count
       else failures.set(k,err)
@@ -276,7 +290,8 @@ async function main() {
   if (!count) throw Error('No matching replays')
   const timings = options.timing
     ? ` ${modules.length} modules, ${Math.round(ready - start)} ms setup, ${Math.round(performance.now() - ready)} ms play.` : ''
-  if (options.summary || options.brief || options.timing || options.coverage) console.log(`${options.only ? 'Subset: ' : ''}${count - failed}/${count} passed, ${steps} steps.` + timings)
+  const prefix = options.isolated ? 'Isolated: ' : options.only ? 'Subset: ' : ''
+  if (options.summary || options.brief || options.timing || options.coverage) console.log(`${prefix}${count - failed}/${count} passed, ${steps} steps.` + timings)
   if (options.summary || options.coverage) report(game, stats, options.coverage)
   if (failed) process.exitCode = 1
 }
