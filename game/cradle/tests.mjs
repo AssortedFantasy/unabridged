@@ -26,3 +26,16 @@ const perfect=[
  'wash11 pour0 wash00 wash2 heat0 heat0 wash31'
 ]
 tests.push({name:'Everyone gets a bath',steps:[door,childhood('000000000','b say1 rota givepay'),'cradle:start',route.map((s,i)=>cstep(s+' cart open '+perfect[i]+' close meal1')),cstep('@cradleRow homecoming supper')],check:c=>c.done('cradle:perfect')&&c.has('cradleAlbum')&&c.has('cradleCopper')})
+const office=['go:green','go:vine','go:orchard','go:kinPost','kin:bag','go:kinNight']
+const returnRow=['go:kinPost','go:orchard','go:cradleRow']
+tests.push({name:'An extra Sunday',steps:[office,'kin:dream0','kin:step3','kin:nightRecord','kin:step4','kin:step1','kin:step4','kin:step0','kin:wake1',returnRow,cstep('stay baby say0 visitors invite0')],check:c=>c.f.left===4&&c.f.b===2})
+tests.push({name:'The extra square',steps:[door,childhood('000000000'),cstep('@orchard @kinPost'),'kin:bag','go:kinNight','kin:dream6',...[...'36..3/47..4/51.20'].map(k=>'kin:'+({'.':'nightWait','/':'nightRecord'}[k]||'step'+k)),'kin:wake0',returnRow,Array.from({length:9},(_,i)=>cstep('square then'+i+' withn remember0'))],check:c=>c.f.redone.length===9&&c.has('cradleButton')&&c.f.n===8})
+const jobs=[
+  ['000000000','n','@orchard @vine @green @woods','whistle0 whistle1 whistle3 whistle5','rv'],
+  ['000000000','p','@orchard @vine @green @market @pass','carry01 carry0 carry23 carry1 carry01','hr'],
+  ['111111111','n','@orchard @vine','play2 play1 play1','vh'],
+  ['111111111','p','@orchard @vine @free','glaze0 glaze1 glaze1 glaze3','hv'],
+  ['100021122','n','@orchard @vine @free @court','ask2 ask3 swear0 correct swear1 swear2 swear0','vr'],
+  ['211200202','p','@orchard @vine @free @quay','valve01 valve12 valve20 valve12 valve01 valve12 valve20','rh']
+]
+for(const [years,k,road,job,key] of jobs)tests.push({name:'Work with the children · '+key,steps:[door,childhood(years),cstep('letters appoint'+k+' '+road+' door'+k+' '+job+' outcome1 help row letters key'+k+' street')],check:c=>c.done('cradle:trade'+key)})

@@ -40,6 +40,17 @@ A house already at 3 or 4 passes one drift to the next unless you send a visitor
 
 Leave the hall to work at a house or share bread if the forecast looks bad. Your plans stay in place. Petitions can change the forecast too. Read the terms before you vote.
 
+## The night nursery
+
+Take the bag, then visit the nursery beside the surgery. You can start with any of five sleepers. Visit the missing hour and bring it back to your starting room. Pick up the optional keepsake on the same walk for a leaf of study. Only the final walk counts for the keepsake. Leaving the nursery on foot keeps your place. Leaving the dream erases its walks.
+
+**Study the floor plan** to see all the doors. Each walk or wait advances one beat. To hold a door open, walk to the room named in its condition and **Record this walk**. You return to the beginning. Your echo repeats the recorded steps, then stays in the final room. Earlier echoes always complete their recorded walks.
+
+* Doors check where echoes will stand **after** the step. Empty means no echo or helper can be there. Even and odd refer to the beat you’re about to take.
+* You have two echoes. A second-bag delivery or keeping the gift on the household’s first call gives a third. A shelter and 3 trust each add one beat. A trained visitor can hold a room from the start.
+* Undo a step, restart a walk or edit the latest echo at the start. **Ask for a route** gives a complete solution.
+* Recovering an hour counts as a visit and clears two drift. Choose between 2 trust and a fund or 1 trust and 3 funds.
+
 ## Connections
 
 **The Second Bag**, beside the surgery, takes materials from [Brackenford’s workshops](core.md). Pack one of the two requested items and bring it to the household yourself. Each delivery clears two drift and adds a permanent service. A permanent fitting brings three funds and one trust, a shared arrangement one fund and two trust. Help all five for the Five-door strap. Ship’s biscuit or barrel herring supports an extra visitor on the next public turn.
@@ -48,7 +59,15 @@ After one completed call, make a casebook frame from oak pegs, flax tow and rush
 
 An apron lunch from [The White Apron](feast.md) takes the place of bread when sharing a meal. It earns three trust and clears two drift. After three stays at the inn and one completed call, arrange beds at the surgery for five practice funds and one less drift in every district. Resolving the [Hartwood oak door](core.md) makes the oak frame available before you have three study leaves.
 
+Each household helped at night sends a visitor to [Damson Row](cradle.md). A grown Nel can hold a room for you in any dream.
+
 ## Spoilers
+
+### The last beds
+
+Recover all five hours. Help the clerk to earn Music box slippers and choose a daily night service. A private watch visits one house, clearing four drift and earning one trust. The dormitory eases one drift everywhere without making visits. Either choice lends a stove to the travelling baths.
+
+When both children on Damson Row reach eighteen, a seventh bed appears. Recover its hour to add a tenth square to the family quilt. The private path grants trust with both children when revisiting memories. The wider path grants kinship.
 
 ### Mere’s last round
 

@@ -29,3 +29,24 @@ Match the bathers’ numbers exactly. For a pair you can use the tubs in either 
 Three identical colours in a quilt line add a log. Three different colours add a bell. Each bonus caps at two. Rows, columns and diagonals count. A pigeon loft adds a bell, a tool shed adds a log and a print room earns two coin at each stop. Bena can fan the fire at four drawings. At eight she also adds a bell.
 
 Rehearse as often as you want. **Settle** after serving at least two guests to earn a coin per guest. Your choices of guests and any savings spent become permanent then. Stay for dinner. Serve everyone at all six stops for a Copper medal of the laundries. Return to Damson Row to reopen the house for daily dinners. With eight drawings you also get Bena’s book of bathers.
+
+### Extra Sundays
+
+Help a sleeper in [the night nursery](kin.md) before both children are grown. Once per leaf you can invite one of the five households you’ve helped for an extra Sunday and a patch. Each comes only once. Their gifts depend on where you sent their missing hour. A grown Nel can hold a room in the nursery. Help the clerk there to borrow a stove for two extra bells and a log once per stop.
+
+Once both children reach eighteen, try the seventh bed. Its tenth square opens one conversation per quilt square back at Damson Row. Revisit a day you missed or try another answer. Only the new trust, kinship or drawings carry over. Return to all nine years for a Button from another coat.
+
+### Visit the children at work
+
+Once both children turn eighteen or older, **Read the children’s letters** at Damson Row. Make an appointment and follow the roads. You can step outside and resume later, or put off an appointment and visit the other child. If they chose the same trade they work together.
+
+| First skill | Second | Job | Visit |
+|---|---|---|---|
+| Hands | Voice | Sign painter | Free City of Lorn |
+| Hands | Roaming | Bridgewright | High Drovers’ Road |
+| Voice | Hands | Puppeteer | Red Cantons |
+| Voice | Roaming | Court interpreter | Last Court |
+| Roaming | Hands | Lock keeper | Orr Ferry |
+| Roaming | Voice | Bird guide | Hartwood |
+
+At trust 4 you can ask for advice. Tea raises trust if needed. Rehearse as often as you want. Your final decision sets the pay for a daily shift and gives you a key. Use it to visit from Damson Row or to get back there by the back stair.

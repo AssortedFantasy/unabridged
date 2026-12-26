@@ -14,9 +14,12 @@ import {homes} from './kin/people.mjs'
 import {newHome,houseScene,houseActions,place,roster,count,aided} from './kin/care.mjs'
 import {district,roundScene,civicActions,officeActions} from './kin/round.mjs'
 import {office,council,archive,search,witness,enquiries,archiveScene,archiveActions,debate,charterScene,longView} from './kin/ledger.mjs'
+import {nightRoom,nightPlace,nightStart,nightScene,nightActions} from './kin/night.mjs'
+import {nightTests} from './kin/night-replay.mjs'
 import {tests} from './kin/replay.mjs'
 
 const places={
+  [nightRoom]:nightPlace,
   [extra]:holidayPlace,
   [stores]:depot,
   [office]:{name:'The Travelling Surgery',links:['orchard',...homes.map(h=>h.id),council],
@@ -30,6 +33,8 @@ homes.forEach((h,i)=>{
   places[h.id]={name:h.name,links:[homes[(i+1)%5].id],desc:h.desc}
 })
 const items={
+  kinSlippers:{name:'Music box slippers',slot:'feet',tags:'cloth',traits:{stealth:2,focus:1},desc:'Every step has already been taken once before.'},
+  kinPillow:{name:'A tenth square',slot:'charm',tags:'cloth bedding',traits:{heart:1,spirit:1},desc:'A hand-sized pillow from the night nursery. Spend your extra Sunday at Damson Row.'},
   kinWheel:{name:'Wheel of visits',tags:'tool wood',slot:'offhand',traits:{speed:2},desc:'Travel directly between any two households in the Yearwood without spending an hour.'},
   kinClasp:{name:'Mere’s road clasp',tags:'brass charm',slot:'charm',traits:{lore:1,spirit:2},desc:'Fold the road and return to the Travelling Surgery from any house, the Yearwood or the Round House.'},
   kinTable:{name:'Board of places',tags:'wood furnishing',desc:'Return to the travelling supper from Brackenford, the Cantons, Lorn or the great interchanges beyond them. The family will see you fed.'},
@@ -37,7 +42,7 @@ const items={
   kinFrame:{name:'Casebook frame',tags:'tool paper',slot:'tool',traits:{lore:1,focus:2},desc:'A folded map of the year. Equip for a complete first observation and an extra ribbon move.'},
 }
 const init=()=>({
-  saturday:saturdayState(),
+  night:nightStart(),saturday:saturdayState(),
   load:null,request:-1,outreach:Array(5).fill(''),rack:false,picnic:false,
   open:false,houses:Array.from({length:6},newHome),study:0,manual:'',fund:2,
   team:[],drift:[1,1,1,1,1],turn:0,focus:0,clear:0,streak:0,relief:false,
@@ -76,6 +81,7 @@ function scene(c) {
   if (!Object.hasOwn(places,c.at)) return
   const f=c.f
   if (!f.open) return 'The Travelling Surgery needs a family doctor. Call there to take up the travelling bag.'
+  if (c.at===nightRoom) return nightScene(c)
   if (c.at===stores) return storeScene(c)
   if (c.at===archive) return archiveScene(c)
   if (c.at===council) return f.debate?charterScene(f):[roundScene(c),glimpse(c)].filter(Boolean).join('\n')
@@ -103,6 +109,7 @@ function actions(c,add) {
     })
     return
   }
+  if (c.at===nightRoom) return nightActions(c,add)
   const i=index(c)
   if (i>=0) {
     drop(c,add,i)
@@ -147,5 +154,5 @@ function journal(c) {
 export default {
   id:'kin',title:'The Travelling Surgery',needs:['path','feast'],
   guide:{at:'orchard',text:'Take the lost doctor’s bag and visit five families living in the wrong seasons.'},
-  places,items,init,scene,actions,journal,tests,
+  places,items,init,scene,actions,journal,tests:[...tests,...nightTests],
 }
