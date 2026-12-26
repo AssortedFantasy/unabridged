@@ -1,0 +1,32 @@
+// brass → foundryHall. :returns starts the closed metal loop, :post brings
+// letters to the office, :alive opens Neverday, :join records synchrony.
+// foundryRule rewards the three proofs. foundryBeam is Pella's paw print.
+// Optional inputs stoneCassiterite/Calamine/Bronze and fenWax/coreWax.
+import {setup,casting,floor,tick} from './foundry/cast.mjs'
+import {depot,stable,saddles,dispatch,drive} from './foundry/ring.mjs'
+import {office,wages,next,pay} from './foundry/office.mjs'
+import {tests} from './foundry/tests.mjs'
+const places={
+  foundryHall:{name:'Crown & Thistle · Wages office',links:['brass'],desc:'A stair descends between mountains of old horseshoes. At the bottom Nim keeps the payroll for a line of pit ponies that died seven years ago. There is money enough in the box for three new ones, provided you make them of brass.'},
+  foundryFloor:{name:'The casting floor',links:['foundryHall'],desc:'A long trench of black sand. The metal runs from left to right. At the end of the trench is a pair of boots with a warning nailed to them.'},
+  foundryStable:{name:'The brass stable',links:['foundryHall','foundryFloor'],desc:'An old man with a sound wooden leg oils the brass knees. The ponies can smell the sweetness on his breath.'},
+  foundryRing:{name:'The dispatch drum',links:['foundryStable','foundryHall'],desc:'The circular railway is eight miles around. Eight little houses on the drum. A bright white pin for each pony.'},
+  foundryBelow:{name:'Neverday · Bright Square',links:[],desc:'Eight hundred and thirty people live on the floor of this shaft. In the centre a pear tree has put out a single white flower. Everything smells of ripe fruit and lamp oil.'}
+}
+const items={
+  foundryRule:{name:'Folding pattern rule',desc:'A silver thumb joint holds six lengths of brass.',slot:'tool',tags:'metal brass tool',traits:{craft:2,focus:2},value:24},
+  foundryStilts:{name:'Stair shoes',desc:'A tiny set of steps under each foot.',slot:'feet',tags:'metal brass footwear',traits:{haul:2,speed:1},value:13},
+  foundryKeel:{name:'Tramcar float',desc:'A buoy to lash to a belt or a boat.',slot:'back',tags:'metal brass waterproof',traits:{sail:2,rain:2},value:15},
+  foundryCall:{name:'Icehouse handbell',desc:'Felt on the handle, a scar from a treble hook on the clapper.',slot:'offhand',tags:'metal brass bell instrument',traits:{speech:2,heart:1},value:15},
+  foundryBeam:{name:'Beam’s nose print',desc:'Four dots of mud on a pink square. The very first likeness to reach the surface.',tags:'record paper art'}
+}
+const local={foundryHall:[wages,pay],foundryFloor:[floor,casting],foundryStable:[stable,saddles],foundryRing:[dispatch,drive],
+  foundryBelow:[()=>'',(c,add)=>add('up','Return to the wages office',{},()=>{c.move('foundryHall');c.log('You ride up with a sack of pears between your knees.')})]}
+export default {
+  id:'foundry',title:'The Pit Ponies of Neverday',guide:{at:'brass',text:'Enter Crown & Thistle, cast three brass ponies and run the freight ring under the Ninth Borough.'},
+  places,items,init:()=>({...setup(),...depot(),...office()}),tick,
+  actions(c,add){local[c.at]?.[1](c,add)},
+  scene(c){return local[c.at]?.[0](c)},
+  journal(c){if(c.f.pours)return next(c.f)+(c.f.job?' '+c.f.job.n+' pours due.':'')},
+  tests
+}
