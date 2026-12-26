@@ -4,6 +4,10 @@
 // The little moons each run on a separate clock. Only turning one ages its reef.
 // below:sluice and below:stretcher advance the Short Rope inquiry. below:isla
 // and below:engine are permanent support for landship dispatches.
+// belowPen via drydock; see below/crown for travelling populations and
+// below/tenants for passages. below:moonmilk exports belowTooth to lantern.
+import {embark,forecast as mealForecast,arrive} from './below/crown.mjs'
+import {pen,brief,underway,door,reefMeal,home,reminder,tenantItems} from './below/tenants.mjs'
 import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges,landTrain,trainHint} from './below/iron.mjs'
 const yards='belowSlip'
 const hulls={
@@ -179,6 +183,7 @@ function land(c,crash=false){
   const f=c.f
   c.move(yards)
   f.page=''
+  home(c,crash)
   if(crash){
     f.ark=null
     c.hurt(4)
@@ -233,11 +238,17 @@ function helm(c,add){
     if(k==='Loom')legs.push('Cloud')
     if(k==='Cloud')legs.push('Loom')
   }
+  const road=f.sling&&f.calf.road
+  if(road&&road.includes(k)){
+    const other=road.find(j=>j!==k)
+    if(!legs.includes(other))legs.push(other)
+  }
   for(const j of legs) {
-    const damage=Math.max(0,sites[j][1]-rating(f))
+    const pressure=Math.max(0,sites[j][1]-rating(f))
+    const shield=Math.min(pressure,f.sling?.shield||0),damage=pressure-shield
     const ret=ascent(c,j)
     add('to'+j,'Steer to '+name(j),{group:'Helm',
-      hint:'Pressure '+sites[j][1]+'. '+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')},()=>{
+      hint:'Pressure '+sites[j][1]+'. '+(shield?'Use '+shield+' shield. ':'')+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')+mealForecast(c,j)},()=>{
         f.integrity-=damage
         if(f.integrity<=0&&!guard(c)){
           c.log('A crack walks all the way round the glass.')
@@ -245,6 +256,7 @@ function helm(c,add){
           return
         }
         c.move(place(j))
+        arrive(c,j,shield)
         c.log('Water slides over the eye of the sphere.'+(damage?' The hull buckles under the strain.':' The gauge steadies.'))
         if(j==='Cloud'&&!f.abyss){
           f.abyss=true
@@ -380,6 +392,7 @@ function dock(c,add){
     add('go','Launch into Button Wood',{group:'Drydock',hours:0,hint:'One air per hour below. Return before it runs out. Pressure above your rating damages the hull on entry.'},()=>{
       f.begun=true
       launch(c)
+      embark(c)
       f.integrity=interior(f)
       f.air=air(f)
       f.dredged=[]
@@ -387,6 +400,7 @@ function dock(c,add){
       c.move(place('Glade'))
       c.log('The winch unwinds. For a long moment you can see the boots of all the people on the pier. Then the trees close in.')
     })
+    door(c,add)
     pier(c,add)
   }
   watches(c,add)
@@ -592,6 +606,7 @@ function note(c){
   const f=c.f
   if(!f.begun&&!f.father) return
   const reminders=[]
+  if(f.calf)reminders.push(reminder(c))
   if(!f.missing) reminders.push(f.passenger?'Surface to land Mallow.':!f.Glade&&!f.Chime?'Search Button Wood for the missing pilot.':'Missing pilot at the Bell Pasture.'+(f.code?' Knock brass, brass, glass.':' Ask a shutter in the Post Office.'))
   if(f.end) reminders.push(outcome[f.end])
   else if(f.alarm){
@@ -609,6 +624,7 @@ function note(c){
   return reminders.join(' ')
 }
 const places={
+  belowPen:{name:'The Moon Pen',links:[],desc:'A fenced corner under the drydock. Salt water trickles out between the boards. The keeper’s boots are full of fresh grass.'},
   [yards]:{name:'Thimble Drydock',links:['under'],desc:c=>'Three bathyspheres hang like fruit above the black water. '+(c.f.missing?'Mallow has taken over the winch. Her father supervises from a folding chair.':'The winchman has his ear pressed to the rail.')+' A keeper is turning the pages of a book with a gloved finger.'}
 }
 for(const k of all) places[place(k)]={name:name(k),links:[],desc:sites[k][5]}
@@ -621,11 +637,15 @@ const address=route('go toPost trace hook0 toChime vent toCloud trace home')
 const launchTest=route('go toPost toDam inspect start')
 const van=[buy('ink','wood'),route('hullfist'),address,launchTest,route('home rest rest rest go toLoom toDam seal home write go toPost post home rest rest rest answer go toPost toChime toCloud tow')]
 const rigging=['sail:stores','sail:counterbuy',...Array(3).fill('sail:buysailTackle'),'sail:shut']
+const nurse=route('pen namecalf rail go mooneat toLoom moonwest mooneat home')
+const brood=route('go toPost toChime mooneggs home')
+const pupils=route('pen carrypost rail go toPost mooneat toChime mooneast mooneast mooneat home')
 export default {
   id:'below',title:'The Small Almanac',places,
   needs:['sail'],guide:{at:'under',text:'Launch a bathysphere at Thimble Drydock. Keep a field book and follow the mail under a mountain.'},
   items:{
     ...foundryItems,
+    ...tenantItems,
     belowGlass:{name:'Moon glass',desc:'A marble containing a single day. Powers a moon fork at Thimble Drydock.',tags:'glass light',value:7},
     belowBell:{name:'Pilot’s bell',desc:'A bronze cup with a note the size of a mountain. The drydock broker buys these.',tags:'bronze metal bell',value:6,slot:'offhand',traits:{spirit:1,sail:1}},
     belowBallast:{name:'Stone letter',desc:'Useful at the Water Stair or rolled into a tension ring at Thimble Drydock.',tags:'stone letter',value:4},
@@ -633,29 +653,33 @@ export default {
   },
   init:()=>({
     hull:'cup',fit:['lift','grab'],made:[],frame:false,haul:[],taken:[],roll:[],book:[],fixed:[],knock:'',page:'',ark:null,
-    reefs:Object.fromEntries(all.map(k=>[k,initial(k)])),job:'normal',payload:[],lock:'',gauges:gauges()
+    reefs:Object.fromEntries(all.map(k=>[k,initial(k)])),job:'normal',payload:[],lock:'',gauges:gauges(),calf:null,sling:null
   }),
   scene(c){
     const f=c.f
+    if(c.at==='belowPen')return brief(c)
     if(c.at===yards){
       let text='Base rig · '+status(f)+' Watch · '+f.job+'.'
       if(f.page==='book') text+='\n\n'+f.book.length+'/9 plates filed. '+[...new Set(bookHints.filter((_,i)=>!f.book.includes(i)))].join(' ')
       else if(f.page==='forge') text+='\n\n'+(f.made.length?'Built '+list(f.made.map(k=>fittings[k][0]))+'. ':'')+'Use Change fittings to install a part.'
       else if(!f.page) text+='\n\nButton Wood (1) branches to the Post Office (2) and Loom (3). Both reach the Water Stair (4). The post road also leads to the Bell Pasture (5). Stair and pasture meet at the Undersky (7). Air vents at Loom and Pasture.'
+      if(!f.page&&f.calf)text+='\n\n'+f.calf.name+(f.calf.awake?' hitched. ':' ashore. ')+reminder(c)
       return text
     }
     if(!diving(c))return
     const k=here(c),r=f.reefs[k]
     return (instrument(c)?instrument(c)+'\n':'')+list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/'+interior(f),'pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
-      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'
+      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'+underway(c,k)
   },
   actions(c,add){
+    if(c.at==='belowPen')return pen(c,add)
     if(c.at==='wheelYard')visitTyne(c,add)
     if(c.at===yards)return dock(c,add)
     if(!diving(c))return
     provisions(c,add,air(c.f))
     if(chamber(c,add,here(c),()=>land(c,true)))return
     helm(c,add)
+    reefMeal(c,add,here(c),air(c.f),interior(c.f))
     evidence(c,add)
     aftermath(c,add)
     reef(c,add)
@@ -666,6 +690,7 @@ export default {
     if(!all.some(k=>place(k)===at))return
     const f=c.f
     reset(c)
+    f.sling=null
     f.ark=null
     f.roll=[]
     f.haul=[]
@@ -675,6 +700,10 @@ export default {
   },
   journal:note,
   tests:[
+    {name:'milk teeth',steps:[path,nurse],check:c=>c.has('belowTooth')&&c.f.calf.amber===2},
+    {name:'two reefs touch',steps:[path,nurse,brood,pupils,route('pen carryvows rail go toLoom moonwest mooneat toDam moonwest mooneat home pen map pinGlade pinCloud rail go toCloud home')],check:c=>c.done('below:moonvows')&&c.done('below:abyss')},
+    {name:'the drowned shift',steps:[path,meet,address,launchTest,route('flood home'),nurse,brood,route('pen carryflood rail go toChime mooneast mooneat toCloud mooneat home')],check:c=>c.done('below:moonflood')},
+    {name:'catch slips, calf stays',steps:[path,nurse,route('go toPost toChime mooneggs cut')],check:c=>c.f.calf.ring[3]===-1&&!c.f.sling},
     {name:'whale bone steel',steps:['go:green','go:market','go:quay','go:coast',
       'board W W tapN tapE tapW W W N N bone tow'.split(' ').map(id=>'sail:'+id),
       'go:quay','go:market','go:pass','go:mine','go:under','go:belowSlip',

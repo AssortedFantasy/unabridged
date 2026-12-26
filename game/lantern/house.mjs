@@ -48,13 +48,14 @@ export function kit(c){
   return {act:companion,charges:companion==='ice'?1:0,
     extra:Number(spare)+2*Number(pacts.foundry==='nursery')+Number(c.rank('lore')+c.trait('sight')>=5),
     pad:Number(pacts.wash==='swim')+Number(c.rank('craft')+c.trait('focus')>=5),
-    free:Number(glass)+Number(c.wears('sailLens'))}
+    free:Number(glass)+Number(c.wears('sailLens')),tooth:!!c.state.bag.belowTooth}
 }
 export function kitchen(c){
   const f=c.f
   if(f.visit)return visits[f.visit][1]
   const {extra,pad,free,act}=kit(c)
   return [act?company[act].join(' · '):'',extra||pad||free?'Kit adds '+extra+' beats, '+pad+' thread, '+free+' instant switches.':'',
+    c.state.bag.belowTooth?'Milk tooth · raise a stone on the last plain square you left, away from doors, hunters and dens. Lower it from anywhere.':'',
     f.pacts.ward==='mats'?'Mull is steaming bandages in the teapot.':'',
     f.pacts.wash==='swim'?'A whistle cuts the air. A dozen heads go under.':'',
     f.pacts.foundry==='nursery'?'The nursery bell hums. A tiny hand waves from the crack.':''].filter(Boolean).join('\n')

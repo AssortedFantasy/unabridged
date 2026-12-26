@@ -36,6 +36,8 @@ Bring a light source for one extra beat. Lore plus sight of 5 adds another. Craf
 
 One moon glass from [Thimble Drydock](below.md) makes a shutter at Vale’s bench. A gem and oil also work. Arm it before any switch or mirror turn to save a beat once each trip. Wear a [smoked lens](sail.md) for another use. Take the pinhole diving hood back to the drydock. Its sight helps the Naturalist watch and focus helps the Salvage and Lead diver watches.
 
+Finish Monday Wash to invert a bed of light on the travelling moon at Thimble Drydock. Bring back the moon’s milk tooth. It can raise a mountain on the square you just left, blocking hunters, rays and movement. Use plain ground clear of the door, hunters and dens. Lower it from anywhere.
+
 ## Spoilers
 
 For Pip and the lace, walk north twice, ride east, step west then north, step south, ride west and walk south twice.

@@ -21,6 +21,7 @@ export const echoAt=(b,k=b.clock)=>b.echo.length?b.echo[Math.min(k,b.echo.length
 export function optics(b) {
   const lux=Array(25).fill(0),rails=Array(25).fill(0)
   function cast(source,black) {
+    if(b.tiles[source]==='#')return
     const seen=new Set([source])
     for(let d=0;d<4;d++){
       let p=source,u=d
@@ -100,7 +101,8 @@ export function begin(board,kit={}) {
     beat:0,clock:0,limit:board.limit+(kit.extra||0),thread:(board.thread||3)+(kit.pad||0),
     act:kit.act||'',charges:kit.charges||0,still:0,
     echo:kit.echo||[],negative:!!kit.negative,trace:[at(board.door)],
-    free:kit.free||0,quick:false,lace:false,hurt:0
+    free:kit.free||0,quick:false,lace:false,hurt:0,
+    tooth:!!kit.tooth,wall:-1,last:-1
   }
 }
 
@@ -115,6 +117,11 @@ export function controls(b) {
   if(b.act==='black')list.push({id:'ink',label:b.ink<0?'Set black sun at '+square(b.pos):'Lift black sun'})
   if(b.act==='hook'&&b.lamp>=0&&b.lamp!==b.pos)list.push({id:'hook',to:b.lamp,label:'Return by hook'})
   if(b.act==='ice'&&b.charges&&!b.still)list.push({id:'ice',label:'Freeze two beats'})
+  if(b.tooth){
+    if(b.wall>=0)list.push({id:'tooth',label:'Lower the peak at '+square(b.wall)})
+    else if(b.last>=0&&b.tiles[b.last]==='.'&&b.last!==b.pos&&b.last!==b.home&&!b.foes.some(([p,d])=>p===b.last||d===b.last))
+      list.push({id:'tooth',label:'Raise a peak at '+square(b.last)})
+  }
   list.push({id:'pause',label:'Hold still'})
   return list
 }
@@ -124,7 +131,12 @@ export function controls(b) {
 export function play(before,move,board) {
   const b={...before},events=[],collected=[]
   const p=b.pos
-  if(move.to!=null)b.pos=move.to
+  if(move.to!=null){b.pos=move.to;b.last=p}
+  if(move.id==='tooth'){
+    const q=b.wall<0?b.last:b.wall
+    b.tiles=b.tiles.slice(0,q)+(b.wall<0?'#':'.')+b.tiles.slice(q+1)
+    b.wall=b.wall<0?q:-1
+  }
   if(move.tile!=null)b.tiles=turnTile(b.tiles,move.tile)
   if(move.id==='lamp'||move.id==='hook')b.lamp=b.lamp<0?p:-1
   if(move.id==='ink')b.ink=b.ink<0?p:-1

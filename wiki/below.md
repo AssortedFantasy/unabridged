@@ -49,13 +49,41 @@ Each reef ages only when you turn its moon. A year moves a single family in each
 
 A tie gives no advantage. Once all six families are alike, the absent form cannot return by itself. Take a specimen from another reef or from a plate you have filed at the refuge. Fit an ark and release it to shift two families.
 
+### The moon pen
+
+Open the keeper’s parcel at Thimble Drydock to hitch a small travelling moon to your sphere. It needs no socket. Unhitch it at the pen when you want to travel alone. The crown has six beds in a circle. Beds six and one touch. Swap their contents and set the first bright bed before launch.
+
+Each reef gives the crown one bright bed per pearl lace family there, with a minimum of one and a maximum of five. On arrival a bright reef shifts the first bright bed forward one place, a dark one shifts it back. The helm predicts your meal. Turn the crown either way for one snow or, if you have none, one air. These turns do not advance the reef’s year.
+
+Feed once per reef per dive. A star shows who will eat. Each crab needs to touch its feeding lace, and each stag its feeding crab. The whole chain must be in the right light.
+
+| Bright beds (+) | Dark beds (−) |
+|---|---|
+| Pearl lace restores one air | Ink lace makes one snow |
+| Needle crab shields one point of pressure damage | Shuttle crab repairs one hull |
+| Hammer stag makes amber | Felt stag makes velvet |
+
+At a reef with three or more families of a missing form, gather broods for one air. You can also hatch filed plates at the pen. Land intact to keep eggs, amber and velvet. The keeper’s mill turns two amber into moon glass and one velvet into cloth and ink.
+
+A passage asks for specific meals in order on a single dive. Surface safely after the last meal. You can do other work along the way. After a wreck or early ascent you can start again on the next launch.
+
 ## Connections
 
 Bring a smoked lens from [the Pear Sea](sail.md) to make an etched window for instant drawings without using a socket. A whale scale makes a tension ring, and a silver boatswain’s whistle substitutes for the official knock. Pilot’s bells can also be useful at [Rimhaven](wheel.md).
 
 The double pump dispatch from Rimhaven adds one pressure rating to every launch. Saving the tile boat on the Pear Sea gives a free repair each dive. The [Short Rope search](sail.md) opens the silt door and a timed evacuation at the Water Stair.
 
+Finish Monday Wash in [The Half Light District](lantern.md) to reverse the light in one crown bed per reef. A shadow box made with cloth and a pilot’s bell does the same. Finishing A House with Two Doors or spending two amber and two velvet on a travelling eclipse gives a second cutout. Bring the moon’s milk tooth to the Unlit Landing to raise mountains.
+
 ## Spoilers
+
+### The first moon roads
+
+With the starting beds and unchanged reefs, feed at Button Wood. Go to the Loom, turn back once, feed again and surface to finish Milk teeth. On another dive go through the Post Office to the Bell Pasture, gather all three dark broods and land.
+
+Take the evening class at the pen. Feed at the Post Office, move to the Bell Pasture, turn forward twice, feed and land. For A day and a night, turn back once and feed at the Loom, then do the same at the Water Stair. You can now lay a two-way road between any two reefs at the pen. It works while the moon is hitched. Normal entry pressure applies.
+
+Resolving the missing mountain adds a different passage to the pen for each outcome. Sewing it in place also gives one snow at each launch.
 
 ### The nine plates
 
