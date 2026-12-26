@@ -175,6 +175,7 @@ export function debate(c,add) {
     }
     if(f.nav==='lobby'){
       const group='On the floor'
+      const {votes}=tally(f)
       for(const i of [0,1]) {
         if(f.seat==='rotate'&&f.motion!==i)add('motion'+i,'Ninth seat · '+words[i],{group,hours:0,hint:'Cast a vote in the event of a tie.'},()=>{
           f.motion=i;c.log('You take the chair beside the clerk. '+voteStatus(f))
@@ -182,11 +183,13 @@ export function debate(c,add) {
         if(f.admit&&f.floor!==i)add('floor'+i,'Direct your delegates · '+words[i],{group,hours:0,hint:'Applies only to unpledged members of your own congregation.'},()=>{
           f.floor=i;c.log('Maya turns her pencil over. '+voteStatus(f))
         })
-        const swing=places.filter(k=>f.towns[k].voice<0&&alignment(f,k)!==i)
-        const k=swing[0]
+        // A neighbour can already be voting with us by proxy. Target the
+        // first actual opponent and show any shift in proxy or ninth seat.
+        const k=places.find((k,j)=>f.towns[k].voice<0&&votes[j]!==i)
         if(!k)continue
         const rate=Math.max(1,3-Number(c.rank('lore')>=4)-Number(law(f,'printing')))
-        add('move'+i,'Win '+name(k)+' for the '+words[i].toLowerCase()+' text',{group,cost:{pgPage:rate},disabled:needed(f),hint:'Spend one commission on the first opposing ward. Lore 4 and free primers each save a sheet, minimum one.'},()=>{
+        const after=voteStatus({...f,towns:{...f.towns,[k]:{...f.towns[k],voice:i}}})
+        add('move'+i,'Win '+name(k)+' for the '+words[i].toLowerCase()+' text',{group,cost:{pgPage:rate},disabled:needed(f),hint:'One commission. Lore 4 and free primers each save a sheet, minimum one. After the pledge · '+after},()=>{
           f.shifts--;f.towns[k].voice=i;c.xp('lore',2)
           c.log('The delegate takes a handkerchief out of his sleeve and wipes his spectacles. “Where did you find all these people?” '+voteStatus(f))
         })

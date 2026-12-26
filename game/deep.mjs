@@ -148,7 +148,7 @@ function beat(c,noise=0,guard=0,target=null) {
   rescueBeat(c,noise)
   let hurt=f.lamp ? 0 : 2
   f.lamp=Math.max(0,f.lamp-1)
-  if(!f.lamp) c.log(hurt ? 'The dark bites for 2.' : 'Your wick goes out. Further work costs 2 health per beat.')
+  if(!f.lamp) c.log(hurt ? 'The dark bites for 2 before protection.' : 'Your wick goes out. Each railway beat now costs 2 health before protection. You can still ring for extraction safely.')
   if(r.hp) {
     r.beat++
     if(attack) {
@@ -166,7 +166,7 @@ function beat(c,noise=0,guard=0,target=null) {
       r.stash[lost]=(r.stash[lost]||0)+f.bag[lost]
       delete f.bag[lost]
     }
-    c.log('Rockburst! A four-point blow before protection.'+(lost ? ' Your '+c.item(lost).name+' lies under a slab here.' : ''))
+    c.log('A slab jumps out of the wall. Rockburst · 4 damage before protection.'+(lost ? ' Your '+c.item(lost).name+' is pinned under it at '+pos(f.at)+'.' : ''))
   }
   if(hurt) {
     const before=c.hp
@@ -581,7 +581,7 @@ export default {
     if(at!=='deepPit'&&at!=='deepLaunch') return
     const stash=room(f).stash
     for(const [id,n] of Object.entries(f.bag)) stash[id]=(stash[id]||0)+n
-    if(count(f.bag)) c.log('Your load lies at '+pos(f.at)+'. Nell can get you back down.')
+    if(count(f.bag)) c.log('Nell finds the tag off your hod caught in the links of the chain. “'+pos(f.at)+'. I can put you back down.” Recover the cache before winding to a new seam.')
     f.bag={}
 
   },

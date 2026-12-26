@@ -45,7 +45,7 @@ export function seineScene(c){
     table(n),
     'Haul now · '+catchText(n)+'\nDrift '+upcoming.join(' ')+(n.turn%2&&!n.stop?' · Shears swim':'')+' · '+n.saved+' safe · '+n.lost+'/'+n.spare+' losses allowed',
     n.id===0&&!n.turn?'Haul first. Move either corner to enclose the other S, then haul again. Young drift after each action. The forecast shows what the next haul would catch.':'',
-    n.tab==='rules'?'A and B are opposite corners. The entire rectangle, including both boats, is your net. Cover up to 9 squares. A single row, column or point works too.\n\nYoung drift with the current and purses against it, wrapping at edges. Each purse adds 1 steam. An anchor costs 2 net. A pair of shears costs 1 net to haul, swims one step toward the nearest young boat every second stroke and takes one if they meet.\n\nUse steam to leap two squares, widen the net to 16 for one haul or still the tide and shears. Lose at zero net or if a young boat is still loose when time runs out. All young safe earns a clean sail.':'',
+    n.tab==='rules'?'A and B are opposite corners. The entire rectangle, including both boats, is your net. Cover up to 9 squares. A single row, column or point works too.\n\nYoung drift with the current and purses against it, wrapping at edges. Each purse gives 1 steam now and 1 coin if you finish. An anchor costs 2 net. A pair of shears costs 1 net to haul, swims one step toward the nearest young boat every second stroke and takes one if they meet.\n\nSteam lasts one stroke. Widen just before hauling. Still water stops pursuit, but shears touching a young boat still cut. Exceed the loss limit, run out of net or leave a young boat loose when time runs out and you lose the catch. Bring them all home for a clean sail.':'',
     n.below?'Ilsa’s sphere can reverse the current for one stroke.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -57,7 +57,7 @@ function finish(c,r){
   f.seine=null
   c.move('descentCrane')
   if(r.failed){
-    c.log('Bess drops the line and the whole school escapes into the next tide. You can try again at the winch.')
+    c.log('Bess leans out to cut the line. “Let go. I can get you another net.” The river takes the catch and every purse with it. Try the tide again at the winch.')
     return
   }
   const first=!f.sails[n.id]
@@ -113,8 +113,8 @@ export function seineActions(c,add){
   boost('stop','reverse','Still the water','No drift or pursuit. A shear in contact can still cut.')
   if(n.below)boost('reverse','stop','Reverse the tide','Reverse young and purse drift. Shears stay active.')
   add('netrules',n.tab?'Close the net book':'Read net rules',{hours:0,group:controls},()=>{n.tab=n.tab?'':'rules';c.log('The pages smell of fish.')})
-  add('netout','Return to the winch',{hours:0,group:'Travel',hint:'Save this tide.'},()=>{c.move('descentCrane');c.log('The water in the rigging stands still.')})
-  add('cutnet','Abandon this catch',{hours:0,group:'Travel'},()=>{c.f.seine=null;c.move('descentCrane');c.log('Both lines go slack.')})
+  add('netout','Return to the winch',{hours:0,group:'Travel',hint:'Pause this tide with the catch aboard.'},()=>{c.move('descentCrane');c.log('The water in the rigging stands still.')})
+  add('cutnet','Abandon this catch',{hours:0,group:'Travel',hint:'Lose this tide’s catch and purses. Choose a fresh tide at the winch.'},()=>{c.f.seine=null;c.move('descentCrane');c.log('The boats turn their bows upstream. Both lines go slack.')})
 }
 export function netMenu(c,add){
   const f=c.f

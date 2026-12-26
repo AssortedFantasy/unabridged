@@ -47,7 +47,7 @@ Completed roads open ways of life in the road book. Choose one for its traits an
 Visit local meetings at the Green, ferry, pass, mine, Red Cantons, Lorn, Last Court and Sorrel Sea. Each district has twelve voting hearths and one delegate. The largest party holds the chair. The sitting chair wins a tie.
 
 - Feeding and protecting a ward reduce want and fear without spending a commission. These services reset after a vote. At five in either measure the district records a crisis.
-- The four commissions each term let you construct lasting works, help a tradition win hearths or secure pledges. A pledge holds even when local loyalties change. You can also lobby with testimony at the Road Meeting.
+- The four commissions each term let you construct lasting works, help a tradition win hearths or secure pledges. A pledge holds even when local loyalties change. At the Road Meeting, lobbying with testimony targets the first unpledged ward voting against your text. Check the preview. A new pledge can change which neighbors vote together or bring the ninth seat into play.
 - **Read district rolls** to see the expected change if you vote now. Neighboring delegates, local campaigns, hardship, schools and laws all influence the next count. The strongest party can gain two hearths when its local volunteers have both fed and protected the ward.
 - Vote only when ready. New laws apply before the districts change. The six questions return in order, so you can replace a law later. A tie leaves the previous law in place. Each pilgrimage can add one lasting rider under **Inspect votes and lobby**.
 

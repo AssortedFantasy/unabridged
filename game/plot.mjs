@@ -77,7 +77,7 @@ function learn(c,s) {
   if (f.book.length===48) {
     c.give('gem',4)
     c.mark('book','Grew every leaf in the book of Mallow End')
-    c.log('There is no pocket for a forty-ninth leaf. Tucked inside the spine are four garnets and a receipt from a printer for five hundred copies. Maud meant to leave a record. Now she can.')
+    c.log('When you shut the book the spine parts a little. Out drop four garnets and a printer’s receipt for five hundred copies.\n\n“Paid him the year we lost the wall,” says Maud. “Better go and see if he’s still there.” She turns back to the first page. There’s a space under her name, ruled in pencil, just long enough for yours.')
   }
 }
 
@@ -449,7 +449,7 @@ function neighbours(c,add) {
     f.fair=true;c.xp('heart',3)
     if(black){
       c.give('iron',4);c.mark('fair','Put Houndfell glass in every gutting shed')
-      c.log('The drovers lower the bar at the gate to the show ground. At the back of the slaughter yard they have a different idea of a champion. A man in a damp apron gives you four good pieces of iron.')
+      c.log('The drover on the gate thumbs through your book. “Fine work,” he says. “I was up on Houndfell too.” He puts the bar down.\n\nYou get a better reception behind the slaughter yard. A man in a damp apron runs a thumb along a sliver of gourd glass. A bead of blood comes up. “How many of these can you do?” He gives you four good pieces of iron.')
       return
     }
     c.give('gem',2);c.mark('fair','Won the Hartwood bench for living produce')

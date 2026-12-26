@@ -15,11 +15,13 @@ The bees start on the left, flying east. Each lands one cell further on each bea
 
 Plant R B Y in the glasshouse. Start with six flower spaces and two bees, one flying. Move launch gates to change rows or send another bee. The first bee listed prints first when two make dye on the same beat. Pin an order, find its stripe anywhere in the forecast and print it for seven coin and another flower space. Three sheets store designs and gate order.
 
-Wind any productive safe drawing for a flight of two hours or four flights for one lamp oil and eight hours. Time passes while away. Replant freely during the shift. The drying rack holds 40 of each colour. Press three measures into a dye cake, distil two violet and two green into writing ink, or sell two each of violet, orange and green for five coin.
+Wind any productive safe drawing for a flight of two hours or four flights for one lamp oil and eight hours. Time passes while away. Replant freely during the shift. The drying rack holds 40 of each colour. Press three measures into a dye cake, distil two violet and two green into writing ink, or sell two each of violet, orange and green for five coin. The buyer takes loose dye from the rack. Packed cakes stay in your bag.
 
 ## The Six Trees
 
-Walk behind the apiary to take the wooden hand. Its starting strip GGO turns time twice on a single tree, picks fruit and moves right. **Run 3 watches** to pick every tree. Replant any tree for free in spring. Printing one dye order or saving the watchmaker opens four more varieties.
+Walk behind the apiary to take the wooden hand. Its starting strip GGO turns time twice on a single tree, picks fruit and moves right. **Run 3 watches** to pick every tree. You can replant in any season. It takes one hour, discards the crop and starts the new tree in spring. Printing one dye order or saving the watchmaker opens four more varieties.
+
+Pears set two fruit in autumn plus one for each neighbouring tree in summer that isn’t a pear. With a summer quince on each side, a pear sets four fruit before staking.
 
 A watch lasts one hour and works six teeth. Change each colour’s tool and movement separately. Read the forecast to see the work in order. The strip loops, keeping its place between watches. Mounting a strip or recalling a drawer restarts the strip. Returning the hand to tree 1 also restarts it. To make a strip, copy a flight at the apiary and mount the copy here. The first 24 dyes fit.
 

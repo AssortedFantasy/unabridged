@@ -141,7 +141,7 @@ function ask(c,add,d){
     d.proof=true;c.log('The school copy mentions '+a.proof+'. So does the little slip '+student(d)+' keeps in the back of the wage book.')
   })
   if(!d.split)choice('divide','Make a divided copy',c.rank('craft')+c.trait('focus')>=4?1:2,'Cut the sheet along the fold. Craft saves time.',()=>{
-    d.split=true;c.log('You mark a long crooked line in the middle of the sheet. Neither piece will tell the whole story. They can be fitted together again if the holders agree.')
+    d.split=true;c.log('You cut between the hours and the names. At every change of hand you let the scissors wander. Fitted together the edges will vouch for one another, even in the dark.')
   })
   const trade=workshop[c.job]
   if(trade&&!d.kind)choice('craft',trade[0],1,({copy:'Independent proof.',cut:'Separate the private record.',privacy:'Private testimony.'})[trade[2]],()=>{
@@ -181,10 +181,10 @@ function hearing(c,add,d){
     decide('tear','You pull out the staple. It leaves two neat little holes in '+student(d)+'’s piece of paper. “Then what am I to say I was doing all that time?”')
   })
   add('splitfile','Keep the working hours and release the rest',{group:'Custody of the file',hint:'Protect both parties. It takes their consent to put the file together again.',disabled:!strong(d)?'Needed private testimony, independent proof and divided custody.':''},()=>{
-    decide('divide','You lay the two pieces edge to edge. The apprentice keeps the record of the hours, the family keeps the account of what happened during them. The gap between the words matters more than any of the words.')
+    decide('divide','The clerk asks '+student(d)+' for the hours. Then, out of habit, for the names. “You’ll have to ask '+a.person+'.” He waits, pen in the air. From the other end of the table comes a small, perfectly audible “No.” He enters the hours.')
   })
   if(d.admit)add('stand','Stake your own wages on the reference',{group:'Custody of the file',hint:'Keep both protected. Your testimony replaces the file. The district takes your Pear Court teaching pay and pension until you clear a 9 coin bond.'},()=>{
-    decide('stand','“I can vouch for the work,” you tell the clerk. He pushes a form across to you without uncapping his pen. It is always the witness who provides the ink.')
+    decide('stand','“I can vouch for the work.” The clerk asks you to sign the wage book under '+student(d)+'’s name. He slips a sheet of copying paper underneath. Your signature comes through clear and blue on the bond.')
   })
 }
 function letter(c,d){
@@ -228,7 +228,7 @@ export function receiptNote(c){
   const d=c.f.redress
   if(!d)return ''
   if(d.place==='family')return 'Bring the first receipt to '+wish(d).person+' at '+home(c,d)+'.'
-  if(d.place==='hearing'||d.place==='post')return 'A reply is due at Pear Court.'
+  if(d.place==='hearing'||d.place==='post')return 'Return to Pear Court in Lorn for the hearing and reply about '+wish(d).title+'.'
   if(d.promised||unpaid(c.f,d.worker))return 'Pear Court • '+(d.promised?'Pension bond outstanding.':'A pupil needs a new reference.')
   return ''
 }

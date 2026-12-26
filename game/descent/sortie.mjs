@@ -80,7 +80,7 @@ function returnHome(c,a,success,loss=false){
   c.move('descentCrane')
   if(!success){
     f.crashes+=Number(loss)
-    c.log(loss?'The automatic brake works. You come to hanging from the winch, upside down, with a perfect view of the top of Bess’s head.':'The ship lands on the snow as lightly as thistledown. The crew stow the temporary fittings.')
+    c.log(loss?'The brake catches. You hang upside down with a perfect view of the top of Bess’s head. “Got you,” she says. A moment later, from somewhere below, you hear the salvage hit the ice. The next flight starts at the first field.':'The ship settles on the snow. The crew strip off the temporary fittings and unload the salvage. Nobody gets a share for a short flight.')
     return
   }
   f.best[a.mode]=Math.max(f.best[a.mode]||0,a.score)
@@ -147,7 +147,7 @@ export function airActions(c,add){
   option('moor','Moor at the winch','Pause with the entire flight intact.',()=>{
     c.move('descentCrane');c.log('The little Merlin holds still in the ice.')
   },'Travel')
-  option('land','Abandon this flight','Lose temporary fittings and unbanked salvage.',()=>returnHome(c,a,false),'Travel')
+  option('land','Abandon this flight','Lose this flight’s salvage and temporary fittings. Moor instead to resume here.',()=>returnHome(c,a,false),'Travel')
 }
 export function hangar(c,add){
   const f=c.f

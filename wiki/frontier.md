@@ -99,6 +99,10 @@ All eighteen [callings](path.md) have a once-per-roll action in Stores. A Joiner
 
 ## Spoilers
 
+### Two shortcuts at the black posts
+
+At Halfpenny Port, a Landing on any acre you hold qualifies for the short ticket. A causeway alone won’t do. At the white parliament, two courts with at least three trust each can speak for you in place of a writ.
+
 ### The seventh house
 
 From I5, work the Kitchen, wind three times to put the Washhouse in front, then work it at the gate. Restore the original order. Try H5 → H4 → G4 → F5 → F6 → G6. This surrounds G5. Ground and flags vary, so watch the new jobs and rotate to reach suitable pitches. Open the square for a key and three voice. For the Stork’s yoke instead, a straight crossing along row five from I5 to A5 often works.
@@ -114,8 +118,8 @@ Swear all six houses, then open any square to choose a permanent constitution. T
 The Reed Parishes favour small farms and diplomacy. The March of Crows adds defence and orders. The Companies of Noon earn silver and lower the cost of local votes. The constitution is permanent. You can keep playing after any of these achievements.
 
 - Associate all four courts for the Assembly matrix.
-- Connect twelve acres and settle six permanent residents for the Road bailiff’s rig.
-- Hold all four original seats for the Four bars of office. The Council shows their coordinates.
+- Connect twelve acres to your seat by supply road and settle six permanent residents for the Road bailiff’s rig. Open ground and friendly roads count. Check Council for both totals.
+- Hold all four original seats for the Four bars of office. The Council lists the coordinates of those you still need.
 
 Old rights depend on the three ages present in your world. Open Council → Old rights to see the witnesses you need. Record testimony in Inspect acre. Resolve all three for the Ring of the long table.
 

@@ -92,7 +92,7 @@ function advance(c){
   if(failure){
     m.fails++
     m.boat=null
-    c.log('The egg at the centre of the pressure launch pops free of its shell. You hurtle back to the winch. The unbanked haul stays behind. The diving tender is already putting a fresh skin on the egg.')
+    c.log('Nell pulls the red handle. The egg pops out of its shell and hurtles up the wire to 6C. The hold goes the other way, taking every unbanked haul with it. Your railway hod is still under the seat.')
     return
   }
   m.boat=b
@@ -189,7 +189,7 @@ export function boatActions(c,add){
     }
     if(a.bells)add('cash','Dock and bank this haul',{group:'River',hours:0,hint:'Keep all finds and return to 6C.'},()=>deposit(c))
   }
-  if(a)add('break','Cut loose without cargo',{group:'Travel',hours:0,hint:'Abandon the entire voyage. Keep the railway hod.'},()=>{m.boat=null;c.log('You knock out the pins. Up you go.')})
+  if(a)add('break','Cut loose without cargo',{group:'Travel',hours:0,hint:'Lose all unbanked hauls, including earlier reaches. Return to 6C to pause instead.'},()=>{m.boat=null;c.log('You knock out the pins. The hold drops away and the egg shoots back up to the boathouse. Your railway hod comes up with you.')})
   add('platform','Return to 6C',{hours:0,group:'Travel',hint:'Pause the launch. Ring for extraction on the platform.'},()=>{
     m.tab='';c.move('deepPit');c.log('The railway is exactly where you left it.')
   })

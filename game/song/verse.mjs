@@ -121,7 +121,7 @@ function performance(c,p,d,witness=false) {
     c.xp('guile')
     c.mark('mouth','Turned a room with six lines')
   }
-  c.log((n?a.filter(b=>b.convert&&b.old!==d.v).map(b=>'From '+seats[p][b.i]+' a voice takes up the words.').join(' '):own===3?'Even the potboy mouths the words along with you.':'People go on with the work they were doing when you came in.')+
+  c.log((n?'The last two lines come back to you from '+a.filter(b=>b.convert&&b.old!==d.v).map(b=>seats[p][b.i]).join(' and ')+'.':own===3?'Even the potboy mouths the words along with you.':'People go on with the work they were doing when you came in.')+
     (hostile[0]?.closed?' At the hearths they pass a slip of paper round. You know whose name is on it.':hostile.length?' A flat palm from '+seats[p][hostile[0].i]+'. Enough.':'')+(pay?' You take '+pay+' coin.':n?' They remember paying for this version once already. The cup comes back empty.':''))
   if(d.k===3&&d.v===3&&law(f,p,3)===3) c.mark('hosts','Taught the hearths to look for the living')
   f.page='ready'

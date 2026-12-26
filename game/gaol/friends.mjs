@@ -154,7 +154,8 @@ export function amnesty(c,add){
       if(!f.out[k])f.out[k]='amnesty'
       f.claims[k]=false;c.xp('lore',2)
       c.mark('free'+k,'Set '+names[k]+' right with the law')
-      c.log('The writ is in the stove. Meet '+names[k]+' at Broken Cups.')
+      const meet=f.after[k]?c.place(future[k][0]).name:'Broken Cups'
+      c.log('The writ is in the stove. '+(f.after[k]==='finished'?names[k]+' can sign their own name again.':'Meet '+names[k]+' at '+meet+'.'))
     }
     if(f.pledge[k]===defence[k])act('argue'+k,'Argue for '+names[k],{hours:3,hint:'Use your inside work to secure a pardon'},()=>{
       c.log(trials[k]);clear()

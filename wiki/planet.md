@@ -30,7 +30,9 @@ When two or more peoples speak in one strip, **Walk a street** moves all its str
 
 ## Flying a planet
 
-After two friendships, sit at Whin’s table in the tower or at the mantle. The laundry is an easy first crossing. Pick a port. Each pulse adds gravity and your jet to velocity, then adds velocity to position. A star pulls from one step away. Speed is the largest of the two velocity coordinates and their sum, ignoring signs. Only the landing point of a pulse matters. You need speed 0 or 1 to dock. **Study the star chart** for a hint.
+After two friendships, sit at Whin’s table in the tower or at the mantle. The laundry is an easy first crossing. Pick a port. Each pulse adds gravity and your jet to velocity, then adds the new velocity to position. A star pulls from one step away, even when you coast.
+
+Picture a honeycomb. The first coordinate runs east, the second southeast. Speed is the shortest distance in hexes between your old and new positions. Add the two velocity coordinates together, then ignore the signs and take the largest of those three numbers. For example, (2, −1) moves two hexes, one east and one northeast. Only the landing hex counts. You need speed 0 or 1 to dock. **Study the star chart** for a hint.
 
 A friendly city at strength three makes the jet on the opposite strip free once per flight. The Flames offer double jets, the Loam supply extra fuel, the Nets let you stop once and the Long Ice can undo one pulse. After 14 pulses the safety line hauls you home. You can use it earlier, refuel and try again without penalty. Once you’ve reached a port you can follow its line to return directly.
 

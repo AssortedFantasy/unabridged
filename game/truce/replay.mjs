@@ -17,7 +17,16 @@ const chorus=run('march20 march11 meet march10 march00 march21 lantern1 meet mar
 const golden=run('march20 march11 meet march10 march00 march21 meet march10 march01 march21 meet march00 march20 march11 meet march00 march20 march11 meet march10 march01 train reserve1 meet reins')
 const partition=run('rights pass0 pass1 pass2 table vote seal muster shelter1 convoy0 march21 meet convoy1 march00 march21 meet convoy2 march01 march21 meet march20 march01 meet convoy3 march00 march20 meet convoy4 march20 march01 train reserve1 meet wild')
 const rye=run('cradle choose0 set4 choose4 set4 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 houses ratify depart @steppe')
+const cargo=['go:green',Array(5).fill('bake'),'go:market','buy:ore','buy:oil',Array(3).fill('buy:cloth'),'buy:wood','buy:ink','buy:rope','go:green','go:vine','go:steppe']
 export const tests=[
+  {name:'A recalled guarantee gives Kite the deciding vote',steps:['path:past','path:pastcourt','path:trainheart','path:takehouse',start,
+    run('rights pass1 pass2 table staff marshal0 pledge1 table pin staff pledge0 pledge2 table recall vote seal')],
+    check:c=>c.f.surety===1&&c.f.d.marshal===0&&c.f.signed.length===3},
+  {name:'Six trades by the Rye and Canton posts',steps:[cargo,walking,run('@truceCamp begin'),standard,full,
+    run('wild cradle choose0 set4 choose4 set4 choose1 set2 choose2 set2 choose3 set1 choose5 set1 warrants writ3x2 houses ratify depart @steppe'),
+    'frontier:enter',run('office supply0 open0 trade0 supply4 open4 trade4 home ride4 outside'),'frontier:out',
+    run('@vine office appease3 open3 trade3 supply5 open5 trade5 home ride1 outside @steppe @sun office open1 trade1 open2 trade2')],
+    check:c=>c.done('truce:posts')&&c.f.exports.every(day=>day>0)&&c.has('iron',2)&&c.has('rope',2)&&c.has('gem')&&c.has('wood',2)},
   {name:'A watch kept through the rout',steps:[start,standard,watch],check:c=>c.f.held===8&&c.f.hits[0]===1&&c.f.agreed.join()==='0,1,2,5'},
   {name:'Reopening releases the watch',steps:[start,standard,run('meet @truceBit watch1 @truceCamp meet meet amend')],check:c=>!c.f.watch.length&&!c.f.signed},
   {name:'private working copy',steps:[start,run('rights pass0 table pin staff marshal1 table recall vote')],check:c=>c.f.d.marshal===-1&&c.f.d.pass[0]&&!c.f.pin},

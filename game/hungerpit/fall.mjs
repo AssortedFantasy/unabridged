@@ -12,7 +12,7 @@ export function abandon(c){
     f.drift={at:r.ring,lane:r.lane,root:r.root,grass:r.grass,herd:r.herd,cats:r.cats,shell:r.shell,
       // Nine stars without a weigh-in leave a shoal in the ray's eye.
       shoal:!!(r.race&&!r.judged&&r.share===9&&!f.awake)}
-    c.log('The old pasture sails on without you. Look for it at ring '+r.ring+', '+lanes[r.lane]+'.')
+    c.log('One corner of the old pasture turns up like the ear of a dog. You can still pick it out at ring '+r.ring+', '+lanes[r.lane]+'. A shell can hook it from one ring above.')
     if(f.drift.shoal)c.log('Three stars still circle beneath the wreck, in the wet glass of an eye. Salvage it in another race to count them toward Goodwife’s nine.')
   }
   f.r=null
@@ -97,7 +97,7 @@ function returnOptions(c,add){
   const r=c.f.r
   if(c.at===back||r.ring===9||r.ring>24&&r.ring%6===0)
     add('land','Ride the kiln wind home',{hint:(r.chair&&r.ring===12||r.nurseryBoat&&r.ring===24)?'Return the borrowed pasture. No cargo.':'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
-  add('cut','Cut loose to the rim',{hours:0,hint:'Lose your cargo.'+(r.cow?' Release Lark.':'')+(r.ring>1?' This pasture replaces any earlier wreck.':'')},()=>{
+  add('cut','Cut loose to the rim',{hours:0,hint:'Return safely without cargo or packed provisions.'+(r.cow?' Release Lark.':'')+(r.ring>1?' This pasture replaces any earlier wreck.':'')},()=>{
     abandon(c);c.move(lip)
     c.log('You wrench the buckle across your chest. The little linen mushroom in your collar opens with a crack.')
   })

@@ -55,7 +55,7 @@ export function pulse(c){
 export function heat(c,i){
   if(c.f.fire[i]&&!c.f.wetStep){
     const dmg=Math.max(0,3-c.trait('fire')-(c.f.homes[2]===-2?1:0))
-    if(dmg){c.hurt(dmg);c.log('A mouthful of hot air. Lost '+dmg+' health. Douse the grove, step clear or ride it up.')}
+    if(dmg){c.hurt(dmg);c.log('Your boot comes down in the flames. Lost '+dmg+' health. Step clear, douse the fire with water or pull Tin’s cord.')}
   }
   c.f.wetStep=false
 }

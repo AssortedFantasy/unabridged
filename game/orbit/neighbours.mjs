@@ -76,7 +76,8 @@ function lodging(c,add,i) {
   add('pay'+i,'Pay a local builder',{group:'Housing',hours:4,hint:'3 from the common purse.',disabled:cost(f,3)},()=>{
     fund(f,-3);census(c,i,'cash')
   })
-  add('askHelp'+i,'Call in the neighbours',{group:'Housing',hours:5,hint:'Ask for the work as a favour after hearing the family.',disabled:!f.heard[i]?'Speak to '+name:!help?'Heart + Speech 3, local ties in March or a sailors’ society':''},()=>{
+  const favour=['find work for the voices of Lilt','return all three herds on Quince','settle the title to the egg works on Cinder'][i]
+  add('askHelp'+i,'Call in the neighbours',{group:'Housing',hours:5,hint:'Ask for the work as a favour after hearing the family.',disabled:!f.heard[i]?'Speak to '+name:!help?'Reach Heart + Speech 3, form the sailors’ society or '+favour+'.':''},()=>{
     c.log('Somebody needs a baby watched. Two men have to leave early to get to the shift change. Nobody has brought a saw. Somehow it gets done.')
     census(c,i,'help')
   })
@@ -178,6 +179,7 @@ export default {
     if(c.at==='orbitWard')street(c,add)
   },
   tests:[
+    {name:'the neighbourhood kiln',steps:[o('path:past path:pastcourt'),begin,o('out ward0 ask0 askHelp0 out go:market buy:ore go:pass go:mine ward2 ask2 askHelp2 hear20 hear21 settle21 kiln')],check:c=>c.f.houses[0]==='help'&&c.f.houses[2]==='help'&&c.has('voidGlass')},
     {name:'the first address',steps:[begin,o('oars oars out ward0 pay0 hear00 hear01 settle00 wear:orbitChorus call0 call0 call0 out go:market go:green ward1 ask1 askHelp1 hear10 hear11 settle10 wear:orbitHoof out go:market go:pass go:mine ward2 pay2 hear20 hear21 settle21')],check:c=>c.done('orbit:charter')&&c.trait('haul')>0},
     {name:'the rain house',steps:[begin,o('out ward0 pay0 hear00 hear01 settle01 rain')],check:c=>c.has('orbitRain')}
   ]

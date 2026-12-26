@@ -25,13 +25,17 @@ Once the pitch kitchen is clear you can fly the ambulance. Further down the ship
 
 Check each direction’s forecast. First comes the fall, then any extra fall in a gale, then gunfire along the named row or column. Shots clear loose bodies and cost 1 hull for each person hit. Teeth, fast shot and striking falcons cost 2. You can hold course to wait for the guns. Watch for a second wave in combat. You need to survive the whole turn even if you complete the objective.
 
-You start each field with full breath. Turn through a right angle between falls to refill 1. Whistle orders are immediate. Kick to step Y one open square, hook to hold any body through the fall and wind, trade to change places with an object or spread wings to absorb up to 2 damage. A bell (*) salvaged on a nonfinal field mends 1 hull. You can moor to pause the flight. Losing all your hull or running out of falls without completing the objective ends the attempt.
+You start each field with full breath. Turn through a right angle between falls to refill 1. Whistle orders are immediate. Kick to step Y one open square, hook to hold any body through the fall and wind, trade to change places with an object or spread wings to absorb up to 2 damage. A bell (*) salvaged on a nonfinal field mends 1 hull.
+
+**Moor at the winch** to pause the flight exactly where you are. Abandoning, losing all your hull or running out of falls before completing the objective costs the whole flight’s salvage and temporary fittings. You can start again from the first field.
 
 ### The flying seine
 
 After three cabins, go fishing at the winch. A and B are opposite corners of a rectangular net that includes the boats. Move either corner or wait to set up a haul. The forecast tells you what you could catch *after* the next drift. Hauling costs a stroke and catches what’s inside now. Young boats follow the arrows and purses go the other way. Both wrap across the edges.
 
-Spend steam on the next stroke to move two squares, widen from 9 to 16 squares or stop drift. Purses give 1 steam and 1 coin. Anchors tear away 2 points of net. Shears take 1 if you haul them, or take a young boat if they meet one in the water. They swim on every second stroke towards the nearest young boat. You need at least 1 net left.
+Spend steam on the next stroke to move two squares, widen from 9 to 16 squares or stop drift. Widen just before hauling. Purses give 1 steam immediately and 1 coin only if you finish. Anchors tear away 2 points of net. Shears take 1 if you haul them, or take a young boat if they meet one in the water. They swim on every second stroke towards the nearest young boat. You need at least 1 net left.
+
+Returning to the winch pauses the tide. Abandoning or failing loses the catch and all its purses. A previous best score stays on the board.
 
 Bring in the school before time runs out, keeping within the displayed loss limit. Each course opens the next. At the end, the open tide changes on every trip and awards a gem for 65 points. Each young boat scores 10, each purse 2, plus your remaining net and unused strokes. Bring every young boat home on all eight courses for a 30 coin bonus.
 

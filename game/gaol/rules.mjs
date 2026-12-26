@@ -53,7 +53,7 @@ export const money=(f,n)=>f.cash<n?'Need '+eyes(n-f.cash)+' more':''
 export const second=c=>c.f.bellFree||c.f.law.count
 export const danger=c=>c.f.hot?5:6
 export const post=c=>['Yard','Cell'].includes(at(c))
-export const quiet=c=>shield(c)||c.f.bellFree
+export const quiet=c=>shield(c)||!!c.f.bellFree
 export const alert=(c,n)=>{
   if(!quiet(c))c.f.heat=Math.max(0,c.f.heat+n)
 }

@@ -52,7 +52,7 @@ export function production(c,add){
     opt('trade','Sell an assortment for 5 coin',()=>{
       for(const k of 'PGO')f.dye[k]-=2
       c.give('coin',5);c.log('The dyer stacks the crumbling cakes with straw between.')
-    },'Costs two each of violet, green and orange.',['P','G','O'].some(k=>f.dye[k]<2)?'Need 2 each of P, G and O':'',1)
+    },'Sell two measures each of violet, green and orange from the rack. Keep your packed cakes.',['P','G','O'].some(k=>f.dye[k]<2)?'Need 2 each of P, G and O on the rack':'',1)
     return
   }
   if(f.mode==='gates'){

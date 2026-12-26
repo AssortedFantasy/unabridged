@@ -42,7 +42,7 @@ function reflect(c,add){
       c.log('A soft tick from the pivot. '+ray(f,false).trace+'. '+ray(f,true).trace+'.')
     },{group:'Mirror wheels',hint:c.rank('lore')>=3||c.trait('sight')>=2?'Exits after turn · '+ray(demo,false).exit+' and '+ray(demo,true).exit:'Flips each slope between / and \\.'})
   }
-  if(!f.loose)add('loose','Disconnect the wheels',{hint:'Turn each mirror separately. Craft + Focus 4 or a star ratchet.',disabled:earned(c,'craft','focus')>=4||c.wears('voidRatchet')?'':'Need Craft + Focus 4 or a star ratchet'},()=>{
+  if(!f.loose)add('loose','Disconnect the wheels',{hint:'Turn each mirror separately.',disabled:earned(c,'craft','focus')>=4||c.wears('voidRatchet')?'':'Reach Craft + Focus 4 or equip a star ratchet.'},()=>{
     f.loose=true;c.log('You slip a pin out of the brass arm. All six handles drop a fraction of an inch.')
   })
   add('light','Open the shutters',{disabled:ray(f,true).ok&&ray(f,false).ok?'':'Red to N1, blue to S4'},()=>{

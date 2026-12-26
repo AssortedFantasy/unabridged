@@ -66,7 +66,7 @@ const bearings=[
   'Start west, then northwest to skirt Tap. Slow down with an east jet.',
   'The works lie beyond Tebb. Start east then northwest. Let Tebb pull you past him.',
   'Start southwest. Your goal is three steps southwest and two southeast.',
-  'Match Hess northeast for three pulses. Whistle northwest. A west jet turns your own velocity northwest.'
+  'To match Hess, fire NE once and coast twice. Whistle northwest. A west jet turns your own velocity northwest.'
 ]
 export function helmScene(f){
   const s=f.ship,star=pull(s.pos),[name,goal]=where[s.id]
@@ -75,7 +75,7 @@ export function helmScene(f){
     name+' '+xy(goal)+' · need '+xy(delta(goal,s.pos))+' · pulse '+s.turn+'/14 · fuel '+s.fuel+'.',
     'Position '+xy(s.pos)+' · velocity '+xy(s.v)+' · pull '+(star?star[0]+' '+xy(delta(star[1],s.pos)):'none')+'. '+(fueled.length?'Free jets from friendly cities · '+fueled.join(', ')+'.':''),
     s.dog?dogLine(s):'',
-    'Jets change velocity. Coast keeps it. Touch down at speed 0 or 1. '+(s.heavy?'Double thrust is on. ':'')+'Stars pull from one step away. Tebb (3, −1), Tap (−2, 1).',
+    'Jets add to velocity. A star one step away pulls even when you coast. Dock at speed 0 or 1. '+(s.heavy?'Double thrust is on. ':'')+'Tebb (3, −1), Tap (−2, 1).',
     f.reading||f.tried[s.id]>1?bearings[s.id]:''
   ].filter(Boolean).join('\n\n')
 }
@@ -137,14 +137,14 @@ export function helm(c,add){
     })
     else add('far','Whistle to Hess',{group:'Hess',disabled:'Come within one step of her.'},()=>{})
   }
-  if(f.friends.includes(0))add('double',s.heavy?'Use single jets':'Light both jets',{group,hours:0,hint:'Double the next thrust and pay one extra fuel.'},()=>{s.heavy=!s.heavy})
+  if(f.friends.includes(0))add('double',s.heavy?'Use single jets':'Light both jets',{group,hours:0,hint:'Double a jet for one extra fuel. Resets after this pulse.'},()=>{s.heavy=!s.heavy})
   if(s.back&&s.last)add('undo','Undo the last pulse',{group,hours:0,hint:'The Long Ice can do this once per flight.'},()=>{
     f.ship={...s.last,back:false}
     c.log('For an instant all the stars are twice as bright. Then the world is back where it was.')
   })
   add('flightHelp','Study the star chart',{group,hours:0},()=>{
     f.reading=true
-    c.log('E (+1, 0) · SE (0, +1) · SW (−1, +1) · W (−1, 0) · NW (0, −1) · NE (+1, −1).\n\nAdd jet and pull to velocity. Add velocity to position. Speed is the largest of the two coordinates and their sum, ignoring signs. Only where you land counts. Aim to have a speed of one when you get there. A jet is free once if a friendly people is at strength 3 on the opposite strip.\n\n'+bearings[s.id])
+    c.log('Whin draws a honeycomb in the salt. Count the first number along the east row and the second along the southeast row. “Need” is the trip still to go.\n\nE (+1, 0) · SE (0, +1) · SW (−1, +1) · W (−1, 0) · NW (0, −1) · NE (+1, −1).\n\nAdd jet and pull to velocity, then add that velocity to position. Speed counts the shortest path across the honeycomb. At (1, −1) you move one step NE. At (1, 1) you move two steps, E and SE. Only the last hex counts for a collision or landing. A friendly city at strength 3 pays for one jet from the opposite strip.\n\n'+bearings[s.id])
   })
   add('recall','Haul the world home',{group,hours:0,hint:'Abandon this flight. Refuel for free.'},()=>returnHome(c))
 }

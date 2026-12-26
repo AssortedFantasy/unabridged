@@ -6,6 +6,7 @@ const term=steps('navfinish','vote')
 const begin=(k,withFriend=false)=>steps('@pgRoad','road'+k,withFriend?'together':'alone','@pgHouse','@pass')
 const halt=steps('stop','keepfast')
 const short=steps('stop','keeprite')
+const coldPot=[enter,begin('hearth'),halt,steps('@market'),halt,steps('@green'),halt,steps('@inn'),halt]
 const watch=steps('book','roadrest','put')
 const four=['path:past','path:pastmill','path:traincraft','path:takeclock',enter,begin('hearth'),
   steps('stop','keepstudy','@market'),short,watch,steps('@green','stop','keephand','@inn'),halt,
@@ -43,7 +44,14 @@ export const tests=[
   {name:'road of kitchens',steps:[enter,trip,steps('book','ways','wayhearth','@green','.bake','.bake','.bake','.bake','book','usemeal')],check:c=>c.done('pilgrim:withhearth')&&c.f.count===0&&c.has('pgMitts')},
   {name:'a letter without Ada',steps:[enter,begin('hearth',true),halt,steps('@market'),halt,steps('@green'),short,steps('@inn'),short],check:c=>!c.done('pilgrim:withhearth')&&c.f.towns.pass.peace&&c.f.towns.pass.fear===1&&c.state.log.some(l=>l.text.includes('take down the address'))},
   {name:'wait up for Ada',steps:[enter,begin('hearth',true),halt,steps('@market'),halt,steps('@green','stop','reunite','keephand','@inn','stop','keephand')],check:c=>c.done('pilgrim:withhearth')&&c.f.towns.pass.fed&&!c.f.towns.pass.want&&!c.f.towns.pass.peace},
-  {name:'carry a cold pot',steps:[enter,begin('hearth'),halt,steps('@market'),halt,steps('@green'),halt,steps('@inn'),halt],check:c=>c.f.walks.hearth.includes(2)&&!c.f.towns.pass.fed&&c.has('pgMitts')},
+  {name:'carry a cold pot',steps:coldPot,check:c=>c.f.walks.hearth.includes(2)&&!c.f.towns.pass.fed&&c.has('pgMitts')},
+  {name:'lobby past a sworn proxy',steps:[coldPot,steps('@green','@market','@pass','@pgHouse','@pgBench'),
+    Array(22).fill('pilgrim:scull'),'pilgrim:worktrade',Array(15).fill('pilgrim:shoppgPage'),
+    steps('@pgHouse','@pgTable'),Array(6).fill(term),steps('navlobby','amend'),Array(5).fill('pilgrim:move0'),
+    c=>{
+      if(c.f.towns.free.voice!==0||c.f.towns.vine.voice!==-1)throw Error('Press lane was already carried by Well ward')
+      return 'pilgrim:nav'
+    },term],check:c=>c.f.riders.includes(0)&&c.f.term===7},
   {name:'ward relief and canvass',steps:[enter,steps('@pass','doorhome','relief','escort','doorpledge','agree1','doorvoices','serve3','@pgHouse'),table,steps('navmap','inspectpass','nav','navlobby','nav'),term],check:c=>c.f.term===1&&c.f.shifts===4&&c.f.towns.pass.roll.reduce((a,b)=>a+b)===12},
   {name:'lodging and convictions',steps:[enter,cases],check:c=>c.done('pilgrim:servants')&&c.done('pilgrim:deathbed')&&c.trait('speech')>=1},
   {name:'militia and responsibility',steps:[enter,steps('@pass','doorhome','raid','doorpledge','buy0','@pgHouse'),beds,steps('caseguilt','admit','admit')],check:c=>c.f.answered===2&&c.done('pilgrim:answered')},

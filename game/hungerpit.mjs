@@ -31,10 +31,10 @@ function rim(c,add){
     ['raft','Push off on a root raft','Six roots, one shell.'],
     ['herder','Lead a snail herd over',(f.home||f.dairy?'Four snails.':'Four snails, catch Lark free.')+(!f.drove?' Reach town with four, no boiled snails or starvation, to train racers.':' Four pull as fast as a stoat.')+(f.school?' One shell.':'')],
     ['hunter','Fly with a stoat','One stoat to eat snails and fend off kites.']
-  ])add(rig,label,{group:'Enter the pit',hint:hint+' Lethal. Cut loose at any time without cargo.'},()=>{
+  ])add(rig,label,{group:'Enter the pit',hint:hint+' You can die here. Cut loose to escape without your cargo.'},()=>{
     cast(c,rig)
     c.move(fall)
-    c.log('At first the drop knocks your breath out. After a while it is like riding a slow horse. A small snail grazes the shadow of your boot.\n\nOne job before steering. Read the sleeve for supper rules. Never let the roots run out.'+(!f.home&&!f.dairy?' Lark is in the Shaft at ring 6. Take her through supper to the lift at 9.':''))
+    c.log('At first the drop knocks your breath out. After a while it is like riding a slow horse. A small snail grazes the shadow of your boot.\n\nOne job before steering. Read the sleeve for supper rules. The pasture keeps falling while you sleep.'+(!f.home&&!f.dairy?' Lark is in the Shaft at ring 6. Take her through supper to the lift at 9.':''))
   })
   if(!f.asked)add('gilly','Talk to Gilly at the gate',{hours:0},()=>{
     c.log(f.home?'“She’s expecting somebody. Every day she stands here till sundown. Have you seen a boy down there?”':f.dairy?'Gilly smooths the hair at her temples. “It was a nasty job for one little boy to have, looking after a cow all on his own. Is he managing?”':'“My son used to keep Lark on the hill down there. When it went, I took a job cutting pastures for the crews. I’ve put more men over this edge than all the generals in the West.” She licks her thumb to get the clover seeds off it. “Bring her up to me. The boy will follow.”')

@@ -16,7 +16,7 @@ export function down(c,i,forced=false){
     const dmg=Math.max(0,(danger?6-Number(inSky(f,2)):3)-c.trait('guard')-c.trait('fire'))
     if(f.course)c.log('The judge drops her flag. A forced landing ends the race.')
     c.hurt(dmg)
-    c.log('The needles turn edge on and let you fall. '+(dmg?'Lost '+dmg+' health.':'You land on your feet.'))
+    c.log('The needles turn edge on. Your feet come off the branch. For a long second the tree falls beside you, roots reaching for the same patch of ground. '+(dmg?'Lost '+dmg+' health.':'You land on your feet.'))
   }else c.log('You lean on the long tiller root until the world comes to meet it.')
   if(!danger&&f.land[i]!==5&&wingAt(f,i)<0){
     // Only ground the player actually lands on receives a whole crown.
@@ -63,7 +63,7 @@ export function launchOption(c,add,i){
 }
 export function sailing(c){
   const f=c.f
-  return 'Over '+site(f.pos)+' · '+f.power+' lift'+(f.freight?' · '+f.freight.name+' for '+ports[f.freight.to]+' ('+f.freight.left+' legs)':'')+(f.course?' · '+courseText(f):'')+'.\n'+map(c,f.pos)+'\nFly off any edge for its haven. N Rill · E Heron · S Nets · W Palace. Enter a fire for up to 4 lift. A haven catches you even at zero.'
+  return 'Over '+site(f.pos)+' · '+f.power+' lift'+(f.freight?' · '+f.freight.name+' for '+ports[f.freight.to]+' ('+f.freight.left+' legs)':'')+(f.course?' · '+courseText(f):'')+'.\n'+map(c,f.pos)+'\nFly off any edge for its haven. N Rill · E Heron · S Nets · W Palace. Spend lift to steer before gaining up to 4 from fire. Zero lift forces a landing over the Table. A haven catches you safely.'
 }
 function force(f,d){
   const angle=(d-wind(f)+4)%4

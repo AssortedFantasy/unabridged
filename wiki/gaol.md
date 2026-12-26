@@ -55,7 +55,7 @@ Everyone sleeps in the gallery from 22 to 05. Talk first, then bring two cane fo
 
 Each inside project has two permanent outcomes. For a defence at the petitions window, give Tern’s list to a solicitor at the bleaching shed, fit Bennet’s brake at wire school, copy the births in the ward or restore the titles in the little court. Argue their case to free them without escaping or clear their warrant afterward. The other choices favour smuggling, a strike, secret births or cash.
 
-Meet survivors at Broken Cups. Supply cloth for anyone still wanted or clear their papers first. Visit Tern at Orr Ferry for a Pilot’s oar, Bennet at Copper Delve for a Wheel brake, Dorn at Stillwater for a Clay sparrow and Mab in Lorn for a Deed to a gap. Each makes another rescue easier.
+Meet survivors at Broken Cups. Supply cloth for anyone still wanted or clear their papers first. A change of clothes lets them move straight away. You can still petition for a pardon after they move. Visit Tern at Orr Ferry for a Pilot’s oar, Bennet at Copper Delve for a Wheel brake, Dorn at Stillwater for a Clay sparrow and Mab in Lorn for a Deed to a gap. Each makes another rescue easier.
 
 ### Ways out
 
@@ -82,7 +82,9 @@ Use a lamp behind the beds and climb the flue, or reach the roof from wire schoo
 - Pull Dog four times for **4 / 2 / 0**. Wake the years. Six hours later, hear them at Broken Cups. Invest twelve eyes for a dividend of four coin every 24 hours, or grant a field for six blind hours on every future entry.
 - Pull Dog once and Bell twice for **1 / 1 / 4**. First prepare a landing party at Broken Cups. Training the potters for five hours is free.
 
-Move all six wards in ten turns. Send the mill early to enlarge the quarry lift. Keep the stair free for the cradles. A path closes the turn after use. The patrol advances one post per turn and costs two alarm to cross. A false bell diverts it without spending a turn. The greys draw it to their own path. The choir and holding each remove one alarm. At four alarm or on timeout, reset the wheels and try again. Success frees every remaining friend, clears warrants and ends prison searches and compulsory weighing permanently.
+Each descent starts with one false bell. You get one more for each of three advantages you bring to the landing — a Clay sparrow, blind hours still in effect and all three landing parties ready. Sound a bell to move the patrol one path ahead for this turn without spending time.
+
+Move all six wards in ten turns. Send the mill early to enlarge the quarry lift. Keep the stair free for the cradles. A path closes the turn after use. The patrol advances one post per turn and costs two alarm to cross. The greys draw it to their own path. The choir and holding each remove one alarm. At four alarm or on timeout, reset the wheels and try again. Success frees every remaining friend, clears warrants and ends prison searches and compulsory weighing permanently.
 
 When a crossing has enough space, bring another ward alongside the first. They move in one turn, face one patrol and keep both wards’ special abilities. You can separate them for free before sending them. The trained potters can take the cradles and choir together on the stair. A widened red bridge or a second quarry cage after the mill has passed can carry two wards of two places each.
 

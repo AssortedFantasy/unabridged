@@ -6,9 +6,11 @@ At Copper Delve, **Ride Nell’s cage below the mine** to work the seams, survey
 
 The map has seven levels. Each has a central landing (C) between two side galleries (W and E). Climb straight up or down in any column. Stay in the middle to avoid beasts. Rope at a central landing rigs a permanent express stop.
 
-A new trip starts with 13 beats of light, no strain and a seven-item hod. Railway movement and work usually take one beat each. The map, extraction and replacing a wick cost no light. Oil refills the lamp. Work in the dark costs 2 health per beat. Rest restores health but leaves your wick alone.
+A new trip starts with 13 beats of light, no strain and a seven-item hod. Railway movement and work usually take one beat each. The map, extraction and replacing a wick cost no light. Oil refills the lamp. Each beat in the dark costs 2 health before protection. Rest restores health but leaves your wick alone.
 
-Finds in the hod enter your pack only on extraction. Overflow stays at the station. At 8 strain a rockburst deals 4 damage, drops the oldest stack there and resets strain. Listen for shifting rock to shed 3 strain. Defeat caches the whole load where you fell. Check the journal for cache locations. A lethal blow on departure leaves the goods at the station you tried to leave.
+Finds in the hod enter your pack only on extraction. Overflow stays at the station. At 8 strain a rockburst deals 4 damage before protection, drops the oldest stack there and resets strain. Listen for shifting rock to shed 3 strain.
+
+Defeat caches the whole load where you fell. A lethal blow on departure leaves the goods at the station you tried to leave. Check the journal for cache locations and go back before winding to a new seam.
 
 Use **Sort hod and cache** to make room for a better find or choose which stack to take. Opening the hod is free. Each transfer takes one beat, including enemy attacks and rescue time. **Recover cached goods** still takes everything that fits in a single beat.
 

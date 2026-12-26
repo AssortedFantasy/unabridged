@@ -51,6 +51,8 @@ export const tests=[
     play(1,'E2T E4T A4T A2E'),play(2,'E1W E5W'),play(3,'E2S E3W A3S A4E E4S E5W'),play(4),play(5,'E1S E4E'),play(6,'C2N C1E C4S C5E')],
     check:c=>c.done('clockworks:ladder')&&c.has('clockworksBee')},
   {name:'a letter home',steps:[first,move('work1'),'wait',move('work1'),'wait',move('press'),move('inkpot')],check:c=>c.has('ink')&&c.f.dye.P===0},
+  {name:'cakes and loose pigment',steps:['go:green','go:market','buy:oil','buy:oil','go:green',begin.slice(1),play(0,'D3S'),move('menu'),move('open7'),draw('A3R B3B C3Y D3R'),
+    ['work4','finish','work4','finish','press','packP','packG','packO','trade'].map(move)],check:c=>[...'PGO'].every(k=>c.has('clockworks'+k)&&c.f.dye[k]===3)},
   {name:'wedding catches two bees',steps:[glass,draw('A3R B3B C3R D3Y'),move('file'),move('save0'),move('done'),draw('C3S B3E'),move('file'),move('load0'),move('orders'),move('pin0'),move('pay')],check:c=>c.f.paid.length===1},
   {name:'all the liveries',steps:[glass,order(0,stamps[0]),
     move('gates'),move('gate1'),move('done'),...stamps.slice(1).map((s,i)=>order(i+1,s)),order(4,'A3R B3R C3B D3. E3. A1R C1Y'),order(5,'A3R B3B C3Y A1R B1Y C1R')],check:c=>c.done('clockworks:master')},

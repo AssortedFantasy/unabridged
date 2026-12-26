@@ -192,11 +192,12 @@ export function government(c,add) {
       if(id==='records'){plus(f.bag,'clues',3);f.infamy=Math.max(0,f.infamy-3)}
       c.log(text);record(f,title+'.')
     })
-  const flagsAt=sides.map(k=>f.land[f.courts[k].seat].flag)
+  const missingSeats=sides.map(k=>f.courts[k].seat).filter(i=>f.land[i].flag!==you)
+  const connected=Object.keys(net(f)).length,tenures=f.people.filter(p=>p.sworn&&!p.gone).length
   for(const [key,title,why,line,item] of [
     ['concord','Join the four seals',sides.some(k=>f.courts[k].terms!=='union')?'Need four associates':'','This time the two men from Ward come in their old prison coats. With the other delegations they carry a model of the basin into the square. All the tiny border gates swing on the same wire.','frontSeal'],
-    ['league','Unite the road towns',Object.keys(net(f)).length<12||f.people.filter(p=>p.sworn&&!p.gone).length<6?'Need twelve connected acres and six resident tenures':'','Once a year the whole assembly walks the road from one end to the other. The older members ride in the bread carts. All petitions are heard outdoors.','frontWheel'],
-    ['dominion','Hold the four seats',flagsAt.some(flag=>flag!==you)?'Occupy the four original seats · '+sides.map(k=>code(f.courts[k].seat)).join(', '):'','For the next ten years no letter arrives here without a ribbon on it. Inside each one is a petition to release a brother, restore a field or send back the piece of the gate with the family name on it.','frontRod']
+    ['league','Unite the road towns',connected<12||tenures<6?'Acres on the supply road '+connected+'/12 · resident tenures '+tenures+'/6':'','Once a year the whole assembly walks the road from one end to the other. The older members ride in the bread carts. All petitions are heard outdoors.','frontWheel'],
+    ['dominion','Hold the four seats',missingSeats.length?'Original seats still to occupy · '+missingSeats.map(code).join(', '):'','For the next ten years no letter arrives here without a ribbon on it. Inside each one is a petition to release a brother, restore a field or send back the piece of the gate with the family name on it.','frontRod']
   ])if(!f.ends.includes(key))add('finish'+key,title,{group:'Settlement of the basin',hours:3,hint:'A lasting achievement. You may play on.',disabled:why},()=>{
     f.ends.push(key);c.give(item);c.log(line+' Received '+c.item(item).name+'.');c.mark(key,title)
   })

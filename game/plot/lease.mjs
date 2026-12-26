@@ -116,7 +116,7 @@ export function commit(c,k){
   const f=c.f
   f.end=k;f.deal=compact(c,k)
   c.mark(k,k==='stay'?'Planted the travelling kitchen':'Added Mallow End to the dinner circuit')
-  c.log(k==='stay'?'At the third low note the foot splits into roots. Maud is up to her ankles in slime and the dresser is whole. Out past the pear tree the first headstone drops about a foot. You send the seed book out by lock boat.':'The first pull of the rope sends a tremor down the road as far as the Orr. You sit on the step and watch a furrow open all the way down the verge. A great many things down there have legs.')
+  c.log(k==='stay'?'At the third low note the foot splits into roots. Maud is up to her ankles in slime and the dresser is whole. She takes down the blue plate. Otter puts a spoonful of gravy on it and they wait to see if it leaks.\n\nOut past the pear tree the first headstone drops about a foot. You send a list of your seeds out by lock boat.':'The first pull of the rope sends a tremor down the road as far as the Orr. You sit on the step and watch a furrow open all the way down the verge. A great many things down there have legs.\n\n“Once for dinner,” Otter tells his mother. “Twice if you need me.” Before he’s back in the kitchen she’s rung twice. He comes running, laughing too hard to speak.')
   c.log(deals[f.deal][2])
 }
 export function table(c,add){

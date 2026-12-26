@@ -22,7 +22,7 @@ const visitors={
   crater:['Moss',5,'Call home · repair 6 hull',
     'Moss lifts the boat onto his knee. When he puts it back the seam is closed.',
     'Auntie Throat stands in the doorway with her hands on her hips. “You’re the one that left your boy at school.” Moss hangs his head. “Well, now you can go and get him.” She passes him a coat with legs in it.'],
-  box:['Aunt Bell',0,'Ring twice · answer one knock and turn every die to 6',
+  box:['Aunt Bell',0,'Ring twice · answer one knock and turn each unspent die to 6',
     'A telephone rings in the bottom of the boat. Little dots come out of the earpiece and land on the dice.',
     'A hand empties the blue cup onto the bank. A tiny woman in good boots climbs out and shakes the tea from the hem of her dress. “Funny,” says Bell. “I remember paying for those boots and I don’t remember ever wearing them.”'],
   station:['Ivo',11,'Put up a hand · stop the blow and answer one knock',

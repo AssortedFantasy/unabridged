@@ -162,7 +162,7 @@ function finish(c,m) {
   if(m.pts<r.goal) {
     if(p<4) f.black[p]=r.ban
     c.xp('guile')
-    c.log(m.pts+' cheers. '+r.name+' takes your place on the float. '+(p<4?'The '+circles[r.ban].toLowerCase()+' will be harder to sway until you win a rematch.':'You can try again.')+' A little boy squats down beside you. “I liked the one about the '+signs[m.cards[0]]+'.”')
+    c.log(m.pts+' cheers. '+r.name+' takes your place on the float. '+(p<4?'The '+circles[r.ban].toLowerCase()+' will be harder to sway until you win a rematch.':'You can try again.')+'\n\nA little boy squats down beside you. “I know what you should’ve said about the '+signs[m.cards[0]]+'.” He cups a hand to your ear. It would have brought the house down.')
     return
   }
   c.xp('guile',2)
@@ -177,7 +177,7 @@ function finish(c,m) {
     if(!m.used) reward(c,p)
     if(rivals.every((_,i)=>c.done('song:duel'+i))){
       c.mark('crown','Last tongue standing in the Pith Sea')
-      c.log('A smooth silver tongue for your belt. There’s no town in the Pith Sea now where you can go and sit down alone.')
+      c.log('Five little dents along the edge of a silver tongue. Each of the judges has had a bite to make sure. They hang it from your belt.\n\nOn the way down to the water you hear a small child doing both sides of your first bout. You stop to listen. The child gives you a much better ending.')
       c.give('songTongue')
     }
   } else c.give('coin',2)

@@ -56,6 +56,8 @@ For six votes with the original map, send Bit and Shoe to the Lantern Sea, Comb 
 
 **Moving closes unfinished embassy missions.** You can pack a damaged town before you leave or rebuild at its destination by hand or with materials. Find each remount office in person. Hear any dissenting petition and open the doors of each town. A warrant adds an hour to opening. Once a post has been visited you can ride to it from the White Picket.
 
+Each open town offers work once a day at its remount office. The work follows the household wherever you settle it. For a supply run, bring cloth to the weavers for two rope. Give one rope to the bridge keepers for three wood and two coin. One wood pays for the school deck at the shipwrights, earning six coin.
+
 ### The first post
 
 Open all six towns, return to the White Picket and name the filly. Deliver each mother to her host. You can board several passengers and leave them aboard past intermediate stops. The first delivery fixes Ivet’s apprenticeship when you complete the route. A local visit counts. Aim for four rides for a gold whistle. You may restart at the White Picket or improve your record after completing the post. Ivet keeps her first trade.

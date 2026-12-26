@@ -3,7 +3,7 @@
 import {decideHand} from './guest.mjs'
 export const fruit=['pear','quince','medlar','cherry','fig','plum']
 export const crops=[
-  'Two fruit in autumn. One more for each different neighbouring variety in summer.',
+  'Two fruit in autumn. Add one per neighbouring tree in summer that isn’t a pear. Two quinces count twice.',
   'Two fruit in autumn. Mice here die after feeding. Never infested by spread.',
   'Four fruit in winter. No summer setting. Keep the arm away in autumn if you want to wait.',
   'One fruit on entering summer, then two in autumn. Pick before advancing.',

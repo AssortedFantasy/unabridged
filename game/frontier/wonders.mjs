@@ -1,6 +1,6 @@
 // The ten posts move with the world seed. A solved post keeps its practical
 // use even when the political boundary runs over it.
-import { ix,code,name,sides,world,wet,spend,tab,list,record,move,balance,speed,plus,give } from './basin.mjs'
+import { ix,code,name,sides,you,world,wet,spend,tab,list,record,move,balance,speed,plus,give } from './basin.mjs'
 
 export const wonders={
   bells:['The fishermen’s bells','A row of five brass skulls like the backs of human teeth. Each clapper shares a wire with its immediate neighbours. The mouths of all five are turned to the water.'],
@@ -133,16 +133,18 @@ function hole(c,add) {
           else c.log('A layer of peat peels off in your hand. '+f.eras[n][1])
         })
       break
-    case 'white':
-      add('plead','Ask two courts to speak',{group:'Parliament',hint:'Trust 3 with each.',disabled:sides.filter(id=>f.courts[id].faith>=3).length<2?'Two more voices needed':''},()=>{
+    case 'white': {
+      const speakers=sides.filter(id=>f.courts[id].faith>=3).length
+      add('plead','Ask two courts to speak',{group:'Parliament',hint:'Trust 3 with each.',disabled:speakers===0?'Two voices needed':speakers===1?'One more voice needed':''},()=>{
         finish(c,k,'There is the most protracted counting of fingers imaginable.')
       })
       spend(c,add,'writ','Produce a lost writ','Parliament',{clues:3},'Challenge the quorum with a record of the great flood.',()=>{
         finish(c,k,'A small bone produces the second half of the same writ from the hollow in an ankle. The signatures match.')
       })
       break
+    }
     case 'port':
-      add('landing','Present the short ticket',{group:'Pier',disabled:f.land.some(v=>v.site==='boat'&&v.flag===you)?'':'Build a Landing'},()=>{
+      add('landing','Present the short ticket',{group:'Pier',hint:'A Landing anywhere on your land saves the voyage.',disabled:f.land.some(v=>v.site==='boat'&&v.flag===you)?'':'Build a Landing in Works'},()=>{
         finish(c,k,'The box snaps shut on a little puff of spray.')
       })
       add('longway','Take the long way round',{group:'Pier',hours:6,hint:'Lose up to five health. Sail and Wild reduce the cost.'},()=>{

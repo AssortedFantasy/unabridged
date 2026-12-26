@@ -14,6 +14,8 @@ The common purse starts with six pennies. Work relief shifts on the barge to ear
 
 Each home takes two of the same supply, one with Craft 3 or the borrowed joiner’s chest. A local builder charges three common pennies. Another way is to hear the household and rally the neighbours with Heart plus Speech 3, a matching deed in March or a sailors’ society. Return after housing them to hear both parties in a dispute.
 
+For help with Ven’s house, find work for the voices of Lilt. For Grit’s, return all three herds on Quince. For Morrow’s, settle the title to the egg works on Cinder. Any one of these favours covers all the labour and materials for that household.
+
 After housing any family, follow the voices upstairs at the Fox and Firkin. Match nine statements with three speakers. You can put a difficult slip underneath the others, take back your last choice or follow a thought for a clue. When you sit through a night, the right matches hold. After recovery, talk to each witness and choose one memory to carry. You can change it at the inn.
 
 ### Trade with March

@@ -6,14 +6,16 @@ From Houndfell go to Kettle Country and take the road to **The Shears**. Gilly w
 
 Steer one lane at most per ring. The order is Wall, Shaft, Plume. Each steering hint previews the net change after landing, supper and hunger. The lane list always reads from Wall to Plume, even when you can only reach two lanes. Look for **FATAL**. The forecast in the scene looks a ring beyond your choices, or two with sight or lore 3. The course changes between falls.
 
-You can work once before steering. **Cut loose** for free to return without cargo. At the end of ring 9 or in town at 12, **Ride the kiln wind home** instead. Keep the amber, one pearl per two snails and one plate per two shells. Two plates and cloth make protective armour.
+You can work once before steering. **Cut loose** for free to escape. You leave your cargo and any unopened provisions behind. At the end of ring 9 or in town at 12, **Ride the kiln wind home** instead. Keep the amber, one pearl per two snails and one plate per two shells. Two plates and cloth make protective armour.
 
 - At zero roots you die, even in armour. Patch with a shell for three roots, four at craft 3. Each ring costs one fullness. Already empty means 8 damage. A boiled snail gives four fullness and a shell.
 - On every third landing Lark needs two clover. Her milk gives two fullness. Miss two suppers in a row and she leaves.
 - Next, each stoat eats a snail and leaves a shell or bites you and jumps. Each remaining snail eats a clover or falls through a root. Two fed snails hatch one, four hatch two. Then gain two clover plus two per stoat kill. The limits are ten clover, six snails and three stoats.
 - Time spent on other business carries you straight ahead one ring per hour. Rest in town or at the rim.
 
-Defeat or cutting loose after ring 1 leaves a single castaway pasture. A new wreck replaces the old one. In its lane or one lane over, spend a shell and your job **one ring above** the wreck to hook the entire pasture before landing. You get the clover in time for supper, along with every extra mouth that fits. You can still steer away. For a free, selective salvage, wait until you reach its exact ring and lane and use your job there.
+Defeat or cutting loose after ring 1 leaves a single castaway pasture. A new wreck replaces the old one. In its lane or one lane over, spend a shell and your job **one ring above** the wreck to hook the entire pasture before landing. You get the clover in time for supper, along with every extra mouth that fits. You can still steer away.
+
+For selective salvage without a shell, reach the wreck’s exact ring and lane and spend your job there. Choose the roots and shells, the livestock or the clover. The rest drifts away. If you’ll land in town at that ring, hook the wreck before you arrive.
 
 ## Connections
 

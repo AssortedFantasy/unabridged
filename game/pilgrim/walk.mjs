@@ -80,12 +80,12 @@ const canMeet=r=>r.startedWith&&!r.friend&&!r.metAgain
 // A walk with one stop of each kind leaves a question for the local meeting.
 // walks[k] keeps all readings, so a second trip cannot erase a pending return.
 const questions={
-  hearth:'Three women come to the door with a stool. The cook they want to retire is still at the stove. “Where will she sit tomorrow?”',
-  steps:'A man who stood in the crowd has brought his own name on a scrap of paper. “Which side do I go on?”',
-  flour:'A mason has brought the key to the sluice. He can let the water through, if someone will say whose mill this is.',
-  coal:'One lamp comes back. The widow turns it upside down and shakes out a week’s pay in little copper discs. “Anybody see who put that in?”',
-  ridge:'They find the owner of the coat walking down the other side of the pass. His widow has already drawn the allowance.',
-  salt:'There are two receipts for the same voyage. Both bear the mark of a man who never learned to write. The women have put them in separate envelopes.'
+  hearth:'The cook can have a bed as long as she can work. Two girls carry her to the stove on a stool. “How many winters,” one asks, “before she can lie down?”',
+  steps:'The woman who paid to bring the prisoners home has kept every ticket. She deals them out in four rows of eleven. One left in her hand. “And who pays for the man on the other end of the rope?”',
+  flour:'A tenant lays an old survey across the table. Where the mill race ought to be, two fine lines run through the orchard. “What do you suppose the lord owes us for closing a public road?”',
+  coal:'A widow draws a wick in the margin of the pay book for every day her husband’s lamp burned. Two wicks hang off the end of the last entry. “Who drew the money for those days?”',
+  ridge:'The tailor has a mouthful of pins. He is trying to put the names back in the coats. “I could send a rider to every camp,” he says. “Would anybody speak to a man in a stolen coat?”',
+  salt:'One clerk has written DROWNED on the receipt. Another has crossed it out and written OWING. The wife turns the paper over. “Where do I put the day he came home?”'
 }
 const unanswered=c=>Object.keys(c.f.walks).filter(k=>c.f.walks[k].includes(4)&&!c.done('pilgrim:return'+k))
 export const returns=c=>unanswered(c).map(k=>roadNames[k]+' · open the road book at '+c.place(paths[k].ward).name+' to answer a question.')
@@ -101,7 +101,7 @@ function settle(c,add,k){
     if(!d.fed)d.want=clamp(d.want-1)
     if(!d.peace)d.fear=clamp(d.fear-1)
     d.fed=d.peace=true
-    c.log('You tear the page out and turn it over. One column for the kitchen, one for the watch. All afternoon people come in to put a cross in one or the other. The last man puts his cross across the line.')
+    c.log('You turn the page over. One column for the kitchen, one for the watch. All afternoon people come in to make a cross. A man asks whether he can put his in both columns. The clerk lends him a ruler.')
   })
 }
 function relief(p,answers=[]){

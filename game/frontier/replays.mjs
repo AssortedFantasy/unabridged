@@ -28,6 +28,13 @@ const union=[
 ]
 const fair=[steppe,f('borough unfold hitches ply0 windup windup windup ply3 winddown winddown winddown borough haulH5 squares aimG5 haulH4 haulG4 haulF5 haulF6 haulG6 hitches ply1 ply2 ply4 ply5 borough square firstFair')]
 export const tests=[
+  {name:'A Landing back at the gate pays the short fare',steps:['go:green','go:market','buy:salt','buy:salt','go:green','go:vine','go:steppe','frontier:enter',
+    f('ground stake field train bringsalt stocksalt stocksalt train craft exportfrontGlass field works strip sites makeboat field goH5 goG5 goF5 goF4 ground post'),'rest','frontier:landing'],
+    check:c=>c.done('frontier:port')&&c.has('frontGlass')&&c.hp===20},
+  {name:'Ward and Osel speak at the white parliament',steps:[red,f('ground stake field diplomacy meet4 gift listen diplomacy meet1 listen listen listen listen field goA6 goA7 goA8 goA9 goB9 goC9 ground post plead')],check:c=>c.done('frontier:white')},
+  {name:'A local vote preserves the Ward garden',steps:['go:green','go:market','buy:ink','buy:ink','go:green',red.slice(1),
+    f('ground stake field train bringclues stockink stockink train field diplomacy meet4 gift listen listen treat field goA6 ground settle field goB6 ground annex')],
+    check:c=>c.done('frontier:vote')&&c.f.courts[4].faith===1&&c.f.land[c.f.i].site==='garden'&&c.f.land[c.f.i].pop===3&&c.f.land[c.f.i].wall===1},
   {name:'Both roads for the bows',steps:[surety,f('field roll roll diplomacy meet1 volunteer')],check:c=>c.done('frontier:witness')&&c.f.courts[1].terms==='friend'&&c.f.courts[4].terms==='friend'&&c.f.arm.bows===0&&c.f.infamy===1},
   {name:'Collect the sureties abroad',steps:[surety,f('field out'),'rest',f('enter goB5 goC5 goD5 goE5 goF5 goG5 goG4 goG3 goG2 roll roll diplomacy meet4 repatriate')],check:c=>c.done('frontier:witness')&&c.f.arm.bows===1&&c.f.arm.foot===2&&c.f.courts[4].terms==='peace'},
   {name:'Change sides at the border',steps:[surety,f('war truce')],check:c=>c.f.courts[1].surety.status==='lost'&&c.f.arm.bows===0&&c.f.arm.foot===2&&!c.f.land.some(h=>h.siege)&&c.f.land[c.f.courts[1].seat].unit===4},
