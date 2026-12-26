@@ -30,7 +30,7 @@ function briefing(c){
 }
 export default {
   id:'descent',title:'The Last Stoop',guide:{at:'high',text:'Go down to the kite winch and turn a wrecked flying palace on its side to get the passengers out.'},
-  items,places,
+  items,places,needs:['deep'],
   init:()=>({rescue:{},proofs:[],wings:[],rig:null,room:-1,tab:'',page:false,air:null,crashes:0,best:{},harrow:false,signatures:[],deal:'',taming:'',witness:-1}),
   scene(c){
     if(c.at==='descentSky')return airScene(c)

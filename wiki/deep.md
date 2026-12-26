@@ -40,7 +40,30 @@ After one trip, open Nell’s tool room at Copper Delve. Each pattern takes fixe
 
 **Answer two bells from below** starts a rescue on the next descent. Buy or gather wood and sort ore to make screw props first. The clock runs only on railway beats, starting with at least 15. Making four or more strain at once costs a second beat. Time away and extraction leave it alone. If it runs out the reserve crew brings the rest out badly hurt. You can still help them.
 
+### Nell’s pressure launch
+
+At **6C, Wreck of the Marchioness**, board the yellow egg under the keel. It’s there even if you’ve sent the river upstairs. Return to 6C at any time to pause the launch and use the railway. Time on the water costs no wick and holds the night shift clock still.
+
+Pick up to two orders and **Ring the bell**. Check the preview before you commit. Drive to fill the run for this reach. Complete the haul before or on the last stroke if you want its cargo. At a lock, either dock to bank the whole voyage’s haul or risk it on the next reach. Cutting loose or losing the launch costs all unbanked cargo. The railway hod is safe.
+
+Each bell costs 1 air and another 1 per flooded room at the end. Run out of air or reach the water limit (initially 10) and you’ll have to start another voyage. Your orders happen before attacks. The enemy stops hitting you as soon as you kill it.
+
+| Order | Effect |
+| --- | --- |
+| Brace | Block 2 water, 3 with a wet bow |
+| Haul | Grab 1 cargo, 2 with a wet claw |
+| Refill | Spend a tank for 5 air |
+| Drive | Travel 2, or 3 with a wet screw |
+| Pump | Drain 1 from every room for 1 extra air |
+| Shoot | Deal 2 damage, or 4 with a wet gun and vent 1 water |
+
+At **3 water** a room floods and stops working. Excess water spills clockwise along the displayed row and wraps from Gun to Bow. Before setting orders, trim one tank for free. Admit water into a dry room to power it or shift 1 from a wet room into the next room. Changing trim resets the orders.
+
+Each banked haul earns a brass for permanent upgrades. Repeat hauls still pay, but the actual find comes home once. Three brass buys a fitting. Try the sawdust filter to drain all rooms by one between reaches. Choose a passenger among the people you’ve brought out. Check their specialty at the boathouse.
+
 ## Connections
+
+[The Last Stoop](descent.md) can change your voyage. Carry the Merlin flight engine to turn an attack two rooms clockwise twice per reach. The jesses of Harrow add 1 to every haul. Take the diving sphere back to the kite winch for three extra falls per field.
 
 Glass nautiluses sell for bowls at Cough Market in [The ninth bowl](after.md). A tallow hand from Aul adds 12 lamp beats and clears strain when light falls below ten. A pressure pearl opens a passage at Pearl Beach in [Ard](marrow.md). If a [Shield-bearer’s watch](mud.md) saves you while moving between stations, you stay where you started. Ring for extraction to get the load home safely.
 
@@ -62,3 +85,13 @@ Set every central valve straight while descending. Flood 7C and visit the trout.
 Bring three screw props or three nerve silk from [Ard](marrow.md). Ride to 2C, 4C and 6C. Clear each fall, then signal the chair. Strength combines might, dig and craft. If an injury makes you too weak to dig, levering a rail still clears one obstruction point for two strain. You get one appeal per person using heart and speech. Flooding the right station lets you float the obstruction.
 
 Afterward meet the families at the Fox and Firkin. Gather two pieces of evidence for the inquiry. Look at 3E, 5C or 7W, read the paybook with lore plus focus 4 or take a sworn account at the mine after helping all three families. A certified record from [Aul](after.md) suffices by itself. The meeting grants two more strain tolerance and nine coin. The pay order grants 22 coin and a daily pension. Walk with Ena at the inn afterward.
+
+### The old river
+
+At the church, trim the dry Screw, then Brace and Drive. Trim the dry Claw, then Haul and Drive. Dock to bank Ilsa’s sphere. Take Ilsa on your next voyage for 4 extra air and 2 more per completed haul. Subsequent normal voyages start below the church.
+
+The paid choir drains 1 from each room on entry. The free choir grants 3 starting air. Tern’s divorce dries the ship before the fourth reach, or the family salt works supplies a refill instead. The restored Orr gives 1 distance at the start of each reach. The mill gives a starting tank. A scale coat raises the flooding limit by one.
+
+Bring out the cylinder at the cold end of the Stable for a double pump stroke on the first use each reach. The ninth bench, gardeners’ ward and Tern bathhouse have passengers. Carry Rill out of the final reach to earn her lamp (+6 railway light while carried). Finish all ten hauls for a whistle.
+
+You can send Rill’s little boats to Orr Ferry for two fish and four coin a day, leave them with Nell to connect every visited central landing and earn two air between reaches, or use the ninth oar to start a school and give three orders per bell. The choice is permanent. For two gems, bring Rill out at abyssal pressure. It starts at the church again, with stronger attacks and a fresh leak every third bell.

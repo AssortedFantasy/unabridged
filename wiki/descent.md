@@ -29,7 +29,7 @@ You start each field with full breath. Turn through a right angle between falls 
 
 Carry the Tod braid from [Mount Tod](crag.md) to use a second hook. Five seals earn a falconer’s gauntlet. For all fifteen seals you get Bess’s turning glass. All fifteen cabins earn Tom’s leather rabbit and all fifteen white wings earn a white wing coat.
 
-The double plummet from Mount Tod cancels the second fall in gales. A winding horn from [The drowned railway](deep.md) starts flights with bellows, for extra breath.
+The double plummet from Mount Tod cancels the second fall in gales. A winding horn from [The drowned railway](deep.md) starts flights with bellows, for extra breath. Ilsa’s diving sphere from the pressure launch at 6C grants three more falls per field. Take the Merlin flight engine to the launch to steer water away from threatened rooms, or the jesses of Harrow to improve every haul.
 
 ## Spoilers
 

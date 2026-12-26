@@ -7,6 +7,8 @@
 import {stores,newRail,collect,rescueBeat,incident,lead,startShift,dogsAndTools,debris,family} from './deep/rescue.mjs'
 import {tailoring} from './marrow/kit.mjs'
 import {shiftTests} from './deep/tests.mjs'
+import {boatItems,boatState,boatActions,boatScene} from './deep/marchioness.mjs'
+import {boatTests} from './deep/boats.mjs'
 
 const chambers = [
   ['Dog Shelf', 'The first miners kennelled their hounds here. Little worn steps lead to a window over a three-day fall.'],
@@ -53,13 +55,13 @@ const beasts = [
 const start = () => ({
   ...newRail(),rooms:[], valves:[], wet:[], bag:{}, lamp:0, strain:0, at:1,
   friend:-1, anchors:[], kit:{}, wife:'', choir:'', end:'', tours:0, seen:[],
-  pump:true, cycle:0, chart:false, recruits:[]
+  pump:true, cycle:0, chart:false, recruits:[],march:boatState()
 })
 const room = f => f.rooms[f.at]
 const count = bag => Object.values(bag).reduce((a,b)=>a+b,0)
 const cargo = (c,bag) => Object.entries(bag).map(([key,n])=>n+' × '+c.item(key).name).join(', ') || 'empty'
 const capacity = c => (c.f.kit.hod ? 14 : 7)+Math.max(0,Math.min(12,c.trait('haul')))
-const maxLight = c => (c.f.kit.lens ? 22 : 13)+5*Number(c.wears('deepLamp'))
+const maxLight = c => (c.f.kit.lens ? 22 : 13)+5*Number(c.wears('deepLamp'))+6*Number(c.has('deepStern'))
 const calm = f => (f.choir==='free'?11:8)+2*Number(f.court==='accord')
 const wet = (f,i) => f.wet.includes(i)
 const turns = ['straight','east','west']
@@ -86,6 +88,7 @@ function fill(c) {
 function arrive(c,i) {
   const f=c.f
   f.at=i
+  if(f.march.future==='pilot'&&i%3===1&&i!==1&&!f.anchors.includes(i))f.anchors.push(i)
   f.sorting=false
   if(!f.seen.includes(i)) {
     f.seen.push(i)
@@ -464,15 +467,16 @@ const east=c=>c.f.valves[Math.floor(c.f.at/3)]===1 ? 'wait' : 'deep:valve1'
 const west=c=>c.f.valves[Math.floor(c.f.at/3)]===2 ? 'wait' : 'deep:valve2'
 export default {
   id:'deep',title:'The drowned railway',
-  places:{deepPit:{name:'The drowned railway',links:[],desc:c=>{
+  places:{deepLaunch:{name:'The pressure launch',links:[],desc:'A boathouse under the keel of the Marchioness. The river runs along the ceiling here.'},deepPit:{name:'The drowned railway',links:[],desc:c=>{
     const i=c.f.at
     return pos(i)+' · '+chambers[i][0]+' — '+description(c.f)
   }}},
-  items:stores, bonuses:tailoring,
+  items:{...stores,...boatItems}, bonuses:tailoring,
   guide:{at:'mine',text:'Ride a cage under Copper Delve to work the drowned railway and answer a call from the night shift.'},
   init:start,
   scene(c) {
     const f=c.f
+    if(c.at==='deepLaunch')return boatScene(c)
     if(c.at!=='deepPit') return c.at==='mine'?incident(c):undefined
     const r=room(f), a=intent(f)
     const lines=[
@@ -489,6 +493,7 @@ export default {
   },
   actions(c,add) {
     const f=c.f
+    if(c.at==='deepLaunch'||c.at==='deepPit'||c.at==='quay')boatActions(c,add)
     if(c.at==='mine') {
       surface(c,add)
       dogsAndTools(c,add)
@@ -569,7 +574,7 @@ export default {
   },
   defeat(c,at) {
     const f=c.f
-    if(at!=='deepPit') return
+    if(at!=='deepPit'&&at!=='deepLaunch') return
     const stash=room(f).stash
     for(const [id,n] of Object.entries(f.bag)) stash[id]=(stash[id]||0)+n
     if(count(f.bag)) c.log('Your load lies at '+pos(f.at)+'. Nell can get you back down.')
@@ -580,9 +585,11 @@ export default {
     const f=c.f
     if(!f.tours) return
     return (lead(f)?lead(f)+' ':'')+'Seam '+f.cycle+' · '+f.seen.length+'/21 surveyed. '+(!f.wife?'Wedding bones at 3W. ':'')+(!f.choir?'Captive choir at 5E. ':'')+(f.end==='river'?'Fish the new channel at Orr Ferry.':f.end==='mill'?'Smelt ore at Copper Delve.':'Use the central valves to flood 7C. East from E wraps to W.')+
-      (f.rooms.some(r=>count(r.stash))?' Caches: '+f.rooms.flatMap((r,i)=>count(r.stash)?[pos(i)]:[]).join(', '):'')
+      (f.rooms.some(r=>count(r.stash))?' Caches: '+f.rooms.flatMap((r,i)=>count(r.stash)?[pos(i)]:[]).join(', '):'')+
+      (f.seen.includes(16)?' Pressure launch at 6C · '+f.march.log.length+'/10 finds.'+(f.march.boat?' Voyage paused or underway.':''):'')
   },
   tests:[
+    ...boatTests,
     ...shiftTests,
     {name:'A flooded beast leaves a second pearl',steps:[enter,east,'deep:flush',down,'deep:east','deep:strike','deep:collect','deep:out'],check:c=>c.count('deepPearl')===2},
     {name:'Find the nearest cache by rail',steps:[enter,'deep:west','deep:tame',Array(3).fill('deep:dig'),'deep:scrape','deep:east','deep:east','deep:scrape','deep:west',down,'deep:scrape','deep:out','deep:descend',down,'deep:west','deep:guard'],check:c=>c.f.bag.deepChalk===1&&c.f.rooms[2].stash.deepGlass===1},

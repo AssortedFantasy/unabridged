@@ -3,10 +3,13 @@ export const start=['go:green','go:market','go:pass','go:high','go:descentCrane'
 export const play=(...xs)=>xs.flatMap(x=>typeof x==='string'?'descent:'+x:x)
 export const save=(i,wax=true)=>play('enter'+i,...holds[i][wax?'gold':'route'])
 export const full=holds.map((_,i)=>save(i))
+const dive=['go:high','go:pass','go:mine','deep:descend',Array(5).fill('deep:down'),'deep:board','deep:bdive','deep:sailspire']
+const grab=['deep:btrim','deep:bvalve3','deep:border0','deep:border3','deep:bring','deep:btrim','deep:bvalve1','deep:border1','deep:border3','deep:bring']
 const path=s=>play(...s.split(' '))
 const hunt=path('hunt fitarmour route0 moor resume flye flyn flyn fitbarb route0 flyn flyw flys fitline route0 flyn flys flye fitbell route0 flys flys flyw flye')
 const trial=path('run fitarmour route0 flyw flye flye flye flyw flyn fitbarb route0 flyn flyn flyw flye fitkeel route0 flys flyw flye fitchest route0 flyn flyn flye flys flyw flys flye fitline route0 flyn flye flyw fittwins route0 flyn flyn flye flys flyw flys flye fitbell route0 flys flyw flyn flye')
 export const tests=[
+  {name:'Take a Merlin engine down and a diving bell up',steps:[start,full,path('lift fitarmour route0 flyn flyn flyw flyn fitkeel route0 flyn flyw flys flye flyn fitbell route0 flys flyw flyn flye flys fitchest route0 flys flyw flyn flye flys'),dive,'deep:broll',grab,'deep:cash','deep:platform','deep:out','go:pass','go:high','go:descentCrane','descent:hunt'],check:c=>c.has('deepBathysphere')&&c.f.air.mods.includes('bell')},
   {name:'stand at the hearing',steps:[start,full,path('evidence next close stove state reopen ask7 show1 show7 enough ask8 show5 enough ask10 show9 enough ask12 show2 enough ask14 show13 enough ask0 show11 enough stand close hunt')],check:c=>c.done('descent:stand')&&c.f.air.mods.includes('twins')},
   {name:'seventh ribbon',steps:[start,full,hunt,trial,'descent:loose'],check:c=>c.done('descent:flags')&&c.f.harrow&&c.has('descentJesses')},
   {name:'four sky pilots',steps:[start,full,path('lift fitarmour route0 flyn flyn flyw flyn fitkeel route0 flyn flyw flys flye flyn fitbell route0 flys flyw flyn flye flys fitchest route0 flys flyw flyn flye flys')],check:c=>c.has('descentWing')},
