@@ -16,9 +16,11 @@ import {planning,dueSoon,travel,letterRoad} from './village/diary.mjs'
 import {intimate,smallThings} from './village/intimate.mjs'
 import {tests} from './village/tests.mjs'
 import {mileState,mileItems,mileScene,mileActions} from './village/mile.mjs'
+import {coaches,coachItems,coachScene,coachActions,coachReturn} from './village/coach.mjs'
 const choose=act('Malt End')
 const views={
   mile:['Walk the last mile','Find a place for the passengers from a lost coach.',mileScene,mileActions],
+  coach:[null,'',coachScene,coachActions],
   entry:['Make your own entry','Choose whether to tell your story. Demonstrate a trade, give or receive credit.',entryScene,entryActions],
   street:['Call on a house','Follow a neighbour, earn trust or mend a roof.',street,houseCalls],
   register:['Find a neighbour','Call on someone by name.',()=> 'The hours beside each trade are working hours. People can be found at home, at work and about the lane. A sleepy neighbour can wait until morning.',register],
@@ -45,13 +47,17 @@ function actions(c,add){
   if(c.hp<c.maxHp&&c.has('villageLunch'))choose(add,'eat','Eat a packed dinner (+7 health)','',()=>{
     c.heal(7);c.log('The cloth comes away from the crust. Something about the smell makes you want to go home.')
   },{cost:{villageLunch:1},group:'Essentials'})
-  if(c.at!==lane)return letterRoad(c,add)
+  if(c.at!==lane){
+    if(c.at==='orchard')coachReturn(c,add)
+    return letterRoad(c,add)
+  }
   const f=c.f
   if(!f.day){
     choose(add,'start','Take the rate book','Begin keeping village time. The families will age while you travel.',()=>open(c))
     return
   }
   if(!f.mode){
+    if(Object.keys(f.mile.done).length)choose(add,'coach',f.coach.trip?'Resume the coach round':'Drive the second coach','Carry parcels, serve the passengers and unlock routes.',()=>menu(c,'coach','The horses know this road even in the dark.'),{group:'From the Cut'})
     for(const [id,[title,hint]] of Object.entries(views))if(title)choose(add,id,title,hint,()=>{
       f.yard=-1;f.detail='';f.page=0;f.bookView='history';f.grave=0;f.skip=0;menu(c,id,title+'.')
     },id==='entry'?{group:'At the desk'}:{})
@@ -64,8 +70,8 @@ export default {
   id:'village',title:'The families of Malt End',needs:['inn','pair'],
   guide:{at:'green',text:'Take the rate book at Malt End and live among the families behind Brackenford Green.'},
   places:{[lane]:{name:'Malt End',links:['green'],desc:'Behind the bakehouse six yards open onto a narrow lane. A long cart passes close enough to the wall to scrape the whitewash off it.'}},
-  items:{...workItems,...familyItems,...storyItems,...smallThings,...mileItems},
-  init:()=>({...life(),...offices(),...domestic(),...bio(),...planning(),...intimate(),...mileState(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0,arc:''}),
+  items:{...workItems,...familyItems,...storyItems,...smallThings,...mileItems,...coachItems},
+  init:()=>({...life(),...offices(),...domestic(),...bio(),...planning(),...intimate(),...mileState(),...coaches(),mode:'',yard:-1,focus:0,detail:'',meet:{},page:0,arc:''}),
   after(c,a,prev){
     if(c.f.other)returnedKey(c)
     travel(c,a,prev)

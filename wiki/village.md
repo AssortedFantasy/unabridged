@@ -70,6 +70,16 @@ Stars mark shared traits, a matching or natural trade, or trust 2. Two stars giv
 
 The [Feet of the House](legacy.md) can send a second heir to the Cut. Walk with them to give them a life in Malt End. Settling each of the five original passengers also opens a service on the deck of the house.
 
+### The second coach
+
+After placing anyone, return to Malt End and **Drive the second coach**. Pick an ordinary run or a commission. Starting a circuit takes one outside hour. Plan and drive in road miles after that. You can leave the desk at any time and resume or cancel the run.
+
+Check the route map before loading. The commission may start elsewhere. You have three spaces and eleven miles to begin with. The driver won’t let you stray too far to get home. Unloading is automatic. Settle at Malt End with at least one delivery. Each one earns a coin. Arrive on time for another coin and a fare mark to spend on coach fittings.
+
+Residents on day tickets gain two coin and trust. Homebound parcels from the coast, Cantons or Yearwood bring three common food. Other homebound loads bring three common coin. Completing commissions helps the passenger you placed, with trust for a resident or four trade shifts for a carter.
+
+At least one timely delivery per circuit earns a ticket, up to twelve. Ride from the office to any destination you’ve served on time, or use a ticket in the Yearwood to return once you’ve served it. Speed 2 and saving all six wards before the flood each add a mile to every circuit. Sharing all six titles gives you the two-mile ferry crossing to the Yearwood without a fitting.
+
 A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead. The co-parent you planned with stays on the child’s entry in **Find a neighbour**, even if someone else has moved in by the birth.
 
 Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
@@ -84,6 +94,18 @@ Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) an
 * Walk from Windlass to Gate, Inn, Windlass, Pump, Inn, Stable, Pump. Leave the job for a carrier or buy the round for a hawker.
 * With Gentle, sew a token and find a witness. A real signer earns a higher funeral fee. Dancing reduces the lane’s grief by three days.
 * Mail a copy of an heir’s letter home and finish placing them to back shared titles in Malkin. Melt the key for a new trade and a copper bird sent home instead.
+
+### Commission routes
+
+Deliver both commissions on time for a permanent benefit. The second trip often needs a pickup away from home.
+
+* Mica shortens Orr Ferry to Candle Fen. Collect pears at the Fen and take them directly to Shingle Bay.
+* Saff adds a mile of range. Bring the empty bowl from the Red Cantons through Malt End to the ferry.
+* Etty extends deadlines. Take the honeymooners from Orr Ferry through Candle Fen to the Yearwood. Return through the Cantons.
+* Worrel shortens Hartwood to the Red Cantons. Take the soles from Hartwood through the Fen to the bay.
+* Gentle adds a seat. Pick up the hat in the Yearwood and go directly to Candle Fen.
+
+Finish three pairs to earn the second coachman’s reins.
 
 ### The clerk’s box
 

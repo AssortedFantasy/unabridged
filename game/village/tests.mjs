@@ -5,6 +5,9 @@ const skip=local('pass56 pass56')
 const walk=s=>s.split(' ').map(x=>'village:port'+x)
 const clerks=walk('work Stand roof Stand friend Stand Place Road')
 export const tests=[
+  {name:'The last honeymoon',steps:[start,'village:mile',walk('Writer Bag Copy Send'),clerks,
+    local('lane coach driveWriter board0 board7 roll1 board1 roll0 payRoad fitlamp driveWriter roll1 board0 roll3 roll6 roll5 roll0 payRoad ticket6 coachHome')],
+    check:c=>c.at==='villageEnd'&&c.done('village:coach')&&c.done('village:roundWriter')&&!c.f.coach.rides},
   {name:'A room for Mica',steps:[start,'village:mile',walk('Water work Visit13 roof Visit5 friend Visit9 Bag Pour01 Pour12 Pour20 Pour12 Pour01 Pour12 Pour20 Fair Place Bed1')],
     check:c=>c.f.people[c.f.mile.done.Water.id].h===1&&c.done('village:mileWater')},
   {name:'The long cart',steps:[start,'village:mile',walk('Cook Bag Swap002 Swap012 Swap102 Swap112 Serve'),clerks,
