@@ -54,7 +54,7 @@ export const objectives=b=>[
   b.touch.length && 'Bend or land at '+b.touch.join(', '),
   b.land.length && 'Land at '+b.land.join(', '),
   b.cut.length && 'Stretch gold across '+b.cut.join(', '),
-  b.gates.length && 'Hold '+b.gates.join(' and ')+' together',
+  b.gates.length && 'Hold '+b.gates.map(g=>g+(occupied(b,g)?' ✓':'')).join(' and ')+' together',
   b.rescue && (b.carrier<0?'Land at '+b.rescue[0]+' then carry to '+b.rescue[1]:names[b.carrier]+' to '+b.rescue[1]),
   ...b.enemy.filter(e=>e.lord).map(e=>'Beat '+e.lord),
   b.clear && b.enemy.length && 'Clear all foes'
@@ -86,6 +86,8 @@ export function step(b,{k,end,bend}) {
       if(!line.includes(p))line.push(p)
     }
   }
+  for(const gate of b.gates)if(occupied(b,gate)!==occupied(r,gate))
+    notes.push((occupied(r,gate)?'hold ':'leave ')+gate)
   const shadow=b.mirror?mirror(end):''
   const touch=p=>p===bend||p===end||p===shadow
   if(shadow)notes.push('echo '+shadow)
@@ -197,7 +199,7 @@ export function fly(c,add,d,finish,home) {
     b.straight=!b.straight;c.log(b.straight?'The line goes stiff. A straight run.':'You loosen the line again.')
   })
   add('drill','Read the flight rules',{group:'Maneuvers',hours:0},()=>{
-    c.log('Move one gryphon each leap. Fly two squares in one direction and one across, or reverse the order. Strike at the bend (1, Thimble 2) and landing (2, Crumb 3). Crossing a passenger at the bend lets the other bird take them.\n\nGold stretches between the birds in a row or file. Everything strictly between takes 1 more. Bind a lord alive by dealing the last point with gold.\n\nX foes shoot both birds in the stated pattern after your attack, costing 1 shared nerve per hit. Survivors always hit a bird on their square unless silent. Arrows show where enemies move after shooting. O marks goals, # fire, + fruit, * a star. Only leaps advance the fight.')
+    c.log('Move one gryphon each leap. Fly two squares in one direction and one across, or reverse the order. At the bend Crumb hits for '+(b.hook?2:1)+', Thimble for 2. On landing Crumb hits for 3, Thimble for 2. Cross the carrier at the bend to take their passenger.\n\nGold stretches between the birds in a row or file'+(b.slant?' or along a diagonal':'')+'. Everything strictly between takes 1 more. Bind a lord alive by dealing the last point with gold.\n\nX foes shoot both birds in the stated pattern after your attack, costing 1 shared nerve per hit. Survivors always hit a bird on their square unless silent. Arrows show where enemies move after shooting. O marks goals, # fire, + fruit, * a star. Only leaps advance the fight.')
   })
   add('quit','Withdraw to the roost',{group:'Maneuvers',hours:0,hint:'Abandon this attempt. You can start it again for free.'},()=>{
     c.log('You loose the straps a notch and let the pair take you home.');home(c)

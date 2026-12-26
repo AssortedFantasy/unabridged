@@ -10,6 +10,12 @@ const car=play('prints mountkite rack2 mountchoir roll car0 car0 shoot car0 car0
 const rout=play('take begin bell bell bell sendstone look1 sendstone bell board')
 const hold=play('take fitmill look2 fitkite begin aim3 look1 ride bell dig look2 dig bell ride bell aim2 look1 spare dig bell look2 dig repair bell aim1 look1 spare ride bell look0 repair look2 spare bell')
 export default [
+  {name:'Empty the cellars before the ford',steps:[enter,
+    play('take begin bell bell bell lift sendpike bell look1 lift sendpike bell look2 lift sendpike bell sendstone look0 sendstone bell board'),
+    play('step7 step9 step8 step18 step13 step11 step6 step16 end3 prints roll crewodo creworgan')],
+    check:c=>c.done('bastion:fallen')&&!c.f.stock&&c.f.lines.every(l=>l.saved&&!l.trapped)&&c.f.warn.every(v=>!v)&&c.f.car.left===3},
+  {name:'A heron flies over the lift',steps:[enter,play('take begin bell bell bell lift sendwing bell')],
+    check:c=>c.f.lines[0].lost&&c.f.lines[0].trapped&&!c.f.lines[0].saved},
   {name:'Three roads from Glory',steps:[enter,avar,car,
     play('firstk pairkm go:red go:glass build firstq pairqo go:red build firstb pairfb go:red go:fell build')],
     check:c=>c.done('bastion:walks')&&c.done('bastion:double')&&c.has('bastionKerchief')&&c.has('bastionHalf')},
@@ -30,7 +36,7 @@ export default [
     check:c=>c.done('bastion:crown')&&c.f.lines[0].spent&&c.f.lines[1].spent&&!c.f.lines[2].guard},
   {name:'The whole flight',steps:[enter,play('take begin bell bell bell look2 sendstone bell flock')],
     check:c=>c.f.warn.every(w=>w==='warned')},
-  {name:'first king',steps:[enter,rout,play('step7 step9 step8 step6 step11 step1 step0 end0')],check:c=>c.done('bastion:fallen')&&c.has('bastionMantle')},
+  {name:'first king',steps:[enter,rout,play('step7 step9 step8 step6 step11 step1 step0 end0')],check:c=>c.done('bastion:fallen')&&c.has('bastionMantle')&&c.f.lines.every(l=>l.trapped)},
   {name:'birds',steps:[enter,crown,play('step7 step9 step8 step18 step13 step3 step4 end1')],check:c=>c.done('bastion:parley')&&c.has('bastionHeron')},
   {name:'throne',steps:[enter,crown,play('step7 step9 step8 step18 step13 step11 step6 step16 step17 step19 step24 end2')],check:c=>c.has('bastionCrown')},
   {name:'remember',steps:[enter,crown,play('step7 back step7 step9 step8 step18 step13 step11 step6 step16 end3')],check:c=>c.has('bastionHand')},

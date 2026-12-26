@@ -26,7 +26,7 @@ export const disarmed=f=>f.commanders.filter(k=>k<0).length
 export const officer=(f,i)=>f.commanders.indexOf(i)
 export function brief(f,towns){
  const live=f.commanders.map((at,k)=>at<0?'':leaders[k].name+' at '+towns[at]).filter(Boolean)
- return live.length?'Winter command · '+live.join(', ')+'. Retire two before settlement.':'All three officers serve you.'
+ return live.length?'Winter command · '+live.join(', ')+'. '+(disarmed(f)>=2?'Two officers serve you.':disarmed(f)===1?'Win one more officer.':'Win two officers.'):'All three officers serve you.'
 }
 export function recruit(c,k){
  const f=c.f,o=leaders[k]
@@ -68,7 +68,7 @@ export function winterActions(c,add,paths,towns){
        f.order=true;f.heat-=2
        f.hosts[f.sel].used=true
        f.promise=k
-       c.log(o.plea+' Your army keeps the night fire lit. At dusk the town will change sides. The officer’s raid is cancelled.')
+       c.log(o.plea+' Your army keeps the night fire lit. At dusk or the signing of peace the town will change sides. The officer’s raid is cancelled.')
      })
  }
 }

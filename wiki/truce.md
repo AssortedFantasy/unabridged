@@ -38,6 +38,8 @@ After sealing, hold eight blows out of twelve. A company can march one town each
 
 Each company starts at one strength. Add one for two or more holdings, one for the marshal and one for fighting at its special interest with access. A town contributes one until breached. Two breaches scatter the town. Before meeting the blows you can revise everything. A beacon, a courier and a reserve can each add one per beat. A beacon needs a charter and works once per town. Each embassy gives one courier. Train a reserve for one bread.
 
+Visit a wounded town before its second blow to **share the watch** with one intact neighbour. Both towns contribute one to their own defence until both are wounded. After a rout you can arrange this from any wounded or lost town with either neighbour for the next attempt. Choose one pair. Overtaking the mare keeps the watch, reopening the treaty releases it. The pair count each other as preferred companions in the next conference.
+
 Match six attacks exactly to call Ivet by name. Beat five by excess force to claim the reins. You may always release the mare. The choice and borders are permanent after victory. **Read the signed treaty** at the White Picket to review them.
 
 ### The fourth signature

@@ -103,7 +103,7 @@ export function survey(c,add){
   const h=24*((2-day(c.hour)%7+7)%7)-c.hour%24
   const wait=h<=0||f.shy===week(c.hour)?(h>0?h:168+h):h
   const due=f.shy===week(c.hour)&&day(c.hour)%7<2?wait+168:wait
-  add('rise','Wait for the next day three',{hours:due,hint:'Pass '+spanText(due)+'. Stay at this spring. The fish changes springs on day one.',disabled:c.hour+due>=b.water?'Not enough fresh water.':''},()=>{
+  add('rise','Wait for the next day three',{scheduled:true,hours:due,hint:'Pass '+spanText(due)+'. Stay at this spring. The fish changes springs on day one.',disabled:c.hour+due>=b.water?'Not enough fresh water.':''},()=>{
     c.log('You strike the sail and put it over the rope. You eat with the tin on your knee. You sleep until the same sound that woke you yesterday morning wakes you again.')
   })
   for(const k of [-2,-1,1,2]){

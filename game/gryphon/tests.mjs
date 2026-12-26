@@ -15,6 +15,7 @@ const cub=[pair,a('roost'),{id:'gryphon:foster',answer:'Sloe'},a('riderookery tD
 const harbour=[crown,a('hem liftB setD3'),water,a('out'),pier,kite('ward bellDive inside tochapel tomart shift tochapel saw tobeach pump toletter totown pump toarch directions toear topier toear'),sing,kite('cord inside tochapel tomart topear fellWood cord wakeWhale')]
 export default [
   {name:'Letter from a dead knight',steps:[mourning,a('hem liftV setC3 liftF setC3 hearVW walk hearVM ghost')],check:c=>!c.f.captive&&c.f.freed&&c.has('gryphonCoat')},
+  {name:'Park the cub on an outside crane',steps:[pair,a('roost'),{id:'gryphon:foster',answer:'Regent'},a('riderookery tD3 tE5 follow tD3 follow tB2 tD1 tC3 cB3 cA5')],check:c=>c.f.won.rookery&&c.f.stars.rookery},
   {name:'Teach a white cub to draw fire',steps:[cub,a('wild catch leaveCub stairs')],check:c=>c.f.pet.name==='Sloe'&&c.has('gryphonDown',2)&&c.has('fish',2)},
   {name:'A whale lifts the night country',steps:[harbour,a('dock hem liftM setC4 out barge')],check:c=>c.at==='kiteDeck'&&c.f.map.M==='C4'&&c.f.map.G==='B2'},
   {name:'Return the fishing line by gryphon',steps:[pair,pier,kite('ward net leaveWard knight launch cast cw1 in birdTurn spur0cc')],check:c=>c.has('kiteDoctor')&&c.state.flags.kite.n===5},

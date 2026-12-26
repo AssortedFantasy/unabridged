@@ -36,7 +36,7 @@ function pass(c,add){
    const to=1-Number(s[i]),[name,desc]=a[to]
    const alt=s.slice(0,i)+to+s.slice(i+1)
    const count=votes({...f,draft:alt}).filter(x=>x.yes).length
-   add('clause'+i,'Replace '+a[s[i]][0]+' with '+name+' · '+count+' votes',{group:'Revise',hours:0,hint:desc},()=>{f.draft=alt;c.log('The scribe draws a fine line through the old words. '+desc)})
+   add('clause'+i,'Replace '+a[s[i]][0]+' with '+name+' · '+count+(count===1?' vote':' votes'),{group:'Revise',hours:0,hint:desc},()=>{f.draft=alt;c.log('The scribe draws a fine line through the old words. '+desc)})
  })
  for(let i=0;i<5;i++)if(f.sent.some(k=>k.includes(i))&&(!rows[i].yes||f.whip===i)){
    add('whip'+i,(f.whip===i?'Release ':'Bind ')+rows[i].name,{group:'One favour',hours:0,hint:'Only one bench can owe you a vote at a time.'},()=>{

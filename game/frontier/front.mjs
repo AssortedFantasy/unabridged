@@ -66,13 +66,35 @@ export function plan(c) {
     q.plan=options.sort((a,b)=>b.score-a.score)[0]||{at:lean,type:'raise'}
   }
 }
+// Each pair of former enemies can witness one peace for the player.
+// Keep the company with the host court even when its seat changes hands.
+function bond(f,id) {
+  const other=f.courts[id].friend
+  if(!other)return
+  const host=f.courts[id].surety?id:other
+  return f.courts[host].surety
+}
+export function warWarning(f,id) {
+  const q=f.courts[id],p=bond(f,id)
+  return (q.terms==='friend'||q.terms==='union'?'Break your pledge. +2 infamy and −2 trust at all four courts. ':'')+
+    (p?.status==='away'?'Your '+p.kind+' company will defect to '+house(f,p.host)+'. ':'')
+}
 export function declare(c,id) {
   if(!id||id===you)return
-  const f=c.f,q=f.courts[id]
+  const f=c.f,q=f.courts[id],p=bond(f,id)
+  if(p?.status==='away'){
+    p.status='lost'
+    const at=capital(f,p.host)
+    if(at>=0)f.land[at].unit++
+    const text='The '+p.kind+' company you left in pledge joins '+house(f,p.host)+(at<0?' in exile.':' at '+name(f,at)+'.')
+    record(f,text,at)
+    c.log('They send back the flag with the names of the soldiers carefully picked out of the silk. '+text)
+  }
   if(q.terms==='friend'||q.terms==='union') {
     f.infamy+=2
     for(const side of sides)balance(f,side,-2)
     record(f,'A broken pledge to '+house(f,id)+'.')
+    c.log('News of the broken road pledge reaches all four courts. Two infamy. All four lose two trust.')
   }
   q.terms='war';q.faith=Math.min(-3,q.faith)
   if(f.waterRights.includes(id)){
@@ -91,6 +113,55 @@ export function cease(f,id) {
       h.siege=null
     }
   }
+}
+export function lineText(f,id) {
+  const k=f.courts[id].friend
+  if(!k)return ''
+  const p=bond(f,id),line='Settled border with '+house(f,k)+'. '
+  if(!p)return line+'Either can hold one company in pledge to end your war with the other, once.'
+  const at=capital(f,p.host)
+  if(p.status==='away')return line+'Your '+p.kind+' company serves '+house(f,p.host)+' until you settle its oath. Keep peace with both. From roll '+p.due+', collect them at '+(at<0?'either embassy':name(f,at))+' or release them into local service.'
+  return line+'Your '+p.kind+' company '+({home:'came home under safe conduct.',guard:'stayed to guard the border.',lost:'changed sides when you broke the peace.'})[p.status]
+}
+export function sureties(c,add,id) {
+  const f=c.f,q=f.courts[id],host=q.friend,p=bond(f,id)
+  if(!host)return
+  if(!p&&q.terms==='war'){
+    const at=capital(f,host),w=f.courts[host]
+    const camps=f.land.filter(h=>h.siege?.id===you&&h.flag===id)
+    for(const kind of types)if(f.arm[kind]||camps.some(h=>h.siege.arm[kind]))
+      add('pledge'+kind,'Pledge one '+kind+' to '+house(f,host),{hours:1,group:'Peace under witness',
+        hint:'Lift both sides’ sieges and reset trust to zero. Keep peace with both courts until you reclaim the company or give it up for road rights. Two rolls at least. Once per pair.',
+        disabled:w.terms==='war'?'The witness is at war with you':at<0?'The witness has no seat':w.faith<1?'The witness needs one trust':''},()=>{
+          cease(f,id);q.terms='peace';q.faith=0
+          f.arm[kind]--
+          w.surety={host,kind,due:f.turn+2,status:'away'}
+          record(f,'Peace with '+house(f,id)+'. One company of '+kind+' lodged at '+name(f,at)+'.',at)
+          c.log('The two elders fetch the low stools they sat on when you settled their border. This time they set out a third. You are the last to sit down.\n\n'+lineText(f,id))
+        })
+    return
+  }
+  if(p?.status!=='away')return
+  const at=capital(f,p.host),early=f.turn<p.due?'Wait until roll '+p.due:''
+  const finish=stay=>{
+    p.status=stay?'guard':'home'
+    for(const k of [id,host]){
+      balance(f,k,2)
+      if(stay&&f.courts[k].terms==='peace'){f.courts[k].terms='friend';f.courts[k].plan=null}
+    }
+    f.infamy=Math.max(0,f.infamy-1)
+    if(stay)f.land[at].unit++
+    else plus(f.arm,p.kind)
+    record(f,stay?'The sureties take the local oath at '+name(f,at)+'.':'The '+p.kind+' company comes home with two safe conducts.',at)
+    c.mark('witness','Kept the peace under two foreign seals')
+    c.log(stay?'The sergeant comes to the border with the old company colours folded over one arm and a baby on the other. You take the flag back. Both roads are open.':
+      'The sergeant stops on the boundary. The company sings a marching song in the language they learnt on the other side. You learn the second verse on the way home.')
+  }
+  const hint='+2 trust with both. Remove one infamy.'
+  add('repatriate','Bring your '+p.kind+' company home',{hours:1,group:'Peace under witness',hint:'Return to the field company. '+hint,
+    disabled:early||(at>=0&&f.i!==at?'Visit this embassy at '+name(f,at):'')},()=>finish(false))
+  if(at>=0)add('volunteer','Release the company to '+name(f,at),{hours:1,group:'Peace under witness',
+    hint:'Permanent. One garrison there. Both courts grant you road rights. '+hint,disabled:early},()=>finish(true))
 }
 function shock(c,i,n,why) {
   const f=c.f,h=f.land[i]
@@ -296,7 +367,7 @@ export function siege(c,add) {
   const f=c.f,i=f.i,h=world(c),s=h.siege
   if(!s&&h.flag&&h.flag!==you) {
     const why=!troops(f.arm)?'Recruit a company first':''
-    spend(c,add,'invest','Invest '+h.name,'War',{orders:1,grain:2},'Declare war. Commit the entire company. The siege will leave earthworks.',()=>{
+    spend(c,add,'invest','Invest '+h.name,'War',{orders:1,grain:2},warWarning(f,h.flag)+'Declare war. Commit the entire company. The siege will leave earthworks.',()=>{
       declare(c,h.flag)
       const from=adj[i].find(j=>f.land[j].flag===you)??i
       war(c,{id:you,arm:f.arm,from},i)

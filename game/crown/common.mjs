@@ -38,7 +38,7 @@ export function spend(f,a=[],n=1){pay(f,a);f.orders-=n}
 export const status=(f,i)=>f.fiefs[i].taken?'held by the Hunt':f.fiefs[i].rebel?'for '+idName(f,f.fiefs[i].rebel):'free'
 export const free=(f,i)=>!f.fiefs[i].taken&&!f.fiefs[i].rebel
 export const summary=f=>f.orders+' '+(f.orders===1?'order':'orders')+' left · '+treasury(f)
-export const quiet=(f,msg)=>{f.page='';f.selected=0;f.plan=[];return msg}
+export const quiet=(f,msg)=>{f.page='';f.selected=0;f.plan=[];f.war.gate=-1;return msg}
 export const sub=(add,id,label,hint,act,group='High table',disabled='')=>add(id,label,{hours:0,group,hint,disabled},act)
 export function tab(c,add,id,label,hint='',page=id,group){
   sub(add,id,label,hint,()=>{c.f.page=page;c.log(label+'.')},group)

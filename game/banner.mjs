@@ -1,7 +1,7 @@
 // banner:storm / banner:truce end the invasion. bannerDrum (tool) survives both.
 // The war and the rescue clock advance by explicit orders, never by world ticks.
 import {fieldActions,fieldText} from './banner/field.mjs'
-import {campaign,completeTerms,map,roster,settle,warn} from './banner/war.mjs'
+import {campaign,completeTerms,map,roster,settle,settlement,warn} from './banner/war.mjs'
 import {tests} from './banner/tests.mjs'
 import {beginFall,skyActions,skyText,names} from './banner/sky.mjs'
 import {items,defaults,cities,cityText} from './banner/cities.mjs'
@@ -74,7 +74,7 @@ export default {
  },
  journal(c){
   const f=c.f
-  if(f.hosts.length)return f.finished?'Doors in the Windward Steps tent lead to the four cities. '+(f.settled?'Crown · '+f.settled+'.':'Hear two boys at Crown. Search the wells at Keels.'):f.peace?'Take the ropes at the tent on the Windward Steps. Guide the falling cities.':'Tent with two floors, Windward Steps · watch '+f.day+'. Hold two sky towns or all four ground towns, then take Crown. A truce needs five towns and two gate witnesses ('+f.spared.length+').'
+  if(f.hosts.length)return f.finished?'Doors in the Windward Steps tent lead to the four cities. '+(f.settled?'Crown · '+f.settled+'.':'Hear two boys at Crown. Search the wells at Keels.'):f.peace?'Take the ropes at the tent on the Windward Steps. Guide the falling cities.':'Tent with two floors, Windward Steps · watch '+f.day+'. Hold two sky towns or all four ground towns, then take Crown. '+settlement(f)
  },
  tests
 }

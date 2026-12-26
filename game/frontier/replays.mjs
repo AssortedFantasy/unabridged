@@ -4,6 +4,9 @@ const steppe=['go:green','go:vine','go:steppe','frontier:enter']
 const red=['go:green','go:woods','go:fell','go:red','frontier:enter']
 const fire=f('valve valve bellows bellows valve valve')
 const isolated=[steppe,f('ground stake field goI4 ground settle welcome welcome field roll roll roll train rations checkI4 field')]
+// Break Ward's road pledge. Osel witnesses the truce even with the entire
+// company away in the trenches. The pledge travels with the host court.
+const surety=[red,f('ground stake field diplomacy meet4 gift listen treat diplomacy meet1 listen listen listen mediate4 field goB5 war invest field diplomacy meet4 pledgebows')]
 // Walk the nine rows alternately east and west. Carry the seal out of G7,
 // set down the last two accounts on the south bank and go home through E5.
 const acreRows=[
@@ -25,6 +28,9 @@ const union=[
 ]
 const fair=[steppe,f('borough unfold hitches ply0 windup windup windup ply3 winddown winddown winddown borough haulH5 squares aimG5 haulH4 haulG4 haulF5 haulF6 haulG6 hitches ply1 ply2 ply4 ply5 borough square firstFair')]
 export const tests=[
+  {name:'Both roads for the bows',steps:[surety,f('field roll roll diplomacy meet1 volunteer')],check:c=>c.done('frontier:witness')&&c.f.courts[1].terms==='friend'&&c.f.courts[4].terms==='friend'&&c.f.arm.bows===0&&c.f.infamy===1},
+  {name:'Collect the sureties abroad',steps:[surety,f('field out'),'rest',f('enter goB5 goC5 goD5 goE5 goF5 goG5 goG4 goG3 goG2 roll roll diplomacy meet4 repatriate')],check:c=>c.done('frontier:witness')&&c.f.arm.bows===1&&c.f.arm.foot===2&&c.f.courts[4].terms==='peace'},
+  {name:'Change sides at the border',steps:[surety,f('war truce')],check:c=>c.f.courts[1].surety.status==='lost'&&c.f.arm.bows===0&&c.f.arm.foot===2&&!c.f.land.some(h=>h.siege)&&c.f.land[c.f.courts[1].seat].unit===4},
   {name:'A treaty under the wheels',steps:[fair,f('borough legation board4 hitches winddown borough legation board1 pactroad hitches winddown borough legation board3 borough haulH5 haulH4 haulG4 haulF5 haulE5 haulD5 hitches windup windup borough legation board2 borough layover haulD4 haulC4 haulB5 haulB6 haulC6 legation pactsafe')],check:c=>c.f.courts[4].terms==='friend'&&c.f.courts[1].terms==='friend'&&c.has('frontMantle')&&c.done('frontier:parliament')},
   {name:'The seventh house',steps:[fair,f('lawhaven project field train rations field roll')],check:c=>c.done('frontier:camp')&&c.done('frontier:haven')&&c.f.fair.stops.length===1&&c.has('frontLatch')},
   {name:'The stork stays aboard',steps:[steppe,f('borough unfold haulH5 haulG5 haulF5 haulE5 haulD5 haulC5 haulB5 haulA5 reverse')],check:c=>c.has('frontYoke')&&c.at==='ploverF5'},

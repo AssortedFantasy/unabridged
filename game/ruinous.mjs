@@ -3,7 +3,8 @@
 // goods go through exchange/local. No liability until read + sign. A closed
 // account incurs no risk. First debt, cash and default records persist.
 // Stable marks ruinous:default, seized, paper, take, book, raid, strip,
-// seat, turn, million, option. No global price adjustments or bonuses.
+// seat, turn, million, option, hands. Released households can work off
+// arrears with you even after closing and reopening the account.
 import {room,interval,next,hour,contracts,security,issuer,groups,company,means,identity,collar,origin,join,balance,markName,
   free,need,stake,scandal,paperValue,shares,record,say,sign,num,active,movement,draw,cap} from './ruinous/model.mjs'
 import {admission,notice,enter,terms,cashText,cash,flatten,settle,collect,liabilities} from './ruinous/margin.mjs'
@@ -11,7 +12,7 @@ import {board,boardText,ticker,tickerText,bids,bidText,warrants,warrantText,stri
 import {pledge,pledgeText} from './ruinous/pledges.mjs'
 import {stock,stockText,rumour,badText,investigate,stores} from './ruinous/ring.mjs'
 import {table,tableText,trust,trustText,directors,ordersText,earnings} from './ruinous/trusts.mjs'
-import {bank,bankText,claim,claimText,collectNotes,inventory} from './ruinous/claims.mjs'
+import {bank,bankText,claim,claimText,collectNotes,inventory,hands} from './ruinous/claims.mjs'
 import {tests} from './ruinous/replays.mjs'
 import {clearing} from './exchange/clock.mjs'
 
@@ -121,7 +122,7 @@ function actions(c,add){
   }
   if(c.at!==room)return
   if(!f.on)enter(c,add)
-  else if(f.arrears)liabilities(c,add)
+  else if(f.arrears){liabilities(c,add);hands(c,add)}
   else{
     pages[f.page][0](c,add)
     const group='Private floor'
@@ -129,7 +130,7 @@ function actions(c,add){
     if(['rumour','stock','bids','warrants'].includes(f.page))add('ticker','Return to '+markName(f.which),{group,hours:0},()=>{
       f.page='ticker';c.log('The dealer points to the last print.')
     })
-    add('bell','Wait to the next bell',{group,hours:next(c),hint:'Every line settles. If time-saving talents apply you may have to wait again.'},()=>{
+    add('bell','Wait to the next bell',{group,scheduled:true,hours:next(c),hint:'Every line settles.'},()=>{
       c.log('The caller lifts one hand. The door at the end of the room is shut.')
     })
   }
@@ -152,7 +153,7 @@ export default {
   init:()=>({
     started:false,on:false,read:false,page:'main',name:'',next:0,turn:0,roll:0,cash:0,deposits:0,withdrawn:0,
     lines:contracts.map(({i})=>security(i)),trusts:groups.map(({i})=>issuer(i)),trust:0,traps:0,options:[],bids:[],debts:[],ask:[],bought:0,glut:{},serial:0,
-    liens:[],dirt:[],chosen:0,category:0,slice:0,which:0,qty:1,length:4,distance:0,ratio:4,warning:false,
+    liens:[],dirt:[],hands:[],chosen:0,category:0,slice:0,which:0,qty:1,length:4,distance:0,ratio:4,warning:false,
     note:0,term:0,coupon:0,rate:0,renewed:false,interest:0,pass:0,hush:-1,heat:0,arrears:0,failures:0,
     calls:0,paid:0,lost:0,acquired:0,taken:0,passed:0,caught:0,activity:0,fees:0,high:0,low:0,best:0,variation:0,
     last:'',tape:[],long:false

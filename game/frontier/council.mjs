@@ -1,5 +1,5 @@
 import { you,sides,world,tab,spend,adj,code,open,give,plus,house,net,hand,name,road,join,count,balance,record,tide,wet,loyal,job,speed } from './basin.mjs'
-import { capital,cease,declare,report } from './front.mjs'
+import { capital,cease,declare,report,lineText,sureties,warWarning } from './front.mjs'
 import { sit,realm,seats } from './ground.mjs'
 import { forecast } from './powers.mjs'
 import { hands } from './people.mjs'
@@ -43,9 +43,9 @@ export function courtText(f) {
   const id=f.side,q=f.courts[id],g=capital(f,id),[speaker,cause,line,,,,,request,hint]=courts[id]
   return [house(f,id)+' · '+treaties[q.terms]+' · trust '+q.faith+' · '+count(f,id)+' acres · '+(g<0?'in exile':'seat '+name(f,g))+
     '. Seeks '+grounds[q.goal]+'. '+report(f,id)+'.',
-    speaker+' on '+cause+'. '+line,
+    lineText(f,id),speaker+' on '+cause+'. '+line,
     q.stage===1?'“'+request+'” '+hint:q.stage===2?'Accord · '+courts[id][11]:'A gift to their cause opens a personal request.'
-  ].join('\n\n')
+  ].filter(Boolean).join('\n\n')
 }
 function demand(f,id) {
   return [false,f.land.some(h=>h.flag===you&&(h.bridge||h.site==='boat')),
@@ -65,6 +65,7 @@ export function courtsMenu(c,add) {
   }
   tab(add,f,'diplomacy','Other embassies')
   tab(add,f,'tactics','Trade talks',forecast(c,id),'Embassy')
+  sureties(c,add,id)
   const seat=capital(f,id)
   if(seat>=0&&!f.land[seat].known)add('seat','Locate the council',{hours:0,group:'Embassy'},()=>{
     f.land[seat].known=true
@@ -108,15 +109,19 @@ export function courtsMenu(c,add) {
     })
     if(seat>=0&&q.terms!=='union'&&q.friend===undefined) {
       for(const k of sides)if(k!==id&&capital(f,k)>=0&&f.courts[k].friend===undefined)
-        spend(c,add,'mediate'+k,'Broker peace · '+house(f,k),'Other borders',{voice:2,clues:1},'Stop both attacking each other. One trust each. Permanent.',()=>{
+        spend(c,add,'mediate'+k,'Broker peace · '+house(f,k),'Other borders',{voice:2,clues:1},'Stop both attacking each other. One trust each. Permanent. Either can witness your peace with the other.',()=>{
           q.friend=k;f.courts[k].friend=id
           balance(f,id,1);balance(f,k,1)
           for(const h of f.land)if(h.siege&&(h.flag===k&&h.siege.id===id||h.flag===id&&h.siege.id===k))h.siege=null
+          for(const side of [id,k]){
+            const r=f.courts[side]
+            if(r.plan?.type==='ride'&&f.land[r.plan.at].flag===r.friend)r.plan=null
+          }
           c.log('Two small stools separated by a strip of white sand. The two elders scratch a boundary between their feet, and in the evening a clerk copies it onto the county map.')
           record(f,'Settlement of the '+house(f,id)+' and '+house(f,k)+' line.')
         },{disabled:q.faith<2||f.courts[k].faith<2?'Trust 2 with both':''})
     }
-    if(q.terms!=='union'&&q.terms!=='friend')add('war','Declare war',{group:'Embassy',hours:1,hint:'They may target your holdings. You can also start a siege directly.'},()=>{
+    if(q.terms!=='union'&&q.terms!=='friend')add('war','Declare war',{group:'Embassy',hours:1,hint:warWarning(f,id)+'They may target your holdings. You can also start a siege directly.'},()=>{
       declare(c,id);c.log('You wait for the envoy to clear the gate and order the bridges watched.')
     })
   }

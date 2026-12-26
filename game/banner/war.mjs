@@ -46,12 +46,26 @@ const fronts=f=>f.raids.map(([a,b])=>towns[a]+' → '+towns[b]+' · '+(broken(f,
 const barred=f=>f.commanders.length&&disarmed(f)<2
 const sealed=f=>barred(f)||f.own.slice(4).filter(Boolean).length<2&&!f.own.slice(1,4).every(Boolean)
 const income=f=>2+Number(f.own[1])
+// The officer at the fire hands over the keys when peace is signed, before
+// dusk raids. Count that handover once, even if we spared this town before.
+function terms(f){
+  const joining=f.promise>=0?f.commanders[f.promise]:-1
+  const holdings=f.own.filter(Boolean).length+Number(joining>=0&&!f.own[joining])
+  const witnesses=f.spared.length+Number(joining>=0&&!f.spared.includes(joining))
+  const officers=disarmed(f)+Number(joining>=0)
+  return {joining,holdings,witnesses,ready:holdings>=5&&witnesses>=2&&(!f.commanders.length||officers>=2)}
+}
+export function settlement(f){
+  const {joining,holdings,witnesses,ready}=terms(f)
+  return (ready?'Call a truce now':'Truce')+' · '+holdings+'/5 towns · '+witnesses+'/2 witnesses'+(joining>=0?' including '+towns[joining]+' at signing':'')+'.'
+}
 export function map(f){
   const node=i=>(f.own[i]?'':'+')+towns[i]+(f.forts.includes(i)?'▴':'')
   return ['Watch '+f.day+' · heat '+f.heat+'/10 (+'+income(f)+') · '+(f.order?'council spent':'one council order'),
     [0,1,2,3].map(i=>node(i)+' ↕ '+node(partner(f,i))).join('\n')+'\nEnemy + · fort ▴. Both columns loop. Sky on right moves down one each watch.',
     overview(f),'Enemy at dusk\n'+fronts(f),
-    f.commanders.length?brief(f,towns):'',f.promise>=0?towns[f.commanders[f.promise]]+' joins at dusk.':'',
+    f.commanders.length?brief(f,towns):'',f.promise>=0?towns[f.commanders[f.promise]]+' joins at dusk or at signing.':'',
+    settlement(f),
     sealed(f)?'Unseal Crown with two sky towns or the whole ground column.':'Crown lies open. Take it to end the invasion.'].filter(Boolean).join('\n\n')
 }
 function dusk(c){
@@ -88,7 +102,7 @@ export function completeTerms(c){
     f.own[i]=true
     if(!f.won.includes(i))f.won.push(i)
     if(!f.spared.includes(i))f.spared.push(i)
-    c.log(towns[i]+' sends its keys and a witness to the turning post.')
+    c.log(towns[i]+' sends its keys and a witness to the turning post.'+(grants[i]?' You can now raise '+arms[grants[i]][0]+'.':''))
     recruit(c,f.promise);f.promise=-1
   }
 }
@@ -174,7 +188,7 @@ export function campaign(c,add,after){
     const officerHere=leaders[officer(f,i)]
     const locked=i===6&&sealed(f)
     add('to'+i,(f.own[i]?'March to ':'Attack ')+towns[i],{group:h.name+' at '+towns[h.pos],hours:1,
-      hint:f.own[i]?'One friendly march before attacking. Stay to repel a raid.':horns+' trumpet calls with '+aid+' supporting armies. '+(officerHere?officerHere.name+' · '+officerHere.rule:'Spends this army for the watch.'),
+      hint:f.own[i]?'One friendly march before attacking. Stay to repel a raid.':horns+' trumpet '+(horns===1?'call':'calls')+' with '+aid+' supporting '+(aid===1?'army':'armies')+'. '+(officerHere?officerHere.name+' · '+officerHere.rule:'Spends this army for the watch.'),
       disabled:locked?(barred(f)?'First win over two winter officers.':'Hold two sky towns or all four ground towns.'):i===f.commanders[f.promise]?'Negotiations in progress.':''},()=>{
       if(f.own[i]){
         h.pos=i;h.rode=true;c.log(h.name+' straggles into '+towns[i]+' by the washerwomen’s gate.')
@@ -186,16 +200,17 @@ export function campaign(c,add,after){
     })
   }
   for(const [i,v] of f.hosts.entries())if(i!==f.sel)add('host'+i,'Take '+v.name+' at '+towns[v.pos]+(v.used?' · spent':''),{group:'Other armies',hours:0,hint:v.line.map(k=>arms[k][0]).join(' / ')},()=>{
-    f.sel=i;c.log(v.name+' reports. '+v.wins+' victories.')
+    f.sel=i;c.log(v.name+' reports. '+v.wins+(v.wins===1?' victory.':' victories.'))
   })
   add('arm','Change '+h.name+' ranks',{group:'Command',hours:0,hint:h.line.map(k=>arms[k][0]).join(' / ')},()=>{
     f.edit=0;c.log('One company of each arm per host. The ranks can exchange places at will.')
   })
-  if(!barred(f)&&f.spared.length>=2&&f.own.filter(Boolean).length>=5)add('parley','Call a truce at the turning post',{hours:2,group:'Command',hint:'Two witnesses and five holdings. End the war with Crown still standing.'},()=>after(c,'truce'))
+  const {joining,ready}=terms(f)
+  if(ready)add('parley','Call a truce at the turning post',{hours:2,group:'Command',hint:(joining>=0?towns[joining]+' joins before the raids. ':'')+'Two witnesses and five holdings. End the war with Crown still standing.'},()=>after(c,'truce'))
   add('end','End watch '+f.day,{hours:6,group:'Command',hint:fronts(f).replaceAll('\n','. ')},()=>dusk(c))
   fireCouncil(c,add)
   winterActions(c,add,paths,towns)
   add('manual','Ask Marshal Edra for orders',{group:'Command',hours:0},()=>{
-    c.log('“Each host can march once on our colours and attack once. Leave an army at a threatened town or attack the source, even from behind. Two neighbours can lend their trumpets to a third army, even after their march. The sky turns at dusk after the raids.”\n\n“Take Crown, or reach the far gate and Strike while some enemy ranks still stand. Do that at two different towns and hold five towns in all. Their survivors will hear us out.”')
+    c.log('“Each host can march once on our colours and attack once. Leave an army at a threatened town or attack the source, even from behind. Two neighbours can lend their trumpets to a third army, even after their march. The sky turns at dusk after the raids.”\n\n“Take Crown, or reach the far gate and Strike while some enemy ranks still stand. Do that at two different towns and hold five towns in all. Their survivors will hear us out.”'+(f.commanders.length?'\n\n“In winter, win two officers as well. A town won by treaty also sends a witness. If the last one is at our fire, we can sign before the raids.”':''))
   })
 }

@@ -11,6 +11,18 @@ const graduate=[basics,dogrun('mill','3002300111',true),dogrun('lock','002200013
 const home=['go:glass','go:ruin','go:pass','go:market',start,'deeds:trust']
 const exercises=['go:green','go:market','buy:rope',kennels.slice(2),basics,dogrun('mill','3002300111',true),run('partnerash'),home,run('model')]
 export const tests=[
+ {name:'Throw bread into the hall, then drive the slink onto it',steps:[start,'deeds:trust',run('look begin guard guard guard guard kit feed aim7 spendbread push shove0_7')],
+   check:c=>c.count('bread')===1&&c.f.game.pack[0].at===7&&c.f.game.pack[0].stun===1&&!c.f.game.map[7].scent},
+ {name:'Rehearse the bait with a borrowed loaf',steps:[exercises,run('trybells guard guard guard guard kit feed aim7 spendbread undo kit feed aim7 spendbread push shove0_7')],
+   check:c=>c.count('bread')===2&&c.f.game.drill.spent.bread===1&&c.f.game.pack[0].stun===1},
+ {name:'Open the dispensary jars for Eda',steps:['go:green','spin','go:market','buy:herb',start,
+   deeds('trust salvage rescuewood rescueore rescuecloth rescuewood back layout tile3 planbench useframe buildwood home use patterns pattern3 makeore home'),
+   run('look begin people allhold go7 guard guard guard guard guard go4 people person0 treatpack back treatpack spenddeedsJars')],
+   check:c=>!c.has('deedsJars')&&c.f.game.folk[0].hp===3&&!c.f.game.folk[0].down},
+ {name:'Open the dispensary jars for Eda',steps:['go:green','spin','go:market','buy:herb',start,
+   deeds('trust salvage rescuewood rescueore rescuecloth rescuewood back layout tile3 planbench useframe buildwood home use patterns pattern3 makeore home'),
+   run('look begin people allhold go7 guard guard guard guard guard go4 people person0 treatpack back treatpack spenddeedsJars')],
+   check:c=>!c.has('deedsJars')&&c.f.game.folk[0].hp===3&&!c.f.game.folk[0].down},
  {name:'A virtual rope and a rewind',steps:[exercises,run('edit cast1 gap0 cast4 tryown edges edge7 snare undo edges edge7 snare')],
    check:c=>c.has('rope')&&c.f.game.drill.spent.rope===1&&c.f.game.turn===1&&c.f.game.pack.length===2},
  {name:'Leaving practice never spends the night',steps:[exercises,run('trylamp guard'),'wait',run('fold look back')],

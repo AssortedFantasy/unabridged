@@ -1,17 +1,17 @@
 import {stroke} from './flight.mjs'
 // Find a simultaneous delivery from the public wind and two visible targets.
 // Keep actions real even when a larger world has advanced the random stream.
-function nextBag(c){
+function nextBag(c,letters=5){
   const {run,post}=c.f
   function path(r,i){
-    if(i===5)return []
+    if(i===5)return r.hits.filter(k=>'fghij'.includes(k)).length===letters?[]:undefined
     const [w,e,first,second]=post.line[i]
-    const g={w,e,marks:[{where:first},{where:second}]}
+    const g={w,e,marks:[{where:first,k:'abcde'[i]},{where:second,k:'fghij'[i]}]}
     for(const who of ['E','B'])for(const n of [1,-1,2,-2,0]){
       if(who==='B'&&!n)continue
       const x=stroke(r,g,who,n)
-      if(x.take.length!==2)continue
-      const suffix=path(x,i+1)
+      if(letters===5&&x.take.length!==2)continue
+      const suffix=path({...x,hits:r.hits.concat(x.take.map(t=>t.k))},i+1)
       if(suffix)return [(n?who+n:'G'),...suffix]
     }
   }
@@ -19,7 +19,7 @@ function nextBag(c){
   if(!route)throw Error('No perfect post round')
   return 'hostages:fly'+route[0]
 }
-const round=[...['round','dispatch'].map(x=>'hostages:'+x),...Array(5).fill(nextBag),'hostages:land']
+const round=[...['round','dispatch'].map(x=>'hostages:'+x),...Array(5).fill(c=>nextBag(c)),'hostages:land']
 const route=['go:green','go:market','go:pass','go:high','go:frost','go:hostagesPins']
 const act=s=>s.split(' ').map(k=>'hostages:'+k)
 const fair='join fair flyE1 flyB-1 flyE-1 flyB1 land'
@@ -37,13 +37,17 @@ const tea=(k,path)=>['gaol:cup'+k,...[...path].map(ch=>'gaol:link'+(ch==='h'?'h'
 const toTea='frost high pass ruin court gaolSteps gaolHouse gaolMosaic'.split(' ').map(p=>'go:'+p)
 const home=[...toTea.slice(0,-1)].reverse().concat('go:hostagesPins')
 const porcelain=[toTea,'gaol:porcelain',tea('red','NEEEsseseeeW'),tea('north','EeeeenneESSE'),home]
-const refuge=[quiet,toTea,'gaol:porcelain',tea('red','NEEEsseseeeW'),tea('dog','neeeseeWWssswww'),tea('rope','ESEEEENNwsswww'),
+const wards=[quiet,toTea,'gaol:porcelain',tea('red','NEEEsseseeeW'),tea('dog','neeeseeWWssswww'),tea('rope','ESEEEENNwsswww'),
   'gaol:hourdog','gaol:keepHour','gaol:hourrope','gaol:keepHour',tea('pall','SheeenneESSwwwwnnw'),'gaol:deedborough',home,
-  act('hostagesVale kids cups hostagesPins'),toTea.slice(0,-1),'gaol:wards','gaol:invite','gaol:listen','go:gaolSteps','go:court','go:ruin','go:pass','go:high','gaol:aunt',
+  act('hostagesVale kids cups hostagesPins')]
+const refuge=[wards,toTea.slice(0,-1),'gaol:wards','gaol:invite','gaol:listen','go:gaolSteps','go:court','go:ruin','go:pass','go:high','gaol:aunt',
   'go:pass','go:market','buy:rope','go:pass','go:ruin','go:court','go:gaolSteps','go:gaolHouse','gaol:kinRoad','gaol:teachpaper','gaol:teachboat','gaol:family','gaol:morning','gaol:tent']
 const breach=[route.slice(0,2),'buy:ink',route.slice(2),act(fair+' draw promiseE forge promiseB '+spindle+' '+lance+' oath'),plan('ll lv lv ll lv rr rv'),
   act('hostagesVale pension kids exchange prison sleep hostagesAloft sol captain postBcaptain hostagesVale postEqueen hostagesPins oathDay')]
 export const tests=[
+  {name:'an answer comes to the kitchen before the errand',steps:[wards,act('hostagesAloft prison pace sol pair postEcaller postBfarrier hostagesPins oathDay'),round,round,round,toTea.slice(0,-1),'gaol:wards','gaol:listen','gaol:reply','gaol:kinRoad','gaol:teachpost','gaol:teachclay','gaol:family','gaol:tent'],check:c=>c.done('gaol:kin')&&c.at==='high'&&c.done('hostages:kinMail')},
+  {name:'the free troop carries a third bag home',steps:[route.slice(0,2),'buy:iron',route.slice(2),quiet.slice(1),act('hostagesVale kids apprentice hostagesAloft prison shift sol runaways postEcaller postBcaptain hostagesPins oathDay round scout dispatch'),...Array(5).fill(c=>nextBag(c,3)),'hostages:land'],check:c=>c.has('ink',2)&&c.f.post.record<=8&&!c.f.post.scout},
+  {name:'the last visit after hearing every household',steps:[battle,settle,act('kids aunt prison pace hostagesAloft sol captain postBcaptain hostagesVale postEqueen hostagesAloft ferry hostagesPins visit')],check:c=>c.f.patch&&c.f.ferry==='spent'},
   {name:'break two promises, rescue the next heirs later',steps:[breach,act('germ'),winter,act('past lastWatch lastDance cancelWard queencourt winterGem')],check:c=>c.has('gem')&&c.f.final==='letters'&&c.f.children==='village'&&c.f.mother==='well'&&c.f.union==='home'&&c.f.winter.hours===0},
  {name:'one door into the foster home',steps:refuge,check:c=>c.done('gaol:kin')&&c.at==='high'&&c.done('hostages:wardsAtCups')},
  {name:'all ten letters on variable routes',steps:[school,round,round,round,round],check:c=>c.has('hostagesPost')&&c.f.post.record===10&&c.f.post.outcomes.length===3&&c.has('ink',8)},

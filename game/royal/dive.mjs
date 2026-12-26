@@ -31,7 +31,7 @@ const status=(d,i)=>houses[i]+' '+d.wing[i]+(d.plate[i]?' +'+d.plate[i]+' plate'
 const lost=d=>fields.filter(i=>!d.loose[i]||!d.wing[i])
 const namesOf=ids=>ids.map(i=>houses[i]).join(', ')||'none'
 function counts(d){
- return d.song+(d.song===1?' whistle · ':' whistles · ')+d.bread+(d.bread===1?' loaf':' loaves')+(d.chorus?' · chorus ready':'')+(d.gun?' · cannon ready':'')+(d.root?' · lightning ready':'')+(d.swing!=null?' · cradle pull '+d.swing:'')
+ return d.song+(d.song===1?' whistle · ':' whistles · ')+d.bread+(d.bread===1?' loaf':' loaves')+(d.chorus?' · chorus ready':'')+(d.gun?' · cannon ready':'')+(d.root?(d.drop===3?' · decoys ready':' · lightning ready'):'')+(d.swing!=null?' · cradle pull '+d.swing:'')
 }
 export function papers(f){
  const d=launch(f)
@@ -55,7 +55,7 @@ export function letters(c,add){
  if(!f.lesson)add('lesson','Practise signals with Dara',{group:'Rigging',hours:c.done('lists:sash')||c.rank('blade')>=3?1:4,hint:'An extra whistle. The Three-knot sash or Blade 3 saves three hours.'},()=>{
    f.lesson=true;c.xp('blade',1);c.log(c.done('lists:sash')?'“Well, if you’ve stood up to Bea this will hardly trouble you.” Dara unpicks a knot in her own sash and takes a tin whistle out.':'Dara counts the rhythm on your knuckles with the end of her scabbard. By the third pass her great bird is following the sound.')
  })
- if(!f.root&&c.items.kiteGlass)add('root','Load a Lightning root',{group:'Rigging',cost:{kiteGlass:1},hint:'From Six o’Clock Pier. Ignore one entire layer on each attempt.'},()=>{f.root=true;c.log('You smother the root in a glove and put it by the speaking tube.')})
+ if(!f.root&&c.items.kiteGlass)add('root','Load a Lightning root',{group:'Rigging',cost:{kiteGlass:1},hint:'Launch from Six o’Clock Pier. Enter a storm above height 6 or fire a bowl at Blush. Skip a layer on each attempt.'},()=>{f.root=true;c.log('You smother the root in a glove and put it by the speaking tube.')})
  add('dive','Tip the cage forward',{hint:'Begin the dive. Rehearse as often as you like before landing.'},()=>{
    f.dive=launch(f);f.stage=3;c.log('It takes a surprising effort to let go. Then your ribs float free of your belly. This is how the birds see the world.')
  })
@@ -103,14 +103,21 @@ export function fly(c,add){
  if(d.turn<sky.length){
    const move=(op,name)=>{
      const a=steer(d,op)
-     add(op,name,{group:'Take the layer',hint:summary(a)},()=>{f.dive=a;c.log(sky[d.turn][2])})
+     add(op,name,{group:'Take the layer',hint:summary(a)},()=>{
+       f.dive=a
+       if(op==='flash')c.log(d.drop===3?'Five painted swans go down ahead of you. For a moment even Edra is fooled. By the time she stops shouting, the flock has slipped through.':'Daylight comes out of the root in one piece. When you can see again the layer is already above you. Even the bells missed a beat.')
+       else {
+         if(op==='gun')c.log('Dara gives the range. All along the broad white wing the gun ports blink. The thorns come down in little pieces.')
+         c.log(sky[d.turn][2])
+       }
+     })
    }
    move('still','Hold course')
    move('left','Wheel left · send '+houses[d.lanes[0]]+' to far right')
    move('right','Wheel right · send '+houses[d.lanes[4]]+' to far left')
    for(let j=0;j<4;j++)move('pass'+j,'Cross '+houses[d.lanes[j]]+' and '+houses[d.lanes[j+1]])
    if(d.gun)move('gun','Hold and shoot out all thorns')
-   if(d.root)move('flash','Break the root · skip this layer')
+   if(d.root)move('flash',(d.drop===3?'Send the decoys ahead':'Break the root')+' · skip this layer')
  }else{
    const ruins=lost(d)
    add('land','Touch ground · '+(5-ruins.length)+' intact',{hint:'Final. Salvage wrecks on foot afterwards.'},()=>{
@@ -119,7 +126,7 @@ export function fly(c,add){
      if(!ruins.length&&d.drop<0){c.give('royalPlume');c.mark('whole','Landed the five palaces intact')}
      c.give('coin',2*(5-ruins.length)+1);c.xp('wild',3)
      c.move('royalPool')
-     c.log('The wall goes under you. Your feet discover weight. Mile after mile of white wing settles into heather.'+(ruins.length?' The broken palaces light flares, one by one. The birds will live.':d.drop>=0?' The flock settles safely. Somebody has already put a boat out for the missing cargo.':' There isn’t a drop of blood on the white feathers. Edra gives you the long pinion of the leader.')+'\n\nA woman in a plain grey dress comes hopping over a ditch towards you, carrying her shoes. It is the queen you buried this morning.')
+     c.log('The wall goes under you. Your feet discover weight. Mile after mile of white wing settles into heather.'+(ruins.length?' The broken palaces light flares, one by one. The birds will live.':d.drop>=0?' The flock settles safely. Somebody has already put a boat out for the missing cargo.':' There isn’t a drop of blood on the white feathers. Edra gives you the long pinion of the leader.')+'\n\nA woman in a plain grey dress comes hopping over a ditch towards you, carrying her shoes. It is the woman whose funeral bells you rang.')
    })
  }
  if(d.turn===sky.length){
@@ -149,7 +156,7 @@ export function fly(c,add){
    if(all)break
  }
  if(d.drop===-1)for(const [i,[what,hint]] of [
-   ['reliquary','Free all birds.'],['armoury','Add a plate to all birds.'],['carriage','Bring every grounded wing back to 2.'],['decoys','Ready a flash to skip a layer.'],['millstones','Gain three loaves.']
+   ['reliquary','Free all birds.'],['armoury','Add a plate to all birds.'],['carriage','Bring every grounded wing back to 2.'],['decoys','Ready a second flock to skip a layer.'],['millstones','Gain three loaves.']
  ].entries()){
    if((i===2&&!d.wing.includes(0))||(i===3&&d.root)||(i===0&&d.loose.every(Boolean)))continue
    add('drop'+i,'Drop the '+what,{group:'One emergency release',hours:0,hint:hint+' Lose the plume. Dredge the cargo later.'},()=>{

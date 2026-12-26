@@ -36,7 +36,7 @@ function newBoard(kind,extra,help){
 export function beginDance(c,kind){
  const f=c.f
  const extra=Number(Boolean(f.sleep||f.silent||f.reckoning||f.seat||c.done('royal:whole')))
- const help=f.drift?'Jill’s boots':f.deed?'Crook’s hinge':f.sea?'The piper’s turn':f.sleep?'Sleepwalking':'Noll’s ash trail'
+ const help=f.released?'The neighbours’ turn':f.deedKit?'Kit’s count':f.deedPol?'Polly’s mirror':f.drift?'Jill’s boots':f.deed?'Crook’s hinge':f.sea?'The piper’s turn':f.sleep?'Sleepwalking':'Noll’s ash trail'
  f.march=newBoard(kind,extra,help)
  c.log([
    'Their first three boots got away in the night. Sal shows you the marks on the moor. “The other three are on their feet. That’s the part that bothers me.”',
@@ -92,7 +92,8 @@ function finish(c,b){
    c.log('They come home in a little row. Between them they have brought an iron nail, a bundle of lime and a lock of black hair. Sal puts the hair to her nose. “I went to school with her.”')
  }else if(b.kind===1){
    f.thirteen=1;c.mark('thirteen','Unpinned the thirteen houses of Houndfell');c.xp('heart',3);c.give('hallHinge');c.give('coin',13)
-   c.log('A line of women shoulder to shoulder across the fell. Now they know how to take the weight, they do it by turns. Each one hands you a penny. The last gives you the hinge of her own front door.\n\n'+(f.reckoning?'Polly has taken down every name. They go in one after another to the little room where her father is on trial.':f.silent?'Crook puts the names in a fourth book. After every one he writes the same two words, At liberty.':f.deed?'At the gate the women turn to salute the man in the wall. He is weeping a little plaster.':f.sleep?'They stand a long time under the lit window at Hare’s End. A curtain flutters. Someone is watching them go.':f.ash?'They go round the burnt place in a big wide arc. There are enough of them to join hands clear round it now.':'Walking houses up on the skyline, dancing as if their feet would never get sore again.'))
+   c.log('A line of women shoulder to shoulder across the fell. Now they know how to take the weight, they do it by turns. Each one hands you a penny. The last gives you the hinge of her own front door.\n\n'+(f.reckoning?'Polly has taken down every name. They go in one after another to the little room where her father is on trial.':f.silent?'Crook puts the names in a fourth book. After every one he writes the same two words, At liberty.':f.deedKit?'Kit counts them in. Above the wedding gate thirteen little puffs of flour come out of a chimney.':f.deedPol?'Polly throws up a sash and calls down the steps in the voice of a tame rook.':f.deed?'At the gate the women turn to salute the man in the wall. He is weeping a little plaster.':f.sleep?'They stand a long time under the lit window at Hare’s End. A curtain flutters. Someone is watching them go.':f.ash?'They go round the burnt place in a big wide arc. There are enough of them to join hands clear round it now.':'Walking houses up on the skyline, dancing as if their feet would never get sore again.'))
+   if(f.deed||f.deedKit||f.deedPol||f.sleep)c.log('The last woman catches you up. “That other house of yours. Bring the hinge to the wedding gate. We can take a fourteenth.”')
  }else{
    f.roost=1;c.mark('roost','Caught the royal nursery on Button Hill');c.give('hallShell');c.xp('craft',3)
    c.log('The little black bills start breaking through at once. Edra stands in the middle of the hatch, knee deep in shell, saying the names of winds as fast as she can. She puts the first and largest piece in your hand. “Would you like to see the nests?”')

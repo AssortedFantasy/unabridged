@@ -38,7 +38,7 @@ To prevent every casualty for free, send the first weaver back, fight, send the 
 
 ### The three households
 
-The hospice lends a surgeon and the market lends a passenger crossing. Claim them before resolving the households. Each can be used once.
+The hospice lends a surgeon and the market lends a passenger crossing. Each can be used once. If the pilots live apart you can still claim an unused crossing at the market after resolving the households, up to the last visit.
 
 - In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Found a free house at Broken Cups or complete the great descent to offer a home there. Trust 2 each and friendship 3 let the heirs become apprentices.
 - In the prison, unpick the thread if necessary. The brass handle from the staircase or a Drawplate file saves one Latch backing. Teach the heart its own rhythm with the long call, a surgeon, the local hospice, the served years of the Hundredweight or Bennet’s brake.
@@ -70,9 +70,10 @@ The winds and mailboxes change between routes. Every stop can be served on the s
 
 - Deliver four of five seals for five coin. A rider costing one court backing can cover one missing seal for this assignment.
 - Deliver four of five ordinary letters for two ink.
+- If you smuggled Bay and Sol out and asked Bay to captain the free troop, one iron buys a rider who covers a missing **letter**. Only one rider can go on each assignment.
 - Personally serve all ten addresses for another three coin.
 
 Cover both services on each of the three opening calls to win the **Post horn of the two kingdoms**. The evening round is then available once each day, even if you missed the horn.
 
-If the children live at Broken Cups, visit them under the bridge. Completing three calls adds the post to their choices of apprenticeship. The horn pays for the road to their aunt. See [The Hundredweight](gaol.md) for the full route.
+If the children live at Broken Cups, deliver the private letters on the second call to send their aunt’s reply straight to the kitchen. Completing three calls adds the post to their choices of apprenticeship. The horn pays for the road to their aunt. See [The Hundredweight](gaol.md) for the full route.
 

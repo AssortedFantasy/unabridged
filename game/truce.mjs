@@ -7,7 +7,7 @@
 import {gate,camp,places,first,scores,paragraphs,port,town,envoy,flag,list} from './truce/dominions.mjs'
 import {papers,local,localScene} from './truce/envoys.mjs'
 import {congress,briefing} from './truce/tent.mjs'
-import {muster,ride,warScene} from './truce/ride.mjs'
+import {muster,ride,warScene,fieldScene,watch} from './truce/ride.mjs'
 import {destiny,settlement} from './truce/end.mjs'
 import {migration,aftermath,pack,civicScene,conference,sites,mapReport} from './truce/mothers.mjs'
 import {office,postPlace,officeScene,officeActions,stop,hubScene,hub} from './truce/posts.mjs'
@@ -37,7 +37,7 @@ export default {
     if(c.at===camp&&f.end)return f.landed?hubScene(c):civicScene(c)
     if(c.at===camp)return !f.met?'The printer wants someone who can draw a border.':f.victory?settlement(f):f.signed?warScene(f):briefing(f)
     const i=gate.indexOf(c.at)
-    if(i>=0)return f.met?paragraphs([!f.landed&&localScene(f,i),aftermath(c,i)]):'Take the white switch at the White Picket to speak for the towns.'
+    if(i>=0)return f.met?paragraphs([fieldScene(f,i),!f.landed&&localScene(f,i),aftermath(c,i)]):'Take the white switch at the White Picket to speak for the towns.'
   },
   actions(c,add){
     const f=c.f
@@ -52,6 +52,7 @@ export default {
     if(c.at===camp)return (f.victory?destiny:f.signed?ride:congress)(c,add)
     const i=gate.indexOf(c.at)
     if(f.met&&i>=0){
+      watch(c,add,i)
       if(!f.landed)local(c,add,i)
       if(f.end)pack(c,add,i)
     }

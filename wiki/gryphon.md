@@ -14,7 +14,7 @@ Bend or land on a star and win to earn three coin. Replay victories at the mews 
 
 ### The white rookery
 
-After the red ribbon, investigate the fallen nest. Give the cub a name. It starts at C1, marked Y. Call it to follow and it takes the square you leave on **every** leap until told to stay. Landing on it always swaps places. The cub can hold a gate, so three gates need all three gryphons. Change tricks in the rookery or leave the cub there to fly the original pair on ordinary sorties.
+After the red ribbon, investigate the fallen nest. Give the cub a name. It starts at C1, marked Y. Call it to follow and it takes the square you leave on **every** leap until told to stay. Landing on it always swaps places. Any gryphon can hold any gate. A check means it’s held. The leap preview shows when you take or leave a gate. Hold all three at once to win the rookery. Change tricks in the rookery or leave the cub there to fly the original pair on ordinary sorties.
 
 ## Connections
 

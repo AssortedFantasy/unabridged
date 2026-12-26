@@ -26,6 +26,8 @@ Two votes secure a personal acquittal worth 12 coin. All three votes and two con
 
 Settlement pays 4 coin on a paid brief and is final. Convictions can be appealed from the docket. Filing takes eight hours. If you put that appeal aside, the conviction stands and you can resume without paying that time again. If you still lack two votes when all three claims close or your turns run out, spend one ink and 12 hours to request a new panel instead. You keep your evidence. Any secrets already disclosed stay public.
 
+On a split conviction the lone judge who voted for you writes a **dissent**. At the opening of the appeal you can skip the objection and start with that judge at 4 and the others at 0. This keeps all your previous stipulations closed without scoring them again. Choose a normal opening to question those claims afresh.
+
 ### Professional moves
 
 Once per hearing prepare a free two-point argument for one judge. Use lore plus focus 5 for Eel, craft plus focus 4 or an equipped measuring glass for Spoon, or heart plus speech 4 for Kit. Guile plus stealth 4 or a speaking likeness also gives you one free press. Order the glass and a speech-boosting gown while between cases.
@@ -75,7 +77,7 @@ After four watches, pay claims out of four shares plus one for every two safe wa
 
 In [A Crown in the Yearwood](crown.md), the royal family can send envoys after the will is opened. They enable local ballots and compensation. A royal succession lets you reverse the bidding desks. Four royal charters open all the polls. After passing a statute, enact it at the Hall of Boughs to change how the crown passes.
 
-In [The court of small forfeits](heist.md), return a stolen part or force an inquiry to call a witness in The queen’s left hand. Three acquittals earn Counsel’s black silk, a free point during cross-examination while turns remain. The silk can also free arrested operatives in [A Common Air](spy.md).
+In [The court of small forfeits](heist.md), return a stolen part or force an inquiry to call a witness in The queen’s left hand. Three acquittals earn Counsel’s black silk. Once per hearing you can add a point to one judge even after the last turn. The silk can also free arrested operatives in [A Common Air](spy.md).
 
 ## Spoilers
 

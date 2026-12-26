@@ -1,4 +1,4 @@
-import {fight,watch,campaign,warPreview} from './war.mjs'
+import {fight,watch,campaign,warPreview,gateOrders,riders} from './war.mjs'
 import {lands,goods,gifts,idName,person,adult,living,kinAt,ruler,reign,describe,addGoods,spend,status,free,summary,quiet,sub,back,grant,treasury} from './common.mjs'
 import {skills,years,succession} from './house.mjs'
 
@@ -48,7 +48,7 @@ export function guard(f,i){
 export function warning(f){
   const h=hunt[f.turn]
   if(f.war.stage===2)return campaign(f)
-  return !h?'The white riders are gone. The years are yours to give.':
+  return !h?(f.fiefs.some(d=>d.taken)?'The Hunt has stopped. Its garrisons still hold land. Visit to reclaim it.':'The white riders are gone. The years are yours to give.'):
     f.turn===0?'First council · no battle. Thereafter the Hunt strikes the free fief with fewest years after tribute.':
     'Council '+(f.turn+1)+'/8 · '+h[0]+' '+h[1]+'. They strike the youngest free fief after tribute. Ties start at '+lands[f.turn%4]+' and go down the roll.'
 }
@@ -128,22 +128,25 @@ export function planScene(f){
   return ['Preview · '+p.notes.slice(0,2).join(' / '),changes.join('\n'),p.battle,warPreview(f,next), 'After the council · '+treasury(next)+' · '+next.orders+' orders'].filter(Boolean).join('\n\n')
 }
 export function resolve(c){
-  const f=c.f,rev=f.reigns,p=forecast(f)
+  const f=c.f,rev=f.reigns,p=forecast(f),gate=riders(f)
   Object.assign(f,p.f)
   c.log(['Council '+f.turn+' · '+p.notes.slice(0,2).join(' / '),...p.report,p.story,p.battle,p.notes[2]].filter(Boolean).join('\n\n'))
   if(f.war.stage===3&&!f.war.rewarded){watch(c);f.war.rewarded=true}
+  if(gate>=0)grant(c,'sortie','Turned the White Hunt on the eater of the sun')
   if(f.reigns>rev)grant(c,'succession','Set the next sovereign on the throne of the Yearwood')
   if(f.turn===1)grant(c,'years','Dealt twelve years between the four fiefs')
   if(f.wins>=4)grant(c,'horns','Won four fields against the White Hunt','crownHorn')
   if(f.turn===8){
     grant(c,'winter','Lived through the eight councils of the White Hunt')
-    c.log('All over the kingdom the horses put their heads down and begin to crop the grass. Only the little wicket in the trunk of the tree remains white.\n\nA man comes through, thin and old, a ring loose on his hand. “My name is Oren,” he says. “I came down for a ladder.”\n\nBeyond the wicket lies the kingdom that grew up in the years you passed over. Speak to Oren at the high table.')
+    const held=f.fiefs.filter(d=>d.taken).length
+    const home=held===4?'He tries each of the four windows. At every one a horse puts its head in to have its nose rubbed. “I seem to have brought the whole stable home.”':held?'He whistles. Somewhere out in the kingdom a horse answers. “They’ll go on holding the roads till someone comes to turn them out.”':''
+    c.log(['All over the kingdom the horses put their heads down and begin to crop the grass. Only the little wicket in the trunk of the tree remains white.','A man comes through, thin and old, a ring loose on his hand. “My name is Oren,” he says. “I came down for a ladder.”',home,'Beyond the wicket lies the kingdom that grew up in the years you passed over. Speak to Oren at the high table.'].filter(Boolean).join('\n\n'))
   }
 }
 export function calendar(c,add){
   const f=c.f
   back(c,add,'back','Cancel the division')
-  if(f.plan.length)sub(add,'undo','Take back six years','No time has passed.',()=>{f.plan.pop();c.log('The branch springs back.')})
+  if(f.plan.length)sub(add,'undo','Take back six years','No time has passed.',()=>{f.plan.pop();f.war.gate=-1;c.log('The branch springs back.')})
   if(f.plan.length<2){
     const now=f.plan.length?forecast(f).f:f
     for(let i=0;i<4;i++){
@@ -157,6 +160,7 @@ export function calendar(c,add){
     return
   }
   const p=forecast(f)
+  gateOrders(c,add,planScene)
   if(f.turn>0&&f.turn<8){
     for(const [id,label,hint] of [
       ['ride','Send the cavalry','Pay a knight per missing guard and one grain per pair, rounded up.'],

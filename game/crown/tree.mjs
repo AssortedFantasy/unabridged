@@ -99,7 +99,7 @@ function climbing(c,add,t){
   for(const help of [false,true])for(let j=0;j<2;j++)if(t.pos[j]<4&&(!help||left(t)<allowance(f))){
     const a=attempt(f,t,j,help)
     sub(add,(help?'lift':'step')+j,a.label,a.hint,()=>{
-      const shift=j?-a.delta:a.delta
+      const shift=help?0:j?-a.delta:a.delta
       t.pos[j]++;t.shift+=shift
       t.history.push({j,help,shift,echo:near(t)})
       c.log(a.prose+'\n\n'+teamlabel(f,t)+(near(t)?'\n\n'+echo(t):''))

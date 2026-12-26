@@ -33,6 +33,8 @@ Gain two lengths in the band, three if straight. A hard release gives back one o
 
 ## Connections
 
+If [survival](march.md) is on, carry a felt bedroll to sleep in shifts through boatbuilding and both crossings. Take trail rations and a full double flask. At sea, **Road pack → Water and flasks** can refill every spare measure for a day of the boat’s water. You can do it without letting go of the line. If you collapse at sea the rescuers leave your boat behind. Rebuild on Black Shale.
+
 Bring experience from [the Orr](angle.md). A long ring recovery helps you adapt the warp, paired clocks improve your listening and four ribbons or a full folio add grip. The field glasses and carrier’s experience from [Cross Sticks](ranch.md) help with the oblique glass and belt. A fresh boat needs none of them.
 
 ## Spoilers

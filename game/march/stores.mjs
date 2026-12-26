@@ -33,7 +33,7 @@ const stores={
   Board:['Split plank','Straight timber cut to the length of a short bridge.','timber wood material',4],
   Throw:['Throw line','A smooth throwing weight bound in plaited cord. Useful at a river or a snow break.','rope tool',6],
   Trap:['Spring loop','A coil of cord with a little bronze trigger. Set at an outdoor camp.','tool',5],
-  Blanket:['Felt bedroll','Tightly rolled, dry in the centre even after a day of rain. Improves outdoor sleep when carried.','bedding cloth wool',8],
+  Blanket:['Felt bedroll','Improves outdoor sleep. On actions of 24 hours or more, take four hours of sleep after every eight awake. Pack water and rations.','bedding cloth wool',8],
   Flask:['Double flask','Two extra measures of water while carried.','tool',7],
   Pot:['Black kettle','Cook one-pot meals, melt snow and brew hot drinks.','tool iron metal',7],
   Sheet:['Pitch cloth','Go straight to a storm tent with one of these, wood and a cord.','cloth canvas waterproof',8],

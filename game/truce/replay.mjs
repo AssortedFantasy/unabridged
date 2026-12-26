@@ -3,6 +3,9 @@ const start=run('@green @vine @steppe @truceCamp begin')
 const standard=run('rights pass0 pass1 pass2 table staff marshal1 table vote seal muster')
 const tour=run('@truceBit promise parade walk cross @truceBit @truceComb balloon heat vent float vent heat dock @truceBanner dance lake sister0 sister1 sister2 bride2 dowry0 wedding @truceBanner @truceCamp')
 const full=run('march00 march21 meet march10 march21 meet march10 march01 meet march00 march11 meet march00 march21 meet march20 march11 meet')
+// Comb's guard supplies Bit's fourth point. The towns supply each other's
+// second vote at the Sorrel Sea. Without either intervention the move fails.
+const watch=run('meet meet meet @truceBit watch1 @truceCamp retry march21 meet march10 march21 meet march10 march01 meet march00 march11 train reserve0 meet march00 march21 meet march20 march11 meet wild cradle choose0 set0 choose1 set0 choose2 set3 choose4 set3 choose3 set1 choose5 set1 ratify depart')
 const depart=run('cradle choose0 set3 choose4 set3 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 patron0 writ0x0 houses ratify depart')
 const houses=run('@steppe office open3 repair5 open5 outside @sun office open1 open2 outside @coast @quay @market @pass @mine @under office repair0 open0 repair4 open4 home')
 const post=run('foal start0 on5 on3 fly3 on0 on4 fly2 on1 on2 fly3 fly0')
@@ -15,6 +18,8 @@ const golden=run('march20 march11 meet march10 march00 march21 meet march10 marc
 const partition=run('rights pass0 pass1 pass2 table vote seal muster shelter1 convoy0 march21 meet convoy1 march00 march21 meet convoy2 march01 march21 meet march20 march01 meet convoy3 march00 march20 meet convoy4 march20 march01 train reserve1 meet wild')
 const rye=run('cradle choose0 set4 choose4 set4 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 houses ratify depart @steppe')
 export const tests=[
+  {name:'A watch kept through the rout',steps:[start,standard,watch],check:c=>c.f.held===8&&c.f.hits[0]===1&&c.f.agreed.join()==='0,1,2,5'},
+  {name:'Reopening releases the watch',steps:[start,standard,run('meet @truceBit watch1 @truceCamp meet meet amend')],check:c=>!c.f.watch.length&&!c.f.signed},
   {name:'private working copy',steps:[start,run('rights pass0 table pin staff marshal1 table recall vote')],check:c=>c.f.d.marshal===-1&&c.f.d.pass[0]&&!c.f.pin},
   {name:'The long road of Kite',steps:[start,partition,depart,'truce:archive'],check:c=>c.done('truce:perfect')&&c.done('truce:asylum')&&c.has('truceBannerCloth')},
   {name:'A free ring',steps:[start,tour,supper,federal,standard,chorus],check:c=>c.done('truce:perfect')&&c.done('truce:free')&&c.done('truce:aunt')},

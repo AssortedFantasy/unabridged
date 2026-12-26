@@ -23,6 +23,39 @@ const names=[
   ['Tarn & Heriot','I’ve still got all your letters in order. I read them again last night.'],
   ['The Queen’s Shoes','I have a contract in my pocket signed by a dead man. Which particular part of that don’t you understand?']
 ]
+// A household released before collection can volunteer one shift against
+// the player's own attachment. The copy retained by the clerk is worthless.
+const atBoats=[
+  'The eldest Rusk boy is here. His father has left a space beside his name for yours.',
+  'The woman from the Red Bed sleeps the whole way across in the bottom of a punt. “Dry,” she says, waking up. “Lovely.”',
+  'Tessa brings the cart. There are two broad straps where the horse ought to be. She hands you one.',
+  'Berl works with the ends of two tiny white socks sticking out of a breast pocket.',
+  'Lamb brings another man. “Mora?” you ask. “If it was Mora I’d be doing this on my own.”',
+  'Both Edas turn up. They sit either side of the hatch with their good legs hanging into it and pass the little sacks between them.',
+  'One Reed brother signs in. At noon he goes behind the shed and comes back in a clean shirt.',
+  'They have brought the shop scales. By the second load the foreman has given back three pennies he was keeping for himself.',
+  'Jory greases the runners. The first carcass slips into the river. The next six go up the plank like dancers.',
+  'The schoolmistress makes you read the weight aloud. “Again. Include the fraction. Thank you.”',
+  'Six hands, just as advertised. One of them has a wedding ring sewn to the cuff for safekeeping.',
+  'Pearl works the winch. Between loads she points out a boy on a little tug. He waves both arms like a man flagging down a train.',
+  'Ada draws a line on the doorpost of the meat shed. “The littlest one is up to here.”',
+  'Hare has brought a mill hook with a wooden grip worn right through to the iron. At the end of the shift your fingers fit it.',
+  'Tarn and Heriot bring your letter. You need it. The clerk has already charged their work to the wrong account.',
+  'The shoemaker is wearing a pair of boots that come well over the knee. Tiny gold crowns show on the soles when he kneels.'
+]
+export function hands(c,add){
+  const f=c.f
+  for(const [i,h] of (f.hands||[]).entries()){
+    const credit=Math.min(h.share,f.arrears)
+    add('shift'+i,'Work alongside '+names[h.who][0]+' · '+credit+' off the debt',{group:'Meat boats',hours:6,hint:'One shift together. All wages go to arrears. Any unused offer lapses. The default stays on file.'},()=>{
+      f.hands.splice(i,1)
+      f.paid+=credit;f.arrears-=credit
+      c.log(atBoats[h.who])
+      say(c,'The foreman puts a thumbprint beside yours. '+credit+' paid in work. '+f.arrears+' still due.')
+      c.mark('hands','Worked off a debt with someone you let off theirs')
+    })
+  }
+}
 const lots=[
   ['Kitchen chairs',9],['Seasonal lease',21],['Half a marriage portion',13],['A wagonload of tools',16],
   ['Night shop',30],['Old cutting room',22],['Shop and two rooms',26],['Family stock',17]
@@ -72,7 +105,8 @@ export function bankText(c){
   const f=c.f
   const open=3-f.bought
   const n=c.job==='glass'?open+3:open
-  return 'Buy the claim, collect at maturity or call it early. The seller gains half a rise in the quoted good, a user gains on a fall. Rent takes 4 each bell. Every debtor can disappear if short.\n\n'+
+  return 'Buy the claim, collect at maturity or call it early. The seller gains half a rise in the quoted good, a user gains on a fall. Households spend 4 each bell. Every debtor can disappear if short.\n\n'+
+    (f.hands?.length?'Promised work if your wages are attached · '+f.hands.map(h=>names[h.who][0]+' ('+h.share+')').join(', ')+'.\n\n':'')+
     f.ask.slice(0,n).map((d,i)=>join([i<open?'Ask '+listing(c,d):'Coming up',info(c,d)])).join('\n\n')+
     '\n\nThe next three lots come up at the bell. Earlier creditors get paid first. Repeated seizures depress auction prices in the same district. Heart and standing cut the dealer’s spread.'
 }
@@ -136,6 +170,16 @@ export function claim(c,add){
   if(!d)return
   const {k,p}=contracts[d.i],charge=c.job==='oath'?0:2
   if(!d.stopped){
+    if(!d.paid&&!d.surety&&!d.carried){
+      const share=Math.min(d.principal,6+d.income*2)
+      const promised=f.hands||[]
+      add('forgive','Tear up both copies',{group,hours:0,disabled:promised.some(h=>h.who===d.who)?'Already promised a shift':promised.length>=3?'Three households already signed on':'',
+        hint:'Forgive all '+d.principal+'. No payment or title. If your own wages come under attachment, this household can work one shift with you for up to '+share+' off your debt.'},()=>{
+        f.hands=[...promised,{who:d.who,share}]
+        forget(c,d)
+        say(c,name(d)+' · released. “Can I have the bits?” They put the pieces in an envelope. On the flap they write the name of a foreman down at the meat boats.')
+      })
+    }
     add('demand','Demand payment now · '+charge,{hours:0,group,disabled:f.cash<charge?'Need a clerk’s fee':'',hint:'Seize if short. A guarantor settles the shortfall instead.'},()=>{
       f.cash-=charge; d.carried+=charge
       c.log('“I know what I said about the date. I have the paper here and I’m reading you the other side.”')

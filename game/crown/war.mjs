@@ -66,7 +66,7 @@ export const warItems={
   crownSun:{name:'Dawn in a pocket',slot:'back',tags:'cloth',traits:{fire:3,warmth:3},value:28,desc:'The admiral’s own coat. Even in winter you can dry a sheet of paper against the lining.'},
   crownFang:{name:'Tooth of the sun eater',slot:'hand',traits:{blade:2,fire:2},tags:'bone weapon',value:38,desc:'From time to time you have to turn it away from the sun. It will try to bite.'}
 }
-export function warInit(){return {stage:0,day:0,hp:34,picked:-1,relief:[],houses:courts.map(z=>({
+export function warInit(){return {stage:0,day:0,hp:34,picked:-1,gate:-1,relief:[],houses:courts.map(z=>({
   id:0,age:z.age,wed:false,keep:6,wall:0,acts:[0,0,0],aid:0,answer:''
 }))}}
 const mission=(h,i)=>i===0?h.acts[0]>=2:i===1?h.acts[2]>=2:h.acts[1]>=3
@@ -74,15 +74,39 @@ const intact=h=>h.keep>0
 const alive=(f,h)=>h.id&&h.age<70&&adult(person(f,h.id))
 const kin=(f,h)=>idName(f,h.id)
 const pulse=f=>f.war.stage===2
+// The occupation outlives Oren's return. At six years the garrison can
+// cross to the other calendar. Recheck on confirmation after visits abroad.
+const canRide=(f,i)=>f.fiefs[i]?.taken&&f.plan.filter(j=>j===i).length===1
+export const riders=f=>pulse(f)&&f.orders&&canRide(f,f.war.gate)?f.war.gate:-1
+const traces=[
+  'Every stalk of corn turns to point at the dragon. The riders pour out along the furrows. In the field behind them a girl gets the edge of her saw through the first ear.',
+  'The bridge gives a terrific kick and throws the whole white company up into the air. The last horse goes over backwards, its rider still blowing his horn.',
+  'A seal in a coat of mail goes down with the anchor chain between her teeth. When she comes up the white fleet has sailed clean out of the water.',
+  'The little angels come to life. In a long line they go down the lane opening the stable doors. The first stamp of a hoof shakes the frost off the trees.'
+]
+export function gateOrders(c,add,preview){
+  const f=c.f
+  if(!pulse(f))return
+  for(const i of new Set(f.plan))if(canRide(f,i)){
+    const called=riders(f)===i
+    sub(add,'gate'+i,(called?'Shut the gate of ':'Turn the Hunt at ')+lands[i],
+      called?'Cancel the sortie.':'Keep one order for the sortie. Lift this occupation and deal 6 damage. Every keep faces 2 extra attack if the wyrm lives. One gate per battle.',()=>{
+        f.war.gate=called?-1:i;c.log(preview(f))
+      },'The white riders',orders(f))
+  }
+}
 export function campaign(f){
   const w=f.war
   if(!pulse(f))return ''
-  return 'Sun eater '+w.hp+'/34 · day '+(w.day+1)+'/5 · incoming '+strike[w.day].join(' / ')+'. '+w.houses.map((h,i)=>courts[i].name+' '+h.keep+'/6'+(alive(f,h)?' with '+kin(f,h)+' in '+lands[person(f,h.id).land]:'')).join(' · ')
+  return 'Sun eater '+w.hp+'/34 · day '+(w.day+1)+'/5 · incoming '+strike[w.day].join(' / ')+'. '+w.houses.map((h,i)=>courts[i].name+' '+h.keep+'/6'+(alive(f,h)?' with '+kin(f,h)+' in '+lands[person(f,h.id).land]:'')).join(' · ')+
+    (f.fiefs.some(d=>d.taken)?'\nGive an occupied fief exactly six years to turn its riders on the dragon in the preview. Keep one order.':'')
 }
 const roll=(f,i)=>{
-  const h=f.war.houses[i],z=courts[i]
+  const h=f.war.houses[i],z=courts[i],p=person(f,h.id)
+  const bond=!p?'':!alive(f,h)?(f.war.stage<2?'offer lapsed':h.wed?'marriage ended':'oath ended'):
+    f.war.stage<2?(h.wed?'betrothed':'oath proposed'):(h.wed?'married':'sworn')
   return z.realm+(h.answer?' · settled':'')+' · '+h.keep+'/6 · wall '+h.wall+(h.aid?' · aid '+h.aid:'')+
-  (h.id?'\n'+z.name+' '+h.age+' & '+kin(f,h)+' '+person(f,h.id).age+' · '+(f.war.stage<2?(h.wed?'betrothed':'oath proposed'):(h.wed?'married':'sworn'))+' · '+lands[person(f,h.id).land]+
+  (p?'\n'+z.name+' '+(h.age>=70?'†':h.age)+' & '+p.name+' '+(p.age>=70?'†':p.age)+' · '+bond+' · '+lands[p.land]+
    '\nRides '+h.acts[0]+' · stands '+h.acts[1]+' · walls '+h.acts[2]+' · '+(mission(h,i)?'promise kept':z.vow):' · defends alone')
 }
 export function embassyText(f){
@@ -98,7 +122,12 @@ export function embassyText(f){
 export function fight(f,old,report){
   if(!pulse(f))return
   const w=f.war,damage=[],cover=[],heal=[0,0,0],reports=[]
-  const prior=w.hp,retaliate=strike[w.day]
+  const prior=w.hp,retaliate=strike[w.day],gate=riders(f)
+  if(gate>=0){
+    spend(f)
+    f.fiefs[gate].taken=false
+    reports.push(traces[gate]+' The Hunt leaves '+lands[gate]+'.')
+  }
   for(const [i,h] of w.houses.entries()){
     const prev=old.war.houses[i],z=courts[i]
     damage[i]=0;cover[i]=h.wall+h.aid
@@ -122,13 +151,17 @@ export function fight(f,old,report){
       for(let j=0;j<3;j++)if(j!==i)heal[j]+=2
       reports.push(p.name+' builds. '+z.forge)
     }
-    if(h.age>=70)reports.push(z.name+' dies on the last night of the watch. '+z.farewell)
+    if(h.age>=70){
+      if(h.wed){p.widowed=z.name;delete p.consort}
+      reports.push(z.name+' dies on the last night of the watch. '+z.farewell)
+    }
     if(p.age>=70&&h.age<70)reports.push(z.name+' comes to the funeral. '+z.farewell)
   }
-  w.hp=Math.max(0,w.hp-damage.reduce((a,b)=>a+b,0))
+  w.hp=Math.max(0,w.hp-damage.reduce((a,b)=>a+b,0)-(gate>=0?6:0))
+  if(gate>=0&&w.hp)reports.push('The dragon comes down after the white horses. Every keep takes two more points of attack.')
   const results=[]
   for(const [i,h] of w.houses.entries())if(intact(h)){
-    const hit=w.hp?Math.max(0,retaliate[i]-cover[i]):0
+    const hit=w.hp?Math.max(0,retaliate[i]+(gate>=0?2:0)-cover[i]):0
     h.keep=Math.max(0,Math.min(6,h.keep+heal[i])-hit)
     if(!intact(h))reports.push(courts[i].lost)
     results.push(courts[i].realm+' '+h.keep+'/6'+(h.id?' · '+courts[i].name+' '+h.age:''))
@@ -145,6 +178,7 @@ export function warPreview(f,next){
   if(!pulse(f))return ''
   const w=next.war
   const notes=['Sun eater '+f.war.hp+' → '+w.hp+(w.stage===3?' · final battle':'')]
+  if(riders(f)>=0)notes.push(lands[riders(f)]+' · the Hunt leaves and deals 6'+(w.hp?' · +2 attack on every keep':''))
   for(const [i,h] of w.houses.entries()){
     const prev=f.war.houses[i]
     if(!intact(prev))continue
@@ -182,13 +216,13 @@ function bridal(c,add){
   for(const [i,h] of w.houses.entries()){
     const z=courts[i]
     sub(add,'offer'+i,h.id?'Withdraw the offer to '+z.name:'Receive '+z.name+' · '+z.realm,h.id?'Clear this match before the campaign.':z.portrait,()=>{
-      if(h.id){h.id=0;h.wed=false;c.log('The two part on good terms.')}
+      if(h.id){c.log(alive(f,h)?'The two part on good terms.':z.name+' folds the letter twice and lays it on the tomb.');h.id=0;h.wed=false}
       else{w.picked=i;c.log(z.invite)}
     },'Embassies')
   }
   const signed=w.houses.filter(h=>h.id)
   add('warhorn','Blow the horn of daybreak',{group:'Commit the alliances',disabled:!signed.length?'Arrange at least one alliance.':signed.some(h=>!alive(f,h))?'A partner has died. Withdraw that offer.':'',
-    hint:'Finalise the matches. The next five divisions advance the war. Save the sun by dealing 34 damage. Aid threatened allies from here.'
+    hint:'Finalise the matches. The next five divisions advance the war. Save the sun by dealing 34 damage.'+(signed.length===1?' One pair alone can deal at most 25.':'')+(f.fiefs.some(d=>d.taken)?' Occupying riders can fight for you.':'')
   },()=>{
     w.stage=2
     const lines=[]

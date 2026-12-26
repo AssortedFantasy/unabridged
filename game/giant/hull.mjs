@@ -24,12 +24,12 @@ export function shore(c,add){
     c.log(f.wrecks?'You set the boards on the old marks that remain on the shale. It’s strange putting the very same hole in a new piece of wood. You shift your weight and put it in a different place.':'You haul up enough wood in a day and a night of working by the tide. It takes a long time to sort it. Some of it comes from the same boat. When you start finding pieces that go together you keep two from the bow and throw the rest back.\n\nYou step the mast off centre so that the longest thing in the boat on the way back will have room to lie straight. On the morning of the tenth day you take a hammer and knock out the second seat.')
   })
   if(f.ready){
-    add('launch','Push off for the hollow latitude',{hours:144,hint:'Six days to the north spring. Sail alone. '+(12+8*Number(known(c,'water'))+f.prep)+' days of water on arrival. Risk the boat, your gear on it and your life.'},()=>{
+    const launch=add('launch','Push off for the hollow latitude',{hours:144,hint:'Sail alone to the north spring. '+(12+8*Number(known(c,'water'))+f.prep)+' days of water on arrival. Risk the boat, your gear on it and your life.'},()=>{
       const hull=10+4*Number(known(c,'stay'))+Number(c.job==='join')
       const days=12+8*Number(known(c,'water'))+f.prep
       f.trips++;f.tab='';f.prep=0
       const extra=c.done('angle:champion')||c.done('angle:folio')
-      f.boat={i:0,fit:[...f.fit],hull,max:hull,water:c.hour+144+days*24,bait:[2,2,2],mark:2,lure:0,fix:0,patch:2,
+      f.boat={i:0,fit:[...f.fit],hull,max:hull,water:c.hour+launch.hours+days*24,bait:[2,2,2],mark:2,lure:0,fix:0,patch:2,
         rested:false,grip:10+Number(c.past==='siege')+Number(extra)+2*Number(c.trait('might')>=3)+6*Number(known(c,'strap'))}
       c.move(sea)
       c.log(crossing(c)+(extra?'\n\nA little callus left by your years on the Orr rests in exactly the right place on the hand line.':''))
@@ -39,10 +39,10 @@ export function shore(c,add){
       f.prep=4;c.log('You wash the salt out of the flesh, then dry it again in the sun, in strips like shoelaces. You can chew them without getting thirsty.')
     })
   }
-  add('next','Let a season pass on the slip',{hours:336,hint:'Fourteen days. Mend the boat in place. Time passes throughout the world.'},()=>{
+  add('next','Let a season pass on the slip',{scheduled:true,hours:336,hint:'Fourteen days. Mend the boat in place. Time passes throughout the world.'},()=>{
     c.log('Grease in the runners. Every evening you fetch up the same stone from the tide line and sit with your back against it, looking out.')
   })
-  if(f.trips)add('long','Work through a full year',{hours:1344,hint:'56 days pass everywhere. Rebuild a lost boat, refit any lost fittings and lay in four days of extra stores.'},()=>{
+  if(f.trips)add('long','Work through a full year',{scheduled:true,hours:1344,hint:'56 days pass everywhere. Rebuild a lost boat, refit any lost fittings and lay in four days of extra stores.'},()=>{
     f.prep=4;f.ready=true
     if(f.lostKit){f.fit=[...new Set([...f.fit,...f.lostKit])].slice(0,3);f.made=[...new Set([...f.made,...f.lostKit])];delete f.lostKit}
     c.log('The blade goes in at the end of the old cut. You pare back just as far as the split and plug it again with a piece of white wood. In the course of the winter it takes the colour of the rest of the boat.\n\nWhen it is done you count up the days and find one missing. You give it to the sea and start again.')
@@ -86,7 +86,7 @@ export function loss(c,why,damage=0){
   if(b.hull<=0)wreck(c)
 }
 
-export function wreck(c,thirst=false){
+export function wreck(c,thirst=false,rescue=false){
   const f=c.f,b=f.boat
   if(!b)return
   // Rebuilding a bare hull (or losing it too) does not erase the patterns
@@ -95,6 +95,13 @@ export function wreck(c,thirst=false){
   if(f.fight||f.landing){f.cut++;f.clefts=Math.min(3,f.clefts+1)}
   f.made=f.made.filter(k=>!b.fit.includes(k));f.fit=[];f.prep=0
   f.boat=null;f.fight=null;f.take=null;f.landing=null;f.tab=''
+  // A later after-hook can fell us at sea. The engine has already
+  // recovered the player at the inn. Lose the boat exactly once.
+  if(rescue){
+    setLog(c,'Picked up at sea. Boat lost.')
+    c.log('There is a strip of paper pinned to your shirt. PICKED UP CLINGING TO AN OAR. Below it, in another hand, PLEASE SEND THE OAR BACK. The hull and its fittings are gone.')
+    return
+  }
   c.move(home)
   setLog(c,thirst?'Dry. Boat lost.':'Open seam. Boat lost.')
   c.log((thirst?'A little wedge of hard flesh under your tongue. You try to swallow it and it is still there. The wide end of the water keg breaks out when you lift it. You hear the last of the water running into a crack.':'A white line suddenly appears between two of the planks. You put your hand over it. The fingers go through. The water behind your knees is so cold that you stop breathing.')+'\n\n'+(f.wrecks===1?'What you remember of the way back is a board pushing up under your cheek and being sick on the same board. The second thing you find on the shale is a strip of skin an inch wide that has come off your hand. The first is your knife.':'When you wake there is sand under your eyelids. Your shoulders both slip a little as you haul yourself up the beach.')+' The hull and its fittings are gone.')
@@ -102,12 +109,13 @@ export function wreck(c,thirst=false){
 }
 export function outbound(c,add){
   const f=c.f,b=f.boat
-  add('shore','Make for the shale',{hours:96,group:'Off station',hint:'Four days back. '+(b.water<c.hour+96?'Run dry on the way. Risk 8 health.':'The boat and fittings come home.')},()=>{
+  const back=add('shore','Make for the shale',{hours:96,group:'Off station',hint:'The boat and fittings come home.'},()=>{
     f.returned++;c.move(home);f.tab='';f.boat=null
     setLog(c,'Turned back with '+b.hull+' hull.')
-    if(b.water<c.hour+96)c.hurt(8)
-    c.log((b.water<c.hour+96?'The last day with a dry mouth the size of a fist. ':'')+(f.sets?'You walk badly on the first day home. The hands are the worst because they keep opening out all the way. You curl them hard round the thole pins to go to sleep.':'At first you take the land to be a piece of dirt in your eye. Then it separates into two hills. At high water you can bring the boat right up beside the stumps.'))
+    if(b.water<c.hour+back.hours)c.hurt(8)
+    c.log((b.water<c.hour+back.hours?'The last day with a dry mouth the size of a fist. ':'')+(f.sets?'You walk badly on the first day home. The hands are the worst because they keep opening out all the way. You curl them hard round the thole pins to go to sleep.':'At first you take the land to be a piece of dirt in your eye. Then it separates into two hills. At high water you can bring the boat right up beside the stumps.'))
   })
+  if(b.water<c.hour+back.hours)back.hint+=' Run dry on the way. Risk 8 health.'
   if(b.hull<b.max&&b.patch)add('patch','Pay the open seams',{hours:12,group:'Off station',hint:'One patch. Recover 4 hull.'},()=>{
     b.hull=Math.min(b.max,b.hull+4);b.patch--;c.log('You pare off a piece of the seat, bend it over a little steam and hold it down with both feet while you work in a plug of waste.')
   })

@@ -17,8 +17,30 @@ function dispatch(f){
       office:'At the head table Hurran opens his mouth to thank the ranks. He closes it again when he sees the empty benches.',
       local:'They take the medals out of the old oak box and sell them to make up the money. The soldiers are in good spirits. By midnight the cavalry are trying to make the soup on horseback.'
     }
-    case 1:return {
-      name:'The birthday post',intro:f.children==='bound'?'Pip and Nim have stopped writing home. Two royal physicians have prepared a report on their health. Bay has torn a page out of a book for each of them.':'Nim wants his aunt to be paid for his keep. Pip would rather have five stamps and the address of every girl ever given as a hostage.',
+    case 1:
+      if(f.children==='bound')return {
+        name:'The birthday post',intro:'Pip and Nim have stopped writing home. Two royal physicians have prepared a report on their health. Bay has torn a page out of a book for each of them.',
+        state:'health reports',free:'two halves of a map',
+        both:'Each doctor holds a report up to the window. On the back a set of dotted lines runs from the schoolroom to a little gate, still there after twelve years. Each doctor quietly puts down his pen.',
+        office:'Both children are reported in the best of health. Nim gets a second helping of greens.',
+        local:'After dark two small lanterns bob along the same unguarded stretch of road. In the morning Pip has a pocketful of jam spoons and Nim has a pocketful of jam.'
+      }
+      if(f.children==='wings')return {
+        name:'The birthday post',intro:'The new pupils have outgrown their first harnesses. The armourers want measurements. Pip has sent a drawing of a wing to every other child on the cliff.',
+        state:'orders for leather',free:'patterns for wings',
+        both:'There is enough leather left for a belt apiece. The children put all the belts together. On a clear day you can see the kite from the other country.',
+        office:'The harnesses arrive beautifully made. Nim can do up every buckle without help. He says it makes him feel older than his birthday.',
+        local:'In the absence of leather every belt on the mountain goes missing. The whole school comes down wrapped in a single bedsheet.'
+      }
+      if(f.children==='cups')return {
+        name:'The birthday post',intro:'The kitchen at Broken Cups has applied for two extra rations. Pip draws a horse, very small, on a stamp for Nim’s aunt. A private delivery brings an answer back to the kitchen.',
+        state:'ration warrants',free:'Pip’s stamps',
+        both:'The baker knows the exact weight of a birthday loaf. When it comes up a fraction light he drops a stamp into the bag. “Your answer,” he tells Pip. “On the other side.”',
+        office:'Two more loaves a day, in perpetuity. Nim counts the currants. Pip watches the door.',
+        local:'Pip takes the stamp out of her mouth to show you. The horse on it has turned round and is coming home.'
+      }
+      return {
+      name:'The birthday post',intro:'Nim wants his aunt to be paid for his keep. Pip would rather have five stamps and the address of every girl ever given as a hostage.',
       state:'maintenance orders',free:'postage stamps',both:'Aunt Linn hangs up the new sign over the stable. HOME FOR HORSES AND GIRLS. Pip makes her take it down. “What about boys?”',
       office:'A respectable allowance is paid in gold on the next birthday. Three quarters of it goes towards a uniform. The tailor grows rich, the post office closes at noon.',
       local:'Pip’s first correspondent is ninety-seven. In the third letter she encloses a pin from the old flight harness and an invitation to use her lake.'
@@ -60,11 +82,11 @@ function build(c){
   const delivery=r=>{
     const royal=count(r,crown),privateBags=count(r,home)
     const extra=p.marshal?1:0
-    const state=royal+extra>=4,free=privateBags>=4
+    const state=royal+extra>=4,free=privateBags+Number(!!p.scout)>=4
     return {royal,privateBags,state,free,perfect:royal+privateBags===10}
   }
   return {
-    title:d.name,job:'Hit four of either kind to deliver it. Aim for both.'+(p.marshal?' The courier covers one missing seal.':'')+' A trade requires the higher pilot to end lower.',
+    title:d.name,job:'Hit four of either kind to deliver it. Aim for both.'+(p.marshal?' The courier covers one missing seal.':p.scout?' The free troop covers one missing letter.':'')+' A trade requires the higher pilot to end lower.',
     gates:p.line.map(([w,e,m,n],i)=>gate(w,e,ordinary[i],[
       mark(m,crown[i],'seal '+(i+1),'A seal falls into the basket by '+towns[i]+'.'),
       mark(n,home[i],'letter '+(i+1),'The private packet goes out to '+targets[i]+'.')
@@ -84,6 +106,8 @@ function build(c){
       if(v.state)c.give('coin',5)
       if(v.free)c.give('ink',2)
       if(v.perfect){c.give('coin',3);c.mark('ten','Carried every letter on the two routes')}
+      // Broken Cups reads this deed even if the children meet the player after this flight.
+      if(p.outcomes.length===1&&f.children==='cups'&&v.free)c.mark('kinMail','Returned a birthday letter to Broken Cups')
       if(p.outcomes.length<3){
         p.outcomes.push(v.state&&v.free?'both':v.state?'office':'local')
         if(p.outcomes.length===3){
@@ -95,7 +119,7 @@ function build(c){
         }
       }else p.day=c.day
       c.log(v.free&&v.state?d.both:v.state?d.office:d.local)
-      p.marshal=false;p.line=null;p.open=false
+      p.marshal=false;p.scout=false;p.line=null;p.open=false
     }
   }
 }
@@ -117,7 +141,10 @@ export function postalActions(c,add){
   }
   if(f.run)return flightActions(c,add,build(c))
   const group='The flying post'
-  if(!p.marshal){
+  if(!p.marshal&&!p.scout){
+    if(f.jobB==='captain'&&f.union==='out')add('scout','Shoe a horse for the free troop',{hours:0,group,cost:{iron:1},hint:'Cover one missing private letter instead of a royal seal for this assignment.'},()=>{
+      p.scout=true;c.log('Sol tests the fit. “Put her down as a pack animal. If they knew she could read, we’d have the cavalry after us again.”')
+    })
     for(const k of ['K','L'])if(f[k])add('rider'+k,'Hire a '+(k==='K'?'Kestel':'Latch')+' rider',{hours:0,group,hint:'Spend one backing. Cover one missing seal for this assignment.'},()=>{
       f[k]--;p.marshal=true;c.log('A rider pulls up under the cliff and holds out a hat.')
     })

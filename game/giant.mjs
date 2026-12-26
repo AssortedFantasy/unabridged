@@ -56,13 +56,20 @@ function after(c,a,old){
   }
   const b=f.boat
   if(!b)return
+  // The road pack owns the flasks. Decanting in Water and flasks
+  // spends a day of the boat's supply without losing the line.
+  if(a.id==='march:decant'){
+    b.water-=24
+    c.log('You scratch another day off the side of the keg. '+span(b.water-c.hour)+' of water left on station.')
+  }
   if(b.hull<=0||c.hp<=0||c.hour>=b.water){wreck(c,c.hour>=b.water);return}
   if((f.take||f.fight||f.landing)&&a.hours&&!a.id.startsWith('giant:')){
     loss(c,'You lose your place in the rhythm for an hour. When you put a hand to the warp there’s no life in it. Another week, another spring.')
   }
 }
 export default {
-  id:'giant',title:'The Long End',tests,init:initial,actions,scene,after,bonuses,
+  id:'giant',title:'The Long End',tests,needs:['march'],init:initial,actions,scene,after,bonuses,
+  defeat(c,at){if(at===sea)wreck(c,false,true)},
   guide:{at:'coast',text:'Go down to the Black Shale alone. Stand still a minute and look well beyond the birds.'},
   places:{
     giantShale:{name:'Black Shale',links:['coast'],desc:sight},

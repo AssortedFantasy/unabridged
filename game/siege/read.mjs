@@ -59,7 +59,7 @@ function tracks(g,detail) {
 function people(g) {
   return alive(g).map(p=>p.name+' '+label(p.at)+' '+(p.id===g.carried?'carried':
     p.down?'DOWN '+p.down:p.hp+'/'+p.max+' '+p.order+(p.bleed?' bleeding':''))).join(' · ')||
-    (g.saved===g.folk.length?'All clear.':'Nobody left to reach.')
+    (g.saved===g.folk.length?'Everyone else is at the shelter.':'Nobody left to reach.')
 }
 function resources(m) {
   const supplies=[]
@@ -69,6 +69,8 @@ function resources(m) {
   if(m.bell) supplies.push('metal alarm')
   if(m.hot) supplies.push('hot poker')
   if(m.light) supplies.push('light')
+  if(m.scent) supplies.push('bait '+m.scent)
+  if(m.shards) supplies.push('broken glass')
   return supplies.join(' · ')||'Nothing loose.'
 }
 function detail(g,m) {
@@ -85,7 +87,7 @@ function detail(g,m) {
   if(v==='edge') {
     const i=g.focus,e=door(g,g.at,i)
     return label(g.at)+'–'+label(i)+' · '+e.kind+' · '+(e.hp?e.hp+' strength':'open')+(e.bolted?' · bolted':'')+(e.busted?' · broken':'')+(e.seal?' · sealed':'')+(e.trap?' · line':'')+'\n'+
-      sign(g,i)+' · '+resources(m)+'\nA brace blocks both sides. Remove it before crossing.'
+      sign(g,i)+' · '+resources(g.map[i])+'\nHere at '+label(g.at)+' · '+resources(m)+'\nA brace blocks both sides. Remove it before crossing.'
   }
   if(v==='edges') return 'Openings at '+name(g,g.at)+'. Shut or brace a door, set a line, reach through or throw a noise.\n'+resources(m)
   if(v==='kit'||v==='spend') return 'Every pack item you use is consumed. Worn items are not listed.\nEstate stores: '+g.food+' meals · '+g.stock+' goods · '+g.kit+' remedies.'

@@ -98,6 +98,8 @@ const loft=['host:loft',lock,hunt]
 const rescue=['11A1AD11D1','11222333DD','221A131DD1'].flatMap(path=>['host:stove',...[...path].map(x=>'host:grate'+x)])
 export function replays(enter,siege,requisition,compact){
  return [
+   {name:'three parcels saved for the homecomings',steps:[compact,'host:loft',lock,relay,fire,'host:down','go:court','go:free','go:quay','go:market','buy:wood','buy:ore','go:quay','go:free','go:court','go:hostYard','host:aidmarsh','host:aidmill','host:aidhill'],check:c=>c.has('hostToken')&&c.has('bread')},
+   {name:'the kennel dog follows the missing',steps:[siege,'host:recall','host:loft',hunt,'host:down','go:hostTent','host:missingbow','host:trail'],check:c=>c.f.roll.recovered===1&&!c.f.wounds.bow},
    {name:'a kitchen army',steps:[enter,'host:loft',relay,mirror,'host:hob',rescue,'host:loftback','host:down','host:roster','host:hiretin','host:talk','host:bargainmill','host:takesquare','host:sendtin','host:sendhorse','host:sendbow','host:strikehold'],check:c=>c.has('hostTin')&&c.f.host.includes('tin')},
    {name:'three years in an hour',steps:[enter,loft,relay,fire,mirror,'host:down','host:talk','host:spylock','host:talk','host:spydig'],check:c=>c.f.papers.includes('dig')&&c.has('hostFeather')},
    {name:'roof of the paid towns',steps:[compact,loft,run('last','','MMFFHHP','HHBBCCR')],check:c=>c.has('hostClock')},

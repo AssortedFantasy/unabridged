@@ -51,7 +51,7 @@ const lesson='Stay above zero. Glide one station, run two, or change rings. Foll
 const label=(r,n)=>address(r,n)+(chimney(r,n)?' ↑':'')+(haven(r,n)?' · '+ports[haven(r,n)][2]:'')
 const signed=n=>n>0?'+'+n:n
 const where=f=>label(f.r,f.n)+' · height '+f.z+'/'+maxZ(f)+' · fabric '+f.hp+'/'+fabric(f)
-const freight=f=>f.parcel?'Carrying '+mail[f.parcel][0]+' to '+ports[mail[f.parcel][1]][2]+'. '+(f.fast?'':'Heavy. Extra sink on runs and turns between rings.'):''
+const freight=f=>f.parcel?'Carrying '+mail[f.parcel][0]+' to '+ports[mail[f.parcel][1]][2]+'.'+(f.fast?'':' Heavy. Extra sink on runs and turns between rings.'):''
 const fabric=f=>f.rig==='horn'?6:4
 // Favour can be lost. A seat and its little sail are awarded only once.
 // Existing players may have received the sail before the deed was recorded.
@@ -290,7 +290,7 @@ function say(c,add){
   })
   else if(!f.bird){
     for(const [i,name] of ['Nub','Ire','Velvet'].entries()){
-      add('swear'+i,'Put '+name+' under oath',{group:'Rook court',hint:'Find the bird that ate the words. A false accusation costs an hour and calls fresh witnesses.'},()=>{
+      add('swear'+i,'Put '+name+' under oath',{group:'Rook court',hint:'Find the bird that ate the words. A false accusation costs an hour. You can try again.'},()=>{
         if(i!==1){
           f.miss++
           c.log((i===0?'If Nub ate them all three birds lie.':'If Velvet ate them both Nub and Velvet tell the truth and so does Ire.')+' The usher strikes out your submission with his nose. The witnesses take a turn round the chimney and land in just the same order.')
@@ -327,7 +327,7 @@ function blush(c,add){
     })
     add('quench','Quench in rosewater',{group:'The fever kiln',disabled:f.heat===8&&f.gloss===4?'':'Need exactly 8 heat and 4 glaze.'},()=>{
       f.fired=true; c.xp('craft',3);c.give('kiteGlass',2);c.mark('fire','Fired a hiding pot in the heart of Blush')
-      c.log('The surface runs like butter. Fip shakes the last two drops into your hand. They cool to a pair of lightning roots. In the bottom of the bowl you count '+(f.band+1)+' tiny holes. Around the lip a pattern of cradles like those they fly at the Apron.')
+      c.log('The surface runs like butter. Fip shakes the last two drops into your hand. They cool to a pair of lightning roots. In the bottom of the bowl you count '+(f.band===0?'one tiny hole':(f.band+1)+' tiny holes')+'. Around the lip a pattern of cradles like those they fly at the Apron.')
     })
   }else add('charge','Exchange oil for lightning glass',{group:'The fever kiln',cost:{oil:1}},()=>{
     c.give('kiteGlass');c.log('Fip swallows the oil and sneezes a tiny tree of light.')
@@ -385,7 +385,7 @@ function clues(f){
   if(f.found)return 'Return to the mint by the pulley at Six Pier.'
   const bits=[
     f.bird?'Rook · six hours round from '+dial(f.spoke+6):'Hear the witnesses at Sayfair',
-    f.fired?'Bowl · '+(f.band+1)+' holes counting from Rim = 1':'Fire the bowl at Blush',
+    f.fired?'Bowl · '+(f.band===0?'1 hole':(f.band+1)+' holes')+' counting from Rim = 1':'Fire the bowl at Blush',
     f.rescued?'Scales · difference between 10 and '+(10-f.depth):!f.apron?'See the play at the Apron':f.rider?'Land the cradle at the Apron':'Catch the cradle at Belt 2, height 4–6, empty sling'
   ]
   if(f.decoded&&complete(f))bits.push('Cook’s answer · '+address(f.band,f.spoke)+' height '+f.depth)

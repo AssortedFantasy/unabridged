@@ -62,6 +62,8 @@ Board passengers and **land them yourself** at the right calls. Late fares pay t
 
 ## Connections
 
+Bring a Lightning root from a storm or the kiln at Blush to [the Swan Rail](royal.md). One root lets the fleet skip a layer on every attempt at the dive.
+
 Earn your spur in [Burel](gryphon.md) or deliver four different timely fares to rig a crooked spar at Six Pier. Fly two stations and one ring or one station and two rings in one hour. These leaps cost 3 height before weather and count as a single move for Kettle’s lessons. A net sweeps along the ring first, then crosses rings.
 
 Take the palace in Burel and launch Kettle to travel between the promenade and the high mews. Kettle can lift whole towns in the lining. A live tree in Under costs no extra air with the Gryphons of Burel.

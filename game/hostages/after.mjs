@@ -13,7 +13,9 @@ const seats={queen:'Queen of Kestel',keeper:'keeper of the heart',caller:'pathfi
 function prefer(f,k){
   return k==='E'?f.mother==='tomb'?'queen':f.mother==='debt'?'keeper':'caller':f.union==='officer'?'captain':'farrier'
 }
-const jobs=f=>'Eren · '+(seats[f.jobE]||'undecided')+' / Bay · '+(seats[f.jobB]||'undecided')
+const outlaw=(f,job)=>job==='captain'&&f.union==='out'
+const office=(f,job)=>outlaw(f,job)?'captain of the free troop':seats[job]
+const jobs=f=>'Eren · '+(seats[f.jobE]||'undecided')+' / Bay · '+(office(f,f.jobB)||'undecided')
 export function afterLead(f){
   if(f.final)return 'The Two Pins · '+jobs(f)+'. '+(f.final==='rift'?'The pilots have parted.':'Visit their districts for work.')
   if(f.war)return 'Two Pins · Settle the battle in the '+where(f,'C')+'.'
@@ -39,12 +41,14 @@ function commission(c,add,k){
   const group=who+'’s future'
   function choose(job,kind){
     const imposed=kind==='royal',persuaded=kind==='friend'
-    add('post'+k+job,(imposed?'Crown ':persuaded?'Ask ':'Trust ')+who+' · '+seats[job],{group,hint:imposed?'Spend 2 backing. Lose 1 trust and 1 friendship.':persuaded?'Need trust 3. The choice is permanent.':'Their own wish. +1 trust.',disabled:imposed&&f[realm]<2?'Need 2 '+(realm==='K'?'Kestel':'Latch')+' backing.':persuaded&&f[k]<3?'Need trust 3.':''},()=>{
+    const free=outlaw(f,job)
+    add('post'+k+job,(imposed?'Crown ':persuaded?'Ask ':'Trust ')+who+' · '+office(f,job),{group,hint:imposed?'Spend 2 backing. Lose 1 trust and 1 friendship.':free?'Lead the deserters. They carry private letters for iron. Permanent.':persuaded?'Need trust 3. The choice is permanent.':'Their own wish. +1 trust.',disabled:imposed&&f[realm]<2?'Need 2 '+(realm==='K'?'Kestel':'Latch')+' backing.':persuaded&&f[k]<3?'Need trust 3.':''},()=>{
       if(imposed){f[realm]-=2;f[k]--;f.ties--}
       else if(!persuaded)f[k]++
       f[key]=job
       if(job===royal&&!c.has('hostagesSpurs'))c.give('hostagesSpurs')
-      c.log((imposed?'The council does the asking for you. It comes out as an order. ':'')+words[job])
+      if(free)c.log('A boy asks the two farriers to read a proclamation. Bay gets as far as “all men returning to their colours by sunset” when Sol tears it down. Behind it is another sheet. The horse guard has voted to go with the horses. There are forty signatures and a great many crescents of mud.\n\n“Captain,” says Sol. “You’re standing on the roll.”')
+      else c.log((imposed?'The council does the asking for you. It comes out as an order. ':'')+words[job])
     })
   }
   choose(own,'self')

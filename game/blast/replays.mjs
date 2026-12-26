@@ -8,7 +8,10 @@ const runIn=' float float float drive drive drive nose'
 const lastHit='meal0 bet3 start lane1 lane1 lane1 lane1 lane1 lane1 still still past ease still float float aim3 droppants float float float pump tug cheat nose'
 const photo=coast+'float'+runIn.replace('nose','kiss')
 const cleanRoad='meal1 bet0 start quit resume lane1 lane1 lane1 lane1 lane1 lane1 still ease still trump still float float float float float float tug tug let nose'
+const hotPie=start+'clothes borrowblastBoots ready wear:blastBoots meal1 bet3 start lane2 lane2 lane1 lane1 lane1 brake '
 export default [
+ {name:'The pie spoils a silent bow',steps:play(hotPie+'still'),check:c=>c.f.race.hush===1&&c.f.race.bag.includes('pie')},
+ {name:'Bow under the table to seal the double',steps:play(start+'meal3 bet3 start lane2 lane2 lane1 lane1 lane1 lane1 dodge trump accuse trump still float float float float float float drive drive drive nose'),check:c=>c.done('blast:stake3')&&c.f.race.hits===2&&!c.f.race.bag.includes('pie')},
  {name:'A bedpan at the tape seals the double twice',steps:play(start+lastHit+' again '+lastHit),check:c=>c.f.results.every(x=>x.hits===2&&x.won)&&c.count('blastFlute')===1},
  {name:'Only the first close finish pays for the plate',steps:play(start+photo+' again '+photo),check:c=>c.done('blast:photo')&&c.f.results[1].prize===c.f.results[0].prize+8},
  {name:'Business catches a coasting privy but stumbles on a direct hit',steps:play(start+coast+'float'+runIn+' again '+coast+'aim3 droppants'+runIn),check:c=>c.f.results[1].margin===-1&&c.f.results[0].margin===11&&c.f.results[0].hits===1&&c.f.wins===1},

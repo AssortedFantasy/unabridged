@@ -53,6 +53,8 @@ Each council, a foreign ruler ages by however many years their partner **didn’
 
 Houses without a living pair block 2 each day. Sending aid from the embassies adds 3 cover for the coming battle. The enemy has 34 health. It strikes only if still alive after repairs and attacks. A keep at zero leaves the fight. Check the forecast before committing your spans.
 
+A single alliance can deal at most 25 damage alone. If the White Hunt still occupies a fief, give it exactly six years and keep an order in hand. In the preview you can turn those riders on the dragon. They leave the fief and deal 6 damage. If the dragon survives, its attack on **every** keep rises by 2 that day. Choose at most one gate per battle. Taking back a span cancels the order.
+
 ## Connections
 
 If you taught the little houses to walk at [Button Hill](hall.md), you can teach Pell their steps at the embassies. Once during the war his house can dodge an entire attack.

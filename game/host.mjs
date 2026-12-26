@@ -369,6 +369,11 @@ const returns={
   mill:['Bake for both armies','The potters make the ovens. The dead leave thumbprints in the dough, as proof that they have been here. On baking day a whole street smells of summer rain.',{bread:2},'herb',4],
   hill:['Cast a bell for the missing','The sisters have kept the old mould under the kitchen floor. A boy in a red coat climbs the tower on a rope. You hear the first note inside your teeth.',{ore:2},'gem',1],
 }
+const contributions={
+  marsh:['lock','rope','From opposite ends of the jetty father and son haul in the same coil of rope. Twice round the post, the very knot the boy has been trying to remember.'],
+  mill:['fire','bread','A clay hand reaches out from under the eaves with a loaf wrapped in a dry handkerchief. One little black mark where a torch fell on it.'],
+  hill:['relay','ore','Nel has kept the lead eggshell. A smith folds the two halves round a hard iron seed to make the tongue of the bell.']
+}
 const witnesses={
   marsh:['jon','Jon Reed','Jon sets two pots on the table. The broker has signed for the rent on both halves of the river. He makes no further claim on the village.'],
   mill:['non','Non Pike','Non backs her cart into the hall and leaves it there. The bailiff reads her load sheet. Every sack of flour taken from the bakers is accounted for, down to the mouse tax.'],
@@ -387,10 +392,16 @@ function peaceActions(c,add){
     add('recall','Burn the muster roll',{group:'The roll',hint:'Discharge all nine thousand.'+(future?' Nel teaches households to follow silent orders in a home siege.':'')},()=>conclude(c,'recall'))
     return
   }
-  for(const [k,[label,story,cost,item,n]] of Object.entries(returns)) if(!f.aid.includes(k)){
+  for(const [k,[label,story,materials,item,n]] of Object.entries(returns)) if(!f.aid.includes(k)){
+    const [dispatch,part,contribution]=contributions[k],help=f.post.done.includes(dispatch),cost={...materials}
+    if(help){
+      cost[part]--
+      if(!cost[part])delete cost[part]
+    }
     const [file,witness,testimony]=witnesses[k],owed=f.evicted.includes(k),testifies=owed&&f.roll.signed[file]
     const terms=!owed?'':testifies?witness+' will recover the deed for the old tenants. ':'Repay 3 coin to return the deed, or settle '+witness+'’s case in the receiving tent to waive it. '
     add('aid'+k,label,{group:'Homecomings',cost:owed&&!testifies?{...cost,coin:3}:cost,hours:4,hint:terms+'Receive '+n+' × '+c.item(item).name+'.'},()=>{
+      if(help)c.log(contribution)
       if(testifies)c.log(testimony)
       if(owed) {
         f.evicted=f.evicted.filter(x=>x!==k)

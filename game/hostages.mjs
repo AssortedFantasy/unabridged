@@ -1,5 +1,6 @@
 // Permanent landmarks: hostages:roses, :moult (districts assigned).
-// :wardsAtCups opens gaol/foster, :school enables free casts at Broken Cups.
+// :wardsAtCups opens gaol/foster, :kinMail brings a reply from their aunt.
+// :school enables free casts at Broken Cups.
 // :kernel records a winter palace anchored by gaolCup. The road to court is optional.
 import {flightScene,flightActions,launch} from './hostages/flight.mjs'
 import {rites} from './hostages/rites.mjs'

@@ -73,9 +73,15 @@ The four courts post their next moves in Company. **Embassies → Trade talks** 
 
 A personal gift opens an accord. Fulfil the speaker’s request for ongoing benefits, suspended in war. At three trust exchange road rights. At four, hold a local vote to transfer a neighbouring town, except a national seat. At six, with the accord complete, a nation founded and infamy below four, invite a friend into association. They stop expanding. At minus five trust a court at peace can declare war.
 
+With two trust at each court, **Broker peace** permanently pairs two nations. They lift their sieges against each other and stop attacking one another. If you later fight one of them, its embassy can accept a company in pledge instead of payment to end the war. The other court must have a seat, be at peace with you and have at least one trust. You can pledge troops from the field or your siege lines against this enemy. Each pair can witness one peace.
+
+Keep peace with both until you settle the pledge. After two rolls open either embassy at the witness’s current seat to bring your company home. If the witness is in exile you can do this anywhere. Or release the company from afar to garrison the witness’s seat for road rights with both courts. Either settlement restores two trust with both and removes one infamy. Go to war with either before settlement and the company defects to the witness.
+
 ### Sieges
 
 Recruit on friendly or home ground. Each three travelling companies cost one silver per roll, rounded up. Send foot to the garrison if you need them to stay. Move to the enemy town and invest it to commit the whole travelling company. The besiegers then eat grain. Leave without them or bring in reinforcements. Return once a roll to direct the assault.
+
+Investing a friend or an associated nation breaks your pledge. Gain two infamy and lose two trust with every court.
 
 Read the defence and casualties before committing. A lead of four wins two breach steps. Mantlets improve attack and protect against sorties until used. Bowmen suffer in fog and high wind. Invest in a mine against a wall or use a battery to damage both defences and town. At a full breach you can accept surrender or loot. Withdrawal returns the surviving troops.
 

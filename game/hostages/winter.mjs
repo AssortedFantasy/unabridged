@@ -109,10 +109,11 @@ function change(c,add){
     c.mark('reprieve','Shortened a second generation’s captivity')
     c.log('You open the door of the exchange carriage. The jam has gone hard and brown on their boots. Nim asks whether his aunt is still alive. She is outside, taking the horses out of harness.')
   })
-  if(f.mother!=='well')grant('lastWatch','Set the heart to palace time',3,'Release the watch and free Pava.',()=>{
+  if(f.mother!=='well')grant('lastWatch','Set the heart to palace time',3,f.mother==='debt'?'Discharge the prison rota.':'Release the watch and free Pava.',()=>{
+    const rota=f.mother==='debt'
     f.mother='well';f.E++
     c.mark('pava','Gave the great swan back her heart')
-    c.log('You lend the heart one of the thousand clocks. What takes time is getting through to the woman who has been holding the beat for so long that she no longer hears you call.')
+    c.log(rota?'The prisoner on duty has fallen asleep on the pillow. A clock takes up the beat without waking him. Outside, Pava reads the roll right down to the last name and lights the stove with it.':'You lend the heart one of the thousand clocks. What takes time is getting through to the woman who has been holding the beat for so long that she no longer hears you call.')
   })
   if(f.union==='officer')grant('lastDance','Pay out the last year of Sol’s commission',2,'Reunite Bay and Sol.',()=>{
     f.union='home';f.B++

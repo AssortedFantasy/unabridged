@@ -45,7 +45,7 @@ export const heir=f=>living(f).find(p=>p.id===f.heir&&adult(p)&&p.id!==f.king)
 export const first=f=>living(f).filter(p=>adult(p)&&p.id!==f.king).sort((a,b)=>b.age-a.age||a.id-b.id)[0]
 const desc=(f,p)=>p.foreign?'child of '+idName(f,p.parent):(lines[p.id-1]?.[5]||'sworn child of '+idName(f,p.parent))
 const running=(f,p)=>p.id===f.king?' · sovereign':p.id===f.heir?' · named heir':p.id===first(f)?.id?' · next by age':''
-const relation=(f,p)=>desc(f,p)+(p.consort?' · married to '+p.consort:'')+(p.foreign?' · heir of '+p.foreign:'')+(p.veteran?' · veteran':'')+(p.ward?' · raised '+idName(f,p.ward):'')
+const relation=(f,p)=>desc(f,p)+(p.consort?' · married to '+p.consort:p.widowed?' · mourns '+p.widowed:'')+(p.foreign?' · heir of '+p.foreign:'')+(p.veteran?' · veteran':'')+(p.ward?' · raised '+idName(f,p.ward):'')
 const say=(f,p)=>{
   const row=lines[p.id-1]
   if(row)return row[6]+' '+row[p.age>=35?8:7]

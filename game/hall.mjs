@@ -1,5 +1,7 @@
 // Hare’s End off fell. hall:ash (fire), hall:drift (travelling house), hall:deed (another tenure),
-// hall:sea (Jill walks out), hall:sleep (Jill stays), hall:wedding (all three alive at the gate).
+// hall:sea (Jill walks out), hall:sleep (Jill stays), hall:wedding (all three out).
+// hall:deedKit / hall:deedPol bind Kit or Polly. hall:relieve frees the resident,
+// including Crook or Jill, after hall:thirteen. Original deed and sleep flags stay set.
 // hallFeather calls the rook on the fell. hallLatch opens the road to Stillwater from the gate.
 // Each wrong ribbon leaves one silver coat. hall:tailors opens a one-way
 // mirror from Cloth Market to the gate, both ways for two surviving coats.
@@ -13,7 +15,47 @@ const wings = ['haBake','haBed','haKirk']
 const waiting = (f,i) => !f['free'+i] && !f['dead'+i]
 const toll = f => (f.knocks||0)%3
 const hookLoss=c=>6-Math.min(5,Math.max(0,Math.floor(c.trait('guard'))))
-const news = f => wedding.map((name,i)=>name+' '+(i===2&&f.deed?'in the wall':f['free'+i]?'out':f['dead'+i]?'dead':f['chalk'+i]?'marked':'clear')).join(' · ')
+// Each deed names the person still carrying the house. Crook's original flag
+// also grants a brace for the birth. The thirteen doors can undo any tenure.
+const tenant=f=>f.released?-1:f.deedKit?0:f.deedPol?1:f.deed?2:f.sleep?3:-1
+const residents=[...wedding,'Jill']
+function transfer(c,add){
+  const {f}=c
+  for(const i of [2,0,1])if(waiting(f,i)){
+    const name=wedding[i],key=['deedKit','deedPol','deed'][i]
+    const lost=wedding.filter((_,j)=>j!==i&&waiting(f,j))
+    const risk=lost.length?' '+lost.join(' and ')+' will die.':' No one else is trapped.'
+    add(key,'Give '+name+' to the house',{group:'The last toast',hint:'Ends the wedding. '+name+' will live in the walls. Jill and the guests escape.'+risk},()=>{
+      f[key]=f.end=1
+      c.mark(key,i===2?'A husband for Hare’s End':name+' took the weight of Hare’s End')
+      c.log([
+        'Kit gets the pilot out at last. In the dark you hear the thump of his hands on the dough and then the same sound, much louder, all round the room. He is trying to knock his way out.\n\nA thin old woman comes running down the drive with the rest of you. Halfway to the gate she stops. “What’s he doing with the chimneys?” All three of them have bent to listen at the track.',
+        'You write Polly Crook in the space for a wife. The floor tips up till all the forks slide into one corner. Down the banister comes a woman with her skirts tucked up, laughing her head off. At the bottom she sees what you have written. “Oh,” says Jill. “Oh, pet.”\n\nThe guests go flying out through the front door. One of the upstairs windows has begun to cry.',
+        'You turn the articles over. There is a space on the back for his name. The ink’s hardly dry before the old man comes running out of the chapel, a piece of wall with two human legs chasing after him. It fits itself to his back.\n\nHis sister, as thin as a slice of onion, steps down onto the carpet and joins the stampede of guests. She stops only to put her hands flat on the earth. The first little shells of pink are growing in her nails.'
+      ][i])
+      c.move('haGate')
+    })
+  }
+}
+function lastDoor(c,add){
+  const {f}=c,i=tenant(f)
+  if(i<0||!f.thirteen)return
+  const name=residents[i]
+  add('relieve','Fit the thirteenth hinge for '+name,{group:'Hare’s End',cost:{hallHinge:1},hint:'Give up the charm permanently. The neighbours will share the weight. Free '+name+' and open a road to Stillwater.'},()=>{
+    f.released=1
+    if(i!==3)f['free'+i]=1
+    c.mark('relieve','Put Hare’s End on the rota')
+    if(i!==3&&f.free0&&f.free1&&f.free2)c.mark('wedding','All three out of Hare’s End')
+    c.give('hallLatch')
+    c.log('You lay the last hinge across the two stone hares. The whole house opens like a book. Behind it stand thirteen women with their sleeves rolled up. “Tuesday’s mine,” says one. “Who’s good for the first half of Christmas?”\n\n'+[
+      'Kit comes out on his hands and knees. There is bread rising between every pair of bricks. '+(f.free1?'Polly has brought the keys to the shop. He takes them, goes down to the shop and hangs up the CLOSED sign. They go fishing.':'He goes down to the shop. He sits in the doorway till morning.'),
+      'Polly drops from the sill in a shower of little bits of putty. '+(f.free0?'“Can we go home?” asks Kit. She makes him ask again, very slowly. “There. That was the question I wanted.”':'She looks along the track as far as the turn. “You tell me first,” she says to Noll. “You won’t make it pretty.”'),
+      'Crook steps out backwards. He can still only bend at right angles. His sister comes to see him, bringing turnips and a good sharp knife. They sit a long way apart on the step, taking turns to peel.',
+      'An old woman puts a head out of the door. She has no idea what to do with the rest of herself. You take off your boots and set them on the grass in front of her. She goes slowly down the hill, moving one boot at a time.'
+    ][i]+' The latch stays in your hand.')
+  })
+}
+const news = f => wedding.map((name,i)=>name+' '+(i===tenant(f)?'in the wall':f['free'+i]?'out':f['dead'+i]?'dead':f['chalk'+i]?'marked':'clear')).join(' · ')
 const colours = ['green','blue','red']
 const loose=f=>colours.filter((_,i)=>f['fake'+i]&&!f['unpicked'+i])
 const face = {C:'chapel',X:'well',P:'porch',O:'oven',B:'bed',S:'stair'}
@@ -181,9 +223,12 @@ const memory = 'eye @haForge wage @haRoot @haByre lamb @haRoot @haFair pins @haR
 const truth = 'own wall boy wake'
 const steps = path => [...path].map(d=>'roll'+d).join(' ')
 const walk = steps('NEWWESENWSSNN')
-const born = road+' front will ash count button deliver r2 l1 l1 r2 out2 r0 r0 l1 out1 r0 l3 out0'
+const cradle = 'count button deliver r2 l1 l1 r2 out2 r0 r0 l1 out1 r0 l3 out0'
+const born = road+' front will ash '+cradle
 const pip = s=>[...s].map(d=>'pip'+d).join(' ')
-const fitted = born+' lesson '+pip('NEEENN')+' finishSteps'
+const firstDance = 'lesson '+pip('NEEENN')+' finishSteps'
+const fitted = born+' '+firstDance
+const lastHinge = cradle+' '+firstDance+' doors '+pip('NNEENSW')+' finishSteps gate relieve'
 const homes = fitted+' doors '+pip('NNEENSW')+' finishSteps pantry'
 export default story('hall','The Underwife of Hare’s End',String.raw`
 +hallCradle|Sal’s tilting cradle|A little slatted roof with a pivot at its centre. The flying court of Vair has five palaces very like it.
@@ -288,8 +333,11 @@ backstep* >haRoot|Step out of the dance|You put a finger to the page to keep you
 : drift|The moor is full of people in wedding clothes shaking a fine grey dust off one another and looking for somewhere to go.
 : sea|Far out at sea something square and white is turning over in the water.
 : ash|A black gap in the heather that even the wind avoids.
-: sleep|A good square house with a light in one window. You wonder how long it will be before it goes out.
-: deed|Through the dark windows you can see a tuft of hair billow out of the plaster and draw back again.
+: sleep !released|A good square house with a light in one window. You wonder how long it will be before it goes out.
+: released|Someone has pinned a list of names to the door. There is a place at the bottom to sign up for an hour on a Sunday.
+: deedKit !released|The chimneys point down the track. You can hear a man counting the feet that pass.
+: deedPol !released|A wet window upstairs. On the sill a little pot of jam.
+: deed !released|Through the dark windows you can see a tuft of hair billow out of the plaster and draw back again.
 count end +hallFeather|Count heads with Noll|He won’t hold still long enough to be counted, but he gives you one of his feathers so he’ll be there in spirit. He tugs the hood out of your pocket. No more of that business.|Find Noll again on Houndfell.
 talkKit end free0 +bread:3|Give Kit a hand with the baskets|He finds three loaves of wedding bread that didn’t go bad. “You may have the lot,” he says. “I’m never putting caraway in anything again.” Later you see him sitting on a stone unpicking the blue figures on his arm with a needle, as if it was embroidery.
 talkPol end free1|Hold Polly’s looking glass|She takes a very long time to get ready. When she’s done she turns it so you can see the back of your head. There is a tiny white door there with the paint still wet. She scrapes it off with the back of her comb, and this hurts much worse than you’d think.
@@ -319,6 +367,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %tailors ${road} front will @haBed book brush take0 take2 @haFeast ash count silver promise @fell @woods @green @market buy:cloth buy:cloth tailors mirror mirror|Two more at tea|#hall:tailors dead1 @market
 %unpick ${road} front will @haBed book brush take0 @haFeast unpick0 dummy dummy|The price of the hem|fake0 unpicked0 chalk0 !dead0
 %ash ${road} front will guest ash count grave @fell rook call|Fire|#hall:ash dead0 dead1 dead2 grave call
+%bridewall ${road} front will deedPol count|The weeping window|deedPol dead0 !dead1 dead2
 %deed ${road} front rules will dummy dummy dummy dummy dummy deed count|Father takes the house|dead0 dead1 deed
 %sleep ${other} ${memory} kitchen roof brother boy own wall boy wake sleep count talkKit talkPol talkDad yard silent|Another generation|#hall:wedding sleep yard silent
 %sea ${other} ${memory} ${truth} field learn ${walk} sea count talkDad talkPol talkKit reckoning yard latch|The whole dance|#hall:sea #hall:wedding @still yard reckoning
@@ -329,6 +378,8 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %vice path:past path:pastmill ${road} front drink recall|The millwright|free0 !free1
 %reach path:past path:pastfield path:trainwild path:takebear ${other} ${memory} share ${truth} field rollW rollN reach|By hand|free0 reach
 %babies ${born} gate button|Three new houses|#hall:triplets +hallCradle @hallHill
+%release ${road} front will @haBed book brush take1 @haFeast @haKirk boots blame1 @haFeast @haBake pie @haFeast @haKirk hook repay @haFeast deedKit ${lastHinge} talkKit talkPol yard latch|The shop stays shut|#hall:wedding #hall:relieve !dead0 @still
+%relieve ${other} ${memory} ${truth} sleep ${lastHinge} latch|Jill’s first Sunday|#hall:wedding #hall:relieve sleep @still
 %steps ${fitted} doors pipN unpip takebeat1 pipE restartSteps ${pip('NNEENSW')} finishSteps|Pins and hinges|#hall:thirteen +hallHinge
 %people ${homes} cross0 post postunder settleGhost cross2 post postglass settleGhost cross1 post postvine settleGhost crossing|Dot’s passengers|#hall:crosses @still
 %loaf ${homes} room1 fold post poststill fold post postvine fold bake2 eathallSlice post poststill fold post postglass fold bake0 post postcoast fold post poststill fold post postcourt fold bake1|Three flavours|+hallSlice +herb +hallMoon +hallCrust #hall:master
@@ -369,11 +420,18 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     const trail=track(c)
     if(trail)return trail
     if(f.end&&f.count&&!f.tailors&&loose(f).length)return news(f)+'. '+(f.promise?'Bring '+loose(f).length+' cloth to Cloth Market for the other brides.':f.silver?'Offer work to the other brides at the wedding gate.':'Count again with Noll at the wedding gate.')
-    if(f.end && f.count) return news(f)+'. '+(f.deed?'Crook is married to the house.':f.sea?'Look for Jill at Shingle Bay.':f.drift?'Jill walks the hills.':f.sleep?'Jill still holds up Hare’s End.':'Hare’s End is burnt.')
+    if(f.end && f.count) {
+      const person=residents[tenant(f)],report=news(f)+'. '
+      if(f.released)return report+'The neighbours take turns at Hare’s End.'
+      if(person&&f.thirteen)return report+'The thirteenth hinge could set '+person+' free at the wedding gate.'
+      if(person)return report+person+' still holds up Hare’s End.'
+      return report+(f.sea?'Look for Jill at Shingle Bay.':f.drift?'Jill walks the hills.':'Hare’s End is burnt.')
+    }
     if(f.front&&!f.end) return news(f)+'. '+(wedding.some((_,i)=>waiting(f,i))?'Next bell after a knock — '+wedding[toll(f)]+'. ':'')+'Settle the wedding at the high table in Hare’s End on Houndfell.'
   },
   actions(c,add) {
     const {at,f}=c
+    if(at==='haGate'&&f.end)lastDoor(c,add)
     if(at==='haGate'||at==='hallHill')litterActions(c,add)
     if(f.thirteen)pantry(c,add)
     if(at==='hallRooms'||at==='hallHill')lunch(c,add)
@@ -412,11 +470,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     if(at==='haFeast') {
       toast(c,add)
       if(wedding.some((_,j)=>waiting(f,j))) knock('dummy','Ring for service','Pass a turn.',()=>c.log('Somewhere a chair legs it down a flight of stairs.'))
-      if(f.will&&waiting(f,2)) add('deed','Give Crook to the house',{group:'The last toast',hint:'Ends the wedding. Crook will live in the walls. Jill escapes. Any of the couple still trapped will die.'},()=>{
-        f.deed=f.end=1;c.mark('deed','A husband for Hare’s End')
-        c.log('You turn the articles over. There is a space on the back for his name. The ink’s hardly dry before the old man comes running out of the chapel, a piece of wall with two human legs chasing after him. It fits itself to his back.\n\nHis sister, as thin as a slice of onion, steps down onto the carpet and joins the stampede of guests. She stops only to put her hands flat on the earth. The first little shells of pink are growing in her nails.')
-        c.move('haGate')
-      })
+      if(f.will)transfer(c,add)
     }
     if(at==='haBake'&&waiting(f,0)) {
       if(f.pet&&(c.rank('craft')>=3||c.trait('might')>=2||c.wears('knife')&&c.rank('craft')>=2))
@@ -483,7 +537,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
     const {f}=c
     if(!f.end||f.settled) return
     f.settled=1
-    for(let i=0;i<3;i++) if(waiting(f,i)&&!(i===2&&f.deed)){
+    for(let i=0;i<3;i++) if(waiting(f,i)&&i!==tenant(f)){
       f['dead'+i]=1
       c.log(lastWords(f,i)+' '+wedding[i]+' is dead.')
     }

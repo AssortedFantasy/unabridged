@@ -91,7 +91,7 @@ export function scenarios(f){
   intro:'The old lock keeper is sure his boy is the last to come home. He keeps a lamp beside the bed for him. The boy, two centuries earlier, is doing the same.',
   goal:'Light Long Lock and Bell Hill together at hour 2. Finish at Muster Field and Flour Hall at hour 4. One bird per lamp.',
   result:'The two flames become one and a boy puts out his hand to shade the lamp. For the first time they see one another at the same age.',
-  gift:'Send envoys to Long Lock from anywhere. Learn to muffle one note of a drum.'},
+  gift:'Send envoys to Long Lock from anywhere.'},
  hunt:{
   name:'The kennel road',start:'FF',duration:8,judge:hunt,
   intro:'The court sends a white hound after deserters. The family on the road is carrying a uniform with no man in it, and this is all the evidence a dog needs.',
@@ -117,6 +117,19 @@ export function scenarios(f){
   result:'Across the interval between two days Marshal Edra opens a window. A feather flies through. Then a drumstick. Then a request for blankets, medical lint and nine thousand socks.',
   gift:'Teach the birds a ladder through the glass. Take a glass feather to the Windward Steps.'},
  }
+ // A dispatch remains worth flying if the player first visits after peace.
+ const late=f.end||f.won
+ for(const [id,district,gift] of [
+   ['lock','marsh','Father and son supply the rope for the homecoming.'],
+   ['fire','mill','The bakers put aside one loaf for the homecoming.'],
+   ['relay','hill','The eggshell replaces one ore for the bell.']
+ ]){
+   const gifts=late?[]:[list[id].gift]
+   if(!f.aid.includes(district))gifts.push(gift)
+   if(late&&id==='relay')gifts.push('Train a relief flight for the upside war.')
+   list[id].gift=gifts.join(' ')||'The homecoming is settled.'
+ }
+ list.hunt.gift=(late?'':list.hunt.gift+' ')+'Track missing companies with the hound at the receiving tent.'
  if(f.end){
    const [name,intro,goal,pairs]=change[f.end]
    list.last={name,intro,goal:goal+' Hours 1–2, 3–4, 5–6, 7–8 · '+pairs.join(', ')+'.',

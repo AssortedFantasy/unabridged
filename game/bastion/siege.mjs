@@ -39,9 +39,10 @@ export function scene(c){
   if(f.phase==='rig')return 'Fit one work on each ward. Selecting a mounted work swaps the two. All fire every bell. Lose two wards and the Heron Queen gets in. Only the bell moves the battle.\n\n'+f.lines.map((l,i)=>(i===f.eye?'› ':'')+wards[i]+' • '+works[l.work].join(' — ')+(l.work==='sling'?' Aim '+l.range+'.':'')).join('\n')+'\n\nFirst line, range 3 • '+north(f)
   const out=f.phase==='out'
   return (out?'Stride '+f.turn+' • take two wards to board. '+risks(f):'Bell '+f.turn+'/7 • hold two. '+safe(f)+' • '+f.stock+' loads of stone.')+
-    '\n'+f.left+' orders • life at range now → after the bell. Works shoot first. Then troops close toward 0 and strike.\n\n'+board(f,out)+
+    '\n'+f.left+(f.left===1?' order':' orders')+' • life at range now → after the bell. Works shoot first. Then troops close toward 0 and strike.\n\n'+board(f,out)+
     (out?'\n\nYour reserves • '+(f.prison.map(k=>ranks[k][0]).join(', ')||'none')+'. One new column per ward per stride. Prisoners exempt.'+(f.lines.some(l=>l.guard)?' A guard absorbs one whole hit.':''):
-      '\n\nQuarter given '+f.prison.length+'/3.'+(f.turn<7?' Next at '+(f.turn>=5?1:3)+' • '+north(f)+(countFalls(f.lines)?'. Fallen routes turn to the first standing ward.':''):' Last charge.'))
+      '\n\nQuarter given '+f.prison.length+(f.prison.length>=3?' • truce available.':'/3.')+(f.turn<7?' Next at '+(f.turn>=5?1:3)+' • '+north(f)+(countFalls(f.lines)?'. Fallen routes turn to the first standing ward.':''):' Last charge.'))+
+    (out&&f.lines.some(l=>l.trapped&&!l.lost)?'\nCellar lifts • '+f.stock+' loads of stone. Rig before breaching.':'')
 }
 const risks=f=>['Rye ford','Bell foundry'].map((name,i)=>name+' '+(f.warn[i]||('at stride '+[5,8][i]))).join(' · ')
 function order(c,add){
@@ -69,6 +70,7 @@ function wake(c,truce){
   }
   Object.assign(f,{phase:'out',turn:1,left:2,eye:0})
   c.log('The empty suits of armour man your own engines. Everything you left intact works against you. Breached walls have one last bar.'+(truce?' The queen knows the countersign to send away the guards.':' A guard at each standing, occupied ward will block the first blow.')+' Take two wards and board. The third will give you finer control of his feet. Warn the valley before he reaches it, or take command in time.')
+  if(f.lines.some(l=>l.trapped))c.log('There are hands at the coal holes. The people who bolted themselves in are still under the floors.'+(f.stock?' “Those baskets take a load of stone,” says the queen. “Can we get a company under there to work the brake?”':' The lift baskets hang empty. All your stone went into the walls.'))
 }
 function inside(c,add){
   const f=c.f,i=f.eye,l=f.lines[i],act=order(c,add)
@@ -101,6 +103,11 @@ function inside(c,add){
 function outside(c,add){
   const f=c.f,l=f.lines[f.eye],act=order(c,add)
   if(!l.lost){
+    if(l.trapped&&!l.lift)act('lift','Rig the cellar lift for '+people[f.eye],
+      'Spend one load of stone. The first surviving ground column at range 1 or closer leaves the fight to evacuate this ward. Gain a guide. Rescue by the charge that breaches the wall.',()=>{
+        f.stock--;l.lift=true
+        c.log('You tip a cartload of rubble into the basket. The rope draws tight. Down below, somebody strikes the pipe twice.')
+      },f.stock?'':'No stone left.',{group:'Cellars'})
     const launch=(k,d)=>{
       send(l,k,d)
       c.log(ranks[k][0]+' to '+wards[f.eye]+', range '+d+'. '+armyCard(k))
@@ -175,7 +182,16 @@ export function siege(c,add){
   })
   if(!out&&f.prison.length>=3)add('peace','Meet the Queen of Birds',{hint:'End this siege immediately by truce. All three works stay as they are.'},()=>wake(c,true))
   if(countFalls(f.lines)<3)add('bell',out?'Sound the charge':'Ring bell '+f.turn,{hours:2,hint:'Resolve the arrows shown. Any unused orders expire.'},()=>{
+    const below=f.lines.map(l=>l.trapped)
     const fallen=resolve(f.lines)
+    if(out)for(const [i,l] of f.lines.entries())if(below[i]){
+      if(!l.trapped)c.log([
+        'The basket comes up white with flour. Bron is last out, holding a mixing bowl against his belly. Under it, fast asleep, is a baby.',
+        'They haul Fen up by the armpits. He has given away every stitch to the people shivering below. The queen lends him her coat.',
+        'A little hand wedges the brake open for the last cage. The queen has to shout down the hole three times before Odo remembers to get in.'
+      ][i]+' '+people[i]+' can guide you past the '+wards[i]+' work.')
+      else if(l.lost)c.log(wards[i]+' • The ropes part. The cellars slide away into the water, windows still lit.')
+    }
     for(const j of fallen)c.log(wards[j]+(out?' • One small white feather on the battlement. A hundred more come up behind it.':f.lines[j].saved?' • The riders enter empty streets.':' • The riders come pouring through. The people bolt the doors of the cellars from within.'))
     if(!fallen.length)c.log(out?'The mountain takes another stride. A river briefly loses its course.':'The stones stop falling. Still your flag.')
     if(!out&&(f.turn===7||countFalls(f.lines)>=2)){wake(c,false);return}

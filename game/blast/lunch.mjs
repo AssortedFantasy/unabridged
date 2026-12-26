@@ -45,8 +45,13 @@ function calc(c,d){
   const marked=burn>0||boom
   const cost=marked?(boom?8:burn)+Number(q.iron)-Number(q.quiet)+(d.loud||0):0
   const hiding=cover+(d.cover||0)+r.clang
-  return {burn,pressure,boom,cost,hiding,heard:Math.max(0,cost-hiding)}
+  // Only the pie from row five can fall as late as lunch. Check the
+  // current hat and flight here, as in rain, including mid-race changes.
+  const pie=!d.dodge&&underPie(r)&&!r.air&&(!q.hat||r.dented)
+  const after=pressure+(pie?2:0)
+  return {burn,pressure,after,boom,cost,hiding,heard:Math.max(0,cost-hiding)}
 }
+const underPie=r=>r.sky.some(x=>x.key==='pie'&&x.when===r.row&&x.lane===r.lane)
 function out(c){
   const r=c.f.race
   if(!r.hush){
@@ -103,8 +108,9 @@ function perform(c,d){
   r.clang=(d.next||0)+(d.skip?2:0)
   if(d.steal){bag(r,'cake');r.respect--;apply(c,{tip:2})}
   if(d.full&&burn>=4)apply(c,{speed:1})
+  if(d.dodge)r.lane=0
   rain(c)
-  if(!boom&&r.gas>=8){r.hush++;c.log('An unexpected blow strikes a second note. The entire back row looks under the seat.')}
+  if(!boom&&r.gas>=8){r.hush++;c.log('The hot filling strikes a second note. The entire back row looks under the seat. Even the groom.')}
   advance(c,false)
   r.course++
   if(r.course>=5)out(c)
@@ -118,8 +124,9 @@ export function lunchActions(c,add){
   function a(id,label,d,hint=''){
     const t=calc(c,d)
     add(id,label,{group:'Table manners',hours:r.course===4?1:0,
-      hint:'Noise '+t.cost+' vs '+t.hiding+' · '+(t.boom?'blowout':t.pressure+' wind left')+'. '+hint},()=>perform(c,d))
+      hint:'Noise '+t.cost+' vs '+t.hiding+' · '+(t.boom?'blowout':t.after>=8?'pie causes an extra interruption':t.after+' wind left')+'. '+hint},()=>perform(c,d))
   }
+  if(underPie(r))a('dodge','Bow all the way under the table',{dodge:true,line:'Your forehead touches the carpet. You see what the best man has been doing with the toe of his boot. Above you, a voice says “What sort of pie?” and finds out.'},'Hold your wind. Send the pie onto Rollo for a hit, 2 lengths and 1 scandal.')
   a('still','Keep both cheeks together',{})
   if(r.gas){
     a('ease','Let out up to three wind',{bleed:3})

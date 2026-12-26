@@ -84,6 +84,8 @@ Use a lamp behind the beds and climb the flue, or reach the roof from wire schoo
 
 Move all six wards in ten turns. Send the mill early to enlarge the quarry lift. Keep the stair free for the cradles. A path closes the turn after use. The patrol advances one post per turn and costs two alarm to cross. A false bell diverts it without spending a turn. The greys draw it to their own path. The choir and holding each remove one alarm. At four alarm or on timeout, reset the wheels and try again. Success frees every remaining friend, clears warrants and ends prison searches and compulsory weighing permanently.
 
+When a crossing has enough space, bring another ward alongside the first. They move in one turn, face one patrol and keep both wards’ special abilities. You can separate them for free before sending them. The trained potters can take the cradles and choir together on the stair. A widened red bridge or a second quarry cage after the mill has passed can carry two wards of two places each.
+
 
 ### Stolen lives
 
@@ -119,7 +121,7 @@ Use **capital letters for Eel**, small letters for Pin. N, E, S and W are compas
 
 After founding a free house on the table or completing the great descent, visit the nursery at [The Two Pins](hostages.md) and send the next wards to Broken Cups. Visit the children in the House of Broken Cups. You can settle their leases straight away or investigate Pip’s request.
 
-To open a permanent kitchen door to the Windward Steps, **ask Nim what he wants**. Take Pip’s note to the Windward Steps, meet the aunt, return to the kitchen and invite her in before signing both leases. One rope pays for the road unless you have the Post horn of the two kingdoms. Moving everyone to the farm instead earns twelve eyes and closes the kitchen route.
+To open a permanent kitchen door to the Windward Steps, **ask Nim what he wants**. Take Pip’s note to the Windward Steps and meet the aunt, or deliver the ordinary letters on the birthday post at the Two Pins and unfold her reply at Broken Cups. Invite her into the kitchen before signing both leases. One rope pays for the road unless you have the Post horn of the two kingdoms. Moving everyone to the farm instead earns twelve eyes and closes the kitchen route.
 
 Choose a different trade for each child. The potter is always available. Give a painted prisoner a lease to open their workshop, or complete the first three calls on the flying post at the Two Pins. Before signing, you can change both apprenticeships together.
 

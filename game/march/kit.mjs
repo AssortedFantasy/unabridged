@@ -35,6 +35,11 @@ function water(c,add) {
       c.log(clean?'The stopper goes home with a satisfying squeak.':'You tie a twist of rush round each stopper. These will need treating.')
     },{hours,group:'Collect water',disabled:disabled||(!amount?'Both sides of the flask are full.':'')})
   }
+  // The Long End debits the boat's reserve in giant.after.
+  if(c.at==='giantDeep'&&c.state.flags.giant?.boat){
+    const left=c.state.flags.giant.boat.water-c.hour
+    refill('decant','Draw from the boat’s keg',99,true,0,'Fill the flasks. Costs one day of water on station.'+(left<120?' Leave four days for the crossing home.':''),left<=24?'Less than a full day to spare.':'')
+  }
   if (['well','spring'].includes(source)) {
     refill('fill','Fill with clean water',99,true,0,'Fill every free measure.')
     if (b.water<100) button(add,'well','Drink at the spout','Restore water to 100.',()=>{

@@ -60,11 +60,15 @@ Anyone running for shelter can pass a staggered beast. If the beast is recoverin
 
 People making for shelter can open ordinary doors. A brace traps them on either side. Use **Doors and windows** and choose the opening to remove it. You can also reach through an open gap with rope. When someone falls, reach them before the countdown expires. A dressing, an estate remedy or two breath for pressure will get them up. Carrying pauses the countdown.
 
-A loud alarm brings help sooner. Stand your ground to guard others and recover breath. It absorbs up to two points from the first blow. A beast in reach can bite as you leave. Guard, hide or push it through an opening before you move.
+A loud alarm brings help sooner. Carry a bell, such as Mira’s handbell from Glory, to make the call carry five beats farther. You keep the bell. Stand your ground to guard others and recover breath. It absorbs up to two points from the first blow. A beast in reach can bite as you leave. Guard, hide or push it through an opening before you move.
 
 **Drive one back** costs two breath. You can push a beast through a trip line, onto broken glass or into a room baited with food. A trip line works in either direction. People step over it. You can brace a gap or gallery with furniture and pull the brace out again from either side.
 
-**Open your pack** to choose an effect, then a specific ingredient. You spend that item. **Search this space** uses loose objects and leaves installed furnishings intact. Fire can drive the pack off a route but spreads smoke. Stop the cracks with cloth or let air in through an outside opening. You can carry water to another room.
+**Open your pack** to choose an effect, then a specific ingredient. You spend that item. Food, glass and lights start aimed at your feet. Change the target for free before choosing the item to throw it through an open passage. Food lures the pack and distracts the first beast to enter. Try driving one onto it. A light can stagger slinks already in the target room.
+
+For a wounded neighbour in your space, choose **Give orders or help** and their name. You can use the same loose medicines and dressings you’d use on yourself, including other goods made of cloth or linen. Check the name before spending a valuable item.
+
+**Search this space** uses loose objects and leaves installed furnishings intact. Fire can drive the pack off a route but spreads smoke. Stop the cracks with cloth or let air in through an outside opening. You can carry water to another room.
 
 ## Connections
 

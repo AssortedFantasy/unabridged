@@ -4,7 +4,7 @@
 // Flags siege.result.folk records the fate of each adult who was there.
 import {make,estate,building,zero,say,arena,alive,teeth,timer} from './siege/site.mjs'
 import {tab,go,walk,combat,edgeActions,links,drive,choices,personal} from './siege/turn.mjs'
-import {kit,tools,signal} from './siege/tools.mjs'
+import {kit,tools,signal,medicine} from './siege/tools.mjs'
 import {read,warning} from './siege/read.mjs'
 import {advance,after,tick,modify,bonuses,report} from './siege/outcome.mjs'
 import {tests} from './siege/tests.mjs'
@@ -94,8 +94,10 @@ function actions(c,add) {
   }
   const render={hound:partner,bird,edges:links,edge:edgeActions,people:choices,person:personal,push:drive,tools,kit,spend:kit,signal}[g.menu]
   render?.(c,add,play)
+  if(g.menu==='person')medicine(c,add)
   const back={person:'people',edge:'edges',spend:'kit'}[g.menu]
-  if(back) tab(g,add,'back','Back',back,'Read')
+  if(g.menu==='spend'&&g.focus.patient!=null)tab(g,add,'back','Back','person','Read','',g.focus.patient)
+  else if(back) tab(g,add,'back','Back',back,'Read')
   tab(g,add,'main','Return to the room','main','Read')
 }
 function journal(c) {

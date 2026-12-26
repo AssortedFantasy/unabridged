@@ -33,6 +33,7 @@ const cases = [
   bargain:'Mab provides an extra loaf for every ten. The children eat well. By winter she has sold the second oven.',
   win:'Mab opens the shutters in time for supper. A queue of little people stands very straight outside, each with one copper penny.',
   loss:'The reeve cools the dough first. No one can say afterwards whether this was an act of mercy or economy.',
+  reversed:'The reeve comes to the shop to apologise. Mab makes him say it to the queue, one customer at a time.',
   law:'Weight at the oven', rule:'Public bread must be weighed before firing. Compare the original measure in later cases.',
   aftermath:'The workhouse throws open its scales to the public. A line of women arrive with their own weights in their aprons.',
   applies:[2,4,6,7], judge:1,
@@ -58,6 +59,7 @@ const cases = [
   bargain:'The three of them agree to share the fleet and the cooper’s best room. The sleeping arrangements go unrecorded.',
   win:'Alba takes the tiller. The cooper has made the boats a fine set of new barrels, big enough for the catch of two lifetimes.',
   loss:'Alba hangs her wet clothes in a cupboard without windows. Oris spends the first week trying to remember how to reef sail.',
+  reversed:'When they open the dry house there is just time to catch the tide. Alba goes down the quay in her stockings.',
   law:'One marriage on each bank',rule:'Death ends a civil bond. The dead may testify in person about the living.',
   aftermath:'The register acquires a second column. The first couple to use it have a combined age of eleven hundred years.',
   applies:[3,4,7],judge:0,
@@ -83,6 +85,7 @@ const cases = [
   bargain:'The parish plants the orchard along the paths of the maze. At harvest the paths rearrange themselves in order of ripeness.',
   win:'The duke discovers the maze was built across the annual homecoming of the plums. A little boy is elected to the parish council on the strength of his pruning.',
   loss:'The duke puts a wall round the pasture. The cows line up on the other side, chewing the cud and looking in.',
+  reversed:'Each family takes home its share of the wall. By noon half the village has a new front step.',
   law:'The right of rooted passage',rule:'Seasonal passage predates a private boundary. Public need may excuse trespass.',
   aftermath:'Every wall in Houndfell acquires a gate as wide as a hill. Toll keepers take to farming.',
   applies:[0,5,6,7],judge:2,
@@ -108,6 +111,7 @@ const cases = [
   bargain:'The hand signs decrees on Mondays and Wednesdays. The rest of the time it earns an honest living turning pockets inside out for a tailor.',
   win:'Wren rubs the numb fingers until a little warmth comes back. The queen has to learn her letters at last.',
   loss:'The hand resumes its duties. Occasionally it writes a swearword between two perfectly good clauses.',
+  reversed:'The order goes up to the palace to be signed. The hand takes it down the back stairs in person.',
   law:'A person in every part',rule:'Bodily claims expire on tender of payment. A severed part may act on its own behalf.',
   aftermath:'A hundred ears arrive in pairs at the Office of Remission. They settle on the rail to hear their names called.',
   applies:[1,2,6,7],judge:2,
@@ -134,6 +138,7 @@ const cases = [
   bargain:'The widow takes the horn as a blood payment. Every year at low water she plays five notes and listens for an answer.',
   win:'They lift the drum and find a second horn, a safety whistle that sounds when a hose kinks. The widow cuts it loose with a bread knife.',
   loss:'A ballast stone drags Bero down. Nine beats later the sound of his own scream catches him.',
+  reversed:'They send the pardon down on a line. It comes up with a dozen names scratched into the wax. The kings call for the register of the drowned.',
   law:'Time allowed for echoes',rule:'A delay must be measured before a distant witness can fix the time of an act.',
   aftermath:'All along the black beach, families waiting on a signal learn to count to nine before they start to grieve.',
   applies:[0,1,5,7],judge:1,
@@ -159,6 +164,7 @@ const cases = [
   bargain:'For the duration of hostilities Mrs Teal undertakes to keep all the eggs under one hen, on the hearth. The hen is accorded neutral status.',
   win:'Mrs Teal eats breakfast in two countries as often as she likes. Usher has to requisition a map with a little turn in it.',
   loss:'The farmhouse is declared a conquered territory. Usher sets up his headquarters in the parlour. The cat takes to guerrilla warfare.',
+  reversed:'Under the terms of surrender the officers put back the furniture. The cat keeps a tassel from a dress uniform.',
   law:'Notice before force',rule:'A secret order cannot bind a subject. A public reading is required.',
   aftermath:'At every crossroads a man on a stool is reading out the tax code. For a month travellers find the long way round.',
   applies:[0,2,3,6,7],judge:0,
@@ -184,6 +190,7 @@ const cases = [
   bargain:'The men agree to drain the pit in return for a seat on the board. They send Jory’s daughter to sit in it on Sundays.',
   win:'Lady Flint pays for a new pump. The first thing up in the bucket is a drowned rat wearing one of her earrings.',
   loss:'The debt takes two hundred lifetimes to pay. Jory signs away his next two hundred. They give him a silver watch.',
+  reversed:'One by one the signatures vanish from the book. At the very last Jory feels a small hand in his. Then it too lets go.',
   law:'A right to down tools',rule:'A worker may leave without inheriting a master’s obligations.',
   aftermath:'A working day in Copper Delve ends with the first man to say he has had enough. For a week the men compete to be last.',
   applies:[0,3,4,5,7],judge:2,
@@ -209,6 +216,7 @@ const cases = [
   bargain:'Sella takes the key and the title Keeper of the Little Door. She has to lock it every night, even when the old people ask to go home.',
   win:'The king withdraws with his nail. Sella lifts the latch. For a long while the sound of many feet on the steps is like the rain that brought them in.',
   loss:'Sella is set to copy her own sentence until the day she dies. Several old kings wait outside her cell every evening to walk her home.',
+  reversed:'Sella turns in her quill. The jailer shows her how to work the lock from inside, in case she ever has to come back.',
   law:'A door that opens out',rule:'Any subject may demand review by a bench of the dead. No crown may withhold the key.',
   aftermath:'The colonnade fills up with chairs. At the far end, wearing an old man’s hat against the sun, a little boy is patiently hearing his grandfather’s appeal.',
   applies:[0,1,2,3,4,5,6],judge:0,
@@ -242,11 +250,19 @@ const speak=(c,text)=>{
 function end(c,result) {
   const f=c.f,i=f.current,a=current(f),r=file(f)
   const money=f.hearing?.free?0:({win:12,law:5,bargain:4,loss:0})[result]
+  const appeal=r.appealing
+  // A split conviction leaves one opinion on file. Only the most recent
+  // panel counts. Shelving an appeal or changing panels keeps the original.
+  delete r.dissent
+  if(result==='loss'&&votes(f.hearing)===1){
+    r.dissent={judge:f.hearing.points.findIndex(n=>n>=4),conceded:f.hearing.conceded.slice()}
+  }
   r.result=result
   delete r.appealing
   f.current=-1
   f.hearing=null
   if(result==='win'||result==='law'){
+    if(appeal)c.log(a.reversed)
     c.log(a.win)
     c.mark('won'+i,'Cleared '+a.name)
     c.xp('heart',2)
@@ -260,7 +276,8 @@ function end(c,result) {
       c.log('A little length of black silk is tied to your sleeve. You have the right to sum up last.')
     }
   }else{
-    c.log(a[result])
+    c.log(appeal&&result==='loss'?'The conviction stands. The clerk puts the old sentence back in its envelope.':a[result])
+    if(r.dissent)c.log(bench[r.dissent.judge]+' writes a dissent on the back. On appeal you can keep that vote if you stand by your concessions.')
     if(result==='loss')c.log('The roll stays open for appeal. Your evidence is safe with the clerk.')
     else c.xp('guile')
   }
@@ -291,6 +308,18 @@ function hear(c,add){
   const count=votes(h)
   citeConstitution(c,add,bench)
   if(h.opening){
+    if(r.dissent){
+      const {judge,conceded}=r.dissent
+      const terms=conceded.length?' Prior concessions stay closed without scoring again · '+conceded.map(i=>i+1).join(', ')+'.':' No prior concessions.'
+      add('dissent','Stand on '+bench[judge]+'’s dissent',{hours:0,group:'On appeal',hint:'Skip the objection. Start with 4 for '+bench[judge]+' and 0 for the others.'+terms},()=>{
+        h.opening=false;h.points[judge]=4;h.conceded=conceded.slice()
+        c.log([
+          'Eel turns his book round. The first letter of each paragraph spells out your client’s name.',
+          'Spoon has drawn the whole case in the margin. You can even see the little place where the clerk cut a fresh point on his pencil.',
+          'Kit reads aloud from a letter he wrote to the family. He has kept the answer folded inside it.'
+        ][judge]+' '+tally(h)+'.')
+      })
+    }
     objections.forEach((title,k)=>add('object'+k,title,{group:'Opening objection',hint:'One turn. Correct call +1 all.'},()=>{
       const yes=k===a.objection
       h.opening=false
@@ -392,15 +421,15 @@ function hear(c,add){
         speak(c,c.done('heist:trial')?'The king’s inquiry has already marked this form of order suspect. The keeper pulls his sleeves down low.':'A witness from the Left Glove shows the seam left by the fine. In the gallery someone begins to cry.')
       })
     }
-    if(c.has('barRibbon')&&!h.silk)bench.forEach((judge,k)=>add('silk'+k,'Sum up for '+judge,{group:'Right of reply',hint:'Once per case. +1 to one judge without spending a turn.',hours:0},()=>{
-      h.silk=true
-      bump(h,k,1)
-      c.log('A movement of your black sleeve. The usher closes the doors while you explain one last point to '+judge+'.')
-    }))
   }
+  if(c.has('barRibbon')&&!h.silk)bench.forEach((judge,k)=>add('silk'+k,'Sum up for '+judge,{group:'Right of reply',hint:'Once per hearing. +1 to one judge, even after the last turn.',hours:0},()=>{
+    h.silk=true
+    bump(h,k,1)
+    c.log('A movement of your black sleeve. The usher closes the doors while you explain one last point to '+judge+'.')
+  }))
   if(count===3&&h.broken.length>=2)add('publish','Move for a binding ruling',{group,hint:a.law+'. '+a.rule+' '+a.aftermath},()=>end(c,'law'))
   if(count>=2)add('narrow','Seek a personal acquittal',{group,hint:'No precedent. '+(h.free?'No fee.':'12 coin.')},()=>end(c,'win'))
-  else add('submit','Submit to conviction',{group,hint:'Insufficient votes. You may appeal later.'},()=>end(c,'loss'))
+  else add('submit','Submit to conviction',{group,hint:count?'A dissent lets you keep one vote on appeal if you keep your concessions.':'No dissent. You may appeal later.'},()=>end(c,'loss'))
   add('deal','Accept the crown’s terms',{group,hint:a.bargain+(h.free?' No fee.':' 4 coin.')+' Final. No appeal.'},()=>end(c,'bargain'))
   if((!h.sand||examined(h))&&count<2)add('mistrial','Move for a fresh panel',{group,hours:12,cost:{ink:1},hint:'Reset the hearing. Keep your evidence. Secrets disclosed remain public.'},()=>{
     f.hearing=null
@@ -425,7 +454,7 @@ function docket(c,add){
       disabled:i===7&&closed(f)<5?'Resolve five cases.':undefined,hint:a.brief},()=>{
       f.current=i
       if(appeal)r.appealing=true
-      c.log(a.brief+' '+a.client)
+      c.log((appeal?'From the first hearing · ':'')+a.brief+' '+a.client)
       if(i===3&&[0,1,2].some(n=>c.done('heist:sold'+n)))c.log('Wren studies you. “I’ve seen you putting a price on things before. Try to remember which side of the glass I’m on.”')
     })
   })
@@ -490,7 +519,7 @@ export default {
     barOrder:{name:'Travel warrant',tags:'paper pass',value:6,desc:'Court authority to move a witness past a checkpoint. Present at the travellers’ kitchen.'},
     barGown:{name:'Black travelling gown',slot:'body',traits:{speech:2,warmth:1},tags:'cloth work',value:16,desc:'Tucked at the elbows so you can write in it. Useful wherever a hearing turns on a good address.'},
     barGlass:{name:'Measuring glass',slot:'offhand',traits:{focus:1,sight:1},tags:'glass tool',value:12,desc:'A marked lens in a folding frame. Demonstrate a point to Spoon without spending a turn.'},
-    barRibbon:{slot:'charm',traits:{speech:1,heart:1},tags:'cloth badge',value:12,name:'Counsel’s black silk',desc:'Gives one free point with a judge during cross-examination at the Last Court.'}},
+    barRibbon:{slot:'charm',traits:{speech:1,heart:1},tags:'cloth badge',value:12,name:'Counsel’s black silk',desc:'At the Last Court sum up for a free point with one judge, even after the last turn.'}},
   init:()=>({probate:probateInit(),civil:payInit(),joined:false,current:-1,hearing:null,files:cases.map(freshRecord),charter:''}),
   scene(c){
     if(Object.hasOwn(tribunalPlaces,c.at))return tribunalScene(c)
@@ -503,7 +532,7 @@ export default {
       closed(f)===8&&!f.charter?'Found a practice with three precedents or five confidences kept.':''
     ].filter(Boolean).join('\n')
     const h=f.hearing,a=current(f),r=file(f)
-    if(!h)return [journalCase(c)+' '+a.brief,a.client,'Gather exhibits yourself or send a clerk. Each contradicts one claim. A private exhibit stays secret until you use it. '+charged,
+    if(!h)return [journalCase(c)+' '+(r.appealing?'From the first hearing · ':'')+a.brief,a.client,'Gather exhibits yourself or send a clerk. Each contradicts one claim. A private exhibit stays secret until you use it. '+charged,
       a.witness+' · '+a.lines.map(l=>l.claim).join(' '),...exhibits(f)].join('\n\n')
     const parts=[journalCase(c)+' '+h.sand+' turns · '+tally(h)+'. Two judges at 4 win. Three plus two contradictions can change the law.']
     if(h.opening)return [...parts,a.witness+' opens. '+a.opening,'Object to a repeated report, a forced statement or a question that presumes guilt. Otherwise let it stand. A correct call earns 1 point with each judge.'].join('\n\n')
@@ -514,7 +543,7 @@ export default {
     return [...parts,'Contradictions '+h.broken.length+'. Each matched exhibit gives 2 to its judge and 1 to the next, cycling back to Eel.',
       ...a.lines.map((l,i)=>(i+1)+'. '+bench[i]+' · '+(h.broken.includes(i)?'Contradicted':h.conceded.includes(i)?'Conceded':l.claim+(h.pressed.includes(i)?' '+l.press:''))),
       r.exposed?'Client confidence disclosed.':r.clues.includes(2)?(sealed(c)?'Private exhibit sealed for this hearing.':'Private exhibit unused. Presenting it will disclose a confidence.'):'',
-      !h.sand?'Time is up. Choose a disposition.':examined(h)?'All three claims are closed. You can still cite any applicable precedent.':''].filter(Boolean).join('\n')
+      !h.sand?(c.has('barRibbon')&&!h.silk?'Time is up. You can still sum up for one judge.':'Time is up. Choose a disposition.'):examined(h)?'All three claims are closed. You can still cite any applicable precedent.':''].filter(Boolean).join('\n')
   },
   actions(c,add){ 
     tribunal(c,add)
@@ -594,6 +623,9 @@ export default {
     {name:'shelving an appeal preserves the conviction',steps:[route,play('case0 free waive submit case0 shelf')],check:c=>closed(c.f)===1&&c.f.files[0].result==='loss'&&c.f.files[0].appealing},
     {name:'the confidential practice',steps:[route,cases.map((_,i)=>play('case'+i+' deal')),play('private teach')],check:c=>c.has('ink')&&c.f.charter==='private'},
     {name:'a costly appeal',steps:[route,play('case0 paid waive line1 concede submit'),hearing(0),'bar:narrow'],check:c=>c.done('bar:won0')&&!rolls(c.f)},
+    {name:'the hand brings its own pardon',steps:[route,play('case3 send1 paid object3 line0 press line0 show1 line2 concede submit case3 shelf case3 send0 paid dissent line1 press line1 show0 line0 show1 narrow')],check:c=>c.done('bar:won3')&&!c.f.files[3].exposed&&!c.f.files[3].dissent},
+    {name:'a dissent carries the stipulation',steps:[route,play('case3 send1 paid object3 line0 press line0 show1 line2 concede submit case3 free dissent')],check:c=>c.f.hearing.conceded.includes(2)&&c.f.hearing.points.join()==='4,0,0'&&c.f.hearing.sand===6},
+    {name:'silk speaks after the last grain falls',steps:[route,all.slice(0,3),play('case3 send0 send1 paid object3 line0 press line0 show1 line2 press line1 show0 silk2 publish')],check:c=>c.done('bar:law3')&&!c.f.files[3].exposed},
     {name:'No claims left to question with three turns to spare',steps:[route.slice(0,2),'buy:ink',route.slice(2),
       play('case0 send2 free waive line2 show2 line0 concede line1 concede mistrial')],
       check:c=>!c.f.hearing&&c.f.current===0&&file(c.f).exposed&&file(c.f).clues.includes(2)&&!c.has('ink')},

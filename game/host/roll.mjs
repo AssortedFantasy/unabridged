@@ -91,7 +91,9 @@ function search(c,add){
   const f=c.f,a=f.roll,m=a.missing.find(u=>u.k===a.unit)
   if(!m) return
   const methods=[
-    ['trail','Follow their tracks',c.rank('wild')>=2||a.service==='road','Wild 2 or stretcher duty.','A little way beyond the last fence you find a broken bootlace tied round a sapling. The foraging party have taken shelter in a sawpit.'],
+    f.post.done.includes('hunt')?
+      ['trail','Give the white hound their scent',true,'Follow the hound from the kennel road.','You give him an empty boot. Halfway along the cutting he comes back with the other boot in his mouth. Then a second dog comes round the corner in a coat you recognise. Your people have been running a little hospital down there.']:
+      ['trail','Follow their tracks',c.rank('wild')>=2||a.service==='road','Wild 2 or stretcher duty.','A little way beyond the last fence you find a broken bootlace tied round a sapling. The foraging party have taken shelter in a sawpit.'],
     ['rescue','Cut through the picket',c.rank('blade')>=3,'Blade 3. Risk 2 harm.','You go in light, cut the guy ropes and come out with the men who were detailed to pack away the tents.'],
     ['treat','Negotiate an exchange',c.rank('heart')>=3||c.trait('speech')>=2||f.end,'Heart 3, speech 2 or peace.','It takes all afternoon to find the right men in the other camp. They come over in pairs with an extra pair of boots between them.'],
     ['coach','Hire a carrier',true,'Three coin.','An old sheep cart comes in with six men in the bed and one upright in the seat, pretending to be the driver.'],

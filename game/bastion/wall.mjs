@@ -75,6 +75,13 @@ export function resolve(lines){
         l.pit=false
         continue
       }
+      // A rigged lift diverts one company before it can hit the wall.
+      // It must survive the works and get there, even in the projected row.
+      if(l.lift&&low(t)&&t.d<=1){
+        l.lift=false;l.trapped=false;l.saved=true
+        t.hp=0
+        continue
+      }
       if(t.d<=reach){
         if(l.guard)l.guard=false
         else l.wall=Math.max(0,l.wall-hit)
@@ -87,6 +94,7 @@ export function resolve(lines){
       l.lost=true
       l.army=[]
       l.pit=false
+      if(l.lift)l.lift=false
     }
   }
   return fallen
@@ -103,9 +111,10 @@ export function board(f,attack=false){
     const p=after[i]
     const name=(i===f.eye?'› ':'')+wards[i]
     if(l.lost)return name+(attack?' • yours':' • fallen')
-    const changed=l.wall!==p.wall||silhouette(l)!==silhouette(p)||l.pit!==p.pit||l.guard!==p.guard
-    const row=x=>x.wall+' wall'+(x.pit?' + ditch':'')+(x.guard?' + guard':'')+' • '+silhouette(x)
-    return name+' / '+weapon(l)+' / '+row(l)+(changed?' → '+(p.lost?'BREACH':row(p)):'')
+    const rescue=l.trapped&&!p.trapped
+    const changed=l.wall!==p.wall||silhouette(l)!==silhouette(p)||l.pit!==p.pit||l.guard!==p.guard||rescue
+    const row=x=>x.wall+' wall'+(x.pit?' + ditch':'')+(x.guard?' + guard':'')+(x.trapped?x.lift?' + lift ready':' + trapped':'')+' • '+silhouette(x)
+    return name+' / '+weapon(l)+' / '+row(l)+(changed?' → '+(p.lost?'BREACH':row(p))+(rescue?' • RESCUED':''):'')
   }).join('\n')
 }
 export function sights(c,add,attack=false){
@@ -121,7 +130,8 @@ export function sights(c,add,attack=false){
   if(!sling||attack)return
   for(const r of [1,2,3])if(sling.range!==r){
     const targets=f.lines.flatMap(l=>l.army).filter(t=>t.d===r)
-    add('aim'+r,'Set sling to '+r,{group:'Curtain',hours:0,hint:targets.map(troop).join(', ')||'No targets at that range.'},()=>{
+    const hint=f.phase==='rig'&&r===3?'All three opening columns.':targets.map(troop).join(', ')||'No targets at that range.'
+    add('aim'+r,'Set sling to '+r,{group:'Curtain',hours:0,hint},()=>{
       sling.range=r
       c.log(['','Wind down to the counterscarp.','Enter the orchard mark on the wheel.','Let out the whole rope.'][r])
     })

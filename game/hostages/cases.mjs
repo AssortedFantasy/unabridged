@@ -8,7 +8,7 @@ export function supplies(c,add,here){
   if(here('H')&&!f.doctor&&(!f.mother||!f.children))add('surgeon','Ask for the hospice cart',{group,hint:'Take the surgeon to the prison or smuggle the heirs. One trip.'},()=>{
     f.doctor='ready';c.log('The surgeon takes off her white cap and stuffs it in her mouth to show you how quiet she can be.')
   })
-  if(here('M')&&!f.ferry&&(!f.mother||!f.children||!f.union))add('ferry','Claim the market’s one free passage',{group,hint:'One passenger, for an escape, a visit or a marriage.'},()=>{
+  if(here('M')&&!f.ferry)add('ferry','Claim the market’s one free passage',{group,hint:'One passenger, for an escape, a visit or a marriage.'},()=>{
     f.ferry='ready';c.log('“Mind you,” says the winchman, “one arrival. If your passenger would like to go round a few times first, be my guest.”')
   })
 }
@@ -106,7 +106,7 @@ export function forge(c,add){
   })
 }
 export function ruling(f){
-  return [f.children?'Heirs · '+({cups:'Broken Cups',village:'at the farm',bound:'exchanged',wings:'flying school'})[f.children]:'',f.mother?'Pava · '+({tomb:'sealed away',debt:'released on prison labour',well:'free'})[f.mother]:'',f.union?'Bay and Sol · '+({out:'outlaws',home:'household',officer:'parted'})[f.union]:''].filter(Boolean).join(' · ')
+  return [f.children?'Heirs · '+({cups:'Broken Cups',village:'at the farm',bound:'exchanged',wings:'apprentice pilots'})[f.children]:'',f.mother?'Pava · '+({tomb:'sealed away',debt:'released on prison labour',well:'free'})[f.mother]:'',f.union?'Bay and Sol · '+({out:'outlaws',home:'household',officer:'parted'})[f.union]:''].filter(Boolean).join(' · ')
 }
 
 

@@ -151,7 +151,10 @@ export default {
     if(c.at!=='gryphonCote')return
     if(!f.won.school)return 'The brown one, Crumb, has appointed you a knight. She makes this clear by lifting you onto her back by the seat of your trousers.'
     if(!f.won.pair)return 'The white one is Thimble. Berwin can ride her if you tell him where to go. He points out a gold star at A3. “For style, if you like.”'
-    return [f.won.crown?'At the open gates of the palace the sea stands on end.':'Burel needs help in three parishes before you can storm the palace.',stars(f)+' stars. '+gear(c)].join('\n')
+    const ready=fronts.every(k=>f.won[k]),count=stars(f)
+    const state=f.won.crown?'At the open gates of the palace the sea stands on end.':
+      ready?'Three parishes have answered. The road to the palace stands open.':'Burel needs help in three parishes before you can storm the palace.'
+    return [state,count+(count===1?' star.':' stars.'),gear(c)].filter(Boolean).join('\n')
   },
   actions(c,add){
     if(c.at==='kiteDeck'&&c.f.won.crown)add('dock','Fly to the high mews',{group:'Travel',hint:'Crumb knows the way back to Twelve Towers.'},()=>{

@@ -14,18 +14,21 @@ const cohorts=[
   ['Quay gang',3,'They can file past a single painted mark. Take any route as a group of two.'],
   ['Choir',2,'The choir can sing a marching pace and quiet a panic.']
 ]
-const squad=f=>cohorts[f.wave.people[f.wave.focus]]
+const crossing=w=>[w.people[w.focus],...(w.partner!=null?[w.partner]:[])]
+const names=party=>party.map(i=>cohorts[i][0]).join(' and ')
+const load=party=>party.reduce((sum,i)=>sum+size(i),0)
 const guards=w=>w.lure>=0?w.lure:w.beat
 const gate=(w,i)=>w.gates[i]
 const size=i=>i===4?2:cohorts[i][1]
 const space=(f,i)=>{
   const w=f.wave,j=w.people[w.focus]
-  return [2,2,3][i]+Number(f.camp.includes(i))+Number(i===1&&(j===0||w.fast))
+  return [2,2,3][i]+Number(f.camp.includes(i))+Number(i===1&&(j===0||!!w.fast))
 }
 const restriction=(i,r)=>i===1&&r!==0?'Cradles need the laundry stair':i===2&&r===0?'The long room needs a level road':''
+const blocked=(f,party,i)=>party.map(j=>restriction(j,i)).find(Boolean)||(gate(f.wave,i)?'Path cooling':space(f,i)<load(party)?'Need '+load(party)+' places':'')
 function tell(f){
-  const w=f.wave
-  return 'Patrol at the '+track[guards(w)]+'. Next regular post, '+track[(w.beat+1)%3]+'. A used path closes for one turn. Each hold costs a turn. Move all six wards before turn ten ends.\n\nTurn '+w.round+' of 10 · alarm '+w.alarm+'/4 · '+w.tricks+' false bells. '+w.people.length+' wards remain.\n\n'+squad(f)[0]+' selected · '+squad(f)[2]+'\n'+track.map((name,i)=>name+': '+(gate(w,i)?'cooling':space(f,i)+' places'+(guards(w)===i?' (+2 alarm)':''))).join(' · ')
+  const w=f.wave,party=crossing(w)
+  return 'Patrol at the '+track[guards(w)]+'. Next regular post, '+track[(w.beat+1)%3]+'. A used path closes for one turn. Each hold costs a turn. Move all six wards before turn ten ends.\n\nTurn '+w.round+' of 10 · alarm '+w.alarm+'/4 · '+w.tricks+' false bells. '+w.people.length+' wards remain.\n\n'+names(party)+' · '+load(party)+' places needed. '+party.map(j=>cohorts[j][2]).join(' ')+'\n'+track.map((name,i)=>name+': '+(gate(w,i)?'cooling':space(f,i)+' places'+(guards(w)===i?' (+2 alarm)':''))).join(' · ')
 }
 export function balanceScene(c){
   const f=c.f
@@ -36,7 +39,7 @@ function success(c){
   const f=c.f
   const remaining=people.filter(k=>within(f,k))
   f.crew=remaining;f.wave=null;f.bellFree=true
-  c.log('The last of the choir take the road at a gentle trot. They turn back every little while to keep the rest of you in sight. The big iron hounds are waist deep now in soft red clay.')
+  c.log('The choir on the road take up the names of the six wards in turn. Every one of them answers. The big iron hounds are waist deep now in soft red clay.')
   c.log('Keeper Voss has one boot on and one off. His daughter comes down with the other boot full of eggs, and he puts his hand very clumsily on her head. “I’ve locked the door,” she tells him.')
   c.mark('descent','Landed the Hundredweight with every ward alive')
   c.give('gaolLink');c.xp('heart',3)
@@ -46,7 +49,7 @@ function success(c){
 }
 function launch(c){
   const f=c.f
-  f.wave={people:[0,1,2,3,4,5],focus:0,gates:[false,false,false],beat:c.day%3,lure:-1,alarm:0,
+  f.wave={people:[0,1,2,3,4,5],focus:0,fast:false,partner:null,gates:[false,false,false],beat:c.day%3,lure:-1,alarm:0,
     tricks:1+Number(quiet(c))+Number(f.camp.length===3)+Number(c.has('gaolBird')),round:1}
   f.menu=''
   c.log('The gauge settles. Three narrow crossings down into the field. Red light running down the hill above, a party of mounted men coming in a great circle. You get ten turns before the chains pull taut.')
@@ -68,21 +71,28 @@ function wave(c,add){
     w.gates=track.map((_,i)=>i===path)
     w.lure=-1
   }
-  for(const [idx,i] of w.people.entries()){
+  const party=crossing(w),team=names(party)
+  if(w.partner!=null)act('split','Separate the wards',{hours:0,hint:'Keep '+cohorts[party[0]][0]+' at the mark.'},()=>{
+    w.partner=null;c.log('The two lines draw apart. A narrow strip of grass is left standing between them.')
+  })
+  else for(const [idx,i] of w.people.entries()){
     if(idx===w.focus)continue
     act('ward'+i,'Signal the '+cohorts[i][0]+' · '+size(i),{hours:0,group:'Waiting wards',hint:cohorts[i][2]},()=>{
       w.focus=idx;c.log(cohorts[i][0]+' at the mark. '+cohorts[i][2])
     })
+    const pair=[party[0],i],ways=track.filter((_,r)=>!blocked(f,pair,r))
+    if(ways.length)act('beside'+i,'Bring '+cohorts[i][0]+' alongside '+team,{hours:0,group:'Share one crossing',hint:load(pair)+' places on '+ways.join(' or ')+'. Both wards in one turn. '+cohorts[i][2]},()=>{
+      w.partner=i;c.log('They knot two ward flags on one pole. '+names(pair)+' will cross together.')
+    })
   }
-  const j=w.people[w.focus],team=squad(f)[0]
   for(const [i,name] of track.entries()){
     const alert=guards(w)===i?2:0
-    const change=alert-Number(j===5)
+    const change=Math.max(-w.alarm,alert-Number(party.includes(5)))
     act('road'+i,'Send '+team+' by the '+name,{hours:0,
-      disabled:restriction(j,i)||(gate(w,i)?'Path cooling':space(f,i)<size(j)?'Need '+size(j)+' places':''),
+      disabled:blocked(f,party,i),
       hint:(change>0?'+'+change:change)+' alarm'+(w.alarm+change>=4?' · dispersal!':'')},()=>{
       w.alarm=Math.max(0,w.alarm+change)
-      c.log([
+      for(const j of party)c.log([
         'The men from the mill leap up and drag the rope through their hands. The quarry lift bangs down the shaft like a piston.',
         'Small dark bundles. No one moves until the last blanket has been tucked in.',
         'Each old lady keeps one hand on the next one’s hip. The last gives you a stately nod as she passes.',
@@ -91,10 +101,10 @@ function wave(c,add){
         'The first note is a long breath out. You feel a hundred shoulders drop.'
       ][j])
       if(alert)c.log('Hooves on the hard ground. You hear the click of a crossbow being set.')
-      if(j===0)w.fast=true
-      w.people.splice(w.focus,1);w.focus=0
+      if(party.includes(0))w.fast=true
+      w.people=w.people.filter(j=>!party.includes(j));w.focus=0;w.partner=null
       advance(i)
-      if(j===3&&f.wave)w.lure=i
+      if(party.includes(3)&&f.wave)w.lure=i
     })
   }
   act('lure','Sound a false bell',{hours:0,disabled:w.tricks?'':'None left',hint:'Move the patrol to the next path for this turn. No time lost.'},()=>{

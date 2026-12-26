@@ -111,7 +111,7 @@ export function whaleDock(c,add){
   if(f.lesson){finishLesson(c,add);return}
   const next=calls(w,c.hour).find(([id])=>id===c.at)
   if(at(w,c.hour)===berths[c.at])board(c,add)
-  else if(next)add('awaitWhale','Wait for Kettle',{group,hours:next[1],hint:'Wait until she docks here.'},()=>{
+  else if(next)add('awaitWhale','Wait for Kettle',{group,scheduled:true,hours:next[1],hint:'Wait until she docks here.'},()=>{
     c.log('On the horizon a neat row of umbrellas. Even before you see her you hear the little feet on the gangway.')
   })
   if(!w.berths.length)add('route','Start a route lesson',{group,hours:0,hint:'Fly to a different port. '+trainingLimit(f)+' moving turns. Land to teach the shuttle or continue flying.',disabled:unavailable(f)},()=>{

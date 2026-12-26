@@ -17,7 +17,7 @@ Race time runs in beats. Travel away and come back to resume. Ask to get off if 
 
 A flying object falls in the lane where it went up, after your move on the indicated beat. Move out of the lane to make Rollo catch it. Stay under it while airborne to take it aboard.
 
-**Lunch** lasts five beats. Cover is the noise you can get away with. Release wind before each rise. The advance list shows the next cover values. Pepper adds 4 cover on the following beat. Blaming the groom diverts the next audible indiscretion. A projectile can still land during lunch.
+**Lunch** lasts five beats. Cover is the noise you can get away with. Release wind before each rise. The advance list shows the next cover values. Pepper adds 4 cover on the following beat. Blaming the groom diverts the next audible indiscretion. A hot pie falling on you after the bow adds 2 wind and can cause a separate interruption. Bow under the table to leave it for Rollo or catch it in a hat to throw later.
 
 **Over the rooftops**, Business gains 1 length on her first beat, then 2, 3, 4, 4 and 4 if left alone. Hit Rollo to gain the lengths shown, cancel that beat’s stride and send the horse back to 1 next beat. A hit in the middle of the run can buy more time than an early throw.
 

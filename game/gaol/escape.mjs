@@ -116,7 +116,7 @@ function room(c,add){
     }
     if(f.valve&&((level<4&&f.valve>0)||(level&&f.valve<0))){
       const h=f.valve>0?4-level:level
-      act('ride','Wait for the '+(f.valve>0?'top':'bottom')+' mark',{hours:h,hint:!second(c)&&h>=next(c)?'Crosses a weighing':''},()=>{
+      act('ride','Wait for the '+(f.valve>0?'top':'bottom')+' mark',{scheduled:true,hours:h,hint:!second(c)&&h>=next(c)?'Crosses a weighing':''},()=>{
         c.log('You drape yourself over the mast and watch the stars in the tank.')
       })
     }

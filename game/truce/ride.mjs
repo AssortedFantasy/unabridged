@@ -25,7 +25,37 @@ const blow=(f,side)=>{
 }
 const next=r=>beats[r]?town[beats[r][0]]+' '+beats[r][1]+' and '+town[beats[r][2]]+' '+beats[r][3]:''
 const reset=()=>({order:[-1,-1,-1],lantern:-1,call:-1,reserve:-1})
-export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0,shortcut:false,exile:-1,trainAt:-1,trainTo:-1})
+export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0,shortcut:false,exile:-1,trainAt:-1,trainTo:-1,watch:[]})
+// One pair of neighbours can share the white switch. They remember each
+// other on a retry and as companions in the household vote. Amending releases it.
+const watchText=f=>f.watch?.length?'Shared watch · '+f.watch.map(i=>town[i]).join(' and ')+(f.watch.every(i=>f.hits[i])?' · both guards down.':' · one guard covers both.'):''
+const guarded=(f,i)=>!f.hits[i]||!!(f.watch?.includes(i)&&f.watch.some(j=>!f.hits[j]))
+const broken=[
+  'A farrier comes round the corner of the ring with a face full of white crystals. He has just finished hammering the alarm on the last whole anvil.',
+  'People from the upper flats are carrying their elders downstairs. Someone stationed at every ninth step tells them how far they have to go.',
+  'The dry docks have parted company with the saddle. The night shift is still out there on the end of a single chain.',
+  'The crossing has gone. Two girls on opposite banks are trying to catch one another’s fishhooks.',
+  'The hospital is breathing through the one air hose left in the lake. At the pump the men change places every thirty strokes.',
+  'A fresh crack in the bronze admits a thin line of daylight. Everyone is talking very loud in the sudden quiet.'
+]
+export function fieldScene(f,i){
+  if(!f.marching||f.end)return ''
+  return paragraphs([f.hits[i]===2?'The houses are gone. The people of '+town[i]+' sleep in the streets they remember.':f.hits[i]?broken[i]:'',
+    f.watch?.includes(i)?watchText(f):''])
+}
+export function watch(c,add,i){
+  const f=c.f
+  if(!f.marching||f.victory||!f.hits[i]||f.watch?.length)return
+  // No use promising a guard after this town's last blow, except in a rout.
+  if(!f.failed&&!beats.slice(f.round).some(b=>b[0]===i||b[2]===i))return
+  const a=choose(add,'The white switch')
+  for(const j of ring)if(near(i,j)&&(f.failed||!f.hits[j]))
+    a('watch'+j,'Share the watch with '+town[j],
+      'Both towns guard for 1 until both are breached. They become preferred companions. One pair until you reopen the draft.'+(f.failed?' Takes effect on the next ride.':''),()=>{
+        f.watch=[i,j]
+        c.log('You split the switch down the middle. Half goes up the road to '+town[j]+'. The other half stays here. A woman tests it against her palm. From up the road, quite distinctly, comes the sound of the slap.\n\n'+(f.failed?'They will stand watch together when you overtake the mare.':watchText(f)))
+      },'',1)
+}
 const exodus=[
   'Siv has taken her tent down. With the great canvas spread across their shoulders the nine squadrons look like one enormous white bird, climbing out of the grass.',
   'No ship of the line answers the signal. Then the washing starts to come down. A hundred thousand little sails on ropes across the sky. The people have kept their own navy.',
@@ -76,7 +106,7 @@ const long=(f,k,i)=>i>=0&&(!reaches(f,k,i)||(f.station[k]>=0&&f.station[k]!==i&&
 const forced=(f,orders=f.order)=>seats.filter(k=>long(f,k,orders[k]))
 const limit=f=>f.stories.length===6&&!f.shortcut?2:1
 const strength=(f,i,orders=f.order)=>{
-  const garrison=f.hits[i]===0?1:0
+  const garrison=Number(guarded(f,i))
   const guard=seats.reduce((n,k)=>n+(orders[k]===i?power(f,k,i):0),0)
   return garrison+guard+Number(f.lantern===i)+Number(f.call===i)+Number(f.reserve===i)+2*Number(f.trainTo===i)
 }
@@ -88,10 +118,11 @@ const outlook=(f,o=f.order)=>dot([prediction(f,0,o),prediction(f,1,o)])
 const status=f=>dot([f.held+'/8 held',f.heard+'/6 voices',f.cut+'/5 cuts','Wounded '+list(ring.filter(i=>f.hits[i]===1).map(i=>town[i])),'Lost '+list(ring.filter(i=>f.hits[i]===2).map(i=>town[i]))])
 const tell=(f,k)=>flag[k]+' '+power(f,k,-1)+(interest(f,k)?' (+1 at '+town[claim[k]]+')':'')+' · '+(f.station[k]<0?'rested':'from '+town[f.station[k]])
 export function warScene(f){
-  if(f.failed)return paragraphs([status(f),'The mare has bolted. Your couriers can take a short cut across the turns of the mane. Reform the line or reopen the conference. Each attempt starts with fresh forces.'])
+  if(f.failed)return paragraphs([status(f),'The mare has bolted. Your couriers can take a short cut across the turns of the mane. Reform the line or reopen the conference. Each attempt starts with fresh forces.',
+    f.watch?.length?'Shared watch · '+f.watch.map(i=>town[i]).join(' and ')+'. Overtake the mare to keep it.':'Before you ride again, visit a wounded or lost town to share its watch with a neighbour.'])
   if(!f.marching)return paragraphs([phrase(f),writ(f.d),'A gold hand bigger than the moon comes out of the sky to take the reins. It is the returning god of cavalry. The people under her hand have asked you to stop her.','Rally the signatories against six pairs of blows. Hold at least eight of twelve. You can travel and return between blows.'])
   if(f.help)return paragraphs([
-    'Towns guard themselves for 1 until breached. A second breach costs the town. Every town comes under attack twice. Hold eight blows to keep the god out of the saddle. A lost campaign lets you redraft from scratch.',
+    'Towns guard themselves for 1 until breached. Visit a wounded town before its second blow to share the watch of an intact neighbour. One pair can guard both towns until both are wounded. A second breach costs the town. Hold eight blows to keep the god out of the saddle. A lost campaign lets you redraft from scratch.',
     'Each signatory may reinforce one target. Strength 1 + 1 with two or more towns + 1 as marshal + 1 at its special interest if held or granted passage. Exact defence lets you hear the rider’s voice. Excess defence cuts her tack.',
     'A company marches one town either way around the ring or stays put. Let it rest for one beat to regain full range. It also needs a supply base at or next to its target (a holding or a free home town), or an interest there with access.',
     'One forced march per beat ignores both restrictions. Signatories who shared a dish also share bases. Each chartered or free town can light a beacon once per ride for 1. Each embassy can lend one courier for 1 anywhere. Bring bread to train reserves. All orders can be changed before the blow.',
@@ -101,6 +132,7 @@ export function warScene(f){
     'Beat '+(f.round+1)+'/6 · '+beats[f.round][4],
     outlook(f)+'\n'+dot([next(f.round+1)&&'Next · '+next(f.round+1),'Forced '+forced(f).length+'/'+limit(f)+(limit(f)>1?' (second march once)':''),f.stores+' reserves']),
     phrase(f)+'\n'+status(f),
+    watchText(f),
     f.exile>=0?flag[f.exile]+' train · '+town[f.trainAt]+' → '+(town[f.trainTo]||'reserve')+'. Choose a stop each beat to add 2.':'',
     f.round===0?'Match the blow to hear a voice, exceed it to cut tack. A breach silences the town’s guard. Hold eight of twelve blows. Read field orders for movement.':''
   ])
@@ -111,7 +143,9 @@ function resolve(c){
     const [i,n]=blow(f,s),p=strength(f,i)
     if(p<n){
       f.hits[i]++
-      events.push(town[i]+(f.hits[i]===1?' loses its guard. Fire buckets begin to go up the stairs.':' falls. In the dust you can see the white rectangles where the houses stood.'))
+      events.push(town[i]+(f.hits[i]===2?' falls. In the dust you can see the white rectangles where the houses stood.':
+        guarded(f,i)?' loses its own guard. The other half of the watch answers.':' loses its guard. Fire buckets begin to go up the stairs.'))
+      if(f.round===0&&s===0&&!f.watch?.length)events.push('The printer offers you his knife. “Take it up there and split the switch. They can share a neighbour’s guard.”')
     }else{
       f.held++
       if(p===n){events.push(town[i]+' holds. '+(voice[f.heard]||'You call back to Ivet and she answers.'));f.heard++}
@@ -139,7 +173,7 @@ export function ride(c,add){
   const war=choose(add,'The returning rider')
   if(f.failed){
     war('retry','Overtake the mare','Reset the campaign, including wounds and spent beacons. Keep unspent reserves.',()=>{
-      Object.assign(f,muster(),{failed:false,stores:f.stores,exile:f.exile,trainAt:f.trainAt});c.log('The road doubles back. The tents are standing again. You ride in ahead of the whistle.')
+      Object.assign(f,muster(),{failed:false,stores:f.stores,exile:f.exile,trainAt:f.trainAt,watch:f.watch||[]});c.log('The road doubles back. The tents are standing again. You ride in ahead of the whistle.')
     },'',3)
     war('amend','Call the powers back','Reopen the draft with all embassy work and unspent reserves intact. Releases the train from its bargain.',()=>{
       Object.assign(f,muster(),{failed:false,signed:null,marching:false,page:0,stores:f.stores})

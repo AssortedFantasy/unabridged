@@ -1,4 +1,4 @@
-// The optional end of the royal foster route. Only the deed crosses the
+// The optional end of the royal foster route. Only deeds and items cross the
 // module boundary. Foster names are player text and never become object keys.
 import {worker} from './portraits.mjs'
 import {give} from './rules.mjs'
@@ -16,14 +16,14 @@ export function fosterLead(c){
   const h=c.f.foster
   if(!c.done('hostages:wardsAtCups')||h?.settled)return ''
   if(!h)return 'Visit Pip and Nim at Broken Cups.'
-  if(h.errand&&!h.answer)return 'Find Nim’s aunt on the Windward Steps.'
+  if(h.errand&&!h.answer)return c.done('hostages:kinMail')?'Open the birthday post at Broken Cups.':'Find Nim’s aunt on the Windward Steps.'
   return 'Settle the children’s new household at Broken Cups.'
 }
 export function fosterActions(c,add){
   if(!c.done('hostages:wardsAtCups'))return
   const f=c.f,u=f.cups||{decisions:{}},h=f.foster
   const group='Two children under the bridge'
-  if(c.at==='high'&&h?.errand&&!h.answer){
+  if(c.at==='high'&&h?.errand&&!h.answer&&!h.settled){
     add('aunt','Look for Nim’s aunt among the horse tents',{group},()=>{
       h.answer=true
       c.log('You find her sitting under a sleeping horse with a bucket between her knees. “Nim wants to know if he can come? Of course he can come. Bring them both. But who sent you?”\n\nYou show her Pip’s note. She folds it twice. “A clever girl. Can you tell me why he didn’t write to me himself?”')
@@ -52,7 +52,11 @@ export function fosterActions(c,add){
     })
     return
   }
-  if(!h.errand)add('invite','Take Pip’s note to the Windward Steps',{group,hours:0,hint:'Meet their aunt among the horse tents.'},()=>{
+  if(!h.answer&&c.done('hostages:kinMail'))add('reply','Unfold the letter inside Pip’s stamp',{group,hours:0,hint:'Nim’s aunt has replied. Skip the trip to the Windward Steps.'},()=>{
+    h.answer=true
+    c.log('There is a whole drawing on the back of the stamp. Pip passes you a pin to unroll it. From the horse tents a fine line crosses a pass, runs down to the bridge and ends on the tip of Nim’s finger. “She says we can both come,” he says. “Look how many times she’s rubbed that line out.”')
+  })
+  if(!h.errand&&!h.answer)add('invite','Take Pip’s note to the Windward Steps',{group,hours:0,hint:'Meet their aunt among the horse tents.'},()=>{
     h.errand=true;c.log('Pip gives you the letter. She has drawn a horse and a door and the whole distance between them.')
   })
   if(!h.ask)add('listen','Ask Nim what he wants',{group},()=>{

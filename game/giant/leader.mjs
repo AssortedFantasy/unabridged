@@ -77,15 +77,17 @@ function hand(c,add,r){
     c.xp('wild',3);c.mark('one','Took the one fish beyond the hollow latitude')
     c.log('You pull.\n\nIt comes the width of a hand up on the rock and the whole weight of the sea comes off behind it. There is a thick noise as if the roof of a house had settled in snow. The boat goes on, lifted for a moment clear of the water by the rope, and breaks through a little blind wave into the pool on the other side.\n\nIn the pool you get your feet under you. Both hands on the bare rock. The end of the rope goes by and you take it again without having to think. Again. Again. And when at last you have your cheek against the jaw you go on turning your wrists inward in little short strokes.\n\nThe tail, still in deep water, has made a whiteness the size of a town. It beats once more. You feel it come the entire way up the backbone. About halfway along the cheek the last little movement dies.\n\nThe line is loose in your hands.')
   })
-  if(r.stage==='2')add('free','Turn the iron back through the hole',{hours:96,hint:'Release the fish alive. End the hunt for good, with no ear stone. Four days home.'+(b.water<c.hour+96?' Run dry on the way. Risk 8 health.':'')},()=>{
+  if(r.stage!=='2')return
+  const back=add('free','Turn the iron back through the hole',{hours:96,hint:'Release the fish alive. End the hunt for good, with no ear stone.'},()=>{
     const f=c.f
     f.end=c.hour;f.landing=null;f.boat=null;f.released=true;f.heard=[];f.returned++
     c.move(home)
-    if(b.water<c.hour+96)c.hurt(8)
+    if(b.water<c.hour+back.hours)c.hurt(8)
     c.mark('free','Took the iron out of the great fish')
     setLog(c,'Let it swim.')
     c.log('The hole is just the size of your thumb. The barb comes through backwards without catching. '+(f.cut?'You feel along the other ridges for the iron you have left there over the years. The skin has grown unbroken over it.':'You put the hook away in a fold of your shirt.')+'\n\nYou lift the turns off the pins. For a long time the fish leans its head against the boat. You have time to get the sweep out and ship it again. When it moves away the boat falls towards it and the gunwale goes under.\n\nOn the fourth morning you come home. A line of wet stones runs up the beach, one after the other tipping back and forth on their long edges. You know what makes them do that.')
   })
+  if(b.water<c.hour+back.hours)back.hint+=' Run dry on the way. Risk 8 health.'
 }
 export function beach(c,add){
   const r=c.f.landing,b=c.f.boat

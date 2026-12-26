@@ -77,7 +77,7 @@ export function actions(c,add){
        if(f.hob===3){
          c.mark('pewter','Brought the kitchen army home')
          c.give('hostTin')
-         c.log('The kitchen army will serve in the lid of its biscuit tin. Recruit them under Companies or show the tin to the armies at the Windward Steps.')
+         c.log('The kitchen army will serve in the lid of its biscuit tin. '+(f.end||f.won?'Show the tin to the armies at the Windward Steps.':'Recruit them under Companies or show the tin to the armies at the Windward Steps.'))
        }
      }else{f.grate=out;c.log(msg+'.')}
    })

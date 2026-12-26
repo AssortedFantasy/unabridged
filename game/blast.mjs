@@ -85,7 +85,8 @@ export default {
     const f=c.f,r=f.race
     if(!r)return f.agreed?'Privy: '+f.runner+' · '+(meals[f.meal]?.[0]||'no breakfast')+' · '+(bets[f.bet]?.[0]||'no bet')+'. '+card(c)+' '+calling(c)[0]+' trick: '+calling(c)[1]+'.':'A man at the head of the queue has been holding the same position for so long that his knees have gone white.'
     if(r.stage==='result')return resultScene(c)
-    return events[r.stage][0](c)+(r.stage==='sky'||r.stage==='finish'?'\n\n'+remember(c):'')
+    const score=r.bet===3&&r.stage!=='finish'?'\n\nSporting double · hits '+r.hits+'/2'+(r.hush?' · lost at lunch.':r.stage==='sky'?' · silent lunch.':'.'):''
+    return events[r.stage][0](c)+score+(r.stage==='sky'||r.stage==='finish'?'\n\n'+remember(c):'')
   },
   actions(c,add){
     if(c.at!==place)return

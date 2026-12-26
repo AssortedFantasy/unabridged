@@ -1,6 +1,7 @@
 // crownHall off orchard. crown:years, :succession, :winter (Hunt over),
 // :laws (crownSeal), :horns (crownHorn), :works (crownShip).
-// :war (three embassies), :dawn (crownFang victory), :little or :ransom,
+// :war (three embassies), :sortie (turned a garrison against the dragon),
+// :dawn (crownFang victory), :little or :ransom,
 // :union (new heir), :morning (peace), :vows (all promises fulfilled).
 // Fief clocks advance exclusively on crown:pass. No passive time pressure.
 // Add playable local material to lands or a private module beside it.

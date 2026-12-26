@@ -186,7 +186,7 @@ function hole(c,add) {
     }
     case 'noon': {
       const hour=[6,18,12][a.shadow]
-      add('stand','Stand in the third shadow',{hours:(hour-c.time+24)%24,group:'Tower',hint:'Remain until '+hour+':00.'},()=>{
+      add('stand','Stand in the third shadow',{scheduled:true,hours:(hour-c.time+24)%24,group:'Tower',hint:'Remain until '+hour+':00.'},()=>{
         finish(c,k,'In the short hour of the shadow your hands are larger than the basin and you can see your own hat on the road below.')
       })
       if(c.has('oil'))add('torch','Hold a lamp against the wall',{group:'Tower',cost:{oil:1}},()=>{

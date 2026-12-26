@@ -53,7 +53,16 @@ function swear(c,i,how){
  c.xp(how==='open'?'guile':'heart',1)
  c.mark(how+i,(how==='open'?'Summoned ':'Kept faith with ')+names[i]+' at the Queens’ Pool')
  c.log(cases[i][3]+(how==='open'?'\n\nA clerk takes the witness’s chain of office.':'\n\nHara turns her back until you have sealed the paper.'))
- if(f.depo.every(Boolean))c.log('Edra has remembered a last instruction. “There’s a note in my pin. I put it there myself, but we kept trading pins at the bridges. Find it before the prior does.”')
+ if(i===f.ruler&&how==='open'){
+   c.log([
+     'The white canons file after Sev. The widows have brought their own bench.',
+     'Dara drops the keys of the Fort into the lap of a man with a wooden knee. “You’ve been after my chair. Here it is.”',
+     'Rin keeps one hand on the chair. A woman from the fish market sits on it till she lets go.',
+     'One of the ground nest keepers catches Edra by the sleeve. “Shall we still call you Highness?” “If you want me to drop an egg.” She hands over the keys.',
+     'The guild deputation turns round in the doorway. Five women who came to sweep the hall take the oven bench.'
+   ][i])
+ }
+ if(f.depo.every(Boolean))c.log('Edra has remembered a last instruction. “There’s a note in my pin. I put it there myself. At the bridges you trade pins the second time you meet somebody. Find mine before the prior does.”')
 }
 const outcomes={
  bench:{name:'Put Sev on trial before the five palaces',after:'The five palaces have benches on the hill. Even the crowned head must come down and sit on one when a bell rings.',text:'They keep the old man out under the sky until he admits it. “I had a promise of my own. The flock was to come home before the last ground nest hatched. It is seven hundred years since I set foot here.” Hara takes him up to the nest. There are five tiny birds there, just out of the shell. She makes him stay to feed them.'},

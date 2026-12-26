@@ -34,7 +34,7 @@ After the vigil at [Penny Stairs](grief.md), you can answer Polly’s jam-paper 
 
 ## Button Hill
 
-After any ending, **count heads with Noll** at the wedding gate. Follow him to another house on the moor. Sal needs help delivering three little houses of her own. Nothing you do here changes who survived the wedding.
+After any ending, **count heads with Noll** at the wedding gate. Follow him to another house on the moor. Sal needs help delivering three little houses of her own. The triplets can help anyone still in the wall.
 
 Each rider pulls on the pivot by their weight times their position. Add up the four pulls. Keep the total within three either way. A slide into an occupied spot swaps the two riders. Catch each baby at zero with the pull no further than one from level. You can reset the whole roof.
 
@@ -67,7 +67,7 @@ In the kitchen feel for the maker’s mark and open the pie. In the bedroom open
 
 Fish up the kitchen chimney after opening the pie and cut the weight free after using the pump bar in the bedroom. Read the articles, lace the two boots at the high table and send Jill walking. The guests escape and you get the latch. Anyone still trapped dies.
 
-You can instead give a still-captive Crook to the house. He lives in the wall, Jill and the guests escape, and any trapped newlyweds die. Fire earns two gems and kills everyone left inside.
+After reading the articles, you can give **any one living captive** to the house at the high table. They live in the wall. Jill and the guests escape, and the other captives still trapped die. Free the others first to spare them. Fire earns two gems and kills everyone left inside.
 
 ### The other brides
 
@@ -100,6 +100,10 @@ Use these calls in any birth order. Let the normal caller take each beat.
 - Royal nursery · north, north, east, east, north, north, north.
 
 Jill sleeping, the history or inquest, the chandler’s bench or a perfect landing adds one beat. The bonuses don’t stack. Catch the nursery to keep the Eggshell coracle, visit the Queens’ Pool from Button Hill and station a house there.
+
+### The fourteenth house
+
+If Kit, Polly, Crook or Jill is still in the wall after the thirteen doors, go back to the wedding gate. Fit the thirteenth hinge to let the neighbours share the weight. This costs you the charm for good and gives you the latch to Stillwater. Whoever was in the wall can walk out. You can now speak to them if they were one of the three captives and finish any business they had with the other survivors. The dead stay dead.
 
 ### The tenants
 

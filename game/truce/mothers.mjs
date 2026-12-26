@@ -40,11 +40,12 @@ const canPledge=(f,k,i)=>k===3||f.signed.includes(k)&&inside(f,k,i)
 export const claims=(f,i)=>f.warrant.flatMap((x,k)=>x===i?[k]:[])
 const route=(c,f,i)=>f.carter===i||c.done('frontier:mobile')&&f.slate[i]===4
 const guild=(c,f,i)=>c.done('frontier:market')&&f.slate.includes(4)&&f.slate[i]!==4&&f.slate[i]>=0
+const companions=(f,i)=>f.watch?.includes(i)?[...new Set([...desires[i][2],...f.watch.filter(j=>j!==i)])]:desires[i][2]
 export function ballot(c,i,f=c.f){
   const site=f.slate[i]
   if(site<0)return {ok:false,n:0,line:'No destination.'}
   const allies=atSite(f,site).filter(x=>x!==i)
-  const [,where,who]=desires[i]
+  const where=desires[i][1],who=companions(f,i)
   const land=where.includes(site)||site===4
   const company=allies.some(j=>who.includes(j))
   const kin=claims(f,i)
@@ -65,7 +66,7 @@ const row=(c,f,i)=>{
   return dot([town[i],sites[f.slate[i]]||'unplaced',v.ok?'yes':f.d.map[i]===3?'veto':'no',v.line])
 }
 const roster=(c,f)=>tables(c).filter(j=>f.slate.includes(j)).map(j=>sites[j]+' · '+atSite(f,j).map(i=>town[i]+(ballot(c,i,f).ok?' ✓':' ×')).join(' + ')).join('\n')
-const briefs=i=>'Wants '+desires[i][1].map(k=>sites[k]).join(' or ')+', with '+desires[i][2].map(k=>town[k]).join(' or ')+'.'
+const briefs=(f,i)=>'Wants '+desires[i][1].map(k=>sites[k]).join(' or ')+', with '+companions(f,i).map(k=>town[k]).join(' or ')+'.'
 const available=f=>[...f.signed,3]
 const full=f=>!f.slate.includes(-1)&&f.slate.every(j=>atSite(f,j).length===2)
 const consents=c=>{
@@ -85,7 +86,7 @@ export function aftermath(c,i){
   if(f.packed.includes(i))return 'The houses of '+town[i]+' are bundled up in their own curtains. Everything is ready for the move.'
   return paragraphs([
     f.hits[i]===2?'Tents mark the outlines of the lost houses. The survivors have built a model of the town out of broken dishes.':f.hits[i]===1?'The old guardhouse has lost its roof. The town gathers under a sail.':'Every house is standing.',
-    guides[i],f.cradle?mothers[i]+' · “'+desires[i][0]+'” '+briefs(i):''
+    guides[i],f.cradle?mothers[i]+' · “'+desires[i][0]+'” '+briefs(f,i):''
   ])
 }
 export function pack(c,add,i){
@@ -116,7 +117,7 @@ export function civicScene(c){
   if(!f.cradle)return paragraphs([fourth,'Invite the householders to a second conference. The signatures and offices you won still matter.'])
   if(f.docket==='assign')return paragraphs([
     mothers[i]+' · '+careers[i]+' of '+town[i]+' · '+flag[f.d.map[i]],'“'+desires[i][0]+'”',
-    briefs(i)+' '+row(c,f,i),roster(c,f)
+    briefs(f,i)+' '+row(c,f,i),roster(c,f)
   ])
   if(f.docket==='warrants')return paragraphs([
     'Each signatory may sponsor one town it holds, a free home town or a town where it has passage. Ivet may sponsor any one. Multiple warrants can stack. A warrant obliges the town to keep a consulate before it can trade.',
@@ -154,7 +155,7 @@ export function conference(c,add){
   if(f.docket)menu('houses','Return to the householders','Keep the current plan.')
   if(!f.docket){
     const place=choose(add,'Households')
-    for(const j of ring)place('choose'+j,town[j]+' · '+(sites[f.slate[j]]||'choose a home'),briefs(j)+' '+(f.packed.includes(j)?'Packed.':conditions[f.hits[j]]+'.'),()=>{
+    for(const j of ring)place('choose'+j,town[j]+' · '+(sites[f.slate[j]]||'choose a home'),briefs(f,j)+' '+(f.packed.includes(j)?'Packed.':conditions[f.hits[j]]+'.'),()=>{
       f.candidate=j;f.docket='assign';c.log(mothers[j]+' · “'+desires[j][0]+'”')
     })
     menu('warrants','Issue or move warrants','One point per sponsor. Review each vote.')

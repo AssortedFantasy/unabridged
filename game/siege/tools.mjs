@@ -1,6 +1,6 @@
 import {here,inner,either,step,teeth,say,noise,zero,label,name,clamp} from './site.mjs'
-import {hit,shorten} from './hunt.mjs'
-import {go,tab,consumeRemedy} from './turn.mjs'
+import {hit,shorten,dress} from './hunt.mjs'
+import {selected,tab,consumeRemedy} from './turn.mjs'
 import {smother} from './air.mjs'
 
 function recover(g,n) {
@@ -26,9 +26,9 @@ function shards(g,i) {
 const uses={
   wrap:['Cover your mouth','cloth wool fiber textile garment','Six beats of clean air.',g=>{g.mask=7;say(g,'Your breath comes back warm.')}],
   dressing:['Bind your wound','medicine cloth linen herb','Stop bleeding. Regain 3 strength.',g=>recover(g,3)],
-  feed:['Toss food','food meat fish grain bait','Draw a beast to your feet. Distracts it for two beats.',g=>feed(g,g.at)],
-  glass:['Break glass','glass ceramic gem crystal','Loud. Hurt the first beast to enter this space.',g=>shards(g,g.at)],
-  flash:['Raise a light','oil wax candle torch lamp','Seven beats of light. Slinks shy away.',g=>flare(g,g.at)],
+  feed:['Toss food','food meat fish grain bait','Lure the pack. The first beast to enter stops for two beats.',feed],
+  glass:['Break glass','glass ceramic gem crystal','Loud. Hurt the first beast to enter.',shards],
+  flash:['Raise a light','oil wax candle torch lamp','Seven beats of light. Slinks here recoil.',flare],
   spark:['Start a fire','oil fuel charcoal','Burn this room. Spreads heat and smoke. Permanent damage possible.',g=>{
     g.map[g.at].fire=2;g.map[g.at].fuel++;say(g,'The floor catches.')
   }],
@@ -44,14 +44,34 @@ function candidates(c,key) {
   const tags=uses[key][1].split(' ')
   return Object.keys(c.state.bag).filter(k=>c.has(k)&&!c.wears(k)&&!['coin','key'].includes(k)&&c.item(k).tags.some(t=>tags.includes(t)))
 }
+// The old quick actions for common cloth and herbs stay on the person page.
+// Other supplies use the same item picker and rehearsal costs as self-care.
+const extraAid=c=>candidates(c,'dressing').filter(k=>k!=='herb'&&k!=='cloth')
+export function medicine(c,add){
+  const g=c.f.game,p=selected(g)
+  if(p.at===g.at&&(p.hp<p.max||p.bleed)&&extraAid(c).length){
+    tab(g,add,'treatpack','Treat '+p.name+' from your pack','spend','Help',
+      'Choose another dressing or medicine. Stop bleeding and restore 3 strength.',{key:'dressing',patient:p.id})
+  }
+}
+const ranged=['feed','glass','flash']
 export function kit(c,add,play) {
-  const g=c.f.game,m=g.map[g.at]
+  const g=c.f.game
   if(g.menu==='spend') {
-    const key=g.focus,items=candidates(c,key)
+    const key=g.focus.key||g.focus,at=g.focus.target??g.at
+    const patient=g.folk.find(p=>p.id===g.focus.patient)
+    const items=patient?extraAid(c):candidates(c,key)
+    const aim=ranged.includes(key)
+    if(aim){
+      const targets=[g.at,...here(g,g.at).filter(e=>!e.hp).map(e=>either(e,g.at))]
+      for(const i of targets)if(i!==at)tab(g,add,'aim'+i,'Aim at '+name(g,i),'spend','Change target',
+        (i===g.at?'Here. ':'Through the opening. ')+uses[key][2],{key,target:i})
+    }
     const start=Math.max(0,Math.min(g.page*6,Math.floor((items.length-1)/6)*6))
     for(const id of items.slice(start,start+6)) play('spend'+id,'Use '+c.item(id).name,{
-      group:'Choose one item',cost:{[id]:1},hint:uses[key][2]+(g.drill?'':' Uses this item permanently.')
-    },()=>uses[key][3](g))
+      group:patient?'Treat '+patient.name:aim?'Target • '+name(g,at):'Choose one item',cost:{[id]:1},
+      hint:(patient?'Restore 3 strength to '+patient.name+'.':(aim?label(at)+' • ':'')+uses[key][2])+(g.drill?'':' Uses this item permanently.')
+    },()=>patient?dress(g,patient,3):uses[key][3](g,at))
     if(start>0) add('prev','Previous items',zero,()=>{g.page--})
     if(start+6<items.length) add('more','More items',zero,()=>{g.page++})
     return
@@ -59,7 +79,7 @@ export function kit(c,add,play) {
   for(const [key,[text,,hint]] of Object.entries(uses)) {
     if(key==='spark'&&!inner(g.at)) continue
     if(key==='dressing'&&!g.bleed&&g.life===g.max) continue
-    if(candidates(c,key).length) tab(g,add,key,text,'spend','Pack',hint,key)
+    if(candidates(c,key).length) tab(g,add,key,text,'spend','Pack',hint+(ranged.includes(key)?' Here or through an open gap.':''),key)
   }
   if(g.kit && (g.bleed||g.life<g.max)) play('tonic','Use a house remedy',{group:'Stores',hint:'Regain 4 strength.'},()=>{
     consumeRemedy(g);recover(g,4)
@@ -117,7 +137,8 @@ export const signalPower=g=>clamp(5+g.neighbours+Number(g.past.includes('ally'))
 export function signal(c,add,play) {
   const g=c.f.game,m=g.map[g.at]
   if(!g.alarm) {
-    const loud=m.bell||c.state.bag.maskBell||c.state.bag.packBell||c.state.bag.huntHorn
+    const loud=m.bell||Object.keys(c.state.bag).some(k=>c.has(k)&&
+      (['maskBell','packBell','huntHorn'].includes(k)||c.item(k).tags.includes('bell')))
     const n=signalPower(g)+Number(!!loud)*5
     play('sound',loud?'Ring the alarm':'Shout for the watch',{group:'Alarm',
       hint:'Bring help '+n+' beats sooner. One call. Very loud.'},()=>{

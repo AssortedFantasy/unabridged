@@ -31,6 +31,10 @@ Your own engines and ditches now fight for the walking giant. Breached wards ret
 
 Any troop can be sent from range three without supplies. Prisoners start at one. After the truce above, release the stonecart at the Ovens and the ladders at the Minster. Sound the charge twice and climb. To silence a work for one charge use oil, an evacuated guide from that ward, a truce, Guile 4, an equipped Stoke bell or the King’s pennon.
 
+If people are trapped, **Rig the cellar lift** in their ward before you take it. One order and one leftover load of stone set up the counterweight. The first ground column to survive the guns and reach range one or closer takes the people out instead of striking. Herons fly right over it. The evacuees can now guide you past that work and crew the car beneath the lakes. Anyone still trapped when you board has to wait for the drowned prison.
+
+After a rout with the original works, try rigging a lift and sending Ladders together. They can reach the brake on the same charge. Even with three wards down you have time to make three rescues and retake two wards with stonecarts before the ford.
+
 Each ward accepts one fresh column per stride in addition to prisoners. Without a truce, every standing ward that still has its people also gets a guard to absorb the first blow. Taking the Ovens lets you strip all guards with one order. Taking the Minster lets you silence every work for one charge. Taking the Mews lets you warn the whole valley with a single flight.
 
 ### Walking

@@ -4,7 +4,7 @@ export const charts={
     name:'The rookery at Needle Fleet',limit:9,hp:8,gates:['A5','C3','E5'],star:'D2',
     enemy:[e('tower','C5',4,1),e('owl','E3 A3',2,2)],
     intro:'In a ships’ graveyard on the edge of the sky the last brood of white gryphons is being sold by the pound. Hold the three cranes to lower the cages.',
-    tip:'Park the cub at C3. Land a rider there, call the cub to follow, leap away and tell the cub to stay.',
+    tip:'The cub can hold any crane. Land on one, call the cub to follow, leap away and tell the cub to stay.',
     end:'The cranes drop their slings. Most of the buyers run. One goes down on his knees and stays there weeping as a dozen pairs of wings unfold. “I thought you’d be no bigger than a hawk.” He opens his hands to show you the little leather jesses he has made.'
   },
   jesses:{

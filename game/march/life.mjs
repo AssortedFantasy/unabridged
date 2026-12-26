@@ -146,13 +146,16 @@ export function sustain(c,a,prev) {
   // A long calendar skip can mean months. Model the first three days, then
   // treat the rest as a single forced layover, never draining a whole larder.
   const end=Math.min(c.hour,prev.hour+72)
+  const watches=hours>=24&&c.has('marchBlanket')&&!sleep
   for (let h=prev.hour;h<end;h++) {
-    advance(c,h,report,travel,sleep,nap)
+    const offWatch=watches&&(h-prev.hour)%12>=8
+    advance(c,h,report,travel,sleep||offWatch,nap)
     if (report.harm>=c.hp+5) break
   }
   const out=report.news
-  if (hours>72) out.push('On the long layover you live off the local pot after the third day.')
-  if (report.cups||report.ate.length) out.push('On the road · '+[report.cups&&report.cups+' drinks',report.ate.length&&report.ate.join(', ')].filter(Boolean).join(' ')+'.')
+  if (watches) out.push('Eight hours on, four in the felt roll.')
+  if (hours>72&&!report.harm) out.push('After the third day you live off local supplies.')
+  if (report.cups||report.ate.length) out.push('On the road · '+[report.cups&&report.cups+' drinks',...report.ate].filter(Boolean).join(', ')+'.')
   if (report.harm) {
     const before=c.hp
     c.hurt(report.harm)
@@ -209,7 +212,8 @@ export function modify(c) {
     if (!a.hours) return
     if (a.id==='rest') a.hint=night(c,a.hours).hint
     if (a.hours>=6 && a.id!=='rest') a.hint+=(a.hint?' ':'')+'Road needs continue for '+Math.min(a.hours,72)+'h.'
-    if ((a.id.startsWith('go:')||a.hours>=2)&&a.id!=='rest'&&
+    if(a.hours>=24) a.hint+=c.has('marchBlanket')?' Bedroll · 8h awake, 4h asleep. Check water and rations.':' Carry a felt bedroll to sleep in shifts, or pause survival.'
+    else if ((a.id.startsWith('go:')||a.hours>=2)&&a.id!=='rest'&&
         (b.water<=6*a.hours&&!b.cups||b.food<=4*a.hours&&!rations.some(k=>c.has(k))||b.energy<=4*a.hours)) {
       a.hint+=' Risk of exhaustion or running short.'
     }

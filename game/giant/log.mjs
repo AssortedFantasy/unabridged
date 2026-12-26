@@ -110,7 +110,7 @@ export function echoes(c,add){
   let h=c.hour
   while(shoreAt(c,h)!==k)h=(week(h)+1)*168
   if(h>c.hour){
-    add('listen','Wait on the bank for the deep pulse',{hours:h-c.hour,hint:'Pass '+span(h-c.hour)+' everywhere. Then '+action.toLowerCase()+' for +1 '+trait+'.'},()=>{
+    add('listen','Wait on the bank for the deep pulse',{scheduled:true,hours:h-c.hour,hint:'Pass '+span(h-c.hour)+' everywhere. Then '+action.toLowerCase()+' for +1 '+trait+'.'},()=>{
       c.log('You find a place out of the wind and arrange a small pile of pebbles, one for each day.')
     })
     return

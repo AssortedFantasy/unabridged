@@ -11,7 +11,18 @@ const adopt=id=>[court,suit('seal flood bell bell bell bell pay0 pay3 pay3 '+id)
 const three=[start,path('house kin5 oath list kin6 oath back'),season[0],path('house kin1 oath back'),season.slice(1)]
 const fast=[three,path('embassy offer0 match5 offer1 bind6 offer2 bind1 warhorn'),
   path('embassy aid0 back'),turn(0,1),path('embassy aid1 back'),turn(0,3),path('embassy aid2 back'),turn(0,3),path('embassy aid1 aid2 back'),turn(3,3),turn(3,3)]
+const occupied=[start,turn(0,0),path('time year0 year0 usehold pass'),Array.from({length:6},()=>turn(0,0)),
+  path('house kin3 oath back embassy offer2 match3 warhorn')]
+const ride=(a,b)=>path('time year'+a+' year'+b+' gate'+a+' pass')
 export const tests=[
+  {name:'one wedding and four occupied roads',steps:[occupied,ride(0,2),ride(2,1),path('embassy aid2 back'),ride(1,2),ride(3,0)],
+    check:c=>c.done('crown:sortie')&&c.has('crownFang')&&c.f.fiefs.every(d=>!d.taken)&&c.f.war.houses[2].keep===2},
+  {name:'the horn recalled',steps:[occupied,path('time year0 year2 gate0 undo year2 pass')],
+    check:c=>!c.done('crown:sortie')&&c.f.war.hp===32&&c.f.fiefs.every(d=>d.taken)},
+  {name:'the last night in the Walking House',steps:[three,path('embassy offer1 match5 warhorn'),
+    Array.from({length:3},()=>[path('embassy aid1 back'),turn(3,3)]),turn(3,3)],
+    check:c=>c.f.kin[4].widowed==='Pell'&&!c.f.kin[4].consort},
+  {name:'the right antler holds both birthdays',steps:[start,season,path('oren climb0 pair lift1')],check:c=>Object.is(c.f.climb.history[0].shift,0)&&c.f.climb.shift===0},
   {name:'the throne of two gifts',steps:[start,path('house kin1 oath back'),turn(0,3),path('house kin5 heir retire house kin5 twin1')],check:c=>c.done('crown:paired')&&c.f.bearer===1},
   {name:'a wedding at sunrise',steps:[fast,path('embassy birth0 peace1 peace2 dawn')],check:c=>c.done('crown:vows')&&c.done('crown:union')&&c.has('crownFang')&&c.has('crownBoots')&&c.has('crownSun')},
   {name:'light the hearths',steps:[three,path('embassy offer0 bind5 warhorn'),turn(0,0),turn(0,0),turn(0,0),turn(0,0),turn(0,0),path('embassy light')],check:c=>c.done('crown:little')&&!c.has('crownFang')},

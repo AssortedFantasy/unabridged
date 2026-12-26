@@ -187,11 +187,12 @@ export function settle(c){
       f.cash-=f.note; f.note=0; say(c,'The note has been collected in full.')
     }
   }
+  // Grace covers maintenance on live positions, never a bare overdraft.
+  if(f.cash<0&&!activePositions(f)){hammer(c,'Cash below zero');return}
   const deficit=maintenance(f)-collateral(f)
   if(deficit>0){
     if(!f.warning&&means(c).tier>=3){
       f.warning=true;say(c,'MARGIN CALL · short '+num(deficit)+'. One bell. Close, post collateral or sell.')
     }else hammer(c,'Margin short '+num(deficit))
-  }else if(f.cash<0&&!activePositions(f))hammer(c,'Cash below zero')
-  else f.warning=false
+  }else f.warning=false
 }

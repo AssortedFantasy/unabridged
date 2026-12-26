@@ -14,7 +14,13 @@ const leg=s=>[...[...s].map(n=>'royal:pace'+n),'royal:shelter']
 const race=['royal:hunt',leg('012234'),leg('123123'),leg('033231')]
 const drill=s=>['royal:teach',...[...s].map(n=>'royal:hand'+n),'royal:bow']
 const yard=[drill('001011'),drill('1000011'),drill('10110110')]
+// Use the nets as a shortcut home from Blush. Edra's four votes leave her
+// out of every letter and every pin exchange, even after she loses office.
+const K=s=>s.split(' ').map(k=>'kite:'+k)
+const edra=[start,plan('3120140'),R('ring lesson read12 read04'),'go:sky',K('pier horn launch cw2 in cw1 in cw2 cw1 land clay fan fan huff huff quench launch net stairs'),'go:royalRail',
+  R('root dive call1 call3 call4 still still still still feed2 feed4 call1 still flash left feed2 left land grey seek3 ask3 show3 open ask0 favour ask1 favour ask2 favour ask4 favour pin pin3 trial charge0 regent council clause1 enact armour')]
 export const tests=[
+ {name:'The keeper yields the bench',steps:edra,check:c=>c.has('royalScales')&&c.has('royalPlume')&&c.done('royal:trace')&&c.f.depo[3]==='open'&&c.f.ruler===3},
  {name:'Repair four wrecks and ride on as private people',steps:[election,R('dive still still still still still still still still land grey raise0 raise1 raise2 raise3 seek0 seek1 seek2 seek3 seek4'),exhibits('quiet'),find,R('exile hunt aidcloak pace2 reins aidbread pace0 restart'),race.slice(1),'royal:steps'],check:c=>c.has('royalSwitch')&&!c.has('royalPlume')&&!c.f.wreck.length},
  {name:'Charter of the ferries',steps:[bench,R('council clause0 clause1 clause2 whip3 enact collect armour flightjade')],check:c=>c.has('royalScales')&&c.at==='jade'&&c.done('royal:charter')},
  {name:'Commission on the ice',steps:[bench,R('council enact post rail'),'go:sky','go:high','go:frost','royal:serve'],check:c=>!c.f.mail&&c.f.jobs===1},

@@ -23,7 +23,7 @@ You can walk away at any stage and come back later. Time away never advances the
 
 ## Connections
 
-The Three-knot sash from [the fencing yard](lists.md) or Blade 3 speeds up signal practice. A Lightning root from [Six o’Clock Pier](kite.md) lets you skip one layer each attempt. The bridge clerk’s loop gives Focus and Guile. Land without wrecks or dropped cargo to get the Pinion of the first swan for Speed, Sail and Spirit.
+The Three-knot sash from [the fencing yard](lists.md) or Blade 3 speeds up signal practice. Harvest a Lightning root in a storm on [the Wheel](kite.md) or fire the bowl at Blush. Load one root to skip a layer on each attempt. The bridge clerk’s loop gives Focus and Guile. Land without wrecks or dropped cargo to get the Pinion of the first swan for Speed, Sail and Spirit.
 
 Take the loop to Button Hill after [the wedding at Hare’s End](hall.md) for an easier birth. After delivering Sal’s triplets, hang her cradle under the flock before starting a dive. Once per layer you can swap two birds across a third for free. Add the left bird’s wing points minus the right bird’s to the pull each time. Keep it within two either way. After landing, visit Button Hill for a dance that connects the two settlements.
 
@@ -42,13 +42,15 @@ The palaces in order are Abbey, Fort, Crown, Mews and Ovens. Use their initials 
 | Malk | A M C O F A F | Two extra loaves and every loaf feeds all |
 | Loose Council | A F M A C O A | Third letter and two extra whistles |
 
+After spending a Lightning root, you can drop the decoys to skip another layer. This costs the plume.
+
 For a clean landing use the council route above. Send The patient, Bread riot and Gander fat. Practise signals and start the dive. Whistle at Abbey, Crown and Ovens. Hold four times, whistle at Fort, hold twice, feed Fort and whistle at Abbey and Mews. Wheel left twice.
 
 ### The Queens’ Pool
 
 Speak to Hara. Search Abbey for the wax to show Sev, Fort for Dara’s fletching, Crown for Rin’s yellow seal, Mews for Edra’s thread and Ovens for Malk’s order. A sent letter lets you skip the exhibit for a private account from either writer.
 
-Each public summons costs the witness their office. Three public witnesses permit a trial for a folded spade and 12 coin. Three private ones allow a regency for the divided crown and 12 coin. Keep Rin’s statement private to restore Hara for a veil and flights to Stillwater, Windward Steps and the Last Court. Smuggling everybody out gives the same flights and 20 coin.
+Each public summons costs the witness their office, even if they won the election. Three public witnesses permit a trial for a folded spade and 12 coin. Three private ones allow a regency for the divided crown and 12 coin. Keep Rin’s statement private to restore Hara for a veil and flights to Stillwater, Windward Steps and the Last Court. Smuggling everybody out gives the same flights and 20 coin.
 
 Follow Edra’s pin through the listed swaps only. If its current holder appears, switch to the person paired with them. With the council route above it finishes with Dara. Get it right first try for a gem. Sev knew about the cord when he switched in the poison. Name him before choosing who rules.
 

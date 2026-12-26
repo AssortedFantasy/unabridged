@@ -77,6 +77,8 @@ A listed company has 100 certificates. Hold 51 for the seal. Pay attention to wh
 
 Three distressed loans come up per bell. The debtor’s income moves with local trade and the quoted commodity. Call early or wait for maturity. A short debtor can disappear before the title hearing at the next bell. The auction bid changes with market health, competing buyers and recent seizures. Earlier creditors take their share first. If you take the goods or works, you pay those earlier charges yourself. A guarantor covers at most three quarters of the balance when you hire them. Even a partial guarantee costs you the collateral.
 
+Before collecting, extending or buying a guarantee, **Tear up both copies** to forgive a household’s debt. You give up the money and title. If your own wages ever come under attachment, work beside that household on the meat boats. A single shift reduces arrears by the amount shown, with no cash payout. Up to three different households can promise a shift at once. They remember across account closures.
+
 ## Connections
 
 Your [past and calling](path.md) affect terms immediately. A former millwright gets 12 extra cover on a workplace. A former wedding singer saves a point on new interest. A disgraced clerk sees prior claims and earns more from counterfeit receipts, with increased scrutiny. The private floor shows your current calling’s advantage under House terms.

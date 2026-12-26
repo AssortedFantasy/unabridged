@@ -20,6 +20,8 @@ Empty food, water or energy, or chill or fever at 90, costs health every hour an
 
 **Automatic supplies** trigger at 38. The pack drinks only clean water and eats only watch bread, trail cakes, dry strips, fruit leather and herb parcels. Turn either off in **Survival settings**. Ordinary food in your bag stays yours to spend. Eating the usual bread or fish also feeds you. Cook raw food at a fire to avoid a bad gut.
 
+**Long journeys** can exhaust you even with a full larder. Carry a felt bedroll on any action lasting at least 24 hours to sleep four hours after every eight awake. Buy one under **Buy trail supplies** in town or sew one. For three days of travel in shelter, start rested, fed and watered with a full double flask and six watch bread. Heat, cold or illness can push you over that allowance.
+
 Mix food groups. Two different groups in your last four meals give Focus, three add Might and four add Wild. You need to stay well to keep these benefits. Fruit fights fever, greens settle the gut and protein eases strain.
 
 ## Fieldcraft
@@ -37,6 +39,8 @@ Read the road book for trailheads and current objectives. Each of four maps has 
 Sight, Wild and boots protect against rough public roads. Heart and Speech lower outfitter prices. Look for a stranger beside the road once per day. Stop to help four to earn Heart while well.
 
 ## Connections
+
+On [the Hollow Latitude](giant.md), **Water and flasks** lets you draw from the boat’s keg at the cost of one day on station. Save four days of water for the return.
 
 The [King’s Survey](atlas.md) helps with navigation. The [weather](weather.md) on a sheet follows its region, including changes made by other travellers. An apron lunch from [The White Apron](feast.md), pie and milk from [Mallow End](plot.md) and smoked venison from [Houndfell](pack.md) make substantial trail food. Try fruit, grain, herbs and other materials from [the wild](flora.md) in field recipes.
 
