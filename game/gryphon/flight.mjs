@@ -48,6 +48,7 @@ const foeNote=(b,e)=>{
   return title(e)+' '+pos(b,e)+(next===pos(b,e)?'':' → '+next)+' ('+e.hp+', '+(fires(b,e)?enemy[e.type][1]:'silent')+')'
 }
 const strung=b=>b.p.length===2?between(...b.p,b.slant):[]
+const mirror=p=>at(4-x(p),6-y(p))
 export const objectives=b=>[
   b.touch.length && 'Bend or land at '+b.touch.join(', '),
   b.land.length && 'Land at '+b.land.join(', '),
@@ -67,7 +68,7 @@ export function launch(d,kit={}) {
     rescue:d.rescue||null,carrier:-1,clear:!!d.clear,
     fire:d.fire||[],fruit:d.fruit||[],star:d.star||'',bonus:false,prisoner:false,
     slant:!!kit.slant,inside:false,straight:false,dash:kit.dash||0,shield:kit.shield||0,
-    mercy:!!kit.mercy,hook:!!kit.hook,flawless:true,strokes:0,down:0
+    mirror:!!d.mirror,mercy:!!kit.mercy,hook:!!kit.hook,flawless:true,strokes:0,down:0
   }
 }
 export function step(b,{k,end,bend}) {
@@ -75,7 +76,9 @@ export function step(b,{k,end,bend}) {
   r.p[k]=end
   if(r.straight){ r.dash--;r.straight=false }
   const line=strung(r)
-  const touch=p=>p===bend||p===end
+  const shadow=b.mirror?mirror(end):''
+  const touch=p=>p===bend||p===end||p===shadow
+  if(shadow)notes.push('echo '+shadow)
   function collect(list,test,what) {
     return list.filter(p=>{
       if(!test(p))return true
@@ -85,7 +88,7 @@ export function step(b,{k,end,bend}) {
   }
   r.touch=collect(b.touch,touch,'take')
   r.land=collect(b.land,p=>p===end,'reach')
-  r.cut=collect(b.cut,p=>line.includes(p),'free')
+  r.cut=collect(b.cut,p=>line.includes(p)||b.mirror&&line.includes(mirror(p)),'free')
   if(b.star && touch(b.star)){r.bonus=true;r.star='';notes.push('get star')}
   if(b.fruit.includes(end)){
     r.fruit=b.fruit.filter(p=>p!==end)
@@ -103,8 +106,8 @@ export function step(b,{k,end,bend}) {
   }
   let hit=0
   r.enemy=b.enemy.flatMap(e=>{
-    const p=pos(b,e), rope=line.includes(p)
-    const strike=p===end?(k===0?3:2):p===bend?(k===1||b.hook?2:1):0
+    const p=pos(b,e), rope=line.includes(p)||b.mirror&&line.includes(mirror(p))
+    const strike=(p===end?(k===0?3:2):p===bend?(k===1||b.hook?2:1):0)+Number(p===shadow)*2
     const hp=e.hp-strike-Number(rope)
     if(rope)r.strokes++
     if(hp<=0){
@@ -145,6 +148,7 @@ export function describe(b,d) {
     chart(b),
     textList(b.enemy.map(e=>foeNote(b,e))),
     textList([b.fire.length&&'Fire −2 on landing '+b.fire.join(' '),b.fruit.length&&'Fruit +3 on landing '+b.fruit.join(' '),b.star&&'Star at '+b.star+' by bend or landing',b.bonus&&'Star taken'].filter(Boolean)),
+    b.mirror&&'Glass reflects through C3. Opposite your landing, touch and strike for 2. Gold cuts on both sides.',
     d.tip||''
   ].filter(Boolean).join('\n')
 }
@@ -153,7 +157,7 @@ export function fly(c,add,d,finish,home) {
   for(let k=0;k<b.p.length;k++) {
     for(const a of leaps(b,k)){
       const {b:r,won,lost,note}=step(b,a)
-      add((k?'t':'c')+a.end,a.end+' via '+a.bend,{group:names[k]+' from '+b.p[k],hint:note},()=>{
+      add((k?'t':'c')+a.end,names[k]+' to '+a.end+' via '+a.bend,{group:names[k]+' from '+b.p[k],hint:note},()=>{
         f.flight=r
         c.log(names[k]+' turns at '+a.bend+' and lands at '+a.end+'. '+note+'.')
         if(won)finish(c,r)

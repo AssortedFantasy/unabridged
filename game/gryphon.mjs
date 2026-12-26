@@ -3,6 +3,9 @@
 // whole bolt for the Draper’s Yard. Optional kit reads list, kite and cloth gear.
 import {launch,describe,fly} from './gryphon/flight.mjs'
 import {charts} from './gryphon/charts.mjs'
+import {enter,hem,hemScene,finalKit,settle} from './gryphon/hem.mjs'
+import {pacts,sign} from './gryphon/pacts.mjs'
+import {label} from './gryphon/map.mjs'
 import tests from './gryphon/tests.mjs'
 
 const fronts=['bells','brine','bride']
@@ -23,7 +26,7 @@ function gear(c){
   return [k.pad&&'+'+k.pad+' nerve',k.time&&'+'+k.time+' leaps',k.hook&&'Crumb’s bend hits for 2',k.slant&&'diagonal gold',k.dash&&k.dash+' straight runs',k.shield&&'3 wards',k.mercy&&'one reprieve'].filter(Boolean).join(' · ')
 }
 function home(c){
-  c.f.flight=null;c.f.job='';c.move('gryphonCote')
+  c.f.flight=null;c.f.job='';c.move(c.f.base||'gryphonCote')
 }
 function finish(c,r){
   const f=c.f,id=f.job,d=charts[id]
@@ -37,6 +40,8 @@ function finish(c,r){
     if(id==='crown')c.give('gryphonBolt')
     c.mark(id,d.name)
     c.log(d.end)
+    if(pacts[id])sign(c,id)
+    if(id==='tree'||id==='ring')settle(c,id)
     if(id==='bride')c.log(r.prisoner?'Hester hangs from your gold by her knees. “I request the honours due a knight.”':'The eagle circles an empty saddle. At dusk it folds its wings and drops like a stone.')
   }else c.log('The squires let go the painted targets. Your first victory still stands.')
   f.records[id]=Math.min(f.records[id]||Infinity,r.n)
@@ -46,13 +51,21 @@ function finish(c,r){
   }
   home(c)
 }
+function start(c,id){
+  const f=c.f,d=charts[id],k=kit(c)
+  f.base=c.at
+  if(id==='tree'||id==='ring'){
+    const m=finalKit(c,id)
+    k.time+=m.extra;k.pad+=m.hpBonus;k.slant||=m.slant
+    f.flight=launch({...d,fruit:m.fruit},k)
+  }else f.flight=launch(d,k)
+  f.job=id;f.practice=false
+  c.move('gryphonAir');c.log(f.won[id]?'The squires lay out a copy in painted silk.':d.intro)
+}
 function open(c,add,id){
   const f=c.f,d=charts[id]
-  add('ride'+id,d.name,{group:f.won[id]?'Practice':'Sallies',hours:0,
-    hint:f.won[id]?'Best '+f.records[id]+' leaps. '+(d.star&&!f.stars[id]?'Star still there.':'For honour only.'):d.intro},()=>{
-    f.job=id;f.flight=launch(d,kit(c));f.practice=false
-    c.move('gryphonAir');c.log(f.won[id]?'The squires lay out a copy in painted silk.':d.intro)
-  })
+  add('ride'+id,(pacts[id]?label(id)+' · ':'')+d.name,{group:f.won[id]?'Practice':pacts[id]?'Charters':'Sallies',hours:0,
+    hint:f.won[id]?'Best '+f.records[id]+' leaps. '+(d.star&&!f.stars[id]?'Star still there.':'For honour only.'):(id==='ring'?'Final on victory. Win a silk and gem pension. ':'')+d.intro},()=>start(c,id))
 }
 function council(c,add){
   const f=c.f
@@ -97,6 +110,7 @@ function cote(c,add){
   }
   for(const id of fronts)if(!f.won[id])open(c,add,id)
   if(!f.won.crown&&fronts.every(id=>f.won[id]))open(c,add,'crown')
+  if(f.won.crown)add('hem','Climb through the hem',{hint:'Visit the country behind the sky.'},()=>enter(c))
   council(c,add)
   tack(c,add)
   add('practice','Replay a victory',{hours:0,hint:'Hunt stars or improve your record. Original decisions stand.'},()=>{
@@ -108,16 +122,21 @@ export default {
   guide:{at:'spire',text:'Ride a pair of gryphons over a country sewn into a king’s cloak.'},
   places:{
     gryphonCote:{name:'The high mews',links:['spire'],desc:'Two gryphons crouch on the battlements. One is the colour of a loaf pulled too late from the oven. The other has dark little beads for eyes and the white fur of a mouse. A gold thread runs from tail to tail.'},
+    gryphonHem:{name:'The king’s embroidery frame',desc:'A kingdom you can reach across with your hand. Under the glass a fox is digging in a hedge.'},
     gryphonAir:{name:'The twenty-five parishes',desc:'A swallow flies under the sun. Down here its shadow covers three farms.'}
   },
   items:{
     gryphonSpur:{name:'Crooked spur',desc:'The gold badge of a rider of Burel.',tags:'metal gold award',slot:'feet',traits:{speed:1,focus:1},value:10},
+    gryphonPearl:{name:'Mourner’s pearl',desc:'Voices come through it clearly underwater.',tags:'gem pearl shell',slot:'charm',traits:{sail:2,focus:1},value:18},
+    gryphonWings:{name:'Gryphons of Burel',desc:'A pair of winged lions joined by a single gold thread.',slot:'mount',traits:{speed:3,haul:3,sight:2}},
+    gryphonCoat:{name:'Small May’s walking coat',desc:'Dances a tolerable minuet. Let it lead.',slot:'body',tags:'cloth silk garment',traits:{heart:2,speed:2},value:23},
     gryphonBolt:{name:'Royal cloth of gold',desc:'Heavy silk with a pattern of small black birds. A whole bolt for the Draper’s Yard.',tags:'bolt cloth textile gold silk',value:16}
   },
-  init:()=>({won:{},stars:{},records:{},job:'',flight:null}),
+  init:()=>({won:{},stars:{},records:{},job:'',flight:null,signed:{},due:0}),
   scene(c){
     const f=c.f
     if(c.at==='gryphonAir'&&f.flight)return describe(f.flight,charts[f.job])
+    if(c.at==='gryphonHem')return hemScene(c)
     if(c.at!=='gryphonCote')return
     if(!f.won.school)return 'The brown one, Crumb, has appointed you a knight. She makes this clear by lifting you onto her back by the seat of your trousers.'
     if(!f.won.pair)return 'The white one is Thimble. Berwin can ride her if you tell him where to go. He points out a gold star at A3. “For style, if you like.”'
@@ -125,11 +144,12 @@ export default {
   },
   actions(c,add){
     if(c.at==='gryphonCote')cote(c,add)
+    if(c.at==='gryphonHem')hem(c,add,open,start)
     if(c.at==='gryphonAir'&&c.f.flight)fly(c,add,charts[c.f.job],finish,home)
   },
   journal(c){
     const f=c.f
-    if(f.won.school)return 'High mews at Twelve Towers. '+(f.won.crown?'The ivory gates are open.':f.won.pair?fronts.filter(k=>f.won[k]).length+'/3 parishes before the palace.':'Learn to fly with Thimble.')
+    if(f.won.school)return 'High mews at Twelve Towers. '+(f.realm?'Your pension waits behind the hem.':f.won.crown?'Climb through the hem. '+Object.keys(f.signed).length+'/9 charters.':f.won.pair?fronts.filter(k=>f.won[k]).length+'/3 parishes before the palace.':'Learn to fly with Thimble.')
   },
   tests
 }
