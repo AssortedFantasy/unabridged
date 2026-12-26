@@ -10,6 +10,7 @@ const sleepNext=k=>['hearth:rooms','hearth:ryou',c=>{
   return 'hearth:r'+s[j].replace('@','you')
 },'hearth:home','hearth:day']
 export const tests=[
+  {name:'Letter from home',steps:[entry,route('rooms ryou rT pin rh ryou home day day day day day keybox keyh'),'rest','rest','rest',route('@hearthEnd keybox'),{id:'hearth:returnKey',answer:'Save the corner for me.'},route('home day day day keybox keyh'),'rest','rest','rest',route('@hearthEnd keybox returnKey')],check:c=>c.has('hearthNoteh')&&c.f.reply.h==='Save the corner for me.'},
   run('house on good terms',full+'doors pairht trade pairct care pairfm care home below listen cross',c=>c.done('hearth:whole')&&c.f.max===4&&c.f.step.n===0),
   {name:'Visit of Patience',steps:[entry,route(full),sleepNext('h'),sleepNext('h'),route('guests guesth home'),sleepNext('h'),route('guests intent1 home'),sleepNext('W'),sleepNext('n'),route('guests ruleh1 home day')],check:c=>c.f.rule==='h1'&&c.f.hosts===1},
   {name:'Two arrivals, estate street',steps:[

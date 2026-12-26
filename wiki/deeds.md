@@ -31,7 +31,7 @@ Each job pays 8 estate coin plus 5 for one trip and 3 for avoiding restacks. Inv
 
 Finish one night lift job and go to Orr Ferry. Float a borrowed bedroom or a room on jacks through three floods. Help each party board at their stop and land at their destination. Go east or south with the tide for the first three bells, west or north for the next three and so on. A step costs one hour and one bell with the tide, two bells against it. Spend a stroke to cut that to one bell. Mooring costs one hour and one bell and restores a spent stroke. Leaving pauses the run.
 
-You start with three places. A parlour, stable or shop adds one. Bedding or a cushion adds another. Strong walls (strength 3 or more), a workshop or cistern, and a tool or Sail each add one stroke. A kitchen, a food furnishing or helping Cherry at the Crooked End adds two bells to every deadline. Finish all three runs to meet Hop at the Crooked End. Her Double hull rule gives another place and stroke.
+You start with three places. A parlour, stable or shop adds one. Bedding or a cushion adds another. Strong walls (strength 3 or more), a workshop or cistern, and a tool or Sail each add one stroke. A kitchen, a food or tea furnishing or helping Cherry at the Crooked End adds two bells to every deadline. Finish all three runs to meet Hop at the Crooked End. Her Double hull rule gives another place and stroke.
 
 Late arrivals are safe. Bring everyone home to open the next route. First completions earn 7 estate coin, one reputation and two relief. Repeats earn 2 estate coin. Add one coin per party on time. Perfect crossings earn two gems once per route.
 

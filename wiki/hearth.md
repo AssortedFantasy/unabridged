@@ -21,6 +21,8 @@ Give two residents adjoining bedrooms for a day. Under **Neighbours**, choose wh
 
 With three people in residence, open **Guests**. At trust 3, a resident can bring a visitor. Put your room beside the requested bedroom or workshop for a day. Choose a plan under Guests, then arrange the next two visits the same way. You can take as long as you like. Choose one house rule learned from past visits to change daily life. Invite someone again to learn their other rule.
 
+At trust 5 **Leave a key** with someone before a journey. They set aside one extra workshop product per 24 hours, up to three. Return for a letter and two trust the first time. At trust 10, another completed handover earns a personal charm.
+
 ## Connections
 
 Visit someone through Household to fit a bedside improvement. This lets them sleep well anywhere. Use one wood and one cloth or bring a furnishing from [The Draper’s Yard](cloth.md). The first furnishing per person adds one trust. You can take it back. Hall takes bedding, Nance a sun awning, Tob a story hanging, Midge curtains, Cherry a rug or runner and Fair table linen.

@@ -67,9 +67,21 @@ export function result(f,k,map=f.map,workOnly=false){
 export function forecast(f,map=f.map){
   return [...f.inn].map(k=>{
     const p=who[k],r=result(f,k,map)
-    return p.name+' · '+(r.fit?'rested':f.trim[k]?drapes[p.need][0]:r.visit?'help from '+names[r.visit]:'needs '+wants[p.need])+
+    return p.name+' · '+(r.fit?'rested':f.trim[k]?drapes[p.need][0]:r.visit?'help from '+names[r.visit]:'for rest, place '+wants[p.need])+
       ' · '+(r.work?p.makes+(r.own?'':' via '+who[r.help].shop):'move by '+p.shop)+(r.close?' · talk':'')
   }).join('\n')
+}
+export function changes(f,map){
+  const results=[]
+  for(const k of f.inn){
+    const a=result(f,k),b=result(f,k,map)
+    const delta=[]
+    if(!!a.easy!==!!b.easy)delta.push(b.easy?'+rest':'−rest')
+    if(!!a.work!==!!b.work)delta.push((b.work?'+':'−')+who[k].makes)
+    if(a.close!==b.close)delta.push(b.close?'+talk':'−talk')
+    if(delta.length)results.push(names[k]+' '+delta.join(' '))
+  }
+  return results.join(' · ')||'Same rest, goods and talks.'
 }
 // The hillside slips through the house in a reproducible twelve-day cycle.
 const rows=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14]]

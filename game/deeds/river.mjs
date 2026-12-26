@@ -42,7 +42,7 @@ const arrow=n=>n>0?'downriver':'upriver'
 const ferry=c=>{
   const f=c.f,r=f.wing||cell('bed')
   const fits=tags=>r.things.some(id=>hasAny(c,id,tags))
-  const supper=r.kind==='stove'||fits('food grain')||c.done('hearth:cherry')
+  const supper=r.kind==='stove'||fits('food grain tea')||c.done('hearth:cherry')
   const cap=3+Number(['common','stable','shop'].includes(r.kind))+Number(fits('bedding cushion'))
   const oars=Number(['bench','cistern'].includes(r.kind))+Number(c.trait('sail')>0||fits('tool'))+Number(r.grade>=3)
   const hull=Number(c.state.flags.hearth?.rule==='p0')
