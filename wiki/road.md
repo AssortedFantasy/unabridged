@@ -28,7 +28,27 @@ Check the estimated time before signing a dispatch or through bill. It takes the
 
 Rank 4 removes the risk. Hire Oto at the Kilns to cover the first two hazards or Zet at Longhair to cover the last two. You can keep only one companion at a time. If caught without supplies you can always wait nine hours. The 24-hour tow home from any town costs your freight and dispatch. Leave the region from Penny Fold.
 
+## The mane telegraph
+
+At Penny Fold or Longhair, **Take the reins of the backward patrol**. Thereafter the belfry is open in every wagon yard. Your own wagon waits below. Dispatch and through bill deadlines keep running.
+
+Signal a road to exchange the horses at its ends. Running costs one wind. Horses that stay put recover one. Nan and Soap hold four wind, the others three. After the lesson **Ring two roads together** to exchange two pairs on roads with no shared town. A beat takes two hours. You can also rest all five for a beat.
+
+**Take a watch** to rehearse on the sand board. Follow each horse’s stops in order. It can go anywhere between stops and keep moving after the last one. A roll call checks where it stands after the stated beat. A shut road stays shut for that beat only. You can undo moves, though time stays spent. Use the stairs to pause a watch. Putting it aside clears the board.
+
+Place each mounted patrol on one road to keep it clear both ways and save an hour per crossing. Weave a wind pad from cloth and rope for one extra wind on a single horse. Oto’s wedding adds one wind to Coal. Zet’s bride adds one to Minnow.
+
+### The common post
+
+After the lesson the live post uses a separate set of positions and wind. **Open the booking sheet** to load one passenger or local product per horse. Exchange horses, then open the destination to collect the fare or sell the goods.
+
+- Fares pay four coins, plus four if collected within six hours. Passengers stay aboard until you collect or dismiss them. Serve someone from all five towns for a Six-strand plait.
+- Post sales pay the wagon bid less one coin, minimum one. Post trades move wagon prices. Only wagon sales count toward the Ford fan.
+- **Keep a string of orders** saves up to eight recent signals. Pull one knot at a time to replay them. You still need the wind. The string loops at the end.
+
 ## Connections
+
+Visit [Inn of the Long Drop](caravanserai.md) for a Blue Pans bird ring at Black Fig. It opens a direct wire between Penny Fold and the Pans. Pepper’s pack saddle takes the place of a wind pad. A winter home at Blue Mouth opens the animal road between the Pans and Tin Beach.
 
 A Ford fan and ten imports increase caravanserai income in [The Tower of Babel](tower.md). A freight service there links the desert to Penny Fold. Oto's story and the succession affect the herders in [The House in the Grass](nomad.md).
 
@@ -37,6 +57,25 @@ After opening [The Twelve Yards](exchange.md), visit the carriers’ yard in any
 A through bill costs a two-coin bond. Check the route before signing. Bring an imported lot and settle at the destination. The scarce-goods premium is fixed when you sign and reflects stock at Windward. A further 6 coins is available within 16 hours. Three bills earn the Through bell.
 
 ## Spoilers
+
+### Watches
+
+For the lesson, exchange Fold with Longhair, Fold with Kilns, then Longhair with Cup. For the longer watches, use the table below. F is Fold, K Kilns, P Pans, L Longhair and C Cup. A plus joins two roads on one beat.
+
+| Watch | Signals in order |
+| --- | --- |
+| Yellow ward | FL+PC, KP+LC, FL+PC, KP+LC |
+| Census | FK+PC, KP+LC, FL, FL+PC, KP, FL, PL |
+| Moulting | KC+PL, FK+PC, FL+KC, rest, FK+PL, LC, FK |
+| Every third foal | FK, KP, KC+PL, KP, FK+LC |
+| Lower water | FL+KP, KC, FK+PC, LC, KP |
+| Unmounted | FL+KP, KC+PL, FK+PC, FL+KP |
+| Rider | FK+LC, KP, KC, FK+PL, KP, FK+PC, KP, FK |
+| Bell under the desert | KP+LC, FP, FK, FL+PC, LC, FP+KC, rest, FK |
+
+The night census earns a second patrol. Moulting opens after the census or with the bird ring. It teaches calls on the Salt Sound and opens the direct Fold–Pans wire. Bring the Walking bell back to the telegraph after Moulting for the desert watch and a third patrol.
+
+The third foal, lower water and unmounted watches follow the crown, shared Cup and wild herds respectively. They guard every road to the Cup, guard every road to the Pans or add two coins per common post sale and fare. Find the bit or seal to unlock the rider. After winning that watch, bring Zet to the Pans.
 
 ### Dov’s case
 
