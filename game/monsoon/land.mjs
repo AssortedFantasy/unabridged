@@ -7,6 +7,7 @@ export const places={
   monsoonSink:{name:'The Blue Sink',links:[],desc:'A disk of cold water in a field of salt. The footprints on the shore are as big as swimming pools. In one a woman scrubs a pillowcase up and down her bare leg.'}
 }
 export const items={
+  monsoonTortoise:{name:'Marching tortoise',tags:'living animal shell',slot:'mount',traits:{haul:3,guard:2,rain:2},value:42,desc:'Has learned the way across the salt. Leans on you affectionately whenever it rains. Mind your feet.'},
   monsoonShoes:{name:'Crab catcher’s sandals',tags:'reed fiber garment',slot:'feet',traits:{speed:1,rain:2},value:9,desc:'The soles open out on mud like the feet of a marsh hen.'},
   monsoonBell:{name:'Neck bell of the high road',tags:'bell brass metal',slot:'charm',traits:{sail:2,sight:1},value:15,desc:'Warns a boatman of an adverse current by ringing in its sleep.'},
   monsoonScale:{name:'Green sickle scale',tags:'scale green dye shell',value:4,desc:'From a fish native to young fig roots. Grows fast enough to put a green edge on anything. Take to Finch’s Garden Wheel or the Door Market.'},
@@ -34,6 +35,13 @@ export function crossing(c,add){
 }
 export function shore(c,add) {
   const f=c.f,slip=c.at==='monsoonSlip'
+  if(!slip&&!f.herd&&(f.figs.length||f.bores.length))add('print','Step into a footprint with the washerwoman',{group:'Tracks',hint:'Let marching tortoises follow your crossings. No danger to riders.'},()=>{
+    f.herd=true
+    c.log('The washerwoman lifts the pillowcase off an island. The island has eyes.\n\n“I was keeping this one wet. The eggs can wait a hundred years in salt. But once there’s water under them, they’re coming out. We used to have good country here for the little ones. Spring water to drink. Green fish under the figs.”\n\nShe sets a baby tortoise on your door. It weighs as much as a pig. “This one will follow a yard behind you. Put your door in the right lane one reach ahead. Get one through on each river and their mothers will come.”')
+  })
+  if(f.herd&&!f.hatches.every(Boolean))add('mother','Check the tortoise trails',{group:'Tracks',hours:0,hint:'A hatchling follows the previous door lane. Get it to a spring and green fish on one crossing.'},()=>{
+    c.log(rivers.map((v,i)=>v.name+' · '+(f.hatches[i]?'crossed':(f.bores.some(k=>k.startsWith(i+'-'))?'spring open':'need a spring')+', '+(f.figs.some(k=>k.startsWith(i+'-'))?'green fish present':'need a fig tree'))).join('\n\n')+'\n\nHatchlings join automatically on unfinished rivers. They need a spring and green fish, in either order, and a safe landing. A washout brings them safely back.')
+  })
   if(slip){
     if(!f.intro)add('tima','Meet Tima and Pigeon',{hours:0},()=>{
       f.intro=true

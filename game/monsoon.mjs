@@ -14,7 +14,7 @@ export default {
   places:{...places,monsoonLake:lake,monsoonPair:pairPlace},items:{...items,...underwaterItems,...hearingItems,monsoonButton:twinItem},
   init:()=>({intro:false,seen:none(),clean:none(),trips:[0,0,0],helped:none(),relics:none(),run:null,
     mussels:0,seeds:0,figs:[],bores:[],splice:false,shod:false,pod:false,...lakeInit(),...hearingInit(),
-    pair:null,twinPass:false,twinWins:[],twinButtons:[],twins:false}),
+    pair:null,twinPass:false,twinWins:[],twinButtons:[],twins:false,herd:false,hatches:none()}),
   scene(c){
     if(c.at==='monsoonSpill'&&c.f.run)return rideScene(c)
     if(c.at==='monsoonPair'&&c.f.pair)return pairScene(c)
@@ -40,6 +40,7 @@ export default {
     if(!f.trips[0])return 'Ride the White Run from the Door Market beyond Ibis Gate. Aim Pigeon, then steer the door. Sweep finds between you.'
     if(c.done('tide:pen')&&!f.twins)return f.twinPass?'Swim with Salt at the Blue Sink. Passages cleared '+f.twinWins.length+'/4.':'Bring the flipper cast to C2 in the Blue Sink. Use the ship’s sounding pipe to open the net.'
     return 'Door Market beyond Ibis Gate · '+f.bores.length+'/6 springs, '+f.figs.length+'/6 fig woods, '+f.clean.filter(Boolean).length+'/3 clean runs. '+
+      (f.herd?'Marching tortoises · '+f.hatches.filter(Boolean).length+'/3. ':'')+
       (!f.tame?'Dive at the Blue Sink. '+sinkStatus(f):!f.trips[2]?'Ride the Standing Fall from the Blue Sink.':'Pigeon rides with her family.')
   },
   tests

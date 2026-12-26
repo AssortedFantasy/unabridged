@@ -24,7 +24,7 @@ function right(c){
   const f=c.f,a=f.caisson,key=a.key,v=spec(key)
   const first=salvageable(f,key)
   f.caisson=null;c.move('tideDredge')
-  c.log(v.ashore)
+  c.log(first?v.ashore:'The marked section comes up through the old trail of bubbles. Petty counts the unbroken seals.')
   if(first){
     collect(c,v.gross);c.xp('craft',2)
     if(key==='ringer'){
@@ -177,8 +177,10 @@ function scene(c){
   }
   if(c.at!=='tideLift'||!f.caisson)return
   const a=f.caisson
+  const wind=water(a)
+  const now=a.aid==='ram'?'.':a.aid==='turn'?(wind===wind.toLowerCase()?wind.toUpperCase():wind.toLowerCase()):wind
   return spec(a.key).name+' · '+a.left+' beats left · '+a.wear+' rivets.\n\n'+holds.map((h,i)=>h+' '+a.depth[i]+' ('+bags[a.air[i]]+')').join(' · ')+
-    '\n\nCurrent now → '+[0,1,2].map(j=>current(water(a,j))).join(' → ')+'. '+latchName(a)+
+    '\n\nCurrent now → '+[now,water(a,1),water(a,2)].map(current).join(' → ')+'. '+(a.aid==='pot'?'Sun Dog lifts all three this beat. ':'')+latchName(a)+
     '\n\nEvery bag moves. Blow rises one, lock holds, flood sinks one. Keep depths within two. Surface at 0 / 0 / 0.'+
     (a.cast?' Set a bag for free before you move.':'')
 }

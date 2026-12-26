@@ -4,10 +4,13 @@ const posts=[1,2,3,4,5]
 export const pegLimit=f=>3+Number(f.shod)
 export const airLimit=f=>3+Number(f.pod)
 export const slack=f=>f.splice?3:2
+const trailing=(f,r)=>f.herd&&!f.hatches[r]
+const track=(a,lane)=>({drink:a.drink||lane.includes('v'),fed:a.fed||lane.includes('r')})
+const progress=b=>[b.drink?'water ✓':'needs water',b.fed?'fish ✓':'needs green fish'].join(', ')
 export function launch(c,r) {
   const f=c.f
   f.run={r,s:0,door:3,pigeon:3,aim:3,air:airLimit(f),pegs:pegLimit(f),fish:0,pearls:0,strikes:0,green:0,
-    helpers:f.tame?3:0,spread:false}
+    helpers:f.tame?3:0,spread:false,drink:false,fed:false}
   f.seen[r]=true
   c.move('monsoonSpill')
   c.log(rivers[r].intro)
@@ -21,6 +24,7 @@ export function rideScene(c){
     (s+1<water.length?'\n\nNext → '+rowText(f,r,s+1):'\n\nLand on the far side.')+
     '\n\n'+(first?'Aim Pigeon first, then steer your door. Sweep anything strictly BETWEEN you. Try Pigeon 4 and door 2 for the borer.':'Straddle to sweep. Safe span '+slack(f)+'. Live cargo · '+f.mussels+' borers for salt lids, '+f.seeds+' figs for sand.')+
     (a.helpers?' Calves · '+a.helpers+(a.spread?' casting over both ends.':' ready.'):'')+
+    (trailing(f,r)?'\n\nTortoise follows at '+a.door+' this reach · '+progress(track(a,lanes(f,r,s)[a.door-1]))+' after crossing. Your door sets its NEXT lane.':'')+
     (a.pearls||a.fish?' Aboard · '+a.pearls+' pearls, '+a.fish+' fish.':'')
 }
 function rescue(c,r){
@@ -107,6 +111,17 @@ function finish(c,abandon){
     return
   }
   c.move(r===2?'monsoonSlip':'monsoonSink')
+  if(trailing(f,r)&&a.drink&&a.fed){
+    f.hatches[r]=true
+    const n=f.hatches.filter(Boolean).length
+    c.log([
+      'Your passenger digs four little holes in the salt and settles in, one foot to a hole. By noon a dozen others have arrived on the same trail. The washerwoman takes her first day off in years.',
+      'A second trail across the salt. The two processions meet under a fig tree. In a single afternoon the young have cleared the lower branches to the height of a man.',
+      'Three good crossings. All night it goes on thundering, though the sky is perfectly clear. In the morning there are hills where yesterday was nothing. One by one the old females put their feet in the deep hollows in the salt and drink the rivers dry.\n\nThe youngest one, scarcely the size of a cottage, has taken a fancy to your boots. The washerwoman makes her a halter out of sheets.'
+    ][n-1])
+    c.xp('wild',2)
+    if(n===3){c.mark('herd','Brought the marching hills back to the white desert');c.give('monsoonTortoise')}
+  }else if(trailing(f,r))c.log('The little tortoise is still '+(a.drink?'hungry':'thirsty')+'. The washerwoman will try again next flood.')
   const first=!f.trips[r]++
   const coins=3*a.pearls+(first?5:0)
   if(a.fish)c.give('fish',a.fish)
@@ -135,6 +150,7 @@ function finish(c,abandon){
 function cross(c,door,plan){
   const f=c.f,a=f.run,{r,s}=a
   c.log(rivers[r].reaches[s].text+' '+plan.preview+'.')
+  if(trailing(f,r))Object.assign(a,track(a,lanes(f,r,s)[a.door-1]))
   a.door=door;a.pigeon=a.aim
   if(a.spread){a.helpers--;a.spread=false}
   a.pegs=plan.pegs;a.air=plan.air;a.strikes+=plan.damage
@@ -182,7 +198,7 @@ export function ride(c,add){
     let span=Math.abs(door-a.aim)
     if(span>3)continue
     const plan=lineEffect(f,a,row,door,a.aim)
-    add('door'+door,(swing?'Swing':distance?'Steer':'Stay')+' at '+door+' · '+laneName(row[door-1],r),{
+    add('door'+door,(swing?'Swing to ':distance?'Steer to ':'Stay at ')+door+' · '+laneName(row[door-1],r),{
       group:'Ride this reach',hint:'Pigeon '+a.aim+'. '+plan.preview+'.'
     },()=>cross(c,door,plan))
   }

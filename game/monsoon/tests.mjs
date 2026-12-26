@@ -12,7 +12,13 @@ const sound=[family,'monsoon:back','go:sun','go:jade','go:rim','go:tideSlip','ti
   'tide:liftpen',...[...'.28.125...'].map(ch=>ch==='.'?'tide:coastLift':'tide:heave'+ch),
   'tide:offBarge','tide:dock','go:rim','go:jade','go:sun','go:monsoonSlip',doIt('hike','dive','swim13','swim14','swim10','gate','swim6')]
 const passes=['nennen','wssswweeesss','nnnwseesswenee','swnnsweneenswswsew'].map((route,i)=>doIt('duet'+i,...[...route].map(d=>'pair'+d)))
+const canopy=[family,doIt('ride2','aim2','spread','door4','abort','back',
+  'ride0','aim4','door2','aim3','door1','aim4','spread','door2','door3','spread','door2','spread','door3','door3','back',
+  'ride1','aim2','spread','door4','aim1','door3','aim2','door4','aim3','door5','aim2','spread','door4','spread','door4','aim3','door5','aim4','door5',
+  'ride2','aim1','door3','aim2','spread','door2','aim4','spread','door3','aim3','door2','aim2','door2','aim3','door3','aim4','spread','door2','aim2','door2','door3')]
+const trail=(r,doors)=>doIt('ride'+r,'aim2',...[...doors].map(d=>'door'+d))
 export default [
+  {name:'every spring restored and every tortoise home',steps:[canopy,doIt('hike','print','mother','back'),trail(0,'2222222'),'monsoon:back',trail(1,'22322223'),trail(2,'223223223')],check:c=>c.done('monsoon:wood')&&c.done('monsoon:water')&&c.has('monsoonScale',3)&&c.has('monsoonTortoise')},
   {name:'bring Pigeon’s sister across the Knife Tide',steps:[sound,passes,doIt('basket'),'tide:liftlemon','tide:haulturn','tide:cutLift','monsoon:basket'],check:c=>c.at==='monsoonSink'&&c.has('monsoonButton')&&c.done('monsoon:twins')},
   {name:'return a witness and give up the fishing grounds',steps:[wax,doIt('release','spring2')],check:c=>c.f.helped[1]&&c.f.city&&c.f.dive.n===2},
   {name:'sisters take the deed',steps:[wax,doIt('rights','tradeborer')],check:c=>c.f.mussels&&c.has('monsoonShell')},
