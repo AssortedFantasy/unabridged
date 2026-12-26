@@ -11,6 +11,7 @@ import {places,field,fieldText,cacheText} from './winter/field.mjs'
 import {observe,sky,skyText,relay} from './winter/sky.mjs'
 import {tests} from './winter/tests.mjs'
 import {bellItems,bellPlace,depthText,lower,helm,mooring} from './winter/bell.mjs'
+import {hands} from './winter/brood.mjs'
 
 const jetty='winterJetty',camp='winterCamp'
 function approach(c,add){
@@ -93,7 +94,7 @@ export default {
     const f=c.f
     if(!f.started)return
     const leads=[]
-    if(f.deep)leads.push(!f.deep.wire?'In Sidra’s bell seek the wire at B4.':!f.deep.core?'Take a core at C6 under the Stairs.':!f.deep.nest?'Read the feathers at E6 under the Stairs.':'A voice at G6 calls to the sleeping coast.')
+    if(f.deep&&!f.deep.charter)leads.push(!f.deep.wire?'In Sidra’s bell seek the wire at B4.':!f.deep.core?'Take a core at C6 under the Stairs.':!f.deep.nest?'Read the feathers at E6 under the Stairs.':c.done('winter:wings')?'At the sounding bell, plant the islands on Sidra’s map and choose a charter.':'A voice at G6 calls to the sleeping coast.')
     if(!settled(f))leads.push('The Oatcake · '+(win(f)?'Dawn. Thaw all hands for the ferry.':(24-f.watch)+' watches to sunrise. Hold out or repair the lifeboat and find a channel.')+(activePlace(c.at)?'':' Return from the Herring Stairs at the Pale Reach. The clock is stopped.'))
     else if(!f.first){
       if(!f.scope)leads.push('Build the horizon glass at the Oatcake workshop.')
@@ -114,6 +115,7 @@ export default {
     if(c.at===jetty){lower(c,add);return approach(c,add)}
     if(c.at===bellPlace)return f.deep.off?helm(c,add):mooring(c,add)
     if(!activePlace(c.at))return exportsAt(c,add)
+    hands(c,add)
     if(c.at===camp){
       menu(c,add)
       if(f.page==='stars')sky(c,add)

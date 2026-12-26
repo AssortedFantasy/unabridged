@@ -38,6 +38,14 @@ Visit the houses at their new southern docks. Each has one project. A helper in 
 |Cable gang|Mourning house|One ore makes two steel coils daily for [Mount Tod](crag.md)|
 |Coe’s caravan|Old Treasury|Direct sling from the works|
 
+## Horn
+
+Find Horn at North wall 9 in daylight. A lift from Whistle opens after settling the herd or seeing the nesting bird in [Sidra’s sounding bell](winter.md). Put a hand on the bronze lung and rehearse a migration. You have 18 calls on a model of the river. Only playing the finished score advances the real ice. Undo and restart as often as you like.
+
+Every bird hears the same call. Each steps once, then rides the current. If blocked, it rides in place. Only the correct gate lets it step ashore. Birds can share a slab. A mirror bird swaps east and west. A slow bird steps only on even beats, including zero. A turning bird goes clockwise one quarter from your call. **Quiet** lets the whole flock drift.
+
+Solo calls let one bird move while the others drift. You get one free per score. The dairy, pigeon project and finding the nesting bird each give one extra. Raising all three young birds in Sidra’s bell gives two more and opens every score. The model uses the original boulders even after you've cleared them.
+
 ## Connections
 
 Cross a lip to read courses in [Sidra’s sounding bell](winter.md). Bring her window tongs back to the Pother to lift a boulder directly beside you. Each gives an ore and opens the slab permanently to foot traffic. House boats still need smooth ice.
@@ -69,3 +77,20 @@ The last family to cross leaves you the Gold house door, a shield. Return to Ton
 |Pigeons|Oven|7|Lamp|Root|
 |Cable gang|Oven|3|Reindeer|Snail|
 |Coe’s caravan|Oven|6|Kirk|Swan|
+
+### Scores
+
+The first performance teaches a flight between sky and cave from any moving Lamp. The opposite slab must be clear. Four different scores extend it to every moving slab and give half a bronze lung for the Oatcake. Eight give Underwing for speed and rain protection.
+
+Use N, E, S, W for the directions and Q for Quiet. These scores need no solo calls.
+
+|Score|Calls|
+|---|---|
+|The wet child|NNN|
+|Bread and water|NSSNWSSNNN|
+|The poor sighted|NNESWSNN|
+|Salt for the pigs|EWSNSNEESES|
+|Two widows|NSQW QNNSSS|
+|The far shore|ENWWW SNNN|
+|The broken compass|EQWWSWSS|
+|All hands|SENW NESW SNEN|

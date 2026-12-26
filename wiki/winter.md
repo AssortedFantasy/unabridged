@@ -35,9 +35,25 @@ Start with 12 air. Refill at G1, B2, E4 and G5 once each per dive. Open the bell
 
 Awake friends on the Oatcake can staff the speaking tube. Noll gives directions, Bell packs three extra air, Oss brakes without spending air and Rem can add four air twice per dive.
 
+### Raising land
+
+After following the wire to its end, visit G6. Bring one or more young birds up behind the bell. Each decides whether to come ashore the first time you hit row 0. Failed birds wait at G6. Trained ones can repeat the trip. Check the movement hints before climbing. The course pointer ignores the birds.
+
+- **Float** won’t climb two rows at once. Call for 5 extra warmth once per watch on the ice.
+- **Knifebill** wants to see two different air holes. You don't have to take air there. At camp use Sledge party to fly any tagged cache back into stores in one hour.
+- **Sunday Rag** needs to visit D3 and land at A0, B0 or C0. Under Watch bill he can wake a sleeper for two servings instead of heat.
+
+### Sidra’s living atlas
+
+After bringing a bird ashore read the map at the bell. Each bird carries a new island. Plant on paper until the forecast meets the stated goal. The six plots form a ring. The left wing touches the nape. Each season starts from the island's base wetness, modified by the wind and the neighbouring roots. A plus adds one to each neighbour, a minus dries both by one. Clamp wetness to 0–5. Plants that fall outside their range die. Seeds fill empty plots one step clockwise for the first two winds and counterclockwise for the last two.
+
+The map forecasts all four winds after every change. Try seeds for free. Commit each island once. You can keep experimenting on paper. Ice oranges from the [Pother](glacier.md) Conservatory project and honey grass from the black bees in the Garden give more choices.
+
 ## Connections
 
 Coal, copper and steel from [the Stone Register](stone.md) supply the stove and workshop. Its field book opens surveys under the stumps in the Still Forest, on polar time. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
+
+Carry half a bronze lung from [Ice at Both Ends](glacier.md) to the Watch bill. Blow it to make this watch and the next clear, once per four watches.
 
 ## Spoilers
 
@@ -46,6 +62,18 @@ Coal, copper and steel from [the Stone Register](stone.md) supply the stove and 
 Unbolt the tank at A2 for five more air and catch the plate at F2 for two. Recover the drum at D4 for the pointer. D3 gives six servings for camp and D5 gives four scrap and two sailcloth. The spider at G4 makes window tongs for moving boulders on [the Pother](glacier.md). Each basket can be recovered once.
 
 From D0 use Flood west, Hold straight, Flood straight. Haul down the wire at B4. This opens a B2 start. Use the emergency winch, start again at D0 and use Flood straight, Hold east, Flood straight, Hold west. Take the core at C6, arrest the bell and hold east twice to reach E6. Lift the feather for the medal and the G1 start. The packet and station also open B2 and G1 respectively.
+
+### A whole brood
+
+From D0 hold east twice, flood east, hold east, flood straight, hold straight. Reach through the window at G6, breathe the wind for 12 air and call all three chicks. Arrest, lift straight, hold east, hold west, arrest, haul, flood west, lift west, lift straight, hold west three times. Land all three together for the Tern keeper’s sash.
+
+Change Sidra’s original plantings as follows.
+
+- Float needs bell root in plot 2 and cloud pine in plot 3. Finches mark a safe channel for the early sailing and open the Gulf shortcut.
+- Give Knifebill milk moss in plot 1. Fireflies allow observations in cloud.
+- Give Sunday Rag milk moss in plot 6 for twelve servings at camp.
+
+After sowing all three, choose a permanent charter. Naming the birds opens one-hour flights from camp to all six sledge stations and back. Flights still draw your chosen starting heat but use no warmth. Hiding the islands gives a Living atlas for wild, sight and focus. Putting the pilots’ families in charge pays 15 coin and opens daily flights at the stairs worth six coin and two servings.
 
 ### Bring everyone through
 

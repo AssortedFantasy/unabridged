@@ -1,4 +1,4 @@
-import {at,side,loc,home,mill,herd,mouth,route,lane,names,label,board,moves,loop} from './river.mjs'
+import {at,side,loc,home,mill,herd,mouth,route,lane,names,label,board,moves,address} from './river.mjs'
 
 export const here=f=>side(at(f.p,f.t))
 export function skis(c){
@@ -77,6 +77,10 @@ export function controls(c,add){
     add(id,dir+' · '+label(q,f.cleared),{group:dir.startsWith('South')||dir.startsWith('North')?'Cross · one beat':'Along · one beat',hint:loc(q,f.t)+' now → '+loc(q,f.t+1)+' on arrival.'},()=>advance(c,q))
   }
   if(lane(f.p)%4){
+    if(!f.driving&&(c.done('glacier:choir')||c.done('glacier:call')&&names[f.p]==='Lamp')){
+      const q=address(lane(f.p),17-at(f.p,f.t),f.t)
+      if(label(q,f.cleared)!=='Boulder')add('fly','Call a bird across the fold',{group,hint:'One beat. Land at '+dest(q,f.t+1,f.cleared)+'.'},()=>advance(c,q))
+    }
     let n=1
     while(side(at(f.p,f.t+n))===here(f))n++
     if(n>1)add('curl','Ride to '+side(at(f.p,f.t+n))+' · '+n+' beats',{group,hours:n,hint:dest(f.p,f.t+n)},()=>advance(c,f.p,n))

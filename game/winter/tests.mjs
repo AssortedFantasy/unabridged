@@ -11,7 +11,12 @@ const station=[keeper,w('pageyard makewall maketrap pagehearth line line line li
 const tagged=[dock,w('pantry pageice loadgrub loadblocks toYard bone rope leave')]
 const pier=[dock,w('light leave pier')]
 const deep=[pier,w('lower floodW coastM floodM wire winch lower floodM coastE floodM coastW core brake coastE coastE nest winch')]
+const birds=[deep,w('lower coastE coastE floodE coastE floodM coastM hatch wind trainfloat trainknife trainrag brake climbM coastE coastW brake haul floodW climbW climbM coastW coastW coastW land')]
+const garden=[birds,w('atlas isle0 plot1 plantb plot2 plantc green isle1 plot0 plantm green isle2 plot5 plantm green')]
 export const tests=[
+  {name:'Three new lands',steps:[garden,w('deedcrew shut stairs back pageice flyTooth sound flyCamp')],check:c=>c.done('winter:countries')&&c.f.soundings&&c.f.prism&&c.f.lane&&c.at==='winterCamp'},
+  {name:'A bad patch of weather',steps:[garden,w('isle1 plot0 plantb original index deedpaper shut')],check:c=>c.has('winterAtlas')&&c.f.deep.plan[1]==='mrbtac'},
+  {name:'Continental brood',steps:[birds,w('stairs back pageice loadgrub toYard updraft bone rope pageice haulwinterYard')],check:c=>c.has('winterSash')&&!c.f.stashes.winterYard&&c.done('winter:wings')},
   {name:'The sleeping coast',steps:deep,check:c=>c.has('winterMedal')&&c.f.watch===0&&c.f.hour===3},
   {name:'Tank and pointer',steps:[pier,w('lower floodW coastW load14 climbE coastE climbE coastE land lower coastE floodE coastE load19 coastW coastW climbW load31 climbM load24 climbW floodE land stairs back')],check:c=>c.f.deep.tank&&c.f.deep.gyro&&c.f.deep.airbag&&c.f.grub===14},
   {name:'Sunday finds food on a full sledge',steps:[dock,w('pantry pageice loadgrub loadgrub loadblocks loadblocks loadblocks toYard dogs bone bone kennel toCamp stoke pageice toYard fetch')],check:c=>c.f.bag.grub===5&&!c.f.stashes.winterYard.grub},

@@ -5,12 +5,16 @@ import {trade,controls,placeText,survey} from './glacier/voyage.mjs'
 import {councillors,houseCount,planText} from './glacier/exodus.mjs'
 import {routes} from './glacier/timetable.mjs'
 import {ward,district,products} from './glacier/district.mjs'
+import {hornText,hornActions} from './glacier/horn.mjs'
 
 const start=['green','market','pass','high','frost','glacierWorks'].map(k=>'go:'+k)
 const g=s=>s.split(' ').map(k=>'glacier:'+k)
 const wake=[start,g('launch n n ride n wake')]
 const dairy=[wake,g('ride s w n n ww milk town')]
 const whole=g('desk '+[381,271,262,0,81,357,321,156,315].map((r,i)=>'house'+i+' port'+routes[r].dock+' send'+routes[r].a+' book'+r).join(' ')+' sail')
+const scores=['nnn','nssnwssnnn','nneswsnn','ewsnsneeses','nswrwnnsss','enwwwsnnn','erwwswss','senwneswsnen']
+const calls=m=>[...m].map(k=>'glacier:say'+(k==='r'?'ride':k))
+const flock=[dairy,g('out launch bird pipe'),scores.map((s,i)=>[g('model song'+i),calls(s),g('play')])]
 export default {
   id:'glacier',title:'Ice at Both Ends',
   guide:{at:'frost',text:'At the Whistling Works, go looking for a stolen herd on a river that turns inside out.'},
@@ -20,13 +24,15 @@ export default {
   },
   items:{
     ...products,
+    glacierHorn:{name:'Half a bronze lung',tags:'instrument brass',slot:'offhand',traits:{speech:2,sail:1},desc:'Carry to the Oatcake watch bill to call the birds and clear the weather for two watches.'},
+    glacierWing:{name:'Underwing',tags:'feather wing',slot:'back',traits:{speed:3,rain:3},desc:'The country in the bird’s shadow has no word for rain.'},
     glacierDoor:{name:'Gold house door',desc:'The lock clicks shut behind you each time you take a step. A broad shield from drowned Tongue.',tags:'shield wood',slot:'offhand',traits:{guard:2,rain:2}},
     glacierSwan:{name:'Paper swan',desc:'An enormous rice-paper bird, lit from within by a small child with a taper. Skates over the Pother.',slot:'mount',traits:{speed:2,sail:2,haul:1},tags:'bird mount'}
   },
-  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{},cleared:[]}),
+  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{},cleared:[],records:{}}),
   scene(c){
     const f=c.f
-    if(c.at==='glacierRiver')return planText(c)||[f.ward==null?survey(c):'',ward(c)].filter(Boolean).join('\n\n')
+    if(c.at==='glacierRiver')return planText(c)||hornText(c)||[f.ward==null?survey(c):'',ward(c)].filter(Boolean).join('\n\n')
     if(c.at==='glacierWorks'&&!f.outcome)return 'Missing since the last thaw — one girl in a sweater, thirteen head of cattle, whereabouts '+loc(herd,f.t)+'. The pilot has their bearing.'
   },
   actions(c,add){
@@ -42,6 +48,7 @@ export default {
     if(c.at!=='glacierRiver')return
     if(councillors(c,add))return
     if(district(c,add))return
+    if(hornActions(c,add))return
     trade(c,add)
     controls(c,add)
     add('out','Call the catapult',{group:'Shore',hint:'Return to Whistling Works. The belts stop.'+(f.driving?' The herd returns to its slab.':'')},()=>{
@@ -64,6 +71,8 @@ export default {
   },
   tests:[
     {name:'Dairy',steps:dairy,check:c=>c.done('glacier:milk')&&c.f.lift},
+    {name:'Continents',steps:flock,check:c=>c.has('glacierWing')&&c.has('glacierHorn')},
+    {name:'Song for one',steps:[dairy,g('out launch bird pipe model song1 solo1 sayn unsay solo0 chorus saye fromtop abandon')],check:c=>c.f.atHorn&&!c.f.score},
     {name:'Window tongs',needs:['winter'],steps:[start.slice(0,-1),'go:winterJetty','winter:light','winter:leave','winter:pier','winter:lower','winter:coastE','winter:coastE','winter:floodE','winter:coastE','winter:floodM','winter:load34','winter:brake','winter:climbW','winter:climbW','winter:floodW','winter:land','winter:stairs','go:frost','go:glacierWorks',g('launch ee ee break24 n')],check:c=>c.f.p===24&&c.f.cleared.includes(24)},
     {name:'Sale',steps:[wake,g('w w n fair coast town out')],check:c=>c.done('glacier:fair')&&c.at==='glacierWorks'},
     {name:'Insurance',steps:[wake,g('ride s w n hide coast town')],check:c=>c.done('glacier:hide')&&c.done('glacier:town')},

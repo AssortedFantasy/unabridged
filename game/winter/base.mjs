@@ -71,7 +71,7 @@ export const fronts={
 }
 const outlook=['blue','tide','fog','storm','blue','cut','cut','mild','blue','storm','storm','tide','blue','fog','cut','mild','fog','tide','cut','storm','blue','mild','storm','cut']
 export const activePlace=p=>p.startsWith('winter')&&p!=='winterJetty'&&p!=='winterBell'
-export const weather=(f,n=0)=>outlook[(f.watch+n)%outlook.length]
+export const weather=(f,n=0)=>f.skyUntil>f.watch+n?'blue':outlook[(f.watch+n)%outlook.length]
 export const clear=f=>fronts[weather(f)][2]||f.prism
 export const win=f=>f.watch>=24
 export const settled=f=>Boolean(f.launch||f.station)

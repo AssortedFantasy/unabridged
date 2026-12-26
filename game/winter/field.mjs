@@ -86,6 +86,17 @@ function pack(c,add){
 }
 function move(c,add){
   const f=c.f, point=here(c), start=point==='Camp',mate=start?f.escort:f.mate
+  if(f.deep?.charter==='crew')for(const dest of start?Object.keys(sites).slice(1):['Camp']){
+    const disabled=start?(mate&&(!ready(f,mate)||f.crew[mate].trust<0)?'Change companion':f.heat<f.packing?'Heat the stove or take less':''):''
+    add('fly'+dest,'Fly to '+sites[dest][0],{group:'Pilots of the new countries',hours:1,disabled,hint:start?'Draw '+f.packing+' heat. No warmth lost on the flight.':'Keep all supplies and unload normally.'},()=>{
+      c.log('Three stars at the end of a wing. The dogs go quiet as you lift off.')
+      if(start){
+        f.mate=mate;f.heat-=f.packing;f.warmth=Math.min(MAX,f.packing+(mate==='bell'?3:0)+Number(c.has('winterPin'))*2)
+        if(!f.known.includes(dest))f.known.push(dest)
+        c.move('winter'+dest)
+      }else unload(c)
+    })
+  }
   for(const [a,b,base,text,gate] of graph){
     if(gate&&!f[gate]||(a!==point&&b!==point))continue
     const dest=a===point?b:a

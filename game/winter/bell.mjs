@@ -1,8 +1,12 @@
 import {airholes,bearing,name,point,row,chart,sites,arrow,terrain,currents,options} from './sound.mjs'
 import {friend,ready} from './base.mjs'
+import {track,flightText,fledging,lineHelp} from './brood.mjs'
+import {soilText,planting} from './atlas.mjs'
 
 export const bellPlace='winterBell'
 export const bellItems={
+  winterAtlas:{name:'Living atlas',tags:'book map',slot:'offhand',traits:{wild:2,sight:3,focus:2},desc:'The weather rolls across the paper and passes. Where a bird has gone by you can hear bees.'},
+  winterSash:{name:'Tern keeper’s sash',tags:'silk cloth',slot:'body',traits:{warmth:3,wild:1,haul:2},desc:'Three stripes stand for three new countries. Their flags fly at your waist.'},
   winterTongs:{name:'Window tongs',tags:'tool metal',slot:'tool',traits:{dig:2,haul:2},desc:'Open one end, the other closes. Lift a boulder from a moving slab on the Pother.'},
   winterMedal:{name:'Medal of reverses',tags:'medal shell',slot:'charm',traits:{sight:2,spirit:2},desc:'The same bird on both sides, diving and climbing.'}
 }
@@ -10,6 +14,9 @@ export const earlyWake=c=>c.f.soundings||c.done('glacier:fold')
 export function lower(c,add){
   const f=c.f
   if(!f.started)return
+  if(f.deep?.charter==='family'&&f.deep.paid!==c.day)add('fees','Fly a load of freight',{hours:3,hint:'Earn 6 coin and two servings at camp, once a day.'},()=>{
+    f.deep.paid=c.day;c.give('coin',6);f.grub+=2;c.log('Sidra lets you handle the tow. The bird puts down very gently at a place which in your childhood was the open sea.')
+  })
   add('pier','Go down to the sounding bell',{hint:'Explore the sea under the wreck. The Oatcake clock stays stopped.'},()=>{
     const d=f.deep??={p:3,v:0,target:null,seen:[],takes:[],used:[],off:false,crew:'',book:{},haul:[]}
     if(d.crew&&!ready(f,d.crew))d.crew=''
@@ -23,7 +30,7 @@ export function lower(c,add){
   })
 }
 const max=c=>12+Number(!!c.f.deep.tank)*5+Number(c.f.deep.crew==='bell')*3+Number(!!c.f.deep.airbag)*2
-const target=d=>d.target??(!d.wire?29:!d.core?44:!d.nest?46:null)
+const target=d=>d.target??(!d.wire?29:!d.core?44:!d.nest?46:!d.meet?48:null)
 const total=d=>d.haul.length
 const pilot=c=>earlyWake(c)||c.f.deep.gyro||c.f.deep.crew==='noll'||c.trait('focus')>=2
 const details=m=>name(m.p)+' · '+arrow(m.v)
@@ -40,6 +47,7 @@ function lead(c){
 }
 export function depthText(c){
   const d=c.f.deep
+  if(d.menu==='atlas')return soilText(c)
   if(!d.off)return [
     'Sidra’s bell · '+max(c)+' air'+(d.crew?' · '+d.crew.toUpperCase()+' on the speaking tube':'')+'. '+(d.nest?'The sea bed is alive.':d.core?'Read the movement of the roofs at E6.':d.wire?'Take a core at C6.':'Recover the end of the sounding wire at B4.'),
     d.menu==='crew'?'Invite an awake friend from the Oatcake to work the speaking tube. Talk privately on the watch bill to earn trust. No watches pass while you’re here.':'',
@@ -50,6 +58,7 @@ export function depthText(c){
   return [
     name(d.p)+' · '+arrow(d.v)+' · current '+(draft===0?'still':draft<0?'west':'east')+' · '+d.air+'/'+max(c)+' air · '+total(d)+' finds. '+lead(c),
     terrain(d.p),
+    flightText(c),
     d.menu==='chart'?chart()+'\n\nAir at G1, B2, E4 and G5, once per dive each. Select a mark for the pointer.':'',
     d.menu==='help'?'Rows 0–6 run downward. Columns A–G run east. Flood adds one downward speed, lift takes one away, hold keeps it. Speed runs from two up to two down. Travel vertically first, then sideways with the current of the old row plus your fin stroke. Rock, edges and moves that go nowhere are left out. Brake to stop moving vertically. At rest a seabed hook lets you go against the current.\n\nSpend one air per move. Any square in row 0 is safe. Call the winch at any time to return without loose cargo. Your notes and fixed work stay.':'',
     emergency(d)?'Air spent. Ring the emergency bell.':''
@@ -80,7 +89,7 @@ export function rise(c,panic){
       if(!d.takes.includes(k))d.takes.push(k)
     }
   }
-  d.haul=[];d.off=false;d.p=3;d.v=0;d.menu=''
+  d.haul=[];d.off=false;d.p=3;d.v=0;d.menu='';d.trail=null
 }
 const extras={
   14:['Unbolt the spare air tank','Five more air on future dives.'],
@@ -124,6 +133,7 @@ function research(c,add){
 const mates={noll:'Call out the shortest course to a mark.',bell:'Pack three more air in a flour bag.',oss:'Use the brake for free.',rem:'Blow fresh air twice into the bell on each dive.'}
 export function mooring(c,add){
   const f=c.f,d=f.deep,group='Sounding bell',z={group,hours:0}
+  if(planting(c,add))return true
   if(d.menu){
     if(d.menu==='crew')for(const [k,what] of Object.entries(mates)){
       if(d.crew===k)continue
@@ -163,9 +173,11 @@ export function helm(c,add){
   }
   if(surface(d))add('land','Open the bell',{...z,hint:'Land all finds.'},()=>rise(c,false))
   research(c,add)
+  fledging(c,add)
   for(const m of options(d)){
     const cost=m.id==='brake'&&d.crew==='oss'?0:1
-    add(m.id,m.label+' · '+point(m.p),{group:m.id.startsWith('climb')?'Lift':m.id.startsWith('flood')?'Flood':'Steer',hours:1,hint:details(m)+' · '+cost+' air.',disabled:d.air<cost?'Out of air':''},()=>{
+    add(m.id,m.label+' · '+point(m.p),{group:m.id.startsWith('climb')?'Lift':m.id.startsWith('flood')?'Flood':'Steer',hours:1,hint:details(m)+' · '+cost+' air.'+lineHelp(c,m),disabled:d.air<cost?'Out of air':''},()=>{
+      track(c,m.p)
       d.p=m.p;d.v=m.v;d.air-=cost
       if(!d.seen.includes(d.p))d.seen.push(d.p)
       c.log(name(d.p)+' · '+arrow(d.v)+'. '+d.air+' air.')
