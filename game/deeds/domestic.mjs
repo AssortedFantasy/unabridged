@@ -214,9 +214,9 @@ export function orders(c,add) {
   }
   freight.forEach(([at,name,qty,fee],i)=>{
     if(at===h.at) return
-    add('order'+i,name,{group:'Deliveries',disabled:h.stock<qty?'Need '+qty+' goods':'',
+    const order=add('order'+i,name,{group:'Deliveries',disabled:h.stock<qty?'Need '+qty+' goods':'',
       hint:qty+' goods · '+c.place(at).name+' · '+fee+' coin.'+(h.tenure==='trust'?' Split with the tenants on delivery.':'')},()=>{
-      h.stock-=qty; f.errand={name,at,qty,fee,from:h.at,deadline:c.hour+49}
+      h.stock-=qty; f.errand={name,at,qty,fee,from:h.at,deadline:c.hour+order.hours+48}
       c.log('The cases are roped and the address written out twice. Deliver at '+c.place(at).name+'.')
     })
   })

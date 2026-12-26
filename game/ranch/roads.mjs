@@ -118,11 +118,11 @@ const smallJobs={
   ]
 }
 const horse=c=>c.wears('ranchTally')&&active(c.f)
-export function waybill(c){
+export function waybill(c,now=c.hour){
   const t=c.f.freight
   if(!t)return ''
   const [title,from,to]=routes[t.k]
-  return title+' · '+(t.loaded?'Deliver to '+c.place(to).name+' in '+Math.max(0,t.end-c.hour)+'h.':'Load at '+c.place(from).name+'.')+(t.loaded&&c.hour>t.end?' Late pays half.':'')
+  return title+' · '+(t.loaded?'Deliver to '+c.place(to).name+' in '+Math.max(0,t.end-now)+'h.':'Load at '+c.place(from).name+'.')+(t.loaded&&now>t.end?' Late pays half.':'')
 }
 function hauls(c,add){
   const f=c.f,a=horse(c),t=f.freight
@@ -142,7 +142,7 @@ function hauls(c,add){
       const time=fast?hours-3:hours
       const load=add(fast?'rush':'load',fast?'Take the express rate':'Load the cart',{hours:1,hint:time+' hours after loading. '+(pay+(fast?6:0))+' coin. Carry to '+c.place(to).name+'.',disabled:!a||a.id!==t.id?'Bring '+p.name+' on the halter.':!ready(a)?'Rest and feed your partner.':burden(c,a)<weight?'Capacity has fallen below '+weight+'.':fast&&traits(p)[3]+c.trait('speed')<5?'Need foot and speed totalling 5.':''},()=>{
         Object.assign(t,{loaded:true,end:c.hour+load.hours+time,rush:fast})
-        c.log('You line the cart with clean straw and tie down the '+goods+'. '+waybill(c))
+        c.log('You line the cart with clean straw and tie down the '+goods+'. '+waybill(c,c.hour+load.hours))
       })
     }
   }

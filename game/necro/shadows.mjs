@@ -176,14 +176,14 @@ function powers(c,add){
   }
   if(k==='doc'){
     const n=res==='skin'?16:8
-    spell('mend','Borrow the doctor’s hands','Heal 10. Recover up to 4 lost health after each nonfatal injury for '+n+' hours.',()=>{
-      c.heal(10);f.mend=c.hour+n+1;c.log('Dulcet has you stand very still. There is something in the wound she would like you to keep.')
+    const mend=spell('mend','Borrow the doctor’s hands','Heal 10. Recover up to 4 lost health after each nonfatal injury for '+n+' hours.',()=>{
+      c.heal(10);f.mend=c.hour+mend.hours+n;c.log('Dulcet has you stand very still. There is something in the wound she would like you to keep.')
     })
   }
   if(k==='lord'){
     const n=res==='proxy'?16:8,b=res==='charter'?4:3
-    spell('borrow','Drink the memory of '+skill,'+'+b+' '+skill+' for '+n+' hours. '+(res==='vessel'?'Keep two trades.':'Replace your previous trade.'),()=>{
-      f.lessons=[...f.lessons.filter(([s,t])=>t>c.hour&&s!==skill),[skill,c.hour+n+1,b]].slice(res==='vessel'?-2:-1)
+    const borrow=spell('borrow','Drink the memory of '+skill,'+'+b+' '+skill+' for '+n+' hours. '+(res==='vessel'?'Keep two trades.':'Replace your previous trade.'),()=>{
+      f.lessons=[...f.lessons.filter(([s,t])=>t>c.hour&&s!==skill),[skill,c.hour+borrow.hours+n,b]].slice(res==='vessel'?-2:-1)
       if(!f.signed.includes(skill))f.signed.push(skill)
       c.log('A little sour at first. Then '+view+'. Your own hands surprise you.')
     })

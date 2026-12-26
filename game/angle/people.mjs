@@ -156,10 +156,12 @@ function wheel(c,add){
     if(f.gate==='pond'&&f.bread!==c.day)add('bread','Grind a baking',{hint:'Three bread once a day.'},()=>{f.bread=c.day;c.give('bread',3);c.log('Dot gives you the three smallest loaves of the batch. The others are the size of doors.')})
     if(f.gate==='race')add('ride','Run the mill race',{hint:'Reach the Nine Mouths in an hour.'},()=>{c.move('angSalt');c.log('All the ferry hands take off their hats and jump.')})
   }
-  if(!open(c))add('lift','Work the fish lift',{group:'Mill hands',hint:'Open migration and Crown salmon for 12h after work.'},()=>{
-    f.lift=c.hour+13;c.xp('wild')
-    c.log('You wade under the lip in boots up to your chest and lay a trough across the weir. There’s a period of intense silence before the first wet footfall on the boards.')
-  })
+  if(!open(c)){
+    const lift=add('lift','Work the fish lift',{group:'Mill hands',hint:'Open migration and Crown salmon for 12h after work.'},()=>{
+      f.lift=c.hour+lift.hours+12;c.xp('wild')
+      c.log('You wade under the lip in boots up to your chest and lay a trough across the weir. There’s a period of intense silence before the first wet footfall on the boards.')
+    })
+  }
   if(f.book.queen&&f.gate&&!f.king)add('suit','Stand witness for the Crown',{hint:'The old miller has brought a suit against the marriage.'},()=>{
     f.king=true;c.xp('guile',2);c.give('coin',8)
     c.log('He has had a lawyer up from Lorn to tell the wives that in law there can be only one of them. But one, it turns out, suffices. They bring the suit to the king under whose seal the mill is held, and you show them where he lies in a patch of clean gravel.\n\nHis answer fills the bailiff’s boots. The old miller leaves the country.')

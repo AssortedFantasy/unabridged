@@ -97,15 +97,15 @@ export function rites(c,add){
     })
   }
   if(!f.vow&&f.devotion[k].length>=2){
-    act('vow',west?'Promise a place at supper':'Promise an hour at the lamp',{hint:west?'While keeping this promise, receive +1 heart and +1 speech.':'While keeping this promise, receive +1 focus and +1 spirit.'},()=>{
+    const vow=act('vow',west?'Promise a place at supper':'Promise an hour at the lamp',{hint:west?'While keeping this promise, receive +1 heart and +1 speech.':'While keeping this promise, receive +1 focus and +1 spirit.'},()=>{
       f.vow=k
       c.log('You give no date and no name. The person standing behind you will remember what you said. Make the offering again within three days to keep the blessing.')
-      f.bless=c.hour+73
+      f.bless=c.hour+vow.hours+72
     })
   }else if(f.vow===k){
     const offering=west?(c.has('portStew')?'portStew':'bread'):'oil'
-    act('renew',west?'Set a place for a stranger':'Give an hour at the lamp',{cost:{[offering]:1},hint:'Keep your blessing for three days from now.'},()=>{
-      f.bless=c.hour+73
+    const renew=act('renew',west?'Set a place for a stranger':'Give an hour at the lamp',{cost:{[offering]:1},hint:'Keep your blessing for three days from now.'},()=>{
+      f.bless=c.hour+renew.hours+72
       c.log(west?'A boy from the yard helps himself, standing up for the first three bites.':'You take the white wick up just enough to bring light to the foot of the next bed.')
     })
     act('endvow','Ask to be released',{hours:0,hint:'Remove your blessing. Make a different promise later.'},()=>{

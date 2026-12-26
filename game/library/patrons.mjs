@@ -73,7 +73,7 @@ export const buyers={
 const excuse=(c,b)=>c.past===b.past||c.job===b.job||c.done('press:baron')
 export const assignment=(f,id)=>buyers[id]?.mark===f.print[id]?buyers[id]:null
 const premium=c=>c.done('press:butcher')||c.done('archive:blood')
-export function auction(c,add,id,title){
+export function auction(c,add,id,title,delay){
   const f=c.f,b=buyers[id]
   if(f.rights!==id){
     add('offer'+id,'Hear a private offer',{group:'Print one edition',hours:0,hint:'Give one customer exclusive control of the discovery. Read the terms first.'},()=>{
@@ -83,9 +83,9 @@ export function auction(c,add,id,title){
     return
   }
   const pay=b.rate+(excuse(c,b)?10:0)
-  add('auction'+id,b.name,{group:'Print one edition',hours:2,hint:'Replace both public options. '+pay+' coin now. In 12 hours earn '+(b.take+(premium(c)?5:0))+' coin a day from “'+b.work+'”. Your name goes with it.'},()=>{
+  const sale=add('auction'+id,b.name,{group:'Print one edition',hours:2,hint:'Replace both public options. '+pay+' coin now. In '+delay+' hours earn '+(b.take+(premium(c)?5:0))+' coin a day from “'+b.work+'”. Your name goes with it.'},()=>{
     f.print[id]=b.mark
-    f.due[id]=c.hour+14
+    f.due[id]=c.hour+sale.hours+delay
     f.rights=''
     f.known[id]=c.done(b.hook)
     c.xp('guile',2)

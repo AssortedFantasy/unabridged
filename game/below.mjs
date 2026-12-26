@@ -541,12 +541,14 @@ function stair(c,act){
     f.Dam=true
     c.log('Two destinations, both on fire. A manual test will give you one day to decide. If the stair goes unanswered it will fire a warning shot through the pier. Read the ledger at the Post Office and look below the clouds before you touch the lever.')
   })
-  else if(!f.alarm) act('start','Run the delivery test',{
-    disabled:!f.Post||!f.Cloud?'Read the Post Office ledger and inspect the Undersky first.':undefined,
-    hint:'Starts a 24-hour clock. You can evacuate the pier beforehand. Stitch requires at least five shuttles at the Loom and five felt stags at the Pasture. Other decisions need a stone letter or a pilot.'},()=>{
-    f.alarm=c.hour+25
-    c.log('On the stair a bell smaller than your thumb starts to ring. A mile overhead a second bell answers and the entire staircase shudders. One day before the warning shot.')
-  })
+  else if(!f.alarm){
+    const start=act('start','Run the delivery test',{
+      disabled:!f.Post||!f.Cloud?'Read the Post Office ledger and inspect the Undersky first.':undefined,
+      hint:'Starts a 24-hour clock. You can evacuate the pier beforehand. Stitch requires at least five shuttles at the Loom and five felt stags at the Pasture. Other decisions need a stone letter or a pilot.'},()=>{
+      f.alarm=c.hour+start.hours+24
+      c.log('On the stair a bell smaller than your thumb starts to ring. A mile overhead a second bell answers and the entire staircase shudders. One day before the warning shot.')
+    })
+  }
   else {
     const end=(key,title,text)=>{
       f.end=key

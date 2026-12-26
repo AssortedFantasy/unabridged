@@ -317,10 +317,12 @@ function island(c,add){
     c.log('A picture of the hanging stair at C3. '+fragments[p])
     c.xp('lore')
   })
-  if(p==='D2'&&!f.egg&&!f.hatch) act('egg','Take the cold egg to Kiln',{hint:'Deliver to E5 within eight hours. Late eggs can be revived with oil.'},()=>{
-    f.egg=c.hour+9
-    c.log('A schoolboy presses a goose egg under your coat. “Don’t turn it over. She knows which way the sky is.” It knocks once at the breastbone.')
-  })
+  if(p==='D2'&&!f.egg&&!f.hatch){
+    const egg=act('egg','Take the cold egg to Kiln',{hint:'Deliver to E5 within eight hours. Late eggs can be revived with oil.'},()=>{
+      f.egg=c.hour+egg.hours+8
+      c.log('A schoolboy presses a goose egg under your coat. “Don’t turn it over. She knows which way the sky is.” It knocks once at the breastbone.')
+    })
+  }
   if(p==='D2'&&f.hatch&&!c.done('sail:sleeve')) act('school','Take Pearl back to school',{hint:'Learn to save a headwind for a later crossing.'},()=>{
     c.mark('sleeve','Taught a goose to bring the wind home')
     c.log('At the sound of the bell Pearl walks straight into the third form and bites a boy on the wrist. He throws both arms round her. “She knows me!” The class give her the long silk sleeve they use to measure the wind. She ties a knot in the mouth of it. The schoolmaster takes notes.')

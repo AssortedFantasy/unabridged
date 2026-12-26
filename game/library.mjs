@@ -479,9 +479,9 @@ function folio(c,add){
 function printing(c,add,id){
   const f=c.f,j=cases[id]
   if(!proved(f,id)||f.print[id])return
-  auction(c,add,id,j.title)
+  auction(c,add,id,j.title,delay)
   for(const [stamp,label,hint] of j.versions){
-    const print=add('print'+stamp,label,{group:'Print one edition',hint:hint+' Arrives in 12 hours. Permanent choice.',hours:2},()=>{
+    const print=add('print'+stamp,label,{group:'Print one edition',hint:hint+' Arrives in '+delay+' hours. Permanent choice.',hours:2},()=>{
       f.print[id]=stamp
       f.rights=''
       f.due[id]=c.hour+print.hours+delay

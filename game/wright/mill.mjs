@@ -62,7 +62,7 @@ const endText={
 }
 export function millActions(c,add){
   const f=c.f,r=active(f)
-  function a(id,label,hint,run,opt={}){add(id,label,{hours:0,hint,group:'The tail wheel',...opt},run)}
+  function a(id,label,hint,run,opt={}){return add(id,label,{hours:0,hint,group:'The tail wheel',...opt},run)}
   if(!f.taken){
     a('father','Speak to Per and Ned','Enter the shuttered room.',()=>{
       f.taken=true;c.log('“He was behind the comb when I started the wheel,” says Per. “He said it was all right to start.”\n\n“I said it was all right to ring the bell.” Ned cannot be more than eleven. “I was just getting clear. He knows I can get clear.”\n\nThe comb catches the fibres coming off the card. It has taken the last two fingers of his left hand. Someone has hung a coat over the teeth.')
@@ -108,13 +108,15 @@ export function millActions(c,add){
     return
   }
   if(!f.settlement){
-    for(const [k,[label,hint,story]] of Object.entries(endText))a(k,label,hint+' Permanent.',()=>{
-      f.settlement=k;f.returnAt=c.hour+28;c.mark(k,label);c.log(story)
-      if(k==='brake')c.give('coin',18)
-      if(k==='split')c.give('wrCoupon',3)
-      if(k==='lease')c.give('wrFelt',4)
-      c.log('Give them a full day before you come back.')
-    },{hours:4,disabled:k==='split'&&(f.yards.wrWheel||[]).length<2?'Build two works at the tail wheel.':k==='lease'&&f.hearing!=='testify'&&heard(f)<(f.replies.saw===2?2:4)?'Win damages or get the families behind you.':''})
+    for(const [k,[label,hint,story]] of Object.entries(endText)){
+      const settle=a(k,label,hint+' Permanent.',()=>{
+        f.settlement=k;f.returnAt=c.hour+settle.hours+24;c.mark(k,label);c.log(story)
+        if(k==='brake')c.give('coin',18)
+        if(k==='split')c.give('wrCoupon',3)
+        if(k==='lease')c.give('wrFelt',4)
+        c.log('Give them a full day before you come back.')
+      },{hours:4,disabled:k==='split'&&(f.yards.wrWheel||[]).length<2?'Build two works at the tail wheel.':k==='lease'&&f.hearing!=='testify'&&heard(f)<(f.replies.saw===2?2:4)?'Win damages or get the families behind you.':''})
+    }
     return
   }
   if(!f.lastVisit)a('return','See the floor in use','Come back after the first day.',()=>{

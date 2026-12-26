@@ -55,7 +55,7 @@ export function aid(c,add){
  const f=c.f,p=friend(f),k=f.active,n=cast[k].name,cap=capacity(c)
  function use(id,label,group,debit,hint,effect,opt={}){
    const missing=opt.disabled|| (f.reserve<debit?'Rest to recover effort.':'')
-   add(id,label,{group,hint:debit+' effort. '+hint,...opt,disabled:missing},()=>{
+   return add(id,label,{group,hint:debit+' effort. '+hint,...opt,disabled:missing},()=>{
      f.reserve-=debit;effect()
    })
  }
@@ -79,8 +79,8 @@ export function aid(c,add){
    const set={...pack}
    if(r>=4)set[{heart:'blade',guile:'craft',lore:'heart',craft:'wild'}[skill]]=1
    if(r>=7)set[skill]=1
-   use('plan'+skill,label,'Prepare for the road',r>=8?1:2,traits(set)+' for '+hours+'h. Replaces the last plan.',()=>{
-     f.until=c.hour+hours+1;f.ready=set;f.plan=label
+   const plan=use('plan'+skill,label,'Prepare for the road',r>=8?1:2,traits(set)+' for '+hours+'h. Replaces the last plan.',()=>{
+     f.until=c.hour+plan.hours+hours;f.ready=set;f.plan=label
      c.log(n+' · '+line)
    },{disabled:r<2?'Requires '+skill+' 2.':''})
  }
