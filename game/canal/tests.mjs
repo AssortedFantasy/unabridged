@@ -8,7 +8,18 @@ const wax=['go:green','go:woods','go:fen','go:fenLock',...'in west east out sea 
 const show=(cards)=>[...[...cards].map(k=>'fleet:fairAdd'+k),'fleet:fairShow']
 const move=(stop)=>['fleet:fairRoad','fleet:fairGo'+stop,'fleet:desk','fleet:fair','fleet:fairReset']
 const caravan=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),move('free'),show('WDMKAB'),move('spire'),show('KWBMWD'),'fleet:exit',start.slice(5)]
+const match=(n,s)=>a('supper plan'+n+' visitors '+s+' supper plan'+n+' pair helm')
+const feast=[start,lap,a('pump'),match(0,'load m0 p1 m2'),match(8,'load m2 p2 pump p3'),a('p0'),match(4,'p1 load m1 p0'),a('supper feast')]
 export const tests=[
+ {name:'the samples at supper',steps:feast,check:c=>c.done('canal:supper')&&c.has('canalGloves')},
+ ...[
+   [1,'pump','p0 load m1 p1 m0'],
+   [2,'pump','p3 load m3 m0'],
+   [3,'pump load load p0','p0 m3'],
+   [5,'pump p0','p0 p3 load m2 m1'],
+   [6,'pump p3','p3 p0 load m1 p2 pump m3'],
+   [7,'pump p3','p2 load m2 m3 m0']
+ ].map(([n,prep,ride])=>({name:'partners '+n,steps:[start,lap,a(prep),match(n,ride)],check:c=>c.f.pacts.includes(n)})),
  {name:'travel with the show',steps:[caravan,a('yard cradle helm load p0 load p1 load rotate')],check:c=>c.f.deck.join(' ')==='flax corn ore'&&c.has('fleetBrake')&&c.f.purse===1},
  {name:'the little brake',steps:[record,a('helm'),'go:spire','go:free','go:quay','fleet:desk','fleet:fair','fleet:fairJoin','fleet:fairAddD','fleet:fairPin'],check:c=>c.state.flags.fleet.fair.pin===0},
  {name:'caulk the piston',steps:[wax,a('yard wax helm p0 pump')],check:c=>c.f.piston&&c.f.head===4&&!c.has('fenWax')},
@@ -17,5 +28,3 @@ export const tests=[
  {name:'secret steps',steps:[lifeline,a('deep stair load hawker')],check:c=>c.done('canal:stair')&&c.has('canalHeron')&&c.f.found.length===3},
  {name:'wheels',steps:[start,lap,a('yard works wheels0 wheels3 helm p0 p0')],check:c=>c.f.head===2},
 ]
-
-

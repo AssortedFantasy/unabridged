@@ -144,7 +144,7 @@ export function deep(c,add){
     return
   }
   if(!f.dive){
-    const bonus=Math.min(3,Math.max(c.trait('sail'),Math.floor(c.rank('lore')/2)))
+    const bonus=(f.pacts.includes(2)?4:0)+Math.min(3,Math.max(c.trait('sail'),Math.floor(c.rank('lore')/2)))
     add('launch','Launch · '+(flights[f.level].air+bonus)+' beats',{hint:'Gain up to three extra beats from sailing gear or one per two Lore. Begin from any wharf.'},()=>{
       start(f,flights[f.level].air+bonus);f.page='helm';c.log('The bird sinks with barely a ripple. Every crossing now sends a pulse.')
     })
@@ -152,5 +152,3 @@ export function deep(c,add){
     f.dive=null;c.log('The heron folds his long neck and settles back into the well.')
   })
 }
-
-

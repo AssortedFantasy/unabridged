@@ -30,23 +30,23 @@ export const bids=[
   {tow:4,lime:4,bread:8,nails:11},
   {iron:6,beer:4,bread:10,rope:7}
 ]
-export const rate=(f,g)=>Math.max(1,bids[f.port][g]-(f.last===g?Math.min(2,f.repeat):0))
-export const price=(f,g)=>bids[f.port][g]?rate(f,g)+' slips':'no bid'
+export const bid=(f,g)=>g==='bread'&&f.pacts.includes(0)?12:g==='nails'&&f.pacts.includes(7)?16:bids[f.port][g]
+export const rate=(f,g)=>Math.max(1,bid(f,g)-(f.last===g&&!f.pacts.includes(1)?Math.min(2,f.repeat):0))+(f.deck.length===1&&f.pacts.includes(3)?2:0)
 const list=xs=>xs.map(g=>goods[g]).join(' › ')
 export const loads=f=>f.deck.length?'Bow › '+list(f.deck)+' › stern':'Empty'
 export const maxHead=f=>f.tank?7:4
 export const maxLoad=f=>f.stretch?5:3
 export const ends=f=>[f.port,(f.port+3)%4]
 const money=n=>n+' slip'+(n===1?'':'s')
-export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),rotate:'Roll bow to stern',turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
+export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),forward:'Pull stern to bow',rotate:'Roll bow to stern',turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
 export function gate(f,i) {
   const rising=f.port===up[i]
   const target=rising?down[i]:up[i]
   const wrong=f.chambers[i]!==f.port
-  const draw=rising||wrong?1:0
-  const refund=!rising&&f.wheels[i]?1:0
-  const hours=1+(wrong&&!f.twins[i]?1:0)
-  const deck=f.deck.map((g,n)=>n<(f.bed[i]?2:1)&&mills[i][g]||g)
+  const draw=rising||wrong&&!f.pacts.includes(5)?1:0
+  const refund=!rising&&(f.wheels[i]||f.pacts.includes(8))?1:0
+  const hours=1+(wrong&&!f.twins[i]&&!f.supper?1:0)
+  const deck=f.deck.map((g,n)=>n<(f.bed[i]||f.pacts.includes(4)?2:1)&&mills[i][g]||g)
   const work=deck.flatMap((g,n)=>g===f.deck[n]?[]:[goods[f.deck[n]]+' → '+goods[g]]).join(', ')
   return {target,wrong,rising,draw,refund,hours,deck,work}
 }
@@ -61,11 +61,16 @@ export function step(f,k) {
     return {hours:0,text:'The derrick sets '+goods[raw[p]]+' at the bow. Paid '+money(cost[p])+'.'}
   }
   if(k==='sell'){
-    if(!g||!bids[p][g])return block('No buyer at '+towns[p]+' for '+(goods[g]||'an empty hold')+'.')
+    if(!g||!bid(f,g))return block('No buyer at '+towns[p]+' for '+(goods[g]||'an empty hold')+'.')
     const value=rate(f,g)
     f.purse+=value;f.repeat=f.last===g?Math.min(2,f.repeat+1):1;f.last=g
     f.sold[p]=true;f.deck.shift()
     return {hours:0,text:'The buyer clips your card for '+money(value)+'. Off comes the '+goods[g]+'.'}
+  }
+  if(k==='forward'){
+    if(!f.pacts.includes(6)||f.deck.length<2)return block('Need the breakfast line and two lots.')
+    f.deck.unshift(f.deck.pop())
+    return {hours:0,text:'The crane lifts the stern lot over your head. '+loads(f)+'.'}
   }
   if(k==='rotate'){
     if(!f.cradle||f.deck.length<2)return block('Need a rotary cradle and two lots.')
@@ -94,7 +99,7 @@ export function step(f,k) {
   f.port=a.target; f.chambers[i]=a.target;f.passed[i]=true
   f.head=Math.min(maxHead(f),f.head-a.draw+a.refund)
   if(m)f.deck=a.deck
-  return {hours:a.hours,text:(a.wrong&&!f.twins[i]?'Turn the lock. ':'')+(a.rising?'Rise':'Drop')+' at '+lifts[i]+(m?' · '+a.work:'')+'. Made fast at '+towns[f.port]+'.'}
+  return {hours:a.hours,text:(a.hours>1?'Turn the lock. ':'')+(a.rising?'Rise':'Drop')+' at '+lifts[i]+(m?' · '+a.work:'')+'. Made fast at '+towns[f.port]+'.'}
 }
 // Copy just the mutable structures involved in one trial or a whole score.
 export function copy(f){
@@ -118,4 +123,3 @@ export function book(f) {
   '\n\n'+lifts.map((t,i)=>t+' ('+towns[i]+' ↔ '+towns[(i+1)%4]+') · '+Object.entries(mills[i]).map(([g,h])=>goods[g]+' → '+goods[h]).join(', ')+' · set at '+towns[f.chambers[i]]).join('\n')+
   '\n\nMills work the bow lot. Pass keeps the load intact. Selling the same good in a row cuts its bid by one slip, then two, until you sell another kind.'
 }
-

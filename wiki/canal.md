@@ -16,6 +16,12 @@ After a sale, cut one of two cylinders. It records up to 24 ordinary lock, pump 
 
 A load buys local goods, and a sale offers whatever is at the bow. Playback checks the whole run before starting. If it fails, check your starting port, money, hold and water. Time passes as shown. Disconnect the little boat below before playing.
 
+## The long table
+
+After a sale, invite a patron and an inventor aboard at the patron’s wharf. They stay for five crossings. Each must see the listed steps in order, one per crossing. You can load up in advance, work the pumps or go ashore. A trip with no time left can be repeated. One and three posters from Bea’s Six Wagons each add a crossing. Visitors and the heron can travel together.
+
+A completed demonstration stays on the books. Sign partnerships from anywhere on the Rise. Each person can work on one project at a time. Suspend or replace them freely. Active effects also apply to barrel organ routes. With three partnerships bring all their samples to Rook together.
+
 ## Connections
 
 Bring **Candle rush wax** from [Candle Fen](fen.md) for the steam pumps. Two reed tow from the washing stage or one tram silk from [the Ninth Daughter Mill](silk.md) rigs the winding cables. Spend a wind flag to twin every lock. Three different posters from Bea’s Six Wagons in [the carrier office](fleet.md) earn a Showman’s winding key. The key or an inland boat leg installs a free rotary cradle under Accounts. You can also buy one for 12 slips after lengthening the boat. Rolling the bow lot aft keeps the others in order and works on a drum.
@@ -27,6 +33,10 @@ Under Accounts, unpack processed lots such as iron, meal, cable and tow for use 
 ### A working cylinder
 
 Begin at Rook with an empty hold and record a pump stroke. At each stop load the local commodity, use the next mill in order A, B, C, D and sell at once. Finish the cylinder at Rook. The four buyers also give you a **Four-button coat**. Running three profitable laps earns Craft experience.
+
+### A supper for six
+
+After a circuit, pump at Rook and take Het and Crick. Load rye, mill at A, pass B and bake at C. Sign them. At Furnace Row take August and Renn. Load chalk, burn it at C, pass back through C, pump and pass D. Sign them. Pass A and take Vi and Sol. Pass B, load a bloom, mill it on the way back through B and pass A to Rook. Sign them. Keep all three products aboard until you host supper. This permanently saves all empty turning time and earns Dinner gloves.
 
 ### The brass heron
 
@@ -42,4 +52,3 @@ The following route starts at Rook after one circuit and includes every side roo
 | Shift | ABBB cDDC CDAB BBBA AA |
 
 The man in blue's button cuts the cost of settling the families' debts from 24 slips to nine if paid before opening the bank. Opening in daylight sets all tail wheels working. If you leave the debts standing you can still clear them for 24 slips afterward. A private stair needs the lead map or a bow lot of cable. It lets you sell any lot for five slips and keeps the workers' names secret. Either ending gives the **Brass sounding heron**.
-

@@ -62,6 +62,8 @@ Open the lane for three hours. A partial show or repeat pays up to three company
 
 Walk the vans to an adjacent station or hitch them to a vehicle before loading and authorise a departure as usual. They unfold at its **first scheduled stop**. You're free to go separately. A brake after two trailer legs keeps one wagon from flipping. A third leg lets you swap entrances. A profitable three-turn drum at [the Sixpenny Rise](canal.md) unlocks the brake early and a completed lifeline unlocks swapped entrances.
 
+At [the long table](canal.md) on the Rise, one poster earns you an extra crossing on demonstrations and three earn a second one.
+
 Three different posters earn a **Showman’s winding key**. Take it to the Rise for a free rotary cradle. Completing an inland boat leg also qualifies.
 
 ## Spoilers
