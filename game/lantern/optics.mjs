@@ -1,0 +1,174 @@
+// Positions in saves are row-major, A1 = 0. A route on the stage is a
+// sequence of poses (where your shadow lands each beat), not a command list.
+export const at=s=>'ABCDE'.indexOf(s[0])+5*(Number(s[1])-1)
+export const square=p=>'ABCDE'[p%5]+(1+Math.floor(p/5))
+export const dirs=['North','East','South','West']
+const delta=[-5,1,5,-1]
+const step=(p,d)=>d===1&&p%5===4||d===3&&p%5===0?-1:p+delta[d]
+const inside=(b,p)=>p>=0&&p<25&&b.tiles[p]!=='#'
+const reflect=(t,d)=>t==='/'?d^1:t==='\\'?d^3:d
+export const terms=['shade','light','crosslight']
+export const level=n=>terms[Math.min(2,n)]
+export const meets=(n,k)=>k===0?!n:n>=k
+const lit=t=>'O+U'.includes(t)
+export const flip={O:'o',o:'O','/':'\\','\\':'/',U:'u',u:'U'}
+export const tide=b=>b.period>0&&(b.clock+1)%b.period===0
+export const turnTile=(tiles,p)=>tiles.slice(0,p)+flip[tiles[p]]+tiles.slice(p+1)
+export const echoAt=(b,k=b.clock)=>b.echo.length?b.echo[Math.min(k,b.echo.length-1)]:-1
+
+// Count distinct sources, including when a reflected ray crosses itself.
+// rails[p] is a bitmap of directions with outgoing light, bidirectional.
+export function optics(b) {
+  const lux=Array(25).fill(0),rails=Array(25).fill(0)
+  function cast(source,black) {
+    const seen=new Set([source])
+    for(let d=0;d<4;d++){
+      let p=source,u=d
+      const path=new Set()
+      while(!path.has(p*4+u)) {
+        path.add(p*4+u)
+        const q=step(p,u)
+        if(!inside(b,q)) break
+        seen.add(q)
+        if(!black){rails[p]|=1<<u; rails[q]|=1<<(u^2)}
+        p=q; u=reflect(b.tiles[q],u)
+      }
+    }
+    for(const p of seen) lux[p]=black?0:lux[p]+1
+  }
+  for(let p=0;p<25;p++) if(lit(b.tiles[p])) cast(p,false)
+  if(b.lamp>=0) cast(b.lamp,false)
+  const echo=echoAt(b)
+  if(echo>=0) cast(echo,b.negative)
+  if(b.ink>=0) cast(b.ink,true)
+  return {lux,rails}
+}
+
+// A rider follows one ray to its end. A shadow skips to the first patch of
+// shade on the far side of a lit strip. Neither touches any intervening tile.
+export function moves(b,{lux,rails}) {
+  const out=[],p=b.pos
+  for(let d=0;d<4;d++) {
+    let q=step(p,d), u=d
+    if(!inside(b,q))continue
+    if(b.tiles[q]!=='~'||lux[q]) out.push({id:'walk'+d,to:q,label:dirs[d]})
+    if(lux[p]) {
+      const seen=new Set([p])
+      let prev=p
+      while(inside(b,q)&&lux[q]&&(rails[prev]&(1<<u))&&!seen.has(q)){
+        seen.add(q)
+        prev=q; u=reflect(b.tiles[q],u); q=step(q,u)
+      }
+      if(seen.size>2) out.push({id:'ride'+d,to:prev,label:'Ride '+dirs[d].toLowerCase()})
+    } else if(lux[q]) {
+      while(inside(b,q)&&lux[q])q=step(q,d)
+      if(inside(b,q)&&b.tiles[q]!=='~')out.push({id:'skip'+d,to:q,label:'Skip '+dirs[d].toLowerCase()})
+    }
+  }
+  return out
+}
+
+// Reverse breadth-first flood. On tied paths both breeds take the first
+// step in compass order. A dark water square is never passable.
+function hunt(b,lux) {
+  const p=b.pos,bright=!!lux[p],queue=[p],dist=Array(25).fill(99)
+  dist[p]=0
+  for(let i=0;i<queue.length;i++)for(let d=0;d<4;d++){
+    const q=step(queue[i],d)
+    if(!inside(b,q)||dist[q]!==99||!!lux[q]!==bright||(!bright&&b.tiles[q]==='~'))continue
+    dist[q]=dist[queue[i]]+1;queue.push(q)
+  }
+  const hits=[]
+  b.foes=b.foes.map(([q,den,day])=>{
+    if(day!==bright||dist[q]===99)return [q,den,day]
+    for(let d=0;d<4;d++)if(dist[step(q,d)]<dist[q]){q=step(q,d);break}
+    if(q===p){
+      hits.push(day?'Shears':'Hound')
+      return [den,den,day]
+    }
+    return [q,den,day]
+  })
+  return hits
+}
+
+export function begin(board,kit={}) {
+  return {
+    stage:board.id,tiles:board.rows.join(''),period:board.tide||0,
+    pos:at(board.door),home:at(board.door),lamp:-1,ink:-1,
+    goals:board.goals.map(([s,k],i)=>[at(s),k,i]),
+    foes:(board.foes||[]).map(s=>[at(s),at(s),s.endsWith('+')]),
+    beat:0,clock:0,limit:board.limit+(kit.extra||0),thread:(board.thread||3)+(kit.pad||0),
+    act:kit.act||'',charges:kit.charges||0,still:0,
+    echo:kit.echo||[],negative:!!kit.negative,trace:[at(board.door)],
+    free:kit.free||0,quick:false,lace:false,hurt:0
+  }
+}
+
+export function controls(b) {
+  const list=moves(b,optics(b))
+  for(let p=0;p<25;p++){
+    const t=b.tiles[p]
+    if('Oo/\\'.includes(t))list.push({id:'turn'+square(p),tile:p,
+      label:(t==='O'?'Hood ':t==='o'?'Light ':'Turn to '+flip[t]+' at ')+square(p)})
+  }
+  list.push({id:'lamp',label:b.lamp<0?'Set lamp at '+square(b.pos):'Recall lamp from '+square(b.lamp)})
+  if(b.act==='black')list.push({id:'ink',label:b.ink<0?'Set black sun at '+square(b.pos):'Lift black sun'})
+  if(b.act==='hook'&&b.lamp>=0&&b.lamp!==b.pos)list.push({id:'hook',to:b.lamp,label:'Return by hook'})
+  if(b.act==='ice'&&b.charges&&!b.still)list.push({id:'ice',label:'Freeze two beats'})
+  list.push({id:'pause',label:'Hold still'})
+  return list
+}
+
+// Resolve a beat identically for action previews, play, and route checking.
+// Preview code must not write into the input board or its nested arrays.
+export function play(before,move,board) {
+  const b={...before},events=[],collected=[]
+  const p=b.pos
+  if(move.to!=null)b.pos=move.to
+  if(move.tile!=null)b.tiles=turnTile(b.tiles,move.tile)
+  if(move.id==='lamp'||move.id==='hook')b.lamp=b.lamp<0?p:-1
+  if(move.id==='ink')b.ink=b.ink<0?p:-1
+  if(move.id==='ice'){b.still=2;b.charges--}
+  const instant=move.id==='ice'||(b.quick&&b.free>0&&move.tile!=null)
+  if(instant&&move.tile!=null){b.free--;b.quick=false}
+  if(!instant){
+    b.beat++
+    b.trace=[...b.trace,b.pos]
+    if(!b.still){
+      if(tide(b)){b.tiles=b.tiles.replace(/[Uu]/g,t=>flip[t]);events.push('Tide turns')}
+      b.clock++
+    }
+  }
+  const {lux}=optics(b)
+  if(b.tiles[b.pos]==='~'&&!lux[b.pos]) {
+    b.thread--;b.hurt++
+    b.pos=b.home
+    events.push('Drowned · lose 1 thread, back to door')
+  }
+  if(!instant&&!b.still){
+    const hits=b.foes.length?hunt(b,lux):[]
+    if(hits.length){
+      b.thread-=hits.length;b.hurt+=hits.length
+      events.push(hits.join(' + ')+' · lose '+hits.length+' thread')
+    }
+  }
+  if(!instant&&b.still)b.still--
+  const shade=lux[b.pos]
+  if(b.thread>0) {
+    b.goals=b.goals.filter(([q,k,i])=>{
+      if(q!==b.pos||!meets(shade,k))return true
+      const goal=board.goals[i]
+      if(goal[4]&&echoAt(b)!==at(goal[4]))return true
+      collected.push(i);events.push(goal[2])
+      return false
+    })
+    if(!b.lace&&board.lace&&b.pos===at(board.lace[0])&&meets(shade,board.lace[1])){
+      b.lace=true;events.push('Pocket a length of lace')
+    }
+  }
+  const won=b.thread>0&&b.goals.length===0&&b.pos===b.home
+  const lost=b.thread<=0||(!won&&b.beat>=b.limit)
+  if(won)events.push('Home safe')
+  else if(lost)events.push(b.thread<=0?'Thread cut':'Out of beats')
+  return {b,events,collected,won,lost,shade,instant,lux}
+}

@@ -1,0 +1,86 @@
+// under → lanternPier. Marks wash, ward, foundry, heart record the first
+// rescue of each street. f.pacts holds permanent jobs at Vale's kitchen.
+// Exports lanternLace, lanternHood, lanternApron. Imports light, belowGlass,
+// sailLens. The optics module is pure; only stageActions advances a run.
+import {streets} from './lantern/streets.mjs'
+import {begin} from './lantern/optics.mjs'
+import {view,stageActions} from './lantern/stage.mjs'
+import {kitchen,kit,people,workshop} from './lantern/house.mjs'
+import {tests} from './lantern/replays.mjs'
+
+function launch(c,board,load=kit(c)){
+  c.f.run=begin(board,load)
+  c.move('lanternWall')
+  c.log(board.story)
+}
+function finish(c,board,b,won){
+  const f=c.f
+  f.run=null;c.move('lanternPier')
+  if(!won){
+    c.log('Vale douses the lantern. You have your hand back, empty. “Same street again? I can hold it for you.”')
+    return
+  }
+  const record=f.records[board.id]
+  if(!record){
+    c.mark(board.id,board.name+' by lantern light')
+    c.xp('lore',2);c.give('coin',5);c.log(board.end+' Vale pays five coin.')
+  }
+  if(b.lace&&!record?.lace){
+    c.give('lanternLace')
+    c.log('The lace comes away with your fingers. Each street has one length to give.')
+  }
+  if(!b.hurt&&!record?.clean){c.give('oil');c.xp('guile');c.log('No broken threads. You can keep the oil in the line.')}
+  f.records[board.id]={best:Math.min(record?.best??Infinity,b.beat),clean:!!record?.clean||!b.hurt,lace:!!record?.lace||b.lace}
+}
+function open(f){
+  return Object.values(streets).filter(s=>s.id==='wash'||(s.id==='heart'?f.records.ward&&f.records.foundry:f.records.wash))
+}
+function lead(f){
+  if(!f.records.wash)return 'Reach Pip in Monday Wash and bring him to the door.'
+  if(!f.records.ward||!f.records.foundry)return 'Find Mull at the infirmary and Reed at the pump. Visit them in the kitchen to enlist help.'
+  if(!f.records.heart)return 'Stop the chalk glare in the Limestone Heart.'
+  return 'A whole town has come out on the ceiling.'
+}
+export default {
+  id:'lantern',title:'The Half Light District',
+  guide:{at:'under',text:'At the Unlit Landing, send your hand’s shadow through drowned streets to bring a boy’s shadow home.'},
+  places:{
+    lanternPier:{name:'The Unlit Landing',links:['under'],desc:'A kitchen on a raft, with its own small pier. Aunt Vale trims a lantern as big as a beer cask. On the limestone wall beyond, streets run between the cracks.'},
+    lanternWall:{name:'On the limestone',links:[],desc:'Your fingers walk on the wall.'}
+  },
+  items:{
+    lanternLace:{name:'Widow’s lace',desc:'Made of tiny black knots. Take it to Vale’s bench on the Unlit Landing.',tags:'black silk cloth',value:9},
+    lanternHood:{name:'Pinhole diving hood',desc:'The darker the water, the clearer the view.',tags:'cloth silk waterproof',slot:'head',traits:{sight:3,focus:2,rain:1},value:22},
+    lanternApron:{name:'Sleeve ward apron',desc:'A dozen pockets for the patients.',tags:'cloth garment',slot:'body',traits:{vigor:6,heart:1},value:16}
+  },
+  init:()=>({run:null,help:false,records:{},pacts:{},visit:'',companion:'',glass:false,made:false}),
+  scene(c){
+    const f=c.f
+    if(c.at==='lanternWall'&&f.run)return view(f.run,streets[f.run.stage],f.help)
+    if(c.at==='lanternPier')return [f.visit?'':lead(f),kitchen(c)].filter(Boolean).join('\n\n')
+  },
+  journal(c){
+    if(c.f.run)return 'At the Unlit Landing on the Lantern Sea. Finish '+streets[c.f.run.stage].name+' or pull out.'
+    if(c.f.records.wash)return 'Unlit Landing · '+lead(c.f)
+  },
+  actions(c,add){
+    const f=c.f
+    if(c.at==='lanternWall'){
+      if(f.run)stageActions(c,add,streets[f.run.stage],finish)
+      else add('out','Return to the landing',{hours:0},()=>{c.move('lanternPier');c.log('You fold up your fingers.')})
+      return
+    }
+    if(c.at!=='lanternPier')return
+    if(f.run){
+      add('resume','Take up the slide',{hours:0},()=>{c.move('lanternWall');c.log('The town sits where you left it.')})
+      return
+    }
+    if(people(c,add))return
+    for(const board of open(f)){
+      const r=f.records[board.id]
+      const hint=r?'Best '+r.best+' beats'+(r.lace?' · lace taken':' · lace left')+(r.clean?' · unhurt':''):board.tip
+      add(board.id,(r?'Revisit ':'Enter ')+board.name,{group:r?'Old streets':'The wall',hint},()=>launch(c,board))
+    }
+    workshop(c,add)
+  },tests
+}
