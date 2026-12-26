@@ -34,7 +34,11 @@ function prepared(f){
 }
 export function tableScene(c){
   const f=c.f,k=f.petition,s=cases[k]
-  if(f.hunt)return summary(f.hunt)+'\n\n'+s.rule
+  if(f.hunt){
+    const b=f.hunt
+    const goal=f.results[k]?'Rehearsal. Spare everyone for a clean hunt.':bitten(b)?s.loose:s.tight+' A bite on '+b.people[0].name+' will change this.'
+    return summary(b)+'\n\n'+goal+'\n\n'+(k==='dog'&&b.beat?'Settle on the next strike or plant a tooth there. The Dog loses one tooth either way.':s.rule)
+  }
   if(f.proof)return f.proof.report+'\n\n'+(f.proof.cut?s.loose:s.tight)+' Accept to make this true, or melt the wax and hunt again.'
   if(k)return s.opening+'\n\n'+s.ask+'\n\n'+s.rule+prepared(f)
   return 'Six houses in a ring from A round to F, one little wooden rook. Fly it onto a curse as it strikes to catch a tooth. Bury teeth for wards. Spare the people two bites apiece.\n\nFirst choose what you want to happen. A single bite on the first person in each story cuts a knot. Some welcome it. Whatever happens, you see the result before you commit.'+prepared(f)

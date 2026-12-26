@@ -5,14 +5,19 @@ import {cases} from './curse/cases.mjs'
 import {home,table,petitions,tableScene} from './curse/petitions.mjs'
 import {write,line,library,bonuses,after} from './curse/book.mjs'
 import {tests} from './curse/routes.mjs'
+import {carve,creations,meeting,destination,margin} from './curse/kin.mjs'
+import {dreaming,dream} from './curse/dream.mjs'
 
 const desk='curseDesk'
+const bed='curseBed'
 const places={
+  [bed]:{name:'Under the Bed',links:[],desc:'The underside of the table. The letters of the houses are written backwards. Small hands go in and out of the slats.'},
   [home]:{name:'Mother Dight’s Rookery',links:['still'],desc:'A red brick house between the two banks of Stillwater. There is a proper roof over the old woman and a sloping roof over the birds and a stretch of open sky over the bed where you will sleep.'},
   [table]:{name:'The Six Houses',links:[home],desc:'A room scarcely larger than the table. A tin label on the handle says LIFT BY THE EDGES. Wax houses A, B, C, D, E, F in a circle, with a lit candle in each.'},
   [desk]:{name:'The Red Lectern',links:[home],desc:'A little piece of wood polished to a high gloss by the wrists of people writing very long sentences.'}
 }
 const items={
+  ...creations,
   curseBook:{name:'The red book of bites',desc:'Write at the Red Lectern near Stillwater. Wear this book to wake the curse. Take it off to put the curse to sleep.',tags:'paper book magic leather',slot:'back'},
   curseIvory:{name:'Witch ivory',desc:'A curse’s tooth. Bring it to Mother Dight at Stillwater.',tags:'bone jewel magic',value:5},
   curseWax:{name:'Dog wax',desc:'Still warm. Use for stronger wards at the Six Houses.',tags:'wax oil magic',value:3}
@@ -20,23 +25,36 @@ const items={
 function init(){
   return {
     met:false,petition:'',hunt:null,proof:null,results:{},clean:{},wax:false,rig:'',
-    draft:null,vow:null,power:0,paid:0,copy:'',proved:{},broken:'',ring:0
+    draft:null,vow:null,power:0,paid:0,copy:'',proved:{},broken:'',ring:0,
+    dream:null,room:'',carvings:[],won:{},names:[],mate:'',twins:'',pledge:''
   }
 }
 function scene(c){
   const f=c.f
+  if(c.at===bed)return dreaming(f)
   if(c.at===table)return tableScene(c)
   if(c.at===desk)return f.broken?'A tear right through the middle of your sentence.':f.results.dog?library(c):'The woman writing here looks up, sees your empty hands and goes on writing. Take a petition to the Six Houses first.'
   if(c.at===home){
     if(!f.results.dog)return '“If a curse had no teeth,” says Mother Dight, “you’d keep it for a pet. Well, I can show you how.” Start with the whistling boy in the Six Houses.'
-    return Object.keys(f.results).length+'/6 petitions sealed. Rehearse the old fates for ivory. Write your own curse at the Red Lectern.'
+    return Object.keys(f.results).length+'/6 petitions sealed. Rehearse the old fates for ivory. Write your own curse at the Red Lectern. '+(destination(f)||(Object.keys(f.results).length>=3?'There is somebody underneath your bed.':''))
   }
 }
 function actions(c,add){
   const f=c.f
+  if(c.at===bed){
+    dream(c,add)
+    add('rise','Climb out of the bed',{group:'Return',hint:'Keep this dream waiting.'},()=>{c.move(home);c.log('A cold draught under your shirt. You are back in the house.')})
+    return
+  }
+  if(f.won.nest)meeting(c,add)
   if(c.at===table)petitions(c,add)
-  if(c.at===desk&&f.results.dog)write(c,add)
+  if(c.at===desk&&f.results.dog){write(c,add);margin(c,add)}
   if(c.at===home){
+    carve(c,add)
+    if(Object.keys(f.results).length>=3)add('below','Look under your bed',{hint:'Follow the children into their dreams.'},()=>{
+      c.move(bed)
+      c.log(c.mark('under','Found the other half of the house')?'A woman your age with your face looks back at you. She starts violently. The hand she had extended toward you turns quickly palm up to hide the knife. “You might have said you were coming.”':'You lift the corner of the quilt.')
+    })
     if(!f.met)add('meet','Ask who minds the children',{hours:0},()=>{
       f.met=true;c.log('“Every day somebody on one side of this river wishes ill on somebody on the other. And every morning I get into my punt and go out and pick up the babies. What did you think a curse was before it grew teeth?”\n\nShe gives you a wooden rook and shows you the door to the Six Houses. “Wax first. When you like how it’s gone we press it into the world.”')
     })
@@ -50,6 +68,7 @@ function journal(c){
   if(!f.met&&!f.petition&&!f.results.dog)return
   return [
     Object.keys(f.results).length+'/6 petitions at the Six Houses near Stillwater.',
+    destination(f)||(Object.keys(f.results).length>=3?'Look under your bed in the rookery.':''),
     f.hunt?'A hunt is waiting.':f.proof?'Seal or melt the last hunt.':'',
     f.broken?'Repair the curse at the Red Lectern.':line(c),
     f.ring>c.hour?'Bell · +2 Spirit, +2 Focus for '+(f.ring-c.hour)+' hours.':''

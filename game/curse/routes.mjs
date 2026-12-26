@@ -12,7 +12,15 @@ const cut={
 export const hunt=(k,loose=false)=>run('read'+k+' hunt '+(loose?cut:clean)[k]+' seal')
 export const family=loose=>[table,...Object.keys(clean).map(k=>hunt(k,loose)),'go:curseRookery']
 const dog=[table,hunt('dog'),run('@curseRookery @curseDesk write formdog whenroad untilrest !wear:curseBook')]
+const bowl=(k,seq)=>[run('enter'+k+' sink'),...[...seq].map(x=>'curse:sow'+(x===x.toUpperCase()?'Forward':'Back')+'ABCDEF'.indexOf(x.toUpperCase()))]
+const dreams=loose=>[family(loose),'curse:below',
+  ...(loose?['bFC','FBD','EDd','cAEe','cBEFB','DfDFE']:['bfE','eDc','ADFB','cbEC','DcBAC','EfdFD'])
+    .map((seq,i)=>bowl(['pot','yard','boat','mint','hour','nest'][i],seq)),
+  run('rise !wear:curseFace @still @under listen')]
 export const tests=[
+  {name:'Two names on one sheet',steps:[dreams(false),run('promise @still @curseRookery @curseDesk write formdog whenroad untilrest margingoat !wear:curseBook @curseRookery @still @under !rest')],check:c=>c.done('curse:remember')&&c.has('curseWax')&&c.has('coin',45)},
+  {name:'Her own nesting boxes',steps:[dreams(true),run('@fen @woods @fell listen promise @woods @fen @under @still @curseRookery @curseDesk write formrook whenroad untilrest !wear:curseBook @curseRookery @still @under @mine')],check:c=>c.done('curse:sisterfell')&&!c.f.broken&&!c.f.power&&c.done('curse:remember')},
+  {name:'Carve and spend every cut',steps:[family(false),run('carvehook carvecomb carvemirror below enterpot sink comb mirror rise below surface')],check:c=>c.has('curseHook')&&c.f.room==='pot'},
   {name:'Six clean hunts',steps:family(false),check:c=>c.done('curse:clean')&&c.has('curseIvory',6)&&Object.values(c.f.results).every(x=>x==='tight')},
   {name:'Six severed knots',steps:family(true),check:c=>!c.has('curseIvory')&&Object.values(c.f.results).every(x=>x==='loose')},
   {name:'Break a line and glue it back',steps:[dog,run('@curseRookery @still @curseRookery @curseDesk patch')],check:c=>!c.f.power&&!c.f.broken},

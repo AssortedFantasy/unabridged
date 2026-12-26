@@ -1,4 +1,5 @@
 import {species,order} from './cases.mjs'
+import {gloss} from './kin.mjs'
 const book='curseBook'
 const samples=['bread','wood','salt','ore','fish','oil','herb','cloth','iron','ink','rope']
 const delta=(c,prev,id)=>c.count(id)-(prev.bag[id]||0)
@@ -41,10 +42,11 @@ const strength=t=>Object.entries(t).map(([k,n])=>'+'+n+' '+k).join(', ')
 export function phrase(q){
   return 'When I '+conditions[q.when][0]+', let the '+species[q.kind].name+' bite me until I '+conditions[q.until][0]+'.'
 }
+const active=c=>c.f.twins==='veil'&&c.f.vow&&c.wears('curseFace')?{kind:c.f.vow.kind,when:c.f.vow.until,until:c.f.vow.when}:c.f.vow
 export function line(c){
-  const f=c.f,q=f.vow
+  const f=c.f,q=active(c)
   if(!q)return ''
-  return phrase(q)+' '+f.power+'/3 teeth'+(c.wears(book)?'.':' · asleep until you wear the red book.')+(f.paid===c.day?' Gift spent today.':'')
+  return phrase(q)+' '+f.power+'/3 teeth'+(c.wears(book)?'.':' · asleep until you wear the red book.')+(f.paid===c.day?' Gift spent today.':'')+gloss(f)
 }
 export function library(c){
   const f=c.f,q=f.draft
@@ -53,7 +55,7 @@ export function library(c){
     if(!q.when)return 'Each time you do this the '+species[q.kind].name+' bites deeper. Even the first tooth gives '+strength(gifts[q.kind].traits)+'. At the fourth it breaks loose.'
     return 'When I '+conditions[q.when][0]+', let the '+species[q.kind].name+' bite me until I …\n\nThis event ends the spell’s power, gives its gift if due and resets it for the next bite. It wins ties with the opening word. Writing a line erases any stored teeth.'
   }
-  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+' The fourth tooth snaps the spell. Heal it at the lectern.'
+  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+(f.twins==='fell'?' Your sister catches the fourth tooth.':' The fourth tooth snaps the spell. Heal it at the lectern.')
   return 'The book opens on its own. A figure with your mouth and a dog’s body is chasing its tail among the capitals. Write a sentence and wear the book on your back to wake it. Remove it at any time to pause the curse.'
 }
 export function write(c,add){
@@ -70,7 +72,7 @@ export function write(c,add){
       f.draft={};c.log('You prick your finger with the pen.')
     })
     if(f.vow)add('erase','Wash out the line',{...zero,hint:'Cancel all stored teeth and effects of the line.'},()=>{
-      f.vow=null;f.power=0;f.copy='';c.log('In a bath of cold milk the words dissolve.')
+      f.vow=null;f.power=0;f.copy='';f.mate='';c.log('In a bath of cold milk the words dissolve.')
     })
     if(!c.has(book))add('bind','Rebind the red book',{cost:{cloth:1}},()=>{c.give(book);c.log('The old words come crawling back on their knees.')})
     return
@@ -89,7 +91,7 @@ export function write(c,add){
       add((start?'when':'until')+k,(start?'When I ':'Until I ')+name,{hours:0,group:start?'Take a tooth':'Write and seal',hint},()=>{
         if(start){q.when=k;c.log('“When I '+name+' …” The page puckers.')}
         else {
-          f.vow={...q,until:k};f.draft=null;f.power=0;f.copy=''
+          f.vow={...q,until:k};f.draft=null;f.power=0;f.copy='';f.mate=''
           c.log(phrase(f.vow)+' Wear the red book to make it true. One gift per day across all lines. Take the book off to freeze the line.')
           c.mark('word','Set a curse on your own head')
         }
@@ -103,12 +105,13 @@ export function bonuses(c){
   if(!f.power&&f.ring<=c.hour)return
   const out=f.ring>c.hour?{spirit:2,focus:2}:{}
   if(f.power&&f.vow&&c.wears(book))for(const [k,n] of Object.entries(gifts[f.vow.kind].traits))out[k]=n*f.power
+  if(f.power&&f.mate&&c.wears(book))for(const [k,n] of Object.entries(gifts[f.mate].traits))out[k]=Math.ceil(n*f.power/2)
   return out
 }
 // An actual action must begin and end with the red book worn. A change of
 // outfit cannot by itself be a trigger. No automatic payment or travel.
 export function after(c,a,p){
-  const f=c.f,q=f.vow
+  const f=c.f,q=active(c)
   if(!q||f.broken||p.gear.back!==book||!c.wears(book)||a.module==='curse')return
   const g=gifts[q.kind],who=species[q.kind].name
   const rescue=q.kind==='dog'&&c.hp===0&&f.power>=2
@@ -120,11 +123,14 @@ export function after(c,a,p){
   }
   if(c.hp<=0)return
   const tick=conditions[q.when][2](c,a,p)
-  if(q.kind==='hare'&&(tick||f.power))f.copy=samples.find(k=>delta(c,p,k)>0)||f.copy
+  if((q.kind==='hare'||f.mate==='hare')&&(tick||f.power))f.copy=samples.find(k=>delta(c,p,k)>0)||f.copy
   if(conditions[q.until][2](c,a,p)){
     if(f.power){
       c.log('The '+who+' lets go.'+(f.paid===c.day?' No second gift today.':''))
-      if(f.paid!==c.day){f.paid=c.day;g.win(c,f.power)}
+      if(f.paid!==c.day){
+        f.paid=c.day;g.win(c,f.power)
+        if(f.mate&&f.twins==='under'&&f.power===3)gifts[f.mate].win(c,3)
+      }
       if(f.power===3&&!f.proved[q.kind]){
         f.proved[q.kind]=true;c.give('curseIvory')
         c.log('You have brought the '+who+' to the very edge and back. A hard tooth falls into your hand.')
@@ -134,6 +140,9 @@ export function after(c,a,p){
     f.copy=''
   }else if(tick){
     if(f.power===3){
+      if(f.twins==='fell'){
+        f.power=0;f.copy='';c.log('The fourth tooth rolls away. A hand comes out of the paper and picks it up. Your sister has saved the line.');return
+      }
       f.power=0;f.broken=q.kind;f.copy=''
       c.log('The '+who+' leaps clean out of the book. Repair the tear at the red lectern near Stillwater.')
     }else{

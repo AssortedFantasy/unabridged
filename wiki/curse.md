@@ -21,8 +21,20 @@ Write at the Red Lectern after settling the whistling boy’s case. Choose the c
 
 The second event clears your teeth and pays a parting gift if you had any teeth. One gift per day across the whole book. The release wins ties, even at zero. Actions here in Mother Dight’s story never trigger the book. Releasing at three teeth for the first time with each creature earns witch ivory. After reaching Amar through the [Velvet Border](wrath.md), the war there can serve as a bite or release.
 
+## Under the bed
+
+After three petitions, look under your bed at the rookery. You have 17 breath and 12 beats per nightmare. You can pause or retry freely. Each move empties one bowl and distributes its teeth one by one around the ring. Forward goes from A towards F and wraps around. You can sow backwards twice. The bowl where you finish uses **all** its teeth for its power. Read the powers for your particular family. The outcome of each petition changes the corresponding power.
+
+Each mouth eats the teeth in its bowl after your move. They block one damage each. Landing directly on the first mouth adds 3 to your attack. Settle Alice’s petition if you need help with two mouths. Carve ivory at the rookery for permanent tricks. The gear needn’t stay equipped.
+
+Finish a nightmare at its named bowl to remember another curse you can write in the margin. Replays count. Choose the second creature at the lectern after sealing the main line. It lends its traits at half strength rounded up. Rewriting clears the margin.
+
 ## Spoilers
 
 Start with B, C, bury at D for an unbitten boy. Stay at A first to hear Odo speak. Read both new petitions after him. Seal all three to uncover the last three.
 
 A useful first line takes a Dog bite on each road and releases at rest. Walk from the lectern through the rookery and Stillwater to the Lantern Sea, then rest. If you reach zero health with at least two Dog teeth and the book on, the Dog spends the teeth to save you instead.
+
+After the pot, clear the orchard and fleet, then the mint and war. Settle all six petitions for the nest. Reaching Amar opens an optional bowl after the pot. Win there for a trick that refills empty bowls and a white spark to take back to Amar.
+
+Wear the mask from the nest to hear three offers. Only the final promise is permanent. Houndfell protects your book from breaking, the Lantern Sea lets the margin pay a second gift at three teeth and the Velvet Border reverses your line while you wear the mask.
