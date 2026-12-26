@@ -1,6 +1,7 @@
 // Enter at bone via mrRib. Stable milestones for neighboring adventures:
 // marrow:concord (both ages awake), :dog (Ard remembered), :field / :yard
 // (permanent doors to woods / still), :raft, :school, :warden, :whole.
+// :duet, :chorus, :unworn, :workvisitor at the Hall off the White Nursery.
 // Body changes persist after exit. Outside work only responds if opted in.
 // Resource and souvenir IDs live here. See marrow/common.mjs for grafts,
 // roads.mjs for the public graph and wiki/marrow.md for player-facing rules.
@@ -17,12 +18,17 @@ import {benchInit} from './marrow/kit.mjs'
 import {supplies,goods,fieldwork,bonuses,newWorks} from './marrow/work.mjs'
 import {rehab,rehabLead,rehabText,limbInit,handTools} from './marrow/ena.mjs'
 import {tests} from './marrow/tests.mjs'
+import {wardTests} from './marrow/wardtests.mjs'
+import {wardInit,wardItems,challenge,war,warText} from './marrow/battle.mjs'
+import {hall,hallText,wardLead,job,duet,complete} from './marrow/hall.mjs'
 
 const init=()=>({
+  ...wardInit(),
   ...limbInit(),...benchInit(),...newWorks(),...startBody(),...startTenants(),...startHunt(),...startGut(),...startAir(),...startHead(),...startHeart(),stops:[]
 })
-const items={...goods,...handTools}
+const items={...goods,...handTools,...wardItems}
 function clear(f) {
+  f.wardPanel=''
   f.panel=false;f.slot=-1
   if(f.hunt) f.hunt.active=false
   if(f.run) f.run.active=false
@@ -31,16 +37,19 @@ function clear(f) {
 }
 const focused=f=>unsafe(f) || f.inside>=0
 export default {
-  id:'marrow',title:'Inside Ard',places,items,init,tests,bonuses,needs:['after','deep'],
+  id:'marrow',title:'Inside Ard',places,items,init,tests:[...tests,...wardTests],bonuses,needs:['after','deep','parasite'],
   guide:{at:'bone', text:'Enter a rib at Stitcher’s Landing. Grow a body that can carry you through the cities of a living god.'},
   scene(c) {
     const f=c.f
+    if(challenge(c))return warText(c)
     if(!Object.hasOwn(places,c.at)) return rehabText(c)
     if(f.panel) return bodyText(f)
-    return [roadText(c),huntText(c),gutText(c),airText(c),headText(c),heartText(c),tenantsText(c),rehabText(c)].filter(Boolean).join('\n\n')
+    return [roadText(c),hallText(c),huntText(c),gutText(c),airText(c),headText(c),heartText(c),tenantsText(c),rehabText(c)].filter(Boolean).join('\n\n')
   },
   actions(c,add) {
     const f=c.f
+    if(challenge(c))return war(c,add,complete)
+    if(c.at==='parasiteAcre')job(c,add)
     if(!Object.hasOwn(places,c.at)) {
       if(!f.visits) return
       if(c.at==='bone' && f.rule==='depart') add('lane','Take the Nine Chimneys road',{},()=>{
@@ -55,12 +64,15 @@ export default {
       return
     }
     if(focused(f)) {
+      duet(c,add)
       if(f.hunt?.active) return hunt(c,add)
       if(f.run?.active) return gut(c,add)
       if(f.flying) return air(c,add)
       return head(c,add)
     }
     if(!f.panel) {
+      if(hall(c,add))return
+      job(c,add)
       roads(c,add)
       lodgings(c,add)
       supplies(c,add)
@@ -86,6 +98,7 @@ export default {
       c.log('Someone has drawn a blanket over you. Long since, the hoof marks have filled up with blood. You will have to pick up the trail again.')
     }
     if(c.at!==prev.at) {
+      if(prev.at==='marrowWard')f.wardRun=null
       if(f.fitting) f.fitting=false
       if(Object.hasOwn(places,prev.at)) clear(f)
       if(!Object.hasOwn(places,prev.at) && Object.hasOwn(places,c.at)) {
@@ -102,6 +115,7 @@ export default {
     const f=c.f
     if(!f.visits) return
     const notes=[f.known.length+'/30 shapes · '+Object.keys(f.results).length+'/6 hunts · '+f.landed.length+'/6 houses.']
+    if(wardLead(f))notes.push(wardLead(f))
     if(rehabLead(f)) notes.push(rehabLead(f))
     if(tenancy(c)) notes.push(tenancy(c))
     if(!f.concord) notes.push('For an audience, collect both palace passes and balance the model heart.')
@@ -117,3 +131,4 @@ export default {
     return notes.join(' ')
   }
 }
+

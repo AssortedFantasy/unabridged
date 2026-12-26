@@ -71,8 +71,8 @@ export function gearsMenu(c,add){
   const group='The litter'
   if(f.panel==='eggs'){
     if(f.edit>=0){
-      for(let i=-1;i<6;i++)add('note'+(i+1),i<0?'Coast':'Bite body '+(i+1),{group,hours:0,hint:'Replace one note of the original tune.'},()=>{
-        f.changed=[...f.songs[f.donor].tape];f.changed[f.edit]=i;f.edit=-1
+      for(let i=-1;i<6;i++)add('note'+(i+1),i<0?'Coast':'Bite body '+(i+1),{group,hours:0,hint:c.done('marrow:workvisitor')?'Sedge keeps your other edits.':'Replace one note of the original tune.'},()=>{
+        f.changed=[...(c.done('marrow:workvisitor')&&f.changed||f.songs[f.donor].tape)];f.changed[f.edit]=i;f.edit=-1
         c.log('The daughter taps the new tune with her feet. '+tune(f)+'.')
       })
       add('back','Cancel edit',{group,hours:0},()=>{f.edit=-1;c.log('She shakes her head.')})
@@ -86,7 +86,7 @@ export function gearsMenu(c,add){
     for(const v of options)if(f.timbre!==v)add('jaw'+v,'Start with '+word(v),{group,hours:0,hint:'Change your daughter’s first movement. Her targets stay the same.'},()=>{
       f.timbre=v;c.log('She wakes briefly and tries it on. '+tune(f)+'.')
     })
-    if(canEdit(c))f.songs[f.donor].tape.forEach((i,j)=>add('edit'+j,'Rewrite bite '+(j+1),{group:'One edit',hours:0,hint:'Only one change at once. Pick the target next.'},()=>{
+    if(canEdit(c))f.songs[f.donor].tape.forEach((i,j)=>add('edit'+j,'Rewrite bite '+(j+1),{group:'Edit the tune',hours:0,hint:c.done('marrow:workvisitor')?'Rearrange any number of bites.':'Only one change at once. Pick the target next.'},()=>{
       f.edit=j;c.log('The pen hovers over the paper.')
     }))
     if(f.changed||f.timbre)add('clear','Restore the original appetite',{group,hours:0},()=>{
@@ -138,4 +138,5 @@ export function resolution(c,add,r,b,s){
     finish(c)
   })
 }
+
 

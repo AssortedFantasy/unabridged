@@ -29,7 +29,7 @@ export default {
     if(c.at==='parasiteTeeth'&&f.run)return view(c,scenes[f.run.key])
     if(c.at!=='parasiteAcre')return
     if(f.panel==='residents')return (f.picnic==='wives'?'Mardy and Doss have brought out the extra chair.':f.picnic==='strangers'?'Doss lives in a room of her own now. She comes on Tuesdays.':'Doss and Mardy were married on Saturday. It has been forty-six years since their wedding for Mardy, one night for Doss.')+(f.boat?' The sick boat '+f.boat+' is tied up at the hedge.':'')
-    if(f.panel==='eggs')return 'First bite · '+tune(f)+'. '+(canEdit(c)?'Rewrite one note at a time.':'For one edit, save the Pen on the ice, bring lore + focus 7 or sing a chorus inside Ard.')+' New opening movements come from Pip’s nest, the brides’ lesson, Post home in bed, the cellar Key and the people of Ard.'
+    if(f.panel==='eggs')return 'First bite · '+tune(f)+'. '+(c.done('marrow:workvisitor')?'Sedge keeps every edit.':canEdit(c)?'Rewrite one note at a time.':'For one edit, save the Pen on the ice, bring lore + focus 7 or sing a chorus inside Ard.')+' New opening movements come from Pip’s nest, the brides’ lesson, Post home in bed, the cellar Key and the people of Ard.'
     if(f.panel)return 'A daughter starts with your last movement and repeats your bites. Numbers are bodies in order. A dot means coast. Choosing a tune resets edits.'
     if(!f.kept.lawn)return '“I’m Mardy. My village sold all its Sundays for food. On the last one they took my wife as well. She’d be just there under the spout of the kettle.”\n\nOn the end of a silver pin she shows you a flat white louse. “This kind eats habits. It can trade the way two people move. When it goes into the clock you’ll be able to steer.”'
     return lead(f)+(f.run?' Paused · '+scenes[f.run.key].name+'. Starting another scene replaces it.':'')+
@@ -53,3 +53,4 @@ export default {
   },
   tests
 }
+

@@ -38,6 +38,21 @@ The tongue is a good starting point for the gut, lung and White Stair. Up the st
 - At Kite Market, watch the next three hoops. Your speed carries over, thermals move you just once and a brake spends lift without advancing. Stay between heights 0 and 6, even with spare stays. A weather flower, sight 4 or focus 4 lets you miss by one.
 - At the palace, earn one pass on each side, then solve Equal measure. Transfers stop when a cup empties or fills. Undo is free. For single drops bring Ib’s eyepiece or the nursery’s Ring, equip a jointed hand or reach craft plus focus 8.
 
+### The Hall of the Unworn
+
+From Stitcher’s Landing go through the Red Hunt to the White Nursery. Take the road to the Hall and try **The pin house**. You play in a copy of a body. The loan body works throughout. Losing a ward leaves your health, gear and real shape alone.
+
+Read the streets across in rows ABCD, EFGH, IJKL. Each round gives two commands. Then all the steel fingers fire together along their arrows. The first person or home in each line takes the shot. Surviving shooters turn and any wind or gate change follows. Homes share a life total. Keep that and your cast above zero.
+
+- Pick a shooter to push it one square, exchange places, turn its aim or cut it. Turn it to shoot a different captive if you can bear the cost. Losing the last stitch breaks a captive.
+- Push or trade a captive into the gate to send them home alive. You can stand on the gate yourself. A gate opening under a shooter takes them too. Bells need your own footsteps or a trade.
+- Shield blocks two damage to you this volley. Undo also takes back the volley if it followed your command. Ordinary travel out discards the attempt. The first accepted outcome stands. Drill any cleared ward on the roll.
+- Use **Choose a ward body** for a different build. Armor adds life. Every two fang add one cutting damage. At spring 2 walk diagonally, at 4 also leap two straight. At 2 and 4, sight increases push and exchange range, song increases turning range. Count horizontal and vertical steps for targeting.
+
+Threaded legs, a nursery pod or resident glassblowers let you mend once per round. A rescued dry dock adds one home life. **Bring a friend** includes help from earlier hunts, nursery work, mirror scales and barge rescues.
+
+After the pin house, **Keep a spare shape** at the Hall. Use a copy of your current shape or an imprint. Swap once for free during each hunt, kite flight or barge voyage. Your old body becomes the spare and you keep the new one. This can change your ratings in time for an incoming blow without advancing the encounter.
+
 ### Outside work and fittings
 
 At the Rib Roads or Stitcher’s Landing, switch on **Keep adaptations outside Ard**. Your parts now contribute the traits shown in Change shape alongside worn equipment. They apply everywhere until you put them to sleep or restore a wholly human body. A second heart adds eight maximum health. Stone mitts improve digging. Threaded legs help with craft and carrying. A veil and still organ improve stealth.
@@ -50,9 +65,24 @@ At Rusk’s workbench, choose the exact material for each design. Craft 2 opens 
 
 ## Connections
 
+At [the Widow’s Acre](parasite.md), finish the picnic for an extra command once per ward. Hatch the litter for a friend who can take a captive straight to the gate. Finishing the clock opens a holiday ward. The Hall teaches a daughter new tricks in return.
+
 At the landing or Rib Roads, **Keep adaptations outside Ard** to use your new body at ordinary jobs. Pressure pearls from [The drowned railway](deep.md) open a shortcut at Pearl Beach. A freed choir can answer you in the chapel. Listen to the bottles there for a message to the Eastern Register in [The ninth bowl](after.md).
 
 ## Spoilers
+
+### The unworn choir
+
+Push Purl east, step to H, exchange with Weft. Both go free. In the chapel drive Heel north and wait for the gate to open under Eye. In the kiln use a trade to cross the hot street. At the engine the first two gusts move Sedge towards G. Keep her path clear.
+
+Clear the pin house and two of the school, roof, kiln and chapel to open the engine. Three wards teach the clock’s one-note edit. Eight freed workers give you a needle shuttle. Saving Sedge gives you her glove and opens **Find work for Sedge**. Lend a copy of your current shape. Visit her on each job to finish it. You can do them all.
+
+| Workplace | Body | Benefit |
+| --- | --- | --- |
+| White Nursery | Armor 2, song 1 | Two white sap and three fever off daily |
+| Chapel of Lost Parts | Song 3, sight 2 | Two exchanges per expedition |
+| Nine Chimneys | Fang 3, armor 2 | Stair to the Hall |
+| Widow’s Acre after the picnic | Spring 2 | Stair to the Hall and unrestricted edits to the daughter’s tune |
 
 ### Quick rescues
 

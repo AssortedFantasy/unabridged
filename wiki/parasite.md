@@ -17,7 +17,7 @@ Three rescues hatch the eggs. A daughter starts with the movement you finished w
 
 A pressure pearl from [the drowned railway](deep.md) can still your daughter for one beat per scene. Heart plus focus 6 or a lesson from the sexton works too. The hanging wake returns a glass nautilus for Nell when her railway is available.
 
-Inside [Ard](marrow.md), the two thrones teach Trade and the unworn choir can help change your daughter’s tune. Both adventures work independently.
+Inside [Ard](marrow.md), the two thrones teach Trade, the pin house teaches Raft and the unworn choir can help change your daughter’s tune. The picnic, litter and last day each change the wards in return. Both adventures work independently.
 
 ## Spoilers
 
@@ -36,6 +36,8 @@ Each number means a body in order. A dash means coast. These are examples. Diffe
 Una at 3 makes Sunday lace. On 4 she offers dye work for 8 coin, on 5 a fishing job for three fish. Try **1 3 4 2** for a cold wedding. Visit the brides for Root after cold vows or Hiss after hot ones.
 
 ### In the works
+
+Bring Sedge from the Hall of the Unworn to the picnic to edit every bite at once. Changing daughters clears the edits.
 
 Use the picnic daughter from **1 2** with no changes. On the ice try **1 2 3 2** for the Pen and a refund, or **6 4 2 1** for the Pen and the cellar Key. The Pen lets you rewrite one target. Lore plus focus 7 also works. The Key teaches Gulp.
 

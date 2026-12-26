@@ -2,6 +2,8 @@ import {stats,has,learn,phase,fever,menu,station,warm,rhythm} from './common.mjs
 
 const place=(name,desc,...links)=>({name,desc,links})
 export const places={
+  marrowHall:place('Hall of the Unworn','The sewing machines are built into a wall of bone. A gallery of people in borrowed parts watches over the workers. The widows sit at one end. The unborn sit at the other.','mrNursery'),
+  marrowWard:place('The spinning frames','You stand in a cast. Each steel finger fires along its arrow. The striped gate frees anyone pushed through it.'),
   mrRib:place('Stitcher’s Landing','A road inside a rib. The white substance of the walls is freckled with tiny closed doors. In the porch of an inn a man undoes the seams of an old pair of arms with his teeth.','bone'),
   mrTongue:place('The Town on the Tongue','The people here built in brick. Each time their god speaks they lay every brick again. The public library is kept in the bottom of a well on a very short chain.','mrRib'),
   mrScar:place('The Red Hunt','Under a crust the colour of a new saddle white riders curry their horses. The fence of spears keeps something out of the city, or in.','mrRib'),
