@@ -1,0 +1,17 @@
+const R=s=>s.split(' ').map(k=>'royal:'+k)
+const start=['go:green','go:woods','go:fell','go:sky','go:royalRail','royal:clerk']
+const plan=s=>s.split('').map(i=>'royal:bell'+i)
+const election=[start,plan('0130240'),'royal:ring']
+const descent=[election,R('read13 read14 read34 lesson dive call0 call2 call4 still still still still call1 still still feed1 call0 call3 left left land')]
+const court=[descent,R('grey seek0 seek1 seek2 seek3 seek4')]
+const hear=(i,how)=>R('ask'+i+' show'+i+' '+how)
+const find=R('pin pin1 trial charge0')
+const bench=[court,hear(0,'open'),hear(1,'open'),hear(2,'quiet'),hear(3,'quiet'),hear(4,'open'),find,'royal:bench']
+export const tests=[
+ ...['0143123','0134201','0102434','0301423','0324101'].map((p,i)=>({name:'crown '+i,steps:[start,'royal:chalk','royal:aim'+i,plan(p),'royal:ring'],check:c=>c.done('royal:elected'+i)})),
+ {name:'bring all five down and try the prior',steps:bench,check:c=>c.has('royalPlume')&&c.has('royalSpade')&&c.done('royal:trace')},
+ {name:'take office',steps:[court,R('ask0 show2 show0 quiet ask1 favour ask2 show2 quiet ask3 favour ask4 favour pin pin0 pin1 trial charge2 charge0 regent')],check:c=>c.has('royalCrown')&&!c.done('royal:trace')},
+ {name:'grey queen',steps:[court,exhibits('quiet'),find,R('queen ridestill')],check:c=>c.at==='still'&&c.has('royalVeil')},
+ {name:'emergency release',steps:[election,R('dive drop1 still again dive drop4 still still still still still still still still land dredge fell pool')],check:c=>c.f.wreck.length>0&&c.f.drop<0&&!c.has('royalPlume')}
+]
+function exhibits(how){return [0,1,2,3,4].map(i=>hear(i,how))}
