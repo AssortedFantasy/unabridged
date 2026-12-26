@@ -10,7 +10,7 @@ import {backActions,backScene,mirrorFinish} from './draughts/double.mjs'
 import {tests} from './draughts/replays.mjs'
 
 export default {
-  id:'draughts',title:'Three in a Bed',
+  id:'draughts',title:'Three in a Bed',needs:['cards'], // night post replay only
   guide:{at:'spire',text:'Learn Bolster on a doorstep in Crow Court. Follow the best players upstairs to see what keeps them awake.'},
   places:{
     [court]:{name:'Crow Court',links:['spire'],desc:'A row of beds to let at a penny a night. In the daytime the mattresses are laid out to dry on the steps and the great players come down to sit on them.'},

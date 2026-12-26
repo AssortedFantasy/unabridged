@@ -81,6 +81,14 @@ Each first rescue earns four proofs, a portrait to use at the small press and a 
 
 [Crow Court](draughts.md) supplies two more small press portraits. Each voyage starts with two cuts, plus one for carrying a Wax impression and one for winning the gold mattress. Giving your other hand its freedom gives the same boarding option as Left Bell. Your first rescue brings a Jointed pressman who can read another round of simultaneous play in Crow Court.
 
+### The night post
+
+Rescue one person to open the post. Build your own ferry line by selecting three addresses. Each address adds four cards to the back deck and sets the inspection for three bells. The first packet fills your first hand. Later cards arrive one by one, so you can deliberately hold cards over. A +1 sends the back a ferry ahead. A −1 sends it a ferry behind.
+
+Pass two of three inspections within a district to earn its stop. Earn at least two stops to register the line, replacing your previous one. Earn all three for the Postman’s pouch. You can rewind or scrap the game to keep an old line.
+
+Ride from the night post. The first daily launch is free, then 3 coin. The living register waives the charge, while the double register gives an extra cut. Each stop offers a free onward trip until you go elsewhere. The last boat returns to the Silver Thimble. Each new delivery address pays 5 coin and two proofs once. A delivery to Crow Court also earns an extra tip there.
+
 ## Spoilers
 
 ### The binder

@@ -33,7 +33,7 @@ The local edition pays 5 coin and takes an ink unless you have Craft 4 or the Re
 
 Finish a game, even a loss. Go upstairs and ask your double for a name. To play against your own hand, your double takes your last eight pushes and turns them into column moves. Linked games instead give you control of the same row push across several boards. **Read all replies** shows the real responses. Each bout takes two hours. Leave the boards set to resume later upstairs.
 
-In [Nine Crossings](cards.md), turn over the felt and rescue someone to get a Jointed pressman for one extra reading. The Binder’s needle lets you reverse one board's next push along the chosen row once per bout, twice after rescuing Left Bell. The Wax impression and gold mattress each allow an extra exchange of card backs. Free your double to choose which side boards first.
+In [Nine Crossings](cards.md), turn over the felt and rescue someone to get a Jointed pressman for one extra reading. Deliver the night post here to earn an extra solo tip with everyone except Pearly. The Binder’s needle lets you reverse one board's next push along the chosen row once per bout, twice after rescuing Left Bell. The Wax impression and gold mattress each allow an extra exchange of card backs. Free your double to choose which side boards first.
 
 Finish One hand, two beds to learn about the contracts. For an audience with Gideon, break the bank, fix a bout, solve three letters, take the gold mattress or become a shark on the stair at the Silver Thimble. The short pour is a lasting record of throwing a game. It closes when you win the contracts.
 

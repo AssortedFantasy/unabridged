@@ -4,7 +4,13 @@ const play=(line,prefix='push')=>Array.from(line,m=>'draughts:'+prefix+m)
 const pair=line=>play(line,'both')
 const pearl=[enter,a('meetpearl'),play('57373535')]
 const door=[pearl,a('stairs name billdoor peek'),pair('35353535')]
+const printRoute=line=>line.split(' ').flatMap(m=>['cards:rvpair'+m[0],'cards:rvland'+m[1]])
 export const tests=[
+  {name:'the night post brings a letter to Crow Court',steps:[
+    'go:green','go:cardsParlour','cards:join','cards:verso','cards:sailpint',printRoute('20 01 02 20 11 02 00 31 02'),'cards:rvsign',
+    'cards:rvpost','cards:rvaddressvine','cards:rvaddressmine','cards:rvaddressdraughtsCourt','cards:rvdispatch',
+    printRoute('00 11 02 20 01 10 30 21 32'),'cards:rvopen','cards:rvride','cards:rvnext','cards:rvnext',a('meettanner')
+  ],check:c=>c.has('cardsPouch')&&c.done('cards:answer')&&c.f.game.tips===2},
   {name:'two legs, title by a point',steps:[pearl,a('meettanner'),play('27472402'),a('meetmina'),play('42561535'),a('meetmina'),play('24242424')],check:c=>c.has('draughtsPin')},
   {name:'practice, suspend and resume',steps:[enter,a('meetpearl rules tip chalk try3 try2 undo real rise sit concede stay'),play('57373535'),a('stairs name wax'),play('57373535')],check:c=>!c.f.game&&c.f.games===2},
   {name:'old letters',steps:[enter,a('study'),['4','6','4','35','40','74','73','42','25'].map((line,i)=>[a('puzzle'+i),play(line,'set'),a('close')])],check:c=>c.has('draughtsLens')},

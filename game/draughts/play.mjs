@@ -61,7 +61,7 @@ export function auto(g,s){
 export function start(c,key,options={}){
   const ai=options.guest||rivals[key]
   const g=c.f.game={key,from:c.at,line:'',start:initial(ai.law,undefined,16,c.f.first?1:2),
-    trial:null,offset:0,tips:key==='pearl'?8:1+(c.rank('lore')>=3?1:0)+(c.trait('focus')>=2?1:0),...options}
+    trial:null,offset:0,tips:key==='pearl'?8:1+(c.rank('lore')>=3?1:0)+(c.trait('focus')>=2?1:0)+Number(c.done('cards:answer')),...options}
   c.move(table)
   c.log(ai.open)
   if(g.start.turn===2){
@@ -104,7 +104,7 @@ export function tableActions(c,add,finish){
     }
   })
   const group='At the table'
-  add('tip','Ask for a line · '+g.tips,{hours:0,group,hint:'Four pushes ahead, including yours. Extra tips for Lore 3 and focus 2.',disabled:g.tips?'':'No whispers left'},()=>{
+  add('tip','Ask for a line · '+g.tips,{hours:0,group,hint:'Four pushes ahead, including yours. Extra tips for Lore 3, focus 2 and Pearly’s letter.',disabled:g.tips?'':'No whispers left'},()=>{
     g.tips--;adviser(c,s)
   })
   add('chalk','Try both sides in chalk',{group,hours:0,hint:'Explore any continuation without changing the game.'},()=>{g.trial='';c.log('Two bits of chalk. Your opponent goes out for a walk.')})

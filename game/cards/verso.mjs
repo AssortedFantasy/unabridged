@@ -4,9 +4,10 @@ import {cases,inspections,names} from './backs.mjs'
 import {make,source,voyageActions,voyageScene} from './turnover.mjs'
 import {home} from './people.mjs'
 import {face,modes} from './battle.mjs'
+import {blankPost,postMenu,postProgress,postScene,postSign,postTravel} from './nightpost.mjs'
 import {active} from './edition.mjs'
 export const under='cardsVerso'
-export const versoInit=()=>({game:null,stock:'plain',best:{},people:{},mate:'',focus:'',visits:[],ending:'',rewards:{},page:'river'})
+export const versoInit=()=>({game:null,stock:'plain',best:{},people:{},mate:'',focus:'',visits:[],ending:'',rewards:{},page:'river',post:blankPost()})
 const crew=r=>Object.keys(r.people)
 const settled=r=>crew(r).filter(k=>r.people[k]==='ashore')
 const title=k=>cases[k].person
@@ -28,14 +29,15 @@ export function versoDoor(c,add){
 export function versoNote(c){
   const r=c.f.verso
   if(!r)return
-  if(r.game)return 'Reverse crossing · '+cases[r.game.key].title+'. Turn over the felt at the Silver Thimble.'
+  if(r.game)return 'Reverse crossing · '+(r.game.letter||cases[r.game.key].title)+'. Turn over the felt at the Silver Thimble.'
   const waiting=crew(r).filter(k=>r.people[k]==='walk')
   if(waiting.length)return 'Find homes · '+waiting.map(k=>title(k)+' at '+here(c,k)).join(', ')+'.'
   if(r.best.knot>=cases.knot.target&&!r.ending)return 'Choose a binding with Ada’s father under the green felt.'
 }
 export function versoScene(c){
   const r=c.f.verso
-  if(r.game)return voyageScene(r.game)
+  if(r.game)return (r.game.parcels?postProgress(r.game)+'\n':'')+voyageScene(r.game)
+  if(r.page==='post')return postScene(c)
   if(r.focus){
     const k=r.focus,p=cases[k]
     return title(k)+' · '+status(c,k)+'\n'+p.ask+'\n'+p.power+'\nHome · '+here(c,k)+'. '+p.work+'.'
@@ -86,6 +88,7 @@ export function finish(c){
 export function field(c,add){
   const r=c.f.verso
   if(!r)return
+  postTravel(c,add)
   for(const k of crew(r)){
     const p=cases[k]
     if(c.at!==p.at)continue
@@ -156,7 +159,10 @@ export function versoActions(c,add){
   const out=()=>add('rvout','Return to the parlour',{hours:0,group:'Green felt',hint:r.game?'Leave this crossing set.':''},()=>{
     c.move(home);c.log('The corner of the felt is back in place.')
   })
-  if(r.game)return voyageActions(c,add,r.game,()=>finish(c),out)
+  if(r.game){
+    if(r.game.parcels&&r.game.b.t===9&&!r.game.panel)postSign(c,add,r.game)
+    return voyageActions(c,add,r.game,()=>finish(c),out)
+  }
   if(r.focus)return resident(c,add,r.focus)
   const page=(key,text,hint)=>add('rv'+key,text,{group:'Green felt',hours:0,hint},()=>{r.page=key;c.log(text+'.')})
   if(r.page==='river'){
@@ -174,6 +180,7 @@ export function versoActions(c,add){
       r.stock=next;c.log(source[next]+' deck to the front.')
     })
     if(crew(r).length)page('people','Visit the landing','Choose a mate or take someone home.')
+    if(crew(r).length)page('post','Run the night post','Assemble a route from three packets of cards. Ride your own ferry between their addresses.')
     if(r.best.knot>=cases.knot.target&&!r.ending)page('spine','Talk to Ada’s father','Choose a permanent binding.')
     if(seam(c)==='leaf'&&c.day!==r.edition)add('rvprint','Collect the day’s printing',{hours:0,hint:'Three proofs.'},()=>{
       c.f.proofs+=3;r.edition=c.day;c.log('The book is doing particularly well among people who recognise themselves in the crowd.')
@@ -183,6 +190,7 @@ export function versoActions(c,add){
       r.focus=k;c.log(cases[k].rescue)
     })
     if(r.page==='spine')bind(c,add)
+    if(r.page==='post')postMenu(c,add)
     page('river','Back to the crossings')
   }
   out()

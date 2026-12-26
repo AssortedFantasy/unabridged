@@ -55,7 +55,7 @@ export function advance(g,m){
   if(pardon)g.stay--
   if(m.i!==m.j)g.cuts--
   if(hit||pardon)g.safe++
-  g.played.push({...m,text})
+  g.played.push({...m,text,ok:!!(hit||pardon)})
   g.b=b
   clear(g)
 }
@@ -79,8 +79,8 @@ export function voyageScene(g){
   ].join('\n\n')
   if(g.panel==='log')return g.played.map((m,i)=>(i+1)+'. '+m.text).join('\n')+'\nArchives\n'+b.archive.map(a=>a.map(name).join(' · ')).join('\n')
   if(g.panel==='quit')return 'Scrap these nine bells? Existing rescues and records stay in your book.'
-  const intro=cases[g.key].title+' · '+g.safe+'/'+g.target+' safe'
-  if(t===9)return intro+'\n'+g.played.map((x,i)=>(i+1)+'. '+x.text).join('\n')+'\n'+(g.safe>=g.target?'Passage earned. Sign or rewind.':'Missed the passage. Rewind or sign to finish.')
+  const intro=g.parcels?g.letter:cases[g.key].title+' · '+g.safe+'/'+g.target+' safe'
+  if(t===9)return intro+'\n'+g.played.map((x,i)=>(i+1)+'. '+x.text).join('\n')+'\n'+(g.parcels?'Register the route, rewind or scrap the run.':g.safe>=g.target?'Passage earned. Sign or rewind.':'Missed the passage. Rewind or sign to finish.')
   const pair=g.i===null?'':b.hand.map((h,i)=>{
     const id=h[i?g.j:g.i];return hands[i]+' · '+face(id)+' · '+desc(id)
   }).join('\n')+'\n'
@@ -99,7 +99,9 @@ export function voyageActions(c,add,g,finish,out){
     if(g.panel==='quit')button('scrap','Scrap this voyage',()=>{c.f.verso.game=null})
     return
   }
-  if(b.t===9)add('rvsign','Sign for the voyage',{hours:0,hint:'Close this game and take the result.'},finish)
+  if(b.t===9){
+    if(!g.parcels)add('rvsign','Sign for the voyage',{hours:0,hint:'Close this game and take the result.'},finish)
+  }
   else if(g.i===null){
     b.hand[0].forEach((id,i)=>{
       const back=b.hand[1][i]
