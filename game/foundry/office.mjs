@@ -19,7 +19,9 @@ export function next(f){
   if(!f.mail)return 'Letters come from E. Try BEFG on one pony and C on another, both clockwise.'
   if(f.read<4)return 'Read the post in the wages office · '+f.read+'/4 read, '+(f.mail-f.read)+' waiting.'
   if(!f.delegate)return 'Choose who goes down at the wages office.'
-  return f.welcome?'The cage runs to Neverday.':'Ride the cage down from the wages office.'
+  if(!f.welcome)return 'Ride the cage down from the wages office.'
+  if(f.laws.length<3)return 'Charter · '+f.laws.length+'/3 articles settled. Call on neighbours in Bright Square or go to the speaking table.'
+  return f.supper?'The charter stands. The cage runs from the wages office.':'Share the charter supper in Bright Square.'
 }
 export function wages(c){
   const f=c.f

@@ -3,7 +3,12 @@ const start=path('@green @market @quay @free @spire @brass @foundryHall @foundry
 const line=answer=>({id:'foundry:line',answer})
 const team=[start,path('pour pour pour @foundryStable build build'),{id:'foundry:orders',answer:'BEFG'},path('build @foundryRing')]
 const letters=[team,path('run16 run16 run16 run16 @foundryHall post post post post')]
+const court=[letters,path('Nim descend @foundryTable')]
+const open=path('list plead seat0 spread seat0 spread seat0 echo seat1 shares plead seat0 spread seat2 echo seat0 seal seat3 stairs plead seat0 spread seat3 seal seat4 echo seat1')
+const privateLaw=path('masks plead seat0 spread seat0 spread seat0 echo seat0 pension plead seat0 spread seat4 spread seat4 echo seat2 doors plead seat0 spread seat1 echo seat2 seal seat2')
 export const tests=[
+  {name:'A stair into sunlight',steps:[court,open,path('@foundryBelow supper up @foundryRing run16 run16 run16')],check:c=>c.has('foundryPass')&&c.has('foundryCob')&&c.has('coin',28)},
+  {name:'Pensions and keys',steps:[court,path('list plead seat0 withdraw'),privateLaw,path('@foundryBelow supper up @foundryRing run16 run16 run16 run16 @foundryHall descend sea')],check:c=>c.has('iron')&&c.has('foundrySeal')&&c.at==='under'},
   {name:'Night crew',steps:[start,path('pour crew'),'rest'],check:c=>!c.f.job&&c.f.stock.R===3},
   {name:'Three proofs',steps:[start,line('YWYCVV'),path('heat1 pour'),line('YCCCYT'),path('heat3 pour'),line('YTYWYC'),path('heat1 pour')],check:c=>c.has('foundryRule')},
   {name:'A town under the ovens',steps:[letters,path('Nim descend up')],check:c=>c.done('foundry:alive')&&c.f.feed>0&&c.has('foundryBeam')&&c.at==='foundryHall'}

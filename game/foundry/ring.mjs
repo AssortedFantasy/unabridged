@@ -116,6 +116,16 @@ export function drive(c,add){
       f.team=r.team;f.pulse=r.pulse;f.stores=r.stores
       f.loads+=r.loads;f.feed+=r.loads;f.mail+=r.mail;f.lit+=r.lit;f.meet||=r.meet
       c.log((r.log.length?r.log.join('. ')+'. ':'')+'This run · '+show(r)+'.')
+      if(f.laws.includes('shares')){
+        f.dividend+=r.loads
+        const n=Math.floor(f.dividend/3)
+        if(n){f.dividend%=3;c.give('coin',n);c.log('The works pay '+n+' coin in dividends.')}
+      }
+      if(f.laws.includes('pension')){
+        f.relief+=r.mail
+        const n=Math.floor(f.relief/4)
+        if(n){f.relief%=4;c.give('iron',n);c.log('Your share of the mutual · '+n+' iron.')}
+      }
       if(f.loads&&!c.done('foundry:returns')){
         c.mark('returns','Brought the first returns to the headstock')
         c.log('Hot iron from H, stamped with a date seven years out. On the other side somebody has scratched a grocery list. Nim points to the line for pears. “My wife’s writing.” Try pickups BEFG and C together to bring letters home.')

@@ -35,3 +35,15 @@ Use black tin or white zinc spar from the [Stone Register](stone.md) in the Nint
 - Run the first pony clockwise on ADH for sixteen pulses. Every return at A is another charge.
 - For the letters, leave the first pony alone. Set the second to BEFG before its first run. The third brings oil from C. Leave both clockwise. The second pony carries pears to F, dinners to G, lit windows to E and letters to A. Take four letters to the wages office.
 - For the three proofs use YWYCVV at one heat, YCCCYT at three and YTYWYC at one. The Folding pattern rule gives two craft and two focus.
+
+### Neverday
+
+Bring Nim to start Pella one point up, the registrar for Hearn, or go alone for Winnie. Call twice on a neighbour in Bright Square and meet their request to give that seat a permanent extra point from the next hearing. Timber wants a joined arrival. Fit shoes and hooks to all three ponies on the routes above and run thirty-two pulses from their starting positions.
+
+The speaking table has six seats around a circle. After four speeches you need four seats above zero, including the marked signer. Objections take two after your speech. A recorded vote protects a seat immediately. You can withdraw until the final speech. A successful article is permanent.
+
+- The public roll gives Two birth certificates and helps Gell. Household signs give the Ring of the covered face and help Pella.
+- Shares pay one coin per three new returns and help Timber. The burial mutual pays one iron per four new letters and helps Crump.
+- The public stair gives a Penny stair pony. Independent gates give a one-way passage to the Lantern Sea from Bright Square.
+
+For example, with Nim, publish the roll by pleading at A, fanning twice at A and echoing at B. For shares plead at A, fan at C, echo at A and record D. For the stair plead at A, fan at D, record E and echo at B. Return to the square for supper.
