@@ -6,7 +6,8 @@ export const airLimit=f=>3+Number(f.pod)
 export const slack=f=>f.splice?3:2
 export function launch(c,r) {
   const f=c.f
-  f.run={r,s:0,door:3,pigeon:3,aim:3,air:airLimit(f),pegs:pegLimit(f),fish:0,pearls:0,strikes:0,green:0}
+  f.run={r,s:0,door:3,pigeon:3,aim:3,air:airLimit(f),pegs:pegLimit(f),fish:0,pearls:0,strikes:0,green:0,
+    helpers:f.tame?3:0,spread:false}
   f.seen[r]=true
   c.move('monsoonSpill')
   c.log(rivers[r].intro)
@@ -19,6 +20,7 @@ export function rideScene(c){
     '\n\nCross now → '+rowText(f,r,s)+
     (s+1<water.length?'\n\nNext → '+rowText(f,r,s+1):'\n\nLand on the far side.')+
     '\n\n'+(first?'Aim Pigeon first, then steer your door. Sweep anything strictly BETWEEN you. Try Pigeon 4 and door 2 for the borer.':'Straddle to sweep. Safe span '+slack(f)+'. Live cargo · '+f.mussels+' borers for salt lids, '+f.seeds+' figs for sand.')+
+    (a.helpers?' Calves · '+a.helpers+(a.spread?' casting over both ends.':' ready.'):'')+
     (a.pearls||a.fish?' Aboard · '+a.pearls+' pearls, '+a.fish+' fish.':'')
 }
 function rescue(c,r){
@@ -66,11 +68,12 @@ function lineEffect(f,a,row,door,target){
   if(/[gx]/.test(bed))air-=2
   else if(target===a.pigeon)air++
   if(bed.includes('v'))air=airLimit(f)
+  if(f.hatch==='cliff')air++
   if(/[fr]/.test(bed)){fish++;air+=2;changes.push('+fish')}
   if(bed.includes('r'))green++
   if(air<0){damage++;changes.push('short of air −1 peg');air=0}
   air=Math.min(airLimit(f),air)
-  for(let i=low+1;i<high;i++){
+  for(let i=low+(a.spread?0:1);i<high+Number(a.spread);i++){
     for(const bit of row[i-1]){
       switch(bit){
         case 'x': damage+=2;changes.push('line snags −2 pegs');break
@@ -133,6 +136,7 @@ function cross(c,door,plan){
   const f=c.f,a=f.run,{r,s}=a
   c.log(rivers[r].reaches[s].text+' '+plan.preview+'.')
   a.door=door;a.pigeon=a.aim
+  if(a.spread){a.helpers--;a.spread=false}
   a.pegs=plan.pegs;a.air=plan.air;a.strikes+=plan.damage
   a.fish+=plan.fish;a.pearls+=plan.pearls;a.green+=plan.green
   f.seeds=plan.seeds;f.mussels=plan.mussels
@@ -156,6 +160,12 @@ function cross(c,door,plan){
 export function ride(c,add){
   const f=c.f,a=f.run,{r,s}=a
   const row=lanes(f,r,s)
+  if(a.helpers)add('spread',a.spread?'Call the calf back':'Send '+['Spoon','Dash','Pip'][a.helpers-1]+' round the ends',{
+    group:'Aim Pigeon',hours:0,hint:'Sweep both your landing lanes as well as the gap. Watch pillars. Three throws per trip.'
+  },()=>{
+    a.spread=!a.spread
+    c.log(a.spread?'A little pink bow wave races ahead. The next sweep includes both ends of the line.':'The calf waits beside Pigeon.')
+  })
   for(const target of posts){
     let distance=Math.abs(target-a.pigeon)
     if(distance>2||target===a.aim)continue

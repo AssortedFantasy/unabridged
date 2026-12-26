@@ -19,7 +19,7 @@ export function shoreScene(c) {
   if(c.at==='monsoonSlip'&&!f.seen[0])return 'A river dolphin hangs in a wet sling under a trestle, beating her flukes against the market bell. Tima needs someone to ride with her to the Blue Sink. The way there is sand until the rain breaks.'
   return boat(f)+' '+f.bores.length+'/6 springs open · '+f.figs.length+'/6 forests rooted.'+
     (c.at==='monsoonSink'&&!f.pod?' Pigeon keeps darting under the white ledge and back to you. There are other voices down there.':'')+
-    (f.helped[0]&&!f.talk?' Ber has her back to the water. Tima keeps looking at the belt of stones.':'')
+    (f.helped[0]&&!f.talk?' Ber has her back to the water. Tima keeps looking at the belt of stones.':!f.helped[0]?' On every flood, a woman wearing a stone belt dives near the Toll on the White Run. See if you can bring her in.':'')
 }
 export function chart(f,r){
   return rivers[r].reaches.map((row,i)=>row.name+' · '+rowText(f,r,i)).join('\n\n')
