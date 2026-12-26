@@ -91,6 +91,12 @@ Each bed affects the next one, including the last bed affecting the first. Wood 
 
 Harvest a ripe bed for two units, plus one at a native bank and another on bee-pollinated fruits, flowers or crops. This resets growth and steering. Or transfer the bed to an unoccupied stand on shore with all growth intact. You can plant it out of range but will have to adjust the land before reaping it.
 
+### Changing the wild range
+
+At a bank where a plant doesn’t grow, select its ripe bed and let the plant grow wild. You need at least 3 soil and a water and shade match within two steps of its native range. This uses the crop and keeps the bed. Up to three new species can grow wild at each bank.
+
+The plant appears in the local index and the collecting guide, feeds suitable insects and links the bank to **every other wild population** by root passage. Clear a new population from the deck garden menu at that bank to remove those links. The plant keeps its original preferences for soil, shade and water.
+
 ### Travelling hives
 
 Take a keeper’s box on board to move the insects, any named run and accumulated stock together. It forages once on each landing. Set it down ashore to collect. You can exchange two occupied boxes directly.
@@ -110,6 +116,8 @@ Choose **Work or sell a sample** and select a material. Turn reeds into a rain c
 Other trades can use the actual harvest. Try pollen and grain at [Mallow End](plot.md), scent and bait [on Houndfell](pack.md), or natural materials [under the coin](colony.md). Field products and their uses follow the rules of the game.
 
 Harvest a deck bed or set a ripe bed ashore to grow a folding root barge. It can tow heavy wreckage in [the Roof Sea](forest.md). Bring balloon pith back to your deck to inflate a canopy or line a cloth one. After swimming through the sea once you can then sail from any margin to Sun and return to that bank.
+
+At Sun send a ripe crop down in the rain to grow wild at the departure bank. The rain reaches sites within four climate steps. Rescue the six houses in the backwater and establish a school line to send the crop to **all suitable stops on that line** instead. Check the preview for the actual destinations.
 
 ## Spoilers
 

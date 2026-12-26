@@ -1,8 +1,8 @@
 // The ferry follows actual native ranges. Every multi-margin living find
 // joins its homes. A grown stand joins its homes to the current bank too.
 // No ticks: a deck gets exactly one growing beat per crossing.
-import {records,land,ids,taxa,living,clip,turn,pages} from './book.mjs'
-import {light,moisture,niche,rooted,save,note} from './land.mjs'
+import {records,land,ids,living,clip,turn,pages,range,found} from './book.mjs'
+import {light,moisture,niche,save,note} from './land.mjs'
 const native={}
 for(const k of Object.keys(land)){
   const out=native[k]={}
@@ -16,6 +16,30 @@ export const deck=c=>c.f.barge.deck
 export const ripe=p=>p.grown>=p.wait
 export const berths=b=>3+Number(!!b.canopy)+Number(!!b.town)
 
+// Copy only the edges touched by a new colony. Never write to the static
+// atlas: a transplanted willow belongs to this world alone.
+function wildLinks(c,k){
+  const extra=c.f.sites[k]?.wild||[], out={...native[k]}
+  for(const [next,site] of Object.entries(c.f.sites)){
+    if(next===k||!site.wild)continue
+    for(const id of site.wild)if(records[id].keys.includes(k))out[next]=[...out[next]||[],id]
+  }
+  for(const id of extra)for(const end of range(c,records[id]))if(end!==k)out[end]=[...out[end]||[],id]
+  return out
+}
+export function unsuitable(c,k,s,d,storm=false){
+  if(found(c,k,d))return 'Already grows wild.'
+  if(s.wild?.length>=3)return 'Three new species already here.'
+  if(s.soil<3)return 'Restore soil to at least 3.'
+  if(niche(d,s).distance>(storm?4:2))return 'Water and shade too far from its native ground.'
+  return ''
+}
+export function seedBank(c,k,s,d){
+  s.wild=[...(s.wild||[]),d.id]
+  c.f.sites[k]=s
+  c.mark('escaped','Let a new species take root in the field margins')
+}
+
 // Several wild species can follow the same road. Pick one deterministically,
 // preferring to spare reserves, avoid repeated roots on a trial, then to
 // draw on the fullest group. A pinned root overrides the tie breaker.
@@ -28,8 +52,9 @@ export function roads(c,s){
     return 1000*Number(!grown.has(id)&&!s.bank[d.group])+100*Number(id!==b.pin)+
       20*Number(b.lap?.roots.includes(id)||false)+10*Number(!grown.has(id))-s.bank[d.group]
   }
-  for(const k in native[here])if(exists(c,k))out[k]=native[here][k].slice()
-  for(const id of grown)for(const k of records[id].keys)if(k!==here&&exists(c,k)){
+  const wild=wildLinks(c,here)
+  for(const k in wild)if(exists(c,k))out[k]=wild[k].slice()
+  for(const id of grown)for(const k of range(c,records[id]))if(k!==here&&exists(c,k)){
     out[k]??=[]
     if(!out[k].includes(id))out[k].push(id)
   }
@@ -47,7 +72,7 @@ export function plan(c,options,target){
   for(let i=0;i<queue.length;i++){
     const path=queue[i],last=path.at(-1)
     if(last===target)return path
-    for(const k in native[last])if(!seen.has(k)&&exists(c,k)){
+    for(const k in wildLinks(c,last))if(!seen.has(k)&&exists(c,k)){
       seen.add(k)
       queue.push([...path,k])
     }
@@ -94,7 +119,6 @@ function plant(c,id){
   c.f.panel='bargeDeck';c.f.offset=0
   c.log('You sink the little '+d.name.toLowerCase()+' bed into its socket. The deck bobs under your feet.')
 }
-const skyCost=c=>c.state.bag.forestPith?{forestPith:1}:{cloth:2,rope:1,wood:2}
 export function deckActions(c,add,s){
   const f=c.f,b=f.barge,group='Deck garden',go=turn(c,add,group),full=b.deck.length>=berths(b)
   const stock=ids(c).filter(id=>living(records[id])&&!b.deck.some(p=>p.id===id))
@@ -130,6 +154,15 @@ export function deckActions(c,add,s){
       winBarge(c)
     })
     const may=s.plots.length<(s.work.glass?5:3)&&!s.plots.some(q=>q.id===p.id)
+    if(!found(c,c.at,d))add('scatter','Let '+d.name+' grow wild here',{group,hours:3,
+      disabled:!ripe(p)?'Wait for the bed to ripen.':unsuitable(c,c.at,s,d),
+      hint:'Use this crop. Keep the bed. Adds wild forage and root passages to every bank with this plant.'},()=>{
+      seedBank(c,c.at,s,d)
+      p.grown=0
+      f.panel='bargeDeck'
+      c.log('You lash a switch to the side of the boat and beat the seed along the bank. When you pull out again a tangle of white threads hangs between the new ground and the old.')
+      winBarge(c)
+    })
     add('landDeck','Set the bed ashore',{group,disabled:may?'':'Needs an empty stand and a different crop.',hint:'Transfer all growth. '+(niche(d,s).good?'Good conditions.':'Out of range here. Adjust water or shade before harvesting.')},()=>{
       b.deck.splice(i,1)
       s.plots.push(p)
@@ -157,6 +190,12 @@ export function deckActions(c,add,s){
     go('pot','Grow a sample on board','bargePlant','You open the nursery box.',{disabled:stock.length?'':'Gather a different plant first.'})
     if(s.plots.length)go('liftBeds','Bring a stand aboard','bargeLift','You unroll a heavy length of sacking.')
   }
+  s.wild?.forEach(id=>add('clearWild'+id,'Clear wild '+records[id].name,{group:'New arrivals',hours:3,
+    hint:'Remove the new population and its ferry links here. Keep any planted stand.'},()=>{
+    s.wild=s.wild.filter(v=>v!==id)
+    save(c,s)
+    c.log('You lift the last outlying roots with a fork. The old vegetation closes over the gap.')
+  }))
   b.deck.forEach((p,i)=>go('bed'+i,describe(p),'bargeBed','You kneel at the edge of the bed.',{group:'Deck beds',hint:'Harvest, swap or send ashore. '+effect[p.group][0]+' on the next bed.'},()=>b.pick=i))
   if(!b.canopy){
     const build=(item,cost)=>add(item?'airRoof':'clothRoof',item?'Inflate a canopy with balloon pith':'Sew a shelter over the deck',{group,cost,hours:2,

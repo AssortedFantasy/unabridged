@@ -26,7 +26,7 @@ You can skim a bed one layer at a time. Take snailglass from three or four layer
 
 The jointed decoy from [the Hartwood Collection](wilds.md) replaces fish bait and you keep it. The Keeper’s line protects you on dry slides and gives Pell another way up. The mill can grind snailglass into a hook with Blade, Dig and Stealth.
 
-Bring the folding root barge from [the field margins](flora.md) for salvage work. Take balloon pith back to the deck garden to open a return route to the far shore after your first crossing.
+Bring the folding root barge from [the field margins](flora.md) for salvage work. Take balloon pith back to the deck garden to open a return route to the far shore after your first crossing. Sail a ripe garden up to Sun and send its seeds down in the rain to establish new wild populations.
 
 ## Spoilers
 

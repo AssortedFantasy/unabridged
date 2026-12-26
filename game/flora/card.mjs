@@ -2,7 +2,7 @@
 // cannot count for both wood and fibre. Reassign earlier choices to find a
 // maximum matching, whether planning a stop or actually offering a parcel.
 import {weather} from '../weather/climate.mjs'
-import {land,records,indexed,taxa,turn,pages} from './book.mjs'
+import {land,records,indexed,taxa,turn,pages,range,found} from './book.mjs'
 import {read,assess,seasonal,gather,mode} from './land.mjs'
 const fold=text=>text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/fibre/g,'fiber')
 const names=Object.fromEntries(taxa.map(id=>[id,fold(records[id].name+' '+id)]))
@@ -33,9 +33,9 @@ function matches(lines,can){
 }
 const has=(c,id)=>c.has(records[id].item)
 const okay=(c,k)=>k!=='plotYard'||!!c.state.flags.plot
-const wild=(c,k,id)=>records[id].keys.includes(k)&&!(k==='fell'&&id==='Wool'&&c.done('pack:empty'))
+const wild=(c,k,id)=>found(c,k,records[id])&&!(k==='fell'&&id==='Wool'&&c.done('pack:empty'))
 const local=(c,id)=>wild(c,c.at,id)
-const sources=(c,d)=>d.keys.filter(k=>okay(c,k)&&wild(c,k,d.id)).map(k=>c.place(k).name)
+const sources=(c,d)=>range(c,d).filter(k=>okay(c,k)&&wild(c,k,d.id)).map(k=>c.place(k).name)
 function route(c){
   const lines=c.f.list.map(parse)
   const out=matches(lines,id=>has(c,id))

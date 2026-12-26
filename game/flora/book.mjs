@@ -68,6 +68,11 @@ export const byTag=(d,k)=>d.tags.includes(k)
 export const taxa=Object.keys(records)
 export const origins={Drowned:1,Knee:1,BogOak:1,OliveFruit:1,SmokeTea:1,Flare:1,PoppySeed:1,Hull:1}
 export const living=d=>!origins[d.id]&&['woody','hedge','herbs','blooms','field'].includes(d.group)
+// Native sites still define climate and soil. Adventive populations also
+// feed keepers, appear in field guides and link banks by living roots.
+export const localFlora=(k,s)=>s?.wild?.length?[...land[k].all,...s.wild]:land[k].all
+export const found=(c,k,d)=>d.keys.includes(k)||!!c.f.sites[k]?.wild?.includes(d.id)
+export const range=(c,d)=>[...d.keys,...Object.keys(c.f.sites).filter(k=>c.f.sites[k].wild?.includes(d.id))]
 export const titleCase=s=>s[0].toUpperCase()+s.slice(1)
 export const clip=(n,a=0,b=4)=>Math.max(a,Math.min(b,n))
 export const why=(b,t)=>b?t:undefined

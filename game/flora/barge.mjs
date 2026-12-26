@@ -1,8 +1,8 @@
 // Root navigation is opt-in from Orr Ferry, Candle Fen or Jade, inside
 // the existing margin. No off-screen movement or global travel modifiers.
-import {family,land,pages,records,turn} from './book.mjs'
-import {save} from './land.mjs'
-import {exists,roads,name,plan,gains,growing,deckScene,deckActions,deckText} from './keel.mjs'
+import {family,land,pages,records,turn,range} from './book.mjs'
+import {read,save} from './land.mjs'
+import {exists,roads,name,plan,gains,growing,deckScene,deckActions,deckText,ripe,seedBank,unsuitable} from './keel.mjs'
 import {swarmScene,swarmActions,hiveBeat,hiveHint} from './swarm.mjs'
 import {trialScene,trialActions,record,logbook} from './run.mjs'
 import {townScene,townActions,neighbours,arrival,houseHint} from './town.mjs'
@@ -49,7 +49,7 @@ function navigation(c,add,s,go){
   if(f.panel==='bargePin'){
     const roots=[...new Set(options.flatMap(r=>r.roots))]
     pages(c,add,roots,7,id=>{
-      const d=records[id],other=d.keys.filter(k=>k!==c.at&&exists(c,k))
+      const d=records[id],other=range(c,d).filter(k=>k!==c.at&&exists(c,k))
       go('pin'+id,'Favour '+d.name,'barge','A thread of gold marks the way by '+d.name.toLowerCase()+'.',{group:'Root choices',hint:family[d.group]+' · '+other.map(k=>name(c,k)).join(', ')},()=>b.pin=id)
     })
     if(b.pin)go('unpin','Let the ferrymen choose','barge','You wind up the thread.',{},()=>b.pin=null)
@@ -99,6 +99,22 @@ function visit(c,add){
 export function skyReturn(c,add){
   const b=c.f.barge,k=b?.dock
   if(!k||!exists(c,k)||c.state.flags.forest?.boat)return
+  if(b.deck.length){
+    const wide=c.done('forest:rescue')
+    const stops=wide&&b.line.length?b.line:[k]
+    b.deck.forEach((p,i)=>{
+      const d=records[p.id],lands=stops.filter(j=>exists(c,j)).map(j=>[j,read(c,j)])
+      const targets=lands.filter(([j,s])=>!unsuitable(c,j,s,d,true))
+      add('seedSky'+i,'Send '+d.name+' down in the rain',{group:'Cloud garden',hours:3,
+        disabled:!ripe(p)?'Need a ripe bed.':!targets.length?'No suitable new bank.':'',
+        hint:'Spend the crop, keep the bed. Seed wild plants within four climate steps at '+(targets.map(([j])=>name(c,j)).join(', ')||'no new stops')+'.'+(!wide?' Rescue the houses to use a whole school line.':'')},()=>{
+        for(const [j,s] of targets)seedBank(c,j,s,d)
+        p.grown=0
+        c.log('You thresh the bed over the side. The seeds turn in the sky like little screws. A week’s rain falls in three hours over '+targets.map(([j])=>name(c,j)).join(', ')+'.')
+        if(targets.length>=2)c.mark('shower','Raised a wild ferry route in a shower of rain')
+      })
+    })
+  }
   add('downSky','Take the root barge to '+name(c,k),{hours:2,group:'Air canopy'},()=>{
     b.dock=null
     c.move(k)

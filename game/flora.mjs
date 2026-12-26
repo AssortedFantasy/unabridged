@@ -6,11 +6,12 @@
 // Fields are local investments outside the public movement graph.
 // Root barge: quay/fen/jade → look barge pole. :roots, :skiff (floraBarge
 // can tow forest salvage), :circuit, :six, :cartage, :fullbox, :comb,
-// :street. A forestPith canopy connects to Sun after forest:sky.
+// :street. A forestPith canopy connects to Sun after forest:sky. Use
+// localFlora/range from book.mjs for wild finds after :escaped or :shower.
 import {write,shortcut,listScene,listActions} from './flora/card.mjs'
 import {sense} from './flora/gaze.mjs'
 import {weather} from './weather/climate.mjs'
-import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase} from './flora/book.mjs'
+import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase,localFlora,range} from './flora/book.mjs'
 import {read,summarize,mode,gather,plotScene,stands,works,ground} from './flora/land.mjs'
 import {finished,bench,broodScene,apiaries} from './flora/bench.mjs'
 import {local,casework,caseScene,lead} from './flora/parish.mjs'
@@ -35,7 +36,7 @@ function overview(c,s,w){
   if(['card','sheet','choices'].includes(p))return listScene(c)
   if(p==='soil')return here+'\n\nLocal ground · '+z.soil+'. Loam favours crops, peat favours fungi, chalk favours flowers and grit favours herbs. A native soil match adds one unit at the harvest of each managed stand.'
   if(p==='case')return caseScene(c)
-  if(p==='home')return here+'\n\n'+sense(c,z,s)+' '+panels[f.mode]+'. '+z.all.length+' local materials. Search out of season for smaller lots.'
+  if(p==='home')return here+'\n\n'+sense(c,z,s)+' '+panels[f.mode]+'. '+localFlora(c.at,s).length+' local materials. Search out of season for smaller lots.'
   if(p==='groups'||p==='list')return here+'\n\n'+panels[f.mode]+'. Groups share reserves. Recovery at 00, 06, 12 and 18. A loaded cart lowers fertility and heavy woodcutting admits sun.'
   if(p==='book')return 'Recorded '+count+'/'+taxa.length+' kinds · '+f.studied+' examined in place. The society sends a hand lens for 24 studies.'
   if(p==='tags'||p==='results')return 'Material guide · '+(p==='results'?f.tag+' · '+indexed[f.tag].length+' records. Select a local find to gather it.':'Choose a use to see sources across the country.')
@@ -69,7 +70,7 @@ function home(c,add,s,w){
   entry(c,add)
 }
 function reference(c,add,s,w){
-  const f=c.f,z=land[c.at],go=turn(c,add)
+  const f=c.f,z={...land[c.at],all:localFlora(c.at,s)},go=turn(c,add)
   if(f.panel==='tags'){
     write(c,add)
     pages(c,add,allKeys,12,(k,i)=>go('tag'+k,titleCase(k)+' · '+indexed[k].length,'results','You turn to '+k+'.',{group:i<6?'Material guide':'More materials'},()=>f.tag=k))
@@ -78,7 +79,7 @@ function reference(c,add,s,w){
     go('tags','All material types','tags','Back to the thumb index.')
     const list=indexed[f.tag].slice().sort((a,b)=>Number(z.all.includes(b))-Number(z.all.includes(a)))
     pages(c,add,list,6,id=>{
-      const d=records[id],places=d.keys.filter(k=>k!=='plotYard'||c.state.flags.plot).map(k=>c.place(k).name)
+      const d=records[id],places=range(c,d).filter(k=>k!=='plotYard'||c.state.flags.plot).map(k=>c.place(k).name)
       if(z.all.includes(id))gather(c,add,s,w,d,'Found here')
       else add('locate'+id,d.name,{group:'Further afield',hours:0,hint:places.join(', ')},()=>{
         c.log(d.name+' · '+places.join(', ')+'. Best in '+d.months.join(', ')+'. '+d.note)
