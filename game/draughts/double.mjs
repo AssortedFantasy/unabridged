@@ -1,5 +1,5 @@
 import {initial,legal,score,shove,moveName,diff,diagram,laws,choose} from './board.mjs'
-import {position,start,rules} from './play.mjs'
+import {position,start,rules,rings} from './play.mjs'
 import {rivals,room,court} from './players.mjs'
 
 // All boards in a match have the same initiative. Grouped pushes therefore
@@ -138,7 +138,6 @@ export function backScene(c){
       won(f,'lock')?'The six have their contracts back. '+(f.deed?'The landing is yours.':'Yours is the last contract still to settle.'):
       authority(c)?'Gideon will put up the contracts at three tables.':'Gideon only plays with sharks. Win the book, fix a game, solve three letters, win the title or earn a reputation on the stair at the Silver Thimble.')
 }
-const memory=rec=>Array.from(rec.line).filter((m,i)=>i%2===rec.start.turn-1).join('')
 export function backActions(c,add){
   const f=c.f
   if(f.pair)return linked(c,add,f.pair)
@@ -157,8 +156,8 @@ export function backActions(c,add){
     }
     if(f.last){
       const rec=f.last
-      add('wax','Play against your own hand',{hours:1,group,hint:'Face your last sequence as columns · '+Array.from(memory(rec),m=>moveName(+m,2)).join(' ')},()=>{
-        start(c,'twin',{guest:{name:visitors(f),open:'“I’ll be you,” says '+visitors(f)+'. “You be somebody better.” Every ring move from your last game will be repeated down a column.'},glove:memory(rec),start:initial(rec.start.law,undefined,16,2)})
+      add('wax','Play against your own hand',{hours:1,group,hint:'Face your last sequence as columns · '+Array.from(rings(rec),m=>moveName(+m,2)).join(' ')},()=>{
+        start(c,'twin',{guest:{name:visitors(f),open:'“I’ll be you,” says '+visitors(f)+'. “You be somebody better.” Every ring move from your last game will be repeated down a column.'},glove:rings(rec),start:initial(rec.start.law,undefined,16,2)})
       })
     }
     if(won(f,'lock')&&(!f.deed||f.deed==='hire')){

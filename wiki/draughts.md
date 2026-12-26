@@ -21,6 +21,8 @@ Let the other player open if you want to play last. Try both sides in chalk, the
 
 Beat two regulars to face Mina Lent for the gold mattress. Your points carry over from Night porter, where you open, to Crow Court, where you play last. Ties on aggregate stay with the house.
 
+Regulars other than Pearly remember your last completed sequence against them under the same rule. During a rematch they set traps for the push they expect. Changing one move breaks the prediction. File any finished game at the bench to **Leak the filed opening**. Your next regular opponent studies that sequence instead.
+
 ## Study
 
 At the bench you can take back pushes and play variations on your last game. File it to keep it through the next one. To print a problem, reach a position with rings to move and one to five pushes left. The editor wants exactly one winning push or, if there's no win, exactly one drawing push. Test any number of variations before printing.

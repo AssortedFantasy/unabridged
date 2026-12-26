@@ -26,7 +26,7 @@ export default {
     draughtsGlove:{name:'Glove of six champions',desc:'A red finger for each game you won, a thumb for each you could have lost.',slot:'hand',tags:'leather garment red',traits:{focus:3,guile:2},value:48},
     draughtsThumb:{name:'Thimble of independence',desc:'A needle hole in the very tip. Your other hand is free.',slot:'offhand',tags:'brass tool',traits:{craft:1,focus:2},value:18}
   },
-  init:()=>({games:0,first:false,records:{},title:null,game:null,last:null,kept:null,study:null,solved:[],copy:null,print:null,twin:null,pair:null,bills:[],heard:false,deed:'',shift:0}),
+  init:()=>({games:0,first:false,records:{},title:null,game:null,last:null,kept:null,leak:'',study:null,solved:[],copy:null,print:null,twin:null,pair:null,bills:[],heard:false,deed:'',shift:0}),
   scene(c){
     if(c.at===court)return clubScene(c)
     if(c.at===table&&c.f.game)return matchScene(c)

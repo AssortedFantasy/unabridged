@@ -6,6 +6,13 @@ const pearl=[enter,a('meetpearl'),play('57373535')]
 const door=[pearl,a('stairs name billdoor peek'),pair('35353535')]
 const printRoute=line=>line.split(' ').flatMap(m=>['cards:rvpair'+m[0],'cards:rvland'+m[1]])
 export const tests=[
+  {name:'print an original win, feed a rival stale analysis',steps:[
+    'go:green','go:market','buy:ink','go:green',enter.slice(1),a('meetpearl'),play('35051243'),
+    a('study keep review near compose close column'),'rest','rest',a('mail out leak meetporter push3')
+  ],check:c=>c.f.game.watch==='35051243'&&c.done('draughts:setter')&&!c.f.print.when},
+  {name:'opponent recognises the repeat',steps:[
+    enter,a('meettanner'),play('27472402'),a('meettanner'),play('27472402')
+  ],check:c=>c.f.records.tanner.river==='27472402'&&c.f.games===2},
   {name:'the night post brings a letter to Crow Court',steps:[
     'go:green','go:cardsParlour','cards:join','cards:verso','cards:sailpint',printRoute('20 01 02 20 11 02 00 31 02'),'cards:rvsign',
     'cards:rvpost','cards:rvaddressvine','cards:rvaddressmine','cards:rvaddressdraughtsCourt','cards:rvdispatch',

@@ -1,4 +1,4 @@
-import {initial,analyse,choose,shove,tally,score,diagram,moveName,row,laws,legal} from './board.mjs'
+import {initial,analyse,choose,shove,tally,score,diagram,moveName,row,laws,legal,diff} from './board.mjs'
 import {rivals,table,court} from './players.mjs'
 
 export const position=(g,path=g.line)=>Array.from(path).reduce((s,m)=>shove(s,+m),g.start)
@@ -51,11 +51,29 @@ export function chalk(c,add,g){
   add('real','Return to the live board',{hours:0},()=>{g.trial=null;c.log('Nothing has moved.')})
 }
 export const opponent=g=>g.guest||rivals[g.key]
+export const rings=g=>Array.from(g.line).filter((m,i)=>i%2===g.start.turn-1).join('')
+function tell(g){
+  if(!g.watch)return
+  const line=rings(g)
+  if(g.watch.startsWith(line)&&line.length<g.watch.length)return +g.watch[line.length]
+}
 export function auto(g,s){
   // A stand-in wears a former game like a glove. Transposing rows into
   // columns preserves the ban on successive moves on the same line.
   if(g.glove)return Number(g.glove[Math.floor(g.line.length/2)])
   const ai=opponent(g)
+  const next=tell(g)
+  if(next!==undefined&&s.left>=2){
+    // A read is a wager. Blend the safe line with what the rival expects
+    // to happen if the rings follow the score sheet. Neither sees the future.
+    const list=analyse(s,ai.depth,ai.style,g.offset)
+    for(const x of list){
+      const after=shove(shove(s,x.m),next)
+      const trap=after.left?analyse(after,Math.max(1,ai.depth-2),ai.style)[0].v:-diff(after)
+      x.v=x.v*.35+trap*.65
+    }
+    return list.sort((a,b)=>b.v-a.v)[0].m
+  }
   return choose(s,ai.depth,ai.style,g.offset)
 }
 export function start(c,key,options={}){
@@ -64,6 +82,12 @@ export function start(c,key,options={}){
     trial:null,offset:0,tips:key==='pearl'?8:1+(c.rank('lore')>=3?1:0)+(c.trait('focus')>=2?1:0)+Number(c.done('cards:answer')),...options}
   c.move(table)
   c.log(ai.open)
+  if(key!=='pearl'&&!g.guest){
+    const old=c.f.records[key]?.[g.start.law]
+    g.watch=c.f.leak||old||''
+    if(g.watch)c.log(ai.name+' has '+(c.f.leak?'the line you leaked':'your last game on this board')+' open on the bench. While you follow it, expect traps.')
+    c.f.leak=''
+  }
   if(g.start.turn===2){
     const m=auto(g,g.start)
     g.line=String(m)
@@ -73,6 +97,7 @@ export function start(c,key,options={}){
 export function matchScene(c){
   const g=c.f.game,trial=g.trial!==null,s=position(g,g.line+(g.trial||''))
   return (trial?'Chalk · ':'')+'You ○ '+score(s)+' ● '+opponent(g).name+'\n'+viewBoard(s)+
+    (tell(g)!==undefined&&!trial?'\nThey expect '+moveName(tell(g))+'. Deviate once to throw off the read.':'')+
     (g.goal?'\n'+g.goal:'')+(c.f.games?'':'\nMake beds of at least 3 in a 2×2 square. Only the last position pays for beds. Move labels preview scores before the reply.')
 }
 export function tableActions(c,add,finish){

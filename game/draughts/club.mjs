@@ -1,6 +1,6 @@
 import {card,beaten,rivals,table,court,room,bench,stairs} from './players.mjs'
-import {diff,laws,initial} from './board.mjs'
-import {start,rules,opponent} from './play.mjs'
+import {diff,laws,initial,moveName} from './board.mjs'
+import {start,rules,opponent,rings} from './play.mjs'
 
 export function clubScene(c){
   const f=c.f
@@ -29,6 +29,11 @@ export function clubActions(c,add){
       ()=>start(c,key,title?{start:titleStart(second),goal:second?'Need a margin of '+(1-f.title)+' or better for the title.':'First of two. Points carry over to Crow Court.'}:{}))
   }
   add('rules','How to play',{hours:0,group:'House rules'},()=>rules(c))
+  if(f.kept)add('leak',f.leak?'Withdraw the rumour':'Leak the filed opening',{hours:0,group:'House rules',
+    hint:'Except Pearly, regulars study your last game against them. Send the next one this line instead · '+Array.from(rings(f.kept),m=>moveName(+m)).join(' ')},()=>{
+    f.leak=f.leak?'':rings(f.kept)
+    c.log(f.leak?'“Plays this every time,” Pearly tells a man in a tall hat. “If you want to get the jump on it.”':'Pearly takes the man aside. Evidently you have changed your mind.')
+  })
   add('first',f.first?'Give them the opening':'Take the opening',{hours:0,group:'House rules',hint:'Switch who plays first in ordinary games.'},()=>{
     f.first=!f.first
     c.log(f.first?'Pearly gives you the bag of rings. “You’ll have to live through the last reply.”':'The other side gets the first word. You get the last.')
@@ -39,6 +44,8 @@ export function clubActions(c,add){
 const titleStart=second=>initial(second?'street':'clock',undefined,16,second?2:1)
 export function clubFinish(c,g,s,resign){
   const f=c.f,r=rivals[g.key]
+  const a=f.records[g.key]=card(f,g.key)
+  if(!resign&&g.key!=='pearl')a[g.start.law]=rings(g)
   let margin=diff(s)
   if(g.key==='mina'){
     if(!resign&&f.title===null){
@@ -52,7 +59,6 @@ export function clubFinish(c,g,s,resign){
     }
     f.title=null
   }
-  const a=f.records[g.key]=card(f,g.key)
   if(resign||margin<0){
     a.loss++
     if(!resign)c.log('Loss. '+r.loss)

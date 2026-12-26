@@ -84,8 +84,9 @@ function studyMoves(c,add,g){
         f.copy={start:s,answer:best.m,win:best.v}
         c.log('Accepted. '+moveName(best.m)+(best.v?' is the only win.':' saves the only draw.')+' Set it in type at the bench or take it to the Little Gull if you’re the publisher.')
       })
-    }else if(s.left>5)add('near','Jump to the last five pushes',{hours:0},()=>{
-      g.line=g.original.slice(0,-5);c.log('The played position, five from the bell.')
+    }else if(s.left>5||!s.left)add('near','Jump to a late ring move',{hours:0,hint:'Restore a position with four or five pushes left for composition.'},()=>{
+      g.line=g.original.slice(0,g.start.turn===1?-4:-5)
+      c.log('The played position, rings to move.')
     })
   }else if(g.line)add('retry','Reset the letter',{hours:0},()=>{
     f.study=setup(g.index);c.log(slips[g.index][3])
