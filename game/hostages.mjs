@@ -5,18 +5,19 @@ import {rites} from './hostages/rites.mjs'
 import {friends,errands} from './hostages/friends.mjs'
 import {liftActions,liftScene} from './hostages/lift.mjs'
 import {afterScene,afterActions,afterLead,afterItems} from './hostages/after.mjs'
+import {winterActions,winterLead,winterScene,winterRoad} from './hostages/winter.mjs'
 import {tests} from './hostages/tests.mjs'
 const start='hostagesPins'
 function lead(f){
   if(f.run)return 'Resume '+f.run.k+' on the flying ledge at the Two Pins.'
-  if(f.sky)return afterLead(f)
+  if(f.sky)return [afterLead(f),winterLead(f)].filter(Boolean).join(' ')
   return (!f.fair?'Fly the Rose Lane at the Two Pins.':!f.lace||!f.horse?'Fly '+[!f.lace?'the drowned staircase':'',!f.horse?'the wedding ride':''].filter(Boolean).join(' and ')+' at the Two Pins.':'Plan the lift at the Two Pins. Finish errands before pulling the pins.')+
     (f.askE&&!f.debriefE?(f.visitE?' Give Eren her sample.':' Take Eren’s buckets to the Windward Steps.'):'')+
     (f.askB&&!f.debriefB?(f.visitB?' Give Bay the reply.':' Ask for Bay at the Last Court.'):'')
 }
 const status=f=>'Trust · Eren '+f.E+' / Bay '+f.B+' · Friendship '+f.ties+' · Backing · Kestel '+f.K+' / Latch '+f.L
 export default {
-  id:'hostages',title:'The Two Pins',
+  id:'hostages',needs:['gaol'],title:'The Two Pins',
   guide:{at:'frost',text:'At the Two Pins teach two royal hostages to fly with a single wing apiece.'},
   places:{
     hostagesPins:{name:'The Two Pins',links:['frost'],desc:c=>c.f.sky?'On one side of the ledge, the blue valley. On the other a single white quill goes up and up into the clouds.':'Two thin castles pin a white mountain to the ice of the Pale Reach. The Kestel banner bears a warhorse rampant, the Latch banner a woman spinning. On a ledge between the two hangs a pair of enormous wings.'},
@@ -29,6 +30,7 @@ export default {
   init:()=>({E:0,B:0,ties:1,K:0,L:0,plan:[],run:null}),
   scene(c){
     const f=c.f
+    if(f.final&&c.at===start&&f.winter)return winterScene(c)
     if(f.sky&&[start,'hostagesAloft','hostagesVale'].includes(c.at))return status(f)+'\n\n'+afterScene(c)
     if(c.at!==start)return
     if(!f.join)return 'Eren of Kestel and Bay of Latch were given to each other’s enemies at the age of eight. Now twenty, they come here once a year for the flight that proves to both countries that their heirs are alive. Their instructor has gone over the edge.'
@@ -37,6 +39,11 @@ export default {
   actions(c,add){
     const f=c.f
     if(f.sky){
+      if(f.final&&c.at===start){
+        winterActions(c,add)
+        if(f.run)return
+      }
+      if(f.final)winterRoad(c,add)
       if([start,'hostagesAloft','hostagesVale'].includes(c.at))afterActions(c,add)
       return
     }
@@ -61,3 +68,5 @@ export default {
   journal(c){if(c.f.join)return lead(c.f)},
   tests
 }
+
+

@@ -12,7 +12,7 @@ Eren’s height comes first, Bay’s second. Add wind and your call together. He
 - Friendship 2, Sail 2 or the kite cloak from [The Fifth Bed](dream.md) lets the pilots trade heights before the wind once per flight.
 - Make a double bridle from one rope or bring Wild 4 or Focus 2 to move both up or down one level together once per flight.
 
-Try any flight again before accepting it. There is no deadline. The wing drills and the model both wait when you travel. The work in the hanging rooms closes when you pull the pins.
+Try any flight again before accepting it. There is no deadline. The wing drills and the model both wait when you travel. The Cuff of the little hours from the potters’ table at [The Hundredweight](gaol.md) can reel either pilot in to the other’s height after the wind once per flight. The work in the hanging rooms closes when you pull the pins.
 
 ## Spoilers
 
@@ -24,7 +24,7 @@ Try any flight again before accepting it. There is no deadline. The wing drills 
 
 ### Lifting the country
 
-Work in from either end of the street. Each district can go to the Vale or the wing at its end. Eren’s errand to the Windward Steps, a double bridle and having both pilots at trust 3 each give one load to the opposite wing. The Vale takes four districts. The swan can lift eight weight and her wings must be within one, or two with the drain grille.
+Work in from either end of the street. Each district can go to the Vale or the wing at its end. Eren’s errand to the Windward Steps, a double bridle, a Cuff of the little hours and having both pilots at trust 3 each give one load to the opposite wing. The Vale takes four districts. The swan can lift eight weight and her wings must be within one, or two with the drain grille.
 
 To avoid a battle and keep the pilots together after the perfect flights, take these in order. Put the forge and lancers on the west wing. Lower the nursery and market to the Vale. From the east put the hospice on the east wing, lower the loom and put the prison on the east wing.
 
@@ -40,10 +40,24 @@ To prevent every casualty for free, send the first weaver back, fight, send the 
 
 The hospice lends a surgeon and the market lends a passenger crossing. Claim them before resolving the households. Each can be used once.
 
-- In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Trust 2 each and friendship 3 let the heirs become apprentices.
+- In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Found a free house at Broken Cups to offer a home there. Trust 2 each and friendship 3 let the heirs become apprentices.
 - In the prison, unpick the thread if necessary. Teach the heart its own rhythm with the long call, a surgeon, the local hospice, the served years of the Hundredweight or Bennet’s brake.
 - At the forge, the ring, Bay’s completed errand, a free crossing or a served term in the Hundredweight all let Sol stay with Bay.
 
-Visit the two pilots in their districts again. Each can choose their own trade. Trust 3 lets you suggest another. Two backing can force a coronation at the cost of trust and friendship. A fugitive Bay cannot rule. The first coronation awards the Spurs of office.
+Visit the two pilots in their districts again. Each can choose their own trade. Trust 3 lets you suggest another. Two backing can force a coronation at the cost of trust and friendship. A fugitive Bay cannot rule. A free house at Broken Cups or time served in the Hundredweight counts as papers for Sol. The first coronation awards the Spurs of office.
 
 If they live apart you can buy a last visit at the ledge for one rope or the free crossing. To found the flying school, free the children and finish with friendship 3 and trust 2 each. After the oath each pilot offers work in their own district once a day. Royals pay six coin. A keeper heals you. A pathfinder supplies coin and ink, a captain teaches Blade and a smith makes two iron from one ore.
+
+### The winter palace
+
+After the last oath, return to the Two Pins. A flying school can grow the winter palace for free. Otherwise use ink or plant a porcelain kernel from Broken Cups. After pulling the pins, visit the potters’ table and rescue the red saucer, then enter the white feeding cup for the kernel. You can plant it later even if the palace already stands. It gives three spare hours and one undo each flight.
+
+Collect two relics per course. A marked trade requires the higher pilot before the pass to become the lower one after it. Starting or ending level doesn’t count. Earn one spare hour for every third relic, each marked trade and each flight with no wire strikes.
+
+For eleven spare hours before the kernel, fly these routes.
+
+- A thousand mornings — lift Bay 1, dive Bay 2, glide, dive Eren 1, lift Eren 1.
+- Winter orchard — lift Bay 1, lift Eren 1, lift Bay 1, dive Eren 2, dive Eren 1.
+- Noon bell — lift Eren 1, lift Bay 1, glide, dive Eren 2, glide.
+
+Spend the hours to make amends. Recover the first meeting for two to renew a broken friendship. Recall the heirs for three, relieve the heart watch for three or release Sol for two. The palace can be a free bed once a day, a court that makes one gem per spare hour once a day or a two-way passage to the Last Court.
