@@ -1,0 +1,28 @@
+# The Bells of Oyster Street
+
+From the Free City of Lorn go to Twelve Towers and climb to the Oyster Street race roof. Moss lends you Thimble, a pigeon with feathers on her feet. Enter Laundry Day for free. Try the iron bell first.
+
+## Racing
+
+Each bell moves **every bird**. You choose the entire sequence. Check the hint on a bell for the new heights, gains and totals. You can take back any call except the last one. Leaving the roof pauses a race. Calling the birds back cancels just this start.
+
+- Each metal rings at most twice. On the form sheet the moves always read iron, copper, silver, gold.
+- Everyone starts midway up. Rising and diving pay 3 yards, or 1 when already at that limit. Sprint pays 6. Wheel pays 1 and adds 5 to the next call.
+- At a named height earn 4 extra yards. A net takes 5 from that height. Together gives 5 to everyone sharing a height. Apart gives 5 to each bird flying alone.
+- Gifts apply after movement. A bird can lose ground. Most yards wins. Ties favour the first basket, yours in a bell race.
+
+A course pays 8 coin for your first win and 3 each time after that. Reach its roof record once for another 6, even in defeat. Win two different open races to unlock the Pea Cup. Win that to enter All Souls. Every result counts in a cup. Change birds between starts at the union pigeon loft.
+
+## Breeding
+
+Three permanent birds and three homebred birds fit in the loft. The bird in your basket supplies two calls at your choice. The visitor supplies the remaining moves in their usual order, skipping moves already kept. Either can pass on its gift. Check the fledgling before paying one bread. Shell peas for bread if you run out.
+
+Raising a fourth youngster sends one of the three to school for good. You choose which. You can raise a child in its parent's place. Only wins **before** breeding count towards a family record.
+
+## Spoilers
+
+With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Day. For the Opera try silver, gold, gold, copper, silver, iron, copper.
+
+To breed another bird with Thimble's song and gift, pair her with Pepper, keep iron and copper and let Thimble teach. Do the same with her offspring. Win with three successive generations of homebred racers for the Three names ring.
+
+Beat or match the four open records to take home Moss’s racing clock. The Pea Cup pays 15 coin and a Golden pea cup. All Souls pays 25 coin and All Souls silks.
