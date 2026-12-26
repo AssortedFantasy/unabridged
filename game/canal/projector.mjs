@@ -5,7 +5,7 @@ import {status} from './helm.mjs'
 // Each edit re-evaluates from the current boat. No simulated state is saved.
 export function projectorScene(f){
   const q=trial(f,f.paper)
-  const rolls=f.paper.map(k=>({turn:'wind',pump:'pump',rotate:'roll',forward:'crane',load:'load',dump:'scrap',sell:'sell'}[k]||'ABCD'[k[1]]+(k[0]==='m'?' mill':' pass')))
+  const rolls=f.paper.map(k=>({turn:'wind',pump:'pump',rotate:'roll',cut:'cut',forward:'crane',load:'load',dump:'scrap',sell:'sell'}[k]||'ABCD'[k[1]]+(k[0]==='m'?' mill':' pass')))
   return 'Paper copy of cylinder '+(f.which+1)+' · '+f.paper.length+'/24 orders. No cargo, money or time changes here. Pin the copy to replace the recording. Returning to the tiller leaves the cylinder unchanged.\n'+(rolls.join(' → ')||'Blank roll.')+'\n\n'+(q.disabled||'Projected · '+status(q.next)+' · '+q.hours+'h · net '+q.net+' slips.')
 }
 export function projector(c,add){
@@ -23,6 +23,7 @@ export function projector(c,add){
       if(a.work)option('m'+i,'ABCD'[i]+' · '+a.work)
       option('p'+i)
     }
+    option('cut')
     option('pump')
     option('load','Load '+goods[raw[b.port]])
     if(g&&bid(b,g))option('sell')

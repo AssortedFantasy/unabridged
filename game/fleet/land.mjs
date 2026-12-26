@@ -67,8 +67,14 @@ for(const {name,list} of regions)for(let i=1;i<list.length;i++){
   const a=list[i-1],b=list[i]
   water[link(a,b)]={name,down:b}
 }
-export const reach=(a,b)=>water[link(a,b)]
-export const neighbours=(c,at,river=false)=>c.place(at).links.filter(k=>stops.includes(k)&&(!river||reach(at,k)))
+// The Fifth Cut adds one optional river edge. Existing orders keep their
+// saved path. Only newly planned trips take the shortcut.
+const fifth={name:'Fifth Cut',down:'free'}
+export function reach(a,b,c){
+  const k=link(a,b)
+  return k==='free|spire'&&c?.done('canal:fifth')?fifth:water[k]
+}
+export const neighbours=(c,at,river=false)=>c.place(at).links.filter(k=>stops.includes(k)&&(!river||reach(at,k,c)))
 export const rough=new Set(['ruin','mine','under','high','frost','red','sky','clock','glass','fell','bone'])
 export const hub=k=>['market','free','quay','court','spire','brass','sun'].includes(k)
 export const worksAt=(c,kind,at)=>works(c,kind,at)
@@ -139,7 +145,7 @@ export function routes(c,start,v,pref='short'){
    seen.add(u)
    for(const a of neighbours(c,u,river)){
      const surf=paved(c,u,a)
-     const tow=river&&reach(u,a)?.down===a
+     const tow=river&&reach(u,a,c)?.down===a
      const toll=c.f.roads[link(u,a)]?.tariff
      const bias=pref==='fast'?Math.max(1,model(v).pace+Number(rough.has(a)&&!river)-surf-Number(tow)):
        pref==='safe'?1+Number(rough.has(a))*3+Number(toll==='high')*2+Number(!surf):1
@@ -162,7 +168,7 @@ export const ground=(c,v,a,b,h)=>{
  const road=f.roads[link(a,b)]
  const paving=paved(c,a,b),shed=works(c,'shelter',b)
  const runner=worker.id===0&&v.load?.order.mode==='post'
- const tow=m.river&&reach(a,b)?.down===b
+ const tow=m.river&&reach(a,b,c)?.down===b
  const ice=(w.snow||w.frost)&&v.type!==6&&!rated(v,'winter')&&!shed
  const mud=w.wet&&!m.river&&paving<1&&!rated(v,'wheel')
  const bad=rough.has(b)&&!m.river&&paving===0&&v.type!==1

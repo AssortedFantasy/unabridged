@@ -101,6 +101,10 @@ For the lantern, call the three editable faces in order Els, Kip and Till. “Op
 The walking house adds two company coin on every occupied post arrival between 18h and 05h inclusive.
 
 
+### The Fifth Cut
+
+Building both doors after the lifeline at [the Sixpenny Rise](canal.md) connects the inland waterway between Twelve Towers and the Free City of Lorn. Lorn is downstream. Save new boat legs or redraft old ones to use the direct route. Existing orders keep their previous paths.
+
 ### A short hundred
 
 Complete one leg and receive the widow's claim. Visit two of the four listed witnesses at their own desks. Read the second letter. The easiest transport is **a guarded mail leg from Orr Ferry to Lorn**, loading after you promise the seat. Make sure there is still passenger demand. Alternatively, fit a false floor and send common freight from the Red Cantons to Lorn. An escort protects Ruth if the line is searched.

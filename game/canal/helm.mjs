@@ -43,6 +43,7 @@ export function helm(c,add,echo){
         if(f.draft.length===24)save(c)
       }
       changed(c)
+      if(k==='cut')witness(c,{i:4,deck:f.deck,newLots:[],rising:false})
       if(k[0]==='m'||k[0]==='p'&&k!=='pump'){
         const i=+k[1]
         echo(c,i)
@@ -56,6 +57,7 @@ export function helm(c,add,echo){
     if(q.work)order('m'+i,l+' · '+q.work,h,'Lock flight')
     order('p'+i,l+' · pass',h+' · Keep cargo unchanged.','Lock flight')
   }
+  if(f.cut&&(p===1||p===3))order('cut','Fifth Cut → '+towns[4-p],'Level passage · no head or milling. Counts as a crossing for partners.','Lock flight')
   if(f.head<maxHead(f)||f.record)order('pump','Work the summit pumps','Refill to '+maxHead(f)+' head.','Lock flight')
   const r=raw[p]
   if(g&&bid(f,g))order('sell','Sell '+goods[g]+' · '+rate(f,g)+' slips','Land the first lot.')
@@ -75,7 +77,7 @@ function save(c){
   f.record=0;f.draft=[]
 }
 export function organScene(f){
-  if(f.record)return 'Recording ordinary lock, pump and derrick orders only. Corrections to the strip leave the real boat alone.\n'+(f.draft.map(k=>({load:'load',pump:'pump',sell:'sell',turn:'wind',forward:'crane',rotate:'roll',dump:'scrap'}[k]||'ABCD'[k[1]]+(k[0]==='m'?' mill':' pass'))).join(' · ')||'Blank.')
+  if(f.record)return 'Recording ordinary lock, pump and derrick orders only. Corrections to the strip leave the real boat alone.\n'+(f.draft.map(k=>({load:'load',pump:'pump',sell:'sell',turn:'wind',cut:'cut',forward:'crane',rotate:'roll',dump:'scrap'}[k]||'ABCD'[k[1]]+(k[0]==='m'?' mill':' pass'))).join(' · ')||'Blank.')
   const score=f.scores[f.which]
   if(!score.length)return 'Record a trip as you play it. A load takes local goods and a sale always offers the bow lot. Start at the same port, with enough water. Include a pump stroke to repeat a thirsty trip.'
   const {next,trace,net,hours,disabled}=trial(f,score)

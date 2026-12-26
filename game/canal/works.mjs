@@ -38,7 +38,7 @@ export const maxHead=f=>f.tank?7:4
 export const maxLoad=f=>f.stretch?5:3
 export const ends=f=>[f.port,(f.port+3)%4]
 const money=n=>n+' slip'+(n===1?'':'s')
-export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),forward:'Pull stern to bow',rotate:'Roll bow to stern',turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
+export const keyFor=(f,k)=>({load:'Load '+goods[raw[f.port]],sell:'Sell '+(goods[f.deck[0]]||'bow lot'),cut:'Fifth Cut',forward:'Pull stern to bow',rotate:'Roll bow to stern',turn:'Wind round',pump:'Work pumps',dump:'Land bow lot'}[k]||lifts[Number(k[1])]+(k[0]==='m'?' · mill':' · pass'))
 export function gate(f,i) {
   const rising=f.port===up[i]
   const target=rising?down[i]:up[i]
@@ -54,6 +54,11 @@ const block=disabled=>({disabled,hours:0})
 // Buyers remember the previous commodity, even on the opposite bank.
 export function step(f,k) {
   const g=f.deck[0],p=f.port
+  if(k==='cut'){
+    if(!f.cut||p!==1&&p!==3)return block('The Fifth Cut joins Bleach Green and Furnace Row.')
+    f.port=4-p
+    return {hours:1,text:'The boat coasts through the dark. Daylight at '+towns[f.port]+'.'}
+  }
   if(k==='load'){
     if(f.deck.length>=maxLoad(f))return block('Hold full. Sell or land a bow lot.')
     if(f.purse<cost[p])return block('Work a bank shift or put in coin under Accounts.')

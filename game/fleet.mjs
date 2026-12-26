@@ -77,6 +77,7 @@ function top(c,add){
     c.log('Departures use current conditions. At the same hour arrivals unload first, then other vehicles collect by number. To join two services, order one to deliver private goods to a freight shed and another to collect the same goods there. Set layovers or clock slots to connect them.')
     c.log('Common freight and post earn without stock. Your own goods need a pickup and destination. Sale limits use a per-unit average. Unsold or rejected cargo stays in the destination freight shed. It may overfill. You can always take things out.')
     c.log('A driver needs 8h off with the vehicle idle to clear fatigue. Secure valuable loads with escorts. A rough road can take a wheel or part of a load. Fit a canopy for rain and insulation for winter or heat. River craft run only on listed inland cuts.')
+    if(c.done('canal:fifth'))c.log('Fifth Cut open · boats can now travel directly between Lorn and Twelve Towers.')
     c.log('Boat routes · Orr from Cloth Market through Orr Ferry to Shingle Bay. Lorn branch to Red Cantons. Guild Cut through the Last Court to Stillwater. The Lettered Coast, Twelve Towers and Lantern Sea connect there. West to Candle Fen and Hartwood. East to the Rib Roads and Jade Estuary with branches to both desert and Rimhaven.')
  })
 }

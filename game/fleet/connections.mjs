@@ -78,7 +78,7 @@ export const runInfo=(c,v,l,h)=>{
  for(let i=1;i<l.path.length;i++){
     const a=l.path[i-1],b=l.path[i]
     const e=ground(c,vehicle,a,b,h)
-    const line=model(v).river?reach(a,b)?.name:'road'
+    const line=model(v).river?reach(a,b,c)?.name:'road'
     const {rate,reason}=hazards(c,v,l,b,{risk:e.risk,kind:e.w.kind,wet:e.w.wet,hot:e.w.heat,exposed:e.exposed})
     rows.push(date(h)+' · '+centre(c,b)+' · '+line+' · '+e.w.kind+' · '+e.hours+'h · '+e.wear+' wear · '+(l.mode==='empty'?'empty':rate+'% '+reason))
     h+=e.hours

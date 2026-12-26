@@ -11,7 +11,10 @@ const caravan=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show(
 const match=(n,s)=>a('supper plan'+n+' visitors '+s+' supper plan'+n+' pair helm')
 const feast=[start,lap,a('pump'),match(0,'load m0 p1 m2'),match(8,'load m2 p2 pump p3'),a('p0'),match(4,'p1 load m1 p0'),a('supper feast')]
 const train=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),...'home fleet car0 dest tomarket save homeward save home fair fairTour tourLeg0_market tourLeg0_quay fairBook home fleet car0 send2 dayRun exit'.split(' ').map(k=>'fleet:'+k),start.slice(3)]
+const joined=[lifeline,a('deep notes open pump p0 doors doorCash helm p1 p2 doors doorCash cut')]
+const steamer=[joined,'go:spire','go:free','go:quay',...'desk accounts bank10 wage wage wage wage exit'.split(' ').map(k=>'fleet:'+k),'go:free','go:spire',...'desk staff person2 hire buy bid4 purchase dest tofree save send1 dayRun'.split(' ').map(k=>'fleet:'+k)]
 export const tests=[
+ {name:'Fifth Cut inland packet',steps:steamer,check:c=>c.done('canal:fifth')&&c.f.port===1&&c.done('fleet:river')&&c.state.flags.fleet.fleet[1].line[0].path.join(' ')==='spire free'},
  {name:'a pilot with a pencil',steps:[start,lap,steer('0110'),a('deep launch deep allNotes')],check:c=>c.f.dive.chart.length<=16&&c.f.dive.chart[0]==='a'&&c.f.dive.hush},
 
  {name:'the five little horses',steps:[train,a('load m0 sell p0 organ paper pinpump pinload pinm0 pinsell pinp0 ink play3')],check:c=>c.has('fleetReel')&&c.f.purse===12&&c.done('canal:organ')},

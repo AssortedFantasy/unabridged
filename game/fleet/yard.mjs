@@ -80,7 +80,7 @@ const edges=c=>neighbours(c,c.f.site)
 const edgeName=(c,k)=>{
  const f=c.f,a=f.site
  const r=f.roads[link(a,k)]
- return centre(c,k)+' · '+(r?(r.grade===1?'Graded':'Paved')+' · '+r.tariff:'Public')+(reach(a,k)?' · '+reach(a,k).name:'')
+ return centre(c,k)+' · '+(r?(r.grade===1?'Graded':'Paved')+' · '+r.tariff:'Public')+(reach(a,k,c)?' · '+reach(a,k,c).name:'')
 }
 function roads(c,add){
  const f=c.f,a=f.site

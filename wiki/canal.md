@@ -54,3 +54,9 @@ The following route starts at Rook after one circuit and includes every side roo
 | Shift | ABBB cDDC CDAB BBBA AA |
 
 The man in blue's button cuts the cost of settling the families' debts from 24 slips to nine if paid before opening the bank. Opening in daylight sets all tail wheels working. If you leave the debts standing you can still clear them for 24 slips afterward. A private stair needs the lead map or a bow lot of cable. It lets you sell any lot for five slips and keeps the workers' names secret. Either ending gives the **Brass sounding heron**.
+
+### The Fifth Cut
+
+After either ending, open **The Fifth Cut**. If you opened the bank, settle any remaining debts here. Hang the north door at Bleach Green with a bow lot of iron plate, two lock spikes from your bag or twelve slips. At Furnace Row use a bow lot of wire, two drawn wicket wires or twelve slips for the south door.
+
+The new tunnel between these two wharves takes one hour with no head or milling. It counts as one crossing for the long table and works on the organ. [Inland carriers](fleet.md) can now run boats directly between Lorn and Twelve Towers. Redraft existing orders if you want them to use it.

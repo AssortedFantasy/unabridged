@@ -1,5 +1,6 @@
 // Spire → canalBasin. The towpath finds the moored boat, even on another bank.
-// canal:trade, ring, round, wheel, organ, cross; open or stair. canalCoat,
+// canal:trade, ring, round, wheel, organ, supper, cross, open or stair.
+// canal:fifth opens direct inland boats via fleet/land. canalCoat,
 // canalHeron stay in the bag, consumable canalSoap/canalWire/canalSpikes.
 import {towns,wharves,goods} from './canal/works.mjs'
 import {menu,status,signs,helm,organ,organScene,handbook} from './canal/helm.mjs'
@@ -7,6 +8,7 @@ import {yard,worksScene} from './canal/yard.mjs'
 import {diveNote,deepScene,deep,echo,mute} from './canal/deep.mjs'
 import {heading,supper,supperScene} from './canal/supper.mjs'
 import {projector,projectorScene} from './canal/projector.mjs'
+import {doors,endScene} from './canal/doors.mjs'
 import {tests} from './canal/tests.mjs'
 const none=()=>[false,false,false,false]
 export default {
@@ -30,7 +32,7 @@ export default {
     if(c.at!=='canalBasin')return
     const f=c.f
     if(!f.signed)return '“You get the boat, I get the soundings.” Sedge is a long woman in a short bed at the stern of the Bantam. She pushes one bare foot through the hatch. “Every lock has a mill. Buy a load, work it on the way through, sell it on the other side. I’ll put up five slips.”'
-    const page=f.page==='paper'?projectorScene(f):f.page==='supper'?supperScene(c):f.page==='rates'?handbook(f)+(f.pacts.length?'\nThese are base prices. See the long table for partner bonuses.':''):f.page==='works'?worksScene(f):f.page==='organ'?organScene(f):f.page==='deep'?deepScene(f):
+    const page=f.page==='doors'?endScene(f):f.page==='paper'?projectorScene(f):f.page==='supper'?supperScene(c):f.page==='rates'?handbook(f)+(f.pacts.length?'\nThese are base prices. See the long table for partner bonuses.':''):f.page==='works'?worksScene(f):f.page==='organ'?organScene(f):f.page==='deep'?deepScene(f):
       f.page==='yard'?'One slip buys one coin. A shift will get you afloat with an empty purse. Bring rush wax or reed tow from Candle Fen, tram silk or a wind flag from the Ninth Daughter Mill for the works.':
       diveNote(f)||signs(c)||(!f.verdict?'Look under the boards to follow the voice.':'')
     return [status(f),f.page==='helm'?heading(f):'',page].filter(Boolean).join('\n\n')
@@ -47,6 +49,7 @@ export default {
       menu(f,add,'helm','Back to the tiller')
       if(f.page==='works')menu(f,add,'yard','Back to accounts')
       if(f.page==='deep')deep(c,add)
+      if(f.page==='doors')doors(c,add)
       if(f.page==='paper')projector(c,add)
       if(f.page==='supper')supper(c,add)
       if(f.page==='works'||f.page==='yard')yard(c,add)
@@ -56,10 +59,7 @@ export default {
     helm(c,add,echo);mute(c,add)
     if(f.passed.every(Boolean)&&!f.verdict)menu(f,add,'deep',f.dive?'Inspect the dive':'Look under the boards')
     if(f.sold.some(Boolean))menu(f,add,'supper',f.party?'Check the visitors':'The long table · '+f.pacts.length+'/3','Match patrons with inventors. Demonstrate enterprises from your boat.')
-    if(f.verdict==='open'&&!f.paid)add('clear','Clear the revived debts · 24 slips',{disabled:f.purse<24?'See Accounts.':''},()=>{
-      f.purse-=24;f.paid=true;c.mark('clear','Cleared twelve families’ debts')
-      c.log('For the last time the clerk asks Pell to spell his name. He writes it slowly on the bill and puts the corner to a candle.')
-    })
+    if(f.verdict&&!f.cut)menu(f,add,'doors','The Fifth Cut','Open a level link. Clear any outstanding debts here.')
     if(f.verdict==='stair'&&f.deck.length)add('hawker','Sell '+goods[f.deck[0]]+' on the stair · 5 slips',{hours:2,hint:'The hawkers buy any bow lot.'},()=>{
       f.purse+=5;f.deck.shift();c.log('Five slips come up in a string bag. The boy takes them out and climbs in himself to get down.')
     })
@@ -67,7 +67,7 @@ export default {
   journal(c){
     const f=c.f
     if(!f.signed)return
-    return 'From Twelve Towers · '+status(f)+'. '+(f.dive?diveNote(f):signs(c)||(!f.verdict?'Look under the boards.':f.verdict==='open'&&!f.paid?'The workers’ debts still stand.':''))
+    return 'From Twelve Towers · '+status(f)+'. '+(f.dive?diveNote(f):signs(c)||(!f.verdict?'Look under the boards.':f.verdict==='open'&&!f.paid?'The workers’ debts still stand.':!f.cut?'Fit the doors of the Fifth Cut.':''))
   },
   tests
 }
