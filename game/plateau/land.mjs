@@ -1,5 +1,5 @@
 import {skate,lineHint,cross} from './runners.mjs'
-import {table,species,letters,site,ground,gate,arrows,directions,neighbor,wind,canBurn,tall,wingAt,homeNames,unique,paces,inSky} from './table.mjs'
+import {table,species,letters,site,ground,arrows,directions,neighbor,wind,canBurn,tall,wingAt,unique} from './table.mjs'
 import {map,legend,pulse,tide,heat,beasts,animals,wildlifeHere,safety,ignite,refresh} from './burn.mjs'
 import {launchOption} from './flight.mjs'
 
@@ -99,6 +99,3 @@ export function groundActions(c,add,i){
   beasts(c,add,i)
   add('map','Read the wind chart',{group:'Table',hours:0},()=>legend(c))
 }
-
-
-

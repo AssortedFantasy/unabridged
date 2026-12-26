@@ -1,7 +1,7 @@
 // Optional Mount Tod crossover. A live crystal from the Ash Road unlocks
 // a long skating problem. No changes to crag flags or base fire propagation.
 import {letters,site,ground,directions,neighbor,around,unique,wingAt} from './table.mjs'
-import {pulse,safety,ash} from './burn.mjs'
+import {ash} from './burn.mjs'
 const path=x=>x.map(i=>letters[i]).join(' → ')
 const ice=(f,i)=>f.black.includes(i)||f.breaks.includes(i)||f.road?.includes(i)
 export function lineHint(f){
@@ -17,6 +17,9 @@ function gain(f,j){
 export function skate(c,add,i,step){
   const f=c.f,group='White road runners'
   if(!c.state.bag.cragRunner&&!f.iceRoot)return
+  if(c.state.bag.cragRime&&f.fire.some(Boolean)&&!f.freeze)add('holdFlame','Hold the fire in live frost',{group,hours:0,cost:{cragRime:1},hint:'For three watches fires neither spread nor die. Wind, herd and Wood still move. Flames still hurt.'},()=>{
+    f.freeze=3;c.log('One crystal on the tongue of each flame. The fire stays where it is, held in a thin cage of frost.')
+  })
   if(f.frostRun&&f.frostRun.at(-1)===i){
     const x=f.frostRun
     for(const j of around(i))if(!x.includes(j)){
@@ -69,4 +72,3 @@ export function cross(c,add){
     c.move('cragKennel');c.log('The long white trail doubles back like a dog circling its bed. Buttons is waiting at the far end.')
   })
 }
-

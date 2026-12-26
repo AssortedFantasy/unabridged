@@ -1,3 +1,4 @@
+import {flock,flockNote} from './crag/herd.mjs'
 // crag off high via cragHut. crag:first (summit), crag:home (round trip),
 // crag:gate / crag:well / crag:spring (water settlement), crag:school,
 // crag:kin, crag:spawn. cragPlumb, cragLace, cragBook, cragPearl.
@@ -127,7 +128,7 @@ const plack = {
   7:'WEEK, O., captain. Dented in the middle. You turn it over. “We voted three to none. Fed up of being given orders by men with all their toes. If found send back pay to the Horse. Look after my dog.”',
 }
 function reset(f) {
-  f.sled=null;f.dogTea=false;f.dogRations=false
+  f.doeRide=false;f.sled=null;f.dogTea=false;f.dogRations=false
   Object.assign(f,{energy:{you:5,sef:5,vel:5,pip:5},injury:[],path:[],fall:null,style:'free',lead:'you',top:false,mail:false})
 }
 function pack(f) {
@@ -530,7 +531,7 @@ export default {
       f.goal?'Broom Hut, Windward Steps. '+goals[f.goal][1]+' '+plan(f)+'.':
       f.council && !f.end?'Atop Mount Tod, decide the water rights. To share the water, help all three partners and bring two irons.':
       f.end && !c.done('crag:home')?'Return from Mount Tod on foot for the Tod braid.':''
-    return [task,dogNote(c),note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
+    return [task,dogNote(c),flockNote(c),note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
   },
   actions(c,add){
     if(dogActions(c,add))return
@@ -546,6 +547,7 @@ export default {
     if (!on(c)) return
     if (f.fall) rescue(c,add)
     else {
+      flock(c,add,level(c),pitches)
       ledge(c,add)
       climbs(c,add)
       bivouac(c,add)
@@ -572,5 +574,6 @@ export default {
     {name:'Map and secure the whole mountain',steps:tour,check:c=>c.has('cragPlumb')&&c.f.school&&c.f.posts===1},
   ],
 }
+
 
 

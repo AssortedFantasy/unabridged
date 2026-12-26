@@ -23,8 +23,6 @@ const gears={
   trace:['Soft trace','One frame point. Seven dog turns.'],
 }
 const labels=['Yole','Musk','Week']
-const names=['The medic','The sapper','The captain']
-const unique=(a,v)=>{if(!a.includes(v))a.push(v)}
 const hint=x=>routes[x].length+' poles. '+routes[x].time+' strokes. '+routes[x].lead
 const lower=f=>f.dogs
 export function dogScene(c){
@@ -178,6 +176,3 @@ export function dogActions(c,add){
   }
   return false
 }
-
-
-

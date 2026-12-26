@@ -1,5 +1,5 @@
-import {air,town,ground,site,above,letters,wingAt,settled,homeNames,people,unique,around,arrows,wind,circuit} from './table.mjs'
-import {map,pulse,safety} from './burn.mjs'
+import {air,ground,site,above,letters,wingAt,settled,homeNames,people,around,wind} from './table.mjs'
+import {map,pulse} from './burn.mjs'
 
 const wings=[
   {

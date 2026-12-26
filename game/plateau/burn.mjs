@@ -1,4 +1,4 @@
-import {letters,wind,above,arrows,neighbor,around,canBurn,life,row,marks,cold,highSight,wingAt,unique,paces,flightReady,homeNames,grass} from './table.mjs'
+import {letters,wind,above,arrows,neighbor,around,canBurn,life,row,marks,highSight,wingAt,unique,paces,flightReady,homeNames,grass} from './table.mjs'
 
 export function ignite(f,i){
   f.fire[i]=life(f.land[i])
@@ -10,6 +10,7 @@ export function ash(f,i){
   unique(f.flowers,i)
 }
 export function tide(f){
+  if(f.freeze>0)return f.fire.slice()
   const next=f.fire.map(n=>Math.max(n-1,0))
   for(const [i,n] of f.fire.entries())if(n){
     const j=neighbor(i,wind(f))
@@ -47,6 +48,7 @@ export function pulse(c){
     if(old[i]&&!next[i])ash(f,i)
     if(!old[i]&&next[i])f.drawn=f.drawn.filter(j=>j!==i)
   }
+  if(f.freeze>0)f.freeze--
   f.handFire=-1;herd(f)
   f.beat=(f.beat+1)%12
 }
@@ -63,7 +65,7 @@ export function map(c,at=-1){
   const gales=Array.from({length:highSight(c)?6:3},(_,n)=>arrows[wind(f,n)]).join(' ')
   const spread=tide(f).map((n,i)=>n&&!f.fire[i]?letters[i]:'').join('')
   const sky=flightReady(f)?'  Wood '+letters[above(f)]+' → '+letters[above(f,1)]+' → '+letters[above(f,2)]+'.':''
-  return grid+'\nWind now → later '+gales+'.'+(spread?' Next fire at '+spread+'.':'')+sky
+  return grid+'\nWind now → later '+gales+'.'+(f.freeze>0?' Fire held for '+f.freeze+' watches.':'')+(spread?' Next fire at '+spread+'.':'')+sky
 }
 export function animals(f){
   const where=f.antelope.map((i,n)=>paces[n]+' '+letters[i]+' ('+f.calves[n]+'/2)').join(' · ')
@@ -77,13 +79,13 @@ export function refresh(f){
   for(let i=0;i<12;i++){
     // A browsed burn brings cup firs. Other burnt stands return as grass.
     if(f.fire[i]||f.black.includes(i))f.land[i]=f.taste.includes(i)?1:4
-    
+
   }
   // Tin tends a nursery by the spring. There is always a way up.
   const nursery=[9,4,5,10,6,0,1,2,3,7,11].find(i=>!coldNext(f,i))
   if(nursery!=null&&f.land[nursery]===4)f.land[nursery]=0
   f.year++
-  f.fire.fill(0)
+  f.fire.fill(0);f.freeze=0
 
   f.black=[];f.breaks=[];f.taste=[];f.flowers=[];f.drawn=[];f.holds=[];f.watched=[]
   f.jug=2;f.salt=-1
@@ -94,6 +96,10 @@ export const wildlifeHere=(f,i)=>f.antelope.map((j,n)=>j===i?paces[n]:'').filter
 export function beasts(c,add,i){
   const f=c.f,group='Slate does'
   const found=wildlifeHere(f,i)
+  if(c.done('crag:whistle'))add('whistle','Whistle the seven notes',{group,hours:0,hint:'Guide every doe here for six watches without salt. Track the herd.'},()=>{
+    f.tracking=true;f.salt=i;f.saltTime=6
+    c.log('The grass bends uphill in three places. The does are coming to the call you learned on Mount Tod.')
+  })
   if(found.length||f.tracking||f.prong.some(x=>x[1]===i)){
     const fed=f.calves.reduce((a,b)=>a+b)
     add('herd',f.tracking?'Fold the tracking sheet':'Track the three does',{group,hours:0,hint:'Watch their diet and movements on the Table.'},()=>{
@@ -125,4 +131,3 @@ export function beasts(c,add,i){
     })
   }
 }
-

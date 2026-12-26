@@ -20,7 +20,6 @@ const rooms=[
 ]
 const dogNames=['Patch','Scissors','Captain']
 const dogs=[3,9,10]
-const places=[0,1,2,3,4,5,6,7,8,9,10,11]
 const idOf=i=>rooms[i][0]
 const scent=i=>rooms[i][1]
 const pinned=(x,i)=>x.open.includes(i)
@@ -77,7 +76,7 @@ export function noseActions(c,add){
     const wet=j===4||j===7&&!x.rope
     const name=saw(x,j)?idOf(j):'Follow '+scent(j)
     add('sniff'+j,name,{group:'Smell a way through',hours:0,disabled:block,hint:'1 air · '+scent(j)+(wet?' · Wash your coat and quench fire.':'')+(j===7&&!x.rope?' · Use the strap.':'')},()=>{
-      x.at=j;x.air--;x.echo='';addOnce(x.seen,j)
+      x.at=j;x.air--;addOnce(x.seen,j)
       if(wet){x.coat=[];if(x.mouth==='coal')x.mouth=''}
       if(j===7&&!x.rope){x.rope=true;x.mouth='';c.log('The hook goes over a brick. You scramble up onto the stranded bucket. The well is now a dry crossing.')}
       if(!x.air){
@@ -92,8 +91,12 @@ export function noseActions(c,add){
   })
   const supplies={0:'coal',2:'whistle',5:'strap',6:'fish'}
   const held=supplies[i]
-  if(held&&held!==x.mouth)add('jaw','Pick up the '+held,{group,hours:0,hint:'Leave anything else you are carrying.'},()=>{
+  if(held&&held!==x.mouth)add('jaw','Pick up the '+held,{group,hours:0,hint:held==='fish'?'Bait a tunnel through the drain or well.':'Leave anything else you are carrying.'},()=>{
     x.mouth=held;c.log('You close your good teeth round the '+held+'.')
+  })
+  if(x.mouth==='fish'&&[4,7].includes(i)&&!pinned(x,i))add('digDog','Bait a tunnel with the dried fish',{group,hours:0,hint:'Mice open a vent here. You can start from this room next time.'},()=>{
+    x.mouth='';addOnce(x.open,i);x.air=x.max
+    c.log('A needle nose appears below the floorboards. A second one follows through the first hole. In a minute there is a chimney of mice, nose to tail, all the way to daylight.')
   })
   if([5,6,8].includes(i)&&!pinned(x,i))add('bark','Bark through the roof',{group,hours:0,hint:'Open a permanent vent and take a full breath.'},()=>{
     addOnce(x.open,i);x.air=x.max;c.log('Two heavy boots come down hard on the roof. Then a hole, and air, and Yole laughing to hear you.')
@@ -135,3 +138,4 @@ export function stash(c,add,h){
     c.log('Buttons goes round the ledge three times, lies down and puts his chin on a flat stone. Underneath, two '+(h%2?'irons':'suppers')+' for the ledge cache.')
   })
 }
+

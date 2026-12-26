@@ -58,10 +58,19 @@ To keep both trades, help all three partners across at least two expeditions. Ta
 
 On the Honey Slide, coast, urge, turn right, brake, urge and coast. Follow the next four calls to rescue the patrol and the buried street. Meet all three veterans by the fire and turn in the nameplates under the patrol contract. Show Week the field book for a pension of two suppers per expedition at the Horse.
 
+### The yearlings
+
+After the Ash Road, start teaching the slate yearlings at the Horse. Climb ahead as far as you like. Call them up one ledge at a time, even if you took the sled yourself. Their position and strength persist through retreat and fresh expeditions. Get them to Slippery Acre and whistle there to guide the does on the Table.
+
+Glass spends one strength on ice, Coal one on rock. The other spends three on the same ground. Air and sled tracks cost two. Choose one to lead so the other recovers one strength. Calling both abreast spends one less each, minimum one, and takes no time. Sending down a packed supper refills both. With an empty pack you can gather lichens in five hours.
+
+For the quartz prize, avoid feed stops. On two sled crossings, alternate Glass and Coal as leaders for the six calls. Once they reach seven you can ride the herd from the Horse to Camp Kettle once per expedition, outside the race.
+
 ### Buttons’ country
 
-After the Long Fall, dream from the stove. Each move spends one air. Thin roofs and rescued dogs give vents that refill your air and new starting points. Waking leaves the vents and dogs safe, but empties your mouth and washes away smells.
+After the Long Fall, dream from the stove. Each move spends one air. Thin roofs and rescued dogs give vents that refill your air and new starting points. Carry dried fish from the smokehouse to open extra vents in the drain and well. Hang the strap from the post office to enter the well. Only the first trip into the well washes your coat. Waking leaves the vents and dogs safe, but empties your mouth and washes away smells.
 
 - Roll in smoke at the stove and take the coal. Follow honey to the hive and roll again. Follow wool and free Patch. Go through the smokehouse to the iron smell. Melt Scissors out with the coal. Avoid the wet drain.
 - Wake, dream from the stove and take the leather path. Roll and pick up the whistle at the boots, roll in ink at the post office, follow fern and then soap. Call Captain off duty.
 - After rescuing all three, follow salt from the barracks or the ice. Keeping the letter sealed opens a daily parcel of ink and bread at the patrol house. Opening it lets Buttons search once on each ledge 1–7 for two irons on odd ledges and two suppers on even ones. This choice is permanent.
+

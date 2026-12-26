@@ -1,4 +1,4 @@
-import {port,air,arrows,ports,letters,site,homeNames,wind,above,unique} from './table.mjs'
+import {air,arrows,ports,letters,site,wind,above} from './table.mjs'
 import {unmoor} from './flight.mjs'
 
 const finds=[

@@ -105,4 +105,3 @@ export function next(x,cmd){
   n.finish=!n.fail&&n.at===routes[n.line].length
   return {n,hint:(hits.length?hits.join(', ')+'. ':'')+(n.fail?'Lose the run.':n.finish?(n.missed?'Finish without the whole load.':'Finish.'):lanes[n.lane]+' at '+n.at+', speed '+n.speed+'.')}
 }
-

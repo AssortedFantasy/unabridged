@@ -28,7 +28,6 @@ export const ground=i=>'plateau'+letters[i]
 export const port=i=>'plateauPort'+arrows[i]
 export const gate='plateauSteps', air='plateauFlight', town='plateauTown'
 export const site=i=>letters[i]+' '+table[i][0]
-export const tree=i=>species[i]
 export const square=c=>c.at.startsWith('plateau')&&c.at.length===8?letters.indexOf(c.at[7]):-1
 export const haven=c=>c.at.startsWith('plateauPort')?arrows.indexOf(c.at[11]):-1
 export const wind=(f,n=0)=>arrows.indexOf(gusts[(f.beat+n)%gusts.length])
@@ -42,11 +41,7 @@ export const tall=(f,i)=>f.land[i]<4&&!f.black.includes(i)&&!f.fire[i]
 export const life=k=>k===4?1:k===2?3:2
 export function unique(a,x){if(!a.includes(x))a.push(x)}
 export const row=(a,sep='  ')=>[0,4,8].map(i=>a.slice(i,i+4).join(sep)).join(' / ')
-export const clouds=f=>f.land.map((k,i)=>f.fire[i]?letters[i]+'×'+f.fire[i]:'').filter(Boolean)
 export const inSky=(f,k)=>f.homes[k]===-2
-export const portsText=f=>f.visits.map(x=>ports[x]).join(', ')
-export const chartered=f=>!f.homes.includes(-1)
-export const over=f=>f.pos
 export const settled=f=>f.homes.filter(i=>i!==-1).length
 export const flightReady=f=>f.visits.length>0
 export const pilotBonus=c=>Math.min(2,Math.floor((c.rank('wild')+c.trait('sail'))/4))+(c.state.bag.kiteBone?1:0)
@@ -58,10 +53,10 @@ export const paces=['Lilt','Brief','Merry']
 export function init(){
   return {
     year:1,beat:0,land:table.map(x=>x[1]),black:[],breaks:[],fire:Array(12).fill(0),
-    jug:2,visited:[],visits:[],seen:[],rises:0,pos:8,kind:0,power:0,drawn:[],pods:[],edge:0,
+    jug:2,visited:[],visits:[],rises:0,pos:8,kind:0,power:0,drawn:[],edge:0,
     antelope:[4,10,11],calves:[0,0,0],flowers:[],taste:[],watched:[],prong:[],braids:[],
-    homes:Array(6).fill(-1),trim:0,ready:[],dinner:[],tales:[],feasts:[],deeds:[],holds:[],
-    studied:[],camera:[],messages:[],bands:[],dispatch:[],seed:[],prepped:[],
+    homes:Array(6).fill(-1),trim:0,dinner:[],holds:[],
+    studied:[],camera:[],messages:[],bands:[],dispatch:[],freeze:0,
   }
 }
 export const places={

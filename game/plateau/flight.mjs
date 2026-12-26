@@ -1,5 +1,5 @@
 import {air,gate,port,town,ground,site,arrows,directions,ports,species,letters,lift,above,wind,neighbor,around,canBurn,unique,pilotBonus,flightReady,inSky,wingAt} from './table.mjs'
-import {ignite,pulse,tide,map,legend,safety,heat} from './burn.mjs'
+import {ignite,pulse,tide,map,legend,heat} from './burn.mjs'
 
 export function leave(c){
   const f=c.f
@@ -7,7 +7,7 @@ export function leave(c){
     c.log('The netters catch the parcel on its own little parachute. No fee this time.')
     f.freight=null
   }
-  f.course=null;f.power=0;f.north=null;f.suit=null;f.hook=false;f.passenger=''
+  f.course=null;f.power=0;f.north=null;f.suit=null;
 }
 export function down(c,i,forced=false){
   const f=c.f
@@ -49,7 +49,7 @@ export function launchOption(c,add,i){
   add('launch',hangar?'Unfold the sawmill glider':f.fire[i]?'Ride the burning crown':'Light a '+species[k]+' and ride it up',{group:'Take wing',hint:power+' lift. '+(hangar?'The mill is safe.':'One watch of fire. Reach any edge and fly on to find a landing.')},()=>{
     if(!f.fire[i]&&!hangar)ignite(f,i)
     unique(f.drawn,i)
-    f.kind=kind;f.pos=i;f.power=power;f.rises++;f.pods=[];f.course=null
+    f.kind=kind;f.pos=i;f.power=power;f.rises++;f.course=null
     resetTricks(f)
     pulse(c);c.move(air)
     if(f.rises===1){
@@ -83,6 +83,7 @@ export function arrival(c,d,i){
       c.mark('harbour','Found a harbour for flying trees')
       c.log('The mooring clerk presses your ear to the bell rope. Overhead you can hear knives and forks. “The Wandering Wood. We set our dinner hour by it. Draw alongside over the letter on your chart and climb up. They’ve been asking about the woman at the ladder.”')
     }
+    if(f.visits.length===2)c.log('A child with a white flag is waving from the Bent Hectare. Take a tree over J to enter the crown races.')
     if(f.visits.length===4){
       c.mark('compass','Made all four harbours of the upper air')
       c.give('plateauSkein');c.log('Four pilots tie off their ends of a single rope. Under the pull it goes white as milk. You take a new coil of air flax.')
@@ -219,6 +220,3 @@ export function races(c,add){
     })
   })
 }
-
-
-
