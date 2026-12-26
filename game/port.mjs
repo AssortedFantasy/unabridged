@@ -188,7 +188,7 @@ function journal(c){
 }
 export default {
   id:'port',title:'The Long Quay',guide:{at:'coast',text:'Walk into Weighwater to find work and lodgings, learn Osi and Mard, or take ship for Tarsa.'},
-  needs:['path'],
+  needs:['path','tenement'],
   places:{...places,portSwan:{name:'The Lesser Swan',links:[],desc:'Five watches across the Strait. Bilge above five costs timber. A broken hull costs cargo, never passengers.'}},
   items:{...items,...badges,...wellItems},init:initial,scene,journal,tests:[...tests,...wellTests],
   actions(c,add){
@@ -236,6 +236,7 @@ export default {
     c.log('Your blue passage slips are safe. Book them again before you board.')
   }
 }
+
 
 
 

@@ -38,6 +38,8 @@ After a shift with both pans, take the sample to the Show Flat and bring the res
 
 Work aboard the Lesser Swan to cross the Strait or become a citizen in [Weighwater](port.md) for free passage for your guests. A Strait compass adds one stroke on the water.
 
+Light the drowned street beneath the Eight Doors in Weighwater to open a fourth set of flooded windows here. Once the night ferry runs, try **A rope in the clouds** in Weighwater for a direct route to Basket End. Serve a full supper or settle a guest here first. After each named ferry run, look for **Visitors from the night ferry** at your table. Host the visitors’ two extra needs to improve the ferry service even if their original trip went badly. Hosting all four parties gives every flat company.
+
 ## Spoilers
 
 Meet every need in one sitting to get Una’s deep ladle, an offhand tool with 1 Heart and 2 warmth. Form all fifteen friendships to unlock a third favour even at low Heart.

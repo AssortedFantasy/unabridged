@@ -1,5 +1,6 @@
 // Seats are addresses (front, yard) from bottom to top. All other indexes
 // identify people, so a favour, friendship or held errand moves with them.
+import {dinnerNeed} from './ferry.mjs'
 import {guestNeed,gifts} from './guests.mjs'
 import {works} from '../wright/local.mjs'
 export const home='tenementYard'
@@ -42,7 +43,7 @@ const weather=[
   ['The high windows have fogged over. A black rind forms on the last of the bread.','sun',[0,1,2,4]]
 ]
 export const forecast=f=>f.extra===null?'An ordinary supper.':weather[f.extra][0]+' Extra '+weather[f.extra][1]+' for '+weather[f.extra][2].map(name).join(', ')+'.'
-export const wants=(f,i)=>[...new Set([...people[i].slice(3),guestNeed(f,i),f.extra!==null&&weather[f.extra][2].includes(i)?weather[f.extra][1]:null].filter(Boolean))]
+export const wants=(f,i)=>[...new Set([...people[i].slice(3),guestNeed(f,i),...dinnerNeed(f,i),f.extra!==null&&weather[f.extra][2].includes(i)?weather[f.extra][1]:null].filter(Boolean))]
 export const shape=(c,i)=>{
   const f=c.f,s=addr(f,i),needs=wants(f,i),supply={}
   const put=(k,why)=>{if(k&&!supply[k])supply[k]=why}
@@ -209,4 +210,5 @@ export function pantry(c,add){
   })
   back(c,add)
 }
+
 

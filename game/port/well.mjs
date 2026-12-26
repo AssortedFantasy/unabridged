@@ -3,14 +3,15 @@
 // resettlement. Echo decisions persist at echo.nel, echo.pete, echo.sa.
 import {site,here,move,menu,friend,bond,stable,close} from './town.mjs'
 import {onsite,spot,cast} from './faces.mjs'
-import {diveInit,embark,diveRules,diving,diveView,chartView,kit,goods,finds} from './fathoms.mjs'
+import {diveInit,embark,diveRules,diving,diveView,chartView,kit,goods,finds,dname} from './fathoms.mjs'
+import {runInit,runScene,runPages} from './runs.mjs'
 import {opticsMenu,prismView,prism} from './light.mjs'
 export const wellItems={
  portBeam:{name:'Watch glass of the ninth door',desc:'Turn the three little reflectors until the blue mark reaches the brow.',slot:'head',tags:'glass tool',traits:{sight:2,lore:1,sail:1},value:26},
  portBreather:{name:'Diver’s lung',desc:'A curled brass tube that pulls a long breath out of the wettest air.',slot:'back',tags:'brass tool waterproof',traits:{vigor:8,haul:2,rain:3},value:36}
 }
 const opening='The handle of the well goes round by itself. When the bucket comes up there is a little dish of pears at the bottom. All perfectly dry. Sarra Nine takes one. “They send us fruit now and then. A lot of people in this yard think I’m making the whole thing up.”'
-export const wellInit=()=>({...diveInit(),diver:false,lenses:0,mirrors:Array(6).fill(0),skySeen:false,beacon:false,echo:{},callDay:{}})
+export const wellInit=()=>({...runInit(),...diveInit(),diver:false,lenses:0,mirrors:Array(6).fill(0),skySeen:false,beacon:false,echo:{},callDay:{}})
 const personal=[
  ['oar','nel','The name on the blade',
    'Nel Basket stands with his legs well apart and his hands on his hips while you explain. When he takes up the oar he rocks over on his back foot. “He used to stand me in his boots on the bottom boards while he worked. Tell him I still have his boots.”',
@@ -61,6 +62,8 @@ export function wellStreet(c,add){
     else menu(c,add,'deep','Go to the wellhead',wellNote(c)||'Dive, raise salvage or tend the lamps.')
   }
   if(!f.diver)return
+  if(f.skyway&&c.at==='portHouse'&&c.items.tenementLadle)add('sky','Ride the ferry to Basket End',{hint:'One hour to Twelve Towers.'},()=>{c.move('tenementYard');c.log('The rope rises into the night. Stars give way to windows.')})
+  if(f.lenses===3&&c.at==='portHouse')menu(c,add,'nightline','Run the night ferry','Take passengers between the wells. File four runs to decide the use of the street.')
   for(const s of personal){
     const k=s[1]
     if(!onsite(c,k))continue
@@ -105,9 +108,9 @@ const next=f=>!f.beacon?kit(f).length===3?'Set the lens bench.':'Gather the thre
 export function wellNote(c){
   const f=c.f
   if(!f.diver)return ''
-  return [f.inside?'Descent paused at '+dnameAt(f)+'.':'',f.lenses<3?'Eight Doors · '+next(f):'',...personal.filter(s=>onFile(f,s)).map(s=>'Take '+goods(s[0])+' to '+where(c,s[1])+'.')].filter(Boolean).join(' ')
+  return [f.lenses===3&&!f.grant?'Run the night ferry at the Eight Doors.':'',f.inside?'Descent paused at '+dnameAt(f)+'.':'',f.lenses<3?'Eight Doors · '+next(f):'',...personal.filter(s=>onFile(f,s)).map(s=>'Take '+goods(s[0])+' to '+where(c,s[1])+'.')].filter(Boolean).join(' ')
 }
-const dnameAt=f=>f.inside.at==='lip'?'the rope':f.inside.at
+const dnameAt=f=>dname(f.inside.at)
 export function wellScene(c,p){
   const f=c.f
   if(p==='deep')return 'Sarra’s well · '+f.sunk+' laden returns · '+f.raised.length+'/'+Object.keys(finds).length+' raised. '+next(f)+'\n\nPear lens in the orchard, clapper in the chapel, spring at the school. '+kit(f).length+'/3 here.'+(f.inside?'\n\n'+diveView(c):'')
@@ -117,14 +120,17 @@ export function wellScene(c,p){
   if(p==='gearwater')return 'Improvements stay at the well. The dealer only buys objects no one has claimed.\n\nRaised · '+(f.raised.map(goods).join(', ')||'nothing yet')+'.'
   if(p==='prism')return prismView(c)
   if(p.startsWith('echo'))return personal.find(s=>s[1]===p.slice(4))[3]
+  return runScene(c,p)
 }
 export function wellPages(c,add,p){
   if(p==='deep'){
+    if(c.f.lenses===3)menu(c,add,'nightline','Run the night ferry','Choose a passenger run for the ninth door.')
     embark(c,add);opticsMenu(c,add)
     menu(c,add,'deepchart','Read the divers’ chart','See the whole street and all its treasures.')
     menu(c,add,'deephelp','Learn to dive','Air, weight, tide and recovery.')
     menu(c,add,'gearwater','Outfit the dive and sell salvage','Fit permanent improvements or sell unclaimed goods.')
   }
+  runPages(c,add,p)
   if(p==='dive')diving(c,add)
   if(p==='deepchart'||p==='deephelp'){
     if(c.f.inside)menu(c,add,'dive','Return to the diver','Resume the descent.')
@@ -134,3 +140,5 @@ export function wellPages(c,add,p){
   if(p==='prism')prism(c,add)
   if(p.startsWith('echo'))decide(c,add,p)
 }
+
+

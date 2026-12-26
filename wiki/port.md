@@ -81,11 +81,21 @@ Take salvage, drop it back where you found it or pay air to move it to a lift ba
 
 Buy better equipment at the wellhead with money or materials. The pump adds four air. The winch carries one more weight and ignores one weight when travelling or filling lift bags. The spare bladder restores six air once per trip. Sell unclaimed finds to the dealer. Take personal effects to the people named in your journal, using the ordinary street menu when you find them.
 
+### The night service
+
+When the ferry starts running at the Eight Doors, you can plan its nights. Each group has a starting bell, destination, deadline and number of places. Boarding is free. The boat moves one edge per bell. A rush takes no time. Passengers get off automatically. Undo any order, including pickups and arrivals. The house clocks only charge four hours when you file a run.
+
+Return to the Eight Doors with at least one group delivered on time. Each such group earns one fare, district standing and 2 coin (3 under the night penny). The main request earns two extra fares. Bank up to 40 and buy improvements. **Common service** is repeatable. Each of the four named runs stands once you end it. You can cancel first to try again.
+
+The ring runs both ways through Eight Doors, Rope Kitchen, Far Berths, Four Benches, Song House and Saint Even’s. Use the free shortcuts from citizenship, the inshore ward and the union. The passage law gives a third seat. An oar companion gives a rush.
+
 ## Connections
 
 Your [past and trade](path.md) affect first impressions, work, passenger records and what you can discover at the rope works. Friends with hand, field or pen trades can help if your own experience lies elsewhere. The master’s ticket is for the Strait only. Surveying [the Pear Sea](sail.md) helps you work the Swan.
 
 Bring back a whole roof of three passengers at once in [Basket End](tenement.md) for two extra air. A window pilot’s hat in your bag ignores one weight in motion. The wage law or a successful walkout, Nel’s friendship at three, an oar companion or Sail 2, Wild 4 or the river guide calling all help with air. Naming the square or returning with goods four times ignores one weight too.
+
+Serve a full supper at Basket End or settle a passenger from its flooded windows to try **A rope in the clouds**. Turn this into a permanent route between the Eight Doors and Basket End by meeting its main request. Give the passengers from each named night run a full supper in Basket End to improve the service back here. Certain guests who settle in Weighwater give another seat or rush.
 
 At Saint Even’s Hospital or the Mothers’ House, attend two different services to make a promise. A lamp gives focus and spirit. A place at supper gives heart and speech. The blessing works outside the city for three days. Renew with oil or food, or ask to be released. Attend all four watches at each house to earn both keepsakes.
 
@@ -101,6 +111,12 @@ At Saint Even’s Hospital or the Mothers’ House, attend two different service
 6. Turn **C4 twice, B2, D3 and E4 once each, E2 twice and B5 once**. Send the light to open the night ferry.
 
 The tin lamp at the Night ferry goes to Petrel. Choose a watch light for a reserve bladder and oil or a hospital lamp for cordial. Take the scales at the theatre to Sarra Nine for lease extensions or house supper. See each person once a day for the new work. Recover every treasure for a diver’s lung.
+
+### Building the night route
+
+On the first common run, take the lamp girl to the berths. Pick up the clerk for the Song House and bring the market boys home via Saint Even’s. Buy the sidecar before meeting Olan. Pick up Arra on the way to the berths so grandfather and child arrive together. The printers’ pipe helps deliver the bell on the next run.
+
+After all four named runs choose a daily job. The public boat supplies tide bread, a sheet, Trades standing and 4 coin. Cargo pays 6 coin plus one per group delivered on time in those four runs. Care provides two suppers, two cordials and two days of rent or 7 coin if you own. For care you must have met two requests, opened the inshore ward or given Petrel’s lamp to the hospital.
 
 ### Ia and Nia Len
 
