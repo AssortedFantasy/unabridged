@@ -433,10 +433,8 @@ export default {
   journal(c){
     const f=c.f
     if(f.duel) return 'Facing '+circuit[f.duel.id].name+' on the six boards.'
-    if(f.locks.run)return 'Four locks beyond the backwater boathouse · '+(f.locks.run.log.length-1)+' openings.'
-    const channel=backwater.note(c)
-    if(channel)return channel
-    if(ferry.note(f.ferry)) return ferry.note(f.ferry)
+    const active=[ferry.note(f.ferry),backwater.note(c),f.locks.run?'Four locks beyond the backwater boathouse · '+(f.locks.run.log.length-1)+' openings.':''].filter(Boolean)
+    if(active.length)return active.join(' ')
     if(f.champion) return 'Six Boards champion. '+(!f.office?'Decide who keeps the bridge.':!f.shadow?'Something moves under the bridge.':f.shadow==='free'?'Your shadow travels freely.':'Your shadow bears the bridge.')
     if(wins(f)) return 'Six Boards · '+wins(f)+' rivals defeated. '+(wins(f)>=3?'Enter the Cup off the green.':'Beat three to enter the Cup.')
   },
