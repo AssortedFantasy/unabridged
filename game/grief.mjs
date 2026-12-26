@@ -12,6 +12,7 @@ import {company,after,loft,loftScene,known} from './grief/home.mjs'
 import {workshop,workScene,sell} from './grief/yard.mjs'
 import {abroad,list} from './grief/visits.mjs'
 import tests from './grief/tests.mjs'
+import {hub,landing,tackle,lines,lineNote,lineScene} from './grief/lines.mjs'
 import {personal,paid} from './grief/tod.mjs'
 const sections={
   table:'Talk at the table',shift:'Plan family afternoons',pay:'Put in money or supplies',company:'Ask the neighbours',trip:'Read the messages',help:'How the household works'
@@ -57,10 +58,11 @@ function rooms(c,add) {
   }
 }
 export default {
-  id:'grief',title:'The Table at Penny Stairs',places,items,init:fresh,tests,needs:['path','hall'],
+  id:'grief',title:'The Table at Penny Stairs',places:{...places,[hub]:landing},items:{...items,...tackle},init:fresh,tests,needs:['path','hall','bonfire'],
   guide:{at:'quay',text:'A girl on Penny Stairs needs help bringing a board inside. Follow a bereaved family through the next two years.'},
   scene(c) {
     const {at,f}=c
+    if(at===hub)return lineScene(c)
     if(at===door)return !f.started?'A girl of sixteen or seventeen with a dirty streak down her cheek is calling from the landing. She lets half a dozen strong men go by and picks you.':(f.finished?'Even with the door standing open you have got into the habit of knocking.':f.ch===0?'They’ve put the chain up across the front for privacy. Go in at the side to the kitchen.':'Here you can arrange lodgings. The kitchen is behind the green door. The yard and the room under the eaves are through it.')
     if(at===house)return kitchen(c)
     if(at===shop)return workScene(c)
@@ -68,6 +70,7 @@ export default {
   },
   actions(c,add) {
     const {at,f}=c
+    if(at===hub||at===door)lines(c,add)
     if(at===door)stairs(c,add)
     else if(at===house)rooms(c,add)
     else if(at===shop)workshop(c,add)
@@ -85,6 +88,8 @@ export default {
     const q=list(c)
     const note=f.finished?(f.supper?'Visit the family at Penny Stairs for '+(f.table==='kitchen'?'supper.':'a night’s lodgings.'):'Bring a loaf for the first supper after the two years.'):
       (phase(f)+' · '+(f.ready?'Close the week in the Pikes’ kitchen.':'Talk at the table at Penny Stairs, off Orr Ferry.')+' '+(bill(c).missing?'Short '+bill(c).missing+'.':'Costs covered.'))
-    return note+(q?' '+q:'')
+    return note+lineNote(f)+(q?' '+q:'')
   }
 }
+
+

@@ -23,7 +23,7 @@ Figures take no time. You can lift the skirt to leave, even during a race, and p
 
 A **Stoke bell** packed and worn from [Nail Row](fire.md) can send sound straight to your teeth. A home-made bell on a bit does the same. You can visit Su’s forge with the mare to get special ore. Her rope cradle helps with carrying and sailing, and the wet sheet helps against heat.
 
-You can take a piece of Hartwood to [Penny Stairs](grief.md) with a long enough horse. Weaving with the family stretches the skirt another road and helps you read the cloth at the bottom of the Well.
+You can take a piece of Hartwood to [Penny Stairs](grief.md) with a long enough horse. Weaving with the family stretches the skirt another road and helps you read the cloth at the bottom of the Well. Once the mare has spoken, send her through the drying ground there. The resulting shortcut links the lines and the stile, and Mara’s wheel can turn the whole village a quarter turn in one figure, even in a race.
 
 ## Spoilers
 

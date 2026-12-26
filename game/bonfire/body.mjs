@@ -70,3 +70,19 @@ export function move(c,add,advance,preview=()=>''){
     })
   }
 }
+
+// The clothesline carrier turns the entire square. It preserves adjacency,
+// length and the Pyre at the centre. Each turn costs one race figure.
+export function turnVillage(c,add,after){
+  if(!c.done('grief:canopy'))return
+  const f=c.f
+  for(const [id,label,map] of [['sun','Turn the village clockwise','258147036'],['shade','Turn the village back','630741852']]){
+    const p=f.path,q=[...p].map(i=>map[i]).join('')
+    add(id,label,{hours:0,group:'Mara’s wheel',hint:line(q)+' · '+tastes[q.at(-1)]},()=>{
+      f.path=q
+      cancel(f)
+      c.log('A wheel creaks somewhere infinitely far away. Sedge turns on its heel. For a second all our feet are off the earth.')
+      after(c,id,p)
+    })
+  }
+}

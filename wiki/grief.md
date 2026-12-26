@@ -44,7 +44,33 @@ You can ask for one-time help from friends in [Hare’s End](hall.md), [The Fift
 
 After the wake you can take the room under the eaves for four pennies added to the house purse. Sleep there for full health in five hours and a hot roll once a day. A visiting friend can earn rent from a night worker instead, then move in for free later. The room holds the family book and projects with Nell and Tod.
 
+## The lines at Penny Stairs
+
+After settling the wake, step back outside and **Work the lines with Mara**. Make a harness on her chair loom and carry parcels between six windows. You can leave at any point and return without losing your place. Only lowering the baskets pays. The pennies go to the household during the nine weeks and to you afterwards.
+
+Each cloth takes four rows, two threads raised per row. You can take Mara’s plain pattern for two extra pulls or invent one. Cut and fit it when done. You can refit any of the last five different patterns between runs.
+
+| Pattern | Effect |
+|---|---|
+| Ten or more threads change height across the three joins | Two extra pulls for full pay |
+| Three or more rows use paired neighbours, including the outer pair | Covers against dye |
+| Exactly two threads change at each join | Exchange Wash and May directly |
+
+Each wheel turns four windows together. Back turns the opposite way. On windy runs, Wash and May also exchange baskets after every even pull. Only the first parcel needs to avoid wet dye. Watch where it ends each pull. Bring **all** the parcels to their windows at once before you lower them. If you take too long or splash the dye, you lose two bonus pennies. You can undo up to eight pulls, wind back to the start, or put the job down to change the cloth. Ask Mara for the next pull at any time.
+
+A table by the yard window adds a pull. A working boat, the old paperweight from Bess or a rope cradle from [Sedge](bonfire.md) can check the wind before the first pull of most windy runs. After hearing about the seven minutes, fill the shifts in pairs. Give each person a whole shift to cross from one bank to the other. Check all offers before promising a job. Your friendships and household choices affect who's free.
+
+Weaving extends the mare’s reach by one road and helps with the story in the Well at Sedge. Once the mare can talk, she can turn the four outside corners on the lines. Try **A horse in the drying ground** for travel and new dance figures.
+
 ## Spoilers
+
+### A whole day together
+
+For a covered cloth with a middle exchange, weave first pair, middle pair, last pair, outer pair. For the handle, turn left back then right clockwise. Next take the wash and the eggs in either order, then deliver the wages. Tib’s waxed sleeve protects parcels while worn.
+
+Assign the six Sunday shifts in order to May, Bess, May, yourself, Tib and Bess. Post the names and send up the good shoes. Sitting down earns an extra family afternoon every week. Walking home earns two meals instead. Collect these on the lines. After two years they become three pennies or two rolls once a day. Return to deliver the second set of sheets in a wind too strong to check.
+
+Cover eight shifts once a day for six pennies. Use four people to win a lamp. With the boat hands from an open wake and the tub handles from the wash vote, try May, Bess, May, a boat hand, yourself, Bess, yourself, a boat hand.
 
 ### Staying ahead of costs
 

@@ -4,7 +4,7 @@
 // :lastwild / :lasthome / :lastroad record the final memory. See day.mjs
 // for road pairs including Su and Penny Stairs. No deadlines or forced travel.
 import {items} from './bonfire/items.mjs'
-import {body,move} from './bonfire/body.mjs'
+import {body,move,turnVillage} from './bonfire/body.mjs'
 import {powers,parts,made,dress,caller,directions,kitchen,offer,preview} from './bonfire/stalls.mjs'
 import {judge,races,raceScene,chalkScene} from './bonfire/races.mjs'
 import {deep,deepScene} from './bonfire/deep.mjs'
@@ -46,6 +46,7 @@ function under(c,add){
   if(!races(c,add)){
     if(!f.race)caller(c,add)
     move(c,add,judge,f.race?undefined:preview)
+    turnVillage(c,add,judge)
   }
   lift(c,add)
 }
@@ -77,6 +78,9 @@ function outside(c,add){
     })
     funeral(c,add)
   }
+  if(c.done('grief:canopy')&&c.items.griefWheel)add('skyDoor','Turn the wheel to Penny Stairs',{group:'Travel',hint:'A shortcut through the cloth. Clears the trail.'},()=>{
+    c.move('griefLines');c.log('The mouth of the well tilts as the village turns. You land on the right side of the door at Penny Stairs.')
+  })
   kitchen(c,add)
   if(f.goose==='below')add('draw','Lower a jug for Goose',{hours:2,hint:'Gain a bar of iron.'},()=>{
     c.give('iron');c.log('The iron comes up red and cools in the morning air. A new book goes down along with the empty jug.')
@@ -118,3 +122,4 @@ export default {
     return text
   }
 }
+

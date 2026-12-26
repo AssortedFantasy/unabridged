@@ -18,7 +18,18 @@ const brothers=[jill,start.slice(start.indexOf('@grSteps')),'turn @grSteps @quay
 const whole=[start,'pagepay storefoodbread storefoodbread pagetable',paid,'@grSteps lodge @grTable',boat,'sell',paid,
  home,'homeWork @grYard',makePath,'wear:grRule @grTable',paid,
  school,'river',paid,both,'names',paid,year,'riverDay',paid,date,'space',paid,book,'cuts',paid,last,'old',paid]
+const harness='@grSteps net loom pick1 pick2 pick3 pick4 cutNet runlatch pullleftBack pullright lower'
+const sunday=[harness,'runblue pullleft pullswap pullrightBack lower replyLine0 runbreakfast pullleft pullright lower runwage pullleftBack pullright lower',
+  'runwork pullleft pullrightBack pullleft pullright pullleftBack pullrightBack lower replyLine1 relief covermay coverbess covermay coverself covertib coverbess signRoster',
+  'rundate pullleft pullleftBack pullleft pullleft pullright pullright lower replyLine0']
 export default [
+ {name:'A horse on two wheels',steps:plan(start,harness,
+   'offLine @quay @market @green @woods @fell @red @bonfireYard bonfire:dance bonfire:taste bonfire:step5 bonfire:gather bonfire:step4 bonfire:taste bonfire:step3 bonfire:grow6 bonfire:wheel bonfire:taste',
+   'bonfire:lift bonfire:out @red @fell @woods @green @market @quay @grSteps bonfire:daypenny bonfire:answer0 net runmare pullright pullswap pullblack pullrightBack lower sedge bonfire:dance bonfire:sun bonfire:lift bonfire:skyDoor'),
+   check:c=>c.done('grief:canopy')&&c.at==='griefLines'&&c.state.flags.bonfire.path==='410'&&c.has('grRoll',3)},
+ {name:'Rig and take apart a pulley',steps:plan(start,'@grSteps net loom plainNet runlatch mapNet pullright undoNet pullleftBack offLine net pullright lower offLine @grTable turn',boat,'sell @grSteps net runboat pullleft pullleft pullrightBack pullleft pullleftBack lower runbreakfast brakeNet mapNet pullleft resetNet cancelNet'),check:c=>c.done('grief:weave')&&c.done('grief:line')&&!c.f.net.run},
+ {name:'A whole Sunday',steps:plan(start,sunday,'corner runstrike pullswap pullright pullright pullleft lower lateLine covermay coverbess covermay covercrew coverself coverbess coverself covercrew signRoster'),check:c=>c.done('grief:lantern')&&c.done('grief:six')&&c.f.week.used===-1&&c.has('griefPeg')},
+ {name:'The second bed',steps:plan(whole,sunday,'runreturn pullleft pullrightBack pullrightBack lower corner'),check:c=>c.done('grief:slippers')&&c.has('griefShoes')},
  {name:'Two sets of boots',steps:plan(brothers,'watchBoard @grSteps @grTable @grLoft firstBook'),check:c=>c.f.jill&&c.f.boots&&c.done('grief:reader')&&c.done('grief:board')&&!c.f.todo.includes('board')},
  {name:'The youngest hand',steps:plan(brothers,'wallBoard @grSteps @grTable turn'),check:c=>c.f.boy==='board'&&c.f.wallBoard&&c.f.ch===8},
  {name:'Pass the bowl',steps:plan(neighbour,'twoPots pagetable turn'),check:c=>c.f.exchange==='pot'&&c.f.week.food===1},
@@ -31,3 +42,5 @@ export default [
  {name:'Stools',steps:plan(start,'@grYard porter tally stock plangrStool mark3 rub mark5 mark3 mark5 mark3 mark4 mark4 cut @grTable @grSteps @quay @market delivergrStool delivergrStool'),check:c=>c.f.delivered&&!c.has('grStool')},
  {name:'The book',steps:plan(whole,'@grSteps @quay @market @green primer @market @quay @grSteps @grTable @grLoft firstBook wear:grRead inventory'),check:c=>c.done('grief:reader')&&c.wears('grRead')},
 ]
+
+
