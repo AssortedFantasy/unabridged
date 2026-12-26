@@ -1,5 +1,6 @@
 // Seats are addresses (front, yard) from bottom to top. All other indexes
 // identify people, so a favour, friendship or held errand moves with them.
+import {guestNeed,gifts} from './guests.mjs'
 import {works} from '../wright/local.mjs'
 export const home='tenementYard'
 export const people=[
@@ -36,12 +37,12 @@ const weather=[
   ['The cheap seats come out of the opera house. Two hundred people need somewhere to dance.','trade',[1,2,3,5]],
   ['A cold year in the vineyards. The new arrivals need a square meal before anything else.','meals',[0,1,3,5]],
   ['It is the first week of auditions. The rejected drummers return to the streets to practise.','quiet',[2,3,4,5]],
-  ['A little boy has gone missing on the water stairs. Every door needs a second pair of eyes.','company',[2,3,5]],
+  ['The porters are teaching the little ones to swim. Each child must be watched by two pairs of eyes.','company',[2,3,5]],
   ['A royal engineer has lifted four steps out of every flight to see how they work.','lift',[0,1,3,4]],
   ['The high windows have fogged over. A black rind forms on the last of the bread.','sun',[0,1,2,4]]
 ]
 export const forecast=f=>f.extra===null?'An ordinary supper.':weather[f.extra][0]+' Extra '+weather[f.extra][1]+' for '+weather[f.extra][2].map(name).join(', ')+'.'
-export const wants=(f,i)=>people[i].slice(3).concat(f.extra!==null&&weather[f.extra][2].includes(i)?[weather[f.extra][1]]:[])
+export const wants=(f,i)=>[...new Set([...people[i].slice(3),guestNeed(f,i),f.extra!==null&&weather[f.extra][2].includes(i)?weather[f.extra][1]:null].filter(Boolean))]
 export const shape=(c,i)=>{
   const f=c.f,s=addr(f,i),needs=wants(f,i),supply={}
   const put=(k,why)=>{if(k&&!supply[k])supply[k]=why}
@@ -53,7 +54,7 @@ export const shape=(c,i)=>{
   // Personal outcomes can transform the local economy.
   for(const j of [i,...reach(f,i)]){
     if(j!==i)put(gift(j),name(j))
-    if(f.boon[j])put(f.boon[j],name(j))
+    if(f.boon[j])put(f.boon[j],name(j));for(const k of gifts(f,j))put(k,name(j))
   }
   for(const x of f.help)if(x.i===i)put(x.k,'you')
   put(f.guest,'supper')
@@ -69,13 +70,13 @@ export const line=(c,i)=>{
 }
 export const detail=(c,i)=>{
   const {s,needs,supply}=shape(c,i)
-  return name(i)+' · '+people[i][1]+' · '+room(s)+' · strength '+c.f.rest[i]+'/3. '+(c.f.rest[i]?'Gives '+[gift(i),c.f.boon[i]].filter(Boolean).join(' and ')+'.':'Door shut. Help to reopen it.')+'\n'+
+  return name(i)+' · '+people[i][1]+' · '+room(s)+' · strength '+c.f.rest[i]+'/3. '+(c.f.rest[i]?'Gives '+[gift(i),c.f.boon[i],...gifts(c.f,i)].filter(Boolean).join(' and ')+'.':'Door shut. Help to reopen it.')+'\n'+
     needs.map(k=>k+' — '+(supply[k]||'missing')).join(' · ')+'.\n'+
     'Flat has '+base(s).concat(c.f.fittings[s]||[]).join(', ')+'. Across the landing with '+name(mate(c.f,i))+'. Friends anywhere — '+(links(c.f,i).map(name).join(', ')||'none yet')+'.'
 }
 export const summary=c=>{
   const f=c.f,ready=score(c).filter(x=>!x.miss.length).length
-  return 'Supper '+(f.week+1)+' · tin '+f.tin+'/30 (+'+Math.min(ready,30-f.tin)+') · favours left '+(favours(c)-f.help.length)+(f.guest?' · all have '+f.guest:'')+'. '+forecast(f)
+  return 'Supper '+(f.week+1)+' · tin '+f.tin+'/30 (+'+Math.min(ready,30-f.tin)+') · favours left '+(Math.max(0,favours(c)-f.help.length))+(f.guest?' · all have '+f.guest:'')+'. '+forecast(f)
 }
 export const board=c=>summary(c)+'\n'+c.f.order.map(i=>line(c,i)).join('\n')
 export const favours=c=>2+Number(c.job==='house'||c.rank('heart')>=5||c.f.extraHand)
@@ -208,3 +209,4 @@ export function pantry(c,add){
   })
   back(c,add)
 }
+

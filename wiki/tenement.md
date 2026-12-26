@@ -22,11 +22,21 @@ Stay for the washing up after serving supper. Landing mates with at most one unm
 - Call Rook’s dances. Each starts from the current flat order. Shop comes first, front on the left. See where a move leads before calling it. Undo freely. If you change flats the starting order changes too.
 - Carry Len’s pigeons to a course, release them there and check the home perch a few hours later. Score the bird’s three skills as listed, counting repeats. Reach 7 to win. Corn adds one, Eska and Len’s friendship adds one and Wild 4 or sight 3 adds one. There’s no penalty for taking the long way home.
 
+### The upper windows
+
+After three suppers, **Catch the rain falling up**. Take out a boat with two open doors from one landing. Full places and friendship add strokes. Read the pilot’s notes to compare crews. The boat starts at X, on A3. The black dot marks your position.
+
+Move one square per stroke. If you finish on an arrow it pushes you one more square unless you brake for an extra stroke. Arrows turn after every pull. Rough water and being pushed against walls cost a dry board. You can still float at zero boards. Pick up passengers automatically until full. Keepsakes take no seats. You can undo any pull, reset a trip or leave the whole operation for later.
+
+Return to X to bring passengers inside. Each person needs a home. Try a place at an open seat. This adds a need until their host has a full supper. Then the match is permanent and the household gains an extra gift. You can also buy permanent passage away. Guests wait safely as long as necessary. Check back afterwards for a parcel.
+
 ## Connections
 
 Bring a furnishing from the [Draper’s Yard](cloth.md) to copy it for 2 tin. The fitting provides both quiet and company. You keep the original. [Open Bench](wright.md) pumps, lifts, gardens and shelters at Basket End give water, lift, meals and quiet respectively. Grade one reaches Shop, two adds Bridge and three covers all six.
 
 After a shift with both pans, take the sample to the Show Flat and bring the result back to Tess. This gives sun permanently to every flat.
+
+Work aboard the Lesser Swan to cross the Strait or become a citizen in [Weighwater](port.md) for free passage for your guests. A Strait compass adds one stroke on the water.
 
 ## Spoilers
 
@@ -41,3 +51,9 @@ In the starting house, swap Rook and Dar. Give Tess water and Len sun as favours
 - Set heat to **1 2 3 2 1**. Book the onion broth, tea eggs, cambric gloves and blue aprons. Sign two separate businesses for 3 tin per working pan, trade and lift. With Una and Tess friends you can choose the longer eight-beat shift, quiet and meals instead.
 - Without moving anyone, call Front up and Yard up twice (three calls total). For the second dance alternate Doorstep turn and Yard up twice each. For the third call Round the rail, Front up, Scissors, Yard up. After graduation teach a new dance for extra partners at the washing up. Keep a set for the Free City of Lorn. The band starts with Bridge, Loft and Shop in order. Matching friends pays extra.
 - Try Jack at the Lettered Coast and Doctor in the Ninth Borough. Win two different courses for the braided pigeon ring, sun and training. Win all six for 25 coin and water at every door.
+
+### The water road
+
+Pair Dar with Una for three seats and enough strokes to take all three people and the keepsake at once on the slates. Go north twice, east four times, south four times, west three times and north twice. On the upper docks pair Rook with Tess for long pulls over rough water and extra dry boards.
+
+The first three keepsakes earn a window pilot’s hat. Once the first nine guests have homes, read the builder’s name. If any guests stayed, give the house a quay to borrow one of their gifts as a supper treat. If any went away you can put the house under sail to work a road for 4 tin and one coin per guest sent away each supper. Either choice earns the little bell of Basket End.
