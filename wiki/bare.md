@@ -75,6 +75,8 @@ Selling your account pays seven pennies. You can also give up your original heir
 
 The rota pays three extra pennies at represented gates. Unrepresented gates pay one, dismissed workers get nothing. Rent Ness’s room on the first night and keep 3d in hand at the vote for a housing alternative. That protects everyone’s names and gives early access to the beds. The private contract pays twelve immediately and five extra per shift at every gate, falling to two as you restore places. Taking it gets workers dismissed at all four gates. Without a majority you can also start another week or end the dispute with just the bench.
 
+If Perrin reads the names in the dark, you can fold the reverse of the roll once at the vote. Hide one exposed list from dismissal, or fill a partly signed, unprotected gate with dead workers. That puts living workers at risk and brings an extra local good on Perrin’s buried shifts there after settlement. Taking the private contract still dismisses everyone. A new week loses the roll.
+
 1. **Three beds**. Place Seth in Yard, Nor in Window and Amos in Attic. Then Rye in Attic, Kit in Yard and Moll in Window.
 2. **The air trial**. Lead the hose down at Ledging. Refill at the Face on every pass. Lift one weight per trip and pump a fresh bag at the Mouth before the second.
 3. **Practice on the steps**. Hook oakum, run to the pier, hook flax, run to the wall and hook coal.

@@ -55,7 +55,7 @@ Any three of five companies can witness the signing. Visit the rescued people af
 
 ### The last ride
 
-Let Jude and Alis meet free, then land the Queen free at zero. The Queen’s final badge sets the law. Repeat to earn other laws and restore any previously earned one at the ford.
+Let Jude and Alis meet free, then land the Queen free at zero. Freeing her in the first ride gives you a clue, but only the hearing sets the law. Preview a swap with the Queen to see what each badge would do. Repeat to earn other laws and restore any previously earned one at the ford.
 
 - Milk raises capacity to 10. Key lets the Stag use any visited crossing.
 - Briar makes Hound saves cost 2. Veil makes all skills at least 4 while the Cat spell lasts.

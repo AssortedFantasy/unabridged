@@ -172,7 +172,7 @@ function prank(c,add) {
   }
   const i=Number(f.focus),room=where(c,i),other=f.partner>=0&&(f.partner<2)!==(f.house==='Dry')&&f.partner!==i&&f.bond[f.partner]>=2
   const h=c.time<6||c.time>=22?(30-c.time)%24:4-(c.time-6)%4
-  add('shift','Wait for the next shift',{hours:h,group:'Lookout'},()=>c.log('There’s a little lull between one set of footsteps and the next.'))
+  add('shift','Wait for the next shift',{hours:h,scheduled:true,group:'Lookout'},()=>c.log('There’s a little lull between one set of footsteps and the next.'))
   if(!f.decoy)add('decoy','Stuff a dummy prefect',{cost:{cloth:1},hours:1,group:'Lookout',hint:'Cover for any room this term.'},()=>{
     f.decoy=true;c.log('It has an unfortunate likeness to the real thing.')
   })

@@ -1,5 +1,6 @@
 import {species,order} from './cases.mjs'
 import {gloss} from './kin.mjs'
+import {unstake} from './loose.mjs'
 const book='curseBook'
 const samples=['bread','wood','salt','ore','fish','oil','herb','cloth','iron','ink','rope']
 const delta=(c,prev,id)=>c.count(id)-(prev.bag[id]||0)
@@ -9,7 +10,7 @@ const conditions={
   gain:['earn a coin','Finish with more coin.',(c,a,p)=>delta(c,p,'coin')>0],
   pay:['pay a coin','Finish with less coin.',(c,a,p)=>delta(c,p,'coin')<0],
   rest:['rest','Use Rest.',(c,a)=>a.id==='rest'],
-  blood:['bleed','Lose health, including in battle.',(c,a,p)=>c.hp<p.hp],
+  blood:['bleed','Take damage, including in battle.',(c,a,p)=>c.injury(p)>0],
   learn:['learn','Earn experience in any skill.',(c,a,p)=>skills.some(k=>c.state.xp[k]>p.xp[k])],
   stock:['lay in supplies','Gain bread, wood, salt, ore, fish, oil, herb, cloth, iron, ink or rope.',(c,a,p)=>samples.some(k=>delta(c,p,k)>0)],
   dark:['cross midnight','Step into a new day.',(c,a,p)=>Math.floor(p.hour/24)<Math.floor(c.hour/24)],
@@ -27,7 +28,7 @@ export const gifts={
   eel:{traits:{heart:1,sail:2},prize:'Heal 6 per tooth and land two fish.',win(c,n){
     c.give('fish',2);c.heal(n*6);c.log('The Eel lies cold against the sore places. In its mouth are two fish.')
   }},
-  goat:{traits:{craft:1,haul:2},prize:'The Goat deposits 1, 4 or 9 coin.',win(c,n){
+  goat:{traits:{craft:1,haul:2},prize:'The Goat squares the number of teeth and pays that many coin.',win(c,n){
     c.give('coin',n*n);c.log('The Goat stamps. '+n*n+' coin ring on the stones.')
   }},
   bell:{traits:{lore:1,guard:1},prize:'Keep +2 Spirit and +2 Focus for 8 hours per tooth, even with the book off.',win(c,n){
@@ -46,7 +47,8 @@ const active=c=>c.f.twins==='veil'&&c.f.vow&&c.wears('curseFace')?{kind:c.f.vow.
 export function line(c){
   const f=c.f,q=active(c)
   if(!q)return ''
-  return phrase(q)+' '+f.power+'/3 teeth'+(c.wears(book)?'.':' · asleep until you wear the red book.')+(f.paid===c.day?c.wears('curseShoe')&&f.extra!==c.day?' Second gift available.':' Gift spent today.':'')+gloss(f)
+  const power=f.broken?'Torn.':f.power===4?'Four teeth. Release returns the relic. A bite loses it.':f.power+'/3 teeth.'
+  return phrase(q)+' '+power+(c.wears(book)?'':' Asleep until you wear the red book.')+(f.paid===c.day?c.wears('curseShoe')&&f.extra!==c.day?' Second gift available.':' Gift spent today.':'')+gloss(f)
 }
 export function library(c){
   const f=c.f,q=f.draft
@@ -55,7 +57,7 @@ export function library(c){
     if(!q.when)return 'Each time you do this the '+species[q.kind].name+' bites deeper. Even the first tooth gives '+strength(gifts[q.kind].traits)+'. At the fourth it breaks loose.'
     return 'When I '+conditions[q.when][0]+', let the '+species[q.kind].name+' bite me until I …\n\nThis event ends the spell’s power, gives its gift if due and resets it for the next bite. It wins ties with the opening word. Writing a line erases any stored teeth.'
   }
-  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+(f.twins==='fell'&&!f.loosen?' Your sister catches the fourth tooth.':' The fourth tooth snaps the spell. Mend it here or hunt the fugitive for its relic.')
+  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+(f.power===4?' Erasing or replacing the line returns your relic without a gift.':f.twins==='fell'&&!f.loosen?' Your sister catches the fourth tooth.':' The fourth tooth snaps the spell. Mend it here or follow the fugitive.')
   return 'The book opens on its own. A figure with your mouth and a dog’s body is chasing its tail among the capitals. Write a sentence and wear the book on your back to wake it. Remove it at any time to pause the curse.'
 }
 export function write(c,add){
@@ -76,6 +78,7 @@ export function write(c,add){
       f.draft={};c.log('You prick your finger with the pen.')
     })
     if(f.vow)add('erase','Wash out the line',{...zero,hint:'Cancel all stored teeth and effects of the line.'},()=>{
+      unstake(c)
       f.vow=null;f.power=0;f.copy='';f.mate='';c.log('In a bath of cold milk the words dissolve.')
     })
     if(!c.has(book))add('bind','Rebind the red book',{cost:{cloth:1}},()=>{c.give(book);c.log('The old words come crawling back on their knees.')})
@@ -95,6 +98,7 @@ export function write(c,add){
       add((start?'when':'until')+k,(start?'When I ':'Until I ')+name,{hours:0,group:start?'Take a tooth':'Write and seal',hint},()=>{
         if(start){q.when=k;c.log('“When I '+name+' …” The page puckers.')}
         else {
+          unstake(c)
           f.vow={...q,until:k};f.draft=null;f.power=0;f.copy='';f.mate=''
           c.log(phrase(f.vow)+' Wear the red book to make it true. One gift per day across all lines. Take the book off to freeze the line.')
           c.mark('word','Set a curse on your own head')
@@ -120,6 +124,7 @@ export function after(c,a,p){
   const g=gifts[q.kind],who=species[q.kind].name
   const rescue=q.kind==='dog'&&c.hp===0&&f.power>=2
   if(rescue){
+    unstake(c)
     c.heal(f.power*4);f.power=0;f.copy=''
     c.mark('nine','The Dog took your place')
     c.log('A long whine. Out at the edge of the light a dog rolls over in the snow. You come to on your feet. The Dog has spent all its teeth.')
@@ -135,10 +140,11 @@ export function after(c,a,p){
       c.log('The '+who+' lets go.'+(paying?'':' No more gifts today.'))
       if(paying){
         if(extra)f.extra=c.day
-        f.paid=c.day;g.win(c,c.wears('curseHem')?3:f.power)
-        if(f.mate&&f.twins==='under'&&f.power===3)gifts[f.mate].win(c,3)
+        f.paid=c.day;g.win(c,c.wears('curseHem')?Math.max(3,f.power):f.power)
+        if(f.mate&&f.twins==='under'&&f.power>=3)gifts[f.mate].win(c,f.power)
       }
-      if(f.power===3&&!f.proved[q.kind]){
+      unstake(c)
+      if(f.power>=3&&!f.proved[q.kind]){
         f.proved[q.kind]=true;c.give('curseIvory')
         c.log('You have brought the '+who+' to the very edge and back. A hard tooth falls into your hand.')
       }
@@ -146,6 +152,11 @@ export function after(c,a,p){
     }
     f.copy=''
   }else if(tick){
+    if(f.power===4){
+      f.power=0;f.broken=q.kind;f.copy=''
+      c.log('You feel the fifth tooth strike the relic. The page tears and the '+who+' runs off with it. Follow the trail in your journal to win it back.')
+      return
+    }
     if(f.power===3){
       if(f.twins==='fell'&&!f.loosen){
         f.power=0;f.copy='';c.log('The fourth tooth rolls away. A hand comes out of the paper and picks it up. Your sister has saved the line.');return

@@ -105,6 +105,12 @@ Cast **I from bell to snow, Um** on the initial board. Climb inside the snow wit
 | Flight | Test Mole’s wings. Give the snow 0 weight and at least 5 voice. | Spend 3 snow voice for 4 fish. |
 | Disperse | Spend 2 local voice each securing lodgings at the inn, Cloth Market and Orr Ferry. Leave the stove at 0 heat and snow at 6 heat. | Spend 3 snow weight for 3 cloth. |
 
+Each settlement changes what you can name. Spells, echoes and conditional clauses use the same quantities as a visit to the field.
+
+- **Freehold.** Cast on the sugar beet from Stint, the school or the Keep. Earth it up in Stint and each quality doubles six hours later. Values above 3 burst to zero. You can keep changing them right up to harvest. Enter a 6/6/6 beet at the fair to empty it and bring its roots within reach of every field station.
+- **Flight.** In Stint, name the field object directly below. Start at the inn on the geese’s chart. Count snow heat forward and weight backward around the circuit. Change either to steer. The geese take you down to do the usual work and back for 1 snow voice.
+- **Disperse.** From Stint or any of the three homes you can name the pie tin, scales and fog horn together. Pull the white thread from a home for 1 snow voice to reach Stint. Follow a thread back to any home in no time for 1 voice from its field object.
+
 ### The oral examination
 
 Learn Is, La and Ek. The practice models are separate from your ordinary objects. Submitting a balanced paper saves it. You can reset or leave the current one without losing previous passes.

@@ -49,13 +49,14 @@ function legs(f){
   return [...new Set([...roads[f.walk],...(f.seats.feet==='light'?[around(i+2),around(i-2)]:f.seats.feet==='true'?f.forts:[])])].filter(o=>o!==f.walk)
 }
 const freightText=f=>held(f)+'/'+hold(f)+' · '+cargo(f)
+const payment=f=>f.seats.heart==='true'?12:6
 export function marchScene(c){
   const f=c.f
   if(!f.awake)return race(c)
   const at=f.walk, [, , ,offered,wanted]=land[at]
   let line=title(c,at)+' · '+weather(c,at).kind+(f.forts.includes(at)?' · stockade':'')+'. '+stock(f)+'.\n\n'
   if(f.menu==='rig')return line+Object.entries(names).map(([key,n])=>n+' · '+law(f.seats[key])+' — '+(hints[key][f.seats[key]]||'choose a word')).join('\n')
-  if(f.menu==='trade')return line+'Selling '+goods[offered][0]+', buying '+goods[wanted][0]+'. Freight '+freightText(f)+'. Each basket delivered pays a toll seal and 6 coin. Two seals found a stockade. Each stockade reduces all march costs to that stop by one and gives free supplies on site.'
+  if(f.menu==='trade')return line+'Selling '+goods[offered][0]+', buying '+goods[wanted][0]+'. Freight '+freightText(f)+'. Each basket delivered pays a toll seal and '+payment(f)+' coin. Two seals found a stockade. Each stockade reduces all march costs to that stop by one and gives free supplies on site.'
   if(f.menu==='map')return line+'Little Moon’s path, in order, then back to Ibis Gate. You can walk it in either direction or take a shortcut. Only marches advance the runaway.\n\n'+rim.map(o=>title(c,o)+' buys '+goods[land[o][4]][0]+(f.walk===o?' (you)':'')+(f.flee>=0&&!f.rescue&&circle(f)===o?' (calf)':'')).join(' → ')
   return line+race(c)+'\n\n'+Object.keys(names).map(key=>names[key]+' '+law(f.seats[key])).join(' · ')+'. Freight '+freightText(f)+'.'
 }
@@ -67,7 +68,7 @@ function trade(c,add){
     for(let i=0;i<n;i++)f.cargo.push(sells)
     c.log('Up goes the rope in an arc, up go the baskets. The heaviest ride between the shoulder blades.')
   })
-  const pay=f.seats.heart==='true'?12:6
+  const pay=payment(f)
   if(f.cargo.includes(buys))add('sell','Sell one basket of '+out,{hint:'Earn '+pay+' coin, a toll seal and '+c.item(unit).name.toLowerCase()+'.'},()=>{
     f.cargo.splice(f.cargo.indexOf(buys),1);f.seals++;f.sales++;c.give('coin',pay);c.give(unit);c.xp('guile',1)
     c.log('The buyer picks a sample from right at the bottom. They hand you a brass seal on a thong and '+pay+' coin, and return the sample.')
@@ -157,7 +158,7 @@ export function march(c,add){
         c.log('You run through the golden hairs and drop onto a smaller head. When you look round, the city has put out all its washing as flags. The calf puts the end of her trunk in your pocket. You can walk from one elephant to the other now.\n\nIn the black of the great eye there is a new reflection. Someone has followed her down from the moon.')
         c.mark('calf','Brought Little Moon alongside')
       })
-    }else if(f.bell!==at)add('bell','Hang a bell here',{group:'Little Moon',hours:f.wishes.tower?1:3,hint:'When she gets here she will stop for three marches. Replaces any earlier bell.'},()=>{
+    }else if(f.bell!==at)add('bell','Hang a bell here',{group:'Little Moon',hours:f.wishes.tower?1:3,hint:'When she gets here she will stop for three marches, five with True tusks. Replaces any earlier bell.'},()=>{
       f.bell=at;c.log('You roll one of the cracked city bells down the hill into a dip in the road. A small brass cloud rises to the rim and settles there.')
     })
   }

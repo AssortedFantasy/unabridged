@@ -22,7 +22,7 @@ const places={
 }
 const items={
   ...trophies,
-  curseHem:{name:'Hem of the double dress',desc:'While worn, a paying release from your red book gives its full three-tooth gift.',slot:'body',tags:'cloth magic garment',traits:{heart:2,spirit:2}},
+  curseHem:{name:'Hem of the double dress',desc:'While worn, a paying release from your red book gives at least a three-tooth gift.',slot:'body',tags:'cloth magic garment',traits:{heart:2,spirit:2}},
   curseShoe:{name:'Shoe from the seventh house',desc:'Wear with the red book for a second paying release in the same day.',slot:'feet',tags:'garment magic leather',traits:{speed:2,luck:2}},
   ...creations,
   curseBook:{name:'The red book of bites',desc:'Write at the Red Lectern near Stillwater. Wear this book to wake the curse. Take it off to put the curse to sleep.',tags:'paper book magic leather',slot:'back'},
@@ -52,7 +52,7 @@ function scene(c){
 }
 function actions(c,add){
   const f=c.f
-  if(f.broken||c.at===quarry)field(c,add)
+  if(f.broken||c.at===quarry)field(c,add,line(c))
   if(c.at==='curseHouses'){
     twins(c,add)
     add('bridge','Go back over the bridge',{group:'Return',hint:'Keep the walkers in place.'},()=>{
@@ -93,7 +93,7 @@ function journal(c){
     destination(f)||(Object.keys(f.results).length>=3?'Look under your bed in the rookery.':''),
     open(c)&&!f.record[5]?'Visit the house on each bank from the rookery.':'',
     f.hunt?'A hunt is waiting.':f.proof?'Seal or melt the last hunt.':'',
-    f.broken?trail(c):line(c),
+    line(c),trail(c),
     f.ring>c.hour?'Bell · +2 Spirit, +2 Focus for '+(f.ring-c.hour)+' hours.':''
   ].filter(Boolean).join(' ')
 }

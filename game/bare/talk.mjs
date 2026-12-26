@@ -21,7 +21,8 @@ function intro(c,w){
     (w.crew===6?'\n\nPerrin can see very well in the dark. One of the women refuses to be counted by a dead man. She has somebody she would like to ask him about first.':'')
   const votes=strength(w),atRisk=debts(w)
   return 'Lud lays the four sheets on the board. “Don’t talk above a whisper while I’m adding. I have a difficulty with the number after six.”\n\n'+
-    'Full sheets · '+mask(votes)+' ('+votes.length+'/3). Names at risk · '+mask(atRisk)+'. Purse · '+w.box+'d. Missed suppers · '+w.debts+'.'
+    'Full sheets · '+mask(votes)+' ('+votes.length+'/3). Names at risk · '+mask(atRisk)+'. Purse · '+w.box+'d. Missed suppers · '+w.debts+'.'+
+    (w.helpers.includes('dead')&&!w.ballot?'\n\nThe woman who stopped the count has found her husband on the back. “He can go in for me,” she says. Perrin shows you how to fold the paper. One way the names on the back go under the last name on the front. The other way they cover it.':'')
 }
 export function conversation(c,w){
   const repeated=w.again&&w.talk!=='poll'
@@ -118,6 +119,23 @@ export function choose(c,addAction,w,restart){
     return
   }
   const n=strength(w).length
+  // Only the first week's poll has a reverse. An uncovered list carries
+  // into a retry with the others. The dead cannot sign twice.
+  if(w.helpers.includes('dead')&&!w.ballot){
+    const ballot=options(addAction,'The reverse of the sheet')
+    for(const i of debts(w))ballot('cover'+i,'Hide the '+sites[i]+' names behind the dead',
+      'Protect these workers from dismissal. Taking the contract yourself still turns everyone out. Uses the one reverse.',()=>{
+        w.public.push(i);w.ballot='cover'
+        c.log('A clerk calls the names through a little hole in the door. “He no longer lives here,” says the woman each time. When they come to her husband she has to sit down. Somebody else gives the answer.')
+      })
+    for(let i=0;i<4;i++)if(w.pledge[i]&&w.pledge[i]<targets[i]&&!w.public.includes(i)){
+      ballot('count'+i,'Count the dead at '+sites[i],
+        'Fill the sheet. The living risk dismissal. After the vote Perrin brings one more local good per buried shift here. Uses the one reverse.',()=>{
+          w.pledge[i]=targets[i];w.private.push(i);w.ballot=gates[i].at
+          c.log('Perrin goes through the roll till they have enough. He keeps a finger on the next name in case somebody else wants to go home. The foreman comes round the table to see who he can do without.')
+        })
+    }
+  }
   pick('rotate','Put everyone on the rota','Make a workers’ office. Extra pay when working at a full gate. Names at risk will be turned away until you intervene.',()=>settle(c,w,'rotation'),{disabled:n<3?'Need three full sheets.':''})
   if(w.seat)pick('rent','Take a lease on the row','Open lodging houses and shelter the people named on the papers. Keep the employers in place.',()=>{
     w.public=[0,1,2,3];settle(c,w,'keys')

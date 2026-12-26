@@ -171,7 +171,7 @@ export function social(c,add) {
   const a=arcs[i],p=pupils[i],s=f.friend[i].length
   add('friends','Find another classmate',{hours:0,group:'College'},()=>{f.focus='';c.log('You consult the blackboard.')})
   if(where(c,i)==='Asleep'){
-    add('rise','Wait for '+p+' to rise',{hours:(30-c.time)%24},()=>c.log('In the dawn light you can see the chalk outline of a boot on the floor.'))
+    add('rise','Wait for '+p+' to rise',{hours:(30-c.time)%24,scheduled:true},()=>c.log('In the dawn light you can see the chalk outline of a boot on the floor.'))
     return
   }
   if(available(f,i))a.choices[s].forEach(([label,line,n],j)=>add('story'+i+j,label,{group:p+' • '+(s+1)+'/3',hours:2},()=>{

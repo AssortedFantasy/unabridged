@@ -180,7 +180,7 @@ function orders(c,add){
 export function threshold(c,add){
   const f=c.f,m=nextHunt(f)
   if(!adults(f).length)return
-  add('hunt',f.run?'Continue the night run':'Turn the shirt inside out',{group:'The Hunt',hint:m?m.name+' · '+m.need+' adults needed.':'Visit Bette and Meck. Take a rescue.'},()=>{
+  add('hunt',f.run?'Continue the night run':'Turn the shirt inside out',{group:'The Hunt',hint:m?m.name+' · '+m.need+' adult'+(m.need===1?'':'s')+' needed.':'Visit Bette and Meck. Take a rescue.'},()=>{
     c.move(loom);c.log('On the inside of Meck’s nightshirt there is a map. Nine little patches of cotton with nine little pictures on them. Each of your spells recognises three.')
   })
 }

@@ -214,7 +214,7 @@ export function receipt(c,add){
   if(d.place==='family'&&c.at===wish(d).at){ask(c,add,d);return}
   if(c.at!==key)return
   if(d.place==='hearing')hearing(c,add,d)
-  if(d.place==='post')add('reply','Wait for the reply',{hours:Math.max(0,d.ready-c.hour),group:'The first receipt'},()=>letter(c,d))
+  if(d.place==='post')add('reply','Wait for the reply',{hours:Math.max(0,d.ready-c.hour),scheduled:true,group:'The first receipt'},()=>letter(c,d))
   if(d.place==='closed'){
     if(d.promised)add('settle','Release your pension bond',{group:'The first receipt',cost:{coin:9},hours:1,hint:'Restore access to your pay.'},()=>{
       d.promised=false;c.log('The clerk rules out the red figure. Your name stays on as witness.')

@@ -155,7 +155,7 @@ function magic(c,add){
   }
   if(id==='pike'){
     for(const [from,to,n]of [['wood','ink',2],['salt','fish',3],['cloth','oil',3],['ore','iron',1],['iron','gem',1],['gem','coin',14],['brewDross','brewOil',1],['huntMilk','mothDust',4]]){
-      if(!c.items[from]||!c.items[to]||!c.has(from))continue
+      if(!c.items[from]||!c.items[to])continue
       cast('gulp'+from,'Turn '+c.item(from).name.toLowerCase()+' into '+n+' '+c.item(to).name.toLowerCase(),from==='iron'?3:1,'Also heal 4.',()=>{
         c.give(to,n);c.heal(4);c.log('Down it goes. When you yawn, '+c.item(to).name.toLowerCase()+' comes tumbling out.')
       },{cost:{[from]:1},hours:1})

@@ -47,8 +47,10 @@ export function crop(c,id){
   const v=lands[id]
   return needs[v.need]+' · '+c.item(v.crop).name+' · '+v.aspect
 }
+export const townCount=n=>n+(n===1?' town':' towns')
 export function preview(sky){
-  return sky.grown.length+' fertile · '+sky.towns.length+' towns · '+total(sky.pop)+' families on land · '+sky.ark+' on ark.'
+  const ashore=total(sky.pop)
+  return sky.grown.length+' fertile · '+townCount(sky.towns.length)+' · '+ashore+(ashore===1?' family':' families')+' on land · '+sky.ark+' on ark.'
 }
 export function year(c,sky){
   const f=c.f,{r,pop,towns,grown,ark,drift}=sky
@@ -74,7 +76,7 @@ export function year(c,sky){
   if(!f.busy&&towns.length>=3){
     f.busy=true
     c.mark('league','Three towns under a thumb')
-    c.log('Each town sends a man in a beaver hat. They stand all three in the same footprint, sign a treaty of navigation and set about building little silver runners for your shoes. You can now fit two forks.')
+    c.log('Each town sends a man in a beaver hat. They all stand in the same footprint, sign a treaty of navigation and set about building little silver runners for your shoes. You can now fit two forks.')
   }
   if(r.whirl.length&&c.mark('eddy','Tied a knot in the sun')){
     c.give('mirrorlandRing')

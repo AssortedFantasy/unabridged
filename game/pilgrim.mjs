@@ -2,7 +2,8 @@
 // local districts, elective politics and routes, never an oath or a clock.
 // Public marks pilgrim:hearth, steps, flour, coal, ridge, salt (+all) count
 // even solitary and unobservant journeys. Prefix with with or living for
-// companion arrivals or at least two researched stops. A living mark
+// companion arrivals or two researched stops (including a local return
+// after walking all four kinds of stop). A living mark
 // grants standing in that itinerary's ward (board.mjs). pilgrim:answered,
 // bed, rope, deathbed, parliament, guardian/lodgers/rotate are permanent.
 // Effects of a currently enacted law belong in f.enacted, not c.done.
@@ -12,7 +13,7 @@ import {items,workshop,kitchenScene} from './pilgrim/economy.mjs'
 import {ward,wardScene} from './pilgrim/wards.mjs'
 import {debate,parliament,docket} from './pilgrim/debate.mjs'
 import {infirmary,hearing,deposition,convictions,creed,pending} from './pilgrim/hearing.mjs'
-import {roadScene,gateScene,wayStatus,routeStatus,observe,bonuses,roadBook,itineraries,station} from './pilgrim/walk.mjs'
+import {roadScene,gateScene,wayStatus,routeStatus,observe,bonuses,roadBook,itineraries,station,returns} from './pilgrim/walk.mjs'
 import {tests} from './pilgrim/replays.mjs'
 import {following,company,bring,invite,travel} from './pilgrim/company.mjs'
 
@@ -51,7 +52,7 @@ function journal(c) {
   if(f.paused)return 'Resume work at the Hospice of the Lower Bar off High Drovers’ Road.'
   return [
     'Hospice of the Lower Bar off High Drovers’ Road. Term '+(f.term+1)+' · '+docket(f).issue+' · '+f.shifts+' commissions. Inspect the rolls at the Road Meeting.',
-    routeStatus(c),wayStatus(f),creed(f),company(c),...pending(c),
+    routeStatus(c),wayStatus(f),creed(f),company(c),...pending(c),...returns(c),
     f.faults.length>f.answered?'Unanswered complaints in the long ward.':'',
     f.term>=6&&!f.seat?'Lodgers ask for a ninth seat in the long ward.':''
   ].filter(Boolean).join('\n\n')

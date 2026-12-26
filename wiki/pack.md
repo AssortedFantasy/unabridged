@@ -32,6 +32,15 @@ Calling a pup costs three meat. A pup grows in two fed seasons. After the first,
 
 A grown pup can sign empty hills and leave, or take over as the player. An heir keeps the pack, land and possessions and inherits the co-parent’s gift, the lesson and one gift of your choice. By default you pass on your first gift the pup has yet to learn. After two fed seasons, choose another at the fire before handing over your name. Duplicates count once. A new body starts without fat or a fixed taste. Spend a memory to call back the first lost gift.
 
+### Neighbouring packs
+
+Set the den on a hill before sending a pup out to found a pack there. Without a guard, the pup takes the first hill with no relatives, or Little Ladder if all six are occupied. A new family replaces the previous one on that hill. The pup takes the co-parent’s gift and any lesson. These relatives remember you across successions.
+
+**Smell the family tree** at the den to ask one family for help each season.
+
+- Spend one meat to invite the founder. Borrow their gifts until the season turns, even with a hunting partner. At the fire they can teach one of those gifts to a pup who has grown through at least one fed season and has no lesson.
+- Let them hunt their hill. Lose all your marks there. Each mark paired with an available trail uses that trail and brings home two meat. Check the raid and meat bill again after giving up ground.
+
 ## Connections
 
 At [Mallow End](plot.md), trade a Fell hide for two eggs after the first harvest. Swallow an egg on a hill for one more breath on the next trail. Share a Raised pie at the fold once for two favours and one bond with each known wolf. Two fish buried at the den count as three meat. Cure meat with Salt for travelling rations that heal seven.
@@ -103,4 +112,4 @@ At Kettle Country work the bellows three times. At the Red Cantons you can take 
 
 ### Leave a wolf on this side of the wall
 
-Raise a walking country and rescue the mouse at [the Water Spaniel](familiars.md). Invite the wolf into the lead at the washing line. Wake in it and open the lead at an old landmark outside town or a Survey station. You can hunt once a day without using a hill trail. You can bring the animal aboard alive. Return to your original post after the chase. A new heir can replace the old wolf on the lead, or keep it as a separate body with its earlier gifts.
+Raise a walking country and rescue the mouse at [the Water Spaniel](familiars.md). Invite the wolf into the lead at the washing line. Wake in it and open the lead at an old landmark outside town or a Survey station. You can hunt once a day without using a hill trail. You can bring the animal aboard alive. Return to your original post after the chase. A new heir can replace the old wolf on the lead, or keep it as a separate body. Daylight hunts use the invited wolf’s gifts, even after succession.

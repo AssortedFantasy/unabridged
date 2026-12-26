@@ -40,6 +40,10 @@ function land(c){
     c.log('A little bridle hangs from the switch by one thorn. Equip the Foxglove bridle to call wild mounts on the roads. Hare and Milk always answer. Every FREE rider on a winning stroke lends both mount and badge.')
   }
   if(newPairs.length)c.log('New pairs · '+combinations(newPairs)+'.')
+  if(id===0&&b.r[2].o&&!f.won[6]&&!f.answer){
+    f.answer=true
+    c.log('The Queen dismounts too. Jude thrusts the pen at her. “There. You’re free to sign.”\n\n“Free to go,” says the Queen. “If you want me free to sign, bring three witnesses and set me down at zero on the day of the hearing. Mind what badge you leave on me. I shall have to make a law of it.” She goes off up the bank in her stocking feet.')
+  }
   for(const i of new Set(newPairs.map(p=>p%6)))if(mastered(f,i)){
     c.mark('silk'+i,'Brought '+signs[i]+' home on every mount')
     c.log(signs[i]+' has ridden every mount. Inspect captured pairs at Whiteclover Ford for a second source of dew.')
@@ -93,7 +97,7 @@ export function moves(c,add){
       q.eye=-1;q.undo.push(b);q.b=n
       const note=outcome(d,b,n)
       c.log(label+'. '+(note||'Hooves strike sparks off the stones.'))
-    },preview(d,b,n),group)
+    },preview(d,b,n)+(id===6&&n.r[0].l!==b.r[0].l?' · '+laws[n.r[0].l].name+' · '+laws[n.r[0].l].hint:''),group)
   }
   if(win){
     btn('land','Land the ride',()=>land(c),id===6?'Set the law · '+laws[b.r[0].l].name+'.':'Every free rider lends a mount and badge. Fill the bridle.')

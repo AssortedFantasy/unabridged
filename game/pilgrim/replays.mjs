@@ -7,6 +7,9 @@ const begin=(k,withFriend=false)=>steps('@pgRoad','road'+k,withFriend?'together'
 const halt=steps('stop','keepfast')
 const short=steps('stop','keeprite')
 const watch=steps('book','roadrest','put')
+const four=['path:past','path:pastmill','path:traincraft','path:takeclock',enter,begin('hearth'),
+  steps('stop','keepstudy','@market'),short,watch,steps('@green','stop','keephand','@inn'),halt,
+  steps('@green','@market','@pass','book')]
 const trip=[
   begin('hearth',true),short,watch,steps('@market'),short,watch,
   steps('@green'),short,watch,steps('@inn'),short
@@ -20,6 +23,9 @@ const convert=[
   steps('@pgHouse','@pass','doorhome','doorvoices','serve4','companion')
 ]
 export const tests=[
+  {name:'return to the stove for testimony',steps:[four,'pilgrim:returnfile'],check:c=>c.done('pilgrim:livinghearth')&&c.done('pilgrim:returnhearth')&&!c.f.towns.pass.fed},
+  {name:'serve without a public record',steps:[four,'pilgrim:returnwork'],check:c=>!c.done('pilgrim:livinghearth')&&c.f.towns.pass.fed&&c.f.towns.pass.peace},
+  {name:'the sack is still full',steps:[enter,begin('flour'),steps('@market','@green'),short,steps('@woods'),halt,steps('@green','@vine'),halt,steps('@orchard'),halt],check:c=>c.f.walks.flour.includes(5)&&!c.f.towns.green.fed},
   {name:'clockmaker proves the kitchen girls’ claim',steps:[
     'path:past','path:pastmill','path:traincraft','path:takeclock',enter,begin('hearth',true),
     steps('stop','keepstudy','@market','stop','keepstudy','@green'),halt,steps('@inn'),short,

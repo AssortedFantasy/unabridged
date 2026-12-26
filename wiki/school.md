@@ -18,7 +18,7 @@ Each star gives one point. Earning three stars pays 2 coin once per paper. Tie f
 
 ## Classmates and clubs
 
-Visit the **Common room** between 06:00 and 22:00. Schedules change at 10:00, 14:00 and 18:00. Spending an hour together raises friendship once per person per day. Each term unlocks another conversation. You can catch up later, even after graduation. After the second conversation, follow the errand in your journal before returning for the third.
+Visit the **Common room** between 06:00 and 22:00. Schedules change at 10:00, 14:00 and 18:00. Sleeping in the dormitory takes you to 06:00 even with a [spare hour](path.md) or a [hot furnace](form.md). Spending an hour together raises friendship once per person per day. Each term unlocks another conversation. You can catch up later, even after graduation. After the second conversation, follow the errand in your journal before returning for the third.
 
 - At friendship 2, study together once per term for 1 point each. Switching partners costs 1 friendship with the old partner.
 - Challenge someone else and beat their score outright for 5 coin and 2 friendship. A tie or loss costs 2 friendship.

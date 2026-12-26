@@ -82,6 +82,7 @@ The first saucer fight uses your leader alone. Most fixtures admit three. Bring 
 
 Start by taking the Milk tooth from the Pantry and returning to the Hatch. Each delivery earns two growth for the carrier, one pillow dust for a keepsake and a permanent advantage on the roof. Look for lives and switches to check the other locations and requirements.
 
+- Pickups check conditions **before** you spend the beat. Start the Ferryman’s penny on an even beat. The action forecast shows the beat you’ll finish on. Delivering the Great pear adds three beats even if you arrive at dawn.
 - The cats strike on the roof they **land on**. Passing through a cat that’s leaving is safe. Check the action forecast for hits, including those on waiting runners. Watch the cats for the next fourteen beats. Cover everyone for three safe beats with a blanket.
 - A hit sends a runner home and puts their cargo back. Three strikes or dawn end the outing. Keep anything you delivered. Restart as often as you like.
 - Stand on a switch or leave a tin soldier there. At the same roof, use tricks to pass cargo between runners.

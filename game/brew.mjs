@@ -20,7 +20,7 @@ const catalogue={...materials,...products,...chartItems,
   brewSeed:{name:'Seed of the next house',desc:'Gold from the heart of Palla. Plant on the Green or at Stillwater.'}}
 for(const [id,x] of Object.entries(props(products)))catalogue[id]={...catalogue[id],...x}
 export default {
-  id:'brew',title:'Blue Pottle',needs:['feast'],
+  id:'brew',title:'Blue Pottle',needs:['feast','djinn'],
   guide:{at:'fen',text:'Study the six signs of matter at Blue Pottle. Marry skin and marrow to brew cordials, grow glass and coax a new animal out of the still.'},
   places:{
     brewHouse:{name:'Blue Pottle',links:['fen'],desc:c=>'A bottle kiln, blue as a jay’s wing. Its enormous belly holds a kitchen, a little patch of green water and enough garden to keep a household in greens. '+(c.f.child.end?'A boy in an apron is sweeping the hearth.':'A woman with a smear of gold across her forehead is cleaning a pan with a handful of grass.')},

@@ -15,7 +15,7 @@ export const items={
   wrMace:item('The end of Doru','My name beaten into the iron so many times that it might be mistaken for decoration.','hand',{blade:2,might:5,guard:2}),
   wrFlood:item('The river that killed a god','A running shoal under each foot. No current in the world can drown them.','feet',{wild:2,sail:5,speed:4,rain:4}),
   wrChild:item('The little copper pan','I feel the hammering of her little hand right through the brass of the handle.','offhand',{heart:2,speech:3,guard:1}),
-  wrShard:item('An empty window','Carries the exact light that used to fall from the smithy roof in Amar.','tool',{sight:4,focus:3}),
+  wrShard:item('An empty window','Carries the exact light that used to fall from the smithy roof in Amar. Look through all four fires after the war to use it on a drive.','tool',{sight:4,focus:3}),
   wrHorse:item('Sun mare','A stamp of her hoof loosens iron at the roots of mountains.','mount',{speed:4,haul:5,might:2}),
   wrCoat:item('Storm over my shoulders','Woven out of the dark feathers of the first night.','body',{warmth:4,rain:3,guard:2}),
   wrTongue:item('My other mouth','Blue paint in a little clay egg. The first word the woman ever spoke, with its own terrible weight.','charm',{guile:2,spirit:4,stealth:3}),
@@ -65,7 +65,10 @@ export function cityAfter(c,add){
     })
   }
   if(f.ash){
-    once('ash','Stand where the window was','I find a corner of light quite square in the field of ash. I put my shoulder against it as I did on the morning I went in. I see what the world looked like a breath before I burned Amar. A little pan. A pair of wet shutters on a white stair. I was right about every particular. I put the light away and walk straight up the sky.','wrShard')
+    const lives=f.voice==='loose'?'\n\nAcross the lane somebody is setting out bread. I know the way that person cuts it. One good thick piece and then the little sliver to go with the last of the butter. I gave myself a life here. I left myself just time enough to cut the bread.':
+      f.voice==='host'?'\n\nI count my shadows on the glass. Seven of them. All the lives I took into me went up the stair with me. All seven spoke the word.':''
+    once('ash','Stand where the window was','I find a corner of light quite square in the field of ash. I put my shoulder against it as I did on the morning I went in. I see what the world looked like a breath before I burned Amar. A little pan. A pair of wet shutters on a white stair.'+lives+'\n\nI put the light away and walk straight up the sky. Look through all four fires to take the window as a companion at the Upper Fire.','wrShard')
+    if(c.done('wrath:pane'))once('sill','Find out where the cattle go','I dig down through the ash until I come to the sill. A green shoot is pushing up against the stone. Beside it a print in the earth like a little heart cut straight down the middle.\n\nI put two fingers in the track. I have been sending the cattle here. It has been raining here.\n\nI leave the window open.')
     return
   }
   once('girl','Take back the sound of my name','She puts the copper pan in my hand. She has driven a hole halfway through it with the end of her hammer. Around the hole, smaller than the seeds of grass, are all the little letters of my name. I put the pan to my ear and hear her begin again.\n\n“How did you know,” I say, “where I was?”\n\nShe takes the hammer up again in both hands. “I started right at the beginning when there wasn’t anybody anywhere,” she says. “I called all the way up. I listened at every fire. Then you heard me.”','wrChild')
@@ -95,6 +98,7 @@ export function epilogue(c,add){
     c.log(f.ash?ashes(c,k):doors[k])
     if(f.opened.length===4){
       c.mark('world','Looked through all the doors of fire')
+      if(f.ash)c.log(c.has('wrShard')?'Four hot corners on the empty window. I can take it as a companion at the Upper Fire.':'Near the pit of Amar there was a window. I should go back and stand where it was.')
       c.log(f.ash?'I have been to all four fires. Into the glass at the bottom of the sky I carve one more name, my own. I am '+c.name+'. I am the last of Amar.':'The journey is accomplished. I put my hand out to steady the world as I step off.')
     }
   })

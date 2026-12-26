@@ -10,6 +10,11 @@ const crown=steps('towrCrown','climb','aim1','blowiron','blowsalt','blowbreath',
 const lastFire=['wrath:kindle',{id:'wrath:ash',answer:'ASH'}]
 const burn=['wrath:towrCrown',lastFire]
 const ashes=[city,rain,mouth,burn,steps('climb','aim1','blowiron','blowsalt','blowbreath','blowiron','blowsalt','blowsalt','blowiron','killflood','dawnash','out')]
+const fourFires=steps('@clock','@sky','look','@high','@pass','@mine','look','@pass','@market','@quay','@coast','look','@quay','@market','@green','@inn','look')
+const pane=[city,[...mouth.slice(0,-2),'wrath:loose','wrath:back'],rain,
+  steps('towrCrown','climb','blowhowl','blowbreath','blowbreath'),lastFire,
+  steps('blowiron','blowhowl','blowpast','blowsalt','blowiron','killwheel','dawnash','out'),fourFires,
+  steps('@green','@market','@pass','@high','@sky','@clock','@veil','ashes','upper','voices','guidepane','startrise','aidused')]
 const upper=[city,hand,rain,mouth,crown,'wrath:upper']
 // Read a digit as one of the six front strokes, a space as the next animal.
 const drive=(name,path)=>steps('start'+name,...[...path.replaceAll(' ','')].map(x=>'drive'+Math.floor(+x/2)+(+x%2)))
@@ -22,6 +27,10 @@ const toBed=[atHouse,curse('@curseTable readdog hunt fly1 bury2 fly3 seal readha
 const fire=[upper,first,toBed,steps('@still','@ink','@veil','return','upper'),drive('red','2210 4544541')]
 const paired=['1123322','100100','30012217','01122003223','00021121101','13310216','512200'].map((text,n)=>['curse:door'+n,...[...text].map(x=>'curse:'+(x>=4?'alone':'step')+(+x%4))])
 export const tests=[
+  {name:'Grass on the other side of the glass',steps:[pane,steps('drive21','drive00','drive10','low','dawnsill','upper')],
+    check:c=>c.done('wrath:pane')&&c.f.herd.drive.queue.join()==='nun,calf,stone,red,cowrie'&&c.f.herd.drive.hp===32&&c.f.herd.drive.leg===1},
+  {name:'The window collects twice',steps:[pane,steps('drive00','drive00','drive00')],
+    check:c=>!c.done('wrath:pane')&&c.f.herd.drive.queue[0]==='nun'&&c.f.herd.drive.hp===18},
   {name:'Take a house back into the night',steps:[fire,atHouse,'curse:pair',paired,'curse:bridge',steps('@still','@ink','@veil','return','upper','voices','guidehouse','startrise','drive21','aidused')],check:c=>c.done('curse:above')&&c.has('curseShoe')&&c.f.herd.drive.pace===7},
   {name:'All five long drives and a calf born in the Blue Stair',steps:[country,steer,steps('hard'),drive('dark','0354 33021 1210 355251')],check:c=>c.has('wrathGold')&&c.trait('speed')===5&&c.f.herd.owned.includes('moon')&&c.done('wrath:blackdark')},
   {name:'Take a wish from the red house and return a bell',steps:[fire,steps('startrise','aidspark')],check:c=>c.has('curseSpark')&&c.has('wrathEmber')&&c.f.herd.drive.silent},
@@ -33,7 +42,7 @@ export const tests=[
   {name:'five rescues and a cracked hull',steps:[gate,travel.slice(0,-1),steps('shipwake','swear','towrBlast'),travel],check:c=>c.has('wrFoam')&&c.count('wrBell')===1&&c.count('wrFlag')===1&&c.f.rescued.length===5},
   {name:'the anvil cannot restore a burned crown',steps:[city,hand,mouth,burn,steps('climb','blowiron','aim2','blowbreath','blowbreath')],check:c=>c.f.war.hp[1]===8&&c.f.war.hp[2]===5},
   {name:'king in the pit',steps:[ashes,'wrath:ashes'],check:c=>c.done('wrath:dead')&&c.has('wrShard')&&c.f.ash},
-  {name:'four fires after the last fire',steps:[ashes,steps('@clock','@sky','look','@high','@pass','@mine','look','@pass','@market','@quay','@coast','look','@quay','@market','@green','@inn','look')],check:c=>c.done('wrath:world')&&['Ossa','Miri','Zet','Red Tam'].every(name=>c.state.log.some(e=>e.text.includes(name)&&e.turn>ashes.flat(Infinity).length))},
+  {name:'four fires after the last fire',steps:[ashes,fourFires],check:c=>c.done('wrath:world')&&['Ossa','Miri','Zet','Red Tam'].every(name=>c.state.log.some(e=>e.text.includes(name)&&e.turn>ashes.flat(Infinity).length))},
   {name:'knowledge of the workshop',steps:[steps('.path:past','.path:pastmill','.path:traincraft','.path:takeclock'),city,rain,hand,steps('towrCrown','climb','blowcalling','blowpast')],check:c=>c.f.war.hp[0]===0&&c.f.war.career==='clock'&&c.f.origin==='mill'},
   {name:'thrower of bones',steps:[steps('.path:past','.path:pastchart','.path:trainlore','.path:takeoracle'),city,rain,hand,steps('towrCrown','climb','blowcalling','blowpast')],check:c=>c.f.war.hp[1]===6&&c.f.origin==='chart'},
   {name:'the city behind three fires',steps:city,check:c=>c.at==='wrCity'&&c.f.rescued.length===5&&c.done('wrath:untouched')},

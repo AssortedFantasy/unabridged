@@ -42,6 +42,7 @@ Silt can stop three beats of hunting. Dulcet crumbles walls into loose bones. Th
 ### Intervene before the third cast
 
 - Get Perrin a counterfoil on High Drovers’ Road. Take it to Lorn for extra supplies per shift or the Lantern Sea for cheaper guards. Left alone he earns an extra three coin per shift.
+- If Perrin reads the names on the fifth night at [the short bench](bare.md), count the dead at a partly signed, unprotected gate during the vote. After settlement his buried shifts there yield one extra good while the hiring scenes are on. The living workers risk dismissal.
 - Silt can sniff out Etta at Orr Ferry then Shingle Bay to open a permanent route to the Red Cantons. Try Hartwood then Copper Delve instead to make scent journeys instant. Left alone she grants two Stealth.
 - Find Dulcet’s tube at Saint Orra’s Keep. At Stillwater gain another two Heart or at the Last Court renew four hours of mending by resting while carrying her. Left alone she doubles the duration of the spell.
 - Borrow two different trades with Moss. Visit the Yearwood to hold two trades at once or the Last Court to gain four ranks instead of three. Left alone he doubles the duration of each trade.

@@ -158,7 +158,7 @@ export function bell(c,add){
   switch(f.bell){
     case 0:{
       const h=(23-c.time+24)%24
-      add('ring','Tug the cord at eleven tonight',{hours:h,hint:'Wait until 23:00. The photographs are all taken at night.'},()=>{
+      add('ring','Tug the cord at eleven tonight',{hours:h,scheduled:true,hint:'Wait until 23:00. The photographs are all taken at night.'},()=>{
         stage(f,1);c.mark('second','Rang the second bell')
         c.log('No sound from the kitchen. Deep under the soles of your feet a little bell says ting. From the other side of the locked door behind you, something answers. Ting.\n\nAll the expelled students in the photographs have turned their backs.')
       })
@@ -196,7 +196,7 @@ export function bell(c,add){
       })
       return
     case 5:
-      add('dawn','Attend the public execution',{disabled:year(f)<3?'From term three.':'',hours:(30-c.time)%24,hint:'The scene unfolds in moves. You can leave and return.'},()=>{
+      add('dawn','Attend the public execution',{disabled:year(f)<3?'From term three.':'',hours:(30-c.time)%24,scheduled:true,hint:'The scene unfolds in moves. You can leave and return.'},()=>{
         f.night={time:5+Number(f.cover==='wages')+2*Number(f.favour==='divert'),alarm:0,keys:Number(f.cover==='key')+Number(f.favour==='divert'),papers:1+Number(f.cover==='seal')+2*Number(f.favour==='blank'),post:false}
         stage(f,6);c.log('They all drop. You feel the crowd take one huge breath above you. The boards creak. A body falls into your arms, warm and desperately alive.')
       })

@@ -12,6 +12,7 @@ const cut={
 export const hunt=(k,loose=false)=>run('read'+k+' hunt '+(loose?cut:clean)[k]+' seal')
 export const family=loose=>[table,...Object.keys(clean).map(k=>hunt(k,loose)),'go:curseRookery']
 const dog=[table,hunt('dog'),run('@curseRookery @curseDesk write formdog whenroad untilrest !wear:curseBook')]
+const wager=[dog,run('@curseRookery @still @under @fen @woods follow track fly2 fly3 bury4 fly5 @fen @woods @fen @woods stake')]
 const bowl=(k,seq)=>[run('enter'+k+' sink'),...[...seq].map(x=>'curse:sow'+(x===x.toUpperCase()?'Forward':'Back')+'ABCDEF'.indexOf(x.toUpperCase()))]
 const dreams=loose=>[family(loose),'curse:below',
   ...(loose?['bFC','FBD','EDd','cAEe','cBEFB','DfDFE']:['bfE','eDc','ADFB','cbEC','DcBAC','EfdFD'])
@@ -24,6 +25,9 @@ const pursuit=(k,path,item,then='',check=()=>true)=>({
   check:c=>c.wears(item)&&!c.f.broken&&c.done('curse:catch'+k)&&check(c)
 })
 export const tests=[
+  {name:'The Dog takes its fang back',steps:[wager,run('@fen @woods follow track fly2 fly3 bury4 fly5')],check:c=>c.count('curseFang')===1&&!c.f.broken&&!c.f.power},
+  {name:'The Dog pays back the stake even after a gift',steps:['rest','rest',wager,run('!rest @fen @woods @fen @woods stake !rest')],check:c=>c.count('curseFang')===1&&c.count('curseWax')===1&&!c.f.power},
+  {name:'Sixteen silver heads',steps:[family(false),run('@curseDesk write formgoat whenroad untilrest !wear:curseBook @curseRookery @still @under @mine follow track fly1 bury0 fly0 fly5 fly5 @under @mine @under @mine stake !rest')],check:c=>c.count('curseCoin')===1&&c.count('coin')===52&&c.f.proved.goat},
   pursuit('dog','@under @fen @woods follow track fly2 fly3 bury4 fly5','curseFang'),
   pursuit('hare','@court @free @vine @orchard follow track turn0 fly3 fly4 bury0 fly4','cursePad'),
   pursuit('eel','@court @free @quay @coast follow track fly0 bury3 bury1 bury0 fly0','curseFin'),

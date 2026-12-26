@@ -1,7 +1,7 @@
 import {styles,tier,awake} from './common.mjs'
 
-// A tide is an explicit six-hour school shift. Students choose the technique
-// themselves unless assigned. Staff can teach peers, work, or rest. Nothing
+// A tide is an explicit six-hour school shift. Unassigned pupils rest.
+// Pairs in f.relays teach a signal used on the long bench (convoy.mjs). Nothing
 // ever expires because the player took a long trip. Labour and food are local.
 export const schoolPlaces={
   mkFerry:{name:'The dry ferry',links:['mkYard'],desc:'There used to be a river here. The boat lies on its side, the upturned deck forming one long wall. There is already a chalkboard where the waterline ought to be.'}
@@ -13,7 +13,7 @@ export const schoolItems={
 const empty=()=>({skill:[0,0,0],tired:0,choice:'',called:false})
 export const schoolDefaults=()=>({
   rule:'',boat:[empty(),empty(),empty(),empty(),empty()],focus:-1,classwork:{},tides:0,rice:3,
-  roof:1,task:0,stories:[],scholar:-1,returns:0
+  roof:1,task:0,stories:[],scholar:-1,returns:0,relays:{}
 })
 const folk=[
   {
@@ -101,6 +101,54 @@ const jobs=[
 ]
 const gain=(p,k,n)=>{if(p.skill[k]<5)p.skill[k]=Math.min(5,p.skill[k]+n)}
 const has=(f,i,v)=>f.boat[i].choice===v
+// A call or a personal decision can make an earlier booking impossible.
+// Clear it before quoting the rice bill, including lessons lifted to 5.
+function release(c,i){
+  const f=c.f,p=f.boat[i],k=f.classwork[i]
+  if(k===undefined||p.tired<3&&!(k<3&&p.skill[k]>=5))return
+  delete f.classwork[i]
+  c.log(name(i)+' comes off the list for '+jobNames[k]+'. '+(p.tired>=3?'Time for a rest.':'That lesson is already learned.'))
+}
+const signals=[
+  ['Shoulder','Unload every box and collect a store for each.','One taps the pole from below. The other takes the weight before the tap can be felt through the wood. They practise with a pot of boiling water.'],
+  ['Flying change','Gain three time and shed two strain.','One runs up beside the boat. The other jumps off. For a moment all four feet are in the air. The pony, who has been watching closely, tries it too.'],
+  ['The long question','Turn up to three strain into listening.','One asks a question. The other holds up a hand for silence. They wait so long that a woman fishing off the stern looks up and answers it.']
+]
+function partners(c,add,i){
+  const f=c.f,p=f.boat[i],k=folk[i].wish
+  if(p.choice===''||p.skill[k]<4||f.relays?.[k])return
+  for(const j of active(f)){
+    if(i===j)continue
+    const q=f.boat[j],gainBy=Math.max(0,Math.min(p.skill[k],5)-q.skill[k])
+    const disabled=p.tired>=3||q.tired>=3?'Both need to be rested.':!f.rice?'Need one rice.':''
+    const [signal,help,line]=signals[k]
+    add('pair'+j,'Teach '+name(j)+' • '+signal,{group:name(i)+'’s '+styles[k]+' class',hours:3,disabled,
+      hint:'Spend one rice. Both gain one fatigue. '+(gainBy?name(j)+' gains '+Math.min(2,gainBy)+' '+styles[k]+'. ':'')+'One pair per style. On the carrier road, instead of ordinary relief • '+help},()=>{
+      f.rice--;p.tired++;q.tired++;gain(q,k,Math.min(2,gainBy))
+      ;(f.relays??={})[k]=[i,j]
+      c.log(name(i)+' shows '+name(j)+' the signal. '+line+' They draw it beside their names in the common book.')
+      release(c,i);release(c,j)
+    })
+  }
+}
+export function relay(c,add,g){
+  for(const [k,[i,j]] of Object.entries(c.f.relays||{})){
+    const [signal,help]=signals[k],pair=name(i)+' and '+name(j)
+    add('signal'+k,signal+' • '+pair,{hours:0,group:'Ferry signals',hint:help+' Uses the ferry’s relief for this journey.',
+      disabled:k==='0'&&g.boxes<=0?'No boxes left.':k==='2'&&!g.strain?'No strain to share.':''},()=>{
+      g.shelter=true
+      const n=Math.min(3,g.strain)
+      if(k==='0'){g.stores+=g.boxes;g.boxes=0}
+      if(k==='1'){g.left+=3;g.strain=Math.max(0,g.strain-2)}
+      if(k==='2'){g.belief+=n;g.strain-=n}
+      c.log('You make the sign that '+pair+' drew in the book. '+[
+        'A hand under each box. Before the load can shift, the last of it is on a little cart. The driver passes you a parcel of hot cakes.',
+        'Two runners come up behind you and take the chair at a gallop. The passenger never feels the change.',
+        'The strangers at the back take your share of the pole. You walk beside the chair. After a long silence your passenger begins again, a little further back this time.'
+      ][k])
+    })
+  }
+}
 const count=(f,k)=>Object.values(f.classwork).filter(n=>n===k).length
 const limit=f=>f.roof>=3?3:2
 function perform(c) {
@@ -156,6 +204,7 @@ function choosePupil(c,add,i){
     if(i===2){if(n)p.skill[2]+=2;else f.rice+=8}
     if(i===3&&n){p.skill[0]+=2;p.skill[1]++}
     if(i===4){if(n)p.skill[0]+=2;else for(const j of active(f))f.boat[j].skill[2]++}
+    for(const j of active(f))release(c,j)
   }))
   const others=Object.entries(f.classwork).filter(([j])=>Number(j)!==i)
   const cap=others.filter(([,k])=>k<3).length
@@ -173,11 +222,12 @@ function choosePupil(c,add,i){
     target.forEach((n,k)=>{
       if(!n)return
       const old=f.stories[k]
-      add('crew'+k,'Send for '+styles[k],{group:'Village call',hours:0,hint:'Needs '+n+' '+styles[k]+'.'+(old>=0?' Replaces '+name(old)+'.':''),disabled:p.tired===3?'Needs rest.':p.skill[k]<n?'Needs '+n+' '+styles[k]+'.':''},()=>{
+      add('crew'+k,'Send for '+styles[k],{group:'Village call',hours:0,hint:'Needs '+n+' '+styles[k]+'.'+(old>=0?' Replaces '+name(old)+'.':''),disabled:p.tired>=3?'Needs rest.':p.skill[k]<n?'Needs '+n+' '+styles[k]+'.':''},()=>{
         f.stories=f.stories.map(o=>o===i?-1:o);f.stories[k]=i;f.focus=-1;c.log(name(i)+' steps up for the '+styles[k]+' position.')
       })
     })
   }
+  partners(c,add,i)
   if(f.task===4&&p.choice!==''&&f.scholar<0)add('pass','Give the other oar to '+a.name,{group:'Succession',hours:6,hint:'Appoint your successor. The school remains open.'},()=>{
     f.scholar=i;f.focus=-1;c.give('mkBoat');c.mark('oarship','Left the dry ferry to '+a.name)
     c.log('Half the village is asleep under the benches when you put the oar in '+a.name+'’s hands. '+a.lead+'\n\n'+done(f).map(j=>folk[j].after[f.boat[j].choice]).join('\n'))
@@ -197,7 +247,9 @@ export function ferryScene(f){
     if(!p.called)return a.hello
     return a.name+' • Root / Rain / Hollow '+p.skill.join('/')+' • Fatigue '+p.tired+'/3\n\n'+(p.choice!==''?a.after[p.choice]:ready(f,i)?a.event:'Reach 3 '+styles[a.wish]+' and six total levels to hear what is on their mind.')+'\n\n'+village(f)
   }
-  return rules[f.rule][0]+' • Tide '+(f.tides+1)+' • Rice '+f.rice+' • Boards '+f.roof+'\nRoot / Rain / Hollow\n'+(roster(f)||'No students yet.')+'\n\nChoose a student to assign lessons, work or a place on the village crew. Teach up to '+limit(f)+' people at once. Only lessons consume rice. Rest at fatigue 3.\n\n'+village(f)
+  const learned=Object.entries(f.relays||{}).map(([k,[i,j]])=>signals[k][0]+' • '+name(i)+' and '+name(j))
+  const school=done(f).length?'\n'+(learned.length<3?'Settled pupils with 4 in their preferred style can teach a ferry signal to a classmate. ':'')+learned.join(' / '):''
+  return rules[f.rule][0]+' • Tide '+(f.tides+1)+' • Rice '+f.rice+' • Boards '+f.roof+'\nRoot / Rain / Hollow\n'+(roster(f)||'No students yet.')+'\n\nChoose a student to assign lessons, work or a place on the village crew. Teach up to '+limit(f)+' people at once. Rest at fatigue 3.'+school+'\n\n'+village(f)
 }
 export function ferry(c,add){
   const f=c.f
@@ -232,7 +284,7 @@ export function ferry(c,add){
     const missing=skills.findIndex((n,k)=>n&&(f.stories[k]<0||f.boat[f.stories[k]].tired>=3))
     add('answer',title,{group:'Village call',hours:3,hint:'Send a different pupil for each requested style. No tide needed. Everyone on the crew gains one fatigue.',disabled:missing>=0?'Send a rested pupil trained in '+styles[missing]+'.':''},()=>{
       c.log(story)
-      for(const i of f.stories)if(i>=0)f.boat[i].tired++
+      for(const i of f.stories)if(i>=0){f.boat[i].tired++;release(c,i)}
       f.task++;f.stories=[-1,-1,-1];f.rice+=2;c.xp('heart')
       if(f.task===4){
         c.give('mkBook');awake(c,'common','Put a boat back on a dry river','Everyone who can write puts their name in the book. Everyone who can’t draws a careful little boat. You can call them when the ground opens.')

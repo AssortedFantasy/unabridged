@@ -35,10 +35,11 @@ function result(c,p){
   const d=product(used)
   add(out,d.id,extra?2:1)
   // A single extra phial per manual firing, independent of trellis size.
-  if(!p.automatic&&p.ids[0]!==p.ids[1]&&extra&&hand(c)>=8)out[d.id]++
+  const bonus=!p.automatic&&p.ids[0]!==p.ids[1]&&extra&&hand(c)>=8
+  if(bonus)out[d.id]++
   add(out,'brewDross',sour?3:1)
   const visible=used.map((n,i)=>unknown[i]?'?':signs[n]).join(' / ')
-  return {used,left,extra,sour,cost,out,d,visible,blind:unknown.some(Boolean),ashes}
+  return {used,left,extra,bonus,sour,cost,out,d,visible,blind:unknown.some(Boolean),ashes}
 }
 const detail=(c,map)=>Object.entries(map).map(([k,n])=>n+' '+c.item(k).name).join(', ')
 function record(c,p,r,automatic=false){
@@ -52,6 +53,7 @@ function record(c,p,r,automatic=false){
   c.log((automatic?'Beak reports. ':'')+p.ids.map(k=>c.item(k).name+' ('+label(assay(c,k))+')').join(' + ')+'. '+
     label(r.used)+' · '+family(r.used)+' · '+r.d.name+(first?' discovered.':'.')+' '+r.d.text+
     '\n\nCastoffs '+label(r.left)+(r.extra?' match, doubling the dose.':r.sour?' are opposed, leaving three times the earth.':'.')+
+    (r.bonus?' Your steady hand draws one more phial from the two materials.':'')+
     ' Collected '+detail(c,r.out)+'. '+r.d.desc)
   if(first){
     const n=Object.keys(f.book).length

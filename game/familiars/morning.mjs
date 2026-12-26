@@ -40,7 +40,7 @@ export function endings(c,add,create){
 export function loop(c,add){
   const f=c.f
   if(f.pact!=='knot')return
-  for(const id of ids)if(id!==f.rider&&id!==f.loop){
+  for(const id of [...ids,'wolf'])if(body(f,id)&&id!==f.rider&&id!==f.loop){
     add('tie'+id,'Loop in '+body(f,id).name,{group:'One loop for two',hours:0,cost:{familiarsThread:1},hint:traits(skills(f,id))+'. Replaces the other end. No double bonus in that body.'},()=>{
       f.loop=id;c.log('Two necks in the same loop. You could be a mile apart.')
     })

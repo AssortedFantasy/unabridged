@@ -75,7 +75,8 @@ Wear the handglass on the Antler Stair as yourself after the hearing. You can ca
 
 - **Pike**. When Linn’s shoulder rises, parry. When her point dips, cut. When she shows the flat, thrust. Switch bodies between touches to catch her off guard. Lose once and you can help with her injuries instead. To get the half arrow, play as Tuesday after the match or leave your other body at Veil House to distract the doctor.
 - **Fig**. Pay 5 health outright, march on Pike or send the baskets by boat. A march led by Tuesday or a Pike letter holder can go peacefully. For free river transport, leave one person among the figs and take the other to the Reeds. Always return to Lace for the invitation and petition.
-- **Veil**. The hound cost four, the man two, the injury one. Reed bought the injury. Pike bought Friday. Name Pike for the pay list.
+- **Veil**. The hound cost twice the man and the man twice the injury, so they cost four, two and one. Reed paid one for the injury. Pike didn’t buy the hound. Name Pike for the pay list.
+- To insure both rings, read the entries as yourself, listen to the coins as Tuesday and bring both to Viol. After naming the buyer, pay 2 coin for the policy. At the ball, cause at least one alarm as each dancer and finish with at least two alarms. Name any partner who raised an alarm to stop the shot, collect 3 coin per remaining alarm and learn that house’s secret. Their dance partner loses 2 standing.
 - **Reed**. Listen at the lid for an exhibit or sink it for more standing. Look for the boots as Tuesday after the funeral.
 
 ### Private lives

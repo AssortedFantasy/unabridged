@@ -1,6 +1,6 @@
 import {cells,light,route,names,hues,neighbors} from './optics.mjs'
 import {lands,original} from './lands.mjs'
-import {title,field,map,crop,year,forecast,preview,labels} from './year.mjs'
+import {title,field,map,crop,year,forecast,preview,labels,townCount} from './year.mjs'
 
 export const shop='mirrorlandShop',sea='mirrorlandSea',lens='mirrorlandLens'
 const forks=f=>f.third?3:f.busy?2:f.welcome?1:0
@@ -93,7 +93,7 @@ export function outside(c,add){
       add('found','Silver a mirror for the pilot',{hours:1,input:{label:'Name the country inside',initial:'Sloe',limit:24},hint:'Make a pocket world. A year inside takes four hours out here, only when you set the lights going.'},word=>{
         f.country=word||'Sloe'
         c.give(lens)
-        c.log('Ida breathes a fine mist across a pane. A white sail tacks along the crease of your palm. “Spray from the king’s mint,” she says. “They’re scraping the silver off all the old glasses to make small change. These four families got out.”')
+        c.log('Ida breathes a fine mist across a pane. A white sail tacks along the crease of your palm. “Spray from the king’s mint,” she says. “They’re scraping the silver off all the old glasses to make small change. These four families got out. The pilot’s people make five. They’ll stay aboard till you find them a berth.”')
         c.log('“It has to have a name,” the pilot calls up. “Otherwise my feet go straight through.” You say '+f.country+' and four parcels of land come out of the sea, glistening like the insides of oysters. Her name is Linnet. She asks for a year of decent weather.')
         enter(c)
       })
@@ -159,7 +159,7 @@ function plateActions(c,add,sky){
   const f=c.f,j=f.pick,all=options(f),start=6*f.page
   for(const id of all.slice(start,start+6)){
     const tiles=swap(f,id),sim=forecast({...f,tiles},sky.r)
-    tab(add,f,'fit'+id,lands[id].name+(sim.fit[j]?' ✓':''),'pane',{group:'Landscapes',hint:other(f,id)+' · '+crop(c,id)+' · '+sim.towns.length+' towns next year.'},()=>{
+    tab(add,f,'fit'+id,lands[id].name+(sim.fit[j]?' ✓':''),'pane',{group:'Landscapes',hint:other(f,id)+' · '+crop(c,id)+' · '+townCount(sim.towns.length)+' next year.'},()=>{
       f.tiles=tiles
       c.log('You set '+lands[id].name+' down in '+cells[j]+'. The geese go up in a wheel.')
     })
@@ -181,7 +181,7 @@ function paneActions(c,add,sky){
     const sim=forecast({...f,board})
     add('turn'+k,'Set '+names[k]+' · '+hues[sim.r.tones[i]],{group:'Mirror at '+cells[i],hours:0,
       disabled:k>=3&&!forksLeft(f)&&f.board[i]<3?'Take a fork off another pane.':'',
-      hint:'Fertile   '+(labels(sim.grown)||'none')+' · '+sim.towns.length+' towns.'},()=>{
+      hint:'Fertile   '+(labels(sim.grown)||'none')+' · '+townCount(sim.towns.length)+'.'},()=>{
       f.board=board
       c.log('You tip the sky over '+cells[i]+'.\n'+route(sim.r))
     })

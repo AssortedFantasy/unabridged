@@ -30,7 +30,24 @@ export const trail=c=>{
   const f=c.f,k=f.broken
   if(!k)return ''
   const [at,id]=spoor[k]
-  return 'Repair the line at the Red Lectern'+(c.has(id)?'.':', or wear the book and hunt the '+species[k].name+' at '+c.place(at).name+' for '+c.item(id).name+'.')
+  const name=c.item(id).name
+  return 'Repair the line at the Red Lectern, or wear the book at '+c.place(at).name+' to '+(c.has(id)?'stake '+name+' on a fourth tooth.':'hunt the '+species[k].name+' for '+name+'.')
+}
+// Four teeth mean the matching relic is in the book, out of the bag.
+// A fifth bite takes it back into the field. Never issue a second copy.
+export function unstake(c){
+  if(c.f.power!==4)return
+  const [,id,name]=spoor[c.f.vow.kind]
+  if(!c.has(id))c.give(id)
+  c.log('A lump slides down the spine and into your hand. '+name+' is yours again.')
+}
+const wager={
+  dog:'You put the fang into the palm of the old man. He closes his fingers round it. Your own hand aches.',
+  hare:'One slipper on each long ear. She hears every footfall you have ever made in them. She turns to listen for the next.',
+  eel:'The swimmer sees you coming with the fin. “I knew you’d bring it back,” he says. He shows you where to sew.',
+  goat:'The Goat tastes the penny. The head on it puts out a little tongue and tastes her back.',
+  bell:'You swing it by the clapper. All the heads on the stair turn at once. It is your voice that has come out of the bell.',
+  rook:'You give it the black thumb. Now it has a hand to turn the pages with.'
 }
 // The spill leads back through a turning copy of the original scene.
 // The fugitive has one extra tooth, and the party walks the other way.
@@ -48,7 +65,7 @@ export function runScene(c){
   const b=f.field
   return summary(b)+'\n\nEveryone walks '+(b.walk>0?'forward':'backward')+' after strikes. '+(b.wash.length?'No wards in '+b.wash.map(x=>'ABCDEF'[x]).join(' or ')+'.':'')
 }
-export function field(c,add){
+export function field(c,add,line){
   const f=c.f,k=f.broken
   if(c.at===quarry){
     if(k){
@@ -73,7 +90,12 @@ export function field(c,add){
   }
   if(!k||!c.wears('curseBook'))return
   const [at,id,name,,,desc]=spoor[k]
-  if(c.at===at&&!c.has(id))add('follow','Follow the runaway '+species[k].name,{hint:name+'. '+desc},()=>{
+  if(c.at!==at)return
+  if(c.has(id))add('stake','Put the fourth tooth under your tongue',{cost:{[id]:1},hint:line+' Mend at four teeth. Release to recover the relic and a four-tooth gift if due. A fifth bite breaks the line and you must hunt again for the relic.'},()=>{
+    f.broken='';f.power=4
+    c.log(wager[k]+'\n\nThe leaf closes over it. Four teeth. Release to recover '+name+'. One more bite and it goes with the '+species[k].name+'.')
+  })
+  else add('follow','Follow the runaway '+species[k].name,{hint:name+'. '+desc},()=>{
     c.move(quarry);c.log(spoor[k][6])
   })
 }

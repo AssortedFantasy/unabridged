@@ -1,5 +1,6 @@
 import {tripItems,dispatchTick,dispatchNote,tripMenu,tripScene} from './words/trips.mjs'
 import {campaigns} from './words/replays.mjs'
+import {hosts,reach,moveIn,settlement,lift,forecast} from './words/settlement.mjs'
 // trips.mjs runs field work from the current party. if.mjs recites opt-in
 // standing orders and reads the optional 343-row djinn imprint. The original
 // delta() remains authoritative for examination, field and battle spells.
@@ -18,7 +19,7 @@ const name = {
   quill:'quill', snow:'snow', bell:'bell', stove:'stove',
   inn:'pie tin', green:'maypole', market:'scales', quay:'fog horn',
   coast:'conch', woods:'acorn', fen:'rushlight', mine:'truck', pass:'kite', ruin:'flag',
-  hen:'hen', egg:'egg', fox:'fox'
+  beet:'sugar beet', hen:'hen', egg:'egg', fox:'fox'
 }
 const first = {
   quill:[1,1,1], snow:[0,4,0], bell:[2,6,3], stove:[6,0,2],
@@ -36,7 +37,7 @@ const school = c => hall.includes(c.at)
 const onPaper = c => c.at==='wdExam'
 const remote = c => Object.hasOwn(first,c.at)
 const pinned = c => c.f.pin && c.wears('wdQuill')
-const subjects = c => onPaper(c) ? paper : ['quill','snow','bell','stove', ...remote(c)?[c.at]:[], ...pinned(c)&&c.f.pin!==c.at?[c.f.pin]:[]]
+const subjects = c => onPaper(c) ? paper : [...new Set(['quill','snow','bell','stove', ...remote(c)?[c.at]:[], ...reach(c,field), ...pinned(c)?[c.f.pin]:[]])]
 const board = c => onPaper(c) ? c.f.sheet : c.f.bank
 const line = (id,row) => name[id]+' '+row.join('/')
 const register = c => 'Heat / weight / voice (0–6) · '+subjects(c).map(id=>line(id,board(c)[id])).join(' · ')
@@ -153,7 +154,6 @@ const field = {
   pass:[0,4,3,{cloth:2,rope:1},'Send up a hot kite for salvage','A thermal carries the hook to the old wreck high on the scree. What looked like a ship is mostly wedding dresses.',3],
   ruin:[2,4,3,{ink:2},'Question the flag about the siege','It recites the names of the deserters. Families, pets, ranks. When it finishes, the list bleeds through the cloth into your pots.',2]
 }
-const hosts = {inn:'the inn beds',market:'the cloth hall',quay:'the ferry sheds'}
 // The lead shoe is a wearable reservoir. Pinning changes what may be named,
 // never a transfer already cast. A field object remains at its real address.
 function quill(c,add){
@@ -176,20 +176,25 @@ function quill(c,add){
       q[i]=6;c.log('The lead absorbs the last grains. '+line('quill',q)+'.')
     })
 }
-function outdoors(c,add){
-  const f=c.f, id=c.at, row=f.bank[id]
+function fieldJob(c,add,id,aloft=false){
+  const f=c.f, row=f.bank[id]
   const [i,need,spend,reward,label,story,hours]=field[id]
   const ok=need?row[i]>=need:!row[i]
   const req=name[id]+' needs '+(need?'at least '+need:'zero')+' '+qualities[i]+'.'
   add('work'+id,label,{
-    group:'Applied magic',hours,disabled:ok?'':req,
-    hint:(need?'Uses '+spend+' '+qualities[i]:'Restores 4 weight')+'. Earn '+Object.entries(reward).map(([key,n])=>n+' × '+c.item(key).name).join(', ')+'.'
+    group:aloft?'Above '+c.place(id).name:'Applied magic',hours,disabled:!ok?req:aloft&&!f.bank.snow[2]?'Give the snow 1 voice to call the geese.':'',
+    hint:(aloft?'Spend 1 snow voice for a return flight. ':'')+(need?'Uses '+spend+' '+qualities[i]:'Restores 4 weight')+'. Earn '+Object.entries(reward).map(([key,n])=>n+' × '+c.item(key).name).join(', ')+'.'
   },()=>{
+    if(aloft){f.bank.snow[2]--;c.log('Three geese lower you into '+c.place(id).name+' on a length of washing line. One stays on the roof to haul you up after.')}
     row[i]+=need?-spend:4
     for(const [key,n] of Object.entries(reward)) c.give(key,n)
     c.xp(['craft','wild','heart'][i])
     c.log(story)
   })
+}
+function outdoors(c,add){
+  const f=c.f, id=c.at, row=f.bank[id]
+  fieldJob(c,add,id)
   if(f.vote&&!f.end&&hosts[id]&&!f.hosts.includes(id)){
     add('host'+id,'Arrange lodgings in '+hosts[id],{group:'Quartering',disabled:row[2]<2?'Give the '+name[id]+' at least 2 voice to interpret.':'',hint:'Consumes 2 voice. Opens the option to resettle the village.'},()=>{
       row[2]-=2; f.hosts.push(id)
@@ -304,7 +309,7 @@ function village(c,add){
   })
   function settle(key,label,reason,text){
     add(key,label,{group:'Casting vote',disabled:reason,hours:4,hint:'Permanent choice. '+aftermath[key]},()=>{
-      f.end=key; c.mark(key,titles[key]); c.xp('heart',3); c.log(text+' '+aftermath[key])
+      f.end=key; c.mark(key,titles[key]); c.xp('heart',3); c.log(text+' '+aftermath[key]);moveIn(c)
     })
   }
   settle('freehold','Raise Stint beside the Keep',!f.map?'Survey the fields first.':snow[1]!==6||snow[0]<3?'Snow needs 6 weight and at least 3 heat.':'',
@@ -353,13 +358,16 @@ const tests=[
     'go:fen',cast(2,'stove','fen'),wd('workfen'),
     'go:woods','go:green','go:inn',cast(0,'stove','inn'),wd('workinn')],
     check:c=>['ink','cloth','ore','gem','herb','wood','fish'].every(id=>c.has(id))&&c.has('bread',5)},
-  {name:'Flight of Stint',steps:[fly,cast(1,'snow','bell'),cast(2,'stove','snow'),wd('listen'),wd('flight'),wd('harvest')],
-    check:c=>c.done('words:flight')&&c.has('fish',4)},
-  {name:'A mile of farmland',steps:[council,wd('ring'),wd('halfLesson'),cast(0,'stove','snow','half'),cast(1,'bell','snow'),wd('listen'),wd('survey'),wd('freehold'),wd('harvest')],
-    check:c=>c.done('words:freehold')&&c.count('coin')>=20},
+  {name:'Flight of Stint',steps:[fly,cast(1,'snow','bell'),cast(2,'stove','snow'),wd('listen'),wd('flight'),
+    cast(0,'stove','inn','one'),wd('workinn'),cast(0,'stove','snow'),cast(1,'stove','woods'),wd('workwoods'),wd('harvest')],
+    check:c=>c.done('words:flight')&&c.has('fish',4)&&c.has('wood',4)&&c.f.bank.woods[1]===3&&c.f.bank.snow[2]===0},
+  {name:'A mile of farmland',steps:[council,wd('ring'),wd('halfLesson'),cast(0,'stove','snow','half'),cast(1,'bell','snow'),wd('listen'),wd('survey'),wd('freehold'),wd('harvest'),
+    wd('earth'),cast(0,'bell','beet'),cast(1,'bell','beet','one'),'rest',wd('roots'),wd('out'),'go:ruin','go:pass',cast(0,'stove','beet')],
+    check:c=>c.done('words:freehold')&&c.count('coin')>=20&&c.done('words:roots')&&c.f.bank.beet[0]===3},
   {name:'Three homes',steps:[council,wd('ring'),'go:ruin','go:pass','go:market',cast(2,'stove','market'),wd('hostmarket'),'go:quay',wd('hostquay'),'go:market','go:green','go:inn',cast(2,'bell','inn'),wd('hostinn'),
-    'go:green','go:market','go:pass','go:ruin','go:wdSchool',cast(0,'stove','snow'),wd('listen'),wd('disperse'),wd('harvest')],
-    check:c=>c.done('words:disperse')&&c.has('cloth',3)},
+    'go:green','go:market','go:pass','go:ruin','go:wdSchool',cast(0,'stove','snow'),wd('listen'),wd('disperse'),wd('harvest'),
+    wd('threadinn'),cast(2,'inn','market'),wd('thread'),wd('threadmarket'),cast(2,'quay','market','one'),wd('workmarket')],
+    check:c=>c.done('words:disperse')&&c.has('cloth',3)&&c.at==='market'&&c.f.bank.market[2]===1},
   {name:'Three papers',steps:[fly,wd('halfLesson'),wd('twist'),wd('exam'),
     cast(0,'hen','egg','choir'),cast(1,'hen','fox','choir'),wd('pass'),
     cast(0,'hen','egg','half'),cast(2,'egg','hen','half'),wd('pass'),
@@ -397,6 +405,7 @@ export default {
       details.push('Paper '+(f.grade+1)+' · '+f.moves+' of '+g.limit+' spells used. '+(balanced(f)?'All three balanced.':g.tip))
     }
     if(school(c)||onPaper(c)||d) details.push(register(c))
+    if(school(c)&&c.f.ripens)details.push(forecast(c))
     if(d) details.push((phrase(d.parts)||'Choose a root')+' …')
     if(details.length) return details.join('\n\n')
   },
@@ -418,6 +427,7 @@ export default {
     else if(c.at==='wdFlake') village(c,add)
     else if(onPaper(c)) examination(c,add)
     else if(remote(c))outdoors(c,add)
+    if(f.end)settlement(c,add,field,fieldJob)
   },
   after(c,a,prev){
     if(c.f.trips?.mode&&c.at!=='wdSchool')c.f.trips.mode=''
@@ -429,11 +439,13 @@ export default {
     while(f.echo&&f.echo.next<=to){
       // At the same hour a spoken echo just beats the delivery.
       dispatchTick(c,f.echo.next-1,field)
+      lift(c,f.echo.next-1)
       const e=f.echo, result=enact(f.bank,e.p,'one')
       c.log('Echo of '+phrase(e.p)+'. '+(result||'The line breaks.'))
       e.next+=2
       if(!result||!--e.left) f.echo=null
     }
+    lift(c,to)
     dispatchTick(c,to,field)
   },
   journal(c){
@@ -443,6 +455,7 @@ export default {
     if(f.mole===1) notes.push('Mole needs a weightless kite with at least 2 voice on the High Drovers’ Road.')
     if(f.mole===2&&!f.letter) notes.push('Help Mole deliver his letter at Shingle Bay.')
     if(f.echo) notes.push('Echo · '+phrase(f.echo.p)+' · '+f.echo.left+' left, next in '+(f.echo.next-c.hour)+'h.')
+    if(f.ripens)notes.push(forecast(c))
     if(dispatchNote(c))notes.push(dispatchNote(c))
     if(pitNote(c))notes.push(pitNote(c))
     if(f.upper||f.lower)notes.push(note(f,phrase))

@@ -11,8 +11,8 @@ Use **Find a landscape** to browse sources, crops, gifts and growing conditions.
 - Gold travels right from A2. Blue travels down from B1. A plain pane lets both through. A rising mirror turns rightward light up and downward light left. A falling mirror turns rightward light down and downward light right. Forks also let the beam travel straight.
 - Choose a pane to change its mirror, put down another landscape, swap two landscapes, ferry a family or name a settlement. Editing costs no time. A family stays in its pane when you move the land underneath it. Neighbours share a side.
 - On fertile land with at least one family, a new family arrives each year. At three families, the new arrival follows the light to the nearest fertile opening. They can change beams at a crossing. One family leaves by the same route from each pane with unsuitable light. Darkness always lets families stay.
-- The ark takes up to nine families who can’t find a berth. Once it fills, everyone else stays put. You can move a family onto the ark and put them ashore elsewhere, even on empty sea.
-- Five families ashore give you one fork and two slots for saving arrangements. Three towns at once give you another fork. Recalling a map changes only the mirrors and landscapes.
+- Four families start on land and the pilot’s family starts on the ark. You can put them ashore right away, even on empty sea. The ark holds up to nine families. Once it fills, everyone else stays put.
+- Finish a year with five families ashore to get one fork and two slots for saving arrangements. Three towns at once give you another fork. Recalling a map changes only the mirrors and landscapes.
 
 ### Linnet’s cutter
 

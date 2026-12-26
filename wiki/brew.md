@@ -33,6 +33,10 @@ Carry any number of bottles. One cordial and one vice can circulate at a time. E
 
 At [the White Apron](feast.md), Livery of wolves and Bramble vice trigger once when you cook a plate. Moving ingredients to and from the board costs no doses.
 
+Red clover and Leech vice react to wounds. Taking off equipment that raises your maximum health leaves both doses intact.
+
+Combine High summer with Swift from [The three wishes of Qes](djinn.md) to finish two-hour day jobs instantly. Each of the five jobs still uses a charge and gives one spent earth.
+
 ### Writing Room and Pelican
 
 Beak can conduct a six-batch series while you travel. Make six distinct pairs yourself and discover at least one pair in the family you want. Each series takes two of each garden ingredient. Collect partial results or return after 24 hours.

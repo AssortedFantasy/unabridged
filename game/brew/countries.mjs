@@ -292,7 +292,7 @@ function folding(c,add){
   if(o){
     decant(c,add)
     const {ready,hours}=inside(c)
-    add('boilwait','Wait for the '+(ready?'next':'first')+' draw',{hours,hint:'Time passes everywhere.'},()=>{
+    add('boilwait','Wait for the '+(ready?'next':'first')+' draw',{scheduled:true,hours,hint:'Time passes everywhere.'},()=>{
       c.log('An entire cloud system goes by in the window.')
     })
     add('forecast','Read the six draws',{hours:0},()=>{

@@ -31,11 +31,11 @@ Grant any two to reach the great eye under the square. All three earn the passen
 
 ### Marching
 
-Wake the elephant and lead Qes from Ibis Gate. Alight to visit the actual place or return through the wick to where you entered. The elephant stays where you left her. Making camp fills food, water and guard for free. Storms, heat, frost and rain affect prices, which are fixed when you choose a march.
+Wake the elephant and lead Qes from Ibis Gate. Alight to visit the actual place or return through the wick to where you entered. The elephant stays where you left her. Making camp fills food, water and guard for free. With Deep on your skin you can also pour 4 water down the wick for 1 breath, even from another crossroads. The grass cloak doubles that to 8. Storms, heat, frost and rain affect prices, which are fixed when you choose a march.
 
 Buy freight for 2 coin and check the moon chart for buyers. Each basket pays 6 coin, a sample and a seal. A True heart doubles the coin. Build a stockade for two seals to make that destination cheaper to reach. With True feet you can march straight to any of them. Three stockades earn the League colours.
 
-Get one clue from each pair in the journal. After the last one, Little Moon starts three stops ahead. She advances one stop per march on the moon chart, even when you take a shortcut. Hang a bell to delay her, put Silent on the feet to stop her moving, or meet her at the indicated next stop. Run out on the trunk before marching again.
+Get one clue from each pair in the journal. After the last one, Little Moon starts three stops ahead. She advances one stop per march on the moon chart, even when you take a shortcut. Hang a bell to delay her for three marches (five with True on the tusks when she reaches it), put Silent on the feet to stop her moving, or meet her at the indicated next stop. Run out on the trunk before marching again.
 
 ### The silver mill
 

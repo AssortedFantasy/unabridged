@@ -96,6 +96,7 @@ const fileAppeal=[deskYear,sc('years later receipt'),'go:free','go:quay','go:mar
 const backToCourt=['school:sendback','go:quay','go:free','go:scYard']
 const background=(id,skill,trade)=>['path:past','path:past'+id,'path:train'+skill,'path:take'+trade]
 tests.push(
+  {name:'the dormitory keeps its own hours',steps:[background('mill','craft','clock'),'path:use',door,sc('enter0 sleep bell ring hall common see3 rise')],check:c=>c.time===6&&c.state.flags.path.charge===3},
   {name:'the clerk is kept outside',steps:[background('cell','guile','salt'),fileAppeal],check:c=>c.f.redress.proof&&!c.f.redress.private},
   {name:'the joiner lifts the handle',steps:[background('mill','craft','join'),fileAppeal],check:c=>c.f.redress.private&&!c.f.redress.proof},
   {name:'the apprentice keeps the hours',steps:[background('mill','craft','join'),fileAppeal,sc('redressproof redresscraft'),backToCourt,sc('splitfile reply')],check:c=>c.has('scCopy')&&c.done('school:filedivide')},

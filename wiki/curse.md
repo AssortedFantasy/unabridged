@@ -19,11 +19,13 @@ After your first case, fit a bigger beak or extra wings. Dog wax or [Candle rush
 
 Write at the Red Lectern after settling the whistling boy’s case. Choose the creature and two events. Wear the book on your back to start. Each bite adds the listed bonuses up to three times. A fourth breaks the line. Repair it at the lectern for free. Unequip the book to pause the line with your current bonuses suspended.
 
-The second event clears your teeth and pays a parting gift if you had any teeth. One gift per day across the whole book. The release wins ties, even at zero. Actions here in Mother Dight’s story never trigger the book. Releasing at three teeth for the first time with each creature earns witch ivory. After reaching Amar through the [Velvet Border](wrath.md), the war there can serve as a bite or release.
+The second event clears your teeth and pays a parting gift if you had any teeth. One gift per day across the whole book. The release wins ties, even at zero. Actions here in Mother Dight’s story never trigger the book. Releasing at three or more teeth for the first time with each creature earns witch ivory. After reaching Amar through the [Velvet Border](wrath.md), the war there can serve as a bite or release.
 
 ### The fourth tooth
 
 You can follow a broken curse into the country instead of mending it at home. Read your journal and wear the book at the place named. This time the fugitive has an extra tooth, the pieces start in new houses and everyone walks after strikes. The old fates stay as you left them. Win for a repaired book and a relic. Leaving the pursuit resets the attempt.
+
+If the same creature escapes while you have its relic, return to its haunt with the book on. You can put the relic in the book to hold **four teeth**. Release for a four-tooth gift if due (16 coin for the Goat). The relic comes back even if the gift is spent, the Dog saves you or you erase or replace the line. One more bite breaks the line and takes the relic away. Hunt again to recover it. You can always decline the wager and mend the leaf at the lectern.
 
 | Fugitive | Place | Special effect while worn |
 | --- | --- | --- |
@@ -58,6 +60,6 @@ After the pot, clear the orchard and fleet, then the mint and war. Settle all si
 
 Wear the mask from the nest to hear three offers. Only the final promise is permanent. Houndfell protects your book from breaking, the Lantern Sea lets the margin pay a second gift at three teeth and the Velvet Border reverses your line while you wear the mask. If you took the Houndfell offer, leave a window open at the lectern when you want to chase a fugitive.
 
-In the first pair of houses go east twice, south, west twice, then south twice. Finish the first six pairs to earn the hem of the double dress. Wear it for full-strength gifts regardless of the number of teeth. You still need three real teeth to earn ivory or pay out the gift in the margin.
+In the first pair of houses go east twice, south, west twice, then south twice. Finish the first six pairs to earn the hem of the double dress. Wear it for gifts worth at least three teeth. You still need at least three real teeth to earn ivory or pay out the gift in the margin.
 
 The seventh pair gives a shoe that allows a second gift per day while worn. Go back to the Upper Fire and choose the house as a companion to help win two bloodlines at once.

@@ -22,6 +22,8 @@ A newborn holds two breath, plus one per lesson. Sleepers recover one every thre
 
 Lullabies give Might, Stealth or Focus. You can change them at the washing line.
 
+The pike’s **Swallow and transform** menu shows recipes even when you’re short of supplies. For a friend at [Houndfell](pack.md), try turning one salt into three fish. Each transformation takes an hour and one breath, except iron into a gem, which costs three breath.
+
 ## Lend your body
 
 Finish all three lessons with one animal, wake inside it and offer the other end of the lead. Your animal gets a day in your human body. It visits three posts, spending four hours at each. The journal tells you where your body is and what the animal intends to do. Its own decisions follow the lessons you gave it and never spend your belongings.
@@ -64,7 +66,7 @@ Wake in the wolf to follow the calf to its current harbour for one breath. Spend
 
 Finishing the five runs unlocks the huntsman’s voice and repeatable rescues. Each rescue pays six coin and a Hunt thread, or ten coin and two threads without a catch.
 
-After hearing Meck and Bette out, you can **cut both ends free** for instant changes and calls, or **make a loop for two** to add a second animal’s traits for one Hunt thread. This choice is permanent. A loop never doubles the same body.
+After hearing Meck and Bette out, you can **cut both ends free** for instant changes and calls, or **make a loop for two** to add a second animal’s traits for one Hunt thread. This choice is permanent. You can loop in the invited wolf too. A loop never doubles the same body.
 
 ### The three outings
 

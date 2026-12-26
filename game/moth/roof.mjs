@@ -118,8 +118,9 @@ function keep(c,n,i,id){
 }
 function forecast(q){
   const {n,bumps,delivery}=q
+  const pear=delivery.some(([i])=>i===5)
   return ['Beat '+n.t,bumps.length?'HIT · '+bumps.join(', '):'safe',delivery.length?'deliver':'',
-    n.t>=n.limit||n.alarm>=3?'outing ends':''].filter(Boolean).join(' · ')
+    n.alarm>=3||n.t>=n.limit&&!pear?'outing ends':pear?'+3 beats':''].filter(Boolean).join(' · ')
 }
 function perform(c,q,line){
   const f=c.f,n=q.n
@@ -175,7 +176,7 @@ export function roofActions(c,add){
   const x=lead(n)
   function act(id,label,param=null,group='On the tiles',hint='',disabled=''){
     const q=simulate(n,id,param)
-    add('tile'+id+(param??''),label,{hours:0,group,disabled,hint:[hint,forecast(q)].filter(Boolean).join(' ')},()=>perform(c,q,label))
+    add('tile'+id+(param??''),label,{hours:0,group,disabled,hint:disabled?hint:[hint,forecast(q)].filter(Boolean).join(' ')},()=>perform(c,q,label))
   }
   if(f.pane==='talent'){
     talents(c,add,n,x,act);panel('','Back to the roof');return

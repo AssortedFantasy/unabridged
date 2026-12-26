@@ -10,6 +10,9 @@ const nine=[six,trip(3,...Array(12).fill('wait'),'blanket','wait','take2',2,1,0)
 const cats=trip(1,2,'wait','hold0',...Array(7).fill('wait'),'blanket',5,'take10',0)
 const picnic=i=>m('loft','pet'+i,'train','picnic','house')
 export const roofTests=[
+  {name:'A pear at first light',steps:[door,m('welcome34','upstairs','climb',...Array(9).fill('tilewait'),
+    'tilego4','tilego8','tilego12','tiletake5','tileblanket','tilego8','tilego4','tilego0')],
+    check:c=>c.f.attic.includes(5)&&c.f.roof?.t===18&&c.f.roof.limit===21},
   {name:'A rooted switch and a midair handoff',steps:[first,m('roofprints','fold8'),trip(4,8,12,'take9','blanket',8,4,0),
     m('climb','pilot1','tilego5','tilego2','rooftalent','tilemagic0','pilot0','tilego11','tiletake6','tilego7','tilego6',
       'pilot1','tilego6','pilot0','tileblanket','rooftalent','tilegive1','pilot1','tilego1','tilego0')],

@@ -56,6 +56,22 @@ tests.push(
 
 export const roadStart=[door,arts(2),school,'go:mkYard','go:mkFerry','go:mkLong','monk:circle','go:red',
  m('teacher meet0 hands show0 show1 show2 show2 roadstyle2 station roof2 labour'),'go:mkLong']
+tests.push(
+ {name:'a village call releases an exhausted cook',steps:[door,arts(),'go:mkYard','go:mkFerry',school[2],
+   m('pupil0 crew1 pupil1 crew0 answer pupil0 assign3 pupil0 crew1 pupil2 crew2 answer tide')],
+   check:c=>c.f.boat[0].tired===2&&c.f.rice===4},
+ {name:'the pupils teach one another and carry the signals on',steps:[roadStart,'go:mkFerry',
+   m('tide tide pupil0 pair1 roll pupil1 pair2 roll pupil2 pair0 roll'),'go:mkLong',
+   m('lineboard runtrip0 signal0'),c=>{
+     const g=c.f.line.work
+     if(g.boxes||!g.shelter||c.f.boat[0].skill[2]!==2)throw Error('Ferry pair failed to unload the chair')
+     return 'monk:relief'
+   },'go:mkLong',m('lineboard runtrip0 signal1'),c=>{
+     if(c.f.line.work.left<14)throw Error('Flying change lost time')
+     return 'monk:relief'
+   },'go:mkLong',m('lineboard runtrip0 move1 roadreply1 signal2')],
+   check:c=>c.f.line.work.shelter&&c.f.line.work.belief>=3}
+)
 export const firstPassenger=[m('lineboard runtrip0 move2 roadreply0 move0 station roof1 labour move2 station roof0 labour'),
  'go:woods','go:fell','go:red','go:mkLong']
 export const examPassenger=[m('lineboard runtrip1 move0 roadreply0 move2 move0'),'go:high','go:frost','go:red','go:mkLong']

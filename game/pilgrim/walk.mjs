@@ -32,7 +32,7 @@ export function observe(c,a,prev) {
   let ok=false
   if(w==='hearth')ok=gain('bread')||gain('fish')
   if(w==='steps')ok=earned('heart')||earned('blade')
-  if(w==='flour')ok=a.hours>=2
+  if(w==='flour')ok=a.hours>=2&&!a.scheduled
   if(w==='coal')ok=a.cost.ink||a.cost.oil||earned('lore')
   if(w==='salt')ok=c.count('coin')<(prev.bag.coin||0)
   if(w==='ridge'&&a.id.startsWith('go:')){
@@ -77,6 +77,33 @@ export function wayStatus(f) {
 }
 const point=(f)=>paths[f.route.k].places[f.route.i]
 const canMeet=r=>r.startedWith&&!r.friend&&!r.metAgain
+// A walk with one stop of each kind leaves a question for the local meeting.
+// walks[k] keeps all readings, so a second trip cannot erase a pending return.
+const questions={
+  hearth:'Three women come to the door with a stool. The cook they want to retire is still at the stove. “Where will she sit tomorrow?”',
+  steps:'A man who stood in the crowd has brought his own name on a scrap of paper. “Which side do I go on?”',
+  flour:'A mason has brought the key to the sluice. He can let the water through, if someone will say whose mill this is.',
+  coal:'One lamp comes back. The widow turns it upside down and shakes out a week’s pay in little copper discs. “Anybody see who put that in?”',
+  ridge:'They find the owner of the coat walking down the other side of the pass. His widow has already drawn the allowance.',
+  salt:'There are two receipts for the same voyage. Both bear the mark of a man who never learned to write. The women have put them in separate envelopes.'
+}
+const unanswered=c=>Object.keys(c.f.walks).filter(k=>c.f.walks[k].includes(4)&&!c.done('pilgrim:return'+k))
+export const returns=c=>unanswered(c).map(k=>roadNames[k]+' · open the road book at '+c.place(paths[k].ward).name+' to answer a question.')
+function settle(c,add,k){
+  const d=current(c),group=roadNames[k]
+  add('returnfile','Call the witnesses back',{group,hours:6,disabled:c.done('pilgrim:living'+k)?'The testimony is already on file.':'',hint:'Settle the question. Establish permanent standing in this ward.'},()=>{
+    c.mark('return'+k,'Reopened the record on '+roadNames[k])
+    c.mark('living'+k,'Found living witnesses on '+roadNames[k])
+    c.log(paths[k].finding+' The findings enter the rolls at '+name(c.at)+'.')
+  })
+  add('returnwork','Leave the names out and organize relief',{group,hours:4,disabled:d.fed&&d.peace?'Already fed and protected this term.':'',hint:'Settle the question. Feed and protect this ward for the term. No new public record.'},()=>{
+    c.mark('return'+k,'Kept the confidence of '+roadNames[k])
+    if(!d.fed)d.want=clamp(d.want-1)
+    if(!d.peace)d.fear=clamp(d.fear-1)
+    d.fed=d.peace=true
+    c.log('You tear the page out and turn it over. One column for the kitchen, one for the watch. All afternoon people come in to put a cross in one or the other. The last man puts his cross across the line.')
+  })
+}
 function relief(p,answers=[]){
   const count=i=>Math.min(2,answers.filter(a=>a===i).length)
   return 'At journey’s end · '+name(p.ward)+' · rites protect ('+count(0)+'/2), practical stops feed ('+count(1)+'/2), research establishes local standing ('+count(2)+'/2).'
@@ -102,7 +129,7 @@ export function roadScene(c){
     const [,title,desc]=point(f),{w,n}=effort(c)
     return title+' · '+w.kind+', '+w.temp+'° · '+n+' strain · carrying '+r.load+'/6.\n'+relief(paths[r.k],r.answers)+'\n\n'+desc+(r.friend?' '+paths[r.k].companion+' waits nearby. Trust '+r.trust+'/3.':'')
   }
-  if(f.pack==='book')return [routeStatus(c),wayStatus(f)].filter(Boolean).join('\n\n')
+  if(f.pack==='book')return [routeStatus(c),wayStatus(f),...unanswered(c).filter(k=>paths[k].ward===c.at).map(k=>questions[k])].filter(Boolean).join('\n\n')
   if(f.pack==='ways')return 'Choose a practice. It changes your traits while active. Outside work builds up to two uses. Changing or leaving loses accumulated uses.'
 }
 export function roadBook(c,add) {
@@ -127,6 +154,7 @@ export function roadBook(c,add) {
         f.pack='ways'; c.log(roadScene(c))
       })
       if(f.way)apply(c,add)
+      for(const k of unanswered(c))if(paths[k].ward===c.at)settle(c,add,k)
       if(c.hp<c.maxHp)add('dress','Bind a wound (+7 health)',{group,hours:0,cost:{pgSalve:1}},()=>{
         c.heal(7);c.log('You undo the little roll. It takes the full length and a scrap of thread to make it hold.')
       })
@@ -177,14 +205,16 @@ function arrive(c,r) {
   const witness=r.answers.filter(n=>n===2).length
   const count=r.answers.filter(n=>n===0).length
   const practical=r.answers.filter(n=>n===1).length
-  const reading=r.answers.every(n=>n===3)?2:witness>=2?3:count>=2?0:1
+  const reading=r.answers.every(n=>n===3)?2:witness>=2?3:count>=2?0:practical>=2?1:new Set(r.answers).size===4?4:5
   if(!f.walks[k]) {
     c.mark(k,'Walked '+roadNames[k])
     c.give(p.gift)
     c.log('The old walkers leave you '+c.item(p.gift).name+'. '+p.boon+' Practice as a '+practice[k][0]+' through the road book.')
   }
   f.walks[k]=[...new Set([...(f.walks[k]||[]),reading])]
-  c.log(reading===3?p.finding:reading===2?p.silent:!r.friend&&reading===0&&p.alone?p.alone:p.finish[reading])
+  if(reading===4)c.log(questions[k]+(c.done('pilgrim:return'+k)?' The district remembers your answer.':' Open your road book at '+c.place(p.ward).name+' to answer at the local meeting.'))
+  else if(reading===5)c.log('The clerk turns back to '+p.places[r.answers.indexOf(3)][1]+'. “Just the name?” You nod. She folds the page to leave room for another hand.')
+  else c.log(reading===3?p.finding:reading===2?p.silent:!r.friend&&reading===0&&p.alone?p.alone:p.finish[reading])
   const d=f.towns[p.ward]
   if(count>=2&&!d.peace){
     d.peace=true;d.fear=clamp(d.fear-1)

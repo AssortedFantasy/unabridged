@@ -33,7 +33,12 @@ tests.push(
 
 const walkingHome=pack('hide listen calve drive0 push steady bolt sluice drive1 steady push easy steady push easy push easy drive2 push steady easy steady push steady easy steady push sailbird vote0 ribs out')
 const daylight=[family,steps('go:fell'),walkingHome,steps('go:familiarsWheel'),letter,steps('outside wolf open wakewolf scent')]
+const changeWolf=pack('hide hills hill1 trailfish pad bite home hills hill2 trailram pad pad bite trailram pad bite home circle kin2 gift share secret bond pup back wheel turn circle teach back wheel turn circle heir out')
 tests.push(
+  {name:'A wolf older than the heir',steps:[family,steps('go:fell'),walkingHome,steps('go:familiarsWheel'),letter,steps('outside wolf go:fell'),changeWolf,steps('go:familiarsWheel open wakewolf scent'),pack('dayhunt bay')],
+    check:c=>c.f.pack.wolf.generation===0&&c.state.flags.pack.generation===1&&c.state.flags.pack.track.air===6},
+  {name:'Two on a grey lead',steps:[finish,steps('knot outside go:fell'),walkingHome,steps('go:familiarsWheel wolf open tiewolf wakewolf')],
+    check:c=>c.f.loop==='wolf'&&c.trait('sight')===2&&c.trait('wild')===2},
   {name:'wolf in daylight',steps:[daylight,pack('dayhunt pad pad cast pad pad bay invite dayback')],check:c=>c.done('pack:daylight')&&c.done('familiars:wolf')&&c.state.flags.pack.calf.sizes.deer===1&&c.at==='high'&&c.trait('sight')>=2},
   {name:'walk out of a wild chase',steps:[daylight,pack('dayhunt dayback'),steps('open wakeself call fetchwolf close')],check:c=>c.f.pack.wolf.at===c.at&&c.at==='familiarsWheel'&&!c.state.flags.pack.track}
 )

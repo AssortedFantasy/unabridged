@@ -1,5 +1,6 @@
 import {weather} from '../weather/climate.mjs'
 import {styles} from './common.mjs'
+import {relay} from './ferry.mjs'
 import {stops,stopNames,schools,keepers,chartered,usable,recruits,where,trail} from './houses.mjs'
 import {remember,settleIn} from './shift.mjs'
 
@@ -179,6 +180,7 @@ function pause(c,g,p,add){
       g.boxes--;g.rested.push(i);c.log('A cart from town takes the box as far as the next change of horses. You tie a plain red string round it so the loaders know to send it on.')
     })
   }
+  if(!g.shelter&&c.has('mkBook'))relay(c,add,g)
   if(!g.shelter&&c.has('mkBook'))add('schoolaid','Send to the ferry for relief',{hours:0,group:'Roadside',hint:'Once per journey. End strain, gain two stores.'},()=>{
     g.strain=0;g.stores+=2;g.shelter=true;c.log('The first person to arrive has got up from the supper table without finishing. She is still chewing as she takes the pole.')
   })

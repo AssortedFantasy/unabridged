@@ -1,4 +1,4 @@
-// Pure preview shared by all drives. The five-member queue never grows.
+// Pure preview shared by all drives. The window holds one beast out of five.
 // Only a living herd can clear a leg, but a finishing stroke beats the attack.
 import {dangers,journeys,laws} from './skies.mjs'
 import {cardOf,call,teamName} from './herd.mjs'
@@ -30,7 +30,7 @@ export function profile(s){
   return [
     journeys[s.route].name+' · '+(s.leg+1)+'/'+count(s)+' · '+d.name+' · Attack '+threat(s)+', then '+threat(s,1),
     'Life '+s.hp+'/32 · Pace '+s.pace+'/'+distance+' · Horn '+s.horn+'/'+body+' · '+(s.last.map(i=>call[i]).join(' → ')||'No calls yet')+(buffs.length?' · '+buffs.join(', '):''),
-    'Front · '+q.slice(0,3).join(', ')+'   /   Waiting · '+q.slice(3).join(', '),
+    'Front · '+q.slice(0,3).join(', ')+'   /   Waiting · '+q.slice(3).join(', ')+(s.pane?'\nBehind glass · '+teamName(s.pane,s)+' · Clear in '+s.ticks+' or take double the stored loss ('+s.debt+' so far).':''),
     (laws[d.rule]||'')+' Reach either target to move on. Three different calls in a row give +3 Pace, Horn and Hide. Repeat the last to heal 2.'
   ].join('\n\n')
 }
@@ -76,13 +76,25 @@ function stroke(previous,index,side){
   if(blow&&rule==='pursuit')s.pace=Math.max(0,s.pace-3)
   if(blow&&rule==='wolf'&&!surge)s.horn=Math.max(0,s.horn-3)
   s.frozen=rule==='frost'&&blow>0
-  s.hp=Math.max(0,Math.min(32,s.hp+m)-blow-toll)
+  let loss=blow+toll,glass=''
+  // The window catches life loss, not the effects of being struck, e.g. frost.
+  if(s.pane){
+    s.debt+=loss
+    loss=0
+    if(clear||--s.ticks===0){
+      loss=clear?0:2*s.debt
+      glass=(clear?'window clears':'glass breaks, lose '+loss)+' · '+teamName(s.pane,s)+' returns'
+      s.queue.unshift(s.pane)
+      s.pane=''
+    }else glass='stored '+s.debt+' · '+s.ticks+' to clear'
+  }
+  s.hp=Math.max(0,Math.min(32,s.hp+m)-loss)
   s.double=s.wild=s.wing=s.burn=s.pin=s.silent=false
   s.guard=s.aid=0
   s.beat++
   const hint=[
     call[card.t]+(surge?' stampede':same?' repeat':''),
-    'Pace → '+s.pace,'Horn → '+s.horn,'Life → '+s.hp,
+    'Pace → '+s.pace,'Horn → '+s.horn,'Life → '+s.hp+(glass?' · '+glass:''),
     clear==='both'?'both targets':clear==='pace'?'pass by':clear==='horn'?'break through':s.hp?'Next · '+s.queue.slice(0,3).map(k=>teamName(k,s)).join(', '):'herd scatters'
   ].join(' · ')
   return {s,k,card,clear,surge,same,hint,id:'drive'+index+side,label:teamName(k,s)+' · '+card.name}
@@ -105,6 +117,7 @@ export function advance(s,outcome){
 export function support(s,key){
   const next={...s,queue:[...s.queue]}
   switch(key){
+    case 'pane':next.pane=next.queue.pop();next.ticks=3;next.debt=0;break
     case 'house':{
       const best=Math.max(s.pace,s.horn),[p,h]=aim(s)
       next.pace=Math.min(p-1,best);next.horn=Math.min(h-1,best)

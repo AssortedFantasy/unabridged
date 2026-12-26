@@ -12,6 +12,8 @@ const roof=[start,p('wear:fairyBridle bridle beasts beast2 shut @fell @sky @cloc
   p('moth:roofprints moth:fold0 moth:climb moth:tilego1 moth:tilego2 moth:tilego6 moth:tilego15 moth:tiletake9 moth:tilego14 moth:tileblanket moth:tilego10 moth:tilego9 moth:tilego5 moth:tilego0 moth:comeDown')]
 const relay=[start,p('@fell @sky @clock @veil @mothHouse moth:welcome1 moth:upstairs moth:climb moth:tilego1 moth:tiletake0 moth:tilego0 moth:comeDown @veil')]
 export const tests=[
+  {name:'The Queen walks out of the first ride',steps:[ford,ride(0,'g 0k2 g 2pin'),'fairy:writ'],
+    check:c=>c.f.answer&&c.f.pairs.includes(2)&&!c.f.won[6]},
   {name:'Embroider every Milk mount',steps:[start,coast,ride(4,'1k4 4k2'),ride(4,'4k1 3k4 1k2'),ride(4,'3l4 2l4 0l4'),
     p('@quay @market @green @vine @orchard'),ride(3,'g 3k0 g 1k0 1k3'),
     p('@vine @green @woods @fell @fairyFord silk line0 wear:fairyBridle bridle beasts beast5 float rest')],

@@ -64,6 +64,7 @@ export function cardOf(k,side,s){
 export const base=m=>call[m.t]+' · '+m.p+' Pace, '+m.h+' Horn, '+m.d+' Hide'+(m.m?', '+m.m+' milk':'')+(m.rule?'. '+traits[m.rule]:'')
 export const describe=k=>stock[k].text+'\n\n'+stock[k].moves.map(m=>m.name+' · '+base(m)).join('\n')
 export const titles={
+  pane:['Carry the empty window','Set the last beast aside. Clear this leg in three strokes to escape their life loss or suffer it twice. Other effects of hits still apply. The beast returns in front.','I open the little window over my head. The last beast in the line goes through it as easily as a thread through a needle. The whole weight of the sky comes down against the glass.'],
   house:['Open the seventh house','Raise the lesser of Pace and Horn to match the other, stopping just short of a finish.','Above us a little square of yellow light. Out of it the smell of baking bread. The beast that went by in daylight and the beast that broke the way open in the dark come shoulder to shoulder again.'],
   M:['Let Miri take the lead','She pins this attack to the ground. The next stroke takes no damage.','Miri slides down a hair of the bull’s mane with a pin like a lance in her little hand. “Head down!”'],
   Z:['Fly with Zet','Lift the two rear beasts to the front and give the next stroke +6 Pace.','Over the heads of the two laggards Zet opens a wing as long as the war was long.'],

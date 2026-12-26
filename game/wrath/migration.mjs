@@ -104,6 +104,7 @@ function march(c,add,s){
         h.drive=null
         c.log('I hear the last pair of hooves go out of the world. A long terrible silence. Then a warm wet nose against my elbow. They have come all the way back to the Upper Fire. I am the one that got lost.')
       }else if(clear){
+        if(s.pane&&c.mark('pane','Brought a beast through the empty window'))c.log('I hear the two halves of a hoof strike the glass. The animal is back at the head of the line. A mouthful of green grass. Where did it get green grass? I must go down to the pit of Amar and look for the sill.')
         c.log(clear==='pace'?d.pace:clear==='horn'?d.breaks:d.breaks+'\n\nYet there is another way through. '+d.pace)
         if(next.leg+1===count(s))report(c,next,clear)
         else {
@@ -121,7 +122,10 @@ function march(c,add,s){
       c.log(text)
     })
   }
-  if(!s.used)one(s.guide,'used',titles[s.guide])
+  if(!s.used){
+    const aid=titles[s.guide]
+    one(s.guide,'used',s.guide==='pane'?[aid[0]+' · '+teamName(s.queue.at(-1),s),aid[1],aid[2]]:aid)
+  }
   if(!s.vow)one(c.f.end,'vow',vows[c.f.end])
   if(!s.spark&&c.state.bag.curseSpark)one('spark','spark',['Release the white spark','Reverse the line. Suppress all life loss on the next stroke.','Out of my hand a great breath of white birds. The shadows of their wings run backwards across the grass.'])
   if(s.rest)add('graze','Let the herd graze',{group:'Once this journey',hint:'Restore 10 life. Clear your last calls. No attack.'},()=>{

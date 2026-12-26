@@ -108,7 +108,7 @@ function veil(c,add){
     return
   }
   if(f.letters.Veil)return
-  if(!f.numbers)talk(c,add,'numbers','Reconstruct three transactions','The deeds are kept behind black silk. One buyer each from Pike, Fig and Reed. Three purchases, a hound, a man and an injury, for one, two and four crowns in some order. The clerk remembers the hound cost twice as much as the injury. The man cost two. “Linn won’t feed an animal she didn’t breed herself.”',{group})
+  if(!f.numbers)talk(c,add,'numbers','Reconstruct three transactions','The deeds are kept behind black silk. One buyer each from Pike, Fig and Reed. Three purchases, a hound, a man and an injury, for one, two and four crowns in some order. “The hound cost twice as much as the man,” says the clerk. “The man cost twice as much as the injury. Linn won’t feed an animal she didn’t breed herself.”',{group})
   if(!f.numbers)return
   if(!f.sale&&!f.tue)talk(c,add,'sale','Read the entries held up to the lamp','“Reed,” you read aloud. “One gold crown, paid at once. Also two florins in recognition of a special service.”\n\n“Keep your voice down. There’s a man in that cupboard who can’t go home until he’s got something on me.”',{group,hours:0})
   if(!f.till&&f.tue)talk(c,add,'till','Listen to the sound of the coins','All coins remember dropping into a box. I ask the littlest one to tell me what she saw on the way in. The hem of a black gown. Bare feet. A ferry ticket. She saw the river, too, black as a line of ink.',{group,hours:0})
@@ -127,6 +127,10 @@ function veil(c,add){
     })
     if(f.wrongFig&&f.wrongReed)talk(c,add,'bribe','Pay off the cupboard spy','He crawls out with his little pinched legs and gives you a very warm handshake. “Two crowns Pike paid me for the man. Two more to forget the purchaser.”',{group,cost:{coin:2}},()=>{f.blame='Pike';clue(c,'money','Linn bought Friday. Mother Otter bought the arrow out of him.');f.secrets.Reed=1})
   }else{
+    if(!f.session)talk(c,add,'underwrite','Insure both rings against imprisonment','“Who would lock the two of you up?” Viol asks. From his cupboard the spy says, “It’s on the programme.”\n\nThere’s a space for every partner who might raise the alarm. Viol adds a clause about two independent witnesses, takes your premium and, very unwisely, lets you sign twice.',{
+      group,cost:{coin:2},hint:'Veil letter. Raise the alarm as both people and keep the doors locked to make a claim against a dance partner.',
+      disabled:!f.sale||!f.till?'Read the entries as yourself and listen to the coins as Tuesday.':f.other!==c.at?'Bring both rings to Viol.':''
+    },()=>letter(c,'Veil',1))
     talk(c,add,'burn','Hold the policy to the lamp','The words go first, curling up at the corners like the legs of a burning spider. “It’s gone?” says Viol. “Oh, darling, say it again.”',{group,hint:'Protect the bank. Veil +3.'},()=>{letter(c,'Veil',3);c.xp('guile',2)})
     talk(c,add,'steal','Give the cupboard spy a copy','The spy kisses the paper tenderly. “My old age at last.” Viol draws his chair up close to the lamp, suddenly chilly.',{group,hint:'Leverage over Veil. Little goodwill.'},()=>{letter(c,'Veil',0);f.secrets.Veil=1;c.give('coin',4)})
   }
@@ -232,7 +236,7 @@ export function houseScene(c){
   const lines=[]
   if(f.fence&&k==='Pike')lines.push('You '+f.fence.you+' · Linn '+f.fence.her+'. '+dispatch[[2,1,0][f.fence.play]][3]+(actor(f)!==f.fence.who?' A change of hands will catch her off guard.':''))
   if(k==='Pike'&&f.letters.Pike&&!f.proof.shaft)lines.push('Tuesday knows the way into Rian’s room. Or keep his doctor busy with the other ring at Veil House.')
-  if(k==='Veil'&&f.numbers&&!f.blame)lines.push('Hound twice injury, man two. One, two and four crowns. Pike didn’t buy the hound. '+(f.sale||f.till?'Reed paid one.':'Look at the deeds through both sets of eyes.'))
+  if(k==='Veil'&&f.numbers&&!f.blame)lines.push('The hound cost twice the man, the man twice the injury. One, two and four crowns. Pike didn’t buy the hound. '+(f.sale||f.till?'Reed paid one.':'Read the entries or listen to the coins as Tuesday.'))
   if(k==='Fig'&&f.policy&&!f.lifted)lines.push(f.strike?'Join the march at the Lodge of Pike.':'Take your fleet to the Reeds. One of you might like to stay here with the baskets.')
   if(f.letters[k]&&feud(f,k))lines.push('Win both letters and put one of you in each house to end the feud with '+houses[k].rival+'.')
   return lines.join('\n')

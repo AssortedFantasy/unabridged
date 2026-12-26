@@ -22,7 +22,7 @@ export const place=i=>roofs[i][0]
 export const lives=[
   ['Milk tooth',1,'Take it to the Hatch.','At the bottom of the dish a tooth as small as a comma. The first life was lived in a kitchen. There were five of them, all of them white until they learned to play with the coals.',
     'The Well now drops straight to the Hatch.'],
-  ['Ferryman’s penny',4,'Take it at low water, on even beats.','The second had a room on the landing stage and a penny for every rat she brought in. Lifelong savings, one penny. “The rats,” says Mo, “took to bringing her breakfast.”',
+  ['Ferryman’s penny',4,'Start the pickup on an even beat, at low water.','The second had a room on the landing stage and a penny for every rat she brought in. Lifelong savings, one penny. “The rats,” says Mo, “took to bringing her breakfast.”',
     'A second tin soldier to weigh down a switch.'],
   ['Glass tail',3,'Take it while White is here. Use cover before arriving.','Nothing shows in the glass until the cat turns sideways. The tail in the mirror is orange. The third life was a substitute, bought by the parents of a boy who was afraid of loss.',
     'One more use of cover.'],
@@ -69,7 +69,7 @@ export const spot=(n,i)=>i===4?train[n.rail]:i===9?n.cradle:i===10?5:lives[i][1]
 export const due=(n,i)=>{
   const x=lead(n)
   switch(i){
-    case 1:return n.t%2?'Low water on even beats':''
+    case 1:return n.t%2?'High water now. '+(n.t+1<n.limit?'Try on beat '+(n.t+1)+'.':'No low water before dawn.'):''
     case 2:return where(n,1)!==3?'White must be here. Take cover first.':''
     case 3:return x.water||x.h===1?'':'Need a cup from the Well or a Rain heart'
     case 6:return pressed(n,2)||x.f===1?'':'Weight on Clock or a Kite'

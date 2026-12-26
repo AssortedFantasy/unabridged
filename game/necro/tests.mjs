@@ -18,10 +18,19 @@ const echo=(i,path)=>nec('fold'+i,...[...path].map(k=>k==='!'?'swap':k==='.'?'ca
 const folds=[echo(0,'wwnnnww'),echo(1,'rnee!ss'),echo(2,'rn!ee!nwnwn')]
 const hiring=(...a)=>a.map(k=>'bare:'+k)
 const pressToWall=go('vine','green','market','pass')
+const ballot=[per,ride('per'),go('green','market','pass'),shadow('shift','shift','shift'),
+  hiring('notice','hire'),'oil',hiring('edge','bench','sixth','seat0','seat1','door0','seat2','seat3','door2',
+    'shut','rooms','seat5','seat4','work','shut','turn','seat0','seat2','door0','print0','shut','ashes',
+    'print2','shut','break','shut','dead','shut')]
 const permit=[per,pressToWall,hiring('notice','hire'),'oil',hiring('edge','bench','sixth',
   'shut','rooms','shut','turn','shut','ashes','shut','break','shut','dead','shut','boss'),
   go('market','green','vine','necroPress'),nec('counter')]
 export const tests=[
+  {name:'The dead swing the vote and work the pans',steps:[ballot,hiring('count3','rotate'),
+    go('market','quay','coast'),shadow('shift')],
+    check:c=>c.done('bare:rotation')&&c.state.flags.bare.week.lock.includes(3)&&c.count('salt')===3},
+  {name:'Fold the roll over the Press names instead',steps:[ballot,hiring('cover0','part')],
+    check:c=>c.state.flags.bare.week.lock.join(',')==='2'},
   {name:'Tie the whole shift into one shirt',steps:[permit,folds,nec('bind','back','plan','digper')],
     check:c=>c.done('necro:double')&&c.f.run.will>=2},
   {name:'Stop the hunt and break the infirmary',steps:[seal,nec('plan','digdog','howl','cave','raise','undo','pause')],

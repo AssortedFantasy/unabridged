@@ -36,6 +36,8 @@ Dissolving an ingredient spends it immediately. The material picker shows its gr
 
 ### Living with the change
 
+Waiting for a scheduled event, such as the morning bell at [St Virga’s](school.md), counts as time off. Your furnace keeps its fire and beetles save their strength. Eggs and trees still grow.
+
 | Body | Useful habits |
 |---|---|
 | Orchard | Plant different stocks at outdoor landmarks. Roads cost an extra hour except between your trees. Tunnel between any two for one sap from each. Stand in the earth to force growth in winter. The local skin and another tree’s marrow determine your brew. Three sap makes a harvest. Each stock grows with its local weather every six hours. Check Body for the next forecast. |

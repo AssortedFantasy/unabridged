@@ -8,7 +8,7 @@ import {appointment} from './split.mjs'
 import {choose,conversation} from './talk.mjs'
 import {office,officeText,aftermath} from './office.mjs'
 
-// Crew order also indexes the ten unique first-partnership conversations.
+// Crew order also indexes the first-partnership conversations.
 const hands=[
   ['Ness','Press and Pans',[0,3],'She can tell your shirt from a hundred others by the way the salt has dried in the back. Has a little bundle tied up for the day they turn her out.'],
   ['Bay','Press and Delve',[0,1],'He used to fire the holes up at the quarry. He can hear you very well if you sit to the left of him. On the other side he gets the shape of the things he thinks you ought to say.'],
@@ -18,6 +18,11 @@ const hands=[
   ['Perrin','Delve and Pans',[1,3],'A dead man from the Red Cantons. He wants wages for standing here waiting for you to reach a decision.']
 ]
 const pairLines={
+  '05':'Ness takes him to the door of a house he used to live in. “This was all one house,” he says, looking up at the four sets of steps. “It was all one family,” she says.',
+  '15':'Perrin gets Bay to take off his boots. “I don’t like to see anybody wear good leather out for the sake of showing me the way.” Bay puts the left boot to his ear. There is water at work in the heel.',
+  '25':'Otta hands him the end of a rope and asks him to shut his eyes. She gives it two little tugs. “Husband and me used to say good night like that.” Two little tugs come back long after Perrin has put the rope down.',
+  '35':'Lud keeps a column for the day a worker leaves the district. So far he has always put a cross in it for a death. Perrin has a look. “Could you rub those out in pencil?”',
+  '45':'Jack introduces the dogs one by one. Two of them remember Perrin well. The third sits down with its chin on his knee and gets a good long account of its mother.',
   '01':'Bay heats his tea on the tin plate Ness uses for pressing collars. He was her first customer. He brings her the same collar at the beginning of every winter and tells her how well it has lasted.',
   '02':'At the second door Otta tells Ness how she once wanted to marry her. At the third they have an argument about the year. They lose half an hour outside the fourth deciding where they would have lived.',
   '03':'Ness turns Lud’s cuffs inside out before they go in. He comes out with a finger of his left hand hooked in a loop of thread she left to remind him to count the women on the wash.',
@@ -123,9 +128,13 @@ function placePair(c,w,gate,n){
   }
   if(!w.pairs.includes(key)){
     w.pairs.push(key)
-    c.log(pairLines[key]||'Perrin gets them to take off their boots. “I don’t like to see anybody wear good leather out for the sake of showing me the way.”')
+    c.log(pairLines[key])
+    if(crew.includes(5)&&c.done('necro:wage')&&!w.sawWage){
+      w.sawWage=true
+      c.log('“How much do you get apiece?” Ness asks him. Perrin takes a penny out of his mouth and sets it on the bench. “We each have it for a day. I had to come here today to show you.”')
+    }
   }
-  if(paid)c.log('They bring the wages back in a little saucer. The five of them do the sum separately. '+n+'d goes in the committee purse.')
+  if(paid)c.log('They bring the wages back in a little saucer. The '+(w.crew===6?'six':'five')+' of them do the sum separately. '+n+'d goes in the committee purse.')
 }
 function deal(c,add,w){
   const pick=options(add,'Pick a pair')
@@ -145,7 +154,7 @@ function deal(c,add,w){
   const pros=options(add,'Send the pair')
   for(let i=0;i<4;i++)if(!w.signed.includes(i)&&!w.shift.some(s=>s.gate===i)){
     const {n,witness,together,specialists}=forecast(w,i)
-    pros('door'+i,gates[i].name+' · ask for '+n+' pledges','One base, '+specialists+' local'+(!together?', one new pair':'')+(witness?', one witness':'')+'. Hold against inspection tonight.',()=>{
+    pros('door'+i,gates[i].name+' · ask for '+n+(n===1?' pledge':' pledges'),'One base, '+specialists+' local'+(!together?', one new pair':'')+(witness?', one witness':'')+'. Hold against inspection tonight.',()=>{
       placePair(c,w,i,n)
     })
   }

@@ -30,7 +30,15 @@ Go beyond the wrestling floor and choose a founding rule. Admit pupils individua
 
 Lessons cost one rice and teach one level, plus one if you completed the second lesson in that style. Kitchen duty earns at least three rice. If you run short, reassign someone to the kitchen and run a work tide first. Three boards let you teach three pupils instead of two. At three fatigue a pupil must rest. Leave them unassigned for a tide.
 
-For a village call, send a different pupil for each requested style from their individual menus. Answer the call from the register. Each responder gains one fatigue. A pupil needs six total levels and at least three in their preferred style to bring you a personal problem. Settle one and complete all four calls to choose that student as successor.
+For a village call, send a different pupil for each requested style from their individual menus. Answer the call from the register. Each responder gains one fatigue. If they reach three, their next assignment is cancelled for rest. A pupil needs six total levels and at least three in their preferred style to bring you a personal problem. Settle one and complete all four calls to choose that student as successor.
+
+A settled pupil with at least four in their preferred style can teach a **ferry signal**. Choose one pair per style. Both pupils gain one fatigue. One rice buys a three-hour lesson, separate from the tide. The classmate gains up to two levels, stopping at the teacher’s level or five. You can still pair experts who have nothing left to learn.
+
+On a carrier journey, the common book lets you use **one** signal in place of ordinary ferry relief.
+
+- Root unloads all boxes and gives you a store per box.
+- Rain adds three time and clears two strain.
+- Hollow turns up to three strain into listening.
 
 ## The long bench
 

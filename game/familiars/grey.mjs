@@ -12,7 +12,7 @@ export function inviteWolf(c,add){
   const old=f.pack.wolf
   if(old&&old.generation===w.generation&&JSON.stringify(old.abilities)===JSON.stringify(abilities))return
   add('wolf','Bring '+w.name+' through the wall',{group:'A wolf in the daylight',hint:traits(abilities)+'. Keep this generation’s gifts in a fifth body. '+(old?'Replace '+old.name+' and return the wolf to the mill.':'Hunt in daylight at the old landmarks and the Survey stations.')},()=>{
-    f.pack.wolf={name:w.name,at:home,abilities,generation:w.generation,stock:2,mem:{},asleep:c.hour}
+    f.pack.wolf={name:w.name,at:home,abilities,gifts:[...w.gifts],generation:w.generation,stock:2,mem:{},asleep:c.hour}
     c.mark('wolf','Gave a wolf a life on both sides of the wall')
     c.log('You stand on one side of the wall and whistle. It is a curious business, waiting for yourself to come. Then the grey coat is over and the whole untidy weight of it goes against your knees.')
   })

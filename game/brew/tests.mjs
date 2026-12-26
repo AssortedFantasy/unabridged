@@ -5,6 +5,15 @@ export const start=[home,b('lesson','mud','air'),'go:brewStill']
 export const mate=(a,d,...mods)=>b('pick'+a,'pick'+d,...mods,'fire')
 export const pair=(a,d,...mods)=>mate(draws[a],draws.find(k=>signsOf[k][1]===d),...mods)
 export const tests=[
+  {name:'Leeches leave a supper belt alone',steps:[
+    'go:coreBoar','boar:name','boar:seatmouth','boar:match','boar:eat0','boar:eat3','boar:eat8','boar:eat9','boar:eat13',
+    'wear:coreBelt','go:inn',start,pair(1,0),pair(0,1),b('case','drinkbrewLeech','drinkbrewClover'),'rest','remove:coreBelt'],
+    check:c=>c.f.heart.every(d=>d.n===5)&&c.hp===20&&c.maxHp===20},
+  {name:'Five jobs before the shadow moves',steps:[
+    'go:green','go:vine','go:steppe','go:sun','go:djinnKiln','djinn:accept','wear:djinnLamp','go:sun',
+    'djinn:findswift','djinn:rub','djinn:wordwearswift','go:steppe','go:vine','go:green','go:inn',
+    start,pair(2,3),b('case','drinkbrewSummer','shut'),'go:brewHouse','go:fen',Array(6).fill('herb')],
+    check:c=>!c.f.heart[0]&&c.count('brewDross')===8&&c.has('herb',18)},
   {name:'The whites of the apron',steps:[start,pair(1,2),pair(0,5),'go:brewHouse','go:fen','go:woods','go:green','go:vine',
     'go:feastHouse','feast:sign','feast:seat0','go:feastHearth',b('case','drinkbrewWolf','drinkbrewBramble','shut'),
     Array(4).fill(['feast:addbread','feast:undo']),'feast:ask','feast:prepare','feast:cookfire'],

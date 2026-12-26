@@ -27,6 +27,8 @@ Each itinerary names a ward. Finish with two customary rites to protect it and r
 
 Research two stops on one walk to put the findings on that ward’s rolls. Use evidence from other adventures or compare old accounts with Lore 5 or Focus 3. This counts as a local civic deed for pledges and representation, and prevents the ward’s recurring local shock. You can combine research with either kind of relief.
 
+Try a rite, a practical stop, research and silence on the same journey. Once per route, you can bring a question back to the ward named in your journal. Open the road book there to choose between a public finding for permanent standing and quiet relief that feeds and protects the ward this term. You can leave the question open across votes.
+
 The usual cost is one strain per stop. Warmth 2, Rain 2, Wild 3 and Haul 2 counter frost, rain or snow, heat and steep ground respectively. Use the road book to stay under six strain. Four hours on your mat removes it all. A ration removes three and restores one trust. Ordinary Rest only restores health.
 
 Completed roads open ways of life in the road book. Choose one for its traits and practice. Every four qualifying actions outside this adventure earn one use, with space for two. Changing practice discards stored work. You can reconsider your convictions separately in the Long ward.
@@ -35,7 +37,7 @@ Completed roads open ways of life in the road book. Choose one for its traits an
 | --- | --- | --- | --- |
 | Cold Hearths | House visitor | Gain bread or fish | Healing and rations |
 | Forty-four Steps | Intercessor | Earn Blade or Heart | Witness sheets and Heart |
-| Orchard of Plenty | Day laborer | Work at least two hours in one turn | Timber, cloth or money |
+| Orchard of Plenty | Day laborer | Work at least two hours in one turn. Scheduled waits don't count. | Timber, cloth or money |
 | Lamps Below | Reader to the blind | Spend ink or oil, or earn Lore | Teach any skill |
 | Winter Burials | Winter walker | Walk at night or in harsh weather | Healing and dressings |
 | Salt Wives | Fellow of the widows | Finish poorer in coin | Pension or district relief |

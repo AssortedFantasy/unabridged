@@ -39,6 +39,12 @@ const dances={
 const wishes={Pike:['Hound','Hare','Sun','Hare'],Fig:['Hare','Sun','Hound','Sun'],Veil:['Sun','Hound','Hare','Hound'],Reed:['Hound','Sun','Hare','Hare']}
 const names=['The measuring round','Two against the current','The fox in his earth','Home to supper']
 function alarm(f,k){return f.masks[actor(f)]!==wishes[k][f.dances.length]?1:0}
+const signers=f=>f.dances.filter((d,i)=>d.mask!==wishes[d.k][i])
+function policy(f){
+  if(!f.underwrite)return ''
+  const missing=['hand','tue'].filter(a=>!signers(f).some(d=>d.face===a))
+  return '\n\nVeil policy · '+(missing.length?'Raise an alarm as '+missing.map(a=>people[a]).join(' and ')+'.':'Both alarms witnessed.')+' Keep the doors locked to claim against one partner who raised an alarm.'
+}
 function finish(c,result,txt){
   const f=c.f
   f[result]=true
@@ -89,6 +95,18 @@ export function masque(c,add){
       talk(c,add,'figleaf','Improvise a supper for the musicians',c.state.bag.pairFork?'Your crooked silver fork beckons. A very distinguished bear makes a brief appearance, to great applause.':'They’re most appreciative of the little rye loaves you’ve had baked in the shape of their instruments. The guards turn to watch the bass player having a go at his.',{group,hint:'A wedding favour, the old wood post or Guile 3. Reduce alarm by one.'},()=>f.heat--)
     return
   }
+  if(f.underwrite&&f.heat>=2&&new Set(signers(f).map(d=>d.face)).size===2){
+    for(const {k,face} of signers(f)){
+      const name=houses[k].name
+      add('claim'+k,'Name '+name+' in the claim',{group,hint:'Stop the shot. Collect '+(3*f.heat)+' coin and a '+k+' secret. Standing −2 for '+people[face]+'.'},()=>{
+        gain(c,k,-2,face)
+        f.secrets[k]=1
+        f.defendant=k
+        c.give('coin',3*f.heat)
+        finish(c,'insured','“Before you loose,” Tuesday calls, “what do you reckon a minute costs?”\n\nViol reads the clause twice. At three crowns a lock he can afford the minute. He gets to the part about damages for permanent confinement and runs up the wall like a squirrel. By the time he gets the bow away from Rian the doors are wide open.\n\nOn the back of the claim, in the cupboard spy’s very small writing, a list of the other things '+name+' once paid to keep behind locked doors.')
+      })
+    }
+  }
   if(f.heat<2) add('vanish','Duck through the open door',{group,hint:'Leave Rian and the bowmen to settle it.'},()=>{
     finish(c,'missed','It takes a long time for the arrow to come down. When you go in again the coffin’s pinned to the floor. A little knot of people is standing round the prince. For the first time in his life he’s had to put himself somewhere safe under his own steam.')
   })
@@ -111,6 +129,6 @@ export function ballScene(c){
   const f=c.f
   if(!f.ball)return
   if(c.at!=='miStair')return 'The dance is on hold. Return to the Antler Stair.'
-  if(f.dances.length===4)return 'Alarm '+f.heat+'. '+(f.heat>=2?'The doors are locked.':'There’s a way out.')+' To reason with Rian you need two turns as Sun or three exhibits. You have '+(f.sight||0)+' and '+count(f)+'.'
-  return names[f.dances.length]+'. You wear the '+f.masks.hand+', Tuesday the '+f.masks.tue+'. Alarm '+f.heat+'/2 before the doors shut. Changing masks and switching cost no time. Dance as a lover to make a private appointment.\n\nHare wins 2 standing. Hound trades 1 for a secret. Sun gives the other dancer 1 standing. Two Sun dances let you see through the hunt.'
+  if(f.dances.length===4)return 'Alarm '+f.heat+'. '+(f.heat>=2?'The doors are locked.':'There’s a way out.')+' To reason with Rian you need two turns as Sun or three exhibits. You have '+(f.sight||0)+' and '+count(f)+'.'+(f.underwrite?'\n\nVeil policy · '+(f.heat<2?'The locks are open.':new Set(signers(f).map(d=>d.face)).size===2?'You have two witnesses.':'Only one of you witnessed an alarm.'):'')
+  return names[f.dances.length]+'. You wear the '+f.masks.hand+', Tuesday the '+f.masks.tue+'. Alarm '+f.heat+'/2 before the doors shut. Changing masks and switching cost no time. Dance as a lover to make a private appointment.\n\nHare wins 2 standing. Hound trades 1 for a secret. Sun gives the other dancer 1 standing. Two Sun dances let you see through the hunt.'+policy(f)
 }

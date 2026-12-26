@@ -112,7 +112,7 @@ export default {
     else {
       for(const [k,label] of Object.entries(rooms))if(k!=='hall'&&(k!=='class'||enrolled(f)))
         add(k,label,{hours:0,group:'College'},()=>{f.room=k;c.log(label+'.')})
-      add('sleep','Sleep in the dormitory',{hours:(30-c.time)%24||24,hint:'Rise at 6 with full health.'},()=>{
+      add('sleep','Sleep in the dormitory',{hours:(30-c.time)%24||24,scheduled:true,hint:'Rise at 6 with full health.'},()=>{
         c.heal(c.maxHp);c.log(c.pick(['You wake clutching a boot. This happens to everyone at least once.','Someone on the other stair is piping the sun up, very badly.','Pigeons snooze on the windowsill, their toes tucked up in the soft warm part of the neck.']))
       })
     }

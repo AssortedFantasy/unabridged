@@ -70,7 +70,7 @@ function errand(c,k){
 }
 export function riderNote(c,k=c.f.rider){
   const f=c.f
-  return names[k]+' · '+errand(c,k)+(f.ends[k]?'':' '+(3-(f.used[k]||0))+' casts before they act alone.')
+  return names[k]+' · '+errand(c,k)+(f.ends[k]?'':' '+(3-(f.used[k]||0))+' cast'+(f.used[k]===2?'':'s')+' before they act alone.')
 }
 export function shadowStats(c){
   const f=c.f
@@ -156,10 +156,13 @@ function powers(c,add){
   const warn=!res&&f.used[k]===2?' Last cast. '+fate[k]:''
   const spell=(id,label,hint,use,hours=1)=>add(id,label,{cost:toll,hours,hint:hint+warn,group:'Necromancy'},()=>{use();cast(c)})
   if(k==='per'){
-    const n=(['iron','ink'].includes(item)?1:2)+(res==='shares'?1:0)
+    const wall=c.state.flags.bare,roll=wall?.week
+    const listed=roll?.vote&&!wall.away&&roll.ballot===spot
+    const n=(['iron','ink'].includes(item)?1:2)+(res==='shares'?1:0)+(listed?1:0)
     spell('shift','Raise a buried shift','Bring up '+n+' × '+c.item(item).name+(res==='wage'?' and 3 coin.':'.'),()=>{
       c.give(item,n);if(res==='wage')c.give('coin',3)
       c.log('From below you see '+view+'. A hundred unsteady hands pass up the last of the load.')
+      if(listed)c.log('One more for the hand on the back of the sheet. A wedding ring catches your sleeve.')
     },2)
   }
   if(k==='dog'){

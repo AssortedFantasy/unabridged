@@ -2,10 +2,10 @@
 // Sources are public. A guest can always come out where the lamp was left.
 export const laws={
   light:['Light','No time on roads between far survey hubs.','Your hair grazes the ceiling. One of your heels is still firmly planted on yesterday.'],
-  deep:['Deep','Draw bread, tools or water out of your sleeve at a far hub. Uses breaths.','When you reach into your sleeve you can feel the weeds against your ankles.'],
+  deep:['Deep','Draw bread, rope, iron or gems from your sleeve. Water the walking city. Uses breaths.','When you reach into your sleeve you can feel the weeds against your ankles.'],
   swift:['Swift','Day work in Brackenford takes one hour less. +2 speed, +1 craft.','Your hands have put the jug away. You are still pouring.'],
   true:['True','+2 lore, +3 sight and +2 focus.','For a moment every false tooth in the room shines green.'],
-  many:['Many','Day work in Brackenford yields two extra raw goods, one extra manufactured good.','Your second pair of hands have scars from an entirely different life.'],
+  many:['Many','Brackenford day work yields two extra goods, or one when spinning, pressing oil or working metal.','Your second pair of hands have scars from an entirely different life.'],
   hush:['Silent','+3 stealth, +2 guile and +1 guard.','The ends of spoken words break off and flutter about your head.']
 }
 export const law=k=>laws[k]?.[0]||'plain'
@@ -80,10 +80,19 @@ export function skin(c,add){
   const f=c.f
   weave(c,add,'wear',Object.fromEntries(Object.entries(laws).map(([k,v])=>[k,v[1]])),'Your skin · equip the lamp to use')
   if(borne(c)?.includes('deep')){
+    const multiple=c.wears('djinnMantle')?2:1
+    const sleeve=(price,hint='')=>({group:'The deep sleeve',hint:price+(price===1?' breath. ':' breaths. ')+f.breath+' left. '+(hint||'Breathe at the kiln or in Qes.'),disabled:f.breath<price?'Catch your breath first.':''})
     for(const [k,base,price] of [['bread',3,1],['rope',1,1],['iron',1,2],['gem',1,3]]){
-      const n=base*(c.wears('djinnMantle')?2:1)
-      add('sleeve'+k,'Draw '+n+' '+c.item(k).name.toLowerCase()+' from your sleeve',{group:'The deep sleeve',hint:price+' breaths. '+f.breath+' left. Breathe at the kiln or in Qes.',disabled:f.breath<price?'Catch your breath first.':''},()=>{
+      const n=base*multiple
+      add('sleeve'+k,'Draw '+n+' '+c.item(k).name.toLowerCase()+' from your sleeve',sleeve(price),()=>{
         f.breath-=price;c.give(k,n);c.log('The current slipping through your fingers smells of the black mud of Qes. You bring up '+c.item(k).name.toLowerCase()+'.')
+      })
+    }
+    if(f.awake&&f.water<12){
+      const n=Math.min(4*multiple,12-f.water)
+      add('sleevewater','Pour '+n+' water down the wick for '+f.mount,sleeve(1,'City water '+f.water+' → '+(f.water+n)+'/12.'),()=>{
+        f.breath--;f.water+=n
+        c.log('You tip your cuff over the mouth of the lamp. At the far end of a very small rainbow, '+f.mount+' lifts her trunk to drink. Water '+f.water+'/12.')
       })
     }
   }
