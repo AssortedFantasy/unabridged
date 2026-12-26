@@ -1,4 +1,5 @@
 import {films,letters,moves,tile,square,stop,frame,fresh,preview,advance} from './films.mjs'
+import {silvers} from './lift.mjs'
 
 export const cast=f=>Object.values(f.reels).filter(r=>r.won).length
 const capacity=f=>f.silver?3:2
@@ -33,7 +34,8 @@ export function reelScene(c){
     actors.concat('You · '+(r.script||'start')).join('\n'),
     law.join(' ')+' Check images on arrival. They repeat your walk and stay on its last square.',
     f.now==='bus'&&!r.won&&!r.prints.length?'Walk north then east to the pedal. Print your walk. The new you starts back at B2.':'',
-    f.now==='bus'&&!r.won&&r.prints.length?'Walk east to X. Detour to P on this walk for a keepsake.':'',
+    f.now==='bus'&&!r.won&&r.prints.length?(r.prints.some(p=>p.path.at(-1)===g.board.indexOf('a'))?'Go to X once your image holds a. Detour to P on this walk for a keepsake.':'No print ends on a. Rewind to frame zero to remove a print. Try north then east from the start.'):'',
+    r.path.at(-1)!==g.board.indexOf('X')&&t===g.limit?'No frames left. Undo a step, rewind or print this walk.':'',
     f.tip?g.tip:'',
   ].filter(Boolean).join('\n\n')
 }
@@ -98,6 +100,11 @@ export function reelActions(c,add){
       emptyWalk(g,r);c.log('The opening shot. Your mouth is still open from what you were going to say.')
     })
   }else r.prints.forEach((p,i)=>{
+    if(silvers(f)>=2)add('reverse'+i,'Reverse print '+(i+1),{group:edit,hours:0,hint:'Start at its last square and retrace the print.'},()=>{
+      p.path.reverse()
+      p.script=[...p.script].reverse().map(m=>({N:'S',E:'W',S:'N',W:'E','.':'.'})[m]).join('')
+      c.log('An image begins to walk backwards from '+square(g,p.path[0])+'.')
+    })
     add('erase'+i,'Remove print '+(i+1)+' · '+p.script,{group:edit,hours:0,hint:'Other images keep their paths, even on unsupported squares.'},()=>{
       r.prints.splice(i,1)
       c.log('The image keeps on going. Only the light it sends this way is cut off.')
