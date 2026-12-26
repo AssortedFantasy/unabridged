@@ -91,7 +91,8 @@ function step(b,a,d,n,force=false){
 }
 const safe=a=>['bed','jar','pot'].includes(a.k)
 function fire(b,actor,d,hand){
-  let cursors=[{x:actor.x,d}],prev='',bonus=0,quiet=false
+  const origin=actor.k==='self'&&b.aim>=0?b.dogs[b.aim].x:actor.x
+  let cursors=[{x:origin,d}],prev='',bonus=0,quiet=false
   const heat=n=>{if(actor.k==='self')b.heat+=n}
   if(actor.k==='self')heat(1)
   for(let key of hand){
@@ -265,6 +266,25 @@ export function resolve(current,cmd,hand){
       const a=place(b,you.x+d)
       a.x=you.x;you.x+=d;land(b,a);land(b,you)
     }
+    if(cmd.startsWith('dog')){
+      const dog=b.dogs[+cmd.at(-1)],target=place(b,dog.x)
+      if(cmd.startsWith('dogLift')){
+        if(target.k==='bed'){b.saved++;note(b,'A bed goes up into the rafters.')}
+        else {dog.cargo={...target};note(b,'The dog lifts '+title(target)+'.')}
+        target.h=0
+      }
+      if(cmd.startsWith('dogDrop')){
+        const a=dog.cargo
+        dog.cargo=null;a.x=dog.x;b.a.push(a);land(b,a)
+        note(b,'A delivery at '+dog.x+'.')
+      }
+      if(cmd.startsWith('dogGate')){
+        const cart=b.a.find(a=>a.k==='cart')
+        b.hinge=false
+        cart.x=dog.x;land(b,cart)
+        note(b,'The stretcher folds up and comes out of a little red door at '+dog.x+'.')
+      }
+    }
     if(cmd.startsWith('jab')){
       const a=place(b,you.x+d)
       if(a){strike(b,a,2);step(b,a,d,1,true)}
@@ -278,6 +298,10 @@ export function resolve(current,cmd,hand){
   if(b.turn>b.limit){
     note(b,'The kiln closes. −4 shell.')
     you.h=Math.max(0,you.h-4)
+  }
+  for(const dog of b.dogs||[]){
+    if(!valid(dog.x+dog.d))dog.d*=-1
+    dog.x+=dog.d*2
   }
   const cart=b.a.find(a=>a.k==='cart')
   b.win=cart?cart.x===end:!b.a.some(bad)

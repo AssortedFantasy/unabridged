@@ -16,7 +16,8 @@ function finish(c){
   r.hp=b.a[0].h
   const cart=b.a.find(a=>a.k==='cart')
   if(cart)r.cart=cart.h
-  r.beds+=b.a.filter(a=>a.k==='bed').length
+  r.beds+=b.a.filter(a=>a.k==='bed').length+(b.saved||0)
+  if(b.saved)r.fetched=true
   r.haul+=2+b.loot
   f.first=true
   learn(c,room(b.key)[5])
@@ -43,7 +44,7 @@ function floor(c,add){
   setGrip(c,add)
 }
 export default {
-  id:'reliquary',title:'The Left Hand of Saint Isbel',
+  id:'reliquary',title:'The Left Hand of Saint Isbel',needs:['vault'],
   guide:{at:'red',text:'Fit a hand from the firing relics at the Spare Arms. Send a clay body down into the old hospital.'},
   places:{
     [clinic]:{name:'The Spare Arms',links:['red'],desc:'A joint fitter’s shop on the lip of a crater. The racks of white arms point down at a small brass hatch in the floor.'},
@@ -52,7 +53,7 @@ export default {
   items,
   init:()=>({
     hand:['needle','knuckle'],known:['needle','knuckle','skip'],molds:[null,null,null],
-    escort:['needle','needle'],run:null,b:null,menu:'',beds:0,hard:0,first:false,pin:false,glove:false,glaze:false,linen:false,spoke:false,home:false,
+    escort:['needle','needle'],run:null,b:null,menu:'',paws:false,beds:0,hard:0,first:false,pin:false,glove:false,glaze:false,linen:false,spoke:false,home:false,
   }),
   scene(c){
     const f=c.f,r=f.run

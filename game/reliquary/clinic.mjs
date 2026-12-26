@@ -3,6 +3,7 @@ import {setGrip,grip} from './bench.mjs'
 
 export const clinic='reliquaryArms',vault='reliquaryKiln'
 export const items={
+  reliquaryCollar:{name:'Living collars',tags:'ceramic tool',slot:'tool',traits:{wild:1,focus:1},desc:'Two leads made of living clay. Tune at the common table in Smallbeer to let the tin dogs bark, trade places or return home.'},
   reliquarySlip:{name:'Miracle slip',tags:'clay ceramic medicine',value:2,desc:'A rolled sheet of wet white clay. Under pressure it forms a new skin. Supplies the Spare Arms in Kettle Country.'},
   reliquarySplint:{name:'Isbel’s live splint',tags:'ceramic tool',slot:'offhand',traits:{focus:2,craft:1},desc:'The bell ringer’s missing arm. When you work it falls in with your motions, perfectly steady.'},
   reliquaryCrutch:{name:'Hopping crutch',tags:'ceramic tool',slot:'tool',traits:{speed:2,might:1},desc:'A tall white bird’s leg. The spurs dig in on a hill.'},
@@ -19,6 +20,11 @@ export function learn(c,k){
 export function enter(c,mode){
   const f=c.f,max=15+(f.glaze?3:0)+Math.min(3,c.trait('fire')+Math.floor(c.rank('craft')/3))
   f.run={mode,stage:0,max,hp:max,haul:0,cart:8+(f.linen?4:0),escort:f.escort.slice(),hard:f.hard,doors:[],beds:0,patch:false}
+  if(f.paws&&c.state.bag.vaultWhistle){
+    f.run.paws=c.done('vault:tinFrost')?2:1
+    f.run.hinge=!!c.state.bag.vaultValve
+    f.run.trained=c.done('vault:tinBolt')
+  }
   f.menu=''
   c.move(vault)
   c.log({
@@ -36,6 +42,9 @@ export function bank(c){
   const r=c.f.run,f=c.f
   if(r.haul){c.give('reliquarySlip',r.haul);c.log('Brought up '+r.haul+' miracle slip.')}
   if(r.beds){
+    if(r.fetched&&c.mark('catch','A tin dog carried a living hand home')){
+      c.log('The tin dog comes back from the hospital without a head. Where it ought to be is the hand of a little woman with a broom. She puts her thumb to her lips and whistles. The head trots in, looking pleased with itself.')
+    }
     for(let i=0;i<r.beds;i++){
       c.log(remember[f.beds]||'A bed comes up in the lift. Everyone puts down their works in progress to help.')
       f.beds++
@@ -127,6 +136,18 @@ export function hub(c,add,start){
     f.hard=(f.hard+1)%3;c.log('Nell works a damper with her foot. Extra shell per sentry · '+2*f.hard+'.')
   })
   setGrip(c,add)
+  if(c.state.bag.vaultWhistle){
+    const two=c.done('vault:tinFrost')
+    add('dogs',f.paws?'Leave the dogs at the shop':'Bring '+(two?'Brass and Pepper':'Brass')+' into the lanes',{hours:0,group:'Smallbeer',
+      hint:f.paws?'Stop firing from the rafters.':'Choose a dog as the starting point of your shot. Each runs 2 spaces after each turn.'},()=>{
+      f.paws=!f.paws
+      c.log(f.paws?'Nell crouches to listen to the clockwork. “That’s a Smallbeer movement. Hasn’t changed a note in three generations.”':'The dog climbs into a nest of oily rags.')
+    })
+    if(f.first&&!c.has('reliquaryCollar'))add('collars','Fire living collars',{cost:{reliquarySlip:1},group:'Smallbeer',hint:'Two charges per search under the common table.'},()=>{
+      c.give('reliquaryCollar')
+      c.log('The leads keep trying to coil up together. Nell threads them through the eye of a needle. “Take these to Rind. She owes me for a hat.”')
+    })
+  }
   menu('talk','Sit by Nell','Ask about the relics.')
   if(f.first)menu('shop','Work the kiln','Extra joints, armour and trade. You have '+c.count(slip)+' miracle slip.')
 }

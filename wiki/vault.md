@@ -14,6 +14,22 @@ Only **Sound watch** advances the settlement. It costs six hours. You can take a
 4. **Trade** opens its first caravan on watch 2. Each visitor has special business as well as barter. Read order deadlines before signing. You can fulfil an order after the caravan leaves.
 5. Before watch 8 open **Defence** and muster a guard or two. Scout assignments in Households reduce the strength of incoming bands. An attack costs stock and spirits if it breaks through. You keep your rooms.
 
+### Under the common table
+
+Wind Rind’s tin dog to search the smaller village. Positions use the same letters and levels as the hill. Go down for higher numbers, west for earlier letters. Empty squares are omitted. Walk over each passenger, then bring that dog to C1. You can undo whistles freely. Leaving for the Common table suspends a search. Watch time stands still while you’re whistling.
+
+Each whistle spends one wind. Steam costs 2 per dog on even whistles. Open dry rooms in the real hill shelter the corresponding squares. Springs restore 4 once, rails restore 1. A rat follows the shortest path every even whistle and bites once for 3. Wild training helps with winding, as does Sutt’s masterpiece.
+
+Pepper mirrors Brass east to west. You can switch to matching directions or call only one dog for free. Brass always moves first. Dogs can share squares. Push a stone or park a dog on each plate to open a bar. Fit a speaking collar to bark a rat away, exchange places or pull everyone back to C1.
+
+**Dog service** puts the dogs to work in the real settlement. Draw a patrol from C1 or copy a successful rescue. Dogs retrace a dead end. Each watch before the roofs are checked they advance one stop, skipping one extra on rails. They can pass through stone but work only in open rooms.
+
+- A basket takes two goods per stop up to six and unloads at C1. A sponge takes two water per stop up to four.
+- A wedge buys another watch under a cracked roof. An alarm adds 3 defence within one room. Nurses tend injuries and morale at workplaces and beds, and injuries at the gate.
+- Recall a dog or replace its patrol to unload the old basket straight away.
+
+Take the **Two-hole whistle** to [The Spare Arms](reliquary.md) in Kettle Country to aim shots from the rafters. Nell can make living collars that give the dogs a second charge on their searches. Bring a **Hinge of living clay** back to the firing lanes for a shortcut with the stretcher.
+
 ### Water, roofs and power
 
 A tilde on the plan gives water depth. A spring adds one water each watch, three on every sixth. Water drops down shafts, then spills sideways at three. At three it also blocks traffic. Cap the spring and bail from next door. A screw pump drains itself and adjacent rooms by one each watch or three with power. It works even under water.

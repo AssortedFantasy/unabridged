@@ -6,6 +6,7 @@ export function grip(f){
   return 'Fitted '+f.hand.length+'/'+slots(f)+' · '+chain(f.hand)
 }
 const modes=['First','Second','Third']
+const dogs=['Brass','Pepper']
 const brief=k=>fingers[k][1]
 export function edit(c,add){
   const f=c.f,h=f.hand,cap=slots(f)
@@ -47,9 +48,11 @@ export function desk(f){
 export function battleText(f){
   const b=f.b
   const lead=[sceneBoard(b),line(b),'Lane 1–11 · '+grip(f)+' · Heat '+b.heat+(b.heat>=3?' (vent before firing)':'/3')]
+  if(b.dogs)lead.push('Shoot from '+(dogs[b.aim]||'your own hand')+' · '+b.dogs.map((p,i)=>dogs[i]+' at '+p.x+(p.cargo?' carrying '+title(p.cargo):'')).join(' · '))
   if(f.menu==='edit')return [lead[0],lead[1],desk(f)].join('\n\n')
   if(f.menu==='see'){
     lead.push('After your move, bodies act from the list below in order. They choose their targets then. Vents hit for 3 on even turns. Entering a mine inflicts 4, plus 2 on neighbours. Step or run to vent 2. Brace absorbs 2 and vents all heat. The kiln costs 4 per turn after the limit, through shields.')
+    if(b.dogs)lead.push('Dogs run 2 along the rafters after each turn, bouncing off end walls. Choose one to fire from its position. Joint always starts again from you. A dog over a bed can lift it to safety. Bolt Street dogs can move powder and tills too. With a living hinge, send a stretcher through a dog door once per lane between spaces 3 and 9.')
     for(const k of new Set(b.a.slice(1).map(a=>a.k)))lead.push(bodies[k][0]+' · '+bodies[k][3])
     for(const k of new Set(b.a.flatMap(a=>a.hand||[])))lead.push(name(k)+' · '+brief(k))
   }else{
@@ -106,6 +109,20 @@ export function battle(c,add,finish){
     }
   }
   addMove('brace','Brace · block 2 and cool fully')
+  if(b.dogs){
+    const group='Whistles'
+    const aim=(i,label)=>add('aim'+(i+1),label,{hours:0,group,hint:'Change the origin of your shots until you switch again.'},()=>{
+      b.aim=i;c.log(label+'.')
+    })
+    if(b.aim>=0)aim(-1,'Aim from your hand')
+    for(const [i,dog] of b.dogs.entries()){
+      const target=b.a.find(a=>a.x===dog.x),who=dogs[i]
+      if(b.aim!==i)aim(i,'Aim from '+who+' at '+dog.x)
+      if(target&&!dog.cargo&&(target.k==='bed'||b.trained&&['jar','pot'].includes(target.k)))addMove('dogLift'+i,who+' · lift '+title(target),group)
+      if(!target&&dog.cargo)addMove('dogDrop'+i,who+' · drop '+title(dog.cargo)+' at '+dog.x,group)
+      if(!target&&cart&&b.hinge&&dog.x>=3&&dog.x<=9)addMove('dogGate'+i,'Send the stretcher to '+dog.x+' through '+who+'’s door',group)
+    }
+  }
   setGrip(c,add)
   add('see','Read bodies and floor hazards',{hours:0,group:'Left hand'},()=>{f.menu='see';c.log('Nell puts her cheek to the inspection window.')})
 }

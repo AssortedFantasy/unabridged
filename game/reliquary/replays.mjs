@@ -4,6 +4,13 @@ const bell=[path,play('arm doorstair fireR edit fitcuff back doorlaundry fireR s
 const night=[bell,play('shop glove back edit fitink back root doormill fireR fireR doordove fireR fireR fireR patch doordrum fireR fireR fireR brace fireR patch edit fitcoal rotate back doorsleep fireR fireR')]
 const convoy=[night,play('convoy doortow fireR fireR swapL coast patch doortrain fireR fireR fireR swapL coast patch doorroad fireR fireR fireR swapL coast')]
 export default [
+  {name:'a dog in the rafters and a new heart for Smallbeer',
+    steps:['go:green','go:market','go:pass','go:mine','vault:enter','vault:kennel','vault:tinKey',
+      [...'SSEWNN'].map(d=>'vault:tin'+d),'vault:leave','go:pass','go:ruin','go:glass','go:red','go:reliquaryArms',
+      play('dogs arm doorbowl dogLift0 aim1 fireL leave collars'),
+      'go:red','go:glass','go:ruin','go:pass','go:mine','vault:enter','vault:kennel','vault:tinPair','vault:tinHeart','vault:tinbrass',
+      [...'WSSESSWWSSEEEE'].map(d=>'vault:tin'+d),'vault:tinpull'],
+    check:c=>c.done('reliquary:catch')&&c.done('vault:tinHeart')&&c.has('vaultValve')},
   {name:'shatter the hounds together, bring a wider grip to the mirror ward',steps:night,
     check:c=>c.done('reliquary:night')&&c.has('reliquarySplint')&&c.f.known.includes('coal')},
   {name:'make a path straight through the attendants',steps:convoy,

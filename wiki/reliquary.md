@@ -19,6 +19,10 @@ Break every sentry. Bring beds up intact to rescue patients. Crack tills to coll
 
 Wear fire protection or gain Craft ranks to start with up to 3 extra shell. Work the kiln for permanent improvements or make a **Hopping crutch** and **The hand that catches fire** to take with you. [Candle Fen](fen.md) supplies **Candle rush wax** for a cheaper double skin and a **Talking pearl** you can study to aim through beds, powder and tills. Oil and cloth or salt work in their place.
 
+Carry a **Two-hole whistle** from [Smallbeer](vault.md) to bring a tin dog into the lanes. The dogs run two spaces after each turn, bouncing at the ends. You can fire from a dog’s position instead of your own. Joint still returns to you. Lift beds into the rafters to protect them, then clear the lane and bank them in the lift. Dogs trained on Bolt Street can carry tills and powder too.
+
+Nell fires **Living collars** from one slip to use on Smallbeer searches. A **Hinge of living clay** lets the stretcher travel to a dog over an empty space from 3 through 9 once each lane.
+
 ## Spoilers
 
 ### Find Bet

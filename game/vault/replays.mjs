@@ -3,12 +3,18 @@ const v=s=>s.split(' ').map(k=>'vault:'+k)
 const watch=n=>Array(n).fill('vault:watch')
 const up=['go:green','go:market']
 const start=[...up,'go:pass','go:mine','vault:enter']
+const whistle=s=>s.split(' ').flatMap(id=>/^[NESWZ]+$/.test(id)?[...id].map(ch=>'vault:tin'+ch):['vault:'+id])
+const dogs=[start,whistle('kennel tinKey SSEWNN tinFrost WWSZSSNNNEE tinBolt EESSWWSSEWNNNN tinWell WSSS tinpepper WSS EESSNNE tinflip tinboth NNNE tinHall SSWESSWSSNNENNWE NN tinLocal tinHeart tinbrass WSSESSWWSSEEEE tinpull')]
 const launch=[up,'buy:rope','buy:oil','buy:cloth','go:pass','go:mine',
   v('enter stores bringrope bringoil bringcloth desk map level2 roomC2 roomC3 dig roomC4 dig roomC5 dig roomC6 dig mend roomC7 dig mend post roomC6 roomC5 roomB5 dig mend roomC5 roomD5 dig mend roomC5 roomC4 roomC3 roomB3 dig roomA3 dig mend roomB3 roomC3 roomD3 dig roomE3 dig mend desk keel')]
 const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPin makeore desk signline station1 depart guide guide petition compact')]
 // Supplies top out at five stages even before any equipment.
 const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
 export const tests=[
+  {name:'two dogs in the village under the table',steps:[dogs,v('dogservice tintrace0 tindutyaid tinchange tinreset tinroomC2 tindutyguard desk watch')],
+    check:c=>c.done('vault:tinHall')&&c.has('vaultValve')&&c.f.kennel.team[1].at===1&&c.f.watch===1},
+  {name:'wind back a steam burn then wait for the pipes',steps:[start,whistle('kennel tinKey SSEWNN tinFrost WWSS tinundo ZSSNNNEE')],
+    check:c=>c.has('vaultWhistle')&&c.f.kennel.best.frost===11&&!c.f.watch},
   {name:'The winter crypt beds really sleep the fourth household',steps:[start,
     v('signline linebank draw10 linemap'),track(1,2),
     v('linebank draw10 linemap station4 depart guide guide guide guide petition compact linecase casecrypt homeward kin kin4 kin6 watch')],

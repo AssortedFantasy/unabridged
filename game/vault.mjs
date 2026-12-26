@@ -16,10 +16,12 @@ import { duties,reports,climate,utility,extraLoads,sky,duty } from './vault/plan
 import { lineWatch,charterBonus } from './vault/politics.mjs'
 import { lineActions,roadText,foundOffice,enterOffice } from './vault/line.mjs'
 import { tests } from './vault/replays.mjs'
+import { dogItems,openKennel,underActions,underText } from './vault/kennel.mjs'
+import { dogWatch } from './vault/dogwork.mjs'
 
 function init() {
   return {
-    line:null,duty:'',wind:0,made:[],pattern:'',category:'',sheet:0,
+    kennel:null,line:null,duty:'',wind:0,made:[],pattern:'',category:'',sheet:0,
     stock:{...initial,drawings:0},page:'desk',rooms:[],focus:7,watch:0,
     people:[],tech:{},ties:{},pacts:{},feast:false,grief:0,letters:0,member:0,
     survey:false,falls:0,focusJob:'supper',annals:[],news:[],history:0,
@@ -44,7 +46,7 @@ function begin(c) {
   c.mark('found','Took the keys of Smallbeer')
 }
 function watch(c) {
-  const f=c.f,news=[...climate(c),...weather(c,display(f,1))]
+  const f=c.f,news=[...dogWatch(f),...climate(c),...weather(c,display(f,1))]
   f.watch++
   if(f.donkey){f.donkey--;plus(f.stock,'wood',3);news.push('Three wood from the candle donkey.')}
   news.push(...produce(c),...utility(c),...restKin(c),...fight(c),...caravan(c),...ship(c),...lineWatch(c))
@@ -104,6 +106,7 @@ function desk(c) {
   ].filter(Boolean).join(' · ')
   let text
   switch(f.page) {
+    case 'kennel':case 'dogservice':return underText(f)
     case 'catalog':case 'patterns':case 'choice':case 'intake':text=products(c);break
     case 'duty':text=reports(c)+' '+(f.duty?duty[f.duty][2]:'Take a duty for a personal contribution each watch.');break
     case 'desk': text=[
@@ -147,11 +150,13 @@ function controls(c,add) {
     if(!f.invader)page(add,f,'war','Defence','Muster or treat with the enemy. Attack · watch '+f.next+'.','Management')
     if(c.done('vault:timber'))page(add,f,'keel','The Fallow',f.harbour?'Freight office and charter.':'Ship’s table. '+f.fixed.length+'/6 timbers restored.','Management')
     foundOffice(c,add)
+    openKennel(c,add)
     page(add,f,'catalog','Pattern room','Craft equipment and standard parts from your pack.','Surface office')
     page(add,f,'duty','Personal duty','Skills and equipment affect the entire watch.','Surface office')
     page(add,f,'book','Read the handbook','Running Smallbeer.','Records',{history:0})
     page(add,f,'past','Town chronicle','Last thirty notices.','Records',{history:0})
-  } else if(['map',...subdivisions].includes(p))survey(c,add,wreck,orders)
+  } else if(p==='kennel'||p==='dogservice')underActions(c,add)
+  else if(['map',...subdivisions].includes(p))survey(c,add,wreck,orders)
   else if(['catalog','patterns','choice','intake'].includes(p))make(c,add)
   else if(p==='duty')duties(c,add)
   else if(p==='production'||p==='tech')works(c,add)
@@ -173,7 +178,7 @@ export default {
   id:'vault',title:'Smallbeer',
   guide:{at:'mine',text:'Help four dwarves dig their village back out of a mountain. Design a fortress and run it one watch at a time.'},
   places:{vaultline:{name:'Offices of the upper road',desc:'At the bottom of the company map is a rule in three measures. It stops at a child’s thumbprint.',links:[]},smallbeer:{name:'Smallbeer',desc:'A model of a grey hill on the common table. You can feel the rumble of carts through the wood.',links:[]}},
-  items:{...items,...articles,
+  items:{...items,...articles,...dogItems,
     vaultSeal:{name:'Journeyman’s seal',desc:'Your place in seven schools of work. The only blank is in the middle.',tags:'tool silver art',slot:'charm',traits:{craft:2,heart:1},value:48},
     vaultTicket:{tags:'ticket paper',name:'Through ticket',desc:'Travel between Copper Delve, the Lantern Sea and Shingle Bay.'},
     vaultScale:{slot:'tool',traits:{guile:1,speech:1},tags:'silver tool',value:24,name:'Silver steelyard',desc:'A maker’s mark from four trading houses. Draw eight coin instead of five for two wares at Smallbeer.'}

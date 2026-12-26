@@ -46,7 +46,12 @@ export function board(key,r){
     if(r.hard&&bodies[k][2]<0)extra.h=extra.max=bodies[k][1]+r.hard*2
     a.push(spawn(k,+n,extra))
   }
-  return {key,a,turn:0,heat:0,mines:coords(m),vents:coords(v),events:[],lost:0,loot:0,limit:r.mode==='convoy'?15:10}
+  const b={key,a,turn:0,heat:0,mines:coords(m),vents:coords(v),events:[],lost:0,loot:0,limit:r.mode==='convoy'?15:10}
+  if(r.paws){
+    b.dogs=[{x:11,d:-1},{x:1,d:1}].slice(0,r.paws)
+    b.aim=-1;b.hinge=r.hinge;b.trained=r.trained;b.saved=0
+  }
+  return b
 }
 export function doors(c){
   const r=c.f.run,[first,...others]=routes[r.mode][r.stage]

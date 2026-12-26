@@ -1,4 +1,5 @@
 import { lineGuard } from './politics.mjs'
+import { dogGuard } from './dogwork.mjs'
 import { bonus,skill } from './plant.mjs'
 import { gate,around,active,route,pos,row,intact,workers,hurt,mood,list,buy,plus,addAll,records,height,spend,need } from './rules.mjs'
 import { level,roadDuty } from './work.mjs'
@@ -19,7 +20,7 @@ function path(f) {
   const d=road(f),i=f.invader.at
   return around(i).filter(j=>j in d).sort((a,b)=>d[a]-d[b])[0]
 }
-export function defences(c) {
+export function defences(c,next=true) {
   const f=c.f
   const b=f.invader,i=b.at,r=f.rooms[i],d=route(f.rooms),troop=guards(f)
   const fort=active(f,'keep',d).some(j=>j===i||around(j).includes(i))
@@ -30,7 +31,7 @@ export function defences(c) {
   const strength=reach&&troop.length?bonus(c,'blade',3)+trained+swords*(f.tech.armour?2:1)+(display(f,5)?2*troop.length:0)+(f.stand===i?2:0):0
   const staticDef=lineGuard(f.line)+(f.charter==='mixed'?2:0)+Number(fort)*3+Number(r.trim==='scales')*2+Number(r.trap==='gong')*2+(i===gate?(display(f,3)?4:1):0)
   const trap=r.trap==='shears'?3:r.trap==='cask'&&!r.wet?6:0
-  return {reach,rifles,fort,trap,damage:staticDef+trap+(rifles?0:strength)}
+  return {reach,rifles,fort,trap,damage:staticDef+trap+dogGuard(f,i,next)+(rifles?0:strength)}
 }
 export function threat(c) {
   const f=c.f
@@ -74,7 +75,7 @@ export function fight(c) {
     records(f,s)
     return [s]
   }
-  const {reach,fort,damage}=defences(c),r=f.rooms[b.at]
+  const {reach,fort,damage}=defences(c,false),r=f.rooms[b.at]
   if(!(b.at in road(f)))return [endRaid(c,true,'No route in. The last fires go out and you hear the clatter of a hasty retreat.')]
   if(r.trap!=='gong')r.trap=''
   b.n-=damage
