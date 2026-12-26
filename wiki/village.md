@@ -58,11 +58,32 @@ Every adult votes at the **ratepayers’ table**. Positive scores are yes votes.
 
 ## Connections
 
+### The last mile
+
+Take the rate book and **Walk the last mile** with a stranded passenger. Each has a different piece of luggage to unpack. You can switch people or come back later. Their papers stay in the drawer.
+
+Collect three references from different adults. Seek a master at work, a bed when the signer is home, and a friend out in public. A wait advances world time and gives you a chance to ask. Check again when you arrive. If hours are inconvenient the clerk can fill any empty place for two hours of work.
+
+Stars mark shared traits, a matching or natural trade, or trust 2. Two stars give a new worker rank 3 instead of 1. At placement, each real signer gets trust and strengthens ties to the others. A friend starts with a tie of 5 to a new resident.
+
+**Offer a place** once the baggage and references are settled. Choose the traveller’s own trade or the master’s. Beds are not reserved. Moving to another yard costs 2 coin if the original offer is still open. A resident joins the normal cycle of work, friendships and old age. On the long cart they supply their rank in shifts to the cooperative every week instead. Either choice is permanent.
+
+The [Feet of the House](legacy.md) can send a second heir to the Cut. Walk with them to give them a life in Malt End. Settling each of the five original passengers also opens a service on the deck of the house.
+
 A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead. The co-parent you planned with stays on the child’s entry in **Find a neighbour**, even if someone else has moved in by the birth.
 
 Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
 
 ## Spoilers
+
+### Lost luggage
+
+* Mica needs equal measures. Pour barrel to bell, bell to boot, boot to barrel, bell to boot, barrel to bell, bell to boot, boot to barrel. Focus 3 or seeing the high water in Malkin skips this. Use a fair division for a ditcher or take a mould for a locksmith.
+* Saff’s guard had yellow and leeks, passenger blue and herring, driver red and oats. Choose between a maltster and a nurse.
+* Etty can deliver two unopened letters after searching the copy book. Break a seal for a public reading. For an introduction read both or find the book.
+* Walk from Windlass to Gate, Inn, Windlass, Pump, Inn, Stable, Pump. Leave the job for a carrier or buy the round for a hawker.
+* With Gentle, sew a token and find a witness. A real signer earns a higher funeral fee. Dancing reduces the lane’s grief by three days.
+* Mail a copy of an heir’s letter home and finish placing them to back shared titles in Malkin. Melt the key for a new trade and a copper bird sent home instead.
 
 ### The clerk’s box
 

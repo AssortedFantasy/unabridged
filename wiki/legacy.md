@@ -29,6 +29,10 @@ At 56 write a letter and choose either heir. At four trust the heir starts with 
 
 The [workshops](core.md) supply seasoned boards and knee timber, worth five and seven timber here. Plain wood gives two. A shipwright’s adze in hand or Craft 6 gives the wright’s discount. Sight 2 or a first reading at the [Travelling Surgery](kin.md) adds a step of dive reach.
 
+Open a former keeper’s pages in the family book to decide what happens to the other child. Settle their claim here or send them to [Malt End](village.md), losing their help if they stayed. Walk the last mile with them there, then check the pages again for post.
+
+Settling passengers at Malt End brings services to the deck once per lifetime. Mica helps with one deep dive, Saff with an extra outing, Etty with a change of trade, Worrel with four timber and Gentle with a second supper.
+
 ## Spoilers
 
 At year 88 the last ward goes under. From year 104 the ground begins to reappear. For each dry ward reunite its people and decide who gets the title. Each settlement is final.
@@ -36,5 +40,7 @@ At year 88 the last ward goes under. From year 104 the ground begins to reappear
 * Enforce the older grant for six coin and two timber. The ward cannot support later negotiations.
 * Set up a travelling trade. Its cart at the Yearwood sells one workshop product a day.
 * Negotiate a shared title for one timber and one project. Look three rows away in the survey for the supporting ward. It can be aboard, on a raft, travelling or already sharing. Yard aboard, an advocate or the apple trial supper replaces that support. Share all six for the Roll of twelve names.
+
+Settling the second life’s other child in the dead letter office also backs every title. So does any sibling who sends a copy home and completes the last mile in Malt End.
 
 There’s no deadline for settling. After the fifth succession at year 160 you can work without project limits. You keep your last heir’s trade and the house. The last place setting goes in your off hand.

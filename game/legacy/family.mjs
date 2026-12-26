@@ -10,6 +10,7 @@ const work={
   scribe:'The clerk gives you an hour in a pile of rejected petitions. You leave with a pen, a headache and a very good case.'
 }
 export function openLife(f){
+  f.visits=[];f.mail=false;f.chain=false
   f.kin=f.kin||''
   f.pupils=life(f).slice(0,2).map(r=>r[1])
   f.trust=[0,0]
@@ -24,6 +25,11 @@ export function childText(f){
 export function children(c,add){
   const f=c.f
   if(f.t%4===0)return
+  if(f.mail)for(let i=0;i<2;i++)for(const k of careers)if(k!==f.pupils[i]){
+    add('post'+i+k,'Write for '+kid(f,i)+' · '+role[k],{group:'Etty’s post',hint:'Change trade without an outing. '+talent[k]},()=>{
+      f.pupils[i]=k;f.mail=false;c.log('An embossed certificate arrives with the morning milk.')
+    })
+  }
   if(f.lesson)return
   for(let i=0;i<2;i++)for(const k of careers){
     const n=kid(f,i),trust=has(f,'host')||c.rank('heart')>=5?4:2

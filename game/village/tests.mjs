@@ -2,7 +2,15 @@ import {vacancy} from './sim.mjs'
 export const local=s=>s.split(' ').map(x=>'village:'+x)
 const start=['go:green','go:villageEnd','village:start']
 const skip=local('pass56 pass56')
+const walk=s=>s.split(' ').map(x=>'village:port'+x)
+const clerks=walk('work Stand roof Stand friend Stand Place Road')
 export const tests=[
+  {name:'A room for Mica',steps:[start,'village:mile',walk('Water work Visit13 roof Visit5 friend Visit9 Bag Pour01 Pour12 Pour20 Pour12 Pour01 Pour12 Pour20 Fair Place Bed1')],
+    check:c=>c.f.people[c.f.mile.done.Water.id].h===1&&c.done('village:mileWater')},
+  {name:'The long cart',steps:[start,'village:mile',walk('Cook Bag Swap002 Swap012 Swap102 Swap112 Serve'),clerks,
+    walk('Steps Bag Step0 Step2 Step1 Step3 Step2 Step4 Step3 Leave'),clerks,
+    walk('Writer Bag Copy Send'),clerks,walk('Shroud Bag Hem2 FitMe Funeral'),clerks,local('lane time pass7')],
+    check:c=>c.f.jobs.watch>=1&&c.has('villagePass')&&c.done('village:mileCook')},
   {name:'The first fortnight',steps:[start,local('time pass14 pass14 lane book dead grave1 wake')],check:c=>c.done('village:birth')&&c.done('village:ada')&&c.done('village:burial')&&c.f.day===15},
   {name:'The carrier cannot take the baby’s bed',steps:[start,local('coop recruit hiredriver bed4 lane time pass7 lane coop recruit hiredriver')],
     check:c=>c.f.day===8&&c.f.people[13].due===10&&vacancy(c.f,4)===0&&c.f.fund>=5},

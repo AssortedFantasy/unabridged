@@ -1,3 +1,4 @@
+import {hasSupport} from './letters.mjs'
 // The shoreline is a count of submerged wards. All clocks advance on voluntary handovers.
 export const water=[0,0,1,1,2,2,3,3,4,4,5,6,6,5,4,3,3,2,1,0,0]
 export const wards=[
@@ -102,7 +103,7 @@ function arrive(c,i){
 }
 export function wardText(f,i){
   const [a,b,view,,,,...rest]=wards[i]
-  return a+' · '+b+' · '+states[f.map[i]]+' · '+(dry(f,i)?'dry':'depth '+(water[f.t]-i))+'. While aboard, '+benefits[i]+'\n\n'+(f.t>=12&&dry(f,i)?wards[i][5]+(f.map[i]==='share'?' '+rest[0]:''):view)
+  return a+' · '+b+' · '+states[f.map[i]]+' · '+(dry(f,i)?'dry':'depth '+(water[f.t]-i))+'. Aboard · '+benefits[i]+'\n\n'+(f.t>=12&&dry(f,i)?wards[i][5]+(f.map[i]==='share'?' '+rest[0]:''):view)
 }
 export function ward(c,add,i){
   const f=c.f,s=f.map[i], [a,b,,lift,find,,shared]=wards[i],full=f.line.length>=f.space
@@ -123,9 +124,10 @@ export function ward(c,add,i){
     }))
   }
   if(s==='lost')project(c,add,'find'+i,dry(f,i)?'Dig up the '+b:'Dive for the '+b,has(f,'sound')?'Bring the family back as well.':'Recover the keepsake first. Then invite the family back.',()=>{
+    if(water[f.t]-i>reach(c))f.chain=false
     c.log(find);f.map[i]='found';c.xp('wild',2)
     if(has(f,'sound'))arrive(c,i)
-  },0,water[f.t]-i>reach(c)?'Beyond reach. Wait for the ebb or use Tansy, a bell or a diver.':'')
+  },0,!f.chain&&water[f.t]-i>reach(c)?'Beyond reach. Wait for the ebb or use Tansy, a bell or a diver.':'')
   if(s==='found')project(c,add,'gather'+i,'Call the families home','Use a spare berth or their own raft.',()=>arrive(c,i),0,'',has(f,'host')?0:1)
   if(f.t<12||!dry(f,i)||!['raft','hold'].includes(s))return
   const partner=(i+3)%6,partnerOK=['hold','raft','share','away'].includes(f.map[partner])
@@ -141,6 +143,6 @@ export function ward(c,add,i){
     settle('own','The old tenants pass the hat for your fee. Beyond the fence the work crews are loading their possessions into wheelbarrows. They have left the washing lines tied between the trees.')
   },0,'',0)
   project(c,add,'share'+i,'Negotiate a shared title','Final. Both communities stay. Requires an advocate, Yard aboard or support from '+name(partner)+' (rescued and without exclusive title).',()=>settle('share',shared),1,
-    f.bar||has(f,'scribe')||held(f,3)||partnerOK?'':'Need a partner or advocate')
+    f.bar||hasSupport(c)||has(f,'scribe')||held(f,3)||partnerOK?'':'Need a partner or advocate')
   project(c,add,'away'+i,'Give the families the road','Final. Workers keep the plots. Establish a travelling trade at the Yearwood.',()=>settle('away','You tar the wheels, fit the '+b+' with shafts and lead the team under the boughs. '+a+' goes abroad. At the first turning the children jump down and run back to see how far they have come.'),0,'',0)
 }

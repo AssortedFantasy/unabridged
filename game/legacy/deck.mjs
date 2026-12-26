@@ -1,4 +1,5 @@
 import {name,project,reach,water} from './basin.mjs'
+import {friends} from './letters.mjs'
 const suppers={
   '01':['Smoke the cider','Sell the first barrel for 8 coin.','A white curl of smoke gets in at the bunghole. For months afterwards people stop you in the street to ask whether you can do it again.',c=>c.give('coin',8)],
   '02':['Braid the eel line','Gain a knotless net and an Orr silver eel.','The line has enough give for a big eel to turn round and take hold of its own tail. They bring it to you in a hat.',c=>{c.give('coreNet');c.give('coreEel')}],
@@ -23,6 +24,7 @@ export function deckText(c){
 }
 export function deck(c,add){
   const f=c.f
+  friends(c,add)
   if(f.space<4)project(c,add,'extend','Add a berth','Extend the deck to hold '+(f.space+1)+' rooms. The yard can build four.',()=>{
     f.space++;c.log('They test the new timbers by dancing on them. Your house now takes '+f.space+' rooms.')
   },3)

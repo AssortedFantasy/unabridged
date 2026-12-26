@@ -7,9 +7,12 @@ import {openLife,status,childText,children,will,heirText,history,keyText,archive
 import {question,decisions} from './legacy/lives.mjs'
 import {deck,deckText,abroad} from './legacy/deck.mjs'
 import {tests} from './legacy/replay.mjs'
+import {letters,relatives} from './legacy/letters.mjs'
 
 const house='legacyHouse'
 const items={
+  legacyBird:{name:'Little copper bird',desc:'A second key recast into a bird with one wing stretched out.',tags:'metal copper art',slot:'charm',traits:{speed:2,spirit:1}},
+  legacyCup:{name:'Cup from the first house',desc:'You can feel the shape of a name under your thumb.',tags:'silver metal luxury',slot:'offhand',traits:{heart:1,lore:2}},
   legacyKey:{name:'Travelling key',desc:'Worn smooth by a succession of keepers. Check its inlays in the family book aboard the Feet of the House.',slot:'charm',traits:{spirit:1},tags:'key brass tool'},
   legacySpoon:{name:'The last place setting',desc:'A silver spoon, warm from the washing up. On the back someone has scratched your name.',slot:'offhand',traits:{heart:2,warmth:2},tags:'silver tool'},
   legacyGraft:{name:'Double grafting knife',desc:'A blade for soft wood and a blade for old.',slot:'tool',traits:{wild:1,craft:1,focus:1},tags:'tool steel knife'},
@@ -18,7 +21,7 @@ const items={
 }
 const init=()=>({
   t:0,head:'',trade:'',page:'home',wood:4,work:2,map:Array(6).fill('bank'),space:2,line:[],pairs:[],saved:0,delivery:Array(6).fill(0),
-  kin:'',ally:'',trust:[0,0],pupils:[],incident:false,story:[],book:[],inlay:{},words:''
+  kin:'',ally:'',trust:[0,0],pupils:[],incident:false,story:[],book:[],inlay:{},words:'',visits:[]
 })
 function intro(c,add){
   const f=c.f
@@ -39,7 +42,7 @@ function home(c,add){
   nav(c,add,'map','Survey the basin','map','Lift a room, recover a family or settle a claim.')
   nav(c,add,'deck','Work on the house','deck','Get timber, make room and host neighbouring trades.')
   if(f.t<20)nav(c,add,'family','Visit the children','family','About trust and trades. One outing per turn from age eight.')
-  if(f.book.length)nav(c,add,'book','Read the family book','book','See past lives and the travelling key.')
+  if(f.book.length)nav(c,add,'book','Read the family book','book','Settle the other child’s share. See past lives and the travelling key.')
 }
 function detail(c){
   const f=c.f,p=f.page
@@ -52,14 +55,14 @@ function detail(c){
   if(p==='will')return heirText(f)
   if(p==='family')return childText(f)+(f.t%4===0?' Outings start at age eight.':f.lesson?' You have taken an outing this turn.':'')
   if(p==='book')return keyText(f)
-  if(p.startsWith('r'))return history(f,+p[1])
+  if(p.startsWith('r'))return history(f,+p[1])+'\n\n'+relatives(c,+p[1])
   return wardText(f,+p[1])
 }
 export default {
   id:'legacy',title:'The Feet of the House',
   guide:{at:'orchard',text:'Carry a valley through a flood in a floating house. Decide which child will take your place.'},
   places:{legacyHouse:{name:'The Feet of the House',links:['orchard'],desc:'A kitchen built on two enormous wooden runners. Beyond the windows, six white marks on a mountainside.'}},
-  items,init,tests,
+  items,init,tests,needs:['village'],
   bonuses:c=>c.wears('legacyKey')?c.f.inlay:{},
   scene(c){
     if(c.at!==house)return
@@ -79,7 +82,10 @@ export default {
     else if(p==='family')children(c,add)
     else if(p==='will')will(c,add)
     else if(p==='book')archive(c,add)
-    else if(p.startsWith('r'))nav(c,add,'index','Back to the family book','book')
+    else if(p.startsWith('r')){
+      nav(c,add,'index','Back to the family book','book')
+      letters(c,add,+p[1])
+    }
     else ward(c,add,+p[1])
   },
   journal(c){

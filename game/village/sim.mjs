@@ -143,6 +143,7 @@ export function incoming(f,h,job,who){
 }
 function economy(c,at){
   const f=c.f,seasonName=season(c,at),everyone=alive(f)
+  for(const r of Object.values(f.mile?.done||{}))if(!r.id)f.jobs[r.job]=clamp((f.jobs[r.job]||0)+r.rank,0,20)
   const adultsHere=everyone.filter(p=>adult(f,p))
   const kitchen=f.made.kitchen||c.done('key:wake')
   const pressure=seasonName==='winter'&&!f.made.stove
