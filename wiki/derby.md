@@ -19,6 +19,14 @@ Three permanent birds and three homebred birds fit in the loft. The bird in your
 
 Raising a fourth youngster sends one of the three to school for good. You choose which. You can raise a child in its parent's place. Only wins **before** breeding count towards a family record.
 
+## The Eel and Abacus
+
+The Sunday kettle runs independent races. Each metal rang once in the first half. The last four calls are a random order of the same four metals. Check the heights and gifts or use a preview. At Lore 4, with a licence or with a Publisher’s card from [The Little Gull](press.md) you see how many of the 24 orders favour each ticket. Otherwise pay one ink for that card’s figures.
+
+Stake one or three coin. Select a leader, then back it to win or pick a second pigeon for an ordered forecast. You can make two bets per race. Singles and forecasts use separate pools. Winners share the whole pool in proportion to stakes, rounded down. A return includes your stake. After two more bells, check the last two possible finishes. You can sell a slip early for three quarters of its average return, rounded down.
+
+Watch two races to try bookmaking for free. Start with 14 counters. In four races take at least ten slips and end with 18 or more counters. Check the projected balance range as you take and return slips. A winner and a forecast can both cost you money on the same finish. A negative balance ends the trial. Win eight coin and a licence granting free figures in the kettle.
+
 ## Spoilers
 
 With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Day. For the Opera try silver, gold, gold, copper, silver, iron, copper.
@@ -26,3 +34,4 @@ With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Da
 To breed another bird with Thimble's song and gift, pair her with Pepper, keep iron and copper and let Thimble teach. Do the same with her offspring. Win with three successive generations of homebred racers for the Three names ring.
 
 Beat or match the four open records to take home Moss’s racing clock. The Pea Cup pays 15 coin and a Golden pea cup. All Souls pays 25 coin and All Souls silks.
+

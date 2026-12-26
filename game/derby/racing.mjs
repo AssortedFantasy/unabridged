@@ -42,7 +42,7 @@ export function racingScene(f) {
 }
 function launch(c,k){
   const f=c.f,t=tracks[k]
-  f.race={k,wing:[bird(f),...t.field.map(i=>f.pick===i?{...lofts[i],name:'Little '+lofts[i].name}:lofts[i])].map(newWing),calls:''}
+  f.race={k,wing:[bird(f),...t.field.map(i=>i<3?{...lofts[i],name:'Little '+lofts[i].name}:lofts[i])].map(newWing),calls:''}
   f.card=false;f.help=!f.starts
   c.log(t.desc+'\n\nMoss pulls the wicker door. '+bird(f).name+' goes out feet first. All the open windows in the city begin to talk.')
 }
@@ -125,7 +125,7 @@ export function racing(c,add){
     const list=f.tour?[f.tour.next]:[0,1,2,3]
     for(const i of list){
       const t=tracks[i]
-      add('heat'+i,t.name+(f.wins[i]?' ✓':'')+(i<4?' · record '+pars[i]:''),{group:'Race',hint:t.field.map(j=>(f.pick===j?'Little ':'')+lofts[j].name).join(', ')+'. '+course(t.road)+'. '+badge(f,i)},()=>launch(c,i))
+      add('heat'+i,t.name+(f.wins[i]?' ✓':'')+(i<4?' · record '+pars[i]:''),{group:'Race',hint:t.field.map(j=>(j<3?'Little ':'')+lofts[j].name).join(', ')+'. '+course(t.road)+'. '+badge(f,i)},()=>launch(c,i))
     }
     if(f.tour){
       add('drop','Withdraw from the cup',{group:'Series',hours:0,hint:'Lose these series points. Keep all prizes.'},()=>{
@@ -140,4 +140,5 @@ export function racing(c,add){
   }
   add('help',f.help?'Fold the rules':'Read the rules',{group:'Score',hours:0},()=>{f.help=!f.help})
 }
+
 
