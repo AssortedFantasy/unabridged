@@ -1,3 +1,4 @@
+import {invited} from './supper.mjs'
 // The clockwise order of towns and the order of delegations are save contracts.
 export const town = ['Bit','Comb','Seat','Banner','Shoe','Bell']
 export const flag = ['Bow','Kite','Well','Free']
@@ -78,7 +79,7 @@ export function vote(f,k,d=f.d){
     towns:2*posts.length,commons:free,interest:gift?2:0,
     geography:shape?2:0,marshal:d.marshal===k?2:0,
     embassy:f.favour[k],guarantee:f.surety===k?1:0,tolls:-treaty.length,
-    federation:townsOf(d,3).length>=4?1:0
+    federation:townsOf(d,3).length>=4?1:0,supper:invited(f,k,d)
   }
   const value=Object.values(points).reduce((a,b)=>a+b,0)
   const veto=!posts.length&&!f.favour[k]

@@ -12,9 +12,10 @@ import {destiny,settlement} from './truce/end.mjs'
 import {migration,aftermath,pack,civicScene,conference,sites,mapReport} from './truce/mothers.mjs'
 import {office,postPlace,officeScene,officeActions,stop,hubScene,hub} from './truce/posts.mjs'
 import {tests} from './truce/replay.mjs'
+import {supper} from './truce/supper.mjs'
 
 export default {
-  id:'truce',title:'The Treaty of the Bay Mare',
+  id:'truce',title:'The Treaty of the Bay Mare',needs:['frontier'], // cross-replay only
   guide:{at:'steppe',text:'At the White Picket, draw borders for three empires on the back of a sleeping horse.'},
   places:{...places,[office]:postPlace},
   items:{
@@ -28,7 +29,7 @@ export default {
     truceRein:{name:'The bridled wind',desc:'In the merest scrap of rein a thousand leagues of speed.',slot:'mount',traits:{speed:4,might:2}},
     truceSwitch:{name:'The white switch',desc:'Flowers at one end, a fresh green root at the other.',slot:'offhand',tags:'wood flower',traits:{wild:2,spirit:2}}
   },
-  init:()=>({...migration(),...papers(),...muster(),met:false,d:first(),page:0,where:0,who:0,surety:-1,pin:null,signed:null,help:false,marching:false,failed:false,victory:false,end:''}),
+  init:()=>({...supper(),...migration(),...papers(),...muster(),met:false,d:first(),page:0,where:0,who:0,surety:-1,pin:null,signed:null,help:false,marching:false,failed:false,victory:false,end:''}),
   scene(c){
     const f=c.f
     if(c.at===office)return officeScene(c)

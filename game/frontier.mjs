@@ -177,7 +177,7 @@ function overview(c) {
   const stats='Train · '+list(f.bag)+'.'
   let body
   switch(p) {
-    case 'borough':case 'hitches':case 'cartbook':case 'square':case 'squares':body=fairText(c);break
+    case 'borough':case 'hitches':case 'cartbook':case 'square':case 'squares':case 'legation':body=fairText(c);break
     case 'field':body=[localText,extra+(h.native?'Old claim · '+house(f,h.native)+'. ':'')+(h.road.length?'Road to '+h.road.map(code).join(', ')+'.':''),
       !count(f)?'Start on free ground in Inspect acre.':'',f.news.slice(0,3).join(' ')+(f.news.length>3?' More under Survey → Last roll.':'')].filter(Boolean).join('\n\n');break
     case 'ground':body=[localText,stats,'Seasonal right · '+house(f,h.native)+'. '+extra+(h.find?'Worked '+h.find+' times. Strip soft ground four times and only chalk remains.':'')].join('\n\n');break
@@ -238,7 +238,7 @@ function act(c,add) {
     walk(c,add);galleries(c,add)
   }
   if(p==='ground'){ground(c,add);claims(c,add);mysteries(c,add);testimony(c,add)}
-  if(['borough','hitches','cartbook','square','squares'].includes(p))borough(c,add)
+  if(['borough','hitches','cartbook','square','squares','legation'].includes(p))borough(c,add)
   if(p==='post'){mysteries(c,add);tab(add,f,'ground','Inspect acre')}
   if(p==='works'||p==='sites')build(c,add)
   if(p==='works') {

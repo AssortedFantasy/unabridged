@@ -6,7 +6,17 @@ const full=run('march00 march21 meet march10 march21 meet march10 march01 meet m
 const depart=run('cradle choose0 set3 choose4 set3 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 patron0 writ0x0 houses ratify depart')
 const houses=run('@steppe office open3 repair5 open5 outside @sun office open1 open2 outside @coast @quay @market @pass @mine @under office repair0 open0 repair4 open4 home')
 const post=run('foal start0 on5 on3 fly3 on0 on4 fly2 on1 on2 fly3 fly0')
+const basin=s=>s.split(' ').map(x=>'frontier:'+x)
+const walking=basin('enter borough unfold haulH5 haulH4 haulG4 haulF5 haulF6 haulG6 square firstFair out')
+const supper=run('supper swap2 swap2 serve dish0 dish1 dish2 dish3 dish4 dish5 table')
+const federal=run('land town0 give3 town1 give3 town2 give3 town3 give3 town4 give3 town5 give3 table')
+const chorus=run('march20 march11 meet march10 march00 march21 lantern1 meet march00 march21 march11 meet march20 lantern0 march01 march11 meet march00 march20 lantern0 march11 meet march10 march20 march01 lantern1 call1 meet aunt')
+const golden=run('march20 march11 meet march10 march00 march21 meet march10 march01 march21 meet march00 march20 march11 meet march00 march20 march11 meet march10 march01 train reserve1 meet reins')
+const rye=run('cradle choose0 set4 choose4 set4 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 houses ratify depart @steppe')
 export const tests=[
+  {name:'A free ring',steps:[start,tour,supper,federal,standard,chorus],check:c=>c.done('truce:perfect')&&c.done('truce:free')&&c.done('truce:aunt')},
+  {name:'The bridled wind',steps:[start,supper,standard,golden],check:c=>c.done('truce:perfect')&&c.has('truceRein')&&c.f.shortcut},
+  {name:'Bit brings the Diet aboard at Rye',steps:[run('@green @vine @steppe'),walking,run('@truceCamp begin'),standard,full,'truce:wild',rye,'frontier:enter',run('office repair0 open0 repair4 open4 outside'),basin('goH5 goG6 borough legation board3 board4 pactcustoms field roll')],check:c=>c.done('truce:rye0')&&c.state.flags.frontier.fair.leagues[0].pact==='customs'},
   {name:'three ministries',steps:[start,tour],check:c=>c.has('truceDance')&&c.has('truceSail')&&c.has('trucePony')},
   {name:'three passages',steps:[start,standard,full,'truce:wild'],check:c=>c.done('truce:wild')},
   {name:'a four-ride apprenticeship',steps:[start,standard,full,'truce:aunt',depart,houses,post],check:c=>c.f.record===4&&c.f.kin==='bell founder'&&c.done('truce:chorus')&&c.has('truceWhistle')},

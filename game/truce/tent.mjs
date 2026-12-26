@@ -1,7 +1,9 @@
 import {seats,flag,ring,claim,town,home,choose,aims,envoy,port,first,vote,detail,scores,supports,townsOf,phrase,writ,paragraphs,list} from './dominions.mjs'
+import {supperActions,tableText} from './supper.mjs'
 
 export function briefing(f){
   const p=f.page
+  if(p==='supper')return tableText(f)
   const page=[
     'Each realm signs at 7. Two can impose a partition. All three will fight together only if all sign. Edit freely until you seal.',
     'Assign towns clockwise around the mare. Two points per town plus each realm’s geography bonus. Read the delegations for the full reckoning.',
@@ -23,6 +25,7 @@ function edit(c,add){
     set('rights','Negotiate passage',2,'A right of use can satisfy a claim across a border.')
     set('staff','Appoint a marshal or guarantor',3,'Marshal +2. A qualified guarantor can add 1.')
     set('commons','Read the towns’ petitions',4,'Find charters and the terms of federation.')
+    set('supper',f.dined?'Listen at the supper table':'Arrange the printer’s supper','supper','Seat the three powers and their householders for charter rights, votes and military cooperation.')
     set('vote','Call a vote',5,'Review the proposed settlement before sealing.')
     const open=choose(add,'Delegations')
     for(const k of seats)open('hear'+k,'Hear '+envoy[k],flag[k]+' · '+aims[k]+' Wants '+town[claim[k]]+'.',()=>{
@@ -37,6 +40,7 @@ function edit(c,add){
     return
   }
   back()
+  if(f.page==='supper')return supperActions(c,add,scores)
   if(f.page==='envoys'){
     const k=f.who
     for(const j of seats)if(k!==j)menu('hear'+j,'Turn to '+envoy[j],aims[j],()=>{f.who=j;c.log(detail(f,j))})

@@ -10,6 +10,8 @@ Each town is worth two points. Bow wants both Bit and Bell. Kite wants two separ
 
 Help the queen at Bit, the admiral at Comb and the widower at Banner. Each success earns two points, a courier and charters for both home towns. You may then free either town under **Redraw borders**. A free town gives one point to its founder, pays no passage penalties and remains a supply base. At four free towns everyone gets one more point.
 
+**The printer’s supper** is optional. Swap adjacent guests until the seating looks right. Serving fixes the places, even if you later reopen the draft. Neighbouring ministers share campaign bases if both sign. Neighbouring householders witness each other’s charters for Bit, Comb or Shoe. A householder beside a foreign minister adds a point to that minister’s vote while her condition holds. Read the six pairs to see what depends on your terms.
+
 ## Connections
 
 With the [Diplomatic licence](study.md), peace with [the unpaid dead](host.md), speech 2 or guile 4, you can personally guarantee one delegation for a further point.
@@ -28,6 +30,8 @@ For three signatures without a journey, leave all towns in place. Give all three
 
 ### The rider
 
+Listen to all six conversations after serving supper. Once each campaign you may then force two marches on the same beat.
+
 After sealing, hold eight blows out of twelve. A company can march one town each beat or rest to reset. It needs a holding or free home town nearby, or access to its special interest. One forced march per beat ignores both restrictions. A broken line lets you try again or reopen the treaty.
 
 Each company starts at one strength. Add one for two or more holdings, one for the marshal and one for fighting at its special interest with access. A town contributes one until breached. Two breaches scatter the town. Before meeting the blows you can revise everything. A beacon, a courier and a reserve can each add one per beat. A beacon needs a charter and works once per town. Each embassy gives one courier. Train a reserve for one bread.
@@ -39,6 +43,8 @@ Match six attacks exactly to call Ivet by name. Beat five by excess force to cla
 Return to the White Picket. Settle three pairs of towns. A preferred site, a preferred companion and each warrant count one point. Two points win a vote. You need four votes including every free town. Each signatory can sponsor one holding, a free home town or a town granting passage. Ivet can sponsor anyone. A full destination lets you swap two towns.
 
 Opening the square of the Walking Borough makes Rye Gate available and everyone likes it. Rolling road gives both Rye settlers a carter, Hearthright packs their damaged houses and Open fair lets anyone count a friend at Rye. Making an unbroken crossing adds a carter you can assign independently. A carter adds one vote point without requiring a consulate.
+
+Two towns sent to Rye Gate can work anywhere on the Walking Borough and host visiting courts. Look for the remount office at I5 inside Plover Basin.
 
 For six votes with the original map, send Bit and Shoe to the Lantern Sea, Comb and Seat to Ibis Gate, Banner and Bell to the Sorrel Sea. Give Ivet’s warrant to Seat and Bow’s to Bit.
 

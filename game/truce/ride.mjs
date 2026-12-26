@@ -1,4 +1,5 @@
 import {seats,flag,ring,claim,town,home,choose,near,first,townsOf,phrase,writ,paragraphs,list,dot} from './dominions.mjs'
+import {neighbour} from './supper.mjs'
 
 // Each pair of blows visits fresh ground on the first circuit. The second
 // circuit can finish a town. Orders are provisional until the player resolves.
@@ -24,16 +25,20 @@ const blow=(f,side)=>{
 }
 const next=r=>beats[r]?town[beats[r][0]]+' '+beats[r][1]+' and '+town[beats[r][2]]+' '+beats[r][3]:''
 const reset=()=>({order:[-1,-1,-1],lantern:-1,call:-1,reserve:-1})
-export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0})
+export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0,shortcut:false})
 const own=(f,k)=>townsOf(f.d,k)
 const interest=(f,k)=>f.d.pass[k]||f.d.map[claim[k]]===k
 const power=(f,k,i)=>1+Number(own(f,k).length>=2)+Number(f.d.marshal===k)+Number(interest(f,k)&&claim[k]===i)
 const reaches=(f,k,i)=>{
-  const bases=ring.filter(j=>f.d.map[j]===k||f.d.map[j]===3&&home[j]===k)
+  const bases=ring.filter(j=>{
+    const owner=f.d.map[j]===3?home[j]:f.d.map[j]
+    return owner===k||f.signed.includes(owner)&&neighbour(f,k,owner)
+  })
   return bases.some(j=>j===i||near(i,j))||(interest(f,k)&&claim[k]===i)
 }
 const long=(f,k,i)=>i>=0&&(!reaches(f,k,i)||(f.station[k]>=0&&f.station[k]!==i&&!near(f.station[k],i)))
 const forced=(f,orders=f.order)=>seats.filter(k=>long(f,k,orders[k]))
+const limit=f=>f.stories.length===6&&!f.shortcut?2:1
 const strength=(f,i,orders=f.order)=>{
   const garrison=f.hits[i]===0?1:0
   const guard=seats.reduce((n,k)=>n+(orders[k]===i?power(f,k,i):0),0)
@@ -58,7 +63,7 @@ export function warScene(f){
   ])
   return paragraphs([
     'Beat '+(f.round+1)+'/6 · '+beats[f.round][4],
-    outlook(f)+'\n'+dot([next(f.round+1)&&'Next · '+next(f.round+1),'Forced march · '+(flag[forced(f)[0]]||'ready'),f.stores+' reserves']),
+    outlook(f)+'\n'+dot([next(f.round+1)&&'Next · '+next(f.round+1),'Forced '+forced(f).length+'/'+limit(f)+(limit(f)>1?' (second march once)':''),f.stores+' reserves']),
     phrase(f)+'\n'+status(f),
     f.round===0?'Match the blow to hear a voice, exceed it to cut tack. A breach silences the town’s guard. Hold eight of twelve blows. Read field orders for movement.':''
   ])
@@ -79,6 +84,7 @@ function resolve(c){
   if(f.lantern>=0)f.spent.push(f.lantern)
   if(f.call>=0)f.calls.push(seats.find(k=>f.favour[k]&&!f.calls.includes(k)))
   if(f.reserve>=0)f.stores--
+  if(forced(f).length>1)f.shortcut=true
   f.station=f.order;Object.assign(f,reset());f.round++
   if(f.held+2*(6-f.round)<8){
     f.failed=true
@@ -118,7 +124,7 @@ export function ride(c,add){
       const [i]=blow(f,side),o=f.order.slice(),cancel=o[k]===i
       o[k]=cancel?-1:i
       army('march'+k+side,(cancel?'Recall ':'Send ')+flag[k]+(cancel?' from ':' to ')+town[i]+' · '+power(f,k,i)+(!cancel&&long(f,k,i)?' forced':''),
-        tell(f,k)+'. '+outlook(f,o),()=>{f.order=o;c.log(outlook(f))},forced(f,o).length>1?'Only one forced march. Recall the other first.':'')
+        tell(f,k)+'. '+outlook(f,o),()=>{f.order=o;c.log(outlook(f))},forced(f,o).length>limit(f)?'Recall a forced march first.':'')
     }
   }
   const aid=choose(add,'Reinforcements')

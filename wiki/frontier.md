@@ -14,6 +14,12 @@ You start with 16 pull. Each step costs one, plus one each for unbridged floodwa
 
 **Work or rotate the houses** lines them up with suitable terrain. All six houses rotate, even those still folded at the gate. Each can work once a roll. Swear them all by finding six first jobs. Survey a possible square from a neighbouring acre to see the circuit while driving.
 
+### Parliament on wheels
+
+Open the first square to invite two delegations. Position the Kitchen on Osel land, Derrick on Patrol land, Forge on Diet land or Steeple on Ward land. The current flag and the older seasonal right both count, even in wartime. Rotate the houses if necessary. Receive your guests and bring them to a complete ring. You can use the same ring for both pairs.
+
+The pairing and compact are permanent. Peace and passage settles wars with you and grants immediate road rights. A customs circuit brings the goods shown for each member whose flag or right lies under the houses each roll. A travelling granary supplies holdings beneath the train with one grain per member present and one trust when either member is present. War with either member suspends these deliveries. Pair all four courts for a warm, rainproof Coat of four linings.
+
 ### A first settlement
 
 1. At the gate, open **Inspect acre** and put up the first hall. It comes with three families, a wall and two companies on the gate. You can begin on other free land instead.
@@ -78,6 +84,8 @@ On defence, match their strength, whittle down their power or cut off the source
 ## Connections
 
 At [the White Picket](truce.md), help the three envoys. The queen removes the extra pull for enemy flags, the admiral covers steep climbs and the widower covers water. Each also allows two houses to ignore unsuitable ground once apiece. You'll see whose help you're spending before you take the job.
+
+After you open a square, the Treaty of the Bay Mare can bring two towns to Rye Gate. Their houses can work anywhere once per roll and receive any court where it has a flag or right. In procession order the Kitchen represents Bit, Derrick represents Comb, Throne represents Seat, Washhouse represents Banner, Forge represents Shoe and Steeple represents Bell.
 
 All eighteen [callings](path.md) have a once-per-roll action in Stores. A Joiner builds roads without cane, for example. Digging and Craft can save lime. Wild and sail speed wet crossings. Warmth, rain gear, stealth and guard help on dangerous ground.
 

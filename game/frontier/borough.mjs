@@ -6,6 +6,7 @@
 import {adj,code,dirs,next,exit,house,open,you,mode,road,join,wet,plots,
   move,tab,spend,record,balance,give,loyal,elevated} from './basin.mjs'
 import {sit} from './ground.mjs'
+import {cease} from './front.mjs'
 
 const wards=['Kitchen','Derrick','Throne','Washhouse','Forge','Steeple']
 const terms=[
@@ -54,18 +55,20 @@ function fits(f,k,i){
 }
 const seat=(r,k)=>r.body[r.order.indexOf(k)]
 const label=(r,k)=>wards[k]+(r.proof.includes(k)?' ✓':'')+' · '+(seat(r,k)==null?'folded':code(seat(r,k)))
+const resident=(c,k)=>c.done('truce:rye'+k)
 const patron=(c,k)=>c.done('truce:'+sponsors[k])
 function hitch(c,k,i){
   const f=c.f,r=f.fair
   if(i==null)return 'No house on the ground.'
   if(r.work[k]===f.turn)return 'Already worked this roll.'
   if(fits(f,k,i))return ''
+  if(resident(c,k))return ''
   if(patron(c,k)&&!r.borrow.includes(k))return ''
   return terms[k]+'.'
 }
 function stage(c,k,i){
   const f=c.f,r=f.fair,h=f.land[i]
-  if(!fits(f,k,i)){r.borrow.push(k);c.log(capitals[k]+' meet you on the road with a little piece of '+hometown[k]+'.')}
+  if(!fits(f,k,i)&&!resident(c,k)){r.borrow.push(k);c.log(capitals[k]+' meet you on the road with a little piece of '+hometown[k]+'.')}
   r.work[k]=f.turn
   if(!r.proof.includes(k)){
     r.proof.push(k)
@@ -145,6 +148,7 @@ export function fairText(c){
   if(!r)return 'Six riders are coming across the basin. Each bears on his shoulders a little house with lit windows. A stork on a chimney is asleep with its bill under its wing. The carters need a guide to drive the houses into a ring.\n\nStart at any gate. No settlement required. The procession waits when you leave.'
   const status=r.pull+'/16 pull · '+r.proof.length+'/6 houses sworn · '+(r.origin<0?'no gate':code(r.origin)+' start')+(r.short?' · rested':' · unbroken')+(r.law?' · '+city(f,r):'')
   const body=text(r)
+  if(f.page==='legation')return legationText(c)
   if(f.page==='hitches')return [status,body,'Work each house once per roll on matching ground. Rotate the houses to line them up. The first job swears a house to your town.',r.body.map((i,n)=>code(i)+' '+wards[r.order[n]]+' · '+carriage(f,i)).join('\n')].join('\n\n')
   if(f.page==='cartbook')return [
     'Every step brings out another house, up to six. Every house follows the previous one. You may drive into the vacating tail. Only the head costs pull. A cart can turn any corner.',
@@ -164,7 +168,7 @@ function jobs(c,add){
   const f=c.f,r=f.fair
   for(const k of keys){
     const i=seat(r,k),back=i!=null&&!fits(f,k,i)&&patron(c,k)&&!r.borrow.includes(k)
-    add('ply'+k,label(r,k),{hours:1,group:'House work',hint:(back?capitals[k]+' substitute once. ':terms[k]+'. ')+benefits[k],disabled:hitch(c,k,i)},()=>stage(c,k,i))
+    add('ply'+k,label(r,k),{hours:1,group:'House work',hint:(resident(c,k)?hometown[k]+' serves anywhere. ':back?capitals[k]+' substitute once. ':terms[k]+'. ')+benefits[k],disabled:hitch(c,k,i)},()=>stage(c,k,i))
   }
   for(const j of [1,-1])add('wind'+(j>0?'up':'down'),j>0?'Wind the front house to the rear':'Wind the rear house to the front',{
     group:'Windlass',hours:1,hint:'Rotate all six, including folded houses. '+wards[r.order[j>0?1:5]]+' will lead.'
@@ -184,6 +188,7 @@ export function borough(c,add){
   }
   if(f.page==='hitches')return jobs(c,add)
   if(f.page==='square')return square(c,add)
+  if(f.page==='legation')return legation(c,add)
   if(f.page==='cartbook'){tab(add,f,'borough','Back to the driver');return}
   tab(add,f,'cartbook','The carters’ book','How to open the square and cross between gates.','Procession')
   if(exit(i))add('refold','Refold the train here',{hours:4,group:'Procession',hint:'Move all six houses to this gate. Start a new crossing with full pull. Retain work and squares.'},()=>{
@@ -200,6 +205,7 @@ export function borough(c,add){
     return
   }
   tab(add,f,'hitches','Work or rotate the houses','Line up each house with suitable ground.','Procession')
+  if(r.centre>=0)tab(add,f,'legation','Parliament on wheels','Collect a delegation from two different courts. Seat them in the next square.','Procession')
   if(r.aim>=0)add('untarget','Stop surveying '+code(r.aim),{hours:0,group:'Procession'},()=>{r.aim=-1;c.log('The stork comes home.')})
   else tab(add,f,'squares','Survey possible squares','Mark a neighbouring acre and see its circuit while driving.','Procession')
   if(heart(r.body)>=0)tab(add,f,'square','Open the square at '+code(heart(r.body)),'Raise a market or found a travelling constitution.','Procession')
@@ -233,7 +239,19 @@ const minds=(f,j)=>[...new Set([j,...adj[j]].flatMap(i=>[f.land[i].flag,f.land[i
 const zone=(f,r)=>r.law&&r.centre>=0?[r.centre,...adj[r.centre]]:[]
 export function fairRoll(f){
   const r=f.fair
-  if(!r?.law)return []
+  if(!r)return []
+  for(const pair of r.leagues||[]){
+    if(pair.ids.some(id=>mode(f,id)==='war'))continue
+    const visited=pair.ids.filter(id=>r.body.some(i=>[f.land[i].flag,f.land[i].native].includes(id)))
+    if(!visited.length)continue
+    if(pair.pact==='customs')for(const id of visited)give(f,tokens[id])
+    if(pair.pact==='safe'){
+      for(const i of r.body)if(f.land[i].flag===you){
+        f.land[i].stock+=visited.length;loyal(f.land[i],1)
+      }
+    }
+  }
+  if(!r.law)return []
   const own=zone(f,r).filter(i=>f.land[i].flag===you)
   if(r.law==='haven')for(const i of own){f.land[i].stock++;loyal(f.land[i],1)}
   if(r.law==='mobile'&&own.length)give(f,{cane:1,grain:1})
@@ -306,7 +324,80 @@ function square(c,add){
   })
 }
 export const fairItems={
+  frontMantle:{name:'Coat of four linings',slot:'body',traits:{speech:2,warmth:2,rain:2},tags:'cloth garment',desc:'An embassy sewn into each pocket. Never turn it inside out in a public place.'},
   frontLatch:{name:'Key to the seventh house',tags:'metal brass tool',slot:'charm',traits:{speech:1,focus:1},desc:'Warm with the heat of six kitchen fires.'},
   frontYoke:{name:'Stork’s yoke',tags:'fiber tool',slot:'back',traits:{haul:3,speed:1},desc:'Six houses could hang from these wisps of straw.'},
   frontStork:{name:'Chimney stork',slot:'head',traits:{sight:3,wild:1},desc:'Keeps one eye on the next town and one on the weather. Takes off as soon as the hat comes off.'}
+}
+
+// Each of the four courts can be sworn to exactly one compact. A court's
+// former land suffices even in exile. Late arrivals from Rye qualify as
+// substitute chambers and can work on any terrain while on the procession.
+const benches=[-1,0,1,4,5]
+const tokens=[null,{grain:3},{silver:2},{ore:2},{voice:2}]
+const officials=[
+  '',
+  'Sath-of-Pans climbs aboard with a live mussel in an enamel basin. She has promised to keep her people’s feet in the water throughout the deliberations.',
+  'A rider leads his own horse in. The patrol has insisted there be two representatives. One must have pulled a plough.',
+  'A retired brick turner arrives with a small loaf of peat still hot from the oven. She cuts it into four visiting cards.',
+  'Ennit brings a stool low enough to sit on when the train goes over a bump. In the evenings you can hear the sisters singing to her from inside the wood.'
+]
+const clauses={
+  road:['Peace and passage','Lift your sieges with both courts and grant friendship and road rights immediately. Associations stand.'],
+  customs:['A customs circuit','Gain goods each roll for each member whose flag or old right lies beneath the houses. War suspends the pair.'],
+  safe:['A travelling granary','Pass through either member’s territory to feed all your holdings under the train each roll. +1 stock per member present, +1 trust. War suspends the pair.']
+}
+const polities=[1,2,3,4]
+const represented=r=>(r.leagues||[]).flatMap(p=>p.ids)
+const goods=id=>Object.entries(tokens[id]).map(([k,v])=>v+' '+k).join(', ')
+const rollCall=(f,ids)=>ids.map(id=>house(f,id)).join(' + ')
+function room(c,id){
+  const f=c.f,r=f.fair
+  return r.body.findIndex((i,n)=>{
+    const k=r.order[n]
+    return [f.land[i].flag,f.land[i].native].includes(id)&&(benches[id]===k||resident(c,k))
+  })
+}
+function legationText(c){
+  const f=c.f,r=f.fair
+  const council=(r.leagues||[]).map(p=>rollCall(f,p.ids)+' · '+clauses[p.pact][0]+(p.ids.some(id=>mode(f,id)==='war')?' · at war':'')).join('\n')
+  const envoys=keys.filter(k=>resident(c,k))
+  return [text(r),council,represented(r).length<4?'Receive each court with its chamber standing on that court’s flag or former land. Take two to any complete ring. The pairing and pact are permanent. Further wars can still break road rights.':'All four chambers have been received.',
+    envoys.length?'From Rye · '+envoys.map(k=>wards[k]).join(', ')+'. Either can receive any court.':'A town settled at Rye Gate can host any delegation from its house.',
+    'Aboard · '+(rollCall(f,r.riders||[])||'none')+'.',
+    polities.filter(id=>!represented(r).includes(id)).map(id=>house(f,id)+' · '+wards[benches[id]]+' · '+goods(id)+' per customs roll').join('\n')
+  ].filter(Boolean).join('\n\n')
+}
+function legation(c,add){
+  const f=c.f,r=f.fair,a=r.riders||[]
+  tab(add,f,'borough','Back to the driver')
+  tab(add,f,'hitches','Work or rotate the houses')
+  for(const id of polities){
+    if(represented(r).includes(id))continue
+    const n=room(c,id)
+    if(a.includes(id))add('release'+id,'Release '+house(f,id),{hours:0,group:'Carriages',hint:'Give up this seat. You can collect them again.'},()=>{
+      r.riders=a.filter(x=>x!==id);c.log('A small gig draws up beside the last house. The delegates make their way out.')
+    })
+    else if(a.length<2)add('board'+id,'Receive '+house(f,id),{hours:1,group:'Carriages',
+      hint:'Use '+wards[benches[id]]+' or a Rye emigrant. '+(n>=0?wards[r.order[n]]+' can receive them at '+code(r.body[n])+'.':''),
+      disabled:n<0?'Line up a chamber with this flag or old right.':''},()=>{
+      r.riders=[...a,id];c.log(officials[id])
+    })
+  }
+  if(a.length===2)for(const [k,[name,hint]] of Object.entries(clauses)){
+    const j=heart(r.body)
+    add('pact'+k,'Sign · '+name,{hours:2,group:'Parliament on wheels',hint:hint+' Permanent for this pair.',disabled:j<0?'Complete a ring.':''},()=>{
+      r.leagues??=[];r.leagues.push({ids:a,pact:k});r.riders=[]
+      for(const id of a){
+        const q=f.courts[id]
+        if(k==='road'&&q.terms!=='union'){
+          if(q.terms==='war')cease(f,id)
+          q.terms='friend';q.faith=Math.max(2,q.faith);q.plan=null
+        }else balance(f,id,2)
+      }
+      record(f,rollCall(f,a)+' · '+name+'.',j);c.xp('guile',2)
+      c.log('Every door in the square opens together. '+rollCall(f,a)+' enter their names on the lintel. '+name+' enters into force.')
+      if(r.leagues.length===2){c.mark('parliament','Paired four courts in the Parliament on Wheels');c.give('frontMantle');c.log('The four courts disagree over nearly everything but the weather. They send you a coat.')}
+    })
+  }
 }
