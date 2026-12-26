@@ -5,6 +5,7 @@ import {initial} from './quarry/face.mjs'
 import {initialWorks,works,worksText,tick,status} from './quarry/works.mjs'
 import {initialYard,yard,yardText,stockItems} from './quarry/yard.mjs'
 import {tests} from './quarry/tests.mjs'
+import {initialHollow,airItems,hollowText,behind,hollow} from './quarry/hollow.mjs'
 
 const at='quarryYard'
 const pages={
@@ -36,18 +37,22 @@ export default {
   id:'quarry',title:'The Cutaway',
   guide:{at:'fell',text:'Put a saw across the path of a walking hill. Run a quarry and find out where the holes go.'},
   places:{
-    quarryYard:{name:'The Cutaway',links:['fell'],desc:'Half a mile of heather cut down to the roots. Across it, the jaws of an enormous saw stand open. Ivy wears a red belt so you can see her in the dust.'}
+    quarryYard:{name:'The Cutaway',links:['fell'],desc:'Half a mile of heather cut down to the roots. Across it, the jaws of an enormous saw stand open. Ivy wears a red belt so you can see her in the dust.'},
+    quarryHollow:{name:'The Air Parish',links:[],desc:'Two long rows of doormats on the open hillside. When the sun drops low you can see the houses by the shadows they cast.'}
   },
-  items:stockItems,
-  init:()=>JSON.parse(JSON.stringify({...initial,...initialWorks,...initialYard})),
+  items:{...stockItems,...airItems},
+  init:()=>JSON.parse(JSON.stringify({...initial,...initialWorks,...initialYard,...initialHollow})),
   scene(c){
+    if(c.at==='quarryHollow'&&c.f.home)return hollowText(c)
     if(c.at===at)return shops.includes(c.f.menu)?yardText(c):worksText(c)
   },
   actions(c,add){
+    if(c.at==='quarryHollow')return hollow(c,add)
     if(c.at!==at)return
     if(shops.includes(c.f.menu)&&!['auto','limit'].includes(c.f.menu))yard(c,add)
     else works(c,add)
     browse(c,add)
+    behind(c,add)
   },
   tick,
   journal(c){

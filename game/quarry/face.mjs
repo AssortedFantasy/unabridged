@@ -8,6 +8,7 @@ export const faces=[
   {name:'Garter',grid:['CCCCCC','RRRRRR','BBBBBB','RRRRRR'],winds:['','y'],text:'Four ribbons of stone. The red comes off on your fingers for a week.'},
   {name:'Sailor’s Knot',grid:['BBBRRR','BB*RRR','C**BRR','CCCBBB'],winds:['','x','y','xy'],text:'Star points take the colour of any single stone you cut them with. Alone, they harden white.'},
   {name:'The Bedsheet',grid:['CCCCCC','CCCCCC','CCCCCC','CCCCCC'],winds:[''],text:'Bedding as fine as a goose feather. Underground, visitors complain of snow blindness.'},
+  {name:'Parish Common',grid:['******','******','******','******'],winds:[''],text:'An entire hill of star points. Rub a single colour on the master tooth to seed the whole face.'},
 ]
 export const blank=()=>[[0,0,6,4]]
 export const letters='ABCDEF'
@@ -92,7 +93,7 @@ export const patterns={
 }
 export const initial={
   bed:0,turn:faces.map(()=>0),plan:blank(),undo:[],aim:0,gang:false,
-  plates:[null,null,null,null,null,null],page:0,follow:false
+  plates:[null,null,null,null,null,null],page:0,follow:false,tint:'C'
 }
 export function change(f,plan){
   f.undo=[...f.undo.slice(-23),f.plan]
@@ -104,10 +105,15 @@ export function drawing(c,add,preview){
   const f=c.f,plan=f.plan,r=plan[f.aim]
   const draw=(id,label,hint,effect,group='Drawing board')=>add(id,label,{group,hours:0,hint},effect)
   if(f.menu==='seams'){
-    faces.forEach(({name,text,winds},bed)=>draw('bed'+bed,name,gridAt(bed,f.turn[bed]).join(' / ')+' · '+winds.length+' position'+(winds.length===1?'':'s')+'. '+text,()=>{
+    faces.forEach(({name,text,winds},bed)=>(bed!==6||f.lit.includes('charter'))&&draw('bed'+bed,name,gridAt(bed,f.turn[bed]).join(' / ')+' · '+winds.length+' position'+(winds.length===1?'':'s')+'. '+text,()=>{
       f.bed=bed;f.menu='face';c.log(text)
     },'Moving faces'))
     return
+  }
+  if(f.bed===6)for(const [key,name] of Object.entries(kinds))if(key!==f.tint){
+    draw('tint'+key,'Rub in '+name,'Change the colour of all star points for future orders.',()=>{
+      f.tint=key;c.log('A single touch of '+name+' passes through the whole face.')
+    },'Master tooth')
   }
   if(f.menu==='plates'){
     f.plates.forEach((p,i)=>{

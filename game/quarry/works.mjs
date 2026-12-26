@@ -27,7 +27,7 @@ export function specs(c){
   const f=c.f
   const hands=6+(ready(f,'club')?2:0)
   return {
-    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,
+    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,tint:f.tint,
     limit:ready(f,'chain')?24:6,
     blade:f.saw+1+(ready(f,'wire')?2:0)+(c.rank('craft')>=3||c.trait('dig')>=2?1:0),
     lift:hands-f.saw+1+(ready(f,'capstan')?2:0)+(c.trait('haul')>=2||c.trait('might')>=3?1:0)
@@ -36,7 +36,7 @@ export function specs(c){
 function runAt(t,turn){
   const wind=facing(t.bed,turn)
   const plan=t.follow?flip(flip(t.plan,t.origin),wind):t.plan
-  const grid=gridAt(t.bed,turn)
+  const grid=t.bed===6?Array(4).fill(t.tint.repeat(6)):gridAt(t.bed,turn)
   return {...evaluate(grid,plan,t.limit,t.blade,t.lift),plan,grid,wind}
 }
 function finish(f,t,r){
