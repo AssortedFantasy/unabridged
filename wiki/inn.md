@@ -79,6 +79,8 @@ A spouse or housemate here can share Long Cottage in [Malt End](village.md). You
 
 Drive a successful coach to send that trio to [Nine Shutters](ball.md) in Twelve Towers. Play a complete match there to bring Lolo and the away end route into the taproom. Open every lift landing for Vey, or win the Founders’ Plate for Dott. An away ticket gives one free push per trip. An Away end ribbon lets you turn a stone up to three miles ahead into a lay-by once per trip, or twice with the Six-strip flag. You keep the items.
 
+Teach Bram, Cress or Bess Salt at the evening class and win against them in person to invite them aboard. Bram repairs the frame and adds steam. Cress brings tips and guards. Bess adds two beats.
+
 ## Spoilers
 
 ### Family roads

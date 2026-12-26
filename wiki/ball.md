@@ -32,6 +32,16 @@ On time includes the listed bell. Late loads pay just 1 penny. At closing you ke
 
 In the flood drill the deadline is for **boarding**. Bring everyone to 5 by the final bell.
 
+## Evening class
+
+After your first full game, **Teach the evening class** at the bench. Each pupil plays two opponents. They play all three points automatically, taking the match if they win at least two. Your job is to decide how they choose each shot.
+
+Arrange four beads. One extra personal preference always stays in place. Repeated beads make that goal more important. Guard checks for immediate losing replies. Surprise encourages spending the trick, even early. Experiment with holding it back until the third stroke. You can lend a trick you know.
+
+On a loss, read the three lines of play. A star marks a trick. Call the opening stroke of one or more points and replay for free. This overrides the board for the pupil’s first hit of that point. Changing gloves clears those calls. A new draw costs an hour.
+
+After both trials you can face your pupil in person. They play according to your board. Beat them to invite them aboard the Firkin coach.
+
 ## Connections
 
 Run the stairs for an extra starting breath each point of a friendly or ladder game. Equipped speed or [Seven-league boots](key.md) in your pack do this automatically. Neither applies in the Plate.

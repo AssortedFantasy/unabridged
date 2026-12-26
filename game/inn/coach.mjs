@@ -10,7 +10,8 @@ import {raceLine,raceTurn,raceMenu,raceTools,raceEnd} from './signRace.mjs'
 const roster={
   net:['Nettle',5,'+4 steam'],oat:['Oates',1,'+2 guards'],lin:['Linnet',7,'+1 beat'],jaw:['Jaw',2,'Repair 2 frame'],
   ros:['Rosamund',0,'Save the next spoiled mug'],reed:['Reed',4,'+2 steam and 2 tips'],war:['Warril',8,'Ignore all remaining gates'],pet:['Petrich',3,'Bridge all remaining holes'],
-  lolo:['Lolo',6,'+1 beat and 1 guard'],vey:['Vey',3,'Ignore remaining gates and holes'],dott:['Dott',8,'+4 steam and 1 beat']
+  lolo:['Lolo',6,'+1 beat and 1 guard'],vey:['Vey',3,'Ignore remaining gates and holes'],dott:['Dott',8,'+4 steam and 1 beat'],
+  bram:['Bram',5,'Repair 2 frame and gain 2 steam'],cress:['Cress',2,'Take 3 tips and 2 guards'],bess:['Bess Salt',4,'+2 beats']
 }
 const face=k=>names[k]||roster[k][0]
 const drink=k=>drinks[typical[k]??roster[k][1]]
@@ -57,6 +58,9 @@ function bonus(s,k){
   if(k==='reed'){s.steam+=2;s.tips+=2}
   if(k==='war'||k==='vey')s.gate=true
   if(k==='pet'||k==='vey')s.hole=true
+  if(k==='bram'){s.steam+=2;s.frame+=2}
+  if(k==='cress'){s.tips+=3;s.guard+=2}
+  if(k==='bess')s.left+=2
 }
 // All driving previews and commits use this one transition.
 export function drive(s,stride){
@@ -198,6 +202,7 @@ export function coachActions(c,add){
     if(c.done('ball:hand'))pool.push('lolo')
     if(c.done('ball:open'))pool.push('vey')
     if(c.done('ball:plate'))pool.push('dott')
+    ;['bram','cress','bess'].forEach((k,i)=>{if(c.done('ball:honours'+i))pool.push(k)})
     for(const k of pool)if(!f.team.includes(k))board('seat'+k,'Seat '+face(k),order(k)+' · '+roster[k][2],()=>{
       f.team.push(k);c.log(face(k)+' takes the seat. '+order(k)+'. '+roster[k][2]+'.')
     },{group:ids.includes(k)?'Regulars':'Nine Shutters'})

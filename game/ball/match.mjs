@@ -1,6 +1,7 @@
 import {begin,shots,analyse,forms,names,tricks} from './hand.mjs'
 import {people} from './people.mjs'
 import {standLine,shouts} from './stand.mjs'
+import {students,pupilShot} from './school.mjs'
 
 export function rules(s){
   return 'Start at 5. Hit an open number. It shuts and your rival must catch there. A tap moves one and gains 1 breath (max 4), a drive two, a cut three for 1 breath. Catching costs 1 per step beyond two. Leave them short of breath or with no shot to win a point. One trick each per rally. '+forms[s.form][1]
@@ -17,12 +18,13 @@ const score = g=>g.us+'–'+g.them
 export function matchScene(f){
   const g=f.match,s=g.s,p=people[g.id]
   const tag=(x,t,b,k)=>x+' at '+t+' · '+b+' breath'+(k>=0?' · '+names[k]:'')
-  return [forms[s.form][0]+' · '+score(g)+' to '+g.goal+'   |   '+tag('You',s.x,s.a,s.f)+'   |   '+tag(p.name,s.y,s.b,s.g),
+  return [forms[s.form][0]+' · '+score(g)+' to '+g.goal+'   |   '+tag('You',s.x,s.a,s.f)+'   |   '+tag(g.name||p.name,s.y,s.b,s.g),
     board(s),g.line, g.learn || !f.played?rules(s):forms[s.form][1],
     g.learn?[s.f,s.g].map(k=>k<0?'':names[k]+' · '+tricks[k]).filter(Boolean).join('   '):'',
     standLine(g),g.help].filter(Boolean).join('\n\n')
 }
 function choose(c,g,s){
+  if(g.kind==='exam')return pupilShot(c.f.classroom[c.f.pupil],s)
   const list=analyse(s,g.depth,g.id)
   const e=[15,7,3,1,0][g.depth]
   const good=list.filter(m=>m.value>=list[0].value-e)
@@ -32,7 +34,7 @@ function send(c,g,m,us){
   const s=m.next
   g.s=s
   const end=m.win || (!shots(s).length?'no reply':'')
-  g.line+=(us?'You':people[g.id].name)+' · '+m.label+(end?' ('+end+').':' → ')
+  g.line+=(us?'You':g.name||people[g.id].name)+' · '+m.label+(end?' ('+end+').':' → ')
   if(!us&&!end)g.line=g.line.slice(0,-3)+'.'
   if(us&&m.t>=0) g.flourish++
   if(end){
@@ -73,7 +75,8 @@ export function start(c,id,kind,form,goal=2,partner=-1){
     wind:kind!=='cup'&&(f.wind||c.trait('speed')>0||c.state.bag.knStep>0),depth:kind==='cup'?Math.min(4,p.depth+1):p.depth,
     longest:0,aces:0,traps:0,flourish:0}
   if(kind!=='cup')f.wind=false
-  c.log(p.intro+' '+forms[g.form][0]+'. First to '+goal+'.'+(g.wind?' You start each point with 4 breath.':''))
+  if(kind==='exam')g.name=students[f.pupil].name
+  c.log((g.name?g.name+' takes the other end.':p.intro)+' '+forms[g.form][0]+'. First to '+goal+'.'+(g.wind?' You start each point with 4 breath.':''))
   serve(c,g)
 }
 

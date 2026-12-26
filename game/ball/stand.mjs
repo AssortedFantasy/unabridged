@@ -15,6 +15,9 @@ const fans={
   lolo:['Lolo','Shake out the sheet','Borrow Long arm and restore 1 breath.',s=>{s.f=0;s.a=Math.min(4,s.a+1)}],
   vey:['Vey','Lock the glove box','Remove their trick and restore yours.',(s,g)=>{s.g=-1;s.f=g.glove}],
   dott:['Dott','Blow a bubble','Arm Hammer with a full 4 breath.',s=>{s.f=5;s.a=4}],
+  bram:['Bram','Offer a chair','Restore 3 breath and keep your feet.',s=>s.a=Math.min(4,s.a+3)],
+  cress:['Cress','Flip a penny','Borrow Bully. It costs them a breath to catch the coin.',s=>{s.f=4;s.b=Math.max(0,s.b-1)}],
+  bess:['Bess Salt','Strike the hour','Arm Kill and silence their trick.',s=>{s.f=1;s.g=-1}],
   end:['Both stands','Make them wave','Send their feet to the end furthest from the ball.',s=>s.y=s.x<5?9:1]
 }
 const contracts=[
