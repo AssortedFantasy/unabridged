@@ -2,7 +2,7 @@
 // substitutes one common material in the NEXT eligible, timed action. Keep
 // personal, quest and sellable investment goods out of the substitution list.
 // Additional standing benefits in words, logic and loop use the public marks.
-import {courses,ids,count,active,licensed,attrs,findings,cited,holdings,rate,menu,title,chairs} from './common.mjs'
+import {courses,ids,count,licensed,attrs,holdings,rate,menu,title,chairs} from './common.mjs'
 import {start} from './exercises.mjs'
 
 const vouchers={
@@ -17,7 +17,9 @@ export function fieldHere(c){
 export const summary=(c,k)=>{
   const f=c.f,d=courses[k]
   const seat=f.major===k?' · principal':f.minor===k?' · second':''
-  return d.name+(licensed(f,k)?' · licensed'+seat:' · '+rate(c,k)+'/2 sources')
+  if(licensed(f,k))return d.name+' · licensed'+seat
+  const sources=rate(c,k)
+  return d.name+' · '+(sources>=2?'ready · '+sources+' sources':sources+'/2 sources')
 }
 export const sourceLine=(c,k)=>{
   const d=courses[k]
@@ -26,12 +28,13 @@ export const sourceLine=(c,k)=>{
 export const permit=c=>c.f.ticket?'One '+c.item(c.f.ticket).name.toLowerCase()+' under warrant.':''
 export const subjects=(c,k)=>{
   const d=courses[k],f=c.f,things=holdings(c,k)
+  const proof=[...d.deed.filter(id=>c.done(id)).map(id=>c.state.marks[id].title),...things.map(id=>c.item(id).name)]
   return [
     summary(c,k)+' · '+d.teacher,
     d.story,d.citation,
     'Practical · '+d.work+'. '+d.grant,
     'Sources · '+sourceLine(c,k)+'. Visit any two. A qualifying object or deed can replace one.',
-    'Credit · '+(cited(c,k)?'accepted'+(things.length?' from '+things.map(id=>c.item(id).name).join(', '):' for a public deed')+'.':d.precedent),
+    'Credit · '+(proof.length?'One source accepted · '+proof.join(' · '):d.precedent),
     'Principal · '+attrs(chairs(k))+'   Second · '+attrs(chairs(k,true)),
     'Workshop · '+c.item(d.material).name+'   Licence gift · '+c.item(d.tool).name
   ].join('\n\n')

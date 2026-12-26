@@ -2,7 +2,7 @@
 // room3 frees Lolo & Nip, the two people made of salt water.
 // surf.mjs: six strokes. hotel.mjs: each ribbon is also a walking route.
 import {people,boards,surfActions,surfScene,visitorBoard} from './seaside/surf.mjs'
-import {diveActions,hotelActions,hotelScene} from './seaside/hotel.mjs'
+import {bathGoal,diveActions,hotelActions,hotelScene} from './seaside/hotel.mjs'
 import {startCompany,company,companyScene,visit} from './seaside/company.mjs'
 import {tourInit,deskTour,tourNote,outing} from './seaside/tour.mjs'
 import {awayInit,roadPost,awayNote} from './seaside/away.mjs'
@@ -69,7 +69,7 @@ export default {
         (f.souvenir[f.mate]?(f.mate==='c'?' On the menu · ':' On the wall · ')+f.souvenir[f.mate]:'')
       case 'seasideSand':return !f.mate?'Clary Vale, a big woman with a plait the colour of a boiled lobster, sells fritters from a copper pan. Tonio Peat is painting a stormy sea on a piece of canvas in front of a perfectly good real one. Both are looking for someone to ride with.':
         people[f.mate]+' has the board ready. '+(!f.rides?'Try Little Spoon first. The water remembers the last six moves you finish.':f.trip?'A small voice from the neck of a flask asks how long it is till the next stop.':f.rooms.includes(3)?'Two salt people are waving from the windows of the hotel.':'A second pair of you are dancing in the shallows. Take your copy to the hotel.')
-      case 'seasideWave':return surfScene(c)
+      case 'seasideWave':return surfScene(c)+(f.surf?.hotel?bathGoal(f):'')
       case 'seasideRoom':case 'seasideKiss':return hotelScene(c)
     }
   },

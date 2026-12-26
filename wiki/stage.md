@@ -69,6 +69,12 @@ Win two rows with the local play, a memoir or a transcript and support the local
 | Last Court | Ink |
 | Stillwater | Herb |
 
+### Dobbin in both parts
+
+After selling the rights, bring the story back to that stage and **Give Dobbin both parts**. She performs two lines at a time. Choose the first mood and a hat. The flat cap keeps the same mood, the bonnet turns wit → grief → fire → wit and the tricorn turns the other way. Each hat goes once, unless the audience remembers at least one delivery of the pair. Then you keep the hat.
+
+Matches pay the usual favour. Planted friends count. Regular partners, breath and company tricks sit this one out. Rehearsal stays with the script. Two rows can found a company and unlock **Eleven on Thursday** at the writing table. This is Dobbin’s own play. She can always take both parts and it counts as local at the stage where you put it on the bill.
+
 ### The hearing
 
 Three resident companies let you write **The Licence to Smoke**. Take it to Lorn. Each row needs 2 more favour. Your first two-row victory settles the law permanently and earns a Speaking likeness. The final scene you wrote decides the outcome, regardless of delivery.
@@ -110,6 +116,8 @@ Each town where you light either screen lets you recover a witness. Meet the pos
 Any successful rescue lets you write a play with your own title, setting, role names and six speeches. Start at the stage that should treat it as local. While the first page is blank, you can copy speeches from the working play. Copying keeps the first 120 characters per line. Strike lines one by one from the end to rewrite them. Only putting the finished play on the bill replaces your current script. File a copy in the repertory as usual. All original plays share the same rights sale at a stage, and changed speeches give the audience a fresh scene.
 
 The six witnesses together unlock a permanent choice. Exhibit the strip for fire, keep the girl out for grief or teach the trick for wit. Once per performance of an original script, sign one line to add that mood to its delivery.
+
+This also lets Dobbin play both parts in any original. Signing adds its mood to the first line of her next pair. Your decision changes the replies in **Eleven on Thursday**. You can pick up her new version at the writing table even if you never sold the rights. Filed copies keep their old lines.
 
 ### Touring with the Yacht
 

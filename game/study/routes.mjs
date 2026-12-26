@@ -19,6 +19,8 @@ const set=s('go:stForge wear:knife seals cut gearknife bindsurvey grantspeed cho
 
 const gear=s('go:court go:free go:spire go:brass go:lgYard logic:join logic:trycradle logic:edit logic:top logic:testgive logic:dogive logic:close logic:run logic:leave logic:gear')
 export default [
+  {name:'A second witness to the parting',steps:[join,s('go:court go:still go:libHall library:casebowl library:readbowl0 library:cite2 library:readbowl1 library:cite1 library:readbowl4 library:cite0 library:printrelease go:still library:fieldbowl go:under book notetide go:still go:court go:stHall'),water],
+    check:c=>c.done('study:tide')&&c.done('library:reportbowl')&&c.state.flags.library.pins.bowl[2]===0},
   {name:'Set a remote draft aside',steps:[survey,land,s('go:court go:ruin go:wdSchool words:enter wear:wdQuill go:ruin words:pin go:wdSchool words:start words:root2 words:nounbell words:nounruin remove:wdQuill words:ring wear:wdQuill words:pour')],check:c=>c.state.flags.words.bank.ruin[2]===6},
   {name:'Take the flag along',steps:[survey,land,s('go:court go:ruin go:wdSchool words:enter wear:wdQuill go:ruin words:pin go:court words:start words:root2 words:nounbell words:nounruin words:pour')],check:c=>c.state.flags.words.bank.ruin[2]===3&&c.trait('focus')===1},
   {name:'Calipers on a paper strip',steps:[field,iron,s('go:court go:ruin go:pass go:high go:sky go:clock loop:board loop:walky loop:walkh loop:caliper loop:skip loop:skip loop:pull loop:stay loop:accept')],check:c=>c.done('loop:tomorrow')&&c.state.flags.loop.s.red==='held'},

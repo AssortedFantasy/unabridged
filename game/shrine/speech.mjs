@@ -160,7 +160,8 @@ export function coin(c,add) {
     if(s.known.includes(i))return
     add('readbid'+i,'Sit beside '+name,{group,hours:0,hint:'Hear their interests and their current bid.'},()=>{
       s.known.push(i)
-      c.log(text+' '+name+' has '+prices(s)[i]+' beans in hand.')
+      const offer=prices(s)[i]
+      c.log(text+' '+name+' has '+offer+(offer===1?' bean':' beans')+' in hand.')
     })
   })
   if(!s.peek)add('peek','Inspect all three hands',{group,hours:0,hint:'Pay a bean.',disabled:s.cash>0?'':'Out of beans'},()=>{

@@ -11,7 +11,16 @@ const sights=[
   'A narrow opening in a mass of bloody weed. The current runs out of it cold and fast. At the end of every strand of weed a small black fruit is growing. The fruit has nails.',
   'Something on the bottom is giving out a greenish light. The men who drew these waters on the map have put a lump of tallow here with a human face on it. You can see the likeness even from the boat.'
 ]
-export const bight={name:'The Pith Sea',links:[],desc:c=>c.f.sail?sights[c.f.sail.pos]:'A boat noses in from the shore.'}
+function view(c) {
+  const s=c.f.sail
+  if(!s)return 'A boat noses in from the shore.'
+  if(s.pos===1&&c.done('song:eyes'))return c.done('song:family')?
+    'The boy has worked out how to spin his top with one hand. When he gets it just right every boat on the ring turns a little to the left.':
+    'Two bare feet on a white rock. Between his upraised arms the boy is following a tern with his eyes, all the way round the ring.'
+  if(s.pos===3&&c.done('song:wings'))return 'In the lee of a great white feather two little fish have made a nest of iron hooks. On a clear day you can see all the way to the Long Eye.'
+  return sights[s.pos]
+}
+export const bight={name:'The Pith Sea',links:[],desc:view}
 const tools=['Spit the wood','Bite on iron','Drink milk']
 const nav='Pilot the ring'
 const ashore='Over the side'
@@ -34,8 +43,9 @@ function cast(c,p) {
   const light=jars.some(r=>r[3]===2)
   f.sail={jars,pos:0,start:p,dump:[false,false,false,false],wake:[],paddle:1+Number(f.friends[0])+Number(light)+Number(c.done('sail:pilot')),held:false,stones:[],blank:false}
   c.move(water)
-  c.log('Toll takes the forward bench. She lays a jar of seawater from each of the four harbours in a nest of grass under it. “Unstop one, let a little out, go where it goes. It’s their sea.”\n\n'+
-    (light?'There is one bright star directly overhead. One extra paddle. ':'')+'“For the lost boats, try the comb at 2, then the red mouth at 4. Don’t bother to bring me home for tea.”')
+  c.log((c.done('song:land')?'Toll taps four corks home with the flat of her hand. '+(c.done('song:return')?'“Thumb says to bring her back a little bag of that white sand.”':'“Still room for one more in this boat.”'):
+    'Toll takes the forward bench. She lays a jar of seawater from each of the four harbours in a nest of grass under it. “Unstop one, let a little out, go where it goes. It’s their sea.”\n\n“For the lost boats, try the comb at 2, then the red mouth at 4. Don’t bother to bring me home for tea.”')+
+    (light?' There is one bright star directly overhead. One extra paddle.':''))
 }
 
 function reach(c,p,mode) {
@@ -67,7 +77,6 @@ function reach(c,p,mode) {
       'Milk long gone cold. It puts some life back into your arms.'
     ][a.t]:'A little way behind you the sea closes up again.'))
   }
-  c.log(mark(s.pos)+'. '+sights[s.pos])
   if(s.wake.length===4&&!s.blank&&s.pos===0&&c.mark('lap','Returned through Salt Gate without dipping a blade')){
     c.give('songSeal')
     c.log('The customs girl points to your dry oars. The expression on her face as she does the long division is wonderful to see. “You owe us less than nothing. It’s quite a bit less, actually.” She gives you a cake of sea butter stamped with the arms of the fleet. It will buy a pardon for any one prisoner.')
@@ -127,9 +136,9 @@ export function sailing(c,add,p) {
   add('port','Sail back to '+towns[s.start],{group:nav,hours:2,hint:'Return safely and refill all jars.'},()=>dock(c,s.start))
   add('chart','Study the reef',{group:nav,hours:0,hint:'See the marks and the crossings.'},()=>c.log(names.map((n,i)=>mark(i)+' · '+[
     'Try to return on your last jar without ever using a paddle.',
-    'The boy needs a name and a pair of eyes.',
-    'Only the wires know the way to the wives.',
-    'A girl watches this place from the Long Eye. A child of the air has business here.',
+    c.done('song:eyes')?'The boy can see you coming.':'The boy needs a pair of eyes.',
+    f.bearing?'Follow the wire under the reef with the boy’s gaze or a cold lamp.':'Only the wires know the way to the wives.',
+    c.done('song:wings')?'The searcher has gone home to her daughter.':'A girl watches this place from the Long Eye. A child of the air has business here.',
     'Pass between the black fingers with the bearing of the comb.',
     'Under the water a light burns without oil.'
   ][i]).join('\n')))
@@ -199,6 +208,6 @@ export function sailing(c,add,p) {
 export function seaScene(c){
   const s=c.f.sail
   if(!s||c.at!==water) return
-  return mark(s.pos)+' · '+s.paddle+' paddles · jars left · '+(logbook(s)||'none')+'\n\nThe ring wraps from 5 to 0. Each jar takes one stroke under the laws of its port. Choose its usual stroke or use its tooth. The boat can always go home.'+
+  return mark(s.pos)+' · '+s.paddle+(s.paddle===1?' paddle':' paddles')+' · jars left · '+(logbook(s)||'none')+'\n\nThe ring wraps from 5 to 0. Each jar takes one stroke under the laws of its port. Choose its usual stroke or use its tooth. The boat can always go home.'+
     (!c.done('song:land')?' '+(c.f.bearing?'Find the red mouth at 4.':'Listen at the comb at 2.'):'')
 }

@@ -42,7 +42,7 @@ export function ring(f,p) {
   return circles.map((name,i)=>name+' ('+seats[p][i]+') like the '+signs[style(p,i)]+'.').join(' ')
 }
 const title = d=>words(d.k,d.v).name+' · '+signs[d.image]+' · '+circles[d.to]
-const text = d=>[
+export const text = d=>[
   openers[d.image][1],words(d.k,d.v).verse,closures[d.to][1],
   ...(d.extra!==undefined?[closures[d.extra][1]]:[])
 ].join('\n\n')

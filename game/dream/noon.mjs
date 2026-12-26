@@ -8,7 +8,7 @@ const rooms={
   yard:['Yard','A square of blue flagstones surrounded by little iron grilles. Under the flags comes a steady knocking. The front of the coal hole is papered over with old notices to quit.'],
   office:['Rent office','Two marks of shoes on a leather chair and five hundred pencil points in a wide shallow dish. Inside a brass pay window the whole thing repeats itself a little smaller.']
 }
-const things={
+export const things={
   wax:['wax house','hall','wash','at the copper'],
   mug:['dented cup','cot','wash','at the copper'],
   key:['key of soap','wash','yard','at the coal hole'],
@@ -26,13 +26,16 @@ export function scene(c) {
     s.push('Carrying the '+name+'. Needed '+spot+' in '+rooms[dest][0]+'.')
   }
   if(n.mark)s.push('Chalk door to '+rooms[n.mark][0]+'.')
-  if(f.registered)s.push('A single person is left on the books. Meet Noon in the passage.')
+  if(f.registered&&!outcome(f,'D'))s.push('A single person is left on the books. Meet Noon in the passage.')
   else if(!outcome(f,'D')){
-    if(f.plan)s.push(f.drawn?'Register the paper lodger in the office.':f.cellar?'The child needs dark lines against the white nursery wall.':f.mould&&f.foam?'The key in the washhouse fits the coal hole in the yard.':'Bring the wax house from the passage and the nursery cup to the washhouse. The copper needs rain for the cup and dry land for the wax.')
-    if(f.chalk)s.push('Mark the destination with chalk. Go back for the object and use the law of the door to carry it to the mark. Walking normally leaves objects behind.')
+    if(f.plan)s.push(f.drawn?'Register the paper lodger in the office.':f.cellar?'The child needs dark lines against the white nursery wall.':f.mould&&f.foam?'The key in the washhouse fits the coal hole in the yard.':f.foam?'Press the wax house at the washhouse under broken rain.':f.mould?'Lather the nursery cup at the washhouse under rain.':'Bring the wax house from the passage and the nursery cup to the washhouse. The copper needs rain for the cup and dry land for the wax.')
+    if(f.chalk&&!canCarry(c))s.push('Mark the destination with chalk. Go back for the object and use the law of the door to carry it to the mark. Walking normally leaves objects behind.')
+    if(n.hand&&canCarry(c))s.push('You can carry this through ordinary doors.')
+    if(n.hand&&things[n.hand][2]!==r&&!f.nights.some(v=>v.id==='R'))s.push('Or sleep inside Lin’s night holding it. The post calls here.')
   }
   return s.join('\n\n')
 }
+const canCarry=c=>has(c.f,'G')&&has(c.f,'D')||c.trait('haul')>=2||c.rank('craft')>=4
 export function actions(c,add) {
   const {f}=c,n=top(f),r=n.room||'hall'
   const ask=once(c,add,rooms[r][0]),use=prompt(add,rooms[r][0]),walk=prompt(add,'Chance House')
@@ -103,7 +106,7 @@ export function actions(c,add) {
     use('leave','Put the '+name+' back','Return it to its room.',()=>{delete n.hand;c.log('You open your fingers. The room that owns it draws it back on a very long hair.')})
   }
   for(const [id,[name]] of Object.entries(rooms)) if(id!==r) {
-    const wing=n.hand&&(has(f,'G')&&has(f,'D')||c.trait('haul')>=2||c.rank('craft')>=4)
+    const wing=n.hand&&canCarry(c)
     walk('to'+id,name,n.hand?(wing?'Carry the object safely through.':'What you carry will return to its room.'):'Walk there.',()=>{
       c.log(n.hand?(wing?'You settle your burden. The door comes up under your arms like the hoop on a basket.':'The old house takes back what is hers. You find yourself empty-handed.'):'A whole flight of stairs unrolls from under your foot.')
       if(!wing)delete n.hand

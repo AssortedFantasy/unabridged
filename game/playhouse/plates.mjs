@@ -47,6 +47,16 @@ export const plates=[
  'The King has turned his pockets inside out for Dan. The two white linings stand out like a pair of new wings. Dan is lifting him a little off the ground by the elbows to see whether they work.',
  'A woman grinding pepper is looking out of the window. There is a line going up through her face. When you hold the page to the light you see what the King is standing on. The palm of a very large hand.']
 ]
+// Both sitters write on the back. Index by character and the answer they
+// were given under the boards when the shutter went, not today's answer.
+export const notes=[
+  ['Her name is Linn. She asked me mine. I had to take the hat off to look.','Called out Mother at the top of the stair. Seven women turned round. I have bought seven eggs.'],
+  ['We have measured the string. With one handle each it just reaches the two pillows.','She took away the scissors in my pocket. Later I found a lock of my own hair tied up with a lock of hers.'],
+  ['I backed him in as far as the pudding. It was his first party too.','I left him facing out. When I came down in the morning he was standing in quite a different country.'],
+  ['A boy came right up to my door and asked to be let in. I showed him how to pick the lock.','Our first issue went to twelve houses. Take a very close look at the lace round my cuff. That is the second.'],
+  ['There was a place at the long table at last. Woke this morning with two different people’s salt cellars.','A door with a bolt on my side of it. I made a great deal of noise with the dishes because I could.'],
+  ['An officer sent back a piece of the fugitive. I put it under both my feet. At noon it escaped again.','Danced till dawn. No idea how many times round. He did the counting and of course he went out with the lamps.']
+]
 export const snaps=[
  [
   'The ship creaks its way round to let them past again.',

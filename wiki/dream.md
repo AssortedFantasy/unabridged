@@ -24,6 +24,8 @@ All the laws above you still work, even opposites. If you want two powers at onc
 
 ## Connections
 
+Once all four sleepers have woken, look for **○ ◇ ○** at the Velvet Border. You can enter [Outside](outside.md) at any hour without carrying anything.
+
 With a [past](path.md) you can lend one sleeper a day of your life. It gives an extra law in that sleeper’s layer and below, even on future visits. The siege brings weight, the wedding flight, the mill repair, the map open doors, disgrace a wall and the harvest rain. Ask what they saw back at the exchange. Let them keep the day to invite them into other nested nights, or reclaim it for a missing object. Reclaiming ends this exchange permanently.
 
 Check the night ledger at the exchange. After an outcome, expect mail **12 hours after waking**. The journal names the meeting place. Visit even if you were elsewhere when the post arrived.
@@ -116,7 +118,11 @@ Give the bill to the dog to open a free clinic at the Cloth Market where night t
 
 ### Noon’s inventory
 
-Start in another dream. Make a door law, play rain, door, rain and enter Noon’s night. That outer door will keep working. Pick up the chalk in the passage. Mark each destination, walk to the object, take it and use the chalk door. An ordinary walk returns the object to its room unless both gull and door laws hold.
+If you start with Noon, you can try the post instead of the chalk door. Take an object, play door, rain, door and sleep inside Lin’s night. Read her cap. Shift **P** to the address listed under the rack, post it, then wake one layer. You arrive with the object in hand. You still need the right law to use it. Lin takes parcels even after finishing her own round.
+
+Line up A, B and C as well when you post to earn a door pin once per distinct parcel, in addition to what you keep for morning. With the wax house or cup, move the top row right, the right column down, then the top and middle rows right. You can still send the three letters afterwards.
+
+For the chalk route, start in another dream. Make a door law, play rain, door, rain and enter Noon’s night. That outer door will keep working. Pick up the chalk in the passage. Mark each destination, walk to the object, take it and use the chalk door. Carry things through ordinary doors with Haul 2, Craft 4 or the gull and door laws together.
 
 1. Mark the washhouse. Bring the wax house from the passage. Make rain and break it for dry land. Press the wax into the ash.
 2. Keep the mark. Bring the nursery mug and restore rain for suds.

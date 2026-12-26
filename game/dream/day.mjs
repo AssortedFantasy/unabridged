@@ -41,6 +41,9 @@ export function wake(c) {
     c.mark(result,prize[id])
   }
   f.promises={}
+  if(count(f)===4&&c.mark('awake','Woke all four sleepers at the Exchange')){
+    c.log('For the first time all four beds are empty. A draught lifts the velvet at the border. Three small holes let in the light. ○  ◇  ○')
+  }
   if(count(f)>=2&&!f.opened) {
     f.opened=true
     c.log('The keeper has put away a fifth share of bread. “Next time, play all four images one after another in any night. They ought to hold a bed up between them now.”')

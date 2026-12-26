@@ -61,7 +61,7 @@ function choose(c,add){
     const f=c.f
     f.lastFire=i;f.menu='desk';f.lecture=true
     c.mark('verdict'+i,label)
-    c.log(text+'\n\nOne more name goes on the bill, written very slowly in a child’s first round hand. “I should like,” says Dobbin, “to play somebody my own age.”')
+    c.log(text+'\n\nOne more name goes on the bill, written very slowly in a child’s first round hand. “I should like,” says Dobbin, “to play somebody my own age.”\n\nFind her play Eleven on Thursday at the writing table. She can take both parts in any original now.')
   }))
 }
 export function reboot(c){

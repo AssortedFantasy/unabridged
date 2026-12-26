@@ -69,4 +69,6 @@ Start with teeth at the Bed. Each move counts, including gathering and exchangin
 - **Bishop** — stretch to Well, gather, exchange, Oven, exchange, stretch to Bell, exchange, Byre, exchange, gather.
 - **Girdle** — Bell, Loft, Pyre, Oven, stretch to Byre, exchange twice, Gate, Pyre, Loft, Bell, exchange, stretch to Well, exchange twice, Bed.
 
-Win all three to draw a course of your own. Appoint one judge per move and post it after four to twelve moves. They'll give you an extra figure to get home.
+Win all three to draw a course of your own. Appoint one judge per move and post it after four to twelve moves. They'll give you an extra figure to get home. Each new course starts a fresh record. Only your first chalk victory earns six coins.
+
+You can lift the skirt to hold the funeral in the middle of a race or while drawing a course. Finish or put off the procession, then step back under the skirt to resume at the same figure.

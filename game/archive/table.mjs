@@ -86,12 +86,12 @@ export function roomScene(c){
     ' Brought · '+(carry(f).map(id=>titles[id][1]+' ('+titles[id][3]+')').join(', ')||'no books')+'.'
 }
 const carry=f=>[...new Set([f.open,...f.hold].filter(Boolean))]
-export function tableActions(c,add){
+export function tableActions(c,add,volume){
   const f=c.f,k=f.guest
   if(!k){
     for(const id of keys)if(offered(c,id))act(add,'meet'+id,'Sit with '+guestHead(id),()=>{
       f.guest=id
-      c.log(guests[id][3]+(excluded(c,id)?'\n\n'+objection(c,id):''))
+      c.log(excluded(c,id)?guests[id][3]:'You draw up a chair at the long table.')
     },home(c,id)+(excluded(c,id)?' · needs surety'+(introductions(f,id).length?' or an introduction':''):''),guests[id][7]?'News of the valley':'New readers')
     for(const id of Object.keys(f.visits).filter(k=>stop(f,k)))act(add,'home'+id,guestHead(id),()=>{
       c.log(choice(f,id)[1]+'\n\n'+choice(f,id)[2])
@@ -150,13 +150,10 @@ export function tableActions(c,add){
     if(carry(f).some(id=>titles[id][3]===tag))continue
     const id=f.read.findLast(id=>titles[id][3]===tag)
     if(!id)continue
-    act(add,'fetch'+tag,'Fetch “'+titles[id][1]+'”',()=>{
-      f.open=id
-      c.log(titles[id][1]+'\n\n'+titles[id][4])
-    },'Last read under '+tag+'. Keeps your bookmarks.','Volumes you know')
+    act(add,'fetch'+tag,'Fetch “'+titles[id][1]+'”',()=>volume(c,id),'Last read under '+tag+'. Keeps your bookmarks.','Volumes you know')
   }
   for(const id of via?[f.visits[via].book]:carry(f)){
-    const [,title,,,text]=titles[id]
+    const [,title]=titles[id]
     if(index(k,id)<0){
       act(add,'try'+id,'Try “'+title+'”',()=>{
         c.log('You read the first few lines. A small shake of the head. You close the book again. The reader has asked for '+wanted(f,k)+'.')
@@ -165,7 +162,7 @@ export function tableActions(c,add){
     }
     const skilled=c.rank('craft')>=3||c.done('library:founder')
     const group=title
-    act(add,'read'+id,'Read “'+title+'” again',()=>c.log(text),'Review before choosing.',group)
+    act(add,'read'+id,'Read “'+title+'” again',()=>volume(c,id,true),'Review before choosing.',group)
     add('give'+id,'Read together at the table',{group,hours:2,hint:'Keep the notes here. Visit in 12 hours. Choose one book for this reader.'},()=>together(c,k,id,false))
     add('copy'+id,'Make a private copy',{group,hours:1,cost:skilled?{}:{cloth:1},hint:'Keep their name off the lending sheet. Extra lore practice. Visit in 24 hours. Craft 3 or Laet’s confession saves cloth.'},()=>together(c,k,id,true))
   }

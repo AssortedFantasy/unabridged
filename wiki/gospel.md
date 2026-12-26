@@ -14,6 +14,8 @@ Add your stroke to the current. In means deeper and out means closer to home. Ho
 
 You can land at 0 on your last stroke. Going over the fall at 8, running out elsewhere or pulling Bet’s line costs you the voyage, including any food you ate. The boat can go again immediately. Passengers and finds are safe once ashore.
 
+You can change passengers by returning them to their own landing. Speech works for setting them down from one length away too. Pin stays in your ear without using a seat. Food stays spent if you set the cat down.
+
 | Sign on your tongue | Use aboard |
 | --- | --- |
 | Teeth | Ignore the scraping tooth. Bite one length outward regardless of tide. |
@@ -29,7 +31,7 @@ The folding coracle from [Candle Fen](fen.md) can carry two and turn back a page
 
 In the Back Wash at the Division, run A cold supper for school ice and The committee sits for the hot brick. The ice puts a sprat in your boat every trip. The brick can seal a butter boat without a hot oven. In return, Pin, Ib and Hare can help move the city and walk its streets.
 
-Write the last chapter to qualify for a new faith in the Division’s Chapter House. You can use Sweeting’s observance, taboo or miracles in your rule. Sweeting’s tables let you share meals between distant places.
+Write the last chapter to qualify for a new faith in the [Division’s Chapter House](shrine.md). You can use Sweeting’s observance, taboo or miracles in your rule. Sweeting’s tables let you share meals between distant places. Collect the gifts in person or recall a table and send its gifts to the council.
 
 ## Spoilers
 

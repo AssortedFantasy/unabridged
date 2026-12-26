@@ -34,13 +34,19 @@ const single=f=>f.sundaySeats[0]
 const linked=(f,i)=>f.pairs.includes(i)
 const duet=(a,b)=>people[a]+' and '+people[b]
 const home=(f,v)=>!v.at||f.sundayLinks.includes(v.at)
+const complete=(f,a,b)=>f.sundayGuests.some(([u,w])=>pairOf(u,w)===pairOf(a,b))
+const partners=(f,a)=>f.sentSunday.filter(b=>b!==a&&!complete(f,a,b))
 export function travelNote(f){
-  if(!f.sundaySeats.length)return f.sentSunday.length>=2?'Pick up two Sunday correspondents at home. Collect the second on the listed quarter. Finish at Desk or a dinner stop.':''
+  if(!f.sundaySeats.length){
+    if(f.sentSunday.length<2)return ''
+    const waiting=f.sentSunday.filter(a=>partners(f,a).length)
+    if(!waiting.length)return f.sentSunday.length===6?'All fifteen pairs have had their outing.':'Every pair on the list has ridden. Post a picture to another household to invite more passengers.'
+    return 'Pick up '+waiting.map(a=>people[a]+' at '+ports[towns[a]]).join(' · ')+'. Collect the second on the listed quarter.'
+  }
   if(f.sundaySeats.length===2)return duet(...f.sundaySeats)+' aboard. Finish at Desk or one of Orla’s dinner stops.'
   const a=single(f)
-  return people[a]+' aboard. Collect '+f.sentSunday.filter(b=>b!==a&&!f.sundayGuests.some(([u,w])=>pairOf(u,w)===pairOf(a,b))).map(b=>people[b]+' at '+ports[towns[b]]+' ('+(a===1||linked(f,pairOf(a,b))?'any quarter':'quarter '+needs(f,b))+')').join(' or ')+'.'
+  return people[a]+' aboard. Collect '+partners(f,a).map(b=>people[b]+' at '+ports[towns[b]]+' ('+(a===1||linked(f,pairOf(a,b))?'any quarter':'quarter '+needs(f,b))+')').join(' or ')+'.'
 }
-const complete=(f,a,b)=>f.sundayGuests.some(([u,w])=>pairOf(u,w)===pairOf(a,b))
 export function guests(c,add,cross){
   const f=c.f,v=f.sunday,seats=f.sundaySeats
   if(f.sentSunday.length<2||f.sundayGuests.length===15)return
@@ -48,7 +54,7 @@ export function guests(c,add,cross){
   const b=towns.indexOf(v.at),a=single(f)
   if(b>=0&&f.sentSunday.includes(b)&&!seats.includes(b)&&seats.length<2){
     const first=seats.length===0
-    const available=first?f.sentSunday.some(k=>k!==b&&!complete(f,k,b)):!complete(f,a,b)
+    const available=first?partners(f,b).length>0:!complete(f,a,b)
     const time=first||v.bell%4===needs(f,b)||a===1||linked(f,pairOf(a,b))
     if(available)call('pick','Pick up '+people[b],first?abilities[b]:'Return together to Desk or a dinner stop.',()=>{
       seats.push(b)

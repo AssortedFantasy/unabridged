@@ -37,6 +37,8 @@ Finishing the Gospel at Rimhaven adds Sweeting to all three choices. The observa
 
 Sweeting’s miracles turn one fish into two bread and 4 health for one devotion. You can also set three tables anywhere for two devotion each. You need a different place and a different party for each. Serve a bread or a fish at one table for one devotion to send it to the others. Each has room for two gifts. Collect in person for 3 health per gift, then pack up the empty table to move it. Tables survive changes of faith.
 
+**Find or recall a table** lets you take one up from anywhere for free. You give up the gifts and healing. Each unclaimed gift sends a share to the Chapter House, up to its normal limit. Labourers send stores, brides send trust, scholars send learning.
+
 | Guests | Receive bread | Receive fish |
 | --- | --- | --- |
 | Labourers | Wood | Ore |

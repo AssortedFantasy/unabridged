@@ -51,6 +51,37 @@ function bow(c,a,s){
   c.log('Curtain. '+(fresh||premium?'Your share comes to '+((fresh?3:0)+(premium?4:0))+' coin.':'The company are waving from the wings.'))
   f.act=-1;f.order=[]
 }
+function cues(c,s){
+  const f=c.f,choices=Array.from({length:s.hand.length+1},(_,i)=>i)
+  if(s.used)return choices
+  for(let r=0;r<3;r++)if(s.room.filter(x=>r===x).length>=2)choices.push(r+7)
+  if(c.done('stage:house')||f.done[2])choices.push(10)
+  if(c.rank('craft')>=4||f.done[3])choices.push(11)
+  if(c.rank('guile')>=5||f.top.filter(Boolean).length>=2)choices.push(12)
+  return choices
+}
+// Don't send a player back to the printed cues if their own ending works.
+// Search only the last three beats, and only when asked.
+function consult(c,a,s){
+  const f=c.f,path=crib[f.act].split('').map(Number)
+  if(s.beat===a.len&&perfect(a,s))return c.log('“I wouldn’t change a thing.” Nella holds out an arm to take the bow with you.')
+  let k=0
+  while(k<s.beat&&path[k]===f.order[k])k++
+  function lands(t){
+    if(t.beat===a.len)return perfect(a,t)
+    return cues(c,t).some(i=>lands(run(a,t,i)))
+  }
+  for(let j=Math.min(s.beat,a.len-1);j>k&&a.len-j<=3;j--){
+    const t=play(a,f.order.slice(0,j))
+    const move=cues(c,t).find(i=>lands(run(a,t,i)))
+    if(move!==undefined){
+      const undo=s.beat-j
+      return c.log((undo?'“Wind back '+undo+(undo===1?' beat.':' beats.')+' Then try this.”':'“Keep what you’ve got. Try this next.”')+' '+label(move)+'.')
+    }
+  }
+  const back=s.beat-k
+  c.log((back?'“I’d go back '+back+(back===1?' beat.” ':' beats.” '):'')+'From the start · '+path.slice(0,k+1).map(label).join(' → '))
+}
 function rehearse(c,add){
   const f=c.f,a=acts[f.act],s=play(a,f.order)
   if(s.beat<a.len){
@@ -64,23 +95,12 @@ function rehearse(c,add){
         c.log(business(s,t,i))
       })
     }
-    for(let i=0;i<=s.hand.length;i++) cue(i)
-    if(!s.used){
-      for(let r=0;r<3;r++)if(s.room.filter(x=>r===x).length>=2)cue(r+7)
-      if(c.done('stage:house')||f.done[2])cue(10)
-      if(c.rank('craft')>=4||f.done[3])cue(11)
-      if(c.rank('guile')>=5||f.top.filter(Boolean).length>=2)cue(12)
-    }
+    cues(c,s).forEach(cue)
   }else if(clears(a,s)) add('bow','Take the bow',{hours:1,hint:'Finish this scene. First clear pays 3 coin, first extra laugh adds 4.'},()=>bow(c,a,s))
   const backstage=(id,title,hint,fn)=>add(id,title,{hours:0,group:'Prompt box',hint},fn)
   if(s.beat) backstage('back','Wind back one beat','Includes any trick used on this beat.',()=>{f.order.pop();c.log('In a very high voice somebody says the last line backwards.')})
   if(s.beat>1)backstage('again','Restart scene','All cues restored.',()=>{f.order=[];c.log(a.line)})
-  backstage('ask','Consult the carpenter','Show one more beat of a route to the extra laugh, from the start.',()=>{
-    const path=crib[f.act].split('').map(Number)
-    let k=0
-    while(k<s.beat&&path[k]===f.order[k])k++
-    c.log((k<s.beat?'“I’d go back '+(s.beat-k)+' beat(s).” ':'')+'From the start · '+path.slice(0,k+1).map(label).join(' → '))
-  })
+  backstage('ask','Consult the carpenter','Get the next cue for an extra laugh. Nella can improvise over the last three beats.',()=>consult(c,a,s))
   backstage('bill','Read the playbill','See the premise, doors and tricks.',()=>{
     c.log(a.bill+'\n\n'+a.line)
     c.log('Bed → Bath → Bar → Bed. > goes forward, < goes back. '+a.legs.map((p,i)=>(a.live?props:cast)[i]+' '+p).join(' / ')+'. Repeat each pattern from beat one. All clocks advance even when held.\n\nBolt holds everyone in one room. Glue stops all handoffs. Roll sends everyone forward. Reverse flips every move. Count only after each beat.')
@@ -127,7 +147,7 @@ export default {
     if(f.night)return nightScene(c)
     if(f.wet)return waterScene(c)
     if(f.act>=0)return stage(c)
-    return (f.done[7]?'A small and ominous sound of dripping from the prompt box.':'“My name’s Nella. I built this thing.” The carpenter hands you six strings. “We’ll start you on three. Pull on one to hold a player back by the belt. Go wrong, turn the handle. The audience love to see a farce in reverse.”')+
+    return (f.ship?'Six pairs of stockings are drying on the rail. The ship is learning to balance with nobody in it.':f.done[7]?'A small and ominous sound of dripping from the prompt box.':f.done.length?'Nella chalks the next title on the door. “'+acts[f.done.length].title+'.”':'“My name’s Nella. I built this thing.” The carpenter hands you six strings. “We’ll start you on three. Pull on one to hold a player back by the belt. Go wrong, turn the handle. The audience love to see a farce in reverse.”')+
       ' Scenes '+f.done.length+'/8 · extra laughs '+f.top.filter(Boolean).length+'/8. The carpenter can show you a cue at any time. ★ means both the scene and the extra laugh are paid.'
   },
   actions(c,add){
@@ -151,6 +171,10 @@ export default {
     if(f.done.length&&f.done.length<8)return 'Return to the Yacht playhouse in Lorn for '+acts[f.done.length].title+'.'
   },
   tests:[
+    {name:'room for improvisation',steps:[path,'playhouse:act0','playhouse:cue2','playhouse:cue1','playhouse:ask'],
+      check:c=>c.state.log.at(-1).text.endsWith('Hold Peal.')&&!c.state.log.at(-1).text.includes('back')},
+    {name:'the two hands on the back',steps:[walk,'playhouse:in','playhouse:wet','playhouse:read','playhouse:talk0','playhouse:say1','playhouse:surface','playhouse:night','playhouse:album','playhouse:guest1','playhouse:guest0'],
+      check:c=>c.f.answers[0]===1&&c.f.backs[0][0][1]===0&&c.f.backs[0][1][0]===1},
     {name:'an understudy',steps:[path,show,'playhouse:wet',through,'playhouse:surface','playhouse:casting','playhouse:learn5','playhouse:fold','go:free','wait','rest','playhouse:notebook','playhouse:take6','playhouse:take0','playhouse:take4','go:playhouseShip','playhouse:study','go:free','stage:found','stage:studies','stage:study5','stage:open','stage:play0'],check:c=>c.has('playhouseBarometer')&&c.state.flags.stage.live.play.study},
     {name:'night out',steps:[walk,'go:free','stage:found','stage:guests','stage:guest0','stage:lamp',
       ...['lampset','turn','pane3','turn','pane2','pane0','turn','pane5','pane1','turn','pane4','project','putaway','screens','glass0','open','guestboth','play2'].map(k=>'stage:'+k),

@@ -1,4 +1,5 @@
 // Real routes only. Every trip starts with the lease at the Lettered Coast.
+import {travelNote} from './sundayfriends.mjs'
 const open=['go:green','go:vine','go:free','go:spire','go:ink','letter:lease']
 const m=(...names)=>names.map(k=>'letter:'+k)
 const send=m('sort','sail','wait')
@@ -20,6 +21,11 @@ const sunday=[open,m('sunday'),ride('1 2 skiff 1 Wait Wait launch0'),
   ride('9 10 begin2 9 tag 10 end0'),
   ride('9 red 10 11 Wait race 12 snail1')]
 export const tests=[
+  {name:'Last two guests on the list',steps:[open,m('sunday'),
+    ride('9 10 light 9 0 1 2 3 4 Wait Wait Wait match1'),ride('9 red 10 11 Wait race 12 snail1'),
+    m('pictures','mailSun1','mailSun5'),send,m('counter','pen','pen','roads','lane5','build20','build23','crew20','desk',
+      'sunday','coach','toSun3','toSun4','guestpick','toSun12','guestpick','toSun4','toSun3','toSun0','guestreturn','toSun3','toSun4')],
+    check:c=>c.f.sundayGuests.length===1&&travelNote(c.f).includes('another household')},
   {name:'One for the driver',steps:[sunday,m('pictures','mailSun0','mailSun1','mailSun2','mailSun3','mailSun4','mailSun5'),send,send,
     m('pictures','cartSun1','sunday','coach','seventh','toSun1','sunSeat','toSun0','toSun5','sunSeat','toSun0','toSun9','sunSeat','sunDinner','fold1')],
     check:c=>c.has('letterSun')&&c.has('letterFold')&&c.done('letter:driver')&&c.f.sunday.at===1&&c.f.sundayRoad===1&&c.f.era===0},

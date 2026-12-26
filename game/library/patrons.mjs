@@ -1,11 +1,12 @@
 // Additional private editions. Each is an assignment of exclusive rights,
 // permanently replacing BOTH public implementations of a solved case.
-// The people affected remember who sold them. A calling can affect the deal
-// at the moment of sale, never the permanent terms after a change of career.
+// The sale is immediate. The specific buyer's deed, news and repercussions
+// arrive together on delivery. A calling affects the advance and shift length.
 export const buyers={
   well:{
     mark:'dealer',name:'Sell the draw to Rolly Moss',rate:32,
     pitch:'He has had a look at the judge’s book and a long look at your investigation. “A child has no standing to hold a property. Needs an adult to act. For one year now, one year for each child at the pot, I could have this money out at interest before their hands closed on it.”',
+    signed:'Moss lifts the lid off a little box. “The money in the pot belongs to the children. It’s one of the few things in this valley you can be sure of.” Inside the box are five hundred tin counters.',
     deal:'On the lane outside the Green Moss has put up a striped tent. You can see a row of small hands reaching into it under the canvas. When they come out they are full of bright tin counters. At the ferry a very large quantity of silver has changed hands. At least half the village has borrowed against next year’s payment.',
     view:'The little knights have a new game. One takes a counter and tries to make it last till winter. The rest play Rolly Moss.',
     work:'Collect for Moss',take:11,
@@ -16,6 +17,7 @@ export const buyers={
   pear:{
     mark:'strandings',name:'Lease the light to the wreckers',rate:25,
     pitch:'The low, flat women who prise the copper off wrecks want the signal times. Their leader says she expects to put two boys in boots off a single sinking. “They’ve had the pick of the cargo as long as anybody’s drawn a wage at sea. We strip the wood down to the bones and throw it all back again. This time the wood goes first.”',
+    signed:'The woman folds the signal times into the heel of her shoe. She asks Tib which day his paper is due by sea. “I can look out for it.”',
     deal:'The new lamp burns with a strong yellow flame. At night it seems to sit a long way out to sea. You can see the men in the storehouses laying their cargo hooks by the door. At midnight a wet sail comes in over the rocks and is parted into narrow strips before the canvas has time to dry.',
     view:'In the sand above high water pairs of feet have left deep tracks going out to a boat whose bottom is still settling on the reef.',
     work:'Take a share off the reef',take:14,
@@ -26,6 +28,7 @@ export const buyers={
   dog:{
     mark:'matches',name:'Auction the rights to Pudding’s line',rate:28,
     pitch:'A gentleman from the lists wants the measurements of Pudding’s bite. “In town I can get twenty for a fighting dog with that strength of jaw and thirty if she’s sound in the shoulder. I can keep a litter on the pension you’ve just found and bring you a dividend.”',
+    signed:'The gentleman puts Pudding’s measurements in a pocket book. Between two pages he keeps a little lock of brown hair. He smooths it with one finger before closing the book.',
     deal:'The first litter is advertised at a price no man in the mine has ever held in his hand. A wooden track goes up on the spoil, with a steep drop at the end and room for the owners of the parent stock to sit in comfort and watch for the first sign of a dog turning back.',
     view:'A long, low whine carries out of the summer shed. Round at the back of it a man is giving a favourite a rub with oil.',
     work:'Set the odds on the dog run',take:13,
@@ -36,6 +39,7 @@ export const buyers={
   bowl:{
     mark:'doubt',name:'Patent the gold seam with the matchmakers',rate:26,
     pitch:'A thin-faced man with teeth of two different colours has figured out what he can ask for a certified seam if nobody else has permission to make one. “The two parties will pay to have it put together. Then one of them will pay me more to put the hammer through it. I know which one.”',
+    signed:'“One free parting,” says Tib. “For the woman who wrote to us. Put it in before you go.” The matchmaker screws the lid back on the ink.',
     deal:'On the west bank there is a public queue three days long outside the match office and a queue of two at the well-upholstered back entrance. A notice offers a voluntary hearing of claims to poverty at five in the morning of the first day in spring.',
     view:'People from the provinces sleep a night outside the shop to keep their place. A young man is crying in the shade with his face pressed against the old stone.',
     work:'Price an act of separation',take:12,
@@ -46,6 +50,7 @@ export const buyers={
   play:{
     mark:'laugh',name:'Turn Bird’s account over to the censor',rate:30,
     pitch:'A young critic in soft black cuffs has put together a list of villages to which a touring company should no longer be admitted. “We prefer to deal with the man who owns a thing. If there isn’t one we shall have to continue buying all the tickets for every damned performance.”\n\nOn tour the censor will offer eight extra coin for a successful show with the middle scene cut.',
+    signed:'The critic tears a little narrow window in a sheet of paper. Laid on the page of Bird’s account it admits precisely one line of print. He starts at the top.',
     deal:'Two men in grey cotton come to measure the boards and attend a single presentation. They have little pans of fresh whitewash on the ground between their knees. Wherever Bird rises to put a point to the audience they cover the place the shadow comes back to with a quick, smooth flick of the brush.',
     view:'In the empty theatre a turn of the light makes the shape of a man clench and unclench like a fist in a narrow crack in the floor.',
     work:'Cut a play to order',take:10,
@@ -56,6 +61,7 @@ export const buyers={
   nest:{
     mark:'blacksky',name:'Let the air navy have the eggs',rate:35,
     pitch:'The navy would like the means to hatch a thunderhead under a cover. “If the bird sees the light first it’ll go for the light. Show it a man in the uniform of a foreign power and it will love him for the whole of his life. Let him run.”',
+    signed:'An officer opens a sample book of foreign uniforms. “Now take a look at the colours and tell me which of these I can get a bird to see furthest off.”',
     deal:'An old soldier at the Steps with a good running stride has taken the dress money. A second man in the same uniform is down by the great point of rock where the land turns over and the carriers dare not go. You can feel the air open up like a mouth above them. The slowness with which the second man turns will stay with you.',
     view:'Mallow uses the empty half of a shell to cover his head when he goes out into the weather. It has turned brown along the edge.',
     work:'Follow a thunder trial',take:15,
@@ -66,7 +72,8 @@ export const buyers={
 }
 const excuse=(c,b)=>c.past===b.past||c.job===b.job||c.done('press:baron')
 export const assignment=(f,id)=>buyers[id]?.mark===f.print[id]?buyers[id]:null
-export function auction(c,add,id){
+const premium=c=>c.done('press:butcher')||c.done('archive:blood')
+export function auction(c,add,id,title){
   const f=c.f,b=buyers[id]
   if(f.rights!==id){
     add('offer'+id,'Hear a private offer',{group:'Print one edition',hours:0,hint:'Give one customer exclusive control of the discovery. Read the terms first.'},()=>{
@@ -76,31 +83,30 @@ export function auction(c,add,id){
     return
   }
   const pay=b.rate+(excuse(c,b)?10:0)
-  add('auction'+id,b.name,{group:'Print one edition',hours:2,hint:'Replace both public options. '+pay+' coin now. In 12 hours earn '+b.take+' coin a day from “'+b.work+'”. Your name goes with it.'},()=>{
+  add('auction'+id,b.name,{group:'Print one edition',hours:2,hint:'Replace both public options. '+pay+' coin now. In 12 hours earn '+(b.take+(premium(c)?5:0))+' coin a day from “'+b.work+'”. Your name goes with it.'},()=>{
     f.print[id]=b.mark
     f.due[id]=c.hour+14
     f.rights=''
     f.known[id]=c.done(b.hook)
     c.xp('guile',2)
     c.give('coin',pay)
-    c.mark(id,'Sold the findings in the matter of '+id)
-    c.mark(b.mark,b.name)
+    c.mark(id,'Sold exclusive rights to “'+title+'”')
     c.mark('private','Gave a library patron exclusive rights')
     if(Object.keys(f.print).length===6){
       c.mark('editor','Edited the six volumes of the West Bank Reports')
       c.give('gem')
       c.log('Tib takes the point of a knife and cuts a jewel out of the spine of the last book. “For the kindly benefactors of the house. Give them my love in a pretty little box.”')
     }
-    c.log(b.deal+'\n\nA payment of '+pay+' coin. Your signature on the paper. '+(f.known[id]?'You know somebody there. They know who you are.':'Tib raises the back of his hand to his mouth and takes a step away from you.'))
+    c.log(b.signed+'\n\nA payment of '+pay+' coin. Your signature on the paper. '+(f.known[id]?'You know somebody there. They know who you are.':'Tib raises the back of his hand to his mouth and takes a step away from you.'))
   })
 }
 export function hired(c,add,id,b){
   const f=c.f
   if(f.due[id]||f.last[id]===c.day)return
   const known=f.known[id]||c.done(b.hook)
-  const rich=c.done('press:butcher')||c.done('archive:blood')
+  const rich=premium(c)
   const pay=b.take+(rich?5:0)
-  add('rent'+id,b.work,{group:'Private rights',hours:excuse(c,b)?1:2,hint:'Earn '+pay+' coin.'+(rich?' Your reputation for betrayal earns a premium.':'')+(known?' Expect trouble on your first collection.':'')},()=>{
+  add('rent'+id,b.work,{group:'Private rights',hours:excuse(c,b)?1:2,hint:'Earn '+pay+' coin.'+(rich?' Your reputation for betrayal earns a premium.':'')+(known&&!f.last[id]?' Expect trouble on your first collection.':'')},()=>{
     const first=!f.last[id]
     f.last[id]=c.day
     c.give('coin',pay)

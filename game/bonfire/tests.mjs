@@ -15,7 +15,10 @@ function call(...dances){
 const races=go('race0 step0 step1 step2 step5 step8 step7 step6 step3 race1 grow6 gather wheel step5 wheel grow0 wheel step8 wheel gather race2 step0 step1 step4 step5 grow8 wheel wheel step7 step4 step1 step0 wheel grow6 wheel wheel step3')
 const below=[into,call('60','67','63'),go('cloth recite knot1 knot2 recite knot0 knot1 recite knot0 knot3 recite')]
 const other=[into,go('gather step3 taste foot0 foot1 foot1 foot3 seeOther foot0 foot0 foot1 foot1 foot2 foot3 seeOther foot1 foot1 foot2 foot2 foot3')]
+const chalkRun=go('chalk step0 noteh0 step1 noteh1 step2 noteh2 step5 noteh5 post race3 step0 step1 step2 step5')
 export default [
+  {name:'another chalk record',steps:[into,call('30'),races,chalkRun,chalkRun],check:c=>c.f.best[3]===4},
+  {name:'leave a rider at the first flag',steps:[day,'bonfire:dance',lead('436','30').map(id=>'bonfire:'+id),go('taste race0 step0 lift funeral wordglass wordname wordlight process wheel leaveRite dance')],check:c=>c.f.path==='034'&&c.f.race.n===1&&c.f.race.rest[0]==='h2'},
   {name:'two left feet',steps:[other,go('inviteOther reflect')],check:c=>c.f.path==='54'&&c.has('bonfireTwin')},
   {name:'one face',steps:[other,go('leaveOther wear:bonfireFace wheel step1 step4 doze')],check:c=>c.f.ear==='3'},
   {name:'same hand',steps:[other,go('undoOther foot1 foot1 foot2 foot3 shareOther lift wakeOther')],check:c=>c.rank('guile')>=2&&c.f.who==='me'},

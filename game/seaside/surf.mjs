@@ -15,7 +15,7 @@ const motif=(f,i)=>f.mate==='t'?[...requests[i]].map(reverse).join(''):requests[
 const invite=(f,pair,s='')=>pair.map(i=>callers[i]+' · '+words(motif(f,i))+(s.includes(motif(f,i))?' ✓':'')).join('. ')
 const posterText=[
   'Sal sticks a little sail into the board on the poster. It takes a following wind all the way to the back of the crowd.',
-  'Don signals the result with a pocket mirror. A flash answers him from a distance much too great to see across.',
+  'Don signals the result with a pocket mirror. A flash answers her from a distance much too great to see across.',
   'Leva lifts a print from the underside of your very wet foot. It makes a beautiful map of the archipelago.',
   'Mere appears with a round basket full of yellow buns. Press a thumb to the underside of one and it turns into a little boat.',
   'Han gives a demonstration of the very same ride from the safety of a deckchair. He is carried away in the chair, still taking bows.',
@@ -95,6 +95,13 @@ const bits = {
 }
 function line(c,k,n) {
   const f=c.f, p=f.mate==='c'
+  if(f.surf.hotel)return {
+    R:'The nose taps the hot brass spout.',
+    L:'The tail raises the lid of the soap dish.',
+    U:'Up you go, through a skin of bubbles.',
+    D:'You duck under. There is a tiny hurricane over the plug.',
+    H:'You keep as still as the china swans.'
+  }[k]
   if(c.done('seaside:kiss'+f.mate)&&f.love===f.mate&&n===5)
     return p?'Clary catches you by the hips. The wind blows her hair across both your mouths at once.':'Tonio looks over at you and smiles the smile you were beginning to think only came out in private.'
   return bits[k][(n+f.rides)%3]
@@ -113,7 +120,9 @@ function win(r) {
 // Gaby's lesson is opt-in. At most six beats of the same rules the rider
 // sees. A tip only promises a line without *further* catches or reversals
 // of the wave, so it stays valid for either partner and for visiting pairs.
-function lesson(f,r){
+function lesson(c,r){
+  const f=c.f
+  if(r.kind===4&&r.used)return '“You’ve had a hand from '+copy(f)+',” Gaby calls. “The oysters saw it. You can still bring a ribbon in. Jump clear if you want a fresh try at the purse.”'
   const start=r.track.length
   let best=null
   function look(a){
@@ -129,7 +138,14 @@ function lesson(f,r){
     }
   }
   look(r)
-  if(!best)return '“No winning line left without help,” Gaby calls. “Try changing the tilt or the wave, or take this one home for practice.”'
+  if(!best){
+    const help=[]
+    if(!r.used&&r.kind!==4)help.push(f.mate==='c'?'a catch from Clary':'a turn from Tonio')
+    if(!r.flip&&f.festival==='pool')help.push('the pool')
+    if(!r.guest&&c.done('letter:sundayTrip'))help.push('the honeymooners')
+    return help.length?'“You’d need help from here,” Gaby calls. “Try '+help.join(' or ')+'. Then ask me again.”':
+      '“No winning line left,” Gaby calls. “Finish for the ribbon or jump clear and try another wave.”'
+  }
   const k=best.track[start],t=calc(r,k)
   return '“'+strokes[k][0]+' now. '+(t.back?'The reversal gives you three on top. ':!r.track.includes(k)?'They haven’t seen that one yet. ':'')+'That will leave you '+tilt(t.tip)+'. There’s a way to '+best.pts+' from there.”'
 }
@@ -139,6 +155,10 @@ function launch(c,n,hotel) {
   if(f.mate==='t')push=push.map(i=>0-i)
   f.surf={kind:n,track:'',pts:0,flat:0,tip:0,push,used:false,assist:'',flip:false,guest:false,hotel}
   c.move('seasideWave')
+  if(hotel){
+    c.log(f.mate==='c'?'“Budge over, pet.” Clary steps in. Half the bath gets out.':'Tonio winds a little brass handle. A six-inch breaker comes rolling up from the plug end of the bath.')
+    return
+  }
   c.log(f.mate==='c'?'Clary plants one foot on the board and pulls you up so hard you go clean over her shoulder. “Other side, dear.”': 'Tonio lies on the board until the last possible moment. Then he rises like a man called upon to make an important speech at dinner.')
   c.log(notes[n])
 }
@@ -202,8 +222,9 @@ function land(c,ok) {
 export function surfScene(c) {
   const r=c.f.surf
   if(!r)return 'The board has washed up on the sand.'
+  if(r.hotel)return 'In the bath with '+copy(c.f)+' · '+r.track.length+'/6 · '+(words(r.track)||'Start a fresh ribbon.')+'\n\nPrevious ribbon · '+words(c.f.ribbon)+'.'
   if(!r.kind)return copy(c.f)+' balances you. '+r.track.length+'/6 · '+(words(r.track)||'Show the sea your steps.')+' Up, Down, Left and Right move your copy in the hotel. Hold keeps it still.'
-  return (r.duo?'Reach 21. Perform both requested pairs in sequence within the ride, either pair first. '+invite(c.f,r.duo,r.track):seas[r.kind])+'\n\nBeat '+(r.track.length+1)+'/6 with '+copy(c.f)+' · tilt '+tilt(r.tip)+' · '+r.pts+' points · '+r.flat+' level. '+(words(r.track)||'')+
+  return (r.duo?'Reach 21. Perform both requested pairs in sequence within the ride, either pair first. '+invite(c.f,r.duo,r.track):r.kind===4&&r.used?'Oyster prize forfeited. Finish to keep this ribbon or jump clear to try again.':seas[r.kind])+'\n\nBeat '+(r.track.length+1)+'/6 with '+copy(c.f)+' · tilt '+tilt(r.tip)+' · '+r.pts+' points · '+r.flat+' level. '+(words(r.track)||'')+
     '\n\nWave pushes now and next · '+r.push.slice(r.track.length).map(sign).join(' / ')+'. Add your lean. Below −2 or above +2 spills both riders. '+(r.assist?'Clary will level the board this beat.':'')
 }
 export function surfActions(c,add) {
@@ -214,8 +235,8 @@ export function surfActions(c,add) {
   }
   for(const [k,[name,d,motion]] of Object.entries(strokes)) {
     const t=calc(r,k)
-    const hint=r.kind?'Lean '+sign(d)+' → '+tilt(t.tip)+(t.fail?' · fall, lose this ride':' · +'+t.pts+' points'+(t.back?' with reversal':'')):name+' in the hotel'
-    add('step'+k,name+' · '+motion,{hours:0,hint},()=>{
+    const hint=r.kind?'Lean '+sign(d)+' → '+tilt(t.tip)+(t.fail?' · fall, lose this ride':' · +'+t.pts+(t.pts===1?' point':' points')+(t.back?' with reversal':'')):name+' in the hotel'
+    add('step'+k,r.hotel?name:name+' · '+motion,{hours:0,hint},()=>{
       if(t.fail) {
         c.log('The board turns edge on. So does the world. You surface in a party of bathers who have been trying to remember the name of a particular cheese. “Fennel jack,” says '+copy(f)+', taking a long breath. Your previous ribbon is safe.')
         land(c,false)
@@ -230,13 +251,29 @@ export function surfActions(c,add) {
       if(r.track.length===6)land(c,true)
     })
   }
+  // Bath edits only change the track. Competition tilt and scores never apply.
+  if(r.hotel){
+    const i=r.track.length
+    if(i)add('unpick','Undo '+strokes[r.track.at(-1)][0],{hours:0,group:'Bath',hint:'Remove the last gesture.'},()=>{
+      r.track=r.track.slice(0,-1)
+      c.log('A little hot water takes the crease right out.')
+    })
+    if(i&&r.track!==f.ribbon.slice(0,i))add('splice','Keep the old ending',{hours:0,group:'Bath',hint:'Complete with '+words(f.ribbon.slice(i))+'.'},()=>{
+      r.track+=f.ribbon.slice(i)
+      land(c,true)
+    })
+    if(!i)add('trace','Copy the first five beats',{hours:0,group:'Bath',hint:'Undo steps to change an earlier beat.'},()=>{
+      r.track=f.ribbon.slice(0,5)
+      c.log('The two strips of kelp cling together.')
+    })
+  }
   if(!r.kind)add('coast','Hold through the rest',{hours:0,hint:'Complete the ribbon with Holds.'},()=>{
     r.track=r.track.padEnd(6,'H')
-    c.log('You let the wave bring you in.')
+    c.log(r.hotel?'The last bubbles settle.':'You let the wave bring you in.')
     land(c,true)
   })
   if(r.kind)add('coach','Ask Gaby to call a move',{hours:0,group:'Partner',hint:'Reveal one winning step if any remain without more help. No effect on prizes.'},()=>{
-    c.log(lesson(f,r))
+    c.log(lesson(c,r))
   })
   if(r.kind&&r.tip&&!r.flip&&f.festival==='pool')add('pool','Reflect the tilt in the pool',{group:'Partner',hours:0,hint:'Once per ride. Change tilt to '+tilt(-r.tip)+'. Legal at the Oyster Bed.'},()=>{
     r.tip=-r.tip;r.flip=true
@@ -258,7 +295,7 @@ export function surfActions(c,add) {
     })
   }
   add('bail','Jump clear',{group:'Partner',hours:0,hint:'Drop this ride. Keep your last ribbon.'},()=>{
-    c.log('Two heads bob up in the suds.');land(c,false)
+    c.log(r.hotel?'Two heads bob up in the suds.':'Two heads bob up in the foam. The board arrives a little further down the beach.');land(c,false)
   })
 }
 export function boards(c,add,hotel=false) {

@@ -37,11 +37,16 @@ export function checkDebt(c,a){
       c.give('speechToken')
       standing(c,seats.map(k=>k===i?2:0))
       c.log(j.kept+' '+names[i]+' standing +2. A meal token.')
+      if(f.floor?.pledge===i)c.log('“Take this back with you.” A receipt signed by the '+names[i].toLowerCase()+'. At the vote they can lend a point of support to another delegation.')
       if(f.debts.every(d=>d?.state==='kept')) c.mark('kept','Kept the word given to every delegation')
     } else if(c.hour>=u.due){
       u.state='broken'
       standing(c,seats.map(k=>k===i?-2:0))
       c.log(j.broken+' A public promise broken. '+names[i]+' standing −2. The hearing will remember.')
+      if(f.floor?.pledge===i){
+        f.floor.votes[i]-=3
+        c.log('Word gets back to the meeting before you do. The '+names[i].toLowerCase()+' withdraw the three points they gave you on trust.')
+      }
     }
   }
 }
@@ -59,7 +64,7 @@ function book(c,k){
   f.floor={k,votes,goal,lines:[],given:false,read:false,spoke:false,spend:strength,focus:-1,expert:0,offered:false}
   f.begun[k]=true
   f.menu=''
-  c.log(cases[k].open+'\n\nThree delegations and the sponsor of your motion must sign. You can hear the proposals before you speak and choose between them after the fourth answer. A reply loses a point each time you use the same language again.')
+  c.log(cases[k].open+'\n\nThree delegations must sign, including the sponsor of your motion. You can hear the proposals before you speak and choose between them after the fourth answer. A reply loses a point each time you use the same language again.')
 }
 const criticism=[
   'There’s a grumble by the wall. “You’ve told us that already. Give the other lot a turn.”',
@@ -96,7 +101,7 @@ function answer(c,i) {
   d.focus=-1
   d.expert=0
   if(d.lines.length===4){
-    c.log('The door opens and the room gets a little cooler. '+signers(d).length+' delegations ready to sign. '+(enough(d,0)||enough(d,1)?'You have the floor to move a resolution.':cases[d.k].veto))
+    c.log('The door opens and the room gets a little cooler. '+signers(d).length+' delegation'+(signers(d).length===1?'':'s')+' ready to sign. '+(enough(d,0)||enough(d,1)?'You have the floor to move a resolution.':'The clerk leaves the book open for late signatures.'))
   }
 }
 function logMotion(c,k,i) {
@@ -148,20 +153,41 @@ export function debateScene(c){
   if(!d||d.k!==room(c)) return
   const n=d.lines.length,turn=cases[d.k].turns[n]
   return (turn?turn[0]+' · '+turn[1]:'Choose a motion. The sponsor and at least two others must sign.')+'\n\n'+seats.map(i=>names[i]+' '+d.votes[i]+'/'+d.goal[i]+(signers(d).includes(i)?' ✓':'')).join(' · ')+
-    '\n\n'+(n===4?'Division':(n+1)+'/4 · '+d.spend+' voice'+(d.focus===-1?'':' · facing '+names[d.focus])+(d.expert?' · objection entered':''))+
+    '\n\n'+(n===4?'Division':(n+1)+'/4')+' · '+d.spend+' voice'+(d.focus===-1?'':' · facing '+names[d.focus])+(d.expert?' · objection entered':'')+
     '\n'+cases[d.k].motions.map(([m,i])=>m+' · '+names[i]).join(' / ')
 }
 function offer(c,i) {
   const d=c.f.floor,j=jobs[i]
   c.f.debts[i]={state:'open',due:c.hour+j.days*24}
   d.offered=true
+  d.pledge=i
   d.votes[i]+=3
-  c.log('You · “'+j.say+'”\n\n'+j.hint+' You have '+j.days+' days. '+names[i]+' +3 now. Breaking your word costs 2 standing and can be used against you.')
+  c.log('You · “'+j.say+'”\n\n'+j.hint+' You have '+j.days+' days. '+names[i]+' +3 now. You can leave to do the work and return without adjourning. Keep your word before the vote and they can lend a point to another delegation. Break it and they withdraw their three points. You also lose 2 standing.')
+}
+// A receipt belongs to the debate where the promise was made. Lending
+// can cost the original signature, even if it wins the sponsor.
+function receipt(c,add){
+  const d=c.f.floor,i=d.pledge
+  if(d.lent||c.f.debts[i]?.state!=='kept')return
+  const report=[
+    '“We had to take a tuck in the apron.” Marn shows them the crooked seam. “Who do you think was wearing it?”',
+    'Cleve has brought the dirty plates. “You’ll have to excuse me going home early. It’s my turn to wash.”',
+    '“I sent the answer on to my brother,” says Sima. “He sent it back. He wanted you to see the date.”',
+    'Holt unfolds the receipt. “I’ll swear to this one. Be a kindness if you’d put your name just under mine.”'
+  ]
+  for(const j of seats)if(j!==i&&d.votes[j]<d.goal[j]){
+    const risk=d.votes[i]===d.goal[i]?' You’ll lose the '+names[i].toLowerCase()+' signature.':''
+    add('vouch'+j,'Show the receipt to the '+names[j].toLowerCase(),{group:more,hours:0,
+      hint:names[i]+' −1 · '+names[j]+' +1. Once this vote.'+risk},()=>{
+      d.votes[i]--;d.votes[j]++;d.lent=true
+      c.log(report[i]+' Someone from the '+names[i].toLowerCase()+' benches crosses the room to sit with the '+names[j].toLowerCase()+'. '+names[i]+' −1 · '+names[j]+' +1.')
+    })
+  }
 }
 function intervention(c,add){
   const f=c.f,d=f.floor,k=d.k
   if(!d.offered) for(const i of seats) if(!f.debts[i]) add('promise'+i,'Pledge · '+jobs[i].name,{group:pledge,hours:0,
-    hint:names[i]+' +3 now. '+jobs[i].hint+' '+jobs[i].days+' days. A broken pledge costs standing and may be read out later.'},()=>offer(c,i))
+    hint:names[i]+' +3 now. '+jobs[i].hint+' '+jobs[i].days+' days. Keep it before the vote to lend 1 support. Breaking it costs standing and may be read out later.'},()=>offer(c,i))
   if(f.proofs[k]&&!d.given){
     const [name,read,risk]=cases[k].evidence
     const offerProof=mask=>{
@@ -217,6 +243,7 @@ export function debate(c,add){
         c.log('You ask to have the implied charge struck out. “I will answer what was asked.”')
       })
     } else {
+      receipt(c,add)
       for(let i=0;i<2;i++) add('resolve'+i,cases[k].motions[i][0],{group:deal,hours:1,hint:logMotion(c,k,i)+' Permanent. '+detail(impact[k][i])+'. Rates available through the workshop.',
         disabled:enough(d,i)?'':'Win three including '+requireNames(k,i)+'.'},()=>agree(c,k,i))
     }

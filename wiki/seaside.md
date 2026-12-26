@@ -13,7 +13,7 @@ Score 2 points the first time you use each gesture, 2 each time you end a beat l
 - Clary can cancel the tilt once, ending the next beat level.
 - With Tonio the competition pushes start with the opposite signs. He can reverse every remaining push once per ride.
 
-**Ask Gaby to call a move** for a free hint. She looks for a way to win from the current position without any more help. If there’s no such line, you can still try a partner move and ask again.
+**Ask Gaby to call a move** for a free hint. She looks for a way to win from the current position without any more help. If there’s no such line, she’ll tell you which kinds of help remain legal. At the Oyster Bed, a catch from Clary or a turn from Tonio forfeits the prize. You can still finish for the ribbon or jump clear and start again.
 
 ## Hotel rooms
 
@@ -21,7 +21,9 @@ Swim down from Sugar Sand. There’s no breath timer. Each ribbon makes a salt c
 
 Read a room’s hint at the front desk to plan your copy’s path. **Change the ribbon** lets you make a fresh one in the bath, transform the current one or recover one of three saved patterns. The first three different patterns save automatically. Return to the desk for a different ribbon at any time. In a room, swim back a beat to undo a mistake. A failed attempt resets just that room.
 
-**Ask the skate for a hint** to see whether your ribbon can work from your current position. If it can, she suggests a move. Otherwise she may recommend a new ribbon. **Make another ribbon for this room** keeps the goal in view at the desk. Ride in the bath and use the return option to try that room again.
+**Ask the skate for a hint** to see whether your ribbon can work from your current position. If it can, she suggests a move. Otherwise she may recommend a new ribbon. **Make another ribbon for this room** keeps the goal in view at the desk and in the bath. Ride in the bath and use the return option to try that room again.
+
+In the bath you can undo gestures until the sixth beat seals the ribbon. To correct a late mistake, copy the first five beats and undo back to the mistake. After changing a gesture you can keep the rest of the previous ribbon with **Keep the old ending**.
 
 Get another beat with a piece of cloth made into a spare air bag, a covered water can from [the Pear Sea](sail.md) or 2 sail. The copy Holds for that beat. The can stays in your pack.
 
@@ -31,7 +33,7 @@ Finish one ride with a partner to walk on the dunes with them. You can share an 
 
 To plan a winter, win a surf title with your companion, finish a commission with them or receive a Sunday picture reply from [the Banks](letter.md). The stove opens after finding the flying cake and the portrait studio opens after restoring the painted guests. You can do both by changing partners at the beach.
 
-After a winter together, leave a note on the dunes. Travel by ordinary roads to three different places outside Sugar Sand. Your companion writes back, and you can return to the dunes with that partner to name a keepsake. Each person will do this once.
+After a winter together, leave a note on the dunes. Travel by ordinary roads to three different places outside Sugar Sand. Your companion writes back, and you can return to the dunes with that partner to name a keepsake. Each person will do this once. If you part or start seeing each other after the reply arrives, the welcome changes and the letter stays as written.
 
 - At Clary’s stove each start, lift or stir uses a beat. A pan starts heating immediately. Lifting it prevents further cooking on that beat. Get all three pans off the fire exactly on target. A currant snowball buys two extra beats for one attempt.
 - For Tonio, place the sitters from left to right. At the end you’ll see whose requests you missed. Move someone to the right end or take back your last placement. The inside-out parasol or 3 focus lets you finish with one unhappy sitter.
@@ -68,7 +70,7 @@ The cake and portraits lead to the bell. Ring it to release the honeymooners. Th
 
 ### A day out
 
-Bottle the honeymooners at the hotel desk. Take them to Rimhaven, the Jade Estuary, Shingle Bay, Orr Ferry, Hartwood, the Red Cantons, Twelve Towers, the Lettered Coast, the pier post office, [the Wheel Yard](wheel.md) or aboard [the Magpie](sail.md). Let one of them lead at each stop. You can leave the flasks at the desk and resume later.
+Bottle the honeymooners at the hotel desk. Take them to Rimhaven, the Jade Estuary, Shingle Bay, Orr Ferry, Hartwood, the Red Cantons, Twelve Towers, the Lettered Coast, the pier post office, [the Wheel Yard](wheel.md) or aboard [the Magpie](sail.md). Let one of them lead at each stop. Find a second flask for Nip at the desk to let the other lead there too, even at places you’ve already visited. Each place still counts once. You can leave the flasks at the desk and resume later.
 
 After three different stops with at least one each, return to the desk for a party. Choose once. Launching a travelling room gives you a walking stove. Wear it for a slice of cake every six hours of ordinary road travel. Opening the copying pool lets you reflect your tilt once on a competition wave. Either way, you can keep taking them out. Six stops earn a honeymoon album.
 

@@ -1,31 +1,36 @@
 import {cast} from './blocking.mjs'
 import {replies} from './prompt.mjs'
 import {sites,needs,habits,start,pairNo,lanes,ways,foot,together,show,route} from './streets.mjs'
-import {snaps,plates} from './plates.mjs'
+import {snaps,plates,notes} from './plates.mjs'
 // photos and double use triangular pairNo bits in the order in plates.mjs.
 // stage can cast any developed pair. One exposed street plate from the Ladder
 // adds a step on every outing. See stage:lantern.
-export const nightInit=()=>({night:false,walk:null,escort:-1,photos:0,double:0,album:false})
+export const nightInit=()=>({night:false,walk:null,escort:-1,photos:0,double:0,album:false,backs:{}})
 const count=m=>m.toString(2).split('1').length-1
 const number=g=>pairNo(...g.ids)
 const pair=g=>g.ids.map(i=>cast[i]).join(' & ')
 const dual=(f,n)=>Boolean(f.double&(1<<n))
 function read(f,n){
   const [at,title,text,extra]=plates[n]
-  return title+'\n\n'+text+(dual(f,n)?'\n\n'+extra:'\n\nSecond exposure · finish at '+sites[at]+'.')
+  const back=f.backs?.[n]
+  return title+'\n\n'+text+(dual(f,n)?'\n\n'+extra:'\n\nSecond exposure · finish at '+sites[at]+'.')+
+    (back?'\n\nOn the back, in two hands\n'+back.map(([i,a])=>cast[i]+' · '+notes[i][a]).join('\n'):'')
 }
 export function nightScene(c){
   const f=c.f,g=f.walk
   if(!g)return (f.album?'Contact sheets · choose a sitter.':'The company are allowed out in pairs. Each has two wishes. Send each to both kinds of street alone, then bring them together anywhere for a photograph. You have eight steps between the two of them.'+(c.done('stage:lantern')?' A lantern from the Borrowed Ladder adds a ninth.':''))+
     ' '+count(f.photos)+'/15 photographs · '+count(f.double)+' double exposures.'+(f.escort<0?'':' With '+cast[f.escort]+'.')
   const n=number(g)
-  return [pair(g)+' · '+(g.limit-g.history.length)+' steps left. Finish together anywhere after both walks. For a double exposure meet at '+sites[plates[n][0]]+'.',
+  const left=g.limit-g.history.length
+  return [pair(g)+' · '+left+(left===1?' step':' steps')+' left. Finish together anywhere after both walks. For a double exposure meet at '+sites[plates[n][0]]+'.',
     show(g,0)+'\n'+show(g,1),
     'Only arriving alone counts. Both share the steps. '+(together(g)?'Ready for a photograph.':'The photographer can suggest a route.'),
     'Home · Back kitchen, Bunkhouse / Freedom · Kite rail, Empty plinth / Trouble · Guardroom, Newspaper / Strangers · Public bath, Wake'].join('\n\n')
 }
 function take(c,g){
   const f=c.f,n=number(g),bit=1<<n,at=plates[n][0]
+  f.backs??={}
+  f.backs[n]=g.ids.map(i=>[i,f.answers[i]])
   if(!(f.photos&bit)){
     f.photos|=bit
     c.give('coin',3)

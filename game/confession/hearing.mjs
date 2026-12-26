@@ -48,7 +48,7 @@ function listen(c,add){
     const own=p===v.who
     const warn=!own&&broken(f,id)
     add('call'+p,own?'Play it back to '+names[p]:'Connect to '+names[p],{...ordinary,
-      hint:(warn?'Break '+names[v.seal]+'’s confidence. Lose '+tools[v.seal]+'. ':'')+'Hear “'+title(next)+'”.'},()=>{
+      hint:(warn?'Break '+names[v.seal]+'’s confidence. '+(f.end?'Make amends on the roof. ':'Lose '+tools[v.seal]+'. '):'')+'Hear “'+title(next)+'”.'},()=>{
       if(warn)betray(c,id)
       play(c,next)
     })
@@ -70,7 +70,7 @@ function listen(c,add){
   }
   const open=margins(f)
   if(open.length)add('mix','Turn two records against each other',{...file,
-    hint:'Remove common sounds. '+open.filter(([a,b])=>has(f,a)&&has(f,b)).length+' pairs ready.'},()=>{
+    hint:'Remove common sounds. Ready pairs · '+open.filter(([a,b])=>has(f,a)&&has(f,b)).length+'.'},()=>{
     f.desk='mix'; c.log('Lay a cylinder on each spindle. Spin them in opposite directions. What they have in common will go away.')
   })
   add('archive','Read the cylinder index',{...file,hint:'Replay any statement. Check privacy and open replies.'},()=>{

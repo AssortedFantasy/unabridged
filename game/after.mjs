@@ -3,7 +3,7 @@
 // afterSeed, afterMinute, afterLung survive customs. The household clock advances
 // only on marked shifts. Travel, reading, and crossing banks leave it alone.
 
-import {stockroom,contraband,year,workshop,block,blockActions,rowText,finalOrder} from './after/row.mjs'
+import {stockroom,contraband,year,workshop,block,blockActions,rowText,finalOrder,introductionsAtHome} from './after/row.mjs'
 import {tailoring} from './marrow/kit.mjs'
 import {openCase,sol,solLead,solText} from './after/sol.mjs'
 import {moreTests} from './after/tests.mjs'
@@ -277,6 +277,7 @@ function house(c,add) {
     f.meals++
     c.xp('heart')
   })
+  introductionsAtHome(c,add,desk)
   const visit=desk(c,add,'Household')
   hires.forEach(([name,story,need,item,thanks,perk],i)=>{
     if(!f.family.includes(i)) visit('invite'+i,'Invite '+name+' to live here',{season:true,hint:need+' '+perk,disabled:f.family.length>=seats(f)?'Make room or add a bedroom':''},()=>{

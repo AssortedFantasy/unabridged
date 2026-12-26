@@ -10,6 +10,10 @@ const toNeedle='ruin pass market green woods fell sky clock veil dmHouse'.split(
 const score=ink=>ink.split(' ').flatMap(s=>/^[0-7/]+$/.test(s)?[...s].map(i=>i==='/'?'dream:line':'dream:note'+i):'dream:'+s)
 const earSteps=answer=>['waking:tools','waking:modestep',{id:'waking:sequence',answer},'waking:strand']
 export default [
+  {name:'Rye is introduced once',steps:[door,show.slice(0,6)],check:c=>c.done('waking:hush')&&c.state.xp.guile===3},
+  {name:'A detour through the baths',steps:[door,act('sour'),'waking:trybath','waking:HW','waking:nudge','waking:deep',
+    {id:'waking:sequence',answer:'HS BN TE HN'},'waking:listen','waking:archive','waking:trybath','waking:restart','waking:BN','waking:TE','waking:listen'],
+    check:c=>c.f.solved.bath===2&&c.f.verses.bath.includes('drip')},
   {name:'The ring I almost missed',steps:[door,undertones,'waking:archive','waking:tryturn','waking:restart','waking:vows',
     earSteps('TN TN TW TW'),'waking:reset',earSteps('GS GS GW GW'),'waking:reset',earSteps('HE HE HS HS')],
     check:c=>c.has('wakingChain')&&c.f.vows.length===3},

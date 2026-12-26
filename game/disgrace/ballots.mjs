@@ -50,6 +50,7 @@ export const firms={
 }
 const vowels={palm:'spite',barter:'greed',cell:'vanity',salt:'fear'}
 const stock={
+  husbands:['Thirteen husbands','spite',4],
   patient:['Patience','greed',2], chorus:['The echo','spite',1],
   widow:['The widow','fear',2], silk:['First shirt','vanity',3],
   private:['The operator','vanity',2], cork:['Ames','fear',3],
@@ -96,7 +97,7 @@ export function forecast(c,a){
   const max=2+(c.rank('guile')+c.trait('speech')>=4?1:0)+(q.padding?1:0)+(q.cup?1:0)+(q.loud?1:0)+(q.paid&&q.house===1?1:0)
   const lost=q.chairs.find(k=>q.writs[k])
   const weight=q.chairs.reduce((s,k)=>s+throat(c,k)[2],0)
-  const known=q.chairs.filter(k=>folk[k]||['private','cork','buyer','brat','silk'].includes(k)).length
+  const known=q.chairs.filter(k=>folk[k]||['private','cork','buyer','brat','silk','husbands'].includes(k)).length
   const err=lost?'A complaint against '+throat(c,lost)[0]+'. Change voice or settle it.':
     known<a.seats?'Seat '+a.seats+' outside voice'+(a.seats>1?'s':'')+'. Hire or steal from marks or bring voices from Long Laundry.':
     weight<a.strength?'Need voices weighing '+a.strength+' together. You have '+weight+'.':

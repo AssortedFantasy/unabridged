@@ -29,10 +29,20 @@ export function scene(c){
   if(f.page==='funeral')return 'One afternoon, carried to the fire. Choose three things she did, in the order she will tell them.\n\n'+poem(f)+'\n'+reason(c)+'\n\n'+(start[f.words.length]||'Ready. Call the funeral or change your mind.')
   return ''
 }
+// The track and slate temporarily borrow the dance path. A procession can
+// interrupt either one at the stile, even halfway through placing a judge.
+function finishRite(f){
+  if(f.pausedFigure){
+    f.path=f.pausedFigure
+    delete f.pausedFigure
+  }
+  f.rite=false
+  cancel(f)
+}
 function burn(c){
   const f=c.f
-  f.rite=false;f.burnt=true;f.page=''
-  cancel(f);c.move('bonfireYard')
+  finishRite(f);f.burnt=true;f.page=''
+  c.move('bonfireYard')
   c.give(frame(f,2)[4])
   c.mark('burn','Made a funeral for one afternoon')
   c.mark('last'+choice(f,f.words[2])[1],'Left '+c.item(frame(f,2)[4]).name+' at Sedge')
@@ -60,7 +70,7 @@ export function funeral(c,add){
       c.log('“Slowly now.” The women begin to sing the words you have chosen for her.')
     })
     add('leaveRite','Put off the funeral',z,()=>{
-      f.rite=false;cancel(f);c.move('bonfireYard');c.log('You put down the box. She sits with you in the grass.')
+      finishRite(f);c.move('bonfireYard');c.log('You put down the box. She sits with you in the grass.')
     })
     return
   }
@@ -75,6 +85,11 @@ export function funeral(c,add){
         })
       }
     }else add('process','Take her to the fire',{hours:0,hint:'One last figure. All gifts stay provisional until the burning.'},()=>{
+      const paused=f.race||f.chalk
+      if(paused){
+        f.pausedFigure=f.path
+        f.path=paused.before
+      }
       f.page='';f.rite=true; f.out=false; f.trail=[];cancel(f);c.move('bonfireMare')
       c.log('You put the afternoon into a long wooden box. It weighs surprisingly little. Room enough at the foot for the things she would have liked to do.')
     })

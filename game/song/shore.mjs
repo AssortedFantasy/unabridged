@@ -1,32 +1,36 @@
 // A boat is moored, at sea (absolute arrival hour), in prison, in the
 // shrine, or free. Only the vote on the hour of arrival matters. Later
 // rumours do not put somebody in prison a second time.
-import {towns,ports,law,shortName} from './tales.mjs'
-import {learn,writeBelief,knows} from './verse.mjs'
+import {towns,ports,law,shortName,circles} from './tales.mjs'
+import {learn,writeBelief,text as poemText} from './verse.mjs'
 import {pledge} from './guarantee.mjs'
 export function shelter(c,add,p){return pledge(c,add,p,letGo)}
 const beach='songCleft'
 const crews=[
   {
     ship:'Nine Oars',name:'Thumb',role:'the tally keeper',
+    launch:'There are ten of them and only nine oars. Thumb points out that somebody will have to look where they’re going. She has brought a little cushion for the purpose.',
     ask:'Toll and Thumb sit side by side in exactly the same way. The great toes of their inside feet touch. “No, no,” says Toll, “I thought it was you. There’s just something about your chin.” Thumb shows her the little wooden cup under the skin where the old chin used to be. It takes some time to get them to talk about the crossing.',
     want:'“They took a new name for each one of us when we signed. I want them back. Old names will do. My wife will have to vouch for the chin.”',
     free:'Thumb steps up on the third stair, where everybody’s letters used to be read out. She goes through the list of the forty in her little dry voice. Toll has found an old piece of cord and tied their two wrists together with it.',
     later:'The women have got their names back. They have given several to quite undeserving goats.'
   },{
     ship:'Fair Ballast',name:'Mother Boat',role:'the foster mother',
+    launch:'Mother Boat gets in last. Plait goes on holding the rope until the very end runs through her hand. Then she puts her wet palm flat on her cheek.',
     ask:'Mother Boat holds Plait on her knee. The girl is half a head taller than her mother even sitting down. “This is my outside girl,” she tells you. “The girl I had before is your age now. I suppose she thinks she’s the youngest. We’re going to have to sort that out.”',
     want:'“Ten of us have children under those roofs. Give us just one night there. I want them to see the way we look when we’re asleep.”',
     free:'They row in with the second best blankets over their heads. The first woman down on her knees is a girl advanced in pregnancy. She goes the length of the room like that and puts her face between her mother’s hands.',
     later:'On every lintel a new mark at the height of a full grown woman.'
   },{
     ship:'A Better Knife',name:'Spar',role:'the weigher of water',
+    launch:'Spar makes each woman drink a little from her neighbour’s jar. A tenth mouthful comes to you. The water tastes of the clay it’s been kept in.',
     ask:'“One hundred and twenty jars. I checked the lashings.” Spar hefts one of the little earthen jars. “Forty of water. Forty of brine. Forty of mud. I only found out when we’d been out ten days. And you’ve met the man they paid to fill them.”',
     want:'“The keel’s all right. We can turn her over any day and sail her back into the yard. When we get there I’d like to hit a man. I’ll take the little jar with me.”',
     free:'Spar puts the jar down. A man in a wet shirt is working on the stern of a boat. His head goes down a little lower each time she calls his name. When he’s low enough she takes him by the ears and kisses him. “No, I’ve got a different man in mind,” she tells you.',
     later:'Spar makes a boy drink from every jar before she’ll agree to buy it. He fills the chamber pots with his wages.'
   },{
     ship:'The Officer’s Hand',name:'Grass Knife',role:'the captain',
+    launch:'Grass Knife stands up to her waist in water until the last woman is aboard. At a word they pull together. She comes up over the stern without bending a knee.',
     ask:'Her hands have little curls of hair on the backs. In each of them a knot of blue thread has been worked into the skin. “To take out with the knife if I should ever have to sail over my colours.” One of the knots has been pried halfway out.',
     want:'“I ordered the fires lit when we found the spring. The signal was received. No boat came for us. Now I’ve had time enough to wonder which of those two things I should be angry about.”',
     free:'A service of blue sashes is assembled on the cliff. Grass Knife walks right through it and kneels down in the shelter at the foot of the old officer’s bed. They put their heads very close together. They’ve both got the same shape of ear.',
@@ -67,6 +71,14 @@ export function arrive(c,to) {
   const f=c.f
   f.boats.forEach((b,p)=>{
     if(b.status!==1||b.due>to) return
+    // The crew sings after the last runner on the quay, before the vote.
+    // The women get one dedication even if the poet knows two.
+    if(b.chorus){
+      const {to}=b.chorus
+      const audience=to===0&&f.sold[p]&&!f.refund?'A woman at the water’s edge has both palms over her ears. The moment she sees who’s singing she takes them down.':'The '+circles[to].toLowerCase()+' have come to the water’s edge.'
+      c.log(audience+' You give the beat on the thwart. All ten women stand up to sing.\n\n'+poemText(b.chorus))
+      writeBelief(c,p,3,3,[to])
+    }
     b.status=verdict(f,p)
     c.log(crews[p].ship+' has reached '+towns[p]+'. '+forecast(f,p))
     if(b.status===4) letGo(c,p)
@@ -159,7 +171,7 @@ function office(c,p,add) {
       c.mark('hearing','Broke the supply office on forty jars of mud')
       c.log('They open the water account at the foot of the steps. Forty good jars. Eighty paid for and spoiled. Talar’s seal at the bottom of the column.\n\n'+
         (c.has('songSnail')?'At one end of the wire a snail puts out two horns. At the other end a woman is counting out the jars she had to empty. She’s naming the things that grew in them.':f.friends[1]?'Little Copper opens his case of weights. As a special favour he has brought the seals of all three captains who offered to buy Talar’s spare water.':'Spar steps forward with a little empty jar. With the heel of her hand she strikes Talar just once, very hard, between the eyes.')+
-        '\n\nTalar takes his sash off and starts rolling it up on his thigh. “If you’d been where I was, you’d know what a country will pay to have a spring of its own.”\n\nThe sashes still call them cowards. The wives can walk free all the same.')
+        '\n\nTalar takes his sash off and starts rolling it up on his thigh. “If you’d been where I was, you’d know what a country will pay to have a spring of its own.”\n\nThe clerk crosses out every charge of desertion, down to the last woman on the last boat.')
       c.give('songBlock')
       c.log('The press is in your care. At the telling post you can put a tale in two circles with one horn of ink.')
       for(const [i,b] of f.boats.entries()) if(b.status===2) letGo(c,i)
@@ -182,6 +194,7 @@ function meeting(c,add){
       f.council=true
       c.log('The rule is that anyone coming to speak has to carry her share of the water. There are forty buckets and a little one with a handle on the side for the girl. When the buckets are full they sit down in a ring. You stand.\n\n“On the eleventh day we ran out of water. On the twelfth we came in here. On the fourteenth we saw the sails of the supply office standing off. What would you have told them?”\n\nToll has been thinking about that question for nine years. “I’d have said you found nothing. I’d have sunk the boats for good measure.”\n\n“Which we did.” The captain gets up. “But you wouldn’t have gone and told them we were dead. Or worse. We want to go and see our people. A few of us have little things to say.”')
       learn(c,3,3)
+      c.log('“Make us a poem of that at a telling post,” says Thumb. “Bring it back and sail with us. We’ll sing it to the people you put first.”')
     })
     return
   }
@@ -192,11 +205,28 @@ function meeting(c,add){
       b.talk=true
       c.log(s.ask+'\n\n'+s.want)
     })
-    else add('launch'+i,'Send '+s.ship+' to '+towns[i],{group:returns,hours:1,hint:'Arrives in six hours. If nothing changes · '+forecast(f,i)},()=>{
-      b.status=1
-      b.due=c.hour+6
-      c.log('They roll the boat over with the aid of two dozen shoulders, a pole and a little water. '+s.name+' stands in the stern and measures out the length of one oar blade with an open hand. The helmswoman takes the bearing and they are gone.\n\nThe vote in '+towns[i]+' will decide the crew’s fate in six hours.')
-    })
+    else {
+      const launch=()=>{
+        b.status=1
+        b.due=c.hour+6
+        c.log(s.launch)
+      }
+      add('launch'+i,'Send '+s.ship+' to '+towns[i],{group:returns,hours:1,hint:'Arrives in six hours. If nothing changes · '+forecast(f,i)},()=>{
+        launch()
+        c.log('The vote in '+towns[i]+' will decide the crew’s fate in six hours.')
+      })
+      if(f.poem?.k!==3||f.poem.v!==3)return
+      const row=f.poem.to
+      const other=f.beliefs[i][3].filter((_,j)=>j!==row)
+      const hazard=other[0]===other[1]&&!safe(f,i)
+      add('escort'+i,'Sail with '+s.name+' to '+towns[i],{group:returns,hours:6,
+        hint:'The crew turns the '+circles[row].toLowerCase()+' to Forty hosts just before the vote. '+(hazard?'The other two still agree. The crew risks detention.':'Safe if nothing else changes.')},()=>{
+        launch()
+        b.chorus={k:3,v:3,to:row,image:f.poem.image}
+        c.move(ports[i])
+        c.log('Halfway across you lose your voice. You sit there with your mouth open like a landed fish, listening to the words coming out just as you wrote them.')
+      })
+    }
   })
   if(!f.well){
     add('well','Let them lower you into the well',{group:well,hint:'Find out what makes the stories come true.'},()=>{
@@ -249,12 +279,16 @@ export function ashore(c,add,p) {
 }
 export function landScene(c,p) {
   const f=c.f
+  if(c.at===beach&&clear(f)===4)return c.done('song:family')?
+    'Plait has taken a turn at holding up the sky. With one finger. The little ones are trying to make her laugh.':
+    'Four pale places on the sand where the boats used to lie. Only the little bucket left by the well. The children are still down there.'
   if(c.at===beach) return f.council?
     crews.map((s,i)=>s.ship+' · '+towns[i]+' · '+(f.boats[i].status===0?'if sent, '+forecast(f,i):statuses[f.boats[i].status])).join('\n')+
-      '\n\nBrides, hosts and disputed crews walk free. Cowards are arrested and lights go to the shrine. The local vote counts on arrival. You can still free them later.':
+      '\n\n'+(f.inquest?'Only the shrine can still claim a crew as lights.':'Brides, hosts and disputed crews walk free. Cowards are arrested and lights go to the shrine.')+' The local vote counts on arrival. You can still free them later.':
     'Four boats, ten women to a boat. A bucket of water passes from hand to hand.'
   if(p<0) return
   const b=f.boats[p]
+  if(b.status===4&&f.sold[p]&&!f.refund)return 'The family of '+crews[p].name+' has put a place out for every one of the ten. When you draw up a stool a child takes it from you. Your seven coins still stand against their name.'
   if(b.status===4) return crews[p].later
   if(b.status===2) return 'Ten of the wives are under arrest in the customs house.'
   if(b.status===3) return 'Behind a screen, ten women are learning to be stars.'

@@ -1,9 +1,23 @@
 import {has,top,outcome,once,prompt,reveal,award} from './thread.mjs'
+import {things} from './noon.mjs'
 
 export const intro='All of Towpath hangs down from the sea by the stems of its lamps. Steps lead up to the undersides of boats. A whale passes overhead with scarcely a hand’s breadth to spare. Lin the postwoman turns her cap back to front to read the route stitched into the lining.'
 // The currents share a single rack during a visit. An outer law is as good as
 // a local one. Blank cells are empty boats, so every stroke is reversible.
 const origin='...B.C..A'
+// A parcel stays in Noon's hands until posted. Waking up one layer
+// preserves that frame, including its chalk mark. No duplicated objects.
+const addresses={wash:[1,'top centre'],yard:[3,'middle left'],cot:[5,'middle right'],office:[7,'bottom centre']}
+function parcel(f){
+  if(top(f).unloaded)return
+  const noon=f.nights.find(v=>v.id==='D')
+  if(!noon?.hand)return
+  const [name,,dest]=things[noon.hand]
+  if(dest===noon.room)return
+  const [square,where]=addresses[dest]
+  return {noon,name,dest,square,where,stamped:f.postmarks?.includes(noon.hand)}
+}
+const start=p=>p?'..PB.C..A':origin
 const rows=['top','middle','bottom'], columns=['left','centre','right']
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]]
 function shift(s,i,forward) {
@@ -21,15 +35,15 @@ const aligned=s=>[0,4,8].map((n,i)=>s[n]==='ABC'[i])
 const completed=s=>aligned(s).every(Boolean)
 const print=s=>[0,3,6].map(i=>[...s.slice(i,i+3)].map(x=>x==='.'?'–':x).join('    ')).join('\n')
 export function scene(c) {
-  const f=c.f,n=top(f),s=n.rack||origin
-  if(outcome(f,'R'))return f.days.R==='send'?'There is a wooden dance floor under the sea. One couple is still going round, leaning a little to allow for the current.':'In the perfectly dry post office three seals in a dish of sand are dreaming of water.'
-  if(f.posted) return 'Two deliveries made. The last boat is waiting outside a little shuttered house with a hatbox on the step. The addressee is here beside you, afraid to go in.'
+  const f=c.f,n=top(f),p=parcel(f),s=n.rack||start(p)
+  if(!p&&outcome(f,'R'))return outcome(f,'R')==='send'?'There is a wooden dance floor under the sea. One couple is still going round, leaning a little to allow for the current.':'In the perfectly dry post office three seals in a dish of sand are dreaming of water.'
+  if(!p&&f.posted) return 'Two deliveries made. The last boat is waiting outside a little shuttered house with a hatbox on the step. The addressee is here beside you, afraid to go in.'
   if(!f.route)return 'Nine white boats swing on the tide under the glass panes of the sorting rack. Lin is holding her cap out to you.'
   return 'Sorting rack · '+(n.strokes||0)+' strokes\n'+print(s)+'\n\nPut A at top left, B dead centre, C bottom right. Each current wraps at the edge. Three gulls move a row right. Three rains move a column down. Break either to reverse it.'+
-    (completed(s)?' All boats are home. Send them now.':'')+(f.learntWake?'\nFrom the start — bottom right, right down, middle right, left down.':'')
+    (p?'\n\nP · '+p.name+' to '+p.where+(p.stamped?' · pin collected.':'. Send it separately or line up all four at once for a door pin.'):completed(s)?' All boats are home. Send them now.':'')+(f.learntWake&&!f.posted?'\nFrom the start — bottom right, right down, middle right, left down.':'')
 }
 export function actions(c,add) {
-  const {f}=c,n=top(f),s=n.rack||origin
+  const {f}=c,n=top(f),p=parcel(f),s=n.rack||start(p)
   const ask=once(c,add,'Lin’s round'), doIt=prompt(add,'The sorting rack')
   ask('pen','Ask why Towpath is upside down','“Did you never have that? When the sea came in and your mother told you it was the sky to save you being frightened? I got it that way round so early I’ve never been able to shift it.” Lin nods towards the whale. “It’s a clear day. You can see for miles up there.”')
   ask('touch','Feel along the keel of the whale','A single ivory nail holds the whale up. The head is engraved with a little picture of five people in four beds, with the fifth person moving fast between them. You can feel the bruising on the great animal where the cap of the nail presses.')
@@ -37,13 +51,17 @@ export function actions(c,add) {
     reveal(c,'R','Like the first bite of a winter apple. As the whale comes away she turns a slow half circle. In the grave hollow of her belly four children have made a bed for the little sister they’re trying to dream. A blanket, a buttercup, a hot brick for her feet. No sooner have they left than a fifth hand comes wandering out and gathers in the flower. You know the child’s delight in finding a thing the right size for her hand.')
   })
   if(!f.gifts.R&&f.touch&&!has(f,'T')) ask('ivory','Test the nail with your teeth','It might come out if Everything were food. Think about a tooth three times. Lin is sure the animal wants down.',{hours:0})
-  if(outcome(f,'R')) {
+  if(!p&&outcome(f,'R')) {
     ask('linAfter','Ask what happened to the other post','“When the waters went back down they left a tide mark on everything in Towpath. If it’s above the mark we charge land rates and if it’s below we charge sea. Some people have made a good living altering the height of letter boxes.”')
     return
   }
-  if(!f.posted) {
+  if(!f.posted||p) {
     ask('route','Read the cap','“Every boat left in this post office has a letter or a hole in it,” Lin says. “Shift a whole column down on the rain and the bottom boat comes out at the top. Get a gull to tow a row to the right and it comes round at the left. Three of an image will do it. Keep shifting till you’ve got all three letters at their stops at once.”')
     if(!f.route)return
+    if(p&&f.posted)doIt('unload','Leave the parcel with Noon','Continue Lin’s story. Try the post again on another visit.',()=>{
+      n.unloaded=true
+      c.log('Lin crosses out the address. “Well, we’ll always be passing.”')
+    })
     ask('manifest','Read the waybills',port.join('\n\n'))
     if(!completed(s)&&(c.trait('focus')>=2||c.rank('lore')>=3||c.trait('sail')>=2)) {
       const goal='A...B...C'
@@ -56,7 +74,18 @@ export function actions(c,add) {
       })
     }
     ask('learntWake','Study yesterday’s wake','The four brightest lines through the weed give you Lin’s route. Bottom row right. Right column down. Middle row right. Left column down. Always working from the opening rack. A gull and rain in different layers would let you do it without stopping for breath.')
-    if(completed(s))doIt('dispatch','Send out all three letters','See who comes to the last door.',()=>{
+    if(p&&s[p.square]==='P')doIt('parcel','Post the '+p.name+' to Chance House','Move to the delivery room in Noon’s dream. Wake one layer at a time to get back.',()=>{
+      p.noon.room=p.dest
+      n.rack=s.replace('P','.')
+      c.log(p.noon.hand==='child'?'“Can I put the stamp on myself?” She wants it on her forehead. As the boat sets off for the rent office she leans over to admire herself in the water.':'Lin puts the '+p.name+' on the scales. “With the bearer, then.” For a moment your other body is very light. It arrives at the right door with both hands full.')
+      if(completed(s)&&!p.stamped){
+        ;(f.postmarks??=[]).push(p.noon.hand)
+        c.give('dmHinge')
+        c.log('Four boats abreast. Lin uncouples them and lets you keep the pin.')
+      }
+      c.log('Wake back to Noon to finish the delivery.')
+    })
+    if(!f.posted&&completed(s))doIt('dispatch','Send out all three letters','See who comes to the last door.',()=>{
       f.posted=true
       if(n.strokes<=4)c.mark('tidy','Cleared the sorting rack in four strokes or fewer')
       c.log('The line of lamps goes out one at a time as the lamplighter sets off for the dance. A great amber eye in the harbour wall opens onto a sky a little bluer than heaven. The last boat runs straight up to a familiar door. Lin crooks her finger through the string of the hatbox. “I lived here with my girl when she was very small.”')
@@ -77,7 +106,7 @@ export function actions(c,add) {
       }
     }
     if(n.strokes) doIt('empty','Return the boats to their starting places','Clear this attempt.',()=>{
-      n.rack=origin;n.strokes=0;c.log('Lin tilts the rack and the boats pour back upstream.')
+      n.rack=start(p);n.strokes=0;c.log('Lin tilts the rack and the boats pour back upstream.')
     })
     return
   }

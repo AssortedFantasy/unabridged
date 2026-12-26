@@ -59,10 +59,14 @@ const methods={
   Wait:'Give somebody time without demanding a decision.',Make:'Do a small, practical thing together.',
   Stand:'Speak in a room where a voice is missing.',Share:'Arrange for two people to carry the work.'
 }
-function volume(c,id){
+function volume(c,id,review=false){
   const f=c.f,[,heading,by,act,text]=chapter(id),comment=annotated(c,id)
-  if(!readMark(f,id)){
-    f.read.push(id)
+  // The long table asks for the latest passage read on a subject. Keep
+  // that order through rereads without awarding first-reading XP twice.
+  const previous=f.read.indexOf(id)
+  if(previous>=0)f.read.splice(previous,1)
+  f.read.push(id)
+  if(previous<0){
     if(f.read.length%3===0)c.xp('lore')
     if(f.read.length===catalogue.length){
       c.mark('full','Read every work in the archive')
@@ -70,7 +74,7 @@ function volume(c,id){
       c.log('Tib draws a little picture of your foot under the table. This time the eyes in the picture of the reader are open. He gives you the sloping board on which he has been doing his writing.')
     }
   }
-  f.open=id
+  if(!review)f.open=id
   if(comment&&!f.comments.includes(id)){
     f.comments.push(id)
     c.xp('lore')
@@ -244,7 +248,7 @@ export default {
     if(c.at===pit||c.f.load)outlaw(c,add)
     if(c.at===stacks)browse(c,add)
     else if(c.at===bind)binding(c,add)
-    else if(c.at===table)tableActions(c,add)
+    else if(c.at===table)tableActions(c,add,volume)
     else if(!rooms.includes(c.at)){
       fieldActions(c,add)
       fieldwork(c,add)

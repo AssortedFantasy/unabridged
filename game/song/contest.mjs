@@ -6,7 +6,7 @@ const rivals = [
   {
     name:'Juice', rank:'the cook of the muster house', goal:8, ban:0,
     intro:'Juice holds an onion under one arm and cuts it open with a thumbnail. The knife he wears between his teeth is for appearances. At the first smell of the onion everyone in front of him begins to weep.',
-    lead:'“You’re hungry, friend. I can see it from here.',
+    leads:['You’re hungry, friend. I can see it from here.','A question for our guest.','I smell something turning.','One more helping before you go.'],
     attacks:[
       'You came for a taste of my cooking. Who told you we were feeding strays?”',
       'When did they start paying shore lice a share of the catch?”',
@@ -29,7 +29,7 @@ const rivals = [
   },{
     name:'Little Copper',rank:'the wedding assessor',goal:9,ban:2,
     intro:'Little Copper has weighed so many little silver rings in his fingers that he can tell how long you’ve been married by the wear on the inside of one. He rubs your knuckle and raises one eyebrow.',
-    lead:'“Have I seen this one’s papers?',
+    leads:['Have I seen this one’s papers?','Now to the property.','I put it to the families.','My finding, in full.'],
     attacks:[
       'No dowry. A pot with a hole under it. A little flake of salt where there ought to be a house.”',
       'They say you bring a whole boat. Who’s got the other end of the plank?”',
@@ -52,7 +52,7 @@ const rivals = [
   },{
     name:'Red Heel',rank:'the shipyard poet',goal:9,ban:1,
     intro:'Red Heel has the small feet of somebody who grew up wearing the same pair of shoes. He sits on a plank that shakes constantly as the saw works through it. His hands hold two black knots of hair which appear to be attached to the head of his little sister.',
-    lead:'“Look what they’ve sent me for my trouble.',
+    leads:['Look what they’ve sent me for my trouble.','Now I can see what we’ve got here.','Somebody write down the damage.','Here’s what I’ll put on the bill.'],
     attacks:[
       'A tongue like a spoon. Wide at the tip and just as much use upside down.”',
       'A rudder of rotten pine, full of little white worms. Has it come to work or to fish?”',
@@ -75,7 +75,7 @@ const rivals = [
   },{
     name:'Captain Sil',rank:'the youngest daughter of the fleet',goal:10,ban:2,
     intro:'Her braids have gone to the barber. On the bare skin behind her ears you see the white beginnings of little wings. Two boys sit ready with a brush and a pot of oil to smooth them down.',
-    lead:'“Put your hand on your heart and repeat after me.',
+    leads:['Put your hand on your heart and repeat after me.','Louder, recruit.','Eyes front for the next article.','Now swear the last and most important thing.'],
     attacks:[
       'I undertake to serve at every table and to lick every plate from the rim to the middle.”',
       'I solemnly promise, when called upon to pull, to go and do something disgusting over the side.”',
@@ -98,7 +98,7 @@ const rivals = [
   },{
     name:'Plait',rank:'the girl born on an empty boat',goal:11,ban:1,
     intro:'She has taken off her working clothes and put on a pair of sea boots with the toes turned up like the prows of little ships. To your surprise she holds a hand out for balance. The youngest person on the island has never had to walk very far.',
-    lead:'“Tell me if it’s true what I’ve heard about people from the outside.',
+    leads:['Tell me if it’s true what I’ve heard about people from the outside.','And is this true too?','Wait. Somebody told me a better one.','This one I thought of all by myself.'],
     attacks:[
       'That they have teeth in the back of the head to eat what they won’t share with the neighbours.”',
       'That they walk on their hands when they come to a puddle because they think their arms are oars.”',
@@ -135,7 +135,7 @@ function open(c,p) {
   while(deck.length) cards.push(deck.splice(c.rand(deck.length),1)[0])
   const first=c.rand(2)
   f.match={p,cards,first,read:false,looks:1+Number(c.rank('guile')>=3)+Number(f.friends[1]),pts:0,hand:[0,1,2,3],used:false}
-  c.log(r.intro+'\n\nFirst to '+r.goal+' cheers in four exchanges. You must start speaking before the insult is finished. '+cases.join(' '))
+  c.log(r.intro+'\n\nWin '+r.goal+' cheers in four exchanges. You must start speaking before the insult is finished. '+cases.join(' '))
 }
 const cardNo = m=>4-m.hand.length
 export function faces(m) {
@@ -172,7 +172,8 @@ function finish(c,m) {
   if(first){
     c.give('coin',m.used?10:5)
     f.exposed[p]=m.used
-    c.log((m.used?'The office pays ten coin for the information. ':'Five coin from the collection. ')+(m.used?r.cruel:r.decent))
+    const consequence=p===4&&f.boats[1].status!==0?'Plait sits down and takes off her boots. In the sole of each foot, half buried in the skin, a long splinter from her mother’s boat. She turns her back and starts the slow work of getting them out.':r.cruel
+    c.log((m.used?'The office pays ten coin for the information. ':'Five coin from the collection. ')+(m.used?consequence:r.decent))
     if(!m.used) reward(c,p)
     if(rivals.every((_,i)=>c.done('song:duel'+i))){
       c.mark('crown','Last tongue standing in the Pith Sea')
@@ -181,17 +182,30 @@ function finish(c,m) {
     }
   } else c.give('coin',2)
 }
+const cheers=[
+  ['It comes out wrong. Somebody makes the noise of a duck in trouble.',
+    'A single cheer from under the float.',
+    'Two good cheers. The second rises out of the first.',
+    'Three cheers. On the third a boy falls into the water and has to be handed up by the hair.'],
+  ['The judges politely wait for the rest of it.',
+    'One woman thinks it over and gives you a cheer.',
+    'Two cheers, one in a very high voice indeed.',
+    'Three cheers. You can feel the third through the soles of your feet.'],
+  ['A man down the front offers to lend you a better one.',
+    'A cheer from the little ones. One of them asks what it means.',
+    'Two cheers. The judges take a moment to separate them.',
+    'The old women lead off. Three cheers in wonderfully good time.'],
+  ['Quite a long silence before they start counting.',
+    'One last cheer. You hear a ring strike the bottom of the collection bowl.',
+    'Two cheers, a breath apart. The judges put their heads together.',
+    'Three cheers. The last one keeps going until a judge has to stand up.']
+]
 function play(c,m,i) {
   const r=rivals[m.p],j=cardNo(m),k=m.cards[j],n=score(i,k)
   m.pts+=n
   m.hand.splice(m.hand.indexOf(i),1)
   m.read=false
-  c.log(r.name+' · '+r.lead+' '+r.attacks[k]+'\n\nYou · “'+r.retorts[i]+'”\n\n'+[
-    'It comes out wrong. Somebody makes the noise of a duck in trouble.',
-    'A single cheer from under the float.',
-    'Two good cheers. The second rises out of the first.',
-    'Three cheers. On the third a boy falls into the water and has to be handed up by the hair.'
-  ][n])
+  c.log(r.name+' · “'+r.leads[j]+' '+r.attacks[k]+'\n\nYou · “'+r.retorts[i]+'”\n\n'+cheers[j][n])
   if(!m.hand.length) finish(c,m)
 }
 
@@ -199,7 +213,7 @@ export function face(c) {
   const m=c.f.match,p=rankOf(c)
   if(!m||m.p!==p) return
   const r=rivals[p]
-  return r.name+' · '+(1+cardNo(m))+'/4 · '+m.pts+'/'+r.goal+' cheers · '+m.looks+' looks left\n\n'+r.lead+'…”\n\nComing next · '+faces(m).map(k=>signs[k]).join(' or ')+'. Each side uses each sign once. Beat a sign for 3, match it for 2, miss by two for 1 or lose for 0.\nBowl beats oar beats scar beats egg beats bowl.'
+  return r.name+' · '+(1+cardNo(m))+'/4 · '+m.pts+'/'+r.goal+' cheers · '+m.looks+(m.looks===1?' look':' looks')+' left\n\n“'+r.leads[cardNo(m)]+'”\n\nComing next · '+faces(m).map(k=>signs[k]).join(' or ')+'. Each side uses each sign once. Beat a sign for 3, match it for 2, miss by two for 1 or lose for 0.\nBowl beats oar beats scar beats egg beats bowl.'
 }
 
 export function flyte(c,add) {
@@ -244,17 +258,20 @@ export function flyte(c,add) {
     return
   }
   if(!r) return
+  if(f.exposed[p]){
+    add('pardon',r.repair,{group:board,cost:r.cost,hint:r.prize+' Restore the friendship to challenge again.'},()=>{
+      f.exposed[p]=false
+      c.log(r.pardon)
+      reward(c,p)
+    })
+    return
+  }
   add('flyte',(c.done('song:duel'+p)?'Challenge again · ':'Trade insults with ')+r.name,{group,hours:2,
     hint:r.rank+'. Win '+r.goal+' cheers in four exchanges.'+(p<4?' A win helps all your poems here.':'')},()=>open(c,p))
   if(!c.done('song:duel'+p)) add('pry',(f.secret[p]?'Recall the gossip about ':'Ask round about ')+r.name,
     {group:board,hours:f.secret[p]?0:1,hint:'Learn a dirty trick to play on the last exchange.'},()=>{
       f.secret[p]=true
-      c.log(r.secret)
+      c.log(p===4&&f.boats[1].status!==0?'Every night Plait scraped a little farther through the bottom of her mother’s boat so she couldn’t take it to sea. The other wives made a new boat in their spare hours, a plank at a time. It sailed without her.':r.secret)
     })
-  if(f.exposed[p]) add('pardon',r.repair,{group:board,cost:r.cost,hint:r.prize},()=>{
-    f.exposed[p]=false
-    c.log(r.pardon)
-    reward(c,p)
-  })
 }
 export const duelTown = p=>towns[p]||'the inner shore'

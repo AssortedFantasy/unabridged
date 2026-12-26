@@ -1,6 +1,7 @@
 // Dream · Sleepers’ Exchange off veil. The public invitation is always open.
 // Persistent dream:<choice> marks from day.mjs: send/seal, pass/touch,
 // books/witness, lease/rail lead to waking visits at public hubs twelve hours later.
+// dream:awake opens Outside at the Velvet Border after all four wake.
 // dream:child restores Tam's memory. dream:town or dream:owner gives dmBook.
 // dream:charter gives dmStamp (inn → dmHouse). dmDrop, dmWing, dmIvory,
 // dmHinge are the four renewable objects. The rest of the save is private.

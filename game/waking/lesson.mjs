@@ -1,6 +1,7 @@
 import {initial,other,twin,slide,script,match,coding,compass,directions} from './field.mjs'
 import {pieces,available,opened} from './pieces.mjs'
 import {field,word,verb,line,phrase,aimText,poem} from './voices.mjs'
+import {nextSlide} from './hint.mjs'
 
 const starts=[initial,other,twin]
 const letters=f=>f.side===1?'FNKS':coding
@@ -17,7 +18,7 @@ export function mindScene(f){
   const entry=f.steps===0?p.call:poem(f)
   return [entry,viewScore(f,p),field(f),f.side===2?field(f,4):'',
     f.steps===0?'Slide to an edge or stop just before another verb. North toward Eye, east toward Stone. Hold all required lines together.':null,
-    (f.steps||'No')+' moves'+(f.mode?' · '+modes[f.mode][0]:'')+(f.solved[f.play]?' · Your best '+f.solved[f.play]:'')
+    (f.steps===1?'1 move':(f.steps||'No')+' moves')+(f.mode?' · '+modes[f.mode][0]:'')+(f.solved[f.play]?' · Your best '+f.solved[f.play]:'')
   ].filter(Boolean).join('\n\n')
 }
 function listen(c){
@@ -32,7 +33,8 @@ function listen(c){
     }
   }
   f.solved[id]=Math.min(f.solved[id]||Infinity,f.steps)
-  f.verses[id]=phrases
+  // Preserve the actual four/eight lines that uncovered the undertone.
+  if(deep||!f.under[id])f.verses[id]=phrases
   f.past=[];f.pos=[];f.play='';f.tools=false;f.archive=false
   c.move('wakingStall')
   if(!fresh)return
@@ -41,7 +43,7 @@ function listen(c){
     c.give('wakingPip')
     c.log('The woman, whose name is Linnet, picks a pip out of her teeth and flicks it to you. “You owe me the other half of that trick.”')
   }
-  if(opened(f)===2){
+  if(opened(f)===2&&!c.done('waking:hush')){
     c.mark('hush','Met the hand that stole the purse');c.xp('guile',2)
     c.log('The hand writes a name on its own palm with a thumbnail. RYE. The face of the knight turns to look directly at you.')
   }
@@ -86,17 +88,29 @@ const modes={
   hand:['Hold the face still','Move only Hush. A pin of an absent door, Long Petal, or Craft 3.',c=>c.state.bag.dmHinge||c.state.bag.knSteel||c.rank('craft')>=3],
   face:['Hold the hand still','Move only Rye, still mirrored. A pin of an absent door, Long Petal, or Craft 3.',c=>c.state.bag.dmHinge||c.state.bag.knSteel||c.rank('craft')>=3]
 }
-function guide(c,path){
-  const f=c.f,seq=script(path)
+function guide(c,p,deep=false){
+  const f=c.f,seq=script(deep?p.deep:p.path)
+  const aim=deep?{...p.goal,...p.extra}:p.goal
+  const show=(v,d,mode)=>c.log('From here try '+pairName(f,v)+' '+directions[d].toLowerCase()+' ('+letters(f)[v]+compass[d]+'). '+modes[mode][0]+'.')
+  if(f.mode){
+    const step=nextSlide(f.pos,aim,f.mode)
+    if(step)return show(...step,f.mode)
+  }
   let pos=starts[f.side]
+  const familiar=[]
   for(const s of seq){
     const v=letters(f).indexOf(s[0]),d=compass.indexOf(s[1])
-    if(match(f.pos,pos)){
-      c.log('From here try '+pairName(f,v)+' '+directions[d].toLowerCase()+' ('+s+'). Use full slides.');return
-    }
+    if(match(f.pos,pos))return show(v,d,'')
+    familiar.push(pos)
     pos=slide(pos,v,d)
   }
-  c.log('I don’t recognise this line. Try going back a move or two. From the start, in full slides: '+path+'.')
+  const step=nextSlide(f.pos,aim,'')
+  if(step)return show(...step,'')
+  for(let i=f.past.length-1;i>=0;i--)if(familiar.some(pos=>match(f.past[i][0],pos))){
+    const n=f.past.length-i
+    return c.log('I remember a way through. Undo '+(n===1?'one move':n+' moves')+' and ask me again.')
+  }
+  c.log('I’ve lost the thread. Restore the opening lines and ask me again.')
 }
 
 // Both halves of a ring can be present without satisfying either poem.
@@ -163,8 +177,8 @@ export function mind(c,add){
       f.mode=k;f.tools=false;c.log(label+'. Your positions hold.')
     })
   }
-  if(!match(f.pos,p.goal))add('nudge','Ask for the next move',opt,()=>guide(c,p.path))
-  if(p.extra&&(!extra(f,p)||!match(f.pos,p.goal)))add('deep','Ask about the undertone',opt,()=>guide(c,p.deep))
+  if(!match(f.pos,p.goal))add('nudge','Ask for the next move',opt,()=>guide(c,p))
+  if(p.extra&&(!extra(f,p)||!match(f.pos,p.goal)))add('deep','Ask about the undertone',opt,()=>guide(c,p,true))
   add('pause','Return to the lemon stall',{...opt,hint:'Pause the current poem. Starting another replaces the position.'},()=>{
     c.move('wakingStall');c.log('You let go of the knuckle. The pressure of it stays in the palm.')
   })

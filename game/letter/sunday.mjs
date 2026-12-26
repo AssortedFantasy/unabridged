@@ -65,11 +65,12 @@ export function sunScene(c) {
     return ports[v.at]+' · bell '+v.bell+'/'+v.max+' · quarter '+v.bell%4+' · '+forecast(f)+'. '+(pocket?'\n\n'+pocket+'.':'')+
       (v.trace?'\n\nSalt steps · '+[...v.trace].map(k=>dir[k]).join(' · ')+'. Up towards Salt road, Down towards Ridge. Left towards Desk. Right away.':'')+
       '\n\n'+mapNote+'\n\nPictures '+booked(f)+'/6. '+(v.scene?jobs(f):'Go home from any stop. Completed pictures stay.')+
-      (v.driver?' Dinner stops · '+v.seat.map(i=>ports[i]).join(', ')+' · one per road.':'')+
+      (f.sundayLinks.length?'\n\nDinner stops · '+f.sundayLinks.map(i=>ports[i]).join(', ')+'. One bell between them.':
+        v.driver?' Dinner stops · '+v.seat.map(i=>ports[i]).join(', ')+' · one per road.':'')+
       (f.sentSunday.length>1&&f.sundayGuests.length<15?'\n\n'+travelNote(f):'')
   }
   if(f.page==='sunday')return 'Take the excursion coach into a picture of the Banks. '+forecast(f)+'. Use the roads and runners arranged for the next dispatch. You have 24 bells, with 3 more carrying a honeymoon album. Wait one bell to change the quarter.\n\n'+
-    (jobs(f)||'All six pictures taken.')+'\n\n'+f.sundaySeen.length+'/12 stops visited · '+booked(f)+'/6 pictures · '+f.sentSunday.length+' posted. '+(ribbon(c)?'Your Sugar Sand ribbon can cross roads for a bell a step.':'')+(sea(c)?.trip?' Show Lolo and Nip three stops.':'')+
+    (jobs(f)||'All six pictures taken.')+'\n\n'+f.sundaySeen.length+'/12 stops visited · '+booked(f)+'/6 pictures · '+f.sentSunday.length+' posted. '+(ribbon(c)?'Your Sugar Sand ribbon can cross roads for a bell a step.':'')+(sea(c)?.trip&&f.sundayWith.length<3?' Show Lolo and Nip three stops · '+f.sundayWith.length+'/3.':'')+
     (f.sundaySign?' Your inscription · '+f.sundaySign:'')
   if(f.page==='pictures')return 'Post your pictures with the regular mail. Each takes one space. After a reply you can use its road for the Sunday cart.\n\n'+
     titles.map((t,i)=>t+' · '+(f.sentSunday.includes(i)?'delivered to '+people[i]:f.bags.some(b=>b.key==='sun'+i)?'in the tray':f.sundayPics[i]?'ready for '+people[i]:'still to take')).join('\n')+

@@ -205,6 +205,11 @@ export function diveActions(c,add) {
 }
 const extra=c=>c.trait('sail')>=2||c.state.bag.sailMug||c.f.long
 const quarter=k=>({U:'R',R:'D',D:'L',L:'U',H:'H'})[k]
+export function bathGoal(f){
+  if(f.practice==null)return ''
+  const [name,you,salt,goal]=room[f.practice]
+  return '\n\n'+name+' · You '+you+' · copy '+salt+'. '+goal
+}
 export function hotelScene(c) {
   const f=c.f
   if(c.at==='seasideRoom')return f.dive?diveScene(f.dive):'Your double has slipped away.'
@@ -212,7 +217,7 @@ export function hotelScene(c) {
   return (!f.rooms.length?'Take a ribbon through the purse of air. It plays your gestures here as directions. Meet your copy to get inside.':f.trip?'The two of you in the flask are inspecting their rooms.':f.rooms.includes(3)?'In a bowl on the front desk two little people have made themselves quite at home. They are conducting experiments with a fork.':'In the ballroom the two figures draw together. They are a hand’s breadth apart when the dance begins again.')+
     '\n\nRibbon · '+words(f.ribbon)+'. '+(extra(c)?'Extra air gives your copy a seventh beat of Hold.':'For a seventh beat of Hold use a covered water can, 2 sail or a local air bag.')+
     (f.desk?' Store up to three favourites. Ride Little Spoon in the bath for any six moves.':' Choose a room or change the ribbon at the desk.')+
-    (f.desk&&f.practice!=null?'\n\n'+room[f.practice][0]+' · You '+room[f.practice][1]+' · copy '+room[f.practice][2]+'. '+room[f.practice][3]:'')
+    (f.desk?bathGoal(f):'')
 }
 export function hotelActions(c,add) {
   const f=c.f

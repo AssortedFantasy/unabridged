@@ -7,8 +7,38 @@ const recipients=[
 ]
 const find=c=>c.f.tables.find(t=>t.at===c.at)
 const place=(c,t)=>c.place(t.at).name
+// Each unclaimed gift can go to a Chapter House account instead. Even a
+// table laid during a one-way journey can be struck from the guest book.
+const shares=['stores','trust','learning']
+const account=[0,2,1]
+const farewell=[
+  'A man in a paper cap takes a plane to the edge of the board. Shavings come curling out of the book, smelling of new houses.',
+  'The last woman to go takes the cloth for a veil. On the way out she stops to help another woman unpick hers.',
+  'The last two pupils stay behind and scrub the board. When they stand it on end there is a whole term of sums on the underside.'
+]
+function recall(c,ask){
+  const f=c.f
+  if(f.open!=='tables'){
+    ask('listtables','Find or recall a table',0,{hint:'Check the gifts. You can give them to the Chapter House and take up a table from anywhere.'},()=>{
+      f.open='tables'
+      c.log(f.tables.map(t=>place(c,t)+' · '+recipients[t.i][0]+' · '+(t.gifts.join(', ')||'empty')).join('\n'))
+    })
+    return
+  }
+  for(const t of f.tables){
+    const i=t.i,a=account[i],n=Math.min(t.gifts.length,30-f.goods[a])
+    const result=t.gifts.length?' · give up '+t.gifts.join(', ')+' for '+n+' '+shares[i]:''
+    ask('recall'+i,'Recall '+recipients[i][0]+' from '+place(c,t)+result,0,{hint:'Pack up the table. No healing or devotion refund.'},()=>{
+      f.tables=f.tables.filter(v=>v!==t)
+      f.goods[a]+=n
+      c.log(farewell[i]+(n?'\n\nMaya enters the gifts in her book. +'+n+' '+shares[i]+'.':''))
+    })
+  }
+}
 export function tables(c,ask){
   const f=c.f,here=find(c)
+  if(f.tables.length)recall(c,ask)
+  if(f.open==='tables')return
   ask('breakfish','Break a fish into loaves',1,{cost:{fish:1},hint:'Two bread and 4 health.'},()=>{
     c.give('bread',2);c.heal(4);c.log('The flesh parts at a touch. In the middle of each half you find a small hot loaf, still wearing a few scales.')
   })
@@ -17,9 +47,9 @@ export function tables(c,ask){
       if(f.tables.some(t=>t.i===i))continue
       ask('lay'+i,'Set a table for '+who,2,{hint:'Keep up to three tables. Bread sent here yields '+bread+'. Fish yields '+fish+'. Serve from a different table.'},()=>{
         f.tables.push({at:c.at,i,gifts:[]})
-        c.log(story+'\n\nSet a second table somewhere else, then serve a meal from either place to feed the other.')
+        c.log(story+'\n\n'+(f.tables.length===1?'Set a second table somewhere else, then serve a meal from either place to feed the other.':'A hand reaches under the cloth. “Have you got the salt down your end?”'))
       })
-    }else ask('listtables','Find the tables',0,{hint:'Pack up an empty table in person to move it.'},()=>c.log(f.tables.map(t=>place(c,t)+' · '+recipients[t.i][0]+' · '+(t.gifts.join(', ')||'empty')).join('\n')))
+    }
     return
   }
   if(here.gifts.length)ask('clear','Sit down with '+recipients[here.i][0],0,{hint:'Receive '+here.gifts.join(', ')+' and 3 health per gift.'},()=>{

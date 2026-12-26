@@ -10,7 +10,7 @@ export const courses={
     citation:'“A rod in the rent book runs from notch to notch. On the poor roll they measured from the end of the wood. I am the man who cut the notches.”',
     start:'Set a traverse from the south stone. The common lies inside the line. The parish claims twelve square rods, the tenant sixteen. The rent audit will admit either exact enclosure.',
     degree:'Bren files the area with every length still attached. Before noon, two shepherds turn up with their own rods.',
-    deed:['atlas:finish','deep:atlas','vault:golden','road:road','logic:baskets'],
+    deed:['atlas:finish','deep:atlas','vault:golden','road:road','logic:baskets','library:reportpear'],
     objects:['atPass','vaultScale','deepHorn','packBoots'],
     title:'Surveyor of the commons',
     before:'the old road grant',evidence:[
@@ -19,7 +19,7 @@ export const courses={
       ['steppe','Measure the fold under a house','The occupants agree to lift the house on its carrying poles. Under the centre of the hearth a boundary peg shows three inches of new wood.'],
       ['glass','Survey the forest line','The reflection shows a low bank on the far side of the silver birches. You measure its shadow twice, before and after a cloud has passed.']
     ],
-    precedent:'Survey licence, Surveyor’s chain, mining atlas, mountain standard, or rescue at the Short Line.',
+    precedent:'Survey licence, Surveyor’s chain, mining atlas, mountain standard, rescue at the Short Line or the West Bank report on Pear Head.',
     travel:['ruin','high','steppe','glass','pass','red'],craft:['wood','ore'],tag:'stone'
   },
   law:{
@@ -30,7 +30,7 @@ export const courses={
     citation:'“One day I found my father dead on one list and too old to take up arms on another. He was hauling my furniture across the ford.”',
     start:'A man who never owned a field has granted the fire meadow to the school. Establish which copy of the conveyance the court can use, then decide whose petition it supports.',
     degree:'You put your signature under Vera’s. In the margin the examiner writes the hour and the names of all three doors by which a person could have entered the room.',
-    deed:['press:record','press:publisher','logic:hands','loop:witness','library:editor','school:graduate'],
+    deed:['press:record','press:publisher','logic:hands','loop:witness','library:editor','school:graduate','library:reportplay'],
     objects:['pressDie','pressType','scPin','libFolio','lpPunch'],
     title:'Clerk under the greater seal',
     before:'a registered act',evidence:[
@@ -39,7 +39,7 @@ export const courses={
       ['ink','Read the master copy at low water','The last two witnesses signed with the same hook on the final letter. In the outer margin the stamp of a ferry house still shows salt.'],
       ['free','Question the porters on the stairs','The porters tell you who brought the desks up on the day of the grant. They also remember carrying them down again before the witnesses arrived.']
     ],
-    precedent:'A press record, the hands of the Short Line, an inquiry at Little Sunday, a library editorship or a school diploma.',
+    precedent:'A press record, the hands of the Short Line, an inquiry at Little Sunday, a library editorship, a school diploma or the West Bank report on The Second Face.',
     travel:['market','free','court','ink','spire','vine'],craft:['ink','cloth'],tag:'book'
   },
   ward:{
@@ -50,7 +50,7 @@ export const courses={
     citation:'“If somebody says a place is empty, ask who looked under the stairs.”',
     start:'The ward shelters three households. One stove, one pair of attendants and four watches until the supply boat comes. Keep every household warm enough to remain.',
     degree:'Maret folds the sheet into a square and puts it inside her cuff. The next attendant to relieve her must return it in person.',
-    deed:['kin:families','kin:home0','inn:feast','library:nursery','logic:breakfast','core:home'],
+    deed:['kin:families','kin:home0','inn:feast','library:nursery','logic:breakfast','core:home','library:reportwell'],
     objects:['kinWheel','kinClasp','kinTable','innCup','innCordial'],
     title:'Fellow of the night wards',
     before:'the household record',evidence:[
@@ -59,7 +59,7 @@ export const courses={
       ['orchard','Ask the carers for their old tallies','They bring you the halves in a wooden tray. You can still pair the cuts over a gap of twenty years.'],
       ['still','Attend a winter distribution','Six doors down the bank a man asks for two coats. He explains that the first is for lying on and the second ought to be long enough to come over his head.']
     ],
-    precedent:'Household care in the Yearwood, a feast at the inn, a nursery, a breakfast runner or bringing Rue home.',
+    precedent:'Household care in the Yearwood, a feast at the inn, a nursery, a breakfast runner, bringing Rue home or the West Bank report on the Hare Penny.',
     travel:['green','inn','still','orchard','woods','vine'],craft:['cloth','herb'],tag:'cloth'
   },
   tide:{
@@ -70,7 +70,7 @@ export const courses={
     citation:'“There are thirteen locks in the valley. There were fourteen captains’ families on the pension. I was the extra one.”',
     start:'Reconstruct the water account on a slate. The lock keeper had seven watches to supply the lower ward and the mills before the river rose. Water in the head pond above six measures spills into the houses.',
     degree:'The pilot signs with a flat thumbprint dyed blue. His daughter takes the holding tank out the back and tips the whole river on the cabbages.',
-    deed:['fen:run','fen:compact','deep:river','reef:city','reef:seal','tide:cross','sail:captain'],
+    deed:['fen:run','fen:compact','deep:river','reef:city','reef:seal','tide:cross','sail:captain','library:reportbowl'],
     objects:['fenBoat','fenPearl','reefLamp','deepShell','deepPearl'],
     title:'Licensed gauger of the Orr',
     before:'a pilot’s service',evidence:[
@@ -79,7 +79,7 @@ export const courses={
       ['under','Follow the old bore','Cam marked the foot of each support with a knife. From the beach the cuts look level. Your counterweight shows a fall of half a hand in every yard.'],
       ['jade','Visit the sea wall cottages','The water reached the top hinge of every door. In the inland cottage the bolt was shot from outside.']
     ],
-    precedent:'A fen passage, restored Orr, inhabited reef or a pilot’s relic.',
+    precedent:'A fen passage, restored Orr, inhabited reef, a pilot’s relic or the West Bank report on the returning wedding bowl.',
     travel:['quay','fen','coast','rim','jade','under'],craft:['fish','salt'],tag:'water'
   },
   assay:{
@@ -90,7 +90,7 @@ export const courses={
     citation:'“The sample kept in the safe came from the third pour. The numbers written under it always belonged to the first.”',
     start:'The old assay keeps no temperature figures. Judge the fire by the colour scale. The court needs a coupon at strength 6 or better with all its slag out. The tongs last eight moves.',
     degree:'The coupon breaks under the ninth blow. Hale puts one half in a cloth envelope for the court and gives you the other for the families.',
-    deed:['logic:works','logic:designer','vault:union','vault:piece0','fire:master','deep:mill'],
+    deed:['logic:works','logic:designer','vault:union','vault:piece0','fire:master','deep:mill','library:reportdog'],
     objects:['lgDial','lgHeart','lgReed','vaultArt0','vaultArt1'],
     title:'Sworn tester of fire iron',
     before:'a foundry record',evidence:[
@@ -99,7 +99,7 @@ export const courses={
       ['red','Trace the fire pans','Candles stand upright in the slag. The smiths show you how to tell the age of a pan by the colour at the base of a wick.'],
       ['bone','Examine a shipment of lime','The crate has broken across the tenth rib. There is still a strip of greased paper under the lid with the maker’s thumbprint in red ochre.']
     ],
-    precedent:'Three orders or all certificates on the Short Line, a union in Smallbeer, a mill under Copper Delve or a piece of factory work.',
+    precedent:'Three orders or all certificates on the Short Line, a union in Smallbeer, a mill under Copper Delve, factory work or the West Bank report on the copper roll.',
     travel:['mine','brass','red','bone','ruin','pass'],craft:['iron','ore'],tag:'metal'
   },
   star:{
@@ -110,7 +110,7 @@ export const courses={
     citation:'“The week the roads came back they changed the days of the month. Our calendar man took it upon himself to write a new column all the way down the page.”',
     start:'The old clock shows the flood on the same date as a total eclipse. Set the three rings from the lighthouse readings. Each has eight divisions. Movement carries the adjacent rings with it.',
     degree:'Ilse enters a thin vertical stroke beside the name of the second girl and gives her the rest of the page to herself.',
-    deed:['loop:tomorrow','loop:mercy','words:graduate','words:flight','school:graduate','after:raised'],
+    deed:['loop:tomorrow','loop:mercy','words:graduate','words:flight','school:graduate','after:raised','library:reportnest'],
     objects:['lpPunch','wdQuill','afterMinute','afterLung','scPin'],
     title:'Reckoner of intercalary days',
     before:'a work of reckoning',evidence:[
@@ -119,7 +119,7 @@ export const courses={
       ['veil','Watch the river through a pinhole','Every time the curtain opens the reflection of the sun has moved half a hand. The shadow of your awning has stayed fixed.'],
       ['frost','Read the lamp from the lower ledge','Behind the tower you can see, very faintly, the shadow of a second tower. Your tally begins when its light cuts out.']
     ],
-    precedent:'A station saved or evacuated, a graduation at either school, a flying village or a reckoning relic.',
+    precedent:'A station saved or evacuated, a graduation at either school, a flying village, a reckoning relic or the West Bank report on the Blue Stair eggs.',
     travel:['clock','sky','veil','frost','sun','high'],craft:['ink','oil'],tag:'glass'
   }
 }

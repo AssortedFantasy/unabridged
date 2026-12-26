@@ -21,6 +21,18 @@ export function stairs(c,add){
     if(f.ch>0&&!f.boarder&&!f.noRoom)doIt('let','Take in a second paying guest','Tib from the bleach field comes in with her wash bag and a folded newspaper. She has been sleeping with two other women in a little room over the carter’s. “I get the bed by the door,” she says. “I walk.”',{repeat:true,hours:1,hint:'Save two rent each sample week. You’ll lose the use of the room for paid sewing work. End the arrangement here.'},()=>{f.boarder=true})
     if(f.boarder)doIt('unlet','Help Tib move across the lane','She has the whole room measured up in a piece of thread before you have got the mattress off the bed. “I’m not walking in my sleep any more,” she says. “At least that I know of.”',{repeat:true,hours:2,hint:'Restore the back room. The two pennies of rent relief end.'},()=>{delete f.boarder})
   }
+  if(f.finished&&f.lodging!=='room'){
+    const invited=f.lodging==='friend'||f.doorKey
+    doIt('settle','Bring your things to Penny Stairs',()=>(
+      invited?'You start to ask Mara about the rent. She puts a finger to her lips. “Let me hear.” Upstairs, the unmistakable scrape of a heavy chest being dragged out of the way of a bed. “I thought so. He heard you coming.”':
+      'You put down four pennies. Mara sets them out in a square. “One for each leg. Don’t say anything about the short one.” You find the fourth penny again that night, wedged under the foot of the bed.'
+    )+'\n\nThere is a key in the lock. Tod shows you which way you have to lift the door.',{
+      cost:invited?{}:{coin:4},hours:2,hint:'Keep the room under the eaves. Sleep there for full health and a hot roll once a day.'+(invited?'':' Free after you put your mark on the door.')
+    },()=>{
+      f.lodging='room';c.mark('lodger','A key to the house at Penny Stairs')
+      remember(c,'Tod made room for the bed.')
+    })
+  }
   if(f.ch>=1&&!f.finished){
     if(!f.lodging) {
       doIt('lodge','Move into the room under the eaves','Mara looks up from the table. “A lodger’s a lodger. You’ll have your own key. If one of them goes through your things you’re to tell me straight away.” The small boy has the courage to look you in the eye. “Where will you keep the key?”',{cost:{coin:4},hours:2,hint:'Add four to the purse. A permanent room and a place for travelling friends. No further rent.'},()=>{

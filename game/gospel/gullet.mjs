@@ -117,7 +117,8 @@ function ways(c,add){
   const f=c.f,t=f.trip,s=splash(t)
   function move(id,label,p,desc,fn){
     if(p===t.p&&id!=='cling'||p<=0&&t.p===0)return
-    add(id,label+' → '+(p<=0?'Lip':p>=8?'Fall':p),{hours:0,group:'Row',hint:hint(t,p)},()=>{
+    const landing=p<=0?'Lip':p>=8?'Fall':p+(struck(t,p)?' · tooth −2':'')+(safe(t,p)?'':' · lost')
+    add(id,label+' → '+landing,{hours:0,group:'Row',hint:hint(t,p)},()=>{
       if(fn)fn()
       row(c,p,desc)
     })
@@ -140,7 +141,8 @@ function landings(c,add){
   function take(k,label,cond,how,hint,story,fn){
     if(!reach(berths[k])||absent(f,k))return
     const full=usedSeats(t)>=vessels[t.boat].seats&&k!=='pin'
-    add('take'+k,label,{hours:0,group,disabled:full?'All seats taken. Return to the Lip or set someone down.':cond?'':how,hint},()=>{
+    const canLand=t.cargo.some(id=>id!=='pin'&&reach(berths[id]))
+    add('take'+k,label,{hours:0,group,disabled:full?(canLand?'All seats taken. Set someone down or return to the Lip.':'All seats taken. Return to the Lip or take a passenger back to their landing.'):cond?'':how,hint},()=>{
       t.cargo.push(k)
       if(fn)fn()
       c.log(story)
@@ -174,6 +176,8 @@ function landings(c,add){
     })
     if(t.cargo.includes('hare')&&!t.asked)add('look','Lift Hare to the fanlight',{hours:0,group,hint:'Give him a look at the other side.'},()=>{
       t.asked=true;c.log('“Ma? Ma, what are you doing in there?”\n\nYou nearly drop him. He comes down hand over hand. “It’s our kitchen,” he says. “Before. She’s got the green mug.”')
+      if(t.cargo.includes('cat'))c.log('He puts his ear to the panel. A faint, threatening rumble. The cat in the boat puts up its back. “Oh,” he says. “You’re already in there.”')
+      if(t.cargo.includes('let'))c.log('Letty stands up. “What am I wearing?” The boy looks again. “Blue.” She sits back down. “Thank God. I thought I’d got married in it.”')
     })
   }
   for(const k of t.cargo)if(reach(berths[k])&&k!=='pin')add('leave'+k,'Set down '+names[k],{hours:0,group:'Aboard',hint:'Free a seat here. No refund for food.'},()=>{

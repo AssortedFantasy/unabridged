@@ -1,7 +1,7 @@
 // Calls at public places exist only while escorting the honeymooners.
 // letter reads trip + ribbon for the Sunday post. That adventure owns
 // replySummer, sundayAlbum and sundayTrip. Deeds are optional in both directions.
-export const tourInit=()=>({trip:false,album:[],page:'',festival:'',lastParty:0})
+export const tourInit=()=>({trip:false,album:[],spare:false,festival:''})
 const stops={
   rim:['Rimhaven','Climb a ship’s wheel',
     'Lolo pours herself over the rim. As the ship rolls forward, she gathers a little wreath of buttercups. “Look at me, Nip. I’m going to be a cart.”',
@@ -48,10 +48,16 @@ const stops={
     'Take a turn at the counter',
     'Nip licks envelopes until he has stuck himself inside one. You have to steam him out again. There is an excellent wet impression of his profile on the flap.']
 }
-const count=f=>f.album.length
+// A second flask lets the quiet partner take a turn even after the last stop.
+// The album and party still require distinct places.
+const count=f=>new Set(f.album.map(a=>a[0])).size
+const turns=(f,at)=>[1,3].filter(i=>!f.album.some(([place,lead])=>place===at&&(!f.spare||lead===i)))
 const voice=(f,p)=>f.album.filter(x=>x[1]===p).length
 const ready=f=>count(f)>=3&&voice(f,1)&&voice(f,3)
-const note=f=>count(f)+' outings · Lolo '+voice(f,1)+' · Nip '+voice(f,3)+'. '+(ready(f)?'Return to the hotel for their party.':'For the party make three stops and let each of them lead at least once.')
+const note=f=>count(f)+' '+(count(f)===1?'stop':'stops')+' · Lolo '+voice(f,1)+' · Nip '+voice(f,3)+'. '+
+  (f.festival?count(f)<6?'Visit six places for the album.':'Their party is over. The album still takes pictures.':
+    ready(f)?f.trip?'Return to the hotel for their party.':'Collect the couple for their party.':
+      'For the party make three stops and let each of them lead at least once.'+(count(f)>=3&&!f.spare?' Pick up a second flask at the hotel to revisit old stops.':''))
 export function tourNote(c){
   const f=c.f
   return f.trip?' Honeymoon · '+note(f):f.festival?' The honeymooners live in '+(f.festival==='boat'?'a travelling room.':'the copying pool.'):' The honeymooners want a day out.'
@@ -62,10 +68,14 @@ export function deskTour(c,add) {
   if(!f.trip)add('bottle',count(f)?'Take the honeymooners out again':'Bottle the honeymooners',{group:'Lolo and Nip',hours:0,hint:'Take them to Rimhaven, the Jade Estuary, Shingle Bay and beyond. No clock.'},()=>{
     f.trip=true
     c.mark('together','Took the honeymooners on the road')
-    c.log('“One flask will be quite sufficient,” says Lolo. Nip comes to the neck and whispers, “Would you bring a second? In case one of us wants a little time alone.”')
+    c.log(f.spare?'“My side of the bag,” says Nip. “Your side of the bag.” They spend a happy minute getting the corks mixed up.':'“One flask will be quite sufficient,” says Lolo. Nip comes to the neck and whispers, “Would you bring a second? In case one of us wants a little time alone.”')
     c.log('Look for their outings along the road. '+note(f))
   })
   else{
+    if(!f.spare)add('spare','Find a second flask for Nip',{group:'Lolo and Nip',hours:0,hint:'Each can lead once at every stop, including old ones. Count each place just once for the party and album.'},()=>{
+      f.spare=true
+      c.log('The skate brings a little blue flask with a screw top. “I’ll be just next door,” says Nip, and disappears into it.\n\nLolo comes to the lip of her flask. “I was going to ask you to get me one of those.” She takes a deep breath and spreads out to fill every inch of the glass.')
+    })
     if(!f.festival&&ready(f))for(const k of ['boat','pool'])add('party'+k,k==='boat'?'Launch the travelling room':'Open a copying pool',{group:'A homecoming',hint:k==='boat'?'Build a home afloat. Keep a travelling kitchen for the road.':'Give them their own surf school. Unlock a backwards tilt lesson.'},()=>{
       f.festival=k;f.trip=false
       const [last,p]=f.album.at(-1)
@@ -87,16 +97,17 @@ export function deskTour(c,add) {
   if(count(f))add('album','Read the honeymoon album',{group:'Lolo and Nip',hours:0,hint:note(f)},()=>{
     c.log(f.album.map(([at,p])=>stops[at][0]+' · '+stops[at][p]).join('\n'))
     for(const [at,p] of f.album.slice(-2))c.log(stops[at][p+1])
-    c.log('More outings · '+Object.keys(stops).filter(i=>c.state.seen[i]&&!f.album.some(a=>a[0]===i)).map(i=>stops[i][0]).join(', ')+'\nLook also in Hartwood, the Red Cantons, Twelve Towers and the Lettered Coast.')
+    const more=Object.keys(stops).filter(i=>turns(f,i).length)
+    c.log(more.length?'More outings · '+more.map(i=>stops[i][0]).join(', '):f.spare?'Two pictures on every page. Lolo and Nip would like to start showing them to you again from the beginning.':'There’s a picture on every page. With a second flask you can take another at each stop.')
   })
 }
 export function outing(c,add){
   const f=c.f,at=c.at
-  if(!f.trip||!Object.hasOwn(stops,at)||f.album.some(pair=>pair[0]===at))return
-  for(const i of [1,3])add('turn'+i,(i===1?'Lolo':'Nip')+' · '+stops[at][i],{group:'The honeymoon',hint:'One outing per place. '+note(f)},()=>{
+  if(!f.trip||!Object.hasOwn(stops,at))return
+  for(const i of turns(f,at))add('turn'+i,(i===1?'Lolo':'Nip')+' · '+stops[at][i],{group:'The honeymoon',hint:(f.spare?'One turn each per place. ':'One outing per place. ')+note(f)},()=>{
     f.album.push([at,i])
     c.log(stops[at][i+1])
-    if(f.album.length===6){
+    if(count(f)===6&&!c.done('seaside:voyage')){
       c.mark('voyage','Took the salt couple to six places')
       c.give('seasideAlbum')
       c.log('Six pictures, each with a little wet handprint on the back. The book makes a sound like a breaking wave when you close it.')

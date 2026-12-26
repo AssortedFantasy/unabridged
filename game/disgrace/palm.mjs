@@ -111,7 +111,7 @@ export function exchanges(c,add){
       c.log('You both turn your heads to look at a noise. There is no noise.')
     },{hours:0})
   }
-  if((role==='palm'||clerk(c))&&trophies(c).some(x=>x!==k))menu(c,add,'plant','Plant a stolen article','Swap a trophy for the prize here. Earn more on returning to the original owner.','The exchange')
+  if((role==='palm'||clerk(c))&&trophies(c).some(x=>x!==k))menu(c,add,'plant','Plant a stolen article',(f.taken[k]?'Hide a trophy here.':'Swap a trophy for the prize here.')+' Collect from the original owner.','The exchange')
   const x=f.swaps.find(y=>y.from===k&&!y.done&&!y.cleared)
   if(x){
     action('admit','Tell '+owner(k)+' where you hid it','Give up the reward. Clear the other person before anyone is accused.',()=>{

@@ -27,7 +27,9 @@ Meet the people outside and trace the paper trail before taking the floor. Four 
 - Face a delegation to spend 1 voice for an extra point on the next answer. Guile 3 lets you spend 1 to cancel negative reactions. Save 1 to read the last minute for 2 support in the weakest row. Lore 4 or Focus 2 makes that free.
 - Cite one job you’ve actually done since joining. You can earn first-hand knowledge by rigging the ferry, baking on the Green, translating a notice or filing accounts. Heart 4 extends the benefit to the other delegations.
 - Covering a witness’s name gives 1 everywhere. Using the original gives 2, exposes the witness to reprisals and costs local standing. You can help that person later at the meeting place.
-- One public promise per meeting gives 3 now. Each kind can only be offered once. The journal records the deadline and qualifying work. Finish by the stated hour. A broken promise costs 2 standing and stays on the record.
+- One public promise per meeting gives 3 now. Each kind can only be offered once. The journal records the deadline and qualifying work. Finish by the stated hour. A broken promise costs 2 standing and stays on the record. If the vote is still open, you also lose the 3 support.
+
+To sway a close vote, leave the meeting without adjourning and do the work you just promised. The local shift, meal delivery, translation and accounts desk stay open for their respective pledges. Return with the receipt. After the fourth reply you can move 1 point from the delegation you helped to one still short of signing. Watch the count. Lending a point can cost a signature.
 
 You can still produce evidence or make a pledge after the fourth reply. Adjourning lets you start over. It preserves public promises and any damage done to witnesses. Travel is always possible.
 

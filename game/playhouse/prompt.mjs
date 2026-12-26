@@ -18,7 +18,7 @@ export function waterScene(c){
   const p=pages[f.page],{pos,said}=recall(p,f.water)
   const board=waters.map((r,i)=>r+' · '+pos.flatMap((z,j)=>z===i?[cast[j]||p.thing]:[]).join(', ')).join(' / ')
   const tip=f.verb<0?'Pick a speaker, then a target. Each speaker gets one line. Arrows run from Mud up to Air.':subject(f.verb)+' '+verbs[f.verb][0]+' … '+verbs[f.verb][1]
-  return [p.title+' · '+said.length+' lines so far. '+tip,
+  return [p.title+' · '+said.length+(said.length===1?' line':' lines')+' so far. '+tip,
     board,'Page · '+limits(p,pos,p.need),'Margin · '+limits(p,pos,p.extra),
     fits(pos,p.need)?'You can read the page now or try for the margin too.':said.length?'Spoken · '+said.map(i=>cast[i]||'Nella').join(', '):stories[f.page].line].join('\n\n')
 }

@@ -85,6 +85,8 @@ Take a ribbon from [Sugar Sand](seaside.md). Each outing gives you a fresh copy 
 
 ### Excursions for two
 
+Each pair takes one excursion together. The coach lists passengers who still have a possible companion and where to pick them up. If every available pair has ridden, post a picture to another household and wait for their reply.
+
 After two Sunday replies, visit the homes of two people who sent replies on one outing. **Pick up** each and give them the window seats at Desk or one of Orla’s dinner stops. The second person must board on the listed quarter unless Don is first aboard or the two are already pen friends. The first passenger can help you along the road. Mere and Neri give three more bells. Sal, Leva and Han have different one-bell shortcuts.
 
 Each pair travels once. You get four stamps, seven if you’ve introduced them by post. Their pictures also go to Sugar Sand for a surf exhibition. Giving all fifteen pairs a day out earns a private paper coach. If a long journey takes too many bells, assign a runner or two first, build a crossing or use a ribbon to skip a slow link.

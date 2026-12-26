@@ -57,7 +57,7 @@ export function beasts(c,add){
     const [name,item,terrain,vice,log]=animals[z],egg=f.cargo.find(x=>x.kind===z)
     if(!egg){
       if(!salt)continue
-      actn('hatch'+z,'Hatch a '+name.toLowerCase(),terrain+'. Likes '+vice+'. One per kind. Costs one '+c.item(item).name+'.',()=>{
+      actn('hatch'+z,(z==='school'?'Hatch an ':'Hatch a ')+name.toLowerCase(),terrain+'. Likes '+vice+'. One per kind. Costs one '+c.item(item).name+'.',()=>{
         f.cargo.push({kind:z,size:1,trail:[k]})
         c.log('The end of the feeding spoon goes in red and comes out white. Something has taken even the paint. '+name+' · size 1.')
       },{cost:{[item]:1},disabled:f.cargo.length>=capacity(c)?'Your coat is full. Haul adds space.':''})

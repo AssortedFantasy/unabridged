@@ -42,7 +42,7 @@ After Tod hears about his father and before the anniversary, you can tell him ab
 
 You can ask for one-time help from friends in [Hare’s End](hall.md), [The Fifth Bed](dream.md), the [Travelling Surgery](kin.md), [the guild](guild.md), the [taproom](inn.md), [the White Apron](feast.md) and several other adventures. Completing the vigil also opens a way to recognise Polly in the mirror and Bram at the dinner table.
 
-After the wake you can take the room under the eaves for four pennies added to the house purse. Sleep there for full health in five hours and a hot roll once a day. A visiting friend can earn rent from a night worker instead, then move in for free later. The room holds the family book and projects with Nell and Tod.
+After the wake you can take the room under the eaves for four pennies added to the house purse. Sleep there for full health in five hours and a hot roll once a day. A visiting friend can earn rent from a night worker instead, then move in for free later. The room holds the family book and projects with Nell and Tod. If the two years are already over, **Bring your things to Penny Stairs** outside for four pennies, or free if you chose the chair by the door or put your mark on the door.
 
 ## The lines at Penny Stairs
 
@@ -92,4 +92,4 @@ Visit the old racing club at Brackenford Green to get the path built. Moving the
 
 ### After the two years
 
-Bring bread for supper or earn a loaf in the kitchen. Keeping the table allows a daily meal for full health and two rolls. A bed for travellers instead earns four pennies and restores 10 health once a day. After the first supper and two more meals or overnight guests, put your mark on the door. Open the last letter, call at Orr Ferry and return to Mara for the final morning.
+Bring bread for supper or earn a loaf in the kitchen. Keeping the table allows a daily meal for full health and two rolls. **More ingredients** cycles through your food five items at a time. A bed for travellers instead earns four pennies and restores 10 health once a day. After the first supper and two more meals or overnight guests, put your mark on the door. Open the last letter, call at Orr Ferry and return to Mara for the final morning.

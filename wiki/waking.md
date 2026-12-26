@@ -10,7 +10,8 @@ Hold all the requested lines at once. **Let the impulse through** completes the 
 
 - The face swaps east and west in a duet. Each side has its own brakes. A move blocked on one side can still work on the other.
 - Write up to 24 moves using the initials printed on the actions, separated by spaces. For the hand or a duet, use T for Take, H for Hide, G for Give and B for Bite. For the face alone use F for Find, N for Name, K for Keep and S for Spit out. Follow each with N, E, S or W.
-- Undo up to 48 moves. Ask for a hint at any time. Hints assume full slides. Rest and travel have no effect on a paused position. Starting a different memory replaces it.
+- Undo up to 48 moves. Hints look for a way forward under your slide rules first. If the knight suggests full slides, switch back under **Change slide rules**. He may also remember an earlier position to return to. The archive keeps the lines that uncovered an undertone even if you replay for a shorter solution.
+- Rest and travel have no effect on a paused position. Starting a different memory replaces it.
 
 ## Connections
 

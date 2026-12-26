@@ -59,7 +59,7 @@ function open(c,add){
 export default {
   id:'study',title:'The Western College',
   guide:{at:'court',text:'Visit the Western College to take up a discipline, trace the western returns and inscribe powers on your equipment.'},
-  items,places,tests,modify,needs:['words','loop','logic'],
+  items,places,tests,modify,needs:['words','loop','logic','library'],
   init:()=>({
     joined:false,page:'',k:'',degrees:{},records:{},verdicts:{},work:{},sampleDay:{},major:'',minor:'',
     glyphs:[],vows:[],grace:{},moulds:{},shape:null,

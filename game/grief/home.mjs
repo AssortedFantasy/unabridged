@@ -125,7 +125,10 @@ export function after(c,add){
   }
   const month=season(c),dish=courses.find(([s])=>s===month)[1]
   if(f.table==='kitchen'&&f.lastGuest!==c.day) {
-    const choices=first(c,['food','grain','fish','vegetable','fruit','honey','meat']).slice(0,5)
+    const food=first(c,['food','grain','fish','vegetable','fruit','honey','meat'])
+    const pages=Math.max(1,Math.ceil(food.length/5)), page=(f.shelf||0)%pages
+    const choices=food.slice(page*5,page*5+5)
+    if(pages>1)eat('pantry','More ingredients','Nell brings over the stool so you can reach the next shelf.',{repeat:true,hint:'Shelf '+(page+1)+' of '+pages+'.'},()=>{f.shelf=(page+1)%pages})
     for(const k of choices)eat('meal'+k,'Cook together · '+c.item(k).name,()=>scenes[f.countMeals%scenes.length]+' To finish there is '+dish+'.',{repeat:true,cost:{[k]:1},hours:2,hint:'One family meal a day. Full recovery and two hot rolls.'},()=>{
       f.lastGuest=c.day;f.countMeals++;c.give('grRoll',2);c.heal(c.maxHp)
     })
@@ -133,7 +136,7 @@ export function after(c,add){
   }
   if(f.table==='bed'&&f.lastGuest!==c.day){
     eat('bedroom','Find a bed for a traveller',()=>[
-      'There is a troupe of players in town and one of them has got left at the wrong inn after her first show. She brings the head of a big white horse with her and leaves it on the chair by the door. In the morning everybody in the street has heard about it.',
+      'There is a troupe of players in town and one of them has got left at the wrong inn after her first show. She brings the head of a big white horse with her and leaves it on the chair by the door. '+(c.done('bonfire:awake')?'You give it the call you learned at Sedge. “ONE!”\n\n“HORSE!” says a small voice from under the chair. For a moment you nearly die of fright. Then you see the toes of Tod’s boots.':'In the morning everybody in the street has heard about it.'),
       'A man from up river and his little girl, looking for the boat her mother works on. You make up a bed on the landing for him. In the morning he is still in his shirt with a jump rope in his hand, turning the rope for one child after another.',
       'At midnight you hear the cot creak and come out of your room in time to catch your guest lighting a pipe. “I should have thought you’d forgotten,” he says apologetically when you bring him his boots. He is outside in the rain most of the night.'
     ][f.countMeals%3],{hours:4,hint:'Once a day. Take four pennies and recover 10 health.',repeat:true},()=>{

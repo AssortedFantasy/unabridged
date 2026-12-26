@@ -8,7 +8,7 @@ Each letter has three questions and eight candidate texts. The first reading tak
 
 To browse related texts, follow the shelf mark beneath an open book. Opening a book on a shelf switches your active letter to the case it belongs to. Setting a letter aside removes the journal reminder and keeps your notes.
 
-One question per case can also be settled with field notes. Check the journal for a place, keep the letter active and travel there. Taking notes costs two hours, or none with the relevant experience. If there’s no field action, check whether you already filled that line in the notebook.
+One question per case can also be settled with field notes. Check the letter for a place, keep it active and travel there. Taking notes costs two hours, or none with the relevant experience. If you cited a book first, you can still collect the field report for college credit, even after publication. The original citation and the edition stand. Reopen the letter at the library to review your report.
 
 Once you have three answers, return to that letter. Printing takes two hours, pays five coin and commits you to one edition for that case. Delivery takes another twelve hours while you go about your business. Follow the news back to the correspondent’s town.
 
@@ -16,7 +16,9 @@ Before committing, you may **Hear a private offer**. Listening is free. Selling 
 
 ## Connections
 
-The stairs to [the reading rooms](archive.md) lead to another sixty works, a bindery and three language courses. Certified interpreters can translate existing field reports here when the relevant proof is still missing. Bank speech covers the Hare Penny and the household. The prop knock covers pensions and the Blue Stair. Outer Sound covers the lighthouse and the play. Translating takes an hour, or no time with Lore 5.
+The stairs to [the reading rooms](archive.md) lead to another sixty works, a bindery and three language courses. Certified interpreters can translate a field report here instead of making the trip. Bank speech covers the Hare Penny and the household. The prop knock covers pensions and the Blue Stair. Outer Sound covers the lighthouse and the play. Translating takes an hour, or no time with Lore 5.
+
+The [Western College](study.md) accepts a field report you collect or translate as one source towards a related licence. The letter names the discipline. You can earn credit before enrolling.
 
 Field experience can save a journey’s worth of time at the desk. Relevant accomplishments include finding Rue in [Hartwood](core.md), walking the hanging stair [at sea](sail.md), surveying the drowned railway or witnessing [Tern’s divorce](deep.md), returning Liska’s face in [Brackenford](heist.md) and completing the [King’s Survey](atlas.md). All six letters can also be answered without leaving the building.
 
@@ -39,7 +41,9 @@ Printing all six earns a gem. Reading all 48 books earns three horns of ink. The
 
 ### Exclusive rights
 
-After a sale, wait twelve hours for delivery as usual. The job pays once per day. The last column shows which past or current trade adds ten coin to the advance and shortens later work to one hour. A press baron qualifies in every case. A publisher who has printed a deliberate libel or sold a banned writer’s name gets five extra coin per job.
+You receive the advance at once. Twelve hours later the buyer takes control, the local job opens and the affected readers at the long table hear the news. They can object to a reading you arranged in the meantime.
+
+The job pays once per day. The last column shows which past or current trade adds ten coin to the advance and shortens work to one hour. Changing trades can change the hours on later shifts. A press baron qualifies in every case. A publisher who has printed a deliberate libel or sold a banned writer’s name gets five extra coin per job.
 
 | Exclusive right | Advance | Daily fee | Advantage |
 | --- | --- | --- | --- |

@@ -22,7 +22,7 @@ const callhome={
   feet:'He asks you to describe the shape of his footprint again.',
   time:'All the way home he makes the little shut sound of the carriage doors.'
 }
-const closed=(f,p)=>f.lost.includes(p)&&!f.amends.includes(p)
+const closed=(f,p)=>f.lost.includes(p)
 const free=f=>['free','owner'].includes(f.sentence)||f.release
 const proof=f=>f.end==='witness'||f.end==='own'||f.proof>=(f.told==='truth'?1:2)||f.affidavit
 const party=f=>f.end==='let'?'the funeral':'the supper'
@@ -40,10 +40,11 @@ export function journey(c,add){
   if(k==='court'&&f.case&&!f.finding){
     const win=f.case==='proof'
     add('hearing',win?'Read out the finding against the borough':'Enter Nell’s petition in the public book',{group:'The Pike hearing',hours:2,
-      hint:win?'End the use of live minutes. Damages of 14 coin.':'Let Nell go home. Obtain the right to inspect other sentences.'},()=>{
+      hint:win?'End the use of live minutes. '+damages(f):'Let Nell go home. Obtain the right to inspect other sentences.'},()=>{
         f.finding=true
         if(win){
-          c.give('coin',14)
+          if(!f.testified)c.give('coin',14)
+          else c.log('The clerk reads your name among the defendants. You have to go round and stand on the other side for a bit. Fourteen coin to the people who had to listen. A woman comes forward in slippers to get the first two.')
           c.log('An old gentleman on the bench calls to his footman to bring him the law of batteries. He hears his mother’s voice in the snap of the book being opened. “Very well,” he says. “We’ll give them all a rest.”')
           pay(c,'ban','Ended the use of live minutes in the Ninth Borough','lore')
         }else{
@@ -58,7 +59,9 @@ export function journey(c,add){
     const t=jobs[k]
     for(const [i,[label,log]] of t.slice(1).entries()){
       add('answerjob'+i,label,{group:'Ames’s private wire',hint:i?'Collect 8 coin and a copy of the call.':'Keep the confidence. Earn 3 coin and a favour.'},()=>{
-        c.log(log);c.give('coin',i?8:3);f.sent=k;f.clients[k]=i?'copy':'safe'
+        c.log(log);c.give('coin',i?8:3)
+        if(i)c.give('confessionBootleg')
+        f.sent=k;f.clients[k]=i?'copy':'safe'
       })
     }
   }
@@ -128,12 +131,13 @@ function walk(c,add){
     })
   }
 }
+const damages=f=>f.testified?'The prisoners take the 14 coin in damages.':'Collect 14 coin in damages.'
 function inquiry(c,add){
   const f=c.f
   if(f.case)return
   const court='File at the Last Court. The bench will take one case.'
   const available=proof(f)||c.done('disgrace:clean')||c.state.bag.gaolPaper
-  add('caseproof','Prosecute the borough',{group:'Last Court',hours:0,hint:'Forbid the punishment and collect 14 coin in damages. '+court,
+  add('caseproof','Prosecute the borough',{group:'Last Court',hours:0,hint:'Forbid the punishment. '+damages(f)+' '+court,
     disabled:available?'':'Need '+(f.told==='truth'?'one visit':'two visits')+' with evidence, a living witness at the exchange, a signed affidavit, a Visitor’s duplicate or the rogues’ retraction.'},()=>{
     f.case='proof'; c.log('A writ against the city entire. The clerk gives you a second copy, just in case the city eats the first.')
   })
@@ -153,12 +157,20 @@ const talk={
 function supper(c,add){
   const f=c.f
   for(const [p,[name,line,result]] of Object.entries(talk)){
-    if(f.amends.includes(p))continue
+    if(f.amends.includes(p)){
+      // A player can return to an unheard confidence after dinner.
+      if(closed(f,p))add('repair'+p,'Go back and apologise to '+name,{group:'After supper',hours:3,hint:'Make amends for playing a private record after the meal.'},()=>{
+        f.leave.push(p);f.lost=f.lost.filter(k=>k!==p)
+        c.log('“You see, I thought you’d be careful with me. After we’d eaten together.” You sit on the back stairs and go through the list of everybody who heard. You agree to come back and do it again with them.')
+      })
+      continue
+    }
     const needs=closed(f,p),heard=({nell:'n',em:'m',sid:'s'})[f.friend]===p
     add('table'+p,'Sit beside '+name,{group:'After the hearing',hours:needs?3:1,hint:needs?'A long conversation to make amends. '+line:line},()=>{
       f.amends.push(p)
       if(needs){f.leave.push(p);f.lost=f.lost.filter(k=>k!==p)}
-      c.log((heard?'“I keep thinking about that minute.” ':'')+result); c.xp('heart',1)
+      const echo={n:'“They’ve drawn the scar on a picture of me. Wrong knee.”',m:'“I did rather enjoy having the last word. I didn’t know you could sell it.”',s:'“A man at the stage door wants to buy our knocker. I said he’d have to speak to the thief.”'}
+      c.log((heard?(f.onAir?echo[p]:'“I keep thinking about that minute.”')+' ':'')+result); c.xp('heart',1)
       if(p==='m')c.give('cloth',2)
       if(p==='s')c.give('ink')
     })
@@ -192,8 +204,8 @@ export function roof(c,add){
   else supper(c,add)
   if(f.end==='walk')walk(c,add)
   if(f.end==='own')wire(c,add)
-  if(f.end==='witness'&&!f.affidavit){
-    add('depose','Dictate a sworn correction',{group:'Witness box',hint:'Secure the right to reply for all future prisoners. Keep a pair of keys to the works.'},()=>{
+  if(f.end==='witness'&&!c.done('confession:correction')){
+    add('depose','Dictate a sworn correction',{group:'Witness box',hint:'Secure the right to reply for all future prisoners. Keep the good cuff.'},()=>{
       c.log('The little hand writes very carefully. “She had no means of knowing if I’d said it. Just put that. Take the thing about what a nice girl she was out of it.”')
       f.affidavit=true;c.give('confessionCuff');pay(c,'correction','Made room for a reply','lore')
     })
@@ -205,6 +217,18 @@ export function roof(c,add){
       hint:'Recover '+f.leaks+' recording'+(f.leaks>1?'s':'')+' from the theatre. A rogues’ choir can call them in instantly.'},()=>{
         f.sold=true;c.give('confessionBootleg',f.leaks)
         c.log('Little brown wafers, wrapped in paper on which somebody’s printed a surprisingly good picture of you. You’re supposed to hold one under your tongue for a minute before bed.')
+      })
+  }
+  if(f.sold&&!f.case&&!f.testified){
+    const copies=Math.min(f.leaks,c.count('confessionBootleg')),missing=f.leaks-copies
+    add('testify','Put your own name on the charge sheet',{group:'Illegal matinees',hours:2+4*missing,
+      cost:{coin:8,...(copies?{confessionBootleg:copies}:{})},
+      hint:'Return Em’s money and surrender the theatre copies.'+(missing?' Work four hours to recall each missing copy.':'')+' Your statement proves the case against the borough. Any damages go to prisoners. Choose a case afterwards.'},()=>{
+        f.testified=true;f.affidavit=true
+        c.log('The clerk takes down your statement in his very best hand. “I was paid eight coin to leave the tap open. I could have shut it on the wheel. I knew.”\n\nYou ask him to read it back. He has left off the last two words.'+
+          (missing?'\n\nBy the time you’ve been round to every pawnbroker on the hill you recognise your voice through a closed door.':'')+
+          '\n\nNell comes up behind you with a pencil. “Here,” she says. “Put them in yourself.”')
+        pay(c,'testify','Named yourself as the operator who left the tap open')
       })
   }
   if(f.order==='hands'||f.rite==='voice'||f.silence)add('linen','Take the linen shift',{group:'Long Laundry',hours:4,hint:'Earn 6 coin and two lengths of cloth.'},()=>{
@@ -221,7 +245,8 @@ export function errands(f){
 }
 export function roofScene(c){
   const f=c.f
-  return ending[f.end]+'\n\n'+(free(f)?'Nell has a key to the street door. ':f.sentence==='life'?'A warder is keeping watch by the chimney. ':'Nell has to go back to work in the morning. ')+
+  const now=f.rite?'There is a little pear blossom on the table where the funeral silver stood.':f.end==='own'&&Object.keys(f.clients).length?'The flask on the desk asks you to hold.':f.end==='walk'&&f.places.length===6?'Ames has started telling people about the country. His account of your travels is a good deal longer than yours.':ending[f.end]
+  return now+'\n\n'+(free(f)?'Nell has a key to the street door. ':f.sentence==='life'?'A warder is keeping watch by the chimney. ':'Nell has to go back to work in the morning. ')+
     (f.finding&&f.case==='proof'?'The prison has stopped playing people to one another. ':'')+
     (f.leaks&&!f.sold?'A hawker outside the theatre is selling your conversations. ':'')+
     (f.end==='let'&&!f.rite?'Choose one last errand for '+party(f)+'. ':'')+

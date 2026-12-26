@@ -110,8 +110,9 @@ export function tableActions(c,add){
       reset(f);c.log('The clock strikes its single note. As before, some of them are pretending to have eaten already.')
     })
   }
-  if(!f.notes)add('notes','Ask Hare for a start',{hours:0,group:'The manuscript'},()=>{
+  add('notes',f.notes?'Read Hare’s notes again':'Ask Hare for a start',{hours:0,group:'The manuscript'},()=>{
     f.notes=true
+    if(t.history.length||t.dir===-1)c.log('Hare’s sketch shows the original plates, passing to the right.')
     c.log('“Start by passing from Ma, then Letty, then the fish. I’d try Letty again after that.”'+(f.witness?' He sketches something on a scrap of paper. “Or if you mean everybody to eat, try Letty, me, the fish, Ma, Letty, Ib. I saw it through the fanlight.”':''))
   })
 }

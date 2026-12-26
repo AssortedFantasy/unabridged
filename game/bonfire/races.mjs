@@ -27,7 +27,7 @@ export function judge(c){
     if(r.rest.length)c.log('They drop the tape. The children have to clear the crowd from the track for another attempt. You can run again straight away.')
     else {
       const first=!f.best[j]&&(j!==3||!c.done('bonfire:chalk'))
-      const record=first||r.n<f.best[j]
+      const record=!f.best[j]||r.n<f.best[j]
       c.log('Home in '+r.n+' figures.'+(record?' A new record.':' Record · '+f.best[j]+'.'))
       if(record)f.best[j]=r.n
       if(j===3&&first){

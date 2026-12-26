@@ -31,6 +31,10 @@ const music=score=>score.split(' ').flatMap(w=>/^[0-7/]+$/.test(w)?
   [...w].map(i=>i==='/'?'line':'note'+i):w.startsWith('+')?'newCard'+w.slice(1):w)
 const bill=music('castriver hallhem 1230 +0 hallbasin 110/033 +0 hallink 4201/14502 quiet hallriver 230/311304/10 quiet hallD 2102243/70234/0')
 export default [
+  {name:'The same parcel twice',steps:steps(road,'visitD getwax DRD underR route GGG move0a RRR move5a GGG move0a move1a parcel up leave tohall getwax DRD underR GGG move0a RRR move5a GGG move0a move1a parcel'),check:c=>c.count('dmHinge')===1},
+  {name:'A whole house by post',steps:steps(road,'visitD getwax DRD underR route GGG move0a RRR move5a GGG move0a move1a parcel dispatch up RRR break putwax'),check:c=>c.f.mould&&c.f.posted&&c.has('dmHinge')&&c.done('dream:tidy')},
+  {name:'The post still calls after Lin goes home',steps:steps(road,rack,'seal wake visitD tocot getmug DRD underR GGG move0a move0a parcel up RRR putmug'),check:c=>c.f.foam&&!c.done('dream:awake')},
+  {name:'Four empty beds',steps:steps(all,'@veil'),check:c=>c.at==='veil'&&c.done('dream:awake')},
   {name:'The needle and the missing door',steps:steps(road,'price needle',bill,'backstage visitD repriseD plan chalk towash draw tohall getwax jump RRR break putwax wake'),check:c=>c.has('dreamReed')&&c.done('dream:operaD')},
   {name:'A year inside a minute',steps:steps(road,'price needle',bill,
     music('castblind hallhem 010 +1 hallwool 42333 +0 hallnail 50235/25 +1 hallcells 0442/ hallcells 104/22234240 quiet hallT 31333561341/2553341'),

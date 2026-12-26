@@ -9,6 +9,7 @@
 
 // library:private (first assigned monopoly), dealer, strandings, matches,
 // doubt, laugh, blacksky. These replace the public outcome for that case.
+// Public and private outcomes are marked on delivery, twelve hours after sale.
 import {assignment,auction,hired} from './library/patrons.mjs'
 const shelves = ['Acts & judgements','Letters','Poetry & the stage','The working shelf',
   'Histories','Private papers','Tales told aloud','Scraps & fragments']
@@ -281,7 +282,7 @@ const count = o => Object.keys(o).length
 const proved = (f,id) => count(f.pins[id] || {}) === 3
 const edition = (f,id) => {
   const b=assignment(f,id)
-  if(b)return [b.mark,b.name,b.work+' · '+b.take+' coin per day before premiums.',b.view]
+  if(b)return [b.mark,b.name,b.work+' · '+b.take+' coin per day before premiums.',b.deal]
   return cases[id].versions.find(v=>v[0] === f.print[id])
 }
 const onLoan = c => ['inn','court','still'].includes(c.at) && c.has('libFolio')
@@ -293,16 +294,28 @@ const margin = 'The editor’s desk'
 const issue = 'Open questions'
 const black = 'The black folio'
 const fieldName = (c,id) => c.place(cases[id].at).name
-// Archive interpreters can ask past correspondents to verify the field page.
+// library:report<case> is prior work at the Western College. A report
+// collected after a book settles that line keeps the original citation.
 const interpreters={well:'bank',pear:'sea',dog:'pit',bowl:'bank',play:'sea',nest:'pit'}
+const credit={well:'Household physic',pear:'Land measure',dog:'The mineral art',bowl:'Hydraulics',play:'Diplomatic',nest:'The sidereal tables'}
+const reported=(c,id)=>c.done('library:report'+id)
+const reportHint=(c,id)=>(filed(c.f,id,cases[id].fact)?'Corroborate the citation for':'Supply proof for')+
+  ' “'+cases[id].questions[cases[id].fact]+'” and earn Western College credit in '+credit[id]+'.'
+function report(c,id,translated){
+  const j=cases[id]
+  c.mark('report'+id,(translated?'Translated':'Collected')+' field evidence for “'+j.title+'”')
+  if(!filed(c.f,id,j.fact))pin(c,id,j.fact,8)
+  c.log((translated?'Tib brings out the packet of accounts from local readers. You translate the witness’s words for the file.\n\n':'')+j.report+
+    '\n\nThe Western College accepts this report as prior work in '+credit[id]+'.')
+}
 function testimony(c,add,id){
-  const j=cases[id],f=c.f
-  if(filed(f,id,j.fact)||!c.done('archive:'+interpreters[id]))return
+  if(reported(c,id)){
+    add('report'+id,'Review the field report',{group:'Correspondence',hours:0,hint:'Western College · '+credit[id]},()=>c.log(cases[id].report))
+    return
+  }
+  if(!c.done('archive:'+interpreters[id]))return
   add('correspond'+id,'Translate a field report from '+fieldName(c,id),{group:'Correspondence',hours:c.rank('lore')>=5?0:1,
-    hint:'Your interpreter’s qualification can settle “'+j.questions[j.fact]+'” here. Lore 5 saves the hour.'},()=>{
-    pin(c,id,j.fact,8)
-    c.log('Tib brings out the packet of accounts from local readers. One of the witnesses has written a very exact account of the inspection, putting the reader in their own shoes. You make a fair copy for the file.\n\n'+j.report)
-  })
+    hint:reportHint(c,id)+' Lore 5 saves the hour.'},()=>report(c,id,true))
 }
 const site = c => topics.find(id=>cases[id].at === c.at)
 const catalog = 'Catalogue'
@@ -326,9 +339,9 @@ const clues = (f,id) => cases[id].questions.map((q,n)=>{
   const b=f.pins[id][n]
   return '✓ '+q+' '+(b===8?'Field notes':page(cases[id],b)[1])
 }).join(' · ')
-const instruction = 'Open a book and cite it against the question it answers. For one question you can also collect field notes.'
+const instruction = 'Open a book and cite it against the question it answers.'
 const intro = '“I’m Tib, the penciller. Pick a letter. Three answers from three sources and I can get it under the press. I’ll show you what the readers say about your proofs.”'
-const seek = (c,id) => c.f.print[id] ? edition(c.f,id)[2]
+const seek = (c,id) => c.f.print[id] ? (assignment(c.f,id)?fieldName(c,id)+' · ':'')+edition(c.f,id)[2]
   : proved(c.f,id) ? 'Both editions are ready for the press in the West Bank Library.'
   : filed(c.f,id,cases[id].fact) ? 'Keep reading in the West Bank Library at Stillwater.'
   : 'For “'+cases[id].questions[cases[id].fact]+'” try '+fieldName(c,id)+' or a book.'
@@ -349,20 +362,15 @@ const news = {
 function local(c,add) {
   const f=c.f, id=site(c)
   if(!id) return
-  const patron=assignment(f,id)
-  if(patron)return hired(c,add,id,patron)
   const j=cases[id], v=edition(f,id)
-  if(!v){
-    if(id!==f.active || filed(f,id,j.fact))return
+  if(id===f.active&&!reported(c,id)){
     const expert=c.done(j.mark)
     add('field'+id,j.field,{group:j.title,hours:expert?0:2,
-      hint:'Supply proof for “'+j.questions[j.fact]+'”'+(expert?' Your previous work here saves two hours.':'')},()=>{
-      pin(c,id,j.fact,8)
-      c.log(j.report)
-    })
-    return
+      hint:reportHint(c,id)+(expert?' Your previous work here saves two hours.':'')},()=>report(c,id,false))
   }
-  if(f.due[id])return
+  if(!v||f.due[id])return
+  const patron=assignment(f,id)
+  if(patron)return hired(c,add,id,patron)
   const [stamp,,hint,,label,log,gift,skill,heal]=v
   if(stamp==='roost'){
     for(const dest of ['green','still']){
@@ -403,6 +411,7 @@ function registerRead(c,id,i){
 function inspect(c,id,i){
   const f=c.f, [fact,title,by,text,note]=page(cases[id],i)
   f.open=i
+  if(f.active!==id)f.rights=''
   f.active=id
   registerRead(c,id,i)
   const shown=f.refuted.includes(key(id,i))||f.pins[id]?.[fact]===i
@@ -470,11 +479,12 @@ function folio(c,add){
 function printing(c,add,id){
   const f=c.f,j=cases[id]
   if(!proved(f,id)||f.print[id])return
-  auction(c,add,id)
+  auction(c,add,id,j.title)
   for(const [stamp,label,hint] of j.versions){
-    add('print'+stamp,label,{group:'Print one edition',hint:hint+' Arrives in 12 hours. Permanent choice.',hours:2},()=>{
+    const print=add('print'+stamp,label,{group:'Print one edition',hint:hint+' Arrives in 12 hours. Permanent choice.',hours:2},()=>{
       f.print[id]=stamp
-      f.due[id]=c.hour+2+delay
+      f.rights=''
+      f.due[id]=c.hour+print.hours+delay
       c.give('coin',5)
       c.mark(id,'Published “'+j.title+'”')
       c.xp('heart',2)
@@ -503,8 +513,10 @@ function scene(c){
   }
   if(f.mode==='case'){
     const id=f.active,j=cases[id]
-    const context=f.print[id]?edition(f,id)[1]+'. '+seek(c,id):proved(f,id)?'Choose a single edition below.':instruction+' '+seek(c,id)
-    return j.plea+'\n\n'+clues(f,id)+'\n\n'+(proved(f,id)?j.answer+' ':'')+context
+    const delivery=f.due[id]?'Delivery to '+fieldName(c,id)+' in '+(f.due[id]-c.hour)+'h. ':''
+    const context=f.print[id]?edition(f,id)[1]+'. '+delivery+seek(c,id):proved(f,id)?'Choose a single edition below.':instruction
+    const field=reported(c,id)?'':' Field notes from '+fieldName(c,id)+' '+(filed(f,id,j.fact)?'': 'answer “'+j.questions[j.fact]+'” and ')+'count towards '+credit[id]+' at the Western College.'
+    return j.plea+'\n\n'+clues(f,id)+'\n\n'+(proved(f,id)?j.answer+' ':'')+context+field
   }
   if(f.mode==='shelf')return shelves[f.shelf]+'. Open any volume to see the letter it might help answer.'
   return intro+'\n\n'+f.read.length+' of '+topics.length*shelves.length+' read · '+count(f.print)+' of '+topics.length+' published. First readings take an hour. Return to any text for free.'
@@ -546,7 +558,7 @@ function actions(c,add){
       inspect(c,id,i)
     })
   }
-  const home=()=>{f.mode='desk';c.log('Tib pushes the letters across the desk.')}
+  const home=()=>{f.mode='desk';f.rights='';c.log('Tib pushes the letters across the desk.')}
   if(f.mode==='desk'){
     for(const id of topics){
       const j=cases[id]
@@ -555,7 +567,7 @@ function actions(c,add){
         f.active=id
         f.mode='case'
         f.open=-1
-        c.log(j.plea)
+        c.log('Tib unfolds the letter from '+fieldName(c,id)+'.')
       },fieldName(c,id)+' · '+readCount(f,id)+' of 8 read.',issue)
     }
     for(const [i,name] of shelves.entries())menu('shelf'+i,name,()=>{
@@ -663,8 +675,11 @@ export default {
     ...topics.map(id=>({
       name:'Monopoly · '+id,steps:[library,letter(id),[0,1,2].map(n=>[
         read(id,cases[id].books.findIndex(([a])=>a===n)),act('cite'+n)]),
-        act('offer'+id),act('auction'+id),route(trips[id]),'rest','rest',act('rent'+id)],
-      check:c=>c.done('library:private')&&c.f.last[id]>0
+        act('offer'+id),act('auction'+id),c=>{
+          if(c.done('library:'+c.f.print[id])||c.f.due[id]!==c.hour+12)throw Error('Sale became public before delivery')
+          return 'go:still'
+        },route(trips[id]).slice(1),'rest','rest',act('rent'+id)],
+      check:c=>c.done('library:private')&&c.done('library:'+c.f.print[id])&&c.f.last[id]>0
     })),
     {name:'Correction and reshelving',steps:[library,act('shelf0'),read('well',0),act('cite0'),act('reject'),act('cite1'),
       act('neighbours'),act('shelf3'),read('well',3),act('cite0'),act('mountwell3'),act('putaway')],

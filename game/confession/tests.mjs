@@ -10,6 +10,15 @@ const third=k=>cam('dp'+k+k,4,3,2)
 const full=(s,a,b,d)=>start+s+first(a)+second(b)+third(d)
 const test=(name,s,check)=>({name,steps:script(s),check})
 export default [
+  test('A confidence broken after supper',full(murder,'b','w','w')+'replywitness tablen tablem tables leave landing archive shelfm readperfect calln calls down roof repairn',
+    c=>c.f.company&&c.f.amends.length===3&&c.f.leave.includes('n')&&!c.f.lost.includes('n')),
+  test('The operator puts the last two words back',start+murder+cam('drpw')+'replylie '+cam('ddpb',2,4,3)+'replysid '+third('b')+
+    'replywalk tables leaks testify caseproof landing @brass @spire @free @court hearing',
+    c=>c.f.onAir==='sid'&&c.done('confession:testify')&&c.done('confession:ban')&&c.count('coin')===12&&c.count('confessionBootleg')===1),
+  test('Another affidavit does not silence the witness',full(murder,'b','b','w')+'replywitness leaks testify depose',
+    c=>c.done('confession:correction')&&c.has('confessionCuff')&&!c.has('confessionBootleg')),
+  test('Selling a call leaves an actual copy',full(quick,'b','w','b')+'replyown jobsky landing @brass @clock @sky answerjob1',
+    c=>c.has('confessionBootleg')&&c.f.clients.sky==='copy'),
   test('A voice goes to court',full(murder,'b','w','w')+'replywitness depose caseproof tablem tables tablen leave leaks landing @brass @spire @free @court hearing',
     c=>c.done('confession:ban')&&c.has('confessionPlease')&&c.done('confession:table')&&c.has('confessionBootleg',3)),
   test('Two silences for a shop',full(quick,'b','w','b')+'replyown jobsky landing @brass @clock @sky answerjob0 @clock @brass @confessionRoom down roof collectjob',

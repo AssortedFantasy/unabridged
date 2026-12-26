@@ -111,3 +111,5 @@ For a straightforward win, take the cider taster’s Tin spur to embarrass the f
 At nine infamy you can let the couple marry. Selling Rosemary the exact lie earns eight coin but raises the target to twelve, even on a second attempt. Giving a gem or trophy keeps the target at nine.
 
 Meet the target to steal the hearse as well if you used your old crime or a cutpurse’s trick for the original lie, took a substitute bride from the Left Glove or earned three points of shame from bad behaviour such as bankrupting your subscribers. Below target you can let the floor open or rewind dinner and lose the money on the table. Rosemary’s bargain permits betrayal at any score. A disgraced clerk with her support or a winning score can put the groom back in the coat.
+
+If Valentine falls, look again under Good company in Lorn. You can pay back the wedding money, including table loot and any fee for selling the lie, to get all thirteen husbands out. Keep the hatpin or clapper. **Call in the wedding party** in Patience’s case to seat the husbands as a single outside voice with spite 4.

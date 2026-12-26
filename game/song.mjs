@@ -145,6 +145,12 @@ const soldName=[start,S('denounce'),cross,S('crew2','launch2','crew3','launch3',
 const turncoat=[start,take(0),go('songFloat'),S('post','hear','hear0','end','create','tale0','verse0','image1','to1','cabinet','save0',
   'again','tale0','verse1','image2','to0','cabinet','save1')]
 const tests=[
+  {name:'The tally keeper sings where the poet is shunned',steps:[start,S('denounce'),cross,S('return0','post','create','tale3','verse3',
+    'image1','to0','end','leave','sea','jar1','jar2','land','crew0','escort0')],
+    check:c=>c.at==='songSteps'&&c.done('song:home0')&&c.f.sold[0]&&!c.f.refund&&c.f.beliefs[0][3].join('')==='302'&&c.f.boats[0].chorus.image===1},
+  {name:'An escort still needs the right audience',steps:[start,cross,S('return0','post','create','tale3','verse3',
+    'image2','to2','end','leave','sea','jar1','jar2','land','crew0','escort0')],
+    check:c=>c.at==='songSteps'&&c.f.boats[0].status===2&&c.f.beliefs[0][3].join('')==='003'},
   {name:'The same two stories for the same two benches',steps:[turncoat,...[0,1,0,1].map(i=>S('cabinet','get'+i,'perform'))],
     check:c=>c.f.recitals===4&&c.count('coin')===18&&c.state.xp.guile===2&&c.f.beliefs[1][0][0]===1},
   {name:'The jar convinces the last holdout',steps:[turncoat,S('end','leave','sea','jar2','port','post','recite','witness')],

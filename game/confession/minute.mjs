@@ -191,7 +191,10 @@ function allies(c,add){
 function commit(c,r){
   const f=c.f,n=f.visit
   f.proof+=r.w>=2?1:0;f.gift+=r.b>=2?1:0;f.quiet+=r.h>=2?1:0
-  if(f.order==='same'&&!f.silence&&r.h<2)f.leaks++
+  // The tap records the opening of the call. The operator can still
+  // shield the reply, even if the first half is already in circulation.
+  f.live=f.order==='same'&&!f.silence&&r.h<2
+  if(f.live)f.leaks++
   clear(f)
   f.answer=true
   c.xp('craft',2)
@@ -219,7 +222,7 @@ const answers = [
   ],[
     ['nell','Connect him to Nell','Let her choose whether to speak. Repairs a broken confidence with her.',
       'The two needles go round and round together. At last she says, “I’ve got a scar on my knee you don’t know about.” He asks how. She says she fell over in the yard. He says, “Oh.”'],
-    ['sid','Give Sid the mouthpiece','A private visit for his husband. Repairs a broken confidence with him.',
+    ['sid','Give Sid the mouthpiece','A visit for his husband. Repairs a broken confidence with him.',
       '“Someone keeps stealing the door knocker,” Sid says. “The first time I put it straight back and this time I thought I’d leave it off.” Ames wants to know how he got it back. The conversation lasts the better part of their minute.'],
     ['em','Find their mother','Give Em a chance to answer him. Repairs a broken confidence with her.',
       'She asks, “I didn’t come and see you, did I? When you were out on the yard.” He says he couldn’t have told her then and couldn’t tell her now. It is the first question you have heard Em ask to which she hasn’t known the answer.'],
@@ -233,7 +236,7 @@ function choices(f,r){
     'You unclip a long dark flask. It weighs as much as a very small dog. “That’s it then,” Ames says. “Have you got anything in particular that you’d like to do today?”'])
   if(r.w>=3)menu.push(['witness','Seat him in the Court of Appeal','He stays on the exchange as a witness. Open a public inquiry and secure the right to reply.',
     'You put a new ribbon in the typewriter in the hearing room. A little hand on a spring writes the words I OBJECT. It backs up with difficulty and puts a great many lines under the second word.'])
-  if(r.h>=3)menu.push(['let','Give him back the end of the minute','No copies. Let his voice die with him. The household will have a funeral.',
+  if(r.h>=3)menu.push(['let','Give him back the end of the minute','Let his voice die with him. The household will have a funeral.'+(f.leaks?' Earlier broadcasts are still in circulation.':''),
     'You promise nobody will ever make him do anything again. He says he’d like to have heard a little music going out. You offer to fetch Sid but he has already gone.'])
   if(f.gift>=2&&f.quiet>=1&&f.proof>=1&&r.b>=1)menu.push(['own','Put the switch in his hands','He goes into business on his own in the vacant hour. Private calls and the right to reply.',
     'A small exploratory pressure against your hand. Then he has the lever. He rings off without saying a word and five minutes later, when everybody’s back is turned, calls up to say he’s forgotten the number of the office.'])
@@ -243,13 +246,18 @@ function answer(c,add){
   const f=c.f,n=f.visit
   const menu=n===2?choices(f,f.run):answers[n]
   for(const [id,label,hint,reply] of menu){
-    add('reply'+id,label,{group:n===2?'Last words':'Speak to Ames',hint,hours:0},()=>{
+    const warning=n===1&&f.live&&id!=='none'?' The theatre will hear both sides.':''
+    add('reply'+id,label,{group:n===2?'Last words':'Speak to Ames',hint:hint+warning,hours:0},()=>{
       c.log(reply)
       f.answer=false
       if(!n){f.told=id;if(id==='work')f.glass=true;if(id==='lie')c.give('confessionBootleg')}
       if(n===1){
         f.friend=id
         if(id==='none')f.quiet++
+        else if(f.live){
+          f.onAir=id
+          c.log(({nell:'Someone in the second row asks to see the scar.',sid:'They get the sound of the knocker by hitting the back of a seat with a shoe.',em:'Em hears the applause. “Did you get that all right up the back?”'})[id])
+        }
         const p=id[0]==='e'?'m':id[0]
         if(id!=='none'&&f.lost.includes(p)){
           f.lost=f.lost.filter(k=>k!==p); f.leave.push(p)

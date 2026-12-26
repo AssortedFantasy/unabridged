@@ -50,9 +50,11 @@ Three final breaths let Ames travel, three words make him a witness and three si
 
 ### The roof
 
-Go back through the punishment room to reach the drying roof. A traveller can find Ames a home after three of the six stops in the journal. With the switchboard, take one wire at a time and return to hear the other end. Keep at least two calls private for a Speaking window.
+Go back through the punishment room to reach the drying roof. A traveller can find Ames a home after three of the six stops in the journal. With the switchboard, take one wire at a time and return to hear the other end. Selling a call earns 8 coin and a Stolen minute. Keep at least two of the three calls private for a Speaking window.
 
-The Last Court can hear one more case. Nell’s petition frees her even after a murder conviction. A successful prosecution of the borough pays 14 coin and ends live minutes. Tell Ames the truth to need only one visit with evidence instead of two. Either case gives an Inspector’s ribbon. Sit with everyone at the table and clear it for a meal every 48 hours.
+If the theatre tap is open, two Hush strokes shield a whole visit. Covering the mouthpiece protects the reply alone. On the roof you can recover a Stolen minute for each broadcast. Before choosing a case, you can give back Em’s 8 coin and surrender the recovered copies to testify against yourself. Each missing copy adds four hours of work. Your statement can prove the case against the borough, but the prisoners take the damages.
+
+The Last Court can hear one more case. Nell’s petition frees her even after a murder conviction. A successful prosecution of the borough awards 14 coin and ends live minutes. Tell Ames the truth to need only one visit with evidence instead of two. Either case gives an Inspector’s ribbon. Sit with everyone at the table and clear it for a meal every 48 hours. If you betray someone afterwards, return to apologise.
 
 ### Patience’s three rolls
 

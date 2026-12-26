@@ -17,6 +17,7 @@ const families=Array.from({length:6},(_,g)=>[
   {id:'river:carve',answer:'The window under the water '+g},'river:keep'+elected(g)
 ])
 export const tests=[
+  {name:'Give an answer the first word',steps:[start,six[0],path('recall1 recall0 recall3 trim2 v3 v7 roll close v4 v5 v6 v24 keep4 out book1 back')],check:c=>c.f.history[1].answer===3&&c.f.history[1].knots>=1&&c.f.history[0].heir===0},
   {name:'a city which can dance',steps:[start,families,path('open aboard3 swim town1 town-1 swim swim swim swim swim wake sail1 work rig1 kite1 flyu flyu flys stop landfall board')],check:c=>c.f.air.rig===1&&c.f.history[2].words==='The window under the water 2'&&c.done('river:born')},
   {name:'six houses under six voices',steps:[hymn,perfect,path('survey dream0 leaveBook yard visit')],check:c=>c.done('river:choir')&&c.done('river:full')&&c.has('riverEar')&&c.f.boat==='Cockle'&&c.at==='riverTown'},
   {name:'an atlas of seven skies',steps:[hymn,perfect,atlas,'river:sail3',kite(3,'uuuugtugddgrdd'),path('landfall board sail4'),kite(4,'uuggtuuduulgdddd'),'river:sail5',kite(5,'uugtuuudutdrddd'),kite(6,'uuuugtugggtdddd'),path('survey letter6 leaveBook')],check:c=>c.has('riverApple')&&c.has('riverKite')&&c.done('river:atlas')},

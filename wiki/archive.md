@@ -16,7 +16,7 @@ Sit with a visitor and **Listen in private**. The person wants one of two kinds 
 
 Read something from either matching subject in the stacks. Return with the book open or bookmarked. Each approach leads to a different scene. Choose one reading per person. A reading together takes two hours and a copy is ready to pick up at their home in twelve more. A private copy takes one hour, uses one cloth and gives extra lore practice. Visit in 24 hours. Craft 3 or restoring Laet’s black folio saves the cloth.
 
-You can fetch a previously read book straight from the table. The latest one under each requested subject is available if you’re not already carrying another match. Fetching leaves both bookmarks intact.
+You can fetch a previously read book straight from the table. The latest one under each requested subject is available if you’re not already carrying another match. Rereading a favourite puts it first in line again. Fetching leaves both bookmarks intact. A fresh note in the margin counts towards your annotations when you review or fetch the book here.
 
 Neither visit expires. Start other readings or leave the library while you wait. The journal keeps track of places and times. Speaking the reader’s language saves an hour at home. Rain protection saves another in bad weather. Return to the table to reread the notes from past visits.
 
@@ -71,7 +71,9 @@ The people watching you grow suspicious with each public delivery. Wealth, fame 
 
 ## Connections
 
-Bank speech can supply field evidence at the West Bank Library for the Hare Penny and household cases. The prop knock covers Copper Delve and the Blue Stair. Outer Sound covers Long Acre and the Second Face. At [the Little Gull](press.md), set a witness account on the stone and use your qualification to certify an anonymous translation if offered. The source stays safe and the testimony counts double.
+Bank speech can supply field evidence at the West Bank Library for the Hare Penny and household cases. The prop knock covers Copper Delve and the Blue Stair. Outer Sound covers Long Acre and the Second Face. Translated reports count as prior work at the [Western College](study.md), even if you already answered the question with a book.
+
+At [the Little Gull](press.md), set a witness account on the stone and use your qualification to certify an anonymous translation if offered. The source stays safe and the testimony counts double.
 
 The [Hartwood door](core.md), the Little Gull, the [Hundredweight](gaol.md), the [drowned railway](deep.md) and the [Yearwood practice](kin.md) can bring more people to the long table. After three home visits you receive the **Library hand bell**, a charm with one heart and two haul. That experience also speeds up Sunday deliveries for the Little Gull without having to equip the bell.
 

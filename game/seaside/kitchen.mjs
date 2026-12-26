@@ -23,7 +23,7 @@ function project(r,i,k){
 }
 export function kitchenScene(c){
   const r=c.f.bake,[name,,,order]=orders[r.n]
-  return name+' · '+order+'\n\n'+info(r)+'. '+remaining(r)+' beats left. One pan per ring. Every beat adds 1 on warm and 2 on hot, including the pan just put down. Lift a pan exactly on target to stop it cooking.'
+  return name+' · '+order+'\n\n'+info(r)+'. '+remaining(r)+(remaining(r)===1?' beat':' beats')+' left. One pan per ring. Every beat adds 1 on warm and 2 on hot, including the pan just put down. Lift a pan exactly on target to stop it cooking.'
 }
 export function kitchen(c,add){
   const f=c.f,r=f.bake

@@ -13,6 +13,7 @@ import {projection,trained} from './speech/voice.mjs'
 import {count,glassBook,glassKey,glassBill,glassLocal,lanternScene,lanternActions,photos,guestCue,pairs,newLantern,stageGear,trail} from './stage/lantern.mjs'
 import {caseFile,caseScene,reboot,onFire,take} from './stage/rescue.mjs'
 import {writeDesk,writeActions,handwritten,customLines,inkKey,signature} from './stage/original.mjs'
+import {birthday,soloScene,soloActions} from './stage/dobbin.mjs'
 
 const mood = ['wit','grief','fire']
 const sign = ['W','G','F']
@@ -322,7 +323,7 @@ const start = ['go:green','go:market','go:quay','go:free','stage:found']
 const S = (...keys)=>keys.map(k=>'stage:'+k)
 const compose = (name,a,b,d)=>S('write',name,'cut'+a,'cut'+b,'cut'+d)
 
-function open(c) {
+function open(c,solo=false) {
   const f=c.f, h=houses[c.at], play=f.play
   const g=f.live={
     site:c.at,play,actor:f.actor,beat:0,used:false,armed:false,
@@ -337,10 +338,16 @@ function open(c) {
   if(stamp(g)) g.scores=g.scores.map(n=>n+1)
   if(play.source==='trial') g.targets=g.targets.map(n=>n+2)
   if(play.source==='report')g.targets=g.targets.map(n=>n+1)
-  if(f.residents[c.at]) g.scores[g.actor]++
+  if(solo){
+    g.solo=true;g.hats=0;g.actor=-1
+  }else if(f.residents[c.at])g.scores[g.actor]++
   f.invite=null
-  f.rehearsed=false
+  if(!solo)f.rehearsed=false
   f.menu=''
+  if(solo){
+    c.log(title(play)+' · Dobbin in both parts. '+script(play).curtain+'\n\nShe sets three hats on an upturned stool. “I shall have to go very quickly from one person to the other. You might take care of the hats. Take special care of the one with the pins in it.”')
+    return
+  }
   c.log(title(play)+' with '+leading(f).name+' at '+h.spot.toLowerCase()+'. '+script(play).curtain+
     (play.deed?'\n\n“'+play.deed.title+'.” Day '+(1+Math.floor(play.deed.hour/24))+'. The mason has put in every letter.':'')+
     '\n\nA party of '+h.crowd[i].toLowerCase()+' have arrived in a curious mood. Watch them on line '+(j+1)+'.'+
@@ -366,6 +373,12 @@ function review(c,g) {
     'One great roar. In the middle of it you notice a woman still sitting, very still, on the edge of her seat. She’s waiting to see what you’ll do next.'][n]+
     '\n\n'+indices.map(i=>h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]).join(' · ')+'. Your share after wages is '+gate+' coin.')
   if(n===1) c.give('bread')
+  if(g.solo){
+    if(n>=2){
+      c.log('Dobbin comes out to take a bow. Half the house are still calling for the other girl. She goes off, thinks better of it, and comes back holding her own hand.')
+      if(c.mark('solo','Put Dobbin on in both parts'))c.log('“Now I’ve got a piece of my own. I wonder if you’d read it?” Look for Eleven on Thursday at the writing table.')
+    }else c.log('Dobbin counts the hats on the stool. “Three,” she says. “Well, at least we’ve got everybody out.”')
+  }
   if(g.cut){
     if(n>=2)c.mark('whitewash','Made a success of the censor’s four-line play')
     c.log(n>=2?'Eight coin of that came from the two men with the brushes. Outside, a child who saw the rehearsal is doing the missing scene alone on the steps.':'The two men with the brushes leave at the interval. There is no fee for a play nobody wants to see.')
@@ -388,7 +401,7 @@ function review(c,g) {
       c.give('stageBook')
     }
   }
-  if(success(g,g.actor) && ['inn','still','court'][g.actor]===g.site && !f.friends[g.actor]){
+  if(!g.solo && success(g,g.actor) && ['inn','still','court'][g.actor]===g.site && !f.friends[g.actor]){
     f.friends[g.actor]=true
     c.mark('friend'+g.actor,'Earned '+partner.name+'’s trust')
     c.log(partner.story+' '+partner.reward)
@@ -480,7 +493,10 @@ function secondFace(c,add,g){
 
 function stageActions(c,add) {
   const f=c.f,g=f.live
-  if(g.site===c.at) {
+  if(g.solo&&g.site===c.at){
+    signature(c,add,g)
+    soloActions(c,add,g,lines(g.play),mood,seats,plan,review)
+  }else if(g.site===c.at) {
     signature(c,add,g)
     guestCue(c,add,g)
     secondFace(c,add,g)
@@ -556,6 +572,10 @@ function backstage(c,add) {
   if(f.menu==='writeOwn')return writeActions(c,add,book,copyLines)
   if(['lamp','glassShelf','guests'].includes(f.menu))return lanternActions(c,add,book)
   if(f.menu==='sources') {
+    if(venue&&(c.done('stage:solo')||f.lastFire>=0)){
+      const play=birthday(f,c.at)
+      option('birthday','Eleven on Thursday · Dobbin’s own play',()=>book(c,play),read(play)+'\n\nA complete original. Local here. Replaces the working copy.','',edit)
+    }
     for(const k of places) if(f.sources[k]) option(k,folios[k].name,()=>{
       f.draft={source:k,cuts:[]}
       f.menu='cut'
@@ -679,6 +699,9 @@ function backstage(c,add) {
     })
     if(p) {
       const trial=p.source==='trial'
+      if(p.dobbin||f.sold?.[bill(c.at,p)]||p.source==='original'&&f.lastFire>=0)
+        add('solo','Give Dobbin both parts',{group:booking,hours:2,
+          hint:'Play three pairs of lines using three hats. Uses planted friends. Saves rehearsal. No regular partner, breath or company tricks.'},()=>open(c,true))
       add('open',trial?'Call the public hearing':'Raise the curtain',{group:booking,hours:2,
         disabled:trial?(f.ruling!==null?'The law is settled.':c.at!=='free'?'The hearing must be in Lorn.':''):'',
         hint:'Play six lines. Win two banks to succeed, all three for free passage. '+(trial?'Each bank needs 2 more favour.':!f.residents[c.at]?'A local success or memoir can found a resident company.':'Your residents cheer for '+leading(f).name+'.')},()=>open(c))
@@ -715,6 +738,12 @@ function companyScene(c) {
   const f=c.f,h=houses[c.at],g=f.live
   if(g) {
     if(c.at!==g.site) return
+    if(g.solo){
+      const score='Script · '+lines(g.play).slice(g.beat).map(l=>sign[l.note]).join(' ')+
+        (g.known?.some(Boolean)?'\nRemembered · '+scoreLine(g.known.slice(g.beat)):'')+
+        '\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]+(success(g,i)?' ✓':'')+' · '+g.wants[i].slice(g.beat).map(k=>sign[k]).join(' ')).join('\n')
+      return soloScene(g,lines(g.play),mood,score)
+    }
     const cue=lines(g.play)[g.beat]
     return title(g.play)+' · '+(g.beat+1)+'/6 · '+(g.beat%2?actors[g.actor].name:'You')+' · '+g.breath+' breath'+(g.armed?' · wit added':'')+(g.shadow?' · Bird adds '+voice(g.shadow):'')+
       '\n\n'+cue.text+' ('+mood[cue.note]+')\n\nScript · '+lines(g.play).slice(g.beat).map(l=>sign[l.note]).join(' ')+'\n'+indices.map(i=>seats[i]+' · '+h.crowd[i]+' '+g.scores[i]+'/'+g.targets[i]+(success(g,i)?' ✓':'')+' · '+g.wants[i].slice(g.beat).map(k=>sign[k]).join(' ')).join('\n')+
@@ -806,7 +835,7 @@ export default {
         f.menu='desk'
         f.sources.free=true
         c.mark('company','Founded the Borrowed Ladder')
-        c.log('The playhouse has burned down, the door is still locked and three actors are on the wrong side of it. You borrow a ladder. By the time the last of them is down you have a name for the company. Orris the carpenter will take the second part until you recast.\n\n'+houses.free.listen+'\n\nYou can write A Little Lower at the desk.')
+        c.log('The old theatre on the seventh stair has burned down, the door is still locked and three actors are on the wrong side of it. You borrow a ladder. By the time the last of them is down you have a name for the company. Orris the carpenter will take the second part until you recast.\n\n'+houses.free.listen+'\n\nYou can write A Little Lower at the desk.')
       })
       return
     }
@@ -825,12 +854,12 @@ export default {
         f.offer=null
         c.log('She folds up her stool. “Next time, then.”')
       })
-      else add('rights','Sell the local rights',{hours:0,hint:'8 coin once per story in this town. A later show can still found a company.'},()=>{
+      else add('rights','Sell the local rights',{hours:0,hint:'8 coin once per story in this town. Let Dobbin play both parts here. A later show can still found a company.'},()=>{
         f.offer=null
         f.sold??={}
         f.sold[key]=true
         c.give('coin',8)
-        c.log('An agent in a very good coat gives you eight coin for the right to cast his daughter in both parts.')
+        c.log((f.lastFire>=0?'Dobbin puts eight coin in your hand. “From my own takings,” she says. “I’ve bought both parts.”':'An agent in a very good coat gives you eight coin for the right to cast his daughter in both parts. “I’m Dobbin,” she says. “Have you got a stool?”')+' You can give her this story at the local desk.')
       })
       return
     }
@@ -864,7 +893,7 @@ export default {
   },
   tests:[
     {name:'the fourth hand',steps:[start,compose('free',0,0,0),S('open'),straight,S('resident','lamp'),trail(0),'go:vine',trail(2),'go:green','go:inn',trail(1),'go:green','go:market','go:pass','go:mine',trail(3),
-       'go:under','go:still',trail(5),'go:court',trail(4),S('back','reels'),take,S('rescue','verdict2','writeOwn','title','word0','word1','word2','word1','word2'),{id:'stage:word0',answer:'Yes | no, possibly.'},S('puton','open','signature'),Array(6).fill(nextCue)],
+       'go:under','go:still',trail(5),'go:court',trail(4),S('back','reels'),take,S('rescue','verdict2','write','birthday','solo','signature','hat10','abandon','desk','writeOwn','title','word0','word1','word2','word1','word2'),{id:'stage:word0',answer:'Yes | no, possibly.'},S('puton','open','signature'),Array(6).fill(nextCue)],
        check:c=>c.done('stage:single')&&c.f.witness===63&&c.f.last.play.text[5][1]==='Yes | no, possibly.'&&c.f.last.signed},
     {name:'six lanterns',steps:[start,compose('free',0,0,0),S('open'),straight,S('resident','lamp'),
       trail(0),'go:vine',trail(2),'go:green','go:inn',trail(1),'go:green','go:market','go:pass','go:mine',trail(3),
@@ -876,6 +905,10 @@ export default {
       check:c=>c.f.live.log[1].gain[1]>0&&c.f.live.log[1].gain[2]===0},
     {name:'The four-line play',steps:[bird('censor'),S('play01','play01','whitewash','play0','play1','rights','desk','shelf','review')],
       check:c=>c.done('stage:whitewash')&&c.f.last.gate>=14&&c.f.last.log[2].tones.length===0},
+    {name:'The girl on the stool',steps:[start,compose('free',0,0,0),S('open'),straight,
+      S('rights','desk','practice','invite1','solo','hat01','hat11'),'go:vine','go:free',
+      S('hat11','resident','write','birthday','solo','hat00','hat11','hat22')],
+      check:c=>c.done('stage:solo')&&c.done('stage:free')&&c.f.last.play.dobbin&&c.f.last.log.length===6},
     {name:'Everyone knows the words',steps:[revival,straight],
       check:c=>c.f.runs===2&&c.f.last.breath===9&&c.f.last.gate<=2&&!c.f.offer},
     {name:'The agent’s daughter',steps:[revival,S('play0','play01','play01','play2','play0','play12','defer','desk'),compose('free',1,0,0),S('open')],

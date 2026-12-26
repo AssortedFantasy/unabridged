@@ -43,6 +43,8 @@ Gleaners recover litter from unfed crops, opticians split off an extra sheet of 
 
 Nests stop at two eggs. Choose a hen with room, feed her and wait for the marked egg on her page. Set it or leave it in the nest. **Gather only unmarked eggs** keeps future chicks in the nest while you cook. **Gather all the eggs** removes the markings. A brood takes 12 hours. The loft doubles the household limit from two hens to four.
 
+**Gather from this nest** takes only that hen’s plain eggs. Leave other nests full if you want to control when those hens lay again. When every roost is occupied you can hatch a different breed in its mother’s place. The ferryman takes the mother and any spare egg for 4 coin. The chick inherits her name and starts her first laying interval after the 12-hour brood.
+
 Scatter grain to bring the next egg forward four hours, or eight at Heart 3. It gives litter without changing the breed.
 
 | Feed | Chick | Laying interval | Extra per egg |

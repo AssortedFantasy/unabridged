@@ -32,11 +32,13 @@ One cloth hides two bulk. A glass pear hides three. Merel can hide one. Stealth 
 
 ### Tarry Row
 
-Walk from Small Mercies or Eight Ladles Lane. Two bowls put you in charge of a refuge. The two beds and starter supplies are enough to house a small household right away. Choose a project, then select the actual item to donate. Equipment stays out of the supplies.
+Walk from Small Mercies or Eight Ladles Lane. Two bowls put you in charge of a refuge. The two beds and starter supplies are enough to house a small household right away. Choose a project, then select the actual item to donate. Equipment stays out of the supplies except for an unequipped tallow hand, which you can burn as fuel.
 
 When the year turns, occupied rooms use one meal per two beds in use, rounded up. They also burn one fuel, plus one each for frost and wet weather at Stillwater. Check the street before advancing your last season. Weather can change while you work.
 
 A meal from home supplies two meals here. Buy three fuel for two bowls, or bring wood. A public pot saves a meal each year and two roof patches save one fuel. A household leaves after two bad years in a row. For one bowl you can bring them back. Each good year earns votes and qualifies lodgers for placement.
+
+At Eight Ladles Lane a guest you’ve helped can sponsor one household over supper. Spend one season and one stew plus one per bed they occupy. Merel knows Nim and Hob, Kite can help Hob or the rafters, and Ossa can help Gerda or Hal and Etta. A signature waives the special placement requirement after a good year. If the household would leave first, the city takes the signature instead. They stay cold and risk leaving on the next shortage. A friend signs just once, even if they move out.
 
 ### Merel’s table
 

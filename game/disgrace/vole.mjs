@@ -114,6 +114,19 @@ const props={
 }
 export function courtship(c,add){
   const f=c.f,k=c.at
+  // :pall leaves the original wedding and every theft on the record.
+  if(k==='free'&&['fail','drop'].includes(f.ending)&&!f.pall){
+    const price=f.loot+(f.ending==='drop'?30:4)+(f.bargain==='sold'?8:0)
+    act(c,add,'Under the wedding floor')('pall','Buy thirteen unnecessary funerals',
+      'Give up the wedding payout, including silver and any fee for selling the lie. Bring Valentine and twelve husbands out alive. They’ll take one stool in Patience’s case together.',()=>{
+        f.pall=true
+        c.log('“I’ve been thinking about the income from unnecessary funerals,” you tell Rosemary. “What would you take for one where nobody died?”\n\nShe lets you have the lot for exactly what you got out of the wedding. You have to make up the little heaps on the table in front of her.')
+        c.log('They come up the back stairs in order of seniority. The fellow who moved the snail has a fine set of horns by now. He puts the tips of two fingers on the hot boards before he lets it out of his breast pocket.\n\n'+
+          (f.ending==='drop'?'Valentine stops by the door. “I thought I heard you give the sign.” You say you did. He waits quite a long time for the rest of your excuse.':'Valentine takes off his hat. Another man puts his hand up out of the hole and asks for it back.')+
+          '\n\nThe thirteen of them agree to speak for you at meetings, on the understanding that they are unanimously opposed to whatever has just been said.')
+        c.mark('pall','Brought thirteen husbands to their own funerals')
+      },{hours:4,cost:{coin:price}})
+  }
   if(!f.vow||f.ending)return
   if(k==='green')rehearse(c,add)
   if(k==='quay')bride(c,add)
@@ -176,6 +189,7 @@ function finish(c,key,line,prize,cash){
   c.give('coin',f.loot+cash);c.give(prize)
   c.xp('guile',3)
   c.log(line+'\n\n'+(f.loot+cash)+' coin and '+c.item(prize).name+'.')
+  if(key==='drop'||key==='fail')c.log('Thirteen knocks under the floor. After a short interval, one more. “Sorry,” says Valentine. “Still adding myself in twice.”')
   c.mark(key,'A wedding to remember · '+({marry:'the villain of the piece',drop:'an unexpected vacancy',take:'the carriage thief',double:'a divided heart',fail:'a very fine funeral'})[key])
 }
 function end(c,add){
@@ -210,7 +224,12 @@ export function feast(c,add){
   const target=front(f)[2],g=act(c,add,'Make a scene')
   const [label,line]=jokes[target]
   g('insult',label,'Aim at '+guest(f)+' · +2 infamy and 1 coin.',()=>actUp(c,target,2,1,line))
-  g('spoon','Empty the family silver into your lap','+1 infamy and 9 coin.',()=>actUp(c,'greed',1,9,'The chair groans and the music covers it. The second fork on the left is a little too long for comfort.'))
+  g('spoon','Empty the family silver into your lap','+1 infamy and 9 coin.',()=>actUp(c,'greed',1,9,[
+    'You catch the spoons as the bowls go by. The last has a little soup in it. You feel it go all the way to your ankle.',
+    'The chair groans and the music covers it. The second fork on the left is a little too long for comfort.',
+    'They send round a little silver pair of tongs for the sugar roses. You leave the roses and take the tongs. It catches on with the other guests.',
+    'You get a good grip on the edge of the tray. The cheese goes on round the table by itself.'
+  ][f.course-1]))
   const article=trophies(c).find(k=>taste(k)===target)
   if(article)g('ruin','Produce the '+prop(article).toLowerCase(),'Spend the stolen prize on a matching guest. +5 infamy and 5 coin.',()=>{
     actUp(c,target,5,5,'“Perhaps you can explain,” you begin. '+guest(f)+' cannot. '+folk[article][4]+' They try to pay you to put it away. You take the money, then pass it round.')

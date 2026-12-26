@@ -15,7 +15,7 @@ const alias=(f,s)=>f.title?.s===s?'“'+f.title.name+'” · '+strain(s):strain(
 const time = (f,s) => [6,14,10][s[2]] - (f.wall ? 3 : 0)
 const bedName = ['Gate','Pump','South','Gable','Hive']
 const ready = (c,b) => b && b.at <= c.hour
-const beds = f => f.beds.map((b,i)=>b ? bedName[i]+' · '+strain(b.s) : bedName[i])
+const beds = f => f.beds.map((b,i)=>b ? bedName[i]+' · '+alias(f,b.s) : bedName[i])
 const yieldOf = (s,fed=false) => [
   [filling[s[0]], (s[2]==='1'?3:1)+Number(fed)],
   [casing[s[1]], s[2]==='2'?2:1]
@@ -243,8 +243,15 @@ const breeds = {
 }
 const diets = [['plotHoney','silk'],['plotPepper','coal'],['plotMilk','spoon'],['ink','star'],['bread','buff']]
 const hen = (kind,now)=>({kind,at:now+breeds[kind][1],eggs:0})
-const henName = (h,i)=>['Pip','Pin','Penny','Pancake'][i]+' · '+breeds[h.kind][0]
+const henNames = ['Pip','Pin','Penny','Pancake']
+const henName = (h,i)=>henNames[i]+' · '+breeds[h.kind][0]
 const slots = f => f.loft ? 4 : 2
+// Emptying any part of a full nest starts a fresh laying interval.
+// A partly filled nest keeps its clock, including any scattered grain.
+function takeEggs(c,h,n){
+  if(n&&h.eggs===2)h.at=c.hour+breeds[h.kind][1]
+  h.eggs-=n
+}
 function flock(c,add) {
   const f=c.f, i=f.hen, h=f.hens[i], group='Henhouse'
   if(i===null) {
@@ -260,8 +267,7 @@ function flock(c,add) {
     const marked=f.hens.filter(v=>v?.mark).length
     function gather(keep){
       for(const v of f.hens)if(v){
-        if(v.eggs===2) v.at=c.hour+breeds[v.kind][1]
-        v.eggs=keep&&v.mark?1:0
+        takeEggs(c,v,v.eggs-(keep&&v.mark?1:0))
         if(!keep)v.mark=null
       }
       const n=total-(keep?marked:0)
@@ -269,12 +275,18 @@ function flock(c,add) {
       c.log('You count '+n+' warm egg'+(n===1?'':'s')+' into the straw. '+(keep?'The coloured shells stay warm under the hens.':'The hens count too.'))
     }
     if(marked&&total>marked)add('unmarked','Gather only unmarked eggs · '+(total-marked),{group,hint:'Leave the marked eggs to hatch later.'},()=>gather(true))
-    if(total)add('gather','Gather all the eggs',{group,hint:total+' eggs. Marked eggs lose their colours in the basket.'},()=>gather(false))
+    if(total)add('gather','Gather all the eggs',{group,hint:total+' egg'+(total===1?'':'s')+'. Marked eggs lose their colours in the basket.'},()=>gather(false))
     return
   }
-  add('leavehen','Close the run',{group,hours:0},()=>{f.hen=null; c.log('The latch needs a half twist to outwit Pip.')})
+  add('leavehen','Close the run',{group,hours:0},()=>{f.hen=null; c.log('The latch needs a half twist to outwit '+henNames[i]+'.')})
+  const plain=h.eggs-Number(!!h.mark)
+  if(plain)add('nest','Gather from this nest · '+plain,{group,hint:h.mark?'Leave the marked egg under her.':'Leave the other nests alone.'},()=>{
+    takeEggs(c,h,plain)
+    c.give('plotEgg',plain)
+    c.log(h.mark?'You take the cool one from the edge. She pulls the coloured egg in under her with one long toe.':'She leans round to see what you’re doing with her breakfast.')
+  })
   const grain=ingredient(c,'grain')
-  if(h.diet&&h.eggs<2)add('waitEgg','Wait for the '+breeds[h.diet][0]+' egg',{group,hours:h.at-c.hour,
+  if(h.diet&&h.eggs<2)add('waitEgg','Wait for the '+breeds[h.diet][0]+' egg',{group,scheduled:true,hours:h.at-c.hour,
     hint:'Time passes everywhere. Leave the egg in the nest.'},()=>c.log('You wait outside the run until the first proud shout of the new laying.'))
   if(grain&&!h.ration&&h.eggs<2)add('grain','Scatter '+c.item(grain).name,{group:'Feed bin',cost:{[grain]:1},
     hint:'Bring the next egg forward by four hours without changing breed. Gain litter. Heart 3 brings it forward eight hours.'},()=>{
@@ -283,17 +295,25 @@ function flock(c,add) {
   })
   if(h.mark) {
     const kind=h.mark
+    const full=f.hens.filter(Boolean).length>=slots(f)
     add('brood','Set a '+breeds[kind][0]+' egg',{group,hours:12,
       hint:breeds[kind][2]+' Brood for 12h.',
-      disabled:f.hens.filter(Boolean).length>=slots(f)?'Make room in the henhouse first.':undefined},()=>{
-      if(h.eggs===2) h.at=c.hour+breeds[h.kind][1]
-      h.eggs--; h.mark=null
+      disabled:full?'Make room in the henhouse first.':undefined},()=>{
+      takeEggs(c,h,1); h.mark=null
       let j=f.hens.indexOf(null)
       if(j<0) j=f.hens.length
       f.hens[j]=hen(kind,c.hour+12)
       f.hen=null
       c.xp('wild',2)
       c.log('Hour eleven. A tiny nail scratches at the inside of the egg. Hour twelve. '+henName(f.hens[j],j)+' is standing on the cat.')
+    })
+    if(full&&kind!==h.kind)add('succeed','Hatch a '+breeds[kind][0]+' and rehome the mother',{group,hours:12,
+      hint:'The chick takes her place. '+breeds[kind][2]+' The ferryman pays 4 coin for '+henName(h,i)+' and takes any spare egg.'},()=>{
+      f.hens[i]=hen(kind,c.hour+12)
+      f.hen=null
+      c.give('coin',4)
+      c.xp('wild',2)
+      c.log('The ferryman waits out the twelve hours with a handkerchief laid over his knee. At the first tapping he uncovers four pennies. “I like a hen with a reference.” He tucks the mother into his jacket. The chick inherits the name on the door. '+henName(f.hens[i],i)+'.')
     })
   } else if(!h.diet) {
     for(const [item,kind] of diets) add('diet'+kind,'Feed '+c.item(item).name,{group,cost:{[item]:1},
@@ -514,12 +534,12 @@ export default {
     if((c.at==='plotKitchen'||c.at==='plotYard')&&!f.claim) return 'Maud Buck is looking for a tenant. She asks only that you keep an ear open for her boy.'
     if(c.at==='plotYard') {
       const b=f.beds[f.focus]
-      return (b?strain(b.s)+' · '+(ready(c,b)?'ripe':ripens(c,b)+'h to ripen')+(b.seed?' · seed set for '+strain(b.seed):'. Cross two ripe vines to save a new line.')+'\n\n':'')+
+      return (b?alias(f,b.s)+' · '+(ready(c,b)?'ripe':ripens(c,b)+'h to ripen')+(b.seed?' · seed set for '+strain(b.seed):'. Cross two ripe vines to save a new line.')+'\n\n':'')+
         f.book.length+'/48 seed lines · '+f.grown.length+' harvested varieties · '+f.litter+' litter. Seeds last forever. Ripe gourds keep on the vine.'
     }
     if(c.at==='plotKitchen'){
       const h=f.hens[f.hen]
-      return h?henName(h,f.hen)+' · '+h.eggs+'/2 eggs. '+(h.mark?'A '+breeds[h.mark][0]+' egg is ready to set.':h.diet?'A '+breeds[h.diet][0]+' egg in '+(h.at-c.hour)+'h.':'Feed her to choose the next chick.'):
+      return h?henName(h,f.hen)+' · '+h.eggs+'/2 eggs. '+(h.mark?'A '+breeds[h.mark][0]+' egg is ready to set.':h.diet?'A '+breeds[h.diet][0]+' egg in '+(h.at-c.hour)+'h.':h.eggs===2?'Gather eggs to start her laying again.':'Next egg in '+(h.at-c.hour)+'h. Feed her to choose the next chick.'):
         f.hens.filter(Boolean).length+'/'+slots(f)+' hens. A full nest stops laying. Feed a hen before she lays to hatch a new breed.'
     }
   },
@@ -551,6 +571,11 @@ export default {
     })
   },
   tests:[
+    {name:'A full loft can change one breed and keep the other nest',steps:[start,plant(0,'000'),plant(1,'111'),mature,
+      'plot:bed0','plot:cut','plot:bed1','plot:cut','go:plotKitchen','plot:hen0','plot:nest','plot:dietsilk','plot:waitEgg','plot:brood',
+      mature,'plot:hen0','plot:nest','plot:dietcoal',mature,'plot:nest','plot:succeed'],
+      check:c=>c.f.hens[0].kind==='coal'&&c.f.hens[0].eggs===0&&c.f.hens[0].at===c.hour+12&&
+        c.f.hens[1].kind==='silk'&&c.f.hens[1].eggs===2&&c.count('plotEgg')===5&&c.has('cloth',2)},
     {name:'A measure each of rose and gourd honey',steps:['go:green','go:market','buy:herb','go:green','flora:look','flora:stock',
       'flora:rearbee','flora:runblooms','rest','rest','flora:lift','go:woods','go:plotYard','plot:claim',plant(0,'111'),plant(1,'000'),
       'plot:bed0','plot:waitCrop','plot:cut','plot:bed1','plot:cut','go:plotKitchen','plot:cordial'],

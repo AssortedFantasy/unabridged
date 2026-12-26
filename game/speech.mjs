@@ -7,7 +7,7 @@
 // and projection(c) without depending on this module's presence.
 import {names,seats,modes,detail,gear,voiceBonus,rate,paid,stock,coach,schoolScene,terms} from './speech/voice.mjs'
 import {cases,result,afterlife,planks} from './speech/rooms.mjs'
-import {room,location,address,debate,debateScene,dueText,experience,checkDebt} from './speech/council.mjs'
+import {room,location,address,debate,debateScene,dueText,experience,checkDebt,promised} from './speech/council.mjs'
 import {shift,shiftScene} from './speech/strike.mjs'
 import {examine,examScene,makeGood,fileName} from './speech/exam.mjs'
 
@@ -52,7 +52,7 @@ function scene(c) {
   if(!Object.hasOwn(places,c.at))return
   const f=c.f,k=room(c)
   if(!f.joined)return 'A piece of paper pinned to the door. “Ask for Marn. A person to speak at the meeting wanted. No fee.”'
-  if(f.floor)return debateScene(c)||task(c)
+  if(f.floor)return [debateScene(c)||task(c),dueText(c)].filter(Boolean).join('\n\n')
   if(f.menu)return schoolScene(c)
   if(k<0)return examScene(c)
   if(k===0&&f.stoppage)return shiftScene(c)
@@ -60,14 +60,26 @@ function scene(c) {
   return notice+(k===3&&!f.called?'\n\nInstructions · '+(f.draft.map(i=>planks[i][0]).join(', ')||'none')+'.':'')+
     (f.exposed[k]&&!f.fixed[k]?'\n\nA witness you named needs help.':'')
 }
-function local(c,add,k){
+function slipPay(f){
+  if(f.finding==='lockout')return 'One of the new men passes you three pennies through a gap in the staves. The place where Marn kept her coat has been painted over.'
+  if(f.examination[0]==='pass')return 'The boy at the winch gives you three pennies. Marn has her back to you.'
+  if(f.finding==='partners')return 'They take three pennies from the gang’s box. It takes two hands to open it. Marn has one of the keys.'
+  if(f.results[0]===0)return 'The girl with the slate has put you down from the minute you came over the hill. Three pennies from the office, still cold.'
+  if(f.results[0]===1)return '“You’re on today.” Marn points to your name on the list. The clerk pays you three pennies through the hatch. There are still four men under the steps.'
+  if(f.results[0]===2)return 'Marn pays you three pennies out of her own pocket. She waits while you find somewhere to put them apart from Rook’s money.'
+  return 'Marn gives you three pennies out of her own pocket.'
+}
+// Each district's day job can be done while a pledge is due, even during
+// another meeting. Only one debate can hold the floor at a time.
+function local(c,add,k,pledgeOnly=false){
   const f=c.f
   if(k===0){
     add('rig','Rig the slip before the bell',{group:'The early shift',hours:2,hint:'Take an early turn for 3 coin. First-hand knowledge for the hands.'},()=>{
       c.give('coin',3)
       c.xp('craft',2)
-      c.log('The fairlead has to be freed with a hammer. Ten minutes before the bell the first cart is already on the boat. '+(f.examination[0]==='pass'?'The boy at the winch gives you three pennies. Marn has her back to you.':'Marn gives you three pennies out of her own pocket.'))
+      c.log('The fairlead has to be freed with a hammer. Ten minutes before the bell the first cart is already on the boat. '+slipPay(f))
     })
+    if(pledgeOnly)return
     if(f.claims[1]===null)add('dress','Help change Cott’s dressing',{group:'The early shift',cost:{cloth:1},hint:'First-hand knowledge for the parish.'},()=>{
       c.xp('heart')
       c.log('Cott puts the back of his head against your shoulder. “Bear down a bit, will you? If I’m going to shove it helps to have something to shove against.”')
@@ -86,7 +98,7 @@ function local(c,add,k){
     c.xp('lore')
     c.log(f.examination[3]==='pass'?'Holt returns the papers through a slot in the wall. In red pencil under your name he has put the date of the hearing.':'“You have the total right,” Holt says. “I’d like the date, though, if you think you can find me that.” You turn the little heap of slips over twice before you see it.')
   })
-  makeGood(c,add,k)
+  if(!pledgeOnly)makeGood(c,add,k)
 }
 function actions(c,add){
   const f=c.f,k=room(c)
@@ -98,7 +110,10 @@ function actions(c,add){
     })
     return
   }
-  if(f.floor)return debate(c,add)
+  if(f.floor){
+    if(k>=0&&promised(c,k))local(c,add,k,true)
+    return debate(c,add)
+  }
   if(f.menu){
     add('back','Return to the meeting',{group,hours:0},()=>{
       f.menu=''
@@ -163,6 +178,11 @@ const tests=[
     check:c=>c.done('speech:barred')&&c.done('speech:back')&&c.f.trades},
   {name:'A meal promised',steps:[entry,S('floor','promise1','adjourn'),G('quay'),'fish',G('market','pass','ruin','speechAlms'),S('mealRun')],
     check:c=>c.f.debts[1].state==='kept'&&c.has('speechToken')},
+  {name:'A late signature from the chapel',steps:[entry,S('proof','floor','cover','promise1','say0','say0','say0','say0'),
+    G('quay'),'fish',G('market','pass','ruin','speechAlms'),S('mealRun'),G('ruin','pass','market','quay','speechRoom'),S('vouch2','resolve0')],
+    check:c=>c.done('speech:day')&&c.f.debts[1].state==='kept'&&c.f.ledger[0].join('')==='0000'},
+  {name:'The notice came too late',steps:[entry,S('floor','promise2'),G('quay'),Array(9).fill('rest'),G('speechRoom')],
+    check:c=>c.f.floor.votes[2]===0&&c.f.debts[2].state==='broken'&&c.f.trust[2]===-2},
   {name:'A rate by choice',steps:[entry,S('privateSettle','kit','terms','back'),'go:quay','fish'],
     check:c=>c.count('coin')===22&&c.f.trades},
   {name:'Marn crosses out one name',steps:[cheap,S('file0','pass','file1','admit','file2','admit','file3','admit','judgment','kit','terms'),

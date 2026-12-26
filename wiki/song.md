@@ -23,7 +23,7 @@ Each poet uses bowl, oar, scar and egg once apiece. **Bowl beats oar, oar beats 
 
 The first and third exchanges show two possible attacks. The other one comes next. Watch the lips to see which comes first. Guile 3 gives a second look. You can leave the ring without penalty. Winning makes you famous at the local post.
 
-Ask around before a bout to learn a scandal. Exposing a rival on the last exchange gives 4 cheers and doubles the first prize, but you must repair the harm before they’ll help you.
+Ask around before a bout to learn a scandal. Exposing a rival on the last exchange gives 4 cheers and doubles the first prize, but you must repair the harm before they’ll help you or agree to a rematch.
 
 Guile 4, fluent Crossing or returning [Kett’s voice](heist.md) lets you bring the last insult forward and see it on exchange two or three. With Voice, fluent Yard or a full house in Lorn’s theatre circuit, you can call for one extra cheer after two exchanges.
 
@@ -71,6 +71,8 @@ Five friendships give instant passage between posts. Hear all thirteen tellings 
 ### The homecomings
 
 Attend the bucket council for the thirteenth telling, **Forty hosts**. Talk to each crew before sending them. The vote in their own port counts **six hours after launch**. Rumours arriving that hour count. Later changes never imprison a free crew.
+
+To escort a boat, return to a telling post and compose a **Forty hosts** poem. Keep it in hand and sail back to the inner shore. Sit with a crew, then **Sail with** them. You spend the whole six hours aboard. Just after any runners arrive, the crew sings to the first circle you addressed, even if they’ve stopped listening to you. That circle adopts Forty hosts before the vote. Pick one of the two backing a dangerous majority. If the port is unanimous, you’ll need more help.
 
 | Vote on arrival | Outcome |
 | --- | --- |

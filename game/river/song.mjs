@@ -35,7 +35,9 @@ const tale=(g,a,b)=>{
   }
   return books[g].meetings[pairs.indexOf([a%4,b%4].sort().join(''))]
 }
-const crew=(f,g)=>[4*g,4*g+1,4*g+2,4*g+3,f.history[g-2]?.heir??24,f.history[g-1]?.heir??25]
+// A buried verse leaves room for a living answer to echo in place of the
+// newest pilot. It never changes the previous helm or the older echo.
+const crew=(f,g)=>[4*g,4*g+1,4*g+2,4*g+3,f.history[g-2]?.heir??24,f.song.answer??f.history[g-1]?.heir??25]
 const pilot=(f,g)=>f.history[g-1]?.heir??-1
 const start=(f,g)=>3+(f.history[g-1]?.port??0)
 const limit=f=>1+Number(f.tow)
@@ -58,7 +60,8 @@ function plan(f,g,s){
     knots+=Number(kin(a,b))+Number(r.stop>=0)
     if(old(g,a)&&old(g,b))grave=true
     legs.push(r)
-    log.push(line(a,b)+'\n'+tale(g,a,b)+(r.hit?' You take the mud with a jar that knocks a wooden tooth out of the song. Back to the nearest channel.':'')+(r.desc?'\n'+r.desc:''))
+    const remembered=kin(a,b)&&[a,b].includes(s.answer)?'\n'+voices[s.answer][6]:''
+    log.push(line(a,b)+'\n'+tale(g,a,b)+remembered+(r.hit?' You take the mud with a jar that knocks a wooden tooth out of the song. Back to the nearest channel.':'')+(r.desc?'\n'+r.desc:''))
     at=r.to
   }
   return {at,knots,grave,legs,log}
@@ -79,7 +82,8 @@ export function deck(f){
   const g=f.history.length,book=books[g],s=f.song,n=s.order.length,i=Math.floor(n/2),p=pilot(f,g)
   const r=plan(f,g,s)
   const intro='Year '+g*28+' · '+book.title+' · '+f.boat+'\n'
-  if(f.read)return intro+book.head+'\n\n'+crew(f,g).slice(0,4).map(x=>name(x)+' · '+voices[x][4]).join('\n\n')
+  if(f.read)return intro+book.head+'\n\n'+crew(f,g).slice(0,4).map(x=>name(x)+' · '+voices[x][4]).join('\n\n')+
+    (r.log.length?'\n\n'+r.log.join('\n\n'):'')
   if(n===6)return intro+r.log.join('\n\n')+note(s)+'\n\n'+r.knots+' new knots for the return. '+(r.grave?'The buried verse is audible. ':'')+'Choose a living caller to keep the boat. This fixes the crossing.'+(g<5?' Their voice will stay in the wood for two generations.':'')+'\nPilots so far · '+(f.history.map(h=>family(h.heir)).join(', ')||'none')+'. All four houses together can turn the town on the return.'
   const notes=r.legs.map((l,j)=>line(s.order[j*2],s.order[j*2+1])+' → '+l.to+' '+l.label)
   const t=adjustment(s.trim[i])
@@ -104,11 +108,26 @@ export function sing(c,add){
     for(const j of crew(f,g))if(!s.order.includes(j)){
       const v=voices[j],label=name(j)+(old(g,j)?' (echo)':'')+' '+signed((call?1:-1)*v[1])
       const k=call?null:leg(g,i,r.at,a,j,p,s.trim[i])
-      const hint=call?v[2]+'…'+(old(g,j)?'':' · If chosen as pilot: '+key[j%4]):'…'+v[3]+' '+names(g,a,j)
+      const hint=call?v[2]+'…'+(old(g,j)?'':' · If chosen as pilot: '+key[j%4]):'…'+v[3]+' '+names(g,a,j)+(kin(a,j)&&[a,j].includes(s.answer)?' · Hear the life of '+name(s.answer):'')
       add('v'+j,label+(k?' → '+k.to+' '+k.label:''),{group:call?'Call':'Answer',hint,hours:0},()=>{
         s.order.push(j)
         c.log(call?name(j)+' · '+v[2]+'…':line(a,j)+'\nChannel '+k.to+' · '+k.label+'. '+(k.desc||''))
       })
+    }
+    const last=f.history[g-1]
+    if(!n&&last?.grave){
+      const echo=s.answer??p
+      for(const j of [p,...last.order.filter((x,t)=>t%2&&!old(g-1,x))])if(j!==echo){
+        const back=j===p
+        add('recall'+j,(back?'Restore ':'Call back ')+name(j)+' '+family(j)+' '+signed(voices[j][1]),{
+          hours:0,group:'Buried verse',
+          hint:'Replace the echo of '+name(echo)+' for this crossing. '+(back?'':('Pair with '+name(4*g+j%4)+' for a family story. '))+name(p)+' keeps the helm.'
+        },()=>{
+          if(back)delete s.answer
+          else s.answer=j
+          c.log(back?'The familiar weight on the thwart.':('A little movement in the wood. Once, twenty-eight years ago, a voice sang “'+voices[j][3]+'” Now it comes in first.\n\n'+voices[j][4]))
+        })
+      }
     }
     const pull=(v,label,hint='One pull. Replaces any adjustment to this leg.')=>{
       if(v===s.trim[i])return
@@ -133,6 +152,7 @@ export function sing(c,add){
         f.song=freshSong()
         c.log(r.log.join('\n\n'))
         c.log(name(j)+' · '+voices[j][5]+'\n\n'+books[g].after)
+        if(r.grave&&g<5)c.log('The buried verse leaves a hollow in the wood. Before the next call you can give the pilot’s echo to somebody who only got to answer.')
         if(g>=f.high){c.xp(traits[j%4],2);f.high=g+1}
         if(!g&&!c.done('river:boat')){c.give('riverShaving');c.mark('boat','Sang a town on to the back of a fish')}
         if(g===5){

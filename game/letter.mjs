@@ -64,7 +64,7 @@ function actions(c,add) {
     f.page='desk';c.move('ink');c.log('Outside the sand lies white against the black of the pier.')
   })
   if(f.due) {
-    add('wait','Wait for the carriers',{hours:f.due-c.hour,hint:'You can also leave and do something else.'},()=>{
+    add('wait','Wait for the carriers',{scheduled:true,hours:f.due-c.hour,hint:'You can also leave and do something else.'},()=>{
       c.log('Orla turns the spare chair round toward the sea.')
     })
     add('manifest','Inspect the travelling bags',{hours:0},()=>c.log(f.flight.map(x=>x.title+(x.trip?' · on the road':' · waiting')).join('\n')))

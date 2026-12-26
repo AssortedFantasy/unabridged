@@ -14,6 +14,8 @@ One steering pull changes a landing by one channel. Set it **before** picking th
 
 Choose a living **caller** to inherit. They lend you their trade next time and their voice for two crossings. Before sailing you can carve a line underneath the bench. Look for your words and the results of your visits when the next generation boards.
 
+If the echoes sang together, **Call back** a living singer who answered in that crossing. Do this before the first call of the next year. They replace the newest echo for one crossing and the pilot keeps the helm. Pair the returning singer with their own kin to hear what became of them. The passenger roll includes each completed line and its story.
+
 Rewind at the Pitch House to rewrite any year and everything after it. You can reread the old chapters or sing the entire song there.
 
 ## Connections

@@ -143,6 +143,12 @@ function backoffice(c,add){
 }
 function casework(c,add){
   const f=c.f,q=f.q
+  if(f.pall&&!q.bank.husbands){
+    add('qhusbands','Call in the wedding party',{group:'Voices',hours:0,hint:'Thirteen husbands · spite 4. One outside voice.'},()=>{
+      q.bank.husbands='hire'
+      c.log('Patience sets a bench on top of the stool. “All facing the same way, gentlemen. We had a nasty accident with a debating society.”')
+    })
+  }
   if(c.done('confession:judge')&&!q.read&&Object.keys(q.writs).length){
     const k=Object.keys(q.writs)[0]
     add('qjudge','Clear '+owner(k)+' with the judge’s hour',{group:'Long Laundry',hint:'Make an honest hire without paying. Once only.'},()=>{

@@ -41,7 +41,7 @@ const patterns=[
   ['afterSeal',{afterTile:1,afterDust:1},['gem','precious','crystal'],'The face of the ring bears the signature of an official removed from office on the day his city fell.',2]
 ]
 export const block=()=>({
-  ...benchInit(),tenants:false,woodpile:0,pots:0,roof:0,sickroom:false,
+  ...benchInit(),tenants:false,woodpile:0,pots:0,roof:0,sickroom:false,sponsors:[],
   lodgers:[],placed:[],street:[],warmPot:false,beds:0,
   issue:'',supplyPage:0,ordinance:''
 })
@@ -82,6 +82,35 @@ const rooms=[
 const roomFor=f=>2+f.beds
 const dry=f=>f.roof>=2
 const bedroll=i=>rooms[i][0]
+// Each friend signs once. The undertaking survives a move out of Eight Ladles.
+// It can stand in for a placement requirement OR save a family facing eviction.
+const introductions=[
+  [0,0,'Merel lays out a sheet. Nim holds up one end and her son the other. “There,” says Merel. “A wall you can take down whenever you please.” She knows two rooms across the hall from the laundry.'],
+  [0,1,'“Will you turn the mangle for me?” Hob goes white. Merel looks at his gloves. “Good,” she says. “I need somebody who knows when to stop it.” She has a shop to let under the laundry.'],
+  [1,1,'Kite puts his knife and fork down inside his sleeves and finishes his supper that way. After a while he and Hob get to talking about the kind of spoon you could tuck in a cuff. Kite offers to pay for the first dozen in advance.'],
+  [1,2,'Kite interrupts the first brother’s story about a fish. The second brother interrupts Kite. By the time the dishes are done the wives have got the name of his old landing and the offer of a berth.'],
+  [2,3,'Ossa holds Gerda’s letter over the steam. The gum gives way. Sure enough there is an older deed under the letterhead. “I used to teach him to paste,” says Gerda.'],
+  [2,4,'Ossa uncurls a strip of her own collar. “Prisoners?” she asks. Etta shakes her head. “We kept the keys.” Ossa draws a precise little box on the form for people nobody thought would come.']
+]
+const signers=['Merel','Uncle Kite','Ossa']
+const backing=(f,id)=>f.sponsors?.find(p=>p.id===id&&!p.spent)
+export function introductionsAtHome(c,add,desk){
+  const f=c.f
+  for(const [host,id,story] of introductions){
+    if(!f.family.includes(host)||!f.friends.includes(host)||!f.lodgers.some(r=>r.id===id))continue
+    if(f.sponsors?.some(p=>p.host===host||p.id===id))continue
+    const cost=1+rooms[id][1]
+    desk(c,add,'Tarry Row')('sponsor'+host+id,'Introduce '+bedroll(id)+' to '+signers[host],{
+      season:true,disabled:f.stew<cost?'Need '+cost+' stew':'',
+      hint:cost+' stew. Your friend can sign only once. Waive the placement requirement after a good year, or spend the promise automatically to prevent one eviction.'
+    },()=>{
+      f.stew-=cost
+      f.sponsors??=[]
+      f.sponsors.push({host,id,spent:false})
+      c.log(story+' '+signers[host]+' signs the back of the rent book.')
+    })
+  }
+}
 const people=f=>f.lodgers.reduce((a,x)=>a+rooms[x.id][1],0)
 const unseen=f=>rooms.map((_,i)=>i).filter(i=>!f.placed.includes(i)&&!f.street.includes(i)&&!f.lodgers.some(r=>r.id===i))
 function need(c) {
@@ -107,7 +136,15 @@ export function year(c) {
   const leaving=[]
   for(const r of f.lodgers) {
     if(shortage) {
-      if(++r.cold>=2) leaving.push(r.id)
+      if(++r.cold>=2) {
+        const p=backing(f,r.id)
+        if(!p)leaving.push(r.id)
+        else {
+          p.spent=true
+          r.cold=1
+          c.log(signers[p.host]+' tears the promise out of the rent book and puts it into the coal man’s hand. One more year for '+bedroll(r.id)+'. The signature is gone.')
+        }
+      }
     } else {
       r.cold=0;r.years++
     }
@@ -127,7 +164,10 @@ export function rowText(c) {
   if(!f.tenants) return 'Merel has the keys to three rooms above a candle shop. She is looking for someone to do the books and turn the people away when the beds are full. The rooms can stay shut while you decide.'
   const n=need(c)
   return stocks(f)+'\n\nAt New Year · '+n.food+' meals, '+n.heat+' fuel at present ('+n.kind+' on the west bank). Fuel rises in wet or freezing weather. With empty stores a family will endure one bad year. Filling the pantry or settling families takes no season.'+
-    (f.lodgers.length?'\n\n'+f.lodgers.map(r=>bedroll(r.id)+' · '+(r.cold?'cold, will leave on next shortage':r.years?'ready for a permanent home':'needs a good New Year')).join('\n'):'')+
+    (f.lodgers.length?'\n\n'+f.lodgers.map(r=>{
+      const p=backing(f,r.id)
+      return bedroll(r.id)+(p?' · backed by '+signers[p.host]:'')+(r.cold?' · cold, '+(p?'next shortage spends the signature':'will leave on next shortage'):'')+(r.years?' · eligible for placement':' · needs a good New Year')
+    }).join('\n')+'\nFriends at Eight Ladles Lane can sponsor lodgers over supper.':'')+
     (f.street.length?'\nOutside · '+f.street.map(bedroll).join(', '):'')
 }
 const projects=[
@@ -150,7 +190,7 @@ function donate(c,add,desk) {
     return
   }
   const [key,label,tags,n,,enabled,apply,line]=choice
-  const stock=[...new Set(tags.flatMap(t=>c.tagged(t)))].filter(k=>!c.wears(k) && !c.item(k).slot && !c.item(k).tags.includes('key'))
+  const stock=[...new Set(tags.flatMap(t=>c.tagged(t)))].filter(k=>!c.wears(k) && (!c.item(k).slot || k==='afterCandle') && !c.item(k).tags.includes('key'))
   const pages=Math.max(1,Math.ceil(stock.length/6)),page=f.supplyPage%pages
   for(const id of stock.slice(page*6,page*6+6)) give('bring'+id,label+' · '+c.item(id).name,{cost:{[id]:n},hours:['coal','food'].includes(key)?0:1},()=>{
     apply(f,c,id);f.issue=''
@@ -206,7 +246,9 @@ export function blockActions(c,add,desk) {
     }
     for(const {id,years} of f.lodgers) {
       const [label,hint,test]=needs[id]
-      add('place'+id,label,{group:'Permanent homes',hint,disabled:!years?'Stay through one good New Year':!test(f,c)?hint:'',cost:id===2&&c.trait('sail')<2?{afterReed:1}:{}},()=>{
+      const p=backing(f,id)
+      add('place'+id,label,{group:'Permanent homes',hint:p?signers[p.host]+' has signed for them.':hint,disabled:!years?'Stay through one good New Year':!p&&!test(f,c)?hint:'',cost:!p&&id===2&&c.trait('sail')<2?{afterReed:1}:{}},()=>{
+        if(p)p.spent=true
         f.lodgers=f.lodgers.filter(x=>x.id!==id)
         f.placed.push(id)
         f.bowls+=3;f.public++

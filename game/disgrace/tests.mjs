@@ -6,6 +6,10 @@ const roll=s=>s.split(' ').map(k=>'!confession:'+k).join(' ')+' '
 const two='h pastwidow @green @market h qstart qhire @quay h qstart pass @free @spire h qstart qchair1 qseatmarket pass @brass @confessionRoom !confession:take '
 const hearing=roll('callm callm calln bench fileshift filesame seal jig rogue up')
 export default [
+ test('The thirteenth knock','salt','h meet pasthorse @green h new @market @quay h rose tell @free h join callsalt spoon spoon spoon drop @quay @free h pall qstart qhusbands',
+   c=>c.done('disgrace:drop')&&c.done('disgrace:pall')&&c.count('coin')===13&&c.f.q.bank.husbands==='hire'),
+ test('Thirteen men on one stool','','h meet pasthorse @green h old @market @quay @free h join spoon spoon spoon fail pall @spire h qstart qhusbands qchair1 qseathusbands qchair1 qcueyes pass',
+   c=>c.done('disgrace:fail')&&c.f.q.chairs[1]==='husbands'&&!!c.f.q.done.spire),
  test('The five committees','','h pastwidow qstart qbarter @green @woods h qstart qchair2 qseatinn pass '+
     '@green @market h qstart qhire @pass @mine h qstart qhire qchair1 qseatmine qchair2 qseatwidow pass '+
     '@pass @market @quay h qstart qchair1 qseatchorus pass @free @spire h qstart qchair1 qseatmarket pass '+

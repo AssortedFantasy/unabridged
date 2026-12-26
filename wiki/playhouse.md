@@ -10,7 +10,7 @@ Meet **Must** directions to clear a scene. “At curtain” checks only after th
 
 One trick per scene is free. Bolt holds a whole room. Glue stops every exchange that beat. Roll sends everyone one room forward from Bed to Bath to Bar and around. Reverse sends everyone the opposite way from their arrow.
 
-A first bow pays 3 coin. Getting the whole extra laugh on a successful run pays another 4 once, including on a replay. Rewind without limit or ask the carpenter for a hint. Only taking a bow costs an hour. You can walk out mid-beat and come back.
+A first bow pays 3 coin. Getting the whole extra laugh on a successful run pays another 4 once, including on a replay. Rewind without limit or ask the carpenter for a hint. With three beats or fewer left, she checks whether you can still get the extra laugh from your own position before suggesting a rewind. Only taking a bow costs an hour. You can walk out mid-beat and come back.
 
 ## Connections
 
@@ -45,7 +45,7 @@ Nella can show you a line at a time from the start of a star reading. For the sh
 
 Once the ship is up, give the company a night off. Invite two people and walk them through Lorn in any order. Each has one fixed wish and a second set by your answers in the prompt box. Arrive **alone** at both kinds of street, then meet anywhere within eight shared steps. Reaching a street where the other person already stands won’t satisfy a wish. The photographer can point out a route and you can undo freely. Only taking a picture costs time.
 
-Finish at the suggested place for a second exposure, an extra story and an ink. You get 3 coin per new pair, a Night lens for three pairs and Family of fifteen for the complete album. All fifteen second exposures together pay three gems. Look through the album to reread pictures.
+Finish at the suggested place for a second exposure, an extra story and an ink. You get 3 coin per new pair, a Night lens for three pairs and Family of fifteen for the complete album. All fifteen second exposures together pay three gems. Look through the album to reread pictures. Both sitters write what became of your advice on the back. Changing an answer under the boards leaves old notes intact until you photograph the pair again.
 
 At [the Borrowed Ladder](stage.md), lighting both sides of a lantern strip adds one step to every walk. Cast a photographed pair on the Ladder’s stages for two guest cues. A double exposure lets them play together on one cue instead. Any photograph can also patch both sides of a strip at the same cut.
 

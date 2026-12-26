@@ -19,7 +19,7 @@ function answer(c){
     (home?' On the back wall of the studio I’ve begun a picture of the beach in winter. Everything is finished except the sky.':' We put the frame up on a hill the other day, with nothing in it. The money we made! You’d think nobody had ever seen a view.')+
     '\n\nI tried painting the road from '+a+' to '+b+' as it would look from '+d+'. There are considerable difficulties of perspective. I’ve made you very large.'+
     (dear?'\n\nWhen you get back I want you to show me where I went wrong with the mouth. Several times if you can spare the time.':'\n\nYou can have the original if you like. Use the lid of a biscuit tin for a frame.')+'\n\nTonio.'
-  f.letters[p]={text,stops}
+  f.letters[p]={text,stops,dear}
   f.postbag=null
   c.log('A small white bird lands on your shoulder, shifts its weight pointedly to the other foot and waits until you notice the envelope.')
   c.log(text)
@@ -54,7 +54,14 @@ export function summerPost(c,add){
     c.log(clary?'She says the name a few times. “Good.” A thick layer of sugar on the board. She writes “'+f.souvenir[p]+'” in it with her finger and slaps down the dough. When she turns it over the letters are crisp as lace.':'He has put you at the very end of the world, on a low stool, with both your feet in the sea. The sky goes on to the edge of the paper and down the wall behind you. “'+f.souvenir[p]+'.”')
     if(clary)c.give('seasideSlice',3)
     else c.give('seasideMini')
-    c.log(speaking(f,p)?(clary?'“Come here,” she says. The words have been waiting for you all day.':'You correct him about the mouth. The first time you’re very careful about the wet paint.'):(clary?'The pudding was shaped like a bishop. You laugh so hard she has to begin again.':'The portrait fits the tin exactly. You hang it up where you can both see it from the stove.'))
+    if(card.dear&&!speaking(f,p))c.log(clary?
+      'There’s a little hesitation at the end of the day, pots washed and everything put away. Then Clary gives you the broom and takes the other one herself. You sweep your way out of the shop side by side.':
+      'He asks you about the mouth again. You hand him the brush. “A little further up on the left.” He paints it so. From the edge of the world you give the pair of you a small, crooked smile.')
+    else if(card.dear)c.log(clary?'“Come here,” she says. The words have been waiting for you all day.':'You correct him about the mouth. The first time you’re very careful about the wet paint.')
+    else {
+      c.log(clary?'The pudding was shaped like a bishop. You laugh so hard she has to begin again.':'The portrait fits the tin exactly. You hang it up where you can both see it from the stove.')
+      if(speaking(f,p))c.log(clary?'“You know, I had a whole other ending to that letter.” She whispers it in your ear.':'On the back of the tin he paints the two of you as you are now, nose to nose.')
+    }
     c.mark('home'+p,'Came home to '+who+' after winter')
   })
 }
