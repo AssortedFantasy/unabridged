@@ -61,14 +61,16 @@ export function fieldScene(c){
   if(s)return intro(c,s)
   return 'Field book · '+local[c.at].map(s=>!known(c.f,s.id)?'One unreported site.':s.name+' · '+(discovered(c.f,s.id)?textCount(c,s)+' objects here.':s.lead)).join('\n')
 }
+export const compensation=(c,id)=>Math.ceil(c.item(id).value/2)
 export function appraisal(c,id){
   const f=c.f,g=f.files[finds[id].site],v=c.item(id).value
-  if(!g?.read)return Math.max(1,Math.floor(v/3))
-  return Math.max(2,v+(g.hurt?-3:rank(c,'lore')>=5?4:1)+(g.proofs?.includes(id)?4:0))
+  const proof=g?.proofs?.includes(id)?4:0
+  if(!g?.read)return Math.max(1,Math.floor(v/3))+proof
+  return Math.max(2,v+(g.hurt?-3:rank(c,'lore')>=5?4:1)+proof)
 }
 function labelPrice(c,id) {
   const f=c.f,g=record(f)
-  return 'Dealer’s estimate · '+appraisal(c,id)+' coin. '+(g.proofs?.includes(id)?'Maker identified.':'A comparison at the saleroom can raise it.')
+  return 'Base value · '+appraisal(c,id)+' coin. '+(g.proofs?.includes(id)?'Maker identified.':'Proving the maker at the saleroom adds four before any claim.')
 }
 function uncover(c,s,g) {
   const f=c.f
@@ -166,7 +168,7 @@ function examine(c,a,s,g) {
     if(!trusted)a('bind','Pay the copyist','Secure a keeper’s agreement without the wait.',agree,0,'Custody',denied,{coin:4})
   }
   if(g.debt.length) {
-    const fee=g.debt.reduce((p,id)=>p+Math.ceil(c.item(id).value/2),0)
+    const fee=g.debt.reduce((p,id)=>p+compensation(c,id),0)
     const settle=()=>{
       g.debt=[]
       c.log(owner+' enter your compensation in the record. You may negotiate an ordinary agreement again.')

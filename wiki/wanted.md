@@ -30,7 +30,9 @@ Travel hints compare watch strength with cover. **A tie goes to the watch.** Nor
 
 The first complaint normally posts after six active hours. Four hours later the King’s bench knows. All six courts know after another eight. Repeats increase the assessment and speed up posting.
 
-Select a case in **Writs and witnesses**. Settle with its witness before posting, pay by messenger, prepare a defence or work off the charge at its seat or the Last Court. A visit to the witness’s location allows both a survey and a deposition. The writ stays selected if you close the book to travel.
+Select a case in **Writs and witnesses**. Settle with its witness before posting, pay by messenger, prepare a defence or work off the charge at its seat or the Last Court. A visit to the witness’s location allows both a survey and a deposition. The witness and the hearing can be in different districts. Your journal gives both addresses. The writ stays selected if you close the book to travel.
+
+After taking a deposition you can pay the witness to leave for one active day. This costs two trust in the issuing district and adds two points to the defence you need. The watch cannot collect on that charge during the stay. The courts still circulate the paperwork.
 
 ### Freight and refuges
 
@@ -54,7 +56,7 @@ With the roll active, stand surety at [the Hundredweight](gaol.md) bridge for ea
 
 ## Connections
 
-- Selling stolen human attributes in [The court of small forfeits](heist.md) can leave old complaints on file. Allies from Rook Row help carry freight, evade scrutiny, argue your case or improve prices. A noisy robbery can open a fresh writ.
+- Selling stolen human attributes in [The court of small forfeits](heist.md) can leave old complaints on file. Allies from Rook Row help carry freight, evade scrutiny, argue your case or improve prices. A noisy robbery can open a fresh writ. The inquiry helps defend a break-in charge. Return to the first house on that writ and steal the watch book for another four defence.
 - [A Common Air](spy.md) can supply charters, escorts and allies. Private copies can draw warrants if you lack the controlling service’s charter. Some choices about people in your care are remembered too.
 - Precedents, admission and counsel’s silk from [The little door](bar.md) help in your own defence. Notice before force gives two extra hours on a fresh complaint.
 - Select a writ and surrender at [The Hundredweight](gaol.md). Work the stated hours and claim release. Even if you suspend the roll during service, the receipt discharges that case. A Year of good conduct covers another case. Fresh escapes and assistance can bring further writs, including on reopening the roll. A Visitor’s duplicate covers one inspection.
@@ -69,7 +71,7 @@ Meet the double at the issuing seat in time. Get the trophy back or hire them to
 
 An escape from inside brings your double out, restores the trophy, grants two passes and turns them into a defence witness. Their testimony adds two points even if you’ve already entered a separate exhibit. Clearing the writ also frees them, but they keep the prize.
 
-Selling the second likeness closes the writ and sets a rival loose. On your next arrival at that seat they can cost two additional coin and two heat. Confront them through Writs and witnesses. You can sell them your name or take the trophy back.
+Selling the second likeness closes the writ and sets a rival loose. On your next arrival at that seat from a different public station, they can cost two additional coin and two heat. The bill comes before inspection, even on reopening the roll. Cloth Market and the Six Courts Office count as one station. Confront the rival through Writs and witnesses. You can sell them your name or take the trophy back.
 
 ### A first case or a first pursuit
 

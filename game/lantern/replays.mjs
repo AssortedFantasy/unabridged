@@ -17,6 +17,10 @@ const twoSchools=[safe,'go:under','go:belowSlip',
     'pen other twinChime twinPost twinDam twinDam twinCloud twinon rail hullfist go toLoom toDam toPost toChime toCloud home'
   ].join(' ').split(' ').map(x=>'below:'+x),'go:under','go:lanternPier']
 export const tests=[
+  {name:'the water is a way home',steps:[path,first,run('ward walk3 walk3 walk3 walk3 walk0 skip0 walk0 lamp lamp walk1 skip1 walk1 walk2 walk2 turnC3')],check:c=>c.done('lantern:ward')&&!c.f.records.ward.clean&&c.f.records.ward.lace},
+  {name:'a lamp under a mountain',steps:[path,first,ward,run('talkward hook'),'go:under','go:belowSlip',
+    'pen namecalf rail go mooneat toLoom moonwest mooneat home'.split(' ').map(x=>'below:'+x),
+    'go:under','go:lanternPier',run('old wash walk0 lamp walk2 tooth hook')],check:c=>c.f.run.pos===15&&c.f.run.wall===-1&&c.f.run.tiles[15]==='.'},
   {name:'an extra beat from the sky',steps:[twoSchools,strip('bakery','WWWW','shift')],check:c=>c.f.run.clock===0&&c.f.run.offset===1},
   {name:'two kinds of company',steps:[safe,run('talkward hook old wash lamp walk0 hook pull old talkfoundry ice old wash ice walk0 walk0')],check:c=>c.f.run.clock===0&&c.f.run.beat===2},
   {name:'a sliver of time',steps:[path,first,'go:under','go:belowSlip','below:go','below:hook1','below:home','go:under','go:lanternPier',run('glass ward quick turnC3')],check:c=>c.f.run.beat===0&&!c.f.run.free},

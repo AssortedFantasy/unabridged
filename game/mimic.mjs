@@ -22,7 +22,7 @@ function beach(c){
   if(!f.started)return 'A sea boot is hopping along the wet sand. Every so often it stops to take a little seawater in through the eyelets. Someone has tied a label to its laces. “Good left boot. No other wanted.”'
   const goodsHome=Object.keys(f.saved).map(i=>lots[i].name).join(', ')
   return (goodsHome?'Ashore · '+goodsHome+'.':'')+
-    (f.run?' Boarding paused.':!f.open?' Bring the wedding bed and two other pieces home.':'')+
+    (f.run?' Boarding paused.':f.open?'':f.saved[8]?' Bring home '+(3-pieces(f))+' more '+(pieces(f)===1?'pieces.':'piece.'):pieces(f)>=2?' Bring the wedding bed home.':pieces(f)?' Bring the wedding bed and one more piece home.':'Bring the wedding bed and two other pieces home.')+
     (f.open?'\n'+(f.night?'A dream waits inside you.':f.home?'Pomfret is '+(f.home==='land'?'settled on the beach.':'taking passengers.'):'Next night · '+nights[f.day].name+'.')+' Customs order · '+f.order.map(k=>goods[k]).join(', ')+'.':'')
 }
 function shore(c,add){

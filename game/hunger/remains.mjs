@@ -122,9 +122,17 @@ function response(f,i) {
       h.acts.includes('drag')?'“Brisk,” he says. “God knows why I can remember what they called the horse. What was the name of the lad?”':
         '“We ate cake that week,” he says. You don’t tell him what paid for it.'][i]
 }
+function memoryAtDeath(h,i){
+  const n=h.nights.find(n=>!n.life[i])
+  if(!n||n.food[i])return ''
+  const home=n.left?'After supper you still had '+n.left+' dry '+(n.left===1?'meal':'meals')+' in the house.':''
+  const outside=n.outside?'You remember the tap on the shutter. Someone across the lane ate that night.':''
+  if(!home&&!outside)return ''
+  return ['','Bet’s bowl stayed upside down.','You can hear Nell turning her spoon over on the bare table.','Will ran his finger round the empty bowl, looking for the crack.'][i]+' '+[home,outside].filter(Boolean).join(' ')
+}
 export function lastText(c) {
   const f=c.f,i=kin(c)
-  if (i) return where(f,i)[1]+(f.house.where[i]==='dead'?'':'\n\n'+response(f,i))
+  if (i) return [where(f,i)[1],f.house.where[i]==='dead'?memoryAtDeath(f.house,i):response(f,i)].filter(Boolean).join('\n\n')
   if (f.parted.filter(Boolean).length===3) return f.word?
     'For a long time after that you go on hearing it in your own voice. “'+f.word+'”':
     'It’s time to eat. The next person who asks where you come from is waiting for you to finish.'

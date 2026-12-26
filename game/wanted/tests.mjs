@@ -9,11 +9,19 @@ const first='hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell'.
 const falseName='!path:past !path:pastcell @market !disgrace:openhere !disgrace:alias !disgrace:pastwidow !disgrace:scribe viewhome viewstreet threat viewhome viewcases writ1 viewalias blamemarket'
 const laundry='@market @quay @free @court @gaolSteps !gaol:spy !gaol:inside !gaol:corrupt !gaol:silver !gaol:hide !gaol:inside !gaol:import !gaol:spoon !gaol:close !gaol:toWash !gaol:cut !gaol:cart'
 const escapeAgain=' @court @gaolSteps !gaol:spy !gaol:toWash !gaol:inside !gaol:corrupt !gaol:silver !gaol:silver !gaol:silver !gaol:hide !gaol:close !gaol:cart'
+const raid='@market @heistDen !heist:job1 !heist:hire1 !heist:case !heist:enter !heist:to1 !heist:wire !heist:to3 !heist:to4 !heist:take !heist:to3 !heist:to2 !heist:to0 !heist:out !heist:free !heist:hire2'
+const liftBook=' !heist:enter !heist:call0 !heist:liftBook'
+const emptyStable='@market @heistDen !heist:hire0 !heist:case !heist:enter !heist:to2 !heist:ward !heist:take !heist:to3 !heist:crack !heist:to4 !heist:take !heist:hide !heist:to3 !heist:to1 !heist:take !heist:to0 !heist:out'
 export default [
+  test('The mare brings the book out of the empty stable',emptyStable+' !heist:hire2 !heist:enter !heist:to2 !heist:call2 !heist:liftBook !heist:saddlebook !rest @market viewhome viewcases writ1 question inspect plead',c=>c.done('wanted:acquitted')&&c.state.flags.heist.reports===2&&c.state.log.some(x=>x.text.includes('next Thursday'))),
+  test('A footstep and a book',raid+liftBook+' !heist:out @market viewhome viewcases writ1 question plead',c=>c.done('wanted:acquitted')&&c.state.flags.heist.bookFor===1&&!c.f.cases.length),
+  test('A dropped book stays in the house',raid+liftBook+' !heist:dropbook !heist:out',c=>!c.state.flags.heist.bookFor&&c.f.cases[0]?.house==='The House of Sittings'),
   test('The witness stays away after the van',falseName+' writ1 question pressure !rest !rest',c=>c.f.cast.until<=c.f.now&&c.f.cases[0].pressure===4&&!reward(c.f,0)),
   test('The witness stays away after a confession',falseName+' writ1 question pressure ditch !rest',c=>!c.f.cast&&!reward(c.f,0)&&c.f.now>=c.f.cases[0].due),
   test('frozen face',falseName+' viewhome pause !rest !rest sign',c=>!!c.f.cast&&c.f.now<c.f.cast.until),
   test('fleeing rival',falseName+' !rest !rest spend @green @market viewhome viewcases sellname',c=>!c.f.rival&&c.f.cases.length===0),
+  test('One town, two counters',falseName+' van spend @wantedRoom @market',c=>c.f.rival&&!c.f.rival.met),
+  test('The hotel bill waits for the roll',falseName+' van spend @green viewhome pause @market sign',c=>c.f.rival?.met&&c.state.log.some(x=>x.text.includes('hotel bill'))),
   test('another life','!path:past !path:pastchart viewstreet dip !path:trainguile !path:takepalm !disgrace:openhere !disgrace:inspect !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft !disgrace:loose !disgrace:liftLeft',c=>c.has('disXwantedRoom')&&!c.state.flags.disgrace.heard),
   test('two faces',falseName+' split',c=>c.done('wanted:mirror')&&c.f.cover===3&&!c.f.cast),
   test('rival',falseName+' van spend viewcases strike',c=>!c.f.rival&&c.has('disXmarket')),

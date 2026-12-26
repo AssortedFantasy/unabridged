@@ -1,11 +1,13 @@
 // From high. descent:line / mouth / clear (rescues), glove / glass (5/15 seals),
 // wings (all clean flights). Optional cragLace in bag adds a second hook.
-// harrow / ambulance / flags for flights. deepBathysphere, deepHorn, cragPlumb
+// harrow / ambulance / flags for flights. recall (all three young birds) can
+// bring Harrow home alive and screen a barrage once per field on later flights.
+// deepBathysphere, deepHorn, cragPlumb
 // in the bag fit the bell, bellows, keel respectively. state can be bought
 // out even after its mark, so check f.deal for the current report.
 // clapper / net / whole for the seine. snow freezes the committed plan at
 // Old Gant; town counts all families, roofs saves all, rebuilt repairs losses.
-import {cabin,turn,choose,count,depth} from './descent/wreck.mjs'
+import {cabin,turn,choose,count,depth,fledglings} from './descent/wreck.mjs'
 import {holds} from './descent/holds.mjs'
 import {tests} from './descent/replay.mjs'
 import {fleetItems,airActions,airScene,hangar} from './descent/sortie.mjs'
@@ -34,12 +36,13 @@ function briefing(c){
   if(f.tab==='repeat')return 'Revisit a cabin to recover its seal. Take it without hooks in the listed number of falls or fewer for a white wing. You can earn both together.'
   const next=holds.map((_,i)=>depth(i)).find(d=>d>n)
   return [n+'/15 cabins clear · '+f.proofs.length+' seals · '+f.wings.length+' white wings',next?'Next deck opens at '+next+' cabins.':'',f.rig?'A fall waits in '+holds[f.room].name+'. Entering another cabin replaces it.':'',
+    f.rescue[3]&&!f.recalled?'Tom’s young birds · '+f.birds.length+'/3. '+(f.birds.length===3?(f.rescue[14]?'Fly the young birds together at the winch.':'Rescue Tam to fly the birds together.'):'Keep F alive through rescue. Replays count.\nStill inside · '+fledglings.filter(i=>!f.birds.includes(i)).map(i=>holds[i].name).join(' · ')):'',
     !c.state.bag.cragLace?'Guides at Broom Hut on Mount Tod can teach you a braid that holds a second hook.':'The Tod braid holds a second hook.'].filter(Boolean).join('\n')
 }
 export default {
   id:'descent',title:'The Last Stoop',guide:{at:'high',text:'Go down to the kite winch and turn a wrecked flying palace on its side to get the passengers out.'},
   items,places,needs:['deep'],
-  init:()=>({rescue:{},proofs:[],wings:[],rig:null,room:-1,tab:'',page:false,air:null,crashes:0,best:{},harrow:false,signatures:[],deal:'',taming:'',witness:-1,seine:null,sails:{},clean:[],snow:null}),
+  init:()=>({rescue:{},proofs:[],wings:[],birds:[],recalled:false,rig:null,room:-1,tab:'',page:false,air:null,crashes:0,best:{},harrow:false,signatures:[],deal:'',taming:'',witness:-1,seine:null,sails:{},clean:[],snow:null}),
   scene(c){
     if(c.at==='descentGant')return modelScene(c)
     if(c.at==='descentPool')return seineScene(c)

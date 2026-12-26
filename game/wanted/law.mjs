@@ -172,7 +172,15 @@ export function receipt(c,prev){
 export function external(c,a,prev){
   const k=a.id
   if((c.state.flags.heist?.reports||0)>(prev.flags.heist?.reports||0)){
-    issue(c,0,'Breaking and entering',1,'market')
+    const house=c.state.flags.heist.lastHouse
+    const x=issue(c,0,'Breaking and entering',1,'market','heist:breaking','Nat Hob',
+      'The relief watchman from '+house+' has filed a claim for the reward. He says he can put a name to every face he sees on his rounds.')
+    // Repeats go on the first witness’s file. Keep the first house as the
+    // place to find that watchman, even after a raid on a different house.
+    if(!x.house){
+      x.house=house
+      c.log('The receiver knows Nat. “Always puts in for the money before anybody’s been robbed. Go back to '+house+' and get his watch book.”')
+    }
   }
   if(k.startsWith('gaol:')||k.startsWith('spy:')||k.startsWith('heist:')){
     ingest(c)

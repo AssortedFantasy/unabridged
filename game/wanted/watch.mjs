@@ -10,8 +10,12 @@ export function forecast(c,k,h=0){
   if(i<0||k===f.anchor)return
   const now=f.now+h,foreign=ward(f.anchor)!==i,guest=f.escort?.mode==='hide'
   const papers=posted(f,i,now),amount=reward(f,i,now),load=f.loads.length
-  const heat=calm(f,i,now),seeking=amount||heat>=5
-  if(!guest&&!seeking&&(!foreign||!load))return
+  // The bill comes before inspection. Its two heat can trigger a check or
+  // tip a close one, even when this arrival happens on reopening the roll.
+  const bill=f.rival?.where===k&&!f.rival.met
+  const heat=Math.min(9,calm(f,i,now)+(bill?2:0)),seeking=amount||heat>=5
+  const inspect=guest||seeking||(foreign&&load)
+  if(!inspect&&!bill)return
   const patrol=beat(i,now).includes(k),w=weatherAt(c,k,c.hour+h),night=(c.hour+h)%24<6||(c.hour+h)%24>=20
   const duty=load&&(foreign||seeking)?2+weight(f)-f.loads.filter(x=>x.lined).length:0
   const hunt=amount?Math.min(9,2+Math.ceil(amount/5)):0
@@ -20,20 +24,22 @@ export function forecast(c,k,h=0){
   const assistance=(hiding(f,k)?3:0)+Number(ally(c,1))+Number(c.done('heist:returned1'))+Number(f.trust[i]>=3)+Number(seen(c,'spyBlue')&&i===5)
   const weather=Number(w.fog||w.storm)+Number(night)
   const evasion=5+road+assistance+weather+Number(f.shade>=now&&f.shade>0)*3
-  const check=f.cover>0?'pass':strength>=evasion?'seize':strength===evasion-1?'close':'clear'
-  return {i,k,foreign,check,patrol,amount,heat,load,duty,guest,strength,evasion,papers,weather,road,assistance}
+  const check=!inspect?'hotel':f.cover>0?'pass':strength>=evasion?'seize':strength===evasion-1?'close':'clear'
+  return {i,k,foreign,check,bill,patrol,amount,heat,load,duty,guest,strength,evasion,papers,weather,road,assistance}
 }
 export function explain(x){
   if(!x)return ''
   const amount=x.amount?' · bounty '+x.amount:''
   const text={pass:'Papers cover this check',clear:'Clear',close:'Seen · +1 heat',
     seize:[x.load?'Impound top parcel':'',x.amount?'Lose up to 2 coin':'',x.guest?'Passenger seen':'',!x.load&&!x.guest&&!x.amount?'Questioned':''].filter(Boolean).join(' · ')}
-  return text[x.check]+' · watch '+x.strength+' vs cover '+x.evasion+amount
+  const bill='Rival’s bill · lose up to 2 coin and gain 2 heat'
+  if(x.check==='hotel')return bill
+  return (x.bill?bill+' · ':'')+text[x.check]+' · watch '+x.strength+' vs cover '+x.evasion+amount
 }
 export function modify(c){
   const f=c.f
   if(!f.active)return
-  const busy=f.cases.length||f.escort||f.loads.length||f.heat.some(x=>x>=5)
+  const busy=f.cases.length||f.escort||f.loads.length||f.heat.some(x=>x>=5)||f.rival&&!f.rival.met
   return a=>{
     let extra=''
     if(busy&&a.id.startsWith('go:'))extra=explain(forecast(c,a.id.slice(3),a.hours))
@@ -46,6 +52,12 @@ export function cross(c,k){
   f.anchor=k
   if(!x)return
   const {check,i,amount,guest}=x,w=wards[i]
+  if(x.bill){
+    f.rival.met=true;risk(f,i,2)
+    c.log('Someone has been living here under the name of '+f.rival.alias+'. There is a little matter of a hotel bill. '+nick(c,2)+' coin, +2 heat. Open Writs and witnesses to get even.')
+    x.bill=false
+    if(check==='hotel')return
+  }
   if(check==='pass'){
     f.cover--
     c.log('The pass goes on the spike in the sentry box. '+f.cover+' covered inspections left.')

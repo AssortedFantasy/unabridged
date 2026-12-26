@@ -39,7 +39,9 @@ Each three chips brought home pay a coin. You also keep all the chips for constr
 
 Even after fighting a keeper you can try for friendship another time. Come home with a seal earned peacefully and the keeper stands aside on future visits.
 
-Run errands for the local houses, then return to the Yard. On the tenants’ stairs, borrow one friend’s help and hear their household question. You can change companions whenever you like. Household decisions are permanent.
+Run errands for the local houses, then return to the Yard. On the tenants’ stairs, borrow one friend’s help and hear their household question. You can change companions whenever you like. Household decisions are permanent. After the train assembly, revisit households you’ve settled at Three or Nine to run their night cars.
+
+Rubber stops lightning and the arcs from blue wire eels on nearby streets. On their own street they can still bite you.
 
 ### A second rat
 
@@ -117,6 +119,14 @@ Bring home three different seals and settle two households. On the train run, co
 For the claw you can fight, or help the cat while it’s quiet. With the Runner kit, throw silk at the paw and ease out the splinter with a pin. Soap and smoke work as well. [Mott’s stop](miller.md) can replace the pin. Return alive to keep the claw. If you missed it on the train, **Go back for the big paw** in the Yard, even after voting.
 
 The assembly’s choice is final. The eaves give a leap and a ride to the Blue Stair. The drains give stronger cuts and a ride to the Lantern Sea. Make peace in all six districts before voting to keep both routes and get a ladle with every kit. Each ride costs one chip.
+
+### Night service
+
+On an ordinary outing, choose a night car instead of an errand or gift. It starts on your street and moves once per beat from the next beat onward. Change its signal for free. Braking holds it still until you send it on. A pipe diversion lasts one beat, then the previous signal resumes. Finish and surface safely for eight chips and a permanent improvement to that companion. Open one line per outing.
+
+- **Maud** needs the car at Twelve when you reach Six. From Three, send the car back and walk clockwise three times. When you travel with Maud, lifting a seal now restores 3 wax.
+- **Pill** needs two exchanges. Brake the car, walk one street, then send it after you as you step back. Bring it to you again. Brake, go through a pipe and send the car through as you return. With Pill you can now exit through a grate at the other end of a pipe.
+- **Rook** needs you and the car either side of the works on a wash beat, both streets in rain, suds or whey. Leave room for two bottles of rain. Brake at the works, wet the neighbours and split up on the wash beat. With Rook you can now swap your pool with the opposite street once per outing for free.
 
 ### Sofia
 

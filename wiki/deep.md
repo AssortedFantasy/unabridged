@@ -88,6 +88,10 @@ Bring three screw props or three nerve silk from [Ard](marrow.md). Ride to 2C, 4
 
 Afterward meet the families at the Fox and Firkin. Gather two pieces of evidence for the inquiry. Look at 3E, 5C or 7W, read the paybook with lore plus focus 4 or take a sworn account at the mine after helping all three families. A certified record from [Aul](after.md) suffices by itself. The meeting grants two more strain tolerance and nine coin. The pay order grants 22 coin and a daily pension. Walk with Ena at the inn afterward.
 
+Dene asks you to bring Sol’s pay van home from 3E. Winch it west and up to 1C. Each pull costs one beat and 4 strain, halved with a winding bull or haul 4. Beasts can attack as you leave. The van stays at its last stop if you ride out or fall. For a shortcut, set 1C straight and 2C east, flood the line, then take the counterweight from 3E straight to 1C. Any wet stop works.
+
+Returning Sol before the inquiry ends adds a piece of evidence. Even afterward you can still do it to unlock the van at Copper Delve. Send it down once per seam for a whole cache of your choice, including goods that wouldn’t fit in the hod.
+
 ### The old river
 
 At the church, trim the dry Screw, then Brace and Drive. Trim the dry Claw, then Haul and Drive. Dock to bank Ilsa’s sphere. Take Ilsa on your next voyage for 4 extra air and 2 more per completed haul. Subsequent normal voyages start below the church.

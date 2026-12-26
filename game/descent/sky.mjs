@@ -56,7 +56,7 @@ export function describe(a){
   return [n[0]+' · '+goal+' · '+(a.limit-a.turn)+' falls left',a.turn?'':n[1],
     board(a.b,a.pin).replace('* seal','* bell'),
     details+(a.b.got?' Salvage aboard.':'')+(a.waves?' Last wave.':''),
-    (a.wind?'Then fall '+ways[a.wind]+' again. ':'')+'Gunfire on '+a.lines.map(i=>(typeof i==='number'?'row ':'column ')+i).join(' and ')+'.'+(a.ward?' Armour ready.':''),
+    (a.wind?'Then fall '+ways[a.wind]+' again. ':'')+(a.cover?'Young birds drawing fire from ':'Gunfire on ')+a.lines.map(i=>(typeof i==='number'?'row ':'column ')+i).join(' and ')+'.'+(a.ward?' Armour ready.':''),
     a.tab==='help'?'After each fall and any extra wind, the guns clear loose iron and floats on the listed row or column. They hit people for 1 hull each. A falcon or moving shot hitting you, or flying over teeth, costs 2 hull. Fly into a falcon to destroy it safely. Deadly falls for S are forbidden. Refill 1 breath by turning across your last direction. Pins last through the wind. No undo.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -71,9 +71,10 @@ export function fly(a,d){
     r.b=gust.b;r.damage+=gust.damage
   }
   const {b,events}=r
+  if(a.cover)events.push('Barrage drawn away')
   for(const p of b.p){
     const [t,i]=p
-    if(i<0||!inFire(a,i))continue
+    if(a.cover||i<0||!inFire(a,i))continue
     if('YS'.includes(t)){
       r.damage++
       events.push('Flak hits '+names[t])
@@ -114,6 +115,7 @@ export function execute(c,a,d,r){
   if(r.spawn)a.waves=1
   a.b=r.b
   if(r.protected)a.ward=false
+  if(a.cover){a.cover=false;a.called=true}
   if(d!=='stay')a.last=d
   a.pin=-1
   a.tab=''
@@ -166,6 +168,10 @@ export function tricks(c,add,a){
   }
   opt('clamp','Hold one body','Fix it through one fall. '+(has(a,'line')?'Free.':'1 breath.'),0,()=>{a.tab='pin';c.log('Line away.')})
   opt('kick','Kick with the short wing','Step Y one free square for 1 breath.',0,()=>{a.tab='kick';c.log('Check the air around you.')})
+  if(a.escorts&&!a.called)opt('decoy',a.cover?'Wave the young birds off':'Send the young birds across the guns',a.cover?'Keep their flight for a later fall.':'Cancel all gunfire on the next fall, including shots at falcons. Once per field.',0,()=>{
+    a.cover=!a.cover
+    c.log(a.cover?'Three little mirrors turn towards the gun pits.':'The birds drop under your wing.')
+  })
   opt('trade','Exchange places','Swap with any other body. '+(has(a,'twins')?'1':'3')+' breath.',0,()=>{a.tab='trade';c.log('Choose a body to change places with.')})
   if(!a.ward)opt('ward','Spread steel wings','Block up to 2 on the next hit.',has(a,'armour')?1:2,()=>{a.ward=true;c.log('The breastplate comes up.')})
   if(has(a,'gun')){

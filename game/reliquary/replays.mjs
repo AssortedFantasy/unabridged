@@ -4,6 +4,10 @@ const bell=[path,play('arm doorstair fireR edit fitcuff back doorlaundry fireR s
 const night=[bell,play('shop glove back edit fitink back root doormill fireR fireR doordove fireR fireR fireR patch doordrum fireR fireR fireR brace fireR patch edit fitcoal rotate back doorsleep fireR fireR')]
 const convoy=[night,play('convoy doortow fireR fireR swapL coast patch doortrain fireR fireR fireR swapL coast patch doorroad fireR fireR fireR swapL coast')]
 export default [
+  {name:'Trade places with the bow, pick the till, punch out the urchin',
+    steps:[path,play('arm doorbowl fireR fireR doorasylum fireR fireR fireR doorpublic fireR fireR fireR brace fireR'),
+      play('root doormill fireR fireR fireR brace fireR leave arm doorstair fireR doorlaundry edit clear fiteye fitthumb back fireR stepL pickL jabL jabL leave')],
+    check:c=>c.count('coin')===18&&c.count('reliquarySlip')===14&&!c.f.run},
   {name:'four living statements and the right to fit a double knuckle',steps:[bell,
     play('court trial take0 runR brace runR brace stepR statement patch take1 runL brace fireL statement patch'),
     play('take0 stepL brace fireL fireL runL statement patch take0 fireR fireR runR brace runR statement'),

@@ -12,6 +12,7 @@ import { tests } from './rat/proofs.mjs'
 import {benchScene,bench} from './rat/bench.mjs'
 import {cast} from './rat/duets.mjs'
 import {theatre,theatreScene} from './rat/theatre.mjs'
+import {upgrades} from './rat/locals.mjs'
 
 const works = [
   ['A seed cake in every new pocket.',{bread:1}],
@@ -78,7 +79,7 @@ function yard(c) {
   if (f.menu==='stairs') return [
     'Take a local errand at Three or Nine, then surface with the news. Borrow a friend’s help for as many trips as you like. Permanent arrangements are separate.',
     ...citizens.map((g,i)=>g.person+' · '+g.name+' · '+(f.friends[i]?'friend':'seek at '+wards.filter(w=>w.friends.includes(i)).map(w=>w.name).join(', '))+(f.deals[i]?' · '+g.deals[f.deals[i]-1][1]:'')),
-    'Bring up three different seals and make arrangements with two friends to run the city train.',
+    f.ending?citizens.map((g,i)=>c.done('rat:local'+i)?upgrades[i]:f.deals[i]?'Run a car for '+g.person+' at the '+g.name+' on an ordinary outing.':'').filter(Boolean).join('\n'):f.train?'The train is waiting for the assembly.':'Bring up three different seals and make arrangements with two friends to run the city train.',
   ].join('\n')
   if (f.menu.startsWith('deal')) return citizens[Number(f.menu.slice(4))].question
   if (f.menu==='sofia') return 'Sofia is waiting in the photograph. When you lift one edge you can just see the ground beneath the gallows, and the small bright faces staring up.'
@@ -166,7 +167,7 @@ function yardActions(c,add) {
         c.mark(key,label)
         c.xp('heart',5)
         c.give('ratTable')
-        c.log(text+'\n\nAt the bottom of your pocket you find a little table set for two. Take it to the Fox and Firkin.')
+        c.log(text+'\n\nAt the bottom of your pocket you find a little table set for two. Take it to the Fox and Firkin.\n\nHouseholds with arrangements now have night cars to run. Call at Three or Nine on an ordinary outing.')
       })
     }
     return

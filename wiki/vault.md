@@ -11,7 +11,7 @@ Only **Sound watch** advances the settlement. It costs six hours. You can take a
 1. Open **Cross section**, pick Level 1 and excavate A1. The first cut goes straight to the gate stock. Dig from an open neighbour, horizontally or vertically.
 2. Your four founders already have a kitchen, mushroom bed and beds. Try a Cablewood lot or a Cutting face. Sound a watch. Read the report at the Common table.
 3. Look under **Workshops** to choose recipes and assign specialists. Relief workers take open jobs. A stopped workplace keeps its assigned worker. Release them to put them back on relief.
-4. **Trade** opens its first caravan on watch 2. Each visitor has special business as well as barter. Read order deadlines before signing. You can fulfil an order after the caravan leaves.
+4. **Trade** opens its first caravan on watch 2. Each visitor has special business as well as barter. Read order deadlines before signing. You can fulfil an order after the caravan leaves. Ship one material in advance for two extra watches. It leaves gate stock immediately, safe from raids but lost if you miss the new deadline.
 5. Before watch 8 open **Defence** and muster a guard or two. Scout assignments in Households reduce the strength of incoming bands. An attack costs stock and spirits if it breaks through. You keep your rooms.
 
 ### Under the common table

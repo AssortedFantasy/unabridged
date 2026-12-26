@@ -45,7 +45,7 @@ export const bodies={
   barb:['Urchin',5,-1,'Each finger hit draws 2 shell from the shooter, even a killing hit. Rolls 2 or bites for 3.'],
   jar:['Powder',1,0,'Bursts for 4 within two spaces.'],
   bed:['Bed',2,0,'Bring this patient up by clearing the lane with the bed intact.'],
-  pot:['Till',2,0,'Crack for two extra pieces of slip.'],
+  pot:['Till',2,0,'Break for 2 slip or pick the lock from next door for 6 coin. Clear the lane and ride the lift to keep the proceeds.'],
   lamb:['Decoy',2,0,'Draws sentry aim, even through cover.'],
   ally:['Attendant',6,1,'Fires its listed fingers every even turn toward the nearest sentry.'],
   cart:['Stretcher',8,1,'Walks right 1 each turn. Must reach 11 intact.'],
@@ -285,6 +285,11 @@ export function resolve(current,cmd,hand){
         note(b,'The stretcher folds up and comes out of a little red door at '+dog.x+'.')
       }
     }
+    if(cmd.startsWith('pick')){
+      place(b,you.x+d).h=0
+      b.purse=6
+      note(b,'You lick the keyhole. The little tooth inside your tongue turns a quarter circle. Six pennies drop into your mouth.')
+    }
     if(cmd.startsWith('jab')){
       const a=place(b,you.x+d)
       if(a){strike(b,a,2);step(b,a,d,1,true)}
@@ -343,5 +348,5 @@ export function preview(old,b){
   const cart=b.a.find(v=>v.k==='cart')
   return [b.fail?'Breaks!':b.win?'Clear!':'',diff?'Shell '+(diff>0?'+':'')+diff:'',a.x!==z.x?'to '+z.x:'',
     dmg>0?'foes −'+dmg:dmg<0?'foes +'+(-dmg):'',b.lost>old.lost?'bed lost':'',
-    b.loot>old.loot?'till +2':'',cart?'stretcher '+cart.h+' at '+cart.x:'','heat '+b.heat].filter(Boolean).join(' · ')
+    b.loot>old.loot?'till +2':'',b.purse&&!old.purse?'till +6 coin':'',cart?'stretcher '+cart.h+' at '+cart.x:'','heat '+b.heat].filter(Boolean).join(' · ')
 }

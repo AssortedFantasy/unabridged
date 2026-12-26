@@ -219,10 +219,12 @@ export function family(c,add) {
   const f=c.f
   if(c.at==='inn' && f.bell==='home') add('kin','Sit with the pit families',{group:'The night shift'},()=>{
     f.bell='account'
+    f.van=8
     c.mark('families','Sat with the families of the night shift')
     c.give('deepBook')
     c.log('The widow makes you go through it again, this time without the part about not feeling anything. She wants to know if anybody went back for Sol. The answer is no.\n\nEna Vell has lost the use of a hand. With the other she slides a paybook across the table. “He wrote down every hour. They said he hadn’t worked for them in weeks.” Look for evidence at 3E, 5C and 7W, or take the book to the Court of Open Wills in Aul.')
     c.log(f.late.length?'At the long table there is a collection to pay for beds for '+people(f.late)+'.':'Pell and Nias get the old dog to drink ale. Its belch breaks the silence that’s been hurting everybody’s ears.')
+    c.log('Dene waits until the others go home. “His pay van’s at the Bright Heap, 3E. Get it up to 1C and I can take him the rest of the way.”')
   })
   if(c.at==='inn' && f.bell==='account') {
     for(const i of f.late) if(!f.claims.includes(i)) add('bed'+i,'Pay for '+crew[i][0]+'’s bed',{group:'The night shift',cost:c.wears('deepWatch') || c.rank('heart')>=4?{bread:1}:{coin:3},hint:'Helps the families take the case to the mine.'},()=>{

@@ -21,7 +21,7 @@ export function people(c,add) {
   const f=c.f
   if(f.visit){
     const [name,,...plans]=visits[f.visit]
-    for(const [label,id,hint,text] of plans)add(id,label,{group:name,hint:hint+' Permanent.'},()=>{
+    for(const [label,id,hint,text] of plans)add(id,label,{group:name,hint:hint+(company[id]?' '+company[id][1]+' One companion at a time.':'')+' Permanent.'},()=>{
       f.pacts[f.visit]=id;f.visit=''
       if(company[id])f.companion=id
       if(id==='mats')c.give('lanternApron')

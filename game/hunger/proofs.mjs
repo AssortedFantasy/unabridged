@@ -42,6 +42,16 @@ export const tests=[
 ]
 
 const post=[start,'go:woods',play('rill ora')]
+const window=play('start then count scrape rafters outside night then coat scrape beg outside night then drag beg outside night')
+tests.push(
+  {name:'Three taps',steps:[past,window,winter.slice(3),'go:green','go:woods',play('rill ora shutter dispatchstone pull4 cord pull3')],
+    check:c=>c.done('hunger:cord')&&c.f.cable.trip.called&&c.f.cable.trip.speed===3&&c.f.cable.trip.parcels===1&&c.done('hunger:four')},
+  {name:'The third name',steps:[past,window,winter[3],play('then names night'),winter.slice(5),'go:green','go:woods',play('rill ora shutter')],
+    check:c=>c.f.cable.metMin&&!c.f.cable.cord},
+  {name:'Will’s empty bowl',steps:[past,play('start trace'),'go:green',play('open trace then mule rob empty bowl0 night then coat empty bowl0 bowl0 night then horse night then inside night then names night then same night then smuggle night'),
+    'go:market','go:quay',play('open camp left lamp wake book master'),'go:market','go:green','hunger:open'],
+    check:c=>c.done('hunger:master')&&lastText(c).includes('6 dry meals')},
+)
 const line=(id,strokes)=>['hunger:dispatch'+id,...[...strokes].map(s=>'hunger:pull'+s)]
 const stone=line('stone','424313')
 const kiln=line('kiln','15343430')

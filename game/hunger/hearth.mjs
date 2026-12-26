@@ -3,7 +3,7 @@
 export const names=['You','Bet','Nell','Will']
 export const home=()=>({
   week:0,decided:false,shifts:2,work:[],dry:5,wet:0,fuel:2,seed:3,search:0,credit:0,
-  fire:true,bowls:[1,1,1,1],life:[4,4,4,4],where:['here','here','here','here'],
+  fire:true,bowls:[1,1,1,1],outside:false,life:[4,4,4,4],where:['here','here','here','here'],
   smoke:0,open:false,stove:false,hide:false,sheltered:false,thin:0,
   acts:[],nights:[],hurt:[],sent:[],vow:'',lost:false,
 })
@@ -35,6 +35,9 @@ export const account=h=>[
   h.dry+' dry',h.wet+' raw',h.fuel+' fuel',h.seed+' seed',
   'search '+h.search+'/4',h.credit+' favours',
 ].join(' · ')
+// The outside bowl counts only after supper. Keep it separate from the
+// four family slots so the table and the last meetings agree on who ate.
+export const shared=h=>h.nights.filter(n=>n.outside).length
 
 function chooseEvent(c,add) {
   const f=c.f,h=f.house,offer=action(add,'What you did')
@@ -81,8 +84,8 @@ function chooseEvent(c,add) {
     case 4:
       pick('cut','Cut the billet ropes','Gain 2 dry and 2 favours. +3 search. Lose one shift.',()=>{h.dry+=2;h.credit+=2;h.search+=3;h.shifts--},
         'You pull the knife toward you with the edge turned out. The first man to get loose takes your head between his hands and kisses you. He is old enough to be your father.')
-      pick('names','Tell the riders where to look','Take 6 dry. Lose all favours. You have given them three names.',()=>{h.dry+=6;h.credit=0;h.search=0},
-        'The first two names come easily. The third is the one you never get rid of. There’s a child on the step of that house eating an onion the size of a watch.')
+      pick('names','Tell the riders where to look','Take 6 dry. Lose all favours. One name belongs to the house across the lane.',()=>{h.dry+=6;h.credit=0;h.search=0},
+        'The first two names come easily. The third is the one you never get rid of. There’s a child on the step of that house eating an onion the size of a watch.'+(shared(h)?' You recognise the little finger bent back at the knuckle. It was her hand at the shutter.':''))
       pick('dogs','Call the dogs into the house','Spend one dry to protect all food from this week’s search.',()=>{h.dry--;h.smoke=h.week+1},
         'By dark there are twelve of them, thin and hot and so delighted to have a floor to lie on that they piss on it. The first soldier to open the door shuts it again.',h.dry?'':'Need 1 dry.')
       break
@@ -123,7 +126,7 @@ function report(h) {
   const fire=h.fire&&h.fuel>0
   const freeze=fire||h.sheltered?0:Math.max(0,cold[h.week]-Number(h.stove))
   const dry=h.dry-seized,edible=dry+(fire?h.wet:0)
-  const need=h.bowls.reduce((sum,n)=>sum+n,0)
+  const need=h.bowls.reduce((sum,n)=>sum+n,0)+Number(!!h.outside)
   const delta=h.bowls.map((v,i)=>{
     if (h.where[i]!=='here') return 0
     if (i===0&&h.open) v++
@@ -149,6 +152,7 @@ export function hearthText(c) {
     lines.push(names[i]+' '+h.life[i]+'/4 · '+h.bowls[i]+' bowls'+(i===0&&h.open?' + a free meal':'')+' → '+(n>0?n:i===0?'collapse':'dies'))
   }
   for (const i of [1,2,3]) if (h.where[i]!=='here') lines.push(names[i]+' · '+h.where[i])
+  if (h.outside||shared(h)) lines.push('At the shutter · '+(h.outside?'1 bowl tonight':'empty tonight')+' · '+shared(h)+' suppers shared so far.')
   if (h.week===3&&!p.fire&&h.where[1]==='here') lines.push('Bet has a cough. Lose another point without fire.')
   if (h.lost) lines.push('Still shaking after your collapse. A shift gone.')
   if (f.panel==='mind') lines.push('A smell or a gesture in the present brings back something you did in Rill. One shift apiece. Work, trade, eat, sleep or follow the roads for more.')
@@ -195,7 +199,15 @@ function end(c,h,p) {
     'The ground by the crossing has been beaten to a black paste. Even the geese are gone.',
     'There is a smell of hot metal. For a moment you think it’s the smell of bread.',
   ][h.week])
-  h.nights.push({food:h.bowls.slice(),left:h.dry,life:h.life.slice(),text:notes.join(' ')})
+  if (h.outside) {
+    const n=shared(h)
+    notes.push(n===0?'Four fingers come through the shutter. The little one bends back at the knuckle. You push the bowl out level so she won’t spill it.':
+      n===2?'Three taps on the shutter. There is a cord tied round the bowl this time. You hang on to one end and she takes in the slack from her side of the lane.':
+      h.week===6?'When you try to take in the bowl the cord goes on and on. You leave it paying out behind you in the road.':
+      'She gives one tap for thank you and another for the return of the spoon.')
+  }
+  h.nights.push({food:h.bowls.slice(),outside:!!h.outside,left:h.dry,life:h.life.slice(),text:notes.join(' ')})
+  h.outside=false
   h.week++;h.decided=false;h.shifts=h.lost?1:2
   h.open=false;h.fire=true;h.sheltered=false;h.work=[]
   h.bowls=[0,1,2,3].map(i=>Number(h.where[i]==='here'))
@@ -286,7 +298,12 @@ export function memory(c,add) {
     h.bowls[i]=(h.bowls[i]+1)%3
     c.log(h.bowls[i]?'You make room at the table for '+(h.bowls[i]===2?'a double helping.':'one bowl.'):'You turn the bowl upside down.')
   })
-  eat('empty','Turn all bowls down','Clear the table before dividing what you have.',()=>{h.bowls.fill(0);c.log('The spoons go in a pile at one end.')})
+  eat('outside',h.outside?'Take the bowl back inside':'Set a bowl outside the shutter',
+    h.outside?'Return one helping to the pot before supper.':'One helping for a child across the lane. She comes after dark.',()=>{
+    h.outside=!h.outside
+    c.log(h.outside?'You slip the catch. A little cold air comes in over your wrists.':'You pull the shutter to and drop the bar.')
+  })
+  eat('empty','Turn all bowls down','Clear the table and shutter before dividing what you have.',()=>{h.bowls.fill(0);h.outside=false;c.log('The spoons go in a pile at one end.')})
   const atRisk=kin(h).filter(i=>h.life[i]+p.delta[i]<=0).map(i=>names[i])
   eat('night','End week '+(h.week+1)+(atRisk.length?' · lose '+atRisk.join(', '):''),'Permanent. '+(h.shifts?h.shifts+' unused shifts. ':'')+'Uncooked food spoils.',()=>{
     end(c,h,p)

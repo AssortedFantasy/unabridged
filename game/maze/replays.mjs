@@ -23,6 +23,7 @@ const bridge=[route('',complete+'land go:glass go:ruin go:crypt1A1').steps,'cryp
   ['22100032','100','1222122','112323203210','122230012','140334421'].map((s,i)=>['crypt:flight'+i,...[...s].map(k=>'crypt:bellStep'+k),'crypt:cadence']),
   ['back','go2','go5','go1','underJaw','bear0','crossJaw3','recallLamp','bear1','crossJaw2','bear1','crossJaw1','bear1','crossJaw1','braceJaw','toMadder'].map(k=>'crypt:'+k)]
 export const tests=[
+ route('Both directions for tea','sailcellar n wait wait e e n n e e s s s w w pause resume w w n n n dock board table dinner askbird askcomb mealdoor sit street hillside tea',c=>c.at==='mazeTrain'&&c.f.meal==='door'),
  route('Light the third lantern',complete+'past saillock e e n n w w n n flip s s dock deepPort deepRide',c=>c.done('maze:depths')&&c.at==='mazeTrain'),
  route('Every seat at the long table',salvage+' table dinner askcomb asksale mealtruth sit guests talefund taleclaim talefruit talepack talesong talesun talesilk sit terms sign street mail dog',c=>c.has('mazeSun')&&c.has('mazeSilk')&&c.has('mazeWhistle')&&c.done('maze:charter')),
  {name:'The white calf comes alone',steps:[route('',pens+'hill fitbare').steps,
@@ -33,7 +34,7 @@ export const tests=[
    'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock hill fitbare'.split(' ').map(k=>'maze:'+k),
    tag(5,'e n n e e n n e e e catch n n w w w w rest n w n')
  ],check:c=>c.done('maze:granddam')&&c.has('mazeTooth')},
- {name:'A stair in the throat',steps:[bridge,'maze:past','maze:saillift','maze:draww','maze:w','maze:pause','maze:discard','maze:jaw'],check:c=>c.at==='crypt2B2'&&c.done('crypt:jaw')},
+ {name:'A stair in the throat',steps:[bridge,'maze:past','maze:saillift','maze:draww','maze:w','maze:pause','maze:discard','maze:jaw','crypt:face','crypt:cut','crypt:catch','crypt:flee'],check:c=>c.at==='crypt2B2'&&c.done('crypt:jaw')},
  {name:'A free ferry, a paid post',steps:[route('',pens+'table dinner askwhy askbait mealdoor sit terms term01 term20 sign street').steps,post,post,post,'maze:stamp'],check:c=>c.has('mazeCoat')&&c.count('mazeStamp')===2&&c.done('maze:post')},
  route('Ladder with comb and bird','sailcellar n n s e e wait s e e n n n w w w w dock',c=>c.f.voyages.cellar.cargo.length===3&&c.f.voyages.cellar.ports.includes('X')),
  route('Calves in the pens',complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock',c=>c.has('mazeBell')&&c.has('mazeMitts')&&c.done('maze:pens')),

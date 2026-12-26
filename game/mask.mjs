@@ -33,7 +33,7 @@ function bonus(c,add) {
   if(c.at==='sun' && c.has('maskShade')) add('sellShade','Sell a scrap of orchard',{cost:{maskShade:1},hint:'18 coin for shelter from the sun.'},()=>{
     c.give('coin',18); c.log('The merchant pitches the shadow like a tent. By nightfall the whole block smells of pears.')
   })
-  if(c.at==='sky' && c.has('maskCrown') && c.time>=18) add('lendCrown','Lend the crown till morning',{hours:24-c.time+6,hint:'8 coin for an evening of extra light.'},()=>{
+  if(c.at==='sky' && c.has('maskCrown') && c.time>=18) add('lendCrown','Lend the crown till morning',{scheduled:true,hours:24-c.time+6,hint:'8 coin for an evening of extra light.'},()=>{
     c.give('coin',8); c.log('The lamplighters lean back against the walls and smoke all through the long evening.')
   })
   if(c.at==='clock' && c.has('maskWatch') && !c.done('mask:repairs')) add('repair','Show a watchmaker the backward watch',{hint:'Ask what it remembers.'},()=>{

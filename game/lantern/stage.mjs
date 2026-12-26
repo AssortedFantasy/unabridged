@@ -62,6 +62,7 @@ export function stageActions(c,add,board,finish){
     const label=m.label+(m.to!=null?' to '+square(m.to):'')
     const hint=[instant?'No beat':'',level(shade),...events]
     if(m.id==='shift')hint.push('Once per trip. The tide keeps its place.')
+    if(won&&b.stage==='hand'&&!f.home)hint.push(echoAt(next)===b.home?'Settle together permanently':'Settle apart permanently')
     if(!won&&!lost){
       if(m.to==null){
         const changed=[]
@@ -78,7 +79,7 @@ export function stageActions(c,add,board,finish){
       else f.run=next
     })
   }
-  add('pull','Pull out',{group:'Safety line',hours:0,hint:b.stage==='fleet'?'Abandon this voyage and its unlanded cargo.':'Leave this attempt behind. Keep all earlier gains.'},()=>{
+  add('pull','Pull out',{group:'Safety line',hours:0,hint:b.stage==='fleet'?(f.fleet.bell?'End this voyage. The pilot saves cargo from earlier decks.':'Abandon this voyage and its unlanded cargo.'):'Leave this attempt behind. Keep all earlier gains.'},()=>{
     finish(c,board,b,false)
   })
 }

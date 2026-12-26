@@ -24,6 +24,10 @@ function finish(c){
   r.beds+=b.a.filter(a=>a.k==='bed').length+(b.saved||0)
   if(b.saved)r.fetched=true
   r.haul+=2+b.loot
+  if(b.purse||b.dogs?.some(d=>d.cargo?.k==='pot')){
+    r.purse=(r.purse||0)+6
+    c.log((b.purse?'You spit six pennies into the lift.':'A tin dog drops an unopened till into the lift. Six coins rattle inside.'))
+  }
   f.first=true
   if(r.box){
     if(b.taken)r.signed.push(r.stage)
@@ -73,7 +77,7 @@ export default {
     if(c.at!==vault||!r)return
     if(f.b)return battleText(f)
     if(f.menu==='edit')return desk(f)
-    return ['Lane '+(r.stage+1)+' of '+(r.box?4:routes[r.mode].length)+' · Shell '+r.hp+'/'+r.max+(r.mode==='convoy'?' · Stretcher '+r.cart:'')+' · In the lift · '+r.haul+' slip, '+r.beds+' beds.',grip(f),
+    return ['Lane '+(r.stage+1)+' of '+(r.box?4:routes[r.mode].length)+' · Shell '+r.hp+'/'+r.max+(r.mode==='convoy'?' · Stretcher '+r.cart:'')+' · In the lift · '+r.haul+' slip, '+r.beds+(r.beds===1?' bed':' beds')+(r.purse?', '+r.purse+' coin':'')+'.',grip(f),
       r.box?draftText(f):
       !f.first?'Take the practice stair to learn the ropes. Needle flies to the nearest body. Knuckle drives it three spaces. Collision hurts both bodies, even you.':'Pick a lane to learn its finger on clearing it. Breaking leaves everything in the lift behind.'].join('\n\n')
   },
@@ -95,13 +99,13 @@ export default {
     else if(!f.run){add('surface','Go up in the lift',{},()=>{c.move(clinic);c.log('The hatch opens.')});return}
     else if(f.b)battle(c,add,finish)
     else floor(c,add)
-    add('leave',c.at===clinic?'Recall the lift':'Ride the lift back',{hours:0,group:'In the lift',hint:'End descent. Bank '+f.run.haul+' slip and '+f.run.beds+' beds'+(f.run.box?' and '+f.run.signed.length+' statements':'')+' from cleared lanes.'},()=>{
+    add('leave',c.at===clinic?'Recall the lift':'Ride the lift back',{hours:0,group:'In the lift',hint:'End descent. Bank '+f.run.haul+' slip and '+f.run.beds+(f.run.beds===1?' bed':' beds')+(f.run.purse?' and '+f.run.purse+' coin':'')+(f.run.box?' and '+f.run.signed.length+' statements':'')+' from cleared lanes.'},()=>{
       bank(c);c.log('Nell lifts out a handful of clay and squashes it flat with her thumb. You flex your own fingers.')
     })
   },
   journal(c){
     const f=c.f
-    if(f.run&&c.at===vault)return 'Only lane actions move the sentries. The lift saves cleared beds and slip. Breaking loses both.'
+    if(f.run&&c.at===vault)return 'Only lane actions move the sentries. The lift saves cleared beds, coin and slip. Breaking loses all three.'
     if(f.run)return 'Your clay body is waiting at the Spare Arms in Kettle Country.'
     if(!f.first)return
     return 'The Spare Arms in Kettle Country · '+(f.home?'Bet is home. '+f.known.length+' finger patterns.':f.spoke?'Escort Bet’s ambulance train.':f.pin?'Look for Bet in the root hospital.':'Reach the bell after three lanes.')

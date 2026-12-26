@@ -22,6 +22,16 @@ export const tests=[
   {name:'Night school',steps:[articles,h('articles tapA retryNight tapA tapA tapG tapA tapC tapE tapG tapG proveNight clockBack')],check:c=>c.done('treasure:school')},
   {name:'Remote casting',steps:[cuffs,h('clockOut go:market look visitA0 fix sieve citec agree go:trHouse clock casting castNightA0 tapE tapC tapC')],check:c=>c.f.files.A0.copies},
   {
+    name:'Harl settles only the proved weight, even before attribution',
+    steps:[h('go:green go:market go:trHouse join go:market look visitA0 rush objectc take objecta take go:trHouse sale pricetrA0c payproof split')],
+    check:c=>c.f.files.A0.debt.join()==='trA0a'&&!c.has('trA0c')&&c.f.sold.trA0c===5&&c.count('coin')===12
+  },
+  {
+    name:'Buy back a divided lot and settle the remaining claim in person',
+    steps:[h('go:green go:market go:trHouse join go:market look visitA0 rush objectc take objecta take go:trHouse sale pricetrA0c payproof split sold buytrA0c foyer go:market look visitA0 objecta restore citec agree')],
+    check:c=>c.f.files.A0.rights&&!c.f.files.A0.debt.length&&c.has('trA0c')&&c.count('coin')===5
+  },
+  {
     name:'One house, eight return requests',
     steps:[returnVisits,h('badges badgeH desk go:market go:trHouse')],
     check:c=>c.done('treasure:commissions')&&c.trait('sight')>=1&&c.trait('wild')>=1

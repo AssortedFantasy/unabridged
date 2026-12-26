@@ -54,6 +54,6 @@ Dock at D on the lock, annealing hall and well charts to open a direct passage t
 
 ### The charter
 
-Have dinner to improve Folt’s vote. Discuss the comb and bill of sale together to publish Edda’s book and gain another reversal. The other dinner arrangements offer healing or a direct trip from the Glass Marches. Opening the strike fund improves the purse. Combining the white flag and time book lets you support either Tul or Nack.
+Have dinner to improve Folt’s vote. The arrangement is permanent. Discuss the comb and bill of sale before settling dinner to publish Edda’s book and gain another reversal. The other arrangements offer healing or a two-way ferry between the Glass Marches and Whalebone Common. Opening the strike fund improves the purse. Combining the white flag and time book lets you support either Tul or Nack.
 
 The dog from the lock and hare beds from the greenhouse earn a whistle at the table. Use it on each mail run for a full route from the start in guild order.

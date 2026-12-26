@@ -27,7 +27,12 @@ const titles=f=>f.bill.map((n,i)=>bill[i][1+n][0]).join(' / ')
 export const mandate=f=>f.bill.map((n,i)=>bill[i][1+n][2]).join(' ')
 export function tableScene(c){
   const f=c.f
-  if(f.table==='dinner')return 'Endle has come to dinner with his daughter and his former wife. Edda lays a tablespoon across the mouth of each glass. “I know you both know how to talk. Try taking turns.”'
+  if(f.table==='dinner'){
+    if(f.meal==='door')return 'Edda is drawing up a timetable for the two households. In the column marked SUNDAY both parents have pencilled in “here”.'
+    if(f.meal==='room')return 'Endle has brought his own chair down from the kitchen. His neighbours put their coats on it when he gets up. He looks quite pleased.'
+    if(f.meal==='truth')return 'Edda is correcting the proofs. Her parents point out errors to her, mostly on one another’s pages.'
+    return 'Endle has come to dinner with his daughter and his former wife. Edda lays a tablespoon across the mouth of each glass. “I know you both know how to talk. Try taking turns.”'
+  }
   if(f.table==='terms')return [titles(f),short(totals(f)),f.sealed?mandate(f):'A negative score blocks that signature. Every article affects your future mail runs.'].join('\n')
   if(f.table==='guests')return 'There are '+Object.values(f.voyages).reduce((a,r)=>a+r.cargo.length,0)+' entries in the salvage book. A thin brown line of gravy joins some of them together.'
   return f.sealed?'A copy of the charter lies under the salt. '+titles(f)+'.':'At one end of the table the excavators are talking over a charter for the ferry. At the other a girl is having a difficult time deciding where to put her parents.'
@@ -47,13 +52,14 @@ function dinner(c,add){
   prompt('sale','Read the price of bait',got(f,'well','*'),'Find the bill of sale at the well.','Three hundred crowns and a house on the steps. Paid for a decoy with a good strong pair of lungs.\n\n“Were you planning to use the girl?”\n\nEndle flattens the paper. “Where it says ‘suitable decoy’. That’s me.”')
   prompt('bird','Release the lark',got(f,'cellar','b'),'Rescue the bird in the red cellar.','The bird flies straight to the red roof of the street and hangs there, upside down, in a little collar of feathers. More eyes open. A hundred more.\n\n“Lives on songbirds,” Edda says. Her father grins. “Two sets of lungs. They keep her breathing.”')
   if(!f.meal){
-    const choose=(id,label,hint,line)=>add('meal'+id,label,{hint,disabled:f.topics.length<2?'Ask at least two questions.':''},()=>{
+    const choose=(id,label,hint,line,need='')=>add('meal'+id,label,{hint:hint+' This settles dinner.',disabled:need||(f.topics.length<2?'Ask at least two questions.':'')},()=>{
       f.meal=id;c.mark('supper','Sat between Endle and Folt');c.xp('heart',2)
       c.log(line+' Folt will give your charter a hearing. Her vote rises by one.')
     })
     choose('room','Find Endle a room below','A free bed inside Madder.','Endle lasts five minutes with the curtains up. After that he pins his coat across the window. At midnight he comes out on the step with a kettle, in case one of his neighbours wants a cup.')
     choose('door','Keep two front doors','Edda will run a ferry to the glass hillside.','“I was hoping you’d say that,” says Edda. “Nobody’s trying to get you married. I’d like to be able to have tea at both houses without one of you having to eat me.”')
-    if(f.topics.includes('comb')&&f.topics.includes('sale'))choose('truth','Let Edda publish the story','A permanent reversing call for every crossing.','Endle pays for the type. Folt supplies the title, An Honest Account of a Loose Arrangement. The book has two dedications. On the back page, in Edda’s school hand, a little score for the voice.')
+    choose('truth','Let Edda publish the story','A permanent reversing call for every crossing.','Endle pays for the type. Folt supplies the title, An Honest Account of a Loose Arrangement. The book has two dedications. On the back page, in Edda’s school hand, a little score for the voice.',
+      f.topics.includes('comb')&&f.topics.includes('sale')?'':'Discuss the comb and the bill of sale before settling dinner.')
   }
 }
 function guests(c,add){

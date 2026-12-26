@@ -3,6 +3,7 @@
 // f.heard collects testimony across drafts. A proposal has no effect until filed.
 const people=['Flint','Io','Val','Rill']
 const props=['key','inkwell','lamp','heel']
+const tool=i=>(i===1?'an ':'a ')+props[i]
 const nails=['Step','Halt','Pay']
 const pairings=[
   [1,0,3,2],[2,3,0,1],[3,2,1,0],[1,0,3,2],[3,2,1,0],[2,3,0,1]
@@ -66,7 +67,7 @@ function advance(c,host,d,msg){
     }
   }
   t.d=d;t.host=host;t.n++
-  c.log(msg+' You go with '+people[host]+' as a '+props[host]+'.')
+  c.log(msg+' You go with '+people[host]+' as '+tool(host)+'.')
 }
 function ratify(c,t){
   const f=c.f,d=t.d
@@ -105,7 +106,7 @@ export function hearing(c,add){
         send('sign'+i,'Sign '+nails[i]+' over to '+people[dest],i,dest,dest)
       }
     }
-    for(const j of [a,b])edit('ride'+j,'Ride with '+people[j]+' as a '+props[j],t.n<5?'Next meeting with '+people[pairings[t.n+1][j]]+'.':'Last meeting.',()=>advance(c,j,t.d,'You let the nails lie'))
+    for(const j of [a,b])edit('ride'+j,'Ride with '+people[j]+' as '+tool(j),t.n<5?'Next meeting with '+people[pairings[t.n+1][j]]+'.':'Last meeting.',()=>advance(c,j,t.d,'You let the nails lie.'))
   }else{
     if((f.heard.length===6||c.done('mimic:church'))&&!t.altered){
       for(let i=0;i<3;i++){

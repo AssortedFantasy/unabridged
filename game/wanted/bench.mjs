@@ -1,6 +1,7 @@
 import {ally} from '../heist/ledger.mjs'
 import {wards,here,hub,influence,seen,heart,trail,study,work,price,selected,pager,tab,close,offer,open,place,home,award,sponsor,stayedUntil} from './law.mjs'
 const hints={
+  'heist:breaking':['Half a dozen pairs of boots have tried the same patch of mud. The smallest prints run off towards the reward office.','Nat puts the money away in a long purse with one button for every day of the week. “Well, that’s Thursday.”'],
   'heist:sold0':['Two ostlers have seen a horse move at a man’s pace. Neither has seen the coat or heard the voice of the seller.','Pike says he has money for a doctor now. He must insist that the record say you took it, even if you aren’t to be held for it.'],
   'heist:sold1':['One of the new pennies has gone to another sitting. There are two faces underneath the top one.','She has no intention of appearing in court. Her signature floats a little way over the page.'],
   'heist:sold2':['The stone saint at the monastery repeats the words of a local publican. No two witnesses agree on the voice.','Kett crosses a picture off his card. He will leave you alone if you’ll do the same.'],
@@ -11,6 +12,7 @@ const hints={
 // Keep the factual dispute distinct from an acquittal. These witnesses
 // remember what happened even when the player gets the charge dismissed.
 const voices={
+  'heist:breaking':'Nat turns the description upside down. “It was a dark night. Or a very light one. I remember having considerable trouble with the eyes.” He has left space for the clerk to put in the colour.',
   'heist:sold0':'Pike asks for a chair for the clerk. “We’ll be here a while.” He won’t have the word stolen. He put the stride into your hands himself, he says. He wants the clerk to put down what you did next.',
   'heist:sold1':'Liska lays down a penny for the clerk. “Now show me where it says I agreed to be looked at every time a man pays for a drink.” The clerk puts his thumb over her face.',
   'heist:sold2':'Kett writes his answers on cards. The clerk gets as far as “Did you hear the accused offer the goods for sale?” and turns to the next page. Kett takes the pen out of his hand and turns it back.',
@@ -20,12 +22,14 @@ const voices={
   'gaol:rescue':'The bridge men know the guard on duty, the number on his coat, the hour he put his foot on the rail to do his boot up. Asked about the people you took out, they look at one another. “We don’t get paid to look down.”'
 }
 const need=x=>5+x.severity+Math.min(3,x.strikes)+x.pressure
-const times=(f,x)=>{
+export const times=(f,x)=>{
   if(stayedUntil(f,x)>f.now)return 'stayed '+(stayedUntil(f,x)-f.now)+'h'
-  if(x.due>f.now)return 'hearing in '+(x.due-f.now)+'h'
-  return f.now>=x.due+12?'posted everywhere':'posted locally'
+  if(x.due>f.now)return 'posts in '+(x.due-f.now)+'h'
+  if(f.now>=x.due+12)return 'posted everywhere'
+  return (x.ward!==2&&f.now>=x.due+4?'posted in two districts':'posted in one district')+' · all courts in '+(x.due+12-f.now)+'h'
 }
 const precedent=(c,x)=>c.done('bar:law'+[0,5,7,2,3,6][x.ward])
+const hasBook=(c,x)=>x.source==='heist:breaking'&&c.state.flags.heist?.bookFor===x.id
 function reasons(c,x){
   const list=[],b=x.work
   const count=(ok,n,t)=>{if(ok)list.push([t,n])}
@@ -38,6 +42,7 @@ function reasons(c,x){
   count(b.note,2,'counsel’s notes')
   count(b.review,3,'public review')
   count(b.packet,2,'separate exhibit')
+  count(hasBook(c,x),4,'watch book')
   count(b.doubleWitness,2,'testimony of your double')
   count(sponsor(c),sponsor(c),'the bar')
   count(precedent(c,x),2,'precedent')
@@ -56,7 +61,8 @@ export function caseScene(c){
   const w=wards[x.ward],docs=reasons(c,x)
   return x.title+' · '+price(x)+' coin · '+times(f,x)+' · '+w.name+'\n'+x.person+' at '+place(c,x.site)+' · '+x.testimony+
     '\n\nDefence '+defence(c,x)+'/'+need(x)+' · '+(docs.length?docs.map(([t,n])=>t+' +'+n).join(', '):'nothing filed')+
-    '. Hearings at '+place(c,w.seat)+' or the Last Court. Serve '+(4+x.severity*4)+'h at the Hundredweight by going to its bridge with this writ selected.'
+    '. Hearings at '+place(c,w.seat)+(x.ward===2?'':' or the Last Court')+'. Serve '+(4+x.severity*4)+'h at the Hundredweight by going to its bridge with this writ selected.'+
+    (x.house&&!hasBook(c,x)?'\n\nThe watch book is still on patrol at '+x.house+'. Lift it via the Left Glove for +4 defence.':'')
 }
 export function writs(c,add){
   const f=c.f,act=offer(c,add,'Your case'),i=here(c)
@@ -86,6 +92,7 @@ export function writs(c,add){
   },{disabled:off,hours:2})
   if(!b.word)act('question','Take '+person+'’s deposition','+2 defence. Heart + speech 3 adds one.',()=>{
     b.word=true;c.xp('heart')
+    if(hasBook(c,x))return c.log('“I always put the date on the day I get the money,” says Nat. You turn the book round so he can see it. “Except sometimes I do it the day before.”')
     c.log(voices[x.source]||(x.source?person+' makes a correction on the second page. “That was what I was told. I didn’t see it myself.”':w.story+' When the day and hour come up again, the answers differ from the ones on the sheet.'))
   },{disabled:off,hours:heart(c)>=2?1:3})
   if(local&&x.due>f.now){
@@ -96,7 +103,7 @@ export function writs(c,add){
     },{cost:{[gift]:1,coin:x.severity+1}})
   }
   if(local&&b.word&&!b.quiet){
-    act('pressure','Buy the witness a week away','Stay this writ 24h but raise the defence target by two and lose two local friends.',()=>{
+    act('pressure','Pay the witness to leave for a day','Stay this writ 24h but raise the defence target by two and lose two trust in '+w.name+'.',()=>{
       b.quiet=true;x.hold=f.now+25;x.pressure+=2
       influence(f,x.ward,-2)
       c.log('The witness takes the money alone. You see the moment the rest of the street hears. First one shutter goes to, then the whole row.')
@@ -124,7 +131,7 @@ export function writs(c,add){
       award(c,'acquitted','Cleared a name on the common roll','wantedScale')
       f.casesWon++;influence(f,x.ward,1)
       c.xp('lore',2)
-      close(c,x,'The clerk starts to read out the sentence and is made to sit down. Someone brings a clean sheet of paper and the judge writes just one word in the middle of it.')
+      close(c,x,hasBook(c,x)?'The clerk reads the dates aloud. “And what am I doing next Thursday, Mr Hob?” the judge asks. Nat starts to look it up. The tip of his finger is still running down the page when you go free.':'The clerk starts to read out the sentence and is made to sit down. Someone brings a clean sheet of paper and the judge writes just one word in the middle of it.')
     },{disabled:defence(c,x)>=need(x)?'':'Defence '+defence(c,x)+' of '+need(x),hours:2})
     bench('labour','Work off the charge','Free public labour. No need to travel to prison.',()=>{
       c.xp('heart',2);close(c,x,'You spend the last two hours getting old people down the courthouse stairs and into hired litters. One gives you an apple.')

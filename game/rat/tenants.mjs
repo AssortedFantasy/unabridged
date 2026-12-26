@@ -1,5 +1,6 @@
 import { wards } from './streets.mjs'
 import { around, dial, wet, word, mend, exits } from './wash.mjs'
+import {dispatch,upgrades} from './locals.mjs'
 
 export const citizens = [
   {
@@ -117,17 +118,19 @@ export function errands(c,r,act,free,tuck) {
   }
   if (id===null || r.pass.includes(id)) return
   const g=citizens[id]
-  if (!j) act('job'+id,'Take '+g.person+'’s errand',g.errand,m=>{
+  if(!j&&!r.local)dispatch(c,r,id,act,tuck)
+  if (!j&&!r.local) act('job'+id,'Take '+g.person+'’s errand',g.errand,m=>{
     r.pass.push(id)
     const targets=id===0 ? [around(at+2),around(at-2)] : id===1 ? [at===3?5:7,at===3?11:1] : []
-    r.job={id,home:at,targets,until:r.turn+9}
+    r.job={id,home:at,targets,until:r.turn+9,deal:c.f.deals[id],post:c.f.sofia==='post'}
     for (const i of targets) r.rooms[i].job=true
     if (id===2) {
       tuck(r,'rain')
       tuck(r,'rain')
       m.push('Two bottles of rain. Anything you can’t carry falls on this street.')
     }
-    m.push(g.ask)
+    m.push(id===1&&(c.f.friends[1]||c.f.sofia)?'“Two bits of an address to go on. Wrap the first half in your tail till you find the rest.”':g.ask)
+    r.job.repeat=!!c.f.friends[id]
   },g.name)
   act('gift'+id,['Take a packed lunch','Borrow a spring','Borrow a flint'][id],
     ['Gain 3 wax and a seed cake.','Gain two leaps.','Gain a flint and a pin.'][id]+' Forego this house’s errand this time.',m=>{
@@ -139,11 +142,16 @@ export function errands(c,r,act,free,tuck) {
     },g.name)
 }
 function fulfilled(r,m) {
-  const id=r.job.id
+  const {id,deal,post,repeat}=r.job
   r.job=null
   r.honours.push(id)
   r.coins+=6
-  m.push(citizens[id].thanks,'Six chips. Bring the news to the surface.')
+  const news=[
+    deal===1?'Maud takes your temperature. “You were out in the rain again last night,” she says. “I’ll have a word with the boys.”':deal===2?'At the low tables the six young men wave their spoons in salute.':'',
+    post?'Sofia reads the address aloud. Pill shuts his eyes. “Keep going,” he says, although there is nothing left but the date.':repeat?'Pill stitches up the page with a hair from his whiskers. “There. Even the commas are back where they belong.”':'',
+    deal===1?'Father and son put their ears to the floor. “Hear that?” asks Rook. “They’ve given you an apprentice.”':deal===2?'A waltz comes up the speaking tube. Rook taps out the last bar with a spanner.':'',
+  ][id]
+  m.push(news||citizens[id].thanks,'Six chips. Bring the news to the surface.')
 }
 export function afterBeat(c,r,m) {
   const j=r.job
@@ -163,6 +171,11 @@ export function current(r) {
 }
 export function settle(c,r) {
   const f=c.f
+  if(r.opened!==undefined){
+    const i=r.opened
+    c.mark('local'+i,'Night service for the '+citizens[i].name)
+    c.log('The washerwoman punches a hole in a little cardboard ticket. '+upgrades[i])
+  }
   if (f.deals[0]===1) { c.give('bread'); c.log('Tomorrow’s ration arrives by brown paper boat.') }
   if (f.deals[1]===2 && !f.spare && r.hand.length) {
     f.spare=r.hand[0]

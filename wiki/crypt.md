@@ -46,7 +46,7 @@ You can build a refuge for two ashlar, one wood and one cloth. A refuge protects
 
 You can keep walking past a guardian. It holds the local relic and sometimes blocks a story. Fight to break vigor or speak and make an offering to break resolve. Some guardians can be deceived. Equipment and ordinary food remain available. Resting ends the fight and restores the opponent.
 
-- Brace against Cleaver for a counterattack and three breath. Sidestep Needle. Brace against Gale.
+- Brace against Cleaver for a counterattack and three breath. **Catch the flat** offers the same protection and breath without wounding the guardian. Sidestep Needle. Brace against Gale.
 - Build momentum by avoiding damage. Spend it and two breath on a heavy stroke. Quick cuts and speech restore one breath.
 - Sight and lore reveal the next move. Heart and spirit improve speech. Guile unlocks a hidden strike. Craft, fire protection and sail help you weaponize terrain.
 - You can always break away with at least one health.

@@ -1,6 +1,8 @@
+import {forecast} from './town.mjs'
 const start=['go:green','go:market','go:quay','go:free','go:spire','mask:start']
 const run=text=>text.trim().split(/\s+/).map(x=>'mask:'+x)
 const first=run('wash0 wipe1 wipe2 wipe1 wipe0')
+const bank=[start,run('wash1 wipe1 wipe2 wipe1 wipe0 visit1 call1 listen1 extract1 back lift ride1 work lic0 back lift ride2 capital borrow')]
 const learned=run('lift ride1 work lic0 post load0 load1 load2 bell2 load3 bell3 bell5 bell4 load5 bell2 '+
   'lift ride2 work lic1 pattern4 sew2 sew2 sew3 deliver lift ride3 work lic2 risks')
 const master=[learned,run('under9 under10 under11 bind work master back')]
@@ -18,6 +20,9 @@ const blocks=Array.from({length:6},(_,i)=>i)
 const tour=fn=>blocks.map(n=>run('lift ride'+n+' '+fn(2*n)+' '+fn(2*n+1)))
 const lead=[6,3,9,11,7,2,0,4,10,5,8,1]
 export const tests=[
+ {name:'A pile of small receipts',steps:[bank,run('mintStack cashStack')],check:c=>c.f.cash===3&&c.f.debt===14&&c.count('coin')===14},
+ {name:'Separate receipts',steps:[bank,run('foreign foreign cashout cashout cashout cashout')],check:c=>c.f.cash===3&&c.f.debt===14&&c.count('coin')===14},
+ {name:'The public purse in the rent book',steps:[upstairs,run('move5 pledge10 pledge11 pass')],check:c=>forecast(c.f,0)===c.f.pockets[0]+5&&forecast(c.f,10)===c.f.pockets[10]},
  {name:'A week on strike',steps:[start,Array(4).fill(run('wash0 quit')),run('out start settle'),first],check:c=>c.f.season===1&&c.f.washed===1},
  {name:'A second cake of soap',steps:[start,first,Array(2).fill(run('work wash0 quit')),run('work wash0 wipe1 wipe1 wipe1 wipe2')],check:c=>c.has('maskSoap',2)},
  {name:'The promised rate',steps:[start,first,learned,Array(3).fill(quarter),run('under3 under4 bind')],check:c=>c.f.cover[3].benefit===9&&c.f.cover[4].benefit===15&&c.f.pockets[4]===22},

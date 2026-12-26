@@ -51,6 +51,7 @@ const survey=[onRoad,r(`
   look rest go3 look name proof0 proof1 proof2 go3 dig dig go3 look map nearest go3 look latch lift12 rope
 `)]
 export const tests=[
+  {name:'dry steel at the Bridge of Teeth',steps:[entry,r('go2 go5 go1 face cut catch')],check:c=>c.f.encounter?.guard===9&&c.f.encounter.hp===24},
   {name:'A surveyor at every hearth',steps:survey,check:c=>c.at==='ruin'&&c.f.target===76&&c.f.losses===0&&
     c.done('crypt:account')&&c.done('crypt:every')&&c.done('crypt:rest')&&c.done('crypt:trove')&&c.f.claim.length===3},
   {name:'stand on the plain',steps:[r('@green'),Array(9).fill('bake'),r('@inn'),ship,r('rest !wear:knife last'),Array(60).fill(duel),

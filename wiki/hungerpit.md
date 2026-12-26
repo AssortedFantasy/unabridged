@@ -11,7 +11,9 @@ You can work once before steering. **Cut loose** for free to return without carg
 - At zero roots you die, even in armour. Patch with a shell for three roots, four at craft 3. Each ring costs one fullness. Already empty means 8 damage. A boiled snail gives four fullness and a shell.
 - On every third landing Lark needs two clover. Her milk gives two fullness. Miss two suppers in a row and she leaves.
 - Next, each stoat eats a snail and leaves a shell or bites you and jumps. Each remaining snail eats a clover or falls through a root. Two fed snails hatch one, four hatch two. Then gain two clover plus two per stoat kill. The limits are ten clover, six snails and three stoats.
-- Time spent on other business carries you straight ahead one ring per hour. Rest in town or at the rim. Defeat or cutting loose after ring 1 leaves a single castaway pasture. Reach the same ring and lane on another trip to take what you can use. A new wreck replaces the old one.
+- Time spent on other business carries you straight ahead one ring per hour. Rest in town or at the rim.
+
+Defeat or cutting loose after ring 1 leaves a single castaway pasture. A new wreck replaces the old one. In its lane or one lane over, spend a shell and your job **one ring above** the wreck to hook the entire pasture before landing. You get the clover in time for supper, along with every extra mouth that fits. You can still steer away. For a free, selective salvage, wait until you reach its exact ring and lane and use your job there.
 
 ## Connections
 
@@ -44,6 +46,8 @@ At ring 12 race to 24. Each lane’s shoal goes to the fastest boat in it. Ties 
 Weigh in to collect 4–13 coin. The winner gets the press. Tal opens the schools, adding a shell to herding rafts. Oli makes wings you can wear to cross the shaft. Win to choose either or start the kitchen for extra roots and clover on future runs.
 
 Offer nine stars to Goodwife before the finish and weigh in to wake her. You can still win. On this or any later run, finish the press work to reach the deep stream. Lifts appear every six rings and the town every twelve.
+
+If you feed all nine and lose the raft before weighing in, salvage its wreck in a later race. Three of the old stars still count toward her meal, up to nine. At ring 24 you’re already ashore, so hook a finish-line wreck from 23.
 
 After weighing in once, try the **three-net rule** at the next start. All three crews must catch something on at least seven rings and each must finish with at least 14 stars. Spend a shell to clear your lane. The other crews separate, with the richer of the other shoals going to the one behind. Meet both targets and you’ll get a press turn even if you lose, on this and every future race.
 

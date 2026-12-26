@@ -8,12 +8,12 @@ Hear a petition. Read the wishes carefully. At the end of six rooms a lone survi
 
 - Read the visitors from first to last. Each name has a nerve score. Scare someone down to zero and they flee, dropping their silver. An asterisk means the next scare adds 2. Ties favour the front. Check each move’s preview before committing.
 - One rat acts per room. Stand aside to spare visitors. A pull lets you move anyone to the front or swap the next two rats. Rebraid the King between audiences to set the order for free. A heart in the braid means a follower can recover a pull by making someone flee.
-- Finish the audience to bank silver and dinner invitations. Abandoning it loses both. You can travel away safely during play. Nothing happens until you come back.
+- Finish the audience to bank silver and dinner invitations. Abandoning it loses both. You can travel away safely during play. Nothing happens until you come back. Use **Read the wishes again** in a room to review permanent consequences.
 - After one audience, passing companies also visit. Get their first passenger through alone for full coin, another alone for half. Each company changes after an audience.
 
 ### The King
 
-Private dinners list the stunts needed to earn each invitation. Keeping or selling a secret gives its owner a third trick. Allies will change their votes for free. Selling a secret brings immediate money and a breath, but raises the price of that vote.
+Private dinners list the stunts needed to earn each invitation. Keeping or selling a secret gives its owner a third trick. Allies will change their votes for free. Once per audience, one ally can **reverse the line** in their own room before acting, free of charge. Selling a secret brings immediate money and a breath, but raises the price of that vote.
 
 A law takes four votes, one royal breath and the listed silver. The first rat always votes yes and the last no. The others follow a friend immediately before them, oppose a rival or cast their own vote. Inspect individual votes and swap seats before enacting. You can override one vote, including the last. Replacing a paid vote or leaving Parliament’s voting menu forfeits the payment.
 
@@ -46,6 +46,8 @@ One order per boat, then a pulse. Check every movement preview. Red and blue pul
 Try taking Chop in the chair for three more rations. Widow can deliver one word from anywhere. Wild 4 gives an extra ration, Craft 4 an extra timber, Sail 2 one extra hull. The Lung grows three rations and the Quarry supplies three timber and a free saw each trip.
 
 The easiest first voyage starts on slack water. Sail to the Quarry, take CARRY, go to the Heart and deliver. Return to Parliament and launch again. For MYSELF, sail to the Lung, wait out both red pulses, take the word, go to the Heart and deliver. If Vein won his case, the pulses start one step later.
+
+Erasing dinner debts makes votes from betrayed rats free. Only rats whose secrets you kept will reverse the line.
 
 For the word at the Well, put the old alphabet to a vote and cut both passages. Saw timber and borrow a saw at the Quarry. Head through the Fist and Beach, building each cut for one timber. Take AGAIN to the Heart. After three sentences, let Wick speak once more to his sisters for a ring or to the old rat for a seventh dungeon room.
 

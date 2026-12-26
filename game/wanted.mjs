@@ -5,9 +5,9 @@
 // :coach and one of :owner/:steward/:auditor. No cross-module state writes.
 // To recognise a past act, add an entry in wanted/law.mjs and trigger ingest
 // there on relevant new actions. The watch checks only mapped public arrivals.
-import {initial,here,hub,ward,place,wards,oldCases,ingest,external,receipt,selected,beat,reward,risk,weight,cargo,tab,open,offer} from './wanted/law.mjs'
+import {initial,here,hub,ward,place,wards,oldCases,ingest,external,receipt,selected,beat,reward,risk,weight,cargo,tab,open,offer,stayedUntil} from './wanted/law.mjs'
 import {forecast,explain,modify,cross,cover,checkScene} from './wanted/watch.mjs'
-import {writs,caseScene} from './wanted/bench.mjs'
+import {writs,caseScene,times} from './wanted/bench.mjs'
 import {freight,freightScene,arrive} from './wanted/freight.mjs'
 import {hunt,huntScene,lead,lose,signal,badWord,petitions} from './wanted/hunt.mjs'
 import {ring,ringScene,payroll} from './wanted/ring.mjs'
@@ -108,7 +108,7 @@ function journal(c){
   const f=c.f
   if(!f.active)return
   const x=selected(c)
-  const line=[x?'Selected · '+x.title+' at '+place(c,x.site)+'. '+(x.due>f.now?'Posts locally in '+(x.due-f.now)+'h.':'Try '+place(c,wards[x.ward].seat)+' or the Last Court.'):'',
+  const line=[x?'Selected · '+x.title+' · '+wards[x.ward].name+' · '+times(f,x)+'. Witness at '+place(c,x.site)+'. Hearings at '+place(c,wards[x.ward].seat)+(x.ward===2?'':' or the Last Court')+'.':'',
     lead(c),leadDouble(c),badWord(c),f.job?'Payroll coach at '+place(c,payroll(f))+'.':'',f.ends.box&&!f.ends.fate?'Divide the payroll in the Tallow House.':'',
     f.patrol?'Report at '+place(c,f.patrol.site)+'.':'',f.loads.length?'Deliver to '+[...new Set(f.loads.map(x=>wards[x.dest].name))].join(', ')+'.':'']
   return line.filter(Boolean).join(' ')||'Common roll active. Open the local roll at public stations to work or suspend it.'
@@ -120,8 +120,15 @@ function tick(c,from,to){
   f.now+=to-from
   const decay=Math.floor(f.now/8)-Math.floor(prev/8)
   if(decay)for(const [i] of wards.entries())risk(f,i,-decay)
-  const posted=f.cases.filter(x=>x.due>prev&&x.due<=f.now)
-  if(posted.length)c.log('Posted on the common roll · '+posted.map(x=>x.title).join(', ')+'.')
+  const posted=[],held=[]
+  for(const x of f.cases){
+    const until=stayedUntil(f,x)
+    if(x.due>prev&&x.due<=f.now&&until>f.now)held.push(x.title)
+    const live=Math.max(until,x.due)
+    if(live>prev&&live<=f.now)posted.push(x.title)
+  }
+  if(held.length)c.log('Filed under a stay · '+held.join(', ')+'. The watch cannot collect yet.')
+  if(posted.length)c.log('Active on the common roll · '+posted.join(', ')+'.')
   timeDouble(c,prev);arrive(c);signal(c,prev)
 }
 function after(c,a,before){

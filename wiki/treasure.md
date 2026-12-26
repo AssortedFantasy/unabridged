@@ -17,9 +17,10 @@ Read the question and the four descriptions, then cite an object. Try again if n
 ## Custody and appraisal
 
 - After attribution, copy the records for the owners or pay a copyist. A keeper’s agreement covers all four originals. Heart 3 or equipped Family gear speeds this up.
-- Removing an original first creates a claim across that trail. It blocks other agreements, hearings, exhibits of the disputed piece and visits from those owners. Replace the object, pay compensation or work off the debt at the site. Selling or consuming the object leaves the claim in place.
+- Removing an original first creates a claim across that trail. It blocks other agreements, hearings, exhibits of the disputed piece and visits from those owners. Replace the object, pay compensation or work off the debt at the site. A regular sale leaves the claim in place, as does using up the object.
 - Giving back an authorised original is permanent. **Facsimiles** can still be made at the site after attribution and conservation. They work for museum connections even when the originals have been lost.
-- Harl’s saleroom values correct records and pays extra for a different subject each day. For proof of origin, bring a second object of the same material, use lore 4, enlist a keeper or hire a specialist. A sold object costs its sale price plus two to reclaim.
+- Harl’s saleroom values correct records and pays extra for a different subject each day. To add four coin before any claim discount, bring a second object of the same material, use lore 4, enlist a keeper or hire a specialist. A sold object costs its sale price plus two to reclaim.
+- Harl offers half price for disputed objects. Prove the maker and you can instead **Split the sale**. Harl pays compensation for that piece from the full bid and hands you the balance. Other claims stand. Buying it back costs the full bid plus two.
 
 ## The nine galleries
 

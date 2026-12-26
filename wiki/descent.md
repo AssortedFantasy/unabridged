@@ -11,6 +11,8 @@ Choose a compass direction to make it the floor. Everyone slides until blocked, 
 - An iron falcon (F) kills people it flies into. Land on it with Y, a float or shot to kill it first. Air floats (A) move last, against gravity.
 - Pitch (~) stops one body once. Hooks hold a body still through the next fall. They allow impacts.
 
+Tom knows three young birds by sight. In cabins marked **Keep F alive for Tom**, get the last passenger out with the bird still on the board. The forecasts include where F will land. You can go back for a bird on a replay, even if you’ve already caught Harrow.
+
 You can undo the last 24 falls, restart a cabin or ask Bess for routes from the beginning. Returning to the winch saves your position until you enter another cabin. Revisit a cleared cabin to take its seal or earn a white wing by taking the seal within the listed number of falls without using hooks. Nothing expires while you’re away.
 
 ### The hearing
@@ -58,4 +60,14 @@ With four crews, shore up the upper pit, belfry, Jackdaw and east mill. Send the
 ### Harrow
 
 Clear the hawk’s mouth to hunt Harrow. Win for his jesses and access to the seven flags race. Once you choose, letting him go gives hull repairs for falcons killed during falls and stabling him gives armour on every field. The four-field ambulance earns a Merlin flight engine.
+
+You can call Harrow in without a hunt after rescuing Tam. Save all three young birds. These routes start in an upright cabin and need no hooks.
+
+| Cabin | Falls |
+| --- | --- |
+| The mews | E S E N |
+| The guest cabin | S W N W E S W |
+| The gullet | E N E S S W S E N W S E |
+
+Fly the three together at the winch. They can draw the guns off once per field, sparing everyone in the barrage, including enemy falcons. You can wave them off until you commit the fall. The birds also fly with you if you hunted Harrow first.
 

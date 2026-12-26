@@ -11,6 +11,7 @@ You can play through the seven weeks in one place or put the past down between s
 - Dry food keeps. Raw food goes first and needs a fire. Any raw left at the end of the week spoils. Milling one measure of seed gives two dry meals.
 - A fire costs one fuel and cancels two cold. A coat cancels one. The forecast includes cold, searches and any special needs.
 - Each person starts with four strength. A bowl holds strength steady. Two bowls restore two. None costs two. Turn a bowl again to cycle from two back to zero. At zero your relatives die. You survive a collapse but lose a shift next week.
+- A bowl outside the shutter feeds a child across the lane. It costs one helping from the same pot. You can take it back before supper. Turning all bowls down clears it too. **The seven suppers** records what went outside and how much dry food remained.
 - At four search the soldiers come. In weeks three, five and seven they come at two. They take up to four dry meals before supper. Hiding food saves up to two of the meals they would take, even if you have only one left. Check the quantities after each shift.
 
 The food you carry today stays in the present. Ordinary work, rest, trade and eating can recall extra ways of surviving in Rill. Look for **Remember another way**. Each recalled shift is single-use, but different places can bring back the same trick.
@@ -44,6 +45,8 @@ Riding the kiln wind home in [The Falling Pasture](hungerpit.md) also lets you b
 ## Spoilers
 
 ### The carrier
+
+If you put a bowl outside, answer the tapping at the shutter after helping Ora. Share on at least three nights and avoid naming the neighbours in week five to get Min’s help. Tap three times as your trim once per crossing to cancel both wind and draw for one span. Coast to hold your speed and recover a hand, or make an ordinary stroke.
 
 Coast, coast, coast, coast, touch the brake, coast on the millstone trip. Then bring the tow cow for another hand or the watch for a third slat. Plough the long field to gain four sacks and an extra sack per flour boat, or bury the earth for another hand. This choice is permanent.
 

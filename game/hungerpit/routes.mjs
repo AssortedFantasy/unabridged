@@ -8,8 +8,12 @@ export const tests=[
   {name:'cow',steps:['go:green','go:market','buy:rope','go:green','go:inn',trek(...cow,'land','sell','whistle','hunter','call')],check:c=>c.f.home&&c.f.r.cats===2&&c.count('coin')===20},
   {name:'two families',steps:trek(...town,'land'),check:c=>c.f.home&&c.f.pip&&!c.f.dairy},
   {name:'win and feed',steps:trek(...run,'wing','land'),check:c=>c.f.dairy&&c.f.wins===1&&c.f.awake&&c.has('hungerpitSail')},
+  {name:'Three lights under the wreck',steps:trek(...run.slice(0,run.lastIndexOf('feed')+1),'cut','rest',
+    'raft',2,1,1,'soup',2,2,'soup',1,2,1,1,0,0,'patch',1,'rest','run',0,1,2,1,'hook'),
+    check:c=>!c.f.awake&&c.f.r.share===3&&!c.f.drift&&c.f.r.ring===16},
   {name:'press',steps:trek(...run,'cake','beyond',1,'cut'),check:c=>c.f.pantry&&c.has('hungerpitCake',3)&&c.f.drift.at===25},
   {name:'sleeves',steps:trek('packbread','raft','rules',2,1,'salad',1,'pack','cut','raft',2,1,1,'splice'),check:c=>c.done('hungerpit:drift')&&!c.f.drift},
+  {name:'All the mouths before supper',steps:trek('herder',2,2,1,'cut','raft',2,2,'hook'),check:c=>c.done('hungerpit:drift')&&!c.f.drift&&c.f.r.herd===6&&c.f.r.shell===0&&c.f.r.grass===10},
   {name:'drift in sleep',steps:trek('herder',2,1,1,1,1,1,'lark','rest'),check:c=>c.at==='inn'&&!c.f.r&&c.f.drift.at===8},
 ]
 

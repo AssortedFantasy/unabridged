@@ -32,6 +32,10 @@ const wick=[enter,breath,breath,house,tall,act('well'),
   voyage('to2 to4 to7 to7 build load to4 land'),voyage('to1 axe to3 load to4 land'),act('speak ask15 say well'),
 ]
 export const tests=[
+  {name:'Grout remembers the canal',steps:[enter,
+    act('cases case1 open act1 act0 act1 actX act1 act1 table eat0 sell table eat2 back'),
+    act('cases case0 open actX actX claims home reverse act0 actX actX actX')],
+    check:c=>c.f.deals[0]===2&&c.f.deals[2]===1&&c.f.winners[0]===1},
   {name:'The clerk’s closed envelope',steps:[enter,act('cases case0 open act1 act0 act0 act0 table eat0 back'),house,tall,
     accuse(1),accuse(0),accuse(0),act('cases case2 open actX holiday')],
     check:c=>c.has('ratkingLead')&&c.done('ratking:inquest2')&&c.f.run.seat[1]===0},

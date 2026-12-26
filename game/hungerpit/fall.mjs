@@ -9,8 +9,11 @@ export function abandon(c){
   if(!r)return
   if(r.ring>1){
     // One castaway pasture can be found and grafted back on a future run.
-    f.drift={at:r.ring,lane:r.lane,root:r.root,grass:r.grass,herd:r.herd,cats:r.cats,shell:r.shell}
+    f.drift={at:r.ring,lane:r.lane,root:r.root,grass:r.grass,herd:r.herd,cats:r.cats,shell:r.shell,
+      // Nine stars without a weigh-in leave a shoal in the ray's eye.
+      shoal:!!(r.race&&!r.judged&&r.share===9&&!f.awake)}
     c.log('The old pasture sails on without you. Look for it at ring '+r.ring+', '+lanes[r.lane]+'.')
+    if(f.drift.shoal)c.log('Three stars still circle beneath the wreck, in the wet glass of an eye. Salvage it in another race to count them toward Goodwife’s nine.')
   }
   f.r=null
 }
@@ -104,7 +107,7 @@ export function scene(c){
       ahead
     ].join(' '),
     calfInfo(r),!r.nurse&&!r.race&&lineStatus(c),
-    d&&d.at>=r.ring?'Castaway pasture at '+d.at+' · '+lanes[d.lane]+'.':''
+    d&&d.at>=r.ring?'Castaway pasture at '+d.at+' · '+lanes[d.lane]+'.'+(d.at===r.ring+2?' A shell can hook it from one ring above, within one lane.':''):''
   ].filter(Boolean).join('\n\n')
 }
 function work(c,add){
@@ -122,13 +125,25 @@ function work(c,add){
       c.log('The gate swings into empty space. Lark puts one hoof on your raft, takes it off again, then commits her entire weight with a small grunt. There is a second name scratched into her bell. “Pip.”')
     })
   }
+  const splice=(keys,hook=false)=>{
+    if(hook)r.shell--
+    for(const k of keys)gain(r,k,d[k])
+    f.drift=null
+    c.mark('drift','Caught up with a deserted pasture')
+    if(hook)c.log('You cut a hook from the thick lip of a shell. One sharp tug, and the two meadows come together hard enough to knock you off your feet. The roots begin to knit at once.')
+    if(d.shoal&&r.race&&r.share<9){
+      r.share=Math.min(9,r.share+3)
+      c.log('Goodwife rolls her eye to follow you. Three little fish swim out from under the wreck and join this run’s catch in her eye. Fed '+r.share+'/9.')
+    }
+  }
+  const eye=d?.shoal&&r.race&&r.share<9?' Goodwife remembers up to three stars.':''
+  if(d&&d.at===r.ring+1&&Math.abs(d.lane-r.lane)<=1&&r.shell){
+    const all=['root','shell','grass','herd','cats']
+    job('hook','Hook the whole wreck before landing','Spend one shell. Take '+d.root+' roots, '+d.shell+' shells, '+d.grass+' clover, '+d.herd+' snails and '+d.cats+' stoats now, up to the usual limits. Steer freely.'+eye,()=>splice(all,true))
+  }
   if(d&&d.at===r.ring&&d.lane===r.lane) {
     for(const [key,label,keys] of [['splice','Splice in the wreck',['root','shell']],['flock','Take its livestock',['herd','cats']],['seed','Strip the castaway meadow',['grass']]]){
-      if(keys.some(k=>d[k]))job(key,label,keys.map(k=>'+'+d[k]+' '+({root:'roots',shell:'shells',herd:'snails',cats:'stoats',grass:'clover'})[k]).join(', ')+'. Release the rest.',()=>{
-        for(const k of keys)gain(r,k,d[k])
-        f.drift=null
-        c.mark('drift','Caught up with a deserted pasture')
-      })
+      if(keys.some(k=>d[k]))job(key,label,keys.map(k=>'+'+d[k]+' '+({root:'roots',shell:'shells',herd:'snails',cats:'stoats',grass:'clover'})[k]).join(', ')+'. Release the rest.'+eye,()=>splice(keys))
     }
   }
   if(r.herd)job('soup','Boil a snail','−1 snail, +4 fullness, +1 shell.',()=>{r.herd--;gain(r,'belly',4);r.shell++;r.kills++})

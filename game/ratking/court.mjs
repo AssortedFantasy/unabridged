@@ -79,7 +79,7 @@ export function courtScene(f){
   const n=f.who
   switch(f.page){
     case 'seat': return 'From lip to tongue · '+braid(f)+'\n\nSwap any two. '+(f.speech[1]===4?'Since Wick untied the King, every rat after the first can recover a pull by scaring someone away. Rivals no longer contradict.':'A heart means a follower of the rat immediately ahead. If the follower sends anyone running you recover one pull.')+(f.bill>=0?'\n\n'+bills[f.bill][0]+' · '+votes(f,f.bill)+' yes.':' The braid also sets the order of votes.')+(n>=0?'\n\nMove '+names[n]+' to which seat?':'')
-    case 'table': return 'At a private dinner, keep a secret for a loyal vote or sell it for 8 silver and a royal breath. Both teach a new room trick. Earn your invitations by finishing audiences.\n\n'+index.map(i=>names[i]+' · '+(f.deals[i]===1?'loyal':f.deals[i]===2?'sold out':f.ready[i]?'invitation waiting':wants[i])).join('\n')
+    case 'table': return 'Keep a secret for a loyal vote and a hand with the queue. Once per audience, an ally can reverse the line in their room for free. Selling a secret pays 8 silver and a royal breath. Both teach a new room trick. Earn invitations by finishing audiences.\n\n'+index.map(i=>names[i]+' · '+(f.deals[i]===1?'loyal':f.deals[i]===2?'sold out':f.ready[i]?'invitation waiting':wants[i])).join('\n')
     case 'dinner': return meals[n].food+'\n\n'+meals[n].secret+'\n\nEither choice permanently teaches '+names[n]+' this trick · '+moves[n][2]+'.'
     case 'bill': return bills[f.bill][1]+'\n\n'+vote(f,f.bill).map(({n,yes,why})=>names[n]+' · '+(yes?'yes':'no')+' ('+why+')').join('\n')+'\n\n'+(f.decisions[2]===2?'Three yes votes pass with the crown.':'Four yes votes pass a law.')+' Swap seats or call in one dinner debt. A purchased vote also changes what the next rat hears.'
     case 'laws':return (f.speech[2]===4?'Wick waived breath costs.':'One royal breath per law.')+' Turn every visitor away to get one.\n\nThe chair votes yes, the last rat no. Others follow a friend, contradict a rival or vote freely. A dinner ally or one bought vote can break any of these rules.'
@@ -128,7 +128,9 @@ export function court(c,add,goto){
   })
   if(f.page==='dinner')for(const choice of ['back','sell']){
     const [label,result]=meals[n][choice], loyal=choice==='back'
-    add(choice,label,{hint:loyal?'Permanent ally. One vote at will.':'Get 8 silver and 1 breath. Their vote now costs 5.'},()=>{
+    const voteCost=f.speech[2]===4?'Wick cleared the vote debt.':'Their vote now costs 5.'
+    const deal=loyal?'Permanent ally. Free vote and free reversal in their room. One reversal per audience.':'Get 8 silver and 1 breath. '+voteCost
+    add(choice,label,{hint:deal+(f.winners[4]===3?' Wren adds a breath.':'')},()=>{
       f.deals[n]=loyal?1:2;f.page='';f.who=-1
       if(!loyal){f.cash+=8;f.air++}
       if(f.winners[4]===3)f.air++

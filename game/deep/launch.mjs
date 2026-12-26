@@ -16,8 +16,9 @@ export function trimmed(a){
   return w
 }
 export function incoming(a){
-  const seq=sites[a.site].attack,[t,hit]=seq[(a.clock+seq.length-(a.echo?1:0))%seq.length]
-  return [(t+(a.roll?2:0))%6,hit+(a.site==='throat'&&(a.clock%2)?2:0)+(a.deeps?1:0)]
+  const seq=sites[a.site].attack, beat=(a.clock+seq.length-(a.echo?1:0))%seq.length
+  const [t,hit]=seq[beat]
+  return [(t+(a.roll?2:0))%6,hit+(a.site==='throat'&&beat%2?2:0)+(a.deeps?1:0)]
 }
 export function allowed(a,i,w){
   if(w[i]>=3)return 'Flooded'

@@ -29,13 +29,15 @@ Standing only matters on the way up. A gilt pass covers a single otherwise unaff
 
 - **Bell post.** Pick up parcels and ride the service lift within nine beats. A ride costs the difference in floors, plus one if carrying three parcels. Delivery is automatic. Set a parcel down at your current floor if it would cost an extra beat. A rope buys three more beats. Deliver five in a shift for the trumpet hook.
 - **Tailoring.** Choose three pieces whose numbers add up to the order for wealth, discretion and noise. Every piece adds four points in total. One seam can be unpicked. Earn up to fourteen faces. Dress three different clients in your last six exact fits to borrow their addresses with the coat of samples.
-- **Surety.** Collect premiums now. Each insured household that drops a floor at settlement receives triple its premium from you. You lock in all the displayed rates together. The premiums themselves make the households poorer. The forecast also omits loans, rent income, transfers and later dealings. Unpaid claims turn into bank debt. Half of future receipts, rounded up, goes to repayment.
+- **Surety.** Collect premiums now. Each insured household that drops a floor at settlement receives triple its premium from you. You lock in all the displayed rates together. The premiums themselves make the households poorer. The forecast includes public purse transfers but omits loans, rent income and later dealings. Unpaid claims turn into bank debt. Half of future receipts, rounded up, goes to repayment.
 - **House calls.** Read the rent book to find someone. Hear their problem, then question a witness or spend a confidence. You need two trust to settle it. A household signs your sleeve at three trust and withdraws the signature below three. A meal, provisions or a demand for cash uses your one personal transaction with that household this quarter.
 - **Suppers.** Seat six in a ring. A desired neighbour adds two trust, a feud costs two and a gap of at least three floors adds one. Preview the results before you serve. A net gain of seven earns a gilt pass.
 
 ## Money and property
 
-The Exchange changes faces into outside coin, offers an advance and auctions one street per quarter. You pay only if you win. Friends let you see their bidding limits. A rival who wins collects rent and can sell you the deed later.
+The Exchange mints five faces for five coin or changes six faces into three coin. You can exchange up to twenty lots at once, one hour per lot. If you owe the bank, it takes up to three faces from each lot you mint.
+
+The Exchange also offers an advance and auctions one street per quarter. You pay only if you win. Friends let you see their bidding limits. A rival who wins collects rent and can sell you the deed later.
 
 Two households pay rent on each street. Higher rents earn more but can lose friends. Improvements bring in more rent and goodwill. At settlement wages and bills change the order of wealth. The poorest pair go to the Well, the richest to the Mile. Insurance pays **after** the move.
 

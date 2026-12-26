@@ -2,6 +2,16 @@ import {names,moves,lines,visitor,details,play,over,survivors,preview} from './g
 import {suits,company} from './suits.mjs'
 import {tandem,braid,solved} from './court.mjs'
 import {wind,caption,trick} from './understudy.mjs'
+// A loyal dinner guest can turn the queue without consuming their scare.
+// Wick can erase a voting debt, but cannot restore a confidence.
+const favours=[
+  'Chop calls out that the pies are ready at the other end. Nobody asks what sort.',
+  'Slit shows a penny. Six little scratches round the rim stand for six rooms. “It appears you’ve come in by the exit.”',
+  'Grout sets his shoulder to the wall. The whole floor goes round on a nail.',
+  'Widow takes your arm. “We always walk back the way we came, dear. Otherwise you bring them home with you.”',
+  'Moth pulls up the curtain on an exact copy of the room, facing the other way. The audience turns as one.',
+  'Kite gives a little cough. Every visitor who has ever served in the ranks does a smart about-face. The others follow.',
+]
 const off=(f,i)=>i>=suits.length?f.coaches[i-suits.length]:suits[i]
 const guests=(f,suit)=>suit.party.map((row,i)=>{
   const v=visitor(row)
@@ -28,7 +38,7 @@ function settle(c,r){
   f.cash+=cash; f.plays++
   const earned=[]
   for(let j=0;j<6;j++)if(!f.ready[j]&&r.merits[j]){f.ready[j]=true;earned.push(names[j])}
-  const report=['You bank '+cash+' silver.'+(earned.length?' Dinner invitations from '+earned.join(', ')+'.':'')]
+  const report=['You bank '+cash+' silver.']
   if(!rest.length){
     f.air++;c.mark('silence','Held a giant’s breath');c.xp('guile',1)
     report.unshift('Nobody speaks. The Low King catches the unused breath in a bladder for Parliament.')
@@ -61,16 +71,21 @@ function settle(c,r){
   }
   if(!suit.wishes)f.coaches[i-suits.length]=company(c,i-suits.length+1)
   f.run=f.before=null;f.page='';f.which=-1;f.last=report.join(' ')
+  if(earned.length)report.push('Dinner invitations from '+earned.join(', ')+'.')
   c.log(report.join('\n\n'))
 }
 const nextSeat=r=>r.seat.slice(r.acts.length).map((id,i)=>names[id]+(r.links[r.acts.length+i]?' ♥':'')).join(' › ')
 export function hearingScene(c){
   const f=c.f,r=f.run
   if(r){
-    const i=r.acts.length
+    const i=r.acts.length,suit=off(f,f.which)
+    if(f.page==='claims')return [suit.story,...suit.wishes.map((row,j)=>{
+      const who=suit.party[j][0]
+      return row[0]+(r.fled.includes(who)?' Fled.':r.guest===who?' Safe at supper.':r.q.some(v=>v.n===who)?'':' Smuggled out.')
+    })].join('\n\n')
     return ['Room '+(i+1)+'/'+r.seat.length+' · '+(i===5&&r.seat.length===7?'the old rat’s room':rooms[Math.min(i,5)])+' · '+nextSeat(r),
       details(r.q)+'\n'+r.cash+' silver · '+r.pulls+' pulls · '+r.fled.length+' fled'+(r.guest?' · '+r.guest+' safe at supper':'')+(r.safe?' · '+r.safe+' blindfolded':''),
-      caption(r)||(off(f,f.which).wishes?'Only one speaks. A lone survivor gets their wish permanently. Drive all away for one royal breath.':'Get '+off(f,f.which).party[0][0]+' through alone for full pay.'),
+      [caption(r),suit.wishes?'Only one speaks. A lone survivor gets their wish permanently. Drive all away for one royal breath.':'Get '+suit.party[0][0]+' through alone for full pay.'].filter(Boolean).join('\n'),
       (r.q.some(v=>v.m)?'* Mark adds 2 to the next scare. ':'')+(r.links[i]||r.free&&i?'A flight here restores a pull. ':'')+
       (f.page==='pull'?'Pull a visitor to the front or borrow the next rat. Each costs one pull.':f.page==='protect'?'Ignore direct scares this room. Broken glass and supper still work.':'Ties favour the front. At zero nerve a visitor flees and drops their purse.')
     ].join('\n\n')
@@ -95,6 +110,7 @@ export function hearings(c,add,goto){
     goto('cases','Other petitions')
   }
   if(!r)return
+  if(f.page==='claims'){goto('','Back to the room');return}
   if(f.page==='pull'||f.page==='protect'){
     const blind=f.page==='protect'
     r.q.forEach((v,j)=>{
@@ -139,7 +155,8 @@ export function hearings(c,add,goto){
   })
   function offer(m){
     const after=play(r,m),title=m<0?'Stand aside':moves[rat][m]
-    add('act'+(m<0?'X':m),title,{group:names[rat],hint:preview(after)},()=>{
+    const invite=!f.ready[rat]&&!r.merits[rat]&&after.merits[rat]?' · Dinner with '+names[rat]:''
+    add('act'+(m<0?'X':m),title,{group:names[rat],hint:preview(after)+invite},()=>{
       if(f.recess)f.before=r
       f.run=after
       const gone=after.fled.slice(r.fled.length)
@@ -150,7 +167,13 @@ export function hearings(c,add,goto){
   offer(0);offer(1)
   if(f.deals[rat]&&(rat!==0||!r.guest))offer(2)
   offer(-1)
+  if(f.deals[rat]===1&&!r.turned&&r.q.length>1)add('reverse','Have '+names[rat]+' reverse the line',{...zero,
+    hint:'Free before acting. Once per audience across all allies. '+r.q.map(v=>v.n).reverse().join(' › ')},()=>{
+    r.turned=true;r.q.reverse()
+    c.log(favours[rat])
+  })
   trick(c,add)
+  if(off(f,f.which).wishes)goto('claims','Read the wishes again')
   if(r.pulls&&(r.q.length>1||i<r.seat.length-1))goto('pull','Pull a visitor or swap rats · '+r.pulls+' left')
   if(r.blind)goto('protect','Use the blindfold')
   if(f.before)add('undo','Undo the last room · once',zero,()=>{

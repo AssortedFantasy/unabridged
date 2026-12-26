@@ -2,6 +2,7 @@
 // selected stroke. Cargo, brakes and people stay put while the player is away.
 import {fireScene,fireList,fireActions} from './coals.mjs'
 import {jobs,arrive,errands,aftermath,hearing} from './errands.mjs'
+import {shared} from './hearth.mjs'
 export const station='hungerRill'
 export const places={
   [station]:{name:'Rill, west bank',links:[],desc:'Every apple tree is in its proper place. Then the lane turns by the chalk kiln and the rest is water. Across a bright quarter mile of it, a willow sticking out through the tiles of the flour shed. Behind that, the roofs of the upland farms. A wire runs all the way across.'}
@@ -44,7 +45,7 @@ function chart(t){
 }
 function totals(t,pull){
   const {wind,lo,hi,target}=section(t)
-  const speed=t.speed+t.draw+wind+pull
+  const speed=t.speed+(t.trim==='cord'?0:t.draw+wind)+pull
   const hit=speed<lo||speed>hi
   const saved=hit&&t.save
   return {speed,hit,saved,parcel:target===speed,next:hit?2:speed}
@@ -99,6 +100,10 @@ function drive(c,add){
     add('pull'+(pull+3),label+' ('+signs(pull)+')',{group:'Span '+(1+t.step),hint:summary(t,pull),disabled:n>t.hands?'Need '+hword(n):''},()=>stroke(c,pull))
   }
   if(!t.trim){
+    if(b.cord&&!t.called)add('cord','Tap three times for Min',{group:'Trim once before stroke',hours:0,hint:'Once per crossing. Cancel both wind and draw for this span. Start the stroke at speed '+t.speed+'.'},()=>{
+      t.called=true;t.trim='cord'
+      c.log('On the far bank Min takes up the slack. You could put a full bowl on the line and slide it across.')
+    })
     for(const [key,sign,label] of [['down',-1,'downhill'],['up',1,'uphill']]){
       if(t[key])add('spill'+key,'Spill the '+label+' tub',{group:'Trim once before stroke',hours:0,hint:'Draw '+signs(t.draw)+' → '+signs(t.draw+sign)+' for the rest of this trip.'},()=>{
         t[key]--;t.draw+=sign;t.trim='tub'
@@ -132,7 +137,7 @@ export function cableScene(c){
   if(!t)return 'Carrier · '+b.turns+' crossings, '+b.clean+' clean · '+b.flour+' sacks of flour. '+aftermath(c)
   const d=jobs[t.id]
   return [d.name+' · '+(t.step+1)+'/'+t.wind.length+' · speed '+t.speed+' · draw '+signs(t.draw)+' · '+t.hands+'/'+t.max+' hands · '+t.slats+' slats · ★'+t.parcels+'/2.',
-    'Speed '+t.speed+' + draw '+signs(t.draw)+' + wind '+signs(section(t).wind)+' + stroke. Safe 1–4 unless bracketed. Forecast from here · '+chart(t)+'.',
+    (t.trim==='cord'?'Speed '+t.speed+' + stroke. Min holds against both wind and draw.':'Speed '+t.speed+' + draw '+signs(t.draw)+' + wind '+signs(section(t).wind)+' + stroke.')+' Safe 1–4 unless bracketed. Forecast from here · '+chart(t)+'.',
     d.pivot&&d.pivot[0]>t.step?'After '+d.pivot[0]+', draw changes by '+signs(d.pivot[1])+'.':'',
     t.trim?'Trimmed · '+t.trim+'.':'You may trim once now.'].filter(Boolean).join(' ')
 }
@@ -155,6 +160,18 @@ export function cableActions(c,add){
   }else if(b.trip){if(!hearing(c,add))drive(c,add)}
   else if(b.fire)fireActions(c,add)
   else{
+    const meals=shared(f.house)
+    if(meals&&!b.metMin)add('shutter','Answer the tapping at the shutter',{group:'Carrier',hours:0,hint:'Someone remembers the bowl you left outside.'},()=>{
+      b.metMin=true
+      c.log('Four fingers on the sill. The little one bent back the wrong way. The girl it belongs to has a foot on you now. “Min,” she says. “I never told you my name. I could hear you all through the boards.”')
+      if(f.house.acts.includes('names'))c.log('“You knew my father’s name all right.” She takes an onion out of her coat. She has been carrying one all these years in case she met you. She puts it down very gently and goes back to her work.')
+      else if(meals<3)c.log('“Was that your spoon?” She has carried it with her through three removals, a wedding and two years on the boats. You let her keep it.')
+      else{
+        b.cord=true
+        c.mark('cord','Found the other end of the supper line')
+        c.log('“Try pulling now.” At the other end of the cord, a white china bowl comes skimming into your hands. The water in it has risen in a little hump in the middle.\n\nThree taps on the wire and she’ll take the whole strain on the other bank. Once each crossing you can cancel both wind and draw before your stroke.')
+      }
+    })
     if(b.name&&!b.inquiry)fireList(c,add)
     errands(c,add,id=>launch(c,add,id))
   }

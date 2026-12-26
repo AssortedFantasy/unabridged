@@ -32,6 +32,7 @@ function launch(c,mode){
   const f=c.f
   const hull=6+Math.min(2,Math.floor(c.trait('guard')/2))+Number(f.wings.length>=5)
   const a=f.air={mode,leg:0,length:mode==='run'?7:4,hull,max:hull,breath:4,score:0,mods:[],tab:'',cargo:0,saves:0}
+  a.escorts=f.recalled
   c.log(mode==='hunt'?'“Take the little ship,” says Bess. “If the big one comes after you, turn it over.”':mode==='lift'?'A safety net under the little ship. A pocket of warm air inside your shirt. The whistling of people trapped far above the clouds.':'At the starter’s gun a ribbon tears in seven places. Your name goes on the first length.')
   if(c.state.bag.deepBathysphere)startRig(c,a,'bell')
   if(c.state.bag.deepHorn)startRig(c,a,'chest')
@@ -59,6 +60,8 @@ export function setField(c,a,choice){
   const {goal,field,danger}=a.choices[choice]
   Object.assign(a,{goal,field,danger,b:map(c,field,goal),turn:0,pin:-1,last:'',tab:'',waves:0,ward:has(a,'armour'),limit:(goal==='both'||goal==='lift'?13:10)+(has(a,'bell')?3:0)})
   a.breath=maxBreath(a)
+  a.cover=false
+  a.called=false
   nextStorm(c,a)
   c.log('Bess tugs the brake. The horizon comes free.')
 }
@@ -155,6 +158,17 @@ export function hangar(c,add){
   }
   if(f.rescue[6]||f.rescue[14])add('lift','Fly the sky ambulance',{group:'Flights',hint:'Four rescues under fire. Bring home a flight engine.'},()=>launch(c,'lift'))
   if(!f.rescue[14])return
+  if(f.birds.length===3&&!f.recalled)add('recall',f.harrow?'Fly the young birds together':'Call Harrow home',{group:'Flights',hint:(f.harrow?'':'Gain Harrow’s jesses and open the race without a hunt. ')+'The young birds can draw one barrage away per field.'},()=>{
+    f.recalled=true
+    c.mark('recall','Brought the three young hawks together')
+    c.log('Three little birds ride the wind up from the mews. The smallest catches a bright spot of sunshine on her back and throws it across the snow. Where the light runs, the guns turn. She can lead their fire anywhere.')
+    if(!f.harrow){
+      f.harrow=true
+      c.give('descentJesses')
+      c.mark('harrow','Called Harrow home to his young')
+      c.log('Eyebrow calls once. Her father drops out of the sun with his feet drawn up, terrified of landing on her. Tom unbuckles his jesses while the three little birds clamber into the warm place under his chin.')
+    }
+  })
   add('hunt',f.harrow?'Hunt the loose flock':'Hunt Harrow',{group:'Flights',hint:'Four fields. Take bells and fight iron falcons. Every fall counts.'},()=>launch(c,'hunt'))
   if(f.harrow)add('run','Race the seven flags',{group:'Flights',hint:'Seven fields for gems and a score. Best '+(f.best.run||0)+'.'},()=>launch(c,'run'))
 }

@@ -9,6 +9,7 @@ import {tailoring} from './marrow/kit.mjs'
 import {shiftTests} from './deep/tests.mjs'
 import {boatItems,boatState,boatActions,boatScene} from './deep/marchioness.mjs'
 import {boatTests} from './deep/boats.mjs'
+import {vanLead,returnVan,dispatchVan} from './deep/van.mjs'
 
 const chambers = [
   ['Dog Shelf', 'The first miners kennelled their hounds here. Little worn steps lead to a window over a three-day fall.'],
@@ -446,6 +447,7 @@ function status(f,i) {
     wet(f,i) && 'wet',r.gas && 'firedamp',r.pearl && (r.pearl>1?r.pearl+' pearls':'pearl'),count(r.stash) && 'cache'].filter(Boolean).join(', ')
 }
 function station(f) {
+  if(f.van===f.at&&f.bell==='account')return (f.at===8?'Sol lies in the little white pay van under a blanket. A husband is sitting beside him, still holding the corner down. ':'The pay van waits where you left it. ')+'Winch it to 1C, or flood this stop and ride the counterweight straight up. A winding bull or haul 4 halves the strain.'
   if(f.at===6) return f.wife==='single' ? 'The guest beds are made.' : f.wife ? 'Take your family share at 3E.' : '“These bones make divorce impossible,” says Aunt Tarn. “Salt does run in water, though.” Flood 3W to dissolve the marriages.'
   if(f.at===14) return f.choir==='free' ? 'The empty cages swing gently.' : f.choir ? 'Debt conducts the evening shift.' : 'Flood 5E or bring the divorcees of Tern to pry the cages open. Debt will also hear proposals for paid work.'
   if(f.at===19) return f.end ? 'The water runs to the '+(f.end==='mill'?'mill.':'Orr.') : 'Bring a flood to 7C to wake the fish.'
@@ -496,6 +498,7 @@ export default {
     if(c.at==='deepLaunch'||c.at==='deepPit'||c.at==='quay')boatActions(c,add)
     if(c.at==='mine') {
       surface(c,add)
+      dispatchVan(c,add,cargo)
       dogsAndTools(c,add)
       if(f.end==='mill') add('smelt','Roll ore into iron',{cost:{ore:1}},()=>{
         c.give('iron')
@@ -510,6 +513,7 @@ export default {
     if(c.at!=='deepPit') return
     const i=f.at,r=room(f)
     trained(c,add)
+    returnVan(c,add,beat)
     debris(c,add,beat)
     collect(c,add,beat,pack)
     if(r.hp) conflict(c,add)
@@ -584,7 +588,7 @@ export default {
   journal(c) {
     const f=c.f
     if(!f.tours) return
-    return (lead(f)?lead(f)+' ':'')+'Seam '+f.cycle+' · '+f.seen.length+'/21 surveyed. '+(!f.wife?'Wedding bones at 3W. ':'')+(!f.choir?'Captive choir at 5E. ':'')+(f.end==='river'?'Fish the new channel at Orr Ferry.':f.end==='mill'?'Smelt ore at Copper Delve.':'Use the central valves to flood 7C. East from E wraps to W.')+
+    return (lead(f)?lead(f)+' ':'')+(vanLead(f)?vanLead(f)+' ':'')+'Seam '+f.cycle+' · '+f.seen.length+'/21 surveyed. '+(!f.wife?'Wedding bones at 3W. ':'')+(!f.choir?'Captive choir at 5E. ':'')+(f.end==='river'?'Fish the new channel at Orr Ferry.':f.end==='mill'?'Smelt ore at Copper Delve.':'Use the central valves to flood 7C. East from E wraps to W.')+
       (f.rooms.some(r=>count(r.stash))?' Caches: '+f.rooms.flatMap((r,i)=>count(r.stash)?[pos(i)]:[]).join(', '):'')+
       (f.seen.includes(16)?' Pressure launch at 6C · '+f.march.log.length+'/10 finds.'+(f.march.boat?' Voyage paused or underway.':''):'')
   },

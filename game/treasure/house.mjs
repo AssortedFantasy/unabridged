@@ -2,7 +2,7 @@ import { chains,stories,cases,finds,titles,cleared,discovered,offended,progress,
 import { office,market,floor,home,ui,move,menu,issue,kept,paginate,fileScene,fileActions,indexActions,shortLead,reason,point } from './common.mjs'
 import { hearing,mission } from './suits.mjs'
 import { invite,guests,pairs,boon,benefits } from './visitors.mjs'
-import { appraisal } from './field.mjs'
+import { appraisal,compensation } from './field.mjs'
 
 export const positions={
   [home]:{name:'House of Small Things',links:['market'],desc:'A customs hall, on long lease for one penny a year. Squat columns, a tiled floor for scraping the mud off things brought upriver. A length of yellow twine where the queue is supposed to go.'},
@@ -119,17 +119,15 @@ export function caseActions(c,add){
 }
 const subjects=Object.keys(titles)
 const interest=c=>subjects[(c.day-1)%subjects.length]
-const quote=(c,id)=>{
-  const info=finds[id],price=appraisal(c,id)+(info.theme===interest(c)?4:0)+Math.floor(c.rank('guile')/2)
-  return stolen(c.f,id)?Math.max(1,Math.floor(price/2)):price
-}
+const fullBid=(c,id)=>appraisal(c,id)+(finds[id].theme===interest(c)?4:0)+Math.floor(c.rank('guile')/2)
+const quote=(c,id)=>stolen(c.f,id)?Math.max(1,Math.floor(fullBid(c,id)/2)):fullBid(c,id)
 export function saleScene(c) {
   const f=c.f
   if(f.pick) {
     const id=f.pick,info=finds[id],s=f.files[info.site]
     return reason(c,id)+'\n'+stories[info.track].name+' · '+titles[info.theme]+' · '+info.mat+'. '+(s.proofs?.includes(id)?'Maker verified. ':'')+
       (s.read?'Evidence attributed. ':'Unattributed. ') + (s.hurt?'Damaged record. ':'')+
-      (stolen(f,id)?'Disputed. Selling does not settle the claim. ':'')+'Offer · '+quote(c,id)+' coin.'
+      (stolen(f,id)?'Disputed. Half price unless you prove the maker and split the sale. ':'')+'Offer · '+quote(c,id)+' coin.'
   }
   return 'Today’s buyers · '+titles[interest(c)]+' (+4 coin). Prices also favour correct attributions, restored records, proof of origin and guile. You can reclaim anything you sell here at the original sale price plus 2.'
 }
@@ -149,16 +147,29 @@ export function saleActions(c,add) {
       const match=c.tagged(info.mat).find(k=>k!==id)
       const prove=()=>{
         ;(s.proofs??=[]).push(id)
-        c.xp('lore');c.log('“See the little run at the edge? All their work has that.” Harl signs a slip warranting the origin of the '+c.item(id).name.toLowerCase()+'. New offer · '+quote(c,id)+' coin.')
+        c.xp('lore');c.log('“See the little run at the edge? All their work has that.” Harl signs a slip warranting the origin of the '+c.item(id).name.toLowerCase()+'. At today’s prices · '+quote(c,id)+' coin.')
       }
       a('compare','Verify the material',match?'Compare with '+c.item(match).name+'. Both pieces stay with you.':'Bring another piece of '+info.mat+' or reach lore 4.',prove,1,'Appraisal',match||c.rank('lore')>=4?'':'No comparison')
       a('vouch','Invite a former keeper','The owners verify the origin if you have heart 4 or have welcomed them.',prove,1,'Appraisal',issue(c,info.track)?'Settle the claims first':c.rank('heart')>=4||f.welcome.includes(info.track)?'':'Need heart 4 or the delegation')
       a('payproof','Hire a specialist','Send for the maker’s book. Costs two coin.',prove,3,'Appraisal','',{coin:2})
     }
-    a('sell','Sell for '+price+' coin',stolen(f,id)?'The claim remains. At half price.':'Harl keeps a right of repurchase for you.',()=>{
-      c.take(id);c.give('coin',price);f.sold[id]=price
-      menu(f);c.log('The hammer goes down once at '+price+' coin. The ticket goes on and you pocket the money.')
-    },1,'Auction')
+    const sell=(amount,share=0)=>{
+      c.take(id)
+      if(amount>share)c.give('coin',amount-share)
+      f.sold[id]=amount
+      if(share){
+        s.debt=s.debt.filter(k=>k!==id)
+        c.log('Harl calls the lot twice. Once for a bid, once for objections. '+stories[info.track].claim+' step up to take '+share+' coin. The clerk draws a fine red line through one name on the list of claims. You keep '+(amount-share)+'.')
+      }else c.log('The hammer goes down once at '+amount+' coin. The ticket goes on and you pocket the money.')
+      menu(f)
+    }
+    a('sell','Sell for '+price+' coin',stolen(f,id)?'The claim remains. At half price.':'Harl keeps a right of repurchase for you.',()=>sell(price),1,'Auction')
+    if(stolen(f,id)){
+      const bid=fullBid(c,id),share=compensation(c,id),verified=s.proofs?.includes(id)
+      a('split',verified?'Split the sale · keep '+Math.max(0,bid-share)+' coin':'Split the sale with the claimants',
+        'Clear this claim. The owners receive '+share+' coin from the full bid.'+(verified?' Buy back for '+(bid+2)+' coin.':''),
+        ()=>sell(bid,share),1,'Auction',!verified?'Prove the maker first':bid<share?'Bid too low. Attribute the site or wait for '+titles[info.theme]+' buyers.':'')
+    }
     return
   }
   const ids=Object.keys(c.state.bag).filter(k=>finds[k])

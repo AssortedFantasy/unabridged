@@ -79,7 +79,7 @@ function scene(c) {
       const lines=reread(f)
       return lines.length?'On the road · '+(f.line+1)+'/'+lines.length+'\n'+lines[f.line]:'No traces yet.'
     }
-    case 'table':return f.house.nights.map((n,i)=>[weeks[i][0]+' · bowls for you, Bet, Nell, Will · '+n.food.join(' / '),n.text].join('\n')).join('\n\n')
+    case 'table':return f.house.nights.map((n,i)=>[weeks[i][0]+' · bowls for you, Bet, Nell, Will · '+n.food.join(' / ')+(n.outside?' · one outside':'')+' · '+n.left+' dry left',n.text].join('\n')).join('\n\n')
   }
 }
 function actions(c,add) {
@@ -176,6 +176,7 @@ export default {
     const f=c.f
     if (!f.started||f.muted) return
     if(f.cable?.trip)return 'A basket is tied off at Rill. Return through Hartwood. Span '+(f.cable.trip.step+1)+'.'
+    if(f.end==='master'&&!f.collection&&f.word)return 'Hare Month · Rusk’s first order is still waiting in the Red Cantons.'
     if(f.word)return
     if (f.end) return 'Hare Month · '+[1,2,3].filter(i=>!f.parted[i]).length+' left to find. Open Hare Month for their whereabouts. Return to Rill through Hartwood.'
     if (f.bank) return 'Rusk is waiting at the water.'

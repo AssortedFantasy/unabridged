@@ -16,6 +16,8 @@ The free cork rocket lets you surface for one air. Without it, reserve half the 
 
 Surface intact to land salvage, passengers and plates. Dropping the keel, running dry or breaking the hull costs 4 health and loses the catch. Lost salvage stays available for another dive. Sifted finds go straight to your pocket.
 
+If you lose Mallow on the way up, she posts herself back to the Bell Pasture. Her capsule stays unlocked for the next attempt.
+
 From Button Wood, the Post Office and the Loom both lead to the Water Stair. The Post Office also leads to the Bell Pasture. Both stair and pasture reach the Undersky. A piston hammer opens a shortcut from the Undersky to Button Wood.
 
 Use **Change fittings** before launching. Opening the workshop and building a part adds it to the rack. You still need to fit it. A single socket upgrade applies to all hulls.
@@ -131,6 +133,10 @@ Read the address on the stairs. Running the test starts a 24-hour clock that con
 - Inspect the seam at the Loom. Shade that moon and turn it three years. Turn the Bell Pasture moon one year. With at least five shuttle families at the Loom and five felt families at the Pasture, close the seam for three moon glass and a permanent pressure bonus.
 - Use a stone letter salvaged at the Post Office to cancel delivery. The lower towns lose their homes. You receive 32 coin and four iron, then two iron daily at the stair.
 - Rescue Mallow and return the mountain for three gems. The old workings flood, opening a shortcut from Button Wood to the Bell Pasture.
+
+After the flood, take the colliery hose from the Bell Pasture through the new shortcut to Button Wood. Fit the valve here or take it up to two more crossings away. Retracing a step winds a length back in. Overstretching the line or surfacing before fitting sends it back. A cable, engine passage or moon road can put the Undersky in reach.
+
+At your fitted valve, choose up to four air or two hull repairs once per dive. The valve stays there until you unbolt it. Moving it won’t give you a second stop on the same dive.
 
 After reading the ledger and inspecting the Undersky, use ink at the pier to write a letter. Post it underwater at the Post Office. Collect two moon glass at the drydock a day later.
 

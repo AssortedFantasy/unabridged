@@ -44,13 +44,15 @@ Bring a light source for one extra beat. Lore plus sight of 5 adds another. Craf
 
 One moon glass from [Thimble Drydock](below.md) makes a shutter at Vale’s bench. A gem and oil also work. Arm it before any switch or mirror turn to save a beat once each trip. Wear a [smoked lens](sail.md) for another use. Take the pinhole diving hood back to the drydock. Its sight helps the Naturalist watch and focus helps the Salvage and Lead diver watches.
 
-Finish Monday Wash to invert a bed of light on the travelling moon at Thimble Drydock. Bring back the moon’s milk tooth. It can raise a mountain on the square you just left, blocking hunters, rays and movement. Use plain ground clear of the door, hunters and dens. Lower it from anywhere.
+Finish Monday Wash to invert a bed of light on the travelling moon at Thimble Drydock. Bring back the moon’s milk tooth. It can raise a mountain on the square you just left, blocking hunters, rays and movement. Use plain ground clear of the door, hunters and dens. Lower it from anywhere. A lamp under the mountain goes dark.
 
 Finish A House with Two Doors for a second cutout and early access to the opposite sphere’s tow. Completing both opposite sphere voyages gives you a way to change the double’s timing once per trip without spending a beat. The outcome determines which direction.
 
 ## Spoilers
 
 For Pip and the lace, walk north twice, ride east, step west then north, step south, ride west and walk south twice.
+
+In the infirmary, if you have thread to spare, hood the lamp while on water after making both pickups. The current can carry you and your passengers straight home. You give up the oil for a clean run.
 
 Kitchen decisions are permanent. You can take one companion at a time and change between trips.
 
@@ -59,6 +61,8 @@ Kitchen decisions are permanent. You can take one companion at a time and change
 | Pip | A black sun that casts shade in four lines | One extra thread |
 | Mull | Return to your lamp and collect it in one beat | A field apron and free sickbed |
 | Reed | Freeze hunters, tide and double for two beats once per trip | Two extra beats |
+
+Mull can hook a buried hand lamp. The mountain comes down and you arrive on the uncovered square in the same beat.
 
 Visit the infirmary and the pump in either order to open the Limestone Heart. Bring both wet valves into crosslight. You can put your own lamp on a lit valve for the second ray. The counterweight needs shade.
 

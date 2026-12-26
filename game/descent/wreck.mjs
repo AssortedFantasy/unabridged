@@ -1,5 +1,13 @@
 import {holds} from './holds.mjs'
 import {bearings,fresh,equipped,falls,screen} from './rig.mjs'
+// The three single-bird holds with live, hookless rescue routes. Replaying a
+// more violent solution never takes away a bird that reached Tom safely.
+export const fledglings=[3,7,10]
+const birds={
+  3:'A little black hawk picks its way along the ladder behind Tom. “That’s Eyebrow. See the mark? Her father comes if she calls.”',
+  7:'A second head comes up inside Fera’s stole. The little bird has been hanging on to the lining with one foot. Fera gives it the whole stole.',
+  10:'Pike shakes some crumbs out of a pocket. A very fat falcon waddles out of the chute. From a long way down in the ice something whistles twice.'
+}
 export const count=f=>Object.keys(f.rescue).length
 export const depth=i=>i===0?0:i<4?1:i<7?3:i<10?5:i<13?8:i===13?10:12
 export const title=i=>(i+1)+'. '+holds[i].name
@@ -29,6 +37,11 @@ function record(c){
     c.give('coin',3)
   }else c.log('From the old trim of the cabin you recover a new way through.')
   f.rescue[i]=Math.min(f.rescue[i]||Infinity,r.moves)
+  if(fledglings.includes(i)&&!f.birds.includes(i)&&r.b.p.some(([k,j])=>k==='F'&&j>=0)){
+    f.birds.push(i)
+    c.log(birds[i])
+    if(f.birds.length===3)c.log('Three whistles together. The whole ship answers. You can call Harrow in at the winch once you’ve rescued Tam.')
+  }
   if(r.b.got){
     if(proved){
       f.proofs.push(i)
@@ -102,7 +115,7 @@ export function choose(c,add){
   }
   for(const i of list){
     const h=holds[i],again=f.rescue[i], resume=f.room===i
-    const hint=[h.who,again?'Best '+again+' · clean wing '+h.gold.length:'',f.proofs.includes(i)?'Sealed evidence safe':'Seal inside',f.wings.includes(i)?'White wing':''].filter(Boolean).join(' · ')
+    const hint=[h.who,again?'Best '+again+' · clean wing '+h.gold.length:'',f.proofs.includes(i)?'Sealed evidence safe':'Seal inside',f.wings.includes(i)?'White wing':'',fledglings.includes(i)?f.birds.includes(i)?'Bird safe':'Keep F alive for Tom':''].filter(Boolean).join(' · ')
     add('enter'+i,(resume?'Resume · ':'')+title(i),{hours:resume||again?0:1,group:'Cabins',hint},()=>{
       if(!resume){f.room=i;f.rig=fresh(h.rows)}
       f.tab=''

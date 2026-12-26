@@ -57,7 +57,7 @@ export function enlist(c,add,r){
       const crew=helper(c)
       act('double','Take '+name(crew)+' along','A second thief. Pocket parcels, lead them back to 7. A search spoils an unseen run.',()=>{
         r.friend=crew
-        c.log(name(crew)+' drops through the skylight. “Pup walks a room closer to wherever you finish, Hare a room further away. Lowest number wins a tie. Hide to keep still and dodge a search. I can pocket a parcel for free. Walk me to 7 before landing or leave it behind.”')
+        c.log(name(crew)+' drops through the skylight. “Pup walks a room closer to wherever you finish, Hare a room further away. Lowest number wins a tie. Hide to keep still and dodge a search. I can pocket a parcel for free. Meet me to pass me something you swallowed. Walk me to 7 before landing or leave it behind.”')
       })
     }
     return
@@ -75,6 +75,14 @@ export function enlist(c,add,r){
     c.log(name(b)+' makes off with the '+goods[r.stock[i]]+'.')
     delete r.stock[i]
   })
+  // A parcel keeps its room ticket even when it changes hands elsewhere.
+  const good=r.bag.at(-1)
+  if(i===r.pos&&i!==7&&b.pocket.length<b.size&&r.from?.[good]){
+    act('pass','Pass the '+goods[good]+' to '+name(b),'Free one space inside you. Your partner must get it back to 7.',()=>{
+      b.pocket.push({i:r.from[good],good:r.bag.pop()})
+      c.log('You cough once into '+name(b)+'’s pocket. “Very good,” whispers a voice from inside. “Now do it without the noise.”')
+    })
+  }
   if(b.swap&&i!==r.pos)act('swap','Trade places with '+name(b),'Porters’ guild. Once. No knock or search.',()=>{
     b.swap=false;b.pos=r.pos;r.pos=i
     if(b.pos===7){b.safe.push(...b.pocket.map(p=>p.good));b.pocket=[]}

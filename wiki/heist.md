@@ -10,7 +10,7 @@ Each house has a loop. From the front, the west room holds evidence and a noisy 
 
 - Each hour inside advances the patrol. The scene names its next stop. Ending there costs 2 alarm. Keep very still to hide for one beat. Waiting or resting advances the patrol without hiding you.
 - Opening by service release adds 2 alarm. Taking a prize with a live ward adds 3. The ward stays off once silenced. Burn oil to hide for a beat and remove 2 alarm.
-- At 6 alarm you lose the current haul, 3 health and up to 3 coin. Cut the sack loose to escape empty-handed before that happens. Lie low under the dress to reset starting alarm.
+- At 6 alarm you lose the current haul, 3 health and up to 3 coin. Cut the sack loose to escape empty-handed before that happens. Lie low under the dress to clear heat. A grudge from Orde still adds one alarm.
 - Evidence takes 1 bulk, valuables 2. Prize sizes vary. Carry 4 bulk alone. A clean exit with any goods and zero alarm earns a 3 coin bonus.
 
 Take one partner. Pike adds 3 bulk and can lift a vault door. Liska talks you through two sightings. Kett redirects two patrol beats. Using a diversion costs no time. The regular circuit resumes after the diverted beat.
@@ -37,6 +37,8 @@ Complete any errand to take a shift in the Tally Office. Hear the four claims in
 ## Connections
 
 The Left Glove can supply a witness for [The little door](bar.md). A silent robbery also helps investigate a leak in [A Common Air](spy.md). With [the common roll](wanted.md) active, getting caught or leaving above your starting alarm opens a writ even if your starting alarm is already at its limit.
+
+With a break-in writ open, the watchman carries his book around the house named on the complaint. You can go back even if the house is empty. Lift the book when the next patrol beat ends in your room. This counts as a sighting. Get the book out for four points of defence on that writ. It takes one bulk.
 
 Duplicate wage pages and red lodging tickets help in the wages office and on witness journeys. Ris’s apron gives one daily share when you bake, spin, gather timber, rake salt, work the linseed press or sort ore.
 

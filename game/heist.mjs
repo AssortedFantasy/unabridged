@@ -7,7 +7,9 @@ import {tieScene,tieLead,ties,share} from './heist/bench.mjs'
  * heist:quiet (clean robbery), heist:trial (public inquiry), heist:mercy,
  * heist:crown or heist:rebate (the disposition of the last breath).
  * reports counts noisy exits, including arrests during another module's turn.
- * The active common roll reads this counter rather than the capped local heat.
+ * lastHouse names the scene for the common roll's heist:breaking complaint.
+ * bookFor is the writ ID whose watch book made it out. The next case needs
+ * its own book. All changes to writs themselves belong to wanted.
  */
 const crew = [
   {
@@ -106,7 +108,16 @@ const mass = (f,k) => k==='prize'?selected(f).bulk:k==='loot'?2:1
 const load = f => f.run.bag.reduce((n,k)=>n+mass(f,k),0)
 const capacity = f => 4+(f.run?.haul||0)+(f.partner===0?3:0)+(knows(f,0)?2:0)
 const alarm=c=>Math.min(4,c.f.heat+Number(grudge(c,1)))
-const goods = (f,k) => selected(f)[k]
+const goods = (f,k) => k==='book'?'Watch book':selected(f)[k]
+function watchBook(c) {
+  const roll=c.state.flags.wanted
+  if(!roll?.active)return
+  return roll.cases.find(x=>x.source==='heist:breaking'&&x.house===selected(c.f).name&&x.id!==c.f.bookFor)
+}
+function deliverBook(c,writ) {
+  c.f.bookFor=writ
+  c.log('An entry for the reward, signed and dated the day before the robbery. The clerk will have to read that aloud. +4 defence against this break-in charge.')
+}
 const evidence = f => f.jobs.filter(s=>s.proof).length
 const unlocked = f => f.jobs.slice(0,3).every(s=>s.settled)
 const done = f => ['prize','loot','proof'].every(k=>record(f)[k])
@@ -153,7 +164,7 @@ function enter(c,room) {
 function leave(c,caught=false) {
   const f=c.f,r=f.run,s=record(f),j=selected(f)
   const reported=caught||r.alarm>(r.initial??f.heat)
-  if(reported)f.reports=(f.reports||0)+1
+  if(reported){f.reports=(f.reports||0)+1;f.lastHouse=j.name}
   f.run=null
   c.move('heistDen')
   if(caught) {
@@ -165,7 +176,7 @@ function leave(c,caught=false) {
     return
   }
   if(reported) f.heat=Math.min(3,f.heat+1)
-  c.log('Back at the stall, three expectant hands pull at the cords. '+(r.bag.length?r.bag.map(k=>j[k]).join(', ')+'.':'Empty. Someone puts the kettle on.'))
+  c.log('Back at the stall, three expectant hands pull at the cords. '+(r.bag.length?r.bag.map(k=>goods(f,k)).join(', ')+'.':'Empty. Someone puts the kettle on.'))
   if(r.bag.length) {
     c.xp('guile',2)
     if(r.alarm===0){
@@ -175,6 +186,7 @@ function leave(c,caught=false) {
     }
   }
   for(const k of r.bag) {
+    if(k==='book'){deliverBook(c,r.writ);continue}
     s[k]=true
     if(k==='prize'&&r.swore)s.swore=true
     if(k==='loot') {
@@ -191,11 +203,20 @@ function leave(c,caught=false) {
 // brought home, never to an abandoned attempt.
 function insideHelp(c,step){
   const f=c.f,r=f.run,s=record(f),j=selected(f)
+  const writ=watchBook(c)
+  if(writ&&!r.bag.includes('book')){
+    step('liftBook','Lift the watch book · 1 bulk','Bring it out for +4 defence. The patrol sees you this beat. A bluff covers the sighting.',()=>{
+      r.writ=writ.id;r.bag.push('book')
+      c.log('The book is on a string. You put the loop round the hilt of the watchman’s own sword and slide the book off the other end.')
+    },{disabled:load(f)>=capacity(f)?'Make room in the sack.':coming(f)!==r.room?'The patrol must be coming here. Wait in its path or mimic footsteps.':''})
+  }
   if(f.job===0&&r.room===2&&s.ward&&!r.saddle){
     for(const k of r.bag.filter(k=>k!=='prize')){
-      step('saddle'+k,'Hide the '+j[k].toLowerCase()+' under the saddle','The mare carries it out now, even if you’re caught. One load per visit. No clean exit bonus on this alone.',()=>{
-        r.bag.splice(r.bag.indexOf(k),1);r.saddle=true;s[k]=true
+      step('saddle'+k,'Hide the '+goods(f,k).toLowerCase()+' under the saddle','The mare carries it out now, even if you’re caught. One load per visit. No clean exit bonus on this alone.',()=>{
+        r.bag.splice(r.bag.indexOf(k),1);r.saddle=true
         c.log('At the sound of the feed bucket the mare takes herself out at a decorous trot. The receiver has sent two boys to hold the gate open for her.')
+        if(k==='book')return deliverBook(c,r.writ)
+        s[k]=true
         if(k==='loot'){const n=price(c,j.value);c.give('coin',n);c.log('The boys bring back '+n+' coin in a nosebag.')}
         else c.log(j.clue)
       })
@@ -382,7 +403,7 @@ export default {
       const p=r.room
       return [
         'Alarm '+r.alarm+'/6 · Patrol ends next beat at '+j.rooms[coming(f)]+'. Finish there and add 2. At 6 lose the sack, 3 health and up to 3 coin. Bluffs left '+r.cover+'.'+(c.state.flags.wanted?.active?' Leave above '+(r.initial??f.heat)+' alarm and face a writ.':''),
-        'Sack '+load(f)+'/'+capacity(f)+' · '+(r.bag.map(k=>j[k]).join(', ')||'Empty')+'. Exit via '+j.rooms[0]+(f.rope?' or '+j.rooms[2]:'')+'.',
+        'Sack '+load(f)+'/'+capacity(f)+' · '+(r.bag.map(k=>goods(f,k)).join(', ')||'Empty')+'. Exit via '+j.rooms[0]+(f.rope?' or '+j.rooms[2]:'')+'.',
         r.open?'Vault open.':p===3?'Sun, Moon, Star read '+r.wheels.join(' ')+'. Match '+j.code.join(' ')+' to open.':'Vault shut. Service release in '+j.rooms[1]+'.',
         r.swore?'Seven witnesses to your oath. Bring the breath out and the crown can never buy it.':!s.prize&&!r.bag.includes('prize')?(s.ward?'Ward silent.':'Ward on '+j.prize+' (+3). Silence in '+j.rooms[2]+'.'):'',
         r.printed?'Patrol held in the office for '+r.printed+' more beats.':s.plan?'Patrol circuit from current beat · '+j.route.map((_,i)=>j.rooms[j.route[(r.beat+i)%j.route.length]]).join(' → ')+'.':''
@@ -390,13 +411,14 @@ export default {
     }
     if(c.at==='heistDen'){
       const needed=['prize','proof','loot'].filter(k=>!s[k]).map(k=>j[k]+' ('+mass(f,k)+')')
+      if(watchBook(c))needed.push('Watch book (1) · lift it from the patrol for +4 defence')
       return [
         j.name+'. '+briefing(f),
         'Inside by bulk · '+(needed.join(', ')||'House empty')+'. '+(s.prize&&!s.settled?'In hand · '+j.prize+'.':''),
         'Partner · '+(crew[f.partner]?.name||'None')+'. Capacity '+(capacity(f)+canCarry(c)+2*Number(ally(c,0)))+'. Starting alarm '+alarm(c)+'/6. A sighting costs 2. A live ward costs 3. Oil clears 2.',
         'Guile + stealth 4 gives an extra bluff. Heart + speech 5 gives a diversion. Dressmaker’s wax silences the west release. Gear for hauling is counted on entry.',
         'Evidence '+evidence(f)+'/4. '+(!unlocked(f)?'Settle all three claims to learn where the judge keeps the last breath.':''),
-        s.plan&&!done(f)?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[((s.start||0)+i)%j.route.length]]).join(' → ')+'.':'',
+        s.plan&&needed.length?'Loop · '+[0,1,3,2,0].map(i=>j.rooms[i]).join(' → ')+'. Vault off '+j.rooms[3]+'. Evidence west, valuables and ward east. Patrol from entry · '+j.route.map((_,i)=>j.rooms[j.route[((s.start||0)+i)%j.route.length]]).join(' → ')+'.':'',
         opening(f)
       ].filter(Boolean).join('\n')
     }
@@ -419,7 +441,7 @@ export default {
         c.log(briefing(f))
       })
     })
-    if(!done(f)){
+    if(!done(f)||watchBook(c)){
       if(!s.plan)add('case','Study the patrol',{group:scheme,hours:3,hint:'Map the building and choose a starting beat. Otherwise the guard starts at random.'},()=>{
         f.active=s.plan=true
         c.log('You spend three hours selling onions by the gate. The last onion has a tidy little map scratched on its skin.')
@@ -436,7 +458,7 @@ export default {
         c.log('You loop a line over the courthouse weathercock. Every building on the square is within a good swing.')
       })
     }
-    add('low','Lie low under the dress',{hours:8,group:scheme,hint:'Clear starting alarm.'},()=>{
+    add('low','Lie low under the dress',{hours:8,group:scheme,hint:grudge(c,1)?'Clear heat. Orde’s grudge leaves 1 alarm.':'Clear starting alarm.'},()=>{
       f.heat=0
       c.log('A bride tries you on. Fortunately she has her heart set on a longer train.')
     })

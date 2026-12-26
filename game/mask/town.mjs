@@ -73,9 +73,10 @@ export const pay = (f,x,who=-1)=>{
   f.spends=[x,...f.spends].slice(0,3)
   if(who>=0) f.pockets[who]+=x
 }
-export function income(c,x) {
-  const f=c.f, levy=Math.min(Math.ceil(x/2),f.debt)
-  f.cash+=x-levy
+// A stack of receipts still pays the bank separately on each one.
+export function income(c,x,count=1) {
+  const f=c.f, levy=Math.min(count*Math.ceil(x/2),f.debt)
+  f.cash+=count*x-levy
   if (levy) {f.debt-=levy; c.log('The bank takes '+levy+' faces toward your note. Balance '+f.debt+'.')}
 }
 export function charge(f,x) {
@@ -103,9 +104,13 @@ export function worked(c) {
 }
 export const rankOrder = f=>[...f.order].sort((a,b)=>f.pockets[a]-f.pockets[b])
 export const wages = (f,p,d)=>3+(p*7+f.season*3)%6+outlook(f)[2][d]+(f.laws[1]&&d<3?3:0)+(f.paths[p]===1?2:0)
+// The public purse moves money between the two ends of the lift before
+// wages are paid. Use the same pairs for the rent book and settlement.
+const purse=(f,k)=>f.laws[5]?Math.min(4,f.pockets[f.order[10+k]]):0
 export function forecast(f,i) {
-  const d=home(f,i)
-  return Math.max(0,f.pockets[i]+wages(f,i,d)-price(f,d))
+  const d=home(f,i),k=f.order.indexOf(i)%2
+  const transfer=d===0?purse(f,k):d===5?-purse(f,k):0
+  return Math.max(0,f.pockets[i]+transfer+wages(f,i,d)-price(f,d))
 }
 export const nextFloor = (f,i)=>{
   const estimates=f.pockets.map((_,k)=>forecast(f,k))
@@ -120,9 +125,10 @@ export function settle(c) {
   let yieldDue=0, claims=0, collected=0, delinquent=0
   const transfer=zeros(12)
   if(f.laws[5]) for(let k=0;k<2;k++) {
-    const amount=Math.min(4,f.pockets[before[10+k]])
+    const amount=purse(f,k)
     f.pockets[before[10+k]]-=amount
     f.pockets[before[k]]+=amount
+    if(amount) report.push(names[before[10+k]]+' → '+names[before[k]]+' '+amount+'f')
   }
   for(const i of before) {
     const d=home(f,i), demand=price(f,d)

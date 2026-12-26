@@ -29,7 +29,7 @@ function rim(c,add){
   homeTalk(c,add);guides(c,add)
   for(const [rig,label,hint] of [
     ['raft','Push off on a root raft','Six roots, one shell.'],
-    ['herder','Lead a snail herd over','Four snails, catch Lark free.'+(!f.drove?' Reach town with four, no boiled snails or starvation, to train racers.':' Four pull as fast as a stoat.')+(f.school?' One shell.':'')],
+    ['herder','Lead a snail herd over',(f.home||f.dairy?'Four snails.':'Four snails, catch Lark free.')+(!f.drove?' Reach town with four, no boiled snails or starvation, to train racers.':' Four pull as fast as a stoat.')+(f.school?' One shell.':'')],
     ['hunter','Fly with a stoat','One stoat to eat snails and fend off kites.']
   ])add(rig,label,{group:'Enter the pit',hint:hint+' Lethal. Cut loose at any time without cargo.'},()=>{
     cast(c,rig)
@@ -58,7 +58,7 @@ function rim(c,add){
     })
     if(!f.whistle){
       const gut=c.state.bag.huntSinew
-      add('whistle','String a pearl whistle',{cost:gut?{huntSinew:1,hungerpitPearl:1}:{rope:1,hungerpitPearl:2},hint:'Permanent. Catch Lark for free. Call a fresh stoat once each fall.'},()=>{
+      add('whistle','String a pearl whistle',{cost:gut?{huntSinew:1,hungerpitPearl:1}:{rope:1,hungerpitPearl:2},hint:'Permanent.'+(f.home||f.dairy?'':' Catch Lark for free.')+' Call a fresh stoat once each fall.'},()=>{
         f.whistle=true;c.xp('craft',2)
         c.log('The sound goes up and up till only the stoats can hear it.')
       })
@@ -84,6 +84,6 @@ export default {
   journal(c){
     const f=c.f
     if(!f.falls)return
-    return 'The Shears in Kettle Country · deepest ring '+f.record+'. '+(!f.home&&!f.dairy?'Lark waits in the Shaft at 6. ':'')+(!f.city?'Reach the town at 12.':!f.awake?'Feed Goodwife nine live stars on the run.':'Star runs '+f.runs+' · victories '+f.wins+'. Sail beyond 24 after weighing in.')
+    return 'The Shears in Kettle Country · deepest ring '+f.record+'. '+(!f.home&&!f.dairy?'Lark waits in the Shaft at 6. ':'')+(!f.city?'Reach the town at 12.':!f.awake?'Feed Goodwife nine live stars and weigh in at 24.':'Star runs '+f.runs+' · victories '+f.wins+'. Sail beyond 24 after weighing in.')
   }
 }

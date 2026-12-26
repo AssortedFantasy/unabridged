@@ -166,7 +166,7 @@ export function battle(c,add,x) {
     const opt=run()
     round(c,x,{...opt,drain:cost})
   },{...opts,disabled:cost>e.air?'Need '+cost+' breath':opts.disabled||''})
-  const quick=3+Math.floor((c.rank('blade')+c.trait('speed'))/3)+Number(x.water&&on(c,'Whisk'))*3
+  const quick=3+Math.floor((c.rank('blade')+c.trait('speed'))/3)+(x.water&&on(c,'Whisk')?3:0)
   const heavy=6+c.trait('might')+Math.floor(c.rank('blade')/2)+e.edge
   const note=(2+Math.floor((mood(c,'heart')+c.trait('spirit'))/2)+Number(e.edge>1))*(e.at===79&&on(c,'Sun')?2:1)
   act('cut','Cut for '+quick,'Gain one breath. Momentum stays.',0,()=>({hitEnemy:quick,gain:1}))
@@ -176,6 +176,7 @@ export function battle(c,add,x) {
   })
   const block=5+Math.floor(c.rank('blade')/2)+Number(c.wears('ctGuard'))*3
   act('brace','Brace · '+block,'Recover three breath. Does not stop Needle. Turns Cleaver against them.',0,()=>({counter:true,brace:block,gain:3}))
+  if(t.key==='c')act('catch','Catch the flat · '+block,'Brace without striking back. Recover three breath.',0,()=>({brace:block,gain:3}))
   act('side','Sidestep','Avoid all but Gale. Costs two breath or one at speed 3.',c.trait('speed')>=3?1:2,()=>({dodge:true}))
   act('name','Speak · '+note+' resolve','Restores one breath. Heart and spirit carry the words.',0,()=>{
     wake(c,'voice')

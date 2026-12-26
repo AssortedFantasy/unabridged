@@ -56,7 +56,7 @@ The smoked lens from [The Pear Sea](sail.md) gives you the pier glass move and l
 
 Find Buttons on the first night watch at the [House of Small Things](treasure.md) or finish the sleepers’ story to recruit Marna. Invite your partner before the first knock. They take a single step after each knock, following your last instruction. Pup moves closer to your destination, Hare farther away. They choose the lowest number in a tie. Hide keeps them still and prevents a search.
 
-Have your partner **Pocket** ordinary parcels in their room for free. Get them back to 7 to stow the goods before you land. A search returns everything in their pocket to its rooms and spoils an unseen run. Stowed parcels count towards orders. You still have to finish the boarding safely.
+Have your partner **Pocket** ordinary parcels in their room for free. Meet away from the gangway to **Pass** the last parcel you swallowed into a free pocket. It costs no knock and frees a space in your belly. Get them back to 7 to stow the goods before you land. A search returns everything in their pocket to its rooms and spoils an unseen run. Stowed parcels count towards orders. You still have to finish the boarding safely.
 
 Take a successful double act back to the museum’s night desk to earn a second pocket. Bringing the wedding bed home opens a different commission there for a free roll in every house dream. The museum’s porters’ guild lets you switch places with your partner once per boarding. The school protects their parcels in the first search.
 

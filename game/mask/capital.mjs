@@ -65,12 +65,20 @@ export function capital(c,add) {
       f.cash-=n; f.debt-=n; c.log('The bank cancels '+n+' faces of your note.')
     })
   }
-  add('cashout','Change 6 faces for 3 coin',{group:'Counting house',disabled:deny(f,6),hint:'The lift ignores currency exchange.'},()=>{
-    f.cash-=6; c.give('coin',3); c.log('The silver loses its nose, ears and dimples on the way through the grille.')
-  })
-  add('foreign','Mint 5 faces from 5 coin',{group:'Counting house',cost:{coin:5},hint:'Fund a purchase with outside money.'},()=>{
-    income(c,5); c.log('The porter bites the coins and holds the die up to your face.')
-  })
+  // One lot or as many as the porter can strike in a day.
+  for(const bulk of [false,true]) {
+    const sell=bulk?Math.min(20,Math.floor(f.cash/6)):1
+    const buy=bulk?Math.min(20,Math.floor(c.count('coin')/5)):1
+    if(!bulk || sell>1) add(bulk?'cashStack':'cashout','Change '+6*sell+' faces for '+3*sell+' coin',{
+      group:'Counting house',hours:sell,disabled:deny(f,6*sell),hint:'The lift ignores currency exchange.'},()=>{
+      f.cash-=6*sell; c.give('coin',3*sell); c.log('The silver loses its nose, ears and dimples on the way through the grille.')
+    })
+    if(!bulk || buy>1) add(bulk?'mintStack':'foreign','Mint '+5*buy+' faces from '+5*buy+' coin',{
+      group:'Counting house',hours:buy,cost:{coin:5*buy},
+      hint:f.debt?'The bank takes '+Math.min(f.debt,buy*3)+' faces toward your note.':'Fund a purchase with outside money.'},()=>{
+      income(c,5,buy); c.log('The porter bites the coins and holds the die up to your face.')
+    })
+  }
 }
 function checkDeeds(c) {
   const f=c.f

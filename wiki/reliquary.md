@@ -6,7 +6,7 @@ From Hartwood go through Houndfell to Kettle Country and visit **The Spare Arms*
 
 Read each space as position, body, shell remaining. The lane runs from 1 on the left to 11 on the right. Unlisted spaces are empty. You act first. **Read bodies and floor hazards** explains the creatures in the lane. Command hints predict the entire turn including enemy moves. Resting and changing fingers cost no turns in the lane.
 
-Break every sentry. Bring beds up intact to rescue patients. Crack tills to collect extra **Miracle slip**. Before you break, ride the lift to keep slip and beds from cleared lanes. Even if you break, you keep every finger pattern you’ve learned. Clear a lane to learn its pattern. Spend one slip between lanes to patch 5 shell.
+Break every sentry. Bring beds up intact to rescue patients. Break a till for two extra sheets of **Miracle slip**, or reach an adjacent space and **Pick the till** for six coin. Picking takes a turn. Before you break, ride the lift to keep coin, slip and beds from cleared lanes. Even if you break, you keep every finger pattern you’ve learned. Clear a lane to learn its pattern. Spend one slip between lanes to patch 5 shell.
 
 **Fit relic fingers** puts together a shot. It starts at your space and runs from the first finger to the last. Each finger picks up where the last stopped. You can remove and refit fingers freely, save three grips and change them even in the middle of a fight.
 
@@ -19,7 +19,7 @@ Break every sentry. Bring beds up intact to rescue patients. Crack tills to coll
 
 Wear fire protection or gain Craft ranks to start with up to 3 extra shell. Work the kiln for permanent improvements or make a **Hopping crutch** and **The hand that catches fire** to take with you. [Candle Fen](fen.md) supplies **Candle rush wax** for a cheaper double skin and a **Talking pearl** you can study to aim through beds, powder and tills. Oil and cloth or salt work in their place.
 
-Carry a **Two-hole whistle** from [Smallbeer](vault.md) to bring a tin dog into the lanes. The dogs run two spaces after each turn, bouncing at the ends. You can fire from a dog’s position instead of your own. Joint still returns to you. Lift beds into the rafters to protect them, then clear the lane and bank them in the lift. Dogs trained on Bolt Street can carry tills and powder too.
+Carry a **Two-hole whistle** from [Smallbeer](vault.md) to bring a tin dog into the lanes. The dogs run two spaces after each turn, bouncing at the ends. You can fire from a dog’s position instead of your own. Joint still returns to you. Lift beds into the rafters to protect them, then clear the lane and bank them in the lift. Dogs trained on Bolt Street can carry tills and powder too. Clear a lane with a till in a dog’s jaws to send its six coin up in the lift.
 
 Nell fires **Living collars** from one slip to use on Smallbeer searches. A **Hinge of living clay** lets the stretcher travel to a dog over an empty space from 3 through 9 once each lane.
 

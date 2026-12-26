@@ -177,11 +177,14 @@ const orders=[
   ['Landing party','The men of the Orchard plan to invade an island which appears for only one evening a year.',{arms:3,meals:6},{ore:8,wood:8}],
   ['Wedding of rain','The Glass Marches have found the right young man. He has agreed to dance until the drought breaks.',{wares:5,ale:3},{gears:4,jewels:2}]
 ]
+// A part shipment leaves C1 immediately. The buyer holds it even on default.
+const outstanding=k=>Object.fromEntries(Object.entries(orders[k.id][2]).filter(([key])=>key!==k.sent))
 export function caravan(c) {
   const f=c.f,out=[]
   if(f.contract&&f.contract.due<f.watch) {
+    const lost=f.contract.sent
     f.contract=null;f.credit=Math.max(0,f.credit-1)
-    out.push('Order lapsed. Lost one trade mark if held.')
+    out.push('Order lapsed.'+(lost?' Forfeited the first shipment of '+lost+'.':'')+' Lost one trade mark if held.')
   }
   if(f.visitor&&f.visitor.until<f.watch)f.visitor=null
   if(f.watch===f.market) {
@@ -197,7 +200,7 @@ export function docks(f) {
   const v=f.visitor,k=f.contract
   return (v?caravans[v.id][0]+' · through watch '+v.until+' or until next arrival. '+caravans[v.id][1]:'The road is empty.')+
     ' Next caravan · watch '+f.market+'. Trade marks · '+f.credit+'.'+
-    (k?'\n\n'+orders[k.id][0]+' · '+list(orders[k.id][2])+' due by watch '+k.due+'.':'')
+    (k?'\n\n'+orders[k.id][0]+' · '+(k.sent?k.sent+' shipped · ':'')+list(outstanding(k))+' due by watch '+k.due+'.':'')
 }
 export function trade(c,add) {
   const f=c.f,v=f.visitor,k=f.contract
@@ -236,13 +239,20 @@ export function trade(c,add) {
     }
   }
   if(k) {
-    const [name,,bill,gift]=orders[k.id]
+    const [name,,,gift]=orders[k.id],bill=outstanding(k)
+    if(!k.sent)for(const [key,n] of Object.entries(bill)){
+      buy(c,add,'advance'+key,'Ship '+n+' '+key+' now','Order',{[key]:n},
+        'Gain two watches. The buyer keeps this shipment if the order lapses.',()=>{
+          k.sent=key;k.due+=2
+          c.log('Two boys walk backwards down the road in front of the wagon. Each is holding up a lit candle. “As long as those burn,” says Bela. “I told them to take the long way.” Balance due by watch '+k.due+'.')
+        })
+    }
     buy(c,add,'fill','Fill · '+name,'Order',bill,list(gift)+' and eight coin.',()=>{
       addAll(f.stock,gift);f.credit+=(f.truce==='buy'?4:3)+(skill(c,'guile')>=5?1:0);f.contract=null
       c.give('coin',8);c.xp('guile',2)
       c.log('A cheering from the yard. On the return trip the wagons will carry letters free of charge.')
       if(!f.orders.includes(k.id))f.orders.push(k.id)
-      if(f.orders.length===4){c.mark('factor','Supplied four houses of the Lantern Sea');c.give('vaultScale');c.log('The houses send a silver steelyard, their guarantee of your measures.')}
+      if(f.orders.length===4&&!c.has('vaultScale')){c.mark('factor','Supplied four houses of the Lantern Sea');c.give('vaultScale');c.log('The houses send a silver steelyard, their guarantee of your measures.')}
     })
   }
   if(f.credit>=2)for(const [id,goods] of [['crates',{meals:12,wood:4}],['steel',{iron:3,ore:4}],['silks',{silk:2,glass:2}],['dies',{gears:2,pitch:2}]])

@@ -57,10 +57,10 @@ function open(f){
 }
 function lead(f){
   if(!f.records.wash)return 'Reach Pip in Monday Wash and bring him to the door.'
-  if(!f.records.ward||!f.records.foundry)return 'Find Mull at the infirmary and Reed at the pump. Visit them in the kitchen to enlist help.'
+  if(!f.records.ward||!f.records.foundry)return 'Find '+[!f.records.ward&&'Mull at the infirmary',!f.records.foundry&&'Reed at the pump'].filter(Boolean).join(' and ')+'. Visit the kitchen to enlist help.'
   if(!f.records.heart)return 'Stop the chalk glare in the Limestone Heart.'
   if(!f.records.bakery)return 'A whole town has come out on the ceiling. Rehearse The End of Bread on Vale’s glass.'
-  if(!f.records.vine||!f.records.arch)return 'Lead both rescue duets. The sun wells need a black double, the bridge a bright one.'
+  if(!f.records.vine||!f.records.arch)return [!f.records.vine&&'Try a black double at the sun wells.',!f.records.arch&&'Try a bright double at the bridge.'].filter(Boolean).join(' ')
   if(!f.home)return 'In A House with Two Doors, where your double finishes decides where you live.'
   return f.home==='joint'?'Two mugs by the window. One for you and one for your shadow.':'Your shadow has its own place across town. The postcards still come.'
 }

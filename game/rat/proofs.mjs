@@ -24,6 +24,14 @@ const train = [
 ]
 
 export const tests = [
+  {name:'Rook tunes the line',steps:[train,
+    play('choose ward2 cw cw cw job2 ccw ccw ccw rise stairs ask2 promise21 stairs ally2 back'),
+    play('choose ward2 bag readyink drop bag readysilk drop cw cw cw local2 carstop bag readyrain use2 bag readyrain use4 pace caron ccw ccw ccw rise')],
+    check:c=>c.done('rat:local2')},
+  {name:'The dining car and the mail',steps:[train,
+    clock,go(3),'rat:local0','rat:carback',go(3),'rat:seal',go(6),'rat:rise',
+    clock,play('ccw ccw ccw local1 carstop ccw carback cw caron pace carstop pipe carpipe pipe cw cw cw rise')],
+    check:c=>c.done('rat:local0')&&c.done('rat:local1')},
   {name:'Two wax people',steps:two,check:c=>c.done('rat:duet0')&&c.done('rat:duet5')&&c.f.trace==='RRRRLLLL'},
   {name:'A double peace',steps:[two,play('duet thirteen'),production(0,'RRRRRRLBBL'),
     play('back kits kitrun packmilk back street axle first2 second0 underclock close'),go(6),

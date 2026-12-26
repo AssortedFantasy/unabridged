@@ -62,7 +62,7 @@ export function battleText(f){
       (b.vents.length&&b.turn%2?' · Vents burn now!':''))
     if(b.a.some(a=>a.k==='cart'))lead.push('Get the stretcher to 11. Stand clear of the rails. Its shell carries over.')
     else if(!f.first)lead.push('Break the sentries. Try firing right. Numbers are positions, then shell left. Missing spaces are empty. The hints predict the whole turn.')
-    else lead.push('Break every sentry. Beds saved whole, tills paid broken.')
+    else lead.push('Break every sentry. Save beds intact.'+(b.a.some(a=>a.k==='pot')?' Break the till for 2 slip or pick it from next door for 6 coin.':''))
   }
   return lead.filter(Boolean).join('\n\n')
 }
@@ -107,6 +107,7 @@ export function battle(c,add,finish){
     if(x<1||x>11)continue
     const other=b.a.find(a=>a.x===x)
     if(other){
+      if(other.k==='pot')addMove('pick'+d,'Pick the till on the '+label+' · 6 coin')
       if(!bad(other))addMove('swap'+d,'Trade places with '+title(other)+' on '+label)
       addMove('jab'+d,'Punch '+label+' · hit 2, push 1')
     }

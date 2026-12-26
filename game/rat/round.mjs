@@ -6,6 +6,7 @@ import {
 } from './wash.mjs'
 import { citizens, instructions, errands, afterBeat, current, settle } from './tenants.mjs'
 import {attach,recordEnd,duetStep,echoLine,streetDuet} from './duets.mjs'
+import {timetable,signals,drive,supper} from './locals.mjs'
 
 const prizes = ['spark','pin','crumb','silk','bomb',...basic]
 function shuffle(c,xs) {
@@ -180,7 +181,7 @@ function summary(r) {
     'Pocket '+r.hand.length+'/'+r.cap+' · '+(r.hand.map(word).join(', ')||'empty')+'. '+
       [r.ladle&&'Ladle.',r.rubber&&'Insulated.',r.fireproof&&'Fireproof.',r.smoke&&'All streets hidden.',
        r.jumps&&r.jumps+' leaps.',r.prism&&r.prism+' doubles.'].filter(Boolean).join(' '),
-    instructions(r),
+    instructions(r),timetable(r),
     !r.seal && !r.city && ('Lift the '+wards[r.ward].seal+' at Six.'+
       (r.rooms[6].foe?' Drive off the keeper or make peace. '+wards[r.ward].peace:' The way is clear.')),
   ].filter(Boolean).join('\n')
@@ -223,6 +224,7 @@ export function streetActions(c,add) {
     r.aim=''
     fn(messages)
     duetStep(c,r,at,id,messages)
+    drive(r,at,id,messages)
     beat(c,r,at,messages,current)
     afterBeat(c,r,messages)
     turnDrum(r,messages)
@@ -286,6 +288,7 @@ export function streetActions(c,add) {
   }
   if (p.pool==='suds' || p.grate) free('rise',p.grate?'Climb the grate':'Ride a bubble home','End this round now with your cargo.',()=>leave(c),'Ways')
   streetDuet(c,r,act,free,()=>leave(c))
+  signals(c,r,free,()=>leave(c))
   if(r.other)glassActions(c,r,free,screen)
   screen('bag','Pocket · '+r.hand.length+'/'+r.cap,'bag','Throw, drink, mix or drop gear. Browse freely.')
   screen('map','Read the dial','map','All streets, pipes, pools, guards and loose goods.')
@@ -329,6 +332,7 @@ export function streetActions(c,add) {
   },'Finds')
   if (at===6 && !r.seal && !r.city) act('seal','Lift the '+w.seal,'Bring it up through a grate or in suds.',m=>{
     r.seal=true
+    supper(c,r,m)
     m.push('It comes up with a noise like a cork. So light, for the weight it holds back.')
   },'Street',p.foe?'Settle with the keeper first.':'')
   if (quiet(r,at)) {
@@ -457,7 +461,7 @@ function fixture(c,r,act,screen) {
       once('mail','Take the lost parcel','Carry out for 4 chips and goodwill with the post.','The wax bears the impression of a naked foot.',()=>{r.parcel=true;r.coins+=4})
       break
     case 'bones':
-      once('rubber','Wear rubber ribs','Insulates against lightning and wire eels.','You do up the last little buckle under your chin.',()=>{r.rubber=true})
+      once('rubber','Wear rubber ribs','Stops lightning and eel arcs. Eels can still bite on their own street.','You do up the last little buckle under your chin.',()=>{r.rubber=true})
       once('trade','Cut up the bones','Take two bundles of trade goods.','You tie the bundles to your hips.',()=>r.haul.push(...wards[r.ward].goods.slice(0,2)))
       break
     case 'shelf':

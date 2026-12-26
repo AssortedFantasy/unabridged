@@ -193,6 +193,11 @@ function land(c,crash=false){
     f.ark=null
     c.hurt(4)
     c.log('The keel drops away. You spend the ascent braced on your elbows as the hull remembers its old shape. Four bruises and a lost catch. Even the drawings have gone.')
+    if(f.passenger){
+      f.forwarded=true
+      c.log('A sleeve brushes your cheek. Mallow is back in her capsule already, writing BELL PASTURE on the lid. “Next time I’ll leave the door on the latch.” The post takes her down again.')
+    }
+    if(f.pipe) c.log('The hose slips free. The winch takes it back to the Bell Pasture.')
     if(f.towing)c.log('The tow slips off the keel. The line to the Undersky takes the mail van safely back down.')
   } else {
     opened(c)
@@ -224,6 +229,7 @@ function land(c,crash=false){
     }
   }
   f.towing=false
+  f.pipe=false
   f.passenger=false
   f.haul=[]
   f.roll=[]
@@ -254,8 +260,9 @@ function helm(c,add){
     const pressure=Math.max(0,sites[j][1]-rating(f))
     const shield=Math.min(pressure,f.sling?.shield||0),damage=pressure-shield
     const ret=ascent(c,j)
+    const hose=f.pipe?(f.pipe.at(-2)===j?'Reel in a length. ':f.pipe.length===4?'Lose the hose! ':'Pay out a length. '):''
     add('to'+j,(j===portage?'Shadow tow to ':'Steer to ')+name(j),{group:'Helm',
-      hint:'Pressure '+sites[j][1]+'. '+(shield?'Use '+shield+' shield. ':'')+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')+mealForecast(c,j)},()=>{
+      hint:hose+'Pressure '+sites[j][1]+'. '+(shield?'Use '+shield+' shield. ':'')+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')+mealForecast(c,j)},()=>{
         f.integrity-=damage
         if(f.integrity<=0&&!guard(c)){
           c.log('A crack walks all the way round the glass.')
@@ -263,6 +270,13 @@ function helm(c,add){
           return
         }
         c.move(place(j))
+        if(f.pipe){
+          if(f.pipe.at(-2)===j)f.pipe.pop()
+          else if(f.pipe.length===4){
+            f.pipe=false
+            c.log('The last turn comes off the drum. The hose slips away and whistles back to the Bell Pasture.')
+          }else f.pipe.push(j)
+        }
         arrive(c,j,shield)
         moveTwin(c,j,j===portage)
         c.log('Water slides over the eye of the sphere.'+(damage?' The hull buckles under the strain.':' The gauge steadies.'))
@@ -275,6 +289,7 @@ function helm(c,add){
       })
   }
   add('home','Surface with the catch',{group:'Helm',hours:back,hint:trainHint(c,back),disabled:back>f.air?'Too little air. Look for a vent or drop the keel.':undefined},()=>{
+    if(f.pipe)c.log('The hose goes back to the Bell Pasture as you rise.')
     f.air-=back
     land(c)
   })
@@ -500,10 +515,11 @@ function evidence(c,add){
     const rescue=()=>{
       f.passenger=true
       f.knock=''
-      c.log('The door swings in. A pair of boots walks up your chest. “Well, that was the worst first class I’ve ever had.” She straps herself to the ceiling. Bring the boat up intact.')
+      c.log(f.forwarded?'Mallow has packed and repacked. This time she has a little bag of things she liked about the place. “Take it easy on the way up. There’s an egg in here.”':'The door swings in. A pair of boots walks up your chest. “Well, that was the worst first class I’ve ever had.” She straps herself to the ceiling. Bring the boat up intact.')
     }
-    if(c.has('sailPeal')) act('pipe','Pipe the old navy recall',{hours:0},rescue)
-    for(const [id,label] of [['B','brass'],['G','glass']]) act(id,'Knock on the '+label,{hours:0,hint:'Three beats. Consult the shutters at the Post Office.'},()=>{
+    if(f.forwarded)act('latch','Open Mallow’s unlatched capsule',{hours:0,hint:'Bring her back aboard and surface intact.'},rescue)
+    else if(c.has('sailPeal')) act('pipe','Pipe the old navy recall',{hours:0},rescue)
+    if(!f.forwarded)for(const [id,label] of [['B','brass'],['G','glass']]) act(id,'Knock on the '+label,{hours:0,hint:'Three beats. Consult the shutters at the Post Office.'},()=>{
       f.knock+=id
       if(f.knock==='BBG') rescue()
       else if(f.knock.length===3){
@@ -573,8 +589,44 @@ const outcome={
   stitch:'The seam holds. The silk web cushions your boat (+1 pressure).',
   flood:'The peak has gone home. The empty galleries form a shortcut to the pasture.'
 }
+// After the flood, string the colliery hose from Chime through Glade.
+// Only the fitted valve persists between dives. Reel position belongs to the dive.
+function colliery(c,add){
+  const f=c.f,k=here(c)
+  const tap=(id,label,hint,fn,hours=0)=>add(id,label,{group:'The flooded mine',hours,hint},fn)
+  if(k==='Chime'&&!f.valve&&!f.pipe)tap('hose','Take the colliery hose','Lay through Button Wood first. Two more lengths reach any reef with the right roads. Fit the valve for an air or hull stop each dive.',()=>{
+    f.pipe=['Chime']
+    c.log('Where the gallery opens on the pasture a dozen men are playing dominoes. “You took our mountain. Find us a job.” A little engine down there still pumps good air. They couple a long red hose to the keel.')
+  })
+  if(f.pipe){
+    if(f.pipe[1]==='Glade'&&k!=='Chime')tap('bolt','Fit the valve at '+name(k),'One stop per dive here. +4 air or +2 hull. Permanent until you send the hose back.',()=>{
+      f.valve=k;f.pipe=false
+      c.mark('colliery','Found work for the colliery crew')
+      c.log('Three short tugs. A miner comes up the line hand over hand, a pot of tea balanced on his helmet. Until the first customer he proposes to take in mending.')
+    },1)
+    tap('rewind','Send the hose back','Reel it in at the Bell Pasture.',()=>{
+      f.pipe=false;c.log('The red hose comes off like the skin of an apple.')
+    })
+  }
+  if(f.valve!==k)return
+  if(!f.breathed.includes('valve')){
+    const use=()=>f.breathed.push('valve')
+    if(f.air<air(f))tap('pump','Call for air','Up to 4 air. Uses this dive’s stop.',()=>{
+      use();f.air=Math.min(air(f),f.air+4)
+      c.log('The engineer blows a little flour into the pipe to show you which way the wind’s going. You spend the next minute sneezing.')
+    })
+    if(f.integrity<interior(f))tap('jack','Call for the air jack','Repair up to 2 hull. Uses this dive’s stop.',()=>{
+      use();f.integrity=Math.min(interior(f),f.integrity+2)
+      c.log('The bellows strain inside the frame. With a noise like a bung coming out of a barrel, the dent in the floor goes away.')
+    })
+  }
+  tap('unbolt','Move the valve back to the pasture','Lay a fresh line from the Bell Pasture. Keeps the same stop limit this dive.',()=>{
+    f.valve='';c.log('The engineer folds his stool and rides the valve home like a bicycle.')
+  },1)
+}
 function aftermath(c,add){
   const f=c.f
+  if(f.end==='flood')colliery(c,add)
   // The blue envelope identifies the van. As with Mallow, only landing
   // completes below:van. A lost load can be picked up on a later dive.
   if(f.end==='seal'&&f.address&&!c.done('below:van')){
@@ -616,13 +668,14 @@ function note(c){
   if(!f.begun&&!f.father&&!f.calf) return
   const reminders=[]
   if(f.calf)reminders.push(reminder(c))
-  if(!f.missing) reminders.push(f.passenger?'Surface to land Mallow.':!f.Glade&&!f.Chime?'Search Button Wood for the missing pilot.':'Missing pilot at the Bell Pasture.'+(f.code?' Knock brass, brass, glass.':' Ask a shutter in the Post Office.'))
+  if(!f.missing) reminders.push(f.passenger?'Surface to land Mallow.':f.forwarded?'Mallow waits in the unlatched capsule at the Bell Pasture.':!f.Glade&&!f.Chime?'Search Button Wood for the missing pilot.':'Missing pilot at the Bell Pasture.'+(f.code?' Knock brass, brass, glass.':' Ask a shutter in the Post Office.'))
   if(f.end) reminders.push(outcome[f.end])
   else if(f.alarm){
     reminders.push('Decide at the Water Stair.'+(f.alarm>c.hour?' Warning shot in '+(f.alarm-c.hour)+'h.':' The warning has sounded.')+
     ' For a stitch, at least five shuttles at the Loom and five felt stags at the Bell Pasture.')
   } else reminders.push('Read the Post Office ledger and inspect the Undersky. Test delivery at the Water Stair. '+findings(f)+'/5 clues.')
   if(f.breach&&!f.rescue) reminders.push('Rebuild the market at the drydock.')
+  if(f.end==='flood')reminders.push(f.valve?'Colliery stop at '+name(f.valve)+'.':f.pipe?'Fit the hose after crossing from the Bell Pasture to Button Wood.':'Pick up the colliery hose at the Bell Pasture.')
   if(f.end==='seal'&&!c.done('below:van')){
     if(f.address)reminders.push(f.towing?'Surface intact with the last mail van.':'Find the last mail van in the Undersky.')
     else if(!f.letter&&!f.mailDue)reminders.push('Send word to the displaced families. Address a letter at the drydock.')
@@ -682,7 +735,9 @@ export default {
     if(!diving(c))return
     const k=here(c),r=f.reefs[k]
     return (instrument(c)?instrument(c)+'\n':'')+list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/'+interior(f),'pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
-      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'+underway(c,k)+twinScene(c)
+      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+
+      (f.pipe?'\nHose · '+f.pipe.map(name).join(' → ')+' · '+(4-f.pipe.length)+' lengths left'+(f.pipe[1]!=='Glade'?' · start through Button Wood':''):f.valve?'\nColliery · '+name(f.valve)+(f.breathed.includes('valve')?' · spent':' · air or repair'):'')+
+      '\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'+underway(c,k)+twinScene(c)
   },
   actions(c,add){
     if(c.at==='belowPen')return pen(c,add,k=>sites[k][2])
@@ -710,10 +765,13 @@ export default {
     f.haul=[]
     f.passenger=false
     f.towing=false
+    f.pipe=false
     c.log('The empty sphere rises under its own steam.')
   },
   journal:note,
   tests:[
+    {name:'three lengths from the pasture',steps:[path,meet,address,launchTest,route('flood home go toChime hose toGlade toPost toGlade toLoom toDam bolt pump home go toPost toDam pump home')],check:c=>c.f.valve==='Dam'&&c.f.air===7&&c.done('below:colliery')},
+    {name:'a return address for Mallow',steps:[path,route('hullfist go toPost toChime trace B B G cut go toPost toChime latch home')],check:c=>c.f.missing&&c.has('belowBell')&&c.hp===16},
     {name:'the sky learns to read',steps:[firstTwin,route('pen other twinChime twinPost twinDam twinDam twinCloud twinon rail hullfist go toLoom toDam toPost toChime toCloud home')],check:c=>c.done('below:skyschool')},
     {name:'both at the desk',steps:[firstTwin,route('pen other twinChime twinPost twinDam twinLoom twinGlade twinon rail go toLoom toDam toPost toDam toLoom toGlade home')],check:c=>c.done('below:schoolmates')},
     {name:'black horses',steps:[path,nurse,brood,route('pen carryspindle rail go toPost toChime mooneast mooneast mooneat toPost mooneat toGlade moonwest mooneat home')],check:c=>c.has('belowWeather')},

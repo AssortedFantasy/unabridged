@@ -102,11 +102,11 @@ export function board(b,pin=-1){
     lines.push(glyph(''+(i/b.w+1))+tiles.slice(i,i+b.w).map(glyph).join(''))
   lines.push(Object.keys(names).filter(t=>tiles.includes(t)||b.tile.includes(t)).map(t=>t+' '+names[t]).join(' · '))
   if(covered.length)lines.push(covered.join(' · '))
-  if(pin!==-1)lines.push('Fixed for next fall · '+names[b.p[pin][0]]+' '+at(b,b.p[pin][1]))
+  if(pin!==-1&&b.p[pin][1]>=0)lines.push('Fixed for next fall · '+names[b.p[pin][0]]+' '+at(b,b.p[pin][1]))
   return lines.join('\n')
 }
 export function forecast({b,events,loss,idle}){
   if(loss)return 'Fatal · '+loss+'.'
   if(idle)return 'Nothing moves.'
-  return [...events,...b.p.filter(([k,i])=>'YS'.includes(k)&&i>=0).map(([k,i])=>k+' '+at(b,i))].join(' · ')
+  return [...events,...b.p.filter(([,i])=>i>=0).map(([k,i])=>k+' '+at(b,i))].join(' · ')
 }

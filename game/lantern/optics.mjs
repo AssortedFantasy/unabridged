@@ -117,13 +117,13 @@ export function controls(b) {
   }
   list.push({id:'lamp',label:b.lamp<0?'Set lamp at '+square(b.pos):'Recall lamp from '+square(b.lamp)})
   if(b.act==='black')list.push({id:'ink',label:b.ink<0?'Set black sun at '+square(b.pos):'Lift black sun'})
-  if(b.act==='hook'&&b.lamp>=0&&b.lamp!==b.pos)list.push({id:'hook',to:b.lamp,label:'Return by hook'})
+  if(b.act==='hook'&&b.lamp>=0&&b.lamp!==b.pos)list.push({id:'hook',to:b.lamp,label:b.lamp===b.wall?'Pull down peak and return by hook':'Return by hook'})
   if(b.act==='ice'&&b.charges&&!b.still)list.push({id:'ice',label:'Freeze two beats'})
   if(b.echo.length&&b.shift&&b.clock+b.shift>=0&&b.clock+b.shift<b.echo.length)
     list.push({id:'shift',label:b.shift===1?'Advance double one mark':'Rewind double one mark'})
   if(b.tooth){
     if(b.wall>=0)list.push({id:'tooth',label:'Lower the peak at '+square(b.wall)})
-    else if(b.last>=0&&b.tiles[b.last]==='.'&&b.last!==b.pos&&b.last!==b.home&&!b.foes.some(([p,d])=>p===b.last||d===b.last))
+    else if(b.last>=0&&b.tiles[b.last]==='.'&&b.last!==b.pos&&b.last!==b.home&&b.last!==b.bailiff&&!b.foes.some(([p,d])=>p===b.last||d===b.last))
       list.push({id:'tooth',label:'Raise a peak at '+square(b.last)})
   }
   if(b.gifts.includes('turnkey')&&!b.jumped&&inside(b,24-b.pos)&&b.pos!==12)
@@ -165,7 +165,9 @@ export function play(before,move,board) {
   if(move.id==='jump')b.jumped=true
   if(move.id==='shear'){b.cut=true;b.foes=[]}
   if(move.to!=null){b.pos=move.to;b.last=p}
-  if(move.id==='tooth'){
+  // A buried hand lamp is dark. Hauling it up with Mull brings the peak
+  // down in the same beat so the player never stands inside a wall.
+  if(move.id==='tooth'||(move.id==='hook'&&b.wall===b.pos)){
     const q=b.wall<0?b.last:b.wall
     b.tiles=b.tiles.slice(0,q)+(b.wall<0?'#':'.')+b.tiles.slice(q+1)
     b.wall=b.wall<0?q:-1

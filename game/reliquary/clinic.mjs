@@ -45,6 +45,10 @@ export function bank(c){
   returnBox(f,r)
   deposit(c,r)
   if(r.haul){c.give('reliquarySlip',r.haul);c.log('Brought up '+r.haul+' miracle slip.')}
+  if(r.purse){
+    c.give('coin',r.purse)
+    c.log('Nell washes the pennies in vinegar. On one side a man is going into the hospital. On the other, the same man is coming out a foot shorter.')
+  }
   if(r.beds){
     if(r.fetched&&c.mark('catch','A tin dog carried a living hand home')){
       c.log('The tin dog comes back from the hospital without a head. Where it ought to be is the hand of a little woman with a broom. She puts her thumb to her lips and whistles. The head trots in, looking pleased with itself.')

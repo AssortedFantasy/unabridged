@@ -12,7 +12,7 @@ import {trialAvailable,trialScene,trial,docket,verdicts} from './ratking/inquest
 import {tests} from './ratking/proofs.mjs'
 
 const at='ratkingJaw'
-const summary=f=>f.cash+' silver · '+f.air+' royal breaths · '+solved(f)+' of '+suits.length+' wishes · '+doneMeals(f)+' private dinners'
+const summary=f=>f.cash+' silver · '+f.air+' royal breath'+(f.air===1?'':'s')+' · '+solved(f)+' of '+suits.length+' wishes · '+doneMeals(f)+' private dinner'+(doneMeals(f)===1?'':'s')
 const intro='Six rats sit on a jawbone, their tails tied together with a piece of old red tape. Five are asleep. The sixth is slicing a boiled egg into six very thin rounds.\n\n“We are the Low King,” says the rat. “You are our seventh hand. We know because the other six are occupied.” She indicates a row of little levers. Above you, a single gold tooth turns on its axis.\n\nEvery year people come here to make a wish on the tongue of a dead giant. Your job is to keep out all but one.'
 function shop(c,add){
   const f=c.f

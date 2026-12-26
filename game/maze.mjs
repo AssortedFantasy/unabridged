@@ -75,6 +75,9 @@ export default {
      }
    }
    if(c.at!=='mazeTrain'||navigation(c,add))return
+   if(f.meal==='door')add('hillside','Ride with Edda to the Glass Marches',{group:'Travel'},()=>{
+     c.move('glass');c.log('Edda hangs a second cup on the chain. The weight of the milk coming down lifts you both into the daylight. “One thing about having two houses,” she says. “I always get breakfast twice.”')
+   })
    if(c.done('maze:depths'))add('deepPort','Sail to the Lantern Sea',{group:'Travel'},()=>{
      c.move('under');c.log('Three lanterns go by and then a high white wave. The sand here is wet to the touch.')
    })

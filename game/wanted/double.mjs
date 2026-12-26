@@ -102,12 +102,6 @@ export function timeDouble(c,prev){
 export function doubleAfter(c,a,prev){
   const f=c.f
   freed(c)
-  if(f.rival&&prev.at!==c.at&&hub(c)===f.rival.where&&!f.rival.met){
-    f.rival.met=true;risk(f,here(c),2)
-    const n=Math.min(c.count('coin'),2)
-    if(n)c.take('coin',n)
-    c.log('Someone has been living here under the name of '+f.rival.alias+'. There is a little matter of a hotel bill. '+n+' coin, +2 heat. Open Writs and witnesses to get even.')
-  }
   const q=f.cast
   if(!q||!prisoner(f))return
   const route=a.id.startsWith('gaol:')&&escape.includes(a.id.slice(5))&&prev.flags.gaol?.mode&&!c.state.flags.gaol?.mode
