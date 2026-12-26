@@ -108,6 +108,6 @@ function journal(c) {
   if(r?.scar) return report(r)
 }
 export default {id:'siege',title:'Under the Door',needs:['deeds','host'],
-  guide:{at:'green',text:'Face a single night attack in a house you manage. Permanent losses possible. Train a rescue pair independently at the warm kennels in the Glass Marches.'},
+  guide:{at:'green',text:'Manage a house through the County Land Office. Check the sill to preview a one-time night attack. Losses can be permanent. Train a rescue pair separately at the warm kennels in the Glass Marches.'},
   items,init:()=>({lessons:{},partner:'',exercise:null,passes:{}}),
   places,scene,actions,journal,after,tick,modify,bonuses,tests}

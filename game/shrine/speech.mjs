@@ -32,7 +32,8 @@ export function earScene(c) {
   const s=c.f.casebook
   if(!s)return 'On the floor of the chamber a snail is dragging itself round a spiral groove. Each time its tongue passes over a mark in the shell a dead person begins to speak. The coroner, deaf in both ears, is waiting with her pen.'
   if(s.right===3)return 'The coroner holds the nib above a clean sheet of paper. Below the desk, somebody is filling a sack with stones. That is what they do here when they bury a thing the living would like to go on hearing.'
-  return 'Cylinder · '+voices[s.voice]+' · heard '+speeds.filter((_,i)=>s.heard.includes(s.voice*3+i)).join(', ')+'. '+s.heard.length+'/9 fragments.\n\n'+answers[s.right][0]+' '+(s.clue?answers[s.right][3]:'Listen through the spiral or give your answer. Finish all nine fragments before the last answer to keep a copy.')
+  const heard=speeds.filter((_,i)=>s.heard.includes(s.voice*3+i))
+  return 'Cylinder · '+voices[s.voice]+' · '+(heard.length?'heard '+heard.join(', '):'no speeds heard yet')+'. '+s.heard.length+'/9 fragments.\n\n'+answers[s.right][0]+' '+(s.clue?answers[s.right][3]:'Listen through the spiral or give your answer. Finish all nine fragments before the last answer to keep a copy.')
 }
 export function ear(c,add) {
   const f=c.f,s=f.casebook,group='The inquest'
@@ -188,11 +189,22 @@ export function coin(c,add) {
   }
 }
 
+// An open verdict preserves missed testimony. The sand hearings never
+// alter the original record or award the copy needed at the inquest.
+const visitors=[
+  'The witness today is the Boy’s cousin. She brings a drawing of him in a very small hat. “No, that’s the right size. When he’d outgrown a thing he used to keep it about him.”',
+  'A bricklayer coats his palms in wet sand. One over another he stacks them until they reach his chin. “You did know there was a boy?” the clerk asks. “Oh yes. We were trying to get a roof over him.”',
+  'A grey nurse asks the coroner for a hand with her tape measure. Together they go a good half mile along the wet sand. “Now,” she says, “if you’d just give me a pin. That’s where his foot came to last June.”'
+]
 export function inland(c,add) {
   if(!c.f.order||c.f.tithe===c.day)return
   if(c.at==='ink'&&c.done('shrine:open'))add('lecture','Attend the inquest on the sand',{group:'Temple gifts',hint:'Gain 2 lore and 1 heart. One temple gift per day.'},()=>{
     c.f.tithe=c.day;c.xp('lore',2);c.xp('heart')
-    c.log('The witness today is the Boy’s cousin. She brings a drawing of him in a very small hat.')
+    const s=c.f.casebook
+    const day=s.hearings||0
+    const missed=tracks.flatMap((lines,v)=>lines.flatMap((text,i)=>s.heard.includes(3*v+i)?[]:[voices[v]+' · '+speeds[i]+'\n\n'+text]))
+    c.log(day<missed.length?'The coroner puts the shell to the sand. “There was a passage you missed.”\n\n'+missed[day]:visitors[(day-missed.length)%visitors.length])
+    s.hearings=day+1
   })
   if(c.at==='orchard'&&c.done('shrine:sunday'))add('pear','Shake the old pear tree',{group:'Temple gifts',hint:'Take provisions equivalent to three bread and two herbs. One temple gift per day.'},()=>{
     c.f.tithe=c.day;c.give('bread',3);c.give('herb',2)

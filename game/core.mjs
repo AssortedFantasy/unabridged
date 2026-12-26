@@ -145,7 +145,7 @@ function work(c, add) {
     const run = c.time >= 5 && c.time < 9 || c.time >= 17 && c.time < 21 || c.done('deep:river')
     const catchSize = (run ? 3 : 1) + (c.rank('wild') >= 4 ? 1 : 0)
     add('fish','Fish off the steps',{group:'Day work',hours:2,
-      hint:`${catchSize} fish. Best from 5–9 and 17–21. An extra fish at Wild 4. Take a skiff at the Lower Stairs.`+contactHint(c,'fish')},()=>{
+      hint:`${catchSize} fish. ${c.done('deep:river')?'The good run now lasts all day.':'Best starts 05:00–08:00 and 17:00–20:00.'} An extra fish at Wild 4. Take a skiff at the Lower Stairs.`+contactHint(c,'fish')},()=>{
       c.give('fish',catchSize)
       c.xp('wild',2)
       c.log(`You land ${catchSize} fish. `+(run ? 'The whole shoal turns at once, like a coin tossed in the air.' : 'You have time to unpick three knots in the borrowed line.'))
@@ -179,6 +179,19 @@ const ages = c => c.f.roots.map(h=>c.hour-h)
 const door = 'Bell in ink, Spoon in rope, Drum in wood'
 const ready = c => ages(c).map(crop).join() === 'ink,rope,wood'
 const grove = 'Three oaks'
+
+// Only standing trees change while you wait. Give the player a way to
+// stop at the next change without choosing the cuts or solving the door.
+function watchRings(c,add) {
+  const now=ages(c)
+  const until=Math.min(...now.map(age=>age<4?4-age:age<9?9-age:age<14?14-age:Infinity))
+  if(!Number.isFinite(until))return
+  const next=now.flatMap((age,i)=>crop(age)===crop(age+until)?[]:[oaks[i]+' · '+crop(age+until)])
+  const warning=!c.f.end&&ready(c)?' The open door will close.':''
+  add('rings:watch','Wait for the next harvest change',{
+    group:grove,scheduled:true,hours:until,hint:next.join(', ')+'. Time passes everywhere.'+warning
+  },()=>c.log('You watch the grain turn under your thumb. '+next.join(', ')+'.'))
+}
 
 function scene(c) {
   const f = c.f
@@ -253,13 +266,19 @@ function coppice(c,add) {
     c.log('A pot rolls between your feet and jams the door. Its twin is still on the head of a little girl a mile away.\n\n“I only came to lend a hand,” says a woman on the other side. “I’m Rue. A tree fell on a lad. Can you tell Beck I’ll be back by dinner? Baby’s due a feed.”\n\nYou tell her how old the baby is. Rue sits down. “Tell her where I am. Please.”')
   })
   if (!f.end && !ready(c)) add('hint','Ask Kit for a hint',{group:grove,hours:0},()=>{
-    c.log('Kit puts two fingers to her mouth and whistles from the other side of a log. “Let them all get big. Cut Drum, then Spoon right away. Then wait three hours. Don’t go off on an adventure!”')
+    const [bell,spoon,drum]=ages(c)
+    const delay=Math.max(14-bell,4-spoon,9-drum)
+    const clue=delay>0&&spoon+delay<9&&drum+delay<14
+      ? 'Hands off the axe! Just '+delay+' more hour'+(delay===1?'':'s')+'.'
+      : 'Let them all get big. Cut Drum, then Spoon right away. Watch for rope on Spoon and timber on Drum. Bell wants ink.'
+    c.log('Kit puts two fingers to her mouth and whistles from the other side of a log. “'+clue+' Don’t go off on an adventure!”')
   })
   if (f.end === 'post' && !f.mail && f.last !== c.day) add('collect','Collect letters from Rue',{group:grove,cost:{ink:1},hint:'Deliver to Beck on the green for 8 coin.'},()=>{
     f.mail = true
     f.last = c.day
     collect(c)
   })
+  watchRings(c,add)
   ages(c).forEach((age,i)=>{
     const kind = crop(age)
     const extra=f.letters?.winner==='kit'&&kind==='rope'||f.letters?.winner==='lio'&&kind==='ink'
@@ -341,6 +360,8 @@ export default {
     {name:'Empty pockets to a working smithy',steps:['go:green','go:market','buy:gem','sell:knife','go:green','bake','spin','go:woods','wood','go:green','go:market','go:pass','go:mine','ore','smelt','forge','ore','ore','wash'],
       check:c=>c.has('knife',2) && c.has('cloth') && c.has('gem',2) && c.has('bread',4)},
     {name:'Young bark makes rope',steps:[meet,'cut:0'],check:c=>c.has('rope')},
+    {name:'Catch the ring change after losing a morning',steps:[meet,'rest','cut:2','cut:1','wait','hint','rings:watch','window'],
+      check:c=>c.done('core:window')&&ages(c)[1]===4&&ages(c)[2]===9},
     {name:'Rescue Rue and harvest with the crew',steps:[find,'go:green','go:market','buy:rope','go:green','go:woods','home','cut:0'],
       check:c=>c.done('core:home') && c.has('ink',4)},
     {name:'Keep the post running',steps:match,

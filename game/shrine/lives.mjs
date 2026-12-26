@@ -77,7 +77,11 @@ const roadWitness={green:'flour',pass:'hearth',under:'coal',coast:'salt',fell:'r
 const known=(c,proof)=>proof[3].some(k=>c.done(k)) || (roadWitness[proof[0]] && c.done('pilgrim:'+roadWitness[proof[0]]))
 export function canonScene(c) {
   const f=c.f,v=lives[f.bio]
-  if(v)return v.life+'\n\n'+v.proofs.map(([at],i)=>jobs[i]+' · '+c.place(at).name+' '+(f.sources.includes(i)?'✓':known(c,v.proofs[i])?'(you can testify here)':'')).join(' · ')+'. The first two testimonies determine which offices this saint may hold in your church.'
+  if(v){
+    const full=f.sources.length===2
+    const entries=v.proofs.map(([at],i)=>jobs[i]+' · '+c.place(at).name+(f.sources.includes(i)?' ✓':!full&&known(c,v.proofs[i])?' (you can testify at the Hall)':''))
+    return v.life+'\n\n'+entries.join(' · ')+(full?'. Both witnesses have spoken. Canonize at the Hall of Faces for 3 devotion.':'. The first two testimonies determine which offices this saint may hold in your church.')
+  }
   return 'Painted faces look up from a table of half-finished lives. Find two witnesses to a miracle, then give it a place in the calendar. Saints answer their own petitions while you serve any faith. Each can take two kinds of office in a new church. Saints kept · '+(Object.keys(f.saints).map(k=>lives[k].name).join(', ')||'none')+'.'
 }
 function testimony(c,add,i,local) {

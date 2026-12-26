@@ -1,6 +1,6 @@
 # Under the Door
 
-In a [house you manage](deeds.md), choose **Check the marks on the sill**. Even a head lease or stewardship qualifies. The preview is safe. You can leave, prepare or choose another address.
+In a [house you manage](deeds.md), choose **Check the marks on the sill**. For a first address, visit the County Land Office on Brackenford Green and view Carpenter’s Cut. Even a head lease or stewardship qualifies. The preview is safe. You can leave, prepare or choose another address.
 
 **One attack per save.** Beginning puts the house, the adults in it and your character at risk. A dead tenant or worker is gone for good. A bad wound can leave permanent penalties. Rooms can burn through. You cannot undo the attack by returning to the yard.
 

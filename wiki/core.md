@@ -87,7 +87,9 @@ For a pair of knives, gather fallen timber once, sort spoil once, then smelt and
 
 **Challenge the saucepan knight** on the green to learn Kit's story. Go to **Hartwood** and look for Bell, Spoon and Drum in the description. If you only see marks on the trees, go meet Kit first.
 
-Each tree gains a ring per hour, even while you're away. A cut takes one hour. The cut tree starts over, so it shows **1** when you're done. Both neighbours gain four extra rings, for **5** each including the hour spent cutting. Check the current age before cutting.
+Each tree gains a ring per hour, even while you're away. A normal cut takes one hour. The cut tree starts over, so it shows **1** when you're done. Both neighbours gain four extra rings, for **5** each including the hour spent cutting. Check the current age before cutting.
+
+**Wait for the next harvest change** stops as soon as one or more trees switch crops. The hint names the trees and their next yields. It works after the story too. If every tree has reached ink, waiting won't change the harvest.
 
 | Rings | Yield per cut | XP |
 | --- | --- | --- |
@@ -119,7 +121,7 @@ Go straight from the challenge to Hartwood. Use these moves in order, without an
 | Cut Spoon | 18 | 1 | 6 |
 | Wait three times | 21, ink | 4, rope | 9, wood |
 
-Choose **Open the oak door** before cutting anything else. If you missed the window, let all three trees reach at least 14, then repeat the same two cuts and three waits. Spoon and Drum will end up at 4 and 9 regardless of their starting ages.
+Choose **Open the oak door** before cutting anything else. If you missed the window, let all three trees reach at least 14, then repeat the same two cuts. If magic changes how long cutting takes, ask Kit how much longer to wait. Spoon needs 4–8 rings and Drum needs 9–13.
 
 Once opened, the door holds while you travel. Go back to the green and **Tell Kit about Rue**. Cutting is suspended until you resolve the story, so buy rope or iron at Cloth Market if needed. Return to Hartwood. Save a copy here if you want to try both outcomes.
 

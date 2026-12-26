@@ -47,7 +47,7 @@ function interior(c,add){
   if(c.at==='otNadir')return nadirActions(c,add)
 }
 export default {
-  id:'outside',title:'Outside',guide:{at:'veil',text:'At the Velvet Border, look for an opening between two circles. Try the brass key and knife together, ink, salt, and the third or fifteenth hour.'},
+  id:'outside',title:'Outside',guide:{at:'veil',text:'Look for an opening between two circles. Try wearing the brass key and knife together, with ink and salt in your bag, at the third or fifteenth hour.'},
   items,places,init:born,tests,needs:['path'],
   actions(c,add){
     if(!rim(c)){findDoor(c,add);link(c,add);return}

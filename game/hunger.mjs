@@ -151,7 +151,7 @@ function actions(c,add) {
 
 export default {
   id:'hunger',title:'Hare Month',needs:['path','march'],places,items:{...items,...goods},actions,scene,tests,
-  guide:{at:'inn',text:'Remember the last seven weeks of Rill with a lost harvest or a Wild calling.'},
+  guide:{at:'inn',text:'In Training, choose “Before the harvest” as your past or take a Wild calling. Remember the last seven weeks of Rill.'},
   init:()=>({
     house:home(),cable:null,started:false,panel:'closed',muted:false,instinct:[],heard:[],seen:[],line:0,
     trail:[0,0,0,0],crew:[0,0,0,0],paper:false,pass:false,boat:false,

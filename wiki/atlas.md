@@ -48,6 +48,8 @@ Once you have the chain, choose **Run a survey line** at a marked pole. Walk an 
 
 Count roads, not hours. You can stop to work, rest or mark a new pole. Walking through the same place twice, taking a shortcut or falling in battle breaks the line. Reeling it in lets you start again. Your previous stop stays in service until you fold a new one.
 
+While the wire is out, check individual travel choices for warnings about doubling back or entering a dead end. You can still take those roads. The Map follows the shortest public route even if it breaks your line.
+
 ## Spoilers
 
 ### Six stations in one circuit

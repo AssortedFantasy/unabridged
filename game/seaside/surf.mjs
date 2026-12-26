@@ -141,7 +141,7 @@ function lesson(c,r){
   if(!best){
     const help=[]
     if(!r.used&&r.kind!==4)help.push(f.mate==='c'?'a catch from Clary':'a turn from Tonio')
-    if(!r.flip&&f.festival==='pool')help.push('the pool')
+    if(!r.flip&&f.festival==='pool'&&(r.tip||r.track.length<5))help.push(r.tip?'the pool':'the pool once you have some tilt')
     if(!r.guest&&c.done('letter:sundayTrip'))help.push('the honeymooners')
     return help.length?'“You’d need help from here,” Gaby calls. “Try '+help.join(' or ')+'. Then ask me again.”':
       '“No winning line left,” Gaby calls. “Finish for the ribbon or jump clear and try another wave.”'

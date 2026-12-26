@@ -18,7 +18,7 @@ const places={},items={}
 for(const p of campaigns){Object.assign(places,p.places);Object.assign(items,p.items)}
 export default {
   id:'orbit',title:'The Inshore Stars',places,items,needs:['void','tide','path'],
-  guide:{at:'quay',text:'After hearing Lilt, finding the dark nursery, saving the lost day or rescuing a voice at Sleet Four, look under the ferry for arrivals from March.'},
+  guide:{at:'quay',text:'Answer the sea on Lilt, enter the dark nursery, bring tomorrow to the lost fleets or rescue a voice at Sleet Four. Then look under the ferry for arrivals from March.'},
   init:()=>Object.assign({},...campaigns.map(p=>p.init?.())),
   bonuses(c){
     if(!c.f.lo&&!(c.f.fare>=0))return

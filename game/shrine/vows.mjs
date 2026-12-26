@@ -188,8 +188,9 @@ export function modify(c) {
       const {score,back}=weigh(c,a,null)
       if(chapter(f)==='coin'&&evenTrade(c,a))notes.push('Resale price · no devotion')
       if(back)notes.push('Spark returns 1 '+c.item(back).name)
-      if(score<0)notes.push(off ? 'Dissent +1' : 'Heresy +1')
-      else if(score>0)notes.push(off ? 'Silent' : 'Devotion +'+score)
+      const room=maxDev(f)-p.dev
+      if(score<0)notes.push(off ? (room?'Dissent +1':'Dissent +1 · devotion full') : 'Heresy +1')
+      else if(score>0)notes.push(off ? 'Silent' : room?'Devotion +'+Math.min(score,room):'Devotion full')
     }
     if(notes.length) a.hint=(a.hint ? a.hint+' · ' : '')+notes.join(' · ')
   }
@@ -199,9 +200,10 @@ function judged(c,score) {
   const f=c.f, p=page(f)
   if(score<0) {
     if(!orthodox(f)) {
+      const before=p.dev
       bless(c,1)
       p.zeal++
-      c.log('A forbidden observance. +1 devotion among the dissenters.')
+      c.log(p.dev>before?'A forbidden observance. +1 devotion among the dissenters.':'Devotion is full. The dissenters count your forbidden observance towards a tract.')
       return
     }
     p.fault++

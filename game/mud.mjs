@@ -212,7 +212,7 @@ function actions(c,add){
 const start=['path:past','path:pastsiege','path:trainblade','path:takeedge','mud:face','mud:winter','mud:hunt','go:green']
 export default {
  id:'mud',title:'The Long Freeze',needs:['path'],
- guide:{at:'inn',text:'One winter under arms. Meet an officer you thought was dead. Blade callings also read the ground for work.'},
+ guide:{at:'inn',text:'Choose “One winter under arms” as your past in Training. Look at the man by the window. Blade callings also offer work.'},
  init:()=>({saw:false,memory:false,hunt:false,start:0,speak:0,dog:0,stuck:'',end:'',work:{},guard:0,count:[0,0,0],turn:'',fees:0,draft:[]}),
  places:{mudYard:{name:'The yard at the back',links:[],desc:'A high wall, a gate with a gap under it. Two men, their feet planted well apart.'}},
  items:{

@@ -1,6 +1,6 @@
 # The Inshore Stars
 
-At **Orr Ferry**, look under the ferry. You can do this after making contact with Lilt or entering the nursery in [The other side of March](void.md), bringing tomorrow to the lost cities in [The Knife Tide](tide.md) or rescuing one person from [Vanishing Street](signal.md). Answer the knock. The barge is your base for settling newcomers, recovering memories, trading with March and sailing beyond the batteries.
+At **Orr Ferry**, look under the ferry. You can do this after answering the sea on Lilt or entering the nursery in [The other side of March](void.md), bringing tomorrow to the lost fleets in [The Knife Tide](tide.md) or rescuing one person from [Vanishing Street](signal.md). Answer the knock. The barge is your base for settling newcomers, recovering memories, trading with March and sailing beyond the batteries.
 
 ## Rooms, work and trade
 

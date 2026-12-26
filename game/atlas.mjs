@@ -17,10 +17,12 @@ const readings={
 }
 const sites=Object.keys(readings)
 const marked=(f,k)=>sites.includes(k)&&f[k]
+const trapped=(c,k,line)=>!sites.includes(k)&&c.place(k).links.every(road=>line.includes(road))
 function lineNote(c){
   const line=c.f.line, n=line.length-1
   const middle=n%2===0&&n?line[n/2]:null
   const next=!n?'Walk an even number of roads to a different marked station.':
+    trapped(c,c.at,line)?'Every road back crosses the wire. Reel it in and try another way.':
     !middle?'One more road for an even length.':
     sites.includes(middle)?'Middle falls on an old pole. Extend the line.':
     c.f.midpoint===middle?'Halfway at your current stop. Extend the line.':
@@ -64,6 +66,17 @@ finish sites:6 +atPass +coin:15 ~lore:4|Turn in the survey|The clerk lays the li
 %lost @green @market @quay sign @free mapfree @vine mapvine @steppe @sun mapsun @high maphigh @sky mapsky @clock mapclock @sun @coast @quay finish @free line @vine @free line leapvine|A retraced step or chain jump parts the line|@vine !line !#atlas:fold
 `,{
   guide:{at:'quay',text:'Survey the far roads for a chain that folds miles into a single step.'},
+  modify(c){
+    const line=c.f.line
+    if(!line)return
+    return a=>{
+      if(!a.id.startsWith('go:'))return
+      const next=a.id.slice(3)
+      const warning=line.includes(next)?'Retracing this road breaks the survey line.':
+        trapped(c,next,line)?'Dead end for this survey line.':''
+      if(warning)a.hint=(a.hint?a.hint+' ':'')+warning
+    }
+  },
   actions(c,add) {
     const f=c.f
     if (!f.sign) return

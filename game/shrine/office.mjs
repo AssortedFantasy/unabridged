@@ -1,4 +1,4 @@
-import {authors as gods,page,title,chapter,orthodox,barred,bless,status,reset,dignities} from './vows.mjs'
+import {authors as gods,page,title,chapter,orthodox,barred,bless,maxDev,status,reset,dignities} from './vows.mjs'
 import {tables} from './tables.mjs'
 
 export function leave(c) {
@@ -196,7 +196,8 @@ export function liturgy(c,add,k) {
   add('read'+k,'Read the chapter of the '+g.part,{hours:0,group:g.sect,hint:g.gift},()=>c.log(guide(c,k)))
   join(c,add,k,g.sect)
   if(c.f.order!==k)return
-  add('offer'+k,'Make an offering of '+g.offering,{cost:{[g.offering]:1},group:g.sect,hint:'+2 devotion. The priests accept one gift per day.',disabled:p.offered===c.day?'Already offered today':''},()=>{
+  const gain=Math.min(2,maxDev(c.f,k)-p.dev)
+  add('offer'+k,'Make an offering of '+g.offering,{cost:{[g.offering]:1},group:g.sect,hint:(gain?'+'+gain+' devotion.':'Devotion is full. No gain.')+' The priests accept one gift per day.',disabled:p.offered===c.day?'Already offered today':''},()=>{
     p.offered=c.day
     bless(c,2)
     c.log('The sacristan places the '+g.offering+' on a sheet of paper. You watch it soak through. '+g.salutation)
@@ -210,6 +211,7 @@ export function finish(c,k,branch,title,text) {
   c.mark(k,'Entered the mystery of '+g.name)
   c.mark(branch,title)
   c.give(g.relic); c.xp(g.skill,3)
+  const before=p.dev
   bless(c,5,k)
-  c.log(text+'\n\nYou receive '+g.relicName+'. '+g.desc+' The priests extend your measure of devotion to sixteen before bonuses. They give you five to start.')
+  c.log(text+'\n\nYou receive '+g.relicName[0].toLowerCase()+g.relicName.slice(1)+'. '+g.desc+' The priests extend your measure of devotion to sixteen before bonuses. You gain '+(p.dev-before)+' devotion.')
 }
