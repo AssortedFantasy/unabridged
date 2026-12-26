@@ -74,7 +74,7 @@ function launch(c,n,hotel) {
   const f=c.f
   let push=n===4?Array.from({length:6},()=>c.rand(5)-2):shifts[n].slice()
   if(f.mate==='t')push=push.map(i=>0-i)
-  f.surf={kind:n,track:'',pts:0,flat:0,tip:0,push,used:false,assist:'',hotel}
+  f.surf={kind:n,track:'',pts:0,flat:0,tip:0,push,used:false,assist:'',flip:false,guest:false,hotel}
   c.move('seasideWave')
   c.log(f.mate==='c'?'Clary plants one foot on the board and pulls you up so hard you go clean over her shoulder. “Other side, dear.”': 'Tonio lies on the board until the last possible moment. Then he rises like a man called upon to make an important speech at dinner.')
   c.log(notes[n])
@@ -153,6 +153,15 @@ export function surfActions(c,add) {
     c.log('You let the wave bring you in.')
     land(c,true)
   })
+  if(r.kind&&r.tip&&!r.flip&&f.festival==='pool')add('pool','Reflect the tilt in the pool',{group:'Partner',hours:0,hint:'Once per ride. Change tilt to '+tilt(-r.tip)+'. Legal at the Oyster Bed.'},()=>{
+    r.tip=-r.tip;r.flip=true
+    c.log('Two little hands lift the board from underneath. You have exchanged ends with your reflection.')
+  })
+  if(r.kind&&!r.guest&&c.done('letter:sundayTrip'))add('standIn','Let the honeymooners take a beat',{group:'Partner',hours:0,hint:'Once per ride, erase this wave push. The gesture still counts. Legal at the Oyster Bed.'},()=>{
+    r.push[r.track.length]=0
+    r.guest=true
+    c.log('For an instant the board rides on two small shoulders instead of on the wave. You can do exactly as you like with the next step.')
+  })
   if(r.kind&&!r.used) {
     if(f.mate==='c')add('brace','Call for Clary’s catch',{group:'Partner',hours:0,hint:'Once per ride. Your next gesture finishes level. Forfeit oyster prize.'},()=>{
       r.assist='c';r.used=true
@@ -175,4 +184,5 @@ export function boards(c,add,hotel=false) {
     add('ride'+n,hotel?'Make a ribbon in the bath':'Ride '+scoreTitle[n],{group:'Tandem with '+copy(f),hint:seas[n]+(f.best[n]?' Best '+f.best[n]+'.':'')},()=>launch(c,n,hotel))
   }
 }
+
 

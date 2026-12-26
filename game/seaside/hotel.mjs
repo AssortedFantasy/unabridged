@@ -142,6 +142,13 @@ function diveScene(v){
 export function diveActions(c,add) {
   const f=c.f,v=f.dive
   if(v) {
+    if(c.state.bag.letterSun&&v.i>0&&v.s.slice(v.i).match(/[UDLR]/)){
+      const s=v.s.slice(0,v.i)+[...v.s.slice(v.i)].map(reverse).join('')
+      add('ticket','Turn the Sunday ticket over',{group:'Ribbon',hours:0,hint:'Reverse each remaining direction here. '+words(s.slice(v.i))},()=>{
+        v.s=s
+        c.log('Orla’s ticket has the road printed on both sides. Your copy takes the other way home.')
+      })
+    }
     for(const [k,[name]] of Object.entries(strokes)) {
       const {t,win,msg}=resolved(v,k)
       add('swim'+k,name+' to '+t.you,{hours:0,hint:'Copy → '+t.salt+(v.n===6?' · bed → '+t.bed:'')+(t.flags.length?' · '+t.flags.join(', '):'')+(msg?' · '+msg:'')+(win?' · solves this room':'')},()=>{
@@ -172,7 +179,7 @@ export function hotelScene(c) {
   const f=c.f
   if(c.at==='seasideRoom')return f.dive?diveScene(f.dive):'Your double has slipped away.'
   if(!f.rides)return 'Something like a person is waving through the water. Go back to Sugar Sand and finish one ride so you can bring a copy in here.'
-  return (!f.rooms.length?'Take a ribbon through the purse of air. It plays your gestures here as directions. Meet your copy to get inside.':f.rooms.includes(3)?'In a bowl on the front desk two little people have made themselves quite at home. They are conducting experiments with a fork.':'In the ballroom the two figures draw together. They are a hand’s breadth apart when the dance begins again.')+
+  return (!f.rooms.length?'Take a ribbon through the purse of air. It plays your gestures here as directions. Meet your copy to get inside.':f.trip?'The two of you in the flask are inspecting their rooms.':f.rooms.includes(3)?'In a bowl on the front desk two little people have made themselves quite at home. They are conducting experiments with a fork.':'In the ballroom the two figures draw together. They are a hand’s breadth apart when the dance begins again.')+
     '\n\nRibbon · '+words(f.ribbon)+'. '+(extra(c)?'Extra air gives your copy a seventh beat of Hold.':'For a seventh beat of Hold use a covered water can, 2 sail or a local air bag.')+
     (f.desk?' Store up to three favourites. Ride Little Spoon in the bath for any six moves.':' Choose a room or change the ribbon at the desk.')
 }
@@ -211,4 +218,5 @@ export function hotelActions(c,add) {
   if(!extra(c))add('bag','Blow a spare air bag',{cost:{cloth:1},hint:'Permanent seventh beat of Hold.'},()=>{f.long=true;c.log('The skate shows you how to seal cloth with a little of the warm wax from the bridal chamber.')})
   if(f.bath&&c.hp<c.maxHp)add('nap','Nap in the bridal suite',{hours:2,hint:'Recover all health.'},()=>{c.heal(c.maxHp);c.log('The pillow chases your head about until at last you give in and sleep.')})
 }
+
 

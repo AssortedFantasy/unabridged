@@ -1,5 +1,6 @@
 import {span,plan,dispatchNote,trials,bills,forecast,mapNote,ports,lanes,spaces,trouble,journey} from './lines.mjs'
 import {deliverSecret} from './box.mjs'
+import {sendPicture} from './sunday.mjs'
 import {answer} from './tides.mjs'
 import {addPair,award,list,makeContact} from './pairs.mjs'
 
@@ -38,6 +39,7 @@ export function arrive(c) {
   c.log('Lettered Coast · '+successful.length+' of '+t.length+' delivered for '+income(f,t)+' stamps. '+(f.bags.length?f.bags.length+' still in the tray.':'The private tray is clear.'))
   for(const b of successful) {
     if(b.kind==='reply')answer(c,b)
+    if(b.kind==='sunday')sendPicture(c,b)
     if(b.kind==='pair')addPair(c,b.pair)
     if(b.kind==='late')makeContact(c,b)
     if(b.kind==='secret')deliverSecret(c,b)
@@ -153,7 +155,7 @@ export function sortControls(c,add,show) {
         show('sort',held?'Back into the tray.':'Set aside under a weight.')
       })
     }
-    if(['reply','pair','trade','late'].includes(b.kind))add('remove','Take it out of the tray',{hours:0,group:'Order',hint:'Cancel the unsent letter or exchange. You can write again.'},()=>{
+    if(['reply','pair','trade','late','sunday'].includes(b.kind))add('remove','Take it out of the tray',{hours:0,group:'Order',hint:'Cancel the unsent letter or exchange. You can write again.'},()=>{
       f.bags=f.bags.filter(x=>x.key!==b.key)
       f.hold=f.hold.filter(k=>k!==b.key)
       f.priority=f.priority.filter(k=>k!==b.key)

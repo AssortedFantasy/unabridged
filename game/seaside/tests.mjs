@@ -11,7 +11,20 @@ const wedding=dive(3,'UULURR','UURULL')
 const guests=[intro,cake,masks,wedding]
 const cook=(n,s)=>['seaside:order'+n,s.match(/../g).map(k=>'seaside:pan'+k)]
 const seat=(n,s)=>['seaside:commission'+n,[...s].map(k=>'seaside:sit'+k),'seaside:pose']
+const holiday=[guests,path('bottle surface @rim turn1 @jade turn3 @rim @coast turn3 @rim @seasideSand lobby')]
+const post=s=>s.split(' ').map(i=>'letter:'+i)
+const inland=path('@rim @coast @quay @free @spire @ink')
+const home=path('@spire @free @quay @coast @rim @seasideSand')
+const pictureRide=[post('lease sunday coach toSun1 toSun2 sunskiff toSun1 sunWait sunWait sunlaunch1 sunEnd'),
+  post('coach toSun9 sunred toSun10 toSun11 sunWait sunrace toSun12 sunsnail0 sunEnd'),
+  post('coach toSun5 toSun6 toSun7 toSun8 sunbuns toSun7 toSun6 sunshare0 sunEnd pictures mailSun0 mailSun3 mailSun5 sort sail wait out')]
 export const replays=[
+  {name:'a Sunday ticket underwater',steps:[intro,path('surface'),inland,pictureRide,home,path('lobby room1 swimU ticket desk')],
+    check:c=>c.has('letterSun')&&c.at==='seasideKiss'&&c.done('letter:sundayAlbum')},
+  {name:'carry Nip and Lolo across the page',steps:[guests,path('bottle surface ride0 stepD stepD coast'),inland,
+    post('lease sunday coach toSun1 sunSalt sunSalt sunEnd out'),home,path('ride1 standIn bail')],
+    check:c=>c.done('letter:sundayTrip')&&c.at==='seasideSand'},
+  {name:'trip in a bottle',steps:[holiday,path('partyboat surface'),'wear:seasideStove',path('@rim @coast @quay @market @green @inn')],check:c=>c.has('seasideSlice')},
   {name:'Clary in winter',steps:[intro,cake,path('surface dunes sayb kiss private'),
     cook(0,'021103132123'),cook(1,'01222330120313'),cook(2,'02302103122313'),path('winter chooseroad picnic')],
     check:c=>c.has('seasideApron')&&c.done('seaside:oven')&&c.f.love==='c'},
@@ -22,5 +35,6 @@ export const replays=[
   {name:'three titles',steps:[start,fight(1,'RLHUDU'),fight(2,'LRLDUD'),fight(3,'UDHRLR'),'wear:seasideSash'],check:c=>c.trait('sail')>=2&&c.f.cups.length===3},
   {name:'hotel extras',steps:[intro,dive(4,'LDR','RUL'),dive(5,'LUURLL','DDUURD'),dive(6,'LLUU','UUUR')],check:c=>c.f.bath&&c.has('seasideSnow')&&c.has('seasideParasol')}
 ]
+
 
 

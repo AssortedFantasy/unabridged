@@ -4,6 +4,7 @@
 import {people,boards,surfActions,surfScene} from './seaside/surf.mjs'
 import {diveActions,hotelActions,hotelScene} from './seaside/hotel.mjs'
 import {startCompany,company,companyScene,visit} from './seaside/company.mjs'
+import {tourInit,deskTour,tourNote,outing} from './seaside/tour.mjs'
 import {replays} from './seaside/tests.mjs'
 
 function sand(c,add) {
@@ -40,6 +41,8 @@ export default {
     seasideRoom:{name:'The sideways hotel',links:[],desc:'A web of bright lines on the ceiling divides the room into sixteen squares.'}
   },
   items:{
+    seasideStove:{name:'Walking stove',tags:'tool fire',slot:'tool',traits:{warmth:2},value:17,desc:'Wear on the road to bake a slice of the sky every six hours of walking between places.'},
+    seasideAlbum:{name:'Honeymoon album',tags:'art book paper',slot:'tool',traits:{heart:2,lore:1},value:21,desc:'Six moving pictures. Orla at the pier post office can use a travelling album.'},
     seasideSlice:{name:'A slice of the sky',tags:'food cake sugar travel',value:4,desc:'The lightest ration in the world. Its paper wrapper adds greatly to the weight.'},
     seasideMini:{name:'Beach miniature',tags:'art painting gift',value:12,desc:'The sun shines straight through. Tonio remembers your latest inscription on the dunes.'},
     seasideApron:{name:'Clary’s good apron',tags:'cloth garment',slot:'body',traits:{craft:2,warmth:2},value:18,desc:'Three degrees of brown, from honey to the scorched caramel of the pockets.'},
@@ -52,7 +55,7 @@ export default {
     seasideParasol:{name:'Inside-out parasol',tags:'silk cloth waterproof',slot:'offhand',traits:{rain:3,spirit:1},value:16,desc:'A piece of sky with a handle. An excellent way of getting rain back into its cloud.'}
   },
   init:()=>({
-    ...startCompany(),mate:'',history:false,surf:null,rides:0,ribbon:'',book:[],rode:{},won:{},best:[0,0,0,0,0],cups:[],
+    ...tourInit(),...startCompany(),mate:'',history:false,surf:null,rides:0,ribbon:'',book:[],rode:{},won:{},best:[0,0,0,0,0],cups:[],
     desk:false,dive:null,long:false,rooms:[],bath:false
   }),
   scene(c){
@@ -66,21 +69,34 @@ export default {
     }
   },
   actions(c,add){
+    outing(c,add)
     switch(c.at){
       case 'seasideDunes':return company(c,add)
       case 'seasideSand':return sand(c,add)
       case 'seasideWave':return surfActions(c,add)
       case 'seasideKiss':
         add('surface','Swim back to Sugar Sand',{group:'Travel'},()=>{c.f.desk=false;c.move('seasideSand');c.log('Water drains from your ears. The beach comes back with a rush.')})
+        deskTour(c,add)
         return hotelActions(c,add)
       case 'seasideRoom':return diveActions(c,add)
+    }
+  },
+  after(c,a,prev){
+    if(c.at===prev.at||!a.id.startsWith('go:')||!c.wears('seasideStove'))return
+    c.f.cool+=c.hour-prev.hour
+    if(c.f.cool>=6){
+      c.f.cool%=6
+      c.give('seasideSlice')
+      c.log('The little stove gives a piercing whistle. A warm slice of cake slides into your hand.')
     }
   },
   journal(c){
     const f=c.f
     if(!f.mate)return
-    return 'Sugar Sand, off Rimhaven. '+(f.surf?'There is a ride in progress.':!f.rides?'Finish six gestures on Little Spoon.':!f.rooms.includes(0)?'Swim down to the Hotel Kiss with your copy.':!f.rooms.includes(3)?'Bring down the cake and restore the portraits. Ring the bell.':'Lolo and Nip can take a seventh step.')+(f.cups.length?' Surf titles '+f.cups.length+'/4.':'')
+    return 'Sugar Sand, off Rimhaven. '+(f.surf?'There is a ride in progress.':!f.rides?'Finish six gestures on Little Spoon.':!f.rooms.includes(0)?'Swim down to the Hotel Kiss with your copy.':!f.rooms.includes(3)?'Bring down the cake and restore the portraits. Ring the bell.':tourNote(c))+(f.cups.length?' Surf titles '+f.cups.length+'/4.':'')
   },
+  needs:['letter'], // cross-replay only
   tests:replays
 }
+
 

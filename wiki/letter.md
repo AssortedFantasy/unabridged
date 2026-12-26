@@ -73,7 +73,32 @@ Each open counter also serves as a relay for [mainland mail](messenger.md). Equi
 
 **Take the travelling sheet** before leaving on a round. Take each counter's mark with its own action. Return to the office after four to eight marks for two coin and two stamps per stop. There's no time limit for ordinary pay.
 
+## The Sunday post
+
+At the desk, **Ride the Sunday post** and take the coach to enter Orla’s picture of the islands. You can do this at any stage when the carriers are home. Stepping aboard takes one hour. Within the picture you have 24 bells per outing. You can go home from any stop. Completed pictures stay in the album. Unfinished errands start over on the next outing.
+
+The coach uses the roads, runners, bypasses and forecast for your next dispatch. Reopen a road if there’s no way through. The quarter is the bell number divided by four, keeping just the remainder. It goes 0, 1, 2, 3, 0 and so on. Wait a bell to line up a visit. You can work on several errands at once.
+
+Use **Sunday album** at the office to post a picture, then dispatch as usual. Each takes one space. A reply lets you run the Sunday cart on that household’s road. It adds one space to each of the four main links. You can change roads or stop the cart between dispatches.
+
+Take a ribbon from [Sugar Sand](seaside.md). Each outing gives you a fresh copy of its six steps. After leaving the Desk, use a gesture for one bell, even across an unbuilt crossing. Right goes away from the Desk, Left towards it, Up towards the Salt road and Down towards the Ridge. Hold and blocked gestures wait in place. You can skip gestures free. The honeymoon album adds three bells.
+
 ## Spoilers
+
+### Sunday pictures
+
+On the initial clear tide, try these outings before dispatching. Ordinary links suffice.
+
+- Fetch Sal’s boat at Netloft, ride back to Shore and wait until bell 8.
+- Set a lantern at Rook. Return by the Desk to Cape. Match it at bell 20.
+- Collect the frame at Whites, go back to Slip and append AL. At Fenlock put KR on the left and turn the strip. Return to Whites.
+- Take Mere’s tray at Mill. Stop to reheat at Fenlock if the run to Whites takes more than five bells.
+- Start a joke at Rook, get the ending at Dike or Ascent and go back to Rook.
+- Enter the red snail at Dike. At Ascent wait for bell 8. Finish at Moss on bell 10.
+
+Each picture has two endings with different replies. A first reply gives you news to share over winter at Sugar Sand. Three earn a long Sunday ticket. Show Lolo and Nip three different stops while you have them in the flasks to teach them to take a beat on the board. Visit all twelve stops for the folding promenade.
+
+After six replies ask Orla for the seventh picture aboard the coach. Set the table at one stop on each road in one outing. The three stops you choose for dinner become linked by one-bell folds on the Sunday coach.
 
 ### Orla's file
 

@@ -4,6 +4,10 @@
 // clock (letterDial), theo, answer, fund (letterSeal), bench, counters, gold.
 // School shift changes routing until switched. Messenger reads posts for
 // mainland relays; its five deliveries count as practical short-round training.
+// Visit the islands by Sunday coach. replySummer, sundayAlbum (letterSun),
+// sundayTrip, sundays, driver and everySunday (letterFold). Optional seaside
+// surf ribbons, honeymooners and album work without hard dependencies.
+import {sundayState,sundayThings,sunScene,sunTabs,sundayRide} from './letter/sunday.mjs'
 import {current,schoolText,school} from './letter/school.mjs'
 // Hands owns the prose. Tides owns island years, lines the graph, sort the
 // dispatch and tick, pairs the trades, box the file, counters the mainland.
@@ -16,6 +20,7 @@ import {local,windowPage,windowText} from './letter/counters.mjs'
 import {tests} from './letter/checks.mjs'
 
 const init=()=>({
+  ...sundayState(),
   live:false,page:'desk',cash:10,run:0,total:0,grade:lines.map((_,i)=>Number(i<12)),crew:[],ban:[],harbor:[],safe:[false,false,false],lane:0,runners:2,
   due:0,flight:[],bags:[],first:'',public:true,priority:[],hold:[],bill:'',sheet:0,last:'',trial:-1,passed:[],
   era:0,answers:years.map(()=>Array(6).fill(0)),home:years.map(()=>false),outcomes:[],closed:false,volume:0,who:0,
@@ -25,9 +30,11 @@ const init=()=>({
 })
 const status=f=>f.closed?'All six volumes closed.':('Island year '+years[f.era]+' · '+rounds(f)+'/6 answered.')
 function scene(c) {
+  if(c.at==='letterSunday')return sunScene(c)
   if(c.at!=='letterHall')return
   const f=c.f
   if(f.due)return 'The bag is out. '+(f.due-c.hour)+' hours until the return. Orla will take delivery if you are away.'
+  if(f.page==='sunday'||f.page==='pictures')return sunScene(c)
   if(f.page==='desk')return status(f)+' '+f.bags.length+' in the tray · '+f.total+' delivered.\n\n'+glance(f)
   if(f.page==='counter')return windowText(c)
   if(f.page==='school')return schoolText(f)
@@ -50,6 +57,7 @@ function actions(c,add) {
     return
   }
   if(!f.live)return
+  if(c.at==='letterSunday')return sundayRide(c,add)
   if(c.at!=='letterHall'){local(c,add);return}
   const show=(page,text)=>{f.page=page;c.log(text)}
   const out=()=>add('out','Return to the Lettered Coast',{group:'Travel',hours:0},()=>{
@@ -77,6 +85,7 @@ function actions(c,add) {
   } else {
     tab('desk','Back to the office desk','','You lay the current book to one side.','Desk')
   }
+  sunTabs(c,add,show)
   tidePage(c,add,show)
   boxActions(c,add,show)
   pairsPage(c,add,show)
@@ -97,8 +106,10 @@ function actions(c,add) {
 export default {
   id:'letter',title:'Post of the Banks',
   guide:{at:'ink',text:'Open the old post office. Lay out island routes, write to six households over thirty-nine years and trace the schoolboy who stopped answering.'},
-  places:{letterHall:{name:'The pier post office',links:[],desc:'Bag hooks on a long wall, each with a number burned into the wood above it. Behind the pigeonholes a chink of moving green water.'}},
+  places:{letterHall:{name:'The pier post office',links:[],desc:'Bag hooks on a long wall, each with a number burned into the wood above it. Behind the pigeonholes a chink of moving green water.'},
+    letterSunday:{name:'The Sunday post',links:[],desc:'A coach on the crease of an open card. No bags, no passengers but you and Orla.'}},
   items:{
+    ...sundayThings,
     letterSeal:{name:'Harbour school seal',tags:'brass metal seal',slot:'tool',traits:{scribe:1,speech:1},value:18,desc:'Draw two free ink once a day at Twelve Towers. Wear it for an extra reading point at the mainland post.'},
     letterGlass:{name:'Empty tide glass',tags:'glass time',slot:'charm',traits:{focus:2,sight:1},value:20,desc:'Thirty-nine years of sand have run through it. The six lives can be read in the post office archive.'},
     letterBook:{name:'Six-hand route book',tags:'paper book map',slot:'tool',traits:{heart:1,mail:2},value:22,desc:'Collect six friends’ gifts for six stamps at an open mainland counter, once per dispatch. Equip for two more hand post spaces.'},

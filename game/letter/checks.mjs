@@ -12,7 +12,17 @@ const mainland=verb=>['go:still',verb,'go:ink','go:spire',verb,'go:free','go:qua
   'go:market','go:green',verb,'go:woods',verb,'go:green','go:vine',verb,'go:steppe','go:sun','go:clock',verb,
   m('cart','enter','counter')]
 const build=Array.from({length:24},(_,i)=>[m('roads','lane'+Math.floor(i/4)),Array(i>=20?5:i>=12?4:3).fill(m('counter','pen','roads','lane'+Math.floor(i/4))),Array(i>=12?3:2).fill('letter:build'+i)])
+const ride=sequence=>m('coach',...sequence.split(' ').map(k=>/^\d+$/.test(k)?'toSun'+k:'sun'+k),'sunEnd')
+const sunday=[open,m('sunday'),ride('1 2 skiff 1 Wait Wait launch0'),
+  ride('9 10 light 9 0 1 2 3 4 Wait Wait Wait match1'),
+  ride('5 6 frame 5 la 6 7 rk flip 6 print1'),
+  ride('5 6 7 8 buns 7 stove 6 share0'),
+  ride('9 10 begin2 9 tag 10 end0'),
+  ride('9 red 10 11 Wait race 12 snail1')]
 export const tests=[
+  {name:'One for the driver',steps:[sunday,m('pictures','mailSun0','mailSun1','mailSun2','mailSun3','mailSun4','mailSun5'),send,send,
+    m('pictures','cartSun1','sunday','coach','seventh','toSun1','sunSeat','toSun0','toSun5','sunSeat','toSun0','toSun9','sunSeat','sunDinner','fold1')],
+    check:c=>c.has('letterSun')&&c.has('letterFold')&&c.done('letter:driver')&&c.f.sunday.at===1&&c.f.sundayRoad===1&&c.f.era===0},
   {name:'Don writes back after thirty-nine years of silence',steps:[open,Array(6).fill(year),web(1,0),send,
     m('web','pal1','late0','billl1','hold','sail','wait'),send,m('web','pal1','gift','desk','shelf','lives','life1')],
     check:c=>c.f.forwards[1]===0&&c.f.answers.every(a=>!a[1])&&!c.done('letter:whole')&&c.has('herb',4)},

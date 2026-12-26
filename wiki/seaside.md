@@ -25,7 +25,7 @@ Get another beat with a piece of cloth made into a spare air bag, a covered wate
 
 Finish one ride with a partner to walk on the dunes with them. You can share an outing and even a winter as friends. Ask for a kiss to start a romance. You can see one person at a time. To part, talk on the dunes and confirm. Complete another ride before reconsidering.
 
-To plan a winter, win a surf title with your companion or finish a commission with them. The stove opens after finding the flying cake and the portrait studio opens after restoring the painted guests. You can do both by changing partners at the beach.
+To plan a winter, win a surf title with your companion, finish a commission with them or receive a Sunday picture reply from [the Banks](letter.md). The stove opens after finding the flying cake and the portrait studio opens after restoring the painted guests. You can do both by changing partners at the beach.
 
 - At Clary’s stove each start, lift or stir uses a beat. A pan starts heating immediately. Lifting it prevents further cooking on that beat. Get all three pans off the fire exactly on target. A currant snowball buys two extra beats for one attempt.
 - For Tonio, place the sitters from left to right. At the end you’ll see whose requests you missed. Move someone to the right end or take back your last placement. The inside-out parasol or 3 focus lets you finish with one unhappy sitter.
@@ -59,6 +59,14 @@ Use the initial letters of Up, Down, Left, Right and Hold. Finish any short ribb
 | The runaway bed | LLUU | UUUR |
 
 The cake and portraits lead to the bell. Ring it to release the honeymooners. The other rooms are optional. The bed gives you a place to heal in two hours and a way to turn a whole ribbon clockwise.
+
+### A day out
+
+Bottle the honeymooners at the hotel desk. Take them to Rimhaven, the Jade Estuary, Shingle Bay, Orr Ferry, Hartwood, the Red Cantons, Twelve Towers, the Lettered Coast, the pier post office, [the Wheel Yard](wheel.md) or aboard [the Magpie](sail.md). Let one of them lead at each stop. You can leave the flasks at the desk and resume later.
+
+After three different stops with at least one each, return to the desk for a party. Choose once. Launching a travelling room gives you a walking stove. Wear it for a slice of cake every six hours of ordinary road travel. Opening the copying pool lets you reflect your tilt once on a competition wave. Either way, you can keep taking them out. Six stops earn a honeymoon album.
+
+Ride the [Sunday post](letter.md) with the flasks. Your active ribbon works as six cheap shortcuts, the honeymoon album gives three extra bells, and showing the couple three distinct island stops lets them cancel a wave push once per ride. Three posted picture replies earn a long Sunday ticket. At the hotel you can use it after a swimming step to reverse each remaining direction on your copy’s ribbon.
 
 ### Orders and sittings
 

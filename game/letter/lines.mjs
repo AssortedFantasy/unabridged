@@ -29,7 +29,7 @@ export function road(f,i) {
   const bad=f.shift!=='lantern'&&f.run%4===m+1 && !f.safe[m]
   const runner=f.crew.includes(i)
   const delay=bad&&!runner&&grade!==3 ? 2 : 0
-  const bonus=Number(f.shift==='turn'&&runner)+Number(f.shift==='beam'&&[0,4,8].includes(i))
+  const bonus=Number(f.shift==='turn'&&runner)+Number(f.shift==='beam'&&[0,4,8].includes(i))+Number(i<12&&f.sundayRoad===Math.floor(i/4))
   return {a,b,dt:(grade===3||runner?1:d)+delay,cap:(grade>=2?2:1)+Number(runner)+Number(f.harbor.includes(i))+bonus,bad:delay>0}
 }
 
