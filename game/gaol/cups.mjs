@@ -18,7 +18,7 @@ function boardFor(u){
 export function teaLead(c){
   const u=c.f.cups
   if(!u)return ''
-  return [lead(u),u.run?'Resume '+cups[u.k].name+' at the potters’ table.':!u.charter?'At the potters’ table under Broken Cups, '+(u.cleared.pall?'answer the enameller.':'settle two lives and find the centre of the table.'):'',u.cleared.north&&!c.done('hostages:kernel')?'Plant the porcelain kernel at the Two Pins.':''].filter(Boolean).join(' ')
+  return [lead(u),u.run?'Resume '+cups[u.k].name+' at the potters’ table.':!u.charter?'At the potters’ table under Broken Cups, '+(u.cleared.pall?'answer the enameller.':'settle two lives and find the centre of the table.'):'',u.cleared.north&&!c.done('hostages:kernel')?'Plant the porcelain kernel at the Two Pins after the last oath.':''].filter(Boolean).join(' ')
 }
 export function teaScene(c){
   const u=c.f.cups
@@ -131,4 +131,5 @@ export function teaActions(c,add){
   if(c.done('hostages:moult'))job(c,add,'north')
   if(u.cleared.pall)charter(c,add)
 }
+
 

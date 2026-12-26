@@ -56,7 +56,7 @@ export function liftScene(c){
   return 'The mountain was a swan asleep with her bill under one wing. Now she wants to go south. On the model, work in from either end of the street. Lower up to four districts to the Vale. The swan can lift 8 weight. Her wings must finish within '+limit(f)+' of each other.\n\n'+
     (s.q.length?'West → '+s.q.map(token).join(' · ')+' ← East':'All districts assigned.')+
     '\nWest wing '+s.l+' — '+names(s.left)+'\nEast wing '+s.r+' — '+names(s.right)+
-    '\nVale '+s.shore.length+'/4 — '+names(s.shore)+'\nCrossings left '+(turnMax(f,c)-s.turns)+'.'+
+    '\nVale '+s.shore.length+'/4 — '+names(s.shore)+'\nCrossings left '+Math.max(0,turnMax(f,c)-s.turns)+'.'+
     (!s.q.length?'\n\n'+forecast({...f,sky:s.left.concat(s.right)}):'')
 }
 export function liftActions(c,add){
@@ -92,4 +92,5 @@ export function liftActions(c,add){
     c.log('First a quake and then the sound of the biggest sheet in the world being pulled off a bed. Under the snow every vane of every feather is green. The streets concertina, tilt, hold. Great slabs of blue ice come loose and rise, for a moment, faster than the bird.\n\nEren flies to the prison and Bay to the forge. Between them the gold cord goes taut. '+(together(f,'F','P')?'They land side by side.':'Bay lets go. The ends sing like bees all the way down.')+'\n\n'+forecast(f)+' One great quill stays behind, a road between two places.')
   })
 }
+
 

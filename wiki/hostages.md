@@ -40,11 +40,11 @@ To prevent every casualty for free, send the first weaver back, fight, send the 
 
 The hospice lends a surgeon and the market lends a passenger crossing. Claim them before resolving the households. Each can be used once.
 
-- In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Found a free house at Broken Cups to offer a home there. Trust 2 each and friendship 3 let the heirs become apprentices.
-- In the prison, unpick the thread if necessary. Teach the heart its own rhythm with the long call, a surgeon, the local hospice, the served years of the Hundredweight or Bennet’s brake.
-- At the forge, the ring, Bay’s completed errand, a free crossing or a served term in the Hundredweight all let Sol stay with Bay.
+- In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Found a free house at Broken Cups or complete the great descent to offer a home there. Trust 2 each and friendship 3 let the heirs become apprentices.
+- In the prison, unpick the thread if necessary. The brass handle from the staircase or a Drawplate file saves one Latch backing. Teach the heart its own rhythm with the long call, a surgeon, the local hospice, the served years of the Hundredweight or Bennet’s brake.
+- At the forge, the ring, Bay’s completed errand, a free crossing, a free house at Broken Cups or a served term in the Hundredweight all let Sol stay with Bay.
 
-Visit the two pilots in their districts again. Each can choose their own trade. Trust 3 lets you suggest another. Two backing can force a coronation at the cost of trust and friendship. A fugitive Bay cannot rule. A free house at Broken Cups or time served in the Hundredweight counts as papers for Sol. The first coronation awards the Spurs of office.
+Visit the two pilots in their districts again. Each can choose their own trade. Trust 3 lets you suggest another. Two backing can force a coronation at the cost of trust and friendship. A fugitive Bay cannot rule. The first coronation awards the Spurs of office.
 
 If they live apart you can buy a last visit at the ledge for one rope or the free crossing. To found the flying school, free the children and finish with friendship 3 and trust 2 each. After the oath each pilot offers work in their own district once a day. Royals pay six coin. A keeper heals you. A pathfinder supplies coin and ink, a captain teaches Blade and a smith makes two iron from one ore.
 
@@ -61,3 +61,18 @@ For eleven spare hours before the kernel, fly these routes.
 - Noon bell — lift Eren 1, lift Bay 1, glide, dive Eren 2, glide.
 
 Spend the hours to make amends. Recover the first meeting for two to renew a broken friendship. Recall the heirs for three, relieve the heart watch for three or release Sol for two. The palace can be a free bed once a day, a court that makes one gem per spare hour once a day or a two-way passage to the Last Court.
+
+### The flying post
+
+After the oath, open the flying post on the ledge. If the pilots parted, first spend two spare hours on their first meeting in the winter palace.
+
+The winds and mailboxes change between routes. Every stop can be served on the same flight even without special moves. The route stays fixed until you accept it. A marked trade works the same way as in the palace.
+
+- Deliver four of five seals for five coin. A rider costing one court backing can cover one missing seal for this assignment.
+- Deliver four of five ordinary letters for two ink.
+- Personally serve all ten addresses for another three coin.
+
+Cover both services on each of the three opening calls to win the **Post horn of the two kingdoms**. The evening round is then available once each day, even if you missed the horn.
+
+If the children live at Broken Cups, visit them under the bridge. Completing three calls adds the post to their choices of apprenticeship. The horn pays for the road to their aunt. See [The Hundredweight](gaol.md) for the full route.
+

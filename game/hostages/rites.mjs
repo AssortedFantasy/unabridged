@@ -25,7 +25,7 @@ export function rites(c){
     lace:{
       title:'The drowned staircase',job:'Salvage a spindle for Latch OR the voice of Queen Pava for Eren. Wires spoil the spindle’s bonus.',
       gates:[
-        g(0,1,'Silk floats up from the meltwater. A blue trapdoor is opening.',[m('E4','key','brass handle','Eren hooks the hatch open. The stair beneath has a red pulse.')]),
+        g(0,1,'Silk floats up from the meltwater. A blue trapdoor is opening.',[m('E4','key','brass handle','Eren hooks the hatch open. The stair beneath has a red pulse. Keep the handle for the lock of the warm cell.')]),
         g(-1,-1,'Two things caught in the balusters. The spindle is the dowager’s. A wax cylinder bears the name of Eren’s dead mother.',[m('B5','loom','royal spindle','The dowager’s spindle feeds silk all the way to the ground.'),m('T2','voice','Pava’s voice','You catch a burst of song on the cord. Eren knows the last verse.')]),
         g(1,1,'The lamp man makes a frantic sign. A wire cuts the stair above him.',[m('X5','wire','avoid',''),m('E2','lamp','lamp man','The fellow comes up in a great boil of bubbles and hangs on with his teeth.')]),
         g(1,0,'A second voice rattles in the drain.',[m('D4','drain','drain grille','A little cage of brass encloses a tuft of living down. Each hair has its own tiny mouth.')])
@@ -34,7 +34,7 @@ export function rites(c){
       report:r=>(has(r,'voice')?'The cylinder is addressed to Eren, care of the enemy.':'The voice slips into deep water.')+(has(r,'lamp')?' The lamp man works for the dowager.':''),
       hint:r=>'Latch backing +'+((has(r,'loom')?(r.scars?1:2):0)+Number(has(r,'lamp')))+'. '+(has(r,'voice')?'Eren +2.':f.vowE?'Break your promise to Eren (−2).':'')+(has(r,'drain')?' Learn the swan’s call.':''),
       resolve(r){
-        f.lace=true;f.voice=has(r,'voice');f.song=has(r,'drain');f.lamp=has(r,'lamp')
+        f.lace=true;f.handle=has(r,'key');f.voice=has(r,'voice');f.song=has(r,'drain');f.lamp=has(r,'lamp')
         f.L+=(f.voice?0:r.scars?1:2)+Number(f.lamp)
         f.E+=f.voice?2:f.vowE?-2:0
         c.xp('lore',2)
@@ -63,4 +63,5 @@ export function rites(c){
     }
   }
 }
+
 

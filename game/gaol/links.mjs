@@ -4,7 +4,7 @@
 import {worker} from './portraits.mjs'
 const D={N:[0,-1,'north'],E:[1,0,'east'],S:[0,1,'south'],W:[-1,0,'west']}
 const col='ABCDEFGH'
-const symbols={'.':'stone','#':'wall','~':'water','|':'grille',o:'pedal',I:'portcullis',X:'exit','*':'prisoner','+':'stolen hour','!':'weak tile',w:'winch'}
+const symbols={'.':'stone','#':'wall','~':'water','|':'grille',o:'pedal',I:'portcullis',X:'exit','*':'prisoner','+':'stolen hour','!':'weak tile'}
 export function board(name,rows,links,limit,watch=[],story=''){
   const width=rows[0].length
   const parse=s=>col.indexOf(s[0])+(Number(s[1])-1)*width
@@ -12,9 +12,9 @@ export function board(name,rows,links,limit,watch=[],story=''){
   const cells=rows.join('')
   return {name,rows,cells,width,point,links:links.split(' ').map(parse),limit,watch:watch.map(parse),story}
 }
-export function fresh(d){return {pos:d.links,steps:0,falls:[],tick:0,loot:false,extra:false,alarm:0,held:false,done:false}}
-const occupant=(r,d,i)=>r.pos.includes(i)
-const dog=(d,r)=>d.watch[r.tick%d.watch.length]
+export function fresh(d){return {pos:d.links,steps:0,falls:[],tick:0,loot:false,extra:false,alarm:0,done:false}}
+
+const dog=(d,r)=>d.watch.length?d.watch[r.tick%d.watch.length]:-1
 const tile=(d,r,i)=>r.falls.includes(i)?'#':d.cells[i]==='*'&&r.loot||d.cells[i]==='+'&&r.extra?'.':d.cells[i]
 const exit=(r,d)=>r.loot&&(d.cells[r.pos[0]]==='X'||d.cells[r.pos[3]]==='X')
 const gate=(r,d)=>r.pos.some(i=>d.cells[i]==='o')
@@ -26,7 +26,7 @@ export function turn(d,r,id,bonus={}){
     const [dx,dy]=D[id[1]],from=pos[eel?0:3],head=from+dx+dy*d.width,tail=pos[eel?3:0]
     if(head<0||head>=d.cells.length||Math.abs(head%d.width-from%d.width)>1)return
     const cell=tile(d,r,head)
-    if(cell==='#'||head!==tail&&occupant(r,d,head))return
+    if(cell==='#'||head!==tail&&r.pos.includes(head))return
     if(cell==='~'&&!eel&&!bonus.boat)return
     if(cell==='|'&&eel&&!bonus.file)return
     if(cell==='I'&&!gate(r,d))return
@@ -65,14 +65,15 @@ export function render(c,d){
   const u=c.f.cups,r=u.run,b=abilities(c),end=status(c,d,r)
   const current=dog(d,r),future=d.watch.length?d.point(d.watch[(r.tick+1)%d.watch.length]):''
   const note=future?' · Dog '+d.point(current)+' → '+future+' · Barks '+r.alarm+'/'+maxAlarm(c):''
+  const covered=r.pos.filter(i=>tile(d,r,i)!=='.').map(i=>d.point(i)+' '+symbols[tile(d,r,i)]).join(', ')
   const key=[...new Set(d.cells)].filter(x=>x!=='.'&&x!=='#').map(s=>s+' '+symbols[s]).join(' · ')
   const wide=s=>[...s].map(ch=>String.fromCharCode(ch.charCodeAt(0)+65248)).join('')
   const grid=d.rows.map((row,y)=>wide(String(y+1))+wide([...row].map((a,x)=>{
     const p=y*d.width+x,i=r.pos.indexOf(p)
     return i>=0?'E12P'[i]:tile(d,r,p)
   }).join(''))).join('\n')
-  return d.name+' · '+r.steps+'/'+d.limit+' moves'+note+'\n'+(end||d.story)+'\n\n　'+wide(col.slice(0,d.width))+'\n'+grid+
-    '\n\n'+key+'\nEel '+r.pos.map(d.point).join(' — ')+' Pin'+(d.cells.includes('I')?(gate(r,d)?' · portcullis OPEN':' · portcullis shut'):'')+
+  return d.name+' · '+r.steps+'/'+d.limit+' moves'+note+'\n'+(end||(!r.steps?d.story:''))+'\n\n　'+wide(col.slice(0,d.width))+'\n'+grid+
+    '\n\n'+key+'\nEel '+r.pos.map(d.point).join(' — ')+' Pin'+(covered?' · Underfoot '+covered:'')+(d.cells.includes('I')?(gate(r,d)?' · portcullis OPEN':' · portcullis shut'):'')+
     '\n'+(r.loot?'Prisoner safe. Lead either end to X.':'Collect * and lead either end to X.')+(r.extra?' Stolen hour safe.':'')+' Eel leads in water. Pin leads through grilles.'+(b.file?' Eel can open grilles.':'')+(b.boat?' Pin can swim.':'')
 }
 export function linkActions(c,add,d,resolve){
@@ -105,4 +106,5 @@ export function linkActions(c,add,d,resolve){
   })
   add('chainHelp','Read the rules of the chain',{group,hours:0},()=>c.log('E and P are the two ends. Move either end and the rest slide after it. Step into the departing tail if it curls round. # is wall. The first link secures a crossing for the rest. Any link on o opens I for the next move. A weak tile falls when the chain leaves it. The dog barks if ANY link ends the move at its next stop.\n\nWear a Drawplate file or befriend Bennet for grilles, bring the Pilot’s oar or befriend Tern for water. A Clay sparrow or Trainer’s lure allows one more bark.'))
 }
+
 

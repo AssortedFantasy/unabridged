@@ -1,15 +1,17 @@
 // Permanent landmarks: hostages:roses, :moult (districts assigned).
-// The hostagesQuill mount remains portable. All private travel uses the Pins.
+// :wardsAtCups opens gaol/foster, :school enables free casts at Broken Cups.
+// :kernel records a winter palace anchored by gaolCup. The road to court is optional.
 import {flightScene,flightActions,launch} from './hostages/flight.mjs'
 import {rites} from './hostages/rites.mjs'
 import {friends,errands} from './hostages/friends.mjs'
 import {liftActions,liftScene} from './hostages/lift.mjs'
 import {afterScene,afterActions,afterLead,afterItems} from './hostages/after.mjs'
 import {winterActions,winterLead,winterScene,winterRoad} from './hostages/winter.mjs'
+import {postalActions,postalScene} from './hostages/post.mjs'
 import {tests} from './hostages/tests.mjs'
 const start='hostagesPins'
 function lead(f){
-  if(f.run)return 'Resume '+f.run.k+' on the flying ledge at the Two Pins.'
+  if(f.run)return 'Resume the flight on the ledge at the Two Pins.'
   if(f.sky)return [afterLead(f),winterLead(f)].filter(Boolean).join(' ')
   return (!f.fair?'Fly the Rose Lane at the Two Pins.':!f.lace||!f.horse?'Fly '+[!f.lace?'the drowned staircase':'',!f.horse?'the wedding ride':''].filter(Boolean).join(' and ')+' at the Two Pins.':'Plan the lift at the Two Pins. Finish errands before pulling the pins.')+
     (f.askE&&!f.debriefE?(f.visitE?' Give Eren her sample.':' Take Eren’s buckets to the Windward Steps.'):'')+
@@ -25,11 +27,13 @@ export default {
     hostagesVale:{name:'The green vale',links:[],desc:'A bird-shaped valley where a mountain used to be. Grass grows so fast that the paths close nightly. The river is still making up its mind.'}
   },
   items:{
+    hostagesPost:{name:'Post horn of the two kingdoms',desc:'Five high notes for the king, five low notes for the people on foot.',tags:'horn tool',slot:'tool',traits:{speech:2,speed:2}},
     hostagesQuill:{name:'Great quill',slot:'mount',traits:{speed:2,warmth:2},tags:'feather',desc:'A light stroke of the fringe sends it skimming across country.'},...afterItems
   },
   init:()=>({E:0,B:0,ties:1,K:0,L:0,plan:[],run:null}),
   scene(c){
     const f=c.f
+    if(f.final&&c.at===start&&f.post?.open)return postalScene(c)
     if(f.final&&c.at===start&&f.winter)return winterScene(c)
     if(f.sky&&[start,'hostagesAloft','hostagesVale'].includes(c.at))return status(f)+'\n\n'+afterScene(c)
     if(c.at!==start)return
@@ -40,6 +44,8 @@ export default {
     const f=c.f
     if(f.sky){
       if(f.final&&c.at===start){
+        if(f.post?.open)return postalActions(c,add)
+        if(!f.run)postalActions(c,add)
         winterActions(c,add)
         if(f.run)return
       }
@@ -68,5 +74,7 @@ export default {
   journal(c){if(c.f.join)return lead(c.f)},
   tests
 }
+
+
 
 

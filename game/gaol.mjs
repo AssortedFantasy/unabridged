@@ -9,6 +9,7 @@ import {outside,fallback,atBridge,total} from './gaol/outside.mjs'
 import {trades,duty,marketScene} from './gaol/trade.mjs'
 import {paths,situation,ways,plans} from './gaol/escape.mjs'
 import {balanceScene,belly,dial} from './gaol/balance.mjs'
+import {fosterLead,fosterActions,fosterRoad} from './gaol/foster.mjs'
 import {teaPlace,teaItems,teaScene,teaActions,teaLead} from './gaol/cups.mjs'
 import tests from './gaol/tests.mjs'
 
@@ -53,6 +54,10 @@ function scene(c){
 }
 function actions(c,add){
   if(c.at==='gaolMosaic'||c.f.cups)teaActions(c,add)
+  if(c.at==='gaolHouse'||c.at==='high'){
+    fosterActions(c,add)
+    fosterRoad(c,add)
+  }
   if(c.at==='gaolMosaic')return
   if(!inside(c.at))return outside(c,add)
   const f=c.f
@@ -75,7 +80,7 @@ function actions(c,add){
   fallback(c,add)
 }
 function journal(c){
-  const tea=teaLead(c)
+  const tea=[teaLead(c),fosterLead(c)].filter(Boolean).join(' ')
   if(tea&&!inside(c.at))return [ordinary(c),tea].filter(Boolean).join(' ')
   return ordinary(c)
 }
@@ -103,6 +108,7 @@ export default {
     }else if(!a.hours&&c.f.heat>=danger(c))catchUp(c)
   }
 }
+
 
 
 

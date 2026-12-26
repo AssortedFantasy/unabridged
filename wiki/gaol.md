@@ -114,3 +114,13 @@ Use **capital letters for Eel**, small letters for Pin. N, E, S and W are compas
 | Dog’s hollow tooth | `EEEEEESWNESswwsswwwEEE` |
 | Centre of the table | `SheeenneESSwwwwnnw` |
 | White feeding cup | `EeeeenneESSE` |
+
+### Pip and Nim
+
+After founding a free house on the table or completing the great descent, visit the nursery at [The Two Pins](hostages.md) and send the next wards to Broken Cups. Visit the children in the House of Broken Cups. You can settle their leases straight away or investigate Pip’s request.
+
+To open a permanent kitchen door to the Windward Steps, **ask Nim what he wants**. Take Pip’s note to the Windward Steps, meet the aunt, return to the kitchen and invite her in before signing both leases. One rope pays for the road unless you have the Post horn of the two kingdoms. Moving everyone to the farm instead earns twelve eyes and closes the kitchen route.
+
+Choose a different trade for each child. The potter is always available. Give a painted prisoner a lease to open their workshop, or complete the first three calls on the flying post at the Two Pins. Before signing, you can change both apprenticeships together.
+
+Join the morning watch once daily for supplies. The potter gives one blank, Crumb two paper, Ships one line, Mint two poppy, Stroke two wire and the post two eyes.

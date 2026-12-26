@@ -36,7 +36,7 @@ export function nursery(c,add){
       c.log('Nim’s aunt runs a house for elderly horses. So far as his father can tell from her reports, he is in excellent condition and has a fine set of teeth.')
     })
     if(c.done('gaol:house')||c.done('gaol:descent'))add('cups','Send the pair to Broken Cups',{group,hint:'The Hundredweight household can hide them. Keep both courts on side. Friendship +1.'},()=>{
-      f.children='cups';f.ties++
+      f.children='cups';f.ties++;c.mark('wardsAtCups','Gave Pip and Nim a place at Broken Cups')
       c.mark('free','Ended the trade in royal children')
       c.log('The first letter from beneath the bridge is stuck together with jam. There is a little row of gold teeth down the fold, prints left by the rim of a repaired cup.')
     })
@@ -63,8 +63,8 @@ export function prison(c,add){
     });return
   }
   if(f.silenced){
-    add('unpick','Unpick the thread in Pava’s lips',{group,hours:c.rank('craft')>=3||c.state.bag.gaolFile?1:5,hint:'Latch −1 backing unless you have a Drawplate file.'},()=>{
-      if(!c.state.bag.gaolFile)f.L=Math.max(0,f.L-1)
+    add('unpick','Unpick the thread in Pava’s lips',{group,hours:f.handle||c.rank('craft')>=3||c.state.bag.gaolFile?1:5,hint:'Latch −1 backing without the brass handle or a Drawplate file.'},()=>{
+      if(!f.handle&&!c.state.bag.gaolFile)f.L=Math.max(0,f.L-1)
       f.silenced=false;c.log('“Better,” says Pava hoarsely. A length of white silk trails from one ear. “I am wearing out. If you want me, I need someone else to pump this heart.”')
     })
   }else{
@@ -108,4 +108,6 @@ export function forge(c,add){
 export function ruling(f){
   return [f.children?'Heirs · '+({cups:'Broken Cups',village:'at the farm',bound:'exchanged',wings:'flying school'})[f.children]:'',f.mother?'Pava · '+({tomb:'sealed away',debt:'released on prison labour',well:'free'})[f.mother]:'',f.union?'Bay and Sol · '+({out:'outlaws',home:'household',officer:'parted'})[f.union]:''].filter(Boolean).join(' · ')
 }
+
+
 
