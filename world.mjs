@@ -3,7 +3,9 @@ const base = new URL('./game/', import.meta.url)
 export const files = readdirSync(base).filter(k=>/^[\w-]+\.mjs$/.test(k)).sort()
 // A half-written sibling shouldn't stop an author replaying an independent route.
 // The complete suite and shipping build always fail on missing or broken modules.
-const focused = process.argv[1]?.endsWith('check.mjs') && process.argv.slice(2).some(k=>/^\w[\w-]*$/.test(k) || k==='--explore')
+// Let the caller classify parsed positionals. A worker count or test name
+// passed as a separate argument must never relax whole-world validation.
+const focused = new URL(import.meta.url).searchParams.has('focused')
 const modules = await Promise.all(files.map(async k=>{
   try {
     const m = (await import(new URL(k,base))).default

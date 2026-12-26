@@ -184,7 +184,7 @@ async function main() {
   const { createGame } = await import('./engine.mjs')
   const modules = options.only
     ? await loadSubset([...(options.explore ? [] : positionals), ...extra])
-    : (await import('./world.mjs')).default
+    : (await import(options.explore || positionals.length ? './world.mjs?focused' : './world.mjs')).default
   const game = createGame(modules)
   const ready = performance.now()
   if (options.explore) return explore(game, positionals, options)
