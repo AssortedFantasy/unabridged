@@ -1,6 +1,11 @@
 const road='green market quay free spire ballWash'.split(' ').map(k=>'go:'+k)
 const play=text=>[road,...text.split(' ').map(k=>k.includes(':')?k:'ball:'+(/^\d/.test(k)?'hit':'')+k)]
+const shaft='quick 7 4 1 1t 6 9 2t lift panel gate4 pass3 pass4 gate6 pass3 pass7t pass6 '
+const all=shaft+'gate2 pass6 pass4 pass1 pass2 gate8 pass4 pass6 pass9 pass8 gate1 pass4 pass3 pass7 pass6 pass1t gate9 pass2 pass4 pass6 pass7 pass8 pass9 gate3 pass6 pass8 pass7 pass4 pass1 pass3 gate7 pass1t pass2 pass3 pass4 pass5 pass8 pass7 panel '
 export const tests=[
+  {name:'Beat the water on a bare winch',steps:play(all+'drill ride1 load0_0 ride2 load0_0 ride5 ride3 load0_0 fire ride4 load0_0 ride5'),check:c=>c.done('ball:drill')&&c.has('ballKey')&&c.has('ballBell')},
+  {name:'Balance the laundresses',steps:play(shaft+'panel shift load0_1 load1_2 ride6 load0_1 load1_0 ride5 stop'),check:c=>c.done('ball:line')&&c.f.fares===4},
+  {name:'Undo and keep the lock while away',steps:play('quick 7 4 1 1t 6 9 2t lift panel gate4 clue pass3 undo wash lift pass3 pass4'),check:c=>c.f.stops.includes(4)&&!c.f.puzzle},
   {name:'Study a cut, leave, return and close out Lolo',steps:play('quick study rules go:spire go:ballWash 7 4 1 1t 6 9 2t'),check:c=>c.f.w[0]===1&&c.f.played===1},
   {name:'Three long challenges for a room',steps:play('warm ladder jump 2t 3 4 2 1 7t 7 1 2 jump 1t 4 1 7 2 4 9 1 7t jump 4 1 7t 6 1 6 8 4 9'),check:c=>c.done('ball:crown')&&c.f.order[0]===6},
   {name:'Get the trundle bed and share the Plate',seed:8,steps:play('quick 4 2 8 1 people meet0 go:spire go:free errand go:spire go:ballWash bench cup pair0 round 6 1 7t 8 4 9 3t 2t 3 4 9 3t round 4 1 4 2 3 1 round 4 9 4t 1 5 1t 4 8 1 5 1t 4 8'),check:c=>c.f.champs.includes(0)&&c.has('ballPlate')},

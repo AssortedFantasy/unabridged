@@ -5,6 +5,7 @@ import {names,tricks,forms} from './ball/hand.mjs'
 import {start,matchScene,matchActions} from './ball/match.mjs'
 import {people,peopleActions,peopleScene,errands} from './ball/people.mjs'
 import {tests} from './ball/replay.mjs'
+import {liftActions,liftScene} from './ball/line.mjs'
 
 const title='Nine Shutters'
 const place='ballWash'
@@ -61,6 +62,7 @@ function finish(c,fold){
     c.xp(won?'guile':'heart',1)
     c.log((won?p.win:p.loss)+' '+g.us+'–'+g.them+'. '+pay+' coin.'+(f.w[g.id]+f.l[g.id]===1?' Meet '+p.name+' at the supper table.':''))
     if(f.played===1)c.mark('hand','A first game of Nine Shutters')
+    if(f.played===1)c.log('The fifth shutter comes down a fraction late. Behind it you see a floor sink and another rise. Lolo nods at a trap in the bench. “Used to be a lift here. I know where to find the brake.”')
   }else c.log('You lay the glove flat on the sill and give up the match.')
   if(g.kind==='rank')report(c,g,won)
   if(g.kind==='cup'){
@@ -78,6 +80,7 @@ function finish(c,fold){
 }
 
 function scene(c){
+  if(c.at==='ballLift')return liftScene(c)
   if(c.at!==place)return
   const f=c.f
   if(f.match)return matchScene(f)
@@ -91,6 +94,7 @@ function scene(c){
 }
 function actions(c,add){
   const f=c.f
+  if(c.at==='ballLift')return liftActions(c,add)
   if(c.at!==place){errands(c,add);return}
   if(f.match)return matchActions(c,add,finish)
   function menu(id,label,hint=''){
@@ -100,6 +104,7 @@ function actions(c,add){
     add(id,label,{cost,hint:forms[form][0]+' · '+forms[form][1]+' '+names[i]+'. First to '+goal+'.'},()=>{f.started=true;start(c,i,kind,form,goal,partner)})
   }
   if(f.page==='bench'){
+    if(f.played)add('lift','Open the lift shaft',{hours:0,hint:'Restore the landings using both gloves. Run a pair of passenger cars.'},()=>{c.move('ballLift');c.log('Two square cages hang level with the gallery. You try the brake. One dips an inch and the other rises.')})
     play('quick','Play Lolo on the wash court',0,'friendly',0,2)
     menu('friendly','Choose a rival','Free games with all six residents.')
     menu('ladder','Challenge ladder',ladder(f))
@@ -146,15 +151,21 @@ function actions(c,add){
 export default {
   id:'ball',title,
   guide:{at:'spire',text:'Take a glove at the Nine Shutters laundry and play handball up the side of a tenement.'},
-  places:{ballWash:{name:'Nine Shutters',links:['spire'],desc:'Laundry lines run across a deep shaft between the towers. Nine green shutters in a row face a narrow wooden gallery.'}},
+  places:{ballWash:{name:'Nine Shutters',links:['spire'],desc:'Laundry lines run across a deep shaft between the towers. Nine green shutters in a row face a narrow wooden gallery.'},
+    ballLift:{name:'The laundry lift',links:[],desc:'A gauge, a brake and two wicker cars. Between them a very long drop.'}},
   items:{
+    ballKey:{name:'Square landing key',desc:'Fits the wicket of a rope lift.',tags:'metal tool',slot:'tool',traits:{craft:1,haul:1},value:8},
+    ballTicket:{name:'Firkin away ticket',desc:'A punched ticket for the away coach at the Firkin Taproom.',tags:'paper',value:5},
+    ballBell:{name:'Flood bell',desc:'A bell that sounds below water.',tags:'brass tool',slot:'charm',traits:{sail:2,sight:1},value:12},
     ballPlate:{name:'Founders’ Plate',desc:'A mirror on one side, a supper dish on the other.',tags:'metal award',slot:'offhand',traits:{focus:2,speech:1},value:17},
     ballLaces:{name:'Red gallery laces',desc:'A little pinch of dog hair worked into the cord. They strain joyfully at the knot.',tags:'cloth award',slot:'feet',traits:{speed:2,heart:1},value:13}
   },
-  init:()=>({page:'bench',who:-1,started:false,match:null,skill:0,friends:[],w:Array(6).fill(0),l:Array(6).fill(0),played:0,wind:false,order:[3,5,4,1,2,0,6],defended:0,home:6,plates:0,cup:null,champs:[],best:0,aces:0,traps:0}),
+  init:()=>({page:'bench',who:-1,started:false,match:null,skill:0,friends:[],w:Array(6).fill(0),l:Array(6).fill(0),played:0,wind:false,order:[3,5,4,1,2,0,6],defended:0,home:6,plates:0,cup:null,champs:[],best:0,aces:0,traps:0,
+    stops:[5],puzzle:null,mate:0,locks:false,run:null,fares:0,record:0,crew:-1}),
   scene,actions,
   journal(c){
     const f=c.f
+    if(f.run||f.puzzle)return 'A '+(f.run?'shift':'lock')+' waits in the laundry lift at Twelve Towers.'
     if(f.match)return 'Return to Nine Shutters, Twelve Towers. '+tag(f.match.id)+' · '+f.match.us+'–'+f.match.them+'.'
     if(f.who>=0&&!f.friends.includes(f.who)){const p=people[f.who];return p.full+' · '+c.place(p.at).name+' · '+p.road+'.'}
     if(f.started)return 'Nine Shutters · rank '+(rank(f)+1)+' · '+f.friends.length+' friends'+(f.cup?' · next in the Plate, '+tag(row(f)):'')+'.'

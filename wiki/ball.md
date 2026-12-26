@@ -21,12 +21,41 @@ On the **Challenge ladder**, take the place of the player above you or pay 2 coi
 
 Finish a game to meet your rival at the **Supper table**. Help them with materials or travel to the indicated place while their story is open. Any friend can partner you in the **Founders’ Plate**. Win three matches to three points each. You play all returns, using your partner’s trick whenever the other side serves. Friends with a star in the pairing list have already won with you.
 
+## The laundry lift
+
+After a complete game, open the lift shaft from the bench. **Release the landings** puts both gloves under your control. End on the indicated number in exactly the listed shots. Starting at 5 does not count as a hit. Only direct hits count. A specified order applies to those particular numbers, with other numbers allowed in between. You can undo, reset or **Feel the lock** for a hint. Every lock works with ordinary strokes alone.
+
+Open two landings to start a shift. Board passengers or freight in either car. A and B move in opposite directions and always add up to 10. Stop exactly at the destination to unload. Pay 1 bell per floor and enough steam to lift the difference between the two loads each floor. If the heavier car goes down, that difference comes back as steam. Firing the boiler costs one bell for 8 steam.
+
+On time includes the listed bell. Late loads pay just 1 penny. At closing you keep half the takings, rounded up. Closing early keeps completed fares. Climbing out suspends the shift. Hire any friend for free, one at a time. Rack, flue and bell improvements last.
+
+In the flood drill the deadline is for **boarding**. Bring everyone to 5 by the final bell.
+
 ## Connections
 
 Run the stairs for an extra starting breath each point of a friendly or ladder game. Equipped speed or [Seven-league boots](key.md) in your pack do this automatically. Neither applies in the Plate.
+
+With Mud and Kites open, finish five deliveries or complete a coach trip at the [Firkin Taproom](inn.md) for a charter. All three starred loads must arrive on time to earn an away ticket.
 
 ## Spoilers
 
 Items that solve favours stay in your pack. Lolo accepts a [Sootwings badge](arena.md), Orsa Long Petal, Kemp the Seven-league boots, Vey the [Surveyor’s chain](atlas.md), Odo the [Measuring glass](bar.md) and Dott the [Three-knot sash](lists.md).
 
 Make six friends for Red gallery laces with speed and heart. The first Plate gives an offhand dish with focus and speech. Every Plate pays another 12 coin. Reaching the top of the ladder pays 10 coin once. Hold it for three consecutive defences for a gem.
+
+### Lift locks
+
+Ordinary strokes from the starting 5, in order.
+
+| Landing | Hits |
+| --- | --- |
+| Kitchens | 3 4 |
+| Print | 4 7 6 |
+| Press | 6 4 1 2 |
+| Stage | 4 6 9 8 |
+| Mud | 4 7 6 3 1 |
+| Kites | 2 4 6 7 8 9 |
+| Stalls | 6 8 7 4 1 3 |
+| Ward | 3 1 2 4 5 8 7 |
+
+In the drill use A to pick up at 1 and 2 and return to 5. Collect at 3, fire the boiler, collect at 4, return to 5. You earn 9 coin and a Flood bell for your first rescue, then just the coins.
