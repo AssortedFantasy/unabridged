@@ -96,6 +96,14 @@ export function organ(c,add){
   add('cut','Record on cylinder '+(f.which+1),{hours:0,hint:'Replaces previous work only on finishing or reaching 24 orders.'},()=>{
     f.record=f.which+1;f.page='helm';c.log('A copper tongue follows every pull of the tiller. Include a pump stroke even at full head if you like.')
   })
+  const free=c.done('fleet:pictures')||c.state.bag.fleetReel||f.projector
+  add('paper',free?'Edit a paper copy':'Fit a paper projector · 8 slips',{hours:0,
+    disabled:!free&&f.purse<8?'Earn eight slips or play a perfect through show with the carriers.':'',
+    hint:'Draft, trace or repair routes without spending time on real crossings. Free after a perfect through show.'},()=>{
+    if(!free)f.purse-=8
+    f.projector=true;f.paper=[...score];f.page='paper'
+    c.log('Through the shutter the whole hill fits into a square of white paper.')
+  })
   if(!score.length)return
   for(const n of [1,3,8]){
     const q=trial(f,score,n)
@@ -111,5 +119,3 @@ export function organ(c,add){
   }
 }
 export const handbook=f=>book(f)+'\n\nFinish on a side to set a lock there. Starting from the other side takes an extra hour to turn it. Every rise and every descent that needs turning uses one head. Pumps work from anywhere. The towpath to Twelve Towers always leads back to your boat.'
-
-

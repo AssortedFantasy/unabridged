@@ -1,6 +1,7 @@
 // The rows are requests, in door order. Minus means entering from the right.
 // A hit changes that face immediately, even if the rest of the request fails.
 import {zone,centre,name,neighbours} from './land.mjs'
+import {draw,itinerary,tourNote} from './tour.mjs'
 import {wallet} from './clock.mjs'
 import {menu} from './ui.mjs'
 
@@ -8,7 +9,6 @@ export const fair=()=>({at:'',hook:-1,row:'',pin:-1,posters:{},rail:0,night:fals
 const signs='AWBKDM',opposite='WAKBMD'
 const faces=['Apple tree','Wolf','Boxers','Kiss','Drums','Moon']
 const keys='A apple ↔ W wolf · B boxers ↔ K kiss · D drums ↔ M moon'
-const pairs=Object.fromEntries([...signs].map((s,i)=>[s,opposite[i]]))
 const bills={
   quay:['AB -WD KM','Puntmen / ferrygirls / widowers','The widowers stand very straight in their good black hats. At the kiss they lower them together.'],
   market:['KD -AWM MB','Lace hands / butchers / beadles','A butcher applauds so hard a gold ring comes off one thumb and has to be fished out of the workings.'],
@@ -42,34 +42,16 @@ const full=f=>Object.keys(f.posters).length
 const reunion=f=>Object.keys(f.cast).length===3
 const home=f=>f.at==='quay'||f.at==='spire'
 const report=f=>f.night?finale:bills[f.at]||roads[zone.findIndex(z=>z.ids.includes(f.at))]
-function draw(row,pin,orders,reverse){
-  const state=[...row],trace=[]
-  let hits=0,paid=0
-  for(const order of orders.split(' ')){
-    const right=order.startsWith('-')!==reverse,wish=order.replace('-','')
-    let at=0,used=[]
-    for(let n=0;n<state.length;n++){
-      const i=right?state.length-1-n:n
-      if(state[i]!==wish[at])continue
-      used.push(i+1)
-      if(pin!==i)state[i]=pairs[state[i]]
-      at++
-    }
-    const good=at===wish.length
-    if(good)paid++
-    hits+=at
-    trace.push((right?'← ':'→ ')+wish+' · '+(used.join(',')||'—')+(good?' ✓':' · needs '+wish.slice(at))+' · leaves '+asText(state.join('')))
-  }
-  return {hits,paid,all:paid===trace.length,trace}
-}
 export function fairNote(c){
   const r=c.f.fair
+  if(c.f.through.live)return tourNote(c)
   return r.at?'Six Wagons · '+centre(c,r.at)+(r.hook>=0?' · booked on '+name(c.f.fleet[r.hook]):'')+' · '+full(r)+(full(r)===1?' poster.':' posters.'):''
 }
 const friends=r=>Object.entries(kids).map(([k,[n]])=>n+' · '+(r.cast[k]||({free:'Lorn',fen:'Candle Fen',ruin:'Saint Orra’s Keep'}[k]))).join(' / ')
 export function fairScene(c){
   const f=c.f,r=f.fair
   if(!r.at)return 'Bea Parr owns six small vans and one exhausted horse. In each van a mechanical scene plays for a penny, then turns over to show a different scene on the back. “Put us on the road,” she says. “I’ll give you the gate if you let me choose the bill.”\n\nTake on the show here for free. Tow it on your actual departures or pull it over a road by hand.'
+  if(f.through.live)return fairNote(c)+' See the through show for further bookings.'
   if(f.page==='fairRoad')return fairNote(c)+' · '+r.rail+' trailer legs.'+'\n\nHitch to a vehicle here for its next complete leg, even on a river. The six little vans fold up on a single trailer. No bulk charge. You stay behind. Keep the vehicle at this station until loading. Or take the shaft and walk with the show.'
   if(f.page==='fairCast')return fairNote(c)+'\n\n'+(r.printed?r.last:'“The first things she made were copies of her children,” says Edna. “Kept them small. Watch them in the frames. Then go see the real ones.”\n\nWin a poster where each of Bea’s children lives. Ask them what to do with the old scenes. Bring all three answers back to Orr Ferry or Twelve Towers for a family showing.')+'\n'+friends(r)+(kids[r.at]&&!r.cast[r.at]?'\n\n'+kids[r.at][2]+' “'+kids[r.at][3]+'”':'')
   if(f.site!==r.at||r.hook>=0)return fairNote(c)+'\n\n'+(r.hook>=0?'Booked for one leg.':'Go to the show’s carrier office to set up.')+(full(r)?'\n'+friends(r):'')
@@ -85,6 +67,10 @@ export function fairActions(c,add){
     add('fairJoin','Take on Bea’s Six Wagons',{hours:0},()=>{
       r.at=f.site;c.log('The vans will go end to end in a lane. Bea sets out the faces on a blanket to choose from. You can use the same pattern as often as you like.')
     })
+    return
+  }
+  if(f.through.live){
+    nav('fairTour','Check the through show','Inspect or cancel remaining legs.')
     return
   }
   if(f.page!=='fair')nav('fair','Back to the bill')
@@ -119,7 +105,7 @@ export function fairActions(c,add){
     for(const to of neighbours(c,r.at)){
       const fast=c.trait('haul')>=2||c.has('fleetHorse')
       add('fairGo'+to,'Walk the vans to '+centre(c,to),{hours:fast?2:4,group:'Tow by hand',hint:'Leave the office with the show. Haul 2 or an Alder mare halves the time.'},()=>{
-        r.at=to;r.night=false;c.move(to)
+        f.through=itinerary();r.at=to;r.night=false;c.move(to)
         c.log('At '+centre(c,to)+' Bea counts the six vans under her breath. Find the show in the local carrier office.')
       })
     }
@@ -130,6 +116,7 @@ export function fairActions(c,add){
     }
     return
   }
+  if(full(r))nav('fairTour','Arrange a through show','Play one row on several scheduled services.')
   nav('fairRoad','Take the show on the road','Go with the vans or hitch to an actual service.')
   if(full(r))nav('fairCast','The faces in the wagons','Find Bea’s grown children and hear their requests.')
   if(r.night)add('fairDay','Go back to the public show',{hours:0},()=>{r.night=false;c.log('Bea puts the special bill away.')})

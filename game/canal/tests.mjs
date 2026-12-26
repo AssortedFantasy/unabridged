@@ -10,7 +10,9 @@ const move=(stop)=>['fleet:fairRoad','fleet:fairGo'+stop,'fleet:desk','fleet:fai
 const caravan=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),move('free'),show('WDMKAB'),move('spire'),show('KWBMWD'),'fleet:exit',start.slice(5)]
 const match=(n,s)=>a('supper plan'+n+' visitors '+s+' supper plan'+n+' pair helm')
 const feast=[start,lap,a('pump'),match(0,'load m0 p1 m2'),match(8,'load m2 p2 pump p3'),a('p0'),match(4,'p1 load m1 p0'),a('supper feast')]
+const train=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),...'home fleet car0 dest tomarket save homeward save home fair fairTour tourLeg0_market tourLeg0_quay fairBook home fleet car0 send2 dayRun exit'.split(' ').map(k=>'fleet:'+k),start.slice(3)]
 export const tests=[
+ {name:'the five little horses',steps:[train,a('load m0 sell p0 organ paper pinpump pinload pinm0 pinsell pinp0 ink play3')],check:c=>c.has('fleetReel')&&c.f.purse===12&&c.done('canal:organ')},
  {name:'the samples at supper',steps:feast,check:c=>c.done('canal:supper')&&c.has('canalGloves')},
  ...[
    [1,'pump','p0 load m1 p1 m0'],

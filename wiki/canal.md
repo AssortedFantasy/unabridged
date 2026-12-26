@@ -16,6 +16,8 @@ After a sale, cut one of two cylinders. It records up to 24 ordinary lock, pump 
 
 A load buys local goods, and a sale offers whatever is at the bow. Playback checks the whole run before starting. If it fails, check your starting port, money, hold and water. Time passes as shown. Disconnect the little boat below before playing.
 
+Use **Fit a paper projector** at the organ to write a route without sailing it. It costs eight slips once, or nothing after a perfect through show with [Bea Parr](fleet.md). Each edit previews the result from your actual boat. Trace the other cylinder, remove the ending and write a variation if you like. Pin the roll to replace the selected cylinder. Leave it unpinned to keep the old one.
+
 ## The long table
 
 After a sale, invite a patron and an inventor aboard at the patron’s wharf. They stay for five crossings. Each must see the listed steps in order, one per crossing. You can load up in advance, work the pumps or go ashore. A trip with no time left can be repeated. One and three posters from Bea’s Six Wagons each add a crossing. Visitors and the heron can travel together.

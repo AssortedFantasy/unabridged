@@ -6,6 +6,7 @@ import {menu,status,signs,helm,organ,organScene,handbook} from './canal/helm.mjs
 import {yard,worksScene} from './canal/yard.mjs'
 import {diveNote,deepScene,deep,echo,mute} from './canal/deep.mjs'
 import {heading,supper,supperScene} from './canal/supper.mjs'
+import {projector,projectorScene} from './canal/projector.mjs'
 import {tests} from './canal/tests.mjs'
 const none=()=>[false,false,false,false]
 export default {
@@ -29,7 +30,7 @@ export default {
     if(c.at!=='canalBasin')return
     const f=c.f
     if(!f.signed)return '“You get the boat, I get the soundings.” Sedge is a long woman in a short bed at the stern of the Bantam. She pushes one bare foot through the hatch. “Every lock has a mill. Buy a load, work it on the way through, sell it on the other side. I’ll put up five slips.”'
-    const page=f.page==='supper'?supperScene(c):f.page==='rates'?handbook(f)+(f.pacts.length?'\nThese are base prices. See the long table for partner bonuses.':''):f.page==='works'?worksScene(f):f.page==='organ'?organScene(f):f.page==='deep'?deepScene(f):
+    const page=f.page==='paper'?projectorScene(f):f.page==='supper'?supperScene(c):f.page==='rates'?handbook(f)+(f.pacts.length?'\nThese are base prices. See the long table for partner bonuses.':''):f.page==='works'?worksScene(f):f.page==='organ'?organScene(f):f.page==='deep'?deepScene(f):
       f.page==='yard'?'One slip buys one coin. A shift will get you afloat with an empty purse. Bring rush wax or reed tow from Candle Fen, tram silk or a wind flag from the Ninth Daughter Mill for the works.':
       diveNote(f)||signs(c)||(!f.verdict?'Look under the boards to follow the voice.':'')
     return [status(f),f.page==='helm'?heading(f):'',page].filter(Boolean).join('\n\n')
@@ -46,6 +47,7 @@ export default {
       menu(f,add,'helm','Back to the tiller')
       if(f.page==='works')menu(f,add,'yard','Back to accounts')
       if(f.page==='deep')deep(c,add)
+      if(f.page==='paper')projector(c,add)
       if(f.page==='supper')supper(c,add)
       if(f.page==='works'||f.page==='yard')yard(c,add)
       if(f.page==='organ')organ(c,add)
@@ -69,4 +71,3 @@ export default {
   },
   tests
 }
-

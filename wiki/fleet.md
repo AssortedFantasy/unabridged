@@ -66,7 +66,17 @@ At [the long table](canal.md) on the Rise, one poster earns you an extra crossin
 
 Three different posters earn a **Showman’s winding key**. Take it to the Rise for a free rotary cradle. Completing an inland boat leg also qualifies.
 
+### Through shows
+
+After one poster, play the moving pictures on real vehicles. Save one or more services with **Vehicles and timetables**. At the fair arrange a row, open **Arrange a through show** and select two to five connecting legs. Each stop’s audience inherits the last stop’s row. Winning family night or playing a profitable three-turn cylinder at the Rise lets you rewind once to the opening arrangement.
+
+Book, then authorise the vehicles. The vans travel on the next matching departures of the chosen vehicles. The show can change vehicles at a stop, even between an arrival and a departure in the same hour. If a connection leaves too early, run it again. Cancel between legs to release the fair at its last stop. Walking the vans away or hitching them separately clears an unbooked draft.
+
+The company earns two coin per satisfied group plus three per leg for a perfect tour and four more if it changed vehicles on a perfect tour. A first perfect through show unlocks the paper projector at [the Sixpenny Rise](canal.md). The first perfect transfer earns three coach chits.
+
 ## Spoilers
+
+For an early through show, open the lane at Orr Ferry with ABDMKW. Save Red Jenny’s post leg to Cloth Market and a return. Append both to your through show, book it with the same row and then send Red Jenny for two legs.
 
 ### Family night
 

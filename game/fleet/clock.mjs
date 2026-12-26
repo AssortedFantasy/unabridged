@@ -1,3 +1,4 @@
+import {arrival,hitch} from './tour.mjs'
 import {inboundTime} from './connections.mjs'
 import {boardSack,landSack,awaiting} from './sorting.mjs'
 import {witnessOn,witnessOff} from './claim.mjs'
@@ -204,6 +205,7 @@ function load(c,v,h){
  v.load={mail:q.mail,order:structuredClone(l),sent:h,expected:h+q.hours,paid:q.total,units:q.n,was:q.n,
    pos:0,fee:q.income,base:q.base,premium:q.premium,damage:0,late:0,scare:false,bad:false,
    insurance:v.cover,conditions:null,text:q.text}
+ hitch(f,v,l)
  boardSack(c,v,l)
  witnessOn(c,v,l,h)
  v.delayed=false
@@ -261,13 +263,6 @@ function payClaim(c,v,h){
  log(f,v,h,'Indemnity '+amount+' coin')
  return amount
 }
-// Stops on the first arrival even if the line is authorised for many circuits.
-function fairArrival(c,v,l){
-  const r=c.f.fair
-  if(r.hook!==v.id||r.at!==l.from)return ''
-  r.hook=-1;r.at=l.to;r.rail++;r.night=false
-  return ' · Six Wagons unloaded'
-}
 function unload(c,v,h){
  const f=c.f,t=v.load,l=t.order,n=t.units,r=driver(f,v)
  const sink=f.yards[l.to]??=warehouse(0)
@@ -307,7 +302,8 @@ function unload(c,v,h){
      text='Landed '+n+' '+c.item(l.item).name+(l.sell==='local'?'':' · held at depot')
    }
  }else if(l.mode==='own')income=0
- text+=fairArrival(c,v,l)
+ const performance=arrival(c,v,l)
+ income+=performance.fee
  if(l.mode==='post'){
     if(n&&f.fair.posters[l.to]){income++;text+=' · show premium'}
     f.riders+=n;if(t.mail){f.mail++;sink.post++}
@@ -327,6 +323,7 @@ function unload(c,v,h){
    c.mark('contraband','Landed a consignment below the excise line')
  }
  if(l.mode!=='revenue'&&f.heat>0&&(t.was||t.mail||t.special!==undefined))f.heat--
+ text+=performance.note
  income+=landSack(c,v,h)
  if(f.charter==='common'&&income>0){income--;f.wages++}
  const indemnity=payClaim(c,v,h)

@@ -28,6 +28,7 @@ export const sectors={
   sun:'Gate market',jade:'Dyers',rim:'Land ships',bone:'Ivory trade',under:'Lamp oil'
 }
 export const fleetItems={
+ fleetReel:{name:'Five little paper horses',desc:'A roll of pictures from Bea’s vans. Open the drum on the Rise to make a clean copy.',tags:'paper art horse reel',value:10},
  fleetRelease:{name:'Signed release',desc:'One of Bea’s children has taken home the original scene. A brake for the Six Wagons.',tags:'paper letter',value:4},
  fleetBrake:{name:'Showman’s winding key',desc:'Fits the rotary cradle on the Sixpenny Rise. Bring to the boatyard.',tags:'metal brass tool',slot:'tool',traits:{craft:1,focus:1},value:14},
  fleetMoon:{name:'Moon on a string',desc:'Bea’s tin moon, turning round in the night air.',tags:'tin metal toy',slot:'charm',traits:{sight:2,heart:1},value:18},
