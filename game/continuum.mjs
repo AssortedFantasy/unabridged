@@ -17,7 +17,7 @@ function arrive(c,add){
     add('home','Look down the street',{hours:0,hint:'Turn the six to introduce new neighbours.'},()=>{c.move('continuumStreet');c.log('You see them at once. They have been sitting round in a ring waiting for somebody to get up first.')})
     if(!f.wind){
       add('again','Lead another street through',{group:'Stray reflections',hint:'Seven new lights. Keep sky silk and 3 or 5 coin. Your own street is safe.'},()=>start(c))
-      add('hard','Try high noon',{group:'Stray reflections',hint:'Ten triple lights. No patches or undo. Keep 3 sky silk and 9 coin.'},()=>start(c,true))
+      add('hard','Try high noon',{group:'Stray reflections',hint:'Ten triple lights. No patches'+(f.extras.rail?'': ' or undo')+'. Keep 3 sky silk and 9 coin.'},()=>start(c,true))
     }
   }
   if(!f.eye&&!c.state.bag.silkRule&&c.rank('lore')+c.trait('sight')<5)add('eye','Polish a second lens',{cost:{coin:2},hint:'See one light ahead. Rill’s notched gauge or Lore plus sight 5 also works.'},()=>{
@@ -54,7 +54,7 @@ function homes(c,add){
   }
 }
 export default {
-  id:'continuum',title:'The only street',
+  id:'continuum',title:'The only street',needs:['loop'],
   guide:{at:'spire',text:'Find the Weftless Room at Twelve Towers. A universe a single thread wide is coming undone.'},
   places:{
     continuumEye:{name:'The Weftless Room',links:['spire'],desc:'In the optician’s attic a stout darning needle stands on its point. Through its eye runs a length of thread. Every few inches a little patch of colour flares up and calls for help.'},

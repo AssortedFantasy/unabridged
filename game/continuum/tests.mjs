@@ -10,6 +10,13 @@ const bottle=[lung,a('home plan blue2 aim236 bend2 bend5 bend2 bend1 bend4 bend2
 const nine=[bottle,a('hearB12 hearG23 hearB45 hearG56 hearR16'), 'rest',a('shelf wild236 backStreet plan blue2 aim234 seat hearR14 field borrow')]
 const withRope=[a('@green @market'),'buy:rope','buy:cloth','go:green','go:inn',nine,'continuum:rig']
 export default [
+  {name:'One timetable through two universes',steps:[withRope,
+    draw('hours','EEE SSSSSS WW NNNN WW S WW NNN EEE'),
+    a('backEye @spire @brass @clock'),'loop:monday','loop:runfirst',{id:'loop:railPrint',answer:'BBBBBBBB'},'loop:fileMonday',
+    'loop:runvera',{id:'loop:railPrint',answer:'WBRWWFBBF'},'loop:fileMonday','go:loopHall','loop:guardMail',
+    'go:loopBoard','loop:leaveMonday',a('@brass @spire @continuumEye field'),draw('rail','NN EEEE SS EE SS WWWW NN WW'),
+    'continuum:toMonday','loop:punchOffice','loop:printO','loop:clip','loop:toStreet'],
+    check:c=>c.done('continuum:dispatch')&&c.f.extras.rail&&!c.has('continuumParcel')&&c.state.flags.loop.monday.print==='FFPPPP··PP··'&&c.at==='continuumField'},
   {name:'Seven lights and two mouths',steps:[root,'continuum:begin',turns('0'),a('undo backEye resume'),bright,a('hearB15 hearR34 hearG35 field enterlung runE walkS walkS walkW walkW walkW walkN walkN draw')],check:c=>c.f.extras.lung&&c.has('continuumVisor')&&c.count('continuumFloss')===2},
   {name:'Third tear restores the same sky',steps:[root,a('begin turn0 turn0 turn0 turn0 turn0 turn0 turn0')],check:c=>c.f.broken>0||c.f.saved},
   {name:'Tether two centuries',steps:[bottle,'rest',a('shelf wild236 backStreet plan blue4 aim436 seat bottle plan blue4 aim466 seat bottle'),'rest',a('shelf trade')],check:c=>c.done('continuum:trade')&&c.has('bread',3)&&c.f.trade===1},

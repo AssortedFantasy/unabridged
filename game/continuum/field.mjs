@@ -32,13 +32,19 @@ const fields={
     lead:'A whole railway has been stitched into the hem of the field. Children behind the windows are writing backward. Catch the punch and the guard, leaving the loco between them.',
     must:{B2:'brass punch',B6:'a paper guard'},extra:{F6:'the last parcel'},acid:['D4'],via:['D1','D7'],
   },
+  rail:{
+    name:'Vera’s missing semaphore',n:7,start:'D1',limit:20,
+    lead:'A letter from Vera. “Please thread both signal boxes onto this one line. I’m trying to teach them to read your handwriting.” Draw a new driver’s strip for Big Monday. North F, east P, west H, south blank.',
+    must:{C2:'west box',E6:'east box'},extra:{D4:'a second chance'},acid:['C6','E2'],via:['B3','F5'],
+  },
   ring:{
     name:'A place to live',n:7,start:'G4',limit:18,
     lead:'“I will keep whatever country you draw for me. So leave me a way out.” Bring the hinge, then enclose any homes you want for O. Each place you miss will be shut to her for good.',
     must:{E4:'hinge'},extra:{D2:'street',D6:'flat country',B4:'upper air'},acid:['B2','B6'],via:[],
   }
 }
-export const fieldInit=()=>({map:'',path:'',won:{},extras:{},found:false,rig:false,future:'',tutor:false})
+export const fieldInit=()=>({map:'',path:'',won:{},extras:{},found:false,rig:false,future:'',tutor:false,braid:''})
+const print=word=>[...word.slice(0,12)].map(d=>({N:'F',E:'P',W:'H',S:'·'})[d]).join('')
 const includes=(p,x)=>p.includes(x)
 const moved=(k,d)=>{
   const [y,x]=dirs[d],r=row(k)+y,c=col(k)+x
@@ -104,7 +110,7 @@ export function fieldScene(c){
   if(!a)return 'In the flat country light can get round you. O hasn’t stopped looking behind herself since she discovered this.'+
     (f.future?' Her homes — '+homesText(f)+'.':f.won.night?' Choose a home when ready. The other expeditions stay open.':'')
   const p=trail(a,f.path),end=p.at(-1),back=Math.abs(row(end)-row(p[0]))+Math.abs(col(end)-col(p[0]))
-  return a.name+'. '+a.lead+'\n\n'+grid(a,p)+'\n'+legend(a)+'\n\n＠ '+end+' · start '+a.start+' · '+f.path.length+'/'+amount(f)+' spans'+(f.path?' · '+f.path:'')+'. '+
+  return a.name+'. '+a.lead+'\n\n'+grid(a,p)+'\n'+legend(a)+'\n\n＠ '+end+' · start '+a.start+' · '+f.path.length+'/'+amount(f)+' spans'+(f.path?' · '+f.path:'')+(f.map==='rail'?' · strip '+print(f.path):'')+'. '+
     (sealed(p)?trouble(a,p,f.map)||'Ready. Extras inside — '+(cargo(a,p).map(k=>a.extra[k]).join(', ')||'none')+'.':
       back+f.path.length>amount(f)?'Too far from home. Unpick a few stitches.':
       !f.found?'Step around the marks, never across them. Return to the start to close. Try east three, south twice, west three and north twice.':'Keep every mark clear except hooks. Come back to the start.')
@@ -125,7 +131,17 @@ const stories={
 }
 function pull(c,a,p){
   const f=c.f,id=f.map,first=!f.won[id],extra=cargo(a,p)
+  if(id==='rail')f.braid=print(f.path)
   f.map='';f.path='';f.won[id]=true
+  if(id==='rail'){
+    c.log('One train shrinks to a dot. You bring the thread up close to your ear. The other train is coming out at Big Monday. You can ride between the two. Copy '+f.braid+' at the driver’s punch.')
+    c.mark('dispatch','Signalled to Monday in a thread of sky')
+    if(extra.length&&!f.extras.rail){
+      f.extras.rail=true
+      c.log('In the centre of the little figure is a clock going backwards. Even at high noon you can take back a safe turn.')
+    }
+    return
+  }
   if(id==='ring'){
     f.future=extra.map(k=>homes[k]).join(' ')
     c.mark('country','Drew a country for O');c.xp('heart',3)
@@ -194,11 +210,15 @@ export function field(c,add){
   const f=c.f
   if(f.map)return embroider(c,add,fields[f.map],trail(fields[f.map],f.path))
   for(const [id,a] of Object.entries(fields)){
-    if((id!=='lung'&&!f.found)||(id==='ring'&&!f.won.night)||f.extras[id]||id==='ring'&&f.future)continue
-    add('enter'+id,a.name+(f.won[id]?' · extra left':''),{hours:0,hint:a.n+' × '+a.n+' · '+amount(f,id)+' spans. '+a.lead},()=>{
+    if(id==='rail'&&!c.done('loop:parcel'))continue
+    if((id!=='lung'&&!f.found)||(id==='ring'&&!f.won.night)||(id!=='rail'&&f.extras[id])||id==='ring'&&f.future)continue
+    add('enter'+id,a.name+(f.extras[id]?' · redraw strip':f.won[id]?' · extra left':''),{hours:0,hint:a.n+' × '+a.n+' · '+amount(f,id)+' spans. '+a.lead},()=>{
       f.path='';f.map=id;c.log('You set the point at '+a.start+'.')
     })
   }
+  if(f.won.rail&&c.items.loopHat)add('toMonday','Ride the thread to Big Monday',{group:'Travel',hint:'Copy your strip at the driver’s punch.'},()=>{
+    c.move('loopBoard');c.log('A conductor rolls you up in the timetable. You come out smelling of fresh ink.')
+  })
   if(f.found&&!f.rig){
     const strong=c.state.bag.silkOrganzine
     add('rig','Splice in two more spans',{cost:strong?{silkOrganzine:1}:{rope:1,cloth:1},hint:'Permanent. Blue organzine from Ninth Daughter substitutes for rope and cloth.'},()=>{

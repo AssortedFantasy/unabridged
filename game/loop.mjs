@@ -3,6 +3,11 @@
 // loop:voice (a recording left for a bereaved family or in the station).
 // Local time is an explicit twelve-beat simulation. An actor's tape stores
 // intentions. Rebuild its legal moves against the live world on every beat.
+// Big Monday, available from clock after a station visit or with the
+// continuumTicket. :express helps O, :parcel adds her last drawing.
+import {mondayPlaces,mondayItems,monday,mondayScene,stampSunday} from './loop/monday.mjs'
+import {intervene,staff} from './loop/staff.mjs'
+import mondayTests from './loop/tests.mjs'
 const rooms={
  p:['Platform','oybr','Two sets of lamps, one coming up the line and one going down. The enamel sign says LITTLE SUNDAY. On its back, in a child’s hand, is written BIG MONDAY.'],
  o:['Accounts','ph','Through the glass hatch you can see the back of the clerk’s skull. On inspection it is a wig drying on a melon. The clerk has been dead these three years.'],
@@ -399,6 +404,7 @@ function beat(c,id){
     }
   }
   if(lines.length) c.log(lines.join('\n'))
+  intervene(c)
   events(c)
   if(Object.keys(f.knows).length>before) c.xp('lore')
   s.t++
@@ -437,6 +443,7 @@ function reset(c,record){
 }
 function settle(c){
   const f=c.f,s=f.s
+  stampSunday(f)
   f.end=s.lost?'mercy':'tomorrow'
   c.move('clock')
   c.mark(f.end,s.lost?'Closed Little Sunday after the last evacuation':'Gave Little Sunday a tomorrow')
@@ -612,14 +619,16 @@ const voicesAtDawn=[route,loop('askK walky askI keep reels toggle1 close walkr f
 export default {
   id:'loop',title:'The last day of Little Sunday',needs:['words'],
   guide:{at:'clock',text:'Board the last train to Little Sunday and work beside your earlier selves to avert a collision.'},
-  places:{lpStation:{name:'Little Sunday',links:[],desc:'Only station actions move the local clock. Each takes one beat. Stop either train at 16:00 or get the passengers out. A recording can repeat your work tomorrow morning.'}},
+  places:{...mondayPlaces,lpStation:{name:'Little Sunday',links:[],desc:'Only station actions move the local clock. Each takes one beat. Stop either train at 16:00 or get the passengers out. A recording can repeat your work tomorrow morning.'}},
   items:{
+    ...mondayItems,
     lpPunch:{name:'Little Sunday ticket punch',slot:'tool',tags:'metal tool brass',traits:{speed:1,focus:1},value:15,desc:'Step between the Meridian and Saint Orra’s Keep.'},
     lpHours:{name:'Vial of levy hours',slot:'charm',tags:'glass charm',traits:{spirit:2},value:21,desc:'A whole winter of other people’s time. Spend at the Meridian.'}
   },
-  init:()=>({day:0,knows:{},tapes:[],misses:0,echoes:{}}),
+  init:()=>({day:0,knows:{},tapes:[],misses:0,echoes:{},monday:null,rail:null}),
   scene(c){
     const f=c.f
+    if(c.at.startsWith('loop'))return mondayScene(c)
     if(c.at==='lpStation'){
       if(f.panel==='facts') return Object.keys(f.knows).map(k=>facts[k]).join('\n\n')
       if(f.panel==='schedule') return timeline(f)
@@ -630,6 +639,7 @@ export default {
   },
   actions(c,add){
     const f=c.f
+    if(f.monday||c.at==='clock')monday(c,add)
     if(f.end){onward(c,add);return}
     if(c.at==='clock'){
       if(!f.pass&&c.state.bag.stSheet) add('pass','Register a permanent traffic order',{cost:{stSheet:1},hint:'Replaces the seal for evacuations and Fig’s telegrams in all future attempts.'},()=>{
@@ -641,6 +651,11 @@ export default {
   },
   journal(c){
     const f=c.f
+    if(f.monday?.passenger){
+      const a=staff[f.monday.passenger]
+      return 'Big Monday · Take '+a.name+' to '+c.place(a.at).name+' to open a branch.'
+    }
+    if(f.rail&&c.at!=='lpStation')return 'Big Monday · Resume '+f.rail.job.name+' on the far side of the Meridian sign.'
     if(!f.day) return
     if(f.end){
       if(f.satchel)return 'The night letters are due at the School of Cases beyond the Keep.'
@@ -655,6 +670,7 @@ export default {
     return 'Little Sunday · day '+f.day+', '+local(f.s.t)+' · '+f.tapes.length+' recorded. '+(c.at!=='lpStation'?'Resume at the Meridian.':f.report?'Record or discard today to try again.':'Stop either train at 16:00. Record a partial day to get another pair of hands.')
   },
   tests:[
+    ...mondayTests,
     {name:'A skipped shift remembers the missing line',steps:[route,loop('walky takeline walkm well keep walky takeline skip skip skip reels')],
       check:c=>c.f.replay[0].failed[7]==='You have the lifeline.'&&c.f.replay[0].failed[9]==='Carry the lifeline.'},
     {name:'The voices on a muted strip',steps:[voicesAtDawn,loop('hearK wallK hearI sendI ride ride'),'rest','rest','rest',loop('replyI hearK')],

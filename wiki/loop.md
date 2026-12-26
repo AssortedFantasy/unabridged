@@ -29,7 +29,21 @@ On each beat you act first. Then active recordings act from oldest to newest. To
 
 Keep up to four recordings. **Recordings** counts missed beats today. Open it to see which actions failed and who had a missing tool, even after a long wait. At 06:00 you can mute, restore or erase recordings. At day’s end you can erase them to make room. When preparing several jobs, keep an eye on **Also acting now**.
 
+### Big Monday
+
+Visit Little Sunday once and return to the Meridian. **Read the reverse of the Sunday sign** to run trains for all the days you didn’t keep. This railway stays open after accepting Sunday. You can pause a service at the board and resume at the same beat.
+
+Run red from 0 to 8 and white from 8 to 0. Make each call at the end of its exact beat. The trains need a siding to share a stop, even partway through a beat. They can’t exchange places in a single step. A fast train goes two stops for one coal if the second step fits. On ice a moving train goes one further step. Closed platforms only forbid stopping there.
+
+Issue orders one at a time, undo them for free or type a whole timetable. B moves both one step. R and W move only red or only white. S holds both. F runs red fast and white one step, G does the reverse. X runs both fast with help from the right crew. Filing takes three hours. Each first service pays 4 coin and each first extra pays 2. You can replay for missed extras.
+
+At the board copy a recorded or current Sunday into the driver’s strip. It plays once per service. Walking gives a free fast step, a job opens a siding anywhere and waiting opens closed platforms. Copies survive erased recordings. Accepting Sunday supplies that day’s strip if you haven’t made one.
+
+In the other waiting room hire one worker for the footplate. Special beats they provide replace the strip on those beats. Start a fresh run to apply changes. You can lend up to two others to Little Sunday. They intervene after the recordings and before the station events. They keep their orders across restarts until recalled.
+
 ## Connections
+
+A ticket from [The only street](continuum.md) also gets you into Big Monday. Saving the six there unlocks X orders. Running the first Monday service adds a way to borrow thread in the flat country.
 
 A student of [the School of Cases](words.md) can lift water out of the pit and light a stripped lamp. Graduates supply both pulls on a primed brake. Evidence from the station can open a payroll annex for [Tay’s wheel shed](logic.md).
 
@@ -88,3 +102,28 @@ Filing the roll or arresting Venn opens an inquiry. For a reunion, rescue Edie a
 **Talk to Fig** or **Talk to Ivo** and record that day. If either dies on the day you accept, Ro can play their last recorded words at the Meridian. Muted recordings still count. Erasing or discarding the only recording loses the voice.
 
 After listening, you can put the strip on the station wall for anyone to play, or send the only copy to the family. A reply waits at the Meridian 24 hours after you send it. You can decide separately for each voice.
+
+### Dispatches for Big Monday
+
+These orders catch the extra passenger without a crew or a strip. The first service opens four more. Run the roof or submerged platform to reach the ward and the melon. Finish those two and the paper guard to reach the execution order.
+
+| Service | Orders | Sunday intervention or reward |
+| --- | --- | --- |
+| Two halves of a ticket | BBBBBBBB | Meet your double |
+| The long proof | RWWWWBWFFBB | Soak Accounts at 09 |
+| Faster than the roof | BFGBBFB | Roof bell at 11 |
+| The submerged platform | WGBBRFBB | Well bell at 11 |
+| The winter ward | BSBBSBBB | Catch Fig at 13 |
+| The man in the melon | FFBRWGWWB | Protect the lamp at 12 |
+| A paper guard | WBRWWFBBF | Flag white at 16 if Fig lives |
+| The execution of yesterday | SBBBFWSBG | Decide who owns yesterday |
+
+Use both bell ringers together to summon Edie. After accepting Sunday, escort free staff to their new towns to open permanent one-hour lines back to the other waiting room. You lose their help on the footplate. You can cancel in the waiting room before opening the line.
+
+Deliver the guard’s parcel to Vera in the waiting room after **A paper guard**. A spare line saves one collision per service. Go back to the flat country to draw the missing semaphore and open direct rail travel to Big Monday. You can then copy a strip from your drawing.
+
+The last run unlocks fresh timetables for 5 coin or 9 with the extra. Catch all eight original extras for the Guard’s speaking plate. The court decision is permanent.
+
+- Register two citizens for one ink to work a two-hour relief shift for 6 coin and one ink every 24 hours.
+- Share your name for a coat button and bring one branch worker back to the crew without closing the branch.
+- Catch the final extra passenger for the option to retire your double. Keep the helmet and a permanent spare line. Spare lines don’t stack.

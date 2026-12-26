@@ -101,7 +101,7 @@ export function wind(c,add){
       c.log((hit?'The '+answer+' mouths drink the light.':'The sky burns a hole in the street. You squeeze the edges together.')+(!f.saved?' '+chapter[index]:''))
     })
   }
-  if(index&&!w.hard)add('undo','Take back one turn',{hours:0,hint:'Return the patch too. Time stays spent.'},()=>{
+  if(index&&(!w.hard||f.extras.rail))add('undo','Take back one turn',{hours:0,hint:'Return the patch too. Time stays spent.'},()=>{
     const [n,hit]=w.history.pop()
     w.line=fold(w.line,n);if(!hit)w.miss--
     c.log('You turn back the reflection to the previous flash.')

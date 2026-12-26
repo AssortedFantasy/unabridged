@@ -38,9 +38,15 @@ Use **Draw by compass letters** to replace a whole path. N goes up one row, E ri
 | The Monday pocket | EEE SSSSSS WW NNNN WW S WW NNN EEE |
 | A place to live | WWW NNNN EE NN EE SS EE SSSS WWW |
 
-To reach full length get the spare mouth from the lung, splice blue organzine or one rope and one cloth, then borrow yesterday after nine meetings or after accepting a day at Little Sunday. Each adds two spans. You can go back for missed extras except when choosing homes.
+To reach full length get the spare mouth from the lung, splice blue organzine or one rope and one cloth, then borrow yesterday after nine meetings, a first Big Monday service or saving the station at Little Sunday. Each adds two spans. You can go back for missed extras except when choosing homes.
 
 **Fixing O’s homes is permanent.** The street gives a front door charm and tea for full healing every 16 hours. The flat country lets you plant one herb for two sky silk after 18 hours, or three if you caught the rain. The upper air gives headgear with speed and Guile. You can include all three.
+
+### Vera’s missing semaphore
+
+Take the parcel from the Monday pocket to Big Monday at the Meridian. Run the first service and **A paper guard**, then deliver it in the other waiting room. Return to the flat country and draw **NN EEEE SS EE SS WWWW NN WW**. The extra lets you undo safe moves at high noon. A miss still restarts that crossing immediately.
+
+This opens a train between Big Monday and the flat country. The first twelve steps of this drawing make a driver’s strip. North gives a free fast step, east opens a siding, west lifts a platform closure and south leaves a blank. Redraw whenever you like. Copy the new strip at the Big Monday board.
 
 ### Bottled histories
 
