@@ -1,6 +1,7 @@
 // Public crossover tapes are short words over RBYPGO. f.ribbon is copied
 // only when printing, so changes to either machine leave the other alone.
 import {testsAtTree,drive,gear,stock,sprig,display,toolLabel,tools,fruit,crops,sum,moveName} from './drive.mjs'
+import {program} from './guest.mjs'
 import {tones} from './press.mjs'
 import {flight} from './flight.mjs'
 import {garden,sketch} from './board.mjs'
@@ -8,10 +9,10 @@ export const fruitItems=Object.fromEntries(fruit.map((v,i)=>['clockworksFruit'+i
   name:['Tallow pear','Ivory quince','Aged medlar','Brown sugar cherry','Well fig','Scare plum'][i],tags:'food fruit '+v,
   desc:'From the six trees behind the watchmaker’s house. '+['A little translucent at the tip.','Coppery, bitter and wonderfully fragrant.','Ready when the skin looks ruined.','A pit as small as a button.','The inside is a great pink ear.','A rattle of stones in a purple skin.'][i],value:2
 }]))
-const fresh=()=>({b:stock(),d:gear(),panel:'hub',slots:[null,null,null],basket:[0,0,0,0,0,0],silver:0,best:0,won:[],job:-1})
+const fresh=()=>({b:stock(),d:gear(),panel:'hub',slots:[null,null,null],basket:[0,0,0,0,0,0],silver:0,won:[],job:-1})
 export const vine='clockworksRound'
 const bindings=d=>[...tones].map(k=>k+' '+toolLabel(d.keys[k])).join(' · ')
-const rewind=p=>{p.b.tooth=0;p.b.echo=0;p.panel='hub'}
+const rewind=p=>{p.b.lit=false;p.b.tooth=0;p.b.echo=0;p.panel='hub'}
 const frame=(kind,trees,mouse)=>()=>{
   const b=stock()
   b.trees=trees.map(([v,s],i)=>({...sprig(v,s),m:mouse?.[i]||0}))
@@ -26,7 +27,7 @@ export const trials=[
     win:'What you took for the stump of a climbing rose opens an eye. The eye is missing a little gold ring through the lid. There is a new gold ring on Suse’s finger.'},
   {name:'Nine skins',make:frame('',[[2,2],[3,0],[2,2],[3,0],[2,2],[3,0]]),n:2,pass:b=>b.picked[2]>=12&&b.picked[3]>=3&&!b.fell,
     goal:'Pick 12 medlars and 3 cherries by watch 2. Keep all trees.',
-    tip:'On G turn and step right all the way round. On O pick and step right for the next six. Or turn in place and pick right on alternate teeth.',
+    tip:'Copy PG at Suse’s windowsill. Turn in place and pick right on alternate teeth.',
     open:'There is an old charm for children born in winter. Suse learned it from the woman who came to deliver her small brother. A medlar wrapped in a cherry skin. A winter hidden inside a summer.',
     win:'“Hold this to his lips.” The stone swallows the winter fruit. Suse’s brother, busy with a cartwheel, looks over his shoulder at you. “I don’t remember him. I remember the noise of him coming back.”'},
   {name:'The red rat',make:frame('plague',[[0,2],[0,2],[0,2],[0,2],[0,2],[0,2]],[2,2,2,2,2,2]),n:2,swarm:[1,2],pass:b=>b.stone>=14&&!b.fell,
@@ -37,7 +38,7 @@ export const trials=[
   {name:'Bare branches',make:frame('',[[5,1],[2,1],[5,1],[2,1],[5,1],[2,1]]),n:3,
     pass:b=>b.years>=6&&sum(b.picked)===0&&!b.fell&&b.trees.every(t=>!t.m),
     goal:'Pass six New Years, pick nothing and leave no mice or stumps by watch 3.',
-    tip:'Turn right around the ring until plums drop, then until medlars drop. Try calling the bird after a double turn. Plums clear mice from their neighbours when they fall.',
+    tip:'Turn right around the ring until plums drop, then until medlars drop. Try calling the bird after a double turn and a single turn. Plums clear mice from their neighbours when they fall.',
     open:'The little door opens into the study of a rat. Hooks for a hat. Meat hung by a thread. A copy of the lease on the house, signed by Ransom. In the grate is a coal as big as the grate itself.',
     win:'The rat comes out to inspect his inheritance and becomes, in the absence of anything to eat, quite approachable. He points a quill at Suse. “The ring, miss. If you please.”'},
   {name:'The last rent day',make:frame('',[[4,1],[4,1],[4,1],[4,1],[4,1],[4,1]]),n:3,
@@ -61,7 +62,7 @@ export function roundView(c){
   const {b,d,panel}=p,j=limits(p),r=preview(p)
   if(p.auto)return 'Under power · '+p.auto+' watches remaining. The machine runs while you travel.\n'+display(b)+'\n\nPanniers · '+goods(p)+'\nStone feathers · '+p.silver
   const head=(j?j.name+' · '+j.goal:'Home trees · watch '+b.day+' · '+b.years+' New Years · '+p.silver+' stone feathers')+'\n'
-  const directions=d.tape+' · next tooth '+(b.tooth+1)+'\n'+bindings(d)+(d.aux?'\nOn '+testsAtTree[d.test][0]+' · '+d.aux+' · reply '+((b.echo||0)+1):'')
+  const directions=d.guest?'Seventh guest · lamp '+(b.lit?'on':'off')+'\n'+program(d.guest):d.tape+' · next tooth '+(b.tooth+1)+'\n'+bindings(d)+(d.aux?'\nOn '+testsAtTree[d.test][0]+' · '+d.aux+' · reply '+((b.echo||0)+1):'')
   if(panel==='look')return head+directions+'\n\n'+r.trace.join('\n')+'\n\n'+display(r.b)+'\n'+outcome(p,r)
   if(panel==='rules')return 'The hand works on the marked tree and then moves. Right from 6 is 1. A colour strip repeats until you stop running it. Six teeth make a watch. Travel elsewhere between watches.\n\nTurn advances spring to summer, autumn, winter and back to spring. Each tree keeps its own season. Most set fruit in autumn. Stake once before setting for two extra. Pick first or a turn drops all fruit, drawing one mouse per two fruit rounded up.\n\nAt dusk mice at a laden tree eat one fruit and multiply by one. Quince clears its own mice. Three or more mice fell the tree and send one mouse next door each way. Hoe a stump or replant it by hand. Call the bird for a feather per mouse.\n\n'+fruit.map((v,i)=>v+' · '+crops[i]).join('\n')
   if(panel==='aux')return directions+'\nOn a match, work the next answer from the Lower Bell instead. Only a match advances the reply. The main strip turns every beat. Selecting a test copies the latest punch and restarts both strips.'
@@ -136,7 +137,7 @@ export function roundActions(c,add){
     if(!j){
       for(const n of [1,3,6])act('wind'+n,'Run '+n+(n===1?' watch':' watches'),()=>result(c,p,n),outcome(p,drive(b,d,n))+' · '+6*n+' teeth','',n)
       const next=drive(b,d,12)
-      act('auto','Leave it running for 12 watches',()=>{p.auto=12;c.log('Mina shows you the little needle that measures the descent of the weight. One watch each hour.')},outcome(p,next)+' · '+(next.b.fell-b.fell)+' trees lost. Panniers hold 50 per variety, quills 99.','',1,'Fit the hand',{oil:1})
+      act('auto','Leave it running for 12 watches',()=>{p.auto=12;c.log('Suse shows you the little needle that measures the descent of the weight. One watch each hour.')},outcome(p,next)+' · '+(next.b.fell-b.fell)+' trees lost. Panniers hold 50 per variety, quills 99.','',1,'Fit the hand',{oil:1})
       page('plant','Replant a tree','Replace any tree with a new spring graft.')
       page('store','Use fruit and feathers',goods(p))
     }else{
@@ -148,8 +149,8 @@ export function roundActions(c,add){
     page('rules','Read the husbandry book')
     page('cases','Investigate the rat in the tin collar',f.cleared.includes(6)?'Reconstruct the old lease on these trees.':'Finish the stair under the hive first.','Rent book')
     page('tape','Mount a colour strip','Read a design from the apiary, a foundry echo or a spare strip.','Fit the hand')
-    page('bind','Change a colour’s tool','Choose the work and then the distance to move.','Fit the hand')
-    if(c.state.flags.logic?.echoTape||d.aux)page('aux','Fit a second pawl','Let a reply from the Lower Bell interrupt the strip.','Fit the hand')
+    if(!d.guest)page('bind','Change a colour’s tool','Choose the work and then the distance to move.','Fit the hand')
+    if(!d.guest&&(c.state.flags.logic?.echoTape||d.aux))page('aux','Fit a second pawl','Let a reply from the Lower Bell interrupt the strip.','Fit the hand')
     page('slots','Keep or recall settings','Includes the strip and all six tools.','Fit the hand')
     if(home(p)){
       act('rewind','Return the hand to tree 1',()=>{b.q=0;rewind(p);c.log('The arm rattles back on its chain.')},'Start at the first tooth. Trees remain as they are.')
@@ -168,7 +169,10 @@ export function roundActions(c,add){
     d.keys[p.channel]=p.tool+dist;p.panel='bind';c.log(p.channel+' · '+toolLabel(d.keys[p.channel])+'.')
   })
   if(panel==='tape'){
-    const take=(id,label,str,hint)=>act('take'+id,label+' · '+str,()=>{d.tape=str;rewind(p);c.log('Tooth one is back under the little hammer. The hand stays put.')},hint)
+    const take=(id,label,str,hint)=>act('take'+id,label+' · '+str,()=>{delete d.guest;d.tape=str;rewind(p);c.log('Tooth one is back under the little hammer. The hand stays put.')},hint)
+    if(f.hen?.lessons?.length)act('guest','Set the seventh guest to work',()=>{
+      d.guest=f.hen.lessons.slice();rewind(p);c.log('The hand climbs into the cuff and bends each finger in turn. Mount a colour strip to release it.')
+    },'Use the rules taught at dinner instead of the strips. The lamp starts dark.')
     take('old','Old harvest','GGO','Starter settings turn twice and pick right.')
     take('plain','Uncut','G','Repeat green alone.')
     if(f.ribbon)take('mine','Apiary',f.ribbon,'The copy in your pocket.')
@@ -184,9 +188,9 @@ export function roundActions(c,add){
     })
   }
   if(panel==='slots')for(let i=0;i<3;i++){
-    const copy=d=>({...d,keys:{...d.keys}})
+    const copy=d=>({...d,keys:{...d.keys},...(d.guest?{guest:d.guest.slice()}:{})})
     act('file'+i,'Copy to drawer '+(i+1),()=>{p.slots[i]=copy(d);c.log('Strip and teeth put away together.')},p.slots[i]?'Replaces '+p.slots[i].tape+'.':'')
-    if(p.slots[i])act('load'+i,'Use drawer '+(i+1)+' · '+p.slots[i].tape,()=>{p.d=copy(p.slots[i]);rewind(p);c.log('The drum settles into the old grooves.')},bindings(p.slots[i]))
+    if(p.slots[i])act('load'+i,'Use drawer '+(i+1)+' · '+p.slots[i].tape,()=>{p.d=copy(p.slots[i]);rewind(p);c.log('The drum settles into the old grooves.')},p.slots[i].guest?program(p.slots[i].guest):bindings(p.slots[i]))
   }
   if(panel==='plant')for(let i=0;i<6;i++)act('tree'+i,(i+1)+' · '+fruit[b.trees[i].v],()=>{p.tree=i;p.panel='variety';c.log('Suse brings out the grafting knife.')})
   if(panel==='variety')for(let i=0;i<fruit.length;i++)act('kind'+i,'Plant '+fruit[i],()=>{
@@ -218,4 +222,3 @@ export function roundTick(c,from,to){
   result(c,p,n,true)
   if(!p.auto&&c.at===vine)c.log('The weight touches bottom. Panniers · '+goods(p)+'.')
 }
-

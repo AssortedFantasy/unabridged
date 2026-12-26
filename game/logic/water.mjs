@@ -57,5 +57,3 @@ export const groups=[
   {name:'Two sides of the lake',ids:[9,10,11,12],best:3,text:'Four readers have been selling each other the same railway ticket under four different names. All they need in order to board is a body.'},
   {name:'The last of the line',ids:[13,14,15,16],best:3,text:'You find these four in a display case of commercial instruments at the House of Shares. Admission sixpence. Permission to leave, by arrangement.'}
 ]
-
-

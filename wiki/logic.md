@@ -123,4 +123,6 @@ Try R, Y, OR, YGR and GRP respectively in the five fittings. Matching every par 
 | Two fathers | PYPPPGPGYPYPG |
 | Leave the lamp on | OYYBYGPPPPGYYYYG |
 
+In the Yearwood finish the dinners under the hive to teach the seventh guest an ordinary reed strip. In any dive choose **Try a reed strip** to test these lessons as a flagman or copy them onto strip A for work elsewhere. The [apiary guide](clockworks.md) gives a set that clears the first dive.
+
 Wool can learn the first three from these examples. Finish the last dive to bring Dorr home and earn a brass lung with vigor 5 and sail 2.

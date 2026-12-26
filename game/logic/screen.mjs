@@ -16,7 +16,7 @@ export function proof(id,tape){
 }
 const codes=(ids,tape)=>ids.map(id=>proof(id,tape))
 export const complete=(ids,tape)=>new Set(codes(ids,tape)).size===ids.length
-export const interested=(p,i)=>groups[i].ids.map(id=>hands[id][0]).join(' · ')
+export const interested=i=>groups[i].ids.map(id=>hands[id][0]).join(' · ')
 export function drawLots(c,p,i){
   p.page='lineup';p.i=i;p.order=[];p.test=''
   const deck=groups[i].ids.slice()
@@ -61,4 +61,3 @@ export function lineupButtons(c,p,act){
   const strip=c.state.flags.clockworks?.ribbon
   if(strip)act('colour','Send the apiary strip · '+strip.slice(0,12),()=>show(strip.slice(0,12)),'Try the first twelve marks in a fresh test.')
 }
-

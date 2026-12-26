@@ -14,4 +14,3 @@ export default [
   {name:'Dorr at the kitchen table',steps:home,check:c=>c.done('logic:light')&&c.done('logic:auditor')&&c.has('logicLung')&&c.has('logicGlass')},
   {name:'share a punched reply',steps:[start,screen('R'),play('next'),signal('PPPGYYY'),play('undo','sendY','sendG','punch','land','shelf','map0','write','echo','land')],check:c=>c.f.echoTape==='PPPGYYYG'&&c.f.pool.wins[0].tape.length===8}
 ]
-

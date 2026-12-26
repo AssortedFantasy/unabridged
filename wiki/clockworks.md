@@ -27,6 +27,10 @@ Each tree has its own season. **Turn** advances from spring to summer, autumn, w
 
 For one lamp oil run 12 watches while away, including the first hour of winding. Only booked watches change trees. Panniers hold 50 of each variety and 99 feathers. Pack four of a kind for a choice fruit, cook the first four for six health, sell three of each for 14 coin or grind six feathers into a gem.
 
+## Under the hive
+
+After attending to the stair, go under the hive at the apiary. Rehearse in the mirror. Exposed ends are at the left. Pull two matching ends together or lift one into the thimble to expose the next. If stuck, undo or start again. A gem buys a second holder. A fitting-room lens from the Lower Bell also gives you a second holder for free.
+
 ## Connections
 
 A pocket dial from [the Short Line](logic.md) lets you fit the third bee for free. Craft 3 also saves the ore. Bring the pollen cakes to the dyehouse at [Draper’s Yard](cloth.md). Violet extracts as purple, orange as brick.
@@ -62,3 +66,34 @@ After saving Mina, investigate the rat in the tin collar. Each rehearsal borrows
 - Bare branches uses P Double stay, G Turn stay, O Call right.
 - The last rent day uses P Stake stay, G Turn stay, O Pick right.
 
+
+### The pins
+
+Begin with no extra holder. Each pair here means pull those two ends together.
+
+1. Lift brow to thimble. Pull brow and thimble.
+2. Lift brow to thimble. Pull brow and beak, brow and ear, beak and ear, brow and ear, ear and thimble.
+3. Pull cheek and ear twice, then beak and cheek.
+4. Lift cheek to thimble. Pull cheek and thimble.
+5. Lift beak to thimble. Pull beak and cheek, then beak and thimble.
+
+Remove the real pins to earn an upholstery needle with focus 3.
+
+### At dinner
+
+Listen to opposite pairs to gather place cards. Two guests exchange seats when you choose them in turn. Play the dinners in this order, reading from seat 1.
+
+- Clee, Nim, Bas, Viola, Martha, porter.
+- Martha, Nim, porter, Clee, Bas, Viola.
+- Bas, Clee, Martha, Viola, porter, Nim.
+- Clee, Viola, Nim, Bas, Martha, porter.
+
+After the walkout, invite the seventh guest to work. The person at 1 supplies a condition, the person at 4 an action. Teach up to eight rules. Only the first match runs. A rule can also set the hand’s private lamp. The hand waits if nothing matches. Mount a copy at the Six Trees in place of the colour strip, or try the same rules as a flagman in the Lower Bell. Keep listening at dinner to hear all fifteen pairs and receive the ear of the house.
+
+For an automatic harvest teach these lessons last in order, with no lamp changes.
+
+- Clee opposite Bas picks ripe fruit.
+- Nim opposite Martha calls the bird on pests or stumps.
+- The porter opposite Clee turns twice in place.
+
+These same lessons can rescue the first passenger in the Lower Bell. Recopy after changing the rules.

@@ -121,4 +121,3 @@ export function run(g,ids,tape,strip=null){
   }else for(const k of tape)beat(s,g,k)
   return s
 }
-

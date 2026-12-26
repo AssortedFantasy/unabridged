@@ -1,7 +1,7 @@
 // The lower bell, reached through lgHouse. logic:seventeen restores all
 // volunteers, :light brings up the lost kitchen. f.echoTape is the last
 // punched dialogue, optional in the clockworks picking hand.
-import {flags,hands,verbs,spot,run,watch} from './divers.mjs'
+import {flags,hands,verbs,spot,run} from './divers.mjs'
 import {groups,wrecks} from './water.mjs'
 import {drawLots,interested,lineup,lineupButtons} from './screen.mjs'
 import {school} from './poolSchool.mjs'
@@ -9,7 +9,7 @@ import {listing} from './wheel.mjs'
 import {begin,names,recordStrip} from './editor.mjs'
 const manual='Read columns A–G from left to right and rows 1–5 from the surface down. A hook lifts one passenger (*) or lands them anywhere on row 1. All suits see the same signal. Each translates it before moving. They can share water. The first listed takes a passenger if two hook together.\n\nRock # blocks movement. A bell toggles every gate | after movement, once even if two ring. A current pushes one cell after any action. End a beat on ! or a shut gate and the safety line snaps. A sweep crushes anyone left in its row on that beat. You can always undo.\n\nR right · B left · Y up · P down · G hook · O bell. W holds still. The map shows permanent features. Read the suit positions and passengers below it.'
 const program='Strip A sends flags. It watches only the first diver. Step + and − send Right and Left. Leap + and − send Up and Down every beat without a spring. Collect, Deliver and Fit send Hook. Ring sends Bell. Other commands hold.\n\nStop numbers are columns 1–7. The dock is the whole top row. Can collect, can deliver and carrying work as usual. Can fit means either hook would work here. Unsafe ± sees walls and spikes. Call means up is blocked or spiked, Stop means down is. Blue mark means on a gate. The lamp, shutter, error, bell and beat tests work as on rails. The diver still interprets your signal.'
-const blank=()=>({page:'hall',read:[],wins:{},i:0,test:'',order:[],job:0,sig:'',ids:[],pageNo:0,ghost:false,stories:[],self:{}})
+const blank=()=>({page:'hall',read:[],wins:{},i:0,test:'',order:[],job:0,sig:'',ids:[],pageNo:0,ghost:false,self:{}})
 const crew=p=>p.ids.map(i=>hands[i][0]).join(' / ')
 const nextGroup=p=>groups.findIndex((g,i)=>!p.read[i])
 const open=(p,i)=>!i||p.wins[i*2-1]
@@ -54,7 +54,7 @@ export function lakeView(c){
     'Lift at '+(s.left.map(spot).join(', ')||'no more stops')+' · ashore '+s.saved+'/'+g.bells.length+' · gates '+(s.open?'open':'shut'),
     map(g),p.aid&&'Second suit follows '+p.aid+' on repeat.',danger&&'Sweep · '+danger,
     s.boats.map(b=>hands[b.id][0]+' '+spot(b.p)+(b.load?' carrying':'')+' · '+hands[b.id][1]).join('\n'),
-    (p.teaching?'Wool':p.ghost?'On '+names[f.a]:'Flags')+' · '+(s.tape||'none')+'\n'+(s.trace.slice(-2).join('\n')||'Hook a passenger, climb to row 1 and hook again.'),
+    (p.teaching?'Learned strip':p.ghost?'On '+names[f.a]:'Flags')+' · '+(s.tape||'none')+'\n'+(s.trace.slice(-2).join('\n')||'Hook a passenger, climb to row 1 and hook again.'),
     p.page==='write'?'Enter R right, B left, Y up, P down, G hook, O bell or W hold. The new flags replace the whole run.':''
   ].filter(Boolean).join('\n')
 }
@@ -101,8 +101,8 @@ export function poolActions(c,add){
   if(p.page==='names'||p.page==='roster'){
     hall()
     for(const [i,g] of groups.entries())if(open(p,i)){
-      act('repeat'+i,g.name+' · '+(p.read[i]||'–')+' / par '+g.best,()=>drawLots(c,p,i),interested(p,i))
-      if(p.read[i])act('stories'+i,'Meet '+interested(p,i),()=>{p.page='roster';p.pageNo=i;c.log('The hands make room on the plank.')},'','',0,'Volunteers')
+      act('repeat'+i,g.name+' · '+(p.read[i]||'–')+' / par '+g.best,()=>drawLots(c,p,i),interested(i))
+      if(p.read[i])act('stories'+i,'Meet '+interested(i),()=>{p.page='roster';p.pageNo=i;c.log('The hands make room on the plank.')},'','',0,'Volunteers')
     }
     return
   }
@@ -166,6 +166,15 @@ export function poolActions(c,add){
   }
   if(p.page==='strip'){
     act('auto','Run strip A · '+names[f.a],()=>{p.ghost=true;p.teaching=null;p.page='dive';c.log('Tay leaves the machine in charge of the flags.')},'Replace your current run with the strip’s directions.')
+    const lessons=c.state.flags.clockworks?.hen?.lessons
+    if(lessons?.length){
+      act('guest','Ask the seventh guest to signal',()=>{
+        p.ghost=false;p.teaching=lessons.slice();p.page='dive';c.log('The hand takes its place between the flags. The lamp goes dark.')
+      },listing(lessons))
+      act('copyguest','Copy the seventh guest to '+names[f.a],()=>{
+        recordStrip(f,f.a,lessons);p.teaching=null;p.ghost=true;c.log('Your table lessons are ready for any Short Line reader.')
+      },'Replace strip A. Undo in the editor. '+listing(lessons))
+    }
     act('edit','Edit strip A',()=>{begin(f,'a');c.log('These are the same strips as at the Wheel Shed.')})
   }
   if(p.page==='crew'){
@@ -174,6 +183,3 @@ export function poolActions(c,add){
     },hands[id][1],p.ids.includes(id)?'Already aboard':'',0,groups[i].name)
   }
 }
-
-
-

@@ -1,6 +1,6 @@
 // Letters index pigment trays, not inventory. Only packed cakes leave.
 // Printed dyes are compatible with the Draper's Yard ingredient tags.
-import {colors,flight,gardens,blank} from './flight.mjs'
+import {colors,flight} from './flight.mjs'
 import {garden,sketch} from './board.mjs'
 export const tones='RBYPGO'
 export const names={R:'red',B:'blue',Y:'yellow',P:'purple',G:'green',O:'rust'}

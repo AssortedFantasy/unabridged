@@ -2,6 +2,8 @@
 // lgRing. Stable goods lgHeart, lgReed, lgDial. Marks logic:apprentice,
 // logic:champion, logic:works, logic:master, logic:hands, logic:charter,
 // logic:citizen, logic:designer; individual services in logic/works.mjs.
+// logicBath (pool.mjs) adds the Lower Bell, :seventeen and :light. Punch
+// f.echoTape for the Six Trees. See divers.mjs for the shared flag alphabet.
 // Paid lines and posts advance away from home in logic/story.mjs. Cleared
 // services can install a permanent runner at inn, green, market, mine, clock.
 // Optional encounters at wdSchool and clock use words:student, loop:witness.
@@ -252,4 +254,3 @@ export default {
     return notes.join(' ')||undefined
   }
 }
-

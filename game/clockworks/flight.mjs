@@ -111,8 +111,3 @@ export const blank=g=>{
   for(const t of g.map.split(' ').filter(Boolean))a[at(t)]=t[2]
   return a.join('')
 }
-
-
-
-
-

@@ -12,7 +12,23 @@ const trial=i=>r('cases','case'+i)
 const revive=[first,play(1,'E2T E4T A4T A2E'),play(2,'E1W E5W'),play(4),play(5,'E1S E4E'),play(6,'C2N C1E C4S C5E')]
 const orchard=['go:clockworksRound',r('join')]
 const pool=steps=>steps.split(' ').map(s=>'logic:pool'+s)
+const pins='0 04 0 01 03 13 03 34 23 23 12 2 24 1 12 14'.split(' ').map(v=>move(v.length===1?'hold'+v+'4':'pin'+v))
+const dine=id=>move('dine'+id)
+function seat(a,b){
+  const l=[...a],steps=[]
+  for(const [i,code] of [...b].entries())if(l[i]!==code){
+    const j=l.indexOf(code)
+    ;[l[i],l[j]]=[l[j],l[i]]
+    steps.push(dine('seat'+(i+1)),dine('seat'+(j+1)))
+  }
+  return [...steps,dine('play')]
+}
 export const tests=[
+  {name:'dinner in the great eye',steps:[revive,move('below'),move('mirror'),pins,move('unpin'),dine('start'),dine('hear1'),dine('back'),
+    seat('251430','012345'),seat('012345','415023'),seat('415023','204351'),seat('204351','031245'),
+    ...['teach','bottom','leave','seat1','seat3','seat4','seat5','teach','bottom','leave','seat1','seat6','seat4','seat3','teach','bottom','leave'].map(dine),
+    move('climb'),orchard,r('tape','guest','wind3'),'go:clockworksYard','go:orchard','go:vine','go:free','go:spire','go:brass','go:lgYard','logic:join','go:lgHouse','go:logicBath',pool('start screen cueR admit next strip guest land')],
+    check:c=>c.done('clockworks:supper')&&c.has('clockworksSeat')&&c.done('clockworks:picker')&&c.done('logic:lung')},
   {name:'a second pawl',steps:[first,move('ribbon'),'go:orchard','go:vine','go:free','go:spire','go:brass','go:lgYard','logic:join','go:lgHouse','go:logicBath',
     pool('start screen cueR admit next sendO punch write bee zero sendP sendP sendP sendG sendY sendY sendY sendG land next split sendB'),
     'go:lgHouse','go:lgYard','go:brass','go:spire','go:free','go:vine','go:orchard','go:clockworksYard',orchard,
@@ -35,9 +51,3 @@ export const tests=[
   {name:'all the liveries',steps:[glass,order(0,stamps[0]),
     move('gates'),move('gate1'),move('done'),...stamps.slice(1).map((s,i)=>order(i+1,s)),order(4,'A3R B3R C3B D3. E3. A1R C1Y'),order(5,'A3R B3B C3Y A1R B1Y C1R')],check:c=>c.done('clockworks:master')},
 ]
-
-
-
-
-
-

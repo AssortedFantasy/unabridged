@@ -1,5 +1,6 @@
 // The Six Trees. Six teeth per watch. Copy only the exposed state (small flat
 // tree records and scalar fields) so a forecast and a live run use the same rules.
+import {decideHand} from './guest.mjs'
 export const fruit=['pear','quince','medlar','cherry','fig','plum']
 export const crops=[
   'Two fruit in autumn. One more for each different neighbouring variety in summer.',
@@ -105,6 +106,11 @@ export function drive(before,design,watches=1,rules={}){
   const trace=[],totals=[]
   for(let w=0;w<watches;w++){
     for(let i=0;i<6;i++){
+      if(design.guest){
+        const {code,why}=decideHand(b,design.guest)
+        trace.push((b.q+1)+' · '+why+' '+tools[code[0]][0]+' '+hit(b,code))
+        continue
+      }
       const aux=design.aux&&testsAtTree[design.test][1](b.trees[b.q])
       const k=aux?design.aux[b.echo||0]:design.tape[b.tooth],cmd=design.keys[k],where=b.q+1
       if(aux)b.echo=((b.echo||0)+1)%design.aux.length
@@ -122,4 +128,3 @@ export const toolLabel=cmd=>tools[cmd[0]][0]+' '+moveName[cmd.slice(1)]
 export function display(b){
   return b.trees.map((t,i)=>(i===b.q?'→ ':'')+(i+1)+' '+fruit[t.v]+' · '+(seasons[t.s]||'stump')+(t.f?' · '+t.f+' ripe':'')+(t.m?' · '+t.m+' mice':'')+(t.p?' · tied':'')).join('\n')
 }
-
