@@ -1,4 +1,4 @@
-import {contacts,fold,show,name,pairName} from './faces.mjs'
+import {contacts,show,name} from './faces.mjs'
 
 // Every fully closed street up to rotation and reflection. Read B, G, R
 // alphabetically within each colour, then take the first pair’s last digit.
@@ -9,7 +9,7 @@ const cities={
     'Gill tattoos the missing three feet on him. Even after his death those three feet are considered holy ground.',
     'The first map has a blank. A school of explorers springs up to fill it.'],
   234:[[1,2,3,-6,-5,-4],'The double bakery','bread','ink',
-    'Two bakers awake at the appointed hour. Each intends to bakе the other baker. You have until the ovens are hot.',
+    'Two bakers awake at the appointed hour. Each intends to bake the other baker. You have until the ovens are hot.',
     'Between them a starter rises. It is eight hundred years old when it learns to say no.',
     'They start at opposite ends. A day later each has eaten exactly half the other. They are very much in love.'],
   256:[[1,2,-5,-4,-3,6],'Hush','cloth','salt',

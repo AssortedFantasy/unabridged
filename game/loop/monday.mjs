@@ -1,6 +1,7 @@
 import {services,open} from './services.mjs'
 import {orders,call,dispatch,running,codeFor} from './rail.mjs'
 import {branch,staff,personnel,staffScene} from './staff.mjs'
+import {dinnerScene,reserve,dinner,direct} from './dining.mjs'
 
 export const mondayPlaces={
   loopBoard:{name:'Big Monday',links:[],desc:'The board says LITTLE SUNDAY when read from the other platform. On this side, all the people from the days you didn’t keep are waiting for the next train.'},
@@ -8,6 +9,7 @@ export const mondayPlaces={
   loopHall:{name:'The other waiting room',links:['loopBoard'],desc:'Six rows of empty chairs and a round hole in the wall where a clock would ordinarily go. In the last row a person wearing your coat has fallen asleep.'}
 }
 export const mondayItems={
+  loopCloth:{name:'Tablecloth of the missing guests',slot:'back',tags:'textile linen',traits:{heart:2,warmth:2},desc:'Six place settings, each with a tiny embroidered guest.'},
   loopHat:{name:'Off-duty helmet',slot:'head',tags:'brass metal uniform',traits:{guard:2,speed:1},desc:'The folded minute sits under the brim like a small dry leaf.'},
   loopPlate:{name:'Guard’s speaking plate',slot:'offhand',tags:'brass metal tool',traits:{speech:2,focus:2},desc:'When you call down the tube the person at the other end can do your voice exactly.'},
   loopButton:{name:'Two-sided coat button',slot:'charm',tags:'brass uniform',traits:{guile:2,luck:2},desc:'An excellent alibi. Your coat was elsewhere at the time.'}
@@ -73,6 +75,8 @@ function accept(c,run,q){
     const fee=q.star?9:5;m.week++;m.daily=null
     c.give('coin',fee);c.xp('craft')
     c.log(run.job.end+' Pay for the shift — '+fee+' coin.')
+    if(q.star)dinner(c,m)
+    else if(f.bistro.guests.length===2)c.log('The dining car passes empty. Your reservation stands for the next timetable.')
     return
   }
   if(first){
@@ -166,21 +170,21 @@ function relief(c,add){
     m.wait=c.hour+24;c.give('coin',6);c.give('ink')
     c.log('You work opposite sides of the counter. At the end of the shift you swap over to make quite sure the books balance. Six coin and a little ink.')
   })
-  if(m.verdict==='night'&&!m.changed&&m.lines.length)for(const k of m.lines)add('relieve'+k,'Relieve '+staff[k].name,{group:'One night shift',hint:'Keep the branch open and bring them back to the crew. Once only.'},()=>{
-    m.changed=k;c.log(m.name+' takes the midnight train. '+staff[k].name+' will be free for the footplate tomorrow morning.')
+  if(m.verdict==='night'&&!m.changed&&m.lines.length)for(const k of m.lines)add('relieve'+k,'Relieve '+staff[k].name,{group:'One night shift',hint:'Keep the branch open and bring them back to the crew. Once only. No new supper invitations for them.',disabled:f.bistro.guests.includes(k)?'They have a dinner reservation.':''},()=>{
+    m.changed=k;c.log(m.name+' takes the midnight train. '+staff[k].name+' can return to the footplate.')
   })
 }
 export function mondayScene(c){
   const f=c.f,m=f.monday
   if(!m)return
   if(c.at==='loopCab'&&f.rail)return running(f.rail)
-  if(c.at==='loopHall')return staffScene(c)+'\n\n'+(m.runs.last&&!m.verdict?'An order for one execution. Two names. Decide whose day this was.':m.runs.first?'The clerk has filed your double under '+m.name+'.':'Run the first service for the clerk.')
+  if(c.at==='loopHall')return staffScene(c)+'\n\n'+(m.runs.last&&!m.verdict?'An order for one execution. Two names. Decide whose day this was.':m.runs.first?'The clerk has filed your double under '+m.name+'.':'Run the first service for the clerk.')+' '+dinnerScene(c,m)
   if(c.at!=='loopBoard')return
   if(m.pane==='strip')return 'A copied Sunday plays once per service. Walking gives a free fast step (F), a job opens a siding at any stop (P), a wait lifts a platform closure (H). The footplate worker replaces these on their own beats. Copy a strip before accepting Sunday or keep the day you accepted.\n\n'+
     (m.print?'Printed — '+m.print+(m.use?' active.':' off.'):'No strip. You can dispatch without one.')
   return total(m)+'/8 services · '+extras(m)+' extra passengers · '+m.week+' odd shifts. '+
     (!m.runs.first?'Run the first trains to meet your double.':!m.runs.fig&&!m.runs.ivo?'Bring back the runner or the fitter to reach the ward.':!m.runs.last?'The ward, the melon and the paper guard lead to the last strip.':'Odd hours available. Visit the other waiting room.')+
-    (m.cab?' Footplate — '+staff[m.cab].name+'.':'')+(m.parcel||m.parole?' A spare line catches the first collision.':'')
+    (m.cab?' Footplate — '+staff[m.cab].name+'.':'')+(m.parcel||m.parole?' A spare line catches the first collision.':'')+(f.bistro.guests.length===2?' '+dinnerScene(c,m):'')
 }
 export function monday(c,add){
   const f=c.f,m=f.monday
@@ -206,6 +210,10 @@ export function monday(c,add){
       c.move('clock');c.log('The front of the sign faces you again.')
     })
   }
-  if(c.at==='loopHall'){identity(c,add);relief(c,add);personnel(c,add)}
+  if(c.at==='loopHall'){
+    reserve(c,add,m)
+    if(!f.bistro.dining){identity(c,add);relief(c,add);personnel(c,add)}
+  }
   if(m.lines.length||m.passenger)branch(c,add)
+  if(f.bistro.direct.length)direct(c,add,m)
 }

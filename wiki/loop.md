@@ -127,3 +127,9 @@ The last run unlocks fresh timetables for 5 coin or 9 with the extra. Catch all 
 - Register two citizens for one ink to work a two-hour relief shift for 6 coin and one ink every 24 hours.
 - Share your name for a coat button and bring one branch worker back to the crew without closing the branch.
 - Catch the final extra passenger for the option to retire your double. Keep the helmet and a permanent spare line. Spare lines don’t stack.
+
+### The dining car
+
+With the last service filed and two workers on branches, reserve a table in the other waiting room. Invite two residents and make the extra call on an odd-hours run. They have supper together and open an instant connection between their towns. Each town can have only one direct connection, so this replaces any earlier dining links at either end. Ordinary one-hour trains to the waiting room keep running.
+
+Miss the call and the reservation carries over. Cancel it between services. A worker brought back to the crew by your double keeps any existing link but can’t take new invitations. There are fifteen different suppers. Three distinct pairs earn the Tablecloth of the missing guests, with Heart and warmth.

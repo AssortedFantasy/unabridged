@@ -24,4 +24,3 @@ export const pairName=k=>names[k[1]]+' & '+names[k[2]]
 export const curls=(side=1)=>[1,2,3,4,5,6].map(n=>side*n)
 export const label=(L,n)=>!n?'Hold still':'Curl '+Math.abs(n)+' through '+name(L.at(n>0?n-1:n))
 export const left=n=>n>0?'left':'right'
-export const mates=(L,k)=>contacts(L).includes(k)

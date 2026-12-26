@@ -557,7 +557,7 @@ function controls(c,add){
   })
   menu('exit','Pause and leave for the Meridian',()=>{
     c.move('clock'); c.log('You look through the hole in your palm from the other side. The station waits.')
-  },'Your exact place in this day is saved.')
+  },'Your exact place in this day is saved. Read the back of the sign at the Meridian to visit Big Monday.')
 }
 
 function voices(c,add){
@@ -625,7 +625,7 @@ export default {
     lpPunch:{name:'Little Sunday ticket punch',slot:'tool',tags:'metal tool brass',traits:{speed:1,focus:1},value:15,desc:'Step between the Meridian and Saint Orra’s Keep.'},
     lpHours:{name:'Vial of levy hours',slot:'charm',tags:'glass charm',traits:{spirit:2},value:21,desc:'A whole winter of other people’s time. Spend at the Meridian.'}
   },
-  init:()=>({day:0,knows:{},tapes:[],misses:0,echoes:{},monday:null,rail:null}),
+  init:()=>({day:0,knows:{},tapes:[],misses:0,echoes:{},monday:null,rail:null,bistro:{guests:[],direct:[],suppers:[],dining:false}}),
   scene(c){
     const f=c.f
     if(c.at.startsWith('loop'))return mondayScene(c)

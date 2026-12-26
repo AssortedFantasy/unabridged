@@ -10,6 +10,7 @@ const bottle=[lung,a('home plan blue2 aim236 bend2 bend5 bend2 bend1 bend4 bend2
 const nine=[bottle,a('hearB12 hearG23 hearB45 hearG56 hearR16'), 'rest',a('shelf wild236 backStreet plan blue2 aim234 seat hearR14 field borrow')]
 const withRope=[a('@green @market'),'buy:rope','buy:cloth','go:green','go:inn',nine,'continuum:rig']
 export default [
+  {name:'Two faces on each citizen',steps:[nine,a('home readR bookR13 bookR36 bookR46 shut readB bookB14 bookB24 bookB25 shut readG bookG25 bookG26 bookG36 shut')],check:c=>c.f.met.length===18&&c.has('continuumSleeve')},
   {name:'One timetable through two universes',steps:[withRope,
     draw('hours','EEE SSSSSS WW NNNN WW S WW NNN EEE'),
     a('backEye @spire @brass @clock'),'loop:monday','loop:runfirst',{id:'loop:railPrint',answer:'BBBBBBBB'},'loop:fileMonday',

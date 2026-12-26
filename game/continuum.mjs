@@ -58,7 +58,7 @@ export default {
   guide:{at:'spire',text:'Find the Weftless Room at Twelve Towers. A universe a single thread wide is coming undone.'},
   places:{
     continuumEye:{name:'The Weftless Room',links:['spire'],desc:'In the optician’s attic a stout darning needle stands on its point. Through its eye runs a length of thread. Every few inches a little patch of colour flares up and calls for help.'},
-    continuumWind:{name:'The seven lights',links:[],desc:'No one here has room to step around anyone else. You have a whole extra direction to work with.'},
+    continuumWind:{name:'The needle in daylight',links:[],desc:'No one here has room to step around anyone else. You have a whole extra direction to work with.'},
     continuumStreet:{name:'The only street',links:[],desc:'Six citizens, each the entire width of the world. Everyone knows two people. The traditional way to introduce your neighbours is to die.'},
     continuumField:{name:'The flat country',links:[],desc:'Beyond the rim of the glass the thread moves sideways.'}
   },
