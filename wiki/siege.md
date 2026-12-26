@@ -70,6 +70,8 @@ A loud alarm brings help sooner. Stand your ground to guard others and recover b
 
 Bring a partner to [the castle of Glory](bastion.md) in Kettle Country to direct the battle from both sides of the wall. Boarding the marching castle brings a bird to your house attack. Mark an outside path with a streamer for one beat. Spend another to lift one person from that path, even if down or blocked.
 
+During the last walks in Glory, pairing Mira with Fen grants two extra partner calls. Pairing the Queen with Odo brings a second flight. Finish the walks before starting the attack to use these.
+
 - Experience with [hunting](hunt.md) can identify threats earlier. A [fencing champion](lists.md) hits harder. Winning the service lift run in [Twelve Towers](mask.md) lets you carry someone without losing breath.
 - Working as a [smith](fire.md) gives you one free hinge repair. A [mountaineer](crag.md) can reach through a gap without a rope. A [theatre company](stage.md) gives you a voice that seems to come from another room.
 - Your neighbours and local road improvements affect how quickly help arrives. [Weather](weather.md) affects smoke, fire and visibility of the wind. Check the plan.

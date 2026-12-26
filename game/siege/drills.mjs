@@ -15,7 +15,7 @@ const exams={
   lamp:['The lamp upset','Get everyone through alive. No burnt room. Finish with every fire out.',
     [[4,10,1],[0,9,6],[4,12,10]],(g,r)=>!r.dead.length&&g.life>0&&!g.map.some(m=>m?.fire||m?.damage>=3)],
   sky:['The flying chair','Get someone out by heron flight. Save everyone.',
-    [[1,11,1],[1,9,4],[2,12,8],[3,10,14]],(g,r)=>g.bird.used&&r.saved===r.folk.length&&g.life>0],
+    [[1,11,1],[1,9,4],[2,12,8],[3,10,14]],(g,r)=>g.bird.flown&&r.saved===r.folk.length&&g.life>0],
   glass:['A house in mourning','One person starts down. Get every adult to shelter. Keep the walls standing.',
     [[3,10,2],[5,12,7]],(g,r)=>r.saved===r.folk.length&&g.life>0&&!r.broken],
   own:['Your own attack','Try any approach. No examination mark.',[],()=>false],

@@ -10,6 +10,13 @@ const car=play('prints mountkite rack2 mountchoir roll car0 car0 shoot car0 car0
 const rout=play('take begin bell bell bell sendstone look1 sendstone bell board')
 const hold=play('take fitmill look2 fitkite begin aim3 look1 ride bell dig look2 dig bell ride bell aim2 look1 spare dig bell look2 dig repair bell aim1 look1 spare ride bell look0 repair look2 spare bell')
 export default [
+  {name:'Three roads from Glory',steps:[enter,avar,car,
+    play('firstk pairkm go:red go:glass build firstq pairqo go:red build firstb pairfb go:red go:fell build')],
+    check:c=>c.done('bastion:walks')&&c.done('bastion:double')&&c.has('bastionKerchief')&&c.has('bastionHalf')},
+  {name:'Two signals at home',steps:[enter,avar,car,
+    play('firstq pairqf cancel firstq pairqo go:red build firstm pairmf go:red build firstk pairkb go:red build loaves'),
+    kennel,school,'siege:partnerpeg','go:glass','go:ruin','go:pass','go:market','go:green','deeds:office','deeds:view','deeds:trust','siege:look','siege:begin'],
+    check:c=>c.done('bastion:pipe')&&c.state.flags.siege.game.hound.n===8&&c.state.flags.siege.game.bird.left===2&&c.has('bread',4)},
   {name:'Tin at the curtain',steps:[enter,kennel,school,'siege:partnertin','go:glass','go:red','go:bastionGlory',play('take begin hound1')],
     check:c=>!c.f.lines[1].army.length&&c.f.lines[0].army[1].k==='stone'},
   {name:'The kennels under Glory',steps:[enter,avar,kennel,school,calls('crown','00021220010')],

@@ -60,3 +60,27 @@ After the exact route to Avar above, fit Kite strings, Queen’s sling and Stone
 - Crown. North twice. North once. Fire once without moving. Take Bron’s relief shift, east then south, use Fen’s organ and fire. Fire twice more. Accept the Crown’s surrender using the hound.
 
 Exchange the kings to earn the Two kings’ mirror. With or without the surrender you can instead crown Mira for her handbell or pave the lakes for Glass sabatons. The choice is permanent. You also earn five coins plus two per surrender.
+
+### The last three walks
+
+Pair the six people at Glory. Walk with each pair to their destination and help them there. Changing walkers at Glory is free. Helping is permanent, uses both walkers and brings you back to Glory. The hints show all rewards before you commit.
+
+| Pair | Destination | Benefit |
+| --- | --- | --- |
+| King and Mira | Glass Marches | Half a brass horse |
+| King and Queen | Kettle Country | Passage to the Last Court |
+| King and Fen | Houndfell | Full health in an hour |
+| King and Bron | Kettle Country | Two free bread each day |
+| King and Odo | Glass Marches | Passage to Twelve Towers |
+| Mira and Queen | Houndfell | Passage to the Blue Stair |
+| Mira and Fen | Kettle Country | Two extra partner calls at home |
+| Mira and Bron | Glass Marches | The double apron |
+| Mira and Odo | Houndfell | Stone egg |
+| Queen and Fen | Glass Marches | Passage to Stillwater |
+| Queen and Bron | Houndfell | Passage to the Sorrel Sea |
+| Queen and Odo | Kettle Country | Plume of the last flight and a second rescue flight at home |
+| Fen and Bron | Houndfell | Three bread per herb |
+| Fen and Odo | Kettle Country | One iron per ore |
+| Bron and Odo | Glass Marches | Shoes of the other Odo |
+
+Passages and services start in Glory. All passages take one hour and go one way. To get the Sixfold kerchief, use all three destinations. Try King and Mira, Queen and Odo, Fen and Bron.

@@ -7,10 +7,10 @@ import {breach,shorten,safe,hit} from './hunt.mjs'
 import {smother} from './air.mjs'
 
 export function enlist(c,g){
-  if(c.f.partner)g.hound={k:c.f.partner,at:g.at,n:c.f.lessons.court?10:6,tow:null}
+  if(c.f.partner)g.hound={k:c.f.partner,at:g.at,n:(c.f.lessons.court?10:6)+(c.done('bastion:pipe')?2:0),tow:null}
   // The Queen has a second way out for a household that has witnessed
   // the walking castle. No change to pack routing or the normal exit.
-  if(c.done('bastion:crown'))g.bird={at:null,used:false}
+  if(c.done('bastion:crown'))g.bird={at:null,used:false,left:c.done('bastion:double')?2:1}
 }
 function own(g){
   return residents(g,g.hound.at).filter(p=>p.id!==g.carried)
@@ -24,7 +24,7 @@ export function head(g){
 }
 export function describe(g){
   const h=g.hound
-  if(g.menu==='bird')return 'A heron can take a single neighbour off one outside path, even if beasts bar the way. First throw a streamer, then whistle when the passenger reaches it. Two separate beats. It cannot reach inside.'
+  if(g.menu==='bird')return 'A heron can take a single neighbour off one outside path, even if beasts bar the way. First throw a streamer, then whistle when the passenger reaches it. Two separate beats. It cannot reach inside. Flights left • '+(g.bird.left||1)+'.'
   const people=own(g).map(p=>p.name+(p.down?' down '+p.down:'')+(p===rider(g)?' in tow':''))
   return name(g,h.at)+' • '+(people.join(', ')||'no passengers')+'. '+teeth(g,h.at).length+' beasts here.\nSelect a passenger for free before each move. They arrive with one shield and orders to hold. Reach a clear shelter for immediate rescue. Downed people still need attention. The partner cannot be injured.'
 }
@@ -97,10 +97,10 @@ export function bird(c,add,play){
   })
   if(b.at!==null)for(const p of residents(g,b.at)){
     play('fly'+p.id,'Lift '+p.name,{group:'One flight',hint:'Out immediately, even if down or blocked.'},()=>{
-      b.used=true
+      b.left=(b.left||1)-1;b.used=!b.left;b.flown=true
       // A single sling, even for a porter.
       safe(g,p,true)
-      say(g,'The heron folds its feet up under its tail. One flight only.')
+      say(g,'The heron folds its feet up under its tail.'+(b.left?' One more flight.':' No flights left.'))
     })
   }
 }

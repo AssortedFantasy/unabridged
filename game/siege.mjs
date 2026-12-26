@@ -30,7 +30,7 @@ const places={
 function scene(c) {
   if(c.at===model)return table(c)
   if(c.at==='siegeHush')return centre(c)
-  if(c.at==='siegePorch') return warning(c)+(c.f.partner?' Your partner at the warm kennels will answer the whistle.':'')+(c.done('bastion:crown')?' The Queen of Birds offers one flight from outside.':'')
+  if(c.at==='siegePorch') return warning(c)+(c.f.partner?' Your partner at the warm kennels will answer the whistle.':'')+(c.done('bastion:crown')?' The Queen of Birds offers '+(c.done('bastion:double')?'two flights':'one flight')+' from outside.':'')
   if(c.at===arena&&c.f.game){
     const g=c.f.game
     return caption(g)+head(g)+(['hound','bird'].includes(g.menu)?describe(g):read(c))
@@ -82,7 +82,7 @@ function actions(c,add) {
     walk(c,add,play)
     combat(c,add,play)
     if(g.hound?.n)tab(g,add,'hound','Whistle to your partner','hound','House','Send the beast through a door or drag a passenger to safety.')
-    if(g.bird&&!g.bird.used)tab(g,add,'bird','Signal the Queen of Birds','bird','House','A single rescue from an outside path.')
+    if(g.bird&&!g.bird.used)tab(g,add,'bird','Signal the Queen of Birds','bird','House','Rescue a passenger from an outside path.')
     tab(g,add,'edges','Doors and windows','edges','House','Brace an opening, lay a rope or reach through.')
     if(alive(g).length) tab(g,add,'people','Give orders or help','people','House','Move people toward shelter. Treat or carry the injured.')
     tab(g,add,'tools','Search this space','tools','House','Use the loose objects here.')
