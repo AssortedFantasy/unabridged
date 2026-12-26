@@ -33,6 +33,8 @@ The local edition pays 5 coin and takes an ink unless you have Craft 4 or the Re
 
 Finish a game, even a loss. Go upstairs and ask your double for a name. To play against your own hand, your double takes your last eight pushes and turns them into column moves. Linked games instead give you control of the same row push across several boards. **Read all replies** shows the real responses. Each bout takes two hours. Leave the boards set to resume later upstairs.
 
+In [Nine Crossings](cards.md), turn over the felt and rescue someone to get a Jointed pressman for one extra reading. The Binder’s needle lets you reverse one board's next push along the chosen row once per bout, twice after rescuing Left Bell. The Wax impression and gold mattress each allow an extra exchange of card backs. Free your double to choose which side boards first.
+
 Finish One hand, two beds to learn about the contracts. For an audience with Gideon, break the bank, fix a bout, solve three letters, take the gold mattress or become a shark on the stair at the Silver Thimble. The short pour is a lasting record of throwing a game. It closes when you win the contracts.
 
 Beat two opponents in Seven against the landlord to release the contracts. Win all three for the glove. You can rent your double for 30 coin and collect 9 per day, then spend 20 to buy out. Either permanent settlement is free if chosen directly. Night school gives two extra readings in linked games and a daily class for 5 coin. Independence gives a thimble with Craft and focus.

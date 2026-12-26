@@ -60,7 +60,36 @@ The other players remember how often you walk and whether they’ve caught you r
 
 Check all three crews before using the move. Its hint shows the new prize, brass, departing totals and whether the rival will demand a raise. A lookout can also predict a fold. A move that would change nothing stays unavailable, so after bell three you can save it for bell six.
 
+## The people on the backs
+
+Choose **Turn over the green felt** at the Silver Thimble after taking the starter deck. This is solitaire. Both hands belong to you. Each pair has a face from your chosen deck and a back from the local deck. Switch between the starter, your standard twelve and the open deck at the landing. Cards come up in deck order.
+
+Pick a pair and choose a ferry for the face. The second ferry in each label is where the back goes. One ferry ahead follows Oak → Ash → Elm → Oak. The two cards board in the indicated order. A cut exchanges two backs, leaving the displaced one in your hand. The two brass purses are separate. You can pay on either side or both.
+
+The sailing ferry faces inspection after both plays, before Wakes. Each case sets its own test. Only **safe** crossings count for rescue. Ordinary points still affect card abilities. The ferry previews show the exact outcome, including any change to which boat sails. Undo one bell or replay from the deal until you sign. Return to the parlour to suspend a voyage.
+
+Each first rescue earns four proofs, a portrait to use at the small press and a new potential mate. Any first perfect run on a route gives three more proofs and a White ferry token. On the landing, invite one mate at a time or offer a passenger a home. Visit their destination to settle them and help with their work every 24 hours. You can recall them from the landing.
+
+| Mate | Help on board | Home |
+| --- | --- | --- |
+| Pint Felt | Three extra cuts | Red Cantons |
+| Tob Nine | Four starting brass per side | Copper Delve |
+| Yellow Mur | Always board both cards together | Blue Stair |
+| Netta Cork | Both sides start with one silent Marsh 2 on every boat | Stillwater |
+| Little Oath | Forgive the first miss | Last Court |
+| Left Bell | Choose boarding order | Twelve Towers |
+
+[Crow Court](draughts.md) supplies two more small press portraits. Each voyage starts with two cuts, plus one for carrying a Wax impression and one for winning the gold mattress. Giving your other hand its freedom gives the same boarding option as Left Bell. Your first rescue brings a Jointed pressman who can read another round of simultaneous play in Crow Court.
+
 ## Spoilers
+
+### The binder
+
+After three rescues, take on **The knot in the binding**. Inspections change every bell. For the fleet inspection you need positive power on both sides of any two ferries. Six safe crossings bring back the binder. His needle lets you reverse a push in linked Bolster, twice with Left Bell rescued.
+
+The binding is permanent. **Loose leaves** gives instant one-way travel from the landing to any currently settled friend after you've found three different homes. **Double thread** gives two more cuts and a pardon on future voyages. **A leaf of their own** requires all six rescued and gives 15 coin and three proofs per day at the landing. A completed white ferry register adds 12 coin for the living, three ink for the empty register or three White ferry tokens for the double.
+
+For a perfect first rescue choose the sock mender with the starter deck and no mate. Board pairs 3, 1, 1, 3, 2, 1, 1, 4, 1 on the departing ferry each time. Pay no brass.
 
 ### The Pay Clerk
 

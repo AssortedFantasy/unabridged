@@ -5,10 +5,12 @@ import {contests,contestScene,settle} from './tour.mjs'
 import {editionActions,editionScene,studio} from './edition.mjs'
 import {localDoor,room,clubScene,clubActions} from './circles.mjs'
 import {cellar,welcome,nightActions,nightScene} from './stair.mjs'
+import {under,versoActions,versoScene,versoDoor,versoInit,versoNote,field} from './verso.mjs'
 
-export const init=()=>({...initial(),...studio(),...cellar(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
+export const init=()=>({...initial(),...studio(),...cellar(),verso:versoInit(),joined:false,won:{},games:0,victories:0,game:null,run:null,cups:{},ending:''})
 export function scene(c){
   const f=c.f
+  if(c.at===under)return versoScene(c)
   if(c.at===table&&f.game)return tableScene(c)
   if(c.at===room)return clubScene(c)
   if(c.at!==home)return
@@ -17,6 +19,7 @@ export function scene(c){
 }
 export function actions(c,add){
   const f=c.f
+  if(c.at===under)return versoActions(c,add)
   if(c.at===table){
     if(f.game)tableActions(c,add,settle)
     else add('exit','Return to Ada',{hours:0},()=>{c.move(home);c.log('The table has been cleared.')})
@@ -28,7 +31,7 @@ export function actions(c,add){
   }
   if(c.at===room){clubActions(c,add,launch);return}
   if(c.at!==home){
-    if(f.joined){invite(c,add,id=>launch(c,id));dig(c,add,get);localDoor(c,add)}
+    if(f.joined){invite(c,add,id=>launch(c,id));dig(c,add,get);localDoor(c,add);field(c,add)}
     return
   }
   if(!f.joined){
@@ -48,6 +51,7 @@ export function actions(c,add){
   }
   link(c,add,'events',f.run?'Resume contest':'Drafts and tournaments','Try a different rule, draft a deck or play a circuit.','events')
   link(c,add,'stair','Take the back stair','Stake your own coin. Rivals remember when you fold.','stair',()=>c.log(welcome(c)))
+  versoDoor(c,add)
   if(f.album.some(id=>id.endsWith('21')))link(c,add,'sailings','Board the white ferry','One token per crossing from the parlour.','sailings')
   for(const [id,text,hint] of [
     ['deck','Edit deck','Swap cards or file three decks.'],['album','Browse album','Read cards by suit. Print missing cards with proofs.'],
@@ -59,6 +63,8 @@ export function journal(c){
   if(!f.joined)return
   if(f.game)return 'Playing '+f.game.title+' · bell '+(f.game.b.t+1)+'/9. '+(c.at!==table?'Resume at the Thimble or '+c.place(f.game.origin).name+'.':'')
   if(f.run)return 'Your contest is waiting at the Thimble, off Brackenford Green.'
+  const verso=versoNote(c)
+  if(verso)return verso
   if(c.done('cards:registry')&&!f.ending)return 'Read the restored inquiry at the Thimble and decide what becomes of the white ferry.'
   return collection(f)+'. '+(f.ending?'The fourth ferry · '+f.ending+'.':'Find the passengers at the Thimble off Brackenford Green for leads.')
 }

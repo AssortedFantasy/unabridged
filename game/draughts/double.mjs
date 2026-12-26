@@ -35,6 +35,7 @@ const common=(g,i,s)=>String(i+1)+'. '+boardLabel(g,i)+' · '+laws[s.law][0]+' �
 function summary(g){
   const s=first(g,0)
   return bills[g.bill].goal+' You ○ first in every score. '+Math.ceil(s.left/2)+' moves left.'+
+    (g.reverse>=0?' Board '+(g.reverse+1)+' pushes in the opposite direction.':'')+
     (s.rest<0?'':' Row '+(s.rest+1)+' rests.')+'\n'+g.boards.map((b,i)=>{
       const x=position(b)
       return common(g,i,x)+'\n'+diagram(x)+'  ·  falls '+x.one+'–'+x.two
@@ -42,7 +43,7 @@ function summary(g){
 }
 function deal(c,k){
   const b=bills[k]
-  c.f.pair={bill:k,boards:b.keys.map(key=>{
+  c.f.pair={bill:k,stitches:c.state.bag.cardsNeedle?(c.done('cards:backhelm')?2:1):0,reverse:-1,boards:b.keys.map(key=>{
     const r=rivals[key],start=initial(r.law,undefined,16,2)
     return {start,line:String(choose(start,Math.min(r.depth,3),r.style))}
   }),tips:(c.state.bag.cardsPressman?2:1)+(c.trait('focus')>=2?1:0)+(c.f.deed==='school'?2:0)}
@@ -86,10 +87,11 @@ function end(c,g,result){
 // reply on each board, including how each of those replies affects the bet.
 function forecast(g,m){
   return g.boards.map((board,i)=>{
-    const s=shove(position(board),m),r=rivals[bills[g.bill].keys[i]]
-    if(!s.left)return {s,line:board.line+m}
+    const local=g.reverse===i?m^1:m
+    const s=shove(position(board),local),r=rivals[bills[g.bill].keys[i]]
+    if(!s.left)return {s,line:board.line+local}
     const reply=choose(s,Math.min(r.depth,3),r.style)
-    return {s:shove(s,reply),line:board.line+m+reply,reply}
+    return {s:shove(s,reply),line:board.line+local+reply,reply}
   })
 }
 function linked(c,add,g){
@@ -100,14 +102,22 @@ function linked(c,add,g){
     return
   }
   for(const m of legal(first(g,0))){
-    const scores=g.boards.map(board=>score(shove(position(board),m)))
+    const scores=g.boards.map((board,i)=>score(shove(position(board),g.reverse===i?m^1:m)))
     add('both'+m,moveName(m)+'   '+scores.join(' · '),{hours:0,group:'Push all boards',hint:'Scores before replies, top to bottom.'},()=>{
       const lines=forecast(g,m)
+      if(g.reverse>=0){g.stitches--;g.reverse=-1}
       lines.forEach(({line},i)=>{g.boards[i].line=line})
       if(!lines[0].s.left)end(c,g,lines.map(x=>x.s))
       else c.log('○ '+moveName(m)+'   Replies '+lines.map(x=>moveName(x.reply,2)).join(' · '))
     })
   }
+  if(g.stitches)g.boards.forEach((b,i)=>{
+    add('seam'+i,g.reverse===i?'Remove the stitch':'Reverse board '+(i+1),{hours:0,group:'Binder’s needle · '+g.stitches,
+      hint:'The next push on this board goes the other way along the same row. Only one board at a time.'},()=>{
+      g.reverse=g.reverse===i?-1:i
+      c.log(g.reverse<0?'The hands move together again.':'The thread passes through '+boardLabel(g,i)+'’s table and comes up on the other side.')
+    })
+  })
   add('peek','Read all replies · '+g.tips,{hours:0,hint:'Scores after their actual replies. Extra reading for focus 2.',disabled:g.tips?'':'No readings left'},()=>{
     g.tips--
     c.log(legal(first(g,0)).map(m=>moveName(m)+'   '+forecast(g,m).map(x=>score(x.s)).join(' · ')).join('\n'))

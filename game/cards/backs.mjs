@@ -1,0 +1,81 @@
+// Every reverse pack is a legal twelve. Each charter uses the normal card
+// effects, plus an inspection of the actual crews immediately before sail().
+export const inspections={
+  full:['Both sides above zero',(a,b)=>a>0&&b>0],
+  load:['At least 8 combined, neither zero',(a,b)=>a>0&&b>0&&a+b>=8],
+  small:['Each side from 1 to 6',(a,b)=>a>0&&b>0&&a<=6&&b<=6],
+  pair:['Same suit on both sides, neither zero',(a,b,x,y)=>a>0&&b>0&&x.some(u=>y.some(v=>u.id[0]===v.id[0]))],
+  level:['Within 2, neither zero',(a,b)=>a>0&&b>0&&Math.abs(a-b)<=2],
+  face:['Face wins, back above zero',(a,b)=>a>b&&b>0],
+  back:['Back wins, face above zero',(a,b)=>b>a&&a>0],
+  fleet:['Power on both sides of at least two ferries',(a,b,x,y,occupied)=>occupied>=2],
+  hard:['Within 1, neither zero',(a,b)=>a>0&&b>0&&Math.abs(a-b)<=1],
+}
+export const cases={
+  pint:{
+    title:'The sock mender',person:'Pint Felt',at:'vine',skill:'craft',
+    pack:'Q1 M4 C1 G1 I2 M5 C2 O1 G3 M1 C5 O9',mode:'home',plan:'full',target:6,twist:'000',
+    pitch:'A little man knocks on the wrong side of Ada’s thumbnail. “My brother bound your book. I did the backs. Is it too much to ask to have them printed this year?”',
+    rescue:'Ada knows the man by his nose. It is her father’s, with the same notch from the same fight. For the first time she considers that the two men in the photograph might not have been a trick of the light.',
+    power:'Darn · three extra cuts to exchange backs.',
+    shore:'At the first milepost he speaks the language of his childhood again. He stops right there and builds a sock shop around it.',
+    work:'Ask Pint to darn a pocket',pay:{cloth:2},effect:'He can put a pocket in each side of the same cloth. The contents stay quite separate.',
+    ask:'“I could tell Ada all about her father. I might even get some of it right. Give me a day or two outside first.”',
+    leave:'Pint chalks the sizes on the lintel. The customers will know where to find him when the shop comes back.'},
+  lock:{
+    title:'The lock captain',person:'Tob Nine',at:'mine',skill:'blade',
+    pack:'I4 I2 O3 C4 M3 I5 G5 Q1 M12 C8 G1 O1',mode:'guild',plan:'load',target:5,twist:'001',
+    pitch:'The lock captain has three heavy daughters, each with a length of iron chain for a plait. “Everyone forgets ballast. All these people returned to life. She’s riding too high.”',
+    rescue:'Four dripping people take up an area the size of a postage stamp. One shakes her head and puts a hole clean through the bindery wall.',
+    power:'Ballast · both sides start with 4 brass.',
+    shore:'Tob sets a lock in the mouth of the mine. Water goes down to drink and comes back by the bucket, quite tame.',
+    work:'Raise the sluice for Tob',pay:{iron:1,ore:1},effect:'You find a vein of metal in the trough. One of the girls ties a knot in it for you.',
+    ask:'“I can’t have them sent to school. They’d be bored through in an hour. I want a proper mountain for them to practise on.”',
+    leave:'The three girls have had the forethought to cut their initials in the sky, where nobody is likely to rub them off.'},
+  finch:{
+    title:'A tax on birds',person:'Yellow Mur',at:'sky',skill:'wild',
+    pack:'M3 G2 O1 Q2 I3 M5 C1 O9 I2 G1 Q1 M1',mode:'fire',plan:'small',target:5,twist:'020',
+    pitch:'“I don’t know who told them I could keep twenty-seven birds in my pockets. I won’t go any lower than thirty.” Mur needs passage under a very low bridge.',
+    rescue:'The customs officer counts thirty birds and one woman. The last bird climbs out of her ear and asks to be declared separately.',
+    power:'Skim · cancel all printed ferry offsets. Both faces board together.',
+    shore:'Mur stitches her pockets to the stair in descending order of size. Now there is a proper hotel for everything from eagles to gnats.',
+    work:'Turn out the little rooms',pay:{herb:2,bread:1},effect:'A tidy patient in the highest pocket has left a breakfast and a note in a very fine hand.',
+    ask:'“These little things haven’t seen anything higher than a chimney. Where would you go, if you were that small?”',
+    leave:'An empty pocket moves in the wind. Then another. Word spreads up the stair that there is a vacancy in management.'},
+  cast:{
+    title:'The wrong bride',person:'Netta Cork',at:'still',skill:'heart',
+    pack:'M1 I1 G1 M4 I3 G5 O7 C3 Q4 C9 I2 M6',mode:'wreck',plan:'pair',target:5,twist:'010',
+    pitch:'A couple from the same suit may pass the usher. “I’ve been a bride twenty-eight times. If I could get out of the dress I could remind my wife what I look like.”',
+    rescue:'The dress sails on alone, empty and happy. Under the satin, Netta is a grey woman in a good brown jacket with a little brass plaque on the sleeve that says CONDUCTOR.',
+    power:'Attendance · start each side with a silent Marsh 2 on each ferry.',
+    shore:'Across the water a woman of exactly her height raises a baton. Netta raises hers. All the bowls in Stillwater begin to ring.',
+    work:'Play in the bowl orchestra',pay:{salt:2,coin:4},effect:'A husband in the front row has the good sense to be carrying salt, without which the high notes would be unbearable.',
+    ask:'“I know where she is. I don’t know which side of the lake. It would help if I could hear her count to four.”',
+    leave:'Netta will be back for the winter concerts. Her wife promises to keep practising.'},
+  debt:{
+    title:'A balanced book',person:'Little Oath',at:'court',skill:'lore',
+    pack:'Q4 I2 G1 M4 C4 O5 O1 Q1 I3 M5 G2 M3',mode:'loan',plan:'level',target:5,twist:'002',
+    pitch:'A young magistrate made out of the wastepaper from a trial. She has inherited one hundred and fifty years, to be paid in equal instalments by both shores.',
+    rescue:'Oath puts an arm up to shade her eyes. For the first time in her working life she has cast a shadow. By law this entitles her to lunch.',
+    power:'Stay · forgive the first missed inspection of the voyage.',
+    shore:'She finds her old trial in a filing cabinet and for the whole of the first day pleads mitigating circumstances for each of the paperclips.',
+    work:'Take a brief from Little Oath',pay:{ink:1,coin:4},effect:'The evidence fits in an inkwell. You shake it from time to time to stop it settling.',
+    ask:'“About the king. Does he still do that thing where he comes to work even if he’s dead?”',
+    leave:'The last prisoner in the cabinet is a rubber band. It goes free with a surprising noise.'},
+  helm:{
+    title:'The contrary helmsman',person:'Left Bell',at:'spire',skill:'guile',
+    pack:'O9 M1 G3 C1 I3 I2 O1 G1 M12 C5 Q2 M3',mode:'home',plan:'face back',target:5,twist:'010',
+    pitch:'“Your right or my right?” asks a man with his sleeves pinned together. One half of him owns the licence, the other can swim. The two have only just met.',
+    rescue:'In the dry room the man manages for a moment to put out two right hands. Ada takes one and you take the other. He looks perfectly happy.',
+    power:'Left turn · choose which side boards first on every bell.',
+    shore:'Left Bell finds work as an interpreter for a boy on the back stairs. His first translation is “I’m tired”. It takes the better part of the afternoon.',
+    work:'Make a matched pair of oars',pay:{wood:2,rope:1},effect:'Only one will take a nail on this side. You turn the other inside out.',
+    ask:'“They say in Twelve Towers you can find work for a man with two right hands. Take me up there, will you?”',
+    leave:'The boy has learned to say it by himself. He has also learned several statements about the management best left untranslated.'},
+  knot:{
+    title:'The knot in the binding',person:'The binder',
+    pack:'M3 I2 G5 M1 I1 G1 O3 C1 Q7 C7 I5 M12',mode:'home',plan:'pair full load level small face back fleet full',target:6,twist:'001000200',
+    pitch:'All the threads in the book run into one knot. At its heart a live man is twisting the ends together. “The backs are coming off, Ada. Hold on to the fronts.”',
+    rescue:'You catch the loose end. For three bells after the last bell the two of you stand there holding a whole country in the air. The binder looks down at Ada’s hands. “I wondered if you’d still have those nails.”'}
+}
+export const names=Object.keys(cases).filter(k=>k!=='knot')

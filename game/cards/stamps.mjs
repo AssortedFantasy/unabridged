@@ -17,7 +17,19 @@ export const plates={
   author:['Penny author','If last archive shares this suit, repeat its boarding as this card.',p=>{const id=p.ours.at(-1);if(id?.[0]===p.u.id[0])p.echo(id)},'stage:press','Print a cheap stage edition.'],
   cookery:['Host of eight','Your other allies with power 1 or less gain 1 everywhere.',p=>p.add(p.friends.filter(x=>x.p<=1),1),'feast:crown','Collect all eight kitchen signatures.'],
   caravan:['Travelling judge','If both archives are equal in size, take 2 brass.',p=>{if(p.ours.length===p.theirs.length)p.coin(2)},'nomad:peace','Unite the three hosts.'],
-  press:['Gull reporter','Look to the last stop. Gain 2 if you won it.',p=>{if(p.b.results.at(-1)?.winner===p.side)p.gain(2)},'press:issue','Publish the Little Gull.']
+  press:['Gull reporter','Look to the last stop. Gain 2 if you won it.',p=>{if(p.b.results.at(-1)?.winner===p.side)p.gain(2)},'press:issue','Publish the Little Gull.'],
+  pint:['Pint Felt','Ward the weakest other ally on the next ferry.',p=>p.ward(p.weak(p.get(p.next))),'cards:backpint','Bring the sock mender through the green felt.'],
+  tob:['Tob Nine','If power here already totals 8 across both sides, take 2 brass.',p=>{if([...p.foes,...p.allies,p.u].reduce((v,x)=>v+x.p,0)>=8)p.coin(2)},'cards:backlock','Bring the lock captain through.'],
+  mur:['Yellow Mur','Give all other allies here below 3 power growth 2.',p=>p.allies.filter(x=>x.p<3).forEach(x=>p.grow(x,2)),'cards:backfinch','Beat the tax on birds.'],
+  netta:['Netta Cork','Gain 2 if a foe here shares your suit.',p=>{if(p.foes.some(x=>x.id[0]===p.u.id[0]))p.gain(2)},'cards:backcast','Bring the wrong bride through.'],
+  oath:['Little Oath','If the best ally and enemy here differ by at most 2, silence that enemy.',p=>{if(p.best&&p.top&&Math.abs(p.best.p-p.top.p)<=2)p.hush(p.top)},'cards:backdebt','Balance the book under the felt.'],
+  bell:['Left Bell','If playing first, move the strongest enemy here to the next ferry.',p=>{if(p.b.first===p.side)p.move(p.top,p.next)},'cards:backhelm','Bring the contrary helmsman through.'],
+  bolster:['Pearly Bunt','Three or more allies here including this give all of them +1.',p=>{if(p.allies.length>=2)p.add([p.u,...p.allies],1)},'draughts:player','Play Bolster in Crow Court at Twelve Towers.'],
+  lent:['Mina Lent','If playing second, swap this ferry’s strongest other ally and strongest enemy with the next ferry’s.',p=>{
+    if(p.b.first===p.side||p.lane===p.next)return
+    const a=p.strong(p.get(p.next)),b=p.strong(p.get(p.next,p.foe))
+    p.move(p.best,p.next);p.move(p.top,p.next);p.move(a,p.lane);p.move(b,p.lane)
+  },'draughts:champion','Win the gold mattress in Crow Court.']
 }
 // A condition buys a discount. It only governs the boarding cut, never the
 // portrait or Wake. Conditions use the pre-portrait boarding snapshot.
