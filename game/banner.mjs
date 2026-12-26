@@ -6,6 +6,7 @@ import {tests} from './banner/tests.mjs'
 import {beginFall,skyActions,skyText,names} from './banner/sky.mjs'
 import {items,defaults,cities,cityText} from './banner/cities.mjs'
 import {start as winter} from './banner/winter.mjs'
+import {school,schoolText} from './banner/school.mjs'
 function after(c,peace){
   const f=c.f
   f.peace=peace
@@ -21,14 +22,16 @@ export default {
  places:{bannerTent:{name:'The tent with two floors',links:['high'],desc:'An acre of felt stretched across the snow line. Above the lamps you see another carpet, and boots walking on it. Wind tugs at a loose thread between the two.'}},
  items:{...items,bannerDrum:{name:'Drum of the long roll',slot:'tool',traits:{heart:2,focus:2},tags:'wood leather',desc:'What one hand strikes, a thousand hear.'},
  bannerCaps:{name:'Three officers’ clasp',slot:'charm',traits:{guard:2,focus:2},tags:'metal pin',desc:'A stone, a nest and a drum. Three people put down their weapons.'},
+ bannerDesk:{name:'Edra’s field desk',slot:'tool',traits:{lore:2,focus:3},tags:'wood tool',desc:'A little table and folding legs. A ring left by a teacup marks the border of the world.'},
  bannerCoil:{name:'The top rope',slot:'back',traits:{haul:3,guard:1},tags:'rope fiber',desc:'A four-strand rope that once bore a kingdom.'}},
  init:()=>({day:1,angle:0,heat:4,own:[true,false,false,false,false,false,false,false],
   forts:[],won:[],spared:[],hosts:[],sel:0,edit:-1,raids:[],extra:0,order:false,battle:null,peace:'',
-  commanders:[],promise:-1,sky:[],work:[],pulse:0,finished:false,spark:false,...defaults()}),
+  commanders:[],promise:-1,sky:[],work:[],pulse:0,finished:false,spark:false,school:false,course:-1,book:{},ruling:'',...defaults()}),
  scene(c){
   if(c.at!=='bannerTent')return
   const f=c.f
   if(!f.hosts.length)return 'A line of snow falls upward from the Steps. Tiny dark figures are running down it, trailing ladders. Marshal Edra has a drum between her knees. She offers you the sticks.'
+  if(f.school)return schoolText(f)
   if(f.finished)return cityText(f)
   if(f.pulse)return skyText(f)
   if(f.peace)return 'The great drum is silent. The two carpets are almost touching now.'
@@ -45,6 +48,7 @@ export default {
   }
   if(c.at!=='bannerTent')return
   const f=c.f
+  if(f.school)return school(c,add)
   if(!f.hosts.length){
     for(const hard of [false,true])add(hard?'winterStart':'start',hard?'Take the winter campaign':'Take the marshal’s drum',{hint:hard?'Advanced campaign. Face three roaming officers and their special field rules. Win two officers by battle or negotiation.':'Command three hosts. Only ending a watch advances the invasion.'},()=>{
       if(hard)f.commanders=winter()

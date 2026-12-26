@@ -135,7 +135,7 @@ function account(c){
   f.food=clamp(f.food+a.food)
   f.pay=clamp(f.pay+a.pay)
   if(hungry) {
-    const unit=f.host.find(k=>!(f.wounds[k]>0))
+    const unit=f.host.find(k=>k!=='tin'&&!(f.wounds[k]>0))
     if(unit){
       f.wounds[unit]=2
       c.log('The sacks are empty. The '+companies[unit].name+' go off to dig for roots. Unavailable for two watches.')

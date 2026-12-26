@@ -143,12 +143,12 @@ export function settle(c,won,after){
   if(h.wins===2)c.log(h.name+' takes the ash wreath. All its ranks gain one starting strength.')
   if(i===6)after(c,'storm')
 }
-function drill(c,add,h){
+export function drill(c,add,h){
   const f=c.f
   for(let j=0;j<3;j++)if(j!==f.edit)add('rank'+j,'Change rank '+(j+1)+' · '+arms[h.line[j]][0],{group:h.name+' · drum order',hours:0},()=>{
     f.edit=j;c.log('Rank '+(j+1)+' hears a call '+(j?j+' beat'+(j>1?'s':'')+' late.':'at once.'))
   })
-  for(const k of new Set([...ready,...f.won.map(i=>grants[i]).filter(Boolean),...(c.done('host:pewter')?['tin']:[])])){
+  for(const k of new Set([...ready,...(f.school?grants:f.won.map(i=>grants[i])).filter(Boolean),...(c.done('host:pewter')?['tin']:[])])){
     const ix=h.line.indexOf(k)
     if(ix===f.edit)continue
     add('raise'+k,(ix>=0?'Swap with ':'Raise ')+arms[k][0],{group:'Rank '+(f.edit+1),hours:0,hint:stat(k)},()=>{
@@ -157,7 +157,7 @@ function drill(c,add,h){
       c.log(h.name+' · '+h.line.map(x=>arms[x][0]).join(' / ')+'.')
     })
   }
-  add('done','Return to map',{hours:0},()=>{f.edit=-1;c.log('The drummers rest their sticks.')})
+  add('done',f.school?'Return to the school':'Return to map',{hours:0},()=>{f.edit=-1;c.log('The drummers rest their sticks.')})
 }
 export function campaign(c,add,after){
   const f=c.f,h=f.hosts[f.sel]

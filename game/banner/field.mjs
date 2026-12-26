@@ -163,7 +163,7 @@ export function fieldActions(c,add,finish){
       const out=sound(b,k,together),diff=change(b,out)
       add((together?'horn':'beat')+k,(together?'All · ':'')+drill[k],{
         group:together?'Trumpet · all ranks now, still echoes ('+b.horns+')':b.leader===1?'Drum · last rank now':'Drum · first rank now',
-        hint:tips[k]+' '+diff+'.',hours:0},()=>{
+        hint:(k==='V'?'Leap two through the line. Left '+b.vault+'.':tips[k])+' '+diff+'.',hours:0},()=>{
         c.log((together?'Trumpets · ':'Drum · ')+drill[k]+'. '+diff+'.')
         f.battle=out
         if(out.result)finish(c,wins(out))
@@ -186,5 +186,5 @@ export function fieldActions(c,add,finish){
   add('read','Read the order of battle',{group:'Field command',hours:0},()=>{
     c.log([...new Set(b.troops.map(u=>u.k))].map(stat).join('\n')+'\n\nThe defenders can strike your tent in return. If both fall, they hold. A drum passes even through a dispersed rank. A trumpet replaces both old calls for this beat only.')
   })
-  add('leave','Call the retreat',{group:'Field command',hours:0,hint:'Spend this host’s march. Keep your starting ground.'},()=>finish(c,false))
+  add('leave','Call the retreat',{group:'Field command',hours:0,hint:f.school?'End the exercise.':'Spend this host’s march. Keep your starting ground.'},()=>finish(c,false))
 }

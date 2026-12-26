@@ -108,14 +108,14 @@ function court(c,add){
  for(const [i,[name,text]] of voices.entries()){
    if(!available[i]||has(i))continue
    add('hear'+i,'Call '+name,{hours:0,hint:f.settled?'Reopen the hearing.':''},()=>{
-     f.settled='';a.push(i);c.log(text)
+     f.settled='';f.ruling='';a.push(i);c.log(text)
    })
  }
  if(f.settled)return
  add('records','Read the ship’s law',{hours:0},()=>c.log('A Regent can serve in a minority, a captain must be obeyed at sea, and an abandoned ship belongs to its crew. Call both boys first. Proof of a voyage may come from the wells at Keels. Until you hear the whole family, a later witness can reopen your ruling.'))
  if(!has(0)||!has(1))return
- const rule=(id,title,text)=>add(id,title,{hours:1,hint:has(2)&&has(3)?'The Queen and Tag have both spoken. This closes the case to everyone except new witnesses.':'This stands until fresh testimony.'},()=>{
-   f.settled=title
+ const rule=(id,title,text)=>add(id,title,{hours:1,hint:'Sets the school’s patron until fresh testimony. '+{rule:'Extra trumpet.',boy:'Extra Vault.',crew:'Exchange ranks in battle.',off:'Field hospital.'}[id]},()=>{
+   f.settled=title;f.ruling=id
    if(c.mark('chair','Sat in judgement over Crown')){c.give('bannerRing');c.xp('heart',2)}
    if(has(2)&&has(3)&&c.mark('family','Brought a royal family to the same table'))c.give('gem')
    c.log(text)
@@ -133,6 +133,9 @@ export function cityText(f){
 export function cities(c,add){
  const f=c.f
  if(f.street<0){
+   add('school','Attend Edra’s field school',{group:'Doors in the tent',hours:0,hint:'Play any battle, meet the winter officers or try out new companies.'},()=>{
+     f.school=true;c.log('Edra sweeps a map of the mountain clean of crumbs. Several students scurry after the largest ones with picks.')
+   })
    for(const [i,s] of f.sky.entries())if(!s.damage)add('visit'+i,'Visit '+names[i],{group:'Doors in the tent',hours:0,hint:['A sea egg is about to hatch.','Tor needs to free two horses.','Decide who has charge of the ship.','Go diving up the masts.'][i]},()=>{
      f.street=i;c.log(path(f,i))
    })

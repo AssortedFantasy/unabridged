@@ -72,4 +72,10 @@ After the fall repair any damaged streets, then use the doors in the tent. Each 
 - **Keels**. Dive up the water, hook items at their exact height and return to zero within your air allowance. Each order costs one air. Hitting the cap costs two extra. Motion is lift plus current minus one per two load, capped at three either way. Recover the crown at nine to open the cabin well. Sail gear and a landing at Peg help. Recover all six for Tag’s guide line.
 - **Crown**. Hear both brothers to give judgement. Evidence from the wells, a witness from the war, Choir or the Field register from the receiving tent can open further rulings. A fresh witness can reopen a ruling. Bring the old Queen and Mother Tag together for the family reunion.
 
+### Edra’s field school
+
+After the fall, visit the school through the tent for practice on all eight fields. You can face the winter officers even after a normal campaign. The school keeps your highest score for each course and place. Try fresh combinations in **Arrange ranks**. All arms are available except the Kitchen Guard, who still need rescuing in the rookery.
+
+The ruling at Crown determines who teaches. The Regent supplies a second trumpet, the anchor child another Vault where available, the crew lets you swap the first and last ranks mid-battle, and signing off the crew opens a field hospital. Defeat all three winter officers for a gem. Win at every town across any mix of courses for Edra’s field desk.
+
 
