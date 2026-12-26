@@ -51,3 +51,19 @@ Clear all four loads on the first train, even over several rides, and return to 
 
 Once all six have given, you can borrow one portrait at a time. A loan gives the sitter’s and the donor’s bonuses together. Sid gives Guile, Ramona Speed, Ten Craft, Lettice Speech, Papa Or Heart and the Knee Might. Put two faces next to each other for the combination you want.
 
+### The Walking Bridge
+
+Finishing the court case also lets you pilot the city. Each loop powers one capstan. You can call the current sitter and their donor for both powers on one stride. Only their loop advances. You can complete every crossing without using the capstans.
+
+Sid cancels soft ground, Ramona catches falls, Ten allows a fourth pace, Lettice cancels wind, Papa Or takes a point off lean and the Knee lets you swap the leading foot. A pair in a two-person loop is always available.
+
+The city alternates feet. Land on enough numbered pickups before reaching the exact end of the road. On the Blue Stair, lifts add one extra point of lean toward the leading foot. In the Lantern Sea, every third stride must be at least two. Landing too far ahead can leave you short of passengers. Recall the foot to restart.
+
+The foot lift connects the Knee to the latest successful destination. Visit every pickup over one or more successful trips and the connection becomes permanent. The three crossings earn a Portable horizon. These stride lengths pick up everyone without calling any pairs.
+
+| Road | Strides |
+| --- | --- |
+| The Meridian | 2 2 1 3 2 2 2 |
+| The Blue Stair | 2 3 1 3 2 2 3 2 |
+| The Lantern Sea | 1 2 2 1 2 3 3 3 3 1 |
+

@@ -11,7 +11,11 @@ const spy=s=>s.split(' ').map(id=>id.startsWith('@')?'go:'+id.slice(1):'spy:'+id
 const rose=[fare,'chrome:train',spy('@spyWash bell @spyDesk @spyPress foldL2 model foldL3 bind @spyDesk @spyWash @spire'),
  seq('train cutshadow insert'),edit('SNEFFFN'),'chrome:track1',edit('NNEFWSE'),seq('live train'),
  spy('@spyWash @spyDesk @spyPress supper meetRose0 meetRose1 mole')]
+const strides=digits=>[...digits].map(n=>'chrome:pace'+n)
+const verdict=[full,seq('chute rail0 playnerve snag weave snag weave snag weave snag jet back court face0 face1 face2 face3 face4 face5 screen foyer bridge')]
 export default [
+ {name:'The travelling city',steps:[verdict,seq('walk0 call0 feet feet call0'),strides('2213222'),seq('walk1'),strides('23132232'),seq('walk2'),strides('1221233331'),seq('ground foot0 foot0 foot1 foot1 foot2')],check:c=>c.at==='under'&&c.has('chromeStill')&&c.done('chrome:lift2')},
+ {name:'The speaking tubes',steps:[verdict,seq('walk0 call0 pace2 call0 pace2 call0 pace4')],check:c=>c.f.walk?.at===8&&c.f.walk.reels[0]===3},
  {name:'The seventh portrait',steps:[rose,spy('living @spyDesk @spyWash @spire paperFace1')],check:c=>c.done('spy:living')&&c.state.flags.spy.face===1&&c.f.films.shadow.star},
  {name:'A substitute in the van',steps:[rose,spy('troupe @spyDesk @spyWash @spire @free copy3 copy3 @spire @spyWash staff agent1 hard @spyDesk post3 pick1 dotake map doubleRole1 commit wait')],check:c=>c.state.flags.spy.report.some(line=>line.includes('A double went'))},
  {name:'Feet first',steps:[go,seq('meet cutfare stepE stepE track1 stepE stepE stepE stepE live')],check:c=>c.done('chrome:fare')&&!c.has('chromeTeeth')},

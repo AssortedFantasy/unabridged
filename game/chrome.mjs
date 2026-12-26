@@ -4,9 +4,11 @@
 import {booth,tapeScene} from './chrome/tapes.mjs'
 import {downhill,ridingScene} from './chrome/descent.mjs'
 import {bonuses,court,verdictScene} from './chrome/verdict.mjs'
+import {bridge,walkScene,lifts} from './chrome/walk.mjs'
 import tests from './chrome/tests.mjs'
 
 const items={
+ chromeStill:{name:'Portable horizon',desc:'Two plumb lines. Hang them together to read the slope of the world.',slot:'tool',tags:'metal tool',traits:{focus:3,sail:2}},
  chromeTeeth:{name:'Button teeth',desc:'Buy an unscheduled stop on the knee train. In Twelve Towers or the Municipal Knee, take a free ride between them.',tags:'bone tool',slot:'charm',traits:{speed:1}},
  chromeSoles:{name:'Ramona’s stunt soles',desc:'The adhesive has a faint taste of pears. Only the very old remember why.',tags:'rubber garment',slot:'feet',traits:{speed:2,stealth:2}},
  chromeEye:{name:'Ceiling gun pearl',desc:'A spherical picture of four deserted rooms.',tags:'gem glass',slot:'charm',traits:{sight:3,focus:2}},
@@ -14,12 +16,14 @@ const items={
  chromeBike:{name:'Vertical motorcycle',desc:'Ramona had the kickstand extended down to sea level.',tags:'metal',slot:'mount',traits:{speed:4,fire:2}},
 }
 const places={
+ chromeBridge:{name:'The Walking Bridge',links:[],desc:'In the little wheelhouse above the ticket hall a blind pilot is reading the roads with the tips of her fingers. Below, a city of six million souls is preparing to stand up.'},
  chromeKnee:{name:'The Municipal Knee',links:['brass'],desc:'The lift takes you two miles up a chrome shin. Through the rain you can see the whole city bend. Taxis pour into the crease behind the joint like blood into a cut. On the station concourse a woman in a wet motorcycle suit is trying to buy the rights to a fist.'},
  chromeChute:{name:'The Downhill Freight',links:[],desc:'A single white line goes over the parapet. Beyond it the sound of the traffic changes key.'},
  chromeCourt:{name:'The Municipal Film Court',links:[],desc:'On the back of a sheet white faces appear and disappear as the film winds through. At the bench a judge in dark glasses whispers the names to his dog.'},
 }
 function scene(c){
  const f=c.f
+ if(c.at==='chromeBridge')return walkScene(c)
  if(c.at==='chromeChute')return ridingScene(c)
  if(c.at==='chromeCourt')return verdictScene(c)
  if(c.at!=='chromeKnee')return
@@ -33,6 +37,8 @@ function scene(c){
 }
 function actions(c,add){
  const f=c.f
+ if(c.at==='chromeBridge')return bridge(c,add)
+ lifts(c,add)
  if(c.at==='chromeCourt')return court(c,add)
  if((c.at==='spire'||c.at==='chromeKnee')&&c.has('chromeTeeth')){
    const out=c.at==='chromeKnee'
@@ -53,6 +59,9 @@ function actions(c,add){
    return
  }
  booth(c,add)
+ if(c.done('chrome:free')&&!f.cut)add('bridge',f.walk?'Resume the city’s walk':'Pilot the walking city',{hours:0,group:'Travel'},()=>{
+   c.move('chromeBridge');c.log('A blind woman puts your fingers to the needles. Six faces look back at you from the polished brass.')
+ })
  if(c.done('chrome:spoons')&&!f.cut)add('court','Visit the Municipal Film Court',{hours:0,group:'Travel'},()=>{c.move('chromeCourt');c.log('Lettice the mayor takes you in the back way, through a room of portraits hung up by their ears on washing lines.')})
  if(f.films.nerve&&!f.cut)add('chute',f.ride?'Resume the descent':'Visit the Downhill Freight',{group:'Travel',hours:0},()=>{c.move('chromeChute');c.log('Six thousand people asleep on a train with no brakes. Ramona starts the bikes one after another with the same kick.')})
 }
@@ -62,11 +71,12 @@ function journal(c){
  if(f.cut)return 'Back to the Municipal Knee above the Ninth Borough. Finish the rehearsal or eject the tape.'
  if(!f.films.nerve)return 'At the Municipal Knee above the Ninth Borough, film '+(!f.films.fare?'the station theft.':!f.films.dentist&&!f.films.rain?'the factory or the kiss warehouse.':'the tendon exchange.')
  if(c.done('chrome:spoons')&&!c.done('chrome:free'))return 'The Municipal Film Court above the Ninth Borough awaits a verdict. Cut the six portraits into loops.'
+ if(c.done('chrome:free')&&f.routes.length<3)return 'The Walking Bridge above the Municipal Knee. Pilot the city to a new landing. '+f.routes.length+' of three crossings made.'
  if(f.perfect.length===3)return 'Three freights cleared in single passes. Ramona’s bike is yours.'
  return 'Downhill Freight, Municipal Knee. Loads recovered — '+f.saved.map(a=>a.length).join(' / ')+' of 4 / 5 / 6. Clear each in one ride for a motorcycle.'
 }
 export default {
  id:'chrome',title:'The Municipal Knee',guide:{at:'brass',text:'Ride the lift up a chrome shin. Two stunt thieves need someone who can still move for free.'},
  places,items,scene,actions,journal,tests,bonuses,needs:['spy'],
- init:()=>({join:false,head:0,tapes:[],cut:'',films:{},links:[],soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[],gifts:Array(6).fill(null),loops:[],loan:null,strip:[]})
+ init:()=>({join:false,head:0,tapes:[],cut:'',films:{},links:[],soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[],gifts:Array(6).fill(null),loops:[],loan:null,strip:[],walk:null,anchor:'',routes:[],passengers:[[],[],[]]})
 }
