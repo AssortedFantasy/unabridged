@@ -19,8 +19,9 @@ import {tests} from './crypt/tests.mjs'
 import {flightStart,flightText,flightMenu,flightActions} from './crypt/flights.mjs'
 import {duetTests} from './crypt/duetTests.mjs'
 import {jawStart,jawMenu,jaw,jawText} from './crypt/jaw.mjs'
+import {coachStart,busStop,coachText,coach} from './crypt/coach.mjs'
 
-const init=()=>({...base(),...warStart(),...guilds(),...storyStart(),...endStart(),...flightStart(),...jawStart()})
+const init=()=>({...base(),...warStart(),...guilds(),...storyStart(),...endStart(),...flightStart(),...jawStart(),...coachStart()})
 function note(c,n,field) {
   const f=c.f,x=field[n]
   const line=[ages[tier(n)][0],stateText(x),'Lamp '+f.light+(f.hood?' hooded':''),'Dread '+f.pressure+'/12']
@@ -35,6 +36,7 @@ function scene(c) {
   if(f.encounter)lines.push(battleText(c,x))
   else if(f.panel==='flights')lines.push(flightText(c))
   else if(f.panel==='jaw')lines.push(jawText(c,field))
+  else if(f.panel==='coach')lines.push(coachText(c))
   else if(f.panel) {
     if(['map','row','column'].includes(f.panel))lines.push(suggestion(c,field,true))
     if(f.panel==='row')lines.push(ages[f.zone][0]+' · choose a row.')
@@ -63,6 +65,7 @@ function actions(c,add) {
   if(f.panel) {
     add('back','Back to the room',{group:'Expedition',hours:0},()=>page(c))
     switch(f.panel) {
+      case 'coach':return coach(c,add,field)
       case 'jaw':return jaw(c,add,field)
       case 'flights':return flightActions(c,add,field)
       case 'map': case 'row': case 'column': return mapActions(c,add,field)
@@ -83,6 +86,7 @@ function actions(c,add) {
   links(c,add)
   flightMenu(c,add,field)
   jawMenu(c,add)
+  busStop(c,add)
   menu(c,add,'map','map','Survey and pin a route','Mark a room by age, row and column. The pin follows changes to the dungeon.','I find my place on the old survey.')
   menu(c,add,'works','works','Work on the ground','Break walls, shut sluices, carry power or change the sources.','I run the cord round an iron hook.')
   menu(c,add,'pack','pack','Lamp and protection','Save light, use fuel or protect a crossing.','I turn the lamp over and look through the little window.')
@@ -95,6 +99,8 @@ function actions(c,add) {
 export default {
   id:'crypt',title:'The Long Funeral',places,items:{
     ...items,
+    cryptParasol:{name:'Paper parasol of the drowned bride',tags:'paper waterproof',slot:'offhand',traits:{rain:3,heart:1},desc:'The bride and the lamp boy made it in the back of the night coach.'},
+    cryptRingCoach:{name:'Coach inspector’s ring',tags:'silver metal',slot:'charm',traits:{focus:2,speed:1,haul:1},desc:'Two loops of silver for the strings at the stops.'},
     cryptPeg:{name:'Iss’s bridge peg',tags:'iron tool',slot:'tool',traits:{might:2,dig:2},desc:'A little piece of the last brace under the breathing bridge.'},
     cryptSnail:{name:'Pearl snail',tags:'shell',slot:'charm',traits:{luck:1},desc:'Eats through the pins of bronze gates. Keep in your pack.'},
     cryptChalk:{name:'Loy’s door chalk',tags:'chalk tool',slot:'tool',traits:{dig:2,focus:1},desc:'The bridge engineer showed me where to draw the hinge. Cross a stone wall on a sounding beneath the Glass Marches.'},

@@ -65,6 +65,12 @@ Your tunnels and sluices change the routes. An open passage or gap carries the s
 
 Completed scores open two-way stairs between the destinations. After six you can also link any two rooms you’ve visited. Pin one on the survey, stand in the other and compose a private stair. White goes in exactly the opposite direction. You have 16 knots. A new successful composition replaces the old crossing. All stairs carry you alone. The usual arrival hazards apply.
 
+### Night coach
+
+After restoring the Bridge of Teeth, dispatch a coach there. Pick up or set down one party at a time. Passengers only board and leave when you order it. The driver can take double stairs and your private stairs, cross gaps and use open tunnels. Sluices block a route. Steam or current adds a beat on entry. Water adds two with the paper bride aboard.
+
+Try to deliver four parties in each shift for the inspector’s ring. You have 22 beats on the first line, 48 on the second. You can undo any number of stops. Close the shift to keep your records. A peace treaty or a ferry charter from [A Bed in Madder](maze.md) adds a third seat. Winning all three mail stamps adds six beats.
+
 ## Connections
 
 Loy’s door chalk opens a wall on each ferry run in [A Bed in Madder](maze.md). Rescuing Edda lets you exchange the two processions once per score. The Bell from the well lets a bell pull pass through walls once per score. Both abilities are optional.
@@ -89,6 +95,8 @@ On the plaster cast, the following Red directions reach both voices on each scor
 After all six, go south, down and east from 1A1. Get the four people across at 2B2 in 16 beats by having Pel take everyone across one at a time and return alone. Retry for the two optional boxes. A prop allows load 6. A smoke pot adds six beats, water three, daylight two. The singers’ bowl gives four back. Rescue the school in the glassworks for a faster Bree and use the Bell from the well for a free lamp return.
 
 Saving the archive lets you keep two private stairs. The pearl snail opens bronze gates. The repaired bridge becomes a refuge with a passage to Whalebone Common once you’ve brought Edda back.
+
+On the first coach line, carry the stretcher straight home. Pick up the watch and the assessor. Deliver the assessor and collect the kitchen boy. Deliver the watch and then the boy. Take Mrs Proud to the bridge. On the second line, give Pel and the bride a ride together and deliver them both for a paper parasol.
 
 ### People and doors
 

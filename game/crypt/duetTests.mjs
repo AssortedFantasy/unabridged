@@ -4,6 +4,10 @@ const pulls=s=>[...s].map(k=>'crypt:bellStep'+k)
 export const score=(i,s)=>['crypt:flight'+i,...pulls(s),'crypt:cadence']
 export const tour=[...entry,...['00222010032','00321','122121132','331123230322100','010022230012','14200334421'].flatMap((s,i)=>score(i,s))]
 export const duetTests=[
+ {name:'Last fares on both lines',steps:[tour,
+   ['back','go2','go5','go1','underJaw','bear0','crossJaw3','bear0','crossJaw0','bear0','crossJaw2','bear0','crossJaw0','bear0','crossJaw1','braceJaw','night'].map(k=>'crypt:'+k),
+   ['2204410133','001145452233'].map((s,i)=>['crypt:coach'+i,...[...s].map(k=>'crypt:fare'+k),'crypt:payCoach'])
+ ],check:c=>c.done('crypt:allFares')&&c.has('cryptRingCoach')},
  {name:'My stair to the kitchen',steps:[tour,['back','go1','map','zone0','row0','pin0','flights','ownStair',
    'holdFile1','bellStep0','holdFile1','bellStep3','holdFile0','bellStep2','holdFile0','bellStep1','holdFile0','bellStep2','holdFile0','bellStep2',
    'cadence','back','echoStep0'].map(k=>'crypt:'+k)],check:c=>c.done('crypt:arch')&&c.at==='crypt1A1'},
