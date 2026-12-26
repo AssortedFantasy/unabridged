@@ -4,6 +4,9 @@
 // Each wrong ribbon leaves one silver coat. hall:tailors opens a one-way
 // mirror from Cloth Market to the gate, both ways for two surviving coats.
 import {story} from '../story.mjs'
+import {litterScene,litterActions,track} from './hall/litter.mjs'
+import {pantry,pantryText} from './hall/rooms.mjs'
+import {lunch} from './hall/tenants.mjs'
 
 const wedding = ['Kit','Polly','Crook']
 const wings = ['haBake','haBed','haKirk']
@@ -178,7 +181,20 @@ const memory = 'eye @haForge wage @haRoot @haByre lamb @haRoot @haFair pins @haR
 const truth = 'own wall boy wake'
 const steps = path => [...path].map(d=>'roll'+d).join(' ')
 const walk = steps('NEWWESENWSSNN')
+const born = road+' front will ash count button deliver r2 l1 l1 r2 out2 r0 r0 l1 out1 r0 l3 out0'
+const pip = s=>[...s].map(d=>'pip'+d).join(' ')
+const fitted = born+' lesson '+pip('NEEENN')+' finishSteps'
+const homes = fitted+' doors '+pip('NNEENSW')+' finishSteps pantry'
 export default story('hall','The Underwife of Hare’s End',String.raw`
++hallCradle|Sal’s tilting cradle|A little slatted roof with a pivot at its centre. The flying court of Vair has five palaces very like it.
++hallHinge|The thirteenth hinge|If you rest your cheek on it you can feel a heartbeat deep in the metal.
++hallShell|Eggshell coracle|Edra has cut seats out of the pith. It can carry six over a millpond.
++hallCrust|Thunder crust|Eat in the pantry or at Button Hill for 8 health.
++hallMoon|Butter moon|Eat in the pantry or at Button Hill for full health.
++hallSlice|Sinner’s slice|Share in the pantry or at Button Hill for bread and a herb.
++hallBull|The bull of Noon|The only bull you’ve met with fish swimming in its eyes.
+>hallHill|Button Hill|Down in the hollow is a farm with a ridgepole like a finger laid across a pair of lips.
+>hallRooms|The shared pantry|One room, three little houses. The aprons on the hook are full of rolled up maps.
 +hallLatch|Latch of Hare’s End|A turned brass hare with the end of somebody’s braid caught in the spring. Try it at the wedding gate to open a road to Stillwater.
 +hallFeather|Noll’s visiting card|One of his breast feathers. He will find you on Houndfell.
 +hallMitts|Jill’s red mittens|A double palm for taking the weight of the world.
@@ -312,20 +328,32 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %tune path:past path:pastcourt ${road} front drink recall|The singer|free1 !free0
 %vice path:past path:pastmill ${road} front drink recall|The millwright|free0 !free1
 %reach path:past path:pastfield path:trainwild path:takebear ${other} ${memory} share ${truth} field rollW rollN reach|By hand|free0 reach
+%babies ${born} gate button|Three new houses|#hall:triplets +hallCradle @hallHill
+%steps ${fitted} doors pipN unpip takebeat1 pipE restartSteps ${pip('NNEENSW')} finishSteps|Pins and hinges|#hall:thirteen +hallHinge
+%people ${homes} cross0 post postunder settleGhost cross2 post postglass settleGhost cross1 post postvine settleGhost crossing|Dot’s passengers|#hall:crosses @still
+%loaf ${homes} room1 fold post poststill fold post postvine fold bake2 eathallSlice|Three flavours|+hallSlice +herb
+%herd ${homes} post poststill room1 post postcoast room2 post posthigh cry0 post postsky cry1 room0 post postcourt room2 cry2 door enterRoom|Calling the lost cattle|+hallBull #hall:bull @hallRooms
 `,{
   needs:['path'],
   guide:{at:'fell',text:'At the wedding gate, go in to save the bride and her family or find a way into the walls.'},
   enrich:{
+    hallCradle:{slot:'tool',tags:'wood tool',traits:{haul:2,focus:1}},
+    hallHinge:{slot:'charm',tags:'iron metal',traits:{spirit:2,craft:1}},
+    hallShell:{slot:'back',tags:'shell boat',traits:{sail:3,rain:2}},
+    hallBull:{slot:'mount',traits:{might:3,haul:3}},
+    hallCrust:{tags:'bread grain food'},hallMoon:{tags:'bread food'},hallSlice:{tags:'bread herb food'},
     hallMitts:{slot:'hand',tags:'cloth garment wool red',traits:{warmth:2,guard:1,haul:1}},
     hallLatch:{slot:'offhand',tags:'brass metal tool',traits:{spirit:1,focus:1}},
     hallFeather:{slot:'charm',tags:'feather black',traits:{sight:1}}
   },
   scene(c) {
     const {at,f}=c
+    if(at==='hallRooms')return pantryText(c)
+    if(at==='hallHill')return litterScene(c)
     if(at==='haRoll') return mapText(f)
     if(at==='haRoot' && f.wage && f.lamb && f.pins && !f.wake)
       return f.recalled===3?'You remember the whole of it.': ['Who carried the lime?','Who closed the wall?','Who fetched the parson?'][f.recalled||0]
-    if(at==='haGate' && f.end) return news(f)+(f.count&&!f.silver&&loose(f).length?'\nNoll is still counting.':'')
+    if(at==='haGate' && f.end) return [news(f),f.count&&!f.silver&&loose(f).length?'Noll is still counting.':'',litterScene(c)].filter(Boolean).join('\n')
     if(![...wings,'haFeast'].includes(at)) return
     const i=toll(f)
     const text=[news(f)]
@@ -338,12 +366,17 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
   },
   journal(c) {
     const f=c.f
+    const trail=track(c)
+    if(trail)return trail
     if(f.end&&f.count&&!f.tailors&&loose(f).length)return news(f)+'. '+(f.promise?'Bring '+loose(f).length+' cloth to Cloth Market for the other brides.':f.silver?'Offer work to the other brides at the wedding gate.':'Count again with Noll at the wedding gate.')
     if(f.end && f.count) return news(f)+'. '+(f.deed?'Crook is married to the house.':f.sea?'Look for Jill at Shingle Bay.':f.drift?'Jill walks the hills.':f.sleep?'Jill still holds up Hare’s End.':'Hare’s End is burnt.')
     if(f.front&&!f.end) return news(f)+'. '+(wedding.some((_,i)=>waiting(f,i))?'Next bell after a knock — '+wedding[toll(f)]+'. ':'')+'Settle the wedding at the high table in Hare’s End on Houndfell.'
   },
   actions(c,add) {
     const {at,f}=c
+    if(at==='haGate'||at==='hallHill')litterActions(c,add)
+    if(f.thirteen)pantry(c,add)
+    if(at==='hallRooms'||at==='hallHill')lunch(c,add)
     if(at==='haGate'||at==='haFeast'||at==='market')silver(c,add)
     if(at==='haRoot'&&f.wage&&f.lamb&&f.pins&&!f.wake) memories(c,add)
     if(at==='haRoot'&&f.eye&&!f.share&&['hand','house','oath','oracle','bear','clock'].includes(c.job))

@@ -32,6 +32,24 @@ If all three captives escape, ask about dreaming houses at the [Sleepers’ Exch
 
 After the vigil at [Penny Stairs](grief.md), you can answer Polly’s jam-paper call without a skill check. In turn, the whole wedding party escaping lets you call on the bakers at Penny Stairs.
 
+## Button Hill
+
+After any ending, **count heads with Noll** at the wedding gate. Follow him to another house on the moor. Sal needs help delivering three little houses of her own. Nothing you do here changes who survived the wedding.
+
+Each rider pulls on the pivot by their weight times their position. Add up the four pulls. Keep the total within three either way. A slide into an occupied spot swaps the two riders. Catch each baby at zero with the pull no further than one from level. You can reset the whole roof.
+
+The oldest house starts at C4, the second at B4 and the youngest at A4. All face north. During a dance, everyone walks one square each beat. Only the caller can change direction. At an edge, houses bounce back a square and continue in that direction. They can share a square. Calls pass in birth order. You can substitute a different caller once per dance. Undo or restart freely. Noll knows the steps if you need them.
+
+The bridge clerk’s loop from [The Swans of Vair](royal.md) makes balancing easier. Bring Sal’s work back to the Swan Rail for a way to change formation during the dive. Land at the Queens’ Pool and return to Button Hill for a third dance. A perfect landing gives an extra beat in each new dance.
+
+### The shared pantry
+
+After the thirteen doors, visit each house through the pantry at Button Hill. **Move** changes its address in three hours. You stay inside. Step out through a door and you can use the pantry again at that address. You always have stairs back to Sal. The houses can only share an address at Button Hill.
+
+- In Wick, take a cross from Dot and move the little church to the place its passenger misses.
+- In Peck, fold in flavours from up to three different places per loaf. Check the chart for their effects on rise and salt. Eat your baking here or outside Sal’s house.
+- In Drum, check the tower chart. Its trumpet calls along two straight legs, from Drum through Peck to Wick. Arrange the houses in an L on the numbered grid.
+
 ## Spoilers
 
 ### Six knocks, three rescues
@@ -70,3 +88,23 @@ To free Jill as well, start at Hill and go **north, east** for Polly, **west, we
 If you took the house to sea, visit Jill at Shingle Bay with cloth for **Jill’s red mittens**. They give Warmth 2, Guard 1 and Haul 1. Take wood to help her with the chandler’s step.
 
 Speak to Kit and Polly to stand for them in the bakery yard if both lived. If only one did, help the survivor. With Polly and Crook alive you can pursue an inquest or keep quiet and help them write down the history of the houses.
+
+### Birth and walking
+
+Slide Drum right, Peck left twice and Drum right. Catch Drum. Slide Wick right twice and Peck left. Catch Peck. Slide Wick right and Noll left. Catch Wick. Crook in the wall, his written history, Jill’s mittens or the bridge clerk’s loop increase the maximum pull to four.
+
+Use these calls in any birth order. Let the normal caller take each beat.
+
+- Walking lesson · north, east, east, east, north, north.
+- Thirteen doors · north, north, east, east, north, south, west.
+- Royal nursery · north, north, east, east, north, north, north.
+
+Jill sleeping, the history or inquest, the chandler’s bench or a perfect landing adds one beat. The bonuses don’t stack. Catch the nursery to keep the Eggshell coracle, visit the Queens’ Pool from Button Hill and station a house there.
+
+### The tenants
+
+Take Aven to the Lantern Sea, Pearl to the Red Cantons and the window god to the Glass Marches. Finish all three for a gem and a passage to Stillwater.
+
+For Thunder crust use Stillwater and the Glass Marches. For Butter moon use Shingle Bay, Stillwater and the Last Court. For Sinner’s slice use Button Hill, Stillwater and the Red Cantons. First time baking all three pays 12 coin.
+
+For the bull of Noon put Peck at Shingle Bay, Wick at Stillwater and Drum at the Windward Steps. Call, move Drum to the Blue Stair, call again, move Wick to the Last Court and make the last call from Drum.

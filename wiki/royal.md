@@ -25,6 +25,8 @@ You can walk away at any stage and come back later. Time away never advances the
 
 The Three-knot sash from [the fencing yard](lists.md) or Blade 3 speeds up signal practice. A Lightning root from [Six o’Clock Pier](kite.md) lets you skip one layer each attempt. The bridge clerk’s loop gives Focus and Guile. Land without wrecks or dropped cargo to get the Pinion of the first swan for Speed, Sail and Spirit.
 
+Take the loop to Button Hill after [the wedding at Hare’s End](hall.md) for an easier birth. After delivering Sal’s triplets, hang her cradle under the flock before starting a dive. Once per layer you can swap two birds across a third for free. Add the left bird’s wing points minus the right bird’s to the pull each time. Keep it within two either way. After landing, visit Button Hill for a dance that connects the two settlements.
+
 ## Spoilers
 
 ### Election routes

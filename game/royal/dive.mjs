@@ -17,6 +17,7 @@ export function launch(f){
  const t=tally(f.plan)
  const d={turn:0,drop:-1,lanes:fields.map(i=>t.post.indexOf(i)),wing:fields.map(()=>3),loose:fields.map(()=>false),plate:fields.map(()=>Number(f.ruler===0)),bread:f.ruler===4?3:1,song:(f.ruler===2||f.ruler===5?4:2)+Number(f.lesson),gun:f.ruler===1,chorus:f.ruler===3,root:f.root}
  if(f.ruler===2)d.loose[2]=true
+ if(f.harness){d.swing=0;d.swung=false}
  for(let k of f.sent){
    const [,, ,kind,...ids]=meetings[k]
    if(kind==='free')d.loose[ids[0]]=true
@@ -30,7 +31,7 @@ const status=(d,i)=>houses[i]+' '+d.wing[i]+(d.plate[i]?' +'+d.plate[i]+' plate'
 const lost=d=>fields.filter(i=>!d.loose[i]||!d.wing[i])
 const namesOf=ids=>ids.map(i=>houses[i]).join(', ')||'none'
 function counts(d){
- return d.song+(d.song===1?' whistle · ':' whistles · ')+d.bread+(d.bread===1?' loaf':' loaves')+(d.chorus?' · chorus ready':'')+(d.gun?' · cannon ready':'')+(d.root?' · lightning ready':'')
+ return d.song+(d.song===1?' whistle · ':' whistles · ')+d.bread+(d.bread===1?' loaf':' loaves')+(d.chorus?' · chorus ready':'')+(d.gun?' · cannon ready':'')+(d.root?' · lightning ready':'')+(d.swing!=null?' · cradle pull '+d.swing:'')
 }
 export function papers(f){
  const d=launch(f)
@@ -39,6 +40,10 @@ export function papers(f){
 const limit=f=>f.ruler===5?3:2
 export function letters(c,add){
  const f=c.f,t=tally(f.plan)
+ if(c.done('hall:triplets'))add('harness',f.harness?'Take Sal’s cradle down':'Hang Sal’s cradle under the flock',{group:'Rigging',hours:0,hint:'Before each layer you may trade two birds across a third for free. Keep accumulated pull within ±2.'},()=>{
+   f.harness=!f.harness
+   c.log(f.harness?'Noll holds one end of a line in his beak. You string the flock like a row of white beads. The difference in wing points will put a pull on the line.':'The rook cocks an eye at the distant ground. “Good luck to you, then.”')
+ })
  for(let k of t.letters){
    const [name,text,effect,kind,i]=meetings[k],on=f.sent.includes(k)
    add('read'+k,(on?'Recall':'Send')+' · '+name,{group:'Under the rail',hours:0,hint:names[k[0]]+' & '+names[k[1]]+' · '+effect+'.',disabled:!on&&(f.sent.length>=limit(f)?'Recall a letter first.':kind==='free'&&launch(f).loose[i]?'Already free.':'')},()=>{
@@ -87,6 +92,7 @@ export function steer(d,op){
    if(ch==='*')a.song++
  })
  a.turn++
+ if(a.swing!=null)a.swung=false
  return a
 }
 function summary(a){
@@ -119,6 +125,13 @@ export function fly(c,add){
  if(d.turn===sky.length){
    add('again','Recall the dive',{group:'Signal cage',hours:0,hint:'Return to the letters and recover every supply. Keep the election.'},()=>recall(c))
    return
+ }
+ if(d.swing!=null&&!d.swung)for(let j=0;j<3;j++){
+   const l=d.lanes[j],r=d.lanes[j+2],pull=d.swing+d.wing[l]-d.wing[r]
+   add('swing'+j,'Trade '+houses[l]+' with '+houses[r],{group:'Sal’s cradle',hours:0,disabled:Math.abs(pull)>2?'Pull '+pull+' outside ±2.':'',hint:'Once this layer before moving. Add left wing minus right. Pull becomes '+pull+'.'},()=>{
+     d.swing=pull;d.swung=true;d.lanes[j]=r;d.lanes[j+2]=l
+     c.log('The cradle seesaws. At each end a little wash of tiles tumbles off into the sky.')
+   })
  }
  if(d.song)for(let j=0;j<5;j++){
    const near=d.lanes.slice(d.chorus?Math.max(0,j-1):j,d.chorus?j+2:j+1).filter(i=>!d.loose[i])

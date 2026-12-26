@@ -6,7 +6,7 @@ import {papers,letters,diving,fly} from './royal/dive.mjs'
 import {poolScene,poolActions,poolJournal} from './royal/pool.mjs'
 import {tests} from './royal/tests.mjs'
 export default {
- id:'royal',title:'The Swans of Vair',
+ id:'royal',title:'The Swans of Vair',needs:['hall'],
  guide:{at:'sky',text:'Manage a royal election on five flying palaces before the swans that carry them dive into a grave.'},
  places:{
    royalRail:{name:'The Swan Rail',links:['sky'],desc:'A hundred snowy miles of feathers, so close you can see water globes rolling along the shafts. Between the palaces on the five great backs, footbridges rise and fall like lacemakers’ fingers.'},
@@ -19,7 +19,7 @@ export default {
    royalPlume:{name:'Pinion of the first swan',tags:'feather wing sail white',slot:'back',traits:{speed:2,sail:2,spirit:1},value:20,desc:'A white feather long enough to serve as the mast and sail of a very small ship.'},
    royalLoop:{name:'Bridge clerk’s loop',tags:'cord tool',slot:'tool',traits:{focus:2,guile:1},value:8,desc:'A loop of horsehair that pulls a hundredweight of bridge and picks the lock of a letter case.'}
  },
- init:()=>({stage:0,plan:'',ruler:5,aim:-1,chooser:false,sent:[],lesson:false,root:false,dive:null,wreck:[],drop:-1,hara:false,
+ init:()=>({stage:0,plan:'',ruler:5,aim:-1,chooser:false,sent:[],lesson:false,harness:false,root:false,dive:null,wreck:[],drop:-1,hara:false,
    panel:'',ask:0,found:[],depo:['','','','',''],pin:false,missed:false,solved:false,verdict:''}),
  scene(c){
    const f=c.f

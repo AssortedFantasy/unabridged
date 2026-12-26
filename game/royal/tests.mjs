@@ -7,7 +7,11 @@ const court=[descent,R('grey seek0 seek1 seek2 seek3 seek4')]
 const hear=(i,how)=>R('ask'+i+' show'+i+' '+how)
 const find=R('pin pin1 trial charge0')
 const bench=[court,hear(0,'open'),hear(1,'open'),hear(2,'quiet'),hear(3,'quiet'),hear(4,'open'),find,'royal:bench']
+const H=s=>s.split(' ').map(k=>'hall:'+k)
+const houses=['go:green','go:woods','go:fell','go:haGate',H('front will ash count button deliver r2 l1 l1 r2 out2 r0 r0 l1 out1 r0 l3 out0 gate'),'go:fell','go:sky','go:royalRail','royal:clerk',plan('0130240'),'royal:ring',R('harness dive swing0 still swing1 again harness')]
+const nest=[houses,descent.slice(1),R('fell'),'go:haGate',H('button lesson pipN pipE pipE pipE pipN pipN finishSteps nest pipN pipN pipE pipE pipN pipN pipN finishSteps swan')]
 export const tests=[
+ {name:'Sal’s cradle and the royal nursery',steps:nest,check:c=>c.done('hall:roost')&&c.at==='royalPool'&&c.has('hallShell')},
  ...['0143123','0134201','0102434','0301423','0324101'].map((p,i)=>({name:'crown '+i,steps:[start,'royal:chalk','royal:aim'+i,plan(p),'royal:ring'],check:c=>c.done('royal:elected'+i)})),
  {name:'bring all five down and try the prior',steps:bench,check:c=>c.has('royalPlume')&&c.has('royalSpade')&&c.done('royal:trace')},
  {name:'take office',steps:[court,R('ask0 show2 show0 quiet ask1 favour ask2 show2 quiet ask3 favour ask4 favour pin pin0 pin1 trial charge2 charge0 regent')],check:c=>c.has('royalCrown')&&!c.done('royal:trace')},
