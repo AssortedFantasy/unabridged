@@ -11,6 +11,11 @@ const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPi
 // Supplies top out at five stages even before any equipment.
 const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
 export const tests=[
+  {name:'the patients move the kitchen, the jury of seven connections defends the hill',steps:[dogs,
+    v('littleroads littlekey littleB1 littleD1 littlehall littleC2 littleC1 littleheart littleD1 littleC2 desk watch map level2 roomC2 roomC3 dig roomC4 dig build works buildmotor desk map level1 roomD1 roomE1 dig roomE2 dig roomE1 build works buildkeep desk kennel littleroads littlebolt littleC4 littleB1 littlefrost littleE2 littleC1 littlesecond littleE1 littleC3 littlewell littleC4 littleE1 desk'),watch(8)],
+    check:c=>c.done('vault:neighbours')&&c.f.rooms[7].site==='kitchen'&&c.has('vaultLane')&&c.f.invader?.at===12},
+  {name:'take the alley past a steel bulkhead',steps:[start,whistle('kennel tinKey SSEWNN desk map level2 roomC2 roomC3 dig roomC2 seal desk kennel littleroads littlekey littleC1 littleC3 desk watch map level3 roomC3')],
+    check:c=>c.f.rooms[7].closed&&c.f.rooms[2].alley===12&&c.f.kennel.used.includes('key')},
   {name:'two dogs in the village under the table',steps:[dogs,v('dogservice tintrace0 tindutyaid tinchange tinreset tinroomC2 tindutyguard desk watch')],
     check:c=>c.done('vault:tinHall')&&c.has('vaultValve')&&c.f.kennel.team[1].at===1&&c.f.watch===1},
   {name:'wind back a steam burn then wait for the pipes',steps:[start,whistle('kennel tinKey SSEWNN tinFrost WWSS tinundo ZSSNNNEE')],

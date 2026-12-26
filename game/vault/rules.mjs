@@ -99,9 +99,12 @@ export const sections = {
 }
 export const intact = r=>r.cut&&!r.ruin&&!r.closed
 export const walk = r=>intact(r)&&r.wet<3
+// Only pathfinding and raids use roads. Roof span, gravity, noise,
+// mining, guard range and pumps still use physical neighbours.
+export const roads=(rooms,i)=>rooms[i].alley===undefined?around(i):[...around(i),rooms[i].alley]
 export function route(rooms,start=gate,pass=walk) {
   const dist={[start]:0},q=[start]
-  for (const i of q) for(const j of around(i)) if(!(j in dist) && pass(rooms[j],j)) {
+  for (const i of q) for(const j of roads(rooms,i)) if(!(j in dist) && pass(rooms[j],j)) {
     dist[j]=dist[i]+1
     q.push(j)
   }
@@ -109,10 +112,13 @@ export function route(rooms,start=gate,pass=walk) {
 }
 export function powered(f) {
   const on=new Set()
+  const belt=f.kennel?.ways?.bolt
   for(const [i,r] of f.rooms.entries()) if(intact(r)&&((r.site==='motor'&&(r.wet||r.type==='h'||r.hook))||(r.rig==='vane'&&f.wind>=2))) {
     on.add(i)
-    for(const j of on) for(const k of around(j))
-      if(intact(f.rooms[k])&&f.rooms[k].rails) on.add(k)
+    for(const j of on){
+      if(belt?.includes(j)&&belt.every(n=>intact(f.rooms[n])))for(const n of belt)on.add(n)
+      for(const k of around(j))if(intact(f.rooms[k])&&f.rooms[k].rails)on.add(k)
+    }
   }
   return on
 }

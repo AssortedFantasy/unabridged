@@ -1,5 +1,7 @@
 import { lineGuard } from './politics.mjs'
 import { dogGuard } from './dogwork.mjs'
+import { bell } from './littleroads.mjs'
+import { roads } from './rules.mjs'
 import { bonus,skill } from './plant.mjs'
 import { gate,around,active,route,pos,row,intact,workers,hurt,mood,list,buy,plus,addAll,records,height,spend,need } from './rules.mjs'
 import { level,roadDuty } from './work.mjs'
@@ -18,13 +20,14 @@ const scouts=f=>workers(f).filter(p=>!p.hurt&&p.job==='scout')
 const road=f=>route(f.rooms,gate,f.invader?.kind==='eels'?intact:undefined)
 function path(f) {
   const d=road(f),i=f.invader.at
-  return around(i).filter(j=>j in d).sort((a,b)=>d[a]-d[b])[0]
+  return roads(f.rooms,i).filter(j=>j in d).sort((a,b)=>d[a]-d[b])[0]
 }
 export function defences(c,next=true) {
   const f=c.f
   const b=f.invader,i=b.at,r=f.rooms[i],d=route(f.rooms),troop=guards(f)
-  const fort=active(f,'keep',d).some(j=>j===i||around(j).includes(i))
-  const reach=f.stand===-1||f.stand===i||around(i).includes(f.stand)&&f.stand in d
+  const far=bell(f,i)
+  const fort=active(f,'keep',d).some(j=>j===i||around(j).includes(i)||j===far)
+  const reach=f.stand===-1||f.stand===i||(around(i).includes(f.stand)||f.stand===far)&&f.stand in d
   const rifles=b.kind==='volley'&&!fort&&r.trim!=='scales'
   const swords=Math.min(troop.length,f.stock.arms)
   const trained=troop.reduce((n,p)=>n+1+Math.floor(level(p,'blade')/2),0)

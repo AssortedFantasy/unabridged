@@ -30,6 +30,21 @@ Pepper mirrors Brass east to west. You can switch to matching directions or call
 
 Take the **Two-hole whistle** to [The Spare Arms](reliquary.md) in Kettle Country to aim shots from the rafters. Nell can make living collars that give the dogs a second charge on their searches. Bring a **Hinge of living clay** back to the firing lanes for a shortcut with the stretcher.
 
+### The little High Street
+
+Each family brought up by a dog offers a new way of joining two rooms. Pick two open rooms under **The little High Street**. Moving or removing a connection is free. Seal either end to interrupt service.
+
+| Connection | Use |
+|---|---|
+| Quince’s short cut | The two rooms are one walking step apart for work, stock, trade and attackers. Guard range and digging still follow the walls. |
+| Aqueduct | Send up to two water each watch, after springs and before gravity. C1 drains it away. |
+| Kiln belt | Carry power either way without extra rails. Connect to the rest of your rail network at either end. |
+| Speaking tube | A Fighting step or guard stand at one end also protects the other during a siege. |
+| Penny railway | Send up to eight goods from one pile to another before hauling, even in a flood. C1 takes direct delivery. |
+| Moving house | Swap two accessible sites, including assignments and bedroom reservations. Check for newly weak roofs. Machinery, carvings, piles and seams stay where they were. |
+
+Each first use goes into the chronicle. Get three working to open Cherry Lane, a second walking short cut with its own endpoints.
+
 ### Water, roofs and power
 
 A tilde on the plan gives water depth. A spring adds one water each watch, three on every sixth. Water drops down shafts, then spills sideways at three. At three it also blocks traffic. Cap the spring and bail from next door. A screw pump drains itself and adjacent rooms by one each watch or three with power. It works even under water.

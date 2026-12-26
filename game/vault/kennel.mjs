@@ -4,8 +4,10 @@
 import {gate,buy,records,addAll,list,pos} from './rules.mjs'
 import {prepare,order,runs,command,step,rewind,describe,summary} from './underside.mjs'
 import {plan,report,planText} from './dogwork.mjs'
+import {little,littleText,littleItems} from './littleroads.mjs'
 
 export const dogItems={
+  ...littleItems,
   vaultWhistle:{name:'Two-hole whistle',tags:'tool tin',slot:'tool',traits:{wild:1,sight:1},desc:'The treble calls Brass. The bass calls Pepper. Carry to the Spare Arms in Kettle Country for help in the firing lanes.'},
   vaultValve:{name:'Hinge of living clay',tags:'clay ceramic medicine',slot:'charm',traits:{heart:1,vigor:4},desc:'The red door in a dog’s heart. Bring to the Spare Arms to give the ambulance train a shortcut.'},
 }
@@ -92,6 +94,7 @@ const rules='One wind per whistle. Anyone found follows that dog until it return
 export function underText(f){
   const k=f.kennel
   if(f.page==='dogservice')return planText(f)
+  if(f.page==='littleroads')return littleText(f)
   if(k.run)return title(body(k).id)+'\n\n'+describe(k.run)
   return [!k.done.length?'Rind puts her tin dog on its back. There’s a model of Smallbeer under each of its feet. In the first one a woman with a broom is tapping on the glass.':'Rind keeps both hills on the table now, one above and one below. Whistle walks leave the town watch where it is.',
     report(f),k.power?'Living collars · '+k.power+' charges per search.':'',
@@ -107,9 +110,9 @@ export function openKennel(c,add){
 }
 export function underActions(c,add){
   const f=c.f,k=f.kennel
-  if(f.page==='dogservice'){
+  if(f.page==='dogservice'||f.page==='littleroads'){
     add('kennel','Back to the tin dogs',{hours:0},()=>{f.page='kennel';c.log('The dogs stand at attention.')})
-    return plan(c,add)
+    return f.page==='littleroads'?little(c,add):plan(c,add)
   }
   if(active(k))return whistle(c,add)
   const launch=id=>{
@@ -127,6 +130,10 @@ export function underActions(c,add){
   if(next)launch(next)
   else launch('mail')
   if(k.done.includes('key')){
+    add('littleroads','The little High Street',{group:'Under the table',hours:0,hint:'Join rooms through the old village. Each family brings a new kind of connection.'},()=>{
+      f.page='littleroads';k.ways??={};k.used??=[];k.laying=''
+      c.log('Quince chalks a little door on the wall. Something pink comes through it. A finger, bigger than the house.')
+    })
     add('dogservice','Dog service',{group:'Under the table',hours:0,hint:'Trace a real patrol. Dogs work on each watch.'},()=>{f.page='dogservice';c.log('A new board, the size of a window, with thirty-five little pins.')})
     if(k.done.includes('bolt')||k.power||c.done('vault:piece3'))launch('heart')
     if(!k.power){

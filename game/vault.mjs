@@ -18,6 +18,7 @@ import { lineActions,roadText,foundOffice,enterOffice } from './vault/line.mjs'
 import { tests } from './vault/replays.mjs'
 import { dogItems,openKennel,underActions,underText } from './vault/kennel.mjs'
 import { dogWatch } from './vault/dogwork.mjs'
+import { crossings } from './vault/littleroads.mjs'
 
 function init() {
   return {
@@ -49,7 +50,7 @@ function watch(c) {
   const f=c.f,news=[...dogWatch(f),...climate(c),...weather(c,display(f,1))]
   f.watch++
   if(f.donkey){f.donkey--;plus(f.stock,'wood',3);news.push('Three wood from the candle donkey.')}
-  news.push(...produce(c),...utility(c),...restKin(c),...fight(c),...caravan(c),...ship(c),...lineWatch(c))
+  news.push(...produce(c),...utility(c),...restKin(c),...crossings(c),...fight(c),...caravan(c),...ship(c),...lineWatch(c))
   f.news=news
   if(f.watch===1)c.log('On the first watch everyone comes to eat in their best clothes. Even the dog has a collar cut out of the red part of a playing card.')
   c.log('Watch '+f.watch+'. '+(news.join(' ')||'Quiet all the way down.'))
@@ -155,7 +156,7 @@ function controls(c,add) {
     page(add,f,'duty','Personal duty','Skills and equipment affect the entire watch.','Surface office')
     page(add,f,'book','Read the handbook','Running Smallbeer.','Records',{history:0})
     page(add,f,'past','Town chronicle','Last thirty notices.','Records',{history:0})
-  } else if(p==='kennel'||p==='dogservice')underActions(c,add)
+  } else if(['kennel','dogservice','littleroads'].includes(p))underActions(c,add)
   else if(['map',...subdivisions].includes(p))survey(c,add,wreck,orders)
   else if(['catalog','patterns','choice','intake'].includes(p))make(c,add)
   else if(p==='duty')duties(c,add)

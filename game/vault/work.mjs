@@ -1,4 +1,5 @@
 import { sky,extraLoads,skill } from './plant.mjs'
+import { goods as sendGoods } from './littleroads.mjs'
 import { row,pos,rock,plans,around,near,active,route,powered,list,need,spend,addAll,plus,workers,mood,buy,page } from './rules.mjs'
 
 // A workplace takes one worker. Products stay on the floor until the hauling
@@ -178,7 +179,7 @@ export function produce(c) {
     const hand=p||free.sort((a,b)=>level(b,skill)-level(a,skill)||b.morale-a.morale)[0]
     const {bill,goods,why}=form(c,i,k,d,on,hand)
     const problem=why||need(f,bill)||(!hand?'no hand':hand.hurt?'injury':'')
-    if(problem){miss.push(pos(i)+' '+problem);continue}
+    if(problem){miss.push(pos(i)+' '+problem.replace(/\.$/,''));continue}
     if(!p)free.shift()
     hand.work=i
     spend(f,bill)
@@ -197,6 +198,7 @@ export function produce(c) {
     practiced(p,'blade')
     if(active(f,'keep',d).length)practiced(p,'blade')
   }
+  sendGoods(c,notes)
   const cargo=haul(c,d,on)
   if(cargo)notes.push(cargo)
   if(miss.length)notes.push('Idle · '+miss.join(', ')+'.')

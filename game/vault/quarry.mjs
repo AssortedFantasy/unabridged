@@ -1,4 +1,5 @@
 import { sky,total,digBonus,install,fixtures } from './plant.mjs'
+import { drink,roadMark } from './littleroads.mjs'
 import { gate,pos,row,around,rock,plans,sections,short,page,buy,route,frontier,intact,span,powered,tide,plus,list,addAll,records,hurt,workers } from './rules.mjs'
 
 export function collapse(c,i) {
@@ -22,6 +23,7 @@ export function weather(c,siphon) {
     if(r.type==='h'&&r.wet)r.wet--
     if(i===gate)r.wet=0
   }
+  drink(c,out)
   for(const [i,r] of rooms.entries()) if(intact(r)&&r.wet) {
     const down=rooms[i+5]
     const keep=r.lip?2:0
@@ -58,9 +60,10 @@ export function mapText(f) {
   if(!view)return pos(i)+' · No sound comes through. Open a neighbouring face or order a survey.'
   const [name,yieldBag,desc]=rock[r.type]
   const status=r.cut?[
+    roadMark(f,i),
     r.site?plans[r.site][2]:'',
     r.closed?'Open from next door to restore traffic.':r.ruin?'The fittings are still there under the fall.':
-      r.wet>=3?'Under water. Bail from next door.':!(i in d)?'No path to C1.':d[i]+' steps from the gate.',
+      r.wet>=3?'Under water. Bail from next door.':!(i in d)?'No path to C1.':d[i]+(d[i]===1?' step':' steps')+' from the gate.',
     span(f,i)?(r.strain?'Will collapse next watch!':'Will crack next watch.')+' A post protects this roof and eases its neighbours.':'',
     r.plug?'Spring capped.':'',r.lip?'Retains 2 water.':'',r.rails?'Rail and power shaft laid.':'',
     r.rig?fixtures[r.rig][0]+' · '+fixtures[r.rig][3]+(r.rig==='cistern'?' Holds '+r.tank+'.':''):'',
