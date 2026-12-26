@@ -17,6 +17,7 @@ import {names,top,title,count,keys,figure} from './dream/thread.mjs'
 import {overview,school,weave} from './dream/loom.mjs'
 import {house,pension,agenda,wake,tick,contact} from './dream/day.mjs'
 import tests from './dream/tests.mjs'
+import {reed,stage,band,invite,reprise} from './dream/band.mjs'
 
 const nights={R:lin,G:sash,T:bram,D:noon,X:tam}
 const materials=[
@@ -52,6 +53,7 @@ export default {
   id:'dream',title:'The Fifth Bed',needs:['path'],
   guide:{at:'veil',text:'At the Sleepers’ Exchange, learn to have someone else’s dream and change what happens in the morning.'},
   places:{
+    dreamStage:{name:'The theatre on the thumb',links:[],desc:'A velvet curtain slides across a blade of grass. Beneath it a woman in a dark coat sits tuning an instrument no bigger than the full stop at the end of this sentence.'},
     dmHouse:{name:'Sleepers’ Exchange',links:['veil'],desc:'Four iron beds in the back room of a little dairy. Over each pillow a framed sampler. In the space between the beds the floor is scoured white by the passage of something heavy.'},
     dmNight:{name:'Inside a dream',desc:c=>{
       const k=top(c.f)?.id
@@ -60,6 +62,8 @@ export default {
     dmTown:{name:'Book of possible lives',desc:'From here the streets are as small and clear as the lines on a palm. From inside them, as wide as the rivers of the plain.'}
   },
   items:{
+    dreamReed:reed,
+    dreamBaton:{name:'Eyelash in a silver case',desc:'Conduct a difficult room without raising your voice.',slot:'hand',tags:'silver instrument',traits:{focus:2,speech:2}},
     ...crafted,
     dmDrop:{name:'Missing raindrop',desc:'Work into salt at the exchange. Keep one for the fifth bed.'},
     dmWing:{name:'Gull feather of sleep',desc:'Use on Sash’s routes or work into cloth. Keep one for the fifth bed.'},
@@ -68,10 +72,11 @@ export default {
     dmBook:{name:'Book of possible lives',slot:'offhand',traits:{lore:1,heart:1},desc:'Put a town together on paper at the Sleepers’ Exchange.'},
     dmStamp:{name:'Pillow stamp',desc:'Use at the Fox and Firkin for a short way back to the Sleepers’ Exchange.'}
   },
-  init:()=>({nights:[],promises:{},days:{},visits:{},learned:{},post:{},gifts:{},shared:{}}),
+  init:()=>({nights:[],promises:{},days:{},visits:{},learned:{},post:{},gifts:{},shared:{},songs:{},halls:{}}),
   scene(c){
     const {f,at}=c
     if(at==='dmHouse')return house(c)
+    if(at==='dreamStage')return stage(c)
     if(at==='dmTown')return book.scene(c)
     if(at!=='dmNight'||!top(f))return
     return overview(c)+'\n\n'+(f.page?school(c):f.hand?tam.stairText(f):nights[top(f).id].scene(c))
@@ -83,12 +88,14 @@ export default {
     })
     if(at==='dmHouse'){
       pension(c,add)
+      invite(c,add)
       visit(c,add)
       bench(c,add)
       if(c.has('dmBook'))add('map','Open the book of possible lives',{group:'Tam Pepper',hours:0},()=>{
         c.move('dmTown');c.log('You pull the ribbon through the pages. A line of buildings comes into focus.')
       })
-    } else if(at==='dmTown')book.actions(c,add)
+    } else if(at==='dreamStage')band(c,add)
+    else if(at==='dmTown')book.actions(c,add)
     else if(at==='dmNight'){
       if(top(f)){
         if(!f.page) {
@@ -96,6 +103,7 @@ export default {
           else {
             nights[top(f).id].actions(c,add)
             lend(c,add);guest(c,add)
+            reprise(c,add)
           }
         }
         weave(c,add)
@@ -105,14 +113,15 @@ export default {
   },
   journal(c) {
     const f=c.f
-    if(!Object.keys(f.visits).length)return
+    const tour=f.band?'Mrs Batt’s needle at the Sleepers’ Exchange · '+f.band.route.length+'/5 shows.':''
+    if(!Object.keys(f.visits).length)return tour||undefined
     const post=agenda(c)
     let text=''
     if(f.nights.length)text='Dreaming through '+f.nights.map(n=>names[n.id]).join(' / ')+'. '+(f.hand?'Take Tam up one broken law at a time.':Object.keys(f.promises).length?'Wake at the exchange to keep your promises.':'Use Practise to read the rules.')
     else if(f.owner||f.town)text=f.charter?'A town lives in Tam’s book.':'Build a town in the book at the exchange.'
     else if(!f.opened)text='Change two lives at the Sleepers’ Exchange by the Velvet Border. '+count(f)+'/2.'
     else text='In any dream use all four different beats in a row for the fifth bed. Lives '+count(f)+'/4. Childhood '+Object.keys(f.gifts).length+'/4.'
-    return [text,post].filter(Boolean).join(' ')
+    return [text,post,tour].filter(Boolean).join(' ')
   },
   tick,tests
 }

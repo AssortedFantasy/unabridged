@@ -26,7 +26,18 @@ const house=[
 const meet='RGTD fifth invite giveR giveT giveD giveG propose'
 const all=[road,rack,'send GTD keepR wake',kite,'touch RTD keepG wake',dinner,'books RGD keepT wake',house,'lease RGT keepD wake']
 const town='map readPlan penR plot0 plot1 plot2 penD plot6 plot7 plot8 penT plot4 penG plot3 plot5 charter epilogue close'
+// Bar lines are slashes. Digits are zero-based positions in the changing hand.
+const music=score=>score.split(' ').flatMap(w=>/^[0-7/]+$/.test(w)?
+  [...w].map(i=>i==='/'?'line':'note'+i):w.startsWith('+')?'newCard'+w.slice(1):w)
+const bill=music('castriver hallhem 1230 +0 hallbasin 110/033 +0 hallink 4201/14502 quiet hallriver 230/311304/10 quiet hallD 2102243/70234/0')
 export default [
+  {name:'The needle and the missing door',steps:steps(road,'price needle',bill,'backstage visitD repriseD plan chalk towash draw tohall getwax jump RRR break putwax wake'),check:c=>c.has('dreamReed')&&c.done('dream:operaD')},
+  {name:'A year inside a minute',steps:steps(road,'price needle',bill,
+    music('castblind hallhem 010 +1 hallwool 42333 +0 hallnail 50235/25 +1 hallcells 0442/ hallcells 104/22234240 quiet hallT 31333561341/2553341'),
+    music('castice hallhem 020 +2 hallbasin 401021100 +0 hallnail 02554142 quiet hallriver 30114460/41536 quiet hallG 3237715/37373'),
+    music('castriver hallhem 030 +1 hallwool 30000/30 +1 hallink 00211/3000 quiet hallcells 21304/021/1 quiet hallR 1220/1126214222'),
+    'backstage visitT repriser'),check:c=>c.done('dream:seasons')&&top(c.f).refrain==='r'},
+  {name:'The same bar on returning',steps:steps(road,'price needle castblind hallhem line line line hallhem backstage visitT wake needle'),check:c=>c.f.band.page==='show'&&c.f.band.trips===1&&c.f.band.hand.length===6},
   {name:'The last word at dinner',steps:steps('path:past path:pastcourt',road,'visitT TTT dine voice'),check:c=>{
     const a=top(c.f).table
     return a.voice&&a.hear===a.clues.length&&a.clues[a.hear-1][1]===a.order.indexOf(3)

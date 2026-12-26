@@ -110,7 +110,7 @@ export function begin(c,id) {
 }
 export function overview(c) {
   const f=c.f,n=top(f)
-  const law=f.nights.map(m=>names[m.id]+' — '+spell(m.law).toLowerCase()+(m.borrowed?' + '+spell(m.borrowed).toLowerCase():'')).join(' / ')
+  const law=f.nights.map(m=>names[m.id]+' — '+spell(m.law).toLowerCase()+(m.borrowed?' + '+spell(m.borrowed).toLowerCase():'')+(m.refrain?' + reed: '+spell(m.refrain).toLowerCase():'')).join(' / ')
   const trace=n.trace?letters(n.trace):'no beats yet'
   return 'Layer '+f.nights.length+' · '+law+'\nPattern — '+trace+(f.carry?'\nFor morning — '+figure[f.carry]:'')+
     (f.page?'':'\nThree the same make a law. Sandwich a different beat to visit its sleeper. Practise has the other rules.')

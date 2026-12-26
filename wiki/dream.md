@@ -41,7 +41,34 @@ Keeping vigil at [Penny Stairs](grief.md) also lets you hear Bram at dinner. Eit
 | Feather tongue | Feather, tooth | Hear Bram’s voice and all the evidence. Heart 3 or Speech 2 also works. |
 | Carter’s apron | Tooth, pin | Keep hold of things through ordinary doors. Haul 2 or Craft 4 also works. |
 
+## The theatre on the thumb
+
+At the exchange ask Mrs Batt what the salt is for, wake from any night, or begin [The Thirteenth Reflex](waking.md). **Hear the band inside the needle** starts a tour through five miniature concert halls. Each show takes one hour. Climb back through the needle to pause, even in the middle of a bar.
+
+Each bar normally gives five cards and 3 breath. Play cards to reach the applause target. The requested image adds 2 applause per matching card. At the bar line, cover blocks incoming noise. Printed card noise gets through immediately. At 12 noise or the end of the last bar without enough applause, retry the same show in a quiet hall.
+
+Patterns carry over between bars and overlap. Three different images draw another card. Two matching ends around a different middle restore 1 breath. Three alike play a chord.
+
+| Chord | Effect |
+| --- | --- |
+| Rain | Clear 4 noise |
+| Gull | Gain 1 breath and draw 2 |
+| Tooth | Gain 9 applause |
+| Door | Gain 6 cover and keep the unused cover into the next bar |
+
+Up to eight cards fit in your hand. The discard pile shuffles back in when needed. Played cards wait for the bar line to join it. Between shows take a new card, remove one or clear all noise. Each sleeper you have helped and woken adds a special card to new tours. The card depends on the morning you gave them.
+
+The band’s visiting musicians come from the [lemon stall](waking.md). Hush lets you keep one card aside and swap it back whenever you like. Rye shows the next three draws and lets you put the top card on the bottom once per bar. The knight brings both abilities.
+
 ## Spoilers
+
+### Annet’s operas
+
+The first thumb concert gives a reed of a borrowed minute. At the lemon stall it cancels one beat’s lead cost per chase. A first visit to the dew baths, hairs at the wrist, pen mark or little finger moon also yields a missing raindrop, gull feather, night tooth or door pin respectively after a successful show.
+
+The fifth show chooses the ending. Finishing it adds that opera’s law to the reed. Play the reed inside a dream for a second law lasting all night, even if you wake a single layer. Complete all four premieres on different tours to unlock the broken laws too.
+
+Try Marda at the dew baths. Play cover early, then use Trapdoor to score it without spending it. At the invisible audience, lean on requests and alternate two images to get the breath back. Keep noise low for the rainy finale. A hard bill adds 9 to every applause target and 2 to incoming noise. Finish one without retries for a conducting baton with 2 focus and 2 speech.
 
 ### Lin’s post
 
