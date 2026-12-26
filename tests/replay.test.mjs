@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import core from '../game/core.mjs'
 import path from '../game/path.mjs'
 import { createGame } from '../engine.mjs'
-import { replay, coverage } from '../check.mjs'
+import { replay, coverage, loadSubset } from '../check.mjs'
 import { remember } from '../catalog.mjs'
 
 test('the journal tracks the actual adventure across unprefixed and colon-bearing choices',()=>{
@@ -23,6 +23,22 @@ test('the journal tracks the actual adventure across unprefixed and colon-bearin
 // v1.json was saved with core and an earlier "old" module, seed 0,
 // go:green go:market buy:wood old:wheel. The wager has two hours to run.
 const v1 = readFileSync(new URL('v1.json', import.meta.url), 'utf8')
+test('winding a spare hour speeds up work but still waits for the next watch', async () => {
+  const game=createGame(await loadSubset(['path','port']))
+  let s=game.fresh()
+  for(const id of ['path:past','path:pastmill','path:traincraft','path:takeclock','path:use',
+    'go:green','go:market','go:quay','go:coast','go:portGate','port:people'])s=game.act(s,id)
+  assert.equal(s.hour,13)
+  const waiting=game.actions(s).find(a=>a.id==='port:later')
+  assert.equal(waiting.hours,5)
+  s=game.act(s,waiting.id)
+  assert.equal(s.hour,18)
+  assert.equal(s.flags.path.charge,3)
+  s=game.act(game.act(s,'go:coast'),'salt')
+  assert.equal(s.hour,20)
+  assert.equal(s.flags.path.charge,2)
+})
+
 test('Winter sleeper sees the same duration in the menu, clock and log', () => {
   const game = createGame([core, path])
   let s = game.fresh()
@@ -118,6 +134,31 @@ test('wound reactions ignore a falling health cap and account for earlier healin
   assert.deepEqual(s.flags.coat,{loss:0,left:0})
   s=g.act(g.load(g.save(s)),'coat:scratch')
   assert.deepEqual(s.flags.coat,{loss:3,left:2})
+})
+
+test('one-move branches probe endings, skip disabled actions and leave scripted play alone', () => {
+  const fork={
+    id:'fork',title:'A diversion',
+    actions(c,add){
+      if(c.at!=='green')return
+      add('wrong','No',{disabled:'Closed'},()=>{throw Error('Unexpected attempt')})
+      add('ask','Ask',{input:{initial:'Jill'}},name=>{
+        if(name!=='Jill')throw Error('Lost default answer')
+        c.give('coin',5)
+        c.move('woods')
+      })
+    }
+  }
+  const game=createGame([core,fork]), stats=coverage()
+  const t={steps:['go:green'],check:c=>c.at==='green'&&c.count('coin')===12}
+  const result=replay(game,'fork',t,{branches:true},stats)
+  assert.ifError(result.error)
+  assert.deepEqual([...stats.used],['go:green'])
+  assert.ok(stats.branched.has('fork:ask')&&!stats.branched.has('fork:wrong'))
+  assert.ok(stats.landings.has('woods')&&!stats.places.has('woods'))
+  const broken=createGame([core,pit])
+  const failure=replay(broken,'pit',{steps:[]},{branches:true})
+  assert.match(failure.error.message,/Branch pit:bad: Insufficient/)
 })
 
 test('throwing actions cannot consume player resources or RNG', () => {

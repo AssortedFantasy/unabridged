@@ -18,6 +18,7 @@ Loads the entire world by default. Filters select the replays to run.
   --trace       Show action IDs, time, inventory and latest log entry
   --coverage    List visited places and exercised, unused and locked action IDs
   --purity      Check that views leave saves untouched and repeat exactly
+  --branches    Try the other enabled actions from replay positions, one move each
   --explore     Print final state, location and available actions for a route`
 
 function summary(s) {
@@ -41,7 +42,8 @@ export function same(a, b, label) {
 }
 
 export function coverage() {
-  return { places: new Set(), seen: new Set(), enabled: new Set(), used: new Set() }
+  return { places: new Set(), seen: new Set(), enabled: new Set(), used: new Set(),
+    branched: new Set(), landings: new Set() }
 }
 
 // Catch missing interpolations before someone clicks an invalid offer.
@@ -61,6 +63,28 @@ export function checkText(view, state) {
     inspect(a.disabled,a.id+' requirement')
   }
   for(let i=state.log.length-1;i>=0 && state.log[i].turn===state.turns;i--) inspect(state.log[i].text,'log')
+}
+
+// Fork from real positions, including the ending. One branch per enabled ID
+// per worker, independent of the number of checkpoints offering the same menu.
+// Keep scripted coverage separate. A branch validates just its first move.
+function branch(game, state, view, stats) {
+  for (const a of view.actions) {
+    if (a.disabled || stats.branched.has(a.id) || stats.used.has(a.id)) continue
+    try {
+      const next=game.act(state,a.id)
+      const save=game.save(next)
+      const result=game.view(next)
+      checkText(result,next)
+      const restored=game.load(save)
+      same(next,restored,'Branch reload')
+      same(result,game.view(restored),'Branch view')
+      stats.branched.add(a.id)
+      stats.landings.add(next.at)
+    } catch (e) {
+      throw new Error(`Branch ${a.id}: ${e.message}`, {cause:e})
+    }
+  }
 }
 
 export function replay(game, moduleId, test, options = {}, stats = coverage()) {
@@ -84,6 +108,7 @@ export function replay(game, moduleId, test, options = {}, stats = coverage()) {
     saved = game.load(game.save(saved))
     same(state, saved, 'After reload')
     same(view, game.view(saved), 'Reloaded view')
+    if(options.branches)branch(game,state,view,stats)
   }
   function evaluate(fn) {
     const copy = structuredClone(state)
@@ -123,12 +148,14 @@ function report(game, stats, detail) {
   const { places, seen, enabled, used } = stats
   const all = Object.keys(game.places)
   console.log(`Visited ${places.size}/${all.length} places. Used ${used.size}/${seen.size} observed action IDs (${enabled.size} ever enabled).`)
+  if(stats.branched.size)console.log(`Including one-move branches: ${places.union(stats.landings).size} places, ${used.union(stats.branched).size} action IDs. ${enabled.difference(used).difference(stats.branched).size} enabled IDs untried.`)
   if (!detail) return
   const list = (title, ids) => console.log(title + ': ' + ([...ids].sort().join(' ') || '—'))
   list('Visited', places)
   list('Unverified places', all.filter(p => !places.has(p)))
   list('Used', used)
-  list('Enabled but untried', [...enabled].filter(id => !used.has(id)))
+  if(stats.branched.size)list('Only branched',stats.branched.difference(used))
+  list('Enabled but untried', [...enabled].filter(id => !used.has(id)&&!stats.branched.has(id)))
   list('Only seen disabled', [...seen].filter(id => !enabled.has(id)))
 }
 
@@ -167,7 +194,7 @@ async function main() {
     allowPositionals: true,
     options: {
       trace: { type: 'boolean' }, coverage: { type: 'boolean' },
-      purity: { type: 'boolean' }, explore: { type: 'boolean' },
+      purity: { type: 'boolean' }, branches: { type: 'boolean' }, explore: { type: 'boolean' },
       seed: { type: 'string' }, test: { type: 'string' },
       only: { type: 'boolean' }, needs: { type: 'string' },
       brief: { type: 'boolean' }, timing: { type: 'boolean' },
@@ -177,6 +204,7 @@ async function main() {
     },
   })
   if (options.help) return console.log(help)
+  if (options.branches && options.explore) throw Error('Use --branches with replays, without --explore')
   if (options.needs != null && !options.only) throw Error('Use --needs with --only')
   if (options.only && !options.explore && !positionals.length) throw Error('Name the modules to test with --only')
   const extra = options.needs?.split(',').map(id => id.trim()) ?? []
@@ -224,6 +252,7 @@ async function main() {
         let command = `node check.mjs ${id} --test ${JSON.stringify(test.name)}`
         if (options.only) command += ' --only' + (deps.length ? ' --needs ' + deps.join(',') : '')
         if (options.purity) command += ' --purity'
+        if (options.branches) command += ' --branches'
         failures.set(reason, { count: 0, example:
           `${id} "${test.name}" step ${step} (${action}) ${state ? summary(state) : ''}\n  ${command} --trace` })
       }

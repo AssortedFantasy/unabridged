@@ -10,7 +10,7 @@ export const dry=['sun','red','steppe','glass','brass']
 export const outdoor=k=>!['mine','under','inn','brass','bone'].includes(k)
 export const outsideWeather=(c,k=c.at,h=c.hour)=>weather(c,k.startsWith('form')||k.startsWith('brew')?'fen':k,h)
 export const travel=a=>a.id.startsWith('go:')
-export const action=a=>a.hours>0&&!travel(a)&&!['wait','rest'].includes(a.id)&&!a.id.startsWith('form:')
+export const action=a=>a.hours>0&&!a.scheduled&&!travel(a)&&!['wait','rest'].includes(a.id)&&!a.id.startsWith('form:')
 // A lower Vigor cap can trim health without an impact, e.g. shedding stone.
 export const wounded=(c,p)=>c.hp<Math.min(p.hp,c.maxHp)
 export const changed=(c,p)=>Object.keys(p.xp).filter(k=>c.state.xp[k]>p.xp[k])

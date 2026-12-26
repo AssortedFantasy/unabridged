@@ -8,6 +8,8 @@ The clock starts at 08:00. Midnight starts the next day. Many stories count 06:0
 
 Read the duration beside a choice before committing. A blank duration means zero hours. **Wait** usually advances one hour. Reading the Journal, searching the Map and leaving the game closed cost no time. Choosing an instant action still counts as a turn, so pay attention when a game within the game counts moves.
 
+Waiting for a scheduled event such as the next watch in Weighwater takes you to the hour shown. A spare hour or a potion that speeds up work stays available for the next job.
+
 You pay listed costs up front. The action happens, then time advances. For example, fishing at 08:00 qualifies for the morning run even though you're finished at 10:00. While you fish, trees grow and deadlines elsewhere draw nearer. Resting or [walking several roads at once](Travel.md) can take you right past an appointment.
 
 If a button lists a cost of 4 ore and says **Need 1 Ore**, you already have three. A choice can also require something you get to keep, such as a tool. Some choices only appear once you have the right item or have heard a particular clue.

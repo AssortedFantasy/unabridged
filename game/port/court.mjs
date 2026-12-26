@@ -175,7 +175,7 @@ export function campaign(c,add){
     a.votes[a.side]+=3
     c.log('The last copy goes into a pot house window where it will stay for most of the year, holding the glass together.')
   })
-  act('poll','Wait for the poll',{hours:Math.max(0,a.due-c.hour),hint:pollText(c)},()=>c.log('You take a seat on the top step and wait for the counters.'))
+  act('poll','Wait for the poll',{scheduled:true,hours:Math.max(0,a.due-c.hour),hint:pollText(c)},()=>c.log('You take a seat on the top step and wait for the counters.'))
 }
 export function pollText(c){
   const a=c.f.run

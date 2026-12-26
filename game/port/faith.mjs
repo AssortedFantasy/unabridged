@@ -35,7 +35,7 @@ export function rites(c,add){
     }
     if(f.devotion.lamp.length+f.devotion.bowl.length===8)c.mark('hours','Kept the hours on both shores')
   })
-  act('wait','Wait for the next service',{hours:6-c.time%6},()=>c.log('Someone sits down beside you and shares the view out into the street.'))
+  act('wait','Wait for the next service',{scheduled:true,hours:6-c.time%6},()=>c.log('Someone sits down beside you and shares the view out into the street.'))
   if(west){
     if(!f.vigil)act('vigil','Ask Missa about the hill graves',{hint:'She goes to the cliffs in the evening once you’ve asked.'},()=>{
       f.vigil=true

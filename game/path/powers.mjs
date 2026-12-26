@@ -99,7 +99,7 @@ export function modify(c){
   if(!k)return
   const r=c.baseRank(trades[k].skill)
   return a=>{
-    if(!actual(a.id))return
+    if(a.scheduled||!actual(a.id))return
     function alter(s){a.hint=(a.hint?a.hint+' ':'')+s;a.trained=k}
     if(f.charge){
       if(k==='wolf'&&a.id.startsWith('go:')&&a.hours){a.hours=0;alter('Ride hard.')}
@@ -158,7 +158,7 @@ export function after(c,a,prev){
   }
   // Taking off Vigor gear (including a whole saved outfit) can lower the
   // health ceiling. Only a loss below that ceiling is an injury.
-  const injured=c.hp<Math.min(prev.hp,c.maxHp)
+  const injured=c.injury(prev)>0
   if(job==='ward'){
     if(injured&&r>=6)f.bandage++
     if(r>=9&&c.hp<=0&&f.saved!==c.day){

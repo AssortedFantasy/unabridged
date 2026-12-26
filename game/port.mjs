@@ -55,10 +55,10 @@ function residents(c,add){
     const p=cast[k],speech=understands(f,p.l)
     menu(c,add,'face'+k,p.name+' · '+occupation(f,p),portrait(c,k)+(speech?'':' An interpreter would help.'),i<7?'Neighbours':'Also here')
   }
-  add('later','Wait until the next watch',{hours:6-c.time%6,hint:crowd(c)},()=>c.log('The shadows shift. New voices in the street.'))
+  add('later','Wait until the next watch',{scheduled:true,hours:6-c.time%6,hint:crowd(c)},()=>c.log('The shadows shift. New voices in the street.'))
   if(f.track&&!current.includes(f.track)){
     const hours=Array.from({length:28},(_,i)=>6-c.time%6+6*i).find(h=>spot(f,f.track,c.hour+h)===here(c))
-    if(hours)add('waitfor','Wait for '+cast[f.track].name,{hours,hint:'Keep an eye on pending deadlines. A change of address can change the schedule.'},()=>{
+    if(hours)add('waitfor','Wait for '+cast[f.track].name,{scheduled:true,hours,hint:'Keep an eye on pending deadlines. A change of address can change the schedule.'},()=>{
       c.log('You find a little spot where it is possible to watch the two ends of the street at once.')
     })
   }

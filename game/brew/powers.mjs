@@ -4,8 +4,8 @@
 import {next, signs} from './signs.mjs'
 
 const road=a=>a.id.startsWith('go:')
-const work=a=>a.hours>0&&!road(a)&&!['wait','rest'].includes(a.id)
-const injured=(c,a,p)=>c.hp<p.hp
+const work=a=>!a.scheduled&&a.hours>0&&!road(a)&&!['wait','rest'].includes(a.id)
+const injured=(c,a,p)=>c.injury(p)>0
 const trained=(c,a,p)=>Object.keys(p.xp).filter(k=>c.state.xp[k]>p.xp[k])
 const spent=a=>(a.cost.coin||0)>0
 // The White Apron takes ingredients out of the bag while they are on
@@ -25,7 +25,8 @@ const tonic=[
     (c,a)=>offered(a),c=>pay(c,'coin',3)+' '+advance(c,'guile')],
   ['High summer','brewSummer',5,'Work lasting 2h or more takes one hour less. Earn an ember (spent earth) per shortened task.',
     'The pane melts and runs down the wall in hot yellow stripes. The wasps have got into summer.',
-    (c,a,p,t)=>t&&work(a),c=>pay(c,'brewDross')],
+    // A later modifier (Swift) can take the last hour off a shortened job.
+    (c,a,p,t)=>t,c=>pay(c,'brewDross')],
   ['Half a league','brewLeague',6,'Walk a linked road in one hour less. Walking mends 2 health.',
     'A winged seed spins in the draught. The belly of the bottle is full of distant hedgerows.',
     (c,a)=>road(a),c=>heal(c,2)],
@@ -44,7 +45,7 @@ const vices=[
     (c,a)=>offered(a),c=>pay(c,'herb',2)+' '+bleed(c,3)],
   ['Leech vice','brewLeech',5,'After taking damage, earn twice the wound in coin (max 10). Bleed up to 2 more health.',
     'The drop thumps. It can tell from across the room where you keep the best blood.',
-    injured,(c,a,p)=>pay(c,'coin',Math.min(10,(p.hp-c.hp)*2))+' '+bleed(c,2)],
+    injured,(c,a,p)=>pay(c,'coin',Math.min(10,c.injury(p)*2))+' '+bleed(c,2)],
   ['Smith’s vice','brewSmith',4,'Sell your sweat. Work lasting at least an hour takes 1h longer. Each such task makes a bar of iron.',
     'It smells like a cramped room full of people with their hats on. At the bottom is a fine black sand.',
     (c,a,p,t)=>t,c=>pay(c,'iron')],
