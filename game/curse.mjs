@@ -7,16 +7,20 @@ import {write,line,library,bonuses,after} from './curse/book.mjs'
 import {tests} from './curse/routes.mjs'
 import {carve,creations,meeting,destination,margin} from './curse/kin.mjs'
 import {dreaming,dream} from './curse/dream.mjs'
+import {open,twinScene,twins} from './curse/houses.mjs'
 
 const desk='curseDesk'
 const bed='curseBed'
 const places={
+  curseHouses:{name:'A House on Each Bank',links:[],desc:'When you stand in the middle of the bridge you can hear the same little clock ticking at either end.'},
   [bed]:{name:'Under the Bed',links:[],desc:'The underside of the table. The letters of the houses are written backwards. Small hands go in and out of the slats.'},
   [home]:{name:'Mother Dight’s Rookery',links:['still'],desc:'A red brick house between the two banks of Stillwater. There is a proper roof over the old woman and a sloping roof over the birds and a stretch of open sky over the bed where you will sleep.'},
   [table]:{name:'The Six Houses',links:[home],desc:'A room scarcely larger than the table. A tin label on the handle says LIFT BY THE EDGES. Wax houses A, B, C, D, E, F in a circle, with a lit candle in each.'},
   [desk]:{name:'The Red Lectern',links:[home],desc:'A little piece of wood polished to a high gloss by the wrists of people writing very long sentences.'}
 }
 const items={
+  curseHem:{name:'Hem of the double dress',desc:'While worn, a paying release from your red book gives its full three-tooth gift.',slot:'body',tags:'cloth magic garment',traits:{heart:2,spirit:2}},
+  curseShoe:{name:'Shoe from the seventh house',desc:'Wear with the red book for a second paying release in the same day.',slot:'feet',tags:'garment magic leather',traits:{speed:2,luck:2}},
   ...creations,
   curseBook:{name:'The red book of bites',desc:'Write at the Red Lectern near Stillwater. Wear this book to wake the curse. Take it off to put the curse to sleep.',tags:'paper book magic leather',slot:'back'},
   curseIvory:{name:'Witch ivory',desc:'A curse’s tooth. Bring it to Mother Dight at Stillwater.',tags:'bone jewel magic',value:5},
@@ -26,11 +30,13 @@ function init(){
   return {
     met:false,petition:'',hunt:null,proof:null,results:{},clean:{},wax:false,rig:'',
     draft:null,vow:null,power:0,paid:0,copy:'',proved:{},broken:'',ring:0,
-    dream:null,room:'',carvings:[],won:{},names:[],mate:'',twins:'',pledge:''
+    dream:null,room:'',carvings:[],won:{},names:[],mate:'',twins:'',pledge:'',
+    stair:0,record:{},step:null,undo:[],extra:0
   }
 }
 function scene(c){
   const f=c.f
+  if(c.at==='curseHouses')return twinScene(c)
   if(c.at===bed)return dreaming(f)
   if(c.at===table)return tableScene(c)
   if(c.at===desk)return f.broken?'A tear right through the middle of your sentence.':f.results.dog?library(c):'The woman writing here looks up, sees your empty hands and goes on writing. Take a petition to the Six Houses first.'
@@ -41,6 +47,13 @@ function scene(c){
 }
 function actions(c,add){
   const f=c.f
+  if(c.at==='curseHouses'){
+    twins(c,add)
+    add('bridge','Go back over the bridge',{group:'Return',hint:'Keep the walkers in place.'},()=>{
+      c.move(home);c.log('You can hear both clocks from here.')
+    })
+    return
+  }
   if(c.at===bed){
     dream(c,add)
     add('rise','Climb out of the bed',{group:'Return',hint:'Keep this dream waiting.'},()=>{c.move(home);c.log('A cold draught under your shirt. You are back in the house.')})
@@ -51,6 +64,9 @@ function actions(c,add){
   if(c.at===desk&&f.results.dog){write(c,add);margin(c,add)}
   if(c.at===home){
     carve(c,add)
+    if(open(c))add('pair','Visit the house on each bank',{hint:'Help the little girl go home. Move two people at once.'},()=>{
+      c.move('curseHouses');c.log('The two houses sit as close to the water as a pair of old ducks.')
+    })
     if(Object.keys(f.results).length>=3)add('below','Look under your bed',{hint:'Follow the children into their dreams.'},()=>{
       c.move(bed)
       c.log(c.mark('under','Found the other half of the house')?'A woman your age with your face looks back at you. She starts violently. The hand she had extended toward you turns quickly palm up to hide the knife. “You might have said you were coming.”':'You lift the corner of the quilt.')
@@ -69,6 +85,7 @@ function journal(c){
   return [
     Object.keys(f.results).length+'/6 petitions at the Six Houses near Stillwater.',
     destination(f)||(Object.keys(f.results).length>=3?'Look under your bed in the rookery.':''),
+    open(c)&&!f.record[5]?'Visit the house on each bank from the rookery.':'',
     f.hunt?'A hunt is waiting.':f.proof?'Seal or melt the last hunt.':'',
     f.broken?'Repair the curse at the Red Lectern.':line(c),
     f.ring>c.hour?'Bell · +2 Spirit, +2 Focus for '+(f.ring-c.hour)+' hours.':''

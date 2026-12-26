@@ -29,6 +29,12 @@ Each mouth eats the teeth in its bowl after your move. They block one damage eac
 
 Finish a nightmare at its named bowl to remember another curse you can write in the margin. Replays count. Choose the second creature at the lectern after sealing the main line. It lends its traits at half strength rounded up. Rewriting clears the margin.
 
+## A house on each bank
+
+Remember three names under the bed or finish the red house drive above [Amar](wrath.md). Visit the two houses from the rookery. You move the girl each time you move yourself. Rooms are numbered across the page, 1 to 3 at the top, 4 to 6 in the middle and 7 to 9 at the bottom. A wall stops only the walker who hits it. Each of you must collect your own key, then reach your own door on the same step. A door will let you walk right past it.
+
+The girl’s direction changes between floors. In the rotating houses it changes even when nobody moved. Check the label on each step. You can undo up to 24 steps, try again or cross the bridge and return later. The cattle bell from the red house lets you walk alone once per floor and opens a final floor.
+
 ## Spoilers
 
 Start with B, C, bury at D for an unbitten boy. Stay at A first to hear Odo speak. Read both new petitions after him. Seal all three to uncover the last three.
@@ -38,3 +44,7 @@ A useful first line takes a Dog bite on each road and releases at rest. Walk fro
 After the pot, clear the orchard and fleet, then the mint and war. Settle all six petitions for the nest. Reaching Amar opens an optional bowl after the pot. Win there for a trick that refills empty bowls and a white spark to take back to Amar.
 
 Wear the mask from the nest to hear three offers. Only the final promise is permanent. Houndfell protects your book from breaking, the Lantern Sea lets the margin pay a second gift at three teeth and the Velvet Border reverses your line while you wear the mask.
+
+In the first pair of houses go east twice, south, west twice, then south twice. Finish the first six pairs to earn the hem of the double dress. Wear it for full-strength gifts regardless of the number of teeth. You still need three real teeth to earn ivory or pay out the gift in the margin.
+
+The seventh pair gives a shoe that allows a second gift per day while worn. Go back to the Upper Fire and choose the house as a companion to help win two bloodlines at once.

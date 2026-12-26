@@ -39,7 +39,7 @@ Your [past and calling](path.md) matter separately. Your past when you first loo
 
 Earlier adventures can open shortcuts and call allies. For example, [the drowned choir](deep.md) can supply the Hammer, [the Salt Wives](pilgrim.md) the Salt and [the Kite’s broods](shrine.md) the Breath. On the last climb you can bring a single host drawn from past deeds. Try the [Hundredweight](gaol.md), [Hartwood’s neighbors](pack.md) or [the House of Weight](monk.md).
 
-After reaching Amar, investigate [Mother Dight’s Rookery](curse.md) near Stillwater. Settle the whistling boy’s petition for a red house drive. Write in the red book for a birthplace. Look under the bed for an optional white spark that reverses the line and stops damage once per drive. Take the bell from the red house back to the rookery.
+After reaching Amar, investigate [Mother Dight’s Rookery](curse.md) near Stillwater. Settle the whistling boy’s petition for a red house drive. Write in the red book for a birthplace. Look under the bed for an optional white spark that reverses the line and stops damage once per drive. Take the bell from the red house back to the rookery and guide the walkers through all seven pairs of houses to add a new companion at the Upper Fire.
 
 ## Spoilers
 

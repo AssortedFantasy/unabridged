@@ -17,7 +17,9 @@ const dreams=loose=>[family(loose),'curse:below',
   ...(loose?['bFC','FBD','EDd','cAEe','cBEFB','DfDFE']:['bfE','eDc','ADFB','cbEC','DcBAC','EfdFD'])
     .map((seq,i)=>bowl(['pot','yard','boat','mint','hour','nest'][i],seq)),
   run('rise !wear:curseFace @still @under listen')]
+const maze=['1123322','100100','3001123230','01122003223','00021121101','133102112'].map((s,i)=>['curse:door'+i,...[...s].map(d=>'curse:step'+d)])
 export const tests=[
+  {name:'Two houses and a wish for bread',steps:[dreams(false),run('@still @curseRookery pair door0 step3 unstep outdoor'),maze,run('bridge @curseDesk write formgoat whenroad untilrest !wear:curseBook !wear:curseHem @curseRookery !rest')],check:c=>c.done('curse:bless')&&c.has('coin',45)},
   {name:'Two names on one sheet',steps:[dreams(false),run('promise @still @curseRookery @curseDesk write formdog whenroad untilrest margingoat !wear:curseBook @curseRookery @still @under !rest')],check:c=>c.done('curse:remember')&&c.has('curseWax')&&c.has('coin',45)},
   {name:'Her own nesting boxes',steps:[dreams(true),run('@fen @woods @fell listen promise @woods @fen @under @still @curseRookery @curseDesk write formrook whenroad untilrest !wear:curseBook @curseRookery @still @under @mine')],check:c=>c.done('curse:sisterfell')&&!c.f.broken&&!c.f.power&&c.done('curse:remember')},
   {name:'Carve and spend every cut',steps:[family(false),run('carvehook carvecomb carvemirror below enterpot sink comb mirror rise below surface')],check:c=>c.has('curseHook')&&c.f.room==='pot'},

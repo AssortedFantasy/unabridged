@@ -20,7 +20,9 @@ const atHouse=steps('low','out','@ink','@still','@curseRookery')
 const curse=s=>s.split(' ').map(x=>x.startsWith('@')?'go:'+x.slice(1):'curse:'+x)
 const toBed=[atHouse,curse('@curseTable readdog hunt fly1 bury2 fly3 seal readhare hunt turn0 fly1 bury2 fly0 seal readeel hunt fly3 bury0 bury2 fly3 seal @curseRookery below enterpot sink sowBack1 sowBack5 sowForward4 enterember sink sowForward5 sowForward3 sowForward5 sowForward0 sowBack1 rise')]
 const fire=[upper,first,toBed,steps('@still','@ink','@veil','return','upper'),drive('red','2210 4544541')]
+const paired=['1123322','100100','30012217','01122003223','00021121101','13310216','512200'].map((text,n)=>['curse:door'+n,...[...text].map(x=>'curse:'+(x>=4?'alone':'step')+(+x%4))])
 export const tests=[
+  {name:'Take a house back into the night',steps:[fire,atHouse,'curse:pair',paired,'curse:bridge',steps('@still','@ink','@veil','return','upper','voices','guidehouse','startrise','drive21','aidused')],check:c=>c.done('curse:above')&&c.has('curseShoe')&&c.f.herd.drive.pace===7},
   {name:'All five long drives and a calf born in the Blue Stair',steps:[country,steer,steps('hard'),drive('dark','0354 33021 1210 355251')],check:c=>c.has('wrathGold')&&c.trait('speed')===5&&c.f.herd.owned.includes('moon')&&c.done('wrath:blackdark')},
   {name:'Take a wish from the red house and return a bell',steps:[fire,steps('startrise','aidspark')],check:c=>c.has('curseSpark')&&c.has('wrathEmber')&&c.f.herd.drive.silent},
   {name:'What ash cannot call back',steps:[ashes,steps('ashes','upper','voices','guideash','startrise','aidused','aidvow','low','upper')],check:c=>c.f.herd.drive.pin&&c.f.herd.drive.guard===6&&c.f.ash},

@@ -46,7 +46,7 @@ const active=c=>c.f.twins==='veil'&&c.f.vow&&c.wears('curseFace')?{kind:c.f.vow.
 export function line(c){
   const f=c.f,q=active(c)
   if(!q)return ''
-  return phrase(q)+' '+f.power+'/3 teeth'+(c.wears(book)?'.':' · asleep until you wear the red book.')+(f.paid===c.day?' Gift spent today.':'')+gloss(f)
+  return phrase(q)+' '+f.power+'/3 teeth'+(c.wears(book)?'.':' · asleep until you wear the red book.')+(f.paid===c.day?c.wears('curseShoe')&&f.extra!==c.day?' Second gift available.':' Gift spent today.':'')+gloss(f)
 }
 export function library(c){
   const f=c.f,q=f.draft
@@ -126,9 +126,12 @@ export function after(c,a,p){
   if((q.kind==='hare'||f.mate==='hare')&&(tick||f.power))f.copy=samples.find(k=>delta(c,p,k)>0)||f.copy
   if(conditions[q.until][2](c,a,p)){
     if(f.power){
-      c.log('The '+who+' lets go.'+(f.paid===c.day?' No second gift today.':''))
-      if(f.paid!==c.day){
-        f.paid=c.day;g.win(c,f.power)
+      const extra=f.paid===c.day&&c.wears('curseShoe')&&f.extra!==c.day
+      const paying=f.paid!==c.day||extra
+      c.log('The '+who+' lets go.'+(paying?'':' No more gifts today.'))
+      if(paying){
+        if(extra)f.extra=c.day
+        f.paid=c.day;g.win(c,c.wears('curseHem')?3:f.power)
         if(f.mate&&f.twins==='under'&&f.power===3)gifts[f.mate].win(c,3)
       }
       if(f.power===3&&!f.proved[q.kind]){

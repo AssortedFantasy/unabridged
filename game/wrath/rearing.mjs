@@ -72,6 +72,7 @@ export function roster(c,add){
     }
   }else if(h.page==='help'){
     const choices=c.f.ash?['ash','lone']:['lone',...c.f.rescued]
+    if(c.done('curse:above'))choices.push('house')
     for(const k of choices){
       const [name,hint,text]=titles[k]
       add('guide'+k,name,{...zero,hint},()=>{h.guide=k;page('','I remember how it was in the struggle.\n\n'+text)})

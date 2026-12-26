@@ -105,6 +105,11 @@ export function advance(s,outcome){
 export function support(s,key){
   const next={...s,queue:[...s.queue]}
   switch(key){
+    case 'house':{
+      const best=Math.max(s.pace,s.horn),[p,h]=aim(s)
+      next.pace=Math.min(p-1,best);next.horn=Math.min(h-1,best)
+      break
+    }
     case 'M':next.pin=true;break
     case 'Z':next.queue.unshift(...next.queue.splice(-2));next.wing=true;break
     case 'O':next.wild=true;break
