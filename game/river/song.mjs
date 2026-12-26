@@ -1,4 +1,5 @@
 import {voices,books} from './libretto.mjs'
+import {trace,family,houses,note} from './echo.mjs'
 
 export const name=i=>voices[i][0]
 export const titles=['Bridle','Spade','Palm']
@@ -6,6 +7,7 @@ export const signed=n=>n>0?'+'+n:''+n
 const clamp=n=>Math.max(1,Math.min(5,n))
 const shore=n=>Math.sign(n-3)
 const key=['Double pull (±2 instead of ±1)','Cancel a current for free','Reverse a current for free','Swim to stops one channel away']
+const returning=['an all-weather berth','cheaper turns at the crown','easier recall underwater','protection at the belly']
 const traits=['craft','guile','heart','wild']
 const old=(g,i)=>i<4*g||i>=24
 const kin=(a,b)=>a<24&&b<24&&a%4===b%4
@@ -44,7 +46,7 @@ function leg(g,i,from,a,b,p,t){
   const to=clamp(raw),hit=raw!==to,port=shore(to)
   const found=book.stops.findIndex(([lane],j)=>Math.floor(j/2)===i && Math.abs(lane-to)<=Number(p%4===3))
   const stop=hit?-1:found
-  const label=hit?'mud · no stop':i===2?titles[port+1]:stop<0?'open water':book.stops[stop][1]
+  const label=i===2?(hit?'mud → ':'')+titles[port+1]:hit?'mud · no stop':stop<0?'open water':book.stops[stop][1]
   const desc=i===2?book.ends[port+1]:stop<0?'':book.stops[stop][2]
   return {to,port,hit,stop,label,desc}
 }
@@ -68,7 +70,7 @@ const sequence=(f,g)=>books[g].tide.map((d,i)=>(i+1)+'. Current '+signed(d)+' �
 const launches=f=>f.history.reduce((n,h)=>n+h.knots,0)
 export function reading(f,g){
   const h=f.history[g]
-  return 'Year '+(28*g)+' · '+books[g].title+'\n\n'+books[g].head+'\n\n'+plan(f,g,h).log.join('\n\n')+'\n\n'+voices[h.heir][4]+' '+voices[h.heir][5]+'\n\n'+books[g].after
+  return 'Year '+(28*g)+' · '+books[g].title+'\n\n'+books[g].head+'\n\n'+plan(f,g,h).log.join('\n\n')+'\n\n'+voices[h.heir][4]+' '+voices[h.heir][5]+note(h)+'\n\n'+books[g].after
 }
 export function poem(f){
   return f.boat+' · A work song of the Min\n\n'+f.history.map((h,g)=>'Year '+(g*28)+' · '+name(h.heir)+' at '+titles[h.port+1]+'\n'+[0,2,4].map(i=>chorus(h.order[i],h.order[i+1])).join('\n')).join('\n\n')
@@ -78,10 +80,11 @@ export function deck(f){
   const r=plan(f,g,s)
   const intro='Year '+g*28+' · '+book.title+' · '+f.boat+'\n'
   if(f.read)return intro+book.head+'\n\n'+crew(f,g).slice(0,4).map(x=>name(x)+' · '+voices[x][4]).join('\n\n')
-  if(n===6)return intro+r.log.join('\n\n')+'\n\n'+r.knots+' new knots for the return. '+(r.grave?'The buried verse is audible. ':'')+'Choose a living caller to keep the boat. This fixes the crossing.'+(g<5?' Their voice will stay in the wood for two generations.':'')
+  if(n===6)return intro+r.log.join('\n\n')+note(s)+'\n\n'+r.knots+' new knots for the return. '+(r.grave?'The buried verse is audible. ':'')+'Choose a living caller to keep the boat. This fixes the crossing.'+(g<5?' Their voice will stay in the wood for two generations.':'')+'\nPilots so far · '+(f.history.map(h=>family(h.heir)).join(', ')||'none')+'. All four houses together can turn the town on the return.'
   const notes=r.legs.map((l,j)=>line(s.order[j*2],s.order[j*2+1])+' → '+l.to+' '+l.label)
   const t=adjustment(s.trim[i])
-  return intro+(!n?book.head+'\n\n':notes.join('\n')+'\n\n')+sequence(f,g)+'\n\n'+
+  const remains=!n&&g?trace(f.history[g-1],g-1):''
+  return intro+(!n?book.head+'\n\n'+(remains?remains+'\n\n':''):notes.join('\n')+'\n\n')+sequence(f,g)+'\n\n'+
     'Leg '+(i+1)+' of 3 · Channel '+r.at+(t?' · '+t:'')+' · Pulls left '+(limit(f)-s.trim.filter(x=>typeof x==='number'&&x).length)+
     (p<0?'':' · '+name(p)+' — '+key[p%4])+'.\n'+
     (n%2?'Answer '+name(s.order[n-1])+' · “'+voices[s.order[n-1]][2]+'…” Preview shows where you land.':
@@ -125,8 +128,8 @@ export function sing(c,add){
   }else{
     const port=r.legs[2].port
     for(const j of s.order.filter((a,t)=>t%2===0&&!old(g,a))){
-      add('keep'+j,'Sail with '+name(j),{group:'Choose a pilot',hint:(g<5?key[j%4]+'. ':'')+'Settle at '+titles[port+1]+'. Fix all three lines.'},()=>{
-        f.history.push({...s,port,knots:r.knots,grave:r.grave,heir:j})
+      add('keep'+j,'Sail with '+name(j)+' '+family(j),{group:'Choose a pilot',hint:(g<5?key[j%4]+'. ':'')+'Settle at '+titles[port+1]+'. On the return, '+returning[j%4]+'.'},()=>{
+        f.history.push({...s,port,knots:r.knots,stops:r.legs.filter(x=>x.stop>=0).map(x=>x.stop),grave:r.grave,heir:j})
         f.song=freshSong()
         c.log(r.log.join('\n\n'))
         c.log(name(j)+' · '+voices[j][5]+'\n\n'+books[g].after)
@@ -134,12 +137,16 @@ export function sing(c,add){
         if(!g&&!c.done('river:boat')){c.give('riverShaving');c.mark('boat','Sang a town on to the back of a fish')}
         if(g===5){
           if(!c.done('river:song'))c.give('riverBarrel')
+          if(houses(f)===4)c.log('All four houses in the same boat. One at each corner of the raft. If you give the word they can bring the whole town round one plate at a time.')
           c.mark('song','Carried the song of the Min through six generations')
           c.move('riverYard')
           c.log('The barrel comes away whole in your hands. In the stillness after the last note you hear a faint splash. You have tied '+launches(f)+' knots in the line. Wake the old woman.')
         }
       })
     }
+    add('carve',s.words?'Change the inscription':'Leave a line for the next generation',{hours:0,group:'Song',input:{label:'Under the bench',initial:s.words||'We were here',limit:80}},words=>{
+      s.words=words;c.log(note(s)||'A few strokes with a plane and the past is smooth again.')
+    })
   }
   if(n)add('undo','Take back a voice',{hours:0,group:'Song',hint:'Keep the helm setting of the line you reopen.'},()=>{
     if(!(n%2)&&i<3)s.trim[i]=0

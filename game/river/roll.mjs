@@ -1,5 +1,7 @@
 import {books,voices} from './libretto.mjs'
 import {name,signed,titles} from './song.mjs'
+import {trace,houses,note} from './echo.mjs'
+import {stars,gifts} from './stars.mjs'
 
 // Six scutes in circular order, one for each pilot. Crown and its two
 // neighbours are dry, belly and its two neighbours wet. Household #g is
@@ -74,7 +76,8 @@ export function onFish(c){
     return (i+1)+' '+voice(f,i)+' · '+spot+' · '+l+note+' · '+role[trade(f,i)]
   })
   return 'Year '+g*28+' · '+books[g].title+' · '+titles[d+1]+' rolls '+signed(d)+' from plate '+(r.crown+1)+'. '+r.knots+' knots.\n\n'+
-    loads[g][0]+' · Needs '+medium(g)+'. '+loads[g][1]+'\n\n'+listing.join('\n')+'\n\n'+
+    loads[g][0]+' · Needs '+medium(g)+'. '+loads[g][1]+(g===5?' '+trace(f.history[g],g):'')+'\n'+
+    'They can teach you the '+gifts[g][0].toLowerCase()+' for a kite. Bring them or find them later at '+c.place(stars[g][0]).name+'.\n\n'+listing.join('\n')+'\n\n'+
     'Recall '+voice(f,g)+' at '+(trade(f,g)===2?'any wet plate':'the belly')+'. '+report(c,r,r.aim)+'.\n'+
     (r.swap>=0?'Choose a second plate for the swap.':r.berth<0?'Set the crown, then choose a berth. With no berth this group stays ashore.':'Ready to swim. Check the roll and any losses first.')
 }
@@ -95,7 +98,7 @@ function swim(c){
   }
   if(r.berth<0||r.board.includes(g))text.push(loads[g][r.berth<0?3:2])
   if(p.memory){
-    r.mem.push(g);text.push(voices[f.history[g].heir][6])
+    r.mem.push(g);text.push(voices[f.history[g].heir][6]+note(f.history[g]))
   }
   r.g--;r.berth=-1;r.cover=true;r.swap=-1
   if(r.g>=0)r.aim=wrap(r.crown+f.history[r.g].port)
@@ -126,7 +129,7 @@ export function sailing(c,add){
     return
   }else{
     const p=draft(c,r,r.aim)
-    add('swim','Swim past '+titles[f.history[r.g].port+1],{group:'Passage',hint:(r.berth<0?loads[r.g][0]+' stays ashore. ':'')+report(c,r,r.aim),disabled:p.cost>r.knots?'Choose a cheaper roll.':''},()=>swim(c))
+    add('swim','Swim past '+titles[f.history[r.g].port+1]+(r.berth<0?' · Leave '+loads[r.g][0]:' · Berth '+(r.berth+1)),{group:'Passage',hint:report(c,r,r.aim),disabled:p.cost>r.knots?'Choose a cheaper roll.':''},()=>swim(c))
     for(const i of indexes)if(i!==r.aim){
       const k=price(f,r,i,c.done('after:sounding'))
       zero('aim'+i,'Crown '+(i+1)+' '+voice(f,i),report(c,r,i),()=>{
@@ -140,6 +143,11 @@ export function sailing(c,add){
     }
     if(r.berth>=0)zero('shore','Leave them ashore','Clear the proposed berth.',()=>{r.berth=-1;c.log('They pull the line back in.')},'Board '+loads[r.g][0])
     if(r.knots)for(const i of indexes)if(r.board[i]>=0)zero('move'+i,'Move '+loads[r.board[i]][0],'Swap with another plate for one knot.',()=>{r.swap=i;c.log('Another berth for '+loads[r.board[i]][0]+'.')},'Old berths')
+    if(houses(f)===4&&r.g<5)for(const d of [1,-1])zero('town'+d,'Shift all berths '+signed(d),'Four pilot houses. Shift every home one plate for free, keeping their order.',()=>{
+      r.board=indexes.map(i=>r.board[wrap(i-d)])
+      if(r.berth>=0)r.berth=wrap(r.berth+d)
+      c.log('At the four corners the lines go taut. A whole street steps sideways, as neatly as a company of dancers.')
+    },'Lift the town')
     zero('cover',r.cover?'Let exposed homes go ashore':'Cover exposed homes','Cover spends a knot apiece, in plate order. Ash pilots at the belly protect the first free.',()=>{
       r.cover=!r.cover;c.log(r.cover?'The ropes are out.':'You will save your knots.')
     },'Passage')

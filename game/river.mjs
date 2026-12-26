@@ -2,7 +2,8 @@
 // river:born (riverScale), river:full, river:choir (riverEar). Aul uses the
 // six pilots in history and the final wet/dry households in town.board.
 // Only player-confirmed departures advance either local clock.
-import {books,voices} from './river/libretto.mjs'
+import {books} from './river/libretto.mjs'
+import {ocean,oceanLog,street,rejoin,sailingTown} from './river/town.mjs'
 import {deck,sing,reading,poem,freshSong} from './river/song.mjs'
 import {startRun,sailing,onFish,accounts} from './river/roll.mjs'
 import {tests} from './river/tests.mjs'
@@ -33,7 +34,7 @@ function yard(c,add){
     }
     c.move('riverSkin')
   })
-  if(f.town)add('visit','Walk out on the fish',{hours:0},()=>{c.move('riverTown');c.log('The ground moves slowly underfoot.')})
+  if(f.town)rejoin(c,add)
   if(!f.town){
     if(!f.tow&&g<6){
       const ready=c.rank('craft')>=3||c.trait('sail')>=2||!!c.state.bag.fenBoat
@@ -68,15 +69,17 @@ export default {
     riverShaving:{name:'A curl from the first boat',tags:'wood charm',value:8,desc:'A child’s thumbprint in the grain. In Aul even a shaving can pass for a ship.'},
     riverBarrel:{name:'Barrel of the Min',tags:'brass tool art',value:25,slot:'offhand',traits:{heart:2,sail:1},desc:'Punched with the marks of six generations of rowers. Turn it in the Pitch House at Stillwater.'},
     riverScale:{name:'Plate of a young navy',tags:'scale armor waterproof',value:24,slot:'back',traits:{guard:2,rain:2,haul:2},desc:'A great smooth shield. On the inside, the floor plan of a house.'},
-    riverEar:{name:'Pearl of six voices',tags:'pearl jewel',value:35,slot:'charm',traits:{speech:2,spirit:2,sail:2},desc:'Every voice in the pearl remembers a different day of the same year.'}
+    riverEar:{name:'Pearl of six voices',tags:'pearl jewel',value:35,slot:'charm',traits:{speech:2,spirit:2,sail:2},desc:'Every voice in the pearl remembers a different day of the same year.'},
+    riverApple:{name:'Apple from the high sky',tags:'fruit food charm',value:30,slot:'charm',traits:{vigor:5,focus:2,heart:1},desc:'A little bite out of it, and a fine white string tied round the stalk.'},
+    riverKite:{name:'Pearl’s atlas',tags:'cloth paper sail',value:40,slot:'back',traits:{sail:3,sight:3,speed:2},desc:'An atlas of seven skies pasted to a frame of split cane. You have to put it up in a high wind to read it.'}
   },
-  init:()=>({boat:'',history:[],song:freshSong(),high:0,tow:false,net:false,read:false,revise:false,run:null,town:null}),
+  init:()=>({boat:'',history:[],song:freshSong(),high:0,tow:false,net:false,read:false,revise:false,run:null,town:null,air:ocean()}),
   scene(c){
     const f=c.f,g=f.history.length
     if(c.at==='riverYard')return f.revise?'Choose the first year to erase. Later crossings depend on it.':!f.boat?'“I need a boat,” she says. “Would you mind very much being one?”':f.town?accounts(f,f.town):f.boat+' · '+g+' of 6 crossings · '+f.history.reduce((n,h)=>n+h.knots,0)+' knots sung.'+(g===6?' The barrel won’t turn any further.':'')
     if(c.at==='riverDeck'&&g<6)return deck(f)
     if(c.at==='riverSkin'&&f.run)return onFish(c)
-    if(c.at==='riverTown'&&f.town)return accounts(f,f.town)
+    if(c.at==='riverTown'&&f.town)return street(c)
   },
   actions(c,add){
     const f=c.f
@@ -86,13 +89,11 @@ export default {
       else if(c.at==='riverSkin'&&f.run)sailing(c,add)
       add('out','Return to the Pitch House',{hours:0,group:'Travel',hint:'Keep this moment intact.'},()=>{c.move('riverYard');c.log('You take your hands off the crank.')})
     }
-    if(c.at==='riverTown'&&f.town){
-      add('yard','Walk to the Pitch House',{hours:0,group:'Travel'},()=>{c.move('riverYard');c.log('A little clatter of feet on the gangway.')})
-      for(const g of f.town.mem)add('dream'+g,'Remember '+voices[f.history[g].heir][0],{hours:0,group:'Under the scales'},()=>c.log(voices[f.history[g].heir][6]))
-    }
+    if(f.town&&c.at==='riverTown')return sailingTown(c,add)
+    if(f.town)rejoin(c,add)
   },
   journal(c){
     const f=c.f,g=f.history.length
-    if(f.boat)return 'The Pitch House at Stillwater · '+f.boat+'. '+(f.town?'Six voyages. '+f.town.mem.length+' pilots remembered.':g<6?'Year '+(28*g)+' · '+books[g].title+'. Pair the six voices and choose a living caller.':f.run?'Swim home. '+(f.run.g+1)+' passages left.':'Wake the old woman.')
-  },tests
+    if(f.boat)return 'The Pitch House at Stillwater · '+f.boat+'. '+(f.town?oceanLog(c):g<6?'Year '+(28*g)+' · '+books[g].title+'. Pair the six voices and choose a living caller.':f.run?'Swim home. '+(f.run.g+1)+' passages left.':'Wake the old woman.')
+  },tests,needs:['after']
 }
