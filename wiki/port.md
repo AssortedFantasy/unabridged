@@ -71,13 +71,36 @@ The division happens after 48 hours wherever you are, or earlier if you call it.
 
 For citizenship, secure a room, work three shifts and take walks with two neighbours. The import seal substitutes for work and an unregistered seat law removes the address requirement. Join a bench at two standing. Citizens on a bench may stand for Speaker. Canvass before the 72-hour poll. Ties go to your bench.
 
+### The well at the Eight Doors
+
+From Vetch Market take Narrow Hill to the Eight Doors. **See what came up in the well** to borrow diving gear for free. You can dive without a lease. The chart lists the whole street, its salvage and the direction of the tide needed at each gate.
+
+Each move reverses the tide. Hold to flip it without moving for one air. Swimming costs one air plus one per fathom down. On level ground or the ascent each two weight adds one air. Watch **Air to safety** for the cheapest route to the well lip or a bell you've opened but haven't used this trip. Install and breathe at the orchard, inside pier or theatre for free.
+
+Take salvage, drop it back where you found it or pay air to move it to a lift bag. **Surface with the catch** at the well lip to keep everything including the bags. Ring for an emergency lift anywhere. It returns loose cargo to its original place. Air bells, discoveries and opened sluices stay. Walking away on land pauses your dive. The neighbourhood clocks keep running.
+
+Buy better equipment at the wellhead with money or materials. The pump adds four air. The winch carries one more weight and ignores one weight when travelling or filling lift bags. The spare bladder restores six air once per trip. Sell unclaimed finds to the dealer. Take personal effects to the people named in your journal, using the ordinary street menu when you find them.
+
 ## Connections
 
 Your [past and trade](path.md) affect first impressions, work, passenger records and what you can discover at the rope works. Friends with hand, field or pen trades can help if your own experience lies elsewhere. The master’s ticket is for the Strait only. Surveying [the Pear Sea](sail.md) helps you work the Swan.
 
+Bring back a whole roof of three passengers at once in [Basket End](tenement.md) for two extra air. A window pilot’s hat in your bag ignores one weight in motion. The wage law or a successful walkout, Nel’s friendship at three, an oar companion or Sail 2, Wild 4 or the river guide calling all help with air. Naming the square or returning with goods four times ignores one weight too.
+
 At Saint Even’s Hospital or the Mothers’ House, attend two different services to make a promise. A lamp gives focus and spirit. A place at supper gives heart and speech. The blessing works outside the city for three days. Renew with oil or food, or ask to be released. Attend all four watches at each house to earn both keepsakes.
 
 ## Spoilers
+
+### The ninth door
+
+1. Descend on the ebb. Go to Blue stoop and Fullers’ walk, hold and enter the orchard. Take the lens, breathe, float the lens. Go to the chapel and open the sluice. Take and float the clapper. Exit via Blue stoop and surface.
+2. Descend on the flood. Go through Blue stoop and Public ovens to Inside pier. Breathe, take and float the oar. Go to the school and open the sluice. Take the spring. Surface via the ovens and stoop.
+3. At the lens bench, starting open, turn **B3 once, D1 twice, B1 once and D3 twice**. Send the light. It opens a fourth flooded window at Basket End.
+4. Descend on the ebb. Go through Blue stoop and the chapel to the ninth door. Enter the air cupboard. Knock on the glass, cut through to the orchard, breathe and return via Fullers’ walk.
+5. Turn **C3 and B2 once each, D2 and D4 twice each, B4 once**. Send the answer. Give the oar to Nel Basket, often at the Far Berths at night. Choose the boat for a pump and paid shifts or the family for tide bread.
+6. Turn **C4 twice, B2, D3 and E4 once each, E2 twice and B5 once**. Send the light to open the night ferry.
+
+The tin lamp at the Night ferry goes to Petrel. Choose a watch light for a reserve bladder and oil or a hospital lamp for cordial. Take the scales at the theatre to Sarra Nine for lease extensions or house supper. See each person once a day for the new work. Recover every treasure for a diver’s lung.
 
 ### Ia and Nia Len
 

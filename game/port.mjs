@@ -15,6 +15,8 @@ import {chamber,civicTick,laws,elections,tally,pollText,registerScene} from './p
 import {rites,observance,visit,cliff,reunion} from './port/faith.mjs'
 import {households} from './port/households.mjs'
 import {audit,labour,labourNote,auditNote,result} from './port/labour.mjs'
+import {wellItems,wellInit,wellStreet,wellPages,wellScene,wellNote} from './port/well.mjs'
+import {wellTests} from './port/welltests.mjs'
 import {tests} from './port/tests.mjs'
 
 const badges={
@@ -36,7 +38,7 @@ const badges={
 }
 function initial(){
   return {
-    been:false,panel:'',panelAt:'',track:'',company:'',lookup:null,met:[],bonds:{},heard:[],served:[],gifts:[],invited:[],secrets:[],
+    ...wellInit(),been:false,panel:'',panelAt:'',track:'',company:'',lookup:null,met:[],bonds:{},heard:[],served:[],gifts:[],invited:[],secrets:[],
     lives:{},news:[],nextChange:Number.MAX_SAFE_INTEGER,
     chair:'keel',fame:{keel:0,hand:0,table:0,lamp:0},laws:{wage:false,open:false,rent:false,voice:false,tithe:false},papers:{},cool:0,passed:0,polls:0,sessions:0,issues:0,member:'',captain:'',speaker:false,permit:false,mission:false,
     words:{osi:[],mar:[]},exams:{osi:0,mar:0},gloss:{},cases:[],editions:[],form:'',readings:0,medals:[],
@@ -88,6 +90,7 @@ function browse(c,add){
   if(k==='Chapel')reunion(c,add)
   shift(c,add)
   households(c,add)
+  wellStreet(c,add)
   labour(c,add)
   audit(c,add)
   opt('people','Meet people here',crowd(c),'City life')
@@ -127,6 +130,7 @@ function pages(c,add,id){
     fit:fits,cook,bath:dye,field,council:laws,roll:elections,prayers:rites
   }[id]
   if(handler)handler(c,add)
+  wellPages(c,add,id)
 }
 function scene(c){
   if(c.at==='portSwan')return seaText(c)
@@ -143,7 +147,7 @@ function scene(c){
   if(id==='news')return f.news.join('\n\n')
   if(id==='people')return crowd(c)
   if(id==='directory')return tracker(c)||'Choose a shore and a bench.'
-  if(id)return
+  if(id)return wellScene(c,id)
   const text=[]
   if((k==='Gate'||k==='Light')&&!f.visits)text.push('The packet crosses the Strait in five watches. You can work for passage.')
   if(k==='House'&&f.square)text.push('A new sign · '+f.square+'.')
@@ -157,6 +161,7 @@ function scene(c){
 function journal(c){
   const f=c.f,a=[]
   if(!f.been)return
+  a.push(wellNote(c))
   if(f.run)a.push(pollText(c))
   if(f.bill)a.push('Division in '+(f.bill.due-c.hour)+'h. '+tally(c).split('.')[0]+'.')
   if(f.rent>c.hour&&!f.deed)a.push('Eight Doors · lease '+(f.rent-c.hour)+'h.')
@@ -185,7 +190,7 @@ export default {
   id:'port',title:'The Long Quay',guide:{at:'coast',text:'Walk into Weighwater to find work and lodgings, learn Osi and Mard, or take ship for Tarsa.'},
   needs:['path'],
   places:{...places,portSwan:{name:'The Lesser Swan',links:[],desc:'Five watches across the Strait. Bilge above five costs timber. A broken hull costs cargo, never passengers.'}},
-  items:{...items,...badges},init:initial,scene,journal,tests,
+  items:{...items,...badges,...wellItems},init:initial,scene,journal,tests:[...tests,...wellTests],
   actions(c,add){
     if(c.at==='portSwan')return sail(c,add)
     if(!Object.hasOwn(places,c.at))return
@@ -231,4 +236,6 @@ export default {
     c.log('Your blue passage slips are safe. Book them again before you board.')
   }
 }
+
+
 
