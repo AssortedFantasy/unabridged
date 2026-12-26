@@ -40,7 +40,7 @@ export const railInit=()=>({
 })
 const cuts=['Milk Gap','Dyer’s Leap','Comb Viaduct','Unbuckling']
 const price=(f,[,cost,,cut])=>cost+(cut===-1&&!f.motors[2]?3:0)
-const grant=f=>15+Number(!!f.quarry)*2+Number(!!f.chart)*2+f.services.filter(Boolean).length*4+f.cheap.filter(Boolean).length+f.ships.filter(Boolean).length+(f.food?3:0)+(f.fund?4:0)+(f.parishes?.[3]===1?4:0)
+const grant=f=>15+Number(!!f.quarry)*2+Number(!!f.chart)*2+f.services.filter(Boolean).length*4+f.cheap.filter(Boolean).length+f.ships.filter(Boolean).length+(f.food?3:0)+(f.fund?4:0)+(f.parishes?.[3]===1?4:0)+(f.tube?.supper&&f.tube.charter==='roots'?2:0)
 const spent=f=>lines.reduce((n,l)=>n+(f.tracks[l[0]]?price(f,l)+(f.tracks[l[0]]===2?2:0):0),0)
 const codes=route=>route.split('').map(s=>stops[s][0]).join('–')
 const from=s=>lines.filter(([edge])=>edge.includes(s))

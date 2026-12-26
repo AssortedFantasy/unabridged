@@ -20,7 +20,7 @@ export function shoreScene(f){
 }
 export function shore(c,add){
   const f=c.f
-  if(f.chart.includes(6)&&c.state.flags.engineer)add('cross','Walk the silver strap to Clover',{hint:'Arrive at the buckle works.'},()=>{
+  if(f.chart.includes(6)&&c.items.engineerBoots)add('cross','Walk the silver strap to Clover',{hint:'Arrive at the buckle works.'},()=>{
     c.move('engineerBuckle');c.log('It takes a little practice to walk along an edge with no width. Follow the rivets.')
   })
   if(f.saved.includes(4))add('six','Ask Six about the hands',{hours:0},()=>{

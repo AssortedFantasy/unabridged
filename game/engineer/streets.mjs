@@ -7,7 +7,8 @@ export const houses=[
   ['Belfry',1,'Ring for a call level with the cabin, without stepping on the pin.'],
   ['Surgery',2,'Heal the whole crew on landing. Carry a stretcher to the sick.'],
   ['Glasshouse',1,'Turn the wind round with a looking glass.'],
-  ['Sail loft',0,'One more suspension. An entire blue sky folded up in the roof.']
+  ['Sail loft',0,'One more suspension. An entire blue sky folded up in the roof.'],
+  ['Traveller',2,'Change its weight between zero, two and four on the move. Best on the front or rear.']
 ]
 export const towns=[
   {

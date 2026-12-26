@@ -87,7 +87,7 @@ export function councilInit(){return {proposals:[0,0,0],chair:0,committee:-1,rea
 const select=f=>clauses.map((list,i)=>list[f.proposals[i]])
 function vote(f,plans=select(f)){
   const score=delegates.map((d,i)=>plans.reduce((n,p)=>n+p[2][i],Math.min(2,d[2](f))+Number(f.patron===i)))
-  const ayes=score.filter(x=>x>0).length+Number(score[f.chair]>0)
+  const ayes=score.filter(x=>x>0).length+Number(score[f.chair]>0)+Number(!!f.tube?.supper&&f.tube.charter==='roots')
   const blocked=plans.filter(p=>!p[4](f))
   return {score,ayes,blocked}
 }
@@ -96,7 +96,7 @@ export function councilScene(c){
   if(f.act)return 'The orders on the wall bear the thumbprints of six people, one in black wax twice. '+select(f).map(p=>p[1]).join('. ')+'. '+(f.contact?'At the horn, the passage is open.':'A letter from the horn station lies unanswered. Someone has lit a fire on the other side of the sky.')
   if(f.talk>=0)return delegates[f.talk][0]+' speaks for '+delegates[f.talk][1]+'. '+delegates[f.talk][3]
   const v=vote(f)
-  return 'First reading · '+count(f)+'/3 works needed. Four of seven votes carry. Positive margins vote aye. The chair votes twice.\n\n'+
+  return 'First reading · '+count(f)+'/3 works needed. Four of seven votes carry. Positive margins vote aye. The chair votes twice.'+(f.tube?.supper&&f.tube.charter==='roots'?' The house at Thirty-eight adds a bonus aye.':'')+'\n\n'+
    select(f).map(p=>p[1]+(p[4](f)?'':' (needs works)')).join(' · ')+'. '+v.ayes+' ayes.\n'+
    delegates.map(([name,,trust],i)=>name+(i===f.chair?' ×2':'')+' '+(v.score[i]>0?'+':'')+v.score[i]+' (trust '+(Math.min(2,trust(f))+Number(f.patron===i))+')').join(' · ')+'.'
 }

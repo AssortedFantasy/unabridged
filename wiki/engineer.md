@@ -33,6 +33,14 @@ The load is four times the cabin position plus the wind there and any cargo. The
 - The Smithy adds a jack. The School adds one lift to the pace allowance. Ring the Belfry to make calls at cabin level. The Glasshouse can reverse the wind at every position. The Kitchen adds five loaves to a new contract and the Surgery heals on opening. A Sail loft adds one suspension.
 - Award one **permanent** contract at the destination. The house itself returns to the street. Bring both bidders to leave your options open. Each new parish pays eight coin and opens a two-way ride. Revisit for missed pace awards or the optional call, worth a gem. Two local contracts open the high roads. Visit the roof after all six.
 
+### The missing house
+
+At Number Forty, **Follow the speaking tubes**. The house next door is missing, along with Hale’s daughter. You can investigate before moving any houses or take a break halfway through a crossing.
+
+Each call connects two people you pick and the first other person on the listener bell. Everyone connected exchanges all their facts. New papers they make from those facts travel only on later calls. Advance the listener bell for free to bring in a different third party. With Guile 3 or a photograph of the orrery from [Black Beach](machine.md), you can cover the third tube for one two-person call.
+
+Keep the address off the Bank’s line until it has a release. A call marked **raid** gives it away too soon. A call marked **public** discloses the address without a raid. The house’s oath is a permanent choice that takes effect after supper.
+
 ## Connections
 
 At the Lantern Sea, fly the drip tray in [Do Not Iron the Sea](machine.md) to gain a sail on every walk and unlock the Sail loft at Number Forty. Relieve the nurse to gain a second sail and a seventh contract on Black Beach. One survey unlocks a ship part at the laundry. Three open a new flight after the drip tray.
@@ -59,6 +67,14 @@ For the doorstep, put the Blue front at 4. Roll ahead twice. Move the tank to Bl
 | Half a star | Surgery provides lamp oil at the Horn | Belfry allows bell calls on any street walk |
 | Low summer | Kitchen bakes herbs into bread at the terraces | Glasshouse adds a water control for one extra each season |
 | Hundred and twelfth hand | Sail loft adds a twin sail and roundhouse panel in the drying loft | Surgery adds another protected turn in flight |
+
+### Supper with the neighbours
+
+Give Lock the bill and ledger to make a release. Share it with the Bank. Teach Thirty-eight both law and voice, take the oath, then make sure Lock gets it. Once Bess knows both release and oath, get her invitation to Hale. Catch up with the house for supper.
+
+To keep the address private from the start, call Bank and Lock twice. Advance the listener bell once. Call Thirty-eight and Marguerite, then take the oath. Call Thirty-eight and Lock, then Hale and Bess twice. Go to supper to earn **Marguerite’s listening cup**. Making the address public after clearing the debt earns twelve coin instead. After a raid, you get three planks. You can post a bond of four coin before clearing the debt to get the doors back. The Bank returns the bond on release.
+
+A landowner gives two railway bonds and adds one aye if the assembly hasn’t passed its orders yet. A traveller unlocks a house whose weight you can set to zero, two or four during a crossing. Put it at either end of the street to shift the load on demand.
 
 ### Quick start and works
 

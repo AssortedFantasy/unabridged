@@ -17,8 +17,11 @@ import tests from './engineer/replays.mjs'
 import {buckleScene,buckleActions} from './engineer/walker.mjs'
 import surveyTests from './engineer/feet.mjs'
 import {parish,wardInit,wardActions,wardScene} from './engineer/ward.mjs'
+import {exchangeScene,exchange} from './engineer/tubes.mjs'
 
 const places={
+  engineerExchange:{name:'The house exchange',links:[],
+    desc:'A bank of six green mouthpieces, polished smooth at lip height. Through the open window you can hear the buttons of the clerk’s waistcoat ticking against his desk two houses away.'},
   engineerStreet:{name:'Number Forty · Walking Ward',links:[],
     desc:'The houses are arranged along a pair of steel tracks, with a narrow cobbled street in between. When the whistle goes the children pick up their hopscotch squares and stand well back.'},
   engineerBuckle:{name:'Buckle works · Marguerite',links:['oxYard'],
@@ -45,6 +48,7 @@ const places={
     desc:'Thousands of hooks. Whole streets of empty clothes. In a glass case by the door, the death mask of an ox, on a scale so small it might be lifted on a spoon.'}
 }
 const items={
+  engineerCup:{name:'Marguerite’s listening cup',desc:'Talk quietly. Little houses have big ears.',slot:'offhand',tags:'ceramic art',traits:{guile:2,stealth:2,speech:1},value:32},
   engineerDoor:{name:'A front door in the hand',desc:'The way home to Number Forty. Parishes remember it even if you give it away.',slot:'offhand',tags:'wood tool',traits:{spirit:2,warmth:3},value:43},
   engineerKeys:{name:'Keys to a moving street',desc:'The teeth come in three different gauges.',slot:'charm',tags:'metal brass',traits:{craft:1,heart:1,speech:2},value:26},
   engineerBoots:{name:'Marguerite’s walking boots',desc:'Two pairs of steel knees, just in case.',slot:'feet',tags:'steel metal',traits:{haul:3,speed:2,guard:1},value:36},
@@ -99,6 +103,7 @@ export default {
     const f=c.f
     if(c.at==='engineerBuckle')return buckleScene(c)
     if(c.at==='engineerStreet')return wardScene(c)
+    if(c.at==='engineerExchange')return exchangeScene(c)
     if(c.at==='oxYard')return (f.act?'A copy of the Act hangs beside the monthly accounts. ':'“The ox is going to stand up,” says the surveyor. “We have to get ready.” ')+count(f)+' works commissioned. '+lead(f)
     return sites[c.at]?.[0](c)
   },
@@ -110,8 +115,12 @@ export default {
     }
     if(c.at==='engineerStreet'){
       add('works','Return to the buckle works',{hours:0},()=>{c.move('engineerBuckle');c.log('Kitto gives you a hand down.')})
+      if(!f.tube?.supper)add('tubes','Follow the speaking tubes',{hours:0,hint:'Find a missing neighbour on the party line.'},()=>{
+        c.move('engineerExchange');c.log('You can still see where the front step of Number Thirty-eight lay on the pavement.')
+      })
       wardActions(c,add)
     }
+    if(c.at==='engineerExchange')exchange(c,add)
     parish(c,add)
     if(c.at==='oxYard')yard(c,add)
     else sites[c.at]?.[1](c,add)
@@ -124,6 +133,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.walk)return f.walk.kind==='test'?'A house is walking at Clover’s buckle works.':'Take the street on through Clover. Return to Number Forty at the buckle works.'
+    if(f.tube&&!f.tube.supper)return 'Follow the speaking tubes from Number Forty in Clover. Keep the address from the Bank until the debt is cleared.'
     if(!f.briefed&&!count(f)&&!f.eye&&!f.testimony)return
     return 'Clover, below the Ninth Borough. '+count(f)+' works. '+lead(f)
   },

@@ -103,7 +103,7 @@ export function buckleScene(c){
 }
 export function buckleActions(c,add){
   const f=c.f
-  if(c.done('machine:sea6')&&c.state.flags.machine)add('stitch','Cross the silver strap to Black Beach',{},()=>{
+  if(c.done('machine:sea6')&&c.items.machineTin)add('stitch','Cross the silver strap to Black Beach',{},()=>{
     c.move('machineLaundry');c.log('The world thins out to a hair. A little pressure and the water gives way to the beach.')
   })
   if(f.walk){if(f.walk.kind==='test')walk(c,add,surveys[f.walk.no]);return}

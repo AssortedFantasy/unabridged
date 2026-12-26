@@ -9,14 +9,15 @@ export const wardInit=()=>({
   stopsSeen:[],quickRoads:[],homes:[0,2,1],porch:-1,streetName:'Turnpike Row',streetTalk:false
 })
 const positions=['Rear','Centre','Front']
-const listing=ids=>ids.map((h,i)=>positions[i]+' '+houses[h][0]+' '+houses[h][1]).join(' · ')
-const bias=ids=>houses[ids[2]][1]-houses[ids[0]][1]
+const weight=(h,m)=>h===7?m:houses[h][1]
+const listing=(ids,m=2)=>ids.map((h,i)=>positions[i]+' '+houses[h][0]+' '+weight(h,m)).join(' · ')
+const bias=(ids,m=2)=>weight(ids[2],m)-weight(ids[0],m)
 const seated=w=>w.now.order||w.cargo.homes
 const local=f=>f.parishes.slice(0,6).filter(id=>id>=0).length
-const access=(c,i)=>i<=2||i===6&&c.done('machine:relief')||i<6&&local(c.f)>=2
+const access=(c,i)=>i<=2||i===6&&c.items.machineTin&&c.done('machine:relief')||i<6&&local(c.f)>=2
 const quick={hours:0,group:'Number Forty'}
 function road(f,s=f.walk.now){
-  const w=f.walk,r=towns[w.no],mass=bias(s.order||w.cargo.homes)
+  const w=f.walk,r=towns[w.no],mass=bias(s.order||w.cargo.homes,s.mass)
   return {...r,bias:mass,wind:s.mirror?r.wind.map(x=>-x):r.wind,
     pace:r.pace+Number(w.cargo.homes.includes(1))+Number(f.parishes[0]===1),
     plan:!bias(w.cargo.homes)&&!s.mirror?streetPlans[w.no]:null}
@@ -25,7 +26,7 @@ export function wardScene(c){
   const f=c.f,w=f.walk
   if(w){
     if(w.kind==='test')return 'Return to the buckle works to finish the current survey.'
-    return listing(seated(w))+(w.now.mirror?' · wind reflected':'')+'\n'+walkerScene(c,road(f))
+    return listing(seated(w),w.now.mass)+(w.now.mirror?' · wind reflected':'')+'\n'+walkerScene(c,road(f))
   }
   return f.streetName+' · '+local(f)+' of six local parishes open.\n'+listing(f.homes)+'. Cargo '+signed(bias(f.homes))+'.\n\n'+
     (f.porch>=0?'Choose a house for the '+positions[f.porch].toLowerCase()+'. A house already aboard will swap places.':
@@ -71,9 +72,11 @@ function moveHouses(c,add){
   }
   for(const [i,j] of [[0,1],[1,2],[0,2]]){
     const order=h.slice();order[i]=h[j];order[j]=h[i]
-    if(bias(order)===r.bias)continue
-    move('swap'+i+j,'Swap '+houses[h[i]][0]+' and '+houses[h[j]][0],{...s,order},'New cargo '+signed(bias(order))+'.')
+    if(bias(order,s.mass)===r.bias&&!h.includes(7))continue
+    move('swap'+i+j,'Swap '+houses[h[i]][0]+' and '+houses[h[j]][0],{...s,order},'New cargo '+signed(bias(order,s.mass))+'.')
   }
+  if(h.includes(7))for(const mass of [0,2,4])if(mass!==(s.mass??2))
+    move('mass'+mass,'Set Traveller weight to '+mass,{...s,mass},'New cargo '+signed(bias(h,mass))+'.')
   if(h.includes(5)||f.parishes[3]===5)move('glass',s.mirror?'Restore ordinary wind':'Turn the wind round',{...s,mirror:!s.mirror},'Reverse every wind sign, including this position.')
   if(h.includes(3)||f.parishes[4]===3)for(const mark of [...r.stops,r.extra]){
     if(+mark.slice(1)===s.x&&!s.calls.includes(mark))move('ring'+mark,'Ring at '+mark,{...s,calls:s.calls.concat(mark)},'Make this call without stepping on its pin.')
@@ -97,6 +100,7 @@ function prepare(c,add){
   }
   houses.forEach(([name,n,desc],i)=>{
     if(i===6&&!c.done('machine:sea0'))return
+    if(i===7&&!(f.tube?.supper&&f.tube.charter==='road'))return
     if(f.homes[slot]===i)return
     const order=f.homes.slice(),j=order.indexOf(i)
     if(j!==-1)order[j]=order[slot]
