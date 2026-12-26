@@ -11,7 +11,10 @@ export const initialFamily=()=>({
 export const nurse=(f,i,by=1)=>f.trust[i]=clamp(f.trust[i]+by,0,5)
 export const key=(a,b)=>Math.min(a,b)+'/'+Math.max(a,b)
 export const tie=(f,a,b)=>f.bonds[key(a,b)]??(dispute(a,b)?-2:kin[a].deck===kin[b].deck?1:0)
-export const change=(f,a,b,by)=>f.bonds[key(a,b)]=clamp(tie(f,a,b)+by,-3,3)
+export const change=(f,a,b,by)=>{
+  const r=dispute(a,b)
+  return f.bonds[key(a,b)]=clamp(tie(f,a,b)+by,-3,r&&!f.settled[r.i]?-1:3)
+}
 export const skilled=(f,i,g)=>kin[i].talent===g||(f.career[i]===2&&kin[i].wants===g)
 export const giftsOf=(f,i)=>gifts.filter((g,j)=>skilled(f,i,j)).join('+')
 export const relation=v=>['enemies','feud','frost','strangers','friendly','close','inseparable'][v+3]
@@ -225,6 +228,7 @@ export function familyActions(c,add){
     add('toast','Serve bread pudding',{group,disabled,hint:preview(c,true)+(polite(c)?' The house provides bread.':'')+' '+whisper(c,true),hours:2,cost:polite(c)?{}:{[sauce(c)]:1}},()=>serve(c,true))
     for(const {a,b,j,next} of project(c).pairs)menu(add,'spoon'+j,(j===f.spoon?'Lift spoon · ':'Pass spoon · ')+who(a)+' & '+who(b),()=>{f.spoon=f.spoon===j?-1:j},'Soup now ends at '+signed(next)+'. Spoon gives +2 here instead.','Silver spoon')
     if(s.length){
+      menu(add,'undo','Lift last place · '+who(s.at(-1)),()=>{s.pop();if(f.spoon>=s.length-1)f.spoon=-1})
       menu(add,'clear','Clear the places',()=>{f.seats=[];f.spoon=-1})
       menu(add,'keep',f.keep?'Clear after supper':'Keep places for next time',()=>{f.keep=!f.keep})
     }
