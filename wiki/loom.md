@@ -29,12 +29,32 @@ Keep every shaft at six places or fewer after settling. Catch every window befor
 
 For a gold pin and six more coins, clear enough weights during one attempt. Try postponing the last catch. Your first rescue of a trade brings a new trick. You can use just one trick per attempt.
 
+## The street engine
+
+After catching the corner shop, step out on Gull Lane and enter the street engine. Choose a district under **Change the rain**. Each shift takes six falls of two rows apiece, starting empty. Weights carry over between falls. **Set the changeover** to use a second strip on even falls, after a match, after a miss or when the highest pile starts that fall above three. Inspect any fall for the incoming rows and result. The first fall always uses the main reed.
+
+Run for eight hours and return for your pay. Clear 1s, 2s, 3s and 4s to get flax, salt, wax and copper respectively. Each bin holds 60. Florin sells supplies for these on the landing. The engine waits for you to collect before taking another order.
+
+Once the street has a timetable, two trades share the landing at a time. Use the waiting actions to commission a particular pair. Every partnership has its own prices, goods and story. You can post a different timetable without losing progress.
+
 ## Connections
 
 In [The Going Rate](mask.md), a single paid washing job lets you shave weights before meeting the barber. A Trumpet hook can pull windows up. Take the Gull stair hanging back there for a street improvement.
+
+Copy a draft at [the Draper’s Yard](cloth.md) to use it as rain. Read the eight threads from left to right in pairs. Add one to the base weight of 1 if the first is raised, two if the second is raised. The draft repeats over twelve rows. Clear at least 30 to earn a Reel of figured sky. A Ball of plaited tow, Winter wagon cloth and Practice kite also have uses at the yard.
 
 ## Spoilers
 
 The unfailing scales must work for all 24 orders of four weights. Use Rise on both outer pairs, then the middle, twice in all. Write **+A +C +B +A +C +B** to win the Porters’ share.
 
 To get gold at the corner shop, use **B** on the first fall and replace it with **AB** on the second. Catch three of the barber, cook, school and wheelwright to unlock Number Fourteen. Catch all eight addresses with gold pins to earn the Star of the porters.
+
+### Engine prizes
+
+- **Twin sheaves** for six paying falls and a highest settled pile of three or less. Feed the mills to the unfailing scales, main only.
+- **Bobbin of empty air** for 48 cleared. Use the roofers, main **-C HD C HA**, spare **+A HB B** on even falls.
+- **Ladle of sky** for a chain of five or more. Use the laundries, main **+C :B**, spare **+A +C C +C :B** after a miss.
+
+### Rebuilding
+
+With all four trades and Number Fourteen, lay out the new street on the landing. Every pair works once a day. Avoid three consecutive shifts for any one person, even over midnight. Daude can fill in a valid rota. Two shifts at the mills with the unfailing scales pay for all six first commissions. Midge and Emery run Up school together. Open all partnerships for the Roof of Number Fourteen.

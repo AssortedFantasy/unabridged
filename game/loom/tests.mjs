@@ -6,7 +6,23 @@ const job=(k,strip)=>['loom:job'+k,cut(strip),'loom:release']
 const start=[entry,l('start addA release addB addC release mode mode1 addA release mode mode3 addC release mode mode5 addA release')]
 const trip=(id,tape)=>['loom:street'+id,tape.split('/').map(s=>[cut(s),'loom:drop'])]
 const arrival=[start,'loom:down',trip('door','C')]
+const all=[start,'loom:down',streets.map(s=>trip(s.id,s.cut))]
+const works=['loom:step','go:loomWorks']
+const empty=l('run watch empty')
+const call=i=>[c=>Math.floor(c.time/4)===i?'loom:team':'loom:bell'+i,c=>c.f.pairs.includes(c.f.rota[i])?'wait':'loom:team']
 export const tests=[
+  {name:'All three engine prizes',steps:[arrival,works,l('feed feed1'),cut('+A+C+B+A+C+B'),empty,
+    l('feed feed2'),cut('-CHDCHA'),'loom:swap',cut('+AHBB'),l('trip trip1 run'),'go:loomSill','rest','go:loomWorks','loom:empty',
+    l('feed feed0 swap'),cut('+C:B'),'loom:swap',cut('+A+CC+C:B'),l('trip trip3'),empty],
+    check:c=>c.has('loomBobbin')&&c.has('loomLadle')&&c.has('loomSheave')},
+  {name:'A roof and a livelihood',steps:[all,works,l('feed feed1'),cut('+A+C+B+A+C+B'),empty,empty,'go:loomSill',
+    l('slate pair0 pair5 pair1 pair4 pair2 pair3 post'),[0,1,2,3,4,5].map(call)],
+    check:c=>c.done('loom:kin')&&c.has('loomRoof')&&c.has('loomKite')},
+  {name:'The washer’s trick before the barber',steps:[entry.slice(0,4),['mask:start','mask:wash0','mask:wipe1','mask:wipe2','mask:wipe1','mask:wipe0','mask:out','go:loomHouse'],
+     start[1],l('down streetdoor shave1')],check:c=>c.f.drop.cols[1]==='1'&&!c.f.routes.soap},
+  {name:'A shift from an imported draft',steps:[['go:green','go:market','go:clothYard','go:clothLoom','cloth:ties','cloth:record','go:clothYard','go:market','go:green'],
+    entry.slice(1),start[1],'loom:down',trip('door','C'),works,l('feed feed3'),empty],
+    check:c=>c.has('loomReel')&&c.f.mill.record===48},
   {name:'All the porters’ demonstrations',steps:[start,'loom:down',streets.map(s=>trip(s.id,s.cut))],
     check:c=>c.has('loomPipe')&&c.has('loomGulls')&&c.has('loomGlass')&&Object.keys(c.f.routes).length===8},
   {name:'Eight gold pins',steps:[start,'loom:down',['B/AB','HC+C/BA/-BA','HB+B/A+C/+A','~B:A/-BC/C','HD-C/HA+A/C+B','-C/-A~B/AB','C+A/HA-A/-B','A-B/~A-B/C-A/+BA'].map((s,i)=>trip(streets[i].id,s))],
