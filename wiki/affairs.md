@@ -1,0 +1,40 @@
+# Six Saturdays
+
+Walk from Orr Ferry to the Free City of Lorn and take the seventh stair to **Cuplight**. Caz, Liv and Pip are looking for company. Each offers an outing, a chance at friendship or love and a door into one possible life together.
+
+## Getting close
+
+Meet a boarder and try your hand at their trade. Winning gives you an extra saved wage later. Whatever happens, try the short outings at the house or arrange to go further afield. Only one outside invitation can be open at a time. Travel to the meeting place yourself and choose the outing there, then return to Cuplight. There's no deadline. **Back to the landing** saves your place with each person.
+
+Two ease lets you choose a close friendship. Add two spark for courtship. Both relationships let you try the Last Room. Caz wants to be your only sweetheart here. Liv and Pip are open to sharing. Choosing friendship or stepping back from courtship closes off further romance with that person.
+
+## The Last Room
+
+You can go upstairs once with each person. Six Saturdays stand for 31 years of shared life. Only the hours on individual actions pass outside. Choose an ambition of your own, decide on the question that opens each Saturday and fill in four evenings around the other person's plans. Each choice shows its result. You can undo the evenings before you commit the week.
+
+- Work earns 1 wage or 3 if you both work. Rent is normally 2. Save up to 8 wages. This money is separate from your coin.
+- Care clears one chore per evening even if you both do it. Two chores are usually due. Spending a saved wage on laundry covers one.
+- A dream advances by 1 or by 2 opposite care. Two people working on dreams on the same evening need separate rooms to make any progress. Try to reach 7 for each dream.
+- Rest at least once in a week or lose 1 warmth. Resting together gains 1. Each unpaid wage or unfinished chore costs 1 warmth too.
+
+An outside outing gives you a friend who can cover two chores on one Saturday. Ease of 4 or more starts you with an extra warmth.
+
+## Connections
+
+Bring down the house at [The Borrowed Ladder](stage.md) to borrow the empty theatre for two ease and two spark. A Wagon ticket can pay for two chores on any Saturday instead of laundry. A Reed from the last act gives Voice for shows.
+
+## Spoilers
+
+### The first meetings
+
+- Caz can serve cold ox tongue, fried belly and thick soup in that order.
+- Tap Liv's stone. Uncover the mouth and ear, or the fist and rope.
+- In Pip's race sprint, ride the wind, sprint and sprint again.
+
+### The future
+
+Caz's aunt helps with one chore every week after you give her the little room. You can make room for two dreams by taking a second flat with Caz, arranging your own room with Liv or renting a separate desk with Pip.
+
+At zero warmth you can try once to start over with 3 warmth at the cost of one point from each dream. Otherwise you'll live apart. Zero warmth on the final Saturday means an immediate separation. To marry or stay lovers, reach the end as sweethearts living together with at least 3 warmth. Friendship and parting are always possible.
+
+Finish your own dream for the Old captain's glass, Reed from the last act or Bandage shears. Finish theirs for Caz's long spoon, A marble thumb or Ring from Milk's leg. Unless you say goodbye, a shared morning restores 8 health every 24 hours. A completed dream of theirs adds two loaves, ore or ink respectively.
