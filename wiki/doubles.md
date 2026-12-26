@@ -74,3 +74,5 @@ Each pair of digits gives your lane and your partner’s in that order. A star m
 | Last watch | 26 26 35 44 45 54 44 44 | Charcoal oar with two sail |
 
 Take the news to Fia. Win the crossing of the fathers and answer the tapping at the backwater boathouse to open a boat route both ways.
+
+After the kitchen window, try the four locks beyond the boathouse. The children lend you runners for a single opening each round.

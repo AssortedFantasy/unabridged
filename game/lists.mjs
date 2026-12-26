@@ -6,7 +6,9 @@
 // recognition of the river settlement. lists:guard certifies the night watch.
 // listsSlip off the yard. lists:scull, :frame, :cuffs, :lamps, :twins.
 // f.reach.tape stores last successful paired bout for Cutwater Ice Club.
+// listsLocks: lists:locks, :flood. f.locks.schedule controls daily deliveries.
 import * as ferry from './lists/ferry.mjs'
+import * as locks from './lists/locks.mjs'
 import * as backwater from './lists/boathouse.mjs'
 import {replays} from './lists/water-tests.mjs'
 const moves = {
@@ -359,6 +361,7 @@ export default {
   id:'lists',title:'The Six Boards Cup',
   guide:{at:'green',text:'At the fencing yard enter the Cup, carry four boatloads past the toll or take a second onto two floating boards.'},
   places:{
+    listsLocks:{name:'The four locks',links:['listsSlip'],desc:'Four basins round a little green hill. Beneath it a culvert goes between the orchard and the mill. On top an old woman in her stocking feet can operate the entire waterway without getting out of her chair.'},
     listsSlip:{name:'The backwater boathouse',links:['listsYard'],desc:'A weir divides the old channel from the new. Two long planks run out across the water, each broad enough for one fencer coming and one going.'},
     listsLanding:{name:'Orchard Steps',links:['listsYard','quay'],desc:'A private landing below the public ferry. At the top of the bank a line of apple trees stands waist deep in stinging nettles.'},
     listsYard:{name:'The fencing yard',links:['green'],desc:'A narrow plank bridge joins two banks of nettles. The river changed course long ago. White chalk on the ends of the blunted weapons, white chalk on the coats of the defeated.'},
@@ -367,12 +370,14 @@ export default {
   items:{
     ...ferry.items,
     ...backwater.items,
+    listsWheel:{name:'Lock handwheel',slot:'tool',traits:{craft:1,haul:2,sail:1},tags:'brass metal tool',desc:'Four turns to the ton. Comes apart at the hub for easy carrying.'},
     listsSash:{name:'Three-knot sash',tags:'cloth award',value:8,slot:'charm',traits:{blade:1,speed:1},desc:'A red strip of flour sack. A knot for each of your first three rivals.'},
     listsSword:{name:'Sword of the Six Boards',tags:'weapon blade sword metal',slot:'hand',value:36,traits:{blade:2,focus:2,might:1},desc:'A little cleft in the steel makes it ring in the presence of a sworn enemy.'},
   },
-  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[],ferry:ferry.fresh(),reach:backwater.fresh()}),
+  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[],ferry:ferry.fresh(),reach:backwater.fresh(),locks:locks.fresh()}),
   scene(c){
     const f=c.f,d=f.duel
+    if(c.at==='listsLocks')return locks.scene(c)
     if(c.at==='listsSlip') return backwater.scene(c,shared)
     if(c.at==='listsLanding') return ferry.scene(c)
     if(c.at==='listsRing' && d){
@@ -392,6 +397,7 @@ export default {
     }
   },
   actions(c,add){
+    if(c.at==='listsLocks')return locks.actions(c,add)
     if(c.at==='listsSlip') return backwater.actions(c,add,shared)
     if(c.at==='listsLanding') return ferry.actions(c,add,enter)
     if(!['listsYard','listsRing'].includes(c.at)) return
@@ -425,6 +431,7 @@ export default {
   journal(c){
     const f=c.f
     if(f.duel) return 'Facing '+circuit[f.duel.id].name+' on the six boards.'
+    if(f.locks.run)return 'Four locks beyond the backwater boathouse · '+(f.locks.run.log.length-1)+' openings.'
     const channel=backwater.note(c)
     if(channel)return channel
     if(ferry.note(f.ferry)) return ferry.note(f.ferry)

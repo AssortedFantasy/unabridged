@@ -62,6 +62,15 @@ After both bouts the tide adds to ground on each board. At +4 a rival goes over,
 
 Learned teachers can crew a board. Your pupil or guard follows your drill from the yard. Explore the miller’s window, shirts and lamps in any order. Winning against Fia at the yard lets you skip the dry crossing.
 
+### The four locks
+
+From the boathouse go to **The four locks**. No fencing required. Take two punts round the hill. Visit the stops on each line in order. A punt may leave its final stop once it has delivered there. Gate labels show the next positions of Red and Blue, in that order. A check means a delivery. Undo freely.
+
+- A gate moves one water from high to low. A punt follows into an empty berth. At equal heights punts cross over, swapping if both are free. Tie one for a single opening to let water through without moving the punt.
+- After each opening the tide moves water only. A plus moves one from Orchard to Mill. A minus moves one from Mill to Orchard. A zero leaves the levels alone. Full basins hold five.
+- Each new round pays four coin. Keep two routes on the standing bill for daily cargo. Running another route lets you change the bill. The joint lease or the free school allows three. As toll warden you can take three coin per route instead of the cargo.
+- After four different rounds try the flood charter. Complete it to earn the Lock handwheel with craft, haul and sail.
+
 ## Connections
 
 A sabre equipped on Nail Row in [Stoke](fire.md) earns extra coin and blade practice for completing bouts. A pupil who completes the whole circuit unlocks the Six Boards company in [the war of the unpaid dead](host.md).
@@ -111,3 +120,16 @@ With Fia as your second, stay on the near plank and try the following moves. Eac
 For another finish against the fathers take Aunt Punt. Riposte, call a Riposte and riposte yourself, then change boards and Riposte. A win brings the Reed foil and 12 coin. Repeatable weir races pay five on a win.
 
 Under the six boards, a bound shadow gives one rail rescue. A free shadow can crew the boat. Free the girl at the burning door at Cutwater to gain another crew option with a rescue. After the crossing of the fathers answer the tapping at the boathouse. The sisters will row you directly between the club and the boathouse.
+
+### Gate orders
+
+Read 0 as Mill / Toll, 1 as Toll / Orchard, 2 as Orchard / Slip and 3 as Slip / Mill. R means tie Red before opening the next gate. No runners needed. The children from Cutwater’s kitchen window can lend you runners to move as if the water were level once per round.
+
+| Route | Openings | Daily cargo |
+|---|---|---|
+| Bread | 01033 | Two bread |
+| Alphabet | 111010112 | One ink |
+| Uprooting | 2110333021 | Two herbs |
+| Supper | 20012113 | Oil and fish |
+| Last ice | 001002133021 | Two salt |
+| Charter | 323302R2110 | Five coin |
