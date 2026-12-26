@@ -38,6 +38,8 @@ Upstairs you can teach any completed street’s partner line to the club. Downst
 
 The boots give two speed when worn. Try them at the [Whistling Works](glacier.md). A rope, the Tod braid from [Mount Tod](crag.md) or haul 2 helps on the Windward Steps. The braid also extends the rope in the pit. A fire watch from the [Adventurers’ Guild](guild.md) grants the same extra ice as warmth 2.
 
+Your last skate becomes a partner drill on [the floating boards](lists.md) at the backwater boathouse. After a victory there choose **Teach a line** and **Follow the near plank**. The near fencer’s moves repeat, turning at the edges of the rink. This can change your partner’s footwork even if you have never been into the pit.
+
 ## Spoilers
 
 ### The cups
@@ -70,3 +72,5 @@ Each pair of digits gives your lane and your partner’s in that order. A star m
 | Brewery yard | 33 45 54 53 62 73 | Three loaves and a daily loaf |
 | Bell stairs | 23 33 *52 31 13 22 *14 22 | Bell fork with two haul |
 | Last watch | 26 26 35 44 45 54 44 44 | Charcoal oar with two sail |
+
+Take the news to Fia. Win the crossing of the fathers and answer the tapping at the backwater boathouse to open a boat route both ways.

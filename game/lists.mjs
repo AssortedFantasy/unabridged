@@ -4,7 +4,11 @@
 // One exchange is a pure operation so the very same rules can run forecasts and bouts.
 // listsLanding off quay or yard. lists:boats saves everyone, lists:deeds wins
 // recognition of the river settlement. lists:guard certifies the night watch.
+// listsSlip off the yard. lists:scull, :frame, :cuffs, :lamps, :twins.
+// f.reach.tape stores last successful paired bout for Cutwater Ice Club.
 import * as ferry from './lists/ferry.mjs'
+import * as backwater from './lists/boathouse.mjs'
+import {replays} from './lists/water-tests.mjs'
 const moves = {
   cut:   ['Cut',2,0,1,2,1,0,'Blade at 1–2.'],
   dart:  ['Lunge',1,-1,1,1,1,0,'Close one. Blade at 1.'],
@@ -335,9 +339,11 @@ const play=line=>line.split(' ').map(k=>'lists:'+k)
 const start=[yard,play('bea turn cut amos heave cut dart dart rest heave butt heave kit cut dart dart butt rest dart butt')]
 const cup=[start,play('cup cut cut cut rest heave butt cut back butt dart back dart dart')]
 const crossing=['go:green','go:listsYard','go:listsLanding',play('ferry promise loadscull side loadmid cross loadfamily side loadren loadcutters cross law loadgrain loaddeeds side loadpress cross judgedeeds')]
+const shared={circuit,moves,basic,next,exchange}
 
 export default {
   tests:[
+    ...replays,
     {name:'lever the sword away',steps:[cup,'wear:listsSword','wear:listsSash',play('kit heave rest turn heave rest bind')],check:c=>c.f.won.kit===2},
     {name:'blade school at the barrier',steps:[cup,'wear:listsSword','go:listsLanding',play('ferry challengerook seize short cross cut')],check:c=>c.f.ferry.beaten.includes('rook')},
     {name:'river lease',steps:crossing,check:c=>c.done('lists:boats')&&c.done('lists:midwife')&&c.done('lists:deeds')&&c.f.ferry.run===3},
@@ -351,20 +357,23 @@ export default {
     {name:'loss and concession',steps:[yard,play('bea rest rest rest bea salute')],check:c=>!c.f.duel&&c.at==='listsYard'&&!wins(c.f)},
   ],
   id:'lists',title:'The Six Boards Cup',
-  guide:{at:'green',text:'Fight for a place in the Cup at the fencing yard or take four boatloads past the toll at Orchard Steps.'},
+  guide:{at:'green',text:'At the fencing yard enter the Cup, carry four boatloads past the toll or take a second onto two floating boards.'},
   places:{
+    listsSlip:{name:'The backwater boathouse',links:['listsYard'],desc:'A weir divides the old channel from the new. Two long planks run out across the water, each broad enough for one fencer coming and one going.'},
     listsLanding:{name:'Orchard Steps',links:['listsYard','quay'],desc:'A private landing below the public ferry. At the top of the bank a line of apple trees stands waist deep in stinging nettles.'},
     listsYard:{name:'The fencing yard',links:['green'],desc:'A narrow plank bridge joins two banks of nettles. The river changed course long ago. White chalk on the ends of the blunted weapons, white chalk on the coats of the defeated.'},
     listsRing:{name:'The six boards',links:[],desc:'The marshal claps two shoes together.'}
   },
   items:{
     ...ferry.items,
+    ...backwater.items,
     listsSash:{name:'Three-knot sash',tags:'cloth award',value:8,slot:'charm',traits:{blade:1,speed:1},desc:'A red strip of flour sack. A knot for each of your first three rivals.'},
     listsSword:{name:'Sword of the Six Boards',tags:'weapon blade sword metal',slot:'hand',value:36,traits:{blade:2,focus:2,might:1},desc:'A little cleft in the steel makes it ring in the presence of a sworn enemy.'},
   },
-  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[],ferry:ferry.fresh()}),
+  init:()=>({duel:null,won:{},learned:[],school:'',champion:false,office:'',shadow:'',lesson:0,plan:[],ferry:ferry.fresh(),reach:backwater.fresh()}),
   scene(c){
     const f=c.f,d=f.duel
+    if(c.at==='listsSlip') return backwater.scene(c,shared)
     if(c.at==='listsLanding') return ferry.scene(c)
     if(c.at==='listsRing' && d){
       const o=circuit[d.id]
@@ -383,6 +392,7 @@ export default {
     }
   },
   actions(c,add){
+    if(c.at==='listsSlip') return backwater.actions(c,add,shared)
     if(c.at==='listsLanding') return ferry.actions(c,add,enter)
     if(!['listsYard','listsRing'].includes(c.at)) return
     const f=c.f
@@ -415,6 +425,8 @@ export default {
   journal(c){
     const f=c.f
     if(f.duel) return 'Facing '+circuit[f.duel.id].name+' on the six boards.'
+    const channel=backwater.note(c)
+    if(channel)return channel
     if(ferry.note(f.ferry)) return ferry.note(f.ferry)
     if(f.champion) return 'Six Boards champion. '+(!f.office?'Decide who keeps the bridge.':!f.shadow?'Something moves under the bridge.':f.shadow==='free'?'Your shadow travels freely.':'Your shadow bears the bridge.')
     if(wins(f)) return 'Six Boards · '+wins(f)+' rivals defeated. '+(wins(f)>=3?'Enter the Cup off the green.':'Beat three to enter the Cup.')

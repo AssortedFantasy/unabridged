@@ -3,6 +3,19 @@ import {getSkill,skills} from './partners.mjs'
 import {streets} from './night.mjs'
 
 const title=s=>s.charAt(0).toUpperCase()+s.slice(1)
+// Optional game/lists/float.mjs history: [human move, partner move, human board].
+// Map the near plank to a lateral step and reflect off the edges of the strip.
+function plankLine(c){
+  const tape=c.state.flags.lists?.reach?.tape
+  if(!tape?.length)return ''
+  const values={heave:-2,arch:-2,dart:-1,slip:-1,mill:-1,rest:0,turn:1,toll:1,thorn:1,butt:1,cut:2,coil:2,staff:2,back:2}
+  let x=5
+  return Array.from({length:10},(_,i)=>{
+    const t=tape[i%tape.length],d=values[t[t[2]]]||0
+    x+=x+d<1||x+d>7?-d:d
+    return x
+  }).join('')
+}
 const countCups=f=>cups.filter(k=>f.won[k]).length
 const canCall=(r,y)=>y>=1&&y<=7&&Math.abs(y-r.us.y)<=2&&
   (r.i===r.line.length-1||Math.abs(y-Number(r.line[r.i+1]))<=2)
@@ -121,6 +134,8 @@ export function clubActions(c,add){
       f.taught=line;f.book=false;c.log(line?'You chalk the new line on the barrier.':'Your partner rubs the chalk out with one mitten.')
     })
     if(f.last)teach('self','Mirror your last skate',[...f.last.tape].map(x=>8-Number(x)).join(''))
+    const river=plankLine(c)
+    if(river)teach('river','Follow the near plank',river)
     for(const [id,line] of Object.entries(f.cuts))teach(id,streets[id].name,line)
     teach('clear','Use each partner’s own line','')
     add('closeBook','Close without changes',{hours:0},()=>{f.book=false;c.log('You shut the book.')})

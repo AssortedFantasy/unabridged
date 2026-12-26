@@ -52,9 +52,31 @@ Haul increases capacity. Sail widens tolerance. Tess and her mate add two capaci
 
 On the river and in the night watch, every touch you concede costs two health at the end of the bout, even when you concede or win. Guard reduces the total once. Check the hint on a move for the harm you’ll owe after the exchange at your current Guard.
 
+## The backwater boathouse
+
+Leave the fencing yard for **The backwater boathouse**. Fia needs two people to work the moving planks in the old channel. Try **A dry crossing** with her. Floating bouts cost time and never cost health. You can leave and resume or pull in the boards to start over.
+
+Each of you fences one rival by the yard rules. Your partner follows the displayed drill on repeat and breathes instead of making an unaffordable move. Change boards before attacking. Each of you takes your own breath to the other board, spending one unless you have speed 2. A call replaces that exchange’s partner move. Preview freely before attacking. You begin each run with one call, plus one for heart 3 and another for carrying every tenant to safety at Orchard Steps.
+
+After both bouts the tide adds to ground on each board. At +4 a rival goes over, your team banks four ground and that board resets to distance 2 and ground 0. At −4 you lose unless you have a rail rescue. The two boards share a score. Watch the limit on incoming touches. Reaching it loses even if you make your goal.
+
+Learned teachers can crew a board. Your pupil or guard follows your drill from the yard. Explore the miller’s window, shirts and lamps in any order. Winning against Fia at the yard lets you skip the dry crossing.
+
 ## Connections
 
 A sabre equipped on Nail Row in [Stoke](fire.md) earns extra coin and blade practice for completing bouts. A pupil who completes the whole circuit unlocks the Six Boards company in [the war of the unpaid dead](host.md).
+
+On the floating boards, bring a skater from [Cutwater Ice Club](doubles.md) after passing Sunday school. They follow your last performance on repeat and the two of you can change boards freely. Your last winning near plank can in turn teach the club a new line.
+
+| Skate | Drill |
+|---|---|
+| Catch | Pommel |
+| Lift | Flying arch |
+| Throw | Drive |
+| Pass | Mill wheel |
+| Mirror | Riposte |
+| Trace | Lunge |
+| Glide | Breathe |
 
 ## Spoilers
 
@@ -73,3 +95,19 @@ Your shadow repeats your previous move, starting with Riposte. Answer with Ripos
 Promise Tess a place. Load Tess and her mate left, Anet right. On trip two load the Berrys left, Renn and the cutters right. Renn can read the exemption. Load oats and the chest left, the press right. All three facts for the hearing are now available.
 
 Prove the case or buy the lease for joint ownership. The cash settlement gives up the land. Wear the lease to settle the hayrick dispute. The pension case can use the result of [the war of the unpaid dead](host.md). Disarming an opponent on the watch can save property that a normal victory would forfeit.
+
+### The old channel
+
+With Fia as your second, stay on the near plank and try the following moves. Each begins a new crossing.
+
+| Crossing | Moves |
+|---|---|
+| Dry crossing | Riposte, Cut |
+| Miller’s window | Cut, Lunge, Drive, Drive, Breathe, Lunge, Drive |
+| Shirts | Riposte, Cut, Give ground, Riposte, Pommel |
+| Lamps | Riposte, Riposte, Cut, Pommel, Give ground, Cut |
+| Fathers | Riposte, Riposte, Pommel, Give ground, Cut, Cut |
+
+For another finish against the fathers take Aunt Punt. Riposte, call a Riposte and riposte yourself, then change boards and Riposte. A win brings the Reed foil and 12 coin. Repeatable weir races pay five on a win.
+
+Under the six boards, a bound shadow gives one rail rescue. A free shadow can crew the boat. Free the girl at the burning door at Cutwater to gain another crew option with a rescue. After the crossing of the fathers answer the tapping at the boathouse. The sisters will row you directly between the club and the boathouse.

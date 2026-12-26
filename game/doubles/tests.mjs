@@ -10,6 +10,11 @@ export const pairs=s=>s.split(' ').flatMap(pair=>[
 ])
 export const firstStreet=[begin,d('pit streetwindow'),pairs('24 26 35 14 24 32')]
 export const night=[firstStreet,d('streetvat'),pairs('33 45 54 53 62 73'),d('streetbell'),pairs('23 33 *52 31 13 22 *14 22'),d('streetdoor'),pairs('26 26 35 44 45 54 44 44')]
+const l=s=>s.split(' ').map(x=>'lists:'+x)
+const south=['frost','high','pass','market','green','listsYard','listsSlip'].map(x=>'go:'+x)
+const home=[night,d('up'),south,l('pairlesson floatturn floatcut pairyard floatcut floatdart floatheave floatheave floatrest floatdart floatheave'),
+  l('pairshirts floatturn floatcut floatback floatturn floatbutt pairlamps floatturn floatturn floatcut floatbutt floatback floatcut'),
+  l('pairreturn floatturn floatturn floatbutt floatback floatcut floatcut tapping north')]
 export const tests=[
   {name:'Climb the falls',steps:[cups,d('crown'),line('5434553121')],check:c=>c.done('doubles:crown')&&c.has('doublesChain')},
   {name:'A call can be retracted',steps:[road,d('tal school left undo right rules rules stop sedge school'),line('54L434')],check:c=>c.has('doublesBoots')},
@@ -19,4 +24,5 @@ export const tests=[
   {name:'Loose marks wash away',steps:[begin,d('bank'),line('54L432323')],check:c=>!c.f.won.bank&&c.f.best.bank===31},
   {name:'Hold the door',steps:[night,d('loaf up book teachbell school stop')],check:c=>c.done('doubles:door')&&c.has('doublesOar')&&c.f.taught==='33213242'},
   {name:'Rewind on the street',steps:[begin,d('pit streetwindow streetRules mine2 unpick'),pairs('24 26'),d('up jory pit back'),pairs('26 35 14 24 32'),d('up book teachself flags')],check:c=>c.has('doublesCoat')&&c.f.run.line==='34345454'},
+  {name:'Two sisters on the old channel',steps:[home,d('book teachriver school stop south'),l('crew crewice pairRace')],check:c=>c.done('lists:sisters')&&c.f.taught.length===10&&c.state.flags.lists.reach.run.quick},
 ]

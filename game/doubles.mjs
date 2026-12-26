@@ -10,6 +10,7 @@ import {tests} from './doubles/tests.mjs'
 
 export default {
   id:'doubles',title:'Cutwater Ice Club',
+  needs:['lists'],
   guide:{at:'frost',text:'At Cutwater Ice Club, take a partner down a frozen millrace and skate for the Chain of Falls.'},
   places:{
     doublesClub:{name:'Cutwater Ice Club',links:['frost'],desc:'Behind the old sawmill a long strip of black ice runs between two stands. A large lady sits on the lid of the boot bin, sewing bells to a pair of trousers.'},
@@ -36,6 +37,9 @@ export default {
         if(c.f.won.school)add('pit','Climb into the sawing pit',{hours:0,group:'Off the ice',hint:'Cut a path through the fire below the millpond.'},()=>{
           c.move('doublesPit')
           c.log(c.done('guild:reda')?'The fire watch lend you a little more ice.':c.done('guild:redb')?'The ink that burns has picked out every window on the ice.':'Down twenty rungs of a ladder with a long glass knife between your teeth.')
+        })
+        if(c.done('lists:sisters')&&c.items.listsFoil)add('south','Row south with Fia',{group:'Off the ice',hint:'Straight through to the backwater boathouse.'},()=>{
+          c.move('listsSlip');c.log('Your oars catch and pull at the cracks in the ice. When you lift them clear the blades are full of yellow leaves. The old weir is just ahead.')
         })
       }
     }else if(c.at==='doublesPit'){
