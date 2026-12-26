@@ -98,6 +98,7 @@ function pledges(f){
     ['the workers',f.trusts.length>=3||f.works.length>=3,'three trust deeds or three public works'],
     ['the survey office',f.mounted.length>=8||f.sections.length>=5,'eight exhibits or five complete sections'],
     ['the commoners',f.repairs>=2||f.canal,'reclaim two full waste banks or repair the culvert at court'],
+    ...(f.bell.box?[['the rescue school',true,'the hospital drawings']]:[]),
   ]
 }
 const count=f=>pledges(f).filter(x=>x[1]).length
@@ -107,7 +108,7 @@ export function petition(c){
   if(!f.office)return 'To work an outcrop, first take a field book here. Anyone can use the workshops.'
   if(!f.file)return 'Nett is waiting with a group of women in black. On the table a broken step is propping up one end of a map.'
   if(f.verdict)return receipt(f)
-  return 'Widow’s Yard · evidence '+total(f)+'/6 · witnesses '+count(f)+'/4\n'+pledges(f).map(([who,yes,why])=>who+(yes?' ✓':' · '+why)).join('\n')+'\n'+(f.writ?'Take the signed writ to the Last Court.':'Copy survey notes from a completed section, then lodge them here. For a hearing, find three pieces of evidence and one witness.')
+  return 'Widow’s Yard · evidence '+total(f)+'/6 · witnesses '+count(f)+'/'+pledges(f).length+'\n'+pledges(f).map(([who,yes,why])=>who+(yes?' ✓':' · '+why)).join('\n')+'\n'+(f.writ?'Take the signed writ to the Last Court.':'Copy survey notes from a completed section, then lodge them here. For a hearing, find three pieces of evidence and one witness.')
 }
 function receipt(f){
   return ({

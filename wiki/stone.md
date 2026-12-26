@@ -1,6 +1,6 @@
 # The Stone Register
 
-Take a surveyor’s field book at Copper Delve. It opens local surveys in 29 districts. Enter the Stone Register from the Delve for the Sample Room, Sorting Floor, Nine Shops Yard and Composing Frame. Putting the book away hides surveys and the inquiry without erasing anything.
+Take a surveyor’s field book at Copper Delve. It opens local surveys in 29 districts. Enter the Stone Register from the Delve for the Sample Room, Sorting Floor, Nine Shops Yard, Composing Frame and Bell House. Putting the book away hides surveys and the inquiry without erasing anything.
 
 ## Play
 
@@ -61,11 +61,36 @@ In the Composing Frame, read a patron’s brief or start your own work. Choose t
 - Black, blue, purple and brown are dark. Yellow, pink, white and orange are light. The others are intermediate. Match the bed and border in colour or technique for symmetry.
 - Raise for one finish. A cut needs craft 2 or a chisel to score. Burnishing adds two with lore 3, focus 2 or an abrasive. A precious metal or jewel adds one.
 
+### The Bell House
+
+Try **The pit ponies** at the rescue school. Each move is a rehearsal on the model. You can reverse a pulse, restart or walk away and return. Sign once both lines and all passengers are home, even if you left an optional chest underground.
+
+Read the plan from A to F across and from row 1 at the top to row 4 at the bottom. Move either crew one square per pulse. A1 and F1 are always safe. Walk over a passenger or chest to collect it. Reeling brings the whole sling home. Adjacent crews can pass cargo. Retracing your own cable takes up slack. A partner standing on x lets the other team open gate D.
+
+- Both crews share air. Each pulse costs one. A new red cut costs another one, black two. Mira and dig 2 or craft 4 each take one off the cutting cost.
+- Smoke spreads from vents through open galleries by one square each pulse. Both crews spend one extra air each if in smoke after it moves. Reverse the fan to blow smoke back to the vents instead of advancing.
+- Reeling costs another one per full three links and one per smoky square on the rope. Wisp waives the smoke charge on the reel. The action preview shows the cost and next board.
+- Finish any full survey section and try its district model. Drains and props add one air per level. A public work adds two. A successful plan opens a rescue cage in both directions between the Bell House and the field survey. Use **Dispatch and cages** to staff one district at a time. Their orders apply after each shift.
+
 ## Connections
 
 At [Mount Tod](crag.md), survey the Schoolroom wall for Windward specimens and forge two pitons from steel. At [the Oatcake](winter.md), the Still Forest exposes the same beds as the Pale Reach. Coal heats the camp and copper or steel adds scrap. Polar time keeps running during a survey.
 
+Bring packed basalt, sandstone, gravel or chalk from [the Cutaway](quarry.md) into the Nine Shops. Bring a floor plan from its Air Parish into a rescue drill. While standing inside any room of up to six squares, unfold it to remove soft and hard rock, quench vents and keep smoke out. A plan made from a district’s own rubbing lets you do this twice in that district. The parish lantern adds two air.
+
+To earn a rubbing, sign a successful district drill with the chest. It will appear under **Choose a hill** at the Cutaway. Three certified districts earn a district life line.
+
 ## Spoilers
+
+### The rescue school
+
+Start with Mira and Silk. On the pony drill take West down A2, A3, B3 and reel. Take East down F2, F3, E3 and reel. In the lamp house take West to A3 and reel. Go F2, F3, E3, F3, F4 with East before reeling.
+
+For the foot valve replace Mira with Laddie. Keep Silk. Stand West on B2. Take East down F2, E2, E3, E4 and along the bottom to A4. Reverse the fan and reel both teams home.
+
+On the hollow step bring West back from A3. Take East to F2, F3, E3, E4, D4 and reverse the fan before reeling. Recover the hospital drawings and **Lay one drawing over the other** with Nett for an extra witness at the inquest. This leaves any settlement intact.
+
+For Eleven knocks bring West back from A3 and East from F2. Start East again and visit E1, E2, D2, D3, D4, E4, F4. Reverse the fan and reel home. The drill earns a caged breather. Both chests open a conversation with Tupp. You can switch the rescue grant between extra air for the drills and a second pump for your staffed district.
 
 ### The missing shift
 

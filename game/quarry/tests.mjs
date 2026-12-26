@@ -1,9 +1,12 @@
 const q=s=>s.split(' ').map(v=>v[0]==='@'?'go:'+v.slice(1):v==='wait'||v==='rest'?v:'quarry:'+v)
 const yard=q('@green @woods @fell @quarryYard')
+const s=words=>words.split(' ').map(k=>k[0]==='@'?'go:'+k.slice(1):'stone:'+k)
+const model=s('@green @market @pass @mine join visit book section @stoneHall @stoneBell bellviewcounty drill@mine bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellp0 bellw0 bellSign')
 const houses=q('cut12 cut03 gang cut11 gang aim4 cut02 aim5 cut04 cut13 cut enter')
 const settle=q('tenant0 seat0 tenant1 seat1 tenant2 seat2 tenant3 seat3 tenant4 seat4 tenant5 seat5 tenant6 leaf seat6 tenant7 leaf seat7')
 const parish=[yard,houses,settle,q('fires lightstarter pass2 pass3 witness lightbathing pass6 pass3 pass2 pass0 witness lightcensus pass1 tend backstep pass1 pass0 pass2 pass5 pass4 witness lightcharter pass0 pass1 pass3 pass2 pass4 pass5 pass6 pass7 witness')]
 export const tests=[
+  {name:'Return a full-sized model in two pieces',steps:[model,q('@stoneHall @mine @pass @market @green @woods @fell @quarryYard toseams maps surveymine toplates formfold cut enter yard @fell @woods @green @market @pass @mine @stoneHall @stoneBell'),s('drill@mine bellf0 bellswap bellf0 bellm11 bellm17 bellm16 bellm22 bellw0 bellswap bellm6 bellm12 bellw0 bellSign')],check:c=>c.f.home.site==='mine'&&c.state.flags.stone.bell.won['@mine'].book},
   {name:'The missing box on the census',steps:[parish,q('hall archive keep0 yard page aim7 cut03 cut enter recast'),settle,q('fires lighttent pass0 pass1 pass3 pass2 pass4 pass5 pass6 pass8 pass7 witness hall archive recall0 yard toseams bed6 tintR toplates formfold cut')],check:c=>c.done('quarry:tent')&&c.has('quarryComb')&&c.has('quarryLamp')&&c.f.bins.R6===4&&c.f.home.plan.length===8},
   {name:'Working the Fold with individual cuts',steps:[yard,q('cut12 cut03 aim2 cut03 cut totrade sellcanal collect')],check:c=>c.has('coin',20)&&c.f.clean===1},
   {name:'Copy the second deck, send the carts in our absence',steps:[yard,q('toseams bed1 toplates formpiers totrade toauto autocage toqueue track load6 brake @fell @woods rest rest rest rest rest rest @fell @quarryYard totrade collect')],check:c=>c.f.total===6&&c.f.loads===6&&c.f.till===0&&c.has('coin',66)},

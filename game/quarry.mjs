@@ -34,7 +34,7 @@ function browse(c,add){
   }
 }
 export default {
-  id:'quarry',title:'The Cutaway',
+  id:'quarry',title:'The Cutaway',needs:['stone'],
   guide:{at:'fell',text:'Put a saw across the path of a walking hill. Run a quarry and find out where the holes go.'},
   places:{
     quarryYard:{name:'The Cutaway',links:['fell'],desc:'Half a mile of heather cut down to the roots. Across it, the jaws of an enormous saw stand open. Ivy wears a red belt so you can see her in the dust.'},

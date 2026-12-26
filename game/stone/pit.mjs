@@ -170,6 +170,9 @@ function hazard(c,b,s){
 }
 function management(c,add,b,s){
   const group='Ground support', skill=c.rank('craft')
+  if(c.f.bell.won['@'+b.id])add('rescue','Ride the rescue cage',{group,hint:'One hour to the Bell House at the Stone Register.'},()=>{
+    c.move('stoneBell');c.log('Two strokes and a pause. The cage begins to turn in its guides.')
+  })
   if(s.water)add('pump','Drain the cut',{group,hours:digit(c)>=2?1:2,hint:'Clear all water.'},()=>{
     s.water=0;c.log('Water comes out in a sullen red stream. A pair of boots surfaces. You decide against looking inside.')
   })
@@ -222,6 +225,12 @@ function dig(c,add,b,s){
     s.damage=Math.min(6,s.damage+dust)
     s.water=Math.min(5,s.water+wet)
     s.roof=Math.min(5,s.roof+pressure+extra)
+    if(f.bell.post===b.id){
+      if(f.bell.duty==='water'||f.bell.appeal==='day')s.water=0
+      if(f.bell.duty==='roof')s.roof=0
+      if(f.bell.duty==='spoil')s.damage=Math.max(0,s.damage-1)
+      c.log('The district crew finishes its rounds. Water '+s.water+', strain '+s.roof+', spoil '+s.damage+'.')
+    }
     if(trip(s))c.log('A steward puts a red board across the opening. Clear any full meters to resume working.')
     if(!leased(s))c.log('That was the last paid shift. The surface is still open for samples.')
   }

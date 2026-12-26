@@ -2,6 +2,9 @@ import {shop} from './workshop.mjs'
 const s=words=>words.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'stone:'+k)
 const pass=s('@green @market @pass')
 const mine=[pass,s('@mine join')]
+const bells=[mine,s('@stoneHall @stoneBell drillshed bellm6 bellm12 bellm13 bellw0 bellswap bellm11 bellm17 bellm16 bellw0 bellSign')]
+const school=[bells,s('drillkiln bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm17 bellm23 bellw0 bellSign bellviewcrew bellhandmira bellhandlad bellview drillsluice bellm6 bellm7 bellswap bellm11 bellm10 bellm16 bellm22 bellm21 bellm20 bellm19 bellm18 bellp0 bellw0 bellswap bellw0 bellSign')]
+const cases=[school,s('drillsteps bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellm21 bellp0 bellw0 bellSign drilllower bellm6 bellm12 bellw0 bellswap bellm11 bellw0 bellm4 bellm10 bellm9 bellm15 bellm21 bellm22 bellm23 bellp0 bellw0 bellSign')]
 const survey=s('visit book section evidence')
 const nett=['go:green','go:market','buy:ink',s('@pass @mine join @stoneHall file @mine'),survey,s('@pass @ruin'),survey,s('@court'),survey,s('@free'),survey,s('@quay'),survey,s('@market @pass @mine @stoneHall evidencemine evidenceruin evidencecourt evidencequay cast ledger writ @stoneShop roomkiln planPipe make @stoneHall @mine @pass @ruin @court findbook canal hear')]
 const hammer=['go:green','go:market','buy:wood','buy:iron',s('@pass @mine @stoneHall @stoneShop roomkit planHammer trial adjustpush adjustease adjustcool adjustpush'),'wear:stoneHammer']
@@ -15,6 +18,8 @@ const offered=(c,k)=>{
   return can
 }
 export const tests=[
+  {name:'Tupp’s two staircases',steps:[cases,s('bellviewoffice bellPlan bellBoy bellFundnight bellFundday')],check:c=>c.done('stone:watch')&&c.has('stoneBreather')&&c.f.bell.appeal==='day'},
+  {name:'Cage and roof patrol',steps:[mine,s('visit book section @stoneHall @stoneBell bellviewcounty drill@mine bellm6 bellundo bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellp0 bellw0 bellSign bellviewpost bellpostmine cagemine visit rights rent inspect break rescue')],check:c=>c.at==='stoneBell'&&!!c.f.bell.maps.mine&&c.f.plots.mine.roof===0},
   {name:'Two trays of inseparable blues',steps:screened,check:c=>c.f.batches===10&&c.count('stonePyrite')===8&&c.count('stoneQuartz')===11&&c.f.lots.length===2&&c.f.lots.every(t=>t.source==='mine'&&t.lot.stoneMalachite&&t.lot.stoneAzurite&&Object.keys(t.lot).length===2)},
   {name:'The broker pays the premium once and the mill replaces a sold rack',steps:[screened,s('@stoneHall @stoneArchive listtrade cashstonePyrite lotstonePyrite cashstoneRack @stoneHall @stoneWash replaceRack')],check:c=>c.has('stoneRack')&&!c.has('stonePyrite')&&c.count('coin')===11},
   {name:'Set the jig twice, then run out of metal',steps:wire,check:c=>c.count('stoneWirecoil')===4&&!offered(c,'make')&&!offered(c,'trial')&&!offered(c,'jig')},

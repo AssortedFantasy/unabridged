@@ -37,6 +37,8 @@ Carry a live coal across the parish through settled rooms. Each room changes the
 
 Use **Pack stone** for basalt, sandstone, chalk and gravel in the [Stone Register](stone.md) workshops. A packet costs four setts, one larger piece or twelve chips. Bring steel, drawn wire, hill olivine or a hard lintel back for machinery.
 
+Recover the chest on a district drill in the Register’s Bell House. Its rubbing becomes a new face under **Choose a hill**. Each pass reverses both axes. At the rescue school you can unfold a room of up to six squares from the Air Parish to shut out smoke. Use a floor plan cut from that district’s own rubbing to unfold two rooms instead.
+
 ## Spoilers
 
 ### Dinner prizes

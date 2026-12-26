@@ -7,6 +7,8 @@
 // :builder, :works, :deed, :trust, :trial, :patrons, :guild, :gallery,
 // :beam, :inspector, :scales, :reader for the assay beam.
 // :settle / :pension / :district and :record (the missing shift).
+// Bell House: :bell (first drill), :eleven, :stair, :watch, :cages, :sheets.
+// See stone/bell.mjs for the Cutaway’s district rubbings.
 import {items,ground} from './stone/ground.mjs'
 import {opening,fieldScene,shown,wash,washText} from './stone/pit.mjs'
 import {shop,shopText,wornBonuses} from './stone/workshop.mjs'
@@ -14,8 +16,10 @@ import {studio,atelier,patrons} from './stone/studio.mjs'
 import {archive,archiveText,hall,petition,court} from './stone/register.mjs'
 import {assay,balanceText,beamBonus} from './stone/beam.mjs'
 import {tests} from './stone/tests.mjs'
+import {bell,bellText,freshBell} from './stone/bell.mjs'
 
 const places={
+  stoneBell:{name:'The Bell House',links:['stoneHall'],desc:'The rescue school runs above the old baths. On a table the size of a bed a pair of model winding engines are letting a little cage down a shaft.'},
   stoneHall:{name:'The Stone Register',links:['mine'],desc:'A low room under the weighbridge of Copper Delve. With every cart that passes, a shower of grit falls lightly on the great map. A woman with a brush sweeps whole mountains into her hand.'},
   stoneArchive:{name:'The Sample Room',links:['stoneHall'],desc:'A merchant has rented the space under the showcases. While you look at the stones he looks at your boots, which are nearly always worth something when you come out of a mine.'},
   stoneShop:{name:'Nine Shops Yard',links:['stoneHall'],desc:'Every door has a hammer tied to the latch. Paid out of the common fund, the masters here take on anyone who can lay hands on the stock.'},
@@ -23,6 +27,7 @@ const places={
   stoneWash:{name:'The Sorting Floor',links:['stoneHall'],desc:'Broad boards on springs stand in ranks under the old culvert. The two boys on the gate take turns letting the water through.'},
 }
 const local={
+  stoneBell:[bell,bellText],
   stoneHall:[hall,petition],stoneShop:[shop,shopText],stoneStudio:[studio,atelier],stoneArchive:[archive,archiveText],
   stoneWash:[(c,add)=>{assay(c,add);if(!c.f.bmode)wash(c,add)},c=>c.f.bmode?balanceText(c):washText(c)],
 }
@@ -38,6 +43,7 @@ export default {
   guide:{at:'mine',text:'Take a field book at Copper Delve to follow seams across the country. Work the ground, sign an artist’s commission or give evidence for the widows.'},
   places,items,
   init:()=>({
+    bell:freshBell(),
     beam:['','',''],levers:[1,1],chair:0,bmode:'',jobs:[],test:-1,ask:'',posted:{},received:[],orderAt:'',
     office:false,ever:false,here:'',gpage:'',plots:{},finds:[],sections:[],works:[],notes:[],trusts:[],repairs:0,batches:0,lots:[],pan:0,
     worked:0,match:false,foundBook:false,pension:0,evidence:[],file:false,verdict:'',recorded:false,writ:false,lead:false,
@@ -73,6 +79,7 @@ export default {
   },
   journal(c){
     const f=c.f
+    if(f.bell.run)return 'The Bell House at the Stone Register holds your place in the rescue drill.'
     if(!f.office)return
     if(f.file&&!f.recorded){
       if(f.verdict)return 'The settlement is signed. Bring ink to the Stone Register at Copper Delve to record the families’ stories.'

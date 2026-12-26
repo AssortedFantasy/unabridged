@@ -27,7 +27,7 @@ export function specs(c){
   const f=c.f
   const hands=6+(ready(f,'club')?2:0)
   return {
-    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,tint:f.tint,
+    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,tint:f.tint,survey:f.bed===7?f.survey:null,
     limit:ready(f,'chain')?24:6,
     blade:f.saw+1+(ready(f,'wire')?2:0)+(c.rank('craft')>=3||c.trait('dig')>=2?1:0),
     lift:hands-f.saw+1+(ready(f,'capstan')?2:0)+(c.trait('haul')>=2||c.trait('might')>=3?1:0)
@@ -36,7 +36,7 @@ export function specs(c){
 function runAt(t,turn){
   const wind=facing(t.bed,turn)
   const plan=t.follow?flip(flip(t.plan,t.origin),wind):t.plan
-  const grid=t.bed===6?Array(4).fill(t.tint.repeat(6)):gridAt(t.bed,turn)
+  const grid=t.bed===6?Array(4).fill(t.tint.repeat(6)):gridAt(t.bed,turn,t.survey?.paper)
   return {...evaluate(grid,plan,t.limit,t.blade,t.lift),plan,grid,wind}
 }
 function finish(f,t,r){
@@ -46,7 +46,7 @@ function finish(f,t,r){
   if(r.plan.length===12&&!r.goods.fill&&r.plan.every(b=>b[2]*b[3]===2))f.small++
   if(!r.goods.fill&&t.bed===4&&r.plan.length<=6)f.fine++
   if(!r.goods.fill&&t.follow&&r.wind!==t.origin)f.matched++
-  f.last={plan:r.plan,grid:r.grid,bed:t.bed,limit:t.limit}
+  f.last={plan:r.plan,grid:r.grid,bed:t.bed,limit:t.limit,site:t.survey?.site||''}
   if(f.foreman&&has(f.bins,trades[f.foreman].need))dispatch(f,f.foreman)
 }
 function advance(f,span){
@@ -102,14 +102,15 @@ export function worksText(c){
       'Load from '+faces[f.bed].name+' · '+plot(f.plan)+'. '+(f.follow?'Follow the seam.':'Hold the drawing still.')+' '+(f.stop?'Pass a cut if the bins already hold '+list(trades[f.stop].need)+'.':'Take every cut.')+
       (f.foreman?' After each cut ship one load to '+trades[f.foreman].name+'.':'')+' Time anywhere runs a released line. Stop it here at no loss.'
   }
+  if(f.menu==='surveys')return 'These sections are from the Bell House at the Stone Register. Heavy stone comes up black, middle grades red, soft beds chalk. Set the Air Parish in the matching section to bring two rooms to that district’s drill.'
   if(f.menu==='seams')return 'Columns A to F, rows 1 to 4 from the top. B black trap, R red grit, C chalk. The saw stays put while a returning hill may turn. Changing hills keeps your drawing.'
   if(f.menu==='plates')return 'Each figure here is a separate piece of stone. Save the drawing, not the seam. The foreman punches a fresh copy for each job.\n\nOn the board · '+plot(f.plan)
   if(f.menu==='rig')return 'Six hands split between saws and slings'+(ready(f,'club')?', plus two on the slings.':'.')+' Allow 1h to hitch, then round each task up separately.\n\n'+r.kerf+' lengths at '+t.blade+'/h · '+r.plan.length+' lifts at '+t.lift+'/h · '+r.time+'h total. Capacity '+t.limit+' squares per block. Craft 3 or dig 2 adds one length. Haul 2 or might 3 adds one lift. Set your crew and gear before signing.'
   const i=f.aim,b=r.blocks[i]
-  return faces[t.bed].name+' · '+heading(r.wind)+' · '+r.grid.join(' / ')+'\n\nCuts · '+plot(r.plan)+' · '+(f.gang?'full width':marks[i]+' at '+address(f.plan[i])+' · '+(b.bad?b.bad+' · ':'')+list(b.goods))+
+  return (t.survey?c.place(t.survey.site).name:faces[t.bed].name)+' · '+heading(r.wind)+' · '+r.grid.join(' / ')+'\n\nCuts · '+plot(r.plan)+' · '+(f.gang?'full width':marks[i]+' at '+address(f.plan[i])+' · '+(b.bad?b.bad+' · ':'')+list(b.goods))+
     '\n\n'+r.kerf+' lengths · '+r.plan.length+' lifts · '+r.time+'h. Output · '+list(r.goods)+'. '+status(f)+
     (!f.total?'\n\nCut as you please on paper. Black B, red R, chalk C. The waterworks will take a black, a red and two chalk drums. Ask Ivy to show you, or cut after row 2 and through both halves after C.':
-      '\n\n'+(faces[t.bed].winds.length>1?'Next · '+gridAt(t.bed,f.turn[t.bed]+1).join(' / ')+'. ':'')+'Stock · '+list(f.bins)+'.')
+      '\n\n'+(faces[t.bed].winds.length>1?'Next · '+gridAt(t.bed,f.turn[t.bed]+1,t.survey?.paper).join(' / ')+'. ':'')+'Stock · '+list(f.bins)+'.')
 }
 export function works(c,add){
   const f=c.f,t=specs(c)

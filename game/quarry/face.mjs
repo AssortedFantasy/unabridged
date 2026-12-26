@@ -9,6 +9,7 @@ export const faces=[
   {name:'Sailor’s Knot',grid:['BBBRRR','BB*RRR','C**BRR','CCCBBB'],winds:['','x','y','xy'],text:'Star points take the colour of any single stone you cut them with. Alone, they harden white.'},
   {name:'The Bedsheet',grid:['CCCCCC','CCCCCC','CCCCCC','CCCCCC'],winds:[''],text:'Bedding as fine as a goose feather. Underground, visitors complain of snow blindness.'},
   {name:'Parish Common',grid:['******','******','******','******'],winds:[''],text:'An entire hill of star points. Rub a single colour on the master tooth to seed the whole face.'},
+  {name:'District rubbing',grid:['......','......','......','......'],winds:['','xy'],text:'The rescue school sends a relief in iron dust. Every other pass comes back end for end.'},
 ]
 export const blank=()=>[[0,0,6,4]]
 export const letters='ABCDEF'
@@ -40,9 +41,9 @@ export function flip(plan,wind){
 }
 export const facing=(bed,count)=>faces[bed].winds[count%faces[bed].winds.length]
 export const heading=w=>({'':'upright',x:'left for right',y:'upside down',xy:'half turn'})[w]
-export function gridAt(bed,count){
+export function gridAt(bed,count,paper=null){
   const wind=facing(bed,count)
-  const rows=faces[bed].grid.map(row=>wind.includes('x')?[...row].reverse().join(''):row)
+  const rows=(bed===7&&paper?paper:faces[bed].grid).map(row=>wind.includes('x')?[...row].reverse().join(''):row)
   return wind.includes('y')?rows.reverse():rows
 }
 export const kinds={B:'black',R:'red',C:'chalk'}
@@ -93,7 +94,7 @@ export const patterns={
 }
 export const initial={
   bed:0,turn:faces.map(()=>0),plan:blank(),undo:[],aim:0,gang:false,
-  plates:[null,null,null,null,null,null],page:0,follow:false,tint:'C'
+  plates:[null,null,null,null,null,null],page:0,follow:false,tint:'C',survey:null,folio:0
 }
 export function change(f,plan){
   f.undo=[...f.undo.slice(-23),f.plan]
@@ -104,8 +105,21 @@ export function change(f,plan){
 export function drawing(c,add,preview){
   const f=c.f,plan=f.plan,r=plan[f.aim]
   const draw=(id,label,hint,effect,group='Drawing board')=>add(id,label,{group,hours:0,hint},effect)
+  const maps=c.state.flags.stone?.bell?.maps||{}
+  const sites=Object.keys(maps)
+  if(f.menu==='surveys'){
+    if(sites.length>6)draw('folio','Next district rubbings','Six per page.',()=>{f.folio=(f.folio+1)%Math.ceil(sites.length/6);c.log('The iron dust shifts as you turn the page.')})
+    for(const id of sites.slice(f.folio*6,f.folio*6+6)){
+      draw('survey'+id,c.place(id).name,maps[id].join(' / ')+'. The hill turns end for end on each pass.',()=>{
+        f.bed=7;f.survey={site:id,paper:maps[id].slice()};f.menu='face'
+        c.log('The shape of '+c.place(id).name+' rises in the dust. Take a hole from here to the Air Parish for a second shelter on its rescue drill.')
+      },'District rubbings')
+    }
+    return
+  }
   if(f.menu==='seams'){
-    faces.forEach(({name,text,winds},bed)=>(bed!==6||f.lit.includes('charter'))&&draw('bed'+bed,name,gridAt(bed,f.turn[bed]).join(' / ')+' · '+winds.length+' position'+(winds.length===1?'':'s')+'. '+text,()=>{
+    if(sites.length)draw('maps','District rubbings · '+sites.length,'Work the beds from the Bell House at Copper Delve.',()=>{f.menu='surveys';f.folio=0;c.log('Tupp’s iron filings are beginning to stir.')})
+    faces.slice(0,7).forEach(({name,text,winds},bed)=>(bed!==6||f.lit.includes('charter'))&&draw('bed'+bed,name,gridAt(bed,f.turn[bed]).join(' / ')+' · '+winds.length+' position'+(winds.length===1?'':'s')+'. '+text,()=>{
       f.bed=bed;f.menu='face';c.log(text)
     },'Moving faces'))
     return
