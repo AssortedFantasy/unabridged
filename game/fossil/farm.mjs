@@ -4,7 +4,7 @@ import {foot} from './land.mjs'
 import {prints} from './migrate.mjs'
 export const farm='fossilFarm'
 export const pools=['Head','Middle','Tail']
-export const farmPlace={name:'Spillway Farm',desc:'The three old dust pits are filling up with life. At the wheel a man in a cast-iron apron carries a little tin drum to draw the animals out. His name is Wax. He has been working this quarry since he was seven.',links:[]}
+export const farmPlace={name:'Spillway Farm',desc:c=>c.f.weathered?'Stands of small young trees shade the old dust pits. Wax carries a tin drum on his rounds. In the long grass his cast-iron apron is rusting away.':'The three old dust pits are filling up with life. At the wheel a man in a cast-iron apron carries a little tin drum to draw the animals out. His name is Wax. He has been working this quarry since he was seven.',links:[]}
 const start=()=>[
   {w:1,g:3,n:[0,0,0,0]},
   {w:2,g:2,n:[0,0,0,0]},
@@ -112,7 +112,7 @@ function openPit(c,add){
       })
     }
   }
-  const dig=c.trait('dig')>=2
+  const dig=f.roof===1||c.trait('dig')>=2
   for(const d of [-1,1])if(cap(p.w+d,3)!==p.w)add('sluice'+(d+1),d===1?'Deepen the pit':'Drain one level',{hours:dig?1:3,group:'Earthworks',hint:'Change water now. No year passes.'},()=>{
     p.w+=d;c.log('The water eats out another ring round the wall of the pit.')
   })

@@ -3,7 +3,7 @@
 // the loss. The old excavation and its choices stay intact.
 import {built,title} from './layers.mjs'
 export const cabinet='hsSleeve'
-export const cabinetPlace={name:'The Cabinet of Use',links:[],desc:'Twenty pigeonholes in the side of the Cutting. Each opens on the bare earth of a room. Behind a screen a woman with one shoe off is patiently scraping a century of muck off a wooden stocking.'}
+export const cabinetPlace={name:'The Cabinet of Use',links:[],desc:c=>c.f.keeper==='road'?'The screen stands folded back. A pair of empty shoes looks inquiringly out of the door. In one of the twenty pigeonholes a woman waves at you across a field of waist-high barley.':'Twenty pigeonholes in the side of the Cutting. Each opens on the bare earth of a room. Behind a screen a woman with one shoe off is patiently scraping a century of muck off a wooden stocking.'}
 export const seams=[
   [
     ['Soot',[-1,2,0],'Black dust settles on every ridge, down to the print of a thumb.'],

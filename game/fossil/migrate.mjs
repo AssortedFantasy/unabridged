@@ -81,7 +81,7 @@ function forecast(r,x){
 export function migrateActions(c,add){
   const f=c.f,r=f.run
   if(f.turning){
-    add('doneTurning','Put away the varnish',{hours:0},()=>{f.turning=false;c.log('The clear film sets.')})
+    add('doneTurning','Return to the summit',{hours:0},()=>{f.turning=false;c.log('The clear film sets.')})
     for(const j of [...f.studies].sort((a,b)=>a-b)){
       const old=f.after.includes(j)
       add('turn'+j,site(j)+' → '+(old?soil(j):lower[j]),{hours:0,group:'Terrace '+height(j)},()=>{
@@ -92,7 +92,7 @@ export function migrateActions(c,add){
     return
   }
   if(!r){
-    if(c.state.bag.hsVarnish&&f.studies.length)add('varnish','Turn a bed with Lye’s varnish',{hours:0},()=>{
+    if((f.roof===2||c.state.bag.hsVarnish)&&f.studies.length)add('varnish',f.roof===2?'Turn a bed from a memorial rubbing':'Turn a bed with Lye’s varnish',{hours:0},()=>{
       f.turning=true;c.log('A thousand little images in a single drop.')
     })
     if(c.done('fossil:rain')&&(other(f)||c.state.flags.history?.open))for(const a of [1,2]){

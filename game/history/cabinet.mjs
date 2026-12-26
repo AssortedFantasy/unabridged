@@ -20,7 +20,7 @@ function open(c){
   if(!c.f.cabinetSeen){
     c.f.cabinetSeen=true
     c.log('“Pay no attention to the gold,” says the woman. “Gold is a nuisance. You bury it and it stays gold. I want everything that doesn’t stay.”\n\nShe calls herself Lye. The missing toe on her left foot is neatly stopped with straw. She takes a cast of a humble possession and lets you hold it over a hole. Through the bottom you see the following century. “Let go when you’re ready.”')
-  }else c.log('Lye has put out a little pot of thin black tea.')
+  }else c.log(c.f.keeper==='road'?'The cabinet smells faintly of ripe grain.':'Lye has put out a little pot of thin black tea.')
 }
 export function cabinetDoor(c,add){
   const f=c.f
@@ -49,7 +49,7 @@ function empty(i){
 }
 function place(c,add){
   const f=c.f
-  add('racks','Leave the stands',{hours:0},()=>{f.stall=false;f.mount=-1;c.log('Lye lets the velvet ropes down.')})
+  add('racks','Leave the stands',{hours:0},()=>{f.stall=false;f.mount=-1;c.log('The velvet ropes fall back in place.')})
   if(f.mount===-1){
     for(const m of f.wall)add('chooseStand'+m,label(m),{group:pair[m%2]+' exhibits',hours:0,hint:install(m)+(f.mounts.includes(m)?' · '+banks[f.mounts.indexOf(m)]:'')},()=>{
       f.mount=m;c.log('You take down the little brass label.')
@@ -75,7 +75,7 @@ function finish(c,p){
   if(count(f,0)===5&&!c.done('history:hands')){
     c.mark('hands','Returned five lost things to use')
     c.give('hsVarnish')
-    c.log('Lye has never seen the workroom so busy. She makes you up a small pot of the stuff she uses to fix the casts. At the Running Wall by the Rib Roads it will let you turn any studied bed from the summit.')
+    c.log((f.keeper==='road'?'A small hand reaches out of the earth and drops a pot of varnish into yours.':'Lye has never seen the workroom so busy. She makes you up a small pot of the stuff she uses to fix the casts.')+' At the Running Wall by the Rib Roads it will let you turn any studied bed from the summit.')
   }
   if(count(f,1)===5&&!c.done('history:echoes')){
     c.mark('echoes','Heard the voices of five lost things')
@@ -96,7 +96,7 @@ export function playCabinet(c,add){
       })
     }
     if(f.wall.length&&f.roots.some(x=>x>=0))add('exhibit','Send exhibits to the streets',{hours:0,hint:'Supply extra services to the Unbuilt Town.'},()=>{
-      f.stall=true;c.log('Lye turns the town on its side to make the doorways easier to reach.')
+      f.stall=true;c.log('You turn the town on its side to make the doorways easier to reach.')
     })
     if(c.done('history:echoes')&&!f.keeper)for(const keep of [true,false]){
       add(keep?'remain':'step',keep?'Give Lye her shop':'Give Lye her road',{hint:keep?'Permanent. She stays. Fix a quality on every burial.':'Permanent. She goes home. Ignore all trench crossings. In either case keep her heel.'},()=>{

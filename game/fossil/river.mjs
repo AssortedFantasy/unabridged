@@ -8,7 +8,7 @@ export const skyItems={
 }
 const canSail=c=>c.f.tar&&c.f.fire||c.done('history:minute')||c.done('history:keeper')
 const finished=f=>!f.route.includes(-1)
-const limit=(c,k)=>voyages[k].turns+Number(c.done('history:keeper'))+Number(c.trait('sail')>=2)
+const limit=(c,k)=>voyages[k].turns+Number(c.done('history:keeper'))+Number(c.trait('sail')>=2)+Number(c.f.roof===3)
 const courses=r=>voyages[r.job].ends.map(([n,s])=>point(n)+' · '+s).join(' / ')
 const land=r=>docked(r)&&wet(r)
 const reach=r=>land(r)&&voyages[r.job]?.ends.some(e=>e[0]===r.x)
@@ -23,7 +23,7 @@ function cargo(c){
 }
 export function riverScene(c){
   const f=c.f,r=f.pilot
-  if(f.chart)return ['Positions run 0 to 8 and wrap. Choose the new height and move by its wind. Only adjacent heights. Water low +1, middle −2, high +3. A cargo changes the winds. Sail 2 and helping Lye in the Cabinet of Use each buy another stroke.',
+  if(f.chart)return ['Positions run 0 to 8 and wrap. Choose the new height and move by its wind. Only adjacent heights. Water low +1, middle −2, high +3. A cargo changes the winds. Sail 2, a flying kitchen and helping Lye in the Cabinet of Use each buy another stroke.',
     ...piers.map((p,i)=>point(i)+(origin(i)>=0&&f.route[origin(i)]<0?' · load '+voyages[origin(i)].name:'')+(f.berths.includes(i)?' · peg':'')),cargo(c)].join('\n')
   return ['At '+point(r.x,r.h)+'. Change height, then drift. Bearings wrap from 8 to 0. Dock at matching height.',
     docked(r)?piers[r.x][2]:'The nearest landing is '+point(r.x)+'.',cargo(c)].join('\n\n')
@@ -43,7 +43,7 @@ function done(c,j,p){
   const f=c.f
   f.route[j]=p
   const [x,,service,text]=voyages[j].ends[p]
-  c.log(text+'\n\nThis line can bring '+service+' to a street in the Unbuilt Town above the Cutting.')
+  c.log(text+(c.items.hsMap?'\n\nThis line can bring '+service+' to a street in the Unbuilt Town above the Cutting.':''))
   f.pilot=start(x)
   if(!f.berths.includes(x))f.berths.push(x)
   c.mark('freight'+j+p,voyages[j].ends[p][1]);c.xp('heart',2)

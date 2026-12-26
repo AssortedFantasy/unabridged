@@ -10,6 +10,12 @@ Rappel whenever you like. You return with a full skin and can take the basket ba
 
 Study an underprint to see an older habitat at that spot. Turning the stone changes the landscape on future runs. You can turn it back. Digging gear and Lore 3 speed up study.
 
+## The house tackle
+
+After the family breakfast at Sawyers’ Lip, help move the two rooms. Each time you release a pair of cars, the heavier one drops a level and the lighter one rises. Only differences of exactly one work. At the same level you can shift furniture between cars. Meet the two rooms at the level where you want to settle.
+
+Pick up the firing order by taking the slate cage through levels one and five. You can wind back up to 24 operations or reset to the start. You keep the pages you found. The final choice of building is permanent.
+
 ## Five rains
 
 At any summit bring rain. Each terrace becomes one day. Choose which of three lanes gets wet. Forecasts show exactly where each animal will go and how much life it will have afterward. Only these choices move the animals. Check the field book for feeding rules. Calls change the forecast for one day and recharge each run.
@@ -50,6 +56,16 @@ The Birth stone’s story in [the Cutting](history.md) or a Ram’s horn stone f
 From the foot ride Bell, Kite. Open the front door. Take Kite twice more, then call for Tab. Rappel. If you want a spare standing stone, study Nine Cradles at the end of the first Kite stride and bring two egg caps to the foot. Placing the stone lets Tab wait one day and then ride the same animal.
 
 For a rescue on untouched terrain, start from the foot and ride Bell five times. Refill at Moon Pool and the Honeycomb. From the summit bring rain in **middle, west, west, west, west**. Accept the suggested rides. Tab needs to change mounts each day and end in the west. Rappel and join the sawyers.
+
+### Moving day
+
+For all the endings you can first collect both pages. Lower Kitchen twice against Cage. When all three are level, move the stool to Cage and the axle to Front. Lower Front twice against Cage. Lower Kitchen against Front once.
+
+- Join the rooms now for a rigging school. You get one more water capacity and can change the depth of farm pits in an hour.
+- To reach the top page, lower Front against Cage. Lower Kitchen against Front, then Front against Cage. Settle here for the family inn, with a full heal and a loaf once per day.
+- To pick a different landing after collecting the top page, reset. Lower Kitchen against Cage twice for a memorial, or lower Kitchen against Cage once and then Cage against Front for a flying kitchen. The memorial lets you turn studied beds from any summit. A flying kitchen gives three bread and two fish once per day and an extra freight stroke.
+
+Once you have both pages, choose either 24 coin for a sealed settlement or an open hearing for unlimited access to the spoil heaps. Searching takes two hours and yields one ore and one herd chalk.
 
 ### The whole landscape
 

@@ -40,9 +40,9 @@ function climb(c,i,k){
 export function climbScene(c){
   const f=c.f,i=ids.indexOf(c.at)
   if(!f.started)return '“Mind your head.” An enormous black foot flashes past your ear. A muddy print high on the wall begins to drain.'
-  if(c.at===foot&&f.hoist)return 'The basket can take you back to any ledge you’ve pegged. A basket ride breaks a continuous track.'
+  if(c.at===foot&&f.hoist)return 'Return to a pegged ledge with a full skin. This breaks a continuous track. Next landings are in Bell, Shears, Kite order.'
   const line=f.line<0?'':f.whole.includes(f.line)?' · '+beats[f.line]+' track complete':' · '+beats[f.line]+' track '+height(i)+'/5'
-  const detail=c.at===foot?'Follow one kind of track all five strides from the foot without using the basket to learn its call. Springs refill your water.':''
+  const detail=c.at===foot?'Follow one kind of track all five strides from the foot without using the basket to learn its call. Springs refill your water.'+(!f.ready?' The two halves of the house stand on eastern ledges 2 and 4.':''):''
   return [(i<0?'At the foot':'Terrace '+height(i)+'/5'+(spring(i)?' · spring':''))+' · water '+f.water+'/'+Math.max(f.water,supplies(c))+line,detail].filter(Boolean).join('. ')
 }
 
@@ -58,7 +58,7 @@ export function climbActions(c,add){
   if(i<0&&f.hoist){
     add('close','Step out of the basket',{hours:0},()=>{f.hoist=false;c.log('The brake bites.')})
     for(const j of [...f.known].sort((a,b)=>a-b)){
-      add('hoist'+j,'Up to '+site(j),{group:'Basket · '+height(j),hint:'Take a full skin.'},()=>{
+      add('hoist'+j,'Up to '+site(j),{group:'Basket · '+height(j),hint:(f.studies.includes(j)?'Studied':'Unstudied')+' · '+(spring(j)?'spring · ':'')+(j<12?'Next landings '+beats.map((_,k)=>site(next(j,k))).join(', '):'summit')},()=>{
         f.hoist=false; f.line=-1; f.water=cap; arrive(c,j); c.log('Marit lets the old counterweight run out. You step onto the ledge.')
       })
     }
@@ -74,7 +74,7 @@ export function climbActions(c,add){
   })
   if(i<12)for(const [k,name] of beats.entries()){
     const j=next(i,k),cost=water(i,k)
-    const note=[cost+' water',spring(j)?'spring ahead':'',!f.known.includes(j)?'new ledge':'',i>=0&&f.line!==k&&f.line>=0?'breaks '+beats[f.line]+' track':''].filter(Boolean).join(' · ')
+    const note=[cost+' water',spring(j)?'spring ahead':'',!f.known.includes(j)?'new ledge':!f.studies.includes(j)?'unstudied':'',i>=0&&f.line!==k&&f.line>=0?'breaks '+beats[f.line]+' track':''].filter(Boolean).join(' · ')
     add('ride'+k,name+' to '+site(j),{group:'Ride a track',hint:note,disabled:f.water<cost?'Refill at a spring or rappel for water.':''},()=>climb(c,i,k))
   }
   if(!f.skin&&i<0)add('skin','Sew on a second bladder',{cost:{cloth:1},hint:'+1 water capacity. Hauling gear adds another.'},()=>{

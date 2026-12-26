@@ -24,7 +24,7 @@ export const site=i=>cliffs[i][1]
 export const soil=i=>cliffs[i][3]
 export const places={
   [foot]:{name:'Sawyers’ Lip',links:['bone'],desc:'A quarry at the foot of a mile of sheer red stone. Bare feet, claws, hooves, the print of a feather, all going straight up. A woman pours a cup of water into a track and steps quickly back.'},
-  ...Object.fromEntries(cliffs.map((r,i)=>[ids[i],{name:r[1],links:[],desc:r[2]}]))
+  ...Object.fromEntries(cliffs.map((r,i)=>[ids[i],{name:r[1],links:[],desc:c=>c.f.roof>=0&&i===5?'The leading edge of the floor survives as a patch of brick dust. The house has come together again, leaving a square window in the air.':c.f.roof>=0&&i===11?'Three empty pegs beside the slots where the joists came out. You can hear the family at work a long way below.':r[2]}]))
 }
 
 export const beats=['Bell','Shears','Kite']
@@ -37,7 +37,7 @@ export function next(i,k){
   return i<0?k:height(i)*3+Number(steps[i][k])
 }
 export const water=(i,k)=>[4,5,6,7,9,11].includes(i)&&k===0 ? 2 : 1
-export const supplies=c=>4+Number(c.f.skin)+Number(c.trait('haul')>0)
+export const supplies=c=>4+Number(c.f.roof===1)+Number(c.f.skin)+Number(c.trait('haul')>0)
 export const shore=['Gate','Rain','Vent']
 export const cuts=['west','middle','east']
 export const active=c=>c.at===foot||ids.includes(c.at)

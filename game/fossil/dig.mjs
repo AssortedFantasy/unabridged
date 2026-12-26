@@ -61,7 +61,7 @@ export function dig(c,add){
   if(!f.studies.includes(i)){
     const t=Math.max(1,3-Math.min(2,c.trait('dig')+Number(c.rank('lore')>=3)))
     add('study'+i,label,{hours:t,group:'Underprints',hint:'Expose an older bed of '+lower[i]+' beneath '+soil(i)+'. Digging gear and Lore 3 save time.'},()=>{
-      f.studies.push(i);c.xp('lore');c.log(text)
+      f.studies.push(i);c.xp('lore');c.log(f.roof>=0&&i===5?'Below the empty footprint of the house you find the old well. There is still a beaten tin cup swinging on its chain.':f.roof>=0&&i===11?'The mortar carries the shadows of every boot that stepped on the wet bricks. A young foot grew two sizes in the course of one building season.':text)
       if(item)c.give(item,n)
       if(f.studies.length===15){
         c.mark('beds','Read both faces of the Running Wall')

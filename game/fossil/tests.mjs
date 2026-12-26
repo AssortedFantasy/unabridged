@@ -8,7 +8,14 @@ const sky=[foot,trail(0),restore,play('down'),trail(1),farm,play('quit basket ho
 const fly=s=>[...s].map(k=>'fossil:sail'+k)
 const trip=s=>['fossil:load',fly(s),'fossil:deliver']
 const history=s=>s.split(' ').map(k=>'history:'+k)
+const lift=[foot,tab,trail(1),play('rain pour1 pour0 pour0 pour0 pour0 down tea house')]
+const exchange=play('drop12 drop12 slide02 slide20 drop02 drop02 drop10')
 export const tests=[
+ {name:'The old breakfast room',steps:[lift,exchange,play('drop02 drop10 drop02 settle witness heap meal')],check:c=>c.f.roof===0&&c.f.claim==='open'&&c.has('ore')},
+ {name:'Rigging school',steps:[lift,exchange,play('settle')],check:c=>c.f.roof===1&&c.f.water===5},
+ {name:'Lunch in the sky',steps:[lift,play('drop12 drop12 jack drop20 settle meal')],check:c=>c.f.roof===3&&c.has('fish',2)},
+ {name:'A rubbing for the plain',steps:[lift,play('drop12 drop12 settle ride0 study0 down basket hoist13 varnish turn0 doneTurning')],check:c=>c.f.after[0]===0},
+
  {name:'Freight over the north wind',steps:[sky,trip('122'),play('wire0'),fly('1221'),trip('21'),trip('00012'),play('wire0'),fly('00000'),trip('101210')],check:c=>c.f.route.join('')==='0000'&&c.has('fossilCoat')},
  {name:'Other destinations',steps:[sky,trip('01222'),play('wire0'),fly('1221'),trip('012'),play('wire0'),fly('00000'),trip('1'),play('wire0'),fly('1'),trip('00111')],check:c=>c.f.route.join('')==='1111'&&c.done('fossil:river')},
  {name:'An airborne ferry to the Unbuilt Town',steps:[play('@green @market'),'buy:gem',play('@pass @high @sky @clock @hsCut'),history('hire dig0 dig1 dig2 dig3 put3 put1 put0 put2 enter route3 route0 route1 route2 send walk1 eyes walk3 boy out'),play('@clock @sky @high @pass @mine @under @bone @fossilFoot meet'),trail(0),restore,play('down farm raft'),trip('122'),play('wire0'),fly('1221'),trip('21'),trip('00012'),play('wire0'),fly('00000'),trip('101210'),play('tow quit @bone @under @mine @pass @high @sky @clock @hsCut'),history('town street0 moor0 square street1 moor2 square street2 moor4 square street3 moor6 square sailTown'),play('toTown')],check:c=>c.state.flags.history.wharves.join('')==='0246'&&c.at==='hsTown'},
