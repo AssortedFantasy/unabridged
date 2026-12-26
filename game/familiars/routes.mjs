@@ -22,3 +22,6 @@ tests.push(
   {name:'a missed mouse',steps:[start,raise('bird','hush','court','sky'),steps('hunt begin beat beat beat beat beat beat outside hunt step4 beat step0 beat')],check:c=>c.f.night===1}
 )
 
+const pack=s=>s.split(' ').map(k=>'pack:'+k)
+tests.push({name:'wolf goes through the shirt',steps:[family,steps('go:fell'),pack('hide listen calve drive0 push steady bolt sluice drive1 steady push easy steady push easy push easy drive2 push steady easy steady push steady easy steady push sailbird vote0 ribs out'),steps('go:familiarsWheel hunt begin orderwolf spell beat')],check:c=>c.f.run.actors.wolf.uses===0&&c.state.flags.pack.calf.guest==='bird'})
+

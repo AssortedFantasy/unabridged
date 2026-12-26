@@ -26,6 +26,8 @@ Lullabies give Might, Stealth or Focus. You can change them at the washing line.
 
 The pie learns voices from finishing the [king’s survey](atlas.md), settling [Pim’s house](key.md), catching a beast alive in the [Long Kennel](hunt.md), adopting from [Mo’s basket](moth.md) or making glass at [Blue Pottle](brew.md). Try feeding spent earth to the pike.
 
+In [Under the ribs](pack.md), finish the first country drive to bring your wolf into the Hunt. It can follow any other body to its starting square that beat and scare off keepers once. Each adult spell teaches a special drive move. Once the country walks it can take one animal as a guest. A Hunt thread can support the ladder at the Blue Stair.
+
 ## Night runs
 
 Turn Meck’s shirt inside out at the mill with at least one adult. The shirt has three rows of three squares. Each beat, select a body and give it one order. Repeat for any others you want to move. Pull the thread to act together. Bodies without orders stay put. You can unpick the last beat, restart, or leave and come back.

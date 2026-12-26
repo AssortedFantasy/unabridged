@@ -1,3 +1,4 @@
+import {calfTests} from './pack/calf-tests.mjs'
 // Beyond fell: packDen (wolf), packRun (wolf), packFold (human).
 // Items packMeat, packPelt, packBell, packAntler, packBiltong, packBoots,
 // packWing, packCord. Mark pack:ford joins Trout’s two households.
@@ -6,6 +7,11 @@
 // Houndfell time advances only on an explicit wheel turn. No global upkeep.
 // pack:blood marks the first rider killed. pack:empty permanently empties
 // the fold. pack:taste marks the first fixation on a prey species.
+// pack:escort adds a wolf at the Water Spaniel. :country enables live capture,
+// :charter emigrant trails, :twin mirrored harbours, :harbours packMantle.
+import {island,gate} from './pack/calf.mjs'
+import {invite,trailFromCalf} from './pack/ballot.mjs'
+import {calfChoices,calfScene,calfJournal,dogs} from './pack/second.mjs'
 import {opening,remember,instinct,denSmell,hillSmell,grudge,human,diet,pressure,forgotten,readKill,shift,guide,callings,butcher} from './pack/body.mjs'
 const year = ['Kidfall','Long Light','Blackberry','Deep Snow']
 const weather = ['nose to wind','crosswind','wind at your back']
@@ -169,14 +175,16 @@ function begin(c,id) {
 }
 function result(c,spared){
   const f=c.f, h=f.track, id=h.id, p=prey[id], hill=f.hills[f.i]
-  hill.stock=Math.max(0,hill.stock-1)
+  if(!h.exile)hill.stock=Math.max(0,hill.stock-1)
   f.track=null
   if(help(f)){
     const v=help(f)
     v.bond=Math.min(3,v.bond+1); v.tired=true
     c.log(v.name+' touches a nose to yours and drops back to sleep. Bond '+v.bond+'/3.')
   }
-  if(spared){
+  if(spared==='live'){
+    c.xp('heart',2);c.log('A cold nose against the neck. You run together the last half mile, through a gap in the heather that only opens from this side.')
+  }else if(spared){
     c.log({
       ram:'You nose the ram through a gap in the dyke. A girl in a yellow scarf counts to twenty very fast and gives a sob.',
       rider:'You put your paw against the buckle of the ear box and wait. The woman cuts it free. The first voice out is a howl of pure disgust.',
@@ -230,6 +238,7 @@ function contact(f){
 function chasing(c,add){
   const f=c.f, h=f.track, p=prey[h.id], group='On the scent'
   guide(c,add)
+  invite(c,add,result,contact)
   function close(id,label,air,dist,noise,msg){
     const risk=id==='rush'&&h.id==='sow'?2:0
     const n=h.scent?0:Math.max(0,noise-Number(has(f,'soft'))-Number(h.hidden))
@@ -292,6 +301,7 @@ function run(c,add){
   add('home','Run back to the ribs',{group:'Travel'},()=>{
     c.move('packDen'); f.page='home'; c.log('You follow the prints of your own going out. Where the earth has shifted they wander a little apart.')
   })
+  trailFromCalf(c,add,begin)
   if(h.stock)for(const id of tracks(f,i)){
     const p=prey[id]
     add('trail'+id,'Trail '+p[0],{group:'Spoor',hint:p[7]+' '+p[4]+' meat.'},()=>begin(c,id))
@@ -565,6 +575,7 @@ function den(c,add){
     return
   }
   butcher(c,add)
+  gate(c,add);dogs(c,add)
   add('out','Return to Houndfell',{group:'Travel'},()=>{
     c.move('fell'); c.log('You step through the stone wall buttoning a shirt you had forgotten you owned.')
   })
@@ -636,13 +647,15 @@ const great=[start,fish,ram,path('hills hill0 trailhare pad pad bite home hills 
 export default {
   id:'pack',title:'Under the ribs',
   needs:['plot','path'],
-  guide:{at:'fell',text:'Crawl through the wall to hunt on six moving hills, live with a wolf pack and raise an heir.'},
+  guide:{at:'fell',text:'Crawl through the wall to hunt on six moving hills, raise an heir or bring up a country.'},
   places:{
+    ...island,
     packDen:{name:'The rib den',links:[],desc:denSmell},
     packRun:{name:'The moving hills',links:[],desc:c=>hillSmell(c,lands[c.f.i])},
     packFold:{name:'The long sheepfold',links:[],desc:human}
   },
   items:{
+    packMantle:{name:'Six-harbour mantle',slot:'back',tags:'wool garment',traits:{sail:3,haul:3,speech:2,heart:1},desc:'Six harbours recognised the bearer. There is a hole for the north star.'},
     packMeat:{name:'Cached meat',tags:'meat food',value:2,desc:'A wolf’s rations. Feed the pack or cure with salt at Houndfell.'},
     packBell:{name:'Ewe bell',tags:'metal bronze bell',value:4,desc:'A loose bronze tongue. Mother Latch at Houndfell collects them.'},
     packAntler:{name:'Antler of Houndfell',tags:'bone antler relic',value:30,slot:'hand',traits:{might:3,spirit:2},desc:'A walking stick a mile long. Plant it on Houndfell to reach the Blue Stair.'},
@@ -653,19 +666,24 @@ export default {
     packBiltong:{name:'Smoked venison',tags:'food meat',value:4,desc:'Chew on the road for 7 health.'}
   },
   init:()=>({
-    name:'Rush',generation:0,gifts:['ear'],taken:[],echo:0,kin:companions.map(([name,gift])=>({name,gift,bond:0})),
+    calf:null,name:'Rush',generation:0,gifts:['ear'],taken:[],echo:0,kin:companions.map(([name,gift])=>({name,gift,bond:0})),
     side:null,who:null,bond:null,cub:null,births:0,hills:lands.map(()=>({stock:3,mark:0})),guard:null,turn:0,drift:0,
     feud:0,forts:3,favour:0,page:'home',memory:[],i:0,fat:0,killers:0
   }),
+  after(c){
+    const b=c.f.calf
+    if(b?.shore&&c.at!==b.port)b.shore=false
+  },
   scene(c){
     if(['packDen','packRun','packFold'].includes(c.at))return status(c)
     if(c.at==='fell'&&!c.f.hide)return opening(c)
+    if(island[c.at]||c.f.calf?.port===c.at)return calfScene(c)
   },
   journal(c){
     const f=c.f
     if(!f.hide)return
-    if(f.end&&(f.still||f.lift)&&!f.cub)return
-    return 'Houndfell · '+f.name+' · '+title(f)+' · '+size(f)+'/6 hills. '+(f.cub?f.cub.name+' needs '+(f.cub.age===2?'a future.':'food and another turn of the wheel.'):!f.end?standing(c)+'. Visit the fold to end the feud.':'Follow the heartbeat at the Nape.')
+    if(f.end&&(f.still||f.lift)&&!f.cub)return calfJournal(c)||undefined
+    return 'Houndfell · '+f.name+' · '+title(f)+' · '+size(f)+'/6 hills. '+(f.cub?f.cub.name+' needs '+(f.cub.age===2?'a future.':'food and another turn of the wheel.'):!f.end?standing(c)+'. Visit the fold to end the feud.':'Follow the heartbeat at the Nape.')+calfJournal(c)
   },
   defeat(c,where){
     if(['packRun','packFold'].includes(where)){ c.f.track=null; c.f.page='home'; c.f.who=null }
@@ -697,11 +715,13 @@ export default {
     if(f.ford&&c.at==='woods')add('fordback','Cross to the sheepfold',{},()=>{
       c.move('packFold');c.log('The bell at the ford swings twice. On the other bank a yellow scarf is tied to a tree.')
     })
+    if(island[c.at]||c.f.calf?.port===c.at)calfChoices(c,add)
     if(c.at==='packDen')den(c,add)
     if(c.at==='packRun')run(c,add)
     if(c.at==='packFold')fold(c,add)
   },
   tests:[
+    ...calfTests,
     {name:'Two voices across the ridge',steps:['path:past','path:pastchart',start,path('hills hill2 trailram pad pad bite home circle kin2 gift pair hills hill0 trailhare flank bite')],
       check:c=>c.f.hills[0].mark===2&&c.f.hills[1].mark===2&&c.f.side===null&&c.f.kin[2].tired},
     {name:'Boots before binding',steps:[start,ram,path('hills hill2 help home sew @wear:packBoots @rest hills hill3 help home fold pull')],

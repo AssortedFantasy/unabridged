@@ -9,7 +9,7 @@ import {endings} from './familiars/morning.mjs'
 import {tests} from './familiars/routes.mjs'
 const active=c=>c.f.signed&&c.wears(lead)&&places.includes(c.at)
 export default {
-  id:'familiars',title:'The Water Spaniel',
+  id:'familiars',needs:['pack'],title:'The Water Spaniel',
   guide:{at:'fell',text:'Work for an old witch with four feet. Raise three familiars and leave your body behind.'},
   places:{[loom]:{name:'Inside the nightshirt',links:[],desc:'Nine patches. Each one has the weather of a different country.'},[home]:{name:'The Water Spaniel',links:['fell'],desc:'An old mill stands with one foot in a stream. A woollen nightshirt, far too large for any of the people present, hangs between two apple trees.'}},
   items:{familiarsThread:{name:'Hunt thread',tags:'fiber thread',desc:'Red wool from Meck’s nightshirt. Mend a loop at the lead or take it through the wall at Houndfell.'},[lead]:{name:'Bette’s lead',slot:'charm',desc:'A length of wool bitten through at one end. Wear to use your familiar’s traits and change bodies at old landmarks outside town, Survey stations and the far crossroads.'}},

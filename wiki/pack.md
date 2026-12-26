@@ -38,6 +38,34 @@ At [Mallow End](plot.md), trade a Fell hide for two eggs after the first harvest
 
 Collect [bait, scent and resin](flora.md) before crossing the wall. Bait draws grouse once per hill per season. Creep or flank them for meat and quills. Scent silences one move or two at Wild 3 or Guile 3. Resin adds two defence to a marked hill for one season.
 
+## The second heartbeat
+
+At the rib den listen below the bones. Name a country calf and teach it to walk. The drives and crossings run on their own clock. They never turn the pack’s wheel. The calf remembers where you stopped if you go back to the den.
+
+### Three drives
+
+Land on one pasture in each run and finish at exactly the last mile. The **last** pasture you touch sets the landscape, the native family and a harbour. A marked pasture refunds the stride. Only landings count. At six fright, on running out of strides or finishing without a pasture you start over for free.
+
+Bark to add one to pace and fright, ease up to take one off both or keep pace. Your normal pace is one to three. Once each per drive you can cut across the nose for one mile and soothe three fright, or leap four miles and add two fright. Both dodge wire. A bog adds one fright and sets pace one. A gust sets pace three. Wire adds three fright. Pasture soothes two. Once your country walks you can run any drive again to change that harbour and add a family without losing earlier ones.
+
+| District | First pasture | Second pasture |
+|---|---|---|
+| Withers | Mile 4 · Little Ladder · Hares · Windward Steps | Mile 7 · Drum Hill · Shield sows · Kettle Country |
+| Throat | Mile 5 · The Burn · Bank pike · Lantern Sea | Mile 10 · Bell Common · Bell sheep · Red Cantons |
+| Brow | Mile 8 · Lost Hunt · Late hunt · Stillwater | Mile 15 · The Nape · Drumming bucks · Blue Stair |
+
+### A moving country
+
+Vote for a harbour. **Read the preview before crossing**. The biggest vote wins. You bring two votes and win ties involving your choice. Each family casts one vote per head. Sows and pike vote for their own district’s harbour. Hares, grouse and the late hunt vote for the next district in the circle Withers → Throat → Brow → Withers. Sheep and bucks vote for the previous district. Swap families to make a coalition.
+
+The winning district grows three grass, the next one, the previous two. Native families get an extra grass. Each animal eats one. Surplus grows the family by one to a maximum of four. Stored rations cover a deficit but never cause growth. A hungry family loses one head and gives nothing. The last member always survives. Those in reserve sleep for free.
+
+Visit the districts to swap or store supplies. A fed family brings goods each crossing. Release a spare member for a trail and a mark on that district’s old hill, up to normal limits. You can also **turn your teeth aside** instead of killing ordinary prey with a good enough hold. Spend a trail for a living member with no loot, kill or feud. Riders and the country itself can’t join. Reserves can join any district.
+
+Climb down at your landing and meet the local people for a harbour seal. Board there or go back through the den. Low wall law improves grass at the Throat, tribute gives another vote and exchanged coats improve gifts with surplus grass. A close bond with Trout helps pike.
+
+Finish the first drive to bring a wolf into the night runs at [the Water Spaniel](familiars.md). Each adult spell from the mill teaches one drive move and can travel with the calf. Invite the hare for one-hour crossings, the pie for a vote or the pike for grass in every district.
+
 ## Spoilers
 
 ### The two Trouts
@@ -60,3 +88,15 @@ At three feud, riders attack a weak hill each season. A successful defence destr
 Take four different kinds of prey, sign five hills and catch the late marquis or learn Mother Latch’s secret. Follow the heartbeat at the Nape. The marquis’s memory gives Big heart. Bring Gall for his jaw, sign the Nape three times, roll in peat, flank, close all the way and bay.
 
 Sparing the hart opens a route from the Nape to the Blue Stair. Killing it stops migration and mark decay and gives an antler that takes you from Houndfell to the Blue Stair. Only one trail returns per hill each season after the kill.
+
+### Raising the calf
+
+For Little Ladder, bark once and keep pace five times. For the Burn land on miles 1, 3, 5, 7, 9, 11, 14 and 16. For the Lost Hunt land on 2, 4, 6, 8, 11, 14, 16, 18 and 21. Each time use the regular move that reaches the next number.
+
+With those three choices, vote for the Windward Steps. Dig twice with the hares and take the terrace. Board again and go to the Lantern Sea. Let the pike help. For the buckets alone, pour three into seven twice. Fill three again and top off the seven. Empty seven, pour in the remaining two, then add three.
+
+Swap the late hunt into the Throat and vote for Stillwater. Taking the dogs gives a choice of wolf gift at the den each lifetime. Housing the marquis gives a memory on every later arrival there.
+
+Three seals grant migrant hunts once per old hill in the map per pack season. Spend one head from its district for a hunt even on a hill with no trails. The emigrant can’t be turned back into a settler. You also meet the shadow twin. Give it one animal each from three districts, all different kinds. Now you can switch all three routes to the opposite harbours without changing your districts.
+
+At Kettle Country work the bellows three times. At the Red Cantons you can take an extra vote. At the Blue Stair rest birds one and three, then two and four. Hunt thread can also hold the ladder. Win six seals for a wearable mantle and the option to overrule the families.
