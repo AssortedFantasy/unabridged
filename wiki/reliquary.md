@@ -1,0 +1,32 @@
+# The Left Hand of Saint Isbel
+
+From Hartwood go through Houndfell to Kettle Country and visit **The Spare Arms**. Nell Stack can send your hands into an abandoned hospital in a body made of clay. Your health and belongings stay safe at the shop.
+
+## The firing lanes
+
+Read each space as position, body, shell remaining. The lane runs from 1 on the left to 11 on the right. Unlisted spaces are empty. You act first. **Read bodies and floor hazards** explains the creatures in the lane. Command hints predict the entire turn including enemy moves. Resting and changing fingers cost no turns in the lane.
+
+Break every sentry. Bring beds up intact to rescue patients. Crack tills to collect extra **Miracle slip**. Before you break, ride the lift to keep slip and beds from cleared lanes. Even if you break, you keep every finger pattern you’ve learned. Clear a lane to learn its pattern. Spend one slip between lanes to patch 5 shell.
+
+**Fit relic fingers** puts together a shot. It starts at your space and runs from the first finger to the last. Each finger picks up where the last stopped. You can remove and refit fingers freely, save three grips and change them even in the middle of a fight.
+
+- Needle hits the first body in the chosen direction, then Knuckle drives that body up to three spaces farther. Collisions hurt both bodies for 2. Try this on the practice stair.
+- Skip jumps three spaces, bouncing off walls. Put a finger like Cuff after it to hit a cluster. Cuff hurts you too if you’re in reach.
+- Each shot heats the hand by 1, plus any extra listed on the fingers. At 3 or more you must cool. Step, run, trade places or punch to vent 2. Brace to vent all and absorb 2 damage.
+- Vents hit for 3 on even turns. Mines trigger on arrival for 4 plus 2 to neighbours. Once the kiln closes, you lose 4 each turn even if you brace.
+
+## Connections
+
+Wear fire protection or gain Craft ranks to start with up to 3 extra shell. Work the kiln for permanent improvements or make a **Hopping crutch** and **The hand that catches fire** to take with you. [Candle Fen](fen.md) supplies **Candle rush wax** for a cheaper double skin and a **Talking pearl** you can study to aim through beds, powder and tills. Oil and cloth or salt work in their place.
+
+## Spoilers
+
+### Find Bet
+
+Finish three school lanes for a fourth joint, **Isbel’s live splint** and the lift to the root hospital. Fire a wider glove at the kiln for another joint. To clear the hospital, try Needle → Knuckle → Cuff → Ink. A tracing hand copies your current grip on even turns. You can strip it down before bracing. A visor ignores rightward finger damage, but knock it into another body or onto a mine and it still takes damage.
+
+### The train
+
+After the night visit, get the stretcher to 11 in each of three lanes. Its shell carries over. Pad the rails at the kiln or use Kiss on the stretcher. Teach the attendant a grip before departure. It targets the nearest sentry and can hit friends in the way.
+
+You block the stretcher too. Trade places to let it pass. After breaking the sentries you can brace repeatedly in one move until the track is blocked or clear. Check the preview first for mines and vents. The homecoming earns **Ambulance red**, a coat for vigour and Heart.

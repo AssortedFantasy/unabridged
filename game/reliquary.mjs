@@ -1,0 +1,85 @@
+// reliquary:bell, :awake, :night, :home are durable milestones. The clinic
+// exports reliquarySlip (renewable clay) and equipment in reliquary/clinic.mjs.
+// Existing fenWax and fenPearl open alternative kiln recipes. No dependencies.
+import {name,fingers} from './reliquary/hand.mjs'
+import {battle,battleText,desk,edit,setGrip,grip} from './reliquary/bench.mjs'
+import {bank,graduate,hub,items,learn,status,clinic,vault} from './reliquary/clinic.mjs'
+import {board,doors,room,routes} from './reliquary/wards.mjs'
+import tests from './reliquary/replays.mjs'
+
+function finish(c){
+  const f=c.f,b=f.b,r=f.run
+  if(b.fail){
+    c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” Unbanked slip and beds stay below. You keep your patterns.')
+    f.run=null;f.b=null;c.move(clinic);return
+  }
+  r.hp=b.a[0].h
+  const cart=b.a.find(a=>a.k==='cart')
+  if(cart)r.cart=cart.h
+  r.beds+=b.a.filter(a=>a.k==='bed').length
+  r.haul+=2+b.loot
+  f.first=true
+  learn(c,room(b.key)[5])
+  c.log('Lane clear. '+(2+b.loot)+' slip from the cooling racks.'+(b.a.some(a=>a.k==='bed')?' A bed rolls into the lift.':''))
+  r.stage++
+  f.b=null;r.patch=false
+  if(r.stage===routes[r.mode].length)graduate(c)
+  else doors(c)
+}
+function floor(c,add){
+  const f=c.f,r=f.run
+  for(const k of r.doors){
+    const [title,desc,,v,m,g]=room(k)
+    add('door'+k,title,{group:'Next lane',hint:(f.known.includes(g)?'Known':'Learn')+' · '+name(g)+' · '+fingers[g][1]+(v?' Vents '+v+'.':'')+(m?' Mines '+m+'.':'')},()=>{
+      f.b=board(k,r);c.log(desc)
+    })
+  }
+  if(r.hp<r.max&&!r.patch&&r.haul){
+    add('patch','Patch the shell',{hint:'Spend 1 carried slip to repair 5 shell once between lanes.',group:'In the lift'},()=>{
+      r.patch=true;r.haul--;r.hp=Math.min(r.max,r.hp+5)
+      c.log('You soften the slip against the roof of your mouth and press it into the cracks.')
+    })
+  }
+  setGrip(c,add)
+}
+export default {
+  id:'reliquary',title:'The Left Hand of Saint Isbel',
+  guide:{at:'red',text:'Fit a hand from the firing relics at the Spare Arms. Send a clay body down into the old hospital.'},
+  places:{
+    [clinic]:{name:'The Spare Arms',links:['red'],desc:'A joint fitter’s shop on the lip of a crater. The racks of white arms point down at a small brass hatch in the floor.'},
+    [vault]:{name:'The firing lanes',links:[],desc:'You see by the cracks in your glaze.'},
+  },
+  items,
+  init:()=>({
+    hand:['needle','knuckle'],known:['needle','knuckle','skip'],molds:[null,null,null],
+    escort:['needle','needle'],run:null,b:null,menu:'',beds:0,hard:0,first:false,pin:false,glove:false,glaze:false,linen:false,spoke:false,home:false,
+  }),
+  scene(c){
+    const f=c.f,r=f.run
+    if(c.at===clinic)return f.menu==='edit'?desk(f):status(f)
+    if(c.at!==vault||!r)return
+    if(f.b)return battleText(f)
+    if(f.menu==='edit')return desk(f)
+    return ['Lane '+(r.stage+1)+' of '+routes[r.mode].length+' · Shell '+r.hp+'/'+r.max+(r.mode==='convoy'?' · Stretcher '+r.cart:'')+' · In the lift · '+r.haul+' slip, '+r.beds+' beds.',grip(f),
+      !f.first?'Take the practice stair to learn the ropes. Needle flies to the nearest body. Knuckle drives it three spaces. Collision hurts both bodies, even you.':'Pick a lane to learn its finger on clearing it. Breaking leaves everything in the lift behind.'].join('\n\n')
+  },
+  actions(c,add){
+    if(c.at!==clinic&&c.at!==vault)return
+    const f=c.f
+    if(f.menu==='edit')return edit(c,add)
+    if(c.at===clinic)return hub(c,add,doors)
+    if(!f.run){add('surface','Go up in the lift',{},()=>{c.move(clinic);c.log('The hatch opens.')});return}
+    if(f.b)battle(c,add,finish)
+    else floor(c,add)
+    add('leave','Ride the lift back',{hours:0,group:'In the lift',hint:'End descent. Bank '+f.run.haul+' slip and '+f.run.beds+' beds from cleared lanes.'},()=>{
+      bank(c);c.log('Nell lifts out a handful of clay and squashes it flat with her thumb. You flex your own fingers.')
+    })
+  },
+  journal(c){
+    const f=c.f
+    if(f.run&&c.at===vault)return 'Only lane actions move the sentries. The lift saves cleared beds and slip. Breaking loses both.'
+    if(!f.first)return
+    return 'The Spare Arms in Kettle Country · '+(f.home?'Bet is home. '+f.known.length+' finger patterns.':f.spoke?'Escort Bet’s ambulance train.':f.pin?'Look for Bet in the root hospital.':'Reach the bell after three lanes.')
+  },
+  tests,
+}
