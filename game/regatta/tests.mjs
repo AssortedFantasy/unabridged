@@ -1,5 +1,6 @@
 const enter=['go:green','go:market','go:quay','go:free','go:regattaSlip']
 const play=str=>str.split(' ').map(s=>'regatta:'+s)
+const round=(i,str)=>['regatta:round'+i,...str.split(' ').map(s=>'regatta:mouse'+s)]
 const cup=[
   enter,play('play1 2p1 1u2 3l1 1p3 3u1 1u1 3u1 1u1 3l1'),
   play('play2 1u1 2u1 3d1 1d1 2u1 1u1 2u1 1u1 2a1 1u1 2u1 1u1'),
@@ -7,6 +8,26 @@ const cup=[
   play('play4 1u1 2u1 1r1 2c1 1u2 1u1 2u1 1r1 2c1 1u2')
 ]
 export default [
+  {name:'Aboard, ashore and back',steps:[
+    'go:green','go:market','go:quay','go:coast','sail:board','sail:packet','sail:packetE3','sail:packetE','sail:packetN','sail:packetW','sail:packetN','sail:packetSend','sail:packetOut','sail:land',
+    'go:quay','go:free','go:regattaSlip',play('mouse'),round(0,'fan0 fan0 fan0 fan0'),play('mouseOut'),cup[1],
+    play('fly echo copy1u1 copy3u1 copy1l1 copy3u1 copy1p3 copy3l1 copy1u1 copy2u1 copy1u1 copy2u1 copy1r1 down'),
+    'go:free','go:quay','go:coast','sail:board','sail:packet','sail:packetDrum','sail:packetplay','sail:holdPacket1','sail:packetN'
+  ],check:c=>c.has('sailPilot')&&c.f.mails.length===1&&c.state.flags.sail.post.path[0]==='N2'},
+  {name:'The spare drive and five rounds',steps:[enter,cup[1],
+    play('fly echo copy1u1 copy3u1 copy1l1 copy3u1 copy1p3 copy3l1 copy1u1 copy2u1 copy1u1 copy2u1 copy1r1 down mouse'),
+    round(0,'fan0 fan0 fan0 fan0'),
+    round(1,'2p1 fan0 fan1 fan0 fan1 fan0 fan1'),
+    round(2,'fan3 fan3 fan2 3p2 2p1 1p3 fan3 fan1 fan0 fan2 fan3'),
+    round(3,'fan2 fan3 2p3 fan1 fan1 3p1 line1 fan3 fan3 3p1'),
+    round(4,'fan0 line1 fan3 fan0 2p1 line1 fan1 1p2 line3')
+  ],check:c=>c.done('regatta:echo')&&c.has('regattaReel')&&c.has('regattaBag')},
+  {name:'Two audiences',steps:[cup,
+    play('fly reel0 clue punch3p2 undo punch3p2 punch1r1 punch2p1 punch1u2 print'),
+    play('reel1 punch2b1 punch3d1 punch2u1 punch3u1 punch2d1 print'),
+    play('reel2 punch2d1 punch1d1 punch2l1 punch3r1 punch1r1 punch2r1 print'),
+    play('reel2 punch2d1 punch1d1 punch2l1 punch3r1 punch1r1 punch3l1 print down')
+  ],check:c=>c.done('regatta:both')&&c.has('regattaReel')&&c.has('regattaPuppet')},
   {name:'Throw-in and relief shift',steps:[enter,play('rules play0 1r1 2p1 1u1 room olive seat1 usedace out play2 ask back ask quit')],check:c=>c.f.line[1]==='dace'&&c.f.wins===1&&c.f.games===2&&!c.f.match},
   {name:'Six before breakfast',steps:[cup,play('play5 2p1 3u1 1p2 1u1 2u1 1r1 2a1 1u2 room cask matel seat0 usebell seat2 useflea out')],check:c=>c.done('regatta:eye')&&c.f.wins===5&&c.has('regattaStrip')&&c.has('regattaCup')&&c.f.line.join()==='bell,crab,flea'}
 ]

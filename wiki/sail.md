@@ -36,6 +36,26 @@ Pay out line to lower strain, or bail to lower both strain and water. Rig a snat
 
 Once secured, the tow adds an hour to each leg, changing arrival tides. Deliver the oyster growers to any port, the tile boat to E5 and the lamp tenders to B1. Leaving the tow or taking a cutter home returns it to its original position.
 
+### Clockwork packets
+
+At E3 aboard the Magpie, **Open the packet table**. Send two pennies ashore to get the first licence. After that each landing has its own trial. A strip of orders steers several boats at once. Your real ship stays put. Wind back one signal or start again for free. Return to deck to keep a strip in progress.
+
+Each signal moves the boats one square. A boat marked **right** turns the signal clockwise by a quarter turn. For example, a north signal sends it east. A left turn sends it west. Opposite sends it south.
+
+- Edges and exposed reefs stop movement. On charts with changing tides, even strokes cover the reefs. A boat on a drying reef can still leave it.
+- If two boats try to finish the same move on one square, they both stay put. They can exchange places.
+- Swell moves everyone after the signal. Landing on a stop before the swell still counts. Visit each boat’s stops in order. Finished boats leave the chart.
+
+Launch the boats when everyone is home. The first delivery pays seven coin on most runs. Beat an old record for two. With licences at both ends the **packet sling** carries the Magpie safely between ports for two coin plus one per freight lot. The crossing takes two hours, one if both yards have been supplied. Release any tow first.
+
+### Little Magpie
+
+After sending the pennies, **Rig the Little Magpie** in any port. She’s a real launch on the same chart as the ship. Write up to twelve N, E, S, W or dot signals while the boats are together. Each compass leg moves her one signal regardless of hours. Dots wait. The launch ignores hazards, stops at the edge and waits at the end of her strip. Shortcuts don’t advance it.
+
+When away from you at a licensed port, she can collect a parcel from that port once a day. Meet her for the goods or reel her in for two hours. Reeling in clears her orders. Stow her alongside to stop playing. You keep your bearings.
+
+Look for pairs of squares in the launch controls. Put the Magpie at the first and the launch at the second, then take a bearing. Boll’s sailing directions give hints. After three readings you can **exchange positions** in one hour for one water. Take three ordinary compass legs to recharge. Deliver or release any tow first.
+
 ### Wharf stores
 
 Buy provisions and clothing or make them from shared materials. Wild 3 doubles packed biscuit tins. Craft 3 doubles other provisions. Equip work clothes in the character panel. Rain protection 3 reduces squall damage by one. Spend a water can to regain three water or pitch to repair without losing time.
@@ -44,11 +64,47 @@ A storm watch prevents the next leg’s squall damage, once a day. A short reach
 
 ## Connections
 
+Take Mrs Hay from the first packet run to [Nine Nails](regatta.md) to steer three keelball boats together. Three licences open the floating playhouse run, or one licence and a senior keelball win. Its rudder lets the keelball team row in parallel. The keelball postbag gives free sling travel including freight.
+
+Fit the two-house drive from Nine Nails at the table to skip one packet’s next stroke. It still takes the swell. You also get this ability and the final mail run after seven licences.
+
 The smoked lens, whale scales and silver boatswain’s whistle have uses at the [Lantern Sea drydock](below.md). You can also make a smoked lens from a scale at Kiln. At [Rimhaven](wheel.md), seagoing experience can help in the drawing shed.
 
 **Sign the winter search book** aboard the Magpie at E3, at Thimble Drydock or in the Wheel Yard. The Short Rope inquiry connects all three. The travelling crew can work at only one desk at a time. Joining the search does not start a timer. Raising the gates later does.
 
 ## Spoilers
+
+### Paper strips
+
+These signals work without a second drive. The spaces just separate groups of strokes.
+
+| Run | Signals |
+| --- | --- |
+| E3 | ENWN |
+| D2 | NWWS WSWW |
+| E5 | WEWW NNE |
+| B1 | NESS EENW WS WNNNE |
+| C4 | SSWS WSSN NNNE |
+| A3 | NNWS SSSE ENN |
+| A5 | SEEE EWSW NWNNN |
+| Floating playhouse | NWWW SWNW NNSE EEEW SSEE SW |
+| Black water mail | SSSW WSWN NNEE EENE E |
+
+Black water mail pays 24 coin and gives a coat of brass pilots.
+
+### Five lines
+
+Start each row with both boats together. Reel in at the start if necessary. Watch your own hull and water as usual.
+
+| From | Launch strip | Sail yourself | Bearing |
+| --- | --- | --- | --- |
+| E3 | W | N | E2 / D3 |
+| C4 | WNN | SEE | E5 / B2 |
+| D2 | WWW | WSEN | D2 / A2 |
+| C4 | S | SWW | A5 / C5 |
+| C3 | ES | WWNN | A1 / D4 |
+
+The three middle readings work in any order. After the last reading, choose a permanent home for the diving room. Mirren’s school allows remote course changes. The travelling bath heals four on a meeting once a day, including reeling in the launch.
 
 ### A first shipyard order
 

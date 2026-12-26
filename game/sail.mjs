@@ -1,6 +1,8 @@
 // sailDeck (board at coast). Items sailLens, sailPeal, sailScale.
 // Deeds sail:pilot, sail:orchard, sail:escape, sail:accord, sail:inquest,
 // sail:spoil, sail:hatch, sail:charted, sail:bones, sail:circuit.
+// Clockwork packet hooks, licences and free sling travel in sail/post.mjs.
+// sail:voice, sail:swap, sail:mirren and two careers in sail/tender.mjs.
 // The winter inquiry owns shared relief flags. See sail/winter.mjs for
 // the public handoffs with below and wheel. sail:aidsea funds a lookout.
 import {winter,inquiry,settle,notebook} from './sail/winter.mjs'
@@ -8,6 +10,10 @@ import {stores,kit} from './sail/stores.mjs'
 import {lineText,lineWork,deckWork,deliver,loseTow} from './sail/lines.mjs'
 import {casebook,postscript,familiesAt} from './sail/letters.mjs'
 import {commissions} from './sail/orders.mjs'
+import {reefs} from './sail/packet.mjs'
+import {service,postScene,entrance,post} from './sail/post.mjs'
+import {packetTests} from './sail/packet-tests.mjs'
+import {tender,tenderArrival,tenderHint,tenderLine,tenderEntry,desk,deskText} from './sail/tender.mjs'
 const ports = {
   E3: ['Shingle Bay', 'A thin white line of broken pottery marks high water. A notice offers the use of a confiscated boat in exchange for soundings.', 'apples','B1'],
   D2: ['Down', 'A hundred cliff nests face the prevailing wind. In the schoolyard children practise gliding with sheets stretched between their wrists.', 'quilts','A5'],
@@ -18,7 +24,6 @@ const ports = {
   A5: ['Last Anchorage', 'The inn stands upside down on a reef. It was the stern cabin of a colossal ship. The lower decks drop away beneath it.', 'brass','E3']
 }
 const names = Object.keys(ports)
-const reefs = ['B2','D4','A4','B5','C1']
 const headings = ['North','East','South','West']
 const crew = {
   gull:['Pearl, a goose','Can sail against the wind in two hours.'],
@@ -73,7 +78,7 @@ function reset(c) {
   f.pattern=''
   c.move('coast')
 }
-function arrive(c,p) {
+function arrive(c,p,leg=false) {
   const f=c.f
   f.brace=f.reach=false
   f.p=p
@@ -92,6 +97,7 @@ function arrive(c,p) {
       }
     }
   } else c.log(p==='C3'?'A wet marble stair hangs down from the sky. The lowest step just scratches the water.':c.pick(sea))
+  tenderArrival(c,leg)
 }
 function navigate(c,add){
   const f=c.f, port=ports[f.p]
@@ -112,13 +118,14 @@ function navigate(c,add){
           reset(c)
           c.log('She turns over with awful delicacy. The excise cutter tows you and the empty hull home. The yard will have her afloat again by morning.')
           c.hurt(5)
-        } else arrive(c,p)
+        } else arrive(c,p,true)
       })
     // The engine has applied time modifiers. Preview and sail on the same tide.
     const {at,hit,danger,lit}=hazards(c,leg,action.hours)
     const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':
       f.towline==='C2'&&at>f.winter.deadline?' Arrive after the pier floods.':''
     action.hint='Arrive at '+tide(at)+' tide. '+(lit?'Use the shore lamps. ':'')+(hit?danger+' (−'+hit+' hull).':'Clear passage.')+warning+(action.hint?' '+action.hint:'')
+    if(hit<f.hull)action.hint+=tenderHint(f,p)
   }
   function deck(id,name,opts,fn){add(id,name,{group:'On deck',...opts},fn)}
   if(f.p==='E3') deck('land','Go ashore at Shingle Bay',{hours:0,hint:f.towline?'The tow returns to anchor.':''},()=>{
@@ -418,23 +425,30 @@ export default {
   }}},
   items:{
     ...kit,
+    sailPilot:{name:'Mrs Hay, packet pilot',desc:'A mouse with brass feet. Take her to the keelball baths at Nine Nails in Lorn.',slot:'tool',traits:{sail:1,focus:2},tags:'brass tool',value:15},
+    sailVane:{name:'Playhouse rudder',desc:'A weather vane cut to fit the model theatre at Nine Nails in Lorn.',slot:'offhand',traits:{sail:1,sight:2},tags:'brass tool',value:16},
+    sailMice:{name:'The undersea post',desc:'A coat full of sleeping brass pilots, including one who never sleeps.',slot:'body',traits:{rain:3,sail:2,haul:2},tags:'coat cloth waterproof',value:32},
     sailScarf:{name:'Six-house scarf',desc:'Each of the six families knitted a different square.',slot:'back',tags:'cloth wool garment',traits:{heart:2,warmth:3,speech:1},value:24},
     sailLens:{name:'Smoked lens',desc:'A glass for bending cold light at King’s Wick.',slot:'tool',tags:'glass lens',traits:{sight:2,focus:1},value:12},
     sailPeal:{name:'Silver boatswain’s whistle',desc:'Calls up the old naval reserve at Straw Roads.',slot:'charm',tags:'silver metal whistle',traits:{sail:1,speech:2},value:18},
     sailScale:{name:'Whale scale',desc:'A plate of silver skin. Glaze it at Kiln.',tags:'shell scale',value:7}
   },
-  init:()=>({p:'E3',visits:['E3'],crew:[],hold:[],delivered:[],clues:[],fished:[],water:6,hull:7,pattern:'',winter:winter(),parcels:casebook()}),
+  init:()=>({p:'E3',visits:['E3'],crew:[],hold:[],delivered:[],clues:[],fished:[],water:6,hull:7,pattern:'',winter:winter(),parcels:casebook(),post:service(),tender:tender()}),
   scene(c){
     if(c.at!=='sailDeck') return
     const f=c.f
+    if(f.post.atDesk)return postScene(c)
+    if(f.tender.menu)return deskText(c)
     if(f.line)return lineText(c)
     if(f.air) return 'Bag holds '+(f.bag.map(k=>k==='box'?'pay chest':c.item(k).name.toLowerCase()).join(', ')||'nothing')+'.'
     return (f.towline?lineText(c)+'\n':'')+f.p+' · Hull '+f.hull+'/'+capacity(f)+' · Water '+f.water+'/'+water(f)+' · Hold '+f.hold.length+'/'+(f.rack?5:3)+(f.mate?' · '+crew[f.mate][0]:'')+(f.brace?' · storm watch':'')+(f.reach?' · short reach':'')+
       '\n\nWind toward '+headings[wind(c.hour)].toLowerCase()+' · '+tide(c.hour)+' tide. Both turn in '+(3-c.hour%3)+'h. One water per leg, refill at any port.'+
-      '\n\nWest to east, rows from north. '+names.slice().sort().map(p=>p+' '+site(p)).join(' · ')+' · C3 The Navel.'
+      '\n\nWest to east, rows from north. '+names.slice().sort().map(p=>p+' '+site(p)).join(' · ')+' · C3 The Navel.'+tenderLine(f)
   },
   actions(c,add){
     const f=c.f
+    if(c.at==='sailDeck'&&f.post.atDesk)return post(c,add,ports,arrive)
+    if(c.at==='sailDeck'&&f.tender.menu)return desk(c,add,arrive)
     stores(c,add)
     inquiry(c,add)
     familiesAt(c,add)
@@ -446,6 +460,8 @@ export default {
     if(c.at!=='sailDeck') return
     if(f.air) return wreck(c,add)
     if(lineWork(c,add))return
+    entrance(c,add,ports)
+    tenderEntry(c,add)
     deckWork(c,add,capacity,water,ports[f.p])
     island(c,add)
     navigate(c,add)
@@ -466,6 +482,8 @@ export default {
   },
   defeat(c,at){
     if(at==='sailDeck'){
+      c.f.post.atDesk=false
+      c.f.tender.menu=false
       loseTow(c)
       c.f.air=0
       c.f.bag=[]
@@ -481,6 +499,7 @@ export default {
     const f=c.f
     if(!f.begun) return [notebook(c),postscript(c)].filter(Boolean).join(' ')
     return ['Landings '+f.visits.length+'/7. Express lines '+f.delivered.length+'/7.',
+      f.post.chart?'Packet strip waiting '+(f.post.best.E3?'at the next landing.':'at E3.'):f.post.best.E3?'Licensed packets '+names.filter(p=>f.post.best[p]).join(', ')+'.':'',
       f.egg&&(c.hour<=f.egg?'Reach Kiln in '+(f.egg-c.hour)+'h for the egg.':'Cold egg needs oil at Kiln.'),
       f.box&&!f.verdict&&'Drowning list. Choose between E3 customs and A5 navy.',
       f.heard&&!f.end&&'The whale wants to go north. Decide at B1. Boats at C4, bones at A1.',
@@ -488,6 +507,7 @@ export default {
     ].filter(Boolean).join(' ')
   },
   tests:[
+    ...packetTests,
     {name:'Keep an extra quilt on the ward run',steps:[wardRun,'sail:supply'],check:c=>c.f.yards[0]==='E3'&&c.f.hold.length===1&&c.f.hold[0].from==='D2'&&c.count('coin')===26},
     {name:'First place on the slip after the ward run',steps:[wardRun,run('supply S N yard')],check:c=>c.hour===55&&c.f.hull===7},
     {name:'A spare hour beats the whirlpool',steps:['path:past','path:pastmill','path:traincraft','path:takeclock','path:use',board,run('W W')],

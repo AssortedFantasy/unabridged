@@ -110,6 +110,15 @@ export function brief(m){
   return m.pass!=null?'pass to '+ids[m.pass]+' at '+square(m.b):
     arrows[m.d]+' '+square(m.b)+(m.target>=0?' · bump '+ids[m.target]:'')
 }
+export function caption(id){
+  if(id==='-')return 'hold'
+  return id[0]+(id[1]==='p'?' pass to '+id[2]:' '+arrows[id[1]]+id[2])
+}
+export function reflect(id){
+  if(id==='-')return id
+  const swap=k=>ids[(ids.indexOf(k)+3)%6]
+  return swap(id[0])+(id[1]==='p'?'p'+swap(id[2]):({u:'d',d:'u',l:'r',r:'l',a:'e',b:'c',c:'b',e:'a'})[id[1]]+id[2])
+}
 export function who(p,i=p.ball){return ids[i]+' at '+square(p.spots[i])}
 export function copy(p){return {...p,spots:p.spots.slice(),spent:p.spent.slice(),score:p.score.slice()}}
 // Bumping a caller silences that order. Otherwise the caller aims along
@@ -117,8 +126,25 @@ export function copy(p){return {...p,spots:p.spots.slice(),spent:p.spent.slice()
 export function resolve(p,m,r){
   const q=copy(p)
   order(q,m)
+  return answer(q,m?.target===r?.i?null:r)
+}
+// One rudder for the three boats of the packet team. They obey in shirt
+// order. No recovery turn in this event. An obstructed stroke drops out.
+export function flotilla(p,codes,r){
+  const q=copy(p),moves=[]
+  for(const id of codes){
+    const m=orders(q,0).find(o=>o.id===id)
+    if(!m)continue
+    moves.push(m)
+    if(m.target===r?.i)r=null
+    order(q,m)
+    q.spent[0]=-1
+  }
+  return {...answer(q,r),moves}
+}
+function answer(q,r){
   let reply=null
-  if(r&&m?.target!==r.i){
+  if(r){
     const list=orders(q,1)
     reply=list.find(o=>o.id===r.id)
     if(!reply&&r.n===2&&q.boats[r.i]==='pike')reply=list.find(o=>o.i===r.i&&o.d===r.d)
@@ -132,7 +158,7 @@ export function resolve(p,m,r){
   const finish=who(q)
   const end=q.spots
   if(ring){q.score[s]++;face(q,1-s)}
-  return {q,reply,ring:ring?s:-1,finish,end}
+  return {q,reply,ring:ring?s:-1,finish,end,carrier:s,landing:b}
 }
 
 // Evaluate the position the opponent expects if the player does nothing.
