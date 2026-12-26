@@ -1,5 +1,6 @@
 import {begin,shots,analyse,forms,names,tricks} from './hand.mjs'
 import {people} from './people.mjs'
+import {standLine,shouts} from './stand.mjs'
 
 export function rules(s){
   return 'Start at 5. Hit an open number. It shuts and your rival must catch there. A tap moves one and gains 1 breath (max 4), a drive two, a cut three for 1 breath. Catching costs 1 per step beyond two. Leave them short of breath or with no shot to win a point. One trick each per rally. '+forms[s.form][1]
@@ -19,7 +20,7 @@ export function matchScene(f){
   return [forms[s.form][0]+' · '+score(g)+' to '+g.goal+'   |   '+tag('You',s.x,s.a,s.f)+'   |   '+tag(p.name,s.y,s.b,s.g),
     board(s),g.line, g.learn || !f.played?rules(s):forms[s.form][1],
     g.learn?[s.f,s.g].map(k=>k<0?'':names[k]+' · '+tricks[k]).filter(Boolean).join('   '):'',
-    g.help].filter(Boolean).join('\n\n')
+    standLine(g),g.help].filter(Boolean).join('\n\n')
 }
 function choose(c,g,s){
   const list=analyse(s,g.depth,g.id)
@@ -38,15 +39,20 @@ function send(c,g,m,us){
     g[us?'us':'them']++
     if(us&&s.seq.length>g.longest)g.longest=s.seq.length
     if(us&&!m.win)g.traps++
+    if(us&&g.fans){
+      if(!g.endings.includes(m.z))g.endings.push(m.z)
+      if(m.win==='out of reach')g.wide++
+    }
     if(us&&s.seq.length<=3)g.aces++
     c.log(g.line+' '+score(g)+'.')
   }
   return !!end
 }
-function serve(c,g){
+function serve(c,g,reverse=false){
   g.help=''
   g.line=''
-  const theirTurn=(g.us+g.them+g.first)%2===1
+  const theirTurn=(g.us+g.them+g.first+(reverse?1:0))%2===1
+  g.reverse=reverse
   const closed=c.pick(['1','4','2','3','6','7','8','9','18','29','36','47','19','28','37','46'])
   const form=g.form
   const call=c.pick([1,2,3,4,6,7,8,9].filter(n=>!closed.includes(n)))
@@ -56,7 +62,7 @@ function serve(c,g){
   if(theirTurn){
     // From 5, a fresh receiver can reach even the end shutters.
     const hit=choose(c,g,g.s)
-    if(send(c,g,hit,false)) throw new Error('Unreturnable opening')
+    send(c,g,hit,false)
     c.log(g.line)
   } else c.log('Your serve. '+board(g.s)+'.')
 }
@@ -84,6 +90,13 @@ export function matchActions(c,add,finish){
     })
   }
   const group='Bench'
+  shouts(c,add,g)
+  if(!g.let||g.extraLet)add('let','Change the serve',{group,hours:0,hint:'Replay this point with the opposite server and fresh shutters. '+((g.let?0:1)+(g.extraLet?1:0))+' left. Spent shouts stay spent.'},()=>{
+    if(g.let)g.extraLet=false
+    g.let=true
+    c.log('A white handkerchief drops. They change ends and move the stalls.')
+    serve(c,g,!g.reverse)
+  })
   add('study','Ask for a line',{group,hours:0,hint:'See the strongest forecast over four strokes. Free.'},()=>{
     const best=analyse(s,3)[0]
     const outcome=best.value>=100?'A forced point.':best.value<=-100?'They can force the point. Fight on.':'Leaves room for a reply.'

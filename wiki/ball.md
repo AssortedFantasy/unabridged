@@ -10,6 +10,7 @@ Return the ball to an open shutter. It closes, the rival runs there and hits it 
 - The catcher pays 1 breath for each step beyond two, measured from **their last position**. Check both positions before committing.
 - Previews show breath after the catch, yours first, and the number of legal replies including tricks. **Ask for a line** is free. It looks four strokes ahead.
 - Use a trick once per point. Your starting Long arm shoots four away for 1 breath. At the glove box you can switch between tricks learned at supper.
+- **Change the serve** once per match to restart a point with a new layout and the opposite server. It can rescue a trapped rally.
 
 Read the local wall rule. On the Canal, crossing 5 in a single stroke slides you one extra step. A hit from or to 5 does not cross. On the balconies even 5 opens again once it drops out of the last three hits. The initially boarded windows stay closed.
 
@@ -36,6 +37,10 @@ In the flood drill the deadline is for **boarding**. Bring everyone to 5 by the 
 Run the stairs for an extra starting breath each point of a friendly or ladder game. Equipped speed or [Seven-league boots](key.md) in your pack do this automatically. Neither applies in the Plate.
 
 With Mud and Kites open, finish five deliveries or complete a coach trip at the [Firkin Taproom](inn.md) for a charter. All three starred loads must arrive on time to earn an away ticket.
+
+**Play for the away end** after three matches or one successful Firkin coach run. Win a match to three and complete the posted request for 5 extra coin and a ribbon. Shutters closed against all replies count as traps. Shots beyond the rival’s breath count as out of reach. A shot that takes the last legal reply by exhausting the board counts as a trap even if they can catch it.
+
+Each supporter can shout once per match. Your last successful coach party replaces the local trio. Spent shouts stay spent when you change the serve. The first ribbon can turn a road stone into a lay-by on the coach. Win all six for a Six-strip flag to do it twice.
 
 ## Spoilers
 

@@ -16,6 +16,18 @@ export const tests=[
   {name:'A cup under each hand',steps:[start(2),'inn:turn','inn:lie',c=>c.f.game?'inn:fight':'inn:back'],check:c=>!c.f.game&&!!c.f.played.length}
 ]
 const acts=s=>s.split(' ').map(x=>'inn:'+x)
+const coach=s=>s.split(' ').map(k=>'inn:bus'+k)
+const riders=[tap,'inn:coach',coach('seatnet seatoat seatlin')]
+const startTrip=k=>coach('road'+k+' pourmilk pace2 pourapple pace2 pourmalt pace2')
+const firstTrip=[riders,startTrip(0),coach('pace2 pace2 pace2')]
+const herd=[firstTrip,startTrip(1),coach('choice0 pace2 pace2 pace2 pace1 pace2 pace2')]
+tests.push(
+  {name:'Watch both mugs from the coach',steps:[firstTrip],check:c=>c.f.fans.join()==='net,oat,lin'&&c.f.trips===1&&c.done('inn:coach')},
+  {name:'The coach waits while the team is away',steps:[riders,startTrip(0),'inn:back','go:inn','rest',tap,'inn:coach',coach('pace2 pace2 pace2')],check:c=>c.f.trips===1},
+  {name:'The winter herd takes the fore seat',steps:[herd,coach('road1')],check:c=>c.f.bus.guard===1&&c.f.forks[1]===1},
+  {name:'Set a table in every house',steps:[herd,startTrip(2),coach('pace1 choice1 pace2 pace2 pace2 pace2 pace2 pace2'),startTrip(5),coach('pace2 pace2 pace2 choice1 pace2 pace2 pace2 pace3 pace3')],check:c=>c.done('inn:wheels')&&c.has('innSign')&&c.f.forks[5]===2},
+  {name:'Leave the old sign and turn back before sundown',steps:[firstTrip,startTrip(1),coach('choice1 quit')],check:c=>!c.f.forks[1]&&c.f.trips===1}
+)
 const bench=[tap,'inn:bench']
 tests.push(
   {name:'Both stoves',seed:2,steps:[tap,acts('shift start pourmilk pourmalt stir servelin serveros pourapple servejaw pourmalt stir servereed')],check:c=>c.done('inn:shift')&&c.count('coin')===19},

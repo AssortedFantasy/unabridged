@@ -3,6 +3,11 @@ const play=text=>[road,...text.split(' ').map(k=>k.includes(':')?k:'ball:'+(/^\d
 const shaft='quick 7 4 1 1t 6 9 2t lift panel gate4 pass3 pass4 gate6 pass3 pass7t pass6 '
 const all=shaft+'gate2 pass6 pass4 pass1 pass2 gate8 pass4 pass6 pass9 pass8 gate1 pass4 pass3 pass7 pass6 pass1t gate9 pass2 pass4 pass6 pass7 pass8 pass9 gate3 pass6 pass8 pass7 pass4 pass1 pass3 gate7 pass1t pass2 pass3 pass4 pass5 pass8 pass7 panel '
 export const tests=[
+  {name:'Take the Firkin team away and bring a ribbon back',seed:2,steps:[
+    'go:innTap','inn:coach',...'seatnet seatoat seatlin road0 pourmilk pace2 pourapple pace2 pourmalt pace2 pace2 pace2 pace2'.split(' ').map(k=>'inn:bus'+k),
+    'inn:back','go:inn',play('stand fixture5 shoutnet 3 1 6 7 1 8t 7 3 1t 6'),
+    'go:spire','go:free','go:quay','go:market','go:green','go:inn','go:innTap','inn:coach','inn:busroad6','inn:bustie1'
+  ],check:c=>c.has('ballRibbon')&&c.state.flags.inn.bus.override[1]==='+'},
   {name:'Beat the water on a bare winch',steps:play(all+'drill ride1 load0_0 ride2 load0_0 ride5 ride3 load0_0 fire ride4 load0_0 ride5'),check:c=>c.done('ball:drill')&&c.has('ballKey')&&c.has('ballBell')},
   {name:'Balance the laundresses',steps:play(shaft+'panel shift load0_1 load1_2 ride6 load0_1 load1_0 ride5 stop'),check:c=>c.done('ball:line')&&c.f.fares===4},
   {name:'Undo and keep the lock while away',steps:play('quick 7 4 1 1t 6 9 2t lift panel gate4 clue pass3 undo wash lift pass3 pass4'),check:c=>c.f.stops.includes(4)&&!c.f.puzzle},

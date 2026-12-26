@@ -32,6 +32,24 @@ At 6 a drink boils away. If two mugs match an order, the older drink goes first.
 
 Joiners can fit a third mug, winter sleepers can chill without a stone, rag pickers can strain dregs for bread and makers of small hours can wind a drink to the age someone wants. Keepers of open doors get three extra beats.
 
+### The away coach
+
+In the taproom, **Drive the away coach**. Seat three regulars and take the wash-day run. Regulars present at the bench and friends at trust 2 can ride, except while away on personal business. A trip costs three hours. Leaving suspends the drive. Turning back cancels it.
+
+Use the stove up to once before each move. Pour into the first empty mug at 0, stir to add 1 heat or empty it. A cellar stone allows two free chills. Unlike a bar shift, driving heats the mugs by the amount on the action. A matching rider drinks **automatically after heating**, freeing the mug and adding 1 steam plus their personal benefit. Each rider drinks once. Hover or read the drive hint to see the result.
+
+| Pace | Miles | Heat | Steam |
+| --- | --- | --- | --- |
+| Walk | 1 | +2 | +2 |
+| Trot | 2 | +1 | 0 |
+| Gallop | 3 | 0 | −2 |
+
+Stop on gates and skip holes. A mistake spends one guard, then a point of frame when guards run out. Zero frame ends the run. Stop at a lay-by to gain 2 steam and repair 1 frame. Stop at a house for 2 tips. A numbered **stop** is compulsory.
+
+Reach the finish before or on the last beat and serve the minimum. A success pays 2 coin plus one per served rider and any tips. Served regulars below trust 2 gain one trust. The rolling road changes each time, adds 2 coin and pays for unused beats.
+
+After the first success, family routes need one member of the pair aboard. Reconciled pairs give a starting guard. A route choice becomes permanent only after you finish successfully. The same stop and cost apply on repeat trips.
+
 ### Dice and rumours
 
 Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordinary wins return double your stake, ties return it and a forfeit loses it.
@@ -51,7 +69,22 @@ Visit [Brackenford](core.md) and follow [the brass key](key.md) to bring news to
 
 A spouse or housemate here can share Long Cottage in [Malt End](village.md). You can court one person at a time across the two places. You may still take rooms as friends. A house account arranged with Ada and Em in Malt End provides two bottles of small beer a day behind the bar.
 
+Drive a successful coach to send that trio to [Nine Shutters](ball.md) in Twelve Towers. Play a complete match there to bring Lolo and the away end route into the taproom. Open every lift landing for Vey, or win the Founders’ Plate for Dott. An away ticket gives one free push per trip. An Away end ribbon lets you turn a stone up to three miles ahead into a lay-by once per trip, or twice with the Six-strip flag. You keep the items.
+
 ## Spoilers
+
+### Family roads
+
+For the first run, seat Nettle, Oates and Linnet. Pour milk and trot. Pour apple and trot. Pour malt and trot. Trot three more times. The drinks and Oates’s guards get you through.
+
+| Road | Riders | First choice | Second choice |
+| --- | --- | --- | --- |
+| Winter herd | Nettle or Oates | Start with a guard | Start with 2 extra steam |
+| Road under the water | Linnet or Jaw | Lay-bys add a guard | Start with 1 extra frame |
+| Wrong birthday | Rosamund or Reed | Houses pay 4 | Start with 1 extra beat |
+| Third oar | Warril or Petrich | One free double rinse | Gallop for 1 steam |
+
+Finish two of those roads to move the whole inn. A travelling kitchen makes two loaves in an hour once daily. Permanent beds restore full health in two hours once daily. On the away end route, towing unlocks an extra shout in Firkin matches. Playing on the road gives a second change of serve instead.
 
 ### The past comes back
 

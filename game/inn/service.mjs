@@ -2,7 +2,7 @@
 // apple can age at different rates, so their shared timing matters.
 import {ids,away,here,bond,names,list,holds,knows} from './common.mjs'
 const move=list('Behind the bar')
-const drinks=[
+export const drinks=[
   ['fresh milk','milk',0,'cool and white'],
   ['hot buttered milk','milk',2,'white with a skin'],
   ['curds','milk',4,'thick and sour'],
@@ -13,7 +13,7 @@ const drinks=[
   ['old brown','malt',2,'brown with a head'],
   ['dragon stout','malt',4,'black as your hat']
 ]
-const typical={net:5,oat:1,lin:7,jaw:2,ros:0,reed:4,war:8,pet:3}
+export const typical={net:5,oat:1,lin:7,jaw:2,ros:0,reed:4,war:8,pet:3}
 const serve={
   net:'Nettle keeps one hand on the barrel to feel how the evening’s going.',
   oat:'Oates tests it with the tip of his knife before drinking.',

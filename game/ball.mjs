@@ -6,6 +6,7 @@ import {start,matchScene,matchActions} from './ball/match.mjs'
 import {people,peopleActions,peopleScene,errands} from './ball/people.mjs'
 import {tests} from './ball/replay.mjs'
 import {liftActions,liftScene} from './ball/line.mjs'
+import {canHost,standScene,standActions,payStand} from './ball/stand.mjs'
 
 const title='Nine Shutters'
 const place='ballWash'
@@ -65,6 +66,7 @@ function finish(c,fold){
     if(f.played===1)c.log('The fifth shutter comes down a fraction late. Behind it you see a floor sink and another rise. Lolo nods at a trap in the bench. “Used to be a lift here. I know where to find the brake.”')
   }else c.log('You lay the glove flat on the sill and give up the match.')
   if(g.kind==='rank')report(c,g,won)
+  if(g.kind==='crowd'&&won)payStand(c,g)
   if(g.kind==='cup'){
     if(!won){
       f.cup=null
@@ -85,6 +87,7 @@ function scene(c){
   const f=c.f
   if(f.match)return matchScene(f)
   if(f.page==='people')return peopleScene(c)
+  if(f.page==='stand')return standScene(c)
   if(f.page==='glove')return 'One trick per point. '+names[f.skill]+' fitted. New tricks come with new friends.'
   if(f.page==='ladder')return ladder(f)+'\n\n'+(rank(f)?'Beat someone to take their place. A loss costs only the entry, if any. Each ladder game also sets off a challenge on a neighbouring wall.':'The room is yours. Hold it against three challengers in a row. Lose and you trade places. Defences · '+f.defended+'.')
   if(f.page==='cup')return f.cup?'You & '+tag(f.cup.partner)+' · '+f.cup.draw.map((i,n)=>(n<f.cup.round?'✓ ':'')+tag(i)).join(' → '):'Win three straight, playing all returns. Your partner lends their trick on rival serves. No speed or warm-up advantage. The opposition look a stroke further ahead.'
@@ -105,6 +108,7 @@ function actions(c,add){
   }
   if(f.page==='bench'){
     if(f.played)add('lift','Open the lift shaft',{hours:0,hint:'Restore the landings using both gloves. Run a pair of passenger cars.'},()=>{c.move('ballLift');c.log('Two square cages hang level with the gallery. You try the brake. One dips an inch and the other rises.')})
+    if(canHost(c))add('stand','Play for the away end',{group:'Firkin board',hours:0,hint:'Six requests from a travelling stand. Call on three supporters for help.'},()=>{f.page='stand';f.started=true;c.log(standScene(c))})
     play('quick','Play Lolo on the wash court',0,'friendly',0,2)
     menu('friendly','Choose a rival','Free games with all six residents.')
     menu('ladder','Challenge ladder',ladder(f))
@@ -115,6 +119,7 @@ function actions(c,add){
     return
   }
   if(f.page==='people')peopleActions(c,add)
+  if(f.page==='stand')standActions(c,add,start)
   if(f.page==='friendly'){
     people.forEach((p,i)=>play('face'+i,p.name+' '+('•'.repeat(1+p.depth)),i,'friendly',p.form,2))
   }
@@ -149,11 +154,13 @@ function actions(c,add){
   menu('bench','Back to the bench')
 }
 export default {
-  id:'ball',title,
+  id:'ball',title,needs:['inn'],
   guide:{at:'spire',text:'Take a glove at the Nine Shutters laundry and play handball up the side of a tenement.'},
   places:{ballWash:{name:'Nine Shutters',links:['spire'],desc:'Laundry lines run across a deep shaft between the towers. Nine green shutters in a row face a narrow wooden gallery.'},
     ballLift:{name:'The laundry lift',links:[],desc:'A gauge, a brake and two wicker cars. Between them a very long drop.'}},
   items:{
+    ballRibbon:{name:'Away end ribbon',desc:'Tie it to the reins of the Firkin coach to change the road.',tags:'cloth award',slot:'charm',traits:{luck:1},value:9},
+    ballFlag:{name:'Six-strip flag',desc:'A cheer in two cities.',slot:'back',tags:'cloth award',traits:{speech:2,heart:2},value:20},
     ballKey:{name:'Square landing key',desc:'Fits the wicket of a rope lift.',tags:'metal tool',slot:'tool',traits:{craft:1,haul:1},value:8},
     ballTicket:{name:'Firkin away ticket',desc:'A punched ticket for the away coach at the Firkin Taproom.',tags:'paper',value:5},
     ballBell:{name:'Flood bell',desc:'A bell that sounds below water.',tags:'brass tool',slot:'charm',traits:{sail:2,sight:1},value:12},
@@ -161,7 +168,7 @@ export default {
     ballLaces:{name:'Red gallery laces',desc:'A little pinch of dog hair worked into the cord. They strain joyfully at the knot.',tags:'cloth award',slot:'feet',traits:{speed:2,heart:1},value:13}
   },
   init:()=>({page:'bench',who:-1,started:false,match:null,skill:0,friends:[],w:Array(6).fill(0),l:Array(6).fill(0),played:0,wind:false,order:[3,5,4,1,2,0,6],defended:0,home:6,plates:0,cup:null,champs:[],best:0,aces:0,traps:0,
-    stops:[5],puzzle:null,mate:0,locks:false,run:null,fares:0,record:0,crew:-1}),
+    stops:[5],puzzle:null,mate:0,locks:false,run:null,fares:0,record:0,crew:-1,wagers:[]}),
   scene,actions,
   journal(c){
     const f=c.f

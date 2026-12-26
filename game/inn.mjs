@@ -17,12 +17,14 @@ import {gossipScene,gossipActions} from './inn/gossip.mjs'
 import {jobScene,jobActions,jobRoad,jobJournal} from './inn/caper.mjs'
 import {identity,door,callTitle,memoryScene,memoryActions,memoryJournal,outsider} from './inn/remember.mjs'
 import {ache,tension,heartActions,afterScene,far} from './inn/ache.mjs'
+import {coachState,coachScene,coachActions,coachRest} from './inn/coach.mjs'
 
 const menus={
   old:['Your place at the table','Choose a name here and decide how much to tell the regulars.',memoryScene,memoryActions],
   heart:['Stay after closing','An old acquaintance and a new intimacy.',afterScene,heartActions],
   bench:['Meet the regulars','Talk, bring gifts and hear confidences at the long bench.',benchScene,benchActions],
   shift:['Work behind the bar','Tend two mugs, serve the regulars and keep the tips.',barScene,barActions],
+  coach:['Drive the away coach','Bring three riders, the stove and half the taproom to the match.',coachScene,coachActions],
   toast:['Pass the dipper','House customs, camp visitors and news from your travels.',toastScene,toasts],
   gossip:['Trade rumours','Catch a lie or follow a whisper round the houses.',gossipScene,gossipActions],
   job:['Behind the settle','The private table and a river job.',jobScene,jobActions],
@@ -39,6 +41,7 @@ export default {
   guide:{at:'inn',text:'Slip behind the settle into the taproom for a throw of the bones and a seat among the regulars.'},
   places:{[tap]:{name:'Firkin Taproom',links:['inn'],desc:'Three steps down behind the settle. The stone floor has been hollowed into little valleys between the tables. Nettle keeps the beer in the old arrow slits.'}},
   items:{
+    innSign:{name:'Sign of the running fox',desc:'A little painted fox with exactly the right number of legs for the job.',tags:'wood award',slot:'charm',traits:{speed:1,speech:1,heart:1},value:22},
     innPacket:{name:'A packet from home',desc:'Two pieces of stiff card and something you used to know.',slot:'charm',traits:{spirit:2,focus:1}},
     innCordial:{name:'House cordial',desc:'The unlikely fruit of the Firkin vine. Drink for 5 health.',tags:'drink fruit medicine',value:4},
     innLatch:{name:'Latchstring',desc:'Once a day, return to your room from an old landmark or a nearby survey station.',slot:'charm',traits:{warmth:1,speech:1}},
@@ -51,7 +54,7 @@ export default {
   },
   bonuses(c){if(c.f.phase===7&&c.f.plan==='copies')return {sail:1}},
   init:()=>({
-    ...identity(),...ache(),
+    ...identity(),...ache(),...coachState(),
     mode:'',trust:{},invite:{},die:-1,opponent:'',played:[],tells:{},wins:[0,0,0,0],net:0,cup:0,game:null,
     secrets:[],met:[],gifts:{},friend:'',calls:{},visits:0,visited:0,path:{},first:{},branch:{},letters:0,
     tales:[],rounds:0,plucked:0,served:{},told:0,right:0,whispers:0,scout:{},phase:0,delivered:[],route:-1
@@ -60,6 +63,7 @@ export default {
     if(c.at===tap)return menus[c.f.mode]?.[2](c)||room(c)
   },
   actions(c,add){
+    coachRest(c,add)
     if(c.hp<c.maxHp&&c.has('innCordial'))add('drink','Drink a house cordial (+5 health)',{group:'Essentials',cost:{innCordial:1},hours:0},()=>{
       c.heal(5);c.log('Glass as thin as apple skin. You bite through it and get a mouthful of sun.')
     })
@@ -90,6 +94,7 @@ export default {
     if(f.pace===4)leads.push(far(c)?'A homecoming in '+(f.returning-c.hour)+' hours.':'Stay after closing to meet '+names[f.accused]+'.')
     if(f.phase&&f.phase!==7)leads.push(jobJournal(c))
     if(f.game)leads.push('An unfinished wager at the bone table.')
+    if(f.bus)leads.push('Away coach · mile '+f.bus.at+'. Return to Firkin Taproom to drive on.')
     if(f.letter)leads.push(f.letter>c.hour?'A reply is due in '+(f.letter-c.hour)+' hours.':'A letter waits in your room.')
     return leads.join(' ')||undefined
   },
