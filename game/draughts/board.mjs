@@ -16,6 +16,7 @@ export const legal=s=>moves.filter(m=>(m>>1)!==s.rest)
 const lines=moves.map(m=>[0,1,2,3].map(i=>4*(m>>1)+(m%2?3-i:i)))
 const transpose=i=>4*(i%4)+(i>>2)
 const paths=[[],lines,lines.map(l=>l.map(transpose))]
+export const lineCells=(m,t)=>paths[t][m]
 const rim=[0,1,2,3,7,11,15,14,13,12,8,4]
 export const moveName=(m,t=1)=>t===1?String(1+(m>>1))+(m%2?'←':'→'):'ABCD'[m>>1]+(m%2?'↑':'↓')
 export const glyphs=s=>Array.from(s,k=>'□○●'[k]).join(' ')

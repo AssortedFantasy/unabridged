@@ -2,10 +2,15 @@ const enter=['go:green','go:vine','go:free','go:spire','go:draughtsCourt']
 const a=s=>s.split(' ').map(k=>'draughts:'+k)
 const play=(line,prefix='push')=>Array.from(line,m=>'draughts:'+prefix+m)
 const pair=line=>play(line,'both')
+const slides=line=>Array.from(line,m=>'draughts:slide'+parseInt(m,16))
 const pearl=[enter,a('meetpearl'),play('57373535')]
 const door=[pearl,a('stairs name billdoor peek'),pair('35353535')]
 const printRoute=line=>line.split(' ').flatMap(m=>['cards:rvpair'+m[0],'cards:rvland'+m[1]])
 export const tests=[
+  {name:'a reply for Pearly’s father',steps:[enter,a('study puzzle7 set4 set2 close out askPearl'),
+    'go:spire','go:free','go:vine',a('seeBunt endBunt'),'go:free','go:spire','go:draughtsCourt',a('meetpearl bunt push1')
+  ],check:c=>c.f.game.seen&&c.done('draughts:keys')},
+  {name:'the seven bedrooms',steps:[door,a('toy point slide4 lift cover toy'),slides('48f2f5'),a('all'),slides('f1702c661b216392eb4'),a('closeHouse out sleep')],check:c=>c.has('draughtsLatch')&&c.f.best===19},
   {name:'print an original win, feed a rival stale analysis',steps:[
     'go:green','go:market','buy:ink','go:green',enter.slice(1),a('meetpearl'),play('35051243'),
     a('study keep review near compose close column'),'rest','rest',a('mail out leak meetporter push3')

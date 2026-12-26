@@ -1,5 +1,6 @@
 import {initial,analyse,choose,shove,tally,score,diagram,moveName,row,laws,legal,diff} from './board.mjs'
 import {rivals,table,court} from './players.mjs'
+import {replies} from './pearly.mjs'
 
 export const position=(g,path=g.line)=>Array.from(path).reduce((s,m)=>shove(s,+m),g.start)
 export const notation=(start,line)=>Array.from(line,(m,i)=>moveName(+m,i%2?3-start.turn:start.turn)).join(' ')
@@ -129,6 +130,7 @@ export function tableActions(c,add,finish){
     }
   })
   const group='At the table'
+  if(c.f.letter==='home'&&!g.seen&&s.left>=2)add('bunt','Consult Mr Bunt’s book',{hours:0,group,hint:'Once this game. See the actual reply and score for each push.'},()=>replies(c,g,s,auto))
   add('tip','Ask for a line · '+g.tips,{hours:0,group,hint:'Four pushes ahead, including yours. Extra tips for Lore 3, focus 2 and Pearly’s letter.',disabled:g.tips?'':'No whispers left'},()=>{
     g.tips--;adviser(c,s)
   })

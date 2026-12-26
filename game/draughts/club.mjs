@@ -1,6 +1,7 @@
 import {card,beaten,rivals,table,court,room,bench,stairs} from './players.mjs'
 import {diff,laws,initial,moveName} from './board.mjs'
 import {start,rules,opponent,rings} from './play.mjs'
+import {letter} from './pearly.mjs'
 
 export function clubScene(c){
   const f=c.f
@@ -13,10 +14,15 @@ export function clubScene(c){
 }
 export function clubActions(c,add){
   const f=c.f,group='The doorstep'
+  if(c.has('draughtsLatch'))add('sleep','Use the Lent bedroom',{hours:3,hint:'Recover all health.'},()=>{
+    c.heal(c.maxHp)
+    c.log('A bed as wide as a house. For the first time in Crow Court you go to sleep without counting the squares.')
+  })
   if(f.game){
     room(c,add,'sit','Resume with '+opponent(f.game).name,table,'The crate comes off.')
     return
   }
+  letter(c,add)
   for(const [key,r] of Object.entries(rivals)){
     const a=card(f,key)
     const history=a.win+a.loss+a.draw?' · '+a.win+'W '+a.draw+'D '+a.loss+'L':''

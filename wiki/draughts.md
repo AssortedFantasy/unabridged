@@ -41,6 +41,14 @@ Finish One hand, two beds to learn about the contracts. For an audience with Gid
 
 Beat two opponents in Seven against the landlord to release the contracts. Win all three for the glove. You can rent your double for 30 coin and collect 9 per day, then spend 20 to buy out. Either permanent settlement is free if chosen directly. Night school gives two extra readings in linked games and a daily class for 5 coin. Independence gives a thimble with Craft and focus.
 
+### The sliding house
+
+After One hand, two beds, lift the roof off Mina’s house. You control rows and columns alike. Every slide inserts a blank at one end and pushes the entire line. A person can only leave by their exact door. For instance, if 3 needs D↓, move 3 to the bottom right square and push D down. You can undo a slide or leave the house set. A pencilled hint points to the next move on one route. Empty the second house within 19 slides for a latchkey that opens a three-hour full rest in Crow Court.
+
+### Pearly’s letter
+
+Deliver the night post to Crow Court or solve **Four to shut**. Ask Pearly about her father, then visit the Red Cantons. Your answer is permanent. Showing the solution to Four to shut lets you see all the actual replies to your possible pushes once per solo game. Sending a problem you’ve printed doubles the letters payment at the bench.
+
 ### Lines to try
 
 - Against Pearly, let her open and play 3← 4← 2← 4← 2← 3← 2← 3←.

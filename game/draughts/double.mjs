@@ -1,6 +1,7 @@
 import {initial,legal,score,shove,moveName,diff,diagram,laws,choose} from './board.mjs'
 import {position,start,rules,rings} from './play.mjs'
 import {rivals,room,court} from './players.mjs'
+import {beginHouse,houseScene,houseActions} from './house.mjs'
 
 // All boards in a match have the same initiative. Grouped pushes therefore
 // always have the same set of legal rows, regardless of local laws.
@@ -131,6 +132,7 @@ function linked(c,add,g){
 }
 export function backScene(c){
   const f=c.f
+  if(f.playHouse)return houseScene(c)
   if(f.pair)return summary(f.pair)
   if(!f.twin)return 'At the far end of the passage your double is losing a game in your coat. You rub your eye. The double rubs the same eye and knocks the board over. “Oh good,” says the double. “I thought I was going to have to go on for ever.”'
   return visitors(f)+' is '+(f.deed==='school'?'at the board with the new class.':f.deed==='hire'?'working a shift on the landing.':f.deed==='own'?'playing left-handed in the street.':'waiting for you to move your right hand.')+
@@ -140,6 +142,7 @@ export function backScene(c){
 }
 export function backActions(c,add){
   const f=c.f
+  if(f.playHouse)return houseActions(c,add)
   if(f.pair)return linked(c,add,f.pair)
   if(!f.twin){
     add('name','Ask for a name',{hours:0,input:{label:'The name you hear',initial:'Monday',limit:22}},name=>{
@@ -150,6 +153,7 @@ export function backActions(c,add){
     })
   }else{
     const group='On the landing'
+    beginHouse(c,add)
     for(const [k,b] of Object.entries(bills)){
       if(k!=='door'&&!f.heard||k==='lock'&&!authority(c)||k==='fix'&&(won(f,k)||won(f,'lock')))continue
       add('bill'+k,b.name,{hours:2,group,cost:b.fee?{coin:b.fee}:{},hint:b.goal+' '+(won(f,k)?k==='cage'?'Pays 7 coin.':'Exhibition.':'First success pays '+b.pay+'.')+' '+b.keys.map(id=>laws[rivals[id].law][0]).join(', ')+'.'},()=>deal(c,k))

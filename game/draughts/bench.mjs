@@ -127,7 +127,7 @@ export function studyActions(c,add){
   const p=f.print
   if(p&&p.when&&c.hour>=p.when)add('mail','Open your readers’ letters',{hours:0},()=>{
     p.when=0
-    c.give('coin',p.office?10:4)
+    c.give('coin',(p.office?10:4)*(f.letter==='post'?2:1))
     c.log('A water carrier has played “'+p.title+'” out on the counter with sixteen patty pans and made a small fortune off the customers. Here is your share.'+(p.office?' There is a notice from overseas asking why the water carriers here have so much free time.':''))
   })
   press(c,add,false)
