@@ -36,3 +36,23 @@ Alternate one and two squares along a row or column. Jump over old footprints. O
 Start at C3. Go to C2, E2, D2. For the Cairn continue to B2, B3, B1, A1 and take the Cairn mantle. For the Nest continue from D2 to D4, D3, D1, E1 and take a White war heron.
 
 From D2 go to D4, D3, B3, B2, B4 to remember all four things and ask his name for the Ring of Avar. Alternatively continue to C4, E4, E5 for the Porphyry circlet. Choosing a fate ends the march permanently.
+
+### War beneath the lakes
+
+Look into the lakes after the march. Three fights use the actual footprints on your route, except the final landing. Your coronation car is three wards wide. It slides in any direction and pivots around its centre. Two moves per round, then fire. Your guns shoot together. Only surviving forts return fire.
+
+The small number after a square is incoming fire. Move away and they'll hit empty ground. A lake adds one to each shot or heal, then burns one hull. Bracing one ward absorbs three damage including heat. Silence your own guns individually for free. Bring a living ward beside a fort with one or two hull left and spend a move to accept surrender.
+
+People trapped in a breach miss the first battle. They return after you take both prison forts. Keep both valley sites safe to drain the first occupied lake once per fight. You can retreat and change fittings any time. Surrenders count only on winning attempts.
+
+The Cairn removes the lake at C3. The Nest adds a move to Odo’s sky team, the Throne stops the Crown’s first shot and Avar’s hound can collect one surrender per battle at any distance.
+
+### Winter exchange
+
+After the exact route to Avar above, fit Kite strings, Queen’s sling and Stone choir from Ovens to Mews. Leave the guns armed. Fire after each set of moves.
+
+- Prison. Go north twice. North twice again. Fire once more without moving. Accept both surrenders.
+- Rescue. North twice. North once. South twice. South once.
+- Crown. North twice. North once. Fire once without moving. Take Bron’s relief shift, east then south, use Fen’s organ and fire. Fire twice more. Accept the Crown’s surrender using the hound.
+
+Exchange the kings to earn the Two kings’ mirror. With or without the surrender you can instead crown Mira for her handbell or pave the lakes for Glass sabatons. The choice is permanent. You also earn five coins plus two per surrender.
