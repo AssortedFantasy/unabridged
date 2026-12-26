@@ -2,7 +2,7 @@
 // village/porters.mjs reads invited (a snapshot) and may answer as mile.done.KinN.
 // Both houses keep their own time. Neither writes the other's flags.
 import {lives} from './lives.mjs'
-import {name,role,states} from './basin.mjs'
+import {role} from './basin.mjs'
 const natures=[['steady','fierce'],['careful','merry'],['proud','shy'],['merry','careful'],['shy','steady']]
 const disputes=[
  ['Between the two keyholes is a narrow slot. A deed in your mother’s hand fits neatly inside it. Your sibling has been keeping a second deed in a much warmer place, inside a boot.',
@@ -69,8 +69,8 @@ const shortcuts=[
   ['Water','Borrow Mica’s diving weights','Raise a scattered room at any depth.','Mica ties a length of chain around the bottom of a washtub. “It’ll go down all right. The important bit is what you do when you get there.”'],
   ['Cook','Reserve Saff’s lunch basket','Take an extra outing with either child.','Two spoons and a note. “Don’t eat until you’ve walked at least as far as the next tree.”'],
   ['Writer','Open Etty’s spare post','Change the trade of either child by mail.','Two apprenticeship papers. The places for the trade and the name are blank.'],
-  ['Steps','Send Worrel to the wood yard','Gain 4 timber per lifetime.','The first board comes through the kitchen window before you have finished writing the order.'],
-  ['Shroud','Invite Gentle to the theatre','Hold an extra shared supper this turn.','You have to ask twice. He takes the second invitation as a very great compliment.']
+  ['Steps','Order boards on Worrel’s round','Gain 4 timber.','The first board comes through the kitchen window before you have finished writing the order.'],
+  ['Shroud','Book Gentle’s funeral singers','Hold an extra shared supper this turn.','You have to ask twice. The company takes the second invitation as a very great compliment.']
 ]
 export function friends(c,add){
   const f=c.f,m=register(c)
@@ -81,6 +81,8 @@ export function friends(c,add){
     if(k==='Cook'&&!f.lesson)why='Take an outing first'
     if(k==='Shroud'&&!f.feast)why='Share a supper first'
     if(['Writer','Shroud','Cook'].includes(k)&&f.t===20)continue
+    const migrant=m.done[k],p=c.state.flags.village.people[migrant.id]
+    const retired=migrant.id&&(!p||p.dead)
     add('guest'+k,label,{hint:hint+' Once per lifetime.',disabled:why,group:'Guests from Malt End'},()=>{
       f.visits.push(k)
       if(k==='Water')f.chain=true
@@ -88,7 +90,7 @@ export function friends(c,add){
       if(k==='Writer')f.mail=true
       if(k==='Steps')f.wood+=4
       if(k==='Shroud')f.feast=false
-      c.log(text)
+      c.log(retired?'A new hand has taken over the rounds. On the parcel you recognise the old family stamp. '+hint:text)
     })
   }
 }

@@ -10,6 +10,8 @@ Make one family decision and spend up to two ordinary projects each turn. The or
 
 On the house deck, break up driftwood for three timber or bring in wood once a turn without a project. Adjacent wards can hold a shared supper once per pair, one per turn. Shift one room to the bow or swap with a raft once per turn to make new neighbours.
 
+The yard can add two berths at three timber each. A supper, a family settlement or a recovered year can take the house to five. Settled wards leave the deck permanently. Host the suppers you want before you give out the titles.
+
 If a ward scatters, find its keepsake and then call the families home. Start with one step of dive reach. Tansy aboard and a diving bell each add two. You can always wait for shallower water.
 
 ## The children
@@ -23,7 +25,7 @@ A family decision gives two trust to one child or two timber to the household. F
 | Host | Call families back for free and earn four trust on outings. |
 | Advocate | Arrange shared titles without a partner. |
 
-At 56 write a letter and choose either heir. At four trust the heir starts with an extra project and the other child, if also at four, stays to lend their trade. At six trust the chosen heir improves the travelling key. Equip it as a charm. See its bonuses and your old letters in the family book.
+At 56 write a letter and choose either heir. At four trust the heir starts with an extra project and the other child, if also at four, stays to lend their trade. At six trust the chosen heir improves the travelling key, up to four points per skill. Equip it as a charm. See its bonuses and your old letters in the family book.
 
 ### Old age
 
@@ -56,6 +58,12 @@ At year 88 the last ward goes under. From year 104 the ground begins to reappear
 Settling the second life’s other child in the dead letter office also backs every title. So does any sibling who sends a copy home and completes the last mile in Malt End.
 
 There’s no deadline for settling. After the fifth succession at year 160 you can work without project limits. You keep your last heir’s trade and the house. The last place setting goes in your off hand.
+
+Once all six wards have titles and the last heir takes over, hold the last assembly. Name the house and give it a permanent use.
+
+* Open the kitchen for daily healing and a trade product. The preview shows what each ward supplies.
+* Send the house walking for one-hour rides to the Red Cantons, Hartwood, Orr Ferry and Malt End.
+* Found a museum to transfer one point between key inlays each day. A bare key gets its first point here.
 
 ### Five dives
 

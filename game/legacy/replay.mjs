@@ -4,6 +4,8 @@ const dip=s=>('Enter '+s+' Out').split(' ').map(t=>'legacy:deep'+t)
 const visit=(i,what)=>'map ward'+i+' '+what+i+' home'
 const span=(n,before={},answer=i=>i%2)=>Array.from({length:n},(_,i)=>L([before[i]||'','answer'+answer(i),i%4===3?'will heir0':'age'].join(' ')))
 export const tests=[
+  {name:'Screw jack before the boatyard',steps:[walk,L('startwright '+visit(1,'lift')+' '+visit(4,'lift')+' deck pair14 home answer2 age deck extend extend')],
+    check:c=>c.f.space===5&&c.f.wood===1},
   {name:'A place beside the stove',steps:[walk,L('startwright'),span(4,{0:visit(0,'lift')}),
     L('elder inviteBack home answer0 age elder seeWard0 home answer0 age elder little home answer1 age wake fires answer1 will heir0')],
     check:c=>c.f.customs.includes('fires')&&c.f.witnesses.includes(0)&&c.f.work===4&&c.f.book[0].died&&!c.f.oldTrade},
@@ -16,8 +18,16 @@ export const tests=[
     check:c=>c.has('legacyApple')&&c.done('legacy:five')&&c.f.free},
   {name:'After the flood',steps:[walk,L('startscribe'),span(20),
    [0,1,2,3,4,5].map(i=>L(visit(i,'find'))),
-   [0,1,2,3,4,5].map(i=>L(visit(i,'share')))],
-   check:c=>c.has('legacyDeed')&&c.done('legacy:common')},
+   [0,1,2,3,4,5].map(i=>L(visit(i,'share'))),L('last seat4 hearth breakfast')],
+   check:c=>c.has('legacyDeed')&&c.done('legacy:common')&&c.has('coreCrook')},
+  {name:'The house walks home',steps:[walk,L('startsound'),span(20),
+    [0,1,2,3,4,5].map(i=>L(visit(i,'find')+' '+visit(i,'away'))),
+    L('last seat3 errand ridevillageEnd'),'go:green','go:vine','go:orchard','legacy:cart4'],
+    check:c=>c.has('coreCrook')&&c.done('legacy:errand')},
+  {name:'Retool a key',steps:[walk,L('startscribe'),span(20),
+    [0,1,2,3,4,5].map(i=>L(visit(i,'find')+' '+visit(i,'own'))),
+    L('last seat3 cabinet primeKey slidesight insertheart'),'wear:legacyKey'],
+    check:c=>c.done('legacy:cabinet')&&c.trait('heart')===1},
   {name:'Rose leaves the will behind',steps:[walk,L('startwright'),span(4),L('book read0 invite home'),
     'go:orchard','go:vine','go:green','go:villageEnd',
     'start mile portKin0 portBag portAlone portKeep portwork portStand portroof portStand portfriend portStand portPlace portBed3'.split(' ').map(s=>'village:'+s),

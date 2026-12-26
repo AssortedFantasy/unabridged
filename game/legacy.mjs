@@ -10,6 +10,7 @@ import {tests} from './legacy/replay.mjs'
 import {letters,relatives} from './legacy/letters.mjs'
 import {depthScene,depthActions,openText,openActions} from './legacy/depths.mjs'
 import {elderText,elderActions,elderNav,wakeText,wake,goodbye} from './legacy/elders.mjs'
+import {assembly,finalActions} from './legacy/last.mjs'
 
 const house='legacyHouse'
 const items={
@@ -37,6 +38,7 @@ function intro(c,add){
 }
 function home(c,add){
   const f=c.f
+  if(f.t===20&&f.map.every(end))nav(c,add,'last',f.last?'Visit '+f.last.name:'Hold the last assembly','last','Read how the basin has changed and decide the future of the house.')
   if(f.t<20){
     if(!f.incident)decisions(c,add)
     else if(f.t%4===3)nav(c,add,'will','Make your will','will','Choose an heir to advance eight years.')
@@ -54,7 +56,7 @@ function home(c,add){
 function detail(c){
   const f=c.f,p=f.page
   if(p==='home'){
-    if(f.t===20)return f.head+' keeps the house. '+f.map.filter(end).length+' of 6 titles settled. The water has gone and there is no limit on projects.'
+    if(f.t===20)return f.head+' keeps the house as '+role[f.trade]+'. '+f.map.filter(end).length+' of 6 titles settled. The water has gone and there is no limit on projects.'
     return status(f)+'\n\n'+(!f.incident?question(f):f.t%4===3?'This is your last summer in charge. Make your will when ready.':'Spend projects on the basin, the house or the children. Unused projects lapse.')
   }
   if(p==='deck')return deckText(c)
@@ -62,6 +64,7 @@ function detail(c){
   if(p==='will')return heirText(f)
   if(p==='family')return childText(f)+(f.t%4===0?' Outings start at age eight.':f.lesson?' You have taken an outing this turn.':'')
   if(p==='book')return keyText(f)
+  if(p==='last')return assembly(c)
   if(p==='elder')return elderText(f)
   if(p==='wake')return wakeText(f)
   if(p==='depths')return depthScene(c)
@@ -94,6 +97,7 @@ export default {
     else if(p==='family')children(c,add)
     else if(p==='will')will(c,add)
     else if(p==='book')archive(c,add)
+    else if(p==='last')finalActions(c,add)
     else if(p==='elder')elderActions(c,add)
     else if(p==='wake')wake(c,add)
     else if(p==='depths')depthActions(c,add)

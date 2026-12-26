@@ -25,8 +25,8 @@ export function deckText(c){
 export function deck(c,add){
   const f=c.f
   friends(c,add)
-  if(f.space<4)project(c,add,'extend','Add a berth','Extend the deck to hold '+(f.space+1)+' rooms. The yard can build four.',()=>{
-    f.space++;c.log('They test the new timbers by dancing on them. Your house now takes '+f.space+' rooms.')
+  if(f.space<5&&(f.extensions||0)<2)project(c,add,'extend','Add a berth','Extend the deck to hold '+(f.space+1)+' rooms. The yard adds up to two berths.',()=>{
+    f.extensions=(f.extensions||0)+1;f.space++;c.log('They test the new timbers by dancing on them. Your house now takes '+f.space+' rooms.')
   },3)
   if(!f.bell)project(c,add,'bell','Cast a diving bell','Dive two steps deeper.',()=>{f.bell=true;c.log('It makes a perfect note when you hit it with a hammer. The note lasts longer under water.')},3)
   project(c,add,'saw','Break up driftwood','Gain 3 timber.',()=>{

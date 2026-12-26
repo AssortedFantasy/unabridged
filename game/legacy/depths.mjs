@@ -1,7 +1,7 @@
 // Four shafts x five landings. The works run on their own closed cistern.
 // A stroke is an edge, a wait, or a lift. No off-site air drain or timed penalty.
 import {held,has,nav} from './basin.mjs'
-import {lives,memory} from './lives.mjs'
+import {memory} from './lives.mjs'
 
 const chambers=[
   ['Windlass','There is a bell rope running straight down out of sight. When you pull it the answering tug comes from above.'],

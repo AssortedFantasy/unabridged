@@ -1,7 +1,7 @@
 // The retired keeper lives three further turns. No missed visit causes a toll.
 // There is room for one old person at the stove, independent of cargo berths.
 import {role,project,name,nav} from './basin.mjs'
-import {memory,lives} from './lives.mjs'
+import {memory} from './lives.mjs'
 const dates=[
   [
     'Brin has gone to live at the works. All day on the porch a pair of boots waits for somebody to take it there.',

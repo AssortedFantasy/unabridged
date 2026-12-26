@@ -1,4 +1,4 @@
-import {role,talent,held,has,nav,turn,project,page} from './basin.mjs'
+import {role,talent,held,has,nav,turn,project} from './basin.mjs'
 import {lives,kid,life,memory} from './lives.mjs'
 
 export const careers=Object.keys(role)
@@ -21,7 +21,9 @@ export function status(f){
   return f.head+', '+(32+8*(f.t%4))+' · '+role[f.trade]+(f.kin?' with '+f.ally+' ('+role[f.kin]+')':'')+' · '+[0,1].map(i=>kid(f,i)+' '+f.trust[i]).join(' · ')+'.'
 }
 export function childText(f){
-  return 'Age '+(f.t%4*8)+'. '+[0,1].map(i=>kid(f,i)+' · '+role[f.pupils[i]]+' · '+f.trust[i]+' trust. '+life(f)[i][2]).join('\n')+'\n\nThe chosen heir always keeps their trade. With 4 trust they get an extra project at succession. With 6 they add their skill to the travelling key. At 4 trust the other child stays to lend their trade too.\n\n'+talent[f.trade]+(f.kin?' '+talent[f.kin]:'')
+  const crew=[...new Set([f.trade,f.kin,f.oldTrade].filter(Boolean))]
+  const support=f.twins?'The other child will stay.':'The other child stays at '+(f.customs.includes('cups')?2:4)+' trust.'
+  return 'Children aged '+(f.t%4*8)+'\n'+[0,1].map(i=>kid(f,i)+' · '+role[f.pupils[i]]+' · '+f.trust[i]+' trust. '+life(f)[i][2]).join('\n')+'\n\nThe chosen heir keeps their trade.'+(f.t<19?' At 4 trust they start with an extra project.':'')+' At 6 they improve the travelling key. '+support+'\n\n'+crew.map(k=>role[k]+' · '+talent[k]).join('\n')
 }
 export function children(c,add){
   const f=c.f
@@ -34,7 +36,7 @@ export function children(c,add){
   if(f.lesson)return
   for(let i=0;i<2;i++)for(const k of careers){
     const n=kid(f,i),trust=has(f,'host')||c.rank('heart')>=5?4:2
-    project(c,add,'learn'+i+k,(k===f.pupils[i]?'Practise as ':'Become ')+(k==='scribe'?'an ':'a ')+role[k],'+'+trust+' trust for '+n+'. One outing per turn. '+talent[k],()=>{
+    project(c,add,'learn'+i+k,n+' · '+(k===f.pupils[i]?'practise as ':'become ')+(k==='scribe'?'an ':'a ')+role[k],'+'+trust+' trust for '+n+'. One outing per turn. '+talent[k],()=>{
       f.pupils[i]=k;f.trust[i]+=trust;f.lesson=true
       c.log(n+' comes with you. '+work[k])
     },0,'',held(f,1)||f.customs.includes('forget')?0:1,n)
@@ -85,5 +87,5 @@ export function history(f,i){
 export const keyText=f=>'Travelling key · '+(Object.entries(f.inlay).map(([k,v])=>k+' +'+v).join(', ')||'no inlay yet')+'.'
 export function archive(c,add){
   const f=c.f
-  f.book.forEach((r,i)=>nav(c,add,'read'+i,'Read '+r.head+'’s pages','r'+i))
+  f.book.forEach((r,i)=>nav(c,add,'read'+i,'Read '+r.head+'’s pages'+(!r.invited&&!r.outcome?' · open claim':''),'r'+i))
 }
