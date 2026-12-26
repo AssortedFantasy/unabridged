@@ -6,6 +6,7 @@ import {councillors,houseCount,planText} from './glacier/exodus.mjs'
 import {routes} from './glacier/timetable.mjs'
 import {ward,district,products} from './glacier/district.mjs'
 import {hornText,hornActions} from './glacier/horn.mjs'
+import {herd as cattle,herdText,herdItems} from './glacier/herd.mjs'
 
 const start=['green','market','pass','high','frost','glacierWorks'].map(k=>'go:'+k)
 const g=s=>s.split(' ').map(k=>'glacier:'+k)
@@ -24,6 +25,7 @@ export default {
   },
   items:{
     ...products,
+    ...herdItems,
     glacierHorn:{name:'Half a bronze lung',tags:'instrument brass',slot:'offhand',traits:{speech:2,sail:1},desc:'Carry to the Oatcake watch bill to call the birds and clear the weather for two watches.'},
     glacierWing:{name:'Underwing',tags:'feather wing',slot:'back',traits:{speed:3,rain:3},desc:'The country in the bird’s shadow has no word for rain.'},
     glacierDoor:{name:'Gold house door',desc:'The lock clicks shut behind you each time you take a step. A broad shield from drowned Tongue.',tags:'shield wood',slot:'offhand',traits:{guard:2,rain:2}},
@@ -32,7 +34,7 @@ export default {
   init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{},cleared:[],records:{}}),
   scene(c){
     const f=c.f
-    if(c.at==='glacierRiver')return planText(c)||hornText(c)||[f.ward==null?survey(c):'',ward(c)].filter(Boolean).join('\n\n')
+    if(c.at==='glacierRiver')return planText(c)||hornText(c)||[f.ward==null&&!f.auction&&!f.claim?survey(c):'',herdText(c),ward(c)].filter(Boolean).join('\n\n')
     if(c.at==='glacierWorks'&&!f.outcome)return 'Missing since the last thaw — one girl in a sweater, thirteen head of cattle, whereabouts '+loc(herd,f.t)+'. The pilot has their bearing.'
   },
   actions(c,add){
@@ -46,18 +48,20 @@ export default {
       return
     }
     if(c.at!=='glacierRiver')return
-    if(councillors(c,add))return
+    if(f.office&&councillors(c,add))return
+    if(cattle(c,add))return
+    if(!f.wheel&&!f.driving&&councillors(c,add))return
     if(district(c,add))return
-    if(hornActions(c,add))return
+    if(!f.wheel&&hornActions(c,add))return
     trade(c,add)
     controls(c,add)
-    add('out','Call the catapult',{group:'Shore',hint:'Return to Whistling Works. The belts stop.'+(f.driving?' The herd returns to its slab.':'')},()=>{
+    add('out','Call the catapult',{group:'Shore',hint:'Return to Whistling Works. The belts stop.'+(f.driving?' The herd returns to its slab.':f.wheel?' Return the curd.':'')},()=>{
       c.move('glacierWorks')
       c.log('A net drops. The Pother roars away below you. The boy has already got the kettle on.')
     })
   },
   after(c,a,prev){
-    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu='';c.f.office='';c.f.selected=null;c.f.ward=null}
+    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu='';c.f.office='';c.f.selected=null;c.f.ward=null;c.f.wheel=null;c.f.auction=null;c.f.claim=null}
   },
   defeat(c){c.f.driving=false;c.f.office='';c.f.selected=null;c.f.ward=null},
   journal(c){
@@ -71,6 +75,12 @@ export default {
   },
   tests:[
     {name:'Dairy',steps:dairy,check:c=>c.done('glacier:milk')&&c.f.lift},
+    {name:'Three cattle',steps:[wake,g('w w n fair bid offer0 offer7 offer7 offer8 offer0 sign')],check:c=>c.has('glacierTeam')&&c.has('glacierHeifer')},
+    {name:'Wet signatures',steps:[wake,g('ride s w n hide claim shift0 file')],check:c=>c.has('glacierTicket')},
+    {name:'Rider',steps:[dairy,g('age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck')},
+    {name:'Cheese board',steps:[wake,g('ride s w n hide claim return coast town age0 s e e ride ride cut chart aim85 coast age1 s s w e n cut coast age2 s s w e n s cut coast age3 s s w e n s n ride cut')],check:c=>c.has('glacierTruck',4)&&c.has('glacierKnife')},
+    {name:'Supper on the ice',needs:['winter'],steps:[dairy,g('age0 s e e ride ride cut out'),'go:frost','go:winterJetty','winter:light','winter:cheese'],check:c=>c.state.flags.winter.grub===14&&!c.has('glacierTruck')},
+    {name:'Blue weather',needs:['winter'],steps:[flock,g('out'),'go:frost','go:winterJetty','winter:light','winter:pagecrew','winter:sing'],check:c=>c.state.flags.winter.skyUntil===2},
     {name:'Continents',steps:flock,check:c=>c.has('glacierWing')&&c.has('glacierHorn')},
     {name:'Song for one',steps:[dairy,g('out launch bird pipe model song1 solo1 sayn unsay solo0 chorus saye fromtop abandon')],check:c=>c.f.atHorn&&!c.f.score},
     {name:'Window tongs',needs:['winter'],steps:[start.slice(0,-1),'go:winterJetty','winter:light','winter:leave','winter:pier','winter:lower','winter:coastE','winter:coastE','winter:floodE','winter:coastE','winter:floodM','winter:load34','winter:brake','winter:climbW','winter:climbW','winter:floodW','winter:land','winter:stairs','go:frost','go:glacierWorks',g('launch ee ee break24 n')],check:c=>c.f.p===24&&c.f.cleared.includes(24)},

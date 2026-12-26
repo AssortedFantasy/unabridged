@@ -112,6 +112,9 @@ export function hands(c,add){
     })
     return
   }
+  if(f.page==='hearth'&&c.state.bag.glacierTruck)add('cheese','Give the ice cheese to Bell',{group:'Stores',hours:0,cost:{glacierTruck:1},hint:'Add six servings.'},()=>{
+    f.grub+=6;c.log('Six wedges. The cut faces give off a light so soft and green that the dinner plates look like little meadows.')
+  })
   if(f.page==='crew'&&c.state.bag.glacierHorn)add('sing','Blow the bronze lung',{group,hours:0,hint:'Make this watch and the next clear. Four watches between calls.',disabled:f.skyUntil+2>f.watch?'Wait until watch '+(f.skyUntil+3):''},()=>{
     f.skyUntil=f.watch+2
     c.log('The birds strike the sky together. A blue hole widens in it. For two watches even the little stars are visible.')

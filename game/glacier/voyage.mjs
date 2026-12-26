@@ -1,10 +1,11 @@
 import {at,side,loc,home,mill,herd,mouth,route,lane,names,label,board,moves,address} from './river.mjs'
+import {mature} from './herd.mjs'
 
 export const here=f=>side(at(f.p,f.t))
 export function skis(c){
   return !c.f.driving&&(c.f.skates||!!c.state.bag.cragLace||c.trait('speed')>=2)
 }
-export const lift=c=>c.f.lift||c.done('crag:school')
+export const lift=c=>!c.f.wheel&&(c.f.lift||c.done('crag:school'))
 export const aim=c=>{
   const f=c.f
   return f.target??(!f.outcome?(!f.driving?herd:76):!f.town?mouth:null)
@@ -31,6 +32,7 @@ export function survey(c){
 export function advance(c,p,beats=1){
   const f=c.f, was=here(f)
   f.t+=beats;f.p=p
+  mature(f,was,here(f))
   if(was!==here(f)){
     if(!f.under&&here(f)==='cave'){
       f.under=true
@@ -76,7 +78,7 @@ export function controls(c,add){
   for(const [id,dir,q] of moves(f.p,f.t,skis(c),lift(c),stride(f),f.cleared)){
     add(id,dir+' · '+label(q,f.cleared),{group:dir.startsWith('South')||dir.startsWith('North')?'Cross · one beat':'Along · one beat',hint:loc(q,f.t)+' now → '+loc(q,f.t+1)+' on arrival.'},()=>advance(c,q))
   }
-  if(lane(f.p)%4){
+  if(lane(f.p)%4&&!f.wheel){
     if(!f.driving&&(c.done('glacier:choir')||c.done('glacier:call')&&names[f.p]==='Lamp')){
       const q=address(lane(f.p),17-at(f.p,f.t),f.t)
       if(label(q,f.cleared)!=='Boulder')add('fly','Call a bird across the fold',{group,hint:'One beat. Land at '+dest(q,f.t+1,f.cleared)+'.'},()=>advance(c,q))
@@ -86,7 +88,7 @@ export function controls(c,add){
     if(n>1)add('curl','Ride to '+side(at(f.p,f.t+n))+' · '+n+' beats',{group,hours:n,hint:dest(f.p,f.t+n)},()=>advance(c,f.p,n))
   }
   const path=aim(c)!=null?pilot(c):null
-  if(path?.length>=(f.projects[6]?1:2)&&!f.driving&&(f.outcome||c.done('atlas:finish')||f.town)){
+  if(path?.length>=(f.projects[6]?1:2)&&!f.driving&&!f.wheel&&(f.outcome||c.done('atlas:finish')||f.town)){
     add('coast','Follow the pilot · '+path.length+' beats',{group,hours:f.projects[6]?Math.ceil(path.length/2):path.length,hint:dest(aim(c),f.t+path.length)+' via '+path.map(m=>m[1].toLowerCase()).join(', ')+'.'},()=>advance(c,aim(c),path.length))
   }
 }
@@ -151,7 +153,7 @@ export function trade(c,add){
     if(p===mouth)end('milk','Turn them loose in the city','A woman with cherry-red hands brings out the milking stool she brought as a girl from the surface. The whole street smells of warm hay.',6,'Gave the city a dairy')
     if(p===55)end('hide','Give Mere the lead','Mere slips a finger through the lace and walks the herd up a ramp. At the top a gang of boys is waiting to paint them brown. “She did promise,” Coe says. “For the insurance.”',25,'Made a herd disappear')
   }
-  if(p===mouth&&!f.town)add('town','Visit the street under the flood',{hint:'Meet the families of Tongue. Opens a permanent lift between the middles of both walls and their caves.'},()=>{
+  if(p===mouth&&!f.town&&f.outcome)add('town','Visit the street under the flood',{hint:'Meet the families of Tongue. Opens a permanent lift between the middles of both walls and their caves.'},()=>{
     f.town=true;f.lift=true;f.target=null;f.face='';c.mark('town','Walked the drowned street')
     c.log('The woman with the gold mask reaches down through a window and undoes an iron catch. You hang by your knees and look in. Water up to the cornice. Children’s books bob against the plaster.\n\n“Come tonight. Bring the ice pilot.” She gives you the key to the wall buckets. You can now drop between sky and cave at column five of either wall.')
   })

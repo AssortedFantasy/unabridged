@@ -16,6 +16,14 @@ Going over the end turns a slab under the river at the same column. Go over on t
 
 The pilot suggests the next step of a shortest route. **Set the pilot** to choose a different destination and optionally specify a face for a moving target. **Read both faces** lists landmarks by column now and one beat ahead. Calling the catapult takes you back to the works. You'll rejoin at Whistle and any unsettled cattle return to their slab.
 
+## After the drive
+
+Stay where you deliver the cattle to follow up on the sale, the insurance claim or the first batch of cheese. You can also come back later.
+
+- At the fair, practise spending Coe’s 22 tickets on five lots. Read the other buyers before bidding. Only the winner pays, and the other buyers win ties. Try again as often as you like before signing.
+- At the Butcher, adjust the counts in the declaration. Move a beast from the next line on the list to the selected line. The last line borrows from the first. You can also pay back the proceeds.
+- At Tongue, take a wheel of cheese onto the river. Every recipe starts at the same point of the tide. Each beat counts the face you land on and any change of face since the last beat. Use ordinary steps or ride one beat. Lifts, flights, pilot trips and long rides are unavailable with a wheel. Cut it anywhere when all three counts match. Return spoiled curds for another try.
+
 ## House boats
 
 Visit the flooded street at Tongue, then draw up a sailing order there. Nine houses need to cross to the south wall. Pick a family, landing, launch beat and passage. Read each passage from left to right as Cloud, Horse, Birch and landing. The number after @ is when the house slides onto that slab or dock. The clerk checks the family's needs and hides conflicting passages. Launching sets their **permanent address** and pays two coin per house.
@@ -61,6 +69,14 @@ Starting with bare feet, go north twice, ride one beat, go north and put your ha
 - Continue north and west two from the butcher for Tongue. The dairy pays 6 coin.
 
 After settling the cattle you can follow the pilot in one action on routes of two or more beats. Visit the street in Tongue to open the bucket lifts on both banks at column 5.
+
+### Coe’s bargains
+
+At the auction, pass on Old Dung, bid seven each on Hettie and Roe, eight on Bonnet and pass on King. Sign for both the Matched grey span and Nettle’s nurse.
+
+Move one animal to Walked through the cut and stamp the false declaration for Mere’s blue ticket. Paying back the 25 coin instead clears Coe and opens cheese riding at Tongue.
+
+For cheese, use N, E, S, W for the compass and Q for riding a beat. Cut Spring butter after SEEQQ, Brass eye after SSWEN, The high blue after SSWENS and Twice round after SSWENSNQ. Earn five coin for each first success and the Rind saw for all four. Each wheel, including repeats, feeds six on [the Oatcake](winter.md) under Stove & stores.
 
 ### One tide
 

@@ -54,6 +54,7 @@ The map forecasts all four winds after every change. Try seeds for free. Commit 
 Coal, copper and steel from [the Stone Register](stone.md) supply the stove and workshop. Its field book opens surveys under the stumps in the Still Forest, on polar time. Returning climbers from [Mount Tod](crag.md) spend less warmth around Split Tooth. Completing its survey decodes the star dial. A station seal gets you daily bread and oil at the stairs. A running packet connects the stairs and Shingle Bay. Sell black honey at Cloth Market and present the red kitchen receipt in Lorn.
 
 Carry half a bronze lung from [Ice at Both Ends](glacier.md) to the Watch bill. Blow it to make this watch and the next clear, once per four watches.
+Under Stove & stores, a truck of ice cheese from the same adventure makes six servings.
 
 ## Spoilers
 
