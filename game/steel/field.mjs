@@ -6,6 +6,7 @@ import {fighter,can,resolve,cost,phase} from './beat.mjs'
 import {distance,plan,tell,clamp} from './mind.mjs'
 import {calls,utter,remembered,memory} from './origins.mjs'
 import {result,support,vowHint} from './saga.mjs'
+import {forecast,options,patientScene,outcome as patientOutcome} from './stretcher.mjs'
 
 const titles={dry:'road',thorn:'briars',wall:'cover',mud:'mud',pool:'water',fire:'fire',ward:'rune',frost:'ice'}
 function map(b){
@@ -29,6 +30,7 @@ export function make(c,o){
   if(b.aid==='salt'){b.foe.pin=3;b.ground[b.them]='pool'}
   if(b.aid==='lamp'){b.foe.burn=3;b.spark=p.soul}
   if(remembered(f,'court')) b.foe.mute=1
+  if(f.cart.ride&&!o.rescue)b.house=f.cart.base
   b.intent=plan(b)
   return b
 }
@@ -58,7 +60,7 @@ export function scene(c){
   const p=fighter(c),foe=beasts[b.id]
   if(b.result==='win'){
     if(b.id==='road') return 'The teeth are coming together. Between them hangs a cord thicker than a man’s thigh. Far down its length you can see the white faces of the swallowed. The road knows it is beaten. It waits for you to name its master.'
-    return foe.name+' · '+(b.nerve<=0&&b.hp?'surrendered':'down')+'. '+(memory(f,b)?.extra||'Choose what becomes of the defeated.')+' '+(f.oath?'Vow · '+f.oath+'.':'')
+    return foe.name+' · '+(b.nerve<=0&&b.hp?'surrendered':'down')+'. '+(memory(f,b)?.extra||'Choose what becomes of the defeated.')+' '+(f.oath?'Vow · '+f.oath+'.':'')+patientScene(b)
   }
   const part=b.parts[b.target]
   let line=foe.name+' · life '+b.hp+'/'+b.max+' · nerve '+b.nerve+' · armour '+armour(b)+' · '+(part?part.name+' '+part.hp:'body')+
@@ -72,7 +74,7 @@ export function scene(c){
   else if(b.tab==='help') line+='\n\nYou act first. Hints show the projected result. Foil a blow by leaving its reach or breaking the right part. Every beat restores one breath. Reducing nerve to zero takes a prisoner.\n\nCover weakens shots. Water conducts lightning. Mud slows movement. Briars cut, runes feed spark. Driving a foe against a boundary deals three extra harm. Resting leaves the fight.'
   else if(b.tab==='gear') line+='\n\n'+detail(p.weapon)+'. Wear another weapon in Character to make it available. Spells ready · '+(f.book.map(k=>spells[k].name).join(', ')||'none')+'.'
   else if(b.tab==='bag') line+='\n\nMedicines, rope, salt, oil, stones and venoms from other trades can help here. You spend the ingredient shown.'
-  return line
+  return line+patientScene(b)
 }
 function tab(b,c,key){
   b.tab=key
@@ -139,13 +141,14 @@ function play(c,b,r,mode,m,key){
 function option(c,add,b,p,key,m,mode,group,fee={}){
   const disabled=can(b,p,m,mode,key)
   const r=disabled?null:resolve(b,p,key,m,mode)
+  if(r&&(b.rescue||b.house))forecast(b,r,key)
   const ability=m.cost?' −'+m.cost:''
   const need=cost(p,m,mode)
   const outcome=r?' Enemy '+r.hp+' life, '+r.nerve+' nerve. You '+r.left+' HP, range '+distance(r)+'.'+(r.result==='down'?' Fatal.':r.result==='win'?' Victory.':r.result==='draw'?' Draw.':''):''
   const reach=(m.power?' Range '+m.min+(m.min===m.max?'':'–'+m.max)+'.':'')+
     (r?.notes.some(n=>n.startsWith('They read'))?' Repeated blow. Half base force.':'')+
     (r?.feint?' Read by foe. No guard or counter from this move.':'')
-  add('act'+key,m.name+ability+(need?' · '+need+' spark':''),{hours:0,group,hint:m.text+reach+outcome,cost:fee,disabled},()=>play(c,b,r,mode,m,key))
+  add('act'+key,m.name+ability+(need?' · '+need+' spark':''),{hours:0,group,hint:m.text+reach+outcome+(r?patientOutcome(r):''),cost:fee,disabled},()=>play(c,b,r,mode,m,key))
 }
 function bag(c,add,b,p){
   if(b.free) option(c,add,b,p,'herbFree',{...supplies.remedy[0],name:'Field dressing'},'bag','Harvest')
@@ -163,6 +166,7 @@ export function actions(c,add){
   if(!b.tab){
     for(const i of techniques(c.f,p.k)) option(c,add,b,p,p.k+i,schools[p.k].moves[i],'weapon',schools[p.k].name)
     for(const [k,m] of Object.entries(common)) option(c,add,b,p,k,m,'common','Footwork')
+    if(b.rescue||b.house)options(c,add,b,p,option,leave)
     if(!b.called&&calls[b.calling]) option(c,add,b,p,'vocation',calls[b.calling],'call','Calling · once')
     for(const [k,label] of [['anatomy','Target a part'],['gear','Spells and weapons'],['bag','Use supplies'],['help','Read the ground']]) add(k,label,{group:'Options',hours:0},()=>tab(b,c,k))
   }else{

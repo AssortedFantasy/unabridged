@@ -34,6 +34,8 @@ The fitting bench can tow a bath back to A4, facing east with fresh water and 5 
 
 Bring Rime from the drowned cut at [Stoke](fire.md) to line a parcel chest. Beehive coke from [the Twelve Yards](exchange.md) fills the gauge instantly at the fitting bench. You can bake with travelling starter at any pool or the cistern.
 
+After a stretcher call at [the Road Ward](steel.md), fit the lifting jack to step left without turning for 2 pressure (X). Hobb’s brake wheel gives regulated rolls a limit of 6. Watch for an automatic heap that still goes over 6. A chimney harness adds a right step for 2 (Y). Fit each bath separately. You keep all the gear.
+
 ## Spoilers
 
 - Start with **F3P** from A4. Take the tongue of mother at Bread Street, back up three times, heap twice and raise the dough.

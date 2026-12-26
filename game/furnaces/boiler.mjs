@@ -2,7 +2,7 @@ import {dirs,ground,income,offset,tile,well,taps,sites,terrain} from './burn.mjs
 
 export const actions={
   F:['Step forward',3],B:['Back one square',3],L:['Face left',1],R:['Face right',1],
-  P:['Pump',3],H:['Heap the grate',-2],V:['Bleed pressure',6],
+  X:['Crab left',2],Y:['Crab right',2],P:['Pump',3],H:['Heap the grate',-2],V:['Bleed pressure',6],
   J:['Vault two squares',6],I:['Bank the fire',0],S:['Sound the bass horn',4]
 }
 export function wagon(name,pos,d){
@@ -29,8 +29,9 @@ export function plan(f,v,ch){
   const a={ch,pos:v.pos,d:v.d,p:v.p,w:v.w,why:'',detail:'',burst:false}
   if(v.broken&&ch!=='I')a.why='Repair the cracked bath first.'
   if(ch==='I'||a.why)return a
-  if('FBJ'.includes(ch)){
-    const to=offset(v.pos,v.d,ch==='J'?2:ch==='B'?-1:1)
+  if(ch==='X'&&!v.jack||ch==='Y'&&!v.harness){a.why='Install the Road Ward gear at the fitting bench.';return a}
+  if('FBJXY'.includes(ch)){
+    const to=offset(v.pos,ch==='X'?(v.d+3)%4:ch==='Y'?(v.d+1)%4:v.d,ch==='J'?2:ch==='B'?-1:1)
     if(!to||tile(f,to)==='#')a.why='Landing on '+(to?'a rift at '+to:'the edge')+'. Turn or vault.'
     else {a.pos=to;a.detail=to+' '+terrain(f,to)}
   }
@@ -65,7 +66,7 @@ export function fromTape(f,v){
   if(!v.play||!v.tape||v.pc>=v.tape.length||v.broken)return plan(f,v,'I')
   const next=plan(f,v,v.tape[v.pc])
   // An inserted valve or stoke does not advance the read head.
-  if(v.auto&&next.burst)return {...plan(f,v,'V'),hold:true}
+  if(v.auto&&(next.burst||v.trim&&next.p>6&&!next.why&&next.ch!=='I'&&next.ch!=='V'))return {...plan(f,v,'V'),hold:true}
   if(v.auto&&next.p<0&&!next.why.startsWith('Dry')){
     const h=plan(f,v,'H')
     if(!h.burst)return {...h,hold:true}

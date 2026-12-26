@@ -3,6 +3,8 @@
 // original slot and traits wherever these exist.
 import {schools,kinds,spells,lessons,requirements,kits} from './arms.mjs'
 const traditions={
+  furnacesBell:['hammer','tool','well'],furnacesPlane:['axe','tool','root'],
+  steelJack:['hammer','tool','iron'],steelCrank:['shield','offhand','iron'],
   // School, slot, individual battle property. The latter never grants a
   // global stat. Any gear with a recognised weapon tag also works.
   knife:['knife','hand'],coreRod:['staff','tool','well'],

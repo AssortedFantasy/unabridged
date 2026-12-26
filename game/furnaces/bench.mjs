@@ -36,6 +36,15 @@ export function bench(c,add,v){
       c.log(name+' on '+v.name+'. '+hint)
     })
   }
+  if(c.state.bag.steelJack&&!v.jack)add('jack','Fit the lifting jack',{group:'Road Ward',hint:'Unlock X. Step directly left for 2 pressure. Keep the jack.'},()=>{
+    v.jack=true;c.log('Adle’s iron claw fits the empty socket exactly. It can lift the whole bath sideways. X on a roll steps left without turning.')
+  })
+  if(c.state.bag.steelRoof&&!v.harness)add('harness','Rig a chimney harness',{group:'Road Ward',hint:'Unlock Y. Step directly right for 2 pressure. Keep the harness.'},()=>{
+    v.harness=true;c.log('You run a line through each of the seven knees. Y on a roll steps right without turning.')
+  })
+  if(c.state.bag.steelCrank||v.brake)add('brake',v.trim?'Unhook the brake wheel':'Set Hobb’s brake at 6',{hours:0,group:'Road Ward',hint:'On a regulated roll bleed before a stroke would finish above 6. An inserted stoke can still melt ice. Keep the wheel.'},()=>{
+    v.brake=true;v.trim=!v.trim;c.log('The small red marker goes to '+(v.trim?'6.':'the very end of the dial.'))
+  })
   if(!v.lined&&c.state.bag.fireRime)add('line','Line the parcel chest with Rime',{group,cost:{fireRime:1},hint:'This bath keeps summer frozen above 6 pressure. A burst will still thaw it.'},()=>{
     v.lined=true;c.log('The sheet of ore holds a white print of your hand even after you take it away.')
   })

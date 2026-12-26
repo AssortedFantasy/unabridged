@@ -78,7 +78,29 @@ Your [past and calling](path.md) matter. Your current calling gives one special 
 
 A grapnel, ferrypole, windmill tool or old tooth may work as a weapon. Try the trophies from [the Six Boards](lists.md), a personal sabre from [Stoke](fire.md), the marshal’s baton from [the king's muster](host.md) or gear from [the deep](below.md). The grip description identifies any special property. Earlier deeds can draw enemies to the very places you changed.
 
+## The yellow cart
+
+After taking a badge, choose **Take a stretcher** at the Road Ward. Pick a call, close road orders and travel to the named place. Use **Look for trouble → Answer the stretcher call**. The call waits until you return, swap it or bring everyone out. Hiding road fights also hides these calls outside the Ward.
+
+Count paces from the left starting at 1. Hook patients towards you from up to four paces away. Strap one in when they’re within a pace, then fall back or run with the stretcher to **pace 1**. The far edge is never safe. Mud and pins can stop a retreat. Use a quilt before a dangerous beat. Loose patients lose strength every beat. Trampling, big hits to a carrier, fire and local hazards can cost more. Check the forecast on each action.
+
+- Once everyone is safe, take the stretcher out or stay to finish the fight. Leaving early is a withdrawal for battle vows and gives no victory or spoil.
+- Winning while carrying the last patient still answers the call. Payment is 3 coins plus 4 for each person already at safety. Win with anyone still loose, lose someone to the relief crew, fall or withdraw early and you can try again.
+- Return to the Ward to sit with the people you carried. Select a partner under Stretcher crew. Your choice lasts until you change it.
+- Visit [the baths of Little Rain](furnaces.md) in Kettle Country with the lifting jack. Hobb’s brake wheel works there too. A full delivery round or ringing both bells gives a pressure wash on future calls. A boiler pearl protects against boiler blasts. A Red Berth sling fits two patients at once. The twin bell and keel plane also work as a hammer and an axe.
+
 ## Spoilers
+
+### A house for the wounded
+
+Rescue Adle on Brackenford Green. Try Hook, then Strap in. The mastiff can knock you to the exit. Choose Take the stretcher out as soon as Adle is safe. She volunteers to bring a longer hook on future calls.
+
+- At Orr Ferry, bring Ivo out first and haul Ada back against the tide. The sisters supply a double yoke. At Lorn, the judge’s speaking mouth can be broken before he seals the declaration. Tallow supplies extra strength.
+- Near Saint Orra’s Keep, advance, lift the stone and strap Nettle in. Cover if pinned. Her quilt protects against heavy blows and trampling. In Kettle Country, break the boiler to stop the blasts or pull Hobb out quickly. His runner boards give a longer rescue dash and protect patients from fire.
+- After all five calls, the Cloth Market opens. Strap the page in before Sarra. Listen to the six accounts at the Ward. **Hold Sarra’s hearing** gives a dressing during ordinary fights. **Give Sarra another set of wheels** gives a guarded retreat instead. This choice is permanent. Both let you bring two partners on calls. You can leave ordinary battle support at home.
+- For an extra call, burst and salvage a boiler or raise the Tin Sister at Little Rain. Take **Catchers on the roof** at the Ward. The catchers bring a second wash and give a chimney harness for the baths. They are optional for the house.
+
+
 
 ### A fight that follows you
 

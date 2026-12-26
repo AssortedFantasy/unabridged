@@ -47,7 +47,7 @@ function scene(c){
 function controls(c,add,v){
   const f=c.f
   for(const [ch,[name,cost]] of Object.entries(actions)){
-    if(ch==='S'&&!f.chorus)continue
+    if(ch==='S'&&!f.chorus||ch==='X'&&!v.jack||ch==='Y'&&!v.harness)continue
     if(ch==='I'&&f.crew.length===1)continue
     const {plans,stop}=course(f,ch),a=plans[f.helm]
     const b=plans[1-f.helm],other=b&&b.ch!=='I'?' · '+f.crew[1-f.helm].name+' '+b.ch+(b.burst?' BURST':''):''
@@ -89,7 +89,7 @@ function choices(c,add){
   })
 }
 export default {
-  id:'furnaces',title:'The baths of Little Rain',
+  id:'furnaces',needs:['steel'],title:'The baths of Little Rain',
   guide:{at:'red',text:'Steer a seven-legged bathhouse over the Burn. Punch rolls to deliver water while you sleep.'},
   places:{[home]:{name:'The baths of Little Rain',links:['red'],desc:'Above the bathers’ heads a blue and white tiled ceiling moves back and forth. Through the open window the red plain rolls away to a ring of cliffs.'}},
   items,init,scene,actions:choices,tests,

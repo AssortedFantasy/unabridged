@@ -4,7 +4,10 @@ const twins=[start,play('rolls !F3PRF3RFP run12 bench twin drive B')]
 const chorus=[twins,play('switch rolls !F3LFJ run12 !P switch drive P')]
 const school=[chorus,play('street lead2 heat letglass lead2 lead2 lead3 lead3 lead3 letelm lead0 cool cool letsheets')]
 const parcel=[start,play('rolls !F3PLFRFLFRFP run32 drive parcel')]
+const response='go:green go:steelPost steel:join steel:cart steel:casepin steel:close go:green steel:look steel:carry steel:actline0 steel:actstrap0 steel:extract go:steelPost rest steel:cart steel:storypin steel:close'.split(' ')
+const roof=[response,start,play('F F H H bridgeC3 bench jack drive X @red @fell @woods @green @steelPost -rest -steel:cart -steel:caserain -steel:close @green @woods @fell @red @furnacesRain -steel:look -steel:carry -steel:actstrap0 -steel:actaway -steel:actline1 -steel:actline1 -steel:actstrap1 -steel:extract')]
 export default [
+  {name:'The catchers go back to the roof',steps:[roof,play('bench harness drive Y')],check:c=>c.done('steel:porterrain')&&c.f.crew[0].pos==='C4'&&c.has('steelRoof')},
   {name:'Three doors and a load of iron',steps:[school,play('lead1 load lead0 lead3 lead0 ship')],check:c=>c.has('furnacesRein')&&c.has('iron')&&c.has('salt')},
   {name:'A frozen summer',steps:[parcel,play('rolls !BV2RFRFLF4RFP run32')],check:c=>c.has('furnacesScale')},
   {name:'The cricket in the ice',steps:[parcel,play('rolls !BRFRFLF4RFP run32')],check:c=>c.has('furnacesCricket')},

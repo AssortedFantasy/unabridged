@@ -76,13 +76,13 @@ function proof(c){
   c.log('Paper trial · square, facing, pressure/water\n'+rows.map((r,i)=>(i+1)+'   '+r).join('\n')+'\n'+(stop||'Trial ends at 32 strokes.'))
 }
 export function head(v){
-  return !v.tape?'blank':(active(v)?'running':v.pc===v.tape.length?'finished':'parked')+' '+v.pc+'/'+v.tape.length+' · '+(v.loop?'loop':'once')+' · '+(v.auto?'regulated':'raw')
+  return !v.tape?'blank':(active(v)?'running':v.pc===v.tape.length?'finished':'parked')+' '+v.pc+'/'+v.tape.length+' · '+(v.loop?'loop':'once')+' · '+(v.auto?(v.trim?'regulated to 6':'regulated'):'raw')
 }
 export function tapeScene(f,v){
   const a=v.tape.slice(0,v.pc),b=v.tape.slice(v.pc)
   return f.crew.map(w=>plate(w)+' · '+head(w)).join('\n')+
     '\n'+v.name+' · '+a+' ▸ '+b+'\n'+(v.copy?'Recording':'Last recording')+' · '+(v.record||'—')+
-    '\n\nF forward · B back · J vault · L left · R right · P pump · H heap · V bleed · I idle · S horn. A number repeats the preceding letter. Up to 96 strokes.\nA regulator inserts H or V before a shortfall or burst. The asterisk in the record marks an insertion. Hand steering overrides your roll for one stroke. The other bath keeps reading.'
+    '\n\nF forward · B back · J vault · L left · R right · P pump · H heap · V bleed · I idle · S horn. X/Y crab left/right with Road Ward gear. A number repeats the preceding letter. Up to 96 strokes.\nA regulator inserts H or V before a shortfall or burst. The asterisk in the record marks an insertion. Hand steering overrides your roll for one stroke. The other bath keeps reading.'
 }
 function expand(text){
   let s=''
@@ -104,7 +104,7 @@ export function rolls(c,add,v){
   const f=c.f,group='Punch rolls',on=f.crew.some(active)
   add('write','Punch a new roll',{hours:0,group,input:{label:'Strokes for '+v.name,initial:v.tape||'F3P',limit:120},hint:'Mount and start it at the first letter. F3P from A4 serves Bread Street.'},answer=>{
     const s=expand(answer)
-    if(!s){c.log('The punch sticks. Use F B J L R P H V I S and repeats like F3. Keep to 1–96 strokes. Your old roll is unchanged.');return}
+    if(!s){c.log('The punch sticks. Use F B J L R P H V I S X Y and repeats like F3. Keep to 1–96 strokes. Your old roll is unchanged.');return}
     mount(c,v,s)
   })
   add('record',v.copy?'End the recording':'Record hand strokes',{hours:0,group,hint:v.copy?'Keep what you have.':'Clear the old recording. Keep the last 96 strokes.'},()=>{
