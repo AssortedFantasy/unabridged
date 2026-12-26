@@ -1,5 +1,7 @@
 // crownHall off orchard. crown:years, :succession, :winter (Hunt over),
 // :laws (crownSeal), :horns (crownHorn), :works (crownShip).
+// :war (three embassies), :dawn (crownFang victory), :little or :ransom,
+// :union (new heir), :morning (peace), :vows (all promises fulfilled).
 // Fief clocks advance exclusively on crown:pass. No passive time pressure.
 // Add playable local material to lands or a private module beside it.
 import {seat,places,idName,powers,ruler,summary,sub,tab,quiet,grant} from './crown/common.mjs'
@@ -8,6 +10,7 @@ import {calendar,planScene,districts,warning} from './crown/years.mjs'
 import {provincePlaces,fiefScene,local,treasuryActions} from './crown/lands.mjs'
 import {tree,treestate,towerRewards,treeActions,treeScene,passage} from './crown/tree.mjs'
 import {constitution,statute,canvass,regent} from './crown/law.mjs'
+import {warInit,warItems,warDoor,embassy,embassyText} from './crown/war.mjs'
 import {tests} from './crown/replays.mjs'
 
 const begin=()=>({
@@ -26,6 +29,8 @@ function council(c,add){
   if(f.page==='house')return family(c,add)
   if(f.page==='vault')return vault(c,add)
   if(f.page==='trade')return treasuryActions(c,add)
+  if(f.page==='wars')return embassy(c,add)
+  warDoor(c,add)
   passage(c,add)
   statute(c,add)
   tab(c,add,'time','Divide twelve years','Choose two spans, then preview the result. Advances the council and restores orders.')
@@ -44,12 +49,12 @@ export default {
     ...provincePlaces
   },
   items:{
-    ...towerRewards,
+    ...warItems,...towerRewards,
     crownSeal:{name:'Seal of the four fiefs',desc:'The marks of a farmer, a giant, a whale and a star.',tags:'silver jewel',slot:'charm',traits:{speech:2,heart:1},value:30},
     crownHorn:{name:'Horn of the White Hunt',desc:'The horn hangs light. The echo weighs as much as a horse.',slot:'offhand',tags:'bone',traits:{speed:2,guard:1},value:25},
     crownShip:{name:'Pocket starship',desc:'Let down the little sail and a breath of the high air follows you.',slot:'tool',traits:{sail:3,sight:2},tags:'tool wood',value:40}
   },
-  init:()=>({...constitution(),started:false,burials:[],...treestate()}),
+  init:()=>({war:warInit(),...constitution(),started:false,burials:[],...treestate()}),
   scene(c){
     if(c.at===tree)return treeScene(c)
     const f=c.f,i=places.indexOf(c.at)
@@ -57,6 +62,7 @@ export default {
     if(!f.started)return i<0?'“My mother is nineteen,” says Queen Iva. “I am forty-six. I have children older than she is. We have not done well at sharing the years.” She looks at you over the rim of the cup. “Would you like to try?”':'Turn back to the Hall of Boughs to take up the silver cup.'
     if(i>=0)return fiefScene(f,i)
     const head=sovereign(f)+'\n'+summary(f)
+    if(f.page==='wars')return head+'\n\n'+embassyText(f)
     if(f.page==='house')return head+'\n\n'+familyScene(f)
     if(f.page==='vault')return 'The tombs open under the chair of state. A mason is still at work on the eyes.'
     if(f.page==='trade')return head+'\nStores hold 40 each. Imports take no order.'
@@ -79,7 +85,7 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.started)return 'Hall of Boughs in the Yearwood · '+idName(f,f.king)+' rules. '+(f.turn<8?'Council '+(f.turn+1)+'/8. Divide twelve years at the high table.':f.wins+' fields held. '+(f.ending||'Speak to Oren about the white wicket.'))
+    if(f.started)return 'Hall of Boughs in the Yearwood · '+idName(f,f.king)+' rules. '+(f.turn<8?'Council '+(f.turn+1)+'/8. Divide twelve years at the high table.':f.war.stage===2?'Divide the years to fight for the sun.':f.war.stage===3?'Settle the three embassies.':f.wins+' fields held. '+(f.ending||'Speak to Oren about the white wicket.'))
   },
   tests
 }

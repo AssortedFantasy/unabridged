@@ -37,7 +37,23 @@ Choose a pair of climbers. Each normal step makes one six years older and the ot
 
 Both climbers must reach the top. Stand together on the indicated rungs along the way to bring back a memory. You can revisit for a missed memory.
 
+### The three embassies
+
+After eight councils you can also take on a five-council war. It waits for you to blow the horn. Give the royal family time to make friends and prepare stores first. The three rulers each seek a sworn adult. A sword oath can teach a second gift immediately. A marriage may bring a new heir after the war. Marriages are offered to adults under sixty and within 24 years of the visitor.
+
+Each council, a foreign ruler ages by however many years their partner **didn’t** receive. Both die at seventy. You can move the family between councils to change their orders. Giving two partners the same home means they always act together.
+
+| Years to the royal at home | Foreign years | Order |
+| --- | --- | --- |
+| 0 | 12 | Ride and deal 5 damage |
+| 6 | 6 | Stand, deal 2 and block 4 |
+| 12 | 0 | Add 2 permanent wall and repair the other keeps by 2 |
+
+Houses without a living pair block 2 each day. Sending aid from the embassies adds 3 cover for the coming battle. The enemy has 34 health. It strikes only if still alive after repairs and attacks. A keep at zero leaves the fight. Check the forecast before committing your spans.
+
 ## Connections
+
+If you taught the little houses to walk at [Button Hill](hall.md), you can teach Pell their steps at the embassies. Once during the war his house can dodge an entire attack.
 
 Read **Of a girl older than her mother** under Ways of reckoning a year in the [West Bank archive](archive.md) to tie the ropes to Fia and Iva as they were in the book.
 
@@ -70,3 +86,24 @@ Tie Oren on the first rope and Epp on the second. Use these steps in order. Each
 | Music of Vesper | R R L L R L L R |
 
 After two cities, choose permanently between free royal travel and an extra order every council. With all four memories return Fia’s lost week. This works even after her death.
+
+### Bringing back the sun
+
+For one route through all three promises, leave everyone in their original fiefs and let the eldest inherit. In the first two councils swear friendship with Kit, Olve and Fia. Pay for cavalry as needed and keep your stores for later. Deal years in the pairs below twice, in order.
+
+1. Greengold and the Spurs.
+2. The Spurs and Merrowick.
+3. Merrowick and Vesper.
+4. Vesper and Greengold.
+
+Marry Kit to Una. Bind Olve to Pell and Fia to Bela by sword oaths. Blow the horn. Use these orders.
+
+| Day | Send aid to | Give years to |
+| --- | --- | --- |
+| 1 | Long Valley | Greengold and the Spurs |
+| 2 | Walking House | Greengold and Vesper |
+| 3 | Sun Fleet | Greengold and Vesper |
+| 4 | Walking House and Sun Fleet | Vesper twice |
+| 5 | Nobody | Vesper twice |
+
+Win in battle for the Tooth of the sun eater. Defeat still allows a ransom or a new sun. Fallen houses require resettlement before closing their embassies. At peace, choose between gifts for fulfilled promises and any eligible children. You need room in the royal family and both spouses alive for an heir.

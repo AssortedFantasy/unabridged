@@ -1,4 +1,5 @@
-import {lands,goods,adult,living,kinAt,ruler,reign,describe,addGoods,spend,status,free,summary,quiet,sub,back,grant,treasury} from './common.mjs'
+import {fight,watch,campaign,warPreview} from './war.mjs'
+import {lands,goods,gifts,idName,person,adult,living,kinAt,ruler,reign,describe,addGoods,spend,status,free,summary,quiet,sub,back,grant,treasury} from './common.mjs'
 import {skills,years,succession} from './house.mjs'
 
 const hunt=[
@@ -46,6 +47,7 @@ export function guard(f,i){
 }
 export function warning(f){
   const h=hunt[f.turn]
+  if(f.war.stage===2)return campaign(f)
   return !h?'The white riders are gone. The years are yours to give.':
     f.turn===0?'First council · no battle. Thereafter the Hunt strikes the free fief with fewest years after tribute.':
     'Council '+(f.turn+1)+'/8 · '+h[0]+' '+h[1]+'. They strike the youngest free fief after tribute. Ties start at '+lands[f.turn%4]+' and go down the roll.'
@@ -94,25 +96,42 @@ export function forecast(src){
     succession(f,report)
   }
   // Keep initial characters, living kin, twelve tombs, and their direct relatives.
-  const keep=new Set([1,2,3,4,5,6,f.ghost,...f.burials,...living(f).map(p=>p.id)])
+  const keep=new Set([1,2,3,4,5,6,...f.war.houses.map(h=>h.id),f.ghost,...f.burials,...living(f).map(p=>p.id)])
   for(const p of f.kin.filter(q=>keep.has(q.id))){keep.add(p.parent);keep.add(p.ward)}
   f.kin=f.kin.filter(q=>keep.has(q.id))
   const event=hunt[f.turn],story=event?.[2]||''
-  const battle=event?attack(f,notes):''
+  const battle=event&&f.plan.length===2?attack(f,notes):''
+  if(f.plan.length===2)fight(f,src,report)
   f.turn++;f.retired=false;f.imported=false
   f.orders=2+Number(f.elected)+Number(reign(f,2))+Number(f.ending==='The children have the ladder.')
   quiet(f)
   return {f,battle,story,notes,report}
 }
 export function planScene(f){
-  if(f.plan.length<2)return (f.plan.length?'Six years to '+lands[f.plan[0]]+'. Pick the second span.':'Give two spans of six years. The same fief may have both. Everyone elsewhere stands still.')+'\n\n'+districts(f)
+  if(f.plan.length<2)return (f.plan.length?'Six years to '+lands[f.plan[0]]+'. Pick the second span.':'Give two spans of six years. The same fief may have both. Everyone elsewhere stands still.')+'\n\n'+districts(f.plan.length?forecast(f).f:f)
   const p=forecast(f)
-  return [p.notes.slice(0,2).join(' / '),p.battle,'After the council · '+treasury(p.f),...p.report].filter(Boolean).join('\n\n')
+  const next=p.f,changes=[]
+  for(const q of living(f)){
+    const future=person(next,q.id)
+    if(future.age>=70)changes.push(q.name+' dies at 70')
+    else if(future.age!==q.age){
+      const adultNow=adult(future)&&!adult(q)
+      const learned=future.second!==q.second?' · learns '+gifts[future.second]:''
+      changes.push(q.name+' → '+future.age+(adultNow?' · comes of age':'')+learned)
+    }
+  }
+  if(next.king!==f.king)changes.push(idName(next,next.king)+' takes the throne')
+  for(const [i,q] of next.fiefs.entries()){
+    if(q.rebel&&q.rebel!==f.fiefs[i].rebel)changes.push(lands[i]+' secedes with '+idName(next,q.rebel))
+    if(!q.rebel&&f.fiefs[i].rebel)changes.push(lands[i]+' rejoins')
+  }
+  return ['Preview · '+p.notes.slice(0,2).join(' / '),changes.join('\n'),p.battle,warPreview(f,next), 'After the council · '+treasury(next)+' · '+next.orders+' orders'].filter(Boolean).join('\n\n')
 }
 export function resolve(c){
   const f=c.f,rev=f.reigns,p=forecast(f)
   Object.assign(f,p.f)
   c.log(['Council '+f.turn+' · '+p.notes.slice(0,2).join(' / '),...p.report,p.story,p.battle,p.notes[2]].filter(Boolean).join('\n\n'))
+  if(f.war.stage===3&&!f.war.rewarded){watch(c);f.war.rewarded=true}
   if(f.reigns>rev)grant(c,'succession','Set the next sovereign on the throne of the Yearwood')
   if(f.turn===1)grant(c,'years','Dealt twelve years between the four fiefs')
   if(f.wins>=4)grant(c,'horns','Won four fields against the White Hunt','crownHorn')
