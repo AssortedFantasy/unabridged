@@ -1,0 +1,15 @@
+const route=(name,commands,check)=>({name,steps:['go:green','go:market','go:pass','go:ruin','go:glass','go:mazeHouse',...commands.trim().split(/\s+/).map(cmd=>cmd.includes(':')?cmd:'maze:'+cmd)],check})
+const start='sailcellar e e dock board '
+const lift='saillift e s w w s flip s e e s dock '
+const lock='saillock e e n n w w n n flip n n dock '
+const heat='sailheat e s e e n e s s dock '
+const fist='sailfist n n e n n offw w w s s e e e e e dock '
+const well='sailwell n n e e offn n s s e s s s dock '
+const complete=start+lift+lock+heat+fist+well
+export const tests=[
+ route('Ladder with comb and bird','sailcellar n n s e e wait s e e n n n w w w w dock',c=>c.f.voyages.cellar.cargo.length===3&&c.f.voyages.cellar.ports.includes('X')),
+ route('Calves in the pens',complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock',c=>c.has('mazeBell')&&c.has('mazeMitts')&&c.done('maze:pens')),
+ route('Debt from the well',start+lift+lock+'sailwell n n e e offn n s s e flip w s s e n w n e s s w w w n n e e n n w w dock',c=>c.f.voyages.well.cargo.length===4&&c.f.voyages.well.ports.includes('X')),
+ route('Pause, undo and follow the white calf',complete+'sailcradle n n e e e s s pause land board resume undo s flip w w n n offw w e e e s s w w w s s s dock',c=>c.f.voyages.cradle.cargo.length===4&&c.done('maze:wild')&&c.has('mazeShoes')),
+ route('Return for the missing pay',start+lift+'past saillift e n e e flip s w w s s e e n e e s dock',c=>c.f.voyages.lift.cargo.length===4)
+]
