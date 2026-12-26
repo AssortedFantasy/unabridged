@@ -18,6 +18,7 @@ const help=`node play.mjs [--slot NAME] [command or action IDs]
   note [words]                   Read your notes or append a line
   map [place] | walk PLACE       Find a public route or walk it
   guide [words] | wiki [topic]   Browse adventures or read a player article
+  guide + | guide +key --full    Follow recent stories or a specific connection
   slots | save NAME | load NAME  Copy a checkpoint or load into this slot
   undo [N]                       Rewind previous actions (up to 40)
   --repl                         Stay in the game. Type --page 2 for the

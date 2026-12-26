@@ -43,6 +43,7 @@ The prompt remembers each place for this session. A separate invocation with `--
 | `note`, `note Check the well after dusk` | Read your personal notes or add a line to them |
 | `map`, `map market`, `walk market` | Public roads, route details or travel one step at a time |
 | `guide railway`, `wiki Start`, `wiki Travel` | Discover adventures or read the same player articles as in the browser |
+| `guide +`, `guide +key --full` | Find adventures connected to your recent travels, or follow links from a specific adventure ID and read the public passage explaining each connection |
 
 When you leave the public roads, `walk` can only reach places connected to your current location. Use `look` or `actions` to find an exit before trying to walk home.
 

@@ -36,6 +36,52 @@ export function roadList(game,s){
   return [...new Set([s.at,...stops,...paths.keys()])].map(id=>[id,paths.get(id),stops.includes(id)])
 }
 
+// Look up real crossovers in the public part of the player wiki. Index both
+// directions. Prefer explicit Connections over passing references in a lead.
+const relations=new WeakMap()
+function references(pages){
+  if(relations.has(pages))return relations.get(pages)
+  const graph=new Map()
+  function connect(from,to,info){
+    if(!graph.has(from))graph.set(from,new Map())
+    const edges=graph.get(from)
+    if(!edges.has(to)||info.strong&&!edges.get(to).strong)edges.set(to,info)
+  }
+  for(const [id,article] of Object.entries(pages)){
+    let strong=false
+    for(const raw of article.split('\n')){
+      const line=raw.trim()
+      if(/^##\s+Spoilers\s*$/i.test(line))break
+      if(line.startsWith('## '))strong=/connections|elsewhere|other adventures/i.test(line)
+      const links=/\[([^\]]+)\]\((?:\.\/)?([\w-]+)\.md(?:#[^)]*)?\)/g
+      for(const [,label,to] of line.matchAll(links)){
+        if(!pages[to]||id===to)continue
+        const body=line.startsWith('|')?label:line.replace(links,'$1').replace(/^(?:- |\* |\d+\. )/,'').replace(/\*\*|\u0060/g,'')
+        const info={source:id,body,strong}
+        connect(id,to,info);connect(to,id,info)
+      }
+    }
+  }
+  relations.set(pages,graph)
+  return graph
+}
+export function linkedStories(entries,pages,s,focus=''){
+  const graph=references(pages)
+  const titles=new Map(entries.map(a=>[a.id,a.title]))
+  const past=[...new Set([...(s.recent||[]),...Object.keys(s.marks).reverse().map(k=>k.split(':')[0])])].filter(k=>titles.has(k))
+  const origins=focus?[focus]:past.length?past.slice(0,5):['key']
+  const out=new Map()
+  for(const [i,k] of origins.entries()){
+    for(const [id,r] of graph.get(k)||[]){
+      if(!titles.has(id)||id===focus)continue
+      const score=i+(r.strong?0:6)+(past.includes(id)?12:0)
+      if(!out.has(id)||out.get(id).score>score)
+        out.set(id,{score,from:titles.get(k),source:titles.get(r.source),body:r.body})
+    }
+  }
+  return out
+}
+
 // Existing adventures predate guide metadata. New ones can declare guide in place.
 const hooks = {
   after: 'Cross the river to dispute an inheritance among the dead.',

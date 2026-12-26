@@ -148,6 +148,10 @@ dialog::backdrop{background:#1c1c1866}
 #content h3{margin-bottom:5px}
 #content section>button,#content section>small{display:inline-block;margin:8px 15px 0 0;white-space:normal}
 #content .read{color:var(--quiet);font-size:.92rem}
+.origin{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:0;border-bottom:1px solid var(--rule);padding:6px 0 10px;margin-bottom:16px}
+.crossing{padding:7px 0 0}
+.crossing summary{font-size:.9rem;color:var(--soft)}
+.crossing p{font:1rem/1.5 var(--body);padding-left:12px;border-left:2px solid var(--darkrule)}
 #content .action .label,#panel .action .label{font:600 .97rem var(--ui)}
 #content .character section{margin:0;padding:8px 0}
 #content .character h3{color:var(--quiet);font-size:.9rem}

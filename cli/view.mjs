@@ -1,7 +1,7 @@
 // Output uses the same public views and panels as the browser. Only inventory
 // in hand, displayed costs and explicitly offered actions supply item names.
 import { weather } from '../game/weather/climate.mjs'
-import { catalog, characterPanel as panel, roads, roadList } from '../catalog.mjs'
+import { catalog, characterPanel as panel, roads, roadList, linkedStories } from '../catalog.mjs'
 import { articles } from '../wiki.mjs'
 
 export { panel, roads }
@@ -131,12 +131,18 @@ export const offRoadHint='Off the public roads. Use look or actions to find a lo
 function guide(game,s,opt,q) {
   const paths=roads(game,s)
   const distance=k=>paths.get(k)?.length??Infinity
-  const rows=catalog(game).map(a=>{
+  const entries=catalog(game)
+  const via=q.match(/^\+([\w-]*)(?:\s+|$)/)
+  const links=via?linkedStories(entries,pages??=articles(),s,via[1].toLowerCase()):null
+  if(via)q=q.slice(via[0].length)
+  const rows=entries.filter(a=>!links||links.has(a.id)).map(a=>{
     const at=[...a.entries].sort((x,y)=>distance(x)-distance(y))[0]
     const name=game.places[at]?.name
     const route=at===s.at?'here':paths.has(at)?'walk '+at+' · '+distance(at)+'h':'no public road'
-    return {text:a.id+' · '+a.title+(name?' @ '+name+' ('+route+')':'')+' — '+a.hook,d:distance(at),title:a.title}
-  }).filter(r=>match(r.text,q)).sort((a,b)=>a.d-b.d||a.title.localeCompare(b.title,'en'))
+    const link=links?.get(a.id)
+    const why=link?'\n↔ '+link.from+(opt.full?'\n'+link.source+' — '+link.body:''):''
+    return {text:a.id+' · '+a.title+(name?' @ '+name+' ('+route+')':'')+' — '+a.hook+why,d:distance(at),title:a.title,rank:link?.score||0}
+  }).filter(r=>match(r.text,q)).sort((a,b)=>a.rank-b.rank||a.d-b.d||a.title.localeCompare(b.title,'en'))
   return join([!paths.has('inn')&&offRoadHint,page(rows,opt,r=>r.text,10)])
 }
 let pages

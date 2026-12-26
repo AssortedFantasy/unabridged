@@ -24,7 +24,7 @@ For something farther afield, open **Guide**. Try searching for “wolf”, “w
 
 ## A few roads out of town
 
-Pick a story by what you feel like doing. Enter a bold name in **Guide** for the nearest way in. These trips can share a character and a save.
+Pick a story by what you feel like doing. Enter a bold name in **Guide** for the nearest way in. Choose **From your travels** to follow threads from recent adventures, or select a story by name to see its connections. Expand a connection to read the relevant passage from the wiki. These trips can share a character and a save.
 
 - **The Last Road** starts with a walking inn and a street that goes missing under your feet. Carry people out of [six shrinking roads](last.md). Look for them at home afterwards. A journey you made elsewhere may give you a new way to cross.
 - **A spare cousin** begins with a hammock on a boat. Seat [sixteen quarrelling relatives](cousins.md) for supper. For a quieter life try [putting two beds against the same wall](hearth.md).

@@ -1,6 +1,7 @@
 import { createGame } from './engine.mjs'
 import modules from './world.mjs'
-import { catalog, characterPanel as inCharacter, roads as publicRoads, remember, roadList } from './catalog.mjs'
+import { catalog, characterPanel as inCharacter, roads as publicRoads, remember, roadList, linkedStories } from './catalog.mjs'
+import pages from './articles.mjs'
 import { hasPage, wiki } from './reader.mjs'
 import { weather } from './game/weather/climate.mjs'
 import { trades as callings, past as origins } from './game/path/trades.mjs'
@@ -229,7 +230,7 @@ function paint(){
     if(q){
       searchResults.append(found.length?make('Matches · '+found.length,found):para('No matching choices here.'))
       const elsewhere=adventures.filter(a=>words.every(w=>(a.title+' '+a.hook+' '+a.entries.map(k=>game.places[k].name).join(' ')).toLowerCase().includes(w)))
-      if(elsewhere.length)searchResults.append(button('See '+elsewhere.length+' in the adventure guide',()=>{guideQuery=q;guide()}))
+      if(elsewhere.length)searchResults.append(button('See '+elsewhere.length+' in the adventure guide',()=>{guideQuery=q;guideFrom='';guide()}))
     }
   }
   field.oninput=update
@@ -447,7 +448,7 @@ function renderMap(p) {
   p.append(section(Object.keys(state.seen).length+' places visited',para('Public roads from here. Other routes open through local choices.')),search,list)
   draw()
 }
-let guideQuery=''
+let guideQuery='',guideFrom=''
 function guide(){
   const routes=paths(), list=el('div'), search=el('input')
   search.type='search'; search.placeholder='Search adventures and places'
@@ -462,11 +463,15 @@ function guide(){
     guideQuery=search.value
     list.replaceChildren()
     const words=search.value.trim().toLowerCase().split(/\s+/)
-    for(const a of entries) {
+    const sorted=links?entries.filter(a=>links.has(a.id)).sort((a,b)=>links.get(a.id).score-links.get(b.id).score):entries
+    for(const a of sorted) {
       const haystack=[a.title,a.hook,...a.entries.map(k=>game.places[k].name),a.id].join(' ').toLowerCase()
       if(!words.every(w=>haystack.includes(w)))continue
       const lead=section(a.title)
       if(a.hook)lead.append(para(a.hook))
+      const link=links?.get(a.id)
+      if(link)lead.append(el('details','crossing',el('summary','','Connection to '+link.from),
+        para(link.body),sub('From '+link.source)))
       if(a.path?.length)lead.append(travel(a.path))
       else if(a.name)lead.append(sub(a.path?'Here · '+a.name:'Start at '+a.name+' · no direct road from here'))
       if(hasPage(a.id))lead.append(button('Read wiki',()=>wiki(dialog,a.id,guide),'read'))
@@ -474,13 +479,29 @@ function guide(){
     }
     if(!list.childNodes.length)list.append(para('No matching adventures.'))
   }
+  let links
+  const origin=el('select','origin')
+  origin.setAttribute('aria-label','Find adventures by distance or connection')
+  origin.add(new Option('All adventures by distance',''))
+  origin.add(new Option('From your travels','+'))
+  const group=el('optgroup')
+  group.label='Connected to'
+  for(const a of [...entries].sort((a,b)=>a.title.localeCompare(b.title)))
+    group.append(new Option(a.title,a.id))
+  origin.append(group)
+  origin.value=guideFrom
+  origin.onchange=()=>{
+    guideFrom=origin.value
+    links=guideFrom?linkedStories(entries,pages,state,guideFrom==='+'?'':guideFrom):null
+    draw()
+  }
   search.oninput=draw
-  dialog('Adventure guide',row(search,button('Player wiki',()=>wiki(dialog,'',guide))),list)
-  draw()
+  dialog('Adventure guide',row(search,button('Player wiki',()=>wiki(dialog,'',guide))),origin,list)
+  origin.onchange()
   search.focus()
   $('dialog').scrollTop=0
 }
-$('guide').onclick=()=>{guideQuery=''; guide()}
+$('guide').onclick=()=>{guideQuery='';guideFrom='';guide()}
 function dialog(title,...body){
   $('dialog-title').textContent=title
   $('content').replaceChildren(...body)
