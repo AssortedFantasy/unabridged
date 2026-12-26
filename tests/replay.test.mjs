@@ -23,6 +23,24 @@ test('the journal tracks the actual adventure across unprefixed and colon-bearin
 // v1.json was saved with core and an earlier "old" module, seed 0,
 // go:green go:market buy:wood old:wheel. The wager has two hours to run.
 const v1 = readFileSync(new URL('v1.json', import.meta.url), 'utf8')
+test('survey lines warn before doubling back or entering a blind alley',async()=>{
+  const modules=await loadSubset(['atlas'])
+  const alley={id:'lane',title:'Lane',places:{deadEnd:{name:'Alley',links:['vine'],desc:'A wall.'}}}
+  const g=createGame([...modules,alley])
+  const route=modules.find(m=>m.id==='atlas').tests.find(t=>t.name==='First chain')
+  let s=replay(g,'atlas',route).state
+  s=g.act(s,'atlas:line')
+  const hint=id=>g.actions(s).find(a=>a.id==='go:'+id).hint
+  assert.match(hint('deadEnd'),/Dead end/)
+  assert.equal(hint('steppe'),'')
+  s=g.act(s,'go:deadEnd')
+  assert.match(g.view(s).scene.join(' '),/Reel it in/)
+  assert.match(hint('vine'),/breaks/)
+  s=g.act(s,'go:vine')
+  assert.equal(s.flags.atlas.line,null)
+  assert.equal(hint('deadEnd'),'')
+})
+
 test('winding a spare hour speeds up work but still waits for the next watch', async () => {
   const game=createGame(await loadSubset(['path','port']))
   let s=game.fresh()

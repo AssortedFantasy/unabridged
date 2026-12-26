@@ -1,8 +1,8 @@
 # Blind playtest handoff
 
-Open the local **Unabridged.html** or run `node play.mjs --slot otter --repl` with your own fresh slot name. [CLI basics](CLI.md) cover saving, batching and undo. Keep source and wiki solutions closed on a first attempt.
+Open the local **Unabridged.html** or run `node play.mjs --slot otter --repl --changes` with your own fresh slot name. Use `look` for the full menu. [CLI basics](CLI.md) cover saving, batching and undo. Keep source and wiki solutions closed on a first attempt.
 
-Pick one adventure below. In the CLI, type `guide planet` with your chosen ID and use the displayed `walk` command. In the browser, type the ID in **Guide**. Try to form a plan from what you see. Note the first place you lose the thread or start repeating a move without thinking.
+Pick any adventure in **Guide**. The groups below divide the expansion for parallel testing. In the CLI, type `guide planet` with your chosen ID and use the displayed `walk` command. In the browser, type the ID in **Guide**. Try to form a plan from what you see. Note the first place you lose the thread or start repeating a move without thinking.
 
 | Group | New adventures to divide among testers |
 | --- | --- |
@@ -29,4 +29,8 @@ Pick one adventure below. In the CLI, type `guide planet` with your chosen ID an
 
 Report the slot or exported save, action sequence and first surprising line. Include what you expected and what happened. For a balance issue, describe the strategy you stopped having any reason to change.
 
-The expansion passed 2,908 deterministic replays with reload checks across 170 adventures. They reached 1,077 of 1,083 locations and used 18,819 of 30,458 observed action IDs. Untested routes may work. Look especially for dead ends after unusual choices, unclear rules and strategies that make other choices pointless.
+## After playing blind
+
+Try an older adventure on its own. Then return with a skill, obligation or companion from elsewhere. Test one expectation that follows from the fiction. A surprising advantage can be the reward for understanding the world. Look closely at whether a strategy still involves decisions and whether the game keeps its promises.
+
+For a quick check of alternate actions at real replay positions, run `node check.mjs YOURID --only --branches --summary`. For longer detours use `node fuzz.mjs YOURID --only --runs 6`. Omit `--only` to include the rest of the world. [Replay checks](TESTS.md) explains the coverage numbers and how to reproduce failures. An action tried in one situation can still break in another.
