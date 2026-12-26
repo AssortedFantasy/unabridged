@@ -132,7 +132,10 @@ function flight(c,r){
  r.orders=[];r.lure=null
  r.remark='Flight '+r.n+' · '+(events.join(' · ')||'the fire thickens')+'.'
  r.due+=seasons[r.id].beat
- if(final)end(c,r)
+ if(final){
+   end(c,r)
+   c.f.next=r.due-seasons[r.id].beat+12
+ }
  return r.remark
 }
 export function tick(c,from,to){

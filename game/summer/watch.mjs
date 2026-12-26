@@ -10,13 +10,13 @@ export const crew={
 const water=['quay','coast','fen','under','still','rim','jade','bone','ink']
 function extra(c,r){
  const f=c.f
- return Number(!!((f.team.includes('pilot')&&r.n%3===0)||f.bird?.adult&&f.bird.talent==='bell'&&r.n%2===0))
+ return Number(!!((f.team.includes('pilot')&&r.n%3===0)||f.bird?.adult&&f.bird.talents.includes('bell')&&r.n%2===0||c.wears('weatherSeal')&&r.n%3===1))
 }
 function spare(c,r){return 1+extra(c,r)-r.orders.length}
 function strong(c){
  return c.rank('wild')>=3||c.trait('fire')>=2||c.wears('summerGlove')||c.f.team.includes('resin')
 }
-function whiteCost(c){return c.trait('guard')>=2||c.wears('summerGlove')||c.done('wrath:home')?0:4}
+function whiteCost(c){return c.trait('guard')>=2||c.wears('summerGlove')?0:c.f.bird?.talents.includes('spur')?2:4}
 function color(c,k){return name(c,k)+' '+grade[c.f.run.fire[k]]}
 function arrivals(c,p){return Object.keys(p.incoming).map(k=>name(c,k)+' '+grade[p.incoming[k]]).join(', ')}
 function heatOrder(r){return fronts(r).sort((a,b)=>r.fire[b]-r.fire[a])}

@@ -85,7 +85,7 @@ export function relief(c,add){
    add('garden','Raise a garden of fire flowers',{group,cost:{herb:1,salt:1},hours:3,hint:'Gain Wild 1 and Fire 2 here. Attract more birds on future runs.'},()=>{settle(c,k,'wild');close()})
    if(ruin){
      const seats=f.team.includes('cart')?2:1
-     add('eviction','Take the families on the road',{group,hours:2,disabled:pool.length>=seats?'Find the last families a home first':'',hint:'Settle at a different station. Those left here gain a meadow.'},()=>{
+     add('eviction','Take the families on the road',{group,hours:2,disabled:pool.length>=seats||pool.includes(k)?'Find the last families a home first':'',hint:'Settle at a different station. Those left here gain a meadow.'},()=>{
        pool.push(k);delete f.ruins[k];f.land[k]='meadow';close()
        c.log('They take the doors off their hinges. '+p.keeper+' explains that a door can also be a table and a raft and, just once, a bed of the right size.')
      })
