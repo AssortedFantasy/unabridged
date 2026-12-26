@@ -31,6 +31,8 @@ For one lamp oil run 12 watches while away, including the first hour of winding.
 
 A pocket dial from [the Short Line](logic.md) lets you fit the third bee for free. Craft 3 also saves the ore. Bring the pollen cakes to the dyehouse at [Draper’s Yard](cloth.md). Violet extracts as purple, orange as brick.
 
+A copied flight can independently steer a second diver in the Lower Bell at [the Short Line](logic.md). Punch a diver’s replies there and mount them here as a regular strip or fit a second pawl. Choose a condition such as ripe fruit. When a match occurs the hand uses the next reply instead of the main strip. The reply advances only on a match. The main strip advances every time. Save both together in a drawer.
+
 ## Spoilers
 
 ### The seven beds
@@ -59,3 +61,4 @@ After saving Mina, investigate the rat in the tin collar. Each rehearsal borrows
 - The red rat needs P Pick stay, G Call right, O Call right.
 - Bare branches uses P Double stay, G Turn stay, O Call right.
 - The last rent day uses P Stake stay, G Turn stay, O Pick right.
+

@@ -17,8 +17,13 @@ export function board(f){
   if(g.safe)work.push('wrecks '+r.wreck.length+'/0')
   if(g.eyes)work.push('reflect '+g.eyes+' in a row')
   if(g.eye)lines.push('Eye scans rows '+g.eye.join(' → ')+' then repeats. Facing east with pollen reflects it. A wall hides you.')
-  lines.push('From west · '+g.gates.map((v,i)=>'bee '+(i+1)+' on row '+Math.floor(v)+' at beat '+(Math.round(v*10)%10+1)).join(' · ')+'. Stop after '+(g.n||24)+'.')
-  lines.push('      A   B   C   D   E\n'+Array.from({length:5},(_,i)=>(i+1)+'   '+[...m.slice(i*5,i*5+5)].map(a=>glyph[a]).join('   ')).join('\n'))
+  lines.push('A–E across, 1–5 down. From west · '+g.gates.map((v,i)=>'bee '+(i+1)+' on row '+Math.floor(v)+' at beat '+(Math.round(v*10)%10+1)).join(' · ')+'. Stop after '+(g.n||24)+'.')
+  // The browser collapses runs of spaces and uses proportional type. Print
+  // coordinates on objects themselves so the chart survives a narrow screen.
+  lines.push(Array.from({length:5},(_,i)=>{
+    const cells=[...m.slice(i*5,i*5+5)].flatMap((a,j)=>a==='.'?[]:[pos(i*5+j)+' '+(a==='#'?'wall':glyph[a])])
+    return cells.length?cells.join('  ·  '):'Row '+(i+1)+' clear'
+  }).join('\n'))
   lines.push('Forecast · dyes '+(r.seq||'none')+(g.eye?' · reflected '+(r.eyes||'none'):'')+' · '+(r.wreck.length?'wrecked at '+r.wreck.join(', '):r.returns+' out'))
   if(work.length)lines.push((r.pass?'Ready':'Need')+' · '+work.join(' · '))
   if(f.mode==='edit')lines.push('Choose a row then a cell, or enter changes together. N E S W set the heading, T turns right, L left, F alternates right then left. A dot clears.'+(f.id===7?' Plant R B Y.':''))
@@ -75,4 +80,5 @@ export function edit(c,add){
     }
   }
 }
+
 

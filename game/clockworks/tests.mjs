@@ -11,7 +11,12 @@ const set=(k,t,n)=>r('channel'+k,'tool'+t,'step'+n)
 const trial=i=>r('cases','case'+i)
 const revive=[first,play(1,'E2T E4T A4T A2E'),play(2,'E1W E5W'),play(4),play(5,'E1S E4E'),play(6,'C2N C1E C4S C5E')]
 const orchard=['go:clockworksRound',r('join')]
+const pool=steps=>steps.split(' ').map(s=>'logic:pool'+s)
 export const tests=[
+  {name:'a second pawl',steps:[first,move('ribbon'),'go:orchard','go:vine','go:free','go:spire','go:brass','go:lgYard','logic:join','go:lgHouse','go:logicBath',
+    pool('start screen cueR admit next sendO punch write bee zero sendP sendP sendP sendG sendY sendY sendY sendG land next split sendB'),
+    'go:lgHouse','go:lgYard','go:brass','go:spire','go:free','go:vine','go:orchard','go:clockworksYard',orchard,
+    r('tape','takeplain','bind'),set('G','T',1),r('hub','aux','ifripe','wind3')],check:c=>c.f.round.basket[0]===10&&c.state.flags.logic.pool.aid==='PG'},
   {name:'pick while away',steps:['go:green','go:market','buy:oil','go:green','go:vine','go:orchard','go:clockworksYard',orchard,r('auto'),'go:clockworksYard','rest','rest'],check:c=>c.f.round.b.day===12&&c.f.round.basket[0]===12},
   {name:'automatic harvest',steps:[begin,orchard,r('look','see3','hub','wind3','store','pack0','pack1')],check:c=>c.has('clockworksFruit0')&&c.has('clockworksFruit1')&&c.done('clockworks:picker')},
   {name:'the rat with a lease',steps:[revive,move('menu'),move('open0'),move('ribbon'),orchard,
@@ -30,6 +35,9 @@ export const tests=[
   {name:'all the liveries',steps:[glass,order(0,stamps[0]),
     move('gates'),move('gate1'),move('done'),...stamps.slice(1).map((s,i)=>order(i+1,s)),order(4,'A3R B3R C3B D3. E3. A1R C1Y'),order(5,'A3R B3B C3Y A1R B1Y C1R')],check:c=>c.done('clockworks:master')},
 ]
+
+
+
 
 
 

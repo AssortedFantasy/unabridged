@@ -7,7 +7,7 @@ import {trays,ledger,pigments,production,runShift} from './clockworks/press.mjs'
 import {roundTick,roundView,roundActions,fruitItems,printStrip,vine} from './clockworks/round.mjs'
 const title='Black-Eyed Suse'
 export default {
-  id:'clockworks',title,guide:{at:'orchard',text:'At the Watchmaker’s Apiary, steer wind-up bees through the pear beds for a girl whose mother has gone quite still.'},
+  id:'clockworks',title,needs:['logic'],guide:{at:'orchard',text:'At the Watchmaker’s Apiary, steer wind-up bees through the pear beds for a girl whose mother has gone quite still.'},
   places:{[vine]:{name:'The Six Trees',links:['clockworksYard'],desc:'A hand of carved pear wood swings on an iron ring that runs through the tops of six fruit trees.'},clockworksYard:{name:'The Watchmaker’s Apiary',links:['orchard'],desc:'A ringing pear orchard. In each white flower a little brass bee grinds her teeth.'}},
   items:{...pigments,...fruitItems,
     clockworksRat:{name:'Ransom’s signet',slot:'charm',tags:'metal silver',traits:{speech:2,guile:1},desc:'Two small footprints. You know more about tenancies than many a landlord.'},
@@ -70,5 +70,6 @@ export default {
       (f.cleared.includes(6)?'Mother and daughter reunited.':f.cleared.length>=3?'Follow the cockatrice through the pantry.':'Wind the bee in three beds to find what happened to Suse’s mother.')
   },tests
 }
+
 
 

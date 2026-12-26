@@ -13,7 +13,10 @@ import {tick,outpost,office,officeView,lineHub,lineView,crane,authorize,activeSt
 import {listing} from './logic/wheel.mjs'
 import tests from './logic/routes.mjs'
 
+import {lakeView,poolActions} from './logic/pool.mjs'
+import poolTests from './logic/tideTests.mjs'
 const places={
+  logicBath:{name:'The Lower Bell',links:['lgHouse'],desc:'Beneath the House of Shares a line of diving suits hangs on hooks. Each holds a little model of an old man.'},
   lgYard:{name:'Tay’s Wheel Shed',links:['brass'],desc:'An open lift in the ground takes you down to a wooden shed just small enough to fit inside the first turn of a great wheel. A woman in a leather cap picks black grit out of the threads of a long screw.'},
   lgLine:{name:'The Short Line',links:['lgYard'],desc:'Seven stops from the hopper to the dock. Five machine heads hang on a single rail under a hand crane. Orders go up on the board at the beginning of the shift and sometimes stay there for years.'},
   lgLane:{name:'Eight Doors Lane',links:['lgYard'],desc:'Six of the doors are down steps. The seventh is in the ceiling, with a rope. At the eighth there is a little shelf for letters and a block of wood worn hollow by the weight of a hand.'},
@@ -21,6 +24,8 @@ const places={
   lgRing:{name:'The Boot Ring',links:['lgYard'],desc:'A low platform chalked off into nine squares. Under the middle one a brass cup catches the blood and oil and lost teeth of a century of municipal sport.'}
 }
 const items={
+  logicGlass:{name:'Fitting-room lens',slot:'head',traits:{sight:2,focus:2},tags:'glass tool',value:13,desc:'Each hand moves a little differently. Through the lens the difference is as clear as handwriting.'},
+  logicLung:{name:'Brass lung',slot:'back',traits:{vigor:5,sail:2},tags:'metal brass waterproof',value:20,desc:'Draws clean air even from lake water. Comes with a note in Tay’s hand. Remember to breathe.'},
   lgHeart:{name:'Split escapement',tags:'metal brass tool',value:18,slot:'charm',traits:{spirit:2,focus:1},desc:'A second pawl allows a body to refuse an order. Fit one at the House of Shares.'},
   lgDial:{name:'Pocket dial',tags:'metal glass tool',value:9,slot:'tool',traits:{focus:1,craft:1},desc:'Install a service runner on Eight Doors Lane. Made on the Short Line.'},
   lgReed:{name:'Blank reed',tags:'wood material',value:4,desc:'A sliver of steamed pear wood. The House of Shares uses them when seating independent runners.'}
@@ -172,7 +177,7 @@ function choose(c,site,show){
 }
 export default {
   id:'logic',title:'The Short Line',guide:{at:'brass',text:'Descend to Tay’s Wheel Shed to teach an automaton, lay out a factory or challenge the mechanical boxers.'},
-  places,items,tests,tick,
+  places,items,tests:[...tests,...poolTests],tick,
   init:()=>({racks:[broken.slice(),...names.slice(1).map(()=>[])],a:0,b:0,panel:'',site:'',editor:null,s:null,tools:'HPQLC',
     filled:{},orders:{},wins:{},talked:{},scouted:{},posts:{},repaired:{},memory:{},sources:{},learned:[],fittings:{},rig:''}),
   after(c,action,previous){
@@ -191,6 +196,7 @@ export default {
     if(f.panel)return subView(f)
     if(atDesk(c))return runView(f)
     switch(c.at){
+      case 'logicBath':return lakeView(c)
       case 'lgYard':return !f.wins.cradle?'Take The missing tooth to try your first strip. Work from the top. Only the first matching rule acts.':'Wool waits on the bench, testing its wheel against the grain of the wood. '+proofs(f)+'/9 certificates. Your strips travel with you.'
       case 'lgLine':return lineView(c)
       case 'lgRing':return medals(f)+'/6 rivals beaten. Both bodies decide before either moves. Your opponent’s strip is open to inspection after a bout.'
@@ -210,6 +216,7 @@ export default {
     }
     if(!Object.hasOwn(places,at))return outpost(c,add)
     if(f.editor)return editor(c,show)
+    if(at==='logicBath')return poolActions(c,add)
     if(f.panel){
       show('back','Back','Return to work.',()=>{f.panel='';c.log('You close the book.')})
       if(f.panel==='tools')crane(f,c,show)
@@ -236,6 +243,7 @@ export default {
     const f=c.f
     if(!f.joined)return
     const notes=[]
+    if(f.pool&&!c.done('logic:light'))notes.push('Lower Bell beneath the House of Shares · '+Object.keys(f.pool.wins).length+'/11 dives.')
     if(!f.wins.cradle)notes.push('Finish The missing tooth at Tay’s Wheel Shed in the Ninth Borough.')
     if(f.shift)notes.push('Short Line · '+f.shift.p.name+(f.shift.done?' ready to collect.':' in production.'))
     for(const [id,p] of Object.entries(f.posts))if(p.failed||p.earned)notes.push(p.failed?'Repair '+services[id].name+' on Eight Doors Lane.':p.earned+' parcels at '+c.place(papers[id][0]).name+'.')
@@ -244,3 +252,4 @@ export default {
     return notes.join(' ')||undefined
   }
 }
+

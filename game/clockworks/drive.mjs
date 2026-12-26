@@ -90,14 +90,26 @@ function dusk(b,rules){
   return events.join(', ')
 }
 export const sum=a=>a.reduce((p,q)=>p+q,0)
+// Under a second pawl, a punched reply from the Lower Bell can interrupt
+// the printed strip. The ordinary strip keeps moving even on a diversion.
+export const testsAtTree={
+  ripe:['ripe fruit',t=>t.f>0],
+  pests:['mice or stump',t=>t.s<0||t.m>0],
+  snow:['winter',t=>t.s===3],
+  leaf:['spring',t=>t.s===0],
+  sun:['summer',t=>t.s===1],
+  stake:['tied bough',t=>t.p]
+}
 export function drive(before,design,watches=1,rules={}){
   const b={...before,trees:before.trees.map(t=>({...t})),picked:[...before.picked]}
   const trace=[],totals=[]
   for(let w=0;w<watches;w++){
     for(let i=0;i<6;i++){
-      const k=design.tape[b.tooth],cmd=design.keys[k],where=b.q+1
+      const aux=design.aux&&testsAtTree[design.test][1](b.trees[b.q])
+      const k=aux?design.aux[b.echo||0]:design.tape[b.tooth],cmd=design.keys[k],where=b.q+1
+      if(aux)b.echo=((b.echo||0)+1)%design.aux.length
       b.tooth=(b.tooth+1)%design.tape.length
-      trace.push(where+' · '+k+' '+tools[cmd[0]][0]+' '+hit(b,cmd))
+      trace.push(where+' · '+(aux?'echo ':'')+k+' '+tools[cmd[0]][0]+' '+hit(b,cmd))
     }
     const end=dusk(b,rules)
     const recap='Watch '+b.day+' · '+sum(b.picked)+' picked · '+b.stone+' feathers · '+b.years+' years'+(end?' · '+end:'')
@@ -110,3 +122,4 @@ export const toolLabel=cmd=>tools[cmd[0]][0]+' '+moveName[cmd.slice(1)]
 export function display(b){
   return b.trees.map((t,i)=>(i===b.q?'→ ':'')+(i+1)+' '+fruit[t.v]+' · '+(seasons[t.s]||'stump')+(t.f?' · '+t.f+' ripe':'')+(t.m?' · '+t.m+' mice':'')+(t.p?' · tied':'')).join('\n')
 }
+

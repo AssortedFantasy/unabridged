@@ -1,6 +1,6 @@
 // Public crossover tapes are short words over RBYPGO. f.ribbon is copied
 // only when printing, so changes to either machine leave the other alone.
-import {drive,gear,stock,sprig,display,toolLabel,tools,fruit,crops,sum,moveName} from './drive.mjs'
+import {testsAtTree,drive,gear,stock,sprig,display,toolLabel,tools,fruit,crops,sum,moveName} from './drive.mjs'
 import {tones} from './press.mjs'
 import {flight} from './flight.mjs'
 import {garden,sketch} from './board.mjs'
@@ -11,7 +11,7 @@ export const fruitItems=Object.fromEntries(fruit.map((v,i)=>['clockworksFruit'+i
 const fresh=()=>({b:stock(),d:gear(),panel:'hub',slots:[null,null,null],basket:[0,0,0,0,0,0],silver:0,best:0,won:[],job:-1})
 export const vine='clockworksRound'
 const bindings=d=>[...tones].map(k=>k+' '+toolLabel(d.keys[k])).join(' · ')
-const rewind=p=>{p.b.tooth=0;p.panel='hub'}
+const rewind=p=>{p.b.tooth=0;p.b.echo=0;p.panel='hub'}
 const frame=(kind,trees,mouse)=>()=>{
   const b=stock()
   b.trees=trees.map(([v,s],i)=>({...sprig(v,s),m:mouse?.[i]||0}))
@@ -61,9 +61,10 @@ export function roundView(c){
   const {b,d,panel}=p,j=limits(p),r=preview(p)
   if(p.auto)return 'Under power · '+p.auto+' watches remaining. The machine runs while you travel.\n'+display(b)+'\n\nPanniers · '+goods(p)+'\nStone feathers · '+p.silver
   const head=(j?j.name+' · '+j.goal:'Home trees · watch '+b.day+' · '+b.years+' New Years · '+p.silver+' stone feathers')+'\n'
-  const directions=d.tape+' · next tooth '+(b.tooth+1)+'\n'+bindings(d)
+  const directions=d.tape+' · next tooth '+(b.tooth+1)+'\n'+bindings(d)+(d.aux?'\nOn '+testsAtTree[d.test][0]+' · '+d.aux+' · reply '+((b.echo||0)+1):'')
   if(panel==='look')return head+directions+'\n\n'+r.trace.join('\n')+'\n\n'+display(r.b)+'\n'+outcome(p,r)
   if(panel==='rules')return 'The hand works on the marked tree and then moves. Right from 6 is 1. A colour strip repeats until you stop running it. Six teeth make a watch. Travel elsewhere between watches.\n\nTurn advances spring to summer, autumn, winter and back to spring. Each tree keeps its own season. Most set fruit in autumn. Stake once before setting for two extra. Pick first or a turn drops all fruit, drawing one mouse per two fruit rounded up.\n\nAt dusk mice at a laden tree eat one fruit and multiply by one. Quince clears its own mice. Three or more mice fell the tree and send one mouse next door each way. Hoe a stump or replant it by hand. Call the bird for a feather per mouse.\n\n'+fruit.map((v,i)=>v+' · '+crops[i]).join('\n')
+  if(panel==='aux')return directions+'\nOn a match, work the next answer from the Lower Bell instead. Only a match advances the reply. The main strip turns every beat. Selecting a test copies the latest punch and restarts both strips.'
   if(panel==='store')return 'Panniers, 50 per kind · '+goods(p)+'\nStone feathers · '+p.silver+'\n\nPack a basket of four for one portable fruit or press it into syrup. A mixed crate takes three of each kind.'
   if(panel==='cases')return 'The six trees used to belong to Suse’s father. Rebuild the circumstances of his disappearance. Trials start with borrowed trees and use one unbroken run. Your own grove will wait.'
   if(panel==='jobs')return head+display(b)+'\n\n'+j.tip
@@ -102,7 +103,7 @@ function trial(p,i){
   if(home(p))p.saved=p.b
   p.job=i
   p.b=i<0?p.saved:trials[i].make()
-  if(i<0)delete p.saved
+  if(i<0){delete p.saved;p.b.tooth%=p.d.tape.length;p.b.echo=(p.b.echo||0)%(p.d.aux?.length||1)}
   p.horizon=i<0?1:trials[i].n;p.panel='hub'
 }
 export function printStrip(c,add){
@@ -148,6 +149,7 @@ export function roundActions(c,add){
     page('cases','Investigate the rat in the tin collar',f.cleared.includes(6)?'Reconstruct the old lease on these trees.':'Finish the stair under the hive first.','Rent book')
     page('tape','Mount a colour strip','Read a design from the apiary, a foundry echo or a spare strip.','Fit the hand')
     page('bind','Change a colour’s tool','Choose the work and then the distance to move.','Fit the hand')
+    if(c.state.flags.logic?.echoTape||d.aux)page('aux','Fit a second pawl','Let a reply from the Lower Bell interrupt the strip.','Fit the hand')
     page('slots','Keep or recall settings','Includes the strip and all six tools.','Fit the hand')
     if(home(p)){
       act('rewind','Return the hand to tree 1',()=>{b.q=0;rewind(p);c.log('The arm rattles back on its chain.')},'Start at the first tooth. Trees remain as they are.')
@@ -174,8 +176,15 @@ export function roundActions(c,add){
     if(echo)take('echo','Ninth Borough',echo,'The latest dialogue between the old hands.')
     act('reset','Restore the original hand',()=>{p.d=gear();rewind(p);c.log('Mina’s marks are back in line.')},'Replace all tools and the strip.')
   }
+  if(panel==='aux'){
+    const reply=c.state.flags.logic?.echoTape
+    if(d.aux)act('lift','Lift the second pawl',()=>{delete d.aux;delete d.test;rewind(p);c.log('The extra lever clicks clear.')})
+    if(reply)for(const [key,[name]] of Object.entries(testsAtTree))act('if'+key,'Play '+reply+' on '+name,()=>{
+      d.aux=reply;d.test=key;rewind(p);c.log('You set a hair trigger for '+name+'.')
+    })
+  }
   if(panel==='slots')for(let i=0;i<3;i++){
-    const copy=d=>({tape:d.tape,keys:{...d.keys}})
+    const copy=d=>({...d,keys:{...d.keys}})
     act('file'+i,'Copy to drawer '+(i+1),()=>{p.slots[i]=copy(d);c.log('Strip and teeth put away together.')},p.slots[i]?'Replaces '+p.slots[i].tape+'.':'')
     if(p.slots[i])act('load'+i,'Use drawer '+(i+1)+' · '+p.slots[i].tape,()=>{p.d=copy(p.slots[i]);rewind(p);c.log('The drum settles into the old grooves.')},bindings(p.slots[i]))
   }
@@ -209,3 +218,4 @@ export function roundTick(c,from,to){
   result(c,p,n,true)
   if(!p.auto&&c.at===vine)c.log('The weight touches bottom. Panniers · '+goods(p)+'.')
 }
+

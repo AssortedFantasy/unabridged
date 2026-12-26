@@ -62,6 +62,30 @@ After the first card, **Fit the runner** at Tay’s shed. A fitting can be made 
 - A signal relay extends shutter openings by three beats.
 - A guild mark lets you spend a paper of safe conduct in place of a pocket dial when assigning a runner.
 
+## The Lower Bell
+
+Take the reader from Tay and go through the House of Shares to the Lower Bell. You can come straight here. You’ll meet seventeen volunteers in five fittings and take them into eleven stretches of deep water.
+
+At a fitting, try one sequence of signals on all the suits. Each wearer interprets each signal in their own way. Their predictions appear beside their names. The lines under the names show what each numbered suit did and who could be in it. Separate everybody to open the screen. In these tests a hook toggles a weight and a bell toggles the wearer’s own gate. Retry a fitting to shorten your test at any time.
+
+### Diving
+
+Send one flag at a time, or enter a line. All divers see the same flag, even people with very different ideas about how to answer it. R right, B left, Y up, P down, G hook, O bell, W hold. Read the action hints to see where everyone would land. Undo freely.
+
+- Columns A–G run left to right. Row 1 is the surface. Hook at a passenger’s location, rise to the surface and hook there. Multiple divers can share a cell. The first listed gets first chance at a passenger.
+- A rock blocks movement. One or more bells toggle the gates together after movement. A current pushes a diver one cell after any action. Finishing the beat on a spike, shut gate or in the sweep row snaps the line.
+- Bring the passengers ashore to record a win. Each new dive pays five coin, or eight after testimony in the House. Revisit dives with a different crew or call back your fastest course under **Send a string of flags**.
+
+### Teaching Wool to dive
+
+After sending flags, ask Wool to study the run. Try the lesson without changing any of your strips. You can also copy the lesson to strip A and keep working on it at the Lower Bell. Landing on a program earns one blank reed per dive and a split escapement after three different automatic rescues.
+
+Strip A sees through the first diver’s eyes. Steps send horizontal flags, Leap + sends Up, Leap − Down. Neither needs a spring. Collect, Deliver and Fit all send Hook. Ring sends Bell. Other commands hold. **Can fit** is true if a hook could take or land a passenger. Call and Stop warn about the cells above and below respectively. The crew translates flags after the rule fires.
+
+### The pear orchard
+
+At [the Watchmaker’s Apiary](clockworks.md), copy a flight to a colour strip. At a fitting you can try those signals on all suits. In the bell, send them to everybody once or put the second diver on an independent repeating strip while you steer the others. To reverse the process punch the first diver’s replies. Holds print as bells. Mount that tape at the Six Trees or fit it as a conditional second pawl.
+
 ## Spoilers
 
 ### First strips
@@ -80,3 +104,23 @@ Ask Tay about Wool after the first card. Find Dorr’s payroll and give Wool a v
 Have Wool pass a job with its own learned strip. Teaching the first successful carrier run and letting Wool try it after rewinding is enough. Seat the pupil with one blank reed and a split escapement. You can make both at the Short Line. Beating all six fighters or finishing all nine cards also awards an escapement.
 
 To win a wage charter, settle the old claim, meet two different paid quotas and either seat the pupil or complete a day’s service at each of three households. The House counts a household as soon as the first payment reaches its locker. Each future full order pays three more silver after wages.
+
+### Fittings and rescues
+
+Try R, Y, OR, YGR and GRP respectively in the five fittings. Matching every par earns the fitting-room lens. The volunteers’ order varies but the same tests distinguish them. For the dives use the original teams with no separate second strip.
+
+| Dive | Flags |
+| --- | --- |
+| The light below | PPPGYYYG |
+| Across the ribs | BPPPGYYYG |
+| Under the stage | GPPRPROPBBBYYYYO |
+| Counterweights | RRYBYYGPPRPGBBG |
+| Shift change | RBPPGYBYG |
+| The air lock | PPPGYYYG |
+| The hives | POPPGYYYG |
+| The overhead railway | RRBPPPGORYRRYYGO |
+| The long pool | RBPPPGPBRPBGYBRYYRYG |
+| Two fathers | PYPPPGPGYPYPG |
+| Leave the lamp on | OYYBYGPPPPGYYYYG |
+
+Wool can learn the first three from these examples. Finish the last dive to bring Dorr home and earn a brass lung with vigor 5 and sail 2.
