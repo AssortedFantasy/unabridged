@@ -1,0 +1,14 @@
+export const road='green market pass high frost doublesClub'.split(' ').map(x=>'go:'+x)
+export const d=s=>s.split(' ').map(x=>'doubles:'+x)
+export const line=s=>[...s].map(x=>'doubles:'+(x==='L'?'lift':'lane'+x))
+export const begin=[road,d('sedge school'),line('54L434')]
+export const cups=[begin,d('flags'),line('54L43233'),d('echo'),line('5434323L')]
+export const regular=[begin,d('asksedge'),'go:frost','go:high',d('treble bass treble bass treble flight')]
+export const tests=[
+  {name:'Climb the falls',steps:[cups,d('crown'),line('5434553121')],check:c=>c.done('doubles:crown')&&c.has('doublesChain')},
+  {name:'A call can be retracted',steps:[road,d('tal school left undo right rules rules stop sedge school'),line('54L434')],check:c=>c.has('doublesBoots')},
+  {name:'A turn at the light end',steps:[regular,'go:frost','go:doublesClub',d('school'),line('54L434')],check:c=>c.f.path.sedge==='flight'},
+  {name:'The family photograph',steps:[begin,d('jory echo'),line('2454565L'),d('askjory'),'go:frost','go:red',d('pane3 pane5 glass')],check:c=>c.f.path.jory==='glass'},
+  {name:'A cut of silver',steps:[begin,d('tal bank'),line('532121133'),d('asktal'),'go:frost',d('test guild knife')],check:c=>c.done('doubles:bank')&&c.f.path.tal==='knife'},
+  {name:'Loose marks wash away',steps:[begin,d('bank'),line('54L432323')],check:c=>!c.f.won.bank&&c.f.best.bank===31},
+]
