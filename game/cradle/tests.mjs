@@ -39,3 +39,4 @@ const jobs=[
   ['211200202','p','@orchard @vine @free @quay','valve01 valve12 valve20 valve12 valve01 valve12 valve20','rh']
 ]
 for(const [years,k,road,job,key] of jobs)tests.push({name:'Work with the children · '+key,steps:[door,childhood(years),cstep('letters appoint'+k+' '+road+' door'+k+' '+job+' outcome1 help row letters key'+k+' street')],check:c=>c.done('cradle:trade'+key)})
+tests.push({name:'The little country',steps:[door,cstep('say0 promise pledge b say0 quilt sew0 say0 promise pledge quilt sew0'),childhood('0000000'),'cradle:country',...[...'47458963258741'].map(i=>'cradle:visit'+i),'cradle:banquet'],check:c=>c.f.words[0]===2&&c.f.words[1]===0&&c.has('cradleSpoon')})

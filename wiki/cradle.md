@@ -12,6 +12,10 @@ Set the weekly rota before sewing. Share the laundry for a fourth Sunday next le
 
 The quilt fills left to right. Each question and Sunday gives you a patch to choose from. Write a line on the back before you sew if you want it in the family book. You can review earlier squares and likely trades there.
 
+### Under the table
+
+Listen to a request from the children’s imaginary country each leaf. A promise is optional. Keep your word by the time you sew for one trust with that child. A broken promise costs two trust. If you’ve already done the favour, give them the good news before you sew.
+
 ## Connections
 
 Take a picnic to [St Virga’s College](school.md) before or after graduation. Graduates get a special visit. Finish [the Survey](atlas.md) to take the children up the Blue Stair.
@@ -35,6 +39,14 @@ Rehearse as often as you want. **Settle** after serving at least two guests to e
 Help a sleeper in [the night nursery](kin.md) before both children are grown. Once per leaf you can invite one of the five households you’ve helped for an extra Sunday and a patch. Each comes only once. Their gifts depend on where you sent their missing hour. A grown Nel can hold a room in the nursery. Help the clerk there to borrow a stove for two extra bells and a log once per stop.
 
 Once both children reach eighteen, try the seventh bed. Its tenth square opens one conversation per quilt square back at Damson Row. Revisit a day you missed or try another answer. Only the new trust, kinship or drawings carry over. Return to all nine years for a Button from another coat.
+
+### Supper in the little country
+
+When both children are grown, look under the table. Your quilt is the map. Each guest needs something from another square. Walk to the supplier first, then the guest. You don’t have to bring the supplier along. A kept promise or matching colours between the two squares waives the requirement.
+
+Return to 1 with at least six guests in fourteen moves to earn the Crown of the little country. The walk can be repeated for a spoon from the tenth place. From square 1, this walk brings all nine even without any shortcuts.
+
+4 → 7 → 4 → 5 → 8 → 9 → 6 → 3 → 2 → 5 → 8 → 7 → 4 → 1
 
 ### Visit the children at work
 

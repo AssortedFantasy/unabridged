@@ -1,4 +1,5 @@
 import {skills,rooms,hues,cloth,folk,name,age,old,picked,prose,child,lines,squares,change,combined,forecast,budget,record,ranking,trades,scrap} from './common.mjs'
+import {danger,finishWord} from './promises.mjs'
 import {table} from './table.mjs'
 import {nel,boy} from './kids.mjs'
 import {pair,bena} from './together.mjs'
@@ -67,6 +68,7 @@ export function back(c,add){
 function sew(c,s){
   const f=c.f
   const [k,,e]=rotaNow(f)
+  finishWord(c)
   change(f,e)
   f.quilt.push({...s,m:f.custom})
   f.custom='';f.scraps=[];f.left=k==='self'?4:3;f.rota='';f.page='';f.leaf++
@@ -96,7 +98,7 @@ function quilt(c,add){
   add('caption','Embroider a line for later',{hours:0,hint:f.custom||'Optional. Write on the back of this square.',input:{label:'Words to keep',limit:65,initial:f.custom}},s=>{f.custom=s;c.log(s||'You leave the back plain.')})
   for(const [i,s] of f.scraps.entries()){
     const {warm,bright}=lines([...f.quilt,s])
-    add('sew'+i,'Sew '+cloth[s.h].toLowerCase()+' · '+s.t,{hours:2,hint:'Close this leaf. Quilt will have '+warm+' warm and '+bright+' bright lines.'},()=>sew(c,s))
+    add('sew'+i,'Sew '+cloth[s.h].toLowerCase()+' · '+s.t,{hours:2,hint:(danger(f)?'Break a promise, lose 2 trust. ':'')+'Close this leaf. Quilt will have '+warm+' warm and '+bright+' bright lines.'},()=>sew(c,s))
   }
 }
 function house(c,add){
@@ -107,7 +109,7 @@ function house(c,add){
     for(const out of [false,true]){
       add('fit'+h+(out?'Goods':''),'Fit '+rooms[h].toLowerCase()+(out?' with supplies':' from savings'),{cost:out?{[item]:1}:{},hint:'One Sunday. Boosts '+skills[h]+'. '+(out?'Use one item.':'Costs '+price+' savings. '+rank+' 3 halves the usual price.'),disabled:out?'':budget(f,{jar:-price})},()=>{
         if(!out)f.jar-=price
-        f.rooms.push(h);f.left--;scrap(f,h,rooms[h]);f.page=''
+        f.doneToday.push('room');f.rooms.push(h);f.left--;scrap(f,h,rooms[h]);f.page=''
         c.log({h:'Two tiny hammers hanging beside your own. You make a solemn promise to keep the good saw sharp.',v:'The letter blocks spell BATHS. The children print HATS on the towels.',r:'The first one home has a passenger. In a week you have three pigeons.'}[h])
         c.xp(rank)
       })

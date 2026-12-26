@@ -44,7 +44,7 @@ export function away(c,add){
   if(c.at!==f.trip)return
   const [at,h,t,e,early,late]=destinations(c).find(([at])=>at===f.trip)
   add('picnic','Spend Sunday with the children',{hint:forecast(f,e)+'. Return to Damson Row afterwards.'},()=>{
-    f.trips.push(at);f.trip='';f.left--
+    f.doneToday.push('trip');f.trips.push(at);f.trip='';f.left--
     change(f,e);scrap(f,h,t)
     c.xp('heart')
     c.log(prose(f,f.leaf<2?early:late))
