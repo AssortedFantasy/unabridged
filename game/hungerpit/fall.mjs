@@ -1,0 +1,159 @@
+import {lanes,terrain,tileName,skill,stock,gain,cross} from './field.mjs'
+import {raceScene,raceOptions,raceStep,raceInfo,shore} from './race.mjs'
+
+export const lip='hungerpitLip',fall='hungerpitFall',back='hungerpitBack'
+export function abandon(c){
+  const f=c.f,r=f.r
+  if(!r)return
+  if(r.ring>1){
+    // One castaway pasture can be found and grafted back on a future run.
+    f.drift={at:r.ring,lane:r.lane,root:r.root,grass:r.grass,herd:r.herd,cats:r.cats,shell:r.shell}
+    c.log('The old pasture sails on without you. Look for it at ring '+r.ring+', '+lanes[r.lane]+'.')
+  }
+  f.r=null
+}
+export function cash(c){
+  const f=c.f,r=f.r
+  const cut=Math.floor(r.herd/2)
+  if(cut)c.give('hungerpitPearl',cut)
+  if(r.gold)c.give('hungerpitAmber',r.gold)
+  if(r.shell>=2)c.give('hungerpitHorn',Math.floor(r.shell/2))
+  if(r.cow){
+    f.home=true
+    c.give('coin',9)
+    c.mark('home','Brought Lark up from the pit')
+    c.xp('heart',3)
+    c.log('Gilly lets the winch run free for the last six feet. Lark has made the jump a hundred times in the milking yard. She lands with her head already turned to the left, as if the trough were still there. Gilly puts her forehead against the ridge between the horns. For a long time neither moves. Nine pennies, and as much milk as you can drink.')
+  }
+  c.log('Up on the great warm wind, folded into the roots. Gilly counts out '+r.gold+' pieces of bee amber, '+cut+' snail pearls and '+Math.floor(r.shell/2)+' plates of shell. The living part goes back into the stream.')
+  f.returns++
+  f.r=null
+  c.xp('wild',2)
+  c.mark('wind','Rode the kiln wind home')
+  c.move(lip)
+}
+function option(c,l){
+  const r=c.f.r,x=skill(c)
+  return cross(r,l,x,r.race?raceStep(r,l):null)
+}
+function summary(c,p){
+  const a=[p.delta]
+  if(p.damage)a.push('−'+p.damage+' health')
+  if(!p.r.root||p.damage>=c.hp)a.push('FATAL')
+  return a.filter(Boolean).join(', ')||'no change'
+}
+function advance(c,l){
+  const f=c.f,p=option(c,l),r=f.r=p.r
+  f.record=Math.max(f.record,r.ring)
+  const delta=summary(c,p)
+  c.log('Ring '+r.ring+' · '+lanes[l]+'. '+p.line+' '+delta+'.')
+  for(const n of p.hits)c.hurt(n)
+  if(!r.root)c.hurt(c.hp+5)
+  if(!c.hp)return
+  if(r.ring===12){
+    f.city=true
+    c.mark('town','Set foot on the Goodwife')
+    c.log('The ground under the sheets begins to roll. It takes ten minutes for the ripple to get from one end to the other. The houses roll with it. Six hundred people, on the back of a hornray the size of Kettle Country. They call her Goodwife. There is a milk churn on the quay with Gilly’s name on it.')
+    c.move(back)
+  }else if(r.ring===24&&r.race){
+    c.move(back)
+    c.log('The finish bell rings in your ears. You have fallen so fast that the sea of flags is still catching up.')
+  }else if(r.ring%12===0&&r.ring>24){
+    c.move(back)
+    c.log('Goodwife catches you in a mouthful of broken trees. Her passengers haul you out.')
+  }else if(r.ring===9)c.log('Above you the smoke stands perfectly still. A way up! Ride it now or fall on to the moving town at twelve.')
+  else if(r.ring===6&&l===1&&!f.home&&!f.dairy)c.log('You have one ring to bring Lark aboard. Keep two clover for every supper.')
+}
+function returnOptions(c,add){
+  const r=c.f.r
+  if(c.at===back||r.ring===9||r.ring>24&&r.ring%6===0)
+    add('land','Ride the kiln wind home',{hint:'Keep amber, one pearl per pair of snails and one plate per pair of shells. Bring any cow with you.'},()=>cash(c))
+  add('cut','Cut loose to the rim',{hours:0,hint:'Lose this cargo and release Lark. Leave the pasture behind for a later fall.'},()=>{
+    abandon(c);c.move(lip)
+    c.log('You wrench the buckle across your chest. The little linen mushroom in your collar opens with a crack.')
+  })
+}
+export function scene(c){
+  const r=c.f.r,d=c.f.drift
+  if(!r)return 'The basket is tied off. Haul yourself up.'
+  const next=Math.ceil((r.ring+1)/3)*3
+  const sight=c.trait('sight')||c.rank('lore')>=3
+  const ahead=[r.ring+2,...(sight?[r.ring+3]:[])].filter(n=>n<=12||r.ring>=12).map(n=>'Ring '+n+' · '+terrain(r,n).map(tileName).join(' / ')).join('. ')
+  return [
+    'Ring '+r.ring+' · '+lanes[r.lane]+' · '+stock(r)+'.'+(r.cow?' Lark '+(r.hungry?'will jump without two clover at supper.':'aboard.'):''),
+    c.at===back?raceScene(c):[
+      r.race?raceInfo(r):'Supper at '+next+'. '+(r.ring<6&&!c.f.home&&!c.f.dairy?'Lark in the Shaft at 6. ':r.ring===9?'Lift open now. ':r.ring<9?'Lift at 9. ':r.ring<12?'Town at 12. ':'Lift every six rings. '),
+      r.task?'Work done · '+r.task+'.':'One job before steering. Time spent here causes drift, even rest.',
+      ahead
+    ].join(' '),
+    d&&d.at>=r.ring?'Castaway pasture at '+d.at+' · '+lanes[d.lane]+'.':''
+  ].filter(Boolean).join('\n\n')
+}
+function work(c,add){
+  const f=c.f,r=f.r,d=f.drift
+  if(r.task)return
+  const job=(id,label,hint,run,cost={})=>add(id,label,{group:'One job before steering',hint,hours:0,cost},()=>{
+    r.task=label
+    run()
+    c.log(label+'. '+stock(r)+'.')
+  })
+  if(r.ring===6&&r.lane===1&&!f.home&&!f.dairy){
+    const fee=c.rank('heart')>=3||r.rig==='herder'||f.whistle?0:2
+    add('lark','Lead Lark through the gate',{hours:0,disabled:r.grass<fee?'Needs two clover. Herding rig or heart 3 waives it.':'',hint:(fee?'Spend two clover. ':'Free. ')+'She eats two at every supper for +2 fullness. Uses this job.'},()=>{
+      r.grass-=fee;r.cow=true;r.task='Lark aboard'
+      c.log('The gate swings into empty space. Lark puts one hoof on your raft, takes it off again, then commits her entire weight with a small grunt. There is a second name scratched into her bell. “Pip.”')
+    })
+  }
+  if(d&&d.at===r.ring&&d.lane===r.lane) {
+    for(const [key,label,keys] of [['splice','Splice in the wreck',['root','shell']],['flock','Take its livestock',['herd','cats']],['seed','Strip the castaway meadow',['grass']]]){
+      if(keys.some(k=>d[k]))job(key,label,keys.map(k=>'+'+d[k]+' '+({root:'roots',shell:'shells',herd:'snails',cats:'stoats',grass:'clover'})[k]).join(', ')+'. Release the rest.',()=>{
+        for(const k of keys)gain(r,k,d[k])
+        f.drift=null
+        c.mark('drift','Caught up with a deserted pasture')
+      })
+    }
+  }
+  if(r.herd)job('soup','Boil a snail','−1 snail, +4 fullness, +1 shell.',()=>{r.herd--;gain(r,'belly',4);r.shell++;r.kills++})
+  if(r.grass>=2)job('salad','Eat clover','−2 clover, +2 fullness.',()=>{r.grass-=2;gain(r,'belly',2)})
+  if(f.whistle&&!r.whistled&&r.cats<3)job('call','Whistle in a stoat','Once per fall. +1 stoat.',()=>{r.cats++;r.whistled=true})
+  if(r.cats)job('release','Set a stoat loose','−1 stoat. Avoid its bite or protect your snails.',()=>r.cats--)
+  if(r.root<6&&r.shell)job('patch','Patch with a shell','−1 shell, +'+(c.rank('craft')>=3?4:3)+' roots.',()=>{r.shell--;gain(r,'root',c.rank('craft')>=3?4:3)})
+  if(r.root>1&&r.grass<10)job('dig','Split a root','−1 root, +3 clover.',()=>{r.root--;gain(r,'grass',3)})
+  if(r.grass>=3&&r.herd<6)job('hatch','Wake buried eggs','−3 clover, +2 snails.',()=>{r.grass-=3;gain(r,'herd',2)})
+  if(r.reserve)job('pack','Open the '+r.reserve,r.reserve==='hay chest'?'Once. Fill your belly, +3 clover, heal 5.':'Once. +4 fullness, +2 roots.',()=>{
+    if(r.reserve==='hay chest'){r.belly=8;gain(r,'grass',3);c.heal(5)}
+    else {gain(r,'belly',4);gain(r,'root',2)}
+    r.reserve=''
+  })
+  if(r.race)raceOptions(c,add,job)
+}
+export function actions(c,add){
+  const r=c.f.r
+  if(!r){add('out','Climb out',{},()=>{c.move(lip);c.log('You pull yourself clear.')});return}
+  if(c.at===back){
+    shore(c,add)
+    returnOptions(c,add)
+    return
+  }
+  for(let l=0;l<3;l++){
+    const p=option(c,l)
+    const skip=Math.abs(l-r.lane)>1
+    if(skip&&!c.wears('hungerpitSail')&&!r.sprint)continue
+    add('lane'+l,lanes[l]+' · '+p.label,{group:'Steer to ring '+p.r.ring,hint:summary(c,p)+'. '+p.hint+'.'+(r.race?' '+p.r.report:'')},()=>advance(c,l))
+  }
+  work(c,add)
+  returnOptions(c,add)
+  add('rules','Read the shepherd’s sleeve',{hours:0},()=>{
+    c.log('You may work once before steering. Stay or shift one lane. Steering previews include the whole next ring. Fullness falls by one each ring. If already empty, take 8 damage. No roots means death, whatever your armour.\n\nEvery third ring, after landing and before hunger, Lark takes two clover to give milk. Each stoat eats a snail and leaves a shell or bites and jumps. Each snail left needs one clover or takes a root as it falls. Two fed hatch another, four hatch two. Finally clover grows by two, plus two per stoat kill. Maximum ten clover, six snails, three stoats.')
+  })
+}
+export function after(c,a,prev){
+  if(!c.f.r)return
+  if(c.at!==fall&&c.at!==back){abandon(c);return}
+  if(prev.at!==fall||a.module==='hungerpit'||!a.hours)return
+  const n=Math.min(a.hours,12)
+  c.log('The pasture keeps falling while you are busy.')
+  for(let i=0;i<n&&c.at===fall&&c.hp;i++)advance(c,c.f.r.lane)
+}
+
+
