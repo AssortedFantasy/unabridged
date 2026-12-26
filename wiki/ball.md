@@ -1,0 +1,32 @@
+# Nine Shutters
+
+From Orr Ferry go through the Free City of Lorn to Twelve Towers. Enter **Nine Shutters** and play Lolo on the wash court. Games are free. Wins and losses both pay, and you can walk away and resume later.
+
+## Play
+
+Return the ball to an open shutter. It closes, the rival runs there and hits it back. Leave them unable to reach it or without a legal shot to win a point. Both players start at 5. One or two other shutters start closed. Serve alternates.
+
+- Tap one number to recover 1 breath, up to 4. Drive two for free or cut three for 1 breath.
+- The catcher pays 1 breath for each step beyond two, measured from **their last position**. Check both positions before committing.
+- Previews show breath after the catch, yours first, and the number of legal replies including tricks. **Ask for a line** is free. It looks four strokes ahead.
+- Use a trick once per point. Your starting Long arm shoots four away for 1 breath. At the glove box you can switch between tricks learned at supper.
+
+Read the local wall rule. On the Canal, crossing 5 in a single stroke slides you one extra step. A hit from or to 5 does not cross. On the balconies even 5 opens again once it drops out of the last three hits. The initially boarded windows stay closed.
+
+## Competition
+
+Friendlies and ordinary challenges are first to two points. Each complete loss pays 1 coin, a friendly win pays 2 and other wins pay 4. Conceding forfeits pay and any stakes. A match takes one hour.
+
+On the **Challenge ladder**, take the place of the player above you or pay 2 coin to challenge two places up in a game to three. At the top you choose the home wall. A lost defence swaps your position with the challenger’s.
+
+Finish a game to meet your rival at the **Supper table**. Help them with materials or travel to the indicated place while their story is open. Any friend can partner you in the **Founders’ Plate**. Win three matches to three points each. You play all returns, using your partner’s trick whenever the other side serves. Friends with a star in the pairing list have already won with you.
+
+## Connections
+
+Run the stairs for an extra starting breath each point of a friendly or ladder game. Equipped speed or [Seven-league boots](key.md) in your pack do this automatically. Neither applies in the Plate.
+
+## Spoilers
+
+Items that solve favours stay in your pack. Lolo accepts a [Sootwings badge](arena.md), Orsa Long Petal, Kemp the Seven-league boots, Vey the [Surveyor’s chain](atlas.md), Odo the [Measuring glass](bar.md) and Dott the [Three-knot sash](lists.md).
+
+Make six friends for Red gallery laces with speed and heart. The first Plate gives an offhand dish with focus and speech. Every Plate pays another 12 coin. Reaching the top of the ladder pays 10 coin once. Hold it for three consecutive defences for a gem.
