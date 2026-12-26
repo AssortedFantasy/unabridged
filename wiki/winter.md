@@ -64,6 +64,12 @@ Unbolt the tank at A2 for five more air and catch the plate at F2 for two. Recov
 
 From D0 use Flood west, Hold straight, Flood straight. Haul down the wire at B4. This opens a B2 start. Use the emergency winch, start again at D0 and use Flood straight, Hold east, Flood straight, Hold west. Take the core at C6, arrest the bell and hold east twice to reach E6. Lift the feather for the medal and the G1 start. The packet and station also open B2 and G1 respectively.
 
+### The reflected man
+
+After hauling the wire, start at B2. Hold west to A2 and put a clean plate against the O. Hold east three times to D2, get the boy’s ink, flood straight and lift east to F3. Develop the plate. Lift west twice and hold west. Open the bell and show the print at the mess meeting with Bell and Noll awake.
+
+Cut portraits to earn a point of trust from every hand and the Four little portraits charm. Chart the coast to open the Yard bridge and the Gulf lane. Melt the plate for six scrap and the tracking wheel without disturbing Sunday’s kennel. After Leven comes ashore, return to the mess table for her signature and nine coin.
+
 ### A whole brood
 
 From D0 hold east twice, flood east, hold east, flood straight, hold straight. Reach through the window at G6, breathe the wind for 12 air and call all three chicks. Arrest, lift straight, hold east, hold west, arrest, haul, flood west, lift west, lift straight, hold west three times. Land all three together for the Tern keeper’s sash.

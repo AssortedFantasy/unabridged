@@ -1,6 +1,7 @@
 import {houses} from './houses.mjs'
 import {routes,conflicts,string,docks,boat} from './timetable.mjs'
 import {mouth} from './river.mjs'
+import {preview,addressBook} from './district.mjs'
 
 // Roster lives in f.book until a tide is actually run. Route IDs are stable.
 export const houseCount=f=>Object.keys(f.houses).length
@@ -19,6 +20,7 @@ export function planText(c){
     (f.festival?'Procession practice':'The lift of Tongue · '+houseCount(f)+' ashore')+' · '+planned(f).length+' booked, '+pending(f).length+' waiting.',
     h?h.name+' · '+h.rule+'. '+h.want:'Each house needs a slab on Cloud, Horse and Birch, then a southern landing. The clerk has worked out every crossing that fits. You choose who gets which passage. The number after @ is the beat of boarding. Each slab and each landing time at a given dock can serve only one house per tide.',
     paper(f),
+    !f.festival?addressBook(f):'',
     f.festival?'Fit all nine together for the procession. Practice leaves the actual neighbourhoods unchanged.':'Launch any number. Waiting families are safe on the roof. The houses you send will put down roots at their new docks. A fresh tide frees all the slabs again.'
   ].filter(Boolean).join('\n\n')
 }
@@ -84,7 +86,7 @@ export function councillors(c,add){
     if(f.office==='dock'){
       for(const d of [0,4,8]){
         const n=fits.filter(r=>r.dock===d).length
-        add('port'+d,'Land at '+docks[d]+' · '+n,{...zero,hint:['West district. Close to the dark.','Central district. The bucket lift.','East district. Long daylight.'][d/4],disabled:n?'':'No open route meets the request.'},()=>{
+        add('port'+d,'Land at '+docks[d]+' · '+n,{...zero,hint:preview(f,f.selected,d)||['West district. Close to the dark.','Central district. The bucket lift.','East district. Long daylight.'][d/4],disabled:n?'':'No open route meets the request.'},()=>{
           f.dock=d;f.office='cloud';f.page=0;c.log('Land at '+docks[d]+'. Choose a launch slot on Cloud.')
         })
       }

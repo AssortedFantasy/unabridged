@@ -123,7 +123,7 @@ function yard(c,add){
   if(f.chip>=1&&!f.prism) add('prism','Polish the night prism',{group:'Workshop',hours:2,hint:'Use a flake of old sky. See through storms.'},()=>{
     f.prism=true;f.chip--;c.log('Put the thin edge to the eye. The snow is still falling but quite a long way behind the stars.')
   })
-  if(f.copper&&!f.auto) add('gear','Fit the tracking gear',{group:'Workshop',hours:2,hint:'Keep a star on the meridian through cloud. Open the automatic relay.'},()=>{
+  if((f.copper||f.deep?.record==='burn')&&!f.auto) add('gear','Fit the tracking gear',{group:'Workshop',hours:2,hint:'Keep a star on the meridian through cloud. Open the automatic relay.'},()=>{
     f.auto=true;c.log('One tooth engages every hour. Once a day the little hemisphere turns clean over and you have to remember to duck.')
   })
 }

@@ -3,6 +3,17 @@ import {routes,docks} from './timetable.mjs'
 
 const neighbours=(f,dock)=>Object.keys(f.houses).map(Number).filter(i=>routes[f.houses[i]].dock===dock)
 export const works=f=>Object.keys(f.projects).length
+export const addressBook=f=>Object.entries(docks).map(([k,n])=>{
+  const ns=neighbours(f,Number(k))
+  return ns.length?n+' · '+ns.map(i=>houses[i].name+(f.projects[i]?' ✓':'')).join(', '):''
+}).filter(Boolean).join(' / ')
+export function preview(f,i,d){
+  const shop=jobs[i],helper=shop.need
+  if(f.festival)return ''
+  const together=neighbours(f,d).includes(helper)||routes[f.book[helper]]?.dock===d
+  const help=houses[helper].name
+  return shop.benefit+' '+(together?help+' provides free supplies here.':'Free supplies if '+help+' lands here.')
+}
 export function ward(c){
   const f=c.f,n=neighbours(f,f.p)
   if(!n.length)return ''

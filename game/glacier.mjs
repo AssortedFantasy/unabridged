@@ -1,5 +1,7 @@
 // glacier:fold (first crossing), :town (wall buckets), :fair/:hide/:milk
-// settle the cattle. The river runs only on explicit local moves.
+// settle the cattle. :lift moves the houses, :procession gives glacierSwan,
+// :choir gives glacierHorn. f.projects[1] unlocks ice oranges in Winter.
+// The river runs only on explicit local moves.
 import {home,herd,mouth,loc} from './glacier/river.mjs'
 import {trade,controls,placeText,survey} from './glacier/voyage.mjs'
 import {councillors,houseCount,planText} from './glacier/exodus.mjs'

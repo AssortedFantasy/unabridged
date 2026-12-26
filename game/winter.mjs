@@ -5,6 +5,9 @@
 // :wood, :team, :breath, :spring, :three, :mill, :pupils and :first.
 // Exported goods below. Only winterFlame is a quest key. Crag's returned
 // mountaineers spend less warmth on the Tooth, surveyors solve star angles.
+// Sidra’s bell (winter:wire, :tern, :wings, :countries, :deed) runs at
+// winterBell, outside the watch clock. :tern and :wings grant extra calls
+// at Horn and winterTongs open blocked slabs in Glacier.
 import {activePlace,start,settled,watch,addHeat,win} from './winter/base.mjs'
 import {menu,campText,callMeeting} from './winter/hearth.mjs'
 import {places,field,fieldText,cacheText} from './winter/field.mjs'
@@ -12,6 +15,7 @@ import {observe,sky,skyText,relay} from './winter/sky.mjs'
 import {tests} from './winter/tests.mjs'
 import {bellItems,bellPlace,depthText,lower,helm,mooring} from './winter/bell.mjs'
 import {hands} from './winter/brood.mjs'
+import {printHearing} from './winter/negative.mjs'
 
 const jetty='winterJetty',camp='winterCamp'
 function approach(c,add){
@@ -94,6 +98,7 @@ export default {
     const f=c.f
     if(!f.started)return
     const leads=[]
+    if(f.deep?.wire&&!f.deep.record)leads.push(f.deep.print?'Take the print to the mess meeting.':'In the bell find the reflected man at A2.')
     if(f.deep&&!f.deep.charter)leads.push(!f.deep.wire?'In Sidra’s bell seek the wire at B4.':!f.deep.core?'Take a core at C6 under the Stairs.':!f.deep.nest?'Read the feathers at E6 under the Stairs.':c.done('winter:wings')?'At the sounding bell, plant the islands on Sidra’s map and choose a charter.':'A voice at G6 calls to the sleeping coast.')
     if(!settled(f))leads.push('The Oatcake · '+(win(f)?'Dawn. Thaw all hands for the ferry.':(24-f.watch)+' watches to sunrise. Hold out or repair the lifeboat and find a channel.')+(activePlace(c.at)?'':' Return from the Herring Stairs at the Pale Reach. The clock is stopped.'))
     else if(!f.first){
@@ -118,6 +123,7 @@ export default {
     hands(c,add)
     if(c.at===camp){
       menu(c,add)
+      printHearing(c,add)
       if(f.page==='stars')sky(c,add)
       if(f.page==='ice')field(c,add)
       if(f.page==='hearth'&&c.has('winterStone')&&f.warmed!==f.watch)add('summer','Remember summer',{hours:0,hint:'Add three heat once a watch.'},()=>{

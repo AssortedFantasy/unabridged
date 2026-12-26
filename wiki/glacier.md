@@ -32,7 +32,7 @@ Each slab can take a single house per tide. You also can't put two houses into o
 
 ### On shore
 
-Visit the houses at their new southern docks. Each has one project. A helper in the same district supplies materials for free. Otherwise bring the material yourself or work a six-hour shift to hire help, three hours with heart 3. Complete all nine for 18 coin.
+Visit the houses at their new southern docks. Look up their addresses with **Set the pilot**. Each has one project. A helper in the same district supplies materials for free. Otherwise bring the material yourself or work a six-hour shift to hire help, three hours with heart 3. Complete all nine for 18 coin.
 
 |House|Helper|What changes|
 |---|---|---|

@@ -1,5 +1,6 @@
 import {at,side,loc,home,mill,herd,mouth,route,lane,names,label,board,moves,address} from './river.mjs'
 import {mature} from './herd.mjs'
+import {addressBook} from './district.mjs'
 
 export const here=f=>side(at(f.p,f.t))
 export function skis(c){
@@ -26,6 +27,7 @@ export function survey(c){
     f.driving?'The herd follows on foot. Nettle nips your thumb every time you stop. Choose a shelter at Cattle fair, Butcher or Tongue.':'',
     f.menu==='map'?board(f.t,f.cleared)+'\n\nNext beat · '+board(f.t+1,f.cleared):'',
     f.menu==='chart'?'The pilot uses your current gear. Pick a landmark to follow it. A name stays with its piece of ice even when it turns under.':'',
+    f.menu==='chart'?addressBook(f):'',
     f.menu==='help'?'Face north. Across the river from south to north lie Birch, Horse and Cloud. Birch flows east one place every beat, Horse east two, Cloud west one. Walk or jump FIRST. Your new slab carries you after you land. The last sky column to the east is 9. Drift beyond it and the river curls under, returning west along the cave ceiling. The west end at 1 folds the same way. Cloud does it all backwards. All numbers run from west to east.\n\nOnly actions marked in beats turn the belts. Ride to turn without walking. You can always call the catapult to return. Skates permit diagonal crossings and long jumps over boulders.':''
   ].filter(Boolean).join('\n\n')
 }
@@ -57,6 +59,12 @@ export function controls(c,add){
       })
     }
     return
+  }
+  if(f.driving)for(const p of [76,55,mouth])if(aim(c)!==p){
+    const delivery=p===76?'18 coin and a chance to buy back the greys.':p===55?'25 coin and a false insurance claim.':'6 coin, cheese riding and extra calls at Horn.'
+    add('drive'+p,'Steer the herd to '+label(p),{group:'Droving',hours:0,hint:delivery+' Set a bearing only.'},()=>{
+      f.target=p;f.face='';c.log(hint(c))
+    })
   }
   if(f.menu)menu('back','Close the sheet','')
   else {
@@ -146,7 +154,7 @@ export function trade(c,add){
     const end=(id,name,text,reward,mark)=>{
       add(id,name,{hint:'Settles the herd here. '+reward+' coin. Coe stays with you.'},()=>{
         f.outcome=id;f.driving=false;f.target=null;f.face=''
-        c.mark(id,mark);c.give('coin',reward);c.xp('heart',2);c.log(text+'\n\n“Come down to Tongue,” says Coe. “You should know how deep it’s got.”')
+        c.mark(id,mark);c.give('coin',reward);c.xp('heart',2);c.log(text+'\n\n'+(id==='milk'?'“Look down through that window,” says Coe. “You should know how deep it’s got.”':'“Come down to Tongue,” says Coe. “You should know how deep it’s got.”'))
       })
     }
     if(p===76)end('fair','Put the cattle up for sale','Coe buys the little one with her wages. They give her a slip with its weight on and a green rosette. She pins it on you.',18,'Brought the strays to market')

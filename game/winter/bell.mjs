@@ -2,9 +2,11 @@ import {airholes,bearing,name,point,row,chart,sites,arrow,terrain,currents,optio
 import {friend,ready} from './base.mjs'
 import {track,flightText,fledging,lineHelp} from './brood.mjs'
 import {soilText,planting} from './atlas.mjs'
+import {exposure,fix} from './negative.mjs'
 
 export const bellPlace='winterBell'
 export const bellItems={
+  winterProof:{name:'Four little portraits',tags:'art paper',slot:'charm',traits:{heart:2,speech:2},desc:'Four corners folded together like the petals of a bud. The ink still comes off.'},
   winterAtlas:{name:'Living atlas',tags:'book map',slot:'offhand',traits:{wild:2,sight:3,focus:2},desc:'The weather rolls across the paper and passes. Where a bird has gone by you can hear bees.'},
   winterSash:{name:'Tern keeper’s sash',tags:'silk cloth',slot:'body',traits:{warmth:3,wild:1,haul:2},desc:'Three stripes stand for three new countries. Their flags fly at your waist.'},
   winterTongs:{name:'Window tongs',tags:'tool metal',slot:'tool',traits:{dig:2,haul:2},desc:'Open one end, the other closes. Lift a boulder from a moving slab on the Pother.'},
@@ -59,6 +61,7 @@ export function depthText(c){
     name(d.p)+' · '+arrow(d.v)+' · current '+(draft===0?'still':draft<0?'west':'east')+' · '+d.air+'/'+max(c)+' air · '+total(d)+' finds. '+lead(c),
     terrain(d.p),
     flightText(c),
+    d.image?['','Carry the plate to D2.','Develop the plate at F3.','Surface normally with the print.'][d.image]:'',
     d.menu==='chart'?chart()+'\n\nAir at G1, B2, E4 and G5, once per dive each. Select a mark for the pointer.':'',
     d.menu==='help'?'Rows 0–6 run downward. Columns A–G run east. Flood adds one downward speed, lift takes one away, hold keeps it. Speed runs from two up to two down. Travel vertically first, then sideways with the current of the old row plus your fin stroke. Rock, edges and moves that go nowhere are left out. Brake to stop moving vertically. At rest a seabed hook lets you go against the current.\n\nSpend one air per move. Any square in row 0 is safe. Call the winch at any time to return without loose cargo. Your notes and fixed work stay.':'',
     emergency(d)?'Air spent. Ring the emergency bell.':''
@@ -75,6 +78,7 @@ function start(c,p){
 }
 export function rise(c,panic){
   const f=c.f,d=f.deep
+  fix(c,panic)
   if(panic)c.log('The clapper hits the side of the bell with a sound you feel in your gums. The winch crew cuts the baskets away. Your notes and any work already done are safe.')
   else{
     c.log('The two halves of the bell come apart. For a moment all the water in your clothes stays where it is.')
@@ -173,6 +177,7 @@ export function helm(c,add){
   }
   if(surface(d))add('land','Open the bell',{...z,hint:'Land all finds.'},()=>rise(c,false))
   research(c,add)
+  exposure(c,add)
   fledging(c,add)
   for(const m of options(d)){
     const cost=m.id==='brake'&&d.crew==='oss'?0:1

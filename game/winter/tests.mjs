@@ -13,7 +13,11 @@ const pier=[dock,w('light leave pier')]
 const deep=[pier,w('lower floodW coastM floodM wire winch lower floodM coastE floodM coastW core brake coastE coastE nest winch')]
 const birds=[deep,w('lower coastE coastE floodE coastE floodM coastM hatch wind trainfloat trainknife trainrag brake climbM coastE coastW brake haul floodW climbW climbM coastW coastW coastW land')]
 const garden=[birds,w('atlas isle0 plot1 plantb plot2 plantc green isle1 plot0 plantm green isle2 plot5 plantm green')]
+const picture=[pier,w('lower floodW coastM floodM wire winch west coastW trace coastE coastE coastE ink floodM climbE develop climbW climbW coastW land stairs back pagetable picture')]
 export const tests=[
+  {name:'A ship before she sailed',steps:[picture,w('printcrew')],check:c=>c.has('winterProof')&&c.f.crew.noll.trust===1},
+  {name:'The moving floor',steps:[picture,w('printsea')],check:c=>c.f.cross&&c.f.lane},
+  {name:'An engraved hub',steps:[picture,w('printburn pageyard gear pageice loadgrub loadgrub toYard dogs kennel')],check:c=>c.f.auto&&c.f.copper},
   {name:'Three new lands',steps:[garden,w('deedcrew shut stairs back pageice flyTooth sound flyCamp')],check:c=>c.done('winter:countries')&&c.f.soundings&&c.f.prism&&c.f.lane&&c.at==='winterCamp'},
   {name:'A bad patch of weather',steps:[garden,w('isle1 plot0 plantb original index deedpaper shut')],check:c=>c.has('winterAtlas')&&c.f.deep.plan[1]==='mrbtac'},
   {name:'Continental brood',steps:[birds,w('stairs back pageice loadgrub toYard updraft bone rope pageice haulwinterYard')],check:c=>c.has('winterSash')&&!c.f.stashes.winterYard&&c.done('winter:wings')},
