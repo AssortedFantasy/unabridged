@@ -8,6 +8,7 @@ import {precedents,voices,voiceMenu} from './last/voices.mjs'
 import {streets,streetMenu,chooseGuest,local} from './last/street.mjs'
 import {regalia,audience,enter} from './last/king.mjs'
 import {tests} from './last/tests.mjs'
+import {drillScene} from './last/drums.mjs'
 const hall='lastHall',group='The last road'
 const count=obj=>Object.keys(obj).length
 function record(f){
@@ -59,6 +60,7 @@ export default {
  guide:{at:hall,text:'Drive the Fox and Firkin through six vanishing roads. Bring your own deeds to the court of the Short King.'},
  places:{lastHall:{name:'The arch of the Short King',desc:'A little stone arch on a white hill under the shadow of a pair of scissors. Beyond it, a long road with the print still wet.',links:['ruin']}},
  items:{
+   lastMarch:{name:'Reed’s campaign drum',desc:'The inside is a little home for a cricket. You will never walk out of step again.',slot:'offhand',tags:'drum music wood',traits:{heart:2,speech:1,speed:1}},
    ...Object.fromEntries(Object.entries(regalia).map(([k,[name,slot,traits,desc]])=>[k,{name,slot,traits,desc,tags:'book paper'}])),
    lastTicket:{name:'Both halves of a ticket',desc:'Issued when two people who have lost one another cross together.',tags:'ticket paper'},
    lastLetter:{name:'An uncut word',desc:'A little block of pear wood with a whole word on the face of it, in reverse.',tags:'wood type'}
@@ -66,7 +68,7 @@ export default {
  init:()=>({saved:{},pairs:{},proofs:{},roads:{},work:{},visit:{},endings:{},voice:'way'}),
  actions,
  scene(c){
-   if(c.at!==hall)return
+   if(c.at!==hall)return drillScene(c)
    const f=c.f
    if(f.walk)return passage(c)
    if(f.audience)return 'A pair of scissors at the threshold. Nothing on the other side but lamplight.'

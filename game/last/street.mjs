@@ -1,5 +1,6 @@
 import {people,gifts} from './roads.mjs'
 import {localStories,voices} from './voices.mjs'
+import {rehearsal} from './drums.mjs'
 
 // A street is chartered in the ordinary world only once its two residents
 // have crossed. The pair can be ferried separately or travel in one inn.
@@ -47,6 +48,10 @@ export function local(c,add){
        }
      })
      continue
+   }
+   if(k==='reed'){
+     rehearsal(c,add)
+     if(f.drums)return
    }
    add('leave'+k,'Leave '+title,{hours:0,group},()=>{f.door=''})
    const amount=n+Number(!!f.pairs[k])

@@ -17,6 +17,9 @@ const crossings=[
  doIt('roads road5 jump jump walk jump walk seatbones jump')
 ]
 export const tests=[
+ {name:'An echo on five fields',steps:[gate,first,doIt('home visitreed drums'),
+   'pace stride pace stride pace stride pace pace stride stride stride stride stride stride stride silence rim stride pace stride pace stride pace silence'.split(' ').map(k=>'last:beat'+k),
+   doIt('signpim redcoat')],check:c=>c.done('last:drums')&&c.has('lastMarch')},
  {name:'The two captains at the drums',steps:[gate,first,doIt('home visitreed workreed')],check:c=>c.f.pairs.reed&&c.f.work.reed===c.day},
  {name:'One ark with room for everyone',steps:[gate,crossings,doIt('king royalblank answergreen whole')],check:c=>c.at==='inn'&&c.has('lastSpine')&&c.done('last:all')},
  {name:'A blank page is allowed',steps:[gate,doIt('roads road0 walk seatreed retry giveup back')],check:c=>!c.f.walk&&!c.f.saved.reed},

@@ -22,6 +22,8 @@ export function open(c,index){
  if(knows(r,'bread'))r.food+=2
  if(knows(r,'saw'))r.axle+=2
  if(knows(r,'ink'))r.ink++
+ if(f.kept==='you')r.ink++
+ if(f.kept==='them')r.food++
  c.log(road.prose+'\n\nYou set your feet against the bar under the counter. The Fox and Firkin draws up one enormous leg and waits for you to say where.')
 }
 const giftsLine=r=>[...r.aboard,r.guide].filter(Boolean).map(id=>nameOf(id)+' · '+gifts[people[id][2]]).join('\n')

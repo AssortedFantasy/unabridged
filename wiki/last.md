@@ -23,6 +23,8 @@ Every pair has an address in the wider world. When both have crossed, open the l
 
 The walking inn can be your first adventure. You can also come back when you have a life to look back on. Deeds from places as far apart as [the Weather Yard](weather.md), [the Magpie](sail.md) and [the summer watch](summer.md) can all change how you drive it.
 
+When both captains are at the Fox and Firkin, **Practise the last march**. Reed obeys this beat, Wren hears the echo one or two beats later. Use the rim to move Reed alone. Leap over shells. Land on both targets at the same time. You can replay a movement as often as you like. What becomes of the knight’s name can change all future crossings.
+
 Finishing all six crossings opens an audience with the King. You can write a last page, return to your travels and print another edition whenever you like.
 
 ## Spoilers
