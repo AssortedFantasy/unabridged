@@ -20,7 +20,7 @@ import {greet} from './press/company.mjs'
 
 export default {
   id:'press',title:'The Little Gull',
-  needs:['path'],
+  needs:['path','exchange'],
   guide:{at:'ink',text:'Take over a coastal newspaper, follow the trail of a stolen vote and decide who speaks for the Sounding.'},
   places:{
     [office]:{name:'Office of the Little Gull',links:['ink',bench],desc:'A shop with its wooden front let down into the street. A long counter, a press screw standing up through the ceiling, three large trays of tiny type. A girl with a dark mark on her wrist tips a black dog off the only chair.'},

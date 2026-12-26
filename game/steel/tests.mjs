@@ -18,6 +18,7 @@ const road=[rats,play('go:steelPost school shop buysteelBoss wear:steelBoss clos
   play('bounties vowmercy close'),
   hunt('road','','actbow3 actbow1 actcover actbow1 gear actcoal actcover actbow1')]
 export default [
+  {name:'Teach the velvet shot',steps:[join,play('bounties writ3 close'),lesson('bow','steelBow'),play('go:woods go:fell go:red go:frost look findstag fight anatomy target3 actbow3 actfocus actbow3 actfocus actbow3 spare go:red go:fell go:woods go:green go:steelPost bounties lessonblue aidblue')],check:c=>c.f.bounties===1&&!c.f.writ&&c.f.rep.blue===1&&c.f.aid==='blue'},
   ...[
     ['sword','Back','actsword1'],['axe','Adze','actaway actaxe2'],['spear','Lance','actspear1'],
     ['hammer','Maul','actaway acthammer3'],['hand','Cestus','actaway acthand1'],

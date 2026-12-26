@@ -40,6 +40,15 @@ export const goal=f=>{
 // Further dividends require completing a fresh round of the four addresses.
 export function spray(c,v){
   const f=c.f,t=tile(f,v.pos)
+  // A return service can supply the bakery between municipal rounds.
+  // One sack per bath. Repeated pumps at either end never stack it.
+  if(v.pos==='A4'&&f.paid.b)v.flour=true
+  if(t==='b'&&v.flour){
+    v.flour=false
+    const hot=v.p>=5
+    c.give('bread',hot?2:1)
+    c.log(hot?'Mal slips the flour into the hot cupboard under the gauge. Two loaves come out joined at the hip.':'Mal trades your sack of flour for a loaf from the morning bake.')
+  }
   if(well(t))return
   if(t==='='){if(!f.roots){if(bed(v.pos)==='#')f.land[v.pos]='%';else delete f.land[v.pos]}return}
   if(t==='+'||t==='.'||t==='%'){
@@ -50,6 +59,7 @@ export function spray(c,v){
   if(!f.paid[t]){
     f.paid[t]=true;c.give('coin',4);c.xp('heart',2)
     c.log(homes[t].welcome+' Four coins fall down the fare tube.')
+    if(t==='b')c.log('“When you pump at A4 the miller will sling a flour sack on the roof. Bring it back with the water for a loaf. Five pressure left after pumping here and I can do you two.”')
     c.mark('water'+t,'Brought water to '+taps[t][0])
     if(served(f)===2)c.log('In the wet ground the outline of a second boiler appears. Sim puts her palm against the cold iron. “My little sister used to steer this one.” Unearth her at the fitting bench.')
   }else if(!f.round.includes(t))c.log(homes[t].lamp)

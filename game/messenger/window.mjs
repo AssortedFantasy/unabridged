@@ -54,7 +54,7 @@ export function windows(c,add,show) {
     })
     add('routing','Forwarding and express',{hours:0,group:'Address',hint:'Set the return address, call in the mail or spend a voucher to travel.'},()=>show('routing','The postmaster checks the road book.'))
     const next=f.mail.filter(x=>x.due).sort((a,b)=>a.due-b.due)[0]
-    if(next)add('wait','Wait for the next change of horses',{hours:next.due-c.hour,group:'Track or collect',hint:leg(c,next)},()=>c.log('The first rider is due shortly.'))
+    if(next)add('wait','Wait for the next change of horses',{scheduled:true,hours:next.due-c.hour,group:'Track or collect',hint:leg(c,next)},()=>c.log('The first rider is due shortly.'))
   }
   if(f.page==='routing'){
     if(f.home!==c.at)add('set','Use '+title(c,c.at)+' for new mail',{group:'Address',hours:0},()=>{
@@ -85,7 +85,7 @@ export function windows(c,add,show) {
     })
     if(b.due) {
       const h=eta(c,b)
-      add('wait','Wait for this leg of the journey',{group,hours:h,hint:'Up to the destination shown. A return journey starts there for replies and orders.'},()=>c.log('You pull a chair to the window.'))
+      add('wait','Wait for this leg of the journey',{group,scheduled:true,hours:h,hint:'Up to the destination shown. A return journey starts there for replies and orders.'},()=>c.log('You pull a chair to the window.'))
       if(!b.swift&&(b.way.length>1||!canCall(b)))add('express','Send express from the next stop',{group,hours:0,cost:fast(c)?{}:c.has('msgWafer')?{msgWafer:1}:{msgWaybill:1},
         hint:'One hour per remaining road, including the reply.'},()=>{
         b.swift=true;c.log('The relay stables have the description of your bag.')

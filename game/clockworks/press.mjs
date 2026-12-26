@@ -2,6 +2,7 @@
 // Printed dyes are compatible with the Draper's Yard ingredient tags.
 import {colors,flight} from './flight.mjs'
 import {garden,sketch} from './board.mjs'
+import {fruit} from './drive.mjs'
 export const tones='RBYPGO'
 export const names={R:'red',B:'blue',Y:'yellow',P:'purple',G:'green',O:'rust'}
 export const trays=()=>({R:0,B:0,Y:0,P:0,G:0,O:0})
@@ -18,10 +19,11 @@ const patterns=[
 ]
 const tally=f=>[...tones].map(k=>k+' '+f.dye[k]).join(' · ')
 export function ledger(f){
-  const pending=f.shift?' · '+f.shift.left+'h left on '+f.shift.count+' flights':''
+  const pending=f.shift?' · '+f.shift.left+'h left on '+f.shift.count+(f.shift.count===1?' flight':' flights'):''
   const lines=['Drying rack (40 each) · '+tally(f)+pending]
   if(f.mode==='orders')lines.push('Make the requested stripe in consecutive landings in your own beds. Other colours before and after are fine. Two bees print in number order if they arrive together. Submit a fresh run of the design for 7 coin and a root cutting each.')
-  if(f.mode==='gates')lines.push('Set a bee’s starting row. Bees all launch together. Each row takes one bee.')
+  if(f.mode==='gates')lines.push('Each row takes one bee. '+(f.round?.drops?'Set its delay with a syrup stop. Bees keep their numbers even if the last one leaves first.':'Press syrup at the Six Trees to stagger departures.'))
+  if(f.mode==='delay')lines.push('Row '+f.tap+' · The clock still stops at beat 24. The other bees keep their places.')
   if(f.id===7)lines.push('Glasshouse · '+f.roots+' roots · '+f.gates.length+'/'+f.bees+' bees · '+(f.order>=0?patterns[f.order].slice(0,2).join(' · '):'free planting'))
   return lines.join('\n')
 }
@@ -55,11 +57,26 @@ export function production(c,add){
   }
   if(f.mode==='gates'){
     for(let n=1;n<=5;n++){
-      const on=f.gates.includes(n)
+      const on=f.gates.find(v=>Math.floor(v)===n)
       opt('gate'+n,(on?'Withdraw from':'Launch on')+' row '+n,()=>{
-        f.gates=on?f.gates.filter(v=>v!==n):[...f.gates,n]
-        c.log('Release order · rows '+f.gates.join(', ')+'.')
+        f.gates=on?f.gates.filter(v=>v!==on):[...f.gates,n]
+        c.log('Bee order · rows '+f.gates.map(Math.floor).join(', ')+'.')
       },on?'Following bees move up in order.':'This bee goes last in the order.',on&&f.gates.length===1?'Keep one flying':!on&&f.gates.length>=f.bees?'Withdraw one first':'')
+    }
+    if(f.round?.drops)for(const v of f.gates){
+      const row=Math.floor(v)
+      opt('time'+row,'Time row '+row+' · now beat '+(1+Math.round(10*v)%10),()=>{
+        f.tap=row;f.mode='delay';c.log('Suse opens a matchbox full of little amber teeth.')
+      },'Fit or remove a syrup stop on this row.')
+    }
+    return
+  }
+  if(f.mode==='delay'){
+    for(let n=0;n<=fruit.length;n++)if(!n||f.round.drops[n-1]){
+      opt('delay'+n,(n?fruit[n-1]+' stop':'No stop')+' · leave on beat '+(1+n),()=>{
+        f.gates=f.gates.map(v=>Math.floor(v)===f.tap?f.tap+n/10:v)
+        f.mode='gates';c.log('The bee on row '+f.tap+' leaves on beat '+(n+1)+'.')
+      })
     }
     return
   }

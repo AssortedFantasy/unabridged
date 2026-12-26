@@ -45,7 +45,7 @@ Visit **Relief and charters** to meet an immediate need from your bag or endow a
 
 ### Making and owning goods
 
-Inspect a product for its ingredients and the things it feeds. Make a batch in person from your bag. At an established workshop you save time and tool hire. Craft 4 waives the fee anywhere. Compatible appraised materials in your bag can reveal extra ways to make a batch.
+Inspect a product for its ingredients and the things it feeds. Make a batch in person from your bag. At an established workshop you save time and tool hire. Craft 4 waives the fee anywhere. Compatible appraised materials in your bag can reveal extra ways to make a batch. If a recipe calls for two units and you’re short, look for a pair of different materials on the same list.
 
 To go into business, buy a raw lease at a source or a workshop for a finished product. The site starts closed. Put coins in the company purse, then choose shift instructions.
 
@@ -63,7 +63,7 @@ Try a wheat lease and a bakehouse in Brackenford. Set the lease to Workshop. Sto
 
 ### Freight and contracts
 
-Choose a good, **Compare prices and send freight**, then a destination. The net figure subtracts ordinary carriage from today's bid. It doesn't subtract what you paid for the goods. Lore, haul and the carrier charter can reduce the personal rate.
+Choose a good and **Compare prices and send freight**. Switch between lots of one, three and six. **Net** ranks destinations after your freight charge and any earlier arrivals already on the road. Lore, haul and the carrier charter can reduce that charge. **Counter** shows what the yard would pay for the lot right now if you brought it yourself. Subtract the purchase cost in either case.
 
 Open a destination to see your own freight charge and the estimated sale after earlier arrivals. A faster cart can overtake a slower one. Ties go to the load sent first. The actual bid can change before arrival. Excess goods remain in private storage. Shipments going straight into storage don't compete for public bids.
 
@@ -75,6 +75,9 @@ An incident at either end of a road costs six hours. Six units of traffic add an
 
 ## Connections
 
+- [Nine Reaches of the Orr](angle.md) supplies whole fish for Kipper barrels. Use a pair straight from the creel or combine one with an ordinary fish.
+- [The Little Gull](press.md) prints buying club coupons on Rag paper. Lock in a single high bid for three units, then supply the readers from your bag or a warehouse before your next competing edition.
+- [The baths of Little Rain](furnaces.md) take Beehive coke. Bank a sack at the fitting bench to fill pressure immediately.
 - [The Five Mouths](road.md) trades through Windward. The common carriers can move goods between your wagon and bag.
 - [The Tower of Babel](tower.md) trades through Ibis Gate. Open Gate workshops to bring in materials and send goods out at harvest.
 - [The House in the Grass](nomad.md) lets you take supplies through the cinder. Markets outside the story set the terms for livestock contracts.

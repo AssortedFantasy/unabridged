@@ -204,7 +204,7 @@ export function tracking(c,add){
       if(j.boost<0||j.boost>=j.i)add('force'+id,j.boost===j.i?'Cancel forced march':'Push on the next leg',{group:g,hours:0,hint:'+2 on this leg, replaces a later push. Captain needs 4h recovery.'},()=>{
         j.boost=j.boost===j.i?-1:j.i;c.log('Fresh orders for '+j.ids[0]+'.')
       })
-      if(home)add('wait'+id,'Wait for next dispatch',{hours:j.next-c.hour,group:g},()=>c.log('You sit down beside the door with the accounts.'))
+      if(home)add('wait'+id,'Wait for next dispatch',{scheduled:true,hours:j.next-c.hour,group:g},()=>c.log('You sit down beside the door with the accounts.'))
     }
   }
   if(f.jobs.some(j=>!j.result)&&!home&&built(c,'birds'))add('signals',f.signals?'Put away message slips':'Give field orders',{hours:0,group:'Guild pigeons'},()=>{f.signals=!f.signals})

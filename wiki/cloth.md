@@ -46,6 +46,8 @@ Start at one, add weaving quality, one for fast dye and one for working skill fo
 
 Take one order at the Sisters’ Fitting Room. Travel to the named customer with the requested hand-cut piece in your pack. Pin the seams until reach, ease and length all match. Ask where the cloth pulls for a direct hint. Reset the pins freely or return the order to the book. Only delivery consumes the piece.
 
+Each fitting earns two acquaintance at the local counter. For a lasting influence on local taste, include either detail named in the order. Return after a day and choose one qualifying feature as the **local example**. This earns one more acquaintance and adds two local points to any hand-cut work with that feature, even a different pattern. If the first piece had neither detail, you can give a second qualifying piece without a fee and come back a day later.
+
 After your first cut, visit a cloth counter in one of 23 markets. In the **Packet Room**, compare a piece for the three best current offers. Open a road to compare every counter there. The figures include loan payments, blocked counters and repeat discounts. Offers can change on the way as the weather, local fashion or your standing changes. A repeat of the same cut at the same counter brings half price for 36 hours.
 
 Sell work with two local points to gain acquaintance. Wear two tailored articles to model one at the counter, or just one at acquaintance three. A combined grade, local and social score of six launches a fashion there and in two connected towns. The premium lasts at least two days. Study extends it. The counter accepts a new showing after 24 hours.

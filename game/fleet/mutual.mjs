@@ -77,7 +77,7 @@ export function suretyActions(c,add){
  const f=c.f,s=f.under,x=s.bond,group='Underwriting'
  if(!x){
    if(s.stamp===c.day){
-      add('tomorrow','Stay until the next book opens',{group,hours:24-c.time},()=>c.log('You settle in for the night with a bowl of soup and a stack of letters.'))
+      add('tomorrow','Stay until the next book opens',{group,scheduled:true,hours:24-c.time},()=>c.log('You settle in for the night with a bowl of soup and a stack of letters.'))
       return
    }
    const today=offers(c)
@@ -111,7 +111,7 @@ export function suretyActions(c,add){
      x.alt=true;x.risk=Math.max(0,x.risk-2);x.pay=Math.max(0,x.pay-2)
      c.log('The company will wait through a bad tide before demanding the load.')
    })
-   add('until','Wait for the return',{group,hours:x.due-c.hour},()=>c.log('You keep the box locked until a runner arrives from the far end.'))
+   add('until','Wait for the return',{group,scheduled:true,hours:x.due-c.hour},()=>c.log('You keep the box locked until a runner arrives from the far end.'))
    return
  }
  add('honour','Pay the claim in full',{group,hint:'Return the unused reserve and collect the premium. +2 goodwill.'},()=>{

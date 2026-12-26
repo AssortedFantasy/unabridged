@@ -70,7 +70,7 @@ Depleting either life or nerve wins. If the opponent yields with life left, merc
 - Swear one vow at the Ward. It applies to the next fight with **18 or more starting life**. Keeping it earns eight coins and two honour. Breaking it costs two honour and adds one infamy. Repeated easy victories give no further honour for mercy.
 - Sparing faction members earns standing. Killing one angers their faction and pleases its rival. Blue Gate opposes the Salt brotherhood. The Cinder riders oppose the Last Lamp.
 - At −3 a faction sends hunters. Pay blood price at the Ward or spare their people. At +3 you can spend two standing to call an ally for one fight.
-- A bounty names a place and quarry. Fight there and return to the post to collect. You can give up a warrant for free.
+- A bounty names a place and quarry. Fight there and return to the post to collect. Disable a part and let the quarry live to teach a faction in place of taking the money. This pays three standing and counts toward the five bounties. The first winning fight settles the proof. You can give up an unfinished warrant for free.
 
 ## Connections
 

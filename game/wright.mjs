@@ -52,7 +52,7 @@ function desk(c,add){
   a('board','Drawing board','Change parts, test a motion or assemble the current plan.')
   a('patterns','Pattern book','Ten complete machines to alter or build.')
   a('requests','Order book · '+served(f)+'/10 fitted','Choose a human problem and pin it beside your plan.')
-  a('rack','Travelling rack · '+f.pack.length+'/4','Change the machine in hand, copy or dismantle it.')
+  a('rack','Travelling rack · '+f.pack.length+'/4','Change machines, adjust the stroke, copy or dismantle.')
   a('gear','Personal gear','Convert mechanisms into gear. Read and recover mounted work.')
   a('site','Local installations · '+list(f,c.at).length,'Commission a machine, use local services and manage all your works.')
   a('method','Sawyer’s notes','Read the instructions.','Shop notes')

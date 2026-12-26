@@ -107,7 +107,15 @@ export function street(c,add){
     })
   }
   if(!f.school){
-    const run=()=>{if(f.end==='home'){f.plan.crew[2]=f.plan.crew[1];f.plan.crew[1]=-1}f.school=true;c.xp('heart',2);c.log('Tace walks the newcomer to the top of the steps. “When they ask your rate, Fern, have your hand like so.” Her palm is level, like a cup full to the brim. A second crew is ready for posting.')}
+    const run=()=>{
+      // Nell can come home before Fern trains. Keep her assignments on
+      // every drawing when the roster expands from Tace/Nell to Tace/Fern/Nell.
+      if(f.end==='home')for(const p of [f.plan,f.register,...f.book.map(b=>b?.p)]){
+        if(p?.crew){p.crew[2]=p.crew[1];p.crew[1]=-1}
+      }
+      f.school=true;c.xp('heart',2)
+      c.log('Tace walks the newcomer to the top of the steps. “When they ask your rate, Fern, have your hand like so.” Her palm is level, like a cup full to the brim. Fern has a crew of her own.')
+    }
     add('school','Bind a second set of baskets',{group:g,hours:3,disabled:f.wins<2?'Serve all four wards twice, or bring candle rush wax.':'',hint:'Train Fern to lead a second crew.'},run)
     if(c.state.bag.fenWax)add('wax','Line Fern’s baskets with rush wax',{group:g,cost:{fenWax:1},hint:'Start a second porter crew immediately.'},run)
   }

@@ -1,4 +1,5 @@
 import {yards,plan,settle,factoryText,factory} from './tower/guild.mjs'
+import {works} from './wright/local.mjs'
 // Places towerTell (enter from sun), towerRoof, towerTable. Items towerLens, towerSeed,
 // towerCrown, towerBook. Milestones tower:city, split, accord0..2, babel, river, stars,
 // diaspora, fourth, green, market, boat, host, alphabet. Reads road outcomes and roadFan.
@@ -43,7 +44,7 @@ function water(f){
   const tide=flood(f)
   for(let i=0;i<queue.length;i++){
     const k=queue[i], p=f.lots[k]
-    if(wet[k]||!p.cut||p.sill>tide)continue
+    if(wet[k]||!p.cut||p.closed||p.sill>tide)continue
     wet[k]=true; queue.push(...near[k])
   }
   return wet
@@ -128,6 +129,9 @@ function harvest(c,x){
   for(const [i,p] of f.lots.entries()){
     if(x.clean[i]||!x.wet[i])p.salt=0
     else if(p.use==='dates'&&x.workers.includes(i))p.salt=Math.min(3,p.salt+1)
+    // The survey above describes the crop coming in. Even a gate on
+    // a dry channel changes position before the next water survey.
+    if(p.swing)p.closed=!p.closed
   }
   c.log(seasons[turn(f)]+' '+prospects(f,x)+'.')
   if(x.spare<0)c.log(f.pop===2&&!x.growth?'The last two households eat seed from the emergency jars.':'One family leaves for Ibis Gate with a blanket full of pots.')
@@ -186,12 +190,29 @@ function site(c,add,x){
   if(!p.cut)change('cut','Cut a channel',{brick:1},2,'Admits water from any wet neighbour or the central well.',()=>{
     p.cut=true; c.log('Somebody has put a tiny model boat at the upper end to show which way the fall runs.')
   })
-  else change('stop','Close the channel',{},1,'Dry ground clears salt at harvest. Downstream plots may dry too.',()=>{
-    p.cut=false; c.log('You ram the stop gate home. The water draws back like a snail touching salt.')
-  })
+  else{
+    if(p.closed)change('open','Reopen the channel',{},1,'Admit water at the existing sill. No brick needed.',()=>{
+      p.closed=false; c.log(water(f)[i]?'A dozen small fish go through the gate backwards.':'You raise the gate. The high water mark is still well above the water.')
+    })
+    else change('stop','Close the channel',{},1,'Dry ground clears salt at harvest. Downstream plots may dry too. Reopen without brick.',()=>{
+      p.closed=true; c.log('You ram the stop gate home. The ditch stays in place.')
+    })
+    if(p.swing==null){
+      const machinery=works(c,'lift')||works(c,'water')
+      change('balance','Fit a counterweight',machinery?{}:{brick:2,tablets:1},3,
+        (machinery?'The local Open Bench crew supplies the parts. ':'')+'Reverse this gate after every harvest, starting from its present position. You can lock it later.',()=>{
+          p.swing=true
+          c.log('Tum hangs a clay lion over the channel by its tail. He gives you the end of the string. “When the harvest bell rings, pull.”\n\nA little girl with a gap in her teeth takes it from you. “I live here,” she explains.')
+        })
+    }else change('swing',p.swing?'Lock the gate in place':'Release the counterweight',{},0,
+      p.swing?'Keep this setting through harvest.':'Reverse the gate after every harvest.',()=>{
+        p.swing=!p.swing
+        c.log(p.swing?'The pin comes out. The lion hangs free.':'You drive a pin through the wheel. The girl puts her hat on the lion.')
+      })
+  }
   if(p.sill>0)change('dig','Lower the sill',{},5,'Reduce the water level needed by 1. Recover 1 brick.',()=>{
     p.sill--; f.brick++; c.xp('craft')
-    c.log(p.sill?'The pick brings up alternating bands of red and green clay.':'You hit a bed of fossil oysters. The ditch now runs even at low water.')
+    c.log(p.sill?'The pick brings up alternating bands of red and green clay.':'You hit a bed of fossil oysters. Even low water can pass this sill.')
   })
   if(p.salt)change('wash','Scrape off salt',{},3,'Recover 1 salt and restore the soil.',()=>{
     p.salt=0; c.give('salt'); c.log('The white crust comes away whole. A pie the size of a field.')
@@ -298,7 +319,7 @@ function town(c,add,x){
     if(f.menu==='council')return council(c,add)
     for(const i of slots){
       const p=f.lots[i]
-      add('lot'+i,ids[i]+' · '+plots[i],{group:'Choose a district',hint:soils[i]+', sill '+p.sill+' · '+(p.cut?x.wet[i]?'wet':'channel dry':'no channel')+' · '+(p.use?trades[p.use][0]+' · '+x.rows[i]:'vacant'),hours:0},()=>{
+      add('lot'+i,ids[i]+' · '+plots[i],{group:'Choose a district',hint:soils[i]+', sill '+p.sill+' · '+channel(p,x.wet[i])+' · '+(p.use?trades[p.use][0]+' · '+x.rows[i]:'vacant'),hours:0},()=>{
         f.site=i; f.menu=''; c.log('You stake out the boundaries of '+plots[i]+'.')
       })
     }
@@ -317,7 +338,7 @@ function town(c,add,x){
   add('climb',f.height?'Climb the Tower of Babel':'Lay out the Tower of Babel',{group,hours:1,hint:'Raise the six storeys overlooking the desert.'},()=>{
     c.move(roof); c.log(f.height?'The shadow of your city falls in stripes through the stairs.':'Tum marks the limits of the sky with a thread.')
   })
-  if(!f.pump&&!f.fly&&flood(f)<2)add('pump','Turn the water screw',{group,hours:2,hint:'Raise the water by 1 for this harvest. Workers need 1 extra grain.'},()=>{
+  if(!f.pump&&flood(f)<2)add('pump',f.fly?'Help the flywheel turn the screw':'Turn the water screw',{group,hours:2,hint:'Raise the water by 1 for this harvest. Workers need 1 extra grain.'},()=>{
     f.pump=true; c.log('A low groan from the well. A boy leaning over the lip takes off his hat and bows to it.')
   })
   add('gate',f.gates?'Close immigration':'Invite new families',{group,hours:0,hint:'Controls growth. Hungry families may still leave.'},()=>{
@@ -456,9 +477,12 @@ function tower(c,add){
 function led(f){
   return joined([f.pop+'/'+room(f)+' families',f.grain+' grain',f.brick+' brick',f.tablets+' tablets',f.height+'/6 storeys'])
 }
+function channel(p,wet){
+  return (!p.cut?'uncut':p.closed?'closed':wet?'wet':'dry')+(p.swing?(p.closed?' → open':' → closed'):'')
+}
 function district(f,x,i){
   const p=f.lots[i]
-  return ids[i]+' '+(p.use?trades[p.use][0]:'—')+' ('+(!p.cut?'uncut':x.wet[i]?'wet':'dry')+' '+p.sill+(p.salt?', salt '+p.salt:'')+')'+(p.use?' '+x.rows[i]:'')
+  return ids[i]+' '+(p.use?trades[p.use][0]:'—')+' ('+channel(p,x.wet[i])+', sill '+p.sill+(p.salt?', salt '+p.salt:'')+')'+(p.use?' '+x.rows[i]:'')
 }
 function scene(c){
   const {at,f}=c
@@ -568,6 +592,9 @@ function replays(){
   const mortal=[tower,t('truss truss down harvest harvest harvest harvest climb raise raise')]
   const delta=[lot(0,'cut'),lot(4,'cut'),lot(5,'cut'),lot(6,'cut'),lot(7,'cut')]
   return [
+    {name:'The dry loam pays for three mouths',steps:[start,t('found2 gate'),lot(7,'buildshop'),lot(6,'buildoven'),lot(3,'builddates stop'),t('harvest harvest harvest'),lot(3,'open')],check:c=>c.f.brick===24&&c.f.grain===12&&c.count('coin')===27&&water(c.f)[3]},
+    {name:'Two groves sharing a harvest bell',steps:[start,t('found2 gate'),lot(1,'builddates balance'),lot(3,'stop balance builddates'),t('harvest harvest harvest'),lot(1,'swing'),t('harvest')],check:c=>c.f.grain===34&&c.f.brick===6&&c.f.tablets===3&&c.f.lots[1].closed&&c.f.lots[3].closed&&c.f.lots[3].salt===1&&!c.f.lots[1].salt},
+    {name:'A gate upstream of Boat hill',steps:[start,t('found0'),lot(2,'cut buildreed'),lot(1,'stop'),t('harvest'),lot(1,'open'),t('harvest')],check:c=>c.f.tablets===1&&c.f.brick===11&&water(c.f)[2]},
     {name:'A loaf cannot feed itself',steps:[start,t('found2 trade mill ration ration')],check:c=>c.f.grain===12&&c.count('bread')===2},
     {name:'The decree outlives no interpreter',steps:gods,check:c=>!c.f.pact&&c.f.lex.every(Boolean)},
     {name:'Dictionaries replace the edict',steps:[tower,t('lex0 lex1 lex2')],check:c=>!c.f.pact&&c.f.lex.every(Boolean)},

@@ -41,7 +41,7 @@ For **Express bags**, set up mail or common freight legs matching every pair of 
 
 Missed a connection? Once a vehicle has completed the first leg, a registered [mainland post](messenger.md) carrier can **carry one leg per express bag**. Visit the carrier office where the bag is waiting. Sign it out at the main desk and hand it in at the next named carrier office by any route. This uses one hand post space and keeps the original deadline. You can put it back on the same rack if you change your mind. The company collects the fee at the final stop. You still need two different vehicles for credit for a vehicle connection.
 
-Every completed post leg opens a one-way **Passenger connection**. Travel by light relay for a Coach chit, a Road voucher or four personal coin. Collect a chit for every third ordinary mailbag delivered. [The mainland post](messenger.md) and [Post of the Banks](letter.md) can improve the mail fee and express deadlines.
+Every completed post leg opens a one-way **Passenger connection**. Travel by light relay for a Coach chit, a Road voucher or four personal coin. Collect a chit for every third ordinary mailbag delivered. Relays keep the shortest route your post has completed between those stops. [The mainland post](messenger.md) and [Post of the Banks](letter.md) can improve the mail fee and express deadlines.
 
 ## The cost of a bad road
 
@@ -115,4 +115,6 @@ An inquiry needs three points. Each willing witness counts once. A public petiti
 
 Spirits raise heat by one on delivery or three on seizure. A legal trip with freight, passengers or mail cools it by one. Running empty after a failed pickup leaves heat unchanged. At eight heat new spirit runs stop. After three successes choose between buying the private list and closing the distillery line for a parish payment. The private list and the clerk’s unlisted seats each cut seizure risk by three points, down to a minimum of one percent.
 
-Meet two Road committee ambitions and reduce opposition below eight to incorporate. Workers’ shares end fatigue for a coin per paying leg. A royal charter adds three coin on occupied post legs and bans spirits. Selling the roadside leases brings 90 coin and ends toll income. The improved surfaces remain.
+Meet two Road committee ambitions and reduce opposition below eight to incorporate. Workers’ shares end fatigue for a coin per paying leg. A royal charter adds three coin on occupied post legs and bans new spirit loads. Change old orders before the next loading.
+
+Selling the roadside leases brings 90 coin, ends tolls and preserves your improved surfaces. The buyers reserve a **free seat** under **Passenger connections** across any chain of roads your company graded. No post run is needed. Extend their roads at any desk to reach new towns. The ride takes one hour per two links, rounded up. A faster paid relay stays available alongside it.

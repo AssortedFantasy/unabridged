@@ -25,10 +25,45 @@ function choices(m){
   return [0,1,2].filter(i=>m.depth===0||Math.abs(m.pos-i)<2||m.wedge)
 }
 const cargo=m=>m.bag.map(k=>ores[k][0]).join(', ')||'empty'
+// A chalk line remembers the approach, never the last door. Run every
+// cut against today's water and air, including vents and spent wedges.
+function dig(m,i){
+  const [,ore,count,,kind]=seams[m.depth][i]
+  m.air-=toll(m,i)
+  if(Math.abs(m.pos-i)>1)m.wedge=false
+  m.pos=i
+  m.depth++
+  m.path?.push(i)
+  for(let j=0;j<count;j++)m.bag.push(keys[ore])
+  if(kind==='vent')m.air++
+  if(kind==='wet')m.wet=true
+  if(kind==='cold')m.chill=true
+  if(kind==='hot')m.chill=false
+  if(kind==='soft')m.wedge=true
+  m.flood=(m.flood+1)%3
+}
+function chalk(c,add,m){
+  const path=c.f.chalk
+  if(m.depth||!path)return
+  const copy={...m,path:[],bag:[]}
+  let blocked=''
+  for(const i of path){
+    if(copy.air<toll(copy,i)){
+      blocked='Need '+(toll(copy,i)-copy.air)+' more air at '+seams[copy.depth][i][0]+'. Try rope or drain the cut.'
+      break
+    }
+    dig(copy,i)
+  }
+  add('chalkline','Follow the chalk to the fifth level',{group:'Mine',hours:4,disabled:blocked,
+    hint:path.map(i=>letters[i]).join(' → ')+(blocked?'':'. '+copy.air+' air left. '+cargo(copy)+(copy.wet&&!copy.dry?' · wet':'')+'.')},()=>{
+    c.f.cut=copy
+    c.log('The white lines on the roof end at an enormous thumbprint. Your thumb fits it. '+copy.air+' air left.')
+  })
+}
 export function pitScene(f){
   const m=f.cut
   if(!m) return 'The first cut costs one air plus one in the flooded column. Bring up a bag at any time. Rime on the west, Tongue in the middle, Rose on the east. Tide and Noon are deeper. The fifth level holds something left behind.\n\nFor a longer shift equip an iron candle at Nail Row or bring rope. Stock the plain forge with iron sand from the scree.'
-  const hint=m.depth===5?'A lift basket, empty. Its rope goes down instead of up.':m.depth===4?'At the bottom, behind three doors, you hear something breathing. The doors you have opened are '+(f.doors.map(i=>letters[i]).join(', ')||'none')+'.':'The next cut can shift one column either way. Return at any time.'
+  const hint=m.depth===5?'A lift basket, empty. Its rope goes down instead of up.':m.depth===4?'The doors you have opened are '+(f.doors.map(i=>letters[i]).join(', ')||'none')+'.':'The next cut can shift one column either way. Return at any time.'
   return 'Depth '+m.depth+'/5 · '+m.air+' air · '+(m.dry?'dry':letters[m.flood]+' flooded')+(m.wedge?' · wedge':'')+(m.chill?' · chilled':'')+'.\nBag · '+cargo(m)+'. '+(m.wet&&!m.dry?'Wet ore. Lose the first piece on exit.':'')+'\n\n'+hint
 }
 export function pit(c,add){
@@ -45,7 +80,7 @@ export function pit(c,add){
     const p=tool(c,'light'),lit=p?.kind==='light'
     const air=7+3*Number(lit)+Math.min(3,c.trait('dig'))+Number(c.rank('wild')>=4)
     add('cut','Enter the seams',{group:'Mine',hint:(lit?'Spend one candle use. ':'')+'Start with '+air+' air. Dig adds up to 3. Wild 4 adds one. Fire 2 chills the bag.'},()=>{
-      f.cut={depth:0,bag:[],air,pos:1,wedge:false,dry:false,wet:false,chill:c.trait('fire')>=2,rope:false,flood:c.rand(3)}
+      f.cut={depth:0,path:[],bag:[],air,pos:1,wedge:false,dry:f.resolution==='journey',wet:false,chill:c.trait('fire')>=2,rope:false,flood:c.rand(3)}
       if(lit) use(c,p)
       c.log('You take the air bladder from the peg. The more you breathe the tighter it will fit your chest.')
     })
@@ -63,7 +98,20 @@ export function pit(c,add){
     })
     return
   }
-  if(m.depth<5&&c.rank('lore')>=3&&!m.divert) add('course','Divert the flood',{group:'Mine',hours:0,hint:'Lore 3. Shift the flooded column one place east, once per descent.'},()=>{
+  chalk(c,add,m)
+  if(f.resolution==='hinge'&&!m.depth)add('halfway','Take the lower cage to level three',{group:'Mine',hours:0,hint:'Skip the first two cuts and their air costs. Start in the middle.'},()=>{
+    m.depth=2
+    c.log('Two Sus pull two levers. The cage stops exactly between them. Through the bars you see a beach covered in white teeth.')
+  })
+  if(f.resolution==='garden'&&m.depth&&!m.bloom){
+    const [name,k,count]=seams[m.depth-1][m.pos]
+    add('bloom','Grow a second seam · '+name,{group:'Mine',hours:1,disabled:m.air?'':'Need 1 air.',hint:'Once per descent. Spend 1 air for another '+count+' '+ores[keys[k]][0]+'.'},()=>{
+      m.air--;m.bloom=true
+      for(let j=0;j<count;j++)m.bag.push(keys[k])
+      c.log('You push one grain into the earth between two ticks. A bee makes a hundred journeys and a little tree grows round your hand, heavy with metal.')
+    })
+  }
+  if(!m.dry&&m.depth<5&&c.rank('lore')>=3&&!m.divert) add('course','Divert the flood',{group:'Mine',hours:0,hint:'Lore 3. Shift the flooded column one place east, once per descent.'},()=>{
     m.divert=true
     m.flood=(m.flood+1)%3
     c.log('The old survey cuts are still there under the moss. You prise a plug from the one marked with a blue cross.')
@@ -71,21 +119,17 @@ export function pit(c,add){
   if(m.depth<5) for(const i of choices(m)){
     const [n,ore,count,,kind]=seams[m.depth][i],cost=toll(m,i)
     add('dig'+i,letters[i]+' · '+n,{group:'Cut',hours:1,disabled:m.air<cost?'Need '+cost+' air.':'',hint:cost+' air for '+count+' '+ores[keys[ore]][0]+'. '+tricks[kind]},()=>{
-      if(Math.abs(m.pos-i)>1) m.wedge=false
-      m.pos=i
-      m.depth++
-      m.air-=cost
-      for(let j=0;j<count;j++) m.bag.push(keys[ore])
-      if(kind==='vent') m.air++
-      if(kind==='wet') m.wet=true
-      if(kind==='cold') m.chill=true
-      if(kind==='hot') m.chill=false
-      if(kind==='soft') m.wedge=true
-      m.flood=(m.flood+1)%3
+      dig(m,i)
       c.log(n+'. The shoring ticks once for every stone you put in the bag. '+m.air+' air remaining.')
+      if(m.depth===5&&m.path?.length===5){
+        if(!f.chalk)c.log('You chalk the turns on the roof. Next trip you can follow the same four cuts and pick another door.')
+        f.chalk=m.path.slice(0,4)
+      }
       if(m.depth===5&&!f.doors.includes(i)){
         f.doors.push(i)
-        c.log([
+        if(f.resolution){
+          c.log(({journey:'Behind the door, a row of empty hooks where the street used to hang.',hinge:'A girl passes on the stairs below. She looks up just in time to catch you looking down.',garden:'A white petal slips through the grille. It takes the rest of the shift to fall into your palm.'})[f.resolution])
+        }else c.log([
           'Through a small barred window you see a schoolroom. A boy is halfway out of his desk. A piece of chalk hangs in midair. On the blackboard someone has written the date of the Reversal.',
           'A woman is running for the lift. You recognise the tattoo of a little saw on her wrist. Old Su, thirty years younger. A lamp is spilling oil from her other hand. Each drop hangs separately in the air.',
           'Behind the drain door an orchard is in flower. You can see a bee halfway inside a blossom. You wait your last minute to see whether the bee will come out. It does not.'
@@ -93,7 +137,7 @@ export function pit(c,add){
         if(f.doors.length===3){
           c.mark('witness','Looked through all three doors under Stoke')
           c.give('fireDial')
-          c.log('Three little slivers of glass have worked their way into your glove. They make a dial. You can hear it trying to tick. Show it at the old lift.')
+          c.log('Three little slivers of glass have worked their way into your glove. They make a dial. '+(f.resolution?'It keeps perfect time.':'You can hear it trying to tick. Show it at the old lift.'))
         }
       }
     })

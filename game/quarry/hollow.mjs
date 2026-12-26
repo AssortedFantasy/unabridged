@@ -45,6 +45,16 @@ function good(h,seats,j){
 }
 const happy=(f,j)=>good(f.home,f.seats,j)
 const sheltered=f=>f.seats.filter((_,j)=>happy(f,j)).length
+// The mat stays at the upper left corner of each old room. When a wall
+// disappears, never choose between two households that now share a room.
+function followMats(f){
+  const seats=f.seats.map(i=>{
+    if(i<0)return -1
+    const [x,y]=f.home.plan[i]
+    return f.last.plan.findIndex(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)
+  })
+  return seats.map(i=>seats.indexOf(i)===seats.lastIndexOf(i)?i:-1)
+}
 function place(seats,j,i){
   const a=seats.slice(),k=i===-1?-1:a.indexOf(i)
   if(k!==-1)a[k]=a[j]
@@ -205,6 +215,11 @@ export function hollow(c,add){
       draw('keep'+i,(b?'Replace':'Keep')+' lodging '+(i+1),b?plot(b.home.plan):'Empty slot.',()=>{
         f.book[i]={home:f.home,seats:f.seats};c.log('You shut the deed in the hollow of a brick.')
       },'Store the current plan')
+    })
+    const seats=followMats(f),kept=seats.filter(i=>i>=0).length
+    if(kept)draw('mats','Move the walls around the doormats',plot(f.last.plan)+' · Keep '+kept+' households by their old top left corners. Shared rooms empty. '+sheltered({home:f.last,seats})+'/8 settled afterwards.',()=>{
+      f.home=f.last;f.seats=seats;f.inTown=''
+      c.log('Each family stands on its own mat while the hill goes through. Nobody lets go of the furniture.')
     })
     draw('recast','Take the latest hole',plot(f.last.plan)+' · '+f.last.grid.join(' / ')+'. All eight households will need seating again. Store this plan first to keep it.',()=>{
       f.home=f.last;f.seats=empty();f.inTown='';c.log('Ivy makes tea for the whole village while you put the walls back up.')

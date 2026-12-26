@@ -13,6 +13,7 @@ const eclipse=['go:green','go:market','buy:iron','buy:iron',row.slice(0),
 const build=[easy,play('@Hearth copies copybell @Row @Town found council lawsingers site0 buildshop site1 buildbath site2 buildcourt site3 buildmarket site4 buildcourt site5 buildpump month ruledrink month ruleold month rulework month rulelower month')]
 const align=play('@Lift wheel0x1 wheel0x1 wheel0x1 wheel0x1 wheel1x1 wheel2x1 wheel2x1 start')
 const save=play('descend walkschool chalk chair walkcage up descend walkschool walkgarden chorus sing walkschool walkcage up descend walkwheel listen listen gauge walkcage listen truth up descend lamp walkwheel walkgate plug walkwheel watch walkcage up')
+const tunnel=[row,play('@Cut wash cut drain dig1 dig1 dig1 dig1 dig1 haul wash cut drain chalkline dig0 haul wash cut drain chalkline dig2 haul')]
 const iron=' chargeore chargeore '
 const draw='draw pump pump '
 const ring='ring pump '
@@ -48,8 +49,9 @@ export default [
   {name:'the chain saves a rope',steps:[row,play('@Hearth makechain chargeore chargeore set pump set pump set bathair @Row pack wear:fireChain'),'go:red','go:fell','go:woods','go:green','helm','go:woods','cut:2','cut:1','wait','wait','wait','window','go:green','tell','go:woods','home'],check:c=>c.done('core:home')&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'a sabre for the boards',steps:[row,play('@Hearth '+sword+' @Row pack wear:fireSabre'),'go:red','go:fell','go:woods','go:green','go:listsYard','lists:bea','lists:stop','lists:cut'],check:c=>c.at==='listsYard'&&c.rank('blade')>2&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'dinner bell',steps:easy,check:c=>c.f.houses.singers.done===1&&c.f.rack.length===0},
-  {name:'clock pin',steps:[build,align,save,play('@Town @Row @Cut scree @Hearth '+hammer+' @Cut @Lift pin')],check:c=>c.done('fire:hinge')},
-  {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
+  {name:'clock pin',steps:[build,align,save,play('@Town @Row @Cut scree @Hearth '+hammer+' @Cut @Lift pin @Cut cut halfway dig1')],check:c=>c.done('fire:hinge')&&c.f.cut.depth===3&&c.f.cut.bag.length===3},
+  {name:'the street',steps:[build,align,save,play('street @Cut cut dig1 dig0 haul')],check:c=>c.done('fire:journey')&&c.count('fireTongue')===2},
+  {name:'chalk routes and a second crop',steps:[tunnel,align,save,play('descend walkschool walkgarden ask walkschool walkcage up still @Cut wash cut drain chalkline dig1 bloom haul')],check:c=>c.done('fire:garden')&&c.has('fireDial')&&c.count('fireSun')===15},
   {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'the hearing',steps:[hearing,'fire:crossglass'],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
   {name:'Brass shields after the fire',steps:[alarm,'fire:brigStory','fire:brigmain','go:fireLane','go:fireRow','go:red','go:fell','go:sky','go:clock','go:brass','go:foundryHall','go:foundryStable','go:foundryShed','foundry:governor'],check:c=>c.has('fireGovernor')&&c.f.brigade.verdict==='main'&&c.done('fire:marks')&&c.state.flags.foundry.governor},

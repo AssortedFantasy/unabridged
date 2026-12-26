@@ -204,7 +204,7 @@ function onCall(c,add){
   sub(c,add,'logs','Reports and forecast','Predict the outcome of current orders.')
   neighbours(c,add,r,false)
   intervention(c,add,r)
-  add('next','Wait until watch '+(r.turn+1),{group:'Relief orders',hours:r.next-c.hour,hint:'All ordinary actions advance the clock too.'},()=>{
+  add('next','Wait until watch '+(r.turn+1),{group:'Relief orders',scheduled:true,hours:r.next-c.hour,hint:'All ordinary actions advance the clock too.'},()=>{
     c.log('A smudge of grey on the horizon. The runners are coming in.')
   })
 }

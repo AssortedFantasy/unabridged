@@ -15,7 +15,7 @@ export const office=()=>({read:0,orders:[],delegate:'',welcome:false})
 export function next(f){
   if(!f.pours)return 'Pour a charge at the casting floor.'
   if(!f.team.length)return 'Assemble your first pony in the stable.'
-  if(!f.loads)return 'Run pickups ADH for sixteen pulses at the dispatch drum to bring back charges.'
+  if(!f.loads&&!f.mail)return 'Run pickups ADH for sixteen pulses at the dispatch drum to bring back charges.'
   if(!f.mail)return 'Letters come from E. Try BEFG on one pony and C on another, both clockwise.'
   if(f.read<4)return 'Read the post in the wages office · '+f.read+'/4 read, '+(f.mail-f.read)+' waiting.'
   if(!f.delegate)return 'Choose who goes down at the wages office.'

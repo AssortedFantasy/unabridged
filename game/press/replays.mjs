@@ -22,6 +22,8 @@ const allBefore=[pair,route('ink'),p('asktide'),route('spire'),p('askstrand'),ro
 const report=(s,a)=>[front(s),p(a.split(' ').map(k=>'use'+k).join(' ')),awaitPost]
 const government=[allBefore,report('votes','sole tally mould'),report('flood','tide gear rain'),report('loan','strand bill treaty'),into,p('vote')]
 const launch=[p('war'),{id:'press:mast',answer:'Gravel and Bone'},{id:'press:pen',answer:'Dent'}]
+const paper=[route('green market'),'exchange:enter','exchange:browse','exchange:list4','exchange:inspectexPaper','exchange:buy','exchange:exit']
+const club=[paper,'buy:oil','buy:oil','buy:oil',route('quay free spire ink pressRoom'),p('start'),launch,p('targetjack startwar cluboil')]
 const take=s=>p('target'+s+' startwar lie lie real lie own')
 const allPapers=[begin,launch,take('jack'),take('lash'),p('targetrise startwar sellout buyrun lie real lie pulp profit inscribe')]
 const complete=[government,room,p('askcellar askpartner'),into,p('askname'),route('ink'),p('down askhorns up asktrack'),route('veil'),p('askvisitor'),
@@ -30,6 +32,12 @@ const complete=[government,room,p('askcellar askpartner'),into,p('askname'),rout
   report('rights','writ fragment proof'),report('road','scale diver track'),report('type','type partner name'),into,p('billdeeds passdeeds billcharge passcharge billopen passopen'),
   'go:ink',p('down boat0 vent boat1 vent boat2 rescue up'),into,p('commune chair'),room,p('credit sell')]
 export const tests=[
+  {name:'Readers supplied while chasing a different paper',steps:[club,p('warback targetlash startwar'),route('ink spire brass'),'rest',p('redeemjack'),route('spire ink pressRoom'),p('warback targetjack real')],
+    check:c=>!c.has('oil')&&!c.has('exPaper')&&c.f.divisions.jack.stake===3&&c.f.trust===3&&c.f.divisions.jack.articles[0].lead.includes('delivered')},
+  {name:'The warehouse honours a bid after another clearing',steps:[club,route('ink spire brass'),'exchange:enter','exchange:browse','exchange:list1','exchange:inspectoil','exchange:lot3','exchange:store','exchange:clear','exchange:exit',p('releasejack')],
+    check:c=>!c.has('oil')&&!c.state.flags.exchange.towns.brass.bin.oil&&c.count('coin')===3*c.f.divisions.jack.club.price&&c.f.divisions.jack.club.state==='kept'},
+  {name:'A lie sets unpaid coupons alight',steps:[club,p('lie past0 real')],
+    check:c=>c.f.losses===1&&c.f.divisions.jack.stake===1&&c.f.divisions.jack.articles[0].lead.includes('unpaid')&&!c.f.divisions.jack.articles[1].lead.includes('unpaid')},
   {name:'Nell writes the next sheet',steps:[nell,room,p('people rereadbath replybath back old archive1')],
     check:c=>c.done('press:replybath')&&c.f.issues[0].reply==='bath'&&c.f.seats[0]===-1&&c.f.trust===3&&c.f.issues[0].state==='upheld'},
   {name:'Pay for the tubs instead',steps:[nell,room,p('people mendbath back')],

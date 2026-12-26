@@ -248,7 +248,7 @@ export default {
     if(f.pool&&!c.done('logic:light'))notes.push('Lower Bell beneath the House of Shares · '+Object.keys(f.pool.wins).length+'/11 dives.')
     if(!f.wins.cradle)notes.push('Finish The missing tooth at Tay’s Wheel Shed in the Ninth Borough.')
     if(f.shift)notes.push('Short Line · '+f.shift.p.name+(f.shift.done?' ready to collect.':' in production.'))
-    for(const [id,p] of Object.entries(f.posts))if(p.failed||p.earned)notes.push(p.failed?'Repair '+services[id].name+' on Eight Doors Lane.':p.earned+' parcels at '+c.place(papers[id][0]).name+'.')
+    for(const [id,p] of Object.entries(f.posts))if(p.failed||p.earned)notes.push(p.failed?'Repair '+services[id].name+' on Eight Doors Lane.':p.earned+(p.earned===1?' parcel at ':' parcels at ')+c.place(papers[id][0]).name+'.')
     if(f.apprentice&&!f.free)notes.push('Bring a blank reed and a split escapement to the House of Shares for the pupil.')
     if(f.testimony&&!f.charter)notes.push('The House of Shares is accepting a wage petition.')
     return notes.join(' ')||undefined

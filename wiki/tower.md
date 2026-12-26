@@ -25,15 +25,19 @@ Open channels connect across shared edges. The well touches N, W, E and S. The f
 
 Wet groves accumulate one salt per working harvest, up to three. Each salt costs two grain in yield. Scrape it off for salt to carry away, dry the ground for a harvest, or work an adjacent wet marsh. Wet all eight districts at harvest to gain a Lake seed. Open it at Ibis Gate for five herbs and ten city grain.
 
+Close and reopen an existing channel in one hour each way without spending brick. Closing a gate can cut water to neighbours. **Fit a counterweight** for two brick and one tablet to reverse the gate after each harvest. The arrow on the plan shows its next setting. The sill and upstream gates still matter. Lock the gate to suspend the cycle. Try starting two loam groves in opposite positions so one dries out while the other bears a full crop.
+
 ### Building upward
 
 The six storeys need increasing amounts of brick, tablets and families. The final floor needs eight families. The fifth storey needs one support and the sixth needs two in total. Build a mortal truss for 6 brick and 3 tablets or bargain with a god for each support.
 
 ## Connections
 
+Install tackle or a pump house at the Well of Doors through [The Open Bench](wright.md) and the crew supplies counterweights for free. Once fitted, they work even if you take the machine away.
+
 A caravanserai allows brick exports and a freight train to Penny Fold in [The Five Mouths](road.md). Its Ford fan also shortens the journey. Visit Cloth City in [The House in the Grass](nomad.md) after founding Babel.
 
-After opening [The Twelve Yards](exchange.md), **Gate workshops** can turn Hard wheat, Fired brick, Potter’s clay and Rag paper into city supplies. Hard coal fires a kiln overnight. Fit a flywheel, a water register and a dormitory to raise the water level, protect N and W from salt and house two extra families. Craft, lore and heart can waive the fitting charges.
+After opening [The Twelve Yards](exchange.md), **Gate workshops** can turn Hard wheat, Fired brick, Potter’s clay and Rag paper into city supplies. Hard coal fires a kiln overnight. Fit a flywheel, a water register and a dormitory to raise the water level, protect N and W from salt and house two extra families. Workers can still help turn the screw when the flywheel alone leaves the flood below 2. Craft, lore and heart can waive the fitting charges.
 
 Choose one export line. Have enough supplies before calling harvest and staff the required district. Finished goods arrive in your bag in addition to normal production. At Ibis Gate health 7 or higher, the line gives one extra unit. Halt it before the harvest if you need the grain. Three trade harvests and Bell bronze let you set relief rates and supply Ibis Gate in a food crisis.
 

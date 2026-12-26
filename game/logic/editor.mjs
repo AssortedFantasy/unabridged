@@ -119,6 +119,7 @@ export function editor(c,show){
       add('pattern'+id,name,hint,()=>offer(r,name))
     }
     if(f.learned.length) add('teacher','Wool’s own work','Inspect the last strip learned from your runs.',()=>page('teacher','Wool feeds a strip back out, still warm.'))
+    if(f.free&&f.apprentice)add('keepsake','The pupil’s gift · '+f.apprentice.name,'A copy of the first lesson Wool passed, kept even as Wool learns new rules.',()=>offer(f.apprentice.strip,'The pupil’s gift'),'','Gifts')
   }
   if(e.page==='teacher') add('imitate','Make a copy of Wool’s strip','Put the learned rules in this slot.',()=>offer(f.learned,'Wool’s work'))
   if(e.page==='confirm') add('yes','Replace '+names[e.to],'Keep one undo.',()=>{

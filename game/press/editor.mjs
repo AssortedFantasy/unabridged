@@ -179,7 +179,7 @@ export function tick(c,from,to){
   }else finish(c,e,'upheld')
 }
 
-function print(c){
+function print(c,hours){
   const f=c.f, e=f.draft
   e.outlets=carriers(f)
   const fare=baseFare(c,e)
@@ -189,7 +189,7 @@ function print(c){
   f.issues.push(e)
   f.draft=blank()
   f.tab='desk'
-  f.due=c.hour+2+Number(printer(f))+4
+  f.due=c.hour+hours+4
   c.give('coin',fare)
   c.xp('craft',2)
   c.mark('issue','Published the Little Gull')
@@ -433,9 +433,9 @@ function layout(c,add,d){
     d.run=id
     c.log(label+'. '+hint)
   },hint)
-  add('print','Print issue '+ordinal(f),{group:news,hours:2+Number(printer(f)),cost:special(f,d)?{}:cost(c,d),
+  const issue=add('print','Print issue '+ordinal(f),{group:news,hours:2+Number(printer(f)),cost:special(f,d)?{}:cost(c,d),
     disabled:d.copy.length?'':'Set at least one exhibit.',
-    hint:'Earn '+baseFare(c,d)+' coin. File closes once printed. '+(reason?'An injunction is certain. You can follow up at the office.':'Ready for release.')},()=>print(c))
+    hint:'Earn '+baseFare(c,d)+' coin. File closes once printed. '+(reason?'An injunction is certain. You can follow up at the office.':'Ready for release.')},()=>print(c,issue.hours))
 }
 export function start(c){
   Object.assign(c.f,{start:true,know:[],tab:'desk',page:0,draft:blank(),trail:'',trust:2,issues:[],

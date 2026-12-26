@@ -64,6 +64,10 @@ The rival takes back a route on runs two and four unless you kill the story or h
 
 ## Connections
 
+Open [the Twelve Yards](exchange.md) and bring Rag paper to the circulation war to print buying club coupons. Once per title, choose one of two supplies. Readers advance one local wholesale bid and pay twice that on delivery, even if the price falls. BITE uses Lorn’s prices for delivery at Twelve Towers.
+
+Carry three units to the readers’ town before your next run against that paper. In Lorn or the Ninth Borough you can release all three from a local warehouse instead. Delivery earns a route and one trust. Printing any run against that title while you still owe the goods keeps the advance but costs two routes, one trust and adds two heat. The forecast already counts this. Other papers can run in the meantime.
+
 **Open the Sunday letters** at the counter for a separate collection of local news. A report arrives 24 hours after a covered event, even if you took charge later. A personal letter follows at 96 hours. These also cover smaller stories, from a family returning to Brackenford to the fate of the Little Gull’s missing-person ads. The letters have no deadline. Carry one at a time to the named place to restore one trust and receive a local gift. Return an undelivered letter to the box to change assignments.
 
 Heart plus speech of 4 or training with the [archive](archive.md) shortens a visit from three hours to one and doubles the gift. Equip your Publisher’s card for one speech. Answer three letters for the Reader’s satchel, which grants two haul and two speech.

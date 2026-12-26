@@ -144,7 +144,7 @@ export default {
    const group='Carrier’s office'
    if(f.page!=='home')menu(c,add,'home','Main desk','home','Return to the local office. Discard any unsaved draft.',group,()=>{f.draft=null;f.assign=false})
    if(f.page!=='log'&&f.logs.length)menu(c,add,'log','Read the dispatch book','log','Last 25 entries.',group)
-   if(Number.isFinite(due(c)))add('untilNext','Wait for the next movement',{group,hours:due(c)-c.hour,hint:'Next due '+date(due(c))+'.'},()=>c.log('A runner turns the small wheel on the board.'))
+   if(Number.isFinite(due(c)))add('untilNext','Wait for the next movement',{group,scheduled:true,hours:due(c)-c.hour,hint:'Next due '+date(due(c))+'.'},()=>c.log('A runner turns the small wheel on the board.'))
    if(busy(f).length)add('dayRun','Let a day pass',{hours:24,group,hint:'All authorised work advances. Other adventures also pass a day.'},()=>c.log('You watch a full day of departures.'))
    add('exit','Leave at '+centre(c,f.site),{group,hours:0},()=>leave(c))
  },

@@ -112,16 +112,17 @@ export function copy(f){
 }
 export function trial(f,score,count=1) {
   const next=copy(f)
-  let hours=0
+  let hours=0,float=0
   const trace=[]
   for(let i=0;i<count;i++)for(const k of score){
     const label=keyFor(next,k)
     const a=step(next,k)
     if(a.disabled)return {disabled:'Lap '+(i+1)+' · order '+(trace.length%score.length+1)+' · '+a.disabled,hours:0,trace}
     hours+=a.hours
+    float=Math.max(float,f.purse-next.purse)
     trace.push(label)
   }
-  return {next,hours,trace,net:next.purse-f.purse}
+  return {next,hours,trace,net:next.purse-f.purse,float}
 }
 export function book(f) {
   return towns.map((t,i)=>t+' · load '+goods[raw[i]]+' '+cost[i]+' · sell '+Object.entries(bids[i]).map(([g,v])=>goods[g]+' '+v).join(', ')).join('\n')+

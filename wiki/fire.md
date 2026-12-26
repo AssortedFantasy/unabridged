@@ -37,6 +37,7 @@ The drowned cut is off Nail Row. Sift the scree for four plain ore. The salt hou
 - The flood moves east after each cut. The flooded column costs an extra air. A **wet seam** can cost the first ore in the bag when you leave. Drain the cut with wood to prevent both.
 - Hot seams cost two extra air unless you have a chill from a cold seam or fire resistance 2. Air vents refill one after payment. Lore 3 can redirect the flood once.
 - You can haul up at any time for free. Bring a rope for four extra air, an equipped iron candle for three, dig for up to three or wild 4 for one. Look for Tide from the second level and Noon from the third. There are also refining recipes at the surface.
+- Reach level five from the top to chalk the first four turns. Follow the line next trip for the same four hours, air costs and ore. Check the new flood first. Drain the cut or hang a line if needed. Pick the last door yourself.
 
 ## Equipment and connections
 
@@ -125,3 +126,5 @@ From zero turn Hour four times, Minute once and Bell twice. The city below repea
 4. Catch the lamp. Go through the governor to the gate. Light the float and return to the governor. Relieve the watch, return to the station and raise the cage.
 
 The final choice is permanent. Bring up the lower street to move the town upstairs. Join the clocks to link both cities after hearing Su and selecting a piece with at least five bite and give. To preserve a garden of slow time, first return to the orchard after all three rescues and ask the gardener. All three conclusions unlock the reverse-fire quench.
+
+The choice changes future mining trips. The upper street’s watch keeps every new descent dry. Linked clocks let you skip the first two cuts for free, giving up their ore and starting in the middle. The garden lets you spend one air and one hour to grow another full yield of your last cut, once per descent.

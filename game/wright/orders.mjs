@@ -2,7 +2,7 @@
 // stays with the family. The named later scenes alter the hearing, kit,
 // supply routes and each other's lives without a global expiry timer.
 import {report,pairText,pairActions} from './pair.mjs'
-import {open,active,pages,turns} from './bench.mjs'
+import {open,active,adjust,pages,turns} from './bench.mjs'
 import {prove,title,metrics,forms} from './model.mjs'
 import {works} from './local.mjs'
 export const clients=[
@@ -189,9 +189,10 @@ export function orderActions(c,add){
     open(c,'board',f.pin>=0?'A brass pin holds the request to the margin.':'You remove the pin.')
   })
   a('advice','Ask the sawyer','Get a design hint.',()=>c.log(j.tip))
-  a('deliver','Hand over the machine','Permanent. They pay '+j.pay+' coin. Return after '+j.wait+'h for news.',()=>{
+  if(r&&!fit(j,prove(r)).works)adjust(c,add,m=>fit(j,m).works)
+  const delivery=a('deliver','Hand over the machine','Permanent. They pay '+j.pay+' coin. Return after '+j.wait+'h for news.',()=>{
     f.pack.shift()
-    f.done[k]={due:c.hour+2+j.wait,heavy:prove(r).mass>=12,rig:title(r)}
+    f.done[k]={due:c.hour+delivery.hours+j.wait,heavy:prove(r).mass>=12,rig:title(r)}
     report(c,j,r)
     if(f.pin===f.client)f.pin=-1
     c.give('coin',j.pay);c.xp('heart',2);c.mark(k,'Built for '+label(j))

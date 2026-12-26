@@ -25,11 +25,18 @@ For a first survey, work Widow’s Yard at Copper Delve. Take a free core, then 
 
 ### Work the ground
 
-Give a day for four cooperative shifts, rent six shifts or buy permanent working rights. The cooperative keeps part of the main yield. Deliver the owners’ requested public work for a permanent charter and eight coin. Deep levels require rights and at least one core on the preceding level to descend.
+Give a day for four cooperative shifts, rent six shifts or buy permanent working rights. The cooperative keeps part of the main yield. Days you give during a lease add cooperative shifts after your paid shifts. Deliver the owners’ requested public work for a permanent charter and eight coin. Deep levels require rights and at least one core on the preceding level to descend.
 
 Follow a seam one column in the stated direction, wrapping between A and D. At level three shift another two columns. Dig and might cut working time, haul boosts the bed yield, and lore and sight help recover trace finds. A fresh face pays more for the first two cuts.
 
 Check water, strain and spoil before working. At their limits, drain, bring down loose rock or regrade the bank. Props and pipe drains reduce future costs. Rain and frost can make surface work harder.
+
+**Regrade and replant** at six spoil to reclaim the bank. Under **Land rights**, build watercress beds with a Kerbed paver or a stone press with a Dressed block. You can replace one with the other by paying for the new work. Each district keeps its own bank.
+
+- Flood the beds to remove as many pairs of water and spoil as possible. Each pair yields one herb. Leave a wet face undrained for a larger crop.
+- Press three spoil into a Dressed block at the cost of two strain. Clear strain first if it exceeds three. Both works can reopen a face closed by full spoil.
+
+Packed stone from [the Cutaway](quarry.md) also works. Use Wind chalk in place of a paver or a Heel of walking trap in place of a block.
 
 **Mixed loads** go into six portable sorting trays. Lift magnetic grains with a lodestone from C1 at Copper Delve. Wash by settling grade or break away soft inclusions. A tray containing just one material tips straight into your bag and counts towards the sorting rack. Hand sorting recovers everything more slowly. Backfilling spends a tray to repair its original bank.
 

@@ -5,7 +5,7 @@ import {terrain,night,weatherAt} from './roads.mjs'
 import {fighter,can,resolve,cost,phase} from './beat.mjs'
 import {distance,plan,tell,clamp} from './mind.mjs'
 import {calls,utter,remembered,memory} from './origins.mjs'
-import {result,support,vowHint} from './saga.mjs'
+import {result,support,vowHint,vowName} from './saga.mjs'
 import {forecast,options,patientScene,outcome as patientOutcome} from './stretcher.mjs'
 
 const titles={dry:'road',thorn:'briars',wall:'cover',mud:'mud',pool:'water',fire:'fire',ward:'rune',frost:'ice'}
@@ -60,7 +60,7 @@ export function scene(c){
   const p=fighter(c),foe=beasts[b.id]
   if(b.result==='win'){
     if(b.id==='road') return 'The teeth are coming together. Between them hangs a cord thicker than a man’s thigh. Far down its length you can see the white faces of the swallowed. The road knows it is beaten. It waits for you to name its master.'
-    return foe.name+' · '+(b.nerve<=0&&b.hp?'surrendered':'down')+'. '+(memory(f,b)?.extra||'Choose what becomes of the defeated.')+' '+(f.oath?'Vow · '+f.oath+'.':'')+patientScene(b)
+    return foe.name+' · '+(b.nerve<=0&&b.hp?'surrendered':'down')+'. '+(memory(f,b)?.extra||'Choose what becomes of the defeated.')+' '+vowName(f,b)+patientScene(b)
   }
   const part=b.parts[b.target]
   let line=foe.name+' · life '+b.hp+'/'+b.max+' · nerve '+b.nerve+' · armour '+armour(b)+' · '+(part?part.name+' '+part.hp:'body')+
@@ -68,6 +68,7 @@ export function scene(c){
     (b.aim?' · aimed':'')+(b.ambush?' · behind':'')+(b.riposte?' · counter ready':'')+(b.venom?' · coated '+b.venom:'')+(effects(b.self)?' · '+effects(b.self):'')
   line+='\n\n'+map(b)+'\nRange '+distance(b)+' · '+b.weather.kind+(b.night?' at night':'')+' · beat '+(b.round+1)+'/28. '+tell(b)+'.'
   if(phase(b)) line+='\n'+phase(b)
+  if(f.oath) line+='\n'+vowName(f,b)
   if(b.watched) line+='\nThey know your '+b.watched+' timing. Change moves for one beat or their next close attack will bypass it.'
   if(b.echo) line+='\nYour double knows '+schools[b.echo].name+'. It absorbs five from that school until you break its face.'
   if(b.tab==='anatomy') line+='\n\nCalled shots lose 2 force, reduced by focus and aim. A disabled part changes the fight immediately. Shattering it costs three nerve.'

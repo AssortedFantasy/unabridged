@@ -27,6 +27,8 @@ Each tree has its own season. **Turn** advances from spring to summer, autumn, w
 
 For one lamp oil run 12 watches while away, including the first hour of winding. Only booked watches change trees. Panniers hold 50 of each variety and 99 feathers. Pack four of a kind for a choice fruit, cook the first four for six health, sell three of each for 14 coin or grind six feathers into a gem.
 
+Press four of one kind into syrup in an hour. The first bottle of each kind also leaves a reusable stop. Pear delays a bee by one beat, quince two, medlar three, cherry four, fig five and plum six. In your own beds choose **Move the launch gates** and time a row. A delayed bee keeps its number for ties, and the flight still ends on beat 24. The sheets remember your timing.
+
 ## Under the hive
 
 After attending to the stair, go under the hive at the apiary. Rehearse in the mirror. Exposed ends are at the left. Pull two matching ends together or lift one into the thimble to expose the next. If stuck, undo or start again. A gem buys a second holder. A fitting-room lens from the Lower Bell also gives you a second holder for free.

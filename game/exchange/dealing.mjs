@@ -83,6 +83,12 @@ export function detailText(c){
     (useOf[k]?'\nHousehold use · '+useOf[k]:'')+(t.orders[k]?' · outside orders '+t.orders[k]:'')
 }
 const bins=(c,k)=>c.f.towns[c.f.port].bin[k]||0
+function sizes(c,add,group){
+  const f=c.f
+  for(const size of [1,3,6])if(f.n!==size)add('lot'+size,'Order '+size,{group,hours:0,hint:'Select quantity for trades, warehouse and freight.'},()=>{
+    f.n=size; c.log('You ask for the terms on '+size+'.')
+  })
+}
 function trade(c,add){
   const f=c.f,k=f.item,p=f.port,n=f.n,t=f.towns[p],qty={[k]:n}
   const buy=quote(f,p,k,n,true),sell=quote(f,p,k,n,false)
@@ -90,9 +96,7 @@ function trade(c,add){
   const canSell=held(c,k)>=n, hasBin=bins(c,k)>=n
   const bid=space(f,p,k)>=n
   const group=groupNames[0]
-  for(const size of [1,3,6])if(n!==size)add('lot'+size,'Order '+size,{group,hours:0,hint:'Select quantity for trades, warehouse and freight.'},()=>{
-    f.n=size; c.log('You ask for the terms on '+size+'.')
-  })
+  sizes(c,add,group)
   const record=n=>{
     f.deals++
     if(n>0)f.sold+=n
@@ -122,7 +126,7 @@ function trade(c,add){
 }
 // Substitution is deliberate, one non-equipped item at a time. Avoid
 // rewarding the destruction of unrelated unique quest keepsakes.
-const alternate={wood:'wood',ore:'ore',cloth:'cloth',exWool:'wool',exFlax:'fiber',exMilk:'milk',exWax:'wax',exHide:'hide',exGrape:'fruit',exWheat:'grain',exCoal:'coal',exClay:'clay',exTin:'tin',exCopper:'copper',iron:'iron',exOak:'hardwood',salt:'salt'}
+const alternate={wood:'wood',ore:'ore',cloth:'cloth',fish:'catch',exWool:'wool',exFlax:'fiber',exMilk:'milk',exWax:'wax',exHide:'hide',exGrape:'fruit',exWheat:'grain',exCoal:'coal',exClay:'clay',exTin:'tin',exCopper:'copper',iron:'iron',exOak:'hardwood',salt:'salt'}
 function manual(c,add){
   const f=c.f,k=f.item,r=mills[k],p=f.port
   const group='Day work'
@@ -154,10 +158,23 @@ function manual(c,add){
   let count=0
   for(const input of Object.keys(r.inputs)){
     if(!alternate[input])continue
-    for(const sub of c.tagged(alternate[input])){
-      if(sub===input||sub===k||sub in r.inputs||held(c,sub)<r.inputs[input]||c.items[sub].slot||!c.items[sub].value||count>=5)continue
+    const stock=c.tagged(alternate[input]).filter(sub=>sub!==k&&!(sub in r.inputs)&&!c.items[sub].slot&&c.items[sub].value)
+    for(const sub of stock){
+      if(held(c,sub)<r.inputs[input]||count>=5)continue
       const inputs={...r.inputs,[sub]:r.inputs[input]}; delete inputs[input]
       make('make'+input+sub,'Use '+c.item(sub).name+' for '+short(input),inputs); count++
+    }
+    // A two-unit input can also come from two different stocks. Keep each
+    // choice explicit so the ordinary recipe never spends a named catch.
+    if(r.inputs[input]===2&&held(c,input)<2){
+      const options=held(c,input)?[input,...stock]:stock
+      for(let i=0;i<options.length&&count<5;i++)for(let j=i+1;j<options.length&&count<5;j++){
+        const a=options[i],b=options[j],inputs={...r.inputs}
+        delete inputs[input]
+        inputs[a]=inputs[b]=1
+        make('pair'+input+'_'+a+'_'+b,'Pair '+c.item(a).name+' with '+c.item(b).name,inputs)
+        count++
+      }
     }
   }
 }
@@ -171,40 +188,41 @@ export function detail(c,add){
   manual(c,add); investment(c,add)
 }
 export function comparisonText(c){
-  const f=c.f
-  return f.n+' '+short(f.item)+' · '+rates(f,f.port,f.item)+' here. Indicative net bids deduct ordinary freight from the current destination price. Incoming loads can change the price.'
+  const f=c.f,k=f.item,n=f.n,p=f.port
+  const cost=onHand(f,p,k)>=n?'buy here for '+quote(f,p,k,n,true):'only '+onHand(f,p,k)+' for sale here'
+  return n+' '+short(k)+' · '+cost+' · bag '+held(c,k)+' · stored '+bins(c,k)+
+    '\nNet deducts your freight and allows for earlier loads. The counter pays today’s bid for the whole lot. Neither figure deducts purchase costs. Prices can change on the way.'
 }
 export function compare(c,add){
   const f=c.f,k=f.item,n=f.n,pathsBy=paths(f,f.port)
-  let entries=ports.filter(p=>p!==f.port).map(p=>{
-    const path=pathsBy[p],q=space(f,p,k),count=onHand(f,p,k)
-    const net=q>=n?quote(f,p,k,n,false)-freight(path,n):null
-    return {p,path,q,count,net}
-  })
-  entries.sort((a,b)=>(b.net??-999)-(a.net??-999))
-  entries.forEach(({p,path,q,count,net},i)=>{
-    add('dest'+p,portName(p)+' · '+(net===null?'full':'net '+net),{group:i<6?'Best destinations':'Other destinations',hours:0,
-      hint:rates(f,p,k)+' · '+atSea(f,p,k,c.hour+path.hours)+' ahead for sale · '+path.hours+'h · room '+q},()=>{
+  const entries=ports.filter(p=>p!==f.port).map(p=>shipping(c,p,pathsBy[p]))
+  entries.sort((a,b)=>b.net-a.net||a.path.hours-b.path.hours)
+  entries.forEach(({q:p,path,ahead,take,net},i)=>{
+    const room=space(f,p,k),counter=room>=n?quote(f,p,k,n,false):'room for '+room
+    add('dest'+p,portName(p)+' · net '+net+' · counter '+counter,{group:i<6?'Best destinations':'Other destinations',hours:0,
+      hint:rates(f,p,k)+' · '+path.hours+'h · '+ahead+' ahead for sale · sell '+take+'/'+n},()=>{
       f.dest=p;f.page='ship'; c.log('A finger runs along the map from '+nameOf(c)+' to '+portName(p)+'.')
     })
   })
+  sizes(c,add,'Order size')
   add('goods','Back to this good',{hours:0},()=>{f.page='quote';c.log('The clerk reopens the stock card.')})
 }
-function shipping(c){
-  const f=c.f,k=f.item,n=f.n,p=f.port,q=f.dest
-  const path=paths(f,p)[q]
+// The ranking and order ticket share one arrival estimate, including loads
+// already dispatched for the same hour and the personal carriage rate.
+function shipping(c,q=c.f.dest,path=paths(c.f,c.f.port)[q]){
+  const f=c.f,k=f.item,n=f.n,p=f.port
   const reduction=Math.floor((c.trait('haul')+Math.min(3,c.rank('lore')))/2)+(f.charter==='fleet'?1:0)
   const amount=Math.max(1,freight(path,n)-reduction)
-  return {k,n,p,q,path,amount}
-}
-export function shipText(c){
-  const f=c.f,{k,n,p,q,path,amount}=shipping(c)
   const ahead=atSea(f,q,k,c.hour+path.hours)
   const take=Math.min(n,Math.max(0,space(f,q,k)-ahead))
   const net=quote(f,q,k,take,false,onHand(f,q,k)+ahead)-amount
+  return {k,n,p,q,path,amount,ahead,take,net}
+}
+export function shipText(c){
+  const f=c.f,{k,n,q,path,amount,ahead,take,net}=shipping(c)
   return n+' '+short(k)+' to '+portName(q)+' · '+amount+' coin freight · arrive '+due(c.hour+path.hours)+
     '\n'+routeName(path)+'\nDestination · '+rates(f,q,k)+' · '+(f.towns[q].bin[k]||0)+' stored there.'+
-    '\nWith '+ahead+' units ahead for sale at today’s prices, sell '+take+' of '+n+' · '+sign(net)+' coin after freight, before purchase costs.'+
+    '\nWith '+ahead+' ahead for sale at today’s prices, sell '+take+' of '+n+' · '+sign(net)+' coin after freight, before purchase costs.'+
     '\n\nAn arrival sale takes the bid then. Payment goes to company funds. Anything unsold stays in the destination warehouse.'
 }
 export function order(c,add){

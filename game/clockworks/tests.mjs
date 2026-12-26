@@ -11,6 +11,8 @@ const set=(k,t,n)=>r('channel'+k,'tool'+t,'step'+n)
 const trial=i=>r('cases','case'+i)
 const revive=[first,play(1,'E2T E4T A4T A2E'),play(2,'E1W E5W'),play(4),play(5,'E1S E4E'),play(6,'C2N C1E C4S C5E')]
 const orchard=['go:clockworksRound',r('join')]
+const pearStop=[first,orchard,r('wind3','store','syrup','press0'),'go:clockworksYard',move('menu'),move('open7'),
+  draw('A3R B3B A1Y B1B C1Y'),...['gates','gate1','time3','delay1','done','file','save0','done','work1','gates','time3','delay0','done'].map(move)]
 const pool=steps=>steps.split(' ').map(s=>'logic:pool'+s)
 const pins='0 04 0 01 03 13 03 34 23 23 12 2 24 1 12 14'.split(' ').map(v=>move(v.length===1?'hold'+v+'4':'pin'+v))
 const dine=id=>move('dine'+id)
@@ -24,6 +26,8 @@ function seat(a,b){
   return [...steps,dine('play')]
 }
 export const tests=[
+  {name:'Syrup puts the first bee between the second bee’s prints',steps:[pearStop,'wait',move('ribbon'),move('file'),move('load0'),move('orders'),move('pin1'),move('pay')],
+    check:c=>c.f.ribbon==='PGG'&&c.f.paid.includes(1)&&c.has('clockworksSyrup')&&c.f.round.basket[0]===2&&c.f.dye.G===2&&c.f.dye.P===1},
   {name:'dinner in the great eye',steps:[revive,move('below'),move('mirror'),pins,move('unpin'),dine('start'),dine('hear1'),dine('back'),
     seat('251430','012345'),seat('012345','415023'),seat('415023','204351'),seat('204351','031245'),
     ...['teach','bottom','leave','seat1','seat3','seat4','seat5','teach','bottom','leave','seat1','seat6','seat4','seat3','teach','bottom','leave'].map(dine),

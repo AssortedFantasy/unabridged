@@ -1,4 +1,4 @@
-import {ends,lifts,goods} from './works.mjs'
+import {ends,lifts,goods,trial} from './works.mjs'
 import {menu} from './helm.mjs'
 const personal=[
   ['tank','Add a summit cistern',7,'Seven head instead of four. Fill at the pumps.','The keeper can tell you to an inch where the high mark runs on each drowned tree.','dust'],
@@ -21,10 +21,12 @@ export function yard(c,add){
     function design([k,title,price,effect,flavour,lot],i){
       const boat=i==null
       if(boat?f[k]:f[k][i])return
-      const used=g===lot,amount=used?0:price
-      add(k+(i??''),title+' · '+(used?goods[lot]:price+' slips'),{
+      // Retain the old cargo action ID when a suitable lot is available.
+      function offer(used){
+      const amount=used?0:price
+      add(k+(i??'')+(!used&&g===lot?'Cash':''),title+' · '+(used?goods[lot]:price+' slips'),{
         group:boat?'Boat and supply':lifts[i],disabled:f.purse<amount?'Short of slips.':'',
-        hours:c.rank('craft')>=3?1:2,hint:effect+' '+(used?'Uses your bow lot.':'Or bring '+goods[lot]+' at the bow.')
+        hours:c.rank('craft')>=3?1:2,hint:effect+' '+(used?'Uses your bow lot.':g===lot?'Keep the bow lot.':'Or bring '+goods[lot]+' at the bow.')
       },()=>{
         if(used)f.deck.shift()
         f.purse-=amount
@@ -32,6 +34,9 @@ export function yard(c,add){
         c.log(flavour);c.xp('craft',2)
         if(f.wheels.every(Boolean))c.mark('wheel','Set a wheel on every tailrace')
       })
+      }
+      if(g===lot)offer(true)
+      offer(false)
     }
     personal.forEach(a=>design(a))
     for(const i of ends(f))projects.forEach(a=>design(a,i))
@@ -42,7 +47,13 @@ export function yard(c,add){
   add('shift','Work a bank shift · 3 slips',{group:'Accounts',hours:quick?2:4,hint:'Haul 2 or Heart 3 gets you a short shift.'},()=>{
     f.purse+=3;c.log(quick?'The crew make light work of the pile. Three slips.':'You turn the cracked bricks to the inside of the wall. Three slips.')
   })
-  for(const n of [1,5,20])if(f.purse>=n)add('cash'+n,'Cash '+n+' slips for '+n+' coin',{group:'Accounts',hours:0},()=>{f.purse-=n;c.give('coin',n);c.log('You count out '+n+' coin against the rail.')})
+  const score=f.scores[f.which]
+  const run=score.length&&!f.record?trial(f,score):null
+  const surplus=run?.hours&&run.float?f.purse-run.float:0
+  for(const n of new Set([1,5,20,surplus,f.purse]))if(n>0&&f.purse>=n){
+    const hint=n===surplus?'Keep '+run.float+' to play cylinder '+(f.which+1)+' once from here.':n===f.purse?'Empty the purse.':''
+    add('cash'+n,'Cash '+n+' slip'+(n===1?'':'s')+' for '+n+' coin',{group:'Accounts',hours:0,hint},()=>{f.purse-=n;c.give('coin',n);c.log('You count out '+n+' coin against the rail.')})
+  }
   add('lodge','Buy 5 slips',{group:'Accounts',cost:{coin:5},hours:0},()=>{f.purse+=5;c.log('Five brass slips, on a loop of tarred string.')})
   add('name','Paint a name on the boat',{hours:0,input:{label:'Boat name',initial:f.name,limit:28}},name=>{f.name=name||'Bantam';c.log('A fine red line under '+f.name+'.')})
   if(out[g]){

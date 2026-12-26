@@ -47,6 +47,8 @@ A ring-out or zero grit ends the bout. At time, more grit wins, then more beats 
 
 At the end of a run, you can teach Wool from A’s examples, including mistakes. Wool keeps up to 96 distinct sensor readings. A newer example for the same reading replaces the older one. Inspect the strip it writes, copy it from the pattern cabinet or let it try a job directly. Unfamiliar readings can produce surprises.
 
+When Wool first passes a job on its own, the House of Shares keeps a copy. Seat the pupil in a body there and choose **Load a pattern** in the editor to recover that first strip as **The pupil’s gift**. You can keep teaching Wool without losing it.
+
 ## Connections
 
 A student at [the School of Cases](words.md) can lend Wool a voice. Evidence from [Little Sunday](loop.md) lets you request the payroll annex at the Meridian. Both have local alternatives in the House of Shares.

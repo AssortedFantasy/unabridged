@@ -34,6 +34,8 @@ After your first delivery to Red Berth, raising a second bath or earning the [su
 
 Open the signal box from Punch rolls. Fit the Bread Street shuttle for a looping return service from A4 facing east. Try on paper, then run or wind the rolls. To make your own, set up to six relays named A, C, D, G, T and W. Separate rules with commas.
 
+After your first call at Bread Street, pumping at A4 loads one sack of flour per bath. Pump at D4 with that bath to earn a loaf, or two if you finish the stroke at 5 pressure or more. The shuttle does this while you travel. A burst loses the flour.
+
 **A D4 P *F, C A4 P *B** makes two relays. Punch **AC**. A pumps when the bath stands on D4. Else it moves forward and tries A again. C pumps at A4, otherwise backs up and tries C again. An asterisk holds the read head while the gauges and ground change. A relay can also call a different relay. Read the sensor plate for the full list, including blocked paths, tank levels, facing, the other bath and express orders.
 
 ### Express office

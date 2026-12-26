@@ -80,6 +80,6 @@ export function relayActions(c,add,v){
   })
   add('shuttle','Fit the Bread Street shuttle',{group,hours:0,hint:'Replace rules and roll with a return service. Start at A4 facing east. Loop A C until parked.'},()=>{
     v.source=standard;v.wires=compile(standard);v.tape='AC';v.play=true;v.pc=0;v.loop=true;v.auto=true
-    c.log('A carries water to D4. C backs up to A4 for a refill. Try on paper before setting out. The baths wait for a run command or the clock weight.')
+    c.log('A carries water to D4. C backs up to A4 for a refill and flour for the bakery. Each sack delivered earns bread. Try on paper before setting out. The baths wait for a run command or the clock weight.')
   })
 }

@@ -115,7 +115,7 @@ export function aftercare(c,add){
   add('log','Read the last six field messages',{group:'Accounts',hours:0},()=>c.log(a.messages.join('\n\n')||a.account))
   for(const id of a.crew)link(c,add,'follow'+id,id+' · service book','career',personal(c,id),'Company',{focus:id})
   projects(c,add,a,false)
-  if(!a.scheme&&a.due>c.hour)add('petition','Wait for the petition',{hours:a.due-c.hour,group:'Reconstruction',hint:'Ordinary time. Other jobs and emergencies continue.'},()=>c.log('The answer from '+c.place(a.at).name+' is in three hands. '+p.next))
+  if(!a.scheme&&a.due>c.hour)add('petition','Wait for the petition',{scheduled:true,hours:a.due-c.hour,group:'Reconstruction',hint:'Ordinary time. Other jobs and emergencies continue.'},()=>c.log('The answer from '+c.place(a.at).name+' is in three hands. '+p.next))
   if(!a.scheme)link(c,add,'stores','Pack reconstruction materials','stores','Needed here — '+units[p.stores].name+'.')
 }
 function outreach(c,add,a){

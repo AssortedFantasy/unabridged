@@ -308,7 +308,9 @@ function unload(c,v,h){
     if(n&&f.magic.act>=3&&(h%24>=18||h%24<6)){income+=2;text+=' · walking house'}
     if(n&&f.fair.posters[l.to]){income++;text+=' · show premium'}
     f.riders+=n;if(t.mail){f.mail++;sink.post++}
-    if(!f.routes.some(z=>z.from===l.from&&z.to===l.to))f.routes.push({from:l.from,to:l.to,path:l.path})
+    const relay=f.routes.find(z=>z.from===l.from&&z.to===l.to)
+    if(!relay)f.routes.push({from:l.from,to:l.to,path:l.path})
+    else if(l.path.length<relay.path.length)relay.path=l.path
     if(c.mark('post','Opened the first post-coach route'))c.log('A passenger taps the roof with a stick. No one knows whether this means stop or go on. By general agreement the coach goes on.')
     if(t.mail&&f.mail%3===0)f.chits++
     if(f.scholarship&&n)f.friends++

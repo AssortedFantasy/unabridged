@@ -9,11 +9,17 @@ const show=(cards)=>[...[...cards].map(k=>'fleet:fairAdd'+k),'fleet:fairShow']
 const move=(stop)=>['fleet:fairRoad','fleet:fairGo'+stop,'fleet:desk','fleet:fair','fleet:fairReset']
 const caravan=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),move('free'),show('WDMKAB'),move('spire'),show('KWBMWD'),'fleet:exit',start.slice(5)]
 const match=(n,s)=>a('supper plan'+n+' visitors '+s+' supper plan'+n+' pair helm')
+const nails=[start,a('load load m0 load m1 sell load m2 m3 m0 sell'),match(4,'sell p1 load m1 p0'),
+  a('pump m0 sell sell organ paper pinload pinload pinm1 pinsell pinsell pinload pinload pinpump pinm2 pinm3 pinm0 pinsell pinsell ink play8')]
 const feast=[start,lap,a('pump'),match(0,'load m0 p1 m2'),match(8,'load m2 p2 pump p3'),a('p0'),match(4,'p1 load m1 p0'),a('supper feast')]
 const train=[start.slice(0,3),'fleet:desk','fleet:fair','fleet:fairJoin',show('ABDMKW'),...'home fleet car0 dest tomarket save homeward save home fair fairTour tourLeg0_market tourLeg0_quay fairBook home fleet car0 send2 dayRun exit'.split(' ').map(k=>'fleet:'+k),start.slice(3)]
 const joined=[lifeline,a('deep notes open pump p0 doors doorCash helm p1 p2 doors doorCash cut')]
 const steamer=[joined,'go:spire','go:free','go:quay',...'desk accounts bank10 wage wage wage wage exit'.split(' ').map(k=>'fleet:'+k),'go:free','go:spire',...'desk staff person2 hire buy bid4 purchase dest tofree save send1 dayRun'.split(' ').map(k=>'fleet:'+k)]
 export const tests=[
+ {name:'cash out and leave two slips for the mirror press',steps:[nails,a('helm yard cash226 helm organ play1')],
+  check:c=>c.f.purse===28&&c.has('coin',238)&&!c.f.deck.length},
+ {name:'buy the capstan without giving away the tow',steps:[start,a('load m0 sell load m1 yard works capstanCash helm sell')],
+  check:c=>c.f.capstan&&c.f.sold[2]&&c.f.purse===5},
  {name:'Fifth Cut inland packet',steps:steamer,check:c=>c.done('canal:fifth')&&c.f.port===1&&c.done('fleet:river')&&c.state.flags.fleet.fleet[1].line[0].path.join(' ')==='spire free'},
  {name:'a pilot with a pencil',steps:[start,lap,steer('0110'),a('deep launch deep allNotes')],check:c=>c.f.dive.chart.length<=16&&c.f.dive.chart[0]==='a'&&c.f.dive.hush},
 

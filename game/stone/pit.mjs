@@ -22,13 +22,13 @@ export const leased=s=>s.tenure==='free'||s.tenure==='open'||s.dues>0
 export const sur=(p,d=p.d)=>p.cores.filter(n=>Math.floor(n/4)===d).length
 const localWeather=(c,b)=>weather(c,b.region||b.id)
 const trip=(s)=>s.roof>=5||s.water>=5||s.damage>=6
-const shifts=(s)=>s.tenure?claims[s.tenure]+(s.tenure==='free'||s.tenure==='open'?'':' · '+s.dues+' shifts'):'hand samples only'
+const shifts=(s)=>s.tenure?claims[s.tenure]+(s.tenure==='free'||s.tenure==='open'?'':' · '+s.dues+' shifts'+(s.after?' then '+s.after+' cooperative':'')):'hand samples only'
 function notes(c,b,s) {
   const f=c.f,k=at(b,s.d,s.x)
   const know=s.cores.includes(loc(s))||sur(s)===4||science(c)>=6
   const info=know?list([b.ids[k],b.ids[k+4]]):'Unlogged. Take a core.'
   const drift=s.d===0?'shift '+(b.dip===1?'right':'left'):s.d===1?'reverse at the fault':'bottom level'
-  return b.name+' · '+b.landlord+' · '+shifts(s)+'\n'+title(s)+' · '+info+' Next: '+drift+'. '+(s.cut[loc(s)]||0)+' cuts here.\nWater '+s.water+'/5 · strain '+s.roof+'/5 · spoil '+s.damage+'/6 · '+s.timber+' props · '+s.drain+' drains\n'+(f.gpage==='rights'?rightsText(c,b,s):f.gpage==='book'?surveyText(c,b,s):f.gpage==='wash'?washText(c):b.desc)
+  return b.name+' · '+b.landlord+' · '+shifts(s)+'\n'+title(s)+' · '+info+' Next: '+drift+'. '+(s.cut[loc(s)]||0)+' cuts here.\nWater '+s.water+'/5 · strain '+s.roof+'/5 · spoil '+s.damage+'/6 · '+s.timber+' props · '+s.drain+' drains\n'+(f.gpage==='rights'?rightsText(c,b,s):f.gpage==='book'?surveyText(c,b,s):f.gpage==='wash'?washText(c):b.desc)+bankText(s)
 }
 export function shown(c){
   const f=c.f
@@ -44,7 +44,10 @@ function surveyText(c,b,s){
 }
 function rightsText(c,b,s){
   return s.done?'A public work here has given you a perpetual working charter. The owners will still stop you if the waste bank fills.':
-    'Surface cores belong to the finder. For bulk or deep work, earn shifts with the owners, pay rent or buy a deed. Complete a local contract for a permanent charter.\n'+order(c,b,s)
+    (s.longLease?'The workers hold the deed in trust. Your charter is permanent. The district still needs its public work.':
+      s.tenure==='open'?'Your charter is permanent. The district still needs its public work.':
+      s.tenure==='free'?'You own the working rights. A public work converts your deed to a charter. You can give the deed to the workers first.':
+      'Surface cores belong to the finder. For bulk or deep work, earn shifts with the owners, pay rent or buy a deed. Complete a local contract for a permanent charter.')+'\n'+order(c,b,s)
 }
 function linkedItem(c,tag){
   return c.tagged(tag).find(id=>!c.item(id).slot&&id!=='key')
@@ -131,8 +134,10 @@ function rights(c,add,b,s){
   const f=c.f,group='Land rights',bargain=human(c)
   const permanent=s.tenure==='open'||s.tenure==='free'
   if(!permanent){
-    add('labor','Give the owners a day',{group,hours:bargain>=4?4:6,hint:'Gain four shifts. Communal cuts reserve one unit of the main product for local use.'},()=>{
-      s.dues=s.tenure==='shares'?s.dues+4:4;s.tenure='shares'
+    const queue=s.tenure==='rent'&&s.dues>0
+    add('labor','Give the owners a day',{group,hours:bargain>=4?4:6,hint:'Gain four cooperative shifts'+(queue?' after your lease':'')+'. Communal cuts reserve one unit of the main product for local use.'},()=>{
+      if(queue)s.after=(s.after||0)+4
+      else {s.dues=s.tenure==='shares'?s.dues+4:4;s.tenure='shares'}
       c.xp('heart')
       c.log('You work in the line, taking a loaded basket from the next pair of hands and passing it along. At supper they write your name in the owners’ book. Four more shifts.')
     })
@@ -141,7 +146,7 @@ function rights(c,add,b,s){
       c.log(b.landlord+' put a limit round the claim in lime. “Within the line and below the ground. Mind the rights of way.”')
     })
     add('buy','Buy the working rights',{group,cost:{coin:Math.max(12,28-bargain*2-Number(s.posted)*4)},disabled:s.damage>2?'Reduce spoil to two':'',hint:'Permanent access. The house and surface belong to the original holders.'},()=>{
-      s.tenure='free';s.dues=0
+      s.tenure='free';s.dues=0;s.after=0
       c.log('On your half of the deed a little drawing shows a person underground. On theirs a person is standing on the surface. A strip of shared sky holds the pages together.')
       c.mark('deed','Bought the ground under someone’s feet')
     })
@@ -149,7 +154,7 @@ function rights(c,add,b,s){
   if(!s.done){
     const [id,label,text]=towns[b.region||b.id]
     add('works',label,{group:'Public works',cost:{['stone'+id]:1},hours:3,disabled:s.damage>2?'Repair the waste bank first':'',hint:'Deliver for eight coin, an open charter and a voice in the inquest.'},()=>{
-      s.done=true;s.tenure='open';s.dues=0;f.works.push(b.id);c.xp('heart',2);c.give('coin',8)
+      s.done=true;s.tenure='open';s.dues=0;s.after=0;f.works.push(b.id);c.xp('heart',2);c.give('coin',8)
       c.log(text+' The community gives you eight coin and its charter to work the ground.')
       if(f.works.length===3){c.mark('builder','Public works in three districts');c.give('stoneChain')}
       if(catalog.every(at=>f.works.includes(at))){c.mark('works','A public work in every district');c.give('stoneMayoral');c.log('The little chain has become too heavy to wear. It takes two children to carry the last links in procession.')}
@@ -159,6 +164,45 @@ function rights(c,add,b,s){
     s.tenure='open';s.longLease=true;f.trusts.push(b.id);c.xp('heart',3)
     c.log('You sign on behalf of the people who will be working here fifty years from now. Somebody has drawn you in the margin, looking very old.')
     if(f.trusts.length===3)c.mark('trust','Lands held in trust')
+  })
+  if(s.reclaimed)plant(c,add,s)
+}
+
+// A reclaimed bank belongs to one district. Both uses draw down its actual
+// meters, including when a full bank has shut the face. Changing works costs stock.
+function bankText(s){
+  if(!s.reclaimed)return ''
+  if(s.bank==='cress')return '\nWatercress terraces · '+Math.min(s.water,s.damage)+' beds ready.'
+  if(s.bank==='wall')return '\nRubble yard · '+Math.floor(s.damage/3)+' blocks ready.'
+  return '\nReclaimed bank · choose a use under Land rights.'
+}
+function plant(c,add,s){
+  const group='Reclaimed bank'
+  for(const [id,stock,imported,name,hint,story] of [
+    ['cress','stonePaver','quarryWhite','Lay out watercress beds','Turn each pair of water and spoil into a herb. Best on wet ground without drains.','Little green steps go all the way down to the cut. The first day, the children plant the letters of their names. By the end of the week they have run together into one very long name.'],
+    ['wall','stoneBlock','quarryBlack','Bed a stone press','Press three spoil into one dressed block. Each block puts two strain on the roof.','The crew runs a chain from the winding engine to a box sunk in the bank. The groan from the other end tells you just how far the ground under your feet has been hollowed out.']
+  ]){
+    if(s.bank===id)continue
+    for(const item of [stock,imported]){
+      if(item===imported&&!c.state.bag[item])continue
+      add(id+(item===stock?'':'Hill'),name+(item===stock?'':' with walking stone'),{group,hours:2,cost:{[item]:1},hint:hint+(s.bank?' Replaces the current work.':'')},()=>{
+        s.bank=id;c.log(story)
+      })
+    }
+  }
+}
+function harvest(c,add,s){
+  const group='Reclaimed bank'
+  if(s.bank==='cress'){
+    const n=Math.min(s.water,s.damage)
+    add('cresscut','Flood and cut the beds',{group,hint:'Remove '+n+' water and '+n+' spoil for '+n+' herb.',disabled:n?'':'Need both water and spoil.'},()=>{
+      s.water-=n;s.damage-=n;c.give('herb',n)
+      c.log('The dirty water runs through the new earth. A woman fills her cup at the bottom step and waits for you to take the first sip.')
+    })
+  }
+  if(s.bank==='wall')add('press','Press the rubble into a block',{group,hint:'Three spoil for one dressed block. Adds two strain.',disabled:s.damage<3?'Need three spoil.':s.roof>3?'Bring down loose rock first.':''},()=>{
+    s.damage-=3;s.roof+=2;c.give('stoneBlock')
+    c.log('The weight of the hill comes down for a moment on the broken stone. A boy waits until your back is turned to scratch his mark on the block.'+(s.roof===5?' A steward shuts the face until you clear the strain.':''))
   })
 }
 function hazard(c,b,s){
@@ -170,6 +214,7 @@ function hazard(c,b,s){
 }
 function management(c,add,b,s){
   const group='Ground support', skill=c.rank('craft')
+  if(s.bank)harvest(c,add,s)
   if(c.f.bell.won['@'+b.id])add('rescue','Ride the rescue cage',{group,hint:'One hour to the Bell House at the Stone Register.'},()=>{
     c.move('stoneBell');c.log('Two strokes and a pause. The cage begins to turn in its guides.')
   })
@@ -182,7 +227,10 @@ function management(c,add,b,s){
   if(s.damage){
     const id=linkedItem(c,'gravel')||linkedItem(c,'mortar')
     add('retire','Regrade and replant the bank',{group,hours:c.rank('wild')>=3?2:4,hint:'Clear all spoil. A first full bank earns a reclamation note.'},()=>{
-      if(s.damage>=6&&!s.reclaimed){s.reclaimed=true;c.f.repairs++;c.xp('wild',2)}
+      if(s.damage>=6&&!s.reclaimed){
+        s.reclaimed=true;c.f.repairs++;c.xp('wild',2)
+        c.log('The commoners sign a reclamation note. '+c.f.repairs+' banks restored. Lay out beds or fit a stone press here under Land rights.')
+      }
       s.damage=0;c.log('You put the dark topsoil back over the pale. With the last of the rushes planted it looks almost like a field.')
     })
     if(id)add('fill','Lay a filter bed',{group,cost:{[id]:1},hint:'Clear all spoil quickly.'},()=>{
@@ -232,12 +280,16 @@ function dig(c,add,b,s){
       c.log('The district crew finishes its rounds. Water '+s.water+', strain '+s.roof+', spoil '+s.damage+'.')
     }
     if(trip(s))c.log('A steward puts a red board across the opening. Clear any full meters to resume working.')
-    if(!leased(s))c.log('That was the last paid shift. The surface is still open for samples.')
+    if(!s.dues&&s.after){
+      s.tenure='shares';s.dues=s.after;s.after=0
+      c.log('Your lease ends with this load. Next come the '+s.dues+' cooperative shifts you earned.')
+    }else if(!leased(s))c.log('That was the last paid shift. The surface is still open for samples.')
   }
   add('quarry','Cut the bed'+(logged?' · '+n+' '+noun(id):''),{group,disabled,hours:cost,hint:note+' Spoil +1.'},()=>{
+    const shared=s.tenure==='shares'
     incur(0,1)
     c.give(id,n);markFind(c,id)
-    c.log('The split runs along the old joint. '+n+' '+noun(id)+' saved.'+(s.tenure==='shares'?' The keeper takes the offcuts for the district.':''))
+    c.log('The split runs along the old joint. '+n+' '+noun(id)+' saved.'+(shared?' The keeper takes the offcuts for the district.':''))
   })
   add('trace','Pick out the seam'+(logged?' · '+small+' '+noun(other):''),{group,disabled:disabled||(!logged?'Take a core first':''),hours:cost+1,hint:note+' Spoil +2. Lore and depth improve recovery.'},()=>{
     incur(0,2)

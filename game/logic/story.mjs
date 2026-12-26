@@ -118,7 +118,7 @@ export function outpost(c,add){
   const f=c.f
   for(const [id,post] of Object.entries(f.posts)){
     const [where,who,text,item,n]=papers[id]
-    if(c.at===where&&post.earned) add('pay'+id,'Collect from '+who,{hint:post.earned+' days · '+post.earned*n+' × '+c.item(item).name+'. Three days fit in the locker.'},()=>{
+    if(c.at===where&&post.earned) add('pay'+id,'Collect from '+who,{hint:post.earned+(post.earned===1?' day':' days')+' · '+post.earned*n+' × '+c.item(item).name+'. Three days fit in the locker.'},()=>{
       c.give(item,n*post.earned)
       post.earned=0
       c.log(text)
@@ -184,7 +184,7 @@ export function office(c,add,show){
     disabled:!f.apprentice?'Have Wool learn and pass a job with its own strip.':'',
     hint:'Keeps the demonstrated strip permanently. Extra reeds come from the Short Line, hearts from the championship or split escapement orders.'},()=>{
     f.free=true;c.mark('citizen','Seated an apprentice of the second generation');c.xp('lore',3)
-    c.log('The new body does just what the strip predicts. Then the drum tries to turn for the next job. The second pawl comes down across it. For a moment the runner sits at the end of the line, held in place by its own refusal.\n\n“I’d like to see the lake,” it writes. Nobody you taught has ever said anything of the sort.')
+    c.log('The new body does just what the strip predicts. Then the drum tries to turn for the next job. The second pawl comes down across it. For a moment the runner sits at the end of the line, held in place by its own refusal.\n\n“I’d like to see the lake,” it writes. Nobody you taught has ever said anything of the sort.\n\nIt leaves you a copy of its first strip, '+f.apprentice.name+'. In the pattern cabinet, under Gifts.')
   })
   if(f.free&&!f.lake) add('lake','Take the pupil to the Lantern Sea',{hours:4,hint:'Go together to the black beach under the mountains.'},()=>{
     f.lake=true;c.move('under')
@@ -214,7 +214,7 @@ export function lineHub(c,add,show){
   if(f.invoice) show('receipt','Read the last shift record','Inspect every beat of your last paid shift.',()=>{f.panel='receipt';c.log('The clock has printed an account of the whole shift.')})
   if(w){
     if(w.done) add('settle','Collect '+w.p.name.toLowerCase(),{hours:0,hint:w.s.give+' pieces delivered. Materials already paid for.'},()=>settleShift(c))
-    else add('watch','Stay until shift end',{hours:w.due-c.hour,hint:'Wait until the order bell rings.'},()=>c.log('Tay turns a lamp down on the wheel shed. You watch the patterns come and go.'))
+    else add('watch','Stay until shift end',{scheduled:true,hours:w.due-c.hour,hint:'Wait until the order bell rings.'},()=>c.log('Tay turns a lamp down on the wheel shed. You watch the patterns come and go.'))
   }
   if(!w)for(const [id,saved] of Object.entries(f.orders)){
     const o=orders[id]

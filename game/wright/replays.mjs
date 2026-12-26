@@ -34,6 +34,8 @@ const vennTwin=[
   'part5 forms formpad supply stockcloth fit build requests client2 chalk pair'
 ]
 export default [
+ {name:'A salt cord and the wrong stroke for Iva',steps:play(start,'@green @market buy:salt @green open board stroke part5 formtracer supply stocksalt fit build requests client0 adjust1 deliver'),check:c=>c.f.done.saw.original.stroke===1&&c.f.done.saw.original.parts[5].mat.id==='salt'&&c.f.rig.stroke===2&&!c.has('salt')&&!c.f.pack.length},
+ {name:'Re-pin just the spare tackle',steps:play(start,'sweep sweep board build board build rack adjust0 rack1 adjust2'),check:c=>c.f.pack[0].stroke===2&&c.f.pack[1].stroke===0&&c.f.rig.stroke===1},
  {name:'Working quartz from the Delve',steps:play(start,'sweep @green .spin @market buy:iron buy:ore buy:rope @pass @mine stone:join stone:visit stone:book stone:section stone:inspect stone:glean open board part4 supply measure sortclarity stockstoneQuartz fit build install anchor haul'),check:c=>!c.has('stoneQuartz')&&c.f.yards.mine[0].rig.parts[4].mat.id==='stoneQuartz'&&c.count('wood')===6},
  {name:'A dry week keeps the turns from the rain',steps:play(start,'board part1 forms formstream fit build install anchor',several(17,'.rest')),check:c=>energy(c,c.f.yards.wrBench[0])===12},
  {name:'The morning shift replaces the turn spent on timber',steps:play(start,'board build @green @woods open install anchor site charter help',several(8,'.rest'),'.wood'),check:c=>energy(c,c.f.yards.woods[0])===9&&c.count('wood')===3},

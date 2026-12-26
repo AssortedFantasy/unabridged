@@ -54,7 +54,12 @@ const preview=p=>drive(p.b,p.d,p.horizon||1,limits(p)||{})
 const home=p=>p.job<0
 function outcome(p,r){
   const j=limits(p)
-  return j?j.pass(r.b)?'Pass':'Short of the goal':'Picked '+(sum(r.b.picked)-sum(p.b.picked))+' · '+(r.b.stone-p.b.stone)+' new feathers'
+  if(j)return j.pass(r.b)?'Pass':'Short of the goal'
+  const gain=r.b.picked.map((v,i)=>v-p.b.picked[i]),plumes=r.b.stone-p.b.stone
+  const waste=gain.reduce((n,v,i)=>n+Math.max(0,p.basket[i]+v-50),0)
+  const lost=Math.max(0,p.silver+plumes-99)
+  const crop=gain.flatMap((n,i)=>n?[n+' '+fruit[i]]:[]).join(', ')
+  return 'Picked '+(crop||'0')+(waste?' ('+waste+' over capacity)':'')+' · '+plumes+' new feathers'+(lost?' ('+lost+' over capacity)':'')
 }
 export function roundView(c){
   const p=c.f.round
@@ -67,6 +72,7 @@ export function roundView(c){
   if(panel==='rules')return 'The hand works on the marked tree and then moves. Right from 6 is 1. A colour strip repeats until you stop running it. Six teeth make a watch. Travel elsewhere between watches.\n\nTurn advances spring to summer, autumn, winter and back to spring. Each tree keeps its own season. Most set fruit in autumn. Stake once before setting for two extra. Pick first or a turn drops all fruit, drawing one mouse per two fruit rounded up.\n\nAt dusk mice at a laden tree eat one fruit and multiply by one. Quince clears its own mice. Three or more mice fell the tree and send one mouse next door each way. Hoe a stump or replant it by hand. Call the bird for a feather per mouse.\n\n'+fruit.map((v,i)=>v+' · '+crops[i]).join('\n')
   if(panel==='aux')return directions+'\nOn a match, work the next answer from the Lower Bell instead. Only a match advances the reply. The main strip turns every beat. Selecting a test copies the latest punch and restarts both strips.'
   if(panel==='store')return 'Panniers, 50 per kind · '+goods(p)+'\nStone feathers · '+p.silver+'\n\nPack a basket of four for one portable fruit or press it into syrup. A mixed crate takes three of each kind.'
+  if(panel==='syrup')return 'Suse drops syrup on a little iron tooth. It catches, holds and falls away hard as amber. “A pear takes one tick. A plum takes six. I can make a bee wait as long as I please.”\n\nEach first pressing leaves a reusable stop. Fit it under Move the launch gates in your own beds. Keep the bottle for food or sugar.'
   if(panel==='cases')return 'The six trees used to belong to Suse’s father. Rebuild the circumstances of his disappearance. Trials start with borrowed trees and use one unbroken run. Your own grove will wait.'
   if(panel==='jobs')return head+display(b)+'\n\n'+j.tip
   if(panel==='plant')return display(b)+'\nChoose which tree to replace. New trees start clean in spring.'
@@ -128,7 +134,7 @@ export function roundActions(c,add){
   const {b,d,panel}=p,j=limits(p)
   if(p.auto){
     act('halt','Catch the descending weight',()=>{p.auto=0;c.log('The hand comes to a shuddering stop. The trees hold their seasons.')},'Stop here with the present crop.')
-    act('wait','Watch until the weight runs out',()=>c.log('The timbers creak in time with the work.'),'','',p.auto)
+    add('roundwait','Watch until the weight runs out',{group:'Picking hand',scheduled:true,hours:p.auto},()=>c.log('The timbers creak in time with the work.'))
     return
   }
   const page=(key,label,hint,group)=>act(key,label,()=>{p.panel=key;c.log(label+'.')},hint,'',0,group)
@@ -157,7 +163,7 @@ export function roundActions(c,add){
     }
     return
   }
-  if(panel==='look'&&home(p))for(const n of [1,3,6])act('see'+n,'Look ahead '+n+(n===1?' watch':' watches'),()=>{p.horizon=n;c.log('The paper runs between your fingers.')})
+  if(panel==='look'&&home(p))for(const n of [1,3,6,12])act('see'+n,'Look ahead '+n+(n===1?' watch':' watches'),()=>{p.horizon=n;c.log('The paper runs between your fingers.')})
   if(panel==='cases'){
     for(const [i,t] of trials.entries())if(i===0||p.won.includes(i-1)){
       act('case'+i,(p.won.includes(i)?'✓ ':'')+t.name,()=>{trial(p,i);c.log(t.open)},t.goal,!f.cleared.includes(6)?'Bring Suse’s mother down the ladder first.':'')
@@ -197,6 +203,7 @@ export function roundActions(c,add){
     b.trees[p.tree]=sprig(i);p.panel='hub';c.log('Wet clay holds the cut until it heals. A new spring comes.')
   },crops[i]+' Replaces the old tree and loses any crop.',i>1&&!f.cleared.includes(6)&&!f.paid.length?'Print any dye order or save Mina first.':'',1)
   if(panel==='store'){
+    page('syrup','Press four fruit into syrup','Each variety sets a different delay for the glasshouse bees. Keep the syrup.')
     for(let i=0;i<6;i++)if(p.basket[i])act('pack'+i,'Pack '+fruit[i]+' · '+p.basket[i]+'/4',()=>{
       p.basket[i]-=4;c.give('clockworksFruit'+i);c.log('You roll the best fruit in a square of newspaper.')
     },'Four in the pannier make one choice fruit.',p.basket[i]<4?'Need four':'',0,'Panniers')
@@ -210,6 +217,16 @@ export function roundActions(c,add){
     act('quill','Grind six feathers for a gem',()=>{
       p.silver-=6;c.give('gem');c.log('The silver shafts flake away. The six white stones underneath fit together exactly.')
     },'Earn stone feathers with the Call tool.',p.silver<6?'Need six feathers':'',2)
+  }
+  if(panel==='syrup')for(const [i,name] of fruit.entries()){
+    const delay=(i+1)+(i?' beats':' beat')
+    act('press'+i,'Press '+name+' · '+p.basket[i]+'/4',()=>{
+      p.basket[i]-=4
+      c.give('clockworksSyrup')
+      const drops=p.drops??={}
+      c.log(drops[i]?'The bottle gives a low whistle as the stopper goes in.':'You fill a bottle. Suse takes the hardened drop from the tooth. Your launch gates can now hold a bee for '+delay+'.')
+      drops[i]=true
+    },'One bottle. '+(p.drops?.[i]?'Stop fitted':'New stop')+' · '+delay+'.',p.basket[i]<4?'Need four '+name:'',1,'Syrup press')
   }
 }
 

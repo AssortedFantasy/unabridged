@@ -17,6 +17,7 @@ const sink=l=>l.mode==='job'?clients[l.tender]?.buyer||'No buyer':dropOff[l.sell
 const fallback='On refusal the goods stay at the destination freight shed.'
 const movable=(c,v)=>v.line.length<6&&!v.active
 const changes=(h,l)=>runAt(h,l)-h
+const barred=f=>f.charter==='crown'||f.cellar==='closed'
 const lineNote=(c,v)=>{
  const f=c.f
  return [
@@ -29,6 +30,7 @@ const lineNote=(c,v)=>{
 }
 function valid(c,v,l){
  if(!l.path||l.path.length<2||l.from===l.to)return 'Choose another stop.'
+ if(l.mode==='revenue'&&barred(c.f))return 'Spirit loads are barred. Edit this leg and change the service.'
  if(l.mode==='post'&&!seats(v))return 'No passenger seats.'
  if(l.mode==='job'){
     const b=clients[l.tender]
@@ -121,7 +123,7 @@ function line(c,add){
       else stop(v,'Cancelled')
       c.log(v.load?'The driver will leave the vehicle at '+centre(c,v.load.order.to)+'.':'The driver takes down the departure board.')
     })
-    add('waitCar','Wait for '+name(v)+'’s next event',{group,hours:v.due-c.hour,hint:'Other work continues.'},()=>c.log('You stay by the board.'))
+    add('waitCar','Wait for '+name(v)+'’s next event',{group,scheduled:true,hours:v.due-c.hour,hint:'Other work continues.'},()=>c.log('You stay by the board.'))
  }else{
     add('rename','Paint a new vehicle name',{hours:0,group,input:{label:'Vehicle name',initial:name(v),limit:26}},answer=>{v.nick=answer||'';c.log(name(v)+' · the paint is still wet.')})
     const l=currentLeg(v),remaining=v.line.length-v.index,loop=closed(v)
@@ -181,7 +183,7 @@ function order(c,add){
     revenue:'Paid on safe delivery. Raises heat. Cargo may be seized. Insurance will not pay.',
     empty:'Reposition at cost.',job:dest>=0?clients[dest].letter:''
    }[mode]
-   add('mode'+mode,label,{hours:0,group:'Change service',hint:tip},()=>setMode(c,mode))
+   add('mode'+mode,label,{hours:0,group:'Change service',hint:tip,disabled:mode==='revenue'&&barred(f)?'No new spirit runs under these terms.':''},()=>setMode(c,mode))
  }
  if(l.mode==='own'||l.mode==='job'){
    menu(c,add,'goods','Select goods and quantity','goods','Pick a warehouse or wholesale article.','Manifest',()=>{f.category=-1})

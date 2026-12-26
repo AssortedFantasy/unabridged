@@ -37,14 +37,28 @@ export function accounts(c,add){
    c.log('The sign painter sets out '+f.title+' in letters of an even height.')
  })
 }
-const tracks=c=>c.f.routes.filter(a=>a.from===c.f.site)
+// The buyers reserve the seller a seat on every connected concession. Keep
+// a paid express alongside it if that would reach the destination sooner.
+function tracks(c){
+ const f=c.f,from=f.site,post=f.routes.filter(a=>a.from===from)
+ if(f.charter!=='house')return post
+ const lanes=[],paths=new Map([[from,[from]]])
+ for(const [k,path] of paths)for(const to of neighbours(c,k)){
+   if(!f.roads[link(k,to)]||paths.has(to))continue
+   const next=[...path,to]
+   paths.set(to,next)
+   lanes.push({to,path:next,free:true})
+ }
+ return [...lanes,...post.filter(r=>!paths.has(r.to)||Math.floor(r.path.length/2)<Math.floor(paths.get(r.to).length/2))]
+}
 export function routeText(c){
  const f=c.f
  return [
    'Every completed post leg establishes a one-way public connection. The local innkeepers supply a light relay. A seat costs a chit, a road voucher or 4 personal coin. Travel takes an hour for every two links, rounded up.',
-   tracks(c).map(r=>trail(c,r)).join('\n')||'No service from this desk. Send a post vehicle from here to a second terminal.',
+   f.charter==='house'?'The buyers keep a free seat for you on every road you graded. Join roads end to end for a through ride.':'',
+   tracks(c).map(r=>(r.free?'Reserved · ':'')+trail(c,r)).join('\n')||'No service from this desk. Send a post vehicle from here to a second terminal.',
    f.chits+' coach chits to collect · '+c.count('fleetPass')+' in hand.'
- ].join('\n\n')
+ ].filter(Boolean).join('\n\n')
 }
 export function ride(c,add){
  const f=c.f
@@ -54,16 +68,16 @@ export function ride(c,add){
     f.chits=0
  })
  const payment=c.has('fleetPass')?{fleetPass:1}:c.state.bag.msgSeat?{msgSeat:1}:{coin:4}
- pager(c,add,tracks(c),r=>add('ride'+r.to,'Ride to '+centre(c,r.to),{hours:Math.ceil((r.path.length-1)/2),cost:payment,group:'Ready relays',hint:trail(c,r)},()=>{
+ pager(c,add,tracks(c),r=>add((r.free?'seat':'ride')+r.to,(r.free?'Free seat to ':'Ride to ')+centre(c,r.to),{hours:Math.ceil((r.path.length-1)/2),cost:r.free?{}:payment,group:'Ready relays',hint:trail(c,r)},()=>{
    c.move(r.to)
-   c.log('You travel for once with no responsibility at all for the coach. A man opposite offers to tell you the trouble with its management.')
+   c.log(r.free?'The guard lifts a board marked RESERVED. Underneath, your old company sign, upside down. The paint has worn off in two little ovals.':'You travel for once with no responsibility at all for the coach. A man opposite offers to tell you the trouble with its management.')
  }))
 }
 export function riskText(c){
  const f=c.f
  return [
     'Heat '+f.heat+'/10 · Seizures '+f.seizures+' · Contraband delivered '+f.sly+'. At 8 heat no new spirits leave.',
-    'Choose unlicensed spirits on a draft to take on a private distiller’s jars. They pay 6 plus one per jar and one per link. A single seizure loses the load. Heat rises by 1 on success, 3 on seizure. Other loaded services cool it by 1.',
+    f.charter==='crown'||f.cellar==='closed'?'The still is closed to you. Change existing spirit orders before the next loading. Jars already aboard finish their journey.':'Choose unlicensed spirits on a draft to take on a private distiller’s jars. They pay 6 plus one per jar and one per link. A single seizure loses the load. Heat rises by 1 on success, 3 on seizure. Other loaded services cool it by 1.',
     f.lastLoss?'Latest road claim · '+centre(c,f.lastLoss.at)+' '+date(f.lastLoss.h)+' · '+f.lastLoss.price+' assessed. '+(f.lastLoss.closed?'Closed.':f.lastLoss.h+72<=c.hour?'Recovery expired.':f.lastLoss.damaged?'Contents spoiled. Only the wheel is worth following.':f.lastLoss.item&&!f.lastLoss.settled?'Wait for settlement to recover the load.':'Unclaimed until '+date(f.lastLoss.h+72)+'.'):'No road losses on file.',
     f.signal?'Jack has taught the crews to recognise a short bottle.':'',
     f.story.run==='shadow'?'The clerk knows your coat.':'',
@@ -117,7 +131,7 @@ export function risk(c,add){
    })
  }
  if(f.sly>=3&&!f.cellar){
-   add('private','Buy the private list',{group,hint:'Keep trading. Gain a permanent 3 point reduction in excise risk. 18 company coin.',disabled:f.cash<18?'Need 18 company coin.':undefined},()=>{
+   if(f.charter!=='crown')add('private','Buy the private list',{group,hint:'Keep trading. Gain a permanent 3 point reduction in excise risk. 18 company coin.',disabled:f.cash<18?'Need 18 company coin.':undefined},()=>{
      wallet(f,-18)
      f.cellar='inside';f.coverup=true
      c.log('The list is of men who should never be met on an empty road. The distiller has entered his own name in two different hands.')
@@ -177,10 +191,13 @@ export function hall(c,add){
    for(const [id,label,hint,text] of [
      ['common','Grant the workers shares','Shorter shifts for all. No more fatigue. Give the crew a coin from every paying leg.','Every crew member signs twice, in a space marked EMPLOYEE and another marked PROPRIETOR. A woman with a milk cart comes in to ask if she can join.'],
      ['crown','Sign a royal post charter','Mail receipts +3 per occupied leg. Unlicensed spirits are barred.','The postmaster brings twelve numbered bags and a leather docket of heavier cloth for anything addressed to the king.'],
-     ['house','Sell the roadside leases','Receive 90 company coin. Surrender future toll income. Keep the road surfaces.','Your buyers replace the boards overnight. For several winters you notice people stopping to read the place where your name used to be.']
+     ['house','Sell the roadside leases','Receive 90 company coin. Surrender all tolls. Keep the surfaces and ride free on every road you grade.','Your buyers replace the boards overnight. For several winters you notice people stopping to read the place where your name used to be. They keep one seat for you on every line. Ask at Passenger connections.']
    ])add('charter'+id,label,{group:'Permanent charter',hint,disabled:needed<2?'Meet two ambitions.':f.revolt>=8?'Resolve opposition.':undefined},()=>{
       f.charter=id
-      if(id==='house')wallet(f,90)
+      if(id==='house'){
+        wallet(f,90)
+        for(const road of Object.values(f.roads))road.tariff='free'
+      }
       if(id==='common')for(const d of f.staff)d.tired=0
       c.mark(id,label)
       c.log(text)

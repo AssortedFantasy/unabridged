@@ -16,6 +16,21 @@ export function turns(c,add,p,group='More'){
   })
 }
 export function active(f){return f.pack[0]}
+// The three pin holes belong to the finished drive. Re-pin only the
+// machine in hand. Its drawing and any earlier delivery stay as they were.
+export function adjust(c,add,accept){
+  const rig=active(c.f)
+  strokes.forEach((name,stroke)=>{
+    if(stroke===rig.stroke)return
+    const next={...rig,stroke},m=prove(next)
+    if(!m.beats||accept&&!accept(m))return
+    const hint=wheel(m)+' · pull '+m.pull+' · sound '+m.sound+(accept?' · Fits this order.':'')
+    add('adjust'+stroke,'Pin the machine to '+name+' stroke',{group:'Machine in hand',hours:0,hint},()=>{
+      c.f.pack[0]=next
+      c.log('You turn the handle to dead centre and slip the pin into the '+name+' hole. '+title(next)+' · '+table(m)+'.')
+    })
+  })
+}
 export function dismantle(f,rig){
   for(const p of rig.parts)if(p)stow(f,p)
 }
@@ -83,7 +98,7 @@ export const benchPages=['board','plate','parts','patterns','folio','rack','bin'
 export function benchScene(c){
   const f=c.f,r=f.rig,p=f.pick
   if(f.page==='rack'){
-    return f.pack.length?f.pack.map((rig,i)=>(i?'Spare':'In hand')+' · '+title(rig)+' · '+wheel(prove(rig))).join('\n')+'\n\n'+namesOf(active(f)):'The travelling rack holds four machines. Assemble one on the drawing board.'
+    return f.pack.length?f.pack.map((rig,i)=>(i?'Spare':'In hand')+' · '+title(rig)+' · '+strokes[rig.stroke]+' stroke · '+wheel(prove(rig))).join('\n')+'\n\n'+namesOf(active(f)):'The travelling rack holds four machines. Assemble one on the drawing board.'
   }
   if(f.page==='bin')return 'Each listed piece has been cut and paid for. Copy it into a plan to use it on assembly, or strip it for the original stock. Dressings are lost on stripping.'
   if(f.page==='method')return 'On eight turns of the proving wheel the teeth run forward (+), backward (−) or stand still (·). Read from driver through both stages. A small number of hard blows can do work a fast, light motion cannot.'
@@ -115,6 +130,7 @@ export function benchActions(c,add){
     const p=active(f)
     if(!p)return
     button('inspect','Prove '+title(p),'Check all eight beats.',()=>c.log(details(prove(p))),'Machine in hand')
+    adjust(c,add)
     button('trace','Copy the machine to the board','Makes a new drawing. Leaves the machine intact.',()=>{
       commit(c,copy(p));open(c,'board','You slip an old sheet of paper behind the frame and black the edges with your thumb.')
     },'Machine in hand')

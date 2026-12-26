@@ -30,6 +30,7 @@ const highRoad=[firstTrip,to,'go:spire','go:free','go:quay','go:market','go:gree
   desk('mailgrow','reedlot2','reedplant','reeddesk','mailfleet','hitch2','maildesk'),
   post('sky','sky rain school sea spit rain sky home'),'go:fenLane','fen:slipway']
 export default [
+  {name:'Nell keeps her route in a saved drawing when Fern trains',steps:[open,sea,strokes('knock','nesennc'),strokes('mother','enebeswnwe'),latch,...a('home'),to,...a('crew','post1to4','back','plans'),{id:'aqueduct:save0',answer:'Nell'},row,...a('school'),to,...a('read0')],check:c=>c.f.plan.crew[2]===4&&c.f.plan.crew[1]===-1},
   {name:'a living main from the fourth slip',steps:[highRoad,row,...a('root2'),to,...a('line4','parent','fromReed','back','ring')],check:c=>c.done('fen:airmail')&&c.f.reed.code==='LKOLOK'&&c.f.dry[4]===0},
   {name:'switch keel',steps:[highRoad,...a('launchmother','oareast','oarveer','recall','through')],check:c=>c.at==='fenLane'&&c.has('fenKeel')},
   {name:'holiday',steps:[masters,row,...a('visit2','joint','row'),to,...a('line0','pipe','useshell','back','line5','pipe','useelm','back','line3','pipe','useelm','back','line4','pipe','useshell','kit','fitstill','back','line1','pipe','useelm','kit','fitbare','back','crew','post0to-1','post1to-1','back','charter','holiday')],check:c=>c.f.holiday&&c.f.union},

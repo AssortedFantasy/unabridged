@@ -11,7 +11,7 @@ import {items,work} from './steel/items.mjs'
 import {enrich,detail,wield,schoolActions,schoolScene} from './steel/schools.mjs'
 import {scouting,tracks,standings,quarry} from './steel/roads.mjs'
 import {offer} from './steel/origins.mjs'
-import {contracts,faction,nextStory,oath,storyDefaults,storyLead} from './steel/saga.mjs'
+import {contracts,faction,nextStory,oath,storyDefaults,storyLead,vowName} from './steel/saga.mjs'
 import * as field from './steel/field.mjs'
 import {cases,publicItems,roster,cartLead,cartScene} from './steel/rescue.mjs'
 import {pickup,patrol} from './steel/stretcher.mjs'
@@ -139,7 +139,7 @@ export default {
       if(f.screen==='work') return 'Workshop plans use body parts and field supplies. The rag and bone woman buys spare material.'
       if(f.screen==='ride') return 'One hour to any of the great crossings.'
       if(f.screen==='bounties') return standings(f)+'. A standing of −3 draws a hunter. Spend two standing at +3 for an ally in one fight. Mercy pleases a faction. Killing angers it and favours its rival.'+
-       (f.writ?'\n\nBounty · '+c.place(f.writ.at).name+'. '+f.writ.reason:'')+(f.oath?'\nVow · '+f.oath+'.':'')
+       (f.writ?'\n\nBounty · '+c.place(f.writ.at).name+'. '+f.writ.reason:'')+(f.oath?'\n'+vowName(f):'')
     }
     return detail(wield(c))+' · wins '+f.wins+' · deaths '+f.dead+' · honour '+f.honour+' · infamy '+f.infamy+'.\n\n'+(storyLead(c)||'Find local trails with Look for trouble. Equip a weapon in Character before you fight. A granary rat lives on the green.')
   },

@@ -6,7 +6,12 @@ export function menu(f,add,id,title,hint='',group='Pilot house'){
 }
 export function signs(c){
   const f=c.f
-  if(!f.sold.some(Boolean))return 'Try loading rye in Rook and milling it at A. Sell the meal on Bleach Green. Look under Rates for other trades.'
+  if(!f.sold.some(Boolean)){
+    const g=f.deck[0]
+    if(g&&bid(f,g))return 'The '+towns[f.port]+' buyer will take your '+goods[g]+'. The first sale earns you Sedge’s barrel organ.'
+    if(f.port===0&&(!g||g==='corn'))return (g?'Mill your rye at A.':'Try loading rye in Rook and milling it at A.')+' Sell the meal on Bleach Green. Look under Rates for other trades.'
+    return 'Find a buyer for your first load. Rates shows the mills and bids on all four banks.'
+  }
   if(!f.passed.every(Boolean))return 'Sedge wants the sound of all four locks. Still missing '+lifts.filter((_,i)=>!f.passed[i]).join(', ')+'.'
   return ''
 }

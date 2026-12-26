@@ -30,7 +30,13 @@ const endings={
   hinge:['The common hour','You take a hammer to the pin. When it goes in you hear twenty children sneeze at once. The lower city starts forward in time with such a lurch that Su has to sit down on the steps. Below, a young woman looks up through the grating, sees her own old face and smiles. Every clock in the country strikes the hour twice.','The sun shines for one hour each day in Stoke Lower. A lift runs every quarter hour. You never have to pay.'],
   garden:['The still garden','You settle the old clock on the eighth beat and open a door in the orchard. On the far side of the door the bees are very slow. It takes a month to walk from one tree to the next but you arrive exactly as old as you set out. The old and the sick have already begun to come.','People come to spend the last week of their lives in the garden. Some will see a hundred summers there.'],
 }
-export function legacy(f){return f.resolution?endings[f.resolution][2]:''}
+// The new shifts are worked in cut.mjs, including trips after the ending.
+const shift={
+  journey:'The watch keeps the cut drained on every new descent.',
+  hinge:'The lower cage lets you skip the first two levels of the cut.',
+  garden:'Once per descent spend one air to grow a second crop of the last seam.'
+}
+export function legacy(f){return f.resolution?endings[f.resolution][2]+' '+shift[f.resolution]:''}
 const know=(a,k)=>a.knows.includes(k)
 export function belowScene(f){
   const a=f.lower
@@ -65,15 +71,15 @@ function end(c,k){
   c.xp('lore',3)
   c.mark('lower','Set the clock of Stoke Lower')
   c.mark(k,endings[k][0])
-  c.log(endings[k][1]+' Su cuts the spare minute off the dial and presses it into your hand. At the forge you can now reverse the fire to quench a piece.')
+  c.log(endings[k][1]+' Su cuts the spare minute off the dial and presses it into your hand. At the forge you can now reverse the fire to quench a piece. '+shift[k])
 }
 function cabin(c,add,a){
   if(a.saved.length===3){
-    add('street','Bring up the lower street',{group:'The clock',hint:'Move the lower town upstairs forever.'},()=>end(c,'journey'))
+    add('street','Bring up the lower street',{group:'The clock',hint:'Move the lower town upstairs forever. '+shift.journey},()=>end(c,'journey'))
     const p=selected(c.f)
     pickPiece(c,add,'Choose a tool')
-    add('pin','Join the two clocks',{group:'The clock',hint:'Permanently link the towns. Use a piece with bite and give 5 each. Keep it.'+(p?' '+summary(p):''),disabled:!know(a,'truth')?'Ask Su what held the clock.':!p||p.v[0]<5||p.v[1]<5?'Select a piece with bite 5 and give 5.':''},()=>end(c,'hinge'))
-    add('still','Keep the garden between ticks',{group:'The clock',hint:'Leave an orchard of slow time. Permanent.',disabled:!a.consent?'Ask the gardener in the orchard after all three rescues.':''},()=>end(c,'garden'))
+    add('pin','Join the two clocks',{group:'The clock',hint:'Permanently link the towns. '+shift.hinge+' Use a piece with bite and give 5 each. Keep it.'+(p?' '+summary(p):''),disabled:!know(a,'truth')?'Ask Su what held the clock.':!p||p.v[0]<5||p.v[1]<5?'Select a piece with bite 5 and give 5.':''},()=>end(c,'hinge'))
+    add('still','Keep the garden between ticks',{group:'The clock',hint:'Leave an orchard of slow time. Permanent. '+shift.garden,disabled:!a.consent?'Ask the gardener in the orchard after all three rescues.':''},()=>end(c,'garden'))
   }
   add('descend','Ride down to Stoke Lower',{group:'The clock',hours:1},()=>{
     a.room='cage'

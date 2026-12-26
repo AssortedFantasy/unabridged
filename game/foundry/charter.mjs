@@ -143,9 +143,25 @@ export function visit(c,add){
   for(const [i,[label,text,end,can,hint]] of witnesses.entries()){
     if(f.witness.includes(i))continue
     const seen=f.talk.includes(i)
-    add('call'+i,at(i)+' · '+(seen?'Lend a hand':label),{group:'Neighbours',hours:seen?1:0,hint:wards[i]+' · +1 on future votes. '+hint,disabled:seen&&!can(c)?hint:''},()=>{
+    add('call'+i,at(i)+' · '+(seen?label:wards[i]),{group:'Neighbours',hours:seen?1:0,hint:(seen?'':label+' on a second visit. ')+'+1 on future votes. '+hint,disabled:seen&&!can(c)?hint:''},()=>{
       if(!seen){f.talk.push(i);c.log(text)}
       else {f.witness.push(i);c.xp('heart');c.log(end+' '+names[i]+' will back you at the table.')}
+    })
+  }
+  // Beam's two circular walks. The dog on the live ring runs after the
+  // brass team. A basket belongs to a room, even if the tenant changes.
+  if(f.supper&&!f.dog&&f.house.basket==null){
+    const ready=f.delegate==='alone'||f.witness.includes(4)
+    const disabled=ready?'':'Teach Beam a trick with Winnie first.'
+    add('postdog','Use Beam’s ticket for the brass stable',{group:'A home for Beam',disabled,hint:'Permanent. Walk one stop per pulse, carrying one spare letter from E to A. Only on the live ring.'},()=>{
+      f.dog={name:'Beam',at:'A',dir:1,route:'E',gear:'F',load:'',n:0}
+      c.mark('kennel','Found Beam a home with the brass ponies')
+      c.log('Pella ties the ticket to his collar. At the stable the old man throws him a floating stick. Eight miles later a wet dog drops it on his foot, along with three invitations to dinner. They go to all three.')
+    })
+    add('housedog','Give Beam the run of the Crooked Rooms',{group:'A home for Beam',disabled,hint:'Permanent. Move his basket for warmth and one neighbour in its room. Collect a loaf with each period of rent.'},()=>{
+      f.house.basket=0
+      c.mark('kennel','Found Beam a home in the Crooked Rooms')
+      c.log('He goes from door to door in order and returns to the first just as the toast is coming up. By the second round everyone has a hand dangling out of bed at the proper height.')
     })
   }
   if(f.laws.includes('doors'))add('sea','Take Gell’s gate to the Lantern Sea',{hint:'One way. Return through the Ninth Borough.'},()=>{c.move('under');c.log('You come out between two dripping roots. Your shadow trails off into deep water.')})
@@ -158,6 +174,6 @@ export function visit(c,add){
       'The registrar has married Nim and Pella again for a fee of one pear. He says the first marriage is still good; they can take their pick of anniversaries.')+
       '\n\n'+(has('list')?'The post brings a sack of family photographs from above. They go round the table, face up.':'The post comes by household signs. Beam follows the envelope with the cat on it round the room.')+' '+
       (has('shares')?'The new owner of the works has sent an enormous silver pie dish and nothing to go in it.':'Crump walks around collecting everyone’s bar bills to put through the mutual as funeral expenses.')+
-      '\n\n'+(has('stairs')?'In the morning Pella and Nim go back up to the foundry for a week. “There are things,” Pella says, “that I would like you to show me twice.”':'In the morning Nim goes home to fetch her things. Pella sits in the kitchen with her feet on the roof of the cage until she feels it move.')+' You find your last fifteen coin of back pay under the plate.')
+      '\n\n'+(has('stairs')?'In the morning Pella and Nim go back up to the foundry for a week. “There are things,” Pella says, “that I would like you to show me twice.”':'In the morning Nim goes home to fetch her things. Pella sits in the kitchen with her feet on the roof of the cage until she feels it move.')+' You find your last fifteen coin of back pay under the plate.\n\nBeside it lies a ticket and a square of blanket. “For Beam,” says Winnie. “I know two places where he could walk in circles all day.”')
   })
 }

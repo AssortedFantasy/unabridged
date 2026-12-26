@@ -1,6 +1,7 @@
 // brass → foundryHall. :returns starts the closed metal loop, :post brings
 // letters to the office, :alive opens Neverday, :join records synchrony.
-// foundryRule rewards the three proofs. foundryBeam is Pella's paw print.
+// foundryRule rewards the three proofs. foundryBeam is Pella's nose print
+// of Beam. :kennel settles him on the ring (dog) or in house.basket.
 // Optional inputs stoneCassiterite/Calamine/Bronze and fenWax/coreWax.
 // :wire opens travel to firePump. Stoke reads brigadePattern when holding
 // foundryRein. :charter leads to :supper then :lodgers. foundryRide and

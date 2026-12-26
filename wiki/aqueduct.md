@@ -9,7 +9,7 @@ Only ringing the bell runs the town. Plan as much as you like, leave, sleep or r
 - A pipe from a source costs three extra bonds. To save them, feed one street from another. The branch inherits the remaining head and quality. Its draw counts against both pipes.
 - Start at source height H. Subtract pipe loss and apply the fitting. Subtract the doorstep height to get pressure P. Below zero the pipe runs dry. Above proof it bursts and draws up to two measures before any taps run. Branches off a failed line go dry. Repairs are automatic.
 - Taps draw in list order even if they’ll refuse the water. Shut a tap to keep serving its branches. Clear suits all, grit suits Steps, Kilns and Jacks, salt suits only Kilns. Jacks needs P2 or more and at least one measure through its own tap unless you install treadles.
-- Porters deliver two clear measures before pipes or clean every source by one grade. Crews stay put. Spare clear water fills a reserve. Send the barrel for a single bell to help one ward.
+- Porters deliver two clear measures before pipes or clean every source by one grade. Saved drawings remember each crew’s assignment even if you train another crew later. Spare clear water fills a reserve. Send the barrel for a single bell to help one ward.
 - After two misses in a row a ward needs one extra measure until fully supplied. Visit **Basket Row** for projects and a second crew. Each ward has a different test. Switch works freely once earned.
 
 | Pipe | Bonds | Loss | Capacity | Proof |

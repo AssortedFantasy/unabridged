@@ -51,10 +51,10 @@ function test(h,i){
   const reaches=k=>[i,...others].some(j=>h.furn[j]===k)
   const near=others.map(j=>people[h.people[j]])
   const values={
-    warm:warm.includes(String(i+1))||reaches('stove'),
+    warm:h.basket===i||warm.includes(String(i+1))||reaches('stove'),
     light:light.includes(String(i+1))||reaches('lens'),
     quiet:h.furn[i]==='hush'||!others.some(j=>faults[h.people[j]]&&h.furn[j]!=='hush'),
-    company:near.length>=2,privacy:!near.includes('Gell')
+    company:near.length+Number(h.basket===i)>=2,privacy:!near.includes('Gell')
   }
   const goals=wants(h,n),met=goals.filter(k=>values[k]??near.includes(k))
   return {met,goals,yes:met.length>=2}
@@ -64,7 +64,7 @@ const rating=h=>scores(h).length+' content'
 function describe(h,i){
   const {met,goals,yes}=test(h,i),n=h.people[i]
   return (i===h.select?'› ':'')+loc(i)+' · '+people[n]+' '+(yes?'✓':'×')+' · '+goals.map(k=>k+(met.includes(k)?' ✓':' ×')).join(', ')+
-    (h.furn[i]?' · '+fixtures[h.furn[i]][0]:'')+' · '+(h.doors[i]?'open':'shut')+' to '+(circ(i+1)+1)
+    (h.basket===i?' · Beam':'')+(h.furn[i]?' · '+fixtures[h.furn[i]][0]:'')+' · '+(h.doors[i]?'open':'shut')+' to '+(circ(i+1)+1)
 }
 export function landing(c){
   const f=c.f,h=f.house
@@ -120,14 +120,18 @@ export function tenants(c,add){
   }
   if(h.nights===3){
     const n=Math.min(3,Math.floor((c.hour-h.nextRent)/48)+1)
-    add('rent','Collect rent',{hours:0,hint:'Up to three periods. '+(h.lease==='let'?'Five coin each.':'One iron each.'),disabled:n>0?'':'Due in '+(h.nextRent-c.hour)+' hours.'},()=>{
+    add('rent','Collect rent',{hours:0,hint:'Up to three periods. '+(h.lease==='let'?'Five coin each.':'One iron each.')+(h.basket!=null?' Beam brings a loaf each.':''),disabled:n>0?'':'Due in '+(h.nextRent-c.hour)+' hours.'},()=>{
       h.nextRent=c.hour+48
+      if(h.basket!=null){c.give('bread',n);c.log('Beam trots in with the breakfast parcel. A very small bite has been taken out of one corner.')}
       if(h.lease==='let')c.give('coin',5*n);else c.give('iron',n)
       c.log('A little paper on the table reads “For the roof”. '+n+' periods paid.')
     })
     return
   }
   const good=scores(h),min=season(h)[4]
+  if(h.basket!=null&&h.basket!==i)add('basket','Set Beam’s basket in room '+(i+1),{hours:0,hint:'Warmth and one neighbour here. '+rating({...h,basket:i})+'.'},()=>{
+    h.basket=i;c.log('Beam goes twice round the basket and once round himself. '+rating(h)+'.')
+  })
   add('night','Spend the night',{hours:8,disabled:good.length<min?'Need '+min+' content tenants.':'',hint:'Keep this arrangement for the night. All six content earns a five-coin tip.'},()=>{
     h.report='Slept well · '+good.join(', ')+'. '+[
       'In the morning Fox has put on Nim’s overalls by mistake. A silver screw falls out of one pocket. “I believe that belongs to you,” he tells Pella.',

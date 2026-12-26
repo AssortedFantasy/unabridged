@@ -53,7 +53,7 @@ function actions(c,add){
   if(f.page!=='home')add('home','Return to the trading floor',{group,hours:0},()=>{
     f.page='home'; c.log('You take your place at the rail.')
   })
-  if(['home','train','works','shop','accounts','dispatch','district','quote'].includes(f.page))add('clear','Wait for midnight clearing',{group,hours:24-c.time,hint:'All yards produce, private shifts run, households buy, then trading houses ship. Timed orders keep counting down.'},()=>{
+  if(['home','train','works','shop','accounts','dispatch','district','quote'].includes(f.page))add('clear','Wait for midnight clearing',{group,scheduled:true,hours:24-c.time,hint:'All yards produce, private shifts run, households buy, then trading houses ship. Timed orders keep counting down.'},()=>{
     c.log('The clerk lights three lamps for the night shift. The windows frost over with breath.')
   })
   add('exit','Leave at '+c.place(f.port).name,{group,hours:0,hint:'Company operations continue outside. Pause spending under Workplaces.'},()=>{

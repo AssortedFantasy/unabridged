@@ -3,6 +3,7 @@
 // The regular parliamentary edition can still run alongside this one.
 import {sides,sects} from '../archive/nine.mjs'
 import {sheets,riots} from './warcopy.mjs'
+import {coupons,promises,receipt as clubReceipt,redeem,unpaid} from './club.mjs'
 
 export const mediaInit=()=>({
   company:'',paper:'',divisions:{},hatred:0,losses:0,
@@ -96,10 +97,11 @@ const bid=(c,s,move)=>{
   const contest=round%2&& !d.bought && !alien?1:0
   const wages=proper?(proved?7:4):dirty?9:stamp(c,s)?24:17
   const add=proper?(proved?2:1):dirty?(previous==='lie'?2:3):-1
-  const heat=dirty?2:proper?proved?-2:-1:-2
+  const debt=Number(unpaid(d))
+  const heat=(dirty?2:proper?proved?-2:-1:-2)+2*debt
   const fire=d.heat+heat>=4
-  const stake=cap(d.stake+add+Number(d.bought)-contest-Number(fire))
-  return {stake,wages,fire,heat:fire?0:Math.max(0,d.heat+heat),trust:proper?Number(proved):dirty?-2:-1,contest}
+  const stake=cap(d.stake+add+Number(d.bought)-contest-Number(fire)-2*debt)
+  return {stake,wages,fire,heat:fire?0:Math.max(0,d.heat+heat),trust:(proper?Number(proved):dirty?-2:-1)-debt,contest}
 }
 const closeCost=(c,d)=>Math.max(0,(5-d.stake)*(c.job==='barter'||c.done('press:baron')?7:10))
 function posted(c,s,move){
@@ -107,7 +109,8 @@ function posted(c,s,move){
   const credited=f.byline||c.name
   const row=move==='sell'?'NOTICE. The vacancy reserved for a dispatch from '+loc(c,s)+' has been taken by a gentleman dealing in water fittings.':
     (move==='true'?a[2]:a[3])+'\n\nBy '+credited+'\n\n'+(move==='true'?(evidence(c,s)?a[1]:'Unconfirmed dispatch. '+a[0]):a[4])
-  const lead=move==='sell'?a[6]:move==='true'?evidence(c,s)?'The people who sold the first bundle come back for twice as many copies. A man wants another copy in case the first is taken off him on the way through.':'The rival puts out a special with a list of things you didn’t manage to find out. They have the whole story in the shop by the time your first buyer gets home.':a[5]
+  const reaction=move==='sell'?a[6]:move==='true'?evidence(c,s)?'The people who sold the first bundle come back for twice as many copies. A man wants another copy in case the first is taken off him on the way through.':'The rival puts out a special with a list of things you didn’t manage to find out. They have the whole story in the shop by the time your first buyer gets home.':a[5]
+  const lead=reaction+clubReceipt(c,s,d)
   c.give('coin',out.wages)
   c.xp(move==='true'?'lore':'guile')
   if(move==='lie'){
@@ -255,12 +258,14 @@ function operate(c,add,s){
   add('real',a[2],{group:issue,hours:2,hint:(receipt?'Confirmed. ':'Report as rumour. ')+forecast(c,s,'true')},()=>posted(c,s,'true'))
   add('lie',a[3],{group:issue,hours:1,hint:'Invent an outrage. Somebody else pays. '+forecast(c,s,'lie')},()=>posted(c,s,'lie'))
   add('sellout','Kill the story for '+leader(s),{group:issue,hours:1,hint:'Take a bribe. '+forecast(c,s,'sell')},()=>posted(c,s,'sell'))
+  coupons(c,add,s,d)
 }
 export function ventures(c,add){
   const f=c.f
   if(!f.start)return
   const s=f.paper,d=division(c,s)
   if(c.at!==office){
+    for(const [k,x] of Object.entries(f.divisions))redeem(c,add,k,x)
     if(s&&sects[s].place===c.at&&d&&!d.result&&d.articles.length<4&&!evidence(c,s))go(c,add,s,d)
     return
   }
@@ -329,10 +334,13 @@ export function warScene(c){
   if(count===4)return title(s)+' · '+d.stake+'/7 routes. Take over at five, compensate for missing routes with coin or sell to another concern. This decision is final.'
   return title(s)+' · '+d.stake+'/7 routes · heat '+d.heat+'/4. '+(d.bought?'Your street crew is ready.':count%2?'They will take one route. Hire a crew to stop them.':'No counterattack this run.')+
     '\n\n'+next(c,s)[0]+' '+(evidence(c,s)?'Verified by '+evidence(c,s)+'.':'Get confirmation in '+loc(c,s)+'.')+
-    '\n\nTruth cools the street. A lie gains three routes, two if repeated. A riot breaks out at four heat. You have '+f.trust+'/6 trust at the regular paper.'
+    '\n\nTruth cools the street. A lie gains three routes, two if repeated. A riot breaks out at four heat. You have '+f.trust+'/6 trust at the regular paper.'+
+    (unpaid(d)?'\n\nYou owe 3 '+c.item(d.club.key).name+' in '+loc(c,s)+'. Any run here defaults on the coupons. Forecasts include −2 routes, −1 trust and +2 heat.':'')
 }
 export function warNotes(c){
   const f=c.f,s=f.paper,d=division(c,s)
+  const due=promises(c)
+  if(due)return due
   if(s&&d&&!d.result&&d.articles.length<4&&!evidence(c,s))return 'Check the story for '+title(s)+' in '+loc(c,s)+' or print at the Little Gull.'
   if(f.company&&!f.warEnd&&resolved(f)===3)return 'Set the last joint edition at the Little Gull.'
   return ''

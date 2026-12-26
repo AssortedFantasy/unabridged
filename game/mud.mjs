@@ -2,10 +2,35 @@
 // Crossing the line under arms is a permanent risk. No timers before opting in.
 import {sites,study,work,react} from './mud/ground.mjs'
 const trail=['green','market','quay','free','court','ruin','pass','market']
-const person=(c,f)=>c.place(trail[Math.floor((c.hour-f.start)/5)%trail.length]).name
-const where=(c,f)=>trail[Math.floor((c.hour-f.start)/5)%trail.length]
+const person=(c,f)=>c.place(where(c,f)).name
+const where=(c,f,ahead=0)=>trail[Math.floor((c.hour+ahead-f.start)/5)%trail.length]
 const hour=(c,f)=>5-(c.hour-f.start)%5
-const watches=['the door','the ridge','the dry ditch','the old mill','the frozen ford']
+// A warning permanently takes this district off the company roll, even
+// if the player later takes Kest's cord. mud:empty ends the pursuit.
+const warnings={
+ green:['Teach the saucepan knight his trick','She puts a pebble in a boy’s hand and tells him he belongs to her now. There is a long argument. They are still arguing when their fathers come out to fetch them.'],
+ market:['Have Nan ring her bell','She puts a penny under an upturned cup. One touch on the cup and she rings the bell. Every cloth merchant on the row has a cup out by the time you leave.'],
+ quay:['Put the ferryman on notice','He spits in his palm and holds it out to you. “Drop it in.” You drop a penny. He tips it into the water. “Hope he’s got a lot of those.”'],
+ free:['Send the message up the seven stairs','The couriers take it in turns to shout down. By the time it reaches the top step the major has a face like a ferret and a purse made from a human ear.'],
+ court:['Ask the old kings what counts as consent','“He must ask first,” says one. The other kings stare. “Well, we could have done,” he says. The clerk has it down in writing.'],
+ ruin:['Show the squires how the press works','A dozen boys practise opening their fists behind their backs. A dozen small silver noises go rolling down the stairs.'],
+ pass:['Stop the first drove coming through','A drover whistles once. Four dogs sit up. The next time the major reaches for his purse he will have to do it very slowly.']
+}
+const warned=f=>f.warned||[]
+function muster(c,add,group){
+ const f=c.f,next=where(c,f,5),towns=warned(f)
+ if(c.at===next&&!towns.includes(next)){
+   const [label,text]=warnings[next],known=!!f.work[next]
+   add('warn',label,{group,hours:known?0:1,hint:'Warn this district before Kest arrives. You can never recruit here.'+(known?' Your old contacts spread the word.':'')},()=>{
+     f.warned=[...towns,next]
+     c.log(text+'\n\n'+(towns.length===2?'Three districts now. Enough people to call him out at his next muster.':'Districts warned · '+f.warned.length+'.'))
+   })
+ }
+ if(towns.length>=3&&where(c,f)===c.at)add('empty','Call the roll for him',{group,hours:0,hint:'End the pursuit in public. Gain one rescue against a fatal blow per district warned ('+towns.length+').'},()=>{
+   f.end='empty';f.guard+=towns.length;c.mark('empty','Gave the major an empty company')
+   c.log('“Company, fall in.”\n\nYou still have the voice. Out of the crowd come the people you sent for. One from each place, each with a penny. You have them stand with their backs to the major.\n\n“Open order.”\n\nThey open their hands. A small rain of silver. He waits until everyone has gone before he stoops to pick it up.\n\nThey take it in turns after that to watch out for you.')
+ })
+}
 const death=['His face comes apart. The one sound he makes before he drops is so ridiculous you find yourself looking round for somebody to laugh with.',
  'You do not have to close his eyes. He has had them shut for most of it.',
  'He drags you right down to the ground with him. His mouth goes on working for a time. There’s nothing left in him to say.']
@@ -50,6 +75,7 @@ function winter(c,add){
    duel(c,add)
    return
  }
+ if(f.dog)muster(c,add,group)
  if(c.at!==where(c,f))return
  add('enough','Let Kest walk away',{group,hours:0,hint:'End the pursuit for good.'},()=>{
    f.end='gone';c.mark('gone','Saw a man leave')
@@ -59,10 +85,17 @@ function winter(c,add){
    f.speak=1
    c.log('“On my right. My hip goes if I sleep on the other side.”\n\nHe means it. He doesn’t know you. Then you tell him when it was, and he tries to put his hand on your arm.\n\n“Christ. We were magnificent.”')
  })
- if(!f.dog)add('tail','Keep him in sight',{group,hours:3,hint:'Watch for a weakness. The major keeps moving.'},()=>{
-   f.dog=1;c.xp('guile',2)
-   c.log('He walks as if there’s something hanging off his belt. By the time he gets to the very slight incline at the far end you know it’s the right leg. He turns that foot outwards to get up a stair.')
- })
+ if(!f.dog){
+   const tail=add('tail','Keep him in sight',{group,hours:3,hint:'Watch for a weakness and learn his recruiting round.'},()=>{
+     f.dog=1;c.xp('guile',2)
+     if(stop!==c.at)c.move(stop)
+     c.log('He walks as if there’s something hanging off his belt. By the time he gets to the very slight incline at the far end you know it’s the right leg. He turns that foot outwards to get up a stair.')
+     c.log('A woman is keeping pace with you. “I got out through the hayloft at Asch,” she says. “I’ll hear your part in it when you’re ready.”\n\nAhead, the major is buying a man a drink. “Watch. He’ll slip a penny into his hand. Now he can swear the man took the king’s pay.” She has his route by heart. “Get ahead of him. Warn three districts and we can give him a muster.”')
+   })
+   // Use the actual duration, including any discounts on a timed action.
+   const stop=where(c,f,tail.hours)
+   if(stop!==c.at)tail.hint+=' Follow him to '+c.place(stop).name+'.'
+ }
  if(f.speak)add('believe','“We were magnificent.”',{group,hours:0,hint:'Enlist with Kest. You can never challenge him again.'},()=>{
    f.end='company';c.give('mudCord')
    c.log('You try it in the old cadence. It feels shockingly good. He looks you in the face. You can see your old life coming for you as plainly as if it were a dog at the trot.\n\nThe two of you go to look for recruits.')
@@ -138,7 +171,7 @@ function company(c,add){
      })
    }
  }
- if(sites[c.at]&&!f.draft.includes(c.at)){
+ if(sites[c.at]&&!f.draft.includes(c.at)&&!warned(f).includes(c.at)){
    const share=f.passenger==='sailed',price=share?12:18
    add('draft','Take a man for the major',{group,hours:3,hint:'Get '+price+' coin. Each district can be pressed once.'+(n===3&&pending?' The boat will sail with Tarn on board. Future fees fall to 12.':share?' Six go to Tarn.':'')},()=>{
      f.draft.push(c.at);c.give('coin',price)
@@ -150,11 +183,17 @@ function company(c,add){
    })
  }
 }
+function warning(c,f){
+ const next=where(c,f,5),towns=warned(f)
+ return 'Next muster in '+hour(c,f)+'h · '+c.place(next).name+(towns.includes(next)?' (warned).':c.at===next?'. You can warn them here.':'. Get there first to warn them.')+' '+towns.length+' warned.'+(towns.length>=3?' Call the roll when you meet Kest.':' Warn three to call him out.')
+}
 function scene(c){
  const f=c.f
  if(f.end==='company'&&f.draft.length&&!f.passenger&&c.at==='quay')return 'Tarn Balve is fitting boots under the gangplank. The boat sails with four recruits. '+f.draft.length+' names on the roll.'
+ if(f.end==='company'&&warned(f).includes(c.at))return 'People here know the trick with the penny. You warned them yourself.'
  if(c.at==='mudYard')return 'Kest has '+f.blood+' health. Guard '+f.stance+'. Pressure '+f.pressure+'. '+(f.beat>3?'He is fighting to kill.':'After four exchanges he will strike harder.')+' If you spend time, he escapes and you must track him down again.'
- if(f.hunt&&!f.end&&!f.stuck&&where(c,f)===c.at)return 'Major Kest is here. He is due to leave in '+hour(c,f)+'h.'
+ if(f.hunt&&!f.end&&!f.stuck&&where(c,f)===c.at)return 'Major Kest is here. '+(f.dog?warning(c,f):'He is due to leave in '+hour(c,f)+'h.')
+ if(f.dog&&!f.end&&!f.stuck&&where(c,f,5)===c.at)return warning(c,f)
  if(c.past==='siege'&&c.at==='inn'&&!f.saw)return 'The man drinking at the window was supposed to have died at Asch.'
  return study(c)
 }
@@ -198,12 +237,16 @@ export default {
  journal(c){
    const f=c.f
    if(f.passenger==='free'&&!f.shoes)return 'Tarn is back at '+c.place(f.draft[0]).name+'. Take him your boots.'
-   if(f.end==='company')return f.draft.length&&!f.passenger?'Meet Tarn at Orr Ferry before signing a fourth recruit. '+f.draft.length+'/4 on the roll.':'Kest pays '+(f.passenger==='sailed'?12:18)+' coin for recruits, one per district.'
+   if(f.end==='company')return f.draft.length&&!f.passenger?'Meet Tarn at Orr Ferry before signing a fourth recruit. '+f.draft.length+'/4 on the roll.':'Kest pays '+(f.passenger==='sailed'?12:18)+' coin for recruits, one per district.'+(warned(f).length?' Warned districts refuse.':'')
    if(f.end||!f.saw)return
-   if(f.hunt)return f.stuck?'Two men in a yard.':'Major Kest is at '+person(c,f)+' for '+hour(c,f)+'h. He walks the green, market, ferry, Lorn, court, keep, pass and market, then repeats.'
+   if(f.hunt)return f.stuck?'Two men in a yard.':'Major Kest is at '+person(c,f)+(f.dog?'. '+warning(c,f):' for '+hour(c,f)+'h.')+' He walks the green, market, ferry, Lorn, court, keep, pass and market, then repeats.'
    return 'Decide what to do about Kest at the Fox or on the green.'
  },
  tests:[
+   {name:'Follow across the five-hour turn',steps:[start,'wait','mud:tail'],check:c=>c.f.dog&&c.at==='market'&&c.at===where(c,c.f)},
+   {name:'Word spreads through old contacts',steps:[start,'wait','mud:tail','go:quay','mud:edge','mud:warn'],check:c=>c.f.warned[0]==='quay'&&hour(c,c.f)===2},
+   {name:'An empty company',steps:[start,'wait','mud:tail',['quay','free','court'].map(k=>['go:'+k,'mud:warn','wait','wait','wait']),'mud:empty'],check:c=>c.done('mud:empty')&&c.f.guard===3&&c.at==='court'},
+   {name:'They remember your warning',steps:[start,'wait','mud:tail','go:quay','mud:warn','go:market','mud:speak','mud:believe','mud:draft','go:quay'],check:c=>c.f.warned[0]==='quay'&&c.f.draft[0]==='market'},
    {name:'The boots left on the quay',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','mud:draft','go:quay','mud:tarn','wear:mudCord','mud:paper','go:market','go:green','mud:shoes'],check:c=>c.f.end==='quit'&&!c.has('mudCord')&&c.f.guard===1&&c.f.draft.length===2},
    {name:'A single name',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','go:quay','mud:tarn','mud:fee','mud:draft'],check:c=>c.f.passenger==='free'&&c.f.end==='company'&&c.f.draft.length===2},
    {name:'The fourth name',steps:[start,'mud:speak','mud:believe','mud:draft','go:market','mud:draft','go:quay','mud:draft','mud:tarn','go:coast','mud:draft','go:quay','go:market','go:green','go:inn','mud:draft'],check:c=>c.done('mud:boat')&&c.count('coin')===96},

@@ -8,13 +8,15 @@ From **Orr Ferry** go through the **Free City of Lorn** to **Twelve Towers** and
 
 Each lock finishes on your side after a trip. Turn an empty chamber first if it's on the wrong side. Every ascent and every descent that requires turning costs one head. Pumps work anywhere. If you're broke, work a bank shift under **Accounts and boatyard**. Each slip cashes out for one coin.
 
-Build at either end of a lock with slips or the listed bow cargo. Twin chambers save time on empty turns. Tail wheels recover one head on descents. A long mill bed processes both front lots where possible, even if only the second can be worked. Boat improvements apply everywhere.
+Build at either end of a lock with slips or the listed bow cargo. If you need the lot for a buyer or demonstration, choose the price in slips to keep it aboard. Twin chambers save time on empty turns. Tail wheels recover one head on descents. A long mill bed processes both front lots where possible, even if only the second can be worked. Boat improvements apply everywhere.
 
 ## The barrel organ
 
 After a sale, cut one of two cylinders. It records up to 24 ordinary lock, pump and derrick orders as you play. Include a pump stroke even if the head is full. Other activities, including building, won't be repeated. Pulling a pin changes the recording alone. Finish at the organ or fill the strip to save.
 
 A load buys local goods, and a sale offers whatever is at the bow. Playback checks the whole run before starting. If it fails, check your starting port, money, hold and water. Time passes as shown. Disconnect the little boat below before playing.
+
+Under **Accounts and boatyard** you can cash the whole purse or keep just enough slips for one more play of the selected cylinder. The latter choice appears when the route works from here and needs some cash to start. It counts purchases before each sale.
 
 Use **Fit a paper projector** at the organ to write a route without sailing it. It costs eight slips once, or nothing after a perfect through show with [Bea Parr](fleet.md). Each edit previews the result from your actual boat. Trace the other cylinder, remove the ending and write a variation if you like. Pin the roll to replace the selected cylinder. Leave it unpinned to keep the old one.
 

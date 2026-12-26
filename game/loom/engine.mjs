@@ -67,7 +67,7 @@ export function engineer(c,add) {
   const {f}=c,m=f.mill,rd=m.reeds[m.which],zero={hours:0}
   if(m.run){
     const r=m.run
-    if(c.hour<r.end)add('watch','Stay to watch the engine',{hours:r.end-c.hour},()=>c.log('The sawtooth feed wheels turn slowly enough for birds to perch on them between strokes.'))
+    if(c.hour<r.end)add('watch','Stay to watch the engine',{scheduled:true,hours:r.end-c.hour},()=>c.log('The sawtooth feed wheels turn slowly enough for birds to perch on them between strokes.'))
     else add('empty','Empty the catch baskets',{...zero,hint:'Add to the shop stores. The porters take any excess over 60 per bin.'},()=>{
       stock(f,r.loads);m.run=null;m.record=Math.max(m.record,r.mass)
       c.log('Florin brings down the last basket himself. In store now: '+stores(f.stock)+'.')

@@ -123,13 +123,13 @@ export function flat(c,add) {
   const act=row(add,'Show flat')
   if(f.stay>c.hour) {
     if(f.washed){
-      act('waitroom','Wait for the key','Stay ends in '+(f.stay-c.hour)+'h.',()=>c.log('You wait downstairs.'),'',f.stay-c.hour)
+      add('waitroom','Wait for the key',{group:'Show flat',scheduled:true,hours:f.stay-c.hour,hint:'Stay ends in '+(f.stay-c.hour)+'h.'},()=>c.log('You wait downstairs.'))
       return
     }
-    act('housekeep','Wash the spare linen','Pass the remaining stay. Receive two clean lengths of cloth.',()=>{
+    add('housekeep','Wash the spare linen',{group:'Show flat',scheduled:true,hours:f.stay-c.hour,hint:'Pass the remaining stay. Receive two clean lengths of cloth.'},()=>{
       c.give('cloth',2);f.washed=true
       c.log('The last hanging dries in the stairwell. The housekeeper will leave the key on its nail.')
-    },'',f.stay-c.hour)
+    })
     return
   }
   if(f.visit){guests(c,add);return}

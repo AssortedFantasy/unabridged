@@ -13,8 +13,8 @@ Drawing is free. Open any position, choose a form, try different materials, size
 Under **Choose material**, select **Compare materials under load**. Pick a reading such as least sound or highest pull. The bench tests each sample in the complete machine, keeping the rest of your plan fixed. Working designs with enough stock come first. A matching piece in the box counts even if you have none of its raw material left.
 
 - **Parts and costs** lets you cut a particular piece ahead of time. The box holds paid pieces. Copying one into the plan leaves it in the box until assembly.
-- **Travelling rack** lets you copy a machine or take it apart. Taking it apart saves all the pieces. Strip a piece to recover its base material, losing the dressing.
-- **Order book** lists requests and locations. Pin one to the drawing board to see live readings. Only the finished machine in hand counts at delivery. The family keeps it and expects another visit a few hours later. Visits never expire.
+- **Travelling rack** lets you change the stroke on the finished machine for free. The drawing stays as it was. You can also copy a machine or take it apart. Taking it apart saves all the pieces. Strip a piece to recover its base material, losing the dressing.
+- **Order book** lists requests and locations. Pin one to the drawing board to see live readings. Only the finished machine in hand counts at delivery. If a different stroke would satisfy the first request, you can move the pin right there. The family keeps the machine and expects another visit a few hours later. Visits never expire.
 - **Hand test** uses a finished machine directly. A fast run, high service grade or favourable conditions can make a useful day job.
 - Travel closes the kit. Your drawing, unspent materials and installed works remain. Stow the travelling kit at the bench to hide its action outside. Return there to restore it.
 
@@ -57,6 +57,8 @@ Every four hours the crew winds the machine, even while you’re away. Stored tu
 Local benefits apply automatically. Faster work and rest require opting in on the shift sheet. Each shortened job spends one turn. Check the duty roster there. Carriers run between public roads, spending two turns at each end unless freight covers the destination. For a shipment, install a beacon at both ends. Spend 2 turns here and 4 at one of the far works.
 
 ## Connections
+
+At the Well of Doors in [The Tower of Babel](tower.md), a tackle yard or pump house supplies free counterweights so the city can alternate flood and dry harvests.
 
 Use tagged stock straight from your bag. [Field gathering](flora.md) supplies different cuts of wood, hides, resins, fibre and shell. [The Draper’s Yard](cloth.md) supplies spun and woven stock. Weave and finishing affect the part. Stone specimens use their actual hardness. Most equippable goods are excluded, except ordinary rope. The stock menu also offers samples of common market materials for drawings.
 

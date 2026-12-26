@@ -100,14 +100,25 @@ const writs=[
 export function contracts(c,add){
   const f=c.f
   if(f.writ?.done){
-    add('collect','Collect the trail money',{group:'Bounty',hint:'Take twelve coins or more for your proof.'},()=>{
-      const n=12+Math.floor(beasts[f.writ.id].hp/4)
-      c.give('coin',n)
+    const {id,mercy,disabled}=f.writ
+    const n=12+Math.floor(beasts[id].hp/4)
+    function file(){
       f.bounties++
       f.writ=null
       if(f.bounties===5){c.give('steelStep');c.mark('finder','Collected five trail bounties')}
+    }
+    add('collect','Collect the trail money',{group:'Bounty',hint:'Take '+n+' coins for your proof.'},()=>{
+      c.give('coin',n)
+      file()
       c.log('The hunter who wrote the warrant looks your proof over twice. “I’d have doubled it,” he says. He pays '+n+' coins.')
     })
+    if(mercy&&disabled)for(const [k,label] of Object.entries(clans)){
+      add('lesson'+k,'Teach the '+label,{group:'Bounty',hint:'Give up the '+n+' coins. Demonstrate how to disable '+disabled+' and spare the quarry. Gain 3 standing and close the warrant.'},()=>{
+        favour(c,k,3)
+        file()
+        c.log('You chalk the outline of your quarry on the floor. A recruit settles inside it, volunteering to play the part of the '+disabled.toLowerCase()+'. By evening everyone can make him drop his chalk. He goes home with all his fingers. '+standings(f)+'.')
+      })
+    }
     return
   }
   if(f.writ){
@@ -122,7 +133,7 @@ export function contracts(c,add){
     const [id,at,reason]=writs[i]
     add('writ'+i,beasts[id].name+' · '+c.place(at).name,{group:'Bounties · take one',hint:reason},()=>{
       f.writ={id,at,reason,done:false}
-      c.log(reason+' Look for road trouble at '+c.place(at).name+'.')
+      c.log(reason+' Look for road trouble at '+c.place(at).name+'. Disable a part and let the quarry live to teach a faction in place of collecting the money.')
     })
   }
 }
@@ -150,8 +161,10 @@ function stamp(c,b,k){
       c.log('You wrench a root up out of your own grave. Tonight when the dead ask for directions they will ask you.')
     }
   }
-  if(f.writ?.id===b.id&&f.writ.at===b.at){
+  if(f.writ?.id===b.id&&f.writ.at===b.at&&!f.writ.done){
     f.writ.done=true
+    f.writ.mercy=k==='spare'
+    f.writ.disabled=b.parts.find(p=>!p.hp)?.name||''
     c.log('Enough proof for the bounty. Return to the post.')
   }
   if(f.oath&&b.max>=18){
@@ -213,6 +226,14 @@ const pledges={
   clean:['Swear to use no magic','Win without casting a prepared spell.'],
   mercy:['Swear to spare','Choose mercy after the next victory.'],
   alone:['Swear to fight bare','Start bare-handed. Stay unarmed throughout.'],
+}
+export function vowName(f,b){
+  if(!f.oath)return ''
+  const name='Vow · '+pledges[f.oath][1]
+  if(!b)return name
+  if(b.max<18)return name+' Waiting for a foe with 18+ life.'
+  if(f.oath!=='mercy'&&!kept(f.oath,b,''))return name+' Already broken.'
+  return name
 }
 export function oath(c,add){
   const f=c.f

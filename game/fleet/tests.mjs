@@ -14,6 +14,8 @@ const postStop=p('exit @market desk')
 const warehouse=[market,p('exchange:enter exchange:browse exchange:list0 exchange:inspectbread exchange:store exchange:exit @quay desk accounts bank5 home fleet car0 dest tomarket save send1 dayRun'),postStop]
 const lowBudget=p('accounts bank10 wage wage home')
 const charter=[rich,p('home committee cap home staff person0 grant home')]
+const incorporation=[charter.slice(0,1),p('home staff person0 grant'),newCar(2,4),
+  p('dest area2 tofree save homeward save send16'),idleDays(5),p('home')]
 const testimony=p('claim case home exit @market @green @woods desk claim hear exit @green @market @pass @mine desk claim hear read public exit @pass @market @quay desk')
 const transport=p('fleet car0 reset dest area2 tofree guard save send1 dayRun home claim')
 const lay=c=>'fleet:lay'+(c.f.fleet[0].due-c.hour)
@@ -27,6 +29,10 @@ const through=[vans,'fleet:home',first,p('home fair fairTour tourLeg0_market tou
 const vanTransfer=[vans,'fleet:home',lowBudget,postStop,newCar(1,0).slice(1),p('dest togreen save home fleet car0 dest tomarket save exit @quay desk fair fairTour tourLeg0_market tourLeg1_green fairBook home fleet car0 send1 dayRun home fleet car1 send1 dayRun')]
 const light=[reunion,p('fairLamp lampK showA lampW showD lampM showB project lampK showW lampW showM project lampK showD lampW showB lampM showA project lampClear fairBack home'),first,p('send2 dayRun')]
 export const tests=[
+ {name:'the reserved seat joins a new road',steps:[incorporation,p('roads edgemarket lease tariffhigh home committee charterhouse home ride seatmarket desk roads edgegreen lease home ride seatgreen desk ride seatquay')],
+  check:c=>c.at==='quay'&&c.done('fleet:house')&&c.f.roads['market|quay'].tariff==='free'&&c.f.roads['green|market'].grade===1},
+ {name:'the royal order only stops new loads',steps:[incorporation,p('fleet car0 edit0 moderevenue save send1 untilNext home committee chartercrown'),idleDays(1)],
+  check:c=>c.done('fleet:crown')&&c.f.sly+c.f.seizures===1&&c.f.fleet[0].at==='market'},
  {name:'the local poster',steps:[start,p('fair fairJoin fairPrompt'),{id:'fleet:fairWrite',answer:'a b d, m k w'},p('fairShow fairReset fairRecall'),{id:'fleet:fairWrite',answer:'bad!'}],check:c=>c.f.fair.row==='ABDMKW'&&c.done('fleet:carousel')},
  {name:'the following house',steps:light,check:c=>c.done('fleet:lantern')&&c.f.logs.some(t=>t.includes('walking house'))},
  {name:'move the bill at market',steps:vanTransfer,check:c=>c.done('fleet:transfer')&&c.has('fleetPass',3)&&c.f.fair.at==='green'},

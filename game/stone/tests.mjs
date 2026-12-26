@@ -2,6 +2,7 @@ import {shop} from './workshop.mjs'
 const s=words=>words.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):'stone:'+k)
 const pass=s('@green @market @pass')
 const mine=[pass,s('@mine join')]
+const renewed=[mine,s('visit xD core xA core rights rent labor inspect quarry quarry quarry scale quarry quarry quarry retire scale')]
 const bells=[mine,s('@stoneHall @stoneBell drillshed bellm6 bellm12 bellm13 bellw0 bellswap bellm11 bellm17 bellm16 bellw0 bellSign')]
 const school=[bells,s('drillkiln bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm17 bellm23 bellw0 bellSign bellviewcrew bellhandmira bellhandlad bellview drillsluice bellm6 bellm7 bellswap bellm11 bellm10 bellm16 bellm22 bellm21 bellm20 bellm19 bellm18 bellp0 bellw0 bellswap bellw0 bellSign')]
 const cases=[school,s('drillsteps bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellm21 bellp0 bellw0 bellSign drilllower bellm6 bellm12 bellw0 bellswap bellm11 bellw0 bellm4 bellm10 bellm9 bellm15 bellm21 bellm22 bellm23 bellp0 bellw0 bellSign')]
@@ -18,6 +19,9 @@ const offered=(c,k)=>{
   return can
 }
 export const tests=[
+  {name:'Earn a cooperative day during a paid lease',steps:renewed,check:c=>c.f.plots.mine.dues===4&&c.f.plots.mine.tenure==='shares'&&c.count('stoneQuartz')===9&&c.f.repairs===1},
+  {name:'Use pressed rubble to open the drovers’ road',steps:[renewed,s('@stoneHall @stoneShop roommasonry planBlock make @stoneHall @mine visit rights wall inspect trace quarry press @pass visit rights works')],check:c=>c.f.works.includes('pass')&&!c.f.plots.mine.damage&&c.f.plots.mine.roof===4},
+  {name:'Drain a lower face into the terraces',steps:[renewed,s('@stoneHall @stoneShop roommasonry planPaver make @stoneHall @mine visit rights cress inspect d1 quarry cresscut')],check:c=>c.has('herb')&&!c.f.plots.mine.damage&&!c.f.plots.mine.water},
   {name:'Pass a stretcher between crews before loading the powder',steps:[mine,s('@pass @high @sun visit book section @high @pass @mine @stoneHall @stoneBell bellviewcounty drill@sun bellm6 bellm12 bellm13 bellm14 bellswap bellm11 bellm17 bellm16 bellm15 bellswap bellhP bellm20 bellp0 bellswap bellw0 bellswap bellw0 bellSign')],check:c=>!!c.f.bell.maps.sun},
   {name:'Tupp’s two staircases',steps:[cases,s('bellviewoffice bellPlan bellBoy bellFundnight bellFundday')],check:c=>c.done('stone:watch')&&c.has('stoneBreather')&&c.f.bell.appeal==='day'},
   {name:'Cage and roof patrol',steps:[mine,s('visit book section @stoneHall @stoneBell bellviewcounty drill@mine bellm6 bellundo bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellp0 bellw0 bellSign bellviewpost bellpostmine cagemine visit rights rent inspect break rescue')],check:c=>c.at==='stoneBell'&&!!c.f.bell.maps.mine&&c.f.plots.mine.roof===0},

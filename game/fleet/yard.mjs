@@ -94,7 +94,7 @@ function gate(c,add){
  const group='Road concession'
  if(!r){
    const n=Math.max(3,12-worksAt(c,'road',a)*2-Math.floor(c.rank('heart')/2)-Math.floor(c.trait('speech')))
-   add('lease','Lease the verge for '+n+' company coin',{group,hours:4,hint:'Grade both directions. Neutralise mud and the rough-ground delay. Open without a toll.',disabled:affordable(c,n)},()=>{
+   add('lease',(f.charter==='house'?'Extend the buyers’ road':'Lease the verge')+' for '+n+' company coin',{group,hours:4,hint:'Grade both directions. Neutralise mud and the rough-ground delay. '+(f.charter==='house'?'Extend your free passenger service.':'Open without a toll.'),disabled:affordable(c,n)},()=>{
      wallet(f,-n)
      f.roads[k]={grade:1,tariff:'free',income:0,day:-1,runs:0}
      c.mark('road','Cut a new grade across a public road')
@@ -107,13 +107,13 @@ function gate(c,add){
       if(!items.length)add('need','Lay a hard surface',{group,disabled:'Bring ore, stone, brick or heavy wood.'},()=>{})
       for(const id of items.slice(0,6)){
        const q=hasTag(c,id,'basalt','granite','brick')||workRank(c)>=5?2:4
-       add('grade'+id,'Surface with '+c.item(id).name,{group:'Hard surface',cost:{[id]:q},hours:6,hint:'Save an hour on slow vehicles. +1 toll on paying days.'},()=>{
+       add('grade'+id,'Surface with '+c.item(id).name,{group:'Hard surface',cost:{[id]:q},hours:6,hint:'Save an hour on slow vehicles.'+(f.charter==='house'?'':' +1 toll on paying days.')},()=>{
          r.grade=2;c.xp('craft',3)
          c.log('They break the surface small at the edges where bare feet will go. A test wagon on the new crown can be heard coming two fields away.')
        })
       }
    }
-   for(const [id,label,hint] of [
+   if(f.charter!=='house')for(const [id,label,hint] of [
      ['free','Keep the gates open','No revenue or delay.'],
      ['low','Charge a penny toll','First company crossing each day collects 2 coin from public traffic and earns goodwill.'],
      ['high','Double the toll','First daily crossing earns 4 coin. Every crossing adds 5 risk and up to 1h. Local opposition grows.']
@@ -265,7 +265,7 @@ export function yardScene(c){
       f.storePage==='transfer'?'Private exchange stock '+(c.state.flags.exchange?.towns?.[k]?.bin?.[f.article]||0)+'.':''].filter(Boolean).join('\n')
    case 'all':return Object.entries(f.yards).map(([k,y])=>cap(c,k,y)).join('\n')
    case 'roads':return ['These concessions apply to company traffic on an existing link. No charge for travelling on foot. A local road installation can substitute for grading.',...edges(c).map(n=>edgeName(c,n))].join('\n')
-   case 'gate':return edgeName(c,f.end)+' · Works grade '+Math.max(worksAt(c,'road',k),worksAt(c,'road',f.end))+'. Toll returns arrive with the first company crossing each day.'
+   case 'gate':return edgeName(c,f.end)+' · Works grade '+Math.max(worksAt(c,'road',k),worksAt(c,'road',f.end))+'. '+(f.charter==='house'?'No tolls under the sale deed. Ride free across connected graded roads from Passenger connections.':'Toll returns arrive with the first company crossing each day.')
    case 'care':return [carText(c,v),crew[v.driver].name+' · fatigue '+driver(f,v).tired+'/5. At 4, pay an extra coin and add 6 risk. Rest at a standstill.',
      'Insurance '+v.cover+' · Service '+(v.repair?'on':'off')+' · Retry '+(v.wait?'once':'no')+' · Empty fallback '+(v.skip?'yes':'no')+'.',
      entries(v),vacant(c,v)?'On site. You can fit or service here.':'Fittings require an idle vehicle at this office.'].filter(Boolean).join('\n\n')

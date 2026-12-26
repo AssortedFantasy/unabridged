@@ -39,11 +39,15 @@ After lifting a face, walk round behind the hole. Each block is now a room. Hous
 
 To change the layout, work a new face, return to the parish and **Change the floor plan**. You can keep three furnished plans. The latest hole follows the most recent lift, including any work on the automatic line.
 
+**Move the walls around the doormats** keeps each family in the room covering its old top left corner. If two or more mats end up together, that room stays vacant. The preview counts who will be settled. **Take the latest hole** clears everyone out for a fresh start.
+
 Carry a live coal across the parish through settled rooms. Each room changes the heat on entry. Red adds two, black takes one and chalk holds steady. A mixed or overloaded block takes two. Each host can tend the coal once. Stay between one and six, visit the named witnesses in order and finish at the required edge. Retracing one room undoes its effects. Leaving the parish pauses the crossing.
 
 ## Connections
 
 Use **Pack stone** for basalt, sandstone, chalk and gravel in the [Stone Register](stone.md) workshops. A packet costs four setts, one larger piece or twelve chips. Bring steel, drawn wire, hill olivine or a hard lintel back for machinery.
+
+On a reclaimed waste bank, a Heel of walking trap can bed the stone press. Wind chalk can line watercress terraces.
 
 Recover the chest on a district drill in the Register’s Bell House. Its rubbing becomes a new face under **Choose a hill**. Each pass reverses both axes. At the rescue school you can unfold a room of up to six squares from the Air Parish to shut out smoke. Use a floor plan cut from that district’s own rubbing to unfold two rooms instead.
 
@@ -73,4 +77,4 @@ You want **111222 / 333444 / 556677 / 558877**. Fill the rooms in list order, As
 - Lambing week goes 2, 1, 3, 6, 5.
 - The moving parish goes 1, 2, 4, 3, 5, 6, 7, 8. It opens Parish Common. You can seed this entire face with any one colour.
 
-For the missing name, keep a lodging. Make one more cut after C through room 8 alone. Work the face again and take the latest hole. Seat everyone as before, leaving room 9 empty. Repeat the last crossing with a detour into room 9 between rooms 7 and 8.
+For the missing name, keep a lodging. Make one more cut after C through room 8 alone. Work the face again and move the walls around the doormats. That leaves room 9 empty. Repeat the last crossing with a detour into room 9 between rooms 7 and 8.

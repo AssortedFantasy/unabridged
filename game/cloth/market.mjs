@@ -1,5 +1,6 @@
 import {weather,season} from '../weather/climate.mjs'
 import {quoted,sold} from './stairs.mjs'
+import {matchStandard,standard} from './wear.mjs'
 import {book,row,id,wardrobe,worn,picks,pager,taste,study,brief,consume,spare} from './book.mjs'
 
 // Neighbours refer to other selling places, not travel connections. A fashion
@@ -53,6 +54,7 @@ function points(c,r,t=c.at) {
   if(cuts(r.k)===cut)plus.push('local cut', 'familiar shape')
   if(belongs(r,material))plus.push('fibre')
   if(r.motif===motif)plus.push('repeat')
+  if(matchStandard(c.f,t,r))plus.push('local example',standard(c.f,t)[1])
   if(matching(r,color))plus.push('regional colour')
   if(seasonal[w.season].some(k=>matching(r,k)))plus.push('season')
   if(w.wet&&weatherproof(r))plus.push('wet weather')
@@ -74,10 +76,10 @@ function quote(c,r,t=c.at) {
   const withheld=Math.min(gross,terms.loan)
   return {value:gross-withheld,reasons,withheld,...terms}
 }
-function network(c,t) {
+export function network(c,t,gain=1) {
   const f=c.f,friend=company(f,t)
-  if(friend<6)f.friends[t]=friend+1
-  if(friend===2) {
+  f.friends[t]=Math.min(6,friend+gain)
+  if(friend<3&&welcome(f,t)) {
     c.log(towns[t][0]+' leaves a line open in the daybook for your next delivery. From now on they’ll give you an extra coin and introduce your work without a sitting.')
     if(Object.values(f.friends).filter(n=>n>=3).length>=4)c.mark('road','Earned the confidence of four cloth houses')
   }
@@ -120,6 +122,7 @@ export function localScene(c) {
   const [name,cut,material,motif,color,,text]=info
   const now=influence(f,t,c.hour)
   return text+'\n\n'+name+' · acquaintance '+company(f,t)+'/6 · '+cut+' · '+material+' · '+color+' '+motif+'. Seasonal colours — '+seasonal[season(c)].join(', ')+'.'+
+    (standard(f,t)?' Local example · '+standard(f,t)[1]+' (+2).':'')+
     (now?' New fashion from '+c.place(now.author).name+' · '+now.style+' · '+now.hue+' '+now.motif+' · '+(now.until-c.hour)+'h left.':'')
 }
 function sales(c,add) {
@@ -209,7 +212,7 @@ export function routes(c,add) {
   })
   if(f.route.length) {
     const townsHere=f.route
-    for(const t of townsHere)act('index'+t,c.place(t).name,towns[t].slice(1,5).join(' · '),()=>{
+    for(const t of townsHere)act('index'+t,c.place(t).name,towns[t].slice(1,5).join(' · ')+(standard(f,t)?' · '+standard(f,t)[1]+' (+2)':''),()=>{
       f.sample=t
       c.log(towns[t][6]+' Sell a piece with two local points to build acquaintance. At three, one worn piece suffices to launch a fashion.')
     },'',0)

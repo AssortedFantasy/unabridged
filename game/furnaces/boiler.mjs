@@ -12,11 +12,12 @@ export function wagon(name,pos,d){
 export const cap=v=>v.shoe==='tank'?5:3
 export const limit=v=>v.shoe==='iron'?11:8
 export function plate(v){
-  return v.name+' at '+v.pos+' facing '+dirs[v.d]+' · '+(v.broken?'BURST':'pressure '+v.p+'/'+limit(v)+' · water '+v.w+'/'+cap(v))
+  return v.name+' at '+v.pos+' facing '+dirs[v.d]+' · '+(v.broken?'BURST':'pressure '+v.p+'/'+limit(v)+' · water '+v.w+'/'+cap(v))+(v.flour?' · flour for D4':'')
 }
 export function pump(f,v){
   const t=tile(f,v.pos)
-  if(well(t))return 'fill to '+cap(v)
+  if(well(t))return 'fill to '+cap(v)+(v.pos==='A4'&&f.paid.b&&!v.flour?' · load flour for D4':'')
+  if(t==='b'&&v.flour)return 'deliver 1 and flour for bread · two loaves at 5+ final pressure'
   if(sites.includes(t))return 'deliver 1 to '+taps[t][0]
   if(taps[t])return 'ring '+taps[t][0]+' with 1 water'
   if(t==='='&&f.roots)return 'fill from the drinking root to '+cap(v)
@@ -93,6 +94,6 @@ export function fire(v,a){
     v.pc++
     if(v.loop&&v.pc===v.tape.length)v.pc=0
   }
-  if(a.burst){v.broken=true;v.p=v.w=0;return}
+  if(a.burst){v.broken=true;v.flour=false;v.p=v.w=0;return}
   Object.assign(v,{pos:a.pos,p:a.p,d:a.d,w:a.w})
 }

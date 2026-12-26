@@ -70,11 +70,13 @@ function take(p,s){
 // arrival and loading again only if another step remains.
 export function run(f,count){
   const team=f.team.map(p=>({...p})),s={...f.stores}
-  const result={team,stores:s,pulse:f.pulse,mail:0,loads:0,lit:0,meet:false,log:[],wire:[]}
+  const dog=f.dog?{...f.dog}:null
+  const walkers=dog?[...team,dog]:team
+  const result={team,dog,stores:s,pulse:f.pulse,mail:0,loads:0,lit:0,meet:false,log:[],wire:[]}
   for(let n=0;n<count;n++){
     const odd=++result.pulse%2
     let home=''
-    for(const p of team){
+    for(const p of walkers){
       if(!p.route||p.out)continue
       const signal=p.strip?.[(result.pulse-1)%p.strip.length]
       if(signal==='-'){
@@ -112,17 +114,17 @@ export const show=r=>total(r.loads,'charge')+' · '+total(r.lit,'window')+' · '
 export function dispatch(c){
   const f=c.f
   if(!f.team.length)return 'First pour the pony line at the casting floor. Assemble a pony in the stable.'
-  const gap=f.lit&&!f.mail&&!f.team.some(p=>p.route.includes('E'))?'\n\nWindows are piling up at E. Give a pony E pickups in the stable. The pony that delivers the windows is in a good spot to take the post.':''
-  return 'Next pulse '+(f.pulse+1)+' · lifetime '+show(f)+'.\n'+inventory(f.stores)+'\n\n'+f.team.map(card).join('\n')+gap+'\n\n'+routeText
+  const gap=f.lit&&!f.mail&&!f.dog&&!f.team.some(p=>p.route.includes('E'))?'\n\nWindows are piling up at E. Give a pony E pickups in the stable. The pony that delivers the windows is in a good spot to take the post.':''
+  return 'Next pulse '+(f.pulse+1)+' · lifetime '+show(f)+'.\n'+inventory(f.stores)+'\n\n'+f.team.map(card).join('\n')+(f.dog?'\nBeam · '+f.dog.at+' → E · '+freight(f.dog)+' · swims the flood':'')+gap+'\n\n'+routeText
 }
 export function drive(c,add){
   const f=c.f
   if(!f.team.length)return
   for(const n of [1,4,8,16]){
     const r=run(f,n)
-    add('run'+n,'Run '+n+' pulse'+(n===1?'':'s'),{hours:Math.ceil(n/4),disabled:f.team.some(p=>p.route&&!p.out)?'':'All parked or on tour.',hint:show(r)+(n===1?' · '+r.log.join('. '):'')},()=>{
+    add('run'+n,'Run '+n+' pulse'+(n===1?'':'s'),{hours:Math.ceil(n/4),disabled:f.dog||f.team.some(p=>p.route&&!p.out)?'':'All parked or on tour.',hint:show(r)+(n===1?' · '+r.log.join('. '):'')},()=>{
       const first=!f.mail&&r.mail,meet=!f.meet&&r.meet
-      f.team=r.team;f.pulse=r.pulse;f.stores=r.stores
+      f.team=r.team;f.dog=r.dog;f.pulse=r.pulse;f.stores=r.stores
       f.loads+=r.loads;f.feed+=r.loads;f.mail+=r.mail;f.lit+=r.lit;f.meet||=r.meet
       c.log((r.log.length?r.log.join('. ')+'. ':'')+'This run · '+show(r)+'.')
       if(f.laws.includes('shares')){

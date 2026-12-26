@@ -1,6 +1,7 @@
 // Real trips and real coin. New traders can always carry loads to finance
 // a first lease. Keep the fixtures independent of other campaigns.
 import {atSea} from './world.mjs'
+import {compare,shipText} from './dealing.mjs'
 const e=s=>s.trim().split(/\s+/).map(k=>'exchange:'+k)
 const start=['go:green','go:market','exchange:enter']
 const finance=n=>[e('accounts'),Array(n).fill('exchange:porter'),e('home')]
@@ -19,6 +20,12 @@ const prairie=['go:green','go:vine','go:steppe','exchange:enter','exchange:exit'
 const loom=[start,'exchange:exit','go:green','go:vine','go:steppe','exchange:enter',e('browse list2 inspectexWool gather gather gather gather same inspectexFelt make make')]
 const doubleShift=[shift,e('home'),finance(6),e('exit'),'buy:wood','buy:wood',e('enter browse list4 inspectwood store store home browse list0 inspectbread found modestore clear')]
 export const tests=[
+  {name:'The first loaf gets the better bid',steps:[road,e('bagsell home browse list0 inspectbread compare lot3 lot1 destfree')],
+    check:c=>{
+      let row
+      compare(c,(id,label)=>{if(id==='destfree')row=label})
+      return row.includes('net 1 · counter 3')&&shipText(c).includes('+1 coin after freight')
+    }},
   {name:'overtake before clearing',steps:[jars,'exchange:clear'],check:c=>c.f.balance===8},
   {name:'overtake hour by hour',steps:[jars,Array(23).fill('wait')],check:c=>c.f.balance===8},
   {name:'a private transfer does not take a public bid',steps:[road,'exchange:bagstore'],check:c=>!atSea(c.f,'free','bread')&&c.f.loads.some(l=>l.action==='store')},

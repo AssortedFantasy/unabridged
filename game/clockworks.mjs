@@ -3,6 +3,8 @@
 // f.round.saved during the five :ransom trials. :supper unlocks a pupil.
 // f.hen.lessons is an array of ordinary Short Line rules, f.ribbon a dye
 // strip over RBYPGO. Both are read only on demand by the Lower Bell.
+// f.round.drops[i] remembers the first syrup of fruit i. A glasshouse
+// gate uses its first decimal place as a delay, just like the stair.
 import {pinView,pinActions,loft} from './clockworks/hen.mjs'
 import {diningView,dining} from './clockworks/dining.mjs'
 import {flight,gardens} from './clockworks/flight.mjs'
@@ -15,6 +17,7 @@ export default {
   id:'clockworks',title,needs:['logic'],guide:{at:'orchard',text:'At the Watchmaker’s Apiary, steer wind-up bees through the pear beds for a girl whose mother has gone quite still.'},
   places:{[loft]:{name:'Under the hive',desc:'A bird the size of a farmhouse has folded herself into the foundations.',links:[]},[vine]:{name:'The Six Trees',links:['clockworksYard'],desc:'A hand of carved pear wood swings on an iron ring that runs through the tops of six fruit trees.'},clockworksYard:{name:'The Watchmaker’s Apiary',links:['orchard'],desc:'A ringing pear orchard. In each white flower a little brass bee grinds her teeth.'}},
   items:{...pigments,...fruitItems,
+    clockworksSyrup:{name:'Six Trees syrup',tags:'food fruit sugar extract',value:4,desc:'A spoonful falls from the bottle in one long hair. It takes its own time.'},
     clockworksNeedle:{name:'Upholstery needle',desc:'A folding needle from a great golden eye. Its hinge has the shape of a man’s thumb.',slot:'tool',tags:'metal tool',traits:{focus:3},value:9},
     clockworksSeat:{name:'The seventh guest',desc:'A fraction of a clockwork hand with a will of its own. It sits on your shoulder when invited.',slot:'back',tags:'metal tool',traits:{craft:1,heart:1,haul:2},value:15},
     clockworksEar:{name:'Ear of the house',desc:'A single pearl that hums with all the conversations in the next room.',slot:'charm',tags:'gem',traits:{guile:2,speech:2},value:16},

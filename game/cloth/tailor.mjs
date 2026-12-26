@@ -1,5 +1,7 @@
 import {book,row,brief,wardrobe,consume,id,hand,taste,study,picks,pager,describe,extra,display,spare} from './book.mjs'
 import {customFee,paidOrder} from './stairs.mjs'
+import {network} from './market.mjs'
+import {request,inUse,afterWear} from './wear.mjs'
 
 // Measurements track ease at the shoulder, side and hem. Each pinning
 // operation changes two edges. There is always an exact fit in three pins
@@ -58,7 +60,7 @@ const limits=c=>3+Math.min(3,Math.floor(hand(c)/3))+Number(c.f.advice)
 const dimsNow=f=>f.pins.reduce((n,i)=>sum(n,pins[i][1]),[0,0,0])
 export const details=(c,n)=>{
   const [t,name,k,style]=jobs[n]
-  return name+' · '+book[k].name+' at '+c.place(t).name+' · accepted in any cloth.'
+  return name+' · '+book[k].name+' at '+c.place(t).name+' · accepted in any cloth. To set a local example, use '+request(k)+'.'
 }
 function sign(c,i) {
   const f=c.f,[t,name,k]=jobs[i]
@@ -72,14 +74,14 @@ function deliver(c) {
   paidOrder(c)
   consume(c,r)
   f.made.push(j)
-  f.friends[t]=Math.min(6,(f.friends[t]||0)+2)
+  network(c,t,2)
   c.give('coin',pay)
   if(j===7)c.give('clothLace')
   if(!f.measure){c.give('clothMeasure');f.measure=true}
   c.xp('heart',2);c.xp('craft')
   c.mark(titles[j],'Fitted '+name)
   f.job=-1;f.seat=false;f.pins=[]
-  c.log(text+' The fee is '+pay+' coins. '+reward+(f.made.length===1?' A knotted measure comes back with the next packet.':''))
+  c.log(text+' The fee is '+pay+' coins. '+reward+(f.made.length===1?' A knotted measure comes back with the next packet.':'')+inUse(c,t,r))
   if(f.made.length===8)c.mark('custom','Fitted every name in the road book')
 }
 const showJob=(c,f)=>f.job>=0&&jobs[f.job][0]===c.at
@@ -220,6 +222,7 @@ function labels(c,add) {
 export function tailor(c,add) {
   const f=c.f
   if(showJob(c,f))customers(c,add)
+  if(f.roadClothes?.[c.at])afterWear(c,add,jobs.find(([t])=>t===c.at)[1],network)
   if(c.at==='clothTailor') {
     if(!f.alter)cases(c,add)
     labels(c,add)

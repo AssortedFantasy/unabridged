@@ -61,8 +61,8 @@ export function work(c,add){
   const covered=c.trait('guard')>=2,fast=c.trait('speed')>=3
   const price=5+c.rank('blade')+Math.min(8,f.fees)
   const hint=[
-    'Stand watch for a stranger. Store one rescue against a fatal blow.'+(covered?' Your gear halves the watch.':''),
-    'Learn the turn. You can double back here from the next public stop for free.',
+    'Store one rescue against a fatal blow. '+f.guard+' held.'+(covered?' Your gear halves the watch.':''),
+    'Double back here for free if your next stop is another district with Blade work.',
     'Earn '+price+' coin. Risk up to 3 damage. Your price rises each time.'
   ][i]
   add(c.job,site[i+1],{hours:[covered?2:4,fast?0:1,2][i],hint,group:merits[i]},()=>{
@@ -96,6 +96,6 @@ export function react(c,a,prev){
   if(f.turn&&prev.at!==c.at&&prev.at!==f.turn)f.turn=''
   if(!c.hp&&f.guard>0){
     f.guard--; c.heal(1)
-    c.log('A stranger steps across you to take the last blow. The man shields his face as he runs. You will never know which one it was.')
+    c.log('A stranger steps across you to take the last blow. The man shields his face as he runs. You will never know which one it was. '+(f.guard?'Rescues left · '+f.guard+'.':'That was your last watch.'))
   }
 }

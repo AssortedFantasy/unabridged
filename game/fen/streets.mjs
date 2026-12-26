@@ -50,11 +50,33 @@ function first(c) {
     pastVoice[f.banks.kind]||'The first line has nothing but a date and the word “dry”. The woman who put it there could not afford the second line.'
   c.log('At the first table the bailiff takes down your name. At the second he takes your hand and makes you put it flat on the book. “An entry for every stroke that harms the garden. Two entries and the use of the ground passes. No appeal on the water.”\n\n'+why)
 }
+function doorstep(f,i) {
+  const p=f.banks.lots[i]
+  if(!p.owner)return plots[i][3]
+  if(p.owner==='house')return f.tribute==='steps'?
+    'There’s a flight of three little stairs cut into the doorpost. The men from the bank walk past without knocking.':
+    'The family’s copy of the charge book hangs open on the door. Daylight comes through a neat rectangle in the page.'
+  const after={
+    us:[
+      'The new tenants have put a tile back into the gap where Pask took out the stove. The door still opens outwards. They ask if you know why.',
+      'The pole is where Tern left it. Instead of washing, somebody has hung a piece of board with your rates painted on it.',
+      'Bite’s long oar lies across the stair. From this side of it you can see the stitch he used to close up the hole in the penny bag.'
+    ],
+    sale:[
+      'Two rows of pale nail holes mark the outline of the smoke shed. A rat goes from one end to the other and stops where the wall was.',
+      'The finest stake in the new breakwater stands a head taller than the others. Halfway up you can see the burr that used to catch on sleeves.',
+      'A woman with a pot of hot fat is looking for the way down. They took the steps away one by one, starting at the bottom.'
+    ],
+    lease:Array(3).fill('All three doors bear the same stripe of blue paint. The rent goes straight to the buyer.')
+  }[p.owner][i]
+  const moved=f.slip?.gifts[['onion','wage','ferry'][i]]
+  return after+(moved?' The postman takes '+plots[i][2]+'’s letters straight to the Fourth Slip now.':'')
+}
 export function dryScene(c) {
   const f=c.f,b=f.banks
   if(!b)return f.tribute?'The old book is closed. For years people here paid for the mistakes of the pumpers. The wheel turns too regularly now for business.':'The court here used to meet in the open. Now the table stands in an old eel shed and you can hear even the smallest breath.'
   const note=b.demand?'Bite takes the landing pennies to the buyer now.':f.tribute==='steps'?'Every family holds its ground. The public stair is open.':f.tribute?'Charter sealed. Accrued claims stand.':'Any damaging stroke adds one entry. Good water earns receipts on property you hold. Sealing the charter ends new entries.'+(canProtect(f)?' Keep all three gardens healthy through a full charter to free the street.':'')
-  const detail=b.i<0?note:({lease:'All three doors bear the same stripe of blue paint. The rent goes straight to the buyer.',sale:'The cutters took even the loose nails.'}[b.lots[b.i].owner]||plots[b.i][3])
+  const detail=b.i<0?note:doorstep(f,b.i)
   return plots.map((_,i)=>summary(f,i)).join('\n\n')+'\n\n'+detail
 }
 export function notice(f) {
@@ -187,6 +209,6 @@ export function banks(c,add) {
   if(b.i>=0){door(c,add);return}
   b.lots.forEach((p,i)=>add('door'+i,name(i),{group:'Low street',hours:0,hint:summary(f,i)},()=>{
     b.i=i
-    c.log(p.owner==='lease'?'The same colour has been put on every door.':p.owner==='sale'?'A patch of pale mud. The cutters took even the loose nails.':p.owner==='house'?'A neat rectangle has been cut out of the book. There is no entry to read.':plots[i][3])
+    c.log(doorstep(f,i))
   }))
 }
