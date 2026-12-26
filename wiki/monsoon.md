@@ -51,3 +51,20 @@ Sweep the copper box at the Court of Dust on the Quarry Race, lane 3. Open it at
 - Tear up the debts to descend and breathe at all six spring sites. This does not change the rivers above.
 - Give the grounds to the divers to trade fish for borers and figs and receive the Judgment shell.
 - Keep the salvage contract for 20 coin and a two-way passage between the Blue Sink and Rimhaven.
+
+### The two sides of May
+
+Visit the hoops in C2, reunite all three calves or keep the salvage contract. On [the Knife Tide](tide.md), raise Little Sunday and open all the latches on the Pigeon House. Return to C2 and swim with Salt. After that you can start from the Sink.
+
+Steer Pigeon. Salt takes your previous move with east and west reversed. Waiting lets Salt finish an order. A closed gate checks the other swimmer’s position **before** either moves. Bring both swimmers to their exits on the same stroke. You can go back for missed buttons.
+
+These routes get both buttons. Each letter is a direction, with N for north, E for east, S for south and W for west.
+
+| Passage | Route |
+| --- | --- |
+| The pin rail | N E N N E N |
+| The screw yard | W S S S W W E E E S S S |
+| The hatching gate | N N N W S E E S S W E N E E |
+| Open sea | S W N N S W E N E E N S W S W S E W |
+
+All eight buttons earn a charm for speed and luck. Completing the passages connects the Sink to the caisson barge and lets Salt reverse a current there.

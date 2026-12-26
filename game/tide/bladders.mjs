@@ -62,7 +62,7 @@ export function stroke(a,i=-1,val=1) {
   const data=spec(a.key),ch=water(a),air=[...a.air]
   if(i>=0)air[i]=val
   const next=a.depth.map((d,j)=>{
-    const surge=a.aid==='ram'?0:offset(ch,j)
+    const surge=a.aid==='ram'?0:offset(ch,j)*(a.aid==='turn'?-1:1)
     const tow=a.aid==='pot'?1:0
     return Math.min(9,Math.max(0,d-(air[j]-1)-surge-tow))
   })

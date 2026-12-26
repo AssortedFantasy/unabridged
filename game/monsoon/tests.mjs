@@ -7,7 +7,13 @@ const fall=[family,doIt('ride2','aim2','spread','door2','door2','aim3','door3','
 const clean=[fall,doIt('ride1','aim2','door2','door2','aim1','door1','aim2','door1','aim1','door1','door1','door2','aim3','door3','fly')]
 const sisters=[enter,doIt('ride0','aim4','door4','door4','aim3','door5','door5','aim2','door4','aim3','door5','door5','belt')]
 const wax=[sisters,doIt('back','ride1','door4','door5','door4','aim2','door4','abort','hike','box','dive','ear12','swim13','swim14','swim10','ear10','gate','echo6','pull','swim6','city','swim5','ear5','rise','speak')]
+const sound=[family,'monsoon:back','go:sun','go:jade','go:rim','go:tideSlip','tide:sign','tide:embark','tide:barge',
+  'tide:liftringer','tide:haulpink','tide:heave2','tide:heave5','tide:heave8',Array(3).fill('tide:coastLift'),
+  'tide:liftpen',...[...'.28.125...'].map(ch=>ch==='.'?'tide:coastLift':'tide:heave'+ch),
+  'tide:offBarge','tide:dock','go:rim','go:jade','go:sun','go:monsoonSlip',doIt('hike','dive','swim13','swim14','swim10','gate','swim6')]
+const passes=['nennen','wssswweeesss','nnnwseesswenee','swnnsweneenswswsew'].map((route,i)=>doIt('duet'+i,...[...route].map(d=>'pair'+d)))
 export default [
+  {name:'bring Pigeon’s sister across the Knife Tide',steps:[sound,passes,doIt('basket'),'tide:liftlemon','tide:haulturn','tide:cutLift','monsoon:basket'],check:c=>c.at==='monsoonSink'&&c.has('monsoonButton')&&c.done('monsoon:twins')},
   {name:'return a witness and give up the fishing grounds',steps:[wax,doIt('release','spring2')],check:c=>c.f.helped[1]&&c.f.city&&c.f.dive.n===2},
   {name:'sisters take the deed',steps:[wax,doIt('rights','tradeborer')],check:c=>c.f.mussels&&c.has('monsoonShell')},
   {name:'the auctioneer’s new client',steps:[wax,doIt('keep','ship','inland')],check:c=>c.at==='monsoonSink'&&c.f.ruling==='keep'},

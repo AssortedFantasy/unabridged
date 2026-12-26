@@ -80,6 +80,7 @@ function signals(c,add){
     ['fox',afloat(f,'fox'),'Slip a line to Cutpurse','Lock all three bags before this order.'],
     ['whip',afloat(f,'whip'),'Pin a chain with Widow Seven','Repair two rivets.'],
     ['pink',c.done('monsoon:pod')||c.state.bag.monsoonPith,'Call the river family','Give one extra bag order before the next beat.'],
+    ['turn',c.done('monsoon:twins')&&water(a)!=='.','Turn the current with Salt','Reverse the current this beat.'],
     ['tube',f.lifted.ringer&&c.rank('craft')>=4,'Repack the diving bell','Find two more beats of air.']
   ]){
     if(!allowed||a.spent.includes(id)||a.aid)continue

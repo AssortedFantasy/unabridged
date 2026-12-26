@@ -77,6 +77,8 @@ Take the Ship’s sounding pipe from Little Sunday to [the Blue Sink](monsoon.md
 
 Blow the bow, then keel, then stern of Little Sunday. Keep settings three times. For the Horse Fair, keep twice, blow stern, keep, blow keel and keep twice. Raise Lemon Prison for two rescues toward Grandmother Ash’s request. Bring all four up with every latch for the Diver’s lead vest.
 
+Inspect the Long Pen in the Blue Sink, reunite all three calves there or keep the navy contract. After raising Little Sunday, look for the **Pigeon House** on the barge. Keep, blow bow, blow stern, keep, lock bow, blow bow, blow keel and keep three times. Go to C2 below the Sink to [swim with Salt](monsoon.md). Completing all four passages adds a signal that reverses the current once per lift.
+
 ### Resolve the claims
 
 Reinstate two claimants and resolve the third to form a society. Take its daily sick berth and 2 spirit at Orr Ferry. Paying someone 3 marks closes their case without reinstatement. Alternatively sue after resolving all three cases. This pays 18 marks and gives the audit ledger but voids your commission and raises pursuit by 3.
