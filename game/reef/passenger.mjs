@@ -100,14 +100,15 @@ export function waiting(c,add) {
     c.log('Nothing has been loaded yet. The pilot looks down at the water and says he will come back tomorrow.')
   })
 }
+// Also used to preview the chosen hull. Only begin() clears the booking.
 export function embark(f,t) {
   if(f.passenger) {
     t.rider=f.passenger
-    f.passenger=null
     t.cap--
     if(t.rider.kind==='kin'){t.crew+=2;t.map=true}
   }
   if(f.informants?.[t.target])t.wind+=2
+  return t
 }
 export function goldRun(c,success) {
   const f=c.f,t=f.trip,p=t.rider
@@ -143,5 +144,5 @@ export function passengerText(f) {
   const p=f.trip?.rider||f.passenger
   if(!p)return ''
   return '\n\n'+(p.kind==='night'?'Payroll aboard. Friendly colours will not get the sack past the toll.':'Surety from '+p.name+' · '+clans[p.house]+'. Make terms at landfall or bring the sailor home.')+
-    (!f.trip?' Reserve one space on departure.':'')
+    (!f.trip?' One hold space already reserved.':'')
 }

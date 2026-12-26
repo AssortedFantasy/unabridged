@@ -28,7 +28,7 @@ Select a ripe basket for its **roots**, then take pollen from a ripe neighbour f
 
 ## The fleets
 
-A voyage costs two harbour rice. Steer through five bends. The channel stays familiar. The two outside lanes offer different encounters on each bend. Crossing a lane costs one wind.
+A voyage costs two harbour rice. The jetty shows your fitted hull, including any space reserved for passengers and any extra crew aboard. Observers add wind only on voyages to their harbour. Steer through five bends. The channel stays familiar. The two outside lanes offer different encounters on each bend. Crossing a lane costs one wind.
 
 Every turn in combat shows the enemy’s next move. You act first. Wet mats block an attack and gain wind against fire. Grapple once, then board through shields. Raking deals one while evading, free on a flying proa. Against a flagship or the wall, a rake puts you astern. You can fire past shields from there, even with a shot you aimed earlier. Staying in the wake dodges attacks but deals no more damage until you change tactics.
 
@@ -56,7 +56,7 @@ Recut the working sails at the jetty with canvas or three plain cloth and rope. 
 
 Take the channel through all five bends. Moor, escort the trader, patch the ship, fly friendly colours and tie a ribbon at the buoy. Escorting from the starting regard gives enough for friendly colours. Exchange names at landfall.
 
-For the Salt Widows use a red reed flower or fund the arrears. For the Green Knives use iron or buy out the sentences. The Divers take a Talking pearl or an air chamber. With all three oaths active spend four renown to end raids and open the white boundary.
+For the Salt Widows use a red reed flower or fund the arrears. For the Green Knives use iron or buy out the sentences. Spending a Talking pearl with the Divers gives you a permanent three-bend chart. An air chamber frees the woman and returns two of the four wood. With all three oaths active spend four renown to end raids and open the white boundary.
 
 At the boundary fight the wall or use a **Widow’s lantern** and **Compass leaf** together. Grow the leaf from pond roots and red pollen. Take the tooth to Jade. Breaking it awards gems and renown. Making a gate permanently opens a ferry to the Lashings.
 

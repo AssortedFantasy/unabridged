@@ -44,7 +44,9 @@ function close(c,r,a){
     c.log('The runner takes your number down. '+r.score+' marks out of the '+r.goal+' needed. “Take another go tomorrow. Watch the pull and the turn, and finish square when you can.”')
     return
   }
-  const n=s===season(c)?20:10
+  // The steward promises the purse on entry, before even the entry hour
+  // passes. Keep that offer across midnight and any break in the trial.
+  const n=r.purse??(s===season(c)?20:10)
   a.blue=true;a.trust=clamp(a.trust+1);c.give('coin',n);c.xp('heart',2)
   c.log(win+'\n\n'+a.name+' takes '+title+' with '+r.score+' marks and wins '+n+' coin.')
   if(!f.prizes.includes(r.class)){
@@ -74,7 +76,7 @@ export function ring(c,add){
     const n=points(c,a,j)
     add('enter'+i,title+(f.prizes.includes(i)?' ✓':''),{hint:who+' judges '+statNames[j]+'. Start on '+n+' marks with '+forecast(c)+' energy. Need 30. '+(season(c)===s?'Double purse.':'Double in '+s+'.'),disabled:a.shown===c.day?'Already shown today.':!ready(a)||a.preg?'Choose a fit adult, not expecting.':f.freight?.id===a.id?'Finish the freight booking.':''},()=>{
       const pool=forecast(c)
-      f.round={id:a.id,class:i,score:n,used:'',turn:0,energy:pool,pool,rush:0,bend:0,goal:30}
+      f.round={id:a.id,class:i,score:n,used:'',turn:0,energy:pool,pool,rush:0,bend:0,goal:30,purse:season(c)===s?20:10}
       c.log(line+'\n\nThe steward reads out the six calls. Each movement earns marks. Rubbing down resets the pull and turn and restores three energy.')
     })
   })

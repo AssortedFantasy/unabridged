@@ -1,3 +1,4 @@
+import {fleetScene} from './fleet.mjs'
 const path=(...a)=>a.map(x=>x.startsWith('@')?'go:'+x.slice(1):'reef:'+x)
 const start=path('@green','@market','@quay','@coast','@rim','@jade','@reef','lee')
 const tides=path('bell','bell','bell','bell')
@@ -15,10 +16,16 @@ const force=path('force','force')
 const sow=(i,k)=>[path('bed'+i,'replace','plant'+k),force]
 const hybrid=(a,b)=>[dew(4),sow(0,a),'reef:wheel',sow(1,b),path('wheel','bed0','graft1','wheel')]
 const harvest=k=>[dew(2),sow(0,k),'reef:pluck']
+const lantern=[start.slice(0,-1),path('deep','bell','@reefWheel','botany','bed1','plant00'),force,path('graft2','wheel'),dew(2),path('bed3','plant11'),force,path('graft4','wheel'),dew(2),sow(3,'12'),path('pluck','@reef')]
 const orchard=[start,path('@reefWheel','botany','bed1','plant11','wheel'),
   hybrid('00','11'),hybrid('00','22'),hybrid('11','00'),hybrid('11','22'),hybrid('22','00'),hybrid('22','11'),
   path('nursery','louse'),['00','01','02','10','11','12','20','21','22'].map(harvest),path('@reef','@jade','lab')]
 export default [
+  {name:'A guide reserves a seat before launch',steps:guide,check:c=>fleetScene(c).includes('crew 4 · hold 0/1')&&c.f.passenger?.kind==='kin'&&!c.f.trip},
+  {name:'A paid crew drives out its own patron',steps:[start.slice(0,-1),path('deep','@reefWalk'),work(3,'shrine'),path('@reefLedger','count','visit1','rentpaid','@reefMask','heir1','peace','backer','kin','@reef','bell','@reefBridge','glass','@reef','bell','bell','bell','@reefMask','heir0','crown','drive')],check:c=>!c.f.feud.length&&c.f.rep[1]===-1&&c.f.honor===8},
+  {name:'All four improvements on a barge by lantern light',steps:['path:past','path:pastchart','wear:pathRule',lantern,'wear:reefLamp','go:reefWalk',work(3,'yard'),path('@reef','bell','bell','@reefJetty','armdart','armlocker','armsail','armplate','rig1','sail1')],check:c=>{const t=c.f.trip;return t.map&&t.hull===8&&t.wind===4&&t.cap===5&&t.arms===2}},
+  {name:'The chart outlasts the pearl',steps:[path('@green','@woods','@fen','@fenLock'),['fen:in','fen:west','fen:east','fen:out','fen:sea','go:fenMouth','fen:open','wear:fenPearl'],path('@fenLock','@fen','@woods'),start,path('@reefJetty'),pact(2,'fen'),'reef:sail1'],check:c=>!c.has('fenPearl')&&c.f.trip.map&&c.f.trip.hull===4},
+  {name:'Green iron after the lantern rescue',steps:[start.slice(0,2),'buy:iron',start.slice(2,-1),lantern.slice(1),'go:reefJetty',pact(0,'lamp'),pact(1,'forge')],check:c=>c.f.quests[0]==='rescue'&&c.f.quests[1]==='papers'&&!c.has('iron')&&!c.has('reefLamp')},
   {name:'Last on the roll and oldest in the room',steps:[['path:past','path:pastcell'],start,path('@reefMask','@reefLedger','count','visit1','@reefMask','heir1','peace','backer','kin','@reef'),reign,path('@reefMask','recall','lawcrews','heir0','canvass','kin','@reef','@reefWalk'),work(3,'horn'),path('@reef'),tides,path('@reefMask','heir3','crown')],check:c=>c.f.crown.name==='Spar'&&c.f.honor===4&&!c.f.feud.length},
   {name:'A tax before the wind',steps:[start.slice(0,-1),path('deep','@reefWalk'),work(7,'hut'),path('@reefLedger','count','visit7','renttax','@reefMask','@reef'),tides],check:c=>c.f.map[7].hurt&&c.f.map[7].family.refuse&&c.count('coin')===24},
   {name:'A stepmother and a second city',steps:[['path:past','path:pastcell'],start,path('@reefWalk','row0','plot2','haul','row0','plot3'),work(2,'shrine'),path('@reef','@reefMask','hear','answer0','@reef'),reign,path('@reefMask','hear','answer1','@reef','below','share'),reign,path('@reefMask','hear','answer0','@reef'),reign],check:c=>c.done('reef:memory')&&c.f.crown.line.includes('carver')},

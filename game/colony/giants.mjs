@@ -71,16 +71,16 @@ function ear(c,add){
   if(!f.buck){
     add('ask','Ask why he is standing still',{group},()=>{
       f.promise=true
-      c.log('“I was on my way to the river. At the moment of the step I saw the little city, just where I meant to put my foot. I asked the trees for one more moment.”\n\nYou tell him how much time has gone by on this side of his eyelid. “All those children,” he says, rather sadly. “There must be another road.”')
+      c.log('“I was going down to drink. There was a woman carrying a child across the road. Just where I meant to put my foot. I asked the trees for one more moment.”\n\nYou tell him how much time has gone by on this side of his eyelid. “Has she got across?”\n\nYou tell him about the city.\n\n“Oh,” he says. “There must be another road.”')
     })
     if(f.promise){
-      buy(c,add)('span','Rig a bridle from oak to oak',{silk:5,grit:3},{group,hours:3,hint:'Permanent. Guide him clear of the city. Open a mount to the Red Cantons.'},()=>{
+      buy(c,add)('span','Rig a bridle from oak to oak',{silk:5,grit:3},{group,hours:3,hint:'Permanent. Wake him and guide his foot clear. Ride from his ear to the Red Cantons. The city forgoes the spring.'},()=>{
         f.buck='span';c.mark('step','Gave the buck a place to put his foot')
-        c.log('The whole city hauls on the line. It is scarcely as heavy as a spider’s thread. When the buck feels the tug he turns out of his step. His hoof comes down in the small white space on the other side of the coin.\n\nAt the river he drinks for an hour. Then he returns and lowers his head to see what he has saved.')
+        c.log('The whole city hauls on the line. When the buck feels the tug he turns out of his step. His hoof comes down in the small white space on the other side of the coin.\n\nIt is a long time before the noise stops. A woman comes out of the nursery to see if it is safe. The buck catches his breath.\n\n“Her granddaughter,” you tell him.\n\nAt the river he drinks for an hour.')
       })
-      add('dream','Teach his shadow to walk',{group,disabled:need(!f.bells,'Wind the seventeen cellars below Sixpence.'),hint:'Permanent. Leave his body asleep. His shadow carries a living spring back to the city.'},()=>{
+      add('dream','Teach his shadow to walk',{group,disabled:need(!f.bells,'Wind the seventeen cellars below Sixpence.'),hint:'Permanent. He stays asleep. Draw water here once per watch from the spring his shadow brings back.'},()=>{
         f.buck='dream'; c.mark('shade','Walked beside the shadow of August')
-        c.log('The first step takes the shadow into the dark ground. By the last it is a long thin animal drinking at the river in the moonlight. When it returns its tongue is wet. A tiny spring opens in the shadow of the coin.')
+        c.log('The first step takes the shadow into the dark ground. By the last it is a long thin animal drinking at the river in the moonlight. When it returns its tongue is wet. A tiny spring opens in the shadow of the coin.\n\nThrough the bone under your feet you hear the buck swallow. His hoof is still in the air.')
       })
     }
   }else if(f.buck==='span')add('ride','Ride to the Red Cantons',{group:'Travel'},()=>{
@@ -177,8 +177,8 @@ function eye(c,add){
         if(f.parcels.length===3){
           c.mark('sisters','Put the two Larks at the same table')
           c.give('colonyHalf'); c.xp('heart',3)
-          c.log(f.queenChoice==='city'?'The little sister keeps her crown. The big one takes the job of feeding an entire city on a crust a week. Each signs her letter with the same small bird.':
-            'You watch the smaller sister grow an inch at a time until their eyes are level. Under the old coin, the nurses vote on a new queen. They elect the baker by a very large majority.')
+          c.log(f.queenChoice==='city'?'“You’re coming home on baking day, I suppose?”\n\nIvet shakes her head. “You’ll have to come here.”\n\nHer sister puts a crust down by the road. There is a brief stoppage while the surveyors decide which way round it the road will go. A crust a week will feed the city. They put the bargain in writing and each signs with the same small bird.':
+            'Ivet grows an inch at a time. At the height of her sister’s shoulder she stops. “This was me when I left.”\n\nHer sister holds a hand flat on the top of her head until the hand comes up level with her own eyes.\n\nUnder the old coin the nurses vote on a new queen. They elect the baker by a very large majority.')
         }
       })
     }

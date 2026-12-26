@@ -43,9 +43,9 @@ export const locations={
 }
 export const loci=[
   ['plain','Smooth back','Carry two. Out one watch, home the next.'],
-  ['sack','Living bottle','Carry two extra. At most one guard point.'],
+  ['sack','Living bottle','Carry two extra. Base guard drops to one even with Door head.'],
   ['wing','Glass wings','Return on the same watch except in rain. Carry one less.'],
-  ['iron','Door head','Add three defence on watch and one while abroad.'],
+  ['iron','Door head','Add three to base guard unless a Living bottle. Add one defence on a successful departure.'],
   ['comb','Spore comb','Extra cap and pearl per batch.'],
   ['lantern','Lamp belly','Bring back a free dew on each trip.'],
   ['drill','Borer','Take one extra grit or silk even on a depleted trail.']

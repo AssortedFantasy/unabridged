@@ -18,14 +18,14 @@ export const hulls={
   pike:['Pike','One or two straight. Cannot jump.'],
   crab:['Crab','One straight or diagonal.'],
   gull:['Gull','One straight. Can pass anywhere over heads.'],
-  flea:['Flea','One straight or jump two straight, even over a skiff. Cannot steal on landing.'],
+  flea:['Flea','Row one straight and bump normally, or jump two straight over any skiff to an empty square.'],
   dace:['Dace','One straight. Never has to rest.'],
-  bell:['Bell','One straight. Also scores one square short of an empty goal.']
+  bell:['Bell','One straight. Also scores from the square directly in front of an empty goal.']
 }
 // >3 means row 3 wraps to the right after BOTH orders, before scoring.
 // ~ means half-turn around centre. * reverses the middle COLUMN.
 export const waters={
-  pen:{name:'The Calf Pen',tide:['-'],text:'Still water. Both mouths in B.'},
+  pen:{name:'The Calf Pen',tide:['-'],text:'Still water. Goals at B5 and B1.'},
   wash:{name:'The Wash',tide:['-','>3','-','<3'],text:'Row 3 washes back and forth every other beat.'},
   mill:{name:'Sickle Mill',tide:['>4','>2','>3','-'],text:'Three jets running right. One beat of slack.'},
   shoal:{name:'Nodding Buoys',tide:['<3','-','>3','-'],gates:'ABCB',text:'The goals wander A, B, C, B together.'},

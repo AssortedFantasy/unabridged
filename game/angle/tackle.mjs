@@ -1,4 +1,4 @@
-import {bank,bait,fish,lane,water} from './river.mjs'
+import {bank,bait,fish,water} from './river.mjs'
 import {sky} from './creel.mjs'
 
 // All patterns are reusable, including the worm (a strip of dyed hide).
@@ -38,7 +38,8 @@ export const lures={
 const parts={rod:rods,line:lines,reel:reels,fly:lures}
 export function stock(c){
   const f=c.f
-  return [rods[f.rod][0],lines[f.line][0],reels[f.reel][0],bait[f.fly]].join(' · ')
+  const style={shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'}
+  return [rods[f.rod][0],lines[f.line][0],reels[f.reel][0],bait[f.fly],style[f.cast]].join(' · ')
 }
 export const known=(f,id)=>f.made.includes(id)
 export function award(c,id,text){
@@ -66,12 +67,12 @@ export function tackle(c,add){
     })
     for(let n=0;n<2;n++){
       const rig=f.rigs[n]
-      add('record'+n,'Save outfit '+(n+1),{hours:0,group:'Outfits',hint:rig?'Replace '+rig.name:'Save current tackle and lane.'},()=>{
-        f.rigs[n]={name:stock(c),rod:f.rod,line:f.line,reel:f.reel,fly:f.fly,lane:f.lane}
+      add('record'+n,'Save outfit '+(n+1),{hours:0,group:'Outfits',hint:rig?'Replace '+rig.name:'Save current tackle and technique.'},()=>{
+        f.rigs[n]={name:stock(c),rod:f.rod,line:f.line,reel:f.reel,fly:f.fly,cast:f.cast}
         c.log('You draw the arrangement in chalk on the lid.')
       })
-      if(rig)add('recall'+n,'Fit outfit '+(n+1),{hours:0,group:'Outfits',hint:rig.name+' · '+lane[rig.lane]},()=>{
-        for(const k of ['rod','line','reel','fly','lane'])f[k]=rig[k]
+      if(rig)add('recall'+n,'Fit outfit '+(n+1),{hours:0,group:'Outfits',hint:rig.name},()=>{
+        for(const k of ['rod','line','reel','fly','cast'])if(rig[k])f[k]=rig[k]
         f.tab=''; c.log('You follow the chalk marks.')
       })
     }
@@ -121,10 +122,13 @@ export function start(c,x,tag=false){
   const n=69+c.rand(32)+(f.fly===x.food[0]?5:0)+(f.line==='silk'?8:0)+(big?12:0)+
     (a.edge||a.rain?4:0)+(f.beds[i]?3:0)
   const length=tag?Math.min(Math.ceil(1.8*x.sz),f.tags[x.id].len+Math.ceil((c.hour-f.tags[x.id].at)/12)):Math.max(1,Math.round(n*x.sz/100))
-  const fast=a.fast&&f.lane===1
+  // The kite clears the current. The previous fish's depth never carries
+  // over, including when the player changes outfits between casts.
+  const depth=f.cast==='kite'?0:x.swim
+  const fast=a.fast&&depth===1
   const max=limits(f)
   const b=f.battle={id:x.id,i,len:length,tag,beat:c.rand(x.moves.length),step:0,
-    range:2+x.diff+f.lane+(f.line==='braid'?1:f.line==='silk'?-1:0)-(f.cast==='ford'?2:0),
+    range:2+x.diff+depth+(f.line==='braid'?1:f.line==='silk'?-1:0)-(f.cast==='ford'?2:0),
     vim:x.diff*2+Number(length>x.sz)+Number(f.cast==='kite')-Number(c.rank('wild')>=5),
     max,t:Math.ceil(max/2),charges:rods[f.rod][3]+Number(f.cast==='mirror')+Number(c.rank('craft')>=6)+Number(c.trait('focus')>=2),
     drag:f.reel==='drag',fast,repeat:f.rod==='minute',cut:f.cast==='kite'}

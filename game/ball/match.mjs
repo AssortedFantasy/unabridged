@@ -129,5 +129,5 @@ export function matchActions(c,add,finish){
     c.log(g.help)
   })
   add('rules',g.learn?'Fold the rules':'Read the rules and tricks',{group,hours:0},()=>{g.learn=!g.learn;c.log(g.learn?rules(s):'You tuck the sheet under your cap.')})
-  add('fold','Concede the match',{group,hours:0,hint:'Counts as a loss. No pay. You can also travel and return later.'},()=>finish(c,true))
+  add('fold','Concede the match',{group,hours:0,hint:'No pay or supper table result. Conceding a defence costs you the title. Conceding in the Plate knocks your pair out. Walk away to pause.'},()=>finish(c,true))
 }

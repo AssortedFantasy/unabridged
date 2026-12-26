@@ -6,10 +6,16 @@ const clock=p('deepdoor strike5 strike3 strike5 strike3 strike5 reverse strike2 
 const climb=p('@Leaf @Hide spring huddle huddle huddle huddle spring rain hoof hoof hoof heart heart rain heart')
 const races=p('@Silk @Pond cup0 sail10 sail21 sail21 sail10 sail21 cup1 sail30 sail20 sail21 sail10 sail20 sail21')
 const milk=p('@Dew flock milk1 moveflock milk0 moveflock milk2 blend2')
+const dairy=[start,p('@Dew flock milk0 milk2 blend0 milk0 milk2 milk0 milk1 milk0 blend1 milk1 moveflock milk0 milk2 milk1 blend2 milk0 moveflock milk2 milk0 milk1 blend3 thread')]
 const mint=[start,prepare,milk,p('thread'),races,p('thread @Leaf facespear right hear hear mercy thread'),red,clock,p('restore ladder queen home back'),climb,p('ask dream tear reachhand reachsound reachbread post')]
 const feather=['go:green','flora:look','flora:groups','flora:groupanimal','flora:pickFeather',start.slice(1)]
 const resin=['go:green','go:woods','flora:look','flora:pickPitch','go:green',start.slice(1)]
 export default [
+  {name:'The ring stays home after the fair is booked',steps:['path:past','path:pastcourt','go:green','flora:look','flora:pickClover',start.slice(1),p('trade outfit wear:pathRing planflower remove:pathRing run1')],check:c=>c.f.plan.rank===2&&c.f.bin.silk===5&&!c.wears('pathRing')},
+  {name:'Save the clover for a second crew',steps:['path:past','path:pastcourt','go:green','flora:look','flora:pickClover',start.slice(1),p('trade outfit wear:pathRing planpollen orders col0 autocap run1 back trade outfit planseed')],check:c=>c.f.bin.cap===4&&c.f.plan.tag==='seed'&&!c.has('floraClover')&&!c.has('floraPollen')},
+  {name:'Flax to armour',steps:['path:past','path:pastmill','go:green','flora:look','flora:pickFlax',start.slice(1),p('trade outfit wear:pathCalipers planfiber run1 run1 trade armour @Leaf facespear')],check:c=>c.f.hunt.life===14&&c.f.bin.grit===3},
+  {name:'The drover rides to the Cantons',steps:[dairy,p('wear:colonyCrook @Leaf @Hide sip huddle huddle huddle huddle spring rain hoof hoof hoof heart heart rain heart ask span ride')],check:c=>c.done('colony:herd')&&c.done('colony:step')&&c.at==='vine'},
+  {name:'Fit out the city on the dairy proceeds',steps:[dairy,p('works buildcomb back trade crumb crumb back nursery kid3 geneiron genewing seal orders col0 autosilk col1 autosilk run4 run4 back works buildarc cookcap cookcap buildlamp back below')],check:c=>c.f.workers[3].genes.length===2&&c.f.buildings.arc&&c.at==='colonyDeep'},
   {name:'The dusk reserve',steps:[start,p('orders col0 defend col0 reserve col1 reserve forecast4 run4')],check:c=>c.f.wins===1&&c.f.miles===4&&c.f.workers[0].rules.length===3},
   {name:'Meet the sentry at the bend',steps:[start,p('run1 run1 works buildwall back orders col0 first ifinbound dorelay first ifsun doidle all col1 defend run1 run1')],check:c=>c.f.wins===1&&c.f.bin.leaf===4&&c.f.record[0].includes('met Parcel')&&c.f.record[0].includes('Parcel #1 guard')},
   {name:'A porter cannot take a new departure',steps:[start,p('orders col1 first ifinbound dorelay all run1')],check:c=>!c.f.miles&&c.f.workers.every(w=>w.load)},

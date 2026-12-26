@@ -4,11 +4,11 @@ From Orr Ferry visit the **Free City of Lorn** and go to **Nine Nails**. Play th
 
 ## Play
 
-Your boats are 1, 2 and 3. Take the ball to the top goal, usually B5. Keep W, X and Y out of the bottom goal. Most goals after twelve beats wins. Two goals ends the game early. Small Nails play to one goal in eight beats. Whoever concedes starts again with the ball in the middle boat.
+Your boats are 1, 2 and 3. Take the ball to the top goal, usually B5. Keep W, X and Y out of the bottom goal. The higher score after twelve beats wins. Two goals end the game early. Small Nails play to one goal in eight beats. After a goal all boats are ready again. Whoever concedes starts with the ball in the middle boat.
 
 Read the rival call. Choose one of your boats to move first. Each choice ends with the **final** ball position after both strokes and the current. Pick a move that will leave the ball with a number.
 
-- Bump to swap places with a rival, take their ball and cancel their order. Otherwise their order still goes ahead if possible. Getting in the way of a long Pike stroke can mean getting bumped yourself.
+- Bump to swap places with a rival and take any ball they carry. To cancel an order, bump the boat they called. Otherwise their order still goes ahead if possible. Getting in the way of a long Pike stroke can mean getting bumped yourself.
 - Pass along an open row, column or diagonal. The boat that moved or threw rests for the next beat. It can still receive a pass and score. The resting list shows both sides. If you cut a rival’s order, their previous caller will still be ready again next beat.
 - The current moves skiffs off one edge and back onto the other before goals count. Check the next current too. The buoys on the Rent’s pitch move each beat.
 

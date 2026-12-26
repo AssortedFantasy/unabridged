@@ -118,7 +118,7 @@ function coronation(c,i) {
   if(new Set([...f.reigns,crown].map(x=>x.house)).size===3)c.mark('circuit','Passed the crown through all three clans')
   if(f.reigns.length>=3&&f.reigns.slice(-3).every(x=>x.house===crown.house))c.mark('dynasty','Kept one house on the stair for four reigns')
   if(skills(crown).length>=4)c.mark('memory','Held four lifetimes in a royal mask')
-  const m=f.order<0?'The last petition of the reign remains unanswered. ':['The eighteenth step creaks under the changing of the guard. ','The household below sends a little boat of flowers. ','Two foster mothers lift the train. ','The hour strikes twice. '][f.reigns.at(-1).choice>>1]
+  const m=f.order<0?'A clerk slips the unanswered petition under the cushion. ':['The carpenter and the priest stand ankle deep in water, counting the steps aloud. ','A baby begins to cry somewhere in the roots of the longhouse. ','Two foster mothers lift the train. Each mouths a different name. ','The clerk waits for the tide to turn before entering the hour. '][f.reigns.at(-1).choice>>1]
   c.log(old.name+' kneels only long enough for the cords to come loose. '+m+chosen.name+' takes the mask and draws the first breath of a new reign. The old trade comes into the fingers before the face has settled. Inherited — '+(retain.join(', ')||'no second trade')+'. '+
     (rivals.length?rivals.map(x=>x.name).join(' and ')+(rivals.length===1?' sets':' set')+' up a rival court on the Bar.':f.banners?.heir&&chosen.id!==f.banners.heir?'One chair stands empty.':'The family eat from a single bowl.')+
     (old.house!==crown.house&&!f.twins?' The old house loses one regard.':''))
@@ -139,7 +139,7 @@ function rivalry(c,add) {
     f.rice-=n
     solve('comes armed, but the weapon is made of sugar. The youngest guests eat it before the soup arrives.',1)
   },needs(f,{rice:n}))
-  act('drive','Expel the rival court','Four crew. Lose two regard. Recover two renown.',()=>{
+  act('drive','Expel the rival court','Requires four crew. Lose two regard with the '+clans[r.house]+'. Recover two renown.',()=>{
     f.honor+=2
     solve('goes over the bar in a little grey boat. The family gather the abandoned robes into a bundle to keep for the next claimant.',-2)
   },f.crew<4?'Muster four crew.':'')

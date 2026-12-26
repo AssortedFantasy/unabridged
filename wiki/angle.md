@@ -19,7 +19,9 @@ The **Tackle box** makes reusable gear. A loaf makes dough, cloth makes a dry fl
 
 **Change technique** under fishing. Wade to start two paces closer at the cost of two health. A safety cable lets you wade in fast water. A kite works in wind and can be cut loose for a free rescue. Silver a bowl to attract night fish by day. Carve a decoy to bypass bait requirements for one oil per cast. An ice screw at the Eye reaches seasonal residents year round.
 
-Use the **River chart** to see the next rise or camp for it. Weather travels west one bank an hour. Flood water takes three hours per bank. A fast seam adds to the force of runs. Tide matters from Candlemakers’ Cut out to sea.
+Save two outfits in the **Tackle box**. Each remembers the rod, line, reel, bait and technique. A saved kite still needs wind and a decoy still needs oil.
+
+Use the **River chart** to see the next natural rise or camp for it. If the silver bowl or ice screw you’re using can reach a fish sooner, the chart says so. Weather travels west one bank an hour. Flood water takes three hours per bank. A fast seam adds to the force of runs. A kite clears the seam and lets you start as close as the reed edge. Tide matters from Candlemakers’ Cut out to sea.
 
 ### Rings and regattas
 

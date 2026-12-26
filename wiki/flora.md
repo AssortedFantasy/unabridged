@@ -25,6 +25,8 @@ Under **Browse all local finds**, choose your method. It persists until you chan
 
 Each group shares reserves. Recovery is checked every six hours. Soil normally recovers one point every twelve hours. A dry spell, frost or exhausted soil can slow reserves. You can manage other holdings or travel while they recover.
 
+In **Read your field book**, choose **Inspect your holdings** to check installed works and growing stands away from home. The six permanent works on one holding are a shelter hedge, feeder ditch, mulch bay, cart track, covered stand and cold frame. A parish crew or a skill can supply the same improvement. Other buildings and wild hives are extra.
+
 Wild and Lore save time outside the season. Craft or Might helps with timber and sap. Dig helps with roots, Sight with fungi, Stealth with animal goods and Haul with cart loads.
 
 ## Your fieldcraft

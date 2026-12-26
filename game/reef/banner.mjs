@@ -15,7 +15,7 @@ const terms={
   paid:'Spend two rice each tide. Gain two crew and three votes.',
   free:'One vote. No levy.',
   tax:'Three coins per tide. One vote. One grievance per tide.',
-  press:'Keep one family member aboard as surety. Two crew. Two grievances per tide. No votes.'
+  press:'Two extra crew, one defence and two grievances per tide. No votes. You can take their sailor aboard at the jetty, ending the press.'
 }
 const style=(c)=>{
   if(c.done('silk:boss')||c.done('fen:street')||c.done('cloth:corner')||c.count('coin')>=60||c.job==='barter')return 'owner'
@@ -52,7 +52,7 @@ export function founding(c) {
       return 'The rice is in a pit below the steps. You know the smell even with salt in your nose. The keeper pays you six measures not to turn the stones over. Families under wages will cost a measure less per tide.'
     case 'singer':
       f.candidates[1].pledge=true
-      return 'When you sing at a family gathering you learn which names to miss out. The second candidate steps past you on the stair and quietly asks for that service. Won’t make a rival court, whatever happens.'
+      return 'When you sing at a family gathering you learn which names to miss out. The second candidate steps past you on the stair and quietly asks for that service. A promise to stand down, good unless you buy their first levy.'
     case 'coast':
       f.map[1].up=true;f.honor++
       return 'You bring out paper and draw the whole place as a figure in the margin of an atlas. Three boys watch you give the houses numbers. Before you finish you have a raised house, one renown and an audience to read back the local names.'
@@ -111,7 +111,7 @@ function anger(f,i,n) {
   x.grief=Math.max(0,x.grief+n)
   if(x.grief>=4&&!x.refuse) {
     x.refuse=true;favor(f,x.house,-1)
-    return x.name+' barricade the bridge at '+plot(i)+'. One fewer crew from this house, one more attacker and no income or votes until the family comes out.'
+    return x.name+' barricade the bridge at '+plot(i)+'. The '+clans[x.house]+' lose one regard. One fewer crew, one more attacker and no income or votes from this house until the bridge reopens.'
   }
   return ''
 }
@@ -166,7 +166,7 @@ export function evict(c,i) {
   if(x.guide?.kind==='sold'||f.passenger?.n===x.n||f.trip?.rider?.n===x.n) {
     f.banners.boats??=[]
     f.banners.boats.push(x)
-    c.log('The '+x.name+' family moor at Three Stools to wait for their sailor. The clerk keeps a space on the Bridge Roll.')
+    c.log('“Leave a space,” someone says as the clerk draws a line through '+x.name+'. “Our sailor still has to come home.” He turns the page. In the margin he writes the number of their boat.')
   }
   c.log('The family carry the front board with the name on it all the way to the Three Stools. The '+clans[x.house]+' lose two regard. Another household joins the boats outside the fleet.')
 }
@@ -197,7 +197,7 @@ export function tenantsCrown(c,old,next) {
     b.heir=0
     if(who) {
       if(!f.feud.some(x=>x.id===who.id))f.feud.push(who)
-      log.push('Your candidate '+who.name+' has kept the money and set up a rival claim regardless of any promise to stand down.')
+      log.push('On the Bar, '+who.name+' is paying out the money you advanced. Each boat that takes a coin dips its flag to a second throne. You have financed a rival court.')
     }
   }
   const text=log.filter(Boolean).join(' ')

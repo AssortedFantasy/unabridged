@@ -1,6 +1,6 @@
 # Nine Shutters
 
-From Orr Ferry go through the Free City of Lorn to Twelve Towers. Enter **Nine Shutters** and play Lolo on the wash court. Games are free. Wins and losses both pay, and you can walk away and resume later.
+From Orr Ferry go through the Free City of Lorn to Twelve Towers. Enter **Nine Shutters** and play Lolo on the wash court. The opening game is free and pays even if you lose. You can walk away and resume later.
 
 ## Play
 
@@ -10,13 +10,13 @@ Return the ball to an open shutter. It closes, the rival runs there and hits it 
 - The catcher pays 1 breath for each step beyond two, measured from **their last position**. Check both positions before committing.
 - Previews show breath after the catch, yours first, and the number of legal replies including tricks. **Ask for a line** is free. It plays out a forecast up to four strokes ahead and marks shots that give your rival an immediate winner. A shout changes the position, so ask again after using one.
 - Use a trick once per point. Your starting Long arm shoots four away for 1 breath. At the glove box you can switch between tricks learned at supper.
-- **Change the serve** once per match to restart a point with a new layout and the opposite server. It can rescue a trapped rally.
+- **Change the serve** once per match to restart a point with a fresh draw and the opposite server. Use it before you run out of shots. A point ends immediately when the catcher has no legal reply.
 
 Read the local wall rule. On the Canal, crossing 5 in a single stroke slides you one extra step. A hit from or to 5 does not cross. On the balconies even 5 opens again once it drops out of the last three hits. The initially boarded windows stay closed.
 
 ## Competition
 
-Friendlies and ordinary challenges are first to two points. Each complete loss pays 1 coin, a friendly win pays 2 and other wins pay 4. Conceding forfeits pay and any stakes. A match takes one hour.
+Friendlies and ordinary challenges are first to two points. A completed loss pays 1 coin, a friendly win pays 2 and other wins pay 4. Games against your pupils are unpaid. Conceding forfeits pay and any stakes, and leaves the supper table record unchanged. A match takes one hour.
 
 On the **Challenge ladder**, take the place of the player above you or pay 2 coin to challenge two places up in a game to three. At the top you choose the home wall. A lost defence swaps your position with the challenger’s.
 
@@ -28,7 +28,7 @@ Any friend can partner you in the **Founders’ Plate**. Win three matches to th
 
 After a complete game, open the lift shaft from the bench. **Release the landings** puts both gloves under your control. End on the indicated number in exactly the listed shots. Starting at 5 does not count as a hit. Only direct hits count. A specified order applies to those particular numbers, with other numbers allowed in between. You can undo, reset or **Feel the lock** for a hint. Every lock works with ordinary strokes alone.
 
-Open two landings to start a shift. Board passengers or freight in either car. A and B move in opposite directions and always add up to 10. Stop exactly at the destination to unload. Pay 1 bell per floor and enough steam to lift the difference between the two loads each floor. If the heavier car goes down, that difference comes back as steam. Firing the boiler costs one bell for 8 steam.
+Open two landings to start a shift. Board passengers or freight in either car. A and B move in opposite directions and always add up to 10. Stop exactly at the destination to unload. Pay 1 bell per floor and enough steam to lift the difference between the two loads each floor. If the heavier car goes down, that difference comes back as steam. Once per shift, fire the boiler for 8 steam at a cost of one bell. Dott allows a second firing.
 
 On time includes the listed bell. Late loads pay just 1 penny. At closing you keep half the takings, rounded up. Closing early keeps completed fares. Climbing out suspends the shift. Hire any friend for free, one at a time. Rack, flue and bell improvements last.
 
@@ -38,7 +38,7 @@ In the flood drill the deadline is for **boarding**. Bring everyone to 5 by the 
 
 After your first full game, **Teach the evening class** at the bench. Each pupil plays two opponents. They play all three points automatically, taking the match if they win at least two. Your job is to decide how they choose each shot.
 
-Arrange four beads. One extra personal preference always stays in place. Repeated beads make that goal more important. Guard checks for immediate losing replies. Surprise encourages spending the trick, even early. Experiment with holding it back until the third stroke. You can lend a trick you know.
+Arrange four beads. One extra personal preference always stays in place. Repeated beads make that goal more important. Guard checks for immediate losing replies. Surprise encourages spending the trick, even early. If you save it until the third stroke, the pupil still uses it to avoid having no legal shot. You can lend a trick you know.
 
 On a loss, read the three lines of play. A star marks a trick. Call the opening stroke of one or more points and replay for free. This overrides the board for the pupil’s first hit of that point. Changing gloves clears those calls. A new draw costs an hour.
 
@@ -52,7 +52,9 @@ With Mud and Kites open, finish five deliveries or complete a coach trip at the 
 
 **Play for the away end** after three matches or one successful Firkin coach run. Win a match to three and complete the posted request for 5 extra coin and a ribbon. Shutters closed against all replies count as traps. Shots beyond the rival’s breath count as out of reach. A shot that takes the last legal reply by exhausting the board counts as a trap even if they can catch it.
 
-Each supporter can shout once per match. Your last successful coach party replaces the local trio. Spent shouts stay spent when you change the serve. The first ribbon can turn a road stone into a lay-by on the coach. Win all six for a Six-strip flag to do it twice.
+Each supporter can shout once per match. Your last successful coach party replaces the local trio. Spent shouts stay spent when you change the serve. Finishing **The away end** coach route adds a fourth shout or a second change of serve to these matches, depending on your roadside choice.
+
+The first ribbon lets you open a lay-by up to three miles ahead of the coach. You can’t replace a compulsory stop or the finish. Win all six for a Six-strip flag to do it twice per trip.
 
 ## Spoilers
 

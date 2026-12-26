@@ -5,8 +5,8 @@ export const tricks = [
   'Spend 1 breath to hit four away.',
   'Tap without resting. They have no free steps for this catch.',
   'After a stroke, run back to 5 and recover 1 extra breath.',
-  'Spend 2 breath to drive at a closed shutter, even if all routes are shut.',
-  'Drive away 2 of their breath after the catch.',
+  'Spend 2 breath to hit a closed shutter at driving distance, even with no open shot.',
+  'Hit a drive. The catcher loses 2 extra breath after the catch.',
   'Shoot five away for 2 breath. Slow ball gives them 1 extra free step.'
 ]
 export const forms = [
@@ -14,7 +14,7 @@ export const forms = [
   ['Punch works','A strike at an end closes the opposite end too.'],
   ['Opera walk','The called number gives the hitter a second wind.'],
   ['Canal','Shots across 5 slide one farther than usual.'],
-  ['Fire escape','Your first step costs breath. Three steps after that are free.'],
+  ['Fire escape','On a normal catch, pay 1 breath for the first step. Steps 2–4 are free. Each further step costs 1.'],
   ['Mews','Each tap shuts its mirror image too.'],
   ['The balconies','Only the last three numbers stay closed. Strike seven wins the point.']
 ]

@@ -91,7 +91,7 @@ export function parkScene(c){
   const a=[overview(f)]
   if(f.carrier)a.push('Carrier · '+identity(f.carrier)+'. Needs '+animals[f.carrier.id].size*f.carrier.n+' space.')
   if(f.parkPage==='yards')a.push(f.pens.map(description).join('\n'))
-  else if(f.parkPage==='open')a.push('Fed pairs need welfare 6+ and room to breed. Trays feed every enclosure for one opening. Keepers handle the intervals.','Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),forecast(c),f.daybook?'Last opening · '+f.daybook:'No public days yet.')
+  else if(f.parkPage==='open')a.push('Fed pairs need welfare 6+ and room to breed. '+(f.pond?'Feeder pond stocked. It feeds all except live hunters. ':'')+(f.rations?'Trays ready for every enclosure this opening.':'Trays feed every enclosure for one opening.'),'Visitors pay '+(f.tickets?'1 coin for every four guests, up to 20 coin.':'nothing on free days. Twice as many come.'),forecast(c),f.daybook?'Last opening · '+f.daybook:'No public days yet.')
   else if(f.parkPage==='loans')a.push('Borrow a studied species with a mark, release notes, a photograph of quality 5+ or a live capture at the Long Kennel. No wild animals are removed.')
   else if(p.open){
     a.push(current(p,i))
@@ -228,10 +228,10 @@ export function park(c,add){
       for(const id of ['fish','bread'])add('ration'+id,'Make trays from '+c.item(id).name,{group:'Visitors',cost:{[id]:1},hint:'Feed every animal for one open day.'},()=>{
         f.rations=true;c.log('You take your turn with the mincing knife. Maia mixes the chopped food with the parts of the morning catch nobody wanted.')
       })
-      if(!f.pond)add('ponds','Stock the feeder pond',{group:'Visitors',cost:{fish:2,herb:1},hint:'Feeds all except live hunters on every open day.'},()=>{
-        f.pond=true;c.log('The little fry go down the channels through the water garden. For an hour the whole park is looking the same way.')
-      })
     }
+    if(!f.pond)add('ponds','Stock the feeder pond',{group:'Visitors',cost:{fish:2,herb:1},hint:'Feeds all except live hunters on every open day.'},()=>{
+      f.pond=true;c.log('The little fry go down the channels through the water garden. For an hour the whole park is looking the same way.')
+    })
     if(!f.pond&&c.state.bag.angFry)add('fry','Stock the pond with perch fry',{group:'Visitors',cost:{angFry:1},
       hint:'The fry from the Orr feed all except live hunters on every open day.'},()=>{
       f.pond=true;c.log('Maia floats the bucket until the water inside and outside feels the same. A quick silver turn and the whole school is gone.')

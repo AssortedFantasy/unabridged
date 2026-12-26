@@ -44,7 +44,9 @@ Birds, rabbits and pigs have their own jobs. A Bell ewe can graze steep banks un
 
 With three or more of an ordinary product, sell a cart lot in one action. You can carry five plus Haul. The quote includes the same price drops as separate sales.
 
-Take a waybill with a fit animal. Capacity starts with Muscle plus half your Haul. Travel to the loading point, open Stock agents, load and bring the same animal to the destination. The clock starts after loading. Late loads pay half. In bad weather hire porters or aim for Nerve plus half your combined Heart and Speech of at least 5. A fourth distinct route earns the Drover’s warrant, three extra coins per delivery and an empty cart home from agents. Hand on a waybill to cancel it without pay.
+Take a waybill with a fit animal. Capacity starts with Muscle plus half your Haul. Travel to the loading point, open Stock agents, load and bring the same animal to the destination. With Foot and Speed totalling 5, you can take the express rate for 6 extra coins and three fewer hours.
+
+The clock starts after loading. Start unloading by the deadline. Late loads pay half, rounded down. In bad weather, Nerve plus half your combined Heart and Speech of at least 5 earns 4 extra coins. Otherwise hire porters to avoid losing 5 coins. A fourth distinct route earns the Drover’s warrant and an empty cart home from agents. The next quotes include the warrant’s 3 extra coins. Hand on a waybill to cancel it without pay.
 
 ### Workshop and dairy
 
@@ -58,7 +60,7 @@ Inspect costs before making goods. Some recipes will take substitutes such as a 
 
 Look for **Watch the field edges** under Stock agents at the fifteen grounds in your **Book of tracks**. Close to drawing range within the listed moves. Alarm 5 loses the trail. Strong wind carries scent, fog screens movement and rain masks sound. You can take a discarded item once a day per ground or make a distant drawing that benefits your pasture. Complete a ground to foster an orphan. The farm lends out completed plates for cash once a week.
 
-Enter one show per animal per day. Classes are open year round and pay double in season. Match the six calls to earn four marks per match. First use of each scored movement earns one more. Bringing both pull and turn to zero adds two. Going outside ±2 pull or ±1 turn costs three. Exhaustion costs four. Rub down resets both and restores three energy. Aim for 30 marks. You can withdraw and retry.
+Enter one show per animal per day. Classes are open year round. A win pays 10 coins, or 20 if the class is in season when you enter. Match the six calls to earn four marks per match. First use of each scored movement earns one more. Bringing both pull and turn to zero adds two. Going outside ±2 pull or ±1 turn costs three. Exhaustion costs four. Rub down resets both and restores three energy. Aim for 30 marks. You can withdraw and retry.
 
 ### White Drove dog school
 
@@ -112,6 +114,10 @@ Millwrights, joiners and clock makers can find a fault in the feed mill and doub
 Buy the Grey donkey from Stock agents on the High Drovers’ Road. Pair that line with a horse to raise a mule. Mules can haul but cannot breed. Sponsor three trusting animals for three families to receive the Double herding pipe and extra oats on every feed mill shift.
 
 When the animal raises its head, freeze. Circle downwind when it sniffs, move between calls when it turns an ear, go low when it ducks into cover and walk straight in when it feeds. Completing all 45 plates earns the Handbook of Signs.
+
+### All eight waybills
+
+Hand feed the free Strawberry roan until trust reaches 5. Teach **Pull an even stone** three times and equip the Stock farm halter. Her 6 Muscle and 4 Haul give capacity 8, enough for Burial timber, and her Foot and Speed qualify for express rates. Feed her at Stock agents between jobs. Complete all eight routes to earn a Trade saddle and three gems.
 
 ### The valley claim
 

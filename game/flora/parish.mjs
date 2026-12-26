@@ -99,7 +99,7 @@ export function casework(c,add,s){
       'Every figure correct, every seal in place. There is even a paragraph allowing an officer of the borough to remove a person by force. Merrit reads it from the bottom up. “He’ll have to,” she says.\n\nThe commissioners sell the cottages for the stone. The price you get is for the signatures. One woman sleeps in a punt until winter. You never learn which one.',{
       hint:'Permanent. Take 32 coin. The fen becomes a private cart road. Lose the women, both verdicts and the tally.'},()=>{
       q.sale=q.ended=true;c.mark('sale','Put the bottom cottages under the hammer');c.give('coin',32)
-      const bank=read(c,'fen');bank.work.road=true;bank.offer=bank.warrant=true;f.sites.fen=bank
+      const bank=read(c,'fen');bank.work.road=true;bank.offer=bank.warrant=true;save(c,bank,'fen')
     })
     if(c.past==='siege'||c.job==='edge'||contempt(c))put('breach','Break the road at the low end',
       'The first pole sticks in the mud. You take the chain twice round the end of the second one, get your shoulder under the third and walk it out over the road. On the count of four the water breaks through.\n\nA driver goes with it. Both his boots are found. In the cottages the mud draws back as far as the old stone. In Hartwood they stack what is left of the road and nobody stops you from taking your share.',{
@@ -123,7 +123,7 @@ export function casework(c,add,s){
         resolve()
         // The woodland visit is required, but it need not have included a saved investment.
         s.work.roof=true;save(c,s)
-        const wood=read(c,'woods');wood.work.roof=true;f.sites.woods=wood
+        const wood=read(c,'woods');wood.work.roof=true;save(c,wood,'woods')
       })
     }
   }

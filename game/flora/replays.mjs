@@ -7,6 +7,11 @@ const list=answer=>({id:'flora:write',answer})
 const steam=['go:green','spin','spin','go:market','buy:rope',p('go:green go:woods go:fell go:red look works roof home stock rearbee')]
 const lastFlower=[green,p('pickClover go:market look stands plant plantClover rest rest rest rest rest rest home stock rearbee runblooms home stands uproot uproot0 home stock rest rest rest rest rest rest')]
 export default [
+  {name:'Corin digs the sixth improvement',steps:[
+    'go:green','spin','spin',p('look case wool go:woods'),Array(5).fill('wood'),
+    p('go:green go:market buy:rope buy:rope go:pass go:mine'),Array(4).fill('ore'),'wash','smelt',
+    p('go:pass go:market go:green go:woods look works hedge compost road roof glass home case sleepers drainage home book estate viewwoods')],
+    check:c=>c.done('flora:homestead')&&c.f.sites.woods.work.leat&&c.f.panel==='estate'},
   {name:'Free up the willow',steps:[green,p('groups groupwoody pickWillow home tags'),list('fiber -herb -bark -grain, willow'),'flora:pickFlax'],
     check:c=>c.has('floraFlax')&&c.has('floraWillow')},
   {name:'One of each',steps:[green,p('pickFlax pickMint pickWool tags'),list('fiber, flax, herb spice'),'flora:parcel'],

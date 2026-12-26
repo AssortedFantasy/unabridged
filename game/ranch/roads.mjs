@@ -118,6 +118,8 @@ const smallJobs={
   ]
 }
 const horse=c=>c.wears('ranchTally')&&active(c.f)
+// Quote and settle the same rate. Weather and lateness apply at delivery.
+const rate=(c,pay,rush=false)=>pay+(rush?6:0)+(c.has('ranchTicket')?3:0)
 export function waybill(c,now=c.hour){
   const t=c.f.freight
   if(!t)return ''
@@ -128,7 +130,7 @@ function hauls(c,add){
   const f=c.f,a=horse(c),t=f.freight
   if(!t){
     for(const [k,[title,from,to,weight,hours,pay,goods,story]] of routes.entries()){
-      add('book'+k,title+' · '+pay+' coin',{hours:0,group:'Waybills',hint:c.place(from).name+' → '+c.place(to).name+'. Capacity '+weight+', '+hours+'h from loading. '+story,disabled:!a?'Equip the stock farm halter first.':!ready(a)||a.preg?'Needs fit stock, not expecting.':!draft(a)?workHint:burden(c,a)<weight?'Capacity '+burden(c,a)+' of '+weight+' required.':''},()=>{
+      add('book'+k,title+' · '+rate(c,pay)+' coin',{hours:0,group:'Waybills',hint:c.place(from).name+' → '+c.place(to).name+'. Capacity '+weight+', '+hours+'h from loading. '+story,disabled:!a?'Equip the stock farm halter first.':!ready(a)||a.preg?'Needs fit stock, not expecting.':!draft(a)?workHint:burden(c,a)<weight?'Capacity '+burden(c,a)+' of '+weight+' required.':''},()=>{
         f.freight={id:a.id,k,loaded:false}
         go(c,'',story+' '+waybill(c)+' Use Stock agents at the stop.')
       })
@@ -140,7 +142,7 @@ function hauls(c,add){
   if(!t.loaded&&c.at===from){
     for(const fast of [false,true]){
       const time=fast?hours-3:hours
-      const load=add(fast?'rush':'load',fast?'Take the express rate':'Load the cart',{hours:1,hint:time+' hours after loading. '+(pay+(fast?6:0))+' coin. Carry to '+c.place(to).name+'.',disabled:!a||a.id!==t.id?'Bring '+p.name+' on the halter.':!ready(a)?'Rest and feed your partner.':burden(c,a)<weight?'Capacity has fallen below '+weight+'.':fast&&traits(p)[3]+c.trait('speed')<5?'Need foot and speed totalling 5.':''},()=>{
+      const load=add(fast?'rush':'load',fast?'Take the express rate':'Load the cart',{hours:1,hint:time+' hours after loading. '+rate(c,pay,fast)+' coin before weather and late fees. Carry to '+c.place(to).name+'.',disabled:!a||a.id!==t.id?'Bring '+p.name+' on the halter.':!ready(a)?'Rest and feed your partner.':burden(c,a)<weight?'Capacity has fallen below '+weight+'.':fast&&traits(p)[3]+c.trait('speed')<5?'Need foot and speed totalling 5.':''},()=>{
         Object.assign(t,{loaded:true,end:c.hour+load.hours+time,rush:fast})
         c.log('You line the cart with clean straw and tie down the '+goods+'. '+waybill(c,c.hour+load.hours))
       })
@@ -149,14 +151,14 @@ function hauls(c,add){
   if(t.loaded&&c.at===to){
     const w=weather(c),hard=w.wet||w.heat||w.frost
     const careful=traits(p)[2]+Math.floor(rank(c,'heart','speech')/2)>=5||c.done('nomad:four')
-    const base=pay+(t.rush?6:0)+(c.has('ranchTicket')?3:0)
+    const base=rate(c,pay,t.rush)
     const late=c.hour>t.end
     for(const slow of [false,true]){
       const fee=Math.max(1,(late?Math.floor(base/2):base)+(hard&&careful?4:0)-(hard&&!careful&&!slow?5:0))
       add(slow?'porters':'unload',slow?'Bring up the porters':'Unlash the load',{hours:slow?3:1,hint:fee+' coin.'+(hard?' Bad weather. Nerve plus half Heart and speech 5 brings hazard pay. Porters avoid damage.':''),disabled:!a||a.id!==t.id?'Fit '+p.name+'’s halter.':''},()=>{
         c.give('coin',fee);p.shape=Math.max(1,p.shape-1);p.trust=Math.min(6,p.trust+1)
         f.lots[t.k]=true;f.freight=null;c.xp('heart',2)
-        c.log(finish+' '+fee+' coin. '+p.name+' loses one condition and gains trust.')
+        c.log(finish+' '+fee+' coin. '+p.name+' · condition '+p.shape+'/6 · trust '+p.trust+'/6.')
         if(Object.keys(f.lots).length===4&&c.mark('carrier','Carried four kinds of freight over the high roads')){c.give('ranchTicket');c.log('A customs man takes the fourth waybill and gives you back a stamped warrant. Three extra pennies on every booking.')}
         if(Object.keys(f.lots).length===8&&c.mark('road','All eight high road consignments')){
           c.give('ranchSaddle');c.give('gem',3);c.log('The creditors of the old stock yard have sent a delegation, carrying a new saddle full of hard little packets. At last the old debts are paid.')

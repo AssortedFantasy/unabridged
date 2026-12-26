@@ -15,7 +15,7 @@ const grievance=[
 const choices=[
   [
     ['lamp','Send the lantern fruit','Use a Widow’s lantern to find the lost men. Gain two regard.',
-      'One yellow fruit tied to the girl’s wrist, one long night under the pilings. She finds the men inside the wall, pulling on chains as thick as her thigh. The light brings them home one by one.','rescue'],
+      'One red fruit tied to the girl’s wrist, one long night under the pilings. She finds the men inside the wall, pulling on chains as thick as her thigh. The light brings them home one by one.','rescue'],
     ['fund','Pay the arrears','Four rice and two renown. Gain two regard.',
       'The kitchen opens before sunrise. The girl sets an extra bowl at every table until someone tells her to stop. The men keep their places on the rolls. Nobody has to declare them dead.','kitchen']
   ],
@@ -26,9 +26,9 @@ const choices=[
       'Manso is very particular about getting the words “and their issue” struck out wherever they occur. His son is asleep on the floor by the time they come to his own name.','pardon']
   ],
   [
-    ['fen','Send a talking pearl through the grate','Use a talking pearl. Gain a chart school lesson at sea.',
-      'The pearl goes in without a sound. When it comes out it has been taught an entire harbour, right down to the berth of each ship. The woman inside would like somebody to take her place.','map'],
-    ['air','Sink an air chamber','Four wood and two pitch. Free the woman for good.',
+    ['fen','Send a talking pearl through the grate','Spend a talking pearl. See three bends ahead on every voyage. The woman stays inside.',
+      'The pearl goes in without a sound. When it comes out it has been taught an entire harbour, right down to the berth of each ship. Your pilots copy down every word. The Divers put the pearl to a grate in the next room. The woman inside would like somebody to take her place.','map'],
+    ['air','Sink an air chamber','Four wood and two pitch. Free the woman for good and recover two wood.',
       'When the chamber bobs to the surface it has a woman inside it who speaks the language of stonecutters. She lies flat on the boards and covers both ears. All she wants to hear for the next year is the sound of grass.','builder']
   ]
 ]

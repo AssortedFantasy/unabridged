@@ -14,9 +14,9 @@ const work=[
 ]
 const aid=[
   'Lolo packs an extra space into each car.',
-  'Orsa can hold the bell for four extra floors.',
+  'Orsa gives you four extra bells before closing.',
   'Kemp sends Lob on ahead. +1 tip per on-time rider.',
-  'Vey can turn both cars over at any height once.',
+  'Vey can swap the two loads once at any height, free of charge.',
   'Odo starts the shift with 8 extra steam.',
   'Dott can fire the boiler twice instead of once.'
 ]
@@ -137,10 +137,10 @@ export function liftScene(c){
     'Bell '+r.time+'/'+r.limit+' · '+r.steam+' steam · '+r.delivered+' delivered · '+(r.drill?'collect by deadline, all to 5':r.earned+'d'+(r.charter?' · '+r.express+'/3 charters':'')),
     spot(r,0)+'\n'+spot(r,1),
     'Queue · '+r.wait.slice().sort((a,b)=>a.from-b.from).map(o=>(o.flag?'★ ':'')+route(r,o)).join('\n'),
-    'Stop to deliver. Each floor costs one bell and the difference in weight. Heavy car going down earns steam.'+(r.drill?'':' Late fares pay 1d.')
+    'Stop to deliver. Each floor costs one bell. The weight difference costs steam going up and earns it when the heavier car descends.'+(r.drill?' Board each group by its listed bell.':' Late fares pay 1d.')
   ].join('\n\n')
   if(f.locks)return gateScene(f)
-  return 'Open · '+f.stops.map(n=>n+' '+stops[n]).join(', ')+'. '+f.fares+' deliveries · record '+f.record+'d.\n\n'+(f.stops.length<3?'Release two more landings to carry passengers.':'Two cars hang on opposite ends of one rope. A at 1 puts B at 9. Start together on 5. The gallery pays half the takings, rounded up.')+(f.crew>=0?' '+aid[f.crew]:'')
+  return 'Open · '+f.stops.map(n=>n+' '+stops[n]).join(', ')+'. '+f.fares+' deliveries · record '+f.record+'d.\n\n'+(f.stops.length<3?'You need three open landings, including Wash, to carry passengers.':'Two cars hang on opposite ends of one rope. A at 1 puts B at 9. Start together on 5. The gallery pays half the takings, rounded up.')+(f.crew>=0?' '+aid[f.crew]:'')
 }
 export function liftActions(c,add){
   const f=c.f

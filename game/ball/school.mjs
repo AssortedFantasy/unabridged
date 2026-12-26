@@ -90,7 +90,7 @@ export function schoolScene(f){
   const table=l?l.hands.map(([closed,call,lead],i)=>(i+1)+' · '+(lead?people[l.id].name:a.name)+' serves, closed '+closed.split('').join(' & ')+(l.id===1?', call '+call:'')).join('\n'):''
   return [a.name+' · '+p.passed+'/2 · '+names[p.skill]+' · '+(p.honours?a.after:p.passed===2?a.last:p.passed?a.first:a.bio),
     show(p)+' · '+(4-sum(p.w))+' loose.'+(p.hold?' Save tricks through stroke two.':''),
-    f.drawing?'Each bead adds weight. Repeated beads count again. One personal preference stays fixed. They always take a certain point.':
+    f.drawing?'Repeated beads add weight. One personal preference stays fixed. The pupil takes any immediate win allowed by the trick rule.':
       l?people[l.id].name+' · '+forms[people[l.id].form].join(' · '):'Arrange four beads to weight the shots your pupil will choose.',
     table,l?.result||f.chalk,l?.cues?.map((k,i)=>k?'Point '+(i+1)+' · '+k:'').filter(Boolean).join(' · ')].filter(Boolean).join('\n\n')
 }
@@ -121,7 +121,7 @@ export function schoolActions(c,add,start){
       if(p.w[i])add('minus'+i,'Take · '+title,{hours:0,group:'Board',hint},()=>{p.w[i]--;c.log(show(p))})
     })
     add('clear','Clear the four beads',zero,()=>{p.w.fill(0);c.log('Only the personal preference remains.')})
-    add('holdback',p.hold?'Allow opening tricks':'Save the trick until stroke three',zero,()=>{p.hold=!p.hold;c.log(p.hold?'You move the trick marker back two places.':'They can use the trick from the start.')})
+    add('holdback',p.hold?'Allow opening tricks':'Save the trick until stroke three',zero,()=>{p.hold=!p.hold;c.log(p.hold?'Only use the trick in the first two strokes if no ordinary shot is legal.':'They can use the trick from the start.')})
     for(const i of new Set([a.skill,0,...f.friends]))if(i!==p.skill)add('teach'+i,'Lend '+names[i],{group:'Glove',hours:0,hint:'Clears opening calls.'},()=>{p.skill=i;if(l)l.cues=['','',''];c.log(a.name+' tries the seams with a thumbnail.')})
     return
   }

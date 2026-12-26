@@ -1,11 +1,27 @@
 import {workshop} from './works.mjs'
 import {trials} from './trials.mjs'
+import {agents} from './roads.mjs'
 const start=['go:green','go:market','go:pass','go:ranchYard']
 const act=s=>s.split(' ').map(k=>k.includes(':')||k==='rest'||k==='wait'?k:'ranch:'+k)
+const express=(k,out,home)=>act('pagehauls book'+k+' '+out+' pageagents rush '+home+' pageagents porters')
 const dog=[start,act('buyred go:ranchChalk')]
 const ground=i=>[i?act('grounds'+i):[],...trials.slice(i*3,i*3+3).map((m,j)=>['ranch:drove'+(i*3+j),...Array.from(m.answer,d=>'ranch:sweep'+d)])]
 const firstwinter=[act('table winter workshop0 workshop1 scratch workshop1 workshop2 donate2 endweek'),...[2,1,0,0,0].map(i=>act('cutmeal'+i+' endweek'))]
 export default [
+ {name:'The steward promises spring money an hour before summer',
+   steps:[start,act('buyred kind kind kind pageschool teach1 teach1 back pagering'),Array(39).fill('rest'),act('wait wait enter1 dot doh dot dob doh dop')],
+   check:c=>c.hour===336&&c.count('coin')===32&&c.f.prizes.includes(1)},
+ {name:'The trained roan earns the express warrant on the four heaviest routes',
+   steps:[start,act('buytinder kind kind kind kind halter wear:ranchTally pageschool teach0 teach0 teach0 back pageagents'),
+    express(7,'go:pass go:mine go:under','go:mine go:pass go:ruin go:glass'),
+    express(6,'go:red','go:glass go:ruin go:court'),
+    express(5,'go:ruin go:pass go:high go:sun','go:jade'),
+    express(4,'go:sun go:steppe','go:sun go:coast go:rim'),act('pagehauls')],
+   check:c=>{
+     let label
+     agents(c,(id,text)=>{if(id==='book7')label=text},true)
+     return c.has('ranchTicket')&&label?.includes('35 coin')
+   }},
  {name:'Leave a sack in Well Head',steps:[dog,ground(0),act('table winter workshop0 loadlimit givefeed21 scratch givefeed21 endweek')],
    check:c=>c.f.winter.food.join()==='5,0,0'&&!c.f.winter.debt&&!c.f.winter.limit},
  {name:'A shuffled winter without the cobbler',steps:[dog,ground(0),firstwinter,

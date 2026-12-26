@@ -20,9 +20,16 @@ const items={
   angMoon:{name:'White star of the Tongue',desc:'A tiny fixed point from the inside of a sail. At the coast it will guide you back to deep water.'}
 }
 function init(){
-  return {tab:'',begun:false,rod:'hazel',line:'twine',reel:'finger',fly:'w',cast:'shore',lane:0,
+  return {tab:'',begun:false,rod:'hazel',line:'twine',reel:'finger',fly:'w',cast:'shore',
     made:['hazel','twine','finger','w'],rigs:[null,null],book:{},tags:{},empty:{},freed:{},beds:{},
     battle:null,match:null,ribbons:[],gold:[],scent:0,broth:0,lift:0,gate:'',post:0,cutPage:0,houses:{}}
+}
+// A technique can reach a fish outside its ordinary feeding window. Keep
+// the natural rise on the chart for players planning a different outfit.
+function access(f,x){
+  if(f.cast==='mirror'&&['day','night'].includes(x.when))return 'the silver bowl'
+  if(f.cast==='tunnel'&&['ice','hay','cider','hoar','thaw'].includes(x.when))return 'the ice screw'
+  return ''
 }
 function stockStatus(c,x,i,tag){
   const f=c.f,h=c.hour,a=water(c,i,h)
@@ -30,9 +37,7 @@ function stockStatus(c,x,i,tag){
   if(f.cast==='ford'&&c.hp<=2&&!c.wears('angWader'))return 'Heal or leave the water'
   if(f.cast==='ford'&&a.fast&&!f.stakes)return 'Need safety cable or leave the water'
   if(f.cast==='kite'&&!a.wind&&sky(c).wind<3)return 'No wind. Change technique'
-  if(tag||feeding(c,x,i))return ''
-  if(f.cast==='mirror'&&['day','night'].includes(x.when))return ''
-  if(f.cast==='tunnel'&&['ice','hay','cider','hoar','thaw'].includes(x.when))return ''
+  if(tag||feeding(c,x,i)||access(f,x))return ''
   const n=nextFeed(c,x,i)
   return n>0?'Wait '+n+'h for '+needs[x.when]:'Needs '+needs[x.when]
 }
@@ -54,7 +59,6 @@ function fishing(c,add){
     const label=(tag?'Ring · ':'')+x.name+' · '+x.sz+' cm '+'★'.repeat(x.diff)
     add((tag?'ring':'hook')+x.id,label,{hours:1,disabled:why,group:tag?'Ring fish':'Cast for a fish',cost:f.cast==='bait'?{oil:1}:{},hint},()=>{
       f.fly=fly
-      if(f.cast!=='kite')f.lane=x.swim
       if(f.cast==='ford'&&!c.wears('angWader'))c.hurt(2)
       start(c,x,tag)
     })
@@ -96,10 +100,12 @@ function reading(c,add){
     ][j]).join('\n\n'))
   })
   for(const x of local(c)){
-    const n=nextFeed(c,x)
-    add('guide'+x.id,x.name,{group:'Feeding times',hours:0,hint:needs[x.when]+' · '+(n===0?'Feeding now':n<0?'Ask the river folk':'in '+n+'h')},()=>{
+    const n=nextFeed(c,x),tool=n!==0&&access(f,x)
+    const early=tool?'Use '+tool+' before the next natural rise.':''
+    const rise=needs[x.when]+' · '+(n===0?'Feeding now':n<0?'Ask the river folk':'in '+n+'h')
+    add('guide'+x.id,x.name,{group:'Feeding times',hours:0,hint:tool?rise+' · '+(f.empty[x.id]>c.hour?'Spooked for '+(f.empty[x.id]-c.hour)+'h':'Reachable now with '+tool):rise},()=>{
       const secrets={first:'Set the clocks at the source.',bloom:'Plant an orchard raft or bring the lost woodcutters home.',branch:'Restore the lost tributary below the Delve or prime the siphon here.',royal:'Build a fish stair or work the lift.',return:'Sort two loads of mail at the Chair.',ink:'Make moon ink at the Nine Mouths and come back after dark.'}
-      c.log(x.name+' prefers '+bait[x.food[0]]+' at the '+lane[x.swim]+'. '+(secrets[x.when]||'Watch for '+needs[x.when]+'.')+' '+(f.book[x.id]?x.text:'A blank space waits in your river book.'))
+      c.log(x.name+' prefers '+bait[x.food[0]]+' at the '+lane[x.swim]+'. '+(early||secrets[x.when]||'Watch for '+needs[x.when]+'.')+' '+(f.book[x.id]?x.text:'A blank space waits in your river book.'))
     })
     if(n>1&&n<=48)add('camp'+x.id,'Camp for '+x.name,{hours:n,group:'Wait for a rise',hint:'Pass '+n+'h for '+needs[x.when]+'.'},()=>c.log('You sleep in snatches and watch the water turn.'))
   }
@@ -133,7 +139,7 @@ function scene(c){
     board:'Choose “Pack whole in ice” in the net. Buyers pay for distance from home. Sold at '+Object.keys(f.houses).length+'/9 ports. Brush shelters let you collect fry.',
     cut:f.tab==='cut'&&fish[f.cutting]?offer(c,fish[f.cutting]):''
   }
-  return [report(c)+' · '+stock(c)+' · '+({shore:'bank',ford:'wading',kite:'kite',mirror:'reflection',bait:'decoy',tunnel:'under ice'})[f.cast]+'.',details[f.tab],['cast','board','cut'].includes(f.tab)&&soupOrder(c),standing(c)].filter(Boolean).join('\n\n')
+  return [report(c)+' · '+stock(c)+'.',details[f.tab],['cast','board','cut'].includes(f.tab)&&soupOrder(c),standing(c)].filter(Boolean).join('\n\n')
 }
 function actions(c,add){
   const f=c.f,i=bank(c),b=f.battle

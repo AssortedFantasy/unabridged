@@ -152,7 +152,7 @@ export function pursuit(c,add){
   if(f.end||c.at!=='inn')return
   if(!f.talk)add('talk','Find the deputy’s father',{group,hours:0},()=>{
     f.talk=1
-    c.log('He is sitting on the bottom step of the stairs. Sail is trying to make himself small enough to fit in his lap.\n\n“I started with thirty-five men in a cart behind me,” he says. “Every time the dog stopped they took another of the boys out. You can’t expect him to do that again.”\n\nThe deputy’s hand has come to rest on the back of his neck. Neither of them seems entirely aware of it.')
+    c.log('He is sitting on the bottom step of the stairs. Sail is trying to make himself small enough to fit in his lap.\n\n“I started with thirty-five men in a cart behind me,” he says. “Every time the dog stopped they took another of the boys out. You can’t expect him to do that again.”\n\nThe deputy takes the darning needle out of her hat. Her father holds his cuff out for her to mend. It takes him a moment to look up and see how tall she is.')
   })
   if(!f.talk)return
   function ending(id,label,title,desc,hint,disabled){
@@ -162,7 +162,7 @@ export function pursuit(c,add){
     })
   }
   ending('king','Return the warrant to the Crown','The long pension',
-    'The deputy puts on the hat. Her father stands to attention in what remains of his boots. The orders have been obeyed. No army has come home. Just the men.\n\nThe money that arrives on Fridays is paid out in the name of the black road.',
+    'The deputy puts on the hat. Her father stands to attention in what remains of his boots. The orders have been obeyed. No army has come home. Just the men.\n\nThe first week’s pension is waiting for you at the Fox. In the space for the name of the veteran someone has written “The black road”.',
     'Accept a weekly pension. Your private roads remain yours.')
   ending('child','Give the road to the deputy','The little road',
     'You fold the warrant into a paper boat. The deputy tries it in a puddle by the well and bites the corner of her lip because it really does sail.\n\nThe girl who slept in her uniform for seven years gets to be seventeen again. Sail follows her home in the shape of a small black puppy.',

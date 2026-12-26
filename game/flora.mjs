@@ -12,7 +12,7 @@ import {write,shortcut,listScene,listActions} from './flora/card.mjs'
 import {sense} from './flora/gaze.mjs'
 import {weather} from './weather/climate.mjs'
 import {land,records,materials,family,indexed,taxa,turn,pages,why,ids,titleCase,localFlora,range} from './flora/book.mjs'
-import {read,summarize,mode,gather,plotScene,stands,works,ground} from './flora/land.mjs'
+import {read,summarize,mode,gather,plotScene,stands,works,ground,workReport} from './flora/land.mjs'
 import {finished,bench,broodScene,apiaries} from './flora/bench.mjs'
 import {local,casework,caseScene,lead} from './flora/parish.mjs'
 import tests from './flora/replays.mjs'
@@ -42,7 +42,7 @@ function overview(c,s,w){
   if(p==='tags'||p==='results')return 'Material guide · '+(p==='results'?f.tag+' · '+indexed[f.tag].length+' records. Select a local find to gather it.':'Choose a use to see sources across the country.')
   if(p==='stock')return here+'\n\n'+broodScene(c,s,w)
   if(p==='plant')return here+'\n\n'+'A nursery accepts a sample for planting stock. The closer the water and shade match its usual ground, the better the crop.'
-  if(p==='works')return here+'\n\n'+(Object.keys(s.work).length?'In place · '+Object.keys(s.work).join(', ')+'. ':'')+'Fertility recovers by one every twelve hours. Reserves by group · '+
+  if(p==='works')return here+'\n\n'+workReport(s)+'Fertility recovers by one every '+(s.work.compost?'six':'twelve')+' hours. Reserves by group · '+
     Object.entries(s.bank).map(([k,n])=>family[k]+' '+n).join(', ')
   if(p==='stands'||p==='uproot')return here+'\n\n'+(plotScene(s)||'Nothing planted here yet.')+'\n\nGrowth every six hours in suitable conditions. Water speeds it up. Thin soil and a poor match can stop it.'
   if(p==='bag')return 'Select a raw material for work or sale. '+(ids(c).length?'Costs include the work of local trades.':'Your field basket is empty. Gather something by hand first.')
@@ -112,7 +112,7 @@ function reference(c,add,s,w){
     pages(c,add,Object.keys(f.sites).filter(k=>k!=='plotYard'||c.state.flags.plot),6,k=>{
       add('view'+k,c.place(k).name,{hours:0,group:'Holdings',hint:land[k].title},()=>{
         const a=read(c,k)
-        c.log(c.place(k).name+' · '+summarize(a)+'\n\n'+(plotScene(a)||'No managed stand.'))
+        c.log(c.place(k).name+' · '+summarize(a)+'\n\n'+workReport(a)+(plotScene(a)||'No managed stand.'))
       })
     })
   }

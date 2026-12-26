@@ -2,7 +2,22 @@ const chair=['go:green','go:market','go:quay','go:angChair','angle:begin']
 const play=s=>s.split(' ').map(k=>k.includes(':')||k==='spin'||k==='rest'||k==='wait'?k:'angle:'+k)
 const ring=play('pagecast hookcork wind true down')
 const soup=[chair.slice(0,2),'buy:herb',chair.slice(2),play('pagecast hooktie draw true wind')]
+const screw=[chair,play('go:angWheel go:angHands go:angFold go:angEye pagefolk screw back pagecast pagestyle settunnel pagecast pageread guidefloe')]
 export default [
+  {name:'Wade the fast seam in clothes from the creel',steps:[
+    play('go:green spin spin go:market buy:rope buy:rope buy:oil buy:oil go:quay go:angChair begin'),
+    play('pagecast hooktie true draw wind ice pagecast hookcork true wind ice pageboard picktie cookfillet pickcork cookglue back rest'),
+    play('pagecast hooktie true draw wind ice pageboard picktie cookfillet sewangWader sewangApron sewangNeedle back wear:angWader'),
+    play('pagecast pagestyle buildstakes setford go:angWheel go:angHands go:angFold pagefolk light oil back pagecast hookslip true free')],
+    check:c=>c.hp===c.maxHp&&c.f.freed.slip===1&&c.has('angApron')&&c.has('angNeedle')&&!c.has('angSkin')&&!c.has('angBone')},
+  {name:'The kite clears the bed after a deep cast',steps:play('go:green spin spin go:market buy:ore buy:rope buy:cloth buy:wood go:quay go:angChair begin pagebox kitfly fitp pagecast pagestyle buildkite buildstakes back pagecast hooktie cut pagecast pagestyle setkite pagebox record0 back pagecast pagestyle setshore pagebox recall0 pagecast hookcork soar free'),
+    check:c=>c.f.cast==='kite'&&c.f.freed.cork===1&&c.f.book.cork.len===24},
+  {name:'Thaw chart remembers the ice screw',steps:screw,check:c=>c.state.log.at(-1).text.includes('ice screw')},
+  {name:'A shelf ice catch in Thaw',steps:[screw,play('back pagecast hookfloe true lift draw draw free')],check:c=>c.f.freed.floe===1&&c.day===1},
+  {name:'Bellman rises at dawn in the bowl',steps:play('go:green spin spin spin go:market buy:gem buy:oil buy:fish go:quay go:angChair begin pagebox kitfly fitl pagecast pagestyle buildmirror setmirror rest pagecast pageread guidebellman back pagecast hookbellman true true wind lift free'),
+    check:c=>c.f.freed.bellman===1&&c.time===6},
+  {name:'A wooden decoy takes the place of a spoon',steps:play('go:green go:market buy:wood buy:wood buy:ore buy:oil go:quay go:angChair begin pagecast pagestyle builddecoy setbait pagecast hookpurser true draw lift wind free'),
+    check:c=>!c.has('oil')&&c.f.fly==='w'&&c.f.freed.purser===1},
   {name:'A mixed lot for the wholesale smoke shed',steps:[chair.slice(0,2),'buy:wood','buy:salt','buy:fish',chair.slice(2),
     play('pagecast hookcork wind true ice go:quay go:market exchange:enter exchange:browse exchange:list0 exchange:inspectexCure exchange:pairfish_fish_angWholecork')],
     check:c=>c.count('exCure')===2&&!c.has('angWholecork')&&!c.has('fish')&&!c.has('wood')&&!c.has('salt')},

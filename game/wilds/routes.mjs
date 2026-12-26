@@ -33,6 +33,10 @@ const file=[start,outside,note('woods0'),note('woods1'),note('woods2'),note('woo
 const place=[go('arrange catalogwoods0 placedraw catalogwoods1 placedraw catalogwoods2 placedraw catalogwoods3 placedraw foyer touring tour inviteblind tour')]
 const lesson=()=>c=>'wilds:answer'+c.f.exam.ids.indexOf(c.f.exam.answer)
 tests.push(
+  {name:'Stock a pond after preparing the trays',steps:[
+    'go:green','spin','go:market',Array(3).fill('buy:fish'),'buy:herb','buy:herb','go:green','go:woods','wood','wood',
+    go('@wildsHall sign shop camera rub wash hall park design buildbank pen audience rationfish ponds')],
+    check:c=>c.has('wildsPlate',8)&&c.f.pond&&c.f.rations&&c.f.pens[4].feature==='bank'&&!c.has('fish')},
   {name:'The last place in the nursery',steps:[nursery,go('first1 audience tickets welcome')],
     check:c=>c.f.pens[4].stock[0].id==='woods2'&&c.f.pens[4].stock.every(q=>q.n===7)&&c.f.daybook.includes('3 coin. 1 young.')},
   {name:'Perch fry from the Willows',steps:['go:green','go:market','buy:wood',go('@green @woods @wildsHall sign @woods @angWillow'),
@@ -66,6 +70,7 @@ tests.push(
  {name:'Dry plate',steps:[start,go('shop rent hall'),outside,go('findwoods0 follow'),slow(0),go('study frame lens0 speed0 lamp photo')],check:c=>c.f.book.woods0.plate>=4},
  {name:'The charge',steps:cable,check:c=>c.done('wilds:stamp')&&c.f.land.fell.refuge},
  {name:'The mother',steps:[woodCase,note('quay1'),go('pole out @market @green @woods @fen field homeBank out @woods @wildsHall office'),Array(6).fill('rest'),'wilds:visit'],check:c=>c.has('wildsWader')},
+ {name:'A new landing for Arlet',steps:[woodCase,note('quay1'),go('pole out @market @green @woods'),'wood',go('@fen field shift out @woods @wildsHall office'),Array(6).fill('rest'),go('visit hall @woods @green @market @quay field findquay1 follow')],check:c=>c.has('wildsWader')&&c.f.moveOtter&&c.f.track.cover},
  {name:'Off the books',steps:[start,outside,go('findwoods0 follow'),slow(0),go('study trap list ground clear')],check:c=>c.f.land.woods.hunt>0&&c.f.sales===1&&c.has('wildsDust')}
 )
 const links=go('field ground corridor out')

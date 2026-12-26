@@ -127,7 +127,7 @@ function stalk(c,add) {
       const other=off?beasts[land.pack[(b.slot+off*(j+1))%5]]:b
       add('trail'+i,other.signs[j],{group:'Read the ground',hint:h.marked||c.rank('wild')+c.trait('sight')>=6?other.name:''},()=>{
         h.stage++;h.marked=false
-        if(!off){h.clues++; c.xp('wild'); c.log('A little farther on you find another just like it. You are gaining.')}
+        if(!off){h.clues++; c.xp('wild'); c.log('Nip gives one wag without taking his nose off the ground. You gain a beat before the beast can get away.')}
         else {const before=c.hp;c.hurt(2); c.log(other.name+' saw you first. You lose '+(before-c.hp)+' health getting clear. The dogs pick up the scent again.')}
       })
     }

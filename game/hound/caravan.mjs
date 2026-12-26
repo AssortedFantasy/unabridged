@@ -2,12 +2,12 @@
 // A road is a two-letter domino. Play the same set many ways for different laws.
 const families=[
  ['The cooper’s daughter','Start with ember and reach leaf.','My father was the landlord here. He used to say you could tell a traveller from a stranger by where they put their coat. I’ve been on that signboard seven years, you know. The fox is my own work.',p=>p.seq[0]===1&&p.seq.includes(2),
- 'The girl steps backwards out of the paint, turns and comes straight in through the door as if she’d merely gone out for a bit of air. “Lettice,” she says, quite dazed at having said it.',
- 'The girl on the sign repaints herself in bright colours. She borrows a little green for the eyes. Her father in the smokehouse stops what he is doing and goes out to look at her.',
+ 'The girl steps backwards out of the paint. “Lettice,” she says, quite dazed at having said it.\n\nInside the Fox she reaches behind the door without looking. Her father has kept the little brass hook at the height of a ten-year-old’s shoulder.',
+ 'The girl on the sign repaints herself in bright colours. She borrows a little green for the eyes. Her father comes out of the smokehouse and looks up at her for a long time.\n\n“Lettice,” he says at last. “You’ve got my good brush up there.”',
  'A second helping','Free ink once a day at the Fox.','Earn 4 coin a day at the Fox from sign painters.'],
  ['The sky burial club','Make a closed circuit with at least two joins.','Three old men are holding on to one another by their belts in a great current of air. “We wanted our ashes put in the sky. God knows what order they took down at the office.”',p=>p.closed&&p.light>=2,
  'They come down in an undignified heap on the cricket pitch. The sight of one another after all this time sets them roaring with laughter. They’re going to do it again on Saturday.',
- 'Someone fetches up a long string and three very big kites. The old men play a hand of whist up there, with a space for a fourth.',
+ 'Someone fetches up a long string and three very big kites. The old men deal a hand of whist up there. Thirteen cards come fluttering down to you, face down to the last one.',
  'Old men on the wind','The club can turn a whole route round.','The kites can skip one broken join.'],
  ['The eel-wife','Put rain between two leaf lamps on different roads.','The fishwives used to warn their children about a woman who lived in the river with lampreys for fingers. They didn’t usually mention she was the best seamstress in the county.',p=>/2.*0.*2/.test(p.seq.join('')),
  'There is an eel standing up in the river. You take its cold hand, all five of its cold little hands. The tips of the old woman’s fingers put their noses out of the water and draw their first breaths.',

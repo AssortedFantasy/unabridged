@@ -136,8 +136,19 @@ export function read(c,k=c.at,t=c.hour){
   }
   return s
 }
-export function save(c,s){
-  c.f.sites[c.at]=s
+export function save(c,s,where=c.at){
+  c.f.sites[where]=s
+  // Parish crews and field skills can finish the same jobs. A school,
+  // oven or colony shares this record but can't replace a missing work.
+  if(!c.done('flora:homestead')&&improvements.every(([id])=>s.work[id])){
+    c.mark('homestead','Completed every improvement on a single holding')
+  }
+}
+const workNames={hedge:'shelter hedge',leat:'feeder ditch',compost:'mulch bay',road:'cart track',roof:'covered stand',glass:'cold frame',wildHive:'wild hive'}
+export function workReport(s){
+  const keys=Object.keys(s.work)
+  if(!keys.length)return ''
+  return 'Permanent work '+improvements.filter(([id])=>s.work[id]).length+'/'+improvements.length+' · '+keys.map(k=>workNames[k]||k).join(', ')+'. '
 }
 export function summarize(s){
   return moisture[s.water]+' · '+light[s.cover]+' · soil '+s.soil+'/8 · '+s.plots.length+'/'+(s.work.glass?5:3)+' stands'+
@@ -359,7 +370,6 @@ export function works(c,add,s){
     if(rank>=6&&price.iron)delete price.iron
     add(id,label,{group:'Permanent work',cost:price,hours:rank>=3?2:4,hint},()=>{
       s.work[id]=true; save(c,s);c.log(msg);c.xp('craft',2)
-      if(Object.keys(s.work).length===6)c.mark('homestead','Completed every improvement on a single holding')
     })
   }
   if(s.soil<8){

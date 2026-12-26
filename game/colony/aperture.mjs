@@ -5,12 +5,14 @@ export const plans=[
   ['resin','Fortify the hinges','craft','dig','Standing guard +3','Standing guard +6','The door fitters push hot pellets into every crack. By the end of the first street they have taken off their jackets.'],
   ['fiber','Issue drag ropes','craft','haul','One extra unit per trip','Two extra units per trip','The first column out knots the ropes together. The second has learnt from the first and ties the knots where a jaw can reach them.'],
   ['feather','Run a glider relay','lore','sail','All columns fly in dry weather','All columns fly in any weather','One end on the cliff. One end under a beetle’s wing. For a few hours the air over the city is as busy as the roads.'],
-  ['pollen','Bring in the bakers','heart','speech','Each recipe makes one extra','Each recipe makes two extra','They march in two by two with a little swing to their aprons. By the time the bell rings the ovens are hot.'],
+  ['pollen','Bring in the bakers','heart','speech','Worker batches make one extra','Worker batches make two extra','They march in two by two with a little swing to their aprons. By the time the bell rings the ovens are hot.'],
   ['flower','Hold a trade fair','heart','luck','Two of every raw good on the first bell','Four of every raw good on the first bell','An entire fair goes up in the space between the timekeeper’s feet. The first to arrive put their prices up by a third.'],
   ['seed','Map the overlooked trails','wild','sight','All trails refill by two extra','All trails refill by four extra','You mark each turn with a pale kernel. Several scouts have spent their whole lives going past the breaks in the hedge without turning their heads.']
 ]
 export const bonus=(f,k)=>f.plan?.tag===k?f.plan.rank:0
-const choose=(c,tag)=>c.tagged(tag).filter(k=>!c.item(k).slot&&!c.item(k).tags.includes('poison')).sort((a,b)=>(c.item(a).value||6)-(c.item(b).value||6))[0]
+// At equal prices preserve versatile samples. A single clover harvest can
+// supply both pollen and seed if the bakers take the packet of loose pollen.
+const choose=(c,tag)=>c.tagged(tag).filter(k=>!c.item(k).slot&&!c.item(k).tags.includes('poison')).sort((a,b)=>(c.item(a).value||6)-(c.item(b).value||6)||c.item(a).tags.length-c.item(b).tags.length)[0]
 export function outfit(c,add){
   const f=c.f, group='Four-watch orders'
   for(const [tag,label,skill,trait,base,fine,msg] of plans){

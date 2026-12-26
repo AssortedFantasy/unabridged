@@ -34,14 +34,14 @@ Check Sixpence for your trade’s current effect before taking a contract. A joi
 
 ### Work crews
 
-Choose **Bring in goods or make armour**, then **Organise a work crew**. Commit one full-sized material for the next four watches, including freight contracts. The crew’s strength is fixed when you issue the order. Replacing the crew ends the previous order.
+Choose **Bring in goods or make armour**, then **Organise a work crew**. Commit one full-sized material for the next four watches, including freight contracts. The crew’s strength is fixed when you issue the order. Replacing the crew ends the previous order. Crews take the cheapest eligible supply, preferring the one with fewer tags on a tie. This lets you spend loose pollen before using white clover for seed.
 
 | Supply | Usual effect | At a combined score of four |
 | --- | --- | --- |
 | Resin | Three standing guard | Craft and Dig give six |
 | Fibre | One extra carrying space | Craft and Haul give two |
 | Feather | Immediate return except in rain | Lore and Sail add wet-weather flight |
-| Pollen | One extra cap or pearl per batch | Heart and Speech give two |
+| Pollen | One extra cap or pearl per worker batch | Heart and Speech give two |
 | Flower | Two of each raw good at the first bell | Heart and Luck give four |
 | Seed | Refill every trail by two extra | Wild and Sight give four |
 

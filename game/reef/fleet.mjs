@@ -38,17 +38,18 @@ const upgrades=[
   ['sail','Carry a storm jib',{wood:2,pitch:2},'Two extra wind at launch.']
 ]
 const prizes=['a blue funeral ribbon','a wheel of green iron','a pair of glass ears']
-function vessel(c) {
+function vessel(c,target) {
   const f=c.f,kind=f.chart
   const [name]=rigs[kind]
   const hull=[3,6,4][kind]+(f.arm.includes('plate')?2:0)+Number(totem(2,f))
   const wind=[4,2,6][kind]+(f.arm.includes('sail')?2:0)+Number(has(f,'pilot'))+Math.min(3,c.trait('sail'))+Number(!!f.loft)
   const cap=[2,4,3][kind]+Number(!!f.slip)+Number(f.arm.includes('locker'))+Number(c.trait('haul')>=3)
   const arms=1+Number(f.arm.includes('dart'))+Number(has(f,'gunner'))
-  return {kind,name,hull,max:hull,wind,cap,arms}
+  const map=f.quests[2]==='map'||active(f,'college')||c.done('fen:afloat')||c.rank('lore')+c.trait('sight')>=6
+  return embark(f,{kind,name,hull,max:hull,wind,cap,arms,target,crew:f.crew,map,cargo:[]})
 }
 const load=f=>f.hold.map(k=>goods[k][0]).join(', ')||'empty'
-const ship=t=>t.name+' · hull '+t.hull+'/'+t.max+' · wind '+t.wind+' · shot '+t.arms+' · hold '+t.cargo.length+'/'+t.cap
+const ship=t=>t.name+' · hull '+t.hull+'/'+t.max+' · wind '+t.wind+' · shot '+t.arms+' · crew '+t.crew+' · hold '+t.cargo.length+'/'+t.cap
 const short=t=>t.cargo.length===t.cap?'Hold full. Clear a space first.':''
 const wind=(t,n)=>t.wind<n?'Need '+n+' wind.':''
 // An older save may have paid off the patrol after starting a fight.
@@ -64,9 +65,8 @@ function begin(c,target) {
     return [draw(),middle,draw()]
   })
   f.rice-=2
-  f.trip={...vessel(c),target,lane:1,step:0,event:'',cargo:[],course,crew:f.crew,
-    map:f.quests[2]==='map'||active(f,'college')||c.done('fen:afloat')||c.rank('lore')+c.trait('sight')>=6,deckhand:false,spent:false,battle:null}
-  embark(f,f.trip)
+  f.trip={...vessel(c,target),lane:1,step:0,event:'',course,deckhand:false,spent:false,battle:null}
+  f.passenger=null
   c.move('reefSea')
   c.log('The pilot pulls up the line. The lead has a fragrant smear of nutmeg on its base. In five bends you will be at '+['the Mourning Roads','the Stump Fort','the upside-down harbour','the white boundary'][target]+'.')
 }
@@ -238,7 +238,7 @@ function encounter(c,add) {
   },short(t)||disabled)
   switch(e) {
     case 'green':
-      option('shade','Moor in the shade','Recover one hull and two wind.','Black fruit keeps splashing down beside the canoe. The hull swells a little tighter in the fresh water.',()=>{t.hull=Math.min(t.max,t.hull+1);t.wind+=2});return
+      option('shade','Moor in the shade','Recover one hull and two wind.','Black fruit keeps splashing down beside the boat. The hull swells a little tighter in the fresh water.',()=>{t.hull=Math.min(t.max,t.hull+1);t.wind+=2});return
     case 'wreck':
       take('sail','Dry it for sale or salvage three wood.','The whole forward sail is still folded in its box.')
       take('tar','Recover three pitch back home.','You knock a stopper out of the rudder post. The blue liquid runs thick and cold.')
@@ -338,8 +338,8 @@ function unload(c,add) {
   },'',0)
 }
 export function fleetScene(c) {
-  const f=c.f,v=vessel(c)
-  return bar(f)+'. '+politics(f)+'.\n\n'+ship({...v,cargo:[]})+'. '+(active(f,'college')?'Chart school charts three bends ahead.':'')+
+  const f=c.f,v=f.trip||vessel(c)
+  return bar(f)+'. '+politics(f)+'.\n\n'+ship(v)+'.'+(v.map?' You can see three bends ahead.':'')+
     (f.hold.length?'\n\nWaiting to unload — '+load(f)+'.':'')+(f.trip?'\n\nYour crew are holding station at bend '+Math.min(5,f.trip.step+1)+'.':'')
 }
 export function fleet(c,add) {
@@ -365,7 +365,7 @@ export function fleet(c,add) {
   }
   for(const [i,name] of [...clans,'The white boundary'].entries()) {
     if(i===3&&(!f.truce||f.leviathan))continue
-    launch('sail'+i,'Sail for '+name,'Two rice. Five bends, then choose peace or battle. Cargo at risk.',()=>begin(c,i),f.hold.length?'Unload first.':needs(f,{rice:2}))
+    launch('sail'+i,'Sail for '+name,'Two rice. Five bends, then choose peace or battle. Cargo at risk.'+(f.informants?.[i]?' Your observer adds two wind at launch.':''),()=>begin(c,i),f.hold.length?'Unload first.':needs(f,{rice:2}))
   }
   const yard=panel(add,'Fleet')
   for(const [i,[name,hint]] of rigs.entries())if(i!==f.chart)yard('rig'+i,'Commission '+name.toLowerCase(),hint,()=>{
