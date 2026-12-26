@@ -8,9 +8,13 @@ import {question,decisions} from './legacy/lives.mjs'
 import {deck,deckText,abroad} from './legacy/deck.mjs'
 import {tests} from './legacy/replay.mjs'
 import {letters,relatives} from './legacy/letters.mjs'
+import {depthScene,depthActions,openText,openActions} from './legacy/depths.mjs'
+import {elderText,elderActions,elderNav,wakeText,wake,goodbye} from './legacy/elders.mjs'
 
 const house='legacyHouse'
 const items={
+  legacyDial:{name:'Silver year dial',desc:'One hand for each life lived behind the dam.',slot:'tool',traits:{focus:3,sight:2},tags:'tool metal silver'},
+  legacyApple:{name:'White apple of the Yearwood',desc:'One whole year in the palm of your hand. It will never ripen.',slot:'charm',traits:{luck:3,wild:2},tags:'fruit seed charm'},
   legacyBird:{name:'Little copper bird',desc:'A second key recast into a bird with one wing stretched out.',tags:'metal copper art',slot:'charm',traits:{speed:2,spirit:1}},
   legacyCup:{name:'Cup from the first house',desc:'You can feel the shape of a name under your thumb.',tags:'silver metal luxury',slot:'offhand',traits:{heart:1,lore:2}},
   legacyKey:{name:'Travelling key',desc:'Worn smooth by a succession of keepers. Check its inlays in the family book aboard the Feet of the House.',slot:'charm',traits:{spirit:1},tags:'key brass tool'},
@@ -20,8 +24,9 @@ const items={
   legacyDeed:{name:'Roll of twelve names',desc:'Six titles to the same ground twice. The wax holds them together.',slot:'offhand',traits:{speech:3,lore:2},tags:'paper wax'}
 }
 const init=()=>({
+  carried:[],customs:[],witnesses:[],oldTrade:'',
   t:0,head:'',trade:'',page:'home',wood:4,work:2,map:Array(6).fill('bank'),space:2,line:[],pairs:[],saved:0,delivery:Array(6).fill(0),
-  kin:'',ally:'',trust:[0,0],pupils:[],incident:false,story:[],book:[],inlay:{},words:'',visits:[]
+  kin:'',ally:'',trust:[0,0],pupils:[],incident:false,story:[],book:[],inlay:{},words:'',visits:[],hatches:[],dive:null
 })
 function intro(c,add){
   const f=c.f
@@ -36,13 +41,15 @@ function home(c,add){
     if(!f.incident)decisions(c,add)
     else if(f.t%4===3)nav(c,add,'will','Make your will','will','Choose an heir to advance eight years.')
     else add('age','Live the next eight years',{hint:'Leave '+f.work+' unused projects behind. '+clock(f)},()=>{
-      turn(c);c.log('A hand’s breadth of new wood below the pencil marks on the door. '+status(f))
+      turn(c);goodbye(c);c.log('A hand’s breadth of new wood below the pencil marks on the door. '+status(f))
     })
   }
   nav(c,add,'map','Survey the basin','map','Lift a room, recover a family or settle a claim.')
   nav(c,add,'deck','Work on the house','deck','Get timber, make room and host neighbouring trades.')
   if(f.t<20)nav(c,add,'family','Visit the children','family','About trust and trades. One outing per turn from age eight.')
+  elderNav(c,add)
   if(f.book.length)nav(c,add,'book','Read the family book','book','Settle the other child’s share. See past lives and the travelling key.')
+  if(f.book.length)nav(c,add,'depths','Visit the windlass','depths','Dive into the test lake to recover a year from an old life.')
 }
 function detail(c){
   const f=c.f,p=f.page
@@ -55,6 +62,10 @@ function detail(c){
   if(p==='will')return heirText(f)
   if(p==='family')return childText(f)+(f.t%4===0?' Outings start at age eight.':f.lesson?' You have taken an outing this turn.':'')
   if(p==='book')return keyText(f)
+  if(p==='elder')return elderText(f)
+  if(p==='wake')return wakeText(f)
+  if(p==='depths')return depthScene(c)
+  if(p.startsWith('o'))return openText(f,+p[1])
   if(p.startsWith('r'))return history(f,+p[1])+'\n\n'+relatives(c,+p[1])
   return wardText(f,+p[1])
 }
@@ -76,12 +87,17 @@ export default {
     if(c.at!==house)return
     if(!f.head)return intro(c,add)
     if(p==='home')return home(c,add)
+    if(f.dive)return depthActions(c,add)
     nav(c,add,'home','Back to the kitchen','home')
     if(p==='map')map(c,add)
     else if(p==='deck')deck(c,add)
     else if(p==='family')children(c,add)
     else if(p==='will')will(c,add)
     else if(p==='book')archive(c,add)
+    else if(p==='elder')elderActions(c,add)
+    else if(p==='wake')wake(c,add)
+    else if(p==='depths')depthActions(c,add)
+    else if(p.startsWith('o'))openActions(c,add,+p[1])
     else if(p.startsWith('r')){
       nav(c,add,'index','Back to the family book','book')
       letters(c,add,+p[1])

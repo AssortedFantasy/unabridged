@@ -25,6 +25,18 @@ A family decision gives two trust to one child or two timber to the household. F
 
 At 56 write a letter and choose either heir. At four trust the heir starts with an extra project and the other child, if also at four, stays to lend their trade. At six trust the chosen heir improves the travelling key. Equip it as a charm. See its bonuses and your old letters in the family book.
 
+### Old age
+
+During the next keeper’s life you can visit the previous one at 64, 72 and 80. An invitation to the stove adds their trade for the rest of their life. A holiday with a family you saved before the flood can secure that ward’s shared title for free. Visit at least twice for a choice of permanent family customs at the wake. Hold it before handing on the house.
+
+### The windlass
+
+After the first succession dive in the works’ test lake. Even after the basin dries this water remains. You can recover one keepsake from every keeper who has handed on the house. Dive as often as you like.
+
+The current turns after every move, wait or pickup. Falling water favours going down, rising favours going up. Moving with it costs no air, against it three. Sideways, at slack water or waiting costs one. Lifting a keepsake costs one and adds one to every ascent. At A0 step out to keep your find. Anywhere else, the escape cord brings you back safely but drops the load.
+
+Fill up once per dive at each air valve. Unbolt the service hatches to open permanent shortcuts. Tansy aboard, a diver, a diving bell, Focus 2 and finding Mica Reed a place in Malt End all increase your air supply. Open recovered years at the windlass. Releasing one of the first four grants a key inlay. No inlay can exceed +4.
+
 ## Connections
 
 The [workshops](core.md) supply seasoned boards and knee timber, worth five and seven timber here. Plain wood gives two. A shipwright’s adze in hand or Craft 6 gives the wright’s discount. Sight 2 or a first reading at the [Travelling Surgery](kin.md) adds a step of dive reach.
@@ -44,3 +56,15 @@ At year 88 the last ward goes under. From year 104 the ground begins to reappear
 Settling the second life’s other child in the dead letter office also backs every title. So does any sibling who sends a copy home and completes the last mile in Malt End.
 
 There’s no deadline for settling. After the fifth succession at year 160 you can work without project limits. You keep your last heir’s trade and the house. The last place setting goes in your off hand.
+
+### Five dives
+
+Each route starts at A0. Pick up the keepsake at the turnaround.
+
+* B1 via A1. Return through B0.
+* D1 via B0, C0, D0. Return the way you came.
+* A4 straight down. On the way up refill at A3.
+* C3 via A1, B1, B2, C2, D2 and D3. Refill at D3. Take the service lift back.
+* D4 by the same route to D3, refill and go down again. Return via the lift at C4.
+
+Keeping these years in order gives buoyant cargo, a berth, trade changes by post, timber-free shared titles and a silver year dial. Releasing the final year gives the white apple.

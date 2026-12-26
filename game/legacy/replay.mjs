@@ -1,8 +1,23 @@
 const walk=['go:green','go:vine','go:orchard','go:legacyHouse']
 const L=s=>s.split(' ').filter(Boolean).map(x=>'legacy:'+x)
+const dip=s=>('Enter '+s+' Out').split(' ').map(t=>'legacy:deep'+t)
 const visit=(i,what)=>'map ward'+i+' '+what+i+' home'
 const span=(n,before={},answer=i=>i%2)=>Array.from({length:n},(_,i)=>L([before[i]||'','answer'+answer(i),i%4===3?'will heir0':'age'].join(' ')))
 export const tests=[
+  {name:'A place beside the stove',steps:[walk,L('startwright'),span(4,{0:visit(0,'lift')}),
+    L('elder inviteBack home answer0 age elder seeWard0 home answer0 age elder little home answer1 age wake fires answer1 will heir0')],
+    check:c=>c.f.customs.includes('fires')&&c.f.witnesses.includes(0)&&c.f.work===4&&c.f.book[0].died&&!c.f.oldTrade},
+  {name:'Years of air',steps:[walk,L('startwright'),span(20),L('depths'),
+    dip('Go4 Go5 Take'),dip('Go4 Go5 Take Go1 Go0'),L('open0 deepChoice1'),
+    dip('Go1 Go2 Go3 Go7 Take Go3 Go2 Go1 Go0'),L('open1 deepChoice1'),
+    dip('Go4 Go8 Go12 Go16 Take Go12 Breathe Go8 Go4 Go0'),L('open2 deepChoice0'),
+    dip('Go4 Go5 Go9 Go10 Go11 Go15 Breathe Go14 Take Unbolt Ride'),L('open3 deepChoice0'),
+    dip('Go4 Go5 Go9 Go10 Go11 Go15 Breathe Go19 Take Go18 Unbolt Ride'),L('open4 deepChoice1')],
+    check:c=>c.has('legacyApple')&&c.done('legacy:five')&&c.f.free},
+  {name:'After the flood',steps:[walk,L('startscribe'),span(20),
+   [0,1,2,3,4,5].map(i=>L(visit(i,'find'))),
+   [0,1,2,3,4,5].map(i=>L(visit(i,'share')))],
+   check:c=>c.has('legacyDeed')&&c.done('legacy:common')},
   {name:'Rose leaves the will behind',steps:[walk,L('startwright'),span(4),L('book read0 invite home'),
     'go:orchard','go:vine','go:green','go:villageEnd',
     'start mile portKin0 portBag portAlone portKeep portwork portStand portroof portStand portfriend portStand portPlace portBed3'.split(' ').map(s=>'village:'+s),

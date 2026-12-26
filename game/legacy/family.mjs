@@ -10,11 +10,12 @@ const work={
   scribe:'The clerk gives you an hour in a pile of rejected petitions. You leave with a pen, a headache and a very good case.'
 }
 export function openLife(f){
-  f.visits=[];f.mail=false;f.chain=false
+  f.visits=[];f.mail=!!f.post;f.chain=false
   f.kin=f.kin||''
   f.pupils=life(f).slice(0,2).map(r=>r[1])
   f.trust=[0,0]
   if(held(f,5))f.work++
+  if(f.customs.includes('fires'))f.work++
 }
 export function status(f){
   return f.head+', '+(32+8*(f.t%4))+' · '+role[f.trade]+(f.kin?' with '+f.ally+' ('+role[f.kin]+')':'')+' · '+[0,1].map(i=>kid(f,i)+' '+f.trust[i]).join(' · ')+'.'
@@ -36,7 +37,7 @@ export function children(c,add){
     project(c,add,'learn'+i+k,(k===f.pupils[i]?'Practise as ':'Become ')+(k==='scribe'?'an ':'a ')+role[k],'+'+trust+' trust for '+n+'. One outing per turn. '+talent[k],()=>{
       f.pupils[i]=k;f.trust[i]+=trust;f.lesson=true
       c.log(n+' comes with you. '+work[k])
-    },0,'',held(f,1)?0:1,n)
+    },0,'',held(f,1)||f.customs.includes('forget')?0:1,n)
   }
 }
 export const heirText=f=>'A little fire in the stove on a cold morning. The younger hands are waiting to be shown where you keep the matches.\n\n'+childText(f)+(f.words?'\n\nYour letter reads “'+f.words+'”':'')
@@ -47,20 +48,21 @@ const letters=[
   'There was a time when I wanted this house for myself. I’m glad I didn’t get it.',
   'If you hear someone knocking at the door in the middle of the night, it might be me.'
 ]
-export const gift=(f,i)=>'Inherit '+role[f.pupils[i]]+(f.trust[i]>=4?' and an extra project':'')+(f.trust[i]>=6?'. Key gains +1 '+tool[f.pupils[i]]:'')+'. '+kid(f,1-i)+(f.trust[1-i]>=4?' lends '+role[f.pupils[1-i]]+'.':' goes away.')
+const stays=(f,i)=>f.twins||f.trust[1-i]>=(f.customs.includes('cups')?2:4)
+export const gift=(f,i)=>'Inherit '+role[f.pupils[i]]+(f.trust[i]>=4&&f.t<19?' and an extra project':'')+(f.trust[i]>=6?'. Key gains +1 '+tool[f.pupils[i]]:'')+'. '+kid(f,1-i)+(stays(f,i)?' lends '+role[f.pupils[1-i]]+'.':' goes away.')
 export function will(c,add){
   const f=c.f,g=Math.floor(f.t/4)
   add('write','Leave a letter',{hours:0,input:{label:'What should the next keeper know?',limit:128,initial:f.words||letters[g]}},answer=>{
     f.words=answer||letters[g];c.log('You tuck the letter under the lid of the key box.')
   })
   for(let i=0;i<2;i++)add('heir'+i,'Leave the house to '+kid(f,i),{hint:'Advance eight years. '+gift(f,i)},()=>{
-    const name=kid(f,i),stay=f.twins||f.trust[1-i]>=4,other=kid(f,1-i),trade=f.pupils[i],close=f.trust[i]>=4
+    const name=kid(f,i),stay=stays(f,i),other=kid(f,1-i),trade=f.pupils[i],close=f.trust[i]>=4
     f.twins=false
     const record={head:f.head,trade:f.trade,words:f.words||letters[g],choice:i,stay,skills:f.pupils,trust:f.trust,rooms:f.line.slice(),wood:f.wood}
     f.book.push(record)
     if(f.trust[i]>=6){
-      const k=tool[trade];f.inlay[k]=Math.min(3,(f.inlay[k]||0)+1)
-      c.log(name+' files a new notch on the travelling key. '+k+' '+f.inlay[k]+' while worn (limit 3).')
+      const k=tool[trade];f.inlay[k]=Math.min(4,(f.inlay[k]||0)+1)
+      c.log(name+' files a new notch on the travelling key. '+k+' '+f.inlay[k]+' while worn (limit 4).')
     }
     if(!g){c.give('legacyKey');c.mark('heir','Passed the house to the first heir')}
     c.log('On the last morning you take the lamp down to the water and clean it very thoroughly. When you come back '+name+' is in your chair.\n\n'+(stay?other+' puts a second chair beside it.':life(f)[1-i][3]))
@@ -78,7 +80,7 @@ export function will(c,add){
 }
 export function history(f,i){
   const r=f.book[i],l=lives[i]
-  return r.head+', '+role[r.trade]+' · years '+i*32+'–'+(i+1)*32+'. Left '+r.wood+' timber.\n\n'+f.story.slice(4*i,4*i+4).map((v,j)=>'At '+(32+j*8)+'. '+memory(i*4+j,v)).join('\n\n')+'\n\n'+l[r.choice][0]+' inherited the house. '+(r.stay?l[1-r.choice][0]+' stayed on.':l[1-r.choice][3])+'\n\n“'+r.words+'”'
+  return r.head+', '+role[r.trade]+' · years '+i*32+'–'+(i+1)*32+'. Left '+r.wood+' timber.\n\n'+f.story.slice(4*i,4*i+4).map((v,j)=>'At '+(32+j*8)+'. '+memory(i*4+j,v)).join('\n\n')+'\n\n'+l[r.choice][0]+' inherited the house. '+(r.stay?l[1-r.choice][0]+' stayed on.':l[1-r.choice][3])+'\n\n“'+r.words+'”'+(r.died?'\n\nDied aged 87. '+(r.stone||r.rite||''):'')
 }
 export const keyText=f=>'Travelling key · '+(Object.entries(f.inlay).map(([k,v])=>k+' +'+v).join(', ')||'no inlay yet')+'.'
 export function archive(c,add){

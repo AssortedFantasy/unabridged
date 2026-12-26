@@ -42,7 +42,7 @@ export const talent={
   host:'Reunite families free. Outings earn double trust.',
   scribe:'Write shared titles without a partner ward.'
 }
-export const has=(f,k)=>f.trade===k||f.kin===k
+export const has=(f,k)=>f.trade===k||f.kin===k||f.oldTrade===k
 export const held=(f,i)=>f.map[i]==='hold'
 export const dry=(f,i)=>i>=water[f.t]
 export const end=s=>['own','share','away'].includes(s)
@@ -79,6 +79,7 @@ export function turn(c){
     c.mark('lake','Saw the last chimney go under')
   }
   f.work=2;f.shift=false;f.feast=false;f.incident=false;f.lesson=false;f.supply=false
+  if(f.post)f.mail=true
   if(f.t%4===0&&f.t<20)f.wood+=2
   if(held(f,4))f.wood++
   if(held(f,0)&&n>0)f.wood++
@@ -110,7 +111,7 @@ export function ward(c,add,i){
   const saving=Number(has(f,'wright')||c.wears('coreAdze')||c.rank('craft')>=6)
   nav(c,add,'chart','Back to the basin','map')
   if(s==='bank')project(c,add,'lift'+i,'Lift the '+b,'Save '+a+' and add its room at the stern.',()=>{
-    arrive(c,i);c.log(lift);f.saved++;c.xp('craft',1)
+    arrive(c,i);c.log(lift);f.saved++;f.carried.push(i);c.xp('craft',1)
     if(f.saved===6)c.mark('dry','Carried every ward above the water')
   },1-saving,full?'Deck full. Build a raft or extend the deck.':'')
   if(s==='hold')project(c,add,'raft'+i,'Launch a separate raft','Release the space. Room benefits stop until you tow it back.',()=>{
@@ -142,7 +143,8 @@ export function ward(c,add,i){
     f.wood+=2;c.give('coin',6)
     settle('own','The old tenants pass the hat for your fee. Beyond the fence the work crews are loading their possessions into wheelbarrows. They have left the washing lines tied between the trees.')
   },0,'',0)
-  project(c,add,'share'+i,'Negotiate a shared title','Final. Both communities stay. Requires an advocate, Yard aboard or support from '+name(partner)+' (rescued and without exclusive title).',()=>settle('share',shared),1,
-    f.bar||hasSupport(c)||has(f,'scribe')||held(f,3)||partnerOK?'':'Need a partner or advocate')
+  const sworn=f.witnesses.includes(i)
+  project(c,add,'share'+i,'Negotiate a shared title',sworn?'Final. The old keeper already secured both titles.':'Final. Both communities stay. Requires an advocate, Yard aboard or support from '+name(partner)+' (rescued and without exclusive title).',()=>settle('share',shared),f.free||sworn?0:1,
+    sworn||f.bar||hasSupport(c)||has(f,'scribe')||held(f,3)||partnerOK?'':'Need a partner or advocate',sworn||f.customs.includes('sprig')?0:1)
   project(c,add,'away'+i,'Give the families the road','Final. Workers keep the plots. Establish a travelling trade at the Yearwood.',()=>settle('away','You tar the wheels, fit the '+b+' with shafts and lead the team under the boughs. '+a+' goes abroad. At the first turning the children jump down and run back to see how far they have come.'),0,'',0)
 }
