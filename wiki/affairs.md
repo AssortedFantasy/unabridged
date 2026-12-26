@@ -38,3 +38,13 @@ Caz's aunt helps with one chore every week after you give her the little room. Y
 At zero warmth you can try once to start over with 3 warmth at the cost of one point from each dream. Otherwise you'll live apart. Zero warmth on the final Saturday means an immediate separation. To marry or stay lovers, reach the end as sweethearts living together with at least 3 warmth. Friendship and parting are always possible.
 
 Finish your own dream for the Old captain's glass, Reed from the last act or Bandage shears. Finish theirs for Caz's long spoon, A marble thumb or Ring from Milk's leg. Unless you say goodbye, a shared morning restores 8 health every 24 hours. A completed dream of theirs adds two loaves, ore or ink respectively.
+
+### Dot’s day off
+
+After waking, go back to the landing and follow Dot. Run the stairs from any life you've finished. The six floors have two windows each. Their numbers are evenings on the four-evening clock. Move up or down or wait one bell to advance the clock. Your first step lands on evening 1. You can open a matching window for free. Take one memory per floor per run, come down and bring the memories home. You can make as many journeys as you like.
+
+The usual allowance is 15 bells. Shortfalls in that life reduce it by up to three. Cover shifts to clear those debts, pack a loaf for two extra bells or wear gear with Speed 2 for one. Outside outings and developing a photograph each add a use of the outside stair, which takes you up two floors on one bell. Caz gives three bells, Liv a slide home and Pip four free advances of the evening clock.
+
+Bring five memories including a shared one, a private one and one from the sixth floor. Four shared memories let you repair the lamp. Four private ones let you give the women separate keys. Either way you can still enter Dot in the race instead. Choose just one. You can keep running afterwards and collect all twelve for the Buckle of the seventh stair.
+
+In [The Black Bedroom](vow.md), giving each their freedom at the shore opens one window out of turn on every run. A Spare latch key does the same for one run.
