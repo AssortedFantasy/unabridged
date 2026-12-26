@@ -66,6 +66,12 @@ Each successful dispatch costs two hours and pays three coins. The lamps, hound 
 
 The Drum of the long roll from [the upside war](banner.md) swaps the enemy wings once per battle. Hatch a Pear gull there to fly between opposite ends of the map in the rookery. In turn, rookery couriers help silence drums, rally dispersed soldiers, transport whole armies and turn the falling sky.
 
+### The stove campaign
+
+Deliver the mirror flight to open a glass ladder directly to the tent at the Windward Steps. **Look under the stove** at the rookery to find three rescues. Slide rows right or turn files down. Every group in the row or file moves one and wraps at the far end. Each group has an exit in file D. Reach it before the heat strikes. You can rewind the current rescue for free.
+
+Finishing the fall in the upside war gives a cover of snow against the first hit. Its Pear gull can advance all rows one place, and the wheel pair can haul one row two places. Use each once per rescue. Completing the rescues earns a Tin of soldiers. Recruit the Kitchen Guard for free in Companies before peace. They eat no grain, excel on the wings and gain three strength at the Redoubt. They can also fight for the Steps.
+
 ## Connections
 
 Train a second champion in [the fencing yard](lists.md) to recruit Six Boards for free. They excel on either wing. Service at Orchard Steps qualifies you for shield drills. A joint lease qualifies you for family deputations. Equip a sabre from [Stoke](fire.md) for extra coin and blade practice in battle. Rebuilding Ada’s bridge unlocks wire entanglements.
@@ -89,6 +95,10 @@ These are moves from each bird’s starting square. Repeat a letter to wait. A s
 | Long Payday | Stay | MMFFHHP | HHBBCCR |
 
 Deliver the egg to unlock the mirror flight and the Ladder feather. The last letter gives a Crow clock. All six dispatches earn a gem.
+
+### Getting off the hotplate
+
+Numbers slide rows. Letters turn files. Try **11A1AD11D1**, **11222333DD** and **221A131DD1** in that order.
 
 ### Peace settlements
 

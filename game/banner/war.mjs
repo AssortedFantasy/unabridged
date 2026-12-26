@@ -148,7 +148,7 @@ function drill(c,add,h){
   for(let j=0;j<3;j++)if(j!==f.edit)add('rank'+j,'Change rank '+(j+1)+' · '+arms[h.line[j]][0],{group:h.name+' · drum order',hours:0},()=>{
     f.edit=j;c.log('Rank '+(j+1)+' hears a call '+(j?j+' beat'+(j>1?'s':'')+' late.':'at once.'))
   })
-  for(const k of new Set([...ready,...f.won.map(i=>grants[i]).filter(Boolean)])){
+  for(const k of new Set([...ready,...f.won.map(i=>grants[i]).filter(Boolean),...(c.done('host:pewter')?['tin']:[])])){
     const ix=h.line.indexOf(k)
     if(ix===f.edit)continue
     add('raise'+k,(ix>=0?'Swap with ':'Raise ')+arms[k][0],{group:'Rank '+(f.edit+1),hours:0,hint:stat(k)},()=>{

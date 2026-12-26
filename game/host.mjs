@@ -11,6 +11,7 @@ import * as parade from './host/parade.mjs'
 // The iron rookery uses host:flight / host:postrelay / host:postmirror
 // in the upside war. From there banner:bird and bannerDrum open new tactics.
 import * as post from './host/post.mjs'
+import * as stove from './host/stove.mjs'
 const districts={
   field:{name:'Muster Field',links:['marsh','mill','hill'],terrain:'plain',food:2,pay:2,
     desc:'Warm mud. Women are making the camp in the order they remember from childhood. The trench around the officers’ tent describes the outline of a much grander tent.'},
@@ -64,7 +65,7 @@ function flow(f){
   const linked=network(f), supplied=linked.includes(f.at)
   const yieldOf=field=>linked.reduce((n,k)=>n+districts[k][field],0)
   const catchOfDay=f.doctrine==='eel'&&linked.includes('marsh')?2:0
-  return {linked,supplied,food:(supplied?yieldOf('food')+catchOfDay:0)-Math.ceil(f.host.length/(f.doctrine==='baggage'?4:2)),
+  return {linked,supplied,food:(supplied?yieldOf('food')+catchOfDay:0)-Math.ceil(f.host.filter(k=>k!=='tin').length/(f.doctrine==='baggage'?4:2)),
     pay:supplied?Math.ceil(yieldOf('pay')/(f.doctrine==='smoke'?2:1)):0}
 }
 const seasons=[
@@ -75,6 +76,7 @@ const seasons=[
 ]
 const weather=f=>seasons[f.sky]
 const companies={
+  tin:{name:'Kitchen Guard',arm:'pupil',power:5,cost:0,why:'An armoured horse emerges from behind the buckle of your glove. Behind it files a little queue of goats with guns on their backs.'},
   pike:{name:'Potters',arm:'pike',power:4,cost:0,why:'The old clay pits turned out fine polemen. Their shield rims still leave red marks on white cloth.'},
   horse:{name:'Post riders',arm:'horse',power:4,cost:0,why:'All the horses know the way home.'},
   bow:{name:'Yewmen',arm:'bow',power:4,cost:0,why:'Each bowyer has sworn to kill the man who cut the old tree down. Unfortunately he is a bowyer too.'},
@@ -105,7 +107,7 @@ function fresh(){
   return {started:false,at:'field',land:Object.fromEntries(ids.map(k=>[k,k==='field'?'ours':border.includes(k)?'free':'red'])),
     watch:1,food:12,pay:9,sky:0,threat:'',due:4,raids:0,stalls:0,wall:[],seal:[],evicted:[],signed:[],papers:[],spies:0,
     host:['pike','horse','bow'],wounds:{},xp:{},shape:'line',patterns:{},seen:[],fights:0,wins:0,
-    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[],roll:roll.fresh(),doctrine:'',post:post.fresh()}
+    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[],roll:roll.fresh(),doctrine:'',post:post.fresh(),hob:0,grate:null}
 }
 function richest(f){
   // Nel reads the roads. Cutting a convoy counts more than rich soil.
@@ -219,7 +221,7 @@ function column(f){
     const edge=beats[arm]===their || (arm==='pupil'&&i!==1) ? 2 : beats[their]===arm ? -1:0
     const place=kind==='water'?(arm==='boat'?3:arm==='horse'?-2:0):kind==='height'?(arm==='bow'?2:arm==='horse'?-1:0):arm==='horse'?2:0
     const sky=f.sky===1?(arm==='bow'?-2:arm==='boat'?1:0):f.sky===2?(arm==='horse'?1:arm==='pike'?-1:0):f.sky===3&&arm==='bow'?-1:0
-    const skill=arm==='engineer'&&b.k==='keep'?3:arm==='singer'&&b.defence?2:0
+    const skill=(key==='tin'||arm==='engineer')&&b.k==='keep'?3:arm==='singer'&&b.defence?2:0
     const escort=b.slots.some(a=>companies[a].arm==='singer')&&i===1?1:0
     const vet=Math.min(2,Math.floor((f.xp[key]||0)/2))
     const rule=f.doctrine==='wire'?Number(b.defence)-Number(arm==='horse'):f.doctrine==='guard'?(b.defence?2:-1):Number(f.doctrine==='eel'&&kind==='water')
@@ -408,6 +410,7 @@ function peaceActions(c,add){
 }
 
 const drills={
+  tin:'Strong on either wing. +3 at the Redoubt. Eats no grain in camp.',
   raft:'On water +3. Rain +1. Beats bows.',
   spade:'At the Redoubt +3. Spend grain to undermine the centre. Beats pikes.',
   choir:'Defending +2. Centre +1. Beats horse.',
@@ -417,6 +420,7 @@ const drills={
 function recruits(c,add,spend){
   const f=c.f
   for(const [k,u] of Object.entries(companies)) if(!f.host.includes(k)){
+    if(k==='tin'&&!c.done('host:pewter'))continue
     const boat=k==='raft'&&f.doctrine==='eel'&&deep.includes(f.at)
     const lock=u.from&&!allied(f,u.from)&&!boat?'Hold '+name(u.from)+'.':
       k==='pupils'&&!c.done('lists:teacher')?'Train a second champion in the fencing yard off Brackenford Green.':
@@ -630,10 +634,12 @@ export default {
   needs:['lists'],
   guide:{at:'court',text:'Accept the commission at the king’s muster, command the river crossings and settle two centuries of unpaid wages.'},
   places:{
+    hostStove:{name:'The stove campaign',desc:'A cast-iron hotplate in the shape of a fort. There are several little flags made out of twists of paper stuck to the rim.',links:[]},
     hostLoft:{name:'The iron rookery',links:[],desc:'On the rooftops of the royal muster a woman with a mane of white hair arranges toy soldiers in the dust between two large and patient birds.'},
     hostTent:{name:'The receiving tent',links:['hostYard'],desc:'The tent is a patchwork of old regimental flags. You can lie on your back here and read the names of sixty engagements in reverse.'},
     hostYard:{name:'The king’s muster',links:['court'],desc:'A hundred horses stand with their heads in the shade of the colonnade. Beyond them a line of low hills, a river and the red flash of a signal mirror.'}},
   items:{
+    hostTin:stove.item,
     ...post.items,
     hostPennon:{name:'King’s pennon',tags:'cloth banner',slot:'back',value:8,traits:{speech:1,heart:1},desc:'A square of sun-faded blue. The corner has been chewed by several generations of warhorse.'},
     hostDrum:{name:'Redoubt drum',tags:'instrument wood',slot:'offhand',value:32,traits:{blade:1,sight:2,might:1},desc:'Gives the distance to the nearest soldier in slow solemn beats.'},
@@ -645,6 +651,7 @@ export default {
   init:fresh,
   scene(c){
     const f=c.f
+    if(c.at==='hostStove')return stove.stoveText(f)
     if(c.at==='hostLoft')return post.scene(c)
     if(c.at==='hostTent') return roll.scene(f)
     if(c.at==='court'&&f.end) return finishers[f.end][2]
@@ -667,8 +674,16 @@ export default {
     return 'King’s muster off the Last Court · watch '+f.watch+' · '+name(f.at)+'. '+(f.battle?'Battle at '+name(f.battle.k)+'.':f.threat?'Raid on '+name(f.threat)+' at watch '+f.due+'.':'Awaiting orders.')
   },
   actions(c,add){
+    if(c.at==='hostStove'){
+      stove.actions(c,add)
+      add('loftback','Back to the rookery',{group:'Travel',hours:0},()=>{c.move('hostLoft');c.log('Mistress Vine puts down her magnifying glass.')})
+      return
+    }
     if(c.at==='hostLoft'){
       post.actions(c,add)
+      if(c.done('host:postmirror'))add('hob','Look under the stove',{hours:0,group:'Travel',hint:'Lead a rescue among people the size of a thumbnail.'},()=>{
+        c.move('hostStove');c.log('Smoke rises from a little chimney on a rivet.')
+      })
       add('down','Climb back to the muster',{group:'Travel',hours:0},()=>{c.move('hostYard');c.log('The warm kitchen chimney gives you a foothold.')})
       return
     }

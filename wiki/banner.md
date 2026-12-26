@@ -40,7 +40,9 @@ For talks instead, use a ready army next door and a council order. The offer cos
 
 Settling [the war of the unpaid dead](host.md) gives a spare trumpet in every battle. Dispatch a flight at its iron rookery to silence a delayed command once per battle and learn to muffle notes at Apples. The lead egg lets the birds recall one dispersed rank. The mirror flight gives a council order to send an army to any distant holding without using its march. It can also move the sky back one step during the fall.
 
-Take the Drum of the long roll to the king’s muster to swap enemy wings. The Pear gull flies shortcuts for the rookery.
+After the mirror flight step directly between the tent and the iron rookery. Save its little army under the stove to raise the Kitchen Guard here. They start at square 3 and can march through the opposition.
+
+Take the Drum of the long roll to the king’s muster to swap enemy wings. The Pear gull flies shortcuts for the rookery. The gull, the wheel pair and guiding the cities through the fall each give an extra option in the stove campaign.
 
 ## Spoilers
 

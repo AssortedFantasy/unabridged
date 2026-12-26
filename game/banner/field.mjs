@@ -12,6 +12,7 @@ export const arms = {
   roc: ['Rocs',4,2,2,2,'March over the enemy line.'],
   gun: ['Mortars',5,3,5,1,'Can only hit targets at least two squares off.'],
   prince: ['Regent',10,4,2,1,'Hit every enemy in reach.'],
+  tin: ['Kitchen Guard',4,3,1,1,'Can march through enemy lines. Start hidden near the middle at 3.'],
 }
 export const drill = {M:'March',S:'Strike',G:'Stand',R:'Regroup',V:'Vault','-':'Wait'}
 export const stat = id => {
@@ -36,7 +37,7 @@ const defences = [
 ]
 export function startField(f,to,aid,options={}){
   const h=f.hosts[f.sel]
-  const us=h.line.map((k,i)=>unit(k,i===0?1:0))
+  const us=h.line.map((k,i)=>unit(k,k==='tin'?3:i===0?1:0))
   if(h.wins>=2)for(const u of us)u.max=++u.hp
   const them=defences[to].map(x=>unit(...x))
   if(options.tough)for(const u of them)u.max=++u.hp
@@ -76,7 +77,7 @@ export function sound(src,note,together=false) {
     if(k==='V')u.p=safe(u.p+2)
     if(k==='M'){
       for(let step=0;step<arms[u.k][4];step++){
-        if(u.k!=='roc'&&foes(i).some(j=>u.p<=6-a[j].p&&u.p+1>=6-a[j].p))break
+        if(u.k!=='roc'&&u.k!=='tin'&&foes(i).some(j=>u.p<=6-a[j].p&&u.p+1>=6-a[j].p))break
         u.p=safe(u.p+1)
       }
     }

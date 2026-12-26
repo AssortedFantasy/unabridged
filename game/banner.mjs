@@ -36,6 +36,13 @@ export default {
   return map(f)
  },
  actions(c,add){
+  if((c.at==='hostLoft'||c.at==='bannerTent')&&c.items.hostFeather&&c.done('host:postmirror')){
+    const to=c.at==='bannerTent'?'hostLoft':'bannerTent'
+    add('ladder','Cross the glass to '+c.place(to).name,{hours:0,group:'Travel',hint:'The rookery ladder keeps a window in each camp. Keep both campaigns in place.'},()=>{
+      c.move(to)
+      c.log('You put a boot on the windowsill, take one step sideways and come down with both hands full of feathers.')
+    })
+  }
   if(c.at!=='bannerTent')return
   const f=c.f
   if(!f.hosts.length){

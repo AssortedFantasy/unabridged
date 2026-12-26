@@ -12,7 +12,7 @@ export const tests=[
   {name:'the three officers on the snow',steps:[winter,orders('to1 .MMggs host1 to3 .SSSSS host2 to4 .MSGs end to2 .mSvSM host1 to6 .mvSM ropes net bellows')],check:c=>c.has('bannerCaps')&&c.f.sky[0].v===0&&c.f.heat===10},
   {name:'an officer retires through an unguarded door',steps:[winter,orders('to1 .VSG')],check:c=>c.f.commanders[0]===2},
   {name:'bring the mountain to the fire',steps:[winter,orders('terms0 end')],check:c=>c.f.commanders[0]===-1&&c.f.own[1]&&c.f.spared.includes(1)},
-  {name:'a bird from the glass day turns back the sky',steps:[enter.slice(0,3),'go:ruin','go:court','go:hostYard',past,'go:court','go:ruin','go:pass',storm.flat(Infinity).slice(3),orders('ropes reflect')],check:c=>c.f.angle===0&&c.f.reflected},
+  {name:'a bird from the glass day turns back the sky',steps:[enter.slice(0,3),'go:ruin','go:court','go:hostYard',past,'host:loft','banner:ladder',storm.flat(Infinity).slice(5),orders('ropes reflect ladder ladder')],check:c=>c.at==='bannerTent'&&c.f.angle===0&&c.f.reflected},
   {name:'an upside bird over the Redoubt',steps:[wishes,orders('visit0 listen tap0 mute0 name'),'go:high','go:pass','go:ruin','go:court','go:hostYard','host:accept','host:talk','host:bargainmill','host:takesquare','host:echo','host:loft','host:flylock','host:wingR'],check:c=>c.at==='hostLoft'},
   {name:'the woman at the top of the well',steps:[wishes,orders('visit2 hear0 hear1 rule out'),wells,orders('out visit2 hear2 hear3 off')],check:c=>c.done('banner:family')&&c.has('bannerLead')},
   {name:'free the wheel team and the chick',steps:[wishes,orders('visit1 lead step0 step2 step3 out visit0 listen tap0 mute0 name')],check:c=>c.has('bannerPair')&&c.has('bannerBird')},

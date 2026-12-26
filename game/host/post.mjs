@@ -41,7 +41,7 @@ function finish(c,q){
  if(p.done.length===6){
    c.mark('post','Delivered the last letter of yesterday')
    c.give('gem')
-   c.log('The little lead man goes home on the last bird. Mistress Vine sits a long time looking at the ring he left upon the stove.')
+   c.log('The little lead men salute as the last bird comes in. Mistress Vine sits a long time looking at the place where they stood upon the stove.')
  }
 }
 function menu(c,add){
@@ -95,8 +95,10 @@ const relay=run('relay','MH','HHB','BBBCR')
 const fire=run('fire','RP','LMHB')
 const mirror=run('mirror','MHMMMMHM','HMLRRL')
 const loft=['host:loft',lock,hunt]
+const rescue=['11A1AD11D1','11222333DD','221A131DD1'].flatMap(path=>['host:stove',...[...path].map(x=>'host:grate'+x)])
 export function replays(enter,siege,requisition,compact){
  return [
+   {name:'a kitchen army',steps:[enter,'host:loft',relay,mirror,'host:hob',rescue,'host:loftback','host:down','host:roster','host:hiretin','host:talk','host:bargainmill','host:takesquare','host:sendtin','host:sendhorse','host:sendbow','host:strikehold'],check:c=>c.has('hostTin')&&c.f.host.includes('tin')},
    {name:'three years in an hour',steps:[enter,loft,relay,fire,mirror,'host:down','host:talk','host:spylock','host:talk','host:spydig'],check:c=>c.f.papers.includes('dig')&&c.has('hostFeather')},
    {name:'roof of the paid towns',steps:[compact,loft,run('last','','MMFFHHP','HHBBCCR')],check:c=>c.has('hostClock')},
    {name:'night nursery',steps:[siege,'host:ward',loft,run('last','HHPPCCB','MMLLRRP','BBHHHHH')],check:c=>c.has('hostClock')},
