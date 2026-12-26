@@ -1,4 +1,5 @@
 import {wards,works,ranks,armyCard,send,clear,hurt,board,sights,instructions,countFalls,resolve} from './wall.mjs'
+import {whistle} from './partners.mjs'
 const waves=[
   ['ram','stone','pike'],
   ['wing','sap','ox'],
@@ -170,6 +171,7 @@ export function siege(c,add){
     f.turn++;f.left=2
     if(!out)deploy(c)
   })
+  whistle(c,add,out)
   if(out)outside(c,add)
   else inside(c,add)
 }

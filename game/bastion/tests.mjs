@@ -3,10 +3,19 @@ const play=s=>s.trim().split(/\s+/).map(a=>a.includes(':')?a:'bastion:'+a)
 const peace=play('take begin aim3 look1 ride spare bell look2 spare look0 ride bell look1 spare peace')
 const crown=[peace,play('freestone look1 freepike bell bell board')]
 const avar=[crown,play('step7 step9 step8 step18 step13 step11 step6 step16 end3')]
+const kennel=['go:red','go:glass','go:siegeHush']
+const calls=(k,s)=>['siege:course'+k,...s.split('').map(n=>'siege:blow'+n)]
+const school=[calls('straw','000222'),calls('latch','00013222')]
 const car=play('prints mountkite rack2 mountchoir roll car0 car0 shoot car0 car0 shoot shoot yield0 yield1 roll car0 car0 shoot car0 shoot car2 car2 shoot car2 shoot roll car0 car0 shoot car0 shoot shoot crewbread car1 car2 creworgan shoot shoot shoot yield8 treaty0')
 const rout=play('take begin bell bell bell sendstone look1 sendstone bell board')
 const hold=play('take fitmill look2 fitkite begin aim3 look1 ride bell dig look2 dig bell ride bell aim2 look1 spare dig bell look2 dig repair bell aim1 look1 spare ride bell look0 repair look2 spare bell')
 export default [
+  {name:'Tin at the curtain',steps:[enter,kennel,school,'siege:partnertin','go:glass','go:red','go:bastionGlory',play('take begin hound1')],
+    check:c=>!c.f.lines[1].army.length&&c.f.lines[0].army[1].k==='stone'},
+  {name:'The kennels under Glory',steps:[enter,avar,kennel,school,calls('crown','00021220010')],
+    check:c=>c.done('siege:whelps')&&c.has('siegeLitter')},
+  {name:'A flight on the night watch',steps:[enter,avar,'go:red','go:fell','go:woods','go:green','deeds:office','deeds:view','deeds:trust','siege:look','siege:begin','siege:bird','siege:flag9'],
+    check:c=>c.state.flags.siege.game.bird.at===9},
   {name:'the winter exchange',steps:[enter,avar,car],check:c=>c.has('bastionMirror')&&c.f.sworn===3&&c.done('bastion:winter')},
   {name:'withdraw',steps:[enter,avar,play('prints roll car0 car4 toggle0 shoot withdraw roll')],check:c=>c.f.car.turn===1&&c.f.car.face===0&&!c.f.car.hold[0]},
   {name:'seven bells',steps:[enter,hold],check:c=>c.done('bastion:whole')&&c.f.lines.every(l=>l.wall>0)},

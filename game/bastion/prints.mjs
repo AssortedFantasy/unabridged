@@ -132,6 +132,7 @@ function manoeuvre(c,add){
     })
   }
   const available=i=>f.chapter>0||!f.lines[i].trapped
+  if(c.done('siege:whelps')&&b.life.some(v=>!v))use('litter','Unfold the kennels litter','Rebuild the first wreck to 4 hull.',()=>{b.life[b.life.indexOf(0)]=4})
   if(available(0)&&b.life.some(v=>v<6))use('bread','Bron’s relief shift','Restore 2 to every ward, even wrecks.',()=>{b.life=b.life.map(v=>Math.min(6,v+2))})
   if(available(1))use('organ','Fen’s organ','Drown out all enemy signals this round. Only lakes still hurt.',()=>{for(const t of b.forts)t.aim=[]})
   if(available(2)||f.end===1)use('odo','Odo’s sky team','Gain '+(Number(available(2))+Number(f.end===1))+' extra move(s).',()=>{b.left+=Number(available(2))+Number(f.end===1)})

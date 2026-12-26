@@ -4,6 +4,25 @@ In a [house you manage](deeds.md), choose **Check the marks on the sill**. Even 
 
 **One attack per save.** Beginning puts the house, the adults in it and your character at risk. A dead tenant or worker is gone for good. A bad wound can leave permanent penalties. Rooms can burn through. You cannot undo the attack by returning to the yard.
 
+You can also join Mari at **the warm kennels** in the Glass Marches, off Saint Orra’s Keep. Train former pack beasts to pull people out of burning houses. This is independent of the attack. No property required.
+
+## The warm kennels
+
+Both animals hear a single whistle. Read each collar’s four letters in north, east, south, west order. The second collar starts mirrored, so east sends that animal west. Change it freely before the first call. Once per run you can hold either animal still for a call.
+
+Both start on shelters. Step on a person to take them in tow. Return to any shelter for delivery. You can share squares. A wall stops one animal without stopping the other. The first animal goes first, so a partner can use a newly opened door on the same call. A turn underfoot changes that animal’s collar only. You can walk off a flooded board but cannot return. Check the hints for exact landings.
+
+Each new attempt from the yard takes an hour. Calls, retries when time runs out and repeating a completed run are free. Wild 4 or Sight 3 grants one extra call. The reserve team takes over if you run out. You can travel away mid-run and return.
+
+Pass the first two carries and choose a partner here. Come back to change partners. **Whistle to your partner** during the real house attack. Your partner starts in the hall. Each order costs one beat and one of six calls. Before moving, clip on a passenger in the same space for free. The beast drags them through one opening and leaves them holding there with a shield, or delivers them immediately at a clear shelter. Clip on again to move farther. A fallen neighbour’s clock still runs.
+
+- Tin can draw the pack to her or call the watch eight beats closer once.
+- Peg can break a bolted door with lasting damage, or stun every beast in a space.
+- Ash clears fire as she goes and can cool adjoining rooms.
+- Rush can pass under a shut door alone or send a passenger running with three shields.
+
+Any partner can cover their room and stop bleeding. Pack beasts leave their own kind alone. Your partner takes no damage.
+
 ## Before you begin
 
 Your strength starts at half your current health, rounded up, between 5 and 20 before experience bonuses. Get well and equip what you intend to use. The attack takes a snapshot of your skills and traits. Carry loose supplies separately. A worn rope won’t appear in the trip line options unless you take it off.
@@ -41,12 +60,33 @@ A loud alarm brings help sooner. Stand your ground to guard others and recover b
 
 ## Connections
 
+Bring a partner to [the castle of Glory](bastion.md) in Kettle Country to direct the battle from both sides of the wall. Boarding the marching castle brings a bird to your house attack. Mark an outside path with a streamer for one beat. Spend another to lift one person from that path, even if down or blocked.
+
 - Experience with [hunting](hunt.md) can identify threats earlier. A [fencing champion](lists.md) hits harder. Winning the service lift run in [Twelve Towers](mask.md) lets you carry someone without losing breath.
 - Working as a [smith](fire.md) gives you one free hinge repair. A [mountaineer](crag.md) can reach through a gap without a rope. A [theatre company](stage.md) gives you a voice that seems to come from another room.
 - Your neighbours and local road improvements affect how quickly help arrives. [Weather](weather.md) affects smoke, fire and visibility of the wind. Check the plan.
 - A commission in [the war of the unpaid dead](host.md) can change the way you defend the house. Finish the war before the attack to gain a point of strength and the reach to jab through an opening.
 
 ## Spoilers
+
+### Carries
+
+Each letter below is a whistle direction. Start with the mirror setting except where indicated. These routes need no extra calls or holds.
+
+| Carry | Second collar | Calls |
+| --- | --- | --- |
+| First carry | Mirror | NNN SSS |
+| The turnkeys | Mirror | NNN EW SSS |
+| The meal fire | Straight | WNN SW NN EEE |
+| Half tide | Mirror | NN SS NNN EW SSS |
+| The blind school | Straight | WNN EN SS ES |
+| The proof | Mirror | NEN SW NNN SSS |
+| The house in the mirror | Mirror | NNN SEE NW SES |
+| The drowning kennels | Mirror | NNN SES SNN EN |
+
+The turnkeys earns Mari’s two-note pipe and the choice of Tin or Peg. The meal fire adds Ash and Rush. The proof earns a Watchman’s harness and increases calls on the night attack to ten.
+
+After the turnkeys, finish a house attack to practise the house in the mirror. You keep a Rubbing of the doorstep. The outcome of the night stands. Finish the march at Glory to attempt the drowning kennels for a Folding litter and a way to rebuild a wrecked ward during a lake battle.
 
 ### After the Redoubt
 

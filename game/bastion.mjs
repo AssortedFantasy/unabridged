@@ -7,7 +7,7 @@ import {chart,walk,history} from './bastion/stride.mjs'
 import {prints,printScene} from './bastion/prints.mjs'
 import tests from './bastion/tests.mjs'
 export default {
-  id:'bastion',title:'The castle goes to war',
+  id:'bastion',title:'The castle goes to war',needs:['siege'],
   guide:{at:'red',text:'Mount great engines on the walls of Glory and hold out against the Queen of Birds.'},
   places:{
     bastionGlory:{name:'The castle of Glory',links:['red'],desc:c=>({

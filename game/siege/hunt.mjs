@@ -60,11 +60,11 @@ export function shorten(g,n) {
   if(g.limit<=g.turn+3) return
   g.limit=Math.max(g.turn+3,g.limit-n)
 }
-export function safe(g,p) {
+export function safe(g,p,single=false) {
   if(p.dead||p.out) return
   // A porter can get a fallen neighbour across the last threshold, too.
   // Leave anyone already in the player's arms to their own escape action.
-  const passenger=p.job==='porter'&&p.hp>0&&residents(g,p.at).find(q=>q.down&&q.id!==g.carried)
+  const passenger=!single&&p.job==='porter'&&p.hp>0&&residents(g,p.at).find(q=>q.down&&q.id!==g.carried)
   p.out=true;p.down=0;p.bleed=0
   if(g.carried===p.id) g.carried=null
   g.saved++

@@ -17,6 +17,8 @@ Each row shows what will happen if you ring now. “Ram 5 at 2” means five lif
 
 Keep a packed sledge or bell from [Stoke](fire.md) equipped to improve wall repairs or offers of quarter. The bell and a King’s pennon from [the muster](host.md) have uses later. Peace in that war also helps with quarter.
 
+Visit [the warm kennels](siege.md) in the Glass Marches, one road from Kettle Country. Take a partner after two carries. One free whistle each bell lets Tin lure a column to another ward, Peg drive the nearest back, Ash burn a whole line or Rush reach the last company with an offer. Each partner also works in the second siege. You can leave to change partners.
+
 ## Spoilers
 
 ### Truce
@@ -44,6 +46,8 @@ Look into the lakes after the march. Three fights use the actual footprints on y
 The small number after a square is incoming fire. Move away and they'll hit empty ground. A lake adds one to each shot or heal, then burns one hull. Bracing one ward absorbs three damage including heat. Silence your own guns individually for free. Bring a living ward beside a fort with one or two hull left and spend a move to accept surrender.
 
 People trapped in a breach miss the first battle. They return after you take both prison forts. Keep both valley sites safe to drain the first occupied lake once per fight. You can retreat and change fittings any time. Surrenders count only on winning attempts.
+
+Boarding Glory brings a heron to a future attack on your own house. Finish the march, then return to the warm kennels for **The drowning kennels**. Completing it lets you rebuild a wreck to four hull once per battle, even if Bron is trapped.
 
 The Cairn removes the lake at C3. The Nest adds a move to Odo’s sky team, the Throne stops the Crown’s first shot and Avar’s hound can collect one surrender per battle at any distance.
 

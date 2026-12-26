@@ -8,26 +8,47 @@ import {kit,tools,signal} from './siege/tools.mjs'
 import {read,warning} from './siege/read.mjs'
 import {advance,after,tick,modify,bonuses,report} from './siege/outcome.mjs'
 import {tests} from './siege/tests.mjs'
+import {kennel,centre} from './siege/kennel.mjs'
+import {enlist,head,describe,partner,bird} from './siege/partner.mjs'
+// :leads unlocks flags.siege.partner (tin/peg/ash/rush) for the real
+// household and Glory. :house adds four orders. :whelps brings a litter
+// back to the lakes. The result remains the sole receipt for deeds.
+const items={
+  siegePipe:{name:'Mari’s two-note pipe',desc:'High for the first collar and low for the second. The reeds are glass.',slot:'tool',tags:'instrument glass',traits:{wild:1,speech:1},value:10},
+  siegeHarness:{name:'Watchman’s harness',desc:'Three buckles and enough give to get a man up a flight of stairs.',slot:'back',tags:'leather rope',traits:{haul:3,guard:1},value:24},
+  siegeLitter:{name:'Folding litter',desc:'An armspan wide, from the reflection under the lakes of Glory.',slot:'offhand',tags:'wood tool',traits:{haul:2,heart:1},value:22},
+  siegeSlate:{name:'Rubbing of the doorstep',desc:'The house you remember in a thin film of soot.',slot:'charm',tags:'paper',traits:{focus:2,spirit:1},value:10},
+}
 const places={
+  siegeHush:{name:'The warm kennels',links:['glass'],desc:'Under a lean-to in the Glass Marches a woman is dressing a bite on her forearm. A litter of pack beasts is drinking milk from a baking dish. Each has a bright red collar.'},
   siegePorch:{name:'Fresh tracks',links:[],desc:'Something has been under the window. Long grooves in the sill.'},
   siegeNight:{name:'Under the Door',links:[],desc:'Six seconds a beat. Reading and choosing a page take no time.'}
 }
 function scene(c) {
-  if(c.at==='siegePorch') return warning(c)
-  if(c.at===arena) return read(c)
+  if(c.at==='siegeHush')return centre(c)
+  if(c.at==='siegePorch') return warning(c)+(c.f.partner?' Your partner at the warm kennels will answer the whistle.':'')+(c.done('bastion:crown')?' The Queen of Birds offers one flight from outside.':'')
+  if(c.at===arena&&c.f.game){
+    const g=c.f.game
+    return head(g)+(['hound','bird'].includes(g.menu)?describe(g):read(c))
+  }
 }
 function actions(c,add) {
   const f=c.f
+  if(c.at==='siegeHush')return kennel(c,add)
   if(c.at==='deedsYard'&&estate(c)?.menu==='main'&&building(c)) {
     if(!f.result&&!f.game) add('look','Check the marks on the sill',{...zero,hint:'Preview a one-time home siege. No danger until you choose to begin.'},()=>c.move('siegePorch'))
     else if(f.result?.home===estate(c).at) add('remember','Look under the door',{...zero,hint:'Who was here that night.'},()=>c.log(report(f.result)))
+    if(f.result&&!f.lessons.house)add('kennels','Look for a second night',{hours:0,hint:'Visit the warm kennels in the Glass Marches. Remember the household without changing the outcome.'},()=>{c.move('siegeHush');c.log('Mari meets you in the looking glass. “I heard about the house.”')})
     return
   }
   if(c.at==='siegePorch') {
+    add('school','Visit the warm kennels',{...zero,hint:'Leave safely for the Glass Marches. Train a former pack beast for rescue work. Return through your house when ready.'},()=>{
+      c.move('siegeHush');c.log('A long way off in the window glass, a little girl is walking a slink on a piece of string.')
+    })
     add('back','Leave the tracks alone',zero,()=>c.move('deedsYard'))
     add('begin','Begin the attack · permanent risk',{...zero,hint:'Only once in this save. Deaths, building damage and lasting injury are possible.'},()=>{
       const h=building(c)
-      f.game=make(c,h);go(f.game)
+      f.game=make(c,h);enlist(c,f.game);go(f.game)
       c.move(arena)
       c.log('A weight against the door. A long scrape. Through the gap underneath you see the pads of a foot. Then the next pair. Then the next.')
     })
@@ -41,6 +62,8 @@ function actions(c,add) {
   if(g.menu==='main') {
     walk(c,add,play)
     combat(c,add,play)
+    if(g.hound?.n)tab(g,add,'hound','Whistle to your partner','hound','House','Send the beast through a door or drag a passenger to safety.')
+    if(g.bird&&!g.bird.used)tab(g,add,'bird','Signal the Queen of Birds','bird','House','A single rescue from an outside path.')
     tab(g,add,'edges','Doors and windows','edges','House','Brace an opening, lay a rope or reach through.')
     if(alive(g).length) tab(g,add,'people','Give orders or help','people','House','Move people toward shelter. Treat or carry the injured.')
     tab(g,add,'tools','Search this space','tools','House','Use the loose objects here.')
@@ -50,7 +73,7 @@ function actions(c,add) {
     tab(g,add,'pack','Listen to the pack','pack','Read','Read the signs and likely moves.')
     return
   }
-  const render={edges:links,edge:edgeActions,people:choices,person:personal,push:drive,tools,kit,spend:kit,signal}[g.menu]
+  const render={hound:partner,bird,edges:links,edge:edgeActions,people:choices,person:personal,push:drive,tools,kit,spend:kit,signal}[g.menu]
   render?.(c,add,play)
   const back={person:'people',edge:'edges',spend:'kit'}[g.menu]
   if(back) tab(g,add,'back','Back',back,'Read')
@@ -59,8 +82,10 @@ function actions(c,add) {
 function journal(c) {
   const g=c.f.game,r=c.f.result
   if(g) return 'Shelter at '+g.exitName+'. Help in '+(g.limit-g.turn)+' beats. Leaving the defence to Wait or Rest puts everyone else at risk.'
+  if(c.f.exercise)return 'A pair is waiting at the warm kennels in the Glass Marches. '+c.f.exercise.left+' calls left.'+(r?.scar?' '+report(r):'')
   if(r?.scar) return report(r)
 }
 export default {id:'siege',title:'Under the Door',needs:['deeds','host'],
-  guide:{at:'green',text:'Face a single night attack in a house you manage. Permanent losses possible.'},
+  guide:{at:'green',text:'Face a single night attack in a house you manage. Permanent losses possible. Train a rescue pair independently at the warm kennels in the Glass Marches.'},
+  items,init:()=>({lessons:{},partner:'',exercise:null}),
   places,scene,actions,journal,after,tick,modify,bonuses,tests}

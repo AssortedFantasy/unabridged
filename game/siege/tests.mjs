@@ -4,7 +4,18 @@ const deeds=s=>s.split(' ').map(k=>k.includes(':')?k:'deeds:'+k)
 const start=['go:green','deeds:office','deeds:view']
 const prepared=deeds('trust salvage rescuewood back out go:market buy:rope go:green yard layout tile4 routes connect12 landing refuge home')
 const veterans=order=>[stormRedoubt,'host:'+order,'go:court','go:free','go:quay','go:market',start,'deeds:trust',run('look begin')]
+const kennels=['go:green','go:market','go:pass','go:ruin','go:glass','go:siegeHush']
+const dogrun=(name,calls,straight=false)=>['siege:course'+name,straight?run('collars ear0'):[],...calls.split('').map(k=>'siege:blow'+k)]
+const basics=[dogrun('straw','000222'),dogrun('latch','00013222')]
+const graduate=[basics,dogrun('mill','3002300111',true),dogrun('lock','002200013222'),dogrun('bells','300102212',true),dogrun('court','01023000222')]
+const home=['go:glass','go:ruin','go:pass','go:market',start,'deeds:trust']
 export const tests=[
+ {name:'The rescue house',steps:[kennels,graduate,run('partnerrush'),home,run('look begin hound petstand')],
+   check:c=>c.done('siege:house')&&c.f.game.hound.n===9&&c.has('siegeHarness')},
+ {name:'The three long calls',steps:[kennels,basics,run('partnertin'),home,run('look begin hound petwatch')],
+   check:c=>c.f.game.hound.watch&&c.f.game.hound.n===5},
+ {name:'Remember the dead',steps:[start,'deeds:trust',run('look begin'),'wait','siege:kennels',basics,dogrun('house','00021103212')],
+   check:c=>c.done('siege:names')&&c.f.result.dead.includes(0)&&c.state.flags.deeds.loss.gone.includes(0)},
  {name:'Escort Eda past the recovering gaunt',seed:3,steps:[start,'deeds:trust',run('look begin people allrun go9 guard')],
    check:c=>c.f.game.saved===1&&c.f.game.folk[0].hp===4&&c.f.game.folk[0].out&&c.f.game.wounds===2},
  {name:'Eda needs help at the same gate',seed:3,steps:[start,'deeds:trust',run('look begin people allrun guard guard')],
