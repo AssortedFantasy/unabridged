@@ -1,6 +1,6 @@
 # The Parliament of Wicks
 
-From Brackenford Green go through Hartwood to Candle Fen, then to the Seven Handles. You can raise a crop of floating candles, guide moon eels to their spawning ground and move an entire town by boat.
+From Brackenford Green go through Hartwood to Candle Fen, then to the Seven Handles. You can raise a crop of floating candles, guide moon eels to their spawning ground and move an entire town by boat. For the travelling post office, follow Low Street to the **Fourth Slip**. Valla can put you to work there before or after a charter.
 
 ## Play
 
@@ -15,6 +15,27 @@ Only a pump stroke changes the water. Travel, trade and sleep between strokes as
 
 At the Lashings, cut two rows for one **Candle rush wax**. Fold a cake into a **Folding coracle** to tow the town between neighbouring basins. Both ends must be safe and both lines sound. The crop always stays in Wick. A town at salty Mouth can harvest salt from its roofs.
 
+### Fourth Slip
+
+Grow the travelling post office, sort a letter, then cast off. Visit its stops in order and return to Low Street within twelve beats. You can combine letters, even those with overlapping calls. One berth comes with the boat train and each bed adds another. Return with at least one complete route to collect the pay. Incomplete letters stay loaded. Call the tug to abandon a trip. You can walk away and resume later.
+
+A crossing or a wait takes one hour and one beat. Both wake one rib on each house **before** you pay. Read across the six letters, then repeat. A matching opposite doubles the effect of each twin. Positions 1 and 4 are opposite, as are 2 and 5, and 3 and 6.
+
+| Rib | On waking |
+| --- | --- |
+| O · oar | 2 drive |
+| G · garden | 2 food |
+| B · bed | 1 food |
+| L · lamp | 2 light |
+| K · keel | Repair 1 hull |
+| W · window | 1 drive and 1 light |
+
+Read the chart for ordinary fares. The actual crossing previews include tide and passengers. Stay above zero hull. Wait at anchor to repair one extra hull, or advance only the lead house by one rib without spending a beat. Each landing lets you fill one store once per voyage.
+
+**Grow and splice reed houses** gives you four slips. Each has a starting strain. Turn a graft to line up a donor rib, choose the starting position and set the length. Set the splice as a new parent to keep working. Growing replaces the house. After your first delivery you can set individual buds. Turn each house in the convoy menu to choose its first wake. The first two houses hitch automatically if there’s room.
+
+Return a letter to open the repeatable passenger packet. Take passengers at the landings, including Low Street. They change your fares or supplies while aboard. Bring home at least one paid fare to change the destinations. You can exhibit any hitched house by sailing it to the right show on a packet or mail trip.
+
 ## Connections
 
 At the Lashings, help Enid on the washing stage. She supplies **Reed tow** for the moorings or for [the Wool Room](cloth.md), where it spins like nettle. One wood and two tow build the stage. Craft and focus totalling four save the tow. Rain protection two or a roof makes stripping reeds faster. Use oil and cloth for the roof or bring a curtain or canvas.
@@ -22,6 +43,10 @@ At the Lashings, help Enid on the washing stage. She supplies **Reed tow** for t
 Settle wages to save one strained line, recharged by a completed eel run. The saved line still counts as unsafe for a charter. After sealing, each day of charter stores includes extra reed tow. Ask Netty about the laundry stains for a plumb line to equip at sea.
 
 Equip the **Folding coracle** for sailing and hauling, or simply carry it to ferry passengers from Orr Ferry to Shingle Bay. Fitting Ibb’s cape at the [Draper’s Yard](cloth.md) lets you tow without one. Use wax to recover flotsam on the coast. Equip a **Talking pearl** for speech and spirit, sell it at the Lashings for eight coins or keep it for [The Ninth Daughter](silk.md). Wax helps with the mill’s heat and [the gardens of Jade](reef.md).
+
+At the Fourth Slip, Enid’s drying stage opens a direct way to the Tatter Fair. Night wages add one beat. A **Talking pearl** opens a channel from Blind Pool to the White Field. Netty’s line gives an extra change of lead rib. After an eel run, a charter or with Netty’s line, graft to the pump pattern. Salt in a basin moves its bud to the opposite rib.
+
+Carry the **Switch keel** to [the Wet Stair](aqueduct.md) to reverse speed in the skiff. A registered standing order there lets you advance your lead house an extra time. Six works on Basket Row or the public stair charter lets you hitch three houses early.
 
 ## Spoilers
 
@@ -57,3 +82,25 @@ To **Free the public stair**, leave all three families in place. Before starting
 Choose this charter instead of the lamps or school to forgive even old charges permanently. You receive one fish and one reed tow daily at the Lashings. The skiff between Low Street and Orr Ferry takes two hours each way and charges no fare.
 
 At two charges take over the address for continuing receipts or sell to the stake cutters for seventeen coins. From one charge you can pay three coins to exempt the family and take a transferable claim on a neighbour. The choice for each door is permanent. After sealing, existing charges stand and collecting charter stores replaces good strokes for rent. Hold every door to sell all future rents at the Lashings.
+
+### A street that can sail
+
+With the starting post office take **The red boot** to Boot Ford → Tatter Fair → Blind Pool → Low Street. Grow the default house in Pask’s slip. Take the mourning and passenger letters together. Visit Boot Ford → Crane Bank → Knife Spit → Crane Bank → Tatter Fair → Crane Bank → Tatter Fair → Blind Pool → Underbell → Low Street.
+
+Three returned letters or two together earn the **Switch keel**. Two total let you hitch a third house. Grow Tern’s default house and hitch it third. Leave the starting ribs alone.
+
+- Carry the school and rain letters together via Boot Ford → Crane Bank → Head of Rain → School of Fins → White Field → Underbell → home. This opens both window strains. An eel run also opens eel grass.
+- For Valla’s reply visit Boot Ford → Crane Bank → Head of Rain → Tatter Fair → Boot Ford → Blind Pool → Underbell → School of Fins → Head of Rain → Knife Spit → home.
+- For the vigil turn Tern’s house once, then visit Knife Spit → Crane Bank → Tatter Fair → School of Fins → Head of Rain → School of Fins → White Field → Underbell → home. Win the **Wick of the seven bells**.
+
+Win the house shows with OGKKGO at Knife Spit, BBBGGK at Boot Ford and WLKWLK at Head of Rain. Each pays six coins and improves future voyages. All three earn the **Seed of the first house**.
+
+### A second address
+
+After their letters return, meet the families on the bank. Pask needs two gardens, Tern two lamps, Bite two oars in their respective slips. A seized, sold or leased home means the family needs a bed too. Their old rights and rents stay in force. Each choice of work is permanent.
+
+Keep the required ribs to earn one tide of goods per successful voyage, six strokes or day of collected charter stores. Collect up to three at a time. Bite’s postal business adds one beat. Settle all three for the **Silver dibber**. After the reply, pledge the post to cuttings for an extra working tide on returns or to the evicted for two more berths.
+
+### The high door
+
+Find the family at the Wet Stair near Twelve Towers. Fit their window on Low Street to open the road in both directions. The high letter runs High Post → White Field → High Post. With the three original houses above you can sail High Post → Head of Rain → School of Fins → White Field → Knife Spit → Head of Rain → High Post → Low Street. Root a cutting from any slip on Basket Row to supply the cliff town.

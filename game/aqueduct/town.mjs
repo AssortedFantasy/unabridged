@@ -1,4 +1,4 @@
-import {ward,number,weather,total,project,deep} from './model.mjs'
+import {ward,number,weather,grades,reedSource} from './model.mjs'
 
 const streets=[
   {
@@ -27,7 +27,7 @@ const streets=[
     good:'At Kilns the row of vessels is full all the way down to the little saucer for the dog.',
     bad:'The unfired cups split down the handle. A new box of seconds for the market.',
     works:[
-      ['bank','Borrow against the kilns','Three extra bonds. The town owes the potters a shift on their harvest.','The cow has got into banking. It leaves a small hoofprint in a pool of sealing wax.'],
+      ['bank','Borrow against the kilns','Three extra bonds while the loan is active.','The cow has got into banking. It leaves a small hoofprint in a pool of sealing wax.'],
       ['joint','Cast socket joints','All elm pipes gain 1 capacity and 2 proof.','They teach the apprentices to roll clay into rings on their bare knees. The town goes for weeks with matching red stripes.']
     ]
   },
@@ -93,8 +93,21 @@ export function street(c,add){
     f.street=j;c.log('You go down the row to '+ward[j].name+'.')
   })
   const g='Carriers’ hall'
+  const lots=c.state.flags.fen?.slip?.lots
+  if(c.done('fen:airmail')&&lots){
+    lots.forEach((b,j)=>{
+      if(!b)return
+      const t=reedSource(b.code)
+      add('root'+j,'Root a cutting of '+b.name,{group:'Living main',hours:2,
+        hint:'Reed · H'+t.h+' · '+t.left+' measures · '+grades[t.q]+'. Replaces the living source. O adds 2 head, K adds 1. G adds 2 supply, B or W adds 1. W or L cleans one grade.',
+        disabled:f.reed?.code===b.code?'Already rooted.':''},()=>{
+        f.reed={name:b.name,code:b.code}
+        c.log('A crack opens in the wall. The little house takes hold. By evening there is a green branch thick enough to drill. Find Reed among the sources on the Water Table.')
+      })
+    })
+  }
   if(!f.school){
-    const run=()=>{f.school=true;c.xp('heart',2);c.log('Tace walks the newcomer to the top of the steps. “When they ask your rate, Fern, have your hand like so.” Her palm is level, like a cup full to the brim. A second crew is ready for posting.')}
+    const run=()=>{if(f.end==='home'){f.plan.crew[2]=f.plan.crew[1];f.plan.crew[1]=-1}f.school=true;c.xp('heart',2);c.log('Tace walks the newcomer to the top of the steps. “When they ask your rate, Fern, have your hand like so.” Her palm is level, like a cup full to the brim. A second crew is ready for posting.')}
     add('school','Bind a second set of baskets',{group:g,hours:3,disabled:f.wins<2?'Serve all four wards twice, or bring candle rush wax.':'',hint:'Train Fern to lead a second crew.'},run)
     if(c.state.bag.fenWax)add('wax','Line Fern’s baskets with rush wax',{group:g,cost:{fenWax:1},hint:'Start a second porter crew immediately.'},run)
   }

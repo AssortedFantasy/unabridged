@@ -30,7 +30,7 @@ Every ward served beyond three adds a stroke to the next launch. Open jets to ad
 
 ## Connections
 
-Bring **Candle rush wax** from [the Lashings](fen.md) to train Fern before opening the high streets. **Kitto’s folding rule** from [Clover](engineer.md) can teach the iris valve in place of craft 4 or a burst.
+Carry a **Switch keel** from the Fourth Slip on Low Street for a full reversal of skiff velocity. Bring **Candle rush wax** from [the Lashings](fen.md) to train Fern before opening the high streets. **Kitto’s folding rule** from [Clover](engineer.md) can teach the iris valve in place of craft 4 or a burst.
 
 ## Spoilers
 
@@ -41,7 +41,6 @@ Feed Folds directly from Snow and change the pipe to tile. Ring for Market. Post
 ### Public works
 
 Install one work in every ward to earn the **Six-street yoke**. Serve the whole expanded town in each of six weathers, in any order, and return the keys on Basket Row for 18 coins and the **Key of the seventh bell**. You can keep playing.
-
 
 ### One plan for every weather
 
@@ -65,3 +64,10 @@ To give everyone a holiday, learn stills by running a sand bed at Cradle with th
 With jets off at level one, pull north, east, south, east, north, north and coast. Take the inner window to Low Street in Candle Fen.
 
 Bring Nell to the stair at low water. Choose a permanent home only when ready. The chain at high water opens a reservoir with four clear measures at height ten. The latch at low water lets the family return to the fen and adds a porter crew. To keep the house travelling, also rescue the eels at high water. That service adds two clear measures to your reserve each bell. Crossings stay available after you choose.
+
+
+### A living main
+
+After finding the house, fit its window to Low Street. Return the high letter from the Fourth Slip to bring home a cutting. On Basket Row you can root a copy of any house you grew. Reed then appears among the source mains. Replanting the house in the fen leaves the copy intact.
+
+Start at height 5 with two measures of salt water. Each O adds two height and K adds one. Each G adds two measures, B and W one each. Each L or W cleans one grade. For example Tern’s LKOLOK gives two clear at height 11. Feed Jacks directly through elm.

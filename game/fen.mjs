@@ -1,6 +1,12 @@
 // Exports fenWax, fenPearl, fenBoat. Roads via fenLock, fenRafts, fenWell,
 // fenMouth. Milestones fen:run, fen:tower, fen:afloat, fen:compact, fen:choir.
 // Tithes: fen:lamps, fen:voices or fen:steps (protected Low Street and skiff to quay).
+// Fourth Slip: fen:post (first delivery), :keel (reversible keel),
+// :reply, :airmail (grow a main on Basket Row), :moorings and :vigil.
+// Slip labor accrues only after opting into that household's work.
+import postReplays from './fen/postReplays.mjs'
+import {slipScene,slipActions,slipLead} from './fen/slip.mjs'
+import {houseWork} from './fen/residents.mjs'
 import {banks,notice,dryScene,dividend,settleWater,allGardens,canProtect,charges} from './fen/streets.mjs'
 const names = ['Well','Wick','Mouth']
 const strokes = [
@@ -104,6 +110,7 @@ function run(c,id,a,b) {
     }
   }
   settleWater(c,log)
+  if(f.slip&&++f.slip.cycles===6){f.slip.cycles=0;houseWork(f)}
   c.xp('craft')
   c.log(log.join(' '))
 }
@@ -184,9 +191,10 @@ function washing(c,add) {
 export default {
   id:'fen', title:'The Parliament of Wicks',
   needs:['path'],
-  guide:{at:'fen',text:'Pump fresh and salt water through a floating parliament and guide the moon eels home.'},
+  guide:{at:'fen',text:'Guide the moon eels through a floating parliament or grow a travelling post office on Low Street.'},
   places:{
-    fenLane:{name:'Low Street',links:['fenLock','fenRafts'],desc:'There were four houses on this bank. The marks where the fourth was dragged down to the water are deep enough to catch the heel of your boot.'},
+    fenSlip:{name:'Fourth Slip',links:['fenLane'],desc:'Six green poles are pushing up through the boards. At the top of each, still folded, there is a tiny roof. The woman watering them has a post horn sewn to the front of her coat.'},
+    fenLane:{name:'Low Street',links:['fenLock','fenRafts'],desc:c=>c.done('aqueduct:home')?'The fourth house is back. Under its yellow windows two fresh ruts mark the bank all the way down to the water.':'There were four houses on this bank. The marks where the fourth was dragged down to the water are deep enough to catch the heel of your boot.'},
     fenLock:{name:'The Seven Handles',links:['fen'],desc:'Seven ash handles stick out of the pump house like the legs of a widow spider. Beyond the windows, embankments divide the fen into three great pans. A hoop of carved bone hangs above the levers.'},
     fenRafts:{name:'The Lashings',links:['fenLock'],desc:c=>c.f.lines?
       'A flotilla of kitchens, courts, hen houses and small disagreeable gardens rides the water at '+names[c.f.town]+'. Each house has its own little mast. In a good wind the town can tack.' :
@@ -202,6 +210,11 @@ export default {
     fenBelow:{name:'Kitchen of the Bell',links:[],desc:'Every stair in the belfry winds down to a stove. A great copper bell hangs mouth up over the flame. Someone has cut finger holes in the wall, from the inside.'}
   },
   items:{
+    fenSeed:{name:'Seed of the first house',desc:'Two green doors, still folded together. The very first house never put down roots.',slot:'charm',traits:{wild:2,vigor:5,spirit:1},tags:'seed reed plant',value:27},
+    fenFlag:{name:'Flowering post flag',desc:'Each of the little seed heads is a letter to a place where there are no houses yet.',slot:'charm',traits:{speech:2,heart:2,luck:1},tags:'seed flower reed',value:31},
+    fenKeel:{name:'Switch keel',desc:'A living length of reed. Carry it in the skiff on the Wet Stair to reverse both axes of motion.',slot:'offhand',traits:{sail:2,haul:1},tags:'reed wood tool',value:16},
+    fenAwl:{name:'Silver dibber',desc:'A tiny seed travels in the handle. It can wait for good conditions.',slot:'tool',traits:{wild:2,dig:2,craft:1},tags:'metal silver tool',value:24},
+    fenWick:{name:'Wick of the seven bells',desc:'The light floats a little way above the tip, ready to fly.',slot:'offhand',traits:{sight:3,spirit:2,warmth:2},tags:'wax light reed',value:28},
     fenRent:{name:'Notched rent strip',tags:'reed debt',value:3,desc:'A transferable charge against one of the houses in Low Street.'},
     fenLatch:{name:'Bronze latch',tags:'relic bronze key',slot:'charm',value:5,traits:{guile:1},desc:'A sign of possession. You only need to take the door off the hinges once.'},
     fenWax:{name:'Candle rush wax',tags:'wax reed plant waterproof',value:4,desc:'A cake of green wax. Floats alight. Useful at the Lashings and in the belfry at Well.'},
@@ -217,7 +230,8 @@ export default {
   }),
   scene(c) {
     const f=c.f
-    if(c.at==='fenLane')return dryScene(c)
+    if(c.at==='fenSlip')return slipScene(c)
+    if(c.at==='fenLane')return [dryScene(c),!f.slip&&'Valla Freight is looking for someone to run a travelling post office. Try the Fourth Slip. No entry in the bank book required.'].filter(Boolean).join('\n\n')
     if(c.at==='fen') return f.tribute?
       'From under the banks comes the measured clack of the water charter. The Lashings ride at '+names[f.town]+'.':
       'A string of lit candles comes drifting through the reeds. Each is folded about a scrap of paper. “Wanted. One pair of hands at the Seven Handles. Either sex. Any species. Must come together.”'
@@ -237,6 +251,7 @@ export default {
   },
   actions(c,add) {
     const f=c.f
+    slipActions(c,add)
     banks(c,add)
     washing(c,add)
     if(c.at==='fenLock' && !f.tribute) {
@@ -325,6 +340,7 @@ export default {
         if(c.done('fen:plate')) c.give('bread',n)
         if(f.watch)c.give('fenTow',n)
         dividend(c,n)
+        houseWork(f,n)
         if(f.tribute==='voices') c.give('fenPearl',n)
         else { if(f.tribute==='steps')c.give('fenTow',n);else c.give('fenWax',2*n); c.give('fish',n) }
         f.stock=0
@@ -418,11 +434,15 @@ export default {
   },
   journal(c) {
     const f=c.f
-    if(f.tribute) return 'The charter runs the pumps. Collect your daily share at the Lashings ('+f.stock+'/4).'
+    if(f.slip?.trip)return 'Post boats at the Fourth Slip.'+slipLead(c)
+    const lead=slipLead(c)
+    if(f.tribute) return 'The charter runs the pumps. Collect your daily share at the Lashings ('+f.stock+'/4).'+lead
     if(f.visited || f.runs) return (f.learned?'Punch a repeating strip at the Seven Handles.':'Ask Speaker Hobb at the Lashings about the bone hoop.')+
-      ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')
+      ' '+guide[f.stage]+(f.tower&&!f.choir?' Before sealing, fill Well with four salt and bring a boat and pearl.':'')+lead
+    if(lead)return lead.trim()
   },
   tests:[
+    ...postReplays,
     {name:'the other place at the table',steps:[start,'go:fenRafts','fen:hobb','go:fenLock',dry,'go:fenWell',play('down','cook','up'),'go:fenLock',play('spring','spring','strip'),cycle,'fen:voices','go:fenMouth',play('open','listen','listen','listen'),'go:fenLock','go:fenWell','fen:plate','rest','rest','rest','go:fenLock','go:fenRafts','fen:share'],check:c=>c.done('fen:plate')&&!c.done('fen:choir')&&c.has('bread',4)&&c.has('fenPearl',2)},
     {name:'An inch below the onions',steps:[start,'go:fenLane','fen:rates','go:fenRafts','fen:hobb','go:fenLock',play('strip'),cycle,play('tear','east','out','sea','strip'),cycle,'fen:steps','go:fenLane',play('skiff','skiff'),'rest','rest','rest','go:fenRafts','fen:share'],check:c=>c.done('fen:steps')&&c.f.banks.lots.every(p=>p.owner==='house'&&!p.bad)&&c.has('fish')&&c.has('fenTow')&&!c.has('fenWax')},
     {name:'one stroke three doors',steps:['path:past','path:pastsiege',start,'go:fenLane','fen:rates','go:fenLock','fen:spring','fen:out','go:fenLane',play('door0','claim','door1','claim','door2','claim'),'go:fenRafts','fen:demand'],check:c=>c.done('fen:rack')&&c.has('fenLatch',3)},

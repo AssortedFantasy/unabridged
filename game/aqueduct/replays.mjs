@@ -22,7 +22,16 @@ export const design=[skilled,...a(
 )]
 const masters=[design,...a('ring','ring','ring','ring','ring'),row,...a('bonds','visit1','catch','row','visit4','drum','row'),to,
   ...a('line0','kit','fitbed','back','ring'),sea,strokes('knock','nesennc'),chain,row,...a('visit5','steam','row'),to]
+const desk=(...ids)=>ids.map(k=>'fen:'+k)
+const post=(loads,path)=>desk('mailletters',...loads.split(' ').map(x=>'load'+x),'maildesk','castpost',...path.split(' ').map(x=>'post'+x))
+const highRoad=[firstTrip,to,'go:spire','go:free','go:quay','go:market','go:green','go:woods','go:fen','go:fenLock','go:fenLane','fen:slipway','go:fenSlip','fen:seedpost',
+  post('onion','ford fair pool home'),desk('mailgrow','reedlot1','reedplant','reeddesk'),
+  post('wage ferry','ford crane spit crane fair crane fair pool bell home'),
+  desk('mailgrow','reedlot2','reedplant','reeddesk','mailfleet','hitch2','maildesk'),
+  post('sky','sky rain school sea spit rain sky home'),'go:fenLane','fen:slipway']
 export default [
+  {name:'a living main from the fourth slip',steps:[highRoad,row,...a('root2'),to,...a('line4','parent','fromReed','back','ring')],check:c=>c.done('fen:airmail')&&c.f.reed.code==='LKOLOK'&&c.f.dry[4]===0},
+  {name:'switch keel',steps:[highRoad,...a('launchmother','oareast','oarveer','recall','through')],check:c=>c.at==='fenLane'&&c.has('fenKeel')},
   {name:'holiday',steps:[masters,row,...a('visit2','joint','row'),to,...a('line0','pipe','useshell','back','line5','pipe','useelm','back','line3','pipe','useelm','back','line4','pipe','useshell','kit','fitstill','back','line1','pipe','useelm','kit','fitbare','back','crew','post0to-1','post1to-1','back','charter','holiday')],check:c=>c.f.holiday&&c.f.union},
   {name:'printing presses',steps:[masters,...a('line0','pipe','useshell','kit','fitbare','back','line5','kit','fitwheel','back','crew','post1to1','back','charter','power')],check:c=>c.f.power},
   {name:'register',steps:[design,...a('charter','register')],check:c=>c.has('aqueductSlate')},

@@ -64,7 +64,7 @@ export function pull(s,key){
   const [jx,jy]=s.jets[at]||[0,0]
   const cap=s.k==='chain'&&s.index?1:2
   if(key==='brake')t.u=t.v=0
-  else if(key==='veer'){t.u=-s.u;t.v=-s.v}
+  else if(key==='veer'){t.u=-s.u||0;t.v=-s.v||0}
   else if(key==='haul'){
     const dest=mission.path[s.index]
     t.u=limit(dest.charCodeAt(0)-65-s.x,cap);t.v=limit(Number(dest[1])-1-s.y,cap)
@@ -188,7 +188,7 @@ export function sea(c,add){
       f.end=k;c.log(e.text);c.xp('heart',3);c.mark(k,e.label)
     })
   }
-  if(f.reached.knock&&c.state.flags.fen?.slipway)add('through','Step through to Low Street',{group:'On the stair',hint:'Use the door at the fourth slip.'},()=>{
+  if(f.reached.knock&&c.items.fenWax&&c.state.flags.fen?.slipway)add('through','Step through to Low Street',{group:'On the stair',hint:'Use the door at the fourth slip.'},()=>{
     c.move('fenLane');c.log('The last step is soft with mud. You leave prints all the way up Low Street.')
   })
 }

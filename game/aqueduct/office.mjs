@@ -71,7 +71,7 @@ export function office(c,add,ring){
   if(m==='main'){
     const d=project(f)
     add('ring','Ring the service bell · '+summary(d,n),{hours:2,disabled:total(p)>budget(f)?'Free '+(total(p)-budget(f))+' bonds before service.':'',
-      hint:'Run this forecast. '+(f.open?'Lake '+d.lake+'/3. ':'')+'Next bell: '+weather({...f,bell:f.bell+1}).name+'.'},()=>ring(c,d))
+      hint:'Run this forecast. '+(f.open?'Lake '+d.lake+'/3. ':'')+'Next bell: '+weather({...f,bell:!f.open&&f.wins===1&&d.served===4?0:f.bell+1}).name+'.'},()=>ring(c,d))
     page('crew','Post porters and reserve','Carry clear water or screen the sources.'+(f.open?' Raise or drain the lake.':''))
     page('plans','Keep or recall a drawing','Three free slots. Restore the opening layout here.')
     if(f.open)page('charter','Test a standing order','Try the current plan in all six weathers and bid for commissions.')
@@ -120,15 +120,15 @@ export function office(c,add,ring){
   }
   if(['parent','pipe','kit'].includes(m)){
     page('ward','Back to '+ward[i].name,'Keep this draft.','line')
-    const patch=(id,label,desc,diff)=>act(id,label,desc+' '+tryLine(f,i,diff),()=>{
+    const patch=(id,label,desc,diff,group)=>act(id,label,desc+' '+tryLine(f,i,diff),()=>{
       Object.assign(l,diff);f.mode='line';c.log(ward[i].name+' · '+label+'.')
-    })
+    },group)
     if(m==='parent'){
       const d=project(f)
-      for(const [k,t] of Object.entries(d.s))if(l.src!==k)patch('from'+k,k+' · H'+t.h+' · '+grades[t.q],'Main +3.',{src:k})
-      for(let j=0;j<n;j++)if(l.src!==j&&!loop(p,i,j))patch('via'+j,ward[j].name+' · '+(d.w[j].fault||'H'+d.w[j].h+' · '+grades[d.w[j].q]),'Branch +0.',{src:j})
+      for(const [k,t] of Object.entries(d.s))if(l.src!==k)patch('from'+k,k+' · H'+t.h+' · '+grades[t.q],'Main +3.',{src:k},'Source mains')
+      for(let j=0;j<n;j++)if(l.src!==j&&!loop(p,i,j))patch('via'+j,ward[j].name+' · '+(d.w[j].fault||'H'+d.w[j].h+' · '+grades[d.w[j].q]),'Branch +0.',{src:j},'Ward branches')
     }else if(m==='pipe'){
-      for(const [k,t] of Object.entries(pipe))if(k!==l.type&&(k!=='shell'||f.shell))patch('use'+k,t.name+' · '+t.b+' bonds','Loss '+t.loss+', capacity '+t.cap+', proof '+t.proof+'.',{type:k})
+      for(const [k,t] of Object.entries(pipe))if(k!==l.type&&(k!=='shell'||f.shell))patch('use'+k,t.name+' · '+t.b+' bonds','Loss '+t.loss+', capacity '+(t.cap+(k==='elm'&&f.project[2]==='joint'?1:0))+', proof '+(t.proof+(k==='elm'&&f.project[2]==='joint'?2:0))+'.',{type:k})
     }else{
       for(const [k,t] of Object.entries(kit))if(k!==l.kit&&(k!=='still'||f.still)&&(k!=='iris'||f.iris))patch('fit'+k,t.name+' · '+t.b+' bonds',t.text,{kit:k})
     }

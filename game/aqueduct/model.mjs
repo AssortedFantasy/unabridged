@@ -27,7 +27,6 @@ export const kit={
   still:{name:'Sun still',b:2,text:'Any water runs clear. Lose 2 head and limit the line to 4.'},
   iris:{name:'Iris',b:1,text:'Clamp pressure to the pipe’s proof, preserving more head for branches.'}
 }
-export const sourceNames=['Snow','Beck','Pickle']
 export const climate=[
   {name:'Market',text:'Usual draw. The snow line is high.'},
   {name:'Homecoming',text:'One more at Folds. The carts bring uncles and their instruments.',extra:{1:1}},
@@ -59,6 +58,12 @@ export function loop(p,i,k){
   }
   return false
 }
+// A cutting is copied on grafting. Replanting the nursery later leaves this
+// main intact. This is the only cross-module interpretation of a rib word.
+export function reedSource(code){
+  const n=x=>code.split(x).length-1
+  return {h:5+2*n('O')+n('K'),left:2+2*n('G')+n('B')+n('W'),q:Math.max(0,2-n('L')-n('W'))}
+}
 export function feeds(f){
   const w=weather(f), clear=f.plan.crew.slice(0,teams(f)).includes(-2)
   const src={
@@ -66,6 +71,7 @@ export function feeds(f){
     Beck:{h:w.beck||6,left:8,q:1},
     Pickle:{h:w.pickle||11,left:7,q:2}
   }
+  if(f.reed)src.Reed=reedSource(f.reed.code)
   if(f.end==='sky')src.Roof={h:10,left:4,q:0}
   if(!f.open)delete src.Pickle
   if(f.project[1]==='catch')src.Snow.left+=2
@@ -89,17 +95,18 @@ export function project(f){
     row.path=[...up.path||[],i]
     row.h=up.h-t.loss
     row.q=up.q
+    const proof=t.proof+(l.type==='elm'&&f.project[2]==='joint'?2:0)
     switch(l.kit){
       case 'bed':row.h--;row.q=Math.max(0,row.q-1);break
       case 'still':row.h-=2;row.q=0;row.cap=Math.min(row.cap,f.project[5]==='steam'?6:4);break
       case 'lift':row.h+=5;row.cap=Math.min(row.cap,3);break
       case 'wheel':row.h-=3;break
       case 'vent':row.h=Math.min(row.h,ward[i].h+1);break
-      case 'iris':row.h=Math.min(row.h,ward[i].h+t.proof);break
+      case 'iris':row.h=Math.min(row.h,ward[i].h+proof);break
     }
     row.p=row.h-ward[i].h
     if(row.p<0)row.fault='low by '+(-row.p)
-    else if(row.p>t.proof+(l.type==='elm'&&f.project[2]==='joint'?2:0)){row.fault='burst '+row.p+' > '+(t.proof+(l.type==='elm'&&f.project[2]==='joint'?2:0));row.burst=true}
+    else if(row.p>proof){row.fault='burst '+row.p+' > '+proof;row.burst=true}
     return row
   }
   for(let i=0;i<n;i++)trace(i)
