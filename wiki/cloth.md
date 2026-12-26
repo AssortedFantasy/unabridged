@@ -79,6 +79,16 @@ Open a roll in the Cutting Room or weave a length. Finish any chalk plan, then c
 
 All wings start with two line. Gain one each for hemp or silk warp, weaving quality two and fast dye. A hand-set draft achievement or sewing-room lease adds one line. Add one extra trick per cut wing using Waxed sewing thread, Woven tape, Bobbin lace, Lift tape or a Ball of plaited tow.
 
+### Air fair
+
+After the first flight, wear a hand-cut garment and choose **Plan an air fair**. Pick a starting counter and follow the packet routes through two to five different markets. Keep the exact numbered piece on for the landing. You keep the garment. Closed counters, marks a relative would recognise and the ordinary 24-hour showing limit still apply.
+
+Each market has four posts. Wind depends on its weather at takeoff. Hit the star on the fourth post to gain an acquaintance point and set a fashion at **that counter only**. The star’s height depends on local style. With a combined grade and local score of four, you can miss by one height. At seven, you can miss by two.
+
+Land in at most two moves per market for a 48-hour fashion, otherwise it lasts 24 hours. Kit can plot a flight catching the most stars from your current position using the moves of your actual wing. The book keeps your route when closed. You can take the same cut on tour again, or check how a different piece would do.
+
+Reach all five markets in one five-stop flight to add the reverse packet routes to the fair. Show successfully over twelve distinct roofs for a Suit of twelve markets.
+
 ## Connections
 
 - [The Fall of Gull Lane](loom.md) in Twelve Towers takes saved drafts as feed for a street engine. Even a copied tabby works. Its Reel of figured sky adds Turn a gust, and the Practice kite adds one line. Keep them in your pack. A pair of long wings from Kit can turn a fall sideways there.

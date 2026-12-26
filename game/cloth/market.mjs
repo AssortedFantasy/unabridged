@@ -82,6 +82,26 @@ function network(c,t) {
     if(Object.values(f.friends).filter(n=>n>=3).length>=4)c.mark('road','Earned the confidence of four cloth houses')
   }
 }
+// An aerial showing advertises only the rooftops actually visited. Share
+// the market's existing premium, cooldown, family restrictions and contacts.
+export function roofOffer(c,r,t) {
+  const [,style]=towns[t],w=weather(c,t),appeal=r.grade+points(c,r,t).length
+  const target=({coast:3,work:4,plain:4,travel:5,feast:5,hill:6,formal:6})[style]
+  const sky=w.storm?'~-+.':w.wet||w.snow?'-.+.':w.fog?'~...':w.heat?'++-.':
+    w.wind>=3?'.+-.':'.-+.'
+  const terms=quoted(c,r,t)
+  const stop=terms.stop||(terms.warning?'They recognise a replaced mark here.':'')||
+    ((c.f.fairday[t]||0)>c.hour?'Counter closed to shows for '+(c.f.fairday[t]-c.hour)+'h.':'')
+  return {target,sky,weather:w.kind,appeal,margin:appeal>=7?2:appeal>=4?1:0,stop}
+}
+export function roofFashion(c,r,t,fast) {
+  const f=c.f
+  if(roofOffer(c,r,t).stop)return false
+  f.current[t]={style:cuts(r.k),hue:pigment(r),motif:r.motif,until:c.hour+(fast?48:24),author:t}
+  f.fairday[t]=c.hour+24
+  network(c,t)
+  return true
+}
 function headline(c,r) {
   const f=c.f,t=c.at,[name,,,,,routes]=towns[t]
   const hours=48+Math.min(48,6*study(c))+Number(f.licence)*48

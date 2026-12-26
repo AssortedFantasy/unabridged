@@ -23,7 +23,7 @@ export const takeoff=(course,lines)=>({x:0,y:course.start??4,v:2,lines,rings:[],
 export const symbol=wind=>({'+':'↑','-':'↓','.':'·','~':'≈'})[wind]
 export function viewPost(course,x) {
   const gap=course.gaps[x],ring=course.rings[x]
-  return x+symbol(course.sky[x-1])+(gap?'['+gap.join('–')+']':'')+(ring?'★'+ring:'')
+  return x+symbol(course.sky[x-1])+(gap?'['+gap.join('–')+']':'')+(ring?'★'+ring+(course.margin?.[x]?'±'+course.margin[x]:''):'')
 }
 export function advance(p,c,move) {
   const [id,,dv,dy,cost]=move
@@ -38,8 +38,9 @@ export function advance(p,c,move) {
     y+=id==='flash'?0:lift(wind,y)*(id==='tack'?-1:1)
     if(y<1||y>8)return {block:'Height '+y+' at post '+x+' is outside 1–8.'}
     if(gap&&(y<gap[0]||y>gap[1]))return {block:'Post '+x+' needs '+gap.join('–')+', you reach '+y+'.'}
-    if(c.rings[x]===y)rings.push(x)
-    trace.push(x+' at '+y+(c.rings[x]===y?'★':''))
+    const caught=Math.abs(c.rings[x]-y)<=(c.margin?.[x]||0)
+    if(caught)rings.push(x)
+    trace.push(x+' at '+y+(caught?'★':''))
   }
   if(x===posts(c)&&v>c.speed)return {block:'Landing speed at most '+c.speed+'.'}
   const next={x,y,v,rings,lines:p.lines-cost,turns:p.turns+1}

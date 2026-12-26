@@ -18,6 +18,9 @@ const school=[yard,a('@clothLoom','@clothSchool')]
 const fly=(id,moves)=>['cloth:launch'+id,...[...moves].map(k=>'cloth:fly'+['coast','dive','climb','slip','brake','lift','race']['gdcsblr'.indexOf(k)])]
 const errands=[fly('green','ggg'),fly('sheep','dgg'),fly('oven','ggds')]
 const skytrail=[errands,fly('star','grcdsb'),fly('wire','cldrggcb')]
+const fair=[quick,sew('head','Cap'),a('wear:clothCap','@clothYard','@clothLoom','@clothSchool'),fly('green','ggg'),
+  a('airshow','model1','plotmarket','plotvine','plotfree','plotspire','plotcourt','tour','flyadvice')]
+const fairMoves=fly('green','dlcdlcgg').slice(1)
 const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothYard','@clothPens','shear','shear','@clothWool','away','raw','scourwool','scourwool','away','yarn'),
   ...Array(2).fill(a('spinwool','drawWarp','spinwool','drawFill')),
   a('@clothLoom','warp','warpclothWoolWarp','weft','weftclothWoolFill','weave','@clothYard','@clothCut'),
@@ -26,6 +29,10 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'One original on five rooftops',steps:[fair,fairMoves],
+   check:c=>c.done('cloth:returnwind')&&c.f.friends.court===1&&c.f.current.spire.until===c.hour+48&&c.f.bills.fans.length===5},
+ {name:'A missing model earns no orders',steps:[fair,'remove:clothCap',fairMoves],
+   check:c=>!c.f.current.spire&&!c.f.bills.fans.length&&!c.f.fly.air},
  {name:'All stars on the borrowed wing',steps:[school,skytrail,fly('stairs','glgrsc'),fly('spool','rlbsc'),fly('yellow','grsglsg')],
    check:c=>c.has('clothGlider')&&c.has('clothFeather')&&c.done('cloth:village')&&c.f.fly.rescued.length===5},
  {name:'Tow the village piecemeal',steps:[school,skytrail,fly('yellow','gdggggg'),fly('yellow','grsglsg')],
