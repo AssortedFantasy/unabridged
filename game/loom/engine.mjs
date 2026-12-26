@@ -25,7 +25,7 @@ const strip=i=>i?'Spare':'Main'
 const initial=()=>[0,0,0,0]
 export const stores=nums=>nums[0]+' flax · '+nums[1]+' salt · '+nums[2]+' wax · '+nums[3]+' copper'
 export const stock=(f,nums)=>{f.stock=merge(f.stock,nums).map(n=>Math.min(60,n))}
-export const plant=()=>({mill:{which:0,source:streets[0],reeds:[freshReed(),freshReed()],trip:0,inspect:0,menu:'',run:null,record:0},stock:initial()})
+export const plant=()=>({mill:{which:0,source:streets[0],reeds:[freshReed(),freshReed()],trip:0,inspect:0,menu:'',run:null,record:0},stock:initial(),plans:[null,null,null]})
 function mill(m){
   let land=['','','',''],totals=initial(),high=0,depth=0,fail=0,mass=0,carry=0,worked=0
   const falls=[],feed=m.source[1].split(' ')
@@ -59,7 +59,8 @@ export function engineScene(c){
     'Six falls, each of two rows. Weights left over stay for the next fall. A seventh place after settling stops the engine.\n'+r.falls.map((b,i)=>(i+1)+' '+strip(b.which)+' · '+show(b.rows)+' → '+b.mass+' cleared · height '+roof(b.land)).join('\n'),
     'Fall '+(m.inspect+1)+' · '+strip(step.which)+' outputs '+show(step.out)+'\n'+diagram(step.before,step.land)+'\n'+cascade(step.stages)+
       (m.reeds[m.which].trace?'\nTrial with '+strip(m.which)+' · '+read(m.reeds[m.which],step.rows,6):''),
-    summarize(r)+'\n'+(r.fail?'Jam on fall '+r.fail+'.':r.mass?'Ready for work.':'No useful output.')+' Best '+m.record+'.'
+    (r.fail?'Jam on fall '+r.fail+'. Later falls are projections only. No pay.'+(!m.record?' For a first shift try the roofers with no gates.':''):
+      summarize(r)+'\n'+(r.mass?'Ready for work.':'No useful output.'))+' Best '+m.record+'.'
   ].join('\n\n')
 }
 export function engineer(c,add) {
@@ -88,7 +89,22 @@ export function engineer(c,add) {
   }
   if(m.menu){
     add('menu','Return to the engine',zero,()=>{m.menu='';c.log('You close the inspection hatch.')})
-    if(m.menu==='trip')trips.forEach(([label],i)=>add('trip'+i,label,zero,()=>{
+    if(m.menu==='plans'){
+      f.plans.forEach((saved,i)=>{
+        add('file'+i,'Save machine '+(i+1),{...zero,hint:saved?'Replace '+saved.name+'.':'Store both reeds, the changeover and the rain, including imported drafts.',
+          input:{label:'Machine name',initial:saved?.name||m.source[0],limit:28}},name=>{
+          f.plans[i]={name:name||m.source[0],source:[...m.source],trip:m.trip,tapes:m.reeds.map(r=>[...r.tape])}
+          c.log('You trace both reeds and their settings onto one long strip and put it in pigeonhole '+(i+1)+'.')
+        })
+        if(saved)add('fetch'+i,'Fit '+(i+1)+' · '+saved.name,{...zero,
+          hint:saved.source[0]+' · '+trips[saved.trip][0]+' · '+saved.tapes.map(ink).join(' / ')},()=>{
+          m.source=[...saved.source];m.trip=saved.trip;m.which=0;m.inspect=0
+          m.reeds=saved.tapes.map(t=>({...freshReed(),tape:[...t]}));m.menu=''
+          c.log('You fit the machine from pigeonhole '+(i+1)+'.')
+        })
+      })
+    }
+    else if(m.menu==='trip')trips.forEach(([label],i)=>add('trip'+i,label,zero,()=>{
       m.trip=i;m.menu='';c.log('The dog on the second shaft now reads “'+label+'”.')
     }))
     else if(m.menu==='inspect')for(let i=0;i<6;i++)add('inspect'+i,'Inspect fall '+(i+1),zero,()=>{
@@ -113,7 +129,8 @@ export function engineer(c,add) {
     for(const [id,label,hint] of [
       ['feed','Change the rain','Three districts or your saved drafts at the Four-Bar Weaving Shed.'],
       ['trip','Set the changeover','Pick which falls use the spare reed. Tests the last fall before taking the next load.'],
-      ['inspect','Inspect another fall','Preview a different pair of rows.']
+      ['inspect','Inspect another fall','Preview a different pair of rows.'],
+      ['plans','Whole machines','Save or restore both reeds, the changeover and the incoming rain together.']
     ])add(id,label,{...zero,hint},()=>{m.menu=id;c.log(hint)})
     add('school','Read the engine book',zero,()=>c.log('After a clean start the six falls use the same rules as the underframe. The main reed handles all loads unless you set a changeover. Each number cleared goes into a separate store for local trade.\n\nTry the roofers with no gates. For a steady mill use the public scales on the mills.\n\nPrizes for a shift with a chain of five, a haul of 48, all six falls paying with piles no higher than three, or 30 from a weaver’s draft.'))
     if(f.best.all)add('fit','Fit the porters’ scales',{...zero,hint:'Replace the selected reed with the cut you proved at the Drop House.'},()=>{

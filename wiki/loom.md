@@ -33,6 +33,8 @@ For a gold pin and six more coins, clear enough weights during one attempt. Try 
 
 After catching the corner shop, step out on Gull Lane and enter the street engine. Choose a district under **Change the rain**. Each shift takes six falls of two rows apiece, starting empty. Weights carry over between falls. **Set the changeover** to use a second strip on even falls, after a match, after a miss or when the highest pile starts that fall above three. Inspect any fall for the incoming rows and result. The first fall always uses the main reed.
 
+For a first shift try the roofers without gates. **Whole machines** saves both reeds, the changeover and a copy of the rain together. You can keep three machines as well as the three individual strips. A saved rain stays the same even after you replace the original draft at the weaving shed.
+
 Run for eight hours and return for your pay. Clear 1s, 2s, 3s and 4s to get flax, salt, wax and copper respectively. Each bin holds 60. Florin sells supplies for these on the landing. The engine waits for you to collect before taking another order.
 
 Once the street has a timetable, two trades share the landing at a time. Use the waiting actions to commission a particular pair. Every partnership has its own prices, goods and story. You can post a different timetable without losing progress.

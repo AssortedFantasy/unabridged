@@ -13,6 +13,9 @@ const call=i=>[c=>Math.floor(c.time/4)===i?'loom:team':'loom:bell'+i,c=>c.f.pair
 const flight=(id,moves)=>['cloth:launch'+id,...[...moves].map(k=>'cloth:fly'+['coast','dive','climb','slip','brake','lift','race']['gdcsblr'.indexOf(k)])]
 const backToSchool=['loom:inside','loom:up','go:spire','go:free','go:vine','go:green','go:market','go:clothYard','go:clothLoom','go:clothSchool']
 export const tests=[
+  {name:'Keep the spare reed and its trigger in one pigeonhole',steps:[arrival,works,l('feed feed2'),cut('-CHDCHA'),'loom:swap',cut('+AHBB'),
+    l('trip trip1 plans file0 menu clear feed feed0 trip trip0 plans fetch0'),empty],
+    check:c=>c.f.mill.trip===1&&c.f.mill.record===48&&c.has('loomBobbin')},
   {name:'Two schools string a cable and fly the weights sideways',steps:[all,works,l('feed feed2'),empty,'go:loomSill',
     l('slate model post'),call(1),backToSchool,flight('green','ggg'),flight('gull','dsglsgb'),
     flight('oven','ggds'),flight('spool','rlbsc'),flight('star','grcdsb'),flight('wire','cldrggcb'),

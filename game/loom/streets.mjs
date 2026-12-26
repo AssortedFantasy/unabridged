@@ -141,7 +141,7 @@ export function frame(c,add){
     }
     return
   }
-  const {s,n,feed,result,bad}=project(p)
+  const {s,feed,result,bad}=project(p)
   add('drop','Let the weights fall',{disabled:bad?bad+' Change the cut or wind back.':'',hint:'The whole load settles before matching. Keep the cut for the next fall.'},()=>{
     snapshot(f)
     p.cuts.push([...p.reed.tape]);p.cols=result.land;p.combo=Math.max(p.combo,result.depth)
