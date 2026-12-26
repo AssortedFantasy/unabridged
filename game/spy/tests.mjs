@@ -1,5 +1,11 @@
 const turn=s=>s.split(' ').map(w=>w[0]==='@'?'go:'+w.slice(1):'spy:'+w)
 const start=turn('@green @market @quay @free @spire @spyWash bell')
+const press=[start,turn('@spyDesk @spyPress foldL2 model')]
+const ferries=turn('foldL1 under foldL2 under foldL1 foldR1')
+const ship=[press,ferries,turn('model foldL1 foldL2 under foldL1 under foldR1 model'),ferries]
+const mountain=[ship,turn('voyage loadShip0 loadShip1 sail1 loadShip2 sail2 cellar5 sail4'),
+ turn('voyage loadShip1 sail3 loadShip2 roof6 sail5 loadShip3 cellar2 sail1'),
+ turn('voyage loadShip0 sail5 sail4 loadShip3 hold4 roof5 cellar2 loadShip1 sail1 loadShip2 roof2')]
 const leak=[turn('@spire memory0 copy0 @spyWash @spyNarrow dory trace0 trace2'),c=>'spy:suspect'+c.f.plot.mole,'spy:amnesty']
 const dance=turn('ball fourth step0 study hear leave ball step2 study hear leave ball step0 step1 study hear leave ball key')
 const wire=turn('launch lane1 lane0 lane1 lane0 lane1')
@@ -15,6 +21,10 @@ const wagePage=[shop,'buy:rope',turn('@heistDen @heistRow'),'heist:bench0','heis
  turn('@heistDen @market @quay'),'heist:fast0',turn('@market @heistDen @heistRow'),'heist:stand','go:heistYard',
  'shift claim1 read strike claim0 payout claim2 payout claim3 payout close'.split(' ').map(k=>'heist:'+k)]
 export const tests=[
+ {name:'A mountain under silk',steps:[mountain,turn('landpark @spyDesk @spyWash mountain')],check:c=>c.at==='court'&&c.has('spyPip')&&c.has('spySilk')},
+ {name:'A service lift in the wrong neighbourhood',steps:[press,turn('under foldL1 foldL2 under foldL1 foldR1 bind divert1')],check:c=>c.f.alert===1&&c.f.rivals[0].to===4},
+ {name:'Railings at the Cradle',steps:[press,turn('foldL2 bind @spyDesk @spyWash @spire roof')],check:c=>c.at==='free'},
+ {name:'Telegraph from another cellar',steps:[press,ferries,turn('bind @spyDesk post4 pick0 doguard map post1 pick1 dotake map commit wait')],check:c=>c.f.people[1].stress===1&&c.f.board[1].pouch.length===2},
  {name:'The name on the wage page',steps:[wagePage,turn('@heistRow @heistDen @market @quay @free @spire @spyWash bell @spyKitchen stove guest1 sellGuest @spyWash @spire @free @quay @coast tally')],
    check:c=>c.f.route.sold[1]==='tally'&&!c.has('heistPage')&&c.f.sides[1].rep===0&&c.done('spy:taken1')},
  {name:'Open the cells after the vans come in',steps:[start,turn('@spire @free copy3 copy3 @spire @spyWash staff agent1 hard @spyDesk post3 pick1 dotake map post0 pick0 dorescue'),round],

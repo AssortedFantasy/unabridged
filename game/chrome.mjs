@@ -67,6 +67,6 @@ function journal(c){
 }
 export default {
  id:'chrome',title:'The Municipal Knee',guide:{at:'brass',text:'Ride the lift up a chrome shin. Two stunt thieves need someone who can still move for free.'},
- places,items,scene,actions,journal,tests,bonuses,
- init:()=>({join:false,head:0,tapes:[],cut:'',films:{},soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[],gifts:Array(6).fill(null),loops:[],loan:null,strip:[]})
+ places,items,scene,actions,journal,tests,bonuses,needs:['spy'],
+ init:()=>({join:false,head:0,tapes:[],cut:'',films:{},links:[],soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[],gifts:Array(6).fill(null),loops:[],loan:null,strip:[]})
 }

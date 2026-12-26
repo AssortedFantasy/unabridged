@@ -21,6 +21,7 @@ const codes={
   S:['Swing out',1,-1,0,true],
   E:['Long reach',2,0,0,true],
   W:['Slingshot',2,2,-1,true],
+  F:['Paper hinge',1,2,-1,true],
   '.':['Drift',1,0,-2,true],
 }
 const series=['spoons','southpaw','tomorrow']
@@ -108,7 +109,7 @@ export function downhill(c,add){
         add('rail'+i,j.name,{hours:0,hint:j.story},()=>{f.route=i;c.log(j.story)})
       })
     }else{
-      for(const [id,m] of Object.entries(f.films))add('play'+id,'Ride with '+jobs[id].title,{hint:m.tapes.map(t=>t||'.').join(' / ')+'. E leaps two, N takes rock, S takes air, W leaps across, a pause cools. All grab. Starts '+line[f.route].name+'.'},()=>{
+      for(const [id,m] of Object.entries(f.films))add('play'+id,'Ride with '+jobs[id].title,{hint:m.tapes.map(t=>t||'.').join(' / ')+'. E leaps two, N takes rock, S takes air, W leaps across, a pause cools.'+(id==='shadow'?' F switches sides and cools.':'')+' All grab. Starts '+line[f.route].name+'.'},()=>{
         start(c,f.route,id);f.route=null
       })
       add('other','Change train',{hours:0},()=>{f.route=null;c.log('You let the freight go by.')})

@@ -4,6 +4,8 @@ import {tools,fingers,study,influence} from '../heist/ledger.mjs'
 // Forecast and resolution share the patrol model. A concealed double is the
 // only thing omitted from the public forecast.
 import {powers,posts,agents,faces,desk,ok,perk,note,raise,strain,fits,cool,flare,tension,boardLine} from './world.mjs'
+import {mate,joins} from './fold.mjs'
+import {castDouble} from './seventh.mjs'
 
 const types={
   take:['Steal a file','Copy a secret belonging to the current holder. Leave it in the box. +1 noise.'],
@@ -36,6 +38,10 @@ function cover(f,i,real=false){
  const x=f.board[i], team=where(f,i)
  const patrol=f.rivals.flatMap((r,k)=>r.to===i&&!r.benched?[k]:[])
  let protection=Number(f.sides[2].rank&&x.owner===2)+Number(f.route.after==='open'&&team.length>0)
+ const other=mate(f.sheet?.cellar,i)
+ if(other>=0)for(const k of where(f,other)){
+   if(f.people[k].order.type==='guard')protection+=2+Number(perk(f,0))
+ }
  const support=f.support?.district===i?f.support.mode:''
  if(support==='escort')protection++
  let lures=Number(support==='stage')
@@ -52,7 +58,7 @@ function cover(f,i,real=false){
  }
  const base=Number(x.noise>=3)+Number(f.alert===9)
  const informers=support==='screen'?[]:team.filter(k=>f.people[k].owed>=0&&(real||f.people[k].exposed))
- return {live,fooled,team,protection,base,informers,support}
+ return {live,fooled,team,protection,base,informers,support,adjoining:other>=0?[f.board[other].owner]:[]}
 }
 // A second order of the same kind against the same hunter is anticipated.
 function evaluate(f,k,g){
@@ -61,17 +67,18 @@ function evaluate(f,k,g){
   const read=g.live.some(h=>f.rivals[h].last===t)
   const extra=Number(k===0&&t==='take'||k===5&&t==='rescue')
   let unguarded=g.base+g.live.length+Number(read)+g.informers.length-g.protection-extra
-  return {risk:Math.max(0,unguarded),read}
+  const doubled=f.crease.role===k&&unguarded>=2
+  return {risk:doubled?1:Math.max(0,unguarded),read,doubled}
 }
 function forecast(f,i){
  const g=cover(f,i)
  const list=g.team.map(k=>{
-   const {risk,read}=evaluate(f,k,g)
-   return agents[k].name+' '+(risk===0?'clear':risk===1?'seen':'arrest by '+powers[g.live[0]??f.board[i].owner].short)+(read?' (anticipated)':'')+target(f,i,g,f.people[k].order.type)
+   const {risk,read,doubled}=evaluate(f,k,g)
+   return agents[k].name+' '+(risk===0?'clear':doubled?'seen (double takes the arrest)':risk===1?'seen':'arrest by '+powers[g.live[0]??f.board[i].owner].short)+(read?' (anticipated)':'')+target(f,i,g,f.people[k].order.type)
  })
  return 'Protection '+g.protection+' · '+g.live.length+' patrols · '+g.base+' extra from noise or blockade. '+list.join(', ')+'.'
 }
-const prisons=(holder,g)=>[...new Set([holder,...g.live])]
+const prisons=(holder,g)=>[...new Set([holder,...g.live,...g.adjoining])]
 function target(f,i,g,type){
  if(type==='rescue')return ' · cells of '+prisons(f.board[i].owner,g).map(h=>powers[h].short).join(' and ')
  if(type==='tail'&&!g.live.length)return ' · no patrol to follow'
@@ -146,7 +153,7 @@ function resolve(c,i,g,lock,raids){
    a.stress=Math.min(3,a.stress+cost)
    if(risk===1){
      noise++
-     record('Seen. Extra strain and noise.')
+     record(g.results[k].doubled?'A double went into the van. Extra strain and noise.':'Seen. Extra strain and noise.')
    }
    if(t==='guard'){record('Escorted.');continue}
    if(t==='lure'){noise++;record('Drew attention.');continue}
@@ -243,6 +250,7 @@ export function tick(c,from,to){
  views.forEach((g,i)=>resolve(c,i,g,lock,raids))
  raids.forEach(raid=>breakout(c,raid))
  f.support=null
+ f.crease.role=-1
  f.round++
  f.due=0
  const used=[]
@@ -281,6 +289,8 @@ export function deskScene(c){
    if(f.sender>=0)show.push(agents[f.sender].name+' · '+stats(f,f.sender)+'. '+agents[f.sender].skill)
  }else show.push(list.join('\n'))
  show.push(routes.join('\n'))
+ if(f.sheet)show.push('Hob’s print · '+joins(f.sheet)+'. Cellars share escorts and open the adjoining owner’s cells.')
+ if(f.crease.role>=0)show.push('Standing in for '+agents[f.crease.role].name+' this watch.')
  if(f.support)show.push('Prepared · '+f.support.title+' at '+posts[f.support.district].name+'.')
  if(sending(f))show.push(plan(f).join('\n'))
  if(held(f).length)show.push(held(f).join(' · '))
@@ -289,6 +299,7 @@ export function deskScene(c){
 
 export function board(c,add){
  const f=c.f,i=f.map,k=f.sender
+ castDouble(c,add)
  const ops='Night map'
  if(f.report.length)add('report','Read the last watch',{hours:0,group:ops},()=>c.log(f.report.join('\n')))
  if(moving(f)){

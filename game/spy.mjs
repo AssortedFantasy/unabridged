@@ -9,11 +9,15 @@ import {offices,identity,field,reception} from './spy/social.mjs'
 import {deskScene,board,tick} from './spy/network.mjs'
 import {story,plotScene,plot,next} from './spy/plot.mjs'
 import {tests} from './spy/tests.mjs'
+import {crease,printshop,pressScene,shortcut} from './spy/pleats.mjs'
+// spy:crease opens a film at the Municipal Knee. spy:friday launches the
+// paper ship. spy:landpark/landkeep/landsell record the mountain's fate.
 
 export default {
  id:'spy',needs:['bar'],title:'A Common Air',
  guide:{at:'spire',text:'Run a spy ring from the baths under Twelve Towers. Three services are hunting for a boy who fell out of the sky.'},
  places:{
+   spyPress:{name:'Hob’s Folding Room',links:['spyDesk'],desc:'Somebody is ironing a model of Twelve Towers. A wisp of steam escapes with each stroke. Inside it are the sounds of a busy market.'},
    spyKitchen:{name:'Travellers’ Kitchen',links:[wash],desc:'A door below the landing lets you into a room full of cooking smells. There are two rows of hooks for coats. Some of the coats have been let out three or four times.'},
    spyWash:{name:'The Window Baths',links:['spire'],desc:'A row of great wooden vats at the foot of a tower. Although there is water everywhere nobody seems to be having a bath. A man holds a wet shirt up to a candle. Through it you can see a woman sitting down to eat.'},
    spyDesk:{name:'The Night Map',links:[wash],desc:'A relief map of six neighbourhoods, stretched across a drying frame. A boy on a high stool is flicking crumbs into the spaces between the houses.'},
@@ -22,12 +26,17 @@ export default {
    spyBall:{name:'The Long Thursday',links:[],desc:'Through each of twelve windows you see the back of the same fiddler. You can tell how far through the tune he is by the level of water at his feet.'}
  },
  items:{
+   spySkiff:{name:'Apple boat in a bottle',slot:'offhand',traits:{sail:2},tags:'glass toy',desc:'Look in through the neck and you can see a sailor asleep beneath an apple tree.'},
+   spyPip:{name:'Gannet’s apple pip',slot:'charm',traits:{wild:1,heart:1},tags:'seed memory',desc:'A ship’s carpenter cut your name into it.'},
+   spySilk:{name:'Mountain silk',slot:'back',traits:{haul:3,rain:2},tags:'silk cloth',desc:'A patch from the canopy that caught a falling mountain.'},
+   spyWing:{name:'Eagle on a thread',slot:'hand',traits:{sight:2,sail:2},tags:'feather tool',desc:'While equipped, gives two extra wind on a mail flight from Hob’s Folding Room.'},
    spyPorter:{name:'Travelling porter’s coat',slot:'body',traits:{haul:2,stealth:2,rain:1},tags:'cloth work',value:20,desc:'Room inside for a guest’s belongings as well as your own. The buttons fasten on either side.'},
    spyStove:{name:'Kitchen matchbox',slot:'charm',traits:{speech:1,heart:1},tags:'wood badge',value:14,desc:'A matchbox with a house number written on the lid. An introduction wherever the lamps are still lit.'},
    spyBlue:{slot:'body',traits:{speech:2,guile:1},tags:'cloth badge',value:22,name:'Blue coat of safe conduct',desc:'All three services have signed the lining. Runners collect intelligence for free at the Window Baths.'},
    spyCherry:{slot:'charm',traits:{focus:1,spirit:2},tags:'memory',value:14,name:'A ripe black cherry',desc:'An entire summer in a single stone. At the baths it can set one borrowed life to rights each watch.'}
  },
  init:()=>({
+   crease:crease(),sheet:null,
    active:false,field:true,route:passage(),support:null,page:'home',selected:-1,people:agents.map(agent),board:posts.map(district),sides:powers.map(office),
    rivals:powers.map((_,i)=>({to:i,benched:false,last:''})),round:0,foiled:0,success:0,alert:0,blockades:0,breakout:-1,failed:-1,
    due:0,map:-1,sender:-1,report:[],news:[],face:0,doubt:[0,0,0],verified:[false,false,false],nextPay:[0,0,0],graft:-1,lost:-1,
@@ -41,6 +50,7 @@ export default {
  defeat(c){c.f.plot.dance=null;c.f.sender=-1},
  scene(c){
    const f=c.f
+   if(c.at==='spyPress')return f.active?pressScene(c):'Ring for cold water at the Window Baths. The presser has locked the cupboard with the tiny people in it.'
    if(!f.active){
      if(c.at===wash)return 'A sign on the bell reads “Wanted, a neutral pair of hands. Cold water provided.”'
      return
@@ -64,6 +74,14 @@ export default {
      return
    }
    if(c.at===desk)return board(c,add)
+   if(c.at==='spyPress')return printshop(c,add)
+   shortcut(c,add)
+   if(f.crease.ending==='park'&&(c.at===wash||c.at==='court'&&f.field)){
+     const uphill=c.at===wash
+     add('mountain',uphill?'Climb to the Last Court':'Descend to the Window Baths',{group:'A Common Air',hours:0},()=>{
+       c.move(uphill?'court':wash);c.log('A little goat recognises you. It follows until you are safely over the crest.')
+     })
+   }
    if(c.at===ball||c.at===narrow)return plot(c,add)
    if(c.at===room)return identity(c,add)
    if(c.at===wash){
@@ -80,6 +98,7 @@ export default {
  journal(c){
    const f=c.f
    if(f.active&&tripJournal(c))return tripJournal(c)+(f.due?' Watch due in '+(f.due-c.hour)+'h.':'')
+   if(f.active&&f.crease.part&&!f.crease.ending)return 'Hob’s Folding Room beyond the Night Map. '+(f.crease.run?'The apple boat is mid-voyage.':f.crease.part<3?'Fold the districts to locate Gannet’s ship.':f.crease.ports.length<3?'Sail the model to bring the crew home.':'Choose a home for the mountain.')+(f.due?' Watch due in '+(f.due-c.hour)+'h.':' '+next(f))
    if(!f.active||f.plot.last&&!f.due)return
    return 'Window Baths at Twelve Towers. '+(f.due?'Watch due in '+(f.due-c.hour)+'h. ':'')+next(f)
  },

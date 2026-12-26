@@ -1,4 +1,4 @@
-import {crew,jobs} from './jobs.mjs'
+import {crew,jobs,frame,windows,stock} from './jobs.mjs'
 
 const actions = {N:'North',E:'East',S:'South',W:'West','.':'Stay'}
 const delta = {N:[0,-1],S:[0,1],W:[-1,0],E:[1,0],'.':[0,0]}
@@ -13,7 +13,8 @@ function snapshot(job,tapes,n){
   const hits=[], blocks=[], history=[]
   for(let beat=1;beat<=n;beat++){
     pos=pos.map((p,i)=>{
-      const next=point(p,tapes[i][beat-1] || '.')
+      const code=tapes[i][beat-1]||'.'
+      const next=code==='F'?job.jump?.[p]:point(p,code)
       const gate=job.gates.findIndex(([,g])=>g===next)
       if(next===p)return p
       if(!next || job.walls.includes(next) || (gate>=0 && !open[gate])){
@@ -37,7 +38,7 @@ function snapshot(job,tapes,n){
 const length=tapes=>Math.max(...tapes.map(t=>t.length))
 export function deck(c) {
   const {cut,tapes}=c.f
-  const j=jobs[cut], n=length(tapes)
+  const j=frame(jobs[cut],c.f.links), n=length(tapes)
   const result=snapshot(j,tapes,n)
   const cover = Number(Boolean(c.state.bag.maskHook || c.trait('stealth')>=3)) + Number(c.f.soap)
   const debt=Math.max(0,result.sightings-cover)
@@ -59,13 +60,15 @@ export function tapeScene(c) {
   const cue=rec<n?'Editing '+crew[f.head]+' after beat '+rec+' at '+snapshot(j,f.tapes,rec).pos[f.head]+'. Map shows the end of the film.':''
   const warnings=(d.blocks.length?'Stayed put — '+d.blocks.slice(0,4).join(', ')+'. ':'')+
     (j.scans?'Sightings '+d.sightings+(d.hits.length?' ('+d.hits.join(', ')+')':'')+' · cover '+d.cover+' · new claims '+d.debt+'.':'')
-  return [j.title+'. '+j.brief,report+'\n'+floor(j,d)+'\n'+track,
+  const bridge=j.jump?'F folds in one beat. Pairs · '+f.links.map(([a,b])=>a+' '+windows[a-1]+' ↔ '+b+' '+windows[b-1]).join(', ')+'.':''
+  return [j.title+'. '+j.brief,bridge,report+'\n'+floor(j,d)+'\n'+track,
     doors+'. Plates hold gates open for the next two beats.'+(j.scans?' Sweep from beat 1, repeating — '+scans(j)+'.':''),
     warnings,cue, 'Record one track at a time from beat 1. Tapes play together. Short tracks stand still at the end. Edit a track to type moves.'].filter(Boolean).join('\n\n')
 }
 function start(c,id){
   const f=c.f, j=jobs[id]
   f.cut=id; f.head=0; f.tapes=j.start.map(()=>'')
+  if(id==='shadow')f.links=stock.map(a=>a.slice())
   c.log(j.brief+'\n\nRamona clamps a chrome clothespin to the back of your neck. You can feel the next '+j.beats+' seconds arranged inside it like the teeth of a comb.')
 }
 function live(c,d){
@@ -74,6 +77,7 @@ function live(c,d){
   // Only a first live theft leaves a public claim. A later, cleaner take
   // can erase it. Never charge a player again for going back for a prize.
   f.films[id]={tapes:f.tapes.slice(),star:star||!!old?.star,debt:Math.min(old?.debt??debt,debt),best:Math.min(old?.best??n,n)}
+  if(id==='shadow')f.films[id].links=f.links.map(a=>a.slice())
   f.cut=''; f.soap=false
   if(!old){
     c.give('coin',id==='nerve'?12:5); c.xp('guile',2)
@@ -86,7 +90,7 @@ function live(c,d){
     if(id==='fare')c.give('chromeTeeth')
   }
   if(clean&&id==='nerve'){ c.give('chromeSoles'); c.log('Three pairs of feet left no trace. Ramona peels off her stunt soles for you.') }
-  if(Object.values(f.films).filter(x=>x.star&&!x.debt).length===Object.keys(jobs).length&&!c.done('chrome:cut')){
+  if(['fare','rain','dentist','nerve'].every(k=>f.films[k]?.star&&!f.films[k].debt)&&!c.done('chrome:cut')){
     c.mark('cut','Took every last frame from the Knee'); c.give('chromeEye')
     c.log('The last gun comes off the ceiling on a shower of green sparks. A thing like a pearl rolls out of its eye.')
   }
@@ -95,6 +99,7 @@ export function booth(c,add){
   const f=c.f, films=f.films
   if(!f.cut){
     for(const [id,j] of Object.entries(jobs)){
+      if(id==='shadow'&&!c.done('spy:crease'))continue
       if(id!=='fare'&&!films.fare)continue
       if(id==='nerve'&&!films.rain&&!films.dentist)continue
       const old=films[id]
@@ -102,6 +107,7 @@ export function booth(c,add){
         hint:old?'Best '+old.best+' beats · claims '+old.debt+(old.star?' · detour taken':' · missed '+j.prize)+'. Replaces the tape for riding. Keep prizes and best results.':j.brief},()=>{
         start(c,id)
         if(old)f.tapes=old.tapes.slice()
+        if(old?.links)f.links=old.links.map(a=>a.slice())
       })
     }
     return
@@ -113,7 +119,14 @@ export function booth(c,add){
     c.log(crew[i]+' · '+(newTape||'blank')+'\n'+r.history.map((s,index)=>(index+1)+' '+s).join(' · ')+(r.sightings?'   ! spotted':''))
   }
   const group=crew[i]+' · record beat '+(k+1)
-  if(k<j.beats)for(const [dir,label] of Object.entries(actions)){
+  if(j.jump){
+    const print=c.state.flags.spy?.sheet?.roof
+    const custom=JSON.stringify(f.links)!==JSON.stringify(stock)
+    if(custom||print?.length)add('insert','Use '+(custom?'Hob’s stock layout':'the public roof print'),{group:'Splicer',hours:0,hint:'Rehearse these tracks with different folding doors.'},()=>{
+      f.links=(custom?stock:print).map(a=>a.slice());c.log('The ends of the strip curl up and meet.')
+    })
+  }
+  if(k<j.beats)for(const [dir,label] of Object.entries(j.jump?{...actions,F:'Fold'}:actions)){
     const parts=f.tapes.slice(); parts[i]+=dir
     const next=snapshot(j,parts,k+1)
     add('step'+(dir==='.'?'wait':dir),label+' · '+next.pos[i],{group,hours:0,
@@ -122,9 +135,10 @@ export function booth(c,add){
   for(let a=0;a<f.tapes.length;a++)if(a!==i)add('track'+a,'Record '+crew[a],{group:'Splicer',hours:0,hint:'Continue after beat '+f.tapes[a].length+'.'},()=>{
     f.head=a;c.log('You settle into '+crew[a]+'’s bones. The other tracks still play.')
   })
-  add('edit','Edit '+crew[i]+'’s tape',{group:'Splicer',hours:0,input:{label:'N E S W and . to wait, up to '+j.beats+' beats',initial:t,limit:32},hint:'Replace this track from beat 1. Blank clears it.'},answer=>{
+  const alphabet=j.jump?'N E S W F':'N E S W'
+  add('edit','Edit '+crew[i]+'’s tape',{group:'Splicer',hours:0,input:{label:alphabet+' and . to wait, up to '+j.beats+' beats',initial:t,limit:32},hint:'Replace this track from beat 1. Blank clears it.'},answer=>{
     const s=answer.toUpperCase().replace(/\s/g,'')
-    if(/[^NESW.]/.test(s)||s.length>j.beats)return c.log('No change. Use N E S W and . for a pause. At most '+j.beats+' moves.')
+    if([...s].some(a=>!(alphabet+'.').includes(a))||s.length>j.beats)return c.log('No change. Use '+alphabet+' and . for a pause. At most '+j.beats+' moves.')
     change(s)
   })
   if(k)add('undo','Erase last beat',{group:'Splicer',hours:0},()=>change(t.slice(0,-1)))

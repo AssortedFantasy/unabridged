@@ -38,4 +38,26 @@ export const jobs = {
     gloss:'A dead man’s switch, so warm it jumps in your hand. “You’ll want that for the descent,” Ten says. You ask how far down. She takes a pack of cigarettes from her sleeve and counts them.',
     end:'In the jar marked ORIGINAL SPORTING GESTURES you find a town of six thousand people, asleep standing up. Ten taps the glass. They all tap back.\n\n“Dad?” she says.\n\nFor thirty years the Knee has charged rent for every voluntary movement. Here are the people who invented them. The whole town is already loaded on the downhill freight. Sid has two bikes and a flatbed. He wants you on the third bike.',
   },
+  shadow:{
+    title:'The unpaid understudy',beats:8,
+    brief:'A seventh member of the spy ring is still on the books. Every arrest, every execution, a substitute went in front of the camera. She lives in the inch of black film between two frames. Get your people onto the two white floors and pull. Fold between numbered drops to cross the black stripe.',
+    start:['A1','A3'],ends:['E1','E3'],walls:['C1','C2','C3'],
+    gates:[['B1','E3'],['D3','E1']],scans:[['A2','B1','B3','D1','E3'],['E1','D3','D2','B2','E1']],
+    star:'A2',prize:'the little black book',
+    gloss:'Six columns of identical signatures. In the seventh a life study in pencil of a mole coming out of the earth. You turn the pages quickly. The mole shakes his head and goes back inside.',
+    end:'The woman who falls out of the screen is round and rosy and wears a pair of thick spectacles. She doesn’t give a name. She says she hasn’t been able to get good soup since the last time the White Office hanged her.\n\nTake her to Hob’s Folding Room beyond the Night Map. She wants to meet the people she’s died for.',
+  },
+}
+// Site numbers follow the public order on the spy press. Contact 1–4
+// joins B1 to D3 while 2–3 joins B3 to D1 on Hob's stock print.
+export const windows=['B1','B3','D1','D3','A2','E2']
+export const stock=[[1,4],[2,3]]
+export function frame(job,links){
+ if(job!==jobs.shadow)return job
+ const jump={}
+ for(const [a,b] of links?.length?links:stock){
+   jump[windows[a-1]]=windows[b-1]
+   jump[windows[b-1]]=windows[a-1]
+ }
+ return {...job,jump}
 }

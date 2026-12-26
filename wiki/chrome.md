@@ -16,6 +16,8 @@ Each scanner cycles through its list, checking the first square after the first 
 
 In [Twelve Towers](mask.md), look for a Trumpet hook. The hook in your pack covers one sighting per take, as does Stealth 3. They don’t stack. Spend Black soap to cover another. A Backward watch buys one extra beat downhill. Button teeth let you travel directly between the Knee and Twelve Towers.
 
+In [A Common Air](spy.md), solve the first model in Hob’s Folding Room for another film after the station theft. Sid’s tapes also work as pilots for the model ship.
+
 ## Spoilers
 
 Film the station and either the factory or warehouse to unlock the exchange. These takes get every diversion with no claims. Separate tracks are listed in recording order.
@@ -28,6 +30,10 @@ Film the station and either the factory or warehouse to unlock the exchange. The
 | The tendon exchange | SSEEEE.. | .SEEEE.N | NNEESNEE |
 
 The factory diversion adds one heat capacity. The warehouse gives one full vent per ride. The exchange gives an extra beat. Get a clean exchange for Ramona’s stunt soles and all four clean diversions for the Ceiling gun pearl.
+
+### The unpaid understudy
+
+Use F to fold between listed pairs in one beat. Hob’s stock layout works with **S.SEF.E** for Sid and **NNEFFFE** for Ramona. Or print the roofs from folding three left stacks over a flat model, insert the public print and use **SNEFFFN** and **NNEFWSE**. Both recover the little black book. Return to Hob’s Folding Room with Rose. F switches sides, advances one and cools while grabbing on the freight.
 
 ### The Downhill Freight
 
