@@ -59,7 +59,25 @@ Watch for an optional finish worth 5 extra coin on time. You can meet it outdoor
 
 On the outdoor line, rain removes 2 soil per hour and snow 1, but both add 3 water. Fog adds 1 water. Dry air removes 1 water plus 1 in wind of force 2 or higher and 1 above 18°. Lash the wash against gales and shade it against scorching heat. Loads stay safe in the basket. Rack and line work continues while you're away until the job is clean and dry, ruined or left for 48 hours.
 
+### The Friendly Society for Rain
+
+Open the **umbrella room** off the Weather Yard for a four-meeting term. You have 20 coin of Society money. Each meeting lasts twelve hours, even while you're away. The next begins only on your order. You can sign up to three of the six chits. Readings fall six, nine and twelve hours after opening.
+
+Inspect a chit for a forecast. Lore 3 makes inspection instant. Lore 4, a linked post, the pressure needle or mastery gives you precise forecasts on the board. Within three hours everybody can see them. An instrument can still lie. Keep a record of scratched seals.
+
+| Contract | Cash now | At the reading |
+| --- | --- | --- |
+| Full | Entire fee | Pay the claim if the peril occurs. Gain a friend either way. |
+| Half | Half the fee rounded up | Pay half a loss rounded up. A family caught short needs relief to become a friend. |
+| Failure | Pay half the claim rounded up | Collect the full claim for a reported loss. An actual disaster without relief costs goodwill. |
+
+Reinsurance caps an individual payout at two. Relief uses bread. Each meeting includes two telegraph orders. Send weather for the reading using a pot or reserve money. These conditions apply to the whole district for four hours. A later spell can supersede yours. Advance five personal coin to get another order every meeting. Only those five coin can be lost from your purse.
+
+After four meetings you can take the surplus above sixteen. To give the Society to its members you need six friends and sixteen plus your advance in reserve. That returns the advance, awards a seal and lets you collect pots of local weather at the reporting stations of districts that backed you.
+
 ## Connections
+
+The [summer watch](summer.md) can send its bell pilots to run another telegraph order. A kiln winter from the firebird can be cracked into three weather pots in the umbrella room. Try calling snow before the next flight of sparks.
 
 Keeping your first district safe buys one extra hour at every flood deadline when you take the punt in [The Long Kennel](hunt.md).
 
@@ -68,6 +86,10 @@ In [The Weight of a Penny](kite.md), open-sky flight follows conditions on the B
 In [A Thousand Winters](wyrm.md), a dragon can project weather into four districts. Dragon breath and pressure pots can counter each other. When they start together, the pot takes precedence.
 
 ## Spoilers
+
+### The crooked seal
+
+Inspect the six chits while there is still time. The damaged one will always report a loss until resealed or the forger is caught. A false payout can also leave a trace. Two rubbings from different meetings tell you the binder and thumbprint. Only one person in the drawer matches both. A wrong accusation costs four reserve coin and a friend. Catching the culprit restores five coin, wins two friends and gives you the weather wire. If you leave the matter unresolved despite having evidence, reach under the last umbrella at the end of the term.
 
 ### Tools and the jet room
 

@@ -9,6 +9,7 @@ import {districts,nextEvent,note,localBrief,warn,protect,settle,day} from './wea
 import {jars,instrument,release,verify,progress,laboratory,steer,changes} from './weather/still.mjs'
 import {wash,washScene,washNote,tickLoad} from './weather/wash.mjs'
 import {tests} from './weather/replays.mjs'
+import {room,hall,goods,society,mutualScene,mutualNote,settleMutual,patron} from './weather/mutual.mjs'
 const items={
   weatherNeedle:['Pressure needle','Linked to three stations. Read changes in the air over a battlefield or a flight.','tool',{sight:2,focus:1},'metal glass instrument',18],
   weatherCape:['Nine-seam cape','One seam between every pair of reporting stations on the journey home.','back',{warmth:3,rain:3,sail:1},'cloth waterproof',30],
@@ -116,15 +117,16 @@ function forecastWait(c,add,z){
 }
 export default {
   id:'weather',title:'The Weather Yard',needs:['giant'],
-  guide:{at:'green',text:'Help Hett forecast storms, protect ten districts and put a change of weather in a jar.'},
-  places:Object.fromEntries(Object.entries(spaces).map(([id,[name,desc,links]])=>[id,{name,desc,links:links||[]} ])),
-  items:{...equipment,...jars},
+  guide:{at:'weatherYard',text:'Help Hett forecast storms, put weather in a jar, or underwrite the rain and rig a claim.'},
+  places:{...Object.fromEntries(Object.entries(spaces).map(([id,[name,desc,links]])=>[id,{name,desc,links:links||[]} ])),[room]:hall},
+  items:{...equipment,...jars,...goods},
   init:()=>({
     signed:0,pay:0,saves:0,field:'',plans:{},keepers:{},works:{},damage:{},stations:{},recent:[],kept:[],pick:{},harvest:{},
     seen:{},belts:{},shifts:[],draws:{},proofs:0,index:0,atlas:'orr'
   }),
   scene(c){
     const f=c.f,z=sites[c.at]
+    if(c.at===room)return mutualScene(c)
     if(c.at===main){
       if(f.map)return forecastScene(c)
       return [note(c,nextEvent(c)),f.signed?progress(f)+' Held '+f.saves+' crises.':'The little brass hammers begin to twitch before a storm.',f.reports?f.recent.join('\n'):''].filter(Boolean).join('\n\n')
@@ -138,10 +140,12 @@ export default {
     if(f.quiet)return
     return [f.signed?note(c,nextEvent(c)):'',f.pay?f.pay+' coin at the yard.':'',
       f.promise?'Glassworks expects '+f.promise.kind+' at '+zones[f.promise.z][1]+' on '+day(f.promise.hour)+'.':'',
-      washNote(c)].filter(Boolean).join('\n')||undefined
+      washNote(c),mutualNote(c)].filter(Boolean).join('\n')||undefined
   },
   actions(c,add){
     const f=c.f,z=sites[c.at]
+    if(c.at===room)return society(c,add)
+    if(z)patron(c,z,add)
     if(c.at===main)return yard(c,add)
     if(c.at==='weatherLab'){
       if(f.master)add('jet',f.steer?'Return to the still':'Enter the jet room',{hours:0,group:'Steering'},()=>{f.steer=!f.steer;c.log('Hot air runs up the stair.')})
@@ -164,6 +168,7 @@ export default {
     }
   },
   tick(c,from,to){
+    if(c.f.mutual)settleMutual(c,from,to)
     if(c.f.signed){
       const due=c.f.promise?.hour
       if(due<=to){

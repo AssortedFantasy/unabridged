@@ -6,7 +6,19 @@ const year=[start,w('@green @market @quay @coast @giantShale'),'giant:first','gi
 const lastPot=[start,w('@weatherLab buy @weatherYard @green watch draw labour labour @market'),
   'buy:iron','buy:ink','buy:oil',w('@green @weatherYard @weatherLab stillclear stillstorm @weatherYard @green watch jars delay pourclear jars pourstorm approach decide')]
 const glassworks=[start,w('@weatherLab buy @weatherYard @green watch draw labour labour @market'),'buy:rope',w('@green watch post pledge jars')]
+const joinbank=w('@green @weatherYard @weatherUnder joinbank')
+const investigate=[c=>'weather:bid'+c.f.mutual.rig,w('inspect reseal writefull savechit chits')]
+const pair=[investigate,c=>'weather:bid'+((c.f.mutual.rig+1)%6),w('writefull savechit chits closebank')]
 export const tests=[
+  {name:'Return the umbrella room to the districts',steps:[joinbank,pair,w('againbank'),pair,
+    w('showcase'),c=>'weather:accuse'+c.f.mutual.enemy,w('againbank'),pair.slice(1),w('againbank'),pair.slice(1),w('trust')],
+    check:c=>c.done('weather:common')&&c.done('weather:clearcase')&&c.has('weatherWire')&&c.has('weatherSeal')&&c.f.mutual.claims===0},
+  {name:'Under the umbrella',steps:[joinbank,investigate,w('closebank againbank closebank againbank closebank againbank closebank embezzle')],
+    check:c=>c.done('weather:grey')&&c.has('weatherBribe')},
+  {name:'Take the short side and call the peril',steps:[joinbank,w('bid0 writebet breakchit chits bellbank')],
+    check:c=>c.f.mutual.rows[0].claim&&c.f.mutual.friends===-1},
+  {name:'Old weather claims cannot eat the purse',steps:[joinbank,w('bid0 writefull hedge chits bid1 writefull chits bid2 writefull chits'),'rest','rest','rest',
+    Array(3).fill(w('againbank closebank')),w('privatise')],check:c=>c.done('weather:marble')&&c.count('coin')>=12},
   {name:'First roofs',steps:[start,'go:green','go:market','buy:rope','go:green',w('watch warn gang approach save1 decide @weatherYard cash')],check:c=>c.f.saves===1&&c.done('weather:rescuer')&&c.done('weather:watch')},
   {name:'A timer outlasts an immediate gale',steps:lastPot,check:c=>c.f.saves===1&&!c.f.damage.orr},
   {name:'Rain breaks the promise of fog',steps:[glassworks,w('pourrain approach decide')],check:c=>!c.f.proofs&&c.f.damage.orr===2&&c.f.recent[1].includes('promised fog')},
