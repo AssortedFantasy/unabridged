@@ -8,8 +8,9 @@ import {tob,tobInit,tobItems,tobText,tobLane,tobBonus} from './hearth/tob.mjs'
 import {cherry,cherryInit,cherryItems,cherryGrow,cherryText} from './hearth/cherry.mjs'
 import {midge,midgeInit,midgeItems,midgeText} from './hearth/midge.mjs'
 import {fair,fairInit,fairItems,fairText} from './hearth/fair.mjs'
+import {stair,stairInit,stairItems,stairText,canDescend} from './hearth/stair.mjs'
 const sections={h:[hallText,hall],n:[nanceText,nance],t:[tobText,tob],c:[cherryText,cherry],m:[midgeText,midge],f:[fairText,fair]}
-const pins=f=>f.max+ +(f.finishH==='learn')
+const pins=f=>f.max+ +(f.finishH==='learn')+(f.meet||f.backdoor==='room'?2:0)
 const title='The Crooked End'
 function day(c){
   const f=c.f,r={},lines=[],goods=[],talk=[]
@@ -45,6 +46,7 @@ function scene(c){
   const f=c.f,k=f.person,p=who[k]
   if(!f.name)return '“There’s a mark by your bed,” says Nance, handing you a plan. “It says YOU. I put it there last night. Nobody has been you in quite some time.”'
   switch(f.page){
+    case 'below':return stairText(c)
     case 'doors':return neighbourText(f)
     case 'rooms':return house(f)+'\n\n'+(f.pick?'Swap '+names[f.pick]+' with any room, including one with a pin. Pins travel with their room.':
       'Pick two rooms to swap. Only shared walls count. A bed beside its workshop earns goods. Rest plus work builds friendship. A bed beside yours always builds friendship. Pins (•) sit out a shift. Other rooms wrap around.')
@@ -71,12 +73,21 @@ function actions(c,add){
   const tab=(id,label,hint)=>add(id,label,{hours:0,hint},()=>{f.page=id;f.pick='';f.pair='';c.log(label+'.')})
   if(f.page)add('home','Back to the kitchen',{group:'House',hours:0},()=>{f.page='';c.log('A little chain of wet footprints from the sink to the door.')})
   switch(f.page){
+    case 'below':return stair(c,add)
     case 'doors':return neighbours(c,add)
     case 'rooms':
     case 'pin':{
       const pin=f.page==='pin'
       if(pin)tab('rooms','Swap rooms')
       else tab('pin','Anchor rooms',f.pins.length+'/'+pins(f)+' pins in use.')
+      if(pin&&c.state.bag.deedsSkid&&f.skidDay!==f.day){
+        for(const i of [0,2,3,1,4,5,7,8]){
+          const next=slip({...f,day:i})
+          add('skate'+i,'Skate '+next.text,{hours:0,group:'House skate · once per day',hint:chart(next.map,f.pins)},()=>{
+            f.map=next.map;f.skidDay=f.day;if(f.hall===1)f.walk='K';c.log('The castors lock as you reach the end of the run.')
+          })
+        }
+      }
       for(const [i,k] of [...f.map].entries()){
         const held=f.pins.includes(k),pick=f.pick,j=f.map.indexOf(pick)
         const label=pin?(held?'Free ':'Pin '):k===pick?'Cancel · ':''
@@ -122,14 +133,16 @@ function actions(c,add){
       tab('rooms','Arrange the rooms','Swap any two. Pin rooms against a shift.')
       tab('people','Household · '+f.inn.length+'/6','Invite residents and furnish bedrooms.')
       tab('doors','Neighbours · '+paired(f)+'/15'+(Object.values(f.pairs).includes('open')?' · new':''),'Give two people adjoining bedrooms for a day to unlock their story.')
+      if(canDescend(c))tab('below',f.stair?'The other stair · '+f.stops.length+'/6':'A knock under the wash house','Someone is trying to reach you through the floor.')
   }
 }
 import {tests} from './hearth/tests.mjs'
 export default {
   id:'hearth',title,guide:{at:'fell',text:'Keep house on a moving hill. Put two beds against the same wall and listen.'},
   places:{hearthEnd:{name:title,links:['fell'],desc:'Fifteen rooms in three straight rows. Across the pasture a woman is pushing at the end of her cottage with a long pole.'}},
-  items:{...hallItems,...nanceItems,...tobItems,...cherryItems,...midgeItems,...fairItems},bonuses:tobBonus,
-  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),...midgeInit(),...fairInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
+  needs:['deeds'],
+  items:{...hallItems,...nanceItems,...tobItems,...cherryItems,...midgeItems,...fairItems,...stairItems},bonuses:tobBonus,
+  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),...midgeInit(),...fairInit(),...stairInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
   scene,actions,journal(c){const f=c.f;if(f.name)return f.name+' on Houndfell · '+f.inn.length+' in residence. '+paired(f)+' shared walls. Next shift '+slip(f).text+'.'},
   tests
 }

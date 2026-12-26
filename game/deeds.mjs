@@ -68,6 +68,9 @@ function house(c,add) {
   link(c,add,'stay','Spend the night','stay','Prepare for the road in a spare bed.')
   link(c,add,'layout','Plan and furnish rooms','layout','Inspect a room, make repairs or build next to an existing room.')
   if(f.stories.length>=2)link(c,add,'wing','Move a whole room','wing','Put a vacant room on jacks or set one down here.','Estate')
+  if(c.done('hearth:avice')&&(c.state.flags.hearth?.backdoor==='street'||c.done('hearth:twice')))add('otherStair','Open Avice’s door',{group:'Estate',hint:'Walk the other stair to the Crooked End.'},()=>{
+    nav(f,'');c.move('hearthEnd');c.log('A woman in green opens the door just as you put a hand on the latch.')
+  })
   link(c,add,'roster','Meet tenants and applicants','roster','Let bedrooms and negotiate terms.')
   link(c,add,'use','Use the building','use','Make goods, teach, take in lodgers or feed neighbours.')
   link(c,add,'week','Weekly accounts','week','Review the forecast, add supplies and collect rent.')

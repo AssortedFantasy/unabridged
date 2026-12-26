@@ -25,6 +25,8 @@ Visit someone through Household to fit a bedside improvement. This lets them sle
 
 Completing [The King’s Survey](atlas.md) or having Wild 3 shortens Hall’s trip to Houndfell.
 
+At the County Land Office, [A Place of Your Own](deeds.md) runs the night lift. Completing one removal draws a visitor here. The House skate from the newlyweds can move an entire row or column once per household day under **Anchor rooms**. It respects pins. In return, Hall, Midge and Fair can all help you move furniture.
+
 ## Spoilers
 
 Give all six a day of both rest and work to earn two more pins.
@@ -72,3 +74,20 @@ Call Landlord and Feather. Rehousing the puppies gives a Tin nose for Sight 2, m
 At trust 1 take the invitation. Turn aside against a rush, drive against a grip or duck and go low against a plant. You can’t use the same move twice running. At +3 grip, throw when they aren’t ducking. Reach +4 ground for an immediate win. You can also run out seven exchanges and win on ground plus grip. A loss costs no health or coin.
 
 Win twice for a Champion’s apron and choose extra prize money or an extra hold at the start of each bout. With the extra hold, go low, take the sleeve and throw to win the Open belt from the Ear after beating the other five.
+
+### The other stair
+
+Arrange three pairs of neighbours, help two residents through their stories or finish one removal at the County Land Office. Open the wardrobe. You and Avice move at once, often in different directions. If one of you meets a wall, the other can keep going. Pin a room or place an occupied bedroom above a walker to let them wait. Bo’s porters can hold either walker for one knock per crossing.
+
+Without waiting, use these directions for your own steps in order.
+
+| Crossing | Knock |
+| --- | --- |
+| Wardrobe | EES |
+| Mill race | WSSEEENEN |
+| First frost | NWNNEENSE |
+| Education | NWWNWSWS |
+| Drift | NSWNWWNE |
+| Return | WNWNEEEESWSNWN |
+
+The second crossing opens **The third child** on the night lift and gives you an extra lane for future removal jobs. Finish all six. Giving Avice one room earns the Long candle and two more pins. Giving her the street earns a Door in the pocket and a shortcut both ways between managed properties and the Crooked End. Complete **The third child** and introduce the two Avices at the stair to keep both benefits.

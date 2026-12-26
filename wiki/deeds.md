@@ -105,6 +105,8 @@ For a clean first run with the newlyweds, stand the Giant upright in A, then loa
 
 Settle the number five case, finish three removals or find the house below the Crooked End to open The third child. Paying compensation in the original case also supplies a wider axle. Rebuilding provides a roof crane. In The third child load Sill at A, Running gear turned once at C, Cupboard at C, Dry sheets at A and Pallets at A. Unload in Candle Fen first. Both settlements remember the child. Giving her the whole van unlocks all three fittings.
 
+The street ending at the Crooked End opens Avice’s door at every managed yard. With both the removal and the stair done, meet the two Avices on the other stair to gain the street even if you chose the room.
+
 ### Early routes
 
 For a cheap home on the green, take a head lease. Work for the owner before each of two rent days. Each job covers the two coin owed. Deposit eight of the eleven coin remaining in your purse and buy the ground under Review your title.
