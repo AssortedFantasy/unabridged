@@ -21,7 +21,7 @@ const sideText=['shared','private']
 const beats=(n,unit='bell')=>n+' '+unit+(n===1?'':'s')
 const available=c=>keys.filter(k=>c.f.people[k].awake)
 const stage=c=>c.f.dot
-const pulse=c=>c.done('vow:duet') // Evelin's paired pulse lets either handle open at the same bell.
+const pulse=c=>Number(c.done('vow:duet'))+Number(c.done('vow:clockpair'))
 function clock(c,i,s){
  const d=stage(c)
  return opening(c.f.people[d.runner].trial.notes[i],s,i)
@@ -59,13 +59,14 @@ function walk(c,add){
    for(const s of ready){
      const id=2*i+s,now=clock(c,i,s)===hand(d)
      const onFloor=d.bundle.includes(2*i+1-s)
-     const together=d.echo&&(!now||onFloor)&&clock(c,i,1-s)===hand(d)
-     if(onFloor&&!together)continue
-     const force=!now&&!together&&d.pass
-     if(!now&&!force&&!together)continue
+     const linked=d.twin===id
+     const together=!linked&&d.echo&&((!now||onFloor)&&clock(c,i,1-s)===hand(d)||onFloor&&now)
+     if(onFloor&&!together&&!linked)continue
+     const force=!now&&!together&&!linked&&d.pass
+     if(!now&&!force&&!together&&!linked)continue
      add('pane'+s,(force?'Use the key for ':together?'Sound the second voice for ':'Open ')+label(id),{hours:0,hint:sideText[s]+' memory. '+(together?'Use your one duet.':force?'One shortcut per run.':'')},()=>{
        if(force)d.pass=false
-       if(together)d.echo=false
+       if(together){d.echo--;if(!onFloor)d.twin=2*i+1-s}
        d.bundle.push(id)
        c.log('Dot at the window. “'+passages[i][1+s][1]+'”')
      })
@@ -106,7 +107,7 @@ function begin(c,k){
  d.limit=15-Math.min(3,bills)+(k==='c'?3:0)+(c.trait('speed')>=2?1:0)+(d.bake?2:0)
  d.stride=1+Number(!!r.travel)+Number(!!r.photo)
  d.pass=!!d.key||c.done('vow:open')
- d.turn=4;d.echo=pulse(c)
+ d.turn=4;d.echo=pulse(c);d.twin=-1
  d.bake=false;d.key=false
  c.log('Each floor is a Saturday. The first time '+nameOf(k)+' made room for the work of that year opens the shared window. Your own evenings open the other side. Watch the numbers. Only one memory per floor per run.'+(d.echo?' Evelin’s duet can open both windows at one floor.':''))
 }

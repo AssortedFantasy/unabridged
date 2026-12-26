@@ -48,3 +48,5 @@ The usual allowance is 15 bells. Shortfalls in that life reduce it by up to thre
 Bring five memories including a shared one, a private one and one from the sixth floor. Four shared memories let you repair the lamp. Four private ones let you give the women separate keys. Either way you can still enter Dot in the race instead. Choose just one. You can keep running afterwards and collect all twelve for the Buckle of the seventh stair.
 
 In [The Black Bedroom](vow.md), giving each their freedom at the shore opens one window out of turn on every run. A Spare latch key does the same for one run.
+
+Waking from the Last Room lets that visitor help in Evelin's speaking room in Lorn. Finish any speaking room account to open both windows on one floor per run. Bring at least one memory home to introduce Cress to Evelin. Afterwards you can open the warm bath as a fourth ending for Dot if you haven't chosen one yet, or gain a second use of linked windows if you heard the private agreement.

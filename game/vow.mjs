@@ -9,8 +9,14 @@ import {calls,callers,others,visits} from './vow/guests.mjs'
 import {intro,morning,bedside,shelter,testify,word,name} from './vow/hours.mjs'
 import {lover,reply,affection,repeat} from './vow/letters.mjs'
 import {decide,watch,expiry,sign} from './vow/winter.mjs'
+import {school,lesson,nextLesson} from './vow/duets.mjs'
+import {consultationScene} from './vow/rounds.mjs'
+import {inheritance} from './vow/return.mjs'
+import {duets} from './vow/duets.test.mjs'
 
 const items={
+  vowCase:{name:'Two-string speaking box',slot:'tool',tags:'wood tool',traits:{voice:2,focus:1},desc:'The gold eye between two voices. Bring it to the fever watch after two follow-ups.'},
+  vowLetters:{name:'Letters in other hands',slot:'offhand',tags:'paper',traits:{speech:2,heart:1},desc:'Wear to pass on any of three vows at an old acquaintance’s door.'},
   vowBand:{name:'Black hair ring',desc:'Wear the ring to keep the word spoken at the wedding. A singer’s Witness ring serves too.',slot:'charm',tags:'jewel fiber'},
   vowLace:{name:'Scrap of wedding lace',desc:'Sew it into a collar for a day of speaking with another’s authority.',tags:'lace textile silk',value:4},
   vowLint:{name:'Rosemary lint',desc:'A dressing. Use in a private moment for health and Guard or take it to Luc.',tags:'medicine herb',value:3},
@@ -23,7 +29,7 @@ const items={
 }
 const init=()=>({
   menu:'',chapter:'',started:false,first:[false,false,false,false],visits:{},kept:{},returned:{},others:{},
-  swore:'',tie:null,voice:0,bound:0,word:null,want:null,nextMeeting:0,caller:'',heard:{},last:0,soft:false
+  swore:'',tie:null,voice:0,bound:0,word:null,want:null,nextMeeting:0,caller:'',heard:{},last:0,soft:false,clinic:null
 })
 const points=['inn','green','woods','market','ruin','vine','free','quay','coast','still']
 const highlight=c=>{
@@ -186,6 +192,8 @@ function options(c,add){
     })
     return
   }
+  if(school(c,add))return
+  inheritance(c,add)
   add('close','Put the book away',{group:privateGroup,hours:0},()=>{
     f.menu=''
     c.log('For the moment I have other business.')
@@ -214,13 +222,15 @@ function scene(c) {
   if(!accepted(c)||!c.f.menu||!country(c))return
   const f=c.f
   if(f.menu==='visitor')return lineAt(c)[1]+'\n\n'+description[skill(c)]
+  if(f.menu==='school')return lesson(c)
+  if(f.menu==='case')return consultationScene(c)
   if(f.caller)return 'I had put it off long enough.'
   return [where(c),awaiting(f)].filter(Boolean).join('\n\n')
 }
 function journal(c){
   if(!accepted(c)||!c.f.started)return
   const f=c.f
-  return [where(c),awaiting(f),callers(c)&&'Somebody has been asking for me. Check the private pages.'].filter(Boolean).join(' ')
+  return [where(c),awaiting(f),nextLesson(c),callers(c)&&'Somebody has been asking for me. Check the private pages.'].filter(Boolean).join(' ')
 }
 const go=(...sites)=>sites.map(s=>'go:'+s)
 const V=(...ids)=>ids.map(s=>'vow:'+s)
@@ -232,6 +242,7 @@ const dregs=[go('green','market'),V('open','glass'),go('green','inn'),V('open','
 const lodging=[go('green','woods'),V('open','walk'),go('green','vine'),V('open','rent')]
 const shore=go('green','market','quay','coast')
 const tests=[
+  ...duets,
   {name:'A household of three',steps:[past,begin(0),V('want2','letter','send'),'rest',V('third'),dregs,'wear:pathRing',V('watch','song'),shore,V('open','beach','endhousehold')],
     check:c=>c.done('vow:household')&&c.has('vowLeaf')},
   {name:'A witness sets them free',steps:[employed('oath'),begin(2),V('want2'),go('green','market','pass','ruin'),V('open','page'),go('court','free'),V('open','eve','copy'),go('court','ruin'),V('open','release'),go('pass','market'),V('open','glass'),go('green','inn'),V('open','attend','take','watch','name'),shore,V('open','beach','endopen')],
@@ -255,7 +266,7 @@ const tests=[
 ]
 export default {
   id:'vow',title:'The Black Bedroom',guide:{at:'inn',text:'A wedding singer, surgeon’s mate, keeper of open doors or witness can follow a private history of love and illness.'},
-  needs:['path','deep','key'],items,init,scene,journal,actions:options,bonuses:helped,tests,
+  needs:['path','deep','key','affairs'],items,init,scene,journal,actions:options,bonuses:helped,tests,
   // Defeat advances another eight hours after ordinary action reactions.
   // On resuming a calling, after() restores the paused time before expiry.
   tick(c){

@@ -39,6 +39,7 @@ function sick(c,treatment){
   c.xp('heart',3)
   c.mark('alive','Sat with Luc through the turn of the fever')
   const story={
+    case:'There were two voices in the room. We had only to discover which of us had been listening all those years. When the two strings stopped shivering Luc turned his head towards the washstand. “Evelin,” he said in a voice so like his own that I had to fetch her letter to be sure I had heard him rightly.',
     cut:'I got my hand down under the thing that was calling out inside him. The thread came away, black as a drowned hair, with a little star at the end. It lay in my palm cooling. I had no sensation whatever in the hand until noon, when he kissed it.',
     name:'I laid the three names against his ear. “You were asked to hold her,” I said to him. “Let her go now. She will hold herself.” He wept all the water there was in him and went to sleep like a man gone off in a chair after dinner.',
     rest:'With an indignation that made her lips white I put Sabine out of the room. I stopped the door against every voice he knew in the world. I lay there on the floor in a piece of borrowed blanket. After a great while I heard him begin to snore.',
@@ -67,6 +68,7 @@ export function watch(c,add) {
       c.log('The beauty of a man’s body wrapped up like a child. One foot stuck out. I begged Sabine to find me something for it. She brought a little cap embroidered all over with oak leaves.')
     })
     const offer=(id,label,hint,disabled='',cost={})=>add(id,label,{group:room,hours:2,hint,disabled,cost},()=>sick(c,id))
+    if(c.has('vowCase'))offer('case','Set Evelin’s box on the pillow','Separate the voices without giving strength. Keep the box.')
     if(c.job==='hand')offer('cut','Take out the black thread','Bring him through by hand. You will keep the star for your bag.')
     if(c.job==='oath'||f.release)offer('name','Speak the names in their order','A witness’s release. Give the two of them their separate lives.',f.testimony==='truth'?'':'You need the words of Evelin’s release.')
     if(c.job==='house'||f.sanctuary)offer('rest','Put everyone out and bar the door','Break the fever by making him a stranger to the house.')

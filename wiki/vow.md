@@ -31,6 +31,16 @@ Use the keepsakes from the private book. A seal trains Heart for a singer, Wild 
 
 If the book disappears when you change careers, resume any Heart calling. The fever clock pauses while the story is unavailable. The wedding singer past always keeps it available. **Keep work out of the book** turns off the short recollections attached to ordinary day work.
 
+### The speaking room
+
+Look in the private book in Lorn after hearing Evelin's terms or finishing the marriage story. She has a box with two strings and a little gold eye. Two people can use it to disentangle their voices. During the last night and before settling the household you'll have to leave the box alone.
+
+Each person must finish all their phrases in order. Pick which voice goes next. Speaking costs a breath, listening restores one, up to two. Keep the pulse between 1 and 7. A unison spends a breath on each side and leaves the pulse unchanged. Use up to two unisons. Bringing the two ◆ phrases together reveals a private agreement.
+
+You can undo beats without limit. Once per sitting you can restore both breaths and set the pulse to 4. You also have one intervention from your current profession. If you've woken from a life in [Six Saturdays](affairs.md), ask a visitor to intervene too. Caz restores breath, Liv sets the pulse to 2 and Pip sets it to 6.
+
+Open the private book at the follow-up destination to see what happens next. Two finished follow-ups earn the Two-string speaking box, a tool with Voice 2 and Focus 1. Carrying it can change the last night of the fever.
+
 ## Spoilers
 
 ### The summer
@@ -59,3 +69,23 @@ Helping Luc give up the gold buys 20 hours. Lending strength gives 15, leaving h
 A mate can take out the thread. A keeper can bar the door. A witness can speak the names with the copied release. A singer can give the blessing wearing the Witness ring or at Heart 4. Anyone with at least 6 health can give strength. Alternatively wrap Luc for the journey and take him to Shingle Bay. Put off from the beach with 3 coin, a favour, a keeper’s help or sailing experience.
 
 If he lives, settle the household at Shingle Bay. Making peace and securing a room can let all three stay together. Telling the other spouse personally can let you go away with a lover. A copied release gives the option of separate lives. If Luc dies, go to Stillwater. What you promised and whom you loved still matter there.
+
+### Evelin's patients
+
+You can start before the fever after copying or destroying the first contract. During the watch at the inn, set the Two-string speaking box on Luc's pillow to save him and keep the box.
+
+These solutions include the private agreements. A speaks the top line, B the bottom, U both together and R is the rest.
+
+| Account | Order | Follow-up |
+| --- | --- | --- |
+| The eater | A A B A B U R B | Red Cantons |
+| A borrowed drowning | B U R A B U A B A | Stillwater |
+| Orders to a sentry | B A A B U R A A B B | Last Court |
+| The running wife | A A B B R U A B U | Lorn |
+| A third part | A U B A B A B A B R U | Shingle Bay |
+
+- At the orchard the fruit rights determine pay every three days. Giving the pickers the gate adds a spare key. They can hold the land too if you heard the private agreement.
+- Board the former boatman first and lower his boat to fit the man with a girl and the hound too. Cross between Stillwater and Orr Ferry once a day, in one hour with the boatman or three without.
+- Answer the sentries with the relief, the room where nobody sleeps and the replacement. Giving Fenne the key requires the private agreement or the witness's release. She can shelter people, which also lets you bar Luc's door. Take shifts every two days for 5 coin and a keepsake.
+- Bring at least one of Dot's memories home in Six Saturdays to meet Cress here. The follow-up offers another future for them at Cuplight or, with the private agreement, a second chance to link windows each run.
+- After the marriage story and two accounts in the box you can sit with Evelin. Take the letter on the beach. Your old ending changes the letter. Choose a vow you can pass on every two days from any place where you finished an encounter on the road. Hearing your private agreement or wearing Letters in other hands lets you pick any of the three each time.
