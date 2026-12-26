@@ -31,7 +31,14 @@ export const places = {
     links:['steppe',gate[0],gate[3]]
   },
   ...Object.fromEntries(gate.map((id,i)=>[id,{
-    name:town[i]+' of the Mare',links:[road(i+1)],desc:districts[i]
+    name:town[i]+' of the Mare',links:[road(i+1)],desc:c=>c.f.landed?[
+      'The huge ring swings free. No one has thought to take down the little fly tent.',
+      'On the lowest step someone has put a silver needle through a loop of hair.',
+      'The sky through a thousand empty windows. A loose chain goes on beating time.',
+      'White water under black hair. A scrap of silk caught on a peg is the last banner.',
+      'On the surface of the lake a copper hat fills slowly with rain.',
+      'The clapper hangs motionless. On the far side, far below, a lit street moves over the grass.'
+    ][i]:districts[i]
   }]))
 }
 export const envoy = ['Queen Siv','Admiral Petrel','The widower Dal']

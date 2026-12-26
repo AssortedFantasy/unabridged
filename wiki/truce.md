@@ -14,10 +14,38 @@ Help the queen at Bit, the admiral at Comb and the widower at Banner. Each succe
 
 With the [Diplomatic licence](study.md), peace with [the unpaid dead](host.md), speech 2 or guile 4, you can personally guarantee one delegation for a further point.
 
+Each completed embassy sends help to [Plover Basin](frontier.md). Look for the Walking Borough at I5 in the Sorrel Sea. Its travels can open another destination and add votes in a later conference.
+
 ## Spoilers
 
 For three signatures without a journey, leave all towns in place. Give all three passages and make Kite marshal.
 
+### The envoys
+
+- Bring Siv’s column from Bit to Bell. Have the soldiers walk with their own horses and carry their sabres to earn a hill pony. Building the bridge on their sabres instead earns a folding span.
+- At Comb, fly at heights 5, 6, 4, 4 and 5 by firing, venting, floating, venting and firing. Sign at Seat. Three crews suffice. All five give you the Topsail of the Kite.
+- Dance at Banner and dive at Shoe. Name Or with a dower of stone for Dal’s shoes. Alternatively hear all three and share the inheritance for three gems.
+
+### The rider
+
 After sealing, hold eight blows out of twelve. A company can march one town each beat or rest to reset. It needs a holding or free home town nearby, or access to its special interest. One forced march per beat ignores both restrictions. A broken line lets you try again or reopen the treaty.
 
+Each company starts at one strength. Add one for two or more holdings, one for the marshal and one for fighting at its special interest with access. A town contributes one until breached. Two breaches scatter the town. Before meeting the blows you can revise everything. A beacon, a courier and a reserve can each add one per beat. A beacon needs a charter and works once per town. Each embassy gives one courier. Train a reserve for one bread.
+
 Match six attacks exactly to call Ivet by name. Beat five by excess force to claim the reins. You may always release the mare. The choice and borders are permanent after victory.
+
+### The fourth signature
+
+Return to the White Picket. Settle three pairs of towns. A preferred site, a preferred companion and each warrant count one point. Two points win a vote. You need four votes including every free town. Each signatory can sponsor one holding, a free home town or a town granting passage. Ivet can sponsor anyone. A full destination lets you swap two towns.
+
+Opening the square of the Walking Borough makes Rye Gate available and everyone likes it. Rolling road gives both Rye settlers a carter, Hearthright packs their damaged houses and Open fair lets anyone count a friend at Rye. Making an unbroken crossing adds a carter you can assign independently. A carter adds one vote point without requiring a consulate.
+
+For six votes with the original map, send Bit and Shoe to the Lantern Sea, Comb and Seat to Ibis Gate, Banner and Bell to the Sorrel Sea. Give Ivet’s warrant to Seat and Bow’s to Bit.
+
+**Moving closes unfinished embassy missions.** You can pack a damaged town before you leave or rebuild at its destination by hand or with materials. Find each remount office in person. Hear any dissenting petition and open the doors of each town. A warrant adds an hour to opening. Once a post has been visited you can ride to it from the White Picket.
+
+### The first post
+
+Open all six towns, return to the White Picket and name the filly. Deliver each mother to her host. You can board several passengers and leave them aboard past intermediate stops. The first delivery fixes Ivet’s apprenticeship when you complete the route. A local visit counts. Aim for four rides for a gold whistle. You may restart at the White Picket or improve your record after completing the post. Ivet keeps her first trade.
+
+With the six-vote arrangement above, start in the Sorrel Sea. Walk with Red Hen to learn to carry four weight. Take Gray Geese to the Lantern Sea. Bring Noy and Gant to Ibis Gate. Take Pella and Ado, first to the Lantern Sea and then to the Sorrel Sea.
