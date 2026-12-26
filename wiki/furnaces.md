@@ -1,0 +1,44 @@
+# The baths of Little Rain
+
+From Kettle Country go to the baths of Little Rain. Take the left-hand towel to steer a walking public bath through the Burn. Everything you need for the first round is on board. You can leave at any time.
+
+## Play
+
+Each stroke takes the heat of your **current** square, then pays for the lever. The hint previews the result. The tank holds 3 water, the boiler 8 pressure. Open the chart for addresses and rifts. Columns run A–G west to east, rows 1–7 north to south.
+
+| Lever | Effect |
+| --- | --- |
+| F, B | Step forward or back for 3 pressure |
+| L, R | Turn a quarter circle in place for 1 |
+| J | Vault two squares for 6, ignoring the square between |
+| P | Pump at your feet for 3 |
+| H | Add 2 more pressure on top of the ground heat |
+| V | Shed up to 6 after taking heat |
+| I | Close the grate for a stroke with no change |
+
+Dust and addresses supply 2 heat, flues 4, pools and the cistern 1, gardens 0, glass 3. Pump at a pool or cistern to fill the tank. Elsewhere pump to spend 1 water on a delivery, cool a flue to a permanent pool or make a garden on dust or glass. Pump again to drain a garden for 1 water.
+
+Pay a first call for 4 coins. Stay at the address to meet the people. A full round of four different addresses earns 12 more coins and a lavender soap cake. The order is up to you.
+
+### Punch rolls
+
+Record hand strokes or punch letters. **F3P** means forward three times, then pump. Try the roll on paper first. A regulator inserts extra strokes to keep pressure in range. Unhook it for exact timing. A dry tank or bad landing stops both baths before either moves. A hand stroke overrides your own roll without advancing it. The other bath keeps reading.
+
+Choose how many hours to give the rolls. You spend the full time even if they finish early. Winding lets the rolls advance while you travel or rest, for up to 24 hours. Stop the clockwork before taking the levers. Otherwise the baths wait for your commands.
+
+### Trouble
+
+The fitting bench can tow a bath back to A4, facing east with fresh water and 5 pressure. Move the other bath out of the way first. Change fittings to carry extra water, take more pressure, spray away excess or cut movement costs. Overflow loses a stroke, pressure and water. Salvage puts you back on your feet.
+
+## Connections
+
+Bring Rime from the drowned cut at [Stoke](fire.md) to line a parcel chest. Beehive coke from [the Twelve Yards](exchange.md) fills the gauge instantly at the fitting bench. You can bake with travelling starter at any pool or the cistern.
+
+## Spoilers
+
+- Start with **F3P** from A4. Take the tongue of mother at Bread Street, back up three times, heap twice and raise the dough.
+- Use **F3PRF3RFP** from a fresh start with the regulator on. This serves Bread Street and Stick Orchard. Dig up the Tin Sister at the bench. Back Little Rain once onto D7. Switch to the Tin Sister and run **F3LFJ** to reach D1. Mount a single P there, switch back and pump by hand. Both bells ring together.
+- Ice House at F2 has a parcel for C7. End every stroke with at most 6 pressure to earn a shaving of summer. Let the ice melt for a husband cricket instead. A burst melts even a lined parcel.
+- Connect three gardens to Stick Orchard and a pool by edges to graft the drinking root. Gardens then refill the tank without draining. Try B7, C6 and D6. B7 touches the pool at A7.
+- Burst beside a rift to cast a permanent glass road over it, or sink the shell into dust to make a new pool.
+
