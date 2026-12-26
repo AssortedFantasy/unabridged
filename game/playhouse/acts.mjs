@@ -1,0 +1,47 @@
+export const acts=[
+  {title:'A bear in orders',start:'021',legs:['>','<','>'],len:3,aim:['h10','h01','r01'],need:1,
+    bill:'The Bishop of East Low comes aboard with his ward Fee and twelve trained salmon, one of them living. The other eleven attract a bear. By one of those mistakes incidental to a heavy swell, the wrong party is to conduct the wedding.',
+    line:'PEAL. Have you seen a bear about this size?  [He indicates the bear.]',
+    fall:'The bear blesses the congregation. Three strokes along the parting with the tongue. There are some converts immediately and a little queue of bald men in the aisle.',
+    topper:'Peal dips the salmon. “Do you, without the aid of other ingredients, take this water to be your lawful element?” With an effort of will beyond anything in theology, it swims.'},
+  {title:'One black pearl',start:'2010',legs:['>','<','><','<'],len:4,aim:['h23','h32','+m12','-m03'],need:2,
+    bill:'Disappointed in the size of her engagement ring, Fee sends it back for enlargement. Aunt, who has undertaken to blow up the King before the soup, has been having an object of similar description fitted with a fuse.',
+    line:'FEE. My intended said to get one I could see my face in.  AUNT. My dear, you will.',
+    fall:'Fee tosses the iron ball in both hands. She has always rather fancied herself in black. Aunt screws her eyeglass into the little gold hoop and reads four feet of love down to the hallmark.',
+    topper:'Under the bishop’s nose, without once brushing his sleeve, Aunt shows Fee how to strike a match on a bear.'},
+  {title:'The waiter who came to collect',start:'10222',legs:['<>','>','<','><<','>'],len:4,aim:['+h14','h40','b4','*m23','r11'],need:3,
+    bill:'A clause in the will disinherits any member of the family seen to handle money. By the time the bill comes round the entire wedding party is in debt to the bear. Dan the waiter hopes to take holy orders by stealth.',
+    line:'DAN. I shall pray for you.  PEAL. Put it on the bill.',
+    fall:'Alone at last with the evidence of his calling, Dan practises condemning a pair of shoes. When he has got the tone quite right the patent leather begins to smoke.',
+    topper:'In the bath the bear continues to add noughts to the bill in a perfect hand, while the ladies, meeting for at least the second time, resort to a little scream of surprise.'},
+  {title:'By precipitation royal',start:'021210',legs:['>','<','>>><','<><','><','<'],len:5,aim:['+g54','h35','h53','-m02','r50'],need:3,
+    bill:'The King of Rain receives a deputation in a towel. Aunt intends to rob him of his weather and leave a bomb behind. Fee has promised to give up smoking if she runs into Peal before the wedding.',
+    line:'KING. I beg you to believe me when I say that personally I am very much against rain.',
+    fall:'In the middle of the royal address there is a bang like a face going into a pie. The King is still standing. Ash comes down in flakes and melts on the upturned faces.',
+    topper:'The explosion has left the King in bed. There are six inches of ash on the eiderdown. Fee, who has at last finished her cigarette, taps the end out very carefully.'},
+  {title:'Negotiations with the fish',start:'22001',legs:['>','<','<>','>><','<<>'],len:5,live:true,aim:['*h41','h12','r11','b0','r00'],need:3,
+    bill:'The fish has agreed to resume breathing if Dan will let it lead and the bear will marry it. The furniture has heard the news and wishes to come to similar terms. From here on the things in the actors’ hands pick the doors.',
+    line:'DAN. I regret to inform Your Grace you are putting lemon on my solicitor.',
+    fall:'The bear is sitting up to the waist in the bath admiring the ring. “I have a tail too,” the bear says, very shy. The fish, through counsel, agrees to a spring wedding.',
+    topper:'Alone, Peal, for the first time since the seminary, is in bed on a Sunday.'},
+  {title:'The water is now upstairs',start:'001122',legs:['>','<>','><','<','>>><','<>>'],len:5,live:true,aim:['+h05','+h45','h25','h30','-g14','b2'],need:4,
+    bill:'While the band are drying out their reeds the bishop, waiter and bride each have a go at the weather. Aunt has decided instead to abolish the Church from within. The bear would very much like to avoid a crowd.',
+    line:'AUNT. Does this hat come in a lower denomination?',
+    fall:'Aunt announces her first reform. All baptisms to be performed with a little hot water out of a jug. “Some of us,” she says, emptying her boots, “have had enough.”',
+    topper:'The bear manages to avoid the crush. Fee has the rain all to herself. She turns her head back and tries to catch an entire river in her mouth.'},
+  {title:'A fatal lack of witnesses',start:'210021',legs:['><<','>','<','>>><','<<>','<>'],len:6,live:true,aim:['-m25','*m03','+g44','h42','r42','h10'],need:4,
+    bill:'The King appears to be the groom. The bride refuses to meet him. Two elderly people attempt a private understanding. Dan needs a crowd if he is to pinch the ring. Everybody is now on the ceiling.',
+    line:'KING. If anyone here knows of a reason why I should not be married, would he kindly swim forward?',
+    fall:'Peal and Aunt announce that they shall live in sin. The announcement is repeated right way up. Dan waits for the cheering to die down and proposes to the first living thing he sees.',
+    topper:'It’s the bar. The bear marries them on the spot. Dan makes his first and only pun. “I’ve been engaged here for years.”'},
+  {title:'Women and furniture first',start:'120201',legs:['>><','<','><','<>','<>>','<<>'],len:6,live:true,aim:['+g05','h21','h54','b5','r50','*h13'],need:4,
+    bill:'The hull cracks open like a nut. In order to qualify as a lifeboat the bishop must first carry a sufficient number of passengers. Fee saves the fish. Somebody has to settle the account.',
+    line:'BEAR. I am, of course, an exceptionally strong swimmer.  [A pause.]  But I have only two hands.',
+    fall:'The King, alone with the bill, reads all the way down to his own name. By then the others are little black strokes on the water. He draws a line under the lot, steps over it and sinks.',
+    topper:'For an encore, the bear juggles explosives. From the enormous bed, two miles under the sea, comes one faint clap.'}
+]
+
+
+
+// Benchmarks are also the carpenter’s crib sheet, revealed one beat at a time.
+export const crib=['110','0104','5433','04662','04141','33134','001240','061521']

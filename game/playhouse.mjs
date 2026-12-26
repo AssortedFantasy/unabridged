@@ -1,0 +1,131 @@
+// In the Yacht playhouse (playhouseShip off free). playhouse:farce and :roar
+// record a complete run and all extra gags respectively. playhouseBell adds voice
+// to stage and song. The Borrowed Ladder's stage:house gives the glue cue.
+import {cast,props,rooms,name,gait,run,play,clears,good,perfect,status} from './playhouse/blocking.mjs'
+import {acts,crib} from './playhouse/acts.mjs'
+import {business,wings} from './playhouse/business.mjs'
+
+const extras = ['Bolt Bed','Bolt Bath','Bolt Bar','Glue every prop','Roll the ship','Reverse all doors']
+const label = i=>i===0?'Let them go':i<=6?'Hold '+cast[i-1]:extras[i-7]
+const row = (s,i) => cast[i]+' ('+props[s.hand[i]]+')'
+const board = s=> rooms.map((r,n)=>r+' · '+s.room.flatMap((x,i)=>x===n?[row(s,i)]:[]).join(', ')).filter(x=>!x.endsWith('· ')).join(' / ')
+const list = (a,s,from,to)=>a.aim.slice(from,to).map((code,j)=>status(a,s,j+from)+' '+name(code)).join(' · ')
+function score(a,s){
+  return 'Must · '+list(a,s,0,a.need)+'\n\nExtra laugh · '+list(a,s,a.need)
+}
+function stage(c){
+  const f=c.f,a=acts[f.act],s=play(a,f.order)
+  const header=(f.act+1)+'. '+a.title+' · '+s.beat+'/'+a.len+' beats'
+  if(s.beat===a.len) return [header, board(s),score(a,s),clears(a,s)?perfect(a,s)?'All gags landed. Take the bow.':'Ready to bow, or rewind to try for the extra laugh.':'Missed the cue. Wind back as far as you like.'].join('\n\n')
+  const next=s.room.map((x,i)=>row(s,i)+' · '+rooms[x]+' → '+rooms[(x+3+gait(a,s,i))%3]).join(' / ')
+  return [header + (a.live?' · Props lead.':' · Actors lead.'),next,
+    'Hold one or let them all move. After each beat, people in the same room pass their props to the next person in the order above, last to first.',
+    score(a,s)].join('\n\n')
+}
+function bow(c,a,s){
+  const f=c.f,i=f.act, fresh=!f.done[i], top=perfect(a,s), premium=top&&!f.top[i]
+  c.log(a.fall+(top?' '+a.topper:''))
+  if(fresh){
+    f.done[i]=true;f.top[i]=false
+    c.xp(i%2?'heart':'guile',2)
+    c.give('coin',3)
+    c.log(wings[i])
+    if(i===3){
+      c.give('playhouseBell')
+      c.log('For half a show’s work, a little round bell with the clapper tied up in a silk handkerchief. Pull the corner out gently. People in the next street turn to listen.')
+    }
+    if(i===7) c.mark('farce','Sank the royal yacht in eight scenes')
+  }
+  if(premium){
+    f.top[i]=true
+    c.give('coin',4)
+    if(f.top.filter(Boolean).length===8){
+      c.mark('roar','Got eight laughs out of a drowning')
+      c.give('playhousePelt')
+      c.log('The bear gives you a coat made of the hair shed over eight very trying scenes. There is a little pocket in the cuff for the salmon.')
+    }
+  }
+  c.log('Curtain. '+(fresh||premium?'Your share comes to '+((fresh?3:0)+(premium?4:0))+' coin.':'The company are waving from the wings.'))
+  f.act=-1;f.order=[]
+}
+function rehearse(c,add){
+  const f=c.f,a=acts[f.act],s=play(a,f.order)
+  if(s.beat<a.len){
+    const cue=i=>{
+      const t=run(a,s,i)
+      const breaks=a.aim.filter((code,k)=>code[0]==='-'&&!good(a,t,k)&&good(a,s,k))
+      const hint=board(t)+(breaks.length?' · Breaks '+breaks.map(name).join(', '):'')+
+        (t.beat<a.len?'':perfect(a,t)?' · Extra laugh':clears(a,t)?' · Clear':' · Miss')
+      add('cue'+i,label(i),{hours:0,group:i>6?'One trick per scene':'Beat '+(s.beat+1),hint},()=>{
+        f.order.push(i)
+        c.log(business(s,t,i))
+      })
+    }
+    for(let i=0;i<=s.hand.length;i++) cue(i)
+    if(!s.used){
+      for(let r=0;r<3;r++)if(s.room.filter(x=>r===x).length>=2)cue(r+7)
+      if(c.done('stage:house')||f.done[2])cue(10)
+      if(c.rank('craft')>=4||f.done[3])cue(11)
+      if(c.rank('guile')>=5||f.top.filter(Boolean).length>=2)cue(12)
+    }
+  }else if(clears(a,s)) add('bow','Take the bow',{hours:1,hint:'Finish this scene. First clear pays 3 coin, first extra laugh adds 4.'},()=>bow(c,a,s))
+  const backstage=(id,title,hint,fn)=>add(id,title,{hours:0,group:'Prompt box',hint},fn)
+  if(s.beat) backstage('back','Wind back one beat','Includes any trick used on this beat.',()=>{f.order.pop();c.log('In a very high voice somebody says the last line backwards.')})
+  if(s.beat>1)backstage('again','Restart scene','All cues restored.',()=>{f.order=[];c.log(a.line)})
+  backstage('ask','Consult the carpenter','Show one more beat of a route to the extra laugh, from the start.',()=>{
+    const path=crib[f.act].split('').map(Number)
+    let k=0
+    while(k<s.beat&&path[k]===f.order[k])k++
+    c.log((k<s.beat?'“I’d go back '+(s.beat-k)+' beat(s).” ':'')+'From the start · '+path.slice(0,k+1).map(label).join(' → '))
+  })
+  backstage('bill','Read the playbill','See the premise, doors and tricks.',()=>{
+    c.log(a.bill+'\n\n'+a.line)
+    c.log('Bed → Bath → Bar → Bed. > goes forward, < goes back. '+a.legs.map((p,i)=>(a.live?props:cast)[i]+' '+p).join(' / ')+'. Repeat each pattern from beat one. All clocks advance even when held.\n\nBolt holds everyone in one room. Glue stops all handoffs. Roll sends everyone forward. Reverse flips every move. Count only after each beat.')
+  })
+  backstage('stop','Drop the curtain','End this attempt without pay.',()=>{f.act=-1;f.order=[];c.log('The ship is marched back into position on twenty pairs of feet.')})
+}
+function lobby(c,add){
+  const f=c.f
+  acts.forEach((a,i)=>{
+    if(i&&!f.done[i-1])return
+    const old=f.done[i],hint=a.bill+(f.top[i]?'':' '+(old?'Extra laugh still pays 4 coin.':'First clear pays 3 coin.'))
+    add('act'+i,(i+1)+'. '+a.title+(f.top[i]?' ★':old?' ✓':''),{hours:0,hint,group:old?'Reprise':'On with the show'},()=>{
+      f.act=i;f.order=[]
+      c.log(a.bill+'\n\n'+a.line)
+    })
+  })
+}
+const path=['go:green','go:vine','go:free','go:playhouseShip']
+const show = crib.map((steps,i)=>['playhouse:act'+i,...steps.split('').map(x=>'playhouse:cue'+x),'playhouse:bow'])
+export default {
+  id:'playhouse',title:'Women and Furniture First',
+  guide:{at:'free',text:'Catch the royal yacht at the Yacht playhouse. They need a stagehand with a feel for doors.'},
+  places:{playhouseShip:{name:'The Yacht playhouse',links:['free'],desc:'An entire ship has been hauled up the fourth stair of Lorn and fitted out as a theatre. A brass plate on the rail reads MAXIMUM PERSONS 6. Someone has added IN A SPEAKING CAPACITY.'}},
+  items:{
+    playhouseBell:{name:'Prompter’s bell',slot:'offhand',tags:'brass metal art voice',traits:{voice:1,speech:1},value:8,desc:'Ring once to come in over a laugh.'},
+    playhousePelt:{name:'Bear’s evening coat',slot:'body',tags:'fur garment',traits:{warmth:4,heart:2,guard:1},value:22,desc:'Pure bear, hand gathered and brushed the right way.'}
+  },
+  init:()=>({act:-1,order:[],done:[],top:[]}),
+  scene(c){
+    if(c.at!=='playhouseShip')return
+    const f=c.f
+    if(f.act>=0)return stage(c)
+    return (f.done[7]?'A small and ominous sound of dripping from the prompt box.':'“My name’s Nella. I built this thing.” The carpenter hands you six strings. “We’ll start you on three. Pull on one to hold a player back by the belt. Go wrong, turn the handle. The audience love to see a farce in reverse.”')+
+      ' Scenes '+f.done.length+'/8 · extra laughs '+f.top.filter(Boolean).length+'/8. The carpenter can show you a cue at any time. ★ means both the scene and the extra laugh are paid.'
+  },
+  actions(c,add){
+    if(c.at!=='playhouseShip')return
+    if(c.f.act>=0)rehearse(c,add)
+    else lobby(c,add)
+  },
+  journal(c){
+    const f=c.f
+    if(f.act>=0)return 'At the Yacht playhouse in Lorn · '+acts[f.act].title+', '+f.order.length+'/'+acts[f.act].len+' beats. Free rewind.'
+    if(f.done.length&&f.done.length<8)return 'Return to the Yacht playhouse in Lorn for '+acts[f.done.length].title+'.'
+  },
+  tests:[
+    {name:'all the laughs',steps:[path,show],check:c=>c.done('playhouse:roar')&&c.has('playhouseBell')&&c.done('playhouse:farce')},
+    {name:'misfire',steps:[path,'playhouse:act0','playhouse:cue0','playhouse:cue0','playhouse:ask','playhouse:back','playhouse:cue2','playhouse:cue1','playhouse:bow'],check:c=>c.f.done[0]&&!c.f.top[0]}
+  ]
+}
+
