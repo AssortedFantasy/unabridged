@@ -28,6 +28,10 @@ Each club gives its own prize for a first cup. The first win over a player earns
 
 Borrow tools at the bench for three free blanks. Making a pattern once gives unlimited copies. Bring ribbon malachite or kidney ore from [the Stone Register](stone.md) for Cat’s eye or Sinker. Tram silk from [the Ninth Daughter](silk.md) makes Swallow, blue organzine makes Blue John. Each replaces a material or a contest. You can earn every pattern locally.
 
+Pass your first shift under [the Wheel](arena.md) in the Sorrel Sea and set up the travelling fair in the Smoke Parlour. The pattern drum you mount there moves all six marbles between exchanges. Windows and fair marks stay put. Advance a notch to try a different starting point. Beat both crew to earn the Glass pulley for faster pulls back at the Wheel.
+
+After an official game, copy your house board onto the Wheel’s rail. Crossings and paste go with it. Change the pairs at the Grinding Room and copy again to move your steam posts.
+
 ## Spoilers
 
 ### The clock
@@ -53,4 +57,4 @@ Each of the first six hours gives a house. Get three to arrange the street and o
 - Ferry, Baths, Bakery gives two bread and six health once a day.
 - School, Stage, Mill earns the Pinhead strip for [the Wheel](arena.md).
 
-The last lamp brings Polly Eight to the table. After all four projects arrange Bakery, School, Mill, Stage, Ferry, Baths and strike the seventh day. You'll get the Pocket bed and Morning. Winning the cup for all three clubs also teaches Morning. Beat Old Sunday for Blue John.
+The last lamp brings Polly Eight to the table. After all four projects arrange Bakery, School, Mill, Stage, Ferry, Baths and strike the seventh day. You'll get the Pocket bed and Morning. Polly lends you a travelling fair drum if you haven't worked at the Wheel. Winning the cup for all three clubs also teaches Morning. Beat Old Sunday for Blue John.

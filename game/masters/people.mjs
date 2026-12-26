@@ -69,5 +69,19 @@ export const people=[
     meet:'She sets her boots on a shaving mirror and gives the signal with a handkerchief. Six porters below, in little peaked caps, start turning a brass wheel.',
     beaten:'Polly looks under the board. “Good game. In the morning you’ll have quite a lot of broken crockery to answer for.”',
     won:'For a moment you are standing on the inside of a struck bell. Then she shakes your hand, very carefully, with a pair of sugar tongs.'
+  },
+  {
+    name:'Vern',board:1,rack:['cat','fly','top'],save:.32,
+    style:'Enjoys an early reversal. Brings a pair of red gloves and no spare glass.',
+    meet:'Vern sets out his bulbs on a red glove. He holds the tips of two fingers against the underside of the table. On the first strike a little shiver of delight runs across his face.',
+    beaten:'He holds your wrists and works the signs with your fingers. “Good game,” says Illi, interpreting. “Best two out of three?”',
+    won:'Illi has to put the saucer down to applaud him with both hands in the air.'
+  },
+  {
+    name:'Dolly Rusk',board:2,rack:['coach','bird','dye'],look:true,
+    style:'Reads the next exchange even when the rail is moving.',
+    meet:'Dolly puts her foot up on an empty chair. A long piece of string connects her toe to the little wheel under the table. “Thought we might make it a bit more like work.”',
+    beaten:'“There’s a fortnight gone,” she says, and for a moment you think she’s talking about her wages. Then you see the small calendar turning under the board.',
+    won:'“Mind the string when you get up,” says Dolly. “Pull that knot the wrong way and we’ll have to start from last Thursday.”'
   }
 ].map((p,id)=>({...p,id,club:id<1||id>6?-1:Math.floor((id-1)/2)}))

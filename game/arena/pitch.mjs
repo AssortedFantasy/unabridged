@@ -46,7 +46,8 @@ export function pitchScene(c){
   if(panel==='retire')return 'Concede the fixture? The other side is awarded at least a 6–0 win. Results already recorded in the season stand.'
   const basic=title+' · '+half(g)+' · play '+(g.n+1)+'/'+total(g)+'\n'+
     'Chimney '+post(g.ring)+' → '+post(nextPost(g))+' · '+skies[g.sky][0]+' · '+laws[g.law][0]+
-    ' · '+(g.side?'Their':'Our')+' ball · '+progress(g)+' plays · heat '+g.heat+'/2'
+    ' · '+(g.side?'Their':'Our')+' ball · '+progress(g)+' plays · heat '+g.heat+'/2'+
+    (g.drum?'\nDrum, next four · '+Array.from({length:4},(_,i)=>g.drum[(g.n+i)%g.drum.length]).map(n=>n>0?'+'+n:String(n)).join(' '):'')
   if(panel==='manage')return basic+'\n\n'+field(g)+'\n\n'+laws[g.law][1]+' '+skies[g.sky][1]+
     ' Rival defence '+g.crowd[1]+'%, ours '+g.crowd[0]+'%. '+g.subs[0]+' substitutions left.'
   if(panel==='sub'||panel==='replace')return basic+'\n\n'+field(g)+'\n\n'+(panel==='sub'?'Choose who comes off.':'Replace '+full(g.teams[0][g.selected].id)+'. New runner takes the same post.')

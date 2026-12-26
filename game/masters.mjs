@@ -4,7 +4,7 @@
 import {boards} from './masters/ring.mjs'
 import {people} from './masters/people.mjs'
 import {matchScene,matchChoices,rules} from './masters/match.mjs'
-import {smokeActions,smokeScene,stairActions,stairScene,finish,cupText} from './masters/smoke.mjs'
+import {smokeActions,smokeScene,stairActions,stairScene,finish,cupText,fairScene} from './masters/smoke.mjs'
 import {benchActions,benchScene,copyBoard} from './masters/bench.mjs'
 import {tankActions,tankScene} from './masters/tank.mjs'
 import {tests} from './masters/replays.mjs'
@@ -20,6 +20,7 @@ export default {
     mastersTank:{name:'Under Sunday’s window',links:[],desc:'Half a mile of street beneath two feet of seawater. Small silver bubbles collect in the eaves.'}
   },
   items:{
+    mastersPulley:{name:'Glass pulley',tags:'glass tool',slot:'tool',traits:{haul:2,focus:2},desc:'A quarter turn of the rail at a touch. Take it under the Wheel.'},
     mastersSpoon:{name:'Soup medal',slot:'charm',tags:'metal award',traits:{heart:2,warmth:2},desc:'Two teaspoons flattened and soldered together by kitchen hands.'},
     mastersBoat:{name:'Bell’s good glove',slot:'hand',tags:'leather award',traits:{sail:2,guard:1},desc:'Shiny with use on the inside of the palm.'},
     mastersMoth:{name:'Choir hood',slot:'head',tags:'cloth award',traits:{sight:2,guile:1},desc:'Hundreds of little moths have left lights in the cloth.'},
@@ -31,13 +32,14 @@ export default {
   },
   init:()=>({
     games:0,match:null,reading:false,last:null,results:people.map(()=>[0,0]),club:-1,cup:null,titles:[0,0,0],abort:false,
+    procession:[],offset:0,fair:false,
     rack:['clay','clay','clay'],stock:['clay','wick'],work:'main',board:copyBoard(boards[0]),kit:false,blanks:0,
     cellar:false,puzzle:null,solved:[],clean:[],tried:{},street:[],streetOpen:false,pick:-1
   }),
   scene(c){
     const f=c.f,m=f.match
     if(c.at==='mastersTable'&&m)return f.reading?rules(m,people[m.enemy]):matchScene(m,people[m.enemy])
-    if(c.at==='mastersSmoke')return smokeScene(f)
+    if(c.at==='mastersSmoke')return f.fair?fairScene(c):smokeScene(f)
     if(c.at==='mastersClub')return stairScene(f)
     if(c.at==='mastersBench')return benchScene(f)
     if(c.at==='mastersTank')return tankScene(c)

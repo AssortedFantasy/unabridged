@@ -8,6 +8,7 @@ export const skies={
   sun:['Heat','Effort costs an extra breath.']
 }
 export const laws={
+  drum:['Pattern drum','The chimney follows the recorded route. Stops and skips repeat when the drum turns over.'],
   plain:['League','Two points a goal. Up to two more for new receivers and one for distance 3+.'],
   sparks:['Kindling','Each new receiver lights two heat. Lose the ball and your rival inherits the heat.'],
   long:['High Wire','Long shots are worth three extra instead of one.'],
@@ -25,7 +26,7 @@ export const defence=g=>g.teams[1-g.side]
 export const carrier=g=>own(g)[g.ball]
 export const runners=team=>team.slice(0,4)
 export const has=(x,trait)=>x.trait===trait
-export const nextPost=g=>wrap(g.ring+g.speed)
+export const nextPost=g=>wrap(g.ring+(g.drum?g.drum[g.n%g.drum.length]:g.speed))
 export const left=g=>4+g.extra-g.age
 export const total=g=>g.half*2
 export const remaining=g=>(g.n<g.half?g.half:total(g))-g.n
@@ -59,6 +60,7 @@ export function kick(c,f,ids,options={}){
     captain:ids.includes('us')&&f.role==='player',first:c.rand(2),read:0,chart:[],turns:[0,0],chances:[0,0],
     surge:[0,0],crowd:[0,0],plan:null,menu:'',selected:-1,focus:false,log:[],period:false}
   const friendly=law==='scrub'
+  if(options.drum){g.drum=options.drum.slice();g.speed=Math.sign(g.drum[0])||1}
   if(!friendly)g.crowd[away?1:0]=4
   if(ids[0]==='us'){
     g.surge[0]=1+Number(!!f.band)+Number(f.streak>1)
@@ -267,7 +269,8 @@ export function resolve(c,g,m,d){
   g.chart.push({s,id:x.id,from,ring:g.ring,p,m:m.kind,d:d.kind,r:result,
     forced,
     target:m.kind==='pass'?g.teams[s][m.i].id:'',pts:penalty?1:result==='goal'?points:0})
-  g.n++;g.ring=nextPost(g)
+  g.ring=nextPost(g);g.n++
+  if(g.drum)g.speed=Math.sign(g.drum[g.n%g.drum.length])||g.speed
   if((g.sky==='dust'&&g.n%4===0)||(g.law==='gale'&&g.n%3===0))g.speed*=-1
   if(g.n===g.half){
     g.period=true

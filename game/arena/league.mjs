@@ -3,6 +3,7 @@ import {kick,skies,laws,stars,box,merge,worth} from './field.mjs'
 import {fixture,autoShots,winner,prepare} from './tactics.mjs'
 import {fitRoad,tourResult} from './road.mjs'
 import {prelude,noiseResult,developments} from './pit.mjs'
+import {drumFinish} from './gantry.mjs'
 
 export const yard='arenaYard',pitch='arenaRing'
 export const medals={
@@ -238,5 +239,6 @@ export function finish(c){
   if(g.type==='league')leagueResult(c,g)
   if(g.type==='cup')cupResult(c,g)
   if(g.road)tourResult(c,g)
+  if(g.type==='drum'&&!g.forfeit)drumFinish(c,g,won)
 }
 

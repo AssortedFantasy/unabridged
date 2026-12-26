@@ -1,4 +1,4 @@
-import {shoot,name,mark,cost,stroke,rollValues,newTable,boards,windows,bulbs,layout,lights,count,legend} from './ring.mjs'
+import {shoot,name,mark,cost,stroke,rollValues,newTable,boards,windows,bulbs,layout,lights,count,legend,ring} from './ring.mjs'
 
 // The opponent leads all six exchanges. Model one reply only on hard tables.
 // Computing each lead once (on the last effect) keeps ordinary views cheap.
@@ -70,6 +70,7 @@ export function finishTurn(m,r,reply){
   if(Math.abs(r)<=2)m.soft++
   if(reply.crossed)m.tolls++
   m.chain=Math.max(m.chain,new Set(reply.hits).size)
+  if(m.drum&&m.turn<5)m.t.men=m.t.men.map(p=>ring(p+m.drum[m.turn]))
   m.turn++
 }
 export function matchScene(m,p){
@@ -78,11 +79,13 @@ export function matchScene(m,p){
   return [
     'You (amber) vs '+p.name+' (blue) · '+t.board.title+' · '+(m.turn+1)+'/6. '+m.lead,
     layout(t)+'. '+lights(t),
+    m.drum&&m.turn<5?'After this shot every ball moves '+shift(m.drum[m.turn])+'. Windows stay lit. Steps left · '+m.drum.slice(m.turn).map(shift).join(' ')+'.':'',
     'Windows '+windows(t.w)+' · bank '+m.bank.join('–')+' · thread '+m.thread.join('–')+'. Fairs '+t.board.fair.map((x,i)=>String(x)+(i%2?i===5?'':' / ':', ')).join('')+'.',
     'Flick '+mark(m.selected)+' at '+t.men[m.selected]+' · '+bulbs[t.types[m.selected]][1]+' '+(now!==m.selected?'Swap on release. ':'')+'Order '+order+'. '+t.board.rule,
     'After '+(m.turn%2?'this shot':'your next two shots')+' bank 2 per light at '+fair(m).join(' and ')+'. Each window you hold at the end scores 1. '+(m.turn===0?'Hit a ball to pass it your remaining steps. + goes upwards, 12 to 1.':'')
-  ].join('\n\n')
+  ].filter(Boolean).join('\n\n')
 }
+export const shift=n=>n?stroke(n):'0'
 export function matchChoices(c,add,m,p,finish){
   const f=c.f
   if(f.reading){

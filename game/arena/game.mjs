@@ -7,8 +7,10 @@ import {terraceActions,terraceScene,fans} from './terraces.mjs'
 import {gymActions,gymScene,academy} from './gym.mjs'
 import {grounds,roadActions,roadScene,tourDoor} from './road.mjs'
 import {pit,pitScene,songs,walkIn,sign,looseWhistle,clinic,shadow} from './pit.mjs'
+import {liftState,liftActions,liftScene} from './gantry.mjs'
 
 export const init=()=>({
+  lift:liftState(),
   ...academy(),
   ...pit(),
   joined:false,title:'Sootwings',role:'coach',profile:[4,4,4,3],screen:'home',page:0,pick:'',target:'',rival:'',
@@ -69,6 +71,7 @@ function chamber(c){
 }
 export function scene(c){
   const f=c.f
+  if(c.at==='arenaLift')return liftScene(c)
   if(c.at===pitch&&f.match)return pitchScene(c)
   if(c.at===grounds)return roadScene(c)
   if(c.at!==yard)return
@@ -140,6 +143,7 @@ function lobby(c,add){
 }
 export function actions(c,add){
   const f=c.f
+  if(c.at==='arenaLift')return liftActions(c,add,startGame)
   if(c.at===pitch){
     if(f.match)pitchActions(c,add,finish)
     else add('out','Leave the ring',{hours:0},()=>{c.move(yard);c.log('The last of the steam clears.')})
@@ -160,6 +164,7 @@ export function actions(c,add){
 }
 export function journal(c){
   const f=c.f
+  if(f.lift.haul)return 'Under the Wheel · return to the winch on the Sorrel Sea. Play '+(f.lift.haul.g.n+1)+' of '+total(f.lift.haul.g)+'.'
   if(!f.joined)return
   if(f.match)return boardTitle(f.match,f)+' · '+f.match.n+'/'+total(f.match)+' plays. '+(c.at!==pitch?'Resume at the Wheel beyond the Sorrel Sea.':'')
   const k=f.target

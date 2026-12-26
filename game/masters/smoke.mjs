@@ -1,8 +1,25 @@
 import {people,clubs} from './people.mjs'
 import {boards,name,rack,bulbs} from './ring.mjs'
-import {seat,beginTurn} from './match.mjs'
+import {seat,beginTurn,shift} from './match.mjs'
 
 const prize=['mastersSpoon','mastersBoat','mastersMoth']
+// No type imports across games. A saved route takes priority over the
+// latest shift when mounted. Reversals and short loops are copied too.
+function wheel(c){
+  const l=c.state.flags.arena?.lift
+  const d=l?.[l.source]||l?.record
+  if(!c.done('arena:driver')||!d?.steps?.length)return null
+  let steps=d.steps.slice()
+  if(l.face===1)steps=steps.reverse().map(n=>-n)
+  if(l.face===2)steps=steps.map(n=>-n)
+  if(l.face===3)steps=steps.slice(-4)
+  return {title:d.title,steps}
+}
+function fairDrum(c){
+  const drum=wheel(c)
+  const steps=drum?.steps||[1,2,-1,-2,3]
+  return Array.from({length:5},(_,i)=>steps[(i+c.f.offset)%steps.length])
+}
 export const rank=(f,i)=>f.results[i][0]?'beaten':f.results[i][1]?'met':'new'
 const cupPoints=cup=>cup.results.reduce((x,y)=>x+y,0)
 export function cupText(f){
@@ -17,6 +34,7 @@ export function challenge(c,id,cup=false,custom=null){
   const team=cup?f.cup.club:-1
   const m=seat(p,f.rack,custom||boards[p.board],team===0?7:5)
   m.cup=cup;m.home=c.at;m.friendly=!!custom
+  if(id>8&&!custom)m.drum=fairDrum(c)
   f.abort=false
   if(team===1)m.swaps++
   if(team===2)for(const j of m.t.men.slice(0,3))m.t.w[j]=1
@@ -91,6 +109,15 @@ export function finish(c,m,p,score){
         c.log('Sunday drops a Blue John into your pocket. “There. Never could get the colour to come out of anything.”')
       }
       if(p.id===8)c.mark('polly','Beat Polly Eight at her own game')
+      if(m.drum&&!f.procession.includes(p.id)){
+        f.procession.push(p.id)
+        c.log('You can invite '+p.name+' to play on a house board now.')
+        if(f.procession.length===2){
+          c.mark('rail','Beat both hands of the travelling fair')
+          c.give('mastersPulley')
+          c.log('Dolly slips the pulley off the underside of the table. “Take it to the Wheel,” she says. “We’ll fit the whole rail with these.”')
+        }
+      }
     }else c.xp('heart',1)
     const feats=[m.soft===6,m.chain>=2,m.shut>0]
     feats.forEach((yes,i)=>{
@@ -124,10 +151,24 @@ export function smokeScene(f){
 }
 export function smokeActions(c,add){
   const f=c.f
+  if(f.fair){
+    const drum=wheel(c)
+    if(!f.match){
+      for(const i of [9,10])add('wagon'+i,'Face '+people[i].name+(f.procession.includes(i)?' · beaten':''),{hint:tableDesc(people[i])},()=>challenge(c,i))
+      add('turn','Advance the drum one notch',{hours:0,hint:'Start a different section. The mounted drum in the Wheel stays as it was.'},()=>{
+        f.offset=(f.offset+1)%(drum?.steps.length||5);c.log('A square hole snaps into place over the pin.')
+      })
+    }
+    add('unhook','Put the travelling fair away',{hours:0},()=>{f.fair=false;c.log('Illi unhooks the string.')})
+    return
+  }
   if(!f.match){
     add('lesson',f.games?'Play Illi again':'Learn lamp bowls with Illi',{hint:'Six shots. Preview every roll. First win pays five coin.'},()=>challenge(c,0))
     if(f.results.slice(1,7).some(x=>x[0])||f.titles.some(Boolean))add('sunday','Challenge Old Sunday',{hint:tableDesc(people[7])},()=>challenge(c,7))
     if(f.polly)add('polly','Give Polly Eight the table',{hint:tableDesc(people[8])},()=>challenge(c,8))
+    if(wheel(c)||f.day)add('parade','Set up the travelling fair',{hours:0,hint:'Use a winch drum to move the six balls between exchanges.'},()=>{
+      f.fair=true;f.offset=0;c.log('Two pairs of hands reach out of the carriage window. A pattern drum goes under the saucer. Someone has had the foresight to bolt the piano to the floor.')
+    })
   }
   if(f.games&&!f.cellar)add('back','Look behind the model',{hint:'Follow Illi. You can come straight back.'},()=>{
     f.cellar=true
@@ -135,6 +176,10 @@ export function smokeActions(c,add){
     c.log('Illi lifts the model by the handles. Below the city, a tank of seawater. A pinprick of light crosses the bottom and a little voice comes up the overflow.\n\n“Sunday yet?”\n\n“Not for hours,” says Illi, winding the hands of a clock back to twelve. “We’ve got all the time there is.”')
   })
   if(f.cellar)add('down','Climb behind the model',{hours:0},()=>{c.move('mastersTank');c.log('The smell of salt gets through the tobacco.')})
+}
+export function fairScene(c){
+  const drum=wheel(c)
+  return (drum?'Under the Wheel · '+drum.title:'Polly’s hand drum')+'. After each reply except the last, the whole rack rides the rail. Lights and fair marks stay still. Five shifts · '+fairDrum(c).map(shift).join(' ')+'.\n\nMount a different route under the Wheel on the Sorrel Sea to change the pattern here. Beat both crew to take the pulley back.'
 }
 export function stairScene(f){
   if(f.club<0)return [

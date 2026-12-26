@@ -97,7 +97,36 @@ To open a school, win on the road, reach 20 supporters at that ground and meet i
 
 In **Sign rival athletes**, recruit one permanent transfer per rival between seasons and cups. Win their scarf, open a school or both befriend their stand and beat them. A named apprentice takes their old slot. **Invite guests** brings in people met elsewhere. Guests can play as usual or serve as a deputy on tour. Keep a deputy off both the starting four and the bench.
 
+## Under the Wheel
+
+Go **Under the Wheel** from the ground itself to work the chimney winch. You can start before signing with a club. Shifts cost an hour each. Both teams play for themselves and the matches leave the league table alone. Walk away at any time to keep a shift in progress.
+
+The players commit before your pull. Each preview gives the final post and the actual outcome if you send the chimney there. The percentage shows how likely the attack was before the referee made the call. A wrap may foul first.
+
+- Set speed from −2 to +2. Brake to stay put. Crossings send you to the other end and automatic brakes reset speed on arrival. Only the final post counts.
+- Changing speed by one is free. Each further notch costs one steam up front. Brake for free to get two steam back. Holding a nonzero speed, landing at a steam post and catching a goal each give one. You can keep six.
+- Raise or lower the rim to shift attacking odds down or up by 18 percentage points. This works on runs and passes too. It costs one steam when you pull. Check the new previews first.
+- Once you've passed your first shift, **Crew and rails** lets you take a partner and change the track. Long Bell makes two notches free. Dolly increases the rim shift to 27 points. Vern can ask for fresh referee calls once per shift.
+
+Complete a shift, even unsuccessfully, to record the actual steps including crossings. **Mount a pattern drum** to save a copy or challenge a club using your own team. The drum starts from the match’s opening post and loops until the final whistle. Mirror reverses the direction of each step. Backwards retraces the whole route from the end. Home stretch repeats only the last four steps.
+
+Drum challenges are full matches. They affect earnings, form and rivalries. They don't advance the league or cup. Beat three different clubs for the Silver crank and four club marks.
+
+### Lorn
+
+After your first successful shift, take the pattern drum to the Smoke Parlour in [Sunday Glass](masters.md). The travelling fair uses whichever route and direction you mounted here. Win the Glass pulley there for speeds of +3 and −3 at the winch.
+
+Finish a rated game in Lorn to copy your custom house board under **Crew and rails**. Windows 9–12 wrap to 1–4. A crossing whose ends coincide disappears. A crossing takes priority over a brake. Your first two distinct fair posts give steam. Take the Pinhead strip here to have the small team work the rim without spending steam.
+
 ## Spoilers
+
+### The fifth side
+
+Coast at +1 for eight plays on the Wheel rail to pass Dolly’s first shift with a star. For the hot pies, carry two at a time. Take each from 2 to 7, 4 to 1 and 6 to 3. You need speed one or a stop to load and unload. In the city below the boards, arrive slowly and brake on the next beat to open each door.
+
+Pass the pies, signal class and one more night after the first shift to open **The fifth side**. For the last contract, the next successful pass or goal counts as a voice if the last voice came from the other team. Runs and misses leave that order alone. Keep two steam for the end.
+
+Each first pass pays five coin. Repeat passes pay two. Each first star adds three coin. Earn all seven stars for Signal gloves. Completing The fifth side gives Dolly’s brake lever and a permanent two coin and one extra drill for each completed drum exhibition.
 
 ### Guest staff
 

@@ -113,7 +113,7 @@ function boardActions(c,add){
     }
   }
   if(f.work==='invite')people.forEach(p=>{
-    if(p.id===8&&!f.polly)return
+    if(p.id===8&&!f.polly||p.id>8&&!f.procession.includes(p.id))return
     add('guest'+p.id,'Invite '+p.name,{group:p.id<5?'By the door':'By the window',hint:rack(p.rack)+'. '+p.style},()=>{
       challenge(c,p.id,false,copyBoard(b))
       c.f.match.t.board.title=b.title

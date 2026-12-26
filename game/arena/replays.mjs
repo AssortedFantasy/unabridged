@@ -6,6 +6,40 @@ export const tests=[
 ]
 
 const home=act('coach')
+const crewNight=(i,s)=>[
+  act(i?'nights shift'+i:'learnrail'),
+  s.split(' ').flatMap(x=>{
+    const trim=x.startsWith('d')?'trim1':x.startsWith('u')?'trim-1':''
+    return act((trim?trim+' ':'')+'pull'+(trim?x.slice(1):x))
+  })
+]
+const under=[go,home,'go:arenaLift']
+const railDebut=crewNight(0,'1 1 1 1 1 1 1 1')
+const lamps=s=>s.split(' ').map(x=>'masters:'+x)
+tests.push({
+  name:'the drum goes to Lorn and returns with a glass pulley',
+  steps:[under,railDebut,'go:arenaYard','go:steppe','go:vine','go:free','go:mastersSmoke',
+    lamps('parade wagon9 hit-4 hit2 hit-4 hit3 hit-2 hit-2 wagon10 hit1 hit-1 hit1 hit-1 hit-2 hit-2 unhook'),
+    'go:mastersBench',lamps('carve press1 rain fairs pair2 pin2 pin4'),'go:mastersSmoke','go:free','go:vine','go:steppe','go:arenaYard','go:arenaLift',
+    act('railcrew lorndie crewbell raildoor nights shift1 pull3')],
+  check:c=>c.done('masters:rail')&&c.f.lift.haul.pulley&&c.f.lift.haul.velocity===3&&c.f.lift.rail.ports.join()==='2,4'
+})
+tests.push({
+  name:'all seven winch contracts and a drum exhibition',
+  steps:[under,railDebut,
+    crewNight(1,'1 1 1 1 1 1 -1 1 1 1 1 1'),
+    crewNight(2,'0 2 2 -2 -2 -2 2 1 1 1 1 1'),
+    crewNight(3,'1 1 1 1 d1 1 -2 1 1 1 1 1 1 1 1 1'),
+    crewNight(4,'d1 1 0 1 1 1 0 d1 1 0 1 1'),
+    crewNight(5,'-2 1 1 1 1 d-1 1 u1 1 1 1 1 1 1 1 d-1'),
+    crewNight(6,'1 2 -2 -1 -2 -1 d-2 d-1 -2 -2 -2 1 1 1 1 1'),
+    act('press keeper face2 exhibit nextcard drumtea manage delegate')],
+  check:c=>c.done('arena:fifth')&&c.f.lift.cleared.length===7&&c.f.lift.tours===1&&c.f.games===1&&c.f.last.drum[0]===-1&&c.f.drills===3
+},{
+  name:'neutral steam is independent of the club',
+  steps:[go,'go:arenaLift',act('paper closepaper learnrail trim-1 pull1 yieldrail pull0'),'go:arenaYard','go:arenaLift',act('yieldrail yieldrail')],
+  check:c=>!c.f.joined&&!c.f.lift.haul&&!c.f.lift.record
+})
 const week=act('playleague manage delegate league')
 const rounds=Array(7).fill(week)
 tests.push({
