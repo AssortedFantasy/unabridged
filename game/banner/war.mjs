@@ -70,14 +70,7 @@ function dusk(c){
       c.log(towns[b]+' falls. The doors are marked with a blue hand.')
     }
   }
-  if(f.promise>=0){
-    const i=f.commanders[f.promise]
-    f.own[i]=true
-    if(!f.won.includes(i))f.won.push(i)
-    if(!f.spared.includes(i))f.spared.push(i)
-    c.log(towns[i]+' sends its keys and a witness to the turning post.')
-    recruit(c,f.promise);f.promise=-1
-  }
+  completeTerms(c)
   f.day++
   f.angle=(f.angle+1)%4
   f.heat=Math.min(10,f.heat+income(f))
@@ -86,6 +79,18 @@ function dusk(c){
   f.sel=0
   warn(f)
   c.log('The posts of the great tent creak. A fresh town comes overhead. Watch '+f.day+'.')
+}
+// General peace can come before dusk while another host is negotiating.
+export function completeTerms(c){
+  const f=c.f
+  if(f.promise>=0){
+    const i=f.commanders[f.promise]
+    f.own[i]=true
+    if(!f.won.includes(i))f.won.push(i)
+    if(!f.spared.includes(i))f.spared.push(i)
+    c.log(towns[i]+' sends its keys and a witness to the turning post.')
+    recruit(c,f.promise);f.promise=-1
+  }
 }
 export function fireCouncil(c,add){
   const f=c.f

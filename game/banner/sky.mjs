@@ -28,7 +28,7 @@ export function beginFall(c){
 function next(f,i){
  const s=f.sky[i],h=height(s),j=ground(f,i)
  if(h>=12)return {berth:4,damage:0}
- if(h>0)return {berth:-1,damage:0}
+ if(h>0)return f.pulse===9?{berth:6,damage:2}:{berth:-1,damage:0}
  if(f.sky.some(v=>v.berth===j))return {berth:6,damage:2}
  return {berth:j,damage:s.v>2?1:0}
 }
@@ -73,7 +73,6 @@ function fall(c){
  for(const [i,s] of f.sky.entries())if(air(s)){
    Object.assign(s,next(f,i))
    s.h=height(s);s.v=Math.min(3,s.v+1)
-   if(air(s)&&f.pulse===9){s.berth=6;s.damage=2}
    if(!air(s))report(c,i)
  }
  f.angle=(f.angle+1)%4;f.pulse++;f.work=[]

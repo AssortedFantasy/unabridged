@@ -1,7 +1,7 @@
 // banner:storm / banner:truce end the invasion. bannerDrum (tool) survives both.
 // The war and the rescue clock advance by explicit orders, never by world ticks.
 import {fieldActions,fieldText} from './banner/field.mjs'
-import {campaign,map,roster,settle,warn} from './banner/war.mjs'
+import {campaign,completeTerms,map,roster,settle,warn} from './banner/war.mjs'
 import {tests} from './banner/tests.mjs'
 import {beginFall,skyActions,skyText,names} from './banner/sky.mjs'
 import {items,defaults,cities,cityText} from './banner/cities.mjs'
@@ -9,6 +9,7 @@ import {start as winter} from './banner/winter.mjs'
 import {school,schoolText} from './banner/school.mjs'
 function after(c,peace){
   const f=c.f
+  completeTerms(c)
   f.peace=peace
   c.mark(peace,peace==='storm'?'Took the upside palace':'Stopped the upside war at the turning post')
   c.give('bannerDrum')

@@ -28,7 +28,7 @@ Change ranks freely between battles. Taking towns unlocks new companies. Two vic
 
 Choose the winter campaign when first taking command for stronger garrisons, additional raids and three enemy officers. You need the allegiance of two for either settlement. The winter orders list their special tactics. An officer who escapes a lost battle retreats to an adjacent enemy town with no officer, excluding Crown. Close those roads for a sure surrender.
 
-For talks instead, use a ready army next door and a council order. The offer costs two heat and the army’s attack. The town sends a witness and changes sides at dusk. Recruit all three officers for the Three officers’ clasp.
+For talks instead, use a ready army next door and a council order. The offer costs two heat and the army’s attack. The town sends a witness and changes sides at dusk or when peace comes, whichever happens first. Recruit all three officers for the Three officers’ clasp.
 
 | Officer | Field challenge | Alternative for talks | Benefit |
 | --- | --- | --- | --- |
