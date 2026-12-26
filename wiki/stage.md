@@ -76,3 +76,41 @@ Three resident companies let you write **The Licence to Smoke**. Take it to Lorn
 - **Pass the toy round** starts every show with 1 extra favour in every row.
 - **Take out a patent** doubles gate money.
 - **Pull out the wick** gives 2 extra breaths every show.
+
+### Dobbin’s double lantern
+
+After a regular performance, or after all eight scenes at [the Yacht playhouse](playhouse.md), join Dobbin at the company desk. Each of the six stages has its own set of glass pictures. Start and project a set at its own stage. Going back to the desk leaves your work on the table. Put away the set to try a new one.
+
+The street reads the strip from left to right. The indoor crowd reads the other side from right to left. Each audience wants its opening word and then the last word of each line repeated at the start of the next. The two marks on each loose glass forecast the new matches. The indoor opener keeps changing until you add the last glass. Turn the loose glasses over to trade faces. Dobbin can suggest a step.
+
+A company in residence or rights sold at that venue lets a shadow bridge one broken join on either side. Any night photograph from the Yacht allows one bridge to cover both sides of the same cut. Opening words can’t be patched.
+
+Four of six matches light a side and earn 4 coin the first time. Match all twelve without help for 5 more and a wagon ticket once per strip. Do this at all six stages to earn the Whole company portrait. The first double showing gives you a Double lantern and adds a walking step to every night out at the Yacht.
+
+Use **Stage a lantern play** to replace your working copy with either lit side. This is a normal six-line play, local where you projected it. A repeat projection replaces the cut for that side in Dobbin’s case but leaves filed plays alone.
+
+### Guests from the Yacht
+
+Cast a pair from a night photograph at the company desk. They add one mood each to two successive deliveries in either order once per show. A double exposure can put both on a single line instead. The regular actor stays in the cast. Put the photograph away through the same menu.
+
+### The fire
+
+After lighting one screen, choose **Reconstruct the theatre fire** at the desk. Move Orris, Hip and Sedge on three separate strips, nine frames each. A stopped player stays put. Bring all three to the Roof by frame nine without crossing fire. **Read all three strips** shows the fire schedule. Friendship forgives one crossing for that player. A double exposure from the Yacht forgives one for everyone, and any night photograph lets each player jump directly to another room once per strip.
+
+Each town where you light either screen lets you recover a witness. Meet the positions listed for that witness on one of the specified frames and complete the rescue. You can add witnesses on later projections. They pay 3 coin apiece once. **Ask for a mark** gives the next step for the selected actor. A single take covering all six earns the Strip of smoke.
+
+| Actor | Nine moves for a complete take |
+|---|---|
+| Orris | Stage, Flies, Flies, Stage, Wardrobe, Cellar, Wardrobe, Flies, Roof |
+| Hip | Stage, Wardrobe, Stage, Pit, Cellar, Cellar, Wardrobe, Flies, Roof |
+| Sedge | Wardrobe, Wardrobe, Wardrobe, Stage, Wardrobe, Cellar, Wardrobe, Flies, Roof |
+
+### Seven leaves
+
+Any successful rescue lets you write a play with your own title, setting, role names and six speeches. Start at the stage that should treat it as local. While the first page is blank, you can copy speeches from the working play. Copying keeps the first 120 characters per line. Strike lines one by one from the end to rewrite them. Only putting the finished play on the bill replaces your current script. File a copy in the repertory as usual. All original plays share the same rights sale at a stage, and changed speeches give the audience a fresh scene.
+
+The six witnesses together unlock a permanent choice. Exhibit the strip for fire, keep the girl out for grief or teach the trick for wit. Once per performance of an original script, sign one line to add that mood to its delivery.
+
+### Touring with the Yacht
+
+A night photograph from [the Yacht playhouse](playhouse.md) lets each actor dissolve straight to another room once per fire strip. A double exposure also covers one burn per actor. The rescue opens the understudy trips at the Yacht early, after scene four. Put a handwritten play on your bill or shelf and lend its first part to an understudy while travelling. Bring their notebook to the company desk to stage it as a local original from Lorn.

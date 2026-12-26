@@ -8,6 +8,11 @@
 // stage:whitewash records a successful show with an entire scene struck out.
 import {cases} from './speech/rooms.mjs'
 import {projection,trained} from './speech/voice.mjs'
+// stage:lantern gives another walking step at the Yacht. stage:lamp0..5
+// record double projections, stage:clear all six clean. See stage/plates.mjs.
+import {count,glassBook,glassKey,glassBill,glassLocal,lanternScene,lanternActions,photos,guestCue,pairs,newLantern,stageGear,trail} from './stage/lantern.mjs'
+import {caseFile,caseScene,reboot,onFire,take} from './stage/rescue.mjs'
+import {writeDesk,writeActions,handwritten,customLines,inkKey,signature} from './stage/original.mjs'
 
 const mood = ['wit','grief','fire']
 const sign = ['W','G','F']
@@ -238,7 +243,7 @@ function reportBook(p) {
   return {name:'As entered · '+q.title,roles:['Question','Your words'],scenes,
     curtain:'A desk and a tin jug. The actors put on their coats in view of the audience. The clerk rises to read the minutes. '+q.open}
 }
-const script = p=>p.source==='report'?reportBook(p):folios[p.source]
+const script = p=>p.source==='report'?reportBook(p):p.source==='glass'?glassBook(p):p.source==='original'?handwritten(p):folios[p.source]
 const title = p=>script(p).name+(p.deed?' — '+p.deed.title:'')
 // A few deeds supply eyewitness accounts. Other milestones use the
 // inscription and the stock lines, so new adventures work out of the box.
@@ -270,16 +275,22 @@ const witnesses = {
   ]
 }
 function couplet(p,i,k) {
+  if(p.source==='original')return customLines(p,i)
   const pair=split(script(p).scenes[i][k])
   if(p.deed && i===1 && witnesses[p.key]) pair.parts[1]=witnesses[p.key][k]+' '+pair.parts[1]
   return pair
 }
 const passage = (p,i)=>couplet(p,i,p.cuts[i])
+const copyLines=p=>indices.flatMap(i=>{
+  const {notes,parts}=passage(p,i)
+  return notes.map((k,j)=>[k,parts[j+1].slice(0,120)])
+})
 const lines = p=>p.cuts.flatMap((_,i)=>{
   const {notes,parts}=passage(p,i)
   return notes.map((note,k)=>{
     const who=p.source==='report'&&!k?cases[p.district].turns[i+Number(i>=p.omit)][0]:script(p).roles[k]
-    return {note,text:who+' — “'+parts[k+1]+'”'}
+    const cue=p.directions&&!k?'['+p.directions[i]+'] ':''
+    return {note,text:cue+who+' — “'+parts[k+1]+'”'}
   })
 })
 const read = p=>[title(p),script(p).curtain,...lines(p).map(l=>l.text)].join('\n\n')
@@ -287,12 +298,12 @@ const register = f=>Object.keys(f.residents)
 const success = (g,i)=>g.scores[i]>=g.targets[i]
 const wins = g=>indices.filter(i=>success(g,i))
 const low = g=>indices.reduce((a,b)=>g.scores[a]-g.targets[a]<=g.scores[b]-g.targets[b]?a:b)
-const stamp = g=>g.site===g.play.source || ['deed','report'].includes(g.play.source)
+const stamp = g=>g.site===g.play.source || ['deed','report'].includes(g.play.source)||glassLocal(g)||(g.play.source==='original'&&g.play.town===g.site)
 // Each town keeps a prompt book for its last success with each story.
 // Memoirs share a script even if the inscription changes. For minutes the
 // omitted exchange can shift later scenes. Store only scene and cue numbers.
-const bill = (site,p)=>site+':'+p.source+(p.source==='report'?p.district:'')
-const sceneKey = (p,i)=>String(i+Number(p.source==='report'&&i>=p.omit))+p.cuts[i]
+const bill = (site,p)=>site+':'+p.source+(p.source==='report'?p.district:glassBill(p))
+const sceneKey = (p,i)=>p.source==='original'?inkKey(p,i):p.source==='glass'?glassKey(p,i):String(i+Number(p.source==='report'&&i>=p.omit))+p.cuts[i]
 function remembered(f,site,p){
   const last=f.books?.[bill(site,p)]
   if(!last)return []
@@ -401,7 +412,7 @@ function plan(g,tones) {
   const natural=tones.length===1 && tones[0]===note
   const familiar=g.known?.[g.beat]===tones.join('')
   const spend=familiar?-1:natural||g.prompt==='pass'?0:tones.length
-  const hits=[...tones,...(g.armed?[0]:[]),...(g.shadow||[])]
+  const hits=[...tones,...(g.armed?[0]:[]),...(g.shadow||[]),...(g.overture||[]),...(g.hand||[])]
   const gain=indices.map(i=>hits.includes(g.wants[i][g.beat])
     ? (familiar?1:2+Number(natural))+Number(g.actor===i && g.beat%2===1)+Number(g.prompt==='carry'):0)
   return {spend,gain,note}
@@ -415,6 +426,9 @@ function perform(c,tones) {
   let text=direction+(tones.length>1?' Underneath it the '+mood[tones[1]]+' comes through.':'')+
     '\n\n'+lines(g.play)[i].text+'\n\n'
   if(g.shadow)text+='On the wall Bird plays the line before it, a fraction out of time. '
+  if(g.hand){text+='Dobbin signs in '+voice(g.hand)+'. ';g.hand=null}
+  if(g.overture?.length)text+='A borrowed '+voice(g.overture)+' from the Yacht. '
+  if(g.picture){g.overture=g.coda;g.coda=[]}
   if(hit.length) {
     text+=hit.map(k=>h.crowd[k]+' +'+gain[k]).join(' · ')+'. '+c.pick(responses[g.wants[hit[0]][i]])
   } else text+=c.pick(['The cheap seats have begun to count the candles.','From the darkness a small voice asks when it starts.','A long, leisurely search for a dropped coin.'])
@@ -453,7 +467,7 @@ function secondFace(c,add,g){
       c.log('Bird tips a crown sideways at the usher. A great scraping of feet in the dark. When the lights come back a man who paid for a very good seat is sharing a bench with a basket of onions.')
     })
   }
-  if(g.beat===2&&c.done('library:laugh')&&!c.state.flags.library?.due?.play&&!['trial','report'].includes(g.play.source)&&!g.armed&&!g.prompt){
+  if(g.beat===2&&c.done('library:laugh')&&!c.state.flags.library?.due?.play&&!['trial','report'].includes(g.play.source)&&!g.armed&&!g.prompt&&!g.overture?.length&&!g.hand){
     add('whitewash','Let the censor strike the middle scene',{group,hours:0,
       hint:'Skip both lines for no breath or favour. Still win two rows and the censor adds 8 coin to the gate.'},()=>{
       g.cut=true
@@ -467,6 +481,8 @@ function secondFace(c,add,g){
 function stageActions(c,add) {
   const f=c.f,g=f.live
   if(g.site===c.at) {
+    signature(c,add,g)
+    guestCue(c,add,g)
     secondFace(c,add,g)
     for(const tones of [[0],[1],[2],[0,1],[1,2],[2,0]]) {
       const {gain,spend}=plan(g,tones)
@@ -524,12 +540,21 @@ function book(c,play) {
 
 function backstage(c,add) {
   const f=c.f, p=f.play, venue=houses[c.at]
+  if(f.menu==='reels'||f.menu==='inquest')return onFire(c,add)
   const option=(id,label,fn,hint='',disabled='',section=group)=>add(id,label,{hours:0,hint,disabled,group:section},fn)
   const page=(id,label,menu,hint='',section=group)=>option(id,label,()=>{
     f.menu=menu
     c.log(hint||label+'.')
   },hint,'',section)
   if(f.menu!=='desk') page('back','Back to company','desk','Return to the booking desk.',edit)
+  if(f.menu==='studies'){
+    for(const [i,p] of Object.entries(c.state.flags.playhouse?.books||{})){
+      option('study'+i,p.name+' · '+p.roles[1],()=>book(c,structuredClone(p)),read(p),'','Understudies')
+    }
+    return
+  }
+  if(f.menu==='writeOwn')return writeActions(c,add,book,copyLines)
+  if(['lamp','glassShelf','guests'].includes(f.menu))return lanternActions(c,add,book)
   if(f.menu==='sources') {
     for(const k of places) if(f.sources[k]) option(k,folios[k].name,()=>{
       f.draft={source:k,cuts:[]}
@@ -632,6 +657,11 @@ function backstage(c,add) {
     c.log('Choose a story. You’ll write three scenes, two lines apiece. Each letter costs you nothing to play as written. W for wit, G for grief, F for fire. You can change delivery on the night.')
   },'Choose a local story or dramatise a deed. File the current play first if you want to keep it.')
   page('players','Cast the second part','cast','Your partner can win over one bank more easily. You always take the first part.')
+  if(f.runs||c.done('playhouse:farce'))page('lamp','Join Dobbin at the double lantern','lamp','Thread six glass pictures for two audiences. Each reads a different poem, one backwards through the strip.','The agent’s daughter')
+  if(f.lit)option('reels','Reconstruct the theatre fire',()=>reboot(c),'Rewind three lives separately. Get the players onto the roof of the first theatre.','','The agent’s daughter')
+  if(c.done('stage:rescue')&&(venue||f.document||f.play?.source==='original'))page('writeOwn','Write an original play','writeOwn','Name the players, write their speeches and direct each line.','The agent’s daughter')
+  if(photos(c))page('guests','Cast a pair from the Yacht','guests','Use a night photograph to bring two guest players on for two lines.', 'The agent’s daughter')
+  if(Object.keys(c.state.flags.playhouse?.books||{}).length)page('studies','Stage an understudy’s notebook','studies','Replace the working copy with a play written on the road. Local in Lorn.','The agent’s daughter')
   if(p||f.shelf.some(Boolean)) page('shelf','Manage repertory','shelf','Store up to three plays. Reading one puts it on the bill.')
   if(p) {
     option('read','Read the working copy',()=>c.log(read(p)))
@@ -692,6 +722,9 @@ function companyScene(c) {
       '\n\nEach row wants the leftmost letter next. W wit, G grief, F fire. Fresh matches give 2 favour, 3 as written. '+actors[g.actor].name+' adds 1 on a matching reply in the '+seats[g.actor].toLowerCase()+'. Win two rows.'
   }
   if(f.offer) return c.at===f.offer?'The cast are waiting on your decision. A resident company will supply '+c.item(houses[f.offer].goods).name.toLowerCase()+' and passage every three days.':undefined
+  if(['lamp','glassShelf','guests'].includes(f.menu))return lanternScene(c)
+  if(f.menu==='reels'||f.menu==='inquest')return caseScene(c)
+  if(f.menu==='writeOwn')return writeDesk(c)
   if(f.menu==='deeds'&&!list(c).length) return 'You have no recorded deeds yet. Earn a milestone outside the company to write your first memoir.'
   if(f.menu==='cut') {
     const p=f.draft
@@ -702,6 +735,7 @@ function companyScene(c) {
     return [
       (f.play?title(f.play)+' · '+lines(f.play).map(l=>sign[l.note]).join(' '):'Nothing on the bill')+' · with '+leading(f).name+(f.rehearsed?' · rehearsed':'')+(f.invite===null?'':' · friends in the '+seats[f.invite].toLowerCase()),
       h?usual(h):'Book a performance at the inn, Lorn, the Red Cantons, Copper Delve, the Last Court or Stillwater.',
+      f.showcase>=0?'Guests · '+pairs[f.showcase]+' from the Yacht.':'',
       known.some(Boolean)?'Remembered deliveries · '+scoreLine(known)+'. Repeat one for +1 breath and only 1 base favour per match. Change the delivery or rewrite a scene for full favour.':'',
       h&&!f.sources[c.at]?'Listen here to learn the local play.':'',
       h&&f.residents[c.at]?'Next dividend in '+Math.max(0,f.residents[c.at].due-c.hour)+' hours.':''
@@ -753,13 +787,16 @@ const bird=decision=>[
 
 export default {
   id:'stage',title:group,needs:['library'],
-  guide:{at:'free',text:'Found a touring company, adapt your deeds for the stage and win over six different houses.'},
+  guide:{at:'free',text:'Found a touring company, adapt your deeds and run a double lantern for six different houses.'},
   items:{
+    ...stageGear,
+    stageSplice:{name:'Splicing knife',slot:'tool',tags:'metal tool knife',traits:{focus:2,craft:1},value:10,desc:'Holds two frames of a life together.'},
+    stageCarbon:{name:'Strip of smoke',slot:'charm',tags:'art',traits:{fire:3,voice:1,stealth:2},value:22,desc:'A little square of roof. Three heads looking over the wall.'},
     stageTicket:{name:'Wagon ticket',tags:'paper',desc:'One ride to any stage. Book at the company desk.'},
     stageMask:{name:'Speaking likeness',slot:'head',tags:'art voice',traits:{speech:1,voice:2},desc:'Repeats the last scene of the hearing in Lorn in your voice. The lips are warm.'},
     stageBook:{name:'First edition',slot:'tool',tags:'paper art',traits:{lore:1,voice:1},value:6,desc:'Your exploits in six lines. Sell a signed copy or print a cheap edition at a touring stage.'}
   },
-  init:()=>({sources:{},residents:{},friends:[false,false,false],runs:0,menu:'',shelf:[null,null,null],actor:0,ruling:null,invite:null}),
+  init:()=>({sources:{},residents:{},friends:[false,false,false],runs:0,menu:'',shelf:[null,null,null],actor:0,ruling:null,invite:null,...newLantern(),...caseFile()}),
   scene:companyScene,
   actions(c,add) {
     const f=c.f
@@ -821,10 +858,18 @@ export default {
     return [
       f.live?'Finish '+title(f.live.play)+' at '+c.place(f.live.site).name+'.':f.offer?'Settle the rights at '+c.place(f.offer).name+'.':'Stages at Lorn, the inn, the Red Cantons, Copper Delve, the Last Court and Stillwater.',
       f.ruling===null?n<3?n+'/3 resident companies. Win two banks with the local play or a memoir to found one.':'Write The Licence to Smoke and win two banks in Lorn.':endings[f.ruling][1]+'. '+endings[f.ruling][3],
+      f.lastFire>=0?'Sign a line of your original plays for free.':f.lit?'Reconstruct the fire at the desk. '+count(f.witness)+'/6 witnesses recovered.':f.runs?'Dobbin is waiting by the double lantern.':'',
       f.print?'Royalties in '+(f.print.due-c.hour)+' hours.':''
     ].filter(Boolean).join(' ')
   },
   tests:[
+    {name:'the fourth hand',steps:[start,compose('free',0,0,0),S('open'),straight,S('resident','lamp'),trail(0),'go:vine',trail(2),'go:green','go:inn',trail(1),'go:green','go:market','go:pass','go:mine',trail(3),
+       'go:under','go:still',trail(5),'go:court',trail(4),S('back','reels'),take,S('rescue','verdict2','writeOwn','title','word0','word1','word2','word1','word2'),{id:'stage:word0',answer:'Yes | no, possibly.'},S('puton','open','signature'),Array(6).fill(nextCue)],
+       check:c=>c.done('stage:single')&&c.f.witness===63&&c.f.last.play.text[5][1]==='Yes | no, possibly.'&&c.f.last.signed},
+    {name:'six lanterns',steps:[start,compose('free',0,0,0),S('open'),straight,S('resident','lamp'),
+      trail(0),'go:vine',trail(2),'go:green','go:inn',trail(1),'go:green','go:market','go:pass','go:mine',trail(3),
+      'go:under','go:still',trail(5),'go:court',trail(4),S('screens','glass9','open'),Array(6).fill(nextCue)],
+      check:c=>c.done('stage:clear')&&c.f.last.play.source==='glass'&&c.f.last.play.town===4},
     {name:'Two actors and a shadow',steps:[bird('stage'),S('play01','shadow','play2')],
       check:c=>c.f.live.log[1].gain.every(n=>n>0)&&c.f.live.breath===2&&!c.f.live.shadow},
     {name:'The royal box',steps:[bird('mask'),S('play0','seats2','play2')],

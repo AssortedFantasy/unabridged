@@ -46,3 +46,22 @@ Nella can show you a line at a time from the start of a star reading. For the sh
 Once the ship is up, give the company a night off. Invite two people and walk them through Lorn in any order. Each has one fixed wish and a second set by your answers in the prompt box. Arrive **alone** at both kinds of street, then meet anywhere within eight shared steps. Reaching a street where the other person already stands won’t satisfy a wish. The photographer can point out a route and you can undo freely. Only taking a picture costs time.
 
 Finish at the suggested place for a second exposure, an extra story and an ink. You get 3 coin per new pair, a Night lens for three pairs and Family of fifteen for the complete album. All fifteen second exposures together pay three gems. Look through the album to reread pictures.
+
+At [the Borrowed Ladder](stage.md), lighting both sides of a lantern strip adds one step to every walk. Cast a photographed pair on the Ladder’s stages for two guest cues. A double exposure lets them play together on one cue instead. Any photograph can also patch both sides of a strip at the same cut.
+
+### On the road
+
+After the ship surfaces, **Take an understudy on the road**. Completing the rescue at [the Borrowed Ladder](stage.md) makes this available early, after the fourth farce scene. Pick one of the six. They record your most recent journey, earnings, expense, loss of health, pause of four hours or more, skill gain, ordinary wait and stage delivery. One action can supply several moments. Playhouse actions are excluded.
+
+Select three different kinds of moment in the notebook. Each choice fixes that observation until you strike it. Close the notebook to carry on normally. Open it again anywhere except the Fox and Firkin, Brackenford Green and Cloth Market. Read the play together back at the Yacht to keep a copy for that actor. Another reading for them replaces it. Including their favourite moment earns their gift once.
+
+| Actor | Favourite | Gift |
+|---|---|---|
+| Peal | Gain experience | Bishop’s rule |
+| Bear | Spend four hours or more on an action | Bear’s cheek |
+| Fee | Spend coin | String bag for money |
+| Aunt | Lose health and survive | Aunt’s best bloomers |
+| Dan | Earn coin | Waiter’s wallet |
+| King | Wait one hour | King’s glass |
+
+You can borrow your first, third and fifth speeches from a handwritten original on the Ladder’s bill or shelf. At the company desk choose **Stage an understudy’s notebook** to perform the result. This counts as a local original in Lorn.
