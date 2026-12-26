@@ -102,7 +102,9 @@ export function begin(board,kit={}) {
     act:kit.act||'',charges:kit.charges||0,still:0,
     echo:kit.echo||[],negative:!!kit.negative,trace:[at(board.door)],
     free:kit.free||0,quick:false,lace:false,hurt:0,
-    tooth:!!kit.tooth,wall:-1,last:-1
+    tooth:!!kit.tooth,wall:-1,last:-1,
+    weather:board.weather||'',gifts:kit.gifts||[],jumped:false,cut:false,
+    bailiff:board.bailiff?at(board.bailiff):-1,cages:[]
   }
 }
 
@@ -122,8 +124,35 @@ export function controls(b) {
     else if(b.last>=0&&b.tiles[b.last]==='.'&&b.last!==b.pos&&b.last!==b.home&&!b.foes.some(([p,d])=>p===b.last||d===b.last))
       list.push({id:'tooth',label:'Raise a peak at '+square(b.last)})
   }
+  if(b.gifts.includes('turnkey')&&!b.jumped&&inside(b,24-b.pos)&&b.pos!==12)
+    list.push({id:'jump',label:'Turn over',to:24-b.pos})
+  if(b.gifts.includes('shear')&&!b.cut&&b.foes.length)list.push({id:'shear',label:'Cut the hunters loose'})
   list.push({id:'pause',label:'Hold still'})
   return list
+}
+
+// The bailiff takes a shortest path across land and water, ignoring light.
+// Crosslight bottles one of his two shadows before OR after his single step.
+// Once a bottle has been filled, the same glass cannot hold the second.
+function pursue(b,lux,events){
+  if(b.bailiff<0)return
+  const cage=()=>lux[b.bailiff]>=2&&!b.cages.includes(b.bailiff)
+  if(!cage()){
+    const queue=[b.pos],back=new Map([[b.pos,b.pos]])
+    for(let i=0;i<queue.length&&!back.has(b.bailiff);i++)for(let d=0;d<4;d++){
+      const q=step(queue[i],d)
+      if(inside(b,q)&&!back.has(q)){back.set(q,queue[i]);queue.push(q)}
+    }
+    b.bailiff=back.get(b.bailiff)??b.bailiff
+  }
+  if(cage()){
+    b.cages=[...b.cages,b.bailiff]
+    events.push('Bottle a shadow at '+square(b.bailiff))
+    if(b.cages.length===2)b.bailiff=-1
+  }else if(b.bailiff===b.pos){
+    b.thread--;b.hurt++
+    events.push('Bailiff · lose 1 thread')
+  }else events.push('Bailiff to '+square(b.bailiff))
 }
 
 // Resolve a beat identically for action previews, play, and route checking.
@@ -131,6 +160,8 @@ export function controls(b) {
 export function play(before,move,board) {
   const b={...before},events=[],collected=[]
   const p=b.pos
+  if(move.id==='jump')b.jumped=true
+  if(move.id==='shear'){b.cut=true;b.foes=[]}
   if(move.to!=null){b.pos=move.to;b.last=p}
   if(move.id==='tooth'){
     const q=b.wall<0?b.last:b.wall
@@ -141,14 +172,20 @@ export function play(before,move,board) {
   if(move.id==='lamp'||move.id==='hook')b.lamp=b.lamp<0?p:-1
   if(move.id==='ink')b.ink=b.ink<0?p:-1
   if(move.id==='ice'){b.still=2;b.charges--}
-  const instant=move.id==='ice'||(b.quick&&b.free>0&&move.tile!=null)
+  const instant=move.id==='ice'||(b.quick&&b.free>0&&move.tile!=null)||
+    (move.id==='lamp'&&before.lamp>=0&&b.gifts.includes('reel'))
   if(instant&&move.tile!=null){b.free--;b.quick=false}
   if(!instant){
     b.beat++
-    b.trace=[...b.trace,b.pos]
     if(!b.still){
       if(tide(b)){b.tiles=b.tiles.replace(/[Uu]/g,t=>flip[t]);events.push('Tide turns')}
       b.clock++
+      if(b.weather==='spin'&&b.clock%3===0){
+        b.tiles=b.tiles.replace(/[\/\\]/g,t=>flip[t]);events.push('Mirrors turn')
+      }
+      if(b.weather==='bell'&&b.clock%4===0){
+        b.tiles=b.tiles.replace(/[Oo]/g,t=>flip[t]);events.push('Lamps reverse')
+      }
     }
   }
   const {lux}=optics(b)
@@ -158,13 +195,20 @@ export function play(before,move,board) {
     events.push('Drowned · lose 1 thread, back to door')
   }
   if(!instant&&!b.still){
+    if((b.weather==='heat'||b.weather==='frost')&&b.clock%4===0&&!!lux[b.pos]===(b.weather==='heat')){
+      b.thread--;b.hurt++
+      events.push('Squall · lose 1 thread')
+    }
     const hits=b.foes.length?hunt(b,lux):[]
+    if(b.weather==='pack'&&b.clock%2===0&&!hits.length)hits.push(...hunt(b,lux))
     if(hits.length){
       b.thread-=hits.length;b.hurt+=hits.length
       events.push(hits.join(' + ')+' · lose '+hits.length+' thread')
     }
+    pursue(b,lux,events)
   }
   if(!instant&&b.still)b.still--
+  if(!instant)b.trace=[...b.trace,b.pos]
   const shade=lux[b.pos]
   if(b.thread>0) {
     b.goals=b.goals.filter(([q,k,i])=>{
@@ -178,7 +222,7 @@ export function play(before,move,board) {
       b.lace=true;events.push('Pocket a length of lace')
     }
   }
-  const won=b.thread>0&&b.goals.length===0&&b.pos===b.home
+  const won=b.thread>0&&b.goals.length===0&&b.bailiff<0&&b.pos===b.home
   const lost=b.thread<=0||(!won&&b.beat>=b.limit)
   if(won)events.push('Home safe')
   else if(lost)events.push(b.thread<=0?'Thread cut':'Out of beats')

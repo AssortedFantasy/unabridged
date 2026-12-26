@@ -30,6 +30,14 @@ Rehearse a route on glass by hand or write the whole strip with N E S W and dots
 
 When you play, the double moves one mark per beat, then holds the last position. Put both hands on the required squares at the same time. The light under your own hand is what counts. Switch lamps or hold still to let the double catch up. You can edit and reuse a strip after any attempt.
 
+### The Widow Stairs
+
+After the Limestone Heart, board the funeral fleet. You have one supply of thread across three boats and the collector’s house. Choose one deck of each pair. Calm decks earn five coin, rough ones twelve. Take the named tool as you board and keep it to the end of the voyage.
+
+Every deck after the first lets you play your last route back as a bright or black double. These steps include leaps. Finish the duets or lay moon roads at Thimble Drydock for access to your fastest street routes too.
+
+Land after any deck to keep the cargo. A failure or pulling out while aboard loses it, unless you hire a pilot with a pilot’s bell. Returning to the kitchen between decks keeps the voyage in progress. You can spend five coin from the hold for two thread. Each piece of lace aboard adds four coin on landing and brings back the vessel’s heirloom the first time.
+
 ## Connections
 
 Bring a light source for one extra beat. Lore plus sight of 5 adds another. Craft plus focus of 5 adds one thread.
@@ -60,3 +68,7 @@ Visit the infirmary and the pump in either order to open the Limestone Heart. Br
 - A House with Two Doors · Bright WNWWNNN. Walk north and east for the bowl. You can go west, ride north, set your lamp, ride east and walk south.
 
 The first success in the house settles the address. Leave with the double at A5 for a shared home and a second hand night light. Try extending the strip to WNWWNNN..SSSSW and waiting until beat 14 to get home. Finish apart for a living postcard instead.
+
+### The High Window
+
+The bailiff checks for crosslight before and after each step. Catch him on two different squares. Try setting your lamp at the door and lighting the lamp halfway along the edge between you. Then hood the two lamps shining on the register. Finish all four decks to win a bottled shadow, do it without losing any thread for dry dancing shoes, and land all seven heirlooms for a photograph of the drowned.

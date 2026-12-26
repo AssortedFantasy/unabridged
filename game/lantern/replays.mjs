@@ -11,9 +11,11 @@ const school=[safe,
   strip('vine invert','N.WWWWNN','walk1 walk0 lamp walk2 walk0 walk1 walk0 walk0 walk1 walk3 walk2 skip2 skip3'),
   strip('arch','WW..EEEE..S','walk0 walk0 ride3 turnD2 ride1 walk0 walk2 turnC2 walk3 ride2 walk3 turnD2 skip2')]
 export const tests=[
+  {name:'collect the collector',steps:[safe,run('stairs sail deck0 ride1 walk0 ride0 walk3 walk2 walk3 walk3 walk2 turnA3 deck0 ride1 walk3 jump walk3 ride0 walk2 walk2 deck0 lamp ride0 jump walk0 ride0 walk3 walk3 walk3 turnB4 ride2 deck0 turnA3 turnC5 jump turnC1 walk1 walk1 walk2 walk2 turnC1 ride2 ride1')],check:c=>c.has('lanternBottle')&&c.f.heirlooms.length===4&&c.f.victories===1},
+  {name:'four rough decks',seed:19,steps:[safe,run('stairs sail deck1 ride0 ride1 walk3 walk3 ride0 walk0 skip2 walk3 deck1 walk1 lamp ride0 walk3 turnD1 ride3 walk2 walk2 walk2 walk2 ride1 walk3 deck1 ride0 ride1 lamp ride3 walk2 ride2 walk1 turnA5 walk1 deck1 turnC5 lamp jump turnB2 walk1 walk1 walk2 walk2 ride1 ride2')],check:c=>c.done('lantern:bailiff')&&c.f.heirlooms.length===4},
   {name:'eight lengths',steps:[school,strip('hand','WNWWNNN','walk0 walk1 turnD4 ride1 ride0 walk0 turnD2 walk0 ride3 ride2')],check:c=>c.has('lanternLace',8)&&c.done('lantern:apart')},
   {name:'two on a pillow',steps:[school,strip('hand','WNWWNNN..SSSSW','walk0 walk1 walk3 turnB4 ride0 lamp ride1 walk2 walk3 skip2 ride0 turnB2 turnB2 walk2')],check:c=>c.done('lantern:joint')&&c.has('lanternSecond')},
   {name:'a city in lace',steps:safe,check:c=>c.has('lanternLace',4)&&c.done('lantern:heart')},
-  {name:'hospital',steps:[path,first,ward,run('talkward mats talkwash swim wash help help pull')],check:c=>c.has('lanternApron')&&c.f.pacts.wash==='swim'&&!c.f.run},
+  {name:'hospital',steps:[path,first,ward,run('talkward mats talkwash swim old wash help help pull')],check:c=>c.has('lanternApron')&&c.f.pacts.wash==='swim'&&!c.f.run},
   {name:'black sun',steps:[path,first,run('talkwash black ward ink walk3')],check:c=>c.f.run.ink===24}
 ]

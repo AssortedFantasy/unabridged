@@ -104,19 +104,21 @@ export function rehearsal(c,add,launch){
     if(typeof path==='string')c.log(path+' Kept the old route.')
     else{strip.path=path;c.log('You clip a fresh strip to the drum.')}
   })
-  add('duet','Play '+board.name,{group:'Strip',hint:'Keep this strip to edit or reuse, even if the attempt fails.'},()=>{
+  const missing=board.goals.filter(g=>g[4]&&!strip.path.includes(at(g[4]))).map(g=>g[4])
+  add('duet','Play '+board.name,{group:'Strip',disabled:missing.length?'Add marks at '+missing.join(' and ')+'.':'',hint:'Keep this strip to edit or reuse, even if the attempt fails.'},()=>{
     f.lesson='';launch(board,{echo:strip.path.slice(),negative:strip.black})
   })
   add('file','Put the strip away',{hours:0,group:'Strip'},()=>{f.lesson='';c.log('You slip the glass into a sleeve of old newspaper.')})
 }
 
-export function lessons(c,add){
+export function lessons(c,add,old=false){
   const f=c.f
   if(!f.records.heart)return
   for(const [id,board] of Object.entries(duets)){
     if(id!=='bakery'&&!f.records.bakery)continue
     if(id==='hand'&&(!f.records.vine||!f.records.arch))continue
     const r=f.records[id]
+    if(!!r!==old)continue
     add(id,'Rehearse '+board.name,{group:r?'Old duets':'Your second hand',hours:0,
       hint:r?'Best '+r.best+' beats'+(r.lace?' · lace taken':' · lace left')+(r.clean?' · unhurt':''):board.invite},()=>{
       f.lesson=id

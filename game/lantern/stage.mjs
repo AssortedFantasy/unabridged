@@ -1,4 +1,5 @@
 import {square,level,terms,controls,play,optics,echoAt} from './optics.mjs'
+import {weather} from './hulls.mjs'
 
 export function floor(b,lux){
   const rows=[]
@@ -30,7 +31,9 @@ export function view(b,board,help){
     b.goals.length?'Find '+b.goals.map(([p,k,i])=>{
       const goal=board.goals[i]
       return goal[2]+' '+square(p)+' in '+terms[k]+(goal[4]?' with double at '+goal[4]:'')
-    }).join(' · '):'Return to '+square(b.home)+'.',
+    }).join(' · '):b.bailiff<0?'Return to '+square(b.home)+'.':'Trap the bailiff twice.',
+    b.bailiff>=0?'Bailiff '+square(b.bailiff)+' · bottled '+(b.cages.map(square).join(', ')||'none'):'',
+    b.weather?weather[b.weather][1]+' Next in '+(weather[b.weather][2]-b.clock%weather[b.weather][2])+' beats.':'',
     board.lace&&!b.lace?'Optional lace '+board.lace[0]+' in '+terms[board.lace[1]]:'',
     b.foes.map(([p,,day])=>(day?'Shears ':'Hound ')+square(p)+((!!lux[p]===day)?'':' asleep')).join(' · '),
     b.echo.length?(b.negative?'Black':'Bright')+' double * '+square(echoAt(b))+' → '+square(echoAt(b,b.clock+Number(!b.still)))+' · '+b.echo.map((p,i)=>i===Math.min(b.clock,b.echo.length-1)?'['+square(p)+']':square(p)).join(' '):'',
@@ -74,7 +77,7 @@ export function stageActions(c,add,board,finish){
       else f.run=next
     })
   }
-  add('pull','Pull out',{group:'Safety line',hours:0,hint:'Leave this attempt behind. Keep all earlier gains.'},()=>{
+  add('pull','Pull out',{group:'Safety line',hours:0,hint:b.stage==='fleet'?'Abandon this voyage and its unlanded cargo.':'Leave this attempt behind. Keep all earlier gains.'},()=>{
     finish(c,board,b,false)
   })
 }
