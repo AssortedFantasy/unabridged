@@ -28,7 +28,11 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('@clothYard','@clothFlat','site4','placeKilim','site6','lift'),tenant(0),
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
+const hang=s=>a('hanghouses',...[...s].map(n=>'house'+n),'castoff')
 export default [
+ {name:'Ten neighbours and two different moorings',steps:[school,skytrail,fly('yellow','grsglsg'),'cloth:voyage',hang('15432'),
+   a('alight','ridehome'),hang('25314'),hang('51234'),hang('15423'),'cloth:alight'],
+   check:c=>c.at==='court'&&c.has('clothYoke')&&c.done('cloth:allnear')},
  {name:'One original on five rooftops',steps:[fair,fairMoves],
    check:c=>c.done('cloth:returnwind')&&c.f.friends.court===1&&c.f.current.spire.until===c.hour+48&&c.f.bills.fans.length===5},
  {name:'A missing model earns no orders',steps:[fair,'remove:clothCap',fairMoves],

@@ -6,6 +6,7 @@ import {equip,frames,frameDescription} from './airframe.mjs'
 import {showInit,plans,showChoices,announce,lesson} from './airshow.mjs'
 
 export const skyItems={
+  clothYoke:{name:'Little village',desc:'A carved beam. Knock on any of the five doors and you’ll hear a kettle begin to boil.',slot:'charm',traits:{heart:2,spirit:2},tags:'wood art'},
   clothStreamer:{name:'Return ribbon',desc:'It streams into the wind. The end has found its way back to the beginning.',slot:'offhand',traits:{speed:1,sail:2},tags:'textile trim silk'},
   clothAviator:{name:'Suit of twelve markets',desc:'Beautifully stitched, a little loose round the middle.',slot:'body',traits:{speech:2,guile:1,rain:1},tags:'garment textile silk'},
   clothLiftTape:{name:'Lift tape',desc:'A hollow braid. Fit it on a wing at flying school to ride a thermal.',tags:'textile trim cord',value:5},
@@ -37,7 +38,7 @@ function lead(k){
   if(!k.records.star)return 'Follow the yellow tape on The empty bed.'
   if(!k.records.wire)return 'Take Kit up to meet her mother on the wire across the Orr.'
   if(k.rescued.length<5)return 'Under tow · '+k.rescued.length+'/5. Bring down the stars on the Yellow House run. Missing: '+orders.filter(x=>!k.rescued.includes(x[1])).map(x=>x[0]+' at '+x[1]).join(', ')+'. Keep passengers already home.'
-  return 'The new village is taking root. Kit is considering a permanent school above the river.'
+  return 'Visit the Yellow House to arrange the flying village and choose a mooring.'
 }
 export function schoolText(c){
   if(c.at!=='clothSchool')return
@@ -52,6 +53,7 @@ export function skyNote(c){
   const k=c.f.fly
   if(k.air)return 'Resume '+k.air.path.name+' at flying school above the Four-Bar Weaving Shed.'
   if(k.records.green&&k.rescued.length<5)return 'Flying school in the Draper’s Yard. '+lead(k)
+  if(k.rescued.length===5&&!c.f.moor.posted.length)return 'At flying school above the Four-Bar Weaving Shed, sling the five houses of the village from a beam.'
 }
 function ties(c,id){
   if(id==='sheep'){
@@ -138,6 +140,9 @@ export function school(c,add){
   if(k.air)return pilot(c,add)
   if(k.menu==='rig')return frames(c,add)
   if(k.menu==='show')return showChoices(c,add)
+  if(k.rescued.length===5)add('voyage','Board the Yellow House',{group:'Travel',hint:'Sling the village from a beam. The middle house sets a two-way mooring.'},()=>{
+    c.move('clothBeam');c.log('Two yellow wings beat against the air. A ladder falls into your hands.')
+  })
   add('airframe','Cut or rig a wing',{hours:0,hint:'Use four squares from a real roll. The loan wing can fly every course.'},()=>{
     k.menu='rig';c.log('Kit tips out a box of knucklebones and begins sorting them into lefts and rights.')
   })

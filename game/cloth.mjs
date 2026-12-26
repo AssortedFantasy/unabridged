@@ -6,6 +6,7 @@
 // cloth:design and weaver lower material or time costs in industrial work.
 // Flying school at clothSchool. cloth:airwire gives clothGlider. A cable
 // links clothSchool to loomSill once cloth:airgull and loom:up are both set.
+// cloth:village opens clothBeam, with one changeable public mooring.
 import {items,book,row,addTraits,extra,isFinished,fileLabel} from './cloth/book.mjs'
 import {initial,supplyScene,supplies} from './cloth/supply.mjs'
 import {setup,loomScene,loom} from './cloth/loom.mjs'
@@ -16,6 +17,7 @@ import {tailorInit,tailorScene,tailor,details} from './cloth/tailor.mjs'
 import {marketInit,localScene,catwalkScene,fairExit,markets,routes} from './cloth/market.mjs'
 import {pitScene,stairs} from './cloth/stairs.mjs'
 import {skyItems,schoolInit,schoolText,skyNote,school} from './cloth/school.mjs'
+import {beamInit,beamText,village} from './cloth/village.mjs'
 import tests from './cloth/tests.mjs'
 
 // Keep the label with the exact installed copy even in a room with two
@@ -51,6 +53,7 @@ export default {
   id:'cloth',needs:['fen','path'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
   items:{...items,...skyItems},
   places:{
+    clothBeam:{name:'The Yellow House',links:[],desc:'A flight of houses strung out along the river. A schoolroom sways under the beam.'},
     clothSchool:{name:'Flying school',links:['clothLoom'],desc:'A runway of red tiles above the Four-Bar Weaving Shed. In a box of torn sleeves a small determined animal is learning to fly.'},
     clothStairs:{name:'The White Stairs',links:['clothTailor','clothCut'],desc:'One stair goes up the outside of the building. A second descends inside. Everyone here has to pass the woman at the foot of the second stair.'},
     clothYard:{name:'Draper’s Yard',links:['market'],desc:'Two long sheds shut out the noise of the market. Everything in the yard has a price, including the contents of the basket under the cutting table.'},
@@ -63,9 +66,10 @@ export default {
     clothTailor:{name:'Sisters’ Fitting Room',links:['clothYard','clothCut'],desc:'The mirror came from a house clearance. An old man’s name and the sum of his debts are written in pencil on the back.'},
     clothRoad:{name:'The Packet Room',links:['clothYard'],desc:'Letters from the factors are sorted by road and threaded on strings. A cart stands in the alley with its wheels off for repair.'}
   },
-  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),...schoolInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[],repeats:0}),
+  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),...schoolInit(),...beamInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[],repeats:0}),
   actions(c,add) {
     if(c.at==='clothSchool')return school(c,add)
+    if(c.at==='clothBeam'||c.f.moor.posted.length)village(c,add)
     if(c.at==='clothYard') {
       const act=row(add,'Draper’s Yard')
       act('help','Ask the cutter where to start','Learn how to make or buy cloth.',()=>{
@@ -77,6 +81,7 @@ export default {
   },
   scene(c) {
     if(c.at==='clothSchool')return schoolText(c)
+    if(c.at==='clothBeam')return beamText(c)
     if(c.at==='clothYard')return 'Open market cloth at the Cutting Room for a quick start. For a full length, start at Pell’s Shearing Board. '+c.f.rolls.length+' lengths on the rack.'
     return [supplyScene(c),loomScene(c),dyeScene(c),cutScene(c),flatScene(c),tailorScene(c),catwalkScene(c),localScene(c),pitScene(c)].filter(Boolean).join('\n\n')||undefined
   },

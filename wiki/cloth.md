@@ -104,6 +104,10 @@ Reach all five markets in one five-stop flight to add the reverse packet routes 
 
 Fly The empty bed, then The wire across the Orr to earn Kit’s long wings. On the Yellow House flight, each star brings one household down. You keep the ones you’ve caught between successful flights. To catch all five at once use Glide, Haul ahead, Slip, Glide, Pull up, Slip, Glide.
 
+Board the Yellow House when all five households are home. Hang them from left to right. Their weights are 1 for the hives, 2 for the seed beds, 3 for the salt widow, 4 for the chapel and 5 for the smithy. Multiply each weight by its place from −2 to +2 and add the results. Launch for free at zero. At +1 or −1 you need a bar of iron to spend, or Twin sheaves from Gull Lane to keep.
+
+The centre house gives a return journey between the village and a public stop. In weight order the stops are the Yearwood, Red Cantons, Rimhaven, Last Court and Kettle Country. Changing the layout moves the stop. Each new pair of next-door neighbours gives a gift. Launch **15432**, **25314**, **51234** and **15423** in order for all ten introductions. Only the last needs trimming.
+
 ### The common and the register
 
 After shearing, share Madra’s grazing. Take each flock to pasture and clip it. Each has a new lot after 24 hours. With three lots completed, read the rent book. Find the road crew at Houndfell to hold the common jointly. Each grazing then restores the other two fields. Buying privately costs twenty coins and gives six wool plus one skein per spinning job. Either choice closes the claim.
