@@ -46,11 +46,35 @@ Try launching low from Six Pier, casting, gliding clockwise once, banking in, gl
 
 The hospital offers upgrades. After three species you can train a cormorant to close the last two edges of a loop. Rescuing Loft Seven or earning a spur in [Burel](gryphon.md) also brings help with closing and a royal bolt saves two cloth on the second pocket. After settling Burel the birds can close four edges.
 
+### The whale hospital
+
+Bring the doctor fish to Pip, or examine Kettle yourself with Wild 4 or the Brine–Wake charter in [Burel](gryphon.md). Inside, the wind blows in twice, goes still, blows out twice and goes still again. A step with the wind or in still air costs 1 air, against it costs 3. A breath or a note costs 1. Pump at the lip and in town. A bubble crab from Outer 4 or 9 or an air bell adds two to your air supply.
+
+Only walking, waiting a breath and sounding the horns advance the wind. Signal Pip to get out from anywhere. Keep all progress except a tree in your arms. The stair stays open after Kettle takes flight.
+
+### Kettle’s promenade
+
+Reach the moving harbour by chair at the hospital, at a scheduled dock or in the same patch of sky at height 3–7. Leave ordinary mail, races and rescues behind. Kettle starts on a shuttle between Six Pier and the Apron. She keeps moving when you’re away.
+
+Start a route lesson at an ordinary dock with no passengers. Fly a route yourself. Each move that changes spoke or ring takes the whale one hour. She calls at every dock at a waypoint. Circling in place adds nothing. You can land and launch along the way. Teach a return shuttle at another dock or a loop back at the original one. Limit 16 moves, or 20 if you saved the pear tree.
+
+Board passengers and **land them yourself** at the right calls. Late fares pay two coin. Refunds are free. Four different on-time fares earn a Whale whistle. All eight earn a Captain’s chair. Carry the chair or settle Burel to launch right off the promenade.
+
 ## Connections
 
 Winning the postman’s round or buying the Hornet at the pier gives a Hornet wing. In [the dragon valley](wyrm.md), the wing or the racing title unlocks a gust in aerial combat. Sell Heavy pennies at any dock for 4 coin apiece or use them at Supper.
 
 ## Spoilers
+
+### Under the tongue
+
+1. Go from the lip through the chapel to the market. Borrow the saw, go back to the chapel and free the chain. Alternatively bring a glass leech from Inner 9 or use the secret of the distributed dies.
+2. Pump in town and take the arcade to the theatre. Ask for the three notes in the arcade. **Match the sound in the hint.** The wind changes which horn produces it.
+3. For a live tree, start at the lip with a full pump. Go chapel, market, pear wood. Lift the tree, then go arcade, Dead Letter Row, lip and plant. Cutting the wood instead gives two Lightning roots.
+
+Collect letters in town, at the market and on the tail jetty. Open the dispatch case on Dead Letter Row. Bring the bag to the Apron. Find the three actors and teach Kettle a route through the Apron, Sayfair, Blush and Supper. A postman’s round winner can teach it straight from the card. Stage the play at the Apron. The original ending adds two seats. Giving the children the stage unlocks launches from Kettle.
+
+For the eight fares start with the acrobat and twins on the original shuttle. Teach the postman’s round below for the bishop, glassblower, scenery, egg and extradition party. For Linn’s tureen teach a direct shuttle from Blush by running clockwise twice, banking out and landing at Supper. Ride back to Blush to load it.
 
 ### The broken loft
 

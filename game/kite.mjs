@@ -5,8 +5,14 @@
 // Bearings run like the hours on a clock viewed from above. Ring 0 is outside.
 // Optional open-air flight and rescue. Deeds kite:anchor, kite:loft,
 // kite:trialLoft / kite:freeLoft. Reward kiteHarness.
+// Hospital, living harbour and theatre in kite/{seine,belly,harbour,letters}.
+// Deeds kite:inside, harbour, route, letters, master, line, naturalist.
+// f.whale holds the active route, f.belly the town. See gryphon for Burel.
 import {adjust,sideNote,unhook,pilotScene,skyControls,openDock,loft,loftScene} from './kite/outer.mjs'
 import {catchItems,netScene,castHint,tow,seine,workshop} from './kite/seine.mjs'
+import {whalePlaces,wardText,insideText,inside,ward} from './kite/belly.mjs'
+import {trace,whaleAir,whaleDock,timetables,deckActions,platform,wake} from './kite/harbour.mjs'
+import {letters,lettersText} from './kite/letters.mjs'
 const rings=['Rim','Belt','Eye']
 const dial=n=>((n%12)+11)%12+1
 const address=(r,n)=>rings[r]+' '+dial(n)
@@ -74,6 +80,7 @@ function course(f,h,turn,steps=1,dr=0){
 function drop(c,reason) {
   const f=c.f
   unhook(c)
+  f.lesson=null
   f.duel=null; f.parcel=''; f.race=null; f.rider=false
   c.move('kitePier')
   c.log(reason+' The sky pulls away in layers, like old wallpaper. A net gathers you up. Three hours’ worth of other people’s laundry comes down on your head. You lose 4 health and any freight.')
@@ -89,6 +96,7 @@ function fly(c,change,why){
   const f=c.f,h=c.hour+1
   tow(c,change)
   Object.assign(f,change)
+  trace(c)
   if(f.laying&&f.left<0)unhook(c)
   f.piloted=c.hour
   c.log(why+' '+where(f)+'.')
@@ -189,6 +197,7 @@ function cockpit(c,add){
     steer('mend',quick?'Patch two panels in place':'Stitch wing · −1 height',{hp:Math.min(fabric(f),f.hp+(quick?2:1)),z:f.z-(quick?0:1)},'You sew till the whistling stops.','Rigging',{cost:{cloth:1}})
   }
   skyControls(c,add,steer)
+  whaleAir(c,add)
   seine(c,add)
   if(f.r===1&&h>=f.clear)for(const [enemy,n,z] of [['Pie',dial(h),5],['Crown',dial(-h),9]]){
     if(n!==f.n||Math.abs(z-f.z)>2)continue
@@ -450,6 +459,8 @@ function dock(c,add){
   }
   if(f.laying)return
   seine(c,add)
+  whaleDock(c,add)
+  letters(c,add)
   if(at==='kitePier'){
     add('ward','Visit the whale hospital',{group:'Pier',hours:0,hint:'Borrow a cloud net and help a beached sky whale.'},()=>{
       c.move('kiteWard');c.log('Down three steps at the end of a jetty stands a doctor wearing a very large white glove. Beyond her on the shingle of a cloud lies a whale the size of a county.')
@@ -502,7 +513,9 @@ function dock(c,add){
 }
 function scene(c){
   const f=c.f,air=c.at==='kiteAir',at=c.at
-  if(at==='kiteWard')return '“Doctor fish,” says the woman with the glove. “Outer 6. Just off the pier. Start there.”\n'+netScene(c)
+  if(at==='kiteWard')return [wardText(c),netScene(c)].filter(Boolean).join('\n')
+  if(at==='kiteInside')return insideText(c)
+  if(at==='kiteDeck')return timetables(c)
   if(at==='kiteLoft')return loftScene(c)
   if(!air&&!ports[at]&&at!=='kiteMint')return
   const bits=[]
@@ -532,10 +545,12 @@ function scene(c){
   }
   if(owesLine(f))bits.push('Linn wants a rope at Supper or a fresh prize from the Crown packet.')
   if(f.openAir)bits.push(pilotScene(c))
-  if(f.seine&&netScene(c))bits.push(netScene(c))
+  if(f.seine)bits.push(netScene(c))
+  if(f.whale)bits.push(timetables(c))
+  if(f.belly?.bag&&ports[at])bits.push(lettersText(c))
   if(f.race)bits.push('Round · '+(c.hour-f.race.start)+'/16 h. Next · '+ports[Object.keys(ports)[f.race.i%5]][2]+'.')
   if(f.chart)bits.push(charts,lesson)
-  return bits.join('\n\n')
+  return bits.filter(Boolean).join('\n\n')
 }
 const start=['go:green','go:woods','go:fell','go:sky','kite:pier']
 const K=s=>s.split(' ').map(a=>'kite:'+a)
@@ -544,6 +559,8 @@ export default {
   id:'kite',title:'The Weight of a Penny',
   guide:{at:'sky',text:'Borrow a kite at Six o’Clock Pier, fly the post and search the clouds for a missing mint.'},
   places:{
+    ...whalePlaces,
+    kiteDeck:{name:'Kettle’s promenade',desc:'A mile of striped canvas awnings swaying from side to side. Behind the funnel a little girl leases deck chairs by the minute.'},
     kiteWard:{name:'The whale hospital',desc:'Very small beds await the convalescence of very large creatures. A painted sign asks visitors to leave their umbrellas outside.'},
     ...Object.fromEntries(Object.entries(ports).map(([id,[,,name,desc]])=>[id,{name,desc,links:[]} ])),
     kiteAir:{name:'The Wheel of Air',desc:'You ride astride a wooden spar. The whole country turns about a white column of rising cloud.'},
@@ -552,6 +569,9 @@ export default {
   },
   items:{
     ...catchItems,
+    kitePip:{name:'Lamp pear pip',desc:'A live seed from the orchard of Under.',tags:'seed fruit light',value:9},
+    kiteWhistle:{name:'Whale whistle',desc:'A living harbour knows your voice.',tags:'instrument bone',slot:'offhand',traits:{heart:1,sail:2},value:14},
+    kiteChair:{name:'Captain’s chair',desc:'A folding chair with its own silk canopy and a pair of little wings.',tags:'cloth furniture sail',slot:'mount',traits:{speed:2,haul:3,sail:2},value:30},
     kitePearl:{name:'Naturalist’s pearl',desc:'Ten varieties of cloud fish live in its depths.',tags:'gem pearl',slot:'charm',traits:{wild:2,sight:2},value:25},
     kiteBone:{name:'Hornet wing',desc:'A spar of hollow bone. Rig for racing at Six Pier.',tags:'bone wing sail',slot:'back',traits:{sail:2,speed:1},value:9},
     kiteGlass:{name:'Lightning root',desc:'Crack in flight for up to six height. Strike the storm above height 6 or visit Blush.',tags:'glass storm lightning',value:7},
@@ -564,7 +584,11 @@ export default {
   scene,
   actions(c,add){
     const f=c.f,at=c.at
+    if(at==='kiteDeck')deckActions(c,add)
+    if(at==='kiteInside')inside(c,add)
     if(at==='kiteWard'){
+      ward(c,add,wake)
+      platform(c,add)
       workshop(c,add)
       add('leaveWard','Return to Six Pier',{group:'Travel',hours:0},()=>{c.move('kitePier');c.log('The doctor peers into the crook of her thumb.')})
     }
@@ -593,10 +617,11 @@ export default {
   journal(c){
     const f=c.f
     if(!f.spoke)return
-    return [f.search?clues(f):'Borrow a sinker at Six Pier off the Blue Stair.',freight(f),f.wanted?'Wanted by the Collector. Buy a substitute at Supper.':''].filter(Boolean).join(' ')
+    return [f.search?clues(f):'Borrow a sinker at Six Pier off the Blue Stair.',freight(f),f.wanted?'Wanted by the Collector. Buy a substitute at Supper.':'',f.belly&&!f.whale?'Free Kettle’s three anchors at the whale hospital.':'',lettersText(c)].filter(Boolean).join(' ')
   },
   after(c){
     if(c.f.net&&c.at!=='kiteAir')c.f.net=null
+    if(c.f.lesson&&!ports[c.at]&&c.at!=='kiteAir'&&c.at!=='kiteWard')c.f.lesson=null
   },
   tick(c,from,to){
     const f=c.f
@@ -619,7 +644,13 @@ export default {
 
 const hunt=[start,K('search low cw1 cw1 cw1 in land case swear1 low cw1 cw1 cw1 in land clay fan fan huff huff quench launch out out cw2 cw1 land play launch cc1 in sink1 catch cut out cw1 land wake launch in cw1 cw1 circle sink1 sink1 sound meet tip0 tip0 tip1')]
 const cast=[start,K('ward net leaveWard low cast cw1 in cc1 out haulNet land ward')]
+const chorus=[0,1,2].map(i=>c=>'kite:call'+((c.f.belly.key[i]+[1,0,2][i])%3))
+const patient=[cast,K('patient inside tochapel tomart rent askLetter tochapel saw tobeach pump toletter totown askLetter pump toarch directions toear topier askLetter toear'),chorus,K('cord inside toletter mailbag cord inside tochapel tomart topear liftTree toarch toletter tobeach plant cord wakeWhale')]
+const timetable=[patient,K('onflier ridekiteApron offflier ashore room awaitWhale boardWhale onseed ridekitePier offseed ashore'),Array(3).fill('wait'),K('route low cw2 cw1 in land low cw2 cw1 in land low cw2 cw1 out out land launch cw1 in land launch out cw2 land teachRoute')]
 tests.push(
+  {name:'The theatre goes on tour',steps:[timetable,K('boardWhale onbishop ridekiteSay offbishop ashore actor awaitWhale boardWhale onjar ridekiteBlush offjar ashore actor awaitWhale boardWhale onplay ridekiteApron offplay onwhale ridekiteSupper offwhale ashore actor awaitWhale boardWhale onlaw ridekiteSay offlaw ridekiteApron ashore inside boardWhale ridekiteBlush ashore route launch cw2 cw2 out land teachRoute boardWhale ridekiteBlush onsoup ridekiteSupper offsoup')],check:c=>c.f.reunion.end==='inside'&&c.has('kiteWhistle')&&c.has('kiteChair')},
+  {name:'A moving harbour',steps:[patient,K('onflier ridekiteApron offflier onseed ridekitePier offseed')],check:c=>c.f.whale.tips===11&&c.f.belly.bag&&c.has('kitePip')},
+  {name:'Teach a shuttle',steps:[patient,K('ashore route launch cw1 cw1 cw1 in land teachRoute boardWhale ridekitePier onbishop ridekiteSay offbishop')],check:c=>c.f.whale.done.bishop},
   {name:'A doctor aboard',steps:cast,check:c=>c.has('kiteDoctor')&&!c.f.net&&c.at==='kiteWard'},
   {name:'A doubled line empties itself',steps:[start,K('ward net leaveWard low cast cw1 cc1')],check:c=>!c.f.net.cells.length}
 )
