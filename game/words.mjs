@@ -1,3 +1,8 @@
+import {campaigns} from './words/replays.mjs'
+// The third echo, summer ring, embassy and conditional desk live under words/.
+// words:matchbell sends a charter to Qes. See under.mjs for the other crossings.
+import {pitPlaces,pitItems,pitScene,pitActions,pitNote} from './words/under.mjs'
+import {automate,note,writing} from './words/if.mjs'
 // Exports wdSchool (off ruin), wdFlake, wdExam, wdQuill.
 // Marks words:student, words:graduate, words:disperse, words:freehold, words:flight.
 // words:letter resolves Mole’s errand. f.letter changes his flights permanently.
@@ -126,7 +131,7 @@ function endings(c,add,p,repeat=''){
   if(f.choir) spell('choir','La · chorus','Move one of each quality together.')
 
   if(f.lark&&!exam) spell('echo','En · echo','Move one now and try again three times, every two hours.')
-  if(!exam&&f.turn&&(c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
+  if(!exam&&f.turn&&(c.wears('wordsCup')||c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
     spell('unwind','Ur · reverse the twist','Change one '+qualities[i]+' into one '+qualities[(i+2)%3]+'.')
 }
 const field = {
@@ -326,6 +331,7 @@ const wings=[council,cast(1,'bell','stove'),wd('mole'),wd('lark'),'go:ruin','go:
   cast(1,'pass','quill'),cast(2,'quill','pass','one'),wd('launch')]
 const fly=[wings,wd('sailruin'),'go:wdSchool']
 const tests=[
+  ...campaigns(council,cast),
   {name:'A private reply',steps:[wings,wd('sailcoast'),cast(1,'coast','quill'),cast(2,'coast','quill'),cast(0,'stove','coast'),wd('post'),wd('sailpass')],check:c=>c.done('words:letter')&&c.at==='pass'&&!c.f.bank.quill[0]&&c.f.bank.coast[0]===3},
   {name:'A shout without heat',steps:[wings,wd('sailcoast'),cast(2,'snow','coast'),wd('hail'),cast(2,'stove','quill'),wd('sailruin')],check:c=>c.done('words:letter')&&c.at==='ruin'&&c.f.bank.quill[2]===1},
   {name:'Recite a working line until the bell goes quiet',steps:[start,cast(2,'bell','snow','one'),wd('repeat'),wd('repeat'),wd('listen')],check:c=>c.f.bank.snow[2]===3&&c.f.bank.bell[2]===0},
@@ -360,21 +366,23 @@ export default {
   id:'words',title:'The School of Cases',
   guide:{at:'ruin',text:'Take the empty stool at the School of Cases to move heat, weight and voice between things.'},
   places:{
+    ...pitPlaces,
     wdSchool:{name:'The School of Cases',links:['ruin'],desc:'Under the broken keep wall, a class of two. A boy makes paper wings. A girl with a tuning fork watches the teacher doze. In the schoolyard a patch of snow keeps its shape in all weathers.'},
     wdFlake:{name:'Stint, on the Wrong Side of Winter',links:[],desc:c=>aftermath[c.f.end]||'A plough stands up on its end. Along the share, in the crooked script of a child with a great deal of time, someone has cut the names of all the days of the week.'},
     wdExam:{name:'The Oral Examination',links:[],desc:'A hen, an egg, a fox. Give each 2 heat, 2 weight and 2 voice. The models reset between papers. Leaving forfeits the current paper only.'}
   },
-  items:{wdQuill:{name:'Lead-shod quill',slot:'tool',tags:'metal lead ink tool',traits:{focus:1},value:16,desc:'Wear for 1 fire, guard or speech per 3 heat, weight or voice stored. Zero weight gives 1 speed. At Lore 4 or with a survey licence, take a field impression.'}},
+  items:{...pitItems,wdQuill:{name:'Lead-shod quill',slot:'tool',tags:'metal lead ink tool',traits:{focus:1},value:16,desc:'Wear for 1 fire, guard or speech per 3 heat, weight or voice stored. Zero weight gives 1 speed. At Lore 4 or with a survey licence, take a field impression.'}},
   bonuses(c){
     if(!c.f.student||!c.wears('wdQuill'))return
     const [h,w,v]=c.f.bank.quill
     return {fire:Math.floor(h/3),guard:Math.floor(w/3),speech:Math.floor(v/3),speed:Number(!w)}
   },
-  init:()=>({student:false,bank:Object.fromEntries(Object.entries(first).map(([id,row])=>[id,[...row]])),used:{},hosts:[],grade:0,draft:null,echo:null}),
+  init:()=>({student:false,bank:Object.fromEntries(Object.entries(first).map(([id,row])=>[id,[...row]])),used:{},pit:null,upper:null,lower:null,desk:'',hosts:[],grade:0,draft:null,echo:null}),
   tests,
   scene(c){
     const f=c.f
     if(!f.student) return
+    if(c.at==='wordsUnder'||c.at==='wordsField')return pitScene(c)
     const d=current(c)
     const details=[]
     if(onPaper(c)){
@@ -391,14 +399,21 @@ export default {
     if(f.echo) add('stop','Silence the echo',{group:'Spelling',hours:0,hint:phrase(f.echo.p)+' · '+f.echo.left+' remaining.'},()=>{
       f.echo=null; c.log('You press your tongue to the nib. Silence.')
     })
+    if(c.at==='wordsUnder'||c.at==='wordsField'){pitActions(c,add,delta);return}
     if(!canWrite(c)) return
     write(c,add)
     if(current(c)) return
+    pitActions(c,add,delta)
+    writing(c,add,phrase,delta)
     quill(c,add)
     if(c.at==='wdSchool') lessons(c,add)
     else if(c.at==='wdFlake') village(c,add)
     else if(onPaper(c)) examination(c,add)
     else if(remote(c))outdoors(c,add)
+  },
+  after(c,a,prev){
+    if(c.f.desk&&c.at!=='wdSchool')c.f.desk=''
+    automate(c,a,prev,enact,phrase)
   },
   tick(c,from,to){
     const f=c.f
@@ -416,6 +431,8 @@ export default {
     if(f.mole===1) notes.push('Mole needs a weightless kite with at least 2 voice on the High Drovers’ Road.')
     if(f.mole===2&&!f.letter) notes.push('Help Mole deliver his letter at Shingle Bay.')
     if(f.echo) notes.push('Echo · '+phrase(f.echo.p)+' · '+f.echo.left+' left, next in '+(f.echo.next-c.hour)+'h.')
+    if(pitNote(c))notes.push(pitNote(c))
+    if(f.upper||f.lower)notes.push(note(f,phrase))
     return notes.join(' ')
   }
 }

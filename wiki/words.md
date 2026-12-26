@@ -47,9 +47,29 @@ Each task spends some of the local charge. A weightless maypole or truck gains w
 | High Drovers’ Road | Kite at 4+ heat | 2 cloth and 1 rope |
 | Saint Orra’s Keep | Flag at 4+ voice | 2 ink |
 
+## The third echo
+
+After the council, **Follow the third echo** in Stint or the schoolyard. Your choice of a home for Stint can wait. There is a second village here, and its children play a game with living pieces. You can leave between matches or concede at any time without losing pieces. A concession ends your winning streak.
+
+Choose three figures. Each starts with 10 life. Each round, move a quality between any two living figures, exchange two of your lanes, or let the pieces act unaided. Preview the coming round above your controls. You can rewind a completed round while the match is still in progress. That returns you to just after your spell with another move to spend.
+
+- High **voice** acts first. Ties favour you on odd rounds, the opposition on even rounds, then the leftmost figure.
+- Ordinary hits deal 1 plus **heat**, less half the target’s **weight** rounded down. Every hit does at least 1. Pieces strike opposite them first and wrap round to the right if that lane is empty.
+- Read the pieces to see who breaks those rules. Local rules apply just before combat each round. At the end of round ten, you need more total life to win.
+- The common lines take heat from the opponent directly across from you. To reach across lanes or move weight and voice, use **Spell across the lines**. Your school lessons carry over.
+- After the gate, make the last line a standing order. Choose when it should repeat before your next spell. It follows the lanes even after a swap. Lark’s lesson or a job in [Qes](djinn.md) lets you use it at the gate too.
+
+### The conditional desk
+
+After winning at the gate, return to the school. Cast an ordinary spell, open the desk, copy the line to the upper or lower slot and choose a trigger. Each costs one bottle of ink of the conditional from a victory, or ordinary ink if you have none. You can also spend battle ink to refill a quill quality at the desk.
+
+The upper clause acts first. Each tries to recite after every matching action anywhere until it has **six successful casts**. It remembers the actual objects even if you leave the field station or erase an impression. En copies as Et. A failed cast spends no charges. Erase a clause for free at the desk.
+
 ## Connections
 
 Students have extra ways to repair the signal and clear the siding at [Little Sunday](loop.md). Graduates can operate its brake alone. Bring Wool from [the Ninth Borough](logic.md) to school to borrow the bell’s voice.
+
+Enter the lamp of [Qes](djinn.md) to bring a new figure and an embassy match to the other Stint. The quill helps steer on the moon. Grind a jar of moon sand at the desk for three bottles of battle ink. The six words of Qes earn an extra rewind in each match.
 
 ## Spoilers
 
@@ -86,3 +106,19 @@ Learn Is, La and Ek. The practice models are separate from your ordinary objects
 3. Use Ek for all three. Ash from hen to egg, I from egg to fox, Ash from fox to hen.
 
 Graduation pays 12 coin. Teaching a class afterwards spends 3 bell voice for 7 coin and 1 ink.
+
+### Two summers
+
+The starting team can win the gate match. Take heat on the right before round one, take it on the left before round two, then let the pieces finish. With the same three you can beat the embassy by borrowing right, borrowing left and advancing again. Its charter opens the way to teaching inside the lamp.
+
+Help two wards to reach Pate. A victory and a schoolyard project each count for the same ward, but you can do both for different pieces. All three projects earn Future imperfect for an extra rewind. Three victories in a row in the summer ring can earn it too.
+
+| Project | What it spends | Lasting effect |
+| --- | --- | --- |
+| Tax | 5 bell voice, 2 stove heat | Start with 2 extra heat on the right |
+| River | 5 snow weight, 1 bell weight | Start with 2 extra weight on the left |
+| Feast | 3 stove weight, 3 quill voice | Heal the centre for 2 after each round it survives |
+
+In the collision, put the black dog on your right. Pour the enemy bell’s voice into it first. The louder team takes heat from the other before anyone strikes.
+
+The settlement is permanent. A school on the boundary gives repeatable ink and stove heat. The private meeting gives a cup that permits Ur after learning Ek while worn. Looking down another well requires helping all three wards and either surveying Stint, graduating or opening the school in Qes. It recruits the word If and lets you challenge your own reversed team in the summer ring. Your original settlement of Stint stays in force.
