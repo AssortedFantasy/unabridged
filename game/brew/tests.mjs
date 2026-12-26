@@ -43,4 +43,5 @@ tests.push({name:'inspection glasses',steps:[start,pair(4,1),'wear:brewPrism','g
 
 tests.push(
   {name:'a remembered eye',steps:[born,b('dive0','will4','will4')],check:c=>c.f.child.delve.song===5&&c.f.child.delve.known.includes(4)},
+  {name:'Minnow reads a country',steps:[live,'go:brewHouse','go:brewMapRoom',b('maps','model0','doctor1','pipe1','unpour','doctor4','accentstrain','pipe0')],check:c=>c.f.country.game.ink===3&&c.f.country.game.helped&&c.f.country.game.links===1},
   {name:'go quiet between beats',steps:[born,b('dive0','will4','pause','will4','kin')],check:c=>c.f.child.gates[0]==='kin'})

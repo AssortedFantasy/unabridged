@@ -32,7 +32,7 @@ export const familyHelp=[
   'Clean two extra points. Spill a point three signs past the inlet.'
 ]
 export const fresh=(id,ink=2)=>({
-  id,q:[...districts[id].start],t:0,last:-1,used:-1,links:0,spill:0,ink,accent:'',lastPair:[],history:[]
+  id,q:[...districts[id].start],t:0,last:-1,used:-1,links:0,spill:0,ink,accent:'',pet:-1,helped:false,lastPair:[],history:[]
 })
 export const pair=(b,kit,k)=>{
   const rev=(b.id===6&&b.t%2===1)!==(b.accent==='reverse')
@@ -47,22 +47,29 @@ export const done=b=>b.t>=districts[b.id].pulses.length
 export const failed=b=>b.spill>=4
 export function simulate(b,kit,k){
   const {id,accent}=b, t=b.t+1, xy=pair(b,kit,k),[i,j]=xy,h=nature(xy)
-  let q=[...b.q],link=b.last===i
+  let q=[...b.q],link=b.last===i||b.pet===4
+  if(b.pet===1)q[i]=Math.max(0,q[i]-3)
   const take=Math.min(q[i],3+Number(link)+Number(h===2))
   const clean=accent==='strain'?take:Math.min(take,1+Number(link)+(h===1?1:h===5?2:0))
   q[i]-=take;q[j]+=take-clean
   if(h===3)[q[i],q[j]]=[q[j],q[i]]
   if(h===4)q[j]=Math.max(0,q[j]-1)
   if(h===5)q[next(i,3)]++
+  if(b.pet===2){
+    const top=rank(q)[0]
+    q[top]=Math.max(0,q[top]-3)
+  }
   if(id===3&&t%3===0)for(const n of rank(q).slice(0,2))q[n]=Math.max(0,q[n]-1)
   const hits=[...districts[id].pulses[t-1]]
   if(id===2&&t%2===1)hits.push(j)
   if((id===5&&t>1&&!link)||(id===7&&t%3===0))hits.push(i)
+  if(b.pet===0)for(const n of new Set(hits))hits.splice(hits.indexOf(n),1)
   let salt=h===0?2:0
   for(const n of hits){
     if(accent==='wall'&&n===j)continue
     if(n===i&&salt>0){salt--;continue}
-    q[n]++
+    if(b.pet===3)q[rank(q).at(-1)]++
+    else q[n]++
   }
   if(t%2===0){
     if(id===1||id===7)q.unshift(q.pop())
@@ -70,7 +77,7 @@ export function simulate(b,kit,k){
   }
   const over=q.reduce((sum,v)=>sum+Math.max(0,v-5),0)
   return {
-    id,q:q.map(x=>Math.min(x,5)),t,last:j,used:k,links:b.links+Number(link),spill:b.spill+over,
-    ink:b.ink-Number(!!accent),accent:'',lastPair:xy
+    id,q:q.map(x=>Math.min(x,5)),t,last:j,used:k,links:b.links+Number(link),spill:Math.max(0,b.spill+over-(b.pet===5?3:0)),
+    ink:b.ink-Number(!!accent)+Number(b.pet===4),accent:'',lastPair:xy,pet:-1,helped:b.helped||b.pet>=0
   }
 }

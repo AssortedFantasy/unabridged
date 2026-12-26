@@ -65,7 +65,7 @@ export function roosts(c,add){
     })
   }
   for(const r of f.roosts){
-    const name=c.place(r.at).name,local=r===here, n=ready(c,r),fare=local||f.fate==='leave'?0:1
+    const name=c.place(r.at).name,local=r===here, n=ready(c,r),fare=local||f.fate==='leave'||here&&f.verdict==='law'?0:1
     if(!local)fly('fly'+r.at,r.at,1)
     if(n)add('call'+r.at,'Collect '+n+' '+special(c,r.at)+' · '+name,{hours:0,group:'Parcels',hint:fare?'Spend one tide.':'Free collection.',disabled:fare?short:''},()=>{
       f.tides-=fare;c.give(yieldAt[r.at],n)

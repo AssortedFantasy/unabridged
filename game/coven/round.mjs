@@ -153,6 +153,38 @@ export function after(c,a,s){
 export function chairs(f){
   return f.chairs.map((x,i)=>describe(f,i)).join('\n')
 }
+// Score pages are values. A singer or traced tool on one page must not
+// become a reference into the working round before a save/reload.
+function copyRound(f){
+  return {
+    chairs:f.chairs.map(x=>({...x})),pointer:f.pointer,source:f.source,
+    model:f.model,rubbing:f.rubbing?{...f.rubbing}:null
+  }
+}
+function restore(c,sheet){
+  const f=c.f,part=copyRound(sheet)
+  if(f.chairs.length>part.chairs.length){
+    const who=f.members.find(k=>!part.chairs.some(x=>x.who===k))
+    part.chairs.push({who,skin:true,when:'road',off:true})
+  }
+  Object.assign(f,part)
+  f.beats=0;f.listen=false
+  c.log(sheet.title+' · '+roundNote(c))
+}
+export function scores(c,add,local=false){
+  const f=c.f
+  const group=local?'Rolls of music':'Pocket rounds'
+  f.scores.forEach((sheet,i)=>{
+    if(sheet)add('sing'+i,'Sing '+sheet.title,{group,hours:0,hint:chairs(sheet)+'. Restore these singers, their signals, Jo’s model and Mally’s source.'},()=>restore(c,sheet))
+    if(local)add('write'+i,sheet?'Write over '+sheet.title:'Write roll '+(i+1),{
+      group,hours:0,input:{label:'Name this round',initial:sheet?.title||'Round '+(i+1),limit:30},
+      hint:'Keep the current chairs, next singer, marked action and models. Sing again from an open pin.'
+    },title=>{
+      f.scores[i]={...copyRound(f),title:title||'Round '+(i+1)}
+      c.log('You tuck the paper under the goose’s wing. You can sing this round at any outdoor station.')
+    })
+  })
+}
 export function firstChairs(found){
   return (found?[3,4,5]:[0,1,2]).map((who,i)=>({who,skin:who===3,when:['road','skill','sleep'][i],off:false}))
 }
@@ -200,6 +232,7 @@ export function editRound(c,add){
     menu('back','Return to all chairs',()=>{f.menu='round';c.log('You put the chalk down.')})
     return
   }
+  if(f.bird)scores(c,add,true)
   f.chairs.forEach((y,j)=>menu('edit'+j,describe(f,j),()=>{f.edit=j;f.menu='chair';c.log(mode(y).name+' offers the chalk.')},effect(f,y)))
   menu('listen',f.listen?'Stop listening':'Mark my next task',()=>{
     f.listen=!f.listen;c.log(f.listen?'Wear the pin. The next timed task except travel, wait, rest or witchcraft becomes your mark.':'The goose tucks its head under its wing.')

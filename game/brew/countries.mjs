@@ -33,11 +33,20 @@ const accents={
 }
 const award=(c,i,j)=>{
   const [, , ,drug,material]=lands[i].ways[j]
-  return 'On a house call, choose '+named(c,drug)+' or '+named(c,material)+' and return to the map room.'
+  return 'House call · '+named(c,drug)+' here or carry '+named(c,material)+' back to the map room. Boiler marrow moves '+(j?'backwards':'forwards')+'.'
 }
 const table=(q,i)=>signs[i]+' '+q[i]+'/5'
 const current=b=>tape(b)[b.t]
-const pourName=(b,kit,k)=>label(pair(b,kit,k))+(pair(b,kit,k)[0]===b.last?' · link':'')
+const pourName=(b,kit,k)=>label(pair(b,kit,k))+(pair(b,kit,k)[0]===b.last||b.pet===4?' · link':'')
+const motions=[
+  ['Grow','Block one incoming point at each sign.'],
+  ['Bite','Eat up to three at the inlet before pouring.'],
+  ['Burn','Burn three in the hottest dish after pouring. Ties start at Root.'],
+  ['Dart','Aim each unblocked point at the coolest dish. Ties start at Shell.'],
+  ['Read','Count this pour as a link and recover one ink.'],
+  ['Fold','Erase up to three spill, including this tide’s excess.']
+]
+const changeText=x=>x>0?'spill '+x:x<0?'recover '+(-x)+' spill':'no new spill'
 const clever=b=>!b.spill&&b.links>=3
 const extra=b=>b.spill<=1&&b.q[signAt(b.id)]<=3
 function ready(c,i){
@@ -69,6 +78,7 @@ export function clinicScene(c){
     d.title+' · tide '+(b.t+1)+'/'+tape(b).length+' · spill '+b.spill+'/4 · '+b.ink+' ink'+(b.accent?' · '+accents[b.accent][0]:'')+'.',
     levels(b.q),
     'Incoming · '+current(b).map(x=>signs[x]).join(' + ')+'. '+rules[b.id],
+    b.pet>=0?c.f.child.name+' · '+motions[b.pet][0]+'. '+motions[b.pet][1]:'',
     b.last<0?'Lift stain before the tide. Up to 5 fits per dish. Four excess points in total ruin the model.':'Link from '+signs[b.last]+' for an extra lift and clean. '+b.links+' links.',
     'For the second settlement, finish with at most 1 spill and '+signs[signAt(b.id)]+' at 3 or less.'
   ].join('\n')
@@ -87,7 +97,8 @@ function pipes(c,add){
   }
   for(let j=0;j<6;j++){
     const have=known(c,i,j)
-    const sample=Object.keys(c.state.bag).find(k=>!c.wears(k)&&signsOf[k]?.[0]===i&&signsOf[k][1]===j)
+    const sample=Object.keys(c.state.bag).filter(k=>!c.wears(k)&&signsOf[k]?.[0]===i&&signsOf[k][1]===j)
+      .sort((a,b)=>(c.item(a).value??100)-(c.item(b).value??100))[0]
     add('outlet'+j,(have?'Fit ':sample?'Copy '+named(c,sample)+' · ':'Learn ')+label([i,j]),{
       hours:0,hint:familyHelp[nature([i,j])]+(!have&&sample?' Consume this sample permanently.':''),
       cost:!have&&sample?{[sample]:1}:{},disabled:have||sample?'':'Fire the pair at the still.'
@@ -132,12 +143,20 @@ function therapy(c,add){
     for(let k=0;k<6;k++){
       const xy=pair(b,s.kit,k),r=simulate(b,s.kit,k),spill=r.spill-b.spill
       add('pipe'+k,pourName(b,s.kit,k),{
-        hours:0,group:'Pour before the tide',hint:levels(r.q)+' · '+(spill?'spill '+spill+(failed(r)?' · model lost':''):'no spill')+'. '+familyHelp[nature(xy)],
+        hours:0,group:'Pour before the tide',hint:levels(r.q)+' · '+changeText(spill)+(failed(r)?' · model lost':'')+'. '+familyHelp[nature(xy)],
         disabled:b.used===k?'Cooling for this tide.':''
       },()=>{
         const {history,...last}=b
-        s.game={...r,history:[...history,{...last,accent:''}]}
-        c.log(path(xy)+' · '+levels(r.q)+'. '+(spill?'Spilled '+spill+'. ':'')+(done(r)&&!failed(r)?'The last wave passes over the model.':''))
+        s.game={...r,history:[...history,{...last,accent:'',pet:-1}]}
+        c.log(path(xy)+' · '+levels(r.q)+' · '+changeText(spill)+'. '+(done(r)&&!failed(r)?'The last wave passes over the model.':''))
+      })
+    }
+    const a=c.f.child
+    if(a.road&&!b.helped)for(const m of new Set([a.body,a.mind,a.instinct,a.trait].filter(Number.isInteger))){
+      add('doctor'+m,(b.pet===m?'Cancel · ':'')+motions[m][0],{
+        hours:0,group:a.name+' · once per model',hint:motions[m][1]+' Works with ink.'
+      },()=>{
+        b.pet=b.pet===m?-1:m;c.log(b.pet<0?a.name+' settles in your lap.':a.name+' climbs onto the rim. '+motions[m][1])
       })
     }
     for(const a of options)add('accent'+a,(a===b.accent?'Cancel · ':'')+accents[a][0],{

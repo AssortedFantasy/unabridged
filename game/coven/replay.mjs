@@ -7,8 +7,16 @@ const join=[start,w('join'),pin],found=[start,{id:'coven:found',answer:'Twelve Q
 export const street=(i,j=0)=>w('street'+i,...walks[i][j].map(n=>'lamp'+n),'accept'+j)
 export const crossing=[join,w('teach','dive'),street(0)]
 export const dusk=(j=0)=>[crossing,...[1,2,3,7,4,5,6,8].map(i=>street(i,j))]
+const firstRide=[crossing,w('wake','hunt','startride','runwoods','runfell')]
+const iron=[firstRide,w('runred','finishride','startride','runglass','runorchard','runvine','runfree','finishride','startride')]
+const wild=[firstRide,w('runsky','finishride','startride','runfell','runred','runglass','runorchard','runvine','runsteppe','finishride','startride')]
 export const tests=[
-  {name:'Mally plays the spoons',needs:['brew'],steps:[
+  {name:'A tune under a wing',steps:[crossing,w('wake','round'),{id:'coven:write0',answer:'Long Walk'},w('edit0','off','back','finish'),g('fen'),w('open','sing0'),g('woods')],check:c=>c.f.scores[0].pointer===0&&c.f.pointer===1&&c.f.leaps===2},
+  {name:'the herd elects a keeper',steps:[iron,w('runcourt','runruin','runpass','runmine','rununder','runstill','aid1','rununder','aid2','runfen','verdictlaw')],check:c=>c.has('covenBridle')},
+  {name:'burn the old appointment',steps:[wild,w('runvine','runfree','runcourt','runstill','rununder','runfen','verdictfree')],check:c=>c.has('covenStag')&&c.f.herd==='steppe'},
+  {name:'stand in your shadow’s path',steps:[crossing,w('wake','hunt','startride','runwoods','leavehunt'),g('fen','woods','fell'),w('open','hunt','runfell')],check:c=>c.f.hunt.life===4},
+  {name:'a new keeper',steps:[iron,w('runcourt','runstill','rununder','runfen','verdictcrown')],check:c=>c.has('covenHorn')},
+  {name:'Mally plays the spoons',steps:[
     crossing,w('wake'),g('fen','brewHouse','brewMapRoom'),'brew:maps','brew:model6',...Array.from('03201241',k=>'brew:pipe'+k),'brew:settle1',
     g('brewHouse','fen','covenPool'),w('doctor','round','edit0','elect6','first','back','finish'),g('fen')
   ],check:c=>c.has('brewKnot')&&c.f.source===2&&c.done('coven:doctor')},

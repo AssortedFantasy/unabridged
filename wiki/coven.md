@@ -12,7 +12,7 @@ At outdoor stations such as Hartwood and Candle Fen, open the pin to plant a roo
 
 ### Who sits at the table
 
-Your first three singers depend on the coven you choose. Founding gives one extra roost. Joining starts you with two tides. Both choices are permanent. You can recruit the rest below the pool.
+Your first three singers depend on the coven you choose. Founding gives one extra roost. Joining starts you with two tides and gives one extra life on each ride of the Yellow Hunt. Both choices are permanent. You can recruit the rest below the pool.
 
 | Witch | Gift | Animal |
 | --- | --- | --- |
@@ -31,6 +31,16 @@ Work a spell or practise at the pool. Follow the quill. Each lamp flash moves ev
 
 Call a seated witch to change one flash. Undo puts the trick back. You can always start over and ask the bird for a route. Once you accept a settlement, practice lets you try the other ending without changing it.
 
+After the first street you can write up to three rolls in **Write a round**. Each stores the singers, signals, next singer, marked action and models. Open the pin on the road to sing a saved round. Current gifts and charges stay with you.
+
+### The Yellow Hunt
+
+After the first street choose **Take up the Yellow Hunt** at the pool. Your shadow borrows the shape of a deer. Pick roads for it while you stay safely on the bank. Only a stride moves the hunters. The hound heads for your shadow’s old position and the Earl the new one. Every third stride the hound runs twice and the Earl rests. Lose one life per hunter whose path includes your landing, even if they start there.
+
+Read each road’s preview. A witch in a chair can help once per ride. A settled household improves the trick. Roosts shelter the hind. Your streets give it shortcuts that neither hunter can take.
+
+For a free shelter anywhere on the course, **travel ahead yourself**. Wear the pin, open it at the station you want to protect and resume the hunt. You can retry a ride indefinitely. Accepting its finish makes that choice permanent.
+
 ## Connections
 
 Light a lamp at the roosts with [Candle rush wax](fen.md) to fill all six tides. Wading out for two at a time costs nothing. Wild and Sail totalling four shorten the wade to one hour.
@@ -46,3 +56,11 @@ After three households, attend your hearing. Sharing a body lets you sing harmon
 Settle all six and your own case. Lead the children out for a fourth chair or light the lower sun for a second trick on every street. Both choices give the Lamp of Farbank and let you join any two roosts with a new street. Open the pin at either end to cross for free, even if the roosts have moved. Each station has room for two streets.
 
 Finish **Night milk** in the map room and invite Mally at Gander Pool. You can ride her spoon both ways. Seat her for Dragonfly sight and assay or Little river. Each cast of Little river gives a garden reagent, then follows its pipe at Blue Pottle to find the next one. For repeated Hotflies, for example, fit Flame to Flame and start Mally on Hotfly.
+
+### The three rides
+
+1. Run through Hartwood and Houndfell. Choose Kettle Country for an extra life on both later rides or the Blue Stair to shelter Hartwood, Houndfell, Yearwood and the Red Cantons.
+2. From Kettle Country go to the Glass Marches, Yearwood and the Red Cantons. From the Blue Stair go through Houndfell and Kettle Country first. Finish in Lorn for a daily copying shift worth eight coin and two ink, or on the Sorrel Sea for two daily shade limes. Open the pin there to claim. At a roost each lime gives one tide and six health.
+3. Visit the Last Court and Stillwater before finishing at Candle Fen. For two witnesses from Lorn, try the Last Court, Saint Orra’s Keep, High Drovers’ Road, Copper Delve, Lantern Sea, Stillwater, Lantern Sea, Candle Fen. Ask Yarrow before the second visit to the Lantern Sea and Bess before the final stride. The third possible witness is at Shingle Bay.
+
+Burn the appointment to receive a deer mount. The drover at High Drovers’ Road or membership in the Black Aprons lets you take over instead for a horn and daily hunting income at a roost. With two witnesses let the herd elect a keeper. You get a bridle and free remote parcel calls from any roost.

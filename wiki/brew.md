@@ -56,6 +56,8 @@ Before each tide choose one pipe. Lift up to three stain from its first dish, cl
 
 Fire a marriage to unlock that pipe or copy a suitable ingredient in the cabinet. Ink lets you reverse the pipes, clean everything lifted or stop the tide at the outlet for one pour. Hearth, a travelling nursery animal, Beak’s completed papers and a Farbank pinion each add one ink to the starting two.
 
+Once per model your travelling animal can use any one of its native motions alongside ink. Grow blocks the first point at each dish, Bite eats three at the inlet, Burn takes three from the hottest dish and Dart sends each incoming point to the coolest dish. Read guarantees a link and one ink. Fold erases up to three spills including the current tide.
+
 ### House calls and the double boiler
 
 Equip **Map on a spoon** at a treated country’s home. Each day choose the local dose or a trip back to the map room carrying supplies. Finish its model with at least three links and no spill to double returning supplies and open a third option, cutting an Inch of frontier. Practice counts. Each first settlement and each first clean three-link finish also give an inch.
