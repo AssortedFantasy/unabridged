@@ -3,20 +3,30 @@
 // improve the booth, never a hard dependency. Walk order in singular/films.mjs.
 // singular:shift/letter/milk/split/town are successful lift flights. :pilot
 // means all five flown solo. outside:umbra unlocks the inversion crew.
+// First wins in f.reels have .cut strings borrowed by Outside. Its live
+// negative also maps to a custom film in matte.mjs. The road camera records
+// only while worn. :premiereBus/Flood/Weather/Wood/Booth, :tour for all five.
 import {cast,programme,reelActions,reelScene,refit} from './singular/projection.mjs'
 import {plays} from './singular/replay.mjs'
 import {bay,freight,seat,liftActions,liftScene} from './singular/lift.mjs'
+import {matteActions} from './singular/matte.mjs'
+import {cameraItems,expose,tour,tourScene} from './singular/camera.mjs'
+import {ingotActions,ingotScene,lobby} from './singular/ingot.mjs'
 
 export default {
-  id:'singular',title:'The Last Matinée',
+  id:'singular',title:'The Last Matinée',needs:['outside'],
   guide:{at:'sky',text:'At the Penny Cinema pull people out of a picture falling into a black hole. Print walks that can help you on the next take.'},
   places:{
     ...bay,
+    singularCity:{name:'Ingot, between the titles',links:[],desc:'White letters forty storeys high. In the spaces between them the people are building their city again, facing this time in the direction of the light.'},
     singularHouse:{name:'The Penny Cinema',links:['sky'],desc:'The back rows are sunk into the white dust of the moon. A black circle eats the middle of the screen. A crooked little town in full colour streams round its edge, the roofs stretched out like toffee.'},
     singularScreen:{name:'In the beam',links:[],desc:'Tiny hot squares of dust skim through your fingers. The black hole is called the Sump. The people of Ingot have been falling towards it since long before your sun was lit.'},
   },
   items:{
     ...freight,
+    ...cameraItems,
+    singularDawn:{name:'An unprecedented morning',desc:'The child pressed the first sunrise flat for you and put it in a frame.',slot:'back',traits:{vigor:10,spirit:2,heart:1},tags:'light glass art',value:45},
+    singularPortrait:{name:'Double portrait',desc:'On the back are the very same faces. Mirror prints at the Penny Cinema.',slot:'charm',traits:{heart:2,guile:1},tags:'paper art',value:22},
     singularTorch:{name:'Ticket lamp',desc:'Straps to your tunic. The light picks out the exact change in a palm.',slot:'body',traits:{sight:2,focus:1},tags:'light lamp brass tool',value:12},
     singularPunch:{name:'Star punch',desc:'Makes a neat little hole even in the hardest metal.',slot:'tool',traits:{craft:1,dig:2},tags:'tool metal steel',value:18},
     singularTin:{name:'Salmon roe in a tin',desc:'The fish have no weight at all. Their combined will to go upriver is considerable.',slot:'offhand',traits:{sail:2,wild:1},tags:'fish bait tin',value:14},
@@ -25,7 +35,10 @@ export default {
     singularLeader:{name:'Black leader',desc:'A living strip of night a thumb wide. Winds itself neatly about the brow.',slot:'head',traits:{stealth:3,spirit:2},tags:'black art',value:24},
   },
   init:()=>({reels:{},landed:{}}),
+  after:expose,
   scene(c){
+    if(c.f.desk===c.at)return tourScene(c)
+    if(c.at==='singularCity')return ingotScene(c)
     if(c.at==='singularScreen')return reelScene(c)
     if(bay[c.at])return liftScene(c)
     if(c.at!=='singularHouse')return
@@ -38,6 +51,9 @@ export default {
     ].filter(Boolean).join(' ')
   },
   actions(c,add){
+    if(c.f.camera||c.at==='singularHouse')tour(c,add)
+    if(c.f.desk===c.at&&c.at==='singularHouse')return
+    if(c.at==='singularCity')return ingotActions(c,add)
     if(c.at==='singularScreen')return reelActions(c,add)
     if(bay[c.at])return liftActions(c,add)
     if(c.at!=='singularHouse')return
@@ -48,13 +64,16 @@ export default {
       c.log('She pulls your shadow up off the boards and feeds it into a slot. “Print a walk and it goes round too. Next time you can be in two places. See if you can get the bus stopped.”')
     })
     programme(c,add)
+    if(cast(f))matteActions(c,add)
     if(cast(f)>=2)seat(c,add)
+    lobby(c,add)
     if(cast(f))refit(c,add)
   },
   journal(c){
     if(!c.f.ticket)return
     const n=cast(c.f)
-    return 'Penny Cinema off the Blue Stair · '+n+'/5 through the screen. '+(!n?'Try Request stop.':n<2?'Three rescues open Tip’s last can.':!c.f.shadow?'Look under the seats.':Object.keys(c.f.landed).length+'/5 flights at the lift.')
+    const f=c.f
+    return 'Penny Cinema off the Blue Stair · '+n+'/5 through the screen. '+(!n?'Try Request stop.':n<2?'Three rescues open Tip’s last can.':!f.shadow?'Look under the seats.':Object.keys(f.landed).length+'/5 flights at the lift.')+(f.camera?' Camera '+f.shots.length+'/12 · '+Object.keys(f.posters).length+'/5 premieres. Review at the cinema or the Meridian.':'')
   },
   tests:plays,
 }

@@ -1,5 +1,6 @@
 import {films,letters,moves,tile,square,stop,frame,fresh,preview,advance} from './films.mjs'
 import {silvers} from './lift.mjs'
+import {activeFilm,activeReel,finishMatte} from './matte.mjs'
 
 export const cast=f=>Object.values(f.reels).filter(r=>r.won).length
 const capacity=f=>f.silver?3:2
@@ -23,7 +24,7 @@ function chart(g,r){
 }
 
 export function reelScene(c){
-  const f=c.f,g=films[f.now],r=f.reels[f.now],t=frame(r)
+  const f=c.f,g=activeFilm(f),r=activeReel(f),t=frame(r)
   const prize=r.prize?'keepsake safe':r.path.includes(g.board.indexOf('P'))?'carrying keepsake':'keepsake on set'
   const actors=r.prints.map((p,n)=>'Print '+(n+1)+' · '+p.script+' · '+square(g,stop(p,t))+(t>=p.path.length-1?' stays':' → '+square(g,stop(p,t+1))))
   const legend=g.features.map(([s,coords])=>s+' '+tile[s]+' '+coords).join(' · ')
@@ -41,6 +42,7 @@ export function reelScene(c){
 }
 function release(c,g,r){
   const f=c.f
+  if(f.now==='matte')return finishMatte(c,g,r)
   if(!r.won){
     r.won=true
     r.cut=r.script
@@ -63,7 +65,7 @@ function release(c,g,r){
   c.move('singularHouse')
 }
 export function reelActions(c,add){
-  const f=c.f,g=films[f.now],r=f.reels[f.now],t=frame(r)
+  const f=c.f,g=activeFilm(f),r=activeReel(f),t=frame(r)
   const group='Frame '+(t+1)+' · images at '+shown(g,r,t+1)
   if(r.path.at(-1)===g.board.indexOf('X')){
     const bonus=!r.prize&&r.path.includes(g.board.indexOf('P'))
@@ -100,6 +102,11 @@ export function reelActions(c,add){
       emptyWalk(g,r);c.log('The opening shot. Your mouth is still open from what you were going to say.')
     })
   }else r.prints.forEach((p,i)=>{
+    if(f.mirror)add('mirror'+i,'Mirror print '+(i+1),{group:'Portrait',hours:0,hint:'Reflect left to right, even through walls. Its new last square is '+square(g,p.path.at(-1)+g.w-1-2*(p.path.at(-1)%g.w))+'.'},()=>{
+      p.path=p.path.map(j=>j+g.w-1-2*(j%g.w))
+      p.script=[...p.script].map(m=>m==='E'?'W':m==='W'?'E':m).join('')
+      c.log('The image changes hands. It now begins at '+square(g,p.path[0])+'.')
+    })
     if(silvers(f)>=2)add('reverse'+i,'Reverse print '+(i+1),{group:edit,hours:0,hint:'Start at its last square and retrace the print.'},()=>{
       p.path.reverse()
       p.script=[...p.script].reverse().map(m=>({N:'S',E:'W',S:'N',W:'E','.':'.'})[m]).join('')

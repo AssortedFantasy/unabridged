@@ -44,7 +44,7 @@ After three contacts use **◐ ⊞** to take a sheet directly from the circumfer
 
 Your [calling and past](path.md), equipment and previous adventures can change what you sense and what gestures you can make. In particular, experiment with **⋈ …** before and after taking up a calling. You can take equipment back out. The tool **⊕** gives 2 focus and 1 craft. Worn on your feet, **◈** gives 2 stealth and 2 speed.
 
-After landing Night shift in [The Last Matinée](singular.md), enter from the Blue Stair and try **↓ ◐** even before a small room. Borrow cinema walks with **⌁ ■**. Bringing the city out lets you set one reply on each attempt. Fix a sheet here and go back to the cinema for a new flight crew.
+After landing Night shift in [The Last Matinée](singular.md), enter from the Blue Stair and try **↓ ◐** even before a small room. Borrow cinema walks with **⌁ ■**. Bringing the city out lets you set one reply on each attempt. Fix a sheet here and go back to the cinema for a new flight crew. You can also project your sheet there as the set of a new film.
 
 ## Spoilers
 

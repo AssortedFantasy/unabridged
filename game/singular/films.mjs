@@ -54,12 +54,14 @@ export const square=(g,i)=>letters[i%g.w]+(1+Math.floor(i/g.w))
 export const stop=(p,t)=>p.path[Math.min(t,p.path.length-1)]
 export const frame=r=>r.path.length-1
 export const fresh=g=>({path:[g.start],script:'',prints:[],flash:0})
-for(const g of Object.values(films)){
+export function compile(g){
   g.w=g.map[0].length
   g.board=g.map.join('')
   g.start=g.board.indexOf('S')
   g.features=Object.keys(tile).filter(s=>g.board.includes(s)).map(s=>[s,[...g.board].flatMap((ch,i)=>ch===s?[square(g,i)]:[]).join(' ')])
+  return g
 }
+for(const g of Object.values(films))compile(g)
 
 export function preview(g,r,m,flash){
   const i=r.path.at(-1), w=g.w,t=r.path.length
