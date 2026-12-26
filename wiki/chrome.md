@@ -39,3 +39,9 @@ Each beat you can substitute a film stunt. Every track loops at its own length w
 
 On the first freight alternate Ripcord and Cross under, starting and ending with Ripcord, then Coast twice. You can clear a train over several rides. Empty the third for the waiter’s extra hands. Clear every train in a single pass each, including the empty beds, for a Vertical motorcycle.
 
+### Film Court
+
+Clear all four loads on the first train, even over several rides, and return to the station. In court, splice portraits into loops of two, four or six. Each person gives their old right to the next, wrapping around. You can remove faces up to the screening. Each screening makes its gifts permanent.
+
+Once all six have given, you can borrow one portrait at a time. A loan gives the sitter’s and the donor’s bonuses together. Sid gives Guile, Ramona Speed, Ten Craft, Lettice Speech, Papa Or Heart and the Knee Might. Put two faces next to each other for the combination you want.
+

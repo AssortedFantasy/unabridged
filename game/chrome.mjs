@@ -3,6 +3,7 @@
 // complete evacuations across attempts. chrome:sweep = all single-pass runs.
 import {booth,tapeScene} from './chrome/tapes.mjs'
 import {downhill,ridingScene} from './chrome/descent.mjs'
+import {bonuses,court,verdictScene} from './chrome/verdict.mjs'
 import tests from './chrome/tests.mjs'
 
 const items={
@@ -15,19 +16,24 @@ const items={
 const places={
  chromeKnee:{name:'The Municipal Knee',links:['brass'],desc:'The lift takes you two miles up a chrome shin. Through the rain you can see the whole city bend. Taxis pour into the crease behind the joint like blood into a cut. On the station concourse a woman in a wet motorcycle suit is trying to buy the rights to a fist.'},
  chromeChute:{name:'The Downhill Freight',links:[],desc:'A single white line goes over the parapet. Beyond it the sound of the traffic changes key.'},
+ chromeCourt:{name:'The Municipal Film Court',links:[],desc:'On the back of a sheet white faces appear and disappear as the film winds through. At the bench a judge in dark glasses whispers the names to his dog.'},
 }
 function scene(c){
  const f=c.f
  if(c.at==='chromeChute')return ridingScene(c)
+ if(c.at==='chromeCourt')return verdictScene(c)
  if(c.at!=='chromeKnee')return
  if(!f.join)return 'BENEATH THIS LINE ALL MOVEMENT IS METERED. The woman stands quite still and lets a small man in theatre blacks turn the pages of her newspaper.'
  if(f.cut)return tapeScene(c)
+ if(c.done('chrome:free'))return ['A wooden shadow passes over the concourse. Two legs now.','In the little copy of the station in the street outside, a tiny train pulls in.','A steady stream of molten iron passes overhead on its way to the feeding spoon.'][f.gifts[5]/2]+' The ticker over the turnstile has stopped for good.'
+ if(c.done('chrome:spoons'))return 'The first freight has come home to a bankrupt city. A man in dark glasses is trying to serve a summons on a joint two miles across. The case will be heard at the Film Court.'
  if(f.films.nerve)return 'The sleepers are on the downhill freight. Sid parks the flatbed under the awning. You can splice any of your old films into a stunt reel for the ride.'
  if(f.films.fare)return '“Every time we shoot a film they have to give us a copy,” says Ramona. “The things I’d do with a copy of myself.” She points to a warm socket behind your ear. “The factory or the warehouse will get us into the exchange.”'
  return '“A rental body stays wherever you leave it,” says Sid. “We go in together. You can rehearse us over and over. When all the little lights come on, we’ll do it for real.”'
 }
 function actions(c,add){
  const f=c.f
+ if(c.at==='chromeCourt')return court(c,add)
  if((c.at==='spire'||c.at==='chromeKnee')&&c.has('chromeTeeth')){
    const out=c.at==='chromeKnee'
    add('train','Button train to '+(out?'Twelve Towers':'the Municipal Knee'),{hours:0},()=>{
@@ -47,6 +53,7 @@ function actions(c,add){
    return
  }
  booth(c,add)
+ if(c.done('chrome:spoons')&&!f.cut)add('court','Visit the Municipal Film Court',{hours:0,group:'Travel'},()=>{c.move('chromeCourt');c.log('Lettice the mayor takes you in the back way, through a room of portraits hung up by their ears on washing lines.')})
  if(f.films.nerve&&!f.cut)add('chute',f.ride?'Resume the descent':'Visit the Downhill Freight',{group:'Travel',hours:0},()=>{c.move('chromeChute');c.log('Six thousand people asleep on a train with no brakes. Ramona starts the bikes one after another with the same kick.')})
 }
 function journal(c){
@@ -54,11 +61,12 @@ function journal(c){
  if(!f.join)return
  if(f.cut)return 'Back to the Municipal Knee above the Ninth Borough. Finish the rehearsal or eject the tape.'
  if(!f.films.nerve)return 'At the Municipal Knee above the Ninth Borough, film '+(!f.films.fare?'the station theft.':!f.films.dentist&&!f.films.rain?'the factory or the kiss warehouse.':'the tendon exchange.')
+ if(c.done('chrome:spoons')&&!c.done('chrome:free'))return 'The Municipal Film Court above the Ninth Borough awaits a verdict. Cut the six portraits into loops.'
  if(f.perfect.length===3)return 'Three freights cleared in single passes. Ramona’s bike is yours.'
  return 'Downhill Freight, Municipal Knee. Loads recovered — '+f.saved.map(a=>a.length).join(' / ')+' of 4 / 5 / 6. Clear each in one ride for a motorcycle.'
 }
 export default {
  id:'chrome',title:'The Municipal Knee',guide:{at:'brass',text:'Ride the lift up a chrome shin. Two stunt thieves need someone who can still move for free.'},
- places,items,scene,actions,journal,tests,
- init:()=>({join:false,head:0,tapes:[],cut:'',films:{},soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[]})
+ places,items,scene,actions,journal,tests,bonuses,
+ init:()=>({join:false,head:0,tapes:[],cut:'',films:{},soap:false,ride:null,route:null,saved:[[],[],[]],perfect:[],gifts:Array(6).fill(null),loops:[],loan:null,strip:[]})
 }

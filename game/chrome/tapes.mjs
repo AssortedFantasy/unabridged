@@ -8,7 +8,7 @@ const point = (p,d) => {
   const a=columns.indexOf(p[0])+x, b=Number(p[1])+y
   return a<0 || a>=columns.length || b<1 || b>3 ? '' : columns[a]+b
 }
-export function snapshot(job,tapes,n){
+function snapshot(job,tapes,n){
   let pos=job.start.slice(), open=job.gates.map(()=>0), sightings=0, star=false
   const hits=[], blocks=[], history=[]
   for(let beat=1;beat<=n;beat++){
@@ -54,12 +54,14 @@ export function tapeScene(c) {
   const f=c.f, d=deck(c), {j,n}=d
   const track=f.tapes.map((t,i)=>(i===f.head?'▶ ':'')+crew[i]+' '+j.start[i]+'  '+(t||'—')+' → '+d.pos[i]).join(' · ')
   const doors=j.gates.map(([p,g],i)=>p+' opens '+g+' ('+(d.open[i]?d.open[i]+' beats':'shut')+')').join(' · ')
-  const report='Beat '+n+'/'+j.beats+' · '+(d.success?'Ready to go live':'Finish on '+j.ends.join(', ')+' together')+' · '+(d.star?'Carried':'Detour')+' * '+j.star+' for '+j.prize+'.'
+  const report='Final beat '+n+'/'+j.beats+' · '+(d.success?'Ready to go live':'Finish on '+j.ends.join(', ')+' together')+' · '+(d.star?'Collected '+j.prize:'Detour * '+j.star+' for '+j.prize)+'.'
+  const rec=f.tapes[f.head].length
+  const cue=rec<n?'Editing '+crew[f.head]+' after beat '+rec+' at '+snapshot(j,f.tapes,rec).pos[f.head]+'. Map shows the end of the film.':''
   const warnings=(d.blocks.length?'Stayed put — '+d.blocks.slice(0,4).join(', ')+'. ':'')+
     (j.scans?'Sightings '+d.sightings+(d.hits.length?' ('+d.hits.join(', ')+')':'')+' · cover '+d.cover+' · new claims '+d.debt+'.':'')
   return [j.title+'. '+j.brief,report+'\n'+floor(j,d)+'\n'+track,
     doors+'. Plates hold gates open for the next two beats.'+(j.scans?' Sweep from beat 1, repeating — '+scans(j)+'.':''),
-    warnings, 'Record one track at a time from beat 1. Tapes play together. Short tracks stand still at the end. Edit a track to type moves.'].filter(Boolean).join('\n\n')
+    warnings,cue, 'Record one track at a time from beat 1. Tapes play together. Short tracks stand still at the end. Edit a track to type moves.'].filter(Boolean).join('\n\n')
 }
 function start(c,id){
   const f=c.f, j=jobs[id]
@@ -127,6 +129,6 @@ export function booth(c,add){
   })
   if(k)add('undo','Erase last beat',{group:'Splicer',hours:0},()=>change(t.slice(0,-1)))
   if(j.scans&&d.debt&&c.state.bag.maskSoap&&!f.soap)add('wash','Wash a camera plate',{cost:{maskSoap:1},group:'Splicer',hours:0,hint:'Cover one more sighting on the next live take.'},()=>{f.soap=true;c.log('The factory stamp washes right off the film.')})
-  add('live','Go live · '+n+' beats',{hours:1,disabled:d.success?'':'End on all the marked floors together.',hint:'Keep this tape for the descent.'+(d.debt?' '+d.debt+' claims. A cleaner recut can lower that.':' Clean take.')+(d.star?' Includes '+j.prize+'.':'')},()=>live(c,d))
+  add('live','Go live · '+n+(n===1?' beat':' beats'),{hours:1,disabled:d.success?'':'End on all the marked floors together.',hint:'Keep this tape for the descent.'+(d.debt?' '+d.debt+' claims. A cleaner recut can lower that.':' Clean take.')+(d.star?' Includes '+j.prize+'.':'')},()=>live(c,d))
   add('eject','Eject rehearsal',{hours:0,hint:'Discard these edits. Keep finished work.'},()=>{f.cut=''; c.log('The pin comes away carrying a small red crescent of skin.')})
 }
