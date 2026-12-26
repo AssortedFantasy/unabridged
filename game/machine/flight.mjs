@@ -5,7 +5,7 @@ export const bare=['SE','MC','ES','SS','CM','SE']
 export const parts={
   wing:['Flight cap','TS'],foil:['Dividing window','MM'],lung:['Pressure lung','CC'],
   snare:['Snare','LC'],motor:['Heart muscle','TT'],scope:['Night class','AE'],
-  keel:['Orbit','RM'],prism:['Two oceans','AA'],hoof:['Running plate','RT']
+  keel:['Orbit','RM'],prism:['Two oceans','AA'],hoof:['Running plate','RT'],class:['Flying school','TR']
 }
 export const sails=f=>bare.map((p,i)=>parts[f.slots[i]]?.[1]||p)
 export const glyphs={S:'sail',E:'eye',M:'mirror',C:'cup',T:'twin sail',A:'twin eye',L:'twin cup',R:'roundhouse',X:'torn'}

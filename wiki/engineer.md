@@ -13,12 +13,29 @@ Take the surveyor’s stool for the story or go straight to any district. Design
 | Dew Terraces | The three numbers are thaw, rain and heat. Bank water from thaw for heat, then set a west limit for each season. All excess goes east. Each plot checks the **incoming** flow against its range, takes water even on failure and passes the rest downhill. Cuts shift water between banks after each row. |
 | Long Stair | Tow between equal levels. Pass one measure from high to low, fill C or drain A. Deliver up at C 3 and down at A 0. Hide a boat in the side berth at B at the marked level. In double berths the last in leaves first. Undo moves before the last delivery, or recall a convoy to start over. |
 | Ox Junction | Select either endpoint to lay a line. Lifting it refunds the bonds. Each train follows a fastest path. The top train reserves all its track intervals first, then the next train books around it. A single line blocks both directions. Double track eliminates waits. Priority, departure and the physical route can all change the result. |
+| Buckle works | Start with **Over the doorstep**. Walk a house along two rails. Three different surveys together earn one commission and the keys to Number Forty. |
 
 At the terraces each hamlet pays for its first ripe harvest. Repeating that crop still feeds the town and gives samples. To earn silver there again, harvest a different crop or leave the plot fallow for a full year. A failed planting or a change of climate alone leaves demand unchanged. Fallow land passes all its water downstream.
 
 The assembly takes three orders together. Each delegate with a positive margin votes in favour. The chair votes twice. Four ayes suffice. Preview alternatives before passing anything. Talk to delegates about which works earn trust. Heart 3 or speech 2 lets you pledge support to one delegate after hearing them.
 
+## Marguerite and the Walking Ward
+
+The buckle works open directly from the office. No previous works required. Get the cabin to its destination, landing a foot on each required pin along the way. B3 means Blue 3. Rolling and moving the tank are free. Only foot lifts count for the pace award. Land to accept the crossing for two hours. Undo up to 36 moves or start over. Travel pauses the work.
+
+Rear feet reach from three behind the cabin to one ahead. Front feet reach from one behind to three ahead. Each rear must stay behind its own front. **Show steps backward** lets you reach missed calls. If you roll right up to both front feet, you might need to back up before you can lift one.
+
+The load is four times the cabin position plus the wind there and any cargo. The tank puts two shares of load on each rail, or three on its own and one on the other. Multiply each rear position by its rail’s shares and add them for the lower limit. The front positions give the upper limit. The load must stay within those limits, even during a lift when the one foot left on that rail counts as both. Move the tank away from the lifting foot to put more weight on the other pair.
+
+- A jack can replace a missing pin. Get one per crossing after two surveys or the pile ram. Prove the Comb bridge for rail for another. A sail can balance a lift if the landing itself is safe. Automatic tools can be switched off.
+- Surveys pay five coin each on first success. Make the optional call for cloth and meet the pace for an iron bar. Each award is once per route. All five surveys earn **Marguerite’s walking boots**.
+- At **Number Forty**, carry three houses. Front weight minus rear weight shifts your load. Swap positions during a walk as long as the new load balances. For Kitto’s plans keep equal weights at the ends. The Smithy and School both weigh three. Add the house you need in the centre.
+- The Smithy adds a jack. The School adds one lift to the pace allowance. Ring the Belfry to make calls at cabin level. The Glasshouse can reverse the wind at every position. The Kitchen adds five loaves to a new contract and the Surgery heals on opening. A Sail loft adds one suspension.
+- Award one **permanent** contract at the destination. The house itself returns to the street. Bring both bidders to leave your options open. Each new parish pays eight coin and opens a two-way ride. Revisit for missed pace awards or the optional call, worth a gem. Two local contracts open the high roads. Visit the roof after all six.
+
 ## Connections
+
+At the Lantern Sea, fly the drip tray in [Do Not Iron the Sea](machine.md) to gain a sail on every walk and unlock the Sail loft at Number Forty. Relieve the nurse to gain a second sail and a seventh contract on Black Beach. One survey unlocks a ship part at the laundry. Three open a new flight after the drip tray.
 
 [The Open Bench](wright.md) can install local machinery at any district. A tackle yard at the Fetlock adds its grade in crowns to every bridge grant. A pump house at the Knee adds that many fills to a new order. A market garden cuts terrace hours and a beacon cuts timetable hours by grade. A power shed at the Mill pays for a leaded wheel. At the Junction a carriage stop covers the bond purchase. A field kitchen at the Comb enables a pledge, and an instrument room at Horn Station makes a sight instant.
 
@@ -28,6 +45,20 @@ The assembly takes three orders together. Each delegate with a positive margin v
 - Four economy medals earn **Kitto’s folding rule** for craft and focus. Fit all five engines for **Vel’s twelve-spot watch**. A fair exchange earns the **Mirror writ** for speech and guile. Sow the **Seed of Doon** at the terraces or Brackenford Green for bread and rope.
 
 ## Spoilers
+
+### First steps and parishes
+
+For the doorstep, put the Blue front at 4. Roll ahead twice. Move the tank to Blue. Put the Blue rear at 1, Red front at 4 and Red rear at 3, then roll ahead. All survey plans are available in play. In the street, keep the Smithy behind and the School ahead. Fit the third house in the centre for the plan you want.
+
+| Parish | First contract | Alternative |
+| --- | --- | --- |
+| Hammer Row | Smithy adds a jack on all walks | School adds one lift to street pace allowances |
+| Dry mouth | Kitchen opens free meals at the Long Stair | Surgery opens full healing baths there |
+| Rope dancers | Belfry gives rope work at the Fetlock | Smithy adds two crowns to every bridge |
+| Third platform | School gives four railway bonds | Glasshouse lets you reverse the wind on any street walk |
+| Half a star | Surgery provides lamp oil at the Horn | Belfry allows bell calls on any street walk |
+| Low summer | Kitchen bakes herbs into bread at the terraces | Glasshouse adds a water control for one extra each season |
+| Hundred and twelfth hand | Sail loft adds a twin sail and roundhouse panel in the drying loft | Surgery adds another protected turn in flight |
 
 ### Quick start and works
 

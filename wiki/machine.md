@@ -30,7 +30,7 @@ Every rescued crew can replace one panel for free in the loft. Fitting the same 
 
 ## Connections
 
-Fly the drip tray to send sailcloth to the buckle works in [Clover](engineer.md). Work there can earn an extra panel choice and a new flight. Complete that crossing for a two-way shortcut between the works and the beach.
+Fly the drip tray to send sailcloth to the buckle works in [Clover](engineer.md). One successful house survey there earns a roundhouse with a twin sail beneath. Three open a new flight. Complete that crossing for a two-way shortcut between the works and the beach.
 
 ## Spoilers
 
@@ -54,3 +54,5 @@ With the heavy weather set (Yal, Din, Grandmother Six, Aunt Ok, Oro and Pip, Sen
 After the plughole flight tell Brin what you saw. Her decision is permanent. Taking turns needs four rescues and gives two protected turns per flight even without the peg. Sewing the drain shut needs the long needle and gives one more hull point per flight. Teaching it to breathe needs the orrery and black snow. You can reverse the wind on any turn without changing which columns get hit.
 
 All three give the **Ring of hospital tin**. Bring two loaves to breakfast for the **Apron for two**. Take postal challenges upstairs. The postal pilot tests your current ship. Match their totals for four coin per flight. Asking to see their route restores the original fittings. Three delivered letters earn the **Postal pilot’s tail**.
+
+Return to Number Forty in Clover after relieving the nurse. Carry a Sail loft or Surgery to Black Beach. Giving the contract to the Sail loft unlocks a twin sail with a roundhouse below. The Surgery gives an extra protected turn every flight. Either opens parish rides between Number Forty and the beach.

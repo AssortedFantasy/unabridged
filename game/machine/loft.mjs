@@ -15,8 +15,8 @@ const currentWind=(r,n,tr)=>tr.reverse?(r.sky[n][0]==='+'?'-':'+')+r.sky[n].slic
 const forecast=(r,n=0)=>r.sky.slice(n).map((w,i)=>(n+i+1)+'. '+weather(w)).join(' · ')
 const openSea=(c,i)=>!i||c.f.chart.includes(0)&&(i<5||i===5&&c.f.chart.filter(j=>j>0&&j<5).length>=2||i===6&&c.done('engineer:stride'))
 export const kit=['snare','prism','motor','keel','foil','wing']
-const crew=key=>tickets.find(t=>t.part===key)?.person||'Birch'
-const rack=c=>[...c.f.saved.map(i=>tickets[i].part),...(c.done('engineer:hitch')?['hoof']:[])]
+const crew=key=>tickets.find(t=>t.part===key)?.person||(key==='class'?'Brin':'Birch')
+const rack=c=>[...c.f.saved.map(i=>tickets[i].part),...(c.done('engineer:hitch')?['hoof']:[]),...(c.done('engineer:lesson')?['class']:[])]
 const controls={group:'Flight',hours:0}
 const legend='Roof then floor. S sail, E eye, M mirror, C cup. T twin sail, A twin eye, L twin cup, R mirror and cup.'
 export function loftScene(c){
@@ -95,7 +95,8 @@ function flying(c,add){
   if(n)add('back','Undo last turn',controls,()=>{tr.history.pop();tr.peg=false;tr.reverse=false;c.log('Sen flies back down the reflection of the last wave.')})
   add('dock','Abandon flight',controls,()=>{f.trip=null;c.log('The sea puts the boat back in its tray. All six panels dry and whole.')})
   if(n>=r.sky.length||s.damage>=r.hull)return
-  if((c.has('machinePeg')||f.end==='watch')&&!s.spent)add('peg',tr.peg?'Remove peg':'Peg the sky this turn',{...controls,hint:'Prevent all damage and keep working. Mirrors and cups still catch the rain. '+(f.end==='watch'?'Twice per flight with the watch.':'Once per flight.')},()=>{
+  const wards=(f.end==='watch'?2:Number(c.has('machinePeg')))+Number(c.done('engineer:mistakes'))
+  if(wards>(s.shields||0))add('peg',tr.peg?'Remove peg':'Peg the sky this turn',{...controls,hint:'Prevent all damage and keep working. Mirrors and cups still catch the rain. Uses left: '+(wards-(s.shields||0))+'.'},()=>{
     tr.peg=!tr.peg;c.log(tr.peg?'Peg set for this turn.':'Peg back in your pocket.')
   })
   if(f.end==='tide')add('reverse',tr.reverse?'Restore wind':'Reverse wind for this turn',{...controls,hint:'Swap above and below without changing the numbered strikes.'},()=>{
@@ -104,10 +105,7 @@ function flying(c,add){
   const w=currentWind(r,n,tr)
   for(const q of options(s)){
     const {state,report,gain,loss}=advance(b,s,w,q,tr.peg)
-    if(f.end==='watch'){
-      state.shields=(s.shields||0)+Number(tr.peg)
-      state.spent=state.shields>=2
-    }
+    state.shields=(s.shields||0)+Number(tr.peg)
     const note=state.damage>=r.hull?' · wreck':n+1===r.sky.length&&finished(state,r)?' · land':''
     add('fly'+q.id,q.label+note,{...controls,group:q.group||'Steer',
       hint:tally(gain)+' · '+loss+' hits through. '+report

@@ -4,6 +4,8 @@
 // deeds see bridges, motors, fields, locks, rail, council and cable.
 // oxRule, oxSeed, oxWrit, oxSpoke, oxSeal, oxTwin are portable. A rail
 // service unlocks travel permanently, even if the oxPass is later traded.
+// engineerBuckle: hitch (one trial) and stride (three trials) unlock
+// parts and a route in machine. machine:sea0 and :relief add sail lifts.
 import {bridgeInit,bridgeScene,bridgeActions} from './engineer/bridges.mjs'
 import {motorInit,motorScene,motorActions} from './engineer/motors.mjs'
 import {fieldInit,fieldScene,fieldActions} from './engineer/fields.mjs'
@@ -12,8 +14,15 @@ import {railInit,railScene,railActions,ride} from './engineer/rail.mjs'
 import {councilInit,councilScene,councilActions,count} from './engineer/council.mjs'
 import {cableInit,cableScene,cableActions,hornScene,hornActions,hallScene,hallActions} from './engineer/cable.mjs'
 import tests from './engineer/replays.mjs'
+import {buckleScene,buckleActions} from './engineer/walker.mjs'
+import surveyTests from './engineer/feet.mjs'
+import {parish,wardInit,wardActions,wardScene} from './engineer/ward.mjs'
 
 const places={
+  engineerStreet:{name:'Number Forty · Walking Ward',links:[],
+    desc:'The houses are arranged along a pair of steel tracks, with a narrow cobbled street in between. When the whistle goes the children pick up their hopscotch squares and stand well back.'},
+  engineerBuckle:{name:'Buckle works · Marguerite',links:['oxYard'],
+    desc:'Two coloured rails run through the holes in a strap as wide as a river. A house in a row of ordinary red brick houses is standing a little above the others, looking over their roofs.'},
   oxYard:{name:'Clover · Office of Public Works',links:['brass'],
     desc:'At the bottom of a disused mine cage you step out onto short warm grass. All the missing mountains are here, lying down. A great brown flank rises to the horizon. Towns and fields go up it in strips like pieces of a quilt. Far away in the blue of the distance you see an ear move.'},
   oxRift:{name:'Fetlock · Bridge Yard',links:['oxYard'],
@@ -36,6 +45,9 @@ const places={
     desc:'Thousands of hooks. Whole streets of empty clothes. In a glass case by the door, the death mask of an ox, on a scale so small it might be lifted on a spoon.'}
 }
 const items={
+  engineerDoor:{name:'A front door in the hand',desc:'The way home to Number Forty. Parishes remember it even if you give it away.',slot:'offhand',tags:'wood tool',traits:{spirit:2,warmth:3},value:43},
+  engineerKeys:{name:'Keys to a moving street',desc:'The teeth come in three different gauges.',slot:'charm',tags:'metal brass',traits:{craft:1,heart:1,speech:2},value:26},
+  engineerBoots:{name:'Marguerite’s walking boots',desc:'Two pairs of steel knees, just in case.',slot:'feet',tags:'steel metal',traits:{haul:3,speed:2,guard:1},value:36},
   oxRule:{name:'Kitto’s folding rule',desc:'Bone, bound at the joints with silver. Won on the estimates for four bridges.',slot:'tool',traits:{craft:2,focus:1},tags:'bone tool silver',value:26},
   oxSeed:{name:'Seed of Doon',desc:'An oat so big it has to be carried in both hands. Sow at Clover or Brackenford.',tags:'seed grain food',value:9},
   oxWrit:{name:'Mirror writ',desc:'The prisoner in the glass was facing the wrong way. Wear the judgement under your coat.',slot:'charm',traits:{guile:1,speech:2},tags:'paper',value:17},
@@ -82,14 +94,25 @@ function yard(c,add){
 export default {
   id:'engineer',title:'The Country on the Ox',needs:['key'],guide:{at:'brass',text:'Descend to Clover’s Office of Public Works. Bridge a moving country, lay its railways and decide where it goes when the ox stands up.'},
   places,items,
-  init:()=>({...bridgeInit(),...motorInit(),...fieldInit(),...lockInit(),...railInit(),...councilInit(),...cableInit()}),
+  init:()=>({...bridgeInit(),...motorInit(),...fieldInit(),...lockInit(),...railInit(),...councilInit(),...cableInit(),...wardInit()}),
   scene(c){
     const f=c.f
+    if(c.at==='engineerBuckle')return buckleScene(c)
+    if(c.at==='engineerStreet')return wardScene(c)
     if(c.at==='oxYard')return (f.act?'A copy of the Act hangs beside the monthly accounts. ':'“The ox is going to stand up,” says the surveyor. “We have to get ready.” ')+count(f)+' works commissioned. '+lead(f)
     return sites[c.at]?.[0](c)
   },
   actions(c,add){
     const f=c.f
+    if(c.at==='engineerBuckle'){
+      if(f.trials.length>=3)add('street','Enter Number Forty',{hours:0},()=>{c.move('engineerStreet');c.log('A steel front step lifts you into the street.')})
+      buckleActions(c,add)
+    }
+    if(c.at==='engineerStreet'){
+      add('works','Return to the buckle works',{hours:0},()=>{c.move('engineerBuckle');c.log('Kitto gives you a hand down.')})
+      wardActions(c,add)
+    }
+    parish(c,add)
     if(c.at==='oxYard')yard(c,add)
     else sites[c.at]?.[1](c,add)
     if(c.at==='steppe'&&f.act&&f.proposals[2]===2)add('trust','Follow the trust road to the Comb',{},()=>{c.move('oxCouncil');c.log('You cross the pastures by a chain of guest houses.')})
@@ -100,8 +123,9 @@ export default {
   },
   journal(c){
     const f=c.f
+    if(f.walk)return f.walk.kind==='test'?'A house is walking at Clover’s buckle works.':'Take the street on through Clover. Return to Number Forty at the buckle works.'
     if(!f.briefed&&!count(f)&&!f.eye&&!f.testimony)return
     return 'Clover, below the Ninth Borough. '+count(f)+' works. '+lead(f)
   },
-  tests
+  tests:[...tests,...surveyTests]
 }

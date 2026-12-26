@@ -6,20 +6,35 @@ import {tickets} from './machine/tickets.mjs'
 import {inspect,wringer} from './machine/rescue.mjs'
 import {loft,loftScene,hangar} from './machine/loft.mjs'
 import {shore,shoreScene} from './machine/shore.mjs'
+import {options} from './machine/flight.mjs'
 
 const start=['go:green','go:woods','go:fen','go:under','go:machineLaundry','go:machineMangle']
 const restore=(t,i)=>['machine:ticket'+i,...t.plan.map(k=>'machine:'+(k>0?'over':'under')+Math.abs(k)),'machine:release']
 const sail=(i,s)=>['machine:launch'+i,...s.split(' ').map(a=>'machine:fly'+a),'machine:land']
 const ship=[start,restore(tickets[0],0),restore(tickets[1],1),'go:machineLaundry','go:machineLoft',sail(0,'hold hold hold')]
 const first=[ship,sail(2,'over1 over3 ease over2'),sail(3,'under3 under1 under1 ease hold'),sail(5,'over2 hold under1 over2 hold ease'),'go:machineLaundry','machine:brin','machine:seam']
+const footsteps=s=>s.split(' ').map(k=>'engineer:walk'+k)
+const crossing=[first,'go:under','go:still','go:ink','go:spire','go:brass','go:oxYard','go:engineerBuckle',
+  ...['step1x4 ahead ahead lean1 step0x1 step3x4 step2x3 ahead',
+    'step1x4 ahead lean1 step3x5 ahead step2x3 lean2 step0x2 ahead step1x7 ahead lean0 step0x4 ahead',
+    'ahead lean1 step2x1 step3x5 lean2 ahead step1x6 step0x3 ahead lean1 step2x4 ahead step3x8 ahead lean0 step0x4 ahead'
+  ].map((s,i)=>['engineer:survey'+i,footsteps(s),'engineer:landWalk']),'engineer:street','engineer:porch1']
+const parcel=id=>['engineer:home'+id,'engineer:district6',
+  footsteps('step1x4 ahead step3x5 ahead step2x3 lean2 step0x3 ahead lean0 step3x7 ahead lean2 step1x8 ahead step0x6 lean1 step2x6 ahead lean0 step3x10 ahead ahead'),
+  'engineer:landHouse'+id,'engineer:rideWard6']
+const post=['machine:draft','machine:pace','machine:launch7',
+  ...Array.from({length:5},(_,i)=>c=>'machine:fly'+options(c.f.trip.history.at(-1)).find(q=>q.label===c.f.project.steps[i]).id),'machine:land']
 const tests=[
+  {name:'Three post runs across one tide',steps:[first,'go:machineLoft',post,post,post],check:c=>c.f.post===3&&c.has('machineLetter')},
+  {name:'A strap through two worlds',steps:[crossing,parcel(6),'go:machineMangle',...tickets.map(restore).slice(2),'go:machineLaundry','go:machineLoft','machine:slot0','machine:fithoof','machine:slot1','machine:fitclass','machine:rig',sail(6,'hold over2 under2 spread over3'),'go:machineLaundry','machine:cross','engineer:stitch'],check:c=>c.done('engineer:lesson')&&c.done('machine:sea6')&&c.at==='machineLaundry'},
+  {name:'Brin’s surgery',steps:[crossing,parcel(4),'go:machineMangle',restore(tickets[3],3),'go:machineLaundry','go:machineLoft','machine:launch1','machine:peg','machine:flyhold','machine:peg','machine:flyhold'],check:c=>c.done('engineer:mistakes')&&c.f.trip.history.at(-1).damage===0},
   {name:'Stock ship',steps:[first,'machine:breakfast','go:machineLoft','machine:draft','machine:pace','machine:launch7','machine:flyhold','machine:dock'],check:c=>c.has('machineTin')&&c.has('machineApron')&&c.f.medals.includes(5)},
   {name:'Heavy weather',steps:[start,...tickets.map(restore),'go:machineLaundry','go:machineLoft','machine:slot1','machine:fitwing','machine:slot0','machine:fitwing','machine:stock','machine:rig',sail(0,'under2 hold hold'),sail(1,'under4 under3 hold over2'),sail(2,'under1 over3 hold under1'),sail(4,'under2 hold under3 under1 under1'),sail(5,'under5 over1 over1 ease under1 hold'),'go:machineLaundry','machine:brin','machine:tide','go:machineLoft','machine:launch1','machine:reverse','machine:peg','machine:flyhold','machine:back'],check:c=>c.done('machine:tide')&&c.f.medals.length===5&&!c.f.trip.history[0].spent},
   {name:'Full wash',steps:[start,...tickets.map(restore)],check:c=>c.done('machine:found')&&c.has('machineSleeve')&&c.has('machinePeg')},
   {name:'Leave the piano, recover it later',steps:[start,'machine:ticket0','machine:over2','machine:release','machine:ticket0','machine:chalk','machine:under2','machine:undo','go:machineLaundry','rest','go:machineMangle',restore(tickets[0],0).slice(1)],check:c=>c.f.saved.length===1&&c.f.extra[0]===0}
 ]
 export default {
-  id:'machine',title:'Do Not Iron the Sea',
+  id:'machine',title:'Do Not Iron the Sea',needs:['engineer'],
   guide:{at:'under',text:'Fold living rooms in the hospital laundry on the black beach, then fly a ship as thin as a bedsheet.'},
   places:{
     machineLaundry:{name:'Black Beach · Hospital Laundry',links:['under'],desc:'A long low shed at the very edge of the Lantern Sea. Salt comes up through the gratings at high water. The laundress is on her knees in the shallows trying to get hold of a corner of the sea.'},

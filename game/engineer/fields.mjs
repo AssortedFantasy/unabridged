@@ -21,7 +21,7 @@ const climate=[
 const home=[0,1,2,3,4,5]
 export const fieldInit=()=>({year:0,bank:0,west:[9,5,2],cuts:[0,0],pumps:false,crop:[...home],lastSale:home.map(()=>null),plot:-1,cycles:0})
 const cuts=x=>x===0?'straight':x>0?x+' west':-x+' east'
-const fields=f=>climate[f.year][1].map((v,i)=>v+(i-1)*f.bank+(f.pumps?2:0))
+const fields=f=>climate[f.year][1].map((v,i)=>v+(i-1)*f.bank+(f.pumps?2:0)+(f.secondSun?1:0))
 export function runoff(f){
   const supply=fields(f),water=hamlets.map(()=>[]),marsh=[]
   for(let t=0;t<3;t++){
@@ -122,6 +122,7 @@ export function fieldActions(c,add){
   f.cuts.forEach((v,i)=>turn('cut'+i,(i?'Lower':'Upper')+' cut → '+cuts(v===2?-2:v+1),'Cycle from 2 east to 2 west.',{cuts:f.cuts.map((x,k)=>k===i?v===2?-2:v+1:x)}))
   if(f.motors[1])turn('pump',(f.pumps?'Stop':'Start')+' the elevator','Adds two to each season.',{pumps:!f.pumps})
   else add('pump','Pump two extra per season',{disabled:'Fit the dew elevator at Vel’s.',group:'Cut and carry'},()=>c.log('The blades turn.'))
+  if(f.parishes?.[5]===5)turn('mirrorWater',f.secondSun?'Shade the second sun':'Use the second sun','The mirror adds one to each season.',{secondSun:!f.secondSun})
   hamlets.forEach((h,i)=>add('plot'+i,h+' · '+crops[f.crop[i]][0],{group:'Planting',hours:0,hint:fit(crops[f.crop[i]])},()=>{
     f.plot=i;c.log('You walk into '+h+' under a silk banner sewn with the image of a '+['porcupine','sheep','spinning doll','gorse bush','knave','girl in a red hat'][i]+'.')
   }))

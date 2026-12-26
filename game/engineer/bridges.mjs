@@ -84,7 +84,7 @@ function gauges(record){
 export const bridgeInit=()=>({site:-1,edit:-1,drafts:spans.map(blank),bridges:[0,0,0,0],cheap:[0,0,0,0],certs:[null,null,null,null],heavy:false})
 export const rating=(f,i)=>['open cut','road','rail'][f.bridges[i]]
 const spare=c=>works(c,'lift')+Number(!!c.f.quarry)+Math.max(c.f.bolts?2:0,c.rank('craft')>=4?1:0)+(c.f.motors?.[0]?1:0)
-const limit=(c,s)=>s.bill+spare(c)
+const limit=(c,s)=>s.bill+spare(c)+(c.f.parishes?.[2]===0?2:0)
 export function bridgeScene(c){
   const f=c.f,i=f.site,s=spans[i]
   if(!s)return 'Kitto has built four models from the auction catalogue of his old school. “Break as many as you like. The only thing we can’t give you back is the time.” Each road opens a new route. Test heavy loads to carry trains.'

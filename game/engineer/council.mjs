@@ -3,7 +3,7 @@ import {works} from '../wright/local.mjs'
 // concern Clover, engineer:remain / descend / both concern settlement,
 // engineer:house / common / shore concern the land. The shadow vote and
 // the other ox do not require any particular constitution.
-export const count=f=>f.bridges.filter(Boolean).length+f.motors.filter(Boolean).length+f.ships.filter(Boolean).length+f.services.filter(Boolean).length+['food','fen','orchard','dust','melt'].filter(k=>f[k]).length
+export const count=f=>f.bridges.filter(Boolean).length+f.motors.filter(Boolean).length+f.ships.filter(Boolean).length+f.services.filter(Boolean).length+['food','fen','orchard','dust','melt'].filter(k=>f[k]).length+Number(f.trials?.length>=3)
 
 // Delegates in order below. A positive margin votes aye. Public works
 // supply one point each, capped at two, and the chair votes twice.
