@@ -52,6 +52,16 @@ Each public summons costs the witness their office. Three public witnesses permi
 
 Follow Edra’s pin through the listed swaps only. If its current holder appears, switch to the person paired with them. With the council route above it finishes with Dara. Get it right first try for a gem. Sev knew about the cord when he switched in the poison. Name him before choosing who rules.
 
+### The first parliament
+
+After judgment, convene the parliament at the Queens’ Pool before or after the wedding escort. Each bench supports a draft that meets at least two of its three demands. Who still holds office depends on the public summonses and Sev’s fate. One intercepted letter can bind a bench. Replacing all three clauses reverses every unbound vote.
+
+Three votes seal the charter permanently. Return to the pool to exercise the rights you chose.
+
+- **Post** sends you to read warrants at distant stations for 13 coin each without a deadline. **Ferry** opens free passage to the Pale Reach, Jade Estuary, Lettered Coast and Meridian.
+- **Mercy** offers free healing. **Steel** grows a coat of live scales with Guard, Blade and Rain protection.
+- **Loaves** pays three loaves each day you collect. **Rent** pays four coin instead. Neither accumulates while you’re away.
+
 ### Dara and Rin
 
 After judgment, accept their wedding escort at the pool. On each of three roads, divide the available paces between the two horses. The total is exactly enough to put both riders at 12 after six beats. Keep each ahead of her hound. Landing on red takes two off the lead. Water gives two back. Collect each rider’s own token by landing on it. You can undo a beat, restart a leg or redo the whole hunt before the wedding.

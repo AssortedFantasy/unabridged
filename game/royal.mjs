@@ -5,6 +5,7 @@ import {roll,election,titles} from './royal/ring.mjs'
 import {papers,letters,diving,fly} from './royal/dive.mjs'
 import {poolScene,poolActions,poolJournal} from './royal/pool.mjs'
 import {tests} from './royal/tests.mjs'
+import {post} from './royal/charter.mjs'
 export default {
  id:'royal',title:'The Swans of Vair',needs:['hall'],
  guide:{at:'sky',text:'Manage a royal election on five flying palaces before the swans that carry them dive into a grave.'},
@@ -13,6 +14,7 @@ export default {
    royalPool:{name:'The Queens’ Pool',links:[],desc:'Five white mountains breathe in their sleep. Where a webbed foot went into the hill there is a lake. Below you in the reeds, people are already putting up houses.'}
  },
  items:{
+   royalScales:{name:'Live scales of Vair',slot:'body',tags:'silver armour metal',traits:{guard:3,blade:1,rain:2},value:23,desc:'Overlapping silver leaves. They close up tight at a touch.'},
    royalRings:{name:'Six-token rings',slot:'charm',tags:'silver metal',traits:{heart:2,luck:2},value:20,desc:'Two small rings on a string, just big enough for a bird’s feet.'},
    royalGlove:{name:'Dara’s fencing gauntlet',slot:'offhand',tags:'leather silver',traits:{blade:2,guard:2,focus:1},value:23,desc:'The silk lining smells of vinegar.'},
    royalSwitch:{name:'Elder practice sword',slot:'hand',tags:'wood stick',traits:{blade:2,wild:1,speed:1},value:10,desc:'The blade is beginning to put out little green buds.'},
@@ -26,7 +28,8 @@ export default {
  },
  init:()=>({stage:0,plan:'',ruler:5,aim:-1,chooser:false,sent:[],lesson:false,harness:false,root:false,dive:null,wreck:[],drop:-1,hara:false,
    panel:'',ask:0,found:[],depo:['','','','',''],pin:false,missed:false,solved:false,verdict:'',
-   ride:null,marriage:'',tokens:0,lessonBoard:null,drills:0,schooled:false}),
+   ride:null,marriage:'',tokens:0,lessonBoard:null,drills:0,schooled:false,
+   inHouse:false,draft:'000',charter:'',whip:-1,mail:'',scales:false,collected:0,jobs:0}),
  scene(c){
    const f=c.f
    if(c.at==='royalPool')return poolScene(c)
@@ -39,6 +42,7 @@ export default {
  },
  actions(c,add){
    const f=c.f
+   if(f.mail)post(c,add)
    if(c.at==='royalPool'){poolActions(c,add);return}
    if(c.at==='fell'&&f.stage>=4){
      add('pool','Follow the swans to the Queens’ Pool',{},()=>{c.move('royalPool');c.log('A white hillside lifts its head to let you pass.')});return
@@ -59,6 +63,6 @@ export default {
    if(f.stage===1)return 'Set the bells on the Swan Rail off the Blue Stair. '+f.plan.length+'/7 set. Ask about a claimant to see possible wins.'
    if(f.stage===2)return titles[f.ruler]+' · Send letters and prepare the dive on the Swan Rail.'
    if(f.stage===3)return 'Return to the Swan Rail to '+(f.dive.turn===8?'land.':'fly layer '+(f.dive.turn+1)+'/8.')
-   return poolJournal(c)
+   return [poolJournal(c),f.mail?'Read the royal warrant at '+c.place(f.mail).name+'.':''].filter(Boolean).join(' ')||undefined
  },tests
 }

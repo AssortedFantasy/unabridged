@@ -1,5 +1,6 @@
 import {houses,names,tally} from './ring.mjs'
 import {hear,casebook,lead} from './inquest.mjs'
+import {chamberText,chamber} from './charter.mjs'
 
 const clear=[
  ['Brace the Abbey roof','craft','wood','The five masons hold hands to stretch a measuring line across the nave. The longest has to go on tiptoe. In the end the roof fits better on the cloister.'],
@@ -11,6 +12,7 @@ const clear=[
 
 export function poolScene(c){
  const f=c.f
+ if(f.inHouse)return chamberText(c)
  const help=f.wreck.length||f.drop>=0?'Clear wrecks to reach their guests. Dredge any dropped cargo for its papers.':'The palaces stand open.'
  if(!f.hara)return 'The woman under the willow is wringing out her stockings. She looks as surprised as you are.\n\n'+help
  return casebook(c)
@@ -19,6 +21,10 @@ export function poolActions(c,add){
  const f=c.f
  add('fell','Walk the wall to Houndfell',{group:'Travel'},()=>{c.move('fell');c.log('The moor rolls you gently down to the wall.')})
  add('rail','Climb back to the Swan Rail',{group:'Travel'},()=>{c.move('royalRail');c.log('You climb a narrow stair along the edge of a wing.')})
+ if(f.inHouse)return chamber(c,add)
+ if(f.verdict&&!f.ride&&!f.lessonBoard)add('council',f.charter?'Use the rights of the charter':'Convene the first parliament',{hours:0,hint:f.charter?'Your privileges at the Queens’ Pool.':'Negotiate a charter for the fleet, the veterans and your own salary.'},()=>{
+   f.inHouse=true;c.log('A pair of broad wings rises over the five benches, shutting out the weather.')
+ })
  if(f.panel)return hear(c,add)
  if(!f.hara)add('grey','Ask the woman for her name',{hours:0},()=>{
    f.hara=true

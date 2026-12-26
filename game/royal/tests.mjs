@@ -15,6 +15,9 @@ const race=['royal:hunt',leg('012234'),leg('123123'),leg('033231')]
 const drill=s=>['royal:teach',...[...s].map(n=>'royal:hand'+n),'royal:bow']
 const yard=[drill('001011'),drill('1000011'),drill('10110110')]
 export const tests=[
+ {name:'Repair four wrecks and ride on as private people',steps:[election,R('dive still still still still still still still still land grey raise0 raise1 raise2 raise3 seek0 seek1 seek2 seek3 seek4'),exhibits('quiet'),find,R('exile hunt aidcloak pace2 reins aidbread pace0 restart'),race.slice(1),'royal:steps'],check:c=>c.has('royalSwitch')&&!c.has('royalPlume')&&!c.f.wreck.length},
+ {name:'Charter of the ferries',steps:[bench,R('council clause0 clause1 clause2 whip3 enact collect armour flightjade')],check:c=>c.has('royalScales')&&c.at==='jade'&&c.done('royal:charter')},
+ {name:'Commission on the ice',steps:[bench,R('council enact post rail'),'go:sky','go:high','go:frost','royal:serve'],check:c=>!c.f.mail&&c.f.jobs===1},
  {name:'A state wedding and the fencing school',steps:[bench,race,'royal:state',yard,R('teach hand1 rewindSchool quitSchool')],check:c=>c.has('royalRings')&&c.has('royalGlove')&&c.has('royalSpurs')},
  {name:'Travelling wedding',steps:[nest,R('grey seek0 seek1 seek2 seek3 seek4'),exhibits('quiet'),find,'royal:exile',race,R('fell'),'go:haGate',H('button doors pipN pipN pipE pipE pipN pipS pipW finishSteps swan'),R('loose roof')],check:c=>c.at==='hallHill'&&c.has('royalMat')},
  {name:'Sal’s cradle and the royal nursery',steps:nest,check:c=>c.done('hall:roost')&&c.at==='royalPool'&&c.has('hallShell')},

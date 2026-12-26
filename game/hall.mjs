@@ -331,7 +331,7 @@ seat glove -wood ~heart:2 +oil:2|Put a bench outside the chandler’s|She has yo
 %babies ${born} gate button|Three new houses|#hall:triplets +hallCradle @hallHill
 %steps ${fitted} doors pipN unpip takebeat1 pipE restartSteps ${pip('NNEENSW')} finishSteps|Pins and hinges|#hall:thirteen +hallHinge
 %people ${homes} cross0 post postunder settleGhost cross2 post postglass settleGhost cross1 post postvine settleGhost crossing|Dot’s passengers|#hall:crosses @still
-%loaf ${homes} room1 fold post poststill fold post postvine fold bake2 eathallSlice|Three flavours|+hallSlice +herb
+%loaf ${homes} room1 fold post poststill fold post postvine fold bake2 eathallSlice post poststill fold post postglass fold bake0 post postcoast fold post poststill fold post postcourt fold bake1|Three flavours|+hallSlice +herb +hallMoon +hallCrust #hall:master
 %herd ${homes} post poststill room1 post postcoast room2 post posthigh cry0 post postsky cry1 room0 post postcourt room2 cry2 door enterRoom|Calling the lost cattle|+hallBull #hall:bull @hallRooms
 `,{
   needs:['path'],
