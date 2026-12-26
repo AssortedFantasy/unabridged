@@ -32,7 +32,7 @@ export function inspect(c){
   const {i,path,help}=f.table,t=tickets[i],strip=arrange(t,path),s=status(t,strip)
   return [t.title+'  ·  '+t.story,
     t.rooms.map((r,j)=>letter(j+1)+' '+r+' ('+portName[t.ports[j]]+')').join(' · '),
-    'Columns, bottom to top. Arrows point to roofs.\n'+diagram(strip),
+    'Stacks read bottom to top. Arrows point to roofs. Fold numbers name the gap after that column.\n'+diagram(strip),
     'Open passages: '+channels(s.lines)+'.\n'+s.goals+'\n'+(s.extra?'✓ ':'○ ')+'Property: '+display(t.extra),
     help?'Chalk line: '+t.plan.map(k=>(k>0?'over ':'under ')+Math.abs(k)).join(' then ')+'. Numbers name the crease after that column.':t.tip
   ].join('\n\n')

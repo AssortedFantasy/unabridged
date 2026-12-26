@@ -48,9 +48,9 @@ export const tickets = [
   },
   {
     title:'Night school',person:'Tack',part:'scope',
-    story:'A pair of night schools ran classes for the stars. The light of their pupils is still coming in. Give each school its own clear view upwards through its own telescope. The younger pupils get a lesson in making iron. The older stars, an introduction to dying.',
-    rooms:['old','sky','iron','pointer','sky','young','bell','death'],ports:'++==++==',
-    goals:['AHB','FCE','A!C','^B','^E'],extra:'D=E',plan:[4,-3,1],
+    story:'A pair of night schools ran classes for the stars. The light of their pupils is still coming in. Give each school its own telescope. The younger pupils need an open sky to study iron. The older stars can have their lesson in dying indoors, but Tack would like one last look at them.',
+    rooms:['old','scope','iron','pointer','scope','young','bell','death'],ports:'++==++==',
+    goals:['AHB','FCE','A!C','^E'],extra:'^B',plan:[4,-3,1],
     tip:'An upward view means last in its stack. The arrow on the room only shows which way its roof points.',
     saved:'A figure in a heavy lead coat steps through the wet sheets. “We had a little trouble with the last class,” says Tack. “Three of them have gone out early.” There are sunspots all over his hands.',
     property:'Tack’s pointer is thin enough to slip between the letters of a book. Run it down a paragraph to let in a little daylight.'
@@ -68,9 +68,9 @@ export const tickets = [
     title:'Hot and cold',person:'Din',part:'prism',
     story:'Din used to pour the sea back into the world after repairs. He has a hot pipe and a cold pipe. Both taps must be out on top. Bring the hot water by way of the pump and still, the cold through the ice. A short between the two could cook a species.',
     rooms:['ice','filter','pump','hot tap','still','boiler','cold tap','snow','brine'],ports:'===-==---',
-    goals:['ICED','HAG','H!I','^D','^G'],extra:'C=F',plan:[-4,-3,1],
+    goals:['ICED','HAG','H!I','^D','^G'],extra:'H=A',plan:[-4,-3,1],
     tip:'Fold four rooms underneath first. Leave yourself two stacks with taps on the upper surfaces.',
     saved:'Din comes through the rollers in a blue paper suit. He offers you his hand. You take it. For a moment your wrist is in the Atlantic of a planet that has never been here.',
-    property:'The boiler rattles, spits a wet screw onto the tiles and begins to make rain. Black grit washes off the windows. You can see all the way to the bottom of the sky.'
+    property:'Snow goes straight into the ice shed. Din takes a little in his hand and shakes it into the boiler. It rattles, spits a wet screw onto the tiles and begins to make rain. Black grit washes off the windows. You can see all the way to the bottom of the sky.'
   }
 ]

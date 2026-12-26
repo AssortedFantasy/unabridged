@@ -20,7 +20,7 @@ export function choices(strip) {
   for(const up of [1,-1]) for(let k=1;k<strip.length;k++) {
     const left=k<=strip.length-k
     list.push({id:(up>0?'over':'under')+k,seam:k*up,
-      label:(up>0?'Fold over ':'Tuck under ')+(left?k+' → '+(k+1):(k+1)+' → '+k),
+      label:(up>0?'Fold over ':'Tuck under ')+k+' · '+(left?'left flap':'right flap'),
       group:up>0?'Fold over':'Tuck under',next:fold(strip,k*up)})
   }
   return list

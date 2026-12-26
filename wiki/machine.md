@@ -10,6 +10,47 @@ Two hatches facing one another open a passage. A room with hatches on both sides
 
 Wind the strip out once all the ordinary goals are met. The first rescue from each strip earns four coin. Missed property can be recovered later at no cost. Undo or restart as often as you want. Travel leaves the current strip in place. Rolling it up returns you to the list and flattens the strip. The chalk line gives a complete solution from flat, including property.
 
+## The drying loft
+
+Rescue two strips and go upstairs. Start with the drip tray. Launch costs one hour. Every turn, hold, fold or spread the ship before the wind arrives. Each wind reads one exposed face per column from above or below. A panel’s first letter is on the roof, its second on the floor. Read the preview for the gain and damage after your move. The numbered strikes hit before scoring. Fold the ship short to dodge high numbers.
+
+| Face | What it does |
+| --- | --- |
+| S or T | Sail one or two miles |
+| E or A | Take one or two photos |
+| M | Turn a hit into a mile |
+| C or L | Catch one or two drops on a hit |
+| R | Turn a hit into both a mile and a drop |
+
+Two touching sails give an extra mile on every turn, even in the middle of a stack. Two touching eyes give a photo. Doubles count as singles here. A hit on anything except M, C, L or R costs one hull and ruins both faces for the flight. The panel can still take damage. A ship needs at least one hull left.
+
+Meet or beat all three quotas by the end of the winds and land. Undo rewinds the entire turn. Abandoning a flight restores your ship for free. Travel pauses it. First landings on charted voyages pay seven coin. The first undamaged crossing of each earns a gem. The **Horizon peg** prevents damage on a whole turn once per flight. You only need to carry it.
+
+Every rescued crew can replace one panel for free in the loft. Fitting the same part elsewhere restores its former panel. You can also put everything back to stock.
+
+## Connections
+
+Fly the drip tray to send sailcloth to the buckle works in [Clover](engineer.md). Work there can earn an extra panel choice and a new flight. Complete that crossing for a two-way shortcut between the works and the beach.
+
 ## Spoilers
 
 For Sen alone, fold over at the middle gap. To bring the piano too, fold over at the first gap three times from flat. After Sen all seven other strips become available. Three sets of property earn the **Horizon peg**. Rescue everybody for the **Sleeve of empty rooms**.
+
+### Stock flight plan
+
+Use the gap numbers as shown after each move. Open means open the last crease. Two voyages after the drip tray reveal the plug.
+
+| Voyage | Turns |
+| --- | --- |
+| Drip tray | Hold three times |
+| The orrery | Over 1, over 3, open, over 2 |
+| The long needle | Under 3, under 1, under 1, open, hold |
+| Down the plughole | Over 2, hold, under 1, over 2, hold, open |
+
+With the heavy weather set (Yal, Din, Grandmother Six, Aunt Ok, Oro and Pip, Sen), fly Salt wounds with under 4, under 3, hold, over 2. For Black snow use under 2, hold, under 3, under 1, under 1. Through the buckle takes hold, over 2, under 2, spread all, over 3.
+
+### The drain
+
+After the plughole flight tell Brin what you saw. Her decision is permanent. Taking turns needs four rescues and gives two protected turns per flight even without the peg. Sewing the drain shut needs the long needle and gives one more hull point per flight. Teaching it to breathe needs the orrery and black snow. You can reverse the wind on any turn without changing which columns get hit.
+
+All three give the **Ring of hospital tin**. Bring two loaves to breakfast for the **Apron for two**. Take postal challenges upstairs. The postal pilot tests your current ship. Match their totals for four coin per flight. Asking to see their route restores the original fittings. Three delivered letters earn the **Postal pilot’s tail**.
