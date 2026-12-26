@@ -24,6 +24,12 @@ After your step the tide can turn, then each hunter takes one step, then you col
 
 Pull out any time. Running out of thread or beats loses only that attempt. Resting and waiting don’t spend beats. You can return for each street’s lace and for a flask of oil for a trip without damage. Each reward is available once per street.
 
+### Duets
+
+Rehearse a route on glass by hand or write the whole strip with N E S W and dots to hold still. The double (*) crosses even stone. A bright double lights four lines like a lamp. A black double cancels light along those lines.
+
+When you play, the double moves one mark per beat, then holds the last position. Put both hands on the required squares at the same time. The light under your own hand is what counts. Switch lamps or hold still to let the double catch up. You can edit and reuse a strip after any attempt.
+
 ## Connections
 
 Bring a light source for one extra beat. Lore plus sight of 5 adds another. Craft plus focus of 5 adds one thread.
@@ -43,3 +49,12 @@ Kitchen decisions are permanent. You can take one companion at a time and change
 | Reed | Freeze hunters, tide and double for two beats once per trip | Two extra beats |
 
 Visit the infirmary and the pump in either order to open the Limestone Heart. Bring both wet valves into crosslight. You can put your own lamp on a lit valve for the second ray. The counterweight needs shade.
+
+### Strips that work
+
+- The End of Bread · Bright WWWW. Walk west four times.
+- The People on the Vine · Black N.WWWWNN. Meet at B4 on beat two. The double will wait for you at A2.
+- Bridge with No River · Bright WW..EEEE..S. Ride from the middle of the bridge to A3, turn the mirror at D2 and ride across. Hood C2 for the rope.
+- A House with Two Doors · Bright WNWWNNN. Walk north and east for the bowl. You can go west, ride north, set your lamp, ride east and walk south.
+
+The first success in the house settles the address. Leave with the double at A5 for a shared home and a second hand night light. Try extending the strip to WNWWNNN..SSSSW and waiting until beat 14 to get home. Finish apart for a living postcard instead.

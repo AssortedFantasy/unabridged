@@ -1,13 +1,13 @@
 import {square,level,terms,controls,play,optics,echoAt} from './optics.mjs'
 
-function floor(b,lux){
+export function floor(b,lux){
   const rows=[]
   for(let y=0;y<5;y++){
     const cells=[]
     for(let p=y*5;p<y*5+5;p++){
       const t=b.tiles[p], icon=t==='#'?'■':!lux[p]?'−':lux[p]===1?'+':'×'
       const prop=t==='.'?'':t==='#'?'':t==='+'?'☼':t
-      cells.push(square(p)+icon+prop+(p===b.pos?'@':''))
+      cells.push(square(p)+icon+prop+(p===b.pos?'@':'')+(p===echoAt(b)?'*':''))
     }
     rows.push(cells.join('   '))
   }
@@ -33,7 +33,7 @@ export function view(b,board,help){
     }).join(' · '):'Return to '+square(b.home)+'.',
     board.lace&&!b.lace?'Optional lace '+board.lace[0]+' in '+terms[board.lace[1]]:'',
     b.foes.map(([p,,day])=>(day?'Shears ':'Hound ')+square(p)+((!!lux[p]===day)?'':' asleep')).join(' · '),
-    b.echo.length?(b.negative?'Black':'Bright')+' double '+square(echoAt(b))+' → '+square(echoAt(b,b.clock+1))+' · '+b.echo.map(square).join(' '):'',
+    b.echo.length?(b.negative?'Black':'Bright')+' double * '+square(echoAt(b))+' → '+square(echoAt(b,b.clock+Number(!b.still)))+' · '+b.echo.map((p,i)=>i===Math.min(b.clock,b.echo.length-1)?'['+square(p)+']':square(p)).join(' '):'',
     [b.period?'Tide in '+(b.period-b.clock%b.period):'',b.still?'Frozen for '+b.still:'',b.free?b.free+' instant switch':'',b.ink>=0?'Black sun '+square(b.ink):''].filter(Boolean).join(' · ')
   ]
   const key=['− shade   + light   × crosslight   ■ stone','O/o lamp on/off',
