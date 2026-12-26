@@ -17,6 +17,7 @@ const opening = String.raw`
 +pairSeal|Porter’s seal|Sixteen signatures in red wax, each a little drawing of a chair.
 +pairInk|Wedding pen|Signs equally well in fresh water and salt. A gift from the people of Saltwich.
 +pairLamp|Lamp of the brides|An underwater lamp with two little shadows on the glass.
++pairKey|Guest cupboard key|Open the cupboard at the porter’s steps for four gifts a day.
 +pairFork|Fork of the extra guest|Silver. Two long fingers and a short, crooked one to beckon you over. A dinner invitation at the Hall of the Two Wives.
 @pairHall
 : !door|A woman comes down the steps with a heavy carved chair on her back. She takes one look at you and shouts “ANOTHER.” From the house a voice calls “Is it a big one?”
@@ -347,6 +348,7 @@ const evacuation = first+' '+inn+' chairs chairsReal oathH chairsBoost oathP oat
 const care = Array.from({length:16},(_,i)=>(i&&i%4===0?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsLocal chairsDesk').join(' ')
 const bringTogether = [0,1,2,3,4,5,7,10].map(i=>(i%4===0||i===10?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsMeet chairsDesk').join(' ')
 const line = '210112321233032'.split('').map(j=>'swim'+j).join(' ')
+const returnVisits='invitations dinner0 dinnerAnswer0 dinnerDuty moreVisits dinner1 dinnerAnswer1 dinnerGoods moreVisits dinner2 dinnerAnswer0 dinnerDuty moreVisits dinner3 dinnerAnswer1 dinnerDuty visitDesk cupboard'
 export default story('pair','The Wedding Breakfast',opening+supper+`
 ? solo|You left single, by choice. There’s still work at the hall.
 ? split|You parted at the Hall of the Two Wives.
@@ -367,7 +369,8 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %friend ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend|The frog|#pair:friend
 %reserve ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop buy:gem buy:gem ${week} talk change buy:ore parcel|Last six pennies|+coin:6 !backup
 %lessons path:past path:pastfield path:trainwild path:takeford ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop ${week} talk change|A private instructor|#pair:swim !lesson
-%chairs ${evacuation} ${care} ${bringTogether}|Reunite eight pairs|#pair:reunions #pair:kept #pair:dry +pairInk +pairSeal
+%chairs ${evacuation} ${care} ${bringTogether} ${returnVisits}|Reunite eight pairs|#pair:reunions #pair:kept #pair:dry +pairInk +pairSeal +pairKey #pair:returns
+%visits ${evacuation} ${care} chairsBack float walk joa chairs ${returnVisits}|Badger’s invitation|care #pair:returns
 %lamp ${evacuation} chairsDive rigpump rigpump dive0 ${line} tieLine oldBrides vowsreturn chairsShore wicker wicker|A pair of stone women|#pair:line #pair:vows @pairSteps
 %late ${first} plan seatS seatM seatF seatJ seatP serve sale solo chairs chairsTry oathH chairsRetry chairsReal oathH oathP oathP oathP oathH oathH oathW oathP oathH oathP oathH oathW chairsDive dive2 raise surface chairsShore|Recover Fife’s wheel|#pair:shores !#pair:dry
 %agency ${evacuation} chairsSee1 chairsForward chairsBack @vine @green @market @quay @coast @rim saltwichOffice|A boat out of Rimhaven|#pair:firstChair

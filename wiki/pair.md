@@ -38,6 +38,12 @@ Alternatively address a list and deliver it to the Red Cantons, the Free City of
 
 Bring two partners together when you’ve kept both promises and have both trunks. If they travelled on the same promise, they return six coin. Otherwise you get two introductions. One introduction fills a whole list locally or helps fit out the diving tender. Each trunk pays a gift once, whether you open it separately or at a reunion.
 
+### Return invitations
+
+Read the invitations from the register. Once you’ve kept a host’s promise, visit for a meal and decide how to answer their request. You can take the second sitting immediately or come back with a companion. Take a shift for an introduction or take the shorter job for three goods. You can make all four visits alone, including after a parting.
+
+For a shift to count towards sharing your companion’s work, bring Moth to Prune’s table, Sella to Gil’s or Joa to Badger’s. March’s invitation works with any companion. This clears a pending break from work. Make all four visits for the Guest cupboard key. Return to the register daily for bread, ink, rope and fish.
+
 ### Below the town
 
 Go to the diving tender from the register. Each dive starts on the north edge. Movement costs one air, two against the current. Lift a trunk marked with an asterisk using a lever or two air. Surface anywhere, even out of air. You keep the trunks and your next dive starts with a full supply. You can build three pumps by hand, five extra air each. A basket adds two spaces and a brace adds two levers.

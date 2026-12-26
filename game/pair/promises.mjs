@@ -1,5 +1,6 @@
 import {folk,roads,promises,provision,peopleIn,meetings} from './saltwich.mjs'
 import {diveDoor} from './wrack.mjs'
+import {returnScene,returnActions,cupboard} from './visits.mjs'
 
 // Home, work and passage kept locally supply separate jobs below. An oath
 // kept in the wider world instead opens an agency for the rest of that queue.
@@ -65,6 +66,7 @@ function route(q,i){
 const list=(q,lane)=>folk.filter(p=>p.lane===lane)
 export function innScene(c){
   const q=c.f.chair
+  if(q.page==='visits')return returnScene(c)
   if(q.page==='person'){
     const p=folk[q.person],k=q.orders[p.i],parts=[
       profile(q,p.i),p.arrival,
@@ -133,6 +135,9 @@ function person(c,add){
 export function innActions(c,add){
   const q=c.f.chair
   if(q.page==='person')return person(c,add)
+  returnActions(c,add)
+  if(q.page==='visits')return
+  cupboard(c,add)
   for(const p of list(q,q.desk))add('chairsSee'+p.i,'Visit '+p.name,{group:roads[p.lane].name,hours:0,hint:profile(q,p.i)},()=>route(q,p.i))
   for(const r of roads)if(r.i!==q.desk)add('chairsRoad'+r.i,r.name,{group:'Register',hours:0,hint:peopleIn(list(q,r.i).map(p=>p.i))},()=>{q.desk=r.i})
   diveDoor(c,add)
