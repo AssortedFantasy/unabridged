@@ -96,7 +96,7 @@ export function turnBell(a){
   }
   if(a.roll)b.rolls--
   if(a.echo){b.echo=false;b.chimes--;b.clock--}
-  if(a.deeps&&b.clock%3===0){flood(w,(i+3)%6,1,false);log.push('A seam opens aft')}
+  if(a.deeps&&!a.echo&&b.clock%3===0){flood(w,(i+3)%6,1,false);log.push('A seam opens aft')}
   const full=w.filter(n=>n===3).length
   b.air-=full
   if(impacts)log.push(impacts+' water in')

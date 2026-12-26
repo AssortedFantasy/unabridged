@@ -103,7 +103,7 @@ export function fly(a,d){
   r.wins=success(b,a.goal)
   r.timeout=!r.wins&&a.turn+1>=a.limit
   r.end=a.hull+r.repair<=r.damage||r.timeout
-  r.hint=[...events,'Y '+at(b,b.p[index(b,'Y')][1]),r.damage?'-'+r.damage+' hull':'',r.repair?'+'+r.repair+' hull':'',r.earned?'+'+r.earned+' breath':'',r.end?'Flight lost':r.wins?'Clear':''].filter(Boolean).join(' · ')
+  r.hint=[...events.map(t=>t==='Seal found'?'Bell aboard':t),'Y '+at(b,b.p[index(b,'Y')][1]),r.damage?'-'+r.damage+' hull':'',r.repair?'+'+r.repair+' hull':'',r.earned?'+'+r.earned+' breath':'',r.end?'Flight lost':r.wins?'Clear':''].filter(Boolean).join(' · ')
   return r
 }
 export function execute(c,a,d,r){

@@ -47,6 +47,14 @@ Bringing Ilsa out also opens the flying seine early and lets you spend steam to 
 
 Show Fera the guest cabin seal, Ed the bath, Pike the sail loft, Stave the sick berth, Tam the long cradle and Albie the ice magazine. To name Albie publicly you need all six signatures and the flight order from the hawk’s mouth. You get cheaper swaps. Exposing the assessor without naming Albie takes that order and three statements including Fera’s, and gives free hooks. Either report is permanent. You can also take 40 coin and a gun fitting for blaming the weather, then buy the report back for 40 and reopen the case.
 
+### Old Gant
+
+After filing a report, go down to Old Gant from the winch. The plan shows incoming snow and roof strength. Pick a street to change where the excess goes, brace a roof, clear the house or pull it down to stop the slide. The forecast updates all the way down the mountain. Only **Send the crews** commits you.
+
+If Albie speaks, you get one extra crew. Blaming the weather lets you shoot three loads of snow from the upper pit onto Apple bank. Keeping Albie’s name off the report gets you one free evacuation. Completing the ambulance also supplies a free evacuation, up to one in total. Each of clearing every cabin and winning an accord on the drowned railway adds a crew.
+
+With four crews, shore up the upper pit, belfry, Jackdaw and east mill. Send the Jackdaw’s entire flow towards the bridge. If you use the gun, shore up Apple bank instead of the pit. This saves all eight roofs. If a roof falls, return to the site to dig out anyone trapped. Rebuilding costs two wood per roof, one with Craft 3. Visit the households afterwards for supplies.
+
 ### Harrow
 
 Clear the hawk’s mouth to hunt Harrow. Win for his jesses and access to the seven flags race. Once you choose, letting him go gives hull repairs for falcons killed during falls and stabling him gives armour on every field. The four-field ambulance earns a Merlin flight engine.
