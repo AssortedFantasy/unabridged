@@ -236,7 +236,3 @@ export default {
     c.log('Your blue passage slips are safe. Book them again before you board.')
   }
 }
-
-
-
-

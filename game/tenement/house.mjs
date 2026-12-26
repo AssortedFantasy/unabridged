@@ -29,7 +29,7 @@ export const cap=(n)=>Math.min(3,Math.max(0,n))
 export const initial=()=>({
   signed:false,week:0,page:'table',who:0,order:[2,5,1,4,0,3],tin:2,rest:ids.map(()=>2),
   fittings:ids.map(()=>''),notes:[],friends:{},help:[],guest:'',history:[],undo:[],
-  events:[],extra:null,good:ids.map(()=>0),feasts:0,tracks:[],display:0
+  events:[],extra:null,good:ids.map(()=>0),feasts:0
 })
 // Extra room demands are fixed when the table clears. Movement cannot pass
 // a sick child or a business rush to somebody else's family.
@@ -55,7 +55,8 @@ export const shape=(c,i)=>{
   // Personal outcomes can transform the local economy.
   for(const j of [i,...reach(f,i)]){
     if(j!==i)put(gift(j),name(j))
-    if(f.boon[j])put(f.boon[j],name(j));for(const k of gifts(f,j))put(k,name(j))
+    if(f.boon[j])put(f.boon[j],name(j))
+    for(const k of gifts(f,j))put(k,name(j))
   }
   for(const x of f.help)if(x.i===i)put(x.k,'you')
   put(f.guest,'supper')
@@ -65,13 +66,14 @@ export const shape=(c,i)=>{
   return {s,needs,supply,miss,gain,rest}
 }
 export const score=c=>ids.map(i=>shape(c,i))
+const shared=(f,i)=>[...new Set([gift(i),f.boon[i],...gifts(f,i)].filter(Boolean))]
 export const line=(c,i)=>{
   const {s,miss,rest}=shape(c,i),r=c.f.rest[i]
-  return room(s)+' · '+name(i)+' '+(r?'('+gift(i)+')':'(shut)')+' · '+(miss.length?'lacks '+miss.join(', '):'+1 tin')+' · '+r+(rest!==r?' → '+rest:'')
+  return room(s)+' · '+name(i)+' '+(r?'('+shared(c.f,i).join(', ')+')':'(shut)')+' · '+(miss.length?'lacks '+miss.join(', '):c.f.tin<30?'+1 tin':'full')+' · strength '+r+(rest!==r?' → '+rest:'')
 }
 export const detail=(c,i)=>{
   const {s,needs,supply}=shape(c,i)
-  return name(i)+' · '+people[i][1]+' · '+room(s)+' · strength '+c.f.rest[i]+'/3. '+(c.f.rest[i]?'Gives '+[gift(i),c.f.boon[i],...gifts(c.f,i)].filter(Boolean).join(' and ')+'.':'Door shut. Help to reopen it.')+'\n'+
+  return name(i)+' · '+people[i][1]+' · '+room(s)+' · strength '+c.f.rest[i]+'/3. '+(c.f.rest[i]?'Gives '+shared(c.f,i).join(' and ')+'.':'Door shut. Help to reopen it.')+'\n'+
     needs.map(k=>k+' — '+(supply[k]||'missing')).join(' · ')+'.\n'+
     'Flat has '+base(s).concat(c.f.fittings[s]||[]).join(', ')+'. Across the landing with '+name(mate(c.f,i))+'. Friends anywhere — '+(links(c.f,i).map(name).join(', ')||'none yet')+'.'
 }
@@ -123,7 +125,7 @@ export function knock(c,add){
     const {miss}=shape(c,i)
     choose(c,add,'visit'+i,name(i)+' · '+people[i][1],'visit',
       (miss.length?'Needs '+miss.join(' and ')+'. ':'Ready for supper. ')+
-      (f.acts[i]===0?'Meet them.':f.acts[i]===4?'Back from the errand.':'Gives '+gift(i)+'.'),
+      (f.acts[i]===0?'Meet them.':f.acts[i]===4?'News waiting.':f.rest[i]?'Gives '+shared(f,i).join(' and ')+'.':'Take their second shift to reopen.'),
       ()=>{f.who=i},'Knock on a door')
   }
 }
@@ -210,5 +212,3 @@ export function pantry(c,add){
   })
   back(c,add)
 }
-
-

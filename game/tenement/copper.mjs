@@ -33,7 +33,7 @@ function fuel(s){
   return cost
 }
 const shifts=f=>f.copper==='twin'?8:6
-const fire=c=>8+Number(c.f.friends['23']>0)+Number(c.rank('craft')>=4||c.job==='mill')+works(c,'forge',home)
+const fire=c=>8+Number(c.f.friends['23']>0)+Number(c.rank('craft')>=4||c.past==='mill')+works(c,'forge',home)
 const payout=(f,v)=>f.orders[v].reduce((n,[i])=>n+tickets[v][i][2],0)
 function potential(f,v){
   if(!open(f,v))return []
@@ -114,7 +114,7 @@ export function copper(c,add){
   }
   choose(c,add,'steam','How the pans work','steam','Read the orders and plan heat.',()=>{},'At the counter')
 }
-export const steamView='Make a row of heat settings. Each beat costs one fuel plus the rise in heat from the last beat, starting at heat 1. A drop is free. You can rise at most two per beat. Eight fuel, plus one for Craft 4 and one for Una and Tess’s friendship. A local Open Bench forge adds its grade.\n\nFit a ticket to a matching run of digits. Both pans get the same heat, so they can work at once. For example, 1 2 3 2 1 lets you book onion broth in the kitchen and blue aprons in the wash. Each ticket once a shift. Lift tickets or beats freely. Fire to get paid. The ticks show different orders already delivered.'
+export const steamView='Make a row of heat settings. Each beat costs one fuel plus the rise in heat from the last beat, starting at heat 1. A drop is free. You can rise at most two per beat. Eight fuel, plus one for Craft 4 or a millwright background and one for Una and Tess’s friendship. A local Open Bench forge adds its grade.\n\nFit a ticket to a matching run of digits. Both pans get the same heat, so they can work at once. For example, 1 2 3 2 1 lets you book onion broth in the kitchen and blue aprons in the wash. Each ticket once a shift. Lift tickets or beats freely. Fire to get paid. The ticks show different orders already delivered.'
 export function copperAway(c,add){
   const f=c.f
   if(c.at==='clothFlat'&&f.parcel&&!f.linen)add('cloth','Show the work from Basket End',{hint:'Take a package home to Tess for a permanent house benefit.'},()=>{

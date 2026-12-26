@@ -176,4 +176,3 @@ export function diving(c,add){
   menu(c,add,'deepchart','Consult the chart','Rooms, salvage and tide gates.','At the rope')
   menu(c,add,'deephelp','How to dive','Read the well mistress’s notes.','At the rope')
 }
-

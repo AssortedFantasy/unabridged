@@ -47,6 +47,3 @@ export default {
   journal(c){if(c.f.signed)return 'Basket End in Twelve Towers · '+c.f.week+' suppers, '+Object.keys(c.f.friends).length+' friendships, '+c.f.tin+' tin. '+errands(c)+' '+airNote(c)},
   tests
 }
-
-
-

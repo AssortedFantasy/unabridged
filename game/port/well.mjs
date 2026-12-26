@@ -4,6 +4,7 @@
 import {site,here,move,menu,friend,bond,stable,close} from './town.mjs'
 import {onsite,spot,cast} from './faces.mjs'
 import {diveInit,embark,diveRules,diving,diveView,chartView,kit,goods,finds,dname} from './fathoms.mjs'
+import {hostInit,hostStreet,hostPages,hostScene,hostNote} from './hosts.mjs'
 import {runInit,runScene,runPages} from './runs.mjs'
 import {opticsMenu,prismView,prism} from './light.mjs'
 export const wellItems={
@@ -11,7 +12,7 @@ export const wellItems={
  portBreather:{name:'Diver’s lung',desc:'A curled brass tube that pulls a long breath out of the wettest air.',slot:'back',tags:'brass tool waterproof',traits:{vigor:8,haul:2,rain:3},value:36}
 }
 const opening='The handle of the well goes round by itself. When the bucket comes up there is a little dish of pears at the bottom. All perfectly dry. Sarra Nine takes one. “They send us fruit now and then. A lot of people in this yard think I’m making the whole thing up.”'
-export const wellInit=()=>({...runInit(),...diveInit(),diver:false,lenses:0,mirrors:Array(6).fill(0),skySeen:false,beacon:false,echo:{},callDay:{}})
+export const wellInit=()=>({...hostInit(),...runInit(),...diveInit(),diver:false,lenses:0,mirrors:Array(6).fill(0),skySeen:false,beacon:false,echo:{},callDay:{}})
 const personal=[
  ['oar','nel','The name on the blade',
    'Nel Basket stands with his legs well apart and his hands on his hips while you explain. When he takes up the oar he rocks over on his back foot. “He used to stand me in his boots on the bottom boards while he worked. Tell him I still have his boots.”',
@@ -54,6 +55,7 @@ const pay={
  child:['Help out at the nursery',2,'portStew',1,'Every child brings a clean spoon. Nobody can remember which bowl is theirs.']
 }
 export function wellStreet(c,add){
+  hostStreet(c,add)
   const f=c.f
   if(here(c)==='House'){
     if(!f.diver)add('pears','See what came up in the well',{hours:0,hint:'Go diving for the ninth door. You can borrow the equipment for free.'},()=>{
@@ -107,12 +109,13 @@ function workshop(c,add){
 const next=f=>!f.beacon?kit(f).length===3?'Set the lens bench.':'Gather the three fittings.':!f.skySeen?'Knock on the glass beyond the ninth door on the flood.':f.lenses===1?'Send an answer on the lens bench.':!f.echo.nel?'Bring Nel the oar from Inside pier.':f.lenses===2?'Guide the night ferry with the lens.':'The night boat runs.'
 export function wellNote(c){
   const f=c.f
-  if(!f.diver)return ''
-  return [f.lenses===3&&!f.grant?'Run the night ferry at the Eight Doors.':'',f.inside?'Descent paused at '+dnameAt(f)+'.':'',f.lenses<3?'Eight Doors · '+next(f):'',...personal.filter(s=>onFile(f,s)).map(s=>'Take '+goods(s[0])+' to '+where(c,s[1])+'.')].filter(Boolean).join(' ')
+  if(!f.diver)return hostNote(c)
+  return [hostNote(c),f.lenses===3&&!f.grant?'Run the night ferry at the Eight Doors.':'',f.inside?'Descent paused at '+dnameAt(f)+'.':'',f.lenses<3?'Eight Doors · '+next(f):'',...personal.filter(s=>onFile(f,s)).map(s=>'Take '+goods(s[0])+' to '+where(c,s[1])+'.')].filter(Boolean).join(' ')
 }
 const dnameAt=f=>dname(f.inside.at)
 export function wellScene(c,p){
   const f=c.f
+  if(p==='hosts')return hostScene(c)
   if(p==='deep')return 'Sarra’s well · '+f.sunk+' laden returns · '+f.raised.length+'/'+Object.keys(finds).length+' raised. '+next(f)+'\n\nPear lens in the orchard, clapper in the chapel, spring at the school. '+kit(f).length+'/3 here.'+(f.inside?'\n\n'+diveView(c):'')
   if(p==='dive')return diveView(c)
   if(p==='deepchart')return chartView(c)
@@ -130,6 +133,7 @@ export function wellPages(c,add,p){
     menu(c,add,'deephelp','Learn to dive','Air, weight, tide and recovery.')
     menu(c,add,'gearwater','Outfit the dive and sell salvage','Fit permanent improvements or sell unclaimed goods.')
   }
+  if(p==='hosts')hostPages(c,add)
   runPages(c,add,p)
   if(p==='dive')diving(c,add)
   if(p==='deepchart'||p==='deephelp'){
@@ -140,5 +144,3 @@ export function wellPages(c,add,p){
   if(p==='prism')prism(c,add)
   if(p.startsWith('echo'))decide(c,add,p)
 }
-
-

@@ -1,13 +1,12 @@
 // Passenger records are [name, from, to, ready, due, seats, bench]. Routes
 // are chosen at departure. No clock, relationship or tide changes mid-plan.
-import {move,menu,bond,ward,stable,understands} from './town.mjs'
+import {move,menu,bond,ward} from './town.mjs'
 import {companion} from './faces.mjs'
 const stops={
  H:'Eight Doors',K:'Rope Kitchen',B:'Far Berths',C:'Four Benches',P:'Song House',A:'Saint Even’s',X:'Basket End'
 }
 const loop='HKBCPA'
 const cross=['HC','KA','BP']
-const route=['Court drain','Kitchen stair','Printers’ pipe']
 const issues=[
  ['The grandfather','Nel’s father Olan went down with the street years ago. His granddaughter wants to take him out of the well and show him how tall she is. They each think the other will be at the Far Berths first.',
   [['Olan','H','B',0,3,1,'table'],['Arra and Nel','K','B',1,3,2,'hand'],['Deck lamps','H','A',0,3,1,'lamp'],['Salt buyer','C','P',2,6,1,'keel'],['Musicians','B','H',4,8,2,'table']],
@@ -41,7 +40,6 @@ const guests=c=>c.state.flags.tenement?.sent||[]
 const air=c=>c.state.flags.tenement?.stays||{}
 const owned=(f,i)=>f.lines.includes(i)
 const atSky=c=>c.done('tenement:feast')||guests(c).length||Object.keys(air(c)).length
-const water=c=>c.f.rolls?.length||0
 function jobs(c){
   const f=c.f,i=f.nightsDone%6,names=['Lamp girl','Ninth door choir','Blue house clerk','Oar maker','Market boys','Nurse by night']
   return ['Common service','Every night someone remembers a bag left behind on the wrong side of the street.',
@@ -125,7 +123,7 @@ function rides(c,add){
     r.track.pop();c.log('Back at '+stop(start(r).at)+' on bell '+start(r).time+'.')
   })
   const ok=met(r,v),money=ticket(r,v)*r.rate
-  if(v.at==='H'&&v.time+v.aboard.length+r.track.length>1)add('endride','End shift · '+money+' coin',{hours:4,group:'Working the wells',disabled:saved.length?'':'At least one group on time.',hint:(r.id<4?'Permanent. ':'')+(ok?'Main request met. ':'Main request missed. ')+'Bank '+ticket(r,v)+' fares. Others go by foot.'},()=>{
+  if(v.at==='H'&&r.track.length>1)add('endride','End shift · '+money+' coin',{hours:4,group:'Working the wells',disabled:saved.length?'':'At least one group on time.',hint:(r.id<4?'Permanent. ':'')+(ok?'Main request met. ':'Main request missed. ')+'Bank '+ticket(r,v)+' fares. Others go by foot.'},()=>{
     f.nightsDone++
     f.tokens=Math.min(40,f.tokens+ticket(r,v))
     c.give('coin',money)
@@ -148,10 +146,10 @@ function rides(c,add){
 function rideView(c){
   const r=c.f.dayBoat,v=start(r)
   return r.title+' · '+stop(v.at)+' · bell '+v.time+'/'+r.limit+' · '+nSeats(r,v)+'/'+r.cap+' seats · rush '+v.burst+'.\n'+r.goal+(met(r,v)?' ✓':'')+
-    '\n\n'+r.jobs.map(([n,k,j,ready,due,seats],i)=>{
+    '\n\n'+r.jobs.map(([n,k,j,ready,due,seats,bench],i)=>{
       const t=v.arrive[i]
-      return (t!==-1?(t>due?'Late ':'✓ ')+t+' · ':v.aboard.includes(i)?'Aboard · ':'')+n+' ('+seats+') · '+stop(k)+' '+ready+' → '+stop(j)+' by '+due
-    }).join('\n')+'\n\n'+path(r)+'. Return to Eight Doors with at least one on time to finish.'
+      return (t!==-1?(t>due?'Late ':'✓ ')+t+' · ':v.aboard.includes(i)?'Aboard · ':'')+n+' ('+seats+') · '+stop(k)+' '+ready+' → '+stop(j)+' by '+due+' · '+ward[bench]
+    }).join('\n')+'\n\n'+path(r)+' · '+ticket(r,v)+' fares. Return to Eight Doors with at least one on time to finish.'
 }
 const mapText=(c)=>{
   const f=c.f,r=f.dayBoat
@@ -236,4 +234,3 @@ export function runScene(c,p){
   if(p==='decision')return 'By the last night the water is so still you can see the whole street in the bucket. The people want to keep the boat running. They have put their names under three schemes and left one blank line on each for you.'
   if(p==='nightline')return 'Ninth door ferry · '+f.runBook.length+'/4 named runs · '+f.tokens+'/40 fares · '+capacity(c)+' seats · '+extra(c)+' rush. '+(f.dayBoat?'A run is in progress.':f.grant?'The service runs every night.':'Every passenger group earns standing with its bench. File each named run once. Plan freely before you commit.')
 }
-

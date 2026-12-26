@@ -95,7 +95,9 @@ Your [past and trade](path.md) affect first impressions, work, passenger records
 
 Bring back a whole roof of three passengers at once in [Basket End](tenement.md) for two extra air. A window pilot’s hat in your bag ignores one weight in motion. The wage law or a successful walkout, Nel’s friendship at three, an oar companion or Sail 2, Wild 4 or the river guide calling all help with air. Naming the square or returning with goods four times ignores one weight too.
 
-Serve a full supper at Basket End or settle a passenger from its flooded windows to try **A rope in the clouds**. Turn this into a permanent route between the Eight Doors and Basket End by meeting its main request. Give the passengers from each named night run a full supper in Basket End to improve the service back here. Certain guests who settle in Weighwater give another seat or rush.
+Serve a full supper at Basket End or settle a passenger from its flooded windows to try **A rope in the clouds**. Turn this into a permanent route between the Eight Doors and Basket End by meeting its main request. Give the passengers from each named night run a full supper in Basket End to improve the service back here.
+
+At the Eight Doors, **Help arrivals from Basket End** appears as soon as someone comes to settle. Carry one request at a time. Find the suggested person, someone of the right trade, or any local friend at bond 3. The introduction is on the ordinary street menu. Each person can sponsor one household. Match a trade or bench for 6 coin instead of 3. Each introduction earns two bond, two standing on the requested bench and a letter back at Basket End.
 
 At Saint Even’s Hospital or the Mothers’ House, attend two different services to make a promise. A lamp gives focus and spirit. A place at supper gives heart and speech. The blessing works outside the city for three days. Renew with oil or food, or ask to be released. Attend all four watches at each house to earn both keepsakes.
 
@@ -115,6 +117,8 @@ The tin lamp at the Night ferry goes to Petrel. Choose a watch light for a reser
 ### Building the night route
 
 On the first common run, take the lamp girl to the berths. Pick up the clerk for the Song House and bring the market boys home via Saint Even’s. Buy the sidecar before meeting Olan. Pick up Arra on the way to the berths so grandfather and child arrive together. The printers’ pipe helps deliver the bell on the next run.
+
+If any of the thread boys, Adel and Kitten, the Little Ones or Chair Four moved to Weighwater, your boat has another seat. Pax, Crispin or Iri give an extra rush. Each benefit applies once. Hosting Olan’s party at Basket End supplies a sidecar. The rope makers, Mery and the mother open the printers’ pipe, court drain and kitchen stair respectively.
 
 After all four named runs choose a daily job. The public boat supplies tide bread, a sheet, Trades standing and 4 coin. Cargo pays 6 coin plus one per group delivered on time in those four runs. Care provides two suppers, two cordials and two days of rent or 7 coin if you own. For care you must have met two requests, opened the inshore ward or given Petrel’s lamp to the hospital.
 

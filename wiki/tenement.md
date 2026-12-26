@@ -18,7 +18,7 @@ Stay for the washing up after serving supper. Landing mates with at most one unm
 
 - Eska needs help writing to her daughter. Choose three lines, add your own optional postscript and go to the Lettered Coast. After another supper check Eska’s desk. She’ll let you try again after a bad reply.
 - Dar needs sitters for Polly. Fill the six nights in order. Readers have a special role. Dar’s neighbours and friends come for free. Invite the rest of the house without spending time at Heart 3 or with a [Virgan lapel pin](school.md).
-- Meet both Una and Tess to run **two pans on one fire**. Choose heat settings and fit orders to the matching digits. The same beats can run both pans. Deliver once between suppers. Working together across the same landing adds 2 coin for a shift with both pans running. A forge adds its grade to fuel.
+- Meet both Una and Tess to run **two pans on one fire**. Choose heat settings and fit orders to the matching digits. The same beats can run both pans. Deliver once between suppers. Working together across the same landing adds 2 coin for a shift with both pans running. Start with eight fuel. Add one for Craft 4 or a millwright background, one for Una and Tess’s friendship and the grade of a local forge.
 - Call Rook’s dances. Each starts from the current flat order. Shop comes first, front on the left. See where a move leads before calling it. Undo freely. If you change flats the starting order changes too.
 - Carry Len’s pigeons to a course, release them there and check the home perch a few hours later. Score the bird’s three skills as listed, counting repeats. Reach 7 to win. Corn adds one, Eska and Len’s friendship adds one and Wild 4 or sight 3 adds one. There’s no penalty for taking the long way home.
 
@@ -37,6 +37,8 @@ Bring a furnishing from the [Draper’s Yard](cloth.md) to copy it for 2 tin. Th
 After a shift with both pans, take the sample to the Show Flat and bring the result back to Tess. This gives sun permanently to every flat.
 
 Work aboard the Lesser Swan to cross the Strait or become a citizen in [Weighwater](port.md) for free passage for your guests. A Strait compass adds one stroke on the water.
+
+Follow your guests to the Eight Doors in Weighwater. **Help arrivals from Basket End** lets you introduce them to local sponsors. Afterwards, read the sponsor’s letter on the guest’s page at the upper windows. You can use that guest’s gift as a free kitchen treat each supper.
 
 Light the drowned street beneath the Eight Doors in Weighwater to open a fourth set of flooded windows here. Once the night ferry runs, try **A rope in the clouds** in Weighwater for a direct route to Basket End. Serve a full supper or settle a guest here first. After each named ferry run, look for **Visitors from the night ferry** at your table. Host the visitors’ two extra needs to improve the ferry service even if their original trip went badly. Hosting all four parties gives every flat company.
 

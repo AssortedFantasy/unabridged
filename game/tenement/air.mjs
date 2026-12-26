@@ -71,6 +71,9 @@ export function passenger(c,add){
       c.give(id,qty);f.thank.push(j);c.log('The wrapping is salt-stiff and covered in thumbprints. Inside, neatly tied, your present.')
     })
   }
+  if(c.state.flags.port?.sponsors?.[j])add('mail','Read the letter from '+n,{hours:0,hint:'One treat for all doors · '+g+'. Repeat after each supper.',disabled:f.guest?'Already serving a treat.':''},()=>{
+    f.guest=g;c.log(guests[j][6]+' The new sponsor sends '+g+' up the water road.')
+  })
   choose(c,add,'air','Back to the upper windows','air');back(c,add)
 }
 function air(c,add){
@@ -88,7 +91,7 @@ function air(c,add){
   }
   for(const j of f.haul){
     choose(c,add,'guest'+j,guests[j][0]+' · '+status(f,j),'passenger',
-      settled(f,j)?f.thank.includes(j)?'See how they got on.':'A parcel for you.':'Needs '+guests[j][1]+', gives '+guests[j][2]+'.',()=>{f.passenger=j},settled(f,j)?(f.sent.includes(j)?'Beyond the river':'In the house'):'A place to stay')
+      c.state.flags.port?.sponsors?.[j]?'A letter brings '+guests[j][2]+' for supper.':settled(f,j)?f.thank.includes(j)?'See how they got on.':'A parcel for you.':'Needs '+guests[j][1]+', gives '+guests[j][2]+'.',()=>{f.passenger=j},settled(f,j)?(f.sent.includes(j)?'Beyond the river':'In the house'):'A place to stay')
   }
   back(c,add)
 }
