@@ -1,0 +1,52 @@
+# The Bed That Went to Sea
+
+Go from Shingle Bay to Rimhaven, walk down to **Furniture Beach** and put your foot in the hopping boot. Smuggle living furniture off the Bank of Plenty. A wedding bed and two more pieces will teach you to carry sleepers out of the sea.
+
+## Boarding the Bank
+
+You begin at the gangway in 7. **Step ashore with your haul** there before you run out of knocks. You can use your very last knock to reach 7. Leaving by the pause action freezes the ship while you travel. Jumping overboard, getting caught or missing the departure costs this haul. Spent fish and coins stay spent.
+
+Read the sale catalogue for the rules on each living piece. **Copy** both changes you into that piece and takes it inside you. Ordinary parcels weigh one and turn you into a packing case. Digest the last ordinary parcel for an immediate return to zero suspicion.
+
+| Form | Movement |
+| --- | --- |
+| Boot | One room along a row or column |
+| Rug | One room diagonally |
+| Cake trolley | Two along a row or column |
+| Rocking horse | Two in one direction and one across |
+| Pier glass | Opposite corner |
+
+New moves work as soon as the piece is inside you. Bring it ashore to keep the move. The bed adds two knocks on future trips. You start with room for four weight. The tea urn adds one and either haul gear or a belly net adds another.
+
+Changing shape adds one suspicion, three if the inspector checks your destination. Keeping your shape lowers suspicion by one, two when inspected or standing still. You lose at four. Guile 4 or stealth 2 raises the limit by one. The inspector visits 5 then 1, 2, 3, 6, 9, 8, 7, 4 in a loop. The veil covers one change per trip. The bell replaces the next inspection with your current room.
+
+Smuggling orders open alongside the house. Customs lowers your limit by one and takes two knocks off the trip. Deliver all three named parcels together for 9 coin, or 15 and Customs slippers if you never meet the inspector. You also keep the goods.
+
+## Sleepers
+
+The house rolls one line at a time, wrapping around at the edges. Sleepers ride with the line. Then everyone turns according to the board beneath their feet and steps once. **F** keeps the current heading, **L** turns left, **R** turns right and **U** turns about. The signs travel with the boards. The numbered stops stay still.
+
+Visit a stop by landing on it after a step. Take stops in order. Leave by stepping off the named side. Where a meeting is required, land together inside before anyone leaves. You can undo up to the waking step or leave and come back later.
+
+The tea urn gives an extra step. Use one trick per dream from the horse, veil, trolley or bell. You can preview the results before committing. After the story, take pairs of passengers for 6 coin plus unused steps.
+
+## Connections
+
+The smoked lens from [The Pear Sea](sail.md) gives you the pier glass move and lets you rescue the glass without an inspection. The silver boatswain’s whistle calls the inspector like a dinner bell. You keep both. The Sisters’ chain from the house grants sailing and digging skill when equipped.
+
+## Spoilers
+
+- On your first trip, go to 8, copy the bed, go to 7 and land. The urn in 4 and horse in 1 are both within easy reach of your boot. Wait between changes if suspicion would catch you.
+- Go to 8 and take the rug to 6 to catch the cake trolley. Now you have enough weight for the bell in 5. At 3, call the inspector with the bell before copying the glass. Cover the change with the veil if needed.
+- All eight pieces earn the Gangway hinge. Equip it on your back for haul and guile.
+
+### Dream routes
+
+Each move names the line and the direction to roll it. Still means **Keep the house still**. These routes need no tricks.
+
+1. Still, middle row left.
+2. Left column up, top row right, top row left, middle row left, still.
+3. Right column down, top row left, middle row right, top row right.
+4. Top row right, middle row right, left column down, middle row left, still.
+5. Right column down, middle row left, left column up, top row left, still, bottom row left.
+6. For a permanent kitchen with daily bread, herb and healing, roll middle row right, bottom row left, middle column up, top row right, left column down. For permanent ferry trips to the Jade Estuary, Rib Roads and Ibis Gate, roll middle row left, left column down, bottom row left, middle column down, right column up twice.

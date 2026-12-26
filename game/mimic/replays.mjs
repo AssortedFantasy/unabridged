@@ -1,0 +1,12 @@
+const start=['go:green','go:market','go:quay','go:coast','go:rim','go:mimicBeach','mimic:foot']
+const play=s=>s.split(' ').map(x=>'mimic:'+x)
+const first=play('board to8 copy to7 land')
+const open=[start,first,play('board to4 still copy still to1 copy still to4 to7 land')]
+const complete=[open,play('board to8 to6 copy still to5 copy still to2 copy still to7 land board to9 parcel copy still to3 ring veil copy to7 land')]
+const sleep=[open,play('night stay undo stay wake resumeNight r2m night c1m r1p r1m r2m stay night c3p r1m r2p r1p night r1p r2p c1p r2m stay night c3p r2m c1m r1m stay r3m night')]
+export const tests=[
+  {name:'caught',steps:[start,first,play('board to4 copy pause resume to1')],check:c=>c.f.saved[8]&&!c.f.saved[4]&&c.at==='mimicBeach'},
+  {name:'invisible',steps:[complete,play('customs to8 parcel still to6 parcel still to3 veil parcel still to7 land')],check:c=>c.has('mimicClasp')&&c.has('mimicSoles')&&c.done('mimic:ghost')},
+  {name:'inland',steps:[sleep,play('r2p r3m c2m r1p c1p breakfast charter stay r1p c2m c1m c3p')],check:c=>c.done('mimic:land')&&c.f.crossings===1&&c.has('mimicChain')},
+  {name:'offshore',steps:[sleep,play('r2m c1p r3m c2p c3m c3m ferrybone')],check:c=>c.done('mimic:sea')&&c.at==='bone'}
+]
