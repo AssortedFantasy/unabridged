@@ -18,7 +18,7 @@ Only **Sound watch** advances the settlement. It costs six hours. You can take a
 
 Wind Rind’s tin dog to search the smaller village. Positions use the same letters and levels as the hill. Go down for higher numbers, west for earlier letters. Empty squares are omitted. Walk over each passenger, then bring that dog to C1. You can undo whistles freely. Leaving for the Common table suspends a search. Watch time stands still while you’re whistling.
 
-Each whistle spends one wind. Steam costs 2 per dog on even whistles. Open dry rooms in the real hill shelter the corresponding squares. Springs restore 4 once, rails restore 1. A rat follows the shortest path every even whistle and bites once for 3. Wild training helps with winding, as does Sutt’s masterpiece.
+Each whistle spends one wind. Steam costs 2 per dog on even whistles. Open rooms with less than three water in the real hill shelter the corresponding squares. Springs restore 4 once, rails restore 1. A rat follows the shortest path every even whistle and bites once for 3. Wild training helps with winding, as does Sutt’s masterpiece.
 
 Pepper mirrors Brass east to west. You can switch to matching directions or call only one dog for free. Brass always moves first. Dogs can share squares. Push a stone or park a dog on each plate to open a bar. Fit a speaking collar to bark a rat away, exchange places or pull everyone back to C1.
 
@@ -136,6 +136,14 @@ A full chart of the [drowned railway](deep.md) reveals every seam on founding. T
 Carried masterpieces work in several places. The Spore pannier grows a loaf in Hartwood and the Tin kennel fetches ore at Copper Delve, each once a day. Try the Red psalter or Coal in a cage at the mine, and Reverse lens at Shingle Bay.
 
 ## Spoilers
+
+### The village on four little feet
+
+For the first rescue go down twice, east, west and up twice. In the cold frames let the dogs mirror each other. Go west twice, down once, wait a beat to dodge the steam, then down twice, up three times and east twice. In Bolt Street push the stone west twice from E3. At the well, leave Brass on B4 while Pepper brings the sisters together. At the smaller common table call both dogs down to C3 and whistle west to push both stones out.
+
+For the tin heart leave Pepper at C1, take Brass down through the left passage, then cross to the centre and head down again. Get both porters on the last level. Recall with a speaking collar to bypass the return trip.
+
+After the smaller common table, the night post brings fresh addresses. Passenger post pays extra for fifteen whistles or less. For registered post keep Brass in the west, Pepper in the east, and put both on the central address together. For glass letters visit the addresses in any order without returning. Bark away the rat and dodge steam for extra glass and two jewels. **Return to sender** redraws a difficult route.
 
 ### The assembly
 

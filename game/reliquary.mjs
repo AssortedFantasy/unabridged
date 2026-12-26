@@ -11,7 +11,7 @@ import tests from './reliquary/replays.mjs'
 function finish(c){
   const f=c.f,b=f.b,r=f.run
   if(b.fail){
-    c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” Unbanked slip and beds stay below. You keep your patterns.')
+    c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” Unbanked slip, beds and statements stay below. You keep your own patterns.')
     returnBox(f,r)
     f.run=null;f.b=null;c.move(clinic);return
   }
@@ -28,7 +28,7 @@ function finish(c){
   if(r.box){
     if(b.taken)r.signed.push(r.stage)
   }else learn(c,room(b.key)[5])
-  c.log('Lane clear. '+(2+b.loot)+' slip from the cooling racks.'+(b.a.some(a=>a.k==='bed')?' A bed rolls into the lift.':''))
+  c.log('Lane clear. '+(2+b.loot)+' slip from the cooling racks.'+(b.saved||b.a.some(a=>a.k==='bed')?' A bed rolls into the lift.':''))
   r.stage++
   f.b=null;r.patch=false
   if(r.stage===(r.box?4:routes[r.mode].length))graduate(c)
@@ -68,6 +68,7 @@ export default {
   }),
   scene(c){
     const f=c.f,r=f.run
+    if(c.at===clinic&&r)return 'Your clay body is waiting below. Go back to it or bank the last cleared lane.'
     if(c.at===clinic)return f.menu==='edit'?desk(f):f.menu==='court'?trialDesk(f):status(f)
     if(c.at!==vault||!r)return
     if(f.b)return battleText(f)
@@ -79,22 +80,29 @@ export default {
   actions(c,add){
     if(c.at!==clinic&&c.at!==vault)return
     const f=c.f
-    if(f.menu==='edit')return edit(c,add)
-    if(c.at===clinic){
+    // An outside recall can bypass the lift. Never replace an active run
+    // or lose a player's permanent patterns to the jury's loan box.
+    if(c.at===clinic&&f.run){
+      add('resume','Return to the waiting shell',{hours:0},()=>{
+        c.move(vault);c.log('Nell closes the lid. You pick up where you left off.')
+      })
+    }else if(f.menu==='edit')return edit(c,add)
+    else if(c.at===clinic){
       court(c,add,enter)
       if(f.menu!=='court')hub(c,add,doors)
       return
     }
-    if(!f.run){add('surface','Go up in the lift',{},()=>{c.move(clinic);c.log('The hatch opens.')});return}
-    if(f.b)battle(c,add,finish)
+    else if(!f.run){add('surface','Go up in the lift',{},()=>{c.move(clinic);c.log('The hatch opens.')});return}
+    else if(f.b)battle(c,add,finish)
     else floor(c,add)
-    add('leave','Ride the lift back',{hours:0,group:'In the lift',hint:'End descent. Bank '+f.run.haul+' slip and '+f.run.beds+' beds from cleared lanes.'},()=>{
+    add('leave',c.at===clinic?'Recall the lift':'Ride the lift back',{hours:0,group:'In the lift',hint:'End descent. Bank '+f.run.haul+' slip and '+f.run.beds+' beds'+(f.run.box?' and '+f.run.signed.length+' statements':'')+' from cleared lanes.'},()=>{
       bank(c);c.log('Nell lifts out a handful of clay and squashes it flat with her thumb. You flex your own fingers.')
     })
   },
   journal(c){
     const f=c.f
     if(f.run&&c.at===vault)return 'Only lane actions move the sentries. The lift saves cleared beds and slip. Breaking loses both.'
+    if(f.run)return 'Your clay body is waiting at the Spare Arms in Kettle Country.'
     if(!f.first)return
     return 'The Spare Arms in Kettle Country · '+(f.home?'Bet is home. '+f.known.length+' finger patterns.':f.spoke?'Escort Bet’s ambulance train.':f.pin?'Look for Bet in the root hospital.':'Reach the bell after three lanes.')
   },

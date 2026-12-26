@@ -64,7 +64,7 @@ export function prepare(c,id,mail){
     vents:coords(s.vents).filter(i=>!safe.includes(i)),spring:coords(s.spring),
     rat:s.rat?point(s.rat):-1,tracks,doors:[],pair,
     dog:pair?[gate,gate]:[gate],load:pair?[0,0]:[0],paths:pair?[[gate],[gate]]:[[gate]],
-    power:f.kennel.power,turn:0,notes:[],taken:[],passed:false,
+    power:f.kennel.power,turn:0,notes:[],taken:[],passed:false,service:s.service||'',stained:false,
   }
   return {initial,code:[],mode:'both',flip:true,now:structuredClone(initial)}
 }
@@ -81,7 +81,10 @@ function move(s,j,d){
   }
   s.dog[j]=q
   s.paths[j].push(q)
-  if(s.people.includes(q)){
+  if(s.people.includes(q)&&s.service==='fragile'){
+    s.people=s.people.filter(i=>i!==q)
+    s.notes.push(names[j]+' left a glass letter.')
+  }else if(s.people.includes(q)&&s.service!=='registered'){
     s.load[j]++
     s.people=s.people.filter(i=>i!==q)
     s.notes.push(names[j]+' found a passenger.')
@@ -110,7 +113,7 @@ function hunt(s){
     }
   }
   if(s.dog.includes(s.rat)||s.stones.includes(s.rat)){
-    if(s.dog.includes(s.rat)){s.wind-=3;s.notes.push('The rat bit through 3 wind.')}
+    if(s.dog.includes(s.rat)){s.wind-=3;s.stained=true;s.notes.push('The rat bit through 3 wind.')}
     else s.notes.push('You drove the rat off with a stone.')
     s.rat=-1
   }
@@ -139,8 +142,15 @@ export function step(prev,cmd){
     move(s,0,whistles[a])
     if(s.pair)move(s,1,whistles[b])
   }
+  if(s.service==='registered')for(const i of s.people){
+    const middle=i%5===2,j=i%5>2?1:0
+    if(middle?!s.dog.every(p=>p===i):s.dog[j]!==i)continue
+    s.load[j]++
+    s.people=s.people.filter(x=>x!==i)
+    s.notes.push(names[j]+' signed for a passenger.')
+  }
   hunt(s)
-  if(!(s.turn%2))for(const x of s.dog)if(s.vents.includes(x)){s.wind-=2;s.notes.push('Steam at '+pos(x)+' costs 2 wind.')}
+  if(!(s.turn%2))for(const x of s.dog)if(s.vents.includes(x)){s.wind-=2;s.stained=true;s.notes.push('Steam at '+pos(x)+' costs 2 wind.')}
   s.passed=!s.people.length&&!s.load.some(Boolean)
   return s
 }
@@ -164,7 +174,7 @@ export function describe(run){
       if(s.dog[0]===i)parts.push('Brass')
       if(s.dog[1]===i)parts.push('Pepper')
       if(s.rat===i)parts.push('rat')
-      if(s.people.includes(i))parts.push('person')
+      if(s.people.includes(i))parts.push(s.service==='fragile'?'letter':'person')
       if(s.stones.includes(i))parts.push('stone')
       if(s.pads.includes(i))parts.push('plate')
       if(s.bars.includes(i))parts.push(open(s)?'open':'bar')
@@ -178,6 +188,8 @@ export function describe(run){
   const lead=[summary(s),'Whistle '+(s.turn+1)+' · '+(s.pair?run.mode==='both'?run.flip?'Mirror east and west':'Both alike':run.mode==='brass'?'Only Brass':'Only Pepper':'Solo')+
     (s.vents.length&&s.turn%2?' · Steam burns now':'')+(s.power?' · '+s.power+' collar charges':'')]
   if(s.wind<=0||s.turn>=48)lead.push('Out of travel. Undo or wind up again.')
-  else lead.push('A–E left to right, 1–'+s.rows+' top to bottom. Unlisted squares clear. Bring everyone to C1. Still out · '+xy(s.people)+'.')
+  else lead.push('A–E left to right, 1–'+s.rows+' top to bottom. Unlisted squares clear. '+
+    (s.service==='registered'?'Brass collects west, Pepper east. Both dogs together collect the passenger in column C. Return to C1.':
+      s.service==='fragile'?'Leave glass at each address. No return. '+(s.stained?'Cracked.':'Unbroken · avoid steam and rat bites.'):'Bring everyone to C1.')+' Still out · '+xy(s.people)+'.')
   return lead.join('\n\n')+'\n\n'+rooms.join('\n')
 }

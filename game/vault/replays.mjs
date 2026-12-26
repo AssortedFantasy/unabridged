@@ -11,6 +11,10 @@ const investors=[up,'buy:ore','go:pass','go:mine',v('enter catalog group0 planPi
 // Supplies top out at five stages even before any equipment.
 const track=(i,l)=>['vault:station'+i,'vault:depart',Array(l).fill('vault:guide'),'vault:grant']
 export const tests=[
+  {name:'a registered passenger needs both dogs to sign',steps:[dogs,whistle('tinMail postregistered WSSESSWSS tinpull')],
+    check:c=>c.f.kennel.sent===1&&c.f.stock.gears===2},
+  {name:'glass letters without a scratch',steps:[dogs,whistle('tinMail postfragile tincry ZWSSESSWSS')],
+    check:c=>c.f.kennel.sent===1&&c.f.stock.jewels===2},
   {name:'the patients move the kitchen, the jury of seven connections defends the hill',steps:[dogs,
     v('littleroads littlekey littleB1 littleD1 littlehall littleC2 littleC1 littleheart littleD1 littleC2 desk watch map level2 roomC2 roomC3 dig roomC4 dig build works buildmotor desk map level1 roomD1 roomE1 dig roomE2 dig roomE1 build works buildkeep desk kennel littleroads littlebolt littleC4 littleB1 littlefrost littleE2 littleC1 littlesecond littleE1 littleC3 littlewell littleC4 littleE1 desk'),watch(8)],
     check:c=>c.done('vault:neighbours')&&c.f.rooms[7].site==='kitchen'&&c.has('vaultLane')&&c.f.invader?.at===12},

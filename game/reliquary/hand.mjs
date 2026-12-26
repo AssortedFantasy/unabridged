@@ -318,7 +318,7 @@ export function resolve(current,cmd,hand){
 export function line(b){
   return Array.from({length:end},(_,i)=>{
     const x=i+1,a=place(b,x),floor=(b.vents.includes(x)?' vent':'')+(b.mines.includes(x)?' mine':'')
-    return a||floor?x+' '+(a?title(a)+' '+a.h+(a.turned?' bound':'')+(a.pinned?' pinned':''):'')+floor:''
+    return a||floor?x+(a?' '+title(a)+' '+a.h+(a.turned?' bound':'')+(a.pinned?' pinned':''):'')+floor:''
   }).filter(Boolean).join(' · ')
 }
 export function intent(a,b){
