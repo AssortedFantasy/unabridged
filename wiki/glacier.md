@@ -22,6 +22,22 @@ Visit the flooded street at Tongue, then draw up a sailing order there. Nine hou
 
 Each slab can take a single house per tide. You also can't put two houses into one dock at the same beat. Book families with few possible routes first. Cancel individual bookings to free up their slabs or sail as many as you have. There's no harm in taking multiple tides. The lift waits for the ice to line up before starting an 18-beat tide. The clerk keeps your plan if you leave.
 
+### On shore
+
+Visit the houses at their new southern docks. Each has one project. A helper in the same district supplies materials for free. Otherwise bring the material yourself or work a six-hour shift to hire help, three hours with heart 3. Complete all nine for 18 coin.
+
+|House|Helper|What changes|
+|---|---|---|
+|Baths|Surgery|Full healing in an hour|
+|Conservatory|Cable gang|Two pocket suns and a loaf each day|
+|Mourning house|School|One-hour hearse between docks without ice movement|
+|School|Baths|Three-column strides on ice without cattle|
+|Surgery|Pigeons|Sounding boots for dig and warmth|
+|Old Treasury|Conservatory|Yellow spectacles for focus and sight|
+|Pigeons|Coe’s caravan|Pilot trips take half the hours, rounded up, same beats|
+|Cable gang|Mourning house|One ore makes two steel coils daily for [Mount Tod](crag.md)|
+|Coe’s caravan|Old Treasury|Direct sling from the works|
+
 ## Connections
 
 Make blades from one iron at Whistle or work a shift at the Oil mill to earn them. Speed 2 or carrying Tod braid from [Mount Tod](crag.md) also gives diagonal jumps and long strides. The School of Falling opens the wall buckets early. Finishing [the King’s Survey](atlas.md) gives early automatic pilot trips. The herd needs manual steering and short strides in all cases.

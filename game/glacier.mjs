@@ -4,6 +4,7 @@ import {home,herd,mouth,loc} from './glacier/river.mjs'
 import {trade,controls,placeText,survey} from './glacier/voyage.mjs'
 import {councillors,houseCount,planText} from './glacier/exodus.mjs'
 import {routes} from './glacier/timetable.mjs'
+import {ward,district,products} from './glacier/district.mjs'
 
 const start=['green','market','pass','high','frost','glacierWorks'].map(k=>'go:'+k)
 const g=s=>s.split(' ').map(k=>'glacier:'+k)
@@ -18,18 +19,20 @@ export default {
     glacierRiver:{name:'The Pother',links:[],desc:placeText}
   },
   items:{
+    ...products,
     glacierDoor:{name:'Gold house door',desc:'The lock clicks shut behind you each time you take a step. A broad shield from drowned Tongue.',tags:'shield wood',slot:'offhand',traits:{guard:2,rain:2}},
     glacierSwan:{name:'Paper swan',desc:'An enormous rice-paper bird, lit from within by a small child with a taper. Skates over the Pother.',slot:'mount',traits:{speed:2,sail:2,haul:1},tags:'bird mount'}
   },
-  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0}),
+  init:()=>({p:home,t:0,menu:'',target:null,face:'',book:{},houses:{},tides:0,projects:{},used:{}}),
   scene(c){
     const f=c.f
-    if(c.at==='glacierRiver')return planText(c)||survey(c)
+    if(c.at==='glacierRiver')return planText(c)||[f.ward==null?survey(c):'',ward(c)].filter(Boolean).join('\n\n')
     if(c.at==='glacierWorks'&&!f.outcome)return 'Missing since the last thaw — one girl in a sweater, thirteen head of cattle, whereabouts '+loc(herd,f.t)+'. The pilot has their bearing.'
   },
   actions(c,add){
     const f=c.f
     if(c.at==='glacierWorks'){
+      district(c,add)
       add('launch','Ride the sling to Whistle',{hint:'Board the river at South wall 5. Return by catapult at any time.'},()=>{
         f.p=home;f.menu='';c.move('glacierRiver')
         c.log('“Where do you want your legs?” asks the boy, having fastened them to something. The bellows fills. A sound like a hundred girls screaming. Then the almost uncomfortable softness of snow.')
@@ -38,6 +41,7 @@ export default {
     }
     if(c.at!=='glacierRiver')return
     if(councillors(c,add))return
+    if(district(c,add))return
     trade(c,add)
     controls(c,add)
     add('out','Call the catapult',{group:'Shore',hint:'Return to Whistling Works. The belts stop.'+(f.driving?' The herd returns to its slab.':'')},()=>{
@@ -46,9 +50,9 @@ export default {
     })
   },
   after(c,a,prev){
-    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu='';c.f.office='';c.f.selected=null}
+    if(prev.at==='glacierRiver'&&c.at!==prev.at){c.f.driving=false;c.f.menu='';c.f.office='';c.f.selected=null;c.f.ward=null}
   },
-  defeat(c){c.f.driving=false;c.f.office='';c.f.selected=null},
+  defeat(c){c.f.driving=false;c.f.office='';c.f.selected=null;c.f.ward=null},
   journal(c){
     const f=c.f
     if(!c.state.seen.glacierRiver)return
@@ -64,6 +68,7 @@ export default {
     {name:'Insurance',steps:[wake,g('ride s w n hide coast town')],check:c=>c.done('glacier:hide')&&c.done('glacier:town')},
     {name:'Runners',steps:[start,g('launch n shift chart aim43 wantcave map back out')],check:c=>c.f.skates&&c.f.target===43},
     {name:'One tide',steps:[dairy,whole,whole],check:c=>c.has('glacierSwan')&&c.done('glacier:one')&&c.f.tides===1},
+    {name:'New neighbours',steps:[dairy,whole,g('chart aim0 coast ward0 project supply street ward2 project street ward3 project street ward4 project street ward5 hire street ward6 project street ward7 project street ward8 project street hearse8 ward1 hire supply street out caravan')],check:c=>c.done('glacier:mayor')&&c.has('glacierBoots')&&c.has('glacierLens')&&c.has('glacierOrange',2)&&c.f.p===0},
     {name:'Two tides',steps:[dairy,g('desk house3 port0 send0 book0 break desk undo3 house3 port0 send0 book0 sail desk house4 port0 send1 book81 sail')],check:c=>houseCount(c.f)===2&&c.f.tides===2}
   ]
 }

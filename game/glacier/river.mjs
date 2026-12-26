@@ -26,7 +26,7 @@ export const board=t=>{
 }
 // Return only legal moves. Advance the belts AFTER the hop. The same moves
 // power the pilot, ETA and player controls so equipment changes agree.
-export function moves(p,t,skates,shaft){
+export function moves(p,t,skates,shaft,long=false){
   const l=lane(p),i=at(p,t),out=[]
   function offer(k,j,id,text){
     if(k<0||k>4||j<0||j>17||side(j)!==side(i))return
@@ -38,19 +38,20 @@ export function moves(p,t,skates,shaft){
     offer(l+d,i,d<0?'s':'n',d<0?'South':'North')
     offer(l,i+d*east,d<0?'w':'e',d<0?'West':'East')
     if(skates||!speed[l])offer(l,i+d*east*2,d<0?'ww':'ee',d<0?'West two':'East two')
+    if(long&&speed[l])offer(l,i+d*east*3,d<0?'www':'eee',d<0?'West three':'East three')
     if(skates)for(let a of [-1,1])offer(l+d,i+a*east,(d<0?'s':'n')+(a<0?'w':'e'),(d<0?'South':'North')+(a<0?'west':'east'))
   }
   out.push(['ride',speed[l]?'Ride one beat':'Wait one beat',p])
   if(shaft&&!speed[l]&&x(i)===4)out.push(['shaft','Ride the bucket',address(l,17-i,t)])
   return out
 }
-export function route(p,t,target,skates,shaft,face=''){
+export function route(p,t,target,skates,shaft,face='',long=false){
   const atGoal=(q,u)=>q===target&&(!face||face===side(at(q,u)))
   if(atGoal(p,t))return []
   const queue=[[p,[]]], seen=new Set([p*18+loop(t)])
   for(let i=0;i<queue.length;i++){
     const [q,path]=queue[i],u=t+path.length
-    for(const m of moves(q,u,skates,shaft)){
+    for(const m of moves(q,u,skates,shaft,long)){
       const k=m[2]*18+loop(u+1)
       if(seen.has(k))continue
       if(atGoal(m[2],u+1))return [...path,m]

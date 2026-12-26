@@ -9,7 +9,8 @@ export const aim=c=>{
   const f=c.f
   return f.target??(!f.outcome?(!f.driving?herd:76):!f.town?mouth:null)
 }
-export const pilot=c=>route(c.f.p,c.f.t,aim(c),skis(c),lift(c),c.f.face)
+const stride=f=>!f.driving&&f.projects[3]
+export const pilot=c=>route(c.f.p,c.f.t,aim(c),skis(c),lift(c),c.f.face,stride(c.f))
 export const dest=(p,t)=>label(p)+' · '+loc(p,t)
 function hint(c){
   const f=c.f, q=aim(c)
@@ -65,7 +66,7 @@ export function controls(c,add){
   if(f.target!=null&&lane(f.target)%4!==0){
     for(const s of ['sky','cave'])if(f.face!==s)add('want'+s,'Arrive on the '+s+' face',{group,hours:0},()=>{f.face=s;c.log(hint(c))})
   }
-  for(const [id,dir,q] of moves(f.p,f.t,skis(c),lift(c))){
+  for(const [id,dir,q] of moves(f.p,f.t,skis(c),lift(c),stride(f))){
     add(id,dir+' · '+label(q),{group:dir.startsWith('South')||dir.startsWith('North')?'Cross · one beat':'Along · one beat',hint:loc(q,f.t)+' now → '+loc(q,f.t+1)+' on arrival.'},()=>advance(c,q))
   }
   if(lane(f.p)%4){
@@ -74,8 +75,8 @@ export function controls(c,add){
     if(n>1)add('curl','Ride to '+side(at(f.p,f.t+n))+' · '+n+' beats',{group,hours:n,hint:dest(f.p,f.t+n)},()=>advance(c,f.p,n))
   }
   const path=aim(c)!=null?pilot(c):null
-  if(path?.length>=2&&!f.driving&&(f.outcome||c.done('atlas:finish'))){
-    add('coast','Follow the pilot · '+path.length+' beats',{group,hours:path.length,hint:dest(aim(c),f.t+path.length)+' via '+path.map(m=>m[1].toLowerCase()).join(', ')+'.'},()=>advance(c,aim(c),path.length))
+  if(path?.length>=(f.projects[6]?1:2)&&!f.driving&&(f.outcome||c.done('atlas:finish')||f.town)){
+    add('coast','Follow the pilot · '+path.length+' beats',{group,hours:f.projects[6]?Math.ceil(path.length/2):path.length,hint:dest(aim(c),f.t+path.length)+' via '+path.map(m=>m[1].toLowerCase()).join(', ')+'.'},()=>advance(c,aim(c),path.length))
   }
 }
 const towns={
@@ -111,6 +112,7 @@ const towns={
 }
 export function placeText(c){
   const f=c.f
+  if(f.p===mouth&&Object.keys(f.houses).length===9)return 'A yellow ladder stands in the water where the city used to be. A row of children with lanterns sits watching the river come to the top of the last rung.'
   return f.p===herd&&!f.driving&&!f.outcome?
     'Twelve white brutes the size of hayricks, tied by a single shoelace to a thirteenth. A girl in a sweater is asleep with her arm inside the mouth of the smallest.':
     towns[f.p]|| (here(f)==='sky'?'Every stone has cut a little wake in the surface.':'The dark here has a gentle rain in it.')
