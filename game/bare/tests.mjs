@@ -10,7 +10,21 @@ const past=(p,k,j)=>'path:past path:past'+p+' path:train'+k+' path:take'+j
 const hired=p=>p+' '+start+' +oil edge split @market @green +spin edge split @market @quay @free edge curtain six'
 const play='@quay @market @green @inn edge someone'
 const pole='@green @listsYard @listsLanding lists:ferry lists:promise lists:loadscull lists:side lists:loadmid lists:cross lists:loadfamily lists:side lists:loadren lists:loadcutters lists:cross lists:law lists:loadgrain lists:loaddeeds lists:side lists:loadpress lists:cross wear:listsPole @quay @market @pass notice hire @market @quay +fish edge fish in'
+const bench=start+' +oil edge bench'
+const week=bench+' seat0 seat1 door0 seat2 seat3 door2 breadpot shut rooms '+
+  'seat1 seat3 door1 seat0 seat2 door3 breadpot shut young '+
+  'seat4 seat2 door2 seat1 seat0 work shut ashes '+
+  'seat3 seat4 door1 print2 shut break '+
+  'seat0 seat2 door0 seat1 seat3 work print0 shut dark seat1 seat3 door1 shut'
+const trial='lower lower fill lower weight haul fill haul haul'
+const relief='secure bed0 bed1 bed2 bed2 bed0 bed1 @mine edge bench secure lower pipe lower fill lower weight haul fill haul haul pump '+trial+
+  ' @pass @market @quay edge bench secure cast0 move2 cast1 move1 cast2 @coast edge bench secure hand @quay edge bench empty @market @pass edge bench open'
+const sparse='shut rooms shut turn shut ashes shut break shut dark shut'
 export default [
+ {name:'The short bench and all four gates',steps:route(week,'rotate',relief,'circle rolls endbench'),check:c=>c.done('bare:rotation')&&c.done('bare:openrow')&&c.done('bare:places')&&!c.f.week.lock.length&&c.f.week.witnessed},
+ {name:'Keep a private pay window',steps:route(bench,sparse,'boss +oil edge bench draw'),check:c=>c.f.week.lock.length===4&&c.has('coin',29)&&c.done('bare:contract')},
+ {name:'A second week survives being put aside',steps:route(bench,sparse,'retry off rest return edge bench shut enough'),check:c=>c.f.week.again&&c.f.week.day===1&&c.f.week.box===5},
+ {name:'Workers sleep under one roof',steps:route(week,'rent bedtime'),check:c=>c.done('bare:roof')&&c.has('bread')&&c.hp===c.maxHp},
  {name:'The word for the road',steps:[...route(start,'+oil edge split'),{id:'bare:palm',answer:'Occur'},...route('+oil edge split palm edge oil +oil edge split palm +oil edge split palm +oil edge split +oil')],check:c=>c.f.walkWord==='Occur'&&c.f.claps===4&&!c.f.handHere&&!c.f.slip},
  {name:'The other side',steps:route(past('mill','craft','join'),start,'+oil edge oil edge shape'),check:c=>c.f.beam==='handle'&&c.f.saw.shape==='watched'},
  {name:'Outside the line',steps:route(wood,'hang'),check:c=>c.f.saw.wood==='caught'&&c.hp===15},
