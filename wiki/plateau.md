@@ -33,6 +33,10 @@ Find the does near E, K and L. Open the tracking sheet to see their ground and l
 
 A Field glass from [the Hartwood Collection](wilds.md) shows six winds ahead. Photograph does with the Bellows camera and Dry plates and deliver the plates at the Collection for 6 coin apiece. The Double plummet from [Mount Tod](crag.md) adds a breath in the Rill. Bring a Hornet wing, Lightning root or Penny bell from [Six o’Clock Pier](kite.md) for launch lift, a lightning strike or a free thermal.
 
+The patrol at [Mount Tod](crag.md) lends a hand on the ground too. Carry White road runners to ski straight across two or three ashes or firebreaks in one watch. After your first launch and the Honey Slide, run the Ash Road at the patrol house. Plant live frost at I. Once you’ve planted the root, retries are free.
+
+Draw ice north and then to L, visiting at least seven different squares including I. Never double back. Each step takes one watch and leaves a break. Begin with 4 ice, maximum 6. Ash adds 2, a cup fir adds 1. An ordinary dry tree costs 1, active fire costs 2. A finished road stays after rain. Skate along it to northern stops, I or L, skim it for 3 lift once per flight or skate between Reeve’s Ladder and the old patrol house. Beat your previous longest road for 10 coin.
+
 ## Spoilers
 
 ### The Wandering Wood
@@ -47,3 +51,7 @@ On a fresh start, launch at J, fly south to the Nets and unmoor. Fly east twice 
 - Take the heron from the east over a fire, the Wood, and A or I. Teach each lesson and go back to Heron Ward.
 - In the Rill drift twice, drift again, kick twice and drift. Inspect shelves at depths 3, 7 and 10 before the next stroke. Give Imbet the pips.
 - Number the Palace chords from the top starting at 1. Pull 12, 244, 135, 11245 and 233455 in the five beds. Wake each sleeper. Visit the tray for sleeping bolts each dry spell.
+
+### Winter road
+
+Without a fire in the northern half, try I → E → A → B → C → D → H → L. Ash on those squares helps. If you run out of ice, retreat and try again. Your earlier firebreaks remain until the rains.

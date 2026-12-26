@@ -1,6 +1,8 @@
 // crag off high via cragHut. crag:first (summit), crag:home (round trip),
 // crag:gate / crag:well / crag:spring (water settlement), crag:school,
 // crag:kin, crag:spawn. cragPlumb, cragLace, cragBook, cragPearl.
+import {dogActions,dogScene,dogInit,dogNote,dogItems,dogPlaces} from './crag/patrol.mjs'
+import {patrolTests} from './crag/replays.mjs'
 const roster = {
   you: {name:'You', intro:'You have the last word on this rope.'},
   sef: {
@@ -125,6 +127,7 @@ const plack = {
   7:'WEEK, O., captain. Dented in the middle. You turn it over. “We voted three to none. Fed up of being given orders by men with all their toes. If found send back pay to the Horse. Look after my dog.”',
 }
 function reset(f) {
+  f.sled=null;f.dogTea=false;f.dogRations=false
   Object.assign(f,{energy:{you:5,sef:5,vel:5,pip:5},injury:[],path:[],fall:null,style:'free',lead:'you',top:false,mail:false})
 }
 function pack(f) {
@@ -499,17 +502,19 @@ const opening=[approach,run('hirevel hirepip jobmap dropfood dropfood dropfood d
 const fixed=Array(8).fill('crag:downrope')
 const tour=[opening,run('leadpip stancepiton up1 map stancepiton up0 map leadvel stancepiton up0 map school stancepiton up1 map soup camp stashfood takefood plate leadpip stancepiton up0 map stancepiton up1 map stancepiton up1 map leadvel stancepiton up0 map council mail'),fixed]
 export default {
-  id:'crag',title:'Mount Tod',
+  id:'crag',title:'Mount Tod',needs:['plateau'],
   guide:{at:'high',text:'At Broom Hut, choose two rope partners. Climb eight pitches and find your own way down.'},
-  places,after:finish,
+  places:{...places,...dogPlaces},after:finish,
   items:{
+    ...dogItems,
     cragLace:{name:'Tod braid',tags:'rope charm',slot:'charm',traits:{warmth:2},desc:'The laces of a returning party. +1 on ice at Mount Tod.'},
     cragPlumb:{name:'Double plummet',tags:'tool survey',slot:'tool',traits:{focus:2,sight:1},desc:'It points in two directions at once. +1 on the last two pitches of Mount Tod.'},
     cragBook:{name:'Week’s field book',tags:'book map',slot:'offhand',traits:{sight:2},desc:'Four very good maps of lower Tod. +1 on the first four pitches.'},
     cragPearl:{name:'Glass loach pearl',tags:'pearl gem white',value:4,desc:'A little stone the fish grows round the first grain of sand it ever swallowed. Pip’s people use these for windows.'},
   },
-  init:()=>({path:[],team:['you'],lead:'you',food:4,iron:4,mail:false,injury:[],energy:{you:5},trust:[],style:'free',top:false,active:false,lines:{},cache:{},talk:{},meals:0,climbed:[],goal:'',bearings:[],plates:[],paid:[],posts:0,start:0,shift:0,end:'',fall:null,catchDay:0}),
+  init:()=>({dogs:dogInit(),sled:null,path:[],team:['you'],lead:'you',food:4,iron:4,mail:false,injury:[],energy:{you:5},trust:[],style:'free',top:false,active:false,lines:{},cache:{},talk:{},meals:0,climbed:[],goal:'',bearings:[],plates:[],paid:[],posts:0,start:0,shift:0,end:'',fall:null,catchDay:0}),
   scene(c){
+    const dog=dogScene(c);if(dog)return dog
     const f=c.f
     if (c.at==='cragHut') return 'Rope party: '+f.team.map(names).join(', ')+'. '+pack(f)+'. Fixed pitches: '+(Object.keys(f.lines).map(i=>1+Number(i)).join(', ')||'none')+'.'+(f.goal?' '+goals[f.goal][0]+'. '+goals[f.goal][1]:'')
     if (!on(c)) return
@@ -525,9 +530,10 @@ export default {
       f.goal?'Broom Hut, Windward Steps. '+goals[f.goal][1]+' '+plan(f)+'.':
       f.council && !f.end?'Atop Mount Tod, decide the water rights. To share the water, help all three partners and bring two irons.':
       f.end && !c.done('crag:home')?'Return from Mount Tod on foot for the Tod braid.':''
-    return [task,note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
+    return [task,dogNote(c),note,supply?'Ledge caches · '+supply+'.':''].filter(Boolean).join(' ')
   },
   actions(c,add){
+    if(dogActions(c,add))return
     const f=c.f
     if (c.at==='quay' && f.end && f.end!=='well' && f.catchDay<c.day) add('fish','Net the glass loaches',{hint:'Two fish and a pearl, once a day.'},()=>{
       f.catchDay=c.day; c.give('fish',2); c.give('cragPearl')
@@ -553,6 +559,7 @@ export default {
     }
   },
   tests:[
+    ...patrolTests,
     {name:'A kite cannot deliver Eda’s letter',steps:[tour,run('hirevel hiresef out uprope uprope uprope uprope uprope stashiron nest upthrough boots kite hiresef hirevel out uprope downrope')],check:c=>!c.f.kin&&c.f.letter},
     {name:'The spare iron and the dry envelope',steps:[tour,run('hirevel hiresef out uprope uprope uprope uprope uprope stashiron nest upthrough boots kite hiresef hirevel out upcache takeiron upthrough downthrough')],check:c=>c.f.kin&&!c.f.cache.iron5},
     {name:'Red stocking on the last grain',steps:[tour,run('jobrace out upthrough'),'rest','crag:downthrough'],check:c=>c.hour-c.f.start===24&&c.done('crag:race')&&c.at==='cragHut'&&c.state.marks['crag:race'].hour===c.hour},
@@ -565,3 +572,5 @@ export default {
     {name:'Map and secure the whole mountain',steps:tour,check:c=>c.has('cragPlumb')&&c.f.school&&c.f.posts===1},
   ],
 }
+
+

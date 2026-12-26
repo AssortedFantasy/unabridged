@@ -30,7 +30,7 @@ export function down(c,i,forced=false){
   leave(c)
 }
 export function retreat(c){
-  leave(c);c.move(gate)
+  c.f.frostRun=null;leave(c);c.move(gate)
   c.log('You reach back for the cord of the water cup. A wild ride over the Table, then the clatter of its little handle against the lip of the spring. Tin draws you in.')
 }
 
@@ -39,7 +39,7 @@ function launchPower(c,k,i){
   return lift[k]+pilotBonus(c)+Number(inSky(f,0))+Number(f.homes[0]===i)*3+(f.fire[i]&&f.handFire!==i?2:0)+Math.min(2,around(i).filter(j=>f.fire[j]).length)
 }
 function resetTricks(f){
-  f.feather=false;f.flared=false;f.turned=false;f.poured=false;f.called=false;f.cupped=false;f.thrown=false
+  f.skim=false;f.feather=false;f.flared=false;f.turned=false;f.poured=false;f.called=false;f.cupped=false;f.thrown=false
 }
 export function launchOption(c,add,i){
   const f=c.f,k=f.land[i]
@@ -155,6 +155,9 @@ export function fly(c,add){
     })
   }
   const group='In the branches'
+  if(f.road?.includes(i)&&!f.skim)add('skim','Skim the winter road',{group,hours:0,hint:'+3 lift, once per flight.'},()=>{
+    f.skim=true;f.power=Math.min(18,f.power+3);c.log('The runners throw up beautiful wings of snow. '+f.power+' lift.')
+  })
   if(!f.flared)add('flare','Burn a bead of pitch',{group,cost:{plateauPitch:1},hours:0,hint:'+3 lift once per flight, up to 18.'},()=>{
     f.flared=true;f.power=Math.min(18,f.power+3);c.log('Three quick kicks, like a foal. '+f.power+' lift.')
   })
@@ -216,5 +219,6 @@ export function races(c,add){
     })
   })
 }
+
 
 

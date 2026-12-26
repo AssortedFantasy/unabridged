@@ -1,3 +1,4 @@
+import {skate,lineHint,cross} from './runners.mjs'
 import {table,species,letters,site,ground,gate,arrows,directions,neighbor,wind,canBurn,tall,wingAt,homeNames,unique,paces,inSky} from './table.mjs'
 import {map,legend,pulse,tide,heat,beasts,animals,wildlifeHere,safety,ignite,refresh} from './burn.mjs'
 import {launchOption} from './flight.mjs'
@@ -18,6 +19,7 @@ export function atGate(c,add){
     f.jug=2
   })
   if(!f.started)return
+  cross(c,add)
   if(f.visited.length===12&&!f.coat)add('trousers','Try on the white trousers',{hours:0},()=>{
     c.give('plateauMantle');f.coat=true;c.mark('trousers','Walked every corner of the Table')
     c.log('They are much too long. Tin turns down the waist until it fits. The old woman takes half a dozen needles out of her hair and sits down to begin another pair.')
@@ -49,7 +51,7 @@ export function atGate(c,add){
 }
 export function landScene(c,i){
   const f=c.f,here=wildlifeHere(f,i)
-  return letters[i]+' · '+(f.fire[i]?'Burning '+species[f.land[i]]+' for '+f.fire[i]+' more watches':(safety(f,i)||species[f.land[i]]))+' · water '+f.jug+'/2.'+(here.length?' Slate does · '+here.join(', ')+'.':'')+'\n'+map(c,i)+(f.tracking?'\n'+animals(f):'')+(!f.rises?(tall(f,9)&&!f.breaks.includes(9)?'\nFind a tree at J, east of I, and light it to fly. Downwind fire spreads after every step.':'\nLaunch from any uncut tree, or plant a seed on grass or ash.') :'')
+  return letters[i]+' · '+(f.fire[i]?'Burning '+species[f.land[i]]+' for '+f.fire[i]+' more watches':(safety(f,i)||species[f.land[i]]))+' · water '+f.jug+'/2.'+(here.length?' Slate does · '+here.join(', ')+'.':'')+'\n'+map(c,i)+lineHint(f)+(f.tracking?'\n'+animals(f):'')+(!f.rises?(tall(f,9)&&!f.breaks.includes(9)?'\nFind a tree at J, east of I, and light it to fly. Downwind fire spreads after every step.':'\nLaunch from any uncut tree, or plant a seed on grass or ash.') :'')
 }
 function step(c,j){
   const f=c.f
@@ -60,6 +62,7 @@ function step(c,j){
 }
 export function groundActions(c,add,i){
   const f=c.f,k=f.land[i],forecast=tide(f)
+  if(skate(c,add,i,step))return
   launchOption(c,add,i)
   for(let d=0;d<4;d++){
     const j=neighbor(i,d)
@@ -96,5 +99,6 @@ export function groundActions(c,add,i){
   beasts(c,add,i)
   add('map','Read the wind chart',{group:'Table',hours:0},()=>legend(c))
 }
+
 
 
