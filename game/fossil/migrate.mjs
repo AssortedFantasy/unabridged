@@ -1,0 +1,91 @@
+import {fresh,step,goal,calls,names,explains,fmt,stats,field,carriers,rider} from './run.mjs'
+import {ids,site,cuts,shore} from './land.mjs'
+
+export const migrateInit=()=>({run:null,after:[],casts:[false,false,false,false],last:'',all:false,post:false})
+export const prints=['Bells','Shears','Swarm','Eel']
+const findings=[
+  'The little bell pushes her nose up to drink. Milk spills from both sides of her mouth. All five toes sink into the mud together.',
+  'Under a great right claw, safe in the shadow of the kill, six little scissor blades toss meat to each other.',
+  'A capsule in a flower wall splits along its length and the black seeds scatter down the wet cliff.',
+  'A tide of little glass bodies fills the cistern, climbing over one another to get back up the stream.',
+]
+const goals='For living casts, bring both bells out together, feed Shears twice, set fruit twice with the swarm or bring the eel to Rain Head. Each must survive. Bring all four through together for a whole landscape.'
+const guide=[
+  'Five rains, one per terrace. W west, M middle, E east. The number is life. Zero fixes the animal in stone until the next run. Every forecast includes injuries and bites.',
+  'Cow and eel move one lane towards rain. Calf heads for Cow’s old lane, or the rain if orphaned. Salt or flowers heal a bell by 1. Thorns cost 1, tar and dry ash cost 2. Eels heal 1 in rain or pools, lose 1 elsewhere.',
+  'The swarm flies to the nearest dry flower, otherwise the nearest dry ground. Ties go west. Dry flowers heal 1 and set fruit. Pools count as wet. Ash or water costs 1.',
+  'Shears follows Calf’s old lane one step, or Eel’s if Calf is gone. First choice is grubs in thorns. Else Cow wards the entire lane. In an unguarded lane it bites Calf, then Swarm, then Eel in that order. One bite costs 1 life. A meal refills Shears, hunger costs 1.',
+]
+function awards(c,r) {
+  const f=c.f,result=goal(r),newborn=[]
+  for(const [k,ok] of result.entries())if(ok&&!f.casts[k]){
+    f.casts[k]=true; newborn.push(prints[k])
+    c.log(findings[k]); c.xp('wild',2); c.mark('cast'+k,'Found the living cast of the '+prints[k])
+  }
+  if(result.every(Boolean)&&!f.all){
+    f.all=true;c.mark('whole','Brought an entire landscape through the fire')
+    c.log('It happens at the instant the fire goes out. Rain continues to fall. The bells set off along a path they have never taken before. A little country of their own making. In the middle of the road you find a single black feather.')
+  }
+  if(r.tab===0&&!f.home){
+    f.home=true;c.mark('tab','Brought Tab back from the Running Wall');c.xp('heart',4)
+    c.log('You put out a hand beyond the gate. He grabs your arm with both hands and in his fright nearly has the two of you over the edge. One step onto the road and he begins to cough. Below the cliff somebody drops a saw.\n\nYou let him down in the basket. Marit is waiting at Sawyers’ Lip.')
+  }
+  f.last='Last rain '+r.record.map(fmt).join('')+'. '+stats(r)+'. Meals '+r.fed+', fruit '+r.visits+'. '+(newborn.length?'New living casts at the quarry below — '+newborn.join(', ')+'.':'No new casts.')+(f.ready&&!f.home?' Tab missed the west gate.':'')
+  c.log(f.last)
+  if(!c.done('fossil:rain'))c.mark('rain','Watched the last day of the summer plain')
+  f.run=null
+}
+
+const postAllowed=r=>r.tab>=0&&r.prints.includes(3)&&!r.patched.includes(3)
+const tabText=r=>{
+  if(r.tab<0)return ''
+  const id=rider(r)
+  return 'Tab at '+fmt(r.tab)+' → '+(r.cast===3?'post':id<0?'no ride':names[id])+'. Change rides each day. End west. No ride or a lost mount sends him back into stone.'
+}
+export function migrateScene(c){
+  const f=c.f,r=f.run
+  if(!r)return [goals,f.last].filter(Boolean).join('\n\n')
+  if(r.menu)return [...guide,goals,'Climb all five strides in one set of tracks to learn its call. Studying an outcrop from the wall lets you expose an older bed for future migrations.'].join('\n\n')
+  const map=field(r).map((g,x)=>fmt(x)+' '+g+' ('+site(3*r.t+x)+')').join(' · ')
+  return ['Rain '+(r.t+1)+'/5 · '+map,stats(r)+'. Meals '+r.fed+'/2, fruit '+r.visits+'/2. W west, M middle, E east. Numbers show life.',tabText(r),r.cast<0?'':calls[r.cast]+' ready. '+explains[r.cast]].filter(Boolean).join('\n')
+}
+function forecast(r,x){
+  const {next,events}=step(r,x)
+  return stats(next)+(events.length?'. '+events.join(', ')+'.':'')
+}
+export function migrateActions(c,add){
+  const f=c.f,r=f.run
+  if(!r){
+    add('rain','Bring rain to the fossil plain',{group:'Last migration',hint:'Guide five species through five rains. Only your rain choices move them. Replay freely.'},()=>{
+      f.run=fresh(f)
+      if(f.post)f.run.prints.push(3)
+      c.log('You lie down and put your cheek to the rim. The plain rolls out below you. The only sound is of small bones shaking inside their living jackets.')
+    })
+    return
+  }
+  add('book',r.menu?'Close the field book':'Read the rules of the plain',{hours:0},()=>{
+    r.menu=!r.menu;c.log(r.menu?'The ink is quite fresh.':'A gust of hot air turns the last page.')
+  })
+  if(r.menu)return
+  for(const x of [0,1,2]){
+    add('pour'+x,'Rain in the '+cuts[x],{group:'Forecast',hint:forecast(r,x)},()=>{
+      const {next,events}=step(r,x)
+      c.log('Rain in the '+cuts[x]+'. '+(events.join('. ')||'The whole line moves ahead')+'.')
+      if(next.t===5)awards(c,next)
+      else f.run=next
+    })
+  }
+  for(const j of r.prints)if(!r.patched.includes(j)&&(j!==3||postAllowed(r))){
+    add('call'+j,(r.cast===j?'Cancel ':'Use ')+calls[j],{group:'Once per run',hours:0,hint:explains[j]+' Choose one, spent only on rain.'},()=>{
+      r.cast=r.cast===j?-1:j;c.log(r.cast<0?'You let the sound die.':'The air stirs. Check the forecast.')
+    })
+  }
+  for(const i of carriers(r))if(i!==rider(r)&&r.cast!==3){
+    add('lead'+i,'Put Tab on '+names[i],{hours:0,group:'Change rides'},()=>{
+      r.carrier=i;c.log('Tab slips his fingers under the edge of the cast.')
+    })
+  }
+  add('stop','Let the plain dry',{hours:0,hint:'End this attempt. Keep earlier finds.'},()=>{
+    f.run=null;c.log('The sky lifts off. A mile of red rock drops away between your feet.')
+  })
+}
