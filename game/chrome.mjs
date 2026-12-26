@@ -71,6 +71,8 @@ function journal(c){
  const f=c.f
  if(!f.join)return
  if(f.cut)return 'Back to the Municipal Knee above the Ninth Borough. Finish the rehearsal or eject the tape.'
+ if(f.ride)return 'The motorcycle is suspended over the Downhill Freight. Return to the Municipal Knee to resume the ride.'
+ if(f.walk)return 'The city awaits your next stride on the Walking Bridge above the Municipal Knee.'
  if(!f.films.nerve)return 'At the Municipal Knee above the Ninth Borough, film '+(!f.films.fare?'the station theft.':!f.films.dentist&&!f.films.rain?'the factory or the kiss warehouse.':'the tendon exchange.')
  if(c.done('chrome:spoons')&&!c.done('chrome:free'))return 'The Municipal Film Court above the Ninth Borough awaits a verdict. Cut the six portraits into loops.'
  if(c.done('chrome:free')&&f.routes.length<3)return 'The Walking Bridge above the Municipal Knee. Pilot the city to a new landing. '+f.routes.length+' of three crossings made.'

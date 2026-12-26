@@ -5,7 +5,7 @@ import {shipping,voyageScene} from './friday.mjs'
 
 // c.f.sheet is the printed public route map. The working strip lives on
 // the press and has no effect until printed. Watches lock the public copy.
-export const crease=()=>({part:0,work:fresh(),history:[],under:false,diverted:-1,run:null,ports:[],ending:'',records:[],pilot:false,supper:false,life:'',role:-1,signed:[],book:false})
+export const crease=()=>({part:0,work:fresh(),history:[],under:false,diverted:-1,run:null,ports:[],ending:'',records:[],pilot:false,supper:false,life:'',role:-1,signed:[],book:false,widow:''})
 const plans=[
  {label:'Knock on the model',brief:'The Clay dog has swallowed a house key. Touch roofs 1 and 4. Fold the two left stacks over the rest.',roof:[[1,4]],
  text:'Hob’s tiny knuckles knock on the glass. You lift the paper cradle. A dog barks half a mile away. The key comes out through a hole in your cuff.\n\nAt the end of a piece of red string there’s a message. STILL MAKING GOOD TIME. FRIDAY WITHOUT FAIL. Gannet’s ship has been missing twenty years.'},

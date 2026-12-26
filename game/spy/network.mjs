@@ -39,6 +39,7 @@ function cover(f,i,real=false){
  const patrol=f.rivals.flatMap((r,k)=>r.to===i&&!r.benched?[k]:[])
  let protection=Number(f.sides[2].rank&&x.owner===2)+Number(f.route.after==='open'&&team.length>0)
  const other=mate(f.sheet?.cellar,i)
+ if((f.crease.widow==='line'&&other>=0)||(f.crease.widow==='home'&&i===1))protection++
  if(other>=0)for(const k of where(f,other)){
    if(f.people[k].order.type==='guard')protection+=2+Number(perk(f,0))
  }

@@ -96,6 +96,16 @@ The final choice is permanent. Raise a public hill for a shortcut between the ba
 
 You can also revisit earlier passages to improve your time or pick up anyone left behind. For the officer on the bell layout, load him at 4. Sail to 3, then 2. Sail to 3 for the cooks. Return to 2, dive to 5 for the first mate, dive to 2 and sail to 1. The extra files and Gannet’s pip can each be earned once.
 
+### The last pocket
+
+After choosing the mountain’s home, deliver Gannet’s apple if you missed it. Settle her bell in the source book at the baths. Either decision works. If she’s in custody get her out. For the final voyage use the bell layout. From 2 dive to 5 for Eli’s name. Skim to 4 and load his coat.
+
+Your first arrival at 1, 3 or 6 with both aboard settles the inquest permanently.
+
+- Skim to 5, dive to 2 and skim to 1 for full trust, release from any double contract for Gannet and one extra protection at Sandglass.
+- Dive to 3 for two standing with Pots, three less tension and one extra protection at each district with a printed cellar connection.
+- Skim to 5 and sail to 6 for 14 coin and Eli’s billiard chalk. Equip it for two Focus and Luck.
+
 ### A seventh portrait
 
 Film The unpaid understudy above the Ninth Borough. Give Rose soup at the press and join recruited sources’ roofs to any other roofs. You need three signatures, including a possible one from the little black book. Retirees can sign. Prisoners need freeing first.

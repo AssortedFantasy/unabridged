@@ -20,7 +20,11 @@ const twoFees=[oll,turn('@market @quay'),back,turn('guest1 travel stew @spyWash 
 const wagePage=[shop,'buy:rope',turn('@heistDen @heistRow'),'heist:bench0','heist:sign','heist:hear',
  turn('@heistDen @market @quay'),'heist:fast0',turn('@market @heistDen @heistRow'),'heist:stand','go:heistYard',
  'shift claim1 read strike claim0 payout claim2 payout claim3 payout close'.split(' ').map(k=>'heist:'+k)]
+const eli=[mountain,turn('landkeep @spyDesk @spyWash staff agent1 hard @spyDesk @spyPress inquest cellar5 loadShip1 roof4 loadShip0')]
 export const tests=[
+ {name:'The billiard room',steps:[eli,turn('roof5 cellar2 roof1')],check:c=>c.done('spy:eli')&&c.f.crease.widow==='home'&&c.f.people[1].owed===-1},
+ {name:'Folding all the rooms at once',steps:[eli,turn('cellar3')],check:c=>c.f.crease.widow==='line'&&c.f.sides[2].rep===2},
+ {name:'A pension in blue chalk',steps:[eli,turn('roof5 sail6')],check:c=>c.has('spyChalk')},
  {name:'The first mailbags',steps:[mountain,turn('landkeep sailAgain1 loadShip0 sail3 sail2 sail3 loadShip2 sail2 cellar5 loadShip3 cellar2 sail1'),
    turn('mail0 loadShip0 sail1 loadShip1 sail6 roof3 cellar4 sail3 roof6 loadShip2 roof3 sail4'),
    turn('mail1 loadShip0 loadShip1 sail6 roof3 roof6 loadShip2 sail5 sail4'),

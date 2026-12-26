@@ -32,6 +32,33 @@ const jobs=[
    ],
    home:'What comes down out of the silver sky is a mountain. There is still snow on the north face. Under the silk the streets darken very gently, as if towards evening. A dozen women lean down, take a tuck in the cloth and turn a whole mountain into a mound. A goat on the summit leaps clear.'}
 ]
+// This last passage moves the SAME personal effects in either direction.
+// The first landfall after collecting both decides where the inquest sits.
+const inquest={
+ name:'The last pocket',wind:7,start:2,
+ brief:'“You’ve given me another apple,” Gannet says. “What I asked for was the man.” Mara lays out the two things left of him. Fetch his coat at 4 and his name at 5, in either order. Only with both aboard can you land at 1 for the house, 3 for the workers or 6 for the pension. That landing is final.',
+ cargo:[[4,0,'Eli’s coat','Gannet goes through his pockets one last time.'],[5,0,'Eli’s name','The letters stand up like little men.']]
+}
+function settle(c,r){
+ const f=c.f,h=f.crease,a=f.people[1],lost=a.favour==='hard'
+ h.run=null
+ h.widow=r.at===1?'home':r.at===3?'line':'rent'
+ c.log('Death by misadventure, twenty years ago last Wednesday. A man in a sick berth in the little ship, carefully cutting his wife’s name into the apple with the last of his strength. He got the spelling wrong. “He always did,” she says, and that is how she knows it was him.')
+ if(r.at===1){
+   c.log(lost?'The boys have measured everything except the front step. Under the stone is a deed of gift. Gannet sends them the billiard table by public carrier, one piece at a time. The money you made selling the bell won’t buy her forgiveness. She gives you a job repainting the room.':
+     'She turns the billiard room into a hostel. The boys keep the table on condition they show the travellers how to make a bed on it. By the end of the week every pocket has a nightcap hanging out of it.')
+   a.owed=-1;a.exposed=false;a.trust=3
+   c.log('Full trust. No second contract remains. Friends at the house give one extra protection at Sandglass.')
+ }else if(r.at===3){
+   c.log('The press gang’s wage book falls out of a seam. With a list of names and twenty years’ arrears the families buy a little factory. Their first order is for a hundred new hinges, to join all the rooms at once.')
+   raise(c,2,2);cool(f,3)
+   c.log('Two standing with Pots. Three less tension. Each printed cellar now shelters its two neighbourhoods.')
+ }else{
+   c.log('The chief clerk agrees that a coat with a man’s name in it is a body, in law. Gannet takes twenty years’ pension in two heavy bags and a third very small one. That one is for you.')
+   c.give('coin',14);c.give('spyChalk')
+ }
+ c.mark('eli','Gave Gannet the last of her sailor')
+}
 const ring=n=>(n+5)%6+1
 const title=i=>i+' '+posts[i-1].name
 const scope=t=>[3,1,5,2,6,4][Math.floor(t/2)%6]
@@ -66,10 +93,11 @@ function forecast(r,k,p){
  const salvage=k==='chute'&&!r.used.includes(r.at)
  const time=r.beat+1, wind=r.wind-1+Number(salvage)
  const hull=Math.min(r.max,r.hull-fee+shelter)
- const ready=r.hold.filter(i=>destination(r.cargo[i],time)===p)
+ const ready=r.num===4?(r.hold.length===2&&[1,3,6].includes(p)?r.hold:[]):r.hold.filter(i=>destination(r.cargo[i],time)===p)
  return {time,wind,hull,fee,salvage,ready}
 }
 function home(c,r){
+ if(r.num===4)return settle(c,r)
  const f=c.f,h=f.crease,j=current(r)
  h.run=null
  const first=r.num<jobs.length&&r.num===h.ports.length
@@ -122,15 +150,16 @@ function contract(f,buyer){
    cargo:from.map((x,i)=>[x,ring(x+2+i),['Green valise','Coffin','Lead envelope'][i],posts[x-1].card])}
 }
 function launch(c,num,buyer){
- const f=c.f,h=f.crease,j=jobs[num]||contract(f,buyer)
+ const f=c.f,h=f.crease,j=num===4?inquest:jobs[num]||contract(f,buyer)
  const film=c.state.flags.chrome?.films?.[h.pilot]?.tapes?.[0]||''
  const hull=3+Number(perk(f,1)||c.trait('sail')>=2)
- h.run={num,job:num===3?j:null,cargo:j.cargo,goal:num===2?4:3,at:j.start,wind:j.wind+(c.wears('spyWing')?2:0),beat:0,max:hull,hull,used:[],hold:[],done:[],d:doors(h.work),film,
+ h.run={num,job:num>=3?j:null,cargo:j.cargo,goal:num===4?2:num===2?4:3,at:j.start,wind:j.wind+(num===3&&c.wears('spyWing')?2:0),beat:0,max:hull,hull,used:[],hold:[],done:[],d:doors(h.work),film,
     hunters:f.rivals.map(a=>a.benched?0:a.to+1)}
  c.log(j.brief+'\n\nThe patrol lanterns at launch are copies of the real ones on the Night Map. Moving the model afterwards won’t move them. A torn sail can be mended by diving through joined cellars.')
 }
 const where=(r,i)=>r.done.includes(i)?'home':r.hold.includes(i)?'aboard':String(r.cargo[i][0])
 function chart(r){
+ if(r.num===4)return 'Eli’s coat · '+where(r,0)+' / Eli’s name · '+where(r,1)+'. With both aboard, first landing decides. 1 · full trust, end Gannet’s double contract and protect Sandglass. 3 · protect cellar pairs, Pots standing and lower tension. 6 · 14 coin and billiard chalk.'
  return r.cargo.map((a,i)=>a[2]+(a[4]?' ×2':'')+' · '+where(r,i)+(r.done.includes(i)?'':' → '+(a[1]||'target'))).join(' / ')
 }
 export function voyageScene(c){
@@ -165,7 +194,7 @@ export function shipping(c,add){
  if(r){
    r.cargo.forEach((a,i)=>{
      if(a[0]!==r.at||r.done.includes(i)||r.hold.includes(i))return
-     add('loadShip'+i,'Load '+a[2],{hours:0,disabled:weight(r)+(a[4]||1)>2?'No room in the hold.':'',hint:'Deliver to '+(a[1]?title(a[1]):'the moving target')+'.'},()=>{
+     add('loadShip'+i,'Load '+a[2],{hours:0,disabled:weight(r)+(a[4]||1)>2?'No room in the hold.':'',hint:r.num===4?'Carry both effects to 1, 3 or 6.':'Deliver to '+(a[1]?title(a[1]):'the moving target')+'.'},()=>{
        r.hold.push(i);c.log(a[2]+' aboard. Lash the hatches.')
      })
    })
@@ -193,6 +222,7 @@ export function shipping(c,add){
    add('voyage','Launch · '+jobs[n].name,{hours:1,hint:jobs[n].brief},()=>launch(c,n))
  }else{
    outcome(c,add)
+   if(h.ending&&!h.widow)add('inquest','Sail for Gannet · The last pocket',{group:'Airship',disabled:f.people[1].held>=0?'Free Gannet first.':!f.people[1].favour?'Settle Gannet’s bell in the source book at the baths.':!c.done('spy:fruit')?'Revisit the last bushel and deliver Gannet’s apple.':'',hint:inquest.brief},()=>launch(c,4))
    if(h.ending)powers.forEach((p,i)=>add('mail'+i,'Carry mail for '+p.short,{hours:3,group:'Airship',hint:contract(f,i).brief},()=>launch(c,3,i)))
    if(h.ending)h.ports.forEach((port,i)=>{
      const missing=jobs[i].cargo.filter((_,k)=>!port.includes(k)).map(a=>a[2])

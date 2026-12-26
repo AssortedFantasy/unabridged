@@ -12,6 +12,8 @@ import {tests} from './spy/tests.mjs'
 import {crease,printshop,pressScene,shortcut} from './spy/pleats.mjs'
 // spy:crease opens a film at the Municipal Knee. spy:friday launches the
 // paper ship. spy:landpark/landkeep/landsell record the mountain's fate.
+// spy:eli settles Gannet's inquest. crease.widow = home, line or rent.
+// chrome:shadow opens spy:living or spy:troupe, the understudy's future.
 
 export default {
  id:'spy',needs:['bar'],title:'A Common Air',
@@ -26,6 +28,7 @@ export default {
    spyBall:{name:'The Long Thursday',links:[],desc:'Through each of twelve windows you see the back of the same fiddler. You can tell how far through the tune he is by the level of water at his feet.'}
  },
  items:{
+   spyChalk:{name:'Eli’s billiard chalk',slot:'charm',traits:{focus:2,luck:2},tags:'chalk stone',desc:'A tiny blue cube at the bottom of a dead sailor’s pocket.'},
    spySkiff:{name:'Apple boat in a bottle',slot:'offhand',traits:{sail:2},tags:'glass toy',desc:'Look in through the neck and you can see a sailor asleep beneath an apple tree.'},
    spyPip:{name:'Gannet’s apple pip',slot:'charm',traits:{wild:1,heart:1},tags:'seed memory',desc:'A ship’s carpenter cut your name into it.'},
    spySilk:{name:'Mountain silk',slot:'back',traits:{haul:3,rain:2},tags:'silk cloth',desc:'A patch from the canopy that caught a falling mountain.'},
@@ -98,7 +101,13 @@ export default {
  journal(c){
    const f=c.f
    if(f.active&&tripJournal(c))return tripJournal(c)+(f.due?' Watch due in '+(f.due-c.hour)+'h.':'')
-   if(f.active&&f.crease.part&&!f.crease.ending)return 'Hob’s Folding Room beyond the Night Map. '+(f.crease.run?'The apple boat is mid-voyage.':f.crease.part<3?'Fold the districts to locate Gannet’s ship.':f.crease.ports.length<3?'Sail the model to bring the crew home.':'Choose a home for the mountain.')+(f.due?' Watch due in '+(f.due-c.hour)+'h.':' '+next(f))
+   if(f.active&&f.crease.part){
+     const h=f.crease
+     const goal=h.run?'The apple boat is mid-voyage.':h.part<3?'Fold the districts to locate Gannet’s ship.':
+       h.ports.length<3?'Sail the model to bring the crew home.':!h.ending?'Choose a home for the mountain.':
+       h.supper&&!h.life?'Collect three signatures for Rose.':!h.widow&&f.people[1].favour?'Sail for Gannet to settle her husband’s fate.':''
+     if(goal)return 'Hob’s Folding Room beyond the Night Map. '+goal+(f.due?' Watch due in '+(f.due-c.hour)+'h.':f.plot.last?'':' '+next(f))
+   }
    if(!f.active||f.plot.last&&!f.due)return
    return 'Window Baths at Twelve Towers. '+(f.due?'Watch due in '+(f.due-c.hour)+'h. ':'')+next(f)
  },
