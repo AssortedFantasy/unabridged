@@ -58,11 +58,39 @@ When a company breaks without cover, a party goes missing. Take a posting in the
 
 Four claims open over the first six watches. Find at least two clues in each file, then sign a finding. Mistakes go in the amendment book. You can try again. Resolve every claim and clear the missing list to receive the Field register.
 
+## The iron rookery
+
+After taking command, climb the rookery at the king’s muster. This takes no campaign watches, even during battle. Each assignment lets you plan several birds’ routes through the same day. Their lines play together. All unplanned hours are spent waiting on the last perch. Switch birds freely. Use **Read the roads** for the map. You can walk out and come back without losing an unfinished plan.
+
+Each successful dispatch costs two hours and pays three coins. The lamps, hound and lead egg open Council talks and spy work from anywhere for Long Lock, Penny Square and the Cut respectively. The hound also opens a direct return to camp with the baggage from any distant post. Saving the bread lets you protect a threatened town remotely. The final letter depends on how the war ended.
+
+The Drum of the long roll from [the upside war](banner.md) swaps the enemy wings once per battle. Hatch a Pear gull there to fly between opposite ends of the map in the rookery. In turn, rookery couriers help silence drums, rally dispersed soldiers, transport whole armies and turn the falling sky.
+
 ## Connections
 
 Train a second champion in [the fencing yard](lists.md) to recruit Six Boards for free. They excel on either wing. Service at Orchard Steps qualifies you for shield drills. A joint lease qualifies you for family deputations. Equip a sabre from [Stoke](fire.md) for extra coin and blade practice in battle. Rebuilding Ada’s bridge unlocks wire entanglements.
 
 ## Spoilers
+
+### Flight lines
+
+These are moves from each bird’s starting square. Repeat a letter to wait. A short route ends with that bird staying put.
+
+| Letter | Ink | Pepper | Cap |
+| --- | --- | --- | --- |
+| Lamps | MLMF | BBH | |
+| Kennel road | MFFFML | FFFFML | |
+| Lead egg | MH | HHB | BBBCR |
+| Bread | RP | LMHB | |
+| Glass | MHMMMMHM | HMLRRL | |
+| Winter guard | HHPPCCB | MMLLRRP | BBHHHHH |
+| Discharge | Stay | FFMMLLR | HHPPCCP |
+| Eighth day | Stay | LLMMFFH | RRCCBBH |
+| Long Payday | Stay | MMFFHHP | HHBBCCR |
+
+Deliver the egg to unlock the mirror flight and the Ladder feather. The last letter gives a Crow clock. All six dispatches earn a gem.
+
+### Peace settlements
 
 **Compact.** Collect all three seals. Negotiate a red company's signature from an adjacent district once you have two seals. Send the pay cart from a supplied position with ten silver and four grain. You keep the Three seals and the towns control the treasury.
 

@@ -1,5 +1,6 @@
 // A note travels down the three columns in three beats. Keep even dispersed
 // companies on the roll. Their places in the canon must remain empty.
+import {leaders} from './winter.mjs'
 export const arms = {
   bill: ['Bills',7,3,1,1,'Hit all companies on the nearest enemy square.'],
   bow: ['Bows',4,2,3,1,'Shoot over the line at the farthest enemy in reach.'],
@@ -40,7 +41,7 @@ export function startField(f,to,aid,options={}){
   const them=defences[to].map(x=>unit(...x))
   if(options.tough)for(const u of them)u.max=++u.hp
   return {to,from:h.pos,t:0,echo:'--',troops:[...us,...them],horns:1+aid,
-    vault:1,help:false,wind:options.wind||0,limit:options.limit||10}
+    vault:options.leader===2?0:1,leader:options.leader??-1,blasts:0,help:false,wind:options.wind||0,limit:options.limit||10}
 }
 const safe = n => Math.max(0,Math.min(6,n))
 function fire(b){
@@ -59,12 +60,11 @@ function terrain(b){
 // One pure resolution shared by the preview, played beat and drills.
 export function sound(src,note,together=false) {
   const a=src.troops.map(u=>({...u}))
-  const b={...src,troops:a}, tones=a.map((u,i)=>i>=3?next(b,u):together?note:(note+b.echo)[i])
-  if(together)b.horns--
+  const b={...src,troops:a}, tones=a.map((u,i)=>i>=3?next(b,u):together?note:(note+b.echo)[b.leader===1?2-i:i])
+  if(together){b.horns--;b.blasts=(b.blasts||0)+1}
   if(note==='V')b.vault--
   b.echo=note+b.echo[0]
   const foes=i=>a.map((_,j)=>j).filter(j=>living(a[j])&&(i<3)!==(j<3))
-  const range=(i,j)=>Math.abs(a[i].p-a[j].p)
   const damage=a.map(()=>0),care=a.map(()=>0),guard=a.map(()=>0)
   let ours=false,theirs=false
   // A drum is heard on our slope first. Retreat and flight can leave
@@ -82,9 +82,10 @@ export function sound(src,note,together=false) {
     }
   }
   const gust=b.to===4&&b.t%3===1?1:b.to===7&&b.t%3===2?-1:0
+  for(const [i,u] of a.entries())if(living(u))u.p=safe(u.p+(i<3?gust:-gust))
   for(const [i,u] of a.entries()){
     if(!living(u))continue
-    u.p=safe(u.p+(i<3?gust:-gust))
+    if(b.leader===0&&i<3&&a.slice(0,3).some((v,j)=>j!==i&&living(v)&&v.p===u.p))damage[i]+=2
     if(fire(b).includes(at(b,u,i)))damage[i]+=2
     if(b.to===2&&u.p===3)care[i]++
     if(u.k==='ox')guard[i]++
@@ -136,13 +137,17 @@ function change(src,b){
   return [endings[b.result],...lines].filter(Boolean).join('. ')||'Lines hold'
 }
 export function fieldText(b){
-  const roll=b.troops.map((u,i)=>!u.hp?name(u)+' dispersed':name(u)+' '+u.hp+' at '+at(b,u,i)+
-    (i>=3?' · '+drill[next(b,u)]+' then '+drill[next(b,u,1)]:i===0?' · your call':' · '+drill[b.echo[i-1]]))
+  const leader=leaders[b.leader]
+  const roll=b.troops.map((u,i)=>{
+    const j=b.leader===1?2-i:i
+    return !u.hp?name(u)+' dispersed':name(u)+' '+u.hp+' at '+at(b,u,i)+
+     (i>=3?' · '+drill[next(b,u)]+' then '+drill[next(b,u,1)]:j===0?' · your call':' · '+drill[b.echo[j-1]])
+  })
   return [
     'Beat '+(b.t+1)+' of '+b.limit+' · March from tent 0 to gate 6. Strike there or break every foe. '+terrain(b),
     'Your ranks in drum order\n'+roll.slice(0,3).join('\n'),
     'Opposition\n'+roll.slice(3).join('\n'),
-    'Each beat your call passes one rank back. All move, then attacks land together. Strength shown after each name.'
+    leader?leader.name+' · '+leader.rule+' For allegiance, '+leader.condition+' or cut off retreats.':'Each beat your call passes one rank back. All move, then attacks land together. Strength shown after each name.'
   ].join('\n\n')
 }
 const tips={
@@ -152,15 +157,28 @@ export function fieldActions(c,add,finish){
   const f=c.f,b=f.battle
   for(const together of [false,true]){
     if(together&&!b.horns)continue
-    for(const k of 'MSG RV'.replace(' ','')){
+    for(const k of 'MSGRV'){
       if(k==='V'&&!b.vault)continue
       const out=sound(b,k,together),diff=change(b,out)
       add((together?'horn':'beat')+k,(together?'All · ':'')+drill[k],{
-        group:together?'Trumpet · all ranks now, still echoes ('+b.horns+')':'Drum · first rank now',
+        group:together?'Trumpet · all ranks now, still echoes ('+b.horns+')':b.leader===1?'Drum · last rank now':'Drum · first rank now',
         hint:tips[k]+' '+diff+'.',hours:0},()=>{
         c.log((together?'Trumpets · ':'Drum · ')+drill[k]+'. '+diff+'.')
         f.battle=out
         if(out.result)finish(c,wins(out))
+      })
+    }
+  }
+  if(c.done('host:flight')&&!b.muffled&&b.echo!=='--'){
+    add('silence','Send Ink to still the echo',{hours:0,group:'Rookery',hint:'Cancel all delayed commands. The next call starts a fresh sequence. Once.'},()=>{
+      b.echo='--';b.muffled=true;c.log('Ink flies from shoulder to shoulder, closing a hand over each drumhead with his claws.')
+    })
+  }
+  if(c.done('host:postrelay')&&!b.help){
+    for(const [i,u] of b.troops.slice(0,3).entries())if(!u.hp){
+      add('relief'+i,'Recall the '+name(u),{hours:0,group:'Rookery',hint:'Once per battle. Bring one dispersed rank back at tent 0 with half strength.'},()=>{
+        u.hp=Math.ceil(u.max/2);u.p=0;b.help=true
+        c.log('Three birds pass a lead egg between them. The '+name(u)+' come running out of the hills. Each one has seen the faces of the others huddled in a little lead tent.')
       })
     }
   }

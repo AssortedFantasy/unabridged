@@ -1,6 +1,7 @@
 // The wheel keeps its last angle. A city with berth -1 is still moving,
 // 0..3 founded on the ground, 4 at its star, 5 on a common chain, 6 beached.
 import {towns,partner} from './war.mjs'
+import {won} from './winter.mjs'
 export const names=towns.slice(4)
 export const wishes=[3,1,2,0]
 const plea=[
@@ -100,8 +101,8 @@ export function skyActions(c,add){
      s.v=-4;f.heat-=cost;f.work.push(1)
      c.log('A white flash. For half a breath the mountains have two shadows.')
    })
-   add('bellows','Stoke the dragon stove',{group:'Hearth',hours:0,hint:'Recover four heat.'},()=>{
-     f.heat=Math.min(10,f.heat+4);f.work.push(1)
+   add('bellows','Stoke the dragon stove',{group:'Hearth',hours:0,hint:won(f,0)?'Uhna fills the stove.':'Recover four heat.'},()=>{
+     f.heat=won(f,0)?10:Math.min(10,f.heat+4);f.work.push(1)
      c.log('Hearth gets all six bellows going. The snow curls away from the stove in a ring.')
    })
  }
@@ -125,6 +126,13 @@ export function skyActions(c,add){
      f.sel=j;c.log(plea[j])
    })
  }
+ if(won(f,2)&&!f.net&&s.v!==0)add('net','Cast the net over '+n,{group:'Reserve',hours:0,hint:'Once. Halt this city at its current height. Gravity resumes after the next fall.'},()=>{
+   f.net=true;s.v=0;c.log('The whole city sways in the golden net. All its doors bang shut.')
+ })
+ if(c.done('host:postmirror')&&!f.reflected)add('reflect','Slip the wheel back',{group:'Reserve',hours:0,hint:'Once. Move all sites beneath the cities back one step without falling.'},()=>{
+   f.reflected=true;f.angle=(f.angle+3)%4
+   c.log('The rookery window opens in the clouds. A mirror image of yesterday’s sky slips into place.')
+ })
  if(c.state.bag.kiteGlass&&!f.spark)add('spark','Crack a Lightning root',{group:'Reserve',cost:{kiteGlass:1},hours:0,hint:'Once during the fall. Set heat to ten and refresh Hearth.'},()=>{
    f.spark=true;f.heat=10;f.work=f.work.filter(j=>j!==1)
    c.log('A green flame races the length of the rope. You can see all the way to the sea.')

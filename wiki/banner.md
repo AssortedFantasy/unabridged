@@ -24,9 +24,23 @@ A drum sounds in the first rank this beat, the second next beat, then the third.
 
 Change ranks freely between battles. Taking towns unlocks new companies. Two victories with the same army give all its ranks one extra strength.
 
+## Winter campaign
+
+Choose the winter campaign when first taking command for stronger garrisons, additional raids and three enemy officers. You need the allegiance of two for either settlement. The winter orders list their special tactics. An officer who escapes a lost battle retreats to an adjacent enemy town with no officer, excluding Crown. Close those roads for a sure surrender.
+
+For talks instead, use a ready army next door and a council order. The offer costs two heat and the army’s attack. The town sends a witness and changes sides at dusk. Recruit all three officers for the Three officers’ clasp.
+
+| Officer | Field challenge | Alternative for talks | Benefit |
+| --- | --- | --- | --- |
+| Uhna | Keep every rank standing despite rockfall on shared squares | All armies neighbouring or Craft 3 | Fill the stove in one stoking |
+| Iss | Win without trumpets, last rank hearing the drum first | A witness or Heart 3 | Extra trumpet |
+| Mother Flight | Take the gate or win within five beats without Vault | Hold a sky town or Wild 3 | Halt a city once during the fall |
+
 ## Connections
 
-Settling [the war of the unpaid dead](host.md) gives a spare trumpet in every battle.
+Settling [the war of the unpaid dead](host.md) gives a spare trumpet in every battle. Dispatch a flight at its iron rookery to silence a delayed command once per battle and learn to muffle notes at Apples. The lead egg lets the birds recall one dispersed rank. The mirror flight gives a council order to send an army to any distant holding without using its march. It can also move the sky back one step during the fall.
+
+Take the Drum of the long roll to the king’s muster to swap enemy wings. The Pear gull flies shortcuts for the rookery.
 
 ## Spoilers
 
@@ -51,8 +65,9 @@ For all four petitions using the fast opening, take Choir and Crown on watch two
 
 After the fall repair any damaged streets, then use the doors in the tent. Each city stays accessible wherever it landed.
 
-- **Apples**. Tune the sea egg to high, mid, low. Tap breast twice and beak twice. Each tap changes two notes. The Rose comb or a landing at Mews lets you change just one. Name the Pear gull for a flying mount. Come back daily for a pear that heals five.
+- **Apples**. Tune the sea egg to high, mid, low. Tap breast once and heel twice. Each tap changes two notes. The Rose comb or a landing at Mews lets you change just one. Name the Pear gull for a flying mount. Come back daily for a pear that heals five.
 - **Chain**. Land the blind mares on rooms 3 and 5 to ring both bells before arriving in rooms 2 and 6 together. Walk, canter Hazel and turn both. Kilns allows extra strides. Haul 3 or the Padded shoe allows one mare to wait. The team becomes a mount and helps supply your diving bell.
 - **Keels**. Dive up the water, hook items at their exact height and return to zero within your air allowance. Each order costs one air. Hitting the cap costs two extra. Motion is lift plus current minus one per two load, capped at three either way. Recover the crown at nine to open the cabin well. Sail gear and a landing at Peg help. Recover all six for Tag’s guide line.
 - **Crown**. Hear both brothers to give judgement. Evidence from the wells, a witness from the war, Choir or the Field register from the receiving tent can open further rulings. A fresh witness can reopen a ruling. Bring the old Queen and Mother Tag together for the family reunion.
+
 

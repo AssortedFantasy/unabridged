@@ -8,6 +8,9 @@
 import * as command from './host/command.mjs'
 import * as roll from './host/roll.mjs'
 import * as parade from './host/parade.mjs'
+// The iron rookery uses host:flight / host:postrelay / host:postmirror
+// in the upside war. From there banner:bird and bannerDrum open new tactics.
+import * as post from './host/post.mjs'
 const districts={
   field:{name:'Muster Field',links:['marsh','mill','hill'],terrain:'plain',food:2,pay:2,
     desc:'Warm mud. Women are making the camp in the order they remember from childhood. The trench around the officers’ tent describes the outline of a much grander tent.'},
@@ -102,7 +105,7 @@ function fresh(){
   return {started:false,at:'field',land:Object.fromEntries(ids.map(k=>[k,k==='field'?'ours':border.includes(k)?'free':'red'])),
     watch:1,food:12,pay:9,sky:0,threat:'',due:4,raids:0,stalls:0,wall:[],seal:[],evicted:[],signed:[],papers:[],spies:0,
     host:['pike','horse','bow'],wounds:{},xp:{},shape:'line',patterns:{},seen:[],fights:0,wins:0,
-    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[],roll:roll.fresh(),doctrine:''}
+    battle:null,menu:'',scars:0,breach:0,won:false,end:'',aid:[],roll:roll.fresh(),doctrine:'',post:post.fresh()}
 }
 function richest(f){
   // Nel reads the roads. Cutting a convoy counts more than rich soil.
@@ -286,6 +289,11 @@ function battleActions(c,add){
   const f=c.f,b=f.battle
   command.orderActions(c,add)
   if(b.choosing) return
+  if(c.state.bag.bannerDrum&&!b.echo)add('echo','Sound the upside drum',{group:'Command',hours:0,hint:'Swap the enemy wings, keeping their troops and strengths together. Once per battle.'},()=>{
+    b.troops.reverse();b.forces.reverse();b.echo=true
+    if(b.counter===0||b.counter===2)b.counter=2-b.counter
+    c.log('The echo reaches their left before the note reaches their right. Nel has to wheel the whole front to keep her companies from meeting one another head on.')
+  })
   if(b.slots.length<3){
     for(const k of ready(f)) if(!b.slots.includes(k)){
       const unit=companies[k]
@@ -457,7 +465,7 @@ function council(c,add,spend){
     })
   }
   for(const k of deep) {
-    if(!roads(here).includes(k)&&here!==k) continue
+    if(!roads(here).includes(k)&&here!==k&&!f.post.done.includes({lock:'lock',square:'hunt',dig:'relay'}[k])) continue
     const d=districts[k]
     if(!f.signed.includes(k)){
       const [label,pay,food,story]=d.demand
@@ -519,6 +527,16 @@ function fieldActions(c,add){
   if(f.menu==='parade'){parade.teach(c,add,spend);return}
   if(f.menu==='roster'){recruits(c,add,spend);return}
   if(f.menu) return
+  if(f.post.done.includes('hunt')&&here!=='field'&&!roads(here).includes('field')){
+    spend('whistle','Follow the kennel road home','Roads',0,0,'Return directly to Muster Field with the baggage.',()=>{
+      f.at='field';c.log('The white hound goes ahead. Not one cart axle so much as catches in a rut.')
+    })
+  }
+  if(f.post.done.includes('fire')&&f.threat&&f.threat!==here&&!f.wall.includes(f.threat)){
+    spend('shelter','Soak the approaches to '+name(f.threat),'Field',2,1,'The rookery stops the next raid there.',()=>{
+      f.wall.push(f.threat);c.log('Black shadows pass over the district. The newly dug ditches fill with water.')
+    })
+  }
   for(const k of roads(here)){
     if(allied(f,k)){
       spend('to'+k,'March to '+name(k),'Roads',0,0,districts[k].terrain+'. Roads to '+list(roads(k))+'.',()=>{
@@ -612,9 +630,11 @@ export default {
   needs:['lists'],
   guide:{at:'court',text:'Accept the commission at the king’s muster, command the river crossings and settle two centuries of unpaid wages.'},
   places:{
+    hostLoft:{name:'The iron rookery',links:[],desc:'On the rooftops of the royal muster a woman with a mane of white hair arranges toy soldiers in the dust between two large and patient birds.'},
     hostTent:{name:'The receiving tent',links:['hostYard'],desc:'The tent is a patchwork of old regimental flags. You can lie on your back here and read the names of sixty engagements in reverse.'},
     hostYard:{name:'The king’s muster',links:['court'],desc:'A hundred horses stand with their heads in the shade of the colonnade. Beyond them a line of low hills, a river and the red flash of a signal mirror.'}},
   items:{
+    ...post.items,
     hostPennon:{name:'King’s pennon',tags:'cloth banner',slot:'back',value:8,traits:{speech:1,heart:1},desc:'A square of sun-faded blue. The corner has been chewed by several generations of warhorse.'},
     hostDrum:{name:'Redoubt drum',tags:'instrument wood',slot:'offhand',value:32,traits:{blade:1,sight:2,might:1},desc:'Gives the distance to the nearest soldier in slow solemn beats.'},
     hostPass:{name:'Three seals',tags:'document seal',slot:'charm',value:32,traits:{speech:2,heart:2},desc:'Safe conduct through the territory of the free towns, for you and the dead of your household.'},
@@ -625,6 +645,7 @@ export default {
   init:fresh,
   scene(c){
     const f=c.f
+    if(c.at==='hostLoft')return post.scene(c)
     if(c.at==='hostTent') return roll.scene(f)
     if(c.at==='court'&&f.end) return finishers[f.end][2]
     if(c.at!=='hostYard') return
@@ -646,6 +667,11 @@ export default {
     return 'King’s muster off the Last Court · watch '+f.watch+' · '+name(f.at)+'. '+(f.battle?'Battle at '+name(f.battle.k)+'.':f.threat?'Raid on '+name(f.threat)+' at watch '+f.due+'.':'Awaiting orders.')
   },
   actions(c,add){
+    if(c.at==='hostLoft'){
+      post.actions(c,add)
+      add('down','Climb back to the muster',{group:'Travel',hours:0},()=>{c.move('hostYard');c.log('The warm kitchen chimney gives you a foothold.')})
+      return
+    }
     if(c.at==='hostTent') return roll.actions(c,add)
     if(c.at!=='hostYard') return
     const f=c.f
@@ -657,8 +683,10 @@ export default {
     else if(f.end||f.won) peaceActions(c,add)
     else if(f.battle) battleActions(c,add)
     else fieldActions(c,add)
+    post.visit(c,add)
   },
   tests:[
+    ...post.replays(enter,stormRedoubt,requisition,[enter,play('talk bargainmill talk bargainhill delay tofield talk bargainmarsh talk signlock talk compact')]),
     {name:'pay the bakers from the false payday',steps:[requisition,'host:aidmill'],check:c=>c.count('coin')===31&&c.f.evicted.join(',')==='marsh,hill'&&c.f.aid.includes('mill')},
     {name:'Non Pike wins back the mill',steps:[requisition,'go:hostTent',play('filenon rut post report0'),'go:hostYard','host:aidmill'],check:c=>c.count('coin')===38&&c.f.evicted.join(',')==='marsh,hill'&&c.f.aid.includes('mill')},
     {name:'New raiders have not seen the old forgeries',steps:[enter,play('talk bargainmill delay delay talk bargainhill tomill talk signsquare delay')],check:c=>c.f.threat==='square'&&c.f.stalls===1&&c.f.due===12},

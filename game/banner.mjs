@@ -5,6 +5,7 @@ import {campaign,map,roster,settle,warn} from './banner/war.mjs'
 import {tests} from './banner/tests.mjs'
 import {beginFall,skyActions,skyText,names} from './banner/sky.mjs'
 import {items,defaults,cities,cityText} from './banner/cities.mjs'
+import {start as winter} from './banner/winter.mjs'
 function after(c,peace){
   const f=c.f
   f.peace=peace
@@ -15,14 +16,15 @@ function after(c,peace){
   c.log((peace==='storm'?'The Regent lays his sword on the table. An upside-down sword has no manners. It falls through the open flap of the tent and is lost among the stars.':'The witnesses come with their hair still full of sparks. All day they repeat the names of the people they fought beside. At dusk their Regent comes to put his name at the foot of the list.')+'\n\n“We have counted thirty years of falling,” he tells you. “It was only at the end we saw you down there.”')
 }
 export default {
- id:'banner',title:'The upside war',
+ id:'banner',title:'The upside war',needs:['host'],
  guide:{at:'high',text:'Take three armies up the ladders at the Windward Steps to fight an invasion from the sky.'},
  places:{bannerTent:{name:'The tent with two floors',links:['high'],desc:'An acre of felt stretched across the snow line. Above the lamps you see another carpet, and boots walking on it. Wind tugs at a loose thread between the two.'}},
  items:{...items,bannerDrum:{name:'Drum of the long roll',slot:'tool',traits:{heart:2,focus:2},tags:'wood leather',desc:'What one hand strikes, a thousand hear.'},
+ bannerCaps:{name:'Three officers’ clasp',slot:'charm',traits:{guard:2,focus:2},tags:'metal pin',desc:'A stone, a nest and a drum. Three people put down their weapons.'},
  bannerCoil:{name:'The top rope',slot:'back',traits:{haul:3,guard:1},tags:'rope fiber',desc:'A four-strand rope that once bore a kingdom.'}},
  init:()=>({day:1,angle:0,heat:4,own:[true,false,false,false,false,false,false,false],
   forts:[],won:[],spared:[],hosts:[],sel:0,edit:-1,raids:[],extra:0,order:false,battle:null,peace:'',
-  sky:[],work:[],pulse:0,finished:false,spark:false,...defaults()}),
+  commanders:[],promise:-1,sky:[],work:[],pulse:0,finished:false,spark:false,...defaults()}),
  scene(c){
   if(c.at!=='bannerTent')return
   const f=c.f
@@ -37,9 +39,11 @@ export default {
   if(c.at!=='bannerTent')return
   const f=c.f
   if(!f.hosts.length){
-    add('start','Take the marshal’s drum',{hint:'Command three hosts. Only ending a watch advances the invasion.'},()=>{
+    for(const hard of [false,true])add(hard?'winterStart':'start',hard?'Take the winter campaign':'Take the marshal’s drum',{hint:hard?'Advanced campaign. Face three roaming officers and their special field rules. Win two officers by battle or negotiation.':'Command three hosts. Only ending a watch advances the invasion.'},()=>{
+      if(hard)f.commanders=winter()
       f.hosts=roster();warn(f)
       c.log('“Seven years ago we saw a thin red ring. Then a wheel with four towns on it. Now their Regent wants our whole side of the mountain.”\n\nEdra takes your hands. “Give one note. The first thousand hear it now, the next a beat later, the third a beat later still. Keep your eyes on the ranks at the back.”\n\n“Try the Kilns. March, Strike, then look for the elk coming up behind you.”')
+      if(hard)c.log('A woman in felt armour sets three cups on a bench. “That is for the officers who may yet come in from the cold. Be particular about how you win. Read the winter orders.”')
     })
   }else if(!f.peace){
     if(f.battle)fieldActions(c,add,(c,won)=>settle(c,won,after))
