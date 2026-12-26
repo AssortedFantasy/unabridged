@@ -4,9 +4,10 @@ import {business,roomText} from './tenants.mjs'
 export const houses=['Wick','Peck','Drum']
 const sites=['coast','still','court','high','vine','sky','glass','under']
 const posts=f=>f.posts||['hallHill','hallHill','hallHill']
-const here=(c,i)=>c.place(posts(c.f)[i]).name
+const missing=(c,i)=>posts(c.f)[i]==='royalPool'&&!c.items.royalLoop
+const here=(c,i)=>missing(c,i)?'in transit':c.place(posts(c.f)[i]).name
 function destinations(c){
- return c.f.roost&&c.done('royal:land')&&c.place('royalPool')?[...sites,'royalPool']:sites
+ return c.f.roost&&c.done('royal:land')&&c.items.royalLoop?[...sites,'royalPool']:sites
 }
 export function villages(c){
  const f=c.f
@@ -18,7 +19,7 @@ export function settle(c,add){
  if(!f.thirteen)add('doors','Dance the thirteen doors',{hint:'Step on all thirteen sites in one dance. Retry freely.'},()=>beginDance(c,1))
  if(!f.roost&&c.done('royal:land'))add('nest','Catch the nursery of Vair',{hint:'Three pairs of hinges, one cradle. Opens a route to the Queens’ Pool.'},()=>beginDance(c,2))
  if(f.thirteen)enter(c,add,'pantry','Visit the shared pantry',0)
- if(f.roost&&c.done('royal:land')&&c.place('royalPool'))add('swan','Ride to the Queens’ Pool',{hours:0},()=>{c.move('royalPool');c.log('The little bird knows the path by the white shells in the heather.')})
+ if(f.roost&&c.done('royal:land')&&c.items.royalLoop)add('swan','Ride to the Queens’ Pool',{hours:0},()=>{c.move('royalPool');c.log('The little bird knows the path by the white shells in the heather.')})
 }
 function enter(c,add,id,text,i){
  add(id,text,{hours:0,group:'Button Hill',hint:'Move a house, visit the other doors or ask after the tenants.'},()=>{
@@ -53,6 +54,6 @@ export function pantry(c,add){
  }
  for(let j=0;j<3;j++)if(i!==j)add('room'+j,'Visit '+houses[j],{group,hours:0,hint:here(c,j)},()=>{f.room=j;c.log('The pantry turns on a single large nail.')})
  add('post','Move '+houses[i],{group,hours:0,hint:'Give this house a different address.'},()=>{f.posting=true;c.log('You pull the travelling cord.')})
- if(f.posts[i]!=='hallHill')add('door','Step out at '+here(c,i),{hours:0,group},()=>{c.move(f.posts[i]);c.log('The welcome mat wipes its feet on you as you leave.')})
+ if(f.posts[i]!=='hallHill'&&!missing(c,i))add('door','Step out at '+here(c,i),{hours:0,group},()=>{c.move(f.posts[i]);c.log('The welcome mat wipes its feet on you as you leave.')})
  business(c,add,i)
 }

@@ -69,7 +69,7 @@ function bake(c,add,group){
  if(!d.ids.includes(k)&&d.ids.length<3)add('fold','Fold in '+taste,{group,hint:'Rise '+(d.r+r)+', salt '+(d.s+s)+'.'},()=>{
    f.dough={ids:[...d.ids,k],r:d.r+r,s:d.s+s};c.log('Lulu shows you how to turn a corner over and push with the heel of your hand. A little bubble breaks.')
  })
- add('flavors','Read the flavour chart',{group,hours:0},()=>c.log(Object.entries(flavors).filter(([id])=>id!=='royalPool'||f.roost).map(([id,[name,a,b]])=>c.place(id).name+' · '+name+' · '+a+' rise, '+b+' salt').join('\n')))
+ add('flavors','Read the flavour chart',{group,hours:0},()=>c.log(Object.entries(flavors).filter(([id])=>id!=='royalPool'||f.roost&&c.items.royalLoop).map(([id,[name,a,b]])=>c.place(id).name+' · '+name+' · '+a+' rise, '+b+' salt').join('\n')))
  dishes.forEach(([name,a,b,item,text],j)=>{
    if(a!==d.r||b!==d.s)return
    add('bake'+j,'Bake '+name,{group,hint:'Get two. Eat them at Button Hill or in the pantry.'},()=>{
@@ -84,7 +84,7 @@ function bake(c,add,group){
 }
 function tower(c,add,group){
  const f=c.f,t=signal(f)
- add('mapHerd','Read the tower chart',{group,hours:0},()=>c.log(Object.entries(points).filter(([id])=>id!=='hallHill'&&(id!=='royalPool'||f.roost)).map(([id,p])=>p.join(',')+' · '+c.place(id).name).join('\n')))
+ add('mapHerd','Read the tower chart',{group,hours:0},()=>c.log(Object.entries(points).filter(([id])=>id!=='hallHill'&&(id!=='royalPool'||f.roost&&c.items.royalLoop)).map(([id,p])=>p.join(',')+' · '+c.place(id).name).join('\n')))
  if(t>=0&&!f.calls?.includes(t))add('cry'+t,'Call to '+roads[t],{group,hint:'Bring one part of the herd home.'},()=>{
    (f.calls??=[]).push(t);c.xp('wild',1)
    c.log(['Little rust red cows come prancing over the stile. Each has a white streak across the back where a wall once rested.','Something big and woolly comes down in the rain. The thunder dies away. The woman from Noon is laughing so hard she can scarcely hold the great ears far enough apart to see its face.','You watch a white horn scribe an exact circle on the water. A huge beast walks straight up the bank under it, covered in little brown snails.'][t])

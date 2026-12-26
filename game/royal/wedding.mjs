@@ -56,7 +56,7 @@ export function wedding(c,add){
  const f=c.f,r=f.ride,group='White Steps'
  if(f.lessonBoard)return school(c,add)
  if(f.marriage){
-   if(f.marriage==='loose'&&c.done('hall:thirteen')&&c.place('hallHill'))add('roof','Ride the house to Button Hill',{hours:0,group},()=>{
+   if(f.marriage==='loose'&&c.done('hall:thirteen')&&c.items.hallHinge)add('roof','Ride the house to Button Hill',{hours:0,group},()=>{
      c.move('hallHill');c.log('The cups rattle in their hooks all the way up the hill.')
    })
    school(c,add)
