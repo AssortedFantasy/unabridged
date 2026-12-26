@@ -13,6 +13,11 @@ export default {
    royalPool:{name:'The Queens’ Pool',links:[],desc:'Five white mountains breathe in their sleep. Where a webbed foot went into the hill there is a lake. Below you in the reeds, people are already putting up houses.'}
  },
  items:{
+   royalRings:{name:'Six-token rings',slot:'charm',tags:'silver metal',traits:{heart:2,luck:2},value:20,desc:'Two small rings on a string, just big enough for a bird’s feet.'},
+   royalGlove:{name:'Dara’s fencing gauntlet',slot:'offhand',tags:'leather silver',traits:{blade:2,guard:2,focus:1},value:23,desc:'The silk lining smells of vinegar.'},
+   royalSwitch:{name:'Elder practice sword',slot:'hand',tags:'wood stick',traits:{blade:2,wild:1,speed:1},value:10,desc:'The blade is beginning to put out little green buds.'},
+   royalSpurs:{name:'White hound spurs',slot:'feet',tags:'silver metal',traits:{speed:3,guard:1},value:13,desc:'Two dogs that run at your heels.'},
+   royalMat:{name:'Travelling doormat',slot:'back',tags:'reed cloth',traits:{haul:3,rain:2},value:12,desc:'It rolls itself up when a guest comes to call.'},
    royalSpade:{name:'Prior’s folded spade',tags:'tool iron',slot:'tool',traits:{dig:3,spirit:2},value:16,desc:'The blade springs open in sacred ground.'},
    royalVeil:{name:'Veil of the two queens',tags:'silk garment',slot:'head',traits:{guile:2,stealth:2},value:25,desc:'Worn in turn by the two queens of Vair.'},
    royalCrown:{name:'Divided crown of Vair',tags:'gold precious',slot:'head',traits:{speech:3,heart:1,might:1},value:35,desc:'A hinge above each ear for the horns of a prior.'},
@@ -20,7 +25,8 @@ export default {
    royalLoop:{name:'Bridge clerk’s loop',tags:'cord tool',slot:'tool',traits:{focus:2,guile:1},value:8,desc:'A loop of horsehair that pulls a hundredweight of bridge and picks the lock of a letter case.'}
  },
  init:()=>({stage:0,plan:'',ruler:5,aim:-1,chooser:false,sent:[],lesson:false,harness:false,root:false,dive:null,wreck:[],drop:-1,hara:false,
-   panel:'',ask:0,found:[],depo:['','','','',''],pin:false,missed:false,solved:false,verdict:''}),
+   panel:'',ask:0,found:[],depo:['','','','',''],pin:false,missed:false,solved:false,verdict:'',
+   ride:null,marriage:'',tokens:0,lessonBoard:null,drills:0,schooled:false}),
  scene(c){
    const f=c.f
    if(c.at==='royalPool')return poolScene(c)

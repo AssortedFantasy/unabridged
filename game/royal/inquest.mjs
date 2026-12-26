@@ -1,4 +1,5 @@
 import {tally,titles,houses,names} from './ring.mjs'
+import {wedding,weddingScene,weddingLead} from './wedding.mjs'
 // Index by guest. Evidence sits at a fixed palace, witnesses at the final
 // posts from the bells. A private witness stays in office. A summons makes
 // their deposition admissible but disqualifies them from the next government.
@@ -40,7 +41,7 @@ export function casebook(c){
  if(f.panel==='proof')return names[f.ask]+' says, “'+cases[f.ask][0]+'”\n\nMatch the lie to an exhibit. You can still choose how to use it.'
  if(f.panel==='witness')return cases[f.ask][2]+'\n\nAn open summons puts the witness out of office. Keeping the statement private saves their career. You need three public statements to hold a trial.'
  if(f.panel==='book')return 'Exhibits\n'+(f.found.map(i=>cases[i][2]).join('\n')||'None yet.')+'\n\nEvidence\n'+(statements(f)||'No statements yet.')
- if(f.verdict)return 'The swans have begun to moult. Children build little houses in the quills. '+outcomes[f.verdict].after+'\n\n'+statements(f)
+ if(f.verdict)return (f.ride||f.lessonBoard?'':outcomes[f.verdict].after+'\n\n')+weddingScene(c)
  return 'Examine the palaces and test each witness’s story against an exhibit. A sent letter can buy a private account directly. Three public statements allow a trial. Private witnesses keep office.\n\n'+record(f)+'\n\nExhibits · '+(f.found.map(i=>cases[i][1]).join(', ')||'none')+'.'
 }
 function back(c,add){
@@ -113,6 +114,7 @@ export function hear(c,add){
  }
  if(f.panel==='ruling')return ruling(c,add)
  if(f.verdict){
+   wedding(c,add)
    if(f.verdict==='queen'||f.verdict==='exile')for(let id of ['still','high','court']){
      add('ride'+id,'Fly to '+c.place(id).name,{hours:0,group:'Ground nests'},()=>{c.move(id);c.log('The swan settles on its breast to let you slide off into the grass.')})
    }
@@ -139,6 +141,6 @@ export function hear(c,add){
 }
 export function lead(c){
  const f=c.f
- if(f.verdict)return
+ if(f.verdict)return weddingLead(c)
  return 'Queens’ Pool, Houndfell · '+(f.solved?'Choose a government.':f.pin?'Name Lark’s killer.':f.depo.every(Boolean)?'Trace Edra’s pin.':f.depo.filter(Boolean).length+'/5 statements, '+admitted(f)+' open. Search palaces for exhibits.')
 }

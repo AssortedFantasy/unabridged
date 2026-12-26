@@ -51,3 +51,23 @@ Speak to Hara. Search Abbey for the wax to show Sev, Fort for Dara’s fletching
 Each public summons costs the witness their office. Three public witnesses permit a trial for a folded spade and 12 coin. Three private ones allow a regency for the divided crown and 12 coin. Keep Rin’s statement private to restore Hara for a veil and flights to Stillwater, Windward Steps and the Last Court. Smuggling everybody out gives the same flights and 20 coin.
 
 Follow Edra’s pin through the listed swaps only. If its current holder appears, switch to the person paired with them. With the council route above it finishes with Dara. Get it right first try for a gem. Sev knew about the cord when he switched in the poison. Name him before choosing who rules.
+
+### Dara and Rin
+
+After judgment, accept their wedding escort at the pool. On each of three roads, divide the available paces between the two horses. The total is exactly enough to put both riders at 12 after six beats. Keep each ahead of her hound. Landing on red takes two off the lead. Water gives two back. Collect each rider’s own token by landing on it. You can undo a beat, restart a leg or redo the whole hunt before the wedding.
+
+Each hound starts four behind, five if the rider lost her post. Each aid works once per road. Private statements from Malk and Edra grant bait and down respectively. Completing the thirteen doors on [Button Hill](hall.md) brings Noll and his flock. The trumpet exchanges the hounds after the moves, before checking for a catch.
+
+For all six tokens and the Six-token rings, give **Dara** these shares on successive roads. Rin gets the rest.
+
+1. 0, 1, 2, 2, 3, 4
+2. 1, 2, 3, 1, 2, 3
+3. 0, 3, 3, 2, 3, 1
+
+The fish shop wedding gives you an elder practice sword. With four tokens you can restore both offices and take white hound spurs. After the thirteen doors, ask the houses to give the brides away for a travelling doormat and a route from the pool to Button Hill.
+
+### Fencing at White Steps
+
+After any wedding, take the three fencing lessons. Stakes run clockwise from 1 to 8 and back to 1. Red starts at 1 going clockwise. White starts at 5 going the other way. Only the chosen hand moves. In the last lesson and later demonstrations **both directions reverse after every blow**, even if the hand didn’t move.
+
+Ask Rin for a full route during any lesson. Complete all three for Dara’s fencing gauntlet. You can then teach a fresh ten-blow pattern for 6 coin each time you find a shortest route.

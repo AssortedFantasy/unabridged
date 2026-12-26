@@ -40,7 +40,7 @@ Each rider pulls on the pivot by their weight times their position. Add up the f
 
 The oldest house starts at C4, the second at B4 and the youngest at A4. All face north. During a dance, everyone walks one square each beat. Only the caller can change direction. At an edge, houses bounce back a square and continue in that direction. They can share a square. Calls pass in birth order. You can substitute a different caller once per dance. Undo or restart freely. Noll knows the steps if you need them.
 
-The bridge clerk’s loop from [The Swans of Vair](royal.md) makes balancing easier. Bring Sal’s work back to the Swan Rail for a way to change formation during the dive. Land at the Queens’ Pool and return to Button Hill for a third dance. A perfect landing gives an extra beat in each new dance.
+The bridge clerk’s loop from [The Swans of Vair](royal.md) makes balancing easier. Bring Sal’s work back to the Swan Rail for a way to change formation during the dive. Land at the Queens’ Pool and return to Button Hill for a third dance. A perfect landing gives an extra beat in each new dance. Finish the thirteen doors to bring Noll’s flock to a royal wedding escort and offer the couple a home on the move.
 
 ### The shared pantry
 
