@@ -60,6 +60,7 @@ function finish(c,won){
   const f=c.f,s=prize(f)
   if(won){
     f.wins++
+    if(s.sunk&&['dispatch','slaver','merchant','hunter'].includes(s.key))f.foundered[s.key]=true
     if(afloat(f,'nurse')){repair(f,3);cheer(f,1)}
     if(!['shade','admiral'].includes(s.key))f.echo=s.orders.slice(-6)
     c.mark('smoke','Won a sea fight on the Knife Tide')
@@ -213,12 +214,13 @@ function disposal(c,add){
     return
   }
   if(s.sunk) {
-    choice('salvage','Lower the boats for salvage','Divide half the value. '+(f.mercy?'Give up two marks to rescue survivors.':'Leave the survivors. Gain 1 pursuit.'),()=>{
-      collect(c,Math.max(2,Math.ceil(s.value/2)-(f.mercy?2:0)))
-      if(f.mercy){cheer(f,1);f.rescued++;c.log('One of the men you fish out of the wreckage has a live kitten under his hat.')}
+    choice('salvage','Lower the boats for salvage','Divide half the value. '+(s.castlemon?'Survivors already aboard.':f.mercy?'Give up two marks to rescue survivors.':'Leave the survivors. Gain 1 pursuit.'),()=>{
+      collect(c,Math.max(2,Math.ceil(s.value/2)-(f.mercy&&!s.castlemon?2:0)))
+      if(s.castlemon)c.log('A barge of clear timber arrives with the last boat.')
+      else if(f.mercy){cheer(f,1);f.rescued++;c.log('One of the men you fish out of the wreckage has a live kitten under his hat.')}
       else {wanted(f,1);c.log('An empty barrel bumps against the ladder. Someone looks down and takes the ladder in.')}
     })
-    choice('rescue','Take aboard every survivor','Recover 3 spirit. Reduce pursuit by 2. No salvage.',()=>{
+    if(!s.castlemon)choice('rescue','Take aboard every survivor','Recover 3 spirit. Reduce pursuit by 2. No salvage.',()=>{
       f.rescued+=2;cheer(f,3);wanted(f,-2)
       c.log('The boats go back and back until there’s only wreckage in the water. A woman who was trying to kill you an hour ago comes up on deck and asks for a mop.')
     })

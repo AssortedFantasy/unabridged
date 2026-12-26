@@ -30,6 +30,8 @@ Two calves home open the Standing Fall, an uphill ride from the Blue Sink to the
 
 Shoe the door with iron for a fourth peg. Splice two ropes for a safe span of three. Craft 3 halves the cost. [Finch’s Garden Wheel](reef.md) at the Royal Steps can turn one green sickle scale into a tool for a free splice. Boat cotton lint from the wheel can also replace the ropes. The door maker buys spare scales for five coin each.
 
+Bring the Ship’s sounding pipe from the caisson barge on [the Knife Tide](tide.md) to open C2 and cast a call from an adjacent chamber. Reuniting two calves lets you give an extra order on the barge once per lift.
+
 ## Spoilers
 
 For a clean White Run, start with Pigeon 4 and door 2. Next use 3 and 1 to sweep the fig. Hold both there for the spring. Bring Pigeon to 1 while staying at 1. Move both to 2, hold both, then send Pigeon to 4 with the door still at 2.

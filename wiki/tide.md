@@ -18,6 +18,20 @@ On the quarterdeck, **Look for a prize** starts a hunt. Buy escorts at the fleet
 | Sun Dog | Add 2 broadside damage at far or horizon |
 | Widow Seven | Board from close, +2 boarding strength |
 | Stair of Heaven | Reduce incoming hits by 1 |
+| Little Sunday | Spoil an enemy order once per fight |
+| The Horse Fair | Once per fight, close one range and remove two hands |
+| Lemon Prison | Send quarantine boats before salvaging a wreck for one rescue and one spirit. You keep the entire salvage share without pursuit |
+| Ransom of Kings | Once per fight, pay two hull to go alongside or one spirit to move to the horizon |
+
+### Raising wrecks
+
+Take the **caisson barge** from the quarterdeck. A fresh captain can try immediately. The bell boat leads to three more historical wrecks. Sinking a mail, market, prison or hunting ship in battle gives you a bearing for that class as soon as you settle the prize. You keep only the latest one per class.
+
+Give one order per beat. All three bags keep moving at their settings until changed. Blow rises one, lock holds and flood sinks one. The current then adds its move to one bag. Depth stays between 0 and 9. Keep the three depths within two of one another. Every extra step of spread takes a rivet each beat. Surface at 0/0/0 before running out of rivets or beats.
+
+Hit the exact latch depths in order on the way up to add the escort to your fleet. Read bow, keel, stern. No need to hold these depths. A successful recovery pays shares and takes a sea turn. A failed lift or cutting loose costs neither. Miss a historical latch and you can try again without more pay or sea turns. Miss a battle wreck latch and you need a fresh bearing. Raising an escort you already own from a battle wreck pays an extra three marks and repairs four hull.
+
+Sister Vine adds two beats. Stair of Heaven adds a rivet. Other signals are once per lift and you can send only one per beat. Little Aunt cancels the current. Sun Dog lifts every hold an extra step. Cutpurse locks all three before your order. Widow Seven restores two rivets. Craft 4 adds two beats after raising Little Sunday.
 
 ## Fighting
 
@@ -55,7 +69,13 @@ Saving the fourteenth opens [The Inshore Stars](orbit.md) at Orr Ferry. Your esc
 
 In [the Pear Sea](sail.md), a full survey or a smoked lens pays for the chart table. A whale scale discounts copper sheathing. Mastering the Navel starts ship fights at closer range. A silver whistle can help the families under the fifty roofs at Scald.
 
+Take the Ship’s sounding pipe from Little Sunday to [the Blue Sink](monsoon.md). It opens the net in C2 and lets you call from adjacent chambers. Reunite the river family to set a bag for free once per lift.
+
 ## Spoilers
+
+### The lost escorts
+
+Blow the bow, then keel, then stern of Little Sunday. Keep settings three times. For the Horse Fair, keep twice, blow stern, keep, blow keel and keep twice. Raise Lemon Prison for two rescues toward Grandmother Ash’s request. Bring all four up with every latch for the Diver’s lead vest.
 
 ### Resolve the claims
 

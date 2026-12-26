@@ -17,6 +17,10 @@ export const vessels={
   pot:['Sun Dog','mortar boat',9,'Reach with shot at all ranges. Add 2 damage beyond close range.'],
   whip:['Widow Seven','whaler',8,'Throw the irons from close range. Add 2 boarding strength.'],
   wall:['Stair of Heaven','armoured hulk',11,'An oak curtain between you and the guns. Reduce each hit by one.'],
+  ringer:['Little Sunday','bell boat',0,'Ring the diving bell to spoil one hostile order per battle.'],
+  horse:['The Horse Fair','pleasure barge',0,'Send over two wooden horses to take two hands off duty and close one range once per battle.'],
+  lemon:['Lemon Prison','quarantine cutter',0,'Evacuate a sinking ship without giving up its salvage share.'],
+  ransom:['Ransom of Kings','stone palace',0,'Once per battle drag both ships alongside for 2 hull or out to the horizon for 1 spirit.'],
   glass:['Angry Mirror','reflection',0,'She fires before your hand falls. Begin with both batteries primed for a double discharge.']
 }
 export const afloat=(f,id)=>f.line.includes(id)
