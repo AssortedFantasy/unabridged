@@ -15,7 +15,7 @@ export const arc = x => mod(x+180,360)-180
 const radius = w => (Math.abs(bodies[w][0])/24)**(2/3)
 const deg = x => +x.toFixed(1) + '°'
 const speed = w => 360/bodies[w][0]
-const cap = f => f.tank ? 14 : 9
+export const cap = f => f.tank ? 14 : 9
 const accessible = (f,w) => w!=='Black' || f.solved
 const known = f => worlds.filter(w=>accessible(f,w))
 

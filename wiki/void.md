@@ -26,6 +26,14 @@ Each watch, spend three beats on household fittings in any order. The number bes
 
 Cinder is always open. Visit each world in flight to open its crossing and gain a local fitting. Settling its affairs adds another, depending on your decision. You can also open the other ordinary crossings by winning any one. Black opens when charted or after wins on two different routes. Weather never changes your decisions in the waking worlds.
 
+## The rent book
+
+After a flight or a weather victory, **Read the rent book** aboard the Small Mercy. There are two former tenants waiting at each ordinary port. They board in orbit. Plan your destination on the flight chart, then open the cabin to see the expected temperatures there.
+
+The boiler affects all three berths. Move the fire and ice along the row, one berth at a time. Fire adds two degrees and ice takes two away. Put them together to cancel both. On trips of **24 hours or less**, passengers tolerate one degree either way. Longer trips require an exact match, including the time spent waiting for departure on a coasting transfer. Check the hints on your flight options before leaving.
+
+Each tenant automatically leaves on arrival in their destination orbit and pays three coins for their first trip. To hear both sides of a story, bring a pair together in neighbouring berths. Keep both comfortable on every leg. A rough trip still counts for delivery, and you can pick them up at their original port to try again. **Ring for home** sends any current passengers safely back. Opening the cabin again after a successful joint arrival lets you settle their lease.
+
 ## The loft and the kitchen wind
 
 After talking to Tot, climb the ladder above her range. Turn ore or metal into a star ratchet, cloth or fibre into a cook’s hood, glass or crystal into a clear horizon, and oil, resin or wax into a home wick. Craft shortens each job. Equip tools from Character.
@@ -60,6 +68,26 @@ Friends in [The World That Wore You](planet.md) send letters below decks. Choose
 Welcome at least two storms to open the guests’ line between that world and the Arch. Passage is free and takes three hours. Break at least two to fly to that world from any other orbit for two jars in half the usual transfer time, rounded up. First make a normal flight there. Play a crossing again for the other outcome and keep both.
 
 The first high water win on each route gives a gem. Black gives a square of lamplight. Win all five for the lodger’s storm coat. The sleeping loft makes it easier to get the three different rooms every watch. Try looking glass after you’ve played your biggest guard.
+
+### The five leases
+
+Use the window and stove end in that order for these arrangements. The fire starts at the window and the ice by the door. They stay where you leave them.
+
+| Journey | Passengers in berth order | Boiler | Fire | Ice |
+| --- | --- | --- | --- | --- |
+| Arch to Quince | Jib, Lett | 0 | Window | Door |
+| Cinder to Loom | Welter, Coal | −1 | Window | Door |
+| Lilt to Cinder | Syllable, the Hon. Mere | 0 | Door | Door |
+| Quince to Lilt | Kip, Parson Ash | −1 | Door | Door |
+| Loom to Arch | Annis, Old Nan | 0 | Stove end | Window |
+
+Fly direct on the Lilt to Cinder leg to get the one-degree allowance. A convenient circuit starts with a flight from the Arch to Cinder, then goes through Loom, the Arch, Quince, Lilt and back to Cinder. Carry all ten for the rent collector’s watch.
+
+- **The log** opens a four-hour lift between Quince and the Arch or extends the boiler range to three degrees each way.
+- **Lost wages** pays out 24 coins or three hour pearls.
+- **An independent enquiry** gives daily ink at Cinder or a movable well that adds one degree to one berth.
+- **Two footprints** gives the parson’s boots or a one-hour refill in Lilt orbit.
+- **All the rent** offers daily bread and healing at the Arch or instant passage from Arch orbit to the moon’s kitchen with empty berths.
 
 ### Find the nursery
 

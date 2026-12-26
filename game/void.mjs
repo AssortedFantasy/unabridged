@@ -2,6 +2,8 @@
 // void:kin, void:moor, void:free, void:roads. Exports voidGlass, voidSpore, voidPearl.
 // Weather crossings on voidShip after the almanac or one flight.
 // void:weather, otherHouse, season, highwater. See void/keel.mjs for currents.
+// void:tenants (all ten fares), mates (all five pair settlements).
+// Route additions carrying passengers must extend route() in void/cabin.mjs.
 import {flight,shipPlaces,aboard} from './void/flight.mjs'
 import {tests} from './void/routes.mjs'
 
@@ -12,7 +14,8 @@ import loom from './void/loom.mjs'
 import black,{guide} from './void/black.mjs'
 import loft from './void/loft.mjs'
 import keel from './void/keel.mjs'
-const campaigns=[cinder,lilt,quince,loom,black,loft,keel]
+import cabin,{carry,forecastPassengers} from './void/cabin.mjs'
+const campaigns=[cinder,lilt,quince,loom,black,loft,keel,cabin]
 const places={...shipPlaces}
 const items={
   voidGlass:{name:'Pressure glass',desc:'Violet glass from Cinder. A single bubble can hold a thunderstorm.'},
@@ -37,6 +40,7 @@ export default {
     voidFork:{slot:'tool',tags:'metal tool',traits:{dig:2,focus:2}}
   },
   init:()=>Object.assign({fuel:9,orbit:'Arch',dest:'',flown:[],sights:[]},...campaigns.map(p=>p.init?.())),
+  modify:forecastPassengers,after:carry,
   actions(c,add) {
     if(c.at.startsWith('void')) flight(c,add)
     for(const p of campaigns) p.actions?.(c,add)
