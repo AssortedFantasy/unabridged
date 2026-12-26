@@ -42,3 +42,13 @@ Bring Rime from the drowned cut at [Stoke](fire.md) to line a parcel chest. Beeh
 - Connect three gardens to Stick Orchard and a pool by edges to graft the drinking root. Gardens then refill the tank without draining. Try B7, C6 and D6. B7 touches the pool at A7.
 - Burst beside a rift to cast a permanent glass road over it, or sink the shell into dust to make a new pool.
 
+
+### The missing street
+
+Open **Street board** after the bells. Each door occupies a separate square behind the Long Mare. Move the head onto a new square and each carriage takes the square ahead of it. Its heat changes by the new ground’s heat less 2. You can also sound the horn for 4 pressure from either bath to move the head in the direction the bath faces. Two horns in the same stroke exchange the first and last cars. The baths and street can overlap. Lead commands keep the baths still.
+
+Place a carriage itself on one of its two destinations. Adjust the heat to the listed range, then let the passengers off. Your choice of home is permanent. Turning end for end reverses the squares under the carriages. Calling her back to Bread Street keeps the car order and all homes. The [Road Ward](steel.md) lifting jack saves time on exchanges.
+
+- Bread Street gets a night school that brings both working baths up to at least 4 pressure. Ice House crews can cool the Mare to zero. Stick Orchard can refill a bath to 3 water. Red Berth catches a full tank when a boiler bursts.
+- For one solution, lead south once. Raise heat to 5 for the school at Bread Street. Go south twice and west three times. Plant the carpenter’s boards at Stick Orchard. Go north once and reduce heat to 2 for the nursery there.
+- After all three homes, load hot stone with the head over a flue. Lose another 1 heat per step until you plunge the stone at the cistern or a pool. Earn salt and 1 iron, or 2 iron at 5+ heat. Fine adjustments take no time with your bath anywhere on the street.

@@ -1,5 +1,6 @@
 import {taps,tile,dirs,ground,offset,terrain} from './burn.mjs'
 import {fire,course,active,plate,actions,plan,describe} from './boiler.mjs'
+import {wake,honk} from './street.mjs'
 import {spray,thaw} from './people.mjs'
 
 function bells(c,pumps){
@@ -10,7 +11,7 @@ function bells(c,pumps){
     return
   }
   if(!f.chorus){
-    f.chorus=true;c.xp('lore',3);c.give('furnacesBell')
+    f.chorus=true;f.street=wake();c.xp('lore',3);c.give('furnacesBell')
     c.mark('bells','Woke the street under the Burn')
     c.log('The notes pass through each other. There is a terrible noise of metal beds moving across bare boards. Across the plain something like a spine unrolls. A whole street on its back, washing still on the line.\n\nAbba blows on her hands. “Seven years. That’s how long they’ve been walking down there. Get a horn ready.”')
   }
@@ -43,6 +44,7 @@ export function beat(c,cmd='',loud=true){
   const line=notes.join(' / ')
   trace(f,line)
   if(loud)c.log(line)
+  honk(c,plans)
   bells(c,pumps)
   if(plans.some(a=>a.burst))return 'A bath has burst.'
   return ''
@@ -100,9 +102,8 @@ function mount(c,v,tape){
 }
 export function rolls(c,add,v){
   const f=c.f,group='Punch rolls',on=f.crew.some(active)
-  add('write','Punch a new roll',{hours:0,group,input:{label:'Strokes for '+v.name,initial:v.tape||'F3P',limit:120},hint:'Mount and start it at the first letter. F3P from A4 serves Bread Street.'},(_,answer)=>{
-    // Public input is passed as the first argument by the engine.
-    const s=expand(typeof _==='string'?_:answer||'')
+  add('write','Punch a new roll',{hours:0,group,input:{label:'Strokes for '+v.name,initial:v.tape||'F3P',limit:120},hint:'Mount and start it at the first letter. F3P from A4 serves Bread Street.'},answer=>{
+    const s=expand(answer)
     if(!s){c.log('The punch sticks. Use F B J L R P H V I S and repeats like F3. Keep to 1–96 strokes. Your old roll is unchanged.');return}
     mount(c,v,s)
   })

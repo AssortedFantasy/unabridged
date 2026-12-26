@@ -72,9 +72,9 @@ export function bench(c,add,v){
 export function salvage(c,add,v){
   const f=c.f,t=tile(f,v.pos),group='Split boiler'
   function mend(){
-    v.broken=false;v.p=3;v.w=1
+    v.broken=false;v.p=3;v.w=f.street?.off.sheets==='r'?cap(v):1
     if(!f.salvage){f.salvage=true;c.give('furnacesPlug');c.mark('burst','Found the pearl in a split bath')}
-    c.log('Sim pushes the halves together. The new seam cools from white to butter yellow. The gauge reads 3. One water in the reserve.')
+    c.log('Sim pushes the halves together. The new seam cools from white to butter yellow. The gauge reads 3. Water in reserve · '+v.w+'.')
   }
   add('seam','Close the crack with clay',{hours:c.trait('fire')>=2?0:2,group,hint:'Keep this ground intact. Fire resistance 2 lets you work at once.'},()=>{
     c.log('People come out of the ash carrying the oddest possessions. A four-poster bed. A plate of eggs, still hot. Someone’s whole kitchen window, geranium and all.')

@@ -2,11 +2,19 @@ const start=['go:green','go:woods','go:fell','go:red','go:furnacesRain','furnace
 function play(s){return s.split(' ').map(x=>x.startsWith('!')?{id:'furnaces:write',answer:x.slice(1)}:x.startsWith('@')?'go:'+x.slice(1):x.startsWith('-')?x.slice(1):'furnaces:'+x)}
 const twins=[start,play('rolls !F3PRF3RFP run12 bench twin drive B')]
 const chorus=[twins,play('switch rolls !F3LFJ run12 !P switch drive P')]
+const school=[chorus,play('street lead2 heat letglass lead2 lead2 lead3 lead3 lead3 letelm lead0 cool cool letsheets')]
+const parcel=[start,play('rolls !F3PLFRFLFRFP run32 drive parcel')]
 export default [
+  {name:'Three doors and a load of iron',steps:[school,play('lead1 load lead0 lead3 lead0 ship')],check:c=>c.has('furnacesRein')&&c.has('iron')&&c.has('salt')},
+  {name:'A frozen summer',steps:[parcel,play('rolls !BV2RFRFLF4RFP run32')],check:c=>c.has('furnacesScale')},
+  {name:'The cricket in the ice',steps:[parcel,play('rolls !BRFRFLF4RFP run32')],check:c=>c.has('furnacesCricket')},
+  {name:'The root under the plain',steps:[start,play('rolls !F3PRF3RFPFPFPBBRFPRFPBLB run32 run12 drive root')],check:c=>c.f.roots&&c.has('furnacesSap')},
   {name:'A note in each hand',steps:chorus,check:c=>c.f.chorus&&c.has('furnacesBell')},
   {name:'A street full of bread',steps:[start,play('F F F P visitb mother B B B H H rise')],check:c=>c.has('furnacesStarter')},
   {name:'A roll while away',steps:[start,play('rolls !F3P proof wind @red -rest')],check:c=>c.f.paid.b&&c.f.wind===0},
   {name:'Catch the roof',steps:[start,play('F F H H bridgeC3')],check:c=>c.f.land.C3==='%'&&c.has('furnacesPlug')}
 ]
+
+
 
 
