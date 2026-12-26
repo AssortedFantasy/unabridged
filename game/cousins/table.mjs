@@ -41,7 +41,7 @@ export function project(c,toast=false,seats=c.f.seats){
   for(const i of seats){
     if(f.sponsor[i]!=null||f.trust[i]<1)continue
     const teacher=pairs.filter(p=>p.next>0&&(p.a===i||p.b===i))
-      .map(p=>p.a===i?p.b:p.a).find(j=>kin[i].deck!==kin[j].deck&&skilled(f,j,kin[i].wants))
+      .map(p=>p.a===i?p.b:p.a).find(j=>(f.launch==='school'||kin[i].deck!==kin[j].deck)&&skilled(f,j,kin[i].wants))
     if(teacher!=null)pledges.push([i,teacher])
   }
   for(let j=1;j<seats.length-1;j++){
@@ -119,7 +119,7 @@ function serve(c,toast){
 }
 const goal=(c,i)=>{
   const f=c.f,k=kin[i],s=f.sponsor[i],career=f.career[i]
-  return career===1?k.stay+' · brings 2 '+c.item(k.item).name+' at the head of the table':career===2?k.go+' · learnt '+gifts[k.wants]:s!=null?'Lesson with '+who(s)+' · choose a future':'Needs '+gifts[k.wants]+' from another deck'
+  return career===1?k.stay+' · brings 2 '+c.item(k.item).name+' at the head of the table':career===2?k.go+' · learnt '+gifts[k.wants]:s!=null?'Lesson with '+who(s)+' · choose a future':'Needs '+gifts[k.wants]+(f.launch==='school'?'':' from another deck')
 }
 const card=(c,i)=>{
   const f=c.f,s=f.seats
@@ -145,7 +145,7 @@ export const familyScene=c=>{
   if(f.page==='table')return [
     f.seats.length?names(f.seats):'Lay two to five places from left to right. The first carves, the last says grace.',
     'Serve soup for free. Friends grow closer. Enemies get worse. Strangers clash if tender meets cutting or orderly meets wild. Pass the silver spoon across one gap for +2 instead. A bread pudding gives every other pair +1 too.',
-    'Everyone gains 1 trust. At 1 trust before supper, a friendly neighbour (+1 or better) from another deck can teach a wished-for skill. Open a name for a private visit.',
+    'Everyone gains 1 trust. At 1 trust before supper, a friendly neighbour (+1 or better) '+(f.launch==='school'?'from any deck':'from another deck')+' can teach a wished-for skill. Open a name for a private visit.',
     decks[f.deck].join(' · ')
   ].join('\n\n')
   return [

@@ -16,9 +16,15 @@ Trust measures how close someone is to you. A different score from −3 to +3 me
 
 To help with a wish, start with at least one trust. Seat the wisher next to someone from **another deck** with the right skill. They need to finish at +1 or better together. Visit the pupil after supper and make a permanent choice. An occupation aboard brings two goods whenever that person carves. Outside work adds a second skill they can teach. Either way they're still available.
 
+## Kin to let
+
+After two suppers, open the office. Hire any two relatives, including people you hardly know. At trust 4 or better they put in extra effort. A close pair works well together. A feuding pair can stage an excellent row. You can pause at the office to do other things or **Recast from the beginning** to start the scene over with somebody else.
+
+Finish a job for coin and two trust with each player. They grow a step closer unless their tie was at −2 or worse, when they fall out further. Look out for a letter after each job. Read it and send a reply to see where they ended up.
+
 ## Connections
 
-The [Pit crew plate](wheel.md), [Six-house scarf](sail.md), Heart 4 or the keeper of open doors calling gets you bread pudding for free. You can pack an [Apron lunch](feast.md) in the Red Cantons.
+The [Pit crew plate](wheel.md), [Six-house scarf](sail.md), Heart 4 or the keeper of open doors calling gets you bread pudding for free. You can pack an [Apron lunch](feast.md) in the Red Cantons. Bring the house down at [The Borrowed Ladder](stage.md) for an extra wedding prompt. Charting [The Pear Sea](sail.md) earns an extra favour at the funeral.
 
 ## Spoilers
 
@@ -29,3 +35,17 @@ Hear both sides in private. Lay three places in a row, putting a go-between who 
 Alternatively, expose one secret under **Family quarrels**. The speaker loses two trust, the other gains two and improves relations with everyone else by one. The quarrelling pair start again at zero. Both kinds of settlement are final.
 
 Settle all four to earn Em’s wedding cloth. Help all sixteen people choose a future for the Nock serving spoon.
+
+### The commissions
+
+**Stop the wedding** by raising both families’ embarrassment to 5–7 before the end of the kiss. Alternate Em and Vine for four interruptions, starting with Em. Help the couple escape for 16 coin. Alternatively inspect the seal during the asking or the witnesses with eyes, Lore 3 or the witness calling. Going to sea pays 12 coin and answering Minka’s letter earns Len’s watch kerchief.
+
+**Two parents for Jo** needs the school plan. Label the west wing from the ground up as Dairy, School, Beds. East is Lock shop, Gulls, Babies. Sign her out for 15 coin or get the book and hold a hearing for 9.
+
+**Six at a funeral** needs two favours for the shortest route. Take Piper, Sausage and Widow. Return empty. Sing if you're out of favours and take everyone else. Go along with the funeral for 17 coin or invite both spouses down for 10 and reply to their letter to get the late gentleman’s hat.
+
+### Mother’s account
+
+Finish all three commissions. Give each cabin a pair of hosts who are friendly with each other and have at least two trust each. Try Hal and Pug for the folding cots, Vine and Bess for the low cabin and May and Iggy for the chapel. Pass the spoon between May and Iggy at supper to avoid a clash. Change the watch in a finished room if you need a host elsewhere.
+
+Choose the fate of the ship permanently. Launch her for a captain’s coat and a boat between the ship and the Red Cantons. Open a school for a school bell and the ability to teach between neighbours on the same deck.
