@@ -17,6 +17,16 @@ Plant R B Y in the glasshouse. Start with six flower spaces and two bees, one fl
 
 Wind any productive safe drawing for a flight of two hours or four flights for one lamp oil and eight hours. Time passes while away. Replant freely during the shift. The drying rack holds 40 of each colour. Press three measures into a dye cake, distil two violet and two green into writing ink, or sell two each of violet, orange and green for five coin.
 
+## The Six Trees
+
+Walk behind the apiary to take the wooden hand. Its starting strip GGO turns time twice on a single tree, picks fruit and moves right. **Run 3 watches** to pick every tree. Replant any tree for free in spring. Printing one dye order or saving the watchmaker opens four more varieties.
+
+A watch lasts one hour and works six teeth. Change each colour’s tool and movement separately. Read the forecast to see the work in order. The strip loops, keeping its place between watches. Mounting a strip or recalling a drawer restarts the strip. Returning the hand to tree 1 also restarts it. To make a strip, copy a flight at the apiary and mount the copy here. The first 24 dyes fit.
+
+Each tree has its own season. **Turn** advances from spring to summer, autumn, winter, then spring. Most trees set fruit in autumn. Medlars set in winter, cherries in both summer and autumn. Stake before setting for two extra. Turning a laden tree drops its fruit, drawing one mouse per pair rounded up. At dusk mice eat one ripe fruit and multiply by one if they can feed. Three mice fell a tree and scatter one to each neighbour. Quince clears mice at dusk. Hoe a stump to replant it. Call the young cockatrice for one stone feather per mouse eaten.
+
+For one lamp oil run 12 watches while away, including the first hour of winding. Only booked watches change trees. Panniers hold 50 of each variety and 99 feathers. Pack four of a kind for a choice fruit, cook the first four for six health, sell three of each for 14 coin or grind six feathers into a gem.
+
 ## Connections
 
 A pocket dial from [the Short Line](logic.md) lets you fit the third bee for free. Craft 3 also saves the ore. Bring the pollen cakes to the dyehouse at [Draper’s Yard](cloth.md). Violet extracts as purple, orange as brick.
@@ -38,3 +48,14 @@ Start each from bare ground. Use **Enter a list of changes** and then **Mark the
 ### Prints
 
 Use just row 3 for the butcher’s apron (RBRY), Midsummer (RYBR) and two mourning bands (BRBRB). For the others release a bee on row 3 first and one on row 1 second. Bank swallows takes YBY and RB. The calfskin book takes RRB and R.Y with an empty cell between the last two flowers. Seven liveries takes RBY and RYR. Complete all six for a six-colour bodkin with craft 2 and focus 2.
+
+### Ransom
+
+After saving Mina, investigate the rat in the tin collar. Each rehearsal borrows a new set of trees and starts at tree 1. Your own trees and place on the strip wait. Return to your trees to keep working after the fifth case. Each new success earns six coin. The last also gives Ransom’s signet.
+
+- Six lanterns uses the uncut strip. Set G to Turn right.
+- Nine skins uses PG copied from the windowsill. P turns and stays, G picks right.
+- For the next three, use the glasshouse to plant RBYR on row 3 with a single bee. Copy the PGO strip.
+- The red rat needs P Pick stay, G Call right, O Call right.
+- Bare branches uses P Double stay, G Turn stay, O Call right.
+- The last rent day uses P Stake stay, G Turn stay, O Pick right.

@@ -4,15 +4,19 @@ import {flight,gardens} from './clockworks/flight.mjs'
 import {board,edit,garden,sketch} from './clockworks/board.mjs'
 import {tests} from './clockworks/tests.mjs'
 import {trays,ledger,pigments,production,runShift} from './clockworks/press.mjs'
+import {roundTick,roundView,roundActions,fruitItems,printStrip,vine} from './clockworks/round.mjs'
 const title='Black-Eyed Suse'
 export default {
   id:'clockworks',title,guide:{at:'orchard',text:'At the Watchmaker’s Apiary, steer wind-up bees through the pear beds for a girl whose mother has gone quite still.'},
-  places:{clockworksYard:{name:'The Watchmaker’s Apiary',links:['orchard'],desc:'A ringing pear orchard. In each white flower a little brass bee grinds her teeth.'}},
-  items:{...pigments,
+  places:{[vine]:{name:'The Six Trees',links:['clockworksYard'],desc:'A hand of carved pear wood swings on an iron ring that runs through the tops of six fruit trees.'},clockworksYard:{name:'The Watchmaker’s Apiary',links:['orchard'],desc:'A ringing pear orchard. In each white flower a little brass bee grinds her teeth.'}},
+  items:{...pigments,...fruitItems,
+    clockworksRat:{name:'Ransom’s signet',slot:'charm',tags:'metal silver',traits:{speech:2,guile:1},desc:'Two small footprints. You know more about tenancies than many a landlord.'},
+    clockworksNest:{name:'Silver mouse nest',tags:'silver metal luxury',value:9,desc:'A tiny cradle spun from the mechanism of a fallen tree.'},
     clockworksBee:{name:'Suse’s orchard bee',slot:'charm',traits:{sight:2,wild:1},tags:'metal brass tool',value:13,desc:'A live piece of clockwork. Winds herself on the edge of your pocket.'},
     clockworksPin:{name:'Six-colour bodkin',slot:'tool',traits:{craft:2,focus:2},tags:'metal tool',value:16,desc:'Gift of the six dyers. Even an unsteady hand can pick a single thread from a seam with it.'}},
   init:()=>({begun:false,id:0,cleared:[],mode:'play',maps:{},gates:[3],bees:1,roots:6,dye:trays(),shift:null,order:-1,sheets:[null,null,null],paid:[],undo:''}),
   scene(c){
+    if(c.at===vine)return roundView(c)
     if(c.at!=='clockworksYard')return
     const f=c.f
     if(!f.begun)return 'A girl with a split lip and two very black eyes has a bee in her fist. It ticks loud enough to frighten the blackbirds.'
@@ -20,6 +24,7 @@ export default {
     return board(f)+(f.cleared.length?'\n\n'+ledger(f):'')
   },
   actions(c,add){
+    if(c.at===vine)return roundActions(c,add)
     if(c.at!=='clockworksYard')return
     const f=c.f
     if(!f.begun){
@@ -54,13 +59,16 @@ export default {
       if(f.cleared.length)add('menu','Change beds',{hours:0,hint:'Keep the current drawing. Three different beds open the pantry.'},()=>{f.mode='menu';c.log('Suse turns the page for you.')})
     }
     edit(c,add)
+    printStrip(c,add)
     if(f.cleared.length)production(c,add)
   },
-  tick:runShift,
+  tick(c,from,to){runShift(c,from,to);roundTick(c,from,to)},
   journal(c){
     const f=c.f
-    if(!f.begun)return
+    if(!f.begun)return f.round?'The Six Trees in the Yearwood · '+f.round.b.day+' watches. Wind a bee in the apiary to make new strips.':undefined
     return 'The Watchmaker’s Apiary in the Yearwood · '+f.cleared.length+'/7 beds · '+f.paid.length+'/6 prints. '+(f.shift?f.shift.left+'h until dyes dry. ': '')+
       (f.cleared.includes(6)?'Mother and daughter reunited.':f.cleared.length>=3?'Follow the cockatrice through the pantry.':'Wind the bee in three beds to find what happened to Suse’s mother.')
   },tests
 }
+
+
