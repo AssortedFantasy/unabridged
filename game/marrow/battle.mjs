@@ -93,4 +93,3 @@ export function war(c,add,complete){
     c.log('You come out of the cast as easily as you’d take off a hat.');dismiss(c)
   })
 }
-

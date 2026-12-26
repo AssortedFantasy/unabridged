@@ -140,4 +140,3 @@ export const shortfall=(b,s)=>[
   s.empty&&b.foes.length&&'Clear all the streets',
   s.kind&&b.lost.length&&'Let no one break'
 ].filter(Boolean).join(' · ')
-

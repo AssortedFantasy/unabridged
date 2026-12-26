@@ -5,6 +5,16 @@ const picnic=[start,rescue('lawn',1,2)]
 const open=[picnic,rescue('vows',4,5,5,2),rescue('wash',3,4,0)]
 const jetty=[open,rescue('frost',1,2,3,2),rescue('shore',0,0,1,3,4)]
 export const tests=[
+  {name:'Five interventions without outside help',steps:[jetty,rescue('hands',0,0,3,1,6),
+    move('rehearse','singlawn',1,0,'teach','encore','tryfrost',0,0,3,0,'record',
+      'encore','tryhands',0,5,0,0,0,'record')],
+    check:c=>c.done('parasite:flight')&&c.has('parasiteWing')&&c.f.kept.hands.law===1},
+  {name:'Three private rooms and the door west',steps:[picnic,move('residents','wives','auction','bids','lot0','lot2','lot4','lot5','lot1','lot3','sign','house','remember','print','bedstill','return')],
+    check:c=>c.done('parasite:house')&&c.count('ink')===1&&c.f.debit===2&&!c.f.door&&c.at==='parasiteAcre'},
+  {name:'Keep six hours in the house',steps:[picnic,move('residents','strangers','auction','lot3','lot5','lot4','lot1','lot0','lot2','object','back','auction','lot2','sign','house','bedvine','return','house','bedstill')],
+    check:c=>c.f.estate.hours.join('')==='150'&&c.at==='still'&&c.f.door==='still'},
+  {name:'A printing press for Mardy',steps:[picnic,move('residents','strangers','auction','lot4','lot3','lot0','lot2','lot1','lot5','sign')],
+    check:c=>c.f.estate.got[0].includes(2)&&c.f.estate.got[0].includes(3)},
   {name:'All the way to a private day',steps:[jetty,rescue('hands',0,0,3,4,5),move('holiday','net')],
     check:c=>c.done('parasite:private')&&c.has('parasiteKey')&&c.has('parasiteOx')&&c.has('parasiteSail')&&c.has('parasiteClock')&&c.has('fish',2)},
   {name:'An open fair',steps:[jetty,rescue('hands',0,0,3,1,6),move('residents','wives')],

@@ -2,12 +2,14 @@
 // :vows, :ferry are live rescues. :brood after three, :frost, :shore,
 // :hands plus :fair / :shifts / :private settle the calendar.
 // Sunday lace (parasiteLace) is silk. Optional help from deep and marrow.
+// :house settles the domestic sale. One active return to the Acre from a bed.
 // Each frame belongs solely to this game. Leaving pauses even a stolen beat.
 import {rescues} from './parasite/rescues.mjs'
 import {stock,starting,house,crossing,awake} from './parasite/acre.mjs'
-import {gears,gearStock,gearInit,gearsMenu,resolution,tune,canMute,canEdit,laws} from './parasite/works.mjs'
+import {gears,gearStock,gearInit,gearsMenu,resolution,tune,canMute,canEdit,laws,recordText} from './parasite/works.mjs'
 import {controls,view} from './parasite/play.mjs'
 import {tests} from './parasite/tests.mjs'
+import {saleInit,sale,saleText,returnDoor} from './parasite/sale.mjs'
 const scenes={...rescues,...gears}
 function lead(f){
   if(!f.kept.lawn)return 'Rescue Doss from the Sunday picnic.'
@@ -23,11 +25,13 @@ export default {
     parasiteTeeth:{name:'Between ticks',links:[],desc:'Seven teeth of bright brass. Left to right, 1 to 7.'}
   },
   items:{...stock,...gearStock},
-  init:()=>({...starting(),...gearInit()}),
+  init:()=>({...starting(),...gearInit(),...saleInit()}),
   scene(c){
     const f=c.f
     if(c.at==='parasiteTeeth'&&f.run)return view(c,scenes[f.run.key])
     if(c.at!=='parasiteAcre')return
+    if(f.panel==='auction'||f.panel==='house')return saleText(c)
+    if(f.panel==='encore')return recordText(f)+' Current daughter · '+tune(f)+'.'
     if(f.panel==='residents')return (f.picnic==='wives'?'Mardy and Doss have brought out the extra chair.':f.picnic==='strangers'?'Doss lives in a room of her own now. She comes on Tuesdays.':'Doss and Mardy were married on Saturday. It has been forty-six years since their wedding for Mardy, one night for Doss.')+(f.boat?' The sick boat '+f.boat+' is tied up at the hedge.':'')
     if(f.panel==='eggs')return 'First bite · '+tune(f)+'. '+(c.done('marrow:workvisitor')?'Sedge keeps every edit.':canEdit(c)?'Rewrite one note at a time.':'For one edit, save the Pen on the ice, bring lore + focus 7 or sing a chorus inside Ard.')+' New opening movements come from Pip’s nest, the brides’ lesson, Post home in bed, the cellar Key and the people of Ard.'
     if(f.panel)return 'A daughter starts with your last movement and repeats your bites. Numbers are bodies in order. A dot means coast. Choosing a tune resets edits.'
@@ -37,8 +41,10 @@ export default {
   },
   actions(c,add){
     const f=c.f
+    returnDoor(c,add)
     if(c.at==='parasiteAcre'){
-      if(f.panel==='eggs')return gearsMenu(c,add)
+      if(sale(c,add))return
+      if(f.panel==='eggs'||f.panel==='encore')return gearsMenu(c,add)
       if(!house(c,add))gearsMenu(c,add)
     }
     if(c.at==='parasiteTeeth'){
@@ -49,8 +55,7 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.run||f.kept.lawn)return 'Widow’s Acre off the Rib Roads. '+(f.run?'Paused · '+scenes[f.run.key].name+'. ':'')+lead(f)
+    if(f.run||f.kept.lawn)return 'Widow’s Acre off the Rib Roads. '+(f.run?'Paused · '+scenes[f.run.key].name+'. ':'')+lead(f)+(f.door?' Return bed at '+c.place(f.door).name+'.':'')+(f.auction?' The family sale is paused.':'')
   },
   tests
 }
-

@@ -48,7 +48,7 @@ export function hallText(c){
     !f.wardRecord.pin?'Some of your old shapes have found work here. You recognise the gait of a pair of legs crossing the square. On the step of a tenement a woman wearing too many gloves is calling for help.':wardLead(f),
     coat(f)+' · '+loadout(kitAt(c))+' · '+friends[f.wardFriend][0],
     f.wardReserve&&'Spare · '+partNames(f.wardReserve),
-    f.wardRecord.pin&&'Free '+lives(f).length+' · broken '+deaths(f).length+' · choose any two outlying wards to reach the engine.'
+    f.wardRecord.pin&&'Free '+lives(f).length+' · broken '+deaths(f).length+(rungs(f)<2?' · choose any two outlying wards to reach the engine.':'')
   ].filter(Boolean).join('\n\n')
 }
 export function complete(c,k,b){
@@ -135,7 +135,8 @@ export function hall(c,add){
     menu('reserve','Keep a spare shape','A free change of shape in the middle of a hunt, voyage or flight.')
     menu('record','Read the roll or drill','Practice an old ward. The first outcome stands.')
   }
-  if(f.wardRecord.loom)menu('service','Find work for Sedge','Lend her a copy of your current body. Meet her on the job.')
+  if(f.wardRecord.loom&&Object.keys(assignments).some(k=>!f.appointments.includes(k)&&(k!=='visitor'||c.items.parasiteLace&&c.done('parasite:lawn'))))
+    menu('service','Find work for Sedge','Lend her a copy of your current body. Meet her on the job.')
   return false
 }
 export function job(c,add){

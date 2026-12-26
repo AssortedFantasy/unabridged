@@ -13,6 +13,14 @@ The clock has seven teeth. Numbers before names identify bodies, **on** gives a 
 
 Three rescues hatch the eggs. A daughter starts with the movement you finished with and repeats your exact sequence of targets. A dot means coast. She bites **before** you each beat. The list already shows her exchange. Choose a daughter or rehearse an earlier rescue to teach a different sequence without changing history. Select the daughter before starting the new scene.
 
+### The household sale
+
+After the first rescue, sit down with the returnees and decide where to lay the picnic cloth. You can now hold a family auction. You control the order of the lots. The women bid in hours and each takes two things. See the winner and price before putting any lot up. Ask Linn to see all the opening bids.
+
+Door and bed, press and window, boots and kettle are pairs. Owning one makes the matching piece worth three more. A buyer pays one over the next bid, capped at her own bid. First purchases must leave one hour for the second. Ties start at the next chair after the last buyer.
+
+Withdraw lots freely until you sign. Review the daily hours, bedroom routes, printing price and healing before committing. House hours refresh daily. The box bed leaves a free return at your destination until used or replaced.
+
 ## Connections
 
 A pressure pearl from [the drowned railway](deep.md) can still your daughter for one beat per scene. Heart plus focus 6 or a lesson from the sexton works too. The hanging wake returns a glass nautilus for Nell when her railway is available.
@@ -20,6 +28,13 @@ A pressure pearl from [the drowned railway](deep.md) can still your daughter for
 Inside [Ard](marrow.md), the two thrones teach Trade, the pin house teaches Raft and the unworn choir can help change your daughter’s tune. The picnic, litter and last day each change the wards in return. Both adventures work independently.
 
 ## Spoilers
+
+### Running the house
+
+The bedroom opens onto Stillwater for Mardy, the Red Cantons for Doss and the Lettered Coast for Linn. Split the door and bed to reach two places. A round trip costs one house hour. Printing a pot of ink costs one if the shop belongs to one person or two if shared, capped by the house’s daily hours. Tea costs one and heals fully in a united kitchen or 8 in a shared one.
+
+- Offer window, kettle, boots, bed, door, press for six house hours and beds at Stillwater and the Red Cantons.
+- Offer door, press, boots, kettle, bed, window for three complete rooms and two hours. Mardy takes the bedroom, Doss the press and Linn the walking kitchen.
 
 ### Rescue tunes
 
@@ -50,3 +65,9 @@ The last three pairs decide the permanent holiday.
 - **– – 3 4 5** gives a key to a private day, full recovery and two herbs when you take it.
 
 The holiday, jetty and Una’s work are each available once per day.
+
+### The hunting lesson
+
+After the holiday, **Train the daughters to hunt alone** reopens the works without changing history. A bite or stilling the daughter counts as an intervention. Your best score per scene includes the live rescue. Bring the three best scores down to five in total for the hollow wing.
+
+Try the picnic tune **1 –** with no edits for **– – 3 –** on the ice and **– 5 – – –** on the last day. Use picnic **1 2** for the shore route above.

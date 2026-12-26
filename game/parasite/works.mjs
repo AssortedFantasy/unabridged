@@ -50,8 +50,9 @@ export const gears={
   }
 }
 export const laws=['','Fair day','Alternating shifts','A day of your own']
-export const gearInit=()=>({timbre:'',edit:-1,changed:null,turn:0,catchDay:0})
+export const gearInit=()=>({timbre:'',edit:-1,changed:null,turn:0,catchDay:0,records:{},lesson:false})
 export const gearStock={
+  parasiteWing:{name:'Hollow wing',desc:'A thin wing case from the first daughter to fly alone. Covers both ears at once.',slot:'head',traits:{stealth:2,lore:1},tags:'shell magic'},
   parasiteSleeve:{name:'Holiday sleeve',desc:'For throwing sugared seeds at a fair. Its pockets empty at a very slow rate.',slot:'body',traits:{speech:2,heart:1},tags:'cloth silk garment'},
   parasiteHand:{name:'Second hand',desc:'A morning’s dexterity at the end of a long day.',slot:'offhand',traits:{craft:1,focus:2},tags:'tool brass metal'},
   parasiteKey:{name:'Key to a private day',desc:'If you turn it over, you are almost sure to find a little more time.',slot:'charm',traits:{stealth:2,speed:2},tags:'tool key brass'},
@@ -64,11 +65,33 @@ export function daughter(f){
   return {jaw:f.timbre||s.jaw,tape:f.changed||s.tape}
 }
 export const tune=f=>{const e=daughter(f);return word(e.jaw)+' · '+score(e.tape)}
+const sum=f=>Object.keys(gears).reduce((total,k)=>total+(f.records[k]??99),0)
+export const recordText=f=>'Your fewest interventions · '+Object.keys(gears).map(k=>gears[k].name+' '+(f.records[k]??'–')).join(' / ')+'. '+(f.lesson?'The daughters hunt on their own.':'Finish all three with at most five interventions in total for a hollow wing. A bite or a skipped daughter’s turn costs one.')
+function remember(c,k,n){
+  const f=c.f
+  f.records[k]=Math.min(f.records[k]??99,n)
+  if(!f.lesson&&sum(f)<=5){
+    f.lesson=true
+    c.mark('flight','Let the daughters hunt on their own')
+    c.give('parasiteWing')
+    c.log('You wake one morning with a clear head and a peculiar sense of loss. On the pillow a hollow wing case. All your little hunters have gone out before you. By teatime they return with the first quarter hour of a new century, squabbling over how to divide it.')
+  }
+}
 const reset=f=>{f.edit=-1;f.changed=null;f.timbre=''}
 export function gearsMenu(c,add){
   const f=c.f,{frost,shore,hands}=f.kept
   if(awake(f)<3)return
   const group='The litter'
+  if(f.panel==='encore'){
+    for(const [k,s] of Object.entries(gears)){
+      add('try'+k,s.name+' · best '+(f.records[k]??'–'),{group,hours:0,hint:'Train with '+tune(f)+'. Replaces a paused attempt. The real outcome stands.'},()=>{
+        f.panel=''
+        begin(c,k,s,daughter(f))
+      })
+    }
+    add('back','Leave them to play',{group,hours:0},()=>{f.panel='';c.log('The daughters set off around the wheel in single file.')})
+    return
+  }
   if(f.panel==='eggs'){
     if(f.edit>=0){
       for(let i=-1;i<6;i++)add('note'+(i+1),i<0?'Coast':'Bite body '+(i+1),{group,hours:0,hint:c.done('marrow:workvisitor')?'Sedge keeps your other edits.':'Replace one note of the original tune.'},()=>{
@@ -96,9 +119,12 @@ export function gearsMenu(c,add){
     return
   }
   for(const [k,s] of Object.entries(gears)){
-    if(f.kept[k]||f.run?.key===k||k==='shore'&&!frost||k==='hands'&&!shore)continue
-    add('enter'+k,s.name,{group:'The works',hours:0,hint:'Your daughter bites first. '+tune(f)+'. Starts a fresh scene.'},()=>begin(c,k,s,daughter(f)))
+    if(f.kept[k]||k==='shore'&&!frost||k==='hands'&&!shore)continue
+    add('enter'+k,(f.run?.key===k?'Restart · ':'')+s.name,{group:'The works',hours:0,hint:'Your daughter bites first. '+tune(f)+'. Starts a fresh scene.'},()=>begin(c,k,s,daughter(f)))
   }
+  if(hands)add('encore','Train the daughters to hunt alone',{group,hours:0,hint:recordText(f)},()=>{
+    f.panel='encore';c.log('How far can they get without you? Choose an appetite before coming here. History is safe.')
+  })
   if(hands&&f.turn!==c.day){
     const [label,hint,msg]=[
       [],
@@ -125,8 +151,14 @@ export function gearsMenu(c,add){
 }
 export function resolution(c,add,r,b,s){
   const f=c.f,k=r.key,out=s.keep(b.p,r.frames.slice(1).map(b=>b.p))
+  const n=r.tape.filter(i=>i>=0).length+Number(b.spent)
+  if(f.kept[k])return add('record','End lesson · '+n+' interventions',{hours:0,hint:'Keep the better score. No change to history.'},()=>{
+    remember(c,k,n)
+    c.log(recordText(f));finish(c)
+  })
   add('save','Wind the clock · '+(out.law?laws[out.law]:'keep these results'),{hint:'Permanent. '+(out.law?'Earn '+c.item(['','parasiteSleeve','parasiteHand','parasiteKey'][out.law]).name+'.':'Check the optional results above.')},()=>{
     c.log(s.after(out));f.kept[k]=out
+    remember(c,k,n)
     c.mark(k,s.name+(out.law?' · '+laws[out.law]:''))
     c.xp(k==='shore'?'wild':'lore',3)
     if(out.rent)c.give('coin',9)
@@ -138,5 +170,3 @@ export function resolution(c,add,r,b,s){
     finish(c)
   })
 }
-
-

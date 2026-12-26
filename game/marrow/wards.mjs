@@ -63,4 +63,3 @@ export const friends={
   house:['Barge carpenters','Add 2 to the ward’s life.'],
   key:['Red riders','Gain an extra command this round.']
 }
-

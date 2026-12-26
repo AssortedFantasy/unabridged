@@ -131,4 +131,3 @@ export default {
     return notes.join(' ')
   }
 }
-

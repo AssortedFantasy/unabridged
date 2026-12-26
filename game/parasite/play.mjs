@@ -23,7 +23,7 @@ export function view(c,s){
     s.rule,
     s.need.map(g=>verdict(g,b.p,h)).join(' · '),
     s.extra.length&&'Optional · '+s.extra.map(g=>verdict(g,b.p,h)).join(' · '),
-    end?(all(s,b.p,h)?c.f.kept[r.key]?'Ready to teach. This rehearsal won’t change the rescue.':'Ready. Check the optional results before you make this real.':'A missed condition. Undo a beat or start over.'):null
+    end?(all(s,b.p,h)?c.f.kept[r.key]?'Ready. This rehearsal won’t change history.':'Ready. Check the optional results before you make this real.':'A missed condition. Undo a beat or start over.'):null
   ].filter(Boolean).join('\n\n')
 }
 function beat(c,s,r,b,i,next){
@@ -70,4 +70,3 @@ export function controls(c,add,s,accept,canMute){
     c.move('parasiteAcre');c.log('For a few moments everything moves too fast. Then you can make out the swallows.')
   })
 }
-
