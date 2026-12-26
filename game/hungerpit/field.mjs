@@ -172,6 +172,7 @@ export function cross(old,lane,x,bonus=null){
     hit(8)
     notes.push('An empty belly. You wake with the collar of your coat in your mouth.')
   }else r.belly-=meal
+  if(!r.root&&r.coal){r.root=2;r.coal=false;notes.push('The anchoring fire takes hold. Two roots left.')}
   if(r.root===0)notes.push('The last roots give. You go down through a ragged black hole in the turf.')
   const damage=hits.reduce((n,v)=>n+Math.max(0,v-x.guard),0)
   const delta=change(old,r)

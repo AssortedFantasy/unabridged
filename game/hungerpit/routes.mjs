@@ -40,3 +40,11 @@ tests.push(
     'lure0',0,'lure0',0,'lure0',0,'soup',1,2,'lure2',2,'lure0',1,'lure0',1,'keepCalf','land','herder',0,0,0),
     check:c=>c.f.r.escort===0&&c.f.wards[0]==='Minnow'}
 )
+const aid=('hearths order1 ember3 ember6 ember4 hearths order1 ember2 ember6 ember1 ember3 hearths ember0 ember0 order2 ember7 ember5 ember2 '+
+  'hearths ember6 order2 ember3 order0 ember7 ember4 ember4').split(' ').map(k=>'hunger:'+k)
+tests.push({name:'Light reaches the nurseries',steps:[
+  trek(...pound),'hunger:start',oldWeeks,'go:red','go:fell','go:woods','hunger:rill','hunger:ora',
+  cross('stone','424313'),cross('night','3514343'),cross('bones','52334242'),cross('toll','4154'),
+  'hunger:feeproof',...'44331'.split('').map(v=>'hunger:pull'+v),'hunger:firstHouse',aid,
+  'hunger:rillOut','go:fell','go:red','go:hungerpitLip','hungerpit:raft'
+],check:c=>c.done('hunger:hearth')&&c.f.r.coal})

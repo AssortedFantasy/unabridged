@@ -8,6 +8,8 @@ export function cast(c,rig){
   const f=c.f,r=f.r=begin(c,rig)
   if(rig==='herder'&&f.school)r.shell++
   if(f.home)r.belly=8
+  r.coal=c.wears('hungerTongs')||c.done('hunger:hearth')
+  if(r.coal)c.log('A live coal from Rill. It will save the last roots once this fall.')
   r.escort=f.guideRay;r.reef=f.reef
   if(f.reunion==='son')r.cats++
   if(c.wears('hungerPulley')){r.root=6;r.shell++}

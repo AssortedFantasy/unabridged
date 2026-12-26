@@ -98,7 +98,7 @@ export function scene(c){
   const sight=c.trait('sight')||c.rank('lore')>=3
   const ahead=[r.ring+2,...(sight?[r.ring+3]:[])].filter(n=>n<=12||r.ring>=12).map(n=>'Ring '+n+' · '+terrain(r,n).map(tileName).join(' / ')).join('. ')
   return [
-    'Ring '+r.ring+' · '+lanes[r.lane]+' · '+stock(r)+'.'+(r.cow?' Lark '+(r.hungry?'will jump without two clover at supper.':'aboard.'):''),
+    'Ring '+r.ring+' · '+lanes[r.lane]+' · '+stock(r)+'.'+(r.coal?' Live coal.':'')+(r.cow?' Lark '+(r.hungry?'will jump without two clover at supper.':'aboard.'):''),
     c.at===back?raceScene(c):[
       r.race?raceInfo(r):'Supper at '+next+'. '+(r.guest==='pip'?'Ascent to 9. ':r.ring<6&&!r.found?'Lark in the Shaft at 6. ':r.ring===9?'Lift open now. ':r.ring<9?'Lift at 9. ':r.ring<12?'Town at 12. ':'Lift every six rings. '),
       r.task?'Work done · '+r.task.replace(/[.?]$/,'')+'.':'One job before steering. Time spent here causes drift, even rest.',

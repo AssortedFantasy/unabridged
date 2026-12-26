@@ -57,3 +57,6 @@ tests.push(
     check:c=>c.f.cable.slips===1&&c.f.cable.turns===1}
 )
 
+const fires=play('hearths order1 ember3 ember6 ember4 hearths order1 ember2 ember6 ember1 ember3 hearths ember0 ember0 order2 ember7 ember5 ember2')
+tests.push({name:'Hot bricks',steps:[post,stone,line('night','3514343'),line('furrow','42243033'),line('toll','4154'),'hunger:feeproof',
+  play('pull4 pull4 pull3 pull3 pull1 firstHouse'),fires],check:c=>c.done('hunger:fires')&&c.has('hungerTongs')&&!c.f.cable.fire})

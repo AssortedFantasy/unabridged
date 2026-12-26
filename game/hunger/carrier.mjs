@@ -1,11 +1,13 @@
 // The forty houses, in the present day. A crossing advances only on the
 // selected stroke. Cargo, brakes and people stay put while the player is away.
+import {fireScene,fireList,fireActions} from './coals.mjs'
 import {jobs,arrive,errands,aftermath,hearing} from './errands.mjs'
 export const station='hungerRill'
 export const places={
   [station]:{name:'Rill, west bank',links:[],desc:'Every apple tree is in its proper place. Then the lane turns by the chalk kiln and the rest is water. Across a bright quarter mile of it, a willow sticking out through the tiles of the flour shed. Behind that, the roofs of the upland farms. A wire runs all the way across.'}
 }
 export const goods={
+  hungerTongs:{name:'Tongs of the eight hearths',desc:'There is always a live coal between the jaws. Wear when launching a pasture to keep a spare anchoring fire.',tags:'tool iron fire',slot:'hand',traits:{warmth:3,fire:2,craft:1},value:19},
   hungerPulley:{name:'Rill running block',desc:'Cut to the pitch of an old chain. At the Shears, lift part of a hillside clear of the wind.',tags:'metal iron tool',slot:'offhand',traits:{haul:2,craft:1},value:18},
   hungerRye:{name:'Flood loaf',desc:'Baked in a long iron box in the cable house. Pack at the Shears to revive a failing pasture or eat for 6 health.',tags:'bread food ration grain',value:6},
   hungerBells:{name:'Carrier’s bells',desc:'Two cracked brass bells tuned to each other. The wire carries a human voice between them.',tags:'tool brass metal',slot:'tool',traits:{speech:2,sight:1,focus:1},value:21},
@@ -124,6 +126,7 @@ function drive(c,add){
 export function cableScene(c){
   const b=c.f.cable
   if(!b)return 'A woman in a sacking apron has taken the brake to pieces. She sets aside three screws on a piece of chalk and stands up to look at you.'
+  if(b.fire)return fireScene(c)
   const t=b.trip
   if(t?.id==='toll'&&t.step===4&&!t.pact)return 'The officer is waiting on the island. Current draw '+signs(t.draw)+', speed '+t.speed+', slats '+t.slats+', flour '+b.flour+'. Forecast · '+chart(t)+'.'
   if(!t)return 'Carrier · '+b.turns+' crossings, '+b.clean+' clean · '+b.flour+' sacks of flour. '+aftermath(c)
@@ -150,8 +153,12 @@ export function cableActions(c,add){
       c.log('“You used to live by the long field.” Ora, from the kiln. She had been almost old enough to go to school. Her father used to shake his trousers out in the yard and all the hens would come running.\n\n'+(f.house.acts.includes('coat')?'Your fingers move of their own accord to fasten a button that belonged to him.':f.house.acts.includes('salt')?'“He lived three days on that bread of yours. Long enough to get me across.”':'“We went right round the village knocking. Yours was the last door.”')+'\n\nAfter you left, the water took the road. The heirs of the upland farms have come down to reopen the mill. She needs someone who can feel what a full basket weighs.')
     })
   }else if(b.trip){if(!hearing(c,add))drive(c,add)}
-  else errands(c,add,id=>launch(c,add,id))
-  if(b)add('basketRules','How to work the line',{group:'Carrier',hours:0},()=>c.log(rules))
+  else if(b.fire)fireActions(c,add)
+  else{
+    if(b.name&&!b.inquiry)fireList(c,add)
+    errands(c,add,id=>launch(c,add,id))
+  }
+  if(b&&!b.fire)add('basketRules','How to work the line',{group:'Carrier',hours:0},()=>c.log(rules))
   add('rillOut','Follow the lane to Hartwood',{group:'Travel',hint:'Leave any crossing tied off.'},()=>{
     f.panel='closed';c.move('woods');c.log('The wet prints of your shoes darken the lane.')
   })

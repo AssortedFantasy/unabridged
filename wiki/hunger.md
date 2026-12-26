@@ -33,6 +33,8 @@ For each span add the draw and wind to your last speed, then choose a stroke. Sa
 - A stroke of two costs a hand, three costs two. Coasting safely restores one. If you need a lasting change, spill one of the two tubs. You can trim once before each stroke. A flood loaf used as trim refills your hands.
 - Heart 4, saving the horse or sending someone across on the door adds a hand. Craft 4 or the old harness gives a third slat. Other help comes from reopening the village.
 
+After writing the first name on the roll, **Carry fire** to the last kitchens. The eight houses form a ring in the order shown. Each hot brick lowers one number by one. At zero the house lights and sends runners with a coal apiece. Your choice of destinations applies through the entire chain. There's no benefit to sending a coal to a lit oven. Check each preview before you commit.
+
 ## Connections
 
 Wearing the reaping hook helps you glean even in a different calling. Working Beck’s oven on the Green brings a different recollection for each Wild calling. Try the techniques in Training, a lunch from [The White Apron](feast.md), hunting on [The Hungry Road](march.md) or bringing up a clockwork rat in [The Little Flood](rat.md). The present-day hours of investigations still count if you have survival enabled.
@@ -52,6 +54,12 @@ After four spans on the levy boat, you can buy the army off for three sacks, tip
 Visiting Goodwife in the pit opens a test chair job at the mill. Finish it to link the two ends of the pit by wire. Name the first household after settling the levy to let the family meet halfway.
 
 
+
+### The last kitchens
+
+Start with Next two and carry a brick to the Forge, Weir and Washhouse, skipping any already lit. In Black boots, use Next two again with Lock, Ferry, Band and Prison. On the two shores take two or three bricks to Chalk to light it, then send runners to the previous two and carry bricks to Meat, Pitch and Flour. Wear the carrier’s bells for a fourth route. If the coals run out you only replay that round.
+
+Light all three rounds to earn the tongs. Wear them when setting off from the Shears for one rescue from root failure. Put the pound to sleep in the deep nursery to unlock a fourth round, the starlit quarter. Finish it for a permanent rescue on every fall without the tongs.
 
 ### Finding the crew
 

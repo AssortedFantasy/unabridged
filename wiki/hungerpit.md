@@ -17,7 +17,7 @@ You can work once before steering. **Cut loose** for free to return without carg
 
 Pack a loaf at the rim for emergency roots and fullness. An Apron lunch from [The White Apron](feast.md) or Cradle milk from [The Long Kennel](hunt.md) gives a stronger reserve. Singing gut from the kennel replaces a rope and one of the two pearls for a whistle. It calls one stoat each trip.
 
-A successful ride home can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line.
+A successful ride home can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line. Wear the tongs from Rill’s last kitchens when launching to restore two roots the first time they run out.
 
 ## Spoilers
 
@@ -53,4 +53,4 @@ Once Goodwife wakes, enter a nursery after weighing in or join the pilots direct
 - Three different meals in a row make a song. Restore two roots and one strand. Songs can overlap. Three identical meals bring a bonus.
 - Keep lift within 1–5. If you go outside the range, lose one of three strands and reset lift to three. The calf returns to the wild if all three break. Reach town with eight meals and at least one strand.
 - Your most frequent food decides the adult, with ties favouring reeds then shellfish. A three-way tie produces a reef choir. At the rim, choose one companion to guide future falls. Reeds protect roots from hungry snails, shellfish keep hungry stoats tame, flies turn amber into emergency food and the choir enables two-lane moves and singing in place of a lure. Releasing a calf instead gives a gift every fourth ring below 24, once per breed.
-- Raising one calf opens the winter route, two open the pound. Winter steals a lift every supper unless you feed flies that ring. The pound breaks a strand every supper without a song. Finish with four or more songs and choose a home for the calf to win the trumpet.
+- Raising one calf opens the winter route, two open the pound. Winter steals a lift every supper unless you feed flies that ring. The pound breaks a strand every supper without a song. Finish with four or more songs and choose a home for the calf to win the trumpet. Try the last kitchens at Rill again to keep a live coal on every raft without the tongs.
