@@ -42,3 +42,21 @@ At trust 1 ask about the portrait. Put your bedrooms together to plan a play. Ch
 Open in the kitchen with Invitation, Substitute, The widow and Grave robbers. At trust 3 buy back the block for a Two-sided half mask and 4 more coins per new venue, or start a company for Nance’s prompt copy and casting at any trust. A hit earns 6–11 coins before bonuses, repeat shows earn 2.
 
 Try Invitation, Substitute, The sisters and Last wishes at the assize tent and Widows’ walk. Add Midge or Tob for the empty house. For the pit use The levy, Evening edition, Invitation and Substitute. For the royal box use Substitute, The sisters, Last wishes and The levy. Win over all six for two gems.
+
+### Tob
+
+Answer Tob’s whistle at trust 1. Try these in order, breathing in each memory.
+
+- Burnt sugar, soft soap, oats
+- Leather, oats, rain
+- Rain, oats, leather
+- Soft soap, rain, apple
+- Apple, oats, soft soap
+
+Whistle at the wall on Houndfell and return to Tob at trust 4. Keeping Mrs Hat gives a Cavalry remount. Sending her back gives a White switch and doubles scent duration from 24 to 48 hours. Choose three different notes and apply with oil or a loose scent material. The first and last notes give traits, the middle a skill. Only the latest scent applies.
+
+### Cherry
+
+At trust 1, start crossing pears. Each graft keeps the first buds of the root and the remaining buds of the top. Neither parent is consumed. Let Cherry work one day or spend one herb to ripen fruit. Pick for a Knuckle pear, two if the Glass has an outside wall. You can keep eight new varieties. Forget a tree before picking if you need space.
+
+For Wort, cross Knucklebone with Silk purse after bud 2. Cross the result with Knucklebone after 3, then with Silk purse after 4, then Knucklebone after 5. Take house calls to trade a pear for full healing and two herbs at home. Teaching instead gives an Orchard hook and free forcing. Meet all four orders for a Red spur.

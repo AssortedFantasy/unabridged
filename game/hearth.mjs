@@ -4,7 +4,9 @@ import {who,keys,start,names,pos,chart,wants,drapes,result,forecast,slip,swap} f
 import {neighbours,neighbourText,meetings,paired} from './hearth/doors.mjs'
 import {hall,hallInit,hallItems,hallLane,hallMove,hallText} from './hearth/hall.mjs'
 import {nance,nanceInit,nanceItems,nanceText} from './hearth/nance.mjs'
-const sections={h:[hallText,hall],n:[nanceText,nance]}
+import {tob,tobInit,tobItems,tobText,tobLane,tobBonus} from './hearth/tob.mjs'
+import {cherry,cherryInit,cherryItems,cherryGrow,cherryText} from './hearth/cherry.mjs'
+const sections={h:[hallText,hall],n:[nanceText,nance],t:[tobText,tob],c:[cherryText,cherry]}
 const pins=f=>f.max+ +(f.finishH==='learn')
 const title='The Crooked End'
 function day(c){
@@ -21,6 +23,7 @@ function day(c){
   if(goods.length)lines.push('By the door · '+goods.join(', ')+'.')
   if(talk.length)lines.push('Closer to you · '+talk.join(', ')+'.')
   meetings(c,r,lines)
+  cherryGrow(c,lines)
   if(f.inn.length===6&&Object.values(r).every(a=>a.work&&a.easy)){
     c.mark('whole','A good day for everyone at the Crooked End')
     if(f.max<4)lines.push('Six clean plates. A stillness in the ground as if, for a moment, the hill had got what it wanted. Four anchor pins now.')
@@ -50,7 +53,7 @@ function scene(c){
   }
 }
 function actions(c,add){
-  if(c.at==='fell')return hallLane(c,add)
+  if(c.at==='fell'){hallLane(c,add);tobLane(c,add);return}
   if(c.at!=='hearthEnd')return
   const f=c.f
   if(!f.name){
@@ -60,6 +63,9 @@ function actions(c,add){
     })
     return
   }
+  if(f.apple==='clinic'&&c.has('hearthPear'))add('round','Take Cherry on her rounds',{group:'Clinic',cost:{hearthPear:1},hint:'Heal fully and bring back 2 herbs.'},()=>{
+    c.heal(c.maxHp);c.give('herb',2);c.log('The new hand closes round a spoon. The mother opens it again with infinite care. On the way home Cherry shows you where the bitter herbs grow.')
+  })
   const tab=(id,label,hint)=>add(id,label,{hours:0,hint},()=>{f.page=id;f.pick='';f.pair='';c.log(label+'.')})
   if(f.page)add('home','Back to the kitchen',{group:'House',hours:0},()=>{f.page='';c.log('A little chain of wet footprints from the sink to the door.')})
   switch(f.page){
@@ -120,8 +126,8 @@ import {tests} from './hearth/tests.mjs'
 export default {
   id:'hearth',title,guide:{at:'fell',text:'Keep house on a moving hill. Put two beds against the same wall and listen.'},
   places:{hearthEnd:{name:title,links:['fell'],desc:'Fifteen rooms in three straight rows. Across the pasture a woman is pushing at the end of her cottage with a long pole.'}},
-  items:{...hallItems,...nanceItems},
-  init:()=>({...hallInit(),...nanceInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
+  items:{...hallItems,...nanceItems,...tobItems,...cherryItems},bonuses:tobBonus,
+  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
   scene,actions,journal(c){const f=c.f;if(f.name)return f.name+' on Houndfell · '+f.inn.length+' in residence. '+paired(f)+' shared walls. Next shift '+slip(f).text+'.'},
   tests
 }
