@@ -32,6 +32,8 @@ Take an empty pony on tour from the stable. It leaves the live ring until you re
 
 Read the camera book at the stable or a listed stop. Photograph two places on the same glass. Day runs from 06 through 17. The interval counts all elapsed hours between exposures, including rests. You can erase the last exposure at any stop. Develop the glass at the stable. Each fulfilled commission earns eight coin and a piece of equipment.
 
+Any pair of different stops makes a usable print. The plate case holds your six most recent pictures. Pay a coin for Fox’s double frame, choose a print and equip the frame in your offhand. Each stop adds one point of a different trait, shown before developing. Pair day with night for an extra focus. Changing the picture is free and a framed print stays in place even if it leaves the case.
+
 ## Connections
 
 Use black tin or white zinc spar from the [Stone Register](stone.md) in the Ninth Borough for three charges and six thin runners. Statuary bronze gives eight and twelve. [Candle rush wax](fen.md) and [Letter wax](core.md) each line six pours. A lined pour gets twelve metal instead of eleven.

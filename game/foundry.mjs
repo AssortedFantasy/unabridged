@@ -2,6 +2,9 @@
 // letters to the office, :alive opens Neverday, :join records synchrony.
 // foundryRule rewards the three proofs. foundryBeam is Pella's paw print.
 // Optional inputs stoneCassiterite/Calamine/Bronze and fenWax/coreWax.
+// :wire opens travel to firePump. Stoke reads brigadePattern when holding
+// foundryRein. :charter leads to :supper then :lodgers. foundryRide and
+// foundryFrame take variable traits from the stable and the stored print.
 import {setup,casting,floor,tick} from './foundry/cast.mjs'
 import {depot,stable,saddles,dispatch,drive} from './foundry/ring.mjs'
 import {office,wages,next,pay} from './foundry/office.mjs'

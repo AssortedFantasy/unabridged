@@ -81,6 +81,8 @@ Lend a piece from the rack without spending it. Bite 6 raises jet power to three
 
 Copy a pony in [the brass stable](foundry.md) and bring the Punched pony reins here. **Run a copy** to send an iron runner along the programmed route after each move. A second successful call earns the Three-finger governor for the timing shed back in the Ninth Borough.
 
+The pump house is also a camera stop on a [Neverday camera tour](foundry.md). Photograph it for a point of guard in Fox’s double frame. Finish all four signals in the timing shed to open a two-way passage between the shed and the pump house.
+
 ## Spoilers
 
 ### The forged marks

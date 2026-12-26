@@ -129,7 +129,7 @@ export function cityScene(f){
   const i=t.site,h=metrics(f).heat
   if(i>=0){
     const [a,b]=next(i)
-    return head+'\n\n'+siteLine(t,h,i)+'. '+wards[i][2]+'\nNeighbours · '+siteLine(t,h,a)+' / '+siteLine(t,h,b)+'.\n\nHeat 4 or higher burns a building next month. Replacing a building returns one works point.'
+    return head+'\n\n'+siteLine(t,h,i)+'. '+wards[i][2]+'\nNeighbours · '+siteLine(t,h,a)+' / '+siteLine(t,h,b)+'.\n\nThe first unprotected building at heat 4 or higher burns next month. Replacing a building returns one works point.'
   }
   if(t.meet){
     const k=leader(f)

@@ -107,7 +107,8 @@ export function run(f,count){
   }
   return result
 }
-export const show=r=>r.loads+' charges · '+r.lit+' windows · '+r.mail+' letters'+(r.meet?' · joined arrival':'')
+const total=(n,word)=>n+' '+word+(n===1?'':'s')
+export const show=r=>total(r.loads,'charge')+' · '+total(r.lit,'window')+' · '+total(r.mail,'letter')+(r.meet?' · joined arrival':'')
 export function dispatch(c){
   const f=c.f
   if(!f.team.length)return 'First pour the pony line at the casting floor. Assemble a pony in the stable.'

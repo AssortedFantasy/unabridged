@@ -29,10 +29,10 @@ const trials=[
 export const setup=()=>({stock:{S:0,R:0,H:0,P:0,F:0,B:0},line:start,heat:3,feed:3,job:null,trials:[],saved:'',bonus:0,pours:0})
 const metal=f=>11+Number(f.bonus>0)
 const assay=f=>pour(f.line,f.heat,metal(f))
-const work=f=>f.job?'Crew · '+f.job.n+' pours due. Next at hour '+f.job.at+'.':'Crew available.'
+const work=({f,hour})=>f.job?'Crew · '+f.job.n+' pours due. Next in '+(f.job.at-hour)+'h.':'Crew available.'
 export function floor(c){
   const f=c.f,a=assay(f)
-  return 'Charges '+f.feed+' · '+metal(f)+' metal per charge · '+f.heat+' hot casts · '+f.line+'. '+work(f)+'\n\n'+a.trace+' · '+a.metal+' spare metal.\n'+bins(f)+'\n\nW wheel gives shoe hot, float cold. C coil gives spring hot, bell cold. T tine gives hook hot, plate cold. Each cast cools one step. A mould costs 2 metal, just 1 after the same letter. Y forks the next cast into three copies for 1 extra metal. V restores 2 heat.'+
+  return 'Charges '+f.feed+' · '+metal(f)+' metal per charge · '+f.heat+' hot casts · '+f.line+'. '+work(c)+(f.bonus?' Thin runners left · '+f.bonus+'.':'')+'\n\n'+a.trace+' · '+a.metal+' spare metal.\n'+bins(f)+'\n\nW wheel gives shoe hot, float cold. C coil gives spring hot, bell cold. T tine gives hook hot, plate cold. Each cast cools one step. A mould costs 2 metal, just 1 after the same letter. Y forks the next cast into three copies for 1 extra metal. V restores 2 heat.'+
     (!f.pours?'\n\nPour this line once to make a whole pony. Assemble it in the stable.':'')
 }
 function receive(c,a,n){

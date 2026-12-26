@@ -16,6 +16,11 @@ const views={
   court:['chairs','the first king standing in the aisle','a chair waiting for a man who will never arrive'],
   firePump:['smoke','a red leather hose looping across a sill','a smudge of soot where a ladder touched the wall']
 }
+const subjects={spire:'haul',clock:'speed',sky:'luck',high:'warmth',red:'fire',glass:'sight',under:'sail',still:'spirit',court:'speech',firePump:'guard'}
+function qualities({plate:[a,b]}){
+  return {[subjects[a.place]]:1,[subjects[b.place]]:1,...(a.day!==b.day?{focus:1}:{})}
+}
+const printHint=photo=>image(photo)+'. '+Object.keys(qualities(photo)).join(', ')+' +1 each.'
 const requests=[
   ['Nim’s other job','Day at Twelve Towers and night at the Meridian. Either order. No more than six hours apart.','spire','clock',6,
     'Nim used to be the porter who took the late shift. “A whole year I was in that square. I never once saw it in the sun.” She puts the picture where the boiler man will see it.', 'foundryLens'],
@@ -29,6 +34,7 @@ const requests=[
     'Ise hangs the hose across a forge window where the afternoon light can dry it. On the far side of the glass you see Cobb writing something in the soot. His letters run backwards. “HOME AT SIX.”', 'foundryFilm']
 ]
 export const cameraItems={
+  foundryFrame:{name:'Fox’s double frame',slot:'offhand',tags:'glass art tool',desc:'Two landscapes in one piece of glass. Inspect and change the print in the brass stable.'},
   foundryRide:{name:'Camera pony',slot:'mount',tags:'mount',desc:'A walking darkroom on the back of a brass pony. Its fittings give travel abilities. Return it to the brass stable.'},
   foundryLens:{name:'Porter’s smoked glass',slot:'head',tags:'glass lens',traits:{sight:2,focus:1},value:12,desc:'A pair of square spectacles on a silver chain.'},
   foundryWing:{name:'Piano wing',slot:'back',tags:'cloth canvas',traits:{rain:2,speed:2},value:16,desc:'Folds up as neatly as a sheet of music.'},
@@ -36,11 +42,15 @@ export const cameraItems={
   foundryBench:{name:'Travelling throne',slot:'back',tags:'wood furnishing',traits:{speech:2,guard:1},value:15,desc:'A little folding chair with arm rests shaped like feet.'},
   foundryFilm:{name:'Soot negative',slot:'offhand',tags:'glass art',traits:{sight:2,fire:2},value:17,desc:'A sheet of glass carrying the image of a room in black specks.'}
 }
-export const camera=()=>({rider:-1,plate:[],prints:[],albums:0})
+export const camera=()=>({rider:-1,plate:[],prints:[],albums:0,gallery:[],frame:null,viewing:false})
 export function riding(c){
   const f=c.f
-  if(f.rider<0||!c.wears('foundryRide'))return
-  return Object.assign({},...[...f.team[f.rider].gear].map(k=>lenses[k]))
+  if(f.rider<0&&!f.frame)return
+  const effects=f.frame&&c.wears('foundryFrame')?qualities(f.frame):{}
+  if(f.rider>=0&&c.wears('foundryRide'))for(const k of f.team[f.rider].gear){
+    for(const [key,v] of Object.entries(lenses[k]))effects[key]=(effects[key]||0)+v
+  }
+  return effects
 }
 const caption=s=>views[s.place][s.day?1:2]
 const image=f=>f.plate.map(s=>caption(s)+' ('+(s.day?'day':'night')+')').join(' over ')
@@ -61,6 +71,18 @@ export function roadNote(c){
 }
 export function cameraWork(c,add){
   const f=c.f,stable=c.at==='foundryStable',p=f.team[f.pick]
+  if(stable&&f.gallery.length){
+    add('album',f.viewing?'Close the plate case':'Inspect the plate case',{hours:0,group:'Fox’s studio',hint:f.frame?f.frame.title+' · '+printHint(f.frame):'Frame a print to carry its two subjects. Day and night together give an extra focus.'},()=>{
+      f.viewing=!f.viewing;c.log(f.viewing?'The six most recent prints. Fox keeps the glass negatives.':'Fox folds the velvet back over the prints.')
+    })
+    if(f.viewing)for(const [i,photo] of f.gallery.entries()){
+      add('frame'+i,'Frame “'+photo.title+'”',{group:'Fox’s studio',hours:0,cost:c.has('foundryFrame')?{}:{coin:1},hint:printHint(photo)+' Replaces the picture in Fox’s double frame.'},()=>{
+        f.frame={title:photo.title,plate:photo.plate.map(s=>({...s}))}
+        if(!c.has('foundryFrame'))c.give('foundryFrame')
+        c.log('“'+photo.title+'” · '+printHint(photo)+' Equip Fox’s double frame to use it.')
+      })
+    }
+  }
   if(f.rider<0){
     if(stable&&p)add('hitch','Take '+p.name+' on a camera tour',{hours:0,group:'Road work',hint:'Take an empty pony off the ring. Equip Camera pony for fitting bonuses. Photograph two places on one plate. Return here.',disabled:p.load?'Choose an empty pony.':''},()=>{
       f.rider=f.pick;p.out=true;c.give('foundryRide')
@@ -84,12 +106,15 @@ export function cameraWork(c,add){
   if(!stable)return
   if(f.plate.length===2){
     const i=target(c)
-    add('develop','Develop the glass',{group,hint:i<0?'Private print, clears both images.':requests[i][0]+' · 8 coin and '+c.item(requests[i][6]).name+'.'},()=>{
+    const title=i<0?'Study '+(f.albums+1):requests[i][0]
+    add('develop','Develop the glass',{group,input:{label:'Title the print',initial:title,limit:42},hint:(i<0?'Private print.':title+' · 8 coin and '+c.item(requests[i][6]).name+'.')+' '+printHint(f)+(f.gallery.length===6?' Files away “'+f.gallery.at(-1).title+'”.':'')},answer=>{
       c.log('The glass clouds, then clears. You can see '+image(f)+'.')
       if(i>=0){
         f.prints.push(i);c.give('coin',8);c.give(requests[i][6]);c.xp('lore',2);c.log(requests[i][5])
         if(f.prints.length===4)c.mark('camera','Exhibited four double exposures in the Ninth Borough')
       }
+      f.gallery.unshift({title:answer||title,plate:f.plate})
+      if(f.gallery.length>6)f.gallery.pop()
       f.albums++;f.plate=[]
     })
   }

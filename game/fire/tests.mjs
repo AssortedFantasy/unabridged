@@ -52,7 +52,7 @@ export default [
   {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
   {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'the hearing',steps:[hearing,'fire:crossglass'],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
-  {name:'Brass shields after the fire',steps:[alarm,'fire:brigStory','fire:brigmain'],check:c=>c.has('fireGovernor')&&c.f.brigade.verdict==='main'&&c.done('fire:marks')},
+  {name:'Brass shields after the fire',steps:[alarm,'fire:brigStory','fire:brigmain','go:fireLane','go:fireRow','go:red','go:fell','go:sky','go:clock','go:brass','go:foundryHall','go:foundryStable','go:foundryShed','foundry:governor'],check:c=>c.has('fireGovernor')&&c.f.brigade.verdict==='main'&&c.done('fire:marks')&&c.state.flags.foundry.governor},
   {name:'Both banks in lockstep',steps:[alarm,play('brigmain banks brakeeast brakeoff pipeeast bankW pipewest bankN bankS bankE bankE bankW pipenorth bankN bankS pipesouth bankS bankN familywall')],check:c=>c.done('fire:both')&&c.has('firePortrait')&&c.f.reunion==='wall'},
   {name:'A second pair of feet',steps:[brass,stoke,'fire:brigPony','fire:brigCall0',pump('6 5 5 5'),'fire:brigExit'],check:c=>c.f.brigade.call===1&&c.f.brigade.best[0].includes(0)},
   {name:'Protect a working mill',steps:[row,play('@Hearth '+bell+' @Row @Town found site0 buildshop @Pump brigCall3'),pump('west4 5 2 5'),play('brigExit @Town month')],check:c=>c.done('fire:brigade')&&c.f.city.ring[0]==='shop'&&!c.f.brigade.watch},
