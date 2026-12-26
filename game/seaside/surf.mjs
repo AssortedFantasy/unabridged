@@ -1,0 +1,178 @@
+// Each ride prints six strokes on a ribbon. The salt copy in hotel.mjs
+// reads them as a walking route, one letter per step. No timer ashore.
+export const people = {c:'Clary', t:'Tonio'}
+export const strokes = {
+  R:['Right',1,'Walk to the nose'], L:['Left',-1,'Cut back to the tail'],
+  U:['Up',2,'Fly from both hands'], D:['Down',-2,'Dip under the bow'], H:['Hold',0,'Stand very still']
+}
+export const words = s => [...s].map(i=>strokes[i][0]).join(' · ')
+export const reverse = i => ({R:'L',L:'R',U:'D',D:'U',H:'H'})[i]
+export const scoreTitle = ['Little Spoon','Apricot Open','Duel at the Spit','The Wedding','The Oyster Bed']
+const sign = n=>n>0?'+'+n:String(n)
+const tilt = n=>n>0?n+' nose':n<0?-n+' tail':'level'
+const copy = f=>f.mate==='c'?'Clary':'Tonio'
+const seas = [
+  'A low wave with the sun inside it. Your partner cancels every lean. Choose six gestures for your salt copy. No falls here.',
+  'Take 24 points off the twins. Each new gesture earns 2, each level finish 2, each tilt of two 1. Immediately reverse a gesture for 3 more. Hold has no reverse.',
+  'Old Gaby rides with a full chamber pot balanced on her head. Score 23 and finish level at least three times. She says the pot is strictly theatrical.',
+  'Score 25 with all five gestures. The married champions each have the other’s name embroidered on the seat of their drawers. They bow in unison.',
+  'The oyster beds throw up a fresh pattern every time. Try for 30 with no help from your partner. Every clean victory pays 4 coin.'
+]
+const shifts = [[0,0,0,0,0,0],[-1,0,1,-2,2,0],[2,-1,0,2,-2,1],[-2,1,-1,2,0,-1]]
+const notes = [
+  '“Read the water with your knees, pet. You’ll want your eyes for the view.”',
+  '“If you hear me scream it’s all right. I like it.”',
+  '“Gaby’s pot has its own little seat on the coach.”',
+  '“I know them very well. The tall one is my tailor. So is the other.”',
+  '“That noise like a man eating his own moustache. Hear it? The oysters are taking bets.”'
+]
+const bits = {
+  R:[
+    'The nose cuts a long ribbon of white silk. There is so little between your toes and the rushing bed of sand.',
+    'Three small steps. The wave is chasing your heels up the board, delighted at the game.',
+    'You run until you run out of wood. Your partner’s weight at the tail lets you stay there.'
+  ],
+  L:[
+    'You cut across the board in a fine commanding arc. A sheet of water goes up like a fan at a ball.',
+    'All your weight on one heel. The horizon sweeps round to meet you.',
+    'The tail sits down hard on the wave. For half a heartbeat you are facing straight out to sea.'
+  ],
+  U:[
+    'Your feet leave two wet prints in the palms of your partner’s hands. A little higher and you could see home.',
+    'There’s an interval of blue and silence and then the slap of your feet finding wood again.',
+    'You rise to the height of a window. Somewhere in the front row a very small person opens both arms to catch you.'
+  ],
+  D:[
+    'You go over backwards into the clean green water. Fingers close on your ankles. Below you a whole town of fish turns to look.',
+    'The salt fills your ears. The roar is gone and you can hear the little ring of a spoon in a cup down there.',
+    'Head down, you draw a furrow through ten yards of sea with your hair. The wind takes it all apart when you come up.'
+  ],
+  H:[
+    'You hold still. The whole beach moves under your gaze like a picture being unrolled.',
+    'One instant of repose. From here the ships that travel by land look perfectly reasonable.',
+    'You become so thoroughly a piece of the scenery that a tern leans in to roost on you.'
+  ]
+}
+function line(c,k,n) {
+  const f=c.f, p=f.mate==='c'
+  if(c.done('seaside:kiss'+f.mate)&&f.love===f.mate&&n===5)
+    return p?'Clary catches you by the hips. The wind blows her hair across both your mouths at once.':'Tonio looks over at you and smiles the smile you were beginning to think only came out in private.'
+  return bits[k][(n+f.rides)%3]
+}
+function calc(r,k) {
+  const h=r.track.length, before=r.track.at(-1), fresh=!r.track.includes(k)
+  const raw=r.kind?r.tip+r.push[h]+strokes[k][1]:0
+  const tip=r.assist==='c'?0:raw
+  const back=!!before&&k!=='H'&&reverse(before)===k
+  const pts=(fresh?2:0)+(tip===0?2:Math.abs(tip)===2?1:0)+(back?3:0)
+  return {tip,pts,back,fail:Math.abs(tip)>2}
+}
+function win(r) {
+  return [false,r.pts>=24,r.pts>=23&&r.flat>=3,r.pts>=25&&new Set(r.track).size===5,r.pts>=30&&!r.used][r.kind]
+}
+function launch(c,n,hotel) {
+  const f=c.f
+  let push=n===4?Array.from({length:6},()=>c.rand(5)-2):shifts[n].slice()
+  if(f.mate==='t')push=push.map(i=>0-i)
+  f.surf={kind:n,track:'',pts:0,flat:0,tip:0,push,used:false,assist:'',hotel}
+  c.move('seasideWave')
+  c.log(f.mate==='c'?'Clary plants one foot on the board and pulls you up so hard you go clean over her shoulder. “Other side, dear.”': 'Tonio lies on the board until the last possible moment. Then he rises like a man called upon to make an important speech at dinner.')
+  c.log(notes[n])
+}
+function land(c,ok) {
+  const f=c.f, r=f.surf, n=r.kind
+  f.surf=null
+  c.move(r.hotel?'seasideKiss':'seasideSand')
+  if(!ok)return
+  f.rides++
+  f.ribbon=r.track
+  f.rode[f.mate]=true
+  if(!f.book.includes(r.track)&&f.book.length<3)f.book.push(r.track)
+  if(f.rides===1) {
+    c.mark('copy','Taught the sea to dance')
+    c.log('When you come up for air there are four of you. Two are made of bottle-green water, riding your wave again. A ribbon of kelp printed with your last six gestures floats down between you.')
+    c.log('Under the wave the great pink flank of a building can be seen. A cake on a stand goes sailing past one of its windows. “Ah,” says Tonio. “They’ve started without us.” You can swim down to the Hotel Kiss from Sugar Sand.')
+    c.xp('wild',2)
+  }
+  c.log('Your copy knows '+words(r.track)+'.'+(n?' '+r.pts+' points · '+r.flat+' level.':''))
+  if(!n)return
+  if(r.pts>f.best[n])f.best[n]=r.pts
+  if(!win(r)) {
+    c.log(['','The twins beat you. They are identical right down to the tooth that each is missing.','Gaby upends the pot on herself. It was full of rose petals.','The tailors win again. From sheer force of habit one tries to take your inside leg as you pass.','A hundred small hard mouths open and close in polite applause.'][n]+' '+seas[n].split('. ').filter(t=>t.includes('core')||t.includes('points')||t.includes('30')).join('. ')+'.')
+    return
+  }
+  f.won[f.mate]=true
+  if(!f.cups.includes(n)) {
+    f.cups.push(n)
+    c.xp('heart',3)
+    c.give('coin',[0,6,8,12,4][n])
+    c.mark('cup'+n,'Won '+scoreTitle[n]+' with '+copy(f))
+    c.log(['','One twin gives you a blue rosette, the other takes it back. They pin it to your partner so you have to walk down the beach together. You split the purse. Gaby is waiting at the Spit.',
+      'Gaby pours wine from a second, very similar vessel. “I’ll pass,” says your partner with perfect courtesy. The Wedding is yours to enter.',
+      'The tailors produce a sash made from the parts of the costumes that didn’t make the final cut. For a few minutes you have to stand entwined under it while Tonio’s apprentice executes a rapid portrait in burnt cork. You may challenge the Oyster Bed.',
+      'One enormous oyster opens to reveal four coins resting on a bolster of purple velvet. It must have felt them going down.'][n])
+    if(n===3)c.give('seasideSash')
+  } else {
+    if(n===4)c.give('coin',4)
+    c.log('Again the pennant goes to '+copy(f)+' and '+c.name+'.'+(n===4?' The oysters pay up.':' The purse goes to the runners-up this time.'))
+  }
+}
+export function surfScene(c) {
+  const r=c.f.surf
+  if(!r)return 'The board has washed up on the sand.'
+  if(!r.kind)return copy(c.f)+' balances you. '+r.track.length+'/6 · '+(words(r.track)||'Show the sea your steps.')+' Up, Down, Left and Right move your copy in the hotel. Hold keeps it still.'
+  return seas[r.kind]+'\n\nBeat '+(r.track.length+1)+'/6 with '+copy(c.f)+' · tilt '+tilt(r.tip)+' · '+r.pts+' points · '+r.flat+' level. '+(words(r.track)||'')+
+    '\n\nWave pushes now and next · '+r.push.slice(r.track.length).map(sign).join(' / ')+'. Add your lean. Below −2 or above +2 spills both riders. '+(r.assist?'Clary will level the board this beat.':'')
+}
+export function surfActions(c,add) {
+  const f=c.f,r=f.surf
+  if(!r) {
+    add('wash','Swim to Sugar Sand',{},()=>{c.move('seasideSand');c.log('Warm as soup in the shallows.')})
+    return
+  }
+  for(const [k,[name,d,motion]] of Object.entries(strokes)) {
+    const t=calc(r,k)
+    const hint=r.kind?'Lean '+sign(d)+' → '+tilt(t.tip)+(t.fail?' · fall, lose this ride':' · +'+t.pts+' points'+(t.back?' with reversal':'')):name+' in the hotel'
+    add('step'+k,name+' · '+motion,{hours:0,hint},()=>{
+      if(t.fail) {
+        c.log('The board turns edge on. So does the world. You surface in a party of bathers who have been trying to remember the name of a particular cheese. “Fennel jack,” says '+copy(f)+', taking a long breath. Your previous ribbon is safe.')
+        land(c,false)
+        return
+      }
+      c.log(line(c,k,r.track.length))
+      r.track+=k
+      r.pts+=t.pts
+      r.tip=t.tip
+      if(!t.tip)r.flat++
+      r.assist=''
+      if(r.track.length===6)land(c,true)
+    })
+  }
+  if(!r.kind)add('coast','Hold through the rest',{hours:0,hint:'Complete the ribbon with Holds.'},()=>{
+    r.track=r.track.padEnd(6,'H')
+    c.log('You let the wave bring you in.')
+    land(c,true)
+  })
+  if(r.kind&&!r.used) {
+    if(f.mate==='c')add('brace','Call for Clary’s catch',{group:'Partner',hours:0,hint:'Once per ride. Your next gesture finishes level. Forfeit oyster prize.'},()=>{
+      r.assist='c';r.used=true
+      c.log('Clary braces her knees against the gunwale. “Give me everything you’ve got.”')
+    })
+    else add('mirror','Turn the board with Tonio',{group:'Partner',hours:0,hint:'Once per ride. Reverse the sign of every remaining wave push. Forfeit oyster prize.'},()=>{
+      r.push=r.push.map((v,i)=>i<r.track.length?v:0-v);r.used=true
+      c.log('You sail backwards for a few feet. Tonio is grinning. All the remaining pushes have changed sides.')
+    })
+  }
+  add('bail','Jump clear',{group:'Partner',hours:0,hint:'Drop this ride. Keep your last ribbon.'},()=>{
+    c.log('Two heads bob up in the suds.');land(c,false)
+  })
+}
+export function boards(c,add,hotel=false) {
+  const f=c.f
+  if(!f.mate)return
+  for(const n of [0,1,2,3,4]){
+    if(hotel&&n||n>1&&!f.cups.includes(n-1))continue
+    add('ride'+n,hotel?'Make a ribbon in the bath':'Ride '+scoreTitle[n],{group:'Tandem with '+copy(f),hint:seas[n]+(f.best[n]?' Best '+f.best[n]+'.':'')},()=>launch(c,n,hotel))
+  }
+}
+
