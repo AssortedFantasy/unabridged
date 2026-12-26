@@ -30,10 +30,17 @@ function seats(c,h,bill) {
   for(const [name,yes] of fixed) pop.push([name,yes])
   if(h.deputies) pop.push(['Children of the rope walk',bill!=='road'])
   for(const k of h.staff) pop.push([staff[k][0],staffed(h,k)])
+  const members=[]
   for(const p of residents(h)) {
     const l=h.plan[leaseAt(h,p)].lease
     const yes=bill==='ceiling'||bill==='clinic'&&l.hurt||f.opinion[p]>=2||l.rate<=2&&!l.anger
     pop.push([first(p),!!yes])
+    if(h.tenure==='trust'&&l.shares)members.push([first(p),!!yes])
+  }
+  // The co-op speaks only on a tie. Its members can themselves be split.
+  if(members.length&&pop.filter(([,yes])=>yes).length*2===pop.length) {
+    const balance=members.filter(([,yes])=>yes).length*2-members.length
+    if(balance)pop.push(['Casting vote of the trust ('+members.map(([name])=>name).join(', ')+')',balance>0])
   }
   return pop
 }
@@ -57,7 +64,8 @@ export function wardScene(c) {
   }
   return 'Ward table · reputation '+f.rep+' · discontent '+h.strife+'/9 · '+h.notices.length+' hearings\n'+
     (h.projects.map(k=>motions[k][0]).join(' · ')||'No local improvements yet.')+
-    '\nPaid workers vote with you. Tenants favour good terms. A good reputation, heart and speech help with the three standing votes. Hear one motion each rent week.'
+    '\nPaid workers vote with you. Tenants favour good terms. A good reputation, heart and speech help with the three standing votes. Hear one motion each rent week.'+
+    (h.tenure==='trust'?' On a tie the majority of tenants with shares cast one more vote.':'')
 }
 export function ward(c,add) {
   const f=c.f,h=current(c)

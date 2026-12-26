@@ -12,6 +12,7 @@ import {available,invite,offer,missing,recipient,gift,pack} from './feast/parcel
 import {flavour,basket} from './feast/basket.mjs'
 import {stage,rangePlace,rangeItems,rangeScene,rangeActions} from './feast/range.mjs'
 import {wheelTests} from './feast/wheeltests.mjs'
+import {letters,letterScene,sign} from './feast/favours.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
   [stage]:rangePlace,
@@ -230,22 +231,24 @@ function serve(c,p,parcel=false) {
       c.log('Eight people sit down at six tables. They have brought you a silver trivet and the entire contents of a very large hat. The children outside are drawing stars on the shutters.')
     }
   } else c.log(n<2?'One point off. A perfect meal will earn another story.':'One point off. “Have you changed the recipe?”')
-  if (freeBed(f)>=0&&!show) {
+  if (!show && (freeBed(f)>=0 || f.beds.some(b=>b?.dirty))) {
     f.linger=i
     c.log(g[0]+' would like to stay the night. Offer a bed at the front desk or send them on their way.')
-  }
+  } else if (!show) c.log('No vacancies. '+g[0]+' takes the road while there’s still light in the windows.')
 }
 
 function lodging(c,add) {
   const f=c.f, group='Rooms'
+  const rate=i=>(f.calls[i]>=2?10:5)+(freeBed(f)>=0&&freeBed(f)<f.sheeted?3:0)+(f.members?.includes(i)?4:0)
+  function lodge(i) {
+    const j=freeBed(f),g=guests[i]
+    f.beds[j]={i,until:c.hour+12,extra:false,pay:rate(i)}
+    f.linger=-1
+    c.log(g[0]+' signs for '+rooms[j]+'. “If you can spare a little '+g[3]+', I’d be grateful.”')
+  }
   if (f.linger>=0) {
-    const i=f.linger,g=guests[i],pay=(f.calls[i]>=2?10:5)+3*Number(freeBed(f)<f.sheeted)
-    add('bed','Lodge '+g[0],{group,hours:0,disabled:freeBed(f)<0?'Clean a room first.':'',hint:'12 hours · '+pay+' coin. Bring 1 '+g[3]+' before checkout for a tip and supplies.'},()=>{
-      const j=freeBed(f)
-      f.beds[j]={i,until:c.hour+12,extra:false,pay}
-      f.linger=-1
-      c.log(g[0]+' signs for '+rooms[j]+'. “If you can spare a little '+g[3]+', I’d be grateful.”')
-    })
+    const i=f.linger,g=guests[i]
+    add('bed','Lodge '+g[0],{group,hours:0,disabled:freeBed(f)<0?'Clean a room first.':'',hint:'12 hours · '+rate(i)+' coin. Bring 1 '+g[3]+' before checkout for a tip and supplies.'},()=>lodge(i))
     add('goodbye','See '+g[0]+' off',{group,hours:0},()=>{
       f.linger=-1
       c.log('A hand goes up in farewell where the road turns.')
@@ -260,11 +263,7 @@ function lodging(c,add) {
       })
     } else if (!b.extra) {
       const g=guests[b.i]
-      add('favor'+j,'Supply '+g[0]+' with '+g[3],{group,hours:0,cost:{[g[3]]:1},hint:'At checkout, +7 coin and 2 × '+label(g[4])+'.'},()=>{
-        b.extra=true
-        c.xp('heart')
-        c.log(g[0]+' slides a hand out from behind the door. “A kindness to a stranger. I shall remember.”')
-      })
+      add('favor'+j,'Supply '+g[0]+' with '+g[3],{group,hours:0,cost:{[g[3]]:1},hint:'At checkout, +7 coin and 2 × '+label(g[4])+'.'+(f.letter?.length?'':' Start a letter of credit.')},()=>sign(c,b,guests))
     }
   })
   const n=f.beds.length
@@ -274,8 +273,10 @@ function lodging(c,add) {
     c.xp('craft',2)
     c.log('You carry a mattress up the narrow stairs, stand it on end, and discover a second, much wider staircase.')
   })
-  if (!f.laundry && f.stays) add('laundry','Hire the washer twins',{group,cost:{coin:22},hint:'Rooms reopen automatically. The twins keep 1 coin from each stay.'},()=>{
+  letters(c,add,guests,lodge)
+  if (!f.laundry && f.stays) add('laundry','Hire the washer twins',{group,cost:{coin:22},hint:'Reopen dirty rooms now and after every stay. The twins keep 1 coin per checkout.'},()=>{
     f.laundry=true
+    f.beds=f.beds.map(b=>b?.dirty?null:b)
     c.log('Pell irons the left half of the sheets and Nell the right. Their mother taught them this way to put an end to the arguments.')
   })
 }
@@ -660,6 +661,7 @@ function scene(c) {
     f.renown+' renown · '+f.meals+' meals · '+regulars(f)+'/8 regulars · '+f.stays+' stays.',
     request(f)|| (f.linger>=0?guestName(f.linger)+' is waiting by the stairs.':'Two perfect meals for a guest make them a regular.'),
     f.beds.map((b,i)=>rooms[i]+' · '+(!b?'free':b.dirty?'needs cleaning':guestName(b.i)+', '+(b.until-c.hour)+' h left'+(b.extra?', supplied':''))).join('. '),
+    letterScene(f,guests),
     ready,
   ].filter(Boolean).join('\n')
   if (c.at===stove) return [
@@ -688,6 +690,7 @@ function journal(c) {
     f.spoken&&!f.end&&f.table.length<3?need(f,c):'',
     f.jars.map(j=>label(j.id)+' crock · '+(j.due>c.hour?'ready in '+(j.due-c.hour)+' h':'ready')).join(', '),
     ...f.beds.filter(b=>b?.until&&!b.extra).map(b=>guestName(b.i)+' wants '+guests[b.i][3]+' within '+(b.until-c.hour)+' h.'),
+    letterScene(f,guests),
   ].filter(Boolean)
   if (clues.length) return 'White Apron, Red Cantons. '+clues.join(' ')
   if (!f.end) return (f.meals?'Investigate the three numbered casks at the White Apron in the Red Cantons. ':'Serve a guest in the Red Cantons, then investigate the three numbered casks. ')+f.solved+'/3 restored.'
@@ -720,6 +723,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
+  letter:[],members:[],sentByHand:false,
   play:null,bills:[],cards:[],compose:false,premiere:null,showTitle:'',bakeDay:0,
   parcel:null,sent:guests.map(()=>-1),replies:guests.map(()=>false),
   special:null,named:false,big:false,cups:0,band:0,
@@ -741,7 +745,18 @@ const restore=hint=>['feast:taste','feast:marks',...(hint?['feast:scrape']:[]),k
 const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through','feast:course']
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
+const houseCall=(i,n=0)=>['feast:seat'+i,k,'feast:ask','feast:prepare','feast:cook'+recipe(guests[i][1][n]).method,'feast:serve',up]
+const royalLetter=[start,houseCall(7),'feast:bed','feast:favor0','rest','rest']
 const tests=[
+  {name:'Eight wrists and a key',steps:[royalLetter,'feast:ledger','feast:laundry',
+    [0,1,2,3,4,6,5,7].map(i=>[houseCall(i,i===7?1:0),'feast:bed','feast:pledge'+i,'rest','rest']),'feast:reserve1'],
+    check:c=>c.done('feast:eight')&&c.f.members.length===8&&!c.f.letter.length&&c.f.beds[0].i===1&&c.f.beds[0].pay===9},
+  {name:'A queen waits for fresh linen',steps:[royalLetter,houseCall(7,1),'feast:laundry','feast:bed','rest','rest',
+    [4,6].map(i=>[houseCall(i),'feast:bed','feast:pledge'+i,'rest','rest']),
+    k,cook('pot','herb','herb'),'feast:pack',up,'feast:reserve7','feast:pledge7','rest','rest','feast:seat7'],
+    check:c=>c.done('feast:round')&&!c.done('feast:eight')&&!c.has('feastLunch')&&c.f.stays===5&&c.f.members.length===3},
+  {name:'A letter folded round a parcel',steps:[royalLetter,'feast:turn0',houseCall(4),'feast:bed','feast:pledge4','feast:settle'],
+    check:c=>!c.f.letter.length&&c.has('herb',4)&&c.f.beds[0].extra},
   ...wheelTests,
   {name:'A whole perch for Orris',steps:['go:green','go:market','go:quay','go:angChair','angle:begin','angle:pagecast','angle:hookcork',
     'angle:wind','angle:true','angle:ice','go:quay','go:market','go:green','go:vine',up,'feast:sign','feast:seat1',k,

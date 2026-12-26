@@ -1,6 +1,6 @@
 import {checkTerms} from './market.mjs'
 import {age,season,join,stocks,describe,custom,practice,schools,motto,law,enough,pay,grant} from './camp.mjs'
-import {forecast,moveHerd,name,crossing} from './land.mjs'
+import {forecast,moveHerd,name,crossing,garden} from './land.mjs'
 import {changeHorses} from './horse.mjs'
 
 // Each verse has a setting and possible public memories. A choice is the
@@ -60,7 +60,7 @@ const verses=[
     f=>'The first threshing houses have gone up on the line where your grandparents once tied their horses. '+(f.flags.treaty?'The salt cutters are among the new farmers.':f.flags.war?'A guard on a tower raises a little flag when you pass.':'The new fields run all the way to the ford.')+' When the threshers beat out the grain, a long white dust floats over the pasture and the ewes begin to cough.',
     ['Start a common granary',0,'We put up the public bins','The key passes between farmer and rider every new moon. The old men meet at the door to make sure the other side is not cheating. By winter they are sharing one stool.','fair',{felt:2}, {},'Safe crossings earn 3 coins.'],
     ['Charge the farmers for grazing',1,'There was a price on grass','Your chalk marks hold for nearly a year. The first person to pay for trespass is a child following a hoop. You hang the little brass penny over the door.','fees',{}, {milk:4,hay:4}],
-    ['Flood the northern fields',2,'The old meadow came back','Once the river is in, the grain falls flat. In the empty spaces next spring a yellow clover comes up. On the first hot day the whole plain smells of honey. The thresher’s children leave for the city.','meadow']
+    ['Flood the northern fields',2,'The old meadow came back','Once the river is in, the grain falls flat. In the empty spaces next spring a yellow clover comes up. On the first hot day the whole plain smells of honey. The thresher’s children leave for the city.','meadow',{}, {},'Plant clover across the north. Each new meadow gives 3 grass before grazing.']
   ],[
     'The white road',
     f=>(f.flags.paper?'On the back of the old stolen paper ':'Under the long cloth at Cloth City ')+'you find a road drawn from your camp to an empty room. Someone has written the names of all your children in the room, in an exceptionally careful hand. The youngest has drawn a horse beside hers.',
@@ -126,14 +126,16 @@ export function verseText(f){
   const [name,text]=verses[f.turn]
   return name+'\n\n'+(typeof text==='function'?text(f):text)+'\n\n'+stocks(f)+'\n'+forecast(f)
 }
+// A flood can change this very crossing, including its risk preview.
+function flood(f){
+  for(let i=0;i<4;i++)if(!f.planted.includes(i)){ f.planted.push(i); f.fields[i]+=3 }
+}
 function remember(c,flag,line,k){
   const f=c.f
   f.memories.push({who:f.rider,line,where:name(f.at),k})
   f.flags[flag]=true; custom(f,k)
   if(flag==='seam'||flag==='soot'||flag==='below')f.flags.map=true
-  if(flag==='meadow'){
-    for(let i=0;i<4;i++)if(!f.planted.includes(i)){ f.planted.push(i); f.fields[i]+=3 }
-  }
+  if(flag==='meadow'){ flood(f); garden(c) }
   if(flag==='measure')c.give('herb',4)
   if(flag==='kitchen')c.give('bread',4)
   if(flag==='gifts')f.friend[0]+=2
@@ -176,6 +178,10 @@ export function verse(c,add){
   }
   for(const [i,[label,k,line,text,flag,price={},gifts={},bonus='']] of verses[f.turn].slice(2).entries()){
     const projected={...f}; pay(projected,price); grant(projected,gifts)
+    if(flag==='meadow'){
+      projected.planted=[...f.planted]; projected.fields=[...f.fields]
+      flood(projected)
+    }
     const risk=crossing(projected).lost
     add('answer'+i,label,{group:'Remember and cross',hours:8,disabled:enough(f,price),
       hint:join([schools[k],describe(price)?'Spend '+describe(price):'',describe(gifts)?'Gain '+describe(gifts):'',bonus,risk?'Lose '+risk+' head at crossing':'Safe crossing'])},()=>{

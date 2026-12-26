@@ -16,6 +16,8 @@ After four weeks away, a spouse who never heard from you can lose trust, even if
 
 **Read the family book** for recent changes. It keeps 40 family events, 25 everyday entries and 24 graves. Visit the stones to claim a legacy or arrange a funeral. Near the end of a life, relief at home buys a little more time. Death is permanent. If you want to hear Ada Soot’s story in person, open **the clerk’s box** early.
 
+At trust 3 a friend leaves you a trade gift. At 5 you also get half their savings, rounded down. You can spend the whole bequest to pass tools to their heir, a child or a grandchild under 70. The recipient gains 3 trust and supplies one extra cooperative shift in that trade each week they work, even if their own trade changes. A person can keep one set of tools. At their grave you can pass the same tools on again if they leave you a bequest.
+
 ### Your own entry
 
 You can work here without making a public entry. **Make your own entry** lets you stand under your name, seal the page or use a different history. An open record can bring both allies and objections. A different history can clash with a public story at the Firkin or attract questions after five further deeds. Return to the entry to explain yourself. Sealing keeps your reputation out of votes.
@@ -96,6 +98,7 @@ Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) an
 * Walk from Windlass to Gate, Inn, Windlass, Pump, Inn, Stable, Pump. Leave the job for a carrier or buy the round for a hawker.
 * With Gentle, sew a token and find a witness. A real signer earns a higher funeral fee. Dancing reduces the lane’s grief by three days.
 * Mail a copy of an heir’s letter home and finish placing them to back shared titles in Malkin. Melt the key for a new trade and a copper bird sent home instead.
+* An heir who refused the house and mailed a copy home can ask the new keeper for a starred work reference. It offers the keeper’s trade without introducing anyone in the lane.
 
 ### Commission routes
 

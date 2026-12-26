@@ -26,7 +26,7 @@ function rota(f){
   return list
 }
 const rotaNow=f=>rota(f).find(([id])=>id===(f.rota||'self'))
-const title=f=>'Leaf '+(f.leaf+1)+'/9 · '+f.left+' Sundays · Savings '+f.jar+' · Kinship '+f.pair+'/8 · Drawings '+f.b
+const title=f=>'Leaf '+(f.leaf+1)+'/9 · '+f.left+' Sunday'+(f.left===1?'':'s')+' · Savings '+f.jar+' · Kinship '+f.pair+'/8 · Drawings '+f.b
 export const family=f=>child(f,'n')+'\n'+child(f,'p')
 export function album(f){
   const l=lines(f.quilt)
@@ -134,7 +134,7 @@ export function growing(c,add){
   }else if(id==='quilt')quilt(c,add)
   else if(id==='house')house(c,add)
   else if(id==='trip')trips(c,add)
-  else if(id==='rota')for(const [k,label,e] of rota(f))add('give'+k,label,{hours:0,hint:k==='self'?(f.leaf===8?'An afternoon off.':'4 Sundays instead of 3 next leaf.'):forecast(f,e)+'. 3 Sundays next leaf.'},()=>{f.rota=k;f.page='';c.log('You pencil it in. You can change the rota until the last stitch.')})
+  else if(id==='rota')for(const [k,label,e] of rota(f))add('give'+k,label,{hours:0,hint:k==='self'?(f.leaf===8?'An afternoon off.':'4 Sundays instead of 3 next leaf.'):forecast(f,e)+(f.leaf===8?'.':'. 3 Sundays next leaf.')},()=>{f.rota=k;f.page='';c.log('You pencil it in. You can change the rota until the last stitch.')})
   else if(!id){
     if(f.left){
       for(const k of folk)if(picked(f,k)<0)menu(c,add,k,name(f,k)+' · '+agenda[k][f.leaf],'One Sunday. '+forecast(f,visit(f,k))+' before choices.','Sundays')

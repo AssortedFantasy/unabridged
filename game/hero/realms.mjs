@@ -15,10 +15,10 @@ const posted={
 }
 export const rewards=(c,id)=>posted[id][2]+' Greater feat — '+posted[id][3]
 const allies={
-  winter:['winter:unbroken','wyrm:accord','crag:home','pack:kin'],
+  winter:['winter:unbroken','wyrm:accord','crag:home','pack:kin','glacier:one'],
   sea:['sail:hatch','song:coast','tide:admiral','reef:truce'],
-  spire:['kite:anchor','void:flight','mask:mile','tower:stars'],
-  thorn:['guild:family','colony:herd','core:home','hunt:cradle'],
+  spire:['kite:anchor','void:flight','mask:mile','tower:stars','plateau:charter'],
+  thorn:['guild:family','colony:herd','core:home','hunt:cradle','forest:circuit'],
 }
 export const secret=(c,id)=>c.past==='chart'||chosen(c,'aerial')||deed(c,...allies[id])
 export const weatherAt=(c,id)=>weather(c,posted[id][0])
@@ -53,7 +53,8 @@ export function arrival(c,id){
   const f=c.f
   f.area=id;f.panel='landing';f.breach=false
   const mark=allies[id].find(k=>c.done(k))
-  const acclaim=mark?'A cry goes up among the king’s riders. “'+title(c)+'! We heard of you even here.” They bear a standard worked in gold with the image of your deed. '+c.state.marks[mark].title+'.':
+  const acclaim=f.nameless?'At a word from the outriders every seventh lance goes up. A man with a tally stick on the enemy parapet breaks it across his knee.':
+    mark?'A cry goes up among the king’s riders. “'+title(c)+'! We heard of you even here.” They bear a standard worked in gold with the image of your deed. '+c.state.marks[mark].title+'.':
     c.fame>=25?'Even the wounded get to their feet. All across '+names[id]+' your standard is known. The enemy sounds the alarm.':
     'The enemy does not know your colours. You have a few precious moments before they learn your name.'
   c.log(missions[id][2]+'\n\n'+acclaim+' '+(contexts[id][c.past]||''))

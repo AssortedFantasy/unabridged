@@ -11,12 +11,19 @@ const theatre=['go:green','go:vine','go:feastHouse','feast:sign','feast:seat0','
 const plate=(m,a,b)=>['go:feastHearth','feast:add'+a,'feast:add'+b,'feast:cook'+m,'go:feastRange','feast:copy']
 const script=['feast:compose',plate('ice','feastFig','feastGrape'),plate('pot','fish','herb'),plate('fire','bread','feastCurd'),{id:'feast:title',answer:'Young Comets'},'feast:premiere',...[...'01121220210'].map(x=>'feast:beat'+x),'feast:curtain']
 const toCity=['go:feastHearth','go:feastHouse','go:vine','go:free','go:spire','go:supperKitchen']
+const boarder=(i,method)=>['feast:seat'+i,'go:feastHearth','feast:ask','feast:prepare','feast:cook'+method,'feast:serve','go:feastHouse','feast:bed']
 export const tests=[
  {name:'Second supper',steps:[arrive,link('01','toast'),run('host again begin dishtoast pass0 news01 end')],check:c=>c.has('oil')&&c.f.news.includes('01')},
  {name:'Two breakfasts at once',steps:[room,link('67','soup'),link('13','rice'),link('07','soup'),link('27','fruit'),link('46','rice'),twice(0,'0145','7362'),twice(1,'0143','5762'),twice(2,'5413','2760'),twice(3,'5462','1073')],check:c=>c.has('supperBell')&&c.f.shifts.length===4},
  {name:'Land yacht',steps:[arrive,link('07','soup'),run('walks day07'),'go:spire','go:free','go:quay','go:coast','go:rim',run('join snack load1 load2 load4 roll freight'),'wear:supperCart','supper:ride'],check:c=>c.at==='spire'&&c.done('supper:day07')},
  {name:'Travelling moon',steps:[arrive,link('16','rice'),run('walks day16'),'go:spire','go:free','go:vine','go:green','go:woods','go:fell','go:sky',run('join snack cord1 cord2 cord3 cord4 act cord0 cord3 cord4 act cord2 cord3 act house')],check:c=>c.has('supperMoon')},
  {name:'Royal supper',steps:[arrive,link('24','fruit'),run('walks day24'),'go:spire','go:free','go:court',run('join snack ask0 ask2 ask3 private shared')],check:c=>c.f.trips[24]==='proof'},
+ {name:'A late witness',steps:[arrive,link('24','fruit'),run('walks day24'),'go:spire','go:free','go:court',run('join snack ask0 ask3 private elsewhere join ask2 shared')],check:c=>c.f.trips[24]==='proof'&&!c.done('supper:carver')},
+ {name:'The carver on the mail road',steps:[arrive,link('24','fruit'),run('walks day24'),'go:spire','go:free','go:court',run('join snack call cancelOrder'),
+   'go:free','go:vine','go:feastHouse','feast:sign',boarder(7,'fire'),'feast:favor0','rest','rest','feast:laundry',
+   boarder(4,'pot'),'feast:pledge4','rest','rest',boarder(1,'pot'),'feast:pledge1','rest','rest',
+   'go:feastHearth','feast:addfeastFig','feast:addfeastGrape','feast:cookice','feast:pack','go:feastHouse',boarder(7,'pot'),'feast:pledge7'],
+   check:c=>c.done('supper:carver')&&c.done('feast:round')&&!c.has('feastLunch')},
  {name:'Hot springs',steps:[arrive,link('35','fruit'),run('walks day35'),'go:spire','go:free','go:vine','go:green','go:woods','go:fell','go:red',run('join snack look ring soak question shell bowl cream')],check:c=>c.has('supperSalve',3)},
  {name:'Stage the original on tour',steps:[theatre,script,toCity,'supper:open',gala('rise','0164','006'),gala('tour','0124','001'),['go:spire','go:free','go:vine','go:feastHouse','go:feastHearth','go:feastRange'],'feast:tourFee','feast:play1','feast:chorus'],check:c=>c.done('supper:tour')&&c.done('supper:rise')&&!c.has('supperBill')&&c.has('feastCurd',2)},
  {name:'Launching party',steps:[arrive,link('01','toast'),gala('launch','0127','000'),'wear:supperBoat',run('window job0')],check:c=>c.f.plan.boat},

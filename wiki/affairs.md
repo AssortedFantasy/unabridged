@@ -54,7 +54,11 @@ Once you’ve chosen how to live here, read the next invitation at that person's
 - Meet Liv in the Glass Marches via the Red Cantons and Yearwood. A second sitter or remembering the little hammer helps you open a public studio.
 - Meet Pip at Twelve Towers above Lorn. A right of reply can become a house column. Bring ink, another boarder, a memory of putting runners on the board or a staged memoir.
 
-Return to Cuplight for the conversation. Each settlement offers different work every three days. Choosing to end an existing romance is permanent and lets you court others again.
+Return to Cuplight for the conversation. If you came late, you can make one more promise after explaining yourself. Finish a job at the same meeting place within **12 hours**, including travel out. It takes 6 hours, or 3 if you carry Caz’s long spoon, A marble thumb or Ring from Milk’s leg for the corresponding job. The journal shows when you must start. You can take your time getting home.
+
+Keeping that promise restores the option to send Caz away for the winter, exhibit in Liv’s name or write the next account with Pip. You can call it off or hear how it went at Cuplight even if you never made it out there.
+
+Each settlement offers different work every three days. Choosing to end an existing romance is permanent and lets you court others again.
 
 ### Dot’s day off
 

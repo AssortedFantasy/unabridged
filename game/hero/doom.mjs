@@ -165,7 +165,7 @@ export function lastChoice(c,add){
       if(!act)continue
       option(add,id,act[0],act[1]+' Uses the only act of glory.',()=>invoke(c,act,respond),group)
     }
-    if(c.fame>=15)option(add,'renown','Call the banners of your victories','One act of glory. Gain 1 thunderbolt per 10 deeds (up to 5), and restore 12 host.',()=>{
+    if(!f.nameless&&c.fame>=15)option(add,'renown','Call the banners of your victories','One act of glory. Gain 1 thunderbolt per 10 deeds (up to 5), and restore 12 host.',()=>{
       const n=Math.min(5,Math.floor(c.fame/10))
       f.glory=true;f.stock.bolt+=n;f.host=Math.min(full(c),f.host+12);f.panel='battle'
       c.log('From every world that knows the name of '+title(c)+' comes an answer. '+n+' spears of thunder fall at your feet.')

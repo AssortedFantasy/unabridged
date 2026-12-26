@@ -123,6 +123,8 @@ For a tenancy without a purchase fee, take stewardship. The rent ceiling is thre
 
 A happy tenant with four weeks in place and no arrears can give you a four-notch loaf. It extends a routine by two days. After six weeks a tenant with at least four goodwill earns a share. At the ward table you can then transfer a freehold to the tenants forever. This cancels arrears and ends your right to evict or sell.
 
+In a trust, a tied vote on street works goes to the resident shareholders. They cast one extra vote according to their own majority. If they split evenly too, the motion fails. Look for **shareholder** when visiting tenants. Keeping them on good terms can win a motion even when two of the standing votes are against it.
+
 ### Osa’s pupils
 
 Give Osa Kern a lease and help her start a school in the yard. She saves a lesson each week she can work. Under **Use the building**, you can spend two lessons on a class without a schoolroom. A wet day calls for a parlour or schoolroom, or you can wait for dry weather.

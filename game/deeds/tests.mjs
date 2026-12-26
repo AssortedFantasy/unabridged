@@ -15,6 +15,9 @@ const packing=text=>run(text.split(' ').map(([id,n,l])=>'load'+id+' '+'turn '.re
 const firstLift=[run('lift job0'),packing('010 101 200 302'),run('go:woods drop go:fell drop go:woods go:green office lift giftpin')]
 const secondLift=[run('job1'),packing('000 100 212 313 402'),run('go:market go:quay drop go:coast drop go:quay go:market go:green office lift giftboat')]
 export const tests=[
+  {name:'Eda breaks a deadlock in her own trust',steps:[begin,
+    run('trust bank put5 back roster talk0 exchange tea home week close back roster talk0 tea home week close back roster talk0 tea home week close close close close back ward billdrain ballot')],
+    check:c=>c.f.houses.green.projects.includes('drain')&&c.f.mail.some(s=>s.includes('casting vote'))},
   {name:'Three floods in a bedroom',steps:[run('go:green office'),firstLift,run('out go:market go:quay flood'),
     run('launch0 board0 row1 board1 row2 landParty0 row1 row4 landParty1 row5 board2 row8 row7 landParty2 board3 row4 row1 row0 landParty3 haulIn'),
     run('launch1 board1 row3 board0 row6 landParty0 row7 row8 landParty1 board3 row7 row6 board2 row7 row4 row1 landParty3 row2 landParty2 row5 board4 row2 row1 row0 landParty4 haulIn'),

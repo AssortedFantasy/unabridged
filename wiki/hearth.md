@@ -17,7 +17,7 @@ Invite the other four residents through **Household**. A name on the plan reserv
 
 Under **Arrange the rooms**, pick two rooms to swap for one hour. You can preview the results in the second room’s hint. The shift happens **after** the day. Rooms slide one space and wrap around. **Anchor rooms** previews this and lets you pin two rooms for free. The others skip over pinned rooms. Swapping moves the pin with the room.
 
-Give two residents adjoining bedrooms for a day. Under **Neighbours**, choose whether they share workplaces or help each other sleep when adjoining. You can change this later. Watch for more scenes when they actually need each other.
+Give two residents adjoining bedrooms for a day. Under **Neighbours**, choose whether they share workplaces or help each other sleep. For the rest of their story, spend another day with either bed next to the other’s workplace for Trade, or with their beds together for Care. You can read it again there or switch arrangements and try the other story.
 
 With three people in residence, open **Guests**. At trust 3, a resident can bring a visitor. Put your room beside the requested bedroom or workshop for a day. Choose a plan under Guests, then arrange the next two visits the same way. You can take as long as you like. Choose one house rule learned from past visits to change daily life. Invite someone again to learn their other rule.
 

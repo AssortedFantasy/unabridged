@@ -145,14 +145,16 @@ function weave(c,add,i,h,p,q) {
       q.history=[]
       c.log('You pin the ribbon in place. By the time the kettle has come to the boil and the cups are washed, everyone is ready to take hold again.')
     })
-    if (!q.assist) add('hands','Ask for a second pair of hands',{group:'Collaboration',hours:0,hint:'Adds “'+turns[hand(p)][0]+'” and one move.'},()=>{
+    if (!q.assist) add('hands','Ask for a second pair of hands',{group:'Collaboration',hours:0,hint:toolsFor(q).includes(hand(p))?'Adds one move. The frame already supplies this turn.':'Adds “'+turns[hand(p)][0]+'” and one move.'},()=>{
       q.assist=hand(p)
       q.extra++
       q.hint=''
       c.log(p.partner)
     })
-    if (!q.borrowed && (c.f.study>=3||c.done('core:home')||c.done('core:post'))) {
-      add('lease','Borrow the oak frame',{group:'Collaboration',hours:0,hint:'Gain a middle swap and a reverse turn for this ribbon. The hand of a forest worker.'},()=>{
+    const frame=!q.borrowed && (c.f.study>=3||c.done('core:home')||c.done('core:post'))
+    if (frame) {
+      const gains=toolsFor({...q,borrowed:true}).filter(m=>!toolsFor(q).includes(m))
+      add('lease','Borrow the oak frame',{group:'Collaboration',hours:0,hint:'Adds '+gains.map(m=>'“'+turns[m][0]+'”').join(' and ')+' for this ribbon.'},()=>{
         q.borrowed=true
         q.hint=''
         c.log(c.done('core:home')?'Rue steadies the four hooks with her good hand.':c.done('core:post')?'You set up a frame the way Rue drew it in a letter to her daughter.':'Three leaves in the casebook describe woodcutters’ knots. You rig up a frame between two posts.')
@@ -161,6 +163,18 @@ function weave(c,add,i,h,p,q) {
     add('guide','Trace a short route',{group:'Collaboration',hours:0,hint:'Show the next turn and how many turns are needed. No cost.'},()=>{
       const path=route(q,p)
       q.hint='Next · '+turns[path[0]][0]+'. '+path.length+' to go.'
+      if(path.length>left){
+        // Test both free helpers together. A duplicate turn can still
+        // supply the extra move needed to finish in one sitting.
+        const hands=!q.assist
+        const options=[
+          hands&&['Ask for a second pair of hands',{assist:hand(p)}],
+          frame&&['Borrow the oak frame',{borrowed:true}],
+          hands&&frame&&['Ask for help and borrow the oak frame',{assist:hand(p),borrowed:true}]
+        ].filter(Boolean)
+        const fit=options.find(([,tools])=>route({...q,...tools},p).length<=left+Number(!!tools.assist))
+        q.hint+=fit?' '+fit[0]+' first to finish within this sitting.':' This route needs another sitting.'
+      }
       c.log(q.hint)
     })
   }
@@ -215,7 +229,7 @@ function report(c,i,h,p,q,record) {
 
 function follow(c,add,i,h,p,q) {
   const wait=needToWait(c,q)
-  if (wait) add('stay','Stay until the follow-up',{group:'Follow-up',hours:wait,hint:'Or make other calls and return later.'},()=>{
+  if (wait) add('stay','Stay until the follow-up',{group:'Follow-up',scheduled:true,hours:wait,hint:'Or make other calls and return later.'},()=>{
     c.log('You sit on a low wall with the doctor’s bag between your knees. At last a voice calls your name.')
   })
   else {

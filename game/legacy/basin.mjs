@@ -53,7 +53,7 @@ export function clock(f){
   const warning=next>now?name(now)+' floods next'+(f.map[now]==='bank'?' and will scatter':''):next<now?name(next)+' dries next':f.t===19?'the last summer':'water steady next'
   return 'Year '+years(f)+' · '+(now===0?'dry basin':now===6?'all underwater':name(now)+' at the water’s edge')+' · '+warning+'.'
 }
-export const cargo=f=>'Bow → '+names(f.line)+' · '+f.line.length+'/'+f.space+' rooms · '+f.wood+' timber · '+(f.t<20?f.work+' projects left':'unlimited projects')+'.'
+export const cargo=f=>'Bow → '+names(f.line)+' · '+f.line.length+'/'+f.space+' rooms · '+f.wood+' timber · '+(f.t<20?f.work+' project'+(f.work===1?'':'s')+' left':'unlimited projects')+'.'
 export const page=(c,key,text)=>{c.f.page=key;c.log(text)}
 export const nav=(c,add,id,label,key,hint)=>add(id,label,{hours:0,hint},()=>page(c,key,label+'.'))
 export function project(c,add,id,label,hint,go,wood=0,disabled='',work=1,group='Basin'){

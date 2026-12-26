@@ -131,7 +131,7 @@ At the Courtyard of Palms follow the blue glass. Speak separately to Nia and her
 - Bring Nia east. Secure housing, open the hospital bed, pass the passage law or draw on a lost harvest and Ren’s trust. Make the offer in Tarsa, book the girl at Dar Light and cross. Place two chairs at the Eight Doors.
 - Bring Ia west. Return alone, show Ia the picture and book her place at the Long Quay. Place the chairs at the Mothers’ House.
 
-The destination commits the family. Their new addresses and the next person they help depend on which shore you chose.
+The destination commits the family. In Weighwater Nia pays Ad East’s passage. In Dar Light the family pays for Fara Tor. If their traveller already has a ticket or has crossed, a parcel of boots raises your bond with them by two instead.
 
 ### The broken rope
 

@@ -1,7 +1,8 @@
 import {who,names,near,keys} from './plan.mjs'
 
 // A single shared night opens a door. The project on that door can later be changed.
-// Each partnership has two later scenes, triggered by actually using its benefit.
+// Check physical proximity, not which source won the rest/work calculation.
+// A fitted bed or a second friend must never lock a story out.
 export const doors={
   hn:['The chipped tooth',
     'Hall has been correcting the spelling of the dead. Nance thinks he should leave the stones as he finds them. “Would you fix that chip in my front tooth? Even if I told you I earned it?”',
@@ -80,6 +81,12 @@ export const doors={
     'The dog prefers his bowl on the floor. Neither Fair nor Midge has the heart to move back up to the table.']
 }
 export const paired=f=>Object.values(f.pairs).filter(v=>v!=='open').length
+function sharing(f,[a,b],v){
+  return v==='care'?near(f.map,a,b):v==='trade'&&
+    (near(f.map,a,b.toUpperCase())||near(f.map,b,a.toUpperCase()))
+}
+const next=(f,id,v)=>sharing(f,id,v)?'Spend a day at home to see what happens.':
+  v==='care'?'Spend a day with their beds together.':'Spend a day with either bed beside the other’s workshop.'
 export function meetings(c,r,lines){
   const f=c.f
   for(const [id,[title,,, ,trade,care]] of Object.entries(doors)){
@@ -88,17 +95,17 @@ export function meetings(c,r,lines){
     if(!f.pairs[id]&&near(f.map,a,b)){
       f.pairs[id]='open'
       lines.push(names[a]+' and '+names[b]+' have been up talking. See Neighbours · '+title+'.')
-    }else if(!f.used.includes(id)){
-      const help=(k,v)=>r[k].help===v&&!r[k].own,kind=(k,v)=>r[k].visit===v&&!r[k].fit&&!f.trim[k]
-      const msg=help(a,b)||help(b,a)?trade:kind(a,b)||kind(b,a)?care:''
-      if(msg){lines.push(title+' · '+msg);f.used.push(id)}
+    }else if(!f.used.includes(id)&&sharing(f,id,f.pairs[id])){
+      lines.push(title+' · '+(f.pairs[id]==='care'?care:trade))
+      f.used.push(id)
     }
   }
 }
 export function neighbourText(f){
   if(f.pair){
-    const [a,b]=f.pair,d=doors[f.pair]
-    return names[a]+' and '+names[b]+' · '+d[0]+'\n\n'+d[1]+'\n\nTrade lets either work beside the other’s workshop ('+who[a].shop+' or '+who[b].shop+'). Care gives both rest when their beds touch. You can change this later.'
+    const [a,b]=f.pair,d=doors[f.pair],v=f.pairs[f.pair]
+    const follow=v==='open'?'':f.used.includes(f.pair)?d[v==='care'?5:4]:next(f,f.pair,v)
+    return names[a]+' and '+names[b]+' · '+d[0]+'\n\n'+d[1]+(follow?'\n\n'+follow:'')+'\n\nTrade lets either work beside the other’s workshop ('+who[a].shop+' or '+who[b].shop+'). Care gives both rest when their beds touch. You can change this later.'
   }
   const pending=Object.values(f.pairs).filter(v=>v==='open').length
   const missing=keys.filter(k=>f.inn.includes(k)).flatMap(k=>keys.filter(v=>v>k&&f.inn.includes(v)&&!f.pairs[k+v]).map(v=>names[k]+' + '+names[v]))
@@ -109,7 +116,8 @@ export function neighbours(c,add){
   if(!f.pair){
     for(const [id,v] of Object.entries(f.pairs)){
       const [a,b]=id
-      add('pair'+id,names[a]+' + '+names[b]+' · '+doors[id][0],{hours:0,group:v==='open'?'New stories':v==='trade'?'Shared work':'Care'},()=>{
+      add('pair'+id,names[a]+' + '+names[b]+' · '+doors[id][0],{hours:0,group:v==='open'?'New stories':v==='trade'?'Shared work':'Care',
+        hint:v!=='open'&&!f.used.includes(id)?next(f,id,v):''},()=>{
         f.pair=id;c.log('Through the dividing wall you hear '+names[a]+' and '+names[b]+'.')
       })
     }
@@ -120,7 +128,7 @@ export function neighbours(c,add){
     add(v,d[i],{hint:v==='trade'?'Trade · use either workplace.':'Care · rest together.'},()=>{
       f.pairs[id]=v;f.pair=''
       f.used=f.used.filter(k=>k!==id)
-      c.log(d[i]+'. '+names[a]+' and '+names[b]+(v==='trade'?' exchange shop keys.':' cut a hatch in the wall between them.'))
+      c.log(names[a]+' and '+names[b]+(v==='trade'?' exchange shop keys. ':' mark the spot for a hatch on the plan. ')+next(f,id,v))
       if(paired(f)===15)c.mark('neighbours','Everybody knows everybody at the Crooked End')
     })
   }

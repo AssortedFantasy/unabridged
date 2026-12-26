@@ -1,16 +1,18 @@
 // The host is chosen at the Rise. Heroic skills stay live in the field.
 // Champions, foreign contingents and supplies are fixed at departure.
-import {armaments,weaponName,mastery,spec,trait,deed,chosen,renown,troop,sum,option} from './common.mjs'
+import {armaments,weaponName,mastery,spec,trait,deed,chosen,publicDeeds,renown,troop,sum,option} from './common.mjs'
 
 export const origins={
   siege:['On a winter field you once heard the other army’s drums through a wall. They are here again, rolling out of the heavens. The guard recognises how you stand to meet them. Every sword rises in salute.','Veteran of the winter war','Shield the opening rank. Start every battle with 5 guard.'],
   field:['You remember the rain beating a whole year’s harvest into the ground. Here at the edge of the heavens you can see every field in the world laid out beneath you. On the far horizon a line of black fire eats its way through the grain.','Reaper of the fallen fields','A gleaner’s eye finds a spare draught at the start of every expedition.'],
   chart:['The last page of the atlas was blank save for a line of red ink. You stand now on the lip of that line. An empire of hanging continents sweeps out beyond it. High over their heads, a second sun burns black.','Seeker beyond the map','Know the secret landing in each realm, even before its allies answer.'],
-  cell:['The iron key of the slave pen hangs from a dead man’s belt. For an instant you feel the lash on your own back again. You wrench the key free and pass it to a woman in chains. She shouts your name as the gate swings open.','Breaker of chains','Cut the bonds of enemy thralls. One extra foreign contingent may join the war.'],
+  cell:['The iron key of the slave pen hangs from a dead man’s belt. For an instant you feel the lash on your own back again. You wrench the key free and pass it to a woman in chains. She holds it high as the gate swings open.','Breaker of chains','Cut the bonds of enemy thralls. One extra foreign contingent may join the war.'],
   mill:['You know what will happen to the wounded giant below you. You have made the same joint a hundred times. You race down the steps, jam a spear through the open socket and lever the great wing home. The eagle rises screaming into sunlight with you on its back.','Hammer of the dawn','One free temper on your chosen weapon at the forge.'],
   court:['The warriors lift up a song of parting. In all the realms of heaven a dying lover speaks the same vows. Your voice climbs above the host. Far out in the dark a voice like a horn of silver answers.','Voice of the sworn','Your song strengthens every rally by 5 host.'],
 }
 const famed=[
+  ['truce:stand','who kept the war god out of the saddle'],['banner:return','who put a kingdom back in the stars'],
+  ['nomad:saga','rider of four lives'],['hostages:free','who ended the trade in royal children'],
   ['guild:family','the one who walked through the fire and returned with the lost'],
   ['wyrm:slayer','the dragonslayer'],['tower:babel','the builder who rose to heaven'],
   ['winter:unbroken','keeper of the unbroken watch'],['void:roads','pathfinder of the stars'],
@@ -18,9 +20,12 @@ const famed=[
   ['mirror:union','uniter of divided realms'],['gaol:all','breaker of the king’s prisons'],
 ]
 export function epithet(c){
+  if(c.f.nameless)return ''
+  if(c.state.identity?.title)return c.state.identity.title
   return famed.find(([m])=>c.done(m))?.[1]||(c.fame>=40?'the bearer of forty victories':c.fame>=12?'the renowned':origins[c.past]?.[1]||'')
 }
 export function opening(c){
+  if(c.state.identity?.anon)return 'Six names on a strip of hide. Six little crosses burnt through it. The rider holds out the strip to you and the point of a knife. “They’re dead within a day of putting their names to it.” A black shaft stands out of her breastplate. “I thought of sending for someone I didn’t know.”'
   const name=epithet(c),who=name?c.name+', '+name:c.name
   if(c.fame>=20)return 'Before your feet touch the stair a cry rolls out from the battlements. “'+who+'!” The gates of the mountain burst open. Out ride the Dawn Lancers in a forest of scarlet pennons. They open their ranks to let you pass.'
   if(c.count('coin')>=100)return 'The prince takes one look at the gold you carry. “A lord of wealth. Will you ride with those you send to die? Will you stand at their head?” He waits, one hand on the rein of a great white lion.'
@@ -29,9 +34,11 @@ export function opening(c){
 export function sworn(c){
   const f=c.f
   f.joined=true
-  f.byname=c.name
+  f.nameless=!!c.state.identity?.anon
+  f.byname=f.nameless?'Seventh Spear':c.name
+  if(f.nameless)c.log('You cut a seventh slit in the hide and hand it back. “Seventh Spear, then.” She threads the reins through the slit. “We’ll leave the great standard at home. They’ll have to follow you by sight.”')
   c.log((origins[c.past]?.[0]||'You tear the shaft from the rider’s breastplate. Blood falls smoking in the snow. She leans from the saddle and clasps your arm.')+'\n\n“I am Adara of the Dawn Lancers. Beyond this mountain lies Avarra. Varkesh tore the heart out of a star to make himself a throne. Now he drives it towards our sun. He will burn every living thing in its shadow and bind the dead to march on your world.”')
-  c.log('She points with her sword. Far above you a black star blazes in broad daylight. From its rim hangs a city of fangs.\n\n“Take command, '+c.name+'. Fly across the abyss. Lead the kings of Avarra against him. Let him die by your hand.”\n\nThe Lion of Heaven kneels to you.')
+  c.log('She points with her sword. Far above you a black star blazes in broad daylight. From its rim hangs a city of fangs.\n\n“Take command, '+f.byname+'. Fly across the abyss. Lead the kings of Avarra against him. Let him die by your hand.”\n\nThe Lion of Heaven kneels to you.')
   c.mark('sworn','Took command of the Dawn Lancers')
 }
 export const champions={
@@ -98,7 +105,7 @@ export const champions={
 }
 export function unlock(c,k){
   const h=champions[k]
-  return !h.skill||mastery(c,h.skill)>=4||h.jobs.includes(c.job)||deed(c,...h.marks)||c.fame>=20||c.f.won.length>0
+  return !h.skill||mastery(c,h.skill)>=4||h.jobs.includes(c.job)||!c.f.nameless&&deed(c,...h.marks)||publicDeeds(c)>=20||c.f.won.length>0
 }
 export const full=c=>38+Math.min(12,Math.floor(c.maxHp/3))+renown(c)*2+Number(troop(c,'Thane'))*12+Number(chosen(c,'riders'))*8+Number(c.f.won.includes('thorn'))*5
 export const fire=c=>Math.min(9,Number(c.f.weapon==='knives')*3+4*Number(troop(c,'Aethra'))+Number(chosen(c,'mages'))*2)
@@ -110,7 +117,7 @@ export function captains(c,add){
     option(add,'lead'+k,(at<0?'Summon ':'Stand down ')+k,h.role+'. '+h.line+' '+h.use,()=>{
       if(at<0){f.party.push(k);c.log(k+' takes the oath. '+h.vow)}
       else{f.party.splice(at,1);c.log(k+' turns to hold the stair behind the host.')}
-    },at<0?'Champions of Avarra':'On your wing',{disabled:!unlock(c,k)?'Need '+h.skill+' mastery 4, 20 deeds or a liberated realm':at<0&&f.party.length>=4?'Four places. Stand down a champion.':''})
+    },at<0?'Champions of Avarra':'On your wing',{disabled:!unlock(c,k)?'Need '+h.skill+' mastery 4'+(f.nameless?'':', 20 deeds')+' or a liberated realm':at<0&&f.party.length>=4?'Four places. Stand down a champion.':''})
   }
   if(f.party.length>1)option(add,'lead','Give the vanguard to '+f.party[1],'The first champion can sound a second war cry in the final siege.',()=>f.party.push(f.party.shift()))
 }
@@ -118,26 +125,26 @@ const allies={
   wall:['Legion of the Nine Shields','Start every battle with 6 extra guard.','siege',['ward','edge'],['host:peace','lists:champion','gaol:lead'],'Over the crest of the mountain comes a wall of shields ablaze with the banners of a hundred victories.'],
   mages:['The Star Magi','Begin each battle with 2 additional fire.','chart',['oracle','folio','glass'],['school:graduate','words:graduate','library:editor','void:contact'],'A silver road unfolds from the heart of the night. From star to star the Magi come striding down to war.'],
   sappers:['Deep kings','Your shield blows deal 4 extra. Every siege engine you break restores 2 host.','mill',['join','clock','waste'],['vault:golden','deep:atlas','fire:chorus','logic:master'],'The cliff shatters. In a tide of crimson light the kings of the deep march out, clad in adamant from helm to heel.'],
-  shadow:['Broken chains','The strongest enemy loses 6 at the opening of every battle.','cell',['palm','salt','barter'],['heist:returned0','gaol:rescue','silk:union','spy:people'],'A thousand voices rise from the black defiles. The freed march in the very irons of their captivity, beaten into swords.'],
-  riders:['Thunder riders','Take 8 extra host. Start with one extra thunderbolt.','field',['wolf','ford','field','bear'],['nomad:stud','wyrm:accord','wheel:gold','hunt:cradle'],'Great horns echo through the pass. The mountain rolls beneath your feet as wild horses come thundering out of the wind.'],
+  shadow:['Broken chains','The strongest enemy loses 6 at the opening of every battle.','cell',['palm','salt','barter'],['heist:returned0','gaol:rescue','silk:union','spy:people','hostages:free'],'A thousand voices rise from the black defiles. The freed march in the very irons of their captivity, beaten into swords.'],
+  riders:['Thunder riders','Take 8 extra host. Start with one extra thunderbolt.','field',['wolf','ford','field','bear'],['nomad:stud','wyrm:accord','wheel:gold','hunt:cradle','truce:stand'],'Great horns echo through the pass. The mountain rolls beneath your feet as wild horses come thundering out of the wind.'],
   choir:['Choir of the undying','Gain 5 host at the end of each victorious battle. +6 to every draught.','court',['hand','house','oath'],['song:crown','kin:families','shrine:saint','marrow:whole'],'A slow chord gathers in the heart of the mountain. Out of the thunder come voices singing of the first sunrise.'],
-  aerial:['Fleets of the sky','Fly to a secret landing anywhere. First volley hits all sectors. Use Shield wall or Rally to reform.','',['wolf'],['kite:round','sail:accord','tide:admiral','void:moor'],'Black shapes come hurtling over the peaks. The great sails turn into the wind and the fleets of heaven dip their colours to you.'],
+  aerial:['Fleets of the sky','Fly to a secret landing anywhere. First volley hits all sectors. Use Shield wall or Rally to reform.','',['wolf'],['kite:round','sail:accord','tide:admiral','void:moor','banner:return'],'Black shapes come hurtling over the peaks. The great sails turn into the wind and the fleets of heaven dip their colours to you.'],
   guild:['The red company','One extra war horn and draught per expedition.','',['bear'],['guild:league','guild:chair2','guild:family'],'From the lowest valley rise the war flags of the Adventurers’ Guild. Hundreds of the living and those saved from death stand ready at your word.'],
 }
 export const allyName=k=>allies[k][0]
-export const maximum=c=>2+Number(c.past==='cell')+Number(c.fame>=25)
+export const maximum=c=>(c.f.nameless?1:2)+Number(c.past==='cell')+Number(publicDeeds(c)>=25)
 const alliesKnown=(c,k)=>{
   const a=allies[k]
-  return !!(a[2]&&c.past===a[2]||a[3].includes(c.job)||deed(c,...a[4])||c.fame>=40||c.f.won.length>=2)
+  return !!(a[2]&&c.past===a[2]||a[3].includes(c.job)||!c.f.nameless&&deed(c,...a[4])||publicDeeds(c)>=40||c.f.won.length>=2)
 }
 export function pacts(c,add){
   const f=c.f
   for(const [k,[name,hint,past,jobs,marks,line]] of Object.entries(allies)){
-    const taken=chosen(c,k),known=alliesKnown(c,k),mark=marks.find(id=>c.done(id))
-    const why=mark?c.state.marks[mark].title+'. ':known?'They know you, '+c.name+'. ':'A pledge of gold can win their aid. '
+    const taken=chosen(c,k),known=alliesKnown(c,k),mark=!f.nameless&&marks.find(id=>c.done(id))
+    const why=mark?c.state.marks[mark].title+'. ':known?(f.nameless?'They will ride behind the Seventh Spear. ':'They know you, '+f.byname+'. '):f.paid.includes(k)?'Passage paid. ':'A pledge of gold can win their aid. '
     option(add,'pact'+k,(taken?'Release ':'Call ')+name,why+hint,()=>{
       if(taken){f.pacts=f.pacts.filter(id=>id!==k);c.log('You send the '+name+' to guard the lower pass.')}
-      else{f.pacts.push(k);if(!known)f.paid.push(k);c.log(line)}
+      else{f.pacts.push(k);if(!known&&!f.paid.includes(k))f.paid.push(k);c.log(line)}
     },taken?'Under your banner':'Summon allies',{
       cost:taken||known||f.paid.includes(k)?{}:{coin:8},disabled:!taken&&f.pacts.length>=maximum(c)?'No more places in the host':'',
     })

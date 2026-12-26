@@ -19,7 +19,7 @@ import {tests} from './hero/tests.mjs'
 
 function init(){
   return {
-    joined:false,panel:'council',byname:'',band:'',weapon:'lance',armName:'',temper:0,spoils:0,
+    joined:false,nameless:false,panel:'council',byname:'',band:'',weapon:'lance',armName:'',temper:0,spoils:0,
     party:['Adara','Rann','Vala','Iram'],used:[],dead:[],pacts:[],paid:[],
     load:{life:1,bolt:2,ward:2,horn:1},stock:{},host:0,recalled:false,
     area:'',war:null,op:null,opened:{},won:[],great:[],burned:[],assault:false,repertoire:{},
@@ -45,10 +45,10 @@ function scene(c){
     if(f.area||f.assault)return 'Your host awaits you in '+(f.assault?'the heart of the Black Sun':names[f.area])+'.'
     switch(f.panel){
       case 'captains':return 'Choose up to four champions. Each has a standing ability and one war cry. The vanguard can cry twice in the final siege. The lords of Avarra will all answer after your first liberation.\n\n'+f.party.map((k,i)=>lanes[i]+' · '+k+' — '+champions[k].line).join('\n')
-      case 'pacts':return join(f.pacts.map(allyName))+' · '+f.pacts.length+'/'+maximum(c)+' contingents. Calls are free for allies who know you by your deeds, calling or past. Otherwise pay for their passage once. Liberate two kingdoms to rally every banner without gold.'
+      case 'pacts':return join(f.pacts.map(allyName))+' · '+f.pacts.length+'/'+maximum(c)+' contingents. '+(f.nameless?'The Seventh Spear can call on a past or calling. Give a war name under Your standard to claim your deeds.':'Calls are free for allies who know you by your deeds, calling or past.')+' Otherwise pay for their passage once. Liberate two kingdoms to rally every banner without gold.'
       case 'stores':return packed(c)+'/'+slots(c)+' places. Supplies replenish each expedition. Haul, Craft mastery and Orsha add space.\n\n'+Object.keys(cargo).map(k=>cargo[k][0]+' ×'+f.load[k]).join(' · ')
       case 'weapons':return weaponName(c)+' · '+armaments[f.weapon][2]+' Power +'+armPower(c)+'. Temper '+f.temper+'/4. Power is half mastery rounded down, plus temper. A new weapon keeps the temper and replaces its name. Your ordinary equipment still works.'
-      case 'banner':return roll(c)+'\n\n'+(origins[c.past]?.[2]||'Your own standard can buy time at the Black Sun.')+' Fame · '+c.fame+' deeds (+'+2*renown(c)+' host).'
+      case 'banner':return roll(c)+'\n\n'+(origins[c.past]?.[2]||'Your own standard can buy time at the Black Sun.')+(f.nameless?' Your name is still a slit in the hide. One fewer contingent and no fame. Varkesh cannot bind your blows.':' Fame · '+c.fame+' deeds (+'+2*renown(c)+' host).')
       case 'siege':case 'confirm':return warText(c)
       case 'map':return roll(c)+'\n\n'+domains.map(k=>names[k]+' · '+(f.won.includes(k)?'liberated':f.opened[k]?'foothold secured':'occupied')+(f.great.includes(k)?' · greater feat':'')).join('\n')
     }
@@ -60,9 +60,10 @@ function scene(c){
 }
 function setBanner(c,add){
   const f=c.f
-  option(add,'call','Choose your war name','The name your army will cry in battle.',n=>{
+  option(add,'call',f.nameless?'Declare a war name':'Choose your war name',f.nameless?'Permanently claim your deeds and full muster in Avarra. Varkesh will learn your favourite blow.':'The name your army will cry in battle.',n=>{
+    f.nameless=false
     f.byname=n||c.name;c.log('The whole mountain echoes with the cry of the host. “'+title(c)+'!”')
-  },'Names of legend',{input:{label:'War name',initial:title(c),limit:36}})
+  },'Names of legend',{input:{label:'War name',initial:f.nameless?c.name:title(c),limit:36}})
   option(add,'paint','Name the host','Give your army a banner.',n=>{
     f.band=n||'Host of the Dawn';c.log('The silk unfurls in a gale that could break a forest. Let the enemy look on the banner of '+band(c)+' and tremble.')
   },'Names of legend',{input:{label:'Name of the host',initial:band(c),limit:42}})
@@ -82,7 +83,7 @@ function launch(c,add){
 function riseActions(c,add){
   const f=c.f
   if(!f.joined){
-    option(add,'oath','Mount the Lion of Heaven','Take command of the Dawn Lancers. Plan your expeditions at the Rise. No commitment to the final battle yet.',()=>sworn(c),'Avarra')
+    option(add,'oath','Mount the Lion of Heaven',c.state.identity?.anon?'Ride unnamed. One fewer contingent and no fame benefits until you declare a war name. Stay unknown to foil the tyrant’s shield.':'Take command of the Dawn Lancers under your name. Plan your expeditions at the Rise. No commitment to the final battle yet.',()=>sworn(c),'Avarra')
     return
   }
   if(f.end)return epilogue(c,add)
@@ -136,7 +137,7 @@ function actions(c,add){
 }
 export default {
   id:'hero',title:'Slayer of the Black Sun',guide:{at:'high',text:'Ride a winged lion beyond the mountains and lead the armies of Avarra against the eater of suns.'},
-  init,items,actions,scene,tests,needs:['path'],
+  init,items,actions,scene,tests,needs:['path','profile'],
   places:{
     heroRise:{name:'Rise of the Dawn Lancers',links:['high'],desc:c=>c.f.end==='eclipse'?'Ash lies deep on the stair.':c.f.end?'The heights of Avarra blaze in the glory of the dawn.':'Above the last mountain a stairway climbs the air. Lions with the wings of eagles carry warriors into a sky torn by black fire.'},
     heroMarch:{name:'Beyond the mountains of the world',links:[],desc:c=>missions[c.f.area]?.[0]||'A road of lightning leads back to the Rise.'},

@@ -5,24 +5,26 @@ const evidence=[
  ['Borrow Ebb’s reading glass','You look closely at the mark on the proof. The third stroke has a tiny hook at the foot, like the curl of a letter g. Cor has just such a letter on his wrist.','Cor’s hand in the margin.']
 ]
 export function kingScene(c,s){
- if(s.private)return '“I did correct it,” whispers Cor. “The foreman said leave it. A dead king doesn’t need a supper. We can pay three more printers on what they put into the gravy.”\n\nThe old man is pushing a grain of rye round his plate. The carver, he tells you, is his great-great-grandson.'
+ if(s.private)return '“I did correct it,” whispers Cor. “The foreman said leave it. A dead king doesn’t need a supper. We can pay three more printers on what they put into the gravy.”\n\nThe old man is pushing a grain of rye round his plate. The carver, he tells you, is his great-great-grandson. '+s.saw.map(i=>evidence[i][2]).join(' ')
  if(s.called)return 'Ebb has called the court to order. Does the old man get his supper? The carver’s knife hovers over the roast. You can still take evidence.'
  return 'A row of kings is waiting for the beef. The one with the long beard has been told to go away. According to the printed bill there has been a succession.\n\n'+(s.saw||[]).map(i=>evidence[i][2]).join(' ')
 }
 export function kingActions(c,add,s,finish){
  const a=s.saw||[]
+ for(const [i,[label,line]] of evidence.entries())if(!a.includes(i))add('ask'+i,label,{hours:0,group:'At court'},()=>{
+  s.saw=[...a,i];c.log(line)
+ })
  if(!s.private){
-  for(const [i,[label,line]] of evidence.entries())if(!a.includes(i))add('ask'+i,label,{hours:0,group:'At court'},()=>{
-   s.saw=[...a,i];c.log(line)
-  })
   if(!s.called)add('call','Call the court to order',{hours:0},()=>{s.called=true;c.log('“It’s a small matter,” says Ebb. The kings draw their chairs up close.')})
   if(a.includes(0)&&(a.includes(3)||c.rank('lore')>=3||c.done('feast:book')))add('private','Take Cor aside about the correction',{hours:0},()=>{
    s.private=true;s.called=true;c.log('The curl is unmistakable. Cor gives you his inky hand and walks behind a pillar.')
   })
  }
  if(!s.called)return
- add('cancelOrder','Strike the old supper off the bill',{hint:'The carver loses the pension. Fund Cor’s print shop and take six sheets.'},()=>{
+ add('cancelOrder','Strike the old supper off the bill',{hint:'The carver loses the pension. Fund Cor’s print shop and take six sheets and two ink.'},()=>{
   c.log('The king gives his knife to the youngest printer. The carver wraps the roast up in a cloth and carries it home. “The last one,” he says. A week’s worth, if he cuts it thin.')
+  c.log('“If you hear of anything going at the White Apron,” he adds, “I can carry letters. I know every house on that road. My boy could do the last mile.”')
+  c.mark('carver','Sent the royal carver looking for work on the mail road')
   c.give('corePaper',6);c.give('ink',2);finish('shop')
  })
  add('correct','Pay for a new bill with three strokes',{cost:{coin:3},hint:'Keep his table laid. The king will lend you his last grain of rye.'},()=>{

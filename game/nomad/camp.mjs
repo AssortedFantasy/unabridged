@@ -4,12 +4,13 @@ export const home='nomadLife'
 export const join=xs=>xs.filter(x=>x!==''&&x!=null).join(' · ')
 export const signed=n=>n>0?'+'+n:String(n)
 export const fields=['mares','sheep','oxen','hay','felt','milk']
-export const stocks=f=>join(fields.map(k=>f[k]+' '+k))
+export const amount=(k,n)=>n+' '+(n===1&&k==='oxen'?'ox':n===1&&k==='mares'?'mare':k)
+export const stocks=f=>join(fields.map(k=>amount(k,f[k])))
 export const enough=(f,price)=>{
-  const missing=Object.keys(price).filter(k=>f[k]<price[k]).map(k=>price[k]+' '+k)
+  const missing=Object.keys(price).filter(k=>f[k]<price[k]).map(k=>amount(k,price[k]))
   return missing.length?'Requires '+missing.join(', '):''
 }
-export const describe=obj=>Object.entries(obj).filter(([,n])=>n).map(([k,n])=>n+' '+k).join(', ')
+export const describe=obj=>Object.entries(obj).filter(([,n])=>n).map(([k,n])=>amount(k,n)).join(', ')
 export function pay(f,price){
   for(const [k,n] of Object.entries(price))f[k]-=n
 }

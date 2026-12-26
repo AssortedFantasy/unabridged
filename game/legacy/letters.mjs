@@ -16,7 +16,10 @@ const disputes=[
  ['Your sibling asks for the spoon. It was on the table of the first house you found in the mud. The cutlery should have been divided down the middle.',
   'Commission a second setting','When you show the spoon to the silversmith he opens a drawer. A dozen identical spoons lie inside it. Each has a different name.','Gain a family silver cup for the road.']
 ]
-const kinName=(r,i)=>lives[i][1-r.choice][0]
+// choice is always the named heir. A refusal changes the keeper, not the
+// will, inlay or work crew. The passenger then is the named heir in person.
+const kinName=(r,i)=>r.invited?.who||lives[i][1-r.choice][0]
+const refuse=(f,r,i)=>f.t===4*(i+1)&&!f.incident&&!f.last&&!r.invited&&!r.outcome
 const register=c=>c.state.flags.village?.mile
 const record=(c,i)=>register(c)?.done['Kin'+i]
 const response=(c,i)=>register(c)?.list['Kin'+i]
@@ -47,6 +50,23 @@ export function letters(c,add,i){
     return
   }
   if(r.outcome)return
+  if(register(c)&&refuse(f,r,i)){
+    const heir=f.head,toll=r.stay?0:2,trade=r.skills[1-r.choice]
+    add('decline','Refuse the house as '+heir,{
+      hint:'Final. '+(toll?'Spend 2 timber to bring '+who+' back. ':'')+who+' keeps the house as '+role[trade]+' alone. Walk with '+heir+' in Malt End. Keep the will’s inlay and crew.',
+      disabled:f.wood<toll?'Need 2 timber to fetch '+who:'',
+      input:{label:'Leave a note for '+who,limit:128,initial:'I want to open a door and be surprised by the view.'}
+    },answer=>{
+      f.wood-=toll
+      r.steward=1-r.choice
+      r.invited={who:heir,trade:f.trade,nature:natures[i][r.choice],kept:r.words,old:r.head,
+        keeper:who,note:answer||'The house is yours.'}
+      f.head=who;f.trade=trade;f.kin='';f.ally=heir
+      c.mark('away'+i,'Gave '+heir+' a way out of Malkin')
+      c.mark('declined','Turned down the house in Malkin')
+      c.log('The chair sits empty through breakfast. '+(r.stay?who+' moves over one place.':'They build a little bridge to the other bank. '+who+' walks over it carrying a chair.')+'\n\nOn the way out '+heir+' leaves a note on the table. “'+r.invited.note+'”\n\nYou are '+who+'. The first thing you do is turn the chair to face the window.')
+    })
+  }
   const [,label,text,hint]=disputes[i]
   add('shareEstate',label,{hint:'Final. '+hint+' Keep '+who+' in the basin.'},()=>{
     r.outcome='work'

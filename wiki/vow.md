@@ -70,6 +70,14 @@ A mate can take out the thread. A keeper can bar the door. A witness can speak t
 
 If he lives, settle the household at Shingle Bay. Making peace and securing a room can let all three stay together. Telling the other spouse personally can let you go away with a lover. A copied release gives the option of separate lives. If Luc dies, go to Stillwater. What you promised and whom you loved still matter there.
 
+### The price of the key
+
+If the other spouse learnt of your affair, Luc survived and you left alone or gave each their freedom, open the book at the Fox after the beach. The wronged spouse has left you a song.
+
+Four companies sing it on the Green, at Cloth Market, at Orr Ferry and in the Red Cantons. Publish your letter at one stop and the correction travels to the next every six hours, going round to the Green again. You can keep the letter out of a place by hiring its singers for 3 coin or giving them a Spare latch key before the correction arrives. A keeper or someone who completed a memory there can find a room for free. A private engagement stops the correction, so you may have to start again beyond it.
+
+When the old song has disappeared, return to the Fox. You can now take your daily hour with the house at any of the four stops. Private engagements give a spare key and public performances give a thumb seal. Either way you regain 8 health.
+
 ### Evelin's patients
 
 You can start before the fever after copying or destroying the first contract. During the watch at the inn, set the Two-string speaking box on Luc's pillow to save him and keep the box.

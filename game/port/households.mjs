@@ -85,15 +85,22 @@ function family(c,add){
       c.mark('chairs','Brought Ia and Nia to one table')
       c.give('portGlass')
       c.xp('heart',3)
+      const next=f.moves.nia?'ad':'fara'
+      const paid=f.landed.includes(next)||f.letters.includes(next)
       if(f.moves.nia){
         move(f,'table',3)
-        f.letters.push('ad')
-        c.log('The girl has a part in the little printing school. Across the yard Ia takes in work, in the old style with the crosses round the collar. Every few minutes you hear one chair scrape and a voice saying “Just look at this.” At her first pay Nia puts by a passage for a boy from the works.')
+        c.log('The girl has a part in the little printing school. Across the yard Ia takes in work, in the old style with the crosses round the collar. Every few minutes you hear one chair scrape and a voice saying “Just look at this.”')
       }else{
         f.tank=9
         move(f,'lamp',3)
-        f.letters.push('fara')
-        c.log('Ren has stopped carrying the water pole herself. Nia goes on one end and on the other, when the hill is steep, her mother. The water tank is full to the lip. They have paid for the next woman to go looking for work.')
+        c.log('Ren has stopped carrying the water pole herself. Nia goes on one end and on the other, when the hill is steep, her mother. The water tank is full to the lip.')
+      }
+      if(paid){
+        bond(f,next,2)
+        c.log('“'+cast[next].name+' has a ticket already,” says the clerk. “What about boots then?” says Nia. “It’s a long walk on the other side.” The parcel goes out in both your names.')
+      }else{
+        f.letters.push(next)
+        c.log(f.moves.nia?'At her first pay Nia puts by a passage for Ad East, a boy from the works.':'The women put their water money together. Fara Tor will have her passage when she wants it.')
       }
       c.log('Nia gives you a little round piece of glass in the case of an old watch.')
     })

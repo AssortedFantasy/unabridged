@@ -23,7 +23,8 @@ export const initial=()=>({
 const stat=(f,id)=>({n:'Nel’s trust',p:f.boy+'’s trust',b:'Bena’s drawings',pair:'Kinship',jar:'Savings'})[id]||name(f,id[0])+' · '+skills[id[1]]
 const nextStat=(f,id,x)=>Math.max(0,Math.min(['n','p','pair'].includes(id)?8:99,f[id]+x))
 export const forecast=(f,e)=>Object.entries(e).map(([k,x])=>{
-  const delta=nextStat(f,k,x)-f[k]
+  // Unaffordable choices still need to show the full price.
+  const delta=k==='jar'&&x<0?x:nextStat(f,k,x)-f[k]
   return stat(f,k)+(delta?' '+(delta>0?'+':'')+delta:' stays at '+f[k])
 }).join(', ')
 export function change(f,e){

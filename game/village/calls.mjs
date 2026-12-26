@@ -84,6 +84,7 @@ export function doorstep(c){
   if(!p)return 'You find the room unlocked. The bed has been stripped. Look in the family book for news.'
   const t=trades[p.trade]
   let text=p.name+' · '+houses[p.h]+'\n'+description(f,p)+' · Trust '+p.trust+'/12 · Savings '+p.money+' coin.\n'+family(f,p)
+  if(p.keptTrade)text+='\nKeeps '+p.keptTrade.origin+'’s tools · one extra '+jobName(p.keptTrade.job)+' shift each week at work.'+(p.keptTrade.last?' Last supplied on day '+p.keptTrade.last+'.':'')
   if(f.detail==='trade')return text+'\n\n'+(p.study?'Learning '+jobName(p.study)+' · '+p.lessons+'/4.':'Choose a trade. The first lesson sets a new direction.')+' A pupil needs 4 lessons for an adult change or 2 before turning 18. A new course loses old lessons.'
   if(f.detail==='pair')return text+'\n\nInvite someone to share a task. Kin and children can build friendships. Unattached adults within eighteen years of each other can start courting at +5. A quarrel below +2 breaks a courtship, at −4 a marriage.'
   if(f.detail==='gift')return text+'\n\n'+p.name+' '+traits[p.nature][4]+'. Favourite gift · '+traits[p.nature][3]+'. Choose an offering from your pack.'

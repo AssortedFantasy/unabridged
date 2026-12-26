@@ -15,9 +15,11 @@ export function arrivals(c){
   const inherited=c.state.flags.legacy?.book||[]
   inherited.forEach((r,i)=>{
     if(!r.invited)return
-    const {who,trade,nature,kept,old}=r.invited
+    const {who,trade,nature,kept,old,keeper,note}=r.invited
     list.push({id:'Kin'+i,name:who+' of Malkin',age:32,job:migrants[trade],nature,bag:'second key',family:true,g:i,kept,old,
-      pitch:who+' has walked out of the Yearwood with a copy of a will. “You look like somebody who used to tell me where I was going wrong.”'})
+      ...(keeper?{keeper,note,offer:migrants[r.skills[r.steward]]}:{}),
+      pitch:keeper?who+' has given a whole house to '+keeper+'. “The clerk wants to know why I’m homeless. How much time have we got?”'
+        :who+' has walked out of the Yearwood with a copy of a will. “You look like somebody who used to tell me where I was going wrong.”'})
   })
   return list
 }
@@ -51,7 +53,7 @@ const seams=['a single red thread','a green square','a black ribbon']
 const stitching=['Kin will sing','The trade will sing','Nobody will sing']
 export function caseText(c,j){
   const b=j.game
-  if(j.family)return kinOpening[j.g]+'\n\n“'+j.old+' wrote this — '+j.kept+'”\n\n'+(b.topic?b.topic:'Find someone willing to read it or open the second key in private.')
+  if(j.family)return kinOpening[j.g]+'\n\n“'+j.old+' wrote this — '+j.kept+'”'+(j.keeper?'\n\n“And I left this for '+j.keeper+' — '+j.note+'”':'')+'\n\n'+(b.topic?b.topic:'Find someone willing to read it or open the second key in private.')
   if(j.id==='Water')return 'Mica has a barrel, a bell and a boot, all stamped with the king’s capacity mark. None has a scale. Pour until the first vessel empties or the second fills. Leave four pints each in the barrel and bell.\n\n'+mix(j).map((v,i)=>v+'/'+cap[i]+' in the '+vessels[i]).join(' · ')
   if(j.id==='Cook')return 'The bowls are engraved with railway whistles. The driver says, “My red bowl never held fish.” The guard had leeks and took the only bowl the colour of the sun. The passenger had no spoon for oats.\n\n'+guests.map((p,i)=>p+' · '+colors[plates(j)[i]]+' · '+mains[dishes(j)[i]]).join('\n')
   if(j.id==='Writer')return 'Two letters written in the same hand. You may break either seal. An intact letter can still go to its owner.\n\n'+(posted(j).map(k=>letters[k][1]).join('\n\n')||'One smells of gun oil, the other of violets.')+(b.copy?'\n\nThe copy book names the lovers as Hal Toft and Val Toft, married for seventeen years.':'')
@@ -192,7 +194,7 @@ function second(c,add,j){
     inspect(add,'portAlone','Read it alone','',()=>{j.game.topic='A creased page. The ink smells of the dam. Do you want the people back home to know where you are?';c.log(j.game.topic)})
     return
   }
-  inspect(add,'portKeep','Send a copy home','Back a shared title in Malkin and keep the old trade.',()=>{
+  inspect(add,'portKeep','Send a copy home','Back shared titles in Malkin and keep the old trade.'+(j.keeper?' You can ask '+j.keeper+' for a work reference.':''),()=>{
     end(c,j,'Two addresses','You slip the page into the box at the foot of the Yearwood tree. A second later the postman brings back a reply, dated eight years from now.','The key of the old house hangs over the new door.')
     j.reply='open'
   })

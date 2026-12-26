@@ -95,6 +95,14 @@ River guides and sailors who’ve surveyed the seven landings of [the Pear Sea](
 
 Once you’ve chosen a future, you can invite your companion to share Long Cottage in [Malt End](village.md). Asking them to stay at the hall is temporary. They keep their key and you can pick them up there again. Saying goodbye for good ends the partnership permanently and returns the cottage key. Children and expected births stay in your family book with the original co-parent’s name.
 
+### The summer post
+
+If you and Joa spend the money from their coat on a journey, take them to **Shingle Bay** to board. You can do this as friends or lovers, even after choosing a future. Step ashore to pause. Resume with Joa in the same place.
+
+Open or close one blind each span, or leave them as they are. The lift raises the basket and the light coming through every open window weighs it down. Stay within the listed heights and land at 1. You can undo a span for free.
+
+Choose a permanent boat between the Hall of the Two Wives and Shingle Bay or take a pound of daylight for Warmth and Sight. Deliver all three letters on one crossing for both. Try opening port, opening bow, closing port, opening starboard, closing bow and opening bow. The boat still runs after a parting.
+
 ### All sixteen dry
 
 With Fat, Moth, Joa, Sella and Petal seated in that order and the theatre inn open, offer **H**, then use Moth for **P**. Offer **P** again. Use Play for time on a third **P**. Follow with **H H W P H P H W**. All sixteen bring their trunks. You get one coin per dry trunk, and all sixteen earn a Porter’s watch worth two air even in your pack.

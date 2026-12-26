@@ -4,6 +4,7 @@
 // pair:firstChair invites a pilot-room passenger in cousins. :shores, :kept,
 // :dry, :line, :vows and :reunions are the independent Saltwich deeds.
 import {chairActions,chairScene} from './pair/chairs.mjs'
+import {lightActions,lightNote,lightScene} from './pair/light.mjs'
 import {begin,privateTime,labourDone,working,quarrel,reconcile,endnote,job} from './pair/private.mjs'
 import {story} from '../story.mjs'
 
@@ -13,6 +14,8 @@ const opening = String.raw`
 >pairLoft pairHall pairKitchen|The long wardrobe|The beams are so low you have to stoop. In the dusk a procession of headless brides goes softly back and forth with the rocking of the floor.
 >pairSteps|The porter’s steps|Four boards in the open air. Between the cracks you can see a different shore.
 >pairBelow|Over Saltwich|The little boat floats over a field of lit windows. Far below, something is still keeping the streets swept.
+>pairLight|The summer post|A wicker basket on a rising wind. Three windows with black blinds. Every thread of sunlight that gets in pulls you closer to the ground.
++pairSun|A pound of daylight|In its black felt wrapper it weighs nothing. Open it and your wrist dips a little.
 +pairTide|Porter’s watch|The face shows a little chair instead of a hand. Two extra air under Saltwich.
 +pairSeal|Porter’s seal|Sixteen signatures in red wax, each a little drawing of a chair.
 +pairInk|Wedding pen|Signs equally well in fresh water and salt. A gift from the people of Saltwich.
@@ -327,6 +330,7 @@ function court(c,add) {
       f[id]=1
       f.peace=1
       reconcile(c,p,id)
+      if(lightNote(f))c.log(lightNote(f))
     })
     add('recall','Go back over the trouble',{group,hours:0},()=>c.log(f.scene||p.row))
   }
@@ -344,6 +348,7 @@ const first = '@green @vine @pairHall door work jo sober @pairKitchen mo stand f
 const date = 'boat kissJ owner @pairLoft trunk kissS tour @pairKitchen garden row sit @pairHall'
 const inn = 'plan seatF seatM seatJ seatS seatP serve commons'
 const week = 'rest '.repeat(22)
+const tickets=first+' plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop '+week+'talk change @quay @coast boardLight'
 const evacuation = first+' '+inn+' chairs chairsReal oathH chairsBoost oathP oathP chairsHall oathP oathH oathH oathW oathP oathH oathP oathH oathW'
 const care = Array.from({length:16},(_,i)=>(i&&i%4===0?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsLocal chairsDesk').join(' ')
 const bringTogether = [0,1,2,3,4,5,7,10].map(i=>(i%4===0||i===10?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsMeet chairsDesk').join(' ')
@@ -368,6 +373,8 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %meddle ${first} ${date} meddle ${inn} players @pairKitchen moth @pairHall @vine stop @green stop @woods stop ${week} talk keep @green @vine @pairHall home|The second chair|#pair:home #pair:duet #pair:moth
 %friend ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend|The frog|#pair:friend
 %reserve ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop buy:gem buy:gem ${week} talk change buy:ore parcel|Last six pennies|+coin:6 !backup
+%summer ${tickets} blind1 blind2 leaveLight boardLight blind1 blind4 blind2 blind2 allMail postboat part postboat|All three letters|#pair:light #pair:post +pairSun @coast split
+%wage ${tickets} blind1 trim blind0 blind4 blind0 blind2 blind2 blind2 takeSun|A paid holiday|#pair:light !#pair:post +pairSun @coast
 %lessons path:past path:pastfield path:trainwild path:takeford ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop ${week} talk change|A private instructor|#pair:swim !lesson
 %chairs ${evacuation} ${care} ${bringTogether} ${returnVisits}|Reunite eight pairs|#pair:reunions #pair:kept #pair:dry +pairInk +pairSeal +pairKey #pair:returns
 %visits ${evacuation} ${care} chairsBack float walk joa chairs ${returnVisits}|Badger’s invitation|care #pair:returns
@@ -376,6 +383,7 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %agency ${evacuation} chairsSee1 chairsForward chairsBack @vine @green @market @quay @coast @rim saltwichOffice|A boat out of Rimhaven|#pair:firstChair
 `,{
   enrich:{
+    pairSun:{tags:'light sun',slot:'offhand',traits:{warmth:3,sight:3},value:32},
     pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}},
     pairTide:{tags:'metal watch',slot:'charm',traits:{focus:2,sail:2},value:24},
     pairSeal:{tags:'wax seal',slot:'charm',traits:{speech:2,heart:2},value:21},
@@ -388,9 +396,10 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
     if(a.id!=='bond:work'||!c.f.away)return
     if(c.state.flags.bond?.active===({S:'sella',M:'moth',J:'joa'})[c.f.away])labourDone(c)
   },
-  actions(c,add){job(c,add);seating(c,add);court(c,add);chairActions(c,add)},
+  actions(c,add){job(c,add);seating(c,add);court(c,add);chairActions(c,add);lightActions(c,add)},
   scene(c){
     const f=c.f
+    if(c.at==='pairLight')return lightScene(c)
     if(c.at==='pairSteps'||c.at==='pairBelow')return chairScene(c)
     if(c.at==='pairHall'&&f.plan)return chart(f)
     if(f.talk&&!f.peace&&f.away)return people[f.partner]+' is waiting for your answer.'
@@ -401,7 +410,7 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
     if(!f.partner||f.split)return
     const n=people[f.partner]
     if(!f.away)return n+' is waiting in the Hall of the Two Wives.'
-    const us=(f.friend?'Travelling with your friend ':'Travelling with ')+n+'. '
+    const us=(f.friend?'Travelling with your friend ':'Travelling with ')+n+'. '+(lightNote(f)?lightNote(f)+' ':'')
     if(f.lesson)return us+'Practise swimming with Joa at Orr Ferry or Shingle Bay.'
     if(f.backup&&!c.has('coin'))return us+'You have six coin in the emergency parcel.'
     if(f.unpaid)return us+'Help with the work before asking for more.'

@@ -83,7 +83,9 @@ export function route(c,k){
   // to travellers crossing the Strait. Streets are short, bidirectional.
   const start=here(c),across=west(start)!==west(k)
   const end=across?homeAt(c):k
-  if(start===end)return across?'Take ship for '+site(k)+'.':'You are here.'
+  // The tracker already names the person's current address. At the quay,
+  // give the actual destination of the packet, even for an inland address.
+  if(start===end)return across?'Take ship for '+site(eastExit(c))+'.':'You are here.'
   const routes=[[start]],seen=new Set([start])
   for(const path of routes){
     for(const n of c.place(loc(path.at(-1))).links){

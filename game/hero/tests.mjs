@@ -7,8 +7,13 @@ const realms=[sea,'wear:heroAnchor',h('map tospire flank dive wing egg bound div
   'wear:heroOak',h('weapons armstaff trophy trophy trophy trophy council siege hard confirm vow')]
 const chains=[realms,h('cries cryVala supply burnhorn hitnova supply burnbolt hitvolley hitvolley hitvolley hitshield')]
 const king=[chains,h('hitvolley')]
+const afterOath=king.flat(Infinity).slice(start.flat(Infinity).length)
 const walls=[start,h('weapons armaxe council pacts pactsappers council map tosea storm challenge hitshield hitshield')]
 export const tests=[
+  {name:'The seventh mouth cannot name a blow',steps:[{id:'profile:name',answer:'Beryl'},'profile:mask',king,'profile:mask'],
+    check:c=>c.f.nameless&&c.f.byname==='Seventh Spear'&&c.f.war.id==='king'&&!c.f.war.banned&&c.f.war.hp[3]>0},
+  {name:'A public war name reaches the tyrant even under a hood',steps:['profile:mask',start,h('banner'),{id:'hero:call',answer:'Ash'},h('council'),afterOath],
+    check:c=>!c.f.nameless&&c.f.byname==='Ash'&&c.f.war.banned==='nova'},
   {name:'Storming leaves no free road on a second expedition',steps:[start,h('map tosea storm home map tosea')],
     check:c=>!c.f.opened.sea&&!c.f.breach&&c.f.host===44},
   {name:'A third shield wall leaves both flanks open',steps:[walls,h('hitshield')],

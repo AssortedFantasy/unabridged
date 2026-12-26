@@ -5,6 +5,10 @@ const skip=local('pass56 pass56')
 const walk=s=>s.split(' ').map(x=>'village:port'+x)
 const clerks=walk('work Stand roof Stand friend Stand Place Road')
 export const tests=[
+  {name:'Ada’s tools skip a generation',steps:['go:green','go:woods','wood','go:green','go:villageEnd',
+    local('start register see1 gift offerwood lane time pass14 pass14 lane book dead grave1 parcel3malt lane time pass7 lane register see3')],
+    check:c=>c.done('village:parcel')&&c.f.graves.find(g=>g.id===1).taken&&c.f.people[3].trade==='scribe'&&
+      c.f.people[3].keptTrade.origin==='Ada Soot'&&c.f.people[3].keptTrade.last===21&&c.f.jobs.malt>=1},
   {name:'A Sunday shift',steps:[start,'village:mile',walk('Writer Bag Copy Send'),clerks,
     local('lane coach driveWriter board0 roll1 roll0 payRoad caseStart casePost4 caseOffice'),
     local('driveFree roll1 caseRoad roll2 caseRoad roll3 caseRoad roll4 caseRoad portCancel driveFree roll5 roll6 caseRoad portCancel'),

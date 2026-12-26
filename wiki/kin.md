@@ -12,7 +12,7 @@ Every case has a season and something carrying it. Spring multiplies things, sum
 * Make an observation. Only diagnoses consistent with it appear. If four remain, an observation that divides them into four groups will settle the case. You can propose a reading sooner. A mistake costs one trust and rules out that answer.
 * A correct diagnosis within two observations, without mistakes, earns trust. The ordinary remedy clears two local drift. Keeping a use for the gift clears one and adds a study leaf.
 
-Arrange the ribbon to match the requested order. Each turn previews the result. Ask for a second pair of hands for an extra move and a new way to turn the tiles. **Trace a short route** gives the next move for free. You can undo moves within a sitting or take two hours for another sitting without losing the pattern.
+Arrange the ribbon to match the requested order. Each turn previews the result. Ask for a second pair of hands for an extra move and a turning trick. The oak frame lets you swap the middle two tiles or bring the last to the front. **Trace a short route** gives the next move for free. If you’re short of moves it also checks whether borrowing the frame or asking for help would let you finish this sitting. Trace again after taking help. You can undo moves within a sitting or take two hours for another sitting without losing the pattern.
 
 When a family recognises your [past or calling](path.md), you can place one tile directly, once per case. This pins your progress and clears the undo history. A well-known visitor can sometimes earn three extra funds by signing a public account with the patient.
 

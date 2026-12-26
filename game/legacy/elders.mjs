@@ -43,7 +43,7 @@ export function elderText(f){
   const visit=r.seen===f.t
   const pledge=visiting(f)?'Helping as '+role[r.trade]+'.':'An invitation to the stove brings their trade until age 88.'
   return r.head+', '+(64+8*a)+'. '+pledge+'\n\n'+dates[i][a]+
-    '\n\n'+(r.trust[r.choice]>=4?'“Listen. You must remember this.”':'“I was never sure you’d remember.”')+' '+memory(4*i+a,f.story[4*i+a])+
+    '\n\n'+(r.trust[r.steward??r.choice]>=4?'“Listen. You must remember this.”':'“I was never sure you’d remember.”')+' '+memory(4*i+a,f.story[4*i+a])+
     (visit?'\n\nYou have spent time together this turn.':'')+'\n\nTwo visits let you inherit a custom after their death. This chance ends next handover.'
 }
 export function elderNav(c,add){

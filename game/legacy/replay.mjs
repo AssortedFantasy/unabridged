@@ -4,6 +4,15 @@ const dip=s=>('Enter '+s+' Out').split(' ').map(t=>'legacy:deep'+t)
 const visit=(i,what)=>'map ward'+i+' '+what+i+' home'
 const span=(n,before={},answer=i=>i%2)=>Array.from({length:n},(_,i)=>L([before[i]||'','answer'+answer(i),i%4===3?'will heir0':'age'].join(' ')))
 export const tests=[
+  {name:'A letter from the other chair',steps:[walk,L('startscribe'),span(4,{},()=>2),L('book read0'),
+    {id:'legacy:decline',answer:'The window sticks in wet weather.'},
+    'go:orchard','go:vine','go:green','go:villageEnd',
+    'start mile portKin0 portBag portAlone portKeep portwork portKeeper portroof portStand portfriend portStand portPlace portJob portRoad'.split(' ').map(s=>'village:'+s),
+    walk,L('returnLetter home answer1 age answer1 age answer1 age answer1 will heir1')],
+    check:c=>c.f.book[0].invited.who==='Fin'&&c.f.book[0].returned&&c.f.book[1].head==='Rose'&&c.f.book[1].trade==='wright'&&
+      c.state.flags.village.mile.done.Kin0.job==='smith'&&c.state.flags.village.mile.list.Kin0.note==='The window sticks in wet weather.'},
+  {name:'The last keeper hands back the spoon',steps:[walk,L('startwright'),span(20),L('book read4 decline home')],
+    check:c=>c.f.head==='Gran'&&c.f.book[4].invited.who==='Vetch'&&c.has('legacySpoon')&&!c.f.kin},
   {name:'Screw jack before the boatyard',steps:[walk,L('startwright '+visit(1,'lift')+' '+visit(4,'lift')+' deck pair14 home answer2 age deck extend extend')],
     check:c=>c.f.space===5&&c.f.wood===1},
   {name:'A place beside the stove',steps:[walk,L('startwright'),span(4,{0:visit(0,'lift')}),

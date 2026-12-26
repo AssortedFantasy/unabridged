@@ -31,12 +31,12 @@ const sauce=c=>c.has('bread')?'bread':c.state.bag.feastLunch?'feastLunch':'bread
 const polite=c=>c.rank('heart')>=4||c.state.bag.wheelPlate||c.state.bag.sailScarf||c.job==='house'
 
 // Use one pure projection for every part of the dinner, including new introductions.
-export function project(c,toast=false,seats=c.f.seats){
+export function project(c,toast=false,seats=c.f.seats,spoonAt=c.f.spoon){
   const f=c.f
   const pairs=adjacent(seats).map(([a,b],j)=>{
     const r=dispute(a,b),old=tie(f,a,b)
     const bad=Math.abs(kin[a].temper-kin[b].temper)===2
-    const spoon=f.spoon===j
+    const spoon=spoonAt===j
     const row=r&&!f.settled[r.i]
     const d=spoon?2:toast?1:old<0||(!old&&bad)?-1:1
     return {a,b,j,old,row,next:Math.min(row?-1:3,Math.max(-3,old+d))}
@@ -89,7 +89,7 @@ function serve(c,toast){
   const reach=spread(c,toast)
   const head=s[0],k=kin[head]
   ++f.round
-  c.log('Supper '+f.round+'. '+who(head)+' carves the pudding. '+who(s.at(-1))+' says grace, a little late.')
+  c.log('Supper '+f.round+'. '+who(head)+(toast?' carves the pudding. ':' ladles out the onion soup. ')+who(s.at(-1))+' says grace, a little late.')
   for(const i of s)nurse(f,i)
   for(const {a,b,next,old,row} of pairs){
     f.bonds[key(a,b)]=next
@@ -113,7 +113,7 @@ function serve(c,toast){
   if(j!=null){
     const rel=change(f,j,head,1)
     nurse(f,j)
-    c.log(who(j)+' comes to dry up with '+who(head)+'. Now '+relation(rel)+'. You slip '+who(j)+' a piece of pudding.')
+    c.log(who(j)+' comes to dry up with '+who(head)+'. Now '+relation(rel)+'. You slip '+who(j)+(toast?' a piece of pudding.':' the heel of the loaf.'))
   }
   gossip(c,reach)
   f.visits=[];f.spoon=-1
@@ -226,7 +226,12 @@ export function familyActions(c,add){
     const s=f.seats,disabled=s.length<2?'Seat at least two':'',group='Serve supper'
     add('soup','Serve onion soup',{group,disabled,hint:preview(c)+' '+whisper(c,false),hours:2},()=>serve(c,false))
     add('toast','Serve bread pudding',{group,disabled,hint:preview(c,true)+(polite(c)?' The house provides bread.':'')+' '+whisper(c,true),hours:2,cost:polite(c)?{}:{[sauce(c)]:1}},()=>serve(c,true))
-    for(const {a,b,j,next} of project(c).pairs)menu(add,'spoon'+j,(j===f.spoon?'Lift spoon · ':'Pass spoon · ')+who(a)+' & '+who(b),()=>{f.spoon=f.spoon===j?-1:j},'Soup now ends at '+signed(next)+'. Spoon gives +2 here instead.','Silver spoon')
+    for(const {a,b,j,next,row} of project(c).pairs){
+      const target=j===f.spoon?-1:j
+      const after=project(c,false,s,target).pairs[j].next
+      menu(add,'spoon'+j,(target<0?'Lift spoon · ':'Pass spoon · ')+who(a)+' & '+who(b),()=>{f.spoon=target},
+        'Soup forecast here '+signed(next)+' → '+signed(after)+'.'+(row?' The quarrel caps this tie at −1 until you settle it.':''),'Silver spoon')
+    }
     if(s.length){
       menu(add,'undo','Lift last place · '+who(s.at(-1)),()=>{s.pop();if(f.spoon>=s.length-1)f.spoon=-1})
       menu(add,'clear','Clear the places',()=>{f.seats=[];f.spoon=-1})

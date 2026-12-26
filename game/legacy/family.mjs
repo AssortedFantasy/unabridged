@@ -78,11 +78,15 @@ export function will(c,add){
       c.log('You step out of the Yearwood. The forked twig that caught at your elbow on the way in has not yet sprung back. In your hand a silver spoon is still warm from the washing up.\n\n'+name+' will look after the house. There is time now to finish any business in the basin.')
     }
     c.log('To '+name+', from '+record.head+' — “'+record.words+'”')
+    if(c.state.flags.village?.mile)c.log('Until '+(f.t===20?'you give the house its final use':'the first decision at home')+', you can refuse the inheritance in '+record.head+'’s pages of the family book.')
   })
 }
 export function history(f,i){
   const r=f.book[i],l=lives[i]
-  return r.head+', '+role[r.trade]+' · years '+i*32+'–'+(i+1)*32+'. Left '+r.wood+' timber.\n\n'+f.story.slice(4*i,4*i+4).map((v,j)=>'At '+(32+j*8)+'. '+memory(i*4+j,v)).join('\n\n')+'\n\n'+l[r.choice][0]+' inherited the house. '+(r.stay?l[1-r.choice][0]+' stayed on.':l[1-r.choice][3])+'\n\n“'+r.words+'”'+(r.died?'\n\nDied aged 87. '+(r.stone||r.rite||''):'')
+  const heir=l[r.choice][0],other=l[1-r.choice][0]
+  const succession=r.steward==null?heir+' inherited the house. '+(r.stay?other+' stayed on.':l[1-r.choice][3])
+    :heir+' refused the house. '+other+' took the chair.\n\n'+heir+' left this for '+other+' — “'+r.invited.note+'”'
+  return r.head+', '+role[r.trade]+' · years '+i*32+'–'+(i+1)*32+'. Left '+r.wood+' timber.\n\n'+f.story.slice(4*i,4*i+4).map((v,j)=>'At '+(32+j*8)+'. '+memory(i*4+j,v)).join('\n\n')+'\n\n'+r.head+' to '+heir+' — “'+r.words+'”\n\n'+succession+(r.died?'\n\nDied aged 87. '+(r.stone||r.rite||''):'')
 }
 export const keyText=f=>'Travelling key · '+(Object.entries(f.inlay).map(([k,v])=>k+' +'+v).join(', ')||'no inlay yet')+'.'
 export function archive(c,add){

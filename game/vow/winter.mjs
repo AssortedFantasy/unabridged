@@ -1,5 +1,6 @@
 import {name,word,lovers} from './hours.mjs'
 import {singer,skill} from './country.mjs'
+import {priceLead,round,concert} from './round.mjs'
 const room='The fever watch'
 const coast='The way to the water'
 const end='An account of myself'
@@ -13,7 +14,7 @@ export function sign(c){
   if(f.chapter==='watch')return 'The watch has '+(f.until-c.hour)+'h left. '+(f.station?'Get to Shingle Bay by the ferry and launch before the hour is up.':'Stay with Luc at the Fox or get him ready for the journey.')
   if(f.chapter==='sea')return 'We owe each other one last conversation at Shingle Bay.'
   if(f.chapter==='grave')return 'I must go to Stillwater to hear what is left of him.'
-  if(f.chapter==='after')return f.epitaph
+  if(f.chapter==='after')return [f.epitaph,priceLead(c)].filter(Boolean).join(' ')
 }
 const atBed=['It came on just after we had eaten. He asked me, very civilly, to run down to the cellar and tell whoever it was who was down there turning that great wheel to take the weight off. There is no cellar in that part of the house.',
   'There was a wet line of blood at the roots of his hair. Sabine brought me my cloak. “It’ll be cold on the boat,” she said. “Put it round him. You can wear mine.”']
@@ -138,6 +139,10 @@ export function decide(c,add) {
     if(f.peace&&f.roof&&f.spoke==='yes')choice('together','Risk living together','Keep all three names on the door.')
     if(f.testimony==='truth'||f.saved==='name'||f.sanctuary)choice('open','Give each their freedom','Part the household without taking a lover away.')
     choice('alone','Leave them to it','Give up my place in their lives.')
+  }
+  if(f.chapter==='after'){
+    round(c,add)
+    concert(c,add)
   }
   if(f.chapter==='after'&&(!f.reunion||f.reunion<=c.hour)){
     const k=f.outcome

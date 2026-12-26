@@ -15,7 +15,7 @@ const suppers={
   '25':['Print a primer','Gain 3 rush paper and 3 Lore experience.','Ink the pattern, lay on the paper, pass a roller across it. Forty children learn to read from a text that begins with instructions for washing wool.',c=>{c.give('corePaper',3);c.xp('lore',3)}],
   '34':['Make the mountain move','Sell an illusion for 12 coin.','Half a mile of scenery drops smoothly into the water. Several of the audience write to the king about the splendid view.',c=>c.give('coin',12)],
   '35':['Invite the understudies','Keep both trades at the next succession regardless of trust.','The smaller children take on the larger parts. A man you used to be afraid of stands in the wings, looking down at a child who has his walk exactly.',c=>c.f.twins=true],
-  '45':['Try the diving bell','Dive two steps deeper and recover a gem.','The teacher insists on coming down with the canary. At the bottom of the lake she points to the stars of mica in the stone and names the constellations.',c=>{c.f.bell=true;c.give('gem')}]
+  '45':['Try the diving bell','Dive two steps deeper and recover a gem.','The teacher insists on coming down with the canary. At the bottom of the works’ test lake she points to the stars of mica in the stone and names the constellations.',c=>{c.f.bell=true;c.give('gem')}]
 }
 const key=(i,j)=>[i,j].sort().join('')
 export function deckText(c){

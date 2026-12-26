@@ -25,9 +25,17 @@ After two consecutive Shield walls, enemies go around the formation. Each furthe
 
 ## Connections
 
-Your [past and calling](path.md) affect your welcome, starting advantages, approach routes, allies and powers in the last battle. Every ten recorded deeds add 2 host, up to 8. At 25 deeds you can summon an extra contingent.
+Your [past and calling](path.md) affect your welcome, starting advantages, approach routes, allies and powers in the last battle. Under your own name, every ten recorded deeds add 2 host, up to 8. At 25 deeds you can summon an extra contingent.
+
+**Go unnamed** under [Identity](profile.md) before mounting the lion to ride as the Seventh Spear. You lose one contingent slot and the benefits of fame, including recruitment by reputation. Your past, calling and knowledge of secret landings still work. Your road disguise can change after the oath. Only **Declare a war name** under **Your standard** restores your public standing in Avarra, permanently.
 
 Veterans of the [Pale Reach](winter.md) or the [Windward Steps](crag.md) may find a hidden road in Dyrra. The [sky races](kite.md) and [Pear Sea](sail.md) can earn the allegiance of the sky fleet. The [Adventurers’ Guild](guild.md) can send the red company with extra supplies. [Weather](weather.md) at the corresponding landmarks affects the hunt, naval raid and ascent.
+
+On the [White Picket](truce.md), stand against the god of cavalry to win the Thunder riders. Raising [four generations of mares](nomad.md) earns their respect too.
+
+The [royal children](hostages.md) can win you the allegiance of Broken chains. Send a [falling kingdom](banner.md) back to its star to summon the sky fleet.
+
+A single tide at [Tongue](glacier.md), berths for the [Wandering Wood](plateau.md) and a six-house tow in the [forest](forest.md) can reveal landings in Dyrra, Ilionor and Vathara respectively.
 
 ## Spoilers
 
@@ -50,7 +58,7 @@ Choose the order in which kingdoms are threatened. Normal deadlines begin at rou
 
 Against the Kings in Chains, every broken shackle restores 4 host, even if a war cry, a supply or an act of glory breaks it.
 
-Varkesh’s Shield of skulls binds your most used blow in the outer kingdoms. Break it to recover the move. His crown keeps him alive. Destroy it before delivering the killing blow.
+Varkesh’s Shield of skulls binds your most used blow in the outer kingdoms. Break it to recover the move. The Seventh Spear can use every blow from the start if you never declared a war name. His crown keeps him alive. Destroy it before delivering the killing blow.
 
 Invoke your legend once for the entire assault. Pick an act from your past, your calling or your fame. For example, the optician can shatter the shield and the maker of small hours can buy 5 rounds. Accepting a champion’s sacrifice restores the host and buys 4 rounds at the permanent cost of their life.
 

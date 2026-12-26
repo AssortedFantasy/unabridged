@@ -93,6 +93,10 @@ export default {
     if(f.started)return join(['Sorrel Sea',title(f),name(f.at),verseName(f)])
   },
   tests:[
+    {name:'the barley flood finishes a garden begun on three pastures',steps:[start,
+      steps('herd seed back cross answer2 ride to4 herd seed back cross answer2 ride to5 ride to6 herd seed back cross answer2 cross answer2 heir0'),
+      Array(4).fill(steps('cross answer2')),steps('heir0 ride to2 cross answer2')],
+      check:c=>c.done('nomad:garden')&&c.f.planted.length===7&&c.f.turn===9},
     {name:'round of lives',steps:[family(()=>2),steps('song law2 back cross')],check:c=>c.has('nomadSong')&&c.f.turn===17&&c.f.laws.includes(2)},
     {name:'long table',steps:[family((i,f)=>i===4&&f.milk<2||i===11&&f.hay<2||i===14&&f.felt<2?1:0)],check:c=>c.f.flags.doors},
     {name:'saddle',steps:[family(()=>1)],check:c=>c.f.flags.forward},

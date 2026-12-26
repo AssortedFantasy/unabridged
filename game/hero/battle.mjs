@@ -22,6 +22,7 @@ export function begin(c,id,boost={}){
     ?'The prince rides past you with the rope still round his wrists. “There!” He points with both hands. The headsman has turned the sluice beneath the scaffold. All the blood of the earlier killings flows back through the stone. Ten thousand helms turn towards you.'
     :d.entry)
   if(banned)c.log('“I have seen you fight, '+title(c)+'. Look on the faces of the fallen.” Every skull on the tyrant’s shield speaks the name of your deadliest art. '+moves[banned][0]+' is bound until you break the shield.')
+  if(id==='king'&&f.nameless)c.log('Six names come out of the mouths of the skulls. Six dead warriors kneel on the stones. Varkesh shakes his shield. The seventh mouth keeps opening and closing as you ride straight at him. Every blow is yours to use.')
 }
 function incoming(c,w,hp=w.hp){
   const d=foes[w.id]
@@ -55,8 +56,8 @@ const moves={
   nova:['Nova','Consume all fronts in starfire. Spend 5 fire.',5],
   cleave:['Godsplitter','A single devastating blow. Spend 4 fire.',4],
 }
-const signature=c=>Object.keys(c.f.repertoire).sort((a,b)=>c.f.repertoire[b]-c.f.repertoire[a])[0]||''
-export const omen=c=>signature(c)?'The shield of Varkesh will bind '+moves[signature(c)][0]+', your most used blow in the outer kingdoms. Shatter the shield to use it again.':''
+const signature=c=>c.f.nameless?'':Object.keys(c.f.repertoire).sort((a,b)=>c.f.repertoire[b]-c.f.repertoire[a])[0]||''
+export const omen=c=>c.f.nameless?'The shield of Varkesh cannot bind a nameless rider.':signature(c)?'The shield of Varkesh will bind '+moves[signature(c)][0]+', your most used blow in the outer kingdoms. Shatter the shield to use it again.':''
 const cuts={
   strike:'You drive into the heart of the enemy. Behind you, a thousand beating wings.',
   volley:'At your word the spears go up like a sunrise over a forest of iron.',

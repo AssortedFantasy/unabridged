@@ -40,9 +40,15 @@ Choose **Pack for** the recipient instead of serving dinner. You earn perfect di
 
 ## Lodging and supplies
 
-After a good meal, go back to the front desk to offer a bed or see the guest off. A stay lasts 12 hours and pays five coin, ten for a regular. Supply a requested item before checkout for seven extra coin and two provisions. A clean room is needed for the next guest. The washer twins cost 22 coin to hire after your first stay and keep one coin per checkout.
+After a good meal, go back to the front desk to offer a bed or see the guest off. If every room is occupied when you serve, the guest leaves. If a room just needs cleaning, they’ll wait. A stay lasts 12 hours and pays five coin, ten for a regular. Supply a requested item before checkout for seven extra coin and two provisions. The washer twins cost 22 coin to hire after your first stay. They clean dirty rooms immediately and keep one coin per checkout.
 
 Buy ingredients at the kitchen hatch. In the Counting Cellar, put black figs, chestnut caps or green grapes under stones. They mature after 6, 12 or 18 hours respectively. Lift a crock in the first six hours after maturity for two portions. Later it still yields one.
+
+### Letters of credit
+
+Supply a lodger yourself to start a letter. Check the address book at the desk. Lodge one of the two people the signer knows and ask the signer to supply them. You earn the usual tip and provisions at checkout. The new lodger signs immediately, so two people staying together can help each other. You can also wait as long as you like between signatures.
+
+If a contact is a regular, you can book them straight into a clean room with an apron lunch while the desk is free. Supplying a lodger from your own bag keeps any letter you already have. Cash it in for one portion of the last signer’s gift per name, or try to bring it back to the first signer. Nobody else can sign twice.
 
 ## The Revolving Range
 
@@ -57,6 +63,8 @@ After the opening, **Write your own kitchen play**. Cook in the Long Kitchen and
 
 ## Connections
 
+Taking Cor and Ebb to the Last Court from [the Orange Kitchen](supper.md) can bring a new letter carrier to the inn.
+
 From the front desk, go to **The Back Table**. Finish independent work at [Beck’s Back Oven, the Lower Stairs, the Counterweight or the Rush Shed](core.md) to meet each crew. The fifth comes after your first follow-up at [The Travelling Surgery](kin.md). Bring a finished plate from the kitchen. Serve one crew per day for coin or supplies. Heart, matching the weather and including a favourite improve cash offers. Feed all five for the Five-handed cup.
 
 Fine bedsheets here add three coin per stay, one room at a time. Two letter wax extend the double yield from crocks to 24 hours. Try roasting redfin perch with flower salt or stewing roasted malt and heather comb. Heart 3 or a long-handled peel lets you add one taste point for free. Lore 3 or Focus 2 lets you remove one. You get one adjustment per plate. Keep cellar reconstructions unaltered.
@@ -66,6 +74,12 @@ Read Wick’s shopping list in the kitchen for ingredient pairs. Opening the inn
 You can also cook with [wild plants](flora.md), [farm dairy](ranch.md), [trail rations](march.md) and [whole fish from the Orr](angle.md). Oily fish have more depth and sea fish add sharpness. Watch bread counts as bread for crews and parcels. Substitutions earn the four-coin bonus for outside ingredients, but only exact recipes go into the kitchen book.
 
 ## Spoilers
+
+### Eight hands
+
+Start with bread for Bette. Pass the letter to Nessa, Orris, Alix, Mim, Tove, Sar, Jules and back to Bette. Closing any circle adds four coin to each signer’s future stays. This bonus doesn’t stack. Closing one through all eight lets you leave spare keys for guests to book them in without dinner.
+
+If you struck the king’s supper off the bill, the royal carver can carry one message outside the address book per letter. Get at least three names, lodge the person you want to reach and pay an apron lunch. You can even close the circle this way.
 
 ### The chair tax
 

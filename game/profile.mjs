@@ -6,7 +6,7 @@ const group='Identity'
 const slots=['head','body','hand','offhand','feet','charm','tool','back','mount']
 const names=['First','Second','Third','Fourth']
 const styles={
- anon:['Go unnamed','Hide your reputation on the old roads. Lose access to favours and challenges that rely on a name.'],
+ anon:['Go unnamed','Hide your reputation on the old roads. Lose access to favours and challenges that rely on a name. Keeps you off the roll when you first join the Dawn Lancers.'],
  show:['Stand on your name','Let word of your deeds travel before you.'],
 }
 export const identities=[
@@ -36,7 +36,18 @@ export const identities=[
  ['The giant’s surgeon','marrow:whole/marrow:ace'],
  ['Destroyer of chains','gaol:escape/gaol:rescue'],
  ['Friend of wolves','pack:law/pack:heir'],
- ['A knight of barley','key:ride/key:wake/key:house']
+ ['A knight of barley','key:ride/key:wake/key:house'],
+ ['The last of Avarra','hero:eclipse'],
+ ['Slayer of the Black Sun','hero:slayer'],
+ ['Rider of four lives','nomad:saga'],
+ ['Keeper of the long kitchen','profile:kitchen'],
+ ['The one who moved the sky','banner:fall','plateau:charter/glacier:lift'],
+ ['The far neighbour','far:home','last:whole/river:beacon'],
+ ['Champion of the rooftops','derby:roofs/tenement:cup'],
+ ['Friend of the Two Pins','hostages:free'],
+ ['Master of two herds','truce:stand','nomad:stud/nomad:herd'],
+ ['Warden of the Fifth Cut','canal:fifth'],
+ ['The ninth key','ball:open','ball:house']
 ]
 function unlocked(c){
   return identities.filter(([, ...tasks])=>tasks.every(step=>step.split('/').some(c.done)))
@@ -49,6 +60,8 @@ function profile(c){
   if(i.note)rows.push(i.note)
   rows.push(c.fame+' recorded deeds · '+Object.keys(c.state.seen).length+' places visited')
   if(i.anon)rows.push('You travel incognito on the old roads.')
+  const doors=c.f.doors
+  if(doors?.length)rows.push('The long kitchen · '+doors.map(k=>c.place(k).name).join(' ↔ ')+(doors.length===1?'. Hang the other door at a different friendly house or safe house for 1 wood.':'. Each crossing costs a loaf.'))
   if(c.f.porters)rows.push('Local guides for '+c.f.porters+' more road journeys.')
   for(const [at,day] of Object.entries(c.f.yards))if(day>c.day)
     rows.push('Your timber at '+c.place(at).name+' goes to repay losses. Collect again on day '+(day+1)+'.')
@@ -76,9 +89,13 @@ function sets(c,add){
 const home='go:green helm go:woods cut:2 cut:1 wait wait wait window go:green tell go:market buy:rope go:green go:woods home go:green'.split(' ')
 const trip=(id,words)=>words.split(' ').map(k=>k.includes(':')||k==='rest'?k:id+':'+k)
 const stride=trip('heist','go:market go:heistDen hire1 case enter to1 take to3 turn0 to4 take to3 to2 to0 out sell go:market')
+const firstDoor=[
+  'go:green','go:vine','go:steppe','nomad:carry',
+  Array.from({length:4},(_,i)=>[i?['nomad:heir0']:[],Array(4).fill(['nomad:cross','nomad:answer2'])]),
+  'nomad:out','go:vine','go:green','go:woods','wood','go:green','profile:stay','profile:hinge']
 export default {
- id:'profile',title:'Name and reputation',needs:['heist','key','feast','path'],guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
- profile,scene,init:()=>({sets:{},titles:false,speaking:'',porters:0,echo:0,responses:{},closed:{},shelter:{},yards:{}}),
+ id:'profile',title:'Name and reputation',needs:['heist','key','feast','path','nomad'],guide:{at:'inn',text:'Keep private notes, name your character and save outfits in Character.'},
+ profile,scene,init:()=>({sets:{},titles:false,speaking:'',porters:0,echo:0,responses:{},closed:{},shelter:{},yards:{},doors:[]}),
  items:{
    prBone:{name:'Speaking knuckle',desc:'One of the old soldiers answers your questions.',tags:'bone relic',slot:'charm',traits:{spirit:3,lore:1}},
    prPattern:{name:'Gelding’s hinge',desc:'A pattern for a joint that can stand twice the load.',tags:'tool metal',slot:'tool',traits:{craft:1,might:2}}
@@ -121,6 +138,12 @@ export default {
    sets(c,add)
  },
  tests:[
+  {name:'a kitchen between two homes under a borrowed name',steps:[firstDoor,
+    'go:market','go:pass','go:high','rest','rest','profile:stay','profile:hinge','profile:mask','profile:passage','profile:passage'],
+    check:c=>c.at==='high'&&c.done('profile:kitchen')&&c.f.doors.join(' ')==='green high'&&c.has('wood')},
+  {name:'the cook walks out on a protection racket',steps:[firstDoor,stride,
+    'profile:firstloved','profile:stay','profile:hinge','profile:take','go:green','go:inn','profile:stay','profile:hinge','profile:passage'],
+    check:c=>c.at==='green'&&c.f.closed.market&&c.f.doors.join(' ')==='green inn'&&!c.has('wood')},
   {name:'taking off a supper belt is no injury',steps:[
     'path:past','path:pastsiege','path:trainblade','path:takeward','profile:set0',
     'go:coreBoar','boar:name','boar:seatmouth','boar:match','boar:eat0','boar:eat3','boar:eat8','boar:eat9','boar:eat13',

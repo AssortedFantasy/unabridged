@@ -65,7 +65,7 @@ function jump(c,add,x,id,title){
     if(confirm){f.watchFor=id;f.waitDay=x.day;f.skip=0;c.log('To day '+x.day+' for '+x.title+'. '+timely(c,n)+' Pick this date again to commit.');return}
     f.watchFor='';f.waitDay=0;f.skip=0
     c.log('You circle the day set aside for '+x.title+'. The common work of the lane fills in the space around it.')
-  },{hours:confirm?0:n*24+8-c.time})
+  },{scheduled:true,hours:confirm?0:n*24+8-c.time})
 }
 export function planScene(c){
   const f=c.f,b=person(f,f.bookmark),xs=dates(c,true)

@@ -102,9 +102,9 @@ export function routines(c,add) {
   const best=Math.max(0,...beds.map(i=>comfort(c,h,i).n))
   habits.forEach(([name,room,traits,story],i)=>{
     if(i && !hasFacility(h,room)) return
-    add('sleep'+i,name,{hours:8,group:'Stay here',hint:stats(traits)+'. Recover health.',
+    const sleep=add('sleep'+i,name,{hours:8,group:'Stay here',hint:stats(traits)+'. Recover health.',
       disabled:beds.length?'':'No spare bedroom'},()=>{
-      f.benefit={name,traits,until:c.hour+8+24+best*6}
+      f.benefit={name,traits,until:c.hour+sleep.hours+24+best*6}
       c.heal(c.maxHp)
       mark(c,'home','Slept under a roof of your own')
       c.log(story)

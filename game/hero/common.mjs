@@ -35,7 +35,10 @@ const attributes={
 // point from a relevant attribute. Foreign gear and active powers count.
 export const mastery=(c,k)=>Math.min(16,c.rank(k)+Math.floor(sum(attributes[k].map(n=>Math.min(5,trait(c,n))))/2))
 export const spec=(c,k)=>k+' '+c.rank(k)+' with '+attributes[k].join(', ')+' → '+mastery(c,k)
-export const renown=c=>Math.min(4,Math.floor(c.fame/10))
+// The roll is sealed at the first oath. Changing your road disguise later
+// can't undo a public introduction. A war name opens the roll for good.
+export const publicDeeds=c=>c.f.nameless?0:c.fame
+export const renown=c=>Math.min(4,Math.floor(publicDeeds(c)/10))
 export const missions={
   thorn:['Forest of the First Kings','The executioners have hung the princes of Vathara from the trees of their birth. Their mother still holds the wild citadel. Lead her charge against the Immortal Guard.','A primordial forest crowns the shoulders of a colossus of stone. Rivers fall from the fingers of his outstretched hand.'],
   winter:['The Howling Pass','The army of Dyrra has broken over a glacier. The tyrant’s Huntsman is riding down the wounded on a team of dire wolves. Cut him off before he reaches the sanctuary.','A glacier hangs here above a green world. Down through solid ice you see white cities on the plain, roofed with the bones of dragons.'],

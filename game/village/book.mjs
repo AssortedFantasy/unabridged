@@ -1,4 +1,4 @@
-import {age,alive,adults,person,bond,act,menu,name,known,jobName,can,note} from './common.mjs'
+import {age,alive,bond,act,name,jobName,note,trades} from './common.mjs'
 import {planner,planScene,timely} from './diary.mjs'
 const book=act('Family book')
 export function account(c){
@@ -6,10 +6,35 @@ export function account(c){
   if(f.grave){
     const g=f.graves.find(x=>x.id===f.grave)
     if(!g)return 'The old stone has been moved to make way for the new.'
-    return g.name+' · '+g.age+' · '+jobName(g.job)+' · Died on day '+g.day+'.\nHeir · '+g.heir+'.'+(g.friend?' A friend of yours.':'')+(g.rite?'\n'+g.rite:'\nThe grave has yet to be marked.')
+    const p=f.people[g.id],child=f.family.includes(g.id)
+    return g.name+' · '+g.age+' · '+jobName(g.job)+' · Died on day '+g.day+'.\nHeir · '+g.heir+'.'+
+      (child?' You raised '+g.name+' at Long Cottage.'+(p?.fable?' The story you told them went “'+p.fable+'”':''):g.friend?' A friend of yours.':'')+
+      (g.rite?'\n'+g.rite:'\nThe grave has yet to be marked.')+(g.passed?'\n'+g.passed:'')
   }
   if(f.bookView==='dead')return 'Names on the stones · '+f.lost+'. The sexton keeps the last twenty-four here. Personal bequests can be claimed even after a funeral.'
   return (f.bookView==='news'?'News from the row':'Births '+f.born+' · Weddings '+f.weds+' · Deaths '+f.lost)+'\n\n'+n.slice(f.page,f.page+8).join('\n')
+}
+// Spend the player's parcel only. The legal heir has already inherited at
+// death. A second trade survives retraining, and can outlast the first grave.
+function handDown(c,add,g){
+  const f=c.f,owner=f.people[g.id]
+  const choices=[]
+  if(owner?.keptTrade)choices.push(owner.keptTrade)
+  if(trades[g.job]&&g.job!==owner?.keptTrade?.job)choices.push({job:g.job,origin:g.name})
+  for(const p of alive(f)){
+    if(p.keptTrade||age(f,p)>=70)continue
+    if(p.id!==g.heirId&&!p.parents.includes(g.id)&&!p.line?.includes(g.id)&&!p.parents.some(id=>f.people[id]?.parents.includes(g.id)))continue
+    for(const {job,origin} of choices){
+      book(add,'parcel'+p.id+job,'Pass '+origin+'’s '+jobName(job)+' tools to '+p.name,
+        'Use your whole bequest. +3 trust. An extra '+jobName(job)+' shift each week they work. They keep their own trade.',()=>{
+        g.taken=true;p.keptTrade={job,origin};bond(p,3)
+        g.passed=p.name+' keeps '+origin+'’s tools.'
+        note(c,g.passed+' You take the packet to the tool merchant. He knows what it will buy by the feel of it. “Will you want the name rubbed off?”\n\n'+
+          (age(f,p)<18?'The small head shakes very hard.':'“Leave it. Put mine underneath.”'),true)
+        c.mark('parcel','Passed on a trade in Malt End')
+      },{hours:1,group:'In place of a bequest'})
+    }
+  }
 }
 function funeral(c,add,g){
   const f=c.f
@@ -24,10 +49,13 @@ function funeral(c,add,g){
     remember('wake','Keep a wake','Ease mourning across the lane. Kin gain trust.','The first hour everyone talks about the death. The next hour about the life. By the third hour they have remembered how often they laughed in this house.','For as long as we tell the story.',{bread:2},'heart',()=>{for(const p of alive(f))p.grief=Math.max(0,p.grief-5)})
     remember('page','Enter a remembrance','Record a name across generations. Gain one common school lesson for every pupil.','The children have to copy out your sentence. Each copy has a different word underlined.','Remember '+g.name+' among the people who worked here.',{ink:1},'lore',()=>{for(const p of alive(f))if(p.study&&age(f,p)<18)p.lessons=Math.min(8,p.lessons+1)})
   }
-  if(g&&!g.taken&&(g.friend||g.share))book(add,'legacy','Accept a bequest',g.share+' coin'+(g.friend?' and '+c.item(g.gift).name:'')+'.',()=>{
-    g.taken=true;c.give('coin',g.share);if(g.friend)c.give(g.gift)
-    c.log('At the bottom of a drawer lined with old letters there is a packet with your name on it. Somebody went to some trouble over the knot.')
-  })
+  if(g&&!g.taken&&(g.friend||g.share)){
+    handDown(c,add,g)
+    book(add,'legacy','Accept a bequest',[g.share?g.share+' coin':'',g.friend?c.item(g.gift).name:''].filter(Boolean).join(' and ')+'.',()=>{
+      g.taken=true;c.give('coin',g.share);if(g.friend)c.give(g.gift)
+      c.log('At the bottom of a drawer lined with old letters there is a packet with your name on it. Somebody went to some trouble over the knot.')
+    })
+  }
   book(add,'stones','Return to the stones','',()=>{f.grave=0;c.log('The stones run up the hill in six long rows.')})
 }
 export function pages(c,add){

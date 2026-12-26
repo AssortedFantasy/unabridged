@@ -1,3 +1,4 @@
+import {tracker} from './faces.mjs'
 const p=s=>s.split(' ').map(a=>a.startsWith('@')?'go:port'+a.slice(1):a.includes(':')||a==='rest'||a==='wait'?a:'port:'+a)
 const city=p('go:green go:market go:quay go:coast @Gate')
 const crossing=p('passage hand bail bail bail bail bail')
@@ -17,6 +18,8 @@ const strike=[city,p('@Bank @Kitchen @Mill split')]
 const labour=[city,p('shift @Bank @Kitchen shift @Lane shift @House living rent back')]
 const shared=[city,p('shift @Market goods buyoil buycloth @Stairs @Press @Chapel prayers light port:wait office port:wait office back @Kitchen @Bank @Gate'),crossing,p('@Cliff @Hearth prayers vigil port:wait office port:wait office back')]
 export const tests=[
+  {name:'Follow a child inland across the Strait',steps:[city,p('directory listtable1 findnia')],
+    check:c=>tracker(c).includes('Take ship for Dar Light.')},
   {name:'The salt grader brings Benna home',steps:[city,crossing,p('@Cliff alias @Banker rest shift match @Palm @Hearth homeboy @Cliff @Light passage bookben hand bail bail bail bail bail @Court @Hill horse')],
     check:c=>c.done('port:son')&&c.f.duplicate&&c.f.moves.ben&&c.count('coin')===25},
   {name:'The Salt Exchange notice and the captain’s paid return',steps:[p('go:green go:market buy:ink go:quay go:coast @Gate'),crossing,
@@ -34,7 +37,9 @@ export const tests=[
   {name:'two west tenants',steps:[farm,p('lease back farm @Hearth @Cliff @Light passage bookfara bookoro hand bail bail sit bail bail')],check:c=>c.f.moves.fara&&c.f.moves.oro&&c.done('port:salt')},
   {name:'delivered coat',steps:[migrant],check:c=>c.f.found&&c.f.aunt&&c.f.promise},
   {name:'child east',steps:[career('field','bear','wild'),migrant,p('east @Hearth @Cliff @Light passage booknia hand bail bail bail bail bail @Bank @Kitchen @Lane @House chairs')],check:c=>c.has('portGlass')&&c.f.moves.nia},
-  {name:'mother west',steps:[elder,p('@Lane @Works west @Market @Gate passage bookia hand bail bail bail bail bail @Cliff @Hearth chairs')],check:c=>c.done('port:chairs')&&c.f.moves.ia},
+  {name:'mother west',steps:[elder,p('@Lane @Works west @Market @Gate passage bookia hand bail bail bail bail bail @Cliff @Hearth chairs')],check:c=>c.done('port:chairs')&&c.f.moves.ia&&c.f.letters.includes('fara')},
+  {name:'Boots for a woman already across',steps:[elder,p('@Lane @Works west @Market @Gate passage bookia hand bail bail bail bail bail @Cliff @Hearth @Field ditch field rentfield lease back farm @Hearth @Cliff @Light passage bookfara hand bail bail bail bail bail'),crossing,p('@Cliff @Hearth chairs')],
+    check:c=>c.done('port:chairs')&&c.f.moves.fara&&!c.f.letters.includes('fara')&&c.f.bonds.fara>=3},
   {name:'stopping a wheel',steps:[career('mill','waste','craft'),strike,p('picket @Kitchen @Bank contracts @Gate picketbread picketoath picketvote')],check:c=>c.done('port:union')},
   {name:'crew replaced',steps:[strike,'port:picket',Array(9).fill('rest')],check:c=>c.done('port:out')&&!c.f.flaw},
   {name:'bare arm',steps:[career('siege','ward','blade'),strike],check:c=>c.f.sling&&c.f.bonds.sen===3&&!c.f.flaw},

@@ -3,13 +3,15 @@
 const distance={inn:0,green:0,market:1,quay:2,woods:4,fen:12,coast:5,ruin:11,pass:6,mine:9,free:4,
  vine:7,court:12,high:18,sky:64,still:22,fell:18,under:30,sun:37,clock:100,rim:12,jade:29,
  steppe:26,frost:72,red:28,glass:16,spire:9,ink:17,bone:52,orchard:14,veil:96,brass:22}
+// Families that have already moved a house come looking for a kitchen.
+const houses=['nomad:saga','truce:move','banner:fall','glacier:lift','forest:rescue','summer:quarter','plateau:charter','river:boat','tenement:three']
 const factions={
- warrior:['lists:champion','host:victory','monk:fifth','lists:warden','fire:master','hunt:crownFold','arena:champion'],
- rogue:['heist:sold0','heist:sold1','heist:sold2','heist:crown','gaol:escape','tide:admiral','kite:pirate','bar:won6'],
- dead:['after:raised','after:warden','marrow:whole','dream:owner','hall:ash','key:ride','loop:mercy'],
- maker:['plot:book','tower:city','logic:designer','core:home','silk:master','vault:hearth','engineer:act','school:graduate'],
- loved:['heist:mercy','lists:commons','core:home','crag:home','guild:family','key:wake','grief:morning','fen:afloat','deep:choir'],
- traveller:['atlas:finish','sail:pilot','road:merchant','crag:gate','sail:charted','kite:round','void:flight','hound:twelve','wheel:locate']
+ warrior:['lists:champion','host:victory','monk:fifth','lists:warden','fire:master','hunt:crownFold','arena:champion','hero:slayer','truce:stand','banner:masters'],
+ rogue:['heist:sold0','heist:sold1','heist:sold2','heist:crown','gaol:escape','tide:admiral','kite:pirate','bar:won6','glacier:fraud'],
+ dead:['after:raised','after:warden','marrow:whole','dream:owner','hall:ash','key:ride','loop:mercy','hero:eclipse','nomad:dead','necro:country','river:mother'],
+ maker:['plot:book','tower:city','logic:designer','core:home','silk:master','vault:hearth','engineer:act','school:graduate','foundry:master','canal:fifth','tenement:steam'],
+ loved:['heist:mercy','lists:commons','core:home','crag:home','guild:family','key:wake','grief:morning','fen:afloat','deep:choir','hero:dawn','hostages:free','last:whole','canal:clear',...houses],
+ traveller:['atlas:finish','sail:pilot','road:merchant','crag:gate','sail:charted','kite:round','void:flight','hound:twelve','wheel:locate','far:home','nomad:plain','ball:charter','plateau:compass','derby:whiteflight']
 }
 const culture={
  inn:['dead','loved','rogue'],green:['loved','warrior','maker'],quay:['traveller','dead','rogue'],free:['maker','rogue','warrior'],market:['rogue','maker','traveller'],woods:['warrior','loved','dead'],
@@ -87,8 +89,12 @@ export function actions(c,add){
     })
   }
   if(k==='rogue'){
-    add('take','Sell protection',{group,hint:'Take 35 coin. Lose household hospitality here for good.'},()=>{
+    add('take','Sell protection',{group,hint:'Take 35 coin. Lose household hospitality here for good.'+(c.f.doors?.includes(c.at)?' The cook will take down her door. You can hang it elsewhere.':'')},()=>{
       c.give('coin',35); c.f.closed[c.at]=1
+      if(c.f.doors?.includes(c.at)){
+        c.f.doors=c.f.doors.filter(at=>at!==c.at)
+        c.log('The cook takes her door off its hinges. “I’ve got a brother in the business,” she says. “You might have asked.” You can hang it somewhere else.')
+      }
       react(c,k,'They are clever enough to understand what it would cost not to pay. They hand it over without counting it. Three doors are shut in your face on the way out.')
       c.mark('money','Protection money')
     })
@@ -149,10 +155,41 @@ export function actions(c,add){
 }
 export function services(c,add){
   const safe=c.f.shelter[c.at]==='safe'
-  if((safe||c.f.shelter[c.at]&&!c.f.closed[c.at])&&c.hp<c.maxHp)add('house',safe?'Slip into the safe house':'Slip into a friendly house',{group:'Essentials',hint:'Full recovery.'},()=>{
+  const open=safe||c.f.shelter[c.at]&&!c.f.closed[c.at]
+  if(open)kitchen(c,add)
+  if(open&&c.hp<c.maxHp)add('house',safe?'Slip into the safe house':'Slip into a friendly house',{group:'Essentials',hint:'Full recovery.'},()=>{
     c.heal(c.maxHp);c.log(safe?'You let yourself in by the back. A bolster under the covers fills the bed in the front room. You sleep upstairs.':'Your friends keep watch while you sleep.')
   })
   if(c.f.yards[c.at]!=null&&c.f.yards[c.at]<c.day)add('timber','Collect the first cut',{group:'Essentials',hint:'Three wood from your pupils.'},()=>{
     c.f.yards[c.at]=c.day;c.give('wood',3);c.log('Good straight grain from the very heart of the tree.')
+  })
+}
+
+// One pair of doors for the entire world. Friends know you in disguise,
+// but the cook needs a public introduction before she'll trust you.
+function kitchen(c,add){
+  const doors=c.f.doors||[],group='The long kitchen'
+  if(doors.length===2){
+    if(!doors.includes(c.at))return
+    const at=doors.find(k=>k!==c.at)
+    add('passage','Step through to '+c.place(at).name,{group,cost:{bread:1},hint:'Leave a loaf for the children. The other door stays open.'},()=>{
+      c.move(at)
+      c.log('You cut the loaf as you go down the table. By the time you reach the heel, the air coming in at the far door smells of '+c.place(at).name+'.')
+    })
+    return
+  }
+  if(doors.includes(c.at))return
+  const deed=houses.find(k=>c.state.marks[k]?.hour<=c.hour-distance[c.at])
+  if(!doors.length&&(!deed||c.state.identity?.anon))return
+  const other=doors.length?c.place(doors[0]).name:''
+  const hint=other?'Finish the passage to '+other+'. A loaf buys the crossing either way. Choose this house for good.':
+    'The cook heard your story · '+c.state.marks[deed].title+'. Link this house to one other friendly house or safe house. A loaf buys the crossing. Choose carefully.'
+  add('hinge',other?'Hang the other kitchen door':'Make room for a kitchen door',{group,cost:{wood:1},hint},()=>{
+    c.f.doors=[...doors,c.at]
+    if(!other)c.log('“We lost the house in a move,” says the woman with the floury arms. “Got the whole kitchen away, though.” You fit her door to the wall. A table stretches as far as you can see, with children on benches down both sides.\n\n“Now find us somewhere for the other door. I like a draught when I bake.”')
+    else{
+      c.mark('kitchen','Gave the long kitchen a through draught')
+      c.log('The draught takes every hat off the pegs in '+other+'. The children come spilling out here with the hats on. A small one, visible only from the nose down, asks if you’d mind bringing bread next time.')
+    }
   })
 }

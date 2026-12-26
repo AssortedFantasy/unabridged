@@ -82,6 +82,10 @@ function appointments(c,add,j,i){
     },{hours:delay||1})
   }
   if(n>1)call(add,'portNext','More neighbours · '+(pno+1)+'/'+n,'',()=>{m.page=(pno+1)%n;c.log('The next names on the list.')})
+  if(i===0&&j.keeper&&j.reply==='open')call(add,'portKeeper','Ask '+j.keeper+' by post ★','Offer '+jobName(j.offer)+' from Malkin. No introduction in the lane.',()=>{
+    j.refs[i]={id:0,name:j.keeper,job:j.offer,match:true}
+    point(c,'','A letter with a folded corner. “To whom it may concern. I would trust the bearer with my entire house. It was theirs first.”')
+  },{hours:1})
   call(add,'portStand','Let the clerk stand in','Free. No star or personal introduction. '+['Keep the old trade.','Try any yard with space.','The clerk keeps in touch.'][i],()=>{
     j.refs[i]={id:0,name:'Clerk',job:j.job,match:false}
     point(c,'','The clerk pulls off a glove and signs with a ring finger dipped in ink.')

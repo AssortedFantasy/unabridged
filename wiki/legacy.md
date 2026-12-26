@@ -45,6 +45,8 @@ The [workshops](core.md) supply seasoned boards and knee timber, worth five and 
 
 Open a former keeper’s pages in the family book to decide what happens to the other child. Settle their claim here or send them to [Malt End](village.md), losing their help if they stayed. Walk the last mile with them there, then check the pages again for post.
 
+The named heir can also **refuse the house** on those pages before the first decision at home, or before giving the house its permanent use in the last generation. This settles the claim. Leave a note and go to Malt End yourself. Your sibling takes over with their own trade. Bringing them back costs two timber if they left. The original crew and key inlay stay with the house.
+
 Settling passengers at Malt End brings services to the deck once per lifetime. Mica helps with one deep dive, Saff with an extra outing, Etty with a change of trade, Worrel with four timber and Gentle with a second supper.
 
 ## Spoilers
@@ -56,6 +58,8 @@ At year 88 the last ward goes under. From year 104 the ground begins to reappear
 * Negotiate a shared title for one timber and one project. Look three rows away in the survey for the supporting ward. It can be aboard, on a raft, travelling or already sharing. Yard aboard, an advocate or the apple trial supper replaces that support. Share all six for the Roll of twelve names.
 
 Settling the second life’s other child in the dead letter office also backs every title. So does any sibling who sends a copy home and completes the last mile in Malt End.
+
+If you refused the house and send a copy home, open **Find a master** at Malt End. The sibling who took your place can sign by post, offering a star and a chance to take up their trade.
 
 There’s no deadline for settling. After the fifth succession at year 160 you can work without project limits. You keep your last heir’s trade and the house. The last place setting goes in your off hand.
 

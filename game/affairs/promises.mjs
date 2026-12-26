@@ -1,6 +1,7 @@
 // A timed invitation starts only on accepting a specific time. No world tick.
 // Each boarder keeps a separate promise. The record doubles as the waking epilogue.
 import {keys,sweet,holder,nameOf} from './people.mjs'
+import {secondDate,secondTask,secondTime,secondOffer} from './second.mjs'
 const invitation={
  c:{
    place:'still',where:'Stillwater',event:'The other widower',
@@ -42,7 +43,7 @@ const clock=(c,a)=>a.due-c.hour>=0?(a.due-c.hour)+'h to meet':'late by '+(c.hour
 function occupied(c,j){
  return keys.some(k=>{
    const a=c.f.people[k].appointment
-   return a&&(a.due||a.stage==='here')&&(j===k||j===a.escort)
+   return a&&(a.stage==='again'?j===k:(a.due||a.stage==='here')&&(j===k||j===a.escort))
  })
 }
 const together=(c,k)=>keys.filter(j=>j!==k&&c.f.people[j].end&&c.f.people[j].end!=='old friends'&&!occupied(c,j))
@@ -51,7 +52,8 @@ export function appointments(c){
  const list=[]
  for(const k of keys){
    const a=c.f.people[k].appointment
-   if(a?.due)list.push(nameOf(k)+' at '+dateText(c,k,a))
+   if(a?.stage==='again')list.push(secondTime(c,k,a,invitation[k].where))
+   else if(a?.due)list.push(nameOf(k)+' at '+dateText(c,k,a))
    else if(a?.stage==='here')list.push('Finish the meeting with '+nameOf(k)+' in '+invitation[k].where+'.')
    else if(a?.stage==='decide')list.push('A talk with '+nameOf(k)+' at Cuplight.')
  }
@@ -93,7 +95,8 @@ export function meeting(c,add){
  if(!k)return
  const r=c.f.people[k],a=r.appointment,d=invitation[k]
  if(!a)return
- if(a.due){
+ if(a.stage==='again')secondTask(c,k,a,d,add)
+ else if(a.due){
    const missed=c.hour>a.due
    add('arrive',missed?'Find '+nameOf(k)+' after the appointment':'Keep the appointment with '+nameOf(k),{hours:0,group:d.event,hint:dateText(c,k,a)},()=>{
      a.missed=missed;a.due=0;a.stage='here'
@@ -156,10 +159,10 @@ function resolution(c,r,k,a,add){
    })
    return
  }
+ if(a.missed&&!a.second)secondOffer(c,k,a,invitation[k],add,occupied(c,k),future[k][1][1])
  future[k].forEach(([id,title,result,text],i)=>{
    if(i===2&&!lastOption(k,r,a))return
-   if(i===1&&a.missed)return
-   if(k==='l'&&i===1&&!a.tool&&a.near!=='blind')return
+   if(i===1&&a.second!=='kept'&&(a.missed||k==='l'&&!a.tool&&a.near!=='blind'))return
    const x=trade[k][i]
    add('life'+i,title,{group,hint:x[0]+' Keep the relationship.'},()=>{
      a.result=i;a.stage='settled';a.finish=result
@@ -169,6 +172,10 @@ function resolution(c,r,k,a,add){
  })
  if(sweet(r))add('endlove','End the romance and part as friends',{group,hint:'Permanent. Relinquish shared mornings, free both of you to see others at Cuplight.'},()=>{
    a.stage='settled';a.finish='A parting';r.end='old friends';r.kind='friend'
+   for(const j of keys){
+     const plan=c.f.people[j].appointment
+     if(plan?.stage==='plan'&&plan.escort===k)plan.escort=''
+   }
    c.log('“I meant it,” '+nameOf(k)+' says. “What I told you in the room. I want you to remember I meant it.”\n\nYou will still have the same thirty-one years to look back on.')
    c.mark('ex'+k,'Parted from '+nameOf(k)+' at Cuplight')
  })
@@ -193,6 +200,7 @@ const trade={
 export function promiseScene(c){
  const r=holder(c),k=c.f.focus,a=r.appointment
  if(!a)return ''
+ if(a.stage==='again')return secondTime(c,k,a,invitation[k].where)
  if(a.stage==='plan')return invitation[k].call+'\n\n'+present(c,k,a)+'Choose when to meet. Other appointments keep running.'
  if(a.due)return dateText(c,k,a)+' Going late changes what happens. You can still finish the story.'
  if(a.stage==='here')return 'Go back to '+invitation[k].where+' to finish the visit.'
@@ -218,7 +226,8 @@ export function promises(c,add){
      a.stage='booked';a.due=c.hour+hours;a.delay=hours===24
      c.log('You arrange a meeting in '+d.where+'. '+hours+' hours to keep the appointment. The journal will keep time.')
    })
- }else if(a.stage==='decide')resolution(c,r,k,a,add)
+ }else if(a.stage==='again')secondDate(c,k,a,d,add)
+ else if(a.stage==='decide')resolution(c,r,k,a,add)
  else if(a.stage==='settled'&&a.result!=null&&!(a.next>c.hour)){
    const [,label,msg,pay]=trade[k][a.result]
    add('trade',label,{group,hours:3,hint:Object.entries(pay).map(([id,n])=>n+' '+c.item(id).name).join(', ')+'. Once every three days.'},()=>{

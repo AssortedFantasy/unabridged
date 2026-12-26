@@ -1,4 +1,4 @@
-import {fields,join,stocks,enough,describe,pay,grant,law,season,seasons} from './camp.mjs'
+import {fields,join,stocks,enough,describe,pay,grant,law,season,seasons,amount} from './camp.mjs'
 
 // Columns are watershed lanes. The river moves one lane at flood. Stones,
 // wells and seeded pasture survive descendants. The list is also the map key.
@@ -71,7 +71,7 @@ export function crossing(f,i=f.at){
   const wool=lost?0:Math.ceil(f.sheep/3)
   return {eat,used,lost,reward,milk,wool,forage}
 }
-const verdict=(f,p)=>join([p.forage+' grass for '+p.eat+' mouths',p.used?p.used+' hay used':'',p.lost?'lose '+p.lost+' head':p.reward?'+'+p.reward+' '+f.focus:'safe'])
+const verdict=(f,p)=>join([p.forage+' grass for '+p.eat+' mouths',p.used?p.used+' hay used':'',p.lost?'lose '+p.lost+' head':p.reward?'+'+amount(f.focus,p.reward):'safe'])
 export function forecast(f){
   const x=crossing(f)
   return weatherNote(f)+' '+verdict(f,x)+'. '+(x.lost?'Protect the breeding herd first.':'Harvest '+x.milk+' milk and '+x.wool+' felt.')+
@@ -81,12 +81,13 @@ export function moveHerd(c){
   const f=c.f
   const p=crossing(f)
   f.hay-=p.used
-  const losses=[]
+  const losses={}
+  let missing=p.lost
   for(const k of ['sheep','mares','oxen'].filter(k=>k!==f.focus).concat(f.focus)){
-    const n=Math.min(f[k],p.lost-losses.length)
+    const n=Math.min(f[k],missing)
     if(n>0){
       f[k]-=n
-      for(let j=0;j<n;j++)losses.push(k)
+      missing-=n; losses[k]=n
     }
   }
   f.milk+=p.milk; f.felt+=p.wool; f[f.focus]+=p.reward
@@ -104,7 +105,8 @@ export function moveHerd(c){
     f.fields[i]=i===f.at?Math.max(0,x-take):Math.min(grassLimit(f,i),x+rest)
   }
   f.grassCut=[]; f.visits=[]; f.hosted=[]; f.sport=[]
-  c.log(losses.length?'A string of bare pickets in the morning. Missing from the tally · '+losses.join(', ')+'.':'The stock comes through. '+describe({milk:p.milk,felt:p.wool,[f.focus]:p.reward})+'.')
+  const harvest=describe({milk:p.milk,felt:p.wool,[f.focus]:p.reward})
+  c.log(p.lost?'A string of bare pickets in the morning. Missing from the tally · '+describe(losses)+'.':harvest?'The stock comes through. '+harvest+'.':'An empty fold at dawn. The ram keeper is still hiring hands.')
   if(numbers(f)>=28&&!f.flags.rich){
     f.flags.rich=true; c.mark('herd','Crossed the steppe with twenty-eight head'); c.give('nomadBell')
     c.log('The first animals arrive before the last ones have left. The smith makes you a big white bell to hang on the leading mare.')
@@ -136,6 +138,10 @@ export function ride(c,add){
 export function herdText(f){
   return stocks(f)+'\n'+forecast(f)+'\n\nOne mouth per 3 sheep, 2 mares or 1 ox. Grazing consumes pasture, rested land recovers at least 2. Hay fills gaps. Mares and oxen give milk, sheep give felt. A pair in the chosen herd breeds at first grass and seedfall. Riding horses always travel separately.'
 }
+export function garden(c){
+  if(c.f.planted.length>=6&&c.mark('garden','Drew a garden through half the steppe'))
+    c.log('The bees can travel on your road now, a long stripe of dark purple from horizon to horizon.')
+}
 export function herd(c,add){
   const f=c.f,i=f.at
   for(const k of fields.slice(0,3))if(k!==f.focus)add('breed'+k,'Breed '+k,{group:'Breeding herd',hours:0,hint:'Lost last in a shortage. Gain '+(k==='mares'?2:k==='sheep'?3:1)+' at a safe spring or autumn crossing with a pair.'},()=>{
@@ -158,10 +164,7 @@ export function herd(c,add){
   })
   if(!f.planted.includes(i)&&i!==12)add('seed','Plant deep clover',{group,hours:2,disabled:enough(f,{milk:3}),hint:'3 milk for seed. Raise pasture limit by 3. Recover 1 more grass at rest.'},()=>{
     f.planted.push(i); f.milk-=3; c.xp('wild',2); c.log('The seed is small enough to stick in your fingerprints. You shake it out along the old paths.')
-    if(f.planted.length===6){
-      c.mark('garden','Drew a garden through half the steppe')
-      c.log('The bees can travel on your road now, a long stripe of dark purple from horizon to horizon.')
-    }
+    garden(c)
   })
   if(!f.sheds.includes(i)&&![0,3,9,12].includes(i))add('shed','Raise a windbreak',{group,hours:2,disabled:enough(f,{felt:3}),hint:'Spend 3 felt. Permanent winter shelter.'},()=>{
     f.sheds.push(i); f.felt-=3; c.log('Three long fences, open south. A dog and her litter move in immediately.')

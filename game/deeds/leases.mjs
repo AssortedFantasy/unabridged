@@ -84,6 +84,7 @@ export function tenantScene(c) {
   return welcome(c,h,p)+'\n'+tile(f.room)+' · '+l.weeks+' weeks · '+v.reason+' · comfort '+v.quality+' · asks up to '+v.limit+
     ' · due '+v.ask+' · income '+v.wage+' · purse '+l.purse+' · arrears '+l.arrears+' · anger '+l.anger+'/4'+
     (l.protected?' · '+l.protected+' more weeks protected':'')+(l.hurt?' · lost wages '+l.hurt:'')+
+    (l.shares?h.tenure==='trust'?' · shareholder':' · asked for a share':'')+
     (l.move?'\nMoved from '+tile(l.move.room)+' this week. On rent day they compare the new room with comfort '+l.move.quality+'.':'')+
     (l.last?'\n'+l.last:'')+(f.cases[p]?'\n'+people[p][f.cases[p]===1?9:11]:'')
 }

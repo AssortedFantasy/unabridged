@@ -99,6 +99,7 @@ function loss(c,p){
   }
   for(const k of Object.keys(f.links))if(k.split('-').includes(String(p.id)))delete f.links[k]
   const g={id:p.id,age:p.lastAge,day:f.day,name:p.name,job:p.trade==='elder'?p.last||'elder':p.trade,share,gift,friend:affection>=3,heir:heir?.name||'the lane',trust:affection}
+  if(heir)g.heirId=heir.id
   f.graves.unshift(g)
   if(f.graves.length>24){
     const old=f.graves.pop()
@@ -165,6 +166,13 @@ function economy(c,at){
     if(!f.jobs[p.trade])f.jobs[p.trade]=0
     const extra=Number(c.done('village:union'))+Number(p.trade==='malt'&&c.done('village:cooper'))+Number(p.trade==='watch'&&!!f.flags.company)
     f.jobs[p.trade]=clamp(f.jobs[p.trade]+p.rank+extra,0,20)
+    if(p.keptTrade){
+      const k=p.keptTrade.job
+      if((f.jobs[k]||0)<20){
+        f.jobs[k]=(f.jobs[k]||0)+1
+        p.keptTrade.last=f.day
+      }
+    }
     if(p.rank<4&&roll(f,12)===0)p.rank++
     if(demand.length&&p.rank===1&&f.day-(p.hired||0)>21&&roll(f,15)===0)work(f,p,demand.shift())
   }

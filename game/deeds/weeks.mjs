@@ -130,7 +130,12 @@ function householdWeek(c,h,period,e,entries) {
     }
     if(l.weeks>=6&&f.opinion[p]>=4) {
       l.shares++
-      if(l.shares===1) letter(f,first(p)+' has stayed long enough to ask for a share of '+sites[h.at][0]+'.')
+      if(l.shares===1) {
+        const title=h.tenure==='credit'?'Clear the mortgage first. ':h.tenure==='tenancy'?'Buy the ground first. ':''
+        letter(f,sites[h.at][0]+' · '+first(p)+(h.tenure==='trust'?
+          ' has a share in the trust. On a tie at the ward table the shareholders have the casting vote.':
+          ' asks for a share. '+title+'You can transfer the freehold at the ward table.'))
+      }
     }
   }
   h.strife=clamp(h.strife+unhappy-Number(!unhappy&&headcount(h)>0)-Number(staffed(h,7)),0,9)

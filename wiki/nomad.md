@@ -35,6 +35,8 @@ Each discipline takes three lessons. Walk loose when nerves reach four. Sharing 
 
 Events in [The Five Mouths](road.md) change mare prices, riding time and access to a rare stud. Found [The Tower of Babel](tower.md) to show Cloth City's weavers the plan.
 
+Riding the fourth mare of a line earns the allegiance of the [Thunder riders](hero.md). Carrying the house across four lives opens [a new route between friends’ houses](profile.md).
+
 Open [The Twelve Yards](exchange.md) to **Trade beyond the song**. Pack animal produce into your bag or bring in wheat, felt and cheese. Buy ewes at Red Apron once per crossing. Price depends on outside fleece stocks. Equipment with speed gives up to two extra wind in mounted trials.
 
 Forward contracts cost a two-coin bond. Take the listed stock to the pickup pasture, load, then ride to the destination and deliver before two crossings have passed. Heart raises the rate. Abandoning or missing the deadline returns the stock and loses the bond.
@@ -44,6 +46,8 @@ Forward contracts cost a two-coin bond. Take the listed stock to the pickup past
 Serve all three outside buyers to decide who sets future terms. Signing with the households adds 4 coins per contract. Inviting outside buyers gives the Shepherd’s cloak and 5 coins per crossing during a Sorrel Sea food shortage.
 
 ### Inheritance
+
+Flooding the northern fields during the year of barley dust plants clover in all four northern pastures. Each new meadow gives 3 grass immediately, before the herd grazes. These count towards the six pastures for the garden deed.
 
 Choices and first meetings build three traditions. Adopt one in the family song once you have three memories for it. One slot opens per life. The long table brings two hay per crossing. The high saddle saves an hour on rides and adds two wind. The listening place improves pasture recovery and helps call wild fillies.
 

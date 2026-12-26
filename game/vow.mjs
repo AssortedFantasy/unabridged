@@ -245,6 +245,7 @@ const scandal=[past,begin(1),V('want1'),{id:'vow:letter',answer:'Luc, I let you 
 const tests=[
   ...duets,
   {name:'The price of the key',steps:[scandal,go('green'),V('open','singBack'),'rest','rest','rest',go('inn'),V('open','sixpence'),go('green'),V('open','walkOut')],check:c=>c.done('vow:roundsung')&&c.done('vow:alone')&&c.has('vowSeal')&&c.f.published==='rumour'},
+  {name:'No one learns what I wrote to Sabine',steps:[past,take('house'),begin(0),V('want0','letter','send'),'rest',lodging,V('yes'),go('green','inn'),V('open','tell'),dregs,V('watch','rest'),shore,V('open','beach','endalone'),go('quay','market','green','inn'),V('open','sheet'),go('green'),V('open','indoor'),go('market'),V('open','indoor'),go('quay'),V('open','indoor'),go('market','green','vine'),V('open','indoor'),go('green','inn'),V('open','sixpence')],check:c=>c.done('vow:roundquiet')&&c.f.published==='told'},
   {name:'A closed door in the middle of the round',steps:[scandal,V('reunion'),go('green'),V('open','singBack'),go('market'),V('open','indoor'),'rest','rest','rest',go('quay'),V('open','singBack'),'rest',go('market','green','inn'),V('open','sixpence'),go('green','market'),V('open','walkOut')],check:c=>c.done('vow:roundmixed')&&c.has('vowLatch')},
   {name:'A household of three',steps:[past,begin(0),V('want2','letter','send'),'rest',V('third'),dregs,'wear:pathRing',V('watch','song'),shore,V('open','beach','endhousehold')],
     check:c=>c.done('vow:household')&&c.has('vowLeaf')},
