@@ -19,3 +19,13 @@ Take a picnic to [St Virga’s College](school.md) before or after graduation. G
 ## Spoilers
 
 The two highest skills in order determine each trade at eighteen. Ties favour Roaming, Voice and Hands for Nel and the reverse for her brother. At the end of nine leaves you get the Sunday quilt, a back item with Warmth 3 and Heart 1.
+
+### The travelling baths
+
+Hitch up at Damson Row. Meet the family at Orr Ferry, Copper Delve, Lorn, the Red Cantons, Stillwater and the Yearwood in order. Follow the usual roads and **Climb into the travelling baths**. You can step out with work in progress.
+
+Match the bathers’ numbers exactly. For a pair you can use the tubs in either order. A bather cools a tub by one down to a minimum of zero. Each ordinary move costs a bell. Check the local rule and move previews before making a change. Family help is free while you have bells left. With 4 kinship both children can help once per stop. Otherwise choose one.
+
+Three identical colours in a quilt line add a log. Three different colours add a bell. Each bonus caps at two. Rows, columns and diagonals count. A pigeon loft adds a bell, a tool shed adds a log and a print room earns two coin at each stop. Bena can fan the fire at four drawings. At eight she also adds a bell.
+
+Rehearse as often as you want. **Settle** after serving at least two guests to earn a coin per guest. Your choices of guests and any savings spent become permanent then. Stay for dinner. Serve everyone at all six stops for a Copper medal of the laundries. Return to Damson Row to reopen the house for daily dinners. With eight drawings you also get Bena’s book of bathers.
