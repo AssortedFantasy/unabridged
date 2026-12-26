@@ -14,7 +14,8 @@ const names=['port','starboard']
 export function keelView(h){
   const lesson=h.mode==='lesson',m=reward(h.sides)
   const bag=lesson?h.deck:h.deck.slice().sort()
-  const drawn=h.cargo?'On the hook · '+h.cargo+(h.turn?' or turn it to '+(7-h.cargo):'')+'.':'On deck · '+(m?'bank '+m+'× or draw':'draw again')+'.'
+  const safe=h.cargo?0:h.deck.filter(cargo=>legal({...h,cargo})).length
+  const drawn=h.cargo?'On the hook · '+h.cargo+(h.turn?' or turn it to '+(7-h.cargo):'')+'.':'Bank '+m+'× or draw. '+safe+' of '+h.deck.length+' fit.'
   return [title(h)+' · '+results(h)+'\n'+drawn+' '+(lesson?'Next in order':h.peek&&h.cargo?'Next '+h.deck[0]+' · bag':'Bag')+' · '+(bag.join(' ')||'empty')+'.',
     lesson?'Brick’s scow · make exactly 12 on each side with all seven loads. Turn one weight to its opposite face (7 minus the weight).':
     'Limit 12 each side. Once per hand you may turn a weight to its opposite face (7 minus the weight). If a draw won’t fit you lose. '+(h.turn?'Turn available.':'Turn spent.')+'\nReturn on the lighter side · 9–10 pays 1×, 11 pays 2×, 12 pays 5×.'].join('\n\n')

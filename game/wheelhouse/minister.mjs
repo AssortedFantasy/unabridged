@@ -80,6 +80,3 @@ export function wash(c,add){
     teach(c,2,i===1,i===1?'Window has the odd 3. Door’s short coat leaves only 4. You take an 8 off the barmaid.':'The barmaid rolls up the line before you can ask her to testify.')
   })
 }
-
-
-

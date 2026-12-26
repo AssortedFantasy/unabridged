@@ -1,4 +1,5 @@
-import {games,dealers,title,names,signed,settle} from './bank.mjs'
+import {preserve} from './hall.mjs'
+import {games,dealers,title,signed,settle} from './bank.mjs'
 import {keel,keelView,keelPlay} from './keel.mjs'
 import {piers,pierView,pierPlay} from './piers.mjs'
 import {minister,minView,minPlay,wash,laundry} from './minister.mjs'
@@ -16,11 +17,17 @@ const brief=[
 export function start(c,k,buy,mode=buy?'cash':'practice'){
   const h=c.f.hand={k,buy,mode,units:1}
   ;[keel,piers,minister][k](c,h)
+  preserve(c,h)
   c.log(title(h)+'. '+dealers[k]+' clears the table.')
 }
 export function tableText(c){
   const f=c.f,h=f.hand
-  if(h)return [keelView,pierView,minView][h.k](h)
+  if(h){
+    const table=[keelView,pierView,minView][h.k](h)
+    if(h.mode==='proof')return ['The customs appeal · load 12 on each side.','The pilot’s appeal · win against Old Oyster.','The salt widow’s appeal · make Evie fold her 6.'][h.k]+'\n'+table
+    if(h.mode==='record')return 'Replay · best '+signed(f.files[h.k].best)+' units. '+(h.k===2?'Opponent holds '+h.foe+'.':h.k===0?'Draw order · '+h.deck.join(' ')+'.':'')+'\n'+table
+    return table
+  }
   if(f.page==='wash')return laundry
   if(f.page==='staff')return 'In the galley the senior dealers share a pot of crab and take turns telling you how they wound up on the Axle. Lessons cost nothing. Come back for another go if you miss.\n\n'+brief.map((t,i)=>f.trained[i]?['Brick opens the hopper window for you.','Liv calls out the reply before you move.','Inge signals across the table and explains her odds.'][i]:t).join('\n\n')
   if(f.page==='bet')return games[f.k]+' · '+pitches[f.k]+' All quoted returns include the stake.'+(f.k===1?' Higher stakes bring stronger opponents.':'')+'\nPaid wins here · '+f.wins[f.k]+'.'

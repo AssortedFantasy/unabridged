@@ -32,6 +32,12 @@ Check behind a check to compare cards without more money. Against a bet, call by
 
 Opponents remember your last exposed raises in cash games. A losing raise makes them more likely to call, a winning one makes them less likely. Guile 3 shows the odds. Heart 4 or sight 2 narrows the possible cards. Inge’s lesson gives both benefits.
 
+### The gaming bench
+
+The court lets you replay three historical bets. Reproduce the disputed result to win the appeal. You can try again on exactly the same deal. No money changes hands.
+
+The clerk also keeps your last ordinary paid or practice hand at each table. Inspect it to see the hidden cards or weights. A replay preserves the opponent’s nerve and opening move and gives you the dealers’ reads. Pin a hand if you want to keep it when you play for money again. You can beat your old score in the file, but the original payout stands.
+
 ### The counting room
 
 Finish a hand at two different games to meet Vale. Practice counts. **Start a six-bell watch** to manage the house and sail the water beneath the tables. Vale’s rescue chart shows every stop. You can leave and come back during a shift.
@@ -55,6 +61,14 @@ Win on three different conditions to earn the clerk’s green eyeshade. At six, 
 Brick’s scow balances with the first two loads to port, the third to starboard, the fourth flipped to 2 on port and the rest to starboard.
 
 In Liv’s lesson land Tea 4, then Lime 3. Inge’s culprit is at the bar.
+
+### Appeals
+
+- A cargo of lead. Put 5, 5 and 2 to port. Load the rest to starboard, turning the first 6 to 1. Draw once more for the perfect return.
+- The pilot’s pension. Land the head at Salt, the tail at Salt, the tail at Tea and the head at Lime.
+- The salt widow. Raise to three. Evie folds.
+
+The gaming gavel allows a second hand in person each shift. Carry it in your bag.
 
 ### The last watch
 

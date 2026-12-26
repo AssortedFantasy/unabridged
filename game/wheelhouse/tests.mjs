@@ -18,6 +18,8 @@ const berth=[
   'wheel:netLoft','wheel:loftmates',{id:'wheel:private',answer:'Tressa'},'wheel:netLoft','wheel:loftfish','wheel:castorchard'
 ]
 export const tests=[
+  {name:'Appeals',steps:[to,play('hall prove0 load0 load0 load0 load1 load1 load1 turn1 draw load1 prove1 dock00 dock10 dock12 dock01 prove2 push')],check:c=>c.done('wheelhouse:bench')&&c.has('wheelhouseGavel')},
+  {name:'Clerk',steps:[to,play('game2 bet1 check floor hall study2 pinFile again push shelf hallExit game2 bet0 push')],check:c=>c.f.files[2].locked&&c.f.files[2].deal.mine===8},
   {name:'Two boats',steps:berth,check:c=>c.done('wheelhouse:sponsor')&&c.has('wheelhouseShade')&&c.state.flags.wheel.net.moniker==='Tressa'},
   {name:'Fish ticket',steps:[to,play('odds booknet term0 term4 write3'),fish,orchard],check:c=>!c.f.slip&&c.f.bookNet===12&&c.f.rulings.length===2},
   {name:'Forfeit',steps:[to,play('odds booknet write1'),fish,'wheel:cutNet'],check:c=>!c.f.slip&&c.f.bookNet===-1},
@@ -30,7 +32,3 @@ export const tests=[
   {name:'Brick',steps:[to,play('staff lesson0 load0 load0 load1 turn0 load1 load1 load1')],check:c=>c.done('wheelhouse:trim')},
   {name:'Laundry',steps:[to,play('staff lesson2 cloth1')],check:c=>c.done('wheelhouse:tell')}
 ]
-
-
-
-

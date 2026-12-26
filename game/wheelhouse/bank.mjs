@@ -1,6 +1,8 @@
+import {games,signed,title} from './labels.mjs'
+export {games,signed,title}
+import {file,outcome} from './hall.mjs'
 /* One private hand. buy is the real unit cost (zero for lessons and exhibition).
    Units, including all possible raises, still count in exhibition scores. */
-export const games=['Split Keel','Three Piers','Little Minister']
 export const dealers=['Brick','Liv','Inge']
 export const skills=['craft','lore','guile']
 export function shuffle(c,ns){
@@ -11,9 +13,6 @@ export function shuffle(c,ns){
   }
   return a
 }
-export const names=a=>a.map(k=>games[k]).join(', ')
-export const signed=n=>n>0?'+'+n:String(n)
-export const title=h=>games[h.k]+' · '+(h.buy?h.buy+' coin a unit':h.mode==='lesson'?'staff lesson':h.mode==='match'?'match':h.mode==='stand'?'for the house':'practice')
 export function settle(c,total,report){
   const f=c.f,h=f.hand,k=h.k,delta=total-h.units
   f.hand=null
@@ -31,6 +30,8 @@ export function settle(c,total,report){
     c.log(report)
     return scoreMatch(c,h,delta)
   }
+  if(h.mode==='proof'||h.mode==='record')return outcome(c,h,delta,report)
+  file(c,h,delta)
   const first=!f.played.includes(k)
   if(first)f.played.push(k)
   if(h.buy){
@@ -83,4 +84,3 @@ function scoreMatch(c,h,delta){
   m.points.push(score)
   c.log((score?result[h.k][Number(score<0)]:'The players lay their hands flat in a dead heat.')+' Score '+signed(score)+' · running total '+signed(m.points.reduce((a,b)=>a+b,0))+'.')
 }
-

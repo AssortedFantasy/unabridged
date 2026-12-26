@@ -33,7 +33,7 @@ function castOff(c){
     deck:shuffle(c,[1,2,3,4,5,6]),guests:shuffle(c,patrons.map((_,i)=>i)),
     ropes:1+Number(f.saved.includes(1))+Number(!!c.state.bag.wheelCart),rotates:0,
     guard:false,peek:false,reverse:false,guardLeft:1+Number(f.trained[0]),peekLeft:1+Number(f.trained[2])+Number(!!c.state.bag.wheelDog),reverseLeft:1+Number(f.trained[1]),
-    pipe:f.saved.includes(7),dog:f.saved.includes(5),sub:false
+    pipe:f.saved.includes(7),dog:f.saved.includes(5),sub:false,spareHand:!!c.state.bag.wheelhouseGavel
   }
   page(c,'watch','Vale strikes the warm brass bell. An answering note rises under your feet. The floor appears to be six feet above your head.')
 }
@@ -132,7 +132,9 @@ function seats(c,add,manual){
     const forecast=known(c)?(n.deck[0]>=t.limit?'win':'loss'):odds+'/'+n.deck.length+' wins'
     add((manual?'cover':'seat')+i,games[i]+' · '+t.name+(manual?'':' · '+t.limit+'+ ('+forecast+')'),{hint:tip},()=>{
       if(!manual)return playTicket(c,i,null)
-      n.sub=true;n.seat=i
+      if(n.spareHand)n.spareHand=false
+      else n.sub=true
+      n.seat=i
       start(c,i,0,'stand')
     })
   }
@@ -157,7 +159,7 @@ function crew(c,add){
     n.rotates++;n.bank--;n.guests.unshift(...n.guests.splice(2,1))
     c.log('The house calls a change of seats.')
   })
-  if(!n.sub)act('sub','Play a hand for the house','Replace one card result with a real game this shift.',()=>{
+  if(!n.sub)act('sub','Play a hand for the house ('+(n.spareHand?2:1)+')','Replace a card result with a real game.',()=>{
     n.phase='sub';c.log('Vale finds you the dealer’s spare visor.')
   })
 }

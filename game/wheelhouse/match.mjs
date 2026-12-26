@@ -27,7 +27,10 @@ export function matchActions(c,add){
   if(m.points.length===3){
     const score=tally(m)
     if(score>0)for(const id of ['trust','free'])add('charter'+id,id==='trust'?'Give the Prize to the crew':'Fly your own colours',{hours:0,hint:id==='trust'?'One extra shell each shift.':'Each further win under your own colours pays 8 coin.'},()=>{
-      if(f.charter==='free')c.give('coin',8)
+      if(f.charter==='free'){
+        c.give('coin',8)
+        c.log('The owner honours the exhibition clause. Eight coin under your glass.')
+      }
       f.charter=id
       f.match=null
       c.mark(id,id==='trust'?'Gave the Prize to her crew':'Won the Prize at the tables')
@@ -54,4 +57,3 @@ export function matchActions(c,add){
     f.match=null;page(c,'office','The owner returns your marker. “Another time.”')
   })
 }
-
