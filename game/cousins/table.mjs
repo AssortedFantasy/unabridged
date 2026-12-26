@@ -1,5 +1,6 @@
 import {decks,gifts,tempers,kin,who,names} from './kin.mjs'
 import {rows,dispute,pairName} from './rows.mjs'
+import {gossip,spread,whisper} from './birthday.mjs'
 
 export const ids=kin.map(k=>k.i)
 export const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
@@ -41,7 +42,7 @@ export function project(c,toast=false,seats=c.f.seats){
   for(const i of seats){
     if(f.sponsor[i]!=null||f.trust[i]<1)continue
     const teacher=pairs.filter(p=>p.next>0&&(p.a===i||p.b===i))
-      .map(p=>p.a===i?p.b:p.a).find(j=>(f.launch==='school'||kin[i].deck!==kin[j].deck)&&skilled(f,j,kin[i].wants))
+      .map(p=>p.a===i?p.b:p.a).find(j=>(f.launch==='school'||f.parties[j]||kin[i].deck!==kin[j].deck)&&skilled(f,j,kin[i].wants))
     if(teacher!=null)pledges.push([i,teacher])
   }
   for(let j=1;j<seats.length-1;j++){
@@ -82,6 +83,7 @@ function finishRow(c,r,ending){
 
 function serve(c,toast){
   const f=c.f,s=f.seats,{pairs,pledges,peace}=project(c,toast)
+  const reach=spread(c,toast)
   const head=s[0],k=kin[head]
   ++f.round
   c.log('Supper '+f.round+'. '+who(head)+' carves the pudding. '+who(s.at(-1))+' says grace, a little late.')
@@ -110,6 +112,7 @@ function serve(c,toast){
     nurse(f,j)
     c.log(who(j)+' comes to dry up with '+who(head)+'. Now '+relation(rel)+'. You slip '+who(j)+' a piece of pudding.')
   }
+  gossip(c,reach)
   f.visits=[];f.spoon=-1
   if(!f.keep)f.seats=[]
   c.heal(5);c.xp('heart')
@@ -119,11 +122,11 @@ function serve(c,toast){
 }
 const goal=(c,i)=>{
   const f=c.f,k=kin[i],s=f.sponsor[i],career=f.career[i]
-  return career===1?k.stay+' · brings 2 '+c.item(k.item).name+' at the head of the table':career===2?k.go+' · learnt '+gifts[k.wants]:s!=null?'Lesson with '+who(s)+' · choose a future':'Needs '+gifts[k.wants]+(f.launch==='school'?'':' from another deck')
+  return career===1?k.stay+' · brings 2 '+c.item(k.item).name+' at the head of the table':career===2?k.go+' · learnt '+gifts[k.wants]:s!=null?'Lesson with '+who(s)+' · choose a future':'Needs '+gifts[k.wants]+(f.launch==='school'?'':' from another deck or a birthday teacher')
 }
 const card=(c,i)=>{
   const f=c.f,s=f.seats
-  return 'Trust '+f.trust[i]+'/5. '+talentLine(f,i)+'. '+goal(c,i)+'.'+(s.includes(i)?' Seat '+(s.indexOf(i)+1)+'.':'')
+  return 'Trust '+f.trust[i]+'/5. '+talentLine(f,i)+(f.parties[i]?', birthday teacher':'')+'. '+goal(c,i)+'.'+(s.includes(i)?' Seat '+(s.indexOf(i)+1)+'.':'')
 }
 const feudOf=i=>rows.find(r=>r.pair.includes(i))
 function ties(f,i){
@@ -145,9 +148,10 @@ export const familyScene=c=>{
   if(f.page==='table')return [
     f.seats.length?names(f.seats):'Lay two to five places from left to right. The first carves, the last says grace.',
     'Serve soup for free. Friends grow closer. Enemies get worse. Strangers clash if tender meets cutting or orderly meets wild. Pass the silver spoon across one gap for +2 instead. A bread pudding gives every other pair +1 too.',
-    'Everyone gains 1 trust. At 1 trust before supper, a friendly neighbour (+1 or better) '+(f.launch==='school'?'from any deck':'from another deck')+' can teach a wished-for skill. Open a name for a private visit.',
+    'Everyone gains 1 trust. At 1 trust before supper, a friendly neighbour (+1 or better) '+(f.launch==='school'?'from any deck':'from another deck')+' can teach a wished-for skill. Birthday teachers can teach their own deck too.',
+    f.party?'Party for '+who(f.party.target)+' · '+(f.party.know.includes(f.party.target)?'they know':'still a secret'):'',
     decks[f.deck].join(' · ')
-  ].join('\n\n')
+  ].filter(Boolean).join('\n\n')
   return [
     'Cousin '+f.name+' · '+f.round+' suppers · '+Object.keys(f.career).length+'/16 futures · '+Object.keys(f.settled).length+'/4 quarrels settled.',
     f.seats.length?'Places laid · '+names(f.seats):'',
@@ -217,8 +221,8 @@ export function familyActions(c,add){
   }
   if(f.page==='table'){
     const s=f.seats,disabled=s.length<2?'Seat at least two':'',group='Serve supper'
-    add('soup','Serve onion soup',{group,disabled,hint:preview(c),hours:2},()=>serve(c,false))
-    add('toast','Serve bread pudding',{group,disabled,hint:preview(c,true)+(polite(c)?' The house provides bread.':''),hours:2,cost:polite(c)?{}:{[sauce(c)]:1}},()=>serve(c,true))
+    add('soup','Serve onion soup',{group,disabled,hint:preview(c)+' '+whisper(c,false),hours:2},()=>serve(c,false))
+    add('toast','Serve bread pudding',{group,disabled,hint:preview(c,true)+(polite(c)?' The house provides bread.':'')+' '+whisper(c,true),hours:2,cost:polite(c)?{}:{[sauce(c)]:1}},()=>serve(c,true))
     for(const {a,b,j,next} of project(c).pairs)menu(add,'spoon'+j,(j===f.spoon?'Lift spoon · ':'Pass spoon · ')+who(a)+' & '+who(b),()=>{f.spoon=f.spoon===j?-1:j},'Soup now ends at '+signed(next)+'. Spoon gives +2 here instead.','Silver spoon')
     if(s.length){
       menu(add,'clear','Clear the places',()=>{f.seats=[];f.spoon=-1})

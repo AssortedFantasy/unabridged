@@ -19,7 +19,7 @@ const rooms=[
     ['Can someone make a chest for his clothes?','I could do with someone who knows about housekeeping.'],
     2,3,0,1,
     'The spouses count out the good silver. Exactly two sets. The widow takes him out on the town. The chest is ready by morning. They burn the clothes.'],
-  ['Pilot room','A passenger','A porter',
+  ['Pilot room','A passenger','Toll, the porter',
     ['I want someone who can answer when the other island calls.','I need to hear a kind voice in the dark.'],
     ['It’s only a dream. I’d like somebody to tell it to anyway.','I want the sort of person who can make a joke about it.'],
     1,0,3,2,
@@ -28,6 +28,17 @@ const rooms=[
 export const motherInit=()=>({berths:[[],[],[],[]],boarded:[],received:[],bunk:0,berthDeck:0,launch:''})
 const available=c=>c.done('pair:firstChair')?rooms:rooms.slice(0,3)
 const visible=c=>Object.keys(c.f.clients).length===3
+const visitor=c=>c.state.flags.pair?.chair?.pilot
+function crossing(c,add){
+  if(!c.f.name||!c.done('pair:firstChair')||!c.items.pairFork)return
+  const f=c.f,guest=visitor(c)
+  if(!f.page){
+    button(add,'pilotRoom','Show the porter to the pilot room',()=>{f.bunk=3;open(f,'berth')},'Two hosts can take in '+(guest?.name||'a passenger')+' from Saltwich and the porter.')
+    if(c.done('cousins:pilot'))add('pilotBoat','Take the pilot boat to the porter’s steps',{hint:'Straight to the rescue at the Hall of the Two Wives.'},()=>{
+      c.move('pairSteps');c.log('The ferry lands on a piece of wedding cake the size of a small island. Behind it the chairs are lined up in rows.')
+    })
+  }
+}
 const request=r=>r.l+' needs '+gifts[r.a]+' and someone '+tempers[r.b]+'. '+r.r+' needs '+gifts[r.d]+' and someone '+tempers[r.e]+'.'
 function service(f,r,crew=f.berths[r.i]){
   return [
@@ -60,14 +71,16 @@ export function motherScene(c){
   if(f.page==='mother')return line(c)
   if(f.page==='berth'){
     const r=rooms[f.bunk]
-    return [r.name+'\n'+r.l+' · “'+r.left.join(' ')+'”\n'+r.r+' · “'+r.right.join(' ')+'”',
+    const guest=f.bunk===3&&visitor(c)
+    return [r.name+'\n'+(guest?guest.name+', '+guest.trade:r.l)+' · “'+r.left.join(' ')+'”\n'+r.r+' · “'+r.right.join(' ')+'”',
       request(r),status(f,r),f.boarded.includes(r.i)?r.end:''].filter(Boolean).join('\n\n')
   }
 }
 const button=(add,id,label,fn,hint='',group='Mother’s account')=>add(id,label,{group,hours:0,hint},fn)
 export function motherActions(c,add){
   const f=c.f
-  if(!visible(c))return false
+  crossing(c,add)
+  if(!visible(c)&&!(f.page==='berth'&&f.bunk===3))return false
   if(!f.page||f.page==='office'){
     button(add,'mother','Open Mother’s account',()=>open(f,'mother'),'A place to sleep for everyone the Nocks have worked for.')
     return false
@@ -89,7 +102,8 @@ export function motherActions(c,add){
   }
   if(f.page!=='berth')return false
   const r=rooms[f.bunk],crew=f.berths[r.i],todo=service(f,r)
-  button(add,'mother','See all cabins',()=>open(f,'mother'))
+  if(visible(c))button(add,'mother','See all cabins',()=>open(f,'mother'))
+  else back(f,add)
   if(f.boarded.includes(r.i)){
     button(add,'swap','Change the watch',()=>{f.boarded=f.boarded.filter(i=>i!==r.i)},'Reopen this room. You keep your rewards.')
     return true
@@ -106,7 +120,7 @@ export function motherActions(c,add){
     if([0,1,2].every(i=>f.boarded.includes(i))&&c.mark('mother','Made good on Mother’s account')){
       c.log('Hal fishes an envelope out of the cutlery drawer and slides it down the table to you. “That’s the ship, Cousin. Now what are we going to do with her?”')
     }
-    open(f,'mother')
+    open(f,visible(c)?'mother':'')
   })
   for(const i of crew)button(add,'dismiss'+i,'Release '+who(i),()=>crew.splice(crew.indexOf(i),1))
   if(crew.length<2){

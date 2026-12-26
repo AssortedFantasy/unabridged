@@ -55,7 +55,7 @@ function call(f,letter){
   if(power&&f.divide)fetch(front(q,(first.lane+2)%4))
   const tide=q.tide+Number(!(seat==='M'||(power&&f.commons)))
   const threatened=folk.filter(p=>!q.orders[p.i]&&!orders[p.i]&&roads[p.lane].limit===tide&&tide>q.tide)
-  return {orders,tide,threatened,start:(first.lane+1)%4}
+  return {orders,tide,threatened,start:(first.lane+1)%4,leader:first}
 }
 const forecast=(q,plan)=>{
   if(!plan)return 'Nobody at the front accepts.'
@@ -81,6 +81,8 @@ function cross(c,k){
     if(road)c.log(road.surge+(plan.threatened.length?' Left in the water · '+peopleIn(plan.threatened.map(p=>p.i))+'.':''))
   }
   if(q.trial)return
+  // Public guest name carried over to the pilot room in cousins.
+  q.pilot??={name:plan.leader.name,trade:plan.leader.trade}
   if(c.mark('firstChair','Called a stranger out of the sea'))c.log('A yellow flag on a pole comes up through the floor. “The Nocks!” cries the porter. “If they hear, they’ll get a room ready for us over at Rimhaven.”')
   if(complete(q)){
     q.dry=q.trunks.length;q.page='desk'
@@ -158,6 +160,9 @@ export function chairActions(c,add){
   if(c.at==='pairBelow')return diveActions(c,add)
   if(c.at!=='pairSteps')return
   add('chairsBack','Return to the hall',{hours:0},()=>c.move('pairHall'))
+  if(c.done('cousins:pilot')&&c.items.cousinsFlag)add('chairsAunt','Take the pilot boat to the Mustard Aunt',{hint:'Direct to Rimhaven. The tide waits.'},()=>{
+    c.move('cousinsHulk');c.log('The yellow pennant rises and falls in a long slow swell. A boat pushes off from the foot of a dining chair.')
+  })
   if(!q){
     for(const trial of [true,false])add(trial?'chairsTry':'chairsReal',trial?'Rehearse with pastry guests':'Bring out the real chairs',{hours:0,hint:trial?'Practise at no cost.':'The first actual promise commits your rescue plan.'},()=>{
       f.chair=fresh(c,trial)

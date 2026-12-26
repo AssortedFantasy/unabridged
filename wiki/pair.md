@@ -46,7 +46,7 @@ Go to the diving tender from the register. Each dive starts on the north edge. M
 
 The Fork of the extra guest can be worn in the off hand for +1 Heart and +1 Speech. A travelling friend or lover can also take the lead in [Good Company](bond.md), with a second personal story and additional skills. You can let someone else lead without leaving your partner behind.
 
-Ask the [Nocks at Rimhaven](cousins.md) for two seals once you’ve joined them and another two after any commission. Your first real rescue opens their pilot room once you have access to Mother’s account. Bring back their flag to call in another two seals. School pupils expand local home and work groups to four people per supply. A relief ship does the same for passage and gives two extra air on dives.
+Ask the [Nocks at Rimhaven](cousins.md) for two seals once you’ve joined them and another two after any commission. Your first real rescue opens their pilot room. Putting your passenger and porter up there opens a direct boat to the steps. Bring back their flag to call in another two seals. School pupils expand local home and work groups to four people per supply. A relief ship does the same for passage and gives two extra air on dives.
 
 After supper you can take a companion anywhere, including the survey stations in [The King’s Survey](atlas.md). A companion can help once per day. Their help improves a skill and uses a supply you can buy in [Brackenford](core.md).
 

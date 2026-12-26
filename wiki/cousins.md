@@ -16,6 +16,12 @@ Trust measures how close someone is to you. A different score from −3 to +3 me
 
 To help with a wish, start with at least one trust. Seat the wisher next to someone from **another deck** with the right skill. They need to finish at +1 or better together. Visit the pupil after supper and make a permanent choice. An occupation aboard brings two goods whenever that person carves. Outside work adds a second skill they can teach. Either way they're still available.
 
+## Surprise parties
+
+After one supper, plan a party for anyone with two trust. Tell one other person. Each supper the news spreads one step. Anyone who knows tells friendly neighbours on the bench. People off the bench tell their closest friend also off the bench, provided their tie is at least +2. In a tie they choose the first friend in deck and list order. You can ask one person for silence for a supper. Check the forecast on each dish.
+
+You need four different helpers in the know, one for each skill. Keep it a surprise for three coin or let the guest find out for a return present. Either way they grow closer to the helpers and can now teach on their own deck. You can cancel and try again until you hold the party. Give all sixteen a turn for a paper birthday crown.
+
 ## Kin to let
 
 After two suppers, open the office. Hire any two relatives, including people you hardly know. At trust 4 or better they put in extra effort. A close pair works well together. A feuding pair can stage an excellent row. You can pause at the office to do other things or **Recast from the beginning** to start the scene over with somebody else.
@@ -52,4 +58,4 @@ Choose the fate of the ship permanently. Launch her for a captain’s coat and a
 
 ### The pilot room
 
-Make the first real rescue at [The Wedding Breakfast](pair.md) to add a fourth room to Mother’s account. Try Sep and Cork as hosts. Take the yellow pilot flag back for two extra seals. Both the ship and the school can help settle the guests from Saltwich.
+Make the first real rescue at [The Wedding Breakfast](pair.md) to open the pilot room. You can do this as soon as you join the Nocks, even before your first commission. Try Sep and Cork as hosts. Pass the spoon between them at their first supper. The pilot boat links the ship directly to the porter’s steps. Take the yellow pilot flag back for two extra seals. Both the ship and the school can help settle the guests from Saltwich.
