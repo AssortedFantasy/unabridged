@@ -75,6 +75,12 @@ After the evening class, fill all six beds and go down to Kit’s school. Each d
 
 You can inspect the choices before spending a birthday. Between birthdays you can go up to the pen and swap the districts. Your position and the school’s sunlight stay put. The first six visits determine the school’s future. You can reread the story to see different outcomes.
 
+### The opposite sphere
+
+After the evening class you can also send a second diver from the Undersky. Give her instructions at the pen. She takes one step every time you steer, then waits where the list ends. You can include holds. Feeding the crown, waiting and working at a reef do not move her.
+
+Visit the listed pairs **in order on a single dive**. She follows the original channels. You can use any shortcut. Land safely to file each route. After the first, you can cross directly to her present reef once per dive with normal entry pressure. If you’ve finished A House with Two Doors in [The Half Light District](lantern.md), you have this tow even on the first dive.
+
 ## Connections
 
 Bring a smoked lens from [the Pear Sea](sail.md) to make an etched window for instant drawings without using a socket. A whale scale makes a tension ring, and a silver boatswain’s whistle substitutes for the official knock. Pilot’s bells can also be useful at [Rimhaven](wheel.md).
@@ -98,6 +104,15 @@ Resolving the missing mountain adds a different passage to the pen for each outc
 Finish with at least two savings and four seats to give the school its own ground. While the moon is hitched, the schoolbag lets you release any of the six forms once per dive without an ark. A travelling school gives two extra snow on every launch instead. Five pages get you Kit’s book as well.
 
 With the bright chain in the first three beds, the dark chain in the next three and the starting light at bed one, walk forward every birthday. Print the walking primer, draw the twins, open a reading room, take in the babies, sell platform tickets and write to Paley.
+
+### Finding the other pupil
+
+For the first dive send the opposite sphere to the Bell Pasture, Post Office and Button Wood. Steer through the Post Office to the Water Stair and the Loom. Surface and rig a new route.
+
+For the second, send her to the Bell Pasture, Post Office and Water Stair. You take the Loom, Water Stair and Post Office. Choose the rest of her route before launch. The first meeting in either destination after those pairs settles the story if you surface intact.
+
+- For a shared desk, send her on to the Loom and Button Wood. Go back through the Water Stair and the Loom to Button Wood. You gain the power to rewind your double one mark in the Half Light District.
+- For a school in the sky, tell her to hold one step at the Water Stair then go to the Undersky. Take the Fist and steer through the Bell Pasture to the Undersky. You gain the power to advance your double one mark instead.
 
 ### The nine plates
 

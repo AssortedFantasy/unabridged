@@ -6,9 +6,12 @@
 // and below:engine are permanent support for landship dispatches.
 // belowPen via drydock; see below/crown for travelling populations and
 // below/tenants for passages. below:moonmilk exports belowTooth to lantern.
+// below:school / roving comes from birthdays. below:skyschool / schoolmates
+// comes from opposite and changes the double's timing in lantern.
 import {embark,forecast as mealForecast,arrive} from './below/crown.mjs'
 import {pen,brief,underway,door,reefMeal,home,reminder,tenantItems} from './below/tenants.mjs'
 import {notice,birthdays} from './below/birthdays.mjs'
+import {launchTwin,crossing,moveTwin,twinScene,twinLand} from './below/opposite.mjs'
 import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges,landTrain,trainHint} from './below/iron.mjs'
 const yards='belowSlip'
 const hulls={
@@ -184,6 +187,7 @@ function land(c,crash=false){
   const f=c.f
   c.move(yards)
   f.page=''
+  twinLand(c,crash)
   home(c,crash)
   if(crash){
     f.ark=null
@@ -244,11 +248,13 @@ function helm(c,add){
     const other=road.find(j=>j!==k)
     if(!legs.includes(other))legs.push(other)
   }
+  const twin=crossing(c),portage=twin&&twin!==k&&!legs.includes(twin)?twin:''
+  if(portage)legs.push(portage)
   for(const j of legs) {
     const pressure=Math.max(0,sites[j][1]-rating(f))
     const shield=Math.min(pressure,f.sling?.shield||0),damage=pressure-shield
     const ret=ascent(c,j)
-    add('to'+j,'Steer to '+name(j),{group:'Helm',
+    add('to'+j,(j===portage?'Shadow tow to ':'Steer to ')+name(j),{group:'Helm',
       hint:'Pressure '+sites[j][1]+'. '+(shield?'Use '+shield+' shield. ':'')+(damage?'Lose '+damage+' hull. ':'')+'Ascent there costs '+ret+' air.'+(damage>=f.integrity?(f.watch?.reserve?' Receiver bell will catch you.':' Hull will fail!'):f.air<=ret?' Too little air to return directly.':'')+mealForecast(c,j)},()=>{
         f.integrity-=damage
         if(f.integrity<=0&&!guard(c)){
@@ -258,6 +264,7 @@ function helm(c,add){
         }
         c.move(place(j))
         arrive(c,j,shield)
+        moveTwin(c,j,j===portage)
         c.log('Water slides over the eye of the sphere.'+(damage?' The hull buckles under the strain.':' The gauge steadies.'))
         if(j==='Cloud'&&!f.abyss){
           f.abyss=true
@@ -394,6 +401,7 @@ function dock(c,add){
       f.begun=true
       launch(c)
       embark(c)
+      launchTwin(c)
       f.integrity=interior(f)
       f.air=air(f)
       f.dredged=[]
@@ -605,7 +613,7 @@ function elapsed(c,from,to){
 }
 function note(c){
   const f=c.f
-  if(!f.begun&&!f.father) return
+  if(!f.begun&&!f.father&&!f.calf) return
   const reminders=[]
   if(f.calf)reminders.push(reminder(c))
   if(!f.missing) reminders.push(f.passenger?'Surface to land Mallow.':!f.Glade&&!f.Chime?'Search Button Wood for the missing pilot.':'Missing pilot at the Bell Pasture.'+(f.code?' Knock brass, brass, glass.':' Ask a shutter in the Post Office.'))
@@ -642,9 +650,10 @@ const rigging=['sail:stores','sail:counterbuy',...Array(3).fill('sail:buysailTac
 const nurse=route('pen namecalf rail go mooneat toLoom moonwest mooneat home')
 const brood=route('go toPost toChime mooneggs home')
 const pupils=route('pen carrypost rail go toPost mooneat toChime mooneast mooneast mooneat home')
+const firstTwin=[path,nurse,brood,pupils,route('pen other twinChime twinPost twinGlade twinon rail go toPost toDam toLoom home')]
 export default {
   id:'below',title:'The Small Almanac',places,
-  needs:['sail'],guide:{at:'under',text:'Launch a bathysphere at Thimble Drydock. Keep a field book and follow the mail under a mountain.'},
+  needs:['sail'],guide:{at:'under',text:'Launch a bathysphere at Thimble Drydock. Keep a field book, follow the mail under a mountain or raise a little moon.'},
   items:{
     ...foundryItems,
     ...tenantItems,
@@ -673,10 +682,10 @@ export default {
     if(!diving(c))return
     const k=here(c),r=f.reefs[k]
     return (instrument(c)?instrument(c)+'\n':'')+list(['Air '+f.air+'/'+air(f),'return '+ascent(c),'hull '+f.integrity+'/'+interior(f),'pressure '+sites[k][1]+'/'+rating(f),f.haul.length+' finds',f.roll.length+' plates'])+
-      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'+underway(c,k)
+      (f.passenger?' · Mallow aboard':'')+(f.towing?' · Mail van in tow':'')+'\n\nYear '+r.age+' · '+(r.night?'dark':'bright')+'. '+census(r)+'.'+underway(c,k)+twinScene(c)
   },
   actions(c,add){
-    if(c.at==='belowPen')return pen(c,add)
+    if(c.at==='belowPen')return pen(c,add,k=>sites[k][2])
     if(c.at==='belowSchool')return birthdays(c,add)
     if(c.at==='wheelYard')visitTyne(c,add)
     if(c.at===yards)return dock(c,add)
@@ -705,6 +714,8 @@ export default {
   },
   journal:note,
   tests:[
+    {name:'the sky learns to read',steps:[firstTwin,route('pen other twinChime twinPost twinDam twinDam twinCloud twinon rail hullfist go toLoom toDam toPost toChime toCloud home')],check:c=>c.done('below:skyschool')},
+    {name:'both at the desk',steps:[firstTwin,route('pen other twinChime twinPost twinDam twinLoom twinGlade twinon rail go toLoom toDam toPost toDam toLoom toGlade home')],check:c=>c.done('below:schoolmates')},
     {name:'black horses',steps:[path,nurse,brood,route('pen carryspindle rail go toPost toChime mooneast mooneast mooneat toPost mooneat toGlade moonwest mooneat home')],check:c=>c.has('belowWeather')},
     {name:'a roof in the rain',steps:[path,route('hullfist'),address,launchTest,route('seal home'),nurse,route('pen carryseal rail go toLoom toDam toCloud moonwest mooneat toDam moonwest mooneat home')],check:c=>c.done('below:moonseal')},
     {name:'the long way round',steps:[path,route('hullfist'),address,route('go toLoom trace shade year year vent year home go toPost toChime year home'),launchTest,route('stitch home pen namecalf rail go mooneat toLoom mooneast mooneat home'),brood,route('pen carrystitch rail go toLoom mooneat toDam toCloud mooneat toDam mooneat home')],check:c=>c.done('below:moonstitch')},

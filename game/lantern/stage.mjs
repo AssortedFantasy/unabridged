@@ -36,8 +36,8 @@ export function view(b,board,help){
     b.weather?weather[b.weather][1]+' Next in '+(weather[b.weather][2]-b.clock%weather[b.weather][2])+' beats.':'',
     board.lace&&!b.lace?'Optional lace '+board.lace[0]+' in '+terms[board.lace[1]]:'',
     b.foes.map(([p,,day])=>(day?'Shears ':'Hound ')+square(p)+((!!lux[p]===day)?'':' asleep')).join(' · '),
-    b.echo.length?(b.negative?'Black':'Bright')+' double * '+square(echoAt(b))+' → '+square(echoAt(b,b.clock+Number(!b.still)))+' · '+b.echo.map((p,i)=>i===Math.min(b.clock,b.echo.length-1)?'['+square(p)+']':square(p)).join(' '):'',
-    [b.period?'Tide in '+(b.period-b.clock%b.period):'',b.still?'Frozen for '+b.still:'',b.free?b.free+' instant switch':'',b.ink>=0?'Black sun '+square(b.ink):''].filter(Boolean).join(' · ')
+    b.echo.length?(b.negative?'Black':'Bright')+' double * '+square(echoAt(b))+' → '+square(echoAt(b,b.clock+Number(!b.still)))+' · '+b.echo.map((p,i)=>i===Math.min(b.clock+b.offset,b.echo.length-1)?'['+square(p)+']':square(p)).join(' '):'',
+    [b.period?'Tide in '+(b.period-b.clock%b.period):'',b.still?'Frozen for '+b.still:'',b.free?'Instant switches '+b.free+(b.quick?' · armed':''):'',b.ink>=0?'Black sun '+square(b.ink):''].filter(Boolean).join(' · ')
   ]
   const key=['− shade   + light   × crosslight   ■ stone','O/o lamp on/off',
     b.period?'U/u tidal lamp on/off':'',b.tiles.includes('~')?'~ water':'',
@@ -61,6 +61,7 @@ export function stageActions(c,add,board,finish){
     const group=m.to!=null?'Footwork':m.tile!=null?'Lamps and mirrors':'In hand'
     const label=m.label+(m.to!=null?' to '+square(m.to):'')
     const hint=[instant?'No beat':'',level(shade),...events]
+    if(m.id==='shift')hint.push('Once per trip. The tide keeps its place.')
     if(!won&&!lost){
       if(m.to==null){
         const changed=[]

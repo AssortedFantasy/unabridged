@@ -14,7 +14,7 @@ const lit=t=>'O+U'.includes(t)
 export const flip={O:'o',o:'O','/':'\\','\\':'/',U:'u',u:'U'}
 export const tide=b=>b.period>0&&(b.clock+1)%b.period===0
 export const turnTile=(tiles,p)=>tiles.slice(0,p)+flip[tiles[p]]+tiles.slice(p+1)
-export const echoAt=(b,k=b.clock)=>b.echo.length?b.echo[Math.min(k,b.echo.length-1)]:-1
+export const echoAt=(b,k=b.clock)=>b.echo.length?b.echo[Math.min(k+b.offset,b.echo.length-1)]:-1
 
 // Count distinct sources, including when a reflected ray crosses itself.
 // rails[p] is a bitmap of directions with outgoing light, bidirectional.
@@ -100,7 +100,7 @@ export function begin(board,kit={}) {
     foes:(board.foes||[]).map(s=>[at(s),at(s),s.endsWith('+')]),
     beat:0,clock:0,limit:board.limit+(kit.extra||0),thread:(board.thread||3)+(kit.pad||0),
     act:kit.act||'',charges:kit.charges||0,still:0,
-    echo:kit.echo||[],negative:!!kit.negative,trace:[at(board.door)],
+    echo:kit.echo||[],negative:!!kit.negative,trace:[at(board.door)],shift:kit.shift||0,offset:0,
     free:kit.free||0,quick:false,lace:false,hurt:0,
     tooth:!!kit.tooth,wall:-1,last:-1,
     weather:board.weather||'',gifts:kit.gifts||[],jumped:false,cut:false,
@@ -119,6 +119,8 @@ export function controls(b) {
   if(b.act==='black')list.push({id:'ink',label:b.ink<0?'Set black sun at '+square(b.pos):'Lift black sun'})
   if(b.act==='hook'&&b.lamp>=0&&b.lamp!==b.pos)list.push({id:'hook',to:b.lamp,label:'Return by hook'})
   if(b.act==='ice'&&b.charges&&!b.still)list.push({id:'ice',label:'Freeze two beats'})
+  if(b.echo.length&&b.shift&&b.clock+b.shift>=0&&b.clock+b.shift<b.echo.length)
+    list.push({id:'shift',label:b.shift===1?'Advance double one mark':'Rewind double one mark'})
   if(b.tooth){
     if(b.wall>=0)list.push({id:'tooth',label:'Lower the peak at '+square(b.wall)})
     else if(b.last>=0&&b.tiles[b.last]==='.'&&b.last!==b.pos&&b.last!==b.home&&!b.foes.some(([p,d])=>p===b.last||d===b.last))
@@ -172,7 +174,8 @@ export function play(before,move,board) {
   if(move.id==='lamp'||move.id==='hook')b.lamp=b.lamp<0?p:-1
   if(move.id==='ink')b.ink=b.ink<0?p:-1
   if(move.id==='ice'){b.still=2;b.charges--}
-  const instant=move.id==='ice'||(b.quick&&b.free>0&&move.tile!=null)||
+  if(move.id==='shift'){b.offset=b.shift;b.shift=0}
+  const instant=move.id==='ice'||move.id==='shift'||(b.quick&&b.free>0&&move.tile!=null)||
     (move.id==='lamp'&&before.lamp>=0&&b.gifts.includes('reel'))
   if(instant&&move.tile!=null){b.free--;b.quick=false}
   if(!instant){

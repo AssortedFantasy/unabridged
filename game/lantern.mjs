@@ -66,6 +66,7 @@ function lead(f){
 }
 export default {
   id:'lantern',title:'The Half Light District',
+  needs:['below'], // Only the travelling shadow replay needs the drydock.
   guide:{at:'under',text:'At the Unlit Landing, send your hand’s shadow through drowned streets to bring a boy’s shadow home.'},
   places:{
     lanternStairs:{name:'The Widow Stairs',links:[],desc:'Once a year the drowned sail up the lake. Down here a year lasts from the first bell in the evening to the second.'},

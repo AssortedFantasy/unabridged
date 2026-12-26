@@ -46,6 +46,8 @@ One moon glass from [Thimble Drydock](below.md) makes a shutter at Vale’s benc
 
 Finish Monday Wash to invert a bed of light on the travelling moon at Thimble Drydock. Bring back the moon’s milk tooth. It can raise a mountain on the square you just left, blocking hunters, rays and movement. Use plain ground clear of the door, hunters and dens. Lower it from anywhere.
 
+Finish A House with Two Doors for a second cutout and early access to the opposite sphere’s tow. Completing both opposite sphere voyages gives you a way to change the double’s timing once per trip without spending a beat. The outcome determines which direction.
+
 ## Spoilers
 
 For Pip and the lace, walk north twice, ride east, step west then north, step south, ride west and walk south twice.

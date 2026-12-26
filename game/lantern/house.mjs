@@ -45,7 +45,7 @@ export function people(c,add) {
 export function kit(c){
   const {pacts,companion,glass}=c.f
   const spare=c.tagged('light').length>0
-  return {act:companion,charges:companion==='ice'?1:0,
+  return {act:companion,charges:companion==='ice'?1:0,shift:c.done('below:skyschool')?1:c.done('below:schoolmates')?-1:0,
     extra:Number(spare)+2*Number(pacts.foundry==='nursery')+Number(c.rank('lore')+c.trait('sight')>=5),
     pad:Number(pacts.wash==='swim')+Number(c.rank('craft')+c.trait('focus')>=5),
     free:Number(glass)+Number(c.wears('sailLens')),tooth:!!c.state.bag.belowTooth}

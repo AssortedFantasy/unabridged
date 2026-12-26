@@ -1,5 +1,6 @@
 import {start,plan,arrange,summary,field,docked,siteNames,sites,breeds} from './crown.mjs'
 import {birthdayDoor} from './birthdays.mjs'
+import {schoolDoor,logbook,plot} from './opposite.mjs'
 
 // Each row gives a reef, the members that must feed together, and the
 // event on success. Advance only when feeding. Landing delivers the party.
@@ -83,12 +84,26 @@ function job(c){
 export function brief(c){
   const m=c.f.calf
   if(!m)return 'A brown paper parcel is eating the corner of the rates book. The keeper holds out a pen. “We’re going to need a name.”'
+  if(m.view==='other')return logbook(c)
   if(m.view==='map')return 'Connect any two reefs with an extra two-way road while the moon is hitched. Standard pressure and air rules apply.\n'+(m.pin?'First end · '+siteNames[m.pin]:'Choose the first end.')
-  return [plan(c),m.view?'':job(c),m.view||!m.road?'':'Moon road · '+m.road.map(k=>siteNames[k]).join(' ↔ ')].filter(Boolean).join('\n\n')
+  return [plan(c),m.view?'':job(c),m.view||!m.road?'':'Moon road · '+m.road.map(k=>siteNames[k]).join(' ↔ '),
+    !m.view&&m.twin?.active?'Opposite sphere set to sail with the moon.':''].filter(Boolean).join('\n\n')
 }
 export function reminder(c){
-  if(!c.f.calf)return ''
-  return 'Moon pen · '+(job(c)||'Ask Paley about the next passage.')
+  const f=c.f,m=f.calf
+  if(!m)return ''
+  let task=job(c)
+  if(!task){
+    if(f.birthday)task='Return to Kit for her next birthday.'
+    else if(m.twin?.active)task='Opposite sphere rigged.'
+    else if(!m.done.includes('post'))task='Land dark broods and take on the evening class.'
+    else if(!m.done.includes('vows'))task='Take on A day and a night to lay moon roads.'
+    else if(!f.school)task='Visit Kit’s school.'
+    else if(!m.twin?.end)task='Rig the opposite sphere.'
+    else if(!m.done.includes('spindle')||f.end&&!m.done.includes(f.end))task='Ask Paley about the next passage.'
+    else task=m.name+' carries the school.'
+  }
+  return 'Moon pen · '+task
 }
 export function underway(c,k){
   return summary(c,k)+(c.f.sling&&route(c.f.calf)?'\n'+job(c):'')
@@ -145,13 +160,14 @@ export const tenantItems={
   belowTooth:{name:'Moon’s milk tooth',desc:'A small mountain with a flat bottom. Bring it to the Unlit Landing.',slot:'charm',traits:{wild:1,spirit:2},tags:'stone light',value:15},
   belowWeather:{name:'Storm lining',desc:'A roll of thunder with four buttonholes. Turns with the wind.',slot:'back',traits:{rain:3,warmth:2,sail:1},tags:'cloth waterproof',value:22}
 }
-export function pen(c,add){
+export function pen(c,add,channels){
   const f=c.f,m=f.calf
   const leave=()=>add('rail','Walk back to the launch rail',{hours:0},()=>{c.move('belowSlip');c.log('Water ticks down the rail.')})
   if(!m){
     add('namecalf','Open the parcel',{input:{label:'Name the new moon',initial:'Penny',limit:22},hint:'Opt into a travelling reef on future dives. You can leave it ashore at any time.'},name=>start(c,name))
     leave();return
   }
+  if(m.view==='other')return plot(c,add,channels)
   if(m.view==='map'){
     for(const k of sites)if(k!==m.pin)add('pin'+k,siteNames[k],{hours:0,hint:m.pin?'Join to '+siteNames[m.pin]+'. Replaces any old road.':'Choose the first end.'},()=>{
       if(!m.pin){m.pin=k;c.log('You tap a pin into the chart.');return}
@@ -163,6 +179,7 @@ export function pen(c,add){
   if(arrange(c,add))return
   leave()
   birthdayDoor(c,add)
+  schoolDoor(c,add)
   const trade=(id,label,a,v,hint,fn)=>add('mill'+id,label,{group:'Keeper’s mill',hint:a+' amber, '+v+' velvet. '+hint,
     disabled:m.amber<a||m.velvet<v?'Not enough material.':''},()=>{
     m.amber-=a;m.velvet-=v;fn()
