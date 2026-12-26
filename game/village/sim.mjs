@@ -149,6 +149,12 @@ function economy(c,at){
   const pressure=seasonName==='winter'&&!f.made.stove
   let tax=0,total=0,paid=0,worked=0
   const demand=jobs.filter(k=>!adultsHere.some(p=>p.trade===k))
+  const sunday=f.coach?.inquest?.result
+  if(sunday==='sleep')for(const p of everyone){
+    p.illness=Math.max(0,p.illness-2)
+    p.grief=Math.max(0,p.grief-2)
+  }
+  if(sunday==='keep')for(const p of adultsHere)if(p.money<4)p.money+=2
   for(const p of adultsHere){
     const t=trades[p.trade]
     if(!t||p.illness||p.grief>=5)continue

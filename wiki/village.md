@@ -80,6 +80,8 @@ Residents on day tickets gain two coin and trust. Homebound parcels from the coa
 
 At least one timely delivery per circuit earns a ticket, up to twelve. Ride from the office to any destination you’ve served on time, or use a ticket in the Yearwood to return once you’ve served it. Speed 2 and saving all six wards before the flood each add a mile to every circuit. Sharing all six titles gives you the two-mile ferry crossing to the Yearwood without a fitting.
 
+After your first timely commission, count the tickets from the wreck in the coach office. Look for traces of the first coach at each stop while driving. Evidence survives a cancelled run. A passenger’s commission or reaching the bottom of the Malkin test lake lets you send for the corresponding statement by post.
+
 A partner or housemate at [the Firkin](inn.md) can share Long Cottage. So can a friend or lover you’ve made plans with at [the Wedding Breakfast](pair.md). They keep their key while waiting at the hall. Saying goodbye for good ends the shared household. Children stay with you and any expected birth goes ahead. The co-parent you planned with stays on the child’s entry in **Find a neighbour**, even if someone else has moved in by the birth.
 
 Some local deeds become stories for the dipper. [Sir Pim’s company](key.md) and [Rue’s woodcutters](core.md) can help with the night watch, public works, mail and floods. The [Travelling Surgery](kin.md) can ease illness and [the school](school.md) can help fund a village classroom. Wear equipment before working, campaigning or pushing a rescue boat off the bank.
@@ -106,6 +108,14 @@ Deliver both commissions on time for a permanent benefit. The second trip often 
 * Gentle adds a seat. Pick up the hat in the Yearwood and go directly to Candle Fen.
 
 Finish three pairs to earn the second coachman’s reins.
+
+### The sixth fare
+
+Recover the private facts by studying the erasures. A trusted signer, skill 3 in the field shown or a timely commission saves two hours. Collect four to open another settlement and all six before the verdict to get the Sunday punch.
+
+Number the events in this order. The horse turned back, the handbills went out, the red lamp was lit, the wheel went in, the axle was cut and the big book opened.
+
+Give the back pay to the lane for two coin to each adult with under four at the start of weekly settlement. Give the day to the road for three extra miles per run. Give it to the tired to shorten sickness and grief by two days each week before shifts. The choice is final.
 
 ### The clerk’s box
 

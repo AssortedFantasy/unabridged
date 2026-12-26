@@ -2,6 +2,7 @@
 // No auto-tick. Fares settle only at the Cut. c.move is used only for tickets
 // explicitly punched afterwards. milestone village:coach opens a return from orchard.
 import {act,adults,person,clamp,note,bond} from './common.mjs'
+import {clueOnRoad,findCase,onCase,caseScene,inquiry} from './inquest.mjs'
 const stop=['Malt End','Orr Ferry','Shingle Bay','Candle Fen','Hartwood','Red Cantons','Yearwood']
 const hubs=['villageEnd','quay','coast','fen','woods','vine','orchard']
 const roads=[[0,1,2],[0,4,2],[0,5,2],[1,2,2],[1,3,2],[2,3,3],[3,4,1],[3,6,3],[4,5,2],[5,6,2]]
@@ -53,6 +54,7 @@ const trip=act('On the road')
 const table=act('Coach office')
 export const coaches=()=>({coach:{turn:0,trip:null,stars:0,rides:0,route:[],parts:[],map:false,won:{},history:[]}})
 export const coachItems={
+  villageSeventh:{name:'Sunday punch',desc:'A brass ticket punch with one day missing from the wheel.',slot:'tool',traits:{speed:2,lore:2,focus:2},tags:'tool brass metal'},
   villageWhip:{name:'The second coachman’s reins',desc:'The reins from the first coach were found still threaded through the rings. This pair has a clasp you can undo with one hand.',slot:'hand',traits:{speed:3,haul:3},tags:'leather tool'}
 }
 const office=c=>c.f.coach
@@ -106,7 +108,7 @@ function board(c,k=''){
     const p=residents[n%residents.length]
     put([0,1+(p.h+n)%6,1,6,p.name+' · day ticket','The kitchen has been talking about this trip since breakfast.'], '',p.id)
   }
-  const miles=11+Number(active(c,'relay'))*2+Number(earned(d,'Cook'))+Number(c.trait('speed')>=2)+Number(c.done('legacy:dry'))
+  const miles=11+Number(active(c,'relay'))*2+Number(earned(d,'Cook'))+Number(c.trait('speed')>=2)+Number(c.done('legacy:dry'))+3*Number(d.inquest?.result==='road')
   const holds=3+Number(active(c,'springs'))+Number(earned(d,'Shroud'))
   d.trip={n:0,used:0,miles,holds,parcels,lay:false}
   d.map=false
@@ -118,6 +120,7 @@ const weight=(c,l)=>l.reduce((s,x)=>s+x.size,0)-Number(active(c,'box')&&l.some(x
 const line=x=>x.label+' · '+x.size+' space · '+stop[x.from]+' → '+stop[x.to]+' by mile '+x.due
 export function coachScene(c){
   const d=office(c),t=d.trip
+  if(onCase(c))return caseScene(c)
   if(!t)return description(c)+(d.map?'\n\n'+showRoads(c):'')
   const load=packed(t),made=served(t)
   const copy=stop[t.n]+' · mile '+t.used+'/'+t.miles+' · '+weight(c,load)+'/'+t.holds+' space · '+made.length+' delivered. Home in '+closest(c,t.n)+' miles.'
@@ -185,6 +188,9 @@ function plan(c,add){
 }
 export function coachActions(c,add){
   const d=office(c),t=d.trip
+  if(onCase(c))return inquiry(c,add)
+  if(t)clueOnRoad(c,add)
+  else findCase(c,add)
   table(add,'roadMap',d.map?'Fold the route map':'Check the route map','See road lengths and waiting loads.',()=>{d.map=!d.map;c.log(d.map?'You open the map.':'You fold the map.')})
   if(!t)return plan(c,add)
   for(let b=0;b<7;b++){

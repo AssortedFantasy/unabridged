@@ -5,6 +5,12 @@ const skip=local('pass56 pass56')
 const walk=s=>s.split(' ').map(x=>'village:port'+x)
 const clerks=walk('work Stand roof Stand friend Stand Place Road')
 export const tests=[
+  {name:'A Sunday shift',steps:[start,'village:mile',walk('Writer Bag Copy Send'),clerks,
+    local('lane coach driveWriter board0 roll1 roll0 payRoad caseStart casePost4 caseOffice'),
+    local('driveFree roll1 caseRoad roll2 caseRoad roll3 caseRoad roll4 caseRoad portCancel driveFree roll5 roll6 caseRoad portCancel'),
+    local('caseRead casePrivate caseLook0 caseLook1 caseLook2 caseLook3 caseLook4 caseLook5 caseDesk caseLine'),
+    local('caseEvent0 caseEvent1 caseEvent2 caseEvent3 caseEvent4 caseEvent5 caseTest casesleep caseInscription caseOffice lane time pass7')],
+    check:c=>c.done('village:sleepSunday')&&c.has('villageSeventh')},
   {name:'The last honeymoon',steps:[start,'village:mile',walk('Writer Bag Copy Send'),clerks,
     local('lane coach driveWriter board0 board7 roll1 board1 roll0 payRoad fitlamp driveWriter roll1 board0 roll3 roll6 roll5 roll0 payRoad ticket6 coachHome')],
     check:c=>c.at==='villageEnd'&&c.done('village:coach')&&c.done('village:roundWriter')&&!c.f.coach.rides},
