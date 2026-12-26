@@ -2,9 +2,9 @@
 // response gear and city layout. No other system advances this clock.
 const wind={E:1,W:-1,N:-3,S:3}
 const grid=[1,2,3,4,5,6,7,8,9]
-const hose={north:[1,2,3],middle:[4,5,6],south:[7,8,9],west:[1,4,7],centre:[2,5,8],east:[3,6,9]}
+export const hose={north:[1,2,3],middle:[4,5,6],south:[7,8,9],west:[1,4,7],centre:[2,5,8],east:[3,6,9]}
 const arrows={E:'east',W:'west',N:'north',S:'south'}
-function step(i,d){
+export function step(i,d){
   const j=i+wind[d]
   if(j<1||j>9||d==='E'&&i%3===0||d==='W'&&i%3===1)return 0
   return j
@@ -33,7 +33,7 @@ function trotAfter(p,heat,spots,won,site){
   }
   return {trot:{...t,at,index,bag},line:' '+t.name+' → '+at+(log.length?' · '+log.join(', '):'')+'.'}
 }
-function spray(p,key){
+export function spray(p,key){
   const h=p.heat.slice()
   if(key)for(const k of hose[key])h[k]=Math.max(0,h[k]-p.power)
   return h

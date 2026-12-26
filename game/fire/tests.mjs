@@ -53,6 +53,7 @@ export default [
   {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'the hearing',steps:[hearing,'fire:crossglass'],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
   {name:'Brass shields after the fire',steps:[alarm,'fire:brigStory','fire:brigmain'],check:c=>c.has('fireGovernor')&&c.f.brigade.verdict==='main'&&c.done('fire:marks')},
+  {name:'Both banks in lockstep',steps:[alarm,play('brigmain banks brakeeast brakeoff pipeeast bankW pipewest bankN bankS bankE bankE bankW pipenorth bankN bankS pipesouth bankS bankN familywall')],check:c=>c.done('fire:both')&&c.has('firePortrait')&&c.f.reunion==='wall'},
   {name:'A second pair of feet',steps:[brass,stoke,'fire:brigPony','fire:brigCall0',pump('6 5 5 5'),'fire:brigExit'],check:c=>c.f.brigade.call===1&&c.f.brigade.best[0].includes(0)},
   {name:'Protect a working mill',steps:[row,play('@Hearth '+bell+' @Row @Town found site0 buildshop @Pump brigCall3'),pump('west4 5 2 5'),play('brigExit @Town month')],check:c=>c.done('fire:brigade')&&c.f.city.ring[0]==='shop'&&!c.f.brigade.watch},
   {name:'the ringing road',steps:[row,play('@Hearth '+bell+' @Row pack wear:fireBell'),'go:red','go:fell','go:woods','go:green','fire:echo','go:market','go:pass','go:mine','fire:echo','go:pass','go:ruin','fire:echo','go:court','fire:echo','go:still','go:under','fire:echo'],check:c=>c.done('fire:chorus')},

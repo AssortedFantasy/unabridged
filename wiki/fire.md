@@ -93,6 +93,14 @@ With the loan pump, try the following steps. A direction before a digit means **
 
 The brass fire mark, purse of premiums and night register let you open a public main for two town water and one extra water on each call. The cart pays five ink and eight ore. The private brigade gives a wearable fire mark. The settlement is permanent. Recover every parcel across replays to get the Volunteer’s smoke hood.
 
+### Both banks
+
+After the settlement, take the alarm across the river. You move the west cart. The east cart mirrors east and west but takes the same north and south steps. A blocked cart waits. Braking a cart leaves it still for one step. Each jet costs one water and cools the same numbered line on both maps. A pony copy assists on the east bank. Bell recalls become extra clutch uses.
+
+Bring two parcels home on each bank for the Little brass clutch. Carry it for an extra recall on single calls. Save the glass plate and negative in the same attempt to develop a photograph. Hang it in the pump house to lower town watches to one valve or let Ise keep it for one more water on single calls.
+
+For all six parcels, turn off the pony and use the loan pump. Aim east and move west, aim west and move north. Move south, east, east, west. Aim north, move north, then south. Aim south, move south, then north.
+
 ### Masterwork and commissions
 
 A sound piece totalling 22 earns the Master’s stamp. For a strong all-round sledge, draw two iron bars into wire flowers. Work the salt house. Grow Tide, then burn it with Tongue to make Noon. Charge Rime and Noon. Draw, set and ring at ideal heat, then hang in air. This Eclipse sledge can sweep all three masters with Show the seam, Plain trial and Brace the work, in that order each time.

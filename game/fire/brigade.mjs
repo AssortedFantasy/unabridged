@@ -5,6 +5,7 @@ import {selected,summary} from './forge.mjs'
 import {pickPiece} from './rack.mjs'
 import {metrics} from './city.mjs'
 import {create,picture,play} from './pump.mjs'
+import {both,twins,alarm} from './banks.mjs'
 
 const calls=[
   {
@@ -42,6 +43,8 @@ const map=[1,2,3,6,9,8,7,4]
 const watches=['Furnace Bank','Chandlers','North Gate','Choir Loft','The Narrow','Bread Oven','Ash Walk','Wool Pool']
 export const company=()=>({p:null,call:0,best:[[],[],[]],verdict:'',watch:null,responses:0,copy:false,perfect:false})
 export const brigadeItems={
+  fireClutch:{name:'Little brass clutch',desc:'Carry this to recall your cart once more on single calls at the Volunteer pump house.',tags:'tool brass metal',value:11},
+  firePortrait:{name:'Last print of Sawyers’ Lane',desc:'A paper copy from a recovered negative. Look behind the people on the ladder.',tags:'paper art evidence',value:15},
   fireGovernor:{name:'Three-finger governor',desc:'A pump valve with a little spring catch. Fits the dispatch drum at Crown & Thistle in the Ninth Borough.',slot:'tool',traits:{fire:2,craft:1},tags:'brass metal tool',value:18},
   fireMask:{name:'Volunteer’s smoke hood',desc:'Wet wool, mica eyepieces and a smell of soap.',slot:'head',tags:'wool cloth waterproof',traits:{fire:3,rain:1,sight:1},value:21},
   fireShield:{name:'Afterthought fire mark',desc:'Paid in full. A pair of hands around a spark.',slot:'charm',tags:'brass metal seal',traits:{heart:2,guard:1},value:18}
@@ -53,9 +56,9 @@ function cityCall(f){
   const heat=Array(9).fill(0)
   map.forEach((room,j)=>{heat[room-1]=Math.min(3,a.heat[j])})
   const spots=[map[i],map[(i+7)%8],map[(i+1)%8]]
-  return {id:3,name:'Watch · '+watches[i],site:i,plan:f.city.ring[i],goal:2,beats:10,spots,
+  return {id:3,name:'Watch · '+watches[i],site:i,plan:f.city.ring[i],goal:f.reunion==='wall'?1:2,beats:10,spots,
     objects:['pressure cock','west valve','east valve'],heat,wind:'ESWNN',sparks:[...spots,...spots,...spots,...spots],
-    scene:'Rehearse the next fire on a plan of your actual streets. Land two valves to post a watch at '+watches[i]+' for one month. Replacing that building cancels the watch.'}
+    scene:'Rehearse the next fire on a plan of your actual streets. Land '+(f.reunion==='wall'?'one valve':'two valves')+' to post a watch at '+watches[i]+' for one month. Replacing that building cancels the watch.'}
 }
 function gear(c){
   const f=c.f,b=f.brigade,p=selected(f),[bite,give,voice]=p?.v||[0,0,0]
@@ -74,6 +77,7 @@ const proofs=b=>b.best.filter(row=>row.includes(0)).length
 const show=b=>calls.map((site,i)=>site.name+' · '+(b.best[i].map(n=>site.objects[n]).join(', ')||'nothing recovered')).join('\n')
 export function house(f){
   const b=f.brigade
+  if(f.twins)return both(f.twins)
   if(b.p)return picture(b.p,incident(b))
   const p=selected(f)
   return (b.call<3?calls[b.call].scene:!b.verdict?'Cobb is in the lockup. His daughter Ise asks you to bring everything you got off the walls.':'Ise teaches fire drill at the bath house now. The men are happy to sit waist deep in water and let the lesson go on all day.')+
@@ -135,17 +139,21 @@ export function brigade(c,add){
   if(c.done('foundry:wire')&&c.items.foundryRein)add('brigShed','Ride the pipe to the timing shed',{},()=>{
     c.move('foundryShed');c.log('The brass ceiling opens on a square of warm darkness. You land feet first in the Ninth Borough.')
   })
+  if(f.twins)return twins(c,add)
   if(b.p){
     const site=incident(b)
     play(c,add,b.p,site,(p,end)=>{if(end)finish(c,p,site);else b.p=p})
     return
   }
   const g=gear(c)
+  alarm(c,add,g)
+  g.recall+=Number(c.has('fireClutch'))
+  g.water+=Number(f.reunion==='pocket')
   function offer(site){
     const revisit=site.id<3&&site.id<b.call
     add('brigCall'+site.id,(revisit?'Reconstruct · ':'Answer · ')+site.name,{group:revisit?'Sand table':'Calls',hint:'Land '+site.goal+' in '+(site.beats+g.extra)+' moves. '+spec(g)+'. '+(site.id===3?site.scene:site.objects.join(', ')+'.')},()=>{
       b.p=create(site,g);if(site.id===3)b.p.layout=site
-      c.log(site.scene+'\n\nSet a jet before a step if needed. Walk onto each parcel and take it back to 5. You can wind in early after landing two. The clock stops when you leave.')
+      c.log(site.scene+'\n\nSet a jet before a step if needed. Walk onto each parcel and take it back to 5. You can wind in early after landing '+site.goal+'. The clock stops when you leave.')
     })
   }
   for(const s of calls)if(s.id<=b.call)offer(s)

@@ -48,7 +48,7 @@ export default {
   guide:{at:'red',text:'Find Old Su on Nail Row to work strange ores, take guild commissions and raise a city above a buried clock.'},
   items,places,
   init:()=>({
-    brigade:company(),
+    brigade:company(),twins:null,bankBest:0,reunion:'',
     welcomed:false,made:0,draft:null,page:'',sel:0,worn:0,packed:{},rack:[],book:{},sample:'',metals:[],heard:[],doors:[],unlocked:{},
     cut:null,lane:caseDefaults(),houses:Object.fromEntries(clans.map(k=>[k,{done:0,patents:0}])),guild:'',fair:null,
     bests:{knives:0,water:0,singers:0},city:cityDefaults(),lower:lowerDefaults(),resolution:'',
@@ -75,6 +75,7 @@ export default {
   modify,after,bonuses,
   journal(c){
     const f=c.f,w=carried(f)
+    if(f.twins)return 'Two banks · return to the Volunteer pump house to finish the crossing.'
     if(f.brigade.p)return 'Volunteer pump · '+f.brigade.p.won.length+' parcels safe. Return to the pump house off Sawyers’ Lane.'
     if(!f.welcomed&&!f.made&&!f.draft&&!f.cut&&!f.lower.visits&&!f.lane.incident) return
     const tabs=[]
