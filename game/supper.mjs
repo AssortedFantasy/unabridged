@@ -20,6 +20,8 @@ export default {
  },
  items:{
   ...tripItems,
+  supperAlbum:gear('Life of the stair','offhand','paper art',{lore:2,heart:1},'Cor has given each household its own typeface.'),
+  supperBell:gear('Glazier’s dinner bell','charm','brass metal',{focus:2,heart:1,haul:2},'One ring for breakfast above the city.'),
   supperBill:{name:'Stamped touring bill',tags:'paper art',value:8,desc:'Cash in at the Revolving Range in the White Apron.'},
   supperBoat:gear('Cradle boat basket','offhand','wood tool',{haul:2,sail:1},'Wear when starting a breakfast plan to add two portions.'),
   supperSky:gear('Painted sky cloth','back','cloth garment',{stealth:2,rain:2},'In a flat light you disappear against the weather.'),
@@ -32,7 +34,7 @@ export default {
   supperLace:gear('Window lace','body','cloth garment',{heart:2,focus:3,vigor:5},'A shawl of twenty-eight threads. Every crossing is a knot.')
  },
  init:()=>({open:false,meal:null,count:0,invited:[],listened:[],lines:[],home:{},visit:null,window:false,plan:null,sent:[],last:0,shows:{},
-  board:false,trip:'',halts:{},trips:{},rye:false,ryeDay:0,mintDay:0}),
+  board:false,trip:'',halts:{},trips:{},rye:false,ryeDay:0,mintDay:0,shifts:[],shiftDay:0,news:[],lastSeats:[]}),
  scene(c){
   if(c.at===tripPlace)return roadScene(c)
   if(c.at!==kitchen)return
@@ -66,7 +68,7 @@ export default {
   if(f.window)return lines(c,add)
   if(f.board)return arrange(c,add)
   add('host','Invite people to supper',{hours:0,hint:'No provisions needed. You can leave at any time and return.'},()=>{f.meal=newMeal();c.log('You find a clean cloth for the table.')})
-  if(f.lines.length&&f.sent.length<7)add('window','Look out at the breakfast lines',{hours:0,hint:'Plan a delivery through people you’ve introduced.'},()=>{
+  if(f.lines.length)add('window',f.sent.length===7?'Run double shifts · '+f.shifts.length+'/4':'Look out at the breakfast lines',{hours:0,hint:'Plan a delivery through people you’ve introduced.'},()=>{
    f.window=true;c.log('Out there the city is beginning to stir.')
   })
   if(f.sent.length===7)add('up','Climb up to the common room',{},()=>{c.move(loft);c.log('Lis throws down a loop for your foot.')})

@@ -1,5 +1,6 @@
 import {folk,ids,name,names,key,taste,cords} from './people.mjs'
 import {galaState,galaDish,galaIntro,award} from './galas.mjs'
+import {news} from './news.mjs'
 // Dish ids remain stable while an unfinished meal is away. Optional imports
 // are spent only on passing the platter, never on a preview.
 const dishes={
@@ -27,7 +28,7 @@ const imported=(c,id)=>{
  const row=families.find(([tags])=>tags.split(' ').some(t=>o.tags.includes(t)))
  if(row)return [row[1]+' · '+o.name,row[2],5,'You leave a little '+o.name.toLowerCase()+' on a side plate for anyone who wants to try it plain.']
 }
-const dish=(c,id)=>id.startsWith('role')?galaDish(c,c.f.meal,Number(id.slice(4))):dishes[id]||imported(c,id)
+const dish=(c,id)=>c.f.meal.gala&&id.startsWith('role')?galaDish(c,c.f.meal,Number(id.slice(4))):dishes[id]||imported(c,id)
 const house=['soup','toast','fruit','rice','pepper']
 const wants=(i,d)=>folk[i][2].split(' ').some(t=>d[1].split(' ').includes(t))
 const eats=(i,d)=>!d[1].split(' ').includes(folk[i][3])
@@ -58,9 +59,9 @@ function talk(c,add){
  pair(t.seats,(a,b)=>{
   if(!t.chat.includes(a)||!t.chat.includes(b))return
   const k=key(a,b),[title,text]=cords[k],old=f.lines.includes(k)
-  if(old)return
+  if(old)return news(c,add,k,a,b)
   add('pair'+k,name(a)+' & '+name(b)+' · '+title,{group:'Introduce',hours:0,hint:'String a breakfast line. '+label([a,b],d)},()=>{
-   f.lines.push(k);c.log(text+' They run a length of twine between their windows to pass things back and forth.')
+   f.lines.push(k);(t.fresh??=[]).push(k);c.log(text+' They run a length of twine between their windows to pass things back and forth.')
    invite(c,a);invite(c,b);clear(t)
    if(f.lines.length===1)c.log('Something tugs on the line. A little enamel bowl bumps against the sill. Under it, in Sefe’s hand, are two words. FIRST BREAKFAST. Look outside after supper.')
    if(f.lines.length===28){c.mark('all','Strung every window in the Orange Kitchen');c.give('supperLace');c.log('You look out on a geometry of knots and little wheeling baskets. Someone has worked the pattern into a shawl for you.')}
@@ -144,6 +145,7 @@ function menu(c,add){
  const hungry=t.seats.filter(i=>!t.fed.includes(i)),full=t.happy.length===5
  add('end',hungry.length?'Make plain rolls and finish supper':'Wash up together',{group:'Close the kitchen',hours:hungry.length?2:1,hint:(hungry.length?'Feed '+names(hungry)+'. ':'')+'Heal '+(2+t.happy.length)+' health.'+(full?' Keep a picnic.':'')},()=>{
   c.heal(2+t.happy.length);c.xp('heart',1);f.count++;f.meal=null
+  if(!f.plan&&t.seats.length>=2)f.lastSeats=t.seats
   if(f.plan)f.window=true
   c.log((hungry.length?'You knead a little dough for the late eaters. ':'')+'As the plates pass down the line you hear '+name(t.seats[0])+' humming the tune you have been humming all evening.')
   if(t.happy.length)c.mark('first','Cooked a favourite at Sefe’s table')
@@ -160,6 +162,7 @@ export function table(c,add){
   else menu(c,add)
   return
  }
+ if(!t.seats.length&&f.lastSeats.length)add('again','Invite the last party again',{hours:0,hint:names(f.lastSeats)},()=>{t.seats=f.lastSeats.slice();c.log(names(t.seats)+' take their places.')})
  if(t.seats.length<5)for(const i of ids)if(!t.seats.includes(i)){
   const j=t.seats.at(-1),k=j==null?'':key(i,j)
   add('seat'+i,name(i)+' · '+folk[i][1],{group:'Next seat',hours:0,hint:taste(i)+(k?' · '+(f.lines.includes(k)?'Already linked to '+name(j):cords[k][0]):'')},()=>{

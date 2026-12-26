@@ -4,6 +4,7 @@ const link=(k,d)=>run('host seat'+k[0]+' seat'+k[1]+' begin dish'+d+' pass'+k[0]
 const build=[link('01','toast'),link('14','rice'),link('45','fruit'),link('57','soup'),link('37','soup'),link('36','rice'),link('34','fruit')]
 const send=(i,p,x='')=>run('job'+i+' '+[...p].map(v=>'to'+v).join(' ')+(x?' extra pack'+x:'')+' send')
 const room=[arrive,build,run('window'),send(0,'01'),send(1,'0143'),send(2,'0145'),send(3,'0143','bread'),send(4,'014573'),send(5,'0145736'),send(6,'0145736','herb')]
+const twice=(i,a,b)=>['rest','rest','rest',run('window twice'+i+' '+[...a].map(v=>'to'+v).join(' ')+' switch '+[...b].map(v=>'to'+v).join(' ')+' dispatch')]
 const solo=(i,d,id)=>run('host seat'+i+' begin dish'+d+' pass'+i+' hear'+i+' end visit'+i+' look2 help'+id)
 const gala=(k,seats,hear)=>run('gala'+k+' '+[...seats].map(x=>'seat'+x).join(' ')+' begin '+[...hear].map((x,i)=>'lead'+seats[i]+' hear'+x).join(' ')+' end')
 const theatre=['go:green','go:vine','go:feastHouse','feast:sign','feast:seat0','go:feastHearth','feast:addbread','feast:addfeastCurd','feast:cookfire','feast:serve','go:feastRange','feast:play0','feast:beat0','feast:beat1','feast:curtain']
@@ -11,6 +12,8 @@ const plate=(m,a,b)=>['go:feastHearth','feast:add'+a,'feast:add'+b,'feast:cook'+
 const script=['feast:compose',plate('ice','feastFig','feastGrape'),plate('pot','fish','herb'),plate('fire','bread','feastCurd'),{id:'feast:title',answer:'Young Comets'},'feast:premiere',...[...'01121220210'].map(x=>'feast:beat'+x),'feast:curtain']
 const toCity=['go:feastHearth','go:feastHouse','go:vine','go:free','go:spire','go:supperKitchen']
 export const tests=[
+ {name:'Second supper',steps:[arrive,link('01','toast'),run('host again begin dishtoast pass0 news01 end')],check:c=>c.has('oil')&&c.f.news.includes('01')},
+ {name:'Two breakfasts at once',steps:[room,link('67','soup'),link('13','rice'),link('07','soup'),link('27','fruit'),link('46','rice'),twice(0,'0145','7362'),twice(1,'0143','5762'),twice(2,'5413','2760'),twice(3,'5462','1073')],check:c=>c.has('supperBell')&&c.f.shifts.length===4},
  {name:'Land yacht',steps:[arrive,link('07','soup'),run('walks day07'),'go:spire','go:free','go:quay','go:coast','go:rim',run('join snack load1 load2 load4 roll freight'),'wear:supperCart','supper:ride'],check:c=>c.at==='spire'&&c.done('supper:day07')},
  {name:'Travelling moon',steps:[arrive,link('16','rice'),run('walks day16'),'go:spire','go:free','go:vine','go:green','go:woods','go:fell','go:sky',run('join snack cord1 cord2 cord3 cord4 act cord0 cord3 cord4 act cord2 cord3 act house')],check:c=>c.has('supperMoon')},
  {name:'Royal supper',steps:[arrive,link('24','fruit'),run('walks day24'),'go:spire','go:free','go:court',run('join snack ask0 ask2 ask3 private shared')],check:c=>c.f.trips[24]==='proof'},

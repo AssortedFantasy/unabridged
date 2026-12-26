@@ -10,6 +10,7 @@ Invite one to five neighbours, in seating order. You can leave even during a mea
 - Choose one conversation after each course. Talk to someone over a favourite to get invited to their place. Introduce two adjacent diners who shared this dish to link their windows. Either or both can invite you back in the same conversation. Listening to one person teaches you a recipe for future suppers with them.
 - Shifting the first guest to the end costs a conversation. You can wash up early. Allow two hours for rolls if anyone still needs feeding.
 - Get hearts for all five guests across one supper to take home a window picnic. Eat it when wounded to heal nine. Return visits offer a lasting choice between help with meals and something to carry away.
+- Seat a linked pair together another evening to catch up on what happened. Get a heart for each at some point in this meal, then talk while both share a course. Each pair brings news once. Eight stories earn Cor’s book.
 
 ## Breakfast lines
 
@@ -60,6 +61,8 @@ Before making any changes on return visits, these routes work.
 | The ninth window | The whole long line with an herb |
 
 The last delivery earns Lis’s safety harness and opens the common room. Breakfast there fully heals you and gives you a picnic once a day. Finish all eight return visits for a kitchen door key. Link all 28 pairs for window lace.
+
+**Double shifts** now let you supply two crews together once a day. Use at least two people per basket. Nobody can help both crews. Switch between baskets freely. Pack a single extra for either one. Work all four shifts for the glazier’s dinner bell. Try Ando, Bina, Ebb and Fara for the apprentices, with Hedd, Dulcie, Gil and Cor for the painters. Gil can pass to anyone.
 
 ### Lunch away from home
 
