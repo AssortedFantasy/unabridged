@@ -5,17 +5,21 @@ import {newMeal,table,tableScene} from './supper/table.mjs'
 import {home,homeScene,invitations} from './supper/homes.mjs'
 import {lines,lineScene} from './supper/windows.mjs'
 import {tests} from './supper/replays.mjs'
+import {galaIntro,galaList} from './supper/galas.mjs'
 
 const kitchen='supperKitchen',loft='supperLoft'
 const gear=(name,slot,tags,traits,desc)=>({name,slot,tags,traits,desc,value:17})
 export default {
- id:'supper',title:'The Orange Kitchen',
+ id:'supper',title:'The Orange Kitchen',needs:['feast'],
  guide:{at:'spire',text:'Borrow Sefe’s kitchen at Twelve Towers. Sit the neighbours down to supper and see who asks you back.'},
  places:{
   [kitchen]:{name:'The Orange Kitchen',links:['spire'],desc:'A room painted the colour of ripe oranges. A long bench against the wall. A little white sail billows in through the window, tethered by a loop of string.'},
   [loft]:{name:'The Ninth Window',links:[],desc:'A room full of light. Around the walls the half-scraped paintings of other people’s houses. A pair of boots hangs from a hook by each window.'}
  },
  items:{
+  supperBill:{name:'Stamped touring bill',tags:'paper art',value:8,desc:'Cash in at the Revolving Range in the White Apron.'},
+  supperBoat:gear('Cradle boat basket','offhand','wood tool',{haul:2,sail:1},'Wear when starting a breakfast plan to add two portions.'),
+  supperSky:gear('Painted sky cloth','back','cloth garment',{stealth:2,rain:2},'In a flat light you disappear against the weather.'),
   supperPicnic:{name:'Window picnic',tags:'food grain ration',value:8,desc:'Five small parcels tied up together. Heal 9 anywhere or send up the lines for breakfast.'},
   supperHarness:gear('Lis’s safety harness','back','tool rope leather',{haul:3,guard:1},'A wide seat of oiled leather. For eating very high up.'),
   supperKey:gear('Kitchen door key','charm','metal brass',{heart:2,warmth:2},'Eight different hands have engraved your name here.'),
@@ -24,7 +28,7 @@ export default {
   supperGlove:gear('Queen’s white glove','hand','cloth silk',{guile:1,speech:2},'Two little ink dots for her eyes.'),
   supperLace:gear('Window lace','body','cloth garment',{heart:2,focus:3,vigor:5},'A shawl of twenty-eight threads. Every crossing is a knot.')
  },
- init:()=>({open:false,meal:null,count:0,invited:[],listened:[],lines:[],home:{},visit:null,window:false,plan:null,sent:[],last:0}),
+ init:()=>({open:false,meal:null,count:0,invited:[],listened:[],lines:[],home:{},visit:null,window:false,plan:null,sent:[],last:0,shows:{}}),
  scene(c){
   if(c.at!==kitchen)return
   const f=c.f
@@ -59,6 +63,9 @@ export default {
   })
   if(f.sent.length===7)add('up','Climb up to the common room',{},()=>{c.move(loft);c.log('Lis throws down a loop for your foot.')})
   invitations(c,add)
+  for(const g of galaList(c))add('gala'+g.k,'Stage '+g.title,{hours:0,group:'Special occasions',hint:g.story+' '+g.gift},()=>{
+   f.meal=newMeal();f.meal.gala=g;c.log(galaIntro(g))
+  })
  },
  journal(c){
   const f=c.f

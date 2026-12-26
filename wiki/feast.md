@@ -44,6 +44,17 @@ After a good meal, go back to the front desk to offer a bed or see the guest off
 
 Buy ingredients at the kitchen hatch. In the Counting Cellar, put black figs, chestnut caps or green grapes under stones. They mature after 6, 12 or 18 hours respectively. Lift a crock in the first six hours after maturity for two portions. Later it still yields one.
 
+## The Revolving Range
+
+After serving a traveller, visit the theatre through the Long Kitchen. Choose a show. Get each of the three pans through its sequence before the beats run out.
+
+* Give one pan fire. The next gets steam and the third cools. After C comes A again. Each match crosses off one step. Mismatches wait, except fire when cooling is due knocks you back one step. A covered pan is finished and safe.
+* The hints preview progress. Undo or restart freely. Ask Tol for the next cue if you get stuck. Leaving the theatre pauses the rehearsal. Taking the bill down clears the rehearsal.
+* A regular in the audience gives an extra beat on their show. Feed the cast an apron lunch to advance just one pan for a beat. A window picnic buys two such solos. The food is spent immediately.
+* Cooking favourites in [the Orange Kitchen](supper.md) lets you reverse the order of steam and cooling. Delight five in one evening and finish all eight return visits for additional reversals. Reopen the common room for unlimited reversals. Stage Egg before dawn there to advance all three pans together once per show.
+
+After the opening, **Write your own kitchen play**. Cook in the Long Kitchen and bring three plates here one at a time. A plate goes into the play when you use it. You can take the last one back as an apron lunch. The method sets the first station. Sweet adds cooling, sharp adds steam and deep adds fire. Use three different named recipes with three different leading tastes for the highest pay. Your latest original can go on tour to the Orange Kitchen.
+
 ## Connections
 
 From the front desk, go to **The Back Table**. Finish independent work at [Beck’s Back Oven, the Lower Stairs, the Counterweight or the Rush Shed](core.md) to meet each crew. The fifth comes after your first follow-up at [The Travelling Surgery](kin.md). Bring a finished plate from the kitchen. Serve one crew per day for coin or supplies. Heart, matching the weather and including a favourite improve cash offers. Feed all five for the Five-handed cup.
@@ -55,6 +66,10 @@ Read Wick’s shopping list in the kitchen for ingredient pairs. Opening the inn
 You can also cook with [wild plants](flora.md), [farm dairy](ranch.md), [trail rations](march.md) and [whole fish from the Orr](angle.md). Oily fish have more depth and sea fish add sharpness. Watch bread counts as bread for crews and parcels. Substitutions earn the four-coin bonus for outside ingredients, but only exact recipes go into the kitchen book.
 
 ## Spoilers
+
+### The chair tax
+
+Give A fire, then B to raise the curd sun. Play for any three patrons to open The painted sky. After that you can choose one settlement. Empty chairs gives three round loaves daily at the range. A feast for the counter gives counting sticks and a free solo on future shows. Both give a brass crank for unlimited reversals. You can still play for the remaining patrons. All eight sign a wearable handbill.
 
 ### Your name at the Red Boar
 

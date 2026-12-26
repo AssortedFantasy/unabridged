@@ -1,4 +1,5 @@
 import {ids,key,name,names} from './people.mjs'
+import {newMeal} from './table.mjs'
 // Recompute each basket from its path. Deliveries spend supplies on dispatch.
 // Two jobs at each height, any order. All jobs possible with the basic neighbours.
 // One end of an actual cord must be the first stop. Gil substitutes a pulley.
@@ -34,7 +35,7 @@ function hands(f){
 }
 function basket(f,path=f.plan.path,id=f.plan.id){
  const h=f.home,[food,tea,fire]=supplies[id]||[0,0,0]
- let a=2+food,b=2+tea,r=3+fire,w=0
+ let a=2+food+(f.plan.boat?2:0),b=2+tea+(f.shows.allnight?2:0),r=3+fire,w=0
  for(const [n,i] of path.entries()){
   if(n&&w===0)r=Math.max(0,r-1)
   if(w>0)w--
@@ -63,7 +64,7 @@ function enough(f){
 export function lineScene(c){
  const f=c.f,p=f.plan
  if(!p)return 'Eight windows open onto the same patch of sky. At each, a little hook for a basket. '+f.lines.map(k=>k.split('').map(name).join('–')).join(', ')+'.\n\nServe each shift once. Plan the whole journey for free before dispatch. Meet or exceed every request unless a maximum is given.'
- return jobs[p.job][2]+'\n\nNeed · '+target(p.job)+'\nBasket · '+desc(basket(f))+(p.id?' with '+c.item(p.id).name:'')+'\n'+(p.path.length?p.path.map(name).join(' → '):'Choose one end of a line.')+'\nVisit each at most once. Every crossing costs 1 heat, down to 0.'
+ return jobs[p.job][2]+'\n\nNeed · '+target(p.job)+'\nBasket · '+desc(basket(f))+(p.id?' with '+c.item(p.id).name:'')+'\n'+(p.path.length?p.path.map(name).join(' → '):'Choose one end of a line.')+'\nVisit each at most once. Every crossing costs 1 heat, down to 0.'+(p.link?'\nInvite a pair to supper, introduce them over a shared dish, then wash up to continue this plan.':'')
 }
 export function lines(c,add){
  const f=c.f,p=f.plan
@@ -72,13 +73,23 @@ export function lines(c,add){
   jobs.forEach(([title,note],i)=>{
    if(i>=upto||f.sent.includes(i))return
    add('job'+i,title+' · '+note,{hours:0,hint:target(i)},()=>{
-    f.plan={job:i,id:'',path:[],bag:false};c.log(jobs[i][2])
+    f.plan={job:i,id:'',path:[],bag:false,boat:c.wears('supperBoat')};c.log(jobs[i][2])
    })
   })
   add('inside','Go inside',{hours:0},()=>{f.window=false;c.log('You wind the lines in.')})
   return
  }
  const {path,id,job}=p,j=path.at(-1),available=Object.keys(supplies).filter(x=>c.state.bag[x])
+ const gaps=ids.filter(i=>!path.includes(i)&&j!=null&&!f.lines.includes(key(i,j))&&!(job===3&&i===5))
+ if(p.link){
+  for(const i of gaps)add('meet'+i,'Invite '+name(j)+' and '+name(i),{hours:0,hint:hands(f)[i]+' · '+desc(basket(f,[...path,i]))},()=>{
+   p.link=false;f.meal=newMeal();f.meal.seats=[j,i];f.meal.live=true;f.window=false
+   f.meal.extra=c.rank('craft')>=3||c.done('feast:first')||f.home[0]==='bench'
+   c.log('Your basket stays on the sill. Introduce the two neighbours over a dish they both eat. Washing up returns you to your plan.')
+  })
+  add('none','Keep planning',{hours:0},()=>{p.link=false;c.log('You fold up the invitations.')})
+  return
+ }
  if(!p.bag){
   for(const i of ids){
    if(path.includes(i)||(job===3&&i===5))continue
@@ -94,6 +105,7 @@ export function lines(c,add){
   })
   if(id)add('empty','Remove extra',{hours:0},()=>{p.id='';p.bag=false;c.log('You lift it out again.')})
  }
+ if(!p.bag&&gaps.length)add('gap','Make a new line from '+name(j),{hours:0,hint:'Invite a missing neighbour to supper. Keep this plan.'},()=>{p.link=true;c.log('You check which windows are out of reach.')})
  if(p.bag||available.length||id)add('extra',p.bag?'Back to the lines':'Pack one extra before the first stop',{hours:0,hint:'Spent only at dispatch. Choose at any time.'},()=>{p.bag=!p.bag;c.log(p.bag?'You look through your provisions.':'You measure the distance to the next window.')})
  if(path.length)add('short','Undo '+name(j),{hours:0},()=>{path.pop();p.bag=false;c.log('You take out the last stop.')})
  add('send','Send breakfast · earn 6 coin',{hours:2,cost:id?{[id]:1}:{},disabled:enough(f)?'':'Meet the shift’s order.'},()=>{

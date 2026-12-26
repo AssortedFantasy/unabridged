@@ -1,7 +1,9 @@
 import {folk,ids,name,names,key,taste,cords} from './people.mjs'
+import {galaState,galaDish,galaIntro,award} from './galas.mjs'
 // Dish ids remain stable while an unfinished meal is away. Optional imports
 // are spent only on passing the platter, never on a preview.
 const dishes={
+ pepper:['Sefe’s pepper bread','spice soft sharp',5,'A little bubble bursts inside each roll. The air fills with pepper. Everyone sneezes.'],
  soup:['Split peas with lovage','soft green',3,'A wooden paddle stands up by itself in the pot. You finish each bowl with a fistful of little pale leaves.'],
  toast:['Burnt onion wafers','smoke crisp',3,'You toast the onions in their jackets until they smell like a house fire. The paper-thin rounds shatter into flakes.'],
  fruit:['Plums in sour syrup','sweet sharp',3,'The plums go into the pot whole and come out like little open mouths.'],
@@ -25,8 +27,8 @@ const imported=(c,id)=>{
  const row=families.find(([tags])=>tags.split(' ').some(t=>o.tags.includes(t)))
  if(row)return [row[1]+' · '+o.name,row[2],5,'You leave a little '+o.name.toLowerCase()+' on a side plate for anyone who wants to try it plain.']
 }
-const dish=(c,id)=>dishes[id]||imported(c,id)
-const house=['soup','toast','fruit','rice']
+const dish=(c,id)=>id.startsWith('role')?galaDish(c,c.f.meal,Number(id.slice(4))):dishes[id]||imported(c,id)
+const house=['soup','toast','fruit','rice','pepper']
 const wants=(i,d)=>folk[i][2].split(' ').some(t=>d[1].split(' ').includes(t))
 const eats=(i,d)=>!d[1].split(' ').includes(folk[i][3])
 const join=(a,b)=>[...new Set([...a,...b])]
@@ -37,9 +39,10 @@ function reach(t,d,start){
 const label=(a,d)=>a.map(i=>name(i)+(wants(i,d)?' ♥':'')).join(', ')
 export function tableScene(c){
  const f=c.f,t=f.meal
- if(!t.live)return 'Invite one to five neighbours in order along the bench. Introduce neighbours who share a course to string a line between their windows. Talk to someone over a favourite for an invitation home.'+(t.seats.length?'\n\nBench · '+t.seats.map(name).join(' → '):'')
+ if(!t.live)return (t.gala?galaIntro(t.gala):'Invite one to five neighbours in order along the bench. Introduce neighbours who share a course to string a line between their windows. Talk to someone over a favourite for an invitation home.')+(t.seats.length?'\n\nBench · '+t.seats.map(name).join(' → '):'')
  const s=t.seats.map(i=>name(i)+(t.happy.includes(i)?' ♥':t.fed.includes(i)?' ✓':' hungry')+' ('+taste(i)+')').join(' → ')
  if(t.chat.length)return s+'\n\nAt this course · '+label(t.chat,dish(c,t.dish))+'. Choose one conversation. A heart on this course earns a return invitation for anyone in that conversation.'
+ if(t.gala)return s+'\n\n'+galaState(t)+(t.round<3?' Select a cook. They add a favourite flavour, both after a return visit.':'')
  if(t.dish)return s+'\n\n'+dish(c,t.dish)[0]+'. Pass to the right from any seat. Hearts show favourites. Those who pass on the dish leave their share for the next person.'
  return s+'\n\n'+(t.round<3?'Course '+(t.round+1)+' of 3. Choose a dish to see who can share it.':'The coals are grey.')+' A tick means fed, a heart means delighted.'
 }
@@ -92,6 +95,10 @@ const specials=[
 ]
 specials.forEach(([n,t],i)=>dishes['own'+i]=[n,t,4,name(i)+' shows you the right moment to take the pan off the heat. Everybody crowds round.'])
 export const newMeal=()=>({seats:[],live:false,dish:'',chat:[],happy:[],fed:[],round:0,extra:false,page:0,imports:false})
+function place(c,t,a,d){
+ t.chat=a;t.fed=join(t.fed,a);t.happy=join(t.happy,a.filter(i=>wants(i,d)))
+ c.log(d[3]+'\n\n'+names(a)+' share '+d[0].toLowerCase()+'.')
+}
 function serve(c,add){
  const f=c.f,t=f.meal,d=dish(c,t.dish)
  const free=house.includes(t.dish)||t.dish.startsWith('own')
@@ -99,8 +106,7 @@ function serve(c,add){
   if(!eats(v,d))return
   const a=reach(t,d,j)
   add('pass'+v,'Start at '+name(v),{group:'Pass the dish',hint:label(a,d),hours:free?1:0,cost:free?{}:{[t.dish]:1}},()=>{
-   t.chat=a;t.fed=join(t.fed,a);t.happy=join(t.happy,a.filter(i=>wants(i,d)))
-   c.log(d[3]+'\n\n'+names(a)+' share '+d[0].toLowerCase()+'.')
+   place(c,t,a,d)
   })
  })
  add('back','Change dish',{hours:0},()=>{t.dish='';c.log('You set the pan aside.')})
@@ -114,9 +120,17 @@ function menu(c,add){
    t.dish=id;c.log('You bring out the plates for '+d[0].toLowerCase()+'.')
   })
  }
- if(t.round<3){
+ if(t.gala&&t.round<3){
+  const g=t.gala
+  for(const i of t.seats)if(!g.leads.includes(i)){
+   const id='role'+i,d=dish(c,id),a=t.seats.filter(v=>eats(v,d)),l=a.filter(v=>wants(v,d))
+   add('lead'+i,name(i)+' · '+d[1],{group:'Cook '+d[0],hint:'♥ '+(names(l)||'Nobody')+' · serves '+(names(a)||'nobody'),disabled:!a.length?'Nobody eats it.':''},()=>{
+    t.dish=id;g.leads.push(i);g.scores.push(l.length);place(c,t,a,d)
+   })
+  }
+ }else if(t.round<3){
   if(!t.imports){
-   house.forEach(id=>option(id,'From the common larder'))
+   house.filter(id=>id!=='pepper'||f.shows.wake).forEach(id=>option(id,'From the common larder'))
    for(const i of t.seats)if(f.listened.includes(i))option('own'+i,'Cook together')
   }
   const bag=Object.keys(c.state.bag).filter(id=>c.state.bag[id]&&!c.wears(id)&&dish(c,id))
@@ -130,9 +144,11 @@ function menu(c,add){
  const hungry=t.seats.filter(i=>!t.fed.includes(i)),full=t.happy.length===5
  add('end',hungry.length?'Make plain rolls and finish supper':'Wash up together',{group:'Close the kitchen',hours:hungry.length?2:1,hint:(hungry.length?'Feed '+names(hungry)+'. ':'')+'Heal '+(2+t.happy.length)+' health.'+(full?' Keep a picnic.':'')},()=>{
   c.heal(2+t.happy.length);c.xp('heart',1);f.count++;f.meal=null
+  if(f.plan)f.window=true
   c.log((hungry.length?'You knead a little dough for the late eaters. ':'')+'As the plates pass down the line you hear '+name(t.seats[0])+' humming the tune you have been humming all evening.')
   if(t.happy.length)c.mark('first','Cooked a favourite at Sefe’s table')
   if(full){c.give('supperPicnic');c.mark('five','Delighted five at one supper');c.log('Five people wrap up the best bits for your breakfast.')}
+  award(c,t)
  })
 }
 export function table(c,add){
@@ -150,7 +166,7 @@ export function table(c,add){
   })
  }
  if(t.seats.length){
-  add('begin','Sit down to supper',{hours:0,hint:'Up to three courses. Delight five for a picnic.'},()=>{
+  add('begin','Sit down to supper',{hours:0,disabled:t.gala&&(t.seats.length<4||t.gala.cast.some(i=>!t.seats.includes(i)))?'Invite four or five including the named cooks.':'',hint:'Up to three courses. Delight five for a picnic.'},()=>{
    t.live=true;t.extra=c.rank('craft')>=3||c.done('feast:first')||f.home[0]==='bench'
    c.log(t.extra?'With a practised hand you stretch every dish an extra portion.':'The stove is hot. Three pans hang within easy reach.')
   })

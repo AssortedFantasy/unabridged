@@ -10,8 +10,11 @@ import {hatch,hall,localFood,localRecipes,hallScene,hallActions,crewOrder,crewFi
 import {arrival,expectation,payStory,richService,titleScene} from './feast/reputation.mjs'
 import {available,invite,offer,missing,recipient,gift,pack} from './feast/parcels.mjs'
 import {flavour,basket} from './feast/basket.mjs'
+import {stage,rangePlace,rangeItems,rangeScene,rangeActions} from './feast/range.mjs'
+import {wheelTests} from './feast/wheeltests.mjs'
 const desk='feastHouse', stove='feastHearth', cellar='feastCellar', other='feastOther'
 const places={
+  [stage]:rangePlace,
   [hatch]:hall,
   [desk]:{name:'The White Apron',links:['vine',stove],
     desc:'Six low tables, six white cloths. A grapevine has worked its way in through the beams. Small scissors hang by every bunch.'},
@@ -50,6 +53,7 @@ const food={
   packMeat:['Cached meat','104'], packBiltong:['Smoked venison','014'],
 }
 const items={
+  ...rangeItems,
   feastLunch:{name:'Apron lunch',tags:'food ration',value:7,desc:'A hot meal in a little hay chest. Eat anywhere for 8 health without spending an hour.'},
   feastStar:{name:'Eight-pointed trivet',tags:'tool metal silver',slot:'tool',traits:{heart:1,craft:1,fire:2},value:35,desc:'The White Apron has a place among the great kitchens. The trivet bears the signatures of eight regulars.'},
   feastCup:{name:'Five-handed cup',tags:'metal charm',slot:'charm',traits:{heart:2,speech:1,warmth:1},value:24,desc:'The work crews at the White Apron passed this cup until the handle fitted every hand.'},
@@ -645,6 +649,7 @@ function farRoom(c,add) {
 }
 
 function scene(c) {
+  if(c.at===stage)return rangeScene(c)
   if (c.at===hatch) return hallScene(c)
   const f=c.f
   if (![desk,stove,cellar,other].includes(c.at)) return
@@ -677,6 +682,7 @@ function journal(c) {
   const f=c.f
   if (!f.open) return
   const clues=[
+    f.play?'A rehearsal waits at the Revolving Range.':f.cards.length?f.cards.length+'/3 plates on your bill at the Revolving Range.':'',
     request(f),f.linger>=0?guestName(f.linger)+' is waiting for a room.':'',
     f.case?evidence(f):!f.end&&f.solved===3?'Visit the far dining room through the Counting Cellar.':'',
     f.spoken&&!f.end&&f.table.length<3?need(f,c):'',
@@ -688,6 +694,8 @@ function journal(c) {
 }
 function actions(c,add) {
   const f=c.f
+  if(c.has('feastSeat')&&c.hp<c.maxHp)add('eatSeat','Eat a round loaf (+6 health)',{group:'Essentials',hours:0,cost:{feastSeat:1}},()=>{c.heal(6);c.log('You break a seat into four warm quarters.')})
+  if(c.at===stage)return rangeActions(c,add)
   if (c.hp<c.maxHp && c.has('feastLunch')) add('eat','Eat an apron lunch (+8 health)',{group:'Essentials',hours:0,cost:{feastLunch:1}},()=>{
     c.heal(8)
     c.log('The hay has kept the little pot just hot enough. Even the last spoonful warms your hands.')
@@ -712,6 +720,7 @@ function actions(c,add) {
   }
 }
 const init=()=>({
+  play:null,bills:[],cards:[],compose:false,premiere:null,showTitle:'',bakeDay:0,
   parcel:null,sent:guests.map(()=>-1),replies:guests.map(()=>false),
   special:null,named:false,big:false,cups:0,band:0,
   groups:[0,0,0,0,0],party:-1,banquets:0,fed:0,sheeted:0,seals:false,
@@ -733,6 +742,7 @@ const course=(m,a,b)=>['feast:back',k,buy(a,b),cook(m,a,b),down,'feast:through',
 const family=[first,down,restore(false),restore(true),restore(false),'feast:through','feast:mother',
   course('fire','bread',curd),course('foam',curd,grape),course('ice',grape,'bread')]
 const tests=[
+  ...wheelTests,
   {name:'A whole perch for Orris',steps:['go:green','go:market','go:quay','go:angChair','angle:begin','angle:pagecast','angle:hookcork',
     'angle:wind','angle:true','angle:ice','go:quay','go:market','go:green','go:vine',up,'feast:sign','feast:seat1',k,
     'feast:addangWholecork','feast:undo',cook('pot','herb','angWholecork'),'feast:serve'],

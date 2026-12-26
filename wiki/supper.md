@@ -15,13 +15,19 @@ Invite one to five neighbours, in seating order. You can leave even during a mea
 
 After introducing two neighbours, look outside. Start at either end of a line. Follow the connections you made over supper. A basket starts with two portions, two cups and three heat. Each crossing cools it by one before the next person helps. Every stop shows the new totals. You can visit each person only once in a round.
 
-Check the shift’s request. Most numbers are minimums. Add one extra from your bag at any time, even after planning the journey. It travels from the beginning and is only spent at dispatch. Undo stops freely. Make more introductions over supper to open new routes. Each completed shift pays six coins.
+Check the shift’s request. Most numbers are minimums. Add one extra from your bag at any time, even after planning the journey. It travels from the beginning and is only spent at dispatch. Undo stops freely. **Make a new line** lets you invite the current neighbour and someone out of reach to supper together. Introduce them, then wash up to return to the same plan. Each completed shift pays six coins.
 
 ## Connections
 
 Craft 3 or having served your first guest at [the White Apron](feast.md) stretches every dish by one portion. Imported food takes no time to serve. Check the bag for bread, fish, herbs, oil and suitable produce from other kitchens and fields.
 
 Try an apron lunch, a raised pie from [Mallow End](plot.md) or Croft’s brown ale from [the Red Boar](core.md) at either meal. Hare loaves and barrel herring also make good extras on the lines. Some neighbours can supply timber, paper, bedding and fish for other trades.
+
+## Special occasions
+
+Look for special occasions after an invitation from Ando, invitations from both Bina and Dulcie, or a performance at the White Apron’s Revolving Range. Invite four or five people. The named cooks must all take a turn. The dish for each course is already chosen. A different cook each time adds one favourite flavour, or both favourites after a return visit. Check the preview. You need at least two hearts each course and at least four different people delighted in total. Try again freely.
+
+Take an original kitchen play on tour here to collect a stamped bill. Return to the Revolving Range for 20 coin and two each of the four local ingredients. Change the dishes or title at your next premiere for a fresh tour.
 
 ## Spoilers
 
