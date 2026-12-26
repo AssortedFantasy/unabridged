@@ -43,7 +43,7 @@ function patrol(r,t){
 const style={sail:'Sail',cellar:'Dive',roof:'Skim roofs',chute:'Shoot chute',hold:'Heave to',shadow:'Follow film'}
 const current=r=>jobs[r.num]||r.job
 const motion=r=>r.film?.[r.beat%r.film.length]
-const films={N:'rise over one patrol',S:'dive under one patrol',E:'leap two forward',W:'leap two back',F:'cross to the opposite post','.':'wait in safety'}
+const films={N:'slip one forward',S:'slip one back',E:'leap two forward',W:'leap two back',F:'cross to the opposite post','.':'wait in safety'}
 function course(r){
  const a=[['sail',ring(r.at-1)],['sail',ring(r.at+1)],['hold',r.at]]
  for(const [k,list] of Object.entries(r.d)){
@@ -72,12 +72,10 @@ function forecast(r,k,p){
 function home(c,r){
  const f=c.f,h=f.crease,j=current(r)
  h.run=null
- const first=r.num===h.ports.length
+ const first=r.num<jobs.length&&r.num===h.ports.length
  if(first){
    h.ports.push(r.done.slice());c.give('coin',6);c.xp('wild',2);c.log(j.home)
    c.mark('airship'+r.num,j.name)
-   if(r.num===0&&r.done.includes(0))c.give('spyPip')
-   if(r.num===1&&r.done.includes(0)){f.sides[1].files+=2;c.log('Two Saffron files survive the wet crossing.')}
    if(r.num===2)c.give('spySilk')
  }else if(r.num===3){
    const k=r.job.buyer
@@ -85,8 +83,18 @@ function home(c,r){
    f.sides[k].files++
    raise(c,k,1);flare(f)
    c.log(powers[k].rival+' takes delivery under a borrowed name. One office file, one standing and one tension.')
- }else c.log('The old pilot puts the course up in the chart room for all to see.')
+ }else{
+   const saved=h.ports[r.num]
+   for(const i of r.done)if(!saved.includes(i))saved.push(i)
+   c.log('The old pilot puts the course up in the chart room for all to see.')
+ }
  if(r.num<3){
+   if(r.num===0&&r.done.includes(0)&&!c.done('spy:fruit')){
+     c.mark('fruit','Delivered the apple with Gannet’s name on it');c.give('spyPip')
+   }
+   if(r.num===1&&r.done.includes(0)&&!c.done('spy:officer')){
+     c.mark('officer','Delivered an officer in a watch case');f.sides[1].files+=2;c.log('Two Saffron files survive the wet crossing.')
+   }
    const best=h.records[r.num]
    if(!best||best>r.beat)h.records[r.num]=r.beat
  }
@@ -99,7 +107,7 @@ function sail(c,k,p){
  if(r.hull>0){
    r.hold=r.hold.filter(i=>!m.ready.includes(i))
    for(const i of m.ready){r.done.push(i);c.log(r.cargo[i][3])}
-   if(r.done.length===r.goal){home(c,r);return}
+   if(r.done.length>=r.goal){home(c,r);return}
    if(r.wind>0)return
  }
  c.log((r.wind<=0?'The wind drops.':'The sail rips open.')+' The ship settles into a crack in the table. Mara pushes the pieces back into place. Start this passage again at the press.')
@@ -163,7 +171,8 @@ export function shipping(c,add){
    })
    for(const [k,p] of course(r)){
      const m=forecast(r,k,p)
-     add(k+p,style[k]+' · '+title(p),{group:'Airship',hours:0,hint:'Sail '+m.hull+' · wind '+m.wind+(m.ready.length?' · unload '+m.ready.map(i=>r.cargo[i][2]).join(', '):'')},()=>sail(c,k,p))
+     const note=m.hull<=0?' · wreck':m.ready.length?' · deliver':m.fee?' · lose '+m.fee+' sail':''
+     add(k+p,style[k]+' · '+title(p)+note,{group:'Airship',hours:0,hint:'Sail '+Math.max(0,m.hull)+' · wind '+m.wind+(m.ready.length&&m.hull>0?' · unload '+m.ready.map(i=>r.cargo[i][2]).join(', '):'')},()=>sail(c,k,p))
    }
    add('beach','Beach the ship',{hours:0,hint:'Cancel this attempt. Keep earlier crossings.'},()=>{h.run=null;c.log('You haul the little boat up the slope of a blotter.')})
    return
@@ -185,5 +194,9 @@ export function shipping(c,add){
  }else{
    outcome(c,add)
    if(h.ending)powers.forEach((p,i)=>add('mail'+i,'Carry mail for '+p.short,{hours:3,group:'Airship',hint:contract(f,i).brief},()=>launch(c,3,i)))
+   if(h.ending)h.ports.forEach((port,i)=>{
+     const missing=jobs[i].cargo.filter((_,k)=>!port.includes(k)).map(a=>a[2])
+     add('sailAgain'+i,'Revisit '+jobs[i].name,{hours:1,group:'Passages',hint:'Best time '+h.records[i]+' beats. '+(missing.length?'Still waiting · '+missing.join(', ')+'.':'Everyone home.')},()=>launch(c,i))
+   })
  }
 }

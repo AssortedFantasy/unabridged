@@ -21,6 +21,11 @@ const wagePage=[shop,'buy:rope',turn('@heistDen @heistRow'),'heist:bench0','heis
  turn('@heistDen @market @quay'),'heist:fast0',turn('@market @heistDen @heistRow'),'heist:stand','go:heistYard',
  'shift claim1 read strike claim0 payout claim2 payout claim3 payout close'.split(' ').map(k=>'heist:'+k)]
 export const tests=[
+ {name:'The first mailbags',steps:[mountain,turn('landkeep sailAgain1 loadShip0 sail3 sail2 sail3 loadShip2 sail2 cellar5 loadShip3 cellar2 sail1'),
+   turn('mail0 loadShip0 sail1 loadShip1 sail6 roof3 cellar4 sail3 roof6 loadShip2 roof3 sail4'),
+   turn('mail1 loadShip0 loadShip1 sail6 roof3 roof6 loadShip2 sail5 sail4'),
+   turn('mail2 loadShip0 sail6 loadShip1 roof3 sail2 cellar5 loadShip2 sail4 sail3')],
+   check:c=>c.done('spy:officer')&&c.f.sides[1].files===3&&c.f.alert===3&&c.f.crease.ports.length===3&&c.f.crease.ports[1].length===4},
  {name:'A mountain under silk',steps:[mountain,turn('landpark @spyDesk @spyWash mountain')],check:c=>c.at==='court'&&c.has('spyPip')&&c.has('spySilk')},
  {name:'A service lift in the wrong neighbourhood',steps:[press,turn('under foldL1 foldL2 under foldL1 foldR1 bind divert1')],check:c=>c.f.alert===1&&c.f.rivals[0].to===4},
  {name:'Railings at the Cradle',steps:[press,turn('foldL2 bind @spyDesk @spyWash @spire roof')],check:c=>c.at==='free'},

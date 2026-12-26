@@ -1,6 +1,8 @@
 // brass → chromeKnee. chrome:fare/rain/dentist/nerve correspond to live films.
 // chrome:cut = all clean diversions. chrome:spoons/southpaw/tomorrow are
 // complete evacuations across attempts. chrome:sweep = all single-pass runs.
+// spy:crease opens chrome:shadow. :free resolves the film court. :giant0–2
+// mark completed walks and :lift0–2 establish permanent foot lifts.
 import {booth,tapeScene} from './chrome/tapes.mjs'
 import {downhill,ridingScene} from './chrome/descent.mjs'
 import {bonuses,court,verdictScene} from './chrome/verdict.mjs'
@@ -17,7 +19,7 @@ const items={
 }
 const places={
  chromeBridge:{name:'The Walking Bridge',links:[],desc:'In the little wheelhouse above the ticket hall a blind pilot is reading the roads with the tips of her fingers. Below, a city of six million souls is preparing to stand up.'},
- chromeKnee:{name:'The Municipal Knee',links:['brass'],desc:'The lift takes you two miles up a chrome shin. Through the rain you can see the whole city bend. Taxis pour into the crease behind the joint like blood into a cut. On the station concourse a woman in a wet motorcycle suit is trying to buy the rights to a fist.'},
+ chromeKnee:{name:'The Municipal Knee',links:['brass'],desc:c=>'The lift takes you two miles up a chrome shin. Through the rain you can see the whole city bend. Taxis pour into the crease behind the joint like blood into a cut.'+(c.f.join?'':' On the station concourse a woman in a wet motorcycle suit is trying to buy the rights to a fist.')},
  chromeChute:{name:'The Downhill Freight',links:[],desc:'A single white line goes over the parapet. Beyond it the sound of the traffic changes key.'},
  chromeCourt:{name:'The Municipal Film Court',links:[],desc:'On the back of a sheet white faces appear and disappear as the film winds through. At the bench a judge in dark glasses whispers the names to his dog.'},
 }

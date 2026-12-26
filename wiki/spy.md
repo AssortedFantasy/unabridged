@@ -94,6 +94,8 @@ After catching the ship, repeat the bell layout. No print needed. With the origi
 
 The final choice is permanent. Raise a public hill for a shortcut between the baths and the Last Court and lose six tension. Leave the mountain with the pilots for an eagle that adds two wind to mail runs while equipped. Sell it for 26 coin, three Saffron standing and four tension. All three open repeatable mail flights for the offices.
 
+You can also revisit earlier passages to improve your time or pick up anyone left behind. For the officer on the bell layout, load him at 4. Sail to 3, then 2. Sail to 3 for the cooks. Return to 2, dive to 5 for the first mate, dive to 2 and sail to 1. The extra files and Gannet’s pip can each be earned once.
+
 ### A seventh portrait
 
 Film The unpaid understudy above the Ninth Borough. Give Rose soup at the press and join recruited sources’ roofs to any other roofs. You need three signatures, including a possible one from the little black book. Retirees can sign. Prisoners need freeing first.

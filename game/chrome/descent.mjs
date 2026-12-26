@@ -72,7 +72,10 @@ function resolve(c,key){
   if(m.over){
     f.ride=null;c.log('The seat splinters into black petals. Sid pulls you clear. The train runs again every night. No change to your record.');return
   }
-  if(m.save){r.hooked.push(m.i);c.log(reactions[r.num][m.i])}
+  if(m.save){
+    r.hooked.push(m.i)
+    c.log(f.saved[r.num].includes(m.i)?'An empty bed comes away from the train. The impression of '+people[r.num][m.i]+' remains in the blanket.':reactions[r.num][m.i])
+  }
   else c.log(codes[key][0]+' · '+status(c,m)+'.')
   if(r.p<job.end&&r.beat<r.cap)return
   f.ride=null
@@ -97,7 +100,7 @@ function resolve(c,key){
 export function ridingScene(c){
   const f=c.f,r=f.ride
   if(!r)return 'The road goes down the front of the kneecap in a single drop. Motorcycles wait in slots like black pills in a blister pack.\n\nReach the engine to keep your rescues. Bring a film. Each track loops separately, lending you a free stunt on every beat. Claims start you at '+difficulty(f)+' heat. The exchange brake buys a beat, blackout tape raises heat capacity.\n\n'+line.map((j,i)=>j.name+' · '+f.saved[i].length+'/'+j.loads.length+(f.perfect.includes(i)?' · single pass':'')).join('   /   ')
-  const j=line[r.num], seats=j.loads.map((a,i)=>r.hooked.includes(i)?'':car(a)+(f.saved[r.num].includes(i)?' (empty)':'')).filter(Boolean)
+  const j=line[r.num], seats=j.loads.map((a,i)=>r.hooked.includes(i)?'':car(a)+(Math.abs(a)<r.p?' (passed)':f.saved[r.num].includes(i)?' (empty)':'')).filter(Boolean)
   return j.name+' · car '+r.p+' of '+j.end+', '+side(r.b)+' side · heat '+r.heat+'/'+r.limit+' · '+(r.cap-r.beat)+' beats left.\n\nRipcords — '+(seats.join(', ')||'clear')+'. Jets add 2 heat on landing — '+j.hot.map(car).join(', ')+'.\n\nLand on the right side with a grab to make a rescue. Hang back switches sides on the same car with a grab. Get to the engine in time. Empty beds still count for a single pass.\n\n'+r.moves.map((t,i)=>crew[i]+' '+(t||'.')+' → '+codes[motion(r,i)][0]).join(' · ')
 }
 export function downhill(c,add){
@@ -118,7 +121,8 @@ export function downhill(c,add){
   }
   function option(id,key,label,group){
     const m=advance(r,key)
-    add(id,label,{hours:0,group,hint:status(c,m)},()=>resolve(c,key))
+    const note=m.over?' · forced off':m.save?' · lift':m.load?' · miss':''
+    add(id,label+' → '+car(m.p*m.b)+note,{hours:0,group,hint:status(c,m)},()=>resolve(c,key))
   }
   for(const k of ['glide','weave','snag','stall','jet'])option(k,k,codes[k][0]+(codes[k][3]?' · grab':''),'Throttle')
   r.moves.forEach((t,i)=>{const key=motion(r,i);option('echo'+i,key,crew[i]+' · '+codes[key][0],'Film · all grab')})
