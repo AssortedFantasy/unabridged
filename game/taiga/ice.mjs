@@ -108,7 +108,7 @@ export function iceActions(c,add,i,d){
       else c.log(text(st,next))
     })
   }
-  if(c.state.bag.wildsHorn||c.state.bag.winterSun||f.moves>st.limit){
+  if(c.state.bag.wildsDisc||c.state.bag.winterSun||f.moves>st.limit){
     for(const [k,p] of f.pieces.entries()){
       if(p<0||f.pin===k)continue
       add('hold'+k,'Hold the '+st.crew[k][1],{group,hours:0,hint:'Keep this one still for one call.'},()=>{f.pin=k})

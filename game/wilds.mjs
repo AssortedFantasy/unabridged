@@ -5,6 +5,8 @@
 // :yard, :stamp, :mother, :light, :colony, :fund or :union.
 // Ecology reacts to plot, ranch, hunt, angle, flora, weather, wyrm, kite.
 // No flags in any of those games are modified.
+// Wire Loft opt-in. wilds:litter unlocks wildsDisc at Drum Head.
+// taiga:north opens a seventh rescue. wilds:shag grants wildsYoke.
 import {animals,all,habitats,lands,local,start,turn,size,level,healthy} from './wilds/life.mjs'
 import {field,fieldScene,number} from './wilds/field.mjs'
 import {park,parkScene,gate} from './wilds/park.mjs'
@@ -12,8 +14,18 @@ import {museum,museumScene} from './wilds/museum.mjs'
 import {inquiries,inquiryScene,locals,morning,brief} from './wilds/cases.mjs'
 import {works,worksScene} from './wilds/ground.mjs'
 import {tests} from './wilds/routes.mjs'
+import {earInit} from './wilds/ear.mjs'
+import {loft,loftScene} from './wilds/loft.mjs'
+import {onGround} from './wilds/ward.mjs'
 
 const goods={
+  wildsPurse:['Doy’s instrument roll','In the keeper’s ground put a single yard on Doy’s rounds for extra care and protection from gallery stress.','tool cloth medicine',14],
+  wildsTide:['Key to a travelling cabinet','From the local list on any field visit, go straight to the Wire Loft. Return to your last cabinet from Ro’s bench.','key brass',15],
+  wildsWire:['Wire recorder','A horn and two fine needles for taking impressions on a copper wire. Ro has the rest of the kit in the Wire Loft.','tool instrument',12,'offhand',{focus:1}],
+  wildsReceiver:['Broad listening disc','Two hand spans across. Wear to improve field recordings.','tool instrument',12,'offhand',{focus:2,sight:1}],
+  wildsDisc:['Brass stopping disc','A sound dies dead against it. Hold one sleeper still in the Walking Ice at Drum Head.','tool brass',9,'hand',{stealth:1}],
+  wildsSounder:['Portable warning post','Load a clear recording in the Wire Loft to protect one species beyond the six rescue grounds.','tool wood',15],
+  wildsYoke:['Headset for four ears','Take the blue shag scouts to the Birch Hospice. They can open new passages across the mammoth road.','tool horn',18,'head',{warmth:2,sight:2}],
   wildsGlass:['Field glass','The little wheel at the back turns both lenses together. Wear it to start one length closer.','glass lens tool',7,'tool',{sight:1}],
   wildsPaper:['Tracing paper','A thin sheet with the impression of a real leaf in the corner. Used to prepare dry plates.','paper fiber',2],
   wildsPlate:['Dry plate','One photograph in waiting. The corner with the white mark goes in first.','glass art',3],
@@ -39,6 +51,7 @@ const goods={
   wildsNut:['Split nut','Kernels salvaged from the edge of a feeding patch.','nut seed bait food',2]
 }
 const rooms={
+  wildsLoft:['The Wire Loft','Six speaking tubes swing from overhead. Each ends in a bell of very thin green copper. A great many bright round tins on the wall, each the size of a biscuit.'],
   wildsHall:['The Hartwood Collection','A low brick building at the edge of the forest. One wall has been opened up to let the light in. Here an old man is fitting a tiny paper tongue into the bill of a dead bird. A pencil line on the workbench shows how far it should stick out.',['woods']],
   wildsBlind:['Out with the field book','You find a place where a little movement will not spoil the view.'],
   wildsPark:['The keeper’s ground','Nine yards, one within the other’s hearing. The gates are faced with wood so that when the latch goes down nothing in the yard is startled.'],
@@ -50,7 +63,7 @@ const init=()=>({
   signed:false,quiet:false,land:{},book:{},relations:{},tags:{},spooked:{},sales:0,lost:0,range:'woods',target:'',leaf:0,
   medium:'',museum:'',volume:'woods',skip:0,slot:0,cases:[null,null,null,null],applause:{},audience:'school',
   camera:{speed:1,lens:1,lamp:0},frame:false,story:{},endings:{},file:'',sample:[],
-  parkOpen:false,pens:[],pen:4,loans:0,breeds:{},guests:0,releases:0
+  parkOpen:false,pens:[],pen:4,loans:0,breeds:{},guests:0,releases:0,ear:earInit()
 })
 function transport(c,add,id,target,label,hint,fn){
   add(id,label,{hours:0,group:'Collection',hint},()=>{
@@ -102,6 +115,7 @@ function hall(c,add){
   transport(c,add,'shop','wildsShop','Visit the dark shed','Make a camera and dry plates.')
   transport(c,add,'park','wildsPark','Visit the keeper’s ground','Open a park. Arrange habitats, breed animals and return them.',()=>gate(c))
   transport(c,add,'office','wildsOffice','Read the inquiry files','Take cases brought in by neighbours, field workers and gamekeepers.')
+  transport(c,add,'loft','wildsLoft','Climb to the Wire Loft','Record animal voices. Get a litter home through the dark.')
   add('quiet',f.quiet?'Show field visits':'Hide field visits',{hours:0,hint:'Surveys still progress. Show or hide prompts at the sixteen public landscapes.'},()=>{
     f.quiet=!f.quiet;c.log(f.quiet?'You leave the field book on a high shelf.':'You recover the book. Someone has pressed a leaf inside.')
   })
@@ -111,6 +125,7 @@ function hall(c,add){
 }
 function landscape(c,add){
   const f=c.f,k=f.range
+  onGround(c,add)
   if(!f.track){
     transport(c,add,'out',k,'Return to '+c.place(k).name,'Leave the field.',()=>{f.target='';f.landPage='';f.works=false})
     if(!f.target)add('ground',f.works?'Return to tracking':'Manage the habitat',{hours:0,group:'Field book',hint:'Census, food web, shelters, restoration and extraction.'},()=>{
@@ -139,6 +154,7 @@ export default {
     if(c.at==='wildsPark')return parkScene(c)
     if(c.at==='wildsCases')return museumScene(c)
     if(c.at==='wildsOffice')return inquiryScene(c)
+    if(c.at==='wildsLoft')return loftScene(c)
     if(c.at==='wildsShop')return c.count('wildsPlate')+' dry plates · '+c.count('wildsPaper')+' sheets of tracing paper. No camera or supplies needed to draw by hand.'
   },
   actions(c,add){
@@ -158,6 +174,7 @@ export default {
     if(at==='wildsPark')park(c,add)
     if(at==='wildsCases')museum(c,add)
     if(at==='wildsOffice')inquiries(c,add)
+    if(at==='wildsLoft')loft(c,add)
     if(at==='wildsShop')tools(c,add)
   },
   tick(c,from,to){

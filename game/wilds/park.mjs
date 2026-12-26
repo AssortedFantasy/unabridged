@@ -31,12 +31,13 @@ export function gate(c){
 }
 function welfare(c,i,q){
   const f=c.f,p=f.pens[i],a=animals[q.id],land=parkland(p),l=neighbours(f,i)
+  const tended=f.ear?.rounds===i
   const others=l.filter(v=>v!==q)
   const hunted=others.find(v=>animals[v.id].prey.includes(a.i)),protectedNow=p.feature==='brush'||q.form===1
   const pair=l.some(v=>v.id===q.id&&v!==q)||q.n>1
-  const stress=q.form===1&&p.feature==='stage'&&!f.screen
+  const stress=q.form===1&&p.feature==='stage'&&!f.screen&&!tended
   const company=q.form===2&&l.reduce((s,k)=>s+k.n,0)>=3
-  const care=rank(c,'heart')+c.trait('speech')>=4||f.screen
+  const care=rank(c,'heart')+c.trait('speech')>=4||f.screen||tended
   const heat=weather(c,'woods').heat&&p.feature!=='water'&&land.cover<4&&q.form!==3
   const fed=f.rations||['seed','leaf','pollen','rot'].includes(a.food)&&land.cover>=3||f.pond&&a.food!=='live'
   const harm=!!hunted&&!protectedNow
@@ -199,6 +200,12 @@ function handle(c,add,p,q,j){
   })
 }
 export function park(c,add){
+  if(c.has('wildsPurse')&&c.f.pens[c.f.pen]?.open&&c.f.ear.rounds!==c.f.pen){
+    add('rounds','Put this yard on Doy’s rounds',{group:'Keepers',hint:'Give extra care and remove gallery stress. One yard at a time.'},()=>{
+      c.f.ear.rounds=c.f.pen
+      c.log('Doy turns the latch with her elbow. Both her hands are full of willow switches. Within the hour the whole place smells of green wood.')
+    })
+  }
   const f=c.f,i=f.pen,p=f.pens[i],view=f.parkPage
   const page=(id,name,target)=>add(id,name,{hours:0,group:'Keepers'},()=>{
     f.parkPage=target;c.log(name+'. '+keeper[f.pen]+' passes you the little slate.')

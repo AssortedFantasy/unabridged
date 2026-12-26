@@ -15,13 +15,13 @@ const returnPosts=[
   'You find a worn stone on a thong. The hole has been drilled from both sides. A woman was here before there were trees.',
   'Something the exact colour of the northern light swims beneath the animal’s belly. Gun stops to let it pass.']
 export const startHerd=()=>({
-  herd:[],wind:[],to:ice,journeys:0,marches:0,delays:0,help:0,pulse:0,wrap:false,best:0,waits:0,
+  herd:[],wind:[],to:ice,journeys:0,marches:0,delays:0,help:0,pulse:0,wrap:false,best:0,waits:0,shags:false,braid:[],
 })
 export function begin(c){
   const f=c.f
   f.to=f.journeys%2?house:ice
   f.herd=Array(3).fill(f.to===ice?house:ice)
-  f.wind=[4,4,4];f.marches=0;f.delays=0;f.help=0;f.waits=0
+  f.wind=[4,4,4];f.marches=0;f.delays=0;f.help=0;f.waits=0;f.braid=[]
   if(!f.journeys){
     c.log('“Press on the roof of her mouth,” says Ul. You do. The enormous tongue goes still.\n\n“Now tell her the way to the Navel.”\n\nGun can smell water under six feet of rock. Age has taken her sight. Two woolly shapes wait behind her, a small round one pressed against a very large red knee. None of them will move until she does.')
     c.log('March Gun north. Each call moves all three a step along your trail, then the water shifts. Watch the wind left to each. Scout on foot or go away for supplies as often as you like. The river waits for you.')
@@ -57,7 +57,7 @@ function preview(f,j){
 }
 export function herdLine(f){
   if(!f.herd.length)return ''
-  return 'To '+short(f.to)+' · '+f.marches+' calls, '+f.delays+' layovers, '+f.waits+' waits\n'+f.herd.map((p,k)=>names[k]+' '+f.wind[k]+'/5 at '+short(p)).join(' · ')
+  return 'To '+short(f.to)+' · '+f.marches+' calls, '+f.delays+' layovers, '+f.waits+' waits\n'+f.herd.map((p,k)=>names[k]+' '+f.wind[k]+'/5 at '+short(p)).join(' · ')+(f.shags?'\nBlue scouts · '+f.braid.length+'/3 different spill wings crossed.':'')
 }
 export const care=f=>'Gun eats timber and fruit below depth 3, tires in water 3+. Pip tires above '+(f.wrap?2:1)+' unless on a log road, losing two at 3+. Red needs depth 2+, grass or fruit. A bad step below zero means a layover (+2 melts).\nGun clears timber. Pip prints a nursery at depth 1–2 on soft ground. Red plants fruit in wet clearings. A road prevents all three changes. Gather at the far end in eight calls without a layover to keep pace with the cranes.'
 function arrive(c){
@@ -88,6 +88,10 @@ function arrive(c){
     f.wrap=true
   }
   if(f.passenger)landPassenger(c)
+  if(f.braid.length>=3&&c.mark('braid','Crossed three spill wings with the blue scouts')){
+    c.give('taigaSpool');c.xp('heart',3)
+    c.log('As the last of the scouts arrives Ul opens a little brass tin under its nose. It snorts so hard the lid flies out of her hand. You have the whole crossing on wire. Take it to the Wire Loft to guide one straggler at a time.')
+  }
 }
 function march(c,j,result){
   const f=c.f,{into,wind,effects,rest}=result
@@ -118,19 +122,33 @@ function march(c,j,result){
 }
 export function herdActions(c,add,i){
   const f=c.f,group='Mammoth road'
+  if(i===house&&!f.shags&&c.done('wilds:shag'))add('shags','Harness the blue scouts',{group,hint:'March diagonally along flowing spill wings. Cross three different wings in a passage to make a wire for Ro.'},()=>{
+    f.shags=true
+    c.log('The harness has two ends and no middle. A calf at each end walks into the river and the sound goes down through the current like a rope. With the scouts you can follow any running spill wing in either direction.')
+  })
   if(!f.herd.length){
     if(i===(f.journeys%2?ice:house))add('lead',!f.journeys?'Guide the blind mammoth':f.journeys%2?'Lead the family back south':'Take the northern road again',{group,hint:!f.journeys?'Begin at full strength. No supplies needed.':f.run?'Finish or release the shoal first.':'All three files start with four wind. Keep the current melt.',disabled:f.run?'The shoal is running.':''},()=>begin(c))
     return
   }
   if(f.herd[0]!==i)return
-  const water=flow(f).water
+  const {water,edges}=flow(f)
   const options=i===f.to?[i]:adjacent(i)
   if(f.kin==='here'&&[8,10].includes(i))options.push(18-i)
+  const wings=[]
+  if(f.shags&&i<ice)for(const [a,b] of edges){
+    if(a>=ice||b>=ice||b-a===3||a!==i&&b!==i)continue
+    const j=i===a?b:a
+    if(!options.includes(j)){options.push(j);wings.push(j)}
+  }
   for(const j of options){
     if(j<ice&&f.herd.includes(j))continue
     const result=preview(f,j)
     const hint=[j<ice&&'depth '+water[j],result.wind.map((v,k)=>names[k]+' '+v).join(' · '),result.rest&&'layover +2 melts',...result.effects].filter(Boolean).join(' · ')
-    add('march'+j,j===i?'Gather the stragglers':(Math.abs(j-i)===2&&i<ice&&j<ice?'Old bridge':directions(i,j))+' · March to '+short(j),{group,hint,hours:result.rest?12:4},()=>march(c,j,result))
+    const wing=wings.includes(j)
+    add('march'+j,j===i?'Gather the stragglers':(wing?'Scout ford':Math.abs(j-i)===2&&i<ice&&j<ice?'Old bridge':directions(i,j))+' · March to '+short(j),{group,hint,hours:result.rest?12:4},()=>{
+      if(wing&&f.braid.length<3)addOnce(f.braid,Math.min(i,j))
+      march(c,j,result)
+    })
   }
   if(f.wind.some(x=>x<5)){
     for(const id of ['bread','ranchHay','ranchOats','ranchCake','taigaQuince']){

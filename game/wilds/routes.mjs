@@ -1,8 +1,22 @@
 const go=s=>s.split(' ').map(t=>t.startsWith('@')?'go:'+t.slice(1):'wilds:'+t)
 const start=go('@green @woods @wildsHall sign')
 const track=[start,'wear:wildsGlass',go('@woods field findwoods0 follow hide rush study')]
+const loft=[start,go('loft attune')]
+const night=go('watchCrew rescue0 throw2 throw2 throw2 throw2 rescue1 noisefear throw0 noisekin throw7 throw7')
+const fieldWire=[loft,go('hall'),'wear:wildsGlass',go('@woods field findwoods0 follow hide rush wire cutcall')]
+const flood=[loft,night,go('loftDesk oddWire needle ward1 wardring wardstay wardring double ward2 wardpipe wardstay wardpump double'),
+  go('wardstay ward3 ward4 wardcollect ward3 ward0 wardland double wardstay ward3 ward5 wardstay wardcollect ward3 ward0 wardland double'),
+  go('wardstay ward3 ward6 wardcollect ward3 ward0 wardland wardstay haulWire')]
 export const tests=[
   {name:'A first note',steps:track,check:c=>c.f.book.woods0.study===1},
+  {name:'The ninth stroke',steps:[flood,go('loftDesk hall park rounds hall @woods field toLoft fromLoft')],check:c=>c.has('wildsTide')&&c.at==='wildsBlind'&&c.f.ear.rounds===4&&c.f.ear.ward.saved.length===3},
+  {name:'A bee answers herself',steps:[fieldWire,go('answerWire leave list out @wildsHall loft spools loadwoods0call')],check:c=>!!c.f.ear.answers.woods0&&c.f.ear.voices.woods0.call>=4},
+  {name:'All six posts',steps:[loft,night,
+    go('rescue2 throw3 throw3 noisefear throw0 throw0 throw0 throw0'),
+    go('rescue3 throw3 noisefear throw0 noisekin throw3 noisefear throw0 throw0 noisekin throw12 noisefear throw3'),
+    go('rescue4 noisefear throw12 throw12 noisekin throw4 noisefear throw12 noisekin throw1'),
+    go('rescue5 throw3 throw3 throw3 throw3 noisefear throw0 noisekin throw15 noisefear throw0 throw0 throw0')],check:c=>c.has('wildsSounder')&&c.done('wilds:shelter')&&c.f.ear.settled.under===8},
+  {name:'Hold the hunters on a field impression',steps:[fieldWire,go('leave list out @wildsHall loft watchCrew rescue1 noiseecho throw7')],check:c=>c.f.ear.board?.used||!!c.f.ear.won[1]},
 ]
 // Movement uses the same visible range, concealment and alarm values a player
 // sees. Stop at one for a tag, on top of the track for a portrait.

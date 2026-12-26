@@ -77,13 +77,41 @@ Arrange four records in walking order. A field account, drawing, photo or specim
 
 Each audience has its own interests. The first tour worth 16+ earns its commission, 12 coin and three plates. Repeated wins earn 3 coin. Teach a school lesson from three or more completed studies to test what you know.
 
+### The Wire Loft
+
+After taking the book, climb to the Wire Loft and try on Ro’s headset. You can now unfold the listening horn while following any animal. Take a contact sound for no alarm or snap a twig for a warning at +2 alarm. The best of each stays on file. Load either in the wire library.
+
+- Start close. Use the air horn for hearing or sight, bark needle for scent and earth needle for vibration. Wind, bare ground and wet weather interfere respectively. Quiet helps contact, disturbance helps warnings. A study or mark and focus 2 improve both.
+- Play the loaded wire once per trail. Calls from the same feeding group draw animals closer. Hunters follow the sound of prey. Warnings make animals retreat into cover unless they mob or charge. Check the projected alarm first. At four different answering species Ro gives you a Broad listening disc.
+- Join the **night rescue crew** straight away. Every horn reaches round rocks. Each call moves animals one square by the shortest path. Equal choices favour north, west, east, south in order. A hunter catches the young by landing on their square or crossing them head on. Home and cover protect the young. The previews show every landing.
+- Parent draws young to the horn while hunters pursue their old positions. Scratching moves only the hunters. Alarm sends both away. Use your loaded wire once per attempt to draw young close or drive them away. A local voice, the same feeding group or quality six gives a double step. At quality four or more hunters freeze.
+- Undo one call or reset the attempt freely. Each of the six regular rescues returns two groups to that habitat and sets a warning post there. The chosen stock can’t drop below one in the daily census while still present. Load a quality four recording or better in the Loft to retune that post to a different local species. Complete all six for a portable post for one more landscape.
+
 ## Connections
+
+[A River Full of Feet](taiga.md) opens another rescue after Gun reaches the ice. The mammoth horn draws young in while driving hunters away. The Ear of the first river improves recordings from your bag. A Brass stopping disc from your first ordinary rescue helps at Drum Head.
 
 [Weather](weather.md) influences movement, visibility, exposure, soil and floods. The animal survey reads conditions at the landscape you entered. Storm displacement can affect stock until a district rebuilds.
 
 The [Long Kennel](hunt.md) shares herd movements, habitat agreements and scars with the survey. Its cradle work also qualifies studied animals for ranger loans. The [garden](plot.md), [ranch](ranch.md), [flora](flora.md) and [fishery](angle.md) affect food supplies and human pressure. Look for outside influences in the habitat ledger. The restored [sail loft](kite.md) and [dragon pass](wyrm.md) help passage flocks in the sky and ice.
 
 ## Spoilers
+
+### Night work
+
+For the first rescue, call Parent at C1 four times. At the floating school use Alarm at A1, then Parent twice at B3. In the blue shag rescue, call Parent at D4, Alarm twice at A1, Parent at D2 and Alarm at A4. Harness the scouts at the Birch Hospice. Their wire, earned by leading the herd across three different wing channels in one trip, moves just the youngster furthest from home and holds hunters still.
+
+### Pearcross
+
+After two rescues, return to Ro’s bench and listen to the wire from Pearcross. Eight beats are available per strip. **Record this voice** leaves a helper repeating your actions. Earlier voices collect first. To remove one, edit the newest voice on an empty strip, then restart your strip.
+
+1. Go to the Bell tower. Ring, wait, ring. Record.
+2. Go to the Pump. Blow the whistle, wait, drain. Record.
+3. Wait at the Jetty. Enter the Ward, go to the Sickroom, collect Doy, return through the Ward to the Jetty and set her down. Record.
+4. Wait. Enter the Ward, go to the Mews, wait for the bell to stop, collect the dormice, go back through the Ward to the Jetty and set them down. Record.
+5. Wait. Enter the Ward, go to the Loft, collect the register and return through the Ward to the Jetty. Set it down. Wait for the eighth beat, then bring everyone through.
+
+Doy can tend one park yard, improving care and removing gallery stress. The dormice return four stormproof groups to Hartwood. The register lets you call back an absent species from its local list with a recording of quality four or better. Rescue all three together for a key that opens the travelling cabinet on every field visit. Go straight to Ro’s bench and return to your last cabinet.
 
 ### First tours and rewards
 

@@ -46,11 +46,12 @@ function controls(c,add,i){
   })
 }
 export default {
-  id:'taiga',title:'A River Full of Feet',
+  id:'taiga',title:'A River Full of Feet',needs:['wilds'],
   guide:{at:'frost',text:'At the Birch Hospice guide a blind mammoth through five valleys. Her calf can change the course of a river.'},
   places,items:{...items,
     taigaPaddles:{name:'Hare webs',slot:'feet',traits:{sail:2,speed:1},tags:'waterproof',desc:'Wear to leap sideways with the shoal at depth three or more.'},
     taigaShell:{name:'Ear of the first river',slot:'offhand',traits:{sight:1,lore:2},tags:'bone fossil',desc:'A spiral that listens for the oldest voices.'},
+    taigaSpool:{name:'Blue scout wire',tags:'tool copper',desc:'The little call that brings a straggler home. Use at the Hartwood Collection’s rescue horns.'},
   },tests,
   init:()=>({...startHerd(),...salmonState(),...valleyState(),...iceState(),land:initialLand(),gate:Array(12).fill(0),pool:[],logs:[],panel:'',remote:-1}),
   journal(c){

@@ -3,6 +3,7 @@
 import {animals,local,all,lands,habitats,niche,stage,outsider,level,forms,clocks,senses,defences,active,rng,clip,size} from './life.mjs'
 import {weather} from '../weather/climate.mjs'
 import {intention,projected,expect,counter,together} from './motion.mjs'
+import {earNote,playOnTrail} from './ear.mjs'
 
 const notes={
   v:['A movement in the open. Two bright points turn towards the clearing.','The eyes settle on something just over your shoulder.'],
@@ -63,7 +64,7 @@ function lifeStory(f,a){
 }
 export function fieldScene(c){
   const f=c.f,k=f.range,l=f.land[k],a=animals[f.target],w=weather(c,k)
-  if(f.track)return trackScene(c,a)
+  if(f.track)return trackScene(c,a)+earNote(c,a)
   if(a){
     const book=ledger(f,a.id),p=stock(f,a),where=surface(f,a)
     const diet=a.prey.map(i=>local[a.home][i].name).join(', ')||a.food
@@ -237,6 +238,8 @@ function tracking(c,add,a){
   })
   if(!present(c,a))return
   if(f.frame)return film(c,add,a)
+  playOnTrail(c,add,a,beat)
+  if(t.listening)return
   const bonus=Number(c.trait('stealth')>=1)+Number(c.rank('wild')>=3)
   const d=caution(c,a)
   const move=(id,title,step,noise,text,extra={},opts={})=>{

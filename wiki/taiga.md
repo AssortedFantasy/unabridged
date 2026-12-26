@@ -26,6 +26,8 @@ Hay from [Cross Sticks](ranch.md) gives two wind. Black oats and press cake give
 
 Black honey from [the Oatcake](winter.md) restores five strength once per shoal. A Small hard sun helps at Drum Head. The ear coat gives warmth four for polar travel.
 
+After your first northward crossing visit the [Hartwood Collection](wilds.md) for Ro’s Wire Loft. A Brass stopping disc holds one sleeper still at Drum Head. A mammoth horn lets you draw young animals in while driving their hunters away on a rescue.
+
 ## Spoilers
 
 ### The return
@@ -54,3 +56,7 @@ For the three gems, call from these sides in order. N means north, S south, W we
 - Witness — N N N N E S S S S E E
 
 At the Net House send the witness home for a boat that moves north instantly. Or lower the Ox Horn to depth one or less and find the post under the island. Show it to her for a new pool there and a mammoth bridge between Cradle Wood and the Net House. The decision is permanent.
+
+### The blue scouts
+
+Complete **The print in the doorway** in the Wire Loft, then harness the scouts at the Hospice. March diagonally along a running spill wing in either direction. Try marching south to the Comb, spilling to Rain Chapel, then spilling to the Burn and then to the Net House, marching after each change. Finish the crossing to bring a Blue scout wire back to Ro for guiding stragglers.

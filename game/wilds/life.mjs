@@ -190,7 +190,7 @@ function daily(c,k,date,near,inputs){
       if(value<capacity&&random(91+i,4)!==0)value+=1+Number(capacity-value>4)
       if(value>capacity)value--
       if(stress>=5&&value&&random(i+121,3)===0)value--
-      if(l.refuge&&value<1)value=1
+      if((l.refuge||f.ear?.settled[k]===i)&&value<1)value=1
       if(!value)died.push(a.name)
       if(value&&value!==pre&&random(151+i,9)===0){
         l.form[i]=l.hunt>=2?1:l.shock?3:linked?5:value>=6?2:w.snow?4:random(181+i,6)
