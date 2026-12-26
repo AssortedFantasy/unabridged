@@ -2,10 +2,11 @@ import {names,moves,lines,visitor,details,play,over,survivors,preview} from './g
 import {suits,company} from './suits.mjs'
 import {tandem,braid,solved} from './court.mjs'
 const off=(f,i)=>i>=suits.length?f.coaches[i-suits.length]:suits[i]
-const guests=(f,suit)=>suit.party.map(row=>{
+const guests=(f,suit)=>suit.party.map((row,i)=>{
   const v=visitor(row)
   if(f.winners[1]===2&&v.k==='cut')v.k=''
   if(f.winners[2]===1&&v.k==='shade')v.m=true
+  if(!suit.wishes&&!i&&f.speech[2]===5)v.k='tin'
   return v
 })
 export const newCoaches=c=>[1,2,3].map(i=>company(c,i))
@@ -15,7 +16,7 @@ const rooms=['the outer lip','the gold tooth','the pink stairs','the bridge','th
 function start(c){
   const f=c.f, q=guests(f,off(f,f.which)),seat=f.seat.slice()
   f.run={seat,q,links:seat.map((_,i)=>tandem(seat,i)),cash:firstSilver(f),pulls:pulls(c),song:f.winners[2],
-    guest:'',acts:[],merits:Array(6).fill(false),fled:[],blind:f.laws[2],safe:''}
+    guest:'',acts:[],merits:Array(6).fill(false),fled:[],blind:f.laws[2],safe:'',free:f.speech[1]===4}
   f.bait=false;f.page='';f.before=null;f.recess=f.laws[3]
   c.log('A horn sounds in the roof of the mouth. Six tails tighten. '+q[0].n+' leads the way.')
 }
@@ -62,10 +63,10 @@ export function hearingScene(c){
   const f=c.f,r=f.run
   if(r){
     const i=r.acts.length
-    return ['Room '+(i+1)+'/6 · '+rooms[i]+' · '+nextSeat(r),
+    return ['Room '+(i+1)+'/'+r.seat.length+' · '+(i===5&&r.seat.length===7?'the old rat’s room':rooms[Math.min(i,5)])+' · '+nextSeat(r),
       details(r.q)+'\n'+r.cash+' silver · '+r.pulls+' pulls · '+r.fled.length+' fled'+(r.guest?' · '+r.guest+' safe at supper':'')+(r.safe?' · '+r.safe+' blindfolded':''),
       off(f,f.which).wishes?'Only one speaks. A lone survivor gets their wish permanently. Drive all away for one royal breath.':'Get '+off(f,f.which).party[0][0]+' through alone for full pay.',
-      (r.q.some(v=>v.m)?'* Mark adds 2 to the next scare. ':'')+(r.links[i]?'A flight here restores a pull. ':'')+
+      (r.q.some(v=>v.m)?'* Mark adds 2 to the next scare. ':'')+(r.links[i]||r.free&&i?'A flight here restores a pull. ':'')+
       (f.page==='pull'?'Pull a visitor to the front or borrow the next rat. Each costs one pull.':f.page==='protect'?'Ignore direct scares this room. Broken glass and supper still work.':'Ties favour the front. At zero nerve a visitor flees and drops their purse.')
     ].join('\n\n')
   }
@@ -99,7 +100,7 @@ export function hearings(c,add,goto){
         f.page=''
       })
     })
-    if(!blind&&r.acts.length<5)add('borrow','Swap the next two rats',zero,()=>{
+    if(!blind&&r.acts.length<r.seat.length-1)add('borrow','Swap the next two rats',zero,()=>{
       const i=r.acts.length,a=r.seat
       ;[a[i],a[i+1]]=[a[i+1],a[i]]
       r.links=a.map((_,j)=>tandem(a,j));r.pulls--;f.page=''
@@ -109,6 +110,18 @@ export function hearings(c,add,goto){
     return
   }
   const i=r.acts.length,rat=r.seat[i]
+  if(f.page==='echo'){
+    names.forEach((n,j)=>add('repeat'+j,'Call '+n,zero,()=>{
+      r.seat.splice(5,0,j);r.links=r.seat.map((_,k)=>tandem(r.seat,k));f.page=''
+      c.log('An extra room opens under the palate.')
+    }))
+    goto('','Keep the six rooms')
+    return
+  }
+  if(i===5&&r.seat.length===6&&f.again===2)goto('echo','Summon the seventh rat')
+  if(i===r.seat.length-1&&f.speech[0]===4&&rat!==f.seat[0])add('chair','Have the chair act instead',zero,()=>{
+    r.seat[i]=f.seat[0];r.links[i]=tandem(r.seat,i);c.log('The procession returns.')
+  })
   function offer(m){
     const after=play(r,m),title=m<0?'Stand aside':moves[rat][m]
     add('act'+(m<0?'X':m),title,{group:names[rat],hint:preview(after)},()=>{
@@ -122,7 +135,7 @@ export function hearings(c,add,goto){
   offer(0);offer(1)
   if(f.deals[rat]&&(rat!==0||!r.guest))offer(2)
   offer(-1)
-  if(r.pulls&&(r.q.length>1||i<5))goto('pull','Pull a visitor or swap rats · '+r.pulls+' left')
+  if(r.pulls&&(r.q.length>1||i<r.seat.length-1))goto('pull','Pull a visitor or swap rats · '+r.pulls+' left')
   if(r.blind)goto('protect','Use the blindfold')
   if(f.before)add('undo','Undo the last room · once',zero,()=>{
     f.run=f.before;f.before=null;f.recess=false;c.log('The King calls a recess. Everybody back one room.')

@@ -26,3 +26,15 @@ Bread buys one extra pull in the kitchen. Guile plus Focus of 4 adds a pull. Com
 With the original braid, bite Duff for 3 in **A house on a cart** and stand aside five times to give Yen the house and open a free bakery. For a royal breath instead, bite Duff, mark Yen, stand aside and use Widow’s funeral. You can do this before settling the case for Yen.
 
 Get the first passenger through alone once with each of the three companies to earn **Three coats in one**.
+
+### The boat below
+
+Settle two different petitions with one survivor each. Further petitions open and a boat rises into Parliament. The chair of your braid captains it. Bring words to the Heart, then return to the well upstairs to choose which sentences Wick speaks. **Each verb and noun can be used only once.** You see each effect before committing.
+
+One order per boat, then a pulse. Check every movement preview. Red and blue pulses can push you one port beyond your chosen destination. Spend one timber to anchor on arrival, or build a permanent quay there. Jobs and waiting keep you in place. Quays protect against acid too. The white cell costs a hull even at a quay. If both boats end up in its way, each costs one. At zero hull or rations, or if you return early, only loose cargo goes back. You keep all words delivered, quays built and passages cut.
+
+Try taking Chop in the chair for three more rations. Widow can deliver one word from anywhere. Wild 4 gives an extra ration, Craft 4 an extra timber, Sail 2 one extra hull. The Lung grows three rations and the Quarry supplies three timber and a free saw each trip.
+
+The easiest first voyage starts on slack water. Sail to the Quarry, take CARRY, go to the Heart and deliver. Return to Parliament and launch again. For MYSELF, sail to the Lung, wait out both red pulses, take the word, go to the Heart and deliver. If Vein won his case, the pulses start one step later.
+
+For the word at the Well, put the old alphabet to a vote and cut both passages. Saw timber and borrow a saw at the Quarry. Head through the Fist and Beach, building each cut for one timber. Take AGAIN to the Heart. After three sentences, let Wick speak once more to his sisters for a ring or to the old rat for a seventh dungeon room.

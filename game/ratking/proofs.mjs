@@ -2,7 +2,25 @@ const enter=['go:green','go:woods','go:fen','go:under','go:bone','go:ratkingJaw'
 const act=s=>s.split(' ').map(v=>'ratking:'+v)
 const house=act('cases case0 open act0 actX actX actX actX actX')
 const breath=act('cases case0 open act0 act0 actX act0')
+const tall=act('cases case1 open act0 act0 act0 act0 act0 act1')
+const voyage=route=>act('sail1 '+route+' return tow')
+const wick=[enter,breath,breath,house,tall,act('well'),
+  voyage('to1 load to4 land'),voyage('to2 hold hold load to4 land'),act('speak ask03 say well'),
+  voyage('to1 hold row to3 load to1 row to1 to4 land'),voyage('to2 row to5 load to2 to4 land'),act('speak ask24 say well'),
+  voyage('to2 to4 to7 to7 build load to4 land'),voyage('to1 axe to3 load to4 land'),act('speak ask15 say well'),
+]
 export const tests=[
   {name:'A fixed address',steps:[enter,house,act('shop loaf')],check:c=>c.f.winners[0]===1&&c.has('bread',4)},
   {name:'A breath held',steps:[enter,breath],check:c=>c.f.air===1&&c.f.cash===3},
+  {name:'Six seats bought and sold',steps:[enter,
+    act('cases case0 open act1 act0 act0 act0 table eat0 back'),
+    act('cases case0 open act1 act0 actX actX act0 table eat4 sell'),
+    act('cases case0 open act1 act0 actX act1 act1 act1 table eat5 back'),
+    act('cases case1 open act0 act0 act1 act0 act0 act0 table eat2 sell'),
+    act('seat seat0 seat4 home cases case1 open act0 act0 act1 act0 table eat3 back'),
+    act('seat seat0 seat4 seat0 seat5 home cases case2 open act1 act1 act0 act0 act0 act0 table eat1 back'),
+  ],check:c=>c.f.deals.join('')==='112121'&&c.f.air>=2},
+  {name:'Two boats on the same pulse',steps:[enter,breath,house,tall,act('laws bill4 pass well sail2 to1 to2 load hold to4 hold land load to1 hold hold to4 hold land')],check:c=>c.f.lex[0]&&c.f.lex[3]&&c.f.deep.hp===2},
+  {name:'The seventh hand',steps:[wick,act('home laws bill5 fix2 pass well'),voyage('to1 saw row to3 cut'),voyage('to1 axe to3 rift'),
+    voyage('to1 to3 to8 load to6 land'),act('speak seven')],check:c=>c.f.again===2&&c.done('ratking:voice')&&c.has('ratkingBelt')&&c.has('ratkingShell')},
 ]

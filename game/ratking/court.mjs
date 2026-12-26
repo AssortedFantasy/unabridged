@@ -1,4 +1,4 @@
-import {names,jobs,moves} from './gauntlet.mjs'
+import {names,moves} from './gauntlet.mjs'
 // Seat 1 calls for assent, seat 6 always opposes. Each other rat follows a
 // beloved predecessor, contradicts an enemy or consults their own principles.
 const loves = [3,4,0,2,5,1], hates=[5,2,4,1,0,3]
@@ -67,7 +67,7 @@ export function vote(f,b) {
     const prev=f.seat[i-1], yes=rows.at(-1)?.yes
     const [v,why] = f.fix===n ? [true,'your demand'] : !i ? [true,'chair'] : i===5 ? [false,'opposition'] :
       loves[n]===prev ? [yes,'follows '+names[prev]] :
-      hates[n]===prev ? [!yes,'defies '+names[prev]] :
+      f.speech[1]!==4 && hates[n]===prev ? [!yes,'defies '+names[prev]] :
       [bills[b][2].includes(n),'own vote']
     rows.push({n,yes:v,why})
   })
@@ -78,11 +78,11 @@ const fee=(f,b)=>f.winners[4]===0?0:bills[b][3]
 export function courtScene(f){
   const n=f.who
   switch(f.page){
-    case 'seat': return 'From lip to tongue · '+braid(f)+'\n\nSwap any two. A heart means a follower of the rat immediately ahead. If the follower sends anyone running you recover one pull. The braid also sets the order of votes.'+(n>=0?'\n\nMove '+names[n]+' to which seat?':'')
+    case 'seat': return 'From lip to tongue · '+braid(f)+'\n\nSwap any two. '+(f.speech[1]===4?'Since Wick untied the King, every rat after the first can recover a pull by scaring someone away. Rivals no longer contradict.':'A heart means a follower of the rat immediately ahead. If the follower sends anyone running you recover one pull.')+(f.bill>=0?'\n\n'+bills[f.bill][0]+' · '+votes(f,f.bill)+' yes.':' The braid also sets the order of votes.')+(n>=0?'\n\nMove '+names[n]+' to which seat?':'')
     case 'table': return 'At a private dinner, keep a secret for a loyal vote or sell it for 8 silver and a royal breath. Both teach a new room trick. Earn your invitations by finishing audiences.\n\n'+index.map(i=>names[i]+' · '+(f.deals[i]===1?'loyal':f.deals[i]===2?'sold out':f.ready[i]?'invitation waiting':wants[i])).join('\n')
     case 'dinner': return meals[n].food+'\n\n'+meals[n].secret+'\n\nEither choice permanently teaches '+names[n]+' this trick · '+moves[n][2]+'.'
     case 'bill': return bills[f.bill][1]+'\n\n'+vote(f,f.bill).map(({n,yes,why})=>names[n]+' · '+(yes?'yes':'no')+' ('+why+')').join('\n')+'\n\nFour yes votes pass a law. Swap seats or call in one dinner debt. A purchased vote also changes what the next rat hears.'
-    case 'laws':return 'One royal breath per law. Turn every visitor away to get one.\n\nThe chair votes yes, the last rat no. Others follow a friend, contradict a rival or vote freely. A dinner ally or one bought vote can break any of these rules.'
+    case 'laws':return (f.speech[2]===4?'Wick waived breath costs.':'One royal breath per law.')+' Turn every visitor away to get one.\n\nThe chair votes yes, the last rat no. Others follow a friend, contradict a rival or vote freely. A dinner ally or one bought vote can break any of these rules.'
   }
 }
 export function court(c,add,goto){
@@ -91,7 +91,9 @@ export function court(c,add,goto){
   if(f.page==='seat'){
     f.seat.forEach((id,i)=>{
       if(n===id)return
-      add('seat'+id,(n<0?'Move ':'Swap with ')+names[id]+' · seat '+(i+1),{...free,hint:n<0?'Follows '+names[loves[id]]+', defies '+names[hates[id]]+'. '+moves[id].slice(0,f.deals[id]?3:2).join(' / '):''},()=>{
+      const simulated = f.seat.map(v=>v===id?n:v===n?id:v)
+      const after=n>=0&&f.bill>=0?votes({...f,seat:simulated},f.bill)+' yes after swap.':''
+      add('seat'+id,(n<0?'Move ':'Swap with ')+names[id]+' · seat '+(i+1),{...free,hint:n<0?'Follows '+names[loves[id]]+(f.speech[1]===4?'':', defies '+names[hates[id]])+'. '+moves[id].slice(0,f.deals[id]?3:2).join(' / '):after},()=>{
         if(n<0){f.who=id;c.log(names[id]+' holds still.')}
         else{
           const j=f.seat.indexOf(n)
@@ -107,15 +109,15 @@ export function court(c,add,goto){
     if(!f.laws[i])add('bill'+i,title+' · '+votes(f,i)+' yes',{hint,...free},()=>{f.bill=i;f.fix=-1;f.page='bill';c.log(title+'. '+hint)})
   })
   if(f.page==='bill'){
-    const b=f.bill, cost=fee(f,b)
-    add('pass','Enact for 1 breath and '+cost+' silver',{disabled:votes(f,b)<4?'Four yes votes needed.':!f.air?'Turn everyone away for a breath.':f.cash<cost?'Short of silver.':''},()=>{
-      f.cash-=cost; f.air--;f.laws[b]=true;f.bill=-1; f.page='';f.fix=-1
-      c.log('The Low King raises four hands. '+bills[b][0]+' passes. '+bills[b][1])
+    const b=f.bill, cost=fee(f,b),air=Number(f.speech[2]!==4)
+    add('pass','Enact for '+air+' breath and '+cost+' silver',{disabled:votes(f,b)<4?'Four yes votes needed.':f.air<air?'Turn everyone away for a breath.':f.cash<cost?'Short of silver.':''},()=>{
+      f.cash-=cost; f.air-=air;f.laws[b]=true;f.bill=-1; f.page='';f.fix=-1
+      c.log('Little hands go up. '+bills[b][0]+' passes. '+bills[b][1])
       c.xp('guile',2); c.mark('law'+b,bills[b][0])
     })
     goto('seat','Rearrange the vote')
     for(const {n:id,yes} of vote(f,b))if(!yes) {
-      const price=f.deals[id]===1?0:f.deals[id]===2?5:3
+      const price=f.deals[id]===1||f.speech[2]===4&&f.deals[id]===2?0:f.deals[id]===2?5:3
       add('fix'+id,'Secure '+names[id]+' · '+(price?price+' silver':'ally'),{...free,hint:'Replaces any other demand. No refunds.',disabled:f.cash<price?'Need more silver.':''},()=>{
         f.cash-=price; f.fix=id;c.log(names[id]+' will speak for you.')
       })
@@ -136,3 +138,4 @@ export function court(c,add,goto){
     })
   }
 }
+

@@ -58,7 +58,7 @@ export function play(r,move) {
   }
   const purse=v=>{r.cash+=v.p;v.p=0}
   const hats=()=>q.forEach(v=>{if(v.k==='tin')v.k=''})
-  const combo=r.links[i] && move!==-1
+  const combo=(r.links[i]||r.free&&i>0) && move!==-1
   const start=r.fled.length, before=r.cash
   if(move!==-1)switch(rat*3+move){
     case 0: scare(first,3); break
@@ -99,7 +99,7 @@ export function play(r,move) {
   if(move!==-1 && did[rat]()) r.merits[rat]=true
   r.safe=''
   r.acts.push(move)
-  if(i!==5 && r.q.length){
+  if(i+1<seat.length && r.q.length){
     const hare=r.q.find(v=>v.k==='hare')
     if(hare){
       if(r.q[0]===hare)shift(r,hare)
@@ -112,7 +112,7 @@ export function play(r,move) {
   }
   return r
 }
-export const over = r=> !r.q.length || r.acts.length===6
+export const over = r=> !r.q.length || r.acts.length===r.seat.length
 export const survivors = r=>[...r.q.map(v=>v.n),...r.guest?[r.guest]:[]]
 export const preview = r=>{
   const rest=survivors(r)
@@ -127,3 +127,4 @@ export const lines = [
   ['Whole generations of cats sing in the flues.','A hand made of hands rises through the floor.','“Two pennies a ticket, sir. No way round it, sir.”'],
   ['Kite points. The long pikes go down.','The militia blocks the way behind. Where is the front now?','A magnet like a city gate descends.'],
 ]
+
