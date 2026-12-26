@@ -39,6 +39,12 @@ At zero warmth you can try once to start over with 3 warmth at the cost of one p
 
 Finish your own dream for the Old captain's glass, Reed from the last act or Bandage shears. Finish theirs for Caz's long spoon, A marble thumb or Ring from Milk's leg. Unless you say goodbye, a shared morning restores 8 health every 24 hours. A completed dream of theirs adds two loaves, ore or ink respectively.
 
+### Unfinished ambitions
+
+If either dream fell short of 7, you can still build it after deciding how to live. Start one project at a time at that person's door. Go to the two places suggested in the journal or earn experience in the two named skills by other means at any two different places outside Cuplight. If you’ve already studied one skill at the other skill's suggested place, the remaining lesson moves to the Red Cantons.
+
+Return to the same person's door for the keepsake. Open privately for 6 coin or pay 4 coin for a public opening and receive two supplies every 48 hours. A boarder's finished project also earns the extra supplies on shared mornings.
+
 ### Appointments after waking
 
 Once you’ve chosen how to live here, read the next invitation at that person's door. You can take another boarder along if you've settled together in any capacity except old friends. They can't attend two appointments at once. The journal tracks time from the moment you accept.

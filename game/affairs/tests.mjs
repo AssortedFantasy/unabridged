@@ -14,6 +14,8 @@ const pip=[run(first.p+' walk reply0 walk reply1 court promise clinic'),life('0R
 const go=s=>s.split(' ').map(k=>'go:'+k)
 export const course=[caz,run('stairs dot bucket cover cover cover coursec up pane0 leap hold hold pane0 up pane0 up hold pane0 up hold pane1 down down down down down down deposit')]
 export const tests=[
+ {name:'fishing where I meant to build a ship',steps:[open('c'),run('friends promise boat'),life('0WCRC 1WCRC 0WCRC 1WCRC 1WCRC 1WCRC'),run('wake leave workboat'),go('free quay'),'fish',go('free vine'),run('learn'),go('free affairsStair'),run('private')],check:c=>c.done('affairs:builtboat')&&c.has('affairsGlass')},
+ {name:'a waking apprenticeship',steps:[open('c'),run('friends promise boat'),life('0WCRC 1WCRC 0WCRC 1WCRC 1WCRC 1WCRC'),run('wake stay workboat'),go('free quay'),run('learn'),go('coast'),run('learn'),go('quay free affairsStair'),run('public share')],check:c=>c.done('affairs:builtboat')&&c.has('affairsGlass')&&c.has('fish',2)},
  ...Object.keys(first).map(k=>({name:'first '+k,steps:open(k),check:c=>c.f.people[k].win})),
  {name:'marry the cook',steps:caz,check:c=>c.done('affairs:marryc')},
  {name:'the other widower',steps:[caz,run('letter due8'),go('free court still'),run('arrive two'),go('court free affairsStair'),run('life2 trade')],check:c=>c.done('affairs:lifecjoin')},

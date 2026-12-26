@@ -22,7 +22,7 @@ const close=r=>r.trial.warm>=3&&!r.trial.away
 export function wakingScene(c){
  const p=person(c),r=holder(c),t=r.trial
  if(!r.end)return (t.away?p.separate:t.warm<3?'“I want to be on my own a little while.”':p.motto)+'\n\nYou remember '+t.pairings+' shared evenings on the six Saturdays. Choose what to do with the life you have here. '+(sweet(r)&&!close(r)?'After that trial '+p.name+' wants friendship.':'')
- return r.end+' · '+(t.theirs>=7?'You remember '+p.dream+'.':'There is work left to do on '+p.dream+'.')+' '+(r.line?'You once said “'+r.line+'”':'')
+ return r.end+' · '+(r.built?'You’ve opened '+p.dream+'.':t.theirs>=7?'You remember '+p.dream+'.':'There is work left to do on '+p.dream+'.')+' '+(r.line?'You once said “'+r.line+'”':'')
 }
 export function wakingActions(c,add){
  const p=person(c),r=holder(c),k=c.f.focus,t=r.trial
@@ -48,10 +48,10 @@ export function wakingActions(c,add){
     c.log('Two faces climb up out of the bath. '+p.old+' Behind the two of you a woman in an apron is waving both arms. There’s nobody else in the picture to wave to.')
     c.xp('lore',2)
  })
- if(r.end!=='old friends'&&c.hour>= (r.next||0))add('morning','Spend a morning with '+p.name,{hours:3,hint:'Rest together for 8 health. '+(t.theirs>=7?'Bring away '+({c:'two loaves',l:'two ore',p:'two ink'})[k]+'. ':'')+'Once every 24 hours.'},()=>{
+ if(r.end!=='old friends'&&c.hour>= (r.next||0))add('morning','Spend a morning with '+p.name,{hours:3,hint:'Rest together for 8 health. '+(t.theirs>=7||r.built?'Bring away '+({c:'two loaves',l:'two ore',p:'two ink'})[k]+'. ':'')+'Once every 24 hours.'},()=>{
    r.next=c.hour+24
    c.heal(8)
-   if(t.theirs>=7)c.give(({c:'bread',l:'ore',p:'ink'})[k],2)
+   if(t.theirs>=7||r.built)c.give(({c:'bread',l:'ore',p:'ink'})[k],2)
    c.log(({c:'You both get up early to cut and butter the first loaves. Once Caz is certain the place can manage without him he puts his head down on your shoulder and falls asleep.',l:'She is awake before you. You find her arranging the figures in the yard so they look like people waiting in line for a hot drink.',p:'Pip wants to know if you feel like going to the races. You end up at the baths. “Well, one of us could swim against the clock.”'})[k])
  })
 }
