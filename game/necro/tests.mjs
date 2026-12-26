@@ -12,7 +12,18 @@ export const seal=[lord,dig('doc','rnseenne'),dig('seal','swrnnneee')]
 const ride=k=>[nec('riders','ride'+k),'go:vine']
 const shadow=(...ids)=>nec('shadow',...ids)
 const go=(...ids)=>ids.map(i=>'go:'+i)
+const rise=[seal,dig('band','rerenenn'),nec('stand')]
+const walk=(...sites)=>nec(...sites.map(s=>'walk'+s))
 export const tests=[
+  {name:'A country with five neighbours',steps:[rise,walk('steppe','sun'),nec('treatsun','dawn'),
+    walk('high','pass','mine','under','still'),nec('treatpass'),
+    walk('court','ruin','court','still'),nec('treatstill'),
+    walk('under','bone','under','mine','pass'),nec('treatbone'),
+    walk('high','sun','coast','quay','coast','sun'),nec('treatquay'),
+    walk('steppe','vine'),{id:'necro:name',answer:'Undersea'},nec('land','landquay','board','table','regroup','land','landyard')],
+    check:c=>c.f.country==='Undersea'&&c.has('necroSpine')&&c.has('necroCrown')&&c.at==='necroPress'},
+  {name:'Turn the town on its own spine',steps:[rise,nec('table','goalsun'),walk('steppe','sun'),nec('rotate','reverse','land','landsteppe')],
+    check:c=>c.at==='steppe'&&c.f.town.body==='hpbs'&&c.f.town.steam===0},
   {name:'Perrin binds a contract of his own',steps:[per,ride('per'),shadow('shift','shift','shift','shift')],
     check:c=>c.done('necro:wage')&&c.has('herb',8)&&c.has('coin',15)},
   {name:'A counterfoil for every pair',steps:[per,ride('per'),go('green','market','pass'),shadow('slip'),go('market','quay','free'),shadow('shares','shift')],

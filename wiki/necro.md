@@ -41,3 +41,14 @@ In the screw pit raise the skull, walk north twice, west, north and west twice. 
 - Silt can sniff out Etta at Orr Ferry then Shingle Bay to open a permanent route to the Red Cantons. Try Hartwood then Copper Delve instead to make scent journeys instant. Left alone she grants two Stealth.
 - Find Dulcet’s tube at Saint Orra’s Keep. At Stillwater gain another two Heart or at the Last Court renew four hours of mending by resting while carrying her. Left alone she doubles the duration of the spell.
 - Borrow two different trades with Moss. Visit the Yearwood to hold two trades at once or the Last Court to gain four ranks instead of three. Left alone he doubles the duration of each trade.
+
+### The walking vineyard
+
+Clear the field of shoulders and the bottle wall. In the yard tell the town to stand. March the Head along the old roads. Each district moves into the last position of the one in front. Use **Agreements and marching rules** to follow a destination, turn on boarding at the districts or regroup at home. Step off at any district or the yard. Only marching advances the pursuit.
+
+- The bailiff steps toward the Head. If he meets any district he takes a rank and then rests for a step. Spears and Ribs repel him and gain one steam instead. The front district takes precedence when several share a place. The last rank lost sends everyone home to regroup. Agreements survive.
+- Spend one steam to double back onto your own trail, reverse your trail or rotate all districts behind the Head. Moving the Press into the Red Cantons, Yearwood, Shingle Bay, Copper Delve or Jade Estuary earns a steam. Firewood supplies two.
+- Perrin’s shares replenish ranks with Beds in Lorn. Silt can lure the bailiff toward a buried scent on the marching map. Dulcet’s mending can replace three ranks. Moss can burn his borrowed trades for steam.
+- Recognise three agreements and return the Head to the Red Cantons to name a country and earn the Crown of houses. All five win a wearable model of the country.
+
+From the start, march to the Sorrel Sea and Ibis Gate for the canopy. Raise the false dawn. Go on to the Windward Steps, High Drovers’ Road, Copper Delve, Lantern Sea and Stillwater for the night yards. Visit the Last Court, Saint Orra’s Keep, the Last Court again and Stillwater for a third agreement.
