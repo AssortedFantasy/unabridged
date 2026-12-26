@@ -4,6 +4,7 @@
 // adventure hides the bench and its crossovers too.
 import {jobs,options,silent} from './common.mjs'
 import {gates} from './gates.mjs'
+import {appointment} from './split.mjs'
 import {choose,conversation} from './talk.mjs'
 import {office,officeText,aftermath} from './office.mjs'
 
@@ -77,7 +78,7 @@ export function committee(c){
 export function summary(c){
   const w=c.f.week
   if(!w||c.f.away)return
-  if(w.vote)return w.duty?'The short bench · '+w.duty.hint:
+  if(w.vote)return w.duty?'The short bench · '+w.duty.hint:w.split?appointment(c,w):
     w.records.length===4&&!w.charter?'Meet the shift committee at the press on High Drovers’ Road.':undefined
   return 'Hiring dispute · '+(w.talk==='poll'?'vote due':'night '+Math.min(w.day+1,6)+'/6')+' · '+victory(w)+'/3 gates. Look round after work at the press, delve, ferry or salt pans.'
 }
@@ -171,6 +172,10 @@ function close(c,w){
 }
 function desk(c,add,w){
   const pick=options(add,'The night book')
+  if((c.done('necro:joint')||c.done('necro:double'))&&!w.warning)
+    options(add,'Second signature')('double','Send your other self after the inspector','Cover the inspected gate tonight without using a committee pair.',()=>{
+      w.warning=true;c.log('The man with the list spends the afternoon trying to decide which of you he has spoken to.')
+    })
   for(let i=0;i<4;i++)if(!w.signed.includes(i)&&w.pledge[i]>=gates[i].goal){
     pick('print'+i,'Publish the '+gates[i].name+' sheet','Keep these pledges safe from inspection. The names become public and those people risk dismissal at the end.',()=>{
       w.signed.push(i)
@@ -189,7 +194,7 @@ function desk(c,add,w){
     c.log('Choose up to two pairs each night. Send each pair to a different gate or hire one pair out for committee funds. Each new partnership gets one extra pledge on its first job. A specialist gets one more. Do ordinary day work at a gate for an extra witness there tonight.\n\nTwo nights in a row mean a compulsory rest. Anyone left out rests fully. A missed supper exhausts everyone who worked. The inspector removes two pledges at the named gate unless a pair holds it, you publish its full sheet or you buy a warning. A full unpublished sheet counts just the same at the vote.\n\nOnly closing the books ends a night. A working majority needs three full sheets after the sixth inspection. You can ask for another week if it fails.')
   })
   const count=w.shift.length
-  pick('shut','Close night '+(w.day+1)+' with '+count+' '+(count===1?'pair':'pairs'),warning(w)+(w.box<3&&!w.supper?' Short of supper. Anyone working will have to rest.':'')+' Unassigned hands rest.',()=>close(c,w),{hours:4})
+  pick('shut','Close night '+(w.day+1)+' with '+count+' '+(count===1?'pair':'pairs'),warning(w)+(w.box<3&&!w.supper?' Short of supper. Anyone working will have to rest.':'')+' Unassigned hands rest.',()=>close(c,w),{hours:4,disabled:w.picked.length?'Send the selected hands or stand them down first.':''})
 }
 export function bench(c,add){
   const w=c.f.week

@@ -81,3 +81,11 @@ The rota pays three extra pennies at represented gates. Unrepresented gates pay 
 4. **The salt cart**. Let the driver take a portion. Weigh the empty cart at the Ferry and ask for the original purchase book on High Drovers’ Road.
 
 Secured jobs offer a short rest with bread, a paid air watch, river supplies or three salt once a day. After all four, return to the press. Open the row for two daily loaves, give returning workers another three pennies on the first supplement drawn each day or give the dead a second line for two shifts a day. That last choice needs Perrin on the committee or the walking vineyard.
+
+### The second signature
+
+A rota, private contract or lease gives you early access to the second pay slip at [The Marrow Press](necro.md). Resolve the last shift there. You can now send your other self after the inspector before the vote or **Put two selves on the books** afterward.
+
+Stamp four jobs on each sheet. One real shift at a gate stamps both sheets and brings you an extra item from your mate’s job. You can’t both work at the same gate. A collision leaves both slips as they were. Use the bench to check your mate’s remaining schedule or pause the agreement. Return to High Drovers’ Road with four stamps each.
+
+Start at the Press after dividing the penny. Your mate will work Press, Delve, Pans, Ferry. You can work Delve, Press, Ferry, Pans. If you took the whole last shift your mate walks the circuit in reverse. Each sheet needs all four gates once to claim the Double sleeve and an extra beat on ordinary Marrow Press descents.

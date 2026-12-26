@@ -21,6 +21,9 @@ const relief='secure bed0 bed1 bed2 bed2 bed0 bed1 @mine edge bench secure lower
   ' @pass @market @quay edge bench secure cast0 move2 cast1 move1 cast2 @coast edge bench secure hand @quay edge bench empty @market @pass edge bench open'
 const sparse='shut rooms shut turn shut ashes shut break shut dark shut'
 export default [
+ {name:'One shift is one witness',steps:route(bench,'+oil +oil edge bench seat0 seat1 door0 print0 shut rooms'),check:c=>c.f.week.pledge[0]===5&&!c.f.week.witness.length&&c.f.week.signed.includes(0)},
+ {name:'A bad trial never costs anyone the old rescue',steps:route(bench,sparse,'boss @market @quay edge bench secure move1 move0 move2 move0 move1 restart let'),
+   check:c=>!c.f.week.duty&&!c.f.saw.fish&&!c.f.week.records.length},
  {name:'The short bench and all four gates',steps:route(week,'rotate',relief,'circle rolls endbench'),check:c=>c.done('bare:rotation')&&c.done('bare:openrow')&&c.done('bare:places')&&!c.f.week.lock.length&&c.f.week.witnessed},
  {name:'Keep a private pay window',steps:route(bench,sparse,'boss +oil edge bench draw'),check:c=>c.f.week.lock.length===4&&c.has('coin',29)&&c.done('bare:contract')},
  {name:'A second week survives being put aside',steps:route(bench,sparse,'retry off rest return edge bench shut enough'),check:c=>c.f.week.again&&c.f.week.day===1&&c.f.week.box===5},

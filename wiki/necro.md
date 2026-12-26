@@ -31,9 +31,13 @@ After the screw pit, pick a rider at the trestle. The shadow menu appears in the
 
 Bring the Supper bell from [The brass key](key.md) for another beat and Long Petal to let your guards strike adjacent dogs. A minute from [Aul](after.md) pays for an extra undo.
 
+[The hiring wall](bare.md) on High Drovers’ Road lets the living and the dead work together. Perrin can take a seat on the short bench. The committee’s decisions can open more of the cellar. Putting the hiring incidents aside hides these benefits until you return.
+
 ## Spoilers
 
 In the screw pit raise the skull, walk north twice, west, north and west twice. Perrin teaches you to pin one walker for a beat for free, even during the hunt. Free the doctor or Silt to reach the bath. Free both and the master to try the bottle wall.
+
+Silt can stop three beats of hunting. Dulcet crumbles walls into loose bones. The master gives an extra possession each descent. The soldiers’ dentist teaches the pike square attack even if you left Long Petal at home.
 
 ### Intervene before the third cast
 
@@ -52,3 +56,16 @@ Clear the field of shoulders and the bottle wall. In the yard tell the town to s
 - Recognise three agreements and return the Head to the Red Cantons to name a country and earn the Crown of houses. All five win a wearable model of the country.
 
 From the start, march to the Sorrel Sea and Ibis Gate for the canopy. Raise the false dawn. Go on to the Windward Steps, High Drovers’ Road, Copper Delve, Lantern Sea and Stillwater for the night yards. Visit the Last Court, Saint Orra’s Keep, the Last Court again and Stillwater for a third agreement.
+
+### Two to a place
+
+After Perrin, **Read the second pay slip** becomes available by clearing either the bottle wall or the soldiers’ dentist. A rota, private contract or lease at the short bench also opens it and adds one silence. The vineyard’s back teeth add another silence.
+
+Your direct order on one sheet is stored for the other sheet on the next beat, with its direction reversed. Raise echoes as another raise. Swap speakers for free to choose which side gets the waiting echo. **Let the echo through** gives no direct order and queues silence. Muting the echo uses one silence. Both hunts still occur on even beats. The open row or second line for the dead at the hiring wall, or the vineyard’s back teeth, let you spend a silence to give both sheets the same immediate order.
+
+- **The torn slip**. West twice, north three times, west twice.
+- **Room and board**. Raise, north, east twice, swap speakers, south twice.
+- **The longest shift**. Raise, north, swap, east twice, swap, north, west, north, west, north.
+- **The four foremen**. Secure all four jobs at the short bench or clear both the vineyard’s back teeth and the soldiers’ dentist. Swap, east twice, swap, raise, west, south, east, south, raise, south, west twice.
+
+After the first three sheets, divide the penny for a charm with Craft 2, Focus 2 and Heart 1, or take the whole shift for another will in ordinary cellars and another silence on folded sheets. Both let you work with a second self on the [short bench](bare.md). A complete sheet in both hands gives you one extra beat on every ordinary descent.

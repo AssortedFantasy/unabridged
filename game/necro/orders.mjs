@@ -9,8 +9,8 @@ const ready=(f,k)=>({
   per:true,dog:f.won.per,doc:f.won.per,lord:f.won.doc||f.won.dog,
   band:f.won.per,mint:f.won.band,seal:f.won.lord&&f.won.doc&&f.won.dog,roots:f.won.seal
 })[k]
-const will=c=>1+Number(!!c.f.won.lord)+Number(c.rank('lore')>=4||c.trait('spirit')>=2)
-const extra=c=>Number(!!c.state.bag.knBell)+Number(c.f.metronome)
+const will=c=>1+Number(!!c.f.won.lord)+Number(c.rank('lore')>=4||c.trait('spirit')>=2)+Number(c.f.twin==='bind')
+const extra=c=>Number(!!c.state.bag.knBell)+Number(c.f.metronome)+Number(c.done('bare:twoshifts')&&!c.state.flags.bare?.away)
 export function stairs(c,add){
   const f=c.f
   if(f.run){
@@ -48,8 +48,10 @@ export function boardText(c){
     !r.turns?'The press has stopped. Undo if you can or start again.':
     k==='per'&&!r.age?'First raise the skull. The gate is at A1 in the northwest corner. Gold is optional.':
     'A direction moves all walkers one space, front first. '+(r.u.includes('w')?(r.quiet?'Hunt silent for '+r.quiet+' more beats.':r.age%2?'Dogs hunt after this order.':'No hunt this beat.'):'')
-  return job.name+' · '+r.turns+' beats left · '+r.will+' will\n'+objective(job,r).label+' · Gold '+r.gold+'/'+count(job.map.join(''),'*')+
-    '\n\n'+picture(r)+'\n\n'+instruction+(r.u.includes('d')?' Raise to wake a skull.':'')
+  const treasure=job.gold?'':' · Gold '+r.gold+'/'+count(job.map.join(''),'*')
+  const missed=job.kill&&r.escaped?' A dog got away. Undo or start again.':''
+  return job.name+' · '+r.turns+' beats left · '+r.will+' will\n'+objective(job,r).label+treasure+
+    '\n\n'+picture(r)+'\n\n'+instruction+(r.age&&r.u.includes('d')?' Raise to wake a skull.':'')+missed
 }
 function finish(c,r){
   const f=c.f,k=f.chamber,job=vaults[k],first=!f.won[k]
@@ -92,7 +94,7 @@ export function commands(c,add){
       })
     }
     if(/[db]/.test(r.u)&&r.solo<0)command('raise')
-    for(const id of Object.keys(dirs))command(id)
+    if(active(r).length)for(const id of Object.keys(dirs))command(id)
     if(r.solo<0){
       if(f.won.dog&&!r.quiet&&r.u.includes('w'))command('howl')
       if(f.won.doc&&r.g.includes('#'))command('cave')

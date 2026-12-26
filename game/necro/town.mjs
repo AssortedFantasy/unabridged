@@ -113,7 +113,7 @@ export function townNote(c){
   if(!f.won.seal)return
   if(!f.won.band)return 'Muster the field of shoulders to lift the town.'
   if(!f.town)return 'Raise the whole town in the Marrow Press yard.'
-  if(f.goal)return jobs(c)[f.goal].hint
+  if(f.goal)return 'Walking vineyard · '+jobs(c)[f.goal].hint
   if(!f.country)return 'Walking vineyard · '+completed(f)+'/3 agreements. Board in the press yard.'
 }
 export function boardTown(c,add){

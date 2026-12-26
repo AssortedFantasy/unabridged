@@ -14,7 +14,29 @@ const shadow=(...ids)=>nec('shadow',...ids)
 const go=(...ids)=>ids.map(i=>'go:'+i)
 const rise=[seal,dig('band','rerenenn'),nec('stand')]
 const walk=(...sites)=>nec(...sites.map(s=>'walk'+s))
+const echo=(i,path)=>nec('fold'+i,...[...path].map(k=>k==='!'?'swap':k==='.'?'callstill':'call'+orders[k]))
+const folds=[echo(0,'wwnnnww'),echo(1,'rnee!ss'),echo(2,'rn!ee!nwnwn')]
+const hiring=(...a)=>a.map(k=>'bare:'+k)
+const pressToWall=go('vine','green','market','pass')
+const permit=[per,pressToWall,hiring('notice','hire'),'oil',hiring('edge','bench','sixth',
+  'shut','rooms','shut','turn','shut','ashes','shut','break','shut','dead','shut','boss'),
+  go('market','green','vine','necroPress'),nec('counter')]
 export const tests=[
+  {name:'Tie the whole shift into one shirt',steps:[permit,folds,nec('bind','back','plan','digper')],
+    check:c=>c.done('necro:double')&&c.f.run.will>=2},
+  {name:'Stop the hunt and break the infirmary',steps:[seal,nec('plan','digdog','howl','cave','raise','undo','pause')],
+    check:c=>c.f.run.quiet===1&&!c.f.run.g.includes('#')&&c.at==='necroPress'},
+  {name:'A secret in the quarry',steps:[dog,ride('dog'),go('green','woods'),shadow('boot','bury'),go('green','market','pass','mine'),shadow('sniff','followwoods')],
+    check:c=>c.at==='woods'&&c.done('necro:hunt')&&c.f.anchor==='woods'},
+  {name:'Two paid shifts and a sleeve on the inside',steps:[permit,folds,nec('share','back'),pressToWall,
+    hiring('edge','bench','pairjob'),go('mine'),'ore',go('pass'),'oil',go('market','quay'),'fish',go('coast'),'salt',
+    go('quay','market','pass'),hiring('edge','bench','match'),go('market','green','vine','necroPress'),nec('plan','digper')],
+    check:c=>c.done('bare:twoshifts')&&c.has('bareSleeve')&&c.f.run.turns===10},
+  {name:'Turn the sheet over and silence a hunt',steps:[permit,nec('fold0','silence','callwest','swap','copyPause','continue','copyUndo','copyReset')],
+    check:c=>c.f.copy.credit===2&&c.f.copy.a.turns===9},
+  {name:'Meet your other shift',steps:[seal,dig('roots','srnnwwn'),dig('band','rerenenn'),dig('mint','nrwesw'),
+    nec('counter'),folds,nec('share'),echo(3,'!ee!rwsesrsww')],
+    check:c=>c.done('necro:joint')&&c.has('necroBoots')&&c.f.echoes===4},
   {name:'A country with five neighbours',steps:[rise,walk('steppe','sun'),nec('treatsun','dawn'),
     walk('high','pass','mine','under','still'),nec('treatpass'),
     walk('court','ruin','court','still'),nec('treatstill'),

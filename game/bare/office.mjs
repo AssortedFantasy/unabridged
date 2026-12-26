@@ -1,22 +1,24 @@
 import {gates} from './gates.mjs'
 import {named,options} from './common.mjs'
 import {titles,contract,detail,relief} from './relief.mjs'
+import {appointment,secondShift,splitOffice} from './split.mjs'
 
 const mode={rotation:'The rota',keys:'The row of houses',boss:'Your pay window',scatter:'The last bench'}
 const at=c=>gates.findIndex(g=>g.at===c.at)
 const rate=(w,i)=>w.vote==='boss'?(w.lock.includes(i)?5:2):
   w.lock.includes(i)?0:w.vote==='rotation'&&w.faced.includes(i)?3:w.records.includes(i)?2:1
-const pay=(c,w,i)=>w.window===gates[i].at&&rate(w,i)>0
+const pay=(w,i)=>w.window===gates[i].at&&w.windowRate>0
 export function aftermath(c,w,i){
   // One additional slip follows the latest local shift independently of Mave.
-  w.window=gates[i].at
+  w.window=gates[i].at;w.windowRate=rate(w,i)
+  secondShift(c,w,i)
 }
 export function officeText(c,w){
   const i=at(c),d=w.duty
   if(d)return c.at!==gates[d.i].at&&d.i!==3?d.hint:detail(c,w,d)
   return mode[w.vote]+' · '+rate(w,i)+'d extra here per shift · '+w.records.length+'/4 jobs secured.\n'+
     gates.map((g,k)=>g.name+' · '+(w.records.includes(k)?'secured':w.lock.includes(k)?'names struck off':w.faced.includes(k)?'represented':'outside')).join('   ')+
-    '\n\n'+(w.records.length===4&&!w.charter?'Go to the bench on High Drovers’ Road.':'Look for each job at its own gate. A new gate shift replaces an unclaimed supplement.')
+    '\n\n'+(appointment(c,w)||(w.records.length===4&&!w.charter?'Go to the bench on High Drovers’ Road.':'Look for each job at its own gate. A new gate shift replaces an unclaimed supplement.'))
 }
 const dispatch=[
   ['bedtime','Stay the short night','Sleep three hours for 10 health and tomorrow’s bread.','You sleep in the place that is warm all the way down to the feet. When you go out the next occupant is on the sill eating an onion.'],
@@ -64,14 +66,15 @@ function closing(c,add,w){
 }
 export function office(c,add,w){
   const i=at(c),pick=options(add,mode[w.vote])
-  if(pay(c,w,i)){
-    const extra=w.charter==='old'&&w.extra!==c.day?3:0,n=rate(w,i)+extra
+  if(pay(w,i)){
+    const extra=w.charter==='old'&&w.extra!==c.day?3:0,n=w.windowRate+extra
     pick('draw','Collect the '+n+'d supplement','For the last shift at this gate. Separate from the pay window with Mave.',()=>{
       w.window='';if(extra)w.extra=c.day;c.give('coin',n)
       c.log((w.vote==='boss'?'“It’s all right to put your hand in the drawer. That’s what it’s for.”':'A penny changes hands so many times that you know the warm side of it.')+' '+n+'d.')
     })
   }
   if(w.duty){relief(c,add,w);return}
+  splitOffice(c,add,w,i)
   if(!w.records.includes(i))pick('secure','Take up the job · '+titles[i],'Secure places for the people at this gate. Leave and return freely. No previous injury or death can be undone.',()=>contract(c,w,i))
   if(w.records.includes(i)||(w.vote==='keys'&&i===0))local(c,add,w,i)
   if(w.charter==='line'&&w.loaf!==c.day)pick('rolls','Collect a meal at '+w.house,'Two loaves, once a day across the four gates.',()=>{

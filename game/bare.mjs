@@ -70,6 +70,7 @@ function page(c,add){
 }
 export default {
   id:'bare',title,needs:['path','lists'],tests,
+  items:{bareSleeve:{name:'Double sleeve',slot:'body',tags:'cloth workwear',traits:{haul:2,craft:1,guard:2},desc:'Two people could work in it. Only one person shows from the outside.'}},
   guide:{at:'pass',text:'At the hiring wall you can take half a place beside Mave. Optional scenes of violence, hunger and death follow ordinary day work.'},
   init:()=>({pay:0,worked:{},saw:{},week:null}),
   scene(c){
