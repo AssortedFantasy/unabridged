@@ -1,0 +1,28 @@
+const piece=(name,desc,slot,traits,tags,value=12)=>({name,desc,slot,traits,tags,value})
+export const items={
+  bonfireBit:piece('Bell on a bit','Wear at the dance to send sound from any tail.','charm',{speech:1},'instrument metal bell'),
+  bonfireCape:piece('Steeple raincloth','Smells of soap and thunder.','back',{rain:3,warmth:1},'cloth garment waterproof'),
+  bonfireBird:piece('Pigeon in a pocket','Wear to stretch the mare one road farther.','charm',{sight:1},'bird feather'),
+  bonfireSpoon:piece('Yellow spoon','Little marks all down one edge.','charm',{heart:2,luck:1},'wood relic'),
+  bonfireSteel:piece('Two bakers’ steel','Sharp enough to halve a table.','tool',{craft:2,blade:1},'tool metal'),
+  bonfireCradle:piece('Rope cradle','Sit in it and hold tight. Goose’s old river gear.','back',{haul:2,sail:1},'rope fiber'),
+  bonfireApple:{name:'Bonfire apple',desc:'The flesh melts under a brittle red skin.',tags:'food fruit ration',value:2},
+  bonfireCheese:{name:'Calf’s dream',desc:'A round cheese with a round dream in the middle.',tags:'food ration milk',value:4},
+  bonfireHorn:piece('High cow’s horn','Blow this in the hills and the sky will answer.','offhand',{wild:1,spirit:2},'instrument bone'),
+  bonfireRibbon:piece('Red race ribbon','Kit has tied it three times for luck.','head',{speed:2},'cloth garment'),
+  bonfireSpur:piece('Backward spur','The bishop rode a very tall horse.','feet',{speed:2,wild:1},'metal garment'),
+  bonfireGirdle:piece('Girdle of fire','Hot at every joint.','body',{fire:3,guard:1,warmth:2},'metal garment'),
+  bonfireSheet:piece('Goose’s wet sheet','Linen from the year of the red rain.','back',{fire:3,rain:2},'cloth linen'),
+  bonfireJug:piece('Jug on a string','Draw out a jug of molten iron at the stile.','offhand',{fire:2,craft:1},'tool pottery'),
+  bonfirePane:piece('Window on a game','A little palm print on the other side.','offhand',{heart:1,focus:2},'glass'),
+  bonfireAxe:piece('Axe of blue ice','It could crack the skin of the earth.','hand',{blade:1,might:2},'weapon axe'),
+  bonfireQuill:piece('The swift’s pinion','Still quivers when the summer comes.','tool',{speed:1,lore:1},'feather'),
+  bonfirePipe:piece('Long clay pipe','It will go on glowing long after you die.','offhand',{warmth:1,spirit:1},'clay light'),
+  bonfireKey:piece('Ivory key','From a piano at the very top of the world.','charm',{focus:2,speech:1},'bone instrument'),
+  bonfirePip:piece('Hot pip','A root runs up your sleeve.','charm',{warmth:2,wild:1},'seed'),
+  bonfireMoon:piece('Egg of the moon','Walk by the light of its cracks.','offhand',{sight:3,luck:1},'light egg'),
+  bonfireNest:piece('Stork’s nesting cap','Most of the soot has come off.','head',{rain:2,wild:1},'wood feather'),
+  bonfireBowl:piece('Mare’s bowl','Still warm from the fire. It holds enough for two.','offhand',{heart:2,guard:2},'wood relic'),
+  bonfireSaddle:piece('Long black saddle','There are hoofbeats where no hooves are.','mount',{speed:3,haul:2},'mount cloth'),
+  bonfireHoof:piece('One bright hoof','A good sound on any road.','feet',{wild:2,speed:2},'bone garment')
+}
