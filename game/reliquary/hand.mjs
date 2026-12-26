@@ -51,7 +51,7 @@ export const bodies={
   cart:['Stretcher',8,1,'Walks right 1 each turn. Must reach 11 intact.'],
 }
 export const spawn=(k,x,extra={})=>({k,x,h:bodies[k][1],max:bodies[k][1],...extra})
-export const title=a=>bodies[a.k][0]
+export const title=a=>a.witness||bodies[a.k][0]
 const place=(b,x)=>b.a.find(a=>a.h>0&&a.x===x)
 const dist=(a,x)=>Math.abs(a.x-x)
 export const bad=a=>a.h>0&&bodies[a.k][2]<0
@@ -290,6 +290,11 @@ export function resolve(current,cmd,hand){
       if(a){strike(b,a,2);step(b,a,d,1,true)}
     }
     if(cmd==='brace'){you.shield=2;b.heat=0}
+    if(cmd==='statement'){
+      const witness=b.a.find(a=>a.witness)
+      witness.h=0;b.taken=true
+      note(b,witness.witness+' presses a thumb into the wax and steps out.')
+    }
   }
   for(const a of b.a.slice(1))if(bodies[a.k][2]!==0&&you.h>0)act(b,a,hand)
   if(b.turn%2===0){

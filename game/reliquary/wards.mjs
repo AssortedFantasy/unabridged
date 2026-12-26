@@ -1,4 +1,5 @@
 import {spawn,bodies,chain} from './hand.mjs'
+import {hearingLabel} from './inquest.mjs'
 
 // First door of each stage is a fixed route. Alternative wards are drawn
 // without replacement within a descent. Each room comes with its own mould.
@@ -57,8 +58,10 @@ export function doors(c){
   const r=c.f.run,[first,...others]=routes[r.mode][r.stage]
   r.doors=[first]
   if(others.length)r.doors.push(c.pick(others))
+  if(c.f.testimony.includes(0))r.doors=[first,...others]
 }
 export function sceneBoard(b){
   const info=b.a.filter(a=>a.hand).map(a=>bodies[a.k][0]+' at '+a.x+' fires '+chain(a.hand)+'.')
-  return [rooms[b.key][0]+' · Turn '+(b.turn+1)+' · '+(b.turn<b.limit?'Kiln closes after '+b.limit:'Kiln costs 4 shell each turn')+'.',...info].join(' ')
+  const heading=b.key==='trial'?hearingLabel(b.stage):rooms[b.key][0]
+  return [heading+' · Turn '+(b.turn+1)+' · '+(b.turn<b.limit?'Kiln closes after '+b.limit:'Kiln costs 4 shell each turn')+'.',...info].join(' ')
 }

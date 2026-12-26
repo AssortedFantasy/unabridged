@@ -21,7 +21,8 @@ export function edit(c,add){
     if(h.length>1)action('rotate','Move the last finger to the front',group,chain([h.at(-1),...h.slice(0,-1)]),()=>h.unshift(h.pop()))
   }
   if(h.length<cap){
-    for(const [i,k] of f.known.filter(k=>!h.includes(k)).entries()){
+    const repeat=c.done('reliquary:pay')&&!f.run?.box&&new Set(h).size===h.length
+    for(const [i,k] of [...new Set(f.known)].filter(k=>repeat||!h.includes(k)||h.filter(x=>x===k).length<f.known.filter(x=>x===k).length).entries()){
       action('fit'+k,'Add '+name(k),'Fit next · tray '+(1+Math.floor(i/7)),brief(k),()=>h.push(k))
     }
   }
@@ -49,6 +50,7 @@ export function battleText(f){
   const b=f.b
   const lead=[sceneBoard(b),line(b),'Lane 1–11 · '+grip(f)+' · Heat '+b.heat+(b.heat>=3?' (vent before firing)':'/3')]
   if(b.dogs)lead.push('Shoot from '+(dogs[b.aim]||'your own hand')+' · '+b.dogs.map((p,i)=>dogs[i]+' at '+p.x+(p.cargo?' carrying '+title(p.cargo):'')).join(' · '))
+  if(b.seal)lead.push(b.taken?'Statement secured. Break the remaining sentries.':b.a.some(v=>v.witness)?'For a statement, leave the named arm at 1–3 shell within two spaces of you. Stand on the seal at '+b.seal+' to sign at any distance with up to 6 shell.':'Witness broken. You can still win this hearing.')
   if(f.menu==='edit')return [lead[0],lead[1],desk(f)].join('\n\n')
   if(f.menu==='see'){
     lead.push('After your move, bodies act from the list below in order. They choose their targets then. Vents hit for 3 on even turns. Entering a mine inflicts 4, plus 2 on neighbours. Step or run to vent 2. Brace absorbs 2 and vents all heat. The kiln costs 4 per turn after the limit, through shields.')
@@ -93,6 +95,11 @@ export function battle(c,add,finish){
     })
   }
   const cart=b.a.find(a=>a.k==='cart')
+  const witness=b.a.find(a=>a.witness)
+  if(witness){
+    const ready=you.x===b.seal?witness.h<=6:witness.h<=3&&Math.abs(witness.x-you.x)<=2
+    addMove('statement','Take '+witness.witness+'’s statement','In the lane',ready?'':'Within two spaces at 1–3 shell, or stand at '+b.seal+' for 1–6.')
+  }
   if(cart&&!b.a.some(bad)&&!b.a.some(a=>a.x===cart.x+1))addMove('coast','Brace until the stretcher stops')
   for(const [d,label,sign] of [['R','right',1],['L','left',-1]]){
     const x=you.x+sign

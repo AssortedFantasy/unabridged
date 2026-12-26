@@ -4,6 +4,13 @@ const bell=[path,play('arm doorstair fireR edit fitcuff back doorlaundry fireR s
 const night=[bell,play('shop glove back edit fitink back root doormill fireR fireR doordove fireR fireR fireR patch doordrum fireR fireR fireR brace fireR patch edit fitcoal rotate back doorsleep fireR fireR')]
 const convoy=[night,play('convoy doortow fireR fireR swapL coast patch doortrain fireR fireR fireR swapL coast patch doorroad fireR fireR fireR swapL coast')]
 export default [
+  {name:'four living statements and the right to fit a double knuckle',steps:[bell,
+    play('court trial take0 runR brace runR brace stepR statement patch take1 runL brace fireL statement patch'),
+    play('take0 stepL brace fireL fireL runL statement patch take0 fireR fireR runR brace runR statement'),
+    play('court wages transcript back edit fitknuckle back')],
+    check:c=>c.done('reliquary:pay')&&c.done('reliquary:sweep')&&c.f.hand.join(' ')==='needle knuckle cuff knuckle'&&c.f.escort.length===5},
+  {name:'withdraw with one signature, keep the original grip',steps:[bell,play('court trial take0 runR brace runR brace stepR statement leave')],
+    check:c=>c.f.testimony.includes(0)&&c.f.hand.join(' ')==='needle knuckle cuff'&&!c.done('reliquary:jury')},
   {name:'a dog in the rafters and a new heart for Smallbeer',
     steps:['go:green','go:market','go:pass','go:mine','vault:enter','vault:kennel','vault:tinKey',
       [...'SSEWNN'].map(d=>'vault:tin'+d),'vault:leave','go:pass','go:ruin','go:glass','go:red','go:reliquaryArms',

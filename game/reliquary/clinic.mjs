@@ -1,5 +1,6 @@
 import {chain,name,fingers} from './hand.mjs'
 import {setGrip,grip} from './bench.mjs'
+import {returnBox,deposit} from './inquest.mjs'
 
 export const clinic='reliquaryArms',vault='reliquaryKiln'
 export const items={
@@ -28,6 +29,7 @@ export function enter(c,mode){
   f.menu=''
   c.move(vault)
   c.log({
+    trial:'The judge lays two left hands on the bench. Neither belongs to her. “Take a turn each. Remember this is a demonstration.”',
     arm:'Nell sets your clay body on the slope. You feel the wheels turning under your feet. There is a tooth tucked away inside your tongue for cracking soft metal.',
     root:'The women’s ward is in the roots of the mountain. At the bottom of a long white shaft, hands big and small pass you gently from one to the next.',
     convoy:'The chalk line is the whole width of the hospital train. Keep clear. You put a little row of black bunting at the front so the homeward dead can find it.',
@@ -40,6 +42,8 @@ const remember=[
 ]
 export function bank(c){
   const r=c.f.run,f=c.f
+  returnBox(f,r)
+  deposit(c,r)
   if(r.haul){c.give('reliquarySlip',r.haul);c.log('Brought up '+r.haul+' miracle slip.')}
   if(r.beds){
     if(r.fetched&&c.mark('catch','A tin dog carried a living hand home')){
@@ -52,11 +56,18 @@ export function bank(c){
     c.mark('awake','Brought a patient out of the firing lanes')
     c.xp('heart',2)
   }
+  if(r.safe){
+    for(const key of r.safe)if(!f.welcomed.includes(key)){
+      f.welcomed.push(key);c.give('gem')
+      c.log('Cherry asks the attendant to show him the sign. They sit up together late into the night. He leaves you a jewel under the saucer.')
+    }
+  }
   f.b=null;f.run=null;f.menu='';c.move(clinic)
 }
 export function graduate(c){
   const f=c.f,r=f.run
   bank(c)
+  if(r.mode==='trial')return
   if(r.mode==='arm'&&!f.pin){
     f.pin=true
     c.mark('bell','Silenced the bell at the arm school')

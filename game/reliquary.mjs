@@ -2,8 +2,9 @@
 // exports reliquarySlip (renewable clay) and equipment in reliquary/clinic.mjs.
 // Existing fenWax and fenPearl open alternative kiln recipes. No dependencies.
 import {name,fingers} from './reliquary/hand.mjs'
-import {battle,battleText,desk,edit,setGrip,grip} from './reliquary/bench.mjs'
-import {bank,graduate,hub,items,learn,status,clinic,vault} from './reliquary/clinic.mjs'
+import {battle,battleText,desk,edit,setGrip,grip,slots} from './reliquary/bench.mjs'
+import {bank,graduate,hub,items,learn,status,clinic,vault,enter} from './reliquary/clinic.mjs'
+import {court,trialItems,trialDesk,draft,draftText,returnBox,roll} from './reliquary/inquest.mjs'
 import {board,doors,room,routes} from './reliquary/wards.mjs'
 import tests from './reliquary/replays.mjs'
 
@@ -11,24 +12,32 @@ function finish(c){
   const f=c.f,b=f.b,r=f.run
   if(b.fail){
     c.log('The copper lid springs open. Nell has one finger on your pulse. “There you are.” Unbanked slip and beds stay below. You keep your patterns.')
+    returnBox(f,r)
     f.run=null;f.b=null;c.move(clinic);return
   }
   r.hp=b.a[0].h
   const cart=b.a.find(a=>a.k==='cart')
   if(cart)r.cart=cart.h
+  if(cart&&b.a.some(a=>a.k==='ally')&&f.testimony.includes(2)){
+    r.safe??=[];r.safe.push(b.key)
+  }
   r.beds+=b.a.filter(a=>a.k==='bed').length+(b.saved||0)
   if(b.saved)r.fetched=true
   r.haul+=2+b.loot
   f.first=true
-  learn(c,room(b.key)[5])
+  if(r.box){
+    if(b.taken)r.signed.push(r.stage)
+  }else learn(c,room(b.key)[5])
   c.log('Lane clear. '+(2+b.loot)+' slip from the cooling racks.'+(b.a.some(a=>a.k==='bed')?' A bed rolls into the lift.':''))
   r.stage++
   f.b=null;r.patch=false
-  if(r.stage===routes[r.mode].length)graduate(c)
+  if(r.stage===(r.box?4:routes[r.mode].length))graduate(c)
+  else if(r.box)roll(c)
   else doors(c)
 }
 function floor(c,add){
   const f=c.f,r=f.run
+  if(r.box)draft(c,add,slots(f))
   for(const k of r.doors){
     const [title,desc,,v,m,g]=room(k)
     add('door'+k,title,{group:'Next lane',hint:(f.known.includes(g)?'Known':'Learn')+' · '+name(g)+' · '+fingers[g][1]+(v?' Vents '+v+'.':'')+(m?' Mines '+m+'.':'')},()=>{
@@ -36,8 +45,9 @@ function floor(c,add){
     })
   }
   if(r.hp<r.max&&!r.patch&&r.haul){
-    add('patch','Patch the shell',{hint:'Spend 1 carried slip to repair 5 shell once between lanes.',group:'In the lift'},()=>{
-      r.patch=true;r.haul--;r.hp=Math.min(r.max,r.hp+5)
+    const n=f.testimony.includes(1)?8:5
+    add('patch','Patch the shell',{hint:'Spend 1 carried slip to repair '+n+' shell once between lanes.',group:'In the lift'},()=>{
+      r.patch=true;r.haul--;r.hp=Math.min(r.max,r.hp+n)
       c.log('You soften the slip against the roof of your mouth and press it into the cracks.')
     })
   }
@@ -50,25 +60,31 @@ export default {
     [clinic]:{name:'The Spare Arms',links:['red'],desc:'A joint fitter’s shop on the lip of a crater. The racks of white arms point down at a small brass hatch in the floor.'},
     [vault]:{name:'The firing lanes',links:[],desc:'You see by the cracks in your glaze.'},
   },
-  items,
+  items:{...items,...trialItems},
   init:()=>({
     hand:['needle','knuckle'],known:['needle','knuckle','skip'],molds:[null,null,null],
+    testimony:[],welcomed:[],lastRival:[],
     escort:['needle','needle'],run:null,b:null,menu:'',paws:false,beds:0,hard:0,first:false,pin:false,glove:false,glaze:false,linen:false,spoke:false,home:false,
   }),
   scene(c){
     const f=c.f,r=f.run
-    if(c.at===clinic)return f.menu==='edit'?desk(f):status(f)
+    if(c.at===clinic)return f.menu==='edit'?desk(f):f.menu==='court'?trialDesk(f):status(f)
     if(c.at!==vault||!r)return
     if(f.b)return battleText(f)
     if(f.menu==='edit')return desk(f)
-    return ['Lane '+(r.stage+1)+' of '+routes[r.mode].length+' · Shell '+r.hp+'/'+r.max+(r.mode==='convoy'?' · Stretcher '+r.cart:'')+' · In the lift · '+r.haul+' slip, '+r.beds+' beds.',grip(f),
+    return ['Lane '+(r.stage+1)+' of '+(r.box?4:routes[r.mode].length)+' · Shell '+r.hp+'/'+r.max+(r.mode==='convoy'?' · Stretcher '+r.cart:'')+' · In the lift · '+r.haul+' slip, '+r.beds+' beds.',grip(f),
+      r.box?draftText(f):
       !f.first?'Take the practice stair to learn the ropes. Needle flies to the nearest body. Knuckle drives it three spaces. Collision hurts both bodies, even you.':'Pick a lane to learn its finger on clearing it. Breaking leaves everything in the lift behind.'].join('\n\n')
   },
   actions(c,add){
     if(c.at!==clinic&&c.at!==vault)return
     const f=c.f
     if(f.menu==='edit')return edit(c,add)
-    if(c.at===clinic)return hub(c,add,doors)
+    if(c.at===clinic){
+      court(c,add,enter)
+      if(f.menu!=='court')hub(c,add,doors)
+      return
+    }
     if(!f.run){add('surface','Go up in the lift',{},()=>{c.move(clinic);c.log('The hatch opens.')});return}
     if(f.b)battle(c,add,finish)
     else floor(c,add)

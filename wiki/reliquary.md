@@ -34,3 +34,13 @@ Finish three school lanes for a fourth joint, **Isbel’s live splint** and the 
 After the night visit, get the stretcher to 11 in each of three lanes. Its shell carries over. Pad the rails at the kiln or use Kiss on the stretcher. Teach the attendant a grip before departure. It targets the nearest sentry and can hit friends in the way.
 
 You block the stretcher too. Trade places to let it pass. After breaking the sentries you can brace repeatedly in one move until the track is blocked or clear. Check the preview first for mines and vents. The homecoming earns **Ambulance red**, a coat for vigour and Heart.
+
+### The families’ petition
+
+Once the school bell falls, read the petition at the Spare Arms. You and the opposing counsel each start with a Needle. Each hearing adds a pair of fingers. Take one and the named arm must fire the other at the end of its grip every even turn. You can rearrange yours. Get your normal fingers and saved grips back when you leave.
+
+Winning all four hearings earns **The penny press**. For back wages you’ll need living witnesses. Take a statement when the named arm has 1–3 shell and is within two spaces, or stand on the seal and sign from anywhere at 1–6 shell. Finish the lane and bank your signatures in the lift. You can collect them over several trips.
+
+- Sedge reveals all alternate doors on future descents. Kit raises patches from 5 to 8.
+- Cherry rewards bringing the attendants through the last two train lanes intact. Nor lets the attendant use the last trial’s opposing grip.
+- Return to the petition with all four signatures to call the roll. Fit one duplicate finger in each ordinary grip from then on.
