@@ -37,7 +37,8 @@ export function loft(c,add){
     })
     lofts.forEach((a,i)=>{
       if(b.name===a.name)return
-      add('pair'+i,'Pair with '+a.name,{hours:0,group:i<3?'Home pairs':'Guest pairs',disabled:crossed(f)[i]||c.done('derby:inside')?'':gates[i],hint:card(a)},()=>{
+      if(i===10&&!c.done('ranch:roof'))return
+      add('pair'+i,'Pair with '+a.name,{hours:0,group:i<3?'Home pairs':'Guest pairs',disabled:i===10||crossed(f)[i]||c.done('derby:inside')?'':gates[i],hint:card(a)},()=>{
         f.pair=i;f.keep=-1;f.pupil=false;c.log(a.desc)
       })
     })

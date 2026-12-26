@@ -1,6 +1,6 @@
 // Third dimension of Oyster Street. All birds fly in one stairwell. Their
 // moves resolve in three passes. The itinerary follows a letter across swaps.
-import {bells,moves,signal} from './flight.mjs'
+import {bells,moves,signal,lofts} from './flight.mjs'
 import {homeBirds} from './loft.mjs'
 
 export const stepNames=['cellar','hall','shop','kiln','roof']
@@ -51,7 +51,7 @@ const mails=[
 export const stairInit=()=>({post:null,delivered:[],opened:false,party:[0,1,2],visitors:false,oven:'',annuity:'',drove:'',votes:'',seat:null})
 const itinerary=(f,m)=>m.letters.map((x,i)=>x+' '+destination(m.stops[i])).join(' · ')
 
-function manifest(f){
+export function manifest(f){
   const all=homeBirds(f)
   return f.party.map(i=>i===6?lofts[9]:all[i])
 }
@@ -215,4 +215,6 @@ export function stair(c,add){
   if(f.opened)add('party','Choose the three messengers',{hours:0,group:'Bell relay',hint:'Choose home birds or Onion. Raising a replacement at the loft changes that seat too.'},()=>{f.visitors=true})
   household(c,add)
 }
+
+
 

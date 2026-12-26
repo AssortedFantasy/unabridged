@@ -7,7 +7,7 @@
 // a shortcut. See drove.mjs for the leaders and old valley settlements.
 import {schoolInit,all,drive,boardScene} from './ranch/drove.mjs'
 import {winterInit,winter,winterScene} from './ranch/winter.mjs'
-import {items,active,chosen,partner,go,page,rank} from './ranch/base.mjs'
+import {items,active,chosen,partner,go,page,rank,fields} from './ranch/base.mjs'
 import {fieldsMenu,fieldScene,fieldActions,makeFields,tick} from './ranch/graze.mjs'
 import {brief,roster,rooms,own,animal,animalScene} from './ranch/stock.mjs'
 import {weather} from './weather/climate.mjs'
@@ -44,6 +44,18 @@ function actions(c,add){
   const f=c.f
   if(c.at==='ranchChalk'){
     drive(c,add)
+    // Each delivery from the derby White Flight permanently improves one
+    // field. ranch:roof makes Soot available as a guest on Oyster Street.
+    if(f.started&&!f.white.drive&&c.state.bag.derbyPacket){
+      for(const [i,p] of f.fields.entries())if(!p.sky)add('sky'+i,'Plant sky barley · '+fields[i],{group:'Roof seed',cost:{derbyPacket:1},hint:'Permanent. Add two grass capacity and one growth nightly, even in frost.'},()=>{
+        p.sky=true
+        c.log('Each grain rests on a little pin of white down. You can hear a clicking as they settle in their rows.')
+        if(c.mark('roof','Grew a field of sky barley'))c.log('Marn dispatches a smoky little pigeon to the union loft on Oyster Street. “Tell them to borrow Soot all they like.”')
+      })
+      add('grindseed','Grind the roof seed for the manger',{group:'Roof seed',cost:{derbyPacket:1},hint:'Twelve feed instead of planting.'},()=>{
+        f.manger+=12;c.log('Warm and smelling of fresh bread. The smallest ewe puts her chin in it.')
+      })
+    }
     if(all(f.white,0))add('table','Go to the winter table',{hours:0,group:'Chalk valley'},()=>{
       c.move('ranchTable');c.log('A board scrubbed nearly transparent and laid over the backs of two kitchen chairs. Marn is waiting at the head.')
     })

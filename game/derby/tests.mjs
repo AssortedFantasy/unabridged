@@ -8,7 +8,19 @@ const tavern=[gate,'go:derbyKettle',d('racecard','back2','slip21','back2','slip2
 const post=(i,s)=>d('post'+i,...Array.from(s,x=>'chime'+x))
 const stairs=[gate,open[0],'go:derbyLoft',d('tostair'),post(0,'02'),post(1,'011120'),post(2,'111220'),post(3,'00202')]
 const supper=[post(4,'12203302'),post(5,'311202112')]
+const relays=['0113222320021110','0321132220111002','2301030021101212','2121101013020302','0113200222011013','0201132223211010']
+const flight=(k,s)=>[d('launch'+k),...s.match(/../g).map(([j,i])=>[c=>'derby:'+(c.f.night.pick==j?'airhelp':'carry'+j),'derby:air'+i])]
+const ranch=['go:green','go:market','go:pass','go:ranchYard','ranch:buyred','go:ranchChalk']
+const redDog=['sse','swssww','wswnnn'].map((s,i)=>['ranch:drove'+i,...Array.from(s,k=>'ranch:sweep'+k)])
+const chalkRoad=['go:ranchYard','go:pass','go:market',...gate.slice(2)]
+const returnRoad=['go:spire','go:free','go:quay','go:market',...ranch.slice(2,4),'go:ranchChalk']
 export const tests=[
+  {name:'The sky barley loan',steps:[ranch,redDog,chalkRoad,d('night'),flight(0,relays[0]),d('roof'),returnRoad,'ranch:sky0',chalkRoad,'go:derbyLoft',d('pair10','keep0','rear0')],
+    check:c=>c.done('ranch:roof')&&c.f.coop[0].gift===10&&!c.has('derbyPacket')},
+  {name:'A gate beneath every bed',steps:[stairs,d('stock','lane'),'ranch:buyred','go:ranchChalk','ranch:schoollane'],
+    check:c=>c.at==='derbyStair'&&c.done('ranch:yard')},
+  {name:'The express beaten six ways',steps:[gate,open[0],open[1],pea,d('night'),...relays.map((s,k)=>flight(k,s))],
+    check:c=>c.done('derby:lastcart')&&c.has('derbySleeve')},
   {name:'Supper at the long table',steps:[stairs,d('mill','apart','stock'),supper,d('privacy'),post(6,'1200002012'),post(7,'0210002021112')],
     check:c=>c.has('derbyChair')&&c.done('derby:lane')},
   {name:'The public seating',steps:[stairs,d('cook','partners','market','milking'),supper,d('public','fromstair'),'go:derbyRoof',open[0]],
@@ -22,5 +34,6 @@ export const tests=[
   {name:'Three generations down the tiles',steps:[gate,...Array.from({length:3},(_,i)=>['go:derbyLoft',i===2?d('pan'):[],d('pair1','teach','keep0','rear'+i),'go:derbyRoof',race(0,'012201')])],
     check:c=>c.done('derby:dynasty')&&c.has('derbyBand')}
 ]
+
 
 

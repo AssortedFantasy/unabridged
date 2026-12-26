@@ -37,6 +37,16 @@ Finish any open race and ask Moss at the loft about the spare ring. The same bir
 
 Try any homebred team. You can take back even the final missed call, or ask for a solution using the school birds. The Six-hand route book from [Post of the Banks](letter.md) adds one call to every relay.
 
+## The White Flight
+
+Win the Pea Cup, serve the long table or clear the three school fields at [Cross Sticks Stock Farm](ranch.md). Enter the White Flight on the race roof. Your Stair team races the express. You start with the school birds if you haven’t chosen a team.
+
+Select a pigeon **before** ringing. Everyone moves, but only the chosen bird earns yards for the packet. When one has carried three times, the next eligible carrier is selected automatically. A handoff between different heights uses a line, or costs seven yards if you’re out. Each slash on the course lists a second condition worth six extra yards to the carrier after moving. A tie with the train wins.
+
+The dog school whistle and a clear winter at Cross Sticks each supply a free line, as does the long table supper. Prepare one more for Black oats or rope. Carrying the White Drove whistle also gives an extra call on Stair deliveries.
+
+Each win pays eight coin the first time and three on repeats. Carry the roof seed packet to the dog school before collecting another. Planting sky barley makes Soot available as a guest at the loft. Her gift adds three yards when another bird wheels.
+
 ## Spoilers
 
 With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Day. For the Opera try silver, gold, gold, copper, silver, iron, copper.
@@ -55,4 +65,8 @@ Iron then silver opens the Stair and adds Onion to the guest list. Visit the thr
 - After the roll, privacy adds three calls to each remaining relay and lets you breed from every visitor. The public stand adds two coin per racing win.
 
 Complete the last two runs for 18 coin and the twenty-fifth chair.
+
+### The cobbler’s last
+
+On the school team, start with Thimble on copper. Switch to Pepper on gold. Send Cuff on silver, gold and iron. Send Thimble on silver and finish with Pepper on copper and iron. This clears the first White Flight without lines. Clear all six for the relay sleeve.
 

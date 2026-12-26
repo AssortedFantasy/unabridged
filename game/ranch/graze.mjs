@@ -3,7 +3,7 @@ import {coverDawn,handBack} from './round.mjs'
 import {breeds,fields,traits,draft,load,stock,clamp,tagged,rank,ready,go} from './base.mjs'
 
 export const makeFields=()=>fields.map((_,i)=>({grass:[14,11,10,9][i],wet:[2,3,1,2][i],soil:2,fence:false,shelter:false,ditch:false,seed:false}))
-export const cap=(p,i)=>[18,15,13,14][i]+p.soil+4*Number(p.seed)
+export const cap=(p,i)=>[18,15,13,14][i]+p.soil+4*Number(p.seed)+(p.sky?2:0)
 export const climate=(c,i,h=c.hour)=>weather(c,['green','fen','pass','woods'][i],h)
 export const due=c=>(Math.floor(c.hour/24)+1)*24
 const next=c=>climate(c,c.f.land,due(c)-8)
@@ -27,7 +27,7 @@ export function cycle(p,i,w){
   p.wet=p.ditch&&wet>3?3:wet
   const drought=p.wet===0
   const grown=(w.frost?0:w.season==='winter'?1:w.season==='spring'?4:3)+Number(i===3&&w.season==='autumn')*3+Number(p.seed)+Math.floor(p.soil/3)
-  const growth=Math.max(0,grown-(drought?2:p.wet>=5?1:0))
+  const growth=Math.max(0,grown-(drought?2:p.wet>=5?1:0))+(p.sky?1:0)
   p.grass=Math.min(cap(p,i),p.grass+growth)
   return growth
 }
@@ -108,7 +108,7 @@ export function summary(c,i){
   const tomorrow={...p}
   cycle(tomorrow,i,w)
   const needAll=stock.reduce((n,a)=>n+need(a,tomorrow,i,w),0)
-  return fields[i]+' · '+stock.length+' head · grass '+p.grass+'/'+cap(p,i)+' → '+tomorrow.grass+' · need '+needAll+(f.reserve&&needAll?' + 2 held':'')+' · '+w.kind+(p.lick?' · lick '+p.lick+' nights':'')
+  return fields[i]+(p.sky?' · sky barley':'')+' · '+stock.length+' head · grass '+p.grass+'/'+cap(p,i)+' → '+tomorrow.grass+' · need '+needAll+(f.reserve&&needAll?' + 2 held':'')+' · '+w.kind+(p.lick?' · lick '+p.lick+' nights':'')
 }
 export function fieldScene(c){
   const f=c.f,i=f.land,p=f.fields[i],w=next(c)

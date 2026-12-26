@@ -93,6 +93,7 @@ Finish without loans for seven coin. Deep winter pays sixteen and changes the or
 - A goose feather makes a dry fly at the Orr. Bone, leather, wool, eggs, food and other stock products travel in your ordinary pack.
 - Carry muck or rotted dressing to [Mallow End](plot.md) to feed the gourd beds when poultry litter runs out.
 - At [Oyster Street](derby.md), a pigeon win gives a dog school air signal. Bed gates open a shortcut between the Stair and school and add a solo whistle. A green roof adds one biscuit and one extra hay per new field. The tenants’ roll grants winter relief. The White Drove whistle adds one call on every Stair delivery.
+- Clearing the three school fields opens the White Flight on the Oyster Street race roof. The whistle and a successful winter each add a line for high throws. Bring a roof seed packet from a win to the dog school. Grind it for twelve feeds or plant sky barley for two extra grass capacity and one more grass per booked night on that field, even in frost. Planting sends Soot to the union loft.
 
 ## Spoilers
 

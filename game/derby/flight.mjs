@@ -16,7 +16,8 @@ export const gifts=[
   ['Burglar','steals one yard from each companion'],
   ['Echo','+3 when any other bird makes the same move'],
   ['Turncoat','+3 when starting behind the sole leader'],
-  ['Scissors','+4 when crossing another bird going the other way']
+  ['Scissors','+4 when crossing another bird going the other way'],
+  ['Barley','+3 when another bird wheels']
 ]
 export const lofts=[
   ['Thimble','UDSW',0,'A mop of white feathers down each leg. She walks on hot tiles in the very considerable shade of her own feet.'],
@@ -28,7 +29,8 @@ export const lofts=[
   ['Old Money','DWSU',6,'Before a race Crook brings him a pair of real silver buttons. What he does with them in there is his business.'],
   ['Bannock','WUSD',7,'Whistles through a hole in his cere. Only bird in the union with an employment card. Spends his days calling in strays.'],
   ['Calico','SUWD',8,'She had a partner all last year, a dark bird with one white eyelid. She still gives him a start.'],
-  ['Onion','DSWU',9,'Snow white with the blackest feet you ever saw. A slip of writing round one ankle in the cramped hand of a man working in a hurry.']
+  ['Onion','DSWU',9,'Snow white with the blackest feet you ever saw. A slip of writing round one ankle in the cramped hand of a man working in a hurry.'],
+  ['Soot','USWD',10,'When the dog whistles sound at Cross Sticks, she will turn to look at the sky. A bird turning circles in the air means a dog is coming up fast.']
 ].map(([name,song,gift,desc])=>({name,song,gift,desc}))
 export const tracks=[
   ['Laundry Day','201021','Strung out in the sun down a hundred yards of line. Catch the hot air over the sheets.',[1,2]],
@@ -69,7 +71,7 @@ export function fly(wing,road,bell) {
     const crossed=birds.some((a,j)=>i!==j&&(old.h-wing[j].h)*(b.h-a.h)<0)
     const gift=[b.h===0?2:0,pack?2:0,b.h===2?2:0,pack?0:2,old.h!==b.h?2:0,
       road.length<=2?6:0,mates.length,birds.some(a=>a!==b&&a.move===b.move)?3:0,
-      old.y<front&&sole?3:0,crossed?4:0][b.gift]
+      old.y<front&&sole?3:0,crossed?4:0,birds.some(a=>a!==b&&a.move==='W')?3:0][b.gift]
     const weather=x===String(b.h)?4:x==='abc'[b.h]?-5:(x==='='&&pack||x==='.'&&!pack)?5:0
     const gain=b.gain+weather+gift-mates.filter(a=>a.gift===6).length
     return {...b,gain,y:b.y+gain}
