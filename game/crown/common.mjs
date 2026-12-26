@@ -18,7 +18,12 @@ export const living=f=>f.kin.filter(p=>p.age<70)
 export const adult=p=>p.age>=18&&p.age<70
 export const elder=f=>living(f).filter(adult).sort((a,b)=>b.age-a.age||a.id-b.id)[0]
 export const ruler=f=>person(f,f.king)
-export const reign=(f,i)=>(person(f,f.ghost)||ruler(f))?.gift===i
+export const partner=f=>{
+  if(!f.bearer||f.ghost)return null
+  const p=ruler(f),q=person(f,f.bearer)
+  return p&&q&&adult(p)&&adult(q)&&p.land===q.land&&free(f,q.land)?q:null
+}
+export const reign=(f,i)=>(person(f,f.ghost)||ruler(f))?.gift===i||partner(f)?.gift===i
 export const kinAt=(f,i)=>living(f).filter(p=>p.land===i)
 export const dead=f=>f.kin.filter(p=>p.age>=70)
 export const num=(n,word)=>n+' '+word

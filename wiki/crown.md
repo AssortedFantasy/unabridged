@@ -15,13 +15,15 @@ Spend up to two orders at the high table or out in the kingdom. Then give two sp
 | Merrowick | 2 silver | Ship | One extra order at the next refresh |
 | Vesper | 2 stars | Star | Free moves for the family |
 
-Every distinct gift among adults present adds one of its matching store, even away from its home fief. Two adults with Sword still add just one knight. A child learns one extra gift by spending a span with an adult of a different first gift. The eldest suitable adult teaches. At eighteen the child starts serving. Only the first gift determines royal power.
+Every distinct gift among adults present adds one of its matching store, even away from its home fief. Two adults with Sword still add just one knight. A child learns one extra gift by spending a span with an adult of a different first gift. The eldest suitable adult teaches. At eighteen the child starts serving. Normally, only the first gift determines royal power.
 
 Visit the fiefs for building and defence. A first workshop adds one unit of the local product, a second adds two of the next product down the table, wrapping back to grain. A charter becomes available after the first six years. Choose permanently between extra tribute and extra guard. The treasury holds 40 of each store. You can import one consignment each council without using an order.
 
 ### Succession
 
 A royal dies at seventy. The oldest remaining adult inherits unless you named another adult. Swear friendship with the elder before passing them over or expect their fief to withhold tribute. A meeting in the fief can settle the dispute. Each adult can raise one child, up to ten living royals at once. If there are no adults the Commons can foster foundlings.
+
+A sovereign with two gifts can **share the throne**. Bring an adult whose first gift matches the sovereign’s second to the same free fief. Select the sovereign and spend one order and two stars. Both powers work while they live together in a free fief. Separation, occupation or a ghost regent suspends the second power. Succession ends the arrangement.
 
 ### The White Hunt
 

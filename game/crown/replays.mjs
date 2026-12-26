@@ -12,6 +12,7 @@ const three=[start,path('house kin5 oath list kin6 oath back'),season[0],path('h
 const fast=[three,path('embassy offer0 match5 offer1 bind6 offer2 bind1 warhorn'),
   path('embassy aid0 back'),turn(0,1),path('embassy aid1 back'),turn(0,3),path('embassy aid2 back'),turn(0,3),path('embassy aid1 aid2 back'),turn(3,3),turn(3,3)]
 export const tests=[
+  {name:'the throne of two gifts',steps:[start,path('house kin1 oath back'),turn(0,3),path('house kin5 heir retire house kin5 twin1')],check:c=>c.done('crown:paired')&&c.f.bearer===1},
   {name:'a wedding at sunrise',steps:[fast,path('embassy birth0 peace1 peace2 dawn')],check:c=>c.done('crown:vows')&&c.done('crown:union')&&c.has('crownFang')&&c.has('crownBoots')&&c.has('crownSun')},
   {name:'light the hearths',steps:[three,path('embassy offer0 bind5 warhorn'),turn(0,0),turn(0,0),turn(0,0),turn(0,0),turn(0,0),path('embassy light')],check:c=>c.done('crown:little')&&!c.has('crownFang')},
   {name:'the sovereign in the glass',steps:[adopt('ancestors'),turn(1,1),turn(1,1),path('house tombs tomb2 regent')],check:c=>c.f.ghost===2&&c.f.king===3},
@@ -25,4 +26,5 @@ export const tests=[
   {name:'a whole hunt',steps:[start,season],check:c=>c.done('crown:winter')&&c.f.turn===8},
   {name:'child of the stars',steps:[start,path('house kin2'),{id:'crown:foster3',answer:'Bee'},turn(1,1)],check:c=>c.f.kin[6].name==='Bee'&&c.f.kin[6].age===18&&c.f.kin[6].second===1}
 ]
+
 

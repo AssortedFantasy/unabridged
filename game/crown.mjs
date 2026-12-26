@@ -11,6 +11,7 @@ import {provincePlaces,fiefScene,local,treasuryActions} from './crown/lands.mjs'
 import {tree,treestate,towerRewards,treeActions,treeScene,passage} from './crown/tree.mjs'
 import {constitution,statute,canvass,regent} from './crown/law.mjs'
 import {warInit,warItems,warDoor,embassy,embassyText} from './crown/war.mjs'
+import {jointTitle} from './crown/second.mjs'
 import {tests} from './crown/replays.mjs'
 
 const begin=()=>({
@@ -21,7 +22,7 @@ const begin=()=>({
 function sovereign(f){
   if(f.ghost)return idName(f,f.king)+' · regent '+regent(f).name+' · '+powers[regent(f).gift]
   const p=ruler(f)
-  return p?p.name+', '+p.age+' · '+powers[p.gift]:'The Commons hold the empty chair.'
+  return p?p.name+', '+p.age+' · '+powers[p.gift]+jointTitle(f):'The Commons hold the empty chair.'
 }
 function council(c,add){
   const f=c.f
@@ -54,7 +55,7 @@ export default {
     crownHorn:{name:'Horn of the White Hunt',desc:'The horn hangs light. The echo weighs as much as a horse.',slot:'offhand',tags:'bone',traits:{speed:2,guard:1},value:25},
     crownShip:{name:'Pocket starship',desc:'Let down the little sail and a breath of the high air follows you.',slot:'tool',traits:{sail:3,sight:2},tags:'tool wood',value:40}
   },
-  init:()=>({war:warInit(),...constitution(),started:false,burials:[],...treestate()}),
+  init:()=>({war:warInit(),...constitution(),bearer:0,started:false,burials:[],...treestate()}),
   scene(c){
     if(c.at===tree)return treeScene(c)
     const f=c.f,i=places.indexOf(c.at)

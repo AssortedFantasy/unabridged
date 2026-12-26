@@ -1,3 +1,4 @@
+import {secondCourt} from './second.mjs'
 import {endorsed,nominee,rightful,veteran,lawText} from './law.mjs'
 import {lands,gifts,powers,titles,person,idName,adult,living,kinAt,elder,ruler,reign,orders,short,describe,spend,sub,quiet,back,grant,free} from './common.mjs'
 
@@ -49,6 +50,18 @@ const say=(f,p)=>{
   const row=lines[p.id-1]
   if(row)return row[6]+' '+row[p.age>=35?8:7]
   const a=idName(f,p.parent), b=lands[p.land]
+  if(p.foreign)return [
+    '“My mother always said to watch where I put my feet. Here I have to watch where I put my head.”',
+    '“When I am away from the valley they only let me be a dog at night. But little children can always tell.”',
+    '',
+    '“There are things you have to do before the sun comes up. I know them all. I do sometimes wonder what you do afterwards.”'
+  ][p.gift]
+  if(adult(p))return [
+    '“We have brought in the corn at '+b+'. There is enough to feed the poor and quite a bit left over to feed the pigeons.”',
+    '“When I stood in the line for the first time I remember looking down the row and thinking how many buttons it took to put an army in the field.”',
+    '“I have named a ship after '+a+'. The men are afraid to swear on board in case somebody answers.”',
+    '“Last night I saw a little black dot cross the whole face of a star. Something up there is going home.”'
+  ][p.gift]
   return [
     '“The other children say '+a+' found me growing inside a corn dolly. I have been checking every sheaf.”',
     '“I was allowed to choose my own wooden sword. They had a little one just my size and one as long as the table. Obviously I chose the big one.”',
@@ -74,6 +87,7 @@ export function crown(f,next,report){
   f.elected=!!next&&endorsed(f,next)
   f.votes=[0,0,0,0]
   f.heir=0
+  f.bearer=0
   f.king=next?.id||0
   if(!next){
     report.push('The chair is empty. The Commons rule until an adult can take the crown. Any fief may foster a foundling at the high table.')
@@ -111,6 +125,7 @@ export function years(f,i,report){
       f.burials.push(p.id)
       if(f.burials.length>12)f.burials.shift()
       report.push(p.name+' dies at seventy. '+funeral(p))
+      if(f.bearer===p.id)f.bearer=0
       if(f.heir===p.id)f.heir=0
       f.votes=f.votes.map(id=>id===p.id?0:id)
       for(const d of f.fiefs)if(d.rebel===p.id){d.rebel=0;report.push('The claim lapses. The gates swing open.')}
@@ -129,7 +144,7 @@ export function succession(f,report){
     const child=person(f,f.heir)
     if(f.law==='testament'&&child&&child.age<18){
       if(f.king)report.push('The Commons guard the chair for '+child.name+'.')
-      f.king=0;f.elected=false;return
+      f.king=0;f.elected=false;f.bearer=0;return
     }
     const next=heir(f)||elder(f)
     if(next||f.king)crown(f,next,report)
@@ -190,6 +205,7 @@ export function family(c,add){
   }
   sub(add,'list','See the whole family','',()=>{f.selected=0;f.page='house';c.log('The pages bring back the great roll.')})
   nominee(c,add,p)
+  secondCourt(c,add,p)
   if(p.age>=70)return
   const meeting=f.cities[3]===2?0:1
   if(!adult(p)&&p.second<0&&f.cities[0]===2)for(const [i,g] of gifts.entries())if(i!==p.gift)sub(add,'lesson'+i,'Learn '+g+' in the City in a Sheaf','Permanent second gift.',()=>{p.second=i;c.log('In the cornfields the child learns the art of '+g+'.')},'Childhood')
