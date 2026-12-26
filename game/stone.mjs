@@ -40,7 +40,7 @@ function sign(c,add){
 }
 export default {
   id:'stone',title:'The Stone Register',
-  guide:{at:'mine',text:'Take a field book at Copper Delve to follow seams across the country. Work the ground, sign an artist’s commission or give evidence for the widows.'},
+  guide:{at:'mine',text:'Survey seams at Copper Delve and beyond. Work a claim, sign an artist’s commission, run a rescue or give evidence for the widows.'},
   places,items,
   init:()=>({
     bell:freshBell(),

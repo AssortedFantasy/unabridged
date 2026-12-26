@@ -21,6 +21,8 @@ Odd ends go for chips. A whole block turns to chips if it mixes colours or excee
 
 Queue the current drawing on the **Automatic line**. Change the drawing and queue more to mix jobs. **Release the brake** once. Time anywhere counts, even at rest. You can stop partway and retain progress. Gear and crew are fixed on signing. The long drum raises the queue limit from six to eighteen.
 
+Before starting, **Copy or repeat a drum** keeps up to six queued cuts together. Store three such programmes. Append a copy or repeat to fill the remaining slots. Each saved order keeps its crew split, stencil and stock limit. Your present tools and helpers determine its new speed.
+
 Some hills turn with each pass. **Turn the pattern with the seam** before loading to preserve colours. To hold goods for a customer choose a stock limit. Before each cut, Ivy skips it if the yard already holds enough goods for that order.
 
 Under **Freight book**, arrange a standing delivery. After every face Ivy sends one load to that customer if possible, including goods you wanted to hold in reserve. Profit stays in the till. Ship three loads to open the work meeting. Switching work agreements costs one black and one chalk pier.

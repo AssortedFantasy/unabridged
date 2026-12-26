@@ -8,6 +8,7 @@ const parish=[yard,houses,settle,q('fires lightstarter pass2 pass3 witness light
 const piers=q('toface toseams bed1 toplates formpiers toqueue load1')
 const bars=q('toface toseams bed3 toplates formbars toqueue load1')
 export const tests=[
+  {name:'Repeat a mixed drum with a refitted crew',steps:[yard,q('lesson toqueue load1'),piers,q('drums'),{id:'quarry:copy0',answer:'Monday'},q('toqueue cancel toface torig crew5 toqueue drums play0x3 brake rest rest rest rest rest rest')],check:c=>c.f.total===6&&c.f.clean===6&&c.f.bins.B4===6&&c.f.bins.C6===6},
   {name:'Three mixed deliveries without touching the yard',steps:[yard,q('lesson toqueue load1'),piers,bars,q('totrains signfirst rest brake wait brake rest rest totrade toauto best toface toseams bed0 toplates formfold cut totrade collect')],check:c=>c.has('coin',50)&&c.f.loads===4&&c.f.foreman==='best'},
   {name:'A turning staircase',steps:[yard,q('toseams bed2 cut12 cut03 aim1 cut05 aim3 cut03 toqueue track load3 totrains signsteeple rest rest rest')],check:c=>c.f.trains.includes('steeple')},
   {name:'Every pebble needed in the library',steps:[yard,q('toqueue totrains brieflibrary'),piers,bars,q('load1 drop toface toseams bed0 gang cut01 cut02 cut03 cut04 cut05 toqueue load1 totrains signlibrary rest rest rest rest')],check:c=>c.f.till===48},

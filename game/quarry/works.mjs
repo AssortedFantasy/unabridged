@@ -1,10 +1,10 @@
-import {list,merge,missing,has,faces,gridAt,heading,facing,flip,plot,evaluate,address,marks,drawing} from './face.mjs'
+import {list,merge,has,faces,kinds,gridAt,heading,facing,flip,plot,evaluate,address,marks,drawing} from './face.mjs'
 import {trainText,trainBoard,freight,itinerary} from './trains.mjs'
 
 export const initialWorks={
   menu:'face',bins:{},total:0,clean:0,small:0,fine:0,matched:0,
   last:null,gears:[],saw:3,queue:[],active:false,pace:0,
-  stop:'',foreman:'',till:0,loads:0,shipped:{},notice:'',train:null,trains:[],trainNews:'',brief:''
+  stop:'',foreman:'',till:0,loads:0,shipped:{},notice:'',train:null,trains:[],trainNews:'',brief:'',drums:[null,null,null]
 }
 export const trades={
   canal:{name:'Waterworks',need:{B6:1,R6:1,C6:2},fee:8},
@@ -28,7 +28,7 @@ export function specs(c){
   const f=c.f
   const hands=6+(ready(f,'club')?2:0)
   return {
-    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,tint:f.tint,survey:f.bed===7?f.survey:null,
+    bed:f.bed,plan:f.plan,follow:f.follow,origin:facing(f.bed,f.turn[f.bed]),stop:f.stop,tint:f.tint,survey:f.bed===7?f.survey:null,saw:f.saw,
     limit:ready(f,'chain')?24:6,
     blade:f.saw+1+(ready(f,'wire')?2:0)+(c.rank('craft')>=3||c.trait('dig')>=2?1:0),
     lift:hands-f.saw+1+(ready(f,'capstan')?2:0)+(c.trait('haul')>=2||c.trait('might')>=3?1:0)
@@ -91,6 +91,29 @@ function simulate(f,queue){
   const report=advance(copy,10000)
   return report.n+' cut, '+report.skip+' passed. Till +'+(copy.till-f.till)+' coin. Final stock · '+list(copy.bins)+'.'
 }
+const bedName=(c,t)=>t.survey?c.place(t.survey.site).name:faces[t.bed].name+(t.bed===6?' · '+kinds[t.tint]:'')
+function docket(c,add,t){
+  const f=c.f,space=capacity(f)-f.queue.length
+  f.drums.forEach((d,i)=>{
+    if(d){
+      // Refit on loading. A club contract or a borrowed tool cannot be
+      // preserved on paper, but a ratio of sawyers to slingers can.
+      const repeat=d.rows.map(x=>({...t,...x,blade:t.blade+x.saw-f.saw,lift:t.lift-x.saw+f.saw}))
+      const times=Math.floor(space/repeat.length)
+      for(const n of new Set([1,Math.max(1,times)])){
+        const queue=f.queue.concat(...Array(n).fill(repeat))
+        add('play'+i+'x'+n,'Append '+d.name+' × '+n,{hours:0,group:'Run a drum',hint:d.rows.map(x=>bedName(c,x)).join(' → ')+'. '+(times?simulate(f,queue):''),disabled:times?'':'Not enough slots left.'},()=>{
+          f.queue=queue;f.menu='queue';c.log('Ivy puts the new order behind the old ones. '+(f.active?'The line is running.':'Release the brake to begin.'))
+        })
+      }
+    }
+    add('copy'+i,d?'Replace '+d.name:'Keep drum '+(i+1),{hours:0,group:'Store the queue',hint:'Keep up to six unstarted orders, preserving the saw patterns, turns, stock limits and crew split.',disabled:f.pace||f.active?'Stop before the first cut.':!f.queue.length||f.queue.length>6?'Queue one to six cuts.':'',input:{label:'Drum name',initial:d?.name||'Round '+(i+1),limit:22}},name=>{
+      const rows=f.queue.map(({bed,plan,tint,survey,origin,follow,stop,saw})=>({bed,plan,tint,survey,origin,follow,stop,saw}))
+      f.drums[i]={name:name||'Round '+(i+1),rows}
+      c.log('You take a rubbing of the full drum. Each hole is a tiny dark star.')
+    })
+  })
+}
 export function status(f){
   const t=f.queue[0]
   if(!t)return 'Brake on.'
@@ -100,15 +123,16 @@ export function status(f){
 export function worksText(c){
   const f=c.f,t=specs(c),r=runAt(t,f.turn[f.bed])
   if(f.menu==='trains')return trainText(f,runAt)
+  if(f.menu==='drums')return 'Store a sequence of up to six cuts. Append it once or as many times as fit. The saws, gear and helpers in use when you append it set the pace. The current standing delivery applies.\n\n'+status(f)
   if(f.menu==='queue'){
     const groups=[]
     for(const x of f.queue){
-      const msg=faces[x.bed].name+' '+plot(x.plan)+(x.follow?' ↔':'')+(x.stop?' until '+trades[x.stop].name:'')
+      const msg=bedName(c,x)+' '+plot(x.plan)+(x.follow?' ↔ '+heading(x.origin):'')+(x.stop?' until '+trades[x.stop].name:'')+' · '+x.blade+' lengths, '+x.lift+' lifts/h'
       if(groups.at(-1)?.msg===msg)groups.at(-1).n++
       else groups.push({msg,n:1})
     }
     return status(f)+' '+f.notice+'\n\n'+(f.queue.length?groups.map(x=>x.n+' × '+x.msg).join(' · ')+'\n\n'+simulate(f,f.queue)+'\n\n':'')+
-      'Load from '+faces[f.bed].name+' · '+plot(f.plan)+'. '+(f.follow?'Follow the seam.':'Hold the drawing still.')+' '+(f.stop?'Pass a cut if the bins already hold '+list(trades[f.stop].need)+'.':'Take every cut.')+
+      'Load from '+bedName(c,t)+' · '+plot(f.plan)+'. '+(f.follow?'Follow the seam.':'Hold the drawing still.')+' '+(f.stop?'Pass a cut if the bins already hold '+list(trades[f.stop].need)+'.':'Take every cut.')+
       (f.foreman&&!f.train?' After each cut ship one load to '+(trades[f.foreman]?.name||'the highest bidder')+'.':'')+' Time anywhere runs a released line. Stop it here at no loss.'+itinerary(f,runAt)
   }
   if(f.menu==='surveys')return 'These sections are from the Bell House at the Stone Register. Heavy stone comes up black, middle grades red, soft beds chalk. Set the Air Parish in the matching section to bring two rooms to that district’s drill.'
@@ -124,6 +148,7 @@ export function worksText(c){
 export function works(c,add){
   const f=c.f,t=specs(c)
   if(f.menu==='trains')return trainBoard(c,add,runAt)
+  if(f.menu==='drums')return docket(c,add,t)
   const draw=(id,label,hint,method,group='Line',disabled='')=>add(id,label,{group,hours:0,hint,disabled},method)
   if(f.menu==='rig'){
     for(let n=1;n<=5;n++){
@@ -135,6 +160,9 @@ export function works(c,add){
     return
   }
   if(f.menu==='queue'){
+    if(!f.train)draw('drums','Copy or repeat a drum','Keep mixed orders together for a later run.',()=>{
+      f.menu='drums';c.log('Ivy pulls a roll of tracing paper from the drawer.')
+    },'Next order')
     if(f.queue.length){
       draw('brake',f.active?'Stop the line':'Release the brake',f.active?'Keeps the work on the hooks.':simulate(f,f.queue),()=>{
         f.active=!f.active
@@ -166,7 +194,7 @@ export function works(c,add){
       const room=capacity(f)-f.queue.length
       for(const n of new Set([1,2,3,6,room]))if(n<=room){
         const next=f.queue.concat(Array(n).fill(t))
-        draw('load'+n,'Queue '+n+' × '+faces[f.bed].name,simulate(f,next),()=>{
+        draw('load'+n,'Queue '+n+' × '+bedName(c,t),simulate(f,next),()=>{
           f.queue=next;c.log(n+' stencils on the drum.'+(f.active?'':' Release the brake to start.'))
         },'Next order')
       }
