@@ -93,7 +93,7 @@ export default {
     wheelPlate:{name:'Pit crew plate',desc:'Four small wishes under the glaze. One of them asks for more potatoes.',slot:'offhand',traits:{heart:2,warmth:1},tags:'ceramic plate',value:18}
   },
   init:()=>({
-    mate:'don',mesh:'plain',loft:'',net:null,tagged:[],bins:{},delivered:[],floats:[],hauls:0,highWater:0,ridge:false,
+    sister:null,moniker:'',lastHeat:null,lastCatch:null,mate:'don',mesh:'plain',loft:'',net:null,tagged:[],bins:{},delivered:[],floats:[],hauls:0,highWater:0,ridge:false,
     build:standard(),crew:[],owned:basic.slice(),plans:{},boat:0,shop:'',menu:'',tent:'',
     race:null,meet:null,trip:null,finishes:0,starts:0,records:{},seasons:0,wins:0,won:[],back:[],trials:[],cups:[],
     turns:crews(),spoken:[],vets:[],maker:'',stamps:{red:0,mill:0,blue:0},favours:0,crossings:0,golds:0,
@@ -157,4 +157,6 @@ export default {
   },
   tests
 }
+
+
 

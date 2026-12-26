@@ -7,7 +7,21 @@ const voyage=[
   play('seat2 land1 pair reverse seat2 land1 dock shift'),
   play('guard seat2 land1 callCal reverse seat0 land1 bravo seat0 land1 whistle seat0 land0 surety seat2 land1 seat0 land1 dock match challenge')
 ]
+const fish=['go:rim','go:wheelYard','go:wheelNets','wheel:loftfish','wheel:castorchard']
+const orchard='netrun mateshoot tagFish nettow matetack tagFish netsave matesave tagFish netsave matetow tagFish netbrake matetow tagFish'.split(' ').map(k=>'wheel:'+k)
+const counter=['go:wheelYard','go:rim','go:wheelhouseDeck']
+const smoke='castsmoke netshoot matepress tagFish netrun materun tagFish netsave matetack tagFish nettow matestop tagFish netshoot materun tagFish netbrake materun tagFish'.split(' ').map(k=>'wheel:'+k)
+const berth=[
+  to,play('odds booknet term0 term4 write1'),fish,orchard,
+  counter,play('odds booknet term3 term5 write1'),fish.slice(0,3),'wheel:castorchard',orchard.map((x,i)=>[2,5,11].includes(i)?'wheel:boxFish':x),
+  counter,play('odds booknet term2 term6 write1'),fish.slice(0,3),smoke,
+  'wheel:netLoft','wheel:loftmates',{id:'wheel:private',answer:'Tressa'},'wheel:netLoft','wheel:loftfish','wheel:castorchard'
+]
 export const tests=[
+  {name:'Two boats',steps:berth,check:c=>c.done('wheelhouse:sponsor')&&c.has('wheelhouseShade')&&c.state.flags.wheel.net.moniker==='Tressa'},
+  {name:'Fish ticket',steps:[to,play('odds booknet term0 term4 write3'),fish,orchard],check:c=>!c.f.slip&&c.f.bookNet===12&&c.f.rulings.length===2},
+  {name:'Forfeit',steps:[to,play('odds booknet write1'),fish,'wheel:cutNet'],check:c=>!c.f.slip&&c.f.bookNet===-1},
+  {name:'Racing ticket',steps:[to,play('odds bookrace term3 write3'),'go:rim','go:wheelYard','go:wheelTent','wheel:tentcrew','wheel:seatkid','wheel:seatclerk','go:wheelYard','wheel:menupick','wheel:pickcork','wheel:press','wheel:run','wheel:shoot','wheel:run','wheel:brake'],check:c=>!c.f.slip&&c.f.bookNet===6},
   {name:'The Prize',steps:[to,office,voyage,play('double pick0 load0 load0 load0 load1 load1 load1 turn1 draw load1 pick1 dock00 dock02 dock01 dock02 pick2 fold chartertrust')],
     check:c=>c.done('wheelhouse:safe')&&c.done('wheelhouse:prize')&&c.f.charter==='trust'&&c.has('wheelhouseFlag')},
   {name:'Stand in',steps:[to,office,play('sub cover1 quit post land1 chest')],check:c=>c.f.night.hold[0].id===11},
@@ -16,5 +30,7 @@ export const tests=[
   {name:'Brick',steps:[to,play('staff lesson0 load0 load0 load1 turn0 load1 load1 load1')],check:c=>c.done('wheelhouse:trim')},
   {name:'Laundry',steps:[to,play('staff lesson2 cloth1')],check:c=>c.done('wheelhouse:tell')}
 ]
+
+
 
 

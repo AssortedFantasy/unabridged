@@ -3,6 +3,7 @@
 // but fixed marks so a new outfit can attempt the same problem again.
 import {drivers} from './courses.mjs'
 export const crews={
+  private:['Private berth',null,'A second ship fitted to your own plans.'],
   don:['Don',drivers.fen.build,'His land tug has grip and a running jack. Good on slow roads.'],
   jo:['Jo',drivers.mill.build,'A cold iron mill pulls hard in headwinds. Watch the trim on turns.'],
   bette:['Bette',drivers.red.build,'Big downwind sail. Cool axles. Very fast on loose ground.'],
@@ -82,3 +83,4 @@ export const fishPrizes={
   wheelJug:{name:'The Milk Cup',desc:'Silver churn. It sloshes when you carry it empty.',slot:'offhand',traits:{speech:2,speed:2},tags:'silver cup',value:24},
   wheelEnvelope:{name:'Betting envelope',desc:'A living skate cut free of the bookmaker’s hook. Set it swimming beneath the tables of the Loose Axle.',tags:'fish pet',value:13}
 }
+

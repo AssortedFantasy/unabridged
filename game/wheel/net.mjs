@@ -9,16 +9,16 @@ export const full=a=>a.map(k=>flying[k][0]).join(', ')||'empty'
 const list=k=>flying[k][0]
 const species=n=>n.road[n.i][3]
 const mark=n=>n.road[n.i][2]+n.shift
-const partner=n=>crews[n.driver][0]
+const partner=n=>n.moniker||crews[n.driver][0]
 export function ready(c,k,custom=null){
   const f=c.f
-  const [hull,rig,shoes,tool,trim]=crews[f.mate][1]
-  const t=[outfit(c),stats({hull,rig,shoes,tool,trim})]
+  const [hull,rig,shoes,tool,trim]=crews[f.mate][1]||[]
+  const t=[outfit(c),stats(f.mate==='private'?f.sister:{hull,rig,shoes,tool,trim})]
   const ground=custom||shoals[k]
   const n=f.net={
-    id:k,driver:f.mate,kind:f.mesh,road:ground.road,name:ground.name,i:0,goal:ground.goal,
+    id:k,driver:f.mate,moniker:f.mate==='private'?f.moniker:'',kind:f.mesh,road:ground.road,name:ground.name,i:0,goal:ground.goal,
     t,boats:t.map(ship),order:'',strength:nets[f.mesh][2],hold:[],points:0,choice:false,bait:1+Number(f.tagged.length>=3),shift:0,
-    gale:false,wind:!!f.weather,patch:true,reel:!!c.state.bag.wheelhouseLead,secured:false,seen:[],clean:true
+    gale:false,wind:!!f.weather,patch:true,reel:!!c.state.bag.wheelhouseLead,changes:0,lead:0,hits:0,baits:0,clean:true
   }
   c.move('wheelFlying')
   c.log(ground.start)
@@ -80,7 +80,10 @@ function finish(c,broke=false){
     for(const k of n.hold)f.bins[k]=(f.bins[k]||0)+1
     c.log('Into the icehouse · '+full(n.hold)+'. Sell them there or fill an order.')
   }
+  // Published only on a completed run. Existing saves may have an earlier net.
   f.hauls++
+  f.lastCatch={name:n.name,score:n.points,goal:n.goal,count:n.hits||0,sectors:n.road.length,
+    changes:n.changes||0,stock:total(n.hold),clean:n.clean,gap:Math.abs(n.boats[0].x-n.boats[1].x),bait:n.baits||0}
   if(n.points>0)c.xp('wild')
   if(n.id==='roam')f.highWater=Math.max(f.highWater,n.points)
   if(n.points<n.goal){
@@ -115,13 +118,16 @@ function advance(c,n){
 }
 function sail(c,n,k,r){
   n.boats=[r.a,r.b]
+  const side=Math.sign(r.a.x-r.b.x)
+  if(side&&n.lead&&side!==n.lead)n.changes=(n.changes||0)+1
+  if(side)n.lead=side
   const reportLine='You '+r.a.x+' · '+partner(n)+' '+r.b.x+' · gap '+r.gap+'. '
   if(r.snag){
     n.strength--;n.clean=false
     c.log(reportLine+'A knot goes. '+n.strength+' net left.')
     if(!n.strength)return finish(c,true)
   }else if(r.catch){
-    n.points+=flying[k][1]
+    n.hits=(n.hits||0)+1;n.points+=flying[k][1]
     n.choice=true
     c.log(reportLine+list(k)+' in the net for '+flying[k][1]+(flying[k][1]===1?' point.':' points.'))
     return
@@ -170,7 +176,7 @@ function helm(c,n,add){
   }
   const rig=(id,t,h,fn)=>add(id,t,{hours:0,hint:h,group:'Rigging'},fn)
   if(n.bait&&!n.shift)for(const d of [-2,2])rig('bait'+(d+2),'Bait to '+(mark(n)+d)+' ('+n.bait+')','Move the fish two lengths. Once per sector.',()=>{
-    n.shift=d;n.bait--;c.log('A silver trail draws the fish to '+mark(n)+'.')
+    n.shift=d;n.baits=(n.baits||0)+1;n.bait--;c.log('A silver trail draws the fish to '+mark(n)+'.')
   })
   if(n.wind)rig('netwind','Call the tailwind','Set both winds to tailwind this sector. Once per run.',()=>{
     n.gale=true;n.wind=false;c.log('Pike’s stolen wind comes flying over the wall.')
@@ -197,4 +203,6 @@ export function fishing(c,add){
   helm(c,n,add)
   if(!n.order)add('cutNet','Abandon the run',{hours:0,hint:'Lose tank and points. Keep released tags.'},()=>finish(c,true))
 }
+
+
 

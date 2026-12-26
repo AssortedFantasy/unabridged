@@ -114,6 +114,8 @@ function final(c){
     }
   }
   const order=sort(f,score),rank=order.indexOf('you')
+  // Optional consumer wheelhouse reads the finish only when finishes rises.
+  if(mode==='pick')f.lastHeat={name:course.name,v:you.v,gap:score.you-Math.max(...order.filter(k=>k!=='you').map(k=>score[k])),heat:you.heat,spring:you.spring,x:you.x,behind:!!r.trailed,calls:r.calls.slice()}
   if(mode!=='back'&&mode!=='stock'&&(!f.records[k]||f.records[k].x<you.x)){
     f.records[k]={x:you.x,ghost:r.ghost,build:{...f.build},calls:r.calls}
     c.log('Personal best for '+course.name+'. '+you.x+' lengths before any steward’s adjustment.')
@@ -300,3 +302,4 @@ export function raceMenu(c,add){
     for(const k of trials) add('trial'+k,courses[k].name+(f.trials.includes(k)?' ✓':''),{hint:courses[k].goal+' lengths. '+courses[k].desc},()=>line(c,k,'trial'))
   }
 }
+

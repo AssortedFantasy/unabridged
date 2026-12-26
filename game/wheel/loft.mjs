@@ -28,7 +28,7 @@ function stock(f){
 }
 export function loftView(c){
   const f=c.f,g=nets[f.mesh]
-  const setup='With '+crews[f.mate][0]+' · '+g[0]+' · span '+g[1]+' · strength '+g[2]+' · tank '+g[3]+'.'
+  const setup='With '+(f.mate==='private'?f.moniker:crews[f.mate][0])+' · '+g[0]+' · span '+g[1]+' · strength '+g[2]+' · tank '+g[3]+'.'
   if(f.loft==='book')return 'Species tagged '+f.tagged.length+'/8. Three tags add bait and unlock Bette, five unlock hair lace.\n\n'+Object.entries(flying).map(([id,[name,p,v,z,r,d]])=>(f.tagged.includes(id)?'Ringed · ':'')+name+' · '+p+' points · '+v+' coin · '+z+' space. '+r+(f.tagged.includes(id)?' '+d:'')).join('\n')
   if(f.loft==='ice')return notes.ice+'\n\nIn stock · '+stock(f)+'. Orders served '+f.delivered.length+'/4.'
   if(f.loft)return setup+'\n\n'+notes[f.loft]
@@ -74,7 +74,16 @@ function mates(c,add){
     ado:f.floats.includes('mirror')||c.done('wheel:queen')?'':'Qualify at Narrow Water or win the Crown on Wheels.',
     cal:c.done('wheelhouse:save9')||f.floats.includes('wake')?'':'Bring Cal home at the Loose Axle or qualify in the parlour race.'
   }
-  for(const [k,[name,build,desc]] of Object.entries(crews))if(k!==f.mate){
+  if(c.done('wheelhouse:sponsor')||c.done('wheel:market')){
+    add('private','Fit a second boat to your current plans',{hours:0,input:{label:'Name the second skipper',initial:f.moniker||'Vale',limit:24},hint:'Copy this rig and sign the skipper. You can refit your own ship afterwards. No crew bonuses on the copy.'},answer=>{
+      f.mate='private';f.moniker=answer||'Vale';f.sister={...f.build}
+      c.log(f.moniker+' takes charge of a curious likeness of your own ship. “Even the dents,” says Leda.')
+    })
+    if(f.sister&&f.mate!=='private')add('privateRecall','Recall '+f.moniker,{hours:0,hint:'Keep the second ship’s existing rig.'},()=>{
+      f.mate='private';c.log('The private skipper signs on again.')
+    })
+  }
+  for(const [k,[name,build,desc]] of Object.entries(crews))if(build&&k!==f.mate){
     const rig=['hull','rig','shoes','tool'].map((part,i)=>parts[part][build[i]][0]).join(', ')
     add('hire'+k,'Sign '+name,{hours:0,hint:desc+' '+rig+'.',disabled:locked[k]||''},()=>{
       f.mate=k
@@ -122,3 +131,4 @@ export function loft(c,add){
   if(f.loft==='ice')market(c,add)
   add('netLoft','Step back into the loft',{hours:0,group:'Loft'},()=>{f.loft='';c.log('From the window you can see the new shoals coming in.')})
 }
+

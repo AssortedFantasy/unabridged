@@ -42,6 +42,14 @@ You can move patrons between tables for one shell. A favourite game raises the t
 
 Rescue passengers at the odd buoys. Keep at least one shell until the end of the sixth bell, or dock early at 0. A failed shift resets its pickups. A safe return pays the increase in the float and any mail fees. The house covers losses. Exposing Judge Pike in [The Crown on Wheels](wheel.md) adds one starting shell, and Tyne’s handcart provides another steering rope.
 
+### Wheel Yard bookmaker
+
+Bet 1, 3 or 5 coin on your own next single heat or Flying Fishery run in [The Crown on Wheels](wheel.md). A ticket requires a win or a qualifying catch. Add up to two conditions to increase the return, or three with the betting envelope from the parlour race. Meet every condition to collect. The base return is twice your stake. Each extra adds the amount shown.
+
+A matching event automatically settles your ticket. Leagues, trials, championships and time away leave it open. Withdrawing from the matching event, breaking the net or tearing up the ticket forfeits your stake. In a heat, trailing means ending a sector behind another ship. In fishing, exchanges of the lead count only when the other boat pulls ahead. Ties leave the last leader unchanged.
+
+Win on three different conditions to earn the clerk’s green eyeshade. At six, take a second boat of your own design to the fishery.
+
 ## Spoilers
 
 Brick’s scow balances with the first two loads to port, the third to starboard, the fourth flipped to 2 on port and the rest to starboard.
@@ -62,3 +70,4 @@ In Liv’s lesson land Tea 4, then Lime 3. Inge’s culprit is at the bar.
 Pickups count for one another on the same voyage. Once you’ve **returned** with the articles and two other rescues, land at 6 with at least 5 shells. Stand surety for 4 and finish solvent. The owner of the Prize will meet you in the counting room.
 
 Play each game once in any order. Finish with a positive total after stakes. You can double one result before play. Three Piers uses Old Oyster and you lose outside help at every game. Winning earns the Prize’s racing silk. Give the ship to the crew for one more shell each shift or fly your colours for 8 coin on your next victory. Win again to change the charter.
+
