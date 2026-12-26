@@ -42,7 +42,7 @@ const uses={
 }
 function candidates(c,key) {
   const tags=uses[key][1].split(' ')
-  return Object.keys(c.state.bag).filter(k=>!c.wears(k)&&!['coin','key'].includes(k)&&c.item(k).tags.some(t=>tags.includes(t)))
+  return Object.keys(c.state.bag).filter(k=>c.has(k)&&!c.wears(k)&&!['coin','key'].includes(k)&&c.item(k).tags.some(t=>tags.includes(t)))
 }
 export function kit(c,add,play) {
   const g=c.f.game,m=g.map[g.at]
@@ -50,7 +50,7 @@ export function kit(c,add,play) {
     const key=g.focus,items=candidates(c,key)
     const start=Math.max(0,Math.min(g.page*6,Math.floor((items.length-1)/6)*6))
     for(const id of items.slice(start,start+6)) play('spend'+id,'Use '+c.item(id).name,{
-      group:'Choose one item',cost:{[id]:1},hint:uses[key][2]+' Uses this item permanently.'
+      group:'Choose one item',cost:{[id]:1},hint:uses[key][2]+(g.drill?'':' Uses this item permanently.')
     },()=>uses[key][3](g))
     if(start>0) add('prev','Previous items',zero,()=>{g.page--})
     if(start+6<items.length) add('more','More items',zero,()=>{g.page++})

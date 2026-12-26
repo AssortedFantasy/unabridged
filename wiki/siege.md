@@ -23,6 +23,14 @@ Pass the first two carries and choose a partner here. Come back to change partne
 
 Any partner can cover their room and stop bleeding. Pack beasts leave their own kind alone. Your partner takes no damage.
 
+## The model house
+
+After the first two carries, **Open the model house** in a yard you manage or at the preview of the tracks. It uses the real floor plan, residents, weather and equipment. Pick a watch exam or arrange a pack yourself. Turn the mirror to change openings and paths. The actual night rolls its own layout. For a custom attack pick the side and number of beats after the previous arrival, then add a beast. Up to six can come together.
+
+A rehearsal copies supplies. The dead, injuries, expenses and property damage stay in the mirror. Nothing uses up your one real defence. The latest beat can be undone. Taking an outside action that spends time ends practice safely. On the real night these protections are gone.
+
+Read three beats ahead to see what happens if nobody receives another order. Any action can change the prediction. Pass two distinct exams for the Coach’s slate and the ability to read ahead in your real defence. One exam needs the Queen of Birds and another needs the house in the mirror.
+
 ## Before you begin
 
 Your strength starts at half your current health, rounded up, between 5 and 20 before experience bonuses. Get well and equip what you intend to use. The attack takes a snapshot of your skills and traits. Carry loose supplies separately. A worn rope won’t appear in the trip line options unless you take it off.
@@ -87,6 +95,12 @@ Each letter below is a whistle direction. Start with the mirror setting except w
 The turnkeys earns Mari’s two-note pipe and the choice of Tin or Peg. The meal fire adds Ash and Rush. The proof earns a Watchman’s harness and increases calls on the night attack to ten.
 
 After the turnkeys, finish a house attack to practise the house in the mirror. You keep a Rubbing of the doorstep. The outcome of the night stands. Finish the march at Glory to attempt the drowning kennels for a Folding litter and a way to rebuild a wrecked ward during a lake battle.
+
+### Two watch exams
+
+Try plan one in the small house on the green under stewardship, with Eda and Ash. For **The last boat**, clip Eda on and send Ash to B3. Clip again and head to S. Follow them and escape.
+
+For **The lamp upset**, send Ash to B3 without a passenger to clear the fire. Order everyone to run. Follow Eda to B3, call for help and have Ash eat the embers. Guard until the watch arrives. If you escape immediately a coalback may leave another fire behind.
 
 ### After the Redoubt
 

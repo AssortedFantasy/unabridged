@@ -9,7 +9,14 @@ const dogrun=(name,calls,straight=false)=>['siege:course'+name,straight?run('col
 const basics=[dogrun('straw','000222'),dogrun('latch','00013222')]
 const graduate=[basics,dogrun('mill','3002300111',true),dogrun('lock','002200013222'),dogrun('bells','300102212',true),dogrun('court','01023000222')]
 const home=['go:glass','go:ruin','go:pass','go:market',start,'deeds:trust']
+const exercises=['go:green','go:market','buy:rope',kennels.slice(2),basics,dogrun('mill','3002300111',true),run('partnerash'),home,run('model')]
 export const tests=[
+ {name:'A virtual rope and a rewind',steps:[exercises,run('edit cast1 gap0 cast4 tryown edges edge7 snare undo edges edge7 snare')],
+   check:c=>c.has('rope')&&c.f.game.drill.spent.rope===1&&c.f.game.turn===1&&c.f.game.pack.length===2},
+ {name:'Leaving practice never spends the night',steps:[exercises,run('trylamp guard'),'wait',run('fold look back')],
+   check:c=>c.hp===20&&c.at==='deedsYard'&&!c.done('siege:night')&&!c.f.result&&c.f.game===null&&c.f.undo===null},
+ {name:'The coach reads the night watch',steps:[exercises,run('tryout hound tow0 petgo7 hound tow0 petgo11 go7 go11 escape trylamp hound petgo7 people allrun go7 signal sound hound petash'),Array(11).fill('siege:guard'),run('fold look begin ahead')],
+   check:c=>c.done('siege:coach')&&c.f.game.turn===0&&!c.f.game.drill&&!c.f.result&&c.hp===20&&c.has('siegeCoach')},
  {name:'The rescue house',steps:[kennels,graduate,run('partnerrush'),home,run('look begin hound petstand')],
    check:c=>c.done('siege:house')&&c.f.game.hound.n===9&&c.has('siegeHarness')},
  {name:'The three long calls',steps:[kennels,basics,run('partnertin'),home,run('look begin hound petwatch')],

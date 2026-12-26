@@ -5,6 +5,7 @@ import {label,timer,activeJob,zero,inner,alive,noise,say,step,teeth} from './sit
 import {beat} from './hunt.mjs'
 import {weatherStep} from './air.mjs'
 import {go} from './turn.mjs'
+import {grade,endPractice} from './drills.mjs'
 
 const scars={
   hand:['Two fingers stiffen. You can no longer bring them round the hilt.',{blade:-1,craft:-1}],
@@ -61,6 +62,7 @@ export function report(r) {
 }
 function finish(c,g) {
   const f=c.f,r=impact(g)
+  if(g.drill)return grade(c,g,r)
   f.result=r;f.game=null
   c.mark('night','The night the pack came')
   if(r.dead.length) c.mark('gone','Lost someone in the house')
@@ -84,9 +86,11 @@ function finish(c,g) {
 }
 export function advance(c,act,keepHidden=false) {
   const g=c.f.game
+  if(g.drill)c.f.undo=JSON.parse(JSON.stringify(g))
   if(!keepHidden) {g.hidden=false;g.spotted=0}
   g.events=[]
   act()
+  if(g.drill&&g.fled)g.drill.leftAt=g.turn+1
   go(g)
   beat(g,weatherStep)
   while(g.escaped&&!g.done) beat(g,weatherStep)
@@ -95,6 +99,11 @@ export function advance(c,act,keepHidden=false) {
   if(g.done) finish(c,g)
 }
 function abandon(c) {
+  if(c.f.game.drill){
+    endPractice(c)
+    c.log('The rehearsal ends. Nobody in the house is hurt.')
+    return
+  }
   advance(c,()=>{
     const g=c.f.game
     g.escaped=true;g.fled=true;g.carried=null
@@ -112,6 +121,6 @@ export function after(c,a,old) {
 export function modify(c) {
   if(!activeJob(c)) return
   return a=>{
-    if(a.hours>0&&!a.id.startsWith('siege:')) a.hint='You abandon the defence. Everyone inside faces the rest of the attack alone. '+a.hint
+    if(a.hours>0&&!a.id.startsWith('siege:')) a.hint=(c.f.game?.drill?'This ends your rehearsal. ':'You abandon the defence. Everyone inside faces the rest of the attack alone. ')+a.hint
   }
 }
