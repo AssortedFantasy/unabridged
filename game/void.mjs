@@ -1,5 +1,7 @@
 // From sky → voidArch. Milestones void:flight, void:contact, void:cradle,
 // void:kin, void:moor, void:free, void:roads. Exports voidGlass, voidSpore, voidPearl.
+// Weather crossings on voidShip after the almanac or one flight.
+// void:weather, otherHouse, season, highwater. See void/keel.mjs for currents.
 import {flight,shipPlaces,aboard} from './void/flight.mjs'
 import {tests} from './void/routes.mjs'
 
@@ -9,7 +11,8 @@ import quince from './void/quince.mjs'
 import loom from './void/loom.mjs'
 import black,{guide} from './void/black.mjs'
 import loft from './void/loft.mjs'
-const campaigns=[cinder,lilt,quince,loom,black,loft]
+import keel from './void/keel.mjs'
+const campaigns=[cinder,lilt,quince,loom,black,loft,keel]
 const places={...shipPlaces}
 const items={
   voidGlass:{name:'Pressure glass',desc:'Violet glass from Cinder. A single bubble can hold a thunderstorm.'},

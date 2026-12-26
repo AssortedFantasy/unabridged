@@ -14,6 +14,18 @@ Sun jars refill in any orbit. Sunlight works fastest near Cinder. One lamp oil g
 
 To leave an island, return to the landing place and board. **Ring for home** gets you straight back to the Blue Stair for free. The cottage waits at the Arch.
 
+## Weather below decks
+
+Read the knight’s flight book at the Arch or make a flight. Aboard the Small Mercy, **Lift the hatch below the stove**. Cross the lives that might have been in three encounters. It’s safe to sink. **Climb back aboard** suspends your crossing, even if you fly somewhere else. The passage of time alone never advances a watch.
+
+Each watch, spend three beats on household fittings in any order. The number beside a fitting is its cost. Guards cover the room printed on the fitting unless it says otherwise. End the watch to take any uncovered damage to hull, discard your hand and draw again. Used and discarded fittings come back when you run out, except single uses, which return next encounter. **Rally in the kitchen** once per encounter for a new hand and one beat.
+
+- Win by bringing the storm to zero strength with blows, or reach its welcome target. A watch with neither a blow nor lost hull from attacks earns two welcome.
+- Use the porch, parlour and attic in one watch for a free speaking tube order. Take two welcome, two guard everywhere, or another beat and a fitting.
+- Hull carries over between the three encounters. Breaking a storm repairs three. Welcoming one offers an extra choice. In either case draft a fitting, remove one or repair. Every draft adds a copy to the locker. Pack two for future crossings.
+
+Cinder is always open. Visit each world in flight to open its crossing and gain a local fitting. Settling its affairs adds another, depending on your decision. You can also open the other ordinary crossings by winning any one. Black opens when charted or after wins on two different routes. Weather never changes your decisions in the waking worlds.
+
 ## The loft and the kitchen wind
 
 After talking to Tot, climb the ladder above her range. Turn ore or metal into a star ratchet, cloth or fibre into a cook’s hood, glass or crystal into a clear horizon, and oil, resin or wax into a home wick. Craft shortens each job. Equip tools from Character.
@@ -39,7 +51,15 @@ After making contact or finding the nursery, **look under the ferry at Orr Ferry
 
 Pressure glass, walking seeds and hour pearls are also reagents at [Blue Pottle](brew.md). Save a piece of pressure glass for Lilt if you want every option. A seven-leaf sole from Dob takes you from Hartwood straight to the Blue Stair. An ear of Lilt lets you hear the river at Orr Ferry.
 
+Friends in [The World That Wore You](planet.md) send letters below decks. Choose one in the cellar to guarantee its fitting in the opening hand of every encounter. Win a weather crossing, then look under the mountains in the lamp. Help the visitor from that crossing to gain a lodger who can take a watch in each encounter there. You get a new watch with fresh beats, no incoming damage and the fittings still in hand.
+
 ## Spoilers
+
+### Weather passages
+
+Welcome at least two storms to open the guests’ line between that world and the Arch. Passage is free and takes three hours. Break at least two to fly to that world from any other orbit for two jars in half the usual transfer time, rounded up. First make a normal flight there. Play a crossing again for the other outcome and keep both.
+
+The first high water win on each route gives a gem. Black gives a square of lamplight. Win all five for the lodger’s storm coat. The sleeping loft makes it easier to get the three different rooms every watch. Try looking glass after you’ve played your biggest guard.
 
 ### Find the nursery
 

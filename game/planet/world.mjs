@@ -4,7 +4,7 @@ export const sites=['Apron','Bell','Comb','Dimple','Elbow','Fin']
 export const peoples=['Flames','Loam','Nets','Long Ice']
 export const ring=i=>(i+6)%6
 export const terrain=i=>['basin','plain','ridge'][i+1]
-export const heat=(f,i)=>3-Math.min(ring(i-f.sun),ring(f.sun-i))+f.air-f.land[i]
+export const heat=(f,i)=>f.tile?.i===i?f.tile.h:(f.mill?f.mill[ring(i-f.sun)]:3-Math.min(ring(i-f.sun),ring(f.sun-i)))+f.air-f.land[i]
 export const suits=(h,w)=>h>=3?0:h<=0?3:w?2:1
 export const world=()=>({
   name:'',age:0,sun:0,air:0,land:[0,0,0,0,0,0],sea:[0,1,0,1,1,0],
@@ -12,7 +12,7 @@ export const world=()=>({
   work:null,sky:null,menu:'',pin:-1,told:false,staff:false
 })
 export function plan(f){
-  const p={sun:f.sun,air:f.air,sea:[...f.sea],land:[...f.land]}
+  const p={sun:f.sun,air:f.air,sea:[...f.sea],land:[...f.land],mill:f.mill||null,tile:f.tile||null}
   if(f.sky){
     if(f.sky.spin)p.sun=ring(f.sun+f.sky.spin)
     else p.air+=f.sky.air
@@ -22,13 +22,13 @@ export function plan(f){
     p[type][from]--;p[type][to]++
   }
   // Each scorched sea loses one measure to the nearest cooler vacant coast.
-  const clouds=[]
+  const clouds=[],rain=[]
   sites.forEach((_,i)=>{
     if(heat(p,i)<3||!p.sea[i])return
     for(let n=1;n<6;n++){
-      const j=ring(i+n)
+      const j=ring(i+(f.westerly?-n:n))
       if(heat(p,j)>2||p.sea[j]>=2)continue
-      p.sea[i]--;p.sea[j]++;clouds.push(sites[i]+' → '+sites[j]);break
+      p.sea[i]--;p.sea[j]++;clouds.push(sites[i]+' → '+sites[j]);rain.push([i,j]);break
     }
   })
   const kinds=sites.map((_,i)=>suits(heat(p,i),p.sea[i]))
@@ -45,7 +45,7 @@ export function plan(f){
     }
     return next
   }))
-  return {p,clouds,births,burials,kinds}
+  return {p,clouds,births,burials,kinds,rain}
 }
 const life=row=>row.map((v,k)=>v?peoples[k]+' '+v:'').filter(Boolean).join(', ')||'bare'
 export const standing=(f,k)=>f.life.findIndex(row=>row[k]===3)
@@ -59,7 +59,7 @@ export function ringScene(f){
   const sky=f.sky?f.sky.label:'hold',stone=f.work?f.work.label:'hold'
   return [
     f.name+' · age '+f.age+' · next noon '+sites[p.sun]+', air '+p.air+'. Sky — '+sky+'. Crust — '+stone+'.',
-    'Next landscape, west to east in a ring. Life now → next age. '+(clouds.length?'Vapour from hot seas falls east at '+clouds.join(', ')+'.':''),
+    'Next landscape, west to east in a ring. Life now → next age. '+(f.tile?'Tile holds '+sites[f.tile.i]+' at '+f.tile.h+'°. ':'')+(f.mill?'Mill light · '+f.mill.join(' ')+', starting at noon. ':'')+(clouds.length?'Vapour falls '+(f.westerly?'west':'east')+' at '+clouds.join(', ')+'.':f.westerly?'Wind blows west.':''),
     cells.join('\n'),
     'At 3° or more, Flames. At 0° or less, Long Ice. Between, Nets in water and Loam on dry ground. '+(!f.heard.length?'Let three ages pass to hear voices.':kinds.every((k,i)=>f.life[i][k]===3)?'Every habitat speaks.':'At strength 3 a people can speak.')
   ].join('\n\n')
@@ -99,7 +99,7 @@ export function plans(c,add){
     opt('sea','Turn a river',()=>{f.menu='sea'},'Move one measure of water to any strip before evaporation.')
     opt('land','Fold the crust',()=>{f.menu='land'},'Lower one strip by 1 and raise another. Basins get +1° and ridges −1°.')
     if(c.has('planetShard')||c.state.bag.voidSpore||f.pin>=0)opt('pin',f.pin>=0?'Shelter · '+sites[f.pin]:'Shelter a population',()=>{f.menu='pin'},'Protect one strip against decline for this age. Free with a walking seed or a piece of Long Ice.')
-    if(f.sky||f.work)opt('clear','Cancel both changes',()=>{f.sky=f.work=null;c.log('You let the rocks relax.')})
+    if(f.sky||f.work||f.pin>=0)opt('clear','Clear the forecast changes',()=>{f.sky=f.work=null;f.pin=-1;c.log('You let the rocks relax.')})
     return
   }
   opt('back','Keep the present plan',close)
@@ -113,6 +113,7 @@ export function plans(c,add){
       if(Math.abs(f.air+air)>1)continue
       opt(id,label,()=>{f.sky={spin,air,label};close()},spin?'Noon at '+sites[ring(f.sun+spin)]+'.':'Changes every strip. Air stays between −1 and +1.')
     }
+    if(f.cover==='tap')for(const d of [-2,2])opt('jump'+d,'Leap to '+sites[ring(f.sun+d)],()=>{f.sky={spin:d,air:0,label:'Leap two strips'};close()})
     if(f.sky)opt('still','Leave sky alone',()=>{f.sky=null;close()})
     return
   }

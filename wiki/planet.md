@@ -26,9 +26,17 @@ Leave any visit with **Return to the mantle**. You can change the world during a
 - For the Nets, pin one shoal shut and hunt a thought in the rest. After every missed sweep the thought moves one shoal. The list shows all the places it can still be.
 - For the Long Ice, find a strip where a different people has reached three on top of ruins.
 
+## Flying a planet
+
+After two friendships, sit at Whin’s table in the tower or at the mantle. The laundry is an easy first crossing. Pick a port. Each pulse adds gravity and your jet to velocity, then adds velocity to position. A star pulls from one step away. Speed is the largest of the two velocity coordinates and their sum, ignoring signs. Only the landing point of a pulse matters. You need speed 0 or 1 to dock. **Study the star chart** for a hint.
+
+A friendly city at strength three makes the jet on the opposite strip free once per flight. The Flames offer double jets, the Loam supply extra fuel, the Nets let you stop once and the Long Ice can undo one pulse. After 14 pulses the safety line hauls you home. You can use it earlier, refuel and try again without penalty. Once you’ve reached a port you can follow its line to return directly.
+
 ## Connections
 
-A walking seed from [The other side of March](void.md) lets you shelter one strip against decline each age. Pressure glass or Sight 2 shows where the thought can escape. Lunar silk from [Moth House](moth.md) or Haul 2 adds a third pocket to your postbag.
+A walking seed from [The other side of March](void.md) lets you shelter one strip against decline each age. Pressure glass or Sight 2 shows where the thought can escape. Lunar silk from [Moth House](moth.md) or Haul 2 adds a third pocket to your postbag. Lunar silk, a cook’s hood or Craft 5 can save you the first sewing job.
+
+After a successful weather crossing below the stove of the Small Mercy, **Look under the mountains** at the mantle. Give the lodgers a starting place and shape their weather. You can house all five at once. The forecast shows their progress and you can rehouse any unfinished visitor to start their story again. Each successful visitor will return the favour by taking a watch in every encounter on that crossing.
 
 ## Spoilers
 
@@ -40,3 +48,22 @@ Let three ages pass without making changes to hear everyone.
 - Starting at Comb, take mail at Comb and Dimple. Run east, deliver and collect at Fin and Apron. Deliver at Comb and Dimple. Turn back to Comb and finish. The living saddle gives a mount and a third pocket. Reading rooms give a free first meal on future runs.
 - Put the sinker at Apron. Sweep Comb, Dimple, Elbow, Elbow, Dimple, Comb. Conceal the fugitive for a private thought with Sight and Heart, or tell the sea for armour with Guard and Rain.
 - From the initial landscape, move Bell’s water to Comb. Advance three ages in all. Take evidence at Bell. Your first decision opens a fossil quarry or gives a piece of Long Ice that shelters one strip each age. You can restore the dead on later excavations either way.
+
+### Give a sun a day off
+
+Get the coat and at least one relief. You can visit all four ports and prepare everyone before you choose. Each of the following flights starts at Whin’s table, with single jets.
+
+- **Laundry** — SE, SE, NW. Sew the first pattern like a snake, east across the top, west across the middle and east along the bottom.
+- **Tap’s cradle** — W, NW, E. Install the prism. From the initial settled landscape, send one water from Bell to Apron and advance. It should rain straight back. Send it from Bell to Dimple and advance. The Ice get two water and the Loam grow fast enough at Bell to meet the Nets. Return to Tap. As relief she lets you leap two strips with noon.
+- **Noon works** — E, NW, coast, NW. Turn copper west twice, bone east once, glass east once. Start the shift for extra fuel. With the works as relief, adjust the shutters here to design your own sunlight. Reset and send to restore normal light.
+- **Wake** — SE, SW, NW, coast. To escort Hess from there, go NE and coast twice. Whistle NW, jet W and coast. With Hess as relief you can fetch one lost population from its ruins every age.
+
+For both collars in a single trip, bring the Nets. From the wake, go NE. Whistle E, jet SE. Whistle NE, jet NW and coast twice. Whistle NW and cast the net. Whistle W, jet W, NE, SW.
+
+Choose a relief at Whin’s table. Take Tebb to any two of the Pale Reach, Kettle Country, Blue Stair, Lantern Sea or moon’s back kitchen. Visit the tower for tea. The rota gives daily bread and oil, while retirement opens travel between the tower and Blue Stair.
+
+### All five lodgers
+
+From the unchanged world after three ages, settle Senn, Pip and the two Adas at Bell. Settle the shepherd and the other house at Apron. Hold the sky three ages. Turn noon east three ages in succession. Hold for two more. Move rock from Apron to Bell, then Bell to Comb, then Comb to Dimple, advancing one age each time.
+
+Senn’s tile fixes the temperature of one strip until removed or moved. Pip lets you reverse the wind. Both controls are under the mountains. The shepherd brings three gems, Ada a pendulum and the house its other doorknob.
