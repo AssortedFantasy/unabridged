@@ -29,3 +29,21 @@ Work in from either end of the street. Each district can go to the Vale or the w
 To avoid a battle and keep the pilots together after the perfect flights, take these in order. Put the forge and lancers on the west wing. Lower the nursery and market to the Vale. From the east put the hospice on the east wing, lower the loom and put the prison on the east wing.
 
 Taking the command charter at the Last Court for Bay and reporting back protects the nursery. Sharing your knife at friendship 3 or more protects the nursery and prevents pitched battle. Pava’s voice counters the dowager.
+
+### The white road
+
+When the loom and lancers stay together without a knife pact, settle their battle before the three households. Retire both commanders for two backing each or agree to five duels. A stronger champion beats a weaker one. Medicine spares a loser. After defeat the losing line sends its next champion to the rear.
+
+To prevent every casualty for free, send the first weaver back, fight, send the first lancer back, fight, reverse the weavers and fight three times. A drawn contest cancels both the arrests and the gag order.
+
+### The three households
+
+The hospice lends a surgeon and the market lends a passenger crossing. Claim them before resolving the households. Each can be used once.
+
+- In the nursery, buy the guards a feast for six coin or get past them with the surgeon, a free crossing or experience of escaping [The Hundredweight](gaol.md). Trust 2 each and friendship 3 let the heirs become apprentices.
+- In the prison, unpick the thread if necessary. Teach the heart its own rhythm with the long call, a surgeon, the local hospice, the served years of the Hundredweight or Bennet’s brake.
+- At the forge, the ring, Bay’s completed errand, a free crossing or a served term in the Hundredweight all let Sol stay with Bay.
+
+Visit the two pilots in their districts again. Each can choose their own trade. Trust 3 lets you suggest another. Two backing can force a coronation at the cost of trust and friendship. A fugitive Bay cannot rule. The first coronation awards the Spurs of office.
+
+If they live apart you can buy a last visit at the ledge for one rope or the free crossing. To found the flying school, free the children and finish with friendship 3 and trust 2 each. After the oath each pilot offers work in their own district once a day. Royals pay six coin. A keeper heals you. A pathfinder supplies coin and ink, a captain teaches Blade and a smith makes two iron from one ore.
