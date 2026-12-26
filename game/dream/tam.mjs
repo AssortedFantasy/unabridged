@@ -79,12 +79,12 @@ export function stairText(f){
 }
 export function stairs(c,add,wake) {
   const f=c.f,n=top(f),last=f.nights.length===1
-  add('step',last?'Step into daylight with Tam':'Take Tam up to '+names[f.nights.at(-2).id],{group:'Up the stairs',hours:last?7:0,disabled:ready(f)?'':'You need “'+broken[n.id]+'” here.',hint:last?'Bring her into waking life permanently.':'Keep climbing.'},()=>{
+  const step=add('step',last?'Step into daylight with Tam':'Take Tam up to '+names[f.nights.at(-2).id],{group:'Up the stairs',hours:last?7:0,disabled:ready(f)?'':'You need “'+broken[n.id]+'” here.',hint:last?'Bring her into waking life permanently.':'Keep climbing.'},()=>{
     if(!last){
       c.log(arrivals[n.id]);f.nights.pop()
     } else {
       f.town=true;delete f.hand
-      wake(c);c.mark('town','An extra person at breakfast');c.give('dmBook')
+      wake(c,step.hours);c.mark('town','An extra person at breakfast');c.give('dmBook')
       c.log('A sound out of a dozen years of mornings, a spoon struck twice on a cup. There is a new place laid at table with a red cloth tucked in the handle. '+daytime[n.id]+'\n\nTam sleeps on until the sun is quite high. Nobody has the heart to wake her. You find she has left her book of possible lives for you to use at the exchange.')
     }
   })

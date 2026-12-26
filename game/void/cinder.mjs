@@ -169,7 +169,7 @@ export default {
   },
   tests:[
     {name:'the last Tin bed',steps:[start('Cinder'),v('go:voidDig jet0 jet2 jet2 dateShell dateReed dateTin down apron ice soot')],check:c=>c.f.cinder==='ice'&&!c.f.soot&&loss(c.f)==='No Tin finds left'},
-    {name:'a charter for soot',steps:[start('Cinder'),v('soot go:voidGlacier mitt wind go:voidRim fuse go:voidDig dig0 dig1 dig2 cool dig0 dig1 dig2 cool dig2 dig2 dateTin dateReed dateShell dateShell dateReed dateTin tray down up down apron school go:voidDig fork')],check:c=>c.f.cinder==='school'&&c.has('voidFork')},
+    {name:'a charter for soot',steps:[start('Cinder'),v('soot go:voidGlacier mitt wind go:voidRim fuse go:voidDig dig0 dig1 dig2 cool dig0 dig1 dig2 cool dig2 dig2 dateTin dateReed dateShell dateShell dateReed dateTin tray down up down apron school go:voidDig fork wear:voidFork')],check:c=>c.f.cinder==='school'&&c.state.gear.tool==='voidFork'},
     ...['sell','ice'].map(id=>({name:'oven '+id,steps:[start('Cinder'),v('go:voidDig jet2 jet2 dateShell dateReed dateTin down apron '+id+' board tank')],check:c=>c.f.cinder===id&&c.f.tank}))
   ]
 }

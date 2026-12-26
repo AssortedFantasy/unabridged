@@ -70,7 +70,7 @@ export const courses={
     citation:'“There are thirteen locks in the valley. There were fourteen captains’ families on the pension. I was the extra one.”',
     start:'Reconstruct the water account on a slate. The lock keeper had seven watches to supply the lower ward and the mills before the river rose. Water in the head pond above six measures spills into the houses.',
     degree:'The pilot signs with a flat thumbprint dyed blue. His daughter takes the holding tank out the back and tips the whole river on the cabbages.',
-    deed:['fen:run','fen:compact','deep:river','reef:city','reef:seal','tide:cross','sail:captain','library:reportbowl'],
+    deed:['fen:run','fen:compact','deep:river','reef:city','reef:seal','tide:packet','sail:pilot','library:reportbowl'],
     objects:['fenBoat','fenPearl','reefLamp','deepShell','deepPearl'],
     title:'Licensed gauger of the Orr',
     before:'a pilot’s service',evidence:[
@@ -79,7 +79,7 @@ export const courses={
       ['under','Follow the old bore','Cam marked the foot of each support with a knife. From the beach the cuts look level. Your counterweight shows a fall of half a hand in every yard.'],
       ['jade','Visit the sea wall cottages','The water reached the top hinge of every door. In the inland cottage the bolt was shot from outside.']
     ],
-    precedent:'A fen passage, restored Orr, inhabited reef, a pilot’s relic or the West Bank report on the returning wedding bowl.',
+    precedent:'A fen passage, restored Orr, inhabited reef, a pilot’s relic, the hanging stair on the Pear Sea, the Knife Tide packet line or the West Bank report on the returning wedding bowl.',
     travel:['quay','fen','coast','rim','jade','under'],craft:['fish','salt'],tag:'water'
   },
   assay:{

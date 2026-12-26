@@ -111,7 +111,7 @@ export default {
         }
         weave(c,add)
       }
-      add('wake','Wake at the exchange',{hours:7,group:'Leave the dream',hint:'Recover 10 health. Keep promises, discoveries and one missing thing. Reset local puzzles and all layers.'},()=>wake(c))
+      const waking=add('wake','Wake at the exchange',{hours:7,group:'Leave the dream',hint:'Recover 10 health. Keep promises, discoveries and one missing thing. Reset local puzzles and all layers.'},()=>wake(c,waking.hours))
     } else if(Object.keys(f.post).length)contact(c,add)
   },
   journal(c) {

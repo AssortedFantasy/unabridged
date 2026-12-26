@@ -25,7 +25,7 @@ const morning={
   lease:'Ropes of children go by under the window. Noon is leading them back to the house, showing them how to give each other a boost over the high step.',
   rail:'You are just in time to see the old walls come down. Noon has sorted the bricks into two piles, one for the railway and one to put up again in a different order in Twelve Towers.'
 }
-export function wake(c) {
+export function wake(c,hours) {
   const {f}=c
   if(f.hand){
     delete f.hand
@@ -35,7 +35,7 @@ export function wake(c) {
   f.dawn=(f.dawn||0)+1
   for(const [id,result] of Object.entries(f.promises)){
     f.days[id]=result
-    f.post[result]=c.hour+19
+    f.post[result]=c.hour+hours+12
     c.log(morning[result]+' Expect post twelve hours after you wake.')
     c.xp({R:'heart',G:'wild',T:'lore',D:'craft'}[id],3)
     c.mark(result,prize[id])

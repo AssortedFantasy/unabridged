@@ -63,6 +63,7 @@ Land measure with the sidereal tables gives **Axial distance**. You can check de
 - A quill from [the School of Cases](words.md) counts toward the sidereal practical. Land measure opens distant impressions. Three kinds of reagent can refill a worn quill.
 - All six disciplines add techniques at [Little Sunday](loop.md). A traffic order there uses a paper of safe conduct. The station punch counts toward two disciplines.
 - In [the Ninth Borough](logic.md), licences and samples can substitute for the skill requirements on runner fittings. A pocket dial qualifies as a foundry record.
+- Walking the hanging stair on [The Pear Sea](sail.md) or opening the public packet line on [The Knife Tide](tide.md) replaces one field source for Hydraulics.
 - Collect or translate a field report for the [West Bank Library](library.md) to replace one source, even after publishing the letter. Long Acre counts for land measure, the play for Diplomatic, the Hare Penny for household physic, the wedding bowl for hydraulics, the copper roll for the mineral art and the Blue Stair for the sidereal tables.
 - The field book recognises other work, including [surveying](atlas.md), [care in the Yearwood](kin.md) and [press work](press.md).
 

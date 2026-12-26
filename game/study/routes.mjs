@@ -19,6 +19,8 @@ const set=s('go:stForge wear:knife seals cut gearknife bindsurvey grantspeed cho
 
 const gear=s('go:court go:free go:spire go:brass go:lgYard logic:join logic:trycradle logic:edit logic:top logic:testgive logic:dogive logic:close logic:run logic:leave logic:gear')
 export default [
+  {name:'A pilot and one gauge',steps:[s('go:green go:market go:quay go:coast sail:board sail:W sail:W sail:tapN sail:tapE sail:tapW sail:tow go:quay go:free go:court go:stHall join go:court go:free go:quay book notetide go:free go:court go:stHall'),water],
+    check:c=>c.done('sail:pilot')&&c.done('study:tide')&&Object.keys(c.f.records).length===1},
   {name:'A second witness to the parting',steps:[join,s('go:court go:still go:libHall library:casebowl library:readbowl0 library:cite2 library:readbowl1 library:cite1 library:readbowl4 library:cite0 library:printrelease go:still library:fieldbowl go:under book notetide go:still go:court go:stHall'),water],
     check:c=>c.done('study:tide')&&c.done('library:reportbowl')&&c.state.flags.library.pins.bowl[2]===0},
   {name:'Set a remote draft aside',steps:[survey,land,s('go:court go:ruin go:wdSchool words:enter wear:wdQuill go:ruin words:pin go:wdSchool words:start words:root2 words:nounbell words:nounruin remove:wdQuill words:ring wear:wdQuill words:pour')],check:c=>c.state.flags.words.bank.ruin[2]===6},

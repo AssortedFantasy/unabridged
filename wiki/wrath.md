@@ -35,6 +35,12 @@ Drive again under a black sky for tougher opponents with no new bloodlines. The 
 
 ## Connections
 
+Carry express freight on every line of [The Pear Sea](sail.md) to call the Salt from the Velvet Border.
+
+Rescue all twenty-four people on the second shift of the [Short Rope search](sail.md) or chart the seven landings to bring **The first light of the fleet** on the last climb.
+
+Answer the writ for the sheep king on Harebell Common at [The Long Kennel](hunt.md) to bring **The country with teeth** on the last climb.
+
 Your [past and calling](path.md) matter separately. Your past when you first look through the candle shapes what you see, the order of the voices and a great stroke. Your calling when you climb the king gives another stroke. A maker of small hours can hold the king still and double the next attack. A keeper of open doors can shelter the city. Retreat and climb again to bring a different calling.
 
 Earlier adventures can open shortcuts and call allies. For example, [the drowned choir](deep.md) can supply the Hammer, [the Salt Wives](pilgrim.md) the Salt and [the Kite’s broods](shrine.md) the Breath. On the last climb you can bring a single host drawn from past deeds. Try the [Hundredweight](gaol.md), [Hartwood’s neighbors](pack.md) or [the House of Weight](monk.md).

@@ -50,8 +50,8 @@ export const voices={
     quest:'My first weapon is the ringing of the iron. It will let me rush the middle of the storm.'
   },
   sea:{
-    at:'coast',title:'The Salt',marks:['sail:inquest','fen:afloat','wheel:circuit','tide:tomorrow','pilgrim:salt'],
-    hint:'The sea inquest, the floating house, the lost day or the Salt Wives bring the spray here.',
+    at:'coast',title:'The Salt',marks:['sail:inquest','fen:afloat','sail:circuit','tide:tomorrow','pilgrim:salt'],
+    hint:'The sea inquest, the seven express lines, the floating house, the lost day or the Salt Wives bring the spray here.',
     act:'Turn a fishing light on the breakers',
     sign:'I have stood at sea in the spray of another day. With the sleeves of this very coat I have hauled it up over my head.',
     vision:'What a mouth the sea has on it. I have to lean out over the lip and hold my own lamp to its teeth. Wave on wave of curved white knives. In every tooth the woman and the girl, running together now, under an arch of hammered brass. At the top of the arch a man in a yellow shirt bends and bites through a rope. A sheet of red water goes up into heaven.\n\n“I want that man!” I say. A thousand times I see him at his work. A thousand times I see him turn toward me with the end of the rope in his mouth.',

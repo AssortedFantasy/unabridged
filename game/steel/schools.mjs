@@ -27,7 +27,8 @@ const traditions={
   silkRule:['sword','tool','root'],lpPunch:['hand','tool','veil'],
   huntHorn:['staff','hand','oath'],huntShell:['shield','offhand','coal'],
   colonySting:['knife','hand','root'],colonyCrook:['staff','hand','root'],
-  voidFork:['spear','hand','veil'],voidChoirBell:['hammer','offhand','veil'],
+  // Keep the fork in Void’s tool slot even when Steel enriches it first.
+  voidFork:['spear','tool','veil'],voidChoirBell:['hammer','offhand','veil'],
   shMolar:['knife','offhand','well'],shConch:['shield','offhand','well'],villageStick:['staff','tool','oath'],
   wheelRatchet:['hammer','tool','iron'],wheelPlate:['shield','offhand','iron'],
   oxRule:['staff','tool','iron'],songComb:['hand','offhand','well'],songRope:['chain','back','well'],songTongue:['knife','offhand','oath'],
@@ -36,7 +37,12 @@ const traditions={
   mrLatch:['chain','offhand','root'],mrHome:['chain','back','root'],miDart:['spear','hand','veil'],
   tidePalm:['hand','offhand','storm'],angNeedle:['knife','tool','well'],innGloves:['hand','offhand','iron'],
   pathSickle:['axe','hand','root'],pathCalipers:['knife','tool','iron'],pressDie:['hammer','hand','iron'],
-  vaultPin:['knife','hand','iron'],morningStar:['hammer','hand','storm'],
+  vaultPin:['knife','hand','iron'],
+  crownFang:['knife','hand','coal'],crownDouble:['sword','hand','veil'],
+  frontRod:['hammer','hand','iron'],guildPike:['spear','hand'],
+  guildCross:['bow','hand'],marchSling:['bow','hand'],
+  ctWhisk:['knife','hand','well'],ratkingAxe:['axe','hand'],
+  royalSwitch:['sword','hand','root'],trB4a:['hammer','hand'],
 }
 export const enrich=Object.fromEntries(Object.entries(traditions).map(([k,[kind,slot]])=>[k,{tags:kind==='shield'?'shield':'weapon '+(kind==='hand'?'fist':kind),slot}]))
 const aliases={knife:'knife',sword:'sword',axe:'axe',spear:'spear',pole:'spear',hammer:'hammer',mace:'hammer',bow:'bow',chain:'chain',hook:'chain',fist:'hand',staff:'staff',wand:'staff',blade:'sword'}

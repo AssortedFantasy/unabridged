@@ -78,6 +78,8 @@ Your [past and calling](path.md) matter. Your current calling gives one special 
 
 A grapnel, ferrypole, windmill tool or old tooth may work as a weapon. Try the trophies from [the Six Boards](lists.md), a personal sabre from [Stoke](fire.md), the marshal’s baton from [the king's muster](host.md) or gear from [the deep](below.md). The grip description identifies any special property. Earlier deeds can draw enemies to the very places you changed.
 
+The [guild](guild.md) forked pike uses Spear. Its drum crossbow and the [shepherd’s sling](march.md) use Bow. The [one-pronged fork from Cinder](void.md) uses Spear from your tool slot, leaving your hand free for a second weapon.
+
 ## The yellow cart
 
 After taking a badge, choose **Take a stretcher** at the Road Ward. Pick a call, close road orders and travel to the named place. Use **Look for trouble → Answer the stretcher call**. The call waits until you return, swap it or bring everyone out. Hiding road fights also hides these calls outside the Ward.

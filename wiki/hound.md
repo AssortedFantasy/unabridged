@@ -13,7 +13,7 @@ Choose a passenger first. Each wants a different pattern of lamps. Lay up to fiv
 - Travel collects memories at every stop on the route. It leaves you physically at the final stop. Pay one ink per gap. Lore 4 excuses the first ink. Heart 4 and Speed make the journey faster.
 - Three or more roads without gaps let you tie a private shortcut from your boarding place to the last stop for a rope. Use the crossing instantly in either direction. Untie it in the carriage to get the rope back. You can keep four.
 
-Look for witnesses through [the survey](atlas.md), [the hedge knight’s war](key.md), [the horse roads](road.md), [the waterworks](fen.md) and many other adventures. A first share at [the Long Kennel](hunt.md) introduces a witness on the pass. Escort all three companies over [the dragon pass](wyrm.md) to find one on the Pale Reach. The road’s hint indicates a witness.
+Look for witnesses through [the survey](atlas.md), [the hedge knight’s war](key.md), [the horse roads](road.md), [the waterworks](fen.md) and many other adventures. A first share at [the Long Kennel](hunt.md) introduces a witness on the pass. Earn all eight signatures at [the White Apron](feast.md) to meet a critic on the Red Cantons road. Escort all three companies over [the dragon pass](wyrm.md) to find one on the Pale Reach. The road’s hint indicates a witness.
 
 ## Spoilers
 
