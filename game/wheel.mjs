@@ -10,6 +10,12 @@ import {standard,terrain} from './wheel/drive.mjs'
 import {cups,courses,drivers} from './wheel/courses.mjs'
 import {design,shed,tent,tentScene} from './wheel/dock.mjs'
 import {road,startRoad,camp,campScene,mile,mileScene,household} from './wheel/road.mjs'
+// Net Loft: float+ground marks qualifying runs, school = every tag,
+// milk = Milk Cup, market = all four orders. The running net snapshots
+// both ships. Flying fish sales use bins, never the player inventory.
+import {fishPrizes} from './wheel/flying.mjs'
+import {fishing,fishingView} from './wheel/net.mjs'
+import {loft,loftView} from './wheel/loft.mjs'
 import {tests} from './wheel/tests.mjs'
 
 const basic='punt dart lug lugger fan tent ash basket spur drum pump foot'.split(' ')
@@ -70,6 +76,8 @@ export default {
   id:'wheel',title:'The Crown on Wheels',
   needs:['sail','below'],guide:{at:'rim',text:'Visit the wheel yard at Rimhaven. Build a landship, meet the pit crew and race the old postal road.'},
   places:{
+    wheelNets:{name:'Net Loft',links:['wheelYard'],desc:'A staircase lashed to the running board. Beyond a row of dripping nets, low in the air, an entire school of fish is making the turn at the Corks.'},
+    wheelFlying:{name:'The Flying Fishery',links:[],desc:'Two ships abreast. A curved net of white water rises between them.'},
     wheelFreight:{name:'The West Cutting',links:[],desc:'Deliver in five sectors. A skid, a heat spill or excess cargo speed each breaks a lashing. A breakdown breaks two.'},
     wheelYard:{name:'The Wheel Yard',links:['rim'],desc:'A bell swings from a spar between two oyster sheds. Below it, in rows on the beach, are the least seaworthy vessels in the world.'},
     wheelShed:{name:'Drawing Shed',links:['wheelYard'],desc:'Full-size patterns cover the floorboards. The shipwright’s boys walk on the narrow white spaces in between.'},
@@ -79,12 +87,13 @@ export default {
     wheelMile:{name:'The Long Post',links:[],desc:'The old mail pennant streams away ahead of you.'}
   },
   items:{
-    ...prizes,
+    ...prizes,...fishPrizes,
     wheelPass:{name:'Road list',desc:'Free passage on the post ships between the Wheel Yard and the stops on the twelve roads.',tags:'pass letter',value:18},
     wheelCrown:{name:'Crown on Wheels',desc:'The wheel from a wheelbarrow set with jewels. Still turns freely on the end of a finger.',slot:'head',traits:{speech:2,luck:1},tags:'crown jewel metal',value:55},
     wheelPlate:{name:'Pit crew plate',desc:'Four small wishes under the glaze. One of them asks for more potatoes.',slot:'offhand',traits:{heart:2,warmth:1},tags:'ceramic plate',value:18}
   },
   init:()=>({
+    mate:'don',mesh:'plain',loft:'',net:null,tagged:[],bins:{},delivered:[],floats:[],hauls:0,highWater:0,ridge:false,
     build:standard(),crew:[],owned:basic.slice(),plans:{},boat:0,shop:'',menu:'',tent:'',
     race:null,meet:null,trip:null,finishes:0,starts:0,records:{},seasons:0,wins:0,won:[],back:[],trials:[],cups:[],
     turns:crews(),spoken:[],vets:[],maker:'',stamps:{red:0,mill:0,blue:0},favours:0,crossings:0,golds:0,
@@ -93,6 +102,8 @@ export default {
   scene(c){
     const f=c.f
     switch(c.at){
+      case 'wheelNets':return loftView(c)
+      case 'wheelFlying':return fishingView(c)
       case 'wheelFreight':return dispatchText(c)
       case 'wheelYard':return yardScene(c)
       case 'wheelShed':return design(f)
@@ -104,6 +115,8 @@ export default {
   },
   actions(c,add){
     switch(c.at){
+      case 'wheelNets':return loft(c,add)
+      case 'wheelFlying':return fishing(c,add)
       case 'wheelFreight':return dispatch(c,add)
       case 'wheelYard':return yard(c,add)
       case 'wheelShed':return shed(c,add)
@@ -120,6 +133,7 @@ export default {
       })
   },
   defeat(c,at){
+    if(at==='wheelFlying')c.f.net=null
     if(at==='wheelFreight')c.f.dispatch=null
     if(at==='wheelLine'){
       if(c.f.race?.mode==='cup')c.f.meet=null
@@ -130,6 +144,7 @@ export default {
   journal(c){
     const f=c.f
     const hints=[]
+    if(f.tagged.length&&f.tagged.length<8&&c.at==='wheelNets')hints.push('Flying fish register '+f.tagged.length+'/8.')
     if(c.done('wheel:house')&&!f.door)hints.push('Visit the Pins for supper at the Windward Steps.')
     if(f.door==='asked')hints.push('On the rally, load the Pins’ door at the Jade Estuary and hang it at the Windward Steps. Looking glass changes where it opens.')
     if(f.meet)hints.push(cups[f.meet.id].name+' · '+standings(f,f.meet.table)+'.')
@@ -142,3 +157,4 @@ export default {
   },
   tests
 }
+

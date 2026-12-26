@@ -28,7 +28,19 @@ const glass=['cargo','send','dig','warn','bluff','fruit','break','tools','beam',
 const begin=[practice,play('menuroad begin')]
 const supper=[begin,trek(family,'100001001000'),play('menupost posthigh supper mail menuroad begin')]
 const door=silver=>[supper,trek(['','frame','','','','',silver?'silver':''],'100001001000').slice(0,9),play('hang retire')]
+// Two helm keys, then tag (t), box (b) or a miss (-).
+const boats=['run','press','tack','save','brake','shoot','tow','stop']
+const cast=(ground,s)=>['wheel:cast'+ground,s.split(' ').map(([a,b,h])=>[
+  'wheel:net'+boats[a],'wheel:mate'+boats[b],...(h==='-'?[]:['wheel:'+(h==='t'?'tagFish':'boxFish')])
+])]
+const fishery=[yard,play('@Nets loftfish')]
+const startNet=[fishery,cast('orchard','05t 62t 33t 36t 46t')]
+const returnNet=[startNet,cast('salt','05t 00t 33t 53t 05t 42t'),cast('smoke','51t 00t 32t 67t 50t 40t')]
+const ridgeCatch=[returnNet,cast('mirror','00t 05t 44t 00t 40t 06t')]
 export const tests=[
+  {name:'Flying league',steps:[ridgeCatch,cast('wake','51t 27t 06t 43t 35t 03t'),cast('dairy','00t 05t 00t 40t 34t 62t 34t')],check:c=>c.f.ridge&&c.done('wheel:school')&&c.done('wheel:milk')&&c.has('wheelEnvelope')},
+  {name:'Order book',steps:[fishery,cast('orchard','05b 62b 33t 36t 46t'),cast('salt','05b 00t 33b 53t 05t 42t'),play('netLoft loftice orderschool orderbride netLoft loftline weavebox')],check:c=>c.f.mesh==='box'&&c.has('wheelCreel')},
+  {name:'Recall',steps:[fishery,play('roam netrun recall bait0 cutNet netLoft loftmates hirejo')],check:c=>!c.f.net&&c.f.mate==='jo'},
   ...winterTests,
   {name:'a home wheel',steps:[practice,reed],check:c=>c.done('wheel:reed')},
   {name:'three seasons',steps:[practice,reed,chain,expose,crown],check:c=>c.has('wheelCrown')&&c.f.cups.length===3&&c.done('wheel:wind')},
@@ -54,3 +66,4 @@ export const tests=[
     'go:under','go:mine','go:pass','go:market','go:quay','go:coast','go:rim','go:wheelYard',
     play('@Shed openmake makehorn open opentool sethorn')],check:c=>c.f.build.tool==='horn'}
 ]
+

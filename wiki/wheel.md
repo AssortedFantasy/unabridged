@@ -69,6 +69,26 @@ In the Drawing Shed, build the School horn from a pilot’s bell from [Thimble D
 
 Sign the [Short Rope winter search book](sail.md) to open the tally office run. The silt door, empty lighter and tally office are three parts of one inquiry. A working down engine beneath the Lantern Sea fills the spring on dispatch boats.
 
+## The Flying Fishery
+
+Take the stairs from the **Wheel Yard** to the **Net Loft**. The fishers use your current outfit and driving style. Sign a second skipper and choose a net for free. You can start right away with Don and cotton. Try the orchard nets.
+
+One ship drives the shore road and one turns offshore. Steer both in each sector. The number after a helm order is where that boat will finish, measured from the start. Catch a fish by finishing on either side of its mark. One boat can land exactly on the mark. Read the extra condition beside each species.
+
+- Your order previews how many replies can catch. Pick one, then read your partner’s results. Changing the first order is free.
+- Leave a gap of at least one length. A gap over the net’s span or a breakdown costs one strength. Splice once per run. Lose all strength and you lose the tank and score. Earlier tags remain. Finish below the qualifying score with the net intact and you still keep boxed fish.
+- Move a mark two lengths with bait, once per sector. Your initial supply is one per run. Release an already tagged fish to get one more.
+- Tag a new species to add it to the register. Three species bring an extra starting bait and Bette’s services. Five unlock hair lace, which waives extra species conditions. Or box the catch in a tank. The score is the same.
+- The icehouse keeps stock across runs. Sell, pack for the road or fill orders. Each order pays 5 above market. Two different orders earn Leda’s wicker tank and the garden seine.
+
+Exposing the yellow flag changes the Milk Cup target. Unlocking the wind under the judging table gives you a tailwind on both roads once per run.
+
+### The Loose Axle
+
+Visit [The Loose Axle](wheelhouse.md) from Rimhaven. Managing a solvent shift opens the parlour race early. Rescuing Marra gives early access to the long trawl and her sounding lead can pull the rear boat level once per run. Bringing Cal home adds her to the skippers.
+
+You can also qualify on any ground for the long trawl. Qualify on three different grounds or serve the number office to enter the parlour race. Qualifying there recruits Cal and wins a betting envelope.
+
 ## Spoilers
 
 ### The crew and the shops
@@ -112,3 +132,12 @@ With Finn and Little Jud in the original boat, ordinary style, these orders meet
 - Hospital cart. Release spring, run, take the corner, kitchen road, run twice.
 
 Complete the hospital cart before the winter clock runs out. Hanging a stretcher with Hester beforehand adds a lashing. After the three hearings, the cutting stone becomes available. Its reward is Tyne’s handcart, a mount that adds haul and speed.
+
+### Fishing runs
+
+With your original boat, ordinary driving, no crew, Don and cotton, you can catch every fish on these two grounds. Each pair gives your order first.
+
+- Orchard nets. Run and release, ride and cross, wind both, wind and ride, brake and ride.
+- Narrow Water. Run both, run and release, brake both, run both, brake and run, run and ride.
+
+Three different tags open Narrow Water. The last fish there is the house sturgeon. Approach with a gap of three to five lengths.
