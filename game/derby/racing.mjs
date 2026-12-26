@@ -62,7 +62,7 @@ function finish(c){
   }
   if(!rank){
     f.wins[k]++
-    const purse=f.wins[k]===1?8:3
+    const purse=(f.wins[k]===1?8:3)+(c.done('derby:grandstand')?2:0)
     c.give('coin',purse);c.xp('wild',f.wins[k]===1?2:1)
     line+=winner.name+' earns '+purse+' coin.'
     c.mark('first','Won a bell race over Twelve Towers')
@@ -75,6 +75,7 @@ function finish(c){
       }
     }
   }else if(f.starts===1)c.xp('wild')
+  if(f.breadAt===f.starts){c.give('bread');f.breadAt+=2;line+=' Madge bakes a loaf.'}
   f.last=line
   c.log(line+'\n\n'+(rank?loss[(f.starts-1)%4]:victory[k%4]))
   if(f.starts===1)c.log('Moss, the timekeeper, puts a band of tarnished silver on the table. “We had one more finisher than we had starters. Come to the loft when you can.”')
@@ -140,5 +141,6 @@ export function racing(c,add){
   }
   add('help',f.help?'Fold the rules':'Read the rules',{group:'Score',hours:0},()=>{f.help=!f.help})
 }
+
 
 

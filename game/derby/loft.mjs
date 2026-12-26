@@ -21,7 +21,7 @@ export function loftScene(f){
   const b=bird(f), chick=next(f)
   return [b.name+' · '+card(b)+'. '+b.desc+(b.generation?' Generation '+b.generation+', '+b.wins+' wins. '+b.line+' winning ancestors.':''),
     'Calls always read iron / copper / silver / gold.',
-    f.pair<0?'Choose your racer here. Cross a home bird with a visitor to make a new song. Each nest costs one bread.':
+    f.pair<0?'Choose your racer here. Cross a home bird with a visitor to make a new song. One bread per nest.'+(f.oven==='school kitchen'?' School uses oats first, then eggs.':'')+'':
       'Visitor '+lofts[f.pair].name+' · '+card(lofts[f.pair])+'. '+lofts[f.pair].desc+
       '\nKeep two calls from '+b.name+'. The other two moves come in the visitor’s order. The bird that teaches the chick passes on its gift.',
     chick?'Fledgling '+chick.name+' · '+card(chick)+'. '+(f.coop.length===3?'Give a grown bird to the school to make room.':''):''].filter(Boolean).join('\n\n')
@@ -37,7 +37,7 @@ export function loft(c,add){
     })
     lofts.forEach((a,i)=>{
       if(b.name===a.name)return
-      add('pair'+i,'Pair with '+a.name,{hours:0,group:i<3?'Home pairs':'Guest pairs',disabled:crossed(f)[i]?'':gates[i],hint:card(a)},()=>{
+      add('pair'+i,'Pair with '+a.name,{hours:0,group:i<3?'Home pairs':'Guest pairs',disabled:crossed(f)[i]||c.done('derby:inside')?'':gates[i],hint:card(a)},()=>{
         f.pair=i;f.keep=-1;f.pupil=false;c.log(a.desc)
       })
     })
@@ -61,7 +61,8 @@ export function loft(c,add){
     const options=f.coop.length<3?[f.coop.length]:[0,1,2]
     for(const slot of options){
       const old=f.coop[slot]
-      add('rear'+slot,'Raise '+chick.name+(old?' in place of '+old.name:''),{group:'Nest',hours:6,cost:{bread:1},
+      const school=f.oven==='school kitchen', feed=school&&c.state.bag.ranchOats?'ranchOats':school&&c.state.bag.ranchEgg?'ranchEgg':'bread'
+      add('rear'+slot,'Raise '+chick.name+(old?' in place of '+old.name:''),{group:'Nest',hours:school?1:6,cost:{[feed]:1},
         hint:(old?old.name+' goes to the school permanently. ':'')+'Basket the young bird.'},()=>{
         f.coop[slot]=chick;f.hatched++;f.pick=slot+3;f.pair=-1;f.keep=-1
         c.log((old?'A girl with pockets full of biscuit takes '+old.name+' down the fire escape. ':'')+'The heat off the ovens makes for a swift hatching. '+chick.name+' has a green neck already by the time the bread cools.')
@@ -73,4 +74,5 @@ export function loft(c,add){
     f.pair=-1;f.keep=-1;c.log('The visitor peels away over the sea of roofs.')
   })
 }
+
 

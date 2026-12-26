@@ -27,6 +27,16 @@ Stake one or three coin. Select a leader, then back it to win or pick a second p
 
 Watch two races to try bookmaking for free. Start with 14 counters. In four races take at least ten slips and end with 18 or more counters. Check the projected balance range as you take and return slips. A winner and a forecast can both cost you money on the same finish. A negative balance ends the trial. Win eight coin and a licence granting free figures in the kettle.
 
+## The spare ring
+
+Finish any open race and ask Moss at the loft about the spare ring. The same birds can deliver letters in a five-storey house. Here you can repeat a bell as many times as you like.
+
+1. All rises and dives happen first. The floors run from cellar through hall, shop and kiln to roof.
+2. Each wheeling bird in team order swaps its bag with the first other bird at its height. Empty bags count.
+3. A sprinting bird gets the next signature if it's on the right floor with the right bag.
+
+Try any homebred team. You can take back even the final missed call, or ask for a solution using the school birds. The Six-hand route book from [Post of the Banks](letter.md) adds one call to every relay.
+
 ## Spoilers
 
 With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Day. For the Opera try silver, gold, gold, copper, silver, iron, copper.
@@ -34,4 +44,15 @@ With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Da
 To breed another bird with Thimble's song and gift, pair her with Pepper, keep iron and copper and let Thimble teach. Do the same with her offspring. Win with three successive generations of homebred racers for the Three names ring.
 
 Beat or match the four open records to take home Moss’s racing clock. The Pea Cup pays 15 coin and a Golden pea cup. All Souls pays 25 coin and All Souls silks.
+
+### The Thirteenth Stair
+
+Iron then silver opens the Stair and adds Onion to the guest list. Visit the three households in any order. Each choice is permanent.
+
+- Give the cooks loft shares for a loaf on your next start and every other finish thereafter. With the school kitchen instead, raising a bird takes one hour. The kitchen uses Black oats first, then a Brown egg, then bread.
+- Let Tully join the book for a third betting slip or separate for a buyback at full average value on future cards, rounded down.
+- Bed gates open a two-hour shortcut to [Cross Sticks Stock Farm](ranch.md). The green roof produces two pails of milk a day instead.
+- After the roll, privacy adds three calls to each remaining relay and lets you breed from every visitor. The public stand adds two coin per racing win.
+
+Complete the last two runs for 18 coin and the twenty-fifth chair.
 

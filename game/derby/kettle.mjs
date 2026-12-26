@@ -22,7 +22,7 @@ const ticket=(b,key)=>Array.from(key,x=>b.wing[x].name).join(' then ')
 const road=b=>tracks[b.k].road.slice(b.calls.length)
 const eligible=b=>b.results.filter(s=>s.slice(2).startsWith(b.calls.slice(4)))
 const chances=(b,key)=>eligible(b).filter(s=>s.startsWith(key)).length
-const bid=(b,t)=>t.sold!=null?t.sold:Math.floor(chances(b,t.key)*payout(b,t.key)*3/8)
+const bid=(b,t)=>t.sold!=null?t.sold:Math.floor(chances(b,t.key)*payout(b,t.key)*(b.full?4:3)/8)
 export const kettleInit=()=>({kettle:null,days:0,net:0,forecasts:0,singles:0,winner:'',guide:false,paper:false,stake:1,ticket:'',sample:''})
 export function deal(c){
   let best=null, quality=-1
@@ -93,8 +93,8 @@ function settle(c){
 export function kettle(c,add){
   const f=c.f,b=f.kettle
   if(!b){
-    add('racecard','Open the next race card',{group:'Sunday kettle',hint:'Watch for free or stake 1 or 3 coin on up to two slips. Four of eight calls are in.'},()=>{
-      f.kettle=deal(c);f.guide=!f.days
+    add('racecard','Open the next race card',{group:'Sunday kettle',hint:'Watch for free or stake 1 or 3 coin on up to '+(f.annuity==='in business'?3:2)+' slips. Four of eight calls are in.'},()=>{
+      f.kettle=deal(c);f.kettle.full=f.annuity==='two shops';f.guide=!f.days
       c.log('Kett turns the handle. Four ivory counters drop in a row on the green baize. The pigeons are already halfway home.')
     })
     return
@@ -110,7 +110,7 @@ export function kettle(c,add){
     return
   }
   const already=k=>b.tickets.some(t=>t.key===k)
-  if(b.tickets.length<2){
+  if(b.tickets.length<(f.annuity==='in business'?3:2)){
     if(!f.ticket)singles.forEach(k=>{
       add('back'+k,'Back '+ticket(b,k),{group:'Choose a leader',hours:0,hint:'Single pays '+payout(b,k,f.stake)+' for '+f.stake+' or pick a second bird.'+(hasPaper(c)?' '+fractions(b,k)+' wins.':'')},()=>{
         f.ticket=k
@@ -140,4 +140,5 @@ export function kettle(c,add){
   })
   add('bethelp',f.guide?'Close betting rules':'Read betting rules',{hours:0,group:'Sunday kettle'},()=>{f.guide=!f.guide})
 }
+
 
