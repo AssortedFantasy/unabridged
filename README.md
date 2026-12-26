@@ -36,6 +36,7 @@ Keep the computer awake while playing. Press Ctrl+C to stop the server. Rebuild 
 | Task | First stop |
 | --- | --- |
 | Learn to play or document an adventure | [Player wiki](WIKI.md) · [Writing guide](wiki/WRITING.md) |
+| Playtest the 65 new adventures | [Blind playtest handoff](PLAYTEST.md) · [CLI](CLI.md) |
 | Understand the project | [Creative and engineering values](AGENTS.md) |
 | Start a new adventure with minimal context | [One-page author quick start](QUICK.md) · `node find.mjs --route jade` |
 | Find a location, item, deed or related system | [Search guide](INDEX.md) · `node find.mjs place:fen`, `node find.mjs deep` |
