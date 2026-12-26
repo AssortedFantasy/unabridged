@@ -31,13 +31,13 @@ const maps=[
 ]
 const name=k=>names[k]
 const spots=a=>a.map(name).join(', ')
-const owner=(c,id)=>id==='self'?'You':id==='wolf'?c.state.flags.pack?.name||'Rush':body(c.f,id).name
+const owner=(c,id)=>id==='self'?'You':id==='wolf'?body(c.f,'wolf')?.name||c.state.flags.pack?.name||'Rush':body(c.f,id).name
 const roles={self:'Lamp',hare:'Hare',bird:'Pie',pike:'Pike',wolf:'Wolf'}
 const habits={self:'Hold a lamp here. This square stays safe from keepers.',hare:'Bound two straight.',bird:'Fly diagonally between corners and City.',pike:'Swim from any bottom square to either of the others. Immune to floods.',wolf:'Follow any other body to its present square.'}
 const story=(c,r)=>r.job||maps[r.chapter]
 export const nextHunt=f=>maps[f.night]
-const allies=c=>['self',...adults(c.f),...(c.done('pack:escort')?['wolf']:[])]
-const forecastStart=(c,id,m)=>id==='wolf'?4:c.f.posts&&c.f.rider!==id&&squares.includes(body(c.f,id).at)?squares.indexOf(body(c.f,id).at):m.start
+const allies=c=>['self',...adults(c.f),...(c.done('pack:escort')&&!c.f.skipWolf?['wolf']:[])]
+const forecastStart=(c,id,m)=>id==='wolf'&&!body(c.f,id)?4:c.f.posts&&c.f.rider!==id&&squares.includes(body(c.f,id).at)?squares.indexOf(body(c.f,id).at):m.start
 function create(c,job=null){
   const f=c.f,m=job||maps[f.night]
   const crew=allies(c)
@@ -192,6 +192,7 @@ export function runNight(c,add,endings){
       f.run=create(c);c.log(m.into)
     })
     else endings(c,add,create)
+    if(c.done('pack:escort'))add('kennel',f.skipWolf?'Bring the wolf on the next run':'Rest the wolf for the next runs',{hours:0,hint:'An extra runner can follow allies and drive off keepers, but its catches count. Keep this choice until you change it.'},()=>{f.skipWolf=!f.skipWolf;c.log(f.skipWolf?'The wolf curls up on a clean piece of flannel.':'A nose appears under the bottom button.')})
     add('station',f.posts?'Start together':'Use sleeping posts',{hours:0,hint:'Let sleepers at any lesson post begin on that square. Otherwise use the default start.'},()=>{f.posts=!f.posts;c.log(f.posts?'You pull on the sleepers’ end of the thread.':'Everyone back together.')})
   }
   add('rules','Ask Bette how to run',{hours:0,group:'The shirt'},()=>c.log('“Read across the three rows. Up, down, left, right. Some of you have longer legs. Give an order to anyone you want to move. Everyone else waits. Pull the thread to move together. You can edit until you pull. Then the keepers strike, even if you stood still. Anyone caught goes back to the start and can’t help this beat. You never get hurt.”\n\n“Use a trick instead of moving. You can do it once per run, twice for a full childhood. Keep an eye on what’ll happen before you pull.”'))

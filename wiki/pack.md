@@ -100,3 +100,7 @@ Swap the late hunt into the Throat and vote for Stillwater. Taking the dogs give
 Three seals grant migrant hunts once per old hill in the map per pack season. Spend one head from its district for a hunt even on a hill with no trails. The emigrant can’t be turned back into a settler. You also meet the shadow twin. Give it one animal each from three districts, all different kinds. Now you can switch all three routes to the opposite harbours without changing your districts.
 
 At Kettle Country work the bellows three times. At the Red Cantons you can take an extra vote. At the Blue Stair rest birds one and three, then two and four. Hunt thread can also hold the ladder. Win six seals for a wearable mantle and the option to overrule the families.
+
+### Leave a wolf on this side of the wall
+
+Raise a walking country and rescue the mouse at [the Water Spaniel](familiars.md). Invite the wolf into the lead at the washing line. Wake in it and open the lead at an old landmark outside town or a Survey station. You can hunt once a day without using a hill trail. You can bring the animal aboard alive. Return to your original post after the chase. A new heir can replace the old wolf on the lead, or keep it as a separate body with its earlier gifts.

@@ -1,6 +1,7 @@
 // Water Spaniel off Houndfell. familiarsLead (charm) opts into body skills and the
 // public posts. familiars:signed, :hare, :bird, :pike, :nine track upbringing.
 // :loose releases the Wild Hunt and its voice. :cut and :knot are exclusive.
+// :wolf snapshots a generation from pack:country after :mouse.
 // :dayhare, :daybird, :daypike and :days cover autonomous human outings.
 // Each chapter yields familiarsThread. pack:escort adds Rush to new runs.
 import {gifts,dayTick,dayNote} from './familiars/days.mjs'

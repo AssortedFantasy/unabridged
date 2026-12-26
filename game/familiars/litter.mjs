@@ -101,6 +101,7 @@ export const breath=(c,p)=>Math.min(capacity(p),p.stock+(p.asleep===null?0:Math.
 export const adults=f=>ids.filter(id=>body(f,id)&&grown(body(f,id)))
 export function skills(f,id){
   const p=body(f,id),b=breeds[id]
+  if(id==='wolf')return {...p.abilities}
   const out={...(grown(p)?b.adult:b.base)}
   function merge(k,n){out[k]=(out[k]||0)+n}
   if(p.song)for(const [k,n]of Object.entries(songs[p.song].traits))merge(k,n)

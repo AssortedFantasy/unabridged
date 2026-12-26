@@ -1,3 +1,4 @@
+import {outsideID,abroad} from './pack/day.mjs'
 import {calfTests} from './pack/calf-tests.mjs'
 // Beyond fell: packDen (wolf), packRun (wolf), packFold (human).
 // Items packMeat, packPelt, packBell, packAntler, packBiltong, packBoots,
@@ -7,6 +8,7 @@ import {calfTests} from './pack/calf-tests.mjs'
 // Houndfell time advances only on an explicit wheel turn. No global upkeep.
 // pack:blood marks the first rider killed. pack:empty permanently empties
 // the fold. pack:taste marks the first fixation on a prey species.
+// pack:daylight is a wolf hunt from an open familiars lead, once per day.
 // pack:escort adds a wolf at the Water Spaniel. :country enables live capture,
 // :charter emigrant trails, :twin mirrored harbours, :harbours packMantle.
 import {island,gate} from './pack/calf.mjs'
@@ -175,7 +177,7 @@ function begin(c,id) {
 }
 function result(c,spared){
   const f=c.f, h=f.track, id=h.id, p=prey[id], hill=f.hills[f.i]
-  if(!h.exile)hill.stock=Math.max(0,hill.stock-1)
+  if(!h.exile&&!h.stray)hill.stock=Math.max(0,hill.stock-1)
   f.track=null
   if(help(f)){
     const v=help(f)
@@ -650,6 +652,7 @@ export default {
   guide:{at:'fell',text:'Crawl through the wall to hunt on six moving hills, raise an heir or bring up a country.'},
   places:{
     ...island,
+    [outsideID]:{name:'The grass in the wall',links:[],desc:'In the space between the two faces of the wall there is a strip of ground a mile wide.'},
     packDen:{name:'The rib den',links:[],desc:denSmell},
     packRun:{name:'The moving hills',links:[],desc:c=>hillSmell(c,lands[c.f.i])},
     packFold:{name:'The long sheepfold',links:[],desc:human}
@@ -675,7 +678,8 @@ export default {
     if(b?.shore&&c.at!==b.port)b.shore=false
   },
   scene(c){
-    if(['packDen','packRun','packFold'].includes(c.at))return status(c)
+    if(c.at===outsideID&&!c.f.track)return 'The tracks peter out. You can feel the other side of the wall with the tip of your tail.'
+    if(['packDen','packRun','packFold',outsideID].includes(c.at))return status(c)
     if(c.at==='fell'&&!c.f.hide)return opening(c)
     if(island[c.at]||c.f.calf?.port===c.at)return calfScene(c)
   },
@@ -686,10 +690,11 @@ export default {
     return 'Houndfell · '+f.name+' · '+title(f)+' · '+size(f)+'/6 hills. '+(f.cub?f.cub.name+' needs '+(f.cub.age===2?'a future.':'food and another turn of the wheel.'):!f.end?standing(c)+'. Visit the fold to end the feud.':'Follow the heartbeat at the Nape.')+calfJournal(c)
   },
   defeat(c,where){
-    if(['packRun','packFold'].includes(where)){ c.f.track=null; c.f.page='home'; c.f.who=null }
+    if(['packRun','packFold',outsideID].includes(where)){ c.f.track=null; c.f.page='home'; c.f.who=null }
   },
   actions(c,add) {
     const f=c.f
+    if(c.at===outsideID||c.state.flags.familiars?.rider==='wolf')abroad(c,add,begin,chasing,prey)
     if(c.hp<c.maxHp&&c.has('packBiltong'))add('eat','Chew smoked meat (+7 health)',{group:'Essentials',hours:0,cost:{packBiltong:1}},()=>{
       c.heal(7); c.log('For a second you smell woodsmoke and feel the tickle of a whisker.')
     })

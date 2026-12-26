@@ -1,8 +1,7 @@
 // Three populations vote by direction relative to the district they inhabit.
 // One sleeping reserve per species. Forecast and crossing use the same ration table.
 import {landing} from './harbours.mjs'
-import {animals,quarters,district,rooms,born,hush,landsOf} from './calf.mjs'
-const ways=['here','next','previous']
+import {animals,quarters,district,rooms,born,hush} from './calf.mjs'
 const toName=(c,i)=>c.place(landing(c.f,i).at).name
 const leadership=f=>f.calf.decree?20:2+Number(f.end==='toll')+Number(f.calf.guest==='bird')+Number(f.calf.tales.vine==='platform')
 const occupied=(b,k)=>b.herds.includes(k)

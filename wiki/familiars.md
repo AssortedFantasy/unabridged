@@ -32,7 +32,7 @@ You can leave the animal to it, even with the lead off, or catch it before the d
 
 The pie learns voices from finishing the [king’s survey](atlas.md), settling [Pim’s house](key.md), catching a beast alive in the [Long Kennel](hunt.md), adopting from [Mo’s basket](moth.md) or making glass at [Blue Pottle](brew.md). Try feeding spent earth to the pike.
 
-In [Under the ribs](pack.md), finish the first country drive to bring your wolf into the Hunt. It can follow any other body to its starting square that beat and scare off keepers once. Each adult spell teaches a special drive move. Once the country walks it can take one animal as a guest. A Hunt thread can support the ladder at the Blue Stair.
+In [Under the ribs](pack.md), finish the first country drive to bring your wolf into the Hunt. It can follow any other body to its starting square that beat and scare off keepers once. You can rest the wolf between runs to avoid extra catches. Each adult spell teaches a special drive move. Once the country walks it can take one animal as a guest. A Hunt thread can support the ladder at the Blue Stair.
 
 ## Night runs
 
@@ -53,6 +53,12 @@ Start together. Give the hare Thorns, the pie Sleep and the pike Bells. Learn al
 In the flood, send the pie to Fen, hare to Stair and pike to Sea. Fly to Wood with the passenger as the hare goes to Ibis. Wait one beat, move pie and hare to Court and Stair, then both to City. In the chase, occupy Steps, Ibis and Stair and hold there until beat two.
 
 To unpick the last seam, leave the lamp at City, send the pie to Wood, the hare to Stair and the pike to Sea. Hide the pie, move hare to Ibis and pike to Bay. Use Thorns as the pie flies to Fen. Use Thorns again. Hide the pie again.
+
+### A fifth body
+
+Complete three country drives in [Under the ribs](pack.md) and rescue the mouse from the shirt. At the washing line bring your wolf through the wall. This adds a sleeper with Wild +2 and traits from that wolf’s gifts. When you name an heir or learn more gifts, you can keep the old wolf or invite the new one in its place.
+
+Wake in the wolf to follow the calf to its current harbour for one breath. Spend cached meat to recover five health and both breath. With the lead open you can hunt once a day at any old landmark outside town or any of the ten Survey stations. Try a deer at the Windward Steps or the late marquis in Saint Orra’s Keep. Sign the corresponding hill and choose a kill or a living passenger for your country. You use no hill trail.
 
 ### The ends of the lead
 

@@ -1,3 +1,4 @@
+import {inviteWolf,wolfMagic} from './grey.mjs'
 import {lend,dayScene,recall} from './days.mjs'
 import {loop} from './morning.mjs'
 import {home,posts,ids,body,breeds,songs,count,capacity,breath,adults,skills,grown,memories,traits,teach} from './litter.mjs'
@@ -13,7 +14,7 @@ const voices=[
   ['glass','The woman pouring',{lore:2,sight:3},'The glass carries every note and reproduces it an octave higher.','brew:glass'],
   ['horn','The huntsman',{speed:3,guard:2},'You can hear yourself in the hills, answering.','familiars:loose']
 ]
-export const initial=()=>({signed:false,loan:null,letters:{},night:0,run:null,undo:null,posts:false,pact:'',loop:'',errands:0,bette:false,meck:false,page:'',rider:'self',pack:{self:{at:home,name:'Your own body'}},egg:'',holes:[null,null],voice:'',until:0})
+export const initial=()=>({signed:false,skipWolf:false,loan:null,letters:{},night:0,run:null,undo:null,posts:false,pact:'',loop:'',errands:0,bette:false,meck:false,page:'',rider:'self',pack:{self:{at:home,name:'Your own body'}},egg:'',holes:[null,null],voice:'',until:0})
 const echo=c=>c.f.until>c.hour&&voices.find(v=>v[0]===c.f.voice)
 export function bonuses(c){
   if(!c.f.signed||!c.wears(lead))return
@@ -22,13 +23,13 @@ export function bonuses(c){
   if(v)for(const [k,n]of Object.entries(v[2]))t[k]=(t[k]||0)+n
   return t
 }
-const title=(f,k)=>k==='self'?'Your own body':body(f,k).name+' the '+breeds[k].kind
+const title=(f,k)=>k==='self'?'Your own body':body(f,k).name+' the '+(k==='wolf'?'wolf':breeds[k].kind)
 const missing=(c,k)=>Object.keys(memories[k]).filter(at=>!Object.hasOwn(body(c.f,k).mem,at))
 export function roster(c){
   const f=c.f
   return Object.keys(f.pack).map(k=>{
     const p=body(f,k)
-    return title(f,k)+(k===f.rider?' (awake)':' at '+c.place(p.at).name)+(k==='self'?'':', '+count(p)+'/3 lessons, '+breath(c,p)+'/'+capacity(p)+' breath')
+    return title(f,k)+(k===f.rider?' (awake)':' at '+c.place(p.at).name)+(k==='self'?'':', '+(k==='wolf'?'generation '+(p.generation+1)+', ':count(p)+'/3 lessons, ')+breath(c,p)+'/'+capacity(p)+' breath')
   }).join('. ')+'.'
 }
 function menu(c,add,id,label,page,hint='',group='Bette’s lead'){
@@ -43,6 +44,7 @@ function wake(c,k){
   if(next.at!==c.at)c.move(next.at)
   f.rider=k;f.page='lead'
   c.log(({
+    wolf:'A mile of grass and sheep and the red hearts of birds, all of it inside your nose.',
     self:'For a moment you miss being small. Then you discover just how far your hand can reach.',
     hare:'You open your eyes and see behind you. Grass is a sort of writing.',
     bird:'The far side of a room has a taste. You flip a wing and the taste changes.',
@@ -75,9 +77,10 @@ export function nursery(c,add){
     const b=breeds[k],p=body(f,k)
     add('choose'+k,p?'Change '+p.name+'’s lullaby':'Raise the '+b.kind,{hours:0,group:'Under the washing line',hint:p?songs[p.song].name+' · '+traits(skills(f,k)):traits(b.base)+'. '+b.intro},()=>{f.egg=k;c.log('Bette taps the beat on the boards with her tail. “Every song has a trick to it.”')})
   }
+  inviteWolf(c,add)
   if(Object.keys(f.pack).length>1){
     if(c.wears(lead))menu(c,add,'open','Take up the lead','lead','Step into any sleeper. '+roster(c))
-    add('gather','Call the household to supper',{hours:2,hint:'Bring all sleepers here and fill every breath. Gather every sleeper and pause any outing.'},()=>{
+    add('gather','Call the household to supper',{hours:2,hint:'Gather every sleeper, fill breath and pause any outing.'},()=>{
       recall(c)
       for(const [id,p]of Object.entries(f.pack)){p.at=home;if(id!=='self')p.stock=capacity(p)}
       c.log('There are teeth round every saucer. In the corner your long legs stick out from under a blanket. Bette keeps an eye on the door.')
@@ -88,9 +91,9 @@ export function fieldScene(c){
   const f=c.f,id=f.rider,p=body(f)
   if(f.page==='lead'||f.page==='magic'||f.page==='call'){
     const v=echo(c),m=memories[id]?.[c.at]
-    const next=id==='self'?'':missing(c,id).map(k=>c.place(k).name).join(', ')
+    const next=id==='self'||id==='wolf'?'':missing(c,id).map(k=>c.place(k).name).join(', ')
     return roster(c)+(v?' '+v[1]+' for '+(f.until-c.hour)+'h.':'')+
-      (id==='self'?'\n\nYour body stays here when you change. The bag and your wounds go with you. Sleepers regain one breath every three hours.':
+      (id==='wolf'?'\n\n'+traits(p.abilities)+'. Hunt once a day at old landmarks outside town or at Survey stations.':id==='self'?'\n\nYour body stays here when you change. The bag and your wounds go with you. Sleepers regain one breath every three hours.':
         '\n\n'+traits(skills(f,id))+'. '+songs[p.song].name+'. '+(next?'Lessons left at '+next+'.':f.letters[id]?.length===3?'A childhood and a day in your skin.':'All three lessons learnt. You can lend this animal your body.'))+
       (f.page==='lead'&&m&&!Object.hasOwn(p.mem,c.at)?'\n\n'+m.scene:'')+(f.page==='lead'?dayScene(c):'')
   }
@@ -126,7 +129,7 @@ function refill(c,add){
   })
   if(c.state.bag.huntMilk||c.state.bag.mothDust){
     for(const k of ['huntMilk','mothDust'])if(c.state.bag[k])add('give'+k,'Feed the family '+c.item(k).name.toLowerCase(),{group:'Breath',hours:0,cost:{[k]:1},hint:'Refill every body and recover 6 health.'},()=>{
-      for(const k of ids)if(body(f,k))body(f,k).stock=capacity(body(f,k))
+      for(const k of [...ids,'wolf'])if(body(f,k))body(f,k).stock=capacity(body(f,k))
       c.heal(6);c.log('A sigh goes down the line from one chest to the next.')
     })
   }
@@ -174,12 +177,13 @@ export function field(c,add){
     return
   }
   if(id!=='self'){
-    teach(c,add);jumps(c,add)
+    if(id==='wolf')wolfMagic(c,add)
+    else {teach(c,add);jumps(c,add)}
     if(grown(p))menu(c,add,'magic',({hare:'Dig or jump to a bolt-hole',bird:'Borrow a voice',pike:'Swallow and transform'})[id],'magic',breeds[id].intro)
     refill(c,add)
   }
   for(const [k,q]of Object.entries(f.pack))if(k!==id){
-    add('wake'+k,'Wake in '+title(f,k)+' at '+c.place(q.at).name,{group:'Change bodies',hours:q.at===c.at||f.pact==='cut'?0:1,hint:'Leave '+title(f,id)+' here.'+(k==='self'&&f.loan?' Pause the outing.':'')+(k==='self'?'':' '+traits(skills(f,k))+'.')},()=>wake(c,k))
+    add('wake'+k,(k==='self'?'Wake in your own body':'Wake in '+title(f,k))+' at '+c.place(q.at).name,{group:'Change bodies',hours:q.at===c.at||f.pact==='cut'?0:1,hint:'Leave '+title(f,id)+' here.'+(k==='self'&&f.loan?' Pause the outing.':'')+(k==='self'?'':' '+traits(skills(f,k))+'.')},()=>wake(c,k))
   }
   if(Object.entries(f.pack).some(([k,q])=>q!==p&&q.at!==c.at&&!(k==='self'&&f.loan)))menu(c,add,'call','Bring a sleeper here','call',f.pact==='cut'?'Choose a body to call instantly.':'Choose a body to call. Two hours.')
   if(c.at!==home)add('wheel','Follow the lead to the Water Spaniel',{hours:2,group:'Bette’s lead',hint:'Travel in the current body. Leave sleepers where they are.'},()=>{
@@ -192,6 +196,6 @@ export function field(c,add){
 export function fieldJournal(c){
   const f=c.f
   return roster(c)+' Wear Bette’s lead to switch at the Water Spaniel, any Survey station, the far crossroads or an old landmark outside town.'+
-    (adults(f).length?' Return to the Water Spaniel for the Hunt.':' Raise a spell from Meck’s nightshirt at the Water Spaniel off Houndfell. Follow two scents from there.')
+    (adults(f).length?f.pact?' Take more rescues inside the shirt at the Water Spaniel.':' Return to the Water Spaniel for the Hunt.':' Raise a spell from Meck’s nightshirt at the Water Spaniel off Houndfell. Follow two scents from there.')
 }
 

@@ -31,3 +31,9 @@ tests.push(
 )
 
 
+const walkingHome=pack('hide listen calve drive0 push steady bolt sluice drive1 steady push easy steady push easy push easy drive2 push steady easy steady push steady easy steady push sailbird vote0 ribs out')
+const daylight=[family,steps('go:fell'),walkingHome,steps('go:familiarsWheel'),letter,steps('outside wolf open wakewolf scent')]
+tests.push(
+  {name:'wolf in daylight',steps:[daylight,pack('dayhunt pad pad cast pad pad bay invite dayback')],check:c=>c.done('pack:daylight')&&c.done('familiars:wolf')&&c.state.flags.pack.calf.sizes.deer===1&&c.at==='high'&&c.trait('sight')>=2},
+  {name:'walk out of a wild chase',steps:[daylight,pack('dayhunt dayback'),steps('open wakeself call fetchwolf close')],check:c=>c.f.pack.wolf.at===c.at&&c.at==='familiarsWheel'&&!c.state.flags.pack.track}
+)
