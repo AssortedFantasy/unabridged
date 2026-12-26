@@ -7,7 +7,7 @@ const forks=f=>f.busy?2:f.welcome?1:0
 const forksLeft=f=>forks(f)-f.board.filter(v=>v>=3).length
 const current=f=>f.tiles[f.pick]
 function options(f){
-  return f.album.filter(id=>id!==current(f))
+  return f.album.filter(id=>!f.tiles.includes(id)).concat(f.tiles.filter(id=>id&&id!==current(f)))
 }
 function other(f,id){
   const j=f.tiles.indexOf(id)
@@ -24,7 +24,8 @@ export function start(){
     country:'',from:shop,album:[...original],bloom:[],year:0,welcome:false,busy:false,
     board:Array(9).fill(0),tiles:['','ice','','oat','pot','','pit','',''],
     pop:[0,1,0,1,1,0,1,0,0],names:Array(9).fill(''),ark:1,
-    council:[],basket:[],shores:[],menu:'map',pick:4,page:0,patterns:[null,null]
+    council:[],seats:[],basket:[],shores:[],menu:'map',pick:4,page:0,patterns:[null,null],
+    heard:false,tale:false,crew:'',voyage:null,saved:[]
   }
 }
 export function tab(add,f,id,label,to,opts={},extra=()=>{}){
@@ -35,7 +36,7 @@ export function tab(add,f,id,label,to,opts={},extra=()=>{}){
 export function eligible(c){return Object.hasOwn(lands,c.at)&&!original.includes(c.at)}
 export function enter(c){
   c.f.from=c.at
-  c.f.menu='map'
+  c.f.menu=c.f.voyage?'keel':'map'
   c.move(sea)
   c.log('You press a thumb to the glass. A flock of geese takes fright at the moon-sized whorls. When you lift your thumb you are standing ankle deep in their marsh.')
 }
@@ -99,7 +100,7 @@ function roadActions(c,add){
   })
   for(const id of f.council)if(!original.includes(id)&&id!==f.from){
     const late=!f.shores.includes(id)
-    add('land'+id,'Cross to '+c.place(id).name,{group:'Town roads',disabled:late&&!c.state.bag.atPass&&!c.state.bag.miBell?'Grow under blue, carry a surveyor’s chain or Friday’s bell.':''},()=>{
+    add('land'+id,'Cross to '+c.place(id).name,{group:'Town roads',disabled:late&&!c.has('mirrorlandKeel')&&!c.state.bag.atPass&&!c.state.bag.miBell?'Grow under blue or bring a chain, Friday’s bell or the cutter whistle.':''},()=>{
       c.move(id)
       c.log(late?'The little chain of silver lights catches your weight. You step onto dry land.':'A lock opens at the top of the sky. You climb through and find the old familiar ground, damp underfoot.')
     })
@@ -176,14 +177,15 @@ export function boardActions(c,add,sky){
     if(f.year)tab(add,f,'roads','Town roads and gifts'+(f.basket.length?' · crop ready':''),'roads')
     if(f.welcome)tab(add,f,'plans','Keep or recall a map','plans')
     tab(add,f,'book','Read the pilot’s notes','book')
-  }else{
+  }else if(!f.voyage){
     tab(add,f,'back','See all nine panes','map')
     if(f.menu==='pane')paneActions(c,add,sky)
     if(f.menu==='plates')plateActions(c,add,sky)
     if(f.menu==='roads')roadActions(c,add)
     if(f.menu==='plans')plans(c,add)
   }
-  add('out','Return to '+c.place(f.from).name,{group:'Through the glass',hours:0},()=>{
+  add('out','Return to '+(f.from===shop?'the burnisher’s shed':c.place(f.from).name),{group:'Through the glass',hours:0,
+    hint:f.voyage?'Pause the dive. Enter the glass to resume.':''},()=>{
     c.move(f.from)
     c.log('You tap the other side of the glass. Your feet find the ground you left.')
   })

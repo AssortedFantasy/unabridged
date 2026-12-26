@@ -1,5 +1,6 @@
 import {cells,light,route,hues,symbols,down} from './optics.mjs'
 import {lands,fertile,needs} from './lands.mjs'
+import {faces} from './money.mjs'
 export const labels=ix=>ix.map(i=>cells[i]).join(', ')
 export const total=a=>a.reduce((s,n)=>s+n,0)
 export function forecast(f,r=light(f.board)){
@@ -52,9 +53,11 @@ export function preview(sky){
 export function year(c,sky){
   const f=c.f,{r,pop,towns,grown,ark,drift}=sky
   f.year++
+  f.whirlYear=!!r.whirl.length
   f.pop=pop
   f.ark=ark
   f.council=towns.map(i=>f.tiles[i])
+  f.seats=towns
   f.basket=[...new Set(f.council.map(id=>lands[id].crop))]
   f.shores=towns.filter(i=>r.tones[i]&2).map(i=>f.tiles[i])
   const fresh=grown.map(i=>f.tiles[i]).filter(id=>!f.bloom.includes(id))
@@ -86,5 +89,6 @@ export function powers(c){
   if(!c.wears('mirrorlandLens'))return
   const out={}
   for(const id of c.f.council)out[lands[id].aspect]=1
+  faces(c,out)
   return out
 }

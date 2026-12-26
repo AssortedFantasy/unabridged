@@ -1,8 +1,21 @@
 const r=s=>s.split(' ').map(k=>k.startsWith('@')?'go:'+k.slice(1):k.startsWith('!')?k.slice(1):'mirrorland:'+k)
 const open=r('@green @market @pass @ruin @glass @mirrorlandShop found')
 const league=[open,r('year year')]
+const knot=r('pick0 turn1 back pick1 turn4 back pick3 turn2 back pick4 turn1 back year')
+const rescue=[
+  r('@green @market !buy:wood @pass @ruin @glass @mirrorlandShop found year year'),
+  r('pick3 turn1 back pick0 turn1 back pick7 turn1 back council launchlinnet row5 row2 nall trim trim3 angle0 row1 row0 stove stoke row3 row6 band row3 row4 dock'),
+  r('launchot row7 row8 hold hold die row5 row4 dock')
+]
 const wear='wear:mirrorlandLens'
 export const tests=[
+  {name:'Nine towns under plain glass',steps:[league,wear,r('year year out @glass @red @fell focus @woods @fen focus @woods @fell @sky @clock @veil focus @clock @sky @high @pass focus @mine focus focus'),
+    r('pick0 plates fitfell land back pick2 plates fitfen land back pick8 plates fitveil land back pick5 plates fitpass land back pick7 plates fitmine land back year year')],
+    check:c=>c.f.council.length===9&&c.has('mirrorlandCoat')},
+  {name:'Catch a year',steps:[league,knot],check:c=>c.has('mirrorlandRing')},
+  {name:'Barging home with the mint',steps:rescue,check:c=>c.has('mirrorlandKeel')&&c.done('mirrorland:rescue')},
+  {name:'A shadow of a ring',steps:[rescue,r('depose hearing back'),knot.slice(3),r('council rulecrew !wear:mirrorlandRing stampcharm !remove:mirrorlandRing'),wear],
+    check:c=>c.trait('focus')===2&&c.trait('luck')===1&&c.done('mirrorland:crew')},
   {name:'The mice get a crown',steps:[league,wear,r('roads giftbread back plans save0 pick4 turn1 back plans recall0')],
     check:c=>c.done('mirrorland:league')&&c.trait('craft')===1&&c.count('bread')===3&&c.f.board[4]===0},
   {name:'Ferry and swap',steps:[open,r('pick0 plates fitpot land back pick4 lift back year')],

@@ -4,6 +4,8 @@
 // The surveyor's chain and Friday's bell let travellers cross a dry town road.
 import {shop,sea,start,outside,shopScene,boardScene,boardActions} from './mirrorland/board.mjs'
 import {forecast,powers} from './mirrorland/year.mjs'
+import {keelActions,keelScene} from './mirrorland/keel.mjs'
+import {moneyActions,moneyScene,office} from './mirrorland/money.mjs'
 import {tests} from './mirrorland/replays.mjs'
 
 export default {
@@ -16,16 +18,19 @@ export default {
   items:{
     mirrorlandLens:{name:'Settler’s handglass',tags:'glass silver tool',slot:'offhand',desc:'Wear this to catch new landscapes on the old survey roads, enter the nine panes and borrow one gift from each thriving town. The burnisher can replace it.'},
     mirrorlandRing:{name:'January in a ring',slot:'charm',tags:'silver ring',traits:{focus:2,luck:1},desc:'Turn it over. The scratch you made at New Year’s has just begun to show.'},
+    mirrorlandKeel:{name:'Cutter whistle',tags:'brass tool',desc:'In your pack this wakes the ferrymen of every town, even in unlit water.'},
     mirrorlandCoat:{name:'Coat of nine towns',slot:'body',tags:'cloth garment',traits:{guard:2,vigor:8,heart:1},desc:'At least one town has made itself at home in the breast pocket.'}
   },
-  init:start, bonuses:powers,tests,
+  init:()=>({...start(),...office()}), bonuses:powers,tests,
   actions(c,add){
     if(c.at!==sea)return outside(c,add)
     boardActions(c,add,forecast(c.f))
+    keelActions(c,add)
+    moneyActions(c,add)
   },
   scene(c){
     if(c.at===shop)return shopScene(c)
-    if(c.at===sea)return boardScene(c,forecast(c.f))
+    if(c.at===sea)return keelScene(c)||moneyScene(c)||boardScene(c,forecast(c.f))
   },
   journal(c){
     const f=c.f

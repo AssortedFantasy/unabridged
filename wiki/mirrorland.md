@@ -12,6 +12,12 @@ From Saint Orra’s Keep, go to the Glass Marches and enter **The burnisher’s 
 - The ark takes up to nine families who can’t find a berth. Once it fills, everyone else stays put. You can move a family onto the ark and put them ashore elsewhere, even on empty sea.
 - Five families ashore give you one fork and two slots for saving arrangements. Three towns at once give you another fork. Recalling a map changes only the mirrors and landscapes.
 
+### Linnet’s cutter
+
+Once you’ve earned a fork, sit in council. You can sail from B2 with a copy of the current mirrors and the last year’s town shields. The dive costs an hour. On the underside, only movement, pickups, repairs, holding position and turns after your free ones use local beats. Leaving through the glass pauses the dive. Pulling out or sinking costs the current load, with no damage to your world.
+
+Row one square or ride downstream as far as you like, changing beams at crossings. The hammer hits **after** your order. Read the landing hint before moving. Each town can absorb one blow. Dock back at B2 before time runs out, including on the last beat. You can make several trips.
+
 ## Connections
 
 Three families in a fertile pane make a town. Under **Town roads and gifts** take one crop before the next year. The Settler’s handglass gives you one point in each distinct town gift while equipped. These gifts and the roads reflect the last year you played.
@@ -19,3 +25,24 @@ Three families in a fertile pane make a town. Under **Town roads and gifts** tak
 Equip the handglass and visit places on [the old survey roads](atlas.md) and around [Brackenford](core.md), including the Glass Marches, Hartwood, Candle Fen and Copper Delve. Catch a landscape there and use the glass again to step inside. You can always step straight back out at the same place.
 
 For a shortcut, grow a town under blue light on a landscape you caught. You can cross to the original location from inside your mirror. The surveyor’s chain or [Friday’s bell](mirror.md) lets you use a town road even without blue light. You can always get back in from the burnisher’s shed.
+
+## Spoilers
+
+### Light
+
+- For a whirlpool, put rising mirrors on A1 and B2, a falling fork on B1 and a falling mirror on A2. Let a year pass to receive January in a ring.
+- For the Coat of nine towns, leave all the mirrors plain. Keep the four starter lands. Fill A1, C1, C2, B3 and C3 with Houndfell, Candle Fen, High Drovers’ Road, Copper Delve and the Velvet Border respectively. Ferry in families from the ark and let the towns grow.
+
+### The press
+
+To win the cutter whistle, dock with three prizes in one trip. It opens all town roads. Do this **before** making separate rescues.
+
+One route starts after two plain years. Set rising mirrors at A2, A1 and B3. Bring one wood. Dive with Linnet, row to C2 and C1, signal Nall, turn A2 plain for free, row to B1 and A1, lift the nursery and feed the stove. Row to A2 then A3. Pull up the band and row straight back through A2 to B2. Dock.
+
+For the die, take Ot from B2 to B3 and C3. Hold twice and catch the die, then return through C2. Avoid holding still when you have the band aboard.
+
+After all four rescues, depose Nall. The permanent ruling lets you copy equipped gear onto a penny each. Put the original in your pack and equip the handglass to gain its positive traits. The copy doesn’t satisfy checks for wearing that item.
+
+- Nall copies two pieces, at most one point per trait on each.
+- Ida copies one piece, at most three points per trait.
+- The families copy two pieces at two points per trait. Hear their petition and end a year with a whirlpool before deciding. Their copies work while you have at least one town.
