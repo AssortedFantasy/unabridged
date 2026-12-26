@@ -56,7 +56,7 @@ Use **Survey each link** on a draft. It estimates the risk to this load, includi
 
 ## Bea Parr’s Six Wagons
 
-Take on a mechanical fair at any carrier office for free. Append up to six scenes in left to right order. Groups enter one after another from the tail of the arrow. Each takes the first scene matching the next letter on its list, flips that scene to the other side and walks on. Even partial matches flip. The preview shows the positions used and the row each group leaves behind. Each performance begins with your opening row.
+Take on a mechanical fair at any carrier office for free. Append up to six scenes in left to right order. Groups enter one after another from the tail of the arrow. Each takes the first scene matching the next letter on its list, flips that scene to the other side and walks on. Even partial matches flip. The preview shows the positions used and the row each group leaves behind. Each performance begins with your opening row. Use **Set the whole row** to change several letters together. You can read a past row from the local poster or ask Bea for a single hint with the standard settings.
 
 Open the lane for three hours. A partial show or repeat pays up to three company coin. Completing every request the first time pays six plus one per group, wins a poster and permanently adds a coin to occupied post arrivals at this stop. **The faces in the wagons** follows the people who posed for Bea.
 

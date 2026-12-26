@@ -27,6 +27,7 @@ const through=[vans,'fleet:home',first,p('home fair fairTour tourLeg0_market tou
 const vanTransfer=[vans,'fleet:home',lowBudget,postStop,newCar(1,0).slice(1),p('dest togreen save home fleet car0 dest tomarket save exit @quay desk fair fairTour tourLeg0_market tourLeg1_green fairBook home fleet car0 send1 dayRun home fleet car1 send1 dayRun')]
 const light=[reunion,p('fairLamp lampK showA lampW showD lampM showB project lampK showW lampW showM project lampK showD lampW showB lampM showA project lampClear fairBack home'),first,p('send2 dayRun')]
 export const tests=[
+ {name:'the local poster',steps:[start,p('fair fairJoin fairPrompt'),{id:'fleet:fairWrite',answer:'a b d, m k w'},p('fairShow fairReset fairRecall'),{id:'fleet:fairWrite',answer:'bad!'}],check:c=>c.f.fair.row==='ABDMKW'&&c.done('fleet:carousel')},
  {name:'the following house',steps:light,check:c=>c.done('fleet:lantern')&&c.f.logs.some(t=>t.includes('walking house'))},
  {name:'move the bill at market',steps:vanTransfer,check:c=>c.done('fleet:transfer')&&c.has('fleetPass',3)&&c.f.fair.at==='green'},
  {name:'keep the fair after cancelling',steps:[through.slice(0,-1),p('home fair fairTour tourLeg0_market tourLeg0_quay fairBook fairCancel')],check:c=>!c.f.through.live&&c.f.fair.at==='quay'},

@@ -41,13 +41,13 @@ function picture(f){
     if(d?.stone?.x===x&&d.stone.y===y)return 'o'
     if(d&&(g==='o'||(g==='+'&&d.open)||(g==='P'&&d.visited)||(g==='?'&&d.extra)))return '.'
     return g
-  }).join(' ')).join('  /  ')
+  }).join(' ')).map((row,i)=>(i+1)+' · '+row).join('\n')
   return rows
 }
 export function diveNote(f){
   const d=f.dive
   if(!d)return ''
-  return flights[f.level].name+' · '+d.air+' beats left · '+point(d.x,d.y)+' · '+(d.visited?'reach X':'call at P then X')+(d.extra?' · side room found':'')+(d.hush?' · next beat muted':'')+'\n'+picture(f)+'\nA north · B east · C south · D west. Rows run west to east from the top down. @ boat · # wall.'
+  return flights[f.level].name+' · '+d.air+' beats left · '+point(d.x,d.y)+' · '+(d.visited?'reach X':'call at P then X')+(d.extra?' · side room found':'')+(d.hush?' · next beat muted':'')+'\n'+picture(f)+(d.chart?'\nSoundings · '+d.chart.split('').join(' ')+' (lowercase means mute).':'')+'\nA north · B east · C south · D west. Rows run west to east from the top down. @ boat · # wall.'
 }
 export function deepScene(f){
   if(f.level>=flights.length)return 'Mun has brought the company’s witness to the towpath. The man with the blue coat is sixteen. His father died last spring. “All I got was the coat,” he says. Mun checks the cuffs. His arms stop four inches short.\n\n'+council(f)
@@ -85,6 +85,7 @@ export function echo(c,i,preview=false){
   const f=c.f
   if(!f.dive)return ''
   const {d,win,note}=pulse(f,i)
+  if(d.chart)d.chart=d.chart[0]===(f.dive.hush?'abcd':'ABCD')[i]?d.chart.slice(1):''
   if(preview)return note
   f.dive=d
   c.log('Heron · '+note+'.')
@@ -102,6 +103,39 @@ export function echo(c,i,preview=false){
   }else if(!d.air){
     f.dive=null
     c.log('The bellows sink flat. Sedge hauls the heron home by his ankle. All the surface trades stand. Launch again under the boards.')
+  }
+}
+// Only run at the player's request. Each crossing is one beat. The first
+// visit to any complete board state has the most air left. No pumps or
+// cargo simulation is needed since pumping does not advance the dive.
+function sounding(f,extra){
+  const queue=[[f.dive,f.port,'']],seen=new Set()
+  for(let n=0;n<queue.length;n++){
+    const [at,p,path]=queue[n]
+    const key=[p,at.x,at.y,at.stone?.x,at.stone?.y,+at.open,+at.visited,+at.extra].join('/')
+    if(seen.has(key))continue
+    seen.add(key)
+    for(const i of [p,(p+3)%4])for(const hush of [false,true]){
+      const {d,win}=pulse({level:f.level,dive:{...at,hush}},i)
+      const next=path+(hush?'abcd':'ABCD')[i]
+      if(win){if(!extra||d.extra)return next}
+      else if(d.air)queue.push([d,i===p?(p+1)%4:i,next])
+    }
+  }
+  return ''
+}
+function chart(c,add){
+  const f=c.f
+  for(const full of [false,true]){
+    if(full&&(!f.level||f.dive.extra))continue
+    add(full?'allNotes':'notesHome',full?'Plot via the side room':'Plot the quickest route',{hours:0,hint:'Reveal a complete sequence from here. Includes muted crossings.'},()=>{
+      const path=sounding(f,full)
+      f.dive.chart=path
+      if(path){
+        f.dive.hush=path[0]===path[0].toLowerCase()
+        f.page='helm';c.log('Sedge taps out a course on the boards. First crossing '+(f.dive.hush?'muted':'clear')+'. Set the felt yourself for later beats. Pump whenever needed.')
+      }else c.log('No such course within the remaining air. '+(full?'Try the short way or relaunch.':'Haul in the heron and try a fresh dive.'))
+    })
   }
 }
 export function mute(c,add){
@@ -143,6 +177,7 @@ export function deep(c,add){
     }
     return
   }
+  if(f.dive)chart(c,add)
   if(!f.dive){
     const bonus=(f.pacts.includes(2)?4:0)+Math.min(3,Math.max(c.trait('sail'),Math.floor(c.rank('lore')/2)))
     add('launch','Launch · '+(flights[f.level].air+bonus)+' beats',{hint:'Gain up to three extra beats from sailing gear or one per two Lore. Begin from any wharf.'},()=>{

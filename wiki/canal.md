@@ -42,7 +42,7 @@ After a circuit, pump at Rook and take Het and Crick. Load rye, mill at A, pass 
 
 ### The brass heron
 
-Visit all four locks and look under the boards. Each surface crossing sends the heron one square north (A), east (B), south (C) or west (D). Start from any surface wharf. Spend one beat to cross with the sound muted if you need to change wharves without moving the heron. Visit P before returning to X. A side room only counts on a successful trip. Launches cost nothing. Gear with sailing or two ranks of Lore buys extra beats.
+Visit all four locks and look under the boards. Each surface crossing sends the heron one square north (A), east (B), south (C) or west (D). Start from any surface wharf. Spend one beat to cross with the sound muted if you need to change wharves without moving the heron. Visit P before returning to X. A side room only counts on a successful trip. Under **Inspect the dive**, Sedge can plot either route for you. She sets the felt on the first crossing. Mute later lowercase letters yourself. A detour clears the directions. Launches cost nothing. Gear with sailing or two ranks of Lore buys extra beats.
 
 The following route starts at Rook after one circuit and includes every side room. Pump when needed. Lowercase letters mean mute that crossing.
 

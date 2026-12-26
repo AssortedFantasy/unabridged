@@ -45,6 +45,7 @@ export function tourNote(c){
 export function tourScene(c){
   const r=c.f.fair,t=c.f.through
   const top='Moving pictures · opening row '+asText(r.row)+(r.pin>=0?' · brake '+(r.pin+1):'')+(r.reverse?' · doors swapped':'')
+  if(!t.live&&c.f.site!==r.at)return 'The vans are at '+centre(c,r.at)+'. Visit their carrier office to book a new show.'
   return [top,'A apple ↔ W wolf · B boxers ↔ K kiss · D drums ↔ M moon',...reports(c),t.live?tourNote(c):
      'Choose 2–5 connecting legs already saved in Vehicles. Ordinary services still need authorisation. The little scenes play between stops. Each audience inherits the previous row. Earn 2 company coin per complete request plus 3 per leg for a perfect run. A change of vehicle adds 4 more at the end of a perfect run.',
      t.live?'Already departed without the show? Give that leg another run. If a service changes, you can cancel between legs.':
@@ -53,6 +54,7 @@ export function tourScene(c){
 export function tourActions(c,add){
   const f=c.f,r=f.fair,t=c.f.through
   add('fairBack','Back to the vans',{hours:0},()=>{f.page='fair'})
+  if(!t.live&&f.site!==r.at)return
   if(t.live){
     add('fairCancel','Release the remaining bookings',{hours:0,disabled:r.hook>=0?'Wait for the show to arrive.':'',hint:'Lose the final bonus. Leave the vans at the last stop.'},()=>{
       c.f.through=itinerary();c.log('Bea runs down the blind at the luggage hatch.')

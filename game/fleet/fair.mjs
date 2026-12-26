@@ -31,6 +31,10 @@ const roads=[
   ['DWD -WMB MKA -MA','Tailors / drovers / lenders / debtors','The tailors sell scraps the colour of the painted sky. By morning they have traded hands three times.'],
   ['AMW -DBK DKA -WMW','Sailors / hawkers / sailors’ wives / cooks','The little boxer gets a red shirt from a man in a very similar red shirt.']
 ]
+// Bea keeps a standard plan. Give one hint at a time, without a search
+// through six-to-the-six alternative bills on each rehearsal.
+const prompt={quay:'ABDMKW',market:'KMDWBA',free:'WDMKAB',woods:'DWDAKW',fen:'AADKMB',ruin:'WMKADM',coast:'ADKBAW',spire:'KWBMWD',pass:'MADWBM',high:'BWDAKW',under:'AKMBDW',court:'ADKBAW',still:'DBMWWD'}
+const standard=r=>r.night?'KDWMAB':prompt[r.at]||['ABDMKW','BWDAKW','KWBMWD','DBMWWD','AKMBDW'][zone.findIndex(z=>z.ids.includes(r.at))]
 const finale=['KMB -AWD BMW -KD KDA','Bea / Els / Kip / Till / Edna','Bea stands outside, taking tickets from five people who can all open the cash box themselves.']
 const kids={
   free:['Els','K','The kiss was a bet with the stable boy. “He was very sweet. I would rather not be doing it on the high road for the rest of my life.”','I want to pick my own partner. Give me the tools.','A second girl takes the stable boy’s place. They have a little table to themselves on a station platform. A train goes past. Nothing else moves.'],
@@ -125,6 +129,23 @@ export function fairActions(c,add){
     const sign=signs[i]
     add('fairAdd'+sign,sign+' · '+faces[i],{group:'Append a scene',hours:0,hint:'Turns into '+opposite[i]+'.'},()=>{r.row+=sign;c.log(asText(r.row))})
   }
+  add('fairWrite','Set the whole row',{hours:0,group:'Set the row',input:{label:'Up to six letters · A W B K D M',initial:r.row,limit:18},hint:'Keep the brake on its numbered position if possible.'},value=>{
+    const letters=(value||'').toUpperCase().replace(/[ ,.-]/g,'')
+    if(!/^[AWBKDM]{1,6}$/.test(letters)){c.log('Use one to six letters from A W B K D M. The old row stays.');return}
+    r.row=letters;if(r.pin>=r.row.length)r.pin=-1
+    c.log('Bea marks the ground in chalk · '+asText(r.row)+'.')
+  })
+  if(!r.night&&r.posters[r.at]&&r.posters[r.at]!==r.row){
+    add('fairRecall','Read back the local poster',{hours:0,group:'Set the row',hint:'Recover the original row. Keeps current plates and entrances.'},()=>{
+      r.row=r.posters[r.at];if(r.pin>=r.row.length)r.pin=-1
+      c.log('The original opening pictures · '+asText(r.row)+'.')
+    })
+  }
+  add('fairPrompt','Ask Bea for one letter',{hours:0,group:'Set the row',hint:'One working pattern with ordinary pairs, doors and no brake.'},()=>{
+    const row=standard(r),i=[...row].findIndex((ch,n)=>ch!==r.row[n])
+    const extra=r.pin>=0||r.reverse||Object.keys(f.magic.plates).length?' Take off the brake, restore ordinary pairs and use the original entrances.':''
+    c.log((i<0?'“That’s the row I had in mind.”':'Bea touches the ground at wagon '+(i+1)+'. “I’d put '+row[i]+' here.”')+extra)
+  })
   if(r.row){
     add('fairUndo','Remove the last scene',{hours:0,group:'Set the row'},()=>{
       r.row=r.row.slice(0,-1);if(r.pin>=r.row.length)r.pin=-1;c.log('Bea wheels a van out of line.')
