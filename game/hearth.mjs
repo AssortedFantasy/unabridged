@@ -2,6 +2,10 @@
 // f.map uses room letters, f.inn the current residents. Only day moves the hill.
 import {who,keys,start,names,pos,chart,wants,drapes,result,forecast,slip,swap} from './hearth/plan.mjs'
 import {neighbours,neighbourText,meetings,paired} from './hearth/doors.mjs'
+import {hall,hallInit,hallItems,hallLane,hallMove,hallText} from './hearth/hall.mjs'
+import {nance,nanceInit,nanceItems,nanceText} from './hearth/nance.mjs'
+const sections={h:[hallText,hall],n:[nanceText,nance]}
+const pins=f=>f.max+ +(f.finishH==='learn')
 const title='The Crooked End'
 function day(c){
   const f=c.f,r={},lines=[],goods=[],talk=[]
@@ -24,6 +28,7 @@ function day(c){
   }
   const s=slip(f)
   f.map=s.map;f.day++
+  hallMove(c,lines)
   c.heal(5)
   c.log(lines.join(' ')+'\n\nThe sheep lift their heads one by one. A long shudder through '+s.text+' and the house settles into the new hill.')
 }
@@ -38,13 +43,14 @@ function scene(c){
     case 'doors':return neighbourText(f)
     case 'rooms':return house(f)+'\n\n'+(f.pick?'Swap '+names[f.pick]+' with any room, including one with a pin. Pins travel with their room.':
       'Pick two rooms to swap. Only shared walls count. A bed beside its workshop earns goods. Rest plus work builds friendship. A bed beside yours always builds friendship. Pins (•) sit out a shift. Other rooms wrap around.')
-    case 'pin':return chart(f.map,f.pins)+'\n\n'+f.pins.length+'/'+f.max+' pins · next shift '+slip(f).text+'\n'+chart(slip(f).map,f.pins)
+    case 'pin':return chart(f.map,f.pins)+'\n\n'+f.pins.length+'/'+pins(f)+' pins · next shift '+slip(f).text+'\n'+chart(slip(f).map,f.pins)
     case 'people':return 'Anyone can move in free. Names on the floor plan reserve their rooms. Trust grows to 10 through good workdays or nights beside you.\n\n'+chart(f.map,f.pins)
-    case 'visit':return p.name+' · '+p.job+' · trust '+f.trust[k]+'/10\n'+p.shop+' makes '+p.makes+' · sleeps well '+wants[p.need]+'.\n\n'+(f.trim[k]?'Fitted with '+drapes[p.need][0]+'.':('Fit a permanent '+drapes[p.need][0]+' for rest anywhere. Bring wood and cloth, or a furnishing tagged '+drapes[p.need][1]+' from the Draper’s Yard.'))
+    case 'visit':return p.name+' · '+p.job+' · trust '+f.trust[k]+'/10\n'+p.shop+' makes '+p.makes+' · sleeps well '+wants[p.need]+'.\n\n'+(f.trim[k]?'Fitted with '+drapes[p.need][0]+'.':('Fit a permanent '+drapes[p.need][0]+' for rest anywhere. Bring wood and cloth, or a furnishing tagged '+drapes[p.need][1]+' from the Draper’s Yard.'))+(sections[k]?'\n\n'+sections[k][0](c):'')
     default:return house(f)+(f.day?'':'\n\nSpend the day to collect goods and move the hill. Invite the other four under Household. Swap rooms to put beds next to their workshops or let friends meet across a wall.')
   }
 }
 function actions(c,add){
+  if(c.at==='fell')return hallLane(c,add)
   if(c.at!=='hearthEnd')return
   const f=c.f
   if(!f.name){
@@ -62,16 +68,16 @@ function actions(c,add){
     case 'pin':{
       const pin=f.page==='pin'
       if(pin)tab('rooms','Swap rooms')
-      else tab('pin','Anchor rooms',f.pins.length+'/'+f.max+' pins in use.')
+      else tab('pin','Anchor rooms',f.pins.length+'/'+pins(f)+' pins in use.')
       for(const [i,k] of [...f.map].entries()){
         const held=f.pins.includes(k),pick=f.pick,j=f.map.indexOf(pick)
         const label=pin?(held?'Free ':'Pin '):k===pick?'Cancel · ':''
         const map=swap(f.map,i,j)
         add('r'+k.replace('@','you'),label+pos(i)+' '+names[k],{group:['North','Middle','South'][Math.floor(i/5)],hours:pin||!pick||k===pick?0:1,
-          disabled:pin&&!held&&f.pins.length>=f.max?'Pull another pin first':'',
+          disabled:pin&&!held&&f.pins.length>=pins(f)?'Pull another pin first':'',
           hint:!pin&&pick&&pick!==k?forecast(f,map):''},()=>{
           if(pin){f.pins=held?f.pins.replace(k,''):f.pins+k;c.log(label+names[k]+'.')}
-          else if(pick&&pick!==k){f.map=map;f.pick='';c.log(names[pick]+' slides to '+pos(i)+', '+names[k]+' to '+pos(j)+'.')}
+          else if(pick&&pick!==k){f.map=map;f.pick='';if(f.hall===1)f.walk='K';c.log(names[pick]+' slides to '+pos(i)+', '+names[k]+' to '+pos(j)+'.')}
           else{f.pick=pick?'':k;c.log(f.pick?'Which room should trade places with '+names[k]+'?':'You roll up the plan.')}
         })
       }
@@ -88,6 +94,7 @@ function actions(c,add){
       return
     case 'visit':{
       const k=f.person,p=who[k],[fit,tag]=drapes[p.need]
+      if(sections[k])sections[k][1](c,add)
       tab('people','Visit someone else')
       if(!f.trim[k]){
         const build=(item,cost)=>add('fit'+item,'Fit '+fit+(item?' with '+c.item(item).name:''),{cost,hours:item?1:3,hint:item?'Recoverable. First furnishing for this person adds one trust.':'Rest anywhere. Uses up the materials.'},()=>{
@@ -109,11 +116,12 @@ function actions(c,add){
       tab('doors','Neighbours · '+paired(f)+'/15'+(Object.values(f.pairs).includes('open')?' · new':''),'Give two people adjoining bedrooms for a day to unlock their story.')
   }
 }
-const entry=['go:green','go:woods','go:fell','go:hearthEnd','hearth:name']
+import {tests} from './hearth/tests.mjs'
 export default {
   id:'hearth',title,guide:{at:'fell',text:'Keep house on a moving hill. Put two beds against the same wall and listen.'},
   places:{hearthEnd:{name:title,links:['fell'],desc:'Fifteen rooms in three straight rows. Across the pasture a woman is pushing at the end of her cottage with a long pole.'}},
-  init:()=>({name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
+  items:{...hallItems,...nanceItems},
+  init:()=>({...hallInit(),...nanceInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
   scene,actions,journal(c){const f=c.f;if(f.name)return f.name+' on Houndfell · '+f.inn.length+' in residence. '+paired(f)+' shared walls. Next shift '+slip(f).text+'.'},
-  tests:[{name:'neighbours',steps:[entry,...'rooms rh rK home day doors pairhn trade'.split(' ').map(id=>'hearth:'+id)],check:c=>c.f.pairs.hn==='trade'&&c.has('ink')}]
+  tests
 }

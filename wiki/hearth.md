@@ -23,6 +23,22 @@ Give two residents adjoining bedrooms for a day. Under **Neighbours**, choose wh
 
 Visit someone through Household to fit a bedside improvement. This lets them sleep well anywhere. Use one wood and one cloth or bring a furnishing from [The Draper’s Yard](cloth.md). The first furnishing per person adds one trust. You can take it back. Hall takes bedding, Nance a sun awning, Tob a story hanging, Midge curtains, Cherry a rug or runner and Fair table linen.
 
+Completing [The King’s Survey](atlas.md) or having Wild 3 shortens Hall’s trip to Houndfell.
+
 ## Spoilers
 
 Give all six a day of both rest and work to earn two more pins.
+
+### Hall
+
+At trust 1, visit Hall. Trace a route from the Kitchen through the Wash and a workshop to Hall’s room. Use at least five rooms and avoid all other bedrooms, including yours. Swaps restart the song. On the original plan, trade Nance with the Press and your room with the Shed. Walk Kitchen, Press, Wash, Shed, Still, Hall.
+
+Find the stone at Houndfell, then return at trust 3. Both choices let you save three floor plans and recall them through Hall. Walking earns Hall’s way slate and one-hour recalls. Lessons earn a Blind mason’s rule and a permanent extra pin. Recall takes three hours with lessons unless you have Craft 5.
+
+### Nance
+
+At trust 1 ask about the portrait. Put your bedrooms together to plan a play. Choose four different scenes by passing a prop from one scene to the next. Each audience needs certain minimum amounts of laughter, tears and anger. Bring in one other resident at trust 2 to boost one of these.
+
+Open in the kitchen with Invitation, Substitute, The widow and Grave robbers. At trust 3 buy back the block for a Two-sided half mask and 4 more coins per new venue, or start a company for Nance’s prompt copy and casting at any trust. A hit earns 6–11 coins before bonuses, repeat shows earn 2.
+
+Try Invitation, Substitute, The sisters and Last wishes at the assize tent and Widows’ walk. Add Midge or Tob for the empty house. For the pit use The levy, Evening edition, Invitation and Substitute. For the royal box use Substitute, The sisters, Last wishes and The levy. Win over all six for two gems.
