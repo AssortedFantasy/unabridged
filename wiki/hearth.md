@@ -60,3 +60,15 @@ Whistle at the wall on Houndfell and return to Tob at trust 4. Keeping Mrs Hat g
 At trust 1, start crossing pears. Each graft keeps the first buds of the root and the remaining buds of the top. Neither parent is consumed. Let Cherry work one day or spend one herb to ripen fruit. Pick for a Knuckle pear, two if the Glass has an outside wall. You can keep eight new varieties. Forget a tree before picking if you need space.
 
 For Wort, cross Knucklebone with Silk purse after bud 2. Cross the result with Knucklebone after 3, then with Silk purse after 4, then Knucklebone after 5. Take house calls to trade a pear for full healing and two herbs at home. Teaching instead gives an Orchard hook and free forcing. Meet all four orders for a Red spur.
+
+### Midge
+
+At trust 1 read the writ. Compare the groups at each stop with the number involved. Exactly two dogs fit all the clues. Tob’s scent or Sight 2 shows the remaining pairs. You can make a judgment after two clues. Earn 8 coins less one per clue, with no penalty for mistakes except time.
+
+Call Landlord and Feather. Rehousing the puppies gives a Tin nose for Sight 2, making them deputies saves two hours per further case and gives a Bailiff’s collar. The other cases in order involve Tansy and Miss Kettle, Major and Ship, Miss Kettle and Feather, Landlord and Major.
+
+### Fair
+
+At trust 1 take the invitation. Turn aside against a rush, drive against a grip or duck and go low against a plant. You can’t use the same move twice running. At +3 grip, throw when they aren’t ducking. Reach +4 ground for an immediate win. You can also run out seven exchanges and win on ground plus grip. A loss costs no health or coin.
+
+Win twice for a Champion’s apron and choose extra prize money or an extra hold at the start of each bout. With the extra hold, go low, take the sleeve and throw to win the Open belt from the Ear after beating the other five.

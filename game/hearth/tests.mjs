@@ -3,6 +3,8 @@ const route=s=>s.split(' ').map(id=>id.startsWith('@')?'go:'+id.slice(1):'hearth
 const run=(name,s,check)=>({name,steps:[entry,route(s)],check})
 const grow=(...a)=>a.map(([root,top,n])=>'stock'+root+' scion'+top+' cut'+n+' force pick').join(' ')
 export const tests=[
+  run('the open belt','people seef home day people seef bill fight0 wheel hook low toss fight1 push low hook toss lesson fight2 low toss fight3 push hook wheel fight4 push wheel fight5 low hook toss',c=>c.done('hearth:ear')&&c.has('hearthBelt')),
+  run('dog court','people seem home rooms rm rM home day people seem writ sniff0 sniff1 bowl1 bowl2 judge sniff2 sniff3 sniff4 sniff5 bowl0 bowl4 judge kennel '+['13','25','34','02'].map(s=>'sniff1 sniff3 bowl'+s[0]+' bowl'+s[1]+' judge').join(' '),c=>c.has('hearthNose')&&c.done('hearth:court')),
   run('surgeon’s orchard','people seec home rooms pin rc rC home day day day day people seec buds '+grow([0,1,2],[3,0,3],[4,1,4],[5,0,5])+' teach '+grow([0,1,5],[1,7,2],[0,6,3],[2,9,2])+' forget1 '+grow([1,3,1],[10,6,4]),c=>c.done('hearth:orchard')&&c.has('hearthHook')&&c.has('hearthSpur')),
   run('horse through the wall','people seet home rooms ryou rH pin rt ryou home day day day day people seet whistle '+['bso','lor','rol','sra','aos'].map(s=>[...s].map(k=>'drop'+k).join(' ')+' breathe').join(' ')+' ride hat @hearthEnd send dropa drops dropr daboil',c=>c.has('hearthHair')&&c.trait('sight')&&c.trait('speed')&&c.f.until===c.hour+48),
   run('funeral tour','people seem home day day day people seen portrait title act0 act1 act5 act3 show troupe act0 act1 act7 act4 show tour2 show tour5 rolem show cut cut cut cut tour3 act2 act6 act0 act1 show cut cut cut cut tour4 act1 act7 act4 act2 show',c=>c.done('hearth:tour')&&c.has('hearthPlay')),

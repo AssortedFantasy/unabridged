@@ -6,7 +6,9 @@ import {hall,hallInit,hallItems,hallLane,hallMove,hallText} from './hearth/hall.
 import {nance,nanceInit,nanceItems,nanceText} from './hearth/nance.mjs'
 import {tob,tobInit,tobItems,tobText,tobLane,tobBonus} from './hearth/tob.mjs'
 import {cherry,cherryInit,cherryItems,cherryGrow,cherryText} from './hearth/cherry.mjs'
-const sections={h:[hallText,hall],n:[nanceText,nance],t:[tobText,tob],c:[cherryText,cherry]}
+import {midge,midgeInit,midgeItems,midgeText} from './hearth/midge.mjs'
+import {fair,fairInit,fairItems,fairText} from './hearth/fair.mjs'
+const sections={h:[hallText,hall],n:[nanceText,nance],t:[tobText,tob],c:[cherryText,cherry],m:[midgeText,midge],f:[fairText,fair]}
 const pins=f=>f.max+ +(f.finishH==='learn')
 const title='The Crooked End'
 function day(c){
@@ -126,8 +128,8 @@ import {tests} from './hearth/tests.mjs'
 export default {
   id:'hearth',title,guide:{at:'fell',text:'Keep house on a moving hill. Put two beds against the same wall and listen.'},
   places:{hearthEnd:{name:title,links:['fell'],desc:'Fifteen rooms in three straight rows. Across the pasture a woman is pushing at the end of her cottage with a long pole.'}},
-  items:{...hallItems,...nanceItems,...tobItems,...cherryItems},bonuses:tobBonus,
-  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
+  items:{...hallItems,...nanceItems,...tobItems,...cherryItems,...midgeItems,...fairItems},bonuses:tobBonus,
+  init:()=>({...hallInit(),...nanceInit(),...tobInit(),...cherryInit(),...midgeInit(),...fairInit(),name:'',day:0,map:start,inn:'hn',pins:'',max:2,trim:{},first:'',trust:{h:0,n:0,t:0,m:0,c:0,f:0},pairs:{},used:[],pair:'',pick:'',page:'',person:''}),
   scene,actions,journal(c){const f=c.f;if(f.name)return f.name+' on Houndfell · '+f.inn.length+' in residence. '+paired(f)+' shared walls. Next shift '+slip(f).text+'.'},
   tests
 }
