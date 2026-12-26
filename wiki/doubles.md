@@ -24,9 +24,19 @@ Sunday school takes six beats. Score 18 to keep the Cutwater boots and enter thr
 
 Meet your partner’s request in one run, even a loss, then talk off the ice. Finishing their visit grants an extra starting call and a permanent technique. The technique follows that skater in the relay.
 
+**Teach a line** lets any partner follow a reflection of your last performance. A short line doubles back to fill a longer course. Change it as often as you like. The relay always uses the skaters’ own lines.
+
+## The sawing pit
+
+After Sunday school try the ladder down. Pick your lane, then your partner’s for each beat. Each of you moves at most two lanes, or one carrying a load. Exchange loads after meeting or passing. Take a load with a free hand. A door takes every load that lands on its lane. Undo as often as you like. Going upstairs pauses the attempt.
+
+Keep within four lanes of your partner. The rope stretches to five with a rope in your pack or after Tal’s visit when skating with her. Haul 2 or skating with Sedge after her visit gives you one automatic tow for a two-lane move while loaded. A mirror shields both of you from fire. Otherwise each landing in fire costs one ice. For extra ice try warmth 2 or Jory after his visit. Equipment counts when you enter a street.
+
+Upstairs you can teach any completed street’s partner line to the club. Downstairs you can copy a beat from your last performance whenever both blades can follow it.
+
 ## Connections
 
-The boots give two speed when worn. Try them at the [Whistling Works](glacier.md). A rope, the Tod braid from [Mount Tod](crag.md) or haul 2 helps on the Windward Steps.
+The boots give two speed when worn. Try them at the [Whistling Works](glacier.md). A rope, the Tod braid from [Mount Tod](crag.md) or haul 2 helps on the Windward Steps. The braid also extends the rope in the pit. A fire watch from the [Adventurers’ Guild](guild.md) grants the same extra ice as warmth 2.
 
 ## Spoilers
 
@@ -49,3 +59,14 @@ The cups pay seven coin each. The relay pays eighteen and a Boat link. Another w
 - Sedge wants a lift. At the Windward Steps alternate treble and bass, beginning and ending with treble.
 - Jory wants two mirrors. Try 2454565L in the Looking Glass. Turn shutters 3 and 5 in Kettle Country.
 - Tal wants a pass. Try 532121 in Sunday school. Ask two questions over tea at the Pale Reach.
+
+### Under the millpond
+
+Each pair of digits gives your lane and your partner’s in that order. A star means exchange loads before moving. These paths need no equipment.
+
+| Street | Cuts | Reward |
+|---|---|---|
+| Kitchen window | 24 26 35 14 24 32 | Double coat with two warmth for [polar travel](winter.md) |
+| Brewery yard | 33 45 54 53 62 73 | Three loaves and a daily loaf |
+| Bell stairs | 23 33 *52 31 13 22 *14 22 | Bell fork with two haul |
+| Last watch | 26 26 35 44 45 54 44 44 | Charcoal oar with two sail |

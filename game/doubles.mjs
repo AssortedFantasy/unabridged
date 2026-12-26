@@ -1,35 +1,51 @@
 // frost → doublesClub. doubles:school grants doublesBoots (speed 2).
 // :flags, :bank, :echo are the local cups. :crown wins doublesChain.
 // :sedge, :tal, :jory unlock permanent pair techniques (f.path).
+// doublesPit: :window gives doublesCoat, :vat bread, :bell doublesPole,
+// :door frees Fia’s shadow and gives doublesOar. See game/lists/ for Fia.
 import {clubActions,clubText} from './doubles/club.mjs'
 import {invitations,visitsAt,visitText,lead} from './doubles/partners.mjs'
+import {pitActions,pitText,pitLead} from './doubles/pit.mjs'
 import {tests} from './doubles/tests.mjs'
 
 export default {
   id:'doubles',title:'Cutwater Ice Club',
   guide:{at:'frost',text:'At Cutwater Ice Club, take a partner down a frozen millrace and skate for the Chain of Falls.'},
   places:{
-    doublesClub:{name:'Cutwater Ice Club',links:['frost'],desc:'Behind the old sawmill a long strip of black ice runs between two stands. A large lady sits on the lid of the boot bin, sewing bells to a pair of trousers.'}
+    doublesClub:{name:'Cutwater Ice Club',links:['frost'],desc:'Behind the old sawmill a long strip of black ice runs between two stands. A large lady sits on the lid of the boot bin, sewing bells to a pair of trousers.'},
+    doublesPit:{name:'The sawing pit',links:[],desc:'You are standing below the millpond. A long glass knife runs over the ice above your head. In the high window of the pit you can see the Fox and Firkin burning.'}
   },
   items:{
     doublesBoots:{name:'Cutwater boots',slot:'feet',traits:{speed:2},tags:'leather metal',desc:'Two sizes and three buckles. With the blades folded up they are excellent for a long stride.'},
-    doublesChain:{name:'Boat link',slot:'charm',traits:{heart:1,focus:2},tags:'gold metal',desc:'One fourth of the Chain of Falls. A little boat with four souls aboard.'}
+    doublesChain:{name:'Boat link',slot:'charm',traits:{heart:1,focus:2},tags:'gold metal',desc:'One fourth of the Chain of Falls. A little boat with four souls aboard.'},
+    doublesCoat:{name:'Double coat',slot:'body',traits:{warmth:2,fire:1},tags:'cloth wool',desc:'Two boiled-wool coats sewn back to back. The little pockets are still full of flour.'},
+    doublesPole:{name:'Bell fork',slot:'tool',traits:{haul:2},tags:'wood tool',desc:'A pole for staving off half a ton of brass.'},
+    doublesOar:{name:'Charcoal oar',slot:'offhand',traits:{sail:2},tags:'wood',desc:'Barely as long as a hand, with a shadow that reaches easily to the water. Signed by a girl at Cutwater.'}
   },
-  init:()=>({key:'',run:null,last:null,path:{},visits:{},invited:{},won:{},best:{},result:''}),
+  init:()=>({key:'',run:null,last:null,path:{},visits:{},invited:{},won:{},best:{},result:'',nights:{},cuts:{},sheet:null,taught:''}),
   scene(c){
     if(c.at==='doublesClub')return clubText(c)
+    if(c.at==='doublesPit')return pitText(c)
     if(c.at==='high'||c.at==='red'||c.at==='frost')return visitText(c)
   },
   actions(c,add){
     if(c.at==='doublesClub'){
       clubActions(c,add)
-      if(!c.f.run)invitations(c,add)
+      if(!c.f.run&&!c.f.book){
+        invitations(c,add)
+        if(c.f.won.school)add('pit','Climb into the sawing pit',{hours:0,group:'Off the ice',hint:'Cut a path through the fire below the millpond.'},()=>{
+          c.move('doublesPit')
+          c.log(c.done('guild:reda')?'The fire watch lend you a little more ice.':c.done('guild:redb')?'The ink that burns has picked out every window on the ice.':'Down twenty rungs of a ladder with a long glass knife between your teeth.')
+        })
+      }
+    }else if(c.at==='doublesPit'){
+      pitActions(c,add)
     }else if(c.at==='high'||c.at==='red'||c.at==='frost')visitsAt(c,add)
   },
   journal(c){
     const f=c.f
     if(!f.key)return
-    return [f.run?'Run paused at Cutwater on leaving.':!f.won.school?'Sunday school at Cutwater, off the Pale Reach.':!f.won.crown?'Win two cups at Cutwater, then enter the Chain of Falls.':'',lead(f)].filter(Boolean).join(' ')||undefined
+    return [f.run?'Run paused at Cutwater on leaving.':!f.won.school?'Sunday school at Cutwater, off the Pale Reach.':!f.won.crown?'Win two cups at Cutwater, then enter the Chain of Falls.':'',lead(f),pitLead(f)].filter(Boolean).join(' ')||undefined
   },
   tests
 }

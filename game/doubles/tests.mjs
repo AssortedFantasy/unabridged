@@ -4,6 +4,12 @@ export const line=s=>[...s].map(x=>'doubles:'+(x==='L'?'lift':'lane'+x))
 export const begin=[road,d('sedge school'),line('54L434')]
 export const cups=[begin,d('flags'),line('54L43233'),d('echo'),line('5434323L')]
 export const regular=[begin,d('asksedge'),'go:frost','go:high',d('treble bass treble bass treble flight')]
+export const pairs=s=>s.split(' ').flatMap(pair=>[
+  ...pair.startsWith('*')?['doubles:swap']:[],
+  'doubles:mine'+pair.at(-2),'doubles:p'+pair.at(-1)
+])
+export const firstStreet=[begin,d('pit streetwindow'),pairs('24 26 35 14 24 32')]
+export const night=[firstStreet,d('streetvat'),pairs('33 45 54 53 62 73'),d('streetbell'),pairs('23 33 *52 31 13 22 *14 22'),d('streetdoor'),pairs('26 26 35 44 45 54 44 44')]
 export const tests=[
   {name:'Climb the falls',steps:[cups,d('crown'),line('5434553121')],check:c=>c.done('doubles:crown')&&c.has('doublesChain')},
   {name:'A call can be retracted',steps:[road,d('tal school left undo right rules rules stop sedge school'),line('54L434')],check:c=>c.has('doublesBoots')},
@@ -11,4 +17,6 @@ export const tests=[
   {name:'The family photograph',steps:[begin,d('jory echo'),line('2454565L'),d('askjory'),'go:frost','go:red',d('pane3 pane5 glass')],check:c=>c.f.path.jory==='glass'},
   {name:'A cut of silver',steps:[begin,d('tal bank'),line('532121133'),d('asktal'),'go:frost',d('test guild knife')],check:c=>c.done('doubles:bank')&&c.f.path.tal==='knife'},
   {name:'Loose marks wash away',steps:[begin,d('bank'),line('54L432323')],check:c=>!c.f.won.bank&&c.f.best.bank===31},
+  {name:'Hold the door',steps:[night,d('loaf up book teachbell school stop')],check:c=>c.done('doubles:door')&&c.has('doublesOar')&&c.f.taught==='33213242'},
+  {name:'Rewind on the street',steps:[begin,d('pit streetwindow streetRules mine2 unpick'),pairs('24 26'),d('up jory pit back'),pairs('26 35 14 24 32'),d('up book teachself flags')],check:c=>c.has('doublesCoat')&&c.f.run.line==='34345454'},
 ]

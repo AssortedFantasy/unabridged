@@ -1,5 +1,6 @@
 import {partners,meets,cups,start,rules,foe,figures,judge,partnerAt,takeBeat,tally,target} from './program.mjs'
 import {getSkill,skills} from './partners.mjs'
+import {streets} from './night.mjs'
 
 const title=s=>s.charAt(0).toUpperCase()+s.slice(1)
 const countCups=f=>cups.filter(k=>f.won[k]).length
@@ -26,11 +27,12 @@ function pairLine(r){
 export function clubText(c){
   const f=c.f,r=f.run,key=f.key
   if(!r){
+    if(f.book)return 'Copy a partner’s path from a rescue, or turn your last skate left for right and teach that. Short lines run backwards to fill the course. Changes apply to Sunday school and local cups. Relay partners always use their own lines.'
     if(!key)return 'Seven lanes on the millpond. You take the left boot out of the bin and fish about for a right of nearly the same size. Pick a partner for a free six-beat lesson. You can switch between runs.'
     const p=partners[key],skill=getSkill(f,key)
     return p.name+' · '+(skill?skills[skill]:f.invited[key]?'Meet off the ice.':'Wants '+p.wish+' in a single run, win or lose.')+
       (f.won.school?' · '+countCups(f)+'/3 local cups'+(f.won.crown?' · Club champions':''):' · Take Sunday school to enter the cups.')+
-      (f.result?'\n'+f.result:'')
+      (f.taught?'\nTaught line · '+f.taught:'')+(f.result?'\n'+f.result:'')
   }
   const m=meets[r.kind],k=partnerAt(r),v=foe(r),u=r.us
   return [
@@ -38,7 +40,7 @@ export function clubText(c){
     m.rule,
     'You on '+u.x+' · '+partners[k].name+' on '+u.y+' · Push '+u.push+'/3 · Calls '+r.calls,
     pairLine(r)+(r.adjust?' (using a call)':''),
-    v?m.them+' skate '+v.fig+' now for '+v.points+'.':'Skate straight to regain push. Moving two lanes or lifting costs 1 push.',
+    v?m.them+' skate '+v.fig+' now for '+v.points+'.':'Straight restores 1 push. Two lanes cost 1.'+(f.path[k]==='flight'?' Lifts are free.':' Lifts cost 1 extra.'),
     u.used.length?'Used here · '+u.used.join(', ')+'. Last · '+u.last+'.':'',
     wish(f,r,k),
     r.help?'\n'+rules:''
@@ -62,7 +64,7 @@ function finish(c){
     c.xp('heart',2)
     if(kind==='school'){
       c.mark('school','Joined Cutwater Ice Club')
-      c.log('The boy pins your colours through your collar and a little bit of skin. “Member. Keep the boots.”')
+      c.log('The boy pins your colours through your collar and a little bit of skin. “Member. Keep the boots.”\n\nOn your way off the ice you look down. Under the black glass a woman is pushing a child out through a kitchen window. Her sleeve is on fire. Watch her from the sawing pit.')
       c.give('doublesBoots')
     }else if(kind==='crown'){
       c.mark('crown','Won the Chain of Falls')
@@ -91,7 +93,7 @@ function skate(c,add){
       r.kind==='flags'?(points>v.points?'your flag':points===v.points?'tie':'their flag'):'',
       r.kind==='bank'&&x===y?'bank '+next.bank:'','push → '+next.push
     ].filter(Boolean).join(' · ')
-    add(lift?'lift':'lane'+x,(lift?'Lift to ':x===u.x?'Straight on ':'Skate to ')+x+' · '+title(fig)+' +'+points,
+    add(lift?'lift':'lane'+x,(lift?'Lift '+partners[k].name+' to '+x+' ·':(x===u.x?'Straight on ':'Skate to ')+x+' · '+title(fig))+' +'+points,
       {hours:0,group:'Skate with '+partners[k].name,hint:detail},()=>{
         const note=takeBeat(r,move,lift,skill)
         c.log((lift&&k==='sedge'?'You lift Sedge. For a second the soles of her boots are higher than the roofs of the stands.':figures[fig][1])+' '+title(fig)+' +'+points+'.'+note)
@@ -114,17 +116,29 @@ function skate(c,add){
 export function clubActions(c,add){
   const f=c.f
   if(f.run)return skate(c,add)
+  if(f.book){
+    const teach=(id,name,line)=>add('teach'+id,name+(line?' · '+line:''),{hours:0},()=>{
+      f.taught=line;f.book=false;c.log(line?'You chalk the new line on the barrier.':'Your partner rubs the chalk out with one mitten.')
+    })
+    if(f.last)teach('self','Mirror your last skate',[...f.last.tape].map(x=>8-Number(x)).join(''))
+    for(const [id,line] of Object.entries(f.cuts))teach(id,streets[id].name,line)
+    teach('clear','Use each partner’s own line','')
+    add('closeBook','Close without changes',{hours:0},()=>{f.book=false;c.log('You shut the book.')})
+    return
+  }
   if(f.key)for(const [id,m] of Object.entries(meets)){
     if(id!=='school'&&!f.won.school)continue
     if(id==='crown'&&countCups(f)<2)continue
     const calls=1+Number(c.rank('heart')>=3)+Number(!!f.path[f.key])+(f.path[f.key]==='wire'?2:0)
     add(id,(f.won[id]?'Replay ':'Enter ')+m.name,{group:'Cutwater ice',hint:m.rule+
       (f.won[id]?' Best '+f.best[id]+'.':id==='school'?' Win the boots.':id==='crown'?' 18 coin and a bracelet.':' 7 coin.')},()=>{
-      f.run=start(id,f.key,calls)
+      const taught=f.taught&&id!=='crown'?(f.taught+[...f.taught].slice(0,-1).reverse().join('')).slice(0,m.length):''
+      f.run=start(id,f.key,calls,taught)
       c.log(m.intro+' '+calls+' '+(calls===1?'call':'calls')+' to change your partner’s line.')
     })
   }
   for(const [k,p] of Object.entries(partners))if(k!==f.key)add(k,'Pair with '+p.name,{hours:0,group:'Boot bench',hint:p.pitch},()=>{
     f.key=k;c.log(p.offer)
   })
+  if(f.won.school)add('book','Teach a line',{group:'Boot bench',hours:0,hint:'Change the partner’s steps in school or cup runs.'},()=>{f.book=true;c.log('The boy puts the slate on his knees.')})
 }
