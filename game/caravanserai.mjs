@@ -6,8 +6,13 @@ import {inn,innText} from './caravanserai/inn.mjs'
 import {winch,hoistText,route,routeText,load} from './caravanserai/hoist.mjs'
 import {gardens,gardenText} from './caravanserai/gardens.mjs'
 import {tests} from './caravanserai/replay.mjs'
+import {launch,sound,soundInit,soundScene,soundActions} from './caravanserai/sound.mjs'
 
 const items={
+  caravanseraiCork:{name:'Tooth-marked cork',desc:'A calf’s first word. The three marks mean I am here.',tags:'wood'},
+  caravanseraiFloat:{name:'Island pack',desc:'Stitched from three blankets of oilskin, buoyant even full of salt.',slot:'back',traits:{haul:2,sail:2,rain:2},tags:'leather waterproof'},
+  caravanseraiBell:{name:'Walking bell',desc:'A low, carrying note. The horse people know its meaning.',slot:'charm',traits:{wild:2,speech:1},tags:'bell bronze'},
+  caravanseraiOar:{name:'Prize paddle',desc:'The blade is a handspan shorter than usual. The same length as a calf’s first step.',slot:'hand',traits:{sail:3,speed:2},tags:'wood tool'},
   caravanseraiBoots:{name:'Wall shoes',desc:'Felt on the inside, rough fish skin outside. The soles flex both ways.',slot:'feet',traits:{speed:1,stealth:1},tags:'leather felt'},
   caravanseraiSlate:{name:'School slate',desc:'Thirty little drawings of the same little beach. The sun is different in each one.',slot:'offhand',traits:{heart:1,focus:1},tags:'stone art'},
   caravanseraiDates:{name:'Black dates',desc:'Eat on the cliff for six health.',tags:'food fruit sugar',value:2},
@@ -21,13 +26,19 @@ const items={
   caravanseraiRing:{name:'Blue Pans bird ring',desc:'Taken at Black Fig from a bird of the horse kingdoms. Five teeth stamped in silver.',tags:'silver metal'}
 }
 const init=()=>({
+  ...soundInit(),
   page:'',visited:[0],line:[null,null,null],up:'empty',down:'empty',extra:0,braced:[],runs:0,moved:{},
   pool:[0,0,0],mats:[false,false,false],valve:[0,0,0],life:[false,false,false],lens:0,picked:0
 })
 function actions(c,add){
+  if(c.at===sound)return soundActions(c,add)
   if(!places[c.at])return
   const f=c.f,i=Number(c.at.slice(root.length))
   if(!f.page){
+    if(i===10)launch(c,add)
+    if((!i||i===10)&&f.homeHerd===3&&c.state.flags.road)add('tunnel','Take the animal road to the Blue Pans',{hours:4,hint:'Follow the fresh water into the horse kingdoms.'},()=>{
+      c.move('roadPool');c.log('The cow walks ahead, parting the curtains of mineral silk. Through a little blue hole in the salt you step into another country.')
+    })
     menu(c,add,'winch','Work the hoist','winch',wired(f)?steps(f)+'. Pair loads or run water down the line.':'Look at the cable route and the gardens.')
     if(i>=7&&i<=9)menu(c,add,'beds','Tend the gardens','beds','Control evaporation and split the ballast water at this ledge.')
     inn(c,add,i);walk(c,add,i)
@@ -43,6 +54,7 @@ function actions(c,add){
   menu(c,add,'back','Back to the landing','','Put down the signal flags. Both loads stay booked.')
 }
 function scene(c){
+  if(c.at===sound)return soundScene(c)
   if(!places[c.at])return
   const f=c.f,i=Number(c.at.slice(root.length))
   if(f.page==='beds')return gardenText(f)
@@ -54,9 +66,10 @@ function journal(c){
   const f=c.f
   if(f.visited.length<2)return
   if(!wired(f))return 'At Ibis Gate, follow the road through the Inn of the Long Drop. Walk down all three tiers to Tin Beach.'
-  return steps(f)+' · '+f.runs+' hauls. '+(!f.moved.cradle?'Raise the school hammock from Tin Beach.':!f.moved.tel?'Aunt Tel is waiting to ride the hoist.':!f.arrears?'The brake crew waits at the rim.':f.arrears==='crew'?'The crew owns the road.':'The crew has its wages.')+(f.colony?' The spoonbills are home.':' Gardens '+f.pool.join('/')+'.')
+  return steps(f)+' · '+f.runs+' hauls. '+(!f.moved.cradle?'Raise the school hammock from Tin Beach.':!f.moved.tel?'Aunt Tel is waiting to ride the hoist.':!f.arrears?'The brake crew waits at the rim.':f.arrears==='crew'?'The crew owns the road.':'The crew has its wages.')+(f.colony?' The spoonbills are home.':' Gardens '+f.pool.join('/')+'.')+
+    (f.voyage&&!f.homeHerd?' Punt at Tin Beach · '+(f.breach?'bring cow and calf to the same shore.':'move Kettle to D4.'):'')
 }
 export default {
   id:root,title:'Inn of the Long Drop',guide:{at:'sun',text:'Walk down through a cloud, balance two caravans on a cable and find the lake at the bottom of the desert.'},
-  items,places,init,actions,scene,journal,tests
+  items,places:{...places,[sound]:{name:'The Salt Sound',desc:'The boat rides a finger’s breadth of fresh water floating on a lake of heavy brine.',links:[]}},init,actions,scene,journal,tests
 }

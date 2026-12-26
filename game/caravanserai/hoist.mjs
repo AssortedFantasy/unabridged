@@ -9,7 +9,7 @@ export function plan(c,line=c.f.line){
   const extra=line.reduce((v,_,i)=>v+Math.abs(xy[i+1]-xy[i]),Math.abs(xy[4]-xy[3]))
   const spans=4+extra, drag=1+extra/2
   const rope=8+(f.life[2]||f.spliced?2:0)
-  const source=(line[0]===1?8:6)+(f.tap?1:0)+(c.done('tower:river')?2:0)
+  const source=(line[0]===1?8:6)+(f.tap?1:0)+(c.done('tower:river')?2:0)+(f.homeHerd===15?2:0)
   const brake=f.freight?6:(line[0]===2?3:1)+(c.state.bag.roadFan?1:0)+(f.arrears==='crew'?1:0)
   const water=Math.max(0,u.w+drag-d.w)+f.extra
   const excess=water+d.w-u.w-drag

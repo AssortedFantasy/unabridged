@@ -19,9 +19,17 @@ Some passengers need particular wheels. The cable screen can suggest a working r
 
 At each haul every uncovered garden loses one water. The tank then tips its contents into the garden at the lowest wheel. Each garden holds six. At that landing you can cover the pool against evaporation, share half the arriving water with a neighbour, bypass the pool or empty it into the lake.
 
+## The Salt Sound
+
+Unfold the punt on Tin Beach. Take a horn if you can. The lake uses four rows numbered north to south and four columns A–D from west to east. The safety line lets you leave the lake at any time. When you return, the punt and animals are where you left them.
+
+Whistle to draw animals one square towards you or knock to drive them away. They must be in your row or column with no rock between. Check which animals will move in the hint. You can leave a salt lick under one animal to hold it in place. Learn private calls to separate a group.
+
+Only moving, signalling or riding out a beat changes the water. B3 shuts at low and falling water, D2 shuts on the rise and C1 at high water. They block entry only. One fresh lens from the gardens floats shut passages for one move. The oyster bed, post or tide organ previews adjacent shores.
+
 ## Connections
 
-The Ford fan from [The Five Mouths](road.md) adds one brake. A shared Cup reduces a registration fee. The Felt epic from [The House in the Grass](nomad.md) calms Pepper on any line. An inland sea at [Babel](tower.md) adds two water to the supply and Babel's hosts can trace the children’s families.
+The Ford fan from [The Five Mouths](road.md) adds one brake. A shared Cup reduces a registration fee. Unsealing the lake below the racecourse floats shut passages for free. The Felt epic from [The House in the Grass](nomad.md) calms Pepper on any line. An inland sea at [Babel](tower.md) adds two water to the supply and Babel's hosts can trace the children’s families.
 
 ## Spoilers
 
@@ -36,3 +44,13 @@ Send the orchard through the Sweat opposite the bridge builders for a permanent 
 ### The spoonbills
 
 With Brake House and Five Arches on the line, send thin salt up twice with Oyster Shelf as the bottom wheel. Cover the western pool with a mat there. Change to Bat Parliament. Send thin salt up alone and then the bees down alone. Change to Red Foot and run both cages empty with one extra water. Once all three hatches have happened, any run ending at 4–6 west, 1–3 middle and 2–4 east brings the birds back. Gather honey at any of the three gardens.
+
+### The walking islands
+
+Bring the bull to D4. Then settle the cow and calf together at one shore. The winter home is permanent, but all three animals can keep travelling.
+
+- From a fresh launch with a horn, whistle twice at A1. Row east three times to D1, knock once and whistle three times. Blue Mouth opens a passage from both inns to the Blue Pans and gives six salt.
+- To settle the reeds instead, start with a horn, go straight east three times and knock once. Row back west to A1, then south three times and whistle three times. A4 covers all gardens with removable mats and gives eight herbs.
+- D4 gives two extra water on each haul and free passage through shut squares. The spoonbill colony also floats shut squares.
+
+At B4 meet the blind ferryman, then thread the kiln at A2 to move a whole herd between those squares. Climb on all three animals for an Island pack. After choosing a home, start a timed crossing with cow and calf at any of the three shores. For the Prize paddle, use the Blue Mouth opening above, ride out two beats, start the trip to D4, row south three times and whistle three times. Finish on all three shores for 25 coins.
