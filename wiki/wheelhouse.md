@@ -40,7 +40,7 @@ Each bell, choose one of three patrons. The dealer draws one card from 1–6 wit
 
 You can move patrons between tables for one shell. A favourite game raises the threshold by one. Brick covers one loss, Liv swaps the two destinations, Inge shows the next card. Each lesson gives that dealer a second use per shift. Once per shift you can play for the house yourself, replacing a draw with a hand at that table. A draw in that game stays put and uses a bell.
 
-Rescue passengers at the odd buoys. Keep at least one shell until the end of the sixth bell, or dock early at 0. A failed shift resets its pickups. A safe return pays the increase in the float and any mail fees. The house covers losses. Exposing Judge Pike in [The Crown on Wheels](wheel.md) adds one starting shell, and Tyne’s handcart provides another steering rope.
+Rescue passengers at the odd buoys. Keep at least one shell until the end of the sixth bell, or dock early at 0. A failed shift resets its pickups. A safe return pays the increase in the float and any mail fees. The house covers losses. Exposing Judge Pike in [The Crown on Wheels](wheel.md) adds one starting shell, and Tyne’s handcart provides another steering rope. Bring Petty Cash from Mr Loft’s house for an extra card reading each shift.
 
 ### Wheel Yard bookmaker
 
@@ -70,4 +70,3 @@ In Liv’s lesson land Tea 4, then Lime 3. Inge’s culprit is at the bar.
 Pickups count for one another on the same voyage. Once you’ve **returned** with the articles and two other rescues, land at 6 with at least 5 shells. Stand surety for 4 and finish solvent. The owner of the Prize will meet you in the counting room.
 
 Play each game once in any order. Finish with a positive total after stakes. You can double one result before play. Three Piers uses Old Oyster and you lose outside help at every game. Winning earns the Prize’s racing silk. Give the ship to the crew for one more shell each shift or fly your colours for 8 coin on your next victory. Win again to change the charter.
-

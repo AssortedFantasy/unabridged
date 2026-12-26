@@ -37,7 +37,12 @@ const fishery=[yard,play('@Nets loftfish')]
 const startNet=[fishery,cast('orchard','05t 62t 33t 36t 46t')]
 const returnNet=[startNet,cast('salt','05t 00t 33t 53t 05t 42t'),cast('smoke','51t 00t 32t 67t 50t 40t')]
 const ridgeCatch=[returnNet,cast('mirror','00t 05t 44t 00t 40t 06t')]
+const tilt=(id,s)=>['wheel:cabin'+id,[...s].map(k=>'wheel:tilt'+({N:'North',E:'East',S:'South',W:'West'})[k])]
+const landing=[ridgeCatch,play('netLoft ridge')]
+const cottages=[landing,tilt(0,'SE'),tilt(1,'SESE'),tilt(2,'ESWNE'),tilt(3,'SENWSEN'),tilt(4,'SESENWSE'),tilt(5,'SWNWSESENW')]
 export const tests=[
+  {name:'Two cottages',steps:[cottages,tilt(6,'SESWNENWSWNW'),tilt(7,'SENWNESENWSWNE'),play('swimfrost fishPost toNets')],check:c=>c.done('wheel:household')&&c.has('wheelDog')&&c.has('wheelHouseKey')&&c.has('wheelTeeth')},
+  {name:'Moving furniture',steps:[landing,play('cabin0 tiltSouth untilt tiltEast level roof toNets')],check:c=>!c.f.room&&!c.f.rooms.length},
   {name:'Flying league',steps:[ridgeCatch,cast('wake','51t 27t 06t 43t 35t 03t'),cast('dairy','00t 05t 00t 40t 34t 62t 34t')],check:c=>c.f.ridge&&c.done('wheel:school')&&c.done('wheel:milk')&&c.has('wheelEnvelope')},
   {name:'Order book',steps:[fishery,cast('orchard','05b 62b 33t 36t 46t'),cast('salt','05b 00t 33b 53t 05t 42t'),play('netLoft loftice orderschool orderbride netLoft loftline weavebox')],check:c=>c.f.mesh==='box'&&c.has('wheelCreel')},
   {name:'Recall',steps:[fishery,play('roam netrun recall bait0 cutNet netLoft loftmates hirejo')],check:c=>!c.f.net&&c.f.mate==='jo'},
@@ -66,4 +71,3 @@ export const tests=[
     'go:under','go:mine','go:pass','go:market','go:quay','go:coast','go:rim','go:wheelYard',
     play('@Shed openmake makehorn open opentool sethorn')],check:c=>c.f.build.tool==='horn'}
 ]
-

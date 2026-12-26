@@ -32,7 +32,7 @@ function castOff(c){
     at:0,bank:start,initial:start,cap:f.saved.includes(9)?3:2,mail:0,hold:[],bond:false,phase:'sail',
     deck:shuffle(c,[1,2,3,4,5,6]),guests:shuffle(c,patrons.map((_,i)=>i)),
     ropes:1+Number(f.saved.includes(1))+Number(!!c.state.bag.wheelCart),rotates:0,
-    guard:false,peek:false,reverse:false,guardLeft:1+Number(f.trained[0]),peekLeft:1+Number(f.trained[2]),reverseLeft:1+Number(f.trained[1]),
+    guard:false,peek:false,reverse:false,guardLeft:1+Number(f.trained[0]),peekLeft:1+Number(f.trained[2])+Number(!!c.state.bag.wheelDog),reverseLeft:1+Number(f.trained[1]),
     pipe:f.saved.includes(7),dog:f.saved.includes(5),sub:false
   }
   page(c,'watch','Vale strikes the warm brass bell. An answering note rises under your feet. The floor appears to be six feet above your head.')
@@ -190,4 +190,3 @@ export function nightActions(c,add){
   seats(c,add,false)
   crew(c,add)
 }
-

@@ -18,7 +18,7 @@ export function ready(c,k,custom=null){
   const n=f.net={
     id:k,driver:f.mate,moniker:f.mate==='private'?f.moniker:'',kind:f.mesh,road:ground.road,name:ground.name,i:0,goal:ground.goal,
     t,boats:t.map(ship),order:'',strength:nets[f.mesh][2],hold:[],points:0,choice:false,bait:1+Number(f.tagged.length>=3),shift:0,
-    gale:false,wind:!!f.weather,patch:true,reel:!!c.state.bag.wheelhouseLead,changes:0,lead:0,hits:0,baits:0,clean:true
+    gale:false,wind:!!f.weather,patch:true,reel:!!(c.state.bag.wheelhouseLead||c.state.bag.wheelHouseKey),changes:0,lead:0,hits:0,baits:0,clean:true
   }
   c.move('wheelFlying')
   c.log(ground.start)
@@ -181,7 +181,7 @@ function helm(c,n,add){
   if(n.wind)rig('netwind','Call the tailwind','Set both winds to tailwind this sector. Once per run.',()=>{
     n.gale=true;n.wind=false;c.log('Pike’s stolen wind comes flying over the wall.')
   })
-  if(n.reel&&n.boats[0].x!==n.boats[1].x)rig('reel','Use Marra’s sounding lead','Bring the rear boat level before this sector. Once per run.',()=>{
+  if(n.reel&&n.boats[0].x!==n.boats[1].x)rig('reel','Pull the towline','Bring the rear boat level before this sector. Once per run.',()=>{
     n.reel=false;n.boats[0].x=n.boats[1].x=Math.max(n.boats[0].x,n.boats[1].x)
     c.log('The line snaps tight and for a moment both skippers are looking straight at each other.')
   })
@@ -203,6 +203,3 @@ export function fishing(c,add){
   helm(c,n,add)
   if(!n.order)add('cutNet','Abandon the run',{hours:0,hint:'Lose tank and points. Keep released tags.'},()=>finish(c,true))
 }
-
-
-

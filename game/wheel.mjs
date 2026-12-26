@@ -14,6 +14,9 @@ import {road,startRoad,camp,campScene,mile,mileScene,household} from './wheel/ro
 // milk = Milk Cup, market = all four orders. The running net snapshots
 // both ships. Flying fish sales use bins, never the player inventory.
 import {fishPrizes} from './wheel/flying.mjs'
+// The ridge of a tagged house sturgeon. threshold opens the front door,
+// cottage is the birth, household restores all rooms. shore = return stop.
+import {house,returnFish,houseText,householdGoods} from './wheel/ridge.mjs'
 import {fishing,fishingView} from './wheel/net.mjs'
 import {loft,loftView} from './wheel/loft.mjs'
 import {tests} from './wheel/tests.mjs'
@@ -76,6 +79,7 @@ export default {
   id:'wheel',title:'The Crown on Wheels',
   needs:['sail','below'],guide:{at:'rim',text:'Visit the wheel yard at Rimhaven. Build a landship, meet the pit crew and race the old postal road.'},
   places:{
+    wheelRoof:{name:'Mr Loft’s House',links:[],desc:'An entire house full of ordinary furniture, on the back of a flying sturgeon.'},
     wheelNets:{name:'Net Loft',links:['wheelYard'],desc:'A staircase lashed to the running board. Beyond a row of dripping nets, low in the air, an entire school of fish is making the turn at the Corks.'},
     wheelFlying:{name:'The Flying Fishery',links:[],desc:'Two ships abreast. A curved net of white water rises between them.'},
     wheelFreight:{name:'The West Cutting',links:[],desc:'Deliver in five sectors. A skid, a heat spill or excess cargo speed each breaks a lashing. A breakdown breaks two.'},
@@ -87,12 +91,13 @@ export default {
     wheelMile:{name:'The Long Post',links:[],desc:'The old mail pennant streams away ahead of you.'}
   },
   items:{
-    ...prizes,...fishPrizes,
+    ...prizes,...fishPrizes,...householdGoods,
     wheelPass:{name:'Road list',desc:'Free passage on the post ships between the Wheel Yard and the stops on the twelve roads.',tags:'pass letter',value:18},
     wheelCrown:{name:'Crown on Wheels',desc:'The wheel from a wheelbarrow set with jewels. Still turns freely on the end of a finger.',slot:'head',traits:{speech:2,luck:1},tags:'crown jewel metal',value:55},
     wheelPlate:{name:'Pit crew plate',desc:'Four small wishes under the glaze. One of them asks for more potatoes.',slot:'offhand',traits:{heart:2,warmth:1},tags:'ceramic plate',value:18}
   },
   init:()=>({
+    room:null,rooms:[],bestTilts:{},shore:'',
     sister:null,moniker:'',lastHeat:null,lastCatch:null,mate:'don',mesh:'plain',loft:'',net:null,tagged:[],bins:{},delivered:[],floats:[],hauls:0,highWater:0,ridge:false,
     build:standard(),crew:[],owned:basic.slice(),plans:{},boat:0,shop:'',menu:'',tent:'',
     race:null,meet:null,trip:null,finishes:0,starts:0,records:{},seasons:0,wins:0,won:[],back:[],trials:[],cups:[],
@@ -102,6 +107,7 @@ export default {
   scene(c){
     const f=c.f
     switch(c.at){
+      case 'wheelRoof':return houseText(c)
       case 'wheelNets':return loftView(c)
       case 'wheelFlying':return fishingView(c)
       case 'wheelFreight':return dispatchText(c)
@@ -115,6 +121,7 @@ export default {
   },
   actions(c,add){
     switch(c.at){
+      case 'wheelRoof':return house(c,add)
       case 'wheelNets':return loft(c,add)
       case 'wheelFlying':return fishing(c,add)
       case 'wheelFreight':return dispatch(c,add)
@@ -125,6 +132,7 @@ export default {
       case 'wheelCamp':return camp(c,add)
       case 'wheelMile':return mile(c,add)
     }
+    returnFish(c,add)
     if(c.at==='high'||c.at==='jade')household(c,add)
     if(c.has('wheelPass')&&c.at!=='rim'&&road.some(k=>k.to===c.at))
       add('mail','Post ship to Rimhaven',{hours:2},()=>{
@@ -144,6 +152,7 @@ export default {
   journal(c){
     const f=c.f
     const hints=[]
+    if(f.ridge&&!c.done('wheel:cottage'))hints.push('Climb to Mr Loft’s house from the Net Loft in the Wheel Yard.')
     if(f.tagged.length&&f.tagged.length<8&&c.at==='wheelNets')hints.push('Flying fish register '+f.tagged.length+'/8.')
     if(c.done('wheel:house')&&!f.door)hints.push('Visit the Pins for supper at the Windward Steps.')
     if(f.door==='asked')hints.push('On the rally, load the Pins’ door at the Jade Estuary and hang it at the Windward Steps. Looking glass changes where it opens.')
@@ -157,6 +166,3 @@ export default {
   },
   tests
 }
-
-
-

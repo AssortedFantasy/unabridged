@@ -114,6 +114,10 @@ function openWater(c){
 export function loft(c,add){
   const f=c.f
   if(!f.loft){
+    if(f.ridge)add('ridge','Climb to Mr Loft’s house',{hint:'Take the steps to the roof of the house sturgeon.'},()=>{
+      c.move('wheelRoof')
+      c.log('The first brass step is level with the landing. The second is several miles away.')
+    })
     for(const [k,[t,h]] of Object.entries(menu))add('loft'+k,t,{hours:0,hint:h},()=>{
       f.loft=k;c.log(notes[k]||'Leda tips out a little box of numbered rings.')
     })
@@ -131,4 +135,3 @@ export function loft(c,add){
   if(f.loft==='ice')market(c,add)
   add('netLoft','Step back into the loft',{hours:0,group:'Loft'},()=>{f.loft='';c.log('From the window you can see the new shoals coming in.')})
 }
-

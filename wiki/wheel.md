@@ -91,6 +91,12 @@ You can also qualify on any ground for the long trawl. Qualify on three differen
 
 The bookmaker aboard the Loose Axle takes bets on single heats and fishing runs. Serving all four icehouse customers or winning six different bookmaker conditions opens a private berth in **Choose a running mate**. Copy your current rig and name the second skipper. Refit your own ship separately afterwards. The copy keeps its fittings and trim without crew or driving style bonuses.
 
+### Mr Loft’s house
+
+Tag a house sturgeon and step back to the Net Loft to see the brass steps. Tilting a room moves every piece as far as it can go, stopping at walls, pillars and other furniture. All pieces must come to rest on their own squares together. Undo up to 24 tilts or restart at any time. Leaving the room resets the attempt.
+
+A wedge holds one piece still for one tilt each attempt. Finish the comb works, carry Marra’s sounding lead or reach craft 5 to use one.
+
 ## Spoilers
 
 ### The crew and the shops
@@ -144,3 +150,19 @@ With your original boat, ordinary driving, no crew, Don and cotton, you can catc
 
 Three different tags open Narrow Water. The last fish there is the house sturgeon. Approach with a gap of three to five lengths.
 
+### Tilt routes
+
+Read the letters as north, east, south and west. No wedge needed.
+
+| Room | Tilts | Result |
+| --- | --- | --- |
+| The jammed door | SE | Enter the house |
+| A plate on the ceiling | SESE | Open the next three rooms |
+| The missing dog | ESWNE | Petty Cash gives an extra card reading on the Loose Axle |
+| The comb works | SENWSEN | Use a wedge |
+| The sheet anchor | SESENWSE | Ride to the Lantern Sea or Glass Marches |
+| Room for another | SWNWSESENW | A cottage key that works like Marra’s lead on fishing runs |
+| Post for the young one | SESWNENWSWNW | Ride to the Pale Reach |
+| The teeth of a comb | SENWNESENWSWNE | Mr Loft’s combs |
+
+Each fish post takes two hours. Only your latest stop has a return to the house. Completing all eight rooms pays another 15 coin.
