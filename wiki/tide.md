@@ -33,6 +33,23 @@ Hit the exact latch depths in order on the way up to add the escort to your flee
 
 Sister Vine adds two beats. Stair of Heaven adds a rivet. Other signals are once per lift and you can send only one per beat. Little Aunt cancels the current. Sun Dog lifts every hold an extra step. Cutpurse locks all three before your order. Widow Seven restores two rivets. Craft 4 adds two beats after raising Little Sunday.
 
+### Bell wives
+
+After opening every latch on two historical wrecks, meet the bell wives on the caisson barge. Their stoppage runs for six local watches. Aim the ferry, then ring by calling a walkout, serving meals to two neighbouring ports or keeping the lines out. The ferry can stay or move one port either way on the ring from Pale to Roan to Scald to Vesper and back to Pale.
+
+Two bailiffs try to break active lines before each shift. The ferry protects its destination. An ally from the signal loft or a garrison protects a port once per stoppage. Strikers consume one meal per closed shift. They stay out until the line breaks, they lack food or they've won. Call a broken line again to build on earlier shifts.
+
+Each port starts with two meals. Equal shares or the shipboard school gives every port a third. A public kitchen does the same locally. Two reinstatements in the claims registry let you call two neighbouring walkouts together once.
+
+Win certificates in as many attempts as you need. All four together earn a ladle for Heart, guard and haul. Visit the ports from the chartroom and hear each claim. Selling a bond for ten marks reduces pursuit by two. Each sale or mutual is permanent. All four mutuals earn two extra favours.
+
+| Mutual | Benefit |
+| --- | --- |
+| Pale | Open the gates, or gain one company and full mood if already yours |
+| Roan | Collect one mailbag and one spirit at the bank every three sea turns |
+| Scald | Recover six hull and all spirit at the infirmary every three sea turns |
+| Vesper | Send lifeboats from the chartroom to delay a Crown attack one sea turn, once per attack |
+
 ## Fighting
 
 The enemy announces an order. You act first. The enemy checks the **new** range. You have nine rounds. Guns reload while you do something else, including double charging. Brace reduces damage by 4 and stops hooks and boarding spirit loss. Chain shot takes three enemy hands off duty and blocks movement and hooks for two orders.
@@ -78,6 +95,10 @@ Take the Ship’s sounding pipe from Little Sunday to [the Blue Sink](monsoon.md
 Blow the bow, then keel, then stern of Little Sunday. Keep settings three times. For the Horse Fair, keep twice, blow stern, keep, blow keel and keep twice. Raise Lemon Prison for two rescues toward Grandmother Ash’s request. Bring all four up with every latch for the Diver’s lead vest.
 
 Inspect the Long Pen in the Blue Sink, reunite all three calves there or keep the navy contract. After raising Little Sunday, look for the **Pigeon House** on the barge. Keep, blow bow, blow stern, keep, lock bow, blow bow, blow keel and keep three times. Go to C2 below the Sink to [swim with Salt](monsoon.md). Completing all four passages adds a signal that reverses the current once per lift.
+
+### All four certificates
+
+Keep the ferry at Pale and call Pale. Move to Vesper and call Vesper. Return to Pale and call Roan. Move to Roan and call Scald. Stay there to feed Pale and Roan. Move to Scald and feed Roan and Scald.
 
 ### Resolve the claims
 

@@ -90,6 +90,7 @@ export function dayAtSea(c){
   }
   if(f.threat!=null&&!f.gov[f.threat])f.threat=null
   if(f.threat==null && f.heat>=4 && territory(f)){
+    f.rescueDelay=false
     f.threat=vulnerable(f)
     f.due=f.watch+2
     c.log('An express boat brings news of a Crown squadron bound for '+portName(f.threat)+'. Respond from the chartroom within two sea turns.')
