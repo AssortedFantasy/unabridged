@@ -5,6 +5,9 @@
 // :circuit and one wedding ending :marry / :drop / :take / :double / :fail.
 // :admit (before payment), :accuse and :recant follow the planted prizes.
 // Each swaps entry keeps its own outcome. Lua notices paid accusations.
+// f.q holds the case of voices. :choir after two bills, :laundry and :clean
+// are available to Long Laundry, :print / :names / :abolish record the press.
+import {choir,choirScene,choirNote} from './disgrace/choir.mjs'
 import {items,init,clerk,active,job,title,target,taste,rank,owner,prop,id,act,menu,page,alias,hand,pen} from './disgrace/common.mjs'
 import {remember,tricks,papers,reaction} from './disgrace/clerk.mjs'
 import {exchanges,gossip,palms,fenceScene} from './disgrace/palm.mjs'
@@ -30,7 +33,7 @@ function note(c){
 }
 function scene(c){
   if(!active(c)||!target(c)||!c.f.page)return
-  return companyScene(c)||palms(c)||fenceScene(c)||manifest(c)||feastScene(c)||note(c)
+  return choirScene(c)||companyScene(c)||palms(c)||fenceScene(c)||manifest(c)||feastScene(c)||note(c)
 }
 function options(c,add){
   const f=c.f,k=c.at,r=job(c)
@@ -64,7 +67,7 @@ function actions(c,add){
     seek(c,add);remember(c,add);courtship(c,add);tricks(c,add)
     papers(c,add);aftermath(c,add);infestation(c,add)
   }
-  exchanges(c,add);company(c,add);beasts(c,add);feast(c,add)
+  choir(c,add);exchanges(c,add);company(c,add);beasts(c,add);feast(c,add)
   if(f.page==='here')options(c,add)
   else menu(c,add,'here','Other opportunities','','Close')
   add('close','Walk away',{hours:0,group:'Close'},()=>{
@@ -74,7 +77,7 @@ function actions(c,add){
 function journal(c){
   const f=c.f
   if(!active(c)||!f.started&&!f.heard)return
-  return [story(f),gossip(f,c),f.issue?'Sham company · '+f.issue.pot+' coin at risk for '+(f.issue.until-c.hour)+'h. Open the subscription list under Good company.':'',
+  return [story(f),gossip(f,c),choirNote(c),f.issue?'Sham company · '+f.issue.pot+' coin at risk for '+(f.issue.until-c.hour)+'h. Open the subscription list under Good company.':'',
     f.cargo.length?'Live cargo · '+f.cargo.length+'. Unwrap the goods under Good company.':''].filter(Boolean).join(' ')||undefined
 }
 function after(c,a,prev){

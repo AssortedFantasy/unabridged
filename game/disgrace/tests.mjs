@@ -3,6 +3,16 @@ const steps=s=>s.trim().split(/\s+/).map(k=>k[0]==='!'?k.slice(1):k[0]==='@'?'go
 const test=(name,job,s,check)=>({name,steps:[start,job?['path:trainguile','path:take'+job]:[],steps(s)],check})
 const planted='!path:use h flick @green h openplant plantinn @inn h '
 export default [
+ test('How to govern with a shirt','','h pastwidow @green @market h qstart qhire @quay h qstart pass @free @spire h qstart qchair1 qseatmarket pass @brass h qstart qsugar qremember stampv ratify qwork',
+   c=>c.done('disgrace:choir')&&c.done('disgrace:laundry')&&c.done('disgrace:names')&&c.has('disPress')),
+ test('The royal order','','h pastwidow qstart qbarter @green @woods h qstart qchair2 qseatinn pass qviewseize qtakeinn',
+   c=>c.f.q.seals===2&&c.has('disXinn')&&c.f.q.done.woods==='no'),
+ test('An echo makes a complaint','','h pastwidow scribe qstart qviewcast qcastinn @green @woods h qstart qchair2 qseatinn pass qviewrelease qdropinn',
+   c=>!c.f.q.bank.inn&&c.f.q.fury===1&&!c.f.q.chairs.includes('inn')&&c.has('disXinn')),
+ test('A disembodied hand','','h pastwidow @green @market @pass @mine h qstart qhire qchair1 qseatmine pass',
+   c=>c.f.q.done.mine==='no'&&c.f.training.palm===2&&c.f.training.barter===1),
+ test('Three names and nobody owing','','h pastwidow @green @market h qstart qhire @quay h qstart pass @free @court h qstart qhire qchair1 qseatmarket qchair2 qseatcourt qchair2 qcueyes pass @free @spire @brass h qstart qsugar qremember stampv stampf stamps stampf quash qclaim qgo',
+   c=>c.done('disgrace:abolish')&&c.done('disgrace:clean')&&c.has('disPress')&&c.done('disgrace:away')),
  test('Whipping post','','h meet pastchurch miracle @green h old @market !buy:cloth h prop @quay @free h join callmarket speech insult insult marry',c=>c.has('disGold')),
  test('wedding bells','','h meet pastwidow scribe @green h old @market @quay h rose promise @free h join spoon spoon spoon drop',c=>c.done('disgrace:drop')&&c.f.loot===27),
  test('bridegroom','','h meet pastwidow scribe @green h old @market @quay @free h join ruin speech insult take',c=>c.has('disWheel')),

@@ -54,7 +54,7 @@ export function steal(c,k=c.at,as=job(c)){
   if(roles.every(r=>score(c,r)>=3))award(c,'all','Made a living in three crooked trades','disCigar')
 }
 export function init(){
-  return {page:'',side:0,taken:{},started:false,heard:false,first:'',alias:'',firm:'',angle:{},used:{},training:{},
+  return {page:'',side:0,q:null,taken:{},started:false,heard:false,first:'',alias:'',firm:'',angle:{},used:{},training:{},
     disgrace:'',post:[],swaps:[],palm:{},shame:0,
     broke:[],diverted:[],cargo:[],chits:[],profit:0,secrets:[],
     course:0,clatter:0,table:[],favours:[],loot:0}
@@ -72,6 +72,15 @@ const wearable={
 const item=(name,desc,slot,traits,value=15)=>({name,desc,tags:'curio',value,...slot?{slot,traits}:{}})
 export const items=Object.fromEntries(ids.map(k=>[id(k),item(prop(k),folk[k][4]+' Taken from '+owner(k)+'.',...(wearable[k]||[null,null]),3+rank(k)*3)]))
 Object.assign(items,{
+ disCrown:item('Orphan’s crown','A split hazel wand, bent round a small head.','head',{heart:2,luck:1}),
+ disGlove:item('The green glove','For the use of the third hand.','hand',{guile:2,focus:1}),
+ disDouble:item('The king’s little double','Even after death the little neck turns when someone mentions the law.','charm',{spirit:2,speech:1}),
+ disReed:item('A false majority','Speak into the oblong end and a crowd comes out of the other.','tool',{speech:2,guile:1}),
+ disCup:item('The loving cup','All its handles are on the same side.','offhand',{luck:2,heart:1}),
+ disPress:item('A portable press','For printing a public statement while it is still true.','tool',{lore:2,craft:2}),
+ disPocket:item('Case of surrogates','Sneeze at one end of it and somebody at the other will bless you.','offhand',{speech:2,luck:2}),
+ disPurse:item('Election purse','The little lock yields to a simple majority of the keys.','charm',{luck:3,guile:1}),
+ disBadge:item('Partner’s pin','Closes both ways. On one side a silver letter P.','charm',{speech:2,heart:2}),
  disComb:item('Crooked comb','Alter your appearance in two strokes.','tool',{stealth:2,focus:1}),
  disMonogram:item('The public letter','Every monogram with more than three letters contains this one.','charm',{heart:1,guile:1,speech:2}),
  disHound:item('A very bad dog','Stolen from a painting of a saint. It gets you over walls.','mount',{speed:3,might:3,stealth:2},40),

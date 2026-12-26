@@ -41,7 +41,28 @@ Live cargo travels separately from the sealed parcel in Training. Haul raises yo
 
 Sell away from the hatching place for three coin per size, or turn an animal loose to steal someone’s prize. A matching vice or a local opening adds four coin to a sale and cuts the size needed for an infestation by one. Leave and come back to charge a second fee for removing the infestation.
 
+## Patience’s company
+
+After your first stolen prize, a clerk’s choice of past crime, or finding an Operator’s earpiece, open **Good company** and **Accept a case of stolen voices**. Take the case to meetings at Orr Ferry, Hartwood, Copper Delve, Twelve Towers and the Last Court. You can start with any of them. After two, a notice directs you to the Ninth Borough.
+
+The three stools are yours. **Choose a stool** to seat somebody, swap occupants or set a cue. A cue stays on the stool when you change occupants. Every change rehearses both votes. Until **Pass the bill**, nobody is committed.
+
+Each vote counts its speaker’s weight. The bill must reach the displayed margin. The rider is read in reverse order and passes with any positive margin. You can settle with either result on the rider. Look at the reward before passing a bill. Both decisions stand.
+
+| Voice | Votes with |
+| --- | --- |
+| Fear | Last speaker |
+| Spite | Opposite of last speaker |
+| Greed | Running majority, last speaker on a tie |
+| Vanity | Loudest speaker, latest on a tie |
+
+The chair suggests Yes on the way out and No on the way back without adding to either total. Cues override both votes. Each costs one strain. Your base allowance of two goes up by one at Guile plus Speech 4. A cloth lining gives one extra point for the next meeting.
+
+Hire voices at the mark’s usual haunt for coin or a favourite item. Study or rob the mark for a discount. You can also steal impressions or press them from unequipped trophies without losing the article. A stolen voice adds one strain when seated and files a complaint if used to pass a bill. Settle from anywhere, give the voice back or hire the owner in person to clear it.
+
 ## Connections
+
+- [If he calls again](confession.md) starts at Long Laundry exchange in the Ninth Borough. The Operator’s earpiece adds a voice, lets you steal without study and allows another stamp at the press. The travelling lung, a Stolen minute and The missing please can each supply strong speakers. Two bills earn a choir that can punch an extra stroke and make a free jig in the punishment room.
 
 - Ordinary actions in [Brackenford](core.md) can reveal a second income. Try working the oven or buying ink. Seize the opportunity according to your current calling. At the same oven a cutpurse gets an opening in the crowd, a factor gets two willing subscribers, a smuggler grows live cargo and a clerk gets stationery.
 - Look again in [Sir Pim’s rooms](key.md), at [the Left Glove](heist.md), in [the Window Baths](spy.md), in [the Hundredweight](gaol.md) or at [the Ninth Daughter](silk.md). Some opportunities rely on work done there.
@@ -49,6 +70,20 @@ Sell away from the hatching place for three coin per size, or turn an animal loo
 - [Lua](bond.md) objects to paid accusations. With Lua leading, visit the person you framed and spend eight hours correcting the story together. You can keep both the reward and the prize.
 
 ## Spoilers
+
+### Empty meetings
+
+Pass the pension with the starting voices at Orr Ferry for postal hiring. Seat Dolly Lamb from Cloth Market on stool B with Patience on A and the widow on C. Without cues, pass the linen bill and the laundresses’ veto at Twelve Towers.
+
+At Hartwood, put the cider taster on C with Patience and the echo on A and B to win three orders for remote seizures. Put him on B instead and cue the widow on C to Yes for the orphan’s crown. At Copper Delve the man called Mister on B with the starting A and C gives a cash settlement. Cue Patience to Yes for the glove.
+
+At the Last Court try Patience, Dolly Lamb and the last favourite. Cue C to Yes. The retraction writ clears a planted accusation and keeps the fee. It also lets you prosecute the borough at Long Laundry.
+
+### The alderman’s press
+
+After two votes meet Alderman Sugar in the Ninth Borough. The three columns are you, Patience and Sugar, in that order. Each stamp moves two rows. Your extra stamps come from the vices of the voices in good standing. You get four moves, plus one each for a clerk’s remembered crime, the loving cup for five successful meetings and the Operator’s earpiece.
+
+Print any distribution of names, property and sentences. These names and penalties only apply at the press. **Vanity** alone returns everyone’s name. For the abolition route, stamp **Vanity, Fear, Spite, Fear**. Have the doll’s hearing, four bills or standing through Long Laundry. Check back at the press to claim your estate and help Patience choose a life.
 
 ### The man in the coat
 
