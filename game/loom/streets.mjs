@@ -53,7 +53,9 @@ const mass=p=>p.loads.reduce((a,b)=>a+b,0)
 const lose=(cols,n,waves)=>roof(cols)>6?'Over the sixth sill.':windows(cols)&&n>=waves.length?'The street has gone past.':''
 const explain='Adjacent groups of at least three equal weights vanish. Sides touch, corners don’t. Catch X beside any vanishing group, a beside 1s, b beside 2s, c beside 3s, d beside 4s. Keep every shaft at six or lower after the chains stop.'
 function project(p){
-  const s=site(p.id),waves=wave(p),n=p.cuts.length,feed=waves[n].split(' '),out=run(feed,p.reed.tape),result=rain(p.cols,out,s.law)
+  const s=site(p.id),waves=wave(p),n=p.cuts.length,input=waves[n].split(' ')
+  const feed=p.side===n?[...lanes].map((_,i)=>input.map(row=>row[i]).join('').padEnd(4,'.')):input
+  const out=run(feed,p.reed.tape),result=rain(p.cols,out,s.law)
   return {s,waves,n,feed,out,result,bad:lose(result.land,n+1,waves)}
 }
 export function frameScene(f){
@@ -120,6 +122,9 @@ function help(c,add,p){
   })
   if(f.routes.class||c.state.bag.maskHook)option('hook','Pull windows up a place','Each window rises through one weight or star.',()=>{
     p.cols=p.cols.map(s=>s.replace(/([Xabcd])([1234*])/g,'$2$1'));c.log('A wire twangs. You hear a chair fall over.')
+  })
+  if(c.state.bag.clothGlider)option('wing','Turn this fall sideways','Kit’s long wings turn shafts A through D into four rows read from the left.',()=>{
+    p.side=p.cuts.length;c.log('You hold the wing crosswise under the mouths of the chutes. Instead of falling through it, the weights slide off the left edge.')
   })
 }
 export function frame(c,add){

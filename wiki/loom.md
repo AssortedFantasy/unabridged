@@ -43,6 +43,8 @@ In [The Going Rate](mask.md), a single paid washing job lets you shave weights b
 
 Copy a draft at [the Draper’s Yard](cloth.md) to use it as rain. Read the eight threads from left to right in pairs. Add one to the base weight of 1 if the first is raised, two if the second is raised. The draft repeats over twelve rows. Clear at least 30 to earn a Reel of figured sky. A Ball of plaited tow, Winter wagon cloth and Practice kite also have uses at the yard.
 
+Kit’s long wings at flying school let you turn the incoming load sideways as your intervention. The four shafts become four rows, each starting on the left. Finish **A cable to Gull Lane** at the school and commission **Up school** on the landing to open a two-way cable.
+
 ## Spoilers
 
 The unfailing scales must work for all 24 orders of four weights. Use Rise on both outer pairs, then the middle, twice in all. Write **+A +C +B +A +C +B** to win the Porters’ share.

@@ -14,6 +14,10 @@ const noCut=a('@clothYard','@market')
 const stairs=[quick,'go:clothStairs',{id:'cloth:sign',answer:'Eight needles'}]
 const send=[a('@clothCut','grouphead','cutCap','lay','hand0','@clothStairs'),'rest','cloth:collect0']
 const tenant=n=>a('guest','tenant'+n,'housekeep')
+const school=[yard,a('@clothLoom','@clothSchool')]
+const fly=(id,moves)=>['cloth:launch'+id,...[...moves].map(k=>'cloth:fly'+['coast','dive','climb','slip','brake','lift','race']['gdcsblr'.indexOf(k)])]
+const errands=[fly('green','ggg'),fly('sheep','dgg'),fly('oven','ggds')]
+const skytrail=[errands,fly('star','grcdsb'),fly('wire','cldrggcb')]
 const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothYard','@clothPens','shear','shear','@clothWool','away','raw','scourwool','scourwool','away','yarn'),
   ...Array(2).fill(a('spinwool','drawWarp','spinwool','drawFill')),
   a('@clothLoom','warp','warpclothWoolWarp','weft','weftclothWoolFill','weave','@clothYard','@clothCut'),
@@ -22,6 +26,12 @@ const guests=[flat,a('site0','lift'),tenant(1),a('site0','placeCurtain','@clothY
   a('site6','placeCloth','site2','placeBlanket','site7','placePanel','site5','placePanel'),tenant(2),tenant(3),tenant(5),
   a('site7','lift'),tenant(4),'cloth:guild']
 export default [
+ {name:'All stars on the borrowed wing',steps:[school,skytrail,fly('stairs','glgrsc'),fly('spool','rlbsc'),fly('yellow','grsglsg')],
+   check:c=>c.has('clothGlider')&&c.has('clothFeather')&&c.done('cloth:village')&&c.f.fly.rescued.length===5},
+ {name:'Tow the village piecemeal',steps:[school,skytrail,fly('yellow','gdggggg'),fly('yellow','grsglsg')],
+   check:c=>c.f.fly.rescued.length===5&&c.count('clothCloudBell')===1&&c.f.fly.records.yellow.gold},
+ {name:'A wing from four squares, a real flight and the rest still on the board',steps:[wool,a('@clothSchool','airframe','aircut','airback','launchgreen','flystep','flyundo','@clothLoom','@clothSchool','flycoast','flycoast','flycoast','@clothLoom','@clothYard','@clothCut'),sew('head','Hood')],
+   check:c=>c.f.fly.records.green.gold&&c.has('clothHood')&&c.f.rolls[0].grid.split('.').length===21},
  {name:'Compare a spare cap and take the better offer',steps:[quick,a('@clothYard','@market','buy:oil','@clothYard','@clothCut'),sew('head','Cap','edge','edgewax'),a('wear:clothCap','repeatCap','edge','edgeplain','sew','@clothYard','@clothRoad','swatchCap','indexmarkets','indexquay','@clothYard','@market','@quay','fair','sellCap')],check:c=>c.f.friends.quay===1&&c.f.sales===1&&c.wears('clothCap')&&c.f.labels.clothCap[0].number===1&&c.trait('rain')>=2},
  {name:'A one-coin repeat pays down one coin',steps:[quick,sew('head','Cap'),a('repeatCap','sew','@clothStairs','sign','advance','@clothCut','@clothYard','@market','fair','sellCap','sellCap')],check:c=>c.f.shop.loan===15&&!c.has('clothCap')},
  {name:'a greatcoat from two small squares',steps:[paired,a('divide','sew','wear:clothCoat')],check:c=>c.f.rolls.every(r=>r.grid.split('.').length===2)&&c.f.labels.clothCoat[0].panels.length===4&&c.trait('warmth')>=3},

@@ -56,13 +56,43 @@ Try furniture at eight positions. Each placement previews the change to light, p
 
 Each household pays once and stays twelve hours. Washing spare linen passes the remaining time. Privacy and warmth of two each let you sleep there in three hours when vacant.
 
+## Flying school
+
+Go up from the **Four-Bar Weaving Shed**. Kit lends a wing for free. Glide three times across the drying green. Fly any two errands for the next lead. There’s a prize for catching all the stars on each flight, and a silver feather for doing so on all eight local flights.
+
+You start at height 4, speed 2. A move changes your speed and height once, then carries you forward one post per speed. Speed must stay between 1 and 3. At each post apply the wind first. Up and down arrows change height by one, ≈ draws you one step towards 5. Stay at heights 1 to 8 and within any bracketed opening. A star gives the exact height that catches it. Check your landing speed too.
+
+Dive to exchange one height for one speed. Climb does the reverse. Slip loses one height, spilling wind loses one speed. Spend line to gain height or speed without giving up the other. Move hints show your flight over each post. Wind back a move as often as you like, or ask for the demonstration for a complete route. You can leave the school and come back mid-flight.
+
+### Your own wings
+
+Open a roll in the Cutting Room or weave a length. Finish any chalk plan, then choose **Cut or rig a wing** at the school. Each wing uses a two by two square and leaves the rest on the board. Keep four at a time. You can also go back to the loan wing.
+
+| Move | Weave | Weft | Effect |
+| --- | --- | --- | --- |
+| Hop one post | Tabby | Cotton | Keep speed but fly just one post |
+| Turn a gust | Twill | Hemp | Reverse the winds |
+| Drop anchor | Basket | Linen | Set speed to one |
+| Fly flat | Satin | Silk | Ignore winds |
+| Thermal turn | Figure | Nettle or goat hair | Gain two height |
+| Loop down | Felt | Wool | Lose two height for free |
+
+All wings start with two line. Gain one each for hemp or silk warp, weaving quality two and fast dye. A hand-set draft achievement or sewing-room lease adds one line. Add one extra trick per cut wing using Waxed sewing thread, Woven tape, Bobbin lace, Lift tape or a Ball of plaited tow.
+
 ## Connections
+
+- [The Fall of Gull Lane](loom.md) in Twelve Towers takes saved drafts as feed for a street engine. Even a copied tabby works. Its Reel of figured sky adds Turn a gust, and the Practice kite adds one line. Keep them in your pack. A pair of long wings from Kit can turn a fall sideways there.
+- Opening the Drop House underframe adds **A cable to Gull Lane** after your first flight. Complete it and commission Up school on Gull Lane to travel directly between the two schools.
 
 - [Field margins](flora.md) supplies fibres and dye plants. At [Candle Fen](fen.md) Enid’s tow spins like nettle. Fit Ibb’s cape to tow without owning a coracle.
 - [The Ninth Daughter](silk.md) issues warp and weft in the Counting House. Fit Dene’s gown to bring two bolts to her infirmary. A hand-set draft can shorten the boiler work.
 - [The Royal Steps](reef.md) supply boat cotton and accept canvas for working sails. Fit Ban Ko’s apron to double the rice from bread shipments.
 
 ## Spoilers
+
+### The Yellow House
+
+Fly The empty bed, then The wire across the Orr to earn Kit’s long wings. On the Yellow House flight, each star brings one household down. You keep the ones you’ve caught between successful flights. To catch all five at once use Glide, Haul ahead, Slip, Glide, Pull up, Slip, Glide.
 
 ### The common and the register
 

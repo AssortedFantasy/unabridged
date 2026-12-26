@@ -10,7 +10,14 @@ const all=[start,'loom:down',streets.map(s=>trip(s.id,s.cut))]
 const works=['loom:step','go:loomWorks']
 const empty=l('run watch empty')
 const call=i=>[c=>Math.floor(c.time/4)===i?'loom:team':'loom:bell'+i,c=>c.f.pairs.includes(c.f.rota[i])?'wait':'loom:team']
+const flight=(id,moves)=>['cloth:launch'+id,...[...moves].map(k=>'cloth:fly'+['coast','dive','climb','slip','brake','lift','race']['gdcsblr'.indexOf(k)])]
+const backToSchool=['loom:inside','loom:up','go:spire','go:free','go:vine','go:green','go:market','go:clothYard','go:clothLoom','go:clothSchool']
 export const tests=[
+  {name:'Two schools string a cable and fly the weights sideways',steps:[all,works,l('feed feed2'),empty,'go:loomSill',
+    l('slate model post'),call(1),backToSchool,flight('green','ggg'),flight('gull','dsglsgb'),
+    flight('oven','ggds'),flight('spool','rlbsc'),flight('star','grcdsb'),flight('wire','cldrggcb'),
+    'cloth:aircable',l('cable'),'cloth:aircable',l('inside streetdoor wing')],
+    check:c=>c.f.drop.side===0&&c.has('loomKite')&&c.done('cloth:airgull')},
   {name:'All three engine prizes',steps:[arrival,works,l('feed feed1'),cut('+A+C+B+A+C+B'),empty,
     l('feed feed2'),cut('-CHDCHA'),'loom:swap',cut('+AHBB'),l('trip trip1 run'),'go:loomSill','rest','go:loomWorks','loom:empty',
     l('feed feed0 swap'),cut('+C:B'),'loom:swap',cut('+A+CC+C:B'),l('trip trip3'),empty],

@@ -4,6 +4,8 @@
 // cloth:ibb, dene, ban unlock local favours in Fen, Silk and Reef.
 // cloth:names/drawer and home bring sewing hands out at the Lorn strike.
 // cloth:design and weaver lower material or time costs in industrial work.
+// Flying school at clothSchool. cloth:airwire gives clothGlider. A cable
+// links clothSchool to loomSill once cloth:airgull and loom:up are both set.
 import {items,book,row,addTraits,extra,isFinished,fileLabel} from './cloth/book.mjs'
 import {initial,supplyScene,supplies} from './cloth/supply.mjs'
 import {setup,loomScene,loom} from './cloth/loom.mjs'
@@ -13,6 +15,7 @@ import {flatInit,flatScene,flat} from './cloth/flat.mjs'
 import {tailorInit,tailorScene,tailor,details} from './cloth/tailor.mjs'
 import {marketInit,localScene,catwalkScene,fairExit,markets,routes} from './cloth/market.mjs'
 import {pitScene,stairs} from './cloth/stairs.mjs'
+import {skyItems,schoolInit,schoolText,skyNote,school} from './cloth/school.mjs'
 import tests from './cloth/tests.mjs'
 
 // Keep the label with the exact installed copy even in a room with two
@@ -46,8 +49,9 @@ function household(c,action,old) {
 
 export default {
   id:'cloth',needs:['fen','path'],title:'The Draper’s Yard',guide:{at:'market',text:'Take a fleece through the loom, draft your own garments and follow regional fashions from the cloth yard.'},
-  items,
+  items:{...items,...skyItems},
   places:{
+    clothSchool:{name:'Flying school',links:['clothLoom'],desc:'A runway of red tiles above the Four-Bar Weaving Shed. In a box of torn sleeves a small determined animal is learning to fly.'},
     clothStairs:{name:'The White Stairs',links:['clothTailor','clothCut'],desc:'One stair goes up the outside of the building. A second descends inside. Everyone here has to pass the woman at the foot of the second stair.'},
     clothYard:{name:'Draper’s Yard',links:['market'],desc:'Two long sheds shut out the noise of the market. Everything in the yard has a price, including the contents of the basket under the cutting table.'},
     clothPens:{name:'Pell’s Shearing Board',links:['clothYard','fell'],desc:'The road climbs to a fold on the lower fell. A pile of folded hurdles reaches to the roof. The boards have been scrubbed clean for shearing.'},
@@ -59,8 +63,9 @@ export default {
     clothTailor:{name:'Sisters’ Fitting Room',links:['clothYard','clothCut'],desc:'The mirror came from a house clearance. An old man’s name and the sum of his debts are written in pencil on the back.'},
     clothRoad:{name:'The Packet Room',links:['clothYard'],desc:'Letters from the factors are sorted by road and threaded on strings. A cart stands in the alley with its wheels off for repair.'}
   },
-  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[],repeats:0}),
+  init:()=>({...JSON.parse(JSON.stringify(initial)),...setup(),...dyeInit(),...marketInit(),...flatInit(),...tailorInit(),...schoolInit(),group:'',cut:null,number:0,labels:{},storage:{},sewn:[],collections:[],recipes:[],repeats:0}),
   actions(c,add) {
+    if(c.at==='clothSchool')return school(c,add)
     if(c.at==='clothYard') {
       const act=row(add,'Draper’s Yard')
       act('help','Ask the cutter where to start','Learn how to make or buy cloth.',()=>{
@@ -71,6 +76,7 @@ export default {
     supplies(c,add);loom(c,add);dye(c,add);cut(c,add);flat(c,add);tailor(c,add);markets(c,add);routes(c,add);stairs(c,add)
   },
   scene(c) {
+    if(c.at==='clothSchool')return schoolText(c)
     if(c.at==='clothYard')return 'Open market cloth at the Cutting Room for a quick start. For a full length, start at Pell’s Shearing Board. '+c.f.rolls.length+' lengths on the rack.'
     return [supplyScene(c),loomScene(c),dyeScene(c),cutScene(c),flatScene(c),tailorScene(c),catwalkScene(c),localScene(c),pitScene(c)].filter(Boolean).join('\n\n')||undefined
   },
@@ -80,6 +86,7 @@ export default {
     if(f.cut)return 'Finish marking the '+book[f.cut.k].name.toLowerCase()+' at the Cutting Room in Draper’s Yard.'
     if(f.ledger&&!f.shepherd)return f.witness?'Settle Madra’s claim at Pell’s Shearing Board.':'Find the road crew at Houndfell for Madra.'
     if(f.first&&!f.number)return 'Weave or open a length at the yard and cut a piece. Ask at the Fitting Room for orders.'
+    return skyNote(c)
   },
   after(c,a,prev) {
     fairExit(c,prev)

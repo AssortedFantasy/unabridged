@@ -63,6 +63,9 @@ export default {
     }
     if(c.at==='loomSill'){
       add('inside','Return to the underframe',{group:'Travel'},()=>{c.move('loomFrame');c.log('The step goes by under your heels.')})
+      if(c.done('loom:up')&&c.done('cloth:airgull'))add('cable','Ride the cable to flying school',{group:'Travel'},()=>{
+        c.move('clothSchool');c.log('For the length of a prayer you have a view down the chimney of every house between the towers and Brackenford.')
+      })
       landing(c,add)
     }
     if(c.at==='loomWorks')engineer(c,add)
