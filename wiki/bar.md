@@ -64,7 +64,7 @@ The mill and quay each drain one foot before testing the banks. Equal is safe. Y
 
 ### Passing a law
 
-After four watches, pay claims out of four shares plus one for every two safe watches. Breach, last choice, each forced order and an outstanding covenant each cost one. Visit a property for relief or to keep your word. Old precedents may help. You can reconsider payments until you pass **one permanent statute**. Settle both sponsors’ claims first.
+After four watches, pay claims out of four shares plus one for every two safe watches. Breach, last choice, each forced order and an outstanding covenant each cost one. Visit a property for relief or to keep your word. Old precedents may help. Each account separates the original claim, local relief and payments. You can reconsider payments until you pass **one permanent statute**. Settle both sponsors’ claims first.
 
 | Statute | Sponsors | Once per criminal hearing |
 | --- | --- | --- |

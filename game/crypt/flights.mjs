@@ -1,9 +1,9 @@
 // The Cut Stair. At any refuge or 1D4 call the two flights. :teeth unlocks
 // chalk on maze boards. :flights licenses custom bridges. :jaw can connect
 // 2B2 to mazeTrain after maze:mouth. Shortcuts never alter flow or freight.
-import {here,code,title,id} from './atlas.mjs'
+import {here,code,title} from './atlas.mjs'
 import {around,dirs,camp,pass} from './stone.mjs'
-import {page,riskText} from './base.mjs'
+import {page,riskText,stride} from './base.mjs'
 import {first,scores,march,glyph,finish,token,advise,location,register} from './duets.mjs'
 
 export const flightStart=()=>({flights:[],records:{},voices:[],flight:null,bridge:[],rigging:[]})
@@ -171,6 +171,7 @@ export function flightMenu(c,add,field){
   if(f.counter.length)links.push(f.counter)
   const targets=new Set(links.filter(x=>x.includes(n)).flat().filter(k=>k!==n))
   for(const k of targets)add('echoStep'+k,'Take the double stair to '+title(k),{group:'Twin flights',hint:riskText(c,k,field[k])},()=>{
-    c.move(id(k));c.log('The other flight is full of people going the same way.')
+    c.log('The other flight is full of people going the same way.')
+    stride(c,k,field)
   })
 }

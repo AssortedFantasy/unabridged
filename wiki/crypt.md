@@ -63,7 +63,7 @@ At a refuge, the Cut Stair or the Bridge of Teeth, choose **Ring the Cut Stair**
 
 Your tunnels and sluices change the routes. An open passage or gap carries the sound. A wall stops only the blocked file. Hold one side still with a knot, free in sunlight. Undo freely, listen ahead for a hint, or try the plaster cast to hear the original routes. Return to the room to pause. A score lasts up to 96 bells.
 
-Completed scores open two-way stairs between the destinations. After six you can also link any two rooms you’ve visited. Pin one on the survey, stand in the other and compose a private stair. White goes in exactly the opposite direction. You have 16 knots. A new successful composition replaces the old crossing. Stairs carry you and the night coach. Fields and freight still follow the tunnels. The usual arrival hazards apply.
+Completed scores open two-way stairs between the destinations. After six you can also link any two rooms you’ve visited. Pin one on the survey, stand in the other and compose a private stair. White goes in exactly the opposite direction. You have 16 knots. A new successful composition replaces the old crossing. Stairs carry you and the night coach. Fields and freight still follow the tunnels. Each crossing on foot counts as one step. Check the arrival hazards in both directions. A stair survives your defeat.
 
 ### Night coach
 

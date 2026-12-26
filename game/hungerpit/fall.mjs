@@ -49,10 +49,13 @@ function option(c,l){
   const r=c.f.r,x=skill(c)
   return cross(r,l,x,r.race?raceStep(r,l):r.nurse?nursingStep(r,l):null)
 }
+// A Shield-bearer's watch pays for the rescue in mud.after, after the
+// steering action. Finish the landing here or a rescued player misses town.
+const watched=c=>c.state.flags.mud?.guard>0
 function summary(c,p){
   const a=[p.delta]
   if(p.damage)a.push('−'+p.damage+' health')
-  if(!p.r.root||p.damage>=c.hp)a.push('FATAL')
+  if(!p.r.root||p.damage>=c.hp)a.push(watched(c)?'Uses a Shield-bearer’s watch':'FATAL')
   return a.filter(Boolean).join(', ')||'no change'
 }
 function advance(c,l){
@@ -62,7 +65,13 @@ function advance(c,l){
   c.log('Ring '+r.ring+' · '+lanes[l]+'. '+p.line+' '+delta+'.')
   for(const n of p.hits)c.hurt(n)
   if(!r.root)c.hurt(c.hp+5)
-  if(!c.hp)return
+  if(!c.hp){
+    if(!watched(c))return
+    if(!r.root){
+      r.root=1
+      c.log('A shield catches the broken turf. One long root curls round the strap and takes your weight.')
+    }
+  }
   if(r.ring===9&&r.guest==='pip'){
     finish(c,'son')
     cash(c)

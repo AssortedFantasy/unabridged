@@ -66,7 +66,7 @@ function rim(c,add){
   }
 }
 export default {
-  id:'hungerpit',needs:['hunger'],title:'The Falling Pasture',guide:{at:'red',text:'At the Shears, ride a falling hillside into a bottomless pit in search of Gilly’s lost cow.'},
+  id:'hungerpit',needs:['hunger','mud'],title:'The Falling Pasture',guide:{at:'red',text:'At the Shears, ride a falling hillside into a bottomless pit in search of Gilly’s lost cow.'},
   places,items,init,tests,
   scene(c){
     const f=c.f

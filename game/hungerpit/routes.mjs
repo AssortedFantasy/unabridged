@@ -3,7 +3,11 @@ const trek=(...steps)=>[road,...steps.map(s=>typeof s==='number'?'hungerpit:lane
 const cow=['herder',2,1,1,'soup',1,1,'soup',1,'lark',0,1,1]
 const town=[...cow,'soup',2,'dig',2,'dig',1,'pip']
 const run=[...town,'dairy','run','light',0,1,'dig',2,'feed',2,'feed',1,'feed',1,0,1,0,1,1,2,'weigh']
+const watch='path:past path:pastsiege path:trainblade path:takeedge mud:face mud:winter mud:hunt go:green mud:speak mud:believe mud:draft go:market mud:draft go:quay mud:tarn wear:mudCord mud:paper go:market go:green mud:shoes go:inn'.split(' ')
+const torn=trek('herder','salad',2,2,'soup',2,'patch',1,'dig',1,2,'soup',1,0,'soup',0,1,1,2)
 export const tests=[
+  {name:'A shield catches the last root at Goodwife',steps:[watch,torn,'hungerpit:run'],check:c=>c.hp===1&&c.f.city&&c.f.r.race&&c.f.r.root===1&&!c.state.flags.mud.guard},
+  {name:'No watch at the twelfth ring',steps:[watch.filter(k=>k!=='mud:shoes'),torn],check:c=>c.at==='inn'&&!c.f.city&&!c.f.r&&c.f.drift.at===12},
   {name:'Green food',steps:trek('herder',2,2,1,1,1,1,0,1,1,2,'dig',2,'dig',1,'drove','run'),check:c=>c.done('hungerpit:drove')&&c.f.r.drove&&c.f.r.herd>=4},
   {name:'cow',steps:['go:green','go:market','buy:rope','go:green','go:inn',trek(...cow,'land','sell','whistle','hunter','call')],check:c=>c.f.home&&c.f.r.cats===2&&c.count('coin')===20},
   {name:'two families',steps:trek(...town,'land'),check:c=>c.f.home&&c.f.pip&&!c.f.dairy},

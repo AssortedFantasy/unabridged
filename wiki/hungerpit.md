@@ -17,6 +17,8 @@ Defeat or cutting loose after ring 1 leaves a single castaway pasture. A new wre
 
 ## Connections
 
+A Shield-bearer’s watch from [The Long Freeze](mud.md) can catch a fatal fall. You land with one health. If the turf tore, the shield holds one root together. The steering forecast tells you when a choice would spend a watch.
+
 Pack a loaf at the rim for emergency roots and fullness. An Apron lunch from [The White Apron](feast.md) or Cradle milk from [The Long Kennel](hunt.md) gives a stronger reserve. Singing gut from the kennel replaces a rope and one of the two pearls for a whistle. It calls one stoat each trip.
 
 After a successful ride home, you can start [Hare Month](hunger.md) even if you have a different past. At Rill, get a running block and wear it for six roots and an extra shell. Pack a flood loaf for full roots, four clover and three fullness. Bring plated shells back to the basket line. Wear the tongs from Rill’s last kitchens when launching to restore two roots the first time they run out.

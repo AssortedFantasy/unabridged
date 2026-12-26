@@ -15,6 +15,9 @@ const occupied=[start,turn(0,0),path('time year0 year0 usehold pass'),Array.from
   path('house kin3 oath back embassy offer2 match3 warhorn')]
 const ride=(a,b)=>path('time year'+a+' year'+b+' gate'+a+' pass')
 export const tests=[
+  {name:'Vesper’s lamplighter and the hanging fields',steps:[start,path('@crownVesper work @crownHall'),turn(3,2),
+    path('@crownVesper commons work @crownHall'),turn(3,3),path('@crownVesper')],
+    check:c=>c.at==='crownVesper'&&c.f.fiefs[3].law==='commons'&&c.f.fiefs[3].work===2&&c.f.stock[0]===3&&c.f.stock[3]===13},
   {name:'one wedding and four occupied roads',steps:[occupied,ride(0,2),ride(2,1),path('embassy aid2 back'),ride(1,2),ride(3,0)],
     check:c=>c.done('crown:sortie')&&c.has('crownFang')&&c.f.fiefs.every(d=>!d.taken)&&c.f.war.houses[2].keep===2},
   {name:'the horn recalled',steps:[occupied,path('time year0 year2 gate0 undo year2 pass')],

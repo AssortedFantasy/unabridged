@@ -22,6 +22,14 @@ const petitions=[
  ['The sexton has not been paid since the last tree came into flower.','Sell the pear harvest','One pear in every basket is covered with writing. The fruit dealer makes a separate offer for those. You get enough for the sexton’s wages and a new pair of boots.'],
  ['A little tug is stranded in the middle of a field of beans.','Dig out the buried channel','You put a spade through the turf and the water comes up singing. The little tug toots at you in passing with her deck piled high with beans.']
 ]
+// A petition can settle only one of several shares. Keep its outcome visible
+// while the rest are being negotiated and when the player returns after court.
+const afterHelp=[
+ 'On fine evenings the veteran brings the drum up on the roof. A little crowd comes to hear him read the names.',
+ 'Five pairs of boots stand outside the miller’s cottage. A bent pin holds the latch down.',
+ 'The sexton leaves his new boots by the first pear tree and walks the rest of the row in his socks.',
+ 'The little tug runs a regular service up the cut. A green bean climbs the whistle cord.'
+]
 const scenes=[
  ['Agnes measures the window for a chair. “On a clear day I shall see the pear tree from here.”','Will opens the window and the gulls come in after him. He has turned the top room into a school of flight.','Jory has arranged the guild’s first meeting in a room so high up that, in her words, every man thinks twice about walking out.','Salt has run up a flag of distress. “The weather is beautiful. I thought I ought to make sure somebody comes when I call.”'],
  ['Agnes is learning to turn the wheels. The whole floor is covered in chalk arrows indicating consequences.','Will has built a little mill of his own at the outfall. It turns a music box which plays the march of the guard at half speed.','Jory’s apprentices are trying on their new aprons. The little one turns slowly round so the whole works can admire the bow.','Salt has chalked port on one wheel and starboard on the other. She is very pleased by the way they answer to the helm.'],
@@ -46,7 +54,13 @@ const unresolved=f=>f.winners.flatMap((p,i)=>claim(f,i)?[p]:[])
 const fund=f=>4+Math.floor(f.saved/2)-f.toggles.length
 const owner=(f,i)=>names[f.winners[i]]
 const account=(f,i)=>lands[i]+' · '+owner(f,i)+' · '+(claim(f,i)?claim(f,i)+' due':'ready to sign')
-const bid=(f,i)=>[f.breach.includes(i)?'Flood damage':'',f.original[i]===0?'Last choice':'',f.compel.includes(i)?f.compel.filter(j=>j===i).length+' forced orders':'',f.bonds.includes(i)?'Covenant':''].filter(Boolean).join(', ')||'No liability'
+function bid(f,i){
+  const forced=f.compel.filter(j=>j===i).length
+  const causes=[f.breach.includes(i)?'flood damage':'',f.original[i]===0?'last choice':'',forced?forced+(forced===1?' forced order':' forced orders'):'',f.bonds.includes(i)?'covenant':''].filter(Boolean)
+  if(!causes.length)return 'No liability'
+  const relief=f.findings.filter(n=>n===i).length,paid=f.toggles.filter(n=>n===i).length
+  return ['Original claim for '+causes.join(', '),relief&&relief+' cleared locally',paid&&paid+' paid'].filter(Boolean).join(' · ')
+}
 const label=f=>statutes.find(s=>s[0]===f.law)
 export const tribunalPlaces={
   barReturn:{name:'Court of the Four Gates',links:['barHall'],desc:'The little door in the panelling opens upon a room at least a hundred miles wide. A woman in a punt puts her pole against the edge of the carpet.'},
@@ -63,7 +77,8 @@ function localText(c,i){
   if(f.phase===1)return 'The windows are shuttered until the reading of the will. '+(f.visits.includes(i)?'The vote · '+view(ranks(4,i)):'Take the poll to use the ballot rule here.')
   return [scenes[i][p],f.phase===2&&!f.met.includes(i)?'“'+vows[p][1]+'”':'',
     f.phase===3?'Water '+f.levels[i]+'/'+f.banks[i]+' ft. Issue orders from the court.':'',
-    f.phase===4?account(f,i)+'. '+bid(f,i)+'. '+petitions[i][0]:'',
+    f.phase===4?account(f,i)+'. '+bid(f,i)+'.':'',
+    f.met.includes('help'+i)?afterHelp[i]:f.phase===4&&claim(f,i)?petitions[i][0]:'',
     f.phase===5?f.breach.includes(i)?'A black line on the wall marks the high water. They have set little brass nails along it.':'The river guard come off duty, singing.':''].filter(Boolean).join('\n\n')
 }
 export function tribunalScene(c){
