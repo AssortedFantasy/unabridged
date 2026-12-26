@@ -8,6 +8,10 @@ import {equip} from './airframe.mjs'
 const origins=['market','quay','pass','free','sun','high','glass']
 const works=c=>worn(c).filter(r=>r.hand&&r.number!=null)
 const garment=(c,n)=>works(c).find(r=>r.number===n)
+export function modelNotice(c,path){
+  if(path.id!=='tour'||garment(c,path.number))return ''
+  return 'The advertised '+(book[path.k]?.name||'garment')+' #'+path.number+' is missing. Put that copy back on before landing or no fashion will be set.\n\n'
+}
 const partners=t=>towns[t][5].split(' ')
 function eligible(c,list){
   if(!list.length)return origins
@@ -37,7 +41,7 @@ export function plans(c){
   return text.join('\n\n')
 }
 function itinerary(c,r,list) {
-  const course={id:'tour',name:'Air fair',tip:'',sky:'',gaps:{},rings:{},margin:{},speed:3,number:r.number,stops:[...list]}
+  const course={id:'tour',name:'Air fair',tip:'',sky:'',gaps:{},rings:{},margin:{},speed:3,k:r.k,number:r.number,stops:[...list]}
   let x=0
   const signs=[]
   for(const t of list){

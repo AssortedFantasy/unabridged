@@ -3,7 +3,7 @@
 import {course,runs,orders,progress,offered} from './courses.mjs'
 import {moves,takeoff,clean,viewPost,advance,describeWing,tricks,plus,manoeuvres} from './flight.mjs'
 import {equip,frames,frameDescription} from './airframe.mjs'
-import {showInit,plans,showChoices,announce,lesson} from './airshow.mjs'
+import {showInit,plans,showChoices,announce,lesson,modelNotice} from './airshow.mjs'
 
 export const skyItems={
   clothYoke:{name:'Little village',desc:'A carved beam. Knock on any of the five doors and you’ll hear a kettle begin to boil.',slot:'charm',traits:{heart:2,spirit:2},tags:'wood art'},
@@ -43,7 +43,7 @@ function lead(k){
 export function schoolText(c){
   if(c.at!=='clothSchool')return
   const k=c.f.fly
-  if(k.air)return airborne(k)
+  if(k.air)return modelNotice(c,k.air.path)+airborne(k)
   if(k.menu==='rig')return frameDescription(c)
   if(k.menu==='show')return plans(c)
   const w=equip(c)
@@ -149,7 +149,7 @@ export function school(c,add){
   if(k.records.green)add('airshow','Plan an air fair',{hours:0,hint:'Model your own hand-cut clothing above the markets on a packet route.'},()=>{
     k.menu='show';c.log('Kit turns over a school atlas. “The merchants take it in turns holding the other end of the string.”')
   })
-  if(c.done('loom:up')&&c.done('cloth:airgull'))add('aircable','Ride the cable to Gull Lane',{group:'Travel'},()=>{
+  if(c.items.loomKite&&c.done('loom:up')&&c.done('cloth:airgull'))add('aircable','Ride the cable to Gull Lane',{group:'Travel'},()=>{
     c.move('loomSill');c.log('Midge whistles you in. A schoolroom window rushes past close enough to see the answers on the slate.')
   })
   for(const id of runs){
