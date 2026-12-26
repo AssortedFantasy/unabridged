@@ -3,6 +3,7 @@
 // round.mjs owns passive magic, roost.mjs owns flight and goods.
 import {crew,roundNote,stores,chairs,firstChairs,editRound,after,modify,bonuses} from './coven/round.mjs'
 import {outside,onWing,viewRoosts,roosts} from './coven/roost.mjs'
+import {farbank,under,settled} from './coven/farbank.mjs'
 import {tests} from './coven/replay.mjs'
 
 const names=['Aprons','Newcomers']
@@ -36,6 +37,21 @@ function pool(c,add){
   if(!f.circle)return welcome(c,add)
   if(f.menu==='roosts')return roosts(c,add)
   if(f.menu)return editRound(c,add)
+  if(c.done('brew:nightmilk')&&c.items.brewDown){
+    if(!f.members.includes(6))add('doctor','Invite Mally to the circle',{hours:0,hint:'A seventh witch. Her spell harvests garden reagents along the pipes in the map room.'},()=>{
+      f.members.push(6);c.mark('doctor','Seated a physician to countries')
+      c.log('“No oath, thank you, I’m full.” Mally upends her bag, unfolds a town, steps across a bridge between two grains of sand and takes her seat. Change a singer in Write a round to hear her.')
+    })
+    else add('spoon','Ride the spoon to the map room',{hours:0,hint:'Go straight to Blue Pottle.'},()=>{
+      c.move('brewMapRoom');c.log('“Hold on to the handle.” The water goes a very particular blue.')
+    })
+  }
+  if(f.casts)add('dive','Follow the quill to Farbank',{hint:'Visit the streets under the pond. Meet the families of the shadows.'},()=>{
+    c.move('covenUnder');c.log('Bite on the feather. A sudden taste of ink, and your feet meet cobbles.')
+  })
+  else add('teach','Practise the first spell',{hours:2,hint:'Learn the way beneath the pool without having to wear the pin.'},()=>{
+    f.casts=1;c.log('A candle dances between the empty chairs. Your shadow spits out a goose quill with directions to the streets under the pool.')
+  })
   if(!c.has('covenPin'))add('mend','Find another Goose pin',{},()=>{c.give('covenPin');c.log('Yarrow searches the mud with a rake.')})
   add('round','Write a round',{hours:0,hint:'Change signals, animal shapes and seats. Teach the goose to recognise a particular task.'},()=>{
     f.menu='round';c.log('Only one chair listens at a time. The chalk travels down the list, skipping the sleepers, then starts again. A single chair can sing alone.')
@@ -50,30 +66,37 @@ export default {
   id:'coven',title:'The Goose Witches',
   guide:{at:'fen',text:'At Gander Pool your shadow has come loose. Join the Black Aprons or found a coven of your own.'},
   places:{
-    covenPool:{name:'Gander Pool',links:['fen'],desc:'A pond in the shape of a bent knee, foul with feathers. Out on the water six people tread round and round in a circle. Their shadows sit on the bank in a row, eating plums.'}
+    covenPool:{name:'Gander Pool',links:['fen'],desc:'A pond in the shape of a bent knee, foul with feathers. Out on the water six people tread round and round in a circle. Their shadows sit on the bank in a row, eating plums.'},
+    covenUnder:{name:'Farbank',links:[],desc:'A narrow town at the bottom of Gander Pool. Any door opens if you stand on the right patch of shade in front of it. The inhabitants have been coming and going quietly for years.'}
   },
   items:{
-    covenPin:{name:'Goose pin',slot:'charm',tags:'silver relic',traits:{spirit:1},desc:'Equip to work the round. Open at outdoor stations for flight. Remove to suspend your spells.'}
+    covenPin:{name:'Goose pin',slot:'charm',tags:'silver relic',traits:{spirit:1},desc:'Equip to work the round. Open at outdoor stations for flight. Remove to suspend your spells.'},
+    covenFeather:{name:'Farbank pinion',tags:'feather ink black',value:6,desc:'A black flight feather that writes with its own ink. A keepsake of a household under the pool.'},
+    covenShoe:{name:'Shoes for two',tags:'leather',slot:'feet',traits:{stealth:2,speed:2,spirit:1},desc:'Laced from the inside. Each casts a shadow of its own.'},
+    covenDawn:{name:'Lamp of Farbank',slot:'offhand',tags:'glass light',traits:{sight:3,lore:2,focus:2,assay:2},desc:'The wick is a braid of children’s hair. Hold it up to an egg to see what the chick will dream of.'}
   },
   init:()=>({
     twin:'',circle:'',found:false,members:[],chairs:[],pointer:0,beats:0,casts:0,bound:-1,
     menu:'',edit:0,page:0,listen:false,rubbing:null,model:'',hand:null,skin:null,
-    leaps:0,tides:0,lessons:0,milk:0,blood:0,roosts:[],wing:'',fate:''
+    leaps:0,tides:0,lessons:0,milk:0,blood:0,roosts:[],wing:'',fate:'',
+    puzzle:null,bird:false,legacy:[null,null,null,null,null,null],dawn:'',streets:[],origin:'',source:0
   }),
   scene(c){
     const f=c.f
+    if(c.at==='covenUnder')return under(c)
     if(c.at!=='covenPool')return outside(c)&&onWing(c)?viewRoosts(c):undefined
     if(!f.twin)return 'Your shadow is picking its teeth with a goose feather. Your hands are down by your sides.'
     if(!f.circle)return f.twin+' waves at the witches. Two sets of three wave back. Join the old circle or found one with the newcomers.'
     if(f.menu==='roosts')return viewRoosts(c)
-    return [f.circle+' · '+f.twin+' at your heels.',f.menu?chairs(f):roundNote(c),stores(c),f.listen?'Listening for a marked task.':''].filter(Boolean).join('\n')
+    return [f.circle+' · '+(f.fate==='leave'?f.twin+' waves from the roosts.':f.twin+' at your heels.'),f.menu?chairs(f):roundNote(c),stores(c),f.listen?'Listening for a marked task.':''].filter(Boolean).join('\n')
   },
   journal(c){
     const f=c.f
-    if(f.circle)return [f.circle+' at Gander Pool.',roundNote(c),stores(c)].filter(Boolean).join(' ')
+    if(f.circle)return [f.circle+' at Gander Pool.',roundNote(c),stores(c),f.casts&&!f.dawn?'Visit Farbank under the pool. '+settled(f)+'/6 households.':''].filter(Boolean).join(' ')
     if(f.twin)return 'Decide who to sit with at Gander Pool, off Candle Fen.'
   },
   actions(c,add){
+    if(c.at==='covenUnder')return farbank(c,add)
     if(c.at==='covenPool')return pool(c,add)
     if(outside(c))roosts(c,add)
   },

@@ -1,9 +1,22 @@
+import {walks} from './lamps.mjs'
 const g=(...xs)=>xs.map(x=>'go:'+x)
 export const w=(...xs)=>xs.map(x=>'coven:'+x)
 export const start=[g('green','woods','fen','covenPool'),w('name')]
 const pin='wear:covenPin'
 const join=[start,w('join'),pin],found=[start,{id:'coven:found',answer:'Twelve Quills'},pin]
+export const street=(i,j=0)=>w('street'+i,...walks[i][j].map(n=>'lamp'+n),'accept'+j)
+export const crossing=[join,w('teach','dive'),street(0)]
+export const dusk=(j=0)=>[crossing,...[1,2,3,7,4,5,6,8].map(i=>street(i,j))]
 export const tests=[
+  {name:'Mally plays the spoons',needs:['brew'],steps:[
+    crossing,w('wake'),g('fen','brewHouse','brewMapRoom'),'brew:maps','brew:model6',...Array.from('03201241',k=>'brew:pipe'+k),'brew:settle1',
+    g('brewHouse','fen','covenPool'),w('doctor','round','edit0','elect6','first','back','finish'),g('fen')
+  ],check:c=>c.has('brewKnot')&&c.f.source===2&&c.done('coven:doctor')},
+  {name:'a street after the posts come down',steps:[dusk(),w('wake'),g('fen','woods'),'wood',w('open','nest','fold'),g('fen'),w('open','nest','pool','dive','fromfen','towoods'),
+    ...Array.from({length:9},(_,i)=>c=>c.f.puzzle.path[i]?'coven:lamp'+c.f.puzzle.path[i]:'wait'),
+    w('accept0','wake','roosts','dropwoods','dropfen','fold'),g('fen'),w('open','crosswoods')],check:c=>c.at==='woods'&&c.f.streets.length===1&&!c.f.roosts.length},
+  {name:'bring Farbank into daylight',steps:[dusk(),w('wake','round','edit3','harmony','back','finish')],check:c=>c.f.bound===3&&c.has('covenDawn')&&c.f.members.length===6},
+  {name:'let the shadows leave',steps:[dusk(1),w('street5','trick1','lamp3','trick0','lamp6','undo','undo','quit','wake')],check:c=>c.f.dawn==='below'&&c.done('coven:leave')&&c.has('covenFeather',6)},
   {name:'apron string',steps:[join,g('fen','woods'),'remove:covenPin',g('fen'),pin,g('woods')],check:c=>!c.f.leaps&&c.hour===15&&c.f.pointer===1},
   {name:'a beaver in the rain',steps:[found,g('fen')],check:c=>c.f.circle==='Twelve Quills'&&c.rank('craft')===3},
   {name:'third hand',steps:[found,w('round','edit0','flip','modelknife','back','finish'),g('fen'),'wear:knife'],check:c=>c.rank('blade')===1&&c.f.hand.item==='knife'},

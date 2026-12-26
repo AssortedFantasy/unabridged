@@ -30,6 +30,7 @@ export const signsOf={
   oil:[2,0],ink:[4,2],iron:[2,5,'Shell'],gem:[4,4,'Eye'],knife:[1,2],
   brewMoth:[3,4,'Eye'],brewOil:[2,4,'Flame'],brewStar:[5,3,'Wing'],
   fenWax:[0,2,'Flame'],fenPearl:[4,5,'Shell'],
+  covenFeather:[3,4,'Wing'],brewBorder:[5,4,'Eye'],
   deepPearl:[5,2,'Flame'], deepShell:[5,3,'Wing'],cragPearl:[4,5,'Eye'],
   belowGlass:[4,2,'Eye'], belowBallast:[5,4,'Shell'], belowBell:[5,3,'Wing'],
   feastFig:[0,4,'Root'],feastGrape:[0,1,'Fang'],feastCurd:[5,0,'Root'],feastCap:[0,5,'Shell'],

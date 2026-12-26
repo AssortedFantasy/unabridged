@@ -39,6 +39,29 @@ Beak can conduct a six-batch series while you travel. Make six distinct pairs yo
 
 At **the Pelican**, the sun goes forward and the moon goes back. Each light moves one sign from a lowered fin or two from a raised one. Both leave together. Each departure flips its fin, so a shared starting fin flips twice. Land together to make the goods of that sign, or exchange places for a different prize. Dry beats cost nothing and show exactly what will happen. A real flight costs one spent earth and leaves your starting setup intact.
 
+### Treat a country
+
+Enter **The map room** from Blue Pottle. Mally’s patients are whole countries. Practise on a small model until you like the outcome. Only accepting a settlement makes it permanent. The first two countries are available straight away.
+
+Before each tide choose one pipe. Lift up to three stain from its first dish, clean one and pass what’s left to its second dish. **Link** by starting where the previous pipe ended to lift and clean one more. A pipe cools for one turn. Each point over five at the end of a tide counts as one spill. Four spills altogether ruin the model. The previews include the tide, the local rule and any ink you’ve selected. You can undo the entire attempt.
+
+| Pipe family | Change to the pour |
+| --- | --- |
+| Salt | Block two incoming points here |
+| Cordial | Clean one extra |
+| Mercury | Lift one extra |
+| Glass | Exchange both dishes after pouring |
+| Sulphur | Burn one at the outlet after pouring |
+| Vice | Clean two extra, add one at the opposite sign from the inlet |
+
+Fire a marriage to unlock that pipe or copy a suitable ingredient in the cabinet. Ink lets you reverse the pipes, clean everything lifted or stop the tide at the outlet for one pour. Hearth, a travelling nursery animal, Beak’s completed papers and a Farbank pinion each add one ink to the starting two.
+
+### House calls and the double boiler
+
+Equip **Map on a spoon** at a treated country’s home. Each day choose the local dose or a trip back to the map room carrying supplies. Finish its model with at least three links and no spill to double returning supplies and open a third option, cutting an Inch of frontier. Practice counts. Each first settlement and each first clean three-link finish also give an inch.
+
+Pick two treated countries in the double boiler. You can use the same one twice. Pay an inch or two spent earth and the garden reagent matching the first sign. Four hours later the first product is ready. The second sign steps forward every four hours for a first settlement or backwards for a second. Draw once at the boiler or on a house call. You can instead wear both countries’ traits for 24 hours with the spoon. Drawing produces the actual item but doesn’t teach the recipe.
+
 ## Connections
 
 Take pure salts to [the wash house](form.md) through Blue Pottle for permanent body changes or wearable instruments. A pure salt gives four grains in the steam vault. Drawing an essence costs three.
@@ -46,8 +69,26 @@ Take pure salts to [the wash house](form.md) through Blue Pottle for permanent b
 - Try bog mint and bread for Red clover. It heals five after each of five wounds. Pair it with Leech vice to earn coin from injuries.
 - [Candle Fen](fen.md) wax sheds a Flame salt and talking pearls shed Shell salt. Many ingredients from [the kitchen](feast.md), [Mallow End](plot.md), [the hunt](hunt.md) and [Houndfell](pack.md) also yield extra salt. Check the ingredient hint before spending it.
 - The Pelican turns spent earth into provisions, metal, gems and other supplies. Bind any pure salt except Root to unlock salt production. Bind all five to unlock fine work.
+- Open Farbank with [the Goose Witches](coven.md) for an extra patient. Each Farbank pinion also works as Wing and Eye in the Marriage Still with a spare Wing salt. An Inch of frontier has Shell skin and Eye marrow and sheds Eye salt.
 
 ## Spoilers
+
+### A clean circuit
+
+To unlock both settlements on a country’s first visit, finish with at most one spill and no more than three in the named dish. The following routes also earn the extra border. Restore the garden pipes. Read the **first sign** of each pipe below. Use Strain just before any bold inlet.
+
+| Patient | Home | Inlets | First or second daily dose |
+| --- | --- | --- | --- |
+| The family wood | Hartwood | Root Flame Wing Fang Root Flame | Red clover or Witch rye |
+| The white jaws | Shingle Bay | Shell Root Flame **Wing** Shell Eye Fang | Gilt jaw or Livery of wolves |
+| An honest fire | Copper Delve | Wing Shell Eye Flame Wing Shell Flame | High summer or Sun beetles |
+| The autumn migration | Windward Steps | Root Flame Wing Shell Eye Shell Eye Wing | Half a league or Wall of rain |
+| The right of likeness | Last Court | Shell Eye Fang Shell Eye Fang Shell Eye | Cat’s cradle or Borrowed tutor |
+| The parcel boats | Stillwater | Wing Shell **Eye** Fang Root Flame Wing Shell | Stone in a shoe or Great turtle |
+
+For Night milk, pipes reverse every other turn. Use the pipe **normally starting** at Root, Wing, Flame, Root, Fang, Flame, Eye, Fang. Either settlement opens a route to Gander Pool and lets Mally join your coven.
+
+After the six ordinary cases, treat the kiln. Use Wing, Shell, Fang, Root, Flame, Wing, Shell, Fang, Root, Fang. Both endings give Physician’s sleeves. Turn it inside out for double bottled products or put in a door for free use of the boiler.
 
 ### Recipes
 

@@ -12,8 +12,11 @@ export const crew=[
   {name:'Gant',trade:'the chorus boy',gift:'Second voice',help:'Double the first skill gain this turn and next time, up to 3 extra each. Unused lessons wait, up to 4.',
     skin:'Fox',traits:{heart:3,guile:2,speech:3,luck:2},voice:'Gant sings your part an octave below you.'},
   {name:'Kiel',trade:'the ferryman',gift:'Home by water',help:'Catch 2 tides, up to 6. Spend them at outdoor stations to fly to roosts, send for supplies or call the pool.',
-    skin:'Heron',traits:{lore:3,spirit:3,sight:2,focus:2},voice:'Water slaps against the soles of your shoes.'}
+    skin:'Heron',traits:{lore:3,spirit:3,sight:2,focus:2},voice:'Water slaps against the soles of your shoes.'},
+  {name:'Mally',trade:'physician to countries',gift:'Little river',help:'Give one garden reagent and follow its pipe in Blue Pottle’s map room. Change the starting sign here.',
+    skin:'Dragonfly',traits:{assay:3,focus:2,sight:3,luck:1},voice:'A thimbleful of floodwater vanishes into your pocket.'}
 ]
+const garden=['brewKnot','brewMolar','brewFly','brewDown','brewLens','brewShuck']
 export const stations='woods fen pass mine ruin quay coast free vine high sun fell under court sky still clock rim jade steppe frost red glass spire ink bone orchard veil brass'.split(' ')
 export const stock='iron ink oil cloth rope ore fish bread salt herb wood'.split(' ')
 const signs={
@@ -34,7 +37,19 @@ const traits=t=>Object.entries(t).map(([k,n])=>'+'+n+' '+k).join(', ')
 const isOpen=f=>f.chairs.some(x=>!x.off)
 const mode=chair=>crew[chair.who]
 const gift=chair=>chair.skin?mode(chair).skin:mode(chair).gift
-const effect=chair=>chair.skin?traits(mode(chair).traits)+' for 6 timed turns. Replaces any other animal.':mode(chair).help
+const stronger=(f,x)=>f.bound===x.who||f.legacy[x.who]===Number(x.skin)
+const effect=(f,x)=>{
+  const strong=stronger(f,x)
+  if(x.skin)return traits(mode(x).traits)+' for '+(strong?9:6)+' timed turns. Replaces any other animal.'
+  const help=mode(x).help
+  if(!strong)return help
+  return [
+    help.replace('Bank 2','Bank 3'),help.replace('further 7','further 10'),
+    'Make three copies of ordinary goods, one per timed haul including this one. Store up to 4.',
+    help.replace('8 timed','12 timed'),'Up to three lessons, one per skill gain including this one. Double the first skill gain, up to 3 extra each. Store up to 4.',
+    help.replace('Catch 2','Catch 3'),help.replace('one garden reagent','two garden reagents')
+  ][x.who]
+}
 const describe=(f,i)=>{
   const x=f.chairs[i]
   return (x.off?'Sleeping · ':f.pointer===i?'Next · ':'')+mode(x).name+' · '+sign(f,x.when)+' → '+gift(x)
@@ -76,7 +91,7 @@ function advance(f){
 }
 function fire(c,x){
   const f=c.f
-  const n=f.bound===x.who?3:2
+  const n=stronger(f,x)?3:2
   if(x.skin)f.skin={who:x.who,left:n*3}
   else switch(x.who){
     case 0:f.leaps=Math.min(6,f.leaps+n);break
@@ -85,6 +100,14 @@ function fire(c,x){
     case 3:f.hand={item:f.model,left:n*4};break
     case 4:f.lessons=Math.min(4,f.lessons+n);break
     case 5:f.tides=Math.min(6,f.tides+n);break
+    case 6:{
+      const kit=c.state.flags.brew?.country?.kit
+      if(kit&&c.items[garden[f.source]]){
+        const key=garden[f.source];c.give(key,n-1);f.source=kit[f.source]
+        c.log('Mally puts aside '+(n-1)+' '+c.item(key).name+'. Next · '+c.item(garden[f.source]).name+'.')
+      }
+      break
+    }
   }
   const first=!f.casts
   f.casts=Math.min(999,f.casts+1)
@@ -159,19 +182,25 @@ export function editRound(c,add){
     menu('flip',x.skin?'Cast '+mode(x).gift:'Wear '+mode(x).skin,()=>{
       if(x.skin&&x.who===3){f.menu='gear';f.page=0;c.log('Choose unworn gear. Keep it in your bag to receive its traits.')}
       else{x.skin=!x.skin;c.log(describe(f,i))}
-    },effect({...x,skin:!x.skin}))
+    },effect(f,{...x,skin:!x.skin}))
     if(x.who===3&&!x.skin)menu('trace','Change model · '+c.item(f.model).name,()=>{f.menu='gear';f.page=0;c.log('Jo spreads a sheet of paper under your bag.')})
+    if(x.who===6&&!x.skin&&c.items.brewDown)menu('source','Change source · '+c.item(garden[f.source]).name,()=>{
+      f.source=(f.source+1)%6;c.log('The river now begins with '+c.item(garden[f.source]).name+'.')
+    },'Cycle through the six garden reagents.')
     menu('off',x.off?'Wake this chair':'Skip this chair',()=>{
       x.off=!x.off;if(current(f).off)advance(f);c.log(describe(f,i))
     },'Sleeping chairs take no turns.')
     if(!x.off&&f.pointer!==i)menu('first','Start here next',()=>{f.pointer=i;f.beats=0;c.log(roundNote(c))})
+    if(f.fate==='join'&&f.bound!==x.who)menu('harmony','Sing harmony with '+mode(x).name,()=>{
+      f.bound=x.who;c.log('Together you can strengthen either of '+mode(x).name+'’s spells.')
+    },'Strengthen this witch’s gifts and animal in place of '+crew[f.bound].name+'’s.')
     for(const id of f.members)if(!f.chairs.some(y=>y.who===id))menu('elect'+id,'Seat '+crew[id].name+' here',()=>{
       x.who=id;x.skin=id===3&&!f.model;c.log(describe(f,i))
-    },crew[id].help,'Exchange seats')
+    },effect(f,{who:id,skin:id===3&&!f.model}),'Exchange seats')
     menu('back','Return to all chairs',()=>{f.menu='round';c.log('You put the chalk down.')})
     return
   }
-  f.chairs.forEach((y,j)=>menu('edit'+j,describe(f,j),()=>{f.edit=j;f.menu='chair';c.log(mode(y).name+' offers the chalk.')},effect(y)))
+  f.chairs.forEach((y,j)=>menu('edit'+j,describe(f,j),()=>{f.edit=j;f.menu='chair';c.log(mode(y).name+' offers the chalk.')},effect(f,y)))
   menu('listen',f.listen?'Stop listening':'Mark my next task',()=>{
     f.listen=!f.listen;c.log(f.listen?'Wear the pin. The next timed task except travel, wait, rest or witchcraft becomes your mark.':'The goose tucks its head under its wing.')
   },'Record an exact action to use as a signal. Replaces any earlier mark.')

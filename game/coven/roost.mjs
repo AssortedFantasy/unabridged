@@ -33,6 +33,15 @@ export function roosts(c,add){
     })
   }
   if(!home){
+    for(const pair of f.streets)if(pair.includes(c.at)){
+      const end=pair.find(k=>k!==c.at)
+      add('cross'+end,'Cross to '+c.place(end).name,{group:'Streets of shade',hours:0,hint:'Free in either direction.'},()=>{
+        close();c.move(end);c.log('For a moment both towns lie against each other like leaves pressed in a book.')
+      })
+      add('unpick'+end,'Unpick street to '+c.place(end).name,{group:'Streets of shade',hint:'Lose this connection. Build another between roosts at Farbank.'},()=>{
+        f.streets=f.streets.filter(p=>p!==pair);c.log('The shadow of a street curls up and blows away.')
+      })
+    }
     // Always a way to get back to the hall, even for the first visit to each station.
     if(!f.tides)add('trudge','Follow the geese to Gander Pool',{hours:3,hint:'No tide needed.'},()=>{
       close();c.move('covenPool');c.log('They walk in single file. The smallest goes last and waits whenever you stop.')
