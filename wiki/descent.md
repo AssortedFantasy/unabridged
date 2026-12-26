@@ -13,7 +13,31 @@ Choose a compass direction to make it the floor. Everyone slides until blocked, 
 
 You can undo the last 24 falls, restart a cabin or ask Bess for routes from the beginning. Returning to the winch saves your position until you enter another cabin. Revisit a cleared cabin to take its seal or earn a white wing by taking the seal within the listed number of falls without using hooks. Nothing expires while you’re away.
 
+### The hearing
+
+After three rescues, bring the crew together by the stove. Read the seals and present one that challenges a witness’s account. Wrong answers cost nothing. Some witnesses are further down in the ship. Keep going if you want to hear all six.
+
+### Flights
+
+Once the pitch kitchen is clear you can fly the ambulance. Further down the ship you can find a quarry for the hunt. Choose a fitting, then a route. The direct and steep routes can have different objectives. A steep route adds two coin to the final pay. After each field you can patch 4 hull or take another fitting.
+
+Check each direction’s forecast. First comes the fall, then any extra fall in a gale, then gunfire along the named row or column. Shots clear loose bodies and cost 1 hull for each person hit. Teeth, fast shot and striking falcons cost 2. You can hold course to wait for the guns. Watch for a second wave in combat. You need to survive the whole turn even if you complete the objective.
+
+You start each field with full breath. Turn through a right angle between falls to refill 1. Whistle orders are immediate. Kick to step Y one open square, hook to hold any body through the fall and wind, trade to change places with an object or spread wings to absorb up to 2 damage. A bell (*) salvaged on a nonfinal field mends 1 hull. You can moor to pause the flight. Losing all your hull or running out of falls without completing the objective ends the attempt.
+
 ## Connections
 
 Carry the Tod braid from [Mount Tod](crag.md) to use a second hook. Five seals earn a falconer’s gauntlet. For all fifteen seals you get Bess’s turning glass. All fifteen cabins earn Tom’s leather rabbit and all fifteen white wings earn a white wing coat.
+
+The double plummet from Mount Tod cancels the second fall in gales. A winding horn from [The drowned railway](deep.md) starts flights with bellows, for extra breath.
+
+## Spoilers
+
+### The order
+
+Show Fera the guest cabin seal, Ed the bath, Pike the sail loft, Stave the sick berth, Tam the long cradle and Albie the ice magazine. To name Albie publicly you need all six signatures and the flight order from the hawk’s mouth. You get cheaper swaps. Exposing the assessor without naming Albie takes that order and three statements including Fera’s, and gives free hooks. Either report is permanent. You can also take 40 coin and a gun fitting for blaming the weather, then buy the report back for 40 and reopen the case.
+
+### Harrow
+
+Clear the hawk’s mouth to hunt Harrow. Win for his jesses and access to the seven flags race. Once you choose, letting him go gives hull repairs for falcons killed during falls and stabling him gives armour on every field. The four-field ambulance earns a Merlin flight engine.
 

@@ -3,8 +3,16 @@ export const start=['go:green','go:market','go:pass','go:high','go:descentCrane'
 export const play=(...xs)=>xs.flatMap(x=>typeof x==='string'?'descent:'+x:x)
 export const save=(i,wax=true)=>play('enter'+i,...holds[i][wax?'gold':'route'])
 export const full=holds.map((_,i)=>save(i))
+const path=s=>play(...s.split(' '))
+const hunt=path('hunt fitarmour route0 moor resume flye flyn flyn fitbarb route0 flyn flyw flys fitline route0 flyn flys flye fitbell route0 flys flys flyw flye')
+const trial=path('run fitarmour route0 flyw flye flye flye flyw flyn fitbarb route0 flyn flyn flyw flye fitkeel route0 flys flyw flye fitchest route0 flyn flyn flye flys flyw flys flye fitline route0 flyn flye flyw fittwins route0 flyn flyn flye flys flyw flys flye fitbell route0 flys flyw flyn flye')
 export const tests=[
+  {name:'stand at the hearing',steps:[start,full,path('evidence next close stove state reopen ask7 show1 show7 enough ask8 show5 enough ask10 show9 enough ask12 show2 enough ask14 show13 enough ask0 show11 enough stand close hunt')],check:c=>c.done('descent:stand')&&c.f.air.mods.includes('twins')},
+  {name:'seventh ribbon',steps:[start,full,hunt,trial,'descent:loose'],check:c=>c.done('descent:flags')&&c.f.harrow&&c.has('descentJesses')},
+  {name:'four sky pilots',steps:[start,full,path('lift fitarmour route0 flyn flyn flyw flyn fitkeel route0 flyn flyw flys flye flyn fitbell route0 flys flyw flyn flye flys fitchest route0 flys flyw flyn flye flys')],check:c=>c.has('descentWing')},
+  {name:'flight tricks and bail out',steps:[start,full,path('hunt fitgun route1 airhelp clamp aim0 trade belay kick belay ward flystay land')],check:c=>!c.f.air&&c.at==='descentCrane'},
   {name:'all passengers, seals and wings',steps:[start,full],check:c=>c.done('descent:wings')&&c.done('descent:clear')&&c.has('descentGlass')},
   {name:'return to the instant',steps:[start,save(0,false),play('repeat','enter0','hook','hook0','s','out','repeat','enter0','undo','release','help','again',...holds[0].gold)],check:c=>c.f.proofs.length===1&&c.f.wings.length===1}
 ]
+
 

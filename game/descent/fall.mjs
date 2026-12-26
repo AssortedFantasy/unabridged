@@ -18,8 +18,9 @@ export function step(b,i,d,sign=1){
 }
 export function erase(b,i){b.tile=b.tile.slice(0,i)+'.'+b.tile.slice(i+1)}
 export const copy=b=>({...b,p:b.p.map(pair=>[...pair])})
-export function fall(old,d,pin=-1){
+export function fall(old,d,pin=-1,air=false){
   const b=copy(old), {p,w}=b, events=[]
+  let damage=0
   const [x,y]=vector[d], score=i=>x*(i%w)+y*Math.floor(i/w)
   const movers=[], floats=[]
   for(let j=0;j<p.length;j++)if(p[j][1]>=0&&j!==pin)
@@ -42,11 +43,23 @@ export function fall(old,d,pin=-1){
           p[target][1]=-1
           events.push('Falcon down '+loc())
         }else if('YS'.includes(hit)&&(k==='F'||k==='O'&&i!==start)){
+          if(air&&hit==='Y'){
+            p[j][1]=-1
+            damage+=2
+            events.push((k==='F'?'Falcon':'Shot')+' hits you '+loc())
+            break
+          }
           return lose((k==='F'?'Falcon takes ':'Shot crushes ')+names[hit]+' at '+loc())
         }else break
       }
       p[j][1]=i=to
       if(t==='^'){
+        if(air&&k==='Y'){
+          damage+=2
+          erase(b,to)
+          events.push('You tear through teeth '+loc())
+          continue
+        }
         if(k==='S'||k==='Y')return lose(names[k]+' fall on teeth at '+loc())
         p[j][1]=-1
         events.push(names[k]+' breaks on teeth '+loc())
@@ -73,7 +86,7 @@ export function fall(old,d,pin=-1){
     a[1]=-1
   }
   const idle=!events.length&&p.every((a,j)=>a[1]===old.p[j][1])
-  return {b,events,idle}
+  return {b,events,idle,damage}
 }
 
 const glyph=t=>String.fromCharCode(t.charCodeAt(0)+0xfee0)
