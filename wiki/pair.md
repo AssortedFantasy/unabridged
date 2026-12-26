@@ -10,9 +10,43 @@ Until you serve supper you can climb into a trunk with Sella, sit for Moth and s
 
 At the rehearsal, place five pastry figures around the table. Seat 3 faces you. Seats 1 and 5 are your neighbours. Lift the last figure to work backwards or go back to the party and resume later. The preview shows which settlements the plan will unlock.
 
+## Saltwich
+
+Once you settle the hall, go to the **porter’s steps** from the hall. This works with any settlement or relationship. You can rehearse here as often as you like until you make your first real promise. The seating order from the wedding still matters.
+
+Four roads of islanders are waiting for you. Promise **H** for a home, **W** for work or **P** for passage. Read the first name on each road from the arrow downwards, wrapping at the bottom. The first leader who accepts your offer comes to the hall. If the very next road’s leader agrees, they come too. The arrow moves to that next road. A clear road breaks the chain. Preview each promise to see exactly who comes.
+
+The Strand floods after three bells, Soap Lane after six, the Walk after nine and Lamp Hill after eleven. A call raises the tide one bell. People still waiting when their road floods leave their trunks behind. You can still call them all and dive for their luggage later. Travel and ordinary time have no effect.
+
+The wedding party takes turns witnessing, starting at seat one and going round again. Spend a seal to use the current witness or to turn to another road for your next call. You can do both. Turn back to the original road or release the witness to cancel before you call. You get three seals, plus one each for promising Joa a boat out loud and for reuniting Joa and Sella.
+
+| Witness | Extra help |
+| --- | --- |
+| Fat | Next guest behind the first, even on another promise |
+| Moth | No rise this call |
+| Joa | All leaders accepting your promise |
+| Sella | The next road's leader can come on another promise |
+| Petal | The first guest’s partner can come from anywhere in any queue |
+
+Your settlement also gives you one free special call. A theatre stops the tide for that call, a divided house also reaches the opposite leader on the same promise, a voyage supplies Fat’s trick and a sale supplies Petal’s. Teaching Joa to swim gives you two more seals on request.
+
+### Keeping promises
+
+After all sixteen arrive, visit them in the register. Keep promises locally with labour or speed up a group with wood for homes, cloth for work and rope for passage. Every two local guests of each kind, rounding up, add a space, lever or air respectively to your diving kit, up to three of each.
+
+Alternatively address a list and deliver it to the Red Cantons, the Free City of Lorn or Rimhaven. This keeps every outstanding promise of the same kind for two coin per person. Those guests live further away and won't help with dives. You can only carry one list. Helping the named guest locally cancels it.
+
+Bring two partners together when you’ve kept both promises and have both trunks. If they travelled on the same promise, they return six coin. Otherwise you get two introductions. One introduction fills a whole list locally or helps fit out the diving tender. Each trunk pays a gift once, whether you open it separately or at a reunion.
+
+### Below the town
+
+Go to the diving tender from the register. Each dive starts on the north edge. Movement costs one air, two against the current. Lift a trunk marked with an asterisk using a lever or two air. Surface anywhere, even out of air. You keep the trunks and your next dive starts with a full supply. You can build three pumps by hand, five extra air each. A basket adds two spaces and a brace adds two levers.
+
 ## Connections
 
 The Fork of the extra guest can be worn in the off hand for +1 Heart and +1 Speech. A travelling friend or lover can also take the lead in [Good Company](bond.md), with a second personal story and additional skills. You can let someone else lead without leaving your partner behind.
+
+Ask the [Nocks at Rimhaven](cousins.md) for two seals once you’ve joined them and another two after any commission. Your first real rescue opens their pilot room once you have access to Mother’s account. Bring back their flag to call in another two seals. School pupils expand local home and work groups to four people per supply. A relief ship does the same for passage and gives two extra air on dives.
 
 After supper you can take a companion anywhere, including the survey stations in [The King’s Survey](atlas.md). A companion can help once per day. Their help improves a skill and uses a supply you can buy in [Brackenford](core.md).
 
@@ -54,3 +88,15 @@ Some disagreements follow your earnings. If you set aside an emergency parcel to
 River guides and sailors who’ve surveyed the seven landings of [the Pear Sea](sail.md) may hear about Joa’s fear of water. Hire an instructor from Joa’s own savings or give a lesson yourself at Orr Ferry or Shingle Bay. Teaching also counts as sharing the work. Once Joa can swim, bring them along to the flood at [Malt End](village.md).
 
 Once you’ve chosen a future, you can invite your companion to share Long Cottage in [Malt End](village.md). Asking them to stay at the hall is temporary. They keep their key and you can pick them up there again. Saying goodbye for good ends the partnership permanently and returns the cottage key. Children and expected births stay in your family book with the original co-parent’s name.
+
+### All sixteen dry
+
+With Fat, Moth, Joa, Sella and Petal seated in that order and the theatre inn open, offer **H**, then use Moth for **P**. Offer **P** again. Use Play for time on a third **P**. Follow with **H H W P H P H W**. All sixteen bring their trunks. You get one coin per dry trunk, and all sixteen earn a Porter’s watch worth two air even in your pack.
+
+Keep every promise for the Porter’s seal. Reunite all eight pairs for the Wedding pen.
+
+### The line
+
+Fit two pumps. Dive from A1, visit all sixteen doors once and finish at D1. March has to come before King and Adair before Badger. One route is **south, east, north, east, east, south, west, south, east, south, west, west, north, west, south**. Tie the line to the lamp before surfacing.
+
+Hear the first wedding on the tender. Make room for the brides to open a free route between the steps and Shingle Bay. Take care of their shadows instead to keep the Lamp of the brides. The choice is permanent.

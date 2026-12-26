@@ -49,3 +49,7 @@ Settle all four to earn Em’s wedding cloth. Help all sixteen people choose a f
 Finish all three commissions. Give each cabin a pair of hosts who are friendly with each other and have at least two trust each. Try Hal and Pug for the folding cots, Vine and Bess for the low cabin and May and Iggy for the chapel. Pass the spoon between May and Iggy at supper to avoid a clash. Change the watch in a finished room if you need a host elsewhere.
 
 Choose the fate of the ship permanently. Launch her for a captain’s coat and a boat between the ship and the Red Cantons. Open a school for a school bell and the ability to teach between neighbours on the same deck.
+
+### The pilot room
+
+Make the first real rescue at [The Wedding Breakfast](pair.md) to add a fourth room to Mother’s account. Try Sep and Cork as hosts. Take the yellow pilot flag back for two extra seals. Both the ship and the school can help settle the guests from Saltwich.

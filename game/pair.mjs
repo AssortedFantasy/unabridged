@@ -1,6 +1,9 @@
 // pair:commons, :divide or :sale settle the feud. :duet gets Sella and Joa together.
 // pair:sella, :moth, :joa, :friend or :single record a choice after supper.
 // pair:home or :road after a long courtship. Current travelling companion in f.away (S/M/J).
+// pair:firstChair invites a pilot-room passenger in cousins. :shores, :kept,
+// :dry, :line, :vows and :reunions are the independent Saltwich deeds.
+import {chairActions,chairScene} from './pair/chairs.mjs'
 import {begin,privateTime,labourDone,working,quarrel,reconcile,endnote,job} from './pair/private.mjs'
 import {story} from '../story.mjs'
 
@@ -8,6 +11,12 @@ const opening = String.raw`
 >pairHall vine|The Hall of the Two Wives|A wedding cake of a building. A little stone woman on each of its highest turrets, with a raised glass in her hand and a lightning rod growing out of her head.
 >pairKitchen pairHall|The quarrelling kitchen|Two ranges back to back with one great roaring throat between them. From time to time a lad comes through the arch with a basket of crockery and counts it into a second basket under the eye of an armed man.
 >pairLoft pairHall pairKitchen|The long wardrobe|The beams are so low you have to stoop. In the dusk a procession of headless brides goes softly back and forth with the rocking of the floor.
+>pairSteps|The porter’s steps|Four boards in the open air. Between the cracks you can see a different shore.
+>pairBelow|Over Saltwich|The little boat floats over a field of lit windows. Far below, something is still keeping the streets swept.
++pairTide|Porter’s watch|The face shows a little chair instead of a hand. Two extra air under Saltwich.
++pairSeal|Porter’s seal|Sixteen signatures in red wax, each a little drawing of a chair.
++pairInk|Wedding pen|Signs equally well in fresh water and salt. A gift from the people of Saltwich.
++pairLamp|Lamp of the brides|An underwater lamp with two little shadows on the glass.
 +pairFork|Fork of the extra guest|Silver. Two long fingers and a short, crooked one to beckon you over. A dinner invitation at the Hall of the Two Wives.
 @pairHall
 : !door|A woman comes down the steps with a heavy carved chair on her back. She takes one look at you and shouts “ANOTHER.” From the house a voice calls “Is it a big one?”
@@ -334,6 +343,10 @@ const first = '@green @vine @pairHall door work jo sober @pairKitchen mo stand f
 const date = 'boat kissJ owner @pairLoft trunk kissS tour @pairKitchen garden row sit @pairHall'
 const inn = 'plan seatF seatM seatJ seatS seatP serve commons'
 const week = 'rest '.repeat(22)
+const evacuation = first+' '+inn+' chairs chairsReal oathH chairsBoost oathP oathP chairsHall oathP oathH oathH oathW oathP oathH oathP oathH oathW'
+const care = Array.from({length:16},(_,i)=>(i&&i%4===0?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsLocal chairsDesk').join(' ')
+const bringTogether = [0,1,2,3,4,5,7,10].map(i=>(i%4===0||i===10?'chairsRoad'+(i>>2)+' ':'')+'chairsSee'+i+' chairsMeet chairsDesk').join(' ')
+const line = '210112321233032'.split('').map(j=>'swim'+j).join(' ')
 export default story('pair','The Wedding Breakfast',opening+supper+`
 ? solo|You left single, by choice. There’s still work at the hall.
 ? split|You parted at the Hall of the Two Wives.
@@ -354,22 +367,34 @@ export default story('pair','The Wedding Breakfast',opening+supper+`
 %friend ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend|The frog|#pair:friend
 %reserve ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop buy:gem buy:gem ${week} talk change buy:ore parcel|Last six pennies|+coin:6 !backup
 %lessons path:past path:pastfield path:trainwild path:takeford ${first} plan seatF seatM seatP seatJ seatS serve sale walk friend @vine stop @green stop @market stop ${week} talk change|A private instructor|#pair:swim !lesson
+%chairs ${evacuation} ${care} ${bringTogether}|Reunite eight pairs|#pair:reunions #pair:kept #pair:dry +pairInk +pairSeal
+%lamp ${evacuation} chairsDive rigpump rigpump dive0 ${line} tieLine oldBrides vowsreturn chairsShore wicker wicker|A pair of stone women|#pair:line #pair:vows @pairSteps
+%late ${first} plan seatS seatM seatF seatJ seatP serve sale solo chairs chairsTry oathH chairsRetry chairsReal oathH oathP oathP oathP oathH oathH oathW oathP oathH oathP oathH oathW chairsDive dive2 raise surface chairsShore|Recover Fife’s wheel|#pair:shores !#pair:dry
+%agency ${evacuation} chairsSee1 chairsForward chairsBack @vine @green @market @quay @coast @rim saltwichOffice|A boat out of Rimhaven|#pair:firstChair
 `,{
-  enrich:{pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}}},
+  enrich:{
+    pairFork:{tags:'silver metal tool',slot:'offhand',traits:{heart:1,speech:1}},
+    pairTide:{tags:'metal watch',slot:'charm',traits:{focus:2,sail:2},value:24},
+    pairSeal:{tags:'wax seal',slot:'charm',traits:{speech:2,heart:2},value:21},
+    pairInk:{tags:'metal pen tool',slot:'tool',traits:{lore:2,focus:3},value:32},
+    pairLamp:{tags:'glass lamp light',slot:'offhand',traits:{sight:3,sail:3,spirit:1},value:28}
+  },
   guide:{at:'vine',text:'Set a table for six at the Hall of the Two Wives. A family feud and several private invitations await.'},
   needs:['path'],
   after(c,a){
     if(a.id!=='bond:work'||!c.f.away)return
     if(c.state.flags.bond?.active===({S:'sella',M:'moth',J:'joa'})[c.f.away])labourDone(c)
   },
-  actions(c,add){job(c,add);seating(c,add);court(c,add)},
+  actions(c,add){job(c,add);seating(c,add);court(c,add);chairActions(c,add)},
   scene(c){
     const f=c.f
+    if(c.at==='pairSteps'||c.at==='pairBelow')return chairScene(c)
     if(c.at==='pairHall'&&f.plan)return chart(f)
     if(f.talk&&!f.peace&&f.away)return people[f.partner]+' is waiting for your answer.'
   },
   journal(c){
     const f=c.f
+    if(f.chair&&!f.chair.trial&&!f.chair.vows&&!f.away)return 'Saltwich · '+Object.keys(f.chair.orders).length+'/16 guests, '+f.chair.done.length+' promises kept. Return to the porter’s steps at the Hall of the Two Wives.'
     if(!f.partner||f.split)return
     const n=people[f.partner]
     if(!f.away)return n+' is waiting in the Hall of the Two Wives.'
