@@ -31,7 +31,7 @@ export const instructions=[
   'A crown has six beds in a ring. Beds 6 and 1 touch. Each reef has as many bright beds (+) as pearl lace families there, at least one and at most five. The rest are dark (−).',
   'Bright reefs move the first bright bed one place forward on arrival. Dark reefs move it back. You choose where the light starts at Button Wood. The helm predicts the meal on arrival.',
   'Pearl → Needle → Hammer feed in bright beds. Ink → Shuttle → Felt feed in dark beds. Each crab needs to touch its feeding lace. Each stag needs to touch its feeding crab. A star means ready.',
-  'Give one meal per reef per dive. Pearl gives 1 air up to capacity; Ink makes a snowflake for one free turn. Needle raises a shield against one point of pressure damage. Shuttle repairs one hull. Hammer makes amber, Felt makes velvet. Land intact to keep the cloth, amber and any new families.',
+  'Give one meal per reef per dive. Pearl gives 1 air up to capacity. Ink makes a snowflake for one free turn. Needle raises a shield against one point of pressure damage. Shuttle repairs one hull. Hammer makes amber, Felt makes velvet. Land intact to keep the velvet, amber and any new families.',
   'Visit a reef with three or more families of a form to take eggs. Surface safely. You can also hatch any of the first six plates in the field book. Aboard, the moon can turn on its own axis without turning the reef clock.'
 ]
 
@@ -43,7 +43,7 @@ export function start(c,name){
 export function embark(c){
   const f=c.f,m=f.calf
   if(!m?.awake)return
-  f.sling={sun:m.sun,ring:m.ring.slice(),meals:[],eggs:[],snow:Number(c.done('below:stitch')),shield:0,amber:0,velvet:0,
+  f.sling={sun:m.sun,ring:m.ring.slice(),meals:[],eggs:[],snow:Number(c.done('below:stitch'))+2*Number(c.done('below:roving')),shield:0,amber:0,velvet:0,
     shadow:[],stage:0,panel:false}
   c.log(m.name+' takes the bit between her teeth. Watch the crown at each reef.')
 }
@@ -64,30 +64,37 @@ export function forecast(c,k){
   const r=f.reefs[k]
   return ' Crown · '+names(bloom(h.ring,stepAt(h,r),r).fed)+'.'
 }
+// Reef populations can have fixed long before the pen opens. A temporary
+// equinox changes the travelling light only; the native reef stays intact.
+const lightAt=(f,k)=>f.sling.equinox?{n:[3]}:f.reefs[k]
 export function arrive(c,k,used){
   const f=c.f,h=f.sling
   if(!h)return
-  h.sun=stepAt(h,f.reefs[k]);h.shadow=[];h.panel=false
+  h.sun=stepAt(h,f.reefs[k]);h.shadow=[];h.panel=false;h.equinox=false
   h.shield-=used
   if(used)c.log('A line of needle crabs takes '+used+' pressure damage on its back.')
 }
 export function summary(c,k){
   const f=c.f,h=f.sling,m=f.calf
   if(!h)return ''
-  const b=bloom(h.ring,h.sun,f.reefs[k],h.shadow)
+  const b=bloom(h.ring,h.sun,lightAt(f,k),h.shadow)
   return '\n\n'+m.name+' · '+h.amber+' amber · '+h.velvet+' velvet · '+h.snow+' snow · '+h.shield+' shield\n'+b.display+'\n'+
     (h.meals.includes(k)?'Already fed here.':'Meal · '+names(b.fed))+(h.eggs.length?' · eggs '+h.eggs.map(i=>short[i]).join(', '):'')
 }
 export function field(c,add,k,maxAir,maxHull,onMeal){
   const f=c.f,m=f.calf,h=f.sling
   if(!h)return
-  const r=f.reefs[k],b=bloom(h.ring,h.sun,r,h.shadow)
+  const r=lightAt(f,k),b=bloom(h.ring,h.sun,r,h.shadow)
   const act=(id,label,opts,fn)=>add('moon'+id,label,{group:m.name+'’s crown',hours:0,...opts},fn)
   const eggs=available(f,k).filter(i=>!m.ring.includes(i)&&!h.eggs.includes(i))
   if(eggs.length)act('eggs','Gather broods',{hours:1,hint:eggs.map(i=>breeds[i]).join(', ')+'. Land safely to add them to the crown.'},()=>{
     h.eggs.push(...eggs);c.log('You rub a little reef mud into each of the keeper’s six pockets. It begins to wriggle.')
   })
   if(h.meals.includes(k))return
+  if(!h.equinox&&band(r)!==3&&(m.done.includes('milk')||band(r)===1||band(r)===5))
+    act('equinox','Draw the equinox curtain',{hours:1,hint:'Use one air for three bright beds until you leave. Keeps the reef unchanged. '+names(bloom(h.ring,h.sun,{n:[3]},h.shadow).fed)+'.'},()=>{
+      h.equinox=true;c.log('Half the sky goes dark beneath a sheet of oiled silk.')
+    })
   act('eat','Feed the crown',{hint:names(b.fed)+'. Once here this dive.',disabled:b.fed.length?'':'Turn the crown until a lace is feeding.'},()=>{
     h.meals.push(k);h.panel=false
     if(b.fed.includes(0))f.air=Math.max(f.air,Math.min(maxAir,f.air+1))
@@ -154,6 +161,10 @@ export function arrange(c,add){
   if(newEggs.length)add('hatch','Hatch the field plates',{hint:newEggs.map(i=>breeds[i]).join(', ')},()=>{
     for(const i of newEggs)m.ring[m.ring.indexOf(-1)]=i
     c.log('You float each print face down in a saucer. By morning there are tracks in the sugar.')
+  })
+  const lost=breeds.findIndex((_,i)=>!m.ring.includes(i)&&!f.book.includes(i)&&!sites.some(k=>heads(f.reefs[k],i)>=3))
+  if(lost>=0)add('buybrood','Import '+breeds[lost],{cost:{coin:3},hint:'No local reef can spare a full brood. Stock the travelling crown from Paley’s reserve.'},()=>{
+    m.ring[m.ring.indexOf(-1)]=lost;c.log('From a tin marked SEED POTATOES Paley produces a well wrapped egg.')
   })
   if(!m.spindle&&!c.done('lantern:wash'))add('spindle','Make a shadow box',{cost:{cloth:1,belowBell:1},hint:'Invert one bed at each reef. Or learn the trick at Monday Wash on the Unlit Landing.'},()=>{
     m.spindle=true;c.log('You line the bell with black cloth and cut it into six little doors.')

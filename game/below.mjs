@@ -8,6 +8,7 @@
 // below/tenants for passages. below:moonmilk exports belowTooth to lantern.
 import {embark,forecast as mealForecast,arrive} from './below/crown.mjs'
 import {pen,brief,underway,door,reefMeal,home,reminder,tenantItems} from './below/tenants.mjs'
+import {notice,birthdays} from './below/birthdays.mjs'
 import {foundryItems,launch,reset,interior,capable,guard,opened,camera,chamber,instrument,provisions,watches,visitTyne,gauges,landTrain,trainHint} from './below/iron.mjs'
 const yards='belowSlip'
 const hulls={
@@ -624,6 +625,7 @@ function note(c){
   return reminders.join(' ')
 }
 const places={
+  belowSchool:{name:'The Little Equator',links:[],desc:'A schoolroom above a goat pen on the seventh moon. Six birthdays, ten local years apart. The school clock stops when you look away.'},
   belowPen:{name:'The Moon Pen',links:[],desc:'A fenced corner under the drydock. Salt water trickles out between the boards. The keeper’s boots are full of fresh grass.'},
   [yards]:{name:'Thimble Drydock',links:['under'],desc:c=>'Three bathyspheres hang like fruit above the black water. '+(c.f.missing?'Mallow has taken over the winch. Her father supervises from a folding chair.':'The winchman has his ear pressed to the rail.')+' A keeper is turning the pages of a book with a gloved finger.'}
 }
@@ -646,6 +648,7 @@ export default {
   items:{
     ...foundryItems,
     ...tenantItems,
+    belowLife:{name:'Six Saturdays',desc:'Kit Pike’s account of the long decades between visits from her friend by the lake.',slot:'offhand',traits:{heart:2,lore:2},tags:'book paper',value:23},
     belowGlass:{name:'Moon glass',desc:'A marble containing a single day. Powers a moon fork at Thimble Drydock.',tags:'glass light',value:7},
     belowBell:{name:'Pilot’s bell',desc:'A bronze cup with a note the size of a mountain. The drydock broker buys these.',tags:'bronze metal bell',value:6,slot:'offhand',traits:{spirit:1,sail:1}},
     belowBallast:{name:'Stone letter',desc:'Useful at the Water Stair or rolled into a tension ring at Thimble Drydock.',tags:'stone letter',value:4},
@@ -653,11 +656,12 @@ export default {
   },
   init:()=>({
     hull:'cup',fit:['lift','grab'],made:[],frame:false,haul:[],taken:[],roll:[],book:[],fixed:[],knock:'',page:'',ark:null,
-    reefs:Object.fromEntries(all.map(k=>[k,initial(k)])),job:'normal',payload:[],lock:'',gauges:gauges(),calf:null,sling:null
+    reefs:Object.fromEntries(all.map(k=>[k,initial(k)])),job:'normal',payload:[],lock:'',gauges:gauges(),calf:null,sling:null,birthday:null,school:null
   }),
   scene(c){
     const f=c.f
     if(c.at==='belowPen')return brief(c)
+    if(c.at==='belowSchool')return notice(c)
     if(c.at===yards){
       let text='Base rig · '+status(f)+' Watch · '+f.job+'.'
       if(f.page==='book') text+='\n\n'+f.book.length+'/9 plates filed. '+[...new Set(bookHints.filter((_,i)=>!f.book.includes(i)))].join(' ')
@@ -673,6 +677,7 @@ export default {
   },
   actions(c,add){
     if(c.at==='belowPen')return pen(c,add)
+    if(c.at==='belowSchool')return birthdays(c,add)
     if(c.at==='wheelYard')visitTyne(c,add)
     if(c.at===yards)return dock(c,add)
     if(!diving(c))return
@@ -700,6 +705,10 @@ export default {
   },
   journal:note,
   tests:[
+    {name:'black horses',steps:[path,nurse,brood,route('pen carryspindle rail go toPost toChime mooneast mooneast mooneat toPost mooneat toGlade moonwest mooneat home')],check:c=>c.has('belowWeather')},
+    {name:'a roof in the rain',steps:[path,route('hullfist'),address,launchTest,route('seal home'),nurse,route('pen carryseal rail go toLoom toDam toCloud moonwest mooneat toDam moonwest mooneat home')],check:c=>c.done('below:moonseal')},
+    {name:'the long way round',steps:[path,route('hullfist'),address,route('go toLoom trace shade year year vent year home go toPost toChime year home'),launchTest,route('stitch home pen namecalf rail go mooneat toLoom mooneast mooneat home'),brood,route('pen carrystitch rail go toLoom mooneat toDam toCloud mooneat toDam mooneat home')],check:c=>c.done('below:moonstitch')},
+    {name:'six Saturdays',steps:[path,nurse,brood,pupils,route('pen mini walk2 decide0 walk2 decide1 walk2 decide1 walk2 decide1 walk2 decide0 walk2 decide1 goodbye rail go schoolbag class3')],check:c=>c.done('below:school')&&c.has('belowLife')&&c.f.reefs.Glade.n[1]===3},
     {name:'milk teeth',steps:[path,nurse],check:c=>c.has('belowTooth')&&c.f.calf.amber===2},
     {name:'two reefs touch',steps:[path,nurse,brood,pupils,route('pen carryvows rail go toLoom moonwest mooneat toDam moonwest mooneat home pen map pinGlade pinCloud rail go toCloud home')],check:c=>c.done('below:moonvows')&&c.done('below:abyss')},
     {name:'the drowned shift',steps:[path,meet,address,launchTest,route('flood home'),nurse,brood,route('pen carryflood rail go toChime mooneast mooneat toCloud mooneat home')],check:c=>c.done('below:moonflood')},

@@ -67,6 +67,14 @@ At a reef with three or more families of a missing form, gather broods for one a
 
 A passage asks for specific meals in order on a single dive. Surface safely after the last meal. You can do other work along the way. After a wreck or early ascent you can start again on the next launch.
 
+If none of the reefs has a full brood to spare and you have no plate of that form, import it at the pen for three coin. If the light is wrong, look for the equinox curtain on board. It gives the crown three bright beds for one air until you leave. It’s available on reefs with one or five bright beds and more widely after Milk teeth.
+
+### Six birthdays
+
+After the evening class, fill all six beds and go down to Kit’s school. Each district rides on the back of its resident species. Every birthday moves the sunlight one bed forward. Take the same step to stay in the same light. Try the same neighbourhood at night for a different outing.
+
+You can inspect the choices before spending a birthday. Between birthdays you can go up to the pen and swap the districts. Your position and the school’s sunlight stay put. The first six visits determine the school’s future. You can reread the story to see different outcomes.
+
 ## Connections
 
 Bring a smoked lens from [the Pear Sea](sail.md) to make an etched window for instant drawings without using a socket. A whale scale makes a tension ring, and a silver boatswain’s whistle substitutes for the official knock. Pilot’s bells can also be useful at [Rimhaven](wheel.md).
@@ -84,6 +92,12 @@ With the starting beds and unchanged reefs, feed at Button Wood. Go to the Loom,
 Take the evening class at the pen. Feed at the Post Office, move to the Bell Pasture, turn forward twice, feed and land. For A day and a night, turn back once and feed at the Loom, then do the same at the Water Stair. You can now lay a two-way road between any two reefs at the pen. It works while the moon is hitched. Normal entry pressure applies.
 
 Resolving the missing mountain adds a different passage to the pen for each outcome. Sewing it in place also gives one snow at each launch.
+
+### Kit’s last birthday
+
+Finish with at least two savings and four seats to give the school its own ground. While the moon is hitched, the schoolbag lets you release any of the six forms once per dive without an ark. A travelling school gives two extra snow on every launch instead. Five pages get you Kit’s book as well.
+
+With the bright chain in the first three beds, the dark chain in the next three and the starting light at bed one, walk forward every birthday. Print the walking primer, draw the twins, open a reading room, take in the babies, sell platform tickets and write to Paley.
 
 ### The nine plates
 

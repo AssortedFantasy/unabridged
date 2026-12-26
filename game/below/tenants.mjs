@@ -1,4 +1,5 @@
 import {start,plan,arrange,summary,field,docked,siteNames,sites,breeds} from './crown.mjs'
+import {birthdayDoor} from './birthdays.mjs'
 
 // Each row gives a reef, the members that must feed together, and the
 // event on success. Advance only when feeding. Landing delivers the party.
@@ -95,6 +96,16 @@ export function underway(c,k){
 export function reefMeal(c,add,k,air,hull){
   const {calf:m,sling:h}=c.f
   if(!h)return
+  if(c.done('below:school')&&!h.served){
+    add('schoolbag',h.classroom?'Close the schoolbag':'Open the schoolbag',{hours:0,group:'The school',hint:'Once each dive, release one of Kit’s six specimens. Two families take its form.'},()=>{
+      h.classroom=!h.classroom;c.log(h.classroom?'Six matchboxes, each with a neat label.':'You buckle the strap.')
+    })
+    if(h.classroom)for(let i=0;i<6;i++)add('class'+i,'Release '+breeds[i],{group:'The school'},()=>{
+      const a=c.f.reefs[k].n,j=i>>1
+      a[j]=Math.min(6,Math.max(0,a[j]+(i%2?2:-2)))
+      h.served=true;h.classroom=false;c.log('A scrap of a school exercise book opens into a floating nursery. Under the glass the families are changing.')
+    })
+  }
   field(c,add,k,air,hull,fed=>{
     const leg=route(m)?.legs[h.stage]
     if(leg&&leg[0]===k&&leg[1].every(i=>fed.includes(i))){
@@ -151,6 +162,7 @@ export function pen(c,add){
   }
   if(arrange(c,add))return
   leave()
+  birthdayDoor(c,add)
   const trade=(id,label,a,v,hint,fn)=>add('mill'+id,label,{group:'Keeper’s mill',hint:a+' amber, '+v+' velvet. '+hint,
     disabled:m.amber<a||m.velvet<v?'Not enough material.':''},()=>{
     m.amber-=a;m.velvet-=v;fn()
