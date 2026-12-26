@@ -37,7 +37,7 @@ Pick a story by what you feel like doing. Enter a bold name in **Guide** for the
 
 ## When you come back
 
-- **Journal** lists leads. Expand **Other leads** and pin the one you're following. **Deeds** records milestones and the day you reached them.
+- **Journal** lists leads. Expand **Other leads** and pin the one you're following. When the list grows, search your leads, personal notes and deeds by name or clue. A pinned lead or search result can show **Choices here** or a road back to a place you've visited. Expand the route to check the walk. **Deeds** records milestones and the day you reached them.
 - Press **/** to search local choices and travel. In a busy place, **Pin first** keeps a group near the top for future visits. **Again** repeats a choice that's still available.
 - Open **Character** or your name for [training](path.md), [identity and outfits](profile.md). You can keep notes under Identity.
 - **Map** finds public roads to places, including ones you haven't visited. For a room you entered through a story choice, look for a local exit first. See [Travel](Travel.md).

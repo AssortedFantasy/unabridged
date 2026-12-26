@@ -85,7 +85,7 @@ h3{font-size:1rem;font-weight:600}
 .common .action .label,.busy .common .action .label{font:normal .93rem var(--ui);color:var(--soft);gap:6px}
 .pin,.toMap{font:normal .84rem var(--ui);color:var(--quiet)}
 .utilities,.choiceSearch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.utilities:empty{display:none}
+.utilities:empty,.utilities:has(+.choiceSearch:not([hidden])){display:none}
 #shortcuts{display:none}
 .utilities{font-size:.86rem;margin-bottom:13px}
 .utilities button{color:var(--quiet)}
@@ -114,6 +114,7 @@ nav button[aria-pressed=true]{color:var(--red);box-shadow:0 2px 0 var(--red)}
 #panel{overflow-wrap:anywhere;font-size:.93rem}
 #panel h3{font:italic 1.06rem/1.38 var(--body);margin-bottom:4px}
 #panel p{color:var(--soft);line-height:1.5}
+#panel section>button{margin-top:6px}
 #panel section,#content section{margin-bottom:18px}
 #panel section+section,#content section+section{border-top:1px solid var(--rule);padding-top:15px}
 details{padding:5px 0}
@@ -185,13 +186,17 @@ form textarea{min-height:130px;resize:vertical}
   nav{gap:16px}
   aside{display:contents}
   #status{order:-1;display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:5px 0 0;margin:0;border:0}
-  #shortcuts{order:-1;display:flex;justify-content:space-between;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+  #shortcuts{order:-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px;margin-bottom:14px;border-bottom:1px solid var(--rule);container-type:inline-size}
   #shortcuts button{color:var(--red)}
+  @container (max-width:17rem){
+    #shortcuts button{flex:1 0 30%;text-align:center}
+  }
   nav button,.action,.charButton,.dialogbar button,.utilities button{min-height:40px}
   input,textarea,form input[type=search]{font-size:max(16px,1rem)}
   #content nav,.common{flex-wrap:wrap}
   .article{overflow-x:auto}
   #tabs,#roads{scroll-margin-top:8px}
+  #panel:has(input[type=search]:is(:focus,:not(:placeholder-shown))){min-height:calc(100svh - 115px)}
   .charButton{font-size:1.13rem;width:auto;gap:8px}
   .who{font-size:.83rem}
   .vitals{gap:15px;flex-shrink:0;font-size:.85rem}

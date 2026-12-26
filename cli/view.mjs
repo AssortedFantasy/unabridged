@@ -9,6 +9,9 @@ export const stamp = h => 'D'+(Math.floor(h/24)+1)+' '+String(h%24).padStart(2,'
 const signed = n => (n>0?'+':'')+n
 const stats = obj => Object.entries(obj).filter(([,n])=>n).map(([k,n])=>k+signed(n)).join(' ')
 const match = (s,q) => q.toLowerCase().trim().split(/\s+/).every(w=>s.toLowerCase().includes(w))
+// Keep partial matches, but an ID copied from the guide or map should still
+// work with --limit 1, even if dozens of closer places mention it.
+const exact = (id,name,q) => id.toLowerCase()===q?2:name?.toLowerCase()===q?1:0
 const join = lines => lines.filter(Boolean).join('\n')
 
 // Numbering is independent of page, panel and search filters. Put controls
@@ -56,12 +59,20 @@ export function page(list,opt,draw=x=>x,limit=16) {
   if(count>1) rows.push(list.length+' matches · page '+opt.page+'/'+count+(opt.page<count?' · --page '+(opt.page+1):''))
   return join(rows)
 }
+// Roads, equipment and resting are supplied by core everywhere. They don't
+// locate an adventure. Other choices can belong to a story even when their
+// action ID and label have nothing in common with its guide ID.
+const storyOf = a => a.module==='core'&&['Travel','Equipment','Essentials'].includes(a.group)?'':a.module
 export function options(game,view,opt,group='local',q='') {
+  const query=q.toLowerCase()
   const choices=numbered(view).filter(a=>{
     if(group==='local'&&panel(a)) return false
     if(group!=='local'&&group!=='all'&&panel(a)!==group) return false
+    if(query&&storyOf(a)===query)return true
     return match([a.id,a.group,a.label,a.hint,a.disabled,...Object.keys(a.cost).map(k=>game.items[k].name)].join(' '),q)
   })
+  // In the taproom, "actions inn" should find what to do before go:inn.
+  if(query)choices.sort((a,b)=>exact(b.id,storyOf(b),query)-exact(a.id,storyOf(a),query))
   let prev
   return page(choices,opt,a=>{
     const title=a.group===prev?'':'['+a.group+']\n'
@@ -128,22 +139,38 @@ function pack(game,s,opt,q) {
 // Only traverse ordinary two-way public links. The guide can also name a
 // gated starting point, but walking never synthesizes an entrance to it.
 export const offRoadHint='Off the public roads. Use look or actions to find a local way out.'
-function guide(game,s,opt,q) {
+function guide(game,s,view,opt,q) {
   const paths=roads(game,s)
   const distance=k=>paths.get(k)?.length??Infinity
+  // Character panels are available everywhere and shouldn't outrank the
+  // adventures actually happening here.
+  const local=new Set(view.actions.filter(a=>!panel(a)).map(storyOf))
   const entries=catalog(game)
   const via=q.match(/^\+([\w-]*)(?:\s+|$)/)
   const links=via?linkedStories(entries,pages??=articles(),s,via[1].toLowerCase()):null
   if(via)q=q.slice(via[0].length)
+  q=q.toLowerCase()
   const rows=entries.filter(a=>!links||links.has(a.id)).map(a=>{
     const at=[...a.entries].sort((x,y)=>distance(x)-distance(y))[0]
     const name=game.places[at]?.name
     const route=at===s.at?'here':paths.has(at)?'walk '+at+' · '+distance(at)+'h':'no public road'
     const link=links?.get(a.id)
-    const why=link?'\n↔ '+link.from+(opt.full?'\n'+link.source+' — '+link.body:''):''
-    return {text:a.id+' · '+a.title+(name?' @ '+name+' ('+route+')':'')+' — '+a.hook+why,d:distance(at),title:a.title,rank:link?.score||0}
-  }).filter(r=>match(r.text,q)).sort((a,b)=>a.rank-b.rank||a.d-b.d||a.title.localeCompare(b.title,'en'))
-  return join([!paths.has('inn')&&offRoadHint,page(rows,opt,r=>r.text,10)])
+    const why=link?'\n↔ '+link.from:''
+    const passage=link&&opt.full?'\n'+link.source+' — '+link.body:''
+    const here=local.has(a.id)
+    const choices=here?' · Local choices (actions '+a.id+')':''
+    const text=a.id+' · '+a.title+(name?' @ '+name+' ('+route+')':'')+choices+' — '+a.hook+why
+    return {text,passage,id:a.id,d:here?0:distance(at),title:a.title,rank:link?.score||0,hit:exact(a.id,a.title,q)}
+  }).filter(r=>match(r.text+r.passage,q)).sort((a,b)=>b.hit-a.hit||a.rank-b.rank||a.d-b.d||a.title.localeCompare(b.title,'en'))
+  // A single wiki paragraph may point to several adventures. Show it once
+  // per page, so even a standalone --page N remains self-contained.
+  const seen=new Map()
+  return join([!paths.has('inn')&&offRoadHint,page(rows,opt,({text,passage,id})=>{
+    if(!passage)return text
+    if(seen.has(passage))return text+' · same passage as '+seen.get(passage)
+    seen.set(passage,id)
+    return text+passage
+  },10)])
 }
 let pages
 function wiki(q,opt) {
@@ -178,9 +205,9 @@ export function display(game,slot,view,cmd,opt,q='') {
     case 'pack':return pack(game,s,opt,q)
     case 'journal':{
       const rank=id=>s.recent?.includes(id)?s.recent.indexOf(id):100
-      const notes=[...view.journal].sort((a,b)=>rank(a.id)-rank(b.id)).map(j=>j.title+' — '+j.text)
-      if(s.identity?.note) notes.unshift('Personal notes — '+s.identity.note)
-      const found=notes.filter(n=>match(n,q))
+      const notes=[...view.journal].sort((a,b)=>rank(a.id)-rank(b.id))
+      if(s.identity?.note) notes.unshift({title:'Personal notes',text:s.identity.note})
+      const found=notes.filter(j=>j.id===q.toLowerCase()||match(j.title+' — '+j.text,q)).map(j=>j.title+' — '+j.text)
       return found.length?page(found,opt,undefined,7):'No matching leads. Use deeds for milestones.'
     }
     case 'deeds':return page(Object.values(s.marks).reverse().filter(m=>match(m.title,q)),opt,m=>stamp(m.hour)+' '+m.title)
@@ -188,10 +215,14 @@ export function display(game,slot,view,cmd,opt,q='') {
     case 'map':{
       const all=roadList(game,s)
       const routes=all.filter(([id])=>match(id+' '+game.places[id].name,q))
+      if(q) {
+        const rank=id=>exact(id,game.places[id].name,q.toLowerCase())
+        routes.sort(([a],[b])=>rank(b)-rank(a))
+      }
       return join([!all.some(([id])=>id==='inn')&&offRoadHint,page(routes,opt,([id,path,recent])=>id+' · '+game.places[id].name+' · '+(path.length?path.length+'h':'here')+(recent?' · recent':'')+
         (q&&path.length>1?' via '+path.slice(0,-1).map(k=>game.places[k].name).join(' → '):''),15)])
     }
-    case 'guide':return guide(game,s,opt,q)
+    case 'guide':return guide(game,s,view,opt,q)
     case 'wiki':return wiki(q,opt)
   }
 }

@@ -30,7 +30,7 @@ Batches print events, new rooms and changes along the way and choices at the end
 
 Use `node play.mjs --slot mira --repl --changes` to explore one choice at a time. After a move you'll see the story, your current position and what's changed since you last saw the local menu. **+** marks a new choice, **~** a changed one. **Gone** lists IDs that disappeared. Use IDs because the numbers may have shifted. Type `look` to get the full, numbered view again, or `actions rope` to check one subject.
 
-The prompt remembers each place for this session. A separate invocation with `--changes` compares the start and end of the command when you stay in one place. First visits, interrupted commands, major menu changes and `--full` still show regular choices. Add `--brief` to omit hints. Use a batch when you already know several moves.
+The prompt remembers each place for this session. When you return, you'll see the current scene again, including an unfinished game or puzzle, with just the menu changes. A separate invocation with `--changes` compares the start and end of the command when you stay in one place. First visits, interrupted commands, major menu changes and `--full` still show regular choices. Add `--brief` to omit hints. Use a batch when you already know several moves.
 
 ## Looking things up
 
@@ -45,7 +45,11 @@ The prompt remembers each place for this session. A separate invocation with `--
 | `guide railway`, `wiki Start`, `wiki Travel` | Discover adventures or read the same player articles as in the browser |
 | `guide +`, `guide +key --full` | Find adventures connected to your recent travels, or follow links from a specific adventure ID and read the public passage explaining each connection |
 
-When you leave the public roads, `walk` can only reach places connected to your current location. Use `look` or `actions` to find an exit before trying to walk home.
+`guide` and `map` show exact IDs and titles before partial matches. Use `guide last --limit 1` to find The Last Road. In `guide + --full`, several connections can share one passage. Each page prints it once and points back to it.
+
+Use the same adventure ID with `actions` or `journal` even when its name doesn't appear in the text. For example, `journal ball` finds your Nine Shutters match. The guide lists public starting points and flags local choices when you can already interact with a story here.
+
+`walk` accepts a destination ID or its full name, ignoring case. When you leave the public roads, it can only reach places connected to your current location. Use `look` or `actions` to find an exit before trying to walk home.
 
 Use `--page 2` or `--limit 8` on lists. At the interactive prompt, a bare `--page 2` keeps the previous list, search and page size. For example, after `actions go: --limit 2`, use `--page 2` to see the next two roads. In separate invocations, repeat the command with the page flag. Searches ignore case.
 

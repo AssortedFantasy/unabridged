@@ -12,6 +12,15 @@ function control(label,click) {
 }
 const title=id=>pages[id].split('\n',1)[0].slice(2)
 export const hasPage=id=>Object.hasOwn(pages,id)
+// Names in the game and the wiki use both printed and keyboard apostrophes.
+export function matchesWords(query){
+  const clean=s=>s.toLowerCase().replace(/[‘’]/g,"'")
+  const words=clean(query).trim().split(/\s+/)
+  return text=>{
+    const value=clean(text)
+    return words.every(w=>value.includes(w))
+  }
+}
 const list=Object.keys(pages).sort((a,b)=>title(a).localeCompare(title(b),'en'))
 // Interpret only the small Markdown subset used by the wiki. All data is text.
 function inline(el,line,open){
@@ -64,39 +73,36 @@ function render(id,open){
   }
   return article
 }
-export function wiki(dialog,start,back) {
-  const stack=[]
+export function wiki(dialog,start) {
   let query=''
   function show(id){
     const controls=node('nav')
-    controls.append(control('Back',()=>stack.length?show(stack.pop()):back()))
+    let back
+    controls.append(control('Back',()=>back()))
     if(id){
-      controls.append(control('All articles',()=>open('')))
-      dialog(title(id),controls,render(id,open))
+      controls.append(control('All articles',()=>show('')))
+      back=dialog(title(id),controls,render(id,show))
     }else{
       const search=node('input'),results=node('div')
       search.type='search';search.value=query;search.placeholder='Search the wiki'
       search.setAttribute('aria-label',search.placeholder)
       function draw(){
         query=search.value
-        const words=query.toLowerCase().trim().split(/\s+/)
+        const matches=matchesWords(query)
         const byName=[],byBody=[]
         for(const k of list){
-          const label=title(k).toLowerCase()
-          if(words.every(w=>label.includes(w)))byName.push(k)
-          else if(words.every(w=>pages[k].toLowerCase().includes(w)))byBody.push(k)
+          if(matches(title(k)))byName.push(k)
+          else if(matches(pages[k]))byBody.push(k)
         }
         const ids=query?[...byName,...byBody]:new Set(['Start','Rules','Travel',...list].filter(hasPage))
-        results.replaceChildren(...Array.from(ids,k=>control(title(k),()=>open(k))))
+        results.replaceChildren(...Array.from(ids,k=>control(title(k),()=>show(k))))
         if(!results.childNodes.length)results.textContent='No matching articles.'
       }
       results.className='index'
       search.oninput=draw; draw()
-      dialog('Player wiki',controls,search,results)
+      back=dialog('Player wiki',controls,search,results)
       search.focus()
     }
-    document.getElementById('dialog').scrollTop=0
-    function open(next){ stack.push(id); show(next) }
   }
   show(start)
 }

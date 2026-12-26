@@ -53,7 +53,8 @@ function parse(args, interactive=false) {
 function destination(game,s,q) {
   const paths=roads(game,s)
   if(paths.has(q)) return paths.get(q)
-  const hits=[...paths].filter(([id])=>game.places[id].name.toLowerCase()===q.toLowerCase())
+  const word=q.toLowerCase()
+  const hits=[...paths].filter(([id])=>id.toLowerCase()===word||game.places[id].name.toLowerCase()===word)
   if(!hits.length&&!paths.has('inn')) throw Error(offRoadHint)
   if(hits.length!==1) throw Error('Use map [words] for reachable destinations. Then walk PLACE using a listed ID.')
   return hits[0][1]
@@ -90,12 +91,13 @@ function act(game,before,action,answer) {
 function perform(game,slot,view,opt,moves,walking) {
   const steps=[],output=[],slotStart=slot.state.turns
   const startingView=view,startAt=slot.state.at
-  let s=slot.state,last,stop='',showDescription=false,group,previous=[]
+  let s=slot.state,last,stop='',showDescription=false,group,previous=[],travelled=false,news=''
   for(let i=0;i<moves.length;i++) {
     try {
       const {action,answer}=actionFor(game,view,moves[i])
       const {next,view:updated}=act(game,s,action,answer)
       const moved=s.at!==next.at
+      travelled ||= moved
       // Some adventures use one map location for many rooms or stations.
       const changedRoom=!moved&&view.desc!==updated.desc
       output.push(...previous)
@@ -104,7 +106,7 @@ function perform(game,slot,view,opt,moves,walking) {
       const travelTag=moved?' → '+updated.name:''
       const heading=moves.length>1?'['+(i+1)+'] ':''
       output.push(heading+(moved&&action.group==='Travel'?updated.name:action.label+travelTag))
-      const news=recent(next)
+      news=recent(next)
       if(news) output.push(news)
       const hurt=next.hp<s.hp
       const rerouted=action.id.startsWith('go:')&&next.at!==action.id.slice(3)
@@ -127,7 +129,15 @@ function perform(game,slot,view,opt,moves,walking) {
     (opt.menus.get(s.at)??(startAt===s.at?startingView:null))
   output.push(header(game,s,slot))
   if((showDescription||!last)&&view.desc!==prior?.desc)output.push(view.desc)
-  if(!prior||view.scene.join('\n')!==prior.scene.join('\n'))output.push(...view.scene)
+  // Keep the short menu on a return trip, but restore the position in an
+  // unfinished game, even when it hasn't advanced while we were away.
+  if(!prior||travelled||view.scene.join('\n')!==prior.scene.join('\n')) {
+    // A fresh report may also be pinned to the scene. In a short turn
+    // suppress only complete paragraphs already printed by the last action.
+    const shown=prior&&news?'\n'+news+'\n':null
+    for(const text of view.scene)
+      output.push(shown?text.split('\n\n').filter(p=>!shown.includes('\n'+p+'\n')).join('\n\n'):text)
+  }
   const localOpt={...opt,page:1}
   if(group&&!stop)output.push(character(game,s,view,group,localOpt),'look · local choices')
   else {
@@ -221,8 +231,8 @@ async function main() {
     options={page:1,brief:opt.brief,limit:opt.limit,full:opt.full,changes:opt.changes,...options,menus}
     const result=run(game,slot,words,options)
     listing=result.listing??(dataCommands.includes(words[0])?words:['look'])
-    const {brief,limit,spoilers}=options
-    filters={brief,limit,spoilers}
+    const {brief,full,limit,spoilers}=options
+    filters={brief,full,limit,spoilers}
     print(result.text)
     if(result.failed&&!opt.repl)process.exitCode=1
   }

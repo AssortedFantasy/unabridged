@@ -2,7 +2,7 @@ import { createGame } from './engine.mjs'
 import modules from './world.mjs'
 import { catalog, characterPanel as inCharacter, roads as publicRoads, remember, roadList, linkedStories } from './catalog.mjs'
 import pages from './articles.mjs'
-import { hasPage, wiki } from './reader.mjs'
+import { hasPage, matchesWords, wiki } from './reader.mjs'
 import { weather } from './game/weather/climate.mjs'
 import { trades as callings, past as origins } from './game/path/trades.mjs'
 
@@ -10,6 +10,7 @@ const game=createGame(modules)
 const adventures=catalog(game)
 const owner=Object.fromEntries(modules.flatMap(m=>Object.keys(m.places||{}).map(k=>[k,m.id])))
 const leads=Object.fromEntries(adventures.map(a=>[a.id,a]))
+const adventureText=a=>[a.title,a.hook,...a.entries.map(k=>game.places[k].name),a.id].join(' ')
 const $ = id=>document.getElementById(id)
 function el(tag,cls,...children) {
   const n=document.createElement(tag)
@@ -219,39 +220,46 @@ function paint(){
   field.type='search';field.placeholder='Find a choice or destination'
   field.setAttribute('aria-label','Find a choice or destination')
   const update=()=>{
-    const q=field.value.trim().toLowerCase()
-    const words=q.split(/\s+/)
-    const found=q?here.filter(a=>{
-      const text=[a.label,a.group,a.hint,...Object.keys(a.cost).map(item)].join(' ').toLowerCase()
-      return words.every(w=>text.includes(w))
-    }):[]
+    const q=field.value.trim(),matches=matchesWords(q)
+    const found=q?here.filter(a=>matches([a.label,a.group,a.hint,a.disabled,
+      storyChoice(a)?leads[a.module]?.title:'',...Object.keys(a.cost).map(item)].join(' '))):[]
     body.hidden=!!q
     searchResults.replaceChildren()
     if(q){
       searchResults.append(found.length?make('Matches · '+found.length,found):para('No matching choices here.'))
-      const elsewhere=adventures.filter(a=>words.every(w=>(a.title+' '+a.hook+' '+a.entries.map(k=>game.places[k].name).join(' ')).toLowerCase().includes(w)))
+      const elsewhere=adventures.filter(a=>matches(adventureText(a)))
       if(elsewhere.length)searchResults.append(button('See '+elsewhere.length+' in the adventure guide',()=>{guideQuery=q;guideFrom='';guide()}))
     }
   }
   field.oninput=update
   field.onkeydown=e=>{
     if(e.key==='Escape'){field.value='';update();field.blur();line.hidden=true}
-    if(e.key==='Enter'){
-      const ready=searchResults.querySelectorAll('button:enabled')
+    if(e.key==='Enter'&&!e.isComposing){
+      const ready=searchResults.querySelectorAll('.action:enabled')
       if(ready.length===1)ready[0].click()
       else if(ready.length)ready[0].focus()
+      else searchResults.querySelector('button:enabled')?.click()
     }
   }
   line.append(field,button('Close',()=>{field.value='';update();line.hidden=true}))
   line.hidden=true
   line.className='choiceSearch'
   const again=here.find(a=>a.id===s.last?.action&&!a.input&&!a.disabled&&!['Travel','Essentials'].includes(a.group)&&!/^(buy|sell):/.test(a.id))
-  actionSearch=()=>{line.hidden=false;field.focus();field.select()}
+  actionSearch=query=>{
+    line.hidden=false
+    if(query){
+      field.value=query;update()
+      // A journal jump should leave the choices clear of the onscreen keyboard.
+      searchResults.querySelector('.action:enabled')?.focus({preventScroll:true})
+    }else{field.focus();field.select()}
+    choices.scrollIntoView({block:'start'})
+  }
   const utility=el('div','utilities')
-  if(here.length>13)utility.append(button('Find a choice  /',actionSearch))
+  if(here.length>13)utility.append(button('Find a choice  /',()=>actionSearch()))
   if(again&&here.length>13)utility.append(button('Again · '+again.label,()=>take(again),'repeat'))
   const shortcuts=$('shortcuts')
   shortcuts.replaceChildren()
+  shortcuts.append(button('Choices',()=>choices.scrollIntoView({block:'start'})))
   if(travel.length)shortcuts.append(button('Travel',()=>$('roads').scrollIntoView({block:'start'})))
   for(const tab of ['Journal','Pack','Map','Log']){
     shortcuts.append(button(tab,()=>{
@@ -354,6 +362,65 @@ function compose(sections,body,s){
     }else body.append(minor)
   }
 }
+const storyChoice=a=>!inCharacter(a)&&a.group!=='Essentials'&&!a.id.startsWith('go:')
+function journal(p,s) {
+  const search=el('input'), list=el('div')
+  const marks=Object.entries(s.marks).reverse()
+  const local=new Set(current.actions.filter(storyChoice).map(a=>a.module))
+  const visited=[...(Array.isArray(s.stops)?s.stops:[]),...Object.keys(s.seen)]
+  let routes
+  if(current.journal.length>4||marks.length>4){
+    search.type='search';search.placeholder='Find a lead or deed'
+    search.setAttribute('aria-label',search.placeholder)
+    search.oninput=draw
+    p.append(search)
+  }
+  p.append(list)
+  function draw(){
+    list.replaceChildren()
+    const q=search.value.trim(), matches=matchesWords(q)
+    const tracked=read('lead')
+    const rank=j=>{
+      if(q&&matches(j.title))return -2
+      if(j.id===tracked)return -1
+      return s.recent?.includes(j.id)?s.recent.indexOf(j.id):100
+    }
+    const notes=current.journal.filter(j=>!q||matches(j.title+' '+j.text)).sort((a,b)=>rank(a)-rank(b))
+    if(s.identity?.note&&matches(s.identity.note))list.append(section('Personal notes',para(s.identity.note)))
+    const extra=!q&&notes.length>4?el('details','',el('summary','','Other leads · '+(notes.length-4))):null
+    notes.forEach((j,i)=>{
+      const note=section(j.title,para(j.text))
+      if(current.journal.length>1||tracked===j.id){
+        const pin=button(j.id===tracked?'Unpin':'Pin',()=>{
+          write('lead',j.id===tracked?'':j.id);draw()
+          if(i>=4)p.scrollIntoView({block:'start'})
+        },'pin')
+        pin.title='Keep this lead first in the journal'
+        note.firstChild.append(pin)
+      }
+      // The guide may start a whole town away from the player's workbench.
+      // Offer only visited places on public roads, preferring recent stops.
+      if(q||tracked===j.id){
+        if(local.has(j.id))note.append(button('Choices here',()=>actionSearch(j.title)))
+        else{
+          const stop=visited.find(k=>owner[k]===j.id&&k!==s.at&&(routes??=paths()).has(k))
+          if(stop)note.append(route('Revisit '+game.places[stop].name,routes.get(stop)))
+        }
+      }
+      const parent=extra&&i>=4?extra:list
+      parent.append(note)
+    })
+    if(extra)list.append(extra)
+    const deeds=q?marks.filter(([id,m])=>matches(m.title+' '+(leads[id.split(':')[0]]?.title||''))):marks
+    if(deeds.length){
+      const d=el('details','',el('summary','','Deeds · '+deeds.length),...deeds.map(([,m])=>para(m.title+' · Day '+(1+Math.floor(m.hour/24)))))
+      d.open=!!q
+      list.append(d)
+    }
+    if(!list.childNodes.length)list.append(para(q?'No matching entries.':'Your leads and deeds will be recorded here.'))
+  }
+  draw()
+}
 function showPanel() {
   $('tabs').replaceChildren(...['Journal','Pack','Map','Log'].map(name=>{
     const b=button(name,()=>{panel=name; filter=''; showPanel()})
@@ -363,30 +430,8 @@ function showPanel() {
   $('tabs').append(button('↑ Choices',()=>$('choices').scrollIntoView({block:'start'}),'mobileLink'))
   const p=$('panel'),s=state
   p.replaceChildren()
-  if(panel==='Journal'){
-    const tracked=read('lead')
-    const rank=id=>id===tracked?-1:s.recent?.includes(id)?s.recent.indexOf(id):100
-    const notes=[...current.journal].sort((a,b)=>rank(a.id)-rank(b.id))
-    if(s.identity?.note)p.append(section('Personal notes',para(s.identity.note)))
-    const extra=el('details','',el('summary','','Other leads · '+(notes.length-4)))
-    notes.forEach((j,i)=>{
-      const note=section(j.title,para(j.text))
-      if(notes.length>1||tracked===j.id){
-        const pin=button(j.id===tracked?'Unpin':'Pin',()=>{
-          write('lead',j.id===tracked?'':j.id);showPanel()
-          if(i>=4)p.scrollIntoView({block:'start'})
-        },'pin')
-        pin.title='Keep this lead first in the journal'
-        note.firstChild.append(pin)
-      }
-      const parent=i<4?p:extra
-      parent.append(note)
-    })
-    if(notes.length>4)p.append(extra)
-    const marks=Object.values(s.marks).reverse()
-    if(marks.length) p.append(el('details','',el('summary','','Deeds · '+marks.length),...marks.map(m=>para(m.title+' · Day '+(1+Math.floor(m.hour/24))))))
-    if(!p.childNodes.length)p.append(para('Your leads and deeds will be recorded here.'))
-  } else if(panel==='Pack'){
+  if(panel==='Journal')journal(p,s)
+  else if(panel==='Pack'){
     const c=game.context(s,'core')
     p.append(section('Skills',el('div','stats',...game.skills.map(k=>{
       const r=c.baseRank(k),bonus=c.rank(k)-r
@@ -397,8 +442,8 @@ function showPanel() {
       const search=el('input');search.type='search';search.placeholder='Find item or material'
       search.setAttribute('aria-label',search.placeholder)
       search.oninput=()=>{
-        const q=search.value.trim().toLowerCase()
-        for(const d of bag.querySelectorAll('details'))d.hidden=!d.textContent.toLowerCase().includes(q)
+        const matches=matchesWords(search.value)
+        for(const d of bag.querySelectorAll('details'))d.hidden=!matches(d.textContent)
       }
       bag.append(search)
     }
@@ -424,6 +469,10 @@ function travel(path){
     take(null,path)
   })
 }
+function route(label,path,recent=false){
+  const summary=label+' · '+path.length+'h'+(recent?' · recent':'')
+  return el('details','',el('summary','',summary),para(path.map(id=>game.places[id].name).join(' → ')),travel(path))
+}
 function renderMap(p) {
   const routes=roadList(game,state)
   const search=el('input'), list=el('div')
@@ -431,16 +480,11 @@ function renderMap(p) {
   search.setAttribute('aria-label',search.placeholder)
   function draw(){
     list.replaceChildren()
+    const matches=matchesWords(filter)
     for(const [k,path,recent] of routes){
       const name=game.places[k].name
-      if(filter&&!name.toLowerCase().includes(filter.toLowerCase()))continue
-      const line=row(name,sub(path.length?path.length+'h':'Here'))
-      if(!path.length)list.append(line)
-      else {
-        const d=el('details','',el('summary','',name+' · '+path.length+'h'+(recent?' · recent':'')),para(path.map(id=>game.places[id].name).join(' → ')))
-        d.append(travel(path))
-        list.append(d)
-      }
+      if(!matches(name))continue
+      list.append(path.length?route(name,path,recent):row(name,sub('Here')))
     }
     if(!list.childNodes.length)list.append(para('No matching roads.'))
   }
@@ -462,11 +506,10 @@ function guide(){
   function draw(){
     guideQuery=search.value
     list.replaceChildren()
-    const words=search.value.trim().toLowerCase().split(/\s+/)
+    const matches=matchesWords(search.value)
     const sorted=links?entries.filter(a=>links.has(a.id)).sort((a,b)=>links.get(a.id).score-links.get(b.id).score):entries
     for(const a of sorted) {
-      const haystack=[a.title,a.hook,...a.entries.map(k=>game.places[k].name),a.id].join(' ').toLowerCase()
-      if(!words.every(w=>haystack.includes(w)))continue
+      if(!matches(adventureText(a)))continue
       const lead=section(a.title)
       if(a.hook)lead.append(para(a.hook))
       const link=links?.get(a.id)
@@ -474,7 +517,7 @@ function guide(){
         para(link.body),sub('From '+link.source)))
       if(a.path?.length)lead.append(travel(a.path))
       else if(a.name)lead.append(sub(a.path?'Here · '+a.name:'Start at '+a.name+' · no direct road from here'))
-      if(hasPage(a.id))lead.append(button('Read wiki',()=>wiki(dialog,a.id,guide),'read'))
+      if(hasPage(a.id))lead.append(button('Read wiki',()=>wiki(dialog,a.id),'read'))
       list.append(lead)
     }
     if(!list.childNodes.length)list.append(para('No matching adventures.'))
@@ -496,16 +539,27 @@ function guide(){
     draw()
   }
   search.oninput=draw
-  dialog('Adventure guide',row(search,button('Player wiki',()=>wiki(dialog,'',guide))),origin,list)
+  dialog('Adventure guide',row(search,button('Player wiki',()=>wiki(dialog,''))),origin,list)
   origin.onchange()
   search.focus()
-  $('dialog').scrollTop=0
 }
 $('guide').onclick=()=>{guideQuery='';guideFrom='';guide()}
 function dialog(title,...body){
-  $('dialog-title').textContent=title
-  $('content').replaceChildren(...body)
-  if(!$('dialog').open)$('dialog').showModal()
+  const box=$('dialog'),label=$('dialog-title'),content=$('content')
+  // Keep the previous view intact for Back, including expanded connections,
+  // spoiler sections and the exact link where the reader left off.
+  const previous=label.textContent,nodes=[...content.childNodes]
+  const scroll=box.scrollTop,focus=document.activeElement
+  label.textContent=title
+  content.replaceChildren(...body)
+  if(!box.open)box.showModal()
+  box.scrollTop=0
+  return ()=>{
+    label.textContent=previous
+    content.replaceChildren(...nodes)
+    if(content.contains(focus))focus.focus({preventScroll:true})
+    box.scrollTop=scroll
+  }
 }
 function equipment(k){return current.actions.find(a=>a.id==='wear:'+k||a.id==='remove:'+k)}
 const statsText=obj=>Object.entries(obj||{}).filter(([,n])=>n).map(([k,n])=>(n>0?'+':'')+n+' '+k).join(' · ')
@@ -643,8 +697,8 @@ $('help').onclick=()=>{
     section('Time and health',para('Each choice shows how many hours it takes. Choices without a time are instant. Your other ventures keep running. Rest to heal. If you fall, you wake at the inn eight hours later and lose up to three coin.')),
     section('Supplies and skills',para('Take day work on the green. Trade supplies at Cloth Market. Gain skill ranks through practice. The numbers beside a rank show progress toward the next.')),
     section('Keeping your game',para('Progress saves in this browser. Undo goes back up to 40 moves this session. Use Saves to keep branches or export a backup before changing browsers or moving the game file.')),
-    section('Finding choices',para('Press / to search local actions and travel. Enter takes the only available match. Pin an activity to keep it first on future visits, or pin a lead in your Journal. Search Pack by material or Guide for a route to an adventure.')),
-    row(button('Player wiki',()=>wiki(dialog,'',()=>$('help').onclick())),button('Reading settings',reading)))
+    section('Finding choices',para('Press / to search local actions and travel. Enter takes the only available match. Pin an activity to keep it first on future visits. Search a long Journal by name or clue. Pin a lead to see local choices or a route back when available. Search Pack by material or Guide for a route to an adventure.')),
+    row(button('Player wiki',()=>wiki(dialog,'')),button('Reading settings',reading)))
 }
 $('saves').onclick=saves
 $('close').onclick=()=>$('dialog').close()
