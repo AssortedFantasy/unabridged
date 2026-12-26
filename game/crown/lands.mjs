@@ -42,8 +42,9 @@ export function fiefScene(f,i){
 function recover(c,add,i){
   const f=c.f,d=f.fiefs[i]
   if(d.taken){
-    add('rally','Rally the householders',{hours:2,group:'The occupation',disabled:orders(f,2),hint:'Use two orders to drive out the Hunt, even if the treasury is empty.'},()=>{
-      spend(f,[],2);d.taken=false
+    const n=f.cities[1]===2?1:2
+    add('rally','Rally the householders',{hours:2,group:'The occupation',disabled:orders(f,n),hint:'Use '+n+' order(s) to drive out the Hunt, even if the treasury is empty.'},()=>{
+      spend(f,[],n);d.taken=false
       c.log('Near midnight a woman opens a shutter. Over the rooftops the lights come on in their hundreds. When the last one is lit you see the riders streaming up the road into the dark.')
       grant(c,'rally','Drove the white riders out by torchlight')
     })
@@ -91,7 +92,7 @@ export function treasuryActions(c,add){
   const trade=(id,label,cost,gain,word)=>add(id,label,{hours:0,group:'Exchange',hint:'One order. '+describe(cost)+' for '+describe(gain)+'.',disabled:orders(f)||short(f,cost)|| (gain.some((n,i)=>n+f.stock[i]>40)?'Granaries or vaults full':'')},()=>{
     spend(f,cost);addGoods(f,gain);c.log(word)
   })
-  trade('raise','Muster the sworn lances',[2,0,1],[0,4],'The troops come in two by two with a sack of meal between them.')
+  trade('raise','Muster the sworn lances',[2,0,1],[0,f.cities[0]===1?6:4],'The troops come in two by two with a sack of meal between them.')
   trade('melt','Sell an hour of starlight',[0,0,0,1],[0,0,3],'The goldsmith pays in little slivers of the sun.')
   trade('feast','Buy a harvest',[0,0,1],[4],'The carts come in all through the night. By morning the stones of the yard have turned white with flour.')
   trade('pray','Hire the royal astrologer',[0,0,2],[0,0,0,2],'She has to go a long way up the ladder to find stars of the right size.')
@@ -102,6 +103,7 @@ export function treasuryActions(c,add){
     const imports=[
       ['bread',2,[3]],['iron',1,[0,2]],['gem',1,[0,0,4]],['ink',1,[0,0,0,1]]
     ]
+    if(f.cities[2]===2)for(const row of imports)row[2]=row[2].map(x=>2*x)
     for(const [id,n,gain] of imports)add('import'+id,'Bring in '+c.item(id).name,{group:'Across the border',cost:{[id]:n},hint:'Once per council, free of orders. Gain '+describe(gain)+'.',disabled:gain.some((x,j)=>f.stock[j]+x>40)?'Stores full':''},()=>{
       addGoods(f,gain);f.imported=true;c.log('The customs officer asks for the year of manufacture, thinks it over and draws a little flower in the box instead.')
     })

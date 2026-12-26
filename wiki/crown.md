@@ -29,10 +29,33 @@ The first council is safe. In councils two to eight the riders attack the free f
 
 Under cavalry orders, each missing point costs a knight, plus one grain per pair rounded up. You can spend stars first at two points apiece or hold back the reserve entirely. An unwinnable battle spends nothing. A captured fief pays no tribute until you free it in person. Rallying the householders costs two orders and no stores.
 
+### The Upward Country
+
+After eight councils speak to Oren in the hall. The fiefs keep working and you can still give out years. The new journeys use a separate clock.
+
+Choose a pair of climbers. Each normal step makes one six years older and the other six years younger. The climber must meet the age window **after** the change or have the matching gift. Both must stay between zero and 69. You can always undo a step. Age changes last only for this journey. An antler step ignores the age gate and keeps both ages unchanged. Start with one per climb and earn up to two more by defeating the Hunt.
+
+Both climbers must reach the top. Stand together on the indicated rungs along the way to bring back a memory. You can revisit for a missed memory.
+
 ## Connections
+
+Read **Of a girl older than her mother** under Ways of reckoning a year in the [West Bank archive](archive.md) to tie the ropes to Fia and Iva as they were in the book.
 
 The Seal of the four fiefs aids speech and Heart, the Horn of the White Hunt adds speed and guard, and a Pocket starship aids sailing and sight.
 
 ## Spoilers
 
-Earn the seal by granting all four charters, the horn by winning four fields and the ship by building all four great works. A useful opening is to give six years each to the Spurs and Greengold. This brings in cavalry and food, and Kit learns Sword from Iva if you move Kit to the Spurs first.
+Earn the seal by granting all four charters, the horn by winning four fields and the ship by building all four great works. A useful opening is to give six years each to the Spurs and Greengold. This brings in cavalry and food, and Kit learns Sheaf from Fia if you leave them in Greengold.
+
+### The white wicket
+
+Tie Oren on the first rope and Epp on the second. Use these steps in order. Each route includes the memory. L means Oren and R means Epp.
+
+| City | Steps |
+| --- | --- |
+| City in a Sheaf | L R L L R R L R |
+| Hanging Keep | R R L L L R L R |
+| City Under Sail | R L R R L L R L |
+| Music of Vesper | R R L L R L L R |
+
+After two cities, choose permanently between free royal travel and an extra order every council. With all four memories return Fia’s lost week. This works even after her death.

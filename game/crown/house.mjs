@@ -68,6 +68,7 @@ export const epitaph=(f,p)=>p.name+' · '+relation(f,p)+' · '+known(p)+(p.ruled
 export function crown(f,next,report){
   if(f.king===next?.id)return
   const rival=first(f)
+  for(const d of f.fiefs)if(d.rebel===next?.id)d.rebel=0
   f.heir=0
   f.king=next?.id||0
   if(!next){
@@ -87,7 +88,8 @@ export function crown(f,next,report){
 // Children learn their first different art from the oldest adult present at
 // the beginning of a six-year span. Their first gift alone governs a reign.
 export function tutor(f,p){
-  return kinAt(f,p.land).filter(q=>adult(q)&&q.gift!==p.gift).sort((a,b)=>b.age-a.age||a.id-b.id)[0]
+  const master=kinAt(f,p.land).filter(q=>adult(q)&&(q.gift!==p.gift||f.cities[3]===1&&q.second>=0)).sort((a,b)=>b.age-a.age||a.id-b.id)[0]
+  return master&&{name:master.name,gift:master.gift===p.gift?master.second:master.gift}
 }
 export function years(f,i,report){
   const group=kinAt(f,i)
@@ -101,6 +103,8 @@ export function years(f,i,report){
   for(const p of group){
     p.age=Math.min(70,p.age+6)
     if(p.age>=70){
+      f.burials.push(p.id)
+      if(f.burials.length>12)f.burials.shift()
       report.push(p.name+' dies at seventy. '+funeral(p))
       if(f.heir===p.id)f.heir=0
       for(const d of f.fiefs)if(d.rebel===p.id){d.rebel=0;report.push('The claim lapses. The gates swing open.')}
@@ -166,7 +170,7 @@ export function family(c,add){
       },adult(q)?'Royal house':'Nursery')
     }
     if(!living(f).some(adult)&&living(f).length<4)for(let i=0;i<4;i++)foster(c,add,null,i)
-    if(f.kin.some(q=>!adult(q)&&q.age>=70)){
+    if(f.burials.length){
       sub(add,'tombs','Visit the family vault','The last twelve burials.',()=>{
         f.page='vault';c.log('In the dark every face on every tomb looks like yours.')
       })
@@ -175,10 +179,12 @@ export function family(c,add){
   }
   sub(add,'list','See the whole family','',()=>{f.selected=0;f.page='house';c.log('The pages bring back the great roll.')})
   if(p.age>=70)return
+  const meeting=f.cities[3]===2?0:1
+  if(!adult(p)&&p.second<0&&f.cities[0]===2)for(const [i,g] of gifts.entries())if(i!==p.gift)sub(add,'lesson'+i,'Learn '+g+' in the City in a Sheaf','Permanent second gift.',()=>{p.second=i;c.log('In the cornfields the child learns the art of '+g+'.')},'Childhood')
   if(!p.met)add('oath',talk[p.id-1]||'Stand witness at the family shrine',{
-    group:'Personal bond',disabled:orders(f),hint:'One order. Swear friendship. They will accept being passed over.'
+    group:'Personal bond',disabled:orders(f,meeting),hint:(meeting?'One order. ':'Free. ')+'Swear friendship. They will accept being passed over.'
   },()=>{
-    spend(f);p.met=true;p.sworn=true
+    spend(f,[],meeting);p.met=true;p.sworn=true
     c.log((reply[p.id-1]||'You spend the day learning how '+p.name+' came to the steps of the palace, and the name by which the family knew them then.')+'\n\n'+p.name+' swears to stand by your choice of heir.')
     c.xp('heart')
   })
@@ -200,21 +206,21 @@ export function family(c,add){
       })
     }
   }
-  const fee=reign(f,3)?0:1
+  const fee=reign(f,3)||f.ending==='Oren keeps the royal roads.'?0:1
   for(let i=0;i<4;i++)if(i!==p.land){
     const teacher=tutor(f,{...p,land:i})
-    sub(add,'send'+i,'Send '+p.name+' to '+lands[i],(fee?'One order.':'Free under the Seer.')+
+    sub(add,'send'+i,'Send '+p.name+' to '+lands[i],(fee?'One order.':'Free royal roads.')+
       (!adult(p)&&p.second<0&&teacher?' Learn '+gifts[teacher.gift]+' from '+teacher.name+' when years pass.':'')+
       (!free(f,i)?' The fief pays no tribute.':''),()=>{
       f.orders-=fee;p.land=i;c.log(quiet(f,p.name+' rides through the year gate to '+lands[i]+'.'))
-    },'Royal progress',orders(f,fee))
+    },'Royal progress',f.fiefs[p.land].rebel===p.id?'Resolve the secession before moving the claimant.':orders(f,fee))
   }
   if(adult(p)&&!p.ward&&living(f).length<10)for(let i=0;i<4;i++)foster(c,add,p,i)
 }
 export function vault(c,add){
   const f=c.f
   back(c,add)
-  for(const p of f.kin.filter(q=>q.age>=70).slice(-12)){
+  for(const p of f.burials.map(id=>person(f,id)).reverse()){
     sub(add,'tomb'+p.id,p.name+' · '+lands[p.land],epitaph(f,p),()=>{
       f.page='house';f.selected=p.id;c.log(familyScene(f))
     },'Family vault')

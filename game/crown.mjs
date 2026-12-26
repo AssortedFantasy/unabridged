@@ -6,10 +6,11 @@ import {seat,places,idName,powers,ruler,summary,sub,tab,quiet,grant} from './cro
 import {founders,family,familyScene,vault} from './crown/house.mjs'
 import {calendar,planScene,districts,warning} from './crown/years.mjs'
 import {provincePlaces,fiefScene,local,treasuryActions} from './crown/lands.mjs'
+import {tree,treestate,towerRewards,treeActions,treeScene,passage} from './crown/tree.mjs'
 import {tests} from './crown/replays.mjs'
 
 const begin=()=>({
-  kin:founders(),next:7,king:2,heir:0,reigns:1,turn:0,orders:2,stock:[3,2,2,1],page:'',selected:0,plan:[],tactic:'ride',
+  ...treestate(),burials:[],kin:founders(),next:7,king:2,heir:0,reigns:1,turn:0,orders:2,stock:[3,2,2,1],page:'',selected:0,plan:[],tactic:'ride',
   fiefs:Array.from({length:4},()=>({years:0,taken:false,rebel:0,wall:0,work:0,law:''})),
   watch:false,retired:false,imported:false,wins:0,horns:0
 })
@@ -23,6 +24,7 @@ function council(c,add){
   if(f.page==='house')return family(c,add)
   if(f.page==='vault')return vault(c,add)
   if(f.page==='trade')return treasuryActions(c,add)
+  passage(c,add)
   tab(c,add,'time','Divide twelve years','Choose two spans, then preview the result. Advances the council and restores orders.')
   tab(c,add,'house','Call the royal family','Meet the household, move kin, foster children or name the heir.')
   tab(c,add,'trade','Open the treasury','Trade stores, import supplies or connect the beacons.')
@@ -35,15 +37,18 @@ export default {
   guide:{at:'orchard',text:'Enter the Hall of Boughs to divide years between four fiefs and steer a dynasty through the White Hunt.'},
   places:{
     crownHall:{name:'Hall of Boughs',links:['orchard'],desc:'The roof is a living crown of apple blossom. Four great branches go out at the windows and become roads. On the table is a tall silver cup with twelve years in it.'},
+    crownTree:{name:'The Upward Country',links:[],desc:'A great white hart lies asleep at the root of the sky. Four little kingdoms bloom on its antlers.'},
     ...provincePlaces
   },
   items:{
+    ...towerRewards,
     crownSeal:{name:'Seal of the four fiefs',desc:'The marks of a farmer, a giant, a whale and a star.',tags:'silver jewel',slot:'charm',traits:{speech:2,heart:1},value:30},
     crownHorn:{name:'Horn of the White Hunt',desc:'The horn hangs light. The echo weighs as much as a horse.',slot:'offhand',tags:'bone',traits:{speed:2,guard:1},value:25},
     crownShip:{name:'Pocket starship',desc:'Let down the little sail and a breath of the high air follows you.',slot:'tool',traits:{sail:3,sight:2},tags:'tool wood',value:40}
   },
-  init:()=>({started:false}),
+  init:()=>({started:false,burials:[],...treestate()}),
   scene(c){
+    if(c.at===tree)return treeScene(c)
     const f=c.f,i=places.indexOf(c.at)
     if(c.at!==seat&&i<0)return
     if(!f.started)return i<0?'“My mother is nineteen,” says Queen Iva. “I am forty-six. I have children older than she is. We have not done well at sharing the years.” She looks at you over the rim of the cup. “Would you like to try?”':'Turn back to the Hall of Boughs to take up the silver cup.'
@@ -55,6 +60,7 @@ export default {
     return [head,warning(f),f.page==='time'?planScene(f):districts(f)].join('\n\n')
   },
   actions(c,add){
+    if(c.at===tree)return treeActions(c,add)
     const f=c.f,i=places.indexOf(c.at)
     if(c.at!==seat&&i<0)return
     if(!f.started){
@@ -70,7 +76,7 @@ export default {
   },
   journal(c){
     const f=c.f
-    if(f.started)return 'Hall of Boughs in the Yearwood · '+idName(f,f.king)+' rules. '+(f.turn<8?'Council '+(f.turn+1)+'/8. Divide twelve years at the high table.':f.wins+' fields held. The white wicket stands open.')
+    if(f.started)return 'Hall of Boughs in the Yearwood · '+idName(f,f.king)+' rules. '+(f.turn<8?'Council '+(f.turn+1)+'/8. Divide twelve years at the high table.':f.wins+' fields held. '+(f.ending||'Speak to Oren about the white wicket.'))
   },
   tests
 }

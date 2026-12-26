@@ -29,6 +29,7 @@ export function income(f,i){
   a[i]=2+Number(d.work>0)
   for(const g of new Set(kinAt(f,i).filter(adult).flatMap(skills)))a[g]++
   if(d.work===2)a[(i+1)%4]+=2
+  if(f.cities[2]===1&&i!==2&&free(f,2))a[2]+=f.fiefs[2].work
   if(d.law==='commons')a[i]++
   return a
 }
@@ -40,7 +41,7 @@ export function target(f){
 }
 export function guard(f,i){
   const d=f.fiefs[i]
-  return d.wall*2+kinAt(f,i).filter(adult).length+2*Number(reign(f,1))+2*Number(d.law==='guard')+
+  return d.wall*2+kinAt(f,i).filter(adult).length*(f.cities[1]===1?2:1)+2*Number(reign(f,1))+2*Number(d.law==='guard')+
     Number(f.watch&&f.fiefs.some((q,j)=>i!==j&&free(f,j)&&q.wall>0))
 }
 export function warning(f){
@@ -91,20 +92,24 @@ export function forecast(src){
     years(f,i,report)
     succession(f,report)
   }
+  // Keep initial characters, living kin, twelve tombs, and their direct relatives.
+  const keep=new Set([1,2,3,4,5,6,...f.burials,...living(f).map(p=>p.id)])
+  for(const p of f.kin.filter(q=>keep.has(q.id))){keep.add(p.parent);keep.add(p.ward)}
+  f.kin=f.kin.filter(q=>keep.has(q.id))
   const event=hunt[f.turn],story=event?.[2]||''
   const battle=event?attack(f,notes):''
   f.turn++;f.retired=false;f.imported=false
-  f.orders=2+Number(reign(f,2))
+  f.orders=2+Number(reign(f,2))+Number(f.ending==='The children have the ladder.')
   quiet(f)
   return {f,battle,story,notes,report}
 }
 export function planScene(f){
   if(f.plan.length<2)return (f.plan.length?'Six years to '+lands[f.plan[0]]+'. Pick the second span.':'Give two spans of six years. The same fief may have both. Everyone elsewhere stands still.')+'\n\n'+districts(f)
   const p=forecast(f)
-  return [p.battle,'After the council · '+treasury(p.f),...p.report].filter(Boolean).join('\n\n')
+  return [p.notes.slice(0,2).join(' / '),p.battle,'After the council · '+treasury(p.f),...p.report].filter(Boolean).join('\n\n')
 }
 export function resolve(c){
-  const f=c.f,old=f.king,rev=f.reigns,p=forecast(f)
+  const f=c.f,rev=f.reigns,p=forecast(f)
   Object.assign(f,p.f)
   c.log(['Council '+f.turn+' · '+p.notes.slice(0,2).join(' / '),...p.report,p.story,p.battle,p.notes[2]].filter(Boolean).join('\n\n'))
   if(f.reigns>rev)grant(c,'succession','Set the next sovereign on the throne of the Yearwood')
