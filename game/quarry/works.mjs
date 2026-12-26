@@ -1,9 +1,10 @@
 import {list,merge,missing,has,faces,gridAt,heading,facing,flip,plot,evaluate,address,marks,drawing} from './face.mjs'
+import {trainText,trainBoard,freight,itinerary} from './trains.mjs'
 
 export const initialWorks={
   menu:'face',bins:{},total:0,clean:0,small:0,fine:0,matched:0,
   last:null,gears:[],saw:3,queue:[],active:false,pace:0,
-  stop:'',foreman:'',till:0,loads:0,shipped:{},notice:''
+  stop:'',foreman:'',till:0,loads:0,shipped:{},notice:'',train:null,trains:[],trainNews:'',brief:''
 }
 export const trades={
   canal:{name:'Waterworks',need:{B6:1,R6:1,C6:2},fee:8},
@@ -40,14 +41,19 @@ function runAt(t,turn){
   return {...evaluate(grid,plan,t.limit,t.blade,t.lift),plan,grid,wind}
 }
 function finish(f,t,r){
-  merge(f.bins,r.goods)
+  const reserved=!!f.train
+  if(reserved)freight(f,r.goods)
+  else merge(f.bins,r.goods)
   f.total++;f.turn[t.bed]++
   if(!r.goods.fill)f.clean++
   if(r.plan.length===12&&!r.goods.fill&&r.plan.every(b=>b[2]*b[3]===2))f.small++
   if(!r.goods.fill&&t.bed===4&&r.plan.length<=6)f.fine++
   if(!r.goods.fill&&t.follow&&r.wind!==t.origin)f.matched++
   f.last={plan:r.plan,grid:r.grid,bed:t.bed,limit:t.limit,site:t.survey?.site||''}
-  if(f.foreman&&has(f.bins,trades[f.foreman].need))dispatch(f,f.foreman)
+  if(!reserved&&f.foreman){
+    const buyer=f.foreman==='best'?Object.keys(trades).filter(k=>has(f.bins,trades[k].need)).sort((a,b)=>trades[b].fee-trades[a].fee)[0]:f.foreman
+    if(buyer&&has(f.bins,trades[buyer].need))dispatch(f,buyer)
+  }
 }
 function advance(f,span){
   let n=0,skip=0
@@ -72,13 +78,15 @@ function advance(f,span){
 export function tick(c,from,to){
   const f=c.f
   if(!f.active)return
-  const report=advance(f,to-from)
+  const train=f.train,report=advance(f,to-from)
   if(report.n||report.skip){
     f.notice='Last watch · '+report.n+' cut, '+report.skip+' passed. Gross yield · '+list(report.added)+'.'
     if(c.at==='quarryYard')c.log(f.notice+(f.active?'':' The bell falls quiet.'))
+    if(train&&!f.train&&c.at==='quarryYard')c.log(f.trainNews)
   }
 }
 function simulate(f,queue){
+  if(f.train)return trainText(f)
   const copy={...f,bins:{...f.bins},turn:f.turn.slice(),queue:queue.slice(),shipped:{...f.shipped}}
   const report=advance(copy,10000)
   return report.n+' cut, '+report.skip+' passed. Till +'+(copy.till-f.till)+' coin. Final stock · '+list(copy.bins)+'.'
@@ -91,6 +99,7 @@ export function status(f){
 }
 export function worksText(c){
   const f=c.f,t=specs(c),r=runAt(t,f.turn[f.bed])
+  if(f.menu==='trains')return trainText(f,runAt)
   if(f.menu==='queue'){
     const groups=[]
     for(const x of f.queue){
@@ -100,7 +109,7 @@ export function worksText(c){
     }
     return status(f)+' '+f.notice+'\n\n'+(f.queue.length?groups.map(x=>x.n+' × '+x.msg).join(' · ')+'\n\n'+simulate(f,f.queue)+'\n\n':'')+
       'Load from '+faces[f.bed].name+' · '+plot(f.plan)+'. '+(f.follow?'Follow the seam.':'Hold the drawing still.')+' '+(f.stop?'Pass a cut if the bins already hold '+list(trades[f.stop].need)+'.':'Take every cut.')+
-      (f.foreman?' After each cut ship one load to '+trades[f.foreman].name+'.':'')+' Time anywhere runs a released line. Stop it here at no loss.'
+      (f.foreman&&!f.train?' After each cut ship one load to '+(trades[f.foreman]?.name||'the highest bidder')+'.':'')+' Time anywhere runs a released line. Stop it here at no loss.'+itinerary(f,runAt)
   }
   if(f.menu==='surveys')return 'These sections are from the Bell House at the Stone Register. Heavy stone comes up black, middle grades red, soft beds chalk. Set the Air Parish in the matching section to bring two rooms to that district’s drill.'
   if(f.menu==='seams')return 'Columns A to F, rows 1 to 4 from the top. B black trap, R red grit, C chalk. The saw stays put while a returning hill may turn. Changing hills keeps your drawing.'
@@ -110,10 +119,11 @@ export function worksText(c){
   return (t.survey?c.place(t.survey.site).name:faces[t.bed].name)+' · '+heading(r.wind)+' · '+r.grid.join(' / ')+'\n\nCuts · '+plot(r.plan)+' · '+(f.gang?'full width':marks[i]+' at '+address(f.plan[i])+' · '+(b.bad?b.bad+' · ':'')+list(b.goods))+
     '\n\n'+r.kerf+' lengths · '+r.plan.length+' lifts · '+r.time+'h. Output · '+list(r.goods)+'. '+status(f)+
     (!f.total?'\n\nCut as you please on paper. Black B, red R, chalk C. The waterworks will take a black, a red and two chalk drums. Ask Ivy to show you, or cut after row 2 and through both halves after C.':
-      '\n\n'+(faces[t.bed].winds.length>1?'Next · '+gridAt(t.bed,f.turn[t.bed]+1,t.survey?.paper).join(' / ')+'. ':'')+'Stock · '+list(f.bins)+'.')
+      '\n\n'+(faces[t.bed].winds.length>1?'Next · '+gridAt(t.bed,f.turn[t.bed]+1,t.survey?.paper).join(' / ')+'. ':'')+'Stock · '+list(f.bins)+'.')+itinerary(f,runAt)
 }
 export function works(c,add){
   const f=c.f,t=specs(c)
+  if(f.menu==='trains')return trainBoard(c,add,runAt)
   const draw=(id,label,hint,method,group='Line',disabled='')=>add(id,label,{group,hours:0,hint,disabled},method)
   if(f.menu==='rig'){
     for(let n=1;n<=5;n++){
@@ -138,6 +148,10 @@ export function works(c,add){
         const first=f.queue[0],time=runAt(first,f.turn[first.bed]).time-f.pace
         for(const n of new Set([time,12,24]))add('watch'+n,'Watch for '+n+'h',{hours:n,group:'Line',hint:n===time?'Time to next lift.':'The line stops when the docket is empty.'},()=>c.log('Tea bitter with iron. The long turning of the wheel.'))
       }
+      if(f.train)return
+      if(f.queue.length>1)draw('drop','Remove the last stencil','Keep all earlier orders and any lift in progress.',()=>{
+        f.queue.pop();c.log('You pull the last stencil off the drum.')
+      })
       draw('cancel','Strike unstarted orders',f.pace?'Retain the lift already in progress.':'Clear the entire queue.',()=>{
         f.queue.length=f.pace?1:0
         if(!f.queue.length)f.active=false
@@ -161,6 +175,9 @@ export function works(c,add){
   }
   if(f.menu==='limit'||f.menu==='auto'){
     const auto=f.menu==='auto'
+    if(auto&&f.trains.includes('first'))draw('best','Highest paying customer','After each lift, dispatch the single most valuable available load.',()=>{
+      f.foreman='best';f.menu='trade';c.log('Ivy slips the carrier’s whistle over her head.')
+    })
     for(const [id,d] of Object.entries(trades))draw((auto?'auto':'limit')+id,d.name,list(d.need)+(auto?' → '+d.fee+' coin.':' in stock passes the cut.'),()=>{
       f[auto?'foreman':'stop']=id;f.menu=auto?'trade':'queue';c.log('Ivy underlines '+d.name+'.')
     },auto?'Deliver once after every lift':'Hold stock for')

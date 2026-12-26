@@ -29,7 +29,7 @@ const exportables={B:'quarryBlack',R:'quarryRed',C:'quarryWhite',f:'quarryGravel
 export function yardText(c){
   const f=c.f
   const text={
-    trade:'Buyers take complete loads from the yard. Profit is net of wages. The till holds '+f.till+' coin. '+(f.foreman?'Standing delivery · '+trades[f.foreman].name+'.':'No standing delivery.'),
+    trade:'Buyers take complete loads from the yard. Profit is net of wages. The till holds '+f.till+' coin. '+(f.foreman?'Standing delivery · '+(trades[f.foreman]?.name||'highest paying customer')+'.':'No standing delivery.'),
     store:'Only goods taken out of the yard go into your pack. Ease of carriage costs the special shape. Four setts or one larger piece make a dressed block. A sack holds twelve chips.',
     shop:'Fit new machinery to future orders. Ivy takes stone from the bins, or fittings from the Stone Register if you have them. Already fitted · '+(f.gears.map(id=>({chain:'double chain',wire:'grit wire',capstan:'walking capstan',drum:'long drum',club:'extra hands'})[id]).join(', ')||'none')+'.',
     race:'The dinner committee keeps the books. '+f.total+' faces · '+f.clean+' clean · '+f.matched+' clean turned · '+Object.keys(f.shipped).length+'/8 customers.',

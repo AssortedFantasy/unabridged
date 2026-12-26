@@ -25,6 +25,12 @@ Some hills turn with each pass. **Turn the pattern with the seam** before loadin
 
 Under **Freight book**, arrange a standing delivery. After every face Ivy sends one load to that customer if possible, including goods you wanted to hold in reserve. Profit stays in the till. Ship three loads to open the work meeting. Switching work agreements costs one black and one chalk pier.
 
+### Stone trains
+
+In the automatic line or Dinner prizes, open **Stone trains**. These four one-time contracts require three queued faces. Pin a timetable to keep it visible at the saw and compare each load with the order. Keep the brake on and remove stock limits before queuing. Change the drawing, hill or crew between orders. One cart leaves after each cut. The listed time is the total operating time from the start of the first cut. If a cart falls short, the contract tells you which one and why. Remove the last stencil to correct just that order.
+
+Signing starts the line. You can pause, but you’re committed to all three cuts. Only stone made on the train counts. Leftovers travel on to the next cart. After the last cart any surplus goes into your bins and the payment goes into your till. Ordinary standing deliveries resume then. Finish the milk round to let Ivy select the highest paying available order on every lift.
+
 ## The Air Parish
 
 After lifting a face, walk round behind the hole. Each block is now a room. Households have requirements for colour, position and neighbours. A cross means someone is still waiting to settle. Sharing even part of a wall counts as alongside. A corner alone doesn’t.
@@ -46,6 +52,13 @@ Recover the chest on a district drill in the Register’s Bell House. Its rubbin
 For the Pebble race choose Garter, load Four strips and cut through the whole face after B and D. For Sailor’s Knot on its first pass, split after C. Divide the left block after row 2. Split the right block after D, divide column D after row 2 and the last pair of columns after row 3. Work the face and claim the twin kerf hooks.
 
 Load Six piers at Ninepins and turn with the seam for four cuts to box the compass. Have the bull ring standing delivery ready and you’ll ship four loads as well.
+
+### Train schedules
+
+- Milk round takes Four drums at the Fold, Six piers at Ninepins, then Four strips at Garter.
+- For the steeple work Parson upright. Split after row two. Divide the top after C and E and the bottom after C. Turn the pattern with the seam for three cuts.
+- For the book road start with Six piers at Ninepins and Four strips at Garter. Keep the strips, switch to the Fold and cut through the whole face at all five column divisions to make 24 setts.
+- For the silent delivery put four people on saws. On the Bedsheet make two drums on top and three piers below. Divide the middle pier into two bars. Follow with Four drums at Parson and Four drums at the Fold.
 
 ### Eight households
 

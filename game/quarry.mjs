@@ -14,6 +14,7 @@ const pages={
   plates:['Stencils','Store your patterns or load an apprentice’s drawing.'],
   rig:['Divide the crew','Trade sawing speed for lifting speed.'],
   queue:['Automatic line','Punch a docket to run while you travel.'],
+  trains:['Stone trains','Plan three timed deliveries with a reserved cutting queue.'],
   trade:['Freight book','Deliver stone and collect pay.'],
   auto:['Standing deliveries','Choose a buyer for the automatic line and hand cuts.'],
   store:['Pack stone','Take materials into the world.'],
@@ -26,6 +27,7 @@ function browse(c,add){
   const f=c.f
   for(const id of Object.keys(pages)){
     if(id===f.menu||id==='crew'&&!f.loads)continue
+    if(id==='trains'&&f.menu!=='queue'&&f.menu!=='race')continue
     if(['seams','plates','rig','auto'].includes(id)&&!(id==='auto'?f.menu==='trade':f.menu==='face'))continue
     const [name,hint]=pages[id]
     add('to'+id,name,{hours:0,group:shops.includes(id)?'Weigh house':'Cutting floor',hint},()=>{
