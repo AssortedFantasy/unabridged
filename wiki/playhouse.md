@@ -32,3 +32,11 @@ Use the cues below to earn the Bear’s evening coat for warmth, Heart and prote
 | The water is now upstairs | Fee, Fee, Peal, Fee, Aunt |
 | A fatal lack of witnesses | –, –, Peal, Bear, Aunt, – |
 | Women and furniture first | –, King, Peal, Dan, Bear, Peal |
+
+### Under the boards
+
+Finish scene eight and open the prompt box. You can do the six pages in any order. Each speaker gets one line per page. Choose the speaker and verb, then a target. The water goes from **Air** at the top through **Flies**, **Boxes** and **Pit** to **Mud** at the bottom. Moves stop at the edges. Everybody’s position is checked only when you choose to read the page. Cut lines for free.
+
+Read a page to unlock its subject’s new verb on every page. They can use either their old or new verb in a reading. Change your answers through **Talk to the company**. Satisfy the margin as well to gain ink once and a star. Nella supplies a seventh move after three extra laughs, a rope, a wagon ticket or a resident company at Copper Delve.
+
+Nella can show you a line at a time from the start of a star reading. For the ship, get Dan to invite the bear, have Fee abandon the bear, use the bear to scare Peal, then have Peal absolve the ship. All seven stars give you the Nib of the sea for Lore, Focus and Spirit. Bringing up the ship earns Dry shoes for speed and rain.
