@@ -1,4 +1,8 @@
 const row=['go:green','go:woods','go:fell','go:red','go:fireRow','fire:start']
+const pump=words=>words.split(' ').flatMap(s=>[...(s.length>1?['fire:brigJet'+s.slice(0,-1)]:[]),'fire:brigStep'+s.at(-1)])
+const alarm=[row,'go:fireLane','go:firePump','fire:brigCall0',pump('2 north1 4 5 6 south9 8 5'),'fire:brigExit','fire:brigCall1',pump('north2 3 6 5 west4 south7 8 5'),'fire:brigExit','fire:brigCall2',pump('8 east9 6 west5 4 1 2 5'),'fire:brigExit']
+const brass=['go:green','go:market','go:quay','go:free','go:spire','go:brass','go:foundryHall','go:foundryFloor','foundry:pour','foundry:pour','go:foundryStable','foundry:build','foundry:fitP','foundry:template']
+const stoke=['go:foundryHall','go:brass','go:spire','go:free','go:quay','go:market','go:green','go:woods','go:fell','go:red','go:fireRow','go:fireLane','go:firePump']
 function play(text){
   return text.trim().split(/\s+/).map(k=>k.startsWith('@')?'go:fire'+k.slice(1):k.includes(':')?k:'fire:'+k)
 }
@@ -48,6 +52,9 @@ export default [
   {name:'the street',steps:[build,align,save,'fire:street'],check:c=>c.done('fire:journey')},
   {name:'packed sledge',steps:[eclipse,play('@Row pack wear:fireSledge'),'go:red','go:fell','go:woods','wood'],check:c=>c.trait('craft')===2&&c.has('wood',5)&&c.f.rack[0].wear===c.f.rack[0].max-1},
   {name:'the hearing',steps:[hearing,'fire:crossglass'],check:c=>c.at==='glass'&&c.done('fire:bridge')&&c.has('fireKey')},
+  {name:'Brass shields after the fire',steps:[alarm,'fire:brigStory','fire:brigmain'],check:c=>c.has('fireGovernor')&&c.f.brigade.verdict==='main'&&c.done('fire:marks')},
+  {name:'A second pair of feet',steps:[brass,stoke,'fire:brigPony','fire:brigCall0',pump('6 5 5 5'),'fire:brigExit'],check:c=>c.f.brigade.call===1&&c.f.brigade.best[0].includes(0)},
+  {name:'Protect a working mill',steps:[row,play('@Hearth '+bell+' @Row @Town found site0 buildshop @Pump brigCall3'),pump('west4 5 2 5'),play('brigExit @Town month')],check:c=>c.done('fire:brigade')&&c.f.city.ring[0]==='shop'&&!c.f.brigade.watch},
   {name:'the ringing road',steps:[row,play('@Hearth '+bell+' @Row pack wear:fireBell'),'go:red','go:fell','go:woods','go:green','fire:echo','go:market','go:pass','go:mine','fire:echo','go:pass','go:ruin','fire:echo','go:court','fire:echo','go:still','go:under','fire:echo'],check:c=>c.done('fire:chorus')},
   {name:'pattern repeat',steps:[row,play('@Hearth '+bell+' copies copybell @Row pack wear:fireBell')],check:c=>c.f.packed.bell===2&&c.wears("fireBell")&&c.f.rack.length===2},
   {name:'proving fair',steps:[eclipse,'go:fireHall',fair],check:c=>c.has('fireCollar')&&c.has('fireBrand')},

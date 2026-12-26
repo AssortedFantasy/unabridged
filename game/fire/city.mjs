@@ -47,6 +47,7 @@ export function metrics(f,ring=f.city.ring,replace=-1){
   let homes=2,jobs=2,water=2,income=2
   if(law==='common') homes+=Math.min(4,publicWork(f))
   if(law==='water') water+=4
+  if(f.brigade?.verdict==='main')water+=2
   if(town.solutions.barge==='drink') water+=3
   if(town.solutions.barge==='rent') income++
   if(town.solutions.apron==='young') homes+=2
@@ -76,7 +77,8 @@ export function metrics(f,ring=f.city.ring,replace=-1){
     const lane=i!==replace&&town.flames.some(r=>r.site===i&&r.plan===k)
     return Math.max(0,hot+temp+transfer+Number(law==='knives'&&mill)-Number(town.solutions.vote==='pails')-Number(lane))
   })
-  const fires=heat.flatMap((n,i)=>n>=4?[i]:[])
+  const watch=f.brigade?.watch
+  const fires=heat.flatMap((n,i)=>n>=4&&!(watch?.i===i&&watch.plan===ring[i]&&i!==replace)?[i]:[])
   const max=Math.min(homes,jobs,water)
   const growth=2+Number(law==='singers')+Number(ring.includes('school'))+Math.min(3,publicWork(f))
   const change=Math.max(2,Math.min(max,town.people+growth)-fires.length)-town.people
@@ -120,7 +122,9 @@ const cases={
 export function cityScene(f){
   const t=f.city
   if(!t.begun) return 'Su wants to put a new town on the rim of the old kettle. Sink one piece of finished work into the foundations. Eight points of public works are promised. Each guild commission earns two more.\n\n'+(selected(f)?'Selected · '+summary(selected(f))+'.':'Bring a piece from the smithy.')
-  const head='Stoke · month '+t.month+' · '+t.people+' families · '+t.stock+' works. '+(t.law?policies[t.law][0]+'.':'No charter yet.')+'\n'+outlook(f)
+  const watch=f.brigade?.watch
+  const head='Stoke · month '+t.month+' · '+t.people+' families · '+t.stock+' works. '+(t.law?policies[t.law][0]+'.':'No charter yet.')+'\n'+outlook(f)+
+    (watch?' Volunteers protect '+title(watch.i)+' this month unless replaced.':metrics(f).fires.length?' The volunteer pump house can protect one site.':'')
   if(t.case) return head+'\n\n'+cases[t.case].title+'. '+cases[t.case].intro
   const i=t.site,h=metrics(f).heat
   if(i>=0){
@@ -145,6 +149,10 @@ function recognise(c){
 }
 function month(c,ring=c.f.city.ring.slice()){
   const f=c.f,t=f.city,a=metrics(f,ring)
+  if(f.brigade?.watch){
+    c.log('The volunteers finish their month on watch at '+title(f.brigade.watch.i)+'.')
+    f.brigade.watch=null
+  }
   t.month++
   t.stock+=a.income
   t.people+=a.change
@@ -182,7 +190,10 @@ function month(c,ring=c.f.city.ring.slice()){
 function buildActions(c,add){
   const t=c.f.city,i=t.site,old=t.ring[i]
   const scar=t.flames.find(r=>r.site===i)
-  const clear=()=>{t.flames=t.flames.filter(r=>r.site!==i)}
+  const clear=()=>{
+    t.flames=t.flames.filter(r=>r.site!==i)
+    if(c.f.brigade?.watch?.i===i)c.f.brigade.watch=null
+  }
   if((old==='shop'||old==='song')&&c.f.lane.mended&&metrics(c.f).fires.length){
     // A stopped works stays on the plan. Model the whole month, including
     // the effects on neighbours, jobs and output, without its production.

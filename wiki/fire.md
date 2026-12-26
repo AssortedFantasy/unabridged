@@ -59,7 +59,7 @@ Each guild has four permanent commissions. Visit a guild to track its current or
 
 Both contract terms earn two works for the city. Selling a patent earns more coin and three seats for that guild. Publishing gives one seat and helps attract families. A leading guild or one with all orders filled may propose a charter. Two published patterns open a household vote.
 
-Found Stoke by giving up a piece at the rim. Districts form a ring. The first and last touch. Build previews show the effect on the whole town. A mill by a hot site produces extra jobs. A washhouse both cools its neighbours and expands adjacent tenements. At heat 4 or more, the first dangerous building burns when you open a month.
+Found Stoke by giving up a piece at the rim. Districts form a ring. The first and last touch. Build previews show the effect on the whole town. A mill by a hot site produces extra jobs. A washhouse both cools its neighbours and expands adjacent tenements. At heat 4 or more, the first unprotected dangerous building burns when you open a month.
 
 After a fire, bring one wood to the burned site. The bucket crew can rebuild the lost building in six hours for one fewer works point. Its fire lane lowers heat by one until you replace or demolish it. Check the preview before rebuilding. You may still need cooling next door.
 
@@ -69,7 +69,29 @@ In Sawyers’ Lane you can rescue a rigging crew, investigate a wage claim and h
 
 After the bridge opens, select a steel mill or bell foundry during a fire risk. **Stop** it for one month to remove its heat, jobs and output while leaving the building in place. The preview shows which sites are still in danger. The works restart next month. Bring Ada’s stop key and spend one works point on wages. If the inspector gave the crew control, their deputy can stop work for free without your key.
 
+## The volunteer pump
+
+Off Sawyers’ Lane or the rim of Stoke, enter the Volunteer pump house. Ise needs help recovering property from three fires. No equipment or town required. If a building at the rim is about to burn, you can also rehearse that fire on the sand table. Land two valves to protect the building through the next month. Other buildings are still at risk. Replacing the building cancels protection.
+
+Start at 5 on a nine-room grid. Walk onto a parcel, then back to 5. Get two home before the last move. **Wind in the belt** ends a call immediately. Reconstruct an earlier call to trace other parcels. The clock waits while you travel.
+
+Aim one jet per move, or leave it off. Stepping or holding spends one water if you aimed. The whole line cools by two, then you move, then each fire of heat 2 or more throws one heat downwind. A falling spark may add another heat. Heat 3 blocks entry. If your room reaches 3 after stepping, cargo falls there and you go back to 5. Read the step hints before moving.
+
+Lend a piece from the rack without spending it. Bite 6 raises jet power to three. Give 6 lets you carry two. Voice 6 and 10 each add a bell recall straight to base from a corner, cargo included. A well tower and Chan’s charter each add one water. A repaired viaduct gives one more move.
+
+Copy a pony in [the brass stable](foundry.md) and bring the Punched pony reins here. **Run a copy** to send an iron runner along the programmed route after each move. A second successful call earns the Three-finger governor for the timing shed back in the Ninth Borough.
+
 ## Spoilers
+
+### The forged marks
+
+With the loan pump, try the following steps. A direction before a digit means **aim that line before stepping**. Wind in after each sequence.
+
+- Washhouse · 2, north 1, 4, 5, 6, south 9, 8, 5.
+- Cork works · north 2, 3, 6, 5, west 4, south 7, 8, 5.
+- Small hours · 8, east 9, 6, west 5, 4, 1, 2, 5.
+
+The brass fire mark, purse of premiums and night register let you open a public main for two town water and one extra water on each call. The cart pays five ink and eight ore. The private brigade gives a wearable fire mark. The settlement is permanent. Recover every parcel across replays to get the Volunteer’s smoke hood.
 
 ### Masterwork and commissions
 

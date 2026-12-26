@@ -15,7 +15,7 @@ const fits={
   F:'Cross the E–F flood on odd pulses too.',B:'Ring for a free second lot from a working mill when it has only one. Fit a hook too.'
 }
 const freight=p=>p.load?p.n+' '+goods[p.load][0]+' → '+goods[p.load][1]:'empty'
-const card=p=>p.name+' · '+p.at+(p.dir===1?' →':' ←')+' '+(p.route||'parked')+' · '+freight(p)+' · '+(bill(p.gear)||'bare')
+const card=p=>p.name+' · '+p.at+(p.dir===1?' →':' ←')+' '+(p.route||'parked')+' · '+freight(p)+' · '+(bill(p.gear)||'bare')+(p.strip?' · '+p.strip:'')
 const inventory=s=>'D coal '+s.A+' · F pears '+s.B+' · G dinners '+s.F+', oil '+s.C+' · E windows '+s.G+' · H iron '+s.D
 const routeText='Clockwise A B C D E F G H then A. Empty ponies load at marked letters only. Deliver at the destination even if unmarked. One stop per step. Ponies move in stable order.\n\nA coal → D iron → H returns → A charges. B pears → F dinners and C oil both feed G. A dinner and oil make one lit window → E letters → A. Mills need one incoming lot of each kind per load unit. On odd pulses iron and returns stand still and the E–F crossing shuts.'
 const horse=(i,name)=>({name,at:['A','B','C'][i],route:['ADH','BFG','C'][i],dir:1,gear:'',load:'',n:0})
@@ -69,18 +69,24 @@ function take(p,s){
 // arrival and loading again only if another step remains.
 export function run(f,count){
   const team=f.team.map(p=>({...p})),s={...f.stores}
-  const result={team,stores:s,pulse:f.pulse,mail:0,loads:0,lit:0,meet:false,log:[]}
+  const result={team,stores:s,pulse:f.pulse,mail:0,loads:0,lit:0,meet:false,log:[],wire:[]}
   for(let n=0;n<count;n++){
     const odd=++result.pulse%2
     let home=''
     for(const p of team){
       if(!p.route)continue
+      const signal=p.strip?.[(result.pulse-1)%p.strip.length]
+      if(signal==='-'){
+        if(count===1)result.log.push(p.name+' waits at '+p.at)
+        continue
+      }
+      if(signal==='U')p.dir*=-1
       const has=k=>p.gear.includes(k)
-      take(p,s)
+      if(signal!=='X')take(p,s)
       const speed=1+Number(has('S'))+2*Number(has('R')&&!p.load)
       let note=''
       for(let j=0;j<speed;j++){
-        if(j)take(p,s)
+        if(j&&signal!=='X')take(p,s)
         const dest=ring[(ring.indexOf(p.at)+p.dir+8)%8]
         if(odd&&['D','H'].includes(p.load)&&!has('P')){note+=' · heavy';break}
         if(odd&&['EF','FE'].includes(p.at+dest)&&!has('F')){note+=' · flood';break}
@@ -96,6 +102,7 @@ export function run(f,count){
       if(count===1)result.log.push(p.name+' at '+p.at+note)
     }
     if(home.includes('H')&&home.includes('E'))result.meet=true
+    if(home)result.wire.push([n+1,home.includes('H')?(home.includes('E')?'together':'iron'):'post'])
   }
   return result
 }

@@ -12,8 +12,10 @@ import {city,cityScene,cityDefaults} from './fire/city.mjs'
 import {below,belowScene,legacy,lowerDefaults} from './fire/lower.mjs'
 import {lane,laneScene,caseDefaults} from './fire/lane.mjs'
 import tests from './fire/tests.mjs'
+import {company,house,brigade,brigadeItems} from './fire/brigade.mjs'
 
 const places={
+  firePump:{name:'Volunteer pump house',links:['fireLane','fireTown'],desc:'Six stout hoses go into the wall. Ise Cobb keeps a tray of wet sand under the counter. Whenever a bell rings she draws a plan of the burning house with her finger.'},
   fireLane:{name:'Sawyers’ Lane',links:['fireTown','fireRow'],desc:c=>c.f.lane.incident?'Low cottages back onto the viaduct. Two men are arguing about the rent.':'A noise like a stick breaking, then a shout. Part of the old viaduct has come away from the bank.'},
   fireRow:{name:'Nail Row',links:['red'],desc:c=>c.f.city.great?'You have to turn sideways today to pass the loaded handcarts. Above the crowds the smiths have hung their iron signs from a single great bar.':'Ten thousand old roof nails stand upright in the sand, each a little needle pointing down into the Kettle. Old Su has a forge here and a barrow that serves as a shop.'},
   fireCut:{name:'The drowned cut',links:['fireRow'],desc:'The miners have taken a long slice out of the hill. Half of an old staircase goes up to a landing in thin air.'},
@@ -23,6 +25,7 @@ const places={
   fireLift:{name:'The old lift',links:['fireTown','fireCut'],desc:'Two vertical rails disappear into the swirling cloud over the Kettle. Every few minutes a little bell goes ping.'},
 }
 const items={
+  ...brigadeItems,
   ...travelItems,
   fireKey:{name:'Ada’s stop key',desc:'The key that can stop a whole shift when one hand is in danger.',tags:'tool metal key',slot:'offhand',traits:{guard:1,craft:1},value:10},
   ...Object.fromEntries(keys.slice(1).map(k=>[k,{name:ores[k][0]+' ore',desc:ores[k][3],tags:'metal ore',value:3+keys.indexOf(k)}])),
@@ -41,16 +44,18 @@ const screens={fireLane:laneScene,fireRow:rackScene,fireHearth:forgeScene,fireCu
 const actions={fireLane:lane,fireRow:rack,fireHearth:forge,fireCut:pit,fireTown:city,fireHall:hall,fireLift:below}
 export default {
   id:'fire',title:'The fires of Stoke',
-  needs:['lists','shrine'],
+  needs:['lists','shrine','foundry'],
   guide:{at:'red',text:'Find Old Su on Nail Row to work strange ores, take guild commissions and raise a city above a buried clock.'},
   items,places,
   init:()=>({
+    brigade:company(),
     welcomed:false,made:0,draft:null,page:'',sel:0,worn:0,packed:{},rack:[],book:{},sample:'',metals:[],heard:[],doors:[],unlocked:{},
     cut:null,lane:caseDefaults(),houses:Object.fromEntries(clans.map(k=>[k,{done:0,patents:0}])),guild:'',fair:null,
     bests:{knives:0,water:0,singers:0},city:cityDefaults(),lower:lowerDefaults(),resolution:'',
   }),
   scene(c){
     const f=c.f
+    if(c.at==='firePump')return house(f)
     if(c.at==='red') return legacy(f)||(f.city.great?'Over the ridge the new city of Stoke shines all night like a second sky.':undefined)
     if(!Object.hasOwn(screens,c.at)) return
     const r=reminder(f)
@@ -58,6 +63,7 @@ export default {
     return screens[c.at](f)+help+(r&&['fireHearth','fireRow'].includes(c.at)?'\n\nOrder · '+r:'')
   },
   actions(c,add){
+    if(c.at==='firePump')return brigade(c,add)
     if(c.at==='fireRow'&&!c.f.welcomed) add('start','Take Su’s iron sand',{group:'First work',hint:'Four measures of ore and a first lesson.'},()=>{
       c.f.welcomed=true
       c.give('ore',4)
@@ -69,6 +75,7 @@ export default {
   modify,after,bonuses,
   journal(c){
     const f=c.f,w=carried(f)
+    if(f.brigade.p)return 'Volunteer pump · '+f.brigade.p.won.length+' parcels safe. Return to the pump house off Sawyers’ Lane.'
     if(!f.welcomed&&!f.made&&!f.draft&&!f.cut&&!f.lower.visits&&!f.lane.incident) return
     const tabs=[]
     if(f.lane.incident&&!f.lane.mended) tabs.push('Sawyers’ Lane · '+(!f.lane.claim?'hear the claim.':!f.lane.workshop?'help Ada find a trade.':'rebuild the viaduct.'))

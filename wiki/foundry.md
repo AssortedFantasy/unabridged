@@ -30,11 +30,23 @@ Each shoe adds a step. Springs add two if empty after the first pickup. Plates l
 
 Use black tin or white zinc spar from the [Stone Register](stone.md) in the Ninth Borough for three charges and six thin runners. Statuary bronze gives eight and twelve. [Candle rush wax](fen.md) and [Letter wax](core.md) each line six pours. A lined pour gets twelve metal instead of eleven.
 
+**Copy a pony** in the stable for the [Volunteer pump house](fire.md) off Sawyers’ Lane in Stoke. Use N E S W and a dot to wait. The copy starts in room 5, steps after you, collects parcels automatically and lands them back at 5. The instructions loop. A blocked step still uses its letter. A plate crosses heat 3, a hook carries two and a shoe takes two steps on moves 1, 4, 7 and so on. Float, spring and bell add one water, move and recall respectively. Copy again to change its route and fittings. Your original pony stays in service.
+
+## Timing shed
+
+Bring the Three-finger governor from Stoke, or pass all three masters’ proofs. Fit the regulator and cut a repeating strip per pony at the stable. Each pulse reads one character. Use a dot to run normally, a dash to wait, U to reverse before moving and X to skip all pickups for the pulse. A single dot clears the strip. These controls also affect ordinary runs, which continue reading by the live pulse number.
+
+The timing shed takes your present team and tries the strips from the beginning with empty stores. Each pony starts at its own original station even if you moved it elsewhere. Match all arrivals at A by pulse, including the silences.
+
 ## Spoilers
 
 - Run the first pony clockwise on ADH for sixteen pulses. Every return at A is another charge.
 - For the letters, leave the first pony alone. Set the second to BEFG before its first run. The third brings oil from C. Leave both clockwise. The second pony carries pears to F, dinners to G, lit windows to E and letters to A. Take four letters to the wages office.
 - For the three proofs use YWYCVV at one heat, YCCCYT at three and YTYWYC at one. The Folding pattern rule gives two craft and two focus.
+
+### Timing strips
+
+Use the three clockwise routes above. Give each pony a shoe and hook. Clear the old strip between signals. First use `--......` on the iron pony, then the same strip on the pear pony. Next use `...-...` on the iron pony. Finally use `.UU....` on the iron pony. The third signal earns the Shaft cow. The fourth opens travel between the timing shed and the Volunteer pump house.
 
 ### Neverday
 
