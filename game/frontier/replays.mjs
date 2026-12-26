@@ -23,7 +23,12 @@ const union=[
   f('train bringgrain stockbread stockbread train labour labour field diplomacy meet1 gift sponsor listen treat league diplomacy meet2 gift sponsor listen treat league field roll'),
   f('train letters letters field diplomacy meet3 gift sponsor treat league diplomacy meet4 gift sponsor listen listen treat league field assembly finishconcord')
 ]
+const fair=[steppe,f('borough unfold hitches ply0 windup windup windup ply3 winddown winddown winddown borough haulH5 squares aimG5 haulH4 haulG4 haulF5 haulF6 haulG6 hitches ply1 ply2 ply4 ply5 borough square firstFair')]
 export const tests=[
+  {name:'The seventh house',steps:[fair,f('lawhaven project field train rations field roll')],check:c=>c.done('frontier:camp')&&c.done('frontier:haven')&&c.f.fair.stops.length===1&&c.has('frontLatch')},
+  {name:'The stork stays aboard',steps:[steppe,f('borough unfold haulH5 haulG5 haulF5 haulE5 haulD5 haulC5 haulB5 haulA5 reverse')],check:c=>c.has('frontYoke')&&c.at==='ploverF5'},
+  {name:'A roving court',steps:[fair,f('lawmarket project field roll')],check:c=>c.done('frontier:market')&&c.f.bag.voice>5},
+  {name:'Roads from the square',steps:[fair,f('lawmobile project')],check:c=>c.done('frontier:mobile')&&c.f.land[c.f.fair.centre].bridge},
   {name:'War voids a water licence even before muster',steps:[red,f('ground stake field goB5 works water licence flowA5 field diplomacy meet4 war truce field works water licence shutter')],check:c=>c.f.turn===0&&c.f.waterRights.length===1&&c.f.cuts[c.f.i].shut&&c.f.bag.silver===0},
   {name:'Four seals',steps:union,check:c=>c.has('frontSeal')&&c.done('frontier:concord')},
   {name:'The winter ember',steps:[steppe,f('ground stake evidencefire field works roadI4 field goI4 ground settle evidencefire field works roadI3 field goI3 ground settle evidencefire field assembly claims inquest1 enactwarm')],check:c=>c.f.acts.warm&&c.f.testimony.fire.length===3},

@@ -6,6 +6,9 @@
 // Only frontier:roll advances campaigns. No automatic turns outside the basin.
 // powers.mjs owns the four strategic economies. rights.mjs handles old leases.
 // water.mjs models local cuts and discharge. Canal award frontier:canal.
+// borough.mjs owns the six moving houses and district. No passive effect
+// before adopting a charter. Include fairRoll in the ration forecast.
+import { borough,fairText,fairItems,fairRoll } from './frontier/borough.mjs'
 import { hexes,code,pid,toIndex,gates,exit,dirs,next,adj,you,sides,house,name,world,open,net,wet,local,tide,elevated,road,count,mode,speed,list,tab,give,plus,record,plots,generate,move,reveal } from './frontier/basin.mjs'
 import { ground,build,support,economy,siteName,realm } from './frontier/ground.mjs'
 import { settle,roster,rollPeople,hands } from './frontier/people.mjs'
@@ -19,6 +22,7 @@ import { testimony,rightText,rightActions,precedent } from './frontier/rights.mj
 import { tests } from './frontier/replays.mjs'
 
 const init=()=>({
+  fair:null,
   overlay:'borders',testimony:{},actionAt:0,cuts:{},springs:[],waterRights:[],regimes:[],land:[],courts:[],eras:[],i:-1,page:'field',view:0,row:0,skip:0,member:0,side:1,goods:'',
   start:-1,home:-1,charter:'',name:'',tax:'ordinary',ends:[],acts:{},crisis:0,people:[],
   turn:0,infamy:0,refugees:0,falls:0,held:0,taken:0,dead:0,jobTurn:-1,sluice:0,offset:0,
@@ -42,6 +46,7 @@ function roll(c) {
   news.push(...flood(c),...campaigns(c),...rise(c),...rollPeople(c))
   if(f.boons.boat)plus(f.bag,'grain',3)
   gifts(c);precedent(c)
+  fairRoll(f)
   news.push(...economy(c),...diplomacyTick(c))
   f.bag.orders=5+Number(!!f.acts.fire)+Number(chartered(f,2))+Number(f.charter==='watch')+Math.min(3,hands(f,'runner'))+Math.min(2,Math.floor(realm(f)/10))
   plan(c)
@@ -63,6 +68,7 @@ function granaries(c){
   flood(forecast)
   if(f.boons.boat)plus(f.bag,'grain',3)
   gifts(forecast)
+  fairRoll(f)
   economy(forecast,rows)
   rows.sort((a,b)=>b.short-a.short||a.route-b.route||b.draw-a.draw)
   return {rows,remaining:f.bag.grain}
@@ -171,6 +177,7 @@ function overview(c) {
   const stats='Train · '+list(f.bag)+'.'
   let body
   switch(p) {
+    case 'borough':case 'hitches':case 'cartbook':case 'square':case 'squares':body=fairText(c);break
     case 'field':body=[localText,extra+(h.native?'Old claim · '+house(f,h.native)+'. ':'')+(h.road.length?'Road to '+h.road.map(code).join(', ')+'.':''),
       !count(f)?'Start on free ground in Inspect acre.':'',f.news.slice(0,3).join(' ')+(f.news.length>3?' More under Survey → Last roll.':'')].filter(Boolean).join('\n\n');break
     case 'ground':body=[localText,stats,'Seasonal right · '+house(f,h.native)+'. '+extra+(h.find?'Worked '+h.find+' times. Strip soft ground four times and only chalk remains.':'')].join('\n\n');break
@@ -221,6 +228,7 @@ function act(c,add) {
     tab(add,f,'works','Works','Roads, walls and buildings.','Acre')
     tab(add,f,'people','Households','Invite settlers from other adventures.','Acre',{skip:0})
     tab(add,f,'train','Stores','Imports, supplies, wages and collections.','Acre')
+    if(gate||f.fair)tab(add,f,'borough',f.fair?'Walking Borough · '+code(f.fair.body[0]):'The Walking Borough','Drive six houses around a missing seventh.','Acre')
     if(h.flag||h.loss||h.siege)tab(add,f,'war',h.siege?'Siege lines':'Garrison and siege','Visit the line or the old battlefield.','Acre')
     tab(add,f,'survey','Survey','Map, road post, three ages and chronicle.','Government')
     tab(add,f,'army','Company','Muster troops and see rival intentions.','Government')
@@ -230,6 +238,7 @@ function act(c,add) {
     walk(c,add);galleries(c,add)
   }
   if(p==='ground'){ground(c,add);claims(c,add);mysteries(c,add);testimony(c,add)}
+  if(['borough','hitches','cartbook','square','squares'].includes(p))borough(c,add)
   if(p==='post'){mysteries(c,add);tab(add,f,'ground','Inspect acre')}
   if(p==='works'||p==='sites')build(c,add)
   if(p==='works') {
@@ -263,7 +272,7 @@ export default {
     name:'Plover Basin · '+h.key,links:[],
     desc:c=>{const r=c.f.land[i];return r?r.name+' · '+plots[r.kind][0]+'. '+plots[r.kind][1]:'A drying wind off the old lake.'}
   }])),
-  items:prizes,init,
+  items:{...prizes,...fairItems},init,
   actions(c,add) {
     if(Object.hasOwn(gates,c.at))add('enter','Cross into Plover Basin',{group:'Plover Basin',hint:'A territorial campaign across sixty-one acres. Stop whenever you want.'},()=>{
       if(!c.f.land.length)setup(c)
@@ -285,7 +294,7 @@ export default {
   journal(c) {
     const f=c.f
     if(f.land.length)return 'Roll '+f.turn+' · '+count(f)+' holdings · '+f.solved.length+' black posts heard. '+(f.solved.length>=6&&!f.lastWord?'Listen at E5. ':'')+
-      'Gates in the Pale Reach, Kettle Country and Sorrel Sea.'
+      'Gates in the Pale Reach, Kettle Country and Sorrel Sea.'+(f.fair?' Walking Borough · '+code(f.fair.body[0])+' · '+f.fair.proof.length+'/6 houses sworn.':'')
   },
   tests
 }

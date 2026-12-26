@@ -6,6 +6,14 @@ Cross the old lake bed from **the Pale Reach** (E1), **Kettle Country** (A5) or 
 
 Only **Call the roll** advances the armies, payroll, food cycle, water and council. It takes eight hours. Everything else costs ordinary time, so seasons and weather can still change between rolls. Leave from any acre to return to the entrance you used. From a border gate you can leave directly for the adjoining country.
 
+### The Walking Borough
+
+At any gate you can **offer to drive the houses** even before founding a settlement. The leading house carries you safely and each other house moves to the previous one's acre. Avoid your own procession except for the departing tail. The Borough waits for you if you dismount. Refold it at any gate for a fresh crossing with your progress intact.
+
+You start with 16 pull. Each step costs one, plus one each for unbridged floodwater, a climb of at least two off road, an enemy flag and siege. Camp or feed two grain to refill. Try to reach a second gate without either. Once all six houses are on the ground you can reverse from the rear seat.
+
+**Work or rotate the houses** lines them up with suitable terrain. All six houses rotate, even those still folded at the gate. Each can work once a roll. Swear them all by finding six first jobs. Survey a possible square from a neighbouring acre to see the circuit while driving.
+
 ### A first settlement
 
 1. At the gate, open **Inspect acre** and put up the first hall. It comes with three families, a wall and two companies on the gate. You can begin on other free land instead.
@@ -69,11 +77,23 @@ On defence, match their strength, whittle down their power or cut off the source
 
 ## Connections
 
+At [the White Picket](truce.md), help the three envoys. The queen removes the extra pull for enemy flags, the admiral covers steep climbs and the widower covers water. Each also allows two houses to ignore unsuitable ground once apiece. You'll see whose help you're spending before you take the job.
+
 All eighteen [callings](path.md) have a once-per-roll action in Stores. A Joiner builds roads without cane, for example. Digging and Craft can save lime. Wild and sail speed wet crossings. Warmth, rain gear, stealth and guard help on dangerous ground.
 
 [Smallbeer](vault.md) can send a gunsmith, [the drowned railway](deep.md) a digger and [the Parliament of Wicks](fen.md) a nurse. Your established characters stay in their home adventures. The new arrivals bring stories and trades.
 
 ## Spoilers
+
+### The seventh house
+
+From I5, work the Kitchen, wind three times to put the Washhouse in front, then work it at the gate. Restore the original order. Try H5 → H4 → G4 → F5 → F6 → G6. This surrounds G5. Ground and flags vary, so watch the new jobs and rotate to reach suitable pitches. Open the square for a key and three voice. For the Stork’s yoke instead, a straight crossing along row five from I5 to A5 often works.
+
+Swear all six houses, then open any square to choose a permanent constitution. The district covers the centre and its six neighbours. Public works move the district to the new square. Each centre can receive works once, at most one project per roll. Three projects earn a Chimney stork.
+
+- **Rolling road** builds permanent roads to open neighbours and a causeway at an open centre. With a holding in the district earn one grain and one cane a roll.
+- **Hearthright** settles a free centre or adds one family at a home centre, with extra food and trust. Each district holding gets one grain and one trust a roll.
+- **Open fair** grants one faith and two silver per court present by flag or old right. With at least two courts in the district, earn a voice and a silver a roll.
 
 ### National ambitions
 
