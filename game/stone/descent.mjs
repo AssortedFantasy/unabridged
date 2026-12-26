@@ -52,6 +52,13 @@ export function rubbing(site){
     return rock.hard>=6?'B':rock.hard>=4?'R':'C'
   }).join(''))
 }
+const rules={
+  flood:['fen quay coast jade rim under','Water rises after pulses 3 and 7. New smoke fills open galleries on the bottom row, then the lower two rows. A fan on the exact pulse holds it back.',4],
+  brake:['fell pass high sky steppe','The West winch has lost its brake. Walk that line home or hand its load across. East can still reel.',4],
+  powder:['brass red sun glass frost','The chest contains powder. Never sling it with a passenger, even with Silk. Make an extra trip or divide the loads.',9],
+  wind:['vine woods orchard bone ink','A through draught drives smoke two squares every pulse. Keep the fan handy.',4],
+  chapel:['ruin still free court spire clock veil','The cage hatch is too small for a chest. Walk to a pit head with it. Passengers may still reel home.',5],
+}
 export function caseAt(id){
   if(incidents[id])return incidents[id]
   const site=id.slice(1),b=ground[site],paper=rubbing(site)
@@ -62,8 +69,9 @@ export function caseAt(id){
   bits[12+d%2]='P'
   bits[16+e%2]='P'
   bits[19+g%4]='L'
-  const text='Take the district’s two volunteers out of the cut. Recover the survey chest L in the same run to send a rubbing to Houndfell.'
-  return {title:b.name,grid:bits.join('').match(/.{6}/g),limit:24+b.wet,desc:text,end:b.landlord+' sign the test sheet. A copy goes to every shift captain.'}
+  const rule=Object.keys(rules).find(k=>rules[k][0].split(' ').includes(site))||''
+  const text=rule?rules[rule][1]:'Take the district’s two volunteers out of the cut. Recover the survey chest L in the same run to send a rubbing to Houndfell.'
+  return {title:b.name,grid:bits.join('').match(/.{6}/g),limit:24+b.wet+(rules[rule]?.[2]||0),rule,desc:text,end:b.landlord+' sign the test sheet. A copy goes to every shift captain.'}
 }
 const owns=(r,key)=>r.spec.crew.includes(key)
 const free=(r,i)=>r.safe.includes(i)||mouths.includes(i)
@@ -110,6 +118,7 @@ function walkReason(r,t,i){
   const what=tile(r,i)
   if(what==='#')return 'Iron wall'
   if(what==='D'&&tile(r,pos(r,1-t))!=='x')return 'Other crew must hold x.'
+  if(r.spec.rule==='powder'&&((what==='L'&&r.bags[t])||(what==='P'&&r.bags[t].includes('L'))))return 'Powder needs its own sling.'
   if(['L','P'].includes(what)&&r.bags[t].length>=carry(r))return 'Full sling'
   if(!r.ropes[t].includes(i)&&r.ropes[t].length>reach(r))return 'Out of cable'
   return ''
@@ -122,9 +131,11 @@ export function moves(r,t){
     if(tile(r,i)==='#')continue
     out.push(['m',i,'To '+letter(i)+' · '+nameOf(r,i),walkReason(r,t,i)])
   }
-  if(!mouths.includes(a))out.push(['w',0,'Reel '+team[t]+' home',''])
+  if(!mouths.includes(a))out.push(['w',0,'Reel '+team[t]+' home',
+    r.spec.rule==='brake'&&t===0?'Walk West home.':r.spec.rule==='chapel'&&r.bags[t].includes('L')?'Walk the chest home.':''])
   if((near(a).includes(b)||a===b)&&r.bags[t]&&r.bags[other].length<carry(r)){
-    for(const k of new Set(r.bags[t]))out.push(['h',k,'Hand '+(k==='P'?'passenger':'chest')+' to '+team[other],''])
+    for(const k of new Set(r.bags[t]))out.push(['h',k,'Hand '+(k==='P'?'passenger':'chest')+' to '+team[other],
+      r.spec.rule==='powder'&&r.bags[other]&&(k==='L'||r.bags[other].includes('L'))?'Keep the powder apart.':''])
   }
   if(r.puff)out.push(['p',0,'Reverse the fan · '+r.puff+' left',''])
   if(r.fold&&!r.safe.includes(a)){
@@ -169,7 +180,13 @@ export function pulse(r,[t,move,i]){
   if(move==='p'){
     r.puff--
     r.gas=r.gas.filter(k=>r.grid[k]==='!')
-  }else wave(r)
+  }else {
+    wave(r)
+    if(r.spec.rule==='wind')wave(r)
+    if(r.spec.rule==='flood'&&(r.time===2||r.time===6)){
+      for(let k=r.time===2?18:12;k<24;k++)if(!solid(r,k)&&!free(r,k)&&!smoky(r,k))r.gas.push(k)
+    }
+  }
   for(const j of [0,1])if(smoky(r,pos(r,j)))fee++
   r.left-=fee
   r.time++

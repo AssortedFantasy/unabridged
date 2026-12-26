@@ -72,6 +72,8 @@ Read the plan from A to F across and from row 1 at the top to row 4 at the botto
 - Reeling costs another one per full three links and one per smoky square on the rope. Wisp waives the smoke charge on the reel. The action preview shows the cost and next board.
 - Finish any full survey section and try its district model. Drains and props add one air per level. A public work adds two. A successful plan opens a rescue cage in both directions between the Bell House and the field survey. Use **Dispatch and cages** to staff one district at a time. Their orders apply after each shift.
 
+Read the district briefing. In flooded workings, the bottom row fills on pulse three and the bottom two rows on pulse seven. A fan on the exact pulse prevents that surge. In a draught smoke spreads twice as fast. A broken West brake means you must walk that crew out. A small cage hatch forces you to walk the chest out. A powder chest cannot share a sling with a passenger, even on a handoff.
+
 ## Connections
 
 At [Mount Tod](crag.md), survey the Schoolroom wall for Windward specimens and forge two pitons from steel. At [the Oatcake](winter.md), the Still Forest exposes the same beds as the Pale Reach. Coal heats the camp and copper or steel adds scrap. Polar time keeps running during a survey.

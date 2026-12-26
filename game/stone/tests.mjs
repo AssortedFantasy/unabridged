@@ -18,6 +18,7 @@ const offered=(c,k)=>{
   return can
 }
 export const tests=[
+  {name:'Pass a stretcher between crews before loading the powder',steps:[mine,s('@pass @high @sun visit book section @high @pass @mine @stoneHall @stoneBell bellviewcounty drill@sun bellm6 bellm12 bellm13 bellm14 bellswap bellm11 bellm17 bellm16 bellm15 bellswap bellhP bellm20 bellp0 bellswap bellw0 bellswap bellw0 bellSign')],check:c=>!!c.f.bell.maps.sun},
   {name:'Tupp’s two staircases',steps:[cases,s('bellviewoffice bellPlan bellBoy bellFundnight bellFundday')],check:c=>c.done('stone:watch')&&c.has('stoneBreather')&&c.f.bell.appeal==='day'},
   {name:'Cage and roof patrol',steps:[mine,s('visit book section @stoneHall @stoneBell bellviewcounty drill@mine bellm6 bellundo bellm6 bellm12 bellw0 bellswap bellm11 bellm17 bellm16 bellm22 bellp0 bellw0 bellSign bellviewpost bellpostmine cagemine visit rights rent inspect break rescue')],check:c=>c.at==='stoneBell'&&!!c.f.bell.maps.mine&&c.f.plots.mine.roof===0},
   {name:'Two trays of inseparable blues',steps:screened,check:c=>c.f.batches===10&&c.count('stonePyrite')===8&&c.count('stoneQuartz')===11&&c.f.lots.length===2&&c.f.lots.every(t=>t.source==='mine'&&t.lot.stoneMalachite&&t.lot.stoneAzurite&&Object.keys(t.lot).length===2)},

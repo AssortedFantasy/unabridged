@@ -39,7 +39,7 @@ function budget(c,id){
 }
 function specs(c,id){
   const b=c.f.bell,trial=caseAt(id)
-  return {id,board:trial.grid.join(''),air:budget(c,id),bit:ore(c),crew:b.crew.slice(),rooms:b.fold&&paper(c)?paper(c).map(r=>r.slice()):[],match:id==='@'+c.state.flags.quarry?.home?.site}
+  return {id,rule:trial.rule||'',board:trial.grid.join(''),air:budget(c,id),bit:ore(c),crew:b.crew.slice(),rooms:b.fold&&paper(c)?paper(c).map(r=>r.slice()):[],match:id==='@'+c.state.flags.quarry?.home?.site}
 }
 function load(c,id){
   const b=c.f.bell
@@ -54,7 +54,7 @@ export function bellText(c){
   const f=c.f,b=f.bell
   if(b.run){
     const r=readRun(b),id=b.run.id
-    return caseAt(id).title+' · '+r.left+' air · '+r.home+'/'+patients(r)+' up'+(r.book?' · chest safe':'')+'\n\n'+board(r)+'\n\n'+lines(r)+'\n\n'+
+    return caseAt(id).title+' · pulse '+r.time+' · '+r.left+' air · '+r.home+'/'+patients(r)+' up'+(r.book?' · chest safe':'')+'\n\n'+board(r)+'\n\n'+lines(r)+'\n\n'+
       (success(r)?'Ready to sign. You can keep working for a missing chest.':caseAt(id).desc)+'\n\n'+key+(r.fold?' Air rooms left · '+r.fold+'.':'')
   }
   if(b.desk==='crew')return label(b)+'. Pick up to two. Changes apply to new drills.\n\nDig 2 or craft 4 reduces new cuts by one. '+(ore(c)?'You qualify. ':'')+
