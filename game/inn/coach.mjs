@@ -5,6 +5,7 @@
 import {names,ids,trust,bond,here,away} from './common.mjs'
 import {drinks,typical} from './service.mjs'
 import {roads} from './coachRoads.mjs'
+import {raceLine,raceTurn,raceMenu,raceTools,raceEnd} from './signRace.mjs'
 
 const roster={
   net:['Nettle',5,'+4 steam'],oat:['Oates',1,'+2 guards'],lin:['Linnet',7,'+1 beat'],jaw:['Jaw',2,'Repair 2 frame'],
@@ -29,7 +30,7 @@ const roll=s=>s.team.map(k=>face(k)+(s.served.includes(k)?' ✓':' · '+order(k)
 const line=(d,at=0)=>Object.keys(d.map).map(Number).concat(d.stop||0).filter(k=>k>at).sort((a,b)=>a-b).map(n=>n+' '+(n===d.stop?'stop':sigils[d.map[n]])).join(' · ')
 const option=(add,group)=>(id,label,hint,fn,opts={})=>add('bus'+id,label,{group,hours:0,hint,...opts},fn)
 
-export const coachState=()=>({bus:null,team:[],fans:[],forks:{},trips:0,roadBest:0,coachWins:[],cabinet:false})
+export const coachState=()=>({bus:null,team:[],fans:[],forks:{},trips:0,roadBest:0,coachWins:[],cabinet:false,signs:[],freed:[]})
 
 function generated(c){
   const length=19+c.rand(5),map={}
@@ -37,7 +38,7 @@ function generated(c){
   return {name:'The rolling road',map,length,beats:Math.ceil(length/2)-1,min:3,
     open:'At every crossroads the sign licks the air, sniffs a little, and takes a different turning. The first one home sets the price of beer for a week.'}
 }
-function begin(c,k){
+function begin(c,k,duel=false){
   const f=c.f,daily=k===7?generated(c):null,d=daily||roads[k]
   const known=d.deed&&c.done('inn:'+d.deed)
   f.bus={course:k,daily,at:0,left:d.beats+(story(f,3)===2?1:0),
@@ -45,7 +46,7 @@ function begin(c,k){
     team:f.team.slice(),served:[],mugs:[null,null],tips:0,prepared:false,story:false,decision:story(f,k)||0,
     chill:f.fridge?2:0,rinse:story(f,4)===1,pass:!!c.state.bag.ballTicket,ribbons:c.state.bag.ballFlag?2:c.state.bag.ballRibbon?1:0,
     gate:false,hole:false,save:false,price:story(f,4)===2?1:2,lay:story(f,2)===1,fee:story(f,3)===1?4:2}
-  c.log(d.open+(known?' '+d.secret+' One extra guard.':'')+' '+line(d)+'.')
+  if(!duel)c.log(d.open+(known?' '+d.secret+' One extra guard.':'')+' '+line(d)+'.')
 }
 function bonus(s,k){
   if(k==='net'||k==='dott')s.steam+=4
@@ -89,13 +90,15 @@ export function drive(s,stride){
     if(tile==='*'&&land){t.tips+=t.fee;log.push('House pays '+t.fee+'.')}
   }
   if(t.at===d.stop)t.story=true
+  if(t.race)log.push(raceTurn(t,d))
   return {t,log:log.join(' ')}
 }
 function resolve(c){
   const f=c.f,s=f.bus,d=course(s)
-  if(s.frame>0&&s.left>0&&s.at<d.length)return
+  if(s.frame>0&&s.left>0&&s.at<d.length&&(!s.race||s.race.at<d.length||s.race.frame<=0))return
   f.bus=null
   const won=s.at===d.length&&s.frame>0&&s.served.length>=d.min
+  if(s.race)return raceEnd(c,s,won)
   if(!won){
     c.log((!s.frame?'The frame comes apart on the stones.':s.at<d.length?'The last bell sounds before you draw in.':'The house arrives with too many empty stomachs.')+' You unload in silence. The ostler has a spare coach whenever you like.')
     return
@@ -134,6 +137,7 @@ function fork(c,add){
 }
 function run(c,add){
   const s=c.f.bus,d=course(s)
+  raceTools(c,add)
   if(s.story)fork(c,add)
   else{
     const serve=option(add,'Stove · one before moving')
@@ -181,7 +185,7 @@ export function coachScene(c){
   const f=c.f,s=f.bus
   if(!s)return 'Take three riders. A seat is available to anyone present, or a friend with trust 2. Out on the road, serve them from the two mugs of a travelling stove.\n\nSeats · '+(f.team.map(face).join(', ')||'empty')+'   |   '+f.trips+' homecomings · '+storyWon(f)+'/4 family roads · rolling record '+f.roadBest+'.'
   const d=course(s)
-  return [d.name+' · '+clock(s),s.story?d.scene:line(d,s.at),roll(s)+'\n'+cups(s)+' · serve '+d.min+' to finish',
+  return [d.name+' · '+clock(s),raceLine(s),s.story?d.scene:line(d,s.at),roll(s)+'\n'+cups(s)+' · serve '+d.min+' to finish',
     s.story?'The choice sticks only if you finish this journey.':'One optional stove action, then move. Walk +2 steam, gallop −'+s.price+'. Automatic service gives 1 steam and the rider’s help. Stop at gates, skip holes or lose a guard or frame. Lay-by +2 steam and 1 frame. House pays tips.'].filter(Boolean).join('\n\n')
 }
 export function coachActions(c,add){
@@ -199,6 +203,13 @@ export function coachActions(c,add){
     },{group:ids.includes(k)?'Regulars':'Nine Shutters'})
   }else{
     const choose=option(add,'Departures')
+    if(f.trips)board('race',f.cabinet?'Return to regular roads':'Enter the sign races',f.cabinet?'Leave the race office.':'Stake two coins to chase another public house. Three wins open the Last House.',()=>{
+      f.cabinet=!f.cabinet;c.log(f.cabinet?'The rival starts with the painted fox. Land on the same mile to swap it. Serve your riders and finish with the sign before or alongside them. You can also free the fox for a favour.':'Nettle folds the racing sheet and slips it into her apron.')
+    })
+    if(f.cabinet){
+      if(!f.team.some(i=>away(c,i)))raceMenu(c,add,begin)
+      return
+    }
     roads.forEach((d,k)=>{
       if(k&&!f.trips)return
       if(k===5&&storyWon(f)<2||k===6&&!c.done('ball:hand')&&!c.state.bag.ballTicket)return

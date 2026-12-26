@@ -21,7 +21,13 @@ const riders=[tap,'inn:coach',coach('seatnet seatoat seatlin')]
 const startTrip=k=>coach('road'+k+' pourmilk pace2 pourapple pace2 pourmalt pace2')
 const firstTrip=[riders,startTrip(0),coach('pace2 pace2 pace2')]
 const herd=[firstTrip,startTrip(1),coach('choice0 pace2 pace2 pace2 pace1 pace2 pace2')]
+const race=(id,tail)=>coach('race'+id+' pourmilk pace2 pourapple pace2 pourmalt pace2 '+tail)
 tests.push(
+  {name:'All five pub signs, including the Last House',steps:[firstTrip,coach('race'),
+    race(0,'pace2 pace2 pace2 pace3'),race(1,'pace2 pace2 pace2 pull pace2 pace3'),
+    race(2,'pace2 pace2 pace2 pace3 pace3 pace2'),race(3,'pace2 pace2 pull pace3 pace3 pace2 pace1 pace2'),
+    race(4,'pace2 pace2 pace3 pace3 pace3 pull pace3 pace2')],check:c=>c.has('innReins')&&c.f.signs.length===5},
+  {name:'Let the fox go and use the hat on another road',steps:[firstTrip,coach('race race0 pourmilk pace2 free race road0 pourmilk lend0 pace2')],check:c=>c.f.bus.served.includes('oat')&&c.f.freed.includes(0)&&!c.f.signs.length},
   {name:'Watch both mugs from the coach',steps:[firstTrip],check:c=>c.f.fans.join()==='net,oat,lin'&&c.f.trips===1&&c.done('inn:coach')},
   {name:'The coach waits while the team is away',steps:[riders,startTrip(0),'inn:back','go:inn','rest',tap,'inn:coach',coach('pace2 pace2 pace2')],check:c=>c.f.trips===1},
   {name:'The winter herd takes the fore seat',steps:[herd,coach('road1')],check:c=>c.f.bus.guard===1&&c.f.forks[1]===1},

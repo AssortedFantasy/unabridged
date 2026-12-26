@@ -50,6 +50,14 @@ Reach the finish before or on the last beat and serve the minimum. A success pay
 
 After the first success, family routes need one member of the pair aboard. Reconciled pairs give a starting guard. A route choice becomes permanent only after you finish successfully. The same stop and cost apply on repeat trips.
 
+### Sign races
+
+Take three seats after a successful trip and **Enter the sign races**. Stake 2 coin against another travelling pub. They start with the fox sign. End a move at the same mile, including the finish, to swap it. Passing without landing together does nothing. Galloping costs 3 steam for the sign carrier and 2 otherwise. Watch the other coach’s next landing. You can cut their stride by one with the bell cord once.
+
+Finish with the sign before or alongside the other coach, having served two riders, for 9 coin plus tips. The Last House requires three riders served. A rival breakdown hands you the sign. You still need to finish.
+
+While carrying the fox you can release it for a lasting favour instead of finishing the race. You lose the stake. Use one unlocked favour on each later journey, including regular roads. A tick marks a win and a star marks a release. You can earn both on separate runs.
+
 ### Dice and rumours
 
 Practice is free. Paid wins at all four games qualify you for the Fox Cup. Ordinary wins return double your stake, ties return it and a forfeit loses it.
@@ -85,6 +93,8 @@ For the first run, seat Nettle, Oates and Linnet. Pour milk and trot. Pour apple
 | Third oar | Warril or Petrich | One free double rinse | Gallop for 1 steam |
 
 Finish two of those roads to move the whole inn. A travelling kitchen makes two loaves in an hour once daily. Permanent beds restore full health in two hours once daily. On the away end route, towing unlocks an extra shout in Firkin matches. Playing on the road gives a second change of serve instead.
+
+Beat three different houses to challenge the Last House for reins with speed and wild. The Half Moon’s favour stirs the first occupied mug once for free. The White Rabbit supplies 3 steam, the Miner’s Wife repairs 2 frame, the House at Sea sets the first occupied mug below 4 to heat 4 and the Last House gives an extra beat.
 
 ### The past comes back
 

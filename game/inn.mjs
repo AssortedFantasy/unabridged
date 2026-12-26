@@ -41,6 +41,7 @@ export default {
   guide:{at:'inn',text:'Slip behind the settle into the taproom for a throw of the bones and a seat among the regulars.'},
   places:{[tap]:{name:'Firkin Taproom',links:['inn'],desc:'Three steps down behind the settle. The stone floor has been hollowed into little valleys between the tables. Nettle keeps the beer in the old arrow slits.'}},
   items:{
+    innReins:{name:'Last House reins',desc:'Let the leather slip and the road runs through your hands.',tags:'leather award',slot:'hand',traits:{speed:2,wild:2},value:21},
     innSign:{name:'Sign of the running fox',desc:'A little painted fox with exactly the right number of legs for the job.',tags:'wood award',slot:'charm',traits:{speed:1,speech:1,heart:1},value:22},
     innPacket:{name:'A packet from home',desc:'Two pieces of stiff card and something you used to know.',slot:'charm',traits:{spirit:2,focus:1}},
     innCordial:{name:'House cordial',desc:'The unlikely fruit of the Firkin vine. Drink for 5 health.',tags:'drink fruit medicine',value:4},
