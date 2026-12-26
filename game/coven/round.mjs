@@ -127,9 +127,9 @@ export function after(c,a,s){
   }
   const gained=stock.find(k=>c.count(k)>(s.bag[k]||0))
   const skill=Object.keys(s.xp).find(k=>c.state.xp[k]>s.xp[k])
-  const hit=c.hp<s.hp
+  const hit=c.injury(s)
   if(hit&&f.blood&&c.hp){
-    const n=Math.min(s.hp-c.hp,f.blood);c.heal(n);f.blood-=n
+    const n=Math.min(hit,f.blood);c.heal(n);f.blood-=n
     c.log('Yarrow puts back '+n+' health.')
   }
   if(isOpen(f)){

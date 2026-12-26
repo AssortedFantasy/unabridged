@@ -205,8 +205,8 @@ export function shadowAfter(c,a,old){
   const f=c.f
   if(f.road&&f.road!==c.at)f.road=''
   if(a.id==='rest'&&f.rider==='doc'&&f.ends.doc==='public')f.mend=Math.max(f.mend,c.hour+4)
-  if(f.mend>c.hour&&c.hp>0&&old.hp>c.hp){
-    const n=Math.min(4,old.hp-c.hp)
+  if(f.mend>c.hour&&c.hp>0&&c.injury(old)){
+    const n=Math.min(4,c.injury(old))
     c.heal(n);c.log('The doctor’s hands find the rent. Recovered '+n+' health.')
   }
 }

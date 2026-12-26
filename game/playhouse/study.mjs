@@ -93,7 +93,7 @@ export function record(c,a,before){
   if(c.at!==before.at)put(0,'From '+c.place(before.at).name+' to '+where,'Do I look any different from the other side?')
   if(change>0)put(1,where+' · received '+change+' coin','Count it. There ought to be '+change+'.')
   if(change<0)put(2,where+' · paid '+(-change)+' coin','If I let go of it now I’ll never see it again.')
-  if(c.hp<before.hp)put(3,where+' · lost '+(before.hp-c.hp)+' health','I can feel my own heart through my skin.')
+  if(c.injury(before))put(3,where+' · lost '+c.injury(before)+' health','I can feel my own heart through my skin.')
   if(elapsed>=4)put(4,where+' · '+elapsed+' hours passed','How long was I away?')
   const skill=Object.keys(before.xp).find(k=>c.state.xp[k]>before.xp[k])
   if(skill)put(5,where+' · studied '+skill,'Look. I can do it without thinking now.')

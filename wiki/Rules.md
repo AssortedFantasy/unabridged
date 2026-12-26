@@ -24,6 +24,8 @@ With the [Winter sleeper calling](path.md), rest takes six hours at learned Wild
 
 Food choices appear when you're injured and carrying the food. Healing stops at your maximum, so eating at 19/20 still uses a whole loaf. You can find [food and work](core.md) even with empty pockets. One of [Sir Pim's belongings](key.md) also helps with wounds.
 
+Taking off gear that raises your maximum health can lower your current health to the new limit. This change alone won’t trigger spells that react to wounds or use up healing charges.
+
 At zero health you lose up to 3 coin, return to the Fox and Firkin, and spend an extra eight hours recovering. Your health is set to 10 before those hours pass. A particular expedition may have its own consequences for falling. The clock keeps running, and the action that brought you down still happened. Check the **Log** for what changed.
 
 ## Reading your skills

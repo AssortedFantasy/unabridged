@@ -106,6 +106,9 @@ export function createGame(modules) {
       wears:k=>!!s.bag[k] && Object.values(s.gear).includes(k),
       get at(){return s.at}, get hour(){return s.hour}, get day(){return 1+Math.floor(s.hour/24)},
       get time(){return s.hour%24}, get hp(){return s.hp}, get maxHp(){return s.maxHp},
+      // Net injury since the start of a turn. Losing maximum HP (e.g. changing
+      // a coat) can lower current HP without the player taking any damage.
+      injury:before=>Math.max(0,Math.min(before.hp,s.maxHp)-s.hp),
       pick:xs=>xs[rand(xs.length)], has:(k,n=1)=>count(k)>=n,
       give(k,n=1) { const total=amount(count(k)+amount(n)); if(total) s.bag[k]=total },
       take(k,n=1) {

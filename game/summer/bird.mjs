@@ -23,7 +23,7 @@ export function observe(c,a,old){
  const delta=k=>s.xp[k]-old.xp[k]
  const skill=skills.filter(k=>delta(k)>0).sort((a,b)=>delta(b)-delta(a))[0]
  const signs=[...new Set([
-   old.hp>s.hp&&'hurt',skill,old.at!==at&&'road',a.id==='rest'&&'rest',
+   c.injury(old)&&'hurt',skill,old.at!==at&&'road',a.id==='rest'&&'rest',
    Object.keys(a.cost).some(k=>k!=='coin')&&'craft',(s.bag.coin||0)>(old.bag.coin||0)&&'guile',
    (old.hp<s.hp||Object.keys(s.marks).length>Object.keys(old.marks).length)&&'heart'
  ].filter(Boolean))].slice(0,3)

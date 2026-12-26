@@ -83,8 +83,8 @@ function speak(c){
 function keep(c,a,old){
   const f=c.f
   if(!speak(c))return
-  if(f.word===0&&old.hp>c.hp&&c.hp>0) {
-    const n=Math.min(4,old.hp-c.hp)
+  if(f.word===0&&c.injury(old)&&c.hp>0) {
+    const n=Math.min(4,c.injury(old))
     c.heal(n)
     c.log('The dreadful relief of feeling the pain go away into the hand that I remembered taking. I have kept the first part of my vow. '+n+' health restored.')
   } else if(f.word===1&&a.id==='rest'&&c.at!=='inn'){
@@ -241,8 +241,11 @@ const begin=i=>[V('open','start','word'+i),go('green'),V('open','well'),go('inn'
 const dregs=[go('green','market'),V('open','glass'),go('green','inn'),V('open','attend','take')]
 const lodging=[go('green','woods'),V('open','walk'),go('green','vine'),V('open','rent')]
 const shore=go('green','market','quay','coast')
+const scandal=[past,begin(1),V('want1'),{id:'vow:letter',answer:'Luc, I let you hold me up.'},V('send'),'rest',lodging,V('yes'),go('green'),V('open','kiss'),go('market'),V('open','glass'),go('green','inn'),V('open','attend','take'),'wear:pathRing',V('watch','song'),shore,V('open','beach','endalone'),go('quay','market','green','inn'),V('open','sheet')]
 const tests=[
   ...duets,
+  {name:'The price of the key',steps:[scandal,go('green'),V('open','singBack'),'rest','rest','rest',go('inn'),V('open','sixpence'),go('green'),V('open','walkOut')],check:c=>c.done('vow:roundsung')&&c.done('vow:alone')&&c.has('vowSeal')&&c.f.published==='rumour'},
+  {name:'A closed door in the middle of the round',steps:[scandal,V('reunion'),go('green'),V('open','singBack'),go('market'),V('open','indoor'),'rest','rest','rest',go('quay'),V('open','singBack'),'rest',go('market','green','inn'),V('open','sixpence'),go('green','market'),V('open','walkOut')],check:c=>c.done('vow:roundmixed')&&c.has('vowLatch')},
   {name:'A household of three',steps:[past,begin(0),V('want2','letter','send'),'rest',V('third'),dregs,'wear:pathRing',V('watch','song'),shore,V('open','beach','endhousehold')],
     check:c=>c.done('vow:household')&&c.has('vowLeaf')},
   {name:'A witness sets them free',steps:[employed('oath'),begin(2),V('want2'),go('green','market','pass','ruin'),V('open','page'),go('court','free'),V('open','eve','copy'),go('court','ruin'),V('open','release'),go('pass','market'),V('open','glass'),go('green','inn'),V('open','attend','take','watch','name'),shore,V('open','beach','endopen')],

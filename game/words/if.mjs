@@ -5,7 +5,7 @@ const triggers={
   road:['After walking a road',a=>a.id.startsWith('go:')],
   work:['After day work',a=>a.module==='core'&&a.group==='Day work'],
   rest:['After rest',a=>a.id==='rest'],
-  wound:['When wounded',(a,c,old)=>c.hp>0&&c.hp<old.hp],
+  wound:['When wounded',(a,c,old)=>c.hp>0&&c.injury(old)>0],
   lift:['After flying or marching',a=>a.id.startsWith('words:sail')||a.id.startsWith('djinn:march')||a.id==='djinn:launch'],
   spell:['After doing a field task',a=>a.id.startsWith('words:work')]
 }

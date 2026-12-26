@@ -68,7 +68,7 @@ export function after(c,a,prev){
   const ways=[
     ()=>a.id==='rest'&&a.hours>=4,
     ()=>a.hours&&skills.some(k=>c.state.xp[k]>prev.xp[k]),
-    ()=>c.hp<prev.hp,
+    ()=>c.injury(prev)>0,
     ()=>a.cost.coin>=3,
     ()=>a.id.startsWith('go:')&&a.hours,
     ()=>a.hours&&c.count('coin')>=(prev.bag.coin||0)+3

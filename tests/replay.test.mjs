@@ -96,6 +96,30 @@ test('death advances the clock twice and charges only remaining coins', () => {
   assert.throws(() => game.act(run.state, 'pit:fall'), /unavailable/)
 })
 
+test('wound reactions ignore a falling health cap and account for earlier healing', () => {
+  const coat = {
+    id:'coat', title:'Tailor', items:{coat:{name:'Coat',slot:'body',traits:{vigor:4}}},
+    actions(c,add){
+      add('sew','Sew a coat',{},()=>c.give('coat'))
+      add('scratch','Take a scratch',{},()=>c.hurt(3))
+    },
+    after(c,a,before){
+      c.f.loss=c.injury(before)
+      if(c.f.loss)c.heal(1)
+      c.f.left=c.injury(before)
+    }
+  }
+  const g=createGame([core,coat])
+  let s=g.fresh()
+  for(const id of ['coat:sew','wear:coat','rest'])s=g.act(s,id)
+  assert.equal(s.hp,24)
+  s=g.act(s,'remove:coat')
+  assert.equal(s.hp,20)
+  assert.deepEqual(s.flags.coat,{loss:0,left:0})
+  s=g.act(g.load(g.save(s)),'coat:scratch')
+  assert.deepEqual(s.flags.coat,{loss:3,left:2})
+})
+
 test('throwing actions cannot consume player resources or RNG', () => {
   const game = createGame([core, pit])
   const state = game.fresh()
