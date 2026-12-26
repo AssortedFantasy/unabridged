@@ -39,6 +39,17 @@ At zero warmth you can try once to start over with 3 warmth at the cost of one p
 
 Finish your own dream for the Old captain's glass, Reed from the last act or Bandage shears. Finish theirs for Caz's long spoon, A marble thumb or Ring from Milk's leg. Unless you say goodbye, a shared morning restores 8 health every 24 hours. A completed dream of theirs adds two loaves, ore or ink respectively.
 
+### Appointments after waking
+
+Once you’ve chosen how to live here, read the next invitation at that person's door. You can take another boarder along if you've settled together in any capacity except old friends. They can't attend two appointments at once. The journal tracks time from the moment you accept.
+
+- Pick **8 hours** for the earliest meeting. Pick **24 hours** to let them act before you arrive. Go to the named place and start the appointment before the time runs out. Coming late closes one of the eventual settlements, but you can still meet them there.
+- Meet Caz in Stillwater via the Last Court. Getting the widowers talking opens the cold house to three people.
+- Meet Liv in the Glass Marches via the Red Cantons and Yearwood. A second sitter or remembering the little hammer helps you open a public studio.
+- Meet Pip at Twelve Towers above Lorn. A right of reply can become a house column. Bring ink, another boarder, a memory of putting runners on the board or a staged memoir.
+
+Return to Cuplight for the conversation. Each settlement offers different work every three days. Choosing to end an existing romance is permanent and lets you court others again.
+
 ### Dot’s day off
 
 After waking, go back to the landing and follow Dot. Run the stairs from any life you've finished. The six floors have two windows each. Their numbers are evenings on the four-evening clock. Move up or down or wait one bell to advance the clock. Your first step lands on evening 1. You can open a matching window for free. Take one memory per floor per run, come down and bring the memories home. You can make as many journeys as you like.

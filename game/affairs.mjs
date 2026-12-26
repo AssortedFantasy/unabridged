@@ -7,6 +7,7 @@ import {courtScene,courtActions,destination,outing} from './affairs/court.mjs'
 import {start,trialScene,trialActions} from './affairs/trial.mjs'
 import {gifts,wake,wakingScene,wakingActions} from './affairs/waking.mjs'
 import {runnerActions,runnerScene} from './affairs/runner.mjs'
+import {abroadScene,appointments,meeting,promiseScene,promises} from './affairs/promises.mjs'
 import {tests} from './affairs/tests.mjs'
 
 const place='affairsStair'
@@ -20,16 +21,19 @@ export default {
  },tests,
  init:()=>({focus:'',people:Object.fromEntries(keys.map(k=>[k,fresh()])),trip:'',dot:null}),
  scene(c){
-   if(c.at!==place)return
+   if(c.at!==place)return abroadScene(c)
    if(!c.f.focus)return 'On this landing people put their names up if they’re looking for company. People who take the Last Room together come out with the memory of a whole life. Sometimes they still talk to each other.'
    if(c.f.focus==='dot')return runnerScene(c)
    const r=holder(c)
-   return !met(r)?opening(c):r.awake?wakingScene(c):r.trial?trialScene(c):courtScene(c)
+   return !met(r)?opening(c):r.awake?[wakingScene(c),promiseScene(c)].filter(Boolean).join('\n\n'):r.trial?trialScene(c):courtScene(c)
  },
  actions(c,add){
-   if(c.at!==place){outing(c,add);return}
+   if(c.at!==place){outing(c,add);meeting(c,add);return}
    const f=c.f
    if(!f.focus){
+     if(f.trip)add('freeTrip','Cancel the visit to '+destination(f.trip),{hours:0},()=>{
+       f.trip='';c.log('You take the note off the landing wall. Another day.')
+     })
      if(keys.some(k=>f.people[k].awake))add('dot',f.dot?'Dot’s day off':'Follow Dot downstairs',{hours:0,hint:'Race through the windows of your remembered years.'},()=>{
        f.focus='dot';c.log('There’s a woman singing at the bottom of the stairs. She’s taking a breath between every word.')
      })
@@ -44,7 +48,10 @@ export default {
    const r=holder(c)
    if(f.focus==='dot')runnerActions(c,add)
    else if(!met(r))openingActions(c,add)
-   else if(r.awake)wakingActions(c,add)
+   else if(r.awake){
+     wakingActions(c,add)
+     if(r.end)promises(c,add)
+   }
    else if(r.trial)trialActions(c,add,wake)
    else courtActions(c,add,start)
    add('stairs','Back to the landing',{group:'Cuplight',hours:0,hint:'Keep your place in this story.'},()=>{
@@ -56,6 +63,6 @@ export default {
      const r=f.people[k]
      return nameOf(k)+' · '+(r.trial&&!r.awake?'Saturday '+Math.min(6,r.trial.sat+1)+'/6':stars(r))
    })
-   if(parts.length)return 'Cuplight, Lorn. '+parts.join('. ')+'.'+(f.trip?' Meet '+nameOf(f.trip)+' at '+destination(f.trip)+'.':'')+(f.dot?' '+(f.dot.ending||'Dot’s windows · '+f.dot.kept.length+'/12')+'.':'')
+   if(parts.length)return ['Cuplight, Lorn. '+parts.join('. ')+'.',appointments(c),f.trip?'Meet '+nameOf(f.trip)+' at '+destination(f.trip)+'.':'',f.dot?(f.dot.ending||'Dot’s windows · '+f.dot.kept.length+'/12')+'.':''].filter(Boolean).join(' ')
  }
 }
