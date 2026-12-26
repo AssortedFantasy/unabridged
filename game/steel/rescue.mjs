@@ -1,6 +1,7 @@
 // Cart cases run on the existing seven paces of a steel fight. The litter and
 // its patients belong to the bout, so a withdrawal never edits the roster.
 // b.rescue is the only extension to a regular encounter. See stretcher.mjs.
+import {circuits,circuitsMenu} from './circuits.mjs'
 export const routes={
   pin:{
     title:'The other half of the badge',at:'green',id:'cur',people:[['Adle',3,9]],risk:'dust',
@@ -53,6 +54,7 @@ export const routes={
   }
 }
 export const publicItems={
+  steelCoach:{name:'White cart',desc:'A pony with the manners of a surgeon. Wear to carry two patients and change sides with the foe on any stretcher call.',slot:'mount',traits:{guard:2,speed:2,haul:3},tags:'mount wood',value:45},
   steelJack:{name:'Road Ward lifting jack',desc:'One strong arm and a claw. Shifts carriages and lifts the feet of a walking bath.',slot:'tool',traits:{might:2,haul:2},tags:'tool metal iron',value:16},
   steelRoll:{name:'Stretcher roll',desc:'Two stout poles, six yards of canvas. Below the names of seven patients somebody has written yours.',slot:'back',traits:{guard:2,heart:1},tags:'cloth canvas tool',value:22},
   steelHandbell:{name:'Coracle bell',desc:'The sisters ring it when the boat is coming in. It can be heard over any furnace.',slot:'charm',traits:{sail:2,heart:2},tags:'brass instrument',value:17},
@@ -60,7 +62,7 @@ export const publicItems={
   steelRoof:{name:'Chimney harness',desc:'One line to the wrist, one to the waist. Lets a walking bath step sideways.',slot:'back',traits:{speed:2,fire:2},tags:'rope cloth',value:28},
   steelValley:{name:'Valley flag',desc:'Blue for the roof. White for the bed inside it.',slot:'back',traits:{heart:2,vigor:7},tags:'cloth silk',value:38}
 }
-export const cases=()=>({job:'',rescued:{},talked:[],partner:'',extra:'',base:'',notes:[],patients:0,early:0,ride:false,opened:false})
+export const cases=()=>({job:'',rescued:{},talked:[],partner:'',extra:'',base:'',patrol:'',proofs:{},patients:0,early:0,ride:false})
 export const isClear=w=>['pin','float','teeth','seam','kiln'].every(k=>w.rescued[k])
 export const assist=(w,id)=>w.partner===id||w.extra===id
 function open(c,id){
@@ -77,24 +79,25 @@ export function cartLead(c){
   if(w.job)return 'Carry the stretcher to '+c.place(routes[w.job].at).name+' and Look for trouble. '+routes[w.job].title+'.'
   if(w.rescued.wheel&&!w.base)return 'Settle the question of Sarra’s house at the Road Ward.'
   if(w.rescued.pin&&!w.rescued.wheel)return 'A seat beside the driver · new stretcher calls at the Ward.'
-  return ''
+  return w.patrol?'Bring the cart on a trail · '+circuits[w.patrol].title+'.':''
 }
 export function cartScene(c){
   const w=c.f.cart
   return 'The walls are lined with yellow wheels, all broken at the same spoke. A girl in a porter’s cap holds out a white canvas roll.\n'+
-    'Brought out '+w.patients+' · under fire '+w.early+' · crew '+([w.partner,w.extra].filter(Boolean).map(k=>routes[k].mate).join(', ')||'alone')+
+    (w.patrol&&(w.job||!w.base)?'Field roll · '+circuits[w.patrol].title+' · choose Bring the cart on a regular trail.\n':'')+'Brought out '+w.patients+' · under fire '+w.early+' · crew '+([w.partner,w.extra].filter(Boolean).map(k=>routes[k].mate).join(', ')||'alone')+
     (w.base?' · '+w.base:'')+'\n'+(cartLead(c)||'Pick a call, then Look for trouble there. The call waits. Withdraw or lose the patient to try again.')+
     '\nPull patients within one pace, strap them on and get back to the left edge. The first pace in the display is 1. Reach safety during the fight for full pay, or secure everyone and win.'
 }
 export function roster(c,add){
-  const f=c.f,w=f.cart
+  const w=c.f.cart
+  circuitsMenu(c,add)
   if(w.job)add('dropCase','Return this call to the wall',{group:'Stretcher calls',hours:0,hint:'Pick it up again at any time.'},()=>{
     w.job='';c.log('The pin goes back through the hole in the paper.')
   })
   else for(const [k,r] of Object.entries(routes))if(open(c,k))add('case'+k,r.title+' · '+c.place(r.at).name,{group:'Stretcher calls',hours:0,hint:r.call},()=>{
     w.job=k;c.log(r.call+' '+cartLead(c))
   })
-  for(const [k,d] of Object.entries(w.rescued)){
+  for(const k of Object.keys(w.rescued)){
     const r=routes[k]
     if(!w.talked.includes(k))add('story'+k,'Sit with '+r.mate,{group:'The yellow cart',hours:0},()=>{
       w.talked.push(k);c.log(r.story);c.xp('heart')

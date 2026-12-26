@@ -89,6 +89,16 @@ Count paces from the left starting at 1. Hook patients towards you from up to fo
 - Return to the Ward to sit with the people you carried. Select a partner under Stretcher crew. Your choice lasts until you change it.
 - Visit [the baths of Little Rain](furnaces.md) in Kettle Country with the lifting jack. Hobb’s brake wheel works there too. A full delivery round or ringing both bells gives a pressure wash on future calls. A boiler pearl protects against boiler blasts. A Red Berth sling or wedding carriage fits two patients at once. The twin bell and keel plane also work as a hammer and an axe.
 
+### Field certificates
+
+After bringing three people out, choose a field certificate under Take a stretcher. Inspect a regular trail anywhere and choose **Bring the cart**. Give battle still starts a normal fight. The cart leaves the six blood trails and your own grave alone.
+
+You can practise against small foes. For a certificate and 9 coin, get everyone to safety while facing an enemy with 18 or more life. Take the cart out or finish the fight after the rescue. Carrying someone at victory no longer counts as safety for this test. The three certificates earn a white cart. Wear it to carry two patients and use the field manoeuvres on ordinary calls.
+
+- **The wrong bank** requires an exit at pace 7. Within three paces swing past the enemy. Fall back now takes you right.
+- **The lying-in field** requires two consecutive beats with the litter at pace 4 and no incoming damage after armour. Roll one pace at a time to line up. Cover can keep the door open.
+- **Opposite orders** sends the cadet to 7 and the deserter to 1. They fight whenever they finish a beat within one pace of each other. Bring a quilt or keep them apart.
+
 ## Spoilers
 
 ### A house for the wounded

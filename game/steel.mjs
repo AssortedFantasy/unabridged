@@ -2,6 +2,9 @@
 // per place once enlisted. steel:road and steel:raise / ride / sever are the
 // last blood trail, steel:past and steel:legacy the origin confrontation.
 // steel:first / word / mercy / terror / nine / return track field exploits.
+// Stretcher calls use cart.rescued[case] = {early,way}, cart.base court
+// or valley and cart.proofs[exercise] = enemy ID. See rescue.mjs for the
+// dispatch table. steelJack, steelCrank and steelRoof rig walking baths.
 // Every steel weapon is a normal shared item. See steel/schools.mjs for
 // improvised weapons, steel/items.mjs for drops, steel/roads.mjs for hooks.
 import {items,work} from './steel/items.mjs'
@@ -11,7 +14,7 @@ import {offer} from './steel/origins.mjs'
 import {contracts,faction,nextStory,oath,storyDefaults,storyLead} from './steel/saga.mjs'
 import * as field from './steel/field.mjs'
 import {cases,publicItems,roster,cartLead,cartScene} from './steel/rescue.mjs'
-import {pickup} from './steel/stretcher.mjs'
+import {pickup,patrol} from './steel/stretcher.mjs'
 import porterTests from './steel/porterTests.mjs'
 import tests from './steel/tests.mjs'
 function init(){
@@ -35,6 +38,7 @@ function hunt(c,add){
       c.log('You move back downwind.')
     })
     const old=!quarry(c).some(o=>o.id===f.trail.id)
+    patrol(c,add,field.enter,old)
     add('fight','Give battle',{group:'Trail',hours:0,hint:'Use real health. Start four spaces apart. Withdrawing is allowed.',disabled:old?'The trail has gone cold. Check the current trails.':''},()=>field.enter(c,f.trail))
     if(c.trait('stealth')>=2||c.rank('guile')>=3||c.job==='wolf') add('jump','Start from ambush',{group:'Trail',hours:0,hint:'Begin one pace away with a bonus from behind. The enemy can react.',disabled:old?'The trail has gone cold.':''},()=>field.enter(c,f.trail,true))
     return

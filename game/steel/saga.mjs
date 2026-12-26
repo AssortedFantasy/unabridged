@@ -1,3 +1,4 @@
+import {report} from './stretcher.mjs'
 import {beasts} from './beasts.mjs'
 import {clans,favour,standings} from './roads.mjs'
 import {record} from './schools.mjs'
@@ -174,7 +175,6 @@ function stamp(c,b,k){
   if(b.id!=='road') advance(c,b)
   if(e.clan) c.log(standings(f)+'.')
 }
-import {report} from './stretcher.mjs'
 export function result(c,b,k){
   if(b.rescue)report(c,b,k)
   const f=c.f,e=beasts[b.id],prize=c.item(e.reward).name

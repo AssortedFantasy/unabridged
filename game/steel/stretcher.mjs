@@ -1,6 +1,7 @@
 // Forecasted by field.option for every exchange, including older moves.
 // Leave plain bouts untouched unless the player has asked for house support.
 import {routes,assist} from './rescue.mjs'
+import {circuits,grade} from './circuits.mjs'
 import {beasts} from './beasts.mjs'
 const risks={
   dust:'Unstrapped patients lose one strength per beat. Fire, trampling and hard blows cost extra.',
@@ -19,28 +20,37 @@ const label=p=>p.name+' '+(p.safe?'safe':p.h===0?'lost to the relief crew':(p.he
 function danger(b){
   const r=b.rescue,k=routes[r.k].risk,n=b.round+1
   if((k==='steam'||k==='seal')&&!b.parts.some(p=>p.type==='spell'&&p.hp))return 'Hazard disabled.'
-  if(k==='roll')return risks[k]+' First unsafe pace '+Math.max(2,8-Math.floor(n/2))+'.'
+  if(k==='roll')return risks[k]+(n<2?'':' First unsafe pace '+Math.max(2,8-Math.floor(n/2))+'.')
   return risks[k]+(k==='steam'?' Next blast · '+(2+b.round%3*2)+'.':'')
 }
 export function patientScene(b){
   const r=b.rescue
   if(!r)return ''
-  const line='\n\nStretcher · you at '+(b.you+1)+' · exit 1 · '+r.a.map(label).join(' / ')+'.'
+  const line='\n\nStretcher · you at '+(b.you+1)+(r.trial?' · ':' · exit 1 · ')+r.a.map(p=>label(p)+(r.trial&&!p.safe?' → '+(p.end+1):'')).join(' / ')+'.'
+  if(r.trial)return line+'\n'+(failed(r.a)?'The cart has intervened. Try again on a fresh trail.':safe(r.a)?'Everyone safe. Leave with them or finish the fight.':b.result==='win'?'Too late for the certificate. Settle the fight to return.':circuits[r.k].rules+(r.k==='watch'?' Steady '+(r.steady||0)+'/2.':''))
   return line+'\n'+(failed(r.a)?'The relief crew intervenes. Withdraw or finish the fight and try the call again.':
     safe(r.a)?'All safe. Take them out now or stay for the fight.':
     b.result==='win'?ready(r.a)?'All secure. Settle the fight for a rescue after battle.':'The cart will return for those left loose. Try the call again after settling the fight.':
     danger(b)+(r.wrap?' · sheltered '+r.wrap:''))
 }
 function dispatch(c,k){
-  const w=c.f.cart,d=routes[k]
-  const a=d.people.map(([name,x,h])=>({name,x,h:h+Number(assist(w,'teeth'))*4,safe:false,held:false,pin:d.risk==='stone'}))
+  const w=c.f.cart,d=routes[k]||circuits[k]
+  const a=d.people.map(([name,x,h,end=0])=>({name,x,end,h:h+Number(assist(w,'teeth'))*4,safe:false,held:false,pin:d.risk==='stone'}))
   if(assist(w,'wheel')){
     const first=a.reduce((p,q)=>p.x<q.x?p:q)
     first.held=true;first.pin=false;first.x=1
   }
-  return {k,a,wrap:0,dressed:false,water:assist(w,'rain')?2:Number(c.done('furnaces:bells')||c.done('furnaces:circuit')),
-    quilt:assist(w,'seam'),skid:assist(w,'kiln'),yoke:assist(w,'float')||!!c.state.bag.furnacesSling||!!c.state.bag.furnacesCab,
+  return {k,a,trial:!!circuits[k],pony:c.wears('steelCoach'),wrap:0,dressed:false,water:assist(w,'rain')?2:Number(c.done('furnaces:bells')||c.done('furnaces:circuit')),
+    quilt:assist(w,'seam'),skid:assist(w,'kiln'),yoke:c.wears('steelCoach')||assist(w,'float')||!!c.state.bag.furnacesSling||!!c.state.bag.furnacesCab,
     line:assist(w,'pin'),pull:c.trait('haul')>=2,press:!!c.state.bag.furnacesPlug}
+}
+export function patrol(c,add,enter,old){
+  const k=c.f.cart.patrol,t=c.f.trail
+  if(!k||t.boss||t.id==='revenant')return
+  add('patrol','Bring the cart · '+circuits[k].title,{group:'Trail',hours:0,hint:circuits[k].rules+' Ordinary stakes. Certificates require 18+ enemy life.',disabled:old?'The trail has gone cold.':''},()=>{
+    enter(c,{...t,rescue:dispatch(c,k)})
+    c.log(circuits[k].intro)
+  })
 }
 export function pickup(c,add,enter){
   const w=c.f.cart,k=w.job,d=routes[k]
@@ -54,6 +64,7 @@ export function pickup(c,add,enter){
 }
 export function report(c,b,way){
   if(!b.rescue)return
+  if(b.rescue.trial){grade(c,b);return}
   const r=b.rescue,k=r.k,d=routes[k],w=c.f.cart
   if(w.rescued[k])return
   if(failed(r.a)||!ready(r.a)){
@@ -79,7 +90,7 @@ export function forecast(src,b,key){
   if(failed(r.a)||safe(r.a))return
   if(key==='sheet'){r.wrap=3;r.dressed=true}
   if(key==='plume'){r.water--;r.wrap=2;b.ground=b.ground.map(t=>t==='fire'?'pool':t)}
-  const risk=routes[r.k].risk,n=b.round
+  const risk=routes[r.k]?.risk,n=b.round
   for(const [i,p] of r.a.entries()){
     if(p.safe)continue
     if(key==='plume')p.h+=3
@@ -87,7 +98,8 @@ export function forecast(src,b,key){
     if(key==='line'+i)p.x+=Math.sign(src.you-p.x)*Math.min(reach(src,i),r.line?4:r.pull?3:2)
     if(key==='strap'+i)p.held=true
     if(p.held)p.x=b.you
-    if(p.x===0&&p.held){
+    if(r.k==='watch')r.steady=p.x===p.end&&p.held&&!b.net?(r.steady||0)+1:0
+    if(p.x===(p.end??0)&&p.held&&(r.k!=='watch'||r.steady===2)){
       p.safe=true;p.held=false
       b.notes.push(p.name+' is out.')
       continue
@@ -96,6 +108,8 @@ export function forecast(src,b,key){
     let loss=p.held?0:1
     if(!r.quilt&&(p.held?b.net>=4:p.x===b.them))loss++
     if(b.ground[p.x]==='fire'&&!r.skid)loss++
+    if(r.k==='far'&&!p.held)p.x=Math.max(0,p.x-1)
+
     if(risk==='tide'&&!p.held&&n%2===0){if(p.x===6)loss+=2;else p.x++}
     if(risk==='roof'&&!p.held&&n%3===0){if(p.x>=5)loss+=20;p.x=Math.min(6,p.x+2)}
     if(risk==='seal'&&spell&&n%3===0)loss+=2
@@ -103,6 +117,9 @@ export function forecast(src,b,key){
     if(risk==='roll'&&p.x>=Math.max(1,7-Math.floor(n/2)))loss+=3
     if(!r.wrap)p.h=Math.max(0,p.h-loss)
     if(!p.h)b.notes.push('The cart comes in for '+p.name+'.')
+  }
+  if(r.k==='divide'&&!r.wrap&&r.a.every(p=>!p.safe)&&Math.abs(r.a[0].x-r.a[1].x)<=1){
+    for(const p of r.a)p.h=Math.max(0,p.h-2)
   }
   if(r.wrap)r.wrap--
 }
@@ -120,7 +137,7 @@ export function options(c,add,b,p,option,leave){
   const r=b.rescue
   if(!r||failed(r.a))return
   if(safe(r.a)){
-    add('extract','Take the stretcher out',{group:'Stretcher',hours:1,hint:'Complete the call. No battle win or spoils.'+(c.f.oath&&b.max>=18?' Break your vow.':'')},()=>{
+    add('extract','Take the stretcher out',{group:'Stretcher',hours:1,hint:(r.trial?'Submit the crossing.':'Complete the call.')+' No battle win or spoils.'+(c.f.oath&&b.max>=18?' Break your vow.':'')},()=>{
       leave(c,b);report(c,b,'run')
     })
     return
@@ -135,7 +152,12 @@ export function options(c,add,b,p,option,leave){
     }
     if(dist>0&&dist<=(r.line?6:4))give('line'+i,'Hook '+t.name,'Pull up to '+(r.line?4:r.pull?3:2)+' paces towards you. Guard 2.',{cost:1,block:2})
     if(r.k==='wheel'&&!i&&!r.a[1].safe&&!r.a[1].held)continue
-    if(dist<=1&&count<(r.yoke?2:1))give('strap'+i,'Strap in '+t.name,'Carry to pace 1. Guard 4.',{cost:1,block:4})
+    if(dist<=1&&count<(r.yoke?2:1))give('strap'+i,'Strap in '+t.name,'Carry to pace '+((t.end??0)+1)+'. Guard 4.',{cost:1,block:4})
+  }
+  if((r.pony||r.trial)&&!b.self.pin){
+    if(Math.abs(b.you-b.them)<=3)give('turncart','Swing past the enemy','Exchange places. Guard 4.',{cost:2,flip:true,block:4})
+    give('inch','Roll forward one pace','Move one towards the enemy. Guard 4.',{step:1,block:4})
+    give('inchback','Roll back one pace','Move one away from the enemy. Guard 4.',{back:1,block:4})
   }
   if(count&&!b.self.pin)give('sled','Run with the stretcher','Retreat '+(r.skid?4:3)+' with guard 4.',{cost:2,back:r.skid?4:3,block:4})
   if(!r.dressed)give('sheet','Spread the quilt','Prevent all strength loss for three beats from now. Guard 4. Once.',{block:4})
