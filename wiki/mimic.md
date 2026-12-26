@@ -34,6 +34,14 @@ The tea urn gives an extra step. Use one trick per dream from the horse, veil, t
 
 The smoked lens from [The Pear Sea](sail.md) gives you the pier glass move and lets you rescue the glass without an inspection. The silver boatswain’s whistle calls the inspector like a dinner bell. You keep both. The Sisters’ chain from the house grants sailing and digging skill when equipped.
 
+### A second thief
+
+Find Buttons on the first night watch at the [House of Small Things](treasure.md) or finish the sleepers’ story to recruit Marna. Invite your partner before the first knock. They take a single step after each knock, following your last instruction. Pup moves closer to your destination, Hare farther away. They choose the lowest number in a tie. Hide keeps them still and prevents a search.
+
+Have your partner **Pocket** ordinary parcels in their room for free. Get them back to 7 to stow the goods before you land. A search returns everything in their pocket to its rooms and spoils an unseen run. Stowed parcels count towards orders. You still have to finish the boarding safely.
+
+Take a successful double act back to the museum’s night desk to earn a second pocket. Bringing the wedding bed home opens a different commission there for a free roll in every house dream. The museum’s porters’ guild lets you switch places with your partner once per boarding. The school protects their parcels in the first search.
+
 ## Spoilers
 
 - On your first trip, go to 8, copy the bed, go to 7 and land. The urn in 4 and horse in 1 are both within easy reach of your boot. Wait between changes if suspicion would catch you.

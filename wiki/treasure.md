@@ -57,7 +57,31 @@ Direct a party to another available room or ask them to stay. A direction costs 
 
 The [Cutting](history.md) lends field methods, a black trowel and a collar the deer hounds know. Your own discoveries can speed up its trenches, and an evening train ticket can change the dispatch puzzle. Many objects also count as ordinary materials. Check the name before spending one on craft work elsewhere.
 
+## The night watch
+
+After taking the field book, **Take the night keys** at the entrance. An empty House is fine. The real plan uses the doors, displays and reading lights in your nine galleries as they were when you wound the clock. For a predictable walk, the rehearsal plan opens every door and ignores exhibits and lights. Neither plan changes the museum. You can pause a watch at any time.
+
+Knock in any room. The echo counts how far the hidden creatures were from it **before** the knock, counting across and down even through walls. With two creatures the numbers come in no particular order. Then each walks one open doorway. Pup gets closer, Hare farther away, Tide alternates starting closer. They stay if no available step helps.
+
+Ties go to the larger display, then the earlier letter. An original find counts two, every other exhibit one. A reading light reveals anyone who ends a move there. The slate keeps track of the possibilities. Listen for breathing to identify instincts for one knock without making anyone walk.
+
+Once you’ve located every voice, offer dinner. In a procession you can see the creatures. Lead each through its stops in order and have them finish together. Only positions after a knock count. Rewind to replay the same puzzle.
+
+The night porters can eventually cast facsimiles from attributed, undamaged field records here. Finish the articles to put on paid rehearsals for 4 coin plus unused knocks.
+
+### Connections
+
+Taking a boot’s shape at [Furniture Beach](mimic.md) lets you hold everyone still for one echo. The funeral veil holds Hare. The first night watch gives you a partner on the auction ship and a way to hold Pup. Deliver a parcel together to hold Tide and unlock a night commission for a second pocket. Bring home the wedding bed for another commission that helps with the sleeping house.
+
 ## Spoilers
+
+### Night articles
+
+On the rehearsal plan, try A, C, G, I in order when listening. Stop as soon as you can offer dinner. The first procession takes A A G E F I. To break the receipt play A A I F I E.
+
+The final procession makes a permanent choice. For the porters’ guild, knock A A G H F I. You can exchange two rooms’ contents if everything fits. For the school, choose the Gate before the first knock and play A A G A C E G G. The pupils prove makers of attributed, undisputed originals in your pack.
+
+For the two Furniture Beach commissions, play A I G A H G for the village and F A I H D for the ship.
 
 ### First exhibition
 

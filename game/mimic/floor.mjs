@@ -23,7 +23,7 @@ export function board(s,bonus=false){
 function step(person,grid,a,index,power){
   if(!person.p)return person
   const p=shift(person.p,a)
-  if(power==='bell'&&index===1||power==='cart')return {...person,p}
+  if(power==='bell'&&index===1||power==='cart'||power==='feet')return {...person,p}
   const turn=power==='veil'?0:lots[grid[p]]?.turn||0
   const d=(person.d+turn+(power==='horse'&&!index?2:0)+4)%4
   const q=p+by[d],out=q<1||q>9||((d%2)&&row(q)!==row(p))
@@ -34,8 +34,9 @@ export function advance(s,b,a){
   const grid=[0]
   for(const i of positions)grid[shift(i,a)]=b.grid[i]
   const people=b.people.map((person,i)=>step(person,grid,a,i,b.power))
-  const ticks=b.ticks-(b.power==='cart'?0:1)
-  const meet=!!people[0].p&&people[0].p===people[1]?.p&&b.power!=='cart'
+  const pause=b.power==='cart'||b.power==='feet'
+  const ticks=b.ticks-(pause?0:1)
+  const meet=!!people[0].p&&people[0].p===people[1]?.p&&!pause
   const together=meet||b.together
   let loss=''
   for(const x of people){
@@ -43,10 +44,10 @@ export function advance(s,b,a){
     else if(!x.p&&x.marks.length)loss=x.name+' missed a stop'
     else if(!x.p&&s.meet&&!together)loss='Left before meeting'
     else if(s.avoid&&meet)loss='They met'
-    else if(s.water?.includes(x.p)&&b.power!=='cart')loss=x.name+' fell in'
+    else if(s.water?.includes(x.p)&&!pause)loss=x.name+' fell in'
     if(loss)break
   }
   const won=!loss&&people.every(x=>!x.p)
   if(!ticks&&!won&&!loss)loss='Dawn'
-  return {people,grid,ticks,together,power:'',spent:b.spent||!!b.power,won,loss}
+  return {people,grid,ticks,together,power:'',spent:b.spent||!!b.power&&b.power!=='feet',feet:!!b.feet||b.power==='feet',won,loss}
 }

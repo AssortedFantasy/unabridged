@@ -10,12 +10,19 @@ import { tourScene,tourActions,benefits } from './treasure/visitors.mjs'
 import { positions,foyerActions,foyerScene,caseActions,caseScene,saleActions,saleScene } from './treasure/house.mjs'
 import { tests } from './treasure/tests.mjs'
 import { street,square,gifts,dayScene,dayActions } from './treasure/day.mjs'
+// treasure:buttons unlocks a second player on the auction ship at Furniture
+// Beach. :voyage0 grants another pocket, :voyage1 an extra house roll.
+// :guild/:school are permanent night articles, :under enables remote casting.
+import { clock,nightGoods } from './treasure/nightbook.mjs'
+import { nightDoor,nightRoom } from './treasure/watch.mjs'
 
 const inside={
+  [clock]:nightRoom,
   [home]:[foyerActions,foyerScene],[floor]:[floorActions,floorScene],[office]:[caseActions,caseScene],
   [market]:[saleActions,saleScene],trVisit:[tourActions,tourScene],[street]:[dayActions,dayScene]
 }
 function actions(c,add){
+  if(c.at===home&&c.f.joined)nightDoor(c,add)
   if(inside[c.at])return inside[c.at][0](c,add)
   if(!c.f.joined)return
   fieldActions(c,add)
@@ -30,6 +37,7 @@ function journal(c) {
   if(!f.joined)return
   const lead=f.lead&&!discovered(f,f.lead)?shortLead(c,f.lead):''
   const text=[]
+  if(f.watch)text.push('Resume the night watch at the entrance.')
   const active=f.active&&!f.work[f.active]?.end?f.active:Object.keys(f.work).find(k=>!f.work[k].end)
   if(active)text.push(mission(c,active))
   const final=chains.find(t=>f.work[t.id]?.end&&!f.work[t.id].bonus&&progress(f,t.id)===8)
@@ -47,7 +55,8 @@ function journal(c) {
 }
 export default {
   id:'treasure',title:'House of Small Things',guide:{at:'market',text:'Go treasure hunting, handle disputed discoveries and build a museum in the old customs hall.'},
-  places:{...positions,[street]:square},items:{...items,...prizes,...gifts,trRegister:{name:'Register of the House',desc:'A teaching collection. Wear to carry the knowledge of eight households.',slot:'tool',traits:{lore:2,heart:2,speech:1},tags:'treasure paper book'}},
+  places:{...positions,[street]:square,[clock]:{name:'The night desk',links:[],desc:'In the dark the nine galleries fit on a single slate. Something in there is looking for a coat.'}},
+  items:{...items,...prizes,...gifts,...nightGoods,trRegister:{name:'Register of the House',desc:'A teaching collection. Wear to carry the knowledge of eight households.',slot:'tool',traits:{lore:2,heart:2,speech:1},tags:'treasure paper book'}},
   init:()=>({files:{},tips:[],map:[],links:[],closed:[],work:{},welcome:[],sold:{},best:0,tickets:{},commissions:[]}),
   actions(c,add){
     if(c.at===home&&!c.f.joined) {

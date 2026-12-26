@@ -73,7 +73,7 @@ function awaken(c,b,s){
 export function house(c,add){
   const f=c.f,s=scenario(f),h=f.night.history,b=h.at(-1)
   for(const a of commands){
-    if(!a.dir&&b.power==='cart')continue
+    if(!a.dir&&(b.power==='cart'||b.power==='feet'))continue
     const n=advance(s,b,a)
     const ending=n.won&&s===nights[5]?(n.people[0].d===3?' · Settle inland permanently':' · Take to sea permanently'):''
     add(a.id,a.name,{group:a.group,hours:n.won?1:0,hint:preview(b,n)+ending,disabled:n.loss||''},()=>{
@@ -91,6 +91,9 @@ export function house(c,add){
     }
   }
   const edit=(id,name,call,hint='')=>add(id,name,{hours:0,hint,group:'Dream'},call)
+  if(!b.feet&&c.done('treasure:voyage1'))edit('brass',b.power==='feet'?'Tuck away the brass feet':'Walk on brass feet',()=>{
+    b.power=b.power==='feet'?'':'feet';c.log(b.power?'The whole house gets up on tiptoe.':'The boards settle.')
+  },'One free roll from the museum. Keep your furniture trick. No step or stop.')
   if(h.length>1){
     edit('undo','Undo last roll',()=>{h.pop();c.log('You pull yesterday’s floor out from under today’s.')})
     edit('again','Start the night over',()=>{f.night.history=[board(s,f.saved[4])];c.log('The same splash on the same stair.')})

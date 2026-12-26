@@ -11,7 +11,13 @@ const returnVisits=[first,h('castAll pack near visitE3 fix cast citeb agree obje
   h('change roomE addloan place-herb addoriginal place-trF0a change roomH addloan place-cloth change roomI addloan place-knife foyer'),
   Object.entries({A:'toD',B:'toD toA',C:'toD toA toB toC toI',D:'toD toE toH',E:'toD toA toB',F:'toD toE',G:'toD toA toB',H:'toD toE pause toF toI'})
     .map(([id,walk])=>Array(2).fill(h('visits invite'+id+' '+walk+' end')))]
+const nightKeys=h('go:green go:market go:trHouse join clock')
+const cuffs=[nightKeys,h('wind tapA tapC offer wind tapA tapC offer wind tapA tapA tapG tapE tapF tapI')]
+const articles=[cuffs,h('wind tapA tapC tapG offer wind tapA tapA tapI tapF tapI tapE wind')]
 export const tests=[
+  {name:'Blue receipt',steps:[articles,h('tapA tapA tapG tapH tapF tapI exchange exchangeA exchangeI')],check:c=>c.done('treasure:guild')&&c.has('treasureStamp')},
+  {name:'Night school',steps:[articles,h('articles tapA retryNight tapA tapA tapG tapA tapC tapE tapG tapG proveNight clockBack')],check:c=>c.done('treasure:school')},
+  {name:'Remote casting',steps:[cuffs,h('clockOut go:market look visitA0 fix sieve citec agree go:trHouse clock casting castNightA0 tapE tapC tapC')],check:c=>c.f.files.A0.copies},
   {
     name:'One house, eight return requests',
     steps:[returnVisits,h('badges badgeH desk go:market go:trHouse')],

@@ -1,4 +1,5 @@
 import {lots,positions,rooms,pieces,ready,goods,stock} from './cargo.mjs'
+import {forecast,accompany,second,enlist,unload} from './double.mjs'
 
 const patrol=[5,1,2,3,6,9,8,7,4]
 const watch=(r,n=0)=>n===0&&r.call?r.call:patrol[(r.step+n)%9]
@@ -41,7 +42,7 @@ function predict(r,body,pos){
 }
 function hint(r,body,pos){
   const {heat,lost,seen}=predict(r,body,pos)
-  return (seen?'Inspected. ':'')+'Suspicion '+heat+'/'+r.max+(lost?' • '+lost+'!':'')
+  return (seen?'Inspected. ':'')+'Suspicion '+heat+'/'+r.max+(lost?' • '+lost+'!':'')+forecast(r,pos,watch(r))
 }
 function fail(c,msg){
   c.f.run=null;c.move('mimicBeach')
@@ -49,10 +50,11 @@ function fail(c,msg){
 }
 function knock(c,body,pos,msg){
   const r=c.f.run,{shift,seen,heat,lost}=predict(r,body,pos)
+  const extra=accompany(r,pos,watch(r))
   r.body=body;r.pos=pos;r.turn++;r.step++;r.heat=heat;r.call=0
   if(seen)r.seen++
   if(shift)r.veil=false
-  c.log(msg+(seen?(shift&&heat&&!r.used?' The inspector puts a mark against your name.':' The inspector folds back a corner of his page.'):''))
+  c.log(msg+(seen?(shift&&heat&&!r.used?' The inspector puts a mark against your name.':' The inspector folds back a corner of his page.'):'')+extra)
   if(lost)fail(c,lost==='Caught'?'A finger finds your pulse.':'The Bank is casting off.')
 }
 const feet=[
@@ -63,7 +65,9 @@ const feet=[
  'Instead of a face, your glass gives back the room at the far corner. You pass into it.'
 ]
 function finish(c){
-  const f=c.f,r=f.run,bulk=inside(r),newly=r.lots.length
+  const f=c.f,r=f.run
+  unload(c,r)
+  const bulk=inside(r),newly=r.lots.length
   f.run=null;c.move('mimicBeach')
   if(!bulk){c.log('You drop overboard and put your limbs back where you like them.');return}
   c.log('You climb up on the beach and turn yourself inside out. The sand is hot, especially on the parts that usually don’t see the sun.')
@@ -103,13 +107,14 @@ export function shipScene(c){
   const map=positions.map(j=>j+(j===7?' Exit':ids(c,r).includes(j)?' '+lots[j].name:' '+rooms[j])+(i===j?' ◀':'')+(j%3?'   /   ':'\n')).join('')
   return room(i)+' · '+r.body+' · '+remaining(r)+' knocks left · Suspicion '+r.heat+'/'+r.max+(r.veil?' (veiled)':'')+' · Inspecting '+[watch(r),...(knows(c,r,9)?[watch(r,1),watch(r,2)]:[])].map(room).join(' then ')+
     '\nBelly '+inside(r)+'/'+r.size+' · '+[...r.lots.map(n=>lots[n].name),...r.bag.map(k=>goods[k])].join(', ').concat(!inside(r)?'empty':'')+
-    '\n\n'+map+'Parcels · '+floor(r)+(r.hard?'\nOrder · '+c.f.order.map(k=>goods[k]).join(', ')+(r.seen?' · inspected':' · unseen'):'')+
+    second(c,r)+'\n\n'+map+'Parcels · '+floor(r)+(r.hard?'\nOrder · '+c.f.order.map(k=>goods[k]).join(', ')+(r.seen?' · inspected':' · unseen'):'')+
     '\n\nChange shape +1 suspicion (+3 if inspected). Keep shape −1 (−2 if inspected or still). Reach the limit and lose this haul. Carry home from 7 before the ship leaves.'
 }
 export function ship(c,add){
   const f=c.f,r=f.run,i=r.pos,has=ids(c,r).includes(i)
-  if(i===7)add('land','Step ashore with your haul',{hours:0,hint:'Finish this boarding. Keep everything inside you.'},()=>finish(c))
+  if(i===7)add('land','Step ashore with your haul',{hours:0,hint:r.friend?.pocket.length?'Leave your partner’s unshipped parcels behind.':'Finish this boarding. Keep everything inside you.'},()=>finish(c))
   if(remaining(r)){
+    enlist(c,add,r)
     if(has){
       const a=lots[i]
       add('copy','Copy the '+a.name.toLowerCase()+' and take it inside',{cost:i===9&&!r.bag.length?{coin:1}:i===4&&r.heat?{fish:1}:{},

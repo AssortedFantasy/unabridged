@@ -75,5 +75,5 @@ export default {
     const f=c.f
     if(f.started)return 'Furniture Beach, Rimhaven · '+pieces(f)+'/8 ashore. '+(f.home?'Pomfret '+(f.home==='sea'?'sails.':'settled.')+' Orders delivered '+f.orders+'. Dream fares '+f.crossings+'.':f.open?'Take the house to sea · '+nights[f.day].name+'.':'Copy the wedding bed in 8 and any two others. Bring them to 7.')+(f.run?' A boarding waits.':'')+(f.night?' A dream waits.':'')
   },
-  tests
+  needs:['treasure'],tests
 }
