@@ -25,3 +25,9 @@ tests.push(
 const pack=s=>s.split(' ').map(k=>'pack:'+k)
 tests.push({name:'wolf goes through the shirt',steps:[family,steps('go:fell'),pack('hide listen calve drive0 push steady bolt sluice drive1 steady push easy steady push easy push easy drive2 push steady easy steady push steady easy steady push sailbird vote0 ribs out'),steps('go:familiarsWheel hunt begin orderwolf spell beat')],check:c=>c.f.run.actors.wolf.uses===0&&c.state.flags.pack.calf.guest==='bird'})
 
+tests.push(
+  {name:'the other half of the bargain',steps:[family,leave,steps('open wakehare borrow !rest !rest wakeself wakebird borrow !rest !rest wakepike seekunder answer1 borrow !rest !rest')],check:c=>c.done('familiars:days')&&c.has('familiarsGate')&&c.f.pack.self.at==='coast'},
+  {name:'arrive ahead of your own hands',steps:[family,leave,steps('open wakehare borrow seeksun suggest2 wakeself wakehare borrow seekwoods suggest1 seekhigh suggest0')],check:c=>c.has('familiarsGrey')&&c.f.letters.hare.join('')==='210'&&c.f.pack.self.at==='high'}
+)
+
+

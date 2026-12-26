@@ -22,6 +22,12 @@ A newborn holds two breath, plus one per lesson. Sleepers recover one every thre
 
 Lullabies give Might, Stealth or Focus. You can change them at the washing line.
 
+## Lend your body
+
+Finish all three lessons with one animal, wake inside it and offer the other end of the lead. Your animal gets a day in your human body. It visits three posts, spending four hours at each. The journal tells you where your body is and what the animal intends to do. Its own decisions follow the lessons you gave it and never spend your belongings.
+
+You can leave the animal to it, even with the lead off, or catch it before the deadline. Travel to the same post in an animal body with the lead open. Suggest an action there to settle that visit at once and start the next four hours. Waking in your own body, gathering the household or pausing the outing suspends the story. Lend again from the same animal to resume. Each animal takes this trip once.
+
 ## Connections
 
 The pie learns voices from finishing the [king’s survey](atlas.md), settling [Pim’s house](key.md), catching a beast alive in the [Long Kennel](hunt.md), adopting from [Mo’s basket](moth.md) or making glass at [Blue Pottle](brew.md). Try feeding spent earth to the pike.
@@ -53,3 +59,11 @@ To unpick the last seam, leave the lamp at City, send the pie to Wood, the hare 
 Finishing the five runs unlocks the huntsman’s voice and repeatable rescues. Each rescue pays six coin and a Hunt thread, or ten coin and two threads without a catch.
 
 After hearing Meck and Bette out, you can **cut both ends free** for instant changes and calls, or **make a loop for two** to add a second animal’s traits for one Hunt thread. This choice is permanent. A loop never doubles the same body.
+
+### The three outings
+
+Each final choice leaves your human body at the last post. You receive a piece of gear even if you let your animal handle every decision.
+
+- The hare visits Ibis Gate, Hartwood and the Windward Steps. Offer your fire to get the greyhound as a mount. The other two choices give a portable door.
+- The pie visits Lorn, the Blue Stair and the Last Court. Let the women open the trial for an opera score. Demanding a trial by peers gives the jury’s coat. Reading the laundry list gives the score if you asked for the aria in Lorn and the coat otherwise.
+- The pike visits Candle Fen, the Lantern Sea and Shingle Bay. Underwater vows bring warm shoes. The other endings bring a veil of lights.

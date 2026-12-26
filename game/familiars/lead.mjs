@@ -1,3 +1,4 @@
+import {lend,dayScene,recall} from './days.mjs'
 import {loop} from './morning.mjs'
 import {home,posts,ids,body,breeds,songs,count,capacity,breath,adults,skills,grown,memories,traits,teach} from './litter.mjs'
 export const lead='familiarsLead'
@@ -12,7 +13,7 @@ const voices=[
   ['glass','The woman pouring',{lore:2,sight:3},'The glass carries every note and reproduces it an octave higher.','brew:glass'],
   ['horn','The huntsman',{speed:3,guard:2},'You can hear yourself in the hills, answering.','familiars:loose']
 ]
-export const initial=()=>({signed:false,night:0,run:null,undo:null,posts:false,pact:'',loop:'',errands:0,bette:false,meck:false,page:'',rider:'self',pack:{self:{at:home,name:'Your own body'}},egg:'',holes:[null,null],voice:'',until:0})
+export const initial=()=>({signed:false,loan:null,letters:{},night:0,run:null,undo:null,posts:false,pact:'',loop:'',errands:0,bette:false,meck:false,page:'',rider:'self',pack:{self:{at:home,name:'Your own body'}},egg:'',holes:[null,null],voice:'',until:0})
 const echo=c=>c.f.until>c.hour&&voices.find(v=>v[0]===c.f.voice)
 export function bonuses(c){
   if(!c.f.signed||!c.wears(lead))return
@@ -35,6 +36,7 @@ function menu(c,add,id,label,page,hint='',group='Bette’s lead'){
 }
 function wake(c,k){
   const f=c.f,old=body(f),next=body(f,k)
+  if(k==='self')recall(c)
   old.at=c.at
   if(f.rider!=='self')old.asleep=c.hour
   if(k!=='self'){next.stock=breath(c,next); next.asleep=null}
@@ -75,7 +77,8 @@ export function nursery(c,add){
   }
   if(Object.keys(f.pack).length>1){
     if(c.wears(lead))menu(c,add,'open','Take up the lead','lead','Step into any sleeper. '+roster(c))
-    add('gather','Call the household to supper',{hours:2,hint:'Bring all sleepers here and fill every breath. Dismantles your network of sleeping bodies.'},()=>{
+    add('gather','Call the household to supper',{hours:2,hint:'Bring all sleepers here and fill every breath. Gather every sleeper and pause any outing.'},()=>{
+      recall(c)
       for(const [id,p]of Object.entries(f.pack)){p.at=home;if(id!=='self')p.stock=capacity(p)}
       c.log('There are teeth round every saucer. In the corner your long legs stick out from under a blanket. Bette keeps an eye on the door.')
     })
@@ -88,8 +91,8 @@ export function fieldScene(c){
     const next=id==='self'?'':missing(c,id).map(k=>c.place(k).name).join(', ')
     return roster(c)+(v?' '+v[1]+' for '+(f.until-c.hour)+'h.':'')+
       (id==='self'?'\n\nYour body stays here when you change. The bag and your wounds go with you. Sleepers regain one breath every three hours.':
-        '\n\n'+traits(skills(f,id))+'. '+songs[p.song].name+'. '+(next?'Lessons left at '+next+'.':'All three lessons learnt.'))+
-      (f.page==='lead'&&m&&!Object.hasOwn(p.mem,c.at)?'\n\n'+m.scene:'')
+        '\n\n'+traits(skills(f,id))+'. '+songs[p.song].name+'. '+(next?'Lessons left at '+next+'.':f.letters[id]?.length===3?'A childhood and a day in your skin.':'All three lessons learnt. You can lend this animal your body.'))+
+      (f.page==='lead'&&m&&!Object.hasOwn(p.mem,c.at)?'\n\n'+m.scene:'')+(f.page==='lead'?dayScene(c):'')
   }
   if(c.at===home){
     if(!f.signed)return 'A very old spaniel has tied a piece of red wool round your wrist. The other end is round her own. “You’ll do,” she says. “I want a familiar with thumbs.”'
@@ -100,7 +103,7 @@ export function fieldScene(c){
 }
 function call(c,add){
   const f=c.f
-  for(const [k,p]of Object.entries(f.pack))if(k!==f.rider&&p.at!==c.at)
+  for(const [k,p]of Object.entries(f.pack))if(k!==f.rider&&p.at!==c.at&&!(k==='self'&&f.loan))
     add('fetch'+k,'Call '+title(f,k)+' here',{hours:f.pact==='cut'?0:2,hint:'Move this sleeper from '+c.place(p.at).name+'.'},()=>{
       p.at=c.at;f.page='lead';c.log('Two tugs and a long wait. The red wool reels in. '+title(f,k)+' sleeps at your feet.')
     })
@@ -176,12 +179,13 @@ export function field(c,add){
     refill(c,add)
   }
   for(const [k,q]of Object.entries(f.pack))if(k!==id){
-    add('wake'+k,'Wake in '+title(f,k)+' at '+c.place(q.at).name,{group:'Change bodies',hours:q.at===c.at||f.pact==='cut'?0:1,hint:'Leave '+title(f,id)+' here.'+(k==='self'?'':' '+traits(skills(f,k))+'.')},()=>wake(c,k))
+    add('wake'+k,'Wake in '+title(f,k)+' at '+c.place(q.at).name,{group:'Change bodies',hours:q.at===c.at||f.pact==='cut'?0:1,hint:'Leave '+title(f,id)+' here.'+(k==='self'&&f.loan?' Pause the outing.':'')+(k==='self'?'':' '+traits(skills(f,k))+'.')},()=>wake(c,k))
   }
-  if(Object.values(f.pack).some(q=>q!==p&&q.at!==c.at))menu(c,add,'call','Bring a sleeper here','call',f.pact==='cut'?'Choose a body to call instantly.':'Choose a body to call. Two hours.')
+  if(Object.entries(f.pack).some(([k,q])=>q!==p&&q.at!==c.at&&!(k==='self'&&f.loan)))menu(c,add,'call','Bring a sleeper here','call',f.pact==='cut'?'Choose a body to call instantly.':'Choose a body to call. Two hours.')
   if(c.at!==home)add('wheel','Follow the lead to the Water Spaniel',{hours:2,group:'Bette’s lead',hint:'Travel in the current body. Leave sleepers where they are.'},()=>{
     f.page='';c.move(home);c.log('Bette takes the slack out of the line. The boards knock against your feet.')
   })
+  lend(c,add)
   loop(c,add)
   menu(c,add,'close','Coil up the lead','','Keep traits. Take off the charm to pause them.')
 }
