@@ -1,7 +1,7 @@
 import {weather} from '../weather/climate.mjs'
 import {law,weave} from './words.mjs'
 import {rim,land,roads,around,goods,names,hints,stories} from './roads.mjs'
-import {score} from './wishes.mjs'
+import {needMoon} from './moon.mjs'
 const held=f=>f.cargo.length
 const hold=f=>2+(f.clues.includes('debt')?1:0)+(f.seats.heart==='many'?2:0)
 const cap={water:12,food:12,guard:6}
@@ -15,7 +15,7 @@ export function race(c){
   const f=c.f
   if(!f.awake)return 'The elephant beneath Qes has been lying here for nine hundred years. Wake her at the eye.'
   if(f.flee<0)return Object.entries(stories).filter(([k])=>!f.clues.includes(k)).map(([,v])=>v.goal).join('. ')+'.'
-  if(f.rescue)return 'Little Moon is safe. The keeper of her chain wants to speak with you at the eye.'
+  if(f.rescue)return needMoon(f)
   if(f.walk===circle(f))return 'You are abreast of Little Moon. Ride out on the end of the trunk before marching again.'
   return 'Little Moon at '+title(c,circle(f))+(f.stuck?' · held for '+f.stuck+' more marches':'')+'. Next march → '+title(c,next(f))+'. '+(f.bell?'Bell at '+title(c,f.bell)+'. ':'')+'Catch up at the end of a march. Shortcuts, Silent feet or a roadside bell will help.'
 }

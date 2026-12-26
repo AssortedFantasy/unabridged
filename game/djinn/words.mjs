@@ -15,26 +15,30 @@ const powers={
   swift:{speed:2,craft:1},true:{lore:2,sight:3,focus:2},hush:{stealth:3,guile:2,guard:1}
 }
 const output={bake:'bread',spin:'cloth',wood:'wood',herb:'herb',salt:'salt',oil:'oil',ore:'ore',fish:'fish',smelt:'iron',forge:'knife'}
-const borne=c=>c.f.entered&&c.wears('djinnLamp')&&c.f.seats.wear
+const borne=c=>!c.f.entered||!c.wears('djinnLamp')?null:[c.f.seats.wear,c.wears('djinnYoke')&&c.f.seats.second]
 const job=a=>a.module==='core'&&Object.hasOwn(output,a.id)
 const extra=a=>['smelt','forge','spin','oil'].includes(a.id)?1:2
-export function bonuses(c){return powers[borne(c)]}
+export function bonuses(c){
+  const keys=borne(c)
+  if(keys)return {...powers[keys[0]],...powers[keys[1]]}
+}
 export function modify(c){
-  const k=borne(c)
-  if(k==='light'&&hubs.includes(c.at))return a=>{
-    if(a.id.startsWith('go:')&&hubs.includes(a.id.slice(3))&&a.hours){
+  const keys=borne(c)
+  if(!keys)return
+  const fly=keys.includes('light')&&hubs.includes(c.at)
+  return a=>{
+    if(fly&&a.id.startsWith('go:')&&hubs.includes(a.id.slice(3))&&a.hours){
       a.hours=0;a.hint+=' Light as lamp smoke.'
     }
-  }
-  if(k==='swift'||k==='many')return a=>{
     if(!job(a))return
-    if(k==='swift'&&a.hours){a.hours--;a.hint+=' Swift hands save an hour.'}
-    if(k==='many')a.hint+=' Many hands add '+extra(a)+' '+c.item(output[a.id]).name.toLowerCase()+'.'
+    if(keys.includes('swift')&&a.hours){a.hours--;a.hint+=' Swift hands save an hour.'}
+    if(keys.includes('many'))a.hint+=' Many hands add '+extra(a)+' '+c.item(output[a.id]).name.toLowerCase()+'.'
   }
 }
 export function after(c,a,prev){
   if(!c.f.entered)return
-  if(borne(c)==='many'&&job(a)){
+  if(c.f.breath<6&&c.wears('djinnMantle')&&a.id==='go:'+c.at&&hubs.includes(c.at)&&hubs.includes(prev.at))c.f.breath++
+  if(borne(c)?.includes('many')&&job(a)){
     c.give(output[a.id],extra(a))
     c.log('A second you hands in a little more work and goes out the back way.')
   }
@@ -54,7 +58,7 @@ export function learn(c,k,story){
   c.xp('lore',2)
   if(c.f.known.length===6)c.mark('six','Held all six words of Qes')
 }
-const targets={wear:'your skin',tower:'the bell tower',net:'the net',tomb:'the shroud',heart:'the heart',feet:'the feet',tusk:'the tusks'}
+const targets={second:'the yoke',sail:'the sail',wear:'your skin',tower:'the bell tower',net:'the net',tomb:'the shroud',heart:'the heart',feet:'the feet',tusk:'the tusks'}
 export function weave(c,add,target,options,group='Lend a word'){
   const {known,seats}=c.f, old=seats[target]
   for(const [k,advice] of Object.entries(options)){
@@ -64,7 +68,7 @@ export function weave(c,add,target,options,group='Lend a word'){
     add('word'+target+k,'Make '+targets[target]+' '+law(k).toLowerCase(),{group,hours:0,hint:advice+(losses?' '+losses+'.':'')},()=>{
       if(used)delete seats[used]
       seats[target]=k
-      c.log((losses?law(k)+' takes leave of '+(used?targets[used]:targets[target])+'. ':'')+(target==='wear'?laws[k][2]+' '+laws[k][1]:'The word sinks in. '+advice))
+      c.log((used?law(k)+' takes leave of '+targets[used]+'. ':'')+(target==='wear'?laws[k][2]+' '+laws[k][1]:'The word sinks in. '+advice))
       c.f.menu=''
     })
   }
@@ -75,8 +79,9 @@ export function weave(c,add,target,options,group='Lend a word'){
 export function skin(c,add){
   const f=c.f
   weave(c,add,'wear',Object.fromEntries(Object.entries(laws).map(([k,v])=>[k,v[1]])),'Your skin · equip the lamp to use')
-  if(borne(c)==='deep'){
-    for(const [k,n,price] of [['bread',3,1],['rope',1,1],['iron',1,2],['gem',1,3]]){
+  if(borne(c)?.includes('deep')){
+    for(const [k,base,price] of [['bread',3,1],['rope',1,1],['iron',1,2],['gem',1,3]]){
+      const n=base*(c.wears('djinnMantle')?2:1)
       add('sleeve'+k,'Draw '+n+' '+c.item(k).name.toLowerCase()+' from your sleeve',{group:'The deep sleeve',hint:price+' breaths. '+f.breath+' left. Breathe at the kiln or in Qes.',disabled:f.breath<price?'Catch your breath first.':''},()=>{
         f.breath-=price;c.give(k,n);c.log('The current slipping through your fingers smells of the black mud of Qes. You bring up '+c.item(k).name.toLowerCase()+'.')
       })

@@ -36,3 +36,17 @@ Wake the elephant and lead Qes from Ibis Gate. Alight to visit the actual place 
 Buy freight for 2 coin and check the moon chart for buyers. Each basket pays 6 coin, a sample and a seal. A True heart doubles the coin. Build a stockade for two seals to make that destination cheaper to reach. With True feet you can march straight to any of them. Three stockades earn the League colours.
 
 Get one clue from each pair in the journal. After the last one, Little Moon starts three stops ahead. She advances one stop per march on the moon chart, even when you take a shortcut. Hang a bell to delay her, put Silent on the feet to stop her moving, or meet her at the indicated next stop. Run out on the trunk before marching again.
+
+### The silver mill
+
+After the reunion follow the keeper through the eye. Launch at height 2 with zero drift. Each move advances one sector. Add thrust and the next sector’s wind to drift, clamped to −2 through +2, then add drift to height. Fly level to stay at your height and set drift to zero. You can scoop fuel in place or tow back to the mill without losing a rescue.
+
+Pass a collar at the listed height with drift from −1 to +1. One route from launch goes **Glide, Fly level, open Grandmother’s collar, Climb, Glide, open Blue’s collar, Plunge, Glide, Drop the anchor, open Latecomer’s collar**. Tow home. A True sail extends your reach by one height.
+
+Carry the [School of Cases](words.md) quill with at least 3 heat for extra thrust, 3 weight for the anchor or 3 voice for a two-sector shout. Graduation shortens fuel stops. At the Colliery, height 2 or lower, spend three fuel to collect two jars of sand or four with a Many sail.
+
+The fourth wish is permanent.
+
+- Split yourself. Wear the yoke with the lamp to hold two different words on your skin. Set the second at the mill.
+- Teach the calf. Requires all three wishes in Qes. Wear the grass cloak to double Deep sleeve yields and regain one breath on each road between far crossroads.
+- Share the work. Requires two stockades. Lower a ladder from the mill to any stockade. The pupil of the moon improves Lore, focus and sight.
