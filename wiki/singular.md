@@ -8,7 +8,7 @@ Walk to X and bring the subject of the picture through. For a souvenir, cross P 
 
 **Print** a walk to start over with an image following those steps. It holds its last square. Gates open when an image occupies the matching lowercase pedal. Water needs an image anywhere in the same row. The sun needs one directly above in the same column, any distance away. All three check the frame **you're entering**. Watch the next positions on the controls. Round windows send you to their twin.
 
-An image keeps its walk even if you erase a print that helped it. Erase at frame zero. To run several frames, enter N E S W for the four directions and a dot to hold. Spaces are fine. A blocked step stops the walk.
+An image keeps its walk even if you erase a print that helped it. Erase at frame zero. With every slot full, print your current walk directly over an old one. To run several frames, enter N E S W for the four directions and a dot to hold. Spaces are fine. A blocked step stops the walk.
 
 ## Under the stalls
 

@@ -39,6 +39,7 @@ const firstSheets=[tooth,seq('audio umbra'),surface(0,'ESS'),surface(1,'SSENS'),
 export default [
   {name:'Two feet under paper',steps:[firstSheets,surface(3,'ESSNSSWENEENN'),surface(4,'EEEWWSSSWNE'),surface(5,'EWEESNNSWW')],check:c=>c.done('outside:twin')&&c.has('outsideTwin')},
   {name:'Press and lift',steps:[firstSheets,seq('pressSheet stampreplace reverse')],check:c=>c.f.axis.join('')==='1'+'0'.repeat(80)&&c.done('outside:emulsion')},
+  {name:'A game on the outer margin',steps:[firstSheets,seq('pressSheet lab0 walkE rise umbra walkS walkS fixSheet pressSheet stampadd')],check:c=>c.done('outside:contactPrint')&&c.f.negative.walk==='ESS'&&c.f.axis[0]===0},
   {name:'Under a held sheet',steps:[tooth,seq('umbra sheet0 wear:otPin staySheet walkE pin exit enter undoSheet release walkE walkS walkS fixSheet')],check:c=>c.has('outsideFilm')&&c.done('outside:umbra')},
   {name:'Through a third pit',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink')],check:c=>c.wears('otEmpty')&&c.f.matter.sides.length===14&&c.f.matter.sides.endsWith('2')},
   {name:'The last road left a single impression',steps:[three,seq('intootCavity wear:otEmpty carry2 exit go:ink go:veil enter back')],check:c=>c.f.matter.sides.length===14&&c.f.matter.input===3&&c.f.matter.sides.endsWith('2')},

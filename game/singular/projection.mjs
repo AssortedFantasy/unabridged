@@ -87,12 +87,14 @@ export function reelActions(c,add){
   }
   const edit='Cutting bench'
   if(t){
-    add('print','Print this walk & rewind',{hours:0,group:edit,hint:'Keep an image of these steps. The image holds the last square. Only you can carry P to the exit.',disabled:r.prints.length>=capacity(f)?'Remove a print to free a slot.':''},()=>{
-      r.prints.push({script:r.script,path:r.path})
+    const expose=i=>{
+      r.prints[i]={script:r.script,path:r.path}
       if(!f.firstPrint)f.firstPrint=r.script
-      c.log('A second strip of light goes round the black hole. The last image will stand at '+square(g,r.path.at(-1))+'.')
+      c.log('Another strip of light goes round the black hole. The last image will stand at '+square(g,r.path.at(-1))+'.')
       emptyWalk(g,r)
-    })
+    }
+    if(r.prints.length<capacity(f))add('print','Print this walk & rewind',{hours:0,group:edit,hint:'Keep an image of these steps. The image holds the last square. Only you can carry P to the exit.'},()=>expose(r.prints.length))
+    else r.prints.forEach((p,i)=>add('replace'+i,'Print over '+(i+1)+' · '+p.script,{hours:0,group:edit,hint:'Replace this print with your current walk and rewind. The new print keeps its path even if it needed the old image.'},()=>expose(i)))
     add('cut','Undo one step',{hours:0,group:edit},()=>{
       if(t===r.flash)r.flash=0
       r.path.pop();r.script=r.script.slice(0,-1)

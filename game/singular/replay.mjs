@@ -23,6 +23,8 @@ const tour=[route,bus,flood,weather,wood,booth,night,act('stalls','camera'),'wea
   'go:fen','herb','go:woods','wood','go:green','bake','go:vine','go:orchard','singular:edit',edit('2 4 6'),act('bark','clearStock'),
   'go:vine','go:green','rest','bake','rest','go:vine','go:orchard','go:glass','singular:edit',edit('3 4 5'),'singular:souvenir',edit('5 4 3'),'singular:souvenir']
 export const plays=[
+  {name:'image outlives the light',steps:[route,act('showbus'),walk('NE'),act('print','stepHold','print'),walk('EEE'),act('replace0','erase1','stepS','cut','pause','showbus')],check:c=>c.f.reels.bus.prints[0].path.at(-1)===9&&c.f.reels.bus.prints.length===1},
+  {name:'the flash rewinds',steps:['go:green','go:market','buy:iron','buy:oil','buy:oil',route,bus,act('flash','showflood'),walk('SE'),act('cut','stepE')],check:c=>c.f.reels.flood.flash===2&&c.f.reels.flood.script==='SE'},
   {name:'first print by hand',steps:[route,act('showbus','stepN','stepE','print','stepE','stepE','stepE','develop')],check:c=>c.has('singularTorch')&&c.done('singular:bus')},
   {name:'a dam in silver',steps:[route,bus,flood],check:c=>c.has('singularTin')},
   {name:'the sun',steps:[route,bus,weather],check:c=>c.has('singularVane')},
